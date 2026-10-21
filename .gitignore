@@ -1,3 +1,8 @@
 .godot/
 *.tmp
 *.translation
+art/previews/
+__pycache__/
+*.pyc
+export/
+_claude_do_instalacji/

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "_note": "Paleta gry (D-003): 11 kolorów z docs/STYL_GRAFICZNY.md §2 i scripts/autoload/pal.gd. Nazwy = stałe Pal w snake_case. Nowy kolor tylko przez propozycję w docs/DECYZJE.md i zgodę autora. Czysta czerń #000 dozwolona wyłącznie w Theme jako twardy cień paneli UI (STYL §2) – nie w sprite'ach.",
+  "colors": {
+    "void": "#1b1a1d",
+    "void_2": "#24232a",
+    "ash": "#353441",
+    "ash_light": "#4b4a5a",
+    "bone": "#f3d8d8",
+    "bone_shade": "#d8b5b5",
+    "sand": "#b18b8b",
+    "flesh_dark": "#8a6a6c",
+    "alarm": "#ef1a1a",
+    "blood": "#ac1717",
+    "scab": "#6e1719"
+  },
+  "extended": {},
+  "rules": {
+    "allow_transparent": true,
+    "allow_semi_transparent": false
+  }
+}

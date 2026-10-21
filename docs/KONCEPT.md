@@ -119,13 +119,13 @@ Rekomendacja: trzy rodzaje o różnym celu – **Wyrok** daje pewny, mały zysk,
 
 - Ofiara ciągnie dźwignię albo bierze jedną z kilku fiolek. Wynik losowy: przeżycie, śmierć albo **odbicie** (pułapka uderza w twoją klepsydrę).
 - Możesz **postawić piasek** na wynik przed uruchomieniem (sekcja 9).
-- Przykłady: Bęben (6 komor, 1–5 „naboi” – więcej = większa wygrana), Trzy Fiolki, Koło Demona.
+- Przykłady: Bęben (6 komór, 1–5 „naboi” – więcej = większa wygrana), Trzy Fiolki, Koło Demona.
 
 ### Ofiary i ich grzechy
 
 Potępieni mają jeden z grzechów (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta – nazwy robocze). Każda pułapka jest skuteczniejsza na jeden grzech: np. Waga na Obżarstwo, Klucz w Szkle na Chciwość. Dopasowanie ofiary do pułapki to główna taktyka gry i daje premie (+50% Krwi albo +20% szansy przeżycia).
 
-To, czy ofiary to ludzie, czy stwory, zostawiamy otwarte (sekcja 11). Rekomendacja: **potępieni ludzie w maskach i workach** – w pełni ludzkie, krwawią i krzyczą, ale maski odbierają im twarze, więc moralny wybór dalej ma wagę, a każda ofiara wygląda jak element gry demona.
+To, czy ofiary to ludzie, czy stwory, zostawiamy otwarte (sekcja 11). Rekomendacja: **potępieni ludzie w maskach i workach** – w pełni ludzcy, krwawią i krzyczą, ale maski odbierają im twarze, więc moralny wybór dalej ma wagę, a każda ofiara wygląda jak element gry demona.
 
 ## 6. Ofiary: zabić czy ocalić
 
@@ -166,7 +166,7 @@ Pułapkę składa się z **Schematu** i **Części**. Schemat mówi, co budujesz
 
 | Część | Rzadkość | Typowo potrzebna do |
 | --- | --- | --- |
-| Zardzewiała sprzężyna | Pospolita | Wyrok |
+| Zardzewiała sprężyna | Pospolita | Wyrok |
 | Łańcuch | Pospolita | Wyrok, Próba |
 | Kolczasty drut | Niepospolita | Próba |
 | Mechanizm zegarowy | Rzadka | Próba, Ruletka |
@@ -176,7 +176,7 @@ Pułapkę składa się z **Schematu** i **Części**. Schemat mówi, co budujesz
 
 **Skąd części:** z Kopert z kartami (sekcja 8), ze zsypu demona co kilka minut, z rozebrania zepsutej pułapki (zwrot części), z Ocalonych (każdy przynosi to, co miał przy sobie).
 
-**Schematy:** odkrywasz je na stale (zostają po śmierci) – z kart, z Blizn albo z nagród za Próby. Każdy schemat ma poziomy (Wahadło I → II → III).
+**Schematy:** odkrywasz je na stałe (zostają po śmierci) – z kart, z Blizn albo z nagród za Próby. Każdy schemat ma poziomy (Wahadło I → II → III).
 
 ### Cykl pułapki
 
@@ -272,7 +272,7 @@ Pomieszczenie na **dodatkowy czas**: gdy piasku brakuje, możesz poświęcić co
 - [ ] Czy zostajemy przy Klepsydrze (czas płynie i jest walutą), czy wolisz czysty zegar albo czystą walutę?
 - [ ] Nazwa waluty meta: Blizny czy któraś z innych propozycji?
 - [ ] Ofiary: potępione dusze w maskach (rekomendacja), ludzie czy stwory?
-- [ ] Misja: „odzyskać 100 lat” (rekomendacja), czy inna – np. zebrać 7 kluczów do drzwi demona albo przetrwać 7 nocy z coraz trudniejszymi gośćmi?
+- [ ] Misja: „odzyskać 100 lat” (rekomendacja), czy inna – np. zebrać 7 kluczy do drzwi demona albo przetrwać 7 nocy z coraz trudniejszymi gośćmi?
 - [ ] Czy zostawiamy system rzadkości 1–7 i hologramy z poprzedniego konceptu dla Kart Losu?
 - [ ] Imię i wygląd demona (głos, który wita: „Kolejna ofiara”).
 - [ ] Zakończenia: ucieczka, zajęcie miejsca demona, a może zależne od paska „Nastrój Demona”?

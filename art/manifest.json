@@ -1,0 +1,296 @@
+{
+ "version": 2,
+ "_note": "Manifest grafik (narzędzie, nie dane gry – gra ładuje tekstury przez ścieżki w .tres). Właściciel: grafik. status: missing | placeholder | final. size = rozmiar jednej klatki; klatki ułożone poziomo. board_* generuje tools/gen_board_sprites.py – nie edytuj ręcznie (warstwa graficzna planszy).",
+ "assets": {
+  "board_blood": {
+   "path": "assets/sprites/board/blood.png",
+   "size": [
+    8,
+    10
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_chain": {
+   "path": "assets/sprites/board/chain.png",
+   "size": [
+    10,
+    10
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_clockwork": {
+   "path": "assets/sprites/board/clockwork.png",
+   "size": [
+    12,
+    12
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_cog": {
+   "path": "assets/sprites/board/cog.png",
+   "size": [
+    12,
+    12
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_confessor": {
+   "path": "assets/sprites/board/confessor.png",
+   "size": [
+    16,
+    14
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_demon": {
+   "path": "assets/sprites/board/demon.png",
+   "size": [
+    20,
+    20
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_drum": {
+   "path": "assets/sprites/board/drum.png",
+   "size": [
+    15,
+    15
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_heart": {
+   "path": "assets/sprites/board/heart.png",
+   "size": [
+    10,
+    9
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_hourglass": {
+   "path": "assets/sprites/board/hourglass.png",
+   "size": [
+    14,
+    21
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_hourglass_alarm": {
+   "path": "assets/sprites/board/hourglassAlarm.png",
+   "size": [
+    14,
+    21
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_kat": {
+   "path": "assets/sprites/board/kat.png",
+   "size": [
+    17,
+    15
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_pendulum": {
+   "path": "assets/sprites/board/pendulum.png",
+   "size": [
+    16,
+    14
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_pendulum_used": {
+   "path": "assets/sprites/board/pendulumUsed.png",
+   "size": [
+    16,
+    16
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_scale": {
+   "path": "assets/sprites/board/scale.png",
+   "size": [
+    17,
+    11
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_scar": {
+   "path": "assets/sprites/board/scar.png",
+   "size": [
+    10,
+    9
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_soul": {
+   "path": "assets/sprites/board/soul.png",
+   "size": [
+    8,
+    8
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_spring": {
+   "path": "assets/sprites/board/spring.png",
+   "size": [
+    10,
+    9
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_stain1": {
+   "path": "assets/sprites/board/stain1.png",
+   "size": [
+    8,
+    6
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_stain2": {
+   "path": "assets/sprites/board/stain2.png",
+   "size": [
+    9,
+    9
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_stain3": {
+   "path": "assets/sprites/board/stain3.png",
+   "size": [
+    10,
+    6
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_trapdoor": {
+   "path": "assets/sprites/board/trapdoor.png",
+   "size": [
+    16,
+    7
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_trapdoor_used": {
+   "path": "assets/sprites/board/trapdoorUsed.png",
+   "size": [
+    16,
+    7
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_vial": {
+   "path": "assets/sprites/board/vial.png",
+   "size": [
+    10,
+    10
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_victim": {
+   "path": "assets/sprites/board/victim.png",
+   "size": [
+    16,
+    18
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_victim_bag": {
+   "path": "assets/sprites/board/victimBag.png",
+   "size": [
+    16,
+    18
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_victim_mask": {
+   "path": "assets/sprites/board/victimMask.png",
+   "size": [
+    16,
+    18
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_wire": {
+   "path": "assets/sprites/board/wire.png",
+   "size": [
+    12,
+    6
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "board_years": {
+   "path": "assets/sprites/board/years.png",
+   "size": [
+    8,
+    12
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "design/styl/zrodlo/sprites_board.json"
+  },
+  "icon_perk_zapas_piasku": {
+   "path": "assets/sprites/icons/icon_perk_zapas_piasku.png",
+   "size": [
+    16,
+    16
+   ],
+   "frames": 1,
+   "status": "placeholder",
+   "source": "art/src/icon_perk_zapas_piasku.json"
+  }
+ }
+}

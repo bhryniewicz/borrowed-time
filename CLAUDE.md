@@ -20,12 +20,14 @@ Inkrementalna gra 2D w pixel arcie, klimat **gore** (PEGI 18), na Steam (najpier
 | `docs/STYL_GRAFICZNY.md` | **Źródło prawdy o wyglądzie**: ustawienia pixel-perfect, paleta, fonty, Theme, sprite'y, specyfikacja ekranów i animacji |
 | `docs/PLAN_IMPLEMENTACJI.md` | Architektura (autoloady, klasy Resource, systemy), **kamienie milowe M0–M10 z kryteriami akceptacji**, gotowe polecenia |
 | `docs/SETUP.md` | Instalacja narzędzi i pierwsze uruchomienie |
+| `docs/agenci/ZESPOL.md` | Zespół agentów: role, własność plików, kontrakty |
+| `docs/DECYZJE.md`, `docs/STAN.md`, `docs/KOLEJKA.md`, `docs/SLOWNIK.md` | Decyzje autora i propozycje, stan kamieni, prośby między agentami, słownik PL ↔ kod |
 | `design/styl/plansza/*.png` | Rendery planszy stylu: paleta, zasoby, postacie, pułapki, koperty/karty, 4 ekrany |
 | `design/styl/zrodlo/` | Źródło planszy (HTML – tylko do odczytu) i `sprites_board.json` z mapami pikseli |
 | `assets/sprites/board/` | 28 gotowych sprite'ów z planszy (generuje `tools/gen_board_sprites.py`) |
 | `docs/archiwum/` | Stary koncept (karty kolekcjonerskie) – **nieaktualny**, nie implementuj |
 
-Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zaktualizuj `docs/KONCEPT.md`.
+Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zapisz ją w `docs/DECYZJE.md` i zaktualizuj `docs/KONCEPT.md`.
 
 ## Ustawienia projektu
 
@@ -38,11 +40,24 @@ Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zakt
 
 - Nazwy w kodzie po **angielsku**, `snake_case` pliki/funkcje, `PascalCase` klasy/węzły; komentarze mogą być po polsku; typowanie statyczne.
 - Teksty dla gracza przez `tr()` + `localization/strings.csv` (PL + EN).
-- **Dane osobno od logiki:** pułapki, części, grzechy, karty, koperty, perki, balans w `data/*.tres`. Żadnych liczb balansu w skryptach.
+- **Dane osobno od logiki:** pułapki, części, grzechy, karty, koperty, perki, balans w `data/*.tres` (D-005 – żadnego JSON w `data/`). Żadnych liczb balansu w skryptach. Klasy danych mają `_validate()` sprawdzane przez harness.
 - Losowość tylko przez autoload `Rng` (seed).
 - Stan: `Run` (bieżące życie) i `Meta` (trwały). Zapis `user://save.json`.
 - UI emituje intencje, logika w systemach – automatyzacja używa tych samych funkcji co gracz.
 - Każda pauza piasku przez `Hourglass.push_pause(reason)` / `pop_pause(reason)`.
+
+## Zespół agentów
+
+@docs/agenci/ZESPOL.md
+
+Pracę prowadzi główna sesja skillem `orkiestracja` (kamień po kamieniu z PLAN; stop na test autora po M2, M5, M7 – D-007).
+
+## Polecenia
+
+- `python3 tools/harness/harness.py all` – pełne sprawdzenie (dane `.tres`, grafika/paleta, składnia GDScript, symulator, testy GUT).
+- `python3 tools/harness/run_godot_tests.py` – same testy GUT (`addons/gut`, `tests/unit/`).
+- `python3 tools/art/grid_to_png.py art/src/<plik>.json --preview 8` – sprite z siatki pikseli.
+- `godot --path . --write-movie <scratch>/shot.png --fixed-fps 5 --quit-after 3` – zrzut klatki 640×360 do obejrzenia.
 
 ## Treści
 
@@ -52,4 +67,4 @@ Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zakt
 
 ## Bieżący status
 
-Faza: **M0 gotowe** (szkielet projektu, Godot 4.7.2). **Następny krok: M1** z `docs/PLAN_IMPLEMENTACJI.md`.
+Faza: **M0 gotowe** + zespół agentów zintegrowany. Szczegóły: `docs/STAN.md`. **Następny krok: M1** z `docs/PLAN_IMPLEMENTACJI.md`.
