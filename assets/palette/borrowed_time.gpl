@@ -1,0 +1,15 @@
+GIMP Palette
+Name: Borrowed Time
+Columns: 11
+#
+ 27  26  29	VOID #1b1a1d (tlo, kontur 1px, cien)
+ 36  35  42	VOID-2 #24232a (wnetrza paneli, aktywna zakladka)
+ 53  52  65	ASH #353441 (panele, sciany)
+ 75  74  90	ASH-LIGHT #4b4a5a (ramka Common, metal)
+243 216 216	BONE #f3d8d8 (tekst, swiatlo zarowki)
+216 181 181	BONE-SHADE #d8b5b5 (cien kosci/skory)
+177 139 139	SAND #b18b8b (piasek, tekst drugorzedny, rdza)
+138 106 108	FLESH-DARK #8a6a6c (ramka Uncommon, nieaktywne)
+239  26  26	ALARM #ef1a1a (tylko zagrozenie)
+172  23  23	BLOOD #ac1717 (rozlana krew, ciemny akcent)
+110  23  25	SCAB #6e1719 (zakrzepla krew, tlo Legendary)

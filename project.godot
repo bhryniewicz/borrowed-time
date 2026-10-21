@@ -1,0 +1,58 @@
+; Engine configuration file.
+; Ustawienia pixel-perfect: docs/STYL_GRAFICZNY.md §1.
+
+config_version=5
+
+[application]
+
+config/name="Borrowed Time"
+run/main_scene="res://scenes/main/cellar.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+Rng="*res://scripts/autoload/rng.gd"
+Events="*res://scripts/autoload/events.gd"
+Meta="*res://scripts/autoload/meta.gd"
+Run="*res://scripts/autoload/run.gd"
+Hourglass="*res://scripts/autoload/hourglass.gd"
+Save="*res://scripts/autoload/save.gd"
+Settings="*res://scripts/autoload/settings.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[gui]
+
+theme/custom="res://assets/theme/main_theme.tres"
+theme/default_font_antialiasing=0
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"mipmaps/generate": false,
+"process/fix_alpha_border": false,
+"detect_3d/compress_to": 0
+}
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/strings.pl.translation", "res://localization/strings.en.translation")
+locale/fallback="en"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.105882, 0.101961, 0.113725, 1)

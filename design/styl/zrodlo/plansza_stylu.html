@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="5de732ca-4766-4068-b63e-a0fcb1f9816c"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("25d99f7b-f9d8-4093-866d-3c73f5eaa9f7") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("a01dfaae-3eff-4577-8d98-770165a45a2c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("096bdfcb-b981-4e14-8430-13db5ce6d1b3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("25d99f7b-f9d8-4093-866d-3c73f5eaa9f7") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("a01dfaae-3eff-4577-8d98-770165a45a2c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("096bdfcb-b981-4e14-8430-13db5ce6d1b3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("31e9af02-89ec-4221-bb99-a5180e019ad5") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("f929e317-0974-46ba-bb26-b46e57084ade") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("4b1b47f5-a478-40d7-a6a1-843f166f2a52") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("c413a79c-e1a3-4ce9-ab53-70420da3ef22") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#1b1a1d;color:#f3d8d8;font-family:'Pixelify Sans',monospace;-webkit-font-smoothing:none}
+img{image-rendering:pixelated}
+a{color:#ef1a1a}a:hover{color:#f3d8d8}
+</style>
+</helmet>
+<div style="max-width:1344px;margin:0 auto;padding:48px 32px 16px;display:flex;flex-direction:column;gap:12px">
+  <div style="font-family:Silkscreen;font-size:14px;color:#b18b8b;letter-spacing:2px">VISUAL SYSTEM · CONCEPT V2 · BASE RES 640×360 · SHOWN AT 2×</div>
+  <div style="display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <img src="{{ demon }}" style="width:120px" alt="">
+    <img src="{{ hourglass }}" style="width:70px" alt="">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font-family:Silkscreen;font-size:64px;line-height:1;color:#ef1a1a;text-shadow:4px 4px 0 #6e1719">BORROWED TIME</div>
+      <div style="font-size:20px;color:#b18b8b">Working title. Build traps, judge the damned, buy back your years.</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:Silkscreen;font-size:12px;color:#b18b8b">
+    <a href="#s1">01 PALETTE</a><a href="#s2">02 RESOURCES</a><a href="#s3">03 CHARACTERS</a><a href="#s4">04 TRAPS</a><a href="#s5">05 ENVELOPES &amp; CARDS</a><a href="#s6">06 CELLAR</a><a href="#s7">07 BUILD</a><a href="#s8">08 KILL OR SPARE</a><a href="#s9">09 BETWEEN LIVES</a>
+  </div>
+</div>
+
+<section id="s1" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">01 · PALETTE</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#ef1a1a"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#EF1A1A<br><span style="color:#b18b8b">Danger, alarm hourglass</span></div></div>
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#ac1717"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#AC1717<br><span style="color:#b18b8b">Blood, dark accent</span></div></div>
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#f3d8d8"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#F3D8D8<br><span style="color:#b18b8b">Text, bulb light</span></div></div>
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#b18b8b"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#B18B8B<br><span style="color:#b18b8b">Secondary text, rust, dust, sand</span></div></div>
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#353441"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#353441<br><span style="color:#b18b8b">Panels, walls</span></div></div>
+    <div style="border:2px solid #f3d8d8;box-shadow:4px 4px 0 #000"><div style="height:80px;background:#1b1a1d"></div><div style="padding:8px;font-family:Silkscreen;font-size:12px;background:#24232a">#1B1A1D<br><span style="color:#b18b8b">Background, shadow</span></div></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <div style="display:flex;border:2px solid #000"><div style="width:64px;height:40px;background:#24232a"></div><div style="width:64px;height:40px;background:#4b4a5a"></div><div style="width:64px;height:40px;background:#6e1719"></div><div style="width:64px;height:40px;background:#8a6a6c"></div><div style="width:64px;height:40px;background:#d8b5b5"></div></div>
+    <div style="font-family:Silkscreen;font-size:11px;color:#b18b8b">SHADES: VOID-2 · ASH-LIGHT · SCAB · FLESH-DARK · BONE-SHADE</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;font-size:17px;line-height:1.4;color:#d8b5b5">
+    <div>Bright red #EF1A1A only for danger: the hourglass alarm under 30 s, lethal odds, curses. Spilled blood uses #AC1717 and the scab shade.</div>
+    <div>Sand is drawn in Flesh #B18B8B. In alarm it turns red. Sand and time are the same thing everywhere in the UI.</div>
+    <div>1px Void outline on every sprite. No gradients, no rounded corners, hard 4px shadows down-right. Blood stains stay on the floor.</div>
+  </div>
+</section>
+
+<section id="s2" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">02 · RESOURCES &amp; PARTS</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ hourglass }}" style="width:32px" alt=""><div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:14px">SAND</span><span style="font-size:13px;color:#b18b8b">Time &amp; currency. Lost on death.</span></div></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ soul }}" style="width:32px" alt=""><div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:14px">SOULS</span><span style="font-size:13px;color:#b18b8b">Sell for sand or bind to a trap.</span></div></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ blood }}" style="width:32px" alt=""><div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:14px">BLOOD</span><span style="font-size:13px;color:#b18b8b">Envelopes, rituals, sabotage.</span></div></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #6e1719"><img src="{{ scar }}" style="width:32px" alt=""><div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:14px;color:#ef1a1a">SCARS</span><span style="font-size:13px;color:#b18b8b">Permanent. Buys perks.</span></div></div>
+    <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #6e1719"><img src="{{ years }}" style="width:28px" alt=""><div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:14px;color:#ef1a1a">YEARS</span><span style="font-size:13px;color:#b18b8b">Mission meter, 0 / 100.</span></div></div>
+  </div>
+  <div style="font-family:Silkscreen;font-size:14px;color:#b18b8b">PARTS · FRAME = RARITY</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #4b4a5a;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ spring }}" style="width:44px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">RUSTY SPRING</span><span style="font-size:12px;color:#4b4a5a">Common</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #4b4a5a;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ chain }}" style="width:44px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">CHAIN</span><span style="font-size:12px;color:#4b4a5a">Common</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #8a6a6c;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ wire }}" style="width:52px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">BARBED WIRE</span><span style="font-size:12px;color:#8a6a6c">Uncommon</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #b18b8b;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ clockwork }}" style="width:44px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">CLOCKWORK</span><span style="font-size:12px;color:#b18b8b">Rare</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #b18b8b;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ vial }}" style="width:40px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">POISON VIAL</span><span style="font-size:12px;color:#b18b8b">Rare</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#1b1a1d;border:4px solid #ac1717;outline:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ heart }}" style="width:42px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center">MACHINE HEART</span><span style="font-size:12px;color:#ac1717">Epic</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="width:72px;height:72px;background:#6e1719;border:4px solid #ef1a1a;outline:2px solid #000;box-shadow:0 0 0 4px #6e1719;display:flex;align-items:center;justify-content:center"><img src="{{ cog }}" style="width:44px" alt=""></div><span style="font-family:Silkscreen;font-size:10px;text-align:center;color:#ef1a1a">DEMON COG</span><span style="font-size:12px;color:#ef1a1a">Legendary</span></div>
+  </div>
+</section>
+<section id="s3" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">03 · CHARACTERS</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #6e1719;width:180px"><div style="height:130px;display:flex;align-items:flex-end"><img src="{{ demon }}" style="width:120px" alt=""></div><span style="font-family:Silkscreen;font-size:13px;color:#ef1a1a">THE DEMON</span><span style="font-size:13px;color:#b18b8b;text-align:center">Trades in time. Porcelain face, respirator jaw. Sits top-left.</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441;width:180px"><div style="height:130px;display:flex;align-items:flex-end"><img src="{{ kat }}" style="width:108px" alt=""></div><span style="font-family:Silkscreen;font-size:13px">EXECUTIONER</span><span style="font-size:13px;color:#b18b8b;text-align:center">Kills. Runs Verdicts, collects. Eats Blood.</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441;width:180px"><div style="height:130px;display:flex;align-items:flex-end"><img src="{{ confessor }}" style="width:100px" alt=""></div><span style="font-family:Silkscreen;font-size:13px">CONFESSOR</span><span style="font-size:13px;color:#b18b8b;text-align:center">Spares. Guides Trials, converts. Eats Sand.</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441;flex:1;min-width:320px">
+      <span style="font-family:Silkscreen;font-size:13px">THE DAMNED · MASKS &amp; SACKS</span>
+      <div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><img src="{{ victim }}" style="width:80px" alt=""><span style="font-family:Silkscreen;font-size:10px;padding:2px 6px;background:#ac1717;border:2px solid #000">GREED</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><img src="{{ victimMask }}" style="width:80px" alt=""><span style="font-family:Silkscreen;font-size:10px;padding:2px 6px;background:#353441;border:2px solid #000">PRIDE</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><img src="{{ victimBag }}" style="width:80px" alt=""><span style="font-family:Silkscreen;font-size:10px;padding:2px 6px;background:#353441;border:2px solid #000">SLOTH</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;font-family:Silkscreen;font-size:10px">
+        <span style="padding:2px 6px;border:2px solid #ac1717;color:#ef1a1a">GREED</span><span style="padding:2px 6px;border:2px solid #ac1717;color:#ef1a1a">WRATH</span><span style="padding:2px 6px;border:2px solid #4b4a5a">SLOTH</span><span style="padding:2px 6px;border:2px solid #4b4a5a">PRIDE</span><span style="padding:2px 6px;border:2px solid #4b4a5a">ENVY</span><span style="padding:2px 6px;border:2px solid #4b4a5a">GLUTTONY</span><span style="padding:2px 6px;border:2px solid #4b4a5a">LUST</span>
+      </div>
+      <span style="font-size:13px;color:#b18b8b">Sin tag sits under every victim. Matching sin to trap: red outline on the tag.</span>
+    </div>
+  </div>
+</section>
+
+<section id="s4" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">04 · TRAPS · IDLE / USED</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+    <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #4b4a5a">
+      <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:14px"><span>VERDICT</span><span style="color:#4b4a5a">LETHAL</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-end;height:120px"><img src="{{ pendulum }}" style="width:96px" alt=""><img src="{{ pendulumUsed }}" style="width:96px" alt=""></div>
+      <div style="display:flex;gap:16px;align-items:flex-end"><img src="{{ trapdoor }}" style="width:96px" alt=""><img src="{{ trapdoorUsed }}" style="width:96px" alt=""></div>
+      <span style="font-size:14px;color:#b18b8b">Pendulum, Trapdoor, Sand Cage. 1 Soul + little Blood. Ideal for automation.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #b18b8b">
+      <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:14px"><span>TRIAL</span><span style="color:#b18b8b">SURVIVABLE</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-end;height:120px"><img src="{{ scale }}" style="width:110px" alt=""></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:11px"><span>SURVIVAL</span><span>40%</span></div><div style="height:12px;background:#1b1a1d;border:2px solid #000;display:flex"><div style="width:40%;background:#b18b8b;box-shadow:inset 0 2px 0 #f3d8d8"></div></div></div>
+      <span style="font-size:14px;color:#b18b8b">Scale, Key in Glass, Neck Clock. Death: Soul + much Blood. Survival: a Survivor.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #ac1717">
+      <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:14px"><span>ROULETTE</span><span style="color:#ef1a1a">GAMBLE</span></div>
+      <div style="display:flex;gap:16px;align-items:center;height:120px"><img src="{{ drum }}" style="width:104px" alt=""><div style="display:flex;flex-direction:column;gap:4px;font-family:Silkscreen;font-size:11px"><span>ROUNDS 1 · ×1.2</span><span>ROUNDS 3 · ×2.5</span><span style="color:#ef1a1a">ROUNDS 5 · ×6</span></div></div>
+      <span style="font-size:14px;color:#b18b8b">Drum, Three Vials, Demon's Wheel. Outcome: survive, die, or backfire on your hourglass.</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <span style="font-family:Silkscreen;font-size:14px;color:#b18b8b">BLOOD STAINS · PERSIST ON FLOOR</span>
+    <img src="{{ stain1 }}" style="width:48px" alt=""><img src="{{ stain2 }}" style="width:64px" alt=""><img src="{{ stain3 }}" style="width:72px" alt="">
+  </div>
+</section>
+<section id="s5" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:24px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">05 · ENVELOPES &amp; FATE CARDS</div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="position:relative;width:160px;height:104px;background:#4b4a5a;border:4px solid #000;box-shadow:4px 4px 0 #000;overflow:hidden"><div style="position:absolute;left:-4px;top:-56px;width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-top:110px solid #353441"></div><div style="position:absolute;left:66px;top:36px;width:20px;height:20px;background:#8a6a6c;border:2px solid #000"></div></div>
+      <span style="font-family:Silkscreen;font-size:12px">GREY</span><span style="font-size:13px;color:#b18b8b;display:flex;gap:4px;align-items:center"><img src="{{ blood }}" style="width:10px" alt="">8 · 3 cards · low risk</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="position:relative;width:160px;height:104px;background:#ac1717;border:4px solid #000;box-shadow:4px 4px 0 #000;overflow:hidden"><div style="position:absolute;left:-4px;top:-56px;width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-top:110px solid #6e1719"></div><div style="position:absolute;left:66px;top:36px;width:20px;height:20px;background:#ef1a1a;border:2px solid #000"></div></div>
+      <span style="font-family:Silkscreen;font-size:12px;color:#ef1a1a">RED</span><span style="font-size:13px;color:#b18b8b;display:flex;gap:4px;align-items:center"><img src="{{ blood }}" style="width:10px" alt="">30 · 3 cards · better odds</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="position:relative;width:160px;height:104px;background:#1b1a1d;border:4px solid #4b4a5a;box-shadow:4px 4px 0 #000;overflow:hidden"><div style="position:absolute;left:-4px;top:-56px;width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-top:110px solid #24232a"></div><div style="position:absolute;left:68px;top:38px;width:16px;height:16px;background:#1b1a1d;border:2px solid #ef1a1a"></div></div>
+      <span style="font-family:Silkscreen;font-size:12px">BLACK</span><span style="font-size:13px;color:#b18b8b;display:flex;gap:4px;align-items:center"><img src="{{ hourglass }}" style="width:9px" alt="">3:00 · 1 card · huge risk</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="position:relative;width:160px;height:104px;background:#d8b5b5;border:4px solid #000;box-shadow:4px 4px 0 #000,0 0 0 4px #ac1717;overflow:hidden"><div style="position:absolute;left:-4px;top:-56px;width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-top:110px solid #b18b8b"></div><div style="position:absolute;left:58px;top:28px;width:36px;height:36px;background:#ac1717;border:2px solid #000;box-shadow:inset 0 0 0 4px #ef1a1a;display:flex;align-items:center;justify-content:center"><img src="{{ soul }}" style="width:16px" alt=""></div></div>
+      <span style="font-family:Silkscreen;font-size:12px;color:#ef1a1a">SEALED</span><span style="font-size:13px;color:#b18b8b">Events only · 5 cards · 1 Legendary</span>
+    </div>
+  </div>
+  <div style="font-family:Silkscreen;font-size:14px;color:#b18b8b">FATE CARDS · 7 TYPES ON 7 RARITY FRAMES</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#24232a;border:4px solid #000;box-shadow:inset 0 0 0 4px #4b4a5a,4px 4px 0 #000;padding:10px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#4b4a5a">TIME · INSTANT</div><div style="height:64px;background:#1b1a1d;border:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ hourglass }}" style="width:28px" alt=""></div><div style="font-family:Silkscreen;font-size:18px;color:#f3d8d8">+45 S</div><div style="font-size:11px;color:#b18b8b;line-height:1.2">Sand pours in at once.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#4b4a5a">1 COMMON</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#24232a;border:4px solid #000;box-shadow:inset 0 0 0 4px #8a6a6c,4px 4px 0 #000;padding:10px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#8a6a6c">PARTS · INSTANT</div><div style="height:64px;background:#1b1a1d;border:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ chain }}" style="width:34px" alt=""></div><div style="font-family:Silkscreen;font-size:14px;color:#f3d8d8">2× CHAIN</div><div style="font-size:11px;color:#b18b8b;line-height:1.2">Into the workshop.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#8a6a6c">2 UNCOMMON</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#24232a;border:4px solid #000;box-shadow:inset 0 0 0 4px #b18b8b,4px 4px 0 #000;padding:10px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#b18b8b">SCHEMATIC · PERMANENT</div><div style="height:64px;background:#1b1a1d;border:2px solid #000;display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(0deg,#1b1a1d 0 7px,#24232a 7px 8px),repeating-linear-gradient(90deg,transparent 0 7px,#24232a 7px 8px)"><img src="{{ scale }}" style="width:44px" alt=""></div><div style="font-family:Silkscreen;font-size:14px;color:#f3d8d8">THE SCALE</div><div style="font-size:11px;color:#b18b8b;line-height:1.2">Kept after death.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">3 RARE</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#24232a;border:4px solid #000;box-shadow:inset 0 0 0 4px #d8b5b5,4px 4px 0 #000;padding:10px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#d8b5b5">VICTIM · HAND</div><div style="height:64px;background:#1b1a1d;border:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ victimMask }}" style="width:38px" alt=""></div><div style="font-family:Silkscreen;font-size:12px;color:#f3d8d8">GREEDY BANKER</div><div style="font-size:11px;color:#b18b8b;line-height:1.2">Summon. Blood ×2.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#d8b5b5">4 EPIC</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 4px #ac1717,4px 4px 0 #000;padding:10px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#ac1717">CURSE · INSTANT</div><div style="height:64px;background:#6e1719;border:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ hourglassAlarm }}" style="width:28px" alt=""></div><div style="font-family:Silkscreen;font-size:14px;color:#ef1a1a">2× FALL</div><div style="font-size:11px;color:#b18b8b;line-height:1.2">Sand falls twice as fast for 20 s.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#ac1717">5 MYTHIC</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 4px #ef1a1a,inset 0 0 0 6px #1b1a1d,inset 0 0 0 8px #ac1717,4px 4px 0 #000;padding:12px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:9px;color:#ef1a1a">PACT · HAND</div><div style="height:60px;background:#6e1719;border:2px solid #000;display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(0deg,#6e1719 0 2px,#ac1717 2px 4px)"><img src="{{ blood }}" style="width:24px" alt=""></div><div style="font-family:Silkscreen;font-size:12px;color:#ef1a1a">BLOOD OATH</div><div style="font-size:11px;color:#f3d8d8;line-height:1.2">Next Trial always kills. 3× Blood.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#ef1a1a">6 LEGENDARY</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div style="width:128px;height:192px;box-sizing:border-box;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 4px #f3d8d8,inset 0 0 0 6px #1b1a1d,inset 0 0 0 8px #ef1a1a,0 0 0 4px #ac1717,4px 4px 0 4px #000;padding:12px;display:flex;flex-direction:column;gap:4px;background-image:repeating-linear-gradient(135deg,#1b1a1d 0 6px,#24232a 6px 8px,#6e1719 8px 9px)"><div style="font-family:Silkscreen;font-size:9px;color:#f3d8d8">KEY · PERMANENT</div><div style="height:60px;background:#1b1a1d;border:2px solid #ef1a1a;display:flex;align-items:center;justify-content:center"><img src="{{ cog }}" style="width:30px" alt=""></div><div style="font-family:Silkscreen;font-size:12px;color:#f3d8d8">CHAPEL KEY</div><div style="font-size:11px;color:#f3d8d8;line-height:1.2">Opens the Sacrifice Room.</div></div><span style="font-family:Silkscreen;font-size:10px;color:#f3d8d8">7 DEMONIC · HOLO</span></div>
+  </div>
+  <div style="font-size:15px;color:#b18b8b">Hand: 3 slots for HAND cards. Rarity 7 uses the striped holo pattern; in-engine it scrolls diagonally.</div>
+</section>
+<section id="s6" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">06 · SCREEN: THE CELLAR</div>
+  <div style="overflow-x:auto"><div style="position:relative;width:1280px;height:720px;background:#1b1a1d;border:4px solid {{ hudBorder }};display:flex;overflow:hidden">
+    <div style="position:relative;flex:1;background:#353441;background-image:repeating-linear-gradient(0deg,#353441 0 30px,#2c2b37 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#2c2b37 62px 64px)">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:#24232a;border-top:4px solid #000;background-image:repeating-linear-gradient(90deg,#24232a 0 78px,#1b1a1d 78px 80px)"></div>
+      <div style="position:absolute;left:470px;top:0;width:4px;height:40px;background:#000"></div>
+      <div style="position:absolute;left:462px;top:40px;width:20px;height:16px;background:#f3d8d8;border:2px solid #000;box-shadow:0 0 0 6px rgba(243,216,216,.08),0 0 0 14px rgba(243,216,216,.05)"></div>
+      <sc-if value="{{ showBlood }}" hint-placeholder-val="{{ true }}">
+        <img src="{{ stain2 }}" style="position:absolute;left:120px;bottom:120px;width:72px" alt="">
+        <img src="{{ stain3 }}" style="position:absolute;left:560px;bottom:60px;width:90px" alt="">
+        <img src="{{ stain1 }}" style="position:absolute;left:780px;top:210px;width:40px" alt="">
+      </sc-if>
+      <div style="position:absolute;left:12px;top:12px;display:flex;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="width:120px;height:120px;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 2px #6e1719,4px 4px 0 #000;display:flex;align-items:center;justify-content:center"><img src="{{ demon }}" style="width:104px" alt=""></div>
+          <div style="width:128px;display:flex;flex-direction:column;gap:2px;font-family:Silkscreen;font-size:8px;color:#b18b8b"><div style="display:flex;justify-content:space-between"><span>HUNGRY</span><span>INTRIGUED</span></div><div style="position:relative;height:8px;background:#1b1a1d;border:2px solid #000;background-image:linear-gradient(90deg,#ac1717 0 50%,#4b4a5a 50% 100%)"><div style="position:absolute;left:34%;top:-4px;width:4px;height:12px;background:#f3d8d8;border:1px solid #000"></div></div></div>
+        </div>
+        <div style="display:flex;align-items:center;margin-top:20px">
+          <div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:12px solid #f3d8d8"></div>
+          <div style="background:#f3d8d8;color:#1b1a1d;padding:10px 14px;border:4px solid #000;border-left:none;box-shadow:4px 4px 0 #000;width:440px;display:flex;flex-direction:column;gap:4px"><div style="font-family:Silkscreen;font-size:11px;color:#ac1717">THE DEMON</div><div style="font-size:18px;line-height:1.3;min-height:46px">{{ line }}</div></div>
+        </div>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:200px;display:flex;justify-content:center;gap:16px">
+        <sc-for list="{{ nests }}" as="n" hint-placeholder-count="4">
+          <div style="width:208px;height:260px;box-sizing:border-box;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 4px {{ n.c }},4px 4px 0 #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:10px"><span style="color:{{ n.c }}">{{ n.k }}</span><span style="color:#b18b8b">{{ n.d }}</span></div>
+            <div style="flex:1;position:relative;background:#24232a;border:2px solid #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;gap:4px">
+              <sc-if value="{{ n.has }}" hint-placeholder-val="{{ true }}"><img src="{{ n.img }}" style="width:110px" alt=""></sc-if>
+              <sc-if value="{{ n.hasV }}" hint-placeholder-val="{{ false }}"><img src="{{ n.vimg }}" style="width:48px;position:absolute;right:8px;bottom:8px" alt=""></sc-if>
+              <sc-if value="{{ n.locked }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Silkscreen;font-size:32px;color:#353441;background-image:repeating-linear-gradient(45deg,#24232a 0 8px,#1b1a1d 8px 16px)">+</div></sc-if>
+            </div>
+            <div style="font-family:Silkscreen;font-size:13px;color:#f3d8d8">{{ n.n }}</div>
+            <div style="height:8px;background:#24232a;border:2px solid #000;display:flex"><div style="width:{{ n.w }};background:#b18b8b"></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;bottom:20px;display:flex;gap:16px;align-items:stretch">
+        <div style="flex:1.2;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 2px #353441;padding:8px 10px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">DOOR QUEUE · 3 / 3</span>
+          <div style="display:flex;gap:10px;align-items:flex-end"><img src="{{ victim }}" style="width:40px" alt=""><img src="{{ victimMask }}" style="width:40px" alt=""><img src="{{ victimBag }}" style="width:40px" alt=""></div>
+        </div>
+        <div style="flex:1;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 2px #353441;padding:8px 10px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">HELPERS · 2 / 2</span>
+          <div style="display:flex;gap:10px;align-items:flex-end"><img src="{{ kat }}" style="width:44px" alt=""><img src="{{ confessor }}" style="width:40px" alt=""></div>
+        </div>
+        <div style="flex:1;background:#1b1a1d;border:4px solid #000;box-shadow:inset 0 0 0 2px #353441;padding:8px 10px;display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">HAND · 2 / 3</span>
+          <div style="display:flex;gap:8px"><div style="width:34px;height:50px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #d8b5b5"></div><div style="width:34px;height:50px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #ef1a1a"></div><div style="width:34px;height:50px;border:2px dashed #353441"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="width:320px;flex-shrink:0;background:#24232a;border-left:4px solid #000;display:flex;flex-direction:column">
+      <div style="padding:16px;background:#1b1a1d;border-bottom:4px solid #000;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:14px;align-items:center;padding:12px;background:#353441;border:4px solid #000;box-shadow:inset 0 4px 0 #4b4a5a,inset 0 -4px 0 #24232a">
+          <img src="{{ hg }}" style="width:56px" alt="">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">SAND LEFT</span>
+            <span style="font-family:Silkscreen;font-size:44px;line-height:1;color:{{ timeColor }};text-shadow:3px 3px 0 #000">{{ timeText }}</span>
+            <span style="font-family:Silkscreen;font-size:10px;color:#b18b8b">1 S / S · LIFE 4</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-family:Silkscreen;font-size:13px">
+          <div style="display:flex;gap:6px;align-items:center;padding:4px 6px;background:#24232a;border:2px solid #000"><img src="{{ soul }}" style="width:14px" alt="">6</div>
+          <div style="display:flex;gap:6px;align-items:center;padding:4px 6px;background:#24232a;border:2px solid #000"><img src="{{ blood }}" style="width:12px" alt="">48</div>
+          <div style="display:flex;gap:6px;align-items:center;padding:4px 6px;background:#24232a;border:2px solid #000"><img src="{{ scar }}" style="width:14px" alt="">12</div>
+        </div>
+      </div>
+      <div style="display:flex;padding:12px 12px 0;background:#1b1a1d">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+          <div sc-camel-on-click="{{ t.pick }}" style="flex:1;text-align:center;padding:8px 0;font-family:Silkscreen;font-size:9px;background:{{ t.bg }};color:{{ t.color }};border:2px solid #000;border-bottom-color:{{ t.border }};cursor:pointer">{{ t.label }}</div>
+        </sc-for>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441;cursor:pointer" style-hover="box-shadow:inset 0 0 0 2px #ac1717">
+            <div style="width:48px;height:48px;flex-shrink:0;background:#24232a;border:2px solid #000;display:flex;align-items:center;justify-content:center"><img src="{{ it.img }}" style="width:36px" alt=""></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:11px">{{ it.name }}</span><span style="font-size:12px;color:#b18b8b;line-height:1.2">{{ it.desc }}</span></div>
+            <div style="font-family:Silkscreen;font-size:11px;background:#ac1717;border:2px solid #000;padding:4px 6px">{{ it.price }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div></div>
+  <div style="font-size:15px;color:#b18b8b">Use the Alarm tweak to see the under-30 s state: red sand, red frame. The Blood tweak toggles the limited-gore setting.</div>
+</section>
+<section id="s7" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">07 · SCREEN: BUILD A TRAP</div>
+  <div style="overflow-x:auto"><div style="position:relative;width:1280px;height:720px;background:#1b1a1d;border:4px solid #000;overflow:hidden;background-image:repeating-linear-gradient(45deg,#1b1a1d 0 6px,#201f24 6px 8px)">
+    <div style="position:absolute;top:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:6px 14px;background:#f3d8d8;color:#1b1a1d;border:4px solid #000;font-family:Silkscreen;font-size:14px"><img src="{{ hourglass }}" style="width:14px" alt="">TIME PAUSED · {{ timeText }}</div>
+    <div style="position:absolute;left:80px;right:80px;top:84px;bottom:40px;background:#24232a;border:4px solid #000;box-shadow:inset 0 0 0 2px #353441,6px 6px 0 #000;display:flex;flex-direction:column">
+      <div style="background:#353441;padding:10px 16px;font-family:Silkscreen;font-size:16px;display:flex;justify-content:space-between"><span>NEST 4 · CHOOSE SCHEMATIC</span><span style="color:#ef1a1a">×</span></div>
+      <div style="flex:1;display:grid;grid-template-columns:260px 1fr 300px;gap:16px;padding:16px;min-height:0">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #ef1a1a"><img src="{{ pendulum }}" style="width:40px" alt=""><div style="display:flex;flex-direction:column"><span style="font-family:Silkscreen;font-size:11px">PENDULUM II</span><span style="font-size:12px;color:#4b4a5a">Verdict</span></div></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ trapdoor }}" style="width:40px" alt=""><div style="display:flex;flex-direction:column"><span style="font-family:Silkscreen;font-size:11px">TRAPDOOR I</span><span style="font-size:12px;color:#4b4a5a">Verdict</span></div></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ scale }}" style="width:40px" alt=""><div style="display:flex;flex-direction:column"><span style="font-family:Silkscreen;font-size:11px">THE SCALE I</span><span style="font-size:12px;color:#b18b8b">Trial</span></div></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441"><img src="{{ drum }}" style="width:40px" alt=""><div style="display:flex;flex-direction:column"><span style="font-family:Silkscreen;font-size:11px">THE DRUM I</span><span style="font-size:12px;color:#ac1717">Roulette</span></div></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;border:2px dashed #353441;color:#4b4a5a;font-family:Silkscreen;font-size:11px;min-height:40px">? UNDISCOVERED</div>
+        </div>
+        <div style="position:relative;background:#1b1a1d;border:4px solid #000;display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(0deg,transparent 0 15px,#24232a 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#24232a 15px 16px)">
+          <img src="{{ pendulum }}" style="width:256px" alt="">
+          <div style="position:absolute;left:16px;top:12px;font-family:Silkscreen;font-size:12px;color:#b18b8b">SCHEMATIC · PENDULUM II</div>
+          <div style="position:absolute;left:16px;bottom:12px;display:flex;gap:6px;font-family:Silkscreen;font-size:10px"><span style="padding:2px 6px;border:2px solid #ac1717;color:#ef1a1a">+50% VS WRATH</span><span style="padding:2px 6px;border:2px solid #4b4a5a">LV 2 / 3</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:Silkscreen;font-size:12px;color:#b18b8b">REQUIRED PARTS</span>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000"><img src="{{ chain }}" style="width:28px" alt=""><span style="flex:1;font-family:Silkscreen;font-size:11px">CHAIN</span><span style="font-family:Silkscreen;font-size:12px">4 / 2</span></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #000"><img src="{{ spring }}" style="width:28px" alt=""><span style="flex:1;font-family:Silkscreen;font-size:11px">RUSTY SPRING</span><span style="font-family:Silkscreen;font-size:12px">1 / 1</span></div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px;background:#1b1a1d;border:2px solid #ac1717"><img src="{{ clockwork }}" style="width:28px" alt=""><span style="flex:1;font-family:Silkscreen;font-size:11px">CLOCKWORK</span><span style="font-family:Silkscreen;font-size:12px;color:#ef1a1a">0 / 1</span></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px;background:#1b1a1d;border:2px solid #000;font-size:15px"><span style="color:#b18b8b">Sand cost</span><span style="font-family:Silkscreen">0:35</span><span style="color:#b18b8b">Durability</span><span style="font-family:Silkscreen">6 USES</span><span style="color:#b18b8b">Yield</span><span style="font-family:Silkscreen">1 SOUL · 4 BLOOD</span></div>
+          <div style="margin-top:auto;text-align:center;font-family:Silkscreen;font-size:18px;padding:12px;background:#24232a;color:#8a6a6c;border:4px solid #000">MISSING 1 PART</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section id="s8" style="max-width:1344px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">08 · SCREEN: KILL OR SPARE</div>
+  <div style="overflow-x:auto"><div style="position:relative;width:1280px;height:720px;background:#1b1a1d;border:4px solid #000;overflow:hidden;display:grid;grid-template-columns:1fr 360px">
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#24232a;background-image:radial-gradient(circle at 50% 30%,#353441 0 180px,transparent 181px)">
+      <div style="position:absolute;top:24px;left:24px;display:flex;gap:10px;align-items:center;padding:6px 14px;background:#f3d8d8;color:#1b1a1d;border:4px solid #000;font-family:Silkscreen;font-size:14px"><img src="{{ hourglass }}" style="width:14px" alt="">TIME PAUSED</div>
+      <div style="font-family:Silkscreen;font-size:14px;color:#b18b8b">TRIAL · THE SCALE</div>
+      <div style="display:flex;gap:40px;align-items:flex-end"><img src="{{ victimMask }}" style="width:160px" alt=""><img src="{{ scale }}" style="width:200px" alt=""></div>
+      <div style="display:flex;gap:8px;font-family:Silkscreen;font-size:12px"><span style="padding:4px 8px;background:#ac1717;border:2px solid #000">GLUTTONY</span><span style="padding:4px 8px;border:2px solid #ef1a1a;color:#ef1a1a">SIN MATCH +50% BLOOD</span></div>
+      <div style="max-width:560px;text-align:center;font-size:20px;line-height:1.35;color:#f3d8d8">He must shed his own weight before the pan touches the floor. Ten seconds.</div>
+      <div style="width:520px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:14px"><span style="color:#ef1a1a">DIES 60%</span><span>SURVIVES 40%</span></div>
+        <div style="height:20px;border:4px solid #000;display:flex"><div style="width:60%;background:#ac1717;box-shadow:inset 0 3px 0 #ef1a1a"></div><div style="flex:1;background:#b18b8b;box-shadow:inset 0 3px 0 #f3d8d8"></div></div>
+      </div>
+      <div style="display:flex;gap:16px">
+        <div style="font-family:Silkscreen;font-size:16px;padding:10px 16px;background:#353441;border:4px solid #000;box-shadow:inset 0 4px 0 #4b4a5a,4px 4px 0 #000;cursor:pointer;display:flex;gap:8px;align-items:center">HELP +15% · <img src="{{ hourglass }}" style="width:10px" alt="">0:20</div>
+        <div style="font-family:Silkscreen;font-size:16px;padding:10px 16px;background:#ac1717;border:4px solid #000;box-shadow:inset 0 4px 0 #ef1a1a,4px 4px 0 #000;cursor:pointer;display:flex;gap:8px;align-items:center">HINDER −15% · <img src="{{ blood }}" style="width:10px" alt="">5</div>
+      </div>
+    </div>
+    <div style="background:#1b1a1d;border-left:4px solid #000;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-family:Silkscreen;font-size:14px;color:#b18b8b">PLACE A BET</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="padding:10px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #b18b8b;display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:Silkscreen;font-size:12px">SURVIVES</span><span style="font-family:Silkscreen;font-size:24px;color:#f3d8d8">×2.5</span></div>
+        <div style="padding:10px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #353441;display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:Silkscreen;font-size:12px">DIES</span><span style="font-family:Silkscreen;font-size:24px;color:#b18b8b">×1.6</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#24232a;border:2px solid #000;font-family:Silkscreen;font-size:14px"><span style="color:#b18b8b">STAKE</span><span>− 0:30 +</span></div>
+      <div style="padding:12px;background:#24232a;border:2px solid #000;display:flex;flex-direction:column;gap:8px;font-size:14px">
+        <span style="font-family:Silkscreen;font-size:11px;color:#b18b8b">OUTCOMES</span>
+        <div style="display:flex;gap:8px;align-items:center"><img src="{{ soul }}" style="width:14px" alt=""><img src="{{ blood }}" style="width:12px" alt=""><span>Dies: 1 Soul + 18 Blood</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><img src="{{ confessor }}" style="width:16px" alt=""><span>Survives: Survivor, conversion 0 / 3</span></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f3d8d8;color:#1b1a1d;border:4px solid #000"><img src="{{ demon }}" style="width:40px" alt=""><span style="font-size:14px;line-height:1.3">The odds are true. Whether he is worth it, only you will know.</span></div>
+      <div style="margin-top:auto;text-align:center;font-family:Silkscreen;font-size:20px;padding:14px;background:#ac1717;border:4px solid #000;box-shadow:inset 0 4px 0 #ef1a1a,inset 0 -4px 0 #6e1719,4px 4px 0 #000;cursor:pointer" style-hover="background:#ef1a1a">PULL THE LEVER</div>
+    </div>
+  </div></div>
+</section>
+<section id="s9" style="max-width:1344px;margin:0 auto;padding:32px 32px 80px;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:Silkscreen;font-size:28px;color:#f3d8d8;border-bottom:2px solid #353441;padding-bottom:8px">09 · SCREEN: BETWEEN LIVES</div>
+  <div style="overflow-x:auto"><div style="position:relative;width:1280px;height:720px;background:#1b1a1d;border:4px solid #000;overflow:hidden;display:grid;grid-template-columns:340px 1fr">
+    <div style="background:#24232a;border-right:4px solid #000;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-family:Silkscreen;font-size:12px;color:#b18b8b">LIFE 4 · ENDED</div>
+      <div style="font-family:Silkscreen;font-size:36px;line-height:1;color:#ef1a1a;text-shadow:3px 3px 0 #6e1719">THE SAND RAN OUT</div>
+      <div style="display:flex;gap:12px;align-items:center"><img src="{{ hourglassAlarm }}" style="width:40px" alt=""><img src="{{ demon }}" style="width:72px" alt=""></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:12px;background:#1b1a1d;border:2px solid #000;font-size:15px">
+        <span style="color:#b18b8b">Survived</span><span style="font-family:Silkscreen">7:42</span>
+        <span style="color:#b18b8b">Minutes × 1.5</span><span style="font-family:Silkscreen">11</span>
+        <span style="color:#b18b8b">First convert</span><span style="font-family:Silkscreen">+3</span>
+        <span style="color:#b18b8b">Flawless trap</span><span style="font-family:Silkscreen">+2</span>
+        <span style="font-family:Silkscreen;font-size:13px;color:#ef1a1a;border-top:2px solid #353441;padding-top:8px">SCARS</span><span style="font-family:Silkscreen;font-size:13px;color:#ef1a1a;border-top:2px solid #353441;padding-top:8px;display:flex;gap:6px;align-items:center"><img src="{{ scar }}" style="width:14px" alt="">+16</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-family:Silkscreen;font-size:12px"><span style="display:flex;gap:6px;align-items:center"><img src="{{ years }}" style="width:10px" alt="">YEARS RECLAIMED</span><span>23 / 100</span></div>
+        <div style="height:16px;border:4px solid #000;background:#1b1a1d;display:flex"><div style="width:23%;background:#ac1717;box-shadow:inset 0 3px 0 #ef1a1a"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#1b1a1d;border:2px solid #6e1719">
+        <span style="font-family:Silkscreen;font-size:11px;color:#ef1a1a">LAST CHANCE · USED</span>
+        <span style="font-size:13px;color:#b18b8b">All or nothing at 0:09. Lost: half of this life's Scars.</span>
+      </div>
+      <div style="margin-top:auto;text-align:center;font-family:Silkscreen;font-size:18px;padding:12px;background:#ac1717;border:4px solid #000;box-shadow:inset 0 4px 0 #ef1a1a,inset 0 -4px 0 #6e1719,4px 4px 0 #000;cursor:pointer" style-hover="background:#ef1a1a">BEGIN LIFE 5</div>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:Silkscreen;font-size:18px">PERMANENT PERKS</span><span style="font-family:Silkscreen;font-size:16px;display:flex;gap:8px;align-items:center;padding:6px 10px;background:#24232a;border:2px solid #000"><img src="{{ scar }}" style="width:16px" alt="">28</span></div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;flex:1">
+        <sc-for list="{{ tree }}" as="br" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;background:#24232a;border:2px solid #000"><div style="height:44px;display:flex;align-items:center"><img src="{{ br.img }}" style="width:36px" alt=""></div><span style="font-family:Silkscreen;font-size:10px">{{ br.name }}</span></div>
+            <sc-for list="{{ br.nodes }}" as="nd" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:center;padding:12px 4px;background:{{ nd.bg }};border:2px solid #000;box-shadow:inset 0 0 0 2px {{ nd.bd }};cursor:pointer;min-height:84px;justify-content:center">
+                <span style="font-family:Silkscreen;font-size:9px;text-align:center;color:{{ nd.col }}">{{ nd.t }}</span>
+                <span style="font-family:Silkscreen;font-size:12px;color:{{ nd.col }}">{{ nd.lab }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;padding:12px;background:#24232a;border:2px solid #000;box-shadow:inset 0 0 0 2px #6e1719">
+        <img src="{{ heart }}" style="width:32px" alt="">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:Silkscreen;font-size:12px;color:#ef1a1a">SACRIFICE ROOM · LOCKED</span><span style="font-size:13px;color:#b18b8b">Needs the Chapel key. Give a part of yourself for sand; the wound stays until death.</span></div>
+        <div style="display:flex;gap:6px;font-family:Silkscreen;font-size:10px"><span style="padding:4px 6px;border:2px solid #353441;color:#4b4a5a">FINGER +1:00</span><span style="padding:4px 6px;border:2px solid #353441;color:#4b4a5a">EYE +3:00</span></div>
+      </div>
+    </div>
+  </div></div>
+</section></x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;alarm&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showBlood&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const P={V:'#1b1a1d',v:'#24232a',A:'#353441',a:'#4b4a5a',B:'#f3d8d8',b:'#d8b5b5',F:'#b18b8b',f:'#8a6a6c',R:'#ef1a1a',r:'#ac1717',D:'#6e1719'};
+function spr(rows){const w=Math.max(...rows.map(r=>r.length)),h=rows.length;let s='';rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(P[c])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${P[c]}"/>`}));return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${s}</svg>`);}
+function circ(n,f){const rows=[],c=(n-1)/2;for(let y=0;y<n;y++){let r='';for(let x=0;x<n;x++){const dx=x-c,dy=y-c;r+=f(Math.hypot(dx,dy),Math.atan2(dy,dx),dx,dy)||'.';}rows.push(r);}return rows;}
+const gear=(n,body)=>circ(n,(d,a)=>{const lim=n/2-1.2+(Math.cos(a*8)>0?1:0);if(d>lim)return '.';if(d>lim-1)return 'V';if(d<1.2)return 'V';if(d<2)return body==='F'?'f':'r';return body;});
+const drum=circ(15,(d,a,dx,dy)=>{if(d>7.3)return '.';if(d>6.3)return 'V';for(let k=0;k<6;k++){const ca=k*Math.PI/3-Math.PI/2,cx=Math.cos(ca)*3.7,cy=Math.sin(ca)*3.7,cd=Math.hypot(dx-cx,dy-cy);if(cd<1.1)return k===0?'R':'v';if(cd<1.8)return 'V';}if(d<1)return 'V';return dy<-3?'a':'A';});
+const HG=['VVVVVVVVVVVVVV','VaaaaaaaaaaaaV','VVVVVVVVVVVVVV','.VB........BV.','.VB........BV.','.VBFFFFFFFFBV.','..VBFFFFFFBV..','...VBFFFFBV...','....VBFFBV....','.....VFFV.....','.....VBFV.....','....VB.FBV....','...VB..F.BV...','..VB...F..BV..','.VB....F...BV.','.VB...FFF..BV.','.VB.FFFFFF.BV.','.VBFFFFFFFFBV.','VVVVVVVVVVVVVV','VaaaaaaaaaaaaV','VVVVVVVVVVVVVV'];
+const VIC=['.....VVVVV......','....VFFFFFV.....','...VFFFFFFFV....','...VFVVFVVFV....','...VFVVFVVFV....','...VFFFFFFFV....','...VFFVVVFFV....','...VFFFFFFFV....','....VfVfVfV.....','.....VVVVV......','...VVbbbbbVV....','..VbbbbbbbbbV...','..VbVbbbbbVbV...','..VbVbbbbbVbV...','..VFVbbbbbVFV...','...V.VbVbV.V....','.....VbVbV......','.....VVVVV......'];
+const PEN=['VVVVVVVVVVVVVVVV','VaaaaaaaaaaaaaaV','VVVVVVVaVVVVVVVV','.......VaV......','.......VaV......','.......VaV......','.......VaV......','.......VaV......','....VVVVaVVVV...','..VVaaaaaaaaaVV.','.VaaaAAAAAAaaaV.','VaaAAVVVVVVAAaaV','VaAVV......VVAaV','VVV..........VVV'];
+const S={
+demon:spr(['......VVVVVVVV......','....VVVVVVVVVVVV....','...VVBBBBBBBBBBVV...','...VBBBBBBBBBBBBV...','...VBVVVBBBBVVVBV...','...VBVRVBBBBVRVBV...','...VBVVVBBBBVVVBV...','...VRrRBBBBBBRrRV...','...VrRrBBVVBBrRrV...','..VVAAVVVVVVVVAAVV..','.VaAAaAAAAAAAAaAAaV.','.VAAVAVaVaVaVAVAAV..','VAAAVAVaVaVaVAVAAAV.','VaV.VAAAAAAAAAAV.VaV','VaV..VAAArrAAAV..VaV','VaVV..VVVVVVVV..VVaV','.VaaVVVVVVVVVVVVaaV.','..VVAAAAAAAAAAAAVV..','.VAAAAAAArrAAAAAAAV.','VAAAAAAAArrAAAAAAAAV']),
+hourglass:spr(HG),hourglassAlarm:spr(HG.map(r=>r.replace(/F/g,'R'))),
+soul:spr(['..VVVV..','.VRRRRV.','VRrBBrRV','VRBVVBRV','VRBBBBRV','VRrBBrRV','.VRRRRV.','..VVVV..']),
+blood:spr(['...VV...','..VRRV..','..VRRV..','.VRRRrV.','.VRBRrV.','VRRBRRrV','VRRRRRrV','VrRRRrrV','.VrrrrV.','..VVVV..']),
+scar:spr(['.......VV.','......VRV.','.V.V.VRV..','VBVBVRVB..','.VBVRVBV..','..VRVBVBV.','.VRV.V.V..','VRV.......','VV........']),
+years:spr(['...VV...','..VRRV..','..VRBV..','...VV...','..VVVV..','..VBBV..','..VBBV..','..VBbV..','..VBbV..','.VVBbVV.','VAAAAAAV','VVVVVVVV']),
+spring:spr(['.VVVVVVVV.','VffffffffV','.VVVVVVVV.','VFFFFFFFFV','.VVVVVVVV.','VffffffffV','.VVVVVVVV.','VFFFFFFFFV','.VVVVVVVV.']),
+chain:spr(['.VVV......','VaAaV.....','VA.VVVV...','VaAVaAaV..','.VVVA.AV..','...VaAVVV.','.....VaAaV','.....VA.AV','.....VaAaV','......VVV.']),
+wire:spr(['V...V...V...','.V.V.V.V.V..','aaaaaaaaaaaa','AAAAAAAAAAAA','.V.V.V.V.V..','V...V...V...']),
+clockwork:spr(gear(12,'F')),cog:spr(gear(12,'R')),
+vial:spr(['...VVV....','...VaV....','...VBV....','..VBBBV...','.VBDDDBV..','VBDrrrDBV.','VBrrBrrBV.','VBrrrrrBV.','.VBBBBBV..','..VVVVV...']),
+heart:spr(['.VV...VV..','VrRV.VRrV.','VRRRVRRRV.','VRaRRRaRV.','VRRAaARRV.','.VRRaRRV..','..VRRRV...','...VRV....','....V.....']),
+victim:spr(VIC),victimMask:spr(VIC.map((r,y)=>y<9?r.replace(/F/g,'B'):r)),victimBag:spr(VIC.map((r,y)=>y<9?r.replace(/F/g,'f'):r)),
+kat:spr(['....VVVVVV.......','...VVVVVVVV......','...VVRVVRVV......','...VVVVVVVV......','....VVVVVV.......','..VVFFFFFFVV..VV.','.VFFFFFFFFFFV.VaV','.VFFVFFFFVFFVVaaV','.VFFFFFFFFFFVVaV.','.VFFFFFFFFFFV.Vf.','..VVAAAAAAVV..Vf.','..VAAAAAAAAV..Vf.','..VAAVVVVAAV..Vf.','..VAV....VAV.....','..VVV....VVV.....']),
+confessor:spr(['.....VVVV.......','....VAAAAV......','...VAAVVAAV.....','...VAVBBVAV.....','...VAVBBVAV.....','...VAAVVAAV..V..','..VAAAAAAAAV.RV.','..VAAAaaAAAV.BV.','.VAAAaBBaAAAVBV.','.VAAAaBBaAAAVBV.','.VAAAAaaAAAAVVV.','.VAAAAAAAAAAV...','VAAAAAAAAAAAAV..','VVVVVVVVVVVVVV..']),
+pendulum:spr(PEN),pendulumUsed:spr(PEN.map((r,y)=>y>=10?r.replace(/A/g,'R').replace(/a/g,'r'):r).concat(['...R......r..R..','..........R.....'])),
+trapdoor:spr(['VVVVVVVVVVVVVVVV','VAAAAAAVVAAAAAAV','VAaaaaAVVAaaaaAV','VAaVVaAVVAaVVaAV','VAaaaaAVVAaaaaAV','VAAAAAAVVAAAAAAV','VVVVVVVVVVVVVVVV']),
+trapdoorUsed:spr(['VVVVVVVVVVVVVVVV','VAVVVVVVVVVVVVAV','VAVvvvvvvvvvvVAV','VAVvvRRvvvvrvVAV','VAVvrRRDvvvvvVAV','VAVVVVVVVVVVVVAV','VVVVVVVVVVVVVVVV']),
+drum:spr(drum),
+scale:spr(['.......VV........','.......Va........','VVVVVVVVaVVVVVVVV','.V.....Va.....V..','.V.....Va.....V..','V.V....Va....V.V.','VVVVV..Va...VVVVV','VBBBV..Va...VFFFV','.VVV..VaaV...VVV.','.....VaaaaV......','....VVVVVVVV.....']),
+stain1:spr(['..rr....','.rRRr.r.','rRRRRr..','.rRRRRr.','..rRRr..','....r..r']),
+stain2:spr(['r....r...','.r..rr..r','..rRRRr..','.rRRRRRr.','rRRRDRRRr','.rRRRRRr.','..rRRRr.r','.r..r....','r......r.']),
+stain3:spr(['.DDDD.....','DrrrrD....','DrrrrrDDD.','.DrrrrrrrD','..DDDrrrD.','.....DDD..'])
+};
+const SHOP={
+TRAPS:[['pendulum','PENDULUM I','Verdict · 2 chain, 1 spring','0:20'],['trapdoor','TRAPDOOR','Verdict · 3 chain','0:15'],['scale','THE SCALE','Trial · gluttony +50%','0:40'],['drum','THE DRUM','Roulette · 1 clockwork','1:10']],
+ENVELOPES:[['blood','GREY ENVELOPE','3 cards, mostly parts','8 B'],['blood','RED ENVELOPE','3 cards, rare odds up','30 B'],['hourglass','BLACK ENVELOPE','1 card, all or nothing','3:00']],
+DEMON:[['soul','SELL A SOUL','+40 s of sand','1 S'],['clockwork','THE CHUTE','Parts drop in 2:00','0:30'],['drum','PLAY WITH ME','Three covered vials','?']],
+HELPERS:[['kat','EXECUTIONER','Runs Verdicts · 2 B / min','—'],['confessor','CONFESSOR','Guides Trials · 3 s / min','—']]};
+const NESTS=[{t:'pendulumUsed',n:'PENDULUM',k:'VERDICT',c:'#4b4a5a',d:'3 / 5',w:'60%',v:'victimBag'},{t:'scale',n:'THE SCALE',k:'TRIAL',c:'#b18b8b',d:'5 / 5',w:'100%',v:'victimMask'},{t:'drum',n:'THE DRUM',k:'ROULETTE',c:'#ac1717',d:'1 / 5',w:'20%',v:''},{t:'',n:'LOCKED',k:'+1 NEST',c:'#24232a',d:'',w:'0%',v:''}];
+const TREE=[['HOURGLASS','hourglass',['+30 S START','SLOWER FALL','LONGER PAUSE'],[5,12,20],2],['TRAPS','pendulum',['+1 NEST','DURABILITY +2','CHEAPER BUILD'],[8,15,25],1],['VICTIMS','victim',['+1 IN QUEUE','SIN VISIBLE','RICHER DAMNED'],[6,14,22],1],['HELPERS','confessor',['+1 HELPER','FASTER CONVERT','1 STAYS'],[10,18,40],0],['ENVELOPES','blood',['CHEAPER','+1 HAND','FEWER CURSES'],[6,12,20],0],['GAMBLE','drum',['BETTER ODDS','FREE REROLL','LUCK +1'],[8,16,30],0],['KEYS','cog',['WORKSHOP','CHAPEL','ARCHIVE'],[15,30,50],0]];
+const LINES=['Every grain you spend was once a year of yours. Spend them on someone else.','You may save him. Mercy costs sand. So does everything.','The scale is honest. Only my words are not.','Under thirty seconds, men become very creative.'];
+class Component extends DCLogic{
+state={sand:167,i:0,c:0,tab:'TRAPS'};
+componentDidMount(){this.iv=setInterval(()=>this.setState(s=>{let c=s.c+2,i=s.i;if(c>LINES[i].length+40){c=0;i=(i+1)%LINES.length;}return{c,i};}),120);this.iv2=setInterval(()=>this.setState(s=>({sand:s.sand<=31?167:s.sand-1})),1000);}
+componentWillUnmount(){clearInterval(this.iv);clearInterval(this.iv2);}
+renderVals(){const al=!!this.props.alarm;const t=al?24:this.state.sand;const ts=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const tabs=Object.keys(SHOP).map(k=>{const on=k===this.state.tab;return{label:k,bg:on?'#24232a':'#1b1a1d',color:on?'#ef1a1a':'#8a6a6c',border:on?'#24232a':'#000',pick:()=>this.setState({tab:k})};});
+const items=SHOP[this.state.tab].map(([s,n,d,p])=>({img:S[s],name:n,desc:d,price:p}));
+const nests=NESTS.map(x=>({...x,img:x.t?S[x.t]:'',has:!!x.t,locked:!x.t,vimg:x.v?S[x.v]:'',hasV:!!x.v}));
+const tree=TREE.map(([n,ic,nodes,costs,own])=>({name:n,img:S[ic],nodes:nodes.map((t,i)=>({t,cost:costs[i],bg:i<own?'#ac1717':i===own?'#24232a':'#1b1a1d',bd:i<own?'#ef1a1a':i===own?'#b18b8b':'#353441',col:i<own?'#f3d8d8':i===own?'#f3d8d8':'#4b4a5a',lab:i<own?'OWNED':costs[i]}))}));
+return{...S,tabs,items,nests,tree,timeText:ts,hg:al?S.hourglassAlarm:S.hourglass,timeColor:al?'#ef1a1a':'#f3d8d8',hudBorder:al?'#ef1a1a':'#000',showBlood:this.props.showBlood??true,line:LINES[this.state.i].slice(0,this.state.c)||'…'};}}
+</script>
+
+
+<div id="__claude_design_branding"><style>#__claude_design_branding{position:fixed;right:16px;bottom:16px;z-index:2147483646;display:flex;align-items:center;gap:7px;height:30px;padding:0 5px 0 10px;border-radius:999px;font-family:"Anthropic Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12.5px;font-weight:400;line-height:1;letter-spacing:normal;text-transform:none;color:#141413;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(31,30,29,.14),0 2px 10px rgba(0,0,0,.09)}
+#__claude_design_branding *{box-sizing:border-box;margin:0}
+#__claude_design_branding a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#__claude_design_branding a:hover span{text-decoration:underline}
+#__claude_design_branding svg{flex:none}
+#__claude_design_branding a svg{color:#D97757}
+#__claude_design_branding button{width:20px;height:20px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:currentColor;opacity:.55;border:0;background:none;cursor:pointer;flex:none;font:inherit;transition:opacity .14s}
+#__claude_design_branding button:hover{opacity:1;background:rgba(127,127,127,.22)}
+@media print{#__claude_design_branding{display:none}}</style><a href="https://claude.com/product/design" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.99902 0C15.5258 0.000170936 19.999 4.50643 19.999 10.0547C19.999 11.7656 19.5863 12.9976 18.7861 13.8203C17.9924 14.6362 16.9465 14.9138 15.9854 15.0078C15.05 15.0993 14.0097 15.0262 13.2549 15.0186C12.8524 15.0145 12.5177 15.0267 12.2441 15.0703C11.9682 15.1144 11.8143 15.1813 11.7305 15.2432C11.4745 15.4322 11.3353 15.7121 11.2656 16.1602C11.2303 16.3875 11.2168 16.6362 11.209 16.9131C11.2017 17.1715 11.1986 17.4893 11.1807 17.7705C11.1469 18.2975 11.0495 19.0865 10.4199 19.5908C9.7846 20.0996 8.88652 20.1057 7.85449 19.877C7.36399 19.7682 6.88652 19.6232 6.42578 19.4453C2.66989 17.9949 0.000187748 14.3414 0 10.0547C0 4.50643 4.47223 0.000171048 9.99902 0ZM9.99902 1.60547C5.36781 1.60564 1.60547 5.38391 1.60547 10.0547C1.60566 13.6582 3.84823 16.7296 7.00391 17.9482C7.39027 18.0974 7.79085 18.2184 8.20215 18.3096C9.1375 18.5169 9.384 18.3633 9.41602 18.3379C9.4524 18.3087 9.54558 18.1915 9.5791 17.668C9.5947 17.4239 9.59473 17.1786 9.60352 16.8672C9.61179 16.5742 9.62831 16.2435 9.67969 15.9131C9.78359 15.2455 10.0474 14.4906 10.7764 13.9521C11.1479 13.6778 11.5842 13.5493 11.9912 13.4844C12.4007 13.4191 12.8434 13.4088 13.2705 13.4131C14.1753 13.4222 15.0071 13.4905 15.8291 13.4102C16.6257 13.3322 17.2249 13.1235 17.6357 12.7012C18.0401 12.2855 18.3935 11.5261 18.3936 10.0547C18.3936 5.38391 14.6302 1.60564 9.99902 1.60547ZM5.11621 9.86719C5.86386 9.91468 6.45486 10.5348 6.45508 11.2939C6.45506 12.0838 5.81519 12.7245 5.02539 12.7246C4.28481 12.7246 3.67573 12.1617 3.60254 11.4404L3.59473 11.2939L3.60156 11.1533C3.66942 10.4596 4.23282 9.91186 4.93359 9.86719H5.11621ZM14.9814 7.19141C15.729 7.23889 16.3199 7.85919 16.3203 8.61816C16.3203 9.40801 15.6804 10.0487 14.8906 10.0488C14.1501 10.0487 13.5409 9.48586 13.4678 8.76465L13.46 8.61816L13.4668 8.47754C13.5348 7.78403 14.0983 7.23618 14.7988 7.19141H14.9814ZM6.4541 4.93457C7.20161 4.9822 7.79275 5.60231 7.79297 6.36133C7.79288 7.151 7.15291 7.7917 6.36328 7.79199C5.62274 7.79199 5.01369 7.22903 4.94043 6.50781L4.93262 6.36133L4.93945 6.2207C5.00731 5.52698 5.5707 4.97922 6.27148 4.93457H6.4541ZM11.3867 3.59668C12.1343 3.64419 12.7253 4.26436 12.7256 5.02344C12.7256 5.81326 12.0857 6.45393 11.2959 6.4541C10.5553 6.4541 9.94622 5.89123 9.87305 5.16992L9.86523 5.02344L9.87207 4.88281C9.93996 4.18912 10.5033 3.64133 11.2041 3.59668H11.3867Z"></path></svg><span>Made with Claude Design</span></a><button type="button" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button></div></body></html>
