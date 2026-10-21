@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Balance" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/balance.gd" id="1_balance"]
+
+[resource]
+script = ExtResource("1_balance")
+start_sand = 180.0
+sand_rate = 1.0
+alarm_threshold = 30.0
+time_mult_min = 0.0
+time_mult_max = 3.0
+debug_sand_step = 60.0
+start_nests = 1.0
+queue_size = 1.0
+scar_mult = 1.5
+sin_match_blood = 0.5
+sin_match_survival = 0.2
+years_goal = 100.0

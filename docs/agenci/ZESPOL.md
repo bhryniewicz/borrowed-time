@@ -28,6 +28,8 @@ Agent zmienia tylko pliki ze swojej domeny. Potrzebuje zmiany gdzie indziej → 
 | `tools/` (poza wyjątkiem P-008), `.claude/`, `project.godot`, `addons/` | Reżyser (zmiany tylko za zgodą autora) |
 | `CLAUDE.md`, `docs/PLAN_IMPLEMENTACJI.md`, `docs/STYL_GRAFICZNY.md`, `design/` | Autor (agenci tylko czytają; propozycje zmian w `DECYZJE.md`) |
 
+`tests/scenes/` (sceny do zrzutów i regresji wizualnej, bez prefiksu `test_`) to folder wspólny: Grafik i Mechanik mogą tam dodawać sceny; `tests/unit/` należy do Mechanika.
+
 Teksty interfejsu (wiersze bez prefiksu zawartości) w `localization/strings.csv` dopisuje agent, który dodaje dany element: Mechanik dla komunikatów systemów, Grafik dla etykiet ekranów.
 
 ## Kontrakty między domenami

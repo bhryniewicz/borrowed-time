@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/scenes/hud_shot.gd" id="1_shot"]
+[ext_resource type="PackedScene" path="res://scenes/main/cellar.tscn" id="2_cellar"]
+
+[node name="HudShot" type="Node"]
+script = ExtResource("1_shot")
+mode = "pause"
+
+[node name="Cellar" parent="." instance=ExtResource("2_cellar")]
