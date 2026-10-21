@@ -52,4 +52,4 @@ Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zakt
 
 ## Bieżący status
 
-Faza: koncepcja + plansza stylu gotowe, kodu brak. **Następny krok: M0** z `docs/PLAN_IMPLEMENTACJI.md`.
+Faza: **M0 gotowe** (szkielet projektu, Godot 4.7.2). **Następny krok: M1** z `docs/PLAN_IMPLEMENTACJI.md`.

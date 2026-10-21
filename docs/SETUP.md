@@ -1,7 +1,7 @@
 # Setup – narzędzia i pierwsze uruchomienie
 
 ## Instalacja
-1. **Godot 4.x** (wersja standardowa, nie .NET) – godotengine.org. Najlepiej najnowsza stabilna 4.x; zapisz numer wersji w tym pliku po instalacji.
+1. **Godot 4.x** (wersja standardowa, nie .NET) – godotengine.org. Najlepiej najnowsza stabilna 4.x; zapisz numer wersji w tym pliku po instalacji. **Używana wersja: 4.7.2.stable.**
 2. **VS Code** + rozszerzenie **godot-tools** (Editor Settings → Text Editor → External: użyj VS Code; w VS Code ustaw ścieżkę do Godota).
 3. **Claude Code** w VS Code (rozszerzenie) albo w terminalu w folderze projektu.
 4. **Git** (+ GitHub jako kopia). W `.gitignore` wpisz `.godot/`; pliki `*.import` commitujemy.
