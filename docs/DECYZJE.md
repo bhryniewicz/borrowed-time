@@ -63,4 +63,8 @@ Otwarte pytania z `docs/KONCEPT.md` §11, z rekomendacjami z dokumentu (w danych
 - P-009 · 2026-10-21 · Reżyser: zakładki sklepu w Piwnicy jako siatka 2×2 (przy Silkscreen 8 px cztery zakładki nie mieszczą się w 144 px w jednym rzędzie, jak na planszy 06).
 - P-010 · 2026-10-21 · Reżyser: Pokój Ofiary i perk „Okaleczony zysk” – czekają na decyzję o Pokoju Ofiary (KONCEPT §10, PLAN M8).
 
+- P-011 · 2026-10-21 · Grafik/Reżyser: wygląd pauzy w HUD – czas przygaszony do SAND, zamiast tempa napis „PAUZA” (wdrożone w M1, `docs/grafika/ekrany/cellar_hud.md`). Alternatywa: „PAUZA · ŻYCIE n”.
+- P-012 · 2026-10-21 · Grafik: puls alarmu – ramka HUD miga ALARM ↔ BLOOD co 0,25 s, czas stale ALARM (wdrożone). Alternatywa: ramka widoczna/ukryta.
+- P-013 · 2026-10-21 · Mechanik (M1): rozstrzygnięcia klepsydry – piasek przycinany do 0 (bez długu), `life_ended` raz i od razu także w pauzie, źródło prawdy `Hourglass.sand`, F1–F3 tylko w debug, mnożnik czasu 0–3, czasy modyfikatorów liczone w sekundach gry bez pauz (`docs/mechaniki/hourglass.md`).
+
 Agenci mogą pracować na rekomendacjach, ale muszą oznaczyć to w raporcie („zakładam P-001”).

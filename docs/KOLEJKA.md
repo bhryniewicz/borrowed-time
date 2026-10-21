@@ -26,6 +26,18 @@ Po co: ekran Między życiami (M5).
 Kontrakt: `art/src/icon_perk_zapas_piasku.json`.
 Blokuje: nie.
 
+### Q-003 · od: grafik → do: mechanik · 2026-10-21
+Potrzeba: sygnały zmiany zasobów w `Events`: `souls_changed(souls: int)`, `blood_changed(blood: int)`, `scars_changed(scars: int)` (albo jeden `resources_changed`).
+Po co: liczniki Dusze/Krew/Blizny w HUD piwnicy (`scripts/ui/cellar.gd`, `docs/grafika/ekrany/cellar_hud.md`); dziś odświeżane tylko przy starcie i zmianie stanu HUD (`# TODO(Q-003)`).
+Kontrakt: emisja przy każdej zmianie `Run.souls`, `Run.blood`, `Meta.scars`; wpis w `docs/mechaniki/API.md`.
+Blokuje: nie (w M1 wartości stoją na 0).
+
+### Q-004 · od: reżyser → do: grafik · 2026-10-21
+Potrzeba: polskie litery w etykietach Silkscreen 8 px. Silkscreen ma z polskich tylko „Ó”; reszta idzie z fallbacku Pixelify Sans, w którym przy 8 px nie widać kropki nad „Ż” („ŻYCIE” wygląda jak „ZYCIE”).
+Po co: AC M0 (polskie znaki w nagłówkach) i czytelność PL w całym UI.
+Kontrakt: propozycja rozwiązania dla autora (np. własne glify ą ć ę ł ń ś ź ż w Silkscreen jako FontFile z dodatkowymi glifami / bitmap font, albo Pixelify Bold dla etykiet PL) – bez zmiany Theme przed decyzją.
+Blokuje: nie.
+
 ## Zamknięte
 
 (brak)

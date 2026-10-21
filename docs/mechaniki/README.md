@@ -4,4 +4,4 @@ Właściciel: Mechanik. Jeden plik na mechanikę: `<id>.md` (id ze słownika), s
 
 | Plik | Mechanika | Kamień | Status |
 | --- | --- | --- | --- |
-| (brak) | | | |
+| `hourglass.md` | Klepsydra: piasek, pauzy, mnożniki czasowe, alarm, koniec życia | M1 | zaimplementowana |
