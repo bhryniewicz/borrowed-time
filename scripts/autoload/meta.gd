@@ -1,204 +1,114 @@
-# Stan trwaly miedzy zyciami: Blizny, Lata, perki, schematy, klucze, Kronika, pomocnicy przechodzacy dalej.
-# Zapis do pliku: Save (to_dict / from_dict, user://save.json). Rozliczenie zycia: LifeSystem.settle_life().
+# Stan trwaly (miedzy zyciami). to_dict()/load_from_dict() symetryczne (wym. 8): --meta=plik.json w symulacji.
+# Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
 extends Node
 
-var scars: int = 0:
-	set(value):
-		scars = value
-		Events.scars_changed.emit(scars)
-var years: int = 0:
-	set(value):
-		years = maxi(value, 0)
-		Events.years_changed.emit(years)
-var lives: int = 0
-## Kupione perki (PerkDef.id), w kolejnosci zakupu. Dopisuje LifeSystem.buy_perk.
-var perks: Array[StringName] = []
-## Pomocnicy przechodzacy do nastepnego zycia (stat helpers_kept): {"helper", "sin", "look"}. Ustawia LifeSystem.settle_life.
-var kept_helpers: Array[Dictionary] = []
-## Odkryte schematy (oprocz starter) – czyta TrapSystem.available_schematics(). Dopisuje unlock_schematic.
-var schematics: Array[StringName] = []
-## Klucze (Karta Klucza, M4); dzialanie – M8.
-var keys: Array[StringName] = []
-## Kronika: kazda karta, ktora kiedykolwiek wylosowano (bez powtorzen, w kolejnosci odkrycia).
-var chronicle: Array[StringName] = []
-## M6 Konstruktor: cel auto-budowy gniazda (nest_id -> SchematicDef.id). Zmienia AutomationSystem.set_auto_build.
-var auto_build: Dictionary[int, StringName] = {}
-## M6 Warsztat: przelacznik gracza wl./wyl. (wylaczony nie wyrabia czesci, Krew zostaje na Koperty).
-## Zmienia AutomationSystem.set_workshop_enabled. Domyslnie wlaczony (stare zapisy bez klucza tez).
-var workshop_enabled: bool = true
-var stats: Dictionary = {}
-## M9: obejrzane samouczki (TutorialDef.id) – kazdy pokazuje sie raz. Dopisuje TutorialSystem.dismiss.
-var tutorials_seen: Array[StringName] = []
-## M9: „pomin samouczki" – zaden dymek sie nie pokazuje. Zmienia TutorialSystem.skip_all / set_skipped.
-var tutorials_skipped: bool = false
+const SCHEMA_VERSION := 1
+const DEFAULT_CHARACTER: StringName = &"condemned"
+const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s"]
+
+var scars: int = 0
+var lives_played: int = 0
+var perks_owned: Array[StringName] = []
+## id perka -> Blizny zaplacone (cena w chwili zakupu).
+var perks_paid: Dictionary = {}
+var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
+var character_goals: Dictionary = {}
+var machines_known: Array[StringName] = []
+var tutorial_flags: Dictionary = {}
+var circle_unlocked: int = 1
+var totals: Dictionary = {}
 
 
-## Numer biezacego zycia (1 = pierwsze); lives = zycia zakonczone.
-func current_life() -> int:
-	return lives + 1
+func _init() -> void:
+	reset()
 
 
-## Misja wypelniona (Lata >= years_goal). Lata licza sie dalej ponad cel (ROBOCZE).
-func is_mission_complete() -> bool:
-	return years >= int(Run.stat(&"years_goal"))
+func reset() -> void:
+	scars = 0
+	lives_played = 0
+	perks_owned = []
+	perks_paid = {}
+	characters_unlocked = [DEFAULT_CHARACTER]
+	character_goals = {}
+	machines_known = []
+	tutorial_flags = {}
+	circle_unlocked = 1
+	totals = {}
+	for key in TOTALS_KEYS:
+		totals[key] = 0
 
 
-# --- Perki (M5) ---
-
-func owns_perk(perk_id: StringName) -> bool:
-	return perks.has(perk_id)
-
-
-## Zapisuje perk na stale; false, gdy juz byl. Bez kosztu – Blizny odejmuje LifeSystem.buy_perk.
-func add_perk(perk_id: StringName) -> bool:
-	if perk_id == &"" or perks.has(perk_id):
-		return false
-	perks.append(perk_id)
-	return true
-
-
-# --- Schematy, klucze, Kronika (M4) ---
-
-## Odblokowuje schemat na stale; false, gdy juz byl. Emituje schematic_unlocked.
-func unlock_schematic(schematic_id: StringName) -> bool:
-	if schematic_id == &"" or schematics.has(schematic_id):
-		return false
-	schematics.append(schematic_id)
-	Events.schematic_unlocked.emit(schematic_id)
-	return true
-
-
-func has_schematic(schematic_id: StringName) -> bool:
-	return schematics.has(schematic_id)
-
-
-## Zapisuje klucz na stale; false, gdy juz byl. Emituje key_unlocked.
-func add_key(key_id: StringName) -> bool:
-	if key_id == &"" or keys.has(key_id):
-		return false
-	keys.append(key_id)
-	Events.key_unlocked.emit(key_id)
-	return true
-
-
-func has_key(key_id: StringName) -> bool:
-	return keys.has(key_id)
-
-
-## Wpis do Kroniki; false, gdy karta juz w niej jest. Emituje chronicle_changed tylko dla nowej.
-func record_card(card_id: StringName) -> bool:
-	if card_id == &"" or chronicle.has(card_id):
-		return false
-	chronicle.append(card_id)
-	Events.chronicle_changed.emit(card_id)
-	return true
-
-
-func in_chronicle(card_id: StringName) -> bool:
-	return chronicle.has(card_id)
-
-
-## M9: samouczek juz obejrzany.
-func has_seen_tutorial(tutorial_id: StringName) -> bool:
-	return tutorials_seen.has(tutorial_id)
-
-
-## M9: oznacza samouczek jako obejrzany; false, gdy juz byl.
-func mark_tutorial_seen(tutorial_id: StringName) -> bool:
-	if tutorial_id == &"" or tutorials_seen.has(tutorial_id):
-		return false
-	tutorials_seen.append(tutorial_id)
-	return true
-
-
-# --- Serializacja (Save) ---
-
+## Tylko typy JSON (StringName -> String), klucze w stalej kolejnosci.
 func to_dict() -> Dictionary:
 	return {
+		"schema": SCHEMA_VERSION,
 		"scars": scars,
-		"years": years,
-		"lives": lives,
-		"perks": _to_strings(perks),
-		"schematics": _to_strings(schematics),
-		"keys": _to_strings(keys),
-		"chronicle": _to_strings(chronicle),
-		"kept_helpers": _helpers_to_json(kept_helpers),
-		"auto_build": _auto_build_to_json(auto_build),
-		"workshop_enabled": workshop_enabled,
-		"stats": stats.duplicate(true),
-		"tutorials_seen": _to_strings(tutorials_seen),
-		"tutorials_skipped": tutorials_skipped,
+		"lives_played": lives_played,
+		"perks_owned": _names_to_strings(perks_owned),
+		"perks_paid": perks_paid.duplicate(true),
+		"characters_unlocked": _names_to_strings(characters_unlocked),
+		"character_goals": character_goals.duplicate(true),
+		"machines_known": _names_to_strings(machines_known),
+		"tutorial_flags": tutorial_flags.duplicate(true),
+		"circle_unlocked": circle_unlocked,
+		"totals": totals.duplicate(true),
 	}
 
 
-func from_dict(d: Dictionary) -> void:
-	scars = int(d.get("scars", 0))
-	years = int(d.get("years", 0))
-	lives = int(d.get("lives", 0))
-	perks = _to_names(d.get("perks", []))
-	schematics = _to_names(d.get("schematics", []))
-	keys = _to_names(d.get("keys", []))
-	chronicle = _to_names(d.get("chronicle", []))
-	kept_helpers = _helpers_from_json(d.get("kept_helpers", []))
-	auto_build = _auto_build_from_json(d.get("auto_build", {}))
-	workshop_enabled = bool(d.get("workshop_enabled", true))
-	var s: Variant = d.get("stats", {})
-	stats = (s as Dictionary).duplicate(true) if s is Dictionary else {}
-	tutorials_seen = _to_names(d.get("tutorials_seen", []))
-	tutorials_skipped = bool(d.get("tutorials_skipped", false))
+## Wczytuje stan z slownika (np. z JSON – liczby jako float sa rzutowane). Brakujace pola = wartosci swiezego konta.
+func load_from_dict(d: Dictionary) -> void:
+	reset()
+	scars = int(d.get("scars", scars))
+	lives_played = int(d.get("lives_played", lives_played))
+	perks_owned = _strings_to_names(d.get("perks_owned", []))
+	perks_paid = {}
+	var paid: Variant = d.get("perks_paid", {})
+	if paid is Dictionary:
+		for key: Variant in paid:
+			perks_paid[str(key)] = int(paid[key])
+	var chars := _strings_to_names(d.get("characters_unlocked", [String(DEFAULT_CHARACTER)]))
+	characters_unlocked = chars if not chars.is_empty() else [DEFAULT_CHARACTER]
+	var goals: Variant = d.get("character_goals", {})
+	character_goals = (goals as Dictionary).duplicate(true) if goals is Dictionary else {}
+	machines_known = _strings_to_names(d.get("machines_known", []))
+	tutorial_flags = {}
+	var flags: Variant = d.get("tutorial_flags", {})
+	if flags is Dictionary:
+		for key: Variant in flags:
+			tutorial_flags[str(key)] = bool(flags[key])
+	circle_unlocked = maxi(1, int(d.get("circle_unlocked", circle_unlocked)))
+	var t: Variant = d.get("totals", {})
+	if t is Dictionary:
+		for key: Variant in t:
+			totals[str(key)] = int(t[key])
 
 
-## Czysty stan trwaly (nowa gra / testy).
-func reset() -> void:
-	from_dict({})
+## Wczytuje Meta z pliku JSON (--meta=plik.json). Akceptuje sam slownik Meta albo zapis {"meta": {...}}.
+func load_from_file(file_path: String) -> bool:
+	if not FileAccess.file_exists(file_path):
+		push_error("Meta: brak pliku %s" % file_path)
+		return false
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(file_path))
+	if not parsed is Dictionary:
+		push_error("Meta: %s nie jest obiektem JSON" % file_path)
+		return false
+	var d: Dictionary = parsed
+	if d.has("meta") and d["meta"] is Dictionary:
+		d = d["meta"]
+	load_from_dict(d)
+	return true
 
 
-static func _to_strings(arr: Array[StringName]) -> Array:
+static func _names_to_strings(arr: Array[StringName]) -> Array:
 	var out: Array = []
-	for v in arr:
-		out.append(String(v))
+	for n in arr:
+		out.append(String(n))
 	return out
 
 
-static func _to_names(arr: Variant) -> Array[StringName]:
+static func _strings_to_names(v: Variant) -> Array[StringName]:
 	var out: Array[StringName] = []
-	if arr is Array:
-		for v: Variant in arr:
-			var n := StringName(str(v))
-			if n != &"" and not out.has(n):
-				out.append(n)
-	return out
-
-
-static func _helpers_to_json(arr: Array[Dictionary]) -> Array:
-	var out: Array = []
-	for h in arr:
-		out.append({"helper": String(h.get("helper", &"")), "sin": String(h.get("sin", &"")), "look": int(h.get("look", 0))})
-	return out
-
-
-static func _helpers_from_json(arr: Variant) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	if arr is Array:
-		for v: Variant in arr:
-			if v is Dictionary and str((v as Dictionary).get("helper", "")) != "":
-				var d := v as Dictionary
-				out.append({"helper": StringName(str(d.get("helper"))), "sin": StringName(str(d.get("sin", ""))), "look": int(d.get("look", 0))})
-	return out
-
-
-static func _auto_build_to_json(d: Dictionary[int, StringName]) -> Dictionary:
-	var out := {}
-	for nest_id: int in d:
-		out[str(nest_id)] = String(d[nest_id])
-	return out
-
-
-static func _auto_build_from_json(v: Variant) -> Dictionary[int, StringName]:
-	var out: Dictionary[int, StringName] = {}
-	if v is Dictionary:
-		for k: Variant in (v as Dictionary):
-			var sid := StringName(str((v as Dictionary)[k]))
-			if str(k).is_valid_int() and sid != &"":
-				out[int(str(k))] = sid
+	if v is Array:
+		for s: Variant in v:
+			out.append(StringName(str(s)))
 	return out

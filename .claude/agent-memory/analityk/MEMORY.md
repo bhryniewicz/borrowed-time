@@ -1,1 +1,1 @@
-- [Stan po pivocie](stan-po-pivocie.md) — 2026-10-31: brak regresji, sim/ sprzed pivotu do przepisania w M0, konflikt własności botów scripts/sim/
+- [Stan silnika](stan-po-pivocie.md) — regresja M0 2026-10-31 przechodzi, punkty odniesienia, Q-019 (override_def CLI, end_life bota), D50 boty moje od M2

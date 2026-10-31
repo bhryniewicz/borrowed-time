@@ -1,0 +1,18 @@
+{
+  "_note": "Konfiguracja harnessu (tools/harness). Biale listy wyjatkow – kazdy wpis z powodem. Wlasciciel: Rezyser.",
+  "png_dirs": ["assets/sprites", "assets/anim", "assets/theme"],
+  "png_semi_alpha": {
+    "_note": "CLAUDE.md: jedyne wyjatki od zakazu przezroczystosci. bulb_glow: piksele w kolorze bulb-glow (RGB bone) z dowolna alfa. dimmed: przygaszone ikony niewyrytych perkow (Drzewo Blizn, 60/28/50 %) – kolory palety z dowolna alfa.",
+    "bulb_glow_globs": ["assets/**/*bulb_glow*.png", "assets/**/*glow*.png"],
+    "dimmed_globs": ["assets/**/scar_tree/*_dim*.png", "assets/**/*_dimmed*.png"]
+  },
+  "png_ignore_globs": ["assets/**/_*.png"],
+  "forbidden_exempt_autoloads": ["save.gd", "settings.gd", "db.gd", "rng.gd"],
+  "global_random_exempt_globs": ["scripts/autoload/rng.gd", "scripts/sim/bot*.gd", "scripts/sim/bots/bot*.gd"],
+  "gd_lint_dirs": ["scripts", "tests"],
+  "balance_literal_dirs": ["scripts/systems"],
+  "balance_literal_whitelist_files": [],
+  "balance_literal_whitelist_values": [],
+  "balance_literal_max_shown": 15,
+  "timeouts_s": {"import": 300, "validate_data": 120, "tests": 600, "sym": 300}
+}

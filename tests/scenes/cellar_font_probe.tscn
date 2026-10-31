@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/scenes/cellar_font_probe.gd" id="1_probe"]
+[ext_resource type="PackedScene" path="res://scenes/cellar/cellar.tscn" id="2_cellar"]
+
+[node name="CellarFontProbe" type="Node"]
+script = ExtResource("1_probe")
+
+[node name="Cellar" parent="." instance=ExtResource("2_cellar")]

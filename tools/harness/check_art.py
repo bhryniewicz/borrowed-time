@@ -1,133 +1,267 @@
-"""Kontrola grafik: paleta, przezroczystość, rozmiary klatek, zgodność z manifestem.
+"""Część `grafika`: 17 tokenów palety, art/palette.json, Pal (pal.gd), piksele PNG.
 
 Użycie:
-  python3 tools/harness/check_art.py            # cały manifest + osierocone pliki + źródła siatek
+  python3 tools/harness/check_art.py            # całość
   python3 tools/harness/check_art.py plik.png   # jeden plik
 Kod wyjścia 1, gdy są błędy.
+
+Źródło prawdy: docs/grafika/tokens.json (color.tokens, 17 wpisów). Dozwolone w PNG: 16 kolorów
+nieprzezroczystych z alfą 0/255. Wyjątki (CLAUDE.md) – biała lista w harness_config.json:
+`bulb_glow_globs` (piksele RGB bulb-glow z dowolną alfą) i `dimmed_globs` (przygaszone ikony perków).
 """
 from __future__ import annotations
 
-import json
+import re
 import sys
 from pathlib import Path
+from typing import Dict, List, Optional, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, Report, load_json, rel, setup_stdout  # noqa: E402
+from common import ROOT, Report, config, load_json, match_glob, rel, setup_stdout  # noqa: E402
+
+TOKENS_PATH = "docs/grafika/tokens.json"
+PALETTE_PATH = "art/palette.json"
+PAL_GD = "scripts/autoload/pal.gd"
+EXPECTED_TOKENS = 17
+RGBA = Tuple[int, int, int, float]
 
 
-def palette_set() -> tuple[set, dict]:
-    pal = load_json("art/palette.json")
-    colors = {**pal.get("colors", {}), **pal.get("extended", {})}
-    rgb = set()
-    for h in colors.values():
-        h = h.lstrip("#")
-        rgb.add((int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)))
-    return rgb, pal.get("rules", {})
+def norm_name(name: str) -> str:
+    return str(name).strip().lower().replace("-", "_").replace(" ", "_")
 
 
-def check_png(rep: Report, path: Path, allowed: set, rules: dict, expect_size=None, frames: int = 1):
+def parse_color(value) -> Optional[RGBA]:
+    """'#rrggbb', '#rrggbbaa', 'rgba(r,g,b,a)', 'rgb(r,g,b)' → (r, g, b, alpha 0..1)."""
+    if not isinstance(value, str):
+        return None
+    v = value.strip()
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})([0-9a-fA-F]{2})?", v)
+    if m:
+        h = m.group(1)
+        a = int(m.group(2), 16) / 255.0 if m.group(2) else 1.0
+        return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a
+    m = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([0-9.]+)\s*)?\)", v)
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(3)), float(m.group(4)) if m.group(4) else 1.0
+    return None
+
+
+def same_color(a: RGBA, b: RGBA) -> bool:
+    return all(abs(a[i] - b[i]) <= 1 for i in range(3)) and abs(a[3] - b[3]) <= 0.01
+
+
+def load_tokens(rep: Report) -> Dict[str, RGBA]:
+    """Zwraca {nazwa_snake: rgba}; błędy do raportu."""
+    try:
+        doc = load_json(TOKENS_PATH)
+    except FileNotFoundError:
+        rep.error(f"brak {TOKENS_PATH}")
+        return {}
+    except Exception as exc:
+        rep.error(f"{TOKENS_PATH}: błędny JSON ({exc})")
+        return {}
+    tokens = (doc.get("color") or {}).get("tokens") if isinstance(doc, dict) else None
+    if not isinstance(tokens, list):
+        rep.error(f"{TOKENS_PATH}: brak listy color.tokens")
+        return {}
+    out: Dict[str, RGBA] = {}
+    for t in tokens:
+        c = parse_color(t.get("value")) if isinstance(t, dict) else None
+        if c is None:
+            rep.error(f"{TOKENS_PATH}: nieczytelny token {t}")
+            continue
+        out[norm_name(t.get("name"))] = c
+    if len(out) != EXPECTED_TOKENS:
+        rep.error(f"{TOKENS_PATH}: {len(out)} tokenów, oczekiwane {EXPECTED_TOKENS}")
+    return out
+
+
+def _palette_entries(doc) -> Dict[str, object]:
+    """Tolerancyjnie: {"colors": {..}}, {"tokens": [..]}, {"color": {"tokens": [..]}}, lista albo płaski słownik."""
+    if isinstance(doc, dict):
+        if isinstance(doc.get("color"), dict) and isinstance(doc["color"].get("tokens"), list):
+            doc = doc["color"]["tokens"]
+        elif isinstance(doc.get("tokens"), (list, dict)):
+            doc = doc["tokens"]
+        elif isinstance(doc.get("colors"), dict):
+            merged = dict(doc["colors"])
+            for extra_key in ("alpha", "extended"):  # sync_palette.py: 16 kryjących + bulb-glow w "alpha"
+                if isinstance(doc.get(extra_key), dict):
+                    merged.update(doc[extra_key])
+            doc = merged
+        elif isinstance(doc.get("colors"), list):
+            doc = doc["colors"]
+    if isinstance(doc, list):
+        return {norm_name(e.get("name") or e.get("id")): e.get("value") or e.get("hex") or e.get("color")
+                for e in doc if isinstance(e, dict)}
+    if isinstance(doc, dict):
+        res: Dict[str, object] = {}
+        for k, v in doc.items():
+            if k.startswith("_") or k in ("version", "name", "meta", "rules", "note"):
+                continue
+            res[norm_name(k)] = v.get("value") if isinstance(v, dict) else v
+        return res
+    return {}
+
+
+def check_palette_json(rep: Report, tokens: Dict[str, RGBA]) -> None:
+    p = ROOT / PALETTE_PATH
+    if not p.exists():
+        rep.error(f"brak {PALETTE_PATH} (generuje tools/sync_palette.py – Grafik, M0)")
+        return
+    try:
+        entries = _palette_entries(load_json(p))
+    except Exception as exc:
+        rep.error(f"{PALETTE_PATH}: błędny JSON ({exc})")
+        return
+    problems = []
+    for name, tc in tokens.items():
+        c = parse_color(entries.get(name))
+        if c is None:
+            problems.append(f"brak '{name}'")
+        elif not same_color(c, tc):
+            problems.append(f"'{name}' ma {entries.get(name)}")
+    extra = sorted(set(entries) - set(tokens))
+    if extra:
+        problems.append("nadmiarowe: " + ", ".join(extra))
+    if problems:
+        rep.error(f"{PALETTE_PATH} niezgodny z {TOKENS_PATH} (uruchom tools/sync_palette.py): "
+                  + "; ".join(problems[:8]) + (" …" if len(problems) > 8 else ""))
+
+
+_CONST_COLOR = re.compile(r"^const\s+([A-Z][A-Z0-9_]*)\s*(?::\s*Color\s*)?:?=\s*Color(?:\.html)?\s*\((.*?)\)\s*(?:#.*)?$")
+
+
+def _gd_color(args: str) -> Optional[RGBA]:
+    args = args.strip()
+    m = re.fullmatch(r"[\"']([^\"']+)[\"']\s*(?:,\s*([0-9.]+))?", args)
+    if m:
+        c = parse_color(m.group(1))
+        if c and m.group(2):
+            c = (c[0], c[1], c[2], float(m.group(2)))
+        return c
+    nums = [x.strip() for x in args.split(",")]
+    try:
+        f = [float(x) for x in nums]
+    except ValueError:
+        return None
+    if len(f) in (3, 4):
+        return round(f[0] * 255), round(f[1] * 255), round(f[2] * 255), f[3] if len(f) == 4 else 1.0
+    return None
+
+
+def check_pal_gd(rep: Report, tokens: Dict[str, RGBA]) -> None:
+    p = ROOT / PAL_GD
+    if not p.exists():
+        rep.error(f"brak {PAL_GD} (generuje tools/sync_palette.py – Grafik, M0)")
+        return
+    consts: Dict[str, RGBA] = {}
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), start=1):
+        m = _CONST_COLOR.match(line.strip())
+        if not m:
+            continue
+        c = _gd_color(m.group(2))
+        if c is None:
+            rep.error(f"{PAL_GD}:{n}: nieczytelny kolor {m.group(2)}")
+            continue
+        consts[norm_name(m.group(1))] = c
+    for name, tc in tokens.items():
+        if name not in consts:
+            rep.error(f"{PAL_GD}: brak stałej {name.upper()}")
+        elif not same_color(consts[name], tc):
+            rep.error(f"{PAL_GD}: {name.upper()} różni się od tokenu ({consts[name]} ≠ {tc})")
+    extra = sorted(set(consts) - set(tokens))
+    if extra:
+        rep.error(f"{PAL_GD}: stałe Color spoza 17 tokenów: {', '.join(x.upper() for x in extra)}")
+
+
+def allowed_sets(tokens: Dict[str, RGBA]) -> Tuple[Set[Tuple[int, int, int]], Optional[Tuple[int, int, int]]]:
+    opaque = {c[:3] for c in tokens.values() if c[3] >= 0.999}
+    glow = tokens.get("bulb_glow")
+    return opaque, (glow[:3] if glow else None)
+
+
+def check_png(rep: Report, path: Path, opaque: Set[Tuple[int, int, int]], glow_rgb) -> None:
     try:
         from PIL import Image
     except ImportError:
-        rep.warn("brak Pillow (pip install pillow) – pomijam kontrolę pikseli")
+        rep.error("brak Pillow (pip3 install pillow) – nie da się sprawdzić PNG")
         return
     try:
         img = Image.open(path).convert("RGBA")
     except Exception as exc:
         rep.error(f"{rel(path)}: nie da się otworzyć ({exc})")
         return
-    if expect_size:
-        ew, eh = expect_size[0] * frames, expect_size[1]
-        if img.size != (ew, eh):
-            rep.error(f"{rel(path)}: rozmiar {img.width}×{img.height}, manifest oczekuje {ew}×{eh} ({frames} klatek po {expect_size[0]}×{expect_size[1]})")
-    bad_colors: dict = {}
+    r = rel(path)
+    semi_cfg = config().get("png_semi_alpha", {})
+    glow_ok = match_glob(r, semi_cfg.get("bulb_glow_globs"))
+    dim_ok = match_glob(r, semi_cfg.get("dimmed_globs"))
+    colors = img.getcolors(maxcolors=img.width * img.height + 1) or []
+    bad: Dict[Tuple[int, int, int], int] = {}
     semi = 0
-    pixels = img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()
-    for (r, g, b, a) in pixels:
+    for count, (cr, cg, cb, a) in colors:
         if a == 0:
-            if not rules.get("allow_transparent", True):
-                semi += 1
             continue
-        if a != 255 and not rules.get("allow_semi_transparent", False):
-            semi += 1
+        rgb = (cr, cg, cb)
+        if a != 255:
+            if dim_ok and rgb in opaque:
+                continue
+            if glow_ok and glow_rgb is not None and rgb == glow_rgb:
+                continue
+            semi += count
             continue
-        if (r, g, b) not in allowed:
-            bad_colors[(r, g, b)] = bad_colors.get((r, g, b), 0) + 1
+        if rgb not in opaque:
+            bad[rgb] = bad.get(rgb, 0) + count
     if semi:
-        rep.error(f"{rel(path)}: {semi} pikseli półprzezroczystych (dozwolone tylko alfa 0 lub 255)")
-    if bad_colors:
-        top = sorted(bad_colors.items(), key=lambda kv: -kv[1])[:5]
-        desc = ", ".join(f"#{r:02x}{g:02x}{b:02x}×{n}" for (r, g, b), n in top)
-        rep.error(f"{rel(path)}: kolory spoza palety ({len(bad_colors)} różnych): {desc}")
+        rep.error(f"{r}: {semi} pikseli półprzezroczystych (dozwolone alfa 0/255; wyjątki w harness_config.json)")
+    if bad:
+        top = sorted(bad.items(), key=lambda kv: -kv[1])[:5]
+        rep.error(f"{r}: kolory spoza 17 tokenów ({len(bad)} różnych): "
+                  + ", ".join(f"#{a:02x}{b:02x}{c:02x}×{n}" for (a, b, c), n in top))
 
 
-def check_grid_sources(rep: Report):
-    sys.path.insert(0, str(ROOT / "tools/art"))
-    try:
-        from grid_to_png import load_palette, validate  # type: ignore
-    except Exception as exc:
-        rep.warn(f"nie mogę wczytać tools/art/grid_to_png.py: {exc}")
-        return
-    palette = load_palette()
-    for src in sorted((ROOT / "art/src").glob("*.json")) if (ROOT / "art/src").exists() else []:
-        try:
-            data = json.loads(src.read_text(encoding="utf-8"))
-        except Exception as exc:
-            rep.error(f"{rel(src)}: błędny JSON ({exc})")
-            continue
-        for e in validate(data, palette):
-            rep.error(f"{rel(src)}: {e}")
+def png_files() -> List[Path]:
+    cfg = config()
+    found = set()
+    for d in cfg.get("png_dirs", ["assets/sprites", "assets/anim", "assets/theme"]):
+        base = ROOT / d
+        if base.is_dir():
+            found.update(p.resolve() for p in base.rglob("*.png"))
+    ignore = cfg.get("png_ignore_globs", [])
+    return sorted(p for p in found if not match_glob(rel(p), ignore))
 
 
 def run_all() -> Report:
-    rep = Report("Grafika")
-    try:
-        allowed, rules = palette_set()
-        manifest = load_json("art/manifest.json").get("assets", {})
-    except Exception as exc:
-        rep.error(f"nie mogę wczytać palety lub manifestu: {exc}")
+    rep = Report("grafika")
+    tokens = load_tokens(rep)
+    if not tokens:
         return rep
-    listed = set()
-    counts = {"missing": 0, "placeholder": 0, "final": 0}
-    for aid, a in manifest.items():
-        p = ROOT / a.get("path", "")
-        listed.add(p.resolve())
-        st = a.get("status", "missing")
-        counts[st] = counts.get(st, 0) + 1
-        if st == "missing":
-            if p.exists():
-                rep.info(f"'{aid}': plik istnieje, a status to 'missing' – zmień na placeholder/final")
-            continue
-        if not p.exists():
-            rep.error(f"'{aid}': status '{st}', ale brak pliku {a.get('path')}")
-            continue
-        check_png(rep, p, allowed, rules, a.get("size"), a.get("frames", 1))
-    sprites = ROOT / "assets/sprites"
-    if sprites.exists():
-        for png in sprites.rglob("*.png"):
-            if png.resolve() not in listed and not png.name.startswith("_"):  # _podglad_* = arkusze podglądu
-                rep.warn(f"{rel(png)}: plik bez wpisu w art/manifest.json")
-    check_grid_sources(rep)
-    rep.info(f"manifest: {counts.get('final', 0)} final, {counts.get('placeholder', 0)} placeholder, {counts.get('missing', 0)} missing")
+    check_palette_json(rep, tokens)
+    check_pal_gd(rep, tokens)
+    opaque, glow = allowed_sets(tokens)
+    files = png_files()
+    for p in files:
+        check_png(rep, p, opaque, glow)
+    rep.summary = f"{len(tokens)} tokenów, {len(files)} PNG"
+    if not files:
+        rep.info("brak PNG w assets/sprites|anim|theme")
     return rep
 
 
 def run_file(path: Path) -> Report:
-    rep = Report(f"Grafika: {rel(path)}")
-    allowed, rules = palette_set()
-    manifest = load_json("art/manifest.json").get("assets", {})
-    entry = next((a for a in manifest.values() if (ROOT / a.get("path", "")).resolve() == path.resolve()), None)
-    if entry is None and "assets/" in rel(path):
-        rep.warn("plik bez wpisu w art/manifest.json")
-    check_png(rep, path, allowed, rules, entry.get("size") if entry else None, entry.get("frames", 1) if entry else 1)
+    rep = Report(f"grafika: {rel(path)}")
+    tokens = load_tokens(rep)
+    if tokens:
+        opaque, glow = allowed_sets(tokens)
+        check_png(rep, path, opaque, glow)
     return rep
 
 
 if __name__ == "__main__":
     setup_stdout()
     if len(sys.argv) > 1 and sys.argv[1].endswith(".png"):
-        r = run_file(Path(sys.argv[1]).resolve())
+        rr = run_file(Path(sys.argv[1]).resolve())
     else:
-        r = run_all()
-    print(r.render())
-    sys.exit(0 if r.ok else 1)
+        rr = run_all()
+    print(rr.render())
+    sys.exit(0 if rr.ok else 1)

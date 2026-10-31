@@ -1,0 +1,42 @@
+{
+ "id": "theme_9p_button_primary",
+ "out": "assets/theme/9p_button_primary.png",
+ "note": "Button: ink 4, blik alarm 4 / scab 4, środek blood, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKRRRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

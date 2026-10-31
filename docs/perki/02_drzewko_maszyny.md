@@ -95,7 +95,7 @@ Plansza 960×700 (×3 = 2880×2100), hub w (480, 350). Gałęzie poziome: `x = 4
 
 ## 4. Dane
 
-### 4.1 `MachineNodeDef` (`data/machine_tree/<id>.tres`)
+### 4.1 `MachineNodeDef` (`data/upgrade_nodes/<id>.tres`)
 
 ```gdscript
 class_name MachineNodeDef extends Resource

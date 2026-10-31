@@ -36,7 +36,7 @@ Tempo końcowe: `sand_drain_per_sec = sand_rate × Π mult`, gdzie mnożniki: Ok
 - `Hourglass.push_pause(reason: StringName) -> void`, `Hourglass.pop_pause(reason: StringName) -> void`. Powód można wepchnąć raz; drugi push tego samego powodu jest ignorowany z `push_warning`.
 - Piasek, Lata z czasu, timery Maszyn, fal, efektów na czas, Alembiku, Chóru, utrzymania pomocników i ofert demona **stoją**, gdy stos niepusty.
 - Lista powodów MVP: `build`, `drafting`, `envelope`, `counter`, `shackles`, `offer`, `demon_scene`, `upgrade_tree`, `menu`, `tutorial_modal` (tylko ekrany, które i tak pauzują – T2).
-- Na Kręgu III `drafting` **nie** pauzuje (C2): `Hourglass` sprawdza `Data.circle_rules[circle].drafting_pauses`.
+- Na Kręgu III `drafting` **nie** pauzuje (C2): `Hourglass` sprawdza `DB.balance.get_value("years.circle_rules")[circle].drafting_pauses`.
 - Zaplecze i pomieszczenia **nie** pauzują (Z3).
 - `decision_pause_s` (limit pauzy) = 0 w MVP (wyłączony).
 
@@ -87,7 +87,7 @@ on victim_killed:
     granted = sum(window)
     if granted < kill_sand_cap_per_min_s:
         add = min(kill_sand_bonus_s, cap - granted)
-        GameState.add_sand(add, &"kill_bonus")
+        Hourglass.add_sand(add, &"kill_bonus")
         kills_sand_log.append({t: life_time_s, amount: add})
 ```
 
@@ -159,14 +159,14 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 
 | Element | Nazwa | Opis |
 | --- | --- | --- |
-| Autoload | `Hourglass` | `_process(delta)`: `GameState.sand -= delta × Stats.get_value(&"sand_drain_per_sec")` gdy stos pusty; `life_time_s += delta` |
+| Autoload | `Hourglass` | `tick()` (z `Run.tick()`, bez `_process`): `Run.sand_ticks -= EffectSystem.stat(&"sand_drain_per_sec")` na tick (w tickach), gdy stos pusty; `life_time_s` liczony w tickach |
 | Metody | `push_pause(reason)`, `pop_pause(reason)`, `is_paused() -> bool`, `pause_reasons() -> Array[StringName]` | |
-| GameState | `spend_sand(amount, reason) -> bool`, `add_sand(amount, reason)`, `sand: float`, `life_time_s: float`, `last_chance_used: bool`, `borrowed_minute_used: bool`, `kills_sand_log: Array` | nigdy nie zmieniać `sand` bezpośrednio |
+| `Hourglass` / `Run` | `spend_sand(amount, reason) -> bool`, `add_sand(amount, reason)`, `sand: float`, `life_time_s: float`, `last_chance_used: bool`, `borrowed_minute_used: bool`, `kills_sand_log: Array` | nigdy nie zmieniać `sand` bezpośrednio |
 | Staty | `sand_drain_per_sec` (default 1.0, min 0, max 5), `ransom_group_mult` (min 0.85), `kill_sand_bonus_s`, `kill_sand_cap_per_min_s`, `alarm_threshold_s`, `start_sand` | `data/stats.json` |
 | Sygnały EventBus | `sand_changed(sand, delta, reason)`, `sand_spent(amount, reason)`, `sand_added(amount, reason)`, `alarm_entered`, `alarm_exited`, `pause_pushed(reason)`, `pause_popped(reason)`, `kill_sand_capped`, `borrowed_minute_used`, `last_chance_used`, `life_ended(life_index, survived_s, cause)` | czas przeszły |
-| GameAPI | `decide({type: "buy_counter", item: "bleed_out"})`, `decide({type: "buy_counter", item: "ransom"})`, `decide({type: "last_chance"})` | `available_actions()` zwraca cenę i czy stać |
+| GameAPI | `decide({id: "counter_buy", params: {item_id: "bleed_out"}})`, `decide({id: "counter_buy", params: {item_id: "ransom"}})`, `decide({id: "last_chance", params: {}})` (D45, SLOWNIK §10) | `available_actions()` zwraca cenę i czy stać |
 | Dane Lady | `data/counter/bleed_out.tres` (`CounterItemDef`: `id`, `currency`, `price_mode` = `percent_owned`, `price_pct` 10, `price_min` 25, `price_step_pp` 5, `effect`), `data/counter/ransom.tres` (`price_mode` = `table`, `prices` [25,50,100], `max_buys` 3) | propozycja |
-| Zapis | `GameState` → `life_time_s`, `sand`, flagi | w MVP opcjonalny |
+| Zapis | `Run` → `life_time_s`, `sand`, flagi | w MVP opcjonalny |
 
 ---
 

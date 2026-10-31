@@ -4,7 +4,7 @@ Plan roboczy, wersja 3 (28.10.2026). Agent powstaje teraz jako założenia, a na
 
 ## 1. Rola w jednym akapicie
 
-Analityk gra w grę setki razy bez ekranu, na prawdziwej logice gry z Godota. Sam wymyśla scenariusze („co jeśli Ruletka da 20% więcej?”, „czy Rzeźnik dochodzi do finału szybciej niż Pokutnik?”), uruchamia do 10 sesji naraz różnymi botami i konfiguracjami, a każdy bot dostosowuje taktykę do konfiguracji, żeby szukać najlepszej gry, a nie grać naiwnie. Wyniki pokazuje w konsoli. Pełny raport z wykresami robi tylko na prośbę. Każdą swoją propozycję zmiany sprawdza drugą symulacją, zanim ją zgłosi.
+Analityk gra w grę setki razy bez ekranu, na prawdziwej logice gry z Godota. Sam wymyśla scenariusze („co jeśli Słój Krwi da 20% więcej?”, „czy Rzeźnik dochodzi do finału szybciej niż Pokutnik?”), uruchamia do 10 sesji naraz różnymi botami i konfiguracjami, a każdy bot dostosowuje taktykę do konfiguracji, żeby szukać najlepszej gry, a nie grać naiwnie. Wyniki pokazuje w konsoli. Pełny raport z wykresami robi tylko na prośbę. Każdą swoją propozycję zmiany sprawdza drugą symulacją, zanim ją zgłosi.
 
 ## 2. Miejsce w projekcie
 
@@ -29,7 +29,7 @@ claude --agent analityk
 
 ## 3. Zakres
 
-**Analityk zna całą grę:** Klepsydrę, Maszyny, Krew i Dusze, Próby, Ruletkę, drzewo Schematów, drzewo Blizn, Lata i finał, postacie, Koperty, Pakty i Nastrój demona. Bez dodatkowych wskazówek sam wybiera, co sprawdzić.
+**Analityk zna całą grę:** Klepsydrę, Maszyny, Krew i Dusze, Próby (w tym Słój Krwi i Cewka Losu), drzewo Schematów, drzewo Blizn, Lata i finał, postacie, Koperty, Pakty i Nastrój demona. Bez dodatkowych wskazówek sam wybiera, co sprawdzić.
 
 **Możesz zawęzić temat w poleceniu**, a wtedy skupia się tylko na nim:
 
@@ -54,7 +54,7 @@ skup się na kosztach drzewa Schematów, reszty nie ruszaj
 | Klepsydra, czas, pauza decyzyjna | Zaprojektowane, kod w toku |
 | Maszyny (12 sztuk, rodziny, kryształy, części) | Dokument v3, plan T1–T6 |
 | Krew / Dusze, Waga Grzechu, wymiana | Koncept 6b |
-| Próba, Ruletka, Ocalali, pomocnicy | Zaprojektowane |
+| Próba, Ocaleni, pomocnicy (Ruletka i zakłady – wycofane, D49 / POZA_MVP) | Zaprojektowane |
 | Drzewo Schematów | Dokument + makieta |
 | Drzewo Blizn (perki globalne) | Dokument + makieta |
 | Lata i finał | Dokument v3 |
@@ -76,7 +76,7 @@ skup się na kosztach drzewa Schematów, reszty nie ruszaj
 3. **Scenariusz.** Agent sam pisze plik scenariusza (punkt 7).
 4. **Symulacja.** Do 10 sesji naraz, każda z własnym seedem.
 5. **Analiza.** Porównanie z celami i poprzednimi wynikami, szukanie dominujących strategii, martwych elementów i zastojów.
-6. **Propozycja.** Konkretna liczba, np. „Ruletka: wypłata ×2,2 zamiast ×2,5”, a nie „osłabić Ruletkę”.
+6. **Propozycja.** Konkretna liczba, np. „Słój Krwi: rozkład 40/45/15 → 45/45/10”, a nie „osłabić Słój Krwi”.
 7. **Weryfikacja.** Ten sam scenariusz z proponowaną zmianą. Propozycja zostaje tylko wtedy, gdy wynik się poprawia.
 8. **Wynik.** Podsumowanie w konsoli, surowe dane zapisane na dysku. Prośby do innych agentów trafiają do `docs/KOLEJKA.md`, a decyzję podejmujesz Ty.
 
@@ -96,7 +96,7 @@ Silnik działa tylko wtedy, gdy gra jest od początku pisana tak:
 
 1. **Logika oddzielona od ekranu.** Systemy (`SandClock`, `MachineSystem`, ekonomia, Lata) działają bez scen i węzłów UI. UI tylko słucha sygnałów.
 2. **Stały krok czasu.** Logika liczy się w tickach niezależnych od klatek, więc symulator może przewinąć całe życie w ułamku sekundy.
-3. **Powtarzalność.** Cała losowość idzie przez `Rng` z seedem, osobny strumień na system (ofiary, Ruletka, Alembik, Koperty). Ten sam seed daje tę samą grę.
+3. **Powtarzalność.** Cała losowość idzie przez `Rng` z seedem, osobny strumień na system (ofiary, Próby, Alembik, Koperty). Ten sam seed daje tę samą grę.
 4. **Interfejs decyzji.** Każdy wybór gracza (kup Maszynę, zabij/ocal, Próba pomóc/przeszkodzić, wybór perka, wejście w finał) to jedno wywołanie typu `GameAPI.decide(...)`. Gracz klika przez UI, bot woła to samo bezpośrednio.
 5. **Lista dostępnych akcji.** `GameAPI.available_actions()` zwraca, co gracz może teraz zrobić i za ile, więc bot nie może oszukiwać.
 6. **Dziennik zdarzeń.** `EventBus` może zapisywać każde zdarzenie (ofiara, zakup, śmierć, Lata, Blizny) z czasem do pliku. Z tego powstają wszystkie metryki.
@@ -126,11 +126,11 @@ Jak Analityk pilnuje czasu:
 Plik w `sim/scenariusze/<nazwa>.yaml`. Agent pisze je sam, Ty też możesz.
 
 ```yaml
-nazwa: ruletka-wyplata-sweep
-hipoteza: "Ruletka przy wypłacie ×2,5 jest lepsza niż Próba dla każdego bota"
+nazwa: sloj-krwi-sweep
+hipoteza: "Słój Krwi przy obecnym rozkładzie jest lepszy niż Obroża z Zegarem dla każdego bota"
 typ: sweep                  # sweep | ab | macierz | kampania | stres | regresja | eksploracja
 nadpisania:
-  machines.ruletka.payout_mult: [1.8, 2.0, 2.2, 2.5, 2.8]
+  machines/<id>.<pole>: [ ... ]   # id i pola z data/ i SLOWNIK.md
 postacie: [skazaniec, hazardzista]
 boty: [krwawy, duszny, hazardzista, optymalizator]
 meta: { profil: konto-srednie }   # nowe | konto-srednie | konto-pozne | z-pliku
@@ -150,7 +150,7 @@ cele: [life_5_s, max_style_share]
 | **ab** | Czy zmiana pomaga? | Stary vs nowy koszt perka One More Chance |
 | **macierz** | Czy wszystkie kombinacje są grywalne? | 5 postaci × 5 botów × 3 trudności |
 | **kampania** | Jak wygląda cała gra od pierwszego życia do finału? | Nowe konto, gra aż do pokonania Lat |
-| **stres** | Czy da się grę zepsuć? | Same Ruletki, maksymalna wymiana walut, 0 ocaleń |
+| **stres** | Czy da się grę zepsuć? | Same Próby, sama Czarna Koperta, 0 ocaleń (wymiana walut – poza MVP, K5) |
 | **regresja** | Czy coś się popsuło od ostatniego razu? | Stały zestaw scenariuszy uruchamiany samodzielnie, gdy gra się zmieniła |
 | **eksploracja** | Czego nie przewidzieliśmy? | Agent losuje wartości w zakresach i szuka dziwnych wyników |
 
@@ -167,7 +167,7 @@ cele: [life_5_s, max_style_share]
 | **krwawy** | Zabija, buduje pod Krew, Ołtarz i Rzeźnia |
 | **duszny** | Ocala, buduje pod Dusze, Cele i Konfesjonał |
 | **pół na pół** | Trzyma Wagę Grzechu w środku |
-| **hazardzista** | Ruletka i Zakłady, gra pod wariancję |
+| **hazardzista** | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk – gra pod wariancję (Ruletka i zakłady wycofane, D49) |
 | **chciwy** | Odkłada wejście do finału, wydaje Lata na ryzykowne rzeczy |
 | **ostrożny** | Kupuje tylko to, co bezpiecznie wydłuża życie |
 | **nowicjusz** | Gra sensownie, ale z błędami i opóźnieniami decyzji. Pokazuje, jak gra wygląda dla nowego gracza |
@@ -190,7 +190,7 @@ Po co: zwykły bot pokazuje, jak grę odbierze przeciętny gracz, a zestrojony, 
 - **Skoki mocy:** jeden zakup wydłuża życie więcej niż 1,8×.
 - **Zastoje:** okresy bez żadnej sensownej decyzji, życia bez zakupu.
 - **Nieskończone życie:** dochód piasku ≥ odpływ.
-- **Hazard:** czy oczekiwana wartość Ruletki i Zakładów jest uczciwa i czy rozrzut nie zabija runów zbyt często.
+- **Hazard:** czy oczekiwana wartość Prób, Słoja Krwi, Cewki Losu, Czarnej Koperty i Drobnego Druku jest uczciwa i czy rozrzut nie zabija runów zbyt często.
 - **Postacie:** czy każda ma swój styl, w którym jest najlepsza, i czy żadna nie jest lepsza we wszystkim.
 - **Lata i finał:** ile żyć do finału, jak często bot wchodzi i wygrywa, czy debuffy demona są odczuwalne, ale nie blokują.
 - **Drzewa:** po ilu życiach otwiera się mocny perk ze zbiegu gałęzi, czy schemat legendarny jest osiągalny.
@@ -230,13 +230,13 @@ Progi są robocze, do potwierdzenia razem z celami balansu (decyzja 12).
 | --- | --- | --- | --- |
 | **Klepsydra** | Długość życia, czy życie się kończy | Czas życia na kolejnych życiach, dochód piasku vs odpływ | Poza celami `life_1/5/10_s`; dochód ≥ odpływ przez ponad 60 s |
 | **Każda Maszyna** | Czy jest kupowana i czy się opłaca | Udział w zakupach zestrojonego bota, przychód na Gniazdo na minutę, czas zwrotu kosztu | Udział < 5% (martwa) albo zawsze pierwszy zakup |
-| **Rodziny (Wyrok, Próba, Ruletka, Pokuta)** | Czy żadna nie dominuje | Macierz bot × postać, udział rodziny w wygranych | Ponad 60% wygranych |
+| **Rodziny (Wyrok, Pokuta, Próba)** | Czy żadna nie dominuje | Macierz bot × postać, udział rodziny w wygranych | Ponad 60% wygranych |
 | **Kryształy (Kwarc, Granat, Onyks, Opal)** | Czy „kryształ na schemat albo do Maszyny” jest wyborem | Wartość obu opcji u zestrojonego bota | Jedna opcja wybierana w ponad 80% przypadków |
 | **Części (Złom, Mechanizm)** | Czy nie blokują gry | Czas czekania na części | Bot czeka na części ponad 25% życia |
 | **Krew, Dusze, wymiana** | Czy style się różnią i czy wymiana ich nie zastępuje | Proporcja walut na styl, udział wymienionych walut | Run duszny wygrywa bez ocaleń |
 | **Waga Grzechu** | Czy strony mają znaczenie | Rozkład Wagi na styl, wpływ na pokoje drugiego poziomu | Wynik nie zależy od strony |
 | **Próba** | Uczciwość i wartość decyzji | Szansa w UI vs w kodzie (10 000 rzutów), wartość „pomóc” vs „przeszkodzić” | Różnica szansy > 1%; jedna decyzja zawsze lepsza |
-| **Ruletka i Zakłady** | Oczekiwana wartość i ryzyko | Średni zysk, rozrzut, odsetek życia zakończonych przez hazard | Lepsza od bezpiecznej opcji w każdej konfiguracji; hazard kończy ponad 30% runów hazardzisty |
+| **Hazard (Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk; Ruletka i zakłady wycofane – D49)** | Oczekiwana wartość i ryzyko | Średni zysk, rozrzut, odsetek życia zakończonych przez hazard | Lepsza od bezpiecznej opcji w każdej konfiguracji; hazard kończy ponad 30% runów hazardzisty |
 | **Szczególni Potępieni, pomocnicy** | Zabić czy ocalić | Wynik runu po każdej decyzji | Jedna decyzja lepsza w ponad 80% przypadków |
 | **Drzewo Schematów** | Tempo i osiągalność | Życie lub minuta otwarcia tier II/III, osiągalność schematu legendarnego w kampanii | Legendarny nieosiągalny; zawsze ta sama gałąź |
 | **Drzewo Blizn** | Krzywa progresji | Koszty vs dochód Blizn, zakupy na życie, życie otwarcia zbiegu gałęzi | Ponad 2 życia bez zakupu; skok > 1,8× |
@@ -261,7 +261,7 @@ Raport powstaje wyłącznie wtedy, gdy dopiszesz do polecenia **„+ stwórz rap
 
 ```
 sprawdź koszty drzewa Schematów + stwórz raport
-zrób raport z wczorajszej symulacji Ruletki
+zrób raport z wczorajszej symulacji Słoja Krwi
 ```
 
 Raport to jeden plik HTML działający bez internetu, z wykresami wbudowanymi w plik: `docs/balans/raporty/<data>-<nazwa>/raport.html`.
@@ -295,7 +295,8 @@ Raport to jeden plik HTML działający bez internetu, z wykresami wbudowanymi w 
 | Ścieżka | Właściciel |
 | --- | --- |
 | `.claude/agents/analityk.md`, `.claude/skills/symulacja/`, `.claude/skills/raport/` | Reżyser (za Twoją zgodą) |
-| `tools/sim/` (runner, boty, generator raportów) | Analityk |
+| `tools/sim/` (uruchamianie scenariuszy, metryki, generator raportów), boty strategii `scripts/sim/bots/bot_*.gd` od M2 (D50) | Analityk |
+| `scripts/sim/headless_runner.gd`, `sim_session.gd`, `bot_base.gd`, `bot_random.gd` (D50) | Mechanik |
 | `sim/scenariusze/`, `sim/profile_meta/`, `sim/wyniki/` | Analityk |
 | `docs/balans/raporty/`, `docs/balans/LOG.md` (wpisy z symulacji) | Analityk |
 | `data/balance.json`, staty, `GameAPI`, `balance_sim.py` | Mechanik (Analityk tylko czyta i zgłasza) |

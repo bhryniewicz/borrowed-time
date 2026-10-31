@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_meter_fill_sand",
+ "out": "assets/theme/9p_meter_fill_sand.png",
+ "note": "fill flesh + 2 px bone u góry (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh"
+ },
+ "frames": [
+  [
+   "BBBB",
+   "BBBB",
+   "FFFF",
+   "FFFF",
+   "FFFF",
+   "FFFF"
+  ]
+ ]
+}

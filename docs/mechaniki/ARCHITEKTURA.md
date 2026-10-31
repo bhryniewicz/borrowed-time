@@ -1,0 +1,83 @@
+# Architektura kodu gry
+
+**Stan na:** 31.10.2026 · **Kamień:** M0 (zaimplementowane: M0) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
+**Źródło:** `../kamienie_milowe/00_przeglad.md` §3–5 (ten plik to stan kodu, przegląd to plan). Kontrakty: `API.md`; symulacja: `symulacja.md`.
+
+---
+
+## 1. Zasada
+
+Logika żyje w autoloadach i systemach `RefCounted` bez węzłów; liczy czas w tickach; losuje tylko przez `Rng`; zmienia stan wyłącznie w odpowiedzi na `GameAPI.decide()` albo `Run.tick()`; każdy skutek ogłasza przez `EventBus.emit()`. UI (Grafik) tylko czyta `Run`/`Meta`/`snapshot()`, słucha `EventBus` i woła `GameAPI.decide()`. Ta sama logika działa z ekranem (`main.tscn` + `GameLoop`) i bez (`headless_runner.gd` + `GameAPI.advance`).
+
+```
+           gracz (UI)      pomocnicy / samouczek       bot (scripts/sim)
+                \                 |                      /
+                 +------ GameAPI.decide(action) --------+
+                                  |
+     GameLoop (_process, delta)   |   GameAPI.advance(n) (headless)
+                \                 |                /
+                 +---------- Run.tick() ----------+
+                                  |
+     Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
+       -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life      (systemy RefCounted)
+                                  |
+                        EventBus.emit(name, payload) --> sygnał (UI, systemy)
+                                                     --> dziennik JSONL (--log-events)
+```
+
+## 2. Foldery (stan M0)
+
+| Folder | Zawartość | Właściciel |
+| --- | --- | --- |
+| `scripts/autoload/` | `pal.gd` (generowany), `rng.gd`, `event_bus.gd`, `db.gd`, `settings.gd`, `meta.gd`, `run.gd`, `hourglass.gd`, `save.gd`, `game_api.gd` | Mechanik (`pal.gd` – Grafik) |
+| `scripts/resources/` | `balance.gd` (`Balance`); klasy `*Def` od M2 | Mechanik |
+| `scripts/systems/` | puste w M0; od M1 `*_system.gd` (`class_name XSystem extends RefCounted`) | Mechanik |
+| `scripts/main/` | `boot.gd`, `main.gd`, `game_loop.gd` (`GameLoop`), `screen_router.gd` (`ScreenRouter`), `debug_overlay.gd` | Mechanik |
+| `scripts/sim/` | `headless_runner.gd`, `sim_session.gd`, `bot_base.gd` (`BotBase`), `bot_random.gd` (`BotRandom`), `event_log.gd` (`EventLog`); `bots/bot_*.gd` – Analityk (D50) | Mechanik / Analityk |
+| `scenes/main/` | `boot.tscn` (scena startowa), `main.tscn` | Mechanik (M0) |
+| `data/` | `balance.json`; `stats.json`, `effects_catalog.json` (rejestry); `<kategoria>/*.tres` | wg `ZESPOL.md` |
+| `locale/strings.csv` | `key,en,pl` | Mechanik (komunikaty), Grafik (etykiety), Projektant (zawartość) |
+| `tests/` | `run.gd`, `unit/`, `stats/`, `sim/`, `fixtures/` | Mechanik |
+
+## 3. Autoloady
+
+Kolejność (`project.godot`): `Pal, Rng, EventBus, DB, Settings, Meta, Run, Hourglass, Save, GameAPI`. Żaden autoload nie ma `class_name` (M0 §14). Autoloady nie wczytują plików gracza w `_ready()` – robi to `boot.gd` (`Settings.load_settings()`, `Save.load_meta()`), dzięki czemu testy i symulacja nie dotykają `user://save.json`.
+
+Zakazy (harness `gd`, wymagania 1–3): w `scripts/systems/` i autoloadach poza `save.gd`, `settings.gd`, `db.gd`, `rng.gd` – bez `get_node`, `get_tree`, `$`, `await`, `Timer`, `Tween`, `_process`, `Time.`, `OS.get_ticks`. Globalne `randi/randf/shuffle/RandomNumberGenerator.new()` tylko w `rng.gd` i botach (`scripts/sim/bot*.gd`).
+
+## 4. Czas – stały krok
+
+- `TICK = DB.balance.tick_seconds` (`balance.json → time.tick_seconds` = 0,05 s, 20 ticków/s). Konwersje tylko `DB.balance.s_to_ticks(s)` (najbliższy tick, połówki w górę) i `ticks_to_s(t)`.
+- Gra: `GameLoop._process(delta)` akumuluje `delta`, woła `Run.tick()` w `while acc >= TICK`, maks. 10 ticków na klatkę (`MAX_TICKS_PER_FRAME`, nadwyżka odrzucana – ochrona przed spiralą śmierci).
+- Headless: `GameAPI.advance(n)` woła `Run.tick()` n razy bez czekania. `advance(100)` = 10 × `advance(10)` (test).
+- `Run.tick()`: `tick_count += 1` → `Hourglass.tick()` → `for s in systems: s.tick(1)` → `tick_1s` (tylko `EventBus.verbose`). Kolejność systemów jak w diagramie §1; system z przyszłego kamienia po prostu nie jest na liście. Pauza (`Hourglass.is_paused()`) zatrzymuje systemy od M1 – licznik `tick_count` płynie zawsze.
+
+## 5. Losowość
+
+`Rng.set_seed(seed)` tworzy strumienie `victims, trials, alembic, envelopes, marked, offers, shackles, upgrade` z `hash(str(seed) + nazwa)`. Losowanie w jednym strumieniu nie przesuwa innego (test). Seed życia ustawia `GameAPI.start_life`; bez seeda (gra z ekranem) – `Rng.random_seed()` z zegara. Stan wszystkich strumieni: `Rng.state()` / `restore()` (zapis). Boty mają własny `RandomNumberGenerator` z seedem z argumentów i nie ruszają `Rng`.
+
+## 6. Dane i nadpisania
+
+- `DB._ready()` → `reload()`: `Balance.from_json("res://data/balance.json")`, rejestry `stats.json` / `effects_catalog.json` (brak pliku = pusta lista), `scan()` każdej kategorii z `DB.CATEGORIES` po **posortowanych** nazwach plików (`.remap` obsłużone), potem nadpisania definicji.
+- Nadpisania tylko w pamięci: `DB.balance.override(path, v)`, `DB.override_def("kategoria/id", pole, v)`, `GameAPI.start_life({overrides})`, runner `--override` / `--overrides`. Pliki nigdy nie są zapisywane (test: md5 `balance.json` bez zmian). `DB.reload()` przywraca wartości z plików.
+- `DB.validate()` → lista błędów (`UWAGA:` = ostrzeżenie): w M0 `balance.json` parsuje się i ma `time.tick_seconds > 0`, plus `_validate()` każdej definicji. Harness: `tools/harness/validate_data.gd`.
+
+## 7. Przepływ scen (M0)
+
+`boot.tscn` (`boot.gd`: ustawienia, `Save.load_meta()`) → `main.tscn`:
+
+```
+Main (Node, main.gd)          – otwiera Piwnicę, startuje życie (M0: bez menu), F11 = Settings.fullscreen
+├─ GameLoop (Node)            – stały krok
+├─ ScreenRouter (Node)        – rejestr {cellar → res://scenes/cellar/cellar.tscn}, stos, Esc = back()
+├─ Screens (CanvasLayer 0)    – ekrany (dzieci tworzy ScreenRouter)
+├─ Overlay (CanvasLayer 10)   – nakładki (M1+)
+└─ Debug (CanvasLayer 100)
+   └─ DebugLabel              – „tick · seed · fps”, tylko build debug
+```
+
+Ekrany z pauzą (`ScreenRouter.PAUSING_SCREENS`, M0 pusta lista) wołają `Hourglass.push_pause(id)` przy otwarciu i `pop_pause(id)` przy zamknięciu. `ScreenRouter.instances_created` liczy instancje ekranów (test headless: 0).
+
+## 8. Okno (D27)
+
+1920×1080, `stretch/mode = canvas_items`, `aspect = expand` (pełny ekran bez pasów i bez obcinania), filtr Nearest, snap 2D do pikseli. Skala całkowita jako opcja: `Settings.set_value(&"scale_mode", &"integer")` → `root.content_scale_stretch = INTEGER`. F11 (`toggle_fullscreen`) → `Settings.fullscreen`.

@@ -1,0 +1,5 @@
+{
+  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md.",
+  "_schema": {"id": "string", "kind": "stat_mod|instant|event_hook|flag", "params": [], "status": "planned|implemented", "owner": "system", "milestone": "M?", "note": ""},
+  "effects": []
+}

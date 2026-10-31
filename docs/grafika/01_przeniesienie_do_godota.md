@@ -67,23 +67,27 @@ Skrypt `tools/sync_palette.py` czyta [`tokens.json`](tokens.json) (`color.tokens
 | `PopupPanel` / okno modalne | okno Budowy, resetu | bg `void-2`, border 4 `ink`, wewn. 2 `panel`, shadow 6 `ink`; tło pod spodem = szachownica 1 px `void` (`ColorRect` z shaderem `checker.gdshader`) |
 | Fokus klawiatury | menu | `StyleBoxFlat` border 3 px `bone` (focus) na każdym przycisku |
 
-### NinePatch `assets/ui/9p_*.png`
+### NinePatch `assets/theme/9p_*.png` (stan M0, rozmiary ROBOCZE – D53)
 
-Małe tekstury w palecie, rysowane raz, rozciągane `NinePatchRect` (`axis_stretch_horizontal/vertical = Stretch`, nigdy `Tile` poza wzorami):
+Generator: `art/theme/gen_theme.py` → siatki `art/src/theme_9p_*.json` → PNG (`grid_to_png.py`) + `main_theme.tres` (`StyleBoxTexture`). Twardy cień 6 px `ink` jest **wtopiony w teksturę** (prawo-dół, przezroczyste rogi), a `expand_margin_right/bottom = 6` – treść kontrolki się nie przesuwa. Przy cieniu lewy i górny margines ≥ 6 (przezroczysty róg cienia musi leżeć w nierozciąganym rogu). Pierwotne 12×12 z pliku M0 nie mieściło ramki 4 + wewn. ramki 3 + środka, stąd poniższe rozmiary. Wartości mierzone na zrzucie Piwnicy v4 (ink 4, wewn. ramka 3, cień 6).
 
-| Plik | Rozmiar | Marginesy | Treść |
+| Plik | Rozmiar | Marginesy l/t/r/b | Treść |
 | --- | --- | --- | --- |
-| `9p_panel_neutral.png` | 24×24 | 8 | border 3 `ink`, 2 px przerwy `void-2`, 3 px `panel`, środek `void-2` |
-| `9p_panel_permanent.png` | 24×24 | 8 | jw. z `scab` |
-| `9p_panel_dark.png` | 24×24 | 8 | border 4 `ink`, środek `void` |
-| `9p_button_primary.png` | 32×32 | 10 | border 4 `ink`, pas 4 `alarm` góra, pas 4 `scab` dół, środek `blood` |
-| `9p_button_secondary.png` | 32×32 | 10 | border 4 `ink`, pas 4 `ash-light` góra, środek `panel` |
-| `9p_button_disabled.png` | 32×32 | 10 | border 4 `ink`, środek `void-2` |
-| `9p_meter_sand.png` | 16×24 | 6 | border 3 `ink`, tło `void`; osobno `9p_meter_fill_sand.png` (`flesh` + 2 px `bone` u góry), `_blood` (`blood` + `alarm`), `_grace` (`grace` + `grace-dark` dół) |
-| `9p_card_frame_r1..r7.png` | **nie** – ramki kart są gotowymi bitmapami 120×172 w `assets/Cards/hd/cards_frames.png` (×2) | – | – |
-| `9p_plaque_bone.png` | 16×16 | 5 | `PausedBadge`: bg `bone`, border 4 `ink` |
-| `9p_stripes_pause.png` | 24×24 (ekran) | – | kafelek pasków 45° (`void` 18 px / `pause-stripe` 6 px) – `TextureRect` `Tile` |
-| `9p_checker.png` | 2×2 | – | szachownica `void`/alfa – `Tile` pod nakładkami |
+| `9p_panel.png` | 24×24 | 7/7/13/13 | ink 4, ramka `panel` 3, środek `void-2`, cień 6 |
+| `9p_panel_permanent.png` | 24×24 | 7/7/13/13 | jw. z `scab` |
+| `9p_panel_dark.png` | 12×12 | 4 | ink 4, środek `void` (bez cienia) |
+| `9p_plaque.png` | 26×26 | 8/8/14/14 | tablica stanu: ink 4, `scab` 4, środek `void`, cień 6 |
+| `9p_frame.png` | 22×22 | 6/8/10/10 | rama pola gry: ink 4, blik `ash-light` 4 u góry, środek `panel`, cień 6 |
+| `9p_button_primary.png` (+ `_hover`, `_pressed`) | 26×26 (pressed 12×12) | 6/8/10/14 | ink 4, `alarm` 4 góra, `scab` 4 dół, środek `blood`, cień 6; hover środek `alarm`; pressed `scab` bez cienia, treść +2,+2 |
+| `9p_button_secondary.png` (+ `_hover`) | 26×26 | 6/8/10/10 (hover 6/8/12/12) | środek `panel`, blik `ash-light` 4, cień 6; hover ramka `bone` 2 |
+| `9p_button_disabled.png` | 12×12 | 4 | ink 4, środek `void-2` |
+| `9p_meter.png` | 10×10 | 3 | ink 3, tło `void`; fill `9p_meter_fill_sand/_blood/_grace.png` 4×6 (blik 2 px `bone` / `alarm`, cień 2 px `grace-dark`) |
+| `9p_plaque_bone.png` | 12×12 | 4 | `PausedBadge`: `bone`, ink 4 |
+| `9p_stripes_pause.png` | 24×24 | – | paski 45° (`void` 18 / `pause-stripe` 6) – `TextureRect` `Tile` |
+| `9p_checker.png` | 2×2 | – | szachownica `void`/alfa – `Tile` |
+| `9p_card_frame_*` | **nie** – ramki kart to bitmapy 120×172 z `cards_frames.png` (×2) | – | – |
+
+Fokus: `StyleBoxFlat` border 3 `bone`, bez środka. Pole gry Piwnicy (`PanelField`): `StyleBoxFlat` `void-2` + border 4 `ink`.
 
 Cienie twarde: `StyleBoxFlat.shadow_size = 6`, `shadow_offset = (6, 6)`, `shadow_color = Pal.INK` (Godot rysuje je bez rozmycia tylko gdy `shadow_size` daje prostokąt; sprawdzić – w razie rozmycia użyć drugiego `Panel` przesuniętego o 6,6 pod spodem).
 
@@ -126,7 +130,7 @@ Każdy komponent = scena w `scenes/ui/components/` (chyba że podano inaczej), p
 | `MachineSprite` | `world/machine.tscn`: `AnimatedSprite2D` ×2, `SpriteFrames` z `assets/anim/machines/<kod>.tres` (`idle` 1 kl., `work` n kl.), `centered = false`, `offset` tak, by (24, 45) grafiki = pozycja węzła | §6 |
 | `MachineCard` | `machine/machine_card.tscn` | ramka/pasek = `Pal.FAMILY` |
 | `MachinePanel` | `machine/machine_panel.tscn` (otwierany obok Maszyny) | przycisk `DISMANTLE` drugorzędny; przy krysztale `CRYSTAL DESTROYED` `alarm`; zwrot 50 % części |
-| `BloodStain` | `world/blood_stain.tscn`: `Sprite2D` ×3, 3 tekstury, `visible = Settings.gore_full` | losowany wariant, warstwa nad posadzką pod Maszynami |
+| `BloodStain` | `world/blood_stain.tscn`: `Sprite2D` ×3, 3 tekstury, `visible = Settings.blood_mode == &"full"` | losowany wariant, warstwa nad posadzką pod Maszynami |
 | `PartTile` | `items/part_tile.tscn` 112×112 | ramka 4 `Pal.PART_FRAME[r]`, obrys 3 `ink` |
 | `PartRequirement` | `items/part_requirement.tscn` | brak → obrys `blood`, licznik `alarm` |
 | `CrystalTile` | `items/crystal_tile.tscn` | 3 linie efektu, `family` podświetla jedną |
@@ -162,22 +166,22 @@ Wycofane całkowicie (bez scen): `BetOption`, `StakeStepper`, `OddsTable`, `Demo
 | Widok (makieta) | Scena | Stan | Uwagi |
 | --- | --- | --- | --- |
 | Piwnica `ScreenCellar.html` | `scenes/cellar/cellar.tscn` | HD v4 | rama + ściana z Zsypem + posadzka + dolny pasek + prawy panel 372; podsceny: `wall_chute.tscn`, `floor.tscn`, `bottom_bar.tscn`, `side_panel.tscn`, `hand_window.tscn` |
-| Lada Demona `ScreenDemonCounter.html` | `scenes/counter/demon_counter.tscn` (nakładka na Piwnicę) | HD v3 | pauza; demon 4 klatki; towary `Area2D` |
-| Zaplecze `ScreenBackroom.html` | `scenes/backroom/backroom_map.tscn` | HD v3 | czas płynie; obiekty `backroom_object.tscn` ze stanami |
-| Chór `ScreenChoir.html` | `scenes/backroom/choir.tscn` | HD v3 | – |
-| Alembik `ScreenAlembic.html` | `scenes/backroom/alembic.tscn` | HD v3 | – |
-| Hakownia i Piec `ScreenHooks.html` | `scenes/backroom/hooks.tscn` | HD v3 | – |
-| Kaplica `ScreenChapel.html` | `scenes/backroom/chapel.tscn` | HD v3 | za kluczem |
-| Perki w grze `ScreenUpgradeTree.html` (render) | `scenes/machine/machine_tree.tscn` | HD v2 (zatwierdzone D3) | treść węzłów wg `perki/02` (nowe staty: RINGS, WAVES, TROPHY %, SURVIVOR %, ALEMBIC TIME, CRYSTAL FIND, HELPER SPEED; ceny wykładnicze) – render do odświeżenia |
-| Wybór Paktu `ScreenPactChoice.html` | `scenes/pact_choice/pact_choice.tscn` | HD koncept (układ w `03_ekrany.md` §19; makieta – grafik, równolegle) | od Kręgu V, po menu, przed wyborem postaci; tylko gdy ≥ 1 wyryty Pakt; komponent `PactCard`, przyciski `NO PACT` / `SEAL THE PACT` (D13, D13b; `../mechaniki/16_wybor_paktu.md`) |
-| Otwieranie Koperty `ScreenEnvelopeOpen.html` | `scenes/envelope/envelope_open.tscn` | HD | tryby: grey/red/ash/black/fine_print |
-| Wybór postaci `ScreenCharacterSelect.html` | `scenes/characters/character_select.tscn` | koncept | – |
-| Odblokowanie `ScreenCharacterUnlock.html` | `scenes/characters/character_unlock.tscn` | koncept | – |
-| Koniec życia `ScreenLifeSummary.html` | `scenes/between_lives/life_summary.tscn` | koncept | – |
-| Drzewo Blizn `ScreenScarTree.html` | `scenes/between_lives/scar_tree.tscn` | koncept v2 | mapa 2160×2100 |
-| Schematy `ScreenSchematics.html` | `scenes/schematics/drafting_table.tscn` | koncept | – |
+| Lada Demona `ScreenDemonCounter.html` | `scenes/screens/counter/demon_counter.tscn` (nakładka na Piwnicę) | HD v3 | pauza; demon 4 klatki; towary `Area2D` |
+| Zaplecze `ScreenBackroom.html` | `scenes/screens/backroom/backroom_map.tscn` | HD v3 | czas płynie; obiekty `backroom_object.tscn` ze stanami |
+| Chór `ScreenChoir.html` | `scenes/screens/choir/choir.tscn` | HD v3 | – |
+| Alembik `ScreenAlembic.html` | `scenes/screens/alembic/alembic.tscn` | HD v3 | – |
+| Hakownia i Piec `ScreenHooks.html` | `scenes/screens/hooks/hooks.tscn` | HD v3 | – |
+| Kaplica `ScreenChapel.html` | `scenes/screens/chapel/chapel.tscn` | HD v3 | za kluczem |
+| Perki w grze `ScreenUpgradeTree.html` (render) | `scenes/screens/upgrade_tree/upgrade_tree.tscn` | HD v2 (zatwierdzone D3) | treść węzłów wg `perki/02` (nowe staty: RINGS, WAVES, TROPHY %, SURVIVOR %, ALEMBIC TIME, CRYSTAL FIND, HELPER SPEED; ceny wykładnicze) – render do odświeżenia |
+| Wybór Paktu `ScreenPactChoice.html` | `scenes/screens/pact_choice/pact_choice.tscn` | HD koncept (układ w `03_ekrany.md` §19; makieta – grafik, równolegle) | od Kręgu V, po menu, przed wyborem postaci; tylko gdy ≥ 1 wyryty Pakt; komponent `PactCard`, przyciski `NO PACT` / `SEAL THE PACT` (D13, D13b; `../mechaniki/16_wybor_paktu.md`) |
+| Otwieranie Koperty `ScreenEnvelopeOpen.html` | `scenes/screens/envelope/envelope_open.tscn` | HD | tryby: grey/red/ash/black/fine_print |
+| Wybór postaci `ScreenCharacterSelect.html` | `scenes/screens/character_select/character_select.tscn` | koncept | – |
+| Odblokowanie `ScreenCharacterUnlock.html` | `scenes/screens/character_unlock/character_unlock.tscn` | koncept | – |
+| Koniec życia `ScreenLifeSummary.html` | `scenes/screens/life_summary/life_summary.tscn` | koncept | – |
+| Drzewo Blizn `ScreenScarTree.html` | `scenes/screens/scar_tree/scar_tree.tscn` | koncept v2 | mapa 2160×2100 |
+| Schematy `ScreenSchematics.html` | `scenes/screens/schematics/drafting_table.tscn` | koncept | – |
 | Budowa `ScreenBuildTrap.html` | **brak osobnego ekranu** – budowa to klik w `MachineListItem` w panelu; makieta zostaje jako wzór okna z pauzą (paski 45°, okno z cieniem 6 px) | pomocnicza | stare części/wytrzymałość nieaktualne |
-| Menu, Ustawienia, Intro, Pauza, Samouczek | `scenes/menu/*.tscn`, `scenes/ui/tutorial_bubble.tscn` | 640×360 → **do HD** | samouczek w HD = dymek demona na dolnym pasku (kanon T1), nie okno na środku |
+| Menu, Ustawienia, Intro, Pauza, Samouczek | `scenes/screens/{menu,settings,intro,pause}/*.tscn`, `scenes/ui/tutorial_bubble.tscn` | 640×360 → **do HD** | samouczek w HD = dymek demona na dolnym pasku (kanon T1), nie okno na środku |
 
 Układ wspólny ekranów: `Control` 1920×1080, `rama` = 4 `ColorRect` `ink` (alarm → `alarm`), prawy panel `MarginContainer` x=1548 szerokość 372; górny pasek ekranów pełnych 96 px.
 
@@ -228,7 +232,7 @@ Narzędzie `tools/strips_to_spriteframes.py` czyta tabelę z `05_animacje.md` (s
 
 ## 8. Warianty `_reduced` (krew ograniczona)
 
-`Settings.gore_full: bool` (autoload). Zasady w kodzie:
+`Settings.blood_mode: StringName` (`&"full"` / `&"reduced"`, D51; autoload). Niżej `gore_full` = `Settings.blood_mode == &"full"`. Zasady w kodzie:
 
 - `BloodStain.visible = gore_full`.
 - `AnimatedSprite2D.play("execute" if gore_full else "execute_reduced")` – ta sama długość i `hit_frame`.

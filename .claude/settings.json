@@ -18,14 +18,25 @@
       "Bash(python3 tools/harness/harness.py:*)",
       "Bash(python3 tools/harness/validate_data.py:*)",
       "Bash(python3 tools/harness/check_art.py:*)",
-      "Bash(python3 tools/harness/balance_sim.py:*)",
+      "Bash(python3 tools/harness/check_gd.py:*)",
       "Bash(python3 tools/harness/run_godot_tests.py:*)",
+      "Bash(python3 tools/sync_palette.py:*)",
+      "Bash(python3 tools/art/ds_sync.py:*)",
+      "Bash(python3 tools/art/anim.py:*)",
+      "Bash(python3 tools/art/anim_ds.py:*)",
       "Bash(python3 tools/art/grid_to_png.py:*)",
-      "Bash(python3 tools/gen_board_sprites.py)",
+      "Bash(python3 tools/promo/promo.py:*)",
+      "Bash(python3 tools/sim/sim_run.py:*)",
+      "Bash(python3 -m gdtoolkit.linter:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
       "Bash(godot --headless:*)",
+      "Bash(godot --path . --write-movie:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)"
     ]
   }
 }

@@ -1,8 +1,92 @@
 {
-  "faza": 0,
-  "ostatnia_regresja": null,
-  "commit": null,
-  "sumy_data": {},
-  "elementy": {},
-  "uwagi": "Utworzone 2026-10-28 (faza 0). Analityk wypełnia przy pierwszej sesji: commit, sumy plików data/, elementy z katalogu."
+  "milestone": "M0",
+  "phase": 1,
+  "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
+  "runner_args": [
+    "--sim",
+    "--seed",
+    "--lives",
+    "--bot",
+    "--bot-seed",
+    "--log-events",
+    "--override",
+    "--overrides",
+    "--meta",
+    "--character",
+    "--circle",
+    "--max-ticks",
+    "--verbose"
+  ],
+  "log_format": {
+    "t": "tick",
+    "sand": "sand_ticks",
+    "life": "life",
+    "seed": "seed",
+    "e": "event",
+    "p": "payload"
+  },
+  "bots_working": [
+    "random",
+    "idle"
+  ],
+  "metrics": [
+    "life_length_ticks",
+    "life_length_s",
+    "events_total",
+    "actions_rejected",
+    "lives_ok"
+  ],
+  "regression": [
+    "sim/scenariusze/regresja/m0_pusty.yaml"
+  ],
+  "last_regression": {
+    "date": "2026-10-31",
+    "result": "sim/wyniki/2026-10-31-m0-pusty/",
+    "verdict": "PRZECHODZI",
+    "alarms": 0
+  },
+  "baseline": {
+    "m0-pusty": {
+      "life_length_ticks_median": 80,
+      "life_length_ticks_range": [
+        40,
+        100
+      ],
+      "events_total_median": 4,
+      "actions_rejected": 0,
+      "wall_s_per_session": 0.36
+    },
+    "perf_idle_24000_ticks_s": 0.24
+  },
+  "elements": {
+    "headless_life": "aktywne",
+    "event_log": "aktywne",
+    "determinism": "aktywne",
+    "seed_effect": "aktywne",
+    "decide_interface": "aktywne",
+    "balance_overrides": "aktywne",
+    "def_overrides_cli": "nie do zmierzenia (Q-019)",
+    "meta_input": "aktywne",
+    "headless_perf": "aktywne"
+  },
+  "commit": "7876ded",
+  "dirty": true,
+  "data_hashes": {
+    "data/balance.json": "ebac63fe3d3a",
+    "data/effects_catalog.json": "3ac7f71394d0",
+    "data/stats.json": "df24f5fc6925"
+  },
+  "actions_known": [
+    "noop",
+    "end_life"
+  ],
+  "events_known": [
+    "life_started",
+    "life_ended",
+    "life_settled",
+    "tick_1s",
+    "settings_changed",
+    "action"
+  ],
+  "updated": "2026-10-31"
 }

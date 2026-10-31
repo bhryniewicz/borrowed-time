@@ -15,15 +15,16 @@ Wszystko inne (moments/, shots/, nagranie źródłowe, .import) usuwa `clean` �
   python3 tools/promo/promo.py check [--hook]
   python3 tools/promo/promo.py clean [--dry-run] [--keep-raw]
 
-Gra renderuje w 640×360 (BASE) i skaluje całkowicie; nagranie może mieć dowolną wielokrotność (1280×720 itd.).
-Klip zawsze schodzi do BASE (nearest), a potem skaluje się o całe wielokrotności – piksele zostają kwadratowe.
+Gra renderuje natywnie w 1920×1080 (BASE, D27; świat ×3 na siatce 640×360); nagranie powinno mieć 1920×1080
+(albo jego wielokrotność). Klip schodzi do BASE (nearest) i jest kadrowany bez skalowania (pion „focus” ×1);
+tryb „wide” w pionie skaluje ×2/3 (piksel świata ×3 → ×2, nadal całkowity).
 """
 import argparse, datetime, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 PROMO = os.path.join(ROOT, "promo")
 CFG_PATH = os.path.join(PROMO, "config.json")
-BASE_W, BASE_H = 640, 360
+BASE_W, BASE_H = 1920, 1080
 
 # ffmpeg z filtrem drawtext (napisy, plansza końcowa): brew install ffmpeg-full (keg-only, nie jest w PATH)
 for _d in (os.environ.get("PROMO_FFMPEG_DIR", ""), "/opt/homebrew/opt/ffmpeg-full/bin", "/usr/local/opt/ffmpeg-full/bin"):
@@ -273,7 +274,7 @@ def cmd_moments(a):
     json.dump({"video": rel(a.video), "info": info, "events_file": rel(evpath) if events else None, "moments": picked},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("%s · %.1f s · %dx%d (%s)" % (rel(a.video), dur, info["width"], info["height"],
-                                       "pixel-perfect ×%g" % info["scale"] if info["pixel_perfect"] else "NIE jest wielokrotnością 640×360"))
+                                       "pixel-perfect ×%g" % info["scale"] if info["pixel_perfect"] else "NIE jest wielokrotnością 1920×1080"))
     if not events:
         print("(bez pliku zdarzeń – ranking tylko po ruchu w kadrze; z grą, która zapisuje .events.jsonl, wyniki są dużo lepsze)")
     for i, c in enumerate(picked, 1):
@@ -282,7 +283,7 @@ def cmd_moments(a):
 
 
 # ---------- shots ----------
-def extract_frame(video, t, out, info, k=3):
+def extract_frame(video, t, out, info, k=1):
     vf = "scale=%d:%d:flags=neighbor,scale=%d:%d:flags=neighbor" % (BASE_W, BASE_H, BASE_W * k, BASE_H * k) if info["pixel_perfect"] else "null"
     run(["ffmpeg", "-hide_banner", "-y", "-ss", "%.3f" % t, "-i", video, "-frames:v", "1", "-vf", vf, out])
 
@@ -345,14 +346,14 @@ def layout(fmt, mode, info, focus_x):
     W, H = FORMATS[fmt]
     s = info["scale"] if info["pixel_perfect"] else None
     if fmt == "wide":
-        return W, H, None, (BASE_W, BASE_H, 3), (0, 0)
+        return W, H, None, (BASE_W, BASE_H, 1), (0, 0)
     if mode == "focus":
-        bw, bh, k = 360, 360, 3
+        bw, bh, k = 1080, 1080, 1
     else:
-        bw, bh, k = 540, 360, 2
+        bw, bh, k = 1620, 1080, 2 / 3  # piksel świata ×3 → ×2
     x = int(round(focus_x * (BASE_W - bw)))
     crop = (bw, bh, x)
-    vh = bh * k
+    vh = int(round(bh * k))
     y = (H - vh) // 2 if fmt == "feed" else int(H * 0.22)
     return W, H, crop, (bw, bh, k), (0, y)
 
@@ -360,12 +361,13 @@ def layout(fmt, mode, info, focus_x):
 def video_chain(info, fmt, mode, focus_x, hook, font, tmp, pal, speed):
     W, H, crop, (bw, bh, k), (ox, oy) = layout(fmt, mode, info, focus_x)
     if not info["pixel_perfect"]:
-        print("UWAGA: nagranie nie jest wielokrotnością 640×360 – skaluję do 640×360 (piksele mogą być nierówne). Nagrywaj w 640×360 / 1280×720 / 1920×1080.")
+        print("UWAGA: nagranie nie jest wielokrotnością 1920×1080 – skaluję do 1920×1080 (piksele mogą być nierówne). Nagrywaj w 1920×1080.")
     f = ["scale=%d:%d:flags=neighbor" % (BASE_W, BASE_H)]
     if crop:
         f.append("crop=%d:%d:%d:0" % (crop[0], crop[1], crop[2]))
-    f.append("scale=%d:%d:flags=neighbor" % (bw * k, bh * k))
-    if (bw * k, bh * k) != (W, H):
+    sw, sh = int(round(bw * k)), int(round(bh * k))
+    f.append("scale=%d:%d:flags=neighbor" % (sw, sh))
+    if (sw, sh) != (W, H):
         f.append("pad=%d:%d:%d:%d:color=%s" % (W, H, ox, oy, ffcolor(pal["void"])))
     if hook and font:
         tf = text_file(tmp, "hook.txt", hook.upper())

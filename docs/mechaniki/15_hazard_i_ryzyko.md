@@ -39,7 +39,7 @@ Po wycofaniu ekranu **Hazard** (Bęben, Trzy Fiolki, Koło Demona, Gra z Demonem
 ### 2.3 Słój Krwi – odbicie (dawna Ruletka)
 
 - Trzy wyniki, każdy widoczny liczbą na Maszynie: `SURVIVE 40 · DIE 45 · BACKFIRE 15` (ROBOCZE podział; modyfikatory szansy przeżycia przesuwają granicę przeżycie/śmierć, **nie** zmieniają odbicia; Krzywy Bęben nie dotyczy).
-- Odbicie: `backfire(machine_id, 15)` → `GameState.spend_sand(15, &"backfire")` – **bez floor 0:05** (świadome ryzyko; może zabić). Ofiara znika bez łupu, bez Trofeum, bez +1 s.
+- Odbicie: `backfire(machine_id, 15)` → `Hourglass.spend_sand(15, &"backfire")` – **bez floor 0:05** (świadome ryzyko; może zabić). Ofiara znika bez łupu, bez Trofeum, bez +1 s.
 - Seria 2: dwa niezależne rzuty; dwa odbicia = −30 s.
 - „Początek buildu losowości”: Słój + Onyks w Próbie (2 rzuty – odbicie liczy się jako gorszy wynik; drugi rzut może je anulować – ROBOCZE: tak) + Hazardzista w Chórze + Łaska.
 
@@ -122,7 +122,7 @@ Udział ofiar w Próbach + Koperty (1 = 2 ofiary). Kajdany `gamble`: Fałszywe K
 | Element | Nazwa |
 | --- | --- |
 | Systemy | `ResolveSystem` (Próby, odbicie), `EnvelopeSystem` (Czarna, DD, Pakty), `Hourglass`/`YearsSystem` (Ostatnia Szansa). **Brak** `GambleSystem` (wycofany razem z ekranem – jego odpowiedzialności rozdzielone) |
-| Rng | `Rng.stream(&"trials")`, `&"envelopes"`, `&"alembic"`, `&"victims"` – osobne strumienie, seed życia w `GameState.rng_seed` |
+| Rng | `Rng.stream(&"trials")`, `&"envelopes"`, `&"alembic"`, `&"victims"` – osobne strumienie, seed życia w `Run.run_seed` |
 | Staty | `trial_survive_add`, `trial_survive_cap` 0.95, `trial_survive_floor` 0.05, `backfire_chance` (per Maszyna/kryształ), `backfire_sand_s` 15 / 10, `extra_loot_add` (Krzywy Bęben −10), `envelope_black_bad_pct` 0.45, `fine_print_three_seals_pct` 0.2 + 0.15×stage, `curse_floor_s` 5 |
 | Sygnały | `trial_resolved(machine_id, victim_uid, chance_shown, chance_used, survived)` (obie liczby – test parzystości), `backfire(machine_id, sand_lost)`, `fine_print_signed(good, bad, seals)`, `card_revealed(..., is_bad)`, `last_chance_used`, `risk_taken(kind, stake, ev)` (zbiorczy dla Analityka – ROBOCZE) |
 | GameAPI | `decide({type:"place_victim", …})` (Próba), `decide({type:"buy_envelope", id:"black"})`, `decide({type:"fine_print", answer})`, `decide({type:"play_card", uid})` (Pakt), `decide({type:"last_chance"})`; `available_actions()` zwraca przy każdej z nich `chance`, `payout`, `cost`, `ev_hint` (tylko dla botów; UI nie pokazuje EV) |
@@ -143,7 +143,7 @@ Kwestie w plikach `03` (Próba, Seria), `10` (Czarna, Drobny Druk, zła karta), 
 
 ---
 
-## 7. Co sprawdza Analityk (Analityk §9: „Ruletka i Zakłady”, „Próba”, „Koperty”)
+## 7. Co sprawdza Analityk (Analityk §9: „Próba”, „Koperty”; sekcja „Ruletka i Zakłady” – **wycofana / POZA MVP**, D49)
 
 | Metryka | Alarm |
 | --- | --- |

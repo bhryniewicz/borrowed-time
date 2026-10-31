@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_button_disabled",
+ "out": "assets/theme/9p_button_disabled.png",
+ "note": "Button disabled: ink 4, środek void-2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKvvvvKKKK",
+   "KKKKvvvvKKKK",
+   "KKKKvvvvKKKK",
+   "KKKKvvvvKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

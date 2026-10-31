@@ -140,25 +140,63 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 
 ## 12. Format taśm i `.tres`
 
-- Taśma: PNG RGBA, skala 1, klatki **w poziomie**, bez odstępów, kadr stały. Nazwa `<rzecz>_<animacja>.png` (pomocnicy) lub `<kod>Hd_strip.png` (Maszyny: klatka 0 = idle). Źródła wieloplikowe (`alembic-work-n.png`) animator skleja w taśmę skryptem `tools/pack_strip.py` albo ładuje jako osobne tekstury.
-- `SpriteFrames` `.tres` per rzecz w `assets/anim/<rzecz>/<rzecz>.tres`; animacje nazwane jak w tabelach; `speed` = fps; `loop` wg tabeli; klatki jako `AtlasTexture` z regionem `Rect2(i*w, 0, w, h)`.
-- Metadane w `.tres`? Nie – `hit_frame` i `anchor` trzymamy w `data/anim/<rzecz>.json` czytanym przez skrypt postaci:
-  ```json
-  {"executioner": {"frame": [53,74], "feet": [26,73], "scale": 2,
-    "anims": {"idle": {"fps": 6, "loop": true},
-              "execute": {"fps": 12, "loop": false, "hit": 5, "hold": {"7": 2, "8": 2}},
-              "execute_reduced": {"fps": 12, "loop": false, "hit": 5, "hold": {"7": 2, "8": 2}}}},
-   "confessor": {"frame": [26,64], "feet": [13,63], "scale": 2,
-    "anims": {"idle": {"fps": 6, "loop": true}, "spare": {"fps": 12, "loop": false, "hit": 5, "hold": {"6": 2, "7": 2}}}},
-   "machines": {"frame": [48,48], "anchor": [24,45], "scale": 2,
-    "anims": {"sandCageHd": {"fps": 5, "work": 8}, "ironMaidenHd": {"fps": 6, "work": 8}, "acidVatHd": {"fps": 6, "work": 8},
-              "rackHd": {"fps": 6, "work": 6}, "glassPathHd": {"fps": 6, "work": 8}, "needleChairHd": {"fps": 8, "work": 8},
-              "gibbetHd": {"fps": 7, "work": 10}, "breathChamberHd": {"fps": 6, "work": 8}, "keyBoxHd": {"fps": 5, "work": 8},
-              "clockCollarHd": {"fps": 4, "work": 12}, "bloodJarHd": {"fps": 5, "work": 8}, "teslaCoilHd": {"fps": 8, "work": 6}}}}
-  ```
-  (`hold` = dodatkowe tiki na klatce; `work` = liczba klatek po klatce 0). Skrypt `tools/strips_to_spriteframes.py` czyta ten JSON i taśmy, pisze `.tres`.
-- GIF podglądu (dla systemu designu): tło `panel`, skala ×2 (postacie, karty) / ×3 (Maszyny), zaczyna od spoczynku 0,5 s. Generuje animator skryptem; GIF nie jest źródłem.
-- Każda zmiana klatek → animator aktualizuje parę GIF + PNG w systemie designu (grupa Animations) i ten plik.
+Pipeline (M0): `tools/art/anim.py` – źródło JSON w literach 17 tokenów → taśma PNG → `SpriteFrames` `.tres`. Paleta czytana z `docs/grafika/tokens.json` (`bulb-glow` nie wchodzi do klatek).
+
+### 12.1 Źródło `art/anim/<rzecz>/<id>.json`
+
+`id` = `<rzecz>_<animacja>`; `<rzecz>` = pole `character` = folder w `assets/anim/` i w grupie Animations systemu designu.
+
+```json
+{
+  "id": "machine_gear_16_flesh", "character": "machine", "animation": "gear_16_flesh",
+  "out": "assets/anim/machine/machine_gear_16_flesh.png",
+  "fps": 6, "loop": true,
+  "durations": [1, 1, 1, 1],
+  "hit_frame": null,
+  "gore": "none",
+  "split": null,
+  "title": "Zębatka 16 flesh", "note": "…",
+  "frames": [["................", "......VVVV......", "…"], ["klatka 1"], ["klatka 2"], ["klatka 3"]]
+}
+```
+
+| Pole | Znaczenie |
+| --- | --- |
+| `fps` | tik = 1/fps; w Godocie `speed` animacji |
+| `durations` | **tiki** na klatkę (liczby całkowite ≥ 1; domyślnie 1); w Godocie `duration` klatki. Przytrzymanie = więcej tików, nie kopia klatki |
+| `loop` | pętla (spoczynek, praca); akcje `false` |
+| `hit_frame` | klatka zdarzenia (śmierć/ocalenie), **liczona od 0** (D40) = indeks klatki w taśmie. Tabele w §2–§11 liczą od 1: „hit 5” → `4` |
+| `gore` | `full` (ma krew – wymaga źródła `<animacja>_reduced` z tymi samymi klatkami, kadrem, fps, `durations` i `hit_frame`), `reduced`, `none` |
+| `split` | jedna taśma → kilka animacji Godota, zakresy włącznie, np. Maszyny `{"idle": [0, 0], "work": [1, 8]}`; `_reduced` Maszyn: `{"work_reduced": [1, 8]}` |
+| `frames` | klatki: wiersze liter `V v A w p a B b F f R r D G g K` (§ skill `animacja-pixel` §3), `.` = przezroczyste; jeden kadr na rzecz |
+
+### 12.2 Wyniki
+
+- **Taśma** `out`: PNG RGBA, skala 1, klatki w poziomie bez odstępów, alfa tylko 0/255, kolory tylko z 17 tokenów.
+- **`assets/anim/<rzecz>/<rzecz>.tres`** (`SpriteFrames`, jeden na rzecz, wszystkie jej animacje): nazwa animacji = `animation` (albo klucze `split`), `speed` = `fps`, `duration` = tiki, `loop`, klatki jako `AtlasTexture` `Rect2(i*w, 0, w, h)`. **`metadata/hit_frame`** = `{"<animacja>": indeks}` – indeks klatki w animacji Godota (przy `split` przeliczony względem pierwszej klatki zakresu). Skrypt rzeczy czyta `sprite_frames.get_meta("hit_frame", {})` i na `frame_changed` emituje zdarzenie.
+- **Podglądy** `art/previews/<id>.gif` (tło `panel`, powiększenie: zębatki ×6, Maszyny ×3, pomocnicy i karty ×2; akcje i taśmy ze spoczynkiem startują od klatki 0 przez 0,5 s) i `<id>_sheet.png` (wszystkie klatki, `hit_frame` w czerwonej ramce). GIF nie jest źródłem i nie trafia do gry.
+- **`data/assets.json`**: `build` dopisuje/aktualizuje wpis o tym `id` (`category: "Animacje"`, `size`, `frames`, `fps`, `loop`, `durations`, `hit_frame`, `gore`, `spriteframes`, `animations`, `status`, `source`) – tylko gdy plik istnieje; `status: "ok"` (akceptacja autora) nie jest nadpisywany.
+
+### 12.3 Polecenia
+
+```
+python3 tools/art/anim.py import <taśma.png> --frame W H --id <rzecz>_<anim> --fps N [--no-loop] [--durations 2,2,1] [--hit-frame N] [--gore full|reduced|none] [--split idle:0-0,work:1-8]
+python3 tools/art/anim.py build art/anim/<rzecz>/<id>.json…   # taśma + .tres rzeczy + podglądy + wpis w assets.json
+python3 tools/art/anim.py tres <rzecz>                        # sam .tres
+python3 tools/art/anim.py probe <rzecz>… [--scale 3]          # scenes/game/anim_probe.tscn (tylko sprawdzenie pipeline'u)
+python3 tools/art/anim.py check                               # źródła, pary _reduced, PNG w assets/anim/ w palecie, taśmy = źródła
+```
+
+Taśmy z systemu designu (`Animations/<folder>/*.png`) wchodzą przez `import` i od tej chwili źródłem jest JSON. Źródła wieloplikowe (`alembic-work-n.png`) – sklejone w taśmę przed `import`.
+
+### 12.4 Gra
+
+- Krew: `play(anim if Settings.gore_full else anim + "_reduced")`.
+- „Ogranicz ruch”: pętle `stop()` + `frame = 0`; akcje – ostatnia klatka i natychmiastowy `hit`.
+- Zębatka `dir = -1` (np. `gear_16_ash` w parze): `play_backwards()`; taśma ta sama.
+- Napęd `hub` stoi na klatce 0, dopóki nie kupiono węzła.
+
+M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`gear_16_flesh`, `gear_16_ash`, `gear_24_ash`, `gear_32_panel`, `gear_48_panel`, `node_owned`, `node_next`, `hub`), taśmy zaimportowane 1:1 z systemu designu (`Animations/machine/`), `durations` po 1 tiku; scena `scenes/game/anim_probe.tscn` (×3).
 
 ## 13. DO ZROBIENIA (animacje)
 

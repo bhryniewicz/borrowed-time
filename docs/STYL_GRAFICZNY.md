@@ -59,7 +59,7 @@ Paleta w grze: `scripts/autoload/pal.gd` generowany z `grafika/tokens.json` prze
 4. **Krew osobno**: plamy to `BloodStain` (3 warianty), nigdy w sprite; `gore="off"` je ukrywa, każda krwawa animacja ma wariant `_reduced`; Kaplica: ikony z opatrunkiem.
 5. **Ruch tylko podmianą klatek** – bez interpolacji, obrotu bitmapy, rozmyć. „Ogranicz ruch” zatrzymuje na pierwszej klatce. Zębatki kręcą się klatkami (ćwierć zęba/klatka).
 6. Maszyny (seria B): wspólna płyta 48×48, widok 3/4 z góry, zaczepienie = środek dolnej krawędzi; materiały 4–6 odcieni z palety (żelazo `void→void-2→panel→ash-light`, drewno `scab→flesh-dark→flesh`, piasek/kość `flesh→bone-shade→bone`); ruszają się tylko przy pracy (6–12 klatek, 4–8 kl./s); 2 stany: spoczynek i praca.
-7. Pomocnicy: spoczynek 6 klatek 6 kl./s (oddech 1 px), akcja 8 klatek 12 kl./s, `hit_frame` 4; stopy w tym samym miejscu.
+7. Pomocnicy: spoczynek 6 klatek 6 kl./s (oddech 1 px), akcja 10 klatek 12 kl./s, `hit_frame` 5 (D41; numeracja klatek od 0 – D40); stopy w tym samym miejscu.
 8. Karty: ilustracje rz. 5–7 pętla 8 klatek 8 kl./s; holo ramki 7 – 6 kl./s; oko Czarnej 4 kl./s; rzadkości nie widać przed odsłonięciem; wszystkie rewersy jednakowe.
 9. Ofiary rzadkie: obrys 1 px `alarm` + 1 px dither `scab`, dwie klatki pulsu (ok. 2 kl./s).
 10. Hit-stop ok. 0,08 s i wstrząs kamery max 1–2 px przy uderzeniu / rzadkości 6.

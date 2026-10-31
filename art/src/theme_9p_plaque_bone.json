@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_plaque_bone",
+ "out": "assets/theme/9p_plaque_bone.png",
+ "note": "PausedBadge: bone, ink 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKBBBBKKKK",
+   "KKKKBBBBKKKK",
+   "KKKKBBBBKKKK",
+   "KKKKBBBBKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

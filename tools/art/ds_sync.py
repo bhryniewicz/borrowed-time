@@ -12,7 +12,7 @@ Użycie:
   python3 tools/art/ds_sync.py status [--scope anim]                 # co zmieniło się od ostatniej synchronizacji
   python3 tools/art/ds_sync.py snapshot [--scope anim] --note "…"    # po publikacji: punkt odniesienia + wpis w dzienniku
   python3 tools/art/ds_sync.py snapshot <ścieżki> --note "bez zmian w systemie: …"   # tylko wybrane pliki
-  python3 tools/art/ds_sync.py palette <tokens.json>                 # art/palette.json vs tokeny systemu
+  python3 tools/art/ds_sync.py palette [tokens.json]                 # art/palette.json vs tokeny (domyślnie docs/grafika/tokens.json)
   python3 tools/art/ds_sync.py hook-stop [--scope anim]              # hook Stop agenta (JSON ze stdin)
 """
 from __future__ import annotations
@@ -38,38 +38,48 @@ WATCH = [
     "assets/**/*.ttf", "assets/**/*.otf", "assets/**/*.woff2", "assets/**/*.tres",
     "scenes/**/*.tscn",
     "shaders/**/*",
-    "art/manifest.json",
+    "data/assets.json",
 ]
 IGNORE = ["art/previews/**", "**/*.import", ".godot/**", "**/.gitkeep", "**/*.uid"]
 
-PATH_CATEGORY = [
+PATH_CATEGORY = [  # kolejność ma znaczenie; nazwy = kategorie systemu designu (docs/grafika/DESIGN_SYSTEM.md)
     ("/anim/", "Animacje"),
-    ("art/palette.json", "Fundamenty (kolor)"),
-    ("assets/theme/", "Fundamenty / Interfejs"),
-    ("assets/fonts/", "Fundamenty (typografia)"),
-    ("art/manifest.json", "manifest grafik"),
-    ("scenes/", "Ekrany / Interfejs"),
-    ("shaders/", "Interfejs (efekty)"),
-    ("gore", "Pułapki (krew)"),
-    ("stain", "Pułapki (krew)"),
-    ("trap", "Pułapki"),
-    ("pendulum", "Pułapki"),
+    ("art/palette.json", "Fundamenty"),
+    ("assets/palette/", "Fundamenty"),
+    ("assets/theme/main_theme", "Fundamenty"),
+    ("assets/fonts/", "Fundamenty"),
+    ("assets/theme/", "Interfejs"),
+    ("art/src/theme_", "Interfejs"),
+    ("data/assets.json", "manifest grafik"),
+    ("scenes/cellar/", "Ekrany"),
+    ("scenes/screens/", "Ekrany"),
+    ("scenes/main/", "Ekrany"),
+    ("tests/scenes/", "sceny testowe"),
+    ("scenes/game/", "sceny testowe"),
+    ("scenes/ui/", "Interfejs"),
+    ("shaders/", "Interfejs"),
+    ("assets/sprites/resources/", "Zasoby"),
+    ("assets/sprites/machines/", "Maszyny"),
+    ("assets/sprites/gore/", "Maszyny"),
+    ("assets/sprites/victims/", "Postacie"),
+    ("assets/sprites/helpers/", "Postacie"),
+    ("assets/sprites/characters/", "Postacie"),
+    ("assets/sprites/backgrounds/", "Postacie"),
+    ("assets/sprites/backroom/", "Zaplecze"),
+    ("assets/sprites/rooms/", "Zaplecze"),
+    ("assets/sprites/trophies/", "Zaplecze"),
+    ("assets/sprites/counter/", "Lada"),
+    ("assets/cards/", "Koperty i karty"),
+    ("assets/sprites/cards/", "Koperty i karty"),
+    ("assets/sprites/ui/", "Interfejs"),
+    ("stain", "Maszyny"),
+    ("machine", "Maszyny"),
     ("victim", "Postacie"),
-    ("damned", "Postacie"),
-    ("character", "Postacie"),
     ("demon", "Postacie"),
-    ("helper", "Postacie"),
-    ("executioner", "Postacie"),
-    ("confessor", "Postacie"),
-    ("part", "Przedmioty"),
-    ("item", "Przedmioty"),
     ("card", "Koperty i karty"),
     ("envelope", "Koperty i karty"),
-    ("resource", "Zasoby"),
-    ("perk", "Interfejs (perki)"),
+    ("perk", "Drzewka"),
     ("icon", "Interfejs"),
-    ("ui", "Interfejs"),
-    ("screen", "Ekrany"),
 ]
 SCOPES = {
     "visual": {"who": "grafik", "skill": "system-designu", "flag": "", "label": "grafika"},
@@ -130,18 +140,23 @@ def load_snapshot() -> dict | None:
 
 
 def manifest_categories() -> dict[str, str]:
-    p = ROOT / "art/manifest.json"
+    """Kategorie z data/assets.json ({"assets": [{"id", "file", "source", "category", …}]})."""
+    p = ROOT / "data/assets.json"
     if not p.exists():
         return {}
     try:
-        assets = json.loads(p.read_text(encoding="utf-8")).get("assets", {})
+        assets = json.loads(p.read_text(encoding="utf-8")).get("assets", [])
     except Exception:
         return {}
+    if isinstance(assets, dict):
+        assets = list(assets.values())
     cats = {}
-    for a in assets.values():
-        for k in ("path", "source"):
+    for a in assets:
+        if not isinstance(a, dict):
+            continue
+        for k in ("file", "path", "source"):
             if a.get(k) and a.get("category"):
-                cats[a[k]] = a["category"]
+                cats[str(a[k]).split(" ")[0]] = a["category"]
     return cats
 
 
@@ -257,15 +272,16 @@ def cmd_snapshot(paths: list[str], note: str, scope: str) -> int:
 
 def cmd_palette(tokens_path: str) -> int:
     pal = json.loads((ROOT / "art/palette.json").read_text(encoding="utf-8"))
-    game = {k: v.lower() for k, v in {**pal.get("colors", {}), **pal.get("extended", {})}.items()}
+    game = {k: v.lower().replace(" ", "") for k, v in
+            {**pal.get("colors", {}), **pal.get("extended", {}), **pal.get("alpha", {})}.items()}
     tok = json.loads(Path(tokens_path).read_text(encoding="utf-8"))
     ds = {}
     for t in tok.get("color", {}).get("tokens", []):
         v = t.get("value")
         if isinstance(v, dict):
             v = next(iter(v.values()), None)
-        if isinstance(v, str) and v.startswith("#"):
-            ds[t["name"]] = v.lower()
+        if isinstance(v, str) and (v.startswith("#") or v.startswith("rgba(")):
+            ds[t["name"]] = v.lower().replace(" ", "")
     problems = []
     for k, v in game.items():
         if k not in ds:
@@ -338,8 +354,8 @@ def main() -> int:
         return cmd_status("--json" in rest, scope)
     if cmd == "snapshot":
         return cmd_snapshot([r for r in rest if r not in ("--all", "--json")], note, scope)
-    if cmd == "palette" and rest:
-        return cmd_palette(rest[0])
+    if cmd == "palette":
+        return cmd_palette(rest[0] if rest else str(ROOT / "docs/grafika/tokens.json"))
     if cmd == "hook-stop":
         return cmd_hook_stop(scope)
     print(__doc__)

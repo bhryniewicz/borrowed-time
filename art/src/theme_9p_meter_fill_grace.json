@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_meter_fill_grace",
+ "out": "assets/theme/9p_meter_fill_grace.png",
+ "note": "fill grace + 2 px grace-dark u dołu (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "G": "grace",
+  "g": "grace-dark"
+ },
+ "frames": [
+  [
+   "GGGG",
+   "GGGG",
+   "GGGG",
+   "GGGG",
+   "gggg",
+   "gggg"
+  ]
+ ]
+}

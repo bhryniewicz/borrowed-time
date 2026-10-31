@@ -1,0 +1,5 @@
+{
+  "_howto": "Rejestr statów (właściciel: Mechanik). Nowy stat: wpis wg _schema (snake_case, końcówki _mult/_add/_pct/_s/_start/_cap wg SLOWNIK §12) + wartość bazowa w data/balance.json + odczyt EffectSystem.stat(&\"id\") w systemie 'owner'. Projektant perków zamawia stat przez docs/KOLEJKA.md. Stały *_cap nigdy nie jest zmieniany efektem. Liczba niezatwierdzona: 'ROBOCZE' w note.",
+  "_schema": {"id": "string", "default": "number", "min": null, "max": null, "kind": "mult|add|flag", "owner": "system", "note": "string"},
+  "stats": []
+}

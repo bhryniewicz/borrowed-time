@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_panel_permanent",
+ "out": "assets/theme/9p_panel_permanent.png",
+ "note": "PanelPermanent: ramka scab (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKDDDDDDDDDDKKKK......",
+   "KKKKDDDDDDDDDDKKKK......",
+   "KKKKDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDvvvvDDDKKKKKKKKKK",
+   "KKKKDDDvvvvDDDKKKKKKKKKK",
+   "KKKKDDDvvvvDDDKKKKKKKKKK",
+   "KKKKDDDvvvvDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

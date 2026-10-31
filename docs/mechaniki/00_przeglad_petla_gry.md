@@ -113,10 +113,10 @@ Stos pauz: wiele powodów naraz jest dozwolonych; piasek rusza, gdy stos jest pu
 | Kajdany | `shackles[]` | progi Niepokoju | – (kara) | znikają |
 | Karty w Ręce | `hand[]` (2 sloty, max 3 – D18) | Koperty (tylko Ofiary i Pakty) | zagranie klikiem | znikają |
 | Gniazda | `slots_total` | start 4; perki; Klucz `+1 SLOT` (D1 – ponad limit perków, nie ponad 15 miejsc) | pojemność Maszyn (1/2/4) | reset do bazy |
-| Blizny | `scars` (MetaState) | podsumowanie życia (wzór dobiera Analityk po M3 – D6; robocze lata×0,5 + minuty×1 + premie); w trakcie życia bardzo rzadko: losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum, czasem z Alembiku (wynik Onyks/Opal → +1 Blizna, ROBOCZE) – tylko krótkie `+1`, bez licznika w HUD | Drzewo Blizn | **zostają** |
-| Perki | `perks_owned` (MetaState) | Drzewo Blizn | na zawsze | **zostają** (reset drzewa darmowy) |
-| Postacie | `characters_unlocked` (MetaState) | odblokowania (H3) | wybór przed życiem | **zostają** |
-| Wiedza o Maszynach | `machines_known` (MetaState) | każda Maszyna kiedykolwiek kupiona | czarna sylwetka na Stole | **zostaje** |
+| Blizny | `scars` (`Meta`) | podsumowanie życia (wzór dobiera Analityk po M3 – D6; robocze lata×0,5 + minuty×1 + premie); w trakcie życia bardzo rzadko: losowo (nie zawsze, szansa 50% ROBOCZE – D6b) ze spalenia specjalnego Trofeum, czasem z Alembiku (wynik Onyks/Opal → +1 Blizna, ROBOCZE) – tylko krótkie `+1`, bez licznika w HUD | Drzewo Blizn | **zostają** |
+| Perki | `perks_owned` (`Meta`) | Drzewo Blizn | na zawsze | **zostają** (reset drzewa darmowy) |
+| Postacie | `characters_unlocked` (`Meta`) | odblokowania (H3) | wybór przed życiem | **zostają** |
+| Wiedza o Maszynach | `machines_known` (`Meta`) | każda Maszyna kiedykolwiek kupiona | czarna sylwetka na Stole | **zostaje** |
 
 ### 2.6 Przepływ ekranów
 
@@ -175,13 +175,13 @@ Esc: z pomieszczenia na mapę Zaplecza, z mapy do Piwnicy, z nakładki do Piwnic
 
 | Element | Nazwa | Uwagi |
 | --- | --- | --- |
-| Autoloady | `EventBus`, `Data`, `Rng`, `Stats`, `MetaState`, `GameState`, `Hourglass`, `Save`, `Settings`, `GameAPI` | kolejność: EventBus, Data, Rng, Stats, MetaState, GameState, Hourglass, Save, Settings, GameAPI (propozycja; `Hourglass` = dawny `SandClock`, wg C1) |
+| Autoloady | `Pal`, `Rng`, `EventBus`, `DB`, `Settings`, `Meta`, `Run`, `Hourglass`, `Save`, `GameAPI`; staty przez `EffectSystem`/`StatLayer` | kolejność jak w liście (`kamienie_milowe/00_przeglad.md` §3.2, D46; `Hourglass` = dawny `SandClock`, wg C1); szczegóły: `ARCHITEKTURA.md`, `API.md` |
 | Systemy | `ChuteSystem`, `FloorSystem`, `MachineSystem`, `ResolveSystem`, `SurvivorSystem`, `HelperSystem`, `TrophySystem`, `BackroomSystem`, `CounterSystem`, `SchematicSystem`, `EnvelopeSystem`, `YearsSystem`, `DemonSystem`, `CharacterSystem`, `LifeSystem`, `TutorialSystem`, `UpgradeTreeSystem` | propozycja nazw; każdy ma własny strumień `Rng.stream(&"<system>")` |
-| Stan życia | `GameState.sand`, `.blood`, `.souls`, `.scrap`, `.crystals`, `.years`, `.years_peak`, `.life_index`, `.life_time_s` (czas bez pauz), `.rng_seed` | `life_time_s` steruje falami, ofertami, postępem życia |
-| Stan meta | `MetaState.scars`, `.perks_owned`, `.perks_paid`, `.characters_unlocked`, `.machines_known`, `.lives_played`, `.circle`, `.tutorial_seen` | `user://meta.save` (JSON z `version`) |
-| Sygnały pętli | `life_started(life_index, character_id)`, `life_ended(life_index, survived_s, cause)`, `life_settled(summary)`, `campaign_won(circle)`, `pause_pushed(reason)`, `pause_popped(reason)` | `cause`: `sand_out` / `threshold_second` |
-| GameAPI | `GameAPI.available_actions() -> Array[Dictionary]`, `GameAPI.decide(action: Dictionary) -> bool`, `GameAPI.override_value(path, value)`, `GameAPI.load_meta(dict)` | F12; UI i boty wołają to samo |
-| Balans | `data/balance.json`: `start_sand` 180, `sand_rate` 1.0, `alarm_threshold_s` 30, `start_slots` 4, `start_rings` 4, `start_hooks` 2, `start_choir_slots` 3, `start_cauldrons` 1, `start_helper_slots` 2, `hand_slots` 2, `years_threshold` 100 | wszystkie nadpisywalne przez `GameAPI.override_value` |
+| Stan życia | `Run.sand`, `.blood`, `.souls`, `.scrap`, `.crystals`, `.years`, `.years_peak`, `.life_index`, `.life_time_s` (czas bez pauz), `.run_seed` | `life_time_s` steruje falami, ofertami, postępem życia |
+| Stan meta | `Meta.scars`, `.perks_owned`, `.perks_paid`, `.characters_unlocked`, `.machines_known`, `.lives_played`, `.circle_unlocked`, `.tutorial_flags` | `user://save.json` (JSON z `version`; `Save`, `API.md` §5) |
+| Sygnały pętli | `life_started`, `life_ended`, `life_settled`, `campaign_won`, `pause_pushed`, `pause_popped` – jeden argument `payload: Dictionary` (`API.md` §3) | `reason`: `sand_out` / `threshold_second` |
+| GameAPI | `GameAPI.available_actions() -> Array[Dictionary]`, `GameAPI.decide(action: Dictionary) -> Dictionary` (`{ok, reason, result}`, D45), `DB.balance.override(path, value)`, `Meta.load_from_dict(dict)` | F12; UI i boty wołają to samo |
+| Balans | `data/balance.json`: `start_sand` 180, `sand_rate` 1.0, `alarm_threshold_s` 30, `start_slots` 4, `start_rings` 4, `start_hooks` 2, `start_choir_slots` 3, `start_cauldrons` 1, `start_helper_slots` 2, `hand_slots` 2, `years_threshold` 100 | wszystkie nadpisywalne przez `DB.balance.override` / `--override` |
 
 ---
 

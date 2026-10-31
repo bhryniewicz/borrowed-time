@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/ui/demon_offer.gd" id="1_script"]
-
-[node name="DemonOffer" type="CanvasLayer"]
-layer = 4
-visible = false
-script = ExtResource("1_script")

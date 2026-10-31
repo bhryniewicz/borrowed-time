@@ -1,0 +1,15 @@
+{
+ "id": "theme_9p_checker",
+ "out": "assets/theme/9p_checker.png",
+ "note": "szachownica pod nakładkami – Tile (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "V": "void"
+ },
+ "frames": [
+  [
+   "V.",
+   ".V"
+  ]
+ ]
+}

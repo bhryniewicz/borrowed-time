@@ -1,0 +1,100 @@
+# Globalne zdarzenia gry + dziennik JSONL (wymaganie symulacji 6).
+# Kazde zdarzenie: EventBus.emit(&"nazwa", {payload}) -> sygnal `nazwa(payload: Dictionary)` + linia w dzienniku.
+# Lista zdarzen i payloadow: docs/mechaniki/API.md §Zdarzenia (nowe zdarzenie = sygnal tutaj + wiersz w API.md).
+# Linia dziennika: {"t": tick, "sand": sand_ticks, "life": n, "seed": s, "e": nazwa, "p": payload}.
+extends Node
+
+# Wszystkie sygnaly maja jeden argument: payload (Dictionary, tylko typy JSON).
+@warning_ignore("unused_signal")
+signal life_started(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal life_ended(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal life_settled(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal tick_1s(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal settings_changed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal action(payload: Dictionary)
+
+## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
+const BUFFER_LINES := 256
+
+## true = Run emituje tick_1s (tylko z wlaczonym dziennikiem i --verbose).
+var verbose: bool = false
+
+var _log_file: FileAccess = null
+var _log_path: String = ""
+var _buffer: PackedStringArray = PackedStringArray()
+var _warned_unknown: Dictionary = {}
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		disable_log()
+
+
+## Emituje sygnal o nazwie `name` (brak sygnalu = jedno ostrzezenie, bez crasha) i dopisuje linie do dziennika.
+func emit(name: StringName, payload: Dictionary = {}) -> void:
+	if has_signal(name):
+		emit_signal(name, payload)
+	elif not _warned_unknown.has(name):
+		_warned_unknown[name] = true
+		push_warning("EventBus: zdarzenie '%s' bez sygnalu – dopisz do event_bus.gd i API.md" % name)
+	if _log_file != null:
+		_log(name, payload)
+
+
+func is_logging() -> bool:
+	return _log_file != null
+
+
+func log_path() -> String:
+	return _log_path
+
+
+## Otwiera dziennik JSONL (nadpisuje plik). Sciezka absolutna albo user://.
+func enable_log(path: String) -> bool:
+	disable_log()
+	var dir := path.get_base_dir()
+	if dir != "" and not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	_log_file = FileAccess.open(path, FileAccess.WRITE)
+	if _log_file == null:
+		push_error("EventBus: nie moge otworzyc dziennika %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return false
+	_log_path = path
+	return true
+
+
+func disable_log() -> void:
+	if _log_file == null:
+		return
+	flush()
+	_log_file.close()
+	_log_file = null
+	_log_path = ""
+
+
+func flush() -> void:
+	if _log_file == null:
+		return
+	for line in _buffer:
+		_log_file.store_line(line)
+	_buffer.clear()
+	_log_file.flush()
+
+
+func _log(name: StringName, payload: Dictionary) -> void:
+	var entry := {
+		"t": Run.tick_count,
+		"sand": Run.sand_ticks,
+		"life": Run.life_index,
+		"seed": Run.run_seed,
+		"e": String(name),
+		"p": payload,
+	}
+	_buffer.append(JSON.stringify(entry))
+	if _buffer.size() >= BUFFER_LINES:
+		flush()

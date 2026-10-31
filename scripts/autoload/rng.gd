@@ -1,72 +1,109 @@
-# Jedyne zrodlo losowosci w grze. Seed trafia do zapisu.
+# Jedyne zrodlo losowosci w grze (wymaganie symulacji 3, F11/F12).
+# Master seed + osobny strumien na system: losowanie w jednym strumieniu nie przesuwa innego.
+# Specyfikacja: docs/mechaniki/ARCHITEKTURA.md §Rng, docs/mechaniki/API.md §Autoloady.
+# Zakaz globalnych randi()/randf()/shuffle() poza tym plikiem (harness gd).
 extends Node
 
-var seed_value: int = 0
-var _rng := RandomNumberGenerator.new()
-## Strumien kosmetyczny (P-044): plamy krwi, rozrzut efektow UI. Seed pochodny od seed_value,
-## stan NIE trafia do Save – kosmetyka nie zmienia przebiegu gry.
-var _fx := RandomNumberGenerator.new()
+## Dozwolone strumienie. Nowy strumien = wpis tutaj + API.md.
+const STREAM_NAMES: Array[StringName] = [
+	&"victims", &"trials", &"alembic", &"envelopes", &"marked", &"offers", &"shackles", &"upgrade",
+]
 
-# Stala techniczna mieszajaca seed kosmetyczny (nie balans).
-const FX_SEED_SALT: int = 0x5EED_F00D
+var _master_seed: int = 0
+var _streams: Dictionary = {}  # StringName -> RandomNumberGenerator
 
 
 func _ready() -> void:
-	set_seed(int(Time.get_unix_time_from_system()))
+	set_seed(0)
 
 
+## Ustawia master seed i odtwarza wszystkie strumienie (seed strumienia = hash(str(seed) + nazwa)).
 func set_seed(value: int) -> void:
-	seed_value = value
-	_rng.seed = value
-	_fx.seed = hash([value, FX_SEED_SALT])
+	_master_seed = value
+	_streams.clear()
+	for name: StringName in STREAM_NAMES:
+		_streams[name] = _make_stream(name)
 
 
-## Stan generatora (do zapisu: Save trzyma go jako tekst – 64 bity nie mieszcza sie w liczbie JSON).
-func get_state() -> int:
-	return _rng.state
+func master_seed() -> int:
+	return _master_seed
 
 
-func set_state(value: int) -> void:
-	_rng.state = value
+## Seed z zegara – tylko gdy start zycia nie podal seeda (gra z ekranem). Symulacja zawsze podaje seed.
+func random_seed() -> int:
+	return int(Time.get_unix_time_from_system() * 1000.0) & 0x7FFFFFFF
 
 
-## Zwraca true z prawdopodobienstwem p (0..1).
-func roll(p: float) -> bool:
-	return _rng.randf() < p
+func stream(name: StringName) -> RandomNumberGenerator:
+	if not _streams.has(name):
+		if not STREAM_NAMES.has(name):
+			push_error("Rng: nieznany strumien '%s' (dopisz do STREAM_NAMES i API.md)" % name)
+		_streams[name] = _make_stream(name)
+	return _streams[name]
 
 
-func randf() -> float:
-	return _rng.randf()
+## true z prawdopodobienstwem p (0..1).
+func roll(name: StringName, p: float) -> bool:
+	return stream(name).randf() < p
 
 
-func randi_range(from: int, to: int) -> int:
-	return _rng.randi_range(from, to)
+func randf(name: StringName) -> float:
+	return stream(name).randf()
 
 
-## Zwraca indeks wylosowany wg wag (-1 gdy suma wag <= 0).
-func pick_weighted(weights: Array) -> int:
+func randi_range(name: StringName, from: int, to: int) -> int:
+	return stream(name).randi_range(from, to)
+
+
+## Element wylosowany wg wag (null, gdy brak elementow albo suma wag <= 0).
+func pick_weighted(name: StringName, items: Array, weights: Array) -> Variant:
+	if items.is_empty() or items.size() != weights.size():
+		if items.size() != weights.size():
+			push_error("Rng.pick_weighted: items (%d) != weights (%d)" % [items.size(), weights.size()])
+		return null
 	var total: float = 0.0
-	for w in weights:
-		total += float(w)
+	for w: Variant in weights:
+		total += maxf(float(w), 0.0)
 	if total <= 0.0:
-		return -1
-	var r: float = _rng.randf() * total
-	for i in weights.size():
-		r -= float(weights[i])
+		return null
+	var r: float = stream(name).randf() * total
+	for i in items.size():
+		r -= maxf(float(weights[i]), 0.0)
 		if r < 0.0:
-			return i
-	return weights.size() - 1
+			return items[i]
+	return items[items.size() - 1]
 
 
-# --- Strumien kosmetyczny (P-044) – tylko dla UI/efektow, nigdy dla logiki gry. ---
+## Tasowanie Fisher-Yates w miejscu, strumieniem `name`.
+func shuffle(name: StringName, arr: Array) -> void:
+	var rng := stream(name)
+	for i in range(arr.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp: Variant = arr[i]
+		arr[i] = arr[j]
+		arr[j] = tmp
 
-func fx_randf() -> float:
-	return _fx.randf()
+
+## Stan do zapisu (stany 64-bit jako tekst – JSON nie zmiesci ich w liczbie).
+func state() -> Dictionary:
+	var streams := {}
+	for name: StringName in _streams:
+		var rng: RandomNumberGenerator = _streams[name]
+		streams[String(name)] = {"seed": str(rng.seed), "state": str(rng.state)}
+	return {"seed": _master_seed, "streams": streams}
 
 
-func fx_randi_range(from: int, to: int) -> int:
-	return _fx.randi_range(from, to)
+func restore(d: Dictionary) -> void:
+	set_seed(int(d.get("seed", 0)))
+	var streams: Dictionary = d.get("streams", {})
+	for key: Variant in streams:
+		var entry: Dictionary = streams[key]
+		var rng := stream(StringName(str(key)))
+		rng.seed = String(entry.get("seed", "0")).to_int()
+		rng.state = String(entry.get("state", "0")).to_int()
 
 
-func fx_roll(p: float) -> bool:
-	return _fx.randf() < p
+func _make_stream(name: StringName) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(_master_seed) + String(name))
+	return rng

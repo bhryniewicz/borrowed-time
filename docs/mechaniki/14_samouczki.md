@@ -1,14 +1,14 @@
 # 14 · Samouczki – głos demona
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
+**Stan na:** 31.10.2026 (nagłówek M0) · **Kamień:** M1 (stub), M12 (pełny) · status: szkic · **Kanon:** `../DECYZJE.md` T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
 **Źródła:** Piwnica v4 §5; Koncept v2 §2, §10; Plan implementacji M9 („samouczek w głosie demona”); Postacie §1; Perki §2; Analityk dec. 12; pozostałe pliki `mechaniki/` (sekcje „Samouczek” – ten plik je zbiera i porządkuje).
-**Teksty EN = na ekranie (`locale/strings.csv`, klucze `tut.*`), PL = tłumaczenie. Wszystkie kwestie robocze, do redakcji; imię i głos demona robocze zostają – D11 („THE DEMON”).**
+**Teksty EN = na ekranie (`locale/strings.csv`, klucze `TUT_*` – konwencja M0 §5; dawne `tut.*`), PL = tłumaczenie. Wszystkie kwestie robocze, do redakcji; imię i głos demona robocze zostają – D11 („THE DEMON”).**
 
 ---
 
 ## 1. Idea w jednym akapicie
 
-Samouczek prowadzi **głos demona** w dymku na dolnym pasku Piwnicy. Nie ma osobnego trybu, okien „kliknij tutaj” ani blokowania gry: każda kwestia pada **raz na całą grę** przy **pierwszym pojawieniu się** nowej rzeczy (pierwsza fala, Maszyna, łup, Trofeum, Ocalony, Koperta, karta w Ręce, Lada, Zaplecze, Schematy, Kajdany, alarm, śmierć, Blizny, Drzewo Blizn, postać…) i niczego nie zatrzymuje poza ekranami, które i tak pauzują. Do kwestii dochodzi **podświetlenie** elementu (ramka `bone` pulsująca 2 klatki, do pierwszego kliknięcia albo 10 s) i w razie potrzeby **odsłonięcie** zakładki lub przycisku, który do tej pory był ukryty. Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → alarm → śmierć → Blizny → perk. Drugie i trzecie życie stopniowo odsłaniają resztę. Flaga `MetaState.tutorial_seen.<id>` zapisuje każdą kwestię; ustawienie `skip_tutorial` ustawia wszystkie flagi naraz i odsłania wszystkie zakładki.
+Samouczek prowadzi **głos demona** w dymku na dolnym pasku Piwnicy. Nie ma osobnego trybu, okien „kliknij tutaj” ani blokowania gry: każda kwestia pada **raz na całą grę** przy **pierwszym pojawieniu się** nowej rzeczy (pierwsza fala, Maszyna, łup, Trofeum, Ocalony, Koperta, karta w Ręce, Lada, Zaplecze, Schematy, Kajdany, alarm, śmierć, Blizny, Drzewo Blizn, postać…) i niczego nie zatrzymuje poza ekranami, które i tak pauzują. Do kwestii dochodzi **podświetlenie** elementu (ramka `bone` pulsująca 2 klatki, do pierwszego kliknięcia albo 10 s) i w razie potrzeby **odsłonięcie** zakładki lub przycisku, który do tej pory był ukryty. Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → alarm → śmierć → Blizny → perk. Drugie i trzecie życie stopniowo odsłaniają resztę. Flaga `Meta.tutorial_flags[<id>]` zapisuje każdą kwestię; ustawienie `skip_tutorial` ustawia wszystkie flagi naraz i odsłania wszystkie zakładki.
 
 ---
 
@@ -19,11 +19,11 @@ Samouczek prowadzi **głos demona** w dymku na dolnym pasku Piwnicy. Nie ma osob
 | Zasada | Ustalenie |
 | --- | --- |
 | Nośnik | `DemonSystem.say(line_id, kind = tutorial)` → awatar + dymek na dolnym pasku (W2); dłuższe kwestie na ekranach decyzji jako dymek na tym ekranie |
-| Raz na całą grę | `MetaState.tutorial_seen[id] = true` ustawiane **po wyświetleniu** (nie po wyzwoleniu); zapis w `user://meta.save` |
+| Raz na całą grę | `Meta.tutorial_flags[id] = true` ustawiane **po wyświetleniu** (nie po wyzwoleniu); zapis w `user://save.json` (`Save`) |
 | Nie blokuje | brak pauzy, brak „kliknij, żeby kontynuować”; dymek 5–6 s (czas rzeczywisty), klik zamyka |
 | Kolejka | jedna kwestia naraz; oferta demona ma pierwszeństwo; niewyświetlona kwestia czeka w `speech_queue` max 30 s, potem wraca do puli (flaga nie ustawiona) |
 | Podświetlenie | `TutorialSystem.highlight(node_path, until_click := true, ttl_s := 10)` – ramka `bone` 2 px pulsująca; max 1 naraz |
-| Odsłanianie | zakładki/przyciski ukryte do pierwszego warunku (`tab_unlocked(tab)`); po odsłonięciu widoczne na zawsze (`MetaState.ui_unlocked[]`) |
+| Odsłanianie | zakładki/przyciski ukryte do pierwszego warunku (`tab_unlocked(tab)`); po odsłonięciu widoczne na zawsze (`Meta.ui_unlocked[]` – pole dochodzi w M12) |
 | Pomiń samouczek | Ustawienia → `SKIP TUTORIAL` (domyślnie off): ustawia wszystkie `tutorial_seen.* = true` i `ui_unlocked = all`; odwracalne (`RESET TUTORIAL` czyści flagi) |
 | Język | EN na ekranie, PL przez `tr()`; klucze `tut.<id>` |
 | Nie zdradza | Sceny Demona, zawartości Kopert, szans ukrytych |
@@ -195,11 +195,11 @@ Cel: gracz rozumie pętlę i kupuje pierwszy perk. Życie 2 (ok. 4–5 min): Tro
 | Element | Nazwa |
 | --- | --- |
 | Zasób | `TutorialStepDef` (`id`, `trigger_event: StringName`, `trigger_filter: Dictionary` (np. `{is_bad: true}`, `{min_value: 3}`), `line_id` → `DemonLineDef`, `highlight_path`, `unlock_tab`, `screen`: `cellar`/`any`/`<screen>`, `min_life_index` 1, `priority` 0) – `data/tutorial/steps/*.tres` ×~70 |
-| Stan meta | `MetaState.tutorial_seen: Dictionary[StringName → bool]`, `MetaState.ui_unlocked: Array[StringName]` (`tab_machines`, `tab_envelopes`, `tab_rooms`, `tab_crystals`, `tab_helpers`, `tab_demon`, `ring_slots`, `scales`, `last_chance`, `upgrade_tree`) |
+| Stan meta | `Meta.tutorial_flags: Dictionary[String → bool]` (od M0), `Meta.ui_unlocked: Array[StringName]` (M12) (`tab_machines`, `tab_envelopes`, `tab_rooms`, `tab_crystals`, `tab_helpers`, `tab_demon`, `ring_slots`, `scales`, `last_chance`, `upgrade_tree`) |
 | Ustawienia | `Settings.skip_tutorial: bool` |
 | System | `TutorialSystem` (autoload lub system): subskrybuje `EventBus` wg `trigger_event`, sprawdza filtr i flagę, woła `DemonSystem.say`, `highlight`, `unlock_tab`; `reset_all()`, `skip_all()` |
 | Sygnały | `tutorial_step_shown(id)`, `tutorial_step_queued(id)`, `tab_unlocked(tab)`, `highlight_started(path)`, `highlight_ended(path)` |
-| GameAPI | brak akcji (samouczek jest pasywny); `GameAPI.load_meta({tutorial_seen: all})` dla symulatora |
+| GameAPI | brak akcji (samouczek jest pasywny); symulator ładuje profil z flagami przez `--meta=plik.json` → `Meta.load_from_dict({tutorial_flags: …})` |
 | Lokalizacja | `locale/strings.csv`: `tut.welcome`, `tut.first_wave`, … (EN, PL) |
 | Balans | `data/balance.json`: `tutorial_speech_ttl_s` 6, `tutorial_queue_ttl_s` 30, `tutorial_highlight_ttl_s` 10, `fine_print_min_life` 2, `run_comment_min_life` 2 |
 
@@ -251,3 +251,13 @@ Ten plik jest samouczkiem. Zasada nadrzędna: **każda nowa mechanika dopisana d
 | Cele długości życia (zatwierdzone na teraz) | D7 |
 | Imię i głos demona robocze | D11 |
 | Tier I bez Złomu | D14 |
+
+---
+
+## 10. Implementacja – rejestr flag (dopisuje Mechanik)
+
+Stan M0: `Meta.tutorial_flags` istnieje (pusty słownik `id → bool`, w `Meta.to_dict()` i zapisie), `TutorialSystem` jeszcze nie (stub w M1, pełny w M12). Obowiązują **T1** (głos demona, każda kwestia raz na całą grę, przy pierwszym pojawieniu się rzeczy) i **T2** (samouczek nie blokuje gry ani piasku; pierwsze życie ok. 3 min uczy pętli). Każda flaga trafia do tej tabeli w kamieniu, który ją wprowadza; zdarzenie `tutorial_shown(key)` (SLOWNIK §9) dochodzi razem z `TutorialSystem`.
+
+| Flaga (`Meta.tutorial_flags`) | Kwestia (klucz `TUT_*`) | Wyzwalacz (zdarzenie `EventBus`) | Kamień |
+| --- | --- | --- | --- |
+| – | – | – | – |

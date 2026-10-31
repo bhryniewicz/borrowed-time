@@ -109,7 +109,7 @@ Udział = waga tagu / suma wag stylu (`kill+spare+gamble+automation`). Tag < **1
 | Tępe Ostrza | DULL BLADES | Wyroki o 30% dłużej | `kill` | `work_time_mult_verdict` 1.3 |
 | Zimny Chór (dawniej Zimne Cele) | COLD CHOIR | dochód Chóru −30% (ROBOCZE przemapowanie) | `spare` | `choir_income_mult` 0.7 |
 | Fałszywe Koperty | FORGED ENVELOPES | +1 zła karta w każdej Kopercie | `gamble` | `envelope_extra_bad` 1 |
-| Krzywy Bęben | CROOKED DRUM | Próby: Trofeum/Ocalony −10 pkt (Ruletka o lata poza MVP – D9) | `gamble` | `extra_loot_add` −10 |
+| Krzywa Kość | CROOKED DIE | Próby: Trofeum/Ocalony −10 pkt (Ruletka o lata poza MVP – D9; dawny „Krzywy Bęben” – D48) | `gamble` | `extra_loot_add` −10 |
 | Zardzewiałe Tryby | RUSTED GEARS | losowa Maszyna stoi 30 s co 3 min | `automation` | timer |
 | Głuchy Kat / Ślepy Spowiednik | DEAF EXECUTIONER / BLIND CONFESSOR | pomocnik danej klasy 30% wolniej | `automation` | `helper_speed_mult` 0.7 |
 
@@ -210,10 +210,10 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 | Element | Nazwa |
 | --- | --- |
 | Zasoby | `CircleDef` (`id` 1–7, `years_threshold`, `unrest_stages: Array[float]` [0.25,0.5,0.75,0.9], `shackles_per_stage` [1,1,2,2], `shackle_choices` 3, `scene_cut_pct` 0.1, `drafting_pauses`, `marked_mult`, `years_price_mult`, `final_shackles` 1, `one_active_pact`); `ShackleDef` (`id`, `name_key`, `tag`, `effects`, `is_final`, `icon`); `YearsSourceDef` (dla czasu: `rate_by_minute` [[0,1],[10,1.5],[20,2]]) |
-| Stan | `GameState.years: float`, `years_peak: float`, `unrest_stage: int` (0–4), `stages_done: Array[bool]`, `shackles_active: Array[StringName]`, `final_shackle: StringName`, `demon_scene_done: bool`, `seal_active: bool`, `tribute_count`, `marked_streams: Array` (raty), `blood_hour_ready_t`; `MetaState.circle`, `circles_unlocked`, `active_pact: StringName` (Krąg V+; `&""` = brak Paktu; ustawiane akcją `pact_choose`, `16`) |
+| Stan | `Run.years: float`, `years_peak: float`, `unrest_stage: int` (0–4), `stages_done: Array[bool]`, `shackles_active: Array[StringName]`, `final_shackle: StringName`, `demon_scene_done: bool`, `seal_active: bool`, `tribute_count`, `marked_streams: Array` (raty), `blood_hour_ready_t`; `Meta.circle_unlocked` (bieżący Krąg: `Run.circle`), `active_pact: StringName` (Krąg V+; `&""` = brak Paktu; ustawiane akcją `pact_choose`, `16`) |
 | System | `YearsSystem` (`tick_time`, `add_years(amount, source)`, `spend_years`, `check_thresholds`, `pick_shackle_cards`, `demon_scene`, `game_end`), `DemonSystem.mood` |
 | Sygnały | `years_changed(years, delta, source)`, `years_peak_changed(peak)`, `unrest_stage_entered(stage)`, `shackle_offered(stage, cards)`, `shackle_chosen(id)`, `shackle_broken(id)`, `seal_consumed(stage)`, `demon_scene_started`, `demon_scene_finished(final_shackle)`, `campaign_won(circle)`, `marked_rate_tick(uid, years_left)`, `tribute_paid(price, count)`, `blood_hour_awarded` |
-| GameAPI | `decide({type:"shackle_choose", id})`, `decide({type:"buy_counter", item:"seal"|"break_shackle"|"last_chance"|"tribute"})`, `decide({type:"demon_scene_continue"})` |
+| GameAPI | `decide({id:"shackle_choose", params:{id}})`, `decide({id:"counter_buy", params:{item_id:"seal"|"break_shackle"|"tribute"}})`, `decide({id:"last_chance", params:{}})`, `decide({id:"demon_scene_continue", params:{}})` (D45) |
 | Dane | `data/circles/circle_{1..7}.tres`, `data/shackles/*.tres` ×11 (D31) + `final_*.tres` ×6, `data/balance.json`: `years_time_rates`, `marked_kill_years` 4, `marked_spare_years` 1, `marked_spare_ticks` 6, `marked_spare_interval_s` 30, `tribute_years` 2, `blood_hour_years` 1, `blood_hour_cd_s` 180, `seal_cost_years` 5 |
 
 ---

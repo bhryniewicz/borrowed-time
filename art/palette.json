@@ -1,38 +1,44 @@
 {
-  "version": 2,
-  "_note": "Paleta gry (D-003): 11 kolorów z docs/STYL_GRAFICZNY.md §2 i scripts/autoload/pal.gd. Nazwy = stałe Pal w snake_case. Nowy kolor tylko przez propozycję w docs/DECYZJE.md i zgodę autora. Czysta czerń #000 dozwolona wyłącznie w Theme jako twardy cień paneli UI (STYL §2) – nie w sprite'ach.",
+  "version": 3,
+  "_note": "GENEROWANY przez tools/sync_palette.py z docs/grafika/tokens.json – nie edytuj ręcznie. 17 tokenów: 16 kryjących (colors) + bulb-glow (alpha, tylko w scenie, nigdy w PNG). Nazwy = tokeny systemu designu.",
   "colors": {
     "void": "#1b1a1d",
-    "void_2": "#24232a",
-    "ash": "#353441",
-    "ash_light": "#4b4a5a",
+    "void-2": "#24232a",
+    "panel": "#353441",
+    "wall-seam": "#2c2b37",
+    "pause-stripe": "#201f24",
+    "ash-light": "#4b4a5a",
     "bone": "#f3d8d8",
-    "bone_shade": "#d8b5b5",
-    "sand": "#b18b8b",
-    "flesh_dark": "#8a6a6c",
+    "bone-shade": "#d8b5b5",
+    "flesh": "#b18b8b",
+    "flesh-dark": "#8a6a6c",
     "alarm": "#ef1a1a",
     "blood": "#ac1717",
-    "scab": "#6e1719"
-  },
-  "extended": {
+    "scab": "#6e1719",
     "grace": "#9ad37f",
-    "grace_dark": "#4f8a4c"
+    "grace-dark": "#4f8a4c",
+    "ink": "#000000"
   },
-  "_note_extended": "extended: kolory łaski spowiednika (D-008 / P-014, decyzja autora 2026-10-23) – WYŁĄCZNIE światło/ognik spowiednika, nie UI, nie tekst.",
+  "alpha": {
+    "bulb-glow": "rgba(243, 216, 216, 0.08)"
+  },
   "letters": {
     "V": "void",
-    "v": "void_2",
-    "A": "ash",
-    "a": "ash_light",
+    "v": "void-2",
+    "A": "panel",
+    "W": "wall-seam",
+    "P": "pause-stripe",
+    "a": "ash-light",
     "B": "bone",
-    "b": "bone_shade",
-    "F": "sand",
-    "f": "flesh_dark",
+    "b": "bone-shade",
+    "F": "flesh",
+    "f": "flesh-dark",
     "R": "alarm",
     "r": "blood",
     "D": "scab",
     "G": "grace",
-    "g": "grace_dark"
+    "g": "grace-dark",
+    "K": "ink"
   },
   "rules": {
     "allow_transparent": true,

@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_panel",
+ "out": "assets/theme/9p_panel.png",
+ "note": "PanelContainer: ink 4, ramka panel 3, środek void-2, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKAAAAAAAAAAKKKK......",
+   "KKKKAAAAAAAAAAKKKK......",
+   "KKKKAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAvvvvAAAKKKKKKKKKK",
+   "KKKKAAAvvvvAAAKKKKKKKKKK",
+   "KKKKAAAvvvvAAAKKKKKKKKKK",
+   "KKKKAAAvvvvAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,486 @@
+{
+  "_note": "Manifest grafik (właściciel: Grafik). Kod bierze plik po 'id'. status: ok/placeholder/missing; category = kategoria systemu designu (docs/grafika/DESIGN_SYSTEM.md). Wpisy animacji dopisuje Animator.",
+  "assets": [
+    {
+      "id": "theme_main",
+      "file": "assets/theme/main_theme.tres",
+      "category": "Fundamenty",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py"
+    },
+    {
+      "id": "font_display",
+      "file": "assets/fonts/silkscreen.tres",
+      "category": "Fundamenty",
+      "status": "ok",
+      "source": "assets/fonts/Silkscreen-Regular.ttf (fallback PixelifySans)"
+    },
+    {
+      "id": "font_body",
+      "file": "assets/fonts/pixelify.tres",
+      "category": "Fundamenty",
+      "status": "ok",
+      "source": "assets/fonts/PixelifySans-Variable.ttf"
+    },
+    {
+      "id": "theme_9p_button_disabled",
+      "file": "assets/theme/9p_button_disabled.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_disabled.json"
+    },
+    {
+      "id": "theme_9p_button_primary",
+      "file": "assets/theme/9p_button_primary.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_primary.json"
+    },
+    {
+      "id": "theme_9p_button_primary_hover",
+      "file": "assets/theme/9p_button_primary_hover.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_primary_hover.json"
+    },
+    {
+      "id": "theme_9p_button_primary_pressed",
+      "file": "assets/theme/9p_button_primary_pressed.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_primary_pressed.json"
+    },
+    {
+      "id": "theme_9p_button_secondary",
+      "file": "assets/theme/9p_button_secondary.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_secondary.json"
+    },
+    {
+      "id": "theme_9p_button_secondary_hover",
+      "file": "assets/theme/9p_button_secondary_hover.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_secondary_hover.json"
+    },
+    {
+      "id": "theme_9p_checker",
+      "file": "assets/theme/9p_checker.png",
+      "size": [
+        2,
+        2
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_checker.json"
+    },
+    {
+      "id": "theme_9p_frame",
+      "file": "assets/theme/9p_frame.png",
+      "size": [
+        22,
+        22
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_frame.json"
+    },
+    {
+      "id": "theme_9p_meter",
+      "file": "assets/theme/9p_meter.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter.json"
+    },
+    {
+      "id": "theme_9p_meter_fill_blood",
+      "file": "assets/theme/9p_meter_fill_blood.png",
+      "size": [
+        4,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter_fill_blood.json"
+    },
+    {
+      "id": "theme_9p_meter_fill_grace",
+      "file": "assets/theme/9p_meter_fill_grace.png",
+      "size": [
+        4,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter_fill_grace.json"
+    },
+    {
+      "id": "theme_9p_meter_fill_sand",
+      "file": "assets/theme/9p_meter_fill_sand.png",
+      "size": [
+        4,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter_fill_sand.json"
+    },
+    {
+      "id": "theme_9p_panel",
+      "file": "assets/theme/9p_panel.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_panel.json"
+    },
+    {
+      "id": "theme_9p_panel_dark",
+      "file": "assets/theme/9p_panel_dark.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_panel_dark.json"
+    },
+    {
+      "id": "theme_9p_panel_permanent",
+      "file": "assets/theme/9p_panel_permanent.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_panel_permanent.json"
+    },
+    {
+      "id": "theme_9p_plaque",
+      "file": "assets/theme/9p_plaque.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_plaque.json"
+    },
+    {
+      "id": "theme_9p_plaque_bone",
+      "file": "assets/theme/9p_plaque_bone.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_plaque_bone.json"
+    },
+    {
+      "id": "theme_9p_stripes_pause",
+      "file": "assets/theme/9p_stripes_pause.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_stripes_pause.json"
+    },
+    {
+      "id": "machine_gear_16_ash",
+      "file": "assets/anim/machine/machine_gear_16_ash.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "gear_16_ash"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_gear_16_ash.json"
+    },
+    {
+      "id": "machine_gear_16_flesh",
+      "file": "assets/anim/machine/machine_gear_16_flesh.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "gear_16_flesh"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_gear_16_flesh.json"
+    },
+    {
+      "id": "machine_gear_24_ash",
+      "file": "assets/anim/machine/machine_gear_24_ash.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "gear_24_ash"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_gear_24_ash.json"
+    },
+    {
+      "id": "machine_gear_32_panel",
+      "file": "assets/anim/machine/machine_gear_32_panel.png",
+      "category": "Animacje",
+      "size": [
+        32,
+        32
+      ],
+      "frames": 8,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "gear_32_panel"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_gear_32_panel.json"
+    },
+    {
+      "id": "machine_gear_48_panel",
+      "file": "assets/anim/machine/machine_gear_48_panel.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 12,
+      "fps": 3,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "gear_48_panel"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_gear_48_panel.json"
+    },
+    {
+      "id": "machine_hub",
+      "file": "assets/anim/machine/machine_hub.png",
+      "category": "Animacje",
+      "size": [
+        40,
+        40
+      ],
+      "frames": 12,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "hub"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_hub.json"
+    },
+    {
+      "id": "machine_node_next",
+      "file": "assets/anim/machine/machine_node_next.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "node_next"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_node_next.json"
+    },
+    {
+      "id": "machine_node_owned",
+      "file": "assets/anim/machine/machine_node_owned.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine/machine.tres",
+      "animations": [
+        "node_owned"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine/machine_node_owned.json"
+    }
+  ]
+}

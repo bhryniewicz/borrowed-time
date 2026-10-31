@@ -226,11 +226,11 @@ Balance         start_sand, sand_rate, alarm_threshold, slots_start(4), rings_st
                 offer_first_s(300), offer_every_s(600), fine_print_first_s(300), fine_print_every_s(600), fine_print_window_s(20)
 ```
 
-Stan: `Run` (życie: sand, blood, souls, streak, machines[], victims[], survivors[], helpers[], trophies[], rooms{}, keys, hand[], active_effects[], schematics_unlocked[], years, shackles[], unrest, profile, upgrade_nodes[]) i `Meta` (trwałe: scars, perks_owned{}, perks_paid{}, characters_unlocked[], character_goals{}, lives_played, circle_unlocked, machines_known[], tutorial_seen{}, active_pact (Krąg V+, D13b), settings).
+Stan: `Run` (życie: sand, blood, souls, streak, machines[], victims[], survivors[], helpers[], trophies[], rooms{}, keys, hand[], active_effects[], schematics_unlocked[], years, shackles[], unrest, profile, upgrade_nodes[]) i `Meta` (trwałe: scars, perks_owned{}, perks_paid{}, characters_unlocked[], character_goals{}, lives_played, circle_unlocked, machines_known[], tutorial_flags{}, active_pact (Krąg V+, D13b), settings; od M0: `Run.run_seed`, `Run.is_alive`, `Meta.SCHEMA_VERSION`).
 
 ## 9. Sygnały EventBus (dziennik zdarzeń)
 
-Każdy sygnał ma odpowiednik w dzienniku `events.jsonl` (`t`, `event`, `payload`). Minimum:
+Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` – `mechaniki/symulacja.md` §3) i **jeden argument `payload: Dictionary`** (`API.md` §3; zapisy typu `life_started(life_index, character)` poniżej to skrót pól payloadu). Emisja tylko `EventBus.emit(&"nazwa", {...})`. Zdarzenia M0: `life_started`, `life_ended`, `life_settled`, `tick_1s`, `settings_changed`, `action` (każda próba `GameAPI.decide`). Minimum:
 
 `sand_changed(sand)`, `pause_pushed(reason)`, `pause_popped(reason)`, `alarm_started`, `alarm_ended`, `life_started(life_index, character)`, `life_ended(reason)`, `life_settled(summary)`,
 `wave_dropped(victims[])`, `victim_placed(victim, machine)`, `victim_died(victim, machine, loot)`, `victim_survived(victim, machine, loot)`, `victim_spared_nothing(victim, machine)`,
@@ -248,7 +248,7 @@ Każdy sygnał ma odpowiednik w dzienniku `events.jsonl` (`t`, `event`, `payload
 
 ## 10. GameAPI (interfejs decyzji – to samo dla gracza, pomocników i botów)
 
-`GameAPI.available_actions() -> Array[Action]` (każda: `id`, `args`, `cost`, `enabled`, `reason`) i `GameAPI.decide(action: Dictionary) -> Dictionary` (`{id, params}` → `{ok, reason, result}`; D45). Akcje (`id` + `params`):
+`GameAPI.available_actions() -> Array[Action]` (kształt od M0: `{id, kind, params, cost, enabled, why_disabled, label_key}`; `kind` ∈ {`debug`, …}) i `GameAPI.decide(action: Dictionary) -> Dictionary` (`{id, params}` → `{ok, reason, result}`; D45). Akcje M0: `noop`, `end_life` (obie `kind: debug`, boty je pomijają od M1 – Q-019b). Docelowe akcje (`id` + `params`):
 
 `place_victim(victim_id, machine_id)`, `buy_machine(machine_id, spot?)`, `dismantle_machine(machine_id)`, `install_crystal(machine_id, crystal_id)`,
 `survivor_choice(survivor_id, choir|alembic|recruit, class?)`, `recruit_from_choir(member_id, class)`, `hire_helper(class)`, `assign_helper(helper_id, machine_id)`,
@@ -259,6 +259,23 @@ Każdy sygnał ma odpowiednik w dzienniku `events.jsonl` (`t`, `event`, `payload
 `envelope_buy(kind)`, `card_reveal(i)`, `card_pick(i)`, `envelope_take()`, `envelope_reroll()`, `fine_print_sign()`, `fine_print_refuse()`, `hand_play(card_id)`, `hand_discard(card_id)`,
 `shackle_choose(id)`, `last_chance()`,
 `node_install(node_id)`, `perk_carve(id)`, `scar_tree_reset()`, `pact_choose(id|null)` (Krąg V+, `null` = `NO PACT` – D13b), `character_select(id)`, `begin_life()`, `open_screen(name)`, `close_screen()`.
+
+### 10.1 Nazwy infrastruktury z M0 (kod: `scripts/`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| seed życia | `Run.run_seed` (w `snapshot()`: `seed`) | `seed` zasłaniałoby funkcję globalną GDScript |
+| zapis ustawień | `Settings.load_settings()` / `save_settings()` | `load` zasłaniałoby wbudowane |
+| pętla gry (węzeł) | `GameLoop` (`scripts/main/game_loop.gd`) | stały krok `TICK` z `time.tick_seconds` |
+| router ekranów | `ScreenRouter` (`scripts/main/screen_router.gd`) | `register/show/back`, `PAUSING_SCREENS` |
+| runner headless | `headless_runner.gd` + `SimSession` (`sim_session.gd`) | autoloady niewidoczne przy kompilacji skryptu `-s`, stąd podział |
+| bot | `BotBase` (`legal()`, filtruje `kind == debug`), `BotRandom` | `bot_base.gd` Mechanik, `bot_*.gd` strategii – Analityk (D50) |
+| dziennik zdarzeń | `EventLog` (`event_log.gd`), `EventBus.enable_log(path)` | JSONL, klucze sortowane |
+| klasa balansu | `Balance` (`DB.balance`): `get_value`, `override`, `s_to_ticks`, `ticks_to_s` | nadpisania tylko w pamięci |
+| nadpisanie definicji | `DB.override_def("kategoria/id", pole, wartość)` | CLI: Q-019 |
+| tryb krwi | `Settings.blood_mode` (`full` / `reduced`, D51) | nie `gore_full` |
+| skala | `Settings.scale_mode` (`fractional` / `integer`, D27) | |
+| powody końca życia | `sand_out`, `end_life_action`, `max_ticks`, `restarted`, `test` | `API.md` §1 |
 
 ## 11. Nazwy przestarzałe – NIE UŻYWAĆ
 

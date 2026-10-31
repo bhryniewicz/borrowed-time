@@ -11,7 +11,7 @@ Stan na 29.10.2026 (po drugiej rundzie decyzji D1, D13b, D14b, D17b, D22b). Plik
 | Warstwa | Waluta | Trwałość | Gdzie w grze | Plik danych | Ekran | Właściciel |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Drzewo Blizn** (34 perki) | Blizny | **na zawsze** (do resetu drzewa, zawsze darmowego) | między życiami | `data/perks/*.tres` (`PerkDef`) | `ScreenScarTree` | projektant perków |
-| **Drzewko Maszyny** (ok. 70 zębatek) | piasek | **na to życie**, reset po śmierci | w życiu, pauza decyzyjna | `data/machine_tree/*.tres` (`MachineNodeDef`) | `ScreenUpgradeTree` | projektant perków (treść zatwierdzona D3, liczby robocze) |
+| **Drzewko Maszyny** (ok. 70 zębatek) | piasek | **na to życie**, reset po śmierci | w życiu, pauza decyzyjna | `data/upgrade_nodes/*.tres` (`MachineNodeDef`) | `ScreenUpgradeTree` | projektant perków (treść zatwierdzona D3, liczby robocze) |
 | **Schematy** (12 Maszyn) | waluta rodziny + piasek + Złom tier II–III (+ kryształ); tier I bez Złomu (D14) | na to życie, reset co życie; wiedza (sylwetki) zostaje | Stół kreślarski | `data/schematics/*.tres` | `ScreenSchematics` | projektant perków |
 | **Łaski, Wzmocnienia, Pakty z kart** | karty z Kopert (Krew / Dusze / piasek) | Łaska: do końca życia; Wzmocnienie: na czas; Pakt: daje, potem krótko zabiera | Koperty, Ręka | `data/fate_cards/*.tres` (`FateCardDef`) | stół otwierania, `HAND` | projektant perków |
 | **Modyfikatory postaci** | – (odblokowanie) | całe życie, od startu | wybór postaci | `data/characters/*.tres` (`CharacterDef.modifiers[]`) | `ScreenCharacterSelect` | mechanik + projektant |
@@ -281,7 +281,7 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 
 Zapis meta: `Meta.perks_owned: Array[StringName]`, `Meta.perks_paid: Dictionary[StringName,int]` (`user://save.json`). Reset: `scars += sum(perks_paid.values())`, oba puste. Szczegóły w `01_drzewo_blizn.md` §6.
 
-### 6.2 `MachineNodeDef` (`data/machine_tree/<id>.tres`) – patrz `02_drzewko_maszyny.md` §6.
+### 6.2 `MachineNodeDef` (`data/upgrade_nodes/<id>.tres`) – patrz `02_drzewko_maszyny.md` §6.
 
 ### 6.3 `FateCardDef` (`data/fate_cards/<id>.tres`)
 

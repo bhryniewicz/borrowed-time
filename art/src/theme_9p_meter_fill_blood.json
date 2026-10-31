@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_meter_fill_blood",
+ "out": "assets/theme/9p_meter_fill_blood.png",
+ "note": "fill blood + 2 px alarm (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "RRRR",
+   "RRRR",
+   "rrrr",
+   "rrrr",
+   "rrrr",
+   "rrrr"
+  ]
+ ]
+}

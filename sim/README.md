@@ -1,18 +1,20 @@
-# sim/ – pracownia Analityka
+# sim/ – silnik symulacji Analityka
 
-Właściciel: Analityk (`.claude/agents/analityk.md`). Uruchamianie: `claude --agent analityk`, poza orkiestracją i harnessem. Plan roli: `docs/agenci/Analityk – plan.md`. Proces: skill `symulacja`, raport: skill `raport`.
-
-**Faza: 0 (papier).** Silnik (`tools/sim/`, Godot headless) powstaje po MVP. Do tego czasu Analityk liczy wprost z `data/*.tres` i dokumentów.
+Gra w liczbach na prawdziwej logice Godota (`godot --headless`, `scripts/sim/headless_runner.gd`). Python (`tools/sim/`) tylko buduje przebiegi, uruchamia runner i liczy metryki z dziennika JSONL – bez modelu zasad gry. Nadpisania wyłącznie w pamięci.
 
 | Ścieżka | Co |
 | --- | --- |
-| `KATALOG.md` | Katalog kontroli: co sprawdzać, jaką metryką, próg alarmu, status |
-| `stan_silnika.json` | Co silnik już zna (commit, sumy `data/`, elementy) – podstawa regresji na starcie sesji |
-| `scenariusze/_szablon.yaml` | Format scenariusza |
-| `scenariusze/regresja/` | Zestaw regresji (szybki, kilka minut) – od fazy 1 |
-| `profile_meta/` | Stany konta na wejście (`nowe`, `konto-srednie`, `konto-pozne`) – od fazy 1 |
-| `wyniki/<data>-<nazwa>/` | Surowe wyniki: `scenariusz.yaml`, `dane.csv`, `zdarzenia.jsonl`, `podsumowanie.md` |
+| `KATALOG.md` | kontrole: element, metryka, scenariusz, próg alarmu, kamień, status |
+| `stan_silnika.json` | odcisk gry z ostatniej regresji (commit, hashe `data/`, akcje, zdarzenia, elementy, punkty odniesienia) |
+| `scenariusze/` | scenariusze YAML (`_szablon.yaml`); `regresja/` – po jednym na kamień |
+| `profile_meta/` | profile konta dla `--meta` (`nowe.json` = `Meta.to_dict()` świeżego konta, wygenerowany z gry) |
+| `boty/` | parametry profili botów (od M2); opis profili: `tools/sim/bots.md` |
+| `wyniki/` | wyniki przebiegów (w `.gitignore`): `scenariusz.yaml`, `dane.csv`, `sesje.csv`, `wynik.json`, `zdarzenia/`, `podsumowanie.md` |
 
-Raporty HTML (tylko na prośbę): `docs/balans/raporty/<data>-<nazwa>/raport.html`.
+```
+python3 tools/sim/sim_run.py --stan                                   # czy gra się zmieniła od ostatniej regresji
+python3 tools/sim/sim_run.py sim/scenariusze/regresja/m0_pusty.yaml   # regresja M0
+python3 tools/sim/sim_run.py <scenariusz>.yaml --estimate             # szacunek czasu przed dużym przebiegiem
+```
 
-Zasada: Analityk nigdy nie zmienia `data/`, `scripts/` ani `tools/harness/`. Nadpisania żyją tylko w pamięci symulatora.
+Ścieżki do runnera (`--meta`, `--log-events`) `sim_run.py` podaje jako bezwzględne – runner liczy względne od `PWD`.

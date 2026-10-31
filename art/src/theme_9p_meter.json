@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_meter",
+ "out": "assets/theme/9p_meter.png",
+ "note": "Meter: ink 3, tło void (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

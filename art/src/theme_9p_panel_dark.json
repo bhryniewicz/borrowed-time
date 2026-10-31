@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_panel_dark",
+ "out": "assets/theme/9p_panel_dark.png",
+ "note": "PanelDark: ink 4, środek void (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKVVVVKKKK",
+   "KKKKVVVVKKKK",
+   "KKKKVVVVKKKK",
+   "KKKKVVVVKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

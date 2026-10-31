@@ -1,0 +1,37 @@
+{
+ "id": "theme_9p_frame",
+ "out": "assets/theme/9p_frame.png",
+ "note": "Rama pola gry: ink 4, blik ash-light 4 u góry, środek panel, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKaaaaaaaaKKKK......",
+   "KKKKaaaaaaaaKKKK......",
+   "KKKKaaaaaaaaKKKKKKKKKK",
+   "KKKKaaaaaaaaKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

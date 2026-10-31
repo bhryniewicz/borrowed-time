@@ -1,0 +1,70 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/anim/machine/machine.tres" id="1"]
+
+[node name="AnimProbe" type="Node2D"]
+editor_description = "Sprawdzenie pipeline'u animacji: machine ×3. Generowane: tools/art/anim.py probe. Nie w grze."
+
+[node name="machine_gear_16_ash" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"gear_16_ash"
+autoplay = "gear_16_ash"
+centered = false
+
+[node name="machine_gear_16_flesh" type="AnimatedSprite2D" parent="."]
+position = Vector2(160, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"gear_16_flesh"
+autoplay = "gear_16_flesh"
+centered = false
+
+[node name="machine_gear_24_ash" type="AnimatedSprite2D" parent="."]
+position = Vector2(256, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"gear_24_ash"
+autoplay = "gear_24_ash"
+centered = false
+
+[node name="machine_gear_32_panel" type="AnimatedSprite2D" parent="."]
+position = Vector2(376, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"gear_32_panel"
+autoplay = "gear_32_panel"
+centered = false
+
+[node name="machine_gear_48_panel" type="AnimatedSprite2D" parent="."]
+position = Vector2(520, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"gear_48_panel"
+autoplay = "gear_48_panel"
+centered = false
+
+[node name="machine_hub" type="AnimatedSprite2D" parent="."]
+position = Vector2(712, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"hub"
+autoplay = "hub"
+centered = false
+
+[node name="machine_node_next" type="AnimatedSprite2D" parent="."]
+position = Vector2(880, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"node_next"
+autoplay = "node_next"
+centered = false
+
+[node name="machine_node_owned" type="AnimatedSprite2D" parent="."]
+position = Vector2(1000, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1")
+animation = &"node_owned"
+autoplay = "node_owned"
+centered = false

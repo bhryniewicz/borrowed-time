@@ -1,42 +1,53 @@
-# Paleta gry "Borrowed Time" – jedyne kolory dozwolone w grafice i UI.
-# Autoload jako "Pal" (Project Settings > Autoload) albo uzywaj przez class_name.
-# Zrodlo: docs/STYL_GRAFICZNY.md (+ D-008/P-014: GRACE, GRACE_DARK). Nie dodawaj nowych kolorow bez zgody autora.
-class_name Pal
-extends RefCounted
+# GENEROWANY przez tools/sync_palette.py z docs/grafika/tokens.json – NIE EDYTUJ RĘCZNIE.
+# Zmiana palety = decyzja autora → tokens.json systemu designu → python3 tools/sync_palette.py.
+# Autoload `Pal` (bez class_name – M0 §14).
+extends Node
 
-const VOID := Color("#1b1a1d")        # tlo, kontur 1px kazdego sprite'a, twardy cien
-const VOID_2 := Color("#24232a")      # wnetrze paneli, aktywna zakladka
-const ASH := Color("#353441")         # panele, sciany piwnicy
-const ASH_LIGHT := Color("#4b4a5a")   # metal, ramka Common, nieaktywny tekst
-const BONE := Color("#f3d8d8")        # tekst glowny, swiatlo
-const BONE_SHADE := Color("#d8b5b5")  # cien skory/kosci
-const SAND := Color("#b18b8b")        # piasek (= czas), tekst drugorzedny, rdza
-const FLESH_DARK := Color("#8a6a6c")  # ramka Uncommon, etykiety, wylaczone
-const ALARM := Color("#ef1a1a")       # TYLKO zagrozenie: alarm <30 s, smiertelne szanse, klatwy, Legendary
-const BLOOD := Color("#ac1717")       # rozlana krew, przyciski kosztu, Epic
-const SCAB := Color("#6e1719")        # zakrzepla krew, tlo Legendary
+const VOID := Color("#1b1a1d")
+const VOID_2 := Color("#24232a")
+const PANEL := Color("#353441")
+const WALL_SEAM := Color("#2c2b37")
+const PAUSE_STRIPE := Color("#201f24")
+const ASH_LIGHT := Color("#4b4a5a")
+const BONE := Color("#f3d8d8")
+const BONE_SHADE := Color("#d8b5b5")
+const FLESH := Color("#b18b8b")
+const FLESH_DARK := Color("#8a6a6c")
+const ALARM := Color("#ef1a1a")
+const BLOOD := Color("#ac1717")
+const SCAB := Color("#6e1719")
+const GRACE := Color("#9ad37f")
+const GRACE_DARK := Color("#4f8a4c")
+const INK := Color("#000000")
+const BULB_GLOW := Color("#f3d8d8", 0.08)
 
-# Swiatlo laski spowiednika (D-008 / P-014, decyzja autora 2026-10-23) – TYLKO swiatlo spowiednika:
-# ognik nad ksiega, rozswietlone strony, promien ocalenia. Nie na tekst, UI ani inne postacie.
-const GRACE := Color("#9ad37f")       # tylko swiatlo spowiednika (D-008/P-014); litera G w siatkach
-const GRACE_DARK := Color("#4f8a4c")  # tylko swiatlo spowiednika (D-008/P-014); obrzeza/gasnacy ognik, litera g
-
-# Ramki Kart Losu (rzadkosc 1..7) – plansza 05. Ramka wewnetrzna 4 px (w grze 2 px).
-const FATE_FRAME := {
-	1: ASH_LIGHT,   # Common
-	2: FLESH_DARK,  # Uncommon
-	3: SAND,        # Rare
-	4: BONE_SHADE,  # Epic
-	5: BLOOD,       # Mythic (napis tytulu ALARM)
-	6: ALARM,       # Legendary: podwojna ramka ALARM + BLOOD
-	7: BONE,        # Demonic: BONE + ALARM + zewn. BLOOD, tlo w ukosne paski (shader demonic_holo)
+# Role (M0 §5, grafika/00_styl_i_zasady.md §2).
+const FAMILY_FRAME: Dictionary = {
+	&"verdict": BLOOD,
+	&"penance": BONE_SHADE,
+	&"trial": FLESH,
 }
-
-# Ramki czesci (rzadkosc 1..5) – plansza 02
-const PART_FRAME := {
-	1: ASH_LIGHT,   # Common: Zardzewiala sprezyna, Lancuch
-	2: FLESH_DARK,  # Uncommon: Kolczasty drut
-	3: SAND,        # Rare: Mechanizm zegarowy, Fiolka z trucizna
-	4: BLOOD,       # Epic: Serce maszyny
-	5: ALARM,       # Legendary: Trybik demona (tlo SCAB)
+const RARITY_FRAME: Array = [
+	null,
+	ASH_LIGHT,
+	FLESH_DARK,
+	FLESH,
+	BONE_SHADE,
+	BLOOD,
+	ALARM,
+	BONE,
+]
+const CRYSTAL: Dictionary = {
+	&"quartz": FLESH_DARK,
+	&"garnet": FLESH,
+	&"onyx": BLOOD,
+	&"opal": ALARM,
+}
+const BRANCH: Dictionary = {
+	&"hourglass": FLESH,
+	&"machines": ASH_LIGHT,
+	&"draftsman": BONE_SHADE,
+	&"victims": BLOOD,
+	&"helpers": GRACE,
+	&"gamble": BONE,
 }

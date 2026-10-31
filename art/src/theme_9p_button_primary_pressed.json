@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_button_primary_pressed",
+ "out": "assets/theme/9p_button_primary_pressed.png",
+ "note": "Button pressed: scab, bez cienia (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKDDDDKKKK",
+   "KKKKDDDDKKKK",
+   "KKKKDDDDKKKK",
+   "KKKKDDDDKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}
