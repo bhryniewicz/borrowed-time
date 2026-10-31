@@ -1,70 +1,78 @@
 # CLAUDE.md – „Borrowed Time” (robocza nazwa)
 
-Ten plik czyta Claude Code na starcie każdej sesji. Szczegóły są w `docs/`.
+Ten plik czyta Claude Code na starcie każdej sesji. Szczegóły są w `docs/` (start: `docs/README.md`).
 
 > **Twarde zasady:**
-> - Gra powstaje wyłącznie w **Godocie 4** (standard, nie .NET) w **GDScript**, tylko **2D**. Sceny `.tscn`, skrypty `.gd`, zasoby `.tres`, shadery `.gdshader`. **Żadnego HTML, CSS ani JavaScriptu.** Pliki w `design/` to tylko referencja wyglądu.
-> - **Tylko 13 kolorów z palety** (11 bazowych + `grace`/`grace_dark` tylko dla światła Spowiednika, D-008) (`scripts/autoload/pal.gd`, `docs/STYL_GRAFICZNY.md` §2). Bez gradientów, bez zaokrągleń, bez antyaliasingu, kontur 1 px `#1b1a1d`.
-> - **Nie zmieniaj istniejącej warstwy graficznej** (PNG, Theme, układ scen). Efekty dodawaj jako nowe materiały/nakładki. Brakującą grafikę zgłaszaj w podsumowaniu.
-> - Przed większą zmianą wypisz plan plików i poczekaj na akceptację; małe poprawki rób od razu.
+> - Gra powstaje wyłącznie w **Godocie 4** (standard, nie .NET) w **GDScript**, tylko **2D**. Sceny `.tscn`, skrypty `.gd`, zasoby `.tres`, shadery `.gdshader`, dane `.tres` + `.json` w `data/`. **Żadnego HTML, CSS ani JavaScriptu w grze.** Makiety HTML w `docs/grafika/makiety_html/` to tylko referencja wyglądu.
+> - **`docs/DECYZJE.md` jest kanonem.** Gdy cokolwiek (kod, stary dokument, makieta) mówi inaczej – obowiązuje `DECYZJE.md`. Otwarte kwestie: wartość robocza + `# ROBOCZE` + wpis w `docs/KOLEJKA.md`. Rzeczy z `docs/POZA_MVP.md` nie implementujemy bez decyzji autora.
+> - **Full HD 1920×1080**, pixel art rysowany w tej rozdzielczości (świat ×3 na siatce 640×360, Maszyny/pomocnicy/karty ×2, UI natywnie). **640×360 i „dziel przez 2” nie obowiązują.**
+> - **Tylko 17 tokenów palety** z `docs/grafika/tokens.json` (`Pal.*`, generowany `tools/sync_palette.py` – nie wpisuj kolorów ręcznie). Bez gradientów, zaokrągleń, antyaliasingu i przezroczystości (wyjątki: `bulb-glow`, przygaszone ikony niewyrytych perków). Obrys 1 px `void` `#1b1a1d`.
+> - **Wszystkie grafiki, assety i liczby są robocze.** Kod bierze teksturę z `data/assets.json` po `id`, liczbę z `DB.balance` – podmiana grafiki lub balansu nie rusza kodu.
+> - Przed większą zmianą wypisz plan plików i poczekaj na akceptację; małe poprawki rób od razu. Kamień milowy ma listę plików w swoim pliku – wystarczy ją potwierdzić.
 
 ## O grze
 
-Inkrementalna gra 2D w pixel arcie, klimat **gore** (PEGI 18), na Steam (najpierw Windows). Gracz sprzedał duszę demonowi czasu i żyje na **klepsydrze**: piasek (= czas = waluta) ciągle spada, zatrzymuje się przy decyzjach. Gracz buduje **pułapki** (Wyrok, Próba, Ruletka) w **gniazdach**, wprowadza do nich **potępionych** (maski/worki, 7 grzechów) i decyduje: **zabić** (Dusze + Krew) albo **ocalić** (Ocalały → nawrócenie → pomocnik Kat/Spowiednik). Krew kupuje **Koperty** z **Kartami Losu**. Gdy piasek się skończy – **Między życiami**: **Blizny** kupują stałe perki, **Lata** liczą misję (odzyskać 100 lat). Hazard w 5 miejscach, szanse zawsze widoczne. Automatyzacja aż do pułapek, które budują się same.
+Inkrementalna gra 2D w pixel arcie, klimat **gore** (PEGI 18), na Steam (najpierw Windows). Gracz żyje na **Klepsydrze**: piasek (= czas = waluta) ciągle spada, stoi przy decyzjach. Przez **Zsyp** spadają falami **Potępieni** i stają przy **pierścieniach**; gracz kładzie ich na **Maszynach** (Wyrok → **Krew**, Pokuta → **Dusze**, Próba → los 50/50 ×2). Krew kupuje „teraz” (Koperty, boosty, czas), Dusze „później” (Chór, pomocnicy, Okup). **Ocaleni** idą do Chóru, Alembiku albo zostają pomocnikami (**Kat** / **Spowiednik**). **Trofea** wiszą na Hakach albo płoną w Piecu. Schematy z drzewka na Stole kreślarskim. **Lata** zbierane w życiu – demon zakłada **Kajdany** przy 25/50/75/90% Progu, przy 100% Scena Demona, drugie 100% kończy grę. Po śmierci **Blizny** kupują perki na **Drzewie Blizn**; kolejne życia innymi postaciami. Pełna wersja: `docs/KONCEPT.md`.
 
 ## Dokumenty (kolejność ważności)
 
 | Plik | Co zawiera |
 | --- | --- |
-| `docs/KONCEPT.md` | **Źródło prawdy o mechanikach** (czas, pułapki, ofiary, części, koperty, hazard, perki, otwarte pytania) |
-| `docs/STYL_GRAFICZNY.md` | **Źródło prawdy o wyglądzie**: ustawienia pixel-perfect, paleta, fonty, Theme, sprite'y, specyfikacja ekranów i animacji |
-| `docs/PLAN_IMPLEMENTACJI.md` | Architektura (autoloady, klasy Resource, systemy), **kamienie milowe M0–M10 z kryteriami akceptacji**, gotowe polecenia |
-| `docs/SETUP.md` | Instalacja narzędzi i pierwsze uruchomienie |
-| `docs/agenci/ZESPOL.md` | Zespół agentów: role, własność plików, kontrakty |
-| `docs/DECYZJE.md`, `docs/STAN.md`, `docs/KOLEJKA.md`, `docs/SLOWNIK.md` | Decyzje autora i propozycje, stan kamieni, prośby między agentami, słownik PL ↔ kod |
-| `design/styl/plansza/*.png` | Rendery planszy stylu: paleta, zasoby, postacie, pułapki, koperty/karty, 4 ekrany |
-| `design/styl/zrodlo/` | Źródło planszy (HTML – tylko do odczytu) i `sprites_board.json` z mapami pikseli |
-| `assets/sprites/board/` | 28 gotowych sprite'ów z planszy (generuje `tools/gen_board_sprites.py`) |
-| `docs/archiwum/` | Stary koncept (karty kolekcjonerskie) – **nieaktualny**, nie implementuj |
+| `docs/DECYZJE.md` | **Kanon**: fundamenty, decyzje wg obszaru, co zastąpiło co, odrzucone + sekcja „Propozycje” |
+| `docs/README.md` | Mapa paczki, zasady dla agentów, jak zacząć |
+| `docs/KONCEPT.md` | Cała gra w 15 minut |
+| `docs/kamienie_milowe/` | **Plan M0–M14**: `00_przeglad.md` (architektura, autoloady, systemy, 8 wymagań symulacji, kto co robi w każdym kamieniu) + plik na kamień z kryteriami akceptacji |
+| `docs/mechaniki/00–16_*.md` | Każda mechanika od góry do dołu (zasady, brzegi, ekran, dane, co mierzy Analityk) |
+| `docs/perki/` | Drzewo Blizn (34), drzewko Maszyny (70), Łaski/Pakty/Kajdany/modyfikatory |
+| `docs/balans.md` | Wszystkie liczby (robocze) |
+| `docs/SLOWNIK.md` | PL ↔ EN ↔ id w kodzie, klasy, sygnały `EventBus`, akcje `GameAPI`, nazwy zakazane |
+| `docs/STYL_GRAFICZNY.md`, `docs/grafika/` | Wygląd: 17 tokenów, typografia HD, komponenty, ekrany, 231 assetów, animacje, makiety |
+| `docs/STAN.md`, `docs/KOLEJKA.md` | Stan kamieni, prośby między agentami |
+| `docs/POZA_MVP.md`, `docs/PYTANIA_DO_AUTORA.md` | Odłożone rzeczy, otwarte pytania |
+| `docs/zrodla/` | Oryginalne dokumenty – tylko do wglądu, **nie są źródłem prawdy** |
+| `docs/archiwum/` | Stary koncept (pułapki, 640×360, Ruletka, zakłady) – **nieaktualny**, nie implementuj. Stary kod: gałąź `archiwum/stary-koncept` |
 
-Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zapisz ją w `docs/DECYZJE.md` i zaktualizuj `docs/KONCEPT.md`.
+Gdy zapadnie decyzja projektowa – Kustosz zapisuje ją w `docs/DECYZJE.md` i aktualizuje `docs/KONCEPT.md` / odpowiedni plik `mechaniki/`.
 
 ## Ustawienia projektu
 
-- Rozdzielczość bazowa **640×360**, okno 1920×1080 (×3), `stretch/mode="viewport"`, `scale_mode="integer"`.
-- Filtr tekstur **Nearest**, snap 2D do pikseli, fonty bez antyaliasingu.
-- Fonty: **Silkscreen** (nagłówki/etykiety/liczby, WIELKIE LITERY) + **Pixelify Sans** (tekst). Silkscreen nie ma polskich znaków → fallback na Pixelify Sans.
-- Plansze ekranów są ×2 (1280×720): wymiary dziel przez 2.
+- Okno **1920×1080**, `stretch/mode="canvas_items"`, `aspect="expand"` (pełny ekran bez obcinania i bez pasów, D27); integer scale jako opcja w ustawieniach.
+- Filtr tekstur **Nearest**, snap 2D do pikseli, fonty bez antyaliasingu, PNG bez mipmap.
+- Fonty: **Silkscreen** (nagłówki/etykiety/liczby, WIELKIE LITERY) + **Pixelify Sans** (tekst). Silkscreen nie ma polskich znaków → fallback na Pixelify Sans. Style HD: `hd-timer` 64, `hd-plaque` 32, `hd-title` 24, `hd-label` 16, `hd-body` 22/28.
 
-## Konwencje kodu
+## Architektura i konwencje kodu (szczegóły: `docs/kamienie_milowe/00_przeglad.md` §3–5)
 
-- Nazwy w kodzie po **angielsku**, `snake_case` pliki/funkcje, `PascalCase` klasy/węzły; komentarze mogą być po polsku; typowanie statyczne.
-- Teksty dla gracza przez `tr()` + `localization/strings.csv` (PL + EN).
-- **Dane osobno od logiki:** pułapki, części, grzechy, karty, koperty, perki, balans w `data/*.tres` (D-005 – żadnego JSON w `data/`). Żadnych liczb balansu w skryptach. Klasy danych mają `_validate()` sprawdzane przez harness.
-- Losowość tylko przez autoload `Rng` (seed).
+- Autoloady: `Pal`, `Rng`, `EventBus`, `DB`, `Settings`, `Meta`, `Run`, `Hourglass`, `Save`, `GameAPI`.
+- **Gotowość do symulacji od M0** (8 wymagań): systemy to `RefCounted` bez węzłów, stały krok `TICK` z danych, `Rng` ze strumieniem per system (zakaz `randi/randf/shuffle` poza `rng.gd`), każda decyzja przez `GameAPI.decide()`, `GameAPI.available_actions()`, dziennik zdarzeń `EventBus.emit()` → JSONL, nadpisywanie wartości w pamięci, stan meta z wejścia, tryb headless.
+- **UI tylko czyta stan i woła `GameAPI.decide()`** – pomocnicy, boty i samouczek używają tych samych akcji co gracz.
+- Nazwy w kodzie po **angielsku** wg `docs/SLOWNIK.md` (`machine`, `chute`, `ring`, `choir`, `alembic`, `trophy`, `scar`, `years`, `shackle`…), `snake_case` pliki/funkcje, `PascalCase` klasy; komentarze mogą być po polsku; typowanie statyczne.
+- Teksty dla gracza przez `tr()` + `locale/strings.csv` (`key,en,pl`); na ekranie po angielsku, PL jako tłumaczenie.
+- **Dane osobno od logiki:** definicje w `data/<rodzaj>/*.tres` (klasy z `_validate()`), parametry w `data/balance.json`, kontrakty w `data/stats.json` (rejestr statów), `data/effects_catalog.json` (efekty `planned`/`implemented`), `data/assets.json` (manifest grafik). Żadnych liczb balansu w skryptach.
 - Stan: `Run` (bieżące życie) i `Meta` (trwały). Zapis `user://save.json`.
-- UI emituje intencje, logika w systemach – automatyzacja używa tych samych funkcji co gracz.
 - Każda pauza piasku przez `Hourglass.push_pause(reason)` / `pop_pause(reason)`.
 
 ## Zespół agentów
 
 @docs/agenci/ZESPOL.md
 
-Pracę prowadzi główna sesja skillem `orkiestracja` (kamień po kamieniu z PLAN; stop na test autora po M2, M5, M7 – D-007).
+Pracę prowadzi główna sesja skillem `orkiestracja`, kamień po kamieniu z `docs/kamienie_milowe/`. Stały ciąg: Kustosz (brief) → Mechanik → Projektant perków → Grafik → Animator → Recenzent → Kustosz (zamknięcie) → **Analityk (obowiązkowo po każdym kamieniu z nową mechaniką)**. Test z autorem po **M2, M5, M8**. Commit na gałęzi kamienia (`m00-szkielet`, `m01-…`) po zamknięciu, merge do `main` po akceptacji autora.
 
 ## Polecenia
 
-- `python3 tools/harness/harness.py all` – pełne sprawdzenie (dane `.tres`, grafika/paleta, składnia GDScript, symulator, testy GUT).
-- `python3 tools/harness/run_godot_tests.py` – same testy GUT (`addons/gut`, `tests/unit/`).
-- `python3 tools/art/grid_to_png.py art/src/<plik>.json --preview 8` – sprite z siatki pikseli.
-- `godot --path . --write-movie <scratch>/shot.png --fixed-fps 5 --quit-after 3` – zrzut klatki 640×360 do obejrzenia.
+- `python3 tools/harness/harness.py all` – pełne sprawdzenie (dane `.tres`/`.json`, grafika/paleta 17 tokenów, gd-lint z zakazanymi wywołaniami, testy GUT, headless życie).
+- `godot --headless -s tests/run.gd` – same testy GUT.
+- `godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=1 --lives=1 --bot=random` – headless życie.
+- `python3 tools/sync_palette.py docs/grafika/tokens.json` – `Pal` i palety z tokenów.
+- `godot --path . --write-movie <scratch>/shot.png --fixed-fps 5 --quit-after 3` – zrzut klatki 1920×1080 do obejrzenia.
+
+(Narzędzia powstają/przechodzą na nowy układ w M0 – do tego czasu część poleceń może nie działać.)
 
 ## Treści
 
-- Gore wprost, ale pikselowo; opcja „Krew: pełna / ograniczona” musi działać w każdym nowym elemencie.
+- Gore wprost, ale pikselowo; suwak „Krew: pełna / ograniczona” musi działać w każdym nowym elemencie (`_reduced`, `BloodStain` osobno). „Ogranicz ruch” zatrzymuje animacje na pierwszej klatce.
 - Nie kopiuj znaków „Piły” (lalka, maska świni, „I want to play a game”). Bez prawdziwych marek i osób.
-- Hazard bez prawdziwych pieniędzy i mikropłatności; szanse zawsze widoczne.
+- Hazard bez prawdziwych pieniędzy i mikropłatności. Ceny i szanse decyzji zawsze widoczne liczbami („demon oszukuje w słowach, nigdy w liczbach”); wyjątek: zawartość Kopert (E2).
 
 ## Bieżący status
 
-Faza: **M0 gotowe** + zespół agentów zintegrowany. Szczegóły: `docs/STAN.md`. **Następny krok: M1** z `docs/PLAN_IMPLEMENTACJI.md`.
+**Pivot 2026-10-31:** projekt przeszedł na nową dokumentację (`docs/`). Stary kod i dokumenty (M0–M9 starego planu) – gałąź `archiwum/stary-koncept` i `docs/archiwum/stary_koncept_2026-10/`. **Następny krok: M0 – szkielet projektu** (`docs/kamienie_milowe/M0_szkielet_projektu.md`), kod od zera z odzyskiem pasujących elementów. Szczegóły: `docs/STAN.md`.

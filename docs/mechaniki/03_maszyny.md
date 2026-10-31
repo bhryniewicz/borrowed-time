@@ -1,0 +1,232 @@
+# 03 · Maszyny
+
+**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
+**Źródła:** Maszyny v3 (24–27.10) §1–§9; Krew i Dusze v3 2.2, 4.1; Kolejka v3 §1, §3; Schematy §4; Piwnica v4 §4; Postacie §2; Koperty v2 (Rozbiórka, Zacięcie).
+**Liczby robocze**, `data/machines/*.tres`.
+
+---
+
+## 1. Idea w jednym akapicie
+
+Maszyny (dawne pułapki, `machine`) to urządzenia na posadzce Piwnicy, do których gracz kładzie Potępionych. Są trzy **rodziny**: **Wyrok** (`verdict`) zawsze zabija i daje Krew; **Pokuta** (`penance`) zadaje cierpienie, ofiara wychodzi żywa, daje Dusze; **Próba** (`trial`) losuje – śmierć daje Krew ×2 (i szansę na Trofeum), przeżycie Dusze ×2 (i szansę na Ocalonego). **Bez zakładów**: szansę Próby przesuwają tylko pomocnik przy Maszynie, kryształ, karty i Łaski. Katalog MVP to **12 Maszyn serii B** (4 na rodzinę: I, II, II z Serią, III). Maszyna ma **czas pracy** (5–16 s), potem 1 s przerwy, zajmuje **1/2/4 Gniazda** (Gniazda to liczba w HUD, start 4), kosztuje tylko piasek (tier I) albo walutę rodziny + ~20% drugiej + Złom (tier II–III; Złom to jedyna część – D14). Nie ma wytrzymałości; rozbiórka zwraca 50% Złomu i niszczy kryształ. Maszyny tier II–III mają 1 slot na kryształ. Na posadzce mieści się 15 Maszyn.
+
+---
+
+## 2. Zasady szczegółowe
+
+### 2.1 Rodziny
+
+| | Wyrok `verdict` | Pokuta `penance` | Próba `trial` |
+| --- | --- | --- | --- |
+| Wynik | zawsze śmierć | zawsze przeżycie | los: `survive_chance` |
+| Łup | Krew ×1 | Dusze ×1 | śmierć: Krew ×2; przeżycie: Dusze ×2 |
+| Łup dodatkowy | Trofeum: tier II 5%, III 10% | Ocalony: tier II 5%, III 10% | Trofeum (śmierć) / Ocalony (przeżycie): 30/40/60% |
+| Kto przesuwa szansę | – | – | Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci (D16), Kwarc +10, Hazardzista w Chórze +5, Łaska (Lada) +20 przez 0:30, Łaska Prób +5, Łut Szczęścia +20 (następna), Zatwardziałość −20 (3 Próby), Szczególny −15, Grzech +20 |
+| Zakres szansy | – | – | przycięta do **[5%, 95%]** |
+| Druga waluta | tylko z Granatu/Opalu/Pact of Flesh | jw. | Granat: 25% drugiej |
+| Tag Grzech | +50% łupu | +50% łupu | **+20 pkt szansy przeżycia** (Koncept v2: „+20% szansy przeżycia”) |
+| Pomocnik pasujący | Kat | Spowiednik | Kat i Spowiednik |
+| Postać | Rzeźnik −15% ceny / Pokutnik +15% | Pokutnik −15% / Rzeźnik +15% | – |
+
+### 2.2 Katalog MVP – 12 Maszyn, seria B
+
+| # | Maszyna (PL) | EN (na ekranie) | id | Rodzina | Tier | Gniazda | Czas pracy | Części | Koszt (budowa) | Tag | Efekt szczególny |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Klatka z Piaskiem | SAND CAGE | `sand_cage` | Wyrok | I | 1 | 6 s | – | 0:15 piasku | – | Piasek z klepsydry demona zasypuje ofiarę. Krew ×1 |
+| 2 | Żelazna Panna | IRON MAIDEN | `iron_maiden` | Wyrok | II | 1 | 10 s | Złom 3 (ROBOCZE) | 75 Krwi + 15 Dusz | **Grzech: Pycha** | Krew +60% |
+| 3 | Kwasowa Kadź | ACID VAT | `acid_vat` | Wyrok | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Krwi + 25 Dusz | **Seria 2** | Krew ×2 (za każdą ofiarę) |
+| 4 | Wielki Kołowrót | GREAT WHEEL | `great_wheel` | Wyrok | III | 4 | 15 s | Złom 10 (ROBOCZE) | 250 Krwi + 50 Dusz | **Seria 3** | passa Maszyny: każdy kolejny cykl bez przerwy (następna grupa wchodzi w ≤ 1 s po cooldown) +20% Krwi, kumulacja bez limitu, reset przy przerwie |
+| 5 | Szklana Ścieżka | GLASS WALK | `glass_walk` | Pokuta | I | 1 | 7 s | – | 0:20 piasku | – | Ofiara przechodzi po szkle i dzwoni. Dusze ×1 |
+| 6 | Krzesło Igieł | NEEDLE CHAIR | `needle_chair` | Pokuta | II | 1 | 9 s | Złom 3 (ROBOCZE) | 75 Dusz + 15 Krwi | **Grzech: Rozpusta** | Dusze +60% |
+| 7 | Klatka Wstydu | CAGE OF SHAME | `cage_of_shame` | Pokuta | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Dusz + 25 Krwi | **Seria 2** | po cyklu Klepsydra 20% wolniej przez 10 s (nie kumuluje, odświeża) |
+| 8 | Komora Oddechu | BREATH CHAMBER | `breath_chamber` | Pokuta | III | 4 | 16 s | Złom 10 (ROBOCZE) | 250 Dusz + 50 Krwi | **Seria 3** | każdy ocalony 10% na Ocalonego (zamiast standardowych 10% tier III – to samo; zielony gaz, antidotum) |
+| 9 | Skrzynia Kluczy | KEY CHEST | `key_chest` | Próba | I | 1 | 5 s | – | 0:20 piasku | – | **Maszyna startowa.** 50% czysty los: pasuje jeden klucz |
+| 10 | Obroża z Zegarem | CLOCK COLLAR | `clock_collar` | Próba | II | 1 | 8 s | Złom 3 (ROBOCZE) | 60 Krwi + 60 Dusz | **Grzech: Lenistwo** | 40% przeżycia bazowo; zegar odlicza do wyniku |
+| 11 | Słój Krwi | BLOOD JAR | `blood_jar` | Próba | II | 2 | 11 s | Złom 6 (ROBOCZE) | 60 Krwi + 60 Dusz | **Seria 2** | trzy wyniki: przeżycie 40% / śmierć 45% / **odbicie 15%** (−15 s piasku gracza, ofiara wychodzi bez łupu – ROBOCZE podział) |
+| 12 | Cewka Losu | COIL OF FATE | `coil_of_fate` | Próba | III | 4 | 14 s | Złom 10 (ROBOCZE) | 175 Krwi + 175 Dusz | **Seria 3** | z trzech ofiar: jedna zawsze ginie, jedna zawsze przeżywa, trzecia losowo 50%. Przy 2 ofiarach: jedna ginie, jedna przeżywa; przy 1: 50% |
+
+Uwagi do katalogu:
+- Koszty tier II/III z Krew i Dusze 4.1 (75+15 / 125+25 / 250+50; Próba 60+60 / 175+175). Złom (jedyna część, D14): tier I **0** (tylko piasek), tier II 1 Gn. 3, tier II Seria 6, tier III 10 – liczby ROBOCZE. Maszyna płaci osobno od schematu – patrz 2.4 (D15).
+- Mapowanie ze starych nazw (sekcja 3 DECYZJE.md): Zapadnia→Klatka z Piaskiem, Wahadło→Żelazna Panna, Prasa→Kwasowa Kadź, Gilotyna→Wielki Kołowrót; Waga→Skrzynia Kluczy, Klucz w Szkle→Obroża z Zegarem, Trzy Fiolki→Słój Krwi, Labirynt Luster→Cewka Losu; Dyby→Szklana Ścieżka, Piętno→Krzesło Igieł, Studnia→Klatka Wstydu, Brama→Komora Oddechu.
+- Grzechy dla Maszyn bez tagu Grzech: brak (dopasowanie nie działa). Tylko 3 Maszyny mają tag Grzech w MVP.
+
+### 2.3 Czas pracy i cykl (M11, M12)
+
+Stany: `idle → occupied → active → cooldown → idle`.
+
+| Krok | Czas | Co się dzieje |
+| --- | --- | --- |
+| `idle` | – | czeka; po 15 s bez ofiary płyta lekko pulsuje, dymek `PULL!` |
+| `occupied` | ok. 0,5 s (ofiara wchodzi) | ofiara zdjęta z pierścienia, Seria: czeka na komplet? **Nie** – Seria rusza po pierwszym wsadzeniu z opóźnieniem `series_wait_s` = 3 s na dołożenie kolejnych (ROBOCZE), albo od razu po kliknięciu `START` nad Maszyną |
+| `active` | `work_time` × mnożniki | animacja pracy, pasek cyklu nad Maszyną |
+| wynik | 0 | `ResolveSystem` losuje (Próba), wypłaca łup, Trofeum/Ocalonego, +1 s za zabójstwo |
+| `cooldown` | **1 s** | przerwa; Kołowrót liczy „bez przerwy”, jeśli następna grupa wejdzie w ≤ 1 s po końcu cooldown |
+
+Mnożniki czasu pracy (mnożą się): Niewinny ×1,5; Szczególny ×2; w Serii czas = **najdłuższy** z grupy; Kwarc w Wyroku ×0,6; Szał (Lada) ×0,667 (50% szybciej) przez 0:30; Naoliwione Tryby ×0,833 (20%) 0:20; Ostrzałka (Wyroki) ×0,8 0:30; Tępe Ostrza (Kajdany, Wyroki) ×1,3; Zardzewiałe Tryby (Kajdany) – losowa Maszyna stoi 30 s co 3 min; Zacięcie (karta) – losowa pracująca Maszyna stoi 20 s; Pact of Hours cykle ×0,85; Zegarmistrz (postać): ręczne akcje 20% wolniej (D22; ROBOCZE: „ręczne akcje” = czas `occupied` dla Maszyn obsługiwanych ręcznie, bez pomocnika, oraz czas kliknięć gracza – nie `work_time`); Steady Hand (perk) – pomocnicy 10% szybciej (czas przyprowadzenia, nie pracy).
+
+### 2.4 Koszt, schemat i budowa (M13, S4)
+
+**Model MVP (D15):** schemat na Stole kreślarskim **tylko odblokowuje** Maszynę w zakładce `MACHINES`. **Każda sztuka** – także pierwsza – kosztuje **koszt budowy** z katalogu (wg tieru; bez piasku schematu i bez kryształu) przez zakładkę `MACHINES` w prawym panelu (`BUILD`). Zapis Schematów „po zapłacie Maszyna jest gotowa od razu” jest nieaktualny. Limit sztuk: ograniczony tylko Gniazdami i 15 miejscami. Maszyny serii B są **samoczynne** – pracują same po położeniu ofiary; osobą przy Maszynie jest gracz (kładzie ofiarę) albo pomocnik (D22).
+
+| Tier | Schemat (Stół, odblokowanie) | Budowa każdej sztuki |
+| --- | --- | --- |
+| I | 15 waluty rodziny (Próba 10+10 – ROBOCZE zaokrąglenie 7,5→10) + 0:30 (bez Złomu – D14, D14c) | 0:15 / 0:20 / 0:20 piasku, bez części (D14) |
+| II (1 Gn.) | 50–60 rodziny + ~20% drugiej + 1:00 + Złom 3 | 75 + 15 + Złom 3 (ROBOCZE) |
+| II (2 Gn., Seria) | jw. + **1 kryształ** + 1:30 | 125 + 25 + Złom 6 (ROBOCZE) |
+| III | 150 + ~20% + 3:00 + Złom 4 + **2 kryształy** | 250 + 50 + Złom 10 (ROBOCZE) |
+
+Kryształ na schemat: gracz wybiera dowolny posiadany (Kwarc wystarczy); zużyty przepada. Perk Quartz Seed daje Kwarc „tylko do Maszyn” (`crystal.bound_to_machine = true`).
+
+Budowa (`ScreenBuildMachine`): pauza `build`, lista Maszyn z odblokowanym schematem, cena, `MISSING n SCRAP`, `SLOTS 5/8` – przy braku Gniazd przycisk nieaktywny `NO SLOTS`. Po zakupie Maszyna staje na pierwszym wolnym miejscu siatki (rząd 1 od lewej). Clockwork Heart: +0:10 za każdą zbudowaną.
+
+### 2.5 Gniazda (M4)
+
+- `slots_total` start **4**; `slots_used = Σ machine.slot_size`. Bez twardego limitu; perk Fifth Slot → 5. Perk „ogólna pula” (dokupienie za piasek) – w Drzewku Maszyny (U1, D3).
+- Rozmiar: tier I = 1; tier II bez Serii = 1; tier II Seria = 2; tier III = 4.
+- HUD: `SLOTS 5 / 8` w siatce zasobów.
+- **Klucz → +1 Gniazdo (D1):** przy użyciu Klucza gracz może wybrać `+1 SLOT` zamiast otwarcia pomieszczenia (`08` §2.3). Każdy taki Klucz to `slots_total += 1` do końca życia (źródło `key`). Klucz **może przekroczyć** limit Gniazd wynikający z perków (Fifth Slot, Drzewko Maszyny) – jedyną twardą granicą pozostaje **15 miejsc siatki** (2.6); przy 15 zajętych miejscach opcja `+1 SLOT` jest wyszarzona (`FLOOR FULL`). Reset do bazy przy następnym życiu.
+- **Warsztat (D14b):** po otwarciu kluczem `build_sand_mult` 0.85 – koszt budowy **w piasku** −15% do końca życia (waluty i Złom bez zmian); składa się mnożąco z Palcem z Kaplicy (×1,25).
+
+### 2.6 Siatka posadzki (M1, W1)
+
+- Kolumny co **160 px**, rzędy co **180 px**, 3 rzędy × 5 kolumn = **15 miejsc** (`floor_spots[15]`), pierwszy rząd pod ofiarami. Siatka niewidoczna.
+- Maszyna HD 48×48 ×2 = 96×96 px; Maszyny 2 i 4 Gniazd zajmują **jedno miejsce siatki** (większa bryła wizualnie, nie zajmuje sąsiednich miejsc – ROBOCZE: tak, bo „15 Maszyn” to limit sztuk).
+- Pas ok. 80 px nad dolnym paskiem wolny.
+- W MVP Maszyna stoi tam, gdzie się pojawiła; bez przesuwania.
+
+### 2.7 Pomocnik przy Maszynie (skrót, pełne w `07`)
+
+Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decyzja autora D16, zamiast ±15 z Maszyn v3); dodatkowo Kat +10 pkt na Trofeum (P6).
+
+### 2.8 Rozbiórka (M5)
+
+- Klik Maszyny → `DISMANTLE`. Tier II+: panel Wnętrze z ostrzeżeniem `CRYSTAL WILL BE DESTROYED`.
+- Zwrot **50%** Złomu (zaokrąglone w dół, min 0; tier I nie ma części → zwrot 0; perk Careful Hands 75%), waluta i piasek przepadają, kryształ zniszczony, Gniazda zwolnione, miejsce siatki zwolnione, schemat zostaje.
+- Nie można rozebrać Maszyny w stanie `active`/`occupied`.
+- Karta Rozbiórka (Czarna): **najsłabsza** Maszyna tier II+ (najniższy tier, potem najtańsza; remis → najstarsza) rozebrana z **zerowym** zwrotem (D8e).
+
+### 2.9 Seria
+
+- Maszyna z Serią N przyjmuje do N ofiar; cykl liczy czas dla całej grupy (najdłuższy mnożnik).
+- Start cyklu: automatycznie, gdy grupa pełna, **albo** po `series_wait_s` = 3 s od pierwszej ofiary (ROBOCZE), **albo** klik `START` nad Maszyną. Pomocnik: czeka do pełna, max 3 s.
+- Każda ofiara rozstrzygana osobno (Próba: osobny rzut, poza Cewką Losu), wyceniana osobno.
+
+### 2.10 Stany Maszyny na ekranie i interakcje z ofiarą
+
+- `idle` i wolna: jasna ramka po kliknięciu ofiary; `SIN MATCH +50%` (Wyrok/Pokuta) lub `SIN MATCH +20` (Próba) nad pasującą.
+- Ofiara jednej waluty nad złą Maszyną: ramka `alarm` i `NOTHING HERE`.
+- Rzadcy: tylko gracz ich kładzie; pomocnik nigdy.
+
+---
+
+## 3. Przypadki brzegowe i interakcje
+
+- **Próba 5%/95% przycięcie:** Dwie Strony Monety wymusza dokładnie 50% (bez modyfikatorów); Ostatnia Próba wymusza śmierć; Głusi Grzesznicy (Ostatnie Kajdany) sufit 40%.
+- **Onyks w Próbie** (dwa rzuty, lepszy dla gracza): „lepszy” = przeżycie, jeśli gracz oznaczył Maszynę `PREFER SPARE`, inaczej śmierć; **ROBOCZE: domyślnie przeżycie** (Ocalony + Dusze ×2). Do decyzji.
+- **Onyks w Wyroku** 5% odbicie −10 s: zabójstwo się odbywa, łup wpada, dodatkowo −10 s.
+- **Słój Krwi odbicie:** ofiara wraca na wolny pierścień? **Nie** – ofiara znika (demon ją zabiera), bez łupu, bez +1 s (nie było zabójstwa), −15 s. W Serii 2 każdy rzut osobno; dwa odbicia = −30 s.
+- **Cewka Losu z 1 ofiarą:** 50%. Z 2: jedna ginie, jedna przeżywa – która, losowo. Kryształ Kwarc (+10) działa tylko na „trzecią” losową.
+- **Komora Oddechu „10% na Ocalonego”:** to standardowy tier III Pokuty; Opal w Pokucie +15% → 25% łącznie (sumuje się).
+- **Kołowrót passa Maszyny** jest niezależna od Passy Krwi (`02`): +20% za cykl bez przerwy, premia osobna (`machine_streak_bonus`) dodawana do sumy premii.
+- **Maszyna zajęta a śmierć ofiary z karty (Krwawy Weksel: Pokuta stoi 0:45):** Pokuta w `active` kończy bieżący cykl, potem stoi; nowe ofiary nie wchodzą (`BLOCKED 0:32`).
+- **Zacięcie (karta):** losowa Maszyna w `active` – timer stoi 20 s; jeśli żadna nie pracuje, losowa `idle` blokowana 20 s.
+- **Rozbiórka Maszyny z pomocnikiem:** pomocnik wraca do puli `HELPERS` bez Maszyny (`UNASSIGNED`), klik Maszyny → `ASSIGN`.
+- **Gniazda poniżej użycia** (np. Dłoń z Kaplicy to pomocnicy, nie Gniazda; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
+- **Naznaczony w Wyroku tier I:** +4 lata, **bez** Klepsydry Naznaczonego (tylko tier II+).
+- **Maszyna startowa:** zawsze stoi na miejscu [0] siatki; jej schemat jest odblokowany (można budować kolejne sztuki za koszt budowy).
+- **Zegarmistrz (postać):** nie ma osobnej „Maszyny Samoczynnej” – wszystkie Maszyny serii B są samoczynne, ale ktoś musi przy nich stać (D22). Zegarmistrz startuje z Maszyną startową **i Katem przy niej**; minus: ręczne akcje 20% wolniej. Maszyna startowa = Skrzynia Kluczy (ROBOCZE, patrz PYTANIA D22). Szczegóły `12`.
+
+---
+
+## 4. Na ekranie
+
+- **Posadzka:** Maszyna 96×96 (×2) w rzucie 3/4, kryształ widoczny na bryle, pomocnik 64×96 obok. Nad Maszyną: pasek cyklu (`Meter sand`), łup po cyklu, dymek `PULL!` (idle > 15 s), `START` (Seria niepełna), `+1 TROPHY`, karta Ocalonego, `BLOCKED 0:20`, `SIN MATCH +50%`.
+- **Klik Maszyny tier I:** dymek: rodzina, czas pracy, ostatni łup, `DISMANTLE`. Tier II+: panel **Wnętrze** (`MachineInterior`): slot kryształu (`EMPTY SLOT` / ikona kryształu z opisem efektu dla tej rodziny), pomocnik, statystyki, `DISMANTLE` z ostrzeżeniem.
+- **Zakładka `MACHINES`** w prawym panelu: lista odblokowanych schematów (`MachineCard`: ikona, nazwa EN, rodzina, tier, Gniazda, czas, koszt, `BUILT 2`, `BUILD` / `NO SLOTS` / `MISSING 3 SCRAP`).
+- **Ekran budowy** (`ScreenBuildMachine`): pauza, podgląd Maszyny, koszt w częściach i walutach, `PausedBadge`.
+- Grafika: seria B z systemu designu (próby z ceną, zielony kwas/gaz/prąd), warianty `_reduced` dla krwi ograniczonej.
+
+---
+
+## 5. Dane i kod
+
+| Element | Nazwa |
+| --- | --- |
+| Zasób | `MachineDef` (`id`, `name_key`, `family`: `verdict/penance/trial`, `tier` 1–3, `slot_size` 1/2/4, `work_time_s`, `cooldown_s` 1.0, `parts: Dictionary` {`scrap`}, `build_cost` {`blood`, `souls`, `sand`}, `schematic_cost` {…, `crystals`}, `crystal_slots` 0/1, `tags: Array[StringName]` [`series`, `sin`], `series_size` 1–3, `sin: StringName`, `survive_chance` (Próba), `backfire_chance`, `loot_mult`, `special: StringName` (`wheel_streak`, `cage_slow`, `coil_fixed`), `sprite_idle`, `sprite_work`, `is_start_candidate`) |
+| Walidator | tier I ⇒ `crystal_slots == 0`; `series` ⇒ `slot_size ≥ 2`; `trial` ⇒ `survive_chance` w [0,1] |
+| Stan instancji | `MachineInstance` (`def_id`, `spot_index`, `state`, `victims: Array`, `crystal: StringName`, `helper_id`, `timer_s`, `idle_since_s`, `wheel_streak`) |
+| Systemy | `FloorSystem` (miejsca, Gniazda), `MachineSystem` (stany, timery, budowa, rozbiórka), `ResolveSystem` (`resolve(machine, victim) -> Outcome`) |
+| Staty | `slots_total` (perki + Klucze `+1 SLOT` – D1), `build_sand_mult` (Warsztat 0.85 – D14b), `work_time_mult_all`, `work_time_mult_verdict`, `trial_survive_add`, `trial_survive_cap` 0.95, `trial_survive_floor` 0.05, `trophy_chance_add`, `survivor_chance_add`, `dismantle_refund_pct` 0.5, `machine_cost_mult_verdict/penance/trial` |
+| Sygnały | `machine_built(instance_id, def_id, spot)`, `machine_dismantled(instance_id, refund)`, `machine_state_changed(instance_id, state)`, `victim_entered(instance_id, victim_id)`, `cycle_started(instance_id, victims)`, `cycle_finished(instance_id, outcomes)`, `victim_killed(victim_id, machine_id)`, `victim_spared(victim_id, machine_id)`, `trial_resolved(machine_id, victim_id, chance, survived)`, `backfire(machine_id, sand_lost)`, `machine_idle_long(instance_id)`, `crystal_socketed(instance_id, crystal)` |
+| GameAPI | `decide({type:"build_machine", def_id})`, `decide({type:"dismantle", instance_id})`, `decide({type:"place_victim", victim_id, instance_id})`, `decide({type:"start_series", instance_id})`, `decide({type:"socket_crystal", instance_id, crystal})` |
+| Dane | `data/machines/<id>.tres` ×12; `data/balance.json`: `floor_cols` 5, `floor_rows` 3, `grid_x` 160, `grid_y` 180, `idle_pulse_s` 15, `series_wait_s` 3 |
+
+---
+
+## 6. Samouczek
+
+| Moment | Flaga | EN / PL |
+| --- | --- | --- |
+| Pierwsze życie, Maszyna startowa stoi | `tutorial_seen.first_machine` | „That chest? One key fits. Put someone in and let them guess.” / „Ta skrzynia? Pasuje jeden klucz. Wsadź kogoś i niech zgaduje.” |
+| Pierwsza zbudowana Maszyna | `tutorial_seen.build` | „A new toy. It takes slots – you have four. Spend them wisely.” / „Nowa zabawka. Zajmuje Gniazda – masz cztery. Wydawaj mądrze.” |
+| Pierwsza Maszyna z Serią | `tutorial_seen.series` | „This one feeds on crowds. Fill it, or press START and waste the room.” / „Ta karmi się tłumem. Napełnij ją albo wciśnij START i zmarnuj miejsce.” |
+| Pierwszy `PULL!` (idle 15 s) | `tutorial_seen.idle` | „It's hungry. So am I.” / „Jest głodna. Ja też.” |
+| Pierwsza rozbiórka | `tutorial_seen.dismantle` | „Half the scrap back. The crystal? Gone. I did warn you.” / „Połowa Złomu wraca. Kryształ? Przepadł. Ostrzegałem.” |
+| Pierwszy SIN MATCH | `tutorial_seen.sin_match` | „Pride into the Maiden. Poetic. Also fifty percent more blood.” / „Pycha do Panny. Poetycko. I pięćdziesiąt procent więcej krwi.” |
+
+---
+
+## 7. Co sprawdza Analityk
+
+| Metryka | Alarm |
+| --- | --- |
+| `machine_buy_share[id]` u zestrojonego bota | < 5% (martwa) albo zawsze pierwszy zakup |
+| `income_per_slot_per_min[id]` | tier II < tier I ×1,3 (nie opłaca się) |
+| `payback_s[id]` – czas zwrotu kosztu | > 4 min (za drogo) lub < 40 s |
+| `family_win_share` | > 60% |
+| `trial_chance_ui_vs_code` | > 1% różnicy na 10 000 rzutów |
+| `series_fill_rate` – średnie zapełnienie Serii | < 60% (Seria rusza pusta) |
+| `backfire_death_share` – śmierci gracza przez odbicie | > 10% żyć hazardzisty |
+| `idle_share` – % czasu Maszyn w idle | > 50% (za mało ofiar / za dużo Maszyn) |
+| `slots_bottleneck_s` – czas z pełnymi Gniazdami i walutą na Maszynę | > 25% życia |
+
+---
+
+## 8. Poza MVP / odrzucone
+
+- Legendarne Maszyny (M14): Zegar Demona, Lustro Grzechów, Paszcza Demona, Sąd Ostateczny, Wrota Czyśćca – po całej gałęzi, z celem i ofiarą, nigdy z oferty.
+- Serce Demona (M15) – Maszyna działa sama.
+- Przesuwanie Maszyn, Korytarz, widoczna siatka Gniazd – odrzucone.
+- Wytrzymałość, naprawy, Mechanik – usunięte.
+- Zakłady w Próbie, ekran Zabić czy ocalić, `BetOption`/`StakeStepper` – wycofane (M3, W4).
+- Dyby (drugie miejsce przy Maszynie) – poza MVP (O9).
+- Flaga `auto_pull` / „Szklana Ścieżka Samoczynna” – nieaktualne (D22, D22b).
+- „Karta `KEY` nie daje Gniazda” – nieaktualne: Klucz daje pomieszczenie **albo** Gniazdo (D1).
+
+---
+
+## 9. Tabela decyzji
+
+| Temat | DECYZJE.md |
+| --- | --- |
+| Nazwa, swobodne ustawienie, siatka 160/180, 15 miejsc | M1 |
+| Trzy rodziny | M2 |
+| Próby bez zakładów, ±10 pkt | M3, D16 |
+| Gniazda jako liczba, start 4, rozmiary 1/2/4 | M4 |
+| Bez wytrzymałości, rozbiórka 50% | M5 |
+| Części: tylko Złom, tier I bez części | D14, D14c (zastępuje M6) |
+| Klucz może dać +1 Gniazdo (ponad limit perków, nie ponad 15 miejsc) | D1 |
+| Warsztat: koszt budowy w piasku −15% | D14b |
+| Kryształy: slot tylko tier II–III | M7 |
+| Katalog 12, seria B, nazwy | M9 |
+| Tagi Seria i Grzech | M10 |
+| Czas pracy, mnożniki | M11 |
+| Stany, idle 15 s, `PULL!` | M12 |
+| Koszt wg tieru | M13 |
+| Legendarne, Serce Demona poza MVP | M14, M15 |
+| Schematy: cel → zakup, koszt, kryształ | S2, S4 |
+| Perki a schematy | S5 |
+| Postacie: ceny rodzin, Maszyny startowe | H2 |
+| Perki/karty po usunięciu zakładów | D2 (poza MVP, `POZA_MVP.md` P1) |
+| Schemat odblokowuje, każda sztuka płatna | D15 |
+| Maszyny serii B samoczynne; Zegarmistrz z Katem | D22 |

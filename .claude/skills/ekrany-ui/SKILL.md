@@ -1,92 +1,102 @@
 ---
 name: ekrany-ui
-description: "Jak projektować i budować ekrany oraz HUD „Borrowed Time” w Godocie 4 – ekrany z plansz 06–09 i STYL §8 (Piwnica 480+160, Budowa, Próba, Między życiami, Koperty), szablon specyfikacji ekranu, zasada UI tylko czyta stan i woła intencje, nakładki CanvasLayer pauzujące piasek, HUD klepsydry z alarmem, juice, tryb krwi i ograniczenie ruchu, czytelność i tr(). Używaj przy każdym ekranie, panelu i efekcie wizualnym."
+description: Budowa ekranów i UI „Borrowed Time” w Godocie 4 Full HD według docs/grafika/03_ekrany.md – Piwnica v4 (ściana z Zsypem, posadzka, dolny pasek z demonem, prawy panel 372 px), Lada, Zaplecze, Koperty, Drzewo Blizn i reszta; specyfikacja ekranu, UI tylko czyta stan i woła GameAPI.decide(), pauzy, juice, tryb krwi, „Ogranicz ruch”, weryfikacja zrzutem. Używaj przy każdym ekranie, panelu HUD i efekcie wizualnym.
 ---
 
 # Ekrany i UI
 
-Źródło prawdy: `docs/STYL_GRAFICZNY.md` §8 (ekrany) i §9 (animacje) + plansze `design/styl/plansza/06–09_*.png` (1280×720 – **wymiary dziel przez 2**).
+Źródło: `docs/grafika/03_ekrany.md` (strefy w px ekranu 1920×1080, stan, makieta, zrzut, komponenty, **co w makiecie jest nieaktualne**), `02_komponenty.md` (komponenty), `01_przeniesienie_do_godota.md` §5–6 (komponent → scena) i `docs/DECYZJE.md` (mechanika wygrywa z makietą). Makiety HTML w `docs/grafika/makiety_html/` i zrzuty w `docs/grafika/assets/Ekrany_zrzuty/` to obraz – oglądasz zrzut narzędziem Read, HTML nie jest kodem gry. **Wartości z makiet stosujesz 1:1 w px ekranu – nic nie dzielisz.**
 
-## Ekrany
+## Wspólne dla ekranów
 
-| Ekran | Scena | Plansza | Pauza | Kamień |
+- `Control` 1920×1080, rama 4 px `ink` (4 `ColorRect`; w alarmie `alarm`), kotwiczenie do krawędzi (aspect `expand` daje dodatkowe pole przy innych proporcjach – tło/rama się rozciągają).
+- Prawy panel **372 px** (x 1548…1920) na ekranach gry: klepsydra, zasoby, listy. Górny pasek ekranów pełnoekranowych 96 px. Margines ekranu 24 px, siatka UI 4 px.
+- Ekran zatrzymujący piasek: `PausedBadge` (`TIME PAUSED · m:ss`) u góry na środku, tło z pasków 45° (`9p_stripes_pause`). Pauza przez `Hourglass.push_pause(&"<reason>")` / `pop_pause` – wywołuje ją akcja `GameAPI`/system, UI tylko pokazuje stan.
+- **Demon nie stoi na stałe** (W2): w Piwnicy tylko na dolnym pasku przy dialogu/ofercie; stałe miejsce na Ladzie i ekranach Zaplecza; ekrany postaci i Drzewo Blizn bez demona.
+- Szanse i ceny zawsze liczbami przed decyzją (F9); wyjątek: zawartość Kopert. Ikona klepsydry przy każdej cenie w piasku, czas `m:ss`, `×` przy mnożnikach, `·` separator.
+
+## Ekrany (stan wg `03_ekrany.md`)
+
+| Ekran | Scena | Stan makiety | Piasek | Kamień |
 | --- | --- | --- | --- | --- |
-| Piwnica (główny) | `scenes/main/cellar.tscn` (jest, M0) | 06 | nie | M0–M2 |
-| Budowa pułapki | `scenes/build/build_screen.tscn` | 07 | tak (`&"build"`) | M2 |
-| Zabić czy ocalić (Próba) | `scenes/trial/trial_screen.tscn` | 08 | tak (`&"trial"`) | M3 |
-| Otwieranie Koperty | `scenes/envelope/envelope_screen.tscn` | 05 (karty) | tak (`&"envelope"`) | M4 |
-| Między życiami | `scenes/between_lives/between_lives.tscn` | 09 | – | M5 |
-| Ruletka / hazard | `scenes/trial/…` lub `scenes/ui/…` | 04 (bęben) | tak | M7 |
-| Menu, ustawienia, ostrzeżenie o treściach | `scenes/ui/` | – | – | M9 |
+| Piwnica | `scenes/cellar/cellar.tscn` (+ `wall/`, `floor/`, `bottom_bar/`) | HD v4 | płynie | M0 rama, M1 HUD, M2 świat, dalej przyrostowo |
+| Lada Demona (nakładka) | `scenes/screens/counter/` | HD v3 | stoi | M4 |
+| Zaplecze – mapa, Kaplica | `scenes/screens/backroom/`, `chapel/` | HD v3 | płynie | M4 |
+| Stół kreślarski (Schematy) | `scenes/screens/schematics/` | koncept | stoi | M5 |
+| Chór, Alembik | `scenes/screens/choir/`, `alembic/` | HD v3 | płynie | M6 |
+| Hakownia i Piec | `scenes/screens/hooks/` | HD v3 | płynie | M7 |
+| Otwieranie Koperty + Drobny Druk | `scenes/screens/envelope/` | HD | stoi | M8 |
+| Koniec życia, Drzewo Blizn | `scenes/screens/life_summary/`, `scar_tree/` | koncept / koncept v2 | – | M3 |
+| Wybór Kajdan, Scena Demona, koniec gry | `scenes/screens/shackle_pick/`, `demon_scene/`, `game_end/` | brak makiet | stoi | M9 |
+| Drzewko Maszyny (70 zębatek) | `scenes/screens/upgrade_tree/` | HD v2 (render) | stoi | M10 |
+| Wybór postaci, odblokowanie | `scenes/screens/character_select/`, `character_unlock/` | koncept | – | M11 |
+| Wybór Paktu (`ScreenPactChoice`, tylko przy ≥ 2 Paktach – D13c) | `scenes/screens/pact_choice/` | koncept HD (§19) | – | M11 |
+| Menu, Ustawienia, Intro, Pauza, samouczek | `scenes/screens/menu/`, `settings/`, `intro/`, `pause/` | 640×360 → **do HD** | – | M12 |
 
-Przepływ (PLAN §1): `Boot → MainMenu → Cellar` (okna Build/Trial/Envelope jako nakładki `CanvasLayer`, które pauzują piasek) `→ BetweenLives → Cellar`.
+Wycofane – nie budować: Hazard (Bęben, Fiolki, Koło, Gra z Demonem), Zabić czy ocalić, Cela, stare Między życiami, osobny ekran Budowy (budowa = klik w `MachineListItem`; makieta Budowy tylko jako wzór okna z pauzą). Przepływ: `boot → main` (ekrany jako dzieci `CanvasLayer`) → `Cellar` z nakładkami → `LifeSummary → ScarTree → (PactChoice) → CharacterSelect → Cellar`.
 
-## Piwnica – układ (plansza 06, STYL §8)
+## Piwnica v4 – układ (`03_ekrany.md` §1, W1)
 
-Lewa część 480 px: portret demona 56×56 + dymek, pasek nastroju; 4 gniazda 112×128 (nagłówek „TYP x / 5”, okno 100×86, nazwa, pasek trwałości; zablokowane „ZABLOKOWANE / +1 GNIAZDO”); dół: DOOR QUEUE, HELPERS, HAND; warstwa `Decals` na plamy. Prawy panel 160 px: HUD (klepsydra ×2, SAND LEFT `Heading`, „x S/S · ŻYCIE n”), 3 liczniki, zakładki (siatka 2×2 `Tab` – P-009), lista ofert. **Nie zmieniaj tego układu** – dokładaj węzły.
+- **Rama**: 4 px `ink`, rura `flesh-dark` i żarówki `bone` z `bulb-glow` wzdłuż górnej i bocznych krawędzi pola gry; alarm → rama i żarówki `alarm`.
+- **Tablica stanu** u góry, Silkscreen 32 (`HUNGRY · BLOOD ×1.2` / `LAST GRAINS`) – jedyne stałe „miejsce demona”; nastrój tylko napisem (W3), bez paska.
+- **Pole gry** x 4…1548. **Ściana** – górne 180 px: cegły `panel`/`wall-seam` ×3, zacieki `scab`; **Zsyp** na lewym końcu z paskiem `NEXT WAVE 0:06` / `FALLING +n`; **pierścienie** 4 na start co 140 px, ofiara 72×108 pod każdym, wolny `FREE`, puste mocowania z ceną `RING 40 / 80 / 160 / 320` (D28 – makieta `60/120` nieaktualna).
+- **Posadzka** od y ≈ 184: kafle 3/4, rynny z krwią; Maszyny 96×96 na siatce kolumny co 160, rzędy co 180 (max 15), nad Maszyną `PULL!`, pasek cyklu `flesh`, łup; pomocnik obok; plamy `BloodStain`; karta SURVIVOR (ramka `grace`) w prawym górnym rogu pola.
+- **Dolny pasek** ok. 96 px: `HAND 2/2`, awatar demona 84×84 (ramka `scab`) + dymek ≤ 700 px tylko przy dialogu/ofercie, przycisk oferty (`FINE PRINT` z paskiem 0:20 / oferta schematu). Okno Ręki nad przyciskiem: `HandSlot` 240×344, klik w kartę = zagranie.
+- **Prawy panel 372**: klepsydra (timer 64) i tempo, `EffectChip`, pasek `KILLS`, kafle Krew (z Passą) i Dusze (z Chórem), zasoby 3×2, `THE SCALES`, zakładki-ikony `MACHINES · CRYSTALS · HELPERS · ENVELOPES · ROOMS · DEMON` + lista. Do uzupełnienia (M9): `YEARS n / 100` z progami i rząd ikon Kajdan.
 
 ## Zasada: UI tylko czyta i prosi
 
-- UI czyta stan z `Hourglass`, `Run`, `Meta`, `Settings` i słucha `Events`.
-- Zmienia stan wyłącznie metodami-intencjami z `docs/mechaniki/API.md` (np. `Run.request_build(nest_id, schematic_id)`).
-- UI nie liczy reguł (szans, kosztów) – wyświetla to, co policzy system. Potrzebna liczba, której system nie wystawia → prośba do Mechanika, atrapa z `# TODO(Q-NNN)`.
-- Teksty tylko przez klucze w `localization/strings.csv` (`Label.text = "KEY"` z auto-tłumaczeniem albo `tr("KEY") % [...]`). Etykiety Silkscreen WIELKIMI LITERAMI.
-- Kolory tylko z `Pal` / Theme.
+- Czyta stan z `Run`, `Meta`, `Hourglass`, `Settings` i słucha zdarzeń `EventBus` (nazwy i payloady w `docs/mechaniki/API.md`).
+- Zmienia stan **wyłącznie** przez `GameAPI.decide({"id": …, "params": {…}})`; przycisk zablokowany/podpisany wg `GameAPI.available_actions()` (`enabled`, `why_disabled`, `cost`). Nie woła systemów bezpośrednio i nie zapisuje pól `Run` (harness `gd` to wyłapuje).
+- UI nie liczy reguł (szans, kosztów, wycen, `SIN MATCH`) – wyświetla to, co dał system. Brakuje liczby/zdarzenia → prośba do Mechanika w `docs/KOLEJKA.md`, w skrypcie atrapa z `# TODO(Q-NNN)`.
+- Teksty tylko kluczami z `locale/strings.csv` (`UI_*`, `HUD_*`…; `tr("KEY") % [...]`); na ekranie EN. Etykiety ekranów dopisujesz sam.
+- Kolory tylko `Pal` / Theme; fonty tylko style `hd-*`.
 
-## Szablon specyfikacji ekranu
-
-`docs/grafika/ekrany/<id>.md`:
+## Szablon specyfikacji ekranu – `docs/grafika/ekrany/<id>.md`
 
 ```markdown
-# Ekran: Zabić czy ocalić (`trial_screen`)
-Źródło: KONCEPT §5 Próba, STYL §8 „08”, plansza 08, docs/mechaniki/trial.md
-Pauza: tak – Hourglass.push_pause(&"trial") przy otwarciu, pop_pause przy zamknięciu
+# Ekran: <nazwa> (`<scena>`)
+Źródło: 03_ekrany §n, makieta <Screen*.html>, zrzut <plik>, DECYZJE <#>, mechaniki/<plik>
+Piasek: płynie / stoi (`push_pause(&"<reason>")` wywołuje akcja <id>)
 
-## Układ (640×360, wymiary z planszy /2)
-Szkic ASCII albo zrzut.
+## Układ (px ekranu 1920×1080)
+Strefy: x, y, szer., wys. – z makiety; nieaktualne elementy makiety wypisane osobno.
 
 ## Elementy
-| Element | Węzeł | Wariant Theme | Dane (skąd) | Akcja | Grafika |
+| Element | Węzeł / komponent | Wariant Theme | Dane (odczyt / zdarzenie) | Akcja `GameAPI.decide` | Grafika (`id` z assets.json) |
 | --- | --- | --- | --- | --- | --- |
-| Szansa przeżycia | ProgressBar | DeathBar | ResolveSystem.survival_chance(nest) | – | – |
-| HELP | Button | (domyślny) | koszt: ResolveSystem.help_cost() | ResolveSystem.request_help(nest) | – |
-| PULL THE LEVER | Button | DangerButton | – | ResolveSystem.request_pull(nest) | – |
 
 ## Stany
-domyślny / brak piasku na pomoc / rozstrzygnięcie / krew ograniczona
+domyślny / brak środków (cena `alarm`, przycisk `void-2`) / alarm / pauza / krew ograniczona / ogranicz ruch
 
-## Momenty i juice
-- Wynik: 0,5 s napięcia, potem wynik; śmierć → hit-stop + shake 1–2 px + plama (tylko blood_full).
-
-## Brakujące API
-- Q-… : …
+## Juice
+## Brakujące API (Q-…) i brakująca grafika
 ```
 
-## Klepsydra (HUD)
+## Komponenty
 
-- Sprite `board/hourglass` ×2; w alarmie (`Events.alarm_started`) → `board/hourglassAlarm`, czas w ALARM, ramka HUD ALARM (`HudFrame` w cellar.tscn), pulsowanie 2 klatki ~4 FPS. `alarm_ended` cofa.
-- Czas `mm:ss` (`Heading`), pod spodem tempo i numer życia.
-- Pauza: mała ikonka/napis pauzy.
-- Zmiany piasku: wyskakujące „+40 s” (BONE) i „−30 s” (ALARM), ~0,6 s w górę – całe piksele.
+Sceny w `scenes/ui/components/` i `scenes/ui/hud/` wg tabeli `01_…` §5 (`HourglassHud`, `ResourceCounter`, `ResourceTile`, `ShopTabs`, `MachineListItem`, `Tag` 8 wariantów, `Meter` sand/odds/years/grace, `DemonSpeech`, `PausedBadge`, `Damned`, `MachineSprite`, `HelperStatus`, `BloodStain`, `FateCard`, `HandSlot`, `Envelope`, `EffectChip`, `LastChanceButton`, `PactCard`, `KeyChoicePopup`…). Parametry jako `@export`, tekstury po `id` z `data/assets.json`. Wycofane bez scen: `BetOption`, `StakeStepper`, `OddsTable`, `DemonOffer`, `TrapCard`, `Nest`, `SchematicRow`, `AutomationPanel`, `SchematicTree`, `MoodMeter` (pasek), `PerkBranch` (kolumna).
 
 ## Juice – dawki
 
 | Moment | Efekt |
 | --- | --- |
-| Wyrok (śmierć) | hit-stop 60–100 ms, shake 1–2 px, plama `stain1–3` na `Decals`, sprite `*Used` |
-| Przeżycie Próby | rozbłysk BONE na postaci, bez shake |
-| Odbicie Ruletki | shake 3 px, klepsydra mruga ALARM, duże „−X s” |
-| Rzadka karta | drganie Koperty, ramka rzadkości `Pal.FATE_FRAME`, rzadkość 7: `demonic_holo.gdshader` |
-| Zakup perka | ikonka „wbija się”, 3 klatki iskier |
+| Uderzenie Maszyny / egzekucja (`hit_frame`) | hit-stop ok. 0,08 s, wstrząs max 1–2 px, plama `BloodStain` (tylko `blood_mode == full`) |
+| Ocalenie | promień/rozbłysk `grace`, bez wstrząsu |
+| Alarm < 30 s | rama, żarówki, timer i piasek `alarm` + puls; kolor nigdy jedynym nośnikiem |
+| Zmiana piasku | „+0:40” `bone` / „−0:30” `alarm`, w górę całymi pikselami |
+| Odsłonięcie karty rz. 4–7 | `reveal` z `cards_fx.png`; rz. 7 holo (shader skokowy `floor(TIME*6)`); wstrząs przy rz. 6 |
+| Ostatnia Szansa | puls `alarm`↔`blood` co 0,25 s (Timer) |
+| Typewriter demona | +1 znak co 30 ms |
 
-Zasady: shake tylko o całe piksele; `Settings.reduce_motion` wyłącza shake i ogranicza ruch; `Settings.blood_full == false` wyłącza plamy, rozpryski i cząsteczki krwi, śmierć → wyciemnienie.
+`Settings.reduce_motion`: bez wstrząsu i hit-stopu, pętle na klatce 0, akcje od razu w stanie końcowym, typewriter pełny tekst, odwracanie kart i wsuwanie demona bez animacji. `Settings.blood_mode == reduced`: bez plam i rozprysków, animacje `_reduced`, ikony Kaplicy z opatrunkiem.
 
 ## Czytelność
 
-- Tekst w natywnych rozmiarach (Silkscreen 8/16, Pixelify 11 – D-027) – bez skalowania ułamkowego. Sprawdzaj, czy etykieta mieści się w panelu (zrzut).
-- Kolor nie jest jedynym nośnikiem informacji: alarm = kolor + puls + dźwięk; szansa = liczba, nie tylko pasek.
-- Każda liczba hazardu (szansa, wypłata, ryzyko) widoczna przed potwierdzeniem (KONCEPT §9).
+- Tekst tylko w rozmiarach stylów (16/24/32/64, Pixelify 22) – bez skalowania ułamkowego; sprawdź na zrzucie, czy etykieta mieści się w panelu.
+- `flesh` jako tekst na `panel` tylko ≥ 24 px; `blood` i `grace` nigdy jako kolor liter; `ash-light` nie jako nowy tekst.
+- Stan pokazuj kształtem/ramką/tekstem, nie tylko kolorem (zablokowane = paski 45°, brak środków = cena `alarm` + przycisk `void-2`).
 
 ## Weryfikacja
 
-`godot --path . --write-movie <scratchpad>/shot.png --fixed-fps 5 --quit-after 3` → `shot00000002.png` (640×360) → obejrzyj narzędziem Read obok planszy. Do zrzutu konkretnego ekranu: tymczasowa scena testowa w `tests/scenes/` ustawiająca stan, uruchamiana `godot --path . <scena> --write-movie …`.
+`godot --path . --write-movie <scratchpad>/shot.png --fixed-fps 5 --quit-after 3` → klatka 1920×1080 → Read obok zrzutu makiety z `Ekrany_zrzuty/`. Konkretny stan ekranu: scena w `tests/scenes/` ustawiająca stan (przez `GameAPI`), uruchamiana `godot --path . res://tests/scenes/<scena>.tscn --write-movie …`. Sprawdź też 2560×1440 i 3840×2160 (rama bez pasów, piksele ostre).

@@ -1,6 +1,6 @@
 ---
 name: symulacja
-description: "Proces pracy Analityka „Borrowed Time” – pętla regresja → hipoteza → scenariusz → symulacja (do 10 sesji naraz) → analiza → propozycja → weryfikacja, analiza papierowa przed silnikiem, format scenariusza YAML w sim/scenariusze/, typy scenariuszy, boty i ich strojenie, metryki z dziennika zdarzeń, tryby szybki/dokładny i szacunek czasu, lista kontrolna, wymagania „gotowości do symulacji” wobec kodu gry i rozwój silnika razem z grą (sim/KATALOG.md, sim/stan_silnika.json). Używaj przy każdym pytaniu o balans całej gry, strategie, hazard, progresję i przy starcie sesji Analityka."
+description: "Proces pracy Analityka „Borrowed Time” na prawdziwej logice Godota headless (scripts/sim/headless_runner.gd, GameAPI.available_actions/decide/snapshot/advance, dziennik EventBus JSONL, --override, --meta) – pętla regresja → hipoteza → scenariusz → symulacja (≤ 10 procesów) → analiza → propozycja → weryfikacja; 8 wymagań gotowości do symulacji, format scenariusza YAML, typy scenariuszy, 9 botów i strojenie, metryki, katalog kontroli, obowiązkowe rozszerzenie silnika po każdym kamieniu (sim/KATALOG.md, sim/stan_silnika.json, regresja). Używaj na starcie każdej sesji Analityka i przy każdym pytaniu o balans, strategie, hazard, progresję."
 ---
 
 # Symulacja
@@ -8,174 +8,183 @@ description: "Proces pracy Analityka „Borrowed Time” – pętla regresja →
 ## Pętla pracy
 
 ```
-(regresja, jeśli gra się zmieniła) → hipoteza → scenariusz → symulacja (≤ 10 sesji naraz)
-   → analiza → propozycja → symulacja weryfikująca → wynik w konsoli
-                                                     → raport HTML tylko na prośbę (skill raport)
+regresja (gdy gra się zmieniła) → hipoteza → scenariusz → symulacja (≤ 10 procesów)
+  → analiza → propozycja → symulacja weryfikująca → wynik w konsoli (+ raport tylko na prośbę)
 ```
 
-1. **Regresja na start.** Porównaj grę z `sim/stan_silnika.json` (commit `git rev-parse HEAD` + `git status` dla niezacommitowanych zmian, sumy `shasum` plików w `data/`, statusy w `docs/mechaniki/EFEKTY.md`, „Zrobione” w `docs/STAN.md`). Zmiana → zestaw `sim/scenariusze/regresja/` w trybie szybkim; w konsoli tylko różnice i nowe ostrzeżenia. Bez zmian → pomiń. Faza 0: zamiast regresji krótki przegląd papierowy zmienionych plików.
-2. **Hipoteza** z polecenia autora albo z listy kontrolnej (niżej). Zapisz ją z kryterium sukcesu.
-3. **Scenariusz** – plik YAML (format niżej). Piszesz go sam.
-4. **Symulacja** – do 10 sesji naraz, każda z własnym seedem.
-5. **Analiza** – porównanie z celami (`docs/DECYZJE.md`, skill `balans`, `tools/harness/sim_targets.json`) i z poprzednimi wynikami; szukasz dominujących strategii, martwych elementów, zastojów.
+1. **Regresja na start.** `sim/stan_silnika.json` vs gra: `git rev-parse HEAD` + `git status`, `shasum` plików `data/**`, akcje i zdarzenia w `docs/mechaniki/API.md` (i `SLOWNIK.md` §9–10), „Zrobione” w `docs/STAN.md`. Zmiana → wszystkie `sim/scenariusze/regresja/*.yaml` w trybie szybkim; w konsoli tylko różnice i nowe alarmy. Nowy element → „Rozwój silnika” niżej. Bez zmian → pomiń. (Od M13: `python3 tools/sim/regresja.py --check`.)
+2. **Hipoteza** z polecenia autora albo z listy kontrolnej, z kryterium sukcesu.
+3. **Scenariusz** YAML (format niżej) – piszesz sam.
+4. **Symulacja**: `python3 tools/sim/sim_run.py sim/scenariusze/<plik>.yaml [--mode szybki|dokladny] [--jobs N] [--estimate]`.
+5. **Analiza** vs cele D7 (skill `balans`, od M13 `sim/cele.yaml`), progi z `sim/KATALOG.md` i poprzedni wynik tej samej nazwy.
 6. **Propozycja** – plik, pole, teraz → proponowane.
-7. **Weryfikacja** – ten sam scenariusz z proponowaną zmianą (nadpisanie w pamięci). Zostaje tylko, gdy wynik się poprawia i regresja nie pokazuje nowych ostrzeżeń.
-8. **Wynik** – konsola + `sim/wyniki/<YYYY-MM-DD>-<nazwa>/`. Prośby → `docs/KOLEJKA.md`, propozycje → `docs/DECYZJE.md` „Propozycje”.
+7. **Weryfikacja** – ten sam scenariusz z nadpisaniem; zostaje, gdy wynik lepszy i regresja bez nowych alarmów.
+8. **Wynik** – konsola + `sim/wyniki/<YYYY-MM-DD>-<nazwa>/`; prośby → `KOLEJKA.md`, propozycje → `DECYZJE.md` „Propozycje”, linia w `docs/balans/LOG.md`.
 
-Nigdy nie edytujesz `data/`, `scripts/`, `tools/harness/`.
+Nigdy nie edytujesz `data/`, `scripts/`, `scenes/`, `tests/`, `tools/harness/`.
 
-## Faza 0: analiza papierowa
+## Silnik
 
-Dopóki nie ma silnika, liczysz wprost z danych i dokumentów. Dobre pytania papierowe:
+Prawdziwa logika gry w `godot --headless`. **Żadnego modelu zasad w Pythonie** – Python tylko buduje przebiegi, uruchamia Godota i liczy metryki z dziennika. Każda zmiana w grze od razu jest w symulacji.
 
-| Pytanie | Skąd liczby |
-| --- | --- |
-| Suma kosztów drzewa Blizn vs Blizny na życie → ile żyć do tieru II/III, czy są ponad 2 życia bez zakupu | `data/perks/*.tres`, `Balance.scars_per_minute`, `scar_mult`, cele długości życia |
-| EV i rozrzut hazardu (Ruletka, Gra z Demonem, Koperty, Próba) | `data/gamble/`, `data/envelopes/`, `data/cards/` (wagi), `Balance.*`, `docs/mechaniki/gamble.md`, `trap_trial.md` |
-| Dochód piasku vs odpływ (czy życie się kończy) | `Balance` (`soul_sand_value`, `victim_interval_s`, tempo), `data/traps/`, `data/parts/` |
-| Skok mocy jednego perka (> 1,8×?) | modyfikatory w `data/perks/` × wzory z `docs/mechaniki/` |
-| Czy misja 100 lat mieści się w 6–10 h | wzór Lat z `between_lives.md` / `KONCEPT.md` × długość życia |
-| Czy rozkład rzadkości kart zgadza się z wagami | `data/envelopes/`, `data/cards/` |
-
-Jako orientację możesz uruchomić `python3 tools/harness/balance_sim.py --lives 20 --json` (model uproszczony – oznaczaj wyniki „model”). Pokazuj rachunek krok po kroku w `podsumowanie.md`, żeby autor mógł go sprawdzić. Odczyt `.tres`: zwykły tekst (`grep`/`Read`) albo eksport `.godot/harness/data.json` (robi go `python3 tools/harness/harness.py dane`).
-
-## Silnik (faza 1, po MVP)
-
-**Prawdziwa logika gry w `godot --headless`**, bez osobnego modelu zasad w Pythonie. Każda zmiana w grze od razu jest w symulacji.
-
-Układ (propozycja do potwierdzenia przy budowie):
+**Runner** (Mechanik, `scripts/sim/headless_runner.gd`):
 ```
-tools/sim/
-  run.py            # CLI: python3 tools/sim/run.py sim/scenariusze/<plik>.yaml [--tryb dokladny]
-  runner.gd         # SceneTree headless: wczytuje systemy, nadpisania, profil meta, gra N sesji po kolei
-  bots/*.gd         # profile botów (GDScript – wołają te same funkcje co UI)
-  metrics.py        # metryki z zdarzenia.jsonl → dane.csv
-  tune.py           # strojenie parametrów botów (ewolucyjne)
-  report.py         # generator raportu (skill raport)
+godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 --lives=3 \
+  --bot=random --log-events=out.jsonl --override=hourglass.start_sand=200 \
+  --overrides=plik.json --meta=sim/profile_meta/nowe.json --character=condemned --circle=1
 ```
+Pętla: `GameAPI.start_life({seed, character, circle})` → `GameAPI.advance(20)` + `bot.step()` → `life_settled`; summary JSON na stdout, kod 0. `--max-ticks` (domyślnie 24 000 = 20 min) kończy życie `max_ticks`. Od M13: `--batch=plik.json` (wiele sesji w jednym procesie, reset `Meta`/`DB`/`Rng` między nimi), `--profile`.
 
-Szybkość:
-- bez grafiki i klatek – ticki tak szybko, jak pozwala CPU,
-- jeden proces Godota gra wiele sesji po kolei (start Godota jest drogi),
-- procesów naraz: `min(10, liczba_rdzeni - 1)`,
-- profil meta z wejścia zamiast grania 20 żyć od zera,
-- wyniki spływają na bieżąco (pasek postępu: sesje gotowe / wszystkie, ETA).
+**Twoja część** (`tools/sim/`):
 
-Szacunek czasu: zmierz 3–5 pierwszych sesji, ekstrapoluj. > 10 min → mniej sesji albo pytanie do autora. Kampanie zawsze z szacunkiem przed startem.
+| Plik | Od | Co |
+| --- | --- | --- |
+| `sim_run.py` | M0 | YAML → macierz przebiegów (postać × bot × nadpisania × meta × seedy) → pula procesów → `sim/wyniki/`; porównanie z poprzednim wynikiem |
+| `metrics.py` | M0 | rejestr metryk: nazwa → funkcja(dziennik, summary); od M13 też `check()` → światło wg progu z katalogu |
+| `bots.md` | M0 | 9 profili: zachowanie, parametry, status |
+| `regresja.py`, `tuner.py`, `raport.py`, `svg_charts.py`, `value_model.py`, `kalibracja.py`, `common.py` | M13 | regresja automatyczna, strojenie, raport, przeliczniki wartości, kalibracja z dzienników autora |
+
+Szybkość: bez klatek; boty decydują co 20 ticków; procesów `min(10, cpu_count − 1)`; profil meta z pliku zamiast grania 20 żyć; pasek postępu i ETA. Szacunek: zmierz 3–5 pierwszych sesji, ekstrapoluj; > 10 min → mniej sesji albo pytanie do autora. Kampanie zawsze z szacunkiem przed startem. Cel wydajności (M13): życie 20 min ≤ 2 s headless.
 
 | Tryb | Sesji na wariant | Kiedy |
 | --- | --- | --- |
-| szybki (domyślny) | 30–50 | wykrywanie dużych problemów, regresja |
-| dokładny | 200+ | małe różnice, hazard z dużym rozrzutem; tylko na prośbę |
+| szybki (domyślny) | 30–50 | regresja, duże problemy |
+| dokładny | 200+ | małe różnice, hazard; tylko na prośbę |
 
-### Wymagania wobec kodu gry („gotowość do symulacji”)
+### 8 wymagań „gotowości do symulacji” (00_przeglad §4, F12)
 
-Bez nich silnik nie zadziała. Brak → prośba do Mechanika (Q w `KOLEJKA.md`), element w katalogu dostaje status `nie do zmierzenia`.
+Obowiązują od M0. Złamane → prośba do Mechanika w `KOLEJKA.md`, element `nie do zmierzenia`.
 
-1. **Logika oddzielona od ekranu** – systemy działają bez scen UI, UI tylko słucha sygnałów `Events`.
-2. **Stały krok czasu** – logika w tickach niezależnych od klatek (`Hourglass` da się przewijać).
-3. **Powtarzalność** – cała losowość przez `Rng` z seedem, osobny strumień na system (ofiary, Ruletka, Koperty…).
-4. **Interfejs decyzji** – każdy wybór gracza = jedno wywołanie (np. `GameAPI.decide(action)`), to samo dla UI i bota.
-5. **Lista akcji** – `available_actions()` zwraca, co gracz może teraz zrobić i za ile (bot nie oszukuje).
-6. **Dziennik zdarzeń** – `Events` może zapisywać każde zdarzenie z czasem do pliku (JSONL).
-7. **Nadpisywanie wartości** – każde pole `Balance` i danych nadpisywalne na starcie bez edycji plików (warstwa modyfikatorów `Run.stat()`).
-8. **Stan meta z wejścia** – `Meta.from_dict()` z profilu (Blizny, perki, odblokowania).
+| # | Wymaganie | Jak sprawdzasz |
+| --- | --- | --- |
+| 1 | Logika bez ekranu (systemy `RefCounted`) | życie headless bez żadnej sceny |
+| 2 | Stały krok `TICK` z danych, `GameAPI.advance(n)` | ten sam seed + decyzje = ten sam snapshot |
+| 3 | `Rng` z master seedem, strumień per system | dwa przebiegi seed 42 → identyczny dziennik; różne seedy → różne |
+| 4 | Każda decyzja przez `GameAPI.decide()` | bot nie woła systemów |
+| 5 | `available_actions()` z `cost`, `enabled`, `reason` | 0 odpowiedzi `not_available` dla bota |
+| 6 | `EventBus.emit()` → JSONL `{t_tick, t_sand, life, name, payload}` | każde zdarzenie z `API.md` pojawia się w dzienniku |
+| 7 | Nadpisania w pamięci: `--override=a.b=v`, `--overrides=json`, `DB.override_def("machines/<id>", "pole", v)` | wynik się zmienia, hashe `data/` nie |
+| 8 | Meta z wejścia: `--meta=json` → `Meta.load_from_dict()` | round-trip `to_dict` |
 
 ## Scenariusze
 
-Plik `sim/scenariusze/<nazwa>.yaml`. Szablon: `sim/scenariusze/_szablon.yaml`.
+Plik `sim/scenariusze/<nazwa>.yaml`, szablon `sim/scenariusze/_szablon.yaml`.
 
 ```yaml
-nazwa: ruletka-wyplata-sweep
-hipoteza: "Ruletka przy wypłacie ×2,5 jest lepsza niż Próba dla każdego bota"
-kryterium: "max_style_share ≤ 0,60 przy zachowaniu life_5_s w celu"
+nazwa: cele-schematow-sweep
+hipoteza: "Cel tier II = 30 ofiar jest osiągalny przed 12:00 bez oferty w ≥ 30% żyć"
+kryterium: "schematic_t2_before_720s_share >= 0.30 i life_length_s w celu D7"
 typ: sweep                  # sweep | ab | macierz | kampania | stres | regresja | eksploracja
-nadpisania:                 # ścieżka: <plik danych bez .tres>.<pole>  albo  balance.<pole>
-  gamble/roulette.payout_mult: [1.8, 2.0, 2.2, 2.5, 2.8]
-postacie: [skazaniec, hazardzista]
-boty: [krwawy, duszny, hazardzista, optymalizator]
+nadpisania:                 # bez '/': ścieżka w balance.json; z '/': <kategoria>/<id>.<pole> z .tres
+  schematics/<id>.goal_victims: [20, 30, 40]
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
 meta: { profil: konto-srednie }   # nowe | konto-srednie | konto-pozne | z-pliku: sim/profile_meta/<x>.json
-trudnosc: podstawowa
-tryb: szybki                # szybki | dokladny
+krag: 1
+tryb: szybki
 seedy: auto                 # auto | [lista]
-zycia_na_sesje: 1           # kampania: do finału Lat albo max N żyć
-metryki: [dlugosc_zycia, udzial_pulapek, lata_na_minute, wariancja_krwi]
-cele: [life_5_s, max_style_share]
+zycia_na_sesje: 1           # kampania: do_finalu | N
+metryki: [life_length_s, schematic_goal_met_s]
+cele: [life_length_s]
 ```
 
-Ścieżki nadpisań i nazwy postaci/elementów bierz z gry (`docs/SLOWNIK.md`, `data/`), nie z przykładu.
+Ścieżki nadpisań, id postaci i elementów bierz z `docs/SLOWNIK.md` i `data/`, nie z przykładu (format kluczy potwierdź przy `sim_run.py`).
 
 | Typ | Pytanie | Przykład |
 | --- | --- | --- |
-| sweep | Jak zmienia się gra, gdy jedna liczba rośnie? | koszt perka od 20 do 80 Blizn |
-| ab | Czy zmiana pomaga? | stary vs nowy koszt perka |
-| macierz | Czy wszystkie kombinacje są grywalne? | postać × bot × trudność |
-| kampania | Jak wygląda cała gra? | nowe konto do 100 lat |
-| stres | Czy da się grę zepsuć? | same Ruletki, 0 ocaleń, max wymiana walut |
-| regresja | Czy coś się popsuło? | zestaw `sim/scenariusze/regresja/` |
-| eksploracja | Czego nie przewidzieliśmy? | losowe wartości w zakresach `@export_range` |
+| sweep | Jak zmienia się gra, gdy jedna liczba rośnie? | Złom tier II 2/3/4/6 |
+| ab | Czy zmiana pomaga? | wzór Blizn A vs B |
+| macierz | Czy wszystkie kombinacje są grywalne? | postać × bot × Krąg |
+| kampania | Jak wygląda cała gra? | nowe konto → wygrana Kręgu I |
+| stres | Czy da się grę zepsuć? | same Wyroki, 0 ocaleń, sama Czarna Koperta |
+| regresja | Czy coś się popsuło? | `sim/scenariusze/regresja/` |
+| eksploracja | Czego nie przewidzieliśmy? | losowe wartości w zakresach z `data/stats.json` |
 
-**Zestaw regresji** (`sim/scenariusze/regresja/`): kilkanaście małych scenariuszy pokrywających całą grę (każda postać, każdy styl, wczesne i późne konto, jedna krótka kampania), zawsze szybki, całość w kilka minut. Nowy system/postać → dopisujesz scenariusz.
+**Zestaw regresji** (`sim/scenariusze/regresja/`): po jednym małym scenariuszu na kamień (`m0_pusty`, `m2_posadzka`, …), od M11 każda postać i styl, konto wczesne i późne, krótka kampania. Zawsze szybki, całość w kilka minut.
 
 ## Boty
 
-| Bot | Jak gra |
+Boty czytają tylko `GameAPI.snapshot()` i `available_actions()`. Kod GDScript w `scripts/sim/` (domena Mechanika – zamawiasz go w `KOLEJKA.md`); Ty prowadzisz zachowanie i parametry w `tools/sim/bots.md` i `sim/boty/<profil>.json`.
+
+| Bot | Jak gra | Od |
+| --- | --- | --- |
+| losowy | losowa legalna akcja (`act_chance` 0,3) – dolna granica | M0 |
+| krwawy | zabija, Wyrok, buduje pod Krew i Passę | M2 |
+| duszny | ocala, Pokuta, Chór, pomocnicy, Okup | M2 |
+| pol-na-pol | trzyma proporcję Krew/Dusze w środku, Próba | M2–M5 |
+| automation | stawia na pomocników (Kat/Spowiednik) i samoczynne Maszyny | M6 |
+| hazardzista | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk | M8 |
+| chciwy | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | M9 |
+| ostrozny | kupuje tylko to, co bezpiecznie wydłuża życie | M9–M13 |
+| nowicjusz | sensownie, ale z opóźnieniami (`delay_s` 2–6 s) i błędami (`error_rate`) | M12 |
+| optymalizator | `bot_param` ze strojonymi parametrami – górna granica | M13 |
+
+Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `crystal_to_schematic_pref`, `survivor_policy`, `hang_vs_burn`, `crowd_vs_sieve`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`. Priorytety kroku: wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → Trofea → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
+
+**Strojenie** (M13, `tuner.py`): populacja 8, 4 rundy × 10 sesji, mutacja ±20%, elitaryzm 2 → `sim/boty/strojone/`. Styl, który po zestrojeniu wyraźnie bije resztę, gracze znajdą i będą grać tylko nim.
+
+## Metryki (z dziennika JSONL)
+
+Nazwy po angielsku, jednolite od M0 do M13; nowa metryka → tu i w `tools/sim/metrics.py`.
+
+| Kamień | Metryki |
 | --- | --- |
-| krwawy | zabija, buduje pod Krew |
-| duszny | ocala, buduje pod Dusze i pomocników |
-| pol-na-pol | trzyma Wagę Grzechu w środku |
-| hazardzista | Ruletka, Zakłady, Koperty – pod wariancję |
-| chciwy | odkłada finał, wydaje Lata na ryzyko |
-| ostrozny | kupuje tylko to, co bezpiecznie wydłuża życie |
-| nowicjusz | sensownie, ale z błędami i opóźnieniami decyzji (piasek leci przy decyzjach bez pauzy?) |
-| losowy | losowe legalne decyzje – dolna granica |
-| optymalizator | zestrojony pod konfigurację – górna granica |
+| M0 | `life_length_ticks`, `events_total`, `lives_ok` |
+| M1 | `life_length_s`, `alarm_time_s`, `pause_time_s` |
+| M2 | `blood_total`, `souls_total`, `blood_souls_ratio`, `streak_max`, `trial_survive_rate`, `machine_idle_share`, `income_per_machine_min` |
+| M3 | `scars_per_life`, `lives_without_purchase`, `power_jump` (życie po/przed zakupem), `perk_share` |
+| M4–M5 | `scrap_wait_share`, `crystal_choice_share`, `machine_purchase_share`, `family_share`, `schematic_goal_met_s`, `payback_s`, `workshop_saved_s` |
+| M6–M7 | `survivor_choice_share`, `helper_uptime`, `alembic_dist`, `trophy_hang_vs_burn`, `crowd_vs_sieve` |
+| M8 | `envelope_rarity_dist`, `envelope_value_per_currency`, `gamble_ev`, `gamble_variance`, `lives_ended_by_gamble` |
+| M9 | `years_per_min`, `years_source_share`, `lives_to_win`, `time_to_win`, `unrest_stage_dist` |
+| M10–M12 | `node_purchase_share`, `character_delta_pct`, `tutorial_flags_seen`, `first_life_s` |
 
-Każdy bot ma parametry (próg Krwi do drugiej pułapki, minimalna szansa Próby, kiedy finał…). **Strojenie** (faza 2): dla każdej konfiguracji kilka rund krótkich symulacji, zostają najlepsze ustawienia, lekka mutacja, powtórka (prosty algorytm ewolucyjny), w limicie 10 sesji i szacunku czasu. Strategia, która po zestrojeniu wyraźnie bije resztę = gracze ją znajdą i będą grać tylko nią.
-
-## Metryki (z `zdarzenia.jsonl`)
-
-`dlugosc_zycia`, `zycia_bez_zakupu`, `skok_mocy` (stosunek długości życia przed/po zakupie), `udzial_pulapek` / `udzial_perkow` / `udzial_schematow` w zakupach, `przychod_na_gniazdo_min`, `czas_zwrotu`, `krew_dusze_ratio`, `waga_grzechu_rozklad`, `ev_hazardu`, `wariancja_krwi`, `zycia_zakonczone_hazardem`, `lata_na_minute`, `zycia_do_finalu`, `czas_czekania_na_czesci`, `max_style_share`. Nowa metryka → dopisz tu i w `tools/sim/metrics.py`.
+Agregaty: mediana, IQR, min/max – per życie i per sesja.
 
 ## Lista kontrolna (gdy autor nie poda tematu)
 
-- **Dominująca strategia** – styl wygrywa w > 60%?
-- **Martwe elementy** – pułapki, perki, schematy, postacie, których zestrojony bot nie wybiera.
-- **Obowiązkowe elementy** – coś, co każdy dobry bot kupuje zawsze i najpierw.
-- **Skoki mocy** – jeden zakup wydłuża życie > 1,8×.
-- **Zastoje** – okresy bez sensownej decyzji, > 2 życia bez zakupu.
-- **Nieskończone życie** – dochód piasku ≥ odpływ.
-- **Hazard** – uczciwa EV, rozrzut nie zabija runów zbyt często, szansa w UI = kod.
-- **Postacie** – każda ma swój styl, żadna nie jest najlepsza we wszystkim.
-- **Lata i finał** – ile żyć do finału, jak często bot wchodzi i wygrywa.
-- **Drzewa** – kiedy otwiera się perk ze zbiegu gałęzi, czy schemat legendarny jest osiągalny.
-- **Części / kryształy** – czy wybór jest prawdziwym wyborem.
+- **Dominacja** – styl lub rodzina (Wyrok/Pokuta/Próba) wygrywa > 60%?
+- **Martwe elementy** – Maszyny, perki, schematy, węzły, postacie, których zestrojony bot nie bierze (< 5%).
+- **Obowiązkowe** – coś, co każdy dobry bot kupuje zawsze i najpierw.
+- **Skoki mocy** – jeden zakup > 1,8× długości życia.
+- **Zastoje** – > 2 życia bez zakupu perka; okresy bez sensownej decyzji.
+- **Nieskończone życie** – dochód piasku ≥ odpływ przez > 60 s.
+- **Hazard** – EV i rozrzut; hazard kończy < 30% runów hazardzisty; UI = kod ± 1 pp.
+- **Wybory** – kryształ na schemat vs do Maszyny, Chór/Alembik/Rekrutuj, powieś/spal, Tłum/Sito, Klucz pomieszczenie/Gniazdo: żadna opcja > 80%.
+- **Lata i finał** – życia do finału 15–25, udane życie 40–50 min; Kajdany odczuwalne, nie blokujące.
+- **Postacie** – każda ma styl, w którym jest najlepsza; żadna najlepsza we wszystkim.
+- Pełna lista alarmów: `docs/balans.md` §8.
 
-## Rozwój silnika razem z grą
+## Rozwój silnika razem z grą (obowiązkowy po każdym kamieniu)
 
-Na starcie sesji porównaj grę z `sim/stan_silnika.json`: nowe/zmienione pliki w `data/`, statusy `planned → implemented` w `EFEKTY.md`, nowe akcje w `available_actions()` i sygnały w `Events`, nowe punkty „Zrobione” w `STAN.md`.
+Co robisz po kamieniu – tabela w definicji agenta. Dla każdego nowego elementu:
 
-Nowy element:
-1. Przeczytaj specyfikację (`docs/mechaniki/`, `docs/perki/`, `KONCEPT.md`).
-2. Dopisz wiersz do `sim/KATALOG.md` (co, metryka, scenariusz, próg alarmu, status).
-3. Brakuje zdarzenia w grze → Q do Mechanika, status `nie do zmierzenia`.
-4. Boty: dopisz, jak każdy profil korzysta z nowej akcji, i parametry do strojenia.
-5. Pierwszy pomiar: sweep głównej liczby + A/B z najbliższym odpowiednikiem → punkt odniesienia.
-6. Mały scenariusz do `sim/scenariusze/regresja/`.
-7. Zaktualizuj `sim/stan_silnika.json`, linijka w `docs/balans/LOG.md`.
+1. Specyfikacja: `docs/mechaniki/<plik>.md` (sekcja „co mierzy Analityk”), `docs/perki/`, plik kamienia.
+2. Wiersz w `sim/KATALOG.md`: element, co sprawdzać, metryka, scenariusz, próg alarmu, kamień, status.
+3. Brak zdarzenia/akcji/pola snapshotu → Q do Mechanika, status `nie do zmierzenia`.
+4. Boty: jak każdy profil używa nowej akcji z `available_actions()`; nowe parametry do strojenia (`bots.md`, `sim/boty/`).
+5. Metryka w `metrics.py`.
+6. Pierwszy pomiar: sweep głównej liczby + A/B z najbliższym odpowiednikiem → punkt odniesienia.
+7. Mały scenariusz w `sim/scenariusze/regresja/`.
+8. `sim/stan_silnika.json` (commit, `data_hashes`, `actions_known`, `events_known`, `elements`), linia w `docs/balans/LOG.md`, linia w `STAN.md`.
 
-Element tylko w dokumentach (`planned`) → wpis ze statusem `czeka`, bez kodu. Zasady elementu się zmieniły → kontrole `nieaktualne`, pierwszy pomiar od nowa, starych wyników nie kasujesz.
+Element tylko w dokumentach → `czeka` (z numerem kamienia). Zasady elementu się zmieniły → kontrole `nieaktualne`, pomiar od nowa, starych wyników nie kasujesz.
 
-Statusy w katalogu: `czeka` · `papier` · `nie do zmierzenia` · `aktywne` · `nieaktualne`.
+Statusy: `czeka` · `papier` · `nie do zmierzenia` · `aktywne` · `nieaktualne`.
+
+## Faza 0: papier
+
+Dopóki runner nie działa: rachunek z `docs/balans.md`, `docs/mechaniki/`, `docs/perki/`, danych (`data/balance.json`, `data/*.tres`). Przykłady: Blizny na życie vs ceny Drzewa Blizn (772 bazowo, ≈ 1333 z dopłatami), tempo łupu tier I vs ceny Maszyn, osiągalność celów schematów, EV Kopert z wag. Rachunek krok po kroku w `podsumowanie.md`, wynik `[papier]`.
 
 ## Wynik w konsoli
 
 ```
-== ruletka-wyplata-sweep · szybki · 40 sesji/wariant · seedy 1000–1039 ==
-wariant          life_5_s (med ± IQR)   max_style_share   ostrzeżenia
-payout 2.0       512 ± 60               0,48              –
-payout 2.5       790 ± 210              0,71              ⚠ dominacja: hazardzista
-Werdykt: 2,5 → 2,2 (weryfikacja: share 0,57, life_5 = 640 s, w celu).
+== cele-schematow-sweep · szybki · 40 sesji/wariant · seedy 1000–1039 · commit abc123 ==
+wariant      t2 przed 12:00 (udział)   life_length_s (med ± IQR)   alarmy
+goal 20      0,71                      610 ± 90                    –
+goal 30      0,34                      590 ± 85                    –
+goal 40      0,12                      585 ± 80                    ⚠ cel tier II nieosiągalny
+Werdykt: 30 zostaje (weryfikacja: 0,34 ≥ 0,30).
 ```
 
-Oznaczaj źródło: `[papier]`, `[model]`, `[sim]`.
+Oznaczaj źródło: `[papier]` albo `[sim]`.

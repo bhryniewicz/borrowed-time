@@ -1,543 +1,503 @@
-# Dziennik decyzji
+# DECYZJE – kanon i dziennik projektu „Borrowed Time”
 
-Właściciel: Kustosz. Do sekcji „Decyzje” trafia tylko to, co zatwierdził autor gry. Pomysły agentów idą do „Propozycji”, z datą i autorem (agentem).
+> **Ten plik łączy dwie rzeczy:** (1) **kanon** z paczki dokumentacji (sekcje 0–5: fundamenty, decyzje wg obszaru, co zastąpiło co, otwarte pytania, odrzucone) oraz (2) **dziennik prowadzony przez Kustosza** (sekcja 2.17 i kolejne podsekcje „Decyzje autora z <data>”, sekcja 6 – dziennik zmian, sekcja 7 – **Propozycje** agentów). Na macOS/Windows nazwy `decyzje.md` i `DECYZJE.md` kolidują, dlatego istnieje jeden plik. Do „Decyzji” trafia tylko to, co autor wyraźnie zatwierdził; pomysły agentów idą do sekcji 7.
+>
+> **Numeracja:** `D1…D31` (+ litery) to decyzje z tej paczki (29.10.2026). Oznaczenia `D-005`, `D-049`, `D-007`… to numery z **archiwalnego** dziennika starego konceptu (`archiwum/stary_koncept_2026-10/DECYZJE.md`) – nie mylić.
+
+> **Ten plik jest źródłem prawdy.** Gdy jakikolwiek inny plik w tej paczce (albo stary dokument, makieta, artefakt) mówi co innego niż `DECYZJE.md`, obowiązuje `DECYZJE.md`. Każdy agent czyta go **przed** jakąkolwiek pracą. Kustosz jest jego właścicielem; nowa decyzja autora = nowy wiersz tutaj (sekcja 2) i, jeśli zmienia coś już ustalonego, wpis w sekcji 3 („Co zastąpiło co”).
+
+Stan na: **31.10.2026** (pivot, sekcja 2.17); treść kanonu: **28.10.2026, wieczór** (po dokumentach: Kolejka ofiar v3, Piwnica v4, Koperty v2, Krew i Dusze v3 + ofiary jednej waluty, Lata v3, Schematy, Drzewo Blizn, Maszyny v3 seria B, Postacie, Analityk v3).
+
+**Wszystkie liczby w tej paczce są robocze.** Trzymamy je w danych (`data/*.tres`, `data/balance.json`), nie w kodzie, i stroimy je w symulatorze Analityka oraz w playtestach. Wszystkie grafiki, assety i dane są tymczasowe i będą zmieniane.
+
+---
+
+## 0. Jak czytać ten plik
+
+- **Sekcja 1 – Fundamenty**: rzeczy, które nie zmieniają się od Konceptu v2 i obowiązują zawsze.
+- **Sekcja 2 – Decyzje według obszaru**: wszystkie ustalenia, z datą i źródłem. Jeśli coś jest oznaczone `[ZASTĄPIONE]`, patrz sekcja 3.
+- **Sekcja 3 – Co zastąpiło co**: tabela sprzeczności między dokumentami i rozstrzygnięcie. **Zasada: nowszy dokument wygrywa**, chyba że autor wprost przywrócił starsze ustalenie.
+- **Sekcja 4 – Otwarte pytania**: to, czego autor jeszcze nie rozstrzygnął. Agent, który na to trafia, **nie zgaduje** – używa wartości roboczej, oznacza ją `# ROBOCZE` i zgłasza w `docs/KOLEJKA.md`.
+- **Sekcja 5 – Odrzucone**: pomysły, których nie wracamy bez decyzji autora.
+- **Sekcja 6 – Dziennik zmian** tego pliku. **Sekcja 7 – Propozycje**: pomysły agentów czekające na decyzję autora (nie są decyzjami).
+
+Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar v3 (28.10 wieczór) → Piwnica v4 (28.10) → Koperty v2 (28.10) → Krew i Dusze v3 + ofiary jednej waluty (27–28.10) → Analityk v3 (28.10) → Drzewo Blizn (27.10, decyzje 25–27 z 28.10) → Lata v3 (27.10) → Maszyny v3 seria B (24–27.10) → Schematy (25–28.10) → Postacie (26.10) → Koncept v2 (21.10). Drzewko Maszyny HD (28.10) to **propozycja**, nie decyzja.
+
+---
+
+## 1. Fundamenty (nie zmieniają się)
+
+| # | Decyzja | Źródło |
+| --- | --- | --- |
+| F1 | Inkrementalna gra 2D w pixel arcie o demonie czasu. Gracz w piwnicy demona buduje **Maszyny**, wprowadza do nich **Potępionych** i decyduje: zabić czy ocalić, żeby wydłużyć własne życie odmierzane **Klepsydrą**. | Koncept v2 §1 |
+| F2 | Silnik: **Godot 4** (standard, nie .NET), **GDScript**, tylko 2D. Żadnego HTML/CSS/JS w grze. System designu (artefakt) to referencja wyglądu, nie kod. | CLAUDE.md (23.10) |
+| F3 | **Rozdzielczość Full HD 1920×1080**, pixel art rysowany od razu w tej rozdzielczości; świat w skali ×3 (siatka 640×360 → 1920×1080), Maszyny HD 48×48 ×2, pomocnicy 32×48 ×2, karty ×2. **640×360 nigdzie nie obowiązuje** (zastępuje ustawienia z paczki startowej 23.10). | Maszyny v3 §2, system designu README |
+| F4 | Klimat **gore**, PEGI 18 / ESRB M, Steam „Frequent Violence or Gore”. **Suwak krwi** (pełna / ograniczona): każdy krwawy element ma wariant `_reduced`, plamy (`BloodStain`) są osobnymi elementami i da się je ukryć. | Koncept v2 §1 |
+| F5 | **Klepsydra = czas i waluta** (wariant C): piasek spada stale (1 s/s na start), płaci się nim za budowę i zakupy, odzyskuje z ofiar. Pauza decyzyjna na ekranach decyzji. Alarm poniżej 30 s. 0 piasku = koniec życia. | Koncept v2 §2 |
+| F6 | **Blizny** – waluta meta za przetrwane życie, wydawana tylko między życiami na Drzewie Blizn. | Koncept v2 §3, Perki |
+| F7 | **Lata** – mechanika kończąca grę. Reset co życie, Próg (Krąg I: 100), Scena Demona przy pierwszym Progu, koniec gry przy drugim. | Lata v3 |
+| F8 | **Dwie waluty w życiu: Krew (zabijanie, „teraz”) i Dusze (ocalanie, „później”).** Każdy run potrzebuje obu, różni się proporcją. Bez limitów, liczby w wielokrotnościach 5. | Krew i Dusze v3 |
+| F9 | **Szanse i ceny zawsze widoczne liczbami przed decyzją.** „Demon oszukuje w słowach, nigdy w liczbach.” | Koncept v2 §9 |
+| F10 | **Nie kopiujemy znaków rozpoznawczych „Piły”.** Bierzemy tylko ideę próby z ceną. | Koncept v2 §1 |
+| F11 | **Liczby balansu w danych, nie w kodzie.** Losowość tylko przez `Rng` z seedem. UI emituje intencje, logika w systemach; automaty wołają te same funkcje co gracz. | Plan implementacji, Analityk §6 |
+| F12 | **Kod gry musi być „gotowy do symulacji”** od pierwszego kamienia: logika bez ekranu, stały krok czasu, `Rng` per system, `GameAPI.decide()`, `GameAPI.available_actions()`, dziennik zdarzeń `EventBus`, nadpisywanie wartości, stan meta z wejścia. | Analityk §6 (8 wymagań) |
+| F13 | Teksty na ekranach **po angielsku** (makiety EN), PL przez `tr()` i `locale/strings.csv`. Nazwy w kodzie po angielsku wg `SLOWNIK.md`. | Schematy dec. 16, CLAUDE.md |
+| F14 | Zespół agentów: **kustosz, mechanik, projektant perków, grafik, animator, recenzent, analityk** (+ pomocniczo badacz, promotor). Każdy czyta `STAN.md`, `KOLEJKA.md`, `DECYZJE.md`, zmienia tylko własne pliki, przekazuje pracę przez pliki. | Agenci, Analityk |
+| F15 | **Decyzje projektowe podejmuje autor.** Agenci proponują w sekcji „Propozycje” `DECYZJE.md`; jako decyzję zapisuje się tylko to, co autor zatwierdził. | Agenci (ZESPOL.md) |
+
+---
+
+## 2. Decyzje według obszaru
+
+### 2.1 Czas, Klepsydra, pauza
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| C1 | Piasek płynie w Piwnicy i na Zapleczu. **Stoi** na: Budowie, Stole kreślarskim (Schematy), otwieraniu Koperty, Ladzie Demona, wyborze Kajdan, Próbie od tier II (ekran decyzji), Scenie Demona. Pauza tylko przez `Hourglass.push_pause(reason)` / `pop_pause(reason)`. | Koncept v2 §2, Schematy 2.1, Kolejka §1, Krew i Dusze 4.2 |
+| C2 | Na **podstawowym poziomie trudności** Stół kreślarski zatrzymuje piasek; „czas leci przy Stole” to wyższy Krąg (III). | Schematy dec. 12, Lata §7 |
+| C3 | **+1 s piasku za każde zabójstwo**, limit **0:15 na minutę** (zabójstwa najwyżej spowalniają upływ o ¼). | Krew i Dusze 2.3, dec. 7 |
+| C4 | Start życia: ok. **3:00 piasku** (robocze, `start_sand`), perki Klepsydry dodają. | Koncept v2 §10, Perki |
+| C5 | Alarm < 30 s: rama i żarówki `alarm`, tablica `LAST GRAINS`, przycisk **Ostatniej Szansy** (za Lata, raz na życie). | Koncept v2, Lata 4.1, system designu |
+| C6 | Czas kupuje się na **Ladzie Demona**: Upust (Krew, % posiadanej Krwi, drożeje), Okup (Dusze, piasek 5% wolniej, max −15%), oraz z Trofeów (spalenie +0:20) i kart. | Krew i Dusze 4.2 |
+
+### 2.2 Maszyny (dawne pułapki)
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| M1 | Pułapki nazywają się **Maszyny** (`machine`). Stoją swobodnie na posadzce (siatka pod spodem niewidoczna: kolumny co 160 px, rzędy co 180 px, maks. **15 Maszyn**). W MVP Maszyna stoi tam, gdzie się pojawiła. | Maszyny v3 §1, §3, dec.; Piwnica v4 §4 |
+| M2 | Trzy rodziny: **Wyrok** (zawsze śmierć → Krew), **Pokuta** (ofiara cierpi, wychodzi żywa → Dusze), **Próba** (los: śmierć → Krew ×2 albo przeżycie → Dusze ×2 + szansa na Ocalonego). Dawna „Ruletka” to Próba losowości (Słój Krwi). | Maszyny v3 §6 |
+| M3 | **Próby bez zakładów** (bez pomóż/przeszkodź): ofiara wchodzi, los rozstrzyga. Szansę przesuwa tylko pomocnik przy Maszynie (Spowiednik +15 pkt przeżycia, Kat +15 pkt śmierci), kryształ (Kwarc +10 pkt), karty i Łaski. **Ekran „Zabić czy ocalić” i zakład o Próbę są WYCOFANE** (28.10). | Maszyny v3 dec. (28.10), system designu |
+| M4 | **Gniazda** to liczba w HUD (`GNIAZDA 5/8`), nie miejsca na ekranie. Start: **4 Gniazda**, bez twardego limitu. Rozmiary Maszyn: **1 / 2 / 4** Gniazda (tier I; tier II z tagiem Seria; tier III). | Maszyny v3 §3 |
+| M5 | **Wytrzymałość usunięta.** Rozbiórka: zwrot **50% części**, waluta przepada, kryształ zniszczony. Perk Careful Hands → 75%. | Maszyny v3 §1, Perki |
+| M6 | **Części: tylko 2** w całej grze: **Złom** (pospolity, każda Maszyna) i **Mechanizm** (rzadki, tier II z Serią i tier III). Trybik demona i 7 części z Konceptu v2 – usunięte. | Maszyny v3 §4 |
+| M7 | **Kryształy: 4**, efekt zależy od rodziny Maszyny: **Kwarc** (niepospolity), **Granat** (rzadki), **Onyks** (epicki), **Opal** (legendarny). Tier I bez slotu, tier II–III 1 slot. Kryształ zostaje w Maszynie do końca życia; nie przechodzi do następnego życia; rozbiórka go niszczy. | Maszyny v3 §5 |
+| M8 | Źródła kryształów (MVP): **Alembik** (sączenie Ocalonego), **Lada Demona** (Kwarc 75 Krwi, Granat 150 Dusz; oferta 2 szt., odnawia się co 5 min; Onyks i Opal tylko z Alembiku), **Koperty** (Kwarc, Granat; Onyks, Opal tylko z Czarnej), **perk Quartz Seed** (1 Kwarc na start, tylko do Maszyn). Kuźnia (Złom→kryształ) **poza MVP** – patrz 3. | Krew i Dusze 4.2, Koperty, Perki, Kolejka §8 |
+| M9 | **Katalog MVP: 12 Maszyn, seria B** (4 na rodzinę: 1× tier I, 2× tier II, 1× tier III). Nazwy kanoniczne: Wyrok – Klatka z Piaskiem (I), Żelazna Panna (II), Kwasowa Kadź (II, Seria 2), Wielki Kołowrót (III, Seria 3); Pokuta – Szklana Ścieżka (I), Krzesło Igieł (II), Klatka Wstydu (II, Seria 2), Komora Oddechu (III, Seria 3); Próba – **Skrzynia Kluczy (I, Maszyna startowa)**, Obroża z Zegarem (II), Słój Krwi (II, Seria 2, odbicie −15 s), Cewka Losu (III, Seria 3). Stare nazwy (Zapadnia, Wahadło, Prasa, Gilotyna, Waga, Klucz w Szkle, Trzy Fiolki, Labirynt Luster, Dyby, Piętno, Studnia, Brama) **nie obowiązują** – patrz 3. | Maszyny v3 §7 + decyzja „seria B” (27.10) |
+| M10 | **Tagi w MVP: 2** – **Seria** (2–3 ofiary naraz) i **Grzech** (+50% łupu albo +20 pkt szansy przy dopasowanym grzechu). | Maszyny v3 §6 |
+| M11 | **Czas pracy** Maszyny: od wejścia ofiary do wyniku (tier I: Wyrok 6 s, Pokuta 7 s, Próba 5–10 s wg katalogu), potem 1 s przerwy. Niewinny ×1,5, Szczególny ×2; Seria liczy czas dla całej grupy. Kwarc w Wyroku −40%. | Maszyny v3 §7 |
+| M12 | Stany Maszyny: `idle → occupied → active → cooldown`. Bezczynna Maszyna po 15 s bez ofiary lekko pulsuje; dymek `PULL!` gdy czeka. | Maszyny v3 §8 T3, Kolejka §3, Piwnica v4 |
+| M13 | Koszt: tier I = piasek + Złom; tier II = piasek + waluta rodziny + ok. **20%** w drugiej walucie + Złom (+ Mechanizm przy 2 Gniazdach); tier III = więcej + Mechanizm. Próba płaci po połowie. Liczby robocze w `balans.md`. | Maszyny v3 §4, Krew i Dusze 4.1 |
+| M14 | **Legendarne Maszyny – poza MVP.** Po odblokowaniu całej gałęzi, z własnym celem i ofiarą, nigdy z oferty demona. Pomysły: Zegar Demona, Lustro Grzechów, Paszcza Demona, Sąd Ostateczny, Wrota Czyśćca. | Maszyny v3 §7, Schematy §10 |
+| M15 | **Serce Demona** – osobny, bardzo rzadki drop (nie kryształ), po którym Maszyna działa sama. Do przemyślenia z automatyzacją, poza MVP. | Maszyny v3 §5 |
+
+### 2.3 Ofiary, Zsyp, kolejka
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| O1 | Ofiary przychodzą **falami przez Zsyp** (rynna w ścianie Piwnicy) i stają przy **pierścieniach** w ścianie. Start: 2 ofiary, potem fala 2 co 15 s, **4 pierścienie**. Pełna posadzka: reszta czeka w rynnie, nic nie przepada, brak kary. Kolejność brania dowolna. Stara „kolejka przy drzwiach” i „Hak jako bufor” **nie obowiązują**. | Kolejka v3 §1–2 (28.10) |
+| O2 | **Zsyp ma dwie ścieżki ulepszeń:** **Tłum** (Krew: więcej pierścieni i szybsze fale, niższa wycena; poziomy 40/80/160/320 Krwi) i **Sito** (Dusze: wyższa wycena, więcej rzadkich i Lekkich, wolniejsze fale; 50/100/200/400 Dusz). Mnożniki się mnożą. Na ścianie widać ceny kolejnych pierścieni (`RING 60`, `RING 120`). | Kolejka v3 §2, Piwnica v4 §3 |
+| O3 | **Ciężar grzechu** (wycena): Skruszony 10% (0 Krwi / 20 Dusz, **tylko Dusze**), Lekki 20% (5/15), Średni 32% (10/10), Ciężki 25% (15/5), Zatwardziały 10% (20/0, **tylko Krew**), Niewinny 3% (60/60). Ofiara jednej waluty w złej Maszynie daje **nic** (zero łupu, bez Trofeum i Ocalonego; +1 s za zabójstwo zostaje). Średnio ok. 12 Krwi / 11 Dusz na ofiarę. | Krew i Dusze 2.1, 2.1a (28.10) |
+| O4 | **Grzech** (7: Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta) jest niezależny od Ciężaru i decyduje tylko o dopasowaniu do Maszyny (tag Grzech). | Koncept v2 §5, Krew i Dusze 2.1 |
+| O5 | **Rzadcy**: Niewinny i **Szczególni Potępieni** (Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan). Sprite 32×48 HD (zwykli 20×32), czerwona poświata, własny dźwięk, ramka wyceny `alarm`. **Automat (pomocnik) nigdy ich nie bierze.** Szczególni: wycena 30/30, w Próbie −15 pkt. | Kolejka §4, Krew i Dusze 2.6 |
+| O6 | **Naznaczeni** (ofiary z latami): 6% szansy na ofiarę + łagodne zabezpieczenie przed suszą (+1 pp za ofiarę bez Naznaczonego). Zabij (Wyrok) +4 lata; ocal (Próba) +1 rok co 30 s przez 3 min; Pokuta – lata nie trafiają do gracza. Zabity w Wyroku tier II+ zostawia **Klepsydrę Naznaczonego** (Trofeum: spalenie +2 lata, nie da się powiesić). | Lata 3.2, Krew i Dusze 5.2, Kolejka §7 |
+| O7 | Ofiary to **potępieni ludzie w maskach i workach** (rekomendacja przyjęta w makietach: `plain / mask / sack`). | Koncept v2 §5, system designu `Damned` |
+| O8 | Gra ręczna: **klik ofiary, potem klik Maszyny** (przeciąganie równolegle w MVP, po playteście zostaje lepsze). Wolne Maszyny dostają jasną ramkę, pasujące `SIN MATCH +50%`. Anulowanie: klik w posadzkę, PPM, Esc. | Kolejka §3 |
+| O9 | **Odprawienie ofiar – odrzucone.** Filtry Zsypu – odrzucone. Dyby (drugie miejsce przy Maszynie) i limit czekania rzadkich – poza MVP. | Kolejka §10 |
+
+### 2.4 Krew, Dusze, Waga, Passa
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| K1 | **Krew**: Wyrok, przegrana Próba. **Dusze**: Pokuta, wygrana Próba. Próba daje **×2**. Dodatkowy łup (Trofeum / Ocalony) od **tier II** w Wyroku i Pokucie (5 / 10%), w każdej Próbie (30 / 40 / 60%). | Krew i Dusze 2.2, dec. 3, 20 |
+| K2 | **Passa** (snowball Krwi): zabójstwo w ciągu 4 s od poprzedniego +1 stopień, stopień = +5% Krwi, max +100%; 4 s bez zabójstwa = zero. Dusze **nie mają** mnożnika – skalują się liniowo (Chór). | Krew i Dusze 3.1–3.2, dec. 18 |
+| K3 | **Waga (THE SCALES)** w MVP tylko jako **widok profilu runu**: krwawy (≥65% Krwi), 50/50, duszny (≥65% Dusz) + tagi profilu (`KILL 62%` …) i najbliższy próg Kajdan. Nie daje bonusów, nie zmienia zasad. Strefy zmieniające zasady i pokoje Ołtarz/Rzeźnia/Cele/Konfesjonał – **poza MVP** (patrz 3). | Krew i Dusze §6, dec. 17 |
+| K4 | **Postęp życia:** wycena wszystkich ofiar ×1,25 co 5 minut, równo dla obu walut. | Krew i Dusze 3.3 |
+| K5 | **Wymiana Krew ↔ Dusze** – poza MVP (może jako pozycja Lady z zabezpieczeniami z Konceptu v2 §6b). | Krew i Dusze §10 |
+| K6 | **Klikania Krwi nie ma.** Zbieranie łupu jest automatyczne. | Krew i Dusze dec. 6 |
+
+### 2.5 Ocaleni, Chór, Alembik, pomocnicy
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| P1 | **Ocalony decyduje się przy Maszynie**, nie na Zapleczu. Karta z trzema przyciskami: **CHÓR** (+5 Dusz co 20 s), **ALEMBIK** (ok. 3:00, kryształ albo Dusze ×3), **REKRUTUJ** (0:15 piasku, gracz od razu wybiera Kat/Spowiednik). Bez decyzji po 15 s zwykły idzie do Chóru sam; rzadcy czekają 30 s, potem Próg na Zapleczu – decyzja zawsze gracza. Karta nie blokuje Maszyny. | Kolejka v3 §5 |
+| P2 | **Chór zastępuje Celę. Nie ma Celi ani „Wypuszczenia”.** Chór: start 3 miejsca (+50/100/150/200 Dusz, max 7), osobne miejsce dla Szczególnego (start 1). Niewinny +15 Dusz/20 s. Szczególni w Chórze dają własny efekt (Zegarmistrz +0:05/min, Kowal 5 Złomu/2 min, Lichwiarz odsetki 5% Dusz/min max 25, Hazardzista +5 pkt we wszystkich Próbach, Kapłan: rekrutacja darmowa). | Kolejka v3 §5 |
+| P3 | **Alembik**: tabela losowań (zwykły: Dusze×3 45%, Kwarc 30, Granat 17, Onyks 7, Opal 1; Szczególny: Granat 60, Onyks 30, Opal 10; Niewinny: Onyks 70, Opal 30). Start 1 kocioł, drugi 150 Dusz, trzeci 300. Jest od startu (nie za schemat). | Kolejka v3 §5, Maszyny v3 §5 |
+| P4 | **Pasek Nawrócenia zniesiony** – rekrutacja jest natychmiastowa za 0:15 piasku. Karty/perki, które „skracały Nawrócenie”, działają na **koszt rekrutacji** (patrz 3). | Kolejka v3 §6 |
+| P5 | **Pomocnicy: Kat i Spowiednik.** Źródła: rekrutacja Ocalonego (przy Maszynie albo w Chórze) lub **najem na Ladzie** (Kat 100 Krwi, Spowiednik 100 Dusz, kolejny ×1,5). Oba zajmują **miejsca pomocników** (`HELPERS 2/2` na start). Klasę wybiera gracz. **Szczególnych nie da się zrekrutować.** | Kolejka v3 §6 |
+| P6 | Pomocnik stoi przy jednej Maszynie i **bierze tylko pasujące ofiary**: Kat – Wyrok/Próba, Ciężcy i Średni, +15% Krwi w swojej Maszynie, +10 pkt na Trofeum w Próbie, utrzymanie 5 Krwi/30 s; Spowiednik – Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia w Próbie, utrzymanie piasek. Brak pasującej → `WAITING`. Rzadkich nie bierze. Gracz ma pierwszeństwo. Przy remisie bierze najstarszą. | Kolejka v3 §6 |
+| P7 | Pomocnik **nie decyduje za gracza** o Ocalonym (automat robi tylko domyślny krok: Chór). | Kolejka v3 §5 |
+| P8 | Pomocnik „Mechanik” (naprawy), Posługacz, Konstruktor, etapy automatyzacji 4–7 z Konceptu v2 – **nieaktualne / poza MVP** (bez wytrzymałości nie ma napraw; Warsztat to pomieszczenie za kluczem). | Maszyny v3, Kolejka §10 |
+
+### 2.6 Trofea, Haki, Zaplecze, Lada
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| Z1 | **Trofeum** (rzecz po zabitym): `+1 TROPHY` nad Maszyną, trafia na **tacę w Hakowni (max 4)**; piąte spala najstarsze automatycznie (`TRAY FULL · TOOTH BURNT · +0:20`). **Powieś** na Haku: **+5% Krwi** ze wszystkich zabójstw do końca życia (było +10% – zastąpione). **Spal** w Piecu: +0:20 piasku. Start 2 Haki, kolejne 50/100/150 Krwi, max 5. | Kolejka v3 §7 |
+| Z2 | **Zabity Szczególny zostawia specjalne Trofeum** (efekt dopiero po spaleniu: Zegar +0:30, Młot 15 Złomu, Sakiewka 100 Krwi, Talia darmowa Koperta, Różaniec – Ocalony z Chóru za darmo pomocnikiem). Zastępuje „zabij: efekt od razu” z Konceptu v2 i Krwi i Dusz 2.6. | Kolejka v3 §7, dec. 21 |
+| Z3 | **Zaplecze** to mapa pomieszczeń (zakładka `ROOMS`), czas tam **płynie**. Trzy rodzaje: od startu (**Chór, Alembik, Hakownia, Piec**), do zbudowania (**Złomowisko**: jeden przycisk `BUILD`, 60 Krwi + 15 Dusz, 5 Złomu/min, bez schematu), za kluczem (**Warsztat**: Złom→Mechanizm 1 co 3 min; **Kaplica**: Pokój Ofiary). **Sala Prób i Archiwum wypadają.** | Kolejka v3 §8–9 |
+| Z4 | **Klucz** jest uniwersalny: Karta Losu `KEY` → licznik `KEYS n`; klik zamkniętego pomieszczenia → `USE A KEY`; otwarte do końca życia. Gdy wszystko otwarte, karta klucza daje **+1 rok**. Perki za Blizny mogą otwierać pomieszczenie od startu (Kaplica w gałęzi Klepsydry, Warsztat w gałęzi Maszyn). Wariant „Klucz = +1 Gniazdo” z Koperty v2 – patrz 3 / otwarte. | Kolejka v3 §8, dec. 12–14, 20 |
+| Z5 | **Kaplica – Pokój Ofiary**: 4 karty części ciała, każda raz na życie: Palec +0:36 (budowa ×1,25), Ucho +0:45 (Passa spada po 3 s), Oko +1:03 (Dusze dają mniej piasku), Dłoń +1:30 (jedno miejsce pomocnika mniej). Plakietka kary w HUD; krew ograniczona = ikony z opatrunkiem. | Kolejka v3 §8, dec. 19 |
+| Z6 | **Lada Demona** (zakładka `DEMON`, czas stoi): Krew – Upust, Danina, Szał, Kwarc, Kat do wynajęcia; Dusze – Okup, Łaska, Granat, Spowiednik do wynajęcia; Lata (na ladzie) – Pieczęć, Zerwanie Kajdan, Ostatnia Szansa. Boosty działają **na czas** (Szał: Maszyna +50% szybciej 0:30 za 40 Krwi; Łaska: Próby +20 pkt 0:30 za 40 Dusz). | Krew i Dusze 4.2, Kolejka §9 |
+| Z7 | **Danina** (Krew → +2 lata, 20% posiadanej Krwi min. 150, max 5 razy na życie) i **Krwawa Godzina** (Passa na max przez 30 s → +1 rok, raz na 3 min) wchodzą jako krwawe źródła lat (Danina jest już na Ladzie w Kolejce v3). | Krew i Dusze 5.2, Kolejka §9 |
+
+### 2.7 Schematy (drzewko schematów)
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| S1 | Schematy Maszyn pochodzą z **drzewka na Stole kreślarskim**, nie z Kopert. Drzewko **resetuje się co życie**; na start tylko Maszyna startowa (**Skrzynia Kluczy**). | Schematy dec. 1, 9 |
+| S2 | Ścieżka MVP: **cel → zakup**. Tier I każdej rodziny od razu do kupienia. Tier II+ zakryte z widocznym celem (tier II: prosty licznik rodziny, np. 6 ofiar; tier III: trudniejszy, treść do ustalenia). Cele liczą się tylko w bieżącym życiu. Maszyny poznane w poprzednich życiach widać jako czarną sylwetkę z opisem. | Schematy §5, dec. 5, 6, 11 |
+| S3 | **Oferta demona (wariant B):** 5. minuta, potem co 10 min; 3 schematy z różnych rodzin do tier III, tylko kupowalne od razu; wybrany pomija cel. Na HUD wygląda jak Drobny Druk (awatar + przycisk na dolnym pasku), klik otwiera ekran wyboru 1 z 3. | Schematy dec. 7, Piwnica v4 §5 |
+| S4 | Koszt: waluta rodziny + piasek + Złom; tier II z Serią i tier III także **kryształ** (gracz wybiera: nowość czy ekonomia). Bez czasu kreślenia. | Schematy §4, dec. 3, 14 |
+| S5 | Perki **nigdy nie odblokowują schematów na start**; mogą dawać kryształy na start i spełniać cel tier II (Remembered Drawing) oraz obniżać cenę (Cheaper Ink). | Schematy §8, dec. 10 |
+| S6 | Gałąź Warsztatu w drzewku schematów (Złomowisko, Kostnica, Kuźnia, Alembik jako schematy) – **zastąpiona** przez model Zaplecza z Kolejki v3 (Złomowisko = `BUILD`, Alembik od startu, Warsztat za kluczem). Kuźnia i Kostnica – poza MVP. | Kolejka v3 §8 (nowsze) |
+| S7 | W MVP kryształ i Mechanizm to **osobne rzeczy** (Warsztat produkuje Mechanizm; Kuźnia nie istnieje). Decyzja Schematy 4 „kryształ = Mechanizm” – zastąpiona. | Kolejka v3 §8, Maszyny v3 §4 |
+
+### 2.8 Koperty i Karty Losu
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| E1 | **5 rodzajów Kopert:** Szara (25 Krwi + 0:05, ×1,25, 3 karty, 10% złych), Czerwona (60 Krwi + 0:10, ×1,25, 3 karty, 20% złych max 1), **Popielata** (120 Dusz + 0:10, ×1,5, gracz bierze 1 z 3, klauzule jawne), Czarna (2:00 piasku, +0:30, 1 karta w ciemno, 45% zła), **Drobny Druk** (demon, 5:00 i co 10:00, darmowa, 2 karty: dobra odkryta + zła zakryta z 1–3 pieczęciami, SIGN/REFUSE). Lakowa i Cudza – poza MVP. | Koperty v2 §3–4 |
+| E2 | Szans i zawartości **nie pokazujemy**; rzadkość (1–7) widać po odsłonięciu. Złe karty bolą krótko (jednorazowo albo do 1:00), nigdy do końca życia. Przekleństwo nie zabija (zostaje 0:05). Bez licznika pecha. | Koperty §2 |
+| E3 | **Katalog MVP: 48 kart** (36 dobrych, 12 złych) wg `mechaniki/10_koperty_i_karty.md`. 11 rodzajów: Czas, Części, Kryształ, Waluta, Wzmocnienie, Łaska, Ofiara, Pakt, Klucz, Lata, Przekleństwo. Usunięte: Karta Schematu, Kronika, Brzemię, `pity_counter`. | Koperty §5–6 |
+| E4 | **Ręka: 2 sloty** na start, max 4 z perka (Głębsze Kieszenie). Na Rękę trafiają tylko Ofiary i Pakty. Przycisk `HAND n/m` lewy dolny róg. **Klik w kartę = zagranie od razu** (bez celowania). Pełna Ręka rozstrzyga się na stole otwierania Koperty przy `TAKE` (wybór karty do spalenia). | Koperty §7, Piwnica v4 §6 |
+| E5 | Karty przyzwania zagrywa się na **Zsyp** („następna ofiara z Zsypu jest…”); Shuffle the Line: ofiary przy pierścieniach wracają do Zsypu, spada nowa fala. | Piwnica v4 |
+| E6 | Wzmocnienia na czas: ikona z licznikiem pod klepsydrą, ta sama karta odświeża licznik (nie sumuje), różne efekty dodają się (nie mnożą), licznik stoi w pauzie. | Koperty 2.1 |
+| E7 | Perki Hazardu: Cheap Envelopes (−10% Krwi), Free Reroll (1 `REROLL` na życie), Wax Seal (pierwsza Czarna nie może przekląć). | Perki, Koperty §8 |
+
+### 2.9 Lata, Kajdany, finał
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| L1 | Lata zerują się co życie. Próg Kręgu I: 100. Pierwsze dojście = **Scena Demona** (−10% lat, **Ostatnie Kajdany** bez wyboru, gra leci dalej). Drugie dojście w tym samym życiu = **koniec gry**. | Lata dec. 1–3 |
+| L2 | Źródła lat: czas (1 / 1,5 / 2 na min w kolejnych 10-minutówkach, ok. 45%), Naznaczeni, Szczególni (wariant latowy, max 1 na życie, po 10. min), Ruletka o lata (4 zabezpieczenia), Pakty i Karty, Pokój Ofiary (2–3 lata), Danina, Krwawa Godzina, Klepsydra Naznaczonego, Klucz gdy wszystko otwarte. **Żadne źródło poza czasem nie daje naraz więcej niż ok. 10% Progu.** | Lata §3, Krew i Dusze §5, Kolejka |
+| L3 | Wydatki w MVP: Ostatnia Szansa (12 lat, raz na życie), Pieczęć (8), Zerwanie Kajdan (12), reroll oferty schematów (3, rośnie). | Lata 4.1, dec. 8 |
+| L4 | **Niepokój Demona:** progi 25 / 50 / 75 / 90% Progu → 1 / 1 / 2 / 2 Kajdany; wybór 1 z 3 kart dobranych do profilu runu (tagi `kill`, `spare`, `gamble`, `automation`, `time`, `economy`; 2 karty stylu + 1 ogólna; tag < 10% udziału nie wypada). Progów się nie cofa, każdy działa raz na życie. | Lata §5, dec. 5–6, 12 |
+| L5 | **7 Kręgów** trudności (Próg 100…250, co Krąg dodatkowa zasada). Od Kręgu V przed życiem wybiera się jeden aktywny Pakt Drzewa Blizn. | Lata §7, Perki dec. 11 |
+| L6 | HUD: `LATA 47 / 100` obok Klepsydry, pasek z kreskami progów, Kajdany jako rząd ikon, ceny w latach w osobnym kolorze. | Lata §9 |
+
+### 2.10 Drzewo Blizn (perki globalne)
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| B1 | Dwa ekrany: **ScreenLifeSummary** (czerwone tło, latające klepsydry, źródła Blizn) i **ScreenScarTree** (pełnoekranowa mapa do przeciągania, układ promienisty, 6 gałęzi, bez legendy i nazw gałęzi). | Perki dec. 1, 25 |
+| B2 | **34 perki**: 6 gałęzi × 4 (Klepsydra, Maszyny, Kreślarz, Ofiary, Pomocnicy, Hazard) + 6 zbiegów (III obu sąsiednich) + 3 Pakty (IV trzech sąsiednich, stała cena) + Druga Szansa (2 Pakty). Suma bazowa 772 Blizn, z dopłatą ok. 1333. | Perki §4 |
+| B3 | Cena rośnie **+1 Bliznę za każdy wyryty perk**. **Reset całego drzewa, zawsze darmowy**, pełny zwrot. Gałęzie można rozwijać równolegle. Perki zostają na zawsze. | Perki dec. 2, 3, 10, 20, 23 |
+| B4 | Blizny w trakcie życia: tylko krótkie `+1`, bez licznika w HUD; źródła – do ustalenia. Blizny za życie: za zebrane lata i przeżyty czas (Lata dec. 10) – wzór do balansu. | Perki dec. 8, 21 |
+| B5 | Ikony 24×24 (41), niewyryte przygaszone przezroczystością (60/28/50%) – jedyny wyjątek od zasady „bez przezroczystości”. Tooltip dla każdego węzła. | Perki dec. 26 |
+| B6 | Perki postaci – odrzucone; ukryte Pakty – odrzucone. | Perki dec. 9, 12 |
+
+### 2.11 Drzewko Maszyny (perki na to życie)
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| U1 | Istnieje osobny ekran **ScreenUpgradeTree** („Maszyna”): ulepszenia **na to życie** kupowane za **piasek**, reset po śmierci. Maszyna = ulepszenia mechanizmów, Schematy = jakie Maszyny można budować. | Plan M4b, Schematy §9 |
+| U2 | **Wersja 2 (70 zębatek, 4 gałęzie DRIVE/SPRING/HOOK/FLOOR, 13 premii rosnących z odległością od napędu, NOTABLE i KEYSTONE)** jest w systemie designu jako makieta, ale jej treść to **propozycja do potwierdzenia** (nazwy gałęzi, zestaw 13 statystyk, proporcje 22/22/13/13, czy premie rosną też z czasem, czy ceny drożeją). Statystyki `QUEUE`/`QUEUE SPD` trzeba przemapować na Zsyp (pierścienie / tempo fal), `BLOOD CAP` wypada (Krew bez limitu), `PICKUP`/`STAINS`/`TO SAND` zakładają zbieranie plam, którego **nie ma** (K6) – do przeprojektowania przez projektanta perków. | Drzewko Maszyny HD §4, Krew i Dusze dec. 4, 6 |
+
+### 2.12 Postacie
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| H1 | Gracz gra postacią; **pierwszy start bez ekranu wyboru, automatycznie Skazaniec**. Ekran wyboru dopiero po pierwszym odblokowaniu. | Postacie §1 |
+| H2 | **5 postaci MVP**, każda 1 plus i 1 minus: Skazaniec (brak/brak, start **Skrzynia Kluczy**), Rzeźnik (Wyroki −15% ceny / Pokuta +15%, start **Klatka z Piaskiem**), Pokutnik (Pokuta −15% / Wyroki +15%, start **Szklana Ścieżka**), Hazardzista (+5% szansy na Ocalonego / Klepsydra 5% szybciej, start Skrzynia Kluczy), Zegarmistrz (Samoczynne bez kary −30% łupu / ręczne pociągnięcie 20% wolniej, start Szklana Ścieżka Samoczynna). Maszyny startowe przemapowane ze starych nazw (Waga→Skrzynia Kluczy, Zapadnia→Klatka z Piaskiem, Dyby→Szklana Ścieżka). | Postacie §2 + M9 |
+| H3 | Odblokowanie: po liczbie gier i/lub po wymaganiu (`unlock.mode` any/all). MVP: Rzeźnik po 2 życiach; Pokutnik 5 nawróconych łącznie; Hazardzista po 4 życiach lub 8:00 w jednym życiu; Zegarmistrz 25 Lat. Sprawdzane na `life_settled`; pełnoekranowa plansza odblokowania przed Między życiami. | Postacie §3, §5 |
+| H4 | Balans: średni czas życia każdej postaci ±10% od Skazańca. Po MVP postacie mają być „różne”, nie pod styl runu. | Postacie §1–2 |
+
+### 2.13 Piwnica (ekran główny) i demon
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| W1 | Układ: rama z rurami i żarówkami, tablica stanu u góry (nastrój demona / `LAST GRAINS`), **ściana z Zsypem i pierścieniami** (ok. 180 px), posadzka z Maszynami na siatce, **dolny pasek** (Ręka; demon tylko przy dialogu/ofercie), **prawy panel 372 px** (klepsydra 64 px, tempo, pasek `KILLS`, żetony efektów, Krew z Passą, Dusze z Chórem, zasoby 3×2, Waga, zakładki `MACHINES · CRYSTALS · HELPERS · ENVELOPES · ROOMS · DEMON`). | Piwnica v4 |
+| W2 | **Demon nie stoi na stałe na ekranie.** Pojawia się na dolnym pasku jako mały awatar z dymkiem przy: samouczku (każda kwestia raz na całą grę), nowych Kajdanach, końcu czasu, rzadko komentarzu do runu; przy ofertach (Drobny Druk, oferta schematu) z przyciskiem i paskiem czasu. Nie jest skrótem do Lady (zakładka `DEMON`). Oferta ma pierwszeństwo przed dialogiem, dwóch ofert naraz nie ma. | Piwnica v4 §5 (decyzja autora) |
+| W3 | Nastrój Demona (HUNGRY ↔ INTRIGUED) wynika z profilu runu (tego samego co Waga i Kajdany); w MVP tylko napis na tablicy i komentarz, **bez** kar/nagród z Konceptu v2 §6 („zbyt wielu Katów = demon się nudzi”). | Lata 5.4, Piwnica v4, Krew i Dusze §6 |
+| W4 | Ekrany **wycofane 28.10**: Hazard (Bęben, Trzy Fiolki, Koło Demona, Gra z Demonem) i Zabić czy ocalić. Menu, Ustawienia, Intro, Menu pauzy, Dymek samouczka – renderowane 640×360, **do przeróbki na HD**. | system designu 01-1-Ekrany |
+
+### 2.14 Samouczki
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| T1 | Samouczek prowadzi **głos demona** (dymek na dolnym pasku): każda kwestia pada **raz na całą grę**, przy pierwszym pojawieniu się nowej rzeczy (pierwsza fala, pierwsza Maszyna, pierwszy Ocalony, pierwsza Koperta, pierwsza karta w Ręce, pierwsze Trofeum, pierwsze Kajdany, pierwsza oferta…). | Piwnica v4 §5, Plan M9 |
+| T2 | Samouczek nie blokuje gry ani nie zatrzymuje piasku (poza ekranami, które i tak go zatrzymują). Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Szczegóły: `mechaniki/14_samouczki.md`. | Koncept v2 §10, ta paczka |
+
+### 2.15 Agenci i proces
+
+| # | Decyzja | Data / źródło |
+| --- | --- | --- |
+| A1 | Zespół: kustosz (Sonnet, tylko `docs/`), mechanik (Opus, zasady + kod + kontrakty), projektant perków (Opus, zawartość jako dane), grafik (Opus, cała warstwa wizualna + system designu), animator (klatki + taśmy + `.tres`), recenzent (Sonnet, tylko czyta), **analityk** (Opus high effort, symulacje całej gry, poza orkiestracją, `claude --agent analityk`), badacz (fable/opus, research gier), promotor (materiały promo). | Agenci, Analityk |
+| A2 | **Analityk nigdy nie zmienia danych ani kodu gry.** Scenariusze nadpisują wartości tylko w pamięci symulatora. Silnik symulacji = prawdziwa logika Godota bez ekranu (`godot --headless`), bez osobnego modelu w Pythonie. **Silnik rośnie razem z grą: przy każdym nowym elemencie Analityk sam przepisuje/dopisuje kontrole, metryki, boty i regresję** (`sim/stan_silnika.json`, `sim/KATALOG.md`). | Analityk §5–6, §9, dec. 4, 11 |
+| A3 | Kolejność przy zadaniach przekrojowych: (badacz →) mechanik → projektant perków → grafik/animator → recenzent → kustosz; analityk osobno, na polecenie autora, po każdym kamieniu milowym z nową mechaniką. | Agenci §2 |
+| A4 | Ustalenia mechaniczne **nie trafiają do systemu designu** – system designu dostaje tylko grafiki, animacje i makiety. Mechanika żyje w `docs/` (ta paczka). | Schematy (zasada dokumentacji) |
+
+### 2.16 Decyzje autora z 29.10.2026 (odpowiedzi na `PYTANIA_DO_AUTORA.md`)
+
+**Te wiersze mają pierwszeństwo przed wszystkim powyżej.** Gdzie zmieniają wcześniejszą decyzję, stara jest oznaczona w sekcji 3.
+
+| # | Pytanie | Decyzja autora | Skutki w paczce |
+| --- | --- | --- | --- |
+| D14 | Złom w pierwszym życiu / części | **Maszyny tier I nie kosztują Złomu** (tylko piasek). **Jest tylko jedna część: Złom.** Mechanizm usunięty – dwie części to za dużo. Tier II–III: waluta rodziny + ok. 20% drugiej + Złom. | M6 zastąpione; `part.mechanism` do słownika zakazanych; Warsztat (produkował Mechanizm) → **ROBOCZE: Warsztat produkuje Złom szybciej (5 Złomu / min) i tanieje Kwasowa Kadź/Seria?** – do potwierdzenia; karty „Mechanizm”, „Skrzynia Mechanika” → Złom; `first_life_free_scrap` niepotrzebne |
+| D15 | Schemat a kolejne sztuki | **Schemat tylko odblokowuje. Każda sztuka Maszyny jest płatna** (koszt budowy wg tieru). | mechaniki/03, 09; M2, M5 |
+| D16 | Próba: pomocnik | **Baza Próby 50/50. Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci.** (zamiast ±15) | M3 skorygowane; balans, mechaniki/03/07/15, perki, M6 |
+| D7 | Cele balansu | Robocze wartości z Q7 **zatwierdzone na teraz** (życie 1 ≈ 3–4 min … kampania 6–10 h, żaden styl > 60%, skok ≤ 1,8×, ≤ 2 życia bez zakupu). | balans §5.3, M13 `cele.yaml` |
+| D6 | Blizny | **Wzór dobiera Analityk po M3.** Blizny w trakcie życia: **bardzo rzadko** – czasem z Trofeum, czasem „z duchowego” (np. co jakiś czas z wyniku Alembiku). Bez licznika w HUD, tylko `+1`. | mechaniki/00, 06, 08; perki/01; M3, M13 |
+| D27 | Rozdzielczość | **Gra ma działać na pełnym ekranie bez obcinania, w jak najlepszej rozdzielczości.** Priorytet: pełny ekran > idealne całkowite skale. | M0: `stretch/mode = canvas_items`, `aspect = expand` (bez pasów) z testem na 1440p/4K; integer scale jako opcja |
+| D28 | Pierścienie | **Pierścień = poziom Tłumu** (jedna rzecz, ceny 40/80/160/320 Krwi). Makieta `RING 60/120` do poprawki. | Piwnica v4, M2, perki/01 |
+| D4 | Oferta demona | **Schemat z oferty: tier II darmowy, tier III płatny.** | mechaniki/09, M5 |
+| D5 | Cele schematów | **Cele o wiele większe, w wielokrotnościach 5/10.** ROBOCZE: tier II = **15** ofiar w rodzinie, tier III = **30** ofiar w rodzinie + 1 Trofeum/Ocalony z tej rodziny. | mechaniki/09, M5, balans |
+| D22 | Zegarmistrz i „Samoczynne” | **Maszyny serii B są samoczynne, ale musi przy nich stać osoba** (gracz kładzie ofiarę albo pomocnik). Zegarmistrz **startuje z Maszyną startową + Katem** („Dyby z Katem”). | mechaniki/12, perki/03, M11. ROBOCZE: Kat obsługuje Wyrok/Próbę, więc Maszyna startowa Zegarmistrza = **Skrzynia Kluczy** (Próba), nie Szklana Ścieżka; plus = start z Katem, minus = ręczne akcje 20% wolniej |
+| D24 | Pieczęć | Przy progu z 2 Kajdanami Pieczęć **blokuje jedne z dwóch (gracz wybiera które)**. **Pieczęć kosztuje 5 lat** (było 8). | mechaniki/11, 08; balans §4.3 |
+| D25 | Scena a 0 piasku | **Najpierw Ostatnia Szansa; jeśli jej nie ma – Scena Demona, potem śmierć.** | mechaniki/01, 11; M9 |
+| D26 | Oko z Kaplicy | Robocze „Okup i Odkupienie ×0,5” **zostaje do balansu**. | – |
+| D23 | Szczególni | **Kolejka v3** (efekty w Chórze, specjalne Trofea). Wariant latowy z Lata 3.3 **nie obowiązuje**. | mechaniki/06, 07, 11 |
+| D9 | Ruletka o lata | **Wypada z MVP.** | POZA_MVP.md; usunąć z Lady i balansu |
+| D29 | Zapis życia w toku | **Tak**, `CONTINUE` w menu. | M12 |
+| D8a | Popielata | Za **Dusze**. | – |
+| D8b | Limit Łask | **2** na Łaskę. | – |
+| D8c | Cichy Piasek a Okup | **NIE liczy się do limitu Okupu** – ma własny limit (2 × −2% = −4%). | mechaniki/10, 01, perki/03, balans |
+| D8d | Klauzule | **Zostają.** | – |
+| D8e | Rozbiórka (Czarna) | Rozbiera **najsłabszą Maszynę tier II+** (najniższy tier, potem najtańszą), nie losową. | mechaniki/10, perki/03 |
+| D8f | Pożyczka u Demona | **Zostaje.** | – |
+| D8g | Drobny Druk – rytm | **Pierwsza w 5. minucie życia, potem co 10 min od startu życia** (15:00, 25:00…). | – |
+| D8h | Drobny Druk a Niepokój | **Tak**, +15 pp na etap na 3 pieczęcie. | – |
+| D8i | Ręka | **Tylko Ofiary i Pakty.** | – |
+| D8j | Dźwięki rzadkości | **Osobne** dla 5, 6, 7. | M12 |
+| D8k | Kryształy z Kopert i z Lady | **Zostają w obu.** | – |
+| D2 | Perki z zakładami | **Poza MVP** (Loaded Help, Demon's Wager, Double or Nothing). Zebrane w `POZA_MVP.md`. | perki/01: 3 węzły wolne → projektant perków proponuje zamienniki (ROBOCZE) |
+| D17 | Perki sprzeczne z kanonem | **Kept Sketch – usunięty. Sin Revealed – usunięty** (grzech i tak widać). **Longer Queue → +1 pierścień, Open Door → fale 15% szybciej.** | perki/01: gałęzie Kreślarz i Ofiary mają po 3 perki → zamienniki ROBOCZE od projektanta |
+| D18 | Sloty Ręki | Perk **Deeper Pockets zastępuje Loaded Help** (gałąź Hazard). **Ręka: 2 sloty domyślnie, max 3** (perk +1). | mechaniki/10, 13; perki/01; balans |
+| D19 | Kaplica od startu | **Perk globalny w Drzewie Blizn** (zbieg Chapel Key) – obowiązuje wszędzie; wpis „Kaplica w gałęzi Klepsydry” z Kolejki v3 nie obowiązuje. | – |
+| D20 | Pact of Flesh | Zostaje; **liczby domyślne +5 Dusz za zabójstwo / +5 Krwi za ocalenie** (wielokrotności 5). | perki/01, 03 |
+| D31 | Kolizja nazw | **Kajdany „Zatwardziałe Serca” usunięte** (zostaje przekleństwo „Zatwardziałość”). Pula Kajdan: 11. | mechaniki/11, perki/03, balans |
+| D3 | Drzewko Maszyny | 1) Nazwy gałęzi DRIVE/SPRING/HOOK/FLOOR **zostają**. 2) Statystyki **zamienione wg propozycji** (RINGS, WAVES, TROPHY %, SURVIVOR %, ALEMBIC TIME −%, CRYSTAL FIND, HELPER SPEED zamiast QUEUE/QUEUE SPD/BLOOD CAP/PICKUP/STAINS/TO SAND). 3) Proporcje 22/22/13/13 **ok**. 4) Premie rosną **tylko z odległością od napędu**. 5) **Ceny nie są jednolite – im dalej, tym o wiele drożej** (krzywa wykładnicza, nie liniowa 10+5k). | perki/02 – projektant perków przepisuje tabele; M10 |
+| D10 | Niewinny w Chórze | **+15 Dusz / 20 s i nic więcej.** | – |
+| D13 | Wybór aktywnego Paktu (Krąg V) | **Osobny ekran na samym początku gry** (przed życiem), nie pas na ekranie postaci. | nowy ekran `ScreenPactChoice` – grafik; M11; grafika/03 |
+| D11 | Nazwa, demon, zakończenie | **Robocza nazwa i wygląd zostają.** Zakończenie: **krótka scenka – demon zdenerwowany – potem ekran „odblokowano nowy tryb (Krąg)”.** | mechaniki/11, M9 |
+| D30 | Demo Steam | **Poza MVP.** Na razie robimy grę. | M14 (sekcja demo → POZA_MVP) |
+
+**Druga runda (29.10, po południu):**
+
+| # | Pytanie | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D1 | Karta `KEY` | **Jeden Klucz, gracz wybiera: otworzyć pomieszczenie albo +1 Gniazdo** do końca życia. Gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko gdy gracz nie chce żadnego. | mechaniki/08, 10; M4, M8; `use_key(room_id | "slot")` |
+| D14b | Warsztat bez Mechanizmu | **Warsztat obniża koszt budowy Maszyn w piasku, max −15%** do końca życia (za kluczem). | mechaniki/08, 04; balans; M4 |
+| D14c | „Tylko Złom” | **Jedna waluta części: Złom** (bez podziału na Złom i Mechanizm). **Kryształy zostają. Reszta ekonomii (Krew, Dusze za Maszyny tier II+ i schematy) bez zmian.** | potwierdzenie interpretacji z 2.16 |
+| D22b | Zegarmistrz | **(a) Skrzynia Kluczy + Kat na start.** | mechaniki/12, M11 – zdjąć ROBOCZE |
+| D17b | Wolne węzły Drzewa Blizn | Projektant perków zapisuje **od razu 4 najlepsze do danych** (bez pokazywania kandydatów). | perki/01, M3 |
+| D5b | Cele schematów | **Tier II = 30 ofiar w rodzinie, tier III = 60 ofiar** (+ 1 Trofeum/Ocalony z rodziny). Weryfikacja w balansie. | mechaniki/09, M5, balans |
+| D13b | Ekran wyboru Paktu | **Tak – `ScreenPactChoice` zaprojektowany i dodany do całej paczki** (mechaniki/16, grafika/03, slownik, M11, makieta HTML). | ta paczka |
+
+**Trzecia runda (29.10, 15:34):**
+
+| # | Pytanie | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D12 | Postacie a Koperty/Lata | **Po MVP** (POZA_MVP P19). | – |
+| D13c | Ekran Paktu przy 1 wyrytym Pakcie | **Pomijany** – jedyny Pakt włącza się automatycznie (ekran tylko przy ≥2 Paktach). | mechaniki/16, M11, grafika/03 §19 |
+| D17c | Wolne węzły Drzewa Blizn | **Projektant perków dopisuje sam** (4 do danych po M3). | – |
+| D14d | Złom w cenach Maszyn (3/6/10) | **Analityk ustali po M5.** | – |
+| D6b | Blizny w trakcie życia | **Losowo, nie zawsze**: spalenie specjalnego Trofeum i Onyks/Opal z Alembiku dają +1 Bliznę z szansą (ROBOCZE 50%), nie za każdym razem. | mechaniki/06, 08; perki/01; M6, M7 |
+| D3b | Ceny drzewka Maszyny | **Analityk po M10.** | – |
+| D11b | Teksty Sceny Demona i końca gry | **Zostają na MVP** (robocze kwestie z Lata §6). | – |
+
+**Nie ma otwartych pytań do autora** (29.10, 15:34). Robocze liczby stroi Analityk.
+
+### 2.17 Pivot – decyzje autora z 31.10.2026
+
+Autor przewrócił projekt: nowa paczka dokumentacji staje się kanonem, stary koncept jest zarchiwizowany. **Te wiersze mają pierwszeństwo przed wszystkim powyżej** (w tym przed starymi numerami `D-xxx` z archiwum).
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D32 | Nowa paczka = kanon; stary koncept do archiwum | **Nowa paczka dokumentacji jest kanonem.** Stary koncept (pułapki, 640×360, Ruletka, zakłady, Nawrócenie, M0–M9 starego planu) jest zarchiwizowany i nie obowiązuje. | Dokumenty: `docs/archiwum/stary_koncept_2026-10/` (STAN, KOLEJKA, DECYZJE, PLAN, KONCEPT, STYL, mechaniki, perki, briefy, grafika, balans, `design/`). Kod: gałąź git `archiwum/stary-koncept` (commit `0437c18`). Gałąź robocza pivotu: `pivot-dokumentacja`. |
+| D33 | Kod od zera, z odzyskiem | **Kod gry powstaje od zera według nowego M0**, z odzyskiem pasujących elementów ze starej gałęzi (Rng, Save, Settings, GUT, narzędzia `anim`/`ds_sync`, fonty itd.). | Lista kandydatów: `STAN.md` → „Odzysk ze starego kodu”. Każdy odzyskany element sprawdza się pod nowe zasady (17 tokenów, `EventBus`, `GameAPI`, 8 wymagań symulacji) i przechodzi przez M0. |
+| D34 | Commity i merge | **Commit na gałęzi kamienia po jego zamknięciu** (`m00-szkielet`, `m01-…`); **merge do `main` po akceptacji autora.** | **Zastępuje starą D-049 „bez commitów do MVP”** (archiwum). Notatka w pamięci Claude Code „bez commitów do MVP” jest nieaktualna. Zgodne z `CLAUDE.md` i `kamienie_milowe/00_przeglad.md`. |
+| D35 | Format danych | **Dane: `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/assets.json` + `.tres` dla definicji** (pułapki→maszyny, części, grzechy, perki, karty…). | **Zastępuje starą D-005 „żadnego JSON w `data/`”** (archiwum). Klasy `.tres` mają `_validate()`; harness sprawdza `.tres` i `.json`. |
+
+---
+
+## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
+
+| Temat | Starsze ustalenie (gdzie) | Nowsze ustalenie (gdzie) | **Obowiązuje** |
+| --- | --- | --- | --- |
+| Nazwa | Pułapki, `trap` (Koncept v2, Plan M2) | Maszyny, `machine` (Maszyny v3) | **Maszyny** |
+| Rozdzielczość | 640×360 ×2, „dziel przez 2” (CLAUDE.md 23.10) | Full HD 1920×1080, piksel ×3 (Maszyny v3) | **Full HD** |
+| Rodziny | Wyrok / Próba / Ruletka (Koncept v2) | Wyrok / Pokuta / Próba, Ruletka jako Próba losowości (Maszyny v3) | **Wyrok / Pokuta / Próba** |
+| Nazwy 12 Maszyn | Zapadnia, Wahadło, Prasa, Gilotyna; Waga, Klucz w Szkle, Trzy Fiolki, Labirynt Luster; Dyby, Piętno, Studnia, Brama (Schematy, Postacie, Krew i Dusze) | Seria B: Klatka z Piaskiem, Żelazna Panna, Kwasowa Kadź, Wielki Kołowrót; Skrzynia Kluczy, Obroża z Zegarem, Słój Krwi, Cewka Losu; Szklana Ścieżka, Krzesło Igieł, Klatka Wstydu, Komora Oddechu (Maszyny v3, 27.10) | **Seria B.** Mapowanie 1:1 w tej kolejności (tier I → II → II → III). Maszyna startowa: **Skrzynia Kluczy**, nie Waga |
+| Próba | Pomóż (piasek) / przeszkodź (Krew), zakład o Próbę, ekran Zabić czy ocalić (Koncept v2, Plan M3); pomocnik ±15 (Maszyny v3) | Bez zakładów: los 50/50 + pomocnik **±10 pkt** (D16, 29.10) | **Bez zakładów, ±10.** Perki z zakładami poza MVP (D2) |
+| Części | 7 części + Trybik demona (Koncept v2); Złom + Mechanizm (Maszyny v3) | **Tylko Złom** (D14, 29.10) | **1 część: Złom**; tier I bez części |
+| Kryształ vs Mechanizm | „Kryształ = Mechanizm, jedna pula w MVP” (Schematy dec. 4) | Warsztat: Złom → Mechanizm; kryształy z Alembiku/Lady/Kopert (Kolejka v3, Krew i Dusze) | **Osobne** |
+| Wytrzymałość Maszyn | 5 użyć, naprawa, Mechanik (Koncept v2) | Usunięta (Maszyny v3) | **Brak wytrzymałości** |
+| Gniazda na start | 1 (Koncept v2 §10) | 4, bez twardego limitu (Maszyny v3) | **4** |
+| Kolejka ofiar | Kolejka przy drzwiach, 1–3 miejsca, przybycie co 4 s, Hak jako bufor, Odprawienie (Koncept v2, Kolejka v1–v2) | Zsyp + pierścienie, fale, Tłum/Sito (Kolejka v3) | **Zsyp** |
+| Ocalony | Wypuść (+150% Dusz) / Cela (5 Dusz/20 s) / Alembik, decyzja na Zapleczu (Krew i Dusze 2.4, dec. 10, 14) | Chór / Alembik / Rekrutuj, decyzja przy Maszynie, bez Celi i Wypuszczenia (Kolejka v3) | **Chór** |
+| Nawrócenie | Pasek Nawrócenia, ucieczka/sabotaż (Koncept v2 §6) | Rekrutacja natychmiastowa za 0:15 piasku (Kolejka v3) | **Natychmiastowa.** Łaska „Szczerość” = koszt rekrutacji −20%; perk „Quick Conversion” = jw.; Kajdany „Zimne Cele” i Łaska „Ciepła Cela” → działają na Chór (miejsce w Chórze / dochód Chóru) |
+| Haki | +10% Krwi za Trofeum (Krew i Dusze 2.3) | +5%, taca max 4 (Kolejka v3) | **+5%** |
+| Zabity Szczególny | Efekt od razu (Koncept v2, Krew i Dusze 2.6) | Specjalne Trofeum, efekt po spaleniu (Kolejka v3 dec. 21) | **Trofeum** |
+| Rekrutacja Szczególnych | Unikalny pomocnik na resztę życia (Koncept v2) | Nie da się zrekrutować; efekt w Chórze / Alembik (Kolejka v3) | **Nie** |
+| Pomocnik przy Maszynie | Kat obsługuje Wyroki, Spowiednik Próby; demon się nudzi/złości przy nadmiarze (Koncept v2) | Kat: Wyrok/Próba, Ciężcy+Średni; Spowiednik: Pokuta/Próba, Lekcy+Średni; czeka przy braku pasującej; brak kar za nadmiar (Kolejka v3) | **Kolejka v3** |
+| Pokoje | Ołtarz / Rzeźnia / Cele / Konfesjonał ze strefami Wagi (Koncept v2 §6b) | Zaplecze: Chór, Alembik, Hakownia, Piec, Złomowisko, Warsztat, Kaplica (Kolejka v3) | **Zaplecze**; strefy Wagi poza MVP |
+| Waga Grzechu | Strefy zmieniające zasady, „demon żąda wyboru” (Koncept v2) | Tylko widok profilu runu (Krew i Dusze dec. 17) | **Widok** |
+| Koperty | Szara/Czerwona/Czarna/Lakowa; Karta Schematu, Kronika, ręka 3 sloty (Koncept v2 §8) | 5 rodzajów z Popielatą i Drobnym Drukiem; bez Schematu/Kroniki; Ręka 2 sloty (Koperty v2) | **Koperty v2** |
+| Klucz (Karta Losu) | +1 Gniazdo do końca życia, 15 miejsc max (Koperty v2, 28.10 rano) | Uniwersalny klucz do pomieszczenia; wszystko otwarte → +1 rok (Kolejka v3, 28.10 wieczór) | **Pomieszczenie.** Czy wariant „+1 Gniazdo” zostaje jako osobna karta („Pierścień w Ścianie” daje +1 pierścień) – sekcja 4 |
+| Pomieszczenia za kluczem | Warsztat, Kaplica, Sala Prób, Archiwum (Koncept v2 §10) | Warsztat, Kaplica; Sala Prób i Archiwum wypadają (Kolejka v3) | **2 pomieszczenia** |
+| Demon na ekranie | Stały portret w lewym górnym rogu, klik = Lada (Krew i Dusze 4.2, makiety v1–v3) | Tylko dolny pasek przy dialogu/ofercie; Lada przez zakładkę (Piwnica v4) | **Piwnica v4** |
+| Ręka – zagrywanie | Tryb celowania (karta HELD, PLAY HERE) | Klik w kartę = zagranie od razu (Piwnica v4, decyzja autora) | **Klik = zagranie** |
+| Hazard | 5 miejsc: Ruletka, Zakład, Czarna Koperta, Gra z Demonem, Ostatnia Szansa (Koncept v2 §9) | Czarna Koperta, Drobny Druk, Słój Krwi (odbicie), Ruletka o lata, Ostatnia Szansa za Lata; ekran Hazard wycofany | **Lista nowa**; Gra z Demonem poza MVP |
+| Ostatnia Szansa | Wszystko albo nic na Blizny (Koncept v2 §9) | Za 12 lat, raz na życie, wracasz z 1:00 (Lata 4.1) | **Za Lata** |
+| Lata między życiami | Trwały licznik 0/100 (Koncept v2) | Reset co życie (Lata v3) | **Reset** |
+| Blizny | minuty × mnożnik + premie (Koncept v2 §3) | Za zebrane lata i przeżyty czas (Lata dec. 10); podsumowanie pokazuje też premie, Próby, ryzyko, „found in the cellar” (Perki §2) | Wzór do balansu – sekcja 4 |
+| Perki (gałęzie) | 7 gałęzi × 3 (Plan M5) | 6 gałęzi × 4 + zbiegi + Pakty + szczyt (Perki) | **Drzewo Blizn** |
+| Automatyzacja | 7 etapów do „gra kręci się sama” (Koncept v2 §7) | Pomocnicy przy Maszynach (Kolejka v3); dalsze etapy nieustalone | **Pomocnicy**; reszta poza MVP |
+| Plan M0–M10 (23.10) | Kamienie z pułapkami, 640×360, zakładami | Ta paczka: `kamienie_milowe/` | **Ta paczka** |
+| Format danych | „Żadnego JSON w `data/`”, wszystko w `.tres` (stara D-005, archiwum) | `data/balance.json`, `stats.json`, `effects_catalog.json`, `assets.json` + `.tres` dla definicji (D35, 31.10) | **JSON + `.tres`** |
+| Commity | „Bez commitów do MVP” (stara D-049, archiwum; notatka w pamięci Claude Code) | Commit na gałęzi kamienia po zamknięciu, merge do `main` po akceptacji autora (D34, 31.10) | **Commit per kamień** |
+| Stary kod i dokumenty (M0–M9 starego planu) | Aktywne w repo (pułapki, 640×360, 13 kolorów, `Events`, `GameState`…) | Archiwum: `docs/archiwum/stary_koncept_2026-10/`, gałąź `archiwum/stary-koncept` (D32, D33, 31.10) | **Kod od zera wg nowego M0**, odzysk wybranych elementów |
+
+---
+
+## 4. Otwarte pytania (autor nie rozstrzygnął)
+
+**Brak otwartych pytań do autora** (stan 31.10.2026). Trzy rundy z 29.10 są w sekcji 2.16 (Q12 „postacie a Koperty/Lata” = D12, po MVP). Robocze liczby stroi Analityk (lista w `PYTANIA_DO_AUTORA.md`). Rozjazdy zgłoszone przez agentów czekają jako propozycje w sekcji 7. Agent, który trafia na lukę, używa wartości roboczej, oznacza `# ROBOCZE` i zgłasza w `KOLEJKA.md`.
+
+---
+
+## 5. Odrzucone (nie wracamy bez decyzji autora)
+
+| Pomysł | Dlaczego nie | Źródło |
+| --- | --- | --- |
+| Korytarz / siatka Gniazd na ekranie | Maszyny stoją swobodnie jak w Slots & Daggers | Maszyny v3 |
+| Odprawienie ofiar | Krwawy run ma walczyć o miejsce na posadzce | Kolejka v3 |
+| Filtry Zsypu | Filtr na same dobre ofiary zatrzymuje Maszyny | Kolejka v3 |
+| Cela, Wypuszczenie Ocalonego | Zastąpione Chórem | Kolejka v3 |
+| Posługacz (trzecia klasa pomocnika) | Wystarczą Kat i Spowiednik | Kolejka v3 |
+| Sala Prób, Archiwum | Za dużo naraz na Zapleczu | Kolejka v3 |
+| „Rozbiórka uczy” (schemat z rozbiórki) | – | Schematy |
+| Ukryte Pakty (E), perki postaci (D) | Gracz musi wiedzieć, po co idzie | Perki dec. 9, 12 |
+| „Iść czy zostać” przy Progu, drzwi i nadwyżka lat | Usunięte; Scena Demona automatyczna | Lata dec. 4 |
+| Tryb celowania kart w Ręce | Klik = zagranie | Piwnica v4 |
+| Demon jako stały portret | Dolny pasek tylko przy dialogu/ofercie | Piwnica v4 |
+| Ekrany Hazard i Zabić czy ocalić | Brak zakładów w Próbach | system designu 28.10 |
+| Stary koncept z kartami kolekcjonerskimi (GDD, „Klatka Chaosu”) | Archiwum, nie implementować | CLAUDE.md |
+
+---
+
+## 6. Dziennik zmian tego pliku
+
+| Data | Zmiana | Kto |
+| --- | --- | --- |
+| 2026-10-28 | Pierwsza wersja kanonu: zebrane wszystkie decyzje z 11 dokumentów i rozmów (21–28.10.2026), rozstrzygnięte sprzeczności. | Claude (dla autora) |
+| 2026-10-29 | Sekcja 2.16: 40 decyzji autora (odpowiedzi na PYTANIA_DO_AUTORA.md). Największe: tylko Złom (bez Mechanizmu), tier I bez części, ±10 w Próbie, cele schematów 15/30, oferta tier II darmowa, Pieczęć 5 lat, Ruletka o lata i demo poza MVP, drzewko Maszyny z nowymi statami i wykładniczymi cenami, ekran wyboru Paktu. | Claude (dla autora) |
+| 2026-10-31 | Pivot: plik jest teraz kanonem i dziennikiem w jednym (nagłówek-notka); sekcja 2.17 (D32–D35: nowa paczka = kanon, kod od zera z odzyskiem, commit per kamień, JSON + `.tres`); trzy wiersze w sekcji 3; nowa sekcja 7 „Propozycje”; odwołania `decyzje.md` → `DECYZJE.md` w całym `docs/`. | Kustosz (na polecenie autora) |
+
+---
+
+## 7. Propozycje
+
+Tu agenci dopisują **propozycje** (pomysły, rekomendacje, wyniki symulacji). **Propozycja nie jest decyzją** – obowiązuje dopiero po wyraźnym zatwierdzeniu przez autora; wtedy Kustosz przenosi ją do sekcji 2 (nowa podsekcja „Decyzje autora z <data>”), usuwa stąd i, jeśli zmienia mechanikę, aktualizuje `KONCEPT.md` oraz właściwy plik `mechaniki/`.
 
 Format wpisu:
 
 ```
-### D-NNN · YYYY-MM-DD · Krótki tytuł
-Decyzja: jedno zdanie.
-Dlaczego: jedno–dwa zdania.
-Skutki: które pliki/systemy to zmienia.
+### P-NNN · YYYY-MM-DD · <kto> · <tytuł>
+Propozycja: co proponuję i dlaczego (2–4 zdania, liczby jako ROBOCZE).
+Opcje: A) … B) … (rekomendacja: A, bo …)
+Dotyczy: pliki / mechaniki / kamienie
+Status: otwarta | zatwierdzona (→ D-nr) | odrzucona | zastąpiona
 ```
 
-## Decyzje
-
-### D-001 · 2026-10-18 · Silnik i platforma
-Decyzja: Godot 4 (standard, nie .NET) + GDScript, wyłącznie 2D, gra na Steam (najpierw Windows).
-Dlaczego: darmowy, open source, mocny w pixel arcie, eksport na Steam.
-Skutki: brak HTML/CSS/JS w projekcie. Używana wersja: 4.7.2 (`docs/SETUP.md`).
-
-### D-002 · 2026-10-21 · Koncept v2 – „Borrowed Time”
-Decyzja: gra o demonie czasu, pułapkach i ofiarach; źródło prawdy o mechanikach to `docs/KONCEPT.md`. Stary koncept z kartami kolekcjonerskimi leży w `docs/archiwum/` i nie obowiązuje.
-Dlaczego: decyzja autora z 21.10.2026.
-Skutki: nowe systemy, nowy słownik.
-
-### D-003 · 2026-10-21 · Paleta 11 kolorów (rozszerzona do 13 przez D-008)
-Decyzja: 6 kolorów bazowych autora + 5 odcieni z planszy stylu: VOID `#1b1a1d`, VOID-2 `#24232a`, ASH `#353441`, ASH-LIGHT `#4b4a5a`, BONE `#f3d8d8`, BONE-SHADE `#d8b5b5`, SAND `#b18b8b`, FLESH-DARK `#8a6a6c`, ALARM `#ef1a1a`, BLOOD `#ac1717`, SCAB `#6e1719`. Czysta czerń `#000` tylko na cienie paneli UI.
-Dlaczego: plansza stylu zatwierdzona przez autora (`docs/STYL_GRAFICZNY.md` §2). Zastępuje wcześniejszą paletę 6 kolorów z paczki agentów.
-Skutki: `scripts/autoload/pal.gd`, `art/palette.json`, zasady w STYL §3 (ALARM tylko zagrożenie, piasek zawsze SAND, kontur 1 px VOID).
-
-### D-004 · 2026-10-21 · Klimat: gore z przełącznikiem krwi
-Decyzja: krew i obrażenia pokazane wprost, pikselowo; ustawienie „Krew: pełna / ograniczona” działa w każdym elemencie.
-Dlaczego: decyzja autora; przełącznik poszerza grono graczy.
-Skutki: `Settings.blood_full`; każdy element gore ma wariant ograniczony; PEGI 18, oznaczenie treści na Steamie.
-
-### D-005 · 2026-10-21 · Dane gry w `.tres`
-Decyzja: wszystkie dane gry (pułapki, części, grzechy, ofiary, karty, koperty, perki, pomocnicy, balans) to zasoby `.tres` w `data/` z klasami `Resource` w `scripts/resources/`. Żadnych plików JSON w `data/`.
-Dlaczego: wybór autora („.tres wszędzie, jak w planie”) zamiast JSON z paczki agentów.
-Skutki: harness sprawdza `.tres` przez Godota headless (`tools/harness/validate_data.gd`); symulator balansu czyta eksport danych z Godota; manifest grafik jako narzędzie w `art/manifest.json`.
-
-### D-006 · 2026-10-21 · Nasze dokumenty wygrywają z paczką agentów
-Decyzja: przy łączeniu z zespołem agentów obowiązują `CLAUDE.md`, `docs/KONCEPT.md`, `docs/STYL_GRAFICZNY.md`, `docs/PLAN_IMPLEMENTACJI.md`: architektura (autoloady Rng, Events, Meta, Run, Hourglass, Save, Settings), nazwy, ścieżki, fonty Silkscreen + Pixelify Sans, 640×360, perki 7 gałęzi × 3 tiery.
-Dlaczego: polecenie autora („nadpiszmy tym, co jest u nas”).
-Skutki: agenci i skille przepisane pod nasz projekt; dane przykładowe z paczki przeniesione do `docs/perki/` jako szkic.
-
-### D-007 · 2026-10-21 · Rytm pracy zespołu
-Decyzja: agenci budują kolejne kamienie M1→M10 bez zatrzymywania się, poza punktami testu autora po **M2, M5 i M7**.
-Dlaczego: wybór autora; PLAN §0.6.
-Skutki: po M2/M5/M7 Reżyser kończy pracę raportem i czeka na wrażenia z gry.
-
-### D-008 · 2026-10-23 · Paleta 13 kolorów (łaska Spowiednika)
-Decyzja: obowiązuje paleta z systemu designu, łącznie z kolorami łaski Spowiednika: `grace` `#9ad37f` i `grace-dark` `#4f8a4c`. Paleta gry rośnie z 11 do 13 kolorów (zmiana D-003). Autor: „P-014 – uznajmy tę ze spowiednikiem”.
-Dlaczego: nowy Spowiednik (D-010) potrzebuje zielonego światła łaski, którego nie ma w 11 kolorach.
-Skutki: `grace` i `grace-dark` tylko jako światło Spowiednika (litery G/g w siatkach pikseli). Nazwy w kodzie (`Pal`, snake_case) zostają; mapowanie nazw gra ↔ system w `docs/SLOWNIK.md`. Tokeny tylko-systemowe (`wall-seam`, `pause-stripe`, `ink`, `bulb-glow`) to tokeny UI/tła systemu, nie kolory sprite'ów (`ink` = czarny twardy cień Theme, już dozwolony). Grafik dopisuje `grace`/`grace_dark` do `art/palette.json` i `scripts/autoload/pal.gd`. Do zmiany przez autora: `CLAUDE.md` („Tylko 11 kolorów”) i `docs/STYL_GRAFICZNY.md` §2.
-
-### D-009 · 2026-10-23 · Kierunek: grafiki HD zastępują planszowe stopniowo
-Decyzja: cała gra pójdzie w koncept bardziej dokładnych grafik (HD), zmieniany stopniowo, później. Na razie HD powstają jako nowe pliki obok `assets/sprites/board/`. Sylwetka Wahadła HD (półksiężyc rogami w górę) zaakceptowana jako kierunek. Autor: „P-015 – ogólnie cała gra pójdzie w koncept bardziej dokładnych grafik, co będziemy zmieniać później”.
-Dlaczego: decyzja autora; zamyka pytanie, czy Wahadło HD zastąpi `board/pendulum`.
-Skutki: `board/` nietknięte do czasu osobnej zmiany; Grafik i Animator rysują HD obok (np. `assets/sprites/traps/`), kadr animacji Wahadła 73×56 obowiązuje. Zasada „nie zmieniaj istniejącej warstwy graficznej” w `CLAUDE.md` wymaga od autora uzupełnienia o stopniową migrację na HD.
-
-### D-010 · 2026-10-23 · Spowiednik z księgą (czarno-czerwona, większa)
-Decyzja: obowiązuje nowy Spowiednik z księgą (nie ze świecą); księga ma być większa, czarno-czerwona (VOID/ASH + BLOOD/SCAB). Autor: „P-019 – z książką, oraz proszę, aby była to jakaś większa czarno-czerwona księga”.
-Dlaczego: decyzja autora; zamyka rozbieżność system designu ↔ `board/`.
-Skutki: Grafik rysuje teraz wersję HD Spowiednika i Kata, Animator potem ich animacje HD. Stary sprite Spowiednika w `board/` zostaje do czasu zastąpienia (D-009). Światło łaski: kolory z D-008.
-Doprecyzowanie 2026-10-23: nowy Spowiednik z najnowszej wersji systemu designu obowiązuje w grze wszędzie (sprite HD, ikona 16×14/16×16 do HELPERS/OUTCOMES) zamiast starego `board/confessor.png` (świeca); stary plik zostaje na dysku. Autor: „nowy Spowiednik jest lepszy i powinien być ten z najnowszego designu”. (Przekazał Reżyser.)
-
-### D-011 · 2026-10-23 · Okno gry 1920×1080 (skala ×3)
-Decyzja: okno startowe 1920×1080 (skala ×3) zamiast 1280×720. Rozdzielczość bazowa bez zmian 640×360, `scale_mode="integer"`, układ scen bez zmian. Zatwierdzenie przekazał Reżyser (bez dosłownego cytatu autora).
-Dlaczego: decyzja autora; 1080p jest standardowym oknem na Steam, skala ×3 nadal całkowita.
-Skutki: zmienione `project.godot`, `CLAUDE.md` (Ustawienia), `docs/STYL_GRAFICZNY.md` (Okno startowe), `docs/PLAN_IMPLEMENTACJI.md` (AC M0), skill `zasoby-godot`. Plansze w `design/` zostają ×2 (1280×720), wymiary dalej dziel przez 2.
-
-### D-012 · 2026-10-23 · Zwrot części przy rozbiórce zaokrąglany w górę
-Decyzja: zwrot części przy rozbiórce = `refund_ratio` (0,5) zaokrąglony w górę (`ceili`). Dawna P-020, wariant B. Zatwierdzenie przekazał Reżyser (bez dosłownego cytatu autora).
-Dlaczego: Sprężyna (1 szt.) nie wracała nigdy, a Łańcuch 3 dawał 1; `ceili` zgadza się z rekomendacją Q3 z briefu M2.
-Skutki: `scripts/systems/trap_system.gd` (`dismantle_refund`: `floori` → `ceili`, zmiana w toku u Mechanika), testy GUT rozbiórki, `docs/mechaniki/trap_verdict.md`.
-
-### D-013 · 2026-10-23 · Sześć autoloadów systemów w `project.godot`
-Decyzja: do `project.godot` wchodzi 6 autoloadów: `DB`, `TrapSystem`, `VictimSystem`, `ResolveSystem`, `DemonShop`, `LifeSystem` (ostatni spoza listy Q10). Dawna P-021. Zatwierdzenie przekazał Reżyser (bez dosłownego cytatu autora).
-Dlaczego: PLAN §1 używa `DB.trap(...)`, a automatyzacja ma wołać te same funkcje co gracz; `project.godot` wymaga zgody autora (ZESPOL).
-Skutki: `project.godot` (edytuje Reżyser), `scripts/systems/*.gd`, `docs/mechaniki/API.md`, `docs/SLOWNIK.md`.
-
-### D-014 · 2026-10-23 · `start_nests` = 2 na test autora #1
-Decyzja: na test autora #1 (M2) `Balance.start_nests` = 2 (wartość robocza). Dotyczy Q6 z briefu M2. Zatwierdzenie przekazał Reżyser (bez dosłownego cytatu autora).
-Dlaczego: przy jednym gnieździe nie da się porównać Wahadła z Zapadnią.
-Skutki: `data/balance.tres` (`start_nests`), `docs/mechaniki/STATY.md` (`# ROBOCZE`); wartość do przeglądu po teście #1.
-
-### D-015 · 2026-10-23 · Waga dostępna od startu (schemat `scale_1` startowy)
-Decyzja: schemat `scale_1` (Waga/Próba) jest startowy (`starter = true`), wartość ROBOCZA. Dotyczy Q1 z briefu M3. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: bez Wagi nie da się zagrać ani sprawdzić AC M3; KONCEPT §8 „zero perków na starcie” dotyczy perków, nie schematów.
-Skutki: `data/schematics/scale_1.tres`; w M4 zmiana na Kartę Schematu to jedna flaga.
-
-### D-016 · 2026-10-23 · Tabliczka grzechu widoczna zawsze; perk „widoczny grzech” do przerobienia w M5
-Decyzja: tabliczka grzechu jest zawsze widoczna pod ofiarą (zgodnie ze STYL §7 i planszą 03). Perk „widoczny grzech przed wejściem” (gałąź Ofiary) nie wchodzi w tej postaci; do przerobienia w M5 (np. podgląd grzechów całej kolejki). Dotyczy Q2 z briefu M3. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: SIN MATCH jest sercem taktyki i AC M3.
-Skutki: `docs/KONCEPT.md` (tabela perków, gałąź Ofiary); Projektant perków w M5 nie robi perka „widoczny grzech”.
-
-### D-017 · 2026-10-23 · Autoload `ConversionSystem`
-Decyzja: do `project.godot` wchodzi nowy autoload `ConversionSystem` (siódmy system obok D-013). Dotyczy briefu M3. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: PLAN §1 przewiduje `ConversionSystem`; automatyzacja ma wołać te same funkcje co gracz; `project.godot` wymaga zgody autora.
-Skutki: `project.godot` (edytuje Reżyser), `scripts/systems/conversion_system.gd`, `docs/mechaniki/API.md`, `docs/SLOWNIK.md`.
-
-### D-018 · 2026-10-23 · Krew ograniczona: zużyta pułapka (`*Used`) bez wariantu `_reduced`
-Decyzja: w trybie „Krew: ograniczona” zużyta pułapka (`*Used`) pokazuje czysty `sprite_idle`. Reguła z M2 obowiązuje też dla Wagi; nie powstają warianty `_reduced` dla `*Used`. Autor: „zostawmy jak w M2”. (Przekazał Reżyser.)
-Dlaczego: spójność z M2 (Zapadnia, Wahadło) i mniej grafik do utrzymania.
-Skutki: grafiki `*Used` (m.in. `trap_scale_used`) bez wariantów `_reduced`; Grafik nie rysuje ich dla M3; rozstrzyga pytanie o `*Used` z briefu M3.
-
-### D-019 · 2026-10-24 · Liczby Próby, nawrócenia i nastroju ROBOCZE do M5
-Decyzja: 10 pól `Balance` z M3 (m.in. `trial_help_bonus`, `trial_help_cost_s`, `trial_hinder_bonus`, `trial_hinder_cost_blood`, granice szansy, `conversion_steps`, `conversion_step_cost_s`, `mood_step`) zostaje ROBOCZE do balansu w M5. Dawna P-028. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: pierwszy sensowny balans możliwy dopiero po perkach i kartach (M4–M5).
-Skutki: `data/balance.tres`, `docs/mechaniki/STATY.md` (`# ROBOCZE`).
-
-### D-020 · 2026-10-24 · Klasy pomocników, `sin_bonus` pułapek i styl nastroju (M3)
-Decyzja: (a) pomocnik wg grzechu: wrath, greed, pride -> Kat; sloth, envy, gluttony, lust -> Spowiednik; (b) `sin_bonus`: Wahadło = wrath, Zapadnia = greed, Waga = gluttony; wszystko jako dane ROBOCZE. Styl (pytania do Grafika): pasek nastroju ma ALARM od strony HUNGRY; napis „ZGINĄŁ” w kolorze ALARM; polskie napisy „DOPASOWANIE / POMÓŻ / POGRĄŻ”. Dawna P-029 w całości. Autor wybrał opcje rekomendowane (przekazał Reżyser).
-Dlaczego: KONCEPT §6 podaje tylko wrath -> Kat i sloth -> Spowiednik; reszta wymagała uzupełnienia, by SIN MATCH działał dla wszystkich 7 grzechów.
-Skutki: `data/sins/*.tres`, `data/traps/*.tres`, ekran Próby (`docs/grafika/ekrany/trial_screen.md`), `strings.csv`.
-
-### D-021 · 2026-10-24 · Pliki `.uid` Godota są commitowane
-Decyzja: pliki `.uid` trafiają do repozytorium. Dawna P-030. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: Godot 4.4+ używa ich do stabilnych referencji do skryptów; 103 pliki `.uid` jest już w repo.
-Skutki: Reżyser dodaje `.uid` do commitów (nie dodaje ich do `.gitignore`).
-
-### D-022 · 2026-10-24 · Waga zostaje startowa (M4)
-Decyzja: schemat `scale_1` zostaje `starter = true`; Karta Schematu z Koperty nie odbiera ani nie zastępuje Wagi. Q1 z briefu M4, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: KONCEPT §8 „zero perków na starcie” nie dotyczy schematów; zmiana osłabiałaby pierwsze minuty (potwierdza D-015).
-Skutki: `data/schematics/scale_1.tres` bez zmian; Projektant nie robi karty „Schemat: Waga”.
-
-### D-023 · 2026-10-24 · Koperty głównym źródłem części, zsyp demona w M6
-Decyzja: w M4 głównym nowym źródłem części są Koperty (Karty Części); zsyp demona (KONCEPT §7) wchodzi dopiero w M6. Q2 z briefu M4, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: PLAN M4 nie wymienia zsypu, a Koperty rozwiązują ten sam brak.
-Skutki: `docs/KONCEPT.md` §7 „Skąd części” (adnotacja o kolejności); brak zsypu w zakresie M4.
-
-### D-024 · 2026-10-24 · Kronika i schematy tylko w pamięci do M5
-Decyzja: do M5 `Meta.chronicle` i `Meta.schematics` żyją tylko w pamięci procesu (przeżywają `start_new_life`), bez pliku; `Meta` wystawia dane gotowe do serializacji (np. `to_dict/from_dict`). `Save` robi M5. Q3 z briefu M4, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: AC M4 („na stałe”) sprawdzamy między życiami w jednym procesie.
-Skutki: `scripts/autoload/meta.gd`, testy GUT M4; brak tymczasowego `user://save.json`.
-
-### D-025 · 2026-10-24 · M4 bez efektów spoza katalogu
-Decyzja: w M4 nie powstają nowe efekty poza katalogiem `docs/mechaniki/EFEKTY.md`. Klątwy: „2× FALL” (`SandSpeedMult`) i piasek ujemny (`AddSand`); Pakty: `NextTrialForceKill`. „Jedna pułapka się psuje” i mnożnik „3× Krwi” nie wchodzą (zostają `planned`/otwarte). Q4 z briefu M4. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: PLAN §1 nie przewiduje efektu psucia pułapki ani mnożnika Krwi.
-Skutki: `docs/KONCEPT.md` §8 (adnotacja przy Przekleństwie i Pakcie), dane kart u Projektanta perków.
-
-### D-026 · 2026-10-24 · Autoload `EnvelopeSystem`
-Decyzja: do `project.godot` wchodzi autoload `EnvelopeSystem` (ósmy system obok D-013 i D-017). Q5 z briefu M4. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: PLAN §1 przewiduje `EnvelopeSystem`; automatyzacja ma wołać te same funkcje co gracz; `project.godot` wymaga zgody autora.
-Skutki: `project.godot` (dopisze Reżyser), `scripts/systems/envelope_system.gd`, `docs/mechaniki/API.md`, `docs/SLOWNIK.md`.
-
-### D-027 · 2026-10-24 · Theme: Pixelify Sans 11 px w całej grze
-Decyzja: `default_font_size` Pixelify Sans w Theme rośnie z 10 do 11 px w całej grze. Dawna P-031. Autor zatwierdził (opcja rekomendowana, przekazał Reżyser).
-Dlaczego: przy 10 px spacje znikają i cyfra 2 wygląda jak 8; M4 już używa 11 px lokalnie (`assets/fonts/pixelify_body.tres`).
-Skutki: Theme i `docs/STYL_GRAFICZNY.md` §4 (pliki autora - do uzupełnienia przez autora); Grafik po zgodzie przełącza Theme.
-
-### D-028 · 2026-10-24 · Pieczęć Czerwonej Koperty w BLOOD
-Decyzja: pieczęć Czerwonej Koperty zmienia kolor z ALARM na BLOOD. Dawna P-032. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: ALARM tylko dla zagrożenia (STYL §3).
-Skutki: grafika `envelope_red` (Grafik), manifest.
-
-### D-029 · 2026-10-24 · Koperta na ekranie otwierania ×3
-Decyzja: na ekranie otwierania Koperta jest skalowana ×3 z 24×16; duży sprite dopiero w M9. Dawna P-033. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: nie rysować dużego sprite'a przed M9.
-Skutki: scena otwierania Koperty (Grafik).
-
-### D-030 · 2026-10-24 · Rewers karty z klepsydrą
-Decyzja: rewers Karty Losu przedstawia klepsydrę. Dawna P-034. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: spójność z motywem gry.
-Skutki: `card_back` (Grafik).
-
-### D-031 · 2026-10-24 · Opis karty jednowierszowy, pełny tekst w pasku szczegółów
-Decyzja: opis na karcie 64×96 ma jeden wiersz; pełny tekst pokazuje pasek szczegółów. Dawna P-035. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: karta jest za mała na pełny opis.
-Skutki: UI kart (Grafik), teksty `CARD_*` skracane przez Projektanta perków.
-
-### D-032 · 2026-10-24 · Pytania Projektanta z `karty_m4.md`
-Decyzja: (a) klucze z kart bez działania do M8 (zapisują się tylko w `Meta.keys`); (b) ryzyko Czarnej Koperty (dziś 18% klątwy, 13% +10 min) oceniamy po teście #2; (c) „cenniejsza ofiara" (`blood_mult`/`soul_mult` 1,0) rozstrzyga balans M5. Dawna P-036 w całości. Autor zatwierdził (przekazał Reżyser).
-Dlaczego: nie ma jeszcze danych z testów.
-Skutki: `docs/perki/karty_m4.md`, balans M5, przegląd po teście #2.
-
-### D-033 · 2026-10-24 · `board/kat.png` usunięty na zlecenie autora
-Decyzja: usunięcie `assets/sprites/board/kat.png` (i `.import`) było zleceniem autora; plik zostaje usunięty, Grafik usuwa jego wpis z `art/manifest.json`. Dawna P-037.
-Dlaczego: zastąpiony przez `helper_executioner_icon`; nic się nie odwołuje; potwierdza to też wcześniejsze usunięcie starego Kata (STAN, 2026-10-23).
-Skutki: `art/manifest.json` (Grafik); `CLAUDE.md` („nie zmieniaj istniejącej warstwy”) wymaga od autora uzupełnienia o migrację HD (D-009).
-
-### D-034 · 2026-10-24 · Wzór Blizn i Lat ROBOCZY (M5)
-Decyzja: Blizny = pełne przeżyte minuty × `scars_per_minute` + stałe premie (pierwszy nawrócony, pułapka bez porażki); Lata = 1 za życie + bonus od minut. Wszystkie liczby ROBOCZE w `Balance`, do balansu po teście #2. Q1 z briefu M5, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: KONCEPT §3 podaje wzór tylko jako roboczy; premie są w STYL §8 „09” i AC.
-Skutki: `scripts/systems/life_system.gd`, `data/balance.tres`, `docs/mechaniki/STATY.md` i `between_lives.md`, `docs/KONCEPT.md` §3.
-
-### D-035 · 2026-10-24 · Perk „widoczny grzech” zastąpiony podglądem grzechów kolejki
-Decyzja: w gałęzi Ofiary w miejsce „widocznego grzechu” wchodzi perk podglądu grzechów całej kolejki (nowy stat ROBOCZY w `Balance`). Doprecyzowuje D-016. Q2 z briefu M5, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: tabliczka grzechu jest już zawsze widoczna (D-016), więc perk zyskuje wartość tylko jako podgląd dalszej kolejki.
-Skutki: `docs/KONCEPT.md` §10, `Balance` (stat podglądu kolejki, Mechanik), perk w `data/perks/` (Projektant), UI kolejki (Grafik).
-
-### D-036 · 2026-10-24 · Zapis: po śmierci, przy wyjściu i po zakupie perka
-Decyzja: `Save` zapisuje Meta po każdej śmierci, przy wyjściu (`NOTIFICATION_WM_CLOSE_REQUEST`) oraz po zakupie perka. Q3 z briefu M5, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: zakup perka nie ginie przy crashu.
-Skutki: `scripts/autoload/save.gd`, `LifeSystem.buy_perk`, test zapisu.
-
-### D-037 · 2026-10-24 · Ostatnia Szansa i Pokój Ofiary na ekranie 09 jako zablokowane
-Decyzja: na ekranie 09 Ostatnia Szansa (M7) i Pokój Ofiary (M8) są pokazane jako zablokowane/„wkrótce”, jak na planszy. Q4 z briefu M5, opcja A. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: zgodność z planszą 09 bez systemów z M7/M8.
-Skutki: ekran 09 (Grafik), teksty `strings.csv`; rozstrzyga też część P-010 w zakresie M5 (sam Pokój Ofiary i perk „Okaleczony zysk” nadal czekają na decyzję).
-
-### D-038 · 2026-10-24 · Reset postępu klawiszem debug
-Decyzja: do czasu menu (M9) postęp `Meta` zeruje się klawiszem tylko w debug, bez UI. Q5 z briefu M5. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: test autora #2 wymaga sposobu wyzerowania postępu.
-Skutki: `Meta.reset()` + skrót debug (Mechanik/Grafik), kasowanie `user://save.json`.
-
-### D-039 · 2026-10-24 · Mechanik utrzymuje adapter i model w `balance_sim.py` (P-008)
-Decyzja: adapter i model symulatora w `tools/harness/balance_sim.py` utrzymuje Mechanik. Dawna P-008 (z 2026-10-21). Q6 z briefu M5. Autor wybrał opcję rekomendowaną (przekazał Reżyser).
-Dlaczego: model musi nadążać za kodem mechaniki i perkami.
-Skutki: wyjątek dla `balance_sim.py` w tabeli własności `docs/agenci/ZESPOL.md` jest już zapisany ("po zatwierdzeniu P-008") - zmiana tabeli niepotrzebna, najwyżej usunięcie warunku "po zatwierdzeniu" przez Reżysera/autora.
-
-### D-040 · 2026-10-24 · Sala Prób jako pomieszczenie z M8 (z P-038)
-Decyzja: KEYS zostaje z 3 tierami (Warsztat -> Archiwum -> Kaplica); Sala Prób wchodzi jako pomieszczenie w M8, inną drogą niż perk KEYS. Autor: „tak” dla opcji rekomendowanej (przekazał Reżyser).
-Dlaczego: KONCEPT §10 ma cztery pomieszczenia, drzewko KEYS trzy tiery.
-Skutki: M8 (Sala Prób); `docs/perki/perki_m5.md` bez zmian.
-
-### D-041 · 2026-10-24 · `torturers_ledger` bez zmian na test #2 (z P-039)
-Decyzja: perk `torturers_ledger` zostaje, wyjmując z puli Kopert 3 karty schematów II (zwężenie puli rzadkości 2-3), na test autora #2. Autor: „tak” (przekazał Reżyser).
-Dlaczego: nie zmieniać zawartości przed wrażeniami z gry.
-Skutki: brak zmian w danych.
-
-### D-042 · 2026-10-24 · Ceny perków pod życie 3-4 min (z P-040)
-Decyzja: ceny perków ustawia się pod docelowe życie 3-4 min (Q-034), nie pod obecne ok. 12 min. Autor: „tak” (przekazał Reżyser).
-Dlaczego: cel balansu PLAN M9 (180-240 s).
-Skutki: Projektant perków przelicza ceny razem z decyzją o dźwigni w Q-034 (liczby nadal ROBOCZE).
-
-### D-043 · 2026-10-24 · Napisy rozliczenia śmierci w ALARM (z P-041)
-Decyzja: „PIASEK SIĘ SKOŃCZYŁ” i „BLIZNY +n” w ALARM jak na planszy 09. Autor: „tak” (przekazał Reżyser).
-Dlaczego: rozliczenie śmierci to zagrożenie/utrata.
-Skutki: stan obecny ekranu 09 (Grafik) zatwierdzony.
-
-### D-044 · 2026-10-24 · Ikony zasobów ×1 nad rozliczeniem (z P-042)
-Decyzja: ikony zasobów nad rozliczeniem rysowane ×1, bez skalowania. Autor: „tak” (przekazał Reżyser).
-Dlaczego: ostrość pikseli.
-Skutki: stan obecny ekranu 09 zatwierdzony.
-
-### D-045 · 2026-10-24 · Pieczęć Lakowej Koperty w BLOOD (z P-043)
-Decyzja: pieczęć Lakowej Koperty zmienia się z ALARM na BLOOD (jak Czerwonej, D-028; STYL §3: ALARM tylko zagrożenie). Autor: „tak” (przekazał Reżyser).
-Dlaczego: spójność z D-028.
-Skutki: zmiana sprite'a - Grafik (KOLEJKA Q-036, w toku). `docs/STYL_GRAFICZNY.md` l. ok. 120 (Lakowa pieczęć ALARM) jest plikiem autora; Grafik/Reżyser zaktualizuje po zmianie sprite'a.
-
-### D-046 · 2026-10-24 · Osobny strumień `Rng` dla kosmetyki (z P-044)
-Decyzja: plamy krwi i inna kosmetyka (`scripts/ui/cellar.gd`) losują z osobnego strumienia `Rng`, nie z zapisywanego strumienia gry. Autor: „tak” (przekazał Reżyser).
-Dlaczego: kosmetyka nie może zmieniać przebiegu gry po seedzie.
-Skutki: Mechanik dodaje strumień w `Rng`, Grafik podmienia wywołania (KOLEJKA Q-037, w toku).
-
-### D-047 · 2026-10-24 · Paleta 13 kolorów w CLAUDE.md i STYL §2 (z P-045)
-Decyzja: poprawki tekstów autora: „11 kolorów” -> 13 (D-008) w `CLAUDE.md` i `STYL_GRAFICZNY.md` §2; Pixelify 10 -> 11 px w `STYL_GRAFICZNY.md` §4 (D-027, `pixelify_body.tres`). Autor: „tak” (przekazał Reżyser).
-Dlaczego: dokumenty mają zgadzać się z D-008 i D-027.
-Skutki: WYKONANE przez Reżysera (`CLAUDE.md`, `STYL_GRAFICZNY.md` §2 i §4). Zostaje do sprawdzenia: nazwa „Paleta 11 kolorów” w D-003 (już z adnotacją o D-008) oraz skille/dokumenty wspominające 11 kolorów.
-
-### D-048 · 2026-10-24 · Skille na Pixelify 11 px (z P-046)
-Decyzja: skille `.claude/skills/zasoby-godot` i `ekrany-ui` mówią o Pixelify 11 px (D-027). Autor: „tak” (przekazał Reżyser).
-Dlaczego: spójność z D-027.
-Skutki: WYKONANE przez Reżysera.
-
-### D-049 · 2026-10-24 · Bez commitów do przejścia pierwszego MVP
-Decyzja: autor: „nie commitujemy nic aż do przejścia pierwszego MVP, potem będziemy dalej myśleć”. Dotyczy kroku commit/merge w orkiestracji (Reżyser nie commituje i nie merguje, aż MVP zostanie przejście).
-Dlaczego: decyzja autora (rozwija wcześniejszy zapis „na razie bez commitów”).
-Skutki: wszystkie kamienie (M2-M5 i kolejne) zostają niezacommitowane na gałęzi `m3-sins-trial`; commit `.uid` (D-021) i plików `.import` (Q-015) czeka na koniec MVP. Kolejne decyzje o commitach po MVP.
-
-### D-050 · 2026-10-24 · M6: etapy 4-7 automatyzacji odblokowane perkami (Q1)
-Decyzja: autor rozstrzygnął Q1 wg rekomendacji (opcja A): etapy 4-7 (Mechanik, Warsztat, Konstruktor, Kolejka) odblokowane perkami za Blizny; Warsztat (etap 5) tymczasowo też perkiem.
-Dlaczego: AC M6 mówi „perkami/kluczami”; Klucze działają dopiero od M8.
-Skutki: w M8 klucz do Warsztatu podmienia źródło odblokowania bez zmiany systemu. KONCEPT §7 zaktualizowany.
-
-### D-051 · 2026-10-24 · M6: gdy Spowiednik prowadzi Próbę, piasek leci (Q2, opcja B)
-Decyzja: autor wybrał opcję B (NIE rekomendowaną): gdy Próbę prowadzi Spowiednik, piasek leci (brak pauzy decyzyjnej). Gracz nadal decyduje o wyniku Próby (AC M6).
-Dlaczego: decyzja autora; pierwszy, częściowy krok w stronę P-047 (czas podczas decyzji).
-Skutki: wyjątek od pauzy decyzyjnej tylko dla Próby prowadzonej przez Spowiednika; Próba bez Spowiednika, Budowa, Koperta i wybór klasy nadal pauzują. P-047 zostaje otwarte dla reszty decyzji. KONCEPT §2 zaktualizowany. Zmiana liczy się w Q-034 (długość życia).
-Korekta (Kustosz, 2026-10-24, z zamknięcia M6): piasek lecący podczas Próby prowadzonej przez Spowiednika **skraca** życie (pauza by go nie zużywała), nie wydłuża. Wcześniejsze sformułowanie, że to „wydłuża życie”, jest błędne; Spowiednik oszczędza kliknięcia, nie piasek, a rekompensatą jest bonus szansy przeżycia (`confessor_survival_bonus`) oraz utrzymanie w piasku. Wpływ na Q-034 liczyć w kierunku krótszego życia.
-
-### D-052 · 2026-10-24 · M6: zsyp demona wchodzi z roboczym tempem (Q3)
-Decyzja: autor rozstrzygnął Q3 wg rekomendacji: zsyp demona wchodzi w M6 z małym tempem ROBOCZYM (D-023).
-Skutki: tempo do dostrojenia w M9.
-
-### D-053 · 2026-10-24 · M6: Kat i Spowiednik bez utrzymania przestają działać (Q4)
-Decyzja: wg rekomendacji z briefu: bez Krwi/piasku na utrzymanie pomocnicy przestają działać (nie umierają, nie uciekają).
-
-### D-054 · 2026-10-24 · M6: zostawiony pomocnik wraca z pełnym utrzymaniem (Q5)
-Decyzja: wg rekomendacji z briefu: pomocnik zostawiony po śmierci (`helpers_kept`, M5) wraca z pełnym utrzymaniem od nowego życia.
-
-### D-055 · 2026-10-24 · M6: liczby automatyzacji ROBOCZE do M9 (Q6)
-Decyzja: wg rekomendacji z briefu: utrzymanie, progi nastroju, tempo i zsyp są ROBOCZE do M9; symulator (adapter P-008/D-039) ma je uwzględnić.
-
-### D-056 · 2026-10-24 · M6: ósma gałąź perków AUTOMATION
-Decyzja: autor zatwierdził (2026-10-24, przekazał Reżyser) ósmą gałąź drzewka `AUTOMATION` (`PerkDef.Branch.AUTOMATION` = 7): Rdzawy Mechanik (etap 4), Kościany Murarz (etap 6), Szereg Skutych (etap 7), po 3 tiery; drzewko ma 8 x 3 perków.
-Dlaczego: etapy 4-7 (D-050) potrzebowały źródła odblokowania; żadna z siedmiu gałęzi nie pasowała.
-Skutki: `data/perks/`, ekran 09 z 8 kolumnami, `docs/perki/perki_m6.md`. KONCEPT §10 zaktualizowany. Brak 3 ikon perków (Grafik).
-
-### D-057 · 2026-10-24 · M6: `workshop_key` odblokowuje Warsztat za 25 Blizn
-Decyzja: autor zatwierdził: perk `workshop_key` (KEYS, tier 1, 25 Blizn) odblokowuje Warsztat (etap 5) - cena bez zmian.
-Dlaczego: kompromis widoczny w opisie (Warsztat konkuruje z Kopertami o Krew); w M8 klucz przejmie odblokowanie (D-050).
-Skutki: `coming_soon` zdjęte z `workshop_key`; `AutomationSystem.is_stage_unlocked`.
-
-### D-058 · 2026-10-24 · M6: `shared_cell` daje też +1 tolerancji nierównowagi
-Decyzja: autor zatwierdził: perk `shared_cell` (HELPERS T2, +1 miejsce) dodatkowo podnosi `imbalance_threshold` o 1 (2 -> 3, ROBOCZE).
-Dlaczego: więcej pomocników bez natychmiastowej nierównowagi.
-Skutki: `data/perks/shared_cell.tres`, `PERK_SHARED_CELL_DESC`.
-
-### D-059 · 2026-10-24 · M6: sprzedaż Dusz zostaje decyzją gracza
-Decyzja: autor zatwierdził: sprzedaż Dusz demonowi (`DemonShop.sell_soul`) nie jest automatyzowana w M6; to decyzja gracza.
-Dlaczego: automatyzacja zdejmuje rutynę, ale nie decyzje o zasobach (AC M6: gracz decyduje o Próbach, hazardzie i kopertach).
-Skutki: żaden etap nie sprzedaje Dusz.
-
-### D-060 · 2026-10-24 · M6: przełącznik Warsztatu w Meta
-Decyzja: autor zatwierdził: Warsztat ma przełącznik wł./wył. (domyślnie wł.), zapisany w `Meta.workshop_enabled`, żeby nie zjadał Krwi zbieranej na Koperty.
-Dlaczego: Warsztat i Koperty konkurują o Krew.
-Skutki: `AutomationSystem.set_workshop_enabled`, `Events.workshop_toggled`, przycisk WŁ./WYŁ. w panelu AUTOMATYZACJA (Q-043).
-
-### D-061 · 2026-10-24 · M6: bez złomu (może M9)
-Decyzja: autor zatwierdził: w M6 nie ma złomu jako zasobu (KONCEPT §7 mówił o częściach „z Krwi i złomu”); Warsztat używa samej Krwi. Złom ewentualnie w M9.
-Dlaczego: nowy zasób to osobna decyzja projektowa i balansowa.
-Skutki: KONCEPT §7 (etap 5) uzupełniony; `PartDef.craft_blood`.
-
-### D-062 · 2026-10-24 · M6: nierównowaga bez zmiany nastroju
-Decyzja: autor zatwierdził: nierównowaga Katów i Spowiedników (znudzony: Dusze -25%; zły: Przekleństwa x1,5) jest osobnym stanem i **nie zmienia** `demon_mood`; nastrój nadal przesuwają tylko zabicia i ocalenia.
-Dlaczego: brief M6 mówił o obniżeniu nastroju; Mechanik zaproponował osobny stan, autor to zaakceptował.
-Skutki: `HelperSystem`, `Events.imbalance_changed`, kwestie `DEMON_BORED_n` / `DEMON_ANGRY_n`. KONCEPT §6 zaktualizowany.
-
-### D-063 · 2026-10-24 · M6: utrzymanie w panelu POMOCNICY, kafelek 54 x 56, `board/cog` jako tymczasowa ikona
-Decyzja: autor zatwierdził: utrzymanie pomocników pokazuje panel POMOCNICY (nie osobny element HUD); kafelek perka na ekranie 09 ma 54 x 56 px (8 kolumn); `board/cog` jest tymczasowo ikoną zsypu i AUTOMATY.
-Dlaczego: układ 640 x 360 i brak dedykowanych ikon.
-Skutki: Grafik narysuje ikonę zsypu i AUTOMATY później (Q-046); `docs/grafika/ekrany/cellar_helpers.md`, `cellar_automation.md`, `between_lives.md`.
-
-### D-064 · 2026-10-27 · M7: wszystkie trzy gry Ruletki, zasady przez akceptację autora
-Decyzja: autor zatwierdził (Q1, rekomendacja A): w M7 powstają Bęben, Trzy Fiolki i Koło Demona. Zasady z liczbami i EV (w tym Q2: komory/naboje, Q3: co mnożą mnożniki i czym jest odbicie) proponuje Mechanik w planie plików; autor akceptuje je przed kodem.
-Dlaczego: PLAN §2 M7 wymienia wszystkie trzy; KONCEPT §5 nie podaje zasad Fiolek i Koła.
-Skutki: Q2 i Q3 z briefu zostają rozstrzygnięte dopiero po akceptacji propozycji Mechanika (stan wyjściowy: rekomendacje briefu). `docs/mechaniki/gamble.md`.
-
-### D-065 · 2026-10-27 · M7: stawka może zabić gracza, demon ma lekką marżę
-Decyzja: autor zatwierdził (Q4, Q5): stawka może sięgać całego piasku, więc przegrana może zabić gracza (piasek do 0). Wartość oczekiwana gier jest lekko poniżej 1 (marża demona w `Balance`); perki „lepsze kursy” zbliżają EV do 1, nigdy powyżej. Szanse i wypłata są zawsze widoczne przed potwierdzeniem.
-Dlaczego: ryzyko jest sensem hazardu; KONCEPT §9: „ulepszenia nigdy nie robią pewniaka”.
-Skutki: pola marży i limitów stawek w `Balance` (`STATY.md`); testy GUT EV ±1% względem danych; pułapki uczciwości z briefu (HELP/HINDER po zakładzie, Pakt `forced_trial_kills`) do przetestowania.
-
-### D-066 · 2026-10-27 · M7: okna hazardu pauzują piasek (powód `&"gamble"`)
-Decyzja: autor zatwierdził (Q6, A): wszystkie okna hazardu pauzują piasek przez `Hourglass.push_pause(&"gamble")`, także Ostatnia Szansa. P-047 (czas płynący podczas decyzji) zostaje otwarte na przyszłość.
-Dlaczego: zgodność z KONCEPT §2; osobny powód pozwala zmienić zachowanie w jednym miejscu.
-Skutki: `GambleSystem` używa jednego powodu pauzy; zmiana P-047 dotknie tylko tego miejsca.
-
-### D-067 · 2026-10-27 · M7: Ostatnia Szansa wg KONCEPT §9
-Decyzja: autor zatwierdził (Q7): Ostatnia Szansa przy alarmie działa wg KONCEPT §9: wygrana = podwójne Blizny z tego życia albo +5 min życia; przegrana = utrata połowy Blizn z tego życia. Szansa jest uczciwa i widoczna (wartości z `Balance`).
-Dlaczego: rozstrzyga sprzeczność PLAN („wszystko albo nic”) vs KONCEPT na korzyść KONCEPT (kolejność ważności: mechanika → KONCEPT).
-Skutki: KONCEPT §9 uzupełniony. Szczegóły wyboru nagrody (×2 / +5 min), limitu „raz na życie” i dokładnej szansy ustala Mechanik w propozycji (rekomendacja briefu: raz na życie). Wariant „UŻYTA” na ekranie 09.
-
-### D-068 · 2026-10-27 · M7: Czarna Koperta skalowana, Gra z Demonem minimalna, Lakowa z Legendarną, Q11–Q12
-Decyzja: autor zatwierdził (Q8–Q12, rekomendacje briefu): (1) wartości Czarnej Koperty skalowane do długości życia (proporcjonalnie do `start_sand`), nie dosłowne +30/−10 min; (2) Gra z Demonem w M7 jako minimalne zdarzenie (tylko za piasek), pełny `DemonSystem` i stawka „część ciała” w M8 (P-010); (3) Lakowa z gwarantowaną Legendarną, Projektant dorobi karty rzadkości 6–7 (powiązane z Q-039); (4) Zakład o Próbę zamyka HELP/HINDER, kurs z końcowego `trial_chance`, zablokowany przy aktywnym Pakcie; (5) nowe części `clockwork` i `vial` oraz schematy Ruletki w M7.
-Dlaczego: życie trwa ok. 3-4 min, więc dosłowne wartości KONCEPT §9 byłyby nieproporcjonalne.
-Skutki: KONCEPT §9 (skalowanie); nowe efekty kar (psucie pułapek) zamawia Mechanik tylko jeśli autor je potwierdzi osobno (Q8, część otwarta); perk `second_draw` zdejmuje `coming_soon`.
-
-### D-069 · 2026-10-27 · M7: sektor śmierci na Kole Demona w SCAB także w czystej wersji
-Decyzja: autor zatwierdził (odpowiedź na pytanie Grafika): sektor śmierci na Kole Demona jest w SCAB również przy opcji „Krew: ograniczona”, bo to element projektu, nie krew.
-Dlaczego: sektor niesie informację o szansie, a nie efekt krwi.
-Skutki: Grafik nie ukrywa ani nie zmienia koloru sektora w trybie czystym.
-
-### D-070 · 2026-10-27 · M7: Odbicie (zabiera piasek gracza) w ALARM
-Decyzja: autor zatwierdził: Odbicie, które zabiera piasek gracza, jest w ALARM.
-Dlaczego: zgodne ze STYL §3 (ALARM tylko dla zagrożenia).
-Skutki: brak zmian w STYL; Grafik stosuje ALARM dla Odbicia.
-
-### D-071 · 2026-10-27 · Pułapki w grze zostają frontalne; „Maszyny v3” (rzut 3/4) po MVP
-Decyzja: autor: „na razie frontalne, dopiszmy aktualną logikę i potem pozmieniamy wszystko od kolejnych kamieni milowych”. Pułapki zostają FRONTALNE (spójne z `board/`). Wersja „Maszyny v3” (rzut 3/4) z systemu designu: przejście dopiero po MVP / w kolejnych kamieniach (do zaplanowania). `TrapCard` oznaczony w systemie designu jako WYCOFANY nie zmienia gry.
-Dlaczego: najpierw aktualna logika, potem zmiana warstwy graficznej.
-Skutki: STAN.md → „do zrobienia po MVP”: migracja pułapek na „Maszyny v3” (3/4). Brak zmian w KONCEPT.
-
-### D-072 · 2026-10-27 · Komponent `BetOption` wzorem panelu ZAKŁAD
-Decyzja: autor zatwierdził: komponent `BetOption` z systemu designu jest aktualnym wzorem panelu ZAKŁAD (PLACE A BET).
-Dlaczego: odpowiedź na pytanie Grafika z M7.
-Skutki: Grafik buduje panel ZAKŁAD wg `BetOption`.
-
-### D-073 · 2026-10-27 · M7: zasady gier wg `gamble.md`, Bęben 3 naboje ×1,90
-Decyzja: autor zatwierdził zasady gier Ruletki, Zakładu, Czarnej, Gry z Demonem i Ostatniej Szansy wg `docs/mechaniki/gamble.md` (przekazał Reżyser). Bęben w trybie 3 naboi płaci ×1,90 (uczciwie ×2,0 minus marża 5%) zamiast ×2,5 z PLAN/STYL; tryby 1 i 5 naboi: ×1,14 i ×5,70.
-Dlaczego: ×2,5 przy p = 50% daje EV 1,25, czyli sprzeczność z D-065 (EV < 1).
-Skutki: odstępstwo od PLAN M7 i STYL (×2,5) zapisane tu i w `gamble.md`; dopisek w KONCEPT §9; STYL/PLAN należą do autora (bez zmian przez agentów).
-
-### D-074 · 2026-10-27 · M7: ofiara po Ruletce odchodzi wolna
-Decyzja: autor zatwierdził: ofiara, która przeżyje Ruletkę, odchodzi wolna (`victim_released`), nie zostaje Ocalałym i nie wchodzi w nawrócenie.
-Dlaczego: ochrona pętli Próby (ocalenie tylko przez Próbę).
-Skutki: `gamble.md` reguła 11; dopisek w KONCEPT §9.
-
-### D-075 · 2026-10-27 · M7: bez efektu BreakTraps
-Decyzja: autor zatwierdził: w M7 nie powstaje efekt psucia pułapek (`BreakTraps`); kary Czarnej Koperty i Gry z Demonem działają na piasek i Przekleństwa.
-Dlaczego: spójne z D-025; mniej zakresu przed testem #3.
-Skutki: efekt zostaje poza katalogiem (do ewentualnej decyzji po MVP).
-
-### D-076 · 2026-10-27 · M7: `drum_1` startowy, Fiolki i Koło z Kart Schematu
-Decyzja: autor zatwierdził: schemat `drum_1` jest startowy (jak Waga); `vials_1` i `wheel_1` odkrywa się Kartami Schematu (`schem_vials_1` rz. 3, `schem_wheel_1` rz. 4).
-Dlaczego: gracz zaczyna z Bębnem, reszta jest nagrodą z Kopert.
-Skutki: dane u Projektanta perków (Q-048 zamknięte).
-
-### D-077 · 2026-10-27 · M7: perk lepszego kursu = `both_scales` (−0,02 `trial_bet_edge`)
-Decyzja: autor zatwierdził: perk „lepszego kursu” w M7 to `both_scales`, który zmniejsza `trial_bet_edge` o 0,02 (marża nigdy poniżej 0,01). Kandydaci do drzewka po MVP: Znaczone Kości, Pakt z Krupierem, Ostatni Oddech.
-Dlaczego: drzewko GAMBLE jest pełne; „ulepszenia nigdy nie robią pewniaka” (KONCEPT §9).
-Skutki: `data/perks/`, `docs/perki/hazard_m7.md`; pozostałe perki kursów to tylko kandydaci.
-
-### D-078 · 2026-10-27 · M7: Warsztat wyrabia tylko części znanych schematów
-Decyzja: autor zatwierdził: Warsztat (etap 5) wyrabia wyłącznie części potrzebne do schematów, które gracz zna.
-Dlaczego: nowe części `clockwork`/`vial` nie mogą wypaść graczowi, który nie zna Fiolek ani Koła.
-Skutki: `docs/mechaniki/automation.md`; dopisek w KONCEPT §9.
-
-### D-079 · 2026-10-27 · `data/gamble/` należy do Mechanika
-Decyzja: autor zatwierdził: tabele reguł hazardu (`data/gamble/wheel.tres`, `demon_game.tres`) to dane reguł w domenie Mechanika; ZESPOL zaktualizował Reżyser.
-Dlaczego: to reguły gry, nie zawartość.
-Skutki: `docs/agenci/ZESPOL.md` (tabela własności).
-
-### D-080 · 2026-10-27 · Test autora #3 zaliczony, M7 zamknięty
-Decyzja: autor po teście #3: „jest ok, idziemy do M8 i tak zaraz będziemy przerabiać wszystkie mechaniki gry”. M7 uznany za zaliczony (bez szczegółowych wrażeń), przechodzimy do M8. Autor zapowiada przeróbkę wszystkich mechanik po M8 (zakres nieznany).
-Dlaczego: autor chce szybko domknąć kamienie przed przeróbką.
-Skutki: `STAN.md` (M7 Zrobione, M8 w toku); M8 robimy sprawnie, w wersji minimalnej (D-083, D-084); zakres przeróbki do briefu po M8/M9.
-
-### D-081 · 2026-10-27 · Przelosowanie Czarnej: zmienny koszt zamiast stałego ~3,8×
-Decyzja: autor przyjął rekomendację: koszt przelosowania Czarnej Koperty jest zmienny: max(1,5× ceny, podłoga uczciwości liczona z `black_redraw_edge`) (pola `black_redraw_cost_ratio`, `black_redraw_edge`), zamiast stałego ok. 3,8× ceny. Rozwija D-065.
-Dlaczego: rekomendacja Recenzenta/Mechanika (D-065: EV poniżej 1, nigdy pewniak); koszt zależny od rozkładu Koperty.
-Skutki: stan kodu M7 jest zgodny; `docs/mechaniki/gamble.md`, `STATY.md` bez zmian wartości.
-
-### D-082 · 2026-10-27 · Perk `second_draw`: 2 przelosowania na życie za 45 Blizn
-Decyzja: autor przyjął rekomendację: `second_draw` daje 2 przelosowania Czarnej Koperty na życie (`black_redraws` +2) za 45 Blizn (dziś +1). Wykona Projektant w M8 lub przy przeróbce.
-Dlaczego: rekomendacja przyjęta przez autora; przelosowanie jest płatne piaskiem (D-081), więc 2 na życie za 45 Blizn.
-Skutki: KONCEPT §10 (wiersz Hazard); prośba Q-059 do Projektanta (tekst opisu PL/EN i `docs/perki/hazard_m7.md`).
-
-### D-083 · 2026-10-27 · Propozycje M7 P-048..P-052 rozstrzygnięte
-Decyzja: autor: P-048, P-049, P-050, P-051 – tak (rekomendacje). P-052 (portret demona w ofercie Gry z Demonem a „Piła”): bez uwag, „jest ok”; P-017 (maska demona w HUD) nadal odłożone.
-Dlaczego: autor zaakceptował wynik testu #3.
-Skutki: P-048 (przycisk Ostatniej Szansy na podłodze Piwnicy) – zmiana układu po MVP; P-049..P-051 obowiązują w M7 jak wdrożone.
-
-### D-084 · 2026-10-27 · M8: Pokój Ofiary w wersji minimalnej (rozstrzyga P-010)
-Decyzja: autor zatwierdził: Pokój Ofiary w M8 w wersji minimalnej: 3-4 części ciała (palec, oko, ucho, dłoń); każda daje piasek teraz i jedną karę statu do końca życia z widocznymi skutkami (pokazanymi przed decyzją); otwiera go Klucz do Kaplicy; tryb „krew ograniczona” działa (bez rozbryzgu, opatrunek/napis zamiast); do tego perk „Okaleczony zysk”. Pomieszczenia (Warsztat, Kaplica, Sala Prób, Archiwum) jako zakładki/panele z jedną realną funkcją każde, bez osobnych pełnych scen.
-Dlaczego: autor chce domknąć M8 sprawnie przed przeróbką mechanik (D-080).
-Skutki: KONCEPT §10 (Pokój Ofiary); brief `docs/briefy/2026-10-27-m8.md`; P-010 zamknięta. Stawka „część ciała” w Grze z Demonem (D-068) – patrz pytania w briefie.
-
-### D-085 · 2026-10-27 · M8: Pokój Ofiary zawsze dostępny po Kluczu, kary wg `rooms.md`
-Decyzja: autor zatwierdził (zgoda 2026-10-27, przekazał Reżyser): Pokój Ofiary jest dostępny zawsze, gdy gracz ma Klucz do Kaplicy (nie tylko w alarmie); cztery części (palec, ucho, oko, dłoń) z karami z tabeli w `docs/mechaniki/rooms.md` (liczby ROBOCZE), każda najwyżej raz na życie.
-Dlaczego: sprawnie domknąć M8 przed przeróbką mechanik (D-080); kara oka nie łamie zasady widocznych szans (Dusze ×0,8).
-Skutki: `docs/mechaniki/rooms.md`, `data/sacrifice/` ×4, KONCEPT §10.
-
-### D-086 · 2026-10-27 · M8: `PerkDef.requires_perk` (odnoga) i stan `KEY_OWNED`
-Decyzja: autor zatwierdził: perk spoza siatki 8×3 (`maimed_profit`) wisi jako odnoga pod rodzicem przez `PerkDef.requires_perk`; `PerkDef.grants_keys` przyznaje klucze; nowy stan kafelka `LifeSystem.PerkState.KEY_OWNED` („MASZ KLUCZ”), gdy klucz jest z karty.
-Dlaczego: `test_data_perks_tree_complete` wymaga siatki 8×3; podwójne źródło kluczy (perk i karta) bez podwójnego skutku.
-Skutki: `LifeSystem.perk_extras(parent_id)`, ekran 09 (`perk_cell.gd`), `API.md`.
-
-### D-087 · 2026-10-27 · M8: bez nowych autoloadów
-Decyzja: autor zatwierdził: M8 nie dodaje autoloadów; `Rooms` i `SacrificeSystem` to klasy statyczne (`scripts/systems/`).
-Dlaczego: D-013/D-017/D-026 - autoloady tylko tam, gdzie trzeba stanu w tle; tu stan siedzi w `Run`/`Meta`.
-Skutki: `project.godot` bez zmian.
-
-### D-088 · 2026-10-27 · M8: bez stawki „część ciała” w Grze z Demonem
-Decyzja: autor zatwierdził (Q1 briefu, opcja A): stawka „część ciała” w Grze z Demonem nie wchodzi w M8; Pokój Ofiary wystarcza, reszta w przeróbce mechanik. Zawęża D-068 pkt 2.
-Dlaczego: D-084 minimalny, autor chce sprawnie.
-Skutki: KONCEPT §10 (poza M8), Lakowa bez nowych źródeł.
-
-### D-089 · 2026-10-27 · M8: Sala Prób = panel wiedzy
-Decyzja: autor zatwierdził (Q2 briefu): Sala Prób (klucz `trial_room`, tylko z karty `key_trial_room`, D-040) to panel wiedzy - tablica grzech × Próba i szanse dla kolejki, bez bonusu mechanicznego; szansa wyłącznie z `trial_chance`.
-Dlaczego: D-040 nie określał funkcji; zasada widocznych szans.
-Skutki: `Rooms.trial_room_rows()`, `queue_trial_preview()`, KONCEPT §10.
-
-### D-090 · 2026-10-27 · M8: symbole pomieszczeń i bandaż w krwi ograniczonej
-Decyzja: autor zatwierdził: symbole (ikony) pomieszczeń na zakładce POMIESZCZENIA oraz bandaż/opatrunek zamiast rozbryzgu w trybie „krew ograniczona” w Pokoju Ofiary.
-Dlaczego: AC M8 (krew ograniczona respektowana).
-Skutki: ikony `ui_icon_room_*` i `SacrificeDef.icon_for(blood_full)` (placeholdery do akceptacji, Q-046).
-
-### D-091 · 2026-10-27 · M9 okrojone: dźwięk, muzyka, menu, intro, samouczki; M10 odłożone
-Decyzja: autor (Barti, 2026-10-27): „dodaj dźwięki i muzykę, taką bardziej w mrocznych klimatach, ale muzyka do gier typu pixel art; menu i ustawienia; w menu musi być nowa gra, kontynuuj grę, ustawienia, drzewko globalnych perków; możesz zrobić jakieś intro z ekranem; samouczki też, tylko podłączyć je trzeba w odpowiednich momentach; bez lokalizacji i balansu”. Zakres M9 = dźwięk i muzyka (mroczny chiptune), menu główne (NOWA GRA, KONTYNUUJ, USTAWIENIA, DRZEWKO PERKÓW z kupowaniem z menu, WYJŚCIE), ustawienia (głośności, krew, ogranicz ruch, pełny ekran), intro (ostrzeżenie o treściach + plansze w głosie demona), samouczki w głosie demona. Poza M9: lokalizacja (nowe teksty nadal przez `tr()` + `strings.csv` PL+EN), balans, animacje z §9 (opcjonalne). M10 (Steam) na razie odłożone; gra będzie potem totalnie refaktorowana („mamy już jakiś szkielet”). Autor zgodził się na nowe narzędzia `tools/audio/` (Reżyser) oraz na pliki audio w `assets/sfx/` i `assets/music/` poza domeną Grafika (wyjątek od własności).
-Dlaczego: szybkie domknięcie warstwy „produktu” na istniejącym szkielecie przed refaktorem.
-Skutki: brief `docs/briefy/2026-10-27-m9.md`; STAN: M9 w toku, M10 odłożone; P-053..P-056 bez odpowiedzi wprost, zostają w Propozycjach.
-
-### D-092 · 2026-10-28 · M9: wyjście do menu w trakcie życia = życie przepada bez Blizn (P-057)
-Decyzja: autor zatwierdził (przekazał Reżyser, 2026-10-27/28): wyjście do menu w trakcie życia porzuca życie bez Blizn, Lat i zwiększenia `Meta.lives`; zapis `Meta` zostaje.
-Dlaczego: brak furtki do omijania śmierci i rozliczenia; prosty przepływ menu.
-Skutki: `LifeSystem.abandon_life()`, `Hourglass.stop_life()`, `Events.life_abandoned`, `GameFlow.quit_to_menu()`; `docs/mechaniki/game_flow.md`, menu pauzy (Esc).
-
-### D-093 · 2026-10-28 · M9: NOWA GRA kasuje obejrzane samouczki, ustawienia zostają
-Decyzja: autor zatwierdził (przekazał Reżyser): NOWA GRA (z potwierdzeniem) zeruje `Meta.tutorials_seen`; ustawienia (głośności, krew, ogranicz ruch, pełny ekran, „pomiń samouczki”) zostają.
-Dlaczego: nowa gra to nowy gracz, ale preferencje nie powinny przepadać.
-Skutki: `GameFlow.new_game()`, `Meta`, `docs/mechaniki/tutorial.md`.
-
-### D-094 · 2026-10-28 · M9: drzewko perków w menu z kupowaniem
-Decyzja: autor zatwierdził (przekazał Reżyser): DRZEWKO PERKÓW w menu głównym pozwala nie tylko oglądać, ale i kupować perki (reużycie ekranu 09).
-Dlaczego: zgodne z D-091 („kupowanie z menu”).
-Skutki: `LifeSystem.can_buy_perk` działa poza `is_settled`; test `test_menu_perk_buy`.
-
-### D-095 · 2026-10-28 · M9: intro = ostrzeżenie o treściach + plansze w głosie demona
-Decyzja: autor zatwierdził (przekazał Reżyser): intro to ekran ostrzeżenia (gore, PEGI 18, wybór krwi) oraz kilka plansz w głosie demona; pomijalne.
-Dlaczego: D-091 pkt intro; wybór krwi przed pierwszym gore.
-Skutki: `scenes/menu/intro`, `scripts/ui/intro.gd`; ilustracje plansz to na razie tekst (Q-069).
-
-### D-096 · 2026-10-28 · M9: dymek samouczka pauzuje piasek
-Decyzja: autor zatwierdził (przekazał Reżyser): otwarty dymek samouczka zatrzymuje piasek (`Hourglass.push_pause(&"tutorial")`).
-Dlaczego: gracz nie traci czasu na czytanie; zgodne z zasadą pauz przy oknach.
-Skutki: `TutorialSystem`, `docs/mechaniki/tutorial.md`; dotyka P-047 tylko w obrębie samouczków (nie rozstrzyga go).
-
-### D-097 · 2026-10-28 · M9: szyny audio budowane w kodzie
-Decyzja: autor zatwierdził (przekazał Reżyser): szyny Master/Music/SFX tworzy kod (`AudioBuses.ensure()`), bez pliku `default_bus_layout.tres`.
-Dlaczego: mniej plików binarnych, testowalne w headless.
-Skutki: `scripts/systems/audio_buses.gd`, `Settings.apply()`, `docs/mechaniki/audio.md`.
-
-## Propozycje (czekają na autora)
-
-Otwarte pytania z `docs/KONCEPT.md` §11, z rekomendacjami z dokumentu (w danych oznaczane `# ROBOCZE`):
-
-- P-001 · Klepsydra jako hybryda: piasek leci stale i jest walutą, pauza przy decyzjach (rekomendacja konceptu, wariant C).
-- P-002 · Nazwa waluty meta: Blizny.
-- P-003 · Ofiary: potępieni ludzie w maskach i workach.
-- P-004 · Misja: odzyskać 100 Lat.
-- P-005 · Karty Losu z systemem rzadkości 1–7 i hologramami (plansza 05, shader `demonic_holo`).
-- P-006 · Imię i wygląd demona – brak propozycji.
-- P-007 · Zakończenia zależne od Nastroju Demona – do ustalenia.
-- P-009 · 2026-10-21 · Reżyser: zakładki sklepu w Piwnicy jako siatka 2×2 (przy Silkscreen 8 px cztery zakładki nie mieszczą się w 144 px w jednym rzędzie, jak na planszy 06).
-
-- P-011 · 2026-10-21 · Grafik/Reżyser: wygląd pauzy w HUD – czas przygaszony do SAND, zamiast tempa napis „PAUZA” (wdrożone w M1, `docs/grafika/ekrany/cellar_hud.md`). Alternatywa: „PAUZA · ŻYCIE n”.
-- P-012 · 2026-10-21 · Grafik: puls alarmu – ramka HUD miga ALARM ↔ BLOOD co 0,25 s, czas stale ALARM (wdrożone). Alternatywa: ramka widoczna/ukryta.
-- P-013 · 2026-10-21 · Mechanik (M1): rozstrzygnięcia klepsydry – piasek przycinany do 0 (bez długu), `life_ended` raz i od razu także w pauzie, źródło prawdy `Hourglass.sand`, F1–F3 tylko w debug, mnożnik czasu 0–3, czasy modyfikatorów liczone w sekundach gry bez pauz (`docs/mechaniki/hourglass.md`).
-
-- P-016 · 2026-10-23 · Animator: plama krwi w animacji `strike` czy osobno przez `BloodStain` (warstwa `Decals`)? Rekomendacja: osobno przez `BloodStain` (znika z nią tryb krwi ograniczonej, plama zostaje do końca życia).
-- P-017 · 2026-10-23 · Promotor: maska demona w HUD (biała twarz, czerwone policzki) może kojarzyć się z „Piłą” (CLAUDE.md: nie kopiować znaków Piły). Do oceny autora. **Odłożone przez autora 2026-10-23** (zostaje w Propozycjach, bez działania).
-- P-018 · 2026-10-23 · Promotor: CTA „WISHLIST SOON” i hasła promo; link w `promo/config.json`. Treści zatwierdza autor przed jakąkolwiek publikacją. **Odłożone przez autora 2026-10-23** (zostaje w Propozycjach, bez działania).
-- P-022 · 2026-10-23 · Animator/Grafik (runda HD): kat HD tnie w prawo, ofiara po prawej w odległości 15–20 px od środka kata. Rekomendacja: tak, zgodne z układem gniazd.
-- P-023 · 2026-10-23 · Animator: kadr kata HD 53×74 dla wszystkich animacji (idle z dużym zapasem) czy osobny, ciaśniejszy kadr dla idle. Rekomendacja: jeden kadr 53×74 (prostszy SpriteFrames, brak przeskoków pozycji).
-- P-024 · 2026-10-23 · Grafik: oczy kata HD w ALARM (kolor tylko dla zagrożenia) czy w BLOOD. Rekomendacja: BLOOD, żeby ALARM zostawał sygnałem zagrożenia.
-- P-025 · 2026-10-23 · Grafik: twarz Spowiednika HD widoczna czy w cieniu kaptura. Pytanie wizualne dla autora, brak rekomendacji w dokumentach.
-- P-026 · 2026-10-23 · Grafik: skala wyświetlania postaci HD w grze (×1: 32×48 w bazie 640×360 czy inna). Rekomendacja: ×1 (okno ×3 z D-011 daje ostrość).
-- P-027 · 2026-10-23 · Grafik/Animator: akceptacja 5 animacji HD (`executioner_hd_idle`, `_execute`, `_execute_reduced`, `confessor_hd_idle`, `_spare`) i 3 animacji Wahadła; po zgodzie status w manifeście placeholder → final.
-
-- P-053 · 2026-10-27 · Mechanik/Grafik (M8): Sala Prób pokazuje też Próby, dla których gracz nie zna jeszcze schematu (wiedza z góry). Rekomendacja: tak (panel wiedzy ma pokazywać pełną tablicę, motywuje do szukania schematów).
-- P-054 · 2026-10-27 · Projektant (M8): drugie źródło Klucza do Kaplicy - karta `key_chapel` rzadkości 7 (obok perku `chapel_key`, 60 Blizn). Rekomendacja: tak (spójne z podwójnym źródłem pozostałych kluczy, Q-039).
-- P-055 · 2026-10-27 · Projektant (M8): `maimed_profit` +0,2 piasku z Pokoju za oddaną część, 35 Blizn; wartości do przeróbki mechanik. Rekomendacja: tak.
-- P-056 · 2026-10-27 · Grafik (M8): plakietki kar na dole HUD i zakładka POMIESZCZENIA jako 5. przycisk sklepu (P-009 zakładał 2×2). Rekomendacja: tak, do przemyślenia przy przeróbce układu Piwnicy.
-
-- P-047 · 2026-10-24 · Autor (po teście #2): **Czas podczas decyzji (do przemyślenia w przyszłości).** Cytat: „będziemy musieli się zastanowić, czy czas nie powinien lecieć [podczas decyzji], bo tak może za wolno to lecieć, a tak gracz będzie musiał się postresować”. Dziś (P-001/D) piasek stoi przy decyzjach (Budowa, Koperta, Próba, wybór klasy). Opcje do rozważenia, **bez rekomendacji** (decyzja autora później):
-  - A: pauza jak dziś.
-  - B: piasek leci także podczas decyzji.
-  - C: piasek leci wolniej podczas decyzji (np. ×0,25-0,5).
-  - D: pauza tylko w Budowie i Kopercie; Próba i wybór klasy z czasem (presja).
-  - E: perk lub karta zmienia to zachowanie (np. „czas płynie w decyzjach” jako ryzyko za nagrodę).
-  Skutki: wszystkie pauzy idą przez `Hourglass.push_pause(reason)`, więc zmiana jest technicznie prosta (mnożnik tempa per powód pauzy zamiast zera). Wpływ na Q-034 (długość życia: dziś symulator 760 s vs cel 180-240 s) i ceny perków. Częściowo rozstrzygnięte przez D-051 (M6 Q2): gdy Spowiednik prowadzi Próbę, piasek leci; P-047 zostaje otwarte dla reszty decyzji (Budowa, Koperta, Próba bez Spowiednika, wybór klasy). KONCEPT mówi „piasek zatrzymuje się przy decyzjach” - zmiana wymagałaby aktualizacji KONCEPT §2 po decyzji.
-
-
-
-Agenci mogą pracować na rekomendacjach, ale muszą oznaczyć to w raporcie („zakładam P-001”).
-
-- P-058 · 2026-10-28 · Recenzent/Kustosz (M9): cień paneli w Theme może dawać kolory spoza palety (półprzezroczystość). Rekomendacja: tak, poprawić w Theme, jeśli zrzut z liczeniem kolorów to potwierdzi (do sprawdzenia przez Grafika, Q-067). Wymaga zgody, bo CLAUDE.md zakazuje zmian Theme.
-- P-059 · 2026-10-28 · Grafik (M9): kierunek HD 1920×1080 w systemie designu. Rekomendacja: wrócić przy przeróbce mechanik (D-071), bez zmian teraz.
-- P-060 · 2026-10-28 · Grafik (M9): ściemnianie tła szachownicą (dithering, bez półprzezroczystości) i suwaki głośności w BONE-SHADE. Rekomendacja: tak.
-- P-017 (uzupełnienie 2026-10-28): sprite demona w ofercie Gry z Demonem / menu a „Piła” (P-052, D-083 „jest ok”) – ponownie do oceny autora razem z P-017.
+Poniżej propozycje zebrane przy pivocie (rozjazdy w paczce). Żadna nie jest decyzją.
+
+### P-001 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Folder drzewka Maszyny
+Propozycja: `perki/00_zasady_projektowania_perkow.md` i `perki/02_drzewko_maszyny.md` mówią `data/machine_tree/`; `agenci/ZESPOL.md` i `kamienie_milowe/00_przeglad.md` – `data/upgrade_nodes/`.
+Opcje: A) `data/upgrade_nodes/` B) `data/machine_tree/` (rekomendacja: A, zgodnie z 00_przeglad; poprawić `perki/00`, `perki/02`)
+Dotyczy: perki/00, perki/02, ZESPOL, 00_przeglad, M10
+Status: otwarta
+
+### P-002 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Kto dopisuje do `data/assets.json`
+Propozycja: Grafik jest właścicielem; `perki/00` §3 każe projektantowi dopisywać wpisy `missing`; Animator dopisuje wpisy animacji.
+Opcje: A) plik współdzielony: Grafik właściciel, Projektant tylko nowe id ze statusem `missing`, Animator wpisy animacji B) tylko Grafik (rekomendacja: A)
+Dotyczy: ZESPOL (własność plików), perki/00 §3
+Status: otwarta
+
+### P-003 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Dane postaci: `data/characters/`
+Propozycja: ZESPOL daje `data/characters/` Mechanikowi, M11 mówi „projektant: 5 postaci jako dane”.
+Opcje: A) liczby boon/bane pisze Projektant w `data/characters/`, klasę `CharacterDef` Mechanik B) wszystko Mechanik (rekomendacja: A)
+Dotyczy: ZESPOL, M11
+Status: otwarta
+
+### P-004 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Generator `tools/data/gen_upgrade_nodes.py`
+Propozycja: M10 przypisuje go projektantowi, ale `tools/` należy do Reżysera.
+Opcje: A) Reżyser tworzy narzędzie, Projektant je uruchamia B) Projektant dostaje wyjątek we własności (rekomendacja: A)
+Dotyczy: M10, ZESPOL
+Status: otwarta
+
+### P-005 · 2026-10-31 · kustosz (zebrane z raportów agentów) · `hit_frame` i liczenie klatek animacji
+Propozycja: `grafika/05_animacje.md` §12 → `data/anim/<rzecz>.json`; M0 → meta `.tres`; Animator przyjął `data/assets.json` + meta `.tres`. Tabele w 05 liczą klatki od 1, `anim.py` od 0.
+Opcje: A) `assets.json` + meta `.tres`, w JSON liczenie od 0 (tabele w 05 opisać „od 1”) B) `data/anim/*.json` (rekomendacja: A)
+Dotyczy: grafika/05, M0, `tools/art/anim.py`
+Dodatkowo: M0:147 i M2:159 odwołują się do `docs/grafika/animacje.md`, a istnieje `grafika/05_animacje.md` (rekomendacja: rozszerzać `05_animacje.md`, bez nowego pliku).
+Status: otwarta
+
+### P-006 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Akcja pomocników: 8 czy 10 klatek
+Propozycja: `STYL_GRAFICZNY.md` §5.7: 8 klatek / hit 4; taśmy i `grafika/05_animacje.md`: 10 klatek / hit 5.
+Opcje: A) taśmy (10 klatek, hit 5) B) STYL (8/4) (rekomendacja: A; poprawić STYL – to plik autora)
+Dotyczy: STYL §5.7, grafika/05, assets
+Status: otwarta
+
+### P-007 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sekcja „Animacje” w systemie designu
+Propozycja: Sekcja nie istnieje; animacje są opisane w sekcjach tematycznych. ZESPOL i definicje agentów zakładają osobną sekcję/grupę Animations.
+Opcje: A) zostać przy sekcjach tematycznych i poprawić ZESPOL oraz definicje agentów B) założyć osobną sekcję (rekomendacja: A)
+Dotyczy: ZESPOL, `.claude/agents/animator.md`, grafik
+Status: otwarta
+
+### P-008 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Wzór statu
+Propozycja: M1: `base × Π mult + Σ add`; `perki/00` §5.3: `(base + Σ add) × (1 + Σ pct) × Π layer`.
+Opcje: A) wzór z `perki/00` §5.3 B) wzór z M1 (rekomendacja: A; poprawić M1)
+Dotyczy: M1, perki/00 §5.3, `StatLayer`
+Status: otwarta
+
+### P-009 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Nazwy typów efektów
+Propozycja: Kamienie: `stat_mod`, `add_sand_instant`, `event_hook`; `perki/00` §5.1: `add`, `mult`, `timed`, `trigger`.
+Opcje: A) ustala Mechanik w M0 przy zakładaniu `effects_catalog.json` (razem z Projektantem) i poprawia drugą stronę B) wybrać jeden zestaw teraz (rekomendacja: A)
+Dotyczy: M0, M5, M8, perki/00 §5.1
+Status: otwarta
+
+### P-010 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sygnatura `GameAPI.decide`
+Propozycja: `SLOWNIK.md` §10: `decide(action_id, args)`; M0: `decide(action: Dictionary)`.
+Opcje: A) wersja z M0, SLOWNIK do poprawy B) wersja ze SLOWNIKA (rekomendacja: A)
+Dotyczy: SLOWNIK §10, M0, CLAUDE.md
+Status: otwarta
+
+### P-011 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Stare nazwy autoloadów w `mechaniki/00` i `01`
+Propozycja: Występują `GameState`, `MetaState`, `Stats`, `Data` – nazwy zakazane w SLOWNIK §11.
+Opcje: A) zamienić na `Run`, `Meta`, `EffectSystem`/`StatLayer`, `DB` (rekomendacja: A; plik Mechanika – prośba Q-011 w KOLEJKA)
+Dotyczy: mechaniki/00, mechaniki/01, SLOWNIK §11
+Status: otwarta
+
+### P-012 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Pole `milestone` w `effects_catalog.json`
+Propozycja: Mechanik dodał pole do schematu, M0 go nie ma.
+Opcje: A) dodać do schematu w M0 B) pominąć (rekomendacja: A)
+Dotyczy: M0, effects_catalog
+Status: otwarta
+
+### P-013 · 2026-10-31 · kustosz (zebrane z raportów agentów) · „Krzywy Bęben” czy „Krzywa Kość”
+Propozycja: `mechaniki/11` i M9: Krzywy Bęben; `perki/03`: Krzywa Kość (Bęben wycofany z ekranem Hazard).
+Opcje: A) Krzywa Kość wszędzie B) Krzywy Bęben (rekomendacja: A)
+Dotyczy: mechaniki/11, M9, perki/03
+Status: otwarta
+
+### P-014 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Ruletka i zakłady w dokumentach
+Propozycja: `mechaniki/15` §7 i `agenci/Analityk – plan.md` nadal opisują Ruletkę i zakłady.
+Opcje: A) oznaczyć jako wycofane / POZA_MVP i przepisać wzmianki (plan Analityka: autor lub Reżyser; kopia w `zrodla/` zostaje) B) zostawić (rekomendacja: A)
+Dotyczy: mechaniki/15 §7, Analityk – plan.md
+Status: otwarta
+
+### P-015 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Własność `scripts/sim/`
+Propozycja: ZESPOL i `00_przeglad` §2 dają `scripts/sim/` Mechanikowi, M13 §5/§13 każe Analitykowi pisać boty w GDScript.
+Opcje: A) runner i `bot_base.gd` – Mechanik; boty strategii `bot_*.gd` – Analityk (od M2), bo to narzędzie pomiarowe, nie logika gry B) całość Mechanik (rekomendacja: A)
+Dotyczy: ZESPOL, 00_przeglad §2, M13
+Status: otwarta
+
+### P-016 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Tryb krwi w `Settings`
+Propozycja: `grafika/01_przeniesienie_do_godota.md` używa `Settings.gore_full: bool`, a `00_przeglad`, M0 i `mechaniki/13` – `Settings.blood_mode` (full/reduced).
+Opcje: A) `blood_mode` (full/reduced) B) `gore_full` (rekomendacja: A; poprawić grafika/01)
+Dotyczy: grafika/01, 00_przeglad, M0, mechaniki/13
+Status: otwarta
+
+### P-017 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Ścieżki scen ekranów
+Propozycja: `grafika/01` §6 podaje `scenes/counter/` itd.; `00_przeglad` §3.1 – `scenes/screens/<ekran>/`.
+Opcje: A) `scenes/screens/<ekran>/` B) osobne foldery per ekran (rekomendacja: A)
+Dotyczy: grafika/01 §6, 00_przeglad §3.1
+Status: otwarta
+
+### P-018 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Rozmiar NinePatch
+Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
+Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
+Dotyczy: M0, grafika/01, Theme
+Status: otwarta

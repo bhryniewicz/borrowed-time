@@ -1,5 +1,7 @@
 # Research – indeks
 
+> **Uwaga (pivot 31.10.2026):** raporty i karty sprzed 31.10 powstały dla **starego konceptu** (pułapki, 7 części, 640×360) i mogą być częściowo nieaktualne – w nowym kanonie jest jedna część (Złom), Maszyny, Full HD (zob. `../DECYZJE.md` §2.17 i §3). Czytać z tą poprawką; same raporty niezmienione.
+
 Prowadzi agent `badacz`. Karty gier w `gry/`, raporty tematyczne w `tematy/`.
 
 ## Karty gier

@@ -1,94 +1,101 @@
 ---
 name: pixel-art
-description: "Przewodnik pixel artu „Borrowed Time” – paleta 11 kolorów (D-003), zasady twarde ze STYL §3 (kontur 1 px VOID, ALARM tylko zagrożenie, piasek zawsze SAND, bez gradientów/AA), rozmiary sprite'ów z planszy, krew i tryb ograniczony, animacje, oraz workflow sprite'ów z siatki (tools/art/grid_to_png.py) z oglądaniem podglądu. Używaj przy każdej nowej lub poprawianej grafice."
+description: Rysowanie sprite'ów, ikon, kafli i plam krwi „Borrowed Time” w 17 tokenach palety Full HD – skale (świat ×3, Maszyny/pomocnicy/karty ×2, rekwizyty ×5), 14 twardych zasad, rampy materiałów, warianty _reduced, siatki art/src → PNG, podgląd i wpis w data/assets.json. Używaj przy każdej nowej lub poprawianej grafice.
 ---
 
 # Pixel art
 
-Źródło prawdy: `docs/STYL_GRAFICZNY.md` (§2 paleta, §3 zasady, §6 sprite'y, §7 elementy, §9 animacje) i plansze `design/styl/plansza/01–05`. Ten skill to skrót roboczy.
+Źródło prawdy: system designu (artefakt `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K`) opisany w `docs/grafika/00_styl_i_zasady.md` (paleta §1, mapowania §2, zasady §5, skale §6, wzory §7, rampy §8, ikony §10) i `04_assety.md` (istniejące assety, **DO NARYSOWANIA**). Ten skill to skrót roboczy.
 
-## Paleta (D-003) – tylko te kolory
+## Paleta – 17 tokenów (`docs/grafika/tokens.json`)
 
-| Nazwa w `art/palette.json` | Stała `Pal` | Hex | Rola |
+| Token | Litera siatki | Hex | Rola (skrót) |
 | --- | --- | --- | --- |
-| `void` | `VOID` | `#1b1a1d` | tło, **kontur 1 px każdego sprite'a**, twardy cień |
-| `void_2` | `VOID_2` | `#24232a` | wnętrza paneli, sloty, aktywna zakładka |
-| `ash` | `ASH` | `#353441` | panele, ściany piwnicy |
-| `ash_light` | `ASH_LIGHT` | `#4b4a5a` | metal pułapek, ramka Common, tekst nieaktywny |
-| `bone` | `BONE` | `#f3d8d8` | tekst główny, światło żarówki, maski ofiar |
-| `bone_shade` | `BONE_SHADE` | `#d8b5b5` | cień kości/skóry, ramka Epic |
-| `sand` | `SAND` | `#b18b8b` | **piasek = czas**, tekst drugorzędny, rdza, kurz |
-| `flesh_dark` | `FLESH_DARK` | `#8a6a6c` | ramka Uncommon, etykiety, wyłączone |
-| `alarm` | `ALARM` | `#ef1a1a` | **tylko zagrożenie**: alarm < 30 s, śmiertelne szanse, klątwy, Legendary |
-| `blood` | `BLOOD` | `#ac1717` | rozlana krew, przyciski kosztu |
-| `scab` | `SCAB` | `#6e1719` | zakrzepła krew, tło Klątwy/Paktu i części Legendary |
+| `void` | `V` | `#1b1a1d` | tło, **obrys 1 px każdego sprite'a**, dither przyciemniający |
+| `void-2` | `v` | `#24232a` | panele, kafle, karty, wnętrza |
+| `panel` | `A` | `#353441` | panele, cegły, żelazo (środek) |
+| `wall-seam` | `W` | `#2c2b37` | spoiny cegieł – **tylko tło** |
+| `pause-stripe` | `P` | `#201f24` | paski 45° pauzy – **tylko wzór tła** |
+| `ash-light` | `a` | `#4b4a5a` | najjaśniejsze żelazo, rzadkość 1, zablokowane |
+| `bone` | `B` | `#f3d8d8` | światło, kość, maski, blik |
+| `bone-shade` | `b` | `#d8b5b5` | cień kości, płótno, pergamin, Pokuta |
+| `flesh` | `F` | `#b18b8b` | **piasek = czas**, skóra, rdza, Próba |
+| `flesh-dark` | `f` | `#8a6a6c` | drewno (środek), worki, rzadkość 2 |
+| `alarm` | `R` | `#ef1a1a` | **tylko zagrożenie**, błysk krwi w efekcie, oczy Kata, Legendarne |
+| `blood` | `r` | `#ac1717` | świeża krew, Wyrok, rzadkość 5 |
+| `scab` | `D` | `#6e1719` | zaschnięta krew, najciemniejsze drewno, rzeczy trwałe |
+| `grace` | `G` | `#9ad37f` | **tylko łaska**: Spowiednik, kwas/gaz/prąd/kroplówka |
+| `grace-dark` | `g` | `#4f8a4c` | cień i opary łaski |
+| `ink` | `K` | `#000000` | krawędzie UI i twarde cienie (NinePatch) – **nie w sprite'ach świata, nie jako wypełnienie** |
+| `bulb-glow` | – | `rgba(243,216,216,0.08)` | poświata żarówki – jedyna alfa, rysowana w scenie, **nie w PNG** |
 
-Bez półprzezroczystości (alfa 0 albo 255). `#000` wyłącznie w Theme na cienie paneli UI – nie w sprite'ach. Harness (`grafika`) sprawdza każdy PNG. Rampa za krótka → najpierw dithering 2 kolorów; nowy kolor tylko przez propozycję w `docs/DECYZJE.md` i zgodę autora.
+PNG: alfa tylko 0 albo 255, kolory tylko z tokenów (harness `grafika` sprawdza każdy plik). Wyjątek alfy: przygaszone ikony niewyrytych perków robi scena (`modulate`), nie plik. Rampa za krótka → dither 2 tokenów; nowy kolor tylko przez propozycję w `docs/DECYZJE.md`.
 
-## Zasady twarde (STYL §3)
+## Rampy materiałów (§8)
 
-1. **ALARM tylko dla zagrożenia.** Krew rozlana = BLOOD i SCAB, nigdy ALARM.
-2. **Piasek zawsze SAND.** W alarmie piasek w klepsydrze → ALARM (sprite `hourglassAlarm`).
-3. **Kontur 1 px VOID** na każdym sprite'cie; linie wewnętrzne kolorem ciemniejszym od wypełnienia.
-4. **Bez gradientów, zaokrągleń, antyaliasingu.** Wzory (paski, kratka) pikselowo – tekstura albo shader z kwantyzacją.
-5. **Twardy cień** pod panelami i kartami: 2 px w prawo-dół w 640×360.
-6. **Plamy krwi zostają** do końca życia: warstwa `Decals`, `stain1–3`, losowy obrót 0/90/180/270° i odbicie.
-7. **Gore wprost, ale w pikselach**; tryb ograniczony – bez plam i rozprysków, śmierć kończy się wyciemnieniem.
-8. **Nie kopiujemy „Piły”** (lalka na rowerku, maska świni, „I want to play a game”).
-
-## Rozmiary (1 px sprite'a = 1 px gry, 640×360)
-
-| Element | Rozmiar | Źródło |
+| Materiał | Cień → światło | Blik |
 | --- | --- | --- |
-| Portret demona | 20×20, wyświetlany ×2 | `board/demon` |
-| Klepsydra HUD | 14×21 (+ alarm), ×2 w HUD | `board/hourglass*` |
-| Ikony zasobów (Dusze, Krew, Blizny, Lata) | 8–10 px | `board/soul`, `blood`, `scar`, `years` |
-| Części | 10–12 px w ramce rzadkości (`Pal.PART_FRAME`) | `board/spring`… |
-| Ofiary | 16×18 (twarz/maska/worek) | `board/victim*` |
-| Pomocnicy | 17×15, 16×14 | `board/kat`, `confessor` |
-| Pułapki | ~15–17 × 7–16 (czyste/użyte) | `board/pendulum*`, `trapdoor*`, `scale`, `drum` |
-| Plamy krwi | 8–10 px | `board/stain1–3` |
-| Ikona perka | 16×16 | `assets/sprites/icons/` |
-| Gniazdo (okno pułapki) | ok. 100×86 w panelu 112×128 | plansza 06 |
+| Żelazo, stal, nity | `void` → `void-2` → `panel` → `ash-light` | `flesh-dark` |
+| Drewno, lakier, skóra fartucha | `scab` → `flesh-dark` → `flesh` | `bone-shade` |
+| Piasek, kość, płótno, maska | `flesh` → `bone-shade` → `bone` | `bone` |
+| Krew | `scab` → `blood` (→ `alarm` tylko błysk efektu) | – |
+| Kwas, gaz, prąd, kroplówka | `grace-dark` → `grace` | – |
 
-Nowe sprite'y: wymiary podobne do istniejących z tej samej kategorii (STYL §6).
+Ofiary: skóra `flesh` z blikiem `bone-shade`, łachmany `bone-shade`, spodnie `panel`, worek `flesh-dark` zszyty `scab`, maska `bone`.
 
-## Styl
+## 14 twardych zasad (§5) – lista kontrolna przed oddaniem
 
-- **Kształt przed detalem:** test sylwetki – wypełnij jednym kolorem; nadal ma być wiadomo, co to jest.
-- **Światło:** żarówka u góry; góra obiektów jaśniejsza (BONE/BONE_SHADE/SAND), dół w ASH/VOID.
-- **Ofiary:** ludzkie sylwetki, twarze zakryte maską lub workiem (P-003).
-- **Tekst w grafice:** nie – napisy robi UI fontem (tłumaczenia).
-- Dithering oszczędnie: tylko duże przejścia.
+1. Obrys 1 px `void` (ofiara w Maszynie ma własny). 2. Światło z góry; Maszyny, obiekty Zaplecza, postacie i ikony z lewej-góry (lewa krawędź jaśniejsza), cień pod bryłą z ditheru. 3. Dither zamiast przezroczystości. 4. Bez zaokrągleń, gradientów, AA, rozmytych cieni – łuki schodkami. 5. Krew osobno (`BloodStain`), nigdy wtopiona w sprite; każdy krwawy element ma `_reduced`. 6. Ruch tylko klatkami (bez obrotu bitmapy, interpolacji). 7. Zieleń tylko łaska. 8. `alarm` tylko zagrożenie. 9. Tylko skale całkowite. 10. Rzadkości nie widać przed odsłonięciem. 11. Trzy drzewka = trzy materiały (metal / pergamin / skóra). 12. Bez znaków „Piły”. 13. Twarze ofiar zakryte lub uproszczone. 14. Tylko tokeny; materiał 4–6 odcieni z rampy.
 
-## Krew i tryb ograniczony (D-004)
+Do tego: tekstu w grafice nie rysujemy (napisy robi UI fontem – tłumaczenia); kształt przed detalem – test sylwetki jednym kolorem.
 
-- Element krwi = **osobny sprite/warstwa**, nigdy wtopiony w postać czy pułapkę (wyjątek: istniejące `*Used` z planszy – przy `blood_full == false` pokazujemy wersję czystą).
-- Przy `Settings.blood_full == false`: brak plam, rozprysków i cząsteczek krwi; animacja śmierci kończy się wyciemnieniem (STYL §3.7).
-- Nowe warianty: `<id>_gore.png` + `<id>_gore_reduced.png` (ciemna plama BLOOD/SCAB, bez fragmentów ciała), oba w manifeście.
+## Rozmiary i skale (piksele grafiki → skala w 1920×1080)
 
-## Animacje
+| Rzecz | Grafika | Skala |
+| --- | --- | --- |
+| Ofiary v3 | 24×36 (20×32 + obrys) | ×3 |
+| Rzadcy z poświatą | 36×52 | ×3 |
+| Maszyny HD seria B | płyta 48×48, zaczepienie = środek dolnej krawędzi (wiersz 45), widok 3/4 z góry | ×2 |
+| Kat / Spowiednik HD | postać 32×48 (kadr 53×74 / 26×64) | ×2 (okna ×3–×5) |
+| Karty Losu | 120×172, ilustracja 108×72 | ×2 |
+| Koperta | 64×44 na stole ×3 / 32×22 ikona ×2 | – |
+| Obiekty mapy Zaplecza | 48×48 | ×3 |
+| Kotły, piec, Trofea, towary Lady | 48×48 / ok. 10–17 px | ×5 |
+| Tła postaci i pomieszczeń | 640×360 / 472×320 | ×3 |
+| Plamy krwi `stain-*` | 8×6, 9×9, 10×6 | ×3 |
+| Ikony UI, premii, pomieszczeń, grzechów, Kajdan | 16×16 | ×2–×4 |
+| Ikony perków Drzewa Blizn | 24×24 | ×2 / ×3 |
+| Mini ikony kar HUD | 8×8 | ×2 |
+| Ikony zasobów | klepsydra 14×21, dusza 8×8, krew 8×10, blizna 10×9, lata 8×12 | ×2–×4 |
 
-Tempo i lista z STYL §9. Klatki w PNG poziomo, każda tej samej wielkości; manifest podaje `size` klatki i `frames`. Shake tylko o całe piksele; respektuj `Settings.reduce_motion`.
+Nowy sprite: wymiary jak istniejące z tej samej grupy (`04_assety.md`). Pełna tabela: §6.
+
+## Krew i tryb ograniczony (F4)
+
+- Plamy = osobny węzeł `BloodStain` (3 warianty), widoczny tylko przy `Settings.blood_mode == full`.
+- Krwawy sprite/animacja/ikona → para `<id>.png` + `<id>_reduced.png` (ten sam rozmiar, ruch i czasy; bez krwi, np. opatrunek, ciemniejsze tło, haki bez kropel). Obie w `data/assets.json`.
+- Animacje to zakres Animatora – Ty dostarczasz sprite statyczny i jego `_reduced`.
 
 ## Workflow
 
-1. **Brief elementu:** co, rozmiar, stany/animacje, tło, wariant gore? Najpierw obejrzyj odpowiednią planszę (Read).
+1. **Brief elementu:** co, rozmiar i skala, stany, tło, wariant `_reduced`? Sprawdź `04_assety.md` – może już jest w `docs/grafika/assets/` (bez `_archiwum_stare_wersje/`). Obejrzyj zrzut ekranu, na którym element stoi.
 2. **Miniatury:** 2–3 wersje `art/src/<id>_v1.json`… → `python3 tools/art/grid_to_png.py art/src/<id>_v1.json --preview 8`.
-3. **Obejrzyj podglądy** (`art/previews/<id>_v1_x8.png`) narzędziem Read: sylwetka, czytelność w 1×, kontur, zgodność z planszą.
-4. **Dopracuj** jedną → `art/src/<id>.json` z `out` w `assets/sprites/<kategoria>/<id>.png`.
-5. **Manifest:** wpis w `art/manifest.json` (`status: placeholder`, `source` = plik siatki).
+3. **Obejrzyj podglądy** (`art/previews/<id>_v1_x8.png`) narzędziem Read: sylwetka, czytelność w skali docelowej, obrys, światło, zgodność z grupą.
+4. **Dopracuj** jedną → `art/src/<id>.json` z `out` w `assets/sprites/<grupa>/<id>.png` (grupy: `cellar`, `machines`, `victims`, `helpers`, `ui`, `backroom`, `counter`, `cards`, `characters`, `trophies`, `gore`…).
+5. **Manifest:** wpis w `data/assets.json` (`id`, `file`, `size`, `scale`, `frames`, `category`, `status: "placeholder"`, `source` = siatka).
 6. **Harness:** `python3 tools/harness/harness.py grafika`.
-7. **Do autora:** podgląd; po akceptacji `status: final`. Pliki Aseprite: `art/aseprite/`, eksport PNG nadpisuje plik w `assets/`.
+7. **System designu:** siatka/asset do kategorii (skill `system-designu`), potem `ds_sync.py snapshot`.
+8. **Do autora:** podgląd; po akceptacji `status: "ok"`.
 
 ## Format siatki
 
 ```json
 {
-  "id": "icon_perk_zapas_piasku",
-  "out": "assets/sprites/icons/icon_perk_zapas_piasku.png",
-  "legend": {".": null, "V": "void", "A": "ash", "S": "sand", "B": "bone", "R": "blood"},
-  "frames": [["................", "...16 znaków..."], ["klatka 2…"]]
+  "id": "icon_sin_greed",
+  "out": "assets/sprites/ui/icon_sin_greed.png",
+  "legend": {".": null, "V": "void", "v": "void-2", "F": "flesh", "b": "bone-shade", "B": "bone"},
+  "frames": [["................", "...16 znaków..."]]
 }
 ```
-Każdy wiersz tej samej długości; każda klatka tej samej liczby wierszy; `.` = przezroczyste; nazwy kolorów z tabeli wyżej.
+
+Wartości `legend` = nazwy tokenów z `tokens.json` (litery z tabeli wyżej; `V v A a B b F f R r D` = `PALETTE` w `bundle.js` systemu, litery `G g W P K` sprawdź w bundlu przy pierwszej synchronizacji i ujednolić). Każdy wiersz tej samej długości, każda klatka tej samej liczby wierszy, klatki obok siebie w poziomie, `.` = przezroczyste.

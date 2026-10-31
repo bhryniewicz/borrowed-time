@@ -1,126 +1,108 @@
 ---
 name: projekt-perkow
-description: "Proces wymyślania i zapisywania zawartości ulepszeń „Borrowed Time” – perki za Blizny (7 gałęzi × 3 tiery), Karty Losu (7 typów, rzadkość 1–7, Koperty), poziomy Schematów. Zasady dobrego perka, archetypy, checklista odsiewu, koszty, schematy zasobów .tres (PerkDef, FateCardDef, EnvelopeDef, SchematicDef), teksty PL/EN, format raportu. Używaj przy każdym tworzeniu, przeglądzie lub balansie perków i kart."
+description: "Proces projektowania i zapisywania zawartości ulepszeń „Borrowed Time” – Drzewo Blizn (34 perki, 6 gałęzi × 4 + zbiegi + Pakty + Druga Szansa), drzewko Maszyny (70 zębatek DRIVE/SPRING/HOOK/FLOOR za piasek), Łaski/Pakty/Kajdany, 5 Kopert i 48 Kart Losu, cele i ceny Schematów. Zasady dobrej pozycji, archetypy, checklista odsiewu z docs/perki/00, formaty .tres (PerkDef, MachineNodeDef, FateCardDef, EnvelopeDef, ShackleDef, SchematicDef), teksty EN + PL, raport. Używaj przy każdym tworzeniu, przepisywaniu lub przeglądzie tej zawartości."
 ---
 
 # Projektowanie perków i zawartości
 
-Źródła: `docs/KONCEPT.md` §7–10, `docs/PLAN_IMPLEMENTACJI.md` §1 (klasy) i AC kamieni M4/M5, szkic `docs/perki/2026-10-21-szkic-z-paczki-agentow.md`.
+Kanon: `docs/DECYZJE.md` (wygrywa ze wszystkim). Zasady, rejestr statów, katalog efektów, wzór składania i formaty: `docs/perki/00_zasady_projektowania_perkow.md`. Treść warstw: `docs/perki/01_drzewo_blizn.md`, `02_drzewko_maszyny.md`, `03_laski_pakty_i_modyfikatory.md`, `docs/mechaniki/10_koperty_i_karty.md`, `09_schematy.md`. Klasy: `docs/kamienie_milowe/00_przeglad.md` §3.4. Odłożone: `docs/POZA_MVP.md`. Ten skill **nie powtarza zasad gry** – gdy czegoś potrzebujesz, czytasz te pliki.
 
-## Co jest zawartością (Twoje), a co mechaniką (nie Twoje)
+Szablony `.tres` i nazewnictwo kluczy: `szablony.md` (obok).
 
-| Zawartość – projektujesz | Mechanika – zamawiasz u Mechanika |
+## Zawartość (Twoje) a zasady (nie Twoje)
+
+| Projektujesz | Zamawiasz u Mechanika (KOLEJKA) |
 | --- | --- |
-| „+30 s piasku na start” | Czy `start_sand` istnieje jako pole `Balance` |
-| Perk „+1 miejsce na pomocnika” | Pole `helper_slots` w `Balance` i jego obsługa |
-| Karta „Przez 20 s klepsydra leci 2× szybciej” | Efekt `SandSpeedMult` (podklasa `CardEffect`) |
-| Poziomy Wahadła I–III (koszt, trwałość, nagroda) | Jak działa pułapka typu Wyrok |
+| „+0:30 piasku na start” (Sand Reserve) | czy `start_sand` jest w `data/stats.json` |
+| zębatka „SPEED −3%” na torze DRIVE / 1 | stat `machine_cycle_mult`, jego `min` i obsługę w `UpgradeTreeSystem` |
+| karta „Następne 3 Próby −20 pkt” | typ efektu `charges` i zdarzenie `trial_resolved` w `effects_catalog.json` |
+| cel tier II = 30 ofiar w rodzinie, cena schematu | jak działa Stół kreślarski i oferta demona |
+| liczby modyfikatora postaci | plik `data/characters/` (należy do Mechanika) |
 
-## Zasady dobrego perka w tej grze
+## Trzy warstwy – czym się różnią
 
-1. **Zmienia decyzję albo otwiera styl gry.** Najlepsze perki sprawiają, że gracz gra inaczej (styl Katów, Spowiedników, hazardzista). Czyste „+X%” są potrzebne, ale jako kręgosłup, nie jako cała gałąź.
-2. **Fantazja z klimatu.** Nazwa i opis z piwnicy demona: piasek, szkło klepsydry, łańcuchy, rdza, krew, pakty, blizny. Bez języka korporacyjnego („efektywność”, „bonus do produktywności”).
-3. **Jedno zdanie z liczbą.** Opis mieści się w jednym zdaniu i podaje konkret: „+1 Gniazdo i +1 miejsce w kolejce”. Bez „trochę”, „nieco”.
-4. **Czytelny koszt alternatywny.** Gracz zawsze wybiera między kilkoma zakupami; żaden nie powinien być oczywisty po 5. życiu.
-5. **Kompromisy są dozwolone i dobre.** Głodny Demon: więcej ofiar, gorsza cena Duszy. Kompromis musi być widoczny w opisie.
-6. **Uczciwy hazard.** Ulepszenia hazardu zwiększają szczęście w granicach statów (stat kursów ma twardy limit w `Balance`, np. max +0,25); nic nie gwarantuje wygranej ani nie ukrywa szans.
-7. **Szanuj obie ścieżki.** Na każde 2 perki wzmacniające zabijanie przypada przynajmniej 1 wzmacniający ocalanie (i odwrotnie). Nastrój Demona jest od tego, żeby skrajności kosztowały.
-8. **Meta ostrożnie.** Perki na Blizny (`scar_mult`) przyspieszają wszystko – mało poziomów, wysoka cena.
+| | Drzewo Blizn | Drzewko Maszyny | Łaski / Pakty / Kajdany / karty |
+| --- | --- | --- | --- |
+| Waluta | Blizny (między życiami) | piasek (w życiu, pauza) | Krew / Dusze / piasek / Lata |
+| Trwałość | na zawsze; reset darmowy, pełny zwrot | na to życie, bez zwrotu | Łaska: do końca życia; boon: na czas / N zdarzeń; Pakt z karty: daje, potem krótko zabiera; Kajdany: do końca życia |
+| Rola | **start i mnożniki** (zasoby, miejsca, flagi) | **jak Maszyny pracują** – tylko premie liczbowe, rosnące z odległością od napędu (D3) | krótkie decyzje w życiu, hazard, kara za styl (Kajdany) |
+| Cena | `base_cost + liczba wyrytych` | `10 × 1,6^k` zaokr. do 5; NOTABLE 120, KEYSTONE 300 (ROBOCZE) | wg `mechaniki/10`, `11` |
+| Struktura | 6 gałęzi × I–IV, zbieg = III obu sąsiednich, Pakt = IV trzech sąsiednich, Druga Szansa = 2 dowolne Pakty | 4 gałęzie × 3 tory, sąsiedztwo po rurach | 11 rodzajów kart, rzadkość 1–7 |
 
-## Archetypy (żeby nie powtarzać „+10%”)
+Schematy (jakie Maszyny wolno budować) to osobna rzecz: perk **nigdy** nie odblokowuje schematu na start (S5) – może dać kryształ, spełnić cel tier II, obniżyć cenę.
 
-| Archetyp | Przykład | Typowy zapis |
+Zmiana struktury (nowa gałąź, inna liczba poziomów, nowy rodzaj karty, nowa Koperta) = pytanie do autora przez Reżysera.
+
+## Zasady dobrej pozycji
+
+1. **Zmienia decyzję albo otwiera styl.** Krwawy run, duszny run, hazardzista, automatyzacja pomocnikami. Czyste „+X%” to kręgosłup, nie cała gałąź.
+2. **Fantazja z piwnicy demona:** piasek, szkło, łańcuchy, rdza, krew, pakty, blizny, zębatki. Bez języka korporacyjnego.
+3. **Jedno zdanie z liczbą i jednostką** (EN i PL). Bez „trochę”, „nieco”.
+4. **Czytelny koszt alternatywny** – żaden zakup nie jest oczywisty po 5. życiu.
+5. **Kompromis widoczny w opisie** (Pakty: cena zawsze wypisana).
+6. **Uczciwość (F9):** liczba w UI = liczba w kodzie; capy (`trial_survive_cap` 0.95, `survivor_chance_cap` 0.90) nietykalne. Koperty: zawartość i szanse ukryte z założenia (E2), ale cena zawsze jawna.
+7. **Obie ścieżki:** na 2 pozycje pod Krew ≥ 1 pod Dusze i odwrotnie.
+8. **Meta ostrożnie:** `scars_mult` – brak w MVP.
+
+## Archetypy
+
+| Archetyp | Przykład | Efekt z katalogu |
 | --- | --- | --- |
-| Kręgosłup | Zapas piasku | `modifiers = {"start_sand": {"add": 30}}` |
-| Skala | Kolejne gniazdo | `start_nests` +1 i coś, co je zapełnia (`queue_size`, tempo ofiar) |
-| Kompromis | Głodny demon | dwa modyfikatory, jeden ujemny |
-| Odblokowanie | Klucz do Warsztatu | pole klucza/flagi w `PerkDef` (ustala Mechanik) |
-| Wiedza | Widoczny grzech | flaga (ustala Mechanik) |
-| Hazard | Lepsze kursy w Zakładzie | stat z twardym limitem |
-
-## Drzewko (KONCEPT §10, PLAN M5)
-
-7 gałęzi × 3 tiery: `HOURGLASS`, `TRAPS`, `VICTIMS`, `HELPERS`, `ENVELOPES`, `GAMBLE`, `KEYS`. Tier 2 wymaga tieru 1 tej gałęzi, tier 3 – tieru 2. Zmiana struktury (nowa gałąź, więcej tierów, perki wielopoziomowe) = pytanie do autora przez Reżysera.
+| Kręgosłup | Sand Reserve | `add` |
+| Skala | Fifth Slot, Longer Queue (+1 pierścień) | `add` na liczbę miejsc |
+| Start | Scrap Stash, Quartz Seed | `grant_on_life_start` |
+| Odblokowanie | Chapel Key, Master's Workshop | `flag` |
+| Ratunek | Borrowed Minute | `once_per_life` |
+| Kompromis | Pakty Drzewa, karty `pact` | dwa efekty, jeden ujemny / `delayed` |
+| Synergia | Clockwork Heart | `trigger` |
+| Chwila | Naoliwione Tryby, Łut Szczęścia | `timed`, `charges` |
 
 ## Proces
 
-1. **Diagnoza luki.** `python3 tools/harness/balance_sim.py --lives 20` (gdy działa). Szukaj: zastoju (życia bez zakupu), pustych gałęzi, fazy bez ciekawych wyborów, stylu z konceptu bez wsparcia. Zapisz lukę jednym zdaniem.
-2. **Kandydaci (8–12).** Tabela: nazwa, gałąź/typ, archetyp, fantazja (pół zdania), efekt (skrótem), koszt, ryzyko.
-3. **Odsiew** według checklisty. Odrzucone zostaw w `docs/perki/<data>-<temat>.md` z powodem.
-4. **Wybór** i uzasadnienie jednym zdaniem.
-5. **Zapis danych.** `.tres` (schematy niżej) + `localization/strings.csv` (PL, EN) + ikony: puste pole + wpis `missing` w `art/manifest.json` + jedna zbiorcza prośba do Grafika w `docs/KOLEJKA.md`.
-6. **Weryfikacja.** `python3 tools/harness/harness.py dane` (musi być OK) i `sym`.
-7. **Raport.**
+1. **Diagnoza luki.** Raport Analityka (`sim/wyniki/`, `docs/balans/`), `KOLEJKA.md`, puste fazy (życie 1–3 / 4–10 / 10+; minuta 0–5 / 5–15 / 15+), styl bez wsparcia. Jedno zdanie.
+2. **Kandydaci 8–12:** nazwa EN, warstwa/gałąź, archetyp, fantazja (pół zdania), efekt (stat + wartość), koszt, faza, ryzyko.
+3. **Odsiew** checklistą niżej. Odrzuceni → `docs/perki/<data>-<temat>.md` z powodem.
+4. **Wybór 2–4** z uzasadnieniem jednym zdaniem. > 5 pozycji albo nowa gałąź → tabela dla autora przed zapisem.
+5. **Zapis:** `.tres` (`szablony.md`) + `locale/strings.csv` (EN, PL) + ikony (`missing` w `data/assets.json`, zbiorcza prośba do Grafika) + wiersze w tabelach `docs/perki/`.
+6. **Weryfikacja:** `python3 tools/harness/harness.py dane` – musi być OK.
+7. **Symulacja:** prośba do Analityka w `KOLEJKA.md` (scenariusz z nadpisaniem, A2). Sam nie uruchamiasz modelu balansu.
+8. **Raport** (format niżej).
 
-## Checklista odsiewu
+**Wyjątki:** D17b/D17c – 4 wolne węzły Drzewa Blizn zapisujesz od razu (kroki 2–4 robisz w głowie, zapisujesz tylko wynik i odrzuconych w `docs/perki/`). Przepisywanie gotowego katalogu (34 perki, 48 kart, 70 zębatek, Kajdany) – bez kandydatów, wierne `docs/`.
 
-- [ ] Da się go złożyć z pól `Balance` (`STATY.md`) i efektów z `EFEKTY.md` (albo jest prośba w kolejce).
-- [ ] Nie dubluje istniejącego perka pod inną nazwą.
-- [ ] Opis ma jedno zdanie i liczbę.
-- [ ] Ma sens w konkretnej fazie gry (wpisz, w której).
-- [ ] Nie robi z hazardu pewniaka, nie ukrywa szans.
-- [ ] Nie łamie zasady „Śmierć to postęp”.
-- [ ] Symulator: perk nie daje >60% dłuższego życia; jeśli 0% – wiesz dlaczego.
-- [ ] Nazwa nie koliduje ze słownikiem i nie kopiuje „Piły”.
+## Checklista odsiewu (`perki/00` §3)
 
-## Koszty (Blizny, ROBOCZE)
+- [ ] Składa się z efektów z `effects_catalog.json`, zmienia tylko staty z `stats.json` (brak → prośba `planned`, status `waiting_for_effect`).
+- [ ] Nie dubluje istniejącego perka, zębatki, karty ani Łaski (sprawdź `perki/03`).
+- [ ] Opis: jedno zdanie, liczba, jednostka – EN i PL.
+- [ ] Ma sens w konkretnej fazie gry (wpisz ją w `design_note`).
+- [ ] Hazard: nie rusza capów, nie ukrywa szans Prób, nie robi pewniaka.
+- [ ] Nie odwołuje się do rzeczy wycofanych (`DECYZJE.md` §3, §5, `POZA_MVP.md`): zakłady, Ruletka, Cela, Nawrócenie, wytrzymałość, Mechanizm, plamy do zbierania, Lakowa, Kronika, Karta Schematu.
+- [ ] Nie odblokowuje schematu na start (S5).
+- [ ] Symulacja: poziom 1 nie wydłuża życia > 60%; 0% → wiesz dlaczego.
+- [ ] Nazwa nie koliduje ze `SLOWNIK.md`, nie kopiuje „Piły”, nie jest korporacyjna.
+- [ ] Liczba robocza / dotyczy decyzji D → `# ROBOCZE` + wpis w `KOLEJKA.md`.
 
-| Tier | Koszt | Uwagi |
-| --- | --- | --- |
-| 1 | 3–8 | pierwszy zakup po życiu 1 |
-| 2 | 10–25 | |
-| 3 | 30–60 | klucze i meta (`scar_mult`) na górze widełek |
+## Zasady kart i Kopert (skrót – pełne w `mechaniki/10`)
 
-Odniesienie: cel PLAN M9 – życie 1 ≈ 3–4 min, życie 10 ≈ 10–15 min, 100 lat ≈ 6–10 h gry.
-
-## Schematy zasobów
-
-Pola klas ustala Mechanik (PLAN §1); sprawdź aktualną klasę w `scripts/resources/` przed zapisem. Minimum:
-
-```
-[gd_resource type="Resource" script_class="PerkDef" load_steps=3 format=3]
-
-[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/icon_perk_zapas_piasku.png" id="2"]
-
-[resource]
-script = ExtResource("1")
-id = &"spare_sand"
-name_key = "PERK_SPARE_SAND_NAME"
-desc_key = "PERK_SPARE_SAND_DESC"
-icon = ExtResource("2")
-branch = 0
-tier = 1
-cost_scars = 4
-modifiers = {"start_sand": {"add": 30.0}}
-```
-
-- `PerkDef`: `id`, `name_key`, `desc_key`, `icon`, `branch`, `tier`, `cost_scars`, `modifiers` (pole `Balance` → `{"add": x}` / `{"mult": y}`).
-- `FateCardDef`: `id`, `name_key`, `desc_key`, `icon`, `type` (TIME, PARTS, SCHEMATIC, VICTIM, CURSE, PACT, KEY), `rarity` 1–7, `timing` (INSTANT/HAND/PERMANENT), `effect: CardEffect` (sub_resource).
-- `EnvelopeDef`: `id`, `name_key`, `price_type` (BLOOD/SAND/EVENT), `price`, `card_count`, `rarity_weights` (7 liczb), `allowed_types`.
-- `SchematicDef`: `id`, `trap: TrapDef`, `level` 1–3, `parts` (part_id → ilość), `sand_cost`, `durability_bonus`, `yield_mult`.
-- Id w danych po angielsku, snake_case (konwencja kodu); polska nazwa tylko w `strings.csv`.
-
-## Zasady kart
-
-- Rzadkość 1–7 (P-005): ramki `Pal.FATE_FRAME`, rzadkość 7 z `demonic_holo`. Rzadkie karty „opowiadają historię”, pospolite – drobne i częste.
-- Klątwy: ok. 15–25% kart w Szarej i Czerwonej Kopercie; Czarna – skrajna w obie strony. AC M4: klątwa „2× FALL” podwaja tempo piasku na 20 s.
-- Karta HAND musi dawać wybór „kiedy”, inaczej INSTANT.
-- Kronika: komplety rodzajów dają bonus – sprawdź, do którego kompletu należy nowa karta.
+- 5 Kopert: `grey`, `red`, `ash` (1 z 3, klauzule), `black` (1 w ciemno), `fine_print` (demon, SIGN/REFUSE). 48 kart: 36 dobrych, 12 złych; 11 rodzajów (`time`, `parts`, `crystal`, `currency`, `boon`, `blessing`, `summon`, `pact`, `key`, `years`, `curse`).
+- Timing: `instant`, `hand` (tylko `summon` i `pact`), `life` (tylko Łaski, max 2 sztuki każdej).
+- Każda para (Koperta, rzadkość z wagą > 0) ma ≥ 1 kartę w puli (`pool_tags`); inaczej fallback w dół – pilnujesz w `docs/perki/`.
+- Złe karty: jednorazowo albo ≤ 1:00, floor 0:05, nigdy Kajdany.
 
 ## Teksty
 
-- `localization/strings.csv`: `KLUCZ,pl,en`. Tekst z przecinkiem w cudzysłowie.
-- PL: krótko, liczby cyframi, jednostki „s”, „min”, „%”. EN: naturalnie, ta sama liczba.
-- Nazwy na kartach/przyciskach Silkscreen WIELKIMI LITERAMI – pilnuj długości (panel ma ok. 100–140 px).
+- `locale/strings.csv`, kolumny `key,en,pl`; tekst z przecinkiem w cudzysłowie.
+- EN to tekst na ekranie (z katalogów w `docs/`); PL – tłumaczenie, ta sama liczba. Liczby cyframi, czas `0:30`, `%`, `pkt`.
+- Nazwy na kartach, zębatkach i węzłach – Silkscreen WIELKIMI LITERAMI; pilnuj długości (karta 240 px, tooltip 520 px).
 
 ## Raport
 
 ```
-| id | nazwa | gałąź/typ | efekt | koszt | życie / Blizny (sym) |
-|----|-------|-----------|-------|-------|----------------------|
-Luka, którą to łata: …
-Ostrzeżenia harnessu: …
-Prośby: Q-…
+| id | nazwa EN / PL | warstwa · gałąź/typ | efekt | koszt | status efektu | symulacja |
+|----|---------------|---------------------|-------|-------|---------------|-----------|
+Luka: …
+Harness dane: …
+Prośby: Q-… (Mechanik / Grafik / Analityk / Kustosz)
 Pytania do autora: …
 ```

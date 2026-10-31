@@ -1,0 +1,1061 @@
+{
+ "note": "Atlasy Kopert i Kart Losu HD. Wartości: [x, y, w, h] w pikselach grafiki (skala 1). Klucz z „:n” = taśma n klatek w poziomie (klatka = w/n). W grze ×2 (karty, ilustracje, ikony) albo ×3 (Koperty na stole).",
+ "cards": [
+  {
+   "id": "a_few_grains",
+   "name": "A FEW GRAINS",
+   "kind": "time",
+   "rarity": 1,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "handful_of_sand",
+   "name": "HANDFUL OF SAND",
+   "kind": "time",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "borrowed_hour",
+   "name": "BORROWED HOUR",
+   "kind": "time",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "stilled_glass",
+   "name": "STILLED GLASS",
+   "kind": "time",
+   "rarity": 6,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "scrap",
+   "name": "SCRAP",
+   "kind": "parts",
+   "rarity": 1,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "scrap_heap",
+   "name": "SCRAP HEAP",
+   "kind": "parts",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "mechanism",
+   "name": "MECHANISM",
+   "kind": "parts",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "tinkers_crate",
+   "name": "TINKER'S CRATE",
+   "kind": "parts",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "quartz",
+   "name": "QUARTZ",
+   "kind": "crystal",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "garnet",
+   "name": "GARNET",
+   "kind": "crystal",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "onyx",
+   "name": "ONYX",
+   "kind": "crystal",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "opal",
+   "name": "OPAL",
+   "kind": "crystal",
+   "rarity": 6,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "blood_rush",
+   "name": "BLOOD RUSH",
+   "kind": "currency",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "tithe",
+   "name": "TITHE",
+   "kind": "currency",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "oiled_gears",
+   "name": "OILED GEARS",
+   "kind": "boon",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "full_hands",
+   "name": "FULL HANDS",
+   "kind": "boon",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "stroke_of_luck",
+   "name": "STROKE OF LUCK",
+   "kind": "boon",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "butchers_hook",
+   "name": "BUTCHER'S HOOK",
+   "kind": "boon",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "whetstone",
+   "name": "WHETSTONE",
+   "kind": "boon",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "hot_streak",
+   "name": "HOT STREAK",
+   "kind": "boon",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "quiet_sand",
+   "name": "QUIET SAND",
+   "kind": "blessing",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "candour",
+   "name": "CANDOUR",
+   "kind": "blessing",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "warm_cell",
+   "name": "WARM CELL",
+   "kind": "blessing",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "mercy_of_trials",
+   "name": "MERCY OF TRIALS",
+   "kind": "blessing",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "mourning_veil",
+   "name": "MOURNING VEIL",
+   "kind": "blessing",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "atonement",
+   "name": "ATONEMENT",
+   "kind": "blessing",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "shuffle_the_line",
+   "name": "SHUFFLE THE LINE",
+   "kind": "summon",
+   "rarity": 2,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "call_the_wicked",
+   "name": "CALL THE WICKED",
+   "kind": "summon",
+   "rarity": 3,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "call_the_innocent",
+   "name": "CALL THE INNOCENT",
+   "kind": "summon",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "two_faced_coin",
+   "name": "TWO-FACED COIN",
+   "kind": "pact",
+   "rarity": 4,
+   "bad": false,
+   "anim": false
+  },
+  {
+   "id": "last_trial",
+   "name": "LAST TRIAL",
+   "kind": "pact",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "blood_bond",
+   "name": "BLOOD BOND",
+   "kind": "pact",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "demons_loan",
+   "name": "DEMON'S LOAN",
+   "kind": "pact",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "the_key",
+   "name": "THE KEY",
+   "kind": "key",
+   "rarity": 7,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "year_reclaimed",
+   "name": "YEAR RECLAIMED",
+   "kind": "years",
+   "rarity": 5,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "decade_returned",
+   "name": "DECADE RETURNED",
+   "kind": "years",
+   "rarity": 7,
+   "bad": false,
+   "anim": true
+  },
+  {
+   "id": "loose_sand",
+   "name": "LOOSE SAND",
+   "kind": "curse",
+   "rarity": 1,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "jammed",
+   "name": "JAMMED",
+   "kind": "curse",
+   "rarity": 2,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "usury",
+   "name": "USURY",
+   "kind": "curse",
+   "rarity": 3,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "haste",
+   "name": "HASTE",
+   "kind": "curse",
+   "rarity": 3,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "hardened_hearts",
+   "name": "HARDENED HEARTS",
+   "kind": "curse",
+   "rarity": 3,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "snuffed_candle",
+   "name": "SNUFFED CANDLE",
+   "kind": "curse",
+   "rarity": 4,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "clotting",
+   "name": "CLOTTING",
+   "kind": "curse",
+   "rarity": 4,
+   "bad": true,
+   "anim": false
+  },
+  {
+   "id": "brittle_crystal",
+   "name": "BRITTLE CRYSTAL",
+   "kind": "curse",
+   "rarity": 5,
+   "bad": true,
+   "anim": true
+  },
+  {
+   "id": "demons_hunger",
+   "name": "DEMON'S HUNGER",
+   "kind": "curse",
+   "rarity": 5,
+   "bad": true,
+   "anim": true
+  },
+  {
+   "id": "lost_year",
+   "name": "LOST YEAR",
+   "kind": "years",
+   "rarity": 5,
+   "bad": true,
+   "anim": true
+  },
+  {
+   "id": "torn_down",
+   "name": "TORN DOWN",
+   "kind": "curse",
+   "rarity": 6,
+   "bad": true,
+   "anim": true
+  },
+  {
+   "id": "demon_remembers",
+   "name": "DEMON REMEMBERS",
+   "kind": "curse",
+   "rarity": 6,
+   "bad": true,
+   "anim": true
+  }
+ ],
+ "atlases": {
+  "cards_art.png": {
+   "a_few_grains": [
+    0,
+    0,
+    108,
+    72
+   ],
+   "handful_of_sand": [
+    110,
+    0,
+    108,
+    72
+   ],
+   "borrowed_hour": [
+    220,
+    0,
+    108,
+    72
+   ],
+   "stilled_glass": [
+    330,
+    0,
+    108,
+    72
+   ],
+   "scrap": [
+    440,
+    0,
+    108,
+    72
+   ],
+   "scrap_heap": [
+    550,
+    0,
+    108,
+    72
+   ],
+   "mechanism": [
+    660,
+    0,
+    108,
+    72
+   ],
+   "tinkers_crate": [
+    770,
+    0,
+    108,
+    72
+   ],
+   "quartz": [
+    0,
+    74,
+    108,
+    72
+   ],
+   "garnet": [
+    110,
+    74,
+    108,
+    72
+   ],
+   "onyx": [
+    220,
+    74,
+    108,
+    72
+   ],
+   "opal": [
+    330,
+    74,
+    108,
+    72
+   ],
+   "blood_rush": [
+    440,
+    74,
+    108,
+    72
+   ],
+   "tithe": [
+    550,
+    74,
+    108,
+    72
+   ],
+   "oiled_gears": [
+    660,
+    74,
+    108,
+    72
+   ],
+   "full_hands": [
+    770,
+    74,
+    108,
+    72
+   ],
+   "stroke_of_luck": [
+    0,
+    148,
+    108,
+    72
+   ],
+   "butchers_hook": [
+    110,
+    148,
+    108,
+    72
+   ],
+   "whetstone": [
+    220,
+    148,
+    108,
+    72
+   ],
+   "hot_streak": [
+    330,
+    148,
+    108,
+    72
+   ],
+   "quiet_sand": [
+    440,
+    148,
+    108,
+    72
+   ],
+   "candour": [
+    550,
+    148,
+    108,
+    72
+   ],
+   "warm_cell": [
+    660,
+    148,
+    108,
+    72
+   ],
+   "mercy_of_trials": [
+    770,
+    148,
+    108,
+    72
+   ],
+   "mourning_veil": [
+    0,
+    222,
+    108,
+    72
+   ],
+   "atonement": [
+    110,
+    222,
+    108,
+    72
+   ],
+   "shuffle_the_line": [
+    220,
+    222,
+    108,
+    72
+   ],
+   "call_the_wicked": [
+    330,
+    222,
+    108,
+    72
+   ],
+   "call_the_innocent": [
+    440,
+    222,
+    108,
+    72
+   ],
+   "two_faced_coin": [
+    550,
+    222,
+    108,
+    72
+   ],
+   "last_trial": [
+    660,
+    222,
+    108,
+    72
+   ],
+   "blood_bond": [
+    770,
+    222,
+    108,
+    72
+   ],
+   "demons_loan": [
+    0,
+    296,
+    108,
+    72
+   ],
+   "the_key": [
+    110,
+    296,
+    108,
+    72
+   ],
+   "year_reclaimed": [
+    220,
+    296,
+    108,
+    72
+   ],
+   "decade_returned": [
+    330,
+    296,
+    108,
+    72
+   ],
+   "loose_sand": [
+    440,
+    296,
+    108,
+    72
+   ],
+   "jammed": [
+    550,
+    296,
+    108,
+    72
+   ],
+   "usury": [
+    660,
+    296,
+    108,
+    72
+   ],
+   "haste": [
+    770,
+    296,
+    108,
+    72
+   ],
+   "hardened_hearts": [
+    0,
+    370,
+    108,
+    72
+   ],
+   "snuffed_candle": [
+    110,
+    370,
+    108,
+    72
+   ],
+   "clotting": [
+    220,
+    370,
+    108,
+    72
+   ],
+   "brittle_crystal": [
+    330,
+    370,
+    108,
+    72
+   ],
+   "demons_hunger": [
+    440,
+    370,
+    108,
+    72
+   ],
+   "lost_year": [
+    550,
+    370,
+    108,
+    72
+   ],
+   "torn_down": [
+    660,
+    370,
+    108,
+    72
+   ],
+   "demon_remembers": [
+    770,
+    370,
+    108,
+    72
+   ]
+  },
+  "cards_art_anim.png": {
+   "borrowed_hour:8": [
+    0,
+    0,
+    864,
+    72
+   ],
+   "stilled_glass:8": [
+    0,
+    74,
+    864,
+    72
+   ],
+   "onyx:8": [
+    0,
+    148,
+    864,
+    72
+   ],
+   "opal:8": [
+    0,
+    222,
+    864,
+    72
+   ],
+   "atonement:8": [
+    0,
+    296,
+    864,
+    72
+   ],
+   "last_trial:8": [
+    0,
+    370,
+    864,
+    72
+   ],
+   "blood_bond:8": [
+    0,
+    444,
+    864,
+    72
+   ],
+   "demons_loan:8": [
+    0,
+    518,
+    864,
+    72
+   ],
+   "the_key:8": [
+    0,
+    592,
+    864,
+    72
+   ],
+   "year_reclaimed:8": [
+    0,
+    666,
+    864,
+    72
+   ],
+   "decade_returned:8": [
+    0,
+    740,
+    864,
+    72
+   ],
+   "brittle_crystal:8": [
+    0,
+    814,
+    864,
+    72
+   ],
+   "demons_hunger:8": [
+    0,
+    888,
+    864,
+    72
+   ],
+   "lost_year:8": [
+    0,
+    962,
+    864,
+    72
+   ],
+   "torn_down:8": [
+    0,
+    1036,
+    864,
+    72
+   ],
+   "demon_remembers:8": [
+    0,
+    1110,
+    864,
+    72
+   ]
+  },
+  "cards_frames.png": {
+   "frame_r1": [
+    0,
+    0,
+    120,
+    172
+   ],
+   "frame_r2": [
+    122,
+    0,
+    120,
+    172
+   ],
+   "frame_r3": [
+    244,
+    0,
+    120,
+    172
+   ],
+   "frame_r4": [
+    366,
+    0,
+    120,
+    172
+   ],
+   "frame_r5": [
+    488,
+    0,
+    120,
+    172
+   ],
+   "frame_r6": [
+    610,
+    0,
+    120,
+    172
+   ],
+   "frame_r7": [
+    732,
+    0,
+    120,
+    172
+   ],
+   "frame_bad_r1": [
+    854,
+    0,
+    120,
+    172
+   ],
+   "frame_bad_r2": [
+    976,
+    0,
+    120,
+    172
+   ],
+   "frame_bad_r3": [
+    0,
+    174,
+    120,
+    172
+   ],
+   "frame_bad_r4": [
+    122,
+    174,
+    120,
+    172
+   ],
+   "frame_bad_r5": [
+    244,
+    174,
+    120,
+    172
+   ],
+   "frame_bad_r6": [
+    366,
+    174,
+    120,
+    172
+   ],
+   "card_back": [
+    488,
+    174,
+    120,
+    172
+   ],
+   "card_back_seal1": [
+    610,
+    174,
+    120,
+    172
+   ],
+   "card_back_seal2": [
+    732,
+    174,
+    120,
+    172
+   ],
+   "card_back_seal3": [
+    854,
+    174,
+    120,
+    172
+   ]
+  },
+  "cards_frame_holo.png": {
+   "frame_r7_holo:8": [
+    0,
+    0,
+    960,
+    172
+   ]
+  },
+  "envelopes.png": {
+   "env_grey": [
+    0,
+    0,
+    66,
+    46
+   ],
+   "env_red": [
+    68,
+    0,
+    66,
+    46
+   ],
+   "env_ash": [
+    136,
+    0,
+    66,
+    46
+   ],
+   "env_black": [
+    204,
+    0,
+    66,
+    46
+   ],
+   "env_fine_print": [
+    272,
+    0,
+    66,
+    46
+   ],
+   "env_grey_small": [
+    0,
+    48,
+    34,
+    24
+   ],
+   "env_red_small": [
+    68,
+    48,
+    34,
+    24
+   ],
+   "env_ash_small": [
+    136,
+    48,
+    34,
+    24
+   ],
+   "env_black_small": [
+    204,
+    48,
+    34,
+    24
+   ],
+   "env_fine_print_small": [
+    272,
+    48,
+    34,
+    24
+   ]
+  },
+  "envelopes_open.png": {
+   "env_grey_open:8": [
+    0,
+    0,
+    528,
+    90
+   ],
+   "env_red_open:8": [
+    0,
+    92,
+    528,
+    90
+   ],
+   "env_ash_open:8": [
+    0,
+    184,
+    528,
+    90
+   ],
+   "env_black_open:8": [
+    0,
+    276,
+    528,
+    90
+   ],
+   "env_fine_print_open:8": [
+    0,
+    368,
+    528,
+    90
+   ],
+   "env_black_idle:4": [
+    0,
+    460,
+    264,
+    46
+   ]
+  },
+  "cards_fx.png": {
+   "reveal_r4:4": [
+    0,
+    0,
+    576,
+    196
+   ],
+   "reveal_r5:8": [
+    0,
+    198,
+    1152,
+    196
+   ],
+   "reveal_r6:10": [
+    0,
+    396,
+    1440,
+    196
+   ],
+   "reveal_r7:12": [
+    0,
+    594,
+    1728,
+    196
+   ],
+   "reveal_bad:8": [
+    0,
+    792,
+    1152,
+    196
+   ],
+   "burn:10": [
+    0,
+    990,
+    1200,
+    172
+   ]
+  },
+  "effect_icons.png": {
+   "boon": [
+    0,
+    0,
+    16,
+    16
+   ],
+   "curse": [
+    18,
+    0,
+    16,
+    16
+   ],
+   "blessing": [
+    36,
+    0,
+    16,
+    16
+   ],
+   "key": [
+    54,
+    0,
+    16,
+    16
+   ],
+   "debt": [
+    72,
+    0,
+    16,
+    16
+   ]
+  }
+ }
+}

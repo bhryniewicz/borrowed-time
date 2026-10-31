@@ -38,7 +38,7 @@
 <body>
 <main>
   <h1>{{TYTUL}}</h1>
-  <p class="meta">{{DATA}} · scenariusz <code>{{SCENARIUSZ}}</code> · <span class="src">{{ZRODLO /* papier | model | sim */}}</span> · commit <code>{{COMMIT}}</code></p>
+  <p class="meta">{{DATA}} · scenariusz <code>{{SCENARIUSZ}}</code> · <span class="src">{{ZRODLO /* papier | sim */}}</span> · commit <code>{{COMMIT}}</code></p>
 
   <h2>1. Werdykt</h2>
   <div class="lights">
@@ -61,9 +61,9 @@
   </table>
 
   <h2>5. Wykresy</h2>
-  <figure class="chart">{{WYKRES_DLUGOSC_ZYCIA}}<figcaption>Długość życia na kolejnych życiach (mediana, pasmo IQR, cel przerywaną).</figcaption></figure>
+  <figure class="chart">{{WYKRES_DLUGOSC_ZYCIA}}<figcaption>Długość życia i Blizny na kolejnych życiach (mediana, pasmo IQR, cel przerywaną).</figcaption></figure>
   <figure class="chart">{{WYKRES_ZASOBY_W_ZYCIU}}<figcaption>Krew, Dusze, piasek i Lata w trakcie życia.</figcaption></figure>
-  <figure class="chart">{{WYKRES_UDZIAL_ZAKUPOW}}<figcaption>Udział pułapek, perków i schematów w zakupach.</figcaption></figure>
+  <figure class="chart">{{WYKRES_UDZIAL_ZAKUPOW}}<figcaption>Udział Maszyn, rodzin, perków, schematów i węzłów w zakupach.</figcaption></figure>
   <figure class="chart">{{WYKRES_MAPA_POSTAC_BOT}}<figcaption>Wygrane / czas do finału: postać × bot.</figcaption></figure>
   <figure class="chart">{{WYKRES_SWEEP}}<figcaption>Sweep: metryka w zależności od parametru, cel zaznaczony.</figcaption></figure>
   <figure class="chart">{{WYKRES_HAZARD_HISTOGRAM}}<figcaption>Rozkład wyników hazardu.</figcaption></figure>

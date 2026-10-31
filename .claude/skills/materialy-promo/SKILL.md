@@ -1,13 +1,13 @@
 ---
 name: materialy-promo
-description: "Jak robić materiały promocyjne gry o demonie czasu - wybór momentów z nagrań, klipy pionowe (TikTok, Reels, Shorts) i poziome (YouTube, Steam), okładki i plansze końcowe narzędziem tools/promo/promo.py, zasady haczyka, pixel-perfect skalowanie, krew w promo, opisy i hashtagi, jeden folder na klip w promo/clips (pion + poziom + okładki + opis), sprzątanie, bez publikacji. Używaj przy każdej pracy nad filmikami, screenami i opisami do social mediów."
+description: "Jak robić materiały promocyjne gry o demonie czasu - wybór momentów z nagrań, klipy pionowe (TikTok, Reels, Shorts) i poziome (YouTube, Steam), okładki i plansze końcowe narzędziem tools/promo/promo.py, zasady haczyka, natywne 1920×1080 i kadrowanie pionu, krew w promo, opisy i hashtagi, jeden folder na klip w promo/clips (pion + poziom + okładki + opis), sprzątanie, bez publikacji. Używaj przy każdej pracy nad filmikami, screenami i opisami do social mediów."
 ---
 
 # Materiały promocyjne
 
 ## Cel
 
-Każdy materiał ma jeden cel: **żeby ktoś zapamiętał grę i wszedł w link** (teraz YouTube, później strona na Steamie i wishlist). Nie pokazujemy całej gry – pokazujemy **jedną chwilę**: haczyk w pierwszej sekundzie, wynik na końcu, 7–20 sekund.
+Każdy materiał ma jeden cel: **żeby ktoś zapamiętał grę i wszedł w link** (teraz YouTube, później strona na Steamie i wishlist). Nie pokazujemy całej gry – pokazujemy **jedną chwilę**: haczyk w pierwszej sekundzie, wynik na końcu, 7–20 sekund. Wołany po M2, M5, M8, M12 (ok. 15 s nagrania) i w M14 (trailer 30–60 s, 5–10 zrzutów 1920×1080 na Steam).
 
 ## Gdzie co leży
 
@@ -28,7 +28,7 @@ python3 tools/promo/promo.py capture --scene res://… --seconds 15 --name x   #
 python3 tools/promo/promo.py probe   promo/raw/x.mp4                  # rozdzielczość, czy pixel-perfect
 python3 tools/promo/promo.py moments promo/raw/x.mp4 --len 7 --top 6  # najlepsze okna (ruch + zdarzenia gry)
 python3 tools/promo/promo.py shots   promo/raw/x.mp4                  # klatki z momentów + sheet.png
-python3 tools/promo/promo.py clip    promo/raw/x.mp4 --slug ruletka-0-03 --start 3 --end 10 --cover-at 7.2 --hook "0:03 LEFT" --idea "…"
+python3 tools/promo/promo.py clip    promo/raw/x.mp4 --slug zsyp-0-03 --start 3 --end 10 --cover-at 7.2 --hook "0:03 LEFT" --idea "…"
 python3 tools/promo/promo.py list                                     # klipy i ile TODO w opisach
 python3 tools/promo/promo.py check                                    # kompletność klipów
 python3 tools/promo/promo.py clean [--dry-run]                        # usuwa wszystko poza folderami klipów (też nagranie źródłowe)
@@ -36,10 +36,12 @@ python3 tools/promo/promo.py clean [--dry-run]                        # usuwa ws
 
 Napisy (haczyk, plansza końcowa) wymagają ffmpeg z filtrem `drawtext`: na macOS `ffmpeg-full` (`/opt/homebrew/opt/ffmpeg-full/bin`) – narzędzie samo go wybiera, bez obejść.
 
-`clip` zawsze robi 2 wersje: `vertical` 1080×1920 (TikTok, Reels, Shorts) i `wide` 1920×1080 (YouTube, Steam), każdą z okładką z klatki `--cover-at` (domyślnie 60% klipu). Ponowne `clip` z tym samym `--slug` nadpisuje filmy i okładki w tym samym folderze, `opis.md` zostaje.
-Kadr w pionie: `--mode wide` (540×360 bazowych ×2 – prawie cały ekran) albo `--mode focus` (360×360 ×3 – zbliżenie na akcję), `--focus-x 0…1` przesuwa kadr w poziomie (0 = lewa krawędź, 1 = prawa).
+`clip` zawsze robi 2 wersje: `vertical` 1080×1920 (TikTok, Reels, Shorts; kadr 1080 px szerokości z natywnego nagrania, bez skalowania całości) i `wide` 1920×1080 (YouTube, Steam; cały kadr 1:1), każdą z okładką z klatki `--cover-at` (domyślnie 60% klipu). Ponowne `clip` z tym samym `--slug` nadpisuje filmy i okładki w tym samym folderze, `opis.md` zostaje.
+Kadr w pionie: wycinek 1080 px szerokości z nagrania 1920×1080 (1:1, bez interpolacji), `--focus-x 0…1` przesuwa go w poziomie (0 = lewa krawędź, 1 = prawa); przesunięcie wyrównuj do wielokrotności 3 (siatka świata ×3). Rozstaw: wycinek u góry, haczyk nad nim, pod nim `void`.
 
-**Pixel-perfect:** nagranie musi mieć 640×360 albo jego całkowitą wielokrotność (1280×720, 1920×1080). Narzędzie schodzi do 640×360 i skaluje o całe wielokrotności – piksele zostają kwadratowe. `probe` mówi, czy nagranie się nadaje; jeśli nie – poproś autora o nagranie w dobrej rozdzielczości, nie ratuj złego.
+**Źródło:** nagranie musi mieć **natywne 1920×1080** (gra jest Full HD, nie skalowana z 640×360; świat rysowany na siatce 640×360 ×3, Maszyny/postacie/karty ×2). `probe` sprawdza rozdzielczość; inna (okno, rozciągnięcie, 4K) → poproś autora o nowe nagranie, nie ratuj.
+
+> **Uwaga dla Reżysera:** obecny `tools/promo/promo.py` zakłada 640×360 (`BASE_W/BASE_H`, schodzi do 640×360 i skaluje ×3, `layout()` kadruje 540×360/360×360 w jednostkach bazowych, `probe` ocenia „pixel-perfect” względem 640×360). Dla natywnego 1920×1080 wymaga zmiany: `wide` = bez skalowania, pion = crop 1080×1080 (lub 1080×H) 1:1, `probe` = ma być dokładnie 1920×1080, `shots` bez przeskalowania. Do czasu zmiany (za zgodą autora) obejście: nie używaj trybu pionowego na nagraniach 1920×1080 bez sprawdzenia klatek.
 
 ## Proces
 
@@ -62,20 +64,21 @@ Kadr w pionie: `--mode wide` (540×360 bazowych ×2 – prawie cały ekran) albo
 
 | Format | Co pokazać | Haczyk |
 | --- | --- | --- |
-| Dylemat | ofiara z grzechem, ekran „zabić czy oszczędzić” | `KILL OR SPARE?` – w opisie pytanie do widzów |
-| Ostatnie sekundy | alarm klepsydry, Ruletka przy 0:0x | `0:03 LEFT` |
-| Piasek = czas = pieniądz | zakup za piasek, zegar spada | `EVERY PURCHASE COSTS SECONDS OF YOUR LIFE` |
-| Satysfakcja | Maszyna: piasek płynie rurami, zębatki ruszają | bez słów albo `INSTALLED.` |
-| Pułapka w akcji | Wyrok/Próba/Ruletka od ustawienia do wyniku | nazwa pułapki + szansa w % |
-| Demon | kwestia demona, który kłamie w słowach | cytat demona |
-| Devlog | przed/po, nowa pułapka, nowa animacja | `DAY 34 OF MAKING A GAME ABOUT A TIME DEMON` |
+| Fala ze Zsypu | Potępieni spadają, klik na ofiarę, klik na Maszynę | `THEY FALL. YOU DECIDE.` |
+| Ostatnie sekundy | alarm Klepsydry (`alarm` < 0:30), zakup za piasek | `0:03 LEFT` |
+| Piasek = czas = waluta | każdy zakup kosztuje sekundy życia | `EVERY PURCHASE COSTS SECONDS OF YOUR LIFE` |
+| Satysfakcja | Maszyna pracuje: Wyrok, Pokuta, Próba, Kat i Spowiednik sami biorą ofiary | bez słów albo `INSTALLED.` |
+| Zabić czy ocalić | Krew czy Dusze, rzadka ofiara świecąca na czerwono | `KILL OR SPARE?` – pytanie do widzów |
+| Koperta | otwieranie Koperty, Karty Losu, Drobny Druk (SIGN albo REFUSE) | szansa/stawka w liczbach |
+| Demon | kwestia demona, który kłamie w słowach, nigdy w liczbach; Kajdany, Scena Demona | cytat demona |
+| Devlog | przed/po, nowa Maszyna, nowa animacja | `DAY 34 OF MAKING A GAME ABOUT A TIME DEMON` |
 
 Każdy pomysł, którego nie robisz teraz, dopisz linią do `promo/POMYSLY.md`.
 
 ## Krew w promo
 
-- Domyślnie **wariant ograniczony** (`gore_in_promo: "reduced"` w config) – TikTok i Instagram obcinają zasięg drastycznym treściom. Prosi o nagranie z ustawieniem krwi „ograniczona”.
-- Pełna krew tylko, gdy autor tak zdecyduje w configu albo w prośbie; wtedy zaznacz to w „Do sprawdzenia przez autora”.
+- Domyślnie **wariant ograniczony** (`gore_in_promo: "reduced"` w config; ustawienie „krew ograniczona” w grze) – TikTok, Instagram i Shorts obcinają zasięg drastycznym treściom. Proś o nagranie z tym ustawieniem; plamy `BloodStain` i animacje krwawe mają wtedy warianty `_reduced`.
+- Pełna krew tylko, gdy autor tak zdecyduje w configu albo w prośbie (np. Steam: po jednym ujęciu w obu wariantach); zaznacz to w „Do sprawdzenia przez autora”. Strona Steam wymaga opisu treści dla dorosłych (PEGI 18).
 
 ## Opisy
 
@@ -83,21 +86,22 @@ Każdy pomysł, którego nie robisz teraz, dopisz linią do `promo/POMYSLY.md`.
 - Reels: jak TikTok, odrobinę dłużej, może być pierwsze zdanie jako haczyk.
 - Shorts: **tytuł** do 60 znaków z haczykiem; opis z linkiem.
 - Zawsze link z `promo/config.json` (teraz YouTube). Brak linku → zostaw miejsce `[LINK DO UZUPEŁNIENIA]` i zgłoś autorowi.
-- Liczby w tekstach takie jak w grze (szanse, czasy). Nie obiecuj funkcji, których nie ma w grze ani w `docs/KONCEPT.md`; nie podawaj daty premiery.
+- Liczby w tekstach takie jak w grze (szanse, czasy). Nie obiecuj funkcji, których nie ma w grze ani w `docs/KONCEPT.md` (poza MVP: `docs/POZA_MVP.md`); nie podawaj daty premiery.
 - Ton: demon jest uprzejmy i fałszywy; zespół pisze normalnie, krótko, bez korpo-języka.
 
 ## Screeny
 
-- `shots` daje 1920×1080 (×3) do wyboru momentu; to pliki robocze, `clean` je usuwa. Jako screen na Steam/YouTube służy okładka `wide` (bez napisu: `clip` bez `--hook`).
+- `shots` daje klatki 1920×1080 do wyboru momentu; to pliki robocze, `clean` je usuwa. Jako screen na Steam/YouTube służy okładka `wide` (bez napisu: `clip` bez `--hook`).
 - Dobry screen: widać decyzję lub stawkę (zegar, szansa w %), HUD czytelny, nic nie jest w połowie animacji, nie ma debugu.
 
 ## Nagrywanie z gry (prośby do innych agentów)
 
 Nie zmieniasz kodu gry ani grafiki. Jeśli czegoś brakuje do dobrych nagrań, wpisz prośbę w `docs/KOLEJKA.md`:
 
-- **mechanik – dziennik zdarzeń do promo:** w trybie nagrywania gra dopisuje do `promo/raw/<nazwa>.events.jsonl` linie `{"t": <sekunda od startu>, "type": "hit|alarm|roulette_spin|roulette_win|purchase|death|convert", "weight": 1-5}`; `t` liczone od pierwszej klatki nagrania (przy Movie Maker: klatka / fps).
+- **mechanik – dziennik zdarzeń do promo:** w trybie nagrywania gra dopisuje do `promo/raw/<nazwa>.events.jsonl` linie `{"t": <sekunda od startu>, "type": "kill|spare|trial|alarm|envelope_open|rare_card|shackle|purchase|death", "weight": 1-5}`; `t` liczone od pierwszej klatki nagrania (przy Movie Maker: klatka / fps).
 - **mechanik – scena/seed do nagrań:** stały seed, ustawienia „bez debugu”, krew ograniczona, scenariusz, który w 15 s dochodzi do akcji.
 - **grafik – plansza/logo:** logo gry w PNG do planszy końcowej i okładek (gdy powstanie).
+- **mechanik – tryb nagrywania:** okno 1920×1080 bez rozciągania, bez debugu, krew ograniczona.
 
 `capture` używa wbudowanego w Godot 4 Movie Maker (`--write-movie … --fixed-fps 60 --quit-after <klatki>`) – nagranie jest płynne niezależnie od mocy komputera. Bez Godota w PATH autor nagrywa ręcznie (OBS) i wrzuca plik do `promo/raw/`.
 
@@ -106,7 +110,7 @@ Nie zmieniasz kodu gry ani grafiki. Jeśli czegoś brakuje do dobrych nagrań, w
 - **Nigdy niczego nie publikujesz** ani nie logujesz się do platform. Wynik to folder klipu ze statusem `draft`; publikuje autor.
 - Twoje pliki: `promo/` (poza `promo/DZIENNIK.md`, gdzie dopisujesz tylko wnioski) i `tools/promo/` za zgodą autora.
 - Nie zmieniasz plików gry, grafik, systemu designu ani dokumentów innych agentów (poza linią w `docs/STAN.md` i prośbami w `docs/KOLEJKA.md`).
-- Kolory, czcionki i wygląd materiałów – z systemu designu (`docs/grafika/DESIGN_SYSTEM.md`): `void` jako tło plansz, `bone` tekst, `alarm` tylko na zagrożenie.
+- Kolory, czcionki i wygląd materiałów – z systemu designu (`docs/STYL_GRAFICZNY.md`, `docs/grafika/`): `void` jako tło plansz, `bone` tekst, `flesh` tekst drugorzędny, `alarm` tylko na zagrożenie; napisy Silkscreen WIELKIE LITERY.
 
 ## Raport
 

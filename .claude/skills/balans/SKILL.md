@@ -1,75 +1,88 @@
 ---
 name: balans
-description: "Jak balansować ekonomię „Borrowed Time” – gdzie są liczby (Balance i klasy danych w .tres), symulator tools/harness/balance_sim.py (eksport z Godota), cele długości życia z PLAN M9, czytanie ostrzeżeń, jedna zmiana naraz i dziennik docs/balans/LOG.md. Używaj przy zmianie liczb w danych, przy nowych perkach i gdy gra jest za łatwa, za trudna lub stoi w miejscu."
+description: "Gdzie są liczby balansu „Borrowed Time” (data/balance.json, data/*.tres, data/stats.json, docs/balans.md) i kto je zmienia, cele balansu D7 (zatwierdzone 29.10 na teraz), liczby robocze strojone przez Analityka, czytanie alarmów, zasada jednej zmiany naraz, typowe dźwignie i format dziennika docs/balans/LOG.md. Używaj przy każdej propozycji zmiany liczby, przy nowych perkach/Maszynach i gdy gra jest za łatwa, za trudna lub stoi w miejscu."
 ---
 
 # Balans
 
-## Gdzie są liczby (D-005: tylko .tres)
+## Gdzie są liczby
 
-| Co | Plik | Kto zmienia |
+Liczby żyją w danych, nigdy w kodzie (F11). Zmiana balansu = edycja danych przez właściciela, po decyzji autora.
+
+| Co | Gdzie | Kto zmienia |
 | --- | --- | --- |
-| Staty bazowe (piasek startowy, tempo, alarm, gniazda, kolejka, mnożnik Blizn, premie grzechów…) | `data/balance.tres` (klasa `Balance`) | Mechanik |
-| Pułapki, części, grzechy, ofiary, pomocnicy | `data/traps/`, `parts/`, `sins/`, `victims/`, `helpers/` | Mechanik |
-| Perki, karty, koperty (ceny, wagi rzadkości), schematy | `data/perks/`, `cards/`, `envelopes/`, `schematics/` | Projektant perków |
-| Cele symulatora | `tools/harness/sim_targets.json` (narzędzie) | Reżyser (za zgodą autora) |
+| Parametry systemów (piasek, tempo, alarm, fale Zsypu, łup, Passa, ceny Lady, Lata, Niepokój, Blizny, `time.tick_seconds`) | `data/balance.json` (sekcje per system; w grze `DB.balance`) | Mechanik |
+| Rejestr statów (co mogą zmieniać perki, karty, Kajdany, postacie) | `data/stats.json` | Mechanik |
+| Typy efektów (`planned` / `implemented`) | `data/effects_catalog.json` | Mechanik |
+| Maszyny, kryształy, części (Złom), grzechy, ofiary, pomocnicy, pomieszczenia, postacie | `data/machines/`, `crystals/`, `parts/`, `sins/`, `victims/`, `helpers/`, `rooms/`, `characters/` (`.tres`) | Mechanik |
+| Perki, Karty Losu, Koperty, węzły drzewka Maszyny, Kajdany, schematy (cele, ceny) | `data/perks/`, `fate_cards/`, `envelopes/`, `upgrade_nodes/`, `shackles/`, `schematics/` (`.tres`) | Projektant perków |
+| Arkusz wszystkich liczb roboczych + źródła | `docs/balans.md` (§2–7 liczby, §5.3 cele, §7 szanse, §8 alarmy) | Kustosz po decyzji autora |
+| Cele i progi symulacji | `sim/cele.yaml` (od M13), `sim/KATALOG.md` | Analityk |
 
-Zmiana balansu = edycja danych, nigdy kodu (PLAN §0.4). Perki modyfikują `Balance` warstwą modyfikatorów, nie plikiem.
+Analityk nadpisuje wartości **tylko w pamięci** (`--override`, `--overrides`, `DB.override_def`). Oznaczenia w `balans.md`: **[K]** ustalone przez autora, **[R]** robocze, **[Q]** otwarte. Wartość robocza w danych ma `# ROBOCZE` / pole `note`.
 
-## Symulator
+## Cele (D7 – zatwierdzone 29.10.2026 na teraz)
 
-```
-python3 tools/harness/balance_sim.py --lives 20
-python3 tools/harness/balance_sim.py --lives 20 --strategy branch:TRAPS
-python3 tools/harness/balance_sim.py --json
-```
+| Cel | Wartość | Klucz w `cele.yaml` |
+| --- | --- | --- |
+| Życie 1 | ok. 3–4 min | `life_1_s: [180, 240]` |
+| Życie 5 | ok. 6–8 min | `life_5_s: [360, 480]` |
+| Życie 10 | ok. 10–15 min | `life_10_s: [600, 900]` |
+| Pierwsze udane życie (koniec Kręgu I) | po 15–25 życiach, trwa 40–50 min | `lives_to_first_win: [15, 25]`, `win_life_s: [2400, 3000]` |
+| Kampania Krąg I | ok. 6–10 h | – |
+| Żaden styl nie wygrywa > 60% | | `max_style_share: 0.60` |
+| Krwawy i duszny dochodzą do Progu w podobnym czasie | 35–45 min | `bloody_vs_soulful_time_to_threshold_s: [2100, 2700]` |
+| Skok mocy po jednym zakupie | ≤ 1,8× | `max_power_jump: 1.8` |
+| Życia bez zakupu perka | ≤ 2 z rzędu | `max_lives_without_purchase: 2` |
+| Hazard kończy runy hazardzisty | < 30% | `gambler_runs_ended_by_gamble_max: 0.30` |
+| Szansa w UI = kod | ± 1 pp | `ui_vs_code_odds_pp: 1` |
+| Postać vs Skazaniec | ± 10% | `character_delta_pct: 0.10` |
+| Jedno źródło Lat | ≤ 10% Progu | `single_years_source_max_pct_of_threshold: 0.10` |
 
-Wejście: eksport `.tres` → `.godot/harness/data.json` (robi go walidator). Dopóki w danych nie ma `Balance` i `PerkDef`, symulator jest POMINIĘTY (info). Adapter `load_inputs` mapuje klasy na model – utrzymuje go Reżyser, a po zatwierdzeniu P-008 Mechanik.
+## Liczby robocze strojone przez Analityka
 
-Model (uproszczony): Wyrok w każdym Gnieździe, ofiary w stałym tempie, Dusza od razu za piasek, naprawy co `durability` użyć; po każdym życiu kupuje najtańszy dostępny perk. Próby, Ruletka, Koperty, pomocnicy – poza modelem. Do porównań „przed/po” dobry; bezwzględne czasy – orientacyjnie.
+| Co | Teraz | Kiedy |
+| --- | --- | --- |
+| Wzór Blizn (D6) | `lata × 0,5 + minuty × 1 + premie`; dobre życie ≈ 80–90 Blizn; drzewo 772 bazowo (≈ 1333 z dopłatą +1/perk) w 15–17 dobrych życiach | po M3 |
+| Złom tier II/III (D14d) | 3 / 6 / 10 | po M5 |
+| Cele schematów (D5b) | 30 / 60 (+1 Trofeum/Ocalony dla tier III) | po M5 |
+| Warsztat (D14b) | −15% piasku na budowę | po M4/M5 |
+| +1 Blizna ze specjalnego Trofeum / Onyksu–Opalu (D6b) | 50% | po M7 |
+| Ceny drzewka Maszyny (D3b) | `10 × 1,6^k` | po M10 |
 
-## Cele (PLAN M9, ROBOCZE – do potwierdzenia przez autora)
+## Jak czytać alarmy
 
-| Cel | Wartość |
-| --- | --- |
-| Życie 1 | ≈ 3–4 min (180–240 s) |
-| Życie 5 | 5–15 min |
-| Życie 10 | ≈ 10–15 min (600–900 s) |
-| 100 lat (misja) | ≈ 6–10 h gry |
-| Skok między życiami | ≤ 1,8× |
-| Życia bez zakupu z rzędu | ≤ 2 |
-| Pierwszy zakup | po 1. życiu |
-| AC M2 | da się przeżyć > 3:00, sprzedając Dusze (40 s za Duszę) |
-
-## Jak czytać ostrzeżenia
-
-- **„piasek się nie kończy”** – dochód ≥ odpływ; zwykle za dużo piasku z ofiar/Dusz albo za wolny odpływ. Pilne.
-- **„skok mocy”** – po zakupie życie wydłużyło się zbyt mocno; podnieś koszt lub obniż wartość.
-- **„zastój”** – Blizny rosną wolniej niż ceny; obniż ceny tańszych perków albo dodaj perk do pustej fazy.
-- **„perk nic nie zmienia”** – wąskie gardło jest gdzie indziej (np. drugie Gniazdo bez szybszych ofiar).
-- **„perk bardzo mocny”** – > 60% dłuższe życie z jednego zakupu.
+- **Nieskończone życie** – dochód piasku ≥ odpływ (1 s/s) > 60 s. Limity: zabójstwa max 0:15/min, Okup max −15%. Pilne.
+- **Skok mocy** – życie po zakupie > 1,8× poprzedniego: podnieś cenę albo obniż wartość.
+- **Zastój** – Blizny rosną wolniej niż ceny: tańsze perki wczesne albo więcej Blizn za życie.
+- **Martwy element** – udział < 5% u zestrojonego bota: wąskie gardło gdzie indziej (np. Maszyna bez ofiar – Zsyp, Tłum).
+- **Dominacja** – styl/rodzina > 60%, wybór > 80%: zmień cenę albo łup przewagi, nie osłabiaj wszystkiego.
+- Pełna lista: `docs/balans.md` §8 i `sim/KATALOG.md`.
 
 ## Zasady zmian
 
-1. **Jedna zmiana naraz.** Jedna liczba (albo jeden perk), symulator, porównanie.
-2. **Zapisuj przed/po** w `docs/balans/LOG.md`:
+1. **Jedna zmiana naraz** – jedna liczba (albo jeden element), symulacja, porównanie z tym samym zestawem seedów.
+2. **Przed/po w `docs/balans/LOG.md`** (plik startuje od nowa po pivocie):
    ```
-   ## YYYY-MM-DD · <kto> · <co zmienione>
-   Przed: życie 1 = … s, życie 10 = … s, ostrzeżenia: …
-   Po:    …
-   Dlaczego: …
+   ## YYYY-MM-DD · analityk · <co> · [papier|sim]
+   Scenariusz: sim/wyniki/<data>-<nazwa>/ · commit <sha> · <N> sesji/wariant · seedy <…>
+   Przed: <metryki, mediana ± IQR>, alarmy: …
+   Po (nadpisanie <plik>.<pole> = <wartość>): …
+   Wniosek / propozycja: … (status: propozycja | zatwierdzone przez autora | wdrożone)
    ```
-3. **Koszty przed efektami.** Gracz lepiej czuje „droższy” niż „słabszy”.
-4. **Mnożniki blisko 1** (0,9–1,15 na zakup).
-5. **Meta (Blizny) przyspiesza wszystko** – `scar_mult` drogi i na górze drzewka.
-6. Cel nieosiągalny bez zmiany zasad = problem mechaniki → Reżyser.
-7. Wartości niezatwierdzone przez autora oznaczaj ROBOCZE (komentarz `# ROBOCZE` przy polu w klasie).
+3. **Koszty przed efektami** – gracz lepiej czuje „droższy” niż „słabszy”.
+4. **Mnożniki blisko 1** (0,9–1,15 na zakup); liczby w wielokrotnościach 5 (F8).
+5. **Meta przyspiesza wszystko** – mocne perki Drzewa Blizn drogie i daleko od korzenia.
+6. Cel nieosiągalny bez zmiany zasad = problem mechaniki → prośba w `KOLEJKA.md`, nie strojenie na siłę.
+7. Propozycja trafia do `DECYZJE.md` „Propozycje”; dane zmienia Mechanik/Projektant po decyzji autora; potem regresja.
 
 ## Typowe dźwignie
 
 | Problem | Pierwsza dźwignia | Druga |
 | --- | --- | --- |
-| Życie 1 za krótkie | `start_sand` | piasek za Duszę |
-| Późne życia za krótkie | tańsze perki skalujące (Gniazda, tempo) | `scar_mult` |
-| Za szybki postęp | ceny tier 3 | liczba tierów (pytanie do autora) |
-| Naprawy zjadają zysk | koszt naprawy | trwałość pułapek |
+| Życie 1 za krótkie/długie | `start_sand` (180) | piasek za zabójstwo / Okup |
+| Późne życia za krótkie | tańsze perki Klepsydry i Zsypu | wzór Blizn |
+| Za szybki postęp meta | ceny wysokich węzłów i Paktów | Blizny za minutę/rok |
+| Krew dominuje Dusze (lub odwrotnie) | udział drugiej waluty w cenach tier II–III (≈ 20%) | łup Maszyn, Passa |
+| Maszyny tier II stoją | Złom 3/6/10 | cele schematów |
+| Hazard za opłacalny | rozkład Słoja Krwi (40/45/15) / Czarnej Koperty | koszt wejścia |

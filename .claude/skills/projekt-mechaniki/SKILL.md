@@ -1,86 +1,105 @@
 ---
 name: projekt-mechaniki
-description: "Proces projektowania mechaniki gameplayu „Borrowed Time” i szablon specyfikacji w docs/mechaniki - decyzja gracza, pętla, stany, wzory, parametry, zdarzenia, sygnały dla UI, przypadki brzegowe, lista testów. Używaj, zanim powstanie kod nowego systemu albo gdy mechanika z konceptu jest niejasna lub sprzeczna."
+description: "Proces uzupełniania specyfikacji mechaniki „Borrowed Time” w docs/mechaniki/NN_*.md (00–16) i szablon pliku: idea, zasady szczegółowe, przypadki brzegowe, na ekranie, dane i kod (stany, wzory, parametry, zdarzenia, akcje GameAPI), samouczek, co sprawdza Analityk, poza MVP, tabela decyzji, testy. Używaj, zanim powstanie kod systemu w kamieniu albo gdy mechanika w docs/ jest niejasna lub sprzeczna z kanonem."
 ---
 
 # Projekt mechaniki
 
-## Zasady projektowe tej gry
+Mechaniki są już opisane w `docs/mechaniki/00–16_*.md`. Mechanik **nie zakłada nowych plików** – w kamieniu uzupełnia istniejący plik (mapowanie „nazwa w kamieniu → plik”: `docs/kamienie_milowe/00_przeglad.md` §8) o to, czego potrzebuje kod: reguły jednoznaczne dla kodu, brzegi, stany, zdarzenia, akcje, ROBOCZE. Wyjątki tworzone w repo: `API.md`, `ARCHITEKTURA.md`, `symulacja.md` (M0), ustawienia i zapis (M12).
 
-Każdą mechanikę sprawdzaj względem filarów z konceptu:
+Mechanik **nie wymyśla mechanik**. Źródła prawdy, od najważniejszego: `docs/DECYZJE.md` (2.16 > reszta sekcji 2; sekcja 3 rozstrzyga sprzeczności) → plik kamienia → `docs/mechaniki/NN_*.md` → `docs/balans.md` → `docs/perki/`. `docs/zrodla/` tylko do wglądu.
 
-1. **Czas jest wszystkim.** Piasek to jednocześnie życie i waluta. Każda mechanika powinna albo dawać piasek, albo go kosztować, albo zmieniać tempo jego upływu. Jeśli nie dotyka czasu – zapytaj, czy jest potrzebna.
-2. **Presja, ale z chwilą na myślenie.** Decyzje ważne (zabić/ocalić, budowa, Koperta) mają pauzę decyzyjną. Rutyna (Wyrok) nie ma pauzy i nadaje się do automatyzacji.
-3. **Dwie ścieżki: zabijanie daje zasoby, ocalanie daje ludzi.** Nowa mechanika nie powinna sprawić, że jedna ścieżka zawsze wygrywa. Nastrój Demona karze skrajności.
-4. **Automatyzacja zdejmuje rutynę, zostawia decyzje.** Po etapie 7 gracz ma robić Próby, hazard, Koperty, wybory – nie klikać dźwigni.
-5. **Uczciwy hazard.** Szanse zawsze widoczne. Demon oszukuje w słowach, nigdy w liczbach.
-6. **Śmierć to postęp.** Każde życie musi dać coś trwałego (Blizny, Schematy, Kronika, Lata), nawet krótkie.
+## Filary – sprawdzaj każdą regułę
+
+1. **Klepsydra = czas i waluta (F5).** Reguła daje piasek, kosztuje piasek albo zmienia tempo – albo ma dobry powód, żeby tego nie robić.
+2. **Pauza tylko na ekranach decyzji (C1).** Rutyna (kładzenie ofiar, praca Maszyn) idzie bez pauzy i nadaje się dla pomocników.
+3. **Krew = teraz, Dusze = później (F8).** Każdy run potrzebuje obu; reguła nie może sprawić, że jedna ścieżka zawsze wygrywa (Analityk: żaden styl > 60%, D7).
+4. **Szanse i ceny widoczne liczbami (F9).** Demon oszukuje w słowach, nigdy w liczbach; wyjątek: zawartość Kopert (E2). Twarde limity (`trial_survive_cap`, `survivor_chance_cap`) poza zasięgiem perków.
+5. **Śmierć to postęp (F6).** Każde życie zostawia coś trwałego (Blizny, `machines_known`, postęp postaci).
+6. **Gotowe do symulacji (F12).** Każda decyzja = akcja `GameAPI`, każdy skutek = zdarzenie `EventBus`, każda liczba w danych.
 
 ## Proces
 
-1. **Zbierz źródła.** Kamień i AC z `docs/PLAN_IMPLEMENTACJI.md` §2, klasy i systemy z PLAN §1, sekcja `docs/KONCEPT.md`, powiązane decyzje i propozycje, istniejące specyfikacje (`docs/mechaniki/*.md`), `API.md`, `STATY.md`, `EFEKTY.md`.
-2. **Nazwij decyzję gracza.** Jedno zdanie: „Gracz wybiera, czy …, bo …”. Brak decyzji = mechanika tła (też OK, ale wtedy ma być prosta i automatyzowalna).
-3. **Rozpisz specyfikację** według szablonu niżej w `docs/mechaniki/<id>.md` (id po angielsku ze słownika, np. `hourglass.md`, `trial.md`).
-4. **Wyciągnij parametry.** Każda liczba ze specyfikacji trafia do tabeli „Parametry” z miejscem w danych (pole `Balance` w `data/balance.tres` dla rzeczy modyfikowalnych perkami, pole klasy danych – np. `TrapDef` – dla reszty).
-5. **Zaprojektuj kontrakty.** Sygnały `Events` i metody (do `API.md`), nowe pola `Balance` (do `STATY.md`), efekty `CardEffect` (do `EFEKTY.md`). Status `planned`.
-6. **Przypadki brzegowe.** Co gdy piasek dojdzie do 0 w trakcie pauzy? Gdy kolejka pełna? Gdy pułapka psuje się w trakcie Próby? Gdy gracz wyjdzie z gry w pauzie?
-7. **Lista testów.** Konkretne, sprawdzalne (wejście → oczekiwany wynik).
-8. **Otwarte pytania.** Z opcjami i rekomendacją. Jeśli specyfikacja zakłada propozycję P-NNN, napisz to na górze.
+1. **Zbierz źródła.** Plik kamienia (zakres, logika, testy, AC), wiersze `DECYZJE.md` z nagłówka pliku mechaniki („Kanon: …”), `POZA_MVP.md` (czego nie robić), `SLOWNIK.md` (nazwy, sekcja 11 – zakazane), `perki/00` §4–5 (staty i typy efektów), `API.md`, `data/stats.json`, `data/effects_catalog.json`.
+2. **Nazwij decyzję gracza.** „Gracz wybiera, czy …, bo …”. Brak decyzji = mechanika tła: prosta, bez pauzy, obsługiwana przez pomocników.
+3. **Przepisz zasady na reguły dla kodu.** Numerowane, jednoznaczne, w tickach i zdarzeniach (nie „po chwili”). Stany i przejścia z warunkami.
+4. **Wyciągnij parametry.** Każda liczba → `balance.json` (sekcja systemu), stat w `stats.json` (gdy zmieniają ją perki/karty/Kajdany/postać/Łaski) albo pole klasy Resource (właściwość definicji, np. `MachineDef.work_time_s`). Liczba bez decyzji autora = `ROBOCZE` + źródło.
+5. **Zaprojektuj kontrakty.** Zdarzenia (nazwa w czasie przeszłym, payload), akcje (`id`, `params`, `cost`, `why_disabled`), pola `snapshot()`, staty, typy efektów (`planned`). Payload ma wystarczyć do metryk z sekcji 7.
+6. **Brzegi.** Pauza w trakcie (piasek 0 przy otwartym ekranie?), pełne miejsca (pierścienie, taca, Chór, Ręka), równoczesne zdarzenia w jednym ticku (kolejność systemów z przeglądu §3.3), koniec życia w trakcie akcji, zapis/wczytanie, `--override` skrajnych wartości, Kręgi.
+7. **Testy.** Konkretne wejście → oczekiwany wynik, w tym statystyczne (10 000 rzutów) i headless.
+8. **Rozjazdy.** Sprzeczność między plikiem mechaniki, kamieniem a `DECYZJE.md` → obowiązuje `DECYZJE.md`; poprawiasz swój plik mechaniki, a dla plików innych właścicieli (kamień, słownik, perki) – wpis w `KOLEJKA.md` do Kustosza. Brak rozstrzygnięcia → wartość robocza + `ROBOCZE` + `KOLEJKA.md`, bez zgadywania.
 
-## Szablon specyfikacji
+## Układ pliku `docs/mechaniki/NN_<temat>.md`
+
+Zachowaj układ istniejących plików (nagłówek + sekcje 1–9); dopisujesz w środku sekcji, nie zmieniasz numeracji. Szablon (dla nowego pliku z wyjątków albo sekcji, której brakuje):
 
 ```markdown
-# <Nazwa mechaniki> (`<id>`)
-Status: szkic | zaakceptowana | zaimplementowana
-Zakłada: P-001 (Klepsydra hybryda) …
-Źródło: KONCEPT §… · PLAN M… (AC: …)
+# NN · <Nazwa mechaniki>
 
-## Decyzja gracza
-Gracz wybiera … , bo … . (albo: „Mechanika tła – brak decyzji”.)
+**Stan na:** RRRR-MM-DD · **Kanon:** `../DECYZJE.md` <F/C/M/O/K/P/Z/S/E/L/B/D…>
+**Źródła:** <dokumenty pierwotne, sekcje>
+**Liczby robocze** – `data/balance.json → <sekcja>`, `data/<folder>/*.tres`, `data/stats.json`.
+**Kamień:** Mxx (zaimplementowane: Mxx · status: szkic | zaimplementowana)
 
-## Jak działa (dla gracza)
-3–6 zdań prostym językiem, tak jak opisałby to poradnik.
+---
 
-## Reguły (dla kodu)
-1. …
-2. …
+## 1. Idea w jednym akapicie
+Jak opisałby to poradnik. Decyzja gracza: „Gracz wybiera, czy …, bo …” albo „mechanika tła”.
 
-## Stany
-`IDLE → ARMED → RUNNING → RESOLVED → BROKEN` (diagram lub tabela przejść z warunkami)
+## 2. Zasady szczegółowe
+### 2.1 Parametry bazowe
+| Parametr | W kodzie | Wartość | Gdzie w danych | Modyfikowany przez | Źródło |
+| --- | --- | --- | --- | --- | --- |
+| Piasek na start | `start_sand` | 180 s | `balance.json → hourglass.start_sand`, stat | perki, postać | C4 |
 
-## Wzory
-- szansa przeżycia = clamp(base + trial_survival_bonus + pomoc − przeszkoda, 0.05, 0.95)
-- …
+### 2.x Reguły dla kodu
+1. …  (w tickach; kolejność w `Run.tick()`; który `Rng.stream`)
 
-## Parametry
-| Parametr | Wartość | Gdzie | Modyfikowany przez perki? |
-| --- | --- | --- | --- |
-| base_survival | 0.4 | TrapDef (data/traps/scale.tres) | nie |
-| sin_match_survival | 0.2 | Balance | tak |
+### 2.x Stany
+`idle → occupied → active → cooldown → idle` – tabela przejść z warunkiem i zdarzeniem.
 
-## Zdarzenia i sygnały
-| Nazwa | Ładunek | Kiedy | Kto słucha |
-| --- | --- | --- | --- |
-| Events.victim_survived | victim_id | po rozstrzygnięciu | ConversionSystem, DemonSystem, UI |
+### 2.x Wzory
+- wartość statu = wzór z `perki/00` §5.3
+- szansa = clamp(base + Σ add, floor, cap) …
 
-## Interakcje
-Z czym się łączy: Klepsydra (`push_pause`), Nastrój Demona, perki (które pola `Balance`), automatyzacja (który etap ją przejmuje), `Settings.blood_full`.
+## 3. Przypadki brzegowe i interakcje
+- pauza / 0 piasku / pełne miejsca / ten sam tick / zapis / Kręgi / tryb krwi (dotyczy tylko UI)
 
-## Przypadki brzegowe
-- …
+## 4. Na ekranie
+Co UI musi pokazać (liczby szans i cen przed decyzją, stany, żetony), skąd to czyta (`Run`, `snapshot()`, zdarzenia), które akcje woła. Momenty dla Animatora (np. zdarzenie uderzenia). Szczegóły wyglądu: `docs/grafika/03_ekrany.md` (Grafik).
 
-## Potrzeby UI (dla Grafika)
-Co musi być widać: szansa w %, koszt pomocy, … Jakie animacje/momenty (np. „zapowiedź wyniku 0.5 s”).
+## 5. Dane i kod
+| Element | Nazwa | Opis |
+| --- | --- | --- |
+| System | `XSystem` (`scripts/systems/x_system.gd`) | `tick()`, miejsce w kolejności, strumień `Rng` |
+| Klasa | `XDef` | pola, `_validate()` |
+| `balance.json` | `<sekcja>.<klucz>` | |
+| Staty | `stat_id` (`stats.json`) | default, min, max, kind |
+| Efekty | `effect_id` (`effects_catalog.json`) | status |
+| Akcje `GameAPI` | `id` {params} → koszt, `why_disabled` | |
+| Zdarzenia `EventBus` | `name` {payload} | kiedy, kto słucha |
+| `snapshot()` | pola | dla botów |
 
-## Testy
-- [ ] base 0.4, bonus 0.1 → szansa 0.5
-- [ ] seed 42, 10 000 prób przy 0.5 → 0.49–0.51 (PLAN M3: ±1%)
-- [ ] piasek = 0 w trakcie pauzy → życie kończy się dopiero po pauzie / od razu (zgodnie z regułą 4)
+## 6. Samouczek
+| Moment | Flaga (`Meta.tutorial_flags`) | Kwestia EN / PL |
 
-## Otwarte pytania
-- …
+## 7. Co sprawdza Analityk
+| Metryka (z dziennika) | Jak | Alarm, gdy |
+Każda metryka musi dać się policzyć z zdarzeń z sekcji 5 – jeśli nie, dodaj zdarzenie/pole.
+
+## 8. Poza MVP / odrzucone
+Odsyłacze do `POZA_MVP.md` i `DECYZJE.md` §5.
+
+## 9. Tabela decyzji
+| Temat | DECYZJE.md |
+
+## 10. Testy (dopisuje Mechanik)
+- [ ] base 0.5, Spowiednik +10 pkt → szansa 0.60 (D16)
+- [ ] seed 42, 10 000 rzutów przy 0.5 → 0.49–0.51
+- [ ] `decide` przy `enabled=false` → `not_available`
+- [ ] ten sam seed + te same decyzje → identyczny JSONL
 ```
 
-## Kiedy pytać autora
+## Kiedy zatrzymać się i pytać
 
-Specyfikacja zmienia coś w zasadach opisanych w `docs/KONCEPT.md`, dotyka otwartego pytania z §11 bez rekomendacji, albo wymaga nowej waluty lub nowego zasobu → Reżyser pokazuje autorowi skrót (decyzja gracza + reguły + otwarte pytania) przed kodowaniem. Specyfikacje zgodne z konceptem i rekomendacjami idą bez zatrzymania (D-007) – trafiają do raportu przy najbliższym punkcie testu.
+Reguła zmienia coś ustalonego w `DECYZJE.md`, wymaga nowej waluty/zasobu/ekranu albo dotyka otwartego pytania z `PYTANIA_DO_AUTORA.md` bez wartości roboczej → Reżyser pokazuje autorowi skrót (decyzja gracza + reguły + opcje z rekomendacją) przed kodowaniem; propozycja trafia do `DECYZJE.md` → „Propozycje” (przez Kustosza). Uzupełnienia zgodne z kanonem i wartościami roboczymi idą bez zatrzymania – trafiają do raportu kamienia.
