@@ -1,0 +1,77 @@
+{
+  "desc": "Ofiara z części ciała – cięcie, mlaśnięcie, kapanie, niski pomruk",
+  "peak_db": -1,
+  "seed": 37,
+  "reverb": {
+    "size": 0.5,
+    "mix": 0.25,
+    "damp": 0.5,
+    "tail": 0.8
+  },
+  "layers": [
+    {
+      "name": "slice",
+      "wave": "noise",
+      "freq": 22000,
+      "attack": 0.005,
+      "sustain": 0.02,
+      "decay": 0.1,
+      "filter": {
+        "type": "bp",
+        "cutoff": 5000,
+        "cutoff_end": 1500,
+        "res": 0.5
+      }
+    },
+    {
+      "name": "squelch",
+      "delay": 0.05,
+      "wave": "noise",
+      "freq": 2400,
+      "attack": 0.01,
+      "sustain": 0.04,
+      "decay": 0.25,
+      "filter": {
+        "type": "bp",
+        "cutoff": 700,
+        "cutoff_end": 220,
+        "res": 0.85
+      },
+      "drive": 0.4,
+      "volume": 0.9
+    },
+    {
+      "name": "drip",
+      "delay": 0.3,
+      "wave": "sine",
+      "freq": 1100,
+      "sustain": 0.003,
+      "decay": 0.05,
+      "slide": -40,
+      "curve": 2,
+      "volume": 0.4,
+      "retrig": {
+        "count": 3,
+        "interval": 0.16,
+        "accel": 1.2,
+        "gain": 0.8,
+        "jitter": 2
+      }
+    },
+    {
+      "name": "drone",
+      "wave": "saw",
+      "freq": 55,
+      "attack": 0.05,
+      "sustain": 0.3,
+      "decay": 0.5,
+      "filter": {
+        "type": "lp",
+        "cutoff": 450,
+        "res": 0.5
+      },
+      "ring": 23,
+      "volume": 0.6
+    }
+  ]
+}

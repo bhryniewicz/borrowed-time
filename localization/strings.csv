@@ -17,3 +17,674 @@ TAB_ENVELOPES,KOPERTY,ENVELOPES
 TAB_DEMON,DEMON,DEMON
 TAB_HELPERS,POMOCNICY,HELPERS
 SHOP_EMPTY,Brak ofert.,No offers.
+TRAP_PENDULUM,WAHADŁO,PENDULUM
+TRAP_TRAPDOOR,ZAPADNIA,TRAPDOOR
+PART_CHAIN,ŁAŃCUCH,CHAIN
+PART_RUSTY_SPRING,ZARDZEWIAŁA SPRĘŻYNA,RUSTY SPRING
+BUILD_BLOCK_LOCKED,GNIAZDO ZABLOKOWANE,NEST LOCKED
+BUILD_BLOCK_OCCUPIED,GNIAZDO ZAJĘTE,NEST OCCUPIED
+BUILD_BLOCK_UNKNOWN_SCHEMATIC,NIEZNANY SCHEMAT,UNKNOWN SCHEMATIC
+BUILD_BLOCK_MISSING_PARTS,BRAKUJE CZĘŚCI: %d,MISSING %d PART
+BUILD_BLOCK_NO_SAND,ZA MAŁO PIASKU,NOT ENOUGH SAND
+SELL_SOUL,SPRZEDAJ DUSZĘ,SELL A SOUL
+SELL_SOUL_PRICE,1 DUSZA > +%d S,1 SOUL > +%d S
+SCHEM_PENDULUM_1,WAHADŁO I,PENDULUM I
+SCHEM_TRAPDOOR_1,ZAPADNIA I,TRAPDOOR I
+SCHEM_SCALE_1,WAGA I,SCALE I
+KIND_VERDICT,WYROK,VERDICT
+KIND_TRIAL,PRÓBA,TRIAL
+KIND_ROULETTE,RULETKA,ROULETTE
+KIND_VERDICT_LOWER,Wyrok,Verdict
+KIND_TRIAL_LOWER,Próba,Trial
+KIND_ROULETTE_LOWER,Ruletka,Roulette
+NEST_BUILD_HINT,+ BUDUJ,+ BUILD
+NEST_DURABILITY,%d / %d,%d / %d
+NEST_BROKEN,ZEPSUTA,BROKEN
+NEST_PULL,POCIĄGNIJ,PULL
+NEST_DISMANTLE,ROZBIERZ,DISMANTLE
+NEST_DISMANTLE_CONFIRM,NA PEWNO?,SURE?
+NEST_COOLDOWN,GOTOWA ZA %.1f S,READY IN %.1f S
+NEST_ADMIT_HINT,WPROWADŹ OFIARĘ,ADMIT VICTIM
+NEST_WAITING,CZEKA NA OFIARĘ,AWAITING VICTIM
+QUEUE_NEXT,NASTĘPNA ZA %d S,NEXT IN %d S
+BUILD_TITLE,GNIAZDO %d · WYBIERZ SCHEMAT,NEST %d · CHOOSE SCHEMATIC
+BUILD_TIME_PAUSED,CZAS STOI · %s,TIME PAUSED · %s
+BUILD_UNDISCOVERED,? NIEODKRYTE,? UNDISCOVERED
+BUILD_SCHEMATIC,SCHEMAT · %s,SCHEMATIC · %s
+BUILD_REQUIRED_PARTS,WYMAGANE CZĘŚCI,REQUIRED PARTS
+BUILD_SAND_COST,Koszt piasku,Sand cost
+BUILD_DURABILITY,Trwałość,Durability
+BUILD_YIELD,Wydajność,Yield
+BUILD_USES,%d UŻYĆ,%d USES
+BUILD_CONFIRM,BUDUJ · %s,BUILD · %s
+DEBUG_BLOOD_FULL,KREW: PEŁNA,BLOOD: FULL
+DEBUG_BLOOD_LIMITED,KREW: OGRANICZONA,BLOOD: LIMITED
+TRAP_SCALE,WAGA,THE SCALE
+TRAP_SCALE_TASK,"Musi zrzucić z siebie ciężar, zanim szala przeważy. Ciałem, jeśli trzeba.","He must shed his own weight before the scale tips. Flesh, if need be."
+PART_WIRE,KOLCZASTY DRUT,BARBED WIRE
+SIN_GREED,CHCIWOŚĆ,GREED
+SIN_WRATH,GNIEW,WRATH
+SIN_SLOTH,LENISTWO,SLOTH
+SIN_PRIDE,PYCHA,PRIDE
+SIN_ENVY,ZAZDROŚĆ,ENVY
+SIN_GLUTTONY,OBŻARSTWO,GLUTTONY
+SIN_LUST,ROZPUSTA,LUST
+VICTIM_FACE,POTĘPIONY,THE DAMNED
+VICTIM_MASK,ZAMASKOWANY,THE MASKED
+VICTIM_BAG,ZAWORKOWANY,THE BAGGED
+HELPER_EXECUTIONER,KAT,EXECUTIONER
+HELPER_CONFESSOR,SPOWIEDNIK,CONFESSOR
+DEMON_KILL_1,Pyszne. Jeszcze.,Delicious. More.
+DEMON_KILL_2,Krzyczał ładniej niż poprzedni.,He screamed nicer than the last one.
+DEMON_KILL_3,Twój piasek pachnie krwią. Lubię to.,Your sand smells of blood. I like that.
+DEMON_SPARE_1,Ocaliłeś go? Ciekawe…,You spared him? Curious…
+DEMON_SPARE_2,Litość. Rzadki towar w tej piwnicy.,Mercy. A rare commodity in this cellar.
+DEMON_SPARE_3,"Zobaczymy, ile jest wart żywy.",Let's see what he's worth alive.
+DEMON_SIN_MATCH_1,Grzech pasuje do kary. Jak ładnie.,The sin fits the punishment. How neat.
+DEMON_SIN_MATCH_2,Dobrze dobrane. Prawie jak ja.,Well chosen. Almost like me.
+DEMON_CONVERT_1,Kolejna dusza w twojej służbie. Na razie.,Another soul in your service. For now.
+DEMON_CONVERT_2,Zbierasz ludzi? Każdy kiedyś zdradza.,Collecting people? Everyone betrays eventually.
+TRAP_PENDULUM_TASK,Ostrze schodzi niżej z każdym wahnięciem. Nie ma ucieczki.,The blade drops lower with every swing. There is no escape.
+TRAP_TRAPDOOR_TASK,Podłoga ustępuje. Na dole czekają kolce.,The floor gives way. Spikes wait below.
+TRIAL_TITLE,PRÓBA · %s,TRIAL · %s
+TRIAL_DEMON_QUOTE,Szanse są prawdziwe. Czy był tego wart – wiesz tylko ty.,"The odds are true. Whether he is worth it, only you will know."
+TRIAL_ODDS_NOTE,SZANSE ZAWSZE JAWNE,ODDS ALWAYS SHOWN
+TRIAL_PULL,POCIĄGNIJ DŹWIGNIĘ,PULL THE LEVER
+TRIAL_DONE,ZAMKNIJ,CLOSE
+TRIAL_DIES,GINIE %d%%,DIES %d%%
+TRIAL_SURVIVES,PRZEŻYJE %d%%,SURVIVES %d%%
+TRIAL_HELP,POMÓŻ +%d%% · %s,HELP +%d%% · %s
+TRIAL_HINDER,POGRĄŻ -%d%% · %d,HINDER -%d%% · %d
+TRIAL_SIN_MATCH_BLOOD,DOPASOWANIE +%d%% KRWI,SIN MATCH +%d%% BLOOD
+TRIAL_SIN_MATCH_SURVIVAL,DOPASOWANIE +%d%% PRZEŻYCIA,SIN MATCH +%d%% SURVIVAL
+TRIAL_OUTCOMES,WYNIKI,OUTCOMES
+TRIAL_OUTCOME_DIES,Ginie: %d Dusza + %d Krwi,Dies: %d Soul + %d Blood
+TRIAL_OUTCOME_SURVIVES,"Przeżyje: Ocalały, nawrócenie 0 / %d","Survives: Survivor, conversion 0 / %d"
+TRIAL_ROLLING,WAGA SIĘ CHWIEJE...,THE SCALE TIPS...
+TRIAL_RESULT_SURVIVED,PRZEŻYŁ,SURVIVED
+TRIAL_RESULT_DIED,ZGINĄŁ,DIED
+TRIAL_RESULT_INFO_SURVIVED,Przeżył przy szansie %d%%. Porozmawiaj z nim w zakładce POMOCNICY.,Survived at %d%% odds. Talk to him in the HELPERS tab.
+TRIAL_RESULT_INFO_DIED,Zginął przy szansie przeżycia %d%%.,Died at %d%% odds of survival.
+NEST_TRIAL_OPEN,OSĄDŹ,JUDGE
+NEST_SIN_MATCH,DOPASOWANIE,SIN MATCH
+SURVIVOR,OCALAŁY,SURVIVOR
+SURVIVOR_TALK,ROZMOWA · %s,TALK · %s
+SURVIVOR_CHOOSE,WYBIERZ KLASĘ,CHOOSE CLASS
+HELPER_IDLE,czeka na rozkazy,awaiting orders
+CLASS_TITLE,NAWRÓCONY · WYBIERZ KLASĘ,CONVERTED · CHOOSE A CLASS
+CLASS_SUBTITLE,Grzech: %s · podpowiedź: %s,Sin: %s · suggested: %s
+CLASS_SUGGESTED,PODPOWIEDŹ,SUGGESTED
+CLASS_CHOOSE,WYBIERZ,CHOOSE
+CLASS_NO_SLOT,BRAK WOLNEGO MIEJSCA (MAKS. %d),NO FREE SLOT (MAX %d)
+CLASS_EXECUTIONER_DESC,Zabija. Prowadzi Wyroki. Je Krew.,Kills. Runs Verdicts. Eats Blood.
+CLASS_CONFESSOR_DESC,Ocala. Prowadzi Próby. Je Piasek.,Spares. Guides Trials. Eats Sand.
+ENVELOPE_BLOCK_UNKNOWN,NIEZNANA KOPERTA,UNKNOWN ENVELOPE
+ENVELOPE_BLOCK_LIFE_OVER,PIASEK SIĘ SKOŃCZYŁ,YOUR SAND RAN OUT
+ENVELOPE_BLOCK_OPEN,NAJPIERW ZAMKNIJ KOPERTĘ,CLOSE THE ENVELOPE FIRST
+ENVELOPE_BLOCK_EVENT_ONLY,TYLKO OD DEMONA,DEMON'S GIFT ONLY
+ENVELOPE_BLOCK_EMPTY,KOPERTA PUSTA,ENVELOPE IS EMPTY
+ENVELOPE_BLOCK_NO_BLOOD,ZA MAŁO KRWI,NOT ENOUGH BLOOD
+ENVELOPE_BLOCK_NO_SAND,ZA MAŁO PIASKU,NOT ENOUGH SAND
+ENVELOPE_BLOCK_NO_CARD,BRAK KARTY DO PRZELOSOWANIA,NO CARD TO REDRAW
+ENVELOPE_BLOCK_NO_REDRAW,BRAK PRZELOSOWAŃ,NO REDRAWS LEFT
+CARD_BLOCK_EMPTY_SLOT,PUSTY SLOT,EMPTY SLOT
+CARD_BLOCK_LIFE_OVER,PIASEK SIĘ SKOŃCZYŁ,YOUR SAND RAN OUT
+CARD_BLOCK_QUEUE_FULL,KOLEJKA PEŁNA,QUEUE FULL
+CARD_BLOCK_CANNOT_APPLY,NIE TERAZ,NOT NOW
+SCHEM_PENDULUM_2,WAHADŁO II,PENDULUM II
+SCHEM_TRAPDOOR_2,ZAPADNIA II,TRAPDOOR II
+SCHEM_SCALE_2,WAGA II,SCALE II
+ENV_GREY,SZARA KOPERTA,GREY ENVELOPE
+ENV_GREY_DESC,"3 karty: głównie części i drobny czas, czasem ofiara. Małe ryzyko klątwy.","3 cards: mostly parts and a little time, sometimes a victim. Small risk of a curse."
+ENV_RED,CZERWONA KOPERTA,RED ENVELOPE
+ENV_RED_DESC,"3 karty z lepszymi szansami na rzadkie: schematy, pakty, cudzy czas. Średnie ryzyko.","3 cards with better odds of rare ones: schematics, pacts, stolen time. Medium risk."
+ENV_BLACK,CZARNA KOPERTA,BLACK ENVELOPE
+ENV_BLACK_DESC,1 karta w ciemno za połowę piasku startowego: ogromna nagroda albo ogromna klątwa.,1 card drawn blind for half your starting sand: a huge reward or a huge curse.
+ENV_WAX,LAKOWA KOPERTA,WAX-SEALED ENVELOPE
+ENV_WAX_DESC,"Pieczęć demona: 5 kart bez klątw, ostatnia zawsze Legendarna. Tylko ze zdarzeń.","The demon's seal: 5 cards with no curses, the last one always Legendary. Events only."
+CARD_TIME_HANDFUL,GARŚĆ PIASKU,HANDFUL OF SAND
+CARD_TIME_HANDFUL_DESC,+45 s piasku od razu.,+45 s of sand at once.
+CARD_TIME_THICK_SAND,GĘSTY PIASEK,THICK SAND
+CARD_TIME_THICK_SAND_DESC,Przez 120 s gry piasek spada 2× wolniej.,"For 120 s of play, sand falls 2× slower."
+CARD_TIME_STOLEN,CUDZY CZAS,STOLEN TIME
+CARD_TIME_STOLEN_DESC,"+10 min piasku od razu – czyjeś życie, teraz twoje.","+10 min of sand at once – someone's life, now yours."
+CARD_PARTS_TWO_CHAINS,DWA ŁAŃCUCHY,TWO CHAINS
+CARD_PARTS_TWO_CHAINS_DESC,2× Łańcuch od razu.,2× Chain at once.
+CARD_PARTS_MATTRESS_SPRINGS,SPRĘŻYNY Z MATERACA,MATTRESS SPRINGS
+CARD_PARTS_MATTRESS_SPRINGS_DESC,2× Zardzewiała sprężyna od razu.,2× Rusty Spring at once.
+CARD_PARTS_WIRE_COIL,KŁĘBEK DRUTU,COIL OF WIRE
+CARD_PARTS_WIRE_COIL_DESC,2× Kolczasty drut od razu.,2× Barbed Wire at once.
+CARD_SCHEM_TRAPDOOR_2,SCHEMAT: ZAPADNIA II,SCHEMATIC: TRAPDOOR II
+CARD_SCHEM_TRAPDOOR_2_DESC,"Na stałe odkrywasz Zapadnię II: +2 trwałości, łup ×1,35.","Permanently unlocks Trapdoor II: +2 durability, ×1.35 loot."
+CARD_SCHEM_PENDULUM_2,SCHEMAT: WAHADŁO II,SCHEMATIC: PENDULUM II
+CARD_SCHEM_PENDULUM_2_DESC,"Na stałe odkrywasz Wahadło II: +2 trwałości, łup ×1,25.","Permanently unlocks Pendulum II: +2 durability, ×1.25 loot."
+CARD_SCHEM_SCALE_2,SCHEMAT: WAGA II,SCHEMATIC: SCALE II
+CARD_SCHEM_SCALE_2_DESC,"Na stałe odkrywasz Wagę II: +2 trwałości, łup ×1,25.","Permanently unlocks Scale II: +2 durability, ×1.25 loot."
+CARD_VICTIM_WRATHFUL,GNIEWNY RZEŹNIK,WRATHFUL BUTCHER
+CARD_VICTIM_WRATHFUL_DESC,"Na rękę: wzywa do kolejki Potępionego z grzechem Gniewu (pasuje do Wahadła), gdy jest wolne miejsce.",To hand: summons a Damned with the sin of Wrath to the queue (matches the Pendulum) if there is room.
+CARD_VICTIM_GREEDY,CHCIWY BANKIER,GREEDY BANKER
+CARD_VICTIM_GREEDY_DESC,"Na rękę: wzywa do kolejki Zamaskowanego z grzechem Chciwości (pasuje do Zapadni), gdy jest wolne miejsce.",To hand: summons a Masked with the sin of Greed to the queue (matches the Trapdoor) if there is room.
+CARD_VICTIM_GLUTTON,OBŻARTUCH W WORKU,BAGGED GLUTTON
+CARD_VICTIM_GLUTTON_DESC,"Na rękę: wzywa do kolejki Zaworkowanego z grzechem Obżarstwa (pasuje do Wagi), gdy jest wolne miejsce.",To hand: summons a Bagged with the sin of Gluttony to the queue (matches the Scale) if there is room.
+CARD_CURSE_CRACKED_GLASS,PĘKNIĘTE SZKŁO,CRACKED GLASS
+CARD_CURSE_CRACKED_GLASS_DESC,Klątwa: tracisz 30 s piasku od razu.,Curse: you lose 30 s of sand at once.
+CARD_CURSE_DOUBLE_FALL,2× SPADEK,2× FALL
+CARD_CURSE_DOUBLE_FALL_DESC,Klątwa: przez 20 s gry piasek spada 2× szybciej.,"Curse: for 20 s of play, sand falls 2× faster."
+CARD_CURSE_BLEEDING_GLASS,KRWAWIĄCA KLEPSYDRA,BLEEDING HOURGLASS
+CARD_CURSE_BLEEDING_GLASS_DESC,Klątwa: tracisz 5 min piasku od razu – to może zakończyć życie.,Curse: you lose 5 min of sand at once – this can end your life.
+CARD_PACT_BLOOD_OATH,KRWAWA PRZYSIĘGA,BLOOD OATH
+CARD_PACT_BLOOD_OATH_DESC,"Na rękę: następna Próba na pewno kończy się śmiercią (szansa 0%, bez POMOCY).","To hand: your next Trial always ends in death (0% chance, no HELP)."
+CARD_PACT_THREE_VERDICTS,TRZY WYROKI,THREE VERDICTS
+CARD_PACT_THREE_VERDICTS_DESC,"Na rękę: 3 następne Próby na pewno kończą się śmiercią (szansa 0%, bez POMOCY).","To hand: your next 3 Trials always end in death (0% chance, no HELP)."
+CARD_KEY_ARCHIVE,KLUCZ DO ARCHIWUM,ARCHIVE KEY
+CARD_KEY_ARCHIVE_DESC,"Na stałe: Klucz do Archiwum, gdzie Kronika ma swoje drzwi.","Permanent: the key to the Archive, where the Chronicle keeps its door."
+CARD_KEY_WORKSHOP,KLUCZ DO WARSZTATU,WORKSHOP KEY
+CARD_KEY_WORKSHOP_DESC,"Na stałe: Klucz do Warsztatu, gdzie części wyrabiają się same.","Permanent: the key to the Workshop, where parts make themselves."
+CARD_KEY_TRIAL_ROOM,KLUCZ DO SALI PRÓB,TRIAL ROOM KEY
+CARD_KEY_TRIAL_ROOM_DESC,"Na stałe: Klucz do Sali Prób, gdzie na ścianie wiszą szanse każdej Próby na każdy grzech.","Permanent: the key to the Trial Room, where every Trial's odds against every sin hang on the wall."
+CARD_KEY_CHAPEL,KLUCZ DO KAPLICY,CHAPEL KEY
+CARD_KEY_CHAPEL_DESC,"Na stałe: Klucz do Kaplicy, gdzie Pokój Ofiary przyjmuje cząstkę ciebie za piasek.","Permanent: the key to the Chapel, where the Sacrifice Room takes a piece of you for sand."
+FATE_TYPE_TIME,CZAS,TIME
+FATE_TYPE_PARTS,CZĘŚCI,PARTS
+FATE_TYPE_SCHEMATIC,SCHEMAT,SCHEMATIC
+FATE_TYPE_VICTIM,OFIARA,VICTIM
+FATE_TYPE_CURSE,KLĄTWA,CURSE
+FATE_TYPE_PACT,PAKT,PACT
+FATE_TYPE_KEY,KLUCZ,KEY
+FATE_TIMING_INSTANT,OD RAZU,INSTANT
+FATE_TIMING_HAND,NA RĘKĘ,HAND
+FATE_TIMING_PERMANENT,NA STAŁE,PERMANENT
+FATE_LABEL,%s · %s,%s · %s
+FATE_RARITY_1,POSPOLITA,COMMON
+FATE_RARITY_2,NIEPOSPOLITA,UNCOMMON
+FATE_RARITY_3,RZADKA,RARE
+FATE_RARITY_4,EPICKA,EPIC
+FATE_RARITY_5,MITYCZNA,MYTHIC
+FATE_RARITY_6,LEGENDARNA,LEGENDARY
+FATE_RARITY_7,DEMONICZNA,DEMONIC
+FATE_RESULT_INSTANT,DZIAŁA,APPLIED
+FATE_RESULT_HAND,NA RĘKĘ,TO HAND
+FATE_RESULT_PERMANENT,NA ZAWSZE,FOREVER
+FATE_RESULT_LOST,PRZEPADA,LOST
+FATE_LOST_MSG,RĘKA PEŁNA: %s PRZEPADA (ZOSTAJE W KRONICE),HAND FULL: %s IS LOST (KEPT IN THE CHRONICLE)
+FATE_RARE_HINT,COŚ RZADKIEGO…,SOMETHING RARE…
+FATE_USE,UŻYJ,USE
+FATE_DISCARD,ODRZUĆ,DISCARD
+FATE_BACK,WRÓĆ,BACK
+FATE_PACT_ACTIVE,PAKT ×%d,PACT ×%d
+FATE_PACT_TIP,Pakt: %d następnych Prób kończy się śmiercią.,Pact: your next %d Trials end in death.
+FATE_CURSE_ACTIVE,×%s,×%s
+FATE_CURSE_TIP,Piasek spada %s× szybciej.,Sand falls %s× faster.
+ENVELOPE_CARDS,KARTY: %d,CARDS: %d
+ENVELOPE_ODDS,SZANSE RZADKOŚCI (%),RARITY ODDS (%)
+ENVELOPE_ODDS_SHORT,SZANSE (%),ODDS (%)
+ENVELOPE_PROGRESS,ODKRYTE %d / %d,REVEALED %d / %d
+ENVELOPE_CLICK_HINT,"KLIKNIJ KARTĘ, BY JĄ ODKRYĆ",CLICK A CARD TO REVEAL IT
+ENVELOPE_REVEAL_ALL,ODKRYJ WSZYSTKIE,REVEAL ALL
+ENVELOPE_CLOSE,ZABIERZ KARTY,TAKE THE CARDS
+CHRONICLE_BUTTON,KRONIKA · %d / %d,CHRONICLE · %d / %d
+CHRONICLE_TITLE,KRONIKA,CHRONICLE
+CHRONICLE_COUNT,WYLOSOWANE %d / %d,DRAWN %d / %d
+CHRONICLE_UNKNOWN,???,???
+CHRONICLE_CLOSE,ZAMKNIJ,CLOSE
+FATE_CURSE_ACTIVE_TIMED,×%s %s,×%s %s
+LIFE_BONUS_FIRST_CONVERT,PIERWSZY NAWRÓCONY,FIRST CONVERT
+LIFE_BONUS_FLAWLESS,ŻADNA PUŁAPKA NIE PĘKŁA,NO TRAP BROKE
+LIFE_SCARS_MIN,MINIMUM ZA ŻYCIE,MINIMUM PER LIFE
+PERK_BRANCH_HOURGLASS,KLEPSYDRA,HOURGLASS
+PERK_BRANCH_TRAPS,PUŁAPKI,TRAPS
+PERK_BRANCH_VICTIMS,OFIARY,VICTIMS
+PERK_BRANCH_HELPERS,POMOCNICY,HELPERS
+PERK_BRANCH_ENVELOPES,KOPERTY,ENVELOPES
+PERK_BRANCH_GAMBLE,HAZARD,GAMBLE
+PERK_BRANCH_KEYS,KLUCZE,KEYS
+PERK_BRANCH_AUTOMATION,AUTOMATY,AUTOMATION
+PERK_SPARE_SAND,ZAPAS PIASKU,SPARE SAND
+PERK_SPARE_SAND_DESC,Każde życie zaczynasz z 30 s piasku więcej.,Every life starts with 30 s more sand.
+PERK_NARROW_NECK,WĄSKIE GARDŁO,NARROW NECK
+PERK_NARROW_NECK_DESC,Piasek przesypuje się o 10% wolniej.,Sand falls 10% slower.
+PERK_REMEMBERED_SCARS,PAMIĘTNE BLIZNY,LASTING SCARS
+PERK_REMEMBERED_SCARS_DESC,"Blizny za przeżyte minuty ×1,25 (premie bez zmian).",Scars from minutes lived ×1.25 (bonuses unchanged).
+PERK_TEMPERED_STEEL,KUTA STAL,TEMPERED STEEL
+PERK_TEMPERED_STEEL_DESC,Każda nowa pułapka wytrzymuje 1 użycie więcej.,Every new trap lasts 1 more use.
+PERK_TORTURERS_LEDGER,KSIĘGA OPRAWCY,FLAYER'S LEDGER
+PERK_TORTURERS_LEDGER_DESC,"Na stałe odkrywasz schematy II: Wahadło, Wagę i Zapadnię.","Permanently unlocks tier II schematics: Pendulum, Scale and Trapdoor."
+PERK_THIRD_NEST,TRZECIE GNIAZDO,THIRD NEST
+PERK_THIRD_NEST_DESC,Każde życie zaczynasz z 1 odblokowanym Gniazdem więcej.,Every life starts with 1 more unlocked Nest.
+PERK_WHISPERS_AT_DOOR,SZEPT ZZA DRZWI,DOOR WHISPERS
+PERK_WHISPERS_AT_DOOR_DESC,"Widzisz grzechy 2 następnych ofiar, zanim zapukają.",You see the sins of the next 2 victims before they knock.
+PERK_LONG_CHAIN,DŁUGI ŁAŃCUCH,LONG CHAIN
+PERK_LONG_CHAIN_DESC,+1 miejsce w kolejce przy drzwiach.,+1 spot in the queue at the door.
+PERK_HUNGRY_DEMON,GŁODNY DEMON,HUNGRY DEMON
+PERK_HUNGRY_DEMON_DESC,"Ofiary przychodzą o 20% częściej, ale Dusza daje 6 s piasku mniej.","Victims come 20% more often, but a Soul gives 6 s less sand."
+PERK_SOFT_WORDS,CICHE SŁOWA,SOFT WORDS
+PERK_SOFT_WORDS_DESC,Każda rozmowa nawracająca kosztuje 5 s piasku mniej.,Each conversion talk costs 5 s less sand.
+PERK_SHARED_CELL,WSPÓLNA CELA,SHARED CELL
+PERK_SHARED_CELL_DESC,"+1 miejsce na pomocnika, a demon znosi o 1 Kata lub Spowiednika przewagi więcej.","+1 helper slot, and the demon tolerates 1 more Executioner or Confessor of imbalance."
+PERK_LOYAL_TO_GRAVE,WIERNY DO GROBU,LOYAL TO THE GRAVE
+PERK_LOYAL_TO_GRAVE_DESC,1 pomocnik przechodzi z tobą do następnego życia.,1 helper follows you into the next life.
+PERK_DEMON_HAGGLE,TARG Z DEMONEM,HARD BARGAIN
+PERK_DEMON_HAGGLE_DESC,Koperty kosztują o 15% mniej.,Envelopes cost 15% less.
+PERK_DEEP_POCKET,GŁĘBOKA KIESZEŃ,DEEP POCKET
+PERK_DEEP_POCKET_DESC,+1 miejsce w ręce na Karty Losu.,+1 hand slot for Fate Cards.
+PERK_WAX_WARD,WOSKOWA PIECZĘĆ,WAX WARD
+PERK_WAX_WARD_DESC,Przekleństwa wypadają o 40% rzadziej w swojej rzadkości; szanse rzadkości bez zmian.,Curses are drawn 40% less often within their rarity; rarity odds stay the same.
+PERK_STEADY_HAND,PEWNA RĘKA,STEADY HAND
+PERK_STEADY_HAND_DESC,Każde HELP w Próbie daje 5 p.p. szansy przeżycia więcej (limit 95%).,Each HELP in a Trial adds 5 more percentage points of survival chance (cap 95%).
+PERK_BOTH_SCALES,NA OBIE SZALE,BOTH SCALES
+PERK_BOTH_SCALES_DESC,"HELP kosztuje 5 s piasku mniej, HINDER 2 Krwi mniej, a marża demona w Zakładzie o Próbę spada o 2 pkt proc.","HELP costs 5 s less sand, HINDER 2 less Blood, and the demon's edge on Trial bets drops by 2 points."
+PERK_SECOND_DRAW,DRUGIE LOSOWANIE,SECOND DRAW
+PERK_SECOND_DRAW_DESC,"2 razy na życie zapłacisz piaskiem (koszt widać przed decyzją, co najmniej 1,5× ceny Koperty), by odrzucić kartę z Czarnej Koperty bez jej efektu i wylosować nową z tymi samymi szansami – tę musisz przyjąć, nawet klątwę.","Twice per life, pay sand (cost shown before you choose, at least 1.5× the envelope price) to reject a Black Envelope card without its effect and draw a new one at the same odds – you must keep that one, even a curse."
+PERK_WORKSHOP_KEY,KLUCZ DO WARSZTATU,WORKSHOP KEY
+PERK_WORKSHOP_KEY_DESC,"Na stałe otwiera Warsztat: etap 5 automatyzacji, który co 30 s wyrabia 1 część z Krwi (3–5 Krwi za część).","Permanently opens the Workshop: automation stage 5, which makes 1 part from Blood every 30 s (3–5 Blood per part)."
+PERK_ARCHIVE_KEY,KLUCZ DO ARCHIWUM,ARCHIVE KEY
+PERK_ARCHIVE_KEY_DESC,"Na stałe otwiera Archiwum, a w nim Kronikę wszystkich wylosowanych kart i ich kompletów.","Permanently opens the Archive and the Chronicle inside, with every card you have drawn and its sets."
+PERK_CHAPEL_KEY,KLUCZ DO KAPLICY,CHAPEL KEY
+PERK_CHAPEL_KEY_DESC,"Na stałe otwiera Kaplicę z Pokojem Ofiary: 4 części ciała, każda raz na życie daje piasek teraz i karę do końca życia.","Permanently opens the Chapel with the Sacrifice Room: 4 body parts, each once per life, sand now and a penalty until death."
+PERK_MAIMED_PROFIT,OKALECZONY ZYSK,MAIMED PROFIT
+PERK_MAIMED_PROFIT_DESC,"Każda część oddana wcześniej w tym życiu daje +20% piasku za następną ofiarę w Pokoju Ofiary (kary bez zmian).","Each part given earlier this life adds +20% sand to your next offering in the Sacrifice Room (penalties unchanged)."
+PERK_RUSTED_MECHANIC,RDZAWY MECHANIK,RUSTED MECHANIC
+PERK_RUSTED_MECHANIC_DESC,Etap 4: zepsute pułapki naprawiają się same za 50% części i piasku budowy.,Stage 4: broken traps repair themselves for 50% of the build's parts and sand.
+PERK_BONE_CONSTRUCTOR,KOŚCIANY MURARZ,BONE MASON
+PERK_BONE_CONSTRUCTOR_DESC,Etap 6: puste Gniazdo samo stawia wybrany schemat za pełną cenę budowy.,Stage 6: an empty Nest builds its chosen schematic by itself at full build cost.
+PERK_CHAIN_QUEUE,SZEREG SKUTYCH,CHAINED QUEUE
+PERK_CHAIN_QUEUE_DESC,"Etap 7: ofiary same wchodzą do wolnych pułapek, najpierw tam, gdzie grzech pasuje.","Stage 7: victims walk into free traps by themselves, sin matches first."
+DECIMAL_SEP,",",.
+QUEUE_UPCOMING,ZA DRZWIAMI:,BEHIND THE DOOR:
+BETWEEN_LIFE_ENDED,ŻYCIE %d · KONIEC,LIFE %d · ENDED
+BETWEEN_TITLE,PIASEK SIĘ SKOŃCZYŁ,THE SAND RAN OUT
+BETWEEN_SURVIVED,Przeżyty czas,Survived
+BETWEEN_MINUTES,Minuty × %s,Minutes × %s
+BETWEEN_KILLED_SAVED,Zabici / ocaleni,Killed / saved
+BETWEEN_SCARS,BLIZNY,SCARS
+BETWEEN_SCARS_BALANCE,BLIZNY %d > %d,SCARS %d > %d
+BETWEEN_YEARS,LATA ODZYSKANE,YEARS RECLAIMED
+BETWEEN_LAST_CHANCE,OSTATNIA SZANSA,LAST CHANCE
+BETWEEN_LAST_CHANCE_DESC,"Zablokowana. Wszystko albo nic, gdy piasek się kończy – wkrótce.",Locked. All or nothing as the sand runs out – coming soon.
+BETWEEN_BEGIN,ROZPOCZNIJ ŻYCIE %d,BEGIN LIFE %d
+BETWEEN_PERKS,STAŁE PERKI,PERMANENT PERKS
+BETWEEN_OWNED,POSIADANY,OWNED
+BETWEEN_SOON,WKRÓTCE,SOON
+BETWEEN_TIER,POZIOM %s,TIER %s
+BETWEEN_HINT,"Najedź na perk, żeby zobaczyć, co daje. Kliknięcie kupuje.",Hover a perk to see what it does. Click to buy.
+BETWEEN_STATE_OWNED,POSIADANY – DZIAŁA OD NASTĘPNEGO ŻYCIA,OWNED – WORKS FROM THE NEXT LIFE ON
+BETWEEN_STATE_AVAILABLE,KLIKNIJ: KUP ZA %d BLIZN,CLICK: BUY FOR %d SCARS
+BETWEEN_STATE_TOO_EXPENSIVE,ZA MAŁO BLIZN: MASZ %d Z %d,NOT ENOUGH SCARS: %d OF %d
+BETWEEN_STATE_LOCKED,NAJPIERW KUP POZIOM %s TEJ GAŁĘZI,BUY TIER %s OF THIS BRANCH FIRST
+BETWEEN_STATE_COMING_SOON,WKRÓTCE – TA MECHANIKA JESZCZE NIE DZIAŁA,COMING SOON – NOT IN THE GAME YET
+BETWEEN_SACRIFICE,POKÓJ OFIARY · ZABLOKOWANY,SACRIFICE ROOM · LOCKED
+BETWEEN_SACRIFICE_DESC,Wymaga Klucza do Kaplicy. Cząstka ciebie za piasek – rana zostaje do śmierci.,Needs the Chapel key. A piece of you for sand – the wound stays until death.
+BETWEEN_FINGER,PALEC +1:00,FINGER +1:00
+BETWEEN_EYE,OKO +3:00,EYE +3:00
+BETWEEN_YEARS_GAINED,+%d W TYM ŻYCIU,+%d THIS LIFE
+DEMON_BORED_1,Znowu tylko rzeź? Nudzisz mnie. Dusze tanieją.,Only slaughter again? You bore me. Souls are getting cheaper.
+DEMON_BORED_2,"Tylu katów, a żadnej niespodzianki.","So many executioners, and not a single surprise."
+DEMON_ANGRY_1,Same modlitwy w mojej piwnicy? To mnie złości.,Nothing but prayers in my cellar? That angers me.
+DEMON_ANGRY_2,Twoi spowiednicy psują mi zabawę. Zapłacisz.,Your confessors spoil my fun. You will pay.
+HELPER_WORKING,pracuje sam,works on his own
+HELPER_NO_BLOOD,BRAK KRWI,NO BLOOD
+HELPER_NO_SAND,BRAK PIASKU,NO SAND
+HELPER_IDLE_TIP,"Stoi: nie ma czym zapłacić utrzymania. Wróci do pracy, gdy będzie %s.",Idle: nothing to pay the upkeep with. Back to work once there is %s.
+HELPER_UPKEEP_ROW,UTRZ. %s,UPKEEP %s
+UPKEEP_BLOOD_MIN,-%s/MIN,-%s/MIN
+UPKEEP_SAND_MIN,-%s S/MIN,-%s S/MIN
+UPKEEP_TIP,"Utrzymanie pomocników na minutę: Kat płaci Krwią, Spowiednik piaskiem (tylko powyżej progu alarmu).","Helper upkeep per minute: Executioners pay in Blood, Confessors in sand (only above the alarm threshold)."
+IMBALANCE_BORED,ZNUDZONY · DUSZE -%d%%,BORED · SOULS -%d%%
+IMBALANCE_ANGRY,ZŁY · PRZEKLEŃSTWA ×%s,ANGRY · CURSES ×%s
+IMBALANCE_BORED_TIP,Za dużo Katów (o ponad %d więcej niż Spowiedników). Demon płaci mniej piasku za Dusze.,Too many Executioners (more than %d over Confessors). The demon pays less sand for Souls.
+IMBALANCE_ANGRY_TIP,Za dużo Spowiedników (o ponad %d więcej niż Katów). W Kopertach częściej trafiają się Przekleństwa.,Too many Confessors (more than %d over Executioners). Curses show up more often in Envelopes.
+NEST_SAND_FLOWING,PIASEK LECI,SAND FLOWS
+NEST_SAND_FLOWING_TIP,"Próbę prowadzi Spowiednik: czas nie stoi, a szansa przeżycia jest wyższa. Rozstrzygasz Ty.",A Confessor leads this Trial: time keeps flowing and the survival odds are higher. You decide.
+TRIAL_SAND_FLOWING,PIASEK LECI · %s,SAND FLOWS · %s
+TRIAL_CONFESSOR_BONUS,SPOWIEDNIK +%d%%,CONFESSOR +%d%%
+NEST_REPAIR,NAPRAW,REPAIR
+NEST_REPAIR_COST,NAPRAWA,REPAIR
+NEST_REPAIR_TIP,"Naprawa przywraca pełną trwałość za część części i piasku. Nie da się naprawić, gdy brakuje części albo piasku.",Repair restores full durability for a share of the parts and sand. Not possible without enough parts or sand.
+NEST_REPAIRED,NAPRAWIONA,REPAIRED
+AUTO_TARGET,CEL: %s,GOAL: %s
+AUTO_TARGET_NONE,CEL: BRAK,GOAL: NONE
+AUTO_TARGET_TIP,Konstruktor sam stawia ten schemat w pustym Gnieździe. Klik: następny schemat.,The Constructor builds this schematic in the empty Nest by itself. Click: next schematic.
+AUTOMATION_TITLE,AUTOMATYZACJA,AUTOMATION
+STAGE_1,RĘCZNIE,BY HAND
+STAGE_2,KAT,EXECUTIONER
+STAGE_3,SPOWIEDNIK,CONFESSOR
+STAGE_4,MECHANIK,MECHANIC
+STAGE_5,WARSZTAT,WORKSHOP
+STAGE_6,KONSTRUKTOR,CONSTRUCTOR
+STAGE_7,KOLEJKA,QUEUE
+STAGE_1_DESC,Ty budujesz i ciągniesz dźwignie.,You build and pull the levers.
+STAGE_2_DESC,Kat sam ciągnie dźwignie Wyroków.,The Executioner pulls Verdict levers.
+STAGE_3_DESC,Spowiednik prowadzi Próby i rozmawia z Ocalałymi.,The Confessor leads Trials and talks to Survivors.
+STAGE_4_DESC,Zepsute pułapki naprawiają się same.,Broken traps repair themselves.
+STAGE_5_DESC,Warsztat wyrabia części z Krwi.,The Workshop makes parts from Blood.
+STAGE_6_DESC,Konstruktor stawia wybrany schemat w pustym Gnieździe.,The Constructor builds the chosen schematic in an empty Nest.
+STAGE_7_DESC,Ofiary same idą do pasujących pułapek.,Victims walk into matching traps by themselves.
+STAGE_TIP,ETAP %d · %s: %s,STAGE %d · %s: %s
+STAGE_LOCKED,ZABLOKOWANY,LOCKED
+STAGE_LOCKED_HELPER,Potrzebny pomocnik tej klasy.,Needs a helper of this class.
+STAGE_LOCKED_PERK,Perk z gałęzi AUTOMATY (od następnego życia).,A perk from the AUTOMATION branch (from the next life).
+STAGE_LINE,ETAP %d · %s,STAGE %d · %s
+CHUTE_LINE,ZSYP %s,CHUTE %s
+CHUTE_TIP,Zsyp demona co %s zrzuca %d część. Szanse widać obok.,Every %s the demon's chute drops %d part. Odds shown alongside.
+WORKSHOP_LINE,WARSZTAT %s,WORKSHOP %s
+WORKSHOP_CLOSED,WARSZTAT · ZAMKNIĘTY,WORKSHOP · CLOSED
+WORKSHOP_TIP,Warsztat co %s wyrabia 1 część z Krwi. Teraz: %s (%d Krwi).,The Workshop makes 1 part from Blood every %s. Now: %s (%d Blood).
+TOAST_CHUTE,ZSYP: +%d %s,CHUTE: +%d %s
+TOAST_CRAFT,WARSZTAT: +1 %s,WORKSHOP: +1 %s
+TOAST_REPAIRED,NAPRAWA: GNIAZDO %d,REPAIRED: NEST %d
+TOAST_STAGE,ETAP %d: %s,STAGE %d: %s
+WORKSHOP_ON,WŁ.,ON
+WORKSHOP_OFF,WYŁ.,OFF
+WORKSHOP_OFF_LINE,WARSZTAT · WYŁ.,WORKSHOP · OFF
+WORKSHOP_TOGGLE_TIP,Warsztat wł./wył. – wyłączony nie zużywa Krwi (zbierasz na Koperty). Ustawienie zostaje między życiami.,Workshop on/off – while off it uses no Blood (save it for Envelopes). The setting persists between lives.
+CARD_BLOCK_BET_PLACED,NAJPIERW ROZSTRZYGNIJ ZAKŁAD,SETTLE THE BET FIRST
+TRAP_DRUM,BĘBEN,THE DRUM
+TRAP_DRUM_TASK,"Sześć komór, palec na spuście. Ty ładujesz, on pociąga.","Six chambers, a finger on the trigger. You load, he pulls."
+TRAP_VIALS,TRZY FIOLKI,THREE VIALS
+TRAP_VIALS_TASK,"W jednej jest trucizna. Pije, dopóki mu każesz.",One of them is poison. He drinks for as long as you say.
+TRAP_WHEEL,KOŁO DEMONA,DEMON'S WHEEL
+TRAP_WHEEL_TASK,"Przywiązany do koła. Demon kręci, nóż leci.","Strapped to the wheel. The demon spins, the knife flies."
+PART_CLOCKWORK,MECHANIZM ZEGAROWY,CLOCKWORK
+PART_VIAL,FIOLKA,VIAL
+GAMBLE_WHEEL,KOŁO DEMONA,DEMON'S WHEEL
+GAMBLE_DEMON_GAME,KOŚĆ DEMONA,DEMON'S DIE
+GAMBLE_OUT_EMPTY,PUSTA KOMORA,EMPTY CHAMBER
+GAMBLE_OUT_BULLET,NABÓJ · ODBICIE,BULLET · BACKFIRE
+GAMBLE_OUT_CASH_OUT,WYPŁATA,CASH OUT
+GAMBLE_OUT_POISON,TRUCIZNA,POISON
+GAMBLE_OUT_KILL,ŚMIERĆ,DEATH
+GAMBLE_OUT_BACKFIRE,ODBICIE,BACKFIRE
+GAMBLE_OUT_X1,×1,×1
+GAMBLE_OUT_X2,×2,×2
+GAMBLE_OUT_X5,×5,×5
+GAMBLE_OUT_CURSE,PRZEKLEŃSTWO,CURSE
+GAMBLE_OUT_WIN,WYGRANA,WIN
+GAMBLE_OUT_WAX,WYGRANA + KOPERTA LAKOWA,WIN + WAX ENVELOPE
+GAMBLE_BLOCK_LIFE_OVER,PIASEK SIĘ SKOŃCZYŁ,YOUR SAND RAN OUT
+GAMBLE_BLOCK_STAKE_LOW,STAWKA ZA NISKA,STAKE TOO LOW
+GAMBLE_BLOCK_STAKE_HIGH,STAWKA ZA WYSOKA,STAKE TOO HIGH
+GAMBLE_BLOCK_NO_SAND,ZA MAŁO PIASKU,NOT ENOUGH SAND
+GAMBLE_BLOCK_CLOSED,OKNO ZAMKNIĘTE,WINDOW CLOSED
+GAMBLE_BLOCK_SPUN,JUŻ ZAGRANE,ALREADY PLAYED
+GAMBLE_BLOCK_OPTION,WYBIERZ OPCJĘ,PICK AN OPTION
+GAMBLE_BLOCK_BET_PLACED,ZAKŁAD JUŻ STOI,BET ALREADY PLACED
+GAMBLE_BLOCK_PACT,PAKT PRZESĄDZIŁ WYNIK,THE PACT DECIDED IT
+GAMBLE_BLOCK_NO_ODDS,BRAK SZANS,NO ODDS
+GAMBLE_BLOCK_NO_OFFER,DEMON NIC NIE PROPONUJE,THE DEMON OFFERS NOTHING
+GAMBLE_BLOCK_OPEN,NAJPIERW ZAMKNIJ OKNO,CLOSE THE WINDOW FIRST
+GAMBLE_BLOCK_WINDOW_OPEN,NAJPIERW DOKOŃCZ DECYZJĘ,FINISH YOUR DECISION FIRST
+GAMBLE_BLOCK_PLAYED,JUŻ ZAGRANE,ALREADY PLAYED
+GAMBLE_BLOCK_USED,JUŻ UŻYTA W TYM ŻYCIU,ALREADY USED THIS LIFE
+GAMBLE_BLOCK_NO_ALARM,TYLKO GDY PIASEK SIĘ KOŃCZY,ONLY WHEN SAND RUNS LOW
+GAMBLE_BLOCK_NO_TABLE,BRAK GRY,NO GAME
+SCHEM_DRUM_1,BĘBEN I,DRUM I
+SCHEM_VIALS_1,TRZY FIOLKI I,THREE VIALS I
+SCHEM_WHEEL_1,KOŁO DEMONA I,DEMON'S WHEEL I
+CARD_SCHEM_VIALS_1,SCHEMAT: TRZY FIOLKI,SCHEMATIC: THREE VIALS
+CARD_SCHEM_VIALS_1_DESC,"Na stałe odkrywasz Trzy Fiolki: Ruletkę, w której ofiara pije, dopóki każesz.",Permanently unlocks Three Vials: a Roulette where the victim drinks for as long as you say.
+CARD_SCHEM_WHEEL_1,SCHEMAT: KOŁO DEMONA,SCHEMATIC: DEMON'S WHEEL
+CARD_SCHEM_WHEEL_1_DESC,"Na stałe odkrywasz Koło Demona: Ruletkę, w której o wypłacie decyduje igła.",Permanently unlocks the Demon's Wheel: a Roulette where the needle decides the payout.
+CARD_TIME_SAND_FROM_BELOW,PIASEK Z DNA,SAND FROM BELOW
+CARD_TIME_SAND_FROM_BELOW_DESC,+50% piasku startowego od razu.,+50% of your starting sand at once.
+CARD_CURSE_DEMON_DEBT,DŁUG DEMONA,DEMON'S DEBT
+CARD_CURSE_DEMON_DEBT_DESC,Klątwa: tracisz 33% piasku startowego od razu.,Curse: you lose 33% of your starting sand at once.
+CARD_TIME_SECOND_GLASS,DRUGA KLEPSYDRA,SECOND HOURGLASS
+CARD_TIME_SECOND_GLASS_DESC,+100% piasku startowego od razu – drugie życie w jednym.,+100% of your starting sand at once – a second life in one.
+CARD_TIME_DEMON_HOURGLASS,KLEPSYDRA DEMONA,DEMON'S HOURGLASS
+CARD_TIME_DEMON_HOURGLASS_DESC,+200% piasku startowego od razu – demon przesypuje ci swój czas.,+200% of your starting sand at once – the demon pours you his own time.
+CARD_TIME_STILLED_SAND,ZASTYGŁY PIASEK,STILLED SAND
+CARD_TIME_STILLED_SAND_DESC,Piasek stoi przez 60 s.,Your sand stops falling for 60 s.
+CARD_CURSE_DEBT_COLLECTED,EGZEKUCJA DŁUGU,DEBT COLLECTED
+CARD_CURSE_DEBT_COLLECTED_DESC,Klątwa: tracisz 150% piasku startowego od razu – to może zakończyć życie.,Curse: you lose 150% of your starting sand at once – this can end your life.
+GAMBLE_BET,ZAKŁAD,PLACE A BET
+GAMBLE_STAKE,STAWKA,STAKE
+GAMBLE_STAKE_MAX,MAX,MAX
+GAMBLE_COL_OUTCOME,WYNIK,OUTCOME
+GAMBLE_COL_CHANCE,SZANSA,ODDS
+GAMBLE_COL_PAYOUT,PIASEK,SAND
+GAMBLE_EV,ŚREDNI ZWROT %s ZA 1 S STAWKI,AVERAGE RETURN %s PER 1 S STAKED
+GAMBLE_SUM_CHANCE,SZANSA WYGRANEJ,WIN ODDS
+GAMBLE_SUM_WIN,WYGRANA,WIN
+GAMBLE_SUM_WIN_BEST,NAJWYŻSZA,BEST
+GAMBLE_SUM_BACKFIRE,ODBICIE,BACKFIRE
+GAMBLE_SUM_LOSE,PRZEGRANA,LOSS
+GAMBLE_ALL_IN,STAWIASZ CAŁY PIASEK,ALL YOUR SAND IS AT STAKE
+GAMBLE_RESULT_FATAL,PRZY ZAMKNIĘCIU PIASEK SIĘ SKOŃCZY,CLOSING THIS ENDS YOUR LIFE
+GAMBLE_SETTLE_CLOSE,ZAMKNIJ I ROZLICZ,CLOSE AND SETTLE
+ROULETTE_TITLE,RULETKA · %s,ROULETTE · %s
+ROULETTE_CONFIRM_DRUM,STRZELAJ,PULL THE TRIGGER
+ROULETTE_CONFIRM_VIALS,PODAJ FIOLKĘ,HAND HIM A VIAL
+ROULETTE_CONFIRM_WHEEL,ZAKRĘĆ KOŁEM,SPIN THE WHEEL
+ROULETTE_ROLLING_DRUM,BĘBEN SIĘ KRĘCI...,THE DRUM SPINS...
+ROULETTE_ROLLING_VIALS,PIJE...,HE DRINKS...
+ROULETTE_ROLLING_WHEEL,KOŁO SIĘ KRĘCI...,THE WHEEL SPINS...
+ROULETTE_OUTCOMES,"Ginie: %d Dusza + %d Krwi, stawka przepada. Przeżyje: odchodzi wolny, demon płaci.","Dies: %d Soul + %d Blood, your stake is lost. Survives: walks free, the demon pays."
+ROULETTE_DRUM_OPTION,NABOJE: %d,BULLETS: %d
+ROULETTE_TABLE,WYNIKI I SZANSE,OUTCOMES AND ODDS
+ROULETTE_TABLE_VIALS,FIOLKI: SZANSA OD STARTU,VIALS: ODDS FROM THE START
+ROULETTE_VIALS_ROW,WYPŁATA PO %d.,CASH OUT AFTER %d
+ROULETTE_VIALS_POISON,TRUCIZNA W 1.,POISON IN 1
+ROULETTE_VIALS_SUM,PO %d.,AFTER %d
+ROULETTE_DRUNK,WYPITE,DRUNK
+ROULETTE_DRINK,PIJ DO %d. · %s %s,DRINK TO %d · %s %s
+ROULETTE_CASH_OUT,WYPŁAĆ %s,CASH OUT %s
+ROULETTE_RESULT_WIN,WOLNY %s,FREE %s
+ROULETTE_RESULT_DIED,ZGINĄŁ %s,DIED %s
+ROULETTE_RESULT_BACKFIRE,ODBICIE %s,BACKFIRE %s
+ROULETTE_INFO_WON,"%s: wypłata %s, %s przy zamknięciu. Ofiara odchodzi – bez Ocalałego.","%s: pays %s, %s when you close. The victim leaves – no Survivor."
+ROULETTE_INFO_DIED,"%s: ofiara ginie (Dusza i Krew), stawka przepada: %s przy zamknięciu.","%s: the victim dies (Soul and Blood), your stake is lost: %s when you close."
+ROULETTE_INFO_BACKFIRE,"%s: ofiara odchodzi, a stawka przepada: %s przy zamknięciu.",%s: the victim leaves and your stake is lost: %s when you close.
+DEMON_OFFER_TITLE,DEMON: GRA W KOŚCI,DEMON: A GAME OF DICE
+DEMON_OFFER_ODDS,SZANSA %s · DO %s,ODDS %s · UP TO %s
+DEMON_OFFER_PLAY,ZAGRAJ,PLAY
+DEMON_OFFER_DECLINE,ODRZUĆ,DECLINE
+DEMON_GAME_TITLE,GRA Z DEMONEM · KOŚĆ DEMONA,GAME WITH THE DEMON · DEMON'S DIE
+DEMON_GAME_QUOTE,Jeden rzut. Liczby na ścianach są prawdziwe – ja nie muszę oszukiwać.,One throw. The odds on the faces are true – I have no need to cheat.
+DEMON_GAME_TABLE,ŚCIANY KOŚCI K6,D6 FACES
+DEMON_GAME_COL_FACE,K6,D6
+DEMON_GAME_NOTE,Przekleństwo i Koperta Lakowa działają po zamknięciu okna.,The Curse and the Wax Envelope take effect after you close.
+DEMON_GAME_CONFIRM,RZUĆ KOŚCIĄ,THROW THE DIE
+DEMON_GAME_ROLLING,KOŚĆ SIĘ TOCZY...,THE DIE ROLLS...
+DEMON_GAME_RESULT_WIN,WYGRANA %s,WIN %s
+DEMON_GAME_RESULT_BACKFIRE,ODBICIE %s,BACKFIRE %s
+DEMON_GAME_RESULT_CURSE,PRZEKLEŃSTWO %s,CURSE %s
+DEMON_GAME_RESULT_WAX,LAKOWA %s,WAX %s
+DEMON_GAME_INFO_WIN,Wypłata %s: %s przy zamknięciu.,Pays %s: %s when you close.
+DEMON_GAME_INFO_WAX,"Wypłata %s: %s, potem Koperta Lakowa z Legendarną kartą.","Pays %s: %s, then a Wax Envelope with a Legendary card."
+DEMON_GAME_INFO_BACKFIRE,Stawka przepada: %s przy zamknięciu.,Your stake is lost: %s when you close.
+DEMON_GAME_INFO_CURSE,"Stawka przepada (%s), a po zamknięciu działa klątwa: %s.",Your stake is lost (%s) and after closing a curse strikes: %s.
+LAST_CHANCE_BUTTON,OSTATNIA SZANSA,LAST CHANCE
+LAST_CHANCE_BUTTON_ODDS,%s · STAWKA %d BLIZN,%s · STAKE %d SCARS
+LAST_CHANCE_TIP,"Raz w życiu, gdy piasek się kończy: Blizny tego życia na jeden rzut.","Once per life, as the sand runs out: this life's Scars on one throw."
+LAST_CHANCE_TITLE,OSTATNIA SZANSA,LAST CHANCE
+LAST_CHANCE_DESC,Wszystko albo nic. Stawiasz Blizny tego życia – raz na życie.,All or nothing. You stake this life's Scars – once per life.
+LAST_CHANCE_REWARD,NAGRODA,REWARD
+LAST_CHANCE_TILE_SCARS,BLIZNY %s,SCARS %s
+LAST_CHANCE_TILE_SAND,PIASEK,SAND
+LAST_CHANCE_TABLE,BLIZNY TEGO ŻYCIA,THIS LIFE'S SCARS
+LAST_CHANCE_COL_SCARS,BLIZNY,SCARS
+LAST_CHANCE_ROW_NOW,TERAZ,NOW
+LAST_CHANCE_ROW_WIN_SCARS,WYGRANA,WIN
+LAST_CHANCE_ROW_WIN_SAND,WYGRANA +%s,WIN +%s
+LAST_CHANCE_ROW_LOSE,PRZEGRANA,LOSS
+LAST_CHANCE_NOTE,"Mnożnik działa przy rozliczeniu na wszystkie Blizny tego życia, także zdobyte później.","The multiplier applies at settlement to all of this life's Scars, including later ones."
+LAST_CHANCE_EV,ŚREDNIO %s BLIZN,AVERAGE %s SCARS
+LAST_CHANCE_SUM_WIN,WYGRANA,WIN
+LAST_CHANCE_SUM_LOSE,PRZEGRANA,LOSS
+LAST_CHANCE_SCARS_ARROW,%d > %d BLIZN,%d > %d SCARS
+LAST_CHANCE_CONFIRM,WSZYSTKO ALBO NIC,ALL OR NOTHING
+LAST_CHANCE_ROLLING,DEMON WAŻY TWOJE BLIZNY...,THE DEMON WEIGHS YOUR SCARS...
+LAST_CHANCE_RESULT_SCARS,WYGRANA · %d BLIZN,WON · %d SCARS
+LAST_CHANCE_RESULT_SAND,WYGRANA · +%s,WON · +%s
+LAST_CHANCE_RESULT_LOST,PRZEGRANA · %d BLIZN,LOST · %d SCARS
+LAST_CHANCE_INFO_WON,Wygrana zapisana. Piasek i Blizny rozliczą się przy zamknięciu i na końcu życia.,Win recorded. Sand and Scars settle when you close and at the end of this life.
+LAST_CHANCE_INFO_LOST,Przegrana zapisana: mnożnik Blizn działa na końcu tego życia.,Loss recorded: the Scar multiplier applies at the end of this life.
+TRIAL_BET_TITLE,ZAKŁAD,PLACE A BET
+TRIAL_BET_SURVIVES,PRZEŻYJE,SURVIVES
+TRIAL_BET_DIES,ZGINIE,DIES
+TRIAL_BET_PLACE,POSTAW %s,BET %s
+TRIAL_BET_CANCEL,WYCOFAJ ZAKŁAD,WITHDRAW BET
+TRIAL_BET_FROZEN,SZANSA ZAMROŻONA: POMÓŻ I POGRĄŻ ZABLOKOWANE,ODDS FROZEN: HELP AND HINDER LOCKED
+TRIAL_BET_LOCKS_HELP,"Zakład stoi – szansa jest zamrożona. Wycofaj zakład, żeby pomóc albo pogrążyć.",A bet is placed – the odds are frozen. Withdraw it to help or hinder.
+TRIAL_BET_WON,ZAKŁAD WYGRANY %s,BET WON %s
+TRIAL_BET_LOST,ZAKŁAD PRZEGRANY %s,BET LOST %s
+TRIAL_BET_SETTLE_NOTE,ROZLICZENIE PRZY ZAMKNIĘCIU,SETTLED WHEN YOU CLOSE
+ENVELOPE_GAMBLE_TITLE,HAZARD · 1 LOSOWANIE,GAMBLE · 1 DRAW
+ENVELOPE_GAMBLE_HINT,PRZYJMIJ KARTĘ ALBO JĄ PRZELOSUJ,ACCEPT THE CARD OR REDRAW IT
+ENVELOPE_GOOD,DOBRA %s,GOOD %s
+ENVELOPE_BAD,ZŁA %s,BAD %s
+ENVELOPE_EV_SAND,ŚREDNIO %s,AVERAGE %s
+ENVELOPE_ACCEPT,PRZYJMIJ,ACCEPT
+ENVELOPE_REDRAW,PRZELOSUJ,REDRAW
+ENVELOPE_REDRAW_SAME_ODDS,"Przelosowana karta przepada bez efektu, nowa ma te same szanse.","The redrawn card is lost without effect; the new one has the same odds."
+ENVELOPE_REDRAW_NONE,BRAK PRZELOSOWAŃ,NO REDRAWS LEFT
+ENVELOPE_REDRAWS_LEFT,PRZELOSOWANIA: %d,REDRAWS: %d
+ENVELOPE_REDRAWN_MSG,Przelosowana: %s – przepada bez efektu (zostaje w Kronice).,Redrawn: %s – lost without effect (kept in the Chronicle).
+FATE_RESULT_PENDING,DECYZJA,DECIDE
+NEST_ROULETTE_OPEN,ZAGRAJ,PLAY
+BETWEEN_LAST_CHANCE_UNUSED,Nieużyta. W alarmie: Blizny tego życia na jeden rzut.,Unused. During the alarm: this life's Scars on one throw.
+BETWEEN_LAST_CHANCE_USED,OSTATNIA SZANSA · UŻYTA,LAST CHANCE · USED
+BETWEEN_LAST_CHANCE_WON_SCARS,Wygrana: Blizny tego życia %s (%d > %d).,Won: this life's Scars %s (%d > %d).
+BETWEEN_LAST_CHANCE_WON_SAND,Wygrana: dodatkowy piasek. Blizny %s (%d > %d).,Won: extra sand. Scars %s (%d > %d).
+BETWEEN_LAST_CHANCE_LOST,Przegrana: Blizny tego życia %s (%d > %d).,Lost: this life's Scars %s (%d > %d).
+GAMBLE_COL_MULT,KURS,PAYS
+GAMBLE_OUT_FIELD,POLE %s,FIELD %s
+ROULETTE_VIALS_NOTE,%d. FIOLKI NIE PODASZ – ZAWSZE TRUCIZNA.,VIAL %d CANNOT BE GIVEN – IT IS ALWAYS POISON.
+DEMON_GAME_WAX_EXTRA,Koperta Lakowa to dodatek – średni zwrot liczy tylko piasek.,The Wax Envelope is extra – the average return counts sand only.
+ENVELOPE_REDRAW_COST,PRZELOSUJ (%d) · -%s,REDRAW (%d) · -%s
+ENVELOPE_EV_REDRAW,Z PRZELOS.: %s,WITH REDRAW: %s
+ROOM_WORKSHOP,WARSZTAT,WORKSHOP
+ROOM_WORKSHOP_DESC,Warsztat sam wyrabia części za Krew (etap 5 automatyzacji).,The Workshop crafts parts for Blood on its own (automation stage 5).
+ROOM_CHAPEL,KAPLICA,CHAPEL
+ROOM_CHAPEL_DESC,Pokój Ofiary: oddaj część ciała za piasek teraz i karę do końca życia.,Sacrifice Room: give up a body part for sand now and a penalty until death.
+ROOM_TRIAL_ROOM,SALA PRÓB,TRIAL ROOM
+ROOM_TRIAL_ROOM_DESC,Tablica grzechów i Prób: szanse przeżycia każdej Próby dla każdego grzechu.,Sins and Trials board: survival chance of every Trial for every sin.
+ROOM_ARCHIVE,ARCHIWUM,ARCHIVE
+ROOM_ARCHIVE_DESC,Kronika: wszystkie wylosowane Karty Losu.,Chronicle: every Fate Card you have drawn.
+ROOM_LOCKED,ZAMKNIĘTE,LOCKED
+ROOM_KEY_FROM,SKĄD KLUCZ,KEY FROM
+SACRIFICE_FINGER,PALEC,FINGER
+SACRIFICE_FINGER_DESC,"Mały palec. Boli krócej, niż myślisz.",The little finger. It hurts less than you think.
+SACRIFICE_FINGER_PENALTY,Budowa pułapek droższa.,Building traps costs more.
+SACRIFICE_EAR,UCHO,EAR
+SACRIFICE_EAR_DESC,Ucho. Spowiedzi słychać gorzej.,An ear. Confessions are harder to hear.
+SACRIFICE_EAR_PENALTY,Nawracanie droższe.,Conversion costs more.
+SACRIFICE_EYE,OKO,EYE
+SACRIFICE_EYE_DESC,Oko. Szanse nadal widzisz – demon nie oszukuje w liczbach.,An eye. You still see the odds – the demon never lies in numbers.
+SACRIFICE_EYE_PENALTY,Dusze dają mniej piasku.,Souls give less sand.
+SACRIFICE_HAND,DŁOŃ,HAND
+SACRIFICE_HAND_DESC,"Cała dłoń. Dużo czasu, dużo krwi.","A whole hand. Much time, much blood."
+SACRIFICE_HAND_PENALTY,Piasek leci szybciej.,Sand falls faster.
+SACRIFICE_TAKEN,ODDANE,GIVEN
+SACRIFICE_BLOCK_UNKNOWN,Nieznana część.,Unknown part.
+SACRIFICE_BLOCK_LOCKED,Potrzebny Klucz do Kaplicy.,You need the Chapel Key.
+SACRIFICE_BLOCK_TAKEN,Już oddane w tym życiu.,Already given in this life.
+SACRIFICE_BLOCK_LIFE_OVER,Piasek się skończył.,The sand has run out.
+SACRIFICE_BLOCK_BUSY,Najpierw dokończ grę z demonem.,Finish the demon's game first.
+TAB_ROOMS,POMIESZCZENIA,ROOMS
+ROOM_ENTER,WEJDŹ,ENTER
+ROOM_SRC_PERK,PERK,PERK
+ROOM_SRC_CARD,KARTA,CARD
+ROOM_SRC_TIP_PERK,Perk: %s (%d Blizn),Perk: %s (%d Scars)
+ROOM_SRC_TIP_CARD,Karta Losu: %s,Fate Card: %s
+ROOM_WORKSHOP_HINT,Warsztat działa w panelu AUTOMATYZACJA (etap 5).,The Workshop runs in the AUTOMATION panel (stage 5).
+CHAPEL_TITLE,KAPLICA · POKÓJ OFIARY,CHAPEL · SACRIFICE ROOM
+CHAPEL_NOTE,"Każdą część oddajesz raz na życie. Piasek stoi, dopóki tu jesteś.",Each part can be given once per life. The sand stops while you are here.
+CHAPEL_SAND_NOW,PIASEK TERAZ,SAND NOW
+CHAPEL_PENALTY,KARA DO ŚMIERCI,PENALTY TILL DEATH
+CHAPEL_GIVE,ODDAJ %s,GIVE %s
+CHAPEL_DRESSED,OPATRZONE,DRESSED
+CHAPEL_LEAVE,WYJDŹ,LEAVE
+TRIALROOM_TITLE,SALA PRÓB,TRIAL ROOM
+TRIALROOM_TABLE,SZANSA PRZEŻYCIA PRÓBY (PRZED POMOCĄ),TRIAL SURVIVAL CHANCE (BEFORE HELP)
+TRIALROOM_QUEUE,KOLEJKA W TWOICH PRÓBACH,QUEUE IN YOUR TRIALS
+TRIALROOM_QUEUE_EMPTY,Brak ofiar w kolejce albo zbudowanych Prób.,No victims in the queue or no Trials built.
+TRIALROOM_NEST,GN. %d,NEST %d
+TRIALROOM_NO_TRIALS,Brak Prób w danych.,No Trials in the data.
+ARCHIVE_KEY_NEEDED,KLUCZ DO ARCHIWUM,ARCHIVE KEY
+ARCHIVE_KEY_TIP,Kronika leży w Archiwum. Klucz: perk albo Karta Losu (zakładka POMIESZCZENIA).,The Chronicle lies in the Archive. Key: a perk or a Fate Card (ROOMS tab).
+HUD_WOUND_TIP,%s: %s (%s > %s),%s: %s (%s > %s)
+BETWEEN_KEY_OWNED,Z KARTY,FROM CARD
+BETWEEN_STATE_KEY_OWNED,KLUCZ Z KARTY – PERK NIEPOTRZEBNY (DALSZE POZIOMY OTWARTE),KEY FROM A CARD – PERK NOT NEEDED (NEXT TIERS OPEN)
+BETWEEN_EXTRA,ODNOGA: %s,OFFSHOOT: %s
+BETWEEN_STATE_EXTRA_LOCKED,NAJPIERW KUP: %s,BUY FIRST: %s
+BETWEEN_SACRIFICE_OPEN,POKÓJ OFIARY · OTWARTY,SACRIFICE ROOM · OPEN
+BETWEEN_SACRIFICE_OPEN_DESC,Kaplica w Piwnicy (zakładka POMIESZCZENIA). Cząstka ciebie za piasek – rana zostaje do śmierci.,The Chapel in the Cellar (ROOMS tab). A piece of you for sand – the wound stays until death.
+ROOM_OPEN,OTWARTE,OPEN
+ROOM_CHAPEL_TAKEN,ODDANE %d / %d,GIVEN %d / %d
+TUT_FIRST_BUILD,"Puste gniazdo to zmarnowany czas. Wybierz schemat, zapłać piaskiem i częściami. Zatrzymam klepsydrę, póki się namyślasz.","An empty nest is wasted time. Pick a schematic, pay in sand and parts. I will hold the hourglass while you think."
+TUT_FIRST_VICTIM,"Przyprowadziłem ci pierwszego grzesznika. Wprowadź go do pułapki. Kolejka nie będzie czekać wiecznie, ty też nie.","I brought you your first sinner. Lead them into a trap. The queue will not wait forever, and neither will you."
+TUT_FIRST_TRIAL,"Próba. Pomóż albo przeszkodź, szansę widzisz w procentach. Ja nie kłamię w liczbach, tylko w słowach.","A Trial. Help or hinder, the chance is shown in percent. I never lie in numbers, only in words."
+TUT_FIRST_SOUL,"Masz Duszę. Sprzedaj mi ją, a dostaniesz piasek. Każda Dusza to kilka chwil więcej twojego nędznego życia.",You hold a Soul. Sell it to me and you get sand. Every Soul is a few more moments of your wretched life.
+TUT_ALARM,"Słyszysz? Piasku zostało niewiele. Zabijaj, sprzedawaj, graj ze mną, rób cokolwiek. Albo przegrasz.","Do you hear it? Little sand is left. Kill, sell, gamble with me, do anything. Or you lose."
+TUT_FIRST_DEATH,"Umarłeś. Nic straconego. Blizny kupią ci perki na zawsze, a Lata przybliżą spłatę długu. Do zobaczenia w następnym życiu.","You died. Nothing lost. Scars buy you perks for good, and Years bring the debt closer to paid. See you in the next life."
+TUT_FIRST_ENVELOPE,"Koperta. Za Krew dostajesz Karty Losu, a szanse na rzadkość są wypisane. Otwieraj ostrożnie, w niektórych siedzi klątwa.","An Envelope. Blood buys Fate Cards, and the rarity odds are printed. Open with care, some hold a curse."
+TUT_FIRST_SURVIVOR,Ocalił się. Taki Ocalały może się nawrócić i zostać twoim pomocnikiem: Katem albo Spowiednikiem. Ludzie też są walutą.,They lived. A Survivor like this can convert and become your helper: an Executioner or a Confessor. People are currency too.
+TUT_FIRST_GAMBLE,"Zagrajmy. Stawiasz piasek, widzisz szansę i mnożnik. Wygrasz, to dostaniesz więcej czasu. Przegrasz, to oddajesz mi swój.",Let us play. You stake sand and see the chance and the multiplier. Win and you gain more time. Lose and your time is mine.
+INTRO_WARNING_TITLE,OSTRZEŻENIE,WARNING
+INTRO_WARNING_BODY,"Ta gra zawiera przemoc, krew i okaleczenia (PEGI 18). Wszystko jest pikselowe, ale wprost. Możesz ograniczyć krew teraz albo później w ustawieniach.","This game contains violence, blood and mutilation (PEGI 18). It is all pixels, but explicit. You can limit the blood now or later in the settings."
+INTRO_BLOOD_FULL,KREW: PEŁNA,BLOOD: FULL
+INTRO_BLOOD_REDUCED,KREW: OGRANICZONA,BLOOD: REDUCED
+INTRO_SLIDE_1,"Umierałeś. Przyszedłem, zanim wybiła twoja godzina, i zaproponowałem pakt.",You were dying. I came before your hour struck and offered a pact.
+INTRO_SLIDE_2,"Podpisałeś krwią. Teraz twoje życie to piasek w mojej klepsydrze. Kiedy się przesypie, umierasz.","You signed in blood. Now your life is sand in my hourglass. When it runs out, you die."
+INTRO_SLIDE_3,Ale piasek można odzyskać. Grzesznicy w twojej piwnicy zapłacą mi za każdą sekundę.,But sand can be won back. The sinners in your cellar will pay me for every second.
+INTRO_SLIDE_4,"Jesteś mi winien sto lat. Zwróć mi je, a może cię wypuszczę.","You owe me a hundred years. Pay them back, and maybe I will let you go."
+INTRO_SKIP,POMIŃ,SKIP
+MENU_CONFIRM_NEW_TITLE,NOWA GRA?,NEW GAME?
+MENU_CONFIRM_NEW_BODY,"Zaczniesz od nowa. Blizny, perki, Lata i Kronika przepadną. Pakt zostaje.","You will start over. Scars, perks, Years and the Chronicle will be lost. The pact remains."
+MENU_CONFIRM_NEW_YES,ZACZNIJ OD NOWA,START OVER
+MENU_CONFIRM_NEW_NO,WRÓĆ,BACK
+GAME_TITLE,BORROWED TIME,BORROWED TIME
+MENU_SUBTITLE,Żyjesz na pożyczonym czasie.,You live on borrowed time.
+MENU_FOOTER,PEGI 18 · WERSJA ROBOCZA,PEGI 18 · WORK IN PROGRESS
+MENU_NEW_GAME,NOWA GRA,NEW GAME
+MENU_CONTINUE,KONTYNUUJ,CONTINUE
+MENU_SETTINGS,USTAWIENIA,SETTINGS
+MENU_PERK_TREE,DRZEWKO PERKÓW,PERK TREE
+MENU_QUIT,WYJŚCIE,QUIT
+MENU_SAVE_INFO,ŻYCIE %d · BLIZNY %d · LATA %d / %d,LIFE %d · SCARS %d · YEARS %d / %d
+MENU_NO_SAVE,BRAK ZAPISU,NO SAVE
+MENU_CANCEL,ANULUJ,CANCEL
+MENU_BACK,POWRÓT,BACK
+SETTINGS_TITLE,USTAWIENIA,SETTINGS
+SETTINGS_SOUND,DŹWIĘK,SOUND
+SETTINGS_GAME,GRA,GAME
+SETTINGS_MASTER,GŁOŚNOŚĆ,VOLUME
+SETTINGS_MUSIC,MUZYKA,MUSIC
+SETTINGS_SFX,EFEKTY,EFFECTS
+SETTINGS_BLOOD,KREW,BLOOD
+SETTINGS_BLOOD_FULL,PEŁNA,FULL
+SETTINGS_BLOOD_LIMITED,OGRANICZONA,REDUCED
+SETTINGS_REDUCE_MOTION,OGRANICZ RUCH,REDUCE MOTION
+SETTINGS_FULLSCREEN,PEŁNY EKRAN,FULLSCREEN
+SETTINGS_SKIP_TUTORIALS,POMIŃ SAMOUCZKI,SKIP TUTORIALS
+SETTINGS_ON,TAK,ON
+SETTINGS_OFF,NIE,OFF
+SETTINGS_SAVED_HINT,ZAPISUJE SIĘ OD RAZU,SAVED AUTOMATICALLY
+INTRO_BLOOD_ASK,JAK POKAZYWAĆ KREW? WYBIERZ:,HOW SHOULD BLOOD LOOK? CHOOSE:
+INTRO_BLOOD_FULL_DESC,"Plamy zostają na podłodze, rozpryski przy śmierci.","Stains stay on the floor, splatter on death."
+INTRO_BLOOD_REDUCED_DESC,Bez plam i rozprysków. Śmierć kończy się wyciemnieniem.,No stains or splatter. Death ends in a fade to black.
+INTRO_BLOOD_HINT,ZMIENISZ TO W USTAWIENIACH,CHANGE IT IN SETTINGS
+INTRO_NEXT,DALEJ,NEXT
+INTRO_START,ZACZNIJ,BEGIN
+INTRO_KEYS,ENTER: DALEJ · ESC: POMIŃ,ENTER: NEXT · ESC: SKIP
+TUT_OK,OK,OK
+TUT_SKIP_ALL,POMIŃ WSZYSTKIE,SKIP ALL
+PAUSE_TITLE,PAUZA,PAUSED
+PAUSE_STATUS_LIFE,PIASEK STOI,THE SAND IS STILL
+PAUSE_STATUS_BETWEEN,MIĘDZY ŻYCIAMI,BETWEEN LIVES
+PAUSE_RESUME,WRÓĆ DO GRY,RESUME
+PAUSE_TO_MENU,MENU GŁÓWNE,MAIN MENU
+PAUSE_CONFIRM_TITLE,ŻYCIE PRZEPADNIE,THIS LIFE WILL BE LOST
+PAUSE_CONFIRM_MENU,"Wyjście do menu kończy to życie bez Blizn. Perki, Blizny i Lata z poprzednich żyć zostają.","Leaving to the menu ends this life with no Scars. Perks, Scars and Years from earlier lives remain."
+PAUSE_CONFIRM_QUIT,"Wyjście z gry kończy to życie bez Blizn. Perki, Blizny i Lata z poprzednich żyć zostają.","Quitting ends this life with no Scars. Perks, Scars and Years from earlier lives remain."
+PAUSE_CONFIRM_STAY,ZOSTAŃ,STAY
+CELLAR_MENU,MENU,MENU
+CELLAR_MENU_TIP,Menu pauzy (Esc),Pause menu (Esc)
+TREE_MENU_CAPTION,PRZED ŻYCIEM %d,BEFORE LIFE %d
+TREE_MENU_TITLE,DRZEWKO PERKÓW,PERK TREE
+TREE_MENU_LIVES,Przeżyte życia,Lives lived
+TREE_MENU_PERKS,Perki,Perks
+TREE_MENU_SCARS,Blizny,Scars
+TREE_MENU_NOTE_TITLE,Z MENU,FROM THE MENU
+TREE_MENU_NOTE,Kupione perki działają od następnego życia.,Perks you buy work from the next life on.

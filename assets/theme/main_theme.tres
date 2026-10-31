@@ -1,8 +1,9 @@
-[gd_resource type="Theme" load_steps=20 format=3]
+[gd_resource type="Theme" load_steps=21 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="1_pixelify"]
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="2_silk"]
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="3_silk_raw"]
+[ext_resource type="FontVariation" path="res://assets/fonts/pixelify_body.tres" id="4_body"]
 
 [sub_resource type="FontVariation" id="silk_tight"]
 fallbacks = Array[Font]([ExtResource("1_pixelify")])
@@ -147,8 +148,8 @@ bg_color = Color(0.937255, 0.101961, 0.101961, 1)
 anti_aliasing = false
 
 [resource]
-default_font = ExtResource("1_pixelify")
-default_font_size = 10
+default_font = ExtResource("4_body")
+default_font_size = 11
 Button/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_hover_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_pressed_color = Color(0.952941, 0.847059, 0.847059, 1)

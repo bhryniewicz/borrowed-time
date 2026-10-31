@@ -14,7 +14,26 @@
     "blood": "#ac1717",
     "scab": "#6e1719"
   },
-  "extended": {},
+  "extended": {
+    "grace": "#9ad37f",
+    "grace_dark": "#4f8a4c"
+  },
+  "_note_extended": "extended: kolory łaski spowiednika (D-008 / P-014, decyzja autora 2026-10-23) – WYŁĄCZNIE światło/ognik spowiednika, nie UI, nie tekst.",
+  "letters": {
+    "V": "void",
+    "v": "void_2",
+    "A": "ash",
+    "a": "ash_light",
+    "B": "bone",
+    "b": "bone_shade",
+    "F": "sand",
+    "f": "flesh_dark",
+    "R": "alarm",
+    "r": "blood",
+    "D": "scab",
+    "G": "grace",
+    "g": "grace_dark"
+  },
   "rules": {
     "allow_transparent": true,
     "allow_semi_transparent": false

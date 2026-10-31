@@ -1,0 +1,38 @@
+{
+ "id": "card_icon_pact",
+ "out": "assets/sprites/cards/card_icon_pact.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".VVVVVVVVVVVV...",
+   ".VBBBBBBBBBBV...",
+   ".VBFFFFFFFFBV...",
+   ".VBBBBBBBBBbV...",
+   ".VBFFFFFFFBbV...",
+   ".VBBBBBBBBBbV...",
+   ".VBFFFFFBBVbV...",
+   ".VBBBBBBBVRVV...",
+   ".VBBBBBBVRRrV...",
+   ".VBFrFBVRBRRrV..",
+   ".VBBrrBVRBRRrV..",
+   ".VbbbbbVRRRRrV..",
+   ".VVVVVVVrRRrrV..",
+   "........VrrrV...",
+   ".........VVV....",
+   "................"
+  ]
+ ]
+}

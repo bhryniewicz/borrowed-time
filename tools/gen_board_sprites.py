@@ -1,14 +1,17 @@
 """Generuje PNG z map pikseli planszy stylu (design/styl/zrodlo/sprites_board.json).
 Uzycie: python tools/gen_board_sprites.py  -> assets/sprites/board/*.png (1x) + _podglad_x4.png
-Mapa: kazdy znak = kolor z palety P, '.' = przezroczysty. Nie projektuj nowych kolorow."""
+Mapa: kazdy znak = kolor z palety P, '.' = przezroczysty. Nie projektuj nowych kolorow.
+SKIP: sprite'y z planszy zastapione w grze (kat -> helpers/helper_executioner_icon.png, 2026-10-24)."""
 import json, os, sys
 from PIL import Image
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(root, 'design/styl/zrodlo/sprites_board.json')))
 P = {k: tuple(int(v[i:i+2], 16) for i in (1, 3, 5)) + (255,) for k, v in d['P'].items()}
 out = os.path.join(root, 'assets/sprites/board'); os.makedirs(out, exist_ok=True)
+SKIP = {'kat'}
 ims = {}
 for name, rows in d['S'].items():
+    if name in SKIP: continue
     w = max(len(r) for r in rows); h = len(rows)
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     for y, r in enumerate(rows):

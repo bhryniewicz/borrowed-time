@@ -1,0 +1,40 @@
+{
+  "game_name": "Borrowed Time",
+  "link": {
+    "label": "YouTube",
+    "url": ""
+  },
+  "cta": [
+    "WISHLIST SOON",
+    "LINK IN BIO"
+  ],
+  "languages": [
+    "en",
+    "pl"
+  ],
+  "hashtags": {
+    "tiktok": [
+      "#indiegame",
+      "#pixelart",
+      "#gamedev",
+      "#roguelike"
+    ],
+    "instagram": [
+      "#indiegame",
+      "#pixelart",
+      "#gamedev",
+      "#indiedev",
+      "#godotengine"
+    ],
+    "youtube": [
+      "#indiegame",
+      "#pixelart",
+      "#shorts"
+    ]
+  },
+  "gore_in_promo": "reduced",
+  "font": "assets/fonts/Silkscreen-Regular.ttf",
+  "godot": "/opt/homebrew/bin/godot",
+  "fps": 30,
+  "endcard_seconds": 1.5
+}

@@ -1,0 +1,79 @@
+{
+  "desc": "Hazard się mści – bolesny zgrzyt, pękające szkło klepsydry, wysyp piasku",
+  "peak_db": -1,
+  "seed": 25,
+  "layers": [
+    {
+      "name": "crack",
+      "wave": "noise_short",
+      "freq": 7500,
+      "sustain": 0.005,
+      "decay": 0.12,
+      "curve": 2,
+      "volume": 0.8
+    },
+    {
+      "name": "shards",
+      "wave": "sine",
+      "freq": 3800,
+      "sustain": 0.001,
+      "decay": 0.07,
+      "curve": 2.5,
+      "volume": 0.35,
+      "retrig": {
+        "count": 7,
+        "interval": 0.03,
+        "accel": 1.25,
+        "gain": 0.9,
+        "jitter": 6
+      }
+    },
+    {
+      "name": "pain",
+      "wave": "saw",
+      "freq": 120,
+      "sustain": 0.15,
+      "decay": 0.45,
+      "slide": -18,
+      "drive": 0.5,
+      "filter": {
+        "type": "lp",
+        "cutoff": 1400,
+        "cutoff_end": 300,
+        "res": 0.5
+      },
+      "volume": 0.7
+    },
+    {
+      "name": "pain2",
+      "wave": "square",
+      "freq": 127,
+      "duty": 0.2,
+      "sustain": 0.15,
+      "decay": 0.45,
+      "slide": -18,
+      "lpf": 1200,
+      "volume": 0.35
+    },
+    {
+      "name": "spill",
+      "delay": 0.08,
+      "wave": "noise",
+      "freq": 15000,
+      "attack": 0.05,
+      "sustain": 0.3,
+      "decay": 0.5,
+      "filter": {
+        "type": "bp",
+        "cutoff": 5500,
+        "cutoff_end": 2500,
+        "res": 0.2
+      },
+      "tremolo": {
+        "depth": 0.5,
+        "rate": 25
+      },
+      "volume": 0.45
+    }
+  ]
+}

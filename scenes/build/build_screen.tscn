@@ -1,0 +1,164 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/build_screen.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/pattern_rect.gd" id="2_pattern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/board/hourglass.png" id="3_hourglass"]
+
+[node name="BuildScreen" type="CanvasLayer"]
+layer = 10
+visible = false
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Backdrop" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("2_pattern")
+
+[node name="Pill" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 8.0
+offset_right = 390.0
+offset_bottom = 37.0
+theme_type_variation = &"DemonBubble"
+
+[node name="HBox" type="HBoxContainer" parent="Root/Pill"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Root/Pill/HBox"]
+custom_minimum_size = Vector2(14, 21)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_hourglass")
+stretch_mode = 2
+
+[node name="Time" type="Label" parent="Root/Pill/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"Caption"
+text = "BUILD_TIME_PAUSED"
+
+[node name="Window" type="Panel" parent="Root"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 44.0
+offset_right = 598.0
+offset_bottom = 340.0
+
+[node name="Title" type="Label" parent="Root/Window"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 500.0
+offset_bottom = 16.0
+theme_type_variation = &"Caption"
+text = "BUILD_TITLE"
+
+[node name="Close" type="Button" parent="Root/Window"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 538.0
+offset_top = 3.0
+offset_right = 552.0
+offset_bottom = 17.0
+focus_mode = 0
+text = "X"
+flat = true
+
+[node name="Body" type="Panel" parent="Root/Window"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 21.0
+offset_right = 554.0
+offset_bottom = 294.0
+theme_type_variation = &"InnerPanel"
+
+[node name="List" type="VBoxContainer" parent="Root/Window/Body"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 137.0
+offset_bottom = 264.0
+theme_override_constants/separation = 4
+
+[node name="Preview" type="Control" parent="Root/Window/Body"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 146.0
+offset_top = 8.0
+offset_right = 388.0
+offset_bottom = 264.0
+mouse_filter = 2
+script = ExtResource("2_pattern")
+
+[node name="Blueprint" type="TextureRect" parent="Root/Window/Body/Preview"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="SchematicCaption" type="Label" parent="Root/Window/Body/Preview"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 234.0
+offset_bottom = 16.0
+theme_type_variation = &"Caption"
+text = ""
+
+[node name="PreviewFrame" type="Panel" parent="Root/Window/Body/Preview"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 242.0
+offset_bottom = 256.0
+mouse_filter = 2
+
+[node name="Right" type="VBoxContainer" parent="Root/Window/Body"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 398.0
+offset_top = 8.0
+offset_right = 544.0
+offset_bottom = 226.0
+theme_override_constants/separation = 6
+
+[node name="PartsCaption" type="Label" parent="Root/Window/Body/Right"]
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "BUILD_REQUIRED_PARTS"
+
+[node name="Parts" type="VBoxContainer" parent="Root/Window/Body/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Stats" type="Panel" parent="Root/Window/Body/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 44)
+layout_mode = 2
+
+[node name="BuildButton" type="Button" parent="Root/Window/Body"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 398.0
+offset_top = 236.0
+offset_right = 544.0
+offset_bottom = 264.0
+focus_mode = 0
+text = "BUILD_CONFIRM"

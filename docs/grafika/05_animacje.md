@@ -1,0 +1,187 @@
+# 05 · Animacje
+
+> Wszystkie animacje gry: istniejące (z plikami w [`assets/Animations/`](assets/Animations/), `assets/Cards/hd/`, `assets/Backroom/`, `assets/Characters/`), opisane w makietach (do odtworzenia w Godocie) i brakujące. Zasady wspólne w §1, format taśm i `.tres` w §12, lista DO ZROBIENIA w §13. Liczby klatek i fps zweryfikowane z GIF-ów (czas klatki GIF: 160 ms ≈ 6 kl./s, 200 ms = 5, 120 ms ≈ 8, 250 ms = 4, 140 ms ≈ 7, 330 ms = 3).
+
+## 1. Zasady
+
+1. **Ruch = podmiana ręcznie rysowanych klatek.** Bez interpolacji, bez obrotu bitmapy, bez skalowania ułamkowego, bez rozmyć, bez tweenów pozycji sprite'ów świata (dopuszczalne tweeny UI o całkowitych krokach px: wsunięcie panelu w 3 skokach).
+2. **Jeden kadr na postać** dla wszystkich jej animacji; stopy (albo dół płyty) zawsze w tym samym miejscu – postać nie skacze przy przejściu `idle → akcja → idle`.
+3. **Spoczynek** pętlowy 6 klatek · 6 kl./s · ruch 1 px (oddech). Maszyny w spoczynku **nie ruszają się wcale** (1 klatka).
+4. **Akcja** 12 kl./s, bez pętli: przygotowanie dłużej, uderzenie 1 klatka ze smugą `bone-shade`, przytrzymanie, powrót. `hit_frame` = klatka zdarzenia (śmierć / ocalenie) → hit-stop ok. 0,08 s i wstrząs ≤ 1 px ekranu.
+5. **Krew** tylko w wariancie pełnym; `_reduced` ma te same klatki, czasy i `hit_frame`.
+6. **Zieleń** tylko łaska i substancje (promień Spowiednika, kwas, gaz, prąd).
+7. **„Ogranicz ruch”** (`Settings.reduce_motion`): pętle stoją na klatce 0, akcje skaczą do ostatniej klatki i od razu emitują `hit`, tła stoją, typewriter wyłączony, holo stoi, puls wyłączony.
+8. Podglądy GIF w systemie designu mają tło `panel` i powiększenie (Maszyny ×3, karty ×2, pomocnicy ×2, zębatki ×5–×9) – nie trafiają do gry.
+9. Czas w `SpriteFrames` liczymy w **tikach** (tik = 1/fps animacji); `duration` klatki = liczba tików.
+
+## 2. Kat (`executioner_hd/`), kadr 53×74, w grze ×2
+
+![idle](assets/Animations/executioner_hd/executioner_hd_idle.gif) ![execute](assets/Animations/executioner_hd/executioner_hd_execute.gif) ![reduced](assets/Animations/executioner_hd/executioner_hd_execute_reduced.gif)
+
+| Animacja | Taśma | Klatki | fps | Pętla | `hit_frame` | Opis |
+| --- | --- | --- | --- | --- | --- | --- |
+| `idle` | `executioner_hd_idle.png` 318×74 | 6 | 6 | tak | – | tors opada 1 px, kaptur i pelerynka klatkę później; topór stoi, dłoń zsuwa się po trzonku; oczy `alarm` przygasają raz |
+| `execute` | `executioner_hd_execute.png` 530×74 | 10 | 12 | nie | **5** | 1–2 przysiad i chwyt oburącz, 3–4 wzniesienie nad prawy bark, 5 cięcie ze smugą `bone-shade`, 6 uderzenie w podłogę po prawej z rozpryskiem, 7–8 przytrzymanie z opadającymi kroplami, 9–10 powrót |
+| `execute_reduced` | `executioner_hd_execute_reduced.png` 530×74 | 10 | 12 | nie | 5 | ten sam ruch bez rozprysku i plamy |
+
+Czasy w GIF podglądu: idle 160/330/500 ms (podgląd zwalnia niektóre klatki), execute 80–1150 ms (przytrzymanie końcowe) – w grze trzymamy stałe fps z tabeli i `duration` 2–4 tiki na klatkach 7–8. Zapas kadru: nad głową i po prawej na zamach.
+
+## 3. Spowiednik (`confessor_hd/`), kadr 26×64, w grze ×2
+
+![idle](assets/Animations/confessor_hd/confessor_hd_idle.gif) ![spare](assets/Animations/confessor_hd/confessor_hd_spare.gif)
+
+| Animacja | Taśma | Klatki | fps | Pętla | `hit_frame` | Opis |
+| --- | --- | --- | --- | --- | --- | --- |
+| `idle` | `confessor_hd_idle.png` 156×64 | 6 | 6 | tak | – | oddech 1 px (dół szaty stoi), ognik `grace` zmienia kształt co klatkę, róg kartki unosi się z opóźnieniem |
+| `spare` | `confessor_hd_spare.png` 260×64 | 10 | 12 | nie | **5** | 1–2 pochylenie, przygaszony ognik; 3–4 uniesienie księgi, strony się rozświetlają; 5 promień łaski `grace`/`grace-dark` z grzbietu z iskrami (16 px zapasu nad kapturem); 6–7 przytrzymanie; 8–9 promień gaśnie; 10 powrót |
+
+Bez krwi → bez wariantu `_reduced`.
+
+## 4. 12 Maszyn seria B (`machines_hd_b/`), siatka 48×48, w grze ×2
+
+Taśma `<kod>Hd_strip.png`: **klatka 0 = spoczynek**, klatki 1…n = pętla pracy. Spoczynek = Maszyna pusta, nieruchoma. Praca = ofiara w środku. Przejścia: `idle → work` (ofiara wchodzi), `work → idle` po wyniku (animacje wyniku DO ZROBIENIA).
+
+| Kod | Klatki pracy | fps | Czas pętli | Ruch w pracy | Krew |
+| --- | --- | --- | --- | --- | --- |
+| `sandCageHd` | 8 | 5 | 1,6 s | ofiara wali w szybę z rękami w górze, piasek sypie się z leja i zasypuje ją od dołu | tak |
+| `ironMaidenHd` | 8 | 6 | 1,33 s | drzwi z ofiarą powoli się domykają, po zamknięciu spod drzwi wycieka krew | tak |
+| `acidVatHd` | 8 | 6 | 1,33 s | klatka z ofiarą opada w kwas (`grace`) i wraca, ofiara szarpie się, kwas bulgocze | – |
+| `rackHd` | 6 | 6 | 1,0 s | koło się obraca, ręce i nogi naciągają się o piksel | – |
+| `glassPathHd` | 8 | 6 | 1,33 s | ofiara idzie po szkle w głąb, krwawe ślady, szkło błyska, dzwonek się kołysze | tak |
+| `needleChairHd` | 8 | 8 | 1,0 s | ofiara drży w pasach, błysk po igłach, zielona kropla z kroplówki do ramienia | – |
+| `gibbetHd` | 10 | 7 | 1,43 s | klatka się buja, ofiara szarpie pręty, krew kapie do kałuży | tak |
+| `breathChamberHd` | 8 | 6 | 1,33 s | zielony gaz się kłębi, ofiara łapie się za gardło, wskazówka manometru rośnie | – |
+| `keyBoxHd` | 8 | 5 | 1,6 s | ofiara klęczy i sięga po klucze, błysk przeskakuje z klucza na klucz | – |
+| `clockCollarHd` | 12 | 4 | 3,0 s | wskazówka obiega tarczę, ofiara szarpie obrożę | – |
+| `bloodJarHd` | 8 | 5 | 1,6 s | krew płynie rurką z ramienia, poziom w słoju rośnie ku kluczowi | tak |
+| `teslaCoilHd` | 6 | 8 | 0,75 s | zielone łuki między wieżami, przy trafieniu ofiara się wygina | – |
+
+Czas pracy Maszyny w mechanice (M11: 5–10 s) jest dłuższy niż pętla – pętla się powtarza; pasek cyklu `flesh` nad Maszyną pokazuje postęp. Kwarc w Wyroku −40 % czasu nie zmienia fps pętli.
+
+## 5. Karty Losu i Koperty (`Cards/hd/*.png`, podglądy `cards_hd/*.gif`)
+
+| Animacja | Źródło | Kadr | Klatki | fps | Pętla | Opis |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ilustracja rz. 5–7 (16 kart) | `cards_art_anim.png`, wiersz `<id>:8` | 108×72 | 8 | 8 | tak | pętla ilustracji (piasek sypie się, oko mruga, płomień); rz. 1–4 statyczne |
+| Holo ramki rz. 7 | `cards_frame_holo.png` `frame_r7_holo:8` | 120×172 | 8 | 6 | tak | paski `void`/`void-2`/`scab` przesuwane ukośnie przez ramkę |
+| Oko Czarnej Koperty | `envelopes_open.png` `env_black_idle:4` | 66×46 | 4 | 4 | tak | oko w pieczęci mruga |
+| Rozerwanie Koperty (5 typów) | `envelopes_open.png` `env_<typ>_open:8` | 66×90 | 8 | 10 | nie | pieczęć cała → pęka → rozpada się → klapa w połowie → klapa otwarta → trzy rewersy wysuwają się w 3 krokach; ostatnia klatka zostaje ok. 0,5 s, potem Koperta znika |
+| Odwrócenie karty | kod (skala X) | 240×344 | 4 kroki | 0,16 s całość | nie | `scale.x`: 1 → 0,5 → 0 (podmiana rewers→awers) → 0,5 → 1, co 0,04 s |
+| `reveal_r4` | `cards_fx.png` `reveal_r4:4` | 144×196 | 4 | 12 | nie | ramka `bone` rozchodzi się i gaśnie |
+| `reveal_r5` | `reveal_r5:8` | 144×196 | 8 | 12 | nie | rozbłysk ditherem `alarm`, iskry `alarm`/`blood` od krawędzi opadają |
+| `reveal_r6` | `reveal_r6:10` | 144×196 | 10 | 12 | nie | rozbłysk `bone`, pulsujące ramki `alarm`/`bone`, iskry |
+| `reveal_r7` | `reveal_r7:12` | 144×196 | 12 | 12 | nie | biały pas holo ukośnie przez kartę, iskry `bone` |
+| `reveal_bad` | `reveal_bad:8` | 144×196 | 8 | 12 | nie | rozbłysk `alarm`, pęknięcia rosną z rogów i ciemnieją do `scab`; ostatnia klatka zostaje |
+| `burn` | `burn:10` | 120×172 | 10 | 12 | nie | płomień `alarm`/`flesh` od dołu, zostaje popiół `void` (Popielata – karty niewybrane; pełna Ręka – odrzucona) |
+
+Rzadkość 1–3 bez efektu. Nakładka efektu = karta + 12 px marginesu (144×196 ×2 = 288×392). GIF-y `reveal_*` w `cards_hd/` zawierają też rewers i odwrócenie (15–19 klatek) – to podgląd całej sekwencji.
+
+## 6. Ofiary rzadkie – poświata
+`victim-<typ>-glow-1.png` / `-glow-2.png` (36×52, ×3): 2 klatki, **2 kl./s**, pętla; poświata `blood`/`alarm` wokół obrysu. Rysowana jako osobny `AnimatedSprite2D` pod sprite'em ofiary (sprite 24×36 wyśrodkowany w 36×52). Dotyczy: Niewinny, Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan.
+
+## 7. Demon za ladą
+4 klatki-stany 74×80 ×3: `left` / `centre` / `right` wg położenia klikniętego towaru (natychmiastowa podmiana), `pleased` po zakupie na ok. 1,5 s, potem powrót do `centre`. Bez pętli oddechu (DO ZROBIENIA: oddech 2 klatki 2 kl./s, opcjonalnie).
+
+## 8. Drzewko Maszyny (`machine/`)
+
+| Animacja | Taśma | Klatki | fps | Uwagi |
+| --- | --- | --- | --- | --- |
+| `gear_16_flesh` | 64×16 | 4 | 6 | zębatka 16 px pracująca (`flesh`); zęby przesuwają się o ćwierć zęba na klatkę |
+| `gear_16_ash` | 64×16 | 4 | 6 | zębatka 16 `ash-light`; w parze z sąsiednią kręci się **wstecz** (`dir = -1`) |
+| `gear_24_ash` | 96×24 | 4 | 6 | – |
+| `gear_32_panel` | 256×32 | 8 | 4 | tło/dekoracja, otwory |
+| `gear_48_panel` | 576×48 | 12 | 3 | tło, duża |
+| `node_owned` | 96×24 | 4 | 6 | węzeł kupiony: zębatka `flesh` kręci się |
+| `node_next` | 48×24 | 2 | 2 | węzeł dostępny: ramka miga `bone` |
+| `hub` | 480×40 | 12 | 4 | napęd z klepsydrą; kręci się, gdy kupiony ≥ 1 węzeł |
+
+Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe`, krok 1 px grafiki co 1/8 s). Kręci się tylko to, za co zapłacono. Instalacja węzła: zębatka rusza, rura napełnia się piaskiem w ok. 0,5 s (DO ZROBIENIA klatki napełniania albo shader z parametrem `fill 0–1` skokowo co 1/8).
+
+## 9. Zaplecze
+
+| Obiekt | Pliki | Klatki | fps | Uwagi |
+| --- | --- | --- | --- | --- |
+| Alembik (ekran, ×5) | `alembic-work-0..5.png` | 6 | 6 | bulgotanie, opary `grace-dark`; `alembic-idle` 1 kl.; `alembic-locked` 1 kl. |
+| Alembik (mapa, ×3) | `map-alembic-0..5.png` | 6 | 6 | kapie z chłodnicy |
+| Piec (ekran, ×5) | `furnace-burn-0..3.png` | 4 | 6 | ogień; `furnace-cold` 1 kl. |
+| Piec (mapa) | `map-furnace-0..3.png` | 4 | 6 | – |
+| Kaplica otwarta (mapa) | `map-chapel-open-0..1.png` | 2 | 2 | świece migoczą |
+| Chór (mapa) | `map-choir-0..5.png` | stany 0–5 | – | liczba śpiewających; nuta nad ławą na ekranie Chóru – DO ZROBIENIA (2 klatki, 2 kl./s) |
+| Haki (mapa) | `map-hooks-0..2.png` | stany | – | – |
+| Spalanie Trofeum | – | – | – | DO ZROBIENIA: Trofeum znika w piecu, `+0:20` leci do klepsydry (4 klatki) |
+
+## 10. Drzewo Blizn (makieta `ScreenScarTree.html`)
+
+| Animacja | Czas / fps | Opis | Stan |
+| --- | --- | --- | --- |
+| Wyrycie | ok. 0,5 s | rana dorasta od węzła-rodzica do nowego (skokowo po segmentach), węzeł błyska obwódką `bone` 2 klatki, ikona nabiera 100 % | w makiecie; w grze dojdzie ostrze prowadzące cięcie |
+| Klepsydry w tle (Koniec życia) | 12 kl./s | 3 warstwy lecą w górę: `scab` sylwetki, czarne, kolorowe ×2; obrót skokami 90° (4 klatki na obrót); ziarna `flesh`/`bone-shade` | w makiecie (CSS) – do odtworzenia jako `Node2D` z `Sprite2D` i timerem |
+| Najechanie węzła | – | `bulb-glow` pod węzłem, tooltip pojawia się od razu | – |
+| Reset | – | szwy pękają, Blizny wracają do licznika | **DO ZROBIENIA** |
+| Plansza odblokowania – wjazd postaci | 7 klatek | sylwetka → kolor (pasy ditheru odsłaniają kolor od dołu?) – do ustalenia | makieta |
+
+## 11. Piwnica (v4) – animacje opisane w makiecie, do zrobienia w Godocie
+
+| Animacja | Klatki / czas | Opis | Pliki |
+| --- | --- | --- | --- |
+| Spadanie ofiary z Zsypu | 3–4 kl. + kreski ruchu nad głową | ofiara zjeżdża po listwach i staje pod pierścieniem; pasek `FALLING +n` | DO NARYSOWANIA |
+| `PULL!` | dymek, 2 klatki co 0,5 s | gdy Maszyna z ofiarą czeka na pociągnięcie | DO NARYSOWANIA (plakietka 16 px) |
+| Pulsowanie bezczynnej Maszyny | 2 klatki obwódki `bone`/brak, 1 kl./s | po 15 s bez ofiary (M12) | kod (obwódka), bez pliku |
+| Awatar demona wsuwa się | 3 klatki (3 skoki po 28 px) | od dołu paska; znika odwrotnie | kod |
+| Dymek demona | typewriter 1 znak / 30 ms | – | kod |
+| Przycisk oferty | pasek `flesh` maleje 0:20 skokami co 1 s | – | kod |
+| Pasek fali `NEXT WAVE` | skoki co 1 s | – | kod |
+| Zagranie karty | okno zamyka się, toast `NAZWA · PLAYED` 1,5 s; przyzwanie → ofiara spada Zsypem z plakietką `alarm`; Pakt → `+2:00` przy klepsydrze | – | kod |
+| Alarm < 30 s | rama i żarówki `alarm` + timer; `LastChanceButton` puls `alarm`↔`blood` co 0,25 s | – | kod |
+| `+1 TROPHY` nad Maszyną | plakietka unosi się 3 skoki po 4 px, znika po 1,5 s | – | kod |
+| Pomocnik przy akcji | `execute`/`spare` + podskok 2 px (tylko bez „ogranicz ruch”) i błysk ramki `bone` | – | taśmy §2–3 |
+| Kryształ w Maszynie | statyczny; przy włożeniu 2 klatki błysku `bone` | – | DO NARYSOWANIA (ikona 16×16) |
+| Śmierć (0 piasku) | ekran ciemnieje ditherem w 4 krokach, przejście do Końca życia | – | kod + shader `dither_dark` |
+
+## 12. Format taśm i `.tres`
+
+- Taśma: PNG RGBA, skala 1, klatki **w poziomie**, bez odstępów, kadr stały. Nazwa `<rzecz>_<animacja>.png` (pomocnicy) lub `<kod>Hd_strip.png` (Maszyny: klatka 0 = idle). Źródła wieloplikowe (`alembic-work-n.png`) animator skleja w taśmę skryptem `tools/pack_strip.py` albo ładuje jako osobne tekstury.
+- `SpriteFrames` `.tres` per rzecz w `assets/anim/<rzecz>/<rzecz>.tres`; animacje nazwane jak w tabelach; `speed` = fps; `loop` wg tabeli; klatki jako `AtlasTexture` z regionem `Rect2(i*w, 0, w, h)`.
+- Metadane w `.tres`? Nie – `hit_frame` i `anchor` trzymamy w `data/anim/<rzecz>.json` czytanym przez skrypt postaci:
+  ```json
+  {"executioner": {"frame": [53,74], "feet": [26,73], "scale": 2,
+    "anims": {"idle": {"fps": 6, "loop": true},
+              "execute": {"fps": 12, "loop": false, "hit": 5, "hold": {"7": 2, "8": 2}},
+              "execute_reduced": {"fps": 12, "loop": false, "hit": 5, "hold": {"7": 2, "8": 2}}}},
+   "confessor": {"frame": [26,64], "feet": [13,63], "scale": 2,
+    "anims": {"idle": {"fps": 6, "loop": true}, "spare": {"fps": 12, "loop": false, "hit": 5, "hold": {"6": 2, "7": 2}}}},
+   "machines": {"frame": [48,48], "anchor": [24,45], "scale": 2,
+    "anims": {"sandCageHd": {"fps": 5, "work": 8}, "ironMaidenHd": {"fps": 6, "work": 8}, "acidVatHd": {"fps": 6, "work": 8},
+              "rackHd": {"fps": 6, "work": 6}, "glassPathHd": {"fps": 6, "work": 8}, "needleChairHd": {"fps": 8, "work": 8},
+              "gibbetHd": {"fps": 7, "work": 10}, "breathChamberHd": {"fps": 6, "work": 8}, "keyBoxHd": {"fps": 5, "work": 8},
+              "clockCollarHd": {"fps": 4, "work": 12}, "bloodJarHd": {"fps": 5, "work": 8}, "teslaCoilHd": {"fps": 8, "work": 6}}}}
+  ```
+  (`hold` = dodatkowe tiki na klatce; `work` = liczba klatek po klatce 0). Skrypt `tools/strips_to_spriteframes.py` czyta ten JSON i taśmy, pisze `.tres`.
+- GIF podglądu (dla systemu designu): tło `panel`, skala ×2 (postacie, karty) / ×3 (Maszyny), zaczyna od spoczynku 0,5 s. Generuje animator skryptem; GIF nie jest źródłem.
+- Każda zmiana klatek → animator aktualizuje parę GIF + PNG w systemie designu (grupa Animations) i ten plik.
+
+## 13. DO ZROBIENIA (animacje)
+
+| P | Animacja | Kadr | Klatki / fps |
+| --- | --- | --- | --- |
+| A | Maszyny: warianty `work_reduced` (Klatka z Piaskiem, Żelazna Panna, Szklana Ścieżka, Klatka Wstydu, Słój Krwi) | 48×48 | jak `work` |
+| A | Maszyny: animacje wyniku – zgon (Wyrok), wyjście żywej ofiary (Pokuta), los (Próba: błysk + wynik) jako krótkie sekwencje 4–6 kl. 8 fps + `_reduced` | 48×48 | 4–6 / 8 |
+| A | Maszyna: wejście ofiary (2–3 kl.) | 48×48 | 3 / 8 |
+| A | Zsyp: spadanie ofiary, pełny Zsyp (nogi), kreski ruchu | ×3 | 4 / 8 |
+| A | Ofiara idzie od pierścienia do Maszyny? **Nie** – w MVP ofiara „przeskakuje” (klik, klik); ewentualnie 2 klatki znikania/pojawiania | – | – |
+| A | `PULL!` dymek | 16 px | 2 / 2 |
+| A | Kryształ: błysk przy włożeniu | 16×16 | 2 / 6 |
+| A | Trofeum: wylot `+1 TROPHY`, lądowanie na tacy | – | kod |
+| B | Zaplecze: spalanie Trofeum w piecu, nuta nad Chórem, Złomowisko pracujące, drzwi Warsztatu/Kaplicy otwierane kluczem (3 kl.); Warsztat **bez** animacji pracy (nic nie produkuje – D14b), tylko stan otwarty | 48×48 | 2–4 / 2–6 |
+| C | `ScreenPactChoice`: wybrana karta `PactCard` unosi się o 12 px (2 klatki), blik `bone` na pieczęci przy `SEAL THE PACT` (3 kl.); „ogranicz ruch” – tylko zmiana ramki | 480×680 | 2 / 3 |
+| B | Haki `_reduced` (bez kropel) | – | – |
+| B | Drzewo Blizn: reset (szwy pękają), ostrze wyrycia | – | – |
+| B | Schematy: tusz rozlewa się po zapłacie (ok. 1 s), pieczęć spada, pergamin płonie od krawędzi przy końcu życia | ×3 | 8 / 8 |
+| B | Koniec życia: latające klepsydry jako sprite'y (3 warstwy, obrót 4 kl.) | 14×21 ×3/×6 | 4 / 12 |
+| B | Demon za ladą: oddech 2 kl. | 74×80 | 2 / 2 |
+| B | Plansza odblokowania: wjazd postaci sylwetka → kolor | 128×200 | 7 / 12 |
+| B | Intro HD: 4 plansze + wariant `_reduced` planszy 3; dymki typewriter | 1680×600 | – |
+| C | Scena Demona, wybór Kajdan (odsłonięcie 3 kart jak w Kopercie) | – | – |
+| C | Ekran menu HD: żarówka migocze (2 kl., losowo), łańcuchy kołyszą się (4 kl. / 4 fps) | – | – |
+
+Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced, Spowiednik idle/spare, 12 Maszyn idle+work, zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.

@@ -1,0 +1,38 @@
+{
+ "id": "card_icon_parts",
+ "out": "assets/sprites/cards/card_icon_parts.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "......VVVV......",
+   "..VV..VbbV..VV..",
+   ".VbbVVbaaaVVbaV.",
+   ".VbaaaaaaaaaaaV.",
+   "..VaaaVVVVaaaV..",
+   "VVVaaVFFFFVaaVVV",
+   "VbaaVFfVVfFVaaAV",
+   "VbaaVFVvvVFVaaAV",
+   "VaaaVFVvvVfVaaAV",
+   "VaaaVFfVVffVaaAV",
+   "VVVaaVffffVaAVVV",
+   "..VaaaVVVVaaAV..",
+   ".VaaaaaaaaaaAAV.",
+   ".VaAVVaaaAVVAAV.",
+   "..VV..VaAV..VV..",
+   "......VVVV......"
+  ]
+ ]
+}

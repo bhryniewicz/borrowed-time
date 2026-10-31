@@ -1,0 +1,5 @@
+raw/*
+!raw/.gitkeep
+clips/**/*.mp4
+shots/
+moments/

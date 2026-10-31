@@ -1,0 +1,60 @@
+{
+  "desc": "Szale – metaliczne kołysanie i brzęk łańcuchów",
+  "peak_db": -3,
+  "seed": 11,
+  "reverb": {
+    "size": 0.3,
+    "mix": 0.25,
+    "damp": 0.5,
+    "tail": 0.6
+  },
+  "layers": [
+    {
+      "name": "plateA",
+      "wave": "square",
+      "freq": 880,
+      "duty": 0.3,
+      "ring": 1243,
+      "sustain": 0.003,
+      "decay": 0.7,
+      "curve": 2.5,
+      "volume": 0.5,
+      "lpf": 5000
+    },
+    {
+      "name": "plateB",
+      "delay": 0.18,
+      "wave": "square",
+      "freq": 659,
+      "duty": 0.3,
+      "ring": 1511,
+      "sustain": 0.003,
+      "decay": 0.6,
+      "curve": 2.5,
+      "volume": 0.45,
+      "lpf": 5000
+    },
+    {
+      "wave": "noise",
+      "freq": 9000,
+      "attack": 0,
+      "sustain": 0.001,
+      "decay": 0.02,
+      "curve": 2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 5000,
+        "res": 0.5
+      },
+      "volume": 0.4,
+      "name": "chain",
+      "retrig": {
+        "count": 6,
+        "interval": 0.05,
+        "accel": 1.15,
+        "gain": 0.85,
+        "jitter": 4
+      }
+    }
+  ]
+}

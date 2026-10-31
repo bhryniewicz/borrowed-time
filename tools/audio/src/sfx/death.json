@@ -1,0 +1,71 @@
+{
+  "desc": "Koniec piasku – ostatnie ziarna i głuchy dzwon żałobny",
+  "peak_db": -1,
+  "seed": 38,
+  "reverb": {
+    "size": 0.95,
+    "mix": 0.5,
+    "damp": 0.5,
+    "tail": 1.6
+  },
+  "layers": [
+    {
+      "name": "grains",
+      "wave": "noise",
+      "freq": 15000,
+      "attack": 0.01,
+      "sustain": 0.2,
+      "decay": 0.3,
+      "filter": {
+        "type": "bp",
+        "cutoff": 5000,
+        "res": 0.25
+      },
+      "tremolo": {
+        "depth": 0.8,
+        "rate": 14,
+        "square": true
+      },
+      "volume": 0.35
+    },
+    {
+      "name": "toll",
+      "delay": 0.45,
+      "wave": "sine",
+      "note": "C2",
+      "sustain": 0.01,
+      "decay": 1.6,
+      "curve": 2,
+      "drive": 0.2
+    },
+    {
+      "name": "tollm",
+      "delay": 0.45,
+      "wave": "square",
+      "note": "G2",
+      "duty": 0.3,
+      "ring": 157,
+      "sustain": 0.01,
+      "decay": 1.2,
+      "curve": 2.5,
+      "lpf": 1500,
+      "volume": 0.5
+    },
+    {
+      "name": "sink",
+      "delay": 0.45,
+      "wave": "saw",
+      "note": "C3",
+      "sustain": 0.2,
+      "decay": 1.0,
+      "slide": -8,
+      "filter": {
+        "type": "lp",
+        "cutoff": 900,
+        "cutoff_end": 150,
+        "res": 0.5
+      },
+      "volume": 0.4
+    }
+  ]
+}

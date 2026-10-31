@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnvelopeDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/envelope_def.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+id = &"test_wax"
+name_key = "ENV_WAX"
+desc_key = "ENV_WAX_DESC"
+price_type = 2
+price = 0.0
+card_count = 5
+rarity_weights = Array[float]([0.0, 0.0, 30.0, 30.0, 20.0, 14.0, 0.0])
+allowed_types = Array[int]([0, 2, 3, 5, 6])
+guaranteed_rarity = 7

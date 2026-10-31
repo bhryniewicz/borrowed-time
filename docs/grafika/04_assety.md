@@ -1,0 +1,293 @@
+# 04 · Katalog assetów (231 + archiwum 93 + zrzuty 31)
+
+> Wszystkie pliki skopiowane 1:1 z systemu designu do [`assets/`](assets/) pod nazwami z systemu (skrypt `copy_assets.py`, 28.10.2026). Wymiary w **pikselach grafiki** (skala 1); „skala” = mnożnik w grze 1920×1080. SVG są pikselowymi rysunkami – w grze rasteryzujemy je do PNG w skali 1 (viewBox = rozmiar). Wszystkie grafiki są **robocze** i będą zmieniane (`DECYZJE.md` nagłówek); zasady rysowania: `00_styl_i_zasady.md`.
+
+Liczby per grupa: Resources 7 · Characters 40 · Backgrounds 6 · Gore 3 · Cards 8 (+`atlas.json`) · Rooms 19 · Counter 11 · Backroom 58 · Machine 3 · Animations 76 = **231**; `_archiwum_stare_wersje` 93; `Ekrany_zrzuty` 31.
+
+---
+
+## Resources (7) — ikony zasobów, SVG
+
+![klepsydra](assets/Resources/hourglass.svg) ![alarm](assets/Resources/hourglass-alarm.svg) ![dusza](assets/Resources/soul.svg) ![krew](assets/Resources/blood.svg) ![blizna](assets/Resources/scar.svg) ![lata](assets/Resources/years.svg)
+
+| Plik | Wymiary | Skala | Do czego |
+| --- | --- | --- | --- |
+| `assets/Resources/hourglass.svg` | 14×21 | ×2–×4 | piasek/czas: HUD (×4 = 56×84), cena w piasku (×2 obok 16/24 px tekstu) |
+| `assets/Resources/hourglass-alarm.svg` | 14×21 | jw. | wersja alarmowa (piasek `alarm`) |
+| `assets/Resources/hourglass-small.svg` | 7×8 | ×2–×3 | utrzymanie Spowiednika, znacznik „brak piasku” przy pomocniku |
+| `assets/Resources/soul.svg` | 8×8 | ×2–×4 | Dusze |
+| `assets/Resources/blood.svg` | 8×10 | ×2–×4 | Krew (kropla) |
+| `assets/Resources/scar.svg` | 10×9 | ×2–×4 | Blizny (ramka `scab` w kaflach) |
+| `assets/Resources/years.svg` | 8×12 | ×2–×4 | Lata (ikona postaci) |
+
+Stan: aktualne, placeholdery. Brakuje: ikona Złomu jako plik (jest tylko siatka `scrap` w bundlu; `mechanism` wycofana – D14), ikony kryształów (`crystal*` w bundlu), ikona Gniazd, ikona Klucza (`cardIconKey` w bundlu) – patrz lista DO NARYSOWANIA.
+
+## Characters (40)
+
+### Demon
+| Plik | Wymiary | Skala | Do czego |
+| --- | --- | --- | --- |
+| `assets/Characters/demon.svg` | 20×20 | ×3 awatar 84×84 na dolnym pasku (z ramką `scab`), ×6 w rogu Koperty (132), ×2 w dymku samouczka | portret: porcelanowa twarz, szczęka-respirator. **Robocze**; wygląd docelowy demona – po MVP (D11: robocze zostaje) |
+| `assets/Characters/demon-counter-centre.png` ![](assets/Characters/demon-counter-centre.png) | 74×80 | ×3 = 222×240 | Lada: patrzy na wprost |
+| `assets/Characters/demon-counter-left.png` / `-right.png` | 74×80 | ×3 | patrzy w stronę klikniętego towaru |
+| `assets/Characters/demon-counter-pleased.png` | 74×80 | ×3 | „zadowolony” po zakupie (ok. 1,5 s) |
+
+### Pomocnicy
+| Plik | Wymiary | Skala | Do czego |
+| --- | --- | --- | --- |
+| `assets/Characters/executioner-hd.svg` | 32×48 | ×2 przy Maszynie, ×5 w `ClassChoice` | Kat: kaptur `void-2`/`panel`, oczy `alarm`, nagi tors, fartuch, topór. Klatka spoczynku; animacje w `Animations/executioner_hd/` |
+| `assets/Characters/confessor-hd.svg` | 32×48 | jw. | Spowiednik: spiczasty kaptur, blada twarz, księga czarno-czerwona, ognik `grace` |
+| `assets/Characters/executioner-icon.svg` | 16×16 | ×2–×3 | ikona do list HELPERS / OUTCOMES (para) |
+| `assets/Characters/confessor-icon.svg` | 16×16 | jw. | jw. |
+
+### Ofiary v3 (28.10.2026) — 24×36 (20×32 + obrys), w Piwnicy ×3
+![lekki](assets/Characters/victim-light.png) ![średni](assets/Characters/victim-medium.png) ![ciężki](assets/Characters/victim-heavy.png) ![niewinny](assets/Characters/victim-innocent.png) ![zegarmistrz](assets/Characters/victim-clockmaker.png) ![kowal](assets/Characters/victim-smith.png) ![lichwiarz](assets/Characters/victim-usurer.png) ![hazardzista](assets/Characters/victim-gambler.png) ![kapłan](assets/Characters/victim-priest.png)
+
+| Plik | Wymiary | Ciężar / rola | Znak |
+| --- | --- | --- | --- |
+| `victim-light.png` | 24×36 | Lekki (i Skruszony – brak osobnego sprite'a) | odkryta twarz |
+| `victim-medium.png` | 24×36 | Średni | maska `bone` |
+| `victim-heavy.png` | 24×36 | Ciężki (i Zatwardziały – brak osobnego) | worek `flesh-dark` |
+| `victim-innocent.png` + `-glow-1/2.png` | 24×36 / 36×52 | Niewinny (rzadki) | – ; poświata `blood`/`alarm` 2 kl. ok. 2 kl./s |
+| `victim-clockmaker.png` + glow | 24×36 / 36×52 | Szczególny: Zegarmistrz | zegarek |
+| `victim-smith.png` + glow | jw. | Kowal | młot |
+| `victim-usurer.png` + glow | jw. | Lichwiarz | sakiewka |
+| `victim-gambler.png` + glow | jw. | Hazardzista | karty |
+| `victim-priest.png` + glow | jw. | Kapłan | krzyżyk |
+
+Razem 9 sprite'ów + 12 klatek poświaty = 21 plików. Uwaga: kanon O5 mówi o rzadkich 32×48 HD (zwykli 20×32) – pliki v3 mają rzadkich w tej samej siatce 24×36 z poświatą 36×52; do decyzji grafika, czy rzadcy dostają większy sprite. Ofiara w Maszynie (ok. 11×20) jest narysowana w klatkach Maszyny, nie z tych plików.
+
+### Postacie grywalne — 128×200, ×3 wybór / ×4 odblokowanie
+![](assets/Characters/char-condemned.png) ![](assets/Characters/char-butcher.png) ![](assets/Characters/char-penitent.png) ![](assets/Characters/char-gambler.png) ![](assets/Characters/char-clockmaker.png) ![](assets/Characters/char-condemned-locked.png)
+
+| Plik | Postać | Opis |
+| --- | --- | --- |
+| `char-condemned.png` | Skazaniec | ogolona głowa, żelazna obroża z łańcuchem, podarta koszula `bone-shade` z numerem 13, boso |
+| `char-butcher.png` | Rzeźnik | masywny, łysy z blizną, wąsy, fartuch `flesh-dark` we krwi, tasak i hak |
+| `char-penitent.png` | Pokutnik | kaptur i habit `panel`/`ash-light`, sznur, różaniec, bicz; krew na barkach |
+| `char-gambler.png` | Hazardzista | melonik z pasem `blood`, płaszcz, kamizelka `blood`, wachlarz kart, kostka |
+| `char-clockmaker.png` | Zegarmistrz | gogle, lupa, siwa broda, fartuch, zegarek, klucz, koło zębate na plecach |
+| `char-<id>-locked.png` (5) | sylwetki | cały kształt `void`, krawędź 1 px `panel`; z nich wycina się miniatury głów 60×60 |
+
+Stan: **robocze szkice; docelowe mają być o wiele dokładniejsze** (sekcja Postacie). Rozmiary 128×200 i skale zostają.
+
+## Backgrounds (6) — 640×360, ×3 = pełny ekran, podłoga od y=292 (876)
+![](assets/Backgrounds/bg-condemned.png)
+
+| Plik | Scena |
+| --- | --- |
+| `assets/Backgrounds/bg-condemned.png` | cela: bloki, zakratowane okienko ze snopem, łańcuchy, kreski dni, słoma, wiadro |
+| `assets/Backgrounds/bg-butcher.png` | rzeźnia: kafle w zaciekach, szyna z hakami i tuszami, pieniek, odpływ, żarówka |
+| `assets/Backgrounds/bg-penitent.png` | kaplica: witraż `blood`/`scab`/`bone`, czerwone światło, świece, klęczniki |
+| `assets/Backgrounds/bg-gambler.png` | jaskinia hazardu: tapeta `scab` w romby, kotary `blood`, ruletka, stół |
+| `assets/Backgrounds/bg-clockmaker.png` | warsztat: deski, tarcza zegara, koła zębate, półka z zegarkami |
+| `assets/Backgrounds/bg-locked.png` | ciemna pusta piwnica, plama światła |
+
+Użycie: ekran wyboru (cały ekran przyciemniony ditherem + wycinek 1228×628 w oknie), plansza odblokowania (odbite w poziomie, snop `bone-shade`). Robocze.
+
+## Gore (3) — plamy krwi, SVG
+| Plik | Wymiary | Skala |
+| --- | --- | --- |
+| `assets/Gore/stain-1.svg` | 8×6 | ×3 |
+| `assets/Gore/stain-2.svg` | 9×9 | ×3 |
+| `assets/Gore/stain-3.svg` | 10×6 | ×3 |
+
+Losowane, osobne elementy nad posadzką, ukrywane przy krwi ograniczonej.
+
+## Cards (8 + atlas.json) — Koperty i Karty Losu HD, skala 1 (w grze ×2, Koperta na stole ×3)
+
+![ramki](assets/Cards/hd/cards_frames.png)
+
+| Plik | Wymiary | Zawartość |
+| --- | --- | --- |
+| `assets/Cards/hd/cards_art.png` | 880×444 | 48 ilustracji 108×72 w siatce 8 kolumn × 6 wierszy, krok 110×74 |
+| `assets/Cards/hd/cards_art_anim.png` | 866×1184 | 16 taśm po 8 klatek 108×72 (karty rz. 5–7), wiersz co 74 px |
+| `assets/Cards/hd/cards_frames.png` | 1098×348 | ramki `frame_r1..r7`, `frame_bad_r1..r6`, `card_back`, `card_back_seal1..3` – 120×172, krok 122; okno ilustracji przezroczyste |
+| `assets/Cards/hd/cards_frame_holo.png` | 962×174 | `frame_r7_holo:8` – 8 klatek 120×172 |
+| `assets/Cards/hd/envelopes.png` | 340×96 | 5 Kopert 66×46 (`env_grey/red/ash/black/fine_print`, x co 68) + ikony 34×24 (y 48) |
+| `assets/Cards/hd/envelopes_open.png` | 530×552 | rozerwanie: 5 wierszy po 8 klatek 66×90 (y co 92) + `env_black_idle:4` 66×46 (y 460) |
+| `assets/Cards/hd/cards_fx.png` | 1730×1188 | `reveal_r4:4`, `reveal_r5:8`, `reveal_r6:10`, `reveal_r7:12`, `reveal_bad:8` – 144×196 (y 0/198/396/594/792); `burn:10` 120×172 (y 990) |
+| `assets/Cards/hd/effect_icons.png` | 90×18 | 5 ikon 16×16: `boon`, `curse`, `blessing`, `key`, `debt` (x co 18) |
+| `assets/Cards/hd/atlas.json` | – | mapa pozycji |
+
+### `atlas.json` – objaśnienie
+```
+{ "note": "...", 
+  "cards": [ {id, name, kind, rarity 1–7, bad, anim}, ×48 ],
+  "atlases": { "<plik>.png": { "<klucz>[:n]": [x, y, w, h] } } }
+```
+- `cards[]` – 48 kart MVP: `kind` ∈ time, parts, crystal, currency, boon, blessing, summon, pact, key, years, curse; `bad` = zła karta (12); `anim` = ma taśmę w `cards_art_anim.png` (16: wszystkie rz. 5–7).
+- Klucz z `:n` = taśma n klatek w poziomie, klatka = `w/n`. Dla `reveal_r5:8` `[0,198,1152,196]` → klatka 144×196.
+- Godot: `AtlasTexture(region = Rect2(x, y, w/n, h))` per klatka, złożyć w `SpriteFrames`. Skrypt `tools/atlas_to_tres.py`.
+
+48 id (kolejność atlasu): a_few_grains, handful_of_sand, borrowed_hour★, stilled_glass★, scrap, scrap_heap, scrap_handful (d. mechanism – D14, ilustracja do podmiany na Złom), scrap_crate (d. tinkers_crate – jw.), quartz, garnet, onyx★, opal★, blood_rush, tithe, oiled_gears, full_hands, stroke_of_luck, butchers_hook, whetstone, hot_streak, quiet_sand, candour, warm_cell, mercy_of_trials, mourning_veil, atonement★, shuffle_the_line, call_the_wicked, call_the_innocent, two_faced_coin, last_trial★, blood_bond★, demons_loan★, the_key★(7), year_reclaimed★, decade_returned★(7), loose_sand†, jammed†, usury†, haste†, hardened_hearts†, snuffed_candle†, clotting†, brittle_crystal†★, demons_hunger†★, lost_year†★, torn_down†★, demon_remembers†★ (★ animowana, † zła).
+
+Uwagi kanoniczne: `warm_cell` („Ciepła Cela”) i `candour` („Szczerość”) działają teraz na Chór / koszt rekrutacji (sekcja 3 decyzji) – ilustracje do przejrzenia; `the_key` = jeden Klucz z wyborem przy użyciu: pomieszczenie albo +1 Gniazdo (D1) – opis na karcie `KEY · OPEN A ROOM OR +1 SLOT`, ilustracja zostaje; karta „Pierścień w Ścianie” (+1 pierścień, poza katalogiem 48) – brak ilustracji.
+
+## Rooms (19) — 16×16 SVG (mini 8×8, rozbryzg 32×20)
+| Plik | Wymiary | Do czego | Stan |
+| --- | --- | --- | --- |
+| `assets/Rooms/room-workshop.svg` (kowadło) · `room-chapel.svg` (świeca w ostrołuku) | 16×16 | ikony pomieszczeń za kluczem | aktualne |
+| `room-trial.svg` · `room-archive.svg` | 16×16 | Sala Prób, Archiwum | **wycofane** (Z3) |
+| `lock-closed.svg` · `lock-open.svg` | 16×16 | kłódki pomieszczeń | aktualne |
+| `sacrifice-finger/eye/ear/hand.svg` | 16×16 | karty Kaplicy, krew pełna (kikut, krople) | aktualne |
+| `sacrifice-*-reduced.svg` (4) | 16×16 | krew ograniczona (opatrunek `bone`/`bone-shade`) | aktualne |
+| `sacrifice-*-mini.svg` (4) | 8×8 | plakietki kar w HUD, bez krwi | aktualne |
+| `sacrifice-splash.svg` | 32×20 | rozbryzg na oddanej karcie (tylko krew pełna) | aktualne |
+
+Brakuje ikon: Chór, Alembik, Hakownia/Piec, Złomowisko (w zakładce ROOMS) – DO NARYSOWANIA.
+
+## Counter (11) — Lada Demona v3, ×3 (lada) / ×5 (towary)
+![](assets/Counter/counter.png)
+
+| Plik | Wymiary | Towar / rola | Płatne |
+| --- | --- | --- | --- |
+| `assets/Counter/counter.png` | 178×42 | lada z czerwonym frontem, 3 stanowiska na towary za lata | – |
+| `hands.png` | 14×7 | dłonie demona na blacie | – |
+| `arrow.png` | 7×5 | wskaźnik nad wybranym towarem | – |
+| `item-bloodlet.png` | 12×16 | fiolka – Upust (+piasek) | Krew |
+| `item-fury.png` | 14×12 | kielich – Szał (`FURY`) | Krew |
+| `item-tribute.png` | 11×13 | naczynie – Danina (+2 lata) | Krew |
+| `item-ransom.png` | 11×13 | dusza – Okup (piasek wolniej) | Dusze |
+| `item-grace.png` | 11×14 | klucz-różdżka – Łaska (Próby +20 pkt) | Dusze |
+| `item-seal.png` | 11×12 | Pieczęć | Lata |
+| `item-shackles.png` | 17×10 | Zerwanie Kajdan | Lata |
+| `item-lastchance.png` | 12×13 | Ostatnia Szansa | Lata |
+
+Kryształy (Kwarc, Granat) i pomocnicy do najmu używają sprite'ów z bundla – brak plików (DO NARYSOWANIA ikony kryształów 16×16 lub towary ×5).
+
+## Backroom (58) — Zaplecze v3
+![posadzka](assets/Backroom/map-floor.png)
+
+| Plik(i) | Wymiary | Skala | Stany / klatki |
+| --- | --- | --- | --- |
+| `assets/Backroom/map-floor.png` | 1416×960 | ×1 | posadzka mapy |
+| `map-choir-0..5.png` (6) | 48×48 | ×3 | ławy z 0–5 śpiewającymi (stan = liczba) |
+| `map-alembic-0..5.png` (6) | 48×48 | ×3 | 6 klatek pracy kotła, 6 kl./s |
+| `map-furnace-0..3.png` (4) | 48×48 | ×3 | 4 klatki ognia |
+| `map-hooks-0..2.png` (3) | 48×48 | ×3 | belka z 0–2 Trofeami |
+| `map-tray.png` | 48×48 | ×3 | stół z tacą |
+| `map-scrapyard.png` | 48×48 | ×3 | niezbudowane (zarys) – brak stanu zbudowanego |
+| `map-workshop.png` | 48×48 | ×3 | zamknięty (sylwetka) – brak otwartego |
+| `map-chapel.png` + `map-chapel-open-0..1.png` | 48×48 | ×3 | zamknięta / otwarta, 2 klatki świec |
+| `door.png` | 36×60 | ×3 | drzwi na ścianie |
+| `bg-choir.png`, `bg-alembic.png`, `bg-hooks.png`, `bg-chapel.png`, `bg-counter.png` | 472×320 | ×3 = 1416×960 | tła ekranów pomieszczeń i Lady |
+| `bay-open-back.png`, `bay-open-front.png`, `bay-special-back.png`, `bay-special-front.png`, `bay-locked-back.png` | 44×60 | ×3 | ławy Chóru (tył/przód, miejsce Szczególnego, zablokowana) |
+| `alembic-idle.png`, `alembic-locked.png`, `alembic-work-0..5.png` (8) | 48×48 | **×5** | kocioł: pusty, z kłódką, 6 klatek bulgotania |
+| `furnace-cold.png`, `furnace-burn-0..3.png` (5) | 48×48 | ×5 | piec zimny + 4 klatki ognia |
+| `beam.png` | 302×12 | ×3 | belka Hakowni |
+| `hook.png` / `nail.png` | 9×17 / 4×4 | ×3 | hak / gwóźdź |
+| `trophy-tooth.png` 9×10 · `trophy-mask.png` 11×11 · `trophy-hair.png` 10×13 · `trophy-glass.png` 9×11 · `trophy-clock.png` 10×11 | – | ×5 (taca), ×3 (mapa) | Trofea: ząb, maska, kosmyk, Klepsydra Naznaczonego, Zegar Zegarmistrza |
+
+Łącznie 58. Krew (haki, taca) `blood`/`scab`; wariant bez kropel – DO NARYSOWANIA.
+
+## Machine (3) — rendery drzewka Maszyny HD v2
+| Plik | Wymiary | Co |
+| --- | --- | --- |
+| `assets/Machine/machine-hd-screen.png` | 1920×1080 | render ekranu (= zrzut) |
+| `assets/Machine/machine-hd-tree.png` | 2040×1480 | całe drzewko ×2 (70 zębatek, DRIVE/SPRING/HOOK/FLOOR) |
+| `assets/Machine/machine-hd-icons.png` | 1600×1320 | arkusz 13 premii z ikonami 16×16 (×6) i stany zębatki: installed, available, locked, selected, key, key locked |
+
+To rendery referencyjne, nie assety do gry: ikony 16×16 trzeba wyciąć do osobnego arkusza (DO ZROBIENIA), płytki/rury jako NinePatch/tekstury (DO NARYSOWANIA). Treść węzłów zatwierdzona (D3) – rendery pokazują stare staty, do odświeżenia wg `perki/02`.
+
+## Animations (76) — pary GIF (podgląd) + taśma PNG (skala 1)
+
+### `machine/` (16) — zębatki drzewka Maszyny
+| Taśma | Wymiary (klatki) | fps | GIF podgląd |
+| --- | --- | --- | --- |
+| `gear_16_flesh.png`, `gear_16_ash.png` | 64×16 (4) | 6 | 144×144 (×9) |
+| `gear_24_ash.png` | 96×24 (4) | 6 | 128×128 |
+| `gear_32_panel.png` | 256×32 (8) | 4 | 120×120 |
+| `gear_48_panel.png` | 576×48 (12) | 3 | 112×112 |
+| `node_owned.png` | 96×24 (4) | 6 | 128×128 |
+| `node_next.png` | 48×24 (2) | 2 | 128×128 |
+| `hub.png` | 480×40 (12) | 4 | 144×144 |
+
+### `executioner_hd/` (6) i `confessor_hd/` (4)
+![Kat idle](assets/Animations/executioner_hd/executioner_hd_idle.gif) ![Spowiednik spare](assets/Animations/confessor_hd/confessor_hd_spare.gif)
+
+| Taśma | Kadr | Klatki | fps | GIF |
+| --- | --- | --- | --- | --- |
+| `executioner_hd_idle.png` 318×74 | 53×74 | 6, pętla | 6 | 122×164 (×2 + tło) |
+| `executioner_hd_execute.png` 530×74 | 53×74 | 10 | 12 | 122×164 |
+| `executioner_hd_execute_reduced.png` 530×74 | 53×74 | 10 | 12 | bez krwi |
+| `confessor_hd_idle.png` 156×64 | 26×64 | 6, pętla | 6 | 68×144 |
+| `confessor_hd_spare.png` 260×64 | 26×64 | 10 | 12 | 68×144 |
+
+### `machines_hd_b/` (36) — 12 Maszyn seria B
+![Klatka z Piaskiem](assets/Animations/machines_hd_b/sandCageHd.gif) ![Żelazna Panna](assets/Animations/machines_hd_b/ironMaidenHd.gif) ![Kwasowa Kadź](assets/Animations/machines_hd_b/acidVatHd.gif) ![Kołowrót](assets/Animations/machines_hd_b/rackHd.gif) ![Szklana Ścieżka](assets/Animations/machines_hd_b/glassPathHd.gif) ![Krzesło Igieł](assets/Animations/machines_hd_b/needleChairHd.gif) ![Klatka Wstydu](assets/Animations/machines_hd_b/gibbetHd.gif) ![Komora Oddechu](assets/Animations/machines_hd_b/breathChamberHd.gif) ![Skrzynia Kluczy](assets/Animations/machines_hd_b/keyBoxHd.gif) ![Obroża](assets/Animations/machines_hd_b/clockCollarHd.gif) ![Słój Krwi](assets/Animations/machines_hd_b/bloodJarHd.gif) ![Cewka](assets/Animations/machines_hd_b/teslaCoilHd.gif)
+
+Każda Maszyna = 3 pliki: `<kod>Hd.gif` (144×144 = ×3, zaczyna od spoczynku, potem pętla pracy), `<kod>Hd_idle.png` (144×144, spoczynek ×3 – **już przeskalowany**, w grze użyć klatki 0 taśmy), `<kod>Hd_strip.png` (taśma 48 px: **klatka 0 = spoczynek + n klatek pracy**; zweryfikowane piksel w piksel).
+
+| Kod | Maszyna (PL / EN) | Rodzina · tier · Gniazda | Taśma | Klatki pracy | fps |
+| --- | --- | --- | --- | --- | --- |
+| `sandCageHd` | Klatka z Piaskiem · Sand Cage | Wyrok I · 1 | 432×48 | 8 | 5 |
+| `ironMaidenHd` | Żelazna Panna · Iron Maiden | Wyrok II · 1 | 432×48 | 8 | 6 |
+| `acidVatHd` | Kwasowa Kadź · Acid Vat | Wyrok II (Seria 2) · 2 | 432×48 | 8 | 6 |
+| `rackHd` | Wielki Kołowrót · The Rack | Wyrok III (Seria 3) · 4 | 336×48 | 6 | 6 |
+| `glassPathHd` | Szklana Ścieżka · Glass Path | Pokuta I · 1 | 432×48 | 8 | 6 |
+| `needleChairHd` | Krzesło Igieł · Needle Chair | Pokuta II · 1 | 432×48 | 8 | 8 |
+| `gibbetHd` | Klatka Wstydu · Gibbet of Shame | Pokuta II (Seria 2) · 2 | 528×48 | 10 | 7 |
+| `breathChamberHd` | Komora Oddechu · Breath Chamber | Pokuta III (Seria 3) · 4 | 432×48 | 8 | 6 |
+| `keyBoxHd` | Skrzynia Kluczy · Key Chest (**startowa**) | Próba I · 1 | 432×48 | 8 | 5 |
+| `clockCollarHd` | Obroża z Zegarem · Clock Collar | Próba II · 1 | 624×48 | 12 | 4 |
+| `bloodJarHd` | Słój Krwi · Blood Jar | Próba II (Seria 2) · 2 | 432×48 | 8 | 5 |
+| `teslaCoilHd` | Cewka Losu · Coil of Fate | Próba III (Seria 3) · 4 | 336×48 | 6 | 8 |
+
+Krew w pracy: Żelazna Panna, Słój Krwi, Szklana Ścieżka, Klatka z Piaskiem, Klatka Wstydu → warianty `_reduced` DO NARYSOWANIA. Zieleń: Kwasowa Kadź (kwas), Krzesło Igieł (kroplówka), Komora Oddechu (gaz), Cewka Losu (prąd).
+
+### `cards_hd/` (14) — podglądy GIF (taśmy są w atlasach `Cards/hd/`)
+| GIF | Wymiary | Klatki | Co |
+| --- | --- | --- | --- |
+| `env_red_open.gif`, `env_black_open.gif`, `env_fine_print_open.gif` | 198×270 (×3) | 8 | rozerwanie Kopert (Szara i Popielata tylko w atlasie) |
+| `reveal_r5_onyx.gif`, `reveal_r6_opal.gif`, `reveal_r7_the_key.gif`, `reveal_bad_torn_down.gif` | 288×392 (×2) | 15 / 17 / 19 / 15 (rewers + odwrócenie + efekt) | odsłonięcie |
+| `burn_quiet_sand.gif` | 240×344 | 10 | palenie (Popielata) |
+| `card_atonement.gif`, `card_decade_returned.gif`, `card_demons_hunger.gif`, `card_opal.gif`, `card_stilled_glass.gif`, `card_the_key.gif` | 240×344 | 8 | pętle ilustracji rz. 5–7 (6 z 16) |
+
+## `_archiwum_stare_wersje` (93) — osierocone bloby
+Pliki pod oryginalnym id (`<hash>.<ext>`), niewskazane w indeksie. Zawartość (po wymiarach): GIF-y 252×252 i taśmy (`432×72`, `560×80`, `720×80`…) **Maszyn HD serii A** (Zapadnia, Wahadło, Prasa, Gilotyna, Waga, Klucz w Szkle, Trzy Fiolki, Labirynt Luster, Dyby, Piętno, Studnia, Brama), stare GIF-y Kata/Spowiednika w innych kadrach (162×128, 168×264…), stare SVG (`41adbf1a…` demon-podobny, `e241f994…`, `f3bc3023…` duplikaty). **Nie używać w grze**; zostawione dla kompletności i do ewentualnego ponownego użycia ruchu. Mapowanie id → nazwa nie istnieje (indeks je porzucił).
+
+## `Ekrany_zrzuty` (31)
+Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280×720 / 960×540 – patrz `03_ekrany.md`) + 12 PNG 640×360 (Menu i samouczki). Nazwy = alt obrazka w sekcji. `ScreenCellar.html` i spółka nie zawierają zrzutów (tylko sprite'y base64), więc nic z nich nie wyciągnięto.
+
+---
+
+## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
+
+Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
+
+| P | Rzecz | Rozmiar / skala | Dlaczego |
+| --- | --- | --- | --- |
+| A | **Ikony ulepszeń Zsypu: Tłum i Sito** (2 × 16×16 + plakietki `RING n` na ścianie) | ×2–×3 | O2 |
+| A | **Naznaczony** – znacznik klepsydry nad ofiarą (ikona 8×12 lub 16×16) i wariant sprite'a z klepsydrą w ręku | ×3 | O6 |
+| A | **Klepsydra Naznaczonego** jako Trofeum – jest `trophy-glass.png`; dodać wersję z latami (`+2 YEARS`) | 10×11 ×5 | O6 |
+| A | **Trofea specjalne** Szczególnych: Młot (Kowal), Sakiewka (Lichwiarz), Talia (Hazardzista), Różaniec (Kapłan); Zegar jest | ok. 10×12 | Z2 |
+| A | **Ikony 18 Kajdan** (3 progi × wybór 1 z 3 + Ostatnie; tagi kill/spare/gamble/automation/time/economy) + rząd ikon w HUD | 16×16 ×2 | L4, L6 |
+| A | **Pasek Lat** `YEARS n / 100` z kreskami progów 25/50/75/90 % | 340×20 | L6 |
+| A | Ikony zasobów jako pliki: **Złom, Kwarc, Granat, Onyks, Opal, Gniazda, Klucz** (w bundlu tylko siatki; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
+| A | **7 ikon grzechów** (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta) do plakietek i tagu Grzech Maszyny | 16×16 | O4, M10 |
+| A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) i stan „pełny” (nogi w rynnie) | ×3 | O1 |
+| A | **`PULL!`** dymek i **pulsowanie bezczynnej Maszyny** (2 klatki obwódki) | – | M12 |
+| A | **Awatar demona wsuwa się** – 3 klatki (albo przesunięcie 3 skokami) | 84×84 | W2 |
+| A | Warianty **`work_reduced`** 5 Maszyn z krwią | 48×48 | F4 |
+| A | **Animacje wyniku** Maszyny (zgon / ocalenie / los Próby) – krótkie sekwencje | 48×48 | 02-Pulapki „do zrobienia” |
+| B | **Złomowisko** – stany: zbudowane / pracujące (2–4 klatki) | 48×48 ×3 | Z3 |
+| B | **Warsztat** – obiekt otwarty na mapie (kłódka zdjęta, drzwi otwarte) z plakietką `BUILD −15% SAND`; **bez wnętrza/ekranu** (nic nie produkuje – D14b); żeton `−15% SAND` do HUD 32×32 | 48×48, 32×32 | Z3, D14b |
+| B | **Okno wyboru Klucza** `KeyChoicePopup` – 3 ikony opcji (drzwi Warsztatu, ołtarz Kaplicy, Gniazdo `+1`) + mała klepsydra roku | 32×32 | D1 |
+| A | **`ScreenPactChoice`** – 3 karty `PactCard` 480×680 (pieczęć Paktu ×3, 3 ikony gałęzi z `ICON24`), przycisk `NO PACT`, demon na dolnym pasku; zrzut `assets/Ekrany_zrzuty/ScreenPactChoice.png` po makiecie | 1920×1080 | D13, D13b |
+| B | Ikony pomieszczeń do zakładki ROOMS: Chór, Alembik, Hakownia/Piec, Złomowisko | 16×16 | Z3 |
+| B | Haki / taca **bez kropel** (`_reduced`) | – | F4 |
+| C | **Karta „Pierścień w Ścianie”** (+1 pierścień) – kandydat poza katalogiem 48; osobna karta „+1 Gniazdo rz. 7” **niepotrzebna** (Klucz daje Gniazdo w wyborze – D1) | 108×72 | D1 |
+| B | **Oferta schematu 1 z 3** – okno + 12 rysunków Maszyn tuszem na pergaminie (zamiast szkiców 20×20) | 20×20 → ok. 32×32 | S3, Schematy |
+| B | Ikony 16×16 premii drzewka Maszyny jako osobny arkusz; płytki i rury jako tekstury | – | U2 |
+| B | **Drzewo Blizn – reset** (szwy pękają) i ostrze prowadzące wyrycie | – | B3 |
+| B | **Scena Demona** (ekran) i **wybór Kajdan 1 z 3** (okno) | 1920×1080 | L1, L4 |
+| B | **Demon docelowy** – portret, 4 klatki za ladą, awatar; obecne robocze zostają w MVP | 20×20, 74×80 | D11 (po MVP) |
+| A | **Ikony nowych statów drzewka Maszyny**: aureola (SURVIVOR %), kocioł (ALEMBIC TIME), tygiel (CRYSTAL FIND), aureola-moneta (SOULS), kaptur (HELPER SPEED) | 16×16 | D3 |
+| A | **Ikona perka Deeper Pockets** + 4 ikony zamienników (projektant perków zapisuje zamienniki od razu do danych – D17b) | 24×24 | D17, D17b, D18 |
+| B | **Postacie grywalne docelowe** („o wiele dokładniejsze”) + tła | 128×200, 640×360 | Postacie |
+| C | **Menu HD**: logo gry, tło piwnicy HD, 4 plansze intro 1680×600 (+ `_reduced`) | – | W4 |
+| C | Okładka/klucz Steam | – | promotor |
+| C | Rzadcy 32×48 (jeśli decyzja o większym sprite'cie) | – | O5 |
+
+Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (jako kształty `ICON24` w `ScreenScarTree.html` – do eksportu PNG), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.

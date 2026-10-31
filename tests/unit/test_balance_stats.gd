@@ -61,7 +61,8 @@ func test_unknown_stat_errors_and_returns_zero() -> void:
 
 
 func test_every_balance_field_has_range() -> void:
+	# Staty = pola liczbowe; pola nieliczbowe (np. start_parts: Dictionary) sa poza rejestrem statow.
 	var ranges := Run.balance.stat_ranges()
 	for p in Run.balance.get_property_list():
-		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and (p.type == TYPE_FLOAT or p.type == TYPE_INT):
 			assert_true(ranges.has(StringName(p.name)), "pole %s bez @export_range" % p.name)

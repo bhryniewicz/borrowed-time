@@ -1,0 +1,38 @@
+{
+ "id": "ui_icon_room_workshop",
+ "out": "assets/sprites/ui/ui_icon_room_workshop.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "..........VVV...",
+   ".........VaaaV..",
+   "........VaBaAV..",
+   ".......VVaaAV...",
+   "......VFVVAV....",
+   ".....VFV.VV.....",
+   "....VFV.........",
+   "...VFV..........",
+   "..VVVVVVVVVVVVV.",
+   ".VBBBBBBBBBBBaV.",
+   ".VVaaaaaaaaaAV..",
+   "...VVaaaaaAVV...",
+   ".....VaaaAV.....",
+   "....VaaaaaAV....",
+   "...VAAAAAAAAV...",
+   "...VVVVVVVVVV..."
+  ]
+ ]
+}

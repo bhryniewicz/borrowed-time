@@ -6,7 +6,7 @@ config_version=5
 [application]
 
 config/name="Borrowed Time"
-run/main_scene="res://scenes/main/cellar.tscn"
+run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
@@ -18,13 +18,27 @@ Run="*res://scripts/autoload/run.gd"
 Hourglass="*res://scripts/autoload/hourglass.gd"
 Save="*res://scripts/autoload/save.gd"
 Settings="*res://scripts/autoload/settings.gd"
+Audio="*res://scripts/autoload/audio.gd"
+GameFlow="*res://scripts/autoload/game_flow.gd"
+DB="*res://scripts/systems/db.gd"
+TrapSystem="*res://scripts/systems/trap_system.gd"
+VictimSystem="*res://scripts/systems/victim_system.gd"
+ResolveSystem="*res://scripts/systems/resolve_system.gd"
+DemonShop="*res://scripts/systems/demon_shop.gd"
+LifeSystem="*res://scripts/systems/life_system.gd"
+ConversionSystem="*res://scripts/systems/conversion_system.gd"
+EnvelopeSystem="*res://scripts/systems/envelope_system.gd"
+HelperSystem="*res://scripts/systems/helper_system.gd"
+AutomationSystem="*res://scripts/systems/automation_system.gd"
+GambleSystem="*res://scripts/systems/gamble_system.gd"
+TutorialSystem="*res://scripts/systems/tutorial_system.gd"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"

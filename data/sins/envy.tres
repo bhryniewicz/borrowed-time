@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SinDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sin_def.gd" id="1_sin"]
+
+[resource]
+script = ExtResource("1_sin")
+id = &"envy"
+name_key = "SIN_ENVY"
+helper_class = &"confessor"
+spawn_weight = 1.0

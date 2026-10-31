@@ -1,278 +1,100 @@
-# Koncept v2 – czas, pułapki i demon (robocza nazwa)
+# KONCEPT – „Borrowed Time” (robocza nazwa) w jednym dokumencie
 
-> **Źródło prawdy o mechanikach gry „Borrowed Time” (robocza nazwa).** Eksport dokumentu Claude Docs „Koncept v2” (https://claude.ai/artifact/DNVMWWgxFbJ4tJsKes4DJv).
-> Wygląd: `docs/STYL_GRAFICZNY.md`. Kolejność budowy: `docs/PLAN_IMPLEMENTACJI.md`. Liczby w tym pliku są robocze – trzymaj je w danych (`data/*.tres`), nie w kodzie.
+> Stan na 29.10.2026. To jest aktualna, spójna wersja Konceptu v2 po wszystkich decyzjach z 21–29.10 (w tym druga runda 29.10: D1, D5b, D13b, D14b/c, D17b, D22b) (szczegóły i sprzeczności: `DECYZJE.md`; liczby: `balans.md`; każda mechanika osobno: `mechaniki/`). Czytasz ten plik, żeby zrozumieć **całą grę w 15 minut**.
 
-Oct 21, 2026 · @Barti
+## 1. Gra w sześciu zdaniach
 
-## 1. Wizja, misja i paleta
+Inkrementalna gra 2D w pixel arcie (Godot 4, Full HD, Steam, PEGI 18, gore z suwakiem krwi). Sprzedałeś duszę demonowi czasu i żyjesz na **Klepsydrze**: piasek ciągle spada, jest czasem i walutą naraz, a przy decyzjach się zatrzymuje. W piwnicy demona stawiasz **Maszyny** (Wyrok, Pokuta, Próba), a przez **Zsyp** w ścianie spadają falami **Potępieni** – kładziesz ich na Maszynach i zbierasz **Krew** (za śmierć) albo **Dusze** (za cierpienie i ocalenie). Krew kupuje rzeczy „na teraz” (Koperty z Kartami Losu, boosty, czas), Dusze rzeczy „na później” (Chór, pomocnicy, Okup), a z obu rosną Maszyny, schematy i Zaplecze. Gdy piasek się skończy, dostajesz **Blizny** i wydajesz je na **Drzewie Blizn** na perki na zawsze; w międzyczasie w każdym życiu od zera zbierasz **Lata** – gdy uzbierasz Próg dwa razy w jednym życiu, demon musi cię wypuścić. Im bliżej Progu, tym bardziej demon przeszkadza (**Kajdany**), a po pierwszym Progu zabiera 10% lat i zakłada **Ostatnie Kajdany**.
 
-Inkrementalna gra 2D w pixel arcie o grze z demonem czasu: budujesz pułapki, testujesz w nich potępione dusze i decydujesz, kogo zabić, a kogo ocalić, żeby wydłużyć własne życie. Każde życie kończy się, gdy wyczerpie się czas, a z każdą śmiercią stajesz się silniejszy.
+## 2. Premisa i klimat
 
-**Premisa (robocza):** sprzedałeś duszę demonowi, który handluje czasem. Zabrał Ci wszystkie lata, które miałeś przeżyć, i zostawił cię w swojej piwnicy z klepsydrą na kilka minut. Teraz to Ty jesteś tym, który testuje innych: demon przysyła potępionych, a Ty budujesz dla nich próby.
+Demon zabrał ci wszystkie lata, które miałeś przeżyć, i zostawił cię w swojej piwnicy z klepsydrą na kilka minut. Teraz to ty testujesz innych: demon przysyła potępionych, a ty budujesz dla nich próby. Ofiary to ludzie w maskach i workach – krwawią i krzyczą, ale maski odbierają im twarze. Gore pokazane wprost, pikselowo; tryb „krew ograniczona” zmienia każdy krwawy element na wariant bez krwi. Nie kopiujemy znaków „Piły”; bierzemy tylko ideę próby z ceną. Demon oszukuje w słowach, nigdy w liczbach: każda szansa i cena jest widoczna przed decyzją.
 
-**Misja: odzyskać swoje lata.** Przez wszystkie życia zbierasz **Lata** (trwały licznik, np. 0 / 100). Każde życie dokłada ich trochę zależnie od tego, jak długo przetrwałeś. Przy 100 latach demon musi Cię wypuścić – i proponuje ostatnią grę. Inne możliwe misje są w sekcji 11.
-
-**Klimat: gore.** Krew, rany i mechanizmy pułapek pokazane wprost, w pixel arcie (jak w brutalnych grach retro). Pułapki mają widoczne skutki: zgniecenia, przecięcia, rozpryski krwi na ścianach i podłodze, które zostają w pomieszczeniu. Nie kopiujemy znaków rozpoznawczych „Piły” – bierzemy tylko ideę próby z ceną. Konsekwencje: ocena **PEGI 18 / ESRB M** i oznaczenie treści dla dorosłych na Steamie („Frequent Violence or Gore”). Warto dodać w ustawieniach suwak natężenia krwi (pełna / ograniczona), bo to standard w gatunku i poszerza grono graczy.
-
-**Paleta (od Ciebie):**
-
-| Rola | Kolor |
-| --- | --- |
-| Akcent / zagrożenie, zegar w trybie alarmu | `#ef1a1a` |
-| Krew, ciemny akcent | `#ac1717` |
-| Tekst, światło żarówki | `#f3d8d8` |
-| Tekst drugorzędny, rdza, kurz | `#b18b8b` |
-| Panele, ściany | `#353441` |
-| Tło, cień | `#1b1a1d` |
-
-## 2. Czas: zegar czy waluta
-
-Rekomendacja: **jedno i drugie naraz – Klepsydra.** Piasek przesypuje się cały czas (presja), ale jest też walutą, którą płacisz za budowę i zakupy, a odzyskujesz z ofiar. Przy ważnych decyzjach czas się zatrzymuje, więc jest presja, ale jest też chwila na myślenie.
-
-| Wariant | Jak działa | Plusy | Minusy |
-| --- | --- | --- | --- |
-| A. Zegar tyka zawsze | Czas spada co sekundę; zakupy płacisz czymś innym | Mocna presja, prosty do zrozumienia | Brak czasu na planowanie, frustruje przy decyzjach |
-| B. Czas tylko jako waluta | Czas spada wyłącznie za akcje (zakup, budowa) | Spokojna gra, dużo myślenia | Znika napięcie „Piły”, można stać w miejscu w nieskończoność |
-| **C. Klepsydra (hybryda)** | Piasek leci stale **i** jest walutą; pauza przy decyzjach | Presja + taktyka; jedna waluta zamiast dwóch | Trzeba dobrze zbalansować tempo przesypywania |
-
-**Zasady Klepsydry (wariant C):**
-
-- Piasek (sekundy) spada w stałym tempie, np. 1 s/s na start.
-- Płacisz piaskiem za budowę pułapek, Koperty z kartami i usługi demona.
-- Odzyskujesz go z ofiar w pułapkach (sekcja 5–6).
-- **Pauza decyzyjna:** otwieranie Koperty, wybór „zabić czy ocalić” i ekran budowy zatrzymują czas. Ulepszenia mogą skracać lub wydłużać te pauzy.
-- **Alarm:** poniżej 30 s ekran czerwienieje (`#ef1a1a`), tyka głośniej, ale – jak w Pile – to właśnie wtedy pojawiają się desperackie opcje (Pokój Ofiary, hazard).
-- Gdy piasek się skończy: koniec życia, ekran „Między życiami”, nagroda za przetrwany czas.
-
-## 3. Waluta za przetrwany czas: nazwy
-
-Rekomendacja: **Blizny** – każde życie zostawia ślad, a ślady czynią cię twardszym; brzmi jak „Piła” i dobrze wygląda jako ikona. Waluta trafia na ekran „Między życiami” i kupuje stałe perki (na starcie gracz nie ma żadnego).
-
-| Nazwa | Pomysł | Plusy | Minusy |
-| --- | --- | --- | --- |
-| **Blizny** | Ślady po każdym życiu | Mocna, krótka, pasuje do motywu przetrwania | Lekko brutalna |
-| Okruchy | Okruchy piasku z rozbitej klepsydry | Łączy się z Klepsydrą i czasem | Mniej „mroczna” |
-| Echa | To, co zostaje po tobie, gdy umrzesz | Tajemnicza, ładna fabularnie | Kojarzy się z duchami, nie z czasem |
-| Zegarki | Demon zabiera ci zegarek po każdej śmierci i oddaje go nakręconym | Fajny przedmiot do kolekcjonowania | Myli się z Klepsydrą |
-| Popiół | Popiół po spalonej świecy życia | Mroczna, dobrze do ikonki | Kojarzy się ze stratą, nie z nagrodą |
-| Wspomnienia | Pamiętasz, jak zginąłeś, i nie powtórzysz błędu | Uzasadnia, czemu jesteś coraz lepszy | Długie słowo w interfejsie |
-
-**Wzór (roboczy):** Blizny = przetrwane minuty × mnożnik z ulepszeń + premie za zdarzenia (np. pierwsza nawrócona ofiara, pułapka bez porażki). Dzięki temu dłuższe życie zawsze się opłaca, ale też dobre decyzje.
-
-## 4. Pętla gry
-
-Jedno życie to: buduj pułapki, wprowadzaj ofiary, decyduj o ich losie i inwestuj zdobycze, dopóki piasek się nie skończy. Po śmierci Blizny kupują stałe perki, a demon wita kolejną ofiarę.
+## 3. Pętla jednego życia
 
 ```mermaid
-flowchart LR
-  A[Start życia<br/>~3:00 piasku] --> B[Buduj pułapkę<br/>części + schemat + piasek]
-  B --> C[Demon wysyła potępionego]
-  C --> D{Pułapka}
-  D -->|Wyrok| E[Śmierć: Dusze + Krew]
-  D -->|Próba| F{Zabić czy ocalić?}
-  D -->|Ruletka| G[Los: wygrana / śmierć / odbicie]
-  F -->|zabij| E
-  F -->|ocal| H[Ocalały → nawrócenie → Kat / Spowiednik]
-  E --> I[Krew → Koperty → Karty Losu]
-  E --> J[Dusze → piasek u demona]
-  H --> K[Automatyzacja]
-  I --> B
-  J --> B
-  K --> B
-  B -.piasek = 0.-> L[Między życiami<br/>Blizny → perki, Klucze, Lata x/100]
-  L --> A
+flowchart TD
+  A[Start życia: 3:00 piasku, 4 Gniazda, Skrzynia Kluczy] --> B[Zsyp: fala ofiar co 15 s na 4 pierścienie]
+  B --> C{Klik ofiary → klik Maszyny}
+  C -->|Wyrok| D[Śmierć → Krew, +1 s, Passa, szansa na Trofeum]
+  C -->|Pokuta| E[Cierpienie → Dusze, szansa na Ocalonego]
+  C -->|Próba| F{Los ± pomocnik ± kryształ}
+  F -->|śmierć| D2[Krew ×2, Trofeum 30–60%]
+  F -->|przeżycie| E2[Dusze ×2, Ocalony 30–60%]
+  D --> G[Krew: Koperty, Upust, Szał, Tłum, Haki, Złomowisko, Maszyny Wyroku]
+  E --> H[Dusze: Chór, Okup, Łaska, Sito, Alembik, pomocnicy, Maszyny Pokuty]
+  E2 --> I[Ocalony przy Maszynie: CHÓR / ALEMBIK / REKRUTUJ]
+  D2 --> J[Trofeum: POWIEŚ +5% Krwi / SPAL +0:20]
+  G --> K[Schematy: cel → zakup, oferta demona co 10 min]
+  H --> K
+  K --> L[Więcej i lepsze Maszyny, kryształy, Zaplecze]
+  L --> B
+  B -. czas .-> M[Lata rosną z czasem i z Naznaczonych]
+  M -->|25/50/75/90%| N[Kajdany: wybór 1 z 3]
+  M -->|100% pierwszy raz| O[Scena Demona: −10% lat + Ostatnie Kajdany]
+  M -->|100% drugi raz| P[KONIEC GRY]
+  B -. piasek = 0 .-> Q[Śmierć → Podsumowanie → Blizny → Drzewo Blizn → nowe życie]
 ```
 
-Zabijanie zasila hazard kart (Krew → Koperty), a ocalanie zasila automatyzację (Ocaleni → pomocnicy). Obie ścieżki wydłużają życie, więc gracz sam wybiera styl.
+Jedno życie na starcie trwa ok. 3 minuty, dziesiąte ok. 10–15 minut, a udane (koniec gry na Kręgu I) 40–50 minut po ok. 15–25 życiach.
 
-## 5. Pułapki: 3 rodzaje
+## 4. Dwie waluty, jeden podatek
 
-Rekomendacja: trzy rodzaje o różnym celu – **Wyrok** daje pewny, mały zysk, **Próba** daje wybór i nowych pomocników, **Ruletka** daje hazard. Każda pułapka stoi w jednym **Gnieździe** (slocie) w piwnicy; liczba Gniazd to jedno z głównych ulepszeń.
-
-### Porównanie
-
-|  | Wyrok | Próba | Ruletka |
+| | Krew | Dusze | Czas |
 | --- | --- | --- | --- |
-| Cel | Pewny, stały dochód | Wybór: zabić czy ocalić | Hazard, duże wahania |
-| Czy da się przeżyć | Nie | Tak, zależy od szansy | Losowo |
-| Co daje | 1 Dusza + mało Krwi | Śmierć: Dusza + dużo Krwi; przeżycie: Ocalały | Od jackpota czasu po stratę własnego piasku |
-| Koszt budowy | Tani (części pospolite) | Średni | Drogi (rzadkie części) |
-| Czas działania | Krótki | Średni | Krótki, ale z odnowieniem |
-| Rola w grze | Rdzeń ekonomii, idealny do automatyzacji | Decyzje i budowanie drużyny | Emocje i „jeszcze jeden raz” |
+| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa (max 0:15/min), Trofea, Upust, Okup, karty, Kaplica |
+| Charakter | wybuch teraz, snowball Passą (+5% za zabójstwo w 4 s, max +100%) | procent składany, liniowo (Chór +5 Dusz/20 s za Ocalonego) | wspólna stawka |
+| Na co | Koperty, boosty, Upust, Danina, Tłum, Haki, Kat do wynajęcia, Maszyny Wyroku | Okup, Łaska, Sito, Chór, Alembik, Spowiednik, Maszyny Pokuty | każdy zakup |
+| Ofiary | Zatwardziały (tylko Krew), Ciężki | Skruszony (tylko Dusze), Lekki | Zegarmistrz, Naznaczeni |
 
-### Wyrok (śmiertelna)
+Każda Maszyna tier II+ kosztuje ok. 20% w drugiej walucie, Próba po połowie – żaden run nie jest czysto krwawy ani czysto duszny. **Waga** pokazuje tylko, jak demon widzi run (krwawy / 50/50 / duszny) i czym karmi Kajdany.
 
-- Ofiara wchodzi, mechanizm zamyka się, ofiara ginie, a krew zostaje na posadzce. Zawsze ten sam wynik.
-- Daje **1 Duszę + odrobinę Krwi**. Zero decyzji, więc najlepiej oddawać go automatom.
-- Przykłady: Wahadło, Zapadnia, Klatka z Piaskiem (ofiara zamienia się w piasek do klepsydry).
+## 5. Maszyny, części, kryształy, schematy
 
-### Próba (do przetrwania)
+- **12 Maszyn** w trzech rodzinach, 4 na rodzinę (tier I, II, II z Serią, III z Serią). Stoją swobodnie na posadzce (15 miejsc), **Gniazda** to licznik (4 na start), Maszyna zajmuje 1 / 2 / 4. Bez wytrzymałości; rozbiórka zwraca 50% części, niszczy kryształ.
+- **Jedna część: Złom** (DECYZJE.md D14, D14c – Mechanizm usunięty, kryształy osobno). Złom ze Złomowiska, Kopert, Kowala, rozbiórki. Maszyny tier I kosztują tylko piasek; tier II–III waluta rodziny + ~20% drugiej + Złom. **Warsztat** (za kluczem) nie produkuje części – obniża koszt budowy Maszyn w piasku o 15% do końca życia (D14b).
+- **Kryształy: Kwarc, Granat, Onyks, Opal** – jeden slot od tier II, efekt zależy od rodziny. Z Alembiku (sączenie Ocalonego ok. 3 min), Lady, Kopert i perka.
+- **Schematy** na Stole kreślarskim: drzewko resetuje się co życie; tier I od razu, tier II+ za cel (tier II: 30 ofiar w rodzinie, tier III: 60 + Trofeum/Ocalony – D5b, weryfikacja w balansie) albo z oferty demona (5. minuta, potem co 10 min, 3 do wyboru; tier II z oferty darmowy, tier III płatny – D4). Koszt: waluta rodziny + piasek + Złom (+ kryształ dla lepszych). Schemat tylko odblokowuje – każda sztuka Maszyny jest płatna (D15).
+- **Drzewko Maszyny** (osobny ekran): ulepszenia na to życie za piasek, 70 zębatek w 4 gałęziach – treść do potwierdzenia.
 
-- Ofiara dostaje zadanie z ceną, np. „oddaj klucz z własnego wnętrza”, „przejdź po szkle w 10 sekund”. Przed uruchomieniem widzisz **szansę przetrwania** (np. 40%).
-- Ty decydujesz, czy pomóc (zwiększyć szansę za piasek), czy przeszkodzić (zmniejszyć szansę za Krew).
-- **Ofiara ginie:** Dusza + dużo Krwi.
-- **Ofiara przeżywa:** zostaje **Ocalałym** – możesz go nawrócić i przyjąć jako pomocnika (sekcja 6).
-- Przykłady: Klucz w Szkle, Waga (ofiara zrzuca ciężar z siebie, żeby nie przeważyć), Zegar na Szyi.
+## 6. Ofiary i Zsyp
 
-### Ruletka (hazard)
+Fale spadają przez Zsyp na 4 pierścienie w ścianie (2 ofiary co 15 s). **Tłum** (za Krew) daje więcej, słabszych; **Sito** (za Dusze) mniej, lepszych i więcej rzadkich. Każda ofiara ma **grzech** (7, dopasowanie do Maszyny +50%) i **Ciężar** (6, decyduje o wycenie Krew/Dusze). Rzadcy – **Niewinny** i pięciu **Szczególnych** (Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan) – świecą na czerwono i decyduje o nich tylko gracz; zabici zostawiają specjalne Trofeum, ocaleni dają efekt w Chórze albo mocny wsad do Alembiku. **Naznaczeni** niosą Lata.
 
-- Ofiara ciągnie dźwignię albo bierze jedną z kilku fiolek. Wynik losowy: przeżycie, śmierć albo **odbicie** (pułapka uderza w twoją klepsydrę).
-- Możesz **postawić piasek** na wynik przed uruchomieniem (sekcja 9).
-- Przykłady: Bęben (6 komór, 1–5 „naboi” – więcej = większa wygrana), Trzy Fiolki, Koło Demona.
+## 7. Ocaleni, pomocnicy, Zaplecze
 
-### Ofiary i ich grzechy
+Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kryształ) / **REKRUTUJ** (0:15 piasku, od razu wybór klasy). Pomocników można też **wynająć na Ladzie** (100, kolejny ×1,5). **Kat** (Wyrok/Próba, bierze Ciężkich i Średnich, +15% Krwi) i **Spowiednik** (Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia; Kat +10 pkt śmierci – DECYZJE.md D16) sami biorą pasujące ofiary z posadzki, a gdy pasującej nie ma – czekają. Rzadkich nigdy nie biorą.
 
-Potępieni mają jeden z grzechów (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta – nazwy robocze). Każda pułapka jest skuteczniejsza na jeden grzech: np. Waga na Obżarstwo, Klucz w Szkle na Chciwość. Dopasowanie ofiary do pułapki to główna taktyka gry i daje premie (+50% Krwi albo +20% szansy przeżycia).
+**Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:20; taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
 
-To, czy ofiary to ludzie, czy stwory, zostawiamy otwarte (sekcja 11). Rekomendacja: **potępieni ludzie w maskach i workach** – w pełni ludzcy, krwawią i krzyczą, ale maski odbierają im twarze, więc moralny wybór dalej ma wagę, a każda ofiara wygląda jak element gry demona.
+**Lada Demona** (czas stoi): Upust, Danina, Szał, Kwarc, Kat (Krew); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
 
-## 6. Ofiary: zabić czy ocalić
+## 8. Koperty i Karty Losu
 
-Rekomendacja: zabijanie daje **zasoby**, ocalanie daje **ludzi**. Oba wydłużają życie, tylko inaczej: Dusze karmią klepsydrę od razu, a Ocaleni pracują i dają czas na dłuższą metę.
+Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmocnienia Wyroku i Pakty), **Popielata** (za Dusze, wybór 1 z 3, Łaski do końca życia z jawnymi klauzulami), **Czarna** (za 2:00 piasku, jedna karta w ciemno, 45% zła, tylko tu Klucz, Lata, Onyks, Opal) i **Drobny Druk** (demon sam podsuwa: dobra karta odkryta + zła zakryta z pieczęciami, SIGN albo REFUSE). 48 kart w 11 rodzajach. Szans nie pokazujemy; złe karty bolą krótko. **Ręka** (2 sloty, max 3 z perkiem Deeper Pockets – D18) na Ofiary i Pakty, klik = zagranie.
 
-### Zasoby z ofiar
+## 9. Lata i koniec gry
 
-| Zasób | Skąd | Na co | Po śmierci gracza |
-| --- | --- | --- | --- |
-| Piasek (czas) | Każda ofiara w pułapce, sprzedaż Dusz demonowi | Wszystko w bieżącym życiu | Znika |
-| Dusze | Śmierć ofiary | Oddajesz demonowi za dużo piasku **albo** wiążesz w pułapce jako jej „duszek” (bonus do pułapki) | Znikają |
-| Krew | Śmierć ofiary (więcej z Próby) | Koperty z kartami (sekcja 8), rytuały, utrudnianie Prób | Znika |
-| Ocaleni | Przeżycie Próby | Pomocnicy (poniżej) | Część zostaje (ulepszenie) |
+Lata zerują się co życie. Płyną z czasu (1 → 1,5 → 2 na minutę), z Naznaczonych (zabij +4 od razu / ocal +6 w ratach), z Zegarmistrza, Daniny, Krwawej Godziny, Klepsydry Naznaczonego, kart i Kaplicy. Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 25/50/75/90% Progu demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10%, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
 
-### Nawrócenie
+## 10. Między życiami
 
-Ocalały nie dołącza od razu. Ma pasek **Nawrócenia**: rozmowa, dzielenie się piaskiem albo kolejna, lżejsza próba. Pełny pasek = pomocnik. Jeśli porzucisz go zbyt długo, ucieka (albo, przy pechu, wraca jako sabotażysta).
+**Podsumowanie** (skąd Blizny) → **Drzewo Blizn**: 34 perki w 6 gałęziach (Klepsydra, Maszyny, Kreślarz, Ofiary, Pomocnicy, Hazard) + 6 zbiegów + 3 Pakty z ceną + Druga Szansa (po D2/D17 cztery wolne węzły wypełnia projektant perków od razu w danych – D17b, patrz `perki/01`). Każdy perk +1 do ceny kolejnych; reset całego drzewa darmowy. Perki nigdy nie dają schematów na start – tylko ułatwienia.
 
-### Dwie klasy pomocników
+**Postacie**: pierwsze życia zawsze Skazańcem; potem ekran wyboru (Rzeźnik, Pokutnik, Hazardzista, Zegarmistrz – każdy 1 plus i 1 minus, inna Maszyna startowa; Zegarmistrz: Skrzynia Kluczy + Kat na start – D22b), odblokowywane liczbą żyć lub celami.
 
-|  | Kat | Spowiednik |
-| --- | --- | --- |
-| Rola | Zabija | Ocala |
-| Co robi sam | Obsługuje Wyroki, przyspiesza resety pułapek, zbiera Dusze i Krew | Prowadzi ofiary przez Próby, podnosi szansę przetrwania, nawraca Ocalałych |
-| Bonusy | +Krew, +Dusze, szybsze pułapki | +szansa przeżycia, szybsze nawrócenie, Ocaleni lepszej jakości |
-| Koszt | Je „Krew” (utrzymanie) | Je „Piasek” (utrzymanie) |
-| Ryzyko | Zbyt wielu Katów = demon się nudzi (mniej piasku za Dusze) | Zbyt wielu Spowiedników = demon się złości (kary w zdarzeniach) |
+## 11. Ekrany
 
-Każdy nawrócony wybiera klasę przy dołączeniu (albo dostaje ją od grzechu: Gniew → Kat, Lenistwo → Spowiednik). Liczba miejsc na pomocników to ulepszenie.
+Piwnica (główny, v4 z Zsypem, demon tylko na dolnym pasku przy dialogu/ofercie) · Budowa · Stół kreślarski · Maszyna (drzewko) · Otwieranie Koperty · Lada Demona · Zaplecze (mapa) · Chór · Alembik · Hakownia i Piec · Kaplica · Wybór Kajdan · Podsumowanie życia · Drzewo Blizn · Wybór Paktu (od Kręgu V, przed postacią – D13) · Wybór postaci · Odblokowanie postaci · Menu / Ustawienia / Intro / Pauza. Wycofane: Hazard, Zabić czy ocalić.
 
-**Równowaga:** demon ocenia, jak grasz. Pasek „Nastrój Demona” przesuwa się między „Głodny” (więcej zabijania) a „Zaintrygowany” (więcej ocalania). Każdy kraniec daje inne zdarzenia i inne zakończenie.
+## 12. Samouczek
 
-## 7. Części, budowa pułapek i automatyzacja
+Prowadzi głos demona: każda kwestia pada raz na całą grę, przy pierwszym pojawieniu się nowej rzeczy. Pierwsze życie jest krótkie i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Kolejne „pierwsze razy” (Ocalony, Trofeum, Koperta, Lada, Zaplecze, Schematy, Kajdany, postać) odsłaniają grę warstwa po warstwie. Szczegóły: `mechaniki/14_samouczki.md`.
 
-Pułapkę składa się z **Schematu** i **Części**. Schemat mówi, co budujesz; części zużywają się przy budowie, a pułapka po kilku użyciach się psuje.
+## 13. Zespół i proces
 
-### Części
+Zespół agentów: **kustosz, mechanik, projektant perków, grafik, animator, recenzent, analityk** (+ badacz, promotor). Analityk jest szczególnie ważny: symuluje całą grę na prawdziwej logice Godota bez ekranu, nigdy nie zmienia danych, i **po każdym kamieniu milowym przepisuje/rozszerza swój silnik symulacji o nowe elementy**. Plan: `kamienie_milowe/`.
 
-| Część | Rzadkość | Typowo potrzebna do |
-| --- | --- | --- |
-| Zardzewiała sprężyna | Pospolita | Wyrok |
-| Łańcuch | Pospolita | Wyrok, Próba |
-| Kolczasty drut | Niepospolita | Próba |
-| Mechanizm zegarowy | Rzadka | Próba, Ruletka |
-| Fiolka z trucizną | Rzadka | Ruletka |
-| Serce maszyny | Epicka | Ulepszone pułapki |
-| Trybik demona | Legendarna | Pułapki legendarne |
+## 14. Co jest poza MVP
 
-**Skąd części:** z Kopert z kartami (sekcja 8), ze zsypu demona co kilka minut, z rozebrania zepsutej pułapki (zwrot części), z Ocalonych (każdy przynosi to, co miał przy sobie).
-
-**Schematy:** odkrywasz je na stałe (zostają po śmierci) – z kart, z Blizn albo z nagród za Próby. Każdy schemat ma poziomy (Wahadło I → II → III).
-
-### Cykl pułapki
-
-1. **Budowa:** wybierasz Gniazdo i schemat, płacisz częściami i piaskiem (ekran budowy zatrzymuje czas).
-2. **Ofiara:** demon wysyła potępionego do kolejki przy drzwiach; przeciągasz go do pułapki.
-3. **Uruchomienie:** klikasz dźwignię (Wyrok), decydujesz (Próba) albo stawiasz (Ruletka).
-4. **Zbiór:** piasek, Dusza, Krew albo Ocalały.
-5. **Zużycie:** każda pułapka ma wytrzymałość (np. 5 użyć). Potem trzeba ją naprawić częściami albo rozebrać.
-
-### Automatyzacja krok po kroku
-
-| Etap | Co się automatyzuje | Jak to odblokować |
-| --- | --- | --- |
-| 1. Ręcznie | Wszystko: budowa, prowadzenie ofiar, dźwignia, zbieranie | Start |
-| 2. Kat | Uruchamianie Wyroków i zbieranie łupów | Pierwszy nawrócony |
-| 3. Spowiednik | Prowadzenie ofiar do Prób i nawracanie | Pierwszy nawrócony Spowiednik |
-| 4. Mechanik | Naprawa zużytych pułapek | Ulepszenie za Blizny |
-| 5. Warsztat | **Części wyrabiają się same** z Krwi i złomu | Klucz do Warsztatu |
-| 6. Konstruktor | **Pułapki budują się same** według wybranego schematu | Ulepszenie za Blizny |
-| 7. Kolejka | Ofiary same trafiają do pasującej pułapki (dopasowanie grzechu) | Ulepszenie za Blizny |
-
-Po etapie 7 gra kręci się sama, a gracz zajmuje się decyzjami: Próbami, hazardem, Kopertami i tym, kogo ocalić.
-
-## 8. Karty bez talii: Koperty i Karty Losu
-
-Rekomendacja: demon nie sprzedaje talii, tylko **zapieczętowane Koperty** (jak liściki z instrukcjami w „Pile”). W każdej są **Karty Losu** – jednorazowe karty, które od razu coś robią albo czekają na użycie. Kupuje się je głównie za **Krew**, więc zabijanie zasila hazard kart, a ocalanie – ludzi.
-
-### Koperty
-
-| Koperta | Cena | Zawartość | Ryzyko |
-| --- | --- | --- | --- |
-| Szara | Krew (mało) | 3 karty, głównie części i drobny czas | Małe |
-| Czerwona | Krew (dużo) | 3 karty, wyższe szanse na rzadkie | Średnie |
-| Czarna | Piasek (dużo) | 1 karta, duży efekt dodatni **albo** ujemny | Duże |
-| Lakowa (z pieczęcią demona) | Tylko ze zdarzeń | 5 kart, gwarantowana Legendarna | Brak, ale bardzo rzadka |
-
-Przy otwieraniu karty odkrywa się jak dawniej: po kolei, z zapowiedzią rzadkiej karty. Zostaje też system rzadkości 1–7 i hologramy z poprzedniego konceptu, tylko na nowych grafikach.
-
-### Rodzaje Kart Losu
-
-| Rodzaj | Kiedy działa | Przykład |
-| --- | --- | --- |
-| Karta Czasu | Natychmiast | „+45 s”, rzadkie: „+10 min”; przeklęte: „−30 s” |
-| Karta Części | Natychmiast | „2× Łańcuch”, „Mechanizm zegarowy” |
-| Karta Schematu | Na stałe (zostaje po śmierci) | „Schemat: Waga” |
-| Karta Ofiary | Na rękę, używasz kiedy chcesz | „Wezwij Chciwego Bankiera” (cenna ofiara z bonusem) |
-| Karta Przekleństwa | Natychmiast, negatywna | „Klepsydra przez 20 s leci 2× szybciej”, „Jedna pułapka się psuje” |
-| Karta Paktu | Na rękę, mocny efekt z ceną | „Następna Próba zawsze kończy się śmiercią, ale daje 3× Krwi” |
-| Karta Klucza | Na stałe | Otwiera nowe pomieszczenie (bardzo rzadka) |
-
-**Ręka:** karty „na rękę” trzymasz w małej ręce (np. 3 sloty, więcej z ulepszeń). To małe decyzje taktyczne: kiedy wezwać cenną ofiarę, kiedy użyć paktu.
-
-**Kolekcja:** **Kronika** zapisuje każdą kartę, którą kiedykolwiek wylosowałeś (zostaje po śmierci). Komplet kart danego rodzaju daje stały bonus. Dzięki temu motyw kolekcjonowania zostaje, ale nikt nie musi trzymać kart w albumie zamiast ich użyć.
-
-## 9. Hazard: gdzie gracz ryzykuje
-
-Rekomendacja: hazard nie jest jedną mini-grą, tylko **pięcioma miejscami** w pętli. Wszędzie stawką jest czas, więc każdy zakład dosłownie skraca albo wydłuża życie.
-
-| Gdzie | Co robisz | Stawka | Wygrana | Porażka |
-| --- | --- | --- | --- | --- |
-| Ruletka (pułapka) | Wybierasz liczbę „naboi” w Bębnie (1–5) | Ofiara + piasek | Więcej naboi = większy mnożnik piasku | Odbicie: pułapka zabiera **twój** piasek |
-| Zakład o Próbę | Przed Próbą obstawiasz: przeżyje / zginie | Piasek | Kurs zależny od szansy (np. 40% przeżycia = ×2,5) | Tracisz stawkę |
-| Czarna Koperta | Jedna karta, odkrywana w ciemno | Dużo piasku | Ogromny efekt (np. +30 min, Klucz) | Ogromna kara (np. −10 min, zepsute 2 pułapki) |
-| Gra z Demonem | Zdarzenie losowe: demon proponuje grę (np. trzy zakryte fiolki, rzut kością) | Piasek albo część ciała (Pokój Ofiary) | Rzadkie nagrody, schematy | Kary, przekleństwa |
-| Ostatnia Szansa | Gdy piasek się kończy (alarm): „wszystko albo nic” | Blizny z tego życia | Podwójne Blizny albo +5 min życia | Tracisz połowę Blizn z tego życia |
-
-**Zasady uczciwości:** szanse są zawsze widoczne (jak w Scritchy Scratchy), demon nie oszukuje w liczbach – oszukuje w słowach. Ulepszenia dają „szczęście”, ale nigdy nie zamieniają hazardu w pewniak.
-
-## 10. Ulepszenia od zera i Pokój Ofiary
-
-Na starcie gracz nie ma żadnego perka: jedno Gniazdo, jedna ofiara naraz, zero pomocników, ok. 3 minuty piasku. Wszystko inne kupuje się za Blizny na ekranie „Między życiami”.
-
-| Gałąź | Przykładowe ulepszenia |
-| --- | --- |
-| Klepsydra | +30 s piasku na start; wolniejsze przesypywanie; dłuższe pauzy decyzyjne; więcej piasku z ofiar |
-| Pułapki | +1 Gniazdo (do np. 8); wytrzymałość pułapek; tańsza budowa; startowe schematy |
-| Ofiary | +1 ofiara w kolejce (do np. 6); cenniejsze ofiary; widoczny grzech przed wejściem |
-| Pomocnicy | +1 miejsce na pomocnika; szybsze nawracanie; 1 pomocnik zostaje po śmierci |
-| Koperty | Tańsze Koperty; większa ręka; mniej Przekleństw |
-| Hazard | Lepsze kursy w Zakładzie; 1 darmowe przelosowanie Czarnej Koperty na życie |
-| Klucze | Otwierają pomieszczenia: Warsztat, Kaplica (Pokój Ofiary), Sala Prób, Archiwum (Kronika) |
-
-### Pokój Ofiary (do dopracowania)
-
-Pomieszczenie na **dodatkowy czas**: gdy piasku brakuje, możesz poświęcić coś z siebie i natychmiast dostać dużo piasku. Co dokładnie się dzieje, gdy dana część odejdzie (minusy do końca życia, wygląd, dźwięk), ustalimy później. Szkic do dyskusji:
-
-- Każda ofiara z siebie to więcej piasku i trwały minus do końca **tego** życia (np. palec: wolniejsze ręczne akcje; oko: nie widzisz szansy w Próbach).
-- Pokazywane wprost: krótka animacja, krew na ladzie, prowizoryczny opatrunek na sylwetce gracza do końca życia.
-- Można dodać „build okaleczonego”: perki, które nagradzają za każdą oddaną część.
-
-## 11. Otwarte pytania
-
-- [ ] Czy zostajemy przy Klepsydrze (czas płynie i jest walutą), czy wolisz czysty zegar albo czystą walutę?
-- [ ] Nazwa waluty meta: Blizny czy któraś z innych propozycji?
-- [ ] Ofiary: potępione dusze w maskach (rekomendacja), ludzie czy stwory?
-- [ ] Misja: „odzyskać 100 lat” (rekomendacja), czy inna – np. zebrać 7 kluczy do drzwi demona albo przetrwać 7 nocy z coraz trudniejszymi gośćmi?
-- [ ] Czy zostawiamy system rzadkości 1–7 i hologramy z poprzedniego konceptu dla Kart Losu?
-- [ ] Imię i wygląd demona (głos, który wita: „Kolejna ofiara”).
-- [ ] Zakończenia: ucieczka, zajęcie miejsca demona, a może zależne od paska „Nastrój Demona”?
+Legendarne Maszyny, Serce Demona, Lakowa i Cudza Koperta, Kuźnia i Kostnica, Dyby (drugie miejsce przy Maszynie), wymiana Krew ↔ Dusze, strefy Wagi zmieniające zasady, Gra z Demonem, scena finału na cały ekran, perki z latami, perki postaci, dalsze etapy automatyzacji.

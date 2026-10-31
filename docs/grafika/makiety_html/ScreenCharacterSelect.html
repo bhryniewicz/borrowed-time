@@ -1,0 +1,52 @@
+<!-- @dsCard group="Postacie" height=1088 width=1928 subtitle="Wybór postaci · HD 1920×1080 · strzałki / ← → / miniatury; odblokowana = opis po prawej, zablokowana = warunki" page -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
+<style>
+html,body{margin:0;background:var(--void);}
+.cs{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--void);}
+.cs img{image-rendering:pixelated;}
+.cs-bg{position:absolute;left:0;top:0;width:1920px;}
+.cs-dim{position:absolute;inset:0;background-size:6px 6px;image-rendering:pixelated;}
+.cs-bar{position:absolute;left:80px;top:24px;width:1816px;height:80px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--void-2);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel),6px 6px 0 var(--ink);}
+.cs-title{font-family:var(--font-display);font-size:32px;}
+.cs-chip{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:var(--void);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--scab);font-family:var(--font-display);font-size:24px;}
+.cs-win{position:absolute;left:80px;top:124px;width:1260px;height:884px;background:var(--void-2);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 8px var(--ink),8px 8px 0 var(--ink);}
+.cs-scene{position:absolute;left:8px;top:8px;width:1236px;height:860px;overflow:hidden;}
+.cs-count,.cs-new{position:absolute;top:22px;padding:6px 12px;border:3px solid var(--ink);font-family:var(--font-display);font-size:16px;}
+.cs-count{left:24px;background:var(--void);box-shadow:inset 0 0 0 2px var(--panel),4px 4px 0 var(--ink);color:var(--flesh);}
+.cs-new{right:24px;background:var(--bone);color:var(--void);box-shadow:4px 4px 0 var(--ink);}
+.cs-free{position:absolute;left:24px;right:24px;bottom:12px;height:40px;border:3px dashed var(--panel);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;color:var(--flesh-dark);}
+.cs-dock{position:absolute;left:80px;top:1024px;width:1816px;height:48px;display:flex;align-items:center;justify-content:space-between;}
+.cs-keys{display:flex;gap:18px;font-family:var(--font-display);font-size:16px;color:var(--flesh);}
+.cs-keys b{display:inline-block;min-width:22px;padding:2px 6px;margin-right:6px;background:var(--bone);color:var(--void);border:2px solid var(--ink);font-weight:400;text-align:center;}
+</style>
+<div id="root" class="bt-root"></div>
+<script>
+(function(){
+var h=React.createElement, B=window.BorrowedTime;
+var CH=[{id:'condemned'},{id:'butcher'},{id:'penitent',isNew:true},{id:'gambler',locked:true,progress:[{value:'3 / 4',progress:.75},{value:'6:12',progress:.78}]},{id:'clockmaker',locked:true,progress:[{value:'23 / 25',progress:.92}]}];
+var LIFE=3, ART=B.CHAR_ART, S=B.SPRITES, G=B.GRIDS, DITHER='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAE0lEQVR42mOQlpL9zwAD0lKy/wEVFQKjstcY3AAAAABJRU5ErkJggg==';
+function spr(n,sc){return h('img',{src:S[n],alt:'',style:{width:G[n][0].length*sc,imageRendering:'pixelated'}});}
+function chip(n,sc,t){return h('span',{className:'cs-chip'},spr(n,sc),t);}
+function Select(){
+  var st=React.useState(2), sel=st[0], setSel=st[1];
+  React.useEffect(function(){function k(e){if(e.key==='ArrowLeft')setSel(function(s){return (s+CH.length-1)%CH.length;});if(e.key==='ArrowRight')setSel(function(s){return (s+1)%CH.length;});}document.addEventListener('keydown',k);return function(){document.removeEventListener('keydown',k);};},[]);
+  var c=CH[sel], bg=c.locked?ART.locked.bg:ART[c.id].bg;
+  function go(d){setSel((sel+d+CH.length)%CH.length);}
+  return h('div',{className:'cs bt-root'},
+    h('img',{src:bg,alt:'',className:'cs-bg'}),
+    h('div',{className:'cs-dim',style:{backgroundImage:'url('+DITHER+')'}}),
+    h('div',{className:'cs-bar'},h('span',{className:'cs-title'},'CHOOSE YOUR CHARACTER'),h('div',{style:{display:'flex',gap:12}},chip('hourglass',2,'LIFE '+LIFE),chip('scar',3,'34'),chip('years',2,'23 / 100'))),
+    h('div',{className:'cs-win'},h('div',{className:'cs-scene'},
+      h('img',{src:bg,alt:'',style:{position:'absolute',left:-346,top:-96,width:1920,imageRendering:'pixelated'}}),
+      h(B.CharacterPortrait,{character:c.id,locked:c.locked,scale:3,style:{position:'absolute',left:'50%',bottom:60,transform:'translateX(-50%)'}}),
+      h('span',{className:'cs-count'},'CHARACTER '+(sel+1)+' / '+CH.length),
+      c.isNew&&!c.locked?h('span',{className:'cs-new'},'NEW'):null,
+      h('div',{className:'cs-free'},'FREE SPACE · TBD'),
+      h(B.SelectArrow,{dir:'left',onClick:function(){go(-1);},style:{position:'absolute',left:28,top:360}}),
+      h(B.SelectArrow,{dir:'right',onClick:function(){go(1);},style:{position:'absolute',right:28,top:360}}))),
+    h(B.CharacterSidePanel,{character:c.id,locked:c.locked,life:LIFE,progress:c.progress,style:{position:'absolute',left:1376,top:124}}),
+    h('div',{className:'cs-dock'},h(B.CharacterThumbs,{characters:CH,current:sel,onPick:setSel}),h('div',{className:'cs-keys'},h('span',null,h('b',null,'←'),h('b',null,'→'),'CHOOSE'),h('span',null,h('b',null,'↵'),'BEGIN'),h('span',null,h('b',null,'ESC'),'BACK'))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Select));
+})();
+</script>

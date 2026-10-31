@@ -104,6 +104,64 @@ func test_time_mult_clamped_to_balance_range() -> void:
 	assert_almost_eq(Hourglass.time_mult(), Run.stat(&"time_mult_min"), EPS)
 
 
+func test_time_mult_remaining_counts_down_without_pauses() -> void:
+	Hourglass.add_time_mult(&"curse", 2.0, 20.0)
+	assert_almost_eq(Hourglass.time_mult_remaining(&"curse"), 20.0, EPS)
+	Hourglass._process(6.0)
+	assert_almost_eq(Hourglass.time_mult_remaining(&"curse"), 14.0, EPS)
+	Hourglass.push_pause(&"test")
+	Hourglass._process(5.0)
+	assert_almost_eq(Hourglass.time_mult_remaining(&"curse"), 14.0, EPS)
+	Hourglass.pop_pause(&"test")
+
+
+func test_time_mult_remaining_zero_for_unknown_and_unlimited() -> void:
+	assert_almost_eq(Hourglass.time_mult_remaining(&"none"), 0.0, EPS)
+	Hourglass.add_time_mult(&"perm", 2.0)
+	assert_almost_eq(Hourglass.time_mult_remaining(&"perm"), 0.0, EPS)
+	assert_true(Hourglass.has_unlimited_time_mult())
+	assert_almost_eq(Hourglass.longest_time_mult_remaining(), 0.0, EPS)
+
+
+func test_longest_time_mult_remaining_and_sources() -> void:
+	Hourglass.add_time_mult(&"a", 2.0, 5.0)
+	Hourglass.add_time_mult(&"b", 1.5, 12.0)
+	Hourglass.add_time_mult(&"c", 0.5)
+	assert_almost_eq(Hourglass.longest_time_mult_remaining(), 12.0, EPS)
+	assert_eq(Hourglass.time_mult_sources(), [&"a", &"b", &"c"] as Array[StringName])
+	var active := Hourglass.active_time_mults()
+	assert_eq(active.size(), 3)
+	assert_eq(active[1].source, &"b")
+	assert_almost_eq(float(active[1].mult), 1.5, EPS)
+	assert_almost_eq(float(active[1].remaining), 12.0, EPS)
+	assert_almost_eq(float(active[2].remaining), 0.0, EPS)
+	Hourglass._process(6.0)
+	assert_false(Hourglass.has_time_mult(&"a"))
+	assert_almost_eq(Hourglass.longest_time_mult_remaining(), 6.0, EPS)
+
+
+func test_time_mult_changed_on_add_remove_expire_and_new_life() -> void:
+	Hourglass.add_time_mult(&"curse", 2.0, 1.0)
+	assert_signal_emit_count(Events, "time_mult_changed", 1)
+	assert_signal_emitted_with_parameters(Events, "time_mult_changed", [2.0])
+	Hourglass._process(0.5)
+	assert_signal_emit_count(Events, "time_mult_changed", 1)
+	Hourglass._process(0.6)
+	assert_signal_emit_count(Events, "time_mult_changed", 2)
+	assert_signal_emitted_with_parameters(Events, "time_mult_changed", [1.0])
+	Hourglass.remove_time_mult(&"curse")  # juz wygasl – bez sygnalu
+	assert_signal_emit_count(Events, "time_mult_changed", 2)
+	Hourglass.add_time_mult(&"perm", 2.0)
+	Hourglass.remove_time_mult(&"perm")
+	assert_signal_emit_count(Events, "time_mult_changed", 4)
+	Hourglass.add_time_mult(&"perm", 2.0)
+	Hourglass.start_life()
+	assert_signal_emit_count(Events, "time_mult_changed", 6)
+	assert_signal_emitted_with_parameters(Events, "time_mult_changed", [1.0])
+	Hourglass.start_life()  # pusty rejestr – bez sygnalu
+	assert_signal_emit_count(Events, "time_mult_changed", 6)
+
+
 func test_alarm_once_on_crossing_and_ended_on_return() -> void:
 	var threshold := Run.stat(&"alarm_threshold")
 	assert_true(Hourglass.spend_sand(_start() - threshold, &"test"))  # dokladnie na progu – bez alarmu

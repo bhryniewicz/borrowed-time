@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SacrificeDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sacrifice_def.gd" id="1_sac"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sacrifice/sacrifice_finger.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sacrifice/sacrifice_finger_reduced.png" id="3_icon_reduced"]
+
+[resource]
+script = ExtResource("1_sac")
+id = &"finger"
+name_key = "SACRIFICE_FINGER"
+desc_key = "SACRIFICE_FINGER_DESC"
+penalty_key = "SACRIFICE_FINGER_PENALTY"
+order = 1
+sand_ratio = 0.2
+penalty_stat = &"build_cost_mult"
+penalty_mult = 1.25
+icon = ExtResource("2_icon")
+icon_reduced = ExtResource("3_icon_reduced")

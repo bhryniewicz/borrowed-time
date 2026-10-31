@@ -1,0 +1,51 @@
+{
+  "desc": "Strzał z bębna – huk, trzask i krótki pogłos piwnicy",
+  "peak_db": -1,
+  "seed": 22,
+  "reverb": {
+    "size": 0.45,
+    "mix": 0.35,
+    "damp": 0.55,
+    "tail": 0.8
+  },
+  "bitcrush": {
+    "bits": 9
+  },
+  "layers": [
+    {
+      "name": "blast",
+      "wave": "noise",
+      "freq": 22000,
+      "sustain": 0.012,
+      "decay": 0.4,
+      "curve": 3,
+      "filter": {
+        "type": "lp",
+        "cutoff": 6500,
+        "cutoff_end": 600
+      }
+    },
+    {
+      "name": "boom",
+      "wave": "sine",
+      "freq": 48,
+      "pitch_env": {
+        "semis": 30,
+        "time": 0.02
+      },
+      "sustain": 0.01,
+      "decay": 0.45,
+      "curve": 2,
+      "drive": 0.8
+    },
+    {
+      "name": "crack",
+      "wave": "square",
+      "freq": 160,
+      "sustain": 0.003,
+      "decay": 0.05,
+      "drive": 0.6,
+      "volume": 0.5
+    }
+  ]
+}

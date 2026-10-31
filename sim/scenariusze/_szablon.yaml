@@ -1,0 +1,17 @@
+# Szablon scenariusza Analityka (skill `symulacja`). Skopiuj do sim/scenariusze/<nazwa>.yaml.
+# Nazwy elementów i ścieżki nadpisań bierz z gry (docs/SLOWNIK.md, data/), nie z przykładu.
+nazwa: przyklad-sweep
+hipoteza: "Opisz, co ma się okazać"
+kryterium: "Kiedy uznajemy, że jest lepiej (np. max_style_share <= 0.60 i life_5_s w celu)"
+typ: sweep                  # sweep | ab | macierz | kampania | stres | regresja | eksploracja
+nadpisania:                 # <ścieżka w data/ bez .tres>.<pole> albo balance.<pole>: [wartości]
+  balance.soul_sand_value: [30, 35, 40, 45]
+postacie: []                # puste = domyślna postać
+boty: [krwawy, duszny, optymalizator]
+meta: { profil: nowe }      # nowe | konto-srednie | konto-pozne | z-pliku: sim/profile_meta/<x>.json
+trudnosc: podstawowa
+tryb: szybki                # szybki (30–50 sesji/wariant) | dokladny (200+, tylko na prośbę)
+seedy: auto                 # auto | [1000, 1001, ...]
+zycia_na_sesje: 1           # kampania: do finału Lat albo max N żyć
+metryki: [dlugosc_zycia, zycia_bez_zakupu, skok_mocy]
+cele: [life_1_s, life_5_s]

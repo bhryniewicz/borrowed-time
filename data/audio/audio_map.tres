@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/audio_map.gd" id="1_map"]
+
+[resource]
+script = ExtResource("1_map")
+id = &"default"
+signal_sfx = Dictionary[StringName, StringName]({
+&"alarm_started": &"alarm",
+&"backfire": &"backfire",
+&"conversion_progressed": &"convert",
+&"envelope_opened": &"envelope_open",
+&"helper_joined": &"helper_join",
+&"key_unlocked": &"key_unlock",
+&"life_ended": &"death",
+&"perk_bought": &"perk_buy",
+&"soul_sold": &"soul_sell",
+&"trap_built": &"build",
+&"trap_dismantled": &"build",
+&"trap_repaired": &"repair",
+&"tutorial_shown": &"tutorial_pop",
+&"victim_survived": &"survive"
+})
+gore_sfx = Array[StringName]([&"kill", &"sacrifice"])
+bet_place_sfx = Dictionary[StringName, StringName]({
+&"demon_game": &"wheel_tick",
+&"last_chance": &"dice_roll",
+&"roulette": &"drum_spin",
+&"trial_bet": &"dice_roll"
+})
+bet_resolve_sfx = Dictionary[StringName, PackedStringArray]({
+&"roulette": PackedStringArray("gunshot", "drum_click")
+})
+looping_sfx = Array[StringName]([&"alarm"])
+music_no_loop = Array[StringName]([&"intro"])
+music_loop_offset = Dictionary[StringName, float]({
+&"between_lives": 0.0,
+&"cellar": 4.8,
+&"gamble": 3.84,
+&"menu": 0.0,
+&"tension": 3.429
+})

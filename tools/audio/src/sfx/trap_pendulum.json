@@ -1,0 +1,63 @@
+{
+  "desc": "Wahadło – świst ostrza i ciężkie uderzenie",
+  "peak_db": -1,
+  "seed": 9,
+  "layers": [
+    {
+      "name": "swish",
+      "wave": "noise",
+      "freq": 20000,
+      "attack": 0.22,
+      "sustain": 0.0,
+      "decay": 0.12,
+      "filter": {
+        "type": "bp",
+        "cutoff": 400,
+        "cutoff_end": 3200,
+        "res": 0.45
+      },
+      "volume": 0.8
+    },
+    {
+      "name": "boom",
+      "delay": 0.33,
+      "wave": "sine",
+      "freq": 58,
+      "pitch_env": {
+        "semis": 20,
+        "time": 0.04
+      },
+      "sustain": 0.01,
+      "decay": 0.35,
+      "curve": 2,
+      "drive": 0.4
+    },
+    {
+      "name": "hit",
+      "delay": 0.33,
+      "wave": "noise",
+      "freq": 9000,
+      "sustain": 0.005,
+      "decay": 0.15,
+      "curve": 2.5,
+      "filter": {
+        "type": "lp",
+        "cutoff": 3000,
+        "cutoff_end": 500
+      },
+      "volume": 0.7
+    },
+    {
+      "name": "blade",
+      "delay": 0.33,
+      "wave": "square",
+      "freq": 540,
+      "ring": 1830,
+      "sustain": 0.002,
+      "decay": 0.45,
+      "curve": 3,
+      "volume": 0.22,
+      "lpf": 5000
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"workshop_key"
+name_key = "PERK_WORKSHOP_KEY"
+desc_key = "PERK_WORKSHOP_KEY_DESC"
+branch = 6
+tier = 1
+cost_scars = 25
+grants_keys = Array[StringName]([&"workshop"])

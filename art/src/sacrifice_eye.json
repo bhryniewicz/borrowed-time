@@ -1,0 +1,38 @@
+{
+ "id": "sacrifice_eye",
+ "out": "assets/sprites/sacrifice/sacrifice_eye.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   ".....VVVVV......",
+   "....VBBBBBV.....",
+   "...VBBBBBBbV....",
+   "..VBBrVVVBBbV...",
+   "..VBBVfffVBbV...",
+   "..VBrVfVfVbbV...",
+   "..VBBVfffVbbV...",
+   "..VbBBVVVbbfV...",
+   "...VbrbbbbfV....",
+   "....VbbbffVV....",
+   ".....VVVVDrV....",
+   "........VrDV....",
+   "........VDrrV...",
+   ".......VVVrrVV..",
+   "......VrrrrrrrV."
+  ]
+ ]
+}

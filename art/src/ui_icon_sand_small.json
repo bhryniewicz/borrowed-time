@@ -1,0 +1,17 @@
+{
+ "id": "ui_icon_sand_small",
+ "out": "assets/sprites/ui/ui_icon_sand_small.png",
+ "legend": {".": null, "V": "void", "a": "ash_light", "F": "sand", "B": "bone"},
+ "frames": [
+  [
+   "VVVVVVV",
+   ".VaaaV.",
+   ".VFFFV.",
+   "..VFV..",
+   "..VFV..",
+   ".VaFaV.",
+   ".VFFFV.",
+   "VVVVVVV"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TrapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/trap_def.gd" id="1_trap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/board/trapdoor.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/board/trapdoorUsed.png" id="3_used"]
+[ext_resource type="Resource" path="res://data/sins/greed.tres" id="4_sin"]
+
+[resource]
+script = ExtResource("1_trap")
+id = &"trapdoor"
+name_key = "TRAP_TRAPDOOR"
+kind = 0
+sprite_idle = ExtResource("2_idle")
+sprite_used = ExtResource("3_used")
+base_durability = 4
+operate_time = 1.5
+soul_yield = 1
+blood_yield = 3
+sand_yield = 0.0
+base_survival = 0.0
+sin_bonus = ExtResource("4_sin")
+sin_match_kind = 0
+task_key = "TRAP_TRAPDOOR_TASK"
