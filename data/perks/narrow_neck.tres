@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"narrow_neck"
+name_key = "PERK_NARROW_NECK"
+desc_key = "PERK_NARROW_NECK_DESC"
+branch = 0
+tier = 2
+cost_scars = 15
+modifiers = Dictionary[StringName, Dictionary]({&"sand_rate": {"mult": 0.9}})

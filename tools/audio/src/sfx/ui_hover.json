@@ -1,0 +1,15 @@
+{
+  "desc": "Najechanie na przycisk – cichy blip",
+  "peak_db": -15,
+  "seed": 6,
+  "lpf": 6000,
+  "layers": [
+    {
+      "wave": "triangle",
+      "freq": 1320,
+      "sustain": 0.004,
+      "decay": 0.035,
+      "curve": 2
+    }
+  ]
+}

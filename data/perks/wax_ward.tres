@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"wax_ward"
+name_key = "PERK_WAX_WARD"
+desc_key = "PERK_WAX_WARD_DESC"
+branch = 4
+tier = 3
+cost_scars = 35
+modifiers = Dictionary[StringName, Dictionary]({&"curse_weight_mult": {"mult": 0.6}})

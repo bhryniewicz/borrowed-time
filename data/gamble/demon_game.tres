@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="GambleTableDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/gamble_table_def.gd" id="1_table"]
+[ext_resource type="Script" path="res://scripts/resources/gamble_outcome.gd" id="2_out"]
+
+[sub_resource type="Resource" id="o_curse"]
+script = ExtResource("2_out")
+id = &"curse"
+label_key = "GAMBLE_OUT_CURSE"
+kind = 3
+weight = 1.0
+fair_mult = 0.0
+
+[sub_resource type="Resource" id="o_backfire"]
+script = ExtResource("2_out")
+id = &"backfire"
+label_key = "GAMBLE_OUT_BACKFIRE"
+kind = 1
+weight = 2.0
+fair_mult = 0.0
+
+[sub_resource type="Resource" id="o_win"]
+script = ExtResource("2_out")
+id = &"win"
+label_key = "GAMBLE_OUT_WIN"
+kind = 0
+weight = 2.0
+fair_mult = 2.0
+
+[sub_resource type="Resource" id="o_wax"]
+script = ExtResource("2_out")
+id = &"wax"
+label_key = "GAMBLE_OUT_WAX"
+kind = 4
+weight = 1.0
+fair_mult = 2.0
+envelope_id = &"wax"
+
+[resource]
+script = ExtResource("1_table")
+id = &"demon_game"
+name_key = "GAMBLE_DEMON_GAME"
+outcomes = Array[ExtResource("2_out")]([SubResource("o_curse"), SubResource("o_backfire"), SubResource("o_win"), SubResource("o_wax")])

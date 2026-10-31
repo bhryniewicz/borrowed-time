@@ -1,0 +1,49 @@
+{
+  "desc": "Ocalenie – ulga, czysty dzwonek",
+  "peak_db": -3,
+  "seed": 13,
+  "reverb": {
+    "size": 0.6,
+    "mix": 0.35,
+    "damp": 0.4,
+    "tail": 1.0
+  },
+  "layers": [
+    {
+      "name": "bell1",
+      "wave": "sine",
+      "note": "C6",
+      "sustain": 0.002,
+      "decay": 1.1,
+      "curve": 2.5
+    },
+    {
+      "name": "bell1h",
+      "wave": "sine",
+      "freq": 2887,
+      "sustain": 0.002,
+      "decay": 0.5,
+      "curve": 3,
+      "volume": 0.25
+    },
+    {
+      "name": "bell2",
+      "delay": 0.16,
+      "wave": "sine",
+      "note": "G6",
+      "sustain": 0.002,
+      "decay": 1.0,
+      "curve": 2.5,
+      "volume": 0.7
+    },
+    {
+      "name": "pad",
+      "wave": "triangle",
+      "note": "C4",
+      "attack": 0.05,
+      "sustain": 0.3,
+      "decay": 0.6,
+      "volume": 0.35
+    }
+  ]
+}

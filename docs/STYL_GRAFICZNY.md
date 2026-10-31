@@ -12,7 +12,7 @@ Gra jest robiona wyłącznie w **Godocie 4** (`.tscn`, `.gd`, `.tres`, `.gdshade
 | Ustawienie | Wartość |
 | --- | --- |
 | Rozdzielczość bazowa | **640×360** (`display/window/size/viewport_width/height`) |
-| Okno startowe | 1280×720 (`window_width_override/height_override`) |
+| Okno startowe | 1920×1080, skala ×3 (`window_width_override/height_override`) |
 | Stretch | `display/window/stretch/mode = "viewport"`, `aspect = "keep"`, `scale_mode = "integer"` |
 | Filtr tekstur | `rendering/textures/canvas_textures/default_texture_filter = Nearest` |
 | Snap | `rendering/2d/snap/snap_2d_transforms_to_pixel = true`, `snap_2d_vertices_to_pixel = true` |
@@ -21,7 +21,7 @@ Gra jest robiona wyłącznie w **Godocie 4** (`.tscn`, `.gd`, `.tres`, `.gdshade
 
 Plansze ekranów (`06–09`) mają 1280×720, czyli **1 piksel gry = 2 piksele planszy**. Wymiary z planszy dziel przez 2.
 
-## 2. Paleta (11 kolorów, innych nie używamy)
+## 2. Paleta (13 kolorów, innych nie używamy – 11 bazowych + `grace`, `grace_dark` wg D-008)
 
 6 kolorów bazowych od autora + 5 odcieni z planszy. Pliki: `assets/palette/borrowed_time.gpl` (Aseprite/GIMP/Pixelorama), `.hex` (Lospec), `scripts/autoload/pal.gd` (stałe w kodzie: `Pal.ALARM` itd.).
 
@@ -57,7 +57,7 @@ Czysta czerń `#000` pojawia się w planszy tylko jako obrys paneli i twardy cie
 | Rola | Font | Plik | Rozmiar w grze (640×360) |
 | --- | --- | --- | --- |
 | Nagłówki, etykiety, liczby, przyciski | **Silkscreen** | `assets/fonts/Silkscreen-Regular.ttf` (+ `-Bold`) | 8 px (etykiety), 16 px (licznik czasu, nagłówki) |
-| Tekst ciągły, opisy, dialog demona | **Pixelify Sans** | `assets/fonts/PixelifySans-Variable.ttf` | 8–10 px (w praktyce 10 lub 11, sprawdź ostrość) |
+| Tekst ciągły, opisy, dialog demona | **Pixelify Sans** | `assets/fonts/PixelifySans-Variable.ttf` | 11 px (D-027; 10 px gubi spacje i zlewa cyfry) |
 
 - Licencja obu: SIL OFL 1.1 (pliki `OFL_*.txt` w folderze fontów) – można dołączyć do gry na Steam.
 - **Uwaga: Silkscreen nie ma polskich znaków** (ą ć ę ł ń ś ź ż). Rozwiązanie: w zasobie `FontFile` Silkscreen ustaw `fallbacks = [PixelifySans]`, albo nagłówki PL pisz Pixelify Sans Bold. Strzałki `→` nie ma w żadnym – używaj `>` albo ikonki.
@@ -70,7 +70,7 @@ Jeden globalny Theme ustawiony w `gui/theme/custom`. Minimalny zestaw:
 
 | Typ | Ustawienia |
 | --- | --- |
-| Domyślny font | Pixelify Sans, rozmiar 10, kolor BONE |
+| Domyślny font | Pixelify Sans (`assets/fonts/pixelify_body.tres`, spacja +2), rozmiar 11 (D-027), kolor BONE |
 | `Panel` / `PanelContainer` | `StyleBoxFlat`: bg ASH, border 2 px `#000`, bez zaokrągleń, cień `#000` offset (2,2) |
 | Panel wewnętrzny (wariant `InnerPanel`) | bg VOID-2, border 1 px `#000` |
 | `Button` (koszt) | bg BLOOD, tekst BONE, font Silkscreen 8; hover: border BONE 1 px; disabled: bg ASH-LIGHT, tekst FLESH-DARK |
@@ -117,7 +117,7 @@ Ikona w kwadratowym slocie VOID, ramka 2 px w kolorze rzadkości (`Pal.PART_FRAM
 Każda w stanie *idle* i *used* (z krwią). Wyrok: Wahadło, Zapadnia, Klatka z Piaskiem. Próba: Waga, Klucz w Szkle, Zegar na Szyi – z paskiem przeżycia. Ruletka: Bęben (rundy 1 ×1.2, 3 ×2.5, 5 ×6), Trzy Fiolki, Koło Demona. Kolor ramki gniazda wg typu: Wyrok ASH-LIGHT, Próba SAND, Ruletka BLOOD, zablokowane VOID-2 z ukośnym kreskowaniem i „+”.
 
 ### Koperty i Karty Losu (plansza 05)
-- **Koperty:** SZARA (8 Krwi, 3 karty, małe ryzyko, bg ASH-LIGHT), CZERWONA (30 Krwi, 3 karty, bg BLOOD), CZARNA (3:00 piasku, 1 karta, ogromne ryzyko, bg VOID z ramką ASH-LIGHT), LAKOWA (tylko eventy, 5 kart, 1 Legendarna, bg BONE-SHADE, pieczęć ALARM).
+- **Koperty:** SZARA (8 Krwi, 3 karty, małe ryzyko, bg ASH-LIGHT), CZERWONA (30 Krwi, 3 karty, bg BLOOD), CZARNA (3:00 piasku, 1 karta, ogromne ryzyko, bg VOID z ramką ASH-LIGHT), LAKOWA (tylko eventy, 5 kart, 1 Legendarna, bg BONE-SHADE, pieczęć BLOOD z wnętrzem SCAB – D-045).
 - **Karta Losu:** 64×96 px w grze (128×192 na planszy). Ramka `#000` 2 px + wewnętrzna 2 px w kolorze rzadkości (`Pal.FATE_FRAME`), tło VOID-2 (1–4) lub VOID (5–7). Układ: etykieta „TYP · CZAS DZIAŁANIA” (Silkscreen 8) → okno ilustracji 32 px wysokości → tytuł (Silkscreen) → opis (Pixelify, SAND).
   - 1 Common – Czas („+45 S”), 2 Uncommon – Części („2× CHAIN”), 3 Rare – Schemat (okno w kratkę jak blueprint), 4 Epic – Ofiara, 5 Mythic – Klątwa (okno SCAB, tytuł ALARM), 6 Legendary – Pakt (podwójna ramka ALARM+BLOOD, okno w poziome paski SCAB/BLOOD), 7 Demonic – Klucz (potrójna ramka BONE/ALARM/BLOOD, tło w ukośne paski VOID/VOID-2/SCAB **przesuwające się** – shader `demonic_holo.gdshader`).
 - Ręka: 3 sloty (kart „HAND”), puste sloty – przerywana ramka FLESH-DARK.

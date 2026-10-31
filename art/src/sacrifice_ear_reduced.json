@@ -1,0 +1,38 @@
+{
+ "id": "sacrifice_ear_reduced",
+ "out": "assets/sprites/sacrifice/sacrifice_ear_reduced.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVVV.....",
+   ".....VbbbbbV....",
+   "....VbffffbbV...",
+   "..VVVVVVVVVVVV..",
+   "..VBBBBBBBBBbV..",
+   "..VbBbBbBbBbbV..",
+   "..VBBBBBBBBBbV..",
+   "..VbbbbbbbbbbV..",
+   "..VVVVVVVVVVVV..",
+   "....VbbbfVbbfV..",
+   "....VVVbbbbfV...",
+   ".....VVVVffV....",
+   "........VVV.....",
+   "................",
+   "................"
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnvelopeDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/envelope_def.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+id = &"test_black"
+name_key = "ENV_BLACK"
+desc_key = "ENV_BLACK_DESC"
+price_type = 1
+price = 999.0
+price_ratio = 0.5
+card_count = 1
+rarity_weights = Array[float]([0.0, 0.0, 10.0, 20.0, 35.0, 25.0, 10.0])
+allowed_types = Array[int]([0, 4])
+gamble = true

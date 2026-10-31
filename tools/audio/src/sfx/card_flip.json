@@ -1,0 +1,35 @@
+{
+  "desc": "Odwrócenie karty – krótki świst i pstryk",
+  "peak_db": -6,
+  "seed": 18,
+  "layers": [
+    {
+      "wave": "noise",
+      "freq": 20000,
+      "attack": 0.025,
+      "sustain": 0.0,
+      "decay": 0.07,
+      "filter": {
+        "type": "bp",
+        "cutoff": 1500,
+        "cutoff_end": 4500,
+        "res": 0.4
+      }
+    },
+    {
+      "wave": "noise",
+      "freq": 12000,
+      "attack": 0,
+      "sustain": 0.001,
+      "decay": 0.01,
+      "curve": 2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 4200,
+        "res": 0.5
+      },
+      "volume": 0.6,
+      "delay": 0.09
+    }
+  ]
+}

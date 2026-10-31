@@ -18,7 +18,7 @@ Na starcie życia masz 3 minuty piasku. Piasek spada sekunda po sekundzie i jest
 6. Każda zmiana wartości piasku emituje `Events.sand_changed(sand)` (upływ: co klatkę – wystarcza dla HUD).
 7. Alarm: przejście `sand < Run.stat(&"alarm_threshold")` → `alarm_started` raz; powrót `sand ≥ próg` → `alarm_ended` raz. Dokładnie na progu = brak alarmu.
 8. Koniec życia: gdy `sand` dojdzie do 0 – od razu, także w pauzie (Q2: przez wydatek/F2) – `life_ended` leci raz na życie, plus log `print`. Potem piasek stoi na 0, `_process` nic nie robi, aż do `start_life()` (M5) albo debugowego F1 (Q5).
-9. Mnożniki czasowe: rejestr źródło → `{mult, remaining}`; to samo źródło nadpisuje wpis. `time_mult()` = iloczyn, przycięty do `[time_mult_min, time_mult_max]` (Q7, 0–3). Mnożnik 0 nie jest pauzą (nie emituje `pause_changed`).
+9. Mnożniki czasowe: rejestr źródło → `{mult, remaining}`; to samo źródło nadpisuje wpis. `time_mult()` = iloczyn, przycięty do `[time_mult_min, time_mult_max]` (Q7, 0–3). Mnożnik 0 nie jest pauzą (nie emituje `pause_changed`). Każda zmiana rejestru (dodanie, usunięcie istniejącego, wygaśnięcie, wyczyszczenie w `start_life`) emituje `Events.time_mult_changed(time_mult())`. Odczyt dla UI: `time_mult_remaining(source)`, `active_time_mults()`, `longest_time_mult_remaining()`, `has_unlimited_time_mult()` (Q-031).
 10. Debug (Q4), tylko `OS.is_debug_build()`, w `Hourglass._unhandled_input`: F1 = `+debug_sand_step` (wskrzesza po końcu życia), F2 = `−debug_sand_step` (może zakończyć życie), F3 = przełącza pauzę `&"debug"`.
 
 ## Stany
@@ -51,6 +51,7 @@ Alarm jest flagą równoległą (`is_alarm()`), niezależną od stanu.
 | Events.pause_changed | paused: bool | pierwszy wpis / zdjęcie ostatniego | HUD, (M9) dźwięk |
 | Events.alarm_started / alarm_ended | – | przejście przez próg | HUD (ALARM, sprite), (M9) tykanie |
 | Events.life_ended | – | piasek = 0, raz na życie | (M5) LifeSystem → Między życiami |
+| Events.time_mult_changed | mult: float | zmiana rejestru mnożników tempa | HUD (znacznik „×2 · 0:14”) |
 
 ## Interakcje
 - Okna Build/Trial/Envelope (M2–M4): `push_pause(&"build")` itd., zdejmowane przy zamknięciu.
@@ -89,3 +90,7 @@ Alarm jest flagą równoległą (`is_alarm()`), niezależną od stanu.
 ## Otwarte pytania
 - Q6 (wygląd pauzy w HUD) – decyzja autora, po stronie Grafika.
 - Czy mnożniki czasowe mają odliczać czas gry (obecnie) czy piasku (przy mult ≠ 1 różnica)? Zakładam czas gry.
+
+## M9: start bez życia i porzucenie
+- Start gry: `Hourglass` bez życia (`is_life_over() == true`, piasek 0, nic nie płynie) – życie zaczyna `LifeSystem.start_new_life()` z menu (`GameFlow`).
+- `stop_life()`: koniec życia bez `life_ended` (wyjście do menu, P-057) – gasi alarm i mnożniki czasowe. Spec: `game_flow.md`.

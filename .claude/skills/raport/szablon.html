@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TYTUL}}</title>
+<!-- Szablon raportu Analityka. Działa bez internetu: żadnych CDN, fontów ani skryptów z zewnątrz.
+     Wykresy wklejaj jako inline <svg> w miejsca {{WYKRES_*}}. Usuń sekcje bez danych. -->
+<style>
+  :root {
+    --bg: #f4f1ea; --fg: #1b1a1d; --muted: #5d5a60; --line: #c9c3b8; --card: #ffffff;
+    --green: #2e8b57; --yellow: #d4a017; --red: #b3261e; --accent: #8a1c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a1d; --fg: #ece7dc; --muted: #a39d93; --line: #3a373d; --card: #242226; --accent: #d9534f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); padding: 16px; margin: 12px 0; }
+  .lights { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .light { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); background: var(--card); }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .g { background: var(--green); } .y { background: var(--yellow); } .r { background: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  .chart { overflow-x: auto; } .chart svg { max-width: 100%; height: auto; }
+  .chart figcaption { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  code { font-size: 13px; }
+  .src { display: inline-block; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{TYTUL}}</h1>
+  <p class="meta">{{DATA}} · scenariusz <code>{{SCENARIUSZ}}</code> · <span class="src">{{ZRODLO /* papier | model | sim */}}</span> · commit <code>{{COMMIT}}</code></p>
+
+  <h2>1. Werdykt</h2>
+  <div class="lights">
+    <!-- powtórz dla każdego systemu; klasa g / y / r -->
+    <div class="light"><span class="dot {{KLASA}}"></span><div><strong>{{SYSTEM}}</strong><br><span class="meta">{{JEDNO_ZDANIE}}</span></div></div>
+  </div>
+  <div class="card">{{WERDYKT_3_5_ZDAN}}</div>
+
+  <h2>2. Co działa dobrze</h2>
+  <ul>{{LISTA_DOBRZE}}</ul>
+
+  <h2>3. Co działa źle</h2>
+  <!-- każdy punkt: opis, liczba lub wykres, seed do odtworzenia -->
+  <ul>{{LISTA_ZLE}}</ul>
+
+  <h2>4. Czego więcej, czego mniej</h2>
+  <table>
+    <thead><tr><th>Element</th><th>Plik.pole</th><th>Teraz</th><th>Propozycja</th><th>Wynik po zmianie (zweryfikowany)</th></tr></thead>
+    <tbody>{{WIERSZE_PROPOZYCJI}}</tbody>
+  </table>
+
+  <h2>5. Wykresy</h2>
+  <figure class="chart">{{WYKRES_DLUGOSC_ZYCIA}}<figcaption>Długość życia na kolejnych życiach (mediana, pasmo IQR, cel przerywaną).</figcaption></figure>
+  <figure class="chart">{{WYKRES_ZASOBY_W_ZYCIU}}<figcaption>Krew, Dusze, piasek i Lata w trakcie życia.</figcaption></figure>
+  <figure class="chart">{{WYKRES_UDZIAL_ZAKUPOW}}<figcaption>Udział pułapek, perków i schematów w zakupach.</figcaption></figure>
+  <figure class="chart">{{WYKRES_MAPA_POSTAC_BOT}}<figcaption>Wygrane / czas do finału: postać × bot.</figcaption></figure>
+  <figure class="chart">{{WYKRES_SWEEP}}<figcaption>Sweep: metryka w zależności od parametru, cel zaznaczony.</figcaption></figure>
+  <figure class="chart">{{WYKRES_HAZARD_HISTOGRAM}}<figcaption>Rozkład wyników hazardu.</figcaption></figure>
+
+  <h2>6. Porównanie z poprzednim raportem</h2>
+  <div class="card">{{POROWNANIE /* albo: „Pierwszy raport na ten temat.” */}}</div>
+
+  <h2>7. Metodologia</h2>
+  <table>
+    <tbody>
+      <tr><th>Źródło</th><td>{{ZRODLO}}</td></tr>
+      <tr><th>Boty</th><td>{{BOTY}}</td></tr>
+      <tr><th>Sesje na wariant / tryb</th><td>{{SESJE}} / {{TRYB}}</td></tr>
+      <tr><th>Seedy</th><td><code>{{SEEDY}}</code></td></tr>
+      <tr><th>Profil meta</th><td>{{META}}</td></tr>
+      <tr><th>Czego to nie pokazuje</th><td>{{OGRANICZENIA /* np. czy gra jest zabawna, czytelność UI, odczucie napięcia */}}</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

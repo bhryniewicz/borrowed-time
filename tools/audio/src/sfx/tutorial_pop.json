@@ -1,0 +1,27 @@
+{
+  "desc": "Podpowiedź samouczka – miękkie pyknięcie",
+  "peak_db": -9,
+  "seed": 41,
+  "layers": [
+    {
+      "wave": "sine",
+      "freq": 620,
+      "pitch_env": {
+        "semis": -10,
+        "time": 0.03
+      },
+      "sustain": 0.01,
+      "decay": 0.08,
+      "curve": 2
+    },
+    {
+      "wave": "triangle",
+      "freq": 1240,
+      "delay": 0.03,
+      "sustain": 0.005,
+      "decay": 0.06,
+      "curve": 2,
+      "volume": 0.3
+    }
+  ]
+}

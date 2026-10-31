@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"deep_pocket"
+name_key = "PERK_DEEP_POCKET"
+desc_key = "PERK_DEEP_POCKET_DESC"
+branch = 4
+tier = 2
+cost_scars = 14
+modifiers = Dictionary[StringName, Dictionary]({&"hand_size": {"add": 1.0}})

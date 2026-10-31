@@ -26,6 +26,8 @@ Inkrementalna gra 2D w pixel arcie o grze z demonem czasu: budujesz pułapki, te
 | Panele, ściany | `#353441` |
 | Tło, cień | `#1b1a1d` |
 
+_Pełna paleta gry ma 13 kolorów (D-008): 6 powyższych + odcienie z planszy stylu + `grace` `#9ad37f` i `grace-dark` `#4f8a4c` (tylko światło Spowiednika). Szczegóły: `docs/STYL_GRAFICZNY.md` §2, `docs/SLOWNIK.md`. Spowiednik jest przedstawiany z dużą czarno-czerwoną księgą (D-010)._
+
 ## 2. Czas: zegar czy waluta
 
 Rekomendacja: **jedno i drugie naraz – Klepsydra.** Piasek przesypuje się cały czas (presja), ale jest też walutą, którą płacisz za budowę i zakupy, a odzyskujesz z ofiar. Przy ważnych decyzjach czas się zatrzymuje, więc jest presja, ale jest też chwila na myślenie.
@@ -41,7 +43,7 @@ Rekomendacja: **jedno i drugie naraz – Klepsydra.** Piasek przesypuje się ca�
 - Piasek (sekundy) spada w stałym tempie, np. 1 s/s na start.
 - Płacisz piaskiem za budowę pułapek, Koperty z kartami i usługi demona.
 - Odzyskujesz go z ofiar w pułapkach (sekcja 5–6).
-- **Pauza decyzyjna:** otwieranie Koperty, wybór „zabić czy ocalić” i ekran budowy zatrzymują czas. Ulepszenia mogą skracać lub wydłużać te pauzy.
+- **Pauza decyzyjna:** otwieranie Koperty, wybór „zabić czy ocalić” i ekran budowy zatrzymują czas. **Wyjątek (D-051):** gdy Próbę prowadzi Spowiednik, piasek leci (gracz nadal decyduje o wyniku); to częściowy krok ku P-047. Ulepszenia mogą skracać lub wydłużać te pauzy.
 - **Alarm:** poniżej 30 s ekran czerwienieje (`#ef1a1a`), tyka głośniej, ale – jak w Pile – to właśnie wtedy pojawiają się desperackie opcje (Pokój Ofiary, hazard).
 - Gdy piasek się skończy: koniec życia, ekran „Między życiami”, nagroda za przetrwany czas.
 
@@ -59,6 +61,8 @@ Rekomendacja: **Blizny** – każde życie zostawia ślad, a ślady czynią cię
 | Wspomnienia | Pamiętasz, jak zginąłeś, i nie powtórzysz błędu | Uzasadnia, czemu jesteś coraz lepszy | Długie słowo w interfejsie |
 
 **Wzór (roboczy):** Blizny = przetrwane minuty × mnożnik z ulepszeń + premie za zdarzenia (np. pierwsza nawrócona ofiara, pułapka bez porażki). Dzięki temu dłuższe życie zawsze się opłaca, ale też dobre decyzje.
+
+**Wzór M5 (D-034, wszystkie liczby ROBOCZE w `Balance`):** Blizny = pełne przeżyte minuty × `scars_per_minute` + stałe premie; Lata = 1 za życie + bonus od przeżytych minut. Liczby do balansu po teście autora #2.
 
 ## 4. Pętla gry
 
@@ -123,7 +127,7 @@ Rekomendacja: trzy rodzaje o różnym celu – **Wyrok** daje pewny, mały zysk,
 
 ### Ofiary i ich grzechy
 
-Potępieni mają jeden z grzechów (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta – nazwy robocze). Każda pułapka jest skuteczniejsza na jeden grzech: np. Waga na Obżarstwo, Klucz w Szkle na Chciwość. Dopasowanie ofiary do pułapki to główna taktyka gry i daje premie (+50% Krwi albo +20% szansy przeżycia).
+Potępieni mają jeden z grzechów (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta – nazwy robocze). Każda pułapka jest skuteczniejsza na jeden grzech: np. Waga na Obżarstwo, Klucz w Szkle na Chciwość. Grzech ofiary jest zawsze widoczny na tabliczce pod nią (D-016). Dopasowanie ofiary do pułapki to główna taktyka gry i daje premie (+50% Krwi albo +20% szansy przeżycia).
 
 To, czy ofiary to ludzie, czy stwory, zostawiamy otwarte (sekcja 11). Rekomendacja: **potępieni ludzie w maskach i workach** – w pełni ludzcy, krwawią i krzyczą, ale maski odbierają im twarze, więc moralny wybór dalej ma wagę, a każda ofiara wygląda jak element gry demona.
 
@@ -156,6 +160,8 @@ Ocalały nie dołącza od razu. Ma pasek **Nawrócenia**: rozmowa, dzielenie si�
 
 Każdy nawrócony wybiera klasę przy dołączeniu (albo dostaje ją od grzechu: Gniew → Kat, Lenistwo → Spowiednik). Liczba miejsc na pomocników to ulepszenie.
 
+**Nierównowaga (D-062):** gdy Katów jest o więcej niż próg (`imbalance_threshold`, ROBOCZE 2) więcej niż Spowiedników, demon jest *znudzony* (Dusze −25%); w drugą stronę *zły* (Przekleństwa ×1,5). To osobny stan, który nie zmienia paska Nastroju. Utrzymanie (ROBOCZE): Kat 2 Krwi/min, Spowiednik 6 s piasku/min; bez środków pomocnik stoi (D-053).
+
 **Równowaga:** demon ocenia, jak grasz. Pasek „Nastrój Demona” przesuwa się między „Głodny” (więcej zabijania) a „Zaintrygowany” (więcej ocalania). Każdy kraniec daje inne zdarzenia i inne zakończenie.
 
 ## 7. Części, budowa pułapek i automatyzacja
@@ -174,7 +180,7 @@ Pułapkę składa się z **Schematu** i **Części**. Schemat mówi, co budujesz
 | Serce maszyny | Epicka | Ulepszone pułapki |
 | Trybik demona | Legendarna | Pułapki legendarne |
 
-**Skąd części:** z Kopert z kartami (sekcja 8), ze zsypu demona co kilka minut, z rozebrania zepsutej pułapki (zwrot części), z Ocalonych (każdy przynosi to, co miał przy sobie).
+**Skąd części:** z Kopert z kartami (sekcja 8), ze zsypu demona co kilka minut (D-023: zsyp wchodzi w M6; w M4 głównym źródłem są Koperty), z rozebrania zepsutej pułapki (zwrot części), z Ocalonych (każdy przynosi to, co miał przy sobie).
 
 **Schematy:** odkrywasz je na stałe (zostają po śmierci) – z kart, z Blizn albo z nagród za Próby. Każdy schemat ma poziomy (Wahadło I → II → III).
 
@@ -194,9 +200,11 @@ Pułapkę składa się z **Schematu** i **Części**. Schemat mówi, co budujesz
 | 2. Kat | Uruchamianie Wyroków i zbieranie łupów | Pierwszy nawrócony |
 | 3. Spowiednik | Prowadzenie ofiar do Prób i nawracanie | Pierwszy nawrócony Spowiednik |
 | 4. Mechanik | Naprawa zużytych pułapek | Ulepszenie za Blizny |
-| 5. Warsztat | **Części wyrabiają się same** z Krwi i złomu | Klucz do Warsztatu |
+| 5. Warsztat | **Części wyrabiają się same** z Krwi (złom: może M9, D-061); przełącznik wł./wył. (D-060) | Klucz do Warsztatu (do M8 tymczasowo perk `workshop_key` za 25 Blizn, D-050, D-057) |
 | 6. Konstruktor | **Pułapki budują się same** według wybranego schematu | Ulepszenie za Blizny |
 | 7. Kolejka | Ofiary same trafiają do pasującej pułapki (dopasowanie grzechu) | Ulepszenie za Blizny |
+
+Etapy 4-7 do M8 odblokowują perki za Blizny (D-050); w M8 klucz podmienia źródło odblokowania Warsztatu.
 
 Po etapie 7 gra kręci się sama, a gracz zajmuje się decyzjami: Próbami, hazardem, Kopertami i tym, kogo ocalić.
 
@@ -223,8 +231,8 @@ Przy otwieraniu karty odkrywa się jak dawniej: po kolei, z zapowiedzią rzadkie
 | Karta Części | Natychmiast | „2× Łańcuch”, „Mechanizm zegarowy” |
 | Karta Schematu | Na stałe (zostaje po śmierci) | „Schemat: Waga” |
 | Karta Ofiary | Na rękę, używasz kiedy chcesz | „Wezwij Chciwego Bankiera” (cenna ofiara z bonusem) |
-| Karta Przekleństwa | Natychmiast, negatywna | „Klepsydra przez 20 s leci 2× szybciej”, „Jedna pułapka się psuje” |
-| Karta Paktu | Na rękę, mocny efekt z ceną | „Następna Próba zawsze kończy się śmiercią, ale daje 3× Krwi” |
+| Karta Przekleństwa | Natychmiast, negatywna | „Klepsydra przez 20 s leci 2× szybciej”, „Jedna pułapka się psuje” (D-025: poza M4, brak efektu w katalogu) |
+| Karta Paktu | Na rękę, mocny efekt z ceną | „Następna Próba zawsze kończy się śmiercią, ale daje 3× Krwi” (D-025: w M4 tylko „Próba = śmierć”, bez mnożnika Krwi) |
 | Karta Klucza | Na stałe | Otwiera nowe pomieszczenie (bardzo rzadka) |
 
 **Ręka:** karty „na rękę” trzymasz w małej ręce (np. 3 sloty, więcej z ulepszeń). To małe decyzje taktyczne: kiedy wezwać cenną ofiarę, kiedy użyć paktu.
@@ -239,9 +247,11 @@ Rekomendacja: hazard nie jest jedną mini-grą, tylko **pięcioma miejscami** w 
 | --- | --- | --- | --- | --- |
 | Ruletka (pułapka) | Wybierasz liczbę „naboi” w Bębnie (1–5) | Ofiara + piasek | Więcej naboi = większy mnożnik piasku | Odbicie: pułapka zabiera **twój** piasek |
 | Zakład o Próbę | Przed Próbą obstawiasz: przeżyje / zginie | Piasek | Kurs zależny od szansy (np. 40% przeżycia = ×2,5) | Tracisz stawkę |
-| Czarna Koperta | Jedna karta, odkrywana w ciemno | Dużo piasku | Ogromny efekt (np. +30 min, Klucz) | Ogromna kara (np. −10 min, zepsute 2 pułapki) |
+| Czarna Koperta | Jedna karta, odkrywana w ciemno | Dużo piasku | Ogromny efekt (np. +30 min, Klucz; D-068: wartości skalowane do długości życia, proporcjonalnie do `start_sand`) | Ogromna kara (np. −10 min, zepsute 2 pułapki; skalowana tak samo) |
 | Gra z Demonem | Zdarzenie losowe: demon proponuje grę (np. trzy zakryte fiolki, rzut kością) | Piasek albo część ciała (Pokój Ofiary) | Rzadkie nagrody, schematy | Kary, przekleństwa |
 | Ostatnia Szansa | Gdy piasek się kończy (alarm): „wszystko albo nic” | Blizny z tego życia | Podwójne Blizny albo +5 min życia | Tracisz połowę Blizn z tego życia |
+
+**Rozstrzygnięcia M7 (D-064…D-068):** wszystkie trzy gry Ruletki (Bęben, Trzy Fiolki, Koło Demona); stawka może sięgać całego piasku (przegrana może zabić), demon ma lekką marżę (EV trochę poniżej 1, perki zbliżają do 1, nigdy powyżej); wszystkie okna hazardu pauzują piasek (`&"gamble"`, P-047 otwarte); Ostatnia Szansa: wygrana = podwójne Blizny z tego życia albo +5 min, przegrana = połowa Blizn z tego życia (PLAN mówił „wszystko albo nic”, wygrywa KONCEPT); Gra z Demonem w M7 tylko za piasek, stawka „część ciała” w M8; Lakowa z gwarantowaną Legendarną (rzadkość 6–7); zakład o Próbę zamyka HELP/HINDER. **Dopisek 2026-10-27 (D-073..D-078):** Bęben 3 naboje płaci ×1,90 (EV < 1, nie ×2,5 z PLAN); ofiara po Ruletce odchodzi wolna (bez Ocalałych); bez efektu psucia pułapek w M7; Bęben startowy, Fiolki i Koło z Kart Schematu; Warsztat wyrabia tylko części znanych schematów; perk lepszego kursu `both_scales` (−0,02 marży Zakładu).
 
 **Zasady uczciwości:** szanse są zawsze widoczne (jak w Scritchy Scratchy), demon nie oszukuje w liczbach – oszukuje w słowach. Ulepszenia dają „szczęście”, ale nigdy nie zamieniają hazardu w pewniak.
 
@@ -253,19 +263,23 @@ Na starcie gracz nie ma żadnego perka: jedno Gniazdo, jedna ofiara naraz, zero 
 | --- | --- |
 | Klepsydra | +30 s piasku na start; wolniejsze przesypywanie; dłuższe pauzy decyzyjne; więcej piasku z ofiar |
 | Pułapki | +1 Gniazdo (do np. 8); wytrzymałość pułapek; tańsza budowa; startowe schematy |
-| Ofiary | +1 ofiara w kolejce (do np. 6); cenniejsze ofiary; widoczny grzech przed wejściem |
-| Pomocnicy | +1 miejsce na pomocnika; szybsze nawracanie; 1 pomocnik zostaje po śmierci |
+| Ofiary | +1 ofiara w kolejce (do np. 6); cenniejsze ofiary; ~~widoczny grzech przed wejściem~~ (D-016: tabliczka grzechu jest zawsze widoczna; D-035: w miejsce perka wchodzi podgląd grzechów całej kolejki, stat ROBOCZY) |
+| Pomocnicy | +1 miejsce na pomocnika (i +1 tolerancji nierównowagi, D-058); szybsze nawracanie; 1 pomocnik zostaje po śmierci |
 | Koperty | Tańsze Koperty; większa ręka; mniej Przekleństw |
-| Hazard | Lepsze kursy w Zakładzie; 1 darmowe przelosowanie Czarnej Koperty na życie |
+| Hazard | Lepsze kursy w Zakładzie; 2 przelosowania Czarnej Koperty na życie, płatne piaskiem (koszt zmienny: max(1,5× ceny, podłoga uczciwości), D-081, D-082) |
+| Automatyzacja (D-056) | Rdzawy Mechanik (etap 4: auto-naprawa); Kościany Murarz (etap 6: Konstruktor); Szereg Skutych (etap 7: Kolejka) |
 | Klucze | Otwierają pomieszczenia: Warsztat, Kaplica (Pokój Ofiary), Sala Prób, Archiwum (Kronika) |
 
-### Pokój Ofiary (do dopracowania)
+### Pokój Ofiary (wersja minimalna, D-084)
 
-Pomieszczenie na **dodatkowy czas**: gdy piasku brakuje, możesz poświęcić coś z siebie i natychmiast dostać dużo piasku. Co dokładnie się dzieje, gdy dana część odejdzie (minusy do końca życia, wygląd, dźwięk), ustalimy później. Szkic do dyskusji:
+Pomieszczenie na **dodatkowy czas**, otwierane Kluczem do Kaplicy: gdy piasku brakuje, poświęcasz część ciała i od razu dostajesz piasek.
 
-- Każda ofiara z siebie to więcej piasku i trwały minus do końca **tego** życia (np. palec: wolniejsze ręczne akcje; oko: nie widzisz szansy w Próbach).
-- Pokazywane wprost: krótka animacja, krew na ladzie, prowizoryczny opatrunek na sylwetce gracza do końca życia.
-- Można dodać „build okaleczonego”: perki, które nagradzają za każdą oddaną część.
+- W M8 są 3-4 części (palec, oko, ucho, dłoń). Każda daje piasek teraz i **jedną karę statu do końca tego życia**; skutek widać przed decyzją (zasada widocznych szans), a po decyzji na sylwetce/HUD.
+- Tryb „krew ograniczona” działa: bez rozbryzgu, sam opatrunek i napis.
+- Perk „Okaleczony zysk” nagradza za oddane części (wartości ustala Projektant). W M8 to `maimed_profit`, odnoga pod `chapel_key` (D-086).
+- Pokój jest dostępny zawsze, gdy gracz ma Klucz do Kaplicy; każda część najwyżej raz na życie, kara znika w nowym życiu (D-085). Skutki kar ROBOCZE: palec = budowa ×1,25, ucho = nawracanie ×1,3, oko = Dusze ×0,8 (szanse zostają widoczne), dłoń = piasek ×1,15 szybciej.
+- Sala Prób (klucz `trial_room`) to panel wiedzy: tablica grzech × Próba i szanse dla kolejki, bez bonusu (D-089).
+- Poza M8 (do przeróbki): animacje, „build okaleczonego”, stawka „część ciała” w Grze z Demonem (D-088: w M8 nie wchodzi).
 
 ## 11. Otwarte pytania
 

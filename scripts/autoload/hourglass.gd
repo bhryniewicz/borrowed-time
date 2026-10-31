@@ -8,6 +8,8 @@ const DEBUG_PAUSE := &"debug"
 var sand: float = 0.0
 ## Powod ostatniej zmiany piasku (diagnostyka / UI, np. &"drain", &"debug", &"build").
 var last_change_reason: StringName = &""
+## s przezyte w tym zyciu – liczone tylko, gdy piasek plynie (bez pauz). Podstawa Blizn i Lat (M5).
+var life_time: float = 0.0
 
 var _pauses: Array[StringName] = []
 # zrodlo -> {mult: float, remaining: float (<= 0 = bez limitu)}
@@ -18,13 +20,15 @@ var _life_over: bool = false
 
 func _ready() -> void:
 	set_process_unhandled_input(OS.is_debug_build())
-	start_life()
+	# M9: start gry bez zycia (menu) – piasek nie plynie, dopoki LifeSystem.start_new_life nie wywola start_life.
+	_life_over = true
 
 
 func _process(delta: float) -> void:
 	if _life_over or is_paused():
 		return
 	var drain := delta * Run.stat(&"sand_rate") * time_mult()
+	life_time += delta
 	_tick_time_mults(delta)
 	Run.tick_modifiers(delta)
 	if drain > 0.0:
@@ -35,13 +39,31 @@ func _process(delta: float) -> void:
 
 ## Nowe zycie: piasek = Run.stat(&"start_sand"), czysci mnozniki czasowe, alarm i flage konca.
 func start_life() -> void:
+	var had_mults := not _time_mults.is_empty()
 	_time_mults.clear()
+	if had_mults:
+		Events.time_mult_changed.emit(time_mult())
 	_life_over = false
+	life_time = 0.0
 	_set_sand(Run.stat(&"start_sand"), &"start_life")
 
 
 func is_life_over() -> bool:
 	return _life_over
+
+
+## M9 (P-057): zatrzymuje zycie bez life_ended (wyjscie do menu). Alarm gasnie, mnozniki czasowe znikaja.
+## Pauzy zostaja na stosie – zdejmuja je reset() systemow w nastepnym start_new_life.
+func stop_life() -> void:
+	if _life_over:
+		return
+	_life_over = true
+	if not _time_mults.is_empty():
+		_time_mults.clear()
+		Events.time_mult_changed.emit(time_mult())
+	if _alarm:
+		_alarm = false
+		Events.alarm_ended.emit()
 
 
 # --- Piasek ---
@@ -103,10 +125,12 @@ func has_pause(reason: StringName) -> bool:
 ## duration > 0 = wygasa po tylu s czasu gry (bez pauz); <= 0 = do remove_time_mult().
 func add_time_mult(source: StringName, mult: float, duration := 0.0) -> void:
 	_time_mults[source] = {"mult": maxf(mult, 0.0), "remaining": duration}
+	Events.time_mult_changed.emit(time_mult())
 
 
 func remove_time_mult(source: StringName) -> void:
-	_time_mults.erase(source)
+	if _time_mults.erase(source):
+		Events.time_mult_changed.emit(time_mult())
 
 
 func has_time_mult(source: StringName) -> bool:
@@ -119,6 +143,51 @@ func time_mult() -> float:
 	for src: StringName in _time_mults:
 		m *= float(_time_mults[src].mult)
 	return clampf(m, Run.stat(&"time_mult_min"), Run.stat(&"time_mult_max"))
+
+
+## Pozostale s mnoznika zrodla (czas gry bez pauz). 0 = brak zrodla albo mnoznik bez limitu
+## (odroznij przez has_time_mult).
+func time_mult_remaining(source: StringName) -> float:
+	if not _time_mults.has(source):
+		return 0.0
+	return maxf(float(_time_mults[source].remaining), 0.0)
+
+
+## Aktywne zrodla mnoznikow (kolejnosc dodania).
+func time_mult_sources() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for src: StringName in _time_mults:
+		out.append(src)
+	return out
+
+
+## Kopia rejestru dla UI: [{"source": StringName, "mult": float, "remaining": float (0 = bez limitu)}].
+func active_time_mults() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for src: StringName in _time_mults:
+		out.append({
+			"source": src,
+			"mult": float(_time_mults[src].mult),
+			"remaining": time_mult_remaining(src),
+		})
+	return out
+
+
+## Najdluzszy pozostaly czas sposrod mnoznikow z limitem (do „×2 · 0:14”); 0 = brak takich.
+## Mnozniki bez limitu sa pomijane – sprawdz has_unlimited_time_mult().
+func longest_time_mult_remaining() -> float:
+	var best := 0.0
+	for src: StringName in _time_mults:
+		best = maxf(best, time_mult_remaining(src))
+	return best
+
+
+## Czy aktywny jest jakis mnoznik bez limitu czasu (wtedy UI nie odlicza).
+func has_unlimited_time_mult() -> bool:
+	for src: StringName in _time_mults:
+		if float(_time_mults[src].remaining) <= 0.0:
+			return true
+	return false
 
 
 ## Efektywne tempo: s piasku na s gry (0 w pauzie i po koncu zycia).
@@ -138,6 +207,8 @@ func _tick_time_mults(delta: float) -> void:
 				expired.append(src)
 	for src in expired:
 		_time_mults.erase(src)
+	if not expired.is_empty():
+		Events.time_mult_changed.emit(time_mult())
 
 
 # --- Wewnetrzne ---

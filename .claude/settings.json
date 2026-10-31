@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/harness/on_edit.py\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/harness/harness.py:*)",
+      "Bash(python3 tools/harness/validate_data.py:*)",
+      "Bash(python3 tools/harness/check_art.py:*)",
+      "Bash(python3 tools/harness/balance_sim.py:*)",
+      "Bash(python3 tools/harness/run_godot_tests.py:*)",
+      "Bash(python3 tools/art/grid_to_png.py:*)",
+      "Bash(python3 tools/gen_board_sprites.py)",
+      "Bash(godot --headless:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

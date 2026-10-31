@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TrapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/trap_def.gd" id="1_trap"]
+[ext_resource type="Texture2D" path="res://assets/sprites/board/drum.png" id="2_idle"]
+[ext_resource type="Resource" path="res://data/sins/pride.tres" id="3_sin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traps/trap_drum_used.png" id="4_used"]
+
+[resource]
+script = ExtResource("1_trap")
+id = &"drum"
+name_key = "TRAP_DRUM"
+kind = 2
+sprite_idle = ExtResource("2_idle")
+sprite_used = ExtResource("4_used")
+base_durability = 4
+operate_time = 4.0
+soul_yield = 1
+blood_yield = 5
+sand_yield = 0.0
+base_survival = 0.0
+sin_bonus = ExtResource("3_sin")
+sin_match_kind = 0
+task_key = "TRAP_DRUM_TASK"
+roulette_mode = 0
+roulette_slots = 6
+roulette_deadly = 1
+roulette_rounds = Array[int]([1, 3, 5])

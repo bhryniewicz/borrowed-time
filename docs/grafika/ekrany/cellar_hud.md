@@ -62,4 +62,7 @@ Kolor nie jest jedynym nośnikiem: alarm = kolor + zmiana sprite'a + ramka + pul
 - Font: w `ŻYCIE` nad `Z` nie widać kropki w 640×360 (Silkscreen/fallback) – do sprawdzenia przy fontach.
 
 ## Brakujące API
-- Q-003: sygnały zmiany zasobów (`Events.souls_changed`, `blood_changed`, `scars_changed` albo jeden `resources_changed`) – dziś liczniki odświeżane przy starcie i przy zmianie stanu HUD.
+- ~~Q-003~~ zamknięte w M2: liczniki na `Events.souls_changed` / `blood_changed` / `scars_changed`.
+
+## M7: hazard w Piwnicy
+Przycisk Ostatniej Szansy (na podłodze przy prawej kolumnie, puls ALARM/BLOOD), oferta Gry z Demonem pod dymkiem, juice odbicia (plakietka „-X S”, mruganie klepsydry ALARM, wstrząs 3 px) i „+X S” po wygranej – opis w `docs/grafika/ekrany/gamble.md`.

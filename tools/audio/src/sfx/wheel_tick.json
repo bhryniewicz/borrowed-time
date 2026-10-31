@@ -1,0 +1,29 @@
+{
+  "desc": "Pojedyncze tyknięcie koła ruletki (gra powtarza)",
+  "peak_db": -8,
+  "seed": 23,
+  "layers": [
+    {
+      "wave": "square",
+      "freq": 1750,
+      "duty": 0.4,
+      "sustain": 0.002,
+      "decay": 0.018,
+      "curve": 2
+    },
+    {
+      "wave": "noise",
+      "freq": 11000,
+      "attack": 0,
+      "sustain": 0.001,
+      "decay": 0.008,
+      "curve": 2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 4400,
+        "res": 0.5
+      },
+      "volume": 0.6
+    }
+  ]
+}

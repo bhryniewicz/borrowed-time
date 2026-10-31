@@ -1,0 +1,34 @@
+{
+ "id": "trap_vials_used",
+ "out": "assets/sprites/traps/trap_vials_used.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".VVV.........VVV.",
+   ".VfV.........VfV.",
+   ".VaV.........VaV.",
+   "VVaVV.V..V..VVaVV",
+   "VBaaV.VaVaV.VBaaV",
+   "VBFFV.VaaaV.VBDDV",
+   "VFFFV.VarrV.VDDDV",
+   "VFFFV.VrDrV.VDDDV",
+   "VVVVVVVVVVVVVVVVV",
+   "VaaaarrDrrraaaaaV",
+   "VVVVVVVrVVVVVVVVV",
+   ".VV...r.....r.VV."
+  ]
+ ]
+}

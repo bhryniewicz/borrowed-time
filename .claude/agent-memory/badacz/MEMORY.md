@@ -1,0 +1,3 @@
+- [Badanie Części (2026-10-24)](project_badania_czesci.md) – werdykt „za dużo”, rachunki ceil/martwy punkt/zalew po M4, otwarte wątki
+- [Źródła o grach](reference_zrodla_gier.md) – które wiki działają z WebFetch, które blokują; najlepsze strony per gra
+- [Autor: Barti](user_autor.md) – decyduje, zleca przez Reżysera, chce katalogu w fikcji gry; zapisywać raport wcześnie

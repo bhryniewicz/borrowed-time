@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"soft_words"
+name_key = "PERK_SOFT_WORDS"
+desc_key = "PERK_SOFT_WORDS_DESC"
+branch = 3
+tier = 1
+cost_scars = 5
+modifiers = Dictionary[StringName, Dictionary]({&"conversion_step_cost_s": {"add": -5.0}})

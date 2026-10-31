@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SchematicDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1_schem"]
+[ext_resource type="Resource" path="res://data/traps/trapdoor.tres" id="2_trap"]
+
+[resource]
+script = ExtResource("1_schem")
+id = &"trapdoor_1"
+name_key = "SCHEM_TRAPDOOR_1"
+trap = ExtResource("2_trap")
+level = 1
+parts = Dictionary[StringName, int]({
+&"chain": 3
+})
+sand_cost = 15.0
+durability_bonus = 0
+yield_mult = 1.0
+starter = true

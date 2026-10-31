@@ -1,0 +1,60 @@
+{
+  "desc": "Naprawa – trzy uderzenia młotka w metal i zapadka",
+  "peak_db": -3,
+  "seed": 36,
+  "layers": [
+    {
+      "name": "tink",
+      "wave": "square",
+      "freq": 1250,
+      "ring": 1873,
+      "sustain": 0.002,
+      "decay": 0.18,
+      "curve": 2.5,
+      "volume": 0.5,
+      "lpf": 6000,
+      "retrig": {
+        "count": 3,
+        "interval": 0.17,
+        "gain": 0.9,
+        "jitter": 1
+      }
+    },
+    {
+      "name": "knock",
+      "wave": "noise",
+      "freq": 9000,
+      "sustain": 0.003,
+      "decay": 0.05,
+      "curve": 2,
+      "filter": {
+        "type": "lp",
+        "cutoff": 1800
+      },
+      "retrig": {
+        "count": 3,
+        "interval": 0.17,
+        "gain": 0.9
+      }
+    },
+    {
+      "wave": "noise",
+      "freq": 7000,
+      "attack": 0,
+      "sustain": 0.001,
+      "decay": 0.015,
+      "curve": 2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 2600,
+        "res": 0.5
+      },
+      "volume": 0.5,
+      "delay": 0.55,
+      "retrig": {
+        "count": 3,
+        "interval": 0.04
+      }
+    }
+  ]
+}

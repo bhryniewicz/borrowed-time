@@ -1,6 +1,6 @@
 # Paleta gry "Borrowed Time" – jedyne kolory dozwolone w grafice i UI.
 # Autoload jako "Pal" (Project Settings > Autoload) albo uzywaj przez class_name.
-# Zrodlo: docs/STYL_GRAFICZNY.md. Nie dodawaj nowych kolorow bez zgody autora.
+# Zrodlo: docs/STYL_GRAFICZNY.md (+ D-008/P-014: GRACE, GRACE_DARK). Nie dodawaj nowych kolorow bez zgody autora.
 class_name Pal
 extends RefCounted
 
@@ -15,6 +15,11 @@ const FLESH_DARK := Color("#8a6a6c")  # ramka Uncommon, etykiety, wylaczone
 const ALARM := Color("#ef1a1a")       # TYLKO zagrozenie: alarm <30 s, smiertelne szanse, klatwy, Legendary
 const BLOOD := Color("#ac1717")       # rozlana krew, przyciski kosztu, Epic
 const SCAB := Color("#6e1719")        # zakrzepla krew, tlo Legendary
+
+# Swiatlo laski spowiednika (D-008 / P-014, decyzja autora 2026-10-23) – TYLKO swiatlo spowiednika:
+# ognik nad ksiega, rozswietlone strony, promien ocalenia. Nie na tekst, UI ani inne postacie.
+const GRACE := Color("#9ad37f")       # tylko swiatlo spowiednika (D-008/P-014); litera G w siatkach
+const GRACE_DARK := Color("#4f8a4c")  # tylko swiatlo spowiednika (D-008/P-014); obrzeza/gasnacy ognik, litera g
 
 # Ramki Kart Losu (rzadkosc 1..7) – plansza 05. Ramka wewnetrzna 4 px (w grze 2 px).
 const FATE_FRAME := {

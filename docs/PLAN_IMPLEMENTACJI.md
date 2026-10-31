@@ -85,7 +85,7 @@ Każdy kamień: zakres → pliki → kryteria akceptacji (AC). Szacunki dla jedn
 - Import fontów (Silkscreen z fallbackiem Pixelify Sans), `main_theme.tres` wg §5, `Pal`.
 - Uruchom `tools/gen_board_sprites.py`, import PNG jako pixel.
 - Puste autoloady z §1, scena `Cellar` z układem 480+160 (same panele).
-- **AC:** F5 otwiera okno 1280×720 z ostrymi pikselami; przy zmianie rozmiaru okna skala tylko całkowita; polskie znaki w nagłówku Silkscreen się wyświetlają (fallback); zero błędów w konsoli.
+- **AC:** F5 otwiera okno 1920×1080 z ostrymi pikselami; przy zmianie rozmiaru okna skala tylko całkowita; polskie znaki w nagłówku Silkscreen się wyświetlają (fallback); zero błędów w konsoli.
 
 ### M1 – Klepsydra i HUD (1 dzień)
 - `Hourglass`: piasek spada `sand_rate` s/s, stos pauz, mnożniki czasowe, sygnały; alarm < 30 s.

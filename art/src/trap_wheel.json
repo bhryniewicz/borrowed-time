@@ -1,0 +1,37 @@
+{
+ "id": "trap_wheel",
+ "out": "assets/sprites/traps/trap_wheel.png",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void_2",
+  "A": "ash",
+  "a": "ash_light",
+  "B": "bone",
+  "b": "bone_shade",
+  "F": "sand",
+  "f": "flesh_dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".....VVBVV.....",
+   "...VVVABAVVV...",
+   "..VVAAbbbAAVV..",
+   ".VVAbbbbbbbAVV.",
+   ".VAfVbbbbbVfAV.",
+   "VVAffVbbbVffAVV",
+   "VAffffVVVffffAV",
+   "VAffffVaVffffAV",
+   "VAffffVVVffffAV",
+   "VVAffVDDDVffAVV",
+   ".VAfVDDDDDVfAV.",
+   ".VVADDDDDDDAVV.",
+   "..VVAADDDAAVV..",
+   "...VVVAAAVVV...",
+   ".....VVVVV....."
+  ]
+ ]
+}

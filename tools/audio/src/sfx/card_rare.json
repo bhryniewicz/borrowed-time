@@ -1,0 +1,64 @@
+{
+  "desc": "Rzadka karta – mroczna zapowiedź, narastający akord z trytonem",
+  "peak_db": -2,
+  "seed": 19,
+  "reverb": {
+    "size": 0.85,
+    "mix": 0.45,
+    "damp": 0.45,
+    "tail": 1.4
+  },
+  "layers": [
+    {
+      "name": "drone",
+      "wave": "saw",
+      "note": "C2",
+      "attack": 0.3,
+      "sustain": 0.35,
+      "decay": 0.8,
+      "filter": {
+        "type": "lp",
+        "cutoff": 300,
+        "cutoff_end": 1400,
+        "res": 0.5
+      },
+      "volume": 0.7
+    },
+    {
+      "name": "fifth",
+      "wave": "square",
+      "note": "G2",
+      "duty": 0.125,
+      "attack": 0.3,
+      "sustain": 0.35,
+      "decay": 0.8,
+      "vibrato": {
+        "depth": 0.15,
+        "rate": 5
+      },
+      "lpf": 1500,
+      "volume": 0.4
+    },
+    {
+      "name": "bellA",
+      "delay": 0.4,
+      "wave": "sine",
+      "note": "F#5",
+      "sustain": 0.003,
+      "decay": 1.0,
+      "curve": 2.5,
+      "volume": 0.6
+    },
+    {
+      "name": "bellB",
+      "delay": 0.4,
+      "wave": "sine",
+      "note": "C6",
+      "ring": 7,
+      "sustain": 0.003,
+      "decay": 1.0,
+      "curve": 2.5,
+      "volume": 0.4
+    }
+  ]
+}

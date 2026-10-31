@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="GambleTableDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/gamble_table_def.gd" id="1_table"]
+[ext_resource type="Script" path="res://scripts/resources/gamble_outcome.gd" id="2_out"]
+
+[sub_resource type="Resource" id="o_kill"]
+script = ExtResource("2_out")
+id = &"kill"
+label_key = "GAMBLE_OUT_KILL"
+kind = 2
+weight = 5.0
+fair_mult = 0.0
+
+[sub_resource type="Resource" id="o_backfire"]
+script = ExtResource("2_out")
+id = &"backfire"
+label_key = "GAMBLE_OUT_BACKFIRE"
+kind = 1
+weight = 1.0
+fair_mult = 0.0
+
+[sub_resource type="Resource" id="o_x1"]
+script = ExtResource("2_out")
+id = &"x1"
+label_key = "GAMBLE_OUT_X1"
+kind = 0
+weight = 3.0
+fair_mult = 1.0
+
+[sub_resource type="Resource" id="o_x2"]
+script = ExtResource("2_out")
+id = &"x2"
+label_key = "GAMBLE_OUT_X2"
+kind = 0
+weight = 2.0
+fair_mult = 2.0
+
+[sub_resource type="Resource" id="o_x5"]
+script = ExtResource("2_out")
+id = &"x5"
+label_key = "GAMBLE_OUT_X5"
+kind = 0
+weight = 1.0
+fair_mult = 5.0
+
+[resource]
+script = ExtResource("1_table")
+id = &"wheel"
+name_key = "GAMBLE_WHEEL"
+outcomes = Array[ExtResource("2_out")]([SubResource("o_kill"), SubResource("o_backfire"), SubResource("o_x1"), SubResource("o_x2"), SubResource("o_x5")])

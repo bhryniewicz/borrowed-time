@@ -1,0 +1,45 @@
+{
+  "desc": "Otwarcie koperty – szelest i darcie papieru",
+  "peak_db": -5,
+  "seed": 17,
+  "layers": [
+    {
+      "name": "rustle",
+      "wave": "noise",
+      "freq": 20000,
+      "attack": 0.03,
+      "sustain": 0.15,
+      "decay": 0.1,
+      "filter": {
+        "type": "bp",
+        "cutoff": 3200,
+        "res": 0.3
+      },
+      "tremolo": {
+        "depth": 0.8,
+        "rate": 34,
+        "square": true
+      },
+      "volume": 0.6
+    },
+    {
+      "name": "tear",
+      "delay": 0.2,
+      "wave": "noise",
+      "freq": 20000,
+      "attack": 0.01,
+      "sustain": 0.12,
+      "decay": 0.12,
+      "filter": {
+        "type": "bp",
+        "cutoff": 5500,
+        "cutoff_end": 1600,
+        "res": 0.4
+      },
+      "tremolo": {
+        "depth": 0.5,
+        "rate": 60
+      }
+    }
+  ]
+}

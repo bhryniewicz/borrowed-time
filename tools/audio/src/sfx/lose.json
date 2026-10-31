@@ -1,0 +1,48 @@
+{
+  "desc": "Przegrana – opadająca, fałszująca melodia",
+  "peak_db": -2,
+  "seed": 27,
+  "lpf": 6000,
+  "layers": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "note": "A4",
+      "sustain": 0.6,
+      "decay": 0.45,
+      "arp": [
+        [
+          0,
+          0
+        ],
+        [
+          0.15,
+          -1
+        ],
+        [
+          0.3,
+          -5
+        ],
+        [
+          0.45,
+          -12
+        ]
+      ],
+      "vibrato": {
+        "depth": 0.5,
+        "rate": 5,
+        "delay": 0.45
+      },
+      "volume": 0.5
+    },
+    {
+      "wave": "triangle",
+      "note": "A2",
+      "steps": 16,
+      "sustain": 0.6,
+      "decay": 0.5,
+      "slide": -2,
+      "volume": 0.7
+    }
+  ]
+}

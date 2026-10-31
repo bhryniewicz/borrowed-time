@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerkDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1_perk"]
+
+[resource]
+script = ExtResource("1_perk")
+id = &"both_scales"
+name_key = "PERK_BOTH_SCALES"
+desc_key = "PERK_BOTH_SCALES_DESC"
+branch = 5
+tier = 2
+cost_scars = 15
+modifiers = Dictionary[StringName, Dictionary]({&"trial_help_cost_s": {"add": -5.0}, &"trial_hinder_cost_blood": {"add": -2.0}, &"trial_bet_edge": {"add": -0.02}})

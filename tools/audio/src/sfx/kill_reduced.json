@@ -1,0 +1,13 @@
+{
+  "extends": "kill",
+  "drop_layers": [
+    "scream",
+    "scream2"
+  ],
+  "desc": "Zabicie (krew ograniczona) – samo uderzenie, bez krzyku",
+  "layer_overrides": {
+    "squelch": {
+      "volume": 0.4
+    }
+  }
+}

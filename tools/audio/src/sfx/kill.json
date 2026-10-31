@@ -1,0 +1,102 @@
+{
+  "desc": "Zabicie – mięsiste uderzenie, mlaśnięcie i filtrowany 8-bitowy krzyk",
+  "peak_db": -1,
+  "seed": 12,
+  "lpf": 4500,
+  "lpf_passes": 2,
+  "layers": [
+    {
+      "name": "impact",
+      "wave": "sine",
+      "freq": 62,
+      "pitch_env": {
+        "semis": 24,
+        "time": 0.03
+      },
+      "sustain": 0.01,
+      "decay": 0.28,
+      "curve": 2,
+      "drive": 0.6
+    },
+    {
+      "name": "crunch",
+      "wave": "noise",
+      "freq": 9000,
+      "sustain": 0.01,
+      "decay": 0.14,
+      "curve": 2,
+      "filter": {
+        "type": "lp",
+        "cutoff": 2800,
+        "cutoff_end": 400
+      },
+      "volume": 0.8
+    },
+    {
+      "name": "squelch",
+      "delay": 0.02,
+      "wave": "noise",
+      "freq": 2200,
+      "attack": 0.01,
+      "sustain": 0.03,
+      "decay": 0.2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 900,
+        "cutoff_end": 250,
+        "res": 0.85
+      },
+      "drive": 0.3,
+      "volume": 0.9
+    },
+    {
+      "name": "scream",
+      "delay": 0.07,
+      "wave": "saw",
+      "freq": 560,
+      "attack": 0.03,
+      "sustain": 0.22,
+      "decay": 0.35,
+      "vibrato": {
+        "depth": 0.9,
+        "rate": 9
+      },
+      "slide": -7,
+      "filter": {
+        "type": "bp",
+        "cutoff": 1150,
+        "res": 0.7
+      },
+      "bitcrush": {
+        "bits": 6,
+        "rate": 11025
+      },
+      "volume": 0.55
+    },
+    {
+      "name": "scream2",
+      "delay": 0.07,
+      "wave": "square",
+      "freq": 563,
+      "duty": 0.2,
+      "attack": 0.03,
+      "sustain": 0.22,
+      "decay": 0.35,
+      "vibrato": {
+        "depth": 1.1,
+        "rate": 8
+      },
+      "slide": -7,
+      "filter": {
+        "type": "bp",
+        "cutoff": 2600,
+        "res": 0.6
+      },
+      "bitcrush": {
+        "bits": 6,
+        "rate": 11025
+      },
+      "volume": 0.25
+    }
+  ]
+}

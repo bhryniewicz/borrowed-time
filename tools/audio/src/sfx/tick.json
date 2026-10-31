@@ -1,0 +1,40 @@
+{
+  "desc": "Tykanie klepsydry – suche, krótkie kliknięcie drewna i szkła",
+  "peak_db": -6,
+  "seed": 3,
+  "layers": [
+    {
+      "wave": "noise",
+      "freq": 12000,
+      "attack": 0,
+      "sustain": 0.001,
+      "decay": 0.018,
+      "curve": 2,
+      "filter": {
+        "type": "bp",
+        "cutoff": 3800,
+        "res": 0.5
+      },
+      "volume": 1.0,
+      "name": "wood"
+    },
+    {
+      "name": "glass",
+      "wave": "sine",
+      "freq": 2300,
+      "sustain": 0.001,
+      "decay": 0.02,
+      "curve": 2.5,
+      "volume": 0.35
+    },
+    {
+      "name": "body",
+      "wave": "triangle",
+      "freq": 420,
+      "sustain": 0.002,
+      "decay": 0.025,
+      "curve": 2,
+      "volume": 0.3
+    }
+  ]
+}

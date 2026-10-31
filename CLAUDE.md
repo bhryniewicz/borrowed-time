@@ -4,7 +4,7 @@ Ten plik czyta Claude Code na starcie każdej sesji. Szczegóły są w `docs/`.
 
 > **Twarde zasady:**
 > - Gra powstaje wyłącznie w **Godocie 4** (standard, nie .NET) w **GDScript**, tylko **2D**. Sceny `.tscn`, skrypty `.gd`, zasoby `.tres`, shadery `.gdshader`. **Żadnego HTML, CSS ani JavaScriptu.** Pliki w `design/` to tylko referencja wyglądu.
-> - **Tylko 11 kolorów z palety** (`scripts/autoload/pal.gd`, `docs/STYL_GRAFICZNY.md` §2). Bez gradientów, bez zaokrągleń, bez antyaliasingu, kontur 1 px `#1b1a1d`.
+> - **Tylko 13 kolorów z palety** (11 bazowych + `grace`/`grace_dark` tylko dla światła Spowiednika, D-008) (`scripts/autoload/pal.gd`, `docs/STYL_GRAFICZNY.md` §2). Bez gradientów, bez zaokrągleń, bez antyaliasingu, kontur 1 px `#1b1a1d`.
 > - **Nie zmieniaj istniejącej warstwy graficznej** (PNG, Theme, układ scen). Efekty dodawaj jako nowe materiały/nakładki. Brakującą grafikę zgłaszaj w podsumowaniu.
 > - Przed większą zmianą wypisz plan plików i poczekaj na akceptację; małe poprawki rób od razu.
 
@@ -31,7 +31,7 @@ Jeśli kod przeczy dokumentom – zapytaj. Gdy zapadnie decyzja projektowa, zapi
 
 ## Ustawienia projektu
 
-- Rozdzielczość bazowa **640×360**, okno 1280×720, `stretch/mode="viewport"`, `scale_mode="integer"`.
+- Rozdzielczość bazowa **640×360**, okno 1920×1080 (×3), `stretch/mode="viewport"`, `scale_mode="integer"`.
 - Filtr tekstur **Nearest**, snap 2D do pikseli, fonty bez antyaliasingu.
 - Fonty: **Silkscreen** (nagłówki/etykiety/liczby, WIELKIE LITERY) + **Pixelify Sans** (tekst). Silkscreen nie ma polskich znaków → fallback na Pixelify Sans.
 - Plansze ekranów są ×2 (1280×720): wymiary dziel przez 2.
