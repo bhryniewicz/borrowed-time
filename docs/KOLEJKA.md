@@ -78,10 +78,34 @@ Po co: jeden spójny STAN.
 Kontrakt: zapis w briefach / `.claude/` (domena Reżysera).
 Blokuje: nie.
 
-### Q-011 · od: kustosz → do: mechanik · 2026-10-31
+### Q-011 · od: kustosz → do: mechanik · 2026-10-31 (zawarte w Q-014)
 Potrzeba: w `mechaniki/00_przeglad_petla_gry.md` i `mechaniki/01_klepsydra_i_czas.md` zamienić stare nazwy `GameState`, `MetaState`, `Stats`, `Data` na `Run`, `Meta`, `EffectSystem`/`StatLayer`, `DB` (SLOWNIK §11). Zob. `DECYZJE.md` §7 P-010.
 Po co: spójność ze słownikiem przed M0.
 Kontrakt: tylko nazwy, bez zmian zasad.
+Blokuje: nie.
+
+### Q-012 · od: kustosz (decyzje D36–D53) → do: projektant-perkow · 2026-10-31
+Potrzeba: `perki/00_zasady_projektowania_perkow.md` i `perki/02_drzewko_maszyny.md`: folder `data/machine_tree/` → `data/upgrade_nodes/` (D36); `perki/00` §5.3 wzór statu zostaje, a §5.1 typy efektów uzgodnić z Mechanikiem w M0 (D44, `effects_catalog.json` zakładacie razem); §3 dopisywanie do `assets.json` tylko nowe id `missing` (D37); generator `gen_upgrade_nodes.py` uruchamiasz, narzędzie tworzy Reżyser (D39).
+Po co: spójność plików z decyzjami z 31.10.2026 (`DECYZJE.md` §2.18).
+Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
+Blokuje: nie.
+
+### Q-013 · od: kustosz (decyzje D36–D53) → do: grafik · 2026-10-31
+Potrzeba: `docs/grafika/01_przeniesienie_do_godota.md`: `Settings.gore_full` → `Settings.blood_mode` (D51); ścieżki scen §6 (`scenes/counter/` itd.) → `scenes/screens/<ekran>/` (D52); NinePatch – rozmiar ustalasz w M0 przy Theme i zgłaszasz kamieniowi (D53). `docs/STYL_GRAFICZNY.md` §5.7: akcja pomocników 10 klatek / hit 5 (D41) – plik STYL jest w Twojej domenie wg ZESPOL; `grafika/05_animacje.md` rozszerz o format JSON taśmy i `hit_frame` liczony od 0 (D40, tabele „od 1” opisać).
+Po co: spójność plików z decyzjami z 31.10.2026 (`DECYZJE.md` §2.18).
+Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
+Blokuje: nie.
+
+### Q-014 · od: kustosz (decyzje D36–D53) → do: mechanik · 2026-10-31
+Potrzeba: `mechaniki/00_przeglad_petla_gry.md`, `01_klepsydra_i_czas.md`: `GameState`/`MetaState`/`Stats`/`Data` → `Run`/`Meta`/`EffectSystem`+`StatLayer`/`DB` (D46, to dawne Q-011); `mechaniki/11_lata_kajdany_final.md`: „Krzywy Bęben” → „Krzywa Kość” (D48), akcje w przykładach `decide({type:…})` → `decide({id:…, params})` (D45); `mechaniki/15_hazard_i_ryzyko.md` §7: „Ruletka i Zakłady” oznaczyć jako wycofane / POZA_MVP (D49); pole `milestone` w schemacie `effects_catalog.json` (D47) i nazwy typów efektów (D44); `scripts/sim/` – runner i `bot_base.gd` Twoje, `bot_*.gd` Analityka (D50).
+Po co: spójność plików z decyzjami z 31.10.2026 (`DECYZJE.md` §2.18).
+Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
+Blokuje: nie.
+
+### Q-015 · od: kustosz (decyzje D36–D53) → do: analityk · 2026-10-31
+Potrzeba: `docs/agenci/Analityk – plan.md`: wzmianki o Ruletce i zakładach oznaczyć jako wycofane / POZA_MVP (D49; plik jest identyczny z `docs/zrodla/Analityk_plan.md`, zrodla zostaje bez zmian); boty strategii `scripts/sim/bots/bot_*.gd` piszesz Ty od M2, runner i `bot_base.gd` Mechanik (D50).
+Po co: spójność plików z decyzjami z 31.10.2026 (`DECYZJE.md` §2.18).
+Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
 Blokuje: nie.
 
 ## Zamknięte

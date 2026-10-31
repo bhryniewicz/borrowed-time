@@ -297,7 +297,40 @@ Autor przewrócił projekt: nowa paczka dokumentacji staje się kanonem, stary k
 | D32 | Nowa paczka = kanon; stary koncept do archiwum | **Nowa paczka dokumentacji jest kanonem.** Stary koncept (pułapki, 640×360, Ruletka, zakłady, Nawrócenie, M0–M9 starego planu) jest zarchiwizowany i nie obowiązuje. | Dokumenty: `docs/archiwum/stary_koncept_2026-10/` (STAN, KOLEJKA, DECYZJE, PLAN, KONCEPT, STYL, mechaniki, perki, briefy, grafika, balans, `design/`). Kod: gałąź git `archiwum/stary-koncept` (commit `0437c18`). Gałąź robocza pivotu: `pivot-dokumentacja`. |
 | D33 | Kod od zera, z odzyskiem | **Kod gry powstaje od zera według nowego M0**, z odzyskiem pasujących elementów ze starej gałęzi (Rng, Save, Settings, GUT, narzędzia `anim`/`ds_sync`, fonty itd.). | Lista kandydatów: `STAN.md` → „Odzysk ze starego kodu”. Każdy odzyskany element sprawdza się pod nowe zasady (17 tokenów, `EventBus`, `GameAPI`, 8 wymagań symulacji) i przechodzi przez M0. |
 | D34 | Commity i merge | **Commit na gałęzi kamienia po jego zamknięciu** (`m00-szkielet`, `m01-…`); **merge do `main` po akceptacji autora.** | **Zastępuje starą D-049 „bez commitów do MVP”** (archiwum). Notatka w pamięci Claude Code „bez commitów do MVP” jest nieaktualna. Zgodne z `CLAUDE.md` i `kamienie_milowe/00_przeglad.md`. |
-| D35 | Format danych | **Dane: `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/assets.json` + `.tres` dla definicji** (pułapki→maszyny, części, grzechy, perki, karty…). | **Zastępuje starą D-005 „żadnego JSON w `data/`”** (archiwum). Klasy `.tres` mają `_validate()`; harness sprawdza `.tres` i `.json`. |
+| D35 | Wzór statu | M1: `base × Π mult + Σ add` | `perki/00` §5.3 (D43) | **`(base + Σ add) × (1 + Σ pct) × Π layer`** |
+| Sygnatura `decide` | `decide(action_id, args)` (SLOWNIK §10) | `decide(action: Dictionary) -> Dictionary` (M0, D45) | **Dictionary** |
+| Akcja pomocników – klatki | 8 klatek / hit 4 (STYL §5.7) | taśmy: 10 klatek / hit 5 (D41) | **10 / 5** |
+| Folder drzewka Maszyny | `data/machine_tree/` (`perki/00`, `perki/02`) | `data/upgrade_nodes/` (D36) | **`upgrade_nodes`** |
+| Tryb krwi | `Settings.gore_full: bool` (`grafika/01`) | `Settings.blood_mode` full/reduced (D51) | **`blood_mode`** |
+| Ścieżki scen ekranów | `scenes/counter/` itd. (`grafika/01` §6) | `scenes/screens/<ekran>/` (D52) | **`scenes/screens/`** |
+| Krzywy Bęben | `mechaniki/11`, M9 | Krzywa Kość (`perki/03`, D48) | **Krzywa Kość** |
+| Animacje: gdzie opisane | `docs/grafika/animacje.md` (M0, M2) | `grafika/05_animacje.md` (D40) | **`05_animacje.md`** |
+| Format danych | **Dane: `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/assets.json` + `.tres` dla definicji** (pułapki→maszyny, części, grzechy, perki, karty…). | **Zastępuje starą D-005 „żadnego JSON w `data/`”** (archiwum). Klasy `.tres` mają `_validate()`; harness sprawdza `.tres` i `.json`. |
+
+### 2.18 Porządki po pivocie – 31.10.2026
+
+Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wariancie rekomendowanym (D36…D53 w kolejności propozycji). Poprawki w cudzych plikach: `KOLEJKA.md` Q-012…Q-018 (termin M0).
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D36 | Folder drzewka Maszyny (`P-001`) | **`data/upgrade_nodes/`** (nie `machine_tree`). | `perki/00`, `perki/02` do poprawy (projektant) |
+| D37 | `data/assets.json` (`P-002`) | **Plik współdzielony:** Grafik właściciel, Projektant tylko nowe id ze statusem `missing`, Animator wpisy animacji. | ZESPOL, `00_przeglad` §2; `perki/00` §3 zgodne |
+| D38 | Dane postaci (`P-003`) | **Liczby boon/bane pisze Projektant w `data/characters/`, klasę `CharacterDef` Mechanik.** | ZESPOL, `00_przeglad` §2, M11 |
+| D39 | Generator `gen_upgrade_nodes.py` (`P-004`) | **Reżyser tworzy narzędzie (`tools/data/`), Projektant je uruchamia.** | ZESPOL, M10 |
+| D40 | `hit_frame`, liczenie klatek, `animacje.md` (`P-005`) | **`data/assets.json` + meta `.tres`; w JSON klatki liczone od 0** (tabele w `05_animacje.md` od 1 – opisać); nie powstaje `docs/grafika/animacje.md`, rozszerzamy `grafika/05_animacje.md`. | M0, M2, `grafika/05` |
+| D41 | Akcja pomocników (`P-006`) | **Taśmy: 10 klatek, hit 5.** | `STYL_GRAFICZNY.md` §5.7 do poprawy (grafik/autor) |
+| D42 | Sekcja „Animacje” w systemie designu (`P-007`) | **Zostajemy przy sekcjach tematycznych**; ZESPOL i definicje agentów poprawić. | ZESPOL, `.claude/agents/animator.md` |
+| D43 | Wzór statu (`P-008`) | **`(base + Σ add) × (1 + Σ pct) × Π layer`** (`perki/00` §5.3). | M1 `StatLayer` |
+| D44 | Nazwy typów efektów (`P-009`) | **Ustala Mechanik w M0 przy zakładaniu `effects_catalog.json`** (razem z Projektantem) i ujednolica kamienie oraz `perki/00` §5.1. | M0, M5, M8 |
+| D45 | Sygnatura `decide` (`P-010`) | **`GameAPI.decide(action: Dictionary) -> Dictionary`** (wersja z M0; wynik `{ok, reason, result}`). | SLOWNIK §10 |
+| D46 | Stare nazwy autoloadów w `mechaniki/00` i `01` (`P-011`) | **Zamienić na `Run`, `Meta`, `EffectSystem`/`StatLayer`, `DB`.** | `mechaniki/00`, `01` (Mechanik, Q-011) |
+| D47 | Pole `milestone` w `effects_catalog.json` (`P-012`) | **Dodać do schematu w M0.** | M0 |
+| D48 | „Krzywy Bęben” / „Krzywa Kość” (`P-013`) | **„Krzywa Kość” wszędzie** (Bęben wycofany). | `mechaniki/11`, M9 |
+| D49 | Ruletka i zakłady w dokumentach (`P-014`) | **Oznaczyć jako wycofane / POZA_MVP i przepisać wzmianki.** | `mechaniki/15` §7, `Analityk – plan.md` |
+| D50 | Własność `scripts/sim/` (`P-015`) | **Runner i `bot_base.gd` – Mechanik; boty strategii `bot_*.gd` – Analityk (od M2).** | ZESPOL, `00_przeglad` §2, M13 |
+| D51 | Tryb krwi (`P-016`) | **`Settings.blood_mode` (full/reduced).** | `grafika/01` do poprawy |
+| D52 | Ścieżki scen ekranów (`P-017`) | **`scenes/screens/<ekran>/`.** | `grafika/01` §6, M11 |
+| D53 | NinePatch (`P-018`) | **Rozmiar ustala Grafik w M0 przy Theme**; M0 i `grafika/01` zgodnie. | M0, `grafika/01` |
 
 ---
 
@@ -374,6 +407,7 @@ Autor przewrócił projekt: nowa paczka dokumentacji staje się kanonem, stary k
 | 2026-10-28 | Pierwsza wersja kanonu: zebrane wszystkie decyzje z 11 dokumentów i rozmów (21–28.10.2026), rozstrzygnięte sprzeczności. | Claude (dla autora) |
 | 2026-10-29 | Sekcja 2.16: 40 decyzji autora (odpowiedzi na PYTANIA_DO_AUTORA.md). Największe: tylko Złom (bez Mechanizmu), tier I bez części, ±10 w Próbie, cele schematów 15/30, oferta tier II darmowa, Pieczęć 5 lat, Ruletka o lata i demo poza MVP, drzewko Maszyny z nowymi statami i wykładniczymi cenami, ekran wyboru Paktu. | Claude (dla autora) |
 | 2026-10-31 | Pivot: plik jest teraz kanonem i dziennikiem w jednym (nagłówek-notka); sekcja 2.17 (D32–D35: nowa paczka = kanon, kod od zera z odzyskiem, commit per kamień, JSON + `.tres`); trzy wiersze w sekcji 3; nowa sekcja 7 „Propozycje”; odwołania `decyzje.md` → `DECYZJE.md` w całym `docs/`. | Kustosz (na polecenie autora) |
+| 2026-10-31 | Sekcja 2.18 (D36–D53: autor przyjął P-001…P-018); wiersze w sekcji 3; statusy w §7 „przyjęta → Dxx”. | Kustosz (na polecenie autora) |
 
 ---
 
@@ -391,113 +425,113 @@ Dotyczy: pliki / mechaniki / kamienie
 Status: otwarta | zatwierdzona (→ D-nr) | odrzucona | zastąpiona
 ```
 
-Poniżej propozycje zebrane przy pivocie (rozjazdy w paczce). Żadna nie jest decyzją.
+Propozycje zebrane przy pivocie (rozjazdy w paczce) zostały przyjęte przez autora 31.10.2026 (D36–D53, sekcja 2.18); zostają tu jako zapis uzasadnień.
 
 ### P-001 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Folder drzewka Maszyny
 Propozycja: `perki/00_zasady_projektowania_perkow.md` i `perki/02_drzewko_maszyny.md` mówią `data/machine_tree/`; `agenci/ZESPOL.md` i `kamienie_milowe/00_przeglad.md` – `data/upgrade_nodes/`.
 Opcje: A) `data/upgrade_nodes/` B) `data/machine_tree/` (rekomendacja: A, zgodnie z 00_przeglad; poprawić `perki/00`, `perki/02`)
 Dotyczy: perki/00, perki/02, ZESPOL, 00_przeglad, M10
-Status: otwarta
+Status: przyjęta → D36 (31.10.2026)
 
 ### P-002 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Kto dopisuje do `data/assets.json`
 Propozycja: Grafik jest właścicielem; `perki/00` §3 każe projektantowi dopisywać wpisy `missing`; Animator dopisuje wpisy animacji.
 Opcje: A) plik współdzielony: Grafik właściciel, Projektant tylko nowe id ze statusem `missing`, Animator wpisy animacji B) tylko Grafik (rekomendacja: A)
 Dotyczy: ZESPOL (własność plików), perki/00 §3
-Status: otwarta
+Status: przyjęta → D37 (31.10.2026)
 
 ### P-003 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Dane postaci: `data/characters/`
 Propozycja: ZESPOL daje `data/characters/` Mechanikowi, M11 mówi „projektant: 5 postaci jako dane”.
 Opcje: A) liczby boon/bane pisze Projektant w `data/characters/`, klasę `CharacterDef` Mechanik B) wszystko Mechanik (rekomendacja: A)
 Dotyczy: ZESPOL, M11
-Status: otwarta
+Status: przyjęta → D38 (31.10.2026)
 
 ### P-004 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Generator `tools/data/gen_upgrade_nodes.py`
 Propozycja: M10 przypisuje go projektantowi, ale `tools/` należy do Reżysera.
 Opcje: A) Reżyser tworzy narzędzie, Projektant je uruchamia B) Projektant dostaje wyjątek we własności (rekomendacja: A)
 Dotyczy: M10, ZESPOL
-Status: otwarta
+Status: przyjęta → D39 (31.10.2026)
 
 ### P-005 · 2026-10-31 · kustosz (zebrane z raportów agentów) · `hit_frame` i liczenie klatek animacji
 Propozycja: `grafika/05_animacje.md` §12 → `data/anim/<rzecz>.json`; M0 → meta `.tres`; Animator przyjął `data/assets.json` + meta `.tres`. Tabele w 05 liczą klatki od 1, `anim.py` od 0.
 Opcje: A) `assets.json` + meta `.tres`, w JSON liczenie od 0 (tabele w 05 opisać „od 1”) B) `data/anim/*.json` (rekomendacja: A)
 Dotyczy: grafika/05, M0, `tools/art/anim.py`
 Dodatkowo: M0:147 i M2:159 odwołują się do `docs/grafika/animacje.md`, a istnieje `grafika/05_animacje.md` (rekomendacja: rozszerzać `05_animacje.md`, bez nowego pliku).
-Status: otwarta
+Status: przyjęta → D40 (31.10.2026)
 
 ### P-006 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Akcja pomocników: 8 czy 10 klatek
 Propozycja: `STYL_GRAFICZNY.md` §5.7: 8 klatek / hit 4; taśmy i `grafika/05_animacje.md`: 10 klatek / hit 5.
 Opcje: A) taśmy (10 klatek, hit 5) B) STYL (8/4) (rekomendacja: A; poprawić STYL – to plik autora)
 Dotyczy: STYL §5.7, grafika/05, assets
-Status: otwarta
+Status: przyjęta → D41 (31.10.2026)
 
 ### P-007 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sekcja „Animacje” w systemie designu
 Propozycja: Sekcja nie istnieje; animacje są opisane w sekcjach tematycznych. ZESPOL i definicje agentów zakładają osobną sekcję/grupę Animations.
 Opcje: A) zostać przy sekcjach tematycznych i poprawić ZESPOL oraz definicje agentów B) założyć osobną sekcję (rekomendacja: A)
 Dotyczy: ZESPOL, `.claude/agents/animator.md`, grafik
-Status: otwarta
+Status: przyjęta → D42 (31.10.2026)
 
 ### P-008 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Wzór statu
 Propozycja: M1: `base × Π mult + Σ add`; `perki/00` §5.3: `(base + Σ add) × (1 + Σ pct) × Π layer`.
 Opcje: A) wzór z `perki/00` §5.3 B) wzór z M1 (rekomendacja: A; poprawić M1)
 Dotyczy: M1, perki/00 §5.3, `StatLayer`
-Status: otwarta
+Status: przyjęta → D43 (31.10.2026)
 
 ### P-009 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Nazwy typów efektów
 Propozycja: Kamienie: `stat_mod`, `add_sand_instant`, `event_hook`; `perki/00` §5.1: `add`, `mult`, `timed`, `trigger`.
 Opcje: A) ustala Mechanik w M0 przy zakładaniu `effects_catalog.json` (razem z Projektantem) i poprawia drugą stronę B) wybrać jeden zestaw teraz (rekomendacja: A)
 Dotyczy: M0, M5, M8, perki/00 §5.1
-Status: otwarta
+Status: przyjęta → D44 (31.10.2026)
 
 ### P-010 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sygnatura `GameAPI.decide`
 Propozycja: `SLOWNIK.md` §10: `decide(action_id, args)`; M0: `decide(action: Dictionary)`.
 Opcje: A) wersja z M0, SLOWNIK do poprawy B) wersja ze SLOWNIKA (rekomendacja: A)
 Dotyczy: SLOWNIK §10, M0, CLAUDE.md
-Status: otwarta
+Status: przyjęta → D45 (31.10.2026)
 
 ### P-011 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Stare nazwy autoloadów w `mechaniki/00` i `01`
 Propozycja: Występują `GameState`, `MetaState`, `Stats`, `Data` – nazwy zakazane w SLOWNIK §11.
 Opcje: A) zamienić na `Run`, `Meta`, `EffectSystem`/`StatLayer`, `DB` (rekomendacja: A; plik Mechanika – prośba Q-011 w KOLEJKA)
 Dotyczy: mechaniki/00, mechaniki/01, SLOWNIK §11
-Status: otwarta
+Status: przyjęta → D46 (31.10.2026)
 
 ### P-012 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Pole `milestone` w `effects_catalog.json`
 Propozycja: Mechanik dodał pole do schematu, M0 go nie ma.
 Opcje: A) dodać do schematu w M0 B) pominąć (rekomendacja: A)
 Dotyczy: M0, effects_catalog
-Status: otwarta
+Status: przyjęta → D47 (31.10.2026)
 
 ### P-013 · 2026-10-31 · kustosz (zebrane z raportów agentów) · „Krzywy Bęben” czy „Krzywa Kość”
 Propozycja: `mechaniki/11` i M9: Krzywy Bęben; `perki/03`: Krzywa Kość (Bęben wycofany z ekranem Hazard).
 Opcje: A) Krzywa Kość wszędzie B) Krzywy Bęben (rekomendacja: A)
 Dotyczy: mechaniki/11, M9, perki/03
-Status: otwarta
+Status: przyjęta → D48 (31.10.2026)
 
 ### P-014 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Ruletka i zakłady w dokumentach
 Propozycja: `mechaniki/15` §7 i `agenci/Analityk – plan.md` nadal opisują Ruletkę i zakłady.
 Opcje: A) oznaczyć jako wycofane / POZA_MVP i przepisać wzmianki (plan Analityka: autor lub Reżyser; kopia w `zrodla/` zostaje) B) zostawić (rekomendacja: A)
 Dotyczy: mechaniki/15 §7, Analityk – plan.md
-Status: otwarta
+Status: przyjęta → D49 (31.10.2026)
 
 ### P-015 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Własność `scripts/sim/`
 Propozycja: ZESPOL i `00_przeglad` §2 dają `scripts/sim/` Mechanikowi, M13 §5/§13 każe Analitykowi pisać boty w GDScript.
 Opcje: A) runner i `bot_base.gd` – Mechanik; boty strategii `bot_*.gd` – Analityk (od M2), bo to narzędzie pomiarowe, nie logika gry B) całość Mechanik (rekomendacja: A)
 Dotyczy: ZESPOL, 00_przeglad §2, M13
-Status: otwarta
+Status: przyjęta → D50 (31.10.2026)
 
 ### P-016 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Tryb krwi w `Settings`
 Propozycja: `grafika/01_przeniesienie_do_godota.md` używa `Settings.gore_full: bool`, a `00_przeglad`, M0 i `mechaniki/13` – `Settings.blood_mode` (full/reduced).
 Opcje: A) `blood_mode` (full/reduced) B) `gore_full` (rekomendacja: A; poprawić grafika/01)
 Dotyczy: grafika/01, 00_przeglad, M0, mechaniki/13
-Status: otwarta
+Status: przyjęta → D51 (31.10.2026)
 
 ### P-017 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Ścieżki scen ekranów
 Propozycja: `grafika/01` §6 podaje `scenes/counter/` itd.; `00_przeglad` §3.1 – `scenes/screens/<ekran>/`.
 Opcje: A) `scenes/screens/<ekran>/` B) osobne foldery per ekran (rekomendacja: A)
 Dotyczy: grafika/01 §6, 00_przeglad §3.1
-Status: otwarta
+Status: przyjęta → D52 (31.10.2026)
 
 ### P-018 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Rozmiar NinePatch
 Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
 Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
 Dotyczy: M0, grafika/01, Theme
-Status: otwarta
+Status: przyjęta → D53 (31.10.2026)

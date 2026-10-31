@@ -71,7 +71,7 @@ Nie odzyskujemy: `data/traps`, `data/sins` (stare schematy danych), sceny `scene
 
 - Brak kodu zgodnego z nowym kanonem (to zadanie M0).
 - `.claude/agents` i `skills` przepisane pod nowy kanon (31.10); do zrobienia w M0 zostają hook `on_edit.py` i `.claude/settings.json` (Q-001).
-- Rozjazdy w paczce czekają na decyzje autora: `DECYZJE.md` §7 (P-001…P-018).
+- Rozjazdy w paczce rozstrzygnięte (D36–D53, `DECYZJE.md` §2.18); poprawki w plikach innych domen: `KOLEJKA.md` Q-012…Q-015 (termin M0).
 - Brak `docs/mechaniki/API.md`, `ARCHITEKTURA.md`, `data/stats.json`, `data/effects_catalog.json`, `data/assets.json` (powstają w M0).
 - Harness nie obejmuje jeszcze nowych kontroli (Q-001).
 - Niespójności dokumentów znalezione przy pivocie: lista w raporcie Kustosza (przekazana Reżyserowi) – po decyzjach autora trafią do `DECYZJE.md`.

@@ -248,7 +248,7 @@ Każdy sygnał ma odpowiednik w dzienniku `events.jsonl` (`t`, `event`, `payload
 
 ## 10. GameAPI (interfejs decyzji – to samo dla gracza, pomocników i botów)
 
-`GameAPI.available_actions() -> Array[Action]` (każda: `id`, `args`, `cost`, `enabled`, `reason`) i `GameAPI.decide(action_id, args)`. Akcje:
+`GameAPI.available_actions() -> Array[Action]` (każda: `id`, `args`, `cost`, `enabled`, `reason`) i `GameAPI.decide(action: Dictionary) -> Dictionary` (`{id, params}` → `{ok, reason, result}`; D45). Akcje (`id` + `params`):
 
 `place_victim(victim_id, machine_id)`, `buy_machine(machine_id, spot?)`, `dismantle_machine(machine_id)`, `install_crystal(machine_id, crystal_id)`,
 `survivor_choice(survivor_id, choir|alembic|recruit, class?)`, `recruit_from_choir(member_id, class)`, `hire_helper(class)`, `assign_helper(helper_id, machine_id)`,

@@ -27,12 +27,13 @@ Własność plików (uzupełnienie do `../agenci/ZESPOL.md` pod nową architektu
 
 | Ścieżka | Właściciel |
 | --- | --- |
-| `scripts/autoload/`, `scripts/systems/`, `scripts/resources/`, `scripts/sim/`, `scenes/game/`, `tests/`, `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/machines/`, `data/crystals/`, `data/parts/`, `data/sins/`, `data/victims/`, `data/helpers/`, `data/rooms/`, `data/characters/`, `docs/mechaniki/` | mechanik |
-| `data/perks/`, `data/fate_cards/`, `data/envelopes/`, `data/upgrade_nodes/`, `data/shackles/`, `data/schematics/` (treść celów i ceny), wiersze `PERK_*`, `CARD_*`, `NODE_*`, `SHACKLE_*`, `SCHEM_*` w `locale/strings.csv`, `docs/perki/` | projektant perków |
-| `assets/`, `art/`, `scenes/ui/`, `scenes/cellar/`, `scenes/screens/`, `scripts/ui/`, `shaders/`, `assets/theme/`, `data/assets.json`, `docs/grafika/`, system designu | grafik |
+| `scripts/autoload/`, `scripts/systems/`, `scripts/resources/`, `scripts/sim/` (runner, `bot_base.gd`), `scenes/game/`, `tests/`, `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/machines/`, `data/crystals/`, `data/parts/`, `data/sins/`, `data/victims/`, `data/helpers/`, `data/rooms/`, `docs/mechaniki/`, klasa `CharacterDef` | mechanik |
+| `data/perks/`, `data/fate_cards/`, `data/envelopes/`, `data/upgrade_nodes/`, `data/shackles/`, `data/pacts/`, `data/characters/` (liczby boon/bane), `data/schematics/` (treść celów i ceny), nowe id `missing` w `data/assets.json`, wiersze `PERK_*`, `CARD_*`, `ENV_*`, `NODE_*`, `SHACKLE_*`, `PACT_*`, `SCHEM_*` w `locale/strings.csv`, `docs/perki/` | projektant perków |
+| `assets/`, `art/`, `scenes/ui/`, `scenes/cellar/`, `scenes/screens/`, `scripts/ui/`, `shaders/`, `assets/theme/`, `data/assets.json` (właściciel; Projektant dopisuje tylko nowe id `missing`, Animator wpisy animacji), `docs/grafika/`, system designu | grafik |
 | `assets/anim/`, `art/anim/`, pliki `SpriteFrames` `*.tres` w `assets/anim/`, sekcja Animacje systemu designu | animator |
 | `docs/STAN.md`, `docs/KOLEJKA.md`, `docs/DECYZJE.md`, `docs/SLOWNIK.md`, `docs/briefy/` | kustosz |
-| `tools/sim/`, `sim/`, `docs/balans/` | analityk |
+| `tools/sim/`, `sim/`, `docs/balans/`, `scripts/sim/bots/bot_*.gd` | analityk |
+| `tools/data/gen_upgrade_nodes.py` (tworzy; Projektant uruchamia) | reżyser |
 | `tools/harness/`, `.claude/` | tylko za zgodą autora |
 | nic (tylko czyta) | recenzent |
 

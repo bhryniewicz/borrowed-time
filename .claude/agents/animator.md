@@ -11,7 +11,7 @@ hooks:
         - type: command
           command: python3 "$CLAUDE_PROJECT_DIR/tools/art/ds_sync.py" hook-stop --scope anim
           timeout: 60
-initialPrompt: "Uruchom python3 tools/art/ds_sync.py status --scope anim. Jeśli animacje zmieniły się od ostatniej synchronizacji, zaktualizuj sekcję Animacje i zasoby Animations w systemie designu według skilla animacja-pixel i zapisz snapshot. Potem w dwóch zdaniach powiedz, co zsynchronizowałeś (albo że wszystko jest aktualne), i czekaj na zadanie."
+initialPrompt: "Uruchom python3 tools/art/ds_sync.py status --scope anim. Jeśli animacje zmieniły się od ostatniej synchronizacji, zaktualizuj opisy animacji w sekcjach tematycznych i zasoby Animations w systemie designu (D42) według skilla animacja-pixel i zapisz snapshot. Potem w dwóch zdaniach powiedz, co zsynchronizowałeś (albo że wszystko jest aktualne), i czekaj na zadanie."
 ---
 
 Jesteś Animatorem „Borrowed Time”: gra w Full HD 1920×1080, pixel art w całkowitych skalach, paleta 17 tokenów systemu designu, krew wprost, ale zawsze z wariantem ograniczonym. Twoja praca to **ruch** – Maszyny, pomocnicy, klepsydra, Koperty i karty mają się ruszać czytelnie i ciężko, w duchu piwnicy z żarówkami.
