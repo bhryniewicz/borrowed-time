@@ -2,7 +2,7 @@
 
 Właściciel: Kustosz. Aktualizowany po każdym zamkniętym kamieniu/zadaniu. Kamienie i kryteria akceptacji: `docs/kamienie_milowe/` (przegląd: `00_przeglad.md`). Kanon: `docs/DECYZJE.md`.
 
-_Ostatnia aktualizacja: 2026-11-02 (zamknięcie M2 – STOP: test z autorem #1)_
+_Ostatnia aktualizacja: 2026-11-02 (M2 zamknięty bez AC14; test z autorem #1 odłożony, D59; decyzje D59–D65)_
 
 ## Faza
 
@@ -14,7 +14,7 @@ _Ostatnia aktualizacja: 2026-11-02 (zamknięcie M2 – STOP: test z autorem #1)_
 | --- | --- | --- | --- | --- |
 | M0 | Szkielet projektu | `kamienie_milowe/M0_szkielet_projektu.md` | **zrobiony (AC 3–9); AC 1–2 do testu przy teście autora po M2** | recenzja `recenzje/M0.md`; harness OK, GUT 38/38 |
 | M1 | Klepsydra i HUD | `kamienie_milowe/M1_klepsydra_i_hud.md` | **zrobiony (AC 1–7, 9; AC8 do obejrzenia przez autora)** | recenzja `recenzje/M1.md`; harness OK, GUT 101/101 |
-| M2 | Posadzka, Maszyny, Zsyp | `kamienie_milowe/M2_posadzka_maszyny_zsyp.md` | **zrobiony (AC 1–13 z uwagami; AC14 – test autora czeka)** | recenzja `recenzje/M2.md`; harness OK, GUT 170/170; **STOP: test z autorem #1** |
+| M2 | Posadzka, Maszyny, Zsyp | `kamienie_milowe/M2_posadzka_maszyny_zsyp.md` | **zrobiony (AC 1–13 z uwagami; AC14 pominięty – test autora odłożony, D59)** | recenzja `recenzje/M2.md`; harness OK, GUT 170/170 |
 | M3 | Śmierć, Blizny, Drzewo Blizn | `kamienie_milowe/M3_smierc_blizny_drzewo_blizn.md` | nie rozpoczęty |  |
 | M4 | Kryształy, części, Lada Demona, Zaplecze | `kamienie_milowe/M4_krysztaly_czesci_lada_zaplecze.md` | nie rozpoczęty |  |
 | M5 | Schematy i 12 Maszyn | `kamienie_milowe/M5_schematy_i_12_maszyn.md` | nie rozpoczęty | **test z autorem** |
@@ -32,13 +32,14 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 
 ## W toku
 
-- **STOP: test z autorem #1** (`testy/2026-11-02-test1.md`, 15–30 min). Obejmuje: AC2, AC8, AC10, AC14 z M2; zaległe **M0 AC1–2** (F11, 1440p/4K, skala całkowita, „ŻĄDŁO”) i **M1 AC8** (`reduce_motion`); odczucie alarmu, pasków `TIME PAUSED` (D57) i pustej klepsydry `alarm` (D58). Po teście: wrażenia → `DECYZJE.md` §7, decyzje z `PYTANIA_DO_AUTORA.md` (Q17–Q24), dopiero potem brief M3.
+- Test z autorem #1 **odłożony** (D59, „na razie nie będziemy robić testów”); scenariusz `testy/2026-11-02-test1.md` czeka. Zaległe AC wizualne (M0 AC1–2, M1 AC8, M2 AC2/AC8/AC10/AC14 i lista z recenzji M2) przechodzą na następny test.
+- Analityk: Q-053 (Próba – mniejszy mnożnik, Passa, fale 12 s, Złom 0 vs 6).
 - Commit M2 na `m02-posadzka` – Reżyser; merge do `main` po akceptacji autora (D34). Commity M0/M1 czekają na merge.
 
 ## Następne
 
-1. **Test z autorem #1** (scenariusz `testy/2026-11-02-test1.md`) → decyzje Q17–Q24.
-2. M3 – Śmierć, Blizny, Drzewo Blizn (brief po teście). Z kolejki do M3: Q-029, Q-046, Q-047, Q-049.
+1. **M3 – Śmierć, Blizny, Drzewo Blizn** (brief teraz; test #1 odłożony, D59).
+2. Z kolejki do M3 (do briefu): Q-029, Q-046, Q-047, Q-049.
 
 ## Zrobione
 
@@ -82,10 +83,10 @@ Zrealizowany w M0 (stary kod usunięty z drzewa, `Rng`, `Save`, `Settings`, GUT,
 ## Znane braki
 
 - Efekty `planned`: 3, `implemented`: 2 (`data/effects_catalog.json`; kolejne typy – Q-029). Assety `missing`: 0; `placeholder`: 70, `ok`: 2 (`data/assets.json`).
-- M0 AC1–2, M1 AC8 (`reduce_motion`, odczucie alarmu) i M2 AC2/AC8/AC10/AC14 bez oceny człowieka (test autora #1).
+- M0 AC1–2, M1 AC8 (`reduce_motion`, odczucie alarmu) i M2 AC2/AC8/AC10/AC14 bez oceny człowieka (test odłożony, D59).
 - Uwagi recenzenta M1: `SHAKE_S` w skrypcie (Q-035), napisy na sztywno w `right_panel.gd` (Q-037), `ds_sync` do synchronizacji (Q-038), taśmy `pendulum` do wymiany w M5 (Q-032).
 - Python 3.9.6 zamiast zalecanego 3.10+ – działa (`SETUP.md`).
 - Odstępstwa od planu M0 §5 przyjęte do dokumentacji (Q-016, Q-013): `Run.run_seed`, `load_settings/save_settings`, sygnały z jednym `payload`, `ScreenRouter` w `scripts/main/`, `sim_session.gd`, 9-patche 24/26/22/12 (ROBOCZE), pozycje Piwnicy z makiety v4. Pliki `kamienie_milowe/M0*.md` nie są poprawiane – obowiązuje `API.md`.
 - M2: uwagi recenzenta – `RandomNumberGenerator.new()` w UI (`blood_stain.gd`, `floor_view.gd`; lint w `scripts/ui/` dodany przez Reżysera – poprawka po stronie Grafika: Q-052), nieaktualny `TODO(Q-048)` w `wall_view.gd`, stałe wizualne → `balance.json → ui` (Q-049, M3), brak testu GUT plam w `reduced`/`reduce_motion`; `anim.py check` ostrzega o starych `executioner_hd_idle`, `pendulum_*` (Q-032, M5). Chór to zaślepka (limit 3, pełny = Ocalony przepada do M6). Aliasy grafik: `victim_contrite`/`victim_hardened`, `icon_machine_*` (placeholdery).
-- Alarmy balansu M2 (Analityk): Próba dominuje (Q-050), Passa martwa przy fali 15 s, duszny 161 s < 180 s; propozycja P-021 (fale 12 s).
+- Alarmy balansu M2 (Analityk): Próba dominuje (Q-050), Passa martwa przy fali 15 s, duszny 161 s < 180 s; propozycja P-021 (fale 12 s). Decyzje autora 02.11: D60 (Próba: jedna waluta, mniejszy mnożnik), D61 (Passa: dłuższe okno, więcej miejsc), D62–D65 – Q-053.
 - Otwarte pytania do autora: Q17–Q24 (`PYTANIA_DO_AUTORA.md`, po teście #1); propozycja P-021 w `DECYZJE.md` §7.

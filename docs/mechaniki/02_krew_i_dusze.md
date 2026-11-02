@@ -38,7 +38,7 @@ W życiu są dwie waluty: **Krew** (`blood`) – „teraz”, z zabijania (Wyrok
 | Zatwardziały | 20 Krwi | **nic** | 40 Krwi | **nic** |
 | Skruszony | **nic** | 20 Dusz | **nic** | 40 Dusz |
 
-„Nic” = zero waluty, **bez Trofeum, bez Ocalonego**, bez postępu celu schematu? – **ROBOCZE: cel schematu („przetwórz N ofiar rodziną”) liczy się**, bo cykl Maszyny się odbył (zgłoszone w KOLEJKA). Cykl mija normalnie. **+1 s za zabójstwo zostaje** (zasada zabójstwa, nie łupu). Passa: zabójstwo liczy się do Passy (stopień rośnie), choć Krwi nie ma. Nad Maszyną szare `+0` z przekreśloną ikoną.
+„Nic” = zero waluty, **bez Trofeum, bez Ocalonego**, bez postępu celu schematu? – **ROBOCZE: cel schematu („przetwórz N ofiar rodziną”) liczy się**, bo cykl Maszyny się odbył (zgłoszone w KOLEJKA). Cykl mija normalnie. **+1 s za zabójstwo zostaje** (zasada zabójstwa, nie łupu). Passa: **zabójstwo bez Krwi nie zmienia Passy** – nie podnosi stopnia, nie resetuje jej i nie odświeża okna (decyzja autora 02.11.2026, Q20 = B). Nad Maszyną szare `+0` z przekreśloną ikoną.
 
 ### 2.3 Ile bierze Maszyna (K1)
 
@@ -57,7 +57,7 @@ base = victim.blood (lub souls)                       # z Ciężaru, już po mno
 × (1 + Σ premii procentowych)                         # JEDNA suma: sin_match 0,5 + garnet 0,5 + hooks 0,05·n + executioner 0,15
                                                       #   + butcher_hook 0,5 + full_hands 0,25 + veil 0,10 + richer_damned 0,2
                                                       #   + streak 0,05·stopień (tylko Krew) − dry_veins 0,25 …
-→ zaokrąglenie do wielokrotności 5 w górę (round_up_5)
+→ zaokrąglenie do najbliższej wielokrotności 5, połówki w górę (round_nearest_5; decyzja autora 02.11.2026, Q19 = A)
 ```
 
 **ROBOCZE (zgłoszone):** Passa wchodzi do **tej samej sumy** co Haki, Kat i Granat (Kolejka §7: „Premia sumuje się z innymi premiami procentowymi do Krwi (Passa, Kat, Granat)”), więc max Passy +100% i 5 Haków +25% dają razem ×2,25, nie ×2,5. Mnożnik Zsypu (Tłum × Sito) i postęp życia (1,25^⌊life_time_s/300⌋) są wliczone w `base` już przy spadnięciu ofiary, żeby plakietka pokazywała dokładnie to, co wypłaci Maszyna (F9). Symulator sprawdzi.
@@ -70,6 +70,7 @@ base = victim.blood (lub souls)                       # z Ciężaru, już po mno
 | Stopień | **+5% Krwi** |
 | Max | **20 stopni = +100%** |
 | Wygaśnięcie | 4 s bez zabójstwa → 0 (Ucho z Kaplicy: 3 s) |
+| Zła waluta | zabójstwo bez Krwi (Skruszony w Wyroku / przegranej Próbie, `+0` ⊘) **nie zmienia Passy** – ani nie podnosi, ani nie resetuje, ani nie odświeża okna (decyzja autora 02.11.2026) |
 | Gorąca Passa (karta) | przez 0:30 nie wygasa, dalej rośnie |
 | Krzepnięcie (karta/klauzula) | natychmiast 0 |
 | Krwawa Godzina | Passa na max (20) nieprzerwanie przez 30 s → **+1 rok**, raz na 3 min |
@@ -150,7 +151,7 @@ Krew jest na starcie ok. 25% szybsza i tańsza w piasku (0:15 vs 0:20); Dusze na
 
 ## 3. Przypadki brzegowe i interakcje
 
-- **Zaokrąglanie:** każdy pojedynczy łup zaokrąglany w górę do 5 **po** wszystkich mnożnikach; Chór i Lichwiarz zaokrąglane do 5 w dół (min 5). Ceny procentowe (Upust, Danina) w górę do 5.
+- **Zaokrąglanie:** każdy pojedynczy łup zaokrąglany do najbliższej 5 (połówki w górę, 5 × 1,05 = 5,25 → 5; decyzja autora 02.11.2026) **po** wszystkich mnożnikach; Chór i Lichwiarz zaokrąglane do 5 w dół (min 5). Ceny procentowe (Upust, Danina) w górę do 5.
 - **Seria:** każda ofiara wyceniana osobno (własny Ciężar, grzech), sumowana po zaokrągleniu; Passa rośnie o liczbę zabitych (3 naraz = +3 stopnie).
 - **Niewinny w Wyroku:** 60 Krwi, na Wadze liczy się **podwójnie** (120 do udziału Krwi) – Krew i Dusze 2.1; Trofeum zwykłe wg tieru.
 - **Szczególny w Pokucie:** 30 Dusz + zwykły Ocalony wg tieru? **Nie** – Szczególny po przeżyciu (Pokuta lub Próba) zawsze zostaje Ocalonym (specjalny, czeka 30 s – P1). ROBOCZE: Pokuta tier I też daje Szczególnego jako Ocalonego (inaczej efekt Chóru byłby nieosiągalny bez Próby).
@@ -254,8 +255,8 @@ Krew jest na starcie ok. 25% szybsza i tańsza w piasku (0:15 vs 0:20); Dusze na
 ### 10.1 Reguły dla kodu (`ResolveSystem`, `StreakSystem`, `RunProfile`, `Run.earn/spend`)
 
 1. Łup (jedno miejsce: `ResolveSystem._blood/_souls`): `round_currency(wycena × rodzina (Próba stat trial_loot_mult 2,0; Wyrok/Pokuta 1) × def.loot_mult × (1 + Σ premii) × blood_mult [× blood_mult_verdict w Wyroku])`; Dusze analogicznie z `souls_mult [× souls_mult_penance]`. Σ premii = Grzech (`sin_match_bonus_pct` 0,5, tylko tag Grzech – M5) + Passa (`streak.step × stopień`, tylko Krew) – **jedna suma** (§2.3). Wynik > 0 nie schodzi poniżej `resolve.min_loot` (5).
-2. **Zaokrąglenie** (`ResolveSystem.round_currency`, jedyne w kodzie): do `resolve.round_to` (5), tryb `resolve.round_mode` = **`nearest`** (połówki w górę) – wg kamienia M2 §7 i ryzyka §14 („5 × 1,05 = 5,25 → 5”). §2.3 tego pliku mówi „w górę” – rozjazd, ROBOCZE, Q-042; Analityk może porównać (`--override=resolve.round_mode=up`).
-3. Zła waluta (`only` ≠ waluta wyniku): łup 0, bez rzutu Trofeum/Ocalonego, `reason: wrong_currency`; zabójstwo nadal: `kills + 1`, `Hourglass.kill_bonus()` (+1 s, limit 15/min), **Passa rośnie** (§2.2; kamień M2 §7 pomija `on_kill` – rozstrzygnięte wg tego pliku i K2 „zabójstwo”, Q-042).
+2. **Zaokrąglenie** (`ResolveSystem.round_currency`, jedyne w kodzie): do `resolve.round_to` (5), tryb `resolve.round_mode` = **`nearest`** (połówki w górę) – **decyzja autora 02.11.2026 (Q19 = A, Q-042 e)**, „5 × 1,05 = 5,25 → 5”. Tryby `up`/`down` zostają w kodzie tylko do porównań (`--override=resolve.round_mode=up`).
+3. Zła waluta (`only` ≠ waluta wyniku): łup 0, bez rzutu Trofeum/Ocalonego, `reason: wrong_currency`; zabójstwo nadal: `kills + 1`, `Hourglass.kill_bonus()` (+1 s, limit 15/min), profil `kill`; **Passa bez zmian** – `StreakSystem.on_kill()` nie jest wołane: stopień nie rośnie, nie spada, `last_kill_tick` się nie przesuwa (okno liczy się dalej od ostatniego zabójstwa z Krwią), brak `streak_changed` (decyzja autora 02.11.2026, Q20 = B, Q-042 d). Zabity w Próbie Skruszony – to samo. Pokuta i ocalenie nigdy nie ruszają Passy (tylko Krew).
 4. Passa: zabójstwo w ≤ `streak_window_s` (4 s czasu życia, stoi w pauzie) od poprzedniego → +1 stopień (max `streak.max_level` 20); pierwsze zabójstwo serii = stopień 0; > 4 s bez zabójstwa → 0 (`streak_changed {reason: expired}`). **Premia liczona przed podniesieniem** (ROBOCZE, kamień M2 §7): 3 zabójstwa w oknie → `STREAK ×1.10`, łup 3. zabójstwa z ×1,05.
 5. Trofeum / Ocalony: rzut `Rng.roll(&"loot", (def.trophy_chance + trophy_chance_add) / 100)` tylko gdy szansa > 0 i łup nie jest „nic”; Ocalony przycięty do `survivor_chance_cap` 0,9. M2: Trofeum → `Run.trophies_pending + 1` (`trophy_dropped`), Ocalony → Chór-zaślepka (`survivor_appeared {to}`; max `survivors.choir_slots_start` 3 – P2; pełny Chór = `to: none`, Ocalony przepada – ROBOCZE do M6).
 6. Chór-zaślepka (`SurvivorSystem.tick`): co `survivors.choir_every_s` (20 s czasu życia, wspólny zegar od startu) `Run.earn(&"souls", choir_income 5 × choir_count, &"choir")`.
@@ -265,8 +266,8 @@ Krew jest na starcie ok. 25% szybsza i tańsza w piasku (0:15 vs 0:20); Dusze na
 
 ### 10.2 Kontrakty (M2)
 
-`balance.json → resolve {trial_mult 2.0, sin_match_loot 0.5, sin_match_trial_pts 20, trial_survive_min 0.05, trial_survive_cap 0.95, survivor_chance_cap 0.9, round_to 5, round_mode nearest, min_loot 5}`, `streak {window_s 4, step 0.05, max_level 20}`, `survivors {choir_income 5, choir_every_s 20, choir_slots_start 3}`, `profile {scales_threshold 0.65}`. Staty: `blood_mult`, `blood_mult_verdict`, `souls_mult`, `souls_mult_penance`, `trial_loot_mult`, `sin_match_bonus_pct`, `streak_window_s`. Zdarzenia: `victim_died`, `victim_spared`, `trial_resolved`, `trophy_dropped`, `survivor_appeared`, `streak_changed`, `currency_changed`, `scales_changed`. Samouczek: `FIRST_LOOT` (`currency_changed {source: machine}`), `FIRST_TRIAL_RESULT`, `FIRST_STREAK` (`streak_changed {level: 3}`).
+`balance.json → resolve {trial_mult 2.0, sin_match_loot 0.5, sin_match_trial_pts 20, trial_survive_min 0.05, trial_survive_cap 0.95, survivor_chance_cap 0.9, round_to 5, round_mode nearest, min_loot 5}`, `streak {window_s 4, step 0.05, max_level 20}`, `survivors {choir_income 5, choir_every_s 20, choir_slots_start 3}`, `profile {scales_threshold 0.65}`. Staty: `blood_mult`, `blood_mult_verdict`, `souls_mult`, `souls_mult_penance`, `trial_loot_mult` (zakres 1,0–3,0; min obniżone z 1,5 pod sweep Analityka, baza 2,0 bez zmian – Q-050), `sin_match_bonus_pct`, `streak_window_s` (zakres 2–10; max podniesione z 6 pod sweep, baza 4 bez zmian). Zdarzenia: `victim_died`, `victim_spared`, `trial_resolved`, `trophy_dropped`, `survivor_appeared`, `streak_changed`, `currency_changed`, `scales_changed`. Samouczek: `FIRST_LOOT` (`currency_changed {source: machine}`), `FIRST_TRIAL_RESULT`, `FIRST_STREAK` (`streak_changed {level: 3}`).
 
 ### 10.3 Testy
 
-`tests/unit/test_resolve_system.gd` (Wyrok zawsze śmierć + 1 s, Pokuta zawsze przeżycie, Próba ×2 raz tak raz nie, zła waluta = nic + 1 s, Grzech +50% / +20 pkt na fixture tier II, Passa przed podniesieniem 20/20/20 → ×1,10 → stopień 9 = 30, min 5, Trofeum na `loot` (Wyrok tier I bez rzutu), Chór 3 miejsca i +5/20 s, profil), `test_streak_system.gd` (okno 4 s włącznie, wygaśnięcie, pauza, max 20, ×1,35, Ucho 3 s), `test_run_profile.gd` (próg 65%, nastrój, wydatek nie zmienia Wagi).
+`tests/unit/test_resolve_system.gd` (Wyrok zawsze śmierć + 1 s, Pokuta zawsze przeżycie, Próba ×2 raz tak raz nie, zła waluta = nic + 1 s, zła waluta nie rusza Passy (stopień, okno, brak `streak_changed`), zaokrąglenie `nearest` jako baza (5,25 → 5, 7,5 → 10), Grzech +50% / +20 pkt na fixture tier II, Passa przed podniesieniem 20/20/20 → ×1,10 → stopień 9 = 30, min 5, Trofeum na `loot` (Wyrok tier I bez rzutu), Chór 3 miejsca i +5/20 s, profil), `test_streak_system.gd` (okno 4 s włącznie, wygaśnięcie, pauza, max 20, ×1,35, Ucho 3 s), `test_run_profile.gd` (próg 65%, nastrój, wydatek nie zmienia Wagi).

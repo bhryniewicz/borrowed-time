@@ -142,7 +142,10 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	if trial:
 		profile.add(&"gamble")
 	var bonus_s := Hourglass.kill_bonus()
-	streak.on_kill()
+	# Zla waluta (+0, ⊘) nie rusza Passy: ani nie podnosi, ani nie resetuje, ani nie odswieza okna
+	# (decyzja autora 2026-11-02, Q20 = B; mechaniki/02 §2.4).
+	if not nothing:
+		streak.on_kill()
 	var trophy := false
 	if not nothing:
 		Run.earn(&"blood", blood, &"machine", m.id)

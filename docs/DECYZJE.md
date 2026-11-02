@@ -342,6 +342,20 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | D57 | Okres pasków `TIME PAUSED` (Q15, P-019) | Autor: „q13 – może tak być” (Reżyser: to odpowiedź na **Q15**, nie na Q13, które jest już D54) → **opcja A**: paski wg wzoru z makiety `ScreenCellar` w systemie designu (D56). | Grafik ujednolica w M2 faza B – `KOLEJKA.md` Q-039; wartość nadal ROBOCZA do testu po M2 |
 | D58 | Klepsydra `empty` (Q16, P-020) | Autor (ta sama odpowiedź, Reżyser: dotyczy też Q16) → **opcja A**: piasek stanu `empty` (0 piasku) w kolorze `alarm`. | Animator – `KOLEJKA.md` Q-040; `grafika/05_animacje.md` |
 
+### 2.20 Decyzje autora z 02.11.2026 (po M2; odpowiedzi na Q17–Q24 i alarmy Analityka)
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D59 | Test z autorem #1 | „Na razie nie będziemy robić testów.” Test odłożony; **M2 zamknięty bez AC14**; scenariusz `testy/2026-11-02-test1.md` zostaje na później; Reżyser przechodzi do M3. Zaległe AC wizualne (M0 AC1–2, M1 AC8, lista z recenzji M2) przechodzą na następny test. | `STAN.md`; reguła „test po M2, M5, M8” (D34/plan) – test #1 przesunięty |
+| D60 | Próba (Q22, Q-050) | Jedna waluta na rozstrzygnięcie (zginie → Krew, przeżyje → Dusze), ale z **mniejszym mnożnikiem niż ×2**. Autor: „ma dawać jedną, ale z większym wzrostem; jeżeli dwie – to z mniejszym mnożnikiem”. Wartość mnożnika stroi Analityk (**ROBOCZE**). | Zmienia K1 (×2 = Krew + Dusze); do wdrożenia przez Mechanika po wartości od Analityka; `mechaniki/02`, `KONCEPT`, `balans.md` – Q-053 |
+| D61 | Passa (Q-050 b) | Kierunek autora: **dłuższe okno Passy i więcej miejsc na starcie**; liczby sprawdza Analityk (P-021, fale 12 s, w tej samej analizie). | Analityk; potem Mechanik (`balance.json`) |
+| D62 | Złom na starcie (Q17) | **Do sprawdzenia przez Analityka** (0 vs 6). Do wyniku zostaje 0 (D14). | Analityk |
+| D63 | Zaokrąglanie łupu (Q19) | Do **najbliższych 5** (`nearest`). | Zgodne z kodem; `mechaniki/02` §2.3 do ujednolicenia |
+| D64 | Passa przy złej walucie (Q20) | Zabójstwo w złej walucie (`+0`, ⊘) **nie podnosi** Passy. | Zmienia K2 w `mechaniki/02` §2.2; kod (`return` przed `on_kill`) – Q-053 |
+| D65 | Sterowanie ofiarą (Q23) | **Oba** sposoby zostają: klik ofiary → klik Maszyny oraz przeciąganie. | Bez zmian w kodzie |
+
+Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy pełnej posadzce) – zostają otwarte z wartością roboczą; Q21/P-021 (12 s) – rozstrzygnie analiza Analityka.
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -381,6 +395,8 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | Format danych | „Żadnego JSON w `data/`”, wszystko w `.tres` (stara D-005, archiwum) | `data/balance.json`, `stats.json`, `effects_catalog.json`, `assets.json` + `.tres` dla definicji (D35, 31.10) | **JSON + `.tres`** |
 | Commity | „Bez commitów do MVP” (stara D-049, archiwum; notatka w pamięci Claude Code) | Commit na gałęzi kamienia po zamknięciu, merge do `main` po akceptacji autora (D34, 31.10) | **Commit per kamień** |
 | Stary kod i dokumenty (M0–M9 starego planu) | Aktywne w repo (pułapki, 640×360, 13 kolorów, `Events`, `GameState`…) | Archiwum: `docs/archiwum/stary_koncept_2026-10/`, gałąź `archiwum/stary-koncept` (D32, D33, 31.10) | **Kod od zera wg nowego M0**, odzysk wybranych elementów |
+| Próba (nagroda) | ×2: Krew + Dusze ofiary (K1, `mechaniki/02`) | D60 (02.11.2026): jedna waluta (zginie → Krew, przeżyje → Dusze), mniejszy mnożnik niż ×2 (ROBOCZE, Analityk) | **D60** |
+| Passa przy złej walucie | zabójstwo `+0`/⊘ podnosi Passę (K2) | D64: nie podnosi | **D64** |
 
 ---
 
@@ -420,6 +436,7 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | 2026-10-31 | Sekcja 2.18 (D36–D53: autor przyjął P-001…P-018); wiersze w sekcji 3; statusy w §7 „przyjęta → Dxx”. | Kustosz (na polecenie autora) |
 | 2026-10-31 | Sekcja 2.19 (D54–D56: Q13=A, Q14=A, system designu jako źródło prawdy o wyglądzie). | Kustosz (na polecenie autora) |
 | 2026-11-02 | D57–D58 (Q15=A, Q16=A; odpowiedź autora „q13 – może tak być” odczytana przez Reżysera jako Q15/Q16); P-019, P-020 przeniesione z §7. | Kustosz (na polecenie autora) |
+| 2026-11-02 | Sekcja 2.20 (D59–D65: test #1 odłożony, Próba jedna waluta z mniejszym mnożnikiem, Passa, zaokrąglanie, Passa przy złej walucie, klik+przeciąganie). | Kustosz (na polecenie autora) |
 
 ---
 
@@ -552,5 +569,4 @@ Status: przyjęta → D53 (31.10.2026)
 Propozycja: `data/balance.json` `chute.wave_interval_s`: 15 → 12 (ROBOCZE; O1 „2 co 15 s”). Przy 2/15 s podaż to 8 ofiar/min, a Maszyna rodziny + Skrzynia przerabiają więcej – Maszyny stoją: `idle_share` krwawy 0,53, duszny 0,48 (próg `mechaniki/03` §7: 0,50). Przy 12 s: 0,43 / 0,39, łup/min +43% / +48%, życie krwawego 189 → 192 s (D7 `life_1_s` 180–240), Zsyp pełny 0% (próg 25%); regresja `m2_posadzka` z nadpisaniem bez nowych alarmów (sweep 30 seedów × 16 wariantów, `sim/wyniki/2026-11-02-m2-fale-sweep/`, weryfikacja `…-m2-posadzka-fala12/`). Symulacja nie pokazuje, czy 12 s nie jest za gęsto dla człowieka (klik ~20/min) – to ocena testu #1.
 Opcje: A) 12 s B) zostaje 15 s (Maszyny ~50% bezczynne do Tłumu w M7) C) fala 3 co 15 s (`chute.wave_size` 3: `idle_share` 0,34/0,32, łup +76%/+87%, większy skok przy wejściu) (rekomendacja: A po teście #1 – jedna zmiana, rozmiar fali zostaje dla Tłumu/Sita)
 Dotyczy: `data/balance.json` (Mechanik), `mechaniki/05` §2.1, `balans.md`, O1
-Status: otwarta
-
+Status: otwarta – 02.11.2026 autor nie rozstrzygnął; Analityk włącza do analizy Passy (D61)

@@ -145,6 +145,45 @@ func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:
 	assert_eq(rec.call(&"count", "currency_changed"), 0, "nic nie wplynelo")
 
 
+func test_wrong_currency_does_not_touch_streak() -> void:
+	# Decyzja autora 2026-11-02 (Q20 = B): zla waluta ani nie podnosi, ani nie resetuje, ani nie odswieza okna Passy.
+	var m := _machine(&"sand_cage")
+	_run_cycle(m, &"hardened")
+	_run_cycle(m, &"hardened")
+	assert_eq(Run.streak.level, 1)
+	var last := Run.streak.last_kill_tick
+	var changes: int = rec.call(&"count", "streak_changed")
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
+	for i in 3:
+		var o: Dictionary = _run_cycle(m, &"contrite")[0]
+		assert_eq(o["reason"], "wrong_currency")
+	assert_eq(Run.streak.level, 1, "nie podnosi")
+	assert_eq(Run.streak.last_kill_tick, last, "nie odswieza okna")
+	assert_eq(rec.call(&"count", "streak_changed"), changes, "bez streak_changed")
+	assert_eq(Run.kills, 5, "zabojstwo sie liczy")
+	GameAPI.advance(Run.streak.window_ticks())
+	assert_eq(Run.streak.level, 0, "okno wygasa liczone od ostatniego zabojstwa z Krwia")
+
+
+func test_wrong_currency_first_kill_does_not_open_window() -> void:
+	var m := _machine(&"sand_cage")
+	_run_cycle(m, &"contrite")
+	assert_eq(Run.streak.last_kill_tick, -1)
+	_run_cycle(m, &"hardened")
+	assert_eq(Run.streak.level, 0, "pierwsze zabojstwo z Krwia otwiera serie")
+
+
+func test_round_mode_nearest_is_base() -> void:
+	# Decyzja autora 2026-11-02 (Q19 = A): lup do najblizszej wielokrotnosci 5, polowki w gore.
+	assert_eq(str(DB.balance.get_value("resolve.round_mode", "")), "nearest")
+	assert_eq(ResolveSystem.round_currency(5.25), 5, "Lekki ×1.05 -> 5 (w gore byloby 10)")
+	assert_eq(ResolveSystem.round_currency(7.4), 5)
+	assert_eq(ResolveSystem.round_currency(7.5), 10, "polowka w gore")
+	assert_eq(ResolveSystem.round_currency(22.0), 20)
+	assert_eq(ResolveSystem.round_currency(23.0), 25)
+	assert_eq(ResolveSystem.round_currency(0.0), 0)
+
+
 func test_wrong_currency_preview_nothing() -> void:
 	var m := _machine(&"sand_cage")
 	var v := Run.victims.make_victim(&"contrite", &"greed", &"plain")

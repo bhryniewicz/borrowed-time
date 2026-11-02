@@ -71,7 +71,7 @@
     ]
   },
   "resolve": {
-    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 (Próba ×2), M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). ROBOCZE: round_mode nearest (02 mówi 'w górę' – KOLEJKA), min_loot 5 (gdy wycena > 0), trial_survive_min 0.05",
+    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 (Próba ×2), M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05",
     "trial_mult": 2.0,
     "sin_match_loot": 0.5,
     "sin_match_trial_pts": 20,
@@ -120,7 +120,7 @@
     "sand_step_s": 60
   },
   "streak": {
-    "_note": "M2 · mechaniki/02 §2.4 · K2 (okno 4 s, +5%/stopień, max 20 = +100%). ROBOCZE: Passa liczona przed podniesieniem stopnia; zabójstwo bez Krwi (zła waluta) też podnosi (02 §2.2)",
+    "_note": "M2 · mechaniki/02 §2.4 · K2 (okno 4 s, +5%/stopień, max 20 = +100%). Zabójstwo bez Krwi (zła waluta) nie zmienia Passy – decyzja autora 2026-11-02 (Q20 B). ROBOCZE: Passa liczona przed podniesieniem stopnia",
     "window_s": 4,
     "step": 0.05,
     "max_level": 20

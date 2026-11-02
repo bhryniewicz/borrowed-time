@@ -51,7 +51,7 @@ func mult() -> float:
 	return 1.0 + bonus()
 
 
-## Zabojstwo (takze bez Krwi – zla waluta, mechaniki/02 §2.2). Wolac PO policzeniu lupu.
+## Zabojstwo z Krwia (zla waluta NIE wola – decyzja autora 2026-11-02, mechaniki/02 §2.4). Wolac PO policzeniu lupu.
 func on_kill() -> void:
 	var now := Run.life_time_ticks
 	if last_kill_tick >= 0 and now - last_kill_tick <= window_ticks():

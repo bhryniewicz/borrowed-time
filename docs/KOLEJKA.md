@@ -97,7 +97,7 @@ Kontrakt: 3 klucze w `balance.json → ui` + `API.md` §1 „Liczby tylko dla UI
 Blokuje: nie (M3).
 Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
 
-### Q-050 · od: analityk (M2) → do: kustosz (→ autor, decyzja po M4) · 2026-11-02
+### Q-050 · od: analityk (M2) → do: kustosz (→ autor, decyzja po M4) · 2026-11-02 · DECYZJA AUTORA 02.11.2026: D60/D61 – wdrożenie w Q-053
 Potrzeba: dwa alarmy balansu M2 bez liczby, która je naprawia w ramach statów (pomiar `sim/wyniki/2026-11-02-m2-rodziny|m2-proba-mnoznik|m2-passa/`, 30 seedów):
 (a) **Próba dominuje w EV.** Przy ×2 (K1) EV Próby = Krew + Dusze ofiary, a Wyrok/Pokuta dają jedną walutę. Bot `proba` (1 dodatkowa Skrzynia) 204,7 łupu/min vs krwawy 114,8 i duszny 98,8 (1,78× / 2,07×), do tego 3 Ocalonych i 3 Trofea na życie vs ~0; w „swojej” walucie Próba daje 94% Krwi krwawego i 131% Dusz dusznego. `resolve.trial_mult` 1,5 (minimum statu) → wciąż 1,56×. Próg katalogu: EV Próby > bezpiecznych o > 10%. Wartość walut poznamy w M4 (Lada) – wtedy ponowny pomiar łupu ważonego cenami. Możliwe dźwignie (decyzja autora): niższy `trial_mult` poza zakresem statu, Próba bez Trofeum/Ocalonego w tier I, dłuższy cykl Skrzyni.
 (b) **Passa martwa przy rytmie fal z kanonu.** 2 ofiary / 15 s = 1 ofiara / 7,5 s > okno 4 s (K2): `streak_max` 1 przy 1, 2 i 3 Klatkach. Przy 4 / 9 s i 3 Klatkach Passa ×2,0 (stopień 20) przez 73% życia (snowball wg 02 §7). Passa ożyje dopiero z Tłumem (M7) / pomocnikami – do potwierdzenia, że to zamierzone.
@@ -106,6 +106,7 @@ Po co: test z autorem #1 (wrażenie z Próby i Passy), M4 (ceny w obu walutach),
 Kontrakt: decyzja w `DECYZJE.md`; Analityk powtarza `m2/m2_rodziny` i `m2/m2_passa` po M4/M7.
 Pytanie do autora: Q22 (`PYTANIA_DO_AUTORA.md`); rekomendacja: decyzja po M4.
 Blokuje: nie.
+Gotowe do strojenia (mechanik, 02.11.2026 – poprawki po M2 na decyzję autora; **wartości bazowe bez zmian**, czekają na liczby Analityka): wszystkie dźwignie w `balance.json` i nadpisywalne `--override`/`--overrides` (nadpisanie ścieżki `balance.json` przestawia bazę statu; poza zakresem → `clamped` w summary): okno Passy `streak.window_s` (stat `streak_window_s`, zakres **2–10** – max podniesione z 6), `floor.slots_start` (stat `slots_start` 1–15), `chute.rings` (stat `rings_start` 2–8), pierwsza fala `chute.start_count` (bez statu, bez zakresu), `chute.wave_interval_s` (stat `wave_interval_s` 5–30; też `wave_interval_mult` 0,5–1,5), `chute.wave_size` (stat 1–4), mnożnik Próby `resolve.trial_mult` (stat `trial_loot_mult`, zakres **1,0–3,0** – min obniżone z 1,5; dźwignia C z Q22 bez zmiany zakresu). Sprawdzone: `--override=resolve.trial_mult=1.0 --override=streak.window_s=8` → `clamped: {}`. Zmiana reguły: zła waluta nie rusza Passy (Q20 = B) – może minimalnie zmienić `m2_passa` (Passa bez „pustych” zabójstw Skruszonych); warto powtórzyć pomiar.
 
 ### Q-052 · od: recenzent (M2, uwagi 1, 2, 4) → do: grafik · 2026-11-02
 Potrzeba: (1) `scripts/ui/blood_stain.gd:21`, `scripts/ui/floor_view.gd:127` – zastąpić `RandomNumberGenerator.new()` arytmetyką na `hash()` (lint w harnessie już działa – Q-051, więc bez tego `harness.py gd` zgłosi błąd). (2) `scripts/ui/wall_view.gd:166` – usunąć nieaktualny `TODO(Q-048)`. (3) Test GUT: plamy i rozbryzgi ukryte przy `blood_mode = reduced`, brak ruchu przy `reduce_motion` (uwaga 4; test w `tests/scenes/` lub `tests/unit/` – wspólny z Mechanikiem).
@@ -113,6 +114,10 @@ Po co: 8 wymagań symulacji (brak RNG poza `Rng`), AC9 M2 bez luki w testach.
 Kontrakt: bez zmiany wyglądu; wyniki plam te same (seedowane `victim.id`).
 Blokuje: nie (przed M3).
 Zrobione (grafik, M2): (1) i (2) – plamy z `hash("<id>:shape|rot|x|y")`, TODO usunięty, `harness.py all` OK. Zostaje (3) – test GUT, M3.
+
+### Q-053 · od: kustosz (D60, D61, D64) → do: analityk, potem mechanik · 2026-11-02
+Potrzeba: (1) Analityk: dobrać `resolve.trial_mult` < 2 dla Próby jako jednej waluty (zginie → Krew, przeżyje → Dusze) (D60); sprawdzić dłuższe okno Passy i więcej miejsc na starcie razem z P-021 (fale 12 s) (D61); sprawdzić Złom na starcie 0 vs 6 (D62). (2) Mechanik po wartościach: Próba na jedną walutę, Passa nie rośnie przy złej walucie (D64), zaokrąglanie `nearest` (D63, już w kodzie); poprawić `mechaniki/02`.
+Blokuje: nie (M3 idzie równolegle).
 
 ## Zamknięte
 
@@ -128,6 +133,7 @@ Po co: test z autorem #1, SLOWNIK (nowe nazwy: `wave_fell`, `chute_full`, `chute
 Kontrakt: decyzje → `DECYZJE.md`; poprawki słownika/kamienia; zmiana wartości = jedna linia w `balance.json` (Mechanik).
 Blokuje: nie.
 Zrobione (kustosz, zamknięcie M2): punkty wymagające decyzji autora przeniesione do `PYTANIA_DO_AUTORA.md`: (j) → Q17 (start 0 Złomu vs `SCRAP 6`), (e) → Q19 (zaokrąglanie łupu), (d) → Q20 (Passa przy złej walucie), (a) → Q24 (pasek fali przy pełnej posadzce); poza tym z testu #1: Q18 (`PULL!`), Q21 (P-021), Q22 (Q-050), Q23 (klik vs przeciąganie). Pozostałe ROBOCZE zostają w kodzie bez pytania: (b) Passa liczona przed podniesieniem, (c) rozbiórka zabroniona w `occupied`/`active`, (f) Chór-zaślepka (limit 3, pełny = Ocalony przepada do M6), (g) Grzech zawsze widoczny (D17 – kanon). Rozjazdy dokumentów: (h) id Maszyn wg `SLOWNIK.md` (`key_chest`, `sand_cage`, `glass_walk`; grafika spięta `art_id`), (i) nazwy statów wg `perki/00` i `stats.json` (SLOWNIK §12 uzupełniony), (k) `mechaniki/03` §2.6 poprawione, kamień M2 wg kodu – potwierdzić przed M5 (autor/Reżyser: `kamienie_milowe/M2` §5 nadal ma stare id i nazwy statów, plik nie jest poprawiany – obowiązuje `SLOWNIK`/`API.md`), (l) `sin_id`, `Run.floor_sys`, (m) teksty `TUT_*` wg kamienia M2. Nowe nazwy zdarzeń i pojęć – `SLOWNIK.md` (M2).
+Decyzje autora 02.11.2026 (wdrożone, mechanik): (d) Q20 = **B** – zabójstwo ze złą walutą (`+0` ⊘) **nie zmienia Passy**: nie podnosi, nie resetuje, nie odświeża okna, brak `streak_changed` (`ResolveSystem._kill` nie woła `StreakSystem.on_kill()`; testy `test_wrong_currency_does_not_touch_streak`, `test_wrong_currency_first_kill_does_not_open_window`; `mechaniki/02` §2.2, §2.4, §10; `API.md`). (e) Q19 = **A** – łup do najbliższej 5 (`resolve.round_mode: nearest` = baza, nie ROBOCZE; test `test_round_mode_nearest_is_base`; `mechaniki/02` §2.3, §6, §10). Q23 = **A** – klik i przeciąganie zostają oba (bez zmian w kodzie; `mechaniki/03` §2.10). Kustosz: Q19/Q20/Q23 w `PYTANIA_DO_AUTORA.md` → `DECYZJE.md`.
 
 ### Q-048 · od: grafik (M2 faza B) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
 Potrzeba: (1) `balance.json → floor.origin_px` = `[400, 340]` (ROBOCZE; było 80,300) – Maszyny środkami podstaw w x 480…1120, y 520/700/880 jak w makiecie `ScreenCellar` (wariant D: 500/680/860), +20 px na plakietkę grzechu pod ofiarą przy pierścieniu (D17); (2) ceny mocowań pierścieni (Tłum, D28) w danych, np. `chute.ring_prices: [40, 80, 160, 320]` (UI czyta `DB.balance.get_value("chute.ring_prices", [])` – dziś sam napis `RING`).

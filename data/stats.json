@@ -298,12 +298,12 @@
     {
       "id": "trial_loot_mult",
       "default": 2.0,
-      "min": 1.5,
+      "min": 1.0,
       "max": 3,
       "kind": "add",
       "owner": "resolve",
       "balance": "resolve.trial_mult",
-      "note": "K1 · M2 · Próba ×2"
+      "note": "K1 · M2 · Próba ×2 · min 1.0 (było 1.5) – zakres pod sweep Analityka (Q-050 a, Q22), baza bez zmian · ROBOCZE zakres"
     },
     {
       "id": "trial_survive_add",
@@ -356,11 +356,11 @@
       "id": "streak_window_s",
       "default": 4,
       "min": 2,
-      "max": 6,
+      "max": 10,
       "kind": "add",
       "owner": "streak",
       "balance": "streak.window_s",
-      "note": "K2 · M2 · Ucho z Kaplicy 3.0 (M8)"
+      "note": "K2 · M2 · Ucho z Kaplicy 3.0 (M8) · max 10 (było 6) – zakres pod sweep Analityka (Q-050 b: fala 2/15 s = 7,5 s > okno 4 s), baza bez zmian · ROBOCZE zakres"
     }
   ]
 }

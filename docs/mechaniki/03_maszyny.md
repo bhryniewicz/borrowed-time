@@ -116,6 +116,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 - `idle` i wolna: jasna ramka po kliknięciu ofiary; `SIN MATCH +50%` (Wyrok/Pokuta) lub `SIN MATCH +20` (Próba) nad pasującą.
 - Ofiara jednej waluty nad złą Maszyną: ramka `alarm` i `NOTHING HERE`.
 - Rzadcy: tylko gracz ich kładzie; pomocnik nigdy.
+- **Sterowanie ofiarą – oba sposoby zostają** (decyzja autora 02.11.2026, Q23 = A): klik ofiary → klik Maszyny **i** przeciąganie ofiary na Maszynę. Oba kończą się tą samą akcją `place_victim {victim, machine}` – logika nie rozróżnia sposobu (zero zmian w kodzie systemów; UI – Grafik).
 
 ---
 
