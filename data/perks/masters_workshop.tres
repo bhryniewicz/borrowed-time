@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"masters_workshop"
+name_key = "PERK_MASTERS_WORKSHOP_NAME"
+desc_key = "PERK_MASTERS_WORKSHOP_DESC"
+branch = &"junction"
+tier = 0
+base_cost = 28
+requires = Array[StringName]([&"quartz_seed", &"remembered_drawing"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "flag_set", "flag": "room_scrapyard_built_at_start"}, {"type": "stat_mod", "stat": "backroom_upgrade_price_mult", "op": "mult", "value": 0.7}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_masters_workshop"
+pos = Vector2(536, 350)
+shape = &"diamond"
+status = &"waiting_for_effect"
+effect_milestone = "M4"
+note = "perki/01 §3 · zbieg Maszyny+Kreślarz · druga część ROBOCZE · czytelnik BackroomSystem M4"

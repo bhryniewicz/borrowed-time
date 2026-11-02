@@ -43,3 +43,37 @@ func test_session_routes_slash_keys_to_defs() -> void:
 	assert_ne(session.call(&"apply_override", "machines/fixture_cage", 5.0), "", "brak pola = blad")
 	assert_ne(session.call(&"apply_override", "machines/ghost.work_time_s", 5.0), "")
 	assert_eq(FileAccess.get_md5(Balance.PATH), before)
+
+
+# Q-078: listy typowane (Array[Dictionary]) i sciezki do wnetrza pola; data/ bez zmian.
+func test_override_perk_effects_json_and_path() -> void:
+	var path := "res://data/perks/turned_glass.tres"
+	var before := FileAccess.get_md5(path)
+	var session: RefCounted = SESSION.new()
+	var v: Variant = Balance.parse_cli_value(
+		'[{"type":"event_hook","event":"victim_died","effect":{"type":"add_sand_instant","value":3}}]')
+	assert_eq(session.call(&"apply_override", "perks/turned_glass.effects", v), "")
+	var fx: Array = (DB.perk(&"turned_glass") as PerkDef).effects
+	assert_eq(fx.size(), 1)
+	assert_almost_eq(float(fx[0]["effect"]["value"]), 3.0, 0.0001)
+	assert_eq(session.call(&"apply_override", "perks/turned_glass.effects.0.effect.value", 2), "")
+	assert_eq((DB.perk(&"turned_glass") as PerkDef).effects[0]["effect"]["value"], 2)
+	assert_eq(FileAccess.get_md5(path), before, "plik bez zmian")
+	DB.reset_overrides()
+	assert_eq((DB.perk(&"turned_glass") as PerkDef).effects[0]["effect"]["value"], 5, "reset przywraca dane")
+
+
+func test_override_def_rejects_bad_values() -> void:
+	assert_ne(DB.try_override_def("perks/turned_glass", "effects", "nie-json"), "", "lista wymaga JSON")
+	assert_ne(DB.try_override_def("perks/turned_glass", "effects", [1, 2]), "", "element nie-slownik")
+	assert_ne(DB.try_override_def("perks/turned_glass", "effects.5.value", 1), "", "indeks poza lista")
+	assert_ne(DB.try_override_def("perks/turned_glass", "effects.0.vaule", 1), "", "literowka klucza")
+	assert_ne(DB.try_override_def("perks/turned_glass", "base_cost.x", 1), "", "skalar bez wnetrza")
+	assert_eq(DB.def_overrides(), {})
+	assert_eq((DB.perk(&"turned_glass") as PerkDef).effects[0]["effect"]["value"], 5)
+
+
+func test_override_valuation_stat_via_balance() -> void:
+	DB.balance.override("victims.valuation_mult", 1.5)
+	assert_almost_eq(EffectSystem.base_value(&"valuation_mult"), 1.5, 0.0001)
+	DB.load_balance()

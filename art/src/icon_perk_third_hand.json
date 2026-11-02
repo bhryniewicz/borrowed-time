@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_third_hand",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_third_hand.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'e4'",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "G": "grace",
+  "g": "grace-dark",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   "...................VV.....",
+   "..................VGGV....",
+   ".................VVGGVV...",
+   ".............VV.VGGGGGGV..",
+   "..........VVVbFVVGGGGGGV..",
+   ".........VbFVbfVbFVGGVV...",
+   ".........VbfVbfVbfVGGV....",
+   ".........VbfVbfVbfVVV.....",
+   ".......VVVbfVbfVbfV.......",
+   "......VbFVbfVbfVbfV...V...",
+   "......VbfVbfVbfVbfV..VbV..",
+   "......VbfVbfVbfVbfV.VbFFV.",
+   "......VbFbFFbFFbFFFVbFFfV.",
+   "......VbFFFFFFFFFFFbFFfV..",
+   "......VbFFFFFFFFFFFFFfV...",
+   "......VbFFFFFFFFFFFFfV....",
+   "......VbFFFFFFFFFFFfV.....",
+   "......VbFFFFFFFFFFfV......",
+   "......VbFFFFFFFFFFfV......",
+   "......VFfffffffffffV......",
+   ".......VGGGGGGGGGgV.......",
+   ".......VGggggggggvV.......",
+   ".......VgvvvvvvvvvV.......",
+   "........VVVVVVVVVV........",
+   ".........................."
+  ]
+ ]
+}

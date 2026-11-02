@@ -2,6 +2,7 @@
 
 **Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` (sekcje F1–F15, C1, O1, P1, Z3, S1, E1, L1, B1, H1, W1, T1; 2.16: D1, D13/D13b, D14/D14b/D14c)
 **Źródła:** Koncept v2 §2–§4, §10; Kolejka ofiar v3 §1, §9; Krew i Dusze v3 §1; Lata v3 §1–§2; Perki (Drzewo Blizn) §1–§2; Postacie §1; Piwnica v4 §1; Analityk v3 §6; Plan implementacji (Start_i_plan_M) §1.
+**Kamień:** M3 – koniec życia, Blizny, Drzewo Blizn (zaimplementowane: logika M3 – §10; ekrany – Grafik) · **Liczby robocze** – `data/balance.json → life`, `scar_tree`, `data/perks/*.tres`, `data/stats.json`.
 **Zasada:** wszystkie liczby w tym pliku są robocze i żyją w danych (`data/*.tres`, `data/balance.json`), nie w kodzie. Gdy ten plik różni się od `DECYZJE.md`, obowiązuje `DECYZJE.md`.
 
 ---
@@ -158,6 +159,12 @@ Esc: z pomieszczenia na mapę Zaplecza, z mapy do Piwnicy, z nakładki do Piwnic
 - **Koniec gry a Blizny:** drugie dojście do Progu to też koniec życia – podsumowanie Blizn jest normalne, potem scena końcowa.
 - **Kilka odblokowań postaci naraz:** kilka plansz po kolei (H3), przed Drzewem Blizn.
 - **Zapis w trakcie życia:** tak, `CONTINUE` w menu (D29); wczytanie nie może dać darmowego piasku (czas systemowy nie liczy się).
+- **(M3) Koniec życia przy otwartym ekranie Budowy / w pauzie:** zero piasku w pauzie czeka na jej koniec (LifeSystem stoi w pauzie); `end_life` z innego powodu (debug, `restarted`) rozlicza normalnie, nowe życie czyści stos ekranów i pauz.
+- **(M3) Każdy powód końca życia jest rozliczany** (`sand_out`, `end_life_action`, `max_ticks`, `restarted`, `test`) – Blizny za czas liczone z czasu bez pauz (`life_time_ticks`). `restarted` (nowe życie przy trwającym) też daje Blizny – tylko narzędzia/testy, UI tego nie wywołuje.
+- **(M3) Borrowed Minute i zero w tym samym ticku co inne zdarzenia:** `LifeSystem` jest ostatni w `Run.tick()`, więc najpierw kończą się cykle Maszyn i łup (zabójstwo +1 s może już podnieść piasek), dopiero potem ratunek/śmierć. Ratunek dodaje 60 s do 0 (nie ustawia), `sand_out` może paść drugi raz → śmierć.
+- **(M3) Perk wyryty, ale bez definicji** (np. stary zapis po zmianie danych): zostaje w `Meta.perks_owned` (nie przepada), liczy się do dopłaty ceny, `EffectSystem` go pomija z jednym ostrzeżeniem. Perk `waiting_for_effect`: kupowalny, efekty typu `planned` pomijane z jednym ostrzeżeniem na typ, `stat_mod` na stacie bez czytelnika nakłada się bez skutku.
+- **(M3) Reset drzewa przy aktywnym Pakcie** czyści `Meta.active_pact`; reset jest dostępny tylko między życiami (akcje Drzewa nie istnieją w życiu – F6).
+- **(M3) Zapis:** po rozliczeniu, po każdym zakupie i resecie (`Save.save_meta()`); w symulacji/testach wyłączony. Wczytanie zapisu z nowszego schematu Meta – `read_only` (gra go nie nadpisuje).
 - **Ustawienie „krew ograniczona”:** nie zmienia żadnej liczby, tylko warianty `_reduced` i ukrycie `BloodStain`.
 - **Odniesienia:** czas → `01`; waluty → `02`; Maszyny → `03`; części → `04`; ofiary → `05`; Ocaleni → `06`; pomocnicy → `07`; Zaplecze i Lada → `08`; schematy → `09`; Koperty → `10`; Lata → `11`; postacie → `12`; HUD → `13`; samouczek → `14`; ryzyko → `15`.
 
@@ -181,6 +188,11 @@ Esc: z pomieszczenia na mapę Zaplecza, z mapy do Piwnicy, z nakładki do Piwnic
 | Stan meta | `Meta.scars`, `.perks_owned`, `.perks_paid`, `.characters_unlocked`, `.machines_known`, `.lives_played`, `.circle_unlocked`, `.tutorial_flags` | `user://save.json` (JSON z `version`; `Save`, `API.md` §5) |
 | Sygnały pętli | `life_started`, `life_ended`, `life_settled`, `campaign_won`, `pause_pushed`, `pause_popped` – jeden argument `payload: Dictionary` (`API.md` §3) | `reason`: `sand_out` / `threshold_second` |
 | GameAPI | `GameAPI.available_actions() -> Array[Dictionary]`, `GameAPI.decide(action: Dictionary) -> Dictionary` (`{ok, reason, result}`, D45), `DB.balance.override(path, value)`, `Meta.load_from_dict(dict)` | F12; UI i boty wołają to samo |
+| Klasa (M3) | `PerkDef` (`scripts/resources/perk_def.gd`) | `id`, `name_key`, `desc_key`, `branch` (hourglass/machines/draftsman/victims/helpers/gamble/junction/pact/capstone), `tier` (1–4; 0 zbieg/Pakt/szczyt), `base_cost`, `requires`, `requires_any` (0 = wszystkie), `effects`, `price_effects` (tylko Pakty), `icon_id` (`icon_perk_<id>`), `pos: Vector2` (świat 720×700), `shape` (circle/octagon/diamond/pact/capstone), `status` (implemented/waiting_for_effect/placeholder), `effect_milestone`, `note`; `_validate()` + `DB._validate_perks()` (katalog, rejestr, `requires`, teksty) |
+| Systemy (M3) | `LifeSystem.settle/before_death/add_found`, `ScarTreeSystem` (statyczny – stan w `Meta`), `EffectSystem.apply_life_start` | §10; `API.md` §1 |
+| Akcje (M3) | `begin_life`, `buy_perk {perk}`, `reset_tree`, `open_scar_tree`, `close_scar_tree`, `debug_add_scars` | `API.md` §2 – tylko między życiami (poza debug) |
+| Zdarzenia (M3) | `perk_carved`, `tree_reset`, `scars_changed`, `scar_found`, `borrowed_minute_used`, `effect_triggered`; `life_started.perks`, `life_settled` (summary §4.5 `API.md`) | |
+| `balance.json` (M3) | `life {scars_per_minute 2.0 (P-025, decyzja autora 2026-11-02 – do M9; w M9 wraca 1.0 + Lata × 0,5), scars_per_year 0.5, first_bonuses [...], scar_sources [], death_lines 5}`, `scar_tree {price_step_per_perk 1, one_active_pact_from_circle 5}` | wszystko ROBOCZE (D6 – Analityk po M3) |
 | Balans | `data/balance.json`: `start_sand` 180, `sand_rate` 1.0, `alarm_threshold_s` 30, `start_slots` 4, `start_rings` 4, `start_hooks` 2, `start_choir_slots` 3, `start_cauldrons` 1, `start_helper_slots` 2, `hand_slots` 2, `years_threshold` 100 | wszystkie nadpisywalne przez `DB.balance.override` / `--override` |
 
 ---
@@ -207,6 +219,13 @@ Pełny scenariusz: `14_samouczki.md`.
 | `power_jump` | długość życia po zakupie / przed | > 1,8× |
 | `idle_lives` | życia bez zakupu na Drzewie Blizn | > 2 z rzędu |
 | `pause_share` | czas w pauzie / czas życia | > 40% (gra „w menu”) |
+| `scars_per_life` (M3) | `life_settled.scars_total` (rozbicie: `scars_time`, `scars_bonus`, `scars_found`) | dobre życie poza 80–90 po strojeniu (D6) |
+| `perks_bought_per_life` (M3) | `perk_carved` między `life_settled` a następnym `life_started` (runner: `lives[].perks_bought`) | – |
+| `lives_without_purchase` (M3) | ciąg żyć z `perks_bought` pustym przy dostępnym perku | > 2 z rzędu (D7) |
+| `life_length_by_index` (M3) | `life_settled.time_s` wg `life` | krzywa malejąca w trendzie (AC M3) |
+| `power_jump` (M3) | `time_s` życia po zakupie / przed (te same seedy) | > 1,8× (D7) |
+| `bonus_share` (M3) | `scars_bonus / scars_total` | > 50% (premie dominują nad czasem) |
+| `rescues_per_life` (M3) | `borrowed_minute_used` | – (kontrola, że perk działa) |
 
 ---
 
@@ -238,3 +257,55 @@ Pełny scenariusz: `14_samouczki.md`.
 | Demon tylko na dolnym pasku | W2 |
 | Samouczek głosem demona, pierwsze życie ~3 min | T1, T2 |
 | Cele balansu | D7 |
+
+---
+
+## 10. Śmierć, rozliczenie i Drzewo Blizn – reguły dla kodu (M3)
+
+Decyzja gracza: „Gracz wybiera, **na który perk wydać Blizny** (albo czy oszczędzać na droższy), bo każdy perk zmienia wszystkie kolejne życia, a cena rośnie o 1 za każdy wyryty” (B3). Reset całego drzewa jest darmowy – decyzja jest odwracalna, ale nie w trakcie życia (F6).
+
+### 10.1 Koniec życia (kolejność w ticku)
+
+1. `Hourglass` doprowadza piasek do 0 → `sand_out` (raz; ponownie po dodaniu). `LifeSystem` jest **ostatni** w `Run.tick()` i stoi w pauzie.
+2. `LifeSystem.tick()`: `Hourglass.is_out()` → `before_death()`: pierwszy niezużyty ratunek z `EffectSystem.rescues` (typ `extra_life_minute_once`, rejestrowany przy `apply_life_start`) → `Hourglass.add_sand(value_s, źródło)` → `borrowed_minute_used` → dymek `DEMON_BORROWED_MINUTE` → `true` (życie trwa). M9: Ostatnia Szansa, Scena Demona.
+3. Brak ratunku → `GameAPI.end_life(&"sand_out")` → `Run.is_alive = false` → `life_ended` (`TutorialSystem` → `FIRST_DEATH`, dymek przechodzi na następne życie) → `_settle()`.
+
+### 10.2 Rozliczenie (`LifeSystem.settle`)
+
+1. `time_s` = czas życia bez pauz (`Run.life_time_ticks`); `minutes = time_s / 60`.
+2. `scars_time = floor(minutes × life.scars_per_minute)` (2.0 do M9 – P-025; w M9 1.0 + Lata × 0,5); `scars_years = floor(years × life.scars_per_year)` (lata = 0 do M9).
+3. Premie `life.first_bonuses`: każda `{id, scars, label_key, when}` daje `scars`, gdy **wszystkie** pola summary z `when` mieszczą się w `[min, max]` (null = bez granicy). Robocze (kamień M3 §5): `first_survivor` (`survivors ≥ 1`), `no_wrong_currency` (`wrong_currency = 0` i `victims_processed ≥ 1`), `three_machines` (`machines_built ≥ 3`, płatne) – po +2.
+4. `scars_found` = suma `scar_found` w życiu. `scars_total = scars_time + scars_years + Σ premii + scars_found` (≥ 0).
+5. Meta: `scars += total`, `lives_played += 1`, `totals {kills, spared, survivors, trials_won, lives, time_s}`, `best_life_s`, `machines_known ∪` Maszyny z posadzki (budowa i tak dopisuje przy pierwszej sztuce).
+6. Kwestia demona: pierwszy raz w grze `TUT_FIRST_SUMMARY` (flaga `FIRST_SUMMARY`, `tutorial_shown {target: life_summary}`), potem `DEMON_DEATH_n`, n z `Rng` `flavor` (1…`life.death_lines`) – strumień nie rusza stanu gry.
+7. `scars_changed {source: life}` → `Save.save_meta()` → `between_screen = life_summary` → `life_settled(summary)` (pełne pola: `API.md` §4.5).
+
+### 10.3 Blizny w trakcie życia (D6, B4)
+
+`balance.json → life.scar_sources` (pusta w M3): wpis `{id, amount, event, where?, nth?, chance?}` – `LifeSystem` łączy się ze zdarzeniem `event`; payload zgodny z `where` → licznik +1; `nth > 0` = tylko n-te zdarzenie; `chance < 1` = rzut `Rng` `scars` (D6b: 50% – M6/M7). Wynik → `add_found(amount, id, machine)` → `scar_found {amount, source, total, machine?}`. Bez licznika w HUD; UI pokazuje `+1` nad Maszyną (pole `machine`) albo nad klepsydrą.
+
+### 10.4 Drzewo Blizn (`ScarTreeSystem`, akcje w stanie `between_lives`)
+
+1. Cena: `price = base_cost + |perks_owned| × scar_tree.price_step_per_perk`.
+2. Odblokowanie: `requires_any = 0` → wszystkie z `requires`; `> 0` → co najmniej tyle (Druga Szansa: 2 z 3 Paktów). Gałąź liniowa (II wymaga I…), zbieg wymaga III obu sąsiednich gałęzi, Pakt – IV trzech (dane Projektanta).
+3. `buy_perk {perk}` dostępne, gdy: definicja istnieje, nie `placeholder`, nie wyryty, odblokowany, `scars ≥ price` (powody w tej kolejności: `unknown`, `placeholder`, `owned`, `locked`, `no_scars`). `waiting_for_effect` **nie blokuje** (ROBOCZE: widoczny z `NOT YET IN GAME`).
+4. Zakup: `scars −= price`, `perks_owned.append`, `perks_paid[id] = price`, zapis, `scars_changed`, `perk_carved`; pierwszy w grze → `tutorial_shown {FIRST_PERK, target: scar_tree}`.
+5. `reset_tree` (gdy coś wyryte): `scars += Σ perks_paid`, oba puste, `active_pact = ""`, zapis, `tree_reset {count, refund, scars}`. Zawsze darmowy (B3).
+6. Pakty: poniżej Kręgu `scar_tree.one_active_pact_from_circle` (5) działają wszystkie wyryte – efekty **i** ceny; od Kręgu V tylko `Meta.active_pact` (wybór – `ScreenPactChoice`, M11; do tego czasu na Kręgu V+ żaden Pakt nie działa).
+7. Ekrany: `open_scar_tree` / `close_scar_tree` przełączają `between_screen` (`life_summary` ↔ `scar_tree`) i emitują `screen_opened/closed {id: scar_tree}`; bez pauzy (piasek nie istnieje). `begin_life` (z dowolnego ekranu między życiami) = `start_life`.
+
+### 10.5 Start życia z perkami (`EffectSystem.apply_life_start`)
+
+Przed `LifeSystem.on_life_start()` (piasek startowy czyta już stat po perkach) i przed `Run.start_floor()` (`scrap_start`, `slots_start`, `rings_start`): dla każdego `id` z `perks_owned` (kolejność zakupu) → definicja (brak → ostrzeżenie raz) → `placeholder` pomijany, Pakt nieaktywny pomijany → `effects` ze źródłem `perk:<id>`, `price_effects` ze źródłem `pact:<id>`. Typy M3 (`effects_catalog.json`): `stat_mod`, `add_sand_instant`, `stop_sand_timed` (Zatrzymana Klepsydra – nie pauza), `add_blood/add_souls/add_scrap`, `flag_set` (flagi z `stats.json` kind `flag`), `event_hook {event, effect, where?, first_per?}` (np. Clockwork Heart `machine_built where {free: false}` → `add_sand_instant 10`; Pact of Hours `victim_died first_per machine` → `stop_sand_timed 15`; Pact of Flesh `victim_died` → `add_souls 5`, `victim_spared` → `add_blood 5` – po łupie, bez wpływu na Passę), `extra_life_minute_once {value}`. Hooki działają tylko w trwającym życiu i są rozłączane przy następnym starcie (`dispose`). Kolejność później: perki → postać (M11) → Kajdany (M9).
+
+### 10.6 ROBOCZE (do decyzji / strojenia)
+
+Wzór Blizn i premie (D6 – Analityk), `price_step_per_perk` 1 (B3), widoczne `NOT YET IN GAME` (kamień M3 §2), `death_lines` 5 (kwestie), interpretacja premii („pierwszy Ocalony” = ≥ 1 w życiu, „trzy Maszyny” = 3 płatne budowy), `restarted` rozliczany jak każde życie.
+
+### 10.7 Testy (M3)
+
+- [x] Cena = baza + wyryte; `requires` wszystkie i 2 z 3; zakup odejmuje i zapisuje `perks_paid`; reset – pełny zwrot, darmowy; nie dwa razy; nazwy stanów; Pakty < V wszystkie, ≥ V jeden (`tests/unit/test_scar_tree_system.gd`).
+- [x] Sand Reserve → 3:30; Sand + Deep → 4:30; Fifth Slot `SLOTS 5`, Longer Queue 5 pierścieni; cena Paktu; hook budowy +0:10, bez darmowej; Pact of Hours raz na Maszynę; Pact of Flesh +5/+5; nieznany typ/perk – ostrzeżenie bez crasha; `remove_all` (`tests/unit/test_effect_perks.gd`).
+- [x] 9 min → 9 Blizn (+ mnożnik z danych); 2:59 → 2; Borrowed Minute raz na życie i w każdym życiu; premie; źródła `scar_found` na fixture; `machines_known`; akcje między życiami; strumień `flavor` nie rusza stanu (`tests/unit/test_life_system.gd`).
+- [x] Migracja Meta 1 → 2, round-trip, plik z nowszego schematu `read_only` (`tests/unit/test_meta_migration.gd`).
+- [x] 3 życia bota krwawego z zakupami, `--meta` z perkami → 4:30, determinizm 3 żyć (`tests/sim/test_three_lives.gd`).

@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_tooltip",
+ "out": "assets/theme/9p_tooltip.png",
+ "note": "PerkTooltip 520 (.st-tip): void, ink 4, ramka panel 3, cień 8 (pasek gałęzi rysuje scena) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKK........",
+   "KKKKAAAAAAAAKKKK........",
+   "KKKKAAAAAAAAKKKK........",
+   "KKKKAAAAAAAAKKKK........",
+   "KKKKAAAVVAAAKKKK........",
+   "KKKKAAAVVAAAKKKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

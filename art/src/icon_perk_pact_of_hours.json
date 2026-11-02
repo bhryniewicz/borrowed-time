@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_pact_of_hours",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_pact_of_hours.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'pH'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   ".......................V..",
+   "..V...................VRV.",
+   ".VRV.................VRV..",
+   "..VRV...............VRrV..",
+   "..VRrVVVVVVVVVVVVVVVRrrV..",
+   "..VrFFFFFFFFFFFFFFFFFfV...",
+   "...VFffffffffffffffffAV...",
+   "...VfAAAAAAAAAAAAAAAAAV...",
+   "....VVBBBBBBBBBBBBBBVV....",
+   ".....VBBBBBBBBBBBBBbV.....",
+   "......VBBBBBBBBBBBbV......",
+   "......VBBBBBBBBBBbV.......",
+   ".......VBRRRRRRRRbV.......",
+   "........VBRRRRRRbV........",
+   "........VBRRRRRRbV........",
+   ".........VBRRRRbV.........",
+   ".........VBBRRBbV.........",
+   ".........VBBRBbV..........",
+   "..........VBRbV...........",
+   "..........VBRBBV..........",
+   ".........VbBRBBBV.........",
+   ".........VbBRBBbV.........",
+   "........VbBBRBBBBV........",
+   "........VbBBRRBBbV........",
+   ".......VbbbRRRRbbbV.......",
+   "........VVVVVVVVVV........"
+  ]
+ ]
+}

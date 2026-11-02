@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_slow_grains",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_slow_grains.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'h2'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   ".....VVVVVVVVVVVVVVVV.....",
+   "....VFFFFFFFFFFFFFFFfV....",
+   "....VFffffffffffffffAV....",
+   "....VfAAAAAAAAAAAAAAAV....",
+   ".....VVBaaaaaaaaaaAVV.....",
+   "......VABAAAAAAAAAvV......",
+   ".......VBAAAAAAAAvV.......",
+   "........VBAAAAAAvV.VVV....",
+   "........VBFFFFFFvVVbbbV...",
+   "........VBBFFFFvV..VVV....",
+   ".........VBFFFAvV...VVV...",
+   ".........VBBFFvV...VbbbV..",
+   "..........VaAAvV....VVV...",
+   "..........VaFAvV..........",
+   ".........VbbAAvV..........",
+   ".........VbAFAAAV.........",
+   "........VbbAAAAvV.........",
+   "........VbAAFFAAAV........",
+   ".......VbbAFFFFAvV........",
+   ".......VbAFFFFFFAAV.......",
+   "......VbbFFFFFFFFAAV......",
+   ".....VVAFFFFFFFFFFvVV.....",
+   "....VFFFFFFFFFFFFFFFfV....",
+   "....VfAAAAAAAAAAAAAAAV....",
+   ".....VVVVVVVVVVVVVVVV....."
+  ]
+ ]
+}

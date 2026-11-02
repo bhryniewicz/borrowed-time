@@ -13,7 +13,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 1. **Krew = „teraz”, Dusze = „później”.** Krew przychodzi szybciej (ok. 2,0/s z Maszyny tier I vs 1,6/s Dusz), snowballuje Passą, kupuje efekty natychmiastowe i czas (Upust, drożejący). Dusze rosną liniowo (Chór, Pokuta), kupują rzeczy trwałe (Okup, pomocnicy, Sito, Alembik).
 2. **Każdy run potrzebuje obu walut**, ale krwawy run ma móc wygrać *prawie* samą Krwią, a duszny *prawie* samymi Duszami. Mechanizm: druga waluta = ok. **20%** ceny Maszyn tier II–III; Próba płaci po połowie; Złomowisko 60 Krwi + 15 Dusz; Warsztat tylko klucz (zniżka −15% piasku na budowę – D14b). Jedyna część to Złom (D14, D14c – kryształy osobno); tier I kosztuje tylko piasek.
-3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa dają max 0:15/min, Okup max −15%, Zegarmistrz w Chórze +0:05/min.
+3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa (także piasek z perków za zabójstwo, D70) dają max 0:15/min, Okup max −15%, Zegarmistrz w Chórze +0:05/min.
 
 **Cel symulacji (Maszyny v3, Analityk):** żaden styl (krwawy / duszny / 50/50 / hazardowy) nie wygrywa w ponad **60%** symulacji; krwawy run wygrywa krótkie, ostre życia, duszny dłuższe; oba dochodzą do Progu Lat w podobnym czasie (35–45 min) [R].
 
@@ -88,7 +88,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | --- | --- | --- | --- |
 | Wyrok | 100% Krwi | – | Trofeum: tier II 5%, tier III 10% |
 | Pokuta | – | 100% Dusz | Ocalony: tier II 5%, tier III 10% |
-| Próba | ×2 Krwi | ×2 Dusz | Trofeum / Ocalony: 30 / 40 / 60% (tier I / II / III); Kat +10 pkt Trofeum; Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci (D16) |
+| Próba | zginie → Krew ×1,15 (D60, D66; ROBOCZE) | przeżyje → Dusze ×1,15 | Trofeum / Ocalony: 30 / 40 / 60% (tier I / II / III); Kat +10 pkt Trofeum; Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci (D16) |
 
 ### 3.3 Mnożniki łupu
 
@@ -98,7 +98,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Premie Maszyn | Żelazna Panna +60% Krwi, Kwasowa Kadź Krew ×2 (Seria 2), Wielki Kołowrót passa +20% bez przerwy, Krzesło Igieł +60% Dusz | Maszyny v3 [R] |
 | Granat | +50% (Wyrok/Pokuta); w Próbie druga waluta też | [K] |
 | Onyks (Wyrok) | 15%: łup ×3, 5%: odbicie −10 s | [R] |
-| Passa | +5% Krwi za stopień, max +100% (20 stopni); okno 4 s | Krew i Dusze 3.1 [K] |
+| Passa | +5% Krwi za stopień, max +100% (20 stopni); okno 8 s (D66; ROBOCZE; było 4 s); zła waluta nie podnosi Passy (D64) | Krew i Dusze 3.1 [K], D66 |
 | Powieszone Trofea | +5% Krwi każde, max 5 Haków = +25% | Kolejka v3 [K] |
 | Kat przy Maszynie | +15% Krwi | [K] |
 | Postęp życia | wycena ×1,25 co 5 minut (obie waluty) | Krew i Dusze 3.3 [R] |
@@ -112,7 +112,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | --- | --- |
 | Ofiara jednej waluty w złej Maszynie | nic (0, bez Trofeum/Ocalonego); perk Second Look (poza MVP) → 25% |
 | Utrzymanie Kata | 5 Krwi co 30 s |
-| Przerwa w zabójstwach > 4 s | Passa = 0 |
+| Przerwa w zabójstwach > 8 s (okno Passy, D66) | Passa = 0 |
 | Kajdany | Wyschnięte Żyły (Krew z Wyroków −25%), Zamknięta Rzeźnia (Wyroki nie dają Krwi ani lat – Ostatnie) |
 | Przekleństwa | Krzepnięcie (Passa do ×1), Zatwardziałość (3 Próby −20 pkt), Lichwa (następna Koperta +50%), Demon Pamięta (ceny +25% przez 1:00) |
 
@@ -124,7 +124,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Średni łup | 12 | 11 |
 | Na sekundę | **ok. 1,7–2,0** | **ok. 1,4–1,6** |
 
-Krew ok. 25% szybsza na starcie, bo Dusze mają Chór i Okup później. **Analityk:** potwierdzić z Zsypem (fala 2 co 15 s = 8 ofiar/min, czyli na 1–2 Maszyny tier I ofiar jest dość; przy 4 Maszynach brakuje → Tłum).
+Krew ok. 25% szybsza na starcie, bo Dusze mają Chór i Okup później. **Analityk:** potwierdzić z Zsypem (fala 2 co 12 s = 10 ofiar/min (D66), czyli na 1–2 Maszyny tier I ofiar jest dość; przy 4 Maszynach brakuje → Tłum).
 
 ---
 
@@ -247,8 +247,9 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 
 | | Wartość | Skąd |
 | --- | --- | --- |
-| Wzór Blizn za życie | lata × 0,5 + minuty × 1 + premie (pierwszy Ocalony, pierwsze Trofeum…) – ROBOCZE, wzór dobiera Analityk po M3 (D6); Blizny w trakcie życia bardzo rzadko (czasem Trofeum, czasem Alembik) | Lata dec. 10, Perki §2, D6 |
+| Wzór Blizn za życie | **do M9: minuty × 2,0 + premie** (`life.scars_per_minute` 2,0 – D69, ROBOCZE; Lat jeszcze nie ma); **od M9: minuty × 1 + lata × 0,5 + premie** (pierwszy Ocalony, pierwsze Trofeum…) – wzór dobrany przez Analityka po M3 (D6), w M9 pomiar od nowa; Blizny w trakcie życia bardzo rzadko (czasem Trofeum, czasem Alembik) | Lata dec. 10, Perki §2, D6 |
 | Dobre życie | ok. 80–90 Blizn | Perki §4 |
+| Tempo drzewa | całe drzewo w 15–17 dobrych życiach ≈ życie 22–25 kampanii (D72); po 10 życiach ≥ 7 perków (zmierzone: 7–8) | `perki/01` §9 |
 | Suma cen bazowych | 772 (24 perki 342 + 6 zbiegów 170 + 3 Pakty 180 + szczyt 80); po D2/D17 4 węzły czekają na zamienniki (ceny tych węzłów ROBOCZE) | Perki, D2, D17 |
 | Dopłata | +1 za każdy wyryty perk → łącznie ok. 1333 | Perki |
 | Całe drzewo | ok. 15–17 dobrych żyć | Perki |
@@ -310,7 +311,7 @@ Wszystkie losowania przez `Rng` z osobnym strumieniem (`rng.victims`, `rng.trial
 ## 9. Otwarte liczby (do decyzji / symulatora)
 
 - Czy wydatki nie są za małe wobec zarobku (Krew i Dusze §9).
-- Wzór Blizn (D6 – Analityk po M3); Złom w tier II/III (3/6/10 ROBOCZE); wysokość zniżki Warsztatu (−15% – D14b, do potwierdzenia w symulacji); cele schematów 30/60 (D5b – weryfikacja w balansie).
+- Wzór Blizn od M9 (D6/D69 – Analityk mierzy ponownie z Latami); Złom w tier II/III (3/6/10 ROBOCZE); wysokość zniżki Warsztatu (−15% – D14b, do potwierdzenia w symulacji); cele schematów 30/60 (D5b – weryfikacja w balansie).
 - Rozstrzygnięte 29.10: pierścienie = Tłum (D28), cele schematów 30/60 (D5b), oferta tier II darmowa (D4), cele balansu (D7), Koperty (D8a–k), Ruletka o lata poza MVP (D9, `POZA_MVP.md` P2), Klucz z wyborem pomieszczenie / +1 Gniazdo (D1), Warsztat = −15% piasku na budowę (D14b), tylko Złom (D14c).
 - Utrzymanie Spowiednika w piasku (wartość).
 - Rozkład Słoja Krwi (przeżycie / śmierć / odbicie).

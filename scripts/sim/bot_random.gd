@@ -18,3 +18,17 @@ func step() -> void:
 	if actions.is_empty():
 		return
 	decide(actions[rng.randi_range(0, actions.size() - 1)])
+
+
+## M3: po smierci kupuje losowe dostepne perki (wlasny RNG bota), dopoki jakis jest enabled.
+func on_life_settled(_summary: Dictionary) -> Array:
+	var bought: Array = []
+	while true:
+		var buys := legal_of(&"buy_perk")
+		if buys.is_empty():
+			break
+		var a := buys[rng.randi_range(0, buys.size() - 1)]
+		if not bool(decide(a).get("ok", false)):
+			break
+		bought.append(String(a["params"]["perk"]))
+	return bought

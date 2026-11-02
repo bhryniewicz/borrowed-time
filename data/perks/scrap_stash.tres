@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scrap_stash"
+name_key = "PERK_SCRAP_STASH_NAME"
+desc_key = "PERK_SCRAP_STASH_DESC"
+branch = &"machines"
+tier = 2
+base_cost = 9
+requires = Array[StringName]([&"fifth_slot"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "scrap_start", "op": "add", "value": 6}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_scrap_stash"
+pos = Vector2(459, 302)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §2.2 · stat_mod scrap_start (Q-046) · ROBOCZE"

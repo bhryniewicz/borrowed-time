@@ -114,7 +114,7 @@ Tabela losowań (`Rng.stream(&"alembic")`):
 
 ### 2.6 Rekrutacja (P4, P5) – skrót, pełne w `07`
 
-- Natychmiastowa, **0:15 piasku** (Kapłan w Chórze: 0; Quick Conversion −20% → 0:12; Szczerość/Candour Łaska −20% – sumują się addytywnie: −40% → 0:09).
+- Natychmiastowa, **0:15 piasku** (Kapłan w Chórze: 0; Quick Recruit −20% → 0:12; Szczerość/Candour Łaska −20% – sumują się addytywnie: −40% → 0:09).
 - Wymaga wolnego miejsca pomocnika (`HELPERS 1/2`).
 - Gracz wybiera klasę; nic nie jest losowe.
 - Szczególnych nie da się zrekrutować.
@@ -164,7 +164,7 @@ Tabela losowań (`Rng.stream(&"alembic")`):
 | System | `SurvivorSystem` (karty, timery, auto-Chór, Próg), `BackroomSystem.choir_tick`, `.alembic_tick` |
 | Sygnały | `survivor_spawned(uid, machine_id, kind)`, `survivor_decided(uid, choice)`, `survivor_auto_choir(uid)`, `survivor_to_threshold(uid)`, `choir_joined(uid)`, `choir_left(uid, reason)`, `choir_paid(amount)`, `choir_seat_bought(seats)`, `choir_special_effect(special_id, payload)`, `alembic_started(cauldron, uid)`, `alembic_finished(cauldron, result)`, `alembic_collected(cauldron, result)`, `cauldron_bought(count)`, `recruit_done(uid, helper_class)` |
 | GameAPI | `decide({type:"survivor", uid, choice:"choir"|"alembic"|"recruit", helper_class, target_machine})`, `decide({type:"buy_choir_seat"})`, `decide({type:"buy_cauldron"})`, `decide({type:"collect_alembic", cauldron})`, `decide({type:"recruit_from_choir", uid, helper_class, target_machine})` |
-| Staty | `survivor_chance_add`, `survivor_chance_mult`, `choir_income_mult` (Zimny Chór (COLD CHOIR) 0.7), `choir_slots_add` (Ciepły Chór (WARM CHOIR)), `recruit_cost_mult` (Quick Conversion 0.8, Candour 0.8 – add), `recruit_free` (Kapłan) |
+| Staty | `survivor_chance_add`, `survivor_chance_mult`, `choir_income_mult` (Zimny Chór (COLD CHOIR) 0.7), `choir_slots_add` (Ciepły Chór (WARM CHOIR)), `recruit_cost_mult` (Quick Recruit 0.8, Candour 0.8 – add), `recruit_free` (Kapłan) |
 
 ---
 

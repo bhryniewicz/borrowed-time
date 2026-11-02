@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M2 2026-11-02 zielona, punkty odniesienia, P-021/Q-050 otwarte, pułapki pul i botów
+- [Stan silnika](stan-po-pivocie.md) — końcowa regresja M3 2026-11-02 zielona (P-025–P-027, Q-077/78), wyniki tylko podsumowania do MVP, pułapki

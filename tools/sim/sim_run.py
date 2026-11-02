@@ -2,15 +2,17 @@
 """Uruchamianie scenariuszy Analityka na prawdziwej logice gry (Godot headless).
 
     python3 tools/sim/sim_run.py sim/scenariusze/regresja/m0_pusty.yaml [--mode szybki|dokladny]
-        [--jobs N] [--estimate] [--godot PATH] [--no-compare]
+        [--jobs N] [--estimate] [--godot PATH] [--no-compare] [--zachowaj-dzienniki]
     python3 tools/sim/sim_run.py --stan [--zapisz]   # odcisk gry vs sim/stan_silnika.json
 
 Python tylko buduje przebiegi, odpala `scripts/sim/headless_runner.gd` (Mechanik) i liczy metryki
 z dziennika JSONL (tools/sim/metrics.py). Żadnego modelu zasad gry. Nadpisania tylko w pamięci
 (`--override`, `--overrides`) – pliki `data/` nietknięte (sprawdzane hashami przed/po).
 
-Wynik: sim/wyniki/<YYYY-MM-DD>-<nazwa>/ → scenariusz.yaml, dane.csv, sesje.csv, wynik.json,
-zdarzenia/*.jsonl, podsumowanie.md. Python 3.9 (bez `match`).
+Wynik: sim/wyniki/<YYYY-MM-DD>-<nazwa>/ → scenariusz.yaml, wynik.json (agregaty metryk – do porównań),
+podsumowanie.md. Do końca MVP (decyzja autora 2026-11-02) dzienniki i surowe wyniki są kasowane
+po policzeniu metryk; `--zachowaj-dzienniki` zostawia też dane.csv, sesje.csv, zdarzenia/*.jsonl, meta/.
+Python 3.9 (bez `match`).
 """
 
 import argparse
@@ -201,8 +203,32 @@ def variant_label(ov):
     return "baza" if not ov else ",".join("%s=%s" % (k, v) for k, v in sorted(ov.items()))
 
 
-def build_runs(sc, mode):
+def meta_variants(sc, meta_label, meta_path, meta_dir):
+    """`perki: [[id…], …]` (M3) – warianty profilu meta z innym `perks_owned` (A/B perków na tych samych
+    seedach). Każdy wariant → plik `<wynik>/meta/<etykieta>.json` (profil bazowy + `perks_owned`, `perks_paid` {}).
+    Kolejność listy = kolejność nakładania (EffectSystem.apply_life_start). Brak pola → jeden wariant (profil)."""
+    lists = sc.get("perki")
+    if not lists:
+        return [(None, meta_label, meta_path)]
+    with open(meta_path, encoding="utf-8") as fh:
+        base = json.load(fh)
+    base = base.get("meta", base)
+    out = []
+    os.makedirs(meta_dir, exist_ok=True)
+    for lst in lists:
+        lst = [str(x) for x in (lst or [])]
+        tag = "+".join(lst) if lst else "-"
+        d = dict(base, perks_owned=lst, perks_paid={})
+        path = os.path.join(meta_dir, re.sub(r"[^A-Za-z0-9_.+-]+", "_", tag)[:120] + ".json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, indent=1)
+        out.append(("perki=" + tag, "%s+perki" % meta_label, path))
+    return out
+
+
+def build_runs(sc, mode, meta_dir=None):
     meta_label, meta_path = resolve_meta(sc)
+    metas = meta_variants(sc, meta_label, meta_path, meta_dir or os.path.join(RESULTS, ".meta"))
     chars = sc.get("postacie") or ["condemned"]
     bots = sc.get("boty") or ["losowy"]
     lives = sc.get("zycia_na_sesje", 1)
@@ -210,15 +236,18 @@ def build_runs(sc, mode):
         raise SystemExit("zycia_na_sesje=%r: kampanie `do_finalu` od M9" % lives)
     repeat = bool(sc.get("determinizm", False))
     runs = []
-    for ov, char, bot in itertools.product(override_variants(sc), chars, bots):
+    for (mv, m_label, m_path), ov, char, bot in itertools.product(metas, override_variants(sc), chars, bots):
         if bot not in BOT_IDS:
             raise SystemExit("nieznany bot `%s` (tools/sim/bots.md)" % bot)
+        label = variant_label(ov)
+        if mv:
+            label = mv if not ov else "%s,%s" % (mv, label)
         for seed in seeds_for(sc, mode):
             for rep in ([0, 1] if repeat else [0]):
                 runs.append({
-                    "variant": variant_label(ov), "overrides": ov, "character": char, "bot": bot,
+                    "variant": label, "overrides": ov, "character": char, "bot": bot,
                     "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 1)),
-                    "meta_label": meta_label, "meta_path": meta_path,
+                    "meta_label": m_label, "meta_path": m_path,
                     "max_ticks": sc.get("max_ticks"),
                     "allow_debug": bool(sc.get("pozwol_debug", False)),
                 })
@@ -285,7 +314,7 @@ def content_digest(events):
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def analyse(results, wanted, seed_alarm=True):
+def analyse(results, wanted, seed_alarm=True, by_life=False):
     """Per sesja i per życie: metryki + alarmy M0 (od M2: seed bez wpływu na grę = alarm)."""
     life_rows, sess_rows, alarms, notes = [], [], [], []
     for res in results:
@@ -375,6 +404,8 @@ def analyse(results, wanted, seed_alarm=True):
     id_cols = ("variant", "character", "bot", "seed", "life", "life_seed", "reason", "_ov")
     for lrow in life_rows:
         g = "%s | %s | %s" % (lrow["variant"], lrow["character"], lrow["bot"])
+        if by_life:  # kampania (M3): krzywa po numerze życia – osobna grupa na każde życie
+            g += " | L%02d" % int(lrow["life"])
         aggs.setdefault(g, {})
         for col, v in lrow.items():
             if col not in id_cols:
@@ -383,6 +414,8 @@ def analyse(results, wanted, seed_alarm=True):
         if srow["rep"]:
             continue
         g = "%s | %s | %s" % (srow["variant"], srow["character"], srow["bot"])
+        if by_life:
+            g += " | sesja"
         aggs.setdefault(g, {})
         for name in metrics.SESSION_METRICS:
             aggs[g].setdefault(name, []).append(srow[name])
@@ -430,6 +463,12 @@ def scenario_checks(sc, life_rows):
         bots = k.get("bot")
         if bots is not None and r["bot"] not in (bots if isinstance(bots, list) else [bots]):
             return False
+        life = k.get("zycie")  # M3: kontrola tylko na danym numerze życia (int albo lista)
+        if life is not None and int(r.get("life", 0)) not in (life if isinstance(life, list) else [life]):
+            return False
+        part = k.get("wariant_zawiera")  # M3: podciąg etykiety wariantu (np. jedna oś iloczynu nadpisań)
+        if part is not None and part not in r["variant"]:
+            return False
         var = k.get("wariant")
         return var is None or r["variant"] == var
 
@@ -451,7 +490,9 @@ def scenario_checks(sc, life_rows):
         if n == 0 and none == 0:
             alarms.append("KONTROLA %s: brak metryki w danych" % m)
             continue
-        info.append("%s%s ∈ [%s, %s]: %d/%d żyć OK" % (m, (" (%s)" % k["bot"]) if k.get("bot") else "", lo, hi,
+        info.append("%s%s%s%s ∈ [%s, %s]: %d/%d żyć OK" % (m, (" (%s)" % k["bot"]) if k.get("bot") else "",
+                                                    (" [%s]" % k["wariant_zawiera"]) if k.get("wariant_zawiera") else "",
+                                                    (" życie %s" % k["zycie"]) if k.get("zycie") is not None else "", lo, hi,
                                                     n + none - len(bad), n + none))
         for r, v in bad[:5]:
             alarms.append("%s: %s = %s poza [%s, %s] (%s, seed %s, życie %s)%s" % (
@@ -538,6 +579,22 @@ def previous_result(name, current_dir):
     return None, None
 
 
+KEEP_FILES = ("podsumowanie.md", "wynik.json", "scenariusz.yaml")
+
+
+def purge_raw(out_dir):
+    """Do końca MVP (decyzja autora 2026-11-02): w wyniku zostają podsumowanie.md, wynik.json
+    (agregaty do porównań) i scenariusz.yaml; dzienniki JSONL, meta/ i surowe CSV – kasowane."""
+    for name in os.listdir(out_dir):
+        if name in KEEP_FILES:
+            continue
+        path = os.path.join(out_dir, name)
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+        else:
+            os.remove(path)
+
+
 def write_csv(path, rows):
     if not rows:
         open(path, "w").close()
@@ -567,6 +624,8 @@ def main(argv=None):
     ap.add_argument("--nadpisz", action="store_true", help="nadpisz dzisiejszy wynik tej nazwy zamiast <data>-<n>-")
     ap.add_argument("--stan", action="store_true", help="porównaj grę z sim/stan_silnika.json")
     ap.add_argument("--zapisz", action="store_true", help="z --stan: zapisz bieżący odcisk")
+    ap.add_argument("--zachowaj-dzienniki", action="store_true",
+                    help="zostaw dane.csv, sesje.csv, zdarzenia/*.jsonl i meta/ (domyślnie kasowane po metrykach)")
     a = ap.parse_args(argv)
     if a.stan:
         return cmd_stan(a.zapisz)
@@ -579,9 +638,6 @@ def main(argv=None):
     unknown = [m for m in wanted if not metrics.known(m)]
     if unknown:
         raise SystemExit("nieznane metryki %s (tools/sim/metrics.py)" % unknown)
-    runs = build_runs(sc, mode)
-    jobs = max(1, min(10, a.jobs or max(1, (os.cpu_count() or 2) - 1), len(runs)))
-
     stamp = datetime.date.today().isoformat()
     out_dir = os.path.join(RESULTS, "%s-%s" % (stamp, sc["nazwa"]))
     if not a.estimate and not a.nadpisz:
@@ -595,6 +651,8 @@ def main(argv=None):
     if os.path.isdir(os.path.dirname(ev_dir)):
         shutil.rmtree(os.path.dirname(ev_dir))
     os.makedirs(ev_dir)
+    runs = build_runs(sc, mode, os.path.join(os.path.dirname(ev_dir), "meta"))
+    jobs = max(1, min(10, a.jobs or max(1, (os.cpu_count() or 2) - 1), len(runs)))
 
     hashes_before = data_hashes()
     t_start = time.time()
@@ -621,7 +679,8 @@ def main(argv=None):
     elapsed = time.time() - t_start
 
     life_rows, sess_rows, alarms, notes, checks, aggs = analyse(
-        results, wanted, seed_alarm=bool(sc.get("seed_zmienia_gre", True)))
+        results, wanted, seed_alarm=bool(sc.get("seed_zmienia_gre", True)),
+        by_life=bool(sc.get("grupuj_po_zyciu", False)))
     sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows)
     alarms += sc_alarms
     notes += sc_notes
@@ -632,12 +691,14 @@ def main(argv=None):
         alarms.append("PLIKI data/ ZMIENIŁY SIĘ W TRAKCIE SYMULACJI (nadpisania mają być tylko w pamięci)")
 
     shutil.copy(a.scenario, os.path.join(out_dir, "scenariusz.yaml"))
-    write_csv(os.path.join(out_dir, "dane.csv"), life_rows)
-    write_csv(os.path.join(out_dir, "sesje.csv"), sess_rows)
+    if a.zachowaj_dzienniki:
+        write_csv(os.path.join(out_dir, "dane.csv"), life_rows)
+        write_csv(os.path.join(out_dir, "sesje.csv"), sess_rows)
     fp = fingerprint()
     wynik = {"nazwa": sc["nazwa"], "data": stamp, "tryb": mode, "commit": fp["commit"],
              "dirty": fp["dirty"], "przebiegi": len(runs), "procesy": jobs,
              "czas_s": round(elapsed, 2), "seedy": sorted({r["seed"] for r in runs}),
+             "wall_s_sesja": metrics.aggregate([r["wall_s"] for r in sess_rows]),  # wydajność bez sesje.csv
              "agregaty": aggs, "kontrole": checks, "kontrole_scenariusza": sc_info,
              "alarmy": alarms, "uwagi": notes,
              "werdykt": "PRZECHODZI" if not alarms else "ALARM"}
@@ -649,8 +710,11 @@ def main(argv=None):
     md = render_summary(sc, wynik, wanted, prev_name, prev)
     with open(os.path.join(out_dir, "podsumowanie.md"), "w", encoding="utf-8") as fh:
         fh.write(md)
+    if not a.zachowaj_dzienniki:
+        purge_raw(out_dir)
     print(render_console(sc, wynik, wanted, prev_name, prev))
-    print("→ %s" % os.path.relpath(out_dir, ROOT))
+    print("→ %s%s" % (os.path.relpath(out_dir, ROOT),
+                      "" if a.zachowaj_dzienniki else "  (dzienniki skasowane; pełny zapis: --zachowaj-dzienniki)"))
     return 0 if not alarms else 1
 
 
@@ -702,6 +766,7 @@ def render_summary(sc, w, wanted, prev_name, prev):
            "- Kryterium: %s" % sc.get("kryterium", "–"),
            "- Typ: %s · tryb %s · %d przebiegów (%d procesów, %.1f s) · seedy %s" % (
                sc.get("typ", "–"), w["tryb"], w["przebiegi"], w["procesy"], w["czas_s"], _seed_span(w["seedy"])),
+           "- Czas procesu na sesję: %s s" % metrics.fmt_agg(w.get("wall_s_sesja") or {}),
            "- Gra: commit `%s`%s · profil meta `%s` · Krąg %s" % (
                w["commit"], " + niezacommitowane zmiany w data/scripts/scenes" if w["dirty"] else "",
                (sc.get("meta") or {"profil": "nowe"}), sc.get("krag", 1)),

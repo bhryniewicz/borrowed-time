@@ -149,7 +149,8 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	var trophy := false
 	if not nothing:
 		Run.earn(&"blood", blood, &"machine", m.id)
-		var chance := (float(def.trophy_chance) + effects.stat(&"trophy_chance_add")) / PCT
+		var chance := minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")) / PCT,
+			effects.stat(&"trophy_chance_cap"))
 		if chance > 0.0:
 			trophy = Rng.roll(LOOT, chance)
 	var o := {
@@ -177,8 +178,9 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	var survivor := false
 	if not nothing:
 		Run.earn(&"souls", souls, &"machine", m.id)
-		var chance := minf((float(def.survivor_chance) + effects.stat(&"survivor_chance_add")) / PCT,
-			effects.stat(&"survivor_chance_cap"))
+		# M3 (Q-047): survivor_chance_mult (Pact of the Flock ×1.5, Opal ×2) na sumie punktow, potem twardy cap.
+		var chance := minf((float(def.survivor_chance) + effects.stat(&"survivor_chance_add")) / PCT
+			* effects.stat(&"survivor_chance_mult"), effects.stat(&"survivor_chance_cap"))
 		if chance > 0.0:
 			survivor = Rng.roll(LOOT, chance)
 	var o := {

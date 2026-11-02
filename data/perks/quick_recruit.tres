@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"quick_recruit"
+name_key = "PERK_QUICK_RECRUIT_NAME"
+desc_key = "PERK_QUICK_RECRUIT_DESC"
+branch = &"helpers"
+tier = 1
+base_cost = 5
+requires = Array[StringName]([])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "recruit_cost_mult", "op": "mult", "value": 0.8}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_quick_recruit"
+pos = Vector2(303, 383)
+shape = &"circle"
+status = &"waiting_for_effect"
+effect_milestone = "M6"
+note = "perki/01 §2.5 · id d. quick_conversion (D-2026-11-02); icon_id tymczasowo stary do przemianowania przez Grafika (Q-073) · nie obniża najmu na Ladzie · czytelnik HelperSystem M6 · ROBOCZE"

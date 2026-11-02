@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=116 format=3]
+[gd_resource type="Theme" load_steps=147 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -58,6 +58,19 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_fam_trial.png" id="t_fam_trial"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_pip.png" id="t_pip"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_pip_on.png" id="t_pip_on"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_card_summary.png" id="t_card_summary"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_modal_scab.png" id="t_modal_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_score_scab.png" id="t_score_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_section_inset.png" id="t_section_inset"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tooltip.png" id="t_tooltip"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_price_scab.png" id="t_price_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_button_warn.png" id="t_button_warn"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pill.png" id="t_pill"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pill_scab.png" id="t_pill_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pill_blood.png" id="t_pill_blood"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_check.png" id="t_check"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_check_on.png" id="t_check_on"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_top_bar_scab.png" id="t_top_bar_scab"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 
@@ -707,6 +720,212 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxTexture" id="sb_card_summary"]
+content_margin_left = 56.0
+content_margin_top = 48.0
+content_margin_right = 56.0
+content_margin_bottom = 44.0
+texture = ExtResource("t_card_summary")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_modal_scab"]
+content_margin_left = 36.0
+content_margin_top = 32.0
+content_margin_right = 36.0
+content_margin_bottom = 32.0
+texture = ExtResource("t_modal_scab")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_score_scab"]
+content_margin_left = 30.0
+content_margin_top = 22.0
+content_margin_right = 30.0
+content_margin_bottom = 22.0
+texture = ExtResource("t_score_scab")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_score_scab_sm"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_score_scab")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_inset"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_section_inset")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="sb_inset_time"]
+content_margin_left = 28.0
+content_margin_top = 16.0
+content_margin_right = 28.0
+content_margin_bottom = 16.0
+texture = ExtResource("t_section_inset")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="sb_inset_stat"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+texture = ExtResource("t_section_inset")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="sb_inset_bare"]
+content_margin_left = 7.0
+content_margin_top = 7.0
+content_margin_right = 7.0
+content_margin_bottom = 7.0
+texture = ExtResource("t_section_inset")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tooltip"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("t_tooltip")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sb_price_scab"]
+content_margin_left = 17.0
+content_margin_top = 12.0
+content_margin_right = 17.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_price_scab")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_warn"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+texture = ExtResource("t_button_warn")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pill"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("t_pill")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pill_poor"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("t_pill_scab")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_goal"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_pill_scab")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_goal_on"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_pill_blood")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_check"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_check")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_check_on"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_check_on")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_top_bar_scab"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 7.0
+texture = ExtResource("t_top_bar_scab")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 7.0
+
 [sub_resource type="StyleBoxFlat" id="sb_focus"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -939,6 +1158,49 @@ ButtonMachine/styles/pressed = SubResource("sb_empty")
 ButtonMachine/styles/hover_pressed = SubResource("sb_empty")
 ButtonMachine/styles/disabled = SubResource("sb_empty")
 ButtonMachine/styles/focus = SubResource("sb_empty")
+PanelCardSummary/base_type = &"PanelContainer"
+PanelCardSummary/styles/panel = SubResource("sb_card_summary")
+PanelModalScab/base_type = &"PanelContainer"
+PanelModalScab/styles/panel = SubResource("sb_modal_scab")
+PanelScoreScab/base_type = &"PanelContainer"
+PanelScoreScab/styles/panel = SubResource("sb_score_scab")
+PanelScoreScabSm/base_type = &"PanelContainer"
+PanelScoreScabSm/styles/panel = SubResource("sb_score_scab_sm")
+PanelInset/base_type = &"PanelContainer"
+PanelInset/styles/panel = SubResource("sb_inset")
+PanelInsetTime/base_type = &"PanelContainer"
+PanelInsetTime/styles/panel = SubResource("sb_inset_time")
+PanelInsetStat/base_type = &"PanelContainer"
+PanelInsetStat/styles/panel = SubResource("sb_inset_stat")
+PanelInsetBare/base_type = &"PanelContainer"
+PanelInsetBare/styles/panel = SubResource("sb_inset_bare")
+PanelTooltip/base_type = &"PanelContainer"
+PanelTooltip/styles/panel = SubResource("sb_tooltip")
+PanelPriceScab/base_type = &"PanelContainer"
+PanelPriceScab/styles/panel = SubResource("sb_price_scab")
+PanelPill/base_type = &"PanelContainer"
+PanelPill/styles/panel = SubResource("sb_pill")
+PanelPillPoor/base_type = &"PanelContainer"
+PanelPillPoor/styles/panel = SubResource("sb_pill_poor")
+PanelGoal/base_type = &"PanelContainer"
+PanelGoal/styles/panel = SubResource("sb_goal")
+PanelGoalOn/base_type = &"PanelContainer"
+PanelGoalOn/styles/panel = SubResource("sb_goal_on")
+PanelCheck/base_type = &"Panel"
+PanelCheck/styles/panel = SubResource("sb_check")
+PanelCheckOn/base_type = &"Panel"
+PanelCheckOn/styles/panel = SubResource("sb_check_on")
+PanelTopBarScab/base_type = &"PanelContainer"
+PanelTopBarScab/styles/panel = SubResource("sb_top_bar_scab")
+ButtonWarn/base_type = &"Button"
+ButtonWarn/styles/normal = SubResource("sb_btn_warn")
+ButtonWarn/styles/hover = SubResource("sb_btn_warn")
+ButtonWarn/styles/pressed = SubResource("sb_btn_warn")
+ButtonWarn/styles/hover_pressed = SubResource("sb_btn_warn")
+ButtonWarn/colors/font_color = Color(0.937255, 0.101961, 0.101961, 1)
+ButtonWarn/colors/font_hover_color = Color(0.937255, 0.101961, 0.101961, 1)
+ButtonWarn/colors/font_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
+ButtonWarn/colors/font_hover_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
 LabelDark/base_type = &"Label"
 LabelDark/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
 LabelDark/font_sizes/font_size = 16

@@ -1,6 +1,6 @@
 extends GutTest
-# ChuteSystem (M2 §12): start 2, fala 2 co 15 s, rynna przy pelnych pierscieniach (nic nie przepada),
-# zsuwanie po zabraniu, licznik fali stoi przy pelnej rynnie (ROBOCZE).
+# ChuteSystem (M2 §12): start 2, fala 2 co chute.wave_interval_s (dane), rynna przy pelnych pierscieniach
+# (nic nie przepada), zsuwanie po zabraniu, licznik fali stoi przy pelnej rynnie (ROBOCZE).
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -15,6 +15,11 @@ func before_each() -> void:
 	GameAPI.start_life({"seed": 21})
 
 
+## Odstep fali z danych (balance.json → chute.wave_interval_s), nie stala w tescie.
+func _interval_s() -> float:
+	return float(DB.balance.get_value("chute.wave_interval_s", 0.0))
+
+
 func after_each() -> void:
 	rec.call(&"stop")
 	GameAPI.end_life(&"test")
@@ -25,7 +30,7 @@ func test_start_two_victims() -> void:
 	assert_eq(Run.chute.rings.size(), 4)
 	assert_eq(Run.chute.waiting().size(), 2)
 	assert_eq(Run.chute.gutter.size(), 0)
-	assert_almost_eq(Run.chute.next_wave_s(), 15.0, 0.001, "NEXT WAVE 0:15")
+	assert_almost_eq(Run.chute.next_wave_s(), _interval_s(), 0.001, "NEXT WAVE = chute.wave_interval_s")
 
 
 func test_victim_arrived_events() -> void:
@@ -38,8 +43,8 @@ func test_victim_arrived_events() -> void:
 			assert_true(p.has(key), "victim_arrived ma %s" % key)
 
 
-func test_wave_every_15s_size_2() -> void:
-	var t := DB.balance.s_to_ticks(15.0)
+func test_wave_every_interval_size_2() -> void:
+	var t := DB.balance.s_to_ticks(_interval_s())
 	GameAPI.advance(t - 1)
 	assert_eq(Run.chute.waiting().size(), 2)
 	GameAPI.advance(1)
@@ -49,7 +54,7 @@ func test_wave_every_15s_size_2() -> void:
 
 
 func test_full_floor_buffers_in_gutter_no_loss() -> void:
-	var t := DB.balance.s_to_ticks(15.0)
+	var t := DB.balance.s_to_ticks(_interval_s())
 	GameAPI.advance(t * 2)
 	assert_eq(Run.chute.waiting().size(), 4)
 	assert_eq(Run.chute.gutter.size(), 2, "druga fala czeka w rynnie")
@@ -59,7 +64,7 @@ func test_full_floor_buffers_in_gutter_no_loss() -> void:
 
 
 func test_wave_timer_stops_when_full() -> void:
-	var t := DB.balance.s_to_ticks(15.0)
+	var t := DB.balance.s_to_ticks(_interval_s())
 	GameAPI.advance(t * 2)
 	var left := Run.chute.wave_left_ticks
 	GameAPI.advance(t * 3)
@@ -68,7 +73,7 @@ func test_wave_timer_stops_when_full() -> void:
 
 
 func test_drain_on_take() -> void:
-	var t := DB.balance.s_to_ticks(15.0)
+	var t := DB.balance.s_to_ticks(_interval_s())
 	GameAPI.advance(t * 2)
 	var first: VictimSystem.VictimInst = Run.chute.rings[0]
 	var next: VictimSystem.VictimInst = Run.chute.gutter[0]
@@ -96,4 +101,4 @@ func test_place_victim_action_takes_from_ring() -> void:
 
 func test_wave_interval_mult_stat() -> void:
 	Run.effects.add_mod(&"wave_interval_mult", &"mult", 0.8, &"test:open_door")
-	assert_eq(Run.chute.interval_ticks(), DB.balance.s_to_ticks(12.0))
+	assert_eq(Run.chute.interval_ticks(), DB.balance.s_to_ticks(_interval_s() * 0.8))

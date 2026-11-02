@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_pact_of_flesh",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_pact_of_flesh.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'pF'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "A": "panel",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   "...........VVVV...........",
+   "..........VbbbaV..........",
+   ".........VbaAAaaV.........",
+   "........VbaAVVaaaV........",
+   "........VaAV..VaaaV.......",
+   ".........VV....VbAV.......",
+   "...............VbAV.......",
+   "...............VbAV.......",
+   "...............VbAV.......",
+   "...............VbAV.......",
+   "...............VbAV.......",
+   "...........VVVVbAAV.......",
+   ".........VVRRRRRrVV.......",
+   "........VRRrrrrrrRrV......",
+   ".......VRrrrBrrrrrrrV.....",
+   "......VRrrDDrrrrrrrrrV....",
+   "......VRrrrDDDrrBrrrDV....",
+   "......VRrrrrrDDDrrrrDV....",
+   "......VrrrrrrrrDDrrrDV....",
+   ".......VrrrrrrrrrDrDV.....",
+   "........VrDrrrrrrDDV......",
+   ".........VVrDDDDDVV.......",
+   "...........VVVVVV.........",
+   ".........................."
+  ]
+ ]
+}

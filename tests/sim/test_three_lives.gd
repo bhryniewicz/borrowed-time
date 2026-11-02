@@ -1,0 +1,111 @@
+extends GutTest
+## M3 §12: trzy zycia headless z rozliczeniem Blizn, zakupami bota miedzy zyciami, --meta z perkami, determinizm.
+
+const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
+const BLOODY := "res://scripts/sim/bots/bot_bloody.gd"
+const LOG_A := "user://test_three_lives_a.jsonl"
+const LOG_B := "user://test_three_lives_b.jsonl"
+const META_FILE := "user://test_konto_srednie.json"
+## Kolejnosc zakupow jak profil `krwawy` z kamienia (Klepsydra → Maszyny → Ofiary).
+const PRIORITY := ["sand_reserve", "fifth_slot", "longer_queue", "slow_grains", "borrowed_minute", "deep_reserve"]
+
+var tree: PerkTree
+
+
+func before_each() -> void:
+	EventBus.disable_log()
+	GameAPI.end_life(&"test")
+	GameAPI.max_ticks = 0
+	Meta.reset()
+	tree = PerkTree.new()
+	tree.install()
+
+
+func after_each() -> void:
+	EventBus.disable_log()
+	GameAPI.end_life(&"test")
+	GameAPI.max_ticks = 0
+	tree.restore()
+	DB.reload()
+	Meta.reset()
+
+
+## Jak runner (sim_session): begin_life przez decide, advance 1 s + bot.step, potem bot.on_life_settled.
+func _play(lives: int, base_seed: int) -> Array:
+	if Run.demon != null:
+		Run.demon.clear()  # bez dymkow przeniesionych z poprzedniego testu
+	var bot: BotBase = (load(BLOODY) as GDScript).new(base_seed)
+	bot.perk_priority = PRIORITY
+	GameAPI.max_ticks = 24000
+	var out: Array = []
+	for i in lives:
+		var r := GameAPI.decide({"id": "begin_life", "params": {"seed": base_seed + i}})
+		assert_true(r["ok"], "begin_life miedzy zyciami")
+		var step := DB.balance.s_to_ticks(1.0)
+		while Run.is_alive:
+			GameAPI.advance(step)
+			if Run.is_alive:
+				bot.step()
+		var s := GameAPI.last_summary.duplicate(true)
+		s["perks_bought"] = bot.on_life_settled(s)
+		out.append(s)
+	return out
+
+
+func test_three_lives_bloody_bot_buys_perks() -> void:
+	var lives := _play(3, 1)
+	assert_eq(lives.size(), 3)
+	assert_eq(Meta.lives_played, 3)
+	assert_gt(Meta.perks_owned.size(), 0, "po 3 zyciach co najmniej 1 perk")
+	var total := 0
+	for s: Dictionary in lives:
+		assert_eq(s["reason"], "sand_out")
+		assert_gt(int(s["scars_total"]), 0)
+		total += int(s["scars_total"])
+	var paid := 0
+	for k: Variant in Meta.perks_paid:
+		paid += int(Meta.perks_paid[k])
+	assert_eq(Meta.scars + paid, total, "Blizny: zarobione = saldo + wydane")
+	assert_gte(float(lives[2]["time_s"]), float(lives[0]["time_s"]), "zycie 3 >= zycie 1 (perki dzialaja)")
+	assert_eq(lives[1]["perks"], lives[0]["perks_bought"], "zycie 2 startuje z perkami kupionymi po 1.")
+
+
+func test_meta_input_with_perks() -> void:
+	Meta.perks_owned = [&"sand_reserve", &"slow_grains", &"borrowed_minute", &"deep_reserve"]
+	Meta.perks_paid = {"sand_reserve": 4, "slow_grains": 9, "borrowed_minute": 18, "deep_reserve": 27}
+	Meta.lives_played = 10
+	Meta.scars = 12
+	var f := FileAccess.open(META_FILE, FileAccess.WRITE)
+	f.store_string(JSON.stringify(Meta.to_dict()))
+	f.close()
+	Meta.reset()
+	assert_true(Meta.load_from_file(META_FILE))
+	GameAPI.decide({"id": "begin_life", "params": {"seed": 3}})
+	var snap := GameAPI.snapshot()
+	assert_almost_eq(float(snap["run"]["sand_s"]), 270.0, 0.001, "180 + 30 + 60 (--meta konto-srednie)")
+	assert_almost_eq(float(snap["run"]["rate"]), 0.95, 0.0001)
+	assert_eq(snap["run"]["rescues_left"], 1)
+	assert_eq(snap["run"]["life"], 11)
+	DirAccess.remove_absolute(META_FILE)
+
+
+func test_determinism_three_lives() -> void:
+	EventBus.enable_log(LOG_A)
+	var a := _play(3, 21)
+	EventBus.disable_log()
+	var meta_a := JSON.stringify(Meta.to_dict())
+	GameAPI.between_screen = &""
+	Meta.reset()
+	EventBus.enable_log(LOG_B)
+	var b := _play(3, 21)
+	EventBus.disable_log()
+	assert_eq(JSON.stringify(a), JSON.stringify(b))
+	assert_eq(JSON.stringify(Meta.to_dict()), meta_a)
+	# Pierwsza linia (akcja begin_life) ma naglowek t/sand/life poprzedniego zycia (innego w a i b) – poza porownaniem.
+	var la := FileAccess.get_file_as_string(LOG_A).split("\n", true, 1)
+	var lb := FileAccess.get_file_as_string(LOG_B).split("\n", true, 1)
+	assert_gt(la[1].length(), 0)
+	assert_eq(la[1], lb[1], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
+	var lines := EventLog.read(LOG_A)
+	assert_eq(EventLog.count(lines, "life_settled"), 3)
+	assert_eq(EventLog.count(lines, "perk_carved"), Meta.perks_owned.size())

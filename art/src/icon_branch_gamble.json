@@ -1,0 +1,44 @@
+{
+ "id": "icon_branch_gamble",
+ "out": "assets/sprites/scar_tree/icons/icon_branch_gamble.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'embG' (emblemat kierunku)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "...........VV.............",
+   ".........VVBBVV...........",
+   ".......VVBBBBBBVV.........",
+   ".....VVBBBBBBBBBBVV.......",
+   "...VVBBBBBBBBBBBBBBVV.....",
+   "..VBBBBBBBBVVVBBBBBBBV....",
+   ".VBBbBBBBBBVVVBBBBBBbbV...",
+   ".VBBbBbBBBBBBBBBBBbbbFV...",
+   ".VBbbBbBbBBBBBBBbbbbFfV...",
+   ".VBbbbbBbBbBBBbbbbFFFfV...",
+   ".VBbbVVbbBbBbbbbFFFFFfV...",
+   ".VBbbVVbbbbbbbFFrrFFFfV...",
+   ".VBbbVVbbbbFbFFFrrFFFfV...",
+   ".VBbbbbbbbbFbFFFrrFFFfV...",
+   ".VBbbbbbbbbFbFFFFFFFFfV...",
+   ".VBbbbbbVVbFbFFFFFFFVVV...",
+   ".VBbbbbbVVbFbFFFFFFFVVV...",
+   ".VbbbbbbVVbFbFFFFFFFVVV...",
+   "..VbFbbbbbbFbFFFFFFffV....",
+   "...VVbFbbbbFbFFFFffVV.....",
+   ".....VVbFbbFbFFffVV.......",
+   ".......VVbFFbffVV.........",
+   ".........VVFfVV...........",
+   "...........VV.............",
+   ".........................."
+  ]
+ ]
+}

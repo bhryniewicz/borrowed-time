@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_pill",
+ "out": "assets/theme/9p_pill.png",
+ "note": "Pigułka ceny węzła (.st-pill): void, ink 2, ramka flesh-dark 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "f": "flesh-dark",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKffffffKK",
+   "KKffffffKK",
+   "KKffVVffKK",
+   "KKffVVffKK",
+   "KKffffffKK",
+   "KKffffffKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cheap_envelopes"
+name_key = "PERK_CHEAP_ENVELOPES_NAME"
+desc_key = "PERK_CHEAP_ENVELOPES_DESC"
+branch = &"gamble"
+tier = 1
+base_cost = 4
+requires = Array[StringName]([])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "envelope_price_blood_mult", "op": "mult", "value": 0.9}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_cheap_envelopes"
+pos = Vector2(303, 317)
+shape = &"circle"
+status = &"waiting_for_effect"
+effect_milestone = "M8"
+note = "perki/01 §2.6 · E7: nie Popielata ani Czarna · czytelnik M8 · ROBOCZE"

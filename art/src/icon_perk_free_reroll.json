@@ -1,0 +1,43 @@
+{
+ "id": "icon_perk_free_reroll",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_free_reroll.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'g3'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "B": "bone",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........VVVVVV..........",
+   ".......VVVBBBBBBVVVV......",
+   "......VBBBBBBBBBBBBBV.....",
+   ".....VBBBBVVVVVVBBBBBV....",
+   "....VBBBVV......VVBBBBV...",
+   "...VBBBV..........VBBBBV..",
+   "..VBBBV.VVVVVVVVVVVBBBBV..",
+   "..VBBV.VRRRRRRRRRRrBVBBV..",
+   "..VBBV.VRrrrrrrrrrDVVBBV..",
+   "...VV..VRrDDDDDDDrDV.VV...",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDrrrrrDrDV......",
+   ".......VRrDDDDDDDrDV......",
+   ".......VRrrrrrrrrrDV......",
+   ".......VrDDDDDDDDDDV......",
+   "........VVVVVVVVVVV.......",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

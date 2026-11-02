@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pact_of_the_flock"
+name_key = "PERK_PACT_OF_THE_FLOCK_NAME"
+desc_key = "PERK_PACT_OF_THE_FLOCK_DESC"
+branch = &"pact"
+tier = 0
+base_cost = 60
+requires = Array[StringName]([&"third_hand", &"wax_seal", &"deep_reserve"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "start_with_helper", "class": "choice"}, {"type": "stat_mod", "stat": "survivor_chance_mult", "op": "mult", "value": 1.5}])
+price_effects = Array[Dictionary]([{"type": "stat_mod", "stat": "envelope_price_blood_mult", "op": "mult", "value": 1.25}, {"type": "stat_mod", "stat": "rings_start", "op": "add", "value": -1}])
+icon_id = &"icon_perk_pact_of_the_flock"
+pos = Vector2(128, 216)
+shape = &"pact"
+status = &"waiting_for_effect"
+effect_milestone = "M6"
+note = "perki/01 §4 · start_with_helper planned M6 (survivor_chance_mult działa od M3; cena Kopert od M8, pierścień od M3) · ROBOCZE"

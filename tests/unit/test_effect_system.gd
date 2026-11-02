@@ -133,8 +133,10 @@ func test_apply_effect_add_sand_instant() -> void:
 
 
 func test_planned_type_ignored() -> void:
-	assert_false(Run.effects.apply_effect({"type": "stop_sand_timed", "duration_s": 45}, &"card:stilled"))
-	assert_false(Hourglass.is_stopped())
+	var r := Run.effects.stat(&"sand_rate_mult")
+	assert_false(Run.effects.apply_effect({"type": "sand_rate_mult_timed", "value": 2.0, "duration_s": 15},
+		&"card:haste"))
+	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), r, 0.0001)
 	assert_false(Run.effects.apply_effect({"type": "no_such_type"}, &"card:x"))
 
 
@@ -144,7 +146,10 @@ func test_catalog_statuses() -> void:
 		status[e["id"]] = e["status"]
 	assert_eq(status.get("stat_mod"), "implemented")
 	assert_eq(status.get("add_sand_instant"), "implemented")
-	for id in ["sand_rate_mult_timed", "stop_sand_timed", "extra_life_minute_once"]:
+	for id in ["stop_sand_timed", "extra_life_minute_once", "flag_set", "event_hook", "add_blood", "add_souls",
+			"add_scrap"]:
+		assert_eq(status.get(id), "implemented", id)
+	for id in ["sand_rate_mult_timed", "once_per_life", "add_crystal_start", "start_with_helper"]:
 		assert_eq(status.get(id), "planned", id)
 
 

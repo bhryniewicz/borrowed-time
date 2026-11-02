@@ -354,7 +354,27 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | D64 | Passa przy złej walucie (Q20) | Zabójstwo w złej walucie (`+0`, ⊘) **nie podnosi** Passy. | Zmienia K2 w `mechaniki/02` §2.2; kod (`return` przed `on_kill`) – Q-053 |
 | D65 | Sterowanie ofiarą (Q23) | **Oba** sposoby zostają: klik ofiary → klik Maszyny oraz przeciąganie. | Bez zmian w kodzie |
 
-Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy pełnej posadzce) – zostają otwarte z wartością roboczą; Q21/P-021 (12 s) – rozstrzygnie analiza Analityka.
+| D66 | Strojenie M2 (P-021…P-024; „wszystkie rekomendacje zostawiamy”) | Autor zatwierdził rekomendacje Analityka: **(a)** `resolve.trial_mult` **×1,15** (doprecyzowanie D60; P-022); **(b)** `streak.window_s` **8 s** (P-023) **razem z** `chute.wave_interval_s` **12 s** (P-021); **(c)** Złom na starcie **0**, pomiar po M5 (P-024). Pomysł autora „więcej miejsc na starcie” (D61): Analityk wykazał **brak efektu** (`floor.slots_start` 6 i `chute.rings` 6 – identyczne metryki, miejsca nie są wąskim gardłem w M2) – nie wdrażamy. Wartości nadal ROBOCZE. | Mechanik: `balance.json` (`resolve.trial_mult`, `streak.window_s`, `chute.wave_interval_s`), `stats.json` (`trial_loot_mult.default`, `streak_window_s.default`); `mechaniki/02`, `mechaniki/05`, `balans.md`, `KONCEPT` (Próba) – prośba Q-066; Analityk: ostrzeżenie M7 (Tłum przy oknie 8 s), Ucho w M8 |
+| D67 | Wygląd M3 | Autor zaakceptował: 4 nowe ikony perków zamienników (Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass); ikona Deeper Pockets (wcześniej); dopisek `NEW BEST` w nagłówku podsumowania życia zostaje; pigułka ceny widoczna w trakcie animacji wyrycia perka zostaje (jak makieta). | Grafik/Animator: bez zmian |
+| D68 | Demon a „Piła” | Zasada „bez znaków Piły” (CLAUDE.md) stosowana: recenzent M3 wykrył, że demon przypomina lalkę z „Piły”; **Grafik przeprojektowuje demona**, wariant wybiera autor. | `KOLEJKA.md` Q-067, `STAN.md` „W toku” |
+
+Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy pełnej posadzce) – zostają otwarte z wartością roboczą; Q21/P-021 (12 s) – rozstrzygnięte w D66.
+
+
+### 2.21 Decyzje autora z 02.11.2026 (zamknięcie M3: strojenie Blizn, demon, nazwy)
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D69 | Wzór Blizn (P-025) | Autor zatwierdził: `life.scars_per_minute` **2,0 do M9** (ROBOCZE); w M9 wraca **1,0 + Lata × 0,5** i Analityk mierzy od nowa. Pomiar: perki po 10 życiach 7–8 (było 5–6), > 2 życia bez zakupu 0/120. | Wdrożone (`balance.json`); `balans.md` §6, `mechaniki/00` §10; zmienia wzór D6 tylko do M9 (§3) |
+| D70 | Piasek za zabójstwo z perków (P-026) | Autor zatwierdził: piasek z perków na `victim_died` (Turned Glass) **liczy się do limitu 15 s/min** (C3). | Wdrożone: `Hourglass.add_kill_sand`, `balance.json → hourglass.kill_capped_events`, zdarzenie `kill_bonus_capped`; `mechaniki/01`; Turned Glass + Open Door + Pact of Flesh: okno z dochodem ≥ odpływ 0/240 (było 52/240) |
+| D71 | Ripe Sinners (P-027) | Autor zatwierdził: `valuation_mult` **×1,15** (było ×1,1; zaokrąglanie do 5 zjadało premię). | Wdrożone (`data/perks/ripe_sinners.tres`); łup ×1,05–1,08 |
+| D72 | Tempo drzewa (P-028) | Autor zatwierdził zapis: **całe drzewo w 15–17 dobrych (80–90 Blizn) życiach ≈ życie 22–25 kampanii** (zamiast „po 17 życiach całe drzewo”). | `perki/01` §9 zaktualizowane |
+| D73 | Demon – wariant B | Autor wybrał **wariant B** (kozi demon, rogi żelazne, piasek z oczodołów). Wdrożony w grze i w systemie designu (v136), w tym demon za Ladą (domyka D68; Q-067, Q-069). | Grafik: `demon_portrait`, `demon_avatar_talk`, demon za Ladą 74×80 ×4 `ok`; wariant A usunięty |
+| D74 | Ucho z Kaplicy (Q-071) | Okno Passy **−25% proporcjonalnie → 6 s** przy bazie 8 s (nie −1 s). Poziomy Tłumu/Sita w `mechaniki/05` przeliczyć proporcjonalnie z 15 s na 12 s. | Q-080 (Mechanik, M7: poziomy Tłumu), Q-081 (Projektant: tekst i dane Ucha, M4); `mechaniki/08`, `perki/03`, `perki/00` §4; kamień M4 (Ucho `streak_window_s = 3`) – korekta |
+| D75 | Nazwy perków | Perk `quick_recruit` – EN **Quick Recruit**, PL **Szybka Rekrutacja** (d. Quick Conversion; „Conversion/Nawrócenie” zakazane, D32). Longer Queue PL: **Dłuższy Zsyp**. | Wdrożone (Q-073/074/075 zamknięte, migracja zapisu `Meta.PERK_ALIASES`); SLOWNIK, §3 |
+| D76 | Wyniki symulacji | Do końca MVP w `sim/wyniki/` zostają **tylko podsumowania** (nie surowe dzienniki; 3,6 GB → 12 MB). | `sim_run.py`, `.claude/agents/analityk.md`, `.claude/skills/raport` zaktualizowane przez Reżysera |
+
+Cytaty autora Reżyser przekazał w poleceniu zamknięcia M3 (2026-11-02).
 
 ---
 
@@ -373,7 +393,7 @@ Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy
 | Gniazda na start | 1 (Koncept v2 §10) | 4, bez twardego limitu (Maszyny v3) | **4** |
 | Kolejka ofiar | Kolejka przy drzwiach, 1–3 miejsca, przybycie co 4 s, Hak jako bufor, Odprawienie (Koncept v2, Kolejka v1–v2) | Zsyp + pierścienie, fale, Tłum/Sito (Kolejka v3) | **Zsyp** |
 | Ocalony | Wypuść (+150% Dusz) / Cela (5 Dusz/20 s) / Alembik, decyzja na Zapleczu (Krew i Dusze 2.4, dec. 10, 14) | Chór / Alembik / Rekrutuj, decyzja przy Maszynie, bez Celi i Wypuszczenia (Kolejka v3) | **Chór** |
-| Nawrócenie | Pasek Nawrócenia, ucieczka/sabotaż (Koncept v2 §6) | Rekrutacja natychmiastowa za 0:15 piasku (Kolejka v3) | **Natychmiastowa.** Łaska „Szczerość” = koszt rekrutacji −20%; perk „Quick Conversion” = jw.; Kajdany „Zimne Cele” i Łaska „Ciepła Cela” → działają na Chór (miejsce w Chórze / dochód Chóru) |
+| Nawrócenie | Pasek Nawrócenia, ucieczka/sabotaż (Koncept v2 §6) | Rekrutacja natychmiastowa za 0:15 piasku (Kolejka v3) | **Natychmiastowa.** Łaska „Szczerość” = koszt rekrutacji −20%; perk „Quick Recruit” (d. Quick Conversion, D75) = jw.; Kajdany „Zimne Cele” i Łaska „Ciepła Cela” → działają na Chór (miejsce w Chórze / dochód Chóru) |
 | Haki | +10% Krwi za Trofeum (Krew i Dusze 2.3) | +5%, taca max 4 (Kolejka v3) | **+5%** |
 | Zabity Szczególny | Efekt od razu (Koncept v2, Krew i Dusze 2.6) | Specjalne Trofeum, efekt po spaleniu (Kolejka v3 dec. 21) | **Trofeum** |
 | Rekrutacja Szczególnych | Unikalny pomocnik na resztę życia (Koncept v2) | Nie da się zrekrutować; efekt w Chórze / Alembik (Kolejka v3) | **Nie** |
@@ -397,6 +417,11 @@ Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy
 | Stary kod i dokumenty (M0–M9 starego planu) | Aktywne w repo (pułapki, 640×360, 13 kolorów, `Events`, `GameState`…) | Archiwum: `docs/archiwum/stary_koncept_2026-10/`, gałąź `archiwum/stary-koncept` (D32, D33, 31.10) | **Kod od zera wg nowego M0**, odzysk wybranych elementów |
 | Próba (nagroda) | ×2: Krew + Dusze ofiary (K1, `mechaniki/02`) | D60 (02.11.2026): jedna waluta (zginie → Krew, przeżyje → Dusze), mniejszy mnożnik niż ×2 (ROBOCZE, Analityk) | **D60** |
 | Passa przy złej walucie | zabójstwo `+0`/⊘ podnosi Passę (K2) | D64: nie podnosi | **D64** |
+| Wzór Blizn do M9 | minuty × 1 (D6, `perki/01` §6) | D69: minuty × 2 (`life.scars_per_minute` 2,0) do M9; w M9 wraca 1,0 + Lata × 0,5 | **D69** |
+| Piasek z perków za zabójstwo | poza limitem 15 s/min (Turned Glass, M3 przed P-026) | D70: w limicie C3 | **D70** |
+| Demon (wygląd) | wariant A (lalka-podobny, recenzja M3) | D73: wariant B (kozi demon) | **D73** |
+| Okno Passy a Ucho | −1 s (7 s) / „3 s zamiast 4” | D74: −25% → 6 s przy bazie 8 s | **D74** |
+| Perk Quick Conversion | „Quick Conversion” (Kolejka v3) | D75: Quick Recruit / Szybka Rekrutacja | **D75** |
 
 ---
 
@@ -437,6 +462,8 @@ Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy
 | 2026-10-31 | Sekcja 2.19 (D54–D56: Q13=A, Q14=A, system designu jako źródło prawdy o wyglądzie). | Kustosz (na polecenie autora) |
 | 2026-11-02 | D57–D58 (Q15=A, Q16=A; odpowiedź autora „q13 – może tak być” odczytana przez Reżysera jako Q15/Q16); P-019, P-020 przeniesione z §7. | Kustosz (na polecenie autora) |
 | 2026-11-02 | Sekcja 2.20 (D59–D65: test #1 odłożony, Próba jedna waluta z mniejszym mnożnikiem, Passa, zaokrąglanie, Passa przy złej walucie, klik+przeciąganie). | Kustosz (na polecenie autora) |
+| 2026-11-02 | D66–D68 (strojenie M2: Próba ×1,15, Passa 8 s + fala 12 s, Złom 0; wygląd M3; demon a „Piła”); P-021…P-024 przeniesione z §7. | Kustosz (na polecenie autora) |
+| 2026-11-02 | Sekcja 2.21 (D69–D76: zamknięcie M3 – P-025…P-028 zatwierdzone i przeniesione z §7, demon wariant B, Ucho 6 s, nazwy perków, wyniki symulacji tylko podsumowania); 5 wierszy w §3; poprawka wiersza „Nawrócenie” (Quick Recruit). | Kustosz (na polecenie autora) |
 
 ---
 
@@ -564,9 +591,3 @@ Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
 Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
-
-### P-021 · 2026-11-02 · analityk · Rytm fal Zsypu: `chute.wave_interval_s` 15 → 12 [sim]
-Propozycja: `data/balance.json` `chute.wave_interval_s`: 15 → 12 (ROBOCZE; O1 „2 co 15 s”). Przy 2/15 s podaż to 8 ofiar/min, a Maszyna rodziny + Skrzynia przerabiają więcej – Maszyny stoją: `idle_share` krwawy 0,53, duszny 0,48 (próg `mechaniki/03` §7: 0,50). Przy 12 s: 0,43 / 0,39, łup/min +43% / +48%, życie krwawego 189 → 192 s (D7 `life_1_s` 180–240), Zsyp pełny 0% (próg 25%); regresja `m2_posadzka` z nadpisaniem bez nowych alarmów (sweep 30 seedów × 16 wariantów, `sim/wyniki/2026-11-02-m2-fale-sweep/`, weryfikacja `…-m2-posadzka-fala12/`). Symulacja nie pokazuje, czy 12 s nie jest za gęsto dla człowieka (klik ~20/min) – to ocena testu #1.
-Opcje: A) 12 s B) zostaje 15 s (Maszyny ~50% bezczynne do Tłumu w M7) C) fala 3 co 15 s (`chute.wave_size` 3: `idle_share` 0,34/0,32, łup +76%/+87%, większy skok przy wejściu) (rekomendacja: A po teście #1 – jedna zmiana, rozmiar fali zostaje dla Tłumu/Sita)
-Dotyczy: `data/balance.json` (Mechanik), `mechaniki/05` §2.1, `balans.md`, O1
-Status: otwarta – 02.11.2026 autor nie rozstrzygnął; Analityk włącza do analizy Passy (D61)

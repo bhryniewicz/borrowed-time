@@ -28,12 +28,13 @@
       "id": "add_sand_instant",
       "kind": "instant",
       "params": [
-        "value"
+        "value",
+        "kill_capped?"
       ],
       "status": "implemented",
       "owner": "hourglass",
       "milestone": "M1",
-      "note": "value w s: > 0 → Hourglass.add_sand(źródło), < 0 → Hourglass.remove_sand(źródło 'curse', floor curse_floor_s – E2). Alias perki/00 §5.1 'instant' resource=sand. Test: test_effect_system.gd"
+      "note": "kill_capped (bool, P-026): true → Hourglass.add_kill_sand – wspólny limit kill_bonus_cap_s_per_min; w hooku na zdarzeniu z hourglass.kill_capped_events domyślnie true. value w s: > 0 → Hourglass.add_sand(źródło), < 0 → Hourglass.remove_sand(źródło 'curse', floor curse_floor_s – E2). Alias perki/00 §5.1 'instant' resource=sand. Test: test_effect_system.gd"
     },
     {
       "id": "sand_rate_mult_timed",
@@ -53,10 +54,10 @@
       "params": [
         "duration_s"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "hourglass",
-      "milestone": "M8",
-      "note": "Zatrzymana Klepsydra 45 s → Hourglass.stop_for_ticks (już jest, M1). To NIE pauza: Maszyny i fale pracują, Lata stoją (D54)"
+      "milestone": "M3",
+      "note": "Zatrzymana Klepsydra: Hourglass.stop_for_ticks(duration_s) – sumuje się. To NIE pauza: Maszyny, fale i efekty na czas pracują, Lata stoją (D54). Decyzja Q-029: implemented w M3 (Pact of Hours). Karty (Zatrzymana Klepsydra 45 s) – M8. Test: test_effect_system.gd"
     },
     {
       "id": "extra_life_minute_once",
@@ -64,10 +65,10 @@
       "params": [
         "value"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "life",
       "milestone": "M3",
-      "note": "Borrowed Minute: przy 0 piasku +value s raz na życie (mechaniki/01 §2.7); hak LifeSystem.before_death() istnieje od M1"
+      "note": "Borrowed Minute: przy 0 piasku +value s raz na życie (mechaniki/01 §2.7, 00 §10). EffectSystem rejestruje ratunek, LifeSystem.before_death() go zużywa → sand_added {source}, borrowed_minute_used. Kilka źródeł = kilka ratunków (każdy raz). Test: test_life_system.gd"
     },
     {
       "id": "machine_speed_timed",
@@ -182,6 +183,150 @@
       "owner": "chute",
       "milestone": "M8",
       "note": "Przetasuj Kolejkę: ofiary z pierścieni znikają, od razu nowa fala w liczbie wolnych pierścieni (ChuteSystem.return_all_to_gutter)"
+    },
+    {
+      "id": "add_blood",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M3",
+      "note": "Run.earn(blood, value, źródło) → currency_changed {source}; liczy się do Wagi. Pact of Flesh (+5 Krwi za ocalenie, D20) jako efekt event_hook; karty – M8. Wartości w wielokrotnościach 5 (F8) – pilnuje dana. Test: test_effect_system.gd"
+    },
+    {
+      "id": "add_souls",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M3",
+      "note": "jw. dla Dusz (Pact of Flesh +5 Dusz za zabójstwo, D20)"
+    },
+    {
+      "id": "add_scrap",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M3",
+      "note": "jw. dla Złomu (karty – M8). Złom na start życia = stat_mod scrap_start (Scrap Stash), nie ten typ"
+    },
+    {
+      "id": "flag_set",
+      "kind": "flag",
+      "params": [
+        "flag",
+        "value?"
+      ],
+      "status": "implemented",
+      "owner": "effect",
+      "milestone": "M3",
+      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (room_chapel_open_at_start, room_scrapyard_built_at_start, black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
+    },
+    {
+      "id": "event_hook",
+      "kind": "event_hook",
+      "params": [
+        "event",
+        "effect",
+        "where?",
+        "first_per?"
+      ],
+      "status": "implemented",
+      "owner": "effect",
+      "milestone": "M3",
+      "note": "perki/00 §5.1 'trigger': przy zdarzeniu EventBus `event` wykonuje `effect` (dowolny typ implemented poza event_hook) ze źródłem perka. where = {pole payloadu: wartość} (porównanie tekstowe, np. {\"free\": false}); first_per = pole payloadu – tylko pierwsze zdarzenie dla danej wartości w życiu (Pact of Hours: \"machine\"). Zdarzenie effect_triggered przed efektem. Hook działa tylko w trwającym życiu. cooldown_s – planned (M8). Przykład Clockwork Heart: {type: event_hook, event: machine_built, where: {free: false}, effect: {type: add_sand_instant, value: 10}}. Test: test_effect_system.gd"
+    },
+    {
+      "id": "once_per_life",
+      "kind": "event_hook",
+      "params": [
+        "event",
+        "effect",
+        "uses"
+      ],
+      "status": "planned",
+      "owner": "effect",
+      "milestone": "M9",
+      "note": "Ogólny 'raz na życie' (perki/00 §5.1) – w M3 wystarczy extra_life_minute_once i event_hook z first_per (Q-029); wraca, gdy Kajdany/karty go potrzebują"
+    },
+    {
+      "id": "add_crystal_start",
+      "kind": "instant",
+      "params": [
+        "crystal",
+        "count",
+        "machines_only?"
+      ],
+      "status": "planned",
+      "owner": "inventory",
+      "milestone": "M4",
+      "note": "Quartz Seed: 1 Kwarc na start z tagiem machines_only (S4). Decyzja Q-047: typ zamiast statu crystal_start_quartz"
+    },
+    {
+      "id": "start_with_helper",
+      "kind": "instant",
+      "params": [
+        "class"
+      ],
+      "status": "planned",
+      "owner": "helper",
+      "milestone": "M6",
+      "note": "Pact of the Flock (wybór klasy przed życiem), Zegarmistrz (M11 – ta sama nazwa, Q-030). class: executioner | confessor | choice"
+    },
+    {
+      "id": "schematic_goal_met",
+      "kind": "flag",
+      "params": [
+        "tier",
+        "family?"
+      ],
+      "status": "planned",
+      "owner": "schematic",
+      "milestone": "M5",
+      "note": "Remembered Drawing: cel tier II wybranej rodziny spełniony na start (wybór rodziny w Drzewie Blizn – Meta, M5). Torn Corner = stat_mod schematic_goal_tier2_progress_add"
+    },
+    {
+      "id": "add_years",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "planned",
+      "owner": "years",
+      "milestone": "M8",
+      "note": "karty/klucz (M7/M8)"
+    },
+    {
+      "id": "delayed",
+      "kind": "event_hook",
+      "params": [
+        "delay_s",
+        "effect"
+      ],
+      "status": "planned",
+      "owner": "effect",
+      "milestone": "M8",
+      "note": "Pożyczka u Demona jako dane (perki/00 §5.1)"
+    },
+    {
+      "id": "set",
+      "kind": "stat_mod",
+      "params": [
+        "stat",
+        "value",
+        "charges?"
+      ],
+      "status": "planned",
+      "owner": "effect",
+      "milestone": "M8",
+      "note": "Dwie Strony Monety (trial_fixed_chance 0.5), Ostatnie Kajdany (M9)"
     }
   ]
 }

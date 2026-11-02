@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_pill_blood",
+ "out": "assets/theme/9p_pill_blood.png",
+ "note": "Nazwa wyrytego Paktu (.st-goal.on): ramka blood 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKrrrrrrKK",
+   "KKrrrrrrKK",
+   "KKrrVVrrKK",
+   "KKrrVVrrKK",
+   "KKrrrrrrKK",
+   "KKrrrrrrKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

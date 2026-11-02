@@ -38,7 +38,7 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | `--log-events=path` | brak | dziennik JSONL (ścieżka względna = od katalogu roboczego) |
 | `--override=a.b=v` | – | nadpisanie `DB.balance` (wielokrotnie; `v` parsowane jako JSON, inaczej tekst). Klucz z `/` (`kat/id.pole=v`) działa jak `--override-def` |
 | `--overrides=f.json` | – | płaski słownik `{"a.b": v, "machines/sand_cage.work_time_s": 4}`; klucze z `/` → definicje (`DB.override_def`), reszta → `DB.balance`; stosowany przed `--override` |
-| `--override-def=kat/id.pole=v` | – | nadpisanie pola definicji `.tres` w pamięci (M1, Q-019a; wielokrotnie). **Ścisłe:** nieznana kategoria (`DB.CATEGORIES`), id albo pole → komunikat na stderr i kod wyjścia 2 (nic nie jest cicho pomijane). Kolejność: plik → `--override` → `--override-def` |
+| `--override-def=kat/id.pole=v` | – | nadpisanie pola definicji `.tres` w pamięci (M1, Q-019a; wielokrotnie). **Ścisłe:** nieznana kategoria (`DB.CATEGORIES`), id albo pole → komunikat na stderr i kod wyjścia 2 (nic nie jest cicho pomijane). Kolejność: plik → `--override` → `--override-def`. **Pole-lista** (np. `effects`, `price_effects` perka) – wartość jako lista JSON w apostrofach: `'--override-def=perks/turned_glass.effects=[{"type":"event_hook","event":"victim_died","where":{"trial":true,"reason":""},"effect":{"type":"add_sand_instant","value":3}}]'` (elementy przepisywane do typu listy; zły typ = błąd). **Ścieżka do wnętrza pola** (Q-078): `perks/turned_glass.effects.0.effect.value=3` – indeksy list i istniejące klucze słowników (literówka klucza = błąd z listą kluczy). Nadpisanie definicji perka działa od najbliższego `start_life` (`apply_life_start` czyta definicje z `DB`) |
 | (wyjście) `clamped` | – | M2, Q-034a: nadpisania `balance.json`, które trafiają w bazę statu (pole `balance` w `stats.json`) poza jego `min`/`max` – `{"hourglass.start_sand": [1200, 600]}` (żądane, użyte); dodatkowo linia `UWAGA …` na stderr. Kod wyjścia bez zmian – gra i tak przycina (`StatLayer`), więc sweep poza zakresem jest płaski |
 | `--allow-debug` | off | bot widzi akcje `kind: debug` (`debug_end_life`, `debug_add_sand`…). Domyślnie `BotBase.legal()` je pomija – życie kończy piasek (Q-019b) |
 | `--meta=path` | świeże konto | `Meta` z pliku (sam słownik `Meta.to_dict()` albo zapis `{"meta": …}`) |
@@ -46,7 +46,7 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | `--max-ticks=N` | 24 000 (`# ROBOCZE`, 20 min gry przy 0,05 s) | strażnik: koniec życia powodem `max_ticks` |
 | `--verbose` | off | zdarzenie `tick_1s` co sekundę gry (tylko z dziennikiem) |
 
-Pętla: `Save.enabled = false`, `GameAPI.sim_mode = true`; dla każdego życia `GameAPI.start_life({seed, character, circle})`, potem `while Run.is_alive: GameAPI.advance(s_to_ticks(1 s)); bot.step()`. Bot decyduje **raz na sekundę gry** (przy 0,05 s = `advance(20)`), więc zmiana `time.tick_seconds` zmienia liczbę ticków, a nie tempo decyzji.
+Pętla: `Save.enabled = false`, `GameAPI.sim_mode = true`; dla każdego życia `GameAPI.decide({id: begin_life, params: {seed: seed + i, character, circle}})` (M3; wcześniej `start_life`), potem `while Run.is_alive: GameAPI.advance(s_to_ticks(1 s)); bot.step()`, potem `bot.on_life_settled(summary)` (M3 – zakupy na Drzewie Blizn; także po ostatnim życiu). Meta (Blizny, perki, `lives_played`) płynie między życiami w jednym procesie. Bot decyduje **raz na sekundę gry** (przy 0,05 s = `advance(20)`), więc zmiana `time.tick_seconds` zmienia liczbę ticków, a nie tempo decyzji.
 
 Wynik: **ostatnia linia stdout** to JSON (wcześniej Godot drukuje baner):
 
@@ -56,7 +56,8 @@ Wynik: **ostatnia linia stdout** to JSON (wcześniej Godot drukuje baner):
  "lives": [{"life": 1, "seed": 1, "character": "condemned", "circle": 1, "ticks": 3600, "seconds": 180.0,
             "life_time_s": 180.0, "reason": "sand_out", "scars_gained": 0, "kills": 4, "spared": 1,
             "blood_total": 75, "souls_total": 40, "machines_built": 2, "streak_max": 1, "survivors": 0,
-            "trophies": 1, "scales": "bloody"}, …],
+            "trophies": 1, "scales": "bloody", … pola M3 (API.md §4.5): "scars_total", "scar_rows", …,
+            "perks": [], "perks_bought": ["sand_reserve"], "scars_left": 2}, …],
  "meta": { Meta.to_dict() po ostatnim życiu }}
 ```
 
@@ -105,6 +106,8 @@ Pomocniki `BotBase` (M2): `legal_of(&"place_victim")` – legalne akcje o danym 
 
 Zasady: bot widzi grę wyłącznie przez `available_actions()`, `snapshot()` i zdarzenia `EventBus` (może się podłączyć do sygnałów); nie pisze do `Run`/`Meta`; nie używa `Rng` gry. `BotRandom.act_chance = 0.3` (`# ROBOCZE`). `legal()` pomija `kind: debug`, chyba że `allow_debug = true` (`--allow-debug`).
 
+Pomocniki `BotBase` (M3): `on_life_settled(summary) -> Array` (runner woła po każdym życiu; domyślnie `buy_perks(perk_priority_list())`), `buy_perks(priority) -> Array` (po kolei: wyryty/zablokowany pomija, `no_scars` przerywa – bot oszczędza na następny z listy), `perk_priority` (lista id) albo pole `perk_priority` w `params` profilu bota strategii (`sim/boty/<profil>.json`); `BotRandom.on_life_settled` kupuje losowe dostępne perki.
+
 ## 5. Co jest w M0
 
 Akcje `noop`, `end_life` (debug); zdarzenia `life_started`, `life_ended`, `life_settled`, `tick_1s`, `settings_changed`, `action`. Życie kończy tylko akcja `end_life` albo `--max-ticks` – bot losowy kończy życie po kilku sekundach gry. Klepsydra (koniec życia przez `sand_out`) – M1.
@@ -118,5 +121,11 @@ Akcje: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_
 Posadzka, Maszyny tier I, Zsyp, rozstrzyganie, Passa, Waga, Chór-zaślepka. Akcje `build_machine`, `dismantle`, `place_victim` (+ `open_build`/`close_screen`, `kind: screen` – bot ich nie widzi). Zdarzenia i payloady: `API.md` §3 (M2). Bot bezczynny (`--bot=idle`) nadal żyje dokładnie 180 s (Skrzynia Kluczy stoi, ofiary czekają, `FULL_FLOOR` po 30 s); bot losowy buduje i rozbiera Maszyny i umiera wcześniej (seed 1: 54 s). Boty strategii: `--bot=<nazwa>` ładuje `scripts/sim/bots/bot_<nazwa>.gd` (Analityk: `krwawy`, `duszny`).
 
 Dźwignie do sweepów (balance → stat): `chute.wave_interval_s` (stat `wave_interval_s` 5–30), `chute.wave_size` (1–4), `chute.rings` (`rings_start` 2–8), `floor.slots_start` (1–15), `machines.cooldown_s` (0,25–3), `machines.dismantle_refund`, `streak.window_s` (2–6), `resolve.trial_mult` (1,5–3), `resolve.sin_match_loot`; bez statu: `chute.start_count`, `victims.progress_mult`, `victims.progress_every_s`, `resolve.round_mode` (`nearest`/`up`/`down`), `resolve.min_loot`, `streak.step`, `streak.max_level`, `survivors.*`, `profile.scales_threshold`. Definicje: `--override-def=machines/sand_cage.work_time_s=5`, `machines/key_chest.trial_base_survive=40`, `victims/heavy.weight_share=…` (suma ≠ 1 – `DB.validate` tego nie sprawdza w runnerze).
+
+## 8. Co jest w M3
+
+Rozliczenie życia (Blizny – wzór ROBOCZE D6), Drzewo Blizn, perki nakładane na start, Borrowed Minute, hooki perków. Akcje między życiami (`kind: meta` – bot je widzi): `begin_life`, `buy_perk {perk}`, `reset_tree`; `open_scar_tree`/`close_scar_tree` (`kind: screen` – pomijane). Zdarzenia: `perk_carved`, `tree_reset`, `scars_changed`, `scar_found`, `borrowed_minute_used`, `effect_triggered`, `life_started.perks`, rozszerzone `life_settled` (API.md §3, §4.5). `--meta=plik.json` z `perks_owned` – perki działają od pierwszego życia (np. `["sand_reserve", "deep_reserve"]` → `start_sand_s` 270 w `life_started`). Perk bez definicji w `data/perks/` – jedno ostrzeżenie, pominięty.
+
+Dźwignie (M3): `life.scars_per_minute` (2,0 do M9 – P-025), `life.scars_per_year` (0,5 – Lata od M9), `life.first_bonuses` (lista `{id, scars, label_key, when: {pole summary: [min, max]}}` – `--overrides` plikiem JSON), `life.scar_sources` (pusta – D6), `scar_tree.price_step_per_perk` (1), `scar_tree.one_active_pact_from_circle` (5), `run.scrap_start` (stat `scrap_start`, 0–20), ceny perków `--override-def=perks/<id>.base_cost=…`, wartości efektów `--override-def=perks/<id>.effects.<i>[.effect].value=…` (Q-078), `hourglass.kill_capped_events` (`["victim_died"]` – P-026; `[]` = perki poza limitem), wycena bez perka `victims.valuation_mult` / `victims.valuation_mult_masked` (baza statów, 1,0 – Q-078). Metryki: `scars_per_life` (`life_settled.scars_total` / Σ `scars_changed {source: life}`), `perks_bought_per_life` (`perk_carved` między `life_settled` a `life_started`; runner: `lives[].perks_bought`), `lives_without_purchase`, `life_length_by_index` (`life_settled.time_s`), `power_jump` (`time_s` po zakupie / przed), `rescues_per_life` (`borrowed_minute_used`), wkład perka-hooka (`effect_triggered {source}` + następne `sand_added`/`currency_changed` z tym `source`).
 
 Metryki z dziennika (M2 §11 p. 7): `blood_total`/`souls_total` (summary albo Σ `currency_changed.delta > 0` po `currency`), `victims_processed` (`victim_placed`), `streak_max` (summary), `trial_survive_rate` vs średnie `trial_resolved.p_survive`, `machines_built` (`machine_built` z `free: false`), `wrong_currency_count` (`victim_died`/`victim_spared` z `reason: wrong_currency`), `chute_full_s` (Σ `chute_drained.waited_s` + otwarty `chute_full` do końca życia), `sand_net_rate_60s` (`sand_added`/`sand_removed`), `idle_share` (`machine_state_changed`).

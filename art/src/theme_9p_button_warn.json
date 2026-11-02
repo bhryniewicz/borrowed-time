@@ -1,0 +1,35 @@
+{
+ "id": "theme_9p_button_warn",
+ "out": "assets/theme/9p_button_warn.png",
+ "note": "RESET TREE (.st-btn--warn): void, ink 4, ramka scab 3, cień 4, tekst alarm (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKDDDVVDDDKKKKKKKK",
+   "KKKKDDDVVDDDKKKKKKKK",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKDDDDDDDDKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

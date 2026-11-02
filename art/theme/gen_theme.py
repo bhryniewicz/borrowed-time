@@ -194,6 +194,35 @@ NINE = {
             "Gniazdo (SlotPips) puste: 10×10 void, ramka panel 2"),
     "pip_on": (boxed(10, 10, [("ink", 2)], "bone-shade", False), (2, 2, 2, 2), (0, 0),
                "Gniazdo (SlotPips) zajęte: bone-shade, ink 2"),
+    # ---- M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree) – CSS makiet systemu
+    "card_summary": (boxed(28, 28, INK4 + [("scab", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
+                     "Karta podsumowania 1424×880 (.ls-card): void-2, ink 4, scab 4, ink 4, cień 8"),
+    "modal_scab": (boxed(24, 24, INK4 + [("scab", 4)], "void-2", 8), (8, 8, 16, 16), (8, 8),
+                   "Okno resetu drzewa (.st-modal .box): void-2, ink 4, ramka scab 4, cień 8"),
+    "score_scab": (boxed(18, 18, INK4 + [("scab", 4)], "void", False), (8, 8, 8, 8), (0, 0),
+                   "Wynik Blizn / saldo (.ls-score, .st-scars): void, ink 4, ramka scab 4"),
+    "section_inset": (boxed(16, 16, INK4 + [("panel", 3)], "void", False), (7, 7, 7, 7), (0, 0),
+                      "Lista wierszy, czas, kafel statystyki, pole ikony tooltipa (.ls-rows, .ls-time, .ls-stat, "
+                      ".st-tip .ib): void, ink 4, ramka panel 3"),
+    "tooltip": (boxed(16, 16, INK4 + [("panel", 3)], "void", 8), (7, 7, 15, 15), (8, 8),
+                "PerkTooltip 520 (.st-tip): void, ink 4, ramka panel 3, cień 8 (pasek gałęzi rysuje scena)"),
+    "price_scab": (boxed(14, 14, [("ink", 3), ("scab", 3)], "void-2", False), (6, 6, 6, 6), (0, 0),
+                   "Cena Paktu w tooltipie (.st-tip .price): void-2, ink 3, ramka scab 3"),
+    "button_warn": (boxed(16, 16, INK4 + [("scab", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
+                    "RESET TREE (.st-btn--warn): void, ink 4, ramka scab 3, cień 4, tekst alarm"),
+    "pill": (boxed(10, 10, [("ink", 2), ("flesh-dark", 2)], "void", False), (4, 4, 4, 4), (0, 0),
+             "Pigułka ceny węzła (.st-pill): void, ink 2, ramka flesh-dark 2"),
+    "pill_scab": (boxed(10, 10, [("ink", 2), ("scab", 2)], "void", False), (4, 4, 4, 4), (0, 0),
+                  "Pigułka za droga (.st-pill.poor) i nazwa Paktu (.st-goal): ramka scab 2"),
+    "pill_blood": (boxed(10, 10, [("ink", 2), ("blood", 2)], "void", False), (4, 4, 4, 4), (0, 0),
+                   "Nazwa wyrytego Paktu (.st-goal.on): ramka blood 2"),
+    "check": (boxed(14, 14, [("ink", 3), ("flesh-dark", 2)], "void", False), (5, 5, 5, 5), (0, 0),
+              "Kwadracik wymagania niespełnionego (.st-tip .ck): void, ink 3, ramka flesh-dark 2"),
+    "check_on": (boxed(14, 14, [("ink", 3)], "bone", False), (3, 3, 3, 3), (0, 0),
+                 "Kwadracik wymagania spełnionego (.st-tip .ck.on): bone, ink 3"),
+    "top_bar_scab": ([["void-2"] * 4 for _ in range(5)] + [["scab"] * 4 for _ in range(3)]
+                     + [["ink"] * 4 for _ in range(4)], (0, 0, 0, 7), (0, 0),
+                     "Górny pasek Drzewa Blizn 104 px (.st-top): void-2, dół scab 3 + ink 4"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -352,6 +381,25 @@ def write_theme() -> None:
     sbt("sb_pip_on", "pip_on")
     sbt("sb_tip", "panel", (14, 12, 14, 12))
     sbt("sb_meter_dark", "meter_thin_dark")
+    # M3: Koniec życia i Drzewo Blizn (content = padding CSS makiet + krawędzie)
+    sbt("sb_card_summary", "card_summary", (56, 48, 56, 44))
+    sbt("sb_modal_scab", "modal_scab", (36, 32, 36, 32))
+    sbt("sb_score_scab", "score_scab", (30, 22, 30, 22))
+    sbt("sb_score_scab_sm", "score_scab", (22, 8, 22, 8))
+    sbt("sb_inset", "section_inset", (24, 12, 24, 12))
+    sbt("sb_inset_time", "section_inset", (28, 16, 28, 16))
+    sbt("sb_inset_stat", "section_inset", (18, 14, 18, 14))
+    sbt("sb_inset_bare", "section_inset", (7, 7, 7, 7))
+    sbt("sb_tooltip", "tooltip", (4, 0, 4, 4))
+    sbt("sb_price_scab", "price_scab", (17, 12, 17, 12))
+    sbt("sb_btn_warn", "button_warn", (24, 14, 24, 14))
+    sbt("sb_pill", "pill", (4, 3, 8, 3))
+    sbt("sb_pill_poor", "pill_scab", (4, 3, 8, 3))
+    sbt("sb_goal", "pill_scab", (10, 6, 10, 6))
+    sbt("sb_goal_on", "pill_blood", (10, 6, 10, 6))
+    sbt("sb_check", "check")
+    sbt("sb_check_on", "check_on")
+    sbt("sb_top_bar_scab", "top_bar_scab", (28, 0, 28, 7))
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
     sbflat("sb_empty")
@@ -478,6 +526,31 @@ def write_theme() -> None:
         'ButtonMachine/styles/hover = SubResource("sb_empty")', 'ButtonMachine/styles/pressed = SubResource("sb_empty")',
         'ButtonMachine/styles/hover_pressed = SubResource("sb_empty")',
         'ButtonMachine/styles/disabled = SubResource("sb_empty")', 'ButtonMachine/styles/focus = SubResource("sb_empty")',
+        # M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree)
+        'PanelCardSummary/base_type = &"PanelContainer"', 'PanelCardSummary/styles/panel = SubResource("sb_card_summary")',
+        'PanelModalScab/base_type = &"PanelContainer"', 'PanelModalScab/styles/panel = SubResource("sb_modal_scab")',
+        'PanelScoreScab/base_type = &"PanelContainer"', 'PanelScoreScab/styles/panel = SubResource("sb_score_scab")',
+        'PanelScoreScabSm/base_type = &"PanelContainer"',
+        'PanelScoreScabSm/styles/panel = SubResource("sb_score_scab_sm")',
+        'PanelInset/base_type = &"PanelContainer"', 'PanelInset/styles/panel = SubResource("sb_inset")',
+        'PanelInsetTime/base_type = &"PanelContainer"', 'PanelInsetTime/styles/panel = SubResource("sb_inset_time")',
+        'PanelInsetStat/base_type = &"PanelContainer"', 'PanelInsetStat/styles/panel = SubResource("sb_inset_stat")',
+        'PanelInsetBare/base_type = &"PanelContainer"', 'PanelInsetBare/styles/panel = SubResource("sb_inset_bare")',
+        'PanelTooltip/base_type = &"PanelContainer"', 'PanelTooltip/styles/panel = SubResource("sb_tooltip")',
+        'PanelPriceScab/base_type = &"PanelContainer"', 'PanelPriceScab/styles/panel = SubResource("sb_price_scab")',
+        'PanelPill/base_type = &"PanelContainer"', 'PanelPill/styles/panel = SubResource("sb_pill")',
+        'PanelPillPoor/base_type = &"PanelContainer"', 'PanelPillPoor/styles/panel = SubResource("sb_pill_poor")',
+        'PanelGoal/base_type = &"PanelContainer"', 'PanelGoal/styles/panel = SubResource("sb_goal")',
+        'PanelGoalOn/base_type = &"PanelContainer"', 'PanelGoalOn/styles/panel = SubResource("sb_goal_on")',
+        'PanelCheck/base_type = &"Panel"', 'PanelCheck/styles/panel = SubResource("sb_check")',
+        'PanelCheckOn/base_type = &"Panel"', 'PanelCheckOn/styles/panel = SubResource("sb_check_on")',
+        'PanelTopBarScab/base_type = &"PanelContainer"', 'PanelTopBarScab/styles/panel = SubResource("sb_top_bar_scab")',
+        'ButtonWarn/base_type = &"Button"', 'ButtonWarn/styles/normal = SubResource("sb_btn_warn")',
+        'ButtonWarn/styles/hover = SubResource("sb_btn_warn")', 'ButtonWarn/styles/pressed = SubResource("sb_btn_warn")',
+        'ButtonWarn/styles/hover_pressed = SubResource("sb_btn_warn")',
+        f"ButtonWarn/colors/font_color = {col('alarm')}", f"ButtonWarn/colors/font_hover_color = {col('alarm')}",
+        f"ButtonWarn/colors/font_pressed_color = {col('alarm')}",
+        f"ButtonWarn/colors/font_hover_pressed_color = {col('alarm')}",
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',

@@ -97,6 +97,10 @@ func sin_def(id: StringName) -> Resource:
 	return get_def(&"sins", id)
 
 
+func perk(id: StringName) -> Resource:
+	return get_def(&"perks", id)
+
+
 func machines_by_family(family: StringName) -> Array:
 	var out: Array = []
 	for m: Resource in all(&"machines"):
@@ -124,9 +128,78 @@ func try_override_def(path: String, field: String, value: Variant) -> String:
 	var res := get_def(StringName(parts[0]), StringName(parts[1]))
 	if res == null:
 		return "nadpisanie definicji '%s': brak definicji '%s' w data/%s/" % [path, parts[1], parts[0]]
-	if field == "" or not field in res:
-		return "nadpisanie definicji '%s': definicja nie ma pola '%s'" % [path, field]
-	override_def(path, field, value)
+	var err := set_def_field(res, field, value)
+	if err != "":
+		return "nadpisanie definicji '%s': %s" % [path, err]
+	if not _def_overrides.has(path):
+		_def_overrides[path] = {}
+	(_def_overrides[path] as Dictionary)[field] = value
+	return ""
+
+
+## Ustawia pole definicji w pamieci (Q-078). field = "pole" albo "pole.<indeks|klucz>…" (wnetrze listy/slownika,
+## np. "effects.0.effect.value"; klucz musi istniec). Lista typowana (Array[Dictionary], Array[StringName]) dostaje
+## elementy przepisane do jej typu (JSON z CLI daje Array bez typu – Godot po cichu odrzucal set). Wartosc, ktorej
+## pole nie przyjmie, = blad. Zwraca "" albo komunikat; definicja bez zmian przy bledzie.
+static func set_def_field(res: Resource, field: String, value: Variant) -> String:
+	var keys := field.split(".")
+	var prop := keys[0]
+	if prop == "" or not prop in res:
+		return "definicja nie ma pola '%s'" % prop
+	var cur: Variant = res.get(prop)
+	var new_value: Variant = value
+	if keys.size() > 1:
+		if not (cur is Array or cur is Dictionary):
+			return "pole '%s' nie jest lista ani slownikiem – sciezka '%s' niedozwolona" % [prop, field]
+		new_value = cur.duplicate(true)
+		var err := _set_nested(new_value, keys.slice(1), value, prop)
+		if err != "":
+			return err
+	elif cur is Array:
+		if not value is Array:
+			return "pole '%s' to lista – wartosc ma byc lista JSON (np. '[{...}]')" % prop
+		var typed := (cur as Array).duplicate()
+		typed.clear()
+		var builtin := (cur as Array).get_typed_builtin()
+		for x: Variant in value:
+			var item: Variant = x
+			if (cur as Array).is_typed() and typeof(item) != builtin:
+				if builtin == TYPE_STRING_NAME and item is String:
+					item = StringName(item)
+				elif builtin == TYPE_INT and item is float and is_equal_approx(item, roundf(item)):
+					item = int(item)
+				else:
+					return "pole '%s': element %s nie pasuje do typu listy (%s)" % [prop, str(x), type_string(builtin)]
+			typed.append(item)
+		new_value = typed
+	res.set(prop, new_value)
+	if res.get(prop) != new_value:
+		return "pole '%s' nie przyjelo wartosci %s (typ %s)" % [prop, str(value), type_string(typeof(value))]
+	return ""
+
+
+static func _set_nested(container: Variant, keys: PackedStringArray, value: Variant, prefix: String) -> String:
+	var node: Variant = container
+	for i in keys.size():
+		var k := keys[i]
+		var here := prefix + "." + ".".join(keys.slice(0, i + 1))
+		var last := i == keys.size() - 1
+		if node is Array:
+			if not k.is_valid_int() or int(k) < 0 or int(k) >= (node as Array).size():
+				return "'%s': indeks poza lista (rozmiar %d)" % [here, (node as Array).size()]
+			if last:
+				(node as Array)[int(k)] = value
+			else:
+				node = (node as Array)[int(k)]
+		elif node is Dictionary:
+			if not (node as Dictionary).has(k):
+				return "'%s': brak klucza '%s' (klucze: %s)" % [here, k, str((node as Dictionary).keys())]
+			if last:
+				(node as Dictionary)[k] = value
+			else:
+				node = (node as Dictionary)[k]
+		else:
+			return "'%s': %s nie jest lista ani slownikiem" % [here, prefix]
 	return ""
 
 
@@ -145,6 +218,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_stats())
 	out.append_array(_validate_tutorial())
 	out.append_array(_validate_m2())
+	out.append_array(_validate_perks())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -218,6 +292,89 @@ func _validate_m2() -> Array[String]:
 	return out
 
 
+## M3: perki – requires istnieja, efekty z katalogu (stat_mod na znanym stacie nie-flagowym, flag_set na fladze,
+## event_hook na zdarzeniu z sygnalem), status implemented tylko z typami implemented, klucze tekstow.
+func _validate_perks() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var catalog := {}
+	for e: Variant in effects:
+		if e is Dictionary:
+			catalog[str(e.get("id", ""))] = str(e.get("status", ""))
+	var stat_kinds := {}
+	for e: Variant in stats:
+		if e is Dictionary:
+			stat_kinds[str(e.get("id", ""))] = str(e.get("kind", ""))
+	for res: Resource in all(&"perks"):
+		var pid := str(res.get(&"id"))
+		var where := "perks/%s" % pid
+		for r: Variant in res.get(&"requires"):
+			if perk(StringName(str(r))) == null:
+				out.append("%s: requires '%s' – brak perka" % [where, r])
+		var waiting := false
+		var list: Array = []
+		list.append_array(res.get(&"effects"))
+		list.append_array(res.get(&"price_effects"))
+		for e: Variant in list:
+			for msg in _validate_effect(e, catalog, stat_kinds):
+				out.append("%s: %s" % [where, msg])
+			if e is Dictionary:
+				for t in _effect_types(e):
+					if catalog.get(t, "") != "implemented":
+						waiting = true
+		if str(res.get(&"status")) == "implemented" and waiting:
+			out.append("%s: status implemented, a efekt ma typ planned/nieznany (ustaw waiting_for_effect)" % where)
+		for field: StringName in [&"name_key", &"desc_key"]:
+			var key := str(res.get(field))
+			if key != "" and not keys.has(key):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])
+	return out
+
+
+## Bledy jednego efektu z danych zawartosci (rekurencyjnie dla event_hook).
+func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	if not e is Dictionary:
+		return ["efekt nie jest slownikiem"]
+	var d: Dictionary = e
+	var type := str(d.get("type", ""))
+	if not catalog.has(type):
+		out.append("typ efektu '%s' spoza effects_catalog.json" % type)
+		return out
+	match type:
+		"stat_mod":
+			var st := str(d.get("stat", ""))
+			if not stat_kinds.has(st):
+				out.append("stat_mod: nieznany stat '%s' (stats.json)" % st)
+			elif stat_kinds[st] == "flag":
+				out.append("stat_mod: '%s' to flaga – uzyj flag_set" % st)
+			elif st.ends_with("_cap"):
+				out.append("stat_mod: '%s' to twardy limit – efekt go nie zmienia" % st)
+			if not str(d.get("op", "add")) in ["add", "mult", "layer"]:
+				out.append("stat_mod: op '%s' spoza add|mult|layer" % d.get("op"))
+		"flag_set":
+			if stat_kinds.get(str(d.get("flag", "")), "") != "flag":
+				out.append("flag_set: '%s' nie jest flaga w stats.json" % d.get("flag"))
+		"event_hook":
+			if not EventBus.has_signal(StringName(str(d.get("event", "")))):
+				out.append("event_hook: zdarzenie '%s' bez sygnalu w EventBus" % d.get("event"))
+			var inner: Variant = d.get("effect", {})
+			if inner is Dictionary and str((inner as Dictionary).get("type", "")) == "event_hook":
+				out.append("event_hook: zagniezdzony event_hook")
+			else:
+				out.append_array(_validate_effect(inner, catalog, stat_kinds))
+	return out
+
+
+## Typy efektu z typami zagniezdzonymi (event_hook → effect).
+static func _effect_types(e: Dictionary) -> Array[String]:
+	var out: Array[String] = [str(e.get("type", ""))]
+	var inner: Variant = e.get("effect", null)
+	if inner is Dictionary:
+		out.append_array(_effect_types(inner))
+	return out
+
+
 func _string_keys() -> Dictionary:
 	var out: Dictionary = {}
 	var f := FileAccess.open(STRINGS_PATH, FileAccess.READ)
@@ -245,10 +402,10 @@ func _apply_one_override(path: String, field: String, value: Variant) -> bool:
 	var res := get_def(StringName(parts[0]), StringName(parts[1]))
 	if res == null:
 		return false
-	if not field in res:
-		push_error("DB.override_def: %s nie ma pola '%s'" % [path, field])
+	var err := set_def_field(res, field, value)
+	if err != "":
+		push_error("DB.override_def: %s: %s" % [path, err])
 		return false
-	res.set(field, value)
 	return true
 
 

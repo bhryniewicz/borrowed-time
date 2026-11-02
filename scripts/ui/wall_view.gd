@@ -22,7 +22,6 @@ const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
 const VICTIM_FEET_Y := 342  # VY makiety
 const FREE_Y := 300  # .cl-ringfree top
 const LOCK_Y := 176  # .cl-ringlock top
-const FALLING_S := 1.0  # jak długo pasek mówi FALLING po fali (UI)
 
 var _wall: TextureRect
 var _chute: TextureRect
@@ -203,7 +202,7 @@ func _on_wave_fell(p: Dictionary) -> void:
 	if bool(p.get("start", false)):
 		return
 	_falling_n = int(p.get("n", 0))
-	_falling_t = FALLING_S
+	_falling_t = float(DB.balance.get_value("ui.falling_label_s", 1.0))  # Q-049
 
 
 func _apply_blood() -> void:

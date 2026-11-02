@@ -8,7 +8,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Potępieni (`victim`) spadają **falami** przez **Zsyp** (`chute`) – rynnę w lewym końcu ściany Piwnicy – i stają przy **pierścieniach** (`ring`) w ścianie, każdy z plakietką wyceny i grzechu. Start: 2 ofiary, potem fala 2 co 15 s, 4 pierścienie. Gdy pierścienie są pełne, reszta czeka w rynnie – nic nie przepada, nie ma kary. Zsyp ma dwie ścieżki ulepszeń: **Tłum** (Krew: więcej pierścieni, szybsze fale, niższa wycena) i **Sito** (Dusze: wyższa wycena, więcej rzadkich i Lekkich, wolniejsze fale). Każda ofiara ma **Ciężar** (wycena), **grzech** (1 z 7, dopasowanie do Maszyny) i może być **rzadka** (Niewinny, 5 Szczególnych) albo **Naznaczona** (niesie lata). Gracz gra ręcznie: klik ofiary, klik Maszyny. Karty przyzwania zagrywa się na Zsyp.
+Potępieni (`victim`) spadają **falami** przez **Zsyp** (`chute`) – rynnę w lewym końcu ściany Piwnicy – i stają przy **pierścieniach** (`ring`) w ścianie, każdy z plakietką wyceny i grzechu. Start: 2 ofiary, potem fala 2 co 12 s (D66, P-021; było 15 s – O1), 4 pierścienie. Gdy pierścienie są pełne, reszta czeka w rynnie – nic nie przepada, nie ma kary. Zsyp ma dwie ścieżki ulepszeń: **Tłum** (Krew: więcej pierścieni, szybsze fale, niższa wycena) i **Sito** (Dusze: wyższa wycena, więcej rzadkich i Lekkich, wolniejsze fale). Każda ofiara ma **Ciężar** (wycena), **grzech** (1 z 7, dopasowanie do Maszyny) i może być **rzadka** (Niewinny, 5 Szczególnych) albo **Naznaczona** (niesie lata). Gracz gra ręcznie: klik ofiary, klik Maszyny. Karty przyzwania zagrywa się na Zsyp.
 
 ---
 
@@ -19,7 +19,7 @@ Potępieni (`victim`) spadają **falami** przez **Zsyp** (`chute`) – rynnę w 
 | Parametr | Start | W kodzie |
 | --- | --- | --- |
 | Ofiary na start życia | 2 (spadają w 1. sekundzie) | `chute_initial` |
-| Fala | 2 ofiary co 15 s | `wave_size`, `wave_interval_s` |
+| Fala | 2 ofiary co 12 s (P-021; było 15 s) | `wave_size`, `wave_interval_s` |
 | Pierścienie | 4 (co 140 px w ścianie) | `rings` |
 | Pełne pierścienie | fala spada tylko w liczbie wolnych pierścieni; reszta czeka w rynnie (`chute_backlog`), pasek fali stoi (`NEXT WAVE` → `CHUTE FULL`) | `chute_backlog: int` |
 | Kolejność brania | dowolna | – |
@@ -32,7 +32,7 @@ Timer fali liczy `life_time_s` (stoi w pauzie). Gdy backlog > 0 i zwalnia się p
 
 | Poziom | Cena (Krew) | Pierścienie | Fala | Wycena |
 | --- | --- | --- | --- | --- |
-| 0 | – | 4 | 2 co 15 s | ×1,0 |
+| 0 | – | 4 | 2 co 12 s (P-021) | ×1,0 |
 | 1 | 40 | 5 | 3 co 13 s | ×0,9 |
 | 2 | 80 | 6 | 3 co 11 s | ×0,8 |
 | 3 | 160 | 7 | 4 co 9 s | ×0,75 |
@@ -44,7 +44,7 @@ Pełny Tłum ≈ 4× ofiar, każda warta 70% → ≈ 3× łupu. Zaprojektowany p
 
 | Poziom | Cena (Dusze) | Wycena | Rzadcy (Niewinny + Szczególni łącznie) | Lekcy | Fala |
 | --- | --- | --- | --- | --- | --- |
-| 0 | – | ×1,0 | 5% | 30% | co 15 s |
+| 0 | – | ×1,0 | 5% | 30% | co 12 s (P-021) |
 | 1 | 50 | ×1,2 | 8% | 35% | co 16 s |
 | 2 | 100 | ×1,4 | 11% | 40% | co 17 s |
 | 3 | 200 | ×1,6 | 14% | 45% | co 18 s |
@@ -249,7 +249,7 @@ Decyzja gracza: **którą ofiarę wziąć i do której Maszyny** (wycena i grzec
 
 ### 10.1 Reguły dla kodu
 
-1. Start (`ChuteSystem.start_life`, po `life_started`): pierścieni `stat rings_start` (4), `chute.start_count` (2) ofiar od razu → `wave_fell {start: true}` → `victim_arrived` ×2 (pierścienie 0, 1); licznik fali = pełny interwał (`NEXT WAVE 0:15`).
+1. Start (`ChuteSystem.start_life`, po `life_started`): pierścieni `stat rings_start` (4), `chute.start_count` (2) ofiar od razu → `wave_fell {start: true}` → `victim_arrived` ×2 (pierścienie 0, 1); licznik fali = pełny interwał (`NEXT WAVE 0:12`).
 2. `tick()` (poza pauzą): najpierw krok postępu (`VictimSystem.update_progress`) – przy zmianie wyceny ofiar przy pierścieniach i w rynnie przeliczone → `victims_revalued`. Potem: rynna niepusta i `chute.wave_timer_stops_when_full` → **licznik stoi** (ROBOCZE, Q-042); inaczej `wave_left − 1`; 0 → fala.
 3. Fala: `stat wave_size` (2) ofiar losowanych do rynny (`wave_fell`) → `drain()`: dopóki jest wolny pierścień (od lewej) i ofiara w rynnie → przeniesienie (`victim_arrived`, `arrived_tick` = teraz). Rynna niepusta po `drain` → `chute_full` (raz na stan); opróżniona → `chute_drained {waited_s}`. Interwał = `s_to_ticks(wave_interval_s × wave_interval_mult)`. Rynna bez limitu w praktyce (`chute.gutter_cap` 99 – bezpiecznik).
 4. `take(victim)` (akcja `place_victim`): zdejmuje z pierścienia i od razu `drain()` – następna z rynny spada natychmiast.
@@ -258,7 +258,7 @@ Decyzja gracza: **którą ofiarę wziąć i do której Maszyny** (wycena i grzec
 
 ### 10.2 Dane i kontrakty (M2)
 
-`VictimDef` (`id`, `name_key` `WEIGHT_*`, `weight_share`, `blood`, `souls`, `only` `""`/`blood`/`souls`, `is_rare`, `work_time_mult`, `trial_points_add`, `glow`, `special_id`, `art_id`), `SinDef` (`id`, `name_key` `SIN_*`, `icon_id`, `weight`). `balance.json → chute {start_count 2, wave_size 2, wave_interval_s 15, rings 4, gutter_cap 99, wave_timer_stops_when_full true}`, `victims {progress_mult 1.25, progress_every_s 300, looks, look_weights, masked_looks}`. Staty: `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `valuation_mult`, `valuation_mult_masked`. Zdarzenia: `wave_fell`, `victim_arrived`, `chute_full`, `chute_drained`, `victims_revalued`, `victim_placed` (`API.md` §3). Snapshot: `chute` (pierścienie, rynna, licznik).
+`VictimDef` (`id`, `name_key` `WEIGHT_*`, `weight_share`, `blood`, `souls`, `only` `""`/`blood`/`souls`, `is_rare`, `work_time_mult`, `trial_points_add`, `glow`, `special_id`, `art_id`), `SinDef` (`id`, `name_key` `SIN_*`, `icon_id`, `weight`). `balance.json → chute {start_count 2, wave_size 2, wave_interval_s 15, rings 4, gutter_cap 99, wave_timer_stops_when_full true}`, `victims {progress_mult 1.25, progress_every_s 300, looks, look_weights, masked_looks, valuation_mult 1.0, valuation_mult_masked 1.0}` (dwie ostatnie = baza statów, ścieżka do `--override` – Q-078). Staty: `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `valuation_mult`, `valuation_mult_masked`. Zdarzenia: `wave_fell`, `victim_arrived`, `chute_full`, `chute_drained`, `victims_revalued`, `victim_placed` (`API.md` §3). Snapshot: `chute` (pierścienie, rynna, licznik).
 
 ### 10.3 Samouczek (M2)
 
@@ -266,4 +266,4 @@ Decyzja gracza: **którą ofiarę wziąć i do której Maszyny** (wycena i grzec
 
 ### 10.4 Testy
 
-`tests/unit/test_chute_system.gd` (start 2, `NEXT WAVE 0:15`, fala co 300 ticków, rynna bez strat, licznik stoi, zsunięcie po `take`, `chute_drained`, akcja `place_victim`, `wave_interval_mult`), `test_victim_system.gd` (wycena 6 Ciężarów, `only`, zaokrąglenie, ×1,25 / ×1,5625, przeliczenie na kroku, Richer Damned, strumień `victims` nie rusza `trials`), `tests/stats/test_victim_distribution.gd` (10 000: Ciężary ±1 pp, grzechy i wygląd ±1,5 pp).
+`tests/unit/test_chute_system.gd` (start 2, `NEXT WAVE` = `chute.wave_interval_s` z danych (12 s = 240 ticków), fala co interwał, rynna bez strat, licznik stoi, zsunięcie po `take`, `chute_drained`, akcja `place_victim`, `wave_interval_mult`), `test_victim_system.gd` (wycena 6 Ciężarów, `only`, zaokrąglenie, ×1,25 / ×1,5625, przeliczenie na kroku, Richer Damned, strumień `victims` nie rusza `trials`), `tests/stats/test_victim_distribution.gd` (10 000: Ciężary ±1 pp, grzechy i wygląd ±1,5 pp).

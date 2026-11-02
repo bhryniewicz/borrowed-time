@@ -27,10 +27,10 @@ Stan: aktualne, placeholdery. Brakuje: ikona Złomu jako plik (jest tylko siatka
 ### Demon
 | Plik | Wymiary | Skala | Do czego |
 | --- | --- | --- | --- |
-| `assets/Characters/demon.svg` | 20×20 | ×3 awatar 84×84 na dolnym pasku (z ramką `scab`), ×6 w rogu Koperty (132), ×2 w dymku samouczka | portret: porcelanowa twarz, szczęka-respirator. **Robocze**; wygląd docelowy demona – po MVP (D11: robocze zostaje) |
-| `assets/Characters/demon-counter-centre.png` ![](assets/Characters/demon-counter-centre.png) | 74×80 | ×3 = 222×240 | Lada: patrzy na wprost |
+| `assets/Characters/demon.svg` | 20×20 | ×3 awatar 84×84 na dolnym pasku (z ramką `scab`), ×6 w rogu Koperty (132), ×2 w dymku samouczka | portret, **wariant B (wybór autora 02.11.2026; recenzja M3 uwaga 1 – bez znaków „Piły”)**: kozi demon – długa twarz `flesh-dark`/`scab`, proste żelazne rogi `ash-light`/`panel`, puste oczodoły `void` z sypiącym się piaskiem `bone-shade`, kły `bone`, bródka, płaszcz `void-2` z zapinką; źródło `art/src/demon_portrait.json`. **Zaakceptowany (`ok`)** |
+| `assets/Characters/demon-counter-centre.png` ![](assets/Characters/demon-counter-centre.png) | 74×80 | ×3 = 222×240 | Lada: patrzy na wprost. Wariant B jak portret (żelazne rogi z pierścieniami, kozie uszy, twarz `flesh-dark`/`scab`, puste oczodoły ze strugami piasku `bone-shade`, bródka, płaszcz `void-2` z zapinką; 02.11.2026, zaakceptowany); left/right – rysy i piasek przesunięte w stronę towaru; źródło `art/counter/gen_demon_counter.py` → `art/src/demon_counter_*.json` |
 | `assets/Characters/demon-counter-left.png` / `-right.png` | 74×80 | ×3 | patrzy w stronę klikniętego towaru |
-| `assets/Characters/demon-counter-pleased.png` | 74×80 | ×3 | „zadowolony” po zakupie (ok. 1,5 s) |
+| `assets/Characters/demon-counter-pleased.png` | 74×80 | ×3 | „zadowolony” po zakupie (ok. 1,5 s): zmrużone oczodoły, szeroki uśmiech z kłami, więcej piasku |
 
 ### Pomocnicy
 | Plik | Wymiary | Skala | Do czego |
@@ -264,7 +264,7 @@ Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280
 | `icon_scar`, `icon_slot`, `icon_scrap`, `icon_victim_mask` | `assets/sprites/ui/` | 10×9, 14×11, 18×14, 16×18 | ×2 | `GRIDS.*` (siatka zasobów `.cl-res`) |
 | `icon_trophy` | `assets/sprites/ui/` | 7×9 | ×3 | `TOOTH` w makiecie `ScreenCellar` |
 | `icon_crystal_garnet`, `icon_helper`, `icon_envelope_red`, `icon_key`, `icon_pact` | `assets/sprites/ui/` | 13×17, 16×16, 24×16, 16×16, 16×16 | ×2 (`icon_slot` w zakładce ×3) | `GRIDS.crystalGarnet / executionerIcon / envelopeRed / cardIconKey / cardIconPact` (zakładki `TABS`) |
-| `demon_portrait` | `assets/sprites/characters/` | 20×20 | ×3 | `GRIDS.demon` (awatar 84×84 na dolnym pasku) |
+| `demon_portrait` | `assets/sprites/characters/` | 20×20 | ×3 | `GRIDS.demon` (awatar 84×84 na dolnym pasku, ×10 na Końcu życia) – wariant B, `ok` |
 | `bulb_on`, `bulb_alarm_0`, `bulb_alarm_1` | `assets/sprites/ui/` | 6×6 | ×3 | `.cl-bulb` (18×18, krawędź `ink`); alarm: zapalona `alarm` / zgaszona `scab` |
 | `frame_joint` | `assets/sprites/ui/` | 22×22 | ×1 | `.cl-joint` |
 | `speech_tail` | `assets/sprites/ui/` | 16×20 | ×1 | `.cl-speech:before` (wariant D) |
@@ -325,10 +325,10 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | B | **Scena Demona** (ekran) i **wybór Kajdan 1 z 3** (okno) | 1920×1080 | L1, L4 |
 | B | **Demon docelowy** – portret, 4 klatki za ladą, awatar; obecne robocze zostają w MVP | 20×20, 74×80 | D11 (po MVP) |
 | A | **Ikony nowych statów drzewka Maszyny**: aureola (SURVIVOR %), kocioł (ALEMBIC TIME), tygiel (CRYSTAL FIND), aureola-moneta (SOULS), kaptur (HELPER SPEED) | 16×16 | D3 |
-| A | **Ikona perka Deeper Pockets** + 4 ikony zamienników (projektant perków zapisuje zamienniki od razu do danych – D17b) | 24×24 | D17, D17b, D18 |
+| A | ~~Ikona perka Deeper Pockets~~ **zrobiona M3** (`icon_perk_deeper_pockets`, zaakceptowana – `ok`); ~~4 ikony zamienników~~ **zrobione M3 faza B (Q-063)**: `icon_perk_chalk_outline`, `icon_perk_ripe_sinners`, `icon_perk_prayer_bones`, `icon_perk_turned_glass` (prymitywy `ICON24`, `placeholder` do akceptacji autora) | 24×24 | D17, D17b, D18 |
 | B | **Postacie grywalne docelowe** („o wiele dokładniejsze”) + tła | 128×200, 640×360 | Postacie |
 | C | **Menu HD**: logo gry, tło piwnicy HD, 4 plansze intro 1680×600 (+ `_reduced`) | – | W4 |
 | C | Okładka/klucz Steam | – | promotor |
 | C | Rzadcy 32×48 (jeśli decyzja o większym sprite'cie) | – | O5 |
 
-Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (jako kształty `ICON24` w `ScreenScarTree.html` – do eksportu PNG), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.
+Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (wyeksportowane w M3: `assets/sprites/scar_tree/icons/icon_perk_<id>.png` + `icon_branch_<gałąź>.png`, 26×26 = 24×24 + obrys, generator `art/scar_tree/gen_scar_tree.py`), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.

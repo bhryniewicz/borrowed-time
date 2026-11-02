@@ -11,6 +11,8 @@ extends Control
 const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
+const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
 const DRAG_PX := 8.0  # próg przeciągania (px ekranu)
 const TOAST_Y := -64  # dymki wyniku nad Maszyną (nad `+N`)
 const TOAST_STEP := -36
@@ -50,6 +52,7 @@ func _ready() -> void:
 	EventBus.survivor_appeared.connect(func(p: Dictionary) -> void:
 		var key := "UI_SURVIVOR_CHOIR" if str(p.get("to", "")) == "choir" else "UI_SURVIVOR_LOST"
 		_toast(int(p.get("machine", -1)), tr(key), &"icon_soul"))
+	EventBus.scar_found.connect(_on_scar_found)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _close_build())
 	EventBus.life_started.connect(_on_life_started)
@@ -230,6 +233,19 @@ func _tick_toasts(delta: float) -> void:
 		if float(t["t"]) <= 0.0:
 			(t["node"] as Node).queue_free()
 			_toasts.erase(t)
+
+
+## M3: `+n` Blizny przy źródle (nad Maszyną z payloadu albo przy klepsydrze) – ScarPop, bez licznika w HUD.
+func _on_scar_found(p: Dictionary) -> void:
+	var pop := SCAR_POP.instantiate() as ScarPop
+	pop.amount = int(p.get("amount", 1))
+	_overlay.add_child(pop)
+	var v := _floor.view(int(p.get("machine", -1)))
+	if v != null:
+		var top := _overlay.get_global_transform().affine_inverse() * v.global_position
+		pop.position = Vector2(roundf(top.x + MachineView.SIZE.x * 0.5 - 30), top.y + TOAST_Y)
+	else:
+		pop.position = _overlay.get_global_transform().affine_inverse() * SCAR_POP_AT
 
 
 # --- dymek Maszyny ------------------------------------------------------------------------------------------------

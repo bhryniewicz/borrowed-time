@@ -13,7 +13,7 @@ Popielata: 120 Dusz + 0:10, ×1,5 za kolejną, gracz bierze 1 z 3 odsłoniętych
 | # | PL (nowa nazwa) | EN na karcie | Rz. | Efekt | Z klauzulą (×2) | Stat | Stack | Szczegóły / klauzula | HUD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 21 | Cichy Piasek | QUIET SAND | 3 | Klepsydra −2% | −4% | `sand_rate_mult` ×0.98 | 2× (−4%) | **Własny limit** `quiet_sand_cap_pct` 4% (2 Łaski), niezależny od Okupu (D8c); przy 2 sztukach **nie wypada** | `EffectChip` ramka `bone`, ikona klepsydry, `−2%` |
-| 22 | Szczerość | CANDOUR | 3 | Rekrutacja Ocalonego −20% piasku (0:12) | −40% (0:09) | `recruit_cost_mult` ×0.8 | 2× | d. „Nawrócenie −20%” (P4). Z Quick Conversion 0.6; z Kapłanem w Chórze 0 | `EffectChip`, ikona kaptura, `−20%` |
+| 22 | Szczerość | CANDOUR | 3 | Rekrutacja Ocalonego −20% piasku (0:12) | −40% (0:09) | `recruit_cost_mult` ×0.8 | 2× | d. „Nawrócenie −20%” (P4). Z Quick Recruit 0.6; z Kapłanem w Chórze 0 | `EffectChip`, ikona kaptura, `−20%` |
 | 23 | **Ciepły Chór** (d. Ciepła Cela) | WARM CHOIR (d. WARM CELL) | 4 | +1 miejsce w Chórze | +2 | `choir_slots_start` +1 (w życiu `choir_slots_add`) | 2× (max 7+2 = 9? → **limit 7 obowiązuje**, nadwyżka przepada – tooltip ostrzega) `# ROBOCZE` | Darmowe miejsce, nie podnosi ceny kolejnych (50/100/150/200) | `EffectChip`, ikona ławy, `+1` |
 | 24 | Łaska Prób | MERCY OF TRIALS | 4 | Wszystkie Próby +5 pkt | +10 pkt | `trial_survive_add` +5 | 2× (+10) | Dodaje się do Spowiednika, Kwarcu, Hazardzisty w Chórze; cap 95% | `EffectChip`, ikona kości, `+5` |
 | 25 | Żałobny Welon | MOURNING VEIL | 4 | Dusze z Pokuty +10% | +20% | `souls_mult_penance` ×1.1 | 2× | Tylko Pokuta; Próby i Chór bez zmian | `EffectChip`, ikona welonu, `+10%` |
@@ -179,7 +179,7 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 | `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = `stop_sand_timed` (poza statem) | suma odchyleń; zatrzymanie nadrzędne | min 0.5, max 2.0 |
 | `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Grzech +20; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 |
 | `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; Grzech +50%; Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25%; Zamknięta Rzeźnia ×0 | suma odchyleń; ×0 jako warstwa | – |
-| `recruit_cost_mult` | Quick Conversion 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |
+| `recruit_cost_mult` | Quick Recruit 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |
 | `helper_slots_start` | 2; Third Hand +1; Dłoń −1; Pact of the Flock (zajmuje 1 od startu); One Stays (zajmuje 1) | suma | 1–4 |
 | `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; Tłum +1 ×4; drzewko RINGS +2 | suma | 2–9 (ściana) |
 | `all_prices_mult` | Lichwa (Kajdany) 1.25; Demon Pamięta 1.25 (1:00); Krąg VI (tylko lata) | suma odchyleń | max 1.5 |

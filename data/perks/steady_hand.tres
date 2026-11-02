@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"steady_hand"
+name_key = "PERK_STEADY_HAND_NAME"
+desc_key = "PERK_STEADY_HAND_DESC"
+branch = &"helpers"
+tier = 2
+base_cost = 9
+requires = Array[StringName]([&"quick_recruit"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_speed_mult", "op": "mult", "value": 1.1}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_steady_hand"
+pos = Vector2(269, 412)
+shape = &"circle"
+status = &"waiting_for_effect"
+effect_milestone = "M6"
+note = "perki/01 §2.5 · czytelnik M6 · ROBOCZE"

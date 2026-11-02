@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_richer_damned",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_richer_damned.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'v3'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "r": "blood",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........VVVVVV..........",
+   ".........VbbbbbFV.........",
+   ".......VVbFFFFFFFVV.......",
+   "......VbbFFFFFFFffFV......",
+   "......VbfFFFFFFFfFfV......",
+   ".....VbFffFFFFFFfFFFV.....",
+   ".....VbFFfFFFFFFfFFfV.....",
+   "....VbFFFFfFFFFFfFFFFV....",
+   "....VbFFFFFFFFFFFFFFfV....",
+   "....VbFFFVVVFFVVVFFFfV....",
+   "....VbFFFFFFFFFFFFFFfV....",
+   "....VbFFFFFFFFFFFFFFfV....",
+   "....VFFFFFFFFFFFFFFFfV....",
+   ".....VbFFFFFFFFFFFFfV.....",
+   ".....VFFFFFFFFFFFFFfV.....",
+   "......VbFFFFFFFFFFfVV.....",
+   "......VFfFFFFFFFFffrrV....",
+   ".....VaaaaaaaaaaaarrrV....",
+   ".....VaaaaaaaaaaaarRrrV...",
+   "......VVVffffffffrrrrrrV..",
+   "........VffffffffrrrrrrV..",
+   "........VffffffffVrrrrV...",
+   ".........VVVVVVVV.VVVV....",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

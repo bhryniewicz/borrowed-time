@@ -109,7 +109,8 @@ func test_trial_cap_not_modifiable() -> void:
 	assert_almost_eq(Run.effects.stat(&"trial_survive_cap"), 0.95, 0.0001)
 
 
-func test_trial_x2_loot() -> void:
+## Proba: lup × trial_loot_mult (baza z danych: resolve.trial_mult, D60), jedna waluta na rozstrzygniecie.
+func _check_trial_loot(expected: int, label: String) -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
 	var died := 0
 	var spared := 0
@@ -118,12 +119,27 @@ func test_trial_x2_loot() -> void:
 		var o: Dictionary = _run_cycle(m, &"medium")[0]
 		if o["outcome"] == "died":
 			died += 1
-			assert_eq(o["blood"], 20, "Sredni 10 × 2")
+			assert_eq(o["blood"], expected, label)
+			assert_eq(int(o.get("souls", 0)), 0, "jedna waluta")
 		else:
 			spared += 1
-			assert_eq(o["souls"], 20)
+			assert_eq(o["souls"], expected, label)
+			assert_eq(int(o.get("blood", 0)), 0, "jedna waluta")
 	assert_gt(died, 0, "wynik raz tak")
 	assert_gt(spared, 0, "raz nie")
+
+
+func test_trial_loot_mult_from_data() -> void:
+	var tm := float(DB.balance.get_value("resolve.trial_mult", 0.0))
+	assert_almost_eq(Run.effects.stat(&"trial_loot_mult"), tm, 0.0001, "stat = balance.json")
+	_check_trial_loot(ResolveSystem.round_currency(10.0 * tm), "Sredni 10 × trial_mult")
+
+
+func test_trial_loot_mult_override() -> void:
+	GameAPI.end_life(&"test")
+	DB.balance.override("resolve.trial_mult", 2.0)
+	GameAPI.start_life({"seed": 41})
+	_check_trial_loot(20, "Sredni 10 × 2 (--override)")
 
 
 func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:

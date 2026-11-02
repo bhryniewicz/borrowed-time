@@ -1,0 +1,68 @@
+{
+ "id": "hourglass_rain_tumble_small_far",
+ "character": "hourglass_rain",
+ "animation": "tumble_small_far",
+ "out": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_far.png",
+ "fps": 12,
+ "loop": true,
+ "durations": [
+  4,
+  4,
+  4,
+  4
+ ],
+ "gore": "none",
+ "preview_scale": 8,
+ "title": "Klepsydra deszczu small/far",
+ "note": "Koziołkowanie skokami 90° (obrót siatki, nie bitmapy); 4 tiki na ćwierć obrotu (far/mid/near 4/3/2 – ROBOCZE). Klatka 0 = hourglass_rain_small_far.png.",
+ "frames": [
+  [
+   "..........",
+   ".DDDDDDD..",
+   ".DDDDDDD..",
+   "..DDDDD...",
+   "...DDD....",
+   "...DDD....",
+   "..DDDDD...",
+   ".DDDDDDD..",
+   ".DDDDDDD..",
+   ".........."
+  ],
+  [
+   "..........",
+   ".DD....DD.",
+   ".DDD..DDD.",
+   ".DDDDDDDD.",
+   ".DDDDDDDD.",
+   ".DDDDDDDD.",
+   ".DDD..DDD.",
+   ".DD....DD.",
+   "..........",
+   ".........."
+  ],
+  [
+   "..........",
+   "..DDDDDDD.",
+   "..DDDDDDD.",
+   "...DDDDD..",
+   "....DDD...",
+   "....DDD...",
+   "...DDDDD..",
+   "..DDDDDDD.",
+   "..DDDDDDD.",
+   ".........."
+  ],
+  [
+   "..........",
+   "..........",
+   ".DD....DD.",
+   ".DDD..DDD.",
+   ".DDDDDDDD.",
+   ".DDDDDDDD.",
+   ".DDDDDDDD.",
+   ".DDD..DDD.",
+   ".DD....DD.",
+   ".........."
+  ]
+ ]
+}

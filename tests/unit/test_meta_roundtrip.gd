@@ -18,6 +18,8 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.tutorial_flags = {"first_wave": true}
 	Meta.circle_unlocked = 2
 	Meta.totals["kills"] = 10
+	Meta.active_pact = &"pact_of_flesh"
+	Meta.best_life_s = 245.5
 	var d1 := Meta.to_dict()
 	Meta.reset()
 	Meta.load_from_dict(d1)

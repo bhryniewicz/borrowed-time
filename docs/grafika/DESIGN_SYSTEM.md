@@ -30,7 +30,7 @@ Pole `category` w `data/assets.json` przyjmuje wartości z pierwszej kolumny; `t
 | Zaplecze | `assets/sprites/backroom/`, `rooms/`, `trophies/` | `Backroom`, `Rooms` | ekrany Zaplecza |
 | Lada | `assets/sprites/counter/` | `Counter` | `ScreenDemonCounter` |
 | Koperty i karty | `assets/cards/hd/` | `Cards` | `FateCard`, `HandSlot`, `Envelope`, `EnvelopeRow`, `EffectChip` |
-| Drzewka | ikony perków i premii | `Machine` (rendery) | `ScreenScarTree`, `ScreenUpgradeTree`, `ScreenSchematics` |
+| Drzewka | ikony perków i premii (`assets/sprites/scar_tree/`, generator `art/scar_tree/`) | `Machine` (rendery) | `ScreenScarTree`, `ScreenUpgradeTree`, `ScreenSchematics` |
 | Ekrany | `scenes/cellar/`, `scenes/screens/`, `scenes/main/` | zrzuty | `components/Screen<Nazwa>/preview.html` |
 | Animacje (Animator) | `art/anim/`, `assets/anim/` | `Animations` | sekcje tematyczne (D42) |
 
@@ -42,6 +42,7 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | --- | --- | --- | --- |
 | Piwnica | `views/ScreenCellar.html` (system v121) / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (sprzed v120) | HD v4 + alarm/pauza (v121) | M0: rama; M1: rama z rurami/żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE`, `TIME PAUSED`; **M2: ściana z Zsypem i pierścieniami, posadzka, Maszyny, ofiary z wyceną, plamy, zakładka MACHINES** (`scenes/cellar/cellar.tscn`, `wall.tscn`, `floor.tscn`, `scenes/ui/`, spec `ekrany/cellar.md`) |
 | Budowa Maszyny | `views/ScreenBuildMachine.html` (system v127) / `makiety_html/ScreenBuildMachine.html` – zastępuje `ScreenBuildTrap` (pułapki) | HD, w grze M2 | **M2: nakładka z pauzą** (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`) |
+| Drzewo Blizn, Koniec życia | `views/ScreenScarTree.html` (v131: zamienniki D17b – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass), `views/ScreenLifeSummary.html` | HD koncept | **w grze (M3 faza B)**: `scenes/screens/scar_tree/`, `scenes/screens/life_summary/` (grafiki z kodu makiet – `art/scar_tree/gen_scar_tree.py`) |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -95,3 +96,12 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-02 | M2 v125: Maszyny tier I work/work_reduced/idle_pulse, ofiary idle/walk/fall(+glow), gore_splash, cellar_chute_legs, hourglass_empty alarm (Q-040); sekcja 02-Pulapki-Posadzka.md (61 plików) | animator |
 | 2026-11-02 | v126: machines_hd_b (36 plików) w palecie 17 tokenów (0 plików) | animator |
 | 2026-11-02 | M2 faza B: system v127 – Ekrany: ScreenBuildMachine (Budowa w grze), Piwnica M2 (ściana/posadzka/Maszyny/ofiary/plamy, zakładka MACHINES); Interfejs: paski pauzy 18/18 (D57, README PausedBadge), MachineListItem w grze, 9p_mcard 28×28, Theme M2; Maszyny: MACH_HD cień s → void (Q-045); manifest: aliasy Q-043 (22 plików) | grafik |
+| 2026-11-02 | M3 faza A: Drzewka – ikona Deeper Pockets w ScreenScarTree (v128); reszta grafik Drzewa Blizn/Końca życia i 9-patche wyeksportowane 1:1 z kodu makiet systemu (bez zmiany wyglądu) (119 plików) | grafik |
+| 2026-11-02 | M3 Q-055: hourglass_rain (6 tumble), scar_tree (carve, carve_flash×6, scar_pop, seam_burst+_reduced); sekcja 01-3-Ekrany-Miedzy-zyciami-ruch.md (v129) (34 plików) | animator |
+| 2026-11-02 | M3 faza B: system v131 – Ekrany: ScreenScarTree i ScreenLifeSummary w grze (sceny), zamienniki D17b w makiecie (Q-063: 4 ikony ICON24 co/rs/pb/tg, nazwy); Interfejs: PerkNode README (węzły v2 w grze), Theme M3 (warianty 9p; 8 9-patchy z niezerowym środkiem – wygląd bez zmian); manifest: stare id slotów usunięte (39 plików) | grafik |
+| 2026-11-02 | Postacie: demon wariant A (bez znaków Piły, Q-067) – GRIDS.demon, Characters/demon.svg + README; Animacje: demon_avatar talk (GIF/PNG, 01-1-Ekrany); system v132 (3 plików) | grafik |
+| 2026-11-02 | Animacje: demon_avatar talk przebudowany po przeprojektowaniu demona (wariant A, Q-067) – GIF/PNG w systemie v132 (2 plików) | animator |
+| 2026-11-02 | Animacje: demon_avatar talk przebudowany po przeprojektowaniu demona (wariant A, Q-067) – GIF/PNG w systemie v132 (2 plików) | animator |
+| 2026-11-02 | Drzewka: icon_perk_quick_conversion → icon_perk_quick_recruit, ScreenScarTree Quick Recruit (Q-073); Postacie: demon za Ladą wariant A (Q-069) – system v133 (9 plików) | grafik |
+| 2026-11-02 | Postacie: demon wariant B (wybór autora) – GRIDS.demon, Characters/demon.svg, demon-counter-*.png (B), Characters/README, ScreenDemonCounter; Animacje: demon_avatar talk (B) – system v135–136 (8 plików) | grafik |
+| 2026-11-02 | Animacje: demon_avatar talk przebudowany po wyborze wariantu B demona – GIF/PNG i wpis 01-1-Ekrany w systemie v135–136 (2 plików) | animator |

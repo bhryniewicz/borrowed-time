@@ -1,0 +1,47 @@
+{
+ "id": "icon_perk_longer_queue",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_longer_queue.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'v1'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   "..........................",
+   "...VVVV....VVVV....VVVV...",
+   "..VBBBbV..VBBBbV..VBBBbV..",
+   ".VBbbbbbVVBbbbbbVVBbbbbbV.",
+   ".VBbbbbFVVBbbbbFVVBbbbbFV.",
+   ".VBbbbbFVVBbbbbFVVBbbbbFV.",
+   ".VbbbbbFVVbbbbbFVVbbbbbFV.",
+   "..VbFFFV..VbFFFV..VbFFFV..",
+   "..VVVVVV..VVVVVV..VVVVVV..",
+   ".VFFFFFfVVFFFFFfVVRRRRRrV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFffffAVVFffffAVVRrrrrDV.",
+   ".VFfAAfAVVFfAAfAVVRrDDrDV.",
+   ".VFAVVFAVVFAVVFAVVRDVVRDV.",
+   ".VFAVVFAVVFAVVFAVVRDVVRDV.",
+   ".VFAVVFAVVFAVVFAVVRDVVRDV.",
+   ".VfAVVfAVVfAVVfAVVrDVVrDV.",
+   "..VV..VV..VV..VV..VV..VV..",
+   ".........................."
+  ]
+ ]
+}

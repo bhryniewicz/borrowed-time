@@ -1,0 +1,400 @@
+{
+ "_note": "GENEROWANY przez art/scar_tree/gen_scar_tree.py z makiety ScreenScarTree.html (drawNode). Komórka cell×cell, środek węzła (center) w komórce; wiersz = węzeł, kolumna = stan. flash = wyryty + błysk `bone` (0,7 s po wyryciu). Pozycje x,y = makieta (px świata 720×700) – tylko referencja, w grze PerkDef.pos.",
+ "cell": 56,
+ "center": [
+  27,
+  27
+ ],
+ "scale": 3,
+ "states": [
+  "owned",
+  "open",
+  "poor",
+  "locked",
+  "flash"
+ ],
+ "nodes": {
+  "root": {
+   "row": 0,
+   "kind": "root",
+   "shape": "disc",
+   "r": 14,
+   "mockup_pos": [
+    360,
+    350
+   ]
+  },
+  "sand_reserve": {
+   "row": 1,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    360,
+    284
+   ]
+  },
+  "slow_grains": {
+   "row": 2,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    352,
+    240
+   ]
+  },
+  "borrowed_minute": {
+   "row": 3,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    367,
+    196
+   ]
+  },
+  "deep_reserve": {
+   "row": 4,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    354,
+    152
+   ]
+  },
+  "fifth_slot": {
+   "row": 5,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    417,
+    317
+   ]
+  },
+  "scrap_stash": {
+   "row": 6,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    459,
+    302
+   ]
+  },
+  "quartz_seed": {
+   "row": 7,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    490,
+    267
+   ]
+  },
+  "careful_hands": {
+   "row": 8,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    534,
+    256
+   ]
+  },
+  "chalk_outline": {
+   "row": 9,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    417,
+    383
+   ]
+  },
+  "torn_corner": {
+   "row": 10,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    459,
+    398
+   ]
+  },
+  "remembered_drawing": {
+   "row": 11,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    490,
+    433
+   ]
+  },
+  "cheaper_ink": {
+   "row": 12,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    534,
+    444
+   ]
+  },
+  "longer_queue": {
+   "row": 13,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    360,
+    416
+   ]
+  },
+  "ripe_sinners": {
+   "row": 14,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    352,
+    460
+   ]
+  },
+  "richer_damned": {
+   "row": 15,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    367,
+    504
+   ]
+  },
+  "open_door": {
+   "row": 16,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    354,
+    548
+   ]
+  },
+  "quick_recruit": {
+   "row": 17,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    303,
+    383
+   ]
+  },
+  "steady_hand": {
+   "row": 18,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    269,
+    412
+   ]
+  },
+  "one_stays": {
+   "row": 19,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    223,
+    421
+   ]
+  },
+  "third_hand": {
+   "row": 20,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    192,
+    454
+   ]
+  },
+  "cheap_envelopes": {
+   "row": 21,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    303,
+    317
+   ]
+  },
+  "deeper_pockets": {
+   "row": 22,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    269,
+    288
+   ]
+  },
+  "free_reroll": {
+   "row": 23,
+   "kind": "notable",
+   "shape": "oct",
+   "r": 14,
+   "mockup_pos": [
+    223,
+    279
+   ]
+  },
+  "wax_seal": {
+   "row": 24,
+   "kind": "minor",
+   "shape": "disc",
+   "r": 12,
+   "mockup_pos": [
+    192,
+    246
+   ]
+  },
+  "clockwork_heart": {
+   "row": 25,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    448,
+    198
+   ]
+  },
+  "masters_workshop": {
+   "row": 26,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    536,
+    350
+   ]
+  },
+  "chapel_key": {
+   "row": 27,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    448,
+    502
+   ]
+  },
+  "mercy_ledger": {
+   "row": 28,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    272,
+    502
+   ]
+  },
+  "prayer_bones": {
+   "row": 29,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    184,
+    350
+   ]
+  },
+  "turned_glass": {
+   "row": 30,
+   "kind": "junction",
+   "shape": "diamond",
+   "r": 17,
+   "mockup_pos": [
+    272,
+    198
+   ]
+  },
+  "pact_of_hours": {
+   "row": 31,
+   "kind": "pact",
+   "shape": "oct",
+   "r": 19,
+   "mockup_pos": [
+    592,
+    216
+   ]
+  },
+  "pact_of_flesh": {
+   "row": 32,
+   "kind": "pact",
+   "shape": "oct",
+   "r": 19,
+   "mockup_pos": [
+    360,
+    618
+   ]
+  },
+  "pact_of_the_flock": {
+   "row": 33,
+   "kind": "pact",
+   "shape": "oct",
+   "r": 19,
+   "mockup_pos": [
+    128,
+    216
+   ]
+  },
+  "one_more_chance": {
+   "row": 34,
+   "kind": "capstone",
+   "shape": "oct",
+   "r": 16,
+   "mockup_pos": [
+    360,
+    82
+   ]
+  }
+ },
+ "branches": {
+  "hourglass": {
+   "angle": -90,
+   "color": "flesh",
+   "tint": "flesh-dark"
+  },
+  "machines": {
+   "angle": -30,
+   "color": "ash-light",
+   "tint": "ash-light"
+  },
+  "draftsman": {
+   "angle": 30,
+   "color": "bone-shade",
+   "tint": "flesh-dark"
+  },
+  "victims": {
+   "angle": 90,
+   "color": "blood",
+   "tint": "scab"
+  },
+  "helpers": {
+   "angle": 150,
+   "color": "grace",
+   "tint": "grace-dark"
+  },
+  "gamble": {
+   "angle": 210,
+   "color": "bone",
+   "tint": "panel"
+  }
+ }
+}

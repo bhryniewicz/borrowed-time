@@ -19,8 +19,8 @@ flowchart TD
   C -->|Wyrok| D[Śmierć → Krew, +1 s, Passa, szansa na Trofeum]
   C -->|Pokuta| E[Cierpienie → Dusze, szansa na Ocalonego]
   C -->|Próba| F{Los ± pomocnik ± kryształ}
-  F -->|śmierć| D2[Krew ×2, Trofeum 30–60%]
-  F -->|przeżycie| E2[Dusze ×2, Ocalony 30–60%]
+  F -->|śmierć| D2[Krew ×1,15, Trofeum 30–60%]
+  F -->|przeżycie| E2[Dusze ×1,15, Ocalony 30–60%]
   D --> G[Krew: Koperty, Upust, Szał, Tłum, Haki, Złomowisko, Maszyny Wyroku]
   E --> H[Dusze: Chór, Okup, Łaska, Sito, Alembik, pomocnicy, Maszyny Pokuty]
   E2 --> I[Ocalony przy Maszynie: CHÓR / ALEMBIK / REKRUTUJ]
@@ -42,7 +42,7 @@ Jedno życie na starcie trwa ok. 3 minuty, dziesiąte ok. 10–15 minut, a udane
 
 | | Krew | Dusze | Czas |
 | --- | --- | --- | --- |
-| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa (max 0:15/min), Trofea, Upust, Okup, karty, Kaplica |
+| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70), Trofea, Upust, Okup, karty, Kaplica |
 | Charakter | wybuch teraz, snowball Passą (+5% za zabójstwo w 4 s, max +100%) | procent składany, liniowo (Chór +5 Dusz/20 s za Ocalonego) | wspólna stawka |
 | Na co | Koperty, boosty, Upust, Danina, Tłum, Haki, Kat do wynajęcia, Maszyny Wyroku | Okup, Łaska, Sito, Chór, Alembik, Spowiednik, Maszyny Pokuty | każdy zakup |
 | Ofiary | Zatwardziały (tylko Krew), Ciężki | Skruszony (tylko Dusze), Lekki | Zegarmistrz, Naznaczeni |

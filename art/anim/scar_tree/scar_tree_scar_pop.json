@@ -1,0 +1,76 @@
+{
+ "id": "scar_tree_scar_pop",
+ "character": "scar_tree",
+ "animation": "scar_pop",
+ "out": "assets/anim/scar_tree/scar_tree_scar_pop.png",
+ "fps": 12,
+ "loop": false,
+ "durations": [
+  2,
+  1,
+  3,
+  2
+ ],
+ "gore": "none",
+ "preview_scale": 8,
+ "title": "+1 Blizna",
+ "note": "icon_scar podskakuje o 3 px (0 → 2 → 3) i znika podmianą na mniejszą ikonę; potem scena usuwa węzeł. Kadr 10×12, ikona ×2 jak w HUD.",
+ "frames": [
+  [
+   "..........",
+   "..........",
+   "..........",
+   ".......VV.",
+   "......VRV.",
+   ".V.V.VRV..",
+   "VBVBVRVB..",
+   ".VBVRVBV..",
+   "..VRVBVBV.",
+   ".VRV.V.V..",
+   "VRV.......",
+   "VV........"
+  ],
+  [
+   "..........",
+   ".......VV.",
+   "......VRV.",
+   ".V.V.VRV..",
+   "VBVBVRVB..",
+   ".VBVRVBV..",
+   "..VRVBVBV.",
+   ".VRV.V.V..",
+   "VRV.......",
+   "VV........",
+   "..........",
+   ".........."
+  ],
+  [
+   ".......VV.",
+   "......VRV.",
+   ".V.V.VRV..",
+   "VBVBVRVB..",
+   ".VBVRVBV..",
+   "..VRVBVBV.",
+   ".VRV.V.V..",
+   "VRV.......",
+   "VV........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  [
+   "..........",
+   ".....VV...",
+   "....VRV...",
+   "..VBVRV...",
+   "...VRVB...",
+   "..VRV.V...",
+   "..VV......",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+# Regresja M3: profile meta z pliku (`--meta`) – konto-srednie i konto-pozne wczytują się, perki i Pakty działają.
+nazwa: m3-profile-pozne
+hipoteza: "konto-pozne: piasek startowy 180 + 30 + 60 − 60 (cena Pact of Hours) = 210 s; Pakty działają poniżej Kręgu V"
+kryterium: "start_sand_s = 210, 0 alarmów"
+typ: regresja
+nadpisania: {}
+postacie: [condemned]
+boty: [krwawy]
+meta: { profil: konto-pozne }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3]
+zycia_na_sesje: 2
+metryki: [life_length_s, start_sand_s, scars_per_life, rescues_per_life, effect_triggers, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: KONTO-POZNE PIASEK STARTOWY ≠ 210, metryka: start_sand_s, zakres: [210, 210]}
+  - {nazwa: BORROWED MINUTE NIE RATUJE RAZ, metryka: rescues_per_life, zakres: [1, 1]}

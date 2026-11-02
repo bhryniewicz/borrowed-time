@@ -1,0 +1,43 @@
+{
+ "id": "icon_perk_prayer_bones",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_prayer_bones.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'pb' (nowa, Q-063 D17b)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "G": "grace",
+  "g": "grace-dark",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "....VV..............VV....",
+   "...VBBV............VBBV...",
+   "..VBBBBV..........VBBBBV..",
+   ".VBBBBBBV........VBBBBBBV.",
+   ".VBBBBBbV....V...VBBBBBbV.",
+   "..VBBBBbVV..VGV..VBBBBbV..",
+   "...VBbbBBGV..V..VGBbbbV...",
+   "....VVVBBBV....VBBbVVV....",
+   ".......VBBBV..VBBbV.......",
+   "......V.VBBBVVBBbV..V.....",
+   ".....VGV.VBBBBBbV..VGV....",
+   "......V...VBBBbV....V.....",
+   "..........VBBBbV..........",
+   "......V..VBBbbBBV...V.....",
+   ".....VGVVBBbVVBBBV.VGV....",
+   "......VVBBbV..VBBBV.V.....",
+   "....VVVBBbV....VBBBVVV....",
+   "...VBBBBbV......VBBBBBV...",
+   "..VBBBBbVGV..V..VGBBBBBV..",
+   ".VBBBBBbVV..VGV..VBBBBBBV.",
+   ".VBBBBBbV..VggV..VBBBBBbV.",
+   "..VBBBbV..VggggV..VBBBbV..",
+   "...VBbV....VggV....VBbV...",
+   "....VV.....VggV.....VV....",
+   "............VV............"
+  ]
+ ]
+}

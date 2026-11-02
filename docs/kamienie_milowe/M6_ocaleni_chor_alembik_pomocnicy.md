@@ -130,7 +130,7 @@ M5 (12 Maszyn – Próby z 3 tierami dają Ocalonych 30/40/60%). Grafika: `Anima
 - [ ] Najem na Ladzie: 100 → 150 → 225; wymaga miejsca.
 - [ ] Niewinny ocalony: karta 30 s z pulsem, potem Próg (`!1` na ROOMS), decyzja z Progu działa; Niewinny w Chórze +15 / 20 s i nic więcej (D10).
 - [ ] Chór: zakup miejsc 50/100/150/200 do 7; rekrutacja z ławy. Alembik: 2. kocioł 150, 3. 300.
-- [ ] Perki: Quick Conversion (0:12), Steady Hand (fetch 1,8 s), Third Hand (3/3), One Stays (wybór w podsumowaniu, start z pomocnikiem), Pact of the Flock (start z pomocnikiem, Ocalony ×1,5), Dłoń −1.
+- [ ] Perki: Quick Recruit (0:12), Steady Hand (fetch 1,8 s), Third Hand (3/3), One Stays (wybór w podsumowaniu, start z pomocnikiem), Pact of the Flock (start z pomocnikiem, Ocalony ×1,5), Dłoń −1.
 - [ ] `execute_reduced` przy krwi ograniczonej; gracz ma pierwszeństwo nad pomocnikiem.
 - [ ] Testy, 10 000 Alembiku i ±10, harness, regresja `m6_ocaleni` zielone; `STAN.md`, słownik, ROBOCZE w kolejce.
 

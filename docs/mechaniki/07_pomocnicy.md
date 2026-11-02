@@ -25,7 +25,7 @@ Pomocnik (`helper`) to jedyna automatyzacja w MVP. Są dwie klasy: **Kat** (`exe
 | One Stays (perk III Pomocników) | 0 | start życia; wybrany pomocnik z poprzedniego życia | ta sama |
 | Pact of the Flock | 0 | każde życie zaczyna się z 1 pomocnikiem | wybiera gracz na starcie |
 
-Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Conversion −20%; Candour (Łaska) −20%; sumują się addytywnie (min 0).
+Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Recruit −20%; Candour (Łaska) −20%; sumują się addytywnie (min 0).
 
 ### 2.2 Miejsca pomocników
 

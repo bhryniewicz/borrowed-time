@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"third_hand"
+name_key = "PERK_THIRD_HAND_NAME"
+desc_key = "PERK_THIRD_HAND_DESC"
+branch = &"helpers"
+tier = 4
+base_cost = 26
+requires = Array[StringName]([&"one_stays"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_slots_start", "op": "add", "value": 1}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_third_hand"
+pos = Vector2(192, 454)
+shape = &"circle"
+status = &"waiting_for_effect"
+effect_milestone = "M6"
+note = "perki/01 §2.5 · czytelnik M6 · ROBOCZE"

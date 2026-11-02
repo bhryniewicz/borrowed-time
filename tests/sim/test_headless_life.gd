@@ -19,6 +19,14 @@ func after_each() -> void:
 	Meta.reset()
 
 
+## Drugie przejscie musi startowac z tego samego stanu wejscia co pierwsze: Meta od zera i pusta kolejka
+## dymkow demona (dymki przechodza do nastepnego zycia z carried: true – Q-034b – wiec sa stanem wejscia).
+func _reset_between_lives() -> void:
+	Meta.reset()
+	if Run.demon != null:
+		Run.demon.clear()
+
+
 ## Cale zycie tak jak runner: advance(1 s gry) + krok bota, do life_settled.
 func _play_life(life_seed: int, bot_seed: int) -> Dictionary:
 	var bot := BotRandom.new(bot_seed)
@@ -47,7 +55,7 @@ func test_determinism_same_seed() -> void:
 	EventBus.enable_log(LOG_A)
 	_play_life(7, 7)
 	EventBus.disable_log()
-	Meta.reset()
+	_reset_between_lives()
 	EventBus.enable_log(LOG_B)
 	_play_life(7, 7)
 	EventBus.disable_log()
@@ -166,7 +174,7 @@ func test_determinism_with_machines() -> void:
 	EventBus.enable_log(LOG_A)
 	_play_life(9, 4)
 	EventBus.disable_log()
-	Meta.reset()
+	_reset_between_lives()
 	EventBus.enable_log(LOG_B)
 	_play_life(9, 4)
 	EventBus.disable_log()

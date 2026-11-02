@@ -185,13 +185,15 @@ Makieta: `ScreenCharacterUnlock.html`. Scena: `scenes/characters/character_unloc
 
 ![Koniec życia](assets/Ekrany_zrzuty/koniec_zycia_hd_1920_1080.webp)
 
-Makieta: `ScreenLifeSummary.html`. Scena: `scenes/between_lives/life_summary.tscn`. Tło `blood` z ditherem `scab`/`ink` na brzegach; lecące klepsydry w 3 warstwach (`scab` sylwetki / czarne / kolorowe ×2) + ziarna `flesh`/`bone-shade`, 12 kl./s, obrót skokami 90°. Karta **1424×880** (`void-2`, podwójna ramka `scab`/`ink`): góra `LIFE n · ENDED` 64 `alarm` cień `scab` + tablica z czasem; lewa kolumna demon i kwestia; środek lista wierszy (ikona, wyliczenie, wartość) i suma `alarm`; prawa duży wynik i saldo w ramce `scab` + 4 kafelki (`blood`, `grace`, `grace-dark`, `ash-light`); dół przycisk drugorzędny i główny. Kanon B1, B4: wzór Blizn dobiera Analityk po M3 (D6); dodać wiersz „Lata zebrane”.
+Makieta: `ScreenLifeSummary.html`. Scena: `scenes/screens/life_summary/life_summary.tscn` – **w grze (M3 faza B)**, spec `ekrany/life_summary.md`. Tło `blood` z ditherem `scab`/`ink` na brzegach; lecące klepsydry w 3 warstwach (`scab` sylwetki / czarne / kolorowe ×2) + ziarna `flesh`/`bone-shade`, 12 kl./s, obrót skokami 90°. Karta **1424×880** (`void-2`, podwójna ramka `scab`/`ink`): góra `LIFE n · ENDED` 64 `alarm` cień `scab` + tablica z czasem; lewa kolumna demon i kwestia; środek lista wierszy (ikona, wyliczenie, wartość) i suma `alarm`; prawa duży wynik i saldo w ramce `scab` + 4 kafelki (`blood`, `grace`, `grace-dark`, `ash-light`); dół przycisk drugorzędny i główny. Kanon B1, B4: wzór Blizn dobiera Analityk po M3 (D6); dodać wiersz „Lata zebrane”. Nieaktualne w makiecie: wiersze „Trials won 3 × 3”, „Risks taken / bets” (zakłady poza MVP, D2) – w grze wiersze z `life_settled.summary`.
+
+Grafiki w grze (M3 faza A): `life_summary_bg` 640×360 ×3, `hourglass_rain_{big,small}_{far,mid,near}` (klatka 0; obroty – Animator, Q-055), 9-patche `9p_card_summary`, `9p_score_scab`, `9p_section_inset`; demon = `demon_portrait` 20×20 (×9–×10), ikona Blizny `icon_scar`.
 
 ## 13. Drzewo Blizn — HD koncept v2 (28.10.2026, żywa makieta)
 
 ![Drzewo Blizn](assets/Ekrany_zrzuty/drzewo_blizn_hd_1920_1080.webp)
 
-Makieta: `ScreenScarTree.html` (47 KB, zawiera `ICON24` – źródło 41 ikon 24×24 jako kształty). Scena: `scenes/between_lives/scar_tree.tscn`. Bez demona, bez legendy, bez nazw gałęzi.
+Makieta: `ScreenScarTree.html` (47 KB, zawiera `ICON24` – źródło 41 ikon 24×24 jako kształty). Scena: `scenes/screens/scar_tree/scar_tree.tscn` – **w grze (M3 faza B)**, spec `ekrany/scar_tree.md`. Bez demona, bez legendy, bez nazw gałęzi.
 
 - Mapa do przeciągania: świat **720×700 px grafiki ×3 = 2160×2100**; mysz, strzałki, `C`, klik w minimapę.
 - Układ promienisty: korzeń w środku, 6 gałęzi; linie ukośne i łuki; w tle przerywane kręgi poziomów i tarcza zegara (60 kresek) `wall-seam`/`panel`; skóra ciemnieje ditherem do `ink`.
@@ -201,7 +203,9 @@ Makieta: `ScreenScarTree.html` (47 KB, zawiera `ICON24` – źródło 41 ikon 24
 - Górny pasek: `< MENU`, tytuł, licznik perków, saldo Blizn (ramka `scab`), `RESET TREE`. Dół: klawisze (lewo), minimapa (prawo). Okno resetu: `KEEP` / `RESET ALL`.
 - Tooltip 520 px: pasek kolorów gałęzi, ikona ×3, nazwa 32, rodzaj i poziom, efekt 22/30, cena Paktu w ramce `scab`, wymagania, koszt 32, pasek akcji.
 
-Kanon B1–B5 zgodny (34 perki, +1 Blizna za każdy wyryty, reset darmowy). Po 29.10: Loaded Help → Deeper Pockets (D18), Kept Sketch i Sin Revealed usunięte (D17), Demon's Wager i Double or Nothing poza MVP (D2) – 4 węzły czekają na zamienniki; wygląd węzłów bez zmian, ikony `icon_perk_deeper_pockets` + 4 nowe DO NARYSOWANIA po decyzji projektanta perków.
+Kanon B1–B5 zgodny (34 perki, +1 Blizna za każdy wyryty, reset darmowy). Po 29.10: Loaded Help → Deeper Pockets (D18), Kept Sketch i Sin Revealed usunięte (D17), Demon's Wager i Double or Nothing poza MVP (D2) – 4 węzły mają zamienniki (D17b, Q-063): Chalk Outline (`d1`), Ripe Sinners (`v2`), Prayer Bones (`jEG`), Turned Glass (`jGH`) – ikony `ICON24.co/rs/pb/tg` w makiecie systemu; `icon_perk_deeper_pockets` zaakceptowana (`ok`).
+
+Grafiki w grze (M3 faza A, generator `art/scar_tree/gen_scar_tree.py` z kodu makiety): `scar_tree_bg` 720×700 ×3 (skóra, kręgi, tarcza, znaki kierunku), `scar_tree_node_shapes` (atlas 56×56: węzeł × owned/open/poor/locked/flash, mapa `node_shapes.json`), ikony `icon_perk_<id>` / `icon_branch_<gałąź>`, 9-patche `9p_tooltip`, `9p_pill`, `9p_pill_scab`, `9p_pill_blood`, `9p_score_scab`, `9p_button_warn`, `9p_modal_scab`, `9p_price_scab`, `9p_check`, `9p_check_on`, `9p_top_bar_scab`. Linie ran rysuje `ScarLine` proceduralnie (port `stroke()`).
 
 ## 14. Schematy (Stół kreślarski) — HD koncept
 

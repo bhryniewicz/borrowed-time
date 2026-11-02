@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_borrowed_minute",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_borrowed_minute.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'h3'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "...........VVVV...........",
+   "..........VaaaaV..........",
+   "..........VaaaaV..........",
+   "........VVbaaaaaVV........",
+   "......VVbbAAAAAAbaVV......",
+   ".....VbbAABBBBBBaAbaV.....",
+   "....VbaABBBBBFBBBBaaaV....",
+   "....VbABBBBBBVBBBBBaAV....",
+   "...VbABBBBBBBVBBBBBBbaV...",
+   "...VbABBBBBBBVBBBBBbaAV...",
+   "..VbABBBBBBBBVBBBBBBBbaV..",
+   "..VbABBBBBBBBVBBBBBBbbAV..",
+   "..VbABBBBBBBBVBBBBBBbbAV..",
+   "..VbABBFBBBBBrVVVVBFbbAV..",
+   "..VbABBBBBBBBBBBBBBBbbAV..",
+   "..VaABBBBBBBBBBBBBBBbbAV..",
+   "...VbaBBBBBBBBBBBBBbbAV...",
+   "...VaABBBBBBBBBBBBBbbAV...",
+   "....VbaBBBBBBBBBBBrbAV....",
+   "....VaaaBbBBBFBBbbbrrrV...",
+   ".....VaAbaBbbbbbbbArrrrV..",
+   "......VVaAbbbbbbAAVVrrV...",
+   "........VVaAAAAAVV..VV....",
+   "..........VVVVVV..........",
+   ".........................."
+  ]
+ ]
+}

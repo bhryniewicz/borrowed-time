@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_pill_scab",
+ "out": "assets/theme/9p_pill_scab.png",
+ "note": "Pigułka za droga (.st-pill.poor) i nazwa Paktu (.st-goal): ramka scab 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKDDDDDDKK",
+   "KKDDDDDDKK",
+   "KKDDVVDDKK",
+   "KKDDVVDDKK",
+   "KKDDDDDDKK",
+   "KKDDDDDDKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

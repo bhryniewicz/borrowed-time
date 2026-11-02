@@ -1,7 +1,7 @@
 # 01 · Klepsydra i czas
 
 **Stan na:** 31.10.2026 (M1) · **Kanon:** `../DECYZJE.md` F5, C1–C6, L3, Z1, Z5, E2, E6, B2 (Klepsydra), D8c, D9, D14b, D25, D43, D54
-**Kamień:** M1 (zaimplementowane: piasek, pauzy, tempo, Zatrzymana Klepsydra, +1 s z limitem, alarm, `sand_out` → koniec życia; Upust/Okup – M4, Borrowed Minute – M3, Ostatnia Szansa – M9) · status: zaimplementowana (M1)
+**Kamień:** M1 (zaimplementowane: piasek, pauzy, tempo, Zatrzymana Klepsydra, +1 s z limitem, alarm, `sand_out` → koniec życia; Upust/Okup – M4, Borrowed Minute – M3 ✓, Ostatnia Szansa – M9) · status: zaimplementowana (M1, Borrowed Minute M3)
 **Źródła:** Koncept v2 §2; Krew i Dusze v3 2.3, 4.2; Lata v3 3.1, 4.1; Kolejka v3 §1, §7, §8; Koperty v2 §2, 4.4; Perki §4 (gałąź Klepsydra); Schematy 2.1; Agenci (skill „Implementacja w Godocie” – Klepsydra i pauza).
 **Liczby robocze** – `data/balance.json → hourglass`, `data/stats.json` (owner `hourglass`), `data/counter/*.tres` (M4).
 
@@ -71,7 +71,7 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 | Budowa Maszyny tier I | Wyrok 0:15, Pokuta 0:20, Próba 0:20; **Warsztat otwarty: −15% piasku** na każdą budowę do końca życia (`build_sand_mult` 0.85 – D14b; składa się z Palcem ×1,25) | `03`, `08` |
 | Schemat tier I / II / III | 0:30 / 1:00–1:30 / 3:00 | `09` |
 | Koperta: Szara / Czerwona / Popielata / Czarna | 0:05 / 0:10 / 0:10 / 2:00 (+0:30 za każdą kolejną) | `10` |
-| Rekrutacja Ocalonego | 0:15 (Kapłan w Chórze: 0; Quick Conversion −20%) | `07` |
+| Rekrutacja Ocalonego | 0:15 (Kapłan w Chórze: 0; Quick Recruit −20%) | `07` |
 | Utrzymanie Spowiednika | **5 s co 30 s** (ROBOCZE, symetria z Katem) | `07` |
 | Drzewko Maszyny | 10–300 s za węzeł (ceny wykładnicze) | U1, D3 |
 | Ulepszenie Złomowiska | – (Krew + Dusze) | – |
@@ -85,12 +85,17 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 
 ```
 Hourglass.kill_bonus() -> float          # woła ResolveSystem przy każdym zabójstwie (M2)
+    return add_kill_sand(stat(kill_bonus_s), &"kill")
+
+Hourglass.add_kill_sand(amount_s, source) -> float   # każdy piasek „za zabójstwo” (P-026)
     usuń z okna wpisy, dla których life_time_ticks − t >= s_to_ticks(hourglass.kill_bonus_window_s)   # 60 s bez pauz
     given = Σ okno
-    allowed = min(stat(kill_bonus_s), stat(kill_bonus_cap_s_per_min) − given)
-    allowed <= 0 → emit kill_bonus_capped {given_s, cap_s}; return 0
-    okno.append({t: life_time_ticks, s: allowed}); add_sand(s_to_ticks(allowed), &"kill"); return allowed
+    allowed = min(amount_s, stat(kill_bonus_cap_s_per_min) − given)
+    allowed <= 0 → emit kill_bonus_capped {given_s, cap_s, source, requested_s}; return 0
+    okno.append({t: life_time_ticks, s: allowed, source}); add_sand(s_to_ticks(allowed), source); return allowed
 ```
+
+- **Piasek z perków za zabójstwo liczy się do tego samego limitu** (P-026, decyzja autora 2026-11-02). Efekt `add_sand_instant` wykonany przez `event_hook` na zdarzeniu z `balance.json → hourglass.kill_capped_events` (dziś `["victim_died"]` – np. Turned Glass) idzie przez `add_kill_sand` ze źródłem `perk:<id>`; jawne `kill_capped: true/false` w efekcie nadpisuje regułę. Bazowy `+1 s` jest dodawany przed `victim_died`, więc ma pierwszeństwo; perk dostaje resztę limitu (może częściowo). Pact of Hours (zatrzymanie, nie piasek) i Open Door (więcej fal) limitu nie omijają ani nie zużywają.
 
 - Liczy się każde zabójstwo w każdej Maszynie, także z „nic” (ofiara jednej waluty w złej Maszynie – O3) i także przy Serii (3 zabójstwa = 3 s, w limicie).
 - HUD pokazuje przy klepsydrze `+1` przy każdym dodaniu; gdy limit wyczerpany, `+0 · CAP`.
@@ -104,7 +109,7 @@ Hourglass.kill_bonus() -> float          # woła ResolveSystem przy każdym zab�
 ### 2.7 Zero piasku – kolejność
 
 1. `sand <= 0` (`Hourglass` emituje `sand_out` raz – ponownie dopiero po dodaniu piasku) i stos pauz pusty: `LifeSystem` (ostatni w `Run.tick()`, stoi w pauzie) sprawdza `Hourglass.is_out()`; zero osiągnięte w pauzie (np. F2) czeka na jej koniec.
-2. Hak `LifeSystem.before_death() -> bool` (M1: zawsze `false`) – tu wchodzą kroki 2–4. Jeśli perk **Borrowed Minute** i nieużyty w tym życiu → `sand = 60`, `borrowed_minute_used = true`, sygnał `borrowed_minute_used`. Gra toczy się dalej.
+2. Hak `LifeSystem.before_death() -> bool` – tu wchodzą kroki 2–4. **M3 (zaimplementowane):** perk **Borrowed Minute** (efekt `extra_life_minute_once {value: 60}`) rejestruje w `EffectSystem` ratunek na start życia; przy zerze `before_death()` bierze pierwszy niezużyty (`take_rescue`) → `Hourglass.add_sand(60 s, &"perk:borrowed_minute")` (piasek **dodany** do 0, nie ustawiony), zdarzenie `borrowed_minute_used {source, amount_s, sand_s, life_time_s, left}`, dymek `DEMON_BORROWED_MINUTE`. Gra toczy się dalej; `sand_out` może paść ponownie. Kilka źródeł tego typu = kilka ratunków (każdy raz na życie). Zero w pauzie czeka na jej koniec (LifeSystem stoi w pauzie).
 3. W przeciwnym razie, jeśli gracz **wcześniej** kliknął `LAST CHANCE` (zakup w alarmie, pauza `counter` nie jest wymagana – przycisk działa natychmiast): piasek nie spada poniżej 0, zamiast tego `sand = 60`, `years −= 12`, `last_chance_used = true`. **Decyzja projektowa (ROBOCZE):** Ostatnia Szansa jest kupowana **w alarmie, przed zerem**, a wchodzi w życie w momencie zera („przy 0:00 wracasz z 1:00” – Lata 4.1). Gracz może ją kupić w dowolnym momencie alarmu; jeśli nie zdąży, umiera.
 4. W przeciwnym razie, jeśli Lata osiągnęły 100% Progu po raz pierwszy, a Scena Demona jeszcze się nie odbyła → najpierw **Scena Demona** (piasek stoi), po niej śmierć (D25: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena, potem śmierć).
 5. W przeciwnym razie `GameAPI.end_life(&"sand_out")` → `life_ended {life, reason, ticks, life_time_s}` → `life_settled`.

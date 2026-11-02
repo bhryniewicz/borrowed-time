@@ -11,7 +11,7 @@ Raport to narzędzie projektu, nie gra – zakaz HTML z `CLAUDE.md` dotyczy gry,
 
 ## Wejście
 
-- `sim/wyniki/<data>-<nazwa>/`: `scenariusz.yaml`, `dane.csv`, `podsumowanie.md`; `zdarzenia/*.jsonl` tylko przez skrypt, nigdy w całości do kontekstu.
+- `sim/wyniki/<data>-<nazwa>/`: `scenariusz.yaml`, `dane.csv`, `podsumowanie.md`; `zdarzenia/*.jsonl` tylko przez skrypt, nigdy w całości do kontekstu. Do końca MVP `sim_run.py` domyślnie kasuje `dane.csv` i dzienniki – pod raport puść scenariusz z `--zachowaj-dzienniki`.
 - `sim/cele.yaml` / cele D7 (skill `balans`) i progi `sim/KATALOG.md` – do świateł i linii celu.
 - Poprzedni raport na ten temat w `docs/balans/raporty/` – do porównania. (Raporty startują od nowa po pivocie 2026-10-31; starych z archiwum nie porównujesz.)
 - Wynik papierowy też może mieć raport – wykresy z tabel rachunku, w metodologii „papier”.

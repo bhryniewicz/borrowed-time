@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fifth_slot"
+name_key = "PERK_FIFTH_SLOT_NAME"
+desc_key = "PERK_FIFTH_SLOT_DESC"
+branch = &"machines"
+tier = 1
+base_cost = 5
+requires = Array[StringName]([])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "slots_start", "op": "add", "value": 1}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_fifth_slot"
+pos = Vector2(417, 317)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §2.2 · ROBOCZE"

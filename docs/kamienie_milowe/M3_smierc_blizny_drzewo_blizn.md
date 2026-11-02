@@ -82,7 +82,7 @@ M2 (działające życie z łupem). Makiety: `ScreenLifeSummary.html`, `ScreenSca
 | victims_2 (d. sin_revealed – **USUNIĘTY D17**) | victims | II | 9 | węzeł wolny – zamiennik od razu do danych (D17b); do czasu wpisu `status: placeholder`, `effects: []` | – |
 | richer_damned | victims | III | 16 | `stat_mod loot_mult_masked mult 1.2` (ofiary mask/sack) | ✓ |
 | open_door | victims | IV | 24 | `stat_mod wave_interval_mult mult 0.85` | ✓ |
-| quick_conversion | helpers | I | 5 | `stat_mod recruit_cost_mult mult 0.8` | M6 |
+| quick_recruit | helpers | I | 5 | `stat_mod recruit_cost_mult mult 0.8` | M6 |
 | steady_hand | helpers | II | 9 | `stat_mod helper_speed_mult mult 1.1` | M6 |
 | one_stays | helpers | III | 38 | `carry_helper_next_life` | M6 |
 | third_hand | helpers | IV | 26 | `stat_mod helper_slots add 1` | M6 |

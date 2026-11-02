@@ -45,7 +45,7 @@ TAB_DEMON,DEMON,DEMON
 UI_LAST_CHANCE,LAST CHANCE,OSTATNIA SZANSA
 UI_NOT_YET,NOT YET,JESZCZE NIE
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
-MACHINE_KEY_CHEST_DESC,"One key fits, they guess: 50% they walk out for Souls ×2, 50% they bleed for Blood ×2.","Pasuje jeden klucz, oni zgadują: 50% wychodzą za Dusze ×2, 50% wykrwawiają się za Krew ×2."
+MACHINE_KEY_CHEST_DESC,"One key fits, they guess: 50% they walk out for Souls ×1.15, 50% they bleed for Blood ×1.15.","Pasuje jeden klucz, oni zgadują: 50% wychodzą za Dusze ×1,15, 50% wykrwawiają się za Krew ×1,15."
 MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
 MACHINE_SAND_CAGE_DESC,"Sand from the demon's glass buries them: 100% death, Blood ×1.","Piasek z klepsydry demona ich zasypuje: 100% śmierci, Krew ×1."
 MACHINE_GLASS_WALK_NAME,GLASS PATH,SZKLANA ŚCIEŻKA
@@ -127,3 +127,169 @@ UI_VALUE_ONLY_BLOOD,BLOOD ONLY,TYLKO KREW
 UI_VALUE_ONLY_SOULS,SOULS ONLY,TYLKO DUSZE
 HUD_CHOIR_FMT,+{n} / {s}S,+{n} / {s}S
 HUD_KILLS_N,KILLS {n},ZABÓJSTWA {n}
+ACTION_BUY_PERK,CARVE,WYRYJ
+ACTION_RESET_TREE,RESET TREE,RESETUJ DRZEWO
+ACTION_BEGIN_LIFE,BEGIN LIFE,ZACZNIJ ŻYCIE
+ACTION_OPEN_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
+ACTION_CLOSE_SCAR_TREE,BACK,WRÓĆ
+ACTION_DEBUG_ADD_SCARS,+50 SCARS (DEBUG),+50 BLIZN (DEBUG)
+WHY_OWNED,CARVED,WYRYTY
+WHY_NO_SCARS,NOT ENOUGH SCARS,ZA MAŁO BLIZN
+WHY_NO_PERKS,NOTHING CARVED,NIC NIE WYRYTO
+WHY_PLACEHOLDER,EMPTY NODE,PUSTY WĘZEŁ
+WHY_UNKNOWN,UNKNOWN,NIEZNANE
+WHY_SCREEN_OPEN,ALREADY OPEN,JUŻ OTWARTE
+WHY_NO_SCREEN,NOTHING OPEN,NIC NIE OTWARTE
+WHY_NO_LIFE,NO LIFE,BRAK ŻYCIA
+WHY_DEBUG_ONLY,DEBUG ONLY,TYLKO DEBUG
+WHY_NO_SPEECH,NOTHING SAID,DEMON MILCZY
+SCARS_MINUTES_FMT,{m} minutes × {k},{m} min × {k}
+SCARS_YEARS_FMT,{y} years × {k},{y} lat × {k}
+SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
+SCARS_BONUS_FIRST_SURVIVOR,First survivor,Pierwszy Ocalony
+SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
+SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
+DEMON_BORROWED_MINUTE,One more minute. I'll want it back.,Jeszcze minuta. Będę chciał ją z powrotem.
+DEMON_DEATH_1,Three minutes. My cat lasted longer.,Trzy minuty. Mój kot wytrzymał dłużej.
+DEMON_DEATH_2,"Down you go. Up you come. Again.","W dół. W górę. Jeszcze raz."
+DEMON_DEATH_3,"The sand is patient. You, less so.","Piasek jest cierpliwy. Ty mniej."
+DEMON_DEATH_4,"Dead again. You're getting good at it.","Znowu martwy. Zaczynasz być w tym dobry."
+DEMON_DEATH_5,"Every scar is a lesson. Most of mine were fun.","Każda blizna to lekcja. Moje były głównie zabawne."
+TUT_FIRST_SUMMARY,"Every minute you lasted left a scar. Scars are the only thing you keep.","Każda przetrwana minuta zostawiła bliznę. Blizny to jedyne, co zatrzymujesz."
+TUT_FIRST_SCAR_TREE,"Carve wisely. Scars don't heal, but they do come back if you ask.","Ryj z głową. Blizny się nie goją, ale wracają, jeśli poprosisz."
+TUT_FIRST_PERK,There. Now a part of me lives in you.,No proszę. Teraz cząstka mnie żyje w tobie.
+TUT_FIRST_SCAR_FOUND,Feel that? A scar. Keep it – you'll spend it later.,Czujesz? Blizna. Zachowaj ją – wydasz później.
+PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
+PERK_SAND_RESERVE_DESC,Every life starts with +0:30 sand.,Każde życie zaczyna się z +0:30 piasku.
+PERK_SLOW_GRAINS_NAME,SLOW GRAINS,LENIWE ZIARNA
+PERK_SLOW_GRAINS_DESC,Sand falls 5% slower.,Piasek sypie się 5% wolniej.
+PERK_BORROWED_MINUTE_NAME,BORROWED MINUTE,POŻYCZONA MINUTA
+PERK_BORROWED_MINUTE_DESC,"Once per life, when the sand hits 0:00, you get 1:00 more.","Raz na życie, gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00."
+PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
+PERK_DEEP_RESERVE_DESC,Every life starts with +1:00 more sand.,Każde życie zaczyna się z kolejną minutą piasku: +1:00.
+PERK_FIFTH_SLOT_NAME,FIFTH SLOT,PIĄTE GNIAZDO
+PERK_FIFTH_SLOT_DESC,You start with 5 Slots instead of 4.,Zaczynasz z 5 Gniazdami zamiast 4.
+PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
+PERK_SCRAP_STASH_DESC,Every life starts with 6 Scrap.,Każde życie zaczyna się z 6 Złomu.
+PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
+PERK_QUARTZ_SEED_DESC,"Every life starts with 1 Quartz, for Machines only, never for schematics.","Każde życie zaczyna się z 1 Kwarcem, tylko do Maszyn, nigdy do schematów."
+PERK_CAREFUL_HANDS_NAME,CAREFUL HANDS,OSTROŻNE DŁONIE
+PERK_CAREFUL_HANDS_DESC,Dismantling returns 75% of the parts instead of 50%.,Rozbiórka zwraca 75% części zamiast 50%.
+PERK_CHALK_OUTLINE_NAME,CHALK OUTLINE,KREDOWY OBRYS
+PERK_CHALK_OUTLINE_DESC,Building a Machine costs 10% less sand.,Budowa Maszyny kosztuje 10% mniej piasku.
+PERK_TORN_CORNER_NAME,TORN CORNER,ODDARTY RÓG
+PERK_TORN_CORNER_DESC,The tier II goal of your longest-played family from last life starts at 10/30.,"Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna od 10/30."
+PERK_REMEMBERED_DRAWING_NAME,REMEMBERED DRAWING,ZAPAMIĘTANY RYSUNEK
+PERK_REMEMBERED_DRAWING_DESC,The tier II goal of 1 chosen family is met at the start; you still pay for it.,Cel tier II 1 wybranej rodziny jest spełniony na start; płacisz sam.
+PERK_CHEAPER_INK_NAME,CHEAPER INK,TAŃSZY ATRAMENT
+PERK_CHEAPER_INK_DESC,Schematics cost 15% less Blood and Souls.,Schematy kosztują 15% mniej Krwi i Dusz.
+PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
+PERK_LONGER_QUEUE_DESC,The wall has 1 more ring: 5 at the start.,Ściana ma 1 pierścień więcej: 5 na start.
+PERK_RIPE_SINNERS_NAME,RIPE SINNERS,DOJRZALI GRZESZNICY
+PERK_RIPE_SINNERS_DESC,Every Damned is worth 15% more Blood and Souls.,Każdy Potępiony jest wart 15% więcej Krwi i Dusz.
+PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
+PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give 20% more loot.,Potępieni w masce i w worku dają 20% więcej łupu.
+PERK_OPEN_DOOR_NAME,OPEN DOOR,OTWARTE DRZWI
+PERK_OPEN_DOOR_DESC,Waves fall 15% faster: every 10.2 s instead of 12 s.,"Fale spadają 15% szybciej: co 10,2 s zamiast 12 s."
+PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
+PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs 20% less sand: 0:12 instead of 0:15.,Rekrutacja Ocalonego kosztuje 20% mniej piasku: 0:12 zamiast 0:15.
+PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
+PERK_STEADY_HAND_DESC,The Executioner and the Confessor work 10% faster.,Kat i Spowiednik pracują 10% szybciej.
+PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
+PERK_ONE_STAYS_DESC,1 chosen helper follows you into the next life.,1 wybrany pomocnik przechodzi z tobą do następnego życia.
+PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
+PERK_THIRD_HAND_DESC,+1 helper place: HELPERS 0/3.,+1 miejsce pomocnika: POMOCNICY 0/3.
+PERK_CHEAP_ENVELOPES_NAME,CHEAP ENVELOPES,TANIE KOPERTY
+PERK_CHEAP_ENVELOPES_DESC,Grey and Red Envelopes cost 10% less Blood.,Szara i Czerwona Koperta kosztują 10% mniej Krwi.
+PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
+PERK_DEEPER_POCKETS_DESC,+1 Hand slot: 3 instead of 2.,+1 slot Ręki: 3 zamiast 2.
+PERK_FREE_REROLL_NAME,FREE REROLL,DARMOWE PRZELOSOWANIE
+PERK_FREE_REROLL_DESC,1 free Envelope reroll per life.,1 darmowe przelosowanie Koperty na życie.
+PERK_WAX_SEAL_NAME,WAX SEAL,WOSKOWA PIECZĘĆ
+PERK_WAX_SEAL_DESC,Your first Black Envelope each life cannot curse you (1 per life).,Pierwsza Czarna Koperta w życiu nie może przekląć (1 na życie).
+PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
+PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back 0:10 sand.,Każda zbudowana Maszyna oddaje 0:10 piasku.
+PERK_MASTERS_WORKSHOP_NAME,MASTER'S WORKSHOP,WARSZTAT MISTRZA
+PERK_MASTERS_WORKSHOP_DESC,"The Scrapyard stands built from the start, and Backroom upgrades cost 30% less.","Złomowisko stoi zbudowane od startu, a ulepszenia Zaplecza kosztują 30% mniej."
+PERK_CHAPEL_KEY_NAME,CHAPEL KEY,KLUCZ DO KAPLICY
+PERK_CHAPEL_KEY_DESC,"The Chapel stands open from the start of every life (1 room, no key spent).","Kaplica jest otwarta od startu każdego życia (1 pomieszczenie, bez zużycia klucza)."
+PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
+PERK_MERCY_LEDGER_DESC,+10 pts chance for a Survivor.,+10 pkt szansy na Ocalonego.
+PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
+PERK_PRAYER_BONES_DESC,Trials: +10 pts chance to survive.,Próby: +10 pkt szansy na przeżycie.
+PERK_TURNED_GLASS_NAME,TURNED GLASS,ODWRÓCONA KLEPSYDRA
+PERK_TURNED_GLASS_DESC,"Every death in a Trial gives 0:05 sand, within the kill sand limit of 0:15 per minute.","Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15 na minutę."
+PERK_PACT_OF_HOURS_NAME,PACT OF HOURS,PAKT GODZIN
+PERK_PACT_OF_HOURS_DESC,The first kill on each Machine stops the sand for 15 s and Machine cycles are 15% shorter; price: every life starts with 1:00 less sand.,"Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s, a cykle Maszyn są 15% krótsze; cena: każde życie zaczyna się z 1:00 piasku mniej."
+PERK_PACT_OF_FLESH_NAME,PACT OF FLESH,PAKT CIAŁA
+PERK_PACT_OF_FLESH_DESC,"Every kill also gives +5 Souls, every spare +5 Blood, and waves fall 20% faster; price: sand falls 10% faster.","Każde zabójstwo daje też +5 Dusz, każde ocalenie +5 Krwi, a fale spadają 20% szybciej; cena: piasek sypie się 10% szybciej."
+PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
+PERK_PACT_OF_THE_FLOCK_DESC,Every life starts with 1 helper of your choice and Survivor chance is ×1.5; price: Blood Envelopes cost 25% more and you have 1 ring less.,"Każde życie zaczyna się z 1 pomocnikiem do wyboru, a szansa na Ocalonego ×1,5; cena: Koperty za Krew +25% i 1 pierścień mniej."
+PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
+PERK_ONE_MORE_CHANCE_DESC,Last Chance (12 years) works 2 times per life instead of 1.,Ostatnia Szansa (12 lat) działa 2 razy na życie zamiast 1.
+UI_BEGIN_LIFE_FMT,BEGIN LIFE {n},ZACZNIJ ŻYCIE {n}
+UI_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
+UI_SCAR_TREE_SUB,Perks stay with you in every game. Reset any time and rebuild.,Perki zostają z tobą w każdej grze. Resetuj kiedy chcesz i buduj od nowa.
+UI_MENU_BACK,< MENU,< MENU
+UI_PERKS,PERKS,PERKI
+UI_PERKS_FMT,{n} / {max},{n} / {max}
+UI_RESET_TREE,RESET TREE,RESETUJ DRZEWO
+UI_HINT_DRAG,DRAG,PRZECIĄGNIJ
+UI_HINT_MOVE,MOVE,RUCH
+UI_HINT_CLICK,CLICK,KLIK
+UI_HINT_CARVE,CARVE,WYRYJ
+UI_HINT_C,C,C
+UI_HINT_CENTER,CENTER,ŚRODEK
+UI_TIP_EFFECT,EFFECT,EFEKT
+UI_TIP_ROOT,START,START
+UI_TIP_TIER_FMT,TIER {t},POZIOM {t}
+UI_TIP_TIER_STRONG_FMT,TIER {t} · STRONG,POZIOM {t} · SILNY
+UI_TIP_JUNCTION,JUNCTION · TWO PATHS MEET,ZBIEG · DWIE ŚCIEŻKI
+UI_TIP_PACT,PACT · THREE PATHS MEET,PAKT · TRZY ŚCIEŻKI
+UI_TIP_CAPSTONE_FMT,CAPSTONE · ANY {n} PACTS,SZCZYT · DOWOLNE {n} PAKTY
+UI_TIP_PRICE,THE PRICE · ALWAYS ON,CENA · ZAWSZE DZIAŁA
+UI_TIP_PACT_NOTE,"DIFFICULTY 5+: ONE ACTIVE PACT, CHOSEN BEFORE EACH LIFE","KRĄG 5+: JEDEN AKTYWNY PAKT, WYBIERANY PRZED ŻYCIEM"
+UI_TIP_REQ_FMT,REQUIRES · {have} / {n},WYMAGA · {have} / {n}
+UI_TIP_REQ_ANY_FMT,ANY {n} PACTS · {have} / {n},DOWOLNE {n} PAKTY · {have} / {n}
+UI_TIP_REQ_PATHS_FMT,ENDS OF {n} PATHS · {have} / {n},KOŃCE {n} ŚCIEŻEK · {have} / {n}
+UI_TIP_REQ_BOTH_FMT,BOTH PATHS · {have} / {n},OBIE ŚCIEŻKI · {have} / {n}
+UI_TIP_COST,COST,KOSZT
+UI_TIP_PAID,PAID,ZAPŁACONO
+UI_TIP_COST_FMT,{base} BASE + {carved} CARVED · YOU HAVE {scars},{base} BAZA + {carved} WYRYTE · MASZ {scars}
+UI_TIP_BACK_ON_RESET,BACK ON RESET,WRACA PRZY RESECIE
+UI_CLICK_TO_CARVE,CLICK TO CARVE,KLIKNIJ · WYRYJ
+UI_CARVED_FOREVER,CARVED · YOURS FOREVER,WYRYTY · NA ZAWSZE
+UI_NEED_MORE_FMT,NEED {n} MORE SCARS,BRAKUJE {n} BLIZN
+UI_LOCK_ANY_FMT,CARVE ANY {n} PACTS FIRST,NAJPIERW DOWOLNE {n} PAKTY
+UI_LOCK_PACT_ONE,REACH THE END OF 1 MORE PATH,DOJDŹ DO KOŃCA JESZCZE 1 ŚCIEŻKI
+UI_LOCK_PACT_FMT,REACH THE END OF {n} MORE PATHS,DOJDŹ DO KOŃCA JESZCZE {n} ŚCIEŻEK
+UI_LOCK_JUNCTION,BOTH PATHS MUST REACH IT,OBIE ŚCIEŻKI MUSZĄ TU DOJŚĆ
+UI_LOCK_PERK,CARVE THE PERK BEFORE IT,NAJPIERW WYRYJ PERK PRZED NIM
+UI_NOT_YET_IN_GAME,NOT YET IN GAME,JESZCZE NIE W GRZE
+UI_ROOT_NAME,FIRST SCAR,PIERWSZA BLIZNA
+UI_ROOT_DESC,Where the pact was signed. Every branch grows from here.,Tu podpisano pakt. Stąd rośnie każda gałąź.
+UI_RESET_TITLE,RESET THE WHOLE TREE?,ZRESETOWAĆ CAŁE DRZEWO?
+UI_RESET_BODY,Every carved perk comes back as scars. Resetting is always free – rebuild the tree any way you like.,Każdy wyryty perk wraca jako Blizny. Reset jest zawsze darmowy – zbuduj drzewo od nowa po swojemu.
+UI_REFUND_FMT,{n} PERKS · REFUND,PERKI: {n} · ZWROT
+UI_KEEP,KEEP,ZOSTAW
+UI_RESET_ALL,RESET ALL,RESETUJ WSZYSTKO
+UI_LIFE_ENDED_FMT,LIFE {n} · ENDED,ŻYCIE {n} · KONIEC
+UI_NEW_BEST,NEW BEST,NOWY REKORD
+UI_SAND_RAN_OUT,THE SAND RAN OUT,PIASEK SIĘ SKOŃCZYŁ
+UI_LIFE_CUT_SHORT,LIFE CUT SHORT,ŻYCIE PRZERWANE
+UI_TIME_SURVIVED,TIME SURVIVED,PRZETRWANY CZAS
+UI_DEMON,DEMON,DEMON
+UI_WHERE_SCARS,WHERE THE SCARS CAME FROM,SKĄD BLIZNY
+UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
+UI_ROW_SUB_YEARS,YEARS GATHERED,ZEBRANE LATA
+UI_ROW_SUB_BONUS,BONUS,PREMIA
+UI_ROW_SUB_FOUND,DURING THE LIFE,W TRAKCIE ŻYCIA
+UI_TOTAL,TOTAL,RAZEM
+UI_THIS_LIFE,THIS LIFE,TO ŻYCIE
+UI_SCARS_EARNED,SCARS EARNED,ZDOBYTE BLIZNY
+UI_STAT_KILLED,KILLED,ZABICI
+UI_STAT_SPARED,SPARED,OSZCZĘDZENI
+UI_STAT_SURVIVORS,SURVIVORS,OCALENI
+UI_STAT_MACHINES,MACHINES,MASZYNY
+UI_SUMMARY_FOOT,Scars and perks stay with you forever.,Blizny i perki zostają z tobą na zawsze.
+UI_TO_SPEND_FMT,{n} TO SPEND,{n} DO WYDANIA

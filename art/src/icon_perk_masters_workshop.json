@@ -1,0 +1,43 @@
+{
+ "id": "icon_perk_masters_workshop",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_masters_workshop.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'jMD'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...........VVVVVVV........",
+   "..........VbbbbbbbV.......",
+   "..........VaaaaaaaV.......",
+   "..........VaaaaaaaV.......",
+   ".........VfaaaaaaaV.......",
+   "........VfffVVVVVV........",
+   ".......VfffV..............",
+   "......VfffV...............",
+   ".....VfffV................",
+   "....VfffV.................",
+   "...VfffV..................",
+   "...VffV...................",
+   "...VVVVVVVVVVVVVVVVVVV....",
+   "..VbbbbbbbbbbbbbbbbbbAV...",
+   "...VaaaaaaaaaaaaaaaaAV....",
+   "....VaAAAAAaaaaAAAAAV.....",
+   ".....VVVVVVbaaAVVVVV......",
+   "..........VbaaAV..........",
+   ".........VbaaaaaV.........",
+   ".........VbaaaaAV.........",
+   ".........VbaaaaAV.........",
+   "........VbaaaaaaaV........",
+   "........VaAAAAAAAV........",
+   ".........VVVVVVVV.........",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

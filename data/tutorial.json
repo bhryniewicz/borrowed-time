@@ -1,12 +1,13 @@
 {
-  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10).",
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu.",
   "_schema": {
     "flag": "string",
     "key": "string",
     "event": "string",
     "delay_s": "number",
     "milestone": "M?",
-    "match": null
+    "match": null,
+    "target": null
   },
   "entries": [
     {
@@ -90,6 +91,40 @@
       "event": "chute_full",
       "delay_s": 0,
       "milestone": "M2"
+    },
+    {
+      "flag": "FIRST_SUMMARY",
+      "key": "TUT_FIRST_SUMMARY",
+      "event": "life_settled",
+      "delay_s": 0,
+      "milestone": "M3",
+      "target": "life_summary"
+    },
+    {
+      "flag": "FIRST_SCAR_TREE",
+      "key": "TUT_FIRST_SCAR_TREE",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M3",
+      "target": "scar_tree",
+      "match": {
+        "id": "scar_tree"
+      }
+    },
+    {
+      "flag": "FIRST_PERK",
+      "key": "TUT_FIRST_PERK",
+      "event": "perk_carved",
+      "delay_s": 0,
+      "milestone": "M3",
+      "target": "scar_tree"
+    },
+    {
+      "flag": "FIRST_SCAR_FOUND",
+      "key": "TUT_FIRST_SCAR_FOUND",
+      "event": "scar_found",
+      "delay_s": 0,
+      "milestone": "M3"
     }
   ]
 }

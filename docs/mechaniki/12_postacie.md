@@ -97,7 +97,7 @@ Ostatnio wybrana postać zapamiętana (`MetaState.last_character`). `PLAY AS <NA
 
 - **Rzeźnik a Próby:** bez zmian cen.
 - **Rzeźnik a Skrzynia Kluczy:** nie jest startowa – tier I Próby do kupienia za 10+10.
-- **Pokutnik a Szczerość/Quick Conversion:** niezależne (Pokutnik nie ma bonusu do rekrutacji).
+- **Pokutnik a Szczerość/Quick Recruit:** niezależne (Pokutnik nie ma bonusu do rekrutacji).
 - **Hazardzista 5% szybciej a Okup:** mnożniki mnożą się: 1,05 × 0,85 = 0,8925.
 - **Hazardzista +5 pkt a Opal w Próbie ×2:** (60+5)×2 = cap 95%.
 - **Zegarmistrz: startowy Kat a Pact of the Flock / One Stays:** jeśli perk też daje pomocnika na start, oba działają – przy 2 miejscach Zegarmistrz startuje z pełną obsadą (ROBOCZE).

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slow_grains"
+name_key = "PERK_SLOW_GRAINS_NAME"
+desc_key = "PERK_SLOW_GRAINS_DESC"
+branch = &"hourglass"
+tier = 2
+base_cost = 8
+requires = Array[StringName]([&"sand_reserve"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 0.95}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_slow_grains"
+pos = Vector2(352, 240)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §2.1 · nie liczy się do limitu Okupu · ROBOCZE"

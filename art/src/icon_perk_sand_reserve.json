@@ -1,0 +1,44 @@
+{
+ "id": "icon_perk_sand_reserve",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_sand_reserve.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'h1'",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   ".................VVV......",
+   "................VBBBV.....",
+   "................VBBBV.....",
+   "..............VVVBBBVVV...",
+   ".............VBBBBBBBBBV..",
+   ".............VBBBBBBBBBV..",
+   ".............VBBBBBBBBBV..",
+   "..............VVVBBBVVV...",
+   "................VBBBV.....",
+   "................VBBBV.....",
+   ".................VVV......",
+   ".........VVVVVVV..........",
+   "........VbbbbbbFV.........",
+   ".......VbFFFFFFFFV........",
+   "......VbFFFFFbFFFFV.......",
+   ".....VbFFFFFFFFFFFFV......",
+   "....VbFFbFFFFFFFFFFFV.....",
+   "...VbFFFFFFFFFFFbFFFFV....",
+   "...VbFFFFFFbFFFFFFFFFFV...",
+   ".VVbfffffffffffffffbfffVV.",
+   "VFFFFFFFFFFFFFFFFFFFFFFFfV",
+   "VFffffffffffffffffffffffAV",
+   "VfAAAAAAAAAAAAAAAAAAAAAAAV",
+   ".VVVVVVVVVVVVVVVVVVVVVVVV."
+  ]
+ ]
+}

@@ -1,6 +1,8 @@
 # Jedyne wejscie decyzji (wym. 4, 5): UI, pomocnicy, samouczek i boty wolaja tylko GameAPI.
 # decide(action: Dictionary) -> {ok, reason, result} (D45); available_actions() -> pelny ksztalt akcji.
 # Kontrakt akcji, zdarzen i snapshotu: docs/mechaniki/API.md.
+# Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
+# ekrany life_summary → (scar_tree) i akcje buy_perk, reset_tree, open/close_scar_tree, begin_life.
 extends Node
 
 const REASON_NOT_AVAILABLE: StringName = &"not_available"
@@ -18,6 +20,13 @@ const KIND_PLACE: StringName = &"place"
 const SCREEN_BUILD: StringName = &"build"
 const WHY_SCREEN_OPEN: StringName = &"screen_open"
 const WHY_NO_SCREEN: StringName = &"no_screen"
+## M3: stany gry, ekrany miedzy zyciami, akcje Drzewa Blizn (kind meta – boty je widza).
+const STATE_IN_LIFE: StringName = &"in_life"
+const STATE_BETWEEN_LIVES: StringName = &"between_lives"
+const SCREEN_LIFE_SUMMARY: StringName = &"life_summary"
+const SCREEN_SCAR_TREE: StringName = &"scar_tree"
+const KIND_META: StringName = &"meta"
+const WHY_NO_PERKS: StringName = &"no_perks"
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -25,6 +34,12 @@ var max_ticks: int = 0
 var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
+## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu).
+var between_screen: StringName = &""
+## in_life / between_lives (tylko odczyt).
+var state: StringName:
+	get:
+		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
 
 
 ## Start zycia. opts: seed (brak = z zegara), character, circle, overrides {sciezka: wartosc} (DB.balance).
@@ -51,7 +66,10 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"demon_carry": carry,
 	})
 	last_summary = {}
-	Run.effects.apply_life_start()
+	between_screen = &""
+	var perks: Array = []
+	for p in Run.effects.apply_life_start():
+		perks.append(String(p))
 	Run.life.on_life_start()
 	EventBus.emit(&"life_started", {
 		"life": Run.life_index,
@@ -60,6 +78,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"circle": Run.circle,
 		"tick_seconds": DB.balance.tick_seconds,
 		"start_sand_s": Hourglass.sand_s(),
+		"perks": perks,
 	})
 	Hourglass.announce()
 	Run.start_floor()
@@ -106,16 +125,43 @@ func available_actions() -> Array[Dictionary]:
 	var has_speech := alive and Run.demon != null and not Run.demon.current.is_empty()
 	out.append(_action(&"dismiss_speech", KIND_UI, {}, {}, has_speech,
 		&"" if has_speech else (why if not alive else WHY_NO_SPEECH), "ACTION_DISMISS_SPEECH"))
-	var dbg_ok := alive and (OS.is_debug_build() or sim_mode)
+	var debug := OS.is_debug_build() or sim_mode
+	var dbg_ok := alive and debug
 	var dbg_why: StringName = &"" if dbg_ok else (why if not alive else WHY_DEBUG_ONLY)
 	var step: float = float(DB.balance.get_value("debug.sand_step_s", 0.0))
 	out.append(_action(&"debug_add_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_SAND"))
 	out.append(_action(&"debug_remove_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_REMOVE_SAND"))
 	out.append(_action(&"debug_pause", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_PAUSE"))
 	out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
+	out.append(_action(&"debug_add_scars", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.scars_step", 0))}, {},
+		debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
 	if alive and Run.machines != null:
 		_floor_actions(out)
+	if not alive:
+		_between_actions(out)
 	return out
+
+
+## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
+## wylaczone – tooltip). Akcje Drzewa nie wymagaja otwartego ekranu (boty go nie otwieraja).
+func _between_actions(out: Array[Dictionary]) -> void:
+	out.append(_action(&"begin_life", KIND_META, {}, {}, true, &"", "ACTION_BEGIN_LIFE"))
+	var tree_open := between_screen == SCREEN_SCAR_TREE
+	out.append(_action(&"open_scar_tree", KIND_SCREEN, {}, {}, not tree_open, WHY_SCREEN_OPEN if tree_open else &"",
+		"ACTION_OPEN_SCAR_TREE"))
+	out.append(_action(&"close_scar_tree", KIND_SCREEN, {}, {}, tree_open, &"" if tree_open else WHY_NO_SCREEN,
+		"ACTION_CLOSE_SCAR_TREE"))
+	var has_perks := not Meta.perks_owned.is_empty()
+	var reset := _action(&"reset_tree", KIND_META, {}, {}, has_perks, &"" if has_perks else WHY_NO_PERKS,
+		"ACTION_RESET_TREE")
+	reset["preview"] = {"count": Meta.perks_owned.size(), "refund": ScarTreeSystem.refund_total()}
+	out.append(reset)
+	for def in ScarTreeSystem.all_defs():
+		var can := ScarTreeSystem.can_buy(def.id)
+		var a := _action(&"buy_perk", KIND_META, {"perk": String(def.id)}, {"scars": ScarTreeSystem.price(def.id)},
+			bool(can["ok"]), can["why"], "ACTION_BUY_PERK")
+		a["preview"] = ScarTreeSystem.node_json(def)
+		out.append(a)
 
 
 ## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna), place_victim (kazda
@@ -182,6 +228,34 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"paused": Hourglass.is_paused()}
 		&"debug_end_life":
 			result = end_life(&"end_life_action")
+		&"debug_add_scars":
+			var n := int(listed["params"]["n"])
+			Meta.scars += n
+			EventBus.emit(&"scars_changed", {"delta": n, "scars": Meta.scars, "source": "debug"})
+			result = {"scars": Meta.scars}
+		&"begin_life":
+			var opts := {}
+			for key: String in ["seed", "character", "circle"]:
+				if params.has(key):
+					opts[key] = params[key]
+			result = start_life(opts)
+		&"open_scar_tree":
+			between_screen = SCREEN_SCAR_TREE
+			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SCAR_TREE), "machine": ""})
+			result = {"screen": String(SCREEN_SCAR_TREE),
+				"tutorial_key": TutorialSystem.trigger_meta(&"FIRST_SCAR_TREE")}
+		&"close_scar_tree":
+			between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() else &""
+			EventBus.emit(&"screen_closed", {"id": String(SCREEN_SCAR_TREE)})
+			result = {"screen": String(between_screen)}
+		&"buy_perk":
+			var perk := StringName(str(listed["params"]["perk"]))
+			var price := ScarTreeSystem.buy(perk)
+			result = {"perk": String(perk), "price": price, "scars": Meta.scars,
+				"tutorial_key": TutorialSystem.trigger_meta(&"FIRST_PERK")}
+		&"reset_tree":
+			result = ScarTreeSystem.reset()
+			result["scars"] = Meta.scars
 		&"open_build":
 			Run.screens.append(SCREEN_BUILD)
 			Hourglass.push_pause(SCREEN_BUILD)
@@ -219,9 +293,13 @@ func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
 
 
-## Stan dla botow: {run, meta, actions}.
+## Stan dla botow i UI: {state, screen, run, meta, summary, scar_tree, actions} (API.md §4).
 func snapshot() -> Dictionary:
-	return {"run": Run.snapshot(), "meta": Meta.to_dict(), "actions": _actions_json()}
+	return {
+		"state": String(state), "screen": String(between_screen), "run": Run.snapshot(), "meta": Meta.to_dict(),
+		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(Run.circle),
+		"actions": _actions_json(),
+	}
 
 
 func _settle() -> Dictionary:
@@ -245,15 +323,17 @@ func _settle() -> Dictionary:
 		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
 		"trophies": Run.trophies_pending,
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
+		"perks": Meta.perks_owned.map(func(p: StringName) -> String: return String(p)),
 	}
-	Meta.lives_played += 1
-	for key: String in ["kills", "spared", "survivors"]:
-		Meta.totals[key] = int(Meta.totals.get(key, 0)) + int(summary[key])
-	Meta.totals["lives"] = int(Meta.totals.get("lives", 0)) + 1
-	Meta.totals["time_s"] = int(Meta.totals.get("time_s", 0)) + floori(seconds)
+	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
+	if Run.life != null:
+		summary = Run.life.settle(summary)
+	else:
+		Meta.lives_played += 1
 	Save.save_meta()
 	last_summary = summary
-	EventBus.emit(&"life_settled", summary.duplicate())
+	between_screen = SCREEN_LIFE_SUMMARY
+	EventBus.emit(&"life_settled", summary.duplicate(true))
 	EventBus.flush()
 	return summary
 

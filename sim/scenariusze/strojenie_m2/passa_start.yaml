@@ -1,0 +1,31 @@
+# Strojenie po M2 (polecenie autora 2026-11-02): więcej miejsc na starcie (Gniazda, pierścienie, pierwsza fala)
+# przy obecnej Passie (okno 4 s, fala 15 s) i kandydacie (okno 8 s + P-021 fala 12 s). + 2 Klatki (gracz,
+# który wykorzysta wolne Gniazda) – test snowballu.
+nazwa: strojenie-m2-passa-start
+hipoteza: "Gniazda i pierścienie nie są wąskim gardłem w M2 (bot buduje 1 Maszynę, Zsyp pełny 0%) – nie ożywiają Passy; większa pierwsza fala daje jeden krótki ciąg na starcie; 2 Klatki przy oknie 8 s i fali 12 s grożą snowballem"
+kryterium: "streak_max > 1 i streak_cap_share ≤ 0,30 (krwawy, pol-na-pol); krwawy 180–240 s"
+typ: sweep
+warianty:
+  - {streak.window_s: 4}
+  - {streak.window_s: 4, floor.slots_start: 6}
+  - {streak.window_s: 4, chute.rings: 6}
+  - {streak.window_s: 4, chute.start_count: 4}
+  - {streak.window_s: 4, chute.start_count: 6}
+  - {streak.window_s: 4, bot.build_list: [sand_cage, sand_cage]}
+  - {streak.window_s: 8, chute.wave_interval_s: 12}
+  - {streak.window_s: 8, chute.wave_interval_s: 12, floor.slots_start: 6}
+  - {streak.window_s: 8, chute.wave_interval_s: 12, chute.rings: 6}
+  - {streak.window_s: 8, chute.wave_interval_s: 12, chute.start_count: 4}
+  - {streak.window_s: 8, chute.wave_interval_s: 12, chute.start_count: 6}
+  - {streak.window_s: 8, chute.wave_interval_s: 12, bot.build_list: [sand_cage, sand_cage]}
+postacie: [condemned]
+boty: [krwawy, pol-na-pol, duszny]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_per_min, souls_per_min, streak_max, streak_time_share, streak_cap_share,
+          streak_level_mean_kill, streak_kill_ge2_share, streak_breaks, kills, kill_bonus_s, chute_full_share, idle_share,
+          victims_per_min, build_sand_s]
+cele: [life_length_s]

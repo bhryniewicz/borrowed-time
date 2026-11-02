@@ -1,0 +1,43 @@
+{
+ "id": "icon_perk_deep_reserve",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_deep_reserve.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'h4'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "...........VVVV...........",
+   "..........VbFbbV..........",
+   ".........VFbbbbbV.........",
+   "........VbbbbbFbbV........",
+   ".........VbbbbbFV.........",
+   ".........VbFFFFfV.........",
+   ".........VbFFFFfV.........",
+   "........VVbFFFFfVV........",
+   "......VVbaaaaaaaaFVV......",
+   ".....VbbFaaaaaaaaFbFV.....",
+   ".....VbFFFFFFFFFFFFfV.....",
+   "....VbFFFFFFFFFFFFFFFV....",
+   "...VbFFFFFFFFFFFFfFFFFV...",
+   "...VbFFFfFFFFFFFFfFFFfV...",
+   "...VbFFFfFFFFFFFFfFFFfV...",
+   "...VbFFFfFFFFFFFFfFFFfV...",
+   "...VbFFFffFFFFFFFfFFFfV...",
+   "...VFFFFFfFFFFFFFfFFFfV...",
+   "....VFFFFfFFFFFFFfFFfV....",
+   ".....VbFFfFFFFFFFFffV.....",
+   ".....VFfFFfFFFFFFFffV.....",
+   "......VVFfFFFFFFffVV......",
+   "........VVFfffffVV........",
+   "..........VVVVVV..........",
+   ".........................."
+  ]
+ ]
+}

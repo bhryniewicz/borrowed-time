@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_one_stays",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_one_stays.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'e3'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "G": "grace",
+  "g": "grace-dark",
+  "A": "panel",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   ".........VVVVVVVV.........",
+   ".......VVBGGGGGGGVV.......",
+   "......VBBgVVVVVVBBGV......",
+   "......VGggVVVVVVBggV......",
+   ".......VVGGGGGGGgVV.......",
+   ".........VVVaVVVV.........",
+   "..........VaAAV...........",
+   ".........VaAAAAV..........",
+   "........VaAAAAAAV.........",
+   ".......VaAAVVVVAAV........",
+   "......VaAAVVVVVVAAV.......",
+   ".....VaAAAVVVVVVAAAV......",
+   ".....VaAAAVVVVVVAAAAV.....",
+   ".....VaAAAVVGVVGAAAvV.....",
+   ".....VaAAAVVVVVVAAAvV.....",
+   "....VaAAAAVVVVVVAAAAAV....",
+   "....VaAAAAAVVVVAAAAAvV....",
+   "....VaAAAAAAAAAAAAAAvV....",
+   "....VaAAAAAAAvAAAAAAvV....",
+   "....VaAAAAAAAvAAAAAAvV....",
+   "....VaAAAAAAAvAAAAAAvV....",
+   "...VaAAAAAAAAvAAAAAAAAV...",
+   "...VaAAAAAAAAvAAAAAAAvV...",
+   "...VAvvvvvvvvvvvvvvvvvV...",
+   "....VVVVVVVVVVVVVVVVVV...."
+  ]
+ ]
+}

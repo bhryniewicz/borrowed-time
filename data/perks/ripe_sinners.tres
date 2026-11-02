@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ripe_sinners"
+name_key = "PERK_RIPE_SINNERS_NAME"
+desc_key = "PERK_RIPE_SINNERS_DESC"
+branch = &"victims"
+tier = 2
+base_cost = 9
+requires = Array[StringName]([&"longer_queue"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "valuation_mult", "op": "mult", "value": 1.15}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_ripe_sinners"
+pos = Vector2(352, 460)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "ZAMIENNIK D17b (węzeł victims_2, d. Sin Revealed). Ofiary dojrzewają w Zsypie – drożsi wszyscy, Richer Damned (III) dokłada maskom i workom. Obie waluty. Sumuje się z Tłumem/Sitem wg §5.3. ×1.1 → ×1.15 (P-027, autor 02.11: zaokr. do 5 zjadało ×1.1, +1% łupu → ok. +7%). Faza: życie 3–8 · ROBOCZE · węzeł makiety: victims_2"

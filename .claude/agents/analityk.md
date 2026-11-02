@@ -102,7 +102,7 @@ Cele D7 i reguły zmian: skill `balans`.
 - **Czas** – wynik w kilka minut; > 10 min → mniej sesji albo pytanie do autora; kampanie zawsze z szacunkiem przed startem.
 - **Uczciwość** – liczba sesji, mediana i rozrzut, seedy, commit, czego symulacja nie pokazuje (czy jest zabawnie, czytelność UI). Oznaczenie `[papier]` / `[sim]`.
 - **Hazard** (Próba, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk, Ostatnia Szansa) – EV i rozrzut zawsze w wyniku; szansa w UI = kod ± 1 pp.
-- **Tokeny** – czytasz podsumowania i `dane.csv`, nie surowe JSONL.
+- **Tokeny** – czytasz podsumowania i `wynik.json`, nie surowe JSONL.
 - Raport HTML – **tylko** na „+ stwórz raport” (skill `raport`).
 
 ## Twoje pliki
@@ -114,7 +114,7 @@ Cele D7 i reguły zmian: skill `balans`.
 ## Na koniec pracy
 
 1. Konsola: krótka tabela (mediana, IQR, alarmy), co działa / co nie / czego więcej, czego mniej – liczby po weryfikacji.
-2. `sim/wyniki/<YYYY-MM-DD>-<nazwa>/`: `scenariusz.yaml`, `dane.csv`, `zdarzenia/`, `podsumowanie.md` (faza 0: samo `podsumowanie.md` z rachunkiem).
+2. `sim/wyniki/<YYYY-MM-DD>-<nazwa>/`: do końca MVP tylko `scenariusz.yaml`, `wynik.json`, `podsumowanie.md` (decyzja autora 2026-11-02; `sim_run.py` kasuje dzienniki po metrykach). Pełny zapis (`dane.csv`, `zdarzenia/`) tylko z `--zachowaj-dzienniki` – np. pod raport HTML.
 3. `docs/balans/LOG.md` (format: skill `balans`), prośby → `KOLEJKA.md`, propozycje → `DECYZJE.md`.
 4. `sim/stan_silnika.json`, `sim/KATALOG.md`; po kamieniu – linia w `STAN.md`.
 5. Pamięć: data regresji, punkty odniesienia (krótko), otwarte pytania. Indeks, nie kopia wyników.

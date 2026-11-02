@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_ripe_sinners",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_ripe_sinners.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'rs' (nowa, Q-063 D17b)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   "..........VVVV............",
+   ".........VFFFfV...........",
+   ".........VFffAV...........",
+   ".........VFffAV...........",
+   ".........VFffAV...........",
+   "........VDDDDDDV..........",
+   ".......VVDDDDDDVV.........",
+   ".....VVFFffffffFfVV.......",
+   "....VFFfffffDffffFfV......",
+   "....VFfffffDDDffffAV......",
+   "...VFfffFfffDfffffffV.....",
+   "..VFfffFffffDffffffffV....",
+   "..VFfffffffDDDffffffAV....",
+   "..VFffffffffDfffffffAV....",
+   "..VFffffffffDfffffffAV....",
+   "..VFfffffffDDDffffffrrV...",
+   "..VfffffffffDfffffffrrV...",
+   "...VffffffffDffffffrrRrV..",
+   "....VFfffffDDDffffArrrrV..",
+   "....VfAfffffDffffAAVrrV...",
+   ".....VVfAfffDffAAVV.VV....",
+   ".......VVfAAAAAVV.........",
+   ".........VVVVVV...........",
+   ".........................."
+  ]
+ ]
+}

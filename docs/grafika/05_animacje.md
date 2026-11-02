@@ -110,15 +110,23 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 | Haki (mapa) | `map-hooks-0..2.png` | stany | – | – |
 | Spalanie Trofeum | – | – | – | DO ZROBIENIA: Trofeum znika w piecu, `+0:20` leci do klepsydry (4 klatki) |
 
-## 10. Drzewo Blizn (makieta `ScreenScarTree.html`)
+## 10. Drzewo Blizn i Koniec życia (makiety `ScreenScarTree`, `ScreenLifeSummary`) – w grze M3
+
+Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`); liczby = kanon (jak w `data/assets.json`, kategoria Animacje). Podłączenie: Grafik, M3 faza B (Q-057).
+
+| Animacja (`id`) | Kadr | Klatki · fps · tiki | Pętla / hit | Opis | Podłączenie w scenie |
+| --- | --- | --- | --- | --- | --- |
+| `hourglass_rain_tumble_{big,small}_{far,mid,near}` (6) | 18×18 / 10×10 | 4 · 12 · far 4,4,4,4 / mid 3,3,3,3 / near 2,2,2,2 | pętla | obrót klepsydry skokami 90° (podmiana siatki) | `HourglassRain` (`scripts/ui/hourglass_rain.gd`): far = małe ×3 (14 szt.), mid = duże ×3 (9), near = duże ×6 (5); start z losowej klatki 0–3; lot w górę 5/10/18 px siatki/s skokami co 1/12 s, wahanie sin 3/3/6 px; 40 ziaren `flesh`/`bone-shade` |
+| `scar_tree_carve` | 11×11 (ostrze, środek = czubek) | 10 · 40 · 4,3,2,2,2,2,1,1,1,2 (0,5 s) | hit 9 | klatka i = `ScarLine.progress` (i+1)/10 – rana dorasta skokami, ostrze na końcu rany | `ScarTreeScreen._carve_step()` na `perk_carved`: rany wchodzące do węzła (wszystkie, np. 2 przy zbiegu), ostrze na końcu pierwszej; węzeł w stanie `open` do końca taśmy |
+| `scar_tree_carve_flash_<kształt><r>` (6: disc12, disc14, oct14, oct16, oct19, diamond17) | 56×56 (komórka `node_shapes`, środek 27,27) | 3 · 12 · 4,3,2 | hit 0, bez pętli | błysk obwódką `bone` r+2 → r+3 → dither | na hit `carve` (po ostatniej klatce): nakładka na komórce węzła, `<kształt><r>` z `node_shapes.json`; po końcu ukryta |
+| `scar_tree_scar_pop` | 10×12 | 4 · 12 · 2,1,3,2 | – | `+1` Blizny: skok 2–3 px, zanik podmianą na mniejszą ikonę | `ScarPop` (Piwnica, `scar_found`): nad Maszyną z payloadu albo przy klepsydrze, z liczbą `+n`; znika po max(taśma, `ui.loot_pop_s`) |
+| `scar_tree_seam_burst` / `_reduced` | 15×15 | 6 · 12 · 3,1,2,2,2,1 | hit 1 | reset: szew pęka (pełna: kropla krwi; `_reduced` bez `blood`/`alarm`) | `tree_reset`: co 24 punkty każdej rany wyrytej przed resetem; wariant wg `Settings.blood_mode` |
+
+„Ogranicz ruch”: deszcz klepsydr stoi (klatka 0, bez lotu), wyrycie od razu w stanie końcowym (bez ostrza i błysku), reset bez pęknięć, `scar_pop` na klatce 0. Krew ograniczona: rany bez rdzenia `blood` i bliku `alarm` (`ScarLine`), `seam_burst_reduced`. Najechanie węzła: `bulb-glow` (koło ×3) + narożniki `bone`, tooltip od razu.
 
 | Animacja | Czas / fps | Opis | Stan |
 | --- | --- | --- | --- |
-| Wyrycie | ok. 0,5 s | rana dorasta od węzła-rodzica do nowego (skokowo po segmentach), węzeł błyska obwódką `bone` 2 klatki, ikona nabiera 100 % | w makiecie; w grze dojdzie ostrze prowadzące cięcie |
-| Klepsydry w tle (Koniec życia) | 12 kl./s | 3 warstwy lecą w górę: `scab` sylwetki, czarne, kolorowe ×2; obrót skokami 90° (4 klatki na obrót); ziarna `flesh`/`bone-shade` | w makiecie (CSS) – do odtworzenia jako `Node2D` z `Sprite2D` i timerem |
-| Najechanie węzła | – | `bulb-glow` pod węzłem, tooltip pojawia się od razu | – |
-| Reset | – | szwy pękają, Blizny wracają do licznika | **DO ZROBIENIA** |
-| Plansza odblokowania – wjazd postaci | 7 klatek | sylwetka → kolor (pasy ditheru odsłaniają kolor od dołu?) – do ustalenia | makieta |
+| Plansza odblokowania – wjazd postaci | 7 klatek | sylwetka → kolor (pasy ditheru odsłaniają kolor od dołu?) – do ustalenia | makieta (M11) |
 
 ## 11. Piwnica (v4) – animacje opisane w makiecie, do zrobienia w Godocie
 

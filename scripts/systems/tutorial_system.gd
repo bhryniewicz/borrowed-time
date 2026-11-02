@@ -2,6 +2,8 @@
 # Wpis {flag, key, event, delay_s, match?}: zdarzenie EventBus `event` (payload zgodny z `match`) -> po delay_s
 # sekund gry (liczone tez w pauzie) trigger(flag). Flaga w Meta.tutorial_flags ustawiana od razu (zapis przy
 # life_settled). Nie pauzuje (T2).
+# Wpisy z polem `target` (ekrany miedzy zyciami: life_summary, scar_tree – M3) nie lacza sie ze zdarzeniem –
+# wola je GameAPI/LifeSystem przez trigger_meta(flag) (kwestia na ekranie, bez dymka w Piwnicy).
 class_name TutorialSystem
 extends RefCounted
 
@@ -9,18 +11,25 @@ var demon: DemonSystem
 ## Zaplanowane: [{flag, at_tick}] (Run.tick_count).
 var pending: Array[Dictionary] = []
 var _connections: Array[Dictionary] = []  # {signal, callable}
+## Wpisy per zdarzenie: jedno podlaczenie na sygnal (Godot 4.7: bind tej samej metody = ten sam callable, Q-077).
+var _by_event: Dictionary = {}
 
 
 func _init(demon_system: DemonSystem) -> void:
 	demon = demon_system
 	for e: Dictionary in DB.tutorial:
+		if str(e.get("target", "")) != "":
+			continue
 		var event := StringName(str(e.get("event", "")))
 		if not EventBus.has_signal(event):
 			push_error("TutorialSystem: zdarzenie '%s' (flaga %s) bez sygnalu w EventBus" % [event, e.get("flag")])
 			continue
-		var c := _on_event.bind(e)
-		EventBus.connect(event, c)
-		_connections.append({"signal": event, "callable": c})
+		if not _by_event.has(event):
+			_by_event[event] = []
+			var c := _on_event_group.bind(event)
+			EventBus.connect(event, c)
+			_connections.append({"signal": event, "callable": c})
+		(_by_event[event] as Array).append(e)
 
 
 func runs_in_pause() -> bool:
@@ -67,11 +76,32 @@ func trigger(flag: StringName) -> bool:
 	return true
 
 
+## Kwestia samouczka na ekranie miedzy zyciami (wpis z `target`): ustawia flage i emituje tutorial_shown
+## {flag, key, target}. Zwraca klucz tekstu albo "" (juz byla / brak wpisu). UI pokazuje ja na ekranie `target`.
+static func trigger_meta(flag: StringName) -> String:
+	if bool(Meta.tutorial_flags.get(String(flag), false)):
+		return ""
+	for e: Dictionary in DB.tutorial:
+		if StringName(str(e.get("flag", ""))) != flag:
+			continue
+		Meta.tutorial_flags[String(flag)] = true
+		var key := str(e.get("key", ""))
+		EventBus.emit(&"tutorial_shown", {"flag": String(flag), "key": key, "target": str(e.get("target", ""))})
+		return key
+	push_error("TutorialSystem.trigger_meta: brak flagi '%s' w data/tutorial.json" % flag)
+	return ""
+
+
 ## Ustawia wszystkie flagi (ustawienie „pomin samouczek” – M12).
 func skip_all() -> void:
 	for e: Dictionary in DB.tutorial:
 		Meta.tutorial_flags[str(e.get("flag", ""))] = true
 	pending.clear()
+
+
+func _on_event_group(payload: Dictionary, event: StringName) -> void:
+	for e: Dictionary in _by_event.get(event, []):
+		_on_event(payload, e)
 
 
 func _on_event(payload: Dictionary, entry: Dictionary) -> void:

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"turned_glass"
+name_key = "PERK_TURNED_GLASS_NAME"
+desc_key = "PERK_TURNED_GLASS_DESC"
+branch = &"junction"
+tier = 0
+base_cost = 28
+requires = Array[StringName]([&"free_reroll", &"borrowed_minute"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "event_hook", "event": "victim_died", "where": {"trial": true, "reason": ""}, "effect": {"type": "add_sand_instant", "value": 5}}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_turned_glass"
+pos = Vector2(272, 198)
+shape = &"diamond"
+status = &"implemented"
+effect_milestone = ""
+note = "ZAMIENNIK D17b (zbieg Hazard+Klepsydra, d. Double or Nothing). Przegrana Próba odwraca klepsydrę – bez zakładu (D2), szansa bez zmian. Pod Krew (śmierć = Krew ×2). Zła waluta (reason) nie daje piasku (duch D59). W limicie hourglass.kill_bonus_cap_s_per_min (15 s/min) razem z piaskiem za zabójstwa (P-026, autor 02.11; flaga/obsługa – Mechanik) – poza limitem był alarm 'nieskończone życie' (≈ 35 s/min). Faza: życie 8+ · ROBOCZE · węzeł makiety: junction_gamble_hourglass"

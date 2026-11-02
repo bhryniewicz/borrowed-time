@@ -190,7 +190,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `alembic_time_mult` | float | 1.0 | 0.5–1.0 | `AlembicSystem` | drzewko ALEMBIC TIME |
 | `alembic_cauldrons_start` | int | 1 | 1–3 | `AlembicSystem` | P3 |
 | `recruit_cost_sand_s` | float | 15 | 0–30 | `HelperSystem` | P4 |
-| `recruit_cost_mult` | float | 1.0 | 0–1.5 | `HelperSystem` | Quick Conversion 0.8, Szczerość 0.8, Kapłan w Chórze 0 |
+| `recruit_cost_mult` | float | 1.0 | 0–1.5 | `HelperSystem` | Quick Recruit 0.8, Szczerość 0.8, Kapłan w Chórze 0 |
 | `survivor_auto_choir_delay_s` | float | 15 | 5–30 | `SurvivorSystem` | P1 |
 | `helper_slots_start` | int | 2 | 1–4 | `HelperSystem` | Third Hand +1, Dłoń −1 |
 | `helper_speed_mult` | float | 1.0 | 0.5–1.5 | `HelperSystem` | Steady Hand 1.1, drzewko HELPER SPEED |

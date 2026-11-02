@@ -35,5 +35,25 @@
   "sin_match_bonus": 5,
   "allow_nothing": false,
   "build_first": true,
-  "build_first_note": "build_first: najpierw Ścieżka, potem ofiary (inaczej 2 startowe idą do Skrzyni)"
+  "build_first_note": "build_first: najpierw Ścieżka, potem ofiary (inaczej 2 startowe idą do Skrzyni)",
+  "perk_priority": [
+    "sand_reserve",
+    "longer_queue",
+    "quick_recruit",
+    "fifth_slot",
+    "slow_grains",
+    "chalk_outline",
+    "ripe_sinners",
+    "steady_hand",
+    "borrowed_minute",
+    "richer_damned",
+    "scrap_stash",
+    "deep_reserve",
+    "one_stays",
+    "mercy_ledger",
+    "open_door",
+    "quartz_seed",
+    "clockwork_heart"
+  ],
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13."
 }

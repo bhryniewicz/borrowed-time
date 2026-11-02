@@ -1,0 +1,44 @@
+{
+ "id": "icon_perk_scrap_stash",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_scrap_stash.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'm2'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   ".....VV....VV.......VV....",
+   "....VaaVVVVaaV.....VbbV...",
+   "....VaaaaaaaaV..V.VbbbV...",
+   ".....VaaaaaaV..VbVbbbV....",
+   "...VVaaaaaaaaVV.VbbbV.....",
+   "..VaaaaavvaaaaaVVbbV......",
+   "..VaaaaavvaaaaaVbbVbV.....",
+   "...VVaaaaaaaaVVbbbVVbV....",
+   ".....VaaaaaaVVbbbV..V.....",
+   ".....VaaaaaaaVbbV.........",
+   "...VVVaaVVVaaVVVVVVVVVV...",
+   "..VbbbbbfbbbbbbbbfbbbbFV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VffffffffffffffffffffV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VffffffffffffffffffffV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VbFFFFfFFFFFFFFfFFFFfV..",
+   "..VFfffffffffffffffffffV..",
+   "...VVVVVVVVVVVVVVVVVVVV...",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"careful_hands"
+name_key = "PERK_CAREFUL_HANDS_NAME"
+desc_key = "PERK_CAREFUL_HANDS_DESC"
+branch = &"machines"
+tier = 4
+base_cost = 24
+requires = Array[StringName]([&"quartz_seed"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "salvage_return_pct", "op": "add", "value": 0.25}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_careful_hands"
+pos = Vector2(534, 256)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §2.2 · bez waluty i kryształu · ROBOCZE"

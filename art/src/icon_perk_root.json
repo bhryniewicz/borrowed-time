@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_root",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_root.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'root'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   ".........VVVVVVVV.........",
+   ".......VVbbbbbbbFVV.......",
+   "......VbbFFFFFFFFbFVV.....",
+   ".....VbFFFFFFFFFFDDDRV....",
+   "....VbFFFFFFFFFFFDrrFV....",
+   "...VbFFFFFFFFBFFDrrDFFV...",
+   "...VbFFFFFFFFFBDrrDFFfV...",
+   "..VbFFFFFFFFFFDBrDFFFFFV..",
+   "..VbFFFFFFBFFDrrBFFFFFfV..",
+   "..VbFFFFFFFBDrrDFBFFFFfV..",
+   "..VbFFFFFFFDBrDFFFFFFFfV..",
+   "..VbFFFBFFDrrBFFFFFFFFfV..",
+   "..VbFFFFBDrrDFBFFFFFFFfV..",
+   "..VbFFFFDBrDFFFFFFFFFFfV..",
+   "..VFFFFDrrBFFFFFFFFFFFfV..",
+   "...VbFDrrDFBFFFFFFFFFfV...",
+   "...VFFDrDFFFFFFFFFFFFfV...",
+   "....VFDrDFFFFFFFFFFFfV....",
+   ".....VFFFFFFFFFFFFFfV.....",
+   "......VFfFFFFFFFFffV......",
+   ".......VVFfffffffVV.......",
+   ".........VVVVVVVV.........",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

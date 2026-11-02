@@ -237,6 +237,8 @@ func snapshot() -> Dictionary:
 		"choir": survivors.to_json() if survivors != null else {},
 		"speech": demon.current_json() if demon != null else {},
 		"effects": effects.mods_json() if effects != null else [],
+		"scars_found": life.scars_found if life != null else 0,
+		"rescues_left": effects.rescues_left() if effects != null else 0,
 	}
 	d.merge(Hourglass.snapshot())
 	return d

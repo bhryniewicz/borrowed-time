@@ -15,8 +15,6 @@ const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const FLOOR_POS := Vector2(60, 60)
 const SCALE := 3
-const STAIN_SPREAD := Vector2(36, 12)  # rozrzut plamy wokół podstawy Maszyny (px ekranu)
-const WALK_STEP_S := 0.25  # krok drogi (4 kl./s jak `walk`)
 
 var _tiles: TextureRect
 var _decals: Control
@@ -124,8 +122,10 @@ func add_stain(machine_id: int, victim_id: int) -> void:
 	var v := view(machine_id)
 	if v == null:
 		return
-	var span := Vector2i(int(STAIN_SPREAD.x) * 2 + 1, int(STAIN_SPREAD.y) + 1)
-	var off := Vector2(absi(hash("%d:x" % victim_id)) % span.x - STAIN_SPREAD.x,
+	var sp: Array = DB.balance.get_value("ui.stain_spread_px", [0, 0])  # Q-049: rozrzut plamy (px ekranu)
+	var spread := Vector2(float(sp[0]), float(sp[1])) if sp.size() >= 2 else Vector2.ZERO
+	var span := Vector2i(int(spread.x) * 2 + 1, int(spread.y) + 1)
+	var off := Vector2(absi(hash("%d:x" % victim_id)) % span.x - spread.x,
 		absi(hash("%d:y" % victim_id)) % span.y)
 	var s := STAIN.instantiate() as BloodStain
 	_decals.add_child(s)
@@ -147,7 +147,7 @@ func add_splash(machine_id: int) -> void:
 		r.queue_free()
 
 
-## Ofiara idzie od pierścienia do Maszyny (`machines.place_walk_s`), skokowo co WALK_STEP_S, potem znika.
+## Ofiara idzie od pierścienia do Maszyny (`machines.place_walk_s`), skokowo co `ui.walk_step_s` (Q-049), potem znika.
 func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 	var v := view(machine_id)
 	var total := float(DB.balance.get_value("machines.place_walk_s", 0.0))
@@ -167,8 +167,9 @@ func _tick_walks(delta: float) -> void:
 	for w in _walks.duplicate():
 		w["t"] = float(w["t"]) + delta
 		var total := float(w["total"])
-		var steps := maxi(1, floori(total / WALK_STEP_S))
-		var k := mini(steps, floori(float(w["t"]) / WALK_STEP_S))
+		var step_s := maxf(0.01, float(DB.balance.get_value("ui.walk_step_s", 0.25)))
+		var steps := maxi(1, floori(total / step_s))
+		var k := mini(steps, floori(float(w["t"]) / step_s))
 		var p: Vector2 = (w["from"] as Vector2).lerp(w["to"], float(k) / steps)
 		(w["node"] as Control).position = UiBits.snap(p, SCALE)
 		if float(w["t"]) >= total:

@@ -97,6 +97,20 @@ signal screen_opened(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal screen_closed(payload: Dictionary)
 
+# M3 – smierc, Blizny, Drzewo Blizn, hooki efektow (API.md §3)
+@warning_ignore("unused_signal")
+signal perk_carved(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal tree_reset(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal scars_changed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal scar_found(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal borrowed_minute_used(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal effect_triggered(payload: Dictionary)
+
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
 

@@ -12,5 +12,21 @@
   "build_before_s": 600,
   "fallback_after_s": 0,
   "sin_match_bonus": 0,
-  "allow_nothing": true
+  "allow_nothing": true,
+  "perk_priority": [
+    "sand_reserve",
+    "cheap_envelopes",
+    "longer_queue",
+    "slow_grains",
+    "deeper_pockets",
+    "borrowed_minute",
+    "free_reroll",
+    "turned_glass",
+    "fifth_slot",
+    "deep_reserve",
+    "ripe_sinners",
+    "richer_damned",
+    "open_door"
+  ],
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13."
 }

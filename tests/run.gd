@@ -2,7 +2,8 @@
 # Zapis gracza i ustawienia sa wylaczone na czas testow (Save.enabled = false, Settings.persist = false).
 extends SceneTree
 
-const TEST_DIRS: Array[String] = ["res://tests/unit", "res://tests/stats", "res://tests/sim"]
+## tests/scenes (M3, Q-054): tylko pliki test_*.gd (Grafik + Mechanik); *_probe.gd to sceny do zrzutow.
+const TEST_DIRS: Array[String] = ["res://tests/unit", "res://tests/stats", "res://tests/sim", "res://tests/scenes"]
 
 
 func _initialize() -> void:

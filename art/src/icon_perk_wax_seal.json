@@ -1,0 +1,45 @@
+{
+ "id": "icon_perk_wax_seal",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_wax_seal.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'g4'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "r": "blood",
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   "..........................",
+   "..........................",
+   "..VVVVVVVVVVVVVVVVVVVVVV..",
+   ".VvvaaaaaaaaaaaaaaaaavvvV.",
+   ".VavvAAAAAAAAAAAAAAAvvAvV.",
+   ".VaAAvAAAAAAAAAAAAAvAAAvV.",
+   ".VaAAAvvAAADDDDAAvvAAAAvV.",
+   ".VaAAAAvvDDrrrrDDvAAAAAvV.",
+   ".VaAAAAADrrrrrrrrDAAAAAvV.",
+   ".VaAAAAADrRDDDDrrDAAAAAvV.",
+   ".VaAAAADrrrDDDDrrrDAAAAvV.",
+   ".VaAAAADrrrDDDDrrrDAAAAvV.",
+   ".VaAAAADrrrDDDDrrrDAAAAvV.",
+   ".VaAAAADrrrrrrrrrrDAAAAvV.",
+   ".VaAAAAADrrrDDrrrDAAAAAvV.",
+   ".VaAAAAADrrrDDrrrDAAAAAvV.",
+   ".VaAAAAAADDrrrrDDAAAAAAvV.",
+   ".VaAAAAAAAADDDDAAAAAAAAvV.",
+   ".VAvvvvvvvvvvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVVVVVVVVVVVV..",
+   "..........................",
+   "..........................",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

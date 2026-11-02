@@ -1,0 +1,33 @@
+{
+ "id": "theme_9p_score_scab",
+ "out": "assets/theme/9p_score_scab.png",
+ "note": "Wynik Blizn / saldo (.ls-score, .st-scars): void, ink 4, ramka scab 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDVVDDDDKKKK",
+   "KKKKDDDDVVDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKDDDDDDDDDDKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

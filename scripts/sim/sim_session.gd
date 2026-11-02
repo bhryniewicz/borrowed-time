@@ -67,20 +67,12 @@ func run(args: PackedStringArray) -> int:
 	var bot := _make_bot(String(_opts["bot"]), bot_seed)
 	if bot == null:
 		printerr("headless_runner: nieznany bot '%s'" % _opts["bot"])
+	var played := _play_lives(bot, base_seed) if bot != null else {"ok": false}
+	if not bool(played["ok"]):
 		EventBus.disable_log()
 		return EXIT_BAD_ARGS
-	bot.allow_debug = bool(_opts["allow_debug"])
-	var lives: Array = []
-	var ticks_total := 0
-	for i in int(_opts["lives"]):
-		GameAPI.start_life({"seed": base_seed + i, "character": _opts["character"], "circle": _opts["circle"]})
-		var step := DB.balance.s_to_ticks(STEP_S)
-		while Run.is_alive:
-			GameAPI.advance(maxi(1, step))
-			if Run.is_alive:
-				bot.step()
-		lives.append(GameAPI.last_summary.duplicate())
-		ticks_total += int(GameAPI.last_summary.get("ticks", 0))
+	var lives: Array = played["lives"]
+	var ticks_total: int = played["ticks_total"]
 	EventBus.disable_log()
 	var out := {
 		"ok": true,
@@ -99,6 +91,32 @@ func run(args: PackedStringArray) -> int:
 	}
 	print(JSON.stringify(out))
 	return EXIT_OK
+
+
+## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.step() →
+## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
+## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
+func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
+	bot.allow_debug = bool(_opts["allow_debug"])
+	var lives: Array = []
+	var ticks_total := 0
+	for i in int(_opts["lives"]):
+		var started := GameAPI.decide({"id": "begin_life", "params": {
+			"seed": base_seed + i, "character": _opts["character"], "circle": _opts["circle"]}})
+		if not bool(started.get("ok", false)):
+			printerr("headless_runner: begin_life odrzucone: %s" % started)
+			return {"ok": false}
+		var step := DB.balance.s_to_ticks(STEP_S)
+		while Run.is_alive:
+			GameAPI.advance(maxi(1, step))
+			if Run.is_alive:
+				bot.step()
+		var summary := GameAPI.last_summary.duplicate(true)
+		summary["perks_bought"] = bot.on_life_settled(GameAPI.last_summary.duplicate(true))
+		summary["scars_left"] = Meta.scars
+		lives.append(summary)
+		ticks_total += int(summary.get("ticks", 0))
+	return {"ok": true, "lives": lives, "ticks_total": ticks_total}
 
 
 func _parse_args(args: PackedStringArray) -> String:

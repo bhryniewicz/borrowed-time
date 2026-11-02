@@ -1,18 +1,21 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – ostatnia regresja (M2, 2026-11-02), punkty odniesienia, otwarte wątki (P-021, Q-050), pułapki sim_run (pule, wspólne rzuty Próby, przycinanie)
+description: Stan silnika Analityka – końcowa regresja M3 (2026-11-02, P-025–P-027 wdrożone), punkty odniesienia, P-028 otwarte, polityka wyników, pułapki sim_run (pule, wspólne rzuty Próby, zaokrąglenie do 5, drzewo robocze w ruchu, hooki)
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
 
-- **Ostatnia regresja: 2026-11-02 (M2), `m0-pusty` + `m1-klepsydra` + `m2-posadzka` PRZECHODZĄ**, 0 alarmów. Punkty odniesienia: `sim/stan_silnika.json` → `baseline` (m2-*).
-- M2 punkty: krwawy 189,5 s / 87% Krwi; duszny 161,5 s / 84% Dusz; losowy ~85 s. Krew nie kupuje czasu do M4 → życie ≈ 180 s ± zabójstwa; duszny < 180 s (D7) do Okupu.
-- Otwarte: **P-021** fala 15 → 12 s (czeka na test #1); **Q-050** Próba EV = Krew + Dusze (bot proba 1,78× łupu; ×1,5 = min statu → 1,56×) i Passa martwa przy 2/15 s – powtórzyć `m2/m2_rodziny`, `m2/m2_passa` po M4 (ceny walut) i M7 (Tłum).
-- Boty strategii: `scripts/sim/bots/bot_strategy.gd` + cienkie podklasy (D50, moje); parametry `sim/boty/<profil>.json`; sweep parametrów bota przez klucze `bot.<param>` w scenariuszu (env `BT_BOT_PARAMS`). Odstąpiłem od tras z M2 §11 (dawały krwawemu 38% Krwi).
-- **Pułapki:** ten sam seed życia = te same rzuty Próby u każdego bota (strumień `trials`) → pule częstości tylko per bot, nie łączone. Regresja z 5 seedami za mało na pule udziału waluty (Niewinny 120 Krwi) – używam 10. Nadpisania poza min/max statu → teraz alarm z `summary.clamped`. `resolve.trial_mult` min 1,5.
-- Harness `gd` sprawdza też moje boty (linia ≤ 120 znaków) – po edycji `.gd` uruchom `python3 tools/harness/check_gd.py scripts/sim/bots/*.gd`.
+- **Ostatnia regresja: 2026-11-02, M3 końcowa** (34ac347 + niezacommitowany M3 + D66 + P-025 2 Blizny/min, P-026 Turned Glass w limicie, P-027 Ripe Sinners ×1,15, Q-077/Q-078 naprawione): m0–m3 zielone. Punkt: `stan_silnika.json` → `baseline.m3-final`.
+- M3 po wdrożeniu: perki po 10 życiach min 7; stres TG+OD+Flesh 0/240 okien ≥ 0 (bez limitu 52/240); Turned Glass już tylko ×1,03–1,17 życia (obserwować po M4); valuation 1,15 → łup ×1,05–1,08. P-028 (cel „drzewo po 17 życiach”) nadal u autora.
+- W M3 7 perków bez wpływu (brak ujść walut/Złomu do M4/M5, boty budują 1 Maszynę); Pact of Hours ujemny przy 1–2 Maszynach – sprawdzić po M5.
+- Otwarte na później: M4 – ceny walut → powtórzyć Próbę, perki łupu; M5 – `scrap_start` 0/3/6, Pact of Hours; M6 – Ocaleni poza Chórem; M7 – fala 3 + okno 8 → snowball; M9 – wzór Blizn z Latami.
+- **Pułapki:** ten sam seed życia = te same rzuty Próby u każdego bota → pule per bot. Zaokrąglenie do 5 kwantuje mnożniki (×1,1 ≈ 0). Nadpisania poza min/max → `summary.clamped`. Q-077/Q-078 naprawione (hooki z listy per zdarzenie; `--override-def=perks/<id>.effects.<i>.value`, `victims.valuation_mult`). Kontrola tylko na jednej osi iloczynu → `wariant_zawiera`. `sand_net_rate_60s` poprawione (od `life_started`, bez ratunków Borrowed Minute).
+- Inni agenci zmieniają `data/` w trakcie przebiegów. M3 był niezacommitowany, więc worktree nie wchodził w grę → kopia drzewa `rsync --exclude .git --exclude sim/wyniki` do scratchpada (z `.godot`), przebiegi tam, wyniki kopiować z powrotem (commit w wyniku pusty – dopisać ręcznie). Po commicie kamienia – `git worktree add --detach`.
+- Silnik M3: `perki: [[…]]` w YAML = warianty `perks_owned` na tych samych seedach (meta w `<wynik>/meta/`); `grupuj_po_zyciu: true` = agregaty per numer życia; kontrola `zycie:`; analiza krzywych skryptem z `dane.csv`/`sesje.csv` (tylko z `--zachowaj-dzienniki`).
+- **Do końca MVP tylko podsumowania** (autor 2026-11-02): `sim_run.py` kasuje `zdarzenia/`, `meta/`, `dane.csv`, `sesje.csv` po metrykach; zostają `podsumowanie.md`, `wynik.json` (+`wall_s_sesja`), `scenariusz.yaml`. Analiza krzywych z CSV/JSONL → `--zachowaj-dzienniki`, potem skasować. Sprzątnięte 3,6 GB → 12 MB. Konflikt do poprawy przez Reżysera: `agents/analityk.md` (l. 105, 117) i `skills/raport` (l. 14) nadal wymieniają `dane.csv`/`zdarzenia/`.
+- Boty strategii: `scripts/sim/bots/bot_strategy.gd` + podklasy; parametry `sim/boty/<profil>.json` (od M3 `perk_priority`); sweep `bot.<param>` (env `BT_BOT_PARAMS`). Harness `gd` sprawdza też moje boty (linia ≤ 120).
 
 **Why:** kamień nie jest zamknięty bez regresji Analityka; silnik rośnie z każdym kamieniem.
-**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; po M3 – kampania 3 życia, profil meta z pliku, `scars_per_life`, strojenie wzoru Blizn (D6).
+**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; po M4 – boty kupują na Ladzie, powtórzyć A/B perków łupu i krzywą życia D7; po decyzji P-025 – regresja `m3_blizny` na nowej bazie.

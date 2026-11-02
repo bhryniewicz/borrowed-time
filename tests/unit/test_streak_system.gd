@@ -1,5 +1,6 @@
 extends GutTest
-# StreakSystem (K2, M2 §12): +1 stopien w oknie 4 s, zero po 4 s bez zabojstwa, max 20, premia 5%/stopien.
+# StreakSystem (K2, M2 §12): +1 stopien w oknie streak.window_s (dane),
+# zero po oknie bez zabojstwa, max 20, premia 5%/stopien.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -14,18 +15,23 @@ func before_each() -> void:
 	rec = Recorder.new(["streak_changed"])
 
 
+## Okno Passy z danych (balance.json → streak.window_s), nie stala w tescie.
+func _window_s() -> float:
+	return float(DB.balance.get_value("streak.window_s", 0.0))
+
+
 func after_each() -> void:
 	rec.call(&"stop")
 	GameAPI.end_life(&"test")
 
 
-func test_increment_within_4s() -> void:
+func test_increment_within_window() -> void:
 	var st := Run.streak
 	st.on_kill()
 	assert_eq(st.level, 0, "pierwsze zabojstwo serii – stopien 0")
-	GameAPI.advance(DB.balance.s_to_ticks(4.0))
+	GameAPI.advance(DB.balance.s_to_ticks(_window_s()))
 	st.on_kill()
-	assert_eq(st.level, 1, "dokladnie 4 s – jeszcze w oknie")
+	assert_eq(st.level, 1, "dokladnie okno – jeszcze w oknie")
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	st.on_kill()
 	assert_eq(st.level, 2)
@@ -35,16 +41,16 @@ func test_increment_within_4s() -> void:
 	assert_eq(last["reason"], "kill")
 
 
-func test_reset_after_4s() -> void:
+func test_reset_after_window() -> void:
 	var st := Run.streak
 	st.on_kill()
 	st.on_kill()
 	st.on_kill()
 	assert_eq(st.level, 2)
-	GameAPI.advance(DB.balance.s_to_ticks(4.0))
+	GameAPI.advance(DB.balance.s_to_ticks(_window_s()))
 	assert_eq(st.level, 2)
 	GameAPI.advance(1)
-	assert_eq(st.level, 0, "4 s bez zabojstwa -> ×1.00")
+	assert_eq(st.level, 0, "okno bez zabojstwa -> ×1.00")
 	assert_eq(rec.call(&"of", "streak_changed").back()["reason"], "expired")
 	st.on_kill()
 	assert_eq(st.level, 0, "po wygasnieciu seria od nowa")
@@ -55,7 +61,7 @@ func test_reset_frozen_in_pause() -> void:
 	st.on_kill()
 	st.on_kill()
 	Hourglass.push_pause(&"build")
-	GameAPI.advance(DB.balance.s_to_ticks(10.0))
+	GameAPI.advance(DB.balance.s_to_ticks(_window_s() * 2.0))
 	assert_eq(st.level, 1, "pauza nie wygasza Passy")
 	Hourglass.pop_pause(&"build")
 
@@ -80,4 +86,4 @@ func test_bonus_mult() -> void:
 
 func test_window_stat() -> void:
 	Run.effects.add_mod(&"streak_window_s", &"add", -1.0, &"sacrifice:ear")
-	assert_eq(Run.streak.window_ticks(), DB.balance.s_to_ticks(3.0), "Ucho: okno 3 s")
+	assert_eq(Run.streak.window_ticks(), DB.balance.s_to_ticks(_window_s() - 1.0), "Ucho: okno −1 s")

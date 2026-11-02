@@ -312,7 +312,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | `help` / `hinder`, zakład o Próbę, `BetOption`, `StakeStepper`, `ScreenKillOrSpare` | brak zakładów; pomocnik ±10 pkt (D16) |
 | Zapadnia, Wahadło, Prasa, Gilotyna, Waga, Klucz w Szkle, Trzy Fiolki, Labirynt Luster, Dyby, Piętno, Studnia Oczyszczenia, Brama Odkupienia | 12 Maszyn serii B (sekcja 2.1) |
 | Kolejka przy drzwiach, `queue_size`, `DOOR QUEUE`, Hak (bufor), Kontrakt, Odprawienie | Zsyp, pierścienie, Tłum/Sito |
-| Cela (`cell`), Wypuszczenie (`release`), pasek Nawrócenia (`conversion`), `ConversionSystem`, `SurvivorRow` z paskiem | Chór, Rekrutacja natychmiastowa |
+| Cela (`cell`), Wypuszczenie (`release`), pasek Nawrócenia (`conversion`), `ConversionSystem`, `SurvivorRow` z paskiem; perk „Quick Conversion” / `quick_conversion` / „Szybkie Nawrócenie” | Chór, Rekrutacja natychmiastowa; perk `quick_recruit` (D75) |
 | Ołtarz, Rzeźnia, Cele, Konfesjonał, strefy Wagi | Zaplecze (Chór, Alembik, Hakownia, Piec, Złomowisko, Warsztat, Kaplica) |
 | Sala Prób, Archiwum | wypadły |
 | Kronika (`chronicle`), Karta Schematu (`blueprint`), `pity_counter`, Brzemię (`burden`) | usunięte |
@@ -351,9 +351,9 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Podgląd akcji | `preview` (w `available_actions()`) | `place_victim.preview = {family, blood?, souls?, p_survive?, sin_match…}`; UI i boty nie liczą łupu same |
 | Pierścień | `ring`, `snapshot.chute.rings`, `chute.ring_prices` [40, 80, 160, 320] | mocowania pierścieni disabled do M7 (D28) |
 | Rynna | `gutter` (`chute.gutter_cap`), `chute_full`, `chute_drained {waited_s}` | bufor ofiar przy pełnej posadzce; nic nie przepada; nogi w rynnie; `chute_full_s` = Σ `waited_s` |
-| Fala | `wave_fell {n, victims, start, rings_free}` | `chute.wave_interval_s` (15 – ROBOCZE, P-021: 12), `wave_size`; pasek `NEXT WAVE`/`FALLING +n`; `chute.wave_timer_stops_when_full` |
+| Fala | `wave_fell {n, victims, start, rings_free}` | `chute.wave_interval_s` (12 – D66, ROBOCZE), `wave_size`; pasek `NEXT WAVE`/`FALLING +n`; `chute.wave_timer_stops_when_full` |
 | Przeliczenie wycen | `victims_revalued {progress_mult, step}` | ×1,25 co 5 min życia |
-| Passa | `StreakSystem`, `streak_changed {level, prev, mult, reason}`, `streak.window_s` 4, `step` 0,05, `max_level` 20 | liczona przed podniesieniem stopnia (ROBOCZE); zabójstwo przy złej walucie też podnosi (Q20) |
+| Passa | `StreakSystem`, `streak_changed {level, prev, mult, reason}`, `streak.window_s` 8 (D66), `step` 0,05, `max_level` 20 | liczona przed podniesieniem stopnia (ROBOCZE); zabójstwo przy złej walucie **nie** podnosi (D64) |
 | Waga / nastrój | `RunProfile`, `scales_changed {scales, prev, mood, blood_share}`, `DemonSystem.mood()` | `bloody`/`soulful`/`even`; `HUNGRY`/`INTRIGUED`/`neutral`; próg `profile.scales_threshold` |
 | Zła waluta | `⊘`, `wrong_currency`, `why_disabled` `WHY_*` | Zatwardziały w Pokucie / Skruszony w Wyroku: `+0` z przekreśloną ikoną, zabójstwo/oszczędzenie nadal się liczy |
 | Waluty (zdarzenie) | `currency_changed {currency, delta, total, source, machine?}` | każdy przychód `Run.earn` i wydatek `Run.spend` |
@@ -366,3 +366,26 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Wyświetlenie ofiary | `look` ∈ {`plain`, `mask`, `sack`} w `victim_arrived` | UI nie zmienia sprite'a (wygląd = Ciężar) |
 | Boty M2 | `scripts/sim/bots/bot_krwawy.gd`, `bot_duszny.gd`, `bot_pol_na_pol.gd`, `bot_proba.gd` | Analityk (D50); parametry `sim/boty/<profil>.json` |
 | Staty M2 (kanon) | `slots_start`, `rings_start`, `machine_cycle_mult*`, `souls_mult_penance`, `trial_survive_add`, `build_sand_mult`, `salvage_return_pct`, `valuation_mult_masked` | rozjazdy z kamienia M2 §5 → §12 i `perki/00` §4 (Q-042 i, Q-046) |
+
+## 14. Pojęcia i identyfikatory z M3 (kanon = kod + `mechaniki/API.md`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Akcje meta (M3) | `begin_life`, `buy_perk {perk}`, `reset_tree`, `open_scar_tree`, `close_scar_tree`, `debug_add_scars` | `kind: meta`; w `available_actions()` jedna `buy_perk` na każdą definicję (także wyłączoną – tooltip `why_disabled`) |
+| Stany sesji | `in_life` / `between_lives` | między życiami działa podsumowanie → Drzewo → `begin_life` |
+| Zdarzenia M3 | `life_settled {summary}`, `perk_carved`, `tree_reset`, `scars_changed`, `scar_found`, `borrowed_minute_used`, `effect_triggered`, `kill_bonus_capped {source, requested_s, …}` | `kill_bonus_capped` – piasek z perków za zabójstwo ucięty limitem (D70) |
+| Klasy M3 | `PerkDef`, `ScarTreeSystem` (statyczny, stan w `Meta`), `LifeSystem` (rozliczenie: `before_death`, `settle`) | `PerkDef`: `id`, `name_key`/`desc_key`, `branch`, `tier`, `base_cost`, `requires`, `requires_any`, `effects`, `price_effects`, `icon_id`, `pos: Vector2`, `shape`, `status`, `effect_milestone`, `note` |
+| Stany węzła | `carved` / `open` / `poor` / `locked` | wyryty / kupowalny / za mało Blizn / zablokowany |
+| Status perka | `implemented` / `waiting_for_effect` / `placeholder` | `waiting_for_effect` = plakietka `NOT YET IN GAME`, kupowalny; `placeholder` niekupowalny; 18 / 16 / 0 po M3 |
+| Typy efektów M3 (`implemented`) | `stat_mod`, `add_sand_instant` (param `kill_capped?`), `stop_sand_timed`, `flag_set`, `event_hook {event, effect, where?, first_per?}`, `extra_life_minute_once`, `add_blood`, `add_souls`, `add_scrap` | `planned`: `add_crystal_start` (M4), `schematic_goal_met` (M5), `start_with_helper` (M6) |
+| Piasek za zabójstwo z perków | `Hourglass.add_kill_sand`, `balance.json → hourglass.kill_capped_events` (`["victim_died"]`), `hourglass.kill_bonus_cap_s_per_min` 15 | D70; wspólny limit z `kill_bonus` |
+| Strumienie `Rng` M3 | `scars`, `flavor` | kwestie demona z `flavor` |
+| Zapis | `Meta.schema` 2, `perks_owned`, `perks_paid`, `Meta.PERK_ALIASES` | migracja 1→2; alias `quick_conversion` → `quick_recruit` przy każdym wczytaniu |
+| Nowe perki (D17b) | `chalk_outline` (Chalk Outline / Kredowy Obrys), `ripe_sinners` (Ripe Sinners / Dojrzali Grzesznicy), `prayer_bones` (Prayer Bones / Modlitewne Kości), `turned_glass` (Turned Glass / Odwrócona Klepsydra) | zastąpiły wolne węzły `draftsman_1`, `victims_2`, `junction_helpers_gamble`, `junction_gamble_hourglass` (nazwy robocze – nie używać) |
+| Zmiana nazw perków (D75) | `quick_recruit` – EN QUICK RECRUIT, PL Szybka Rekrutacja (d. `quick_conversion`, Quick Conversion, „Szybkie Nawrócenie” – zakazane); `longer_queue` – PL Dłuższy Zsyp (d. „Dłuższa Kolejka”) | ikona `icon_perk_quick_recruit` |
+| Klucze tekstów | `PERK_<ID>_NAME`, `PERK_<ID>_DESC` | `strings.csv`, EN + PL |
+| Wiersz podsumowania | `scar_rows`: `minutes`, `years` (M9), `bonus`, `found`; `SCARS_MINUTES_FMT` | `Found in the cellar` = suma `scar_found`; `NEW BEST` w nagłówku (D67) |
+| Staty M3 (dodane) | `recruit_cost_mult`, `helper_speed_mult`, `helper_slots_start`, `envelope_price_blood_mult`, `envelope_reroll_uses`, `hand_slots`, `schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`, `backroom_upgrade_price_mult`, `last_chance_uses`, `survivor_chance_mult`, `scrap_start`, `valuation_mult`, `valuation_mult_masked`, `streak_window_s` | rozjazdy kamienia M3 §6 → rejestr (`slots_total`→`slots_start`, `rings_bonus`→`rings_start`, `loot_mult_masked`→`valuation_mult_masked`, `machine_speed_mult`→`machine_cycle_mult`, `add_scrap_start`→`scrap_start`, `envelope_blood_cost_mult`→`envelope_price_blood_mult`, `helper_slots`→`helper_slots_start`, `last_chance_per_life`→`last_chance_uses`, `schematic_cost_mult`→`schematic_cost_currency_mult`, `room_build_cost_mult`→`backroom_upgrade_price_mult`); `counter_grace_cost_mult` i `trial_extra_loot_pts` nie powstały |
+| Flagi (`flag_set`) | `black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover` | nazwy `first_black_safe` itd. z kamienia – nieaktualne |
+| Pole `PerkDef` (nazwy z `perki/00` §6.1) | `pos` (nie `tree_pos`), `icon_id` (nie `icon`), `note` (nie `design_note`), statusy `implemented`/`waiting_for_effect`/`placeholder` (nie `draft`/`ready`/`retired`) | kod wygrywa |
+| Demon (wygląd) | wariant B (kozi demon, rogi żelazne, piasek z oczodołów) | `demon_portrait`, `demon_avatar_talk`, demon za Ladą; D73 |

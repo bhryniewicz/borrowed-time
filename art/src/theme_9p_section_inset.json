@@ -1,0 +1,31 @@
+{
+ "id": "theme_9p_section_inset",
+ "out": "assets/theme/9p_section_inset.png",
+ "note": "Lista wierszy, czas, kafel statystyki, pole ikony tooltipa (.ls-rows, .ls-time, .ls-stat, .st-tip .ib): void, ink 4, ramka panel 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKAAAVVAAAKKKK",
+   "KKKKAAAVVAAAKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKAAAAAAAAKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

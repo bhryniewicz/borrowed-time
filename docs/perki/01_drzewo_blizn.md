@@ -55,8 +55,8 @@ Zasada S5: perk nie odblokowuje schematu – skraca drogę do **zakupu** (cel �
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | ~~Kept Sketch~~ **USUNIĘTY (D17)** | węzeł wolny – projektant perków **zapisuje zamiennik od razu do danych** (D17b; bez pokazywania kandydatów; musi szanować S5: nie daje schematu na start) | 5 | – | `draftsman_1` (do podmiany na id zamiennika) | – |
-| II | **Torn Corner** | Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna z postępem 10/30 (D5b – cel tier II = 30; proporcja 1/3 zachowana, ROBOCZE) | 9 | `add schematic_goal_tier2_progress_add +10` (rodzina z `Meta.last_life_top_family`) | `torn_corner` | `icon_perk_torn_corner` |
+| I | **Chalk Outline** (zamiennik Kept Sketch – D17b, M3) | Budowa Maszyny kosztuje 10% mniej piasku (nie daje schematu – S5) | 5 | `mult build_sand_mult 0.9` | `chalk_outline` | `icon_perk_chalk_outline` |
+| II | **Torn Corner** | Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna z postępem 10/30 (D5b – cel tier II = 30; proporcja 1/3 zachowana, ROBOCZE); wymaga `chalk_outline` | 9 | `add schematic_goal_tier2_progress_add +10` (rodzina z `Meta.last_life_top_family`) | `torn_corner` | `icon_perk_torn_corner` |
 | III ★ | **Remembered Drawing** | Cel tier II wybranej rodziny jest spełniony na start; zapłacić trzeba samemu | 16 | `set schematic_goal_tier2_met_family <family>` | `remembered_drawing` | `icon_perk_remembered_drawing` |
 | IV | **Cheaper Ink** | −15% Krwi i Dusz przy zakupie schematów | 22 | `mult schematic_cost_currency_mult 0.85` | `cheaper_ink` | `icon_perk_cheaper_ink` |
 
@@ -66,10 +66,10 @@ Uwagi: Kept Sketch usunięty (D17 – łamał S5); gałąź Kreślarz ma 3 perki
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Longer Queue** | +1 pierścień w ścianie (5 na start) – D17 | 4 | `add rings_start +1` | `longer_queue` | `icon_perk_longer_queue` |
-| II | ~~Sin Revealed~~ **USUNIĘTY (D17)** | węzeł wolny – projektant perków **zapisuje zamiennik od razu do danych** (D17b; grzech i tak zawsze widać) | 9 | – | `victims_2` (do podmiany na id zamiennika) | – |
+| I | **Longer Queue** (PL: Dłuższy Zsyp) | +1 pierścień w ścianie (5 na start) – D17 | 4 | `add rings_start +1` | `longer_queue` | `icon_perk_longer_queue` |
+| II | **Ripe Sinners** (zamiennik Sin Revealed – D17b, M3) | Każdy Potępiony jest wart 15% więcej Krwi i Dusz (P-027: ×1,1 zjadało zaokrąglenie do 5) | 9 | `mult valuation_mult 1.15` | `ripe_sinners` | `icon_perk_ripe_sinners` |
 | III ★ | **Richer Damned** | Ofiary w masce i w worku dają +20% łupu | 16 | `mult valuation_mult_masked 1.2` | `richer_damned` | `icon_perk_richer_damned` |
-| IV | **Open Door** | Fale spadają 15% szybciej (co 12,75 s zamiast 15 s) – D17 | 24 | `mult wave_interval_mult 0.85` | `open_door` | `icon_perk_open_door` |
+| IV | **Open Door** | Fale spadają 15% szybciej (co 10,2 s zamiast 12 s; baza 12 s – D66) – D17 | 24 | `mult wave_interval_mult 0.85` | `open_door` | `icon_perk_open_door` |
 
 Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień = poziom Tłumu, napis `RING n` = cena następnego poziomu 40/80/160/320, liczy od liczby **dokupionych** – D28; makieta z `RING 60/120` do poprawki). Sin Revealed usunięty (D17): grzech jest zawsze widoczny na plakietce (O1) – gałąź Ofiary ma 3 perki do czasu zamiennika. Richer Damned: warianty `plain / mask / sack` (O7) muszą być w danych ofiary (`Damned.variant`), nie tylko w grafice; rozkład 40/30/30 `# ROBOCZE`. Open Door mnoży się z Tłumem/Sitem (O2).
 
@@ -77,12 +77,12 @@ Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Quick Conversion** | Rekrutacja Ocalonego kosztuje 20% mniej piasku (0:12 zamiast 0:15) | 5 | `mult recruit_cost_mult 0.8` | `quick_conversion` | `icon_perk_quick_conversion` |
+| I | **Quick Recruit** (PL: Szybka Rekrutacja; d. Quick Conversion – decyzja autora 2026-11-02) | Rekrutacja Ocalonego kosztuje 20% mniej piasku (0:12 zamiast 0:15) | 5 | `mult recruit_cost_mult 0.8` | `quick_recruit` | `icon_perk_quick_recruit` |
 | II | **Steady Hand** | Kat i Spowiednik pracują 10% szybciej (przyprowadzenie ofiary ok. 1,8 s zamiast 2 s) | 9 | `mult helper_speed_mult 1.1` | `steady_hand` | `icon_perk_steady_hand` |
 | III ★ | **One Stays** | Jeden wybrany pomocnik przechodzi z tobą do następnego życia | 38 | `flag helper_carryover` → `Meta.carried_helper {class}` | `one_stays` | `icon_perk_one_stays` |
 | IV | **Third Hand** | +1 miejsce pomocnika (`HELPERS 0/3`) | 26 | `add helper_slots_start +1` | `third_hand` | `icon_perk_third_hand` |
 
-Uwagi: Quick Conversion składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3: 1 − 0.2 − 0.2 = 0.6 → 0:09) i z Kapłanem w Chórze (0). One Stays: wybór na `ScreenLifeSummary` (lista pomocników z życia, przycisk `KEEP`); przeniesiony pomocnik stoi na starcie przy Maszynie startowej, nie zajmuje Ocalonego; nie można przenieść Szczególnego (P5). Najem na Ladzie (`hire_cost_mult`) perk **nie** obniża.
+Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3: 1 − 0.2 − 0.2 = 0.6 → 0:09) i z Kapłanem w Chórze (0). One Stays: wybór na `ScreenLifeSummary` (lista pomocników z życia, przycisk `KEEP`); przeniesiony pomocnik stoi na starcie przy Maszynie startowej, nie zajmuje Ocalonego; nie można przenieść Szczególnego (P5). Najem na Ladzie (`hire_cost_mult`) perk **nie** obniża.
 
 ### 2.6 Hazard (`gamble`) – Koperty i Próby · kolor `bone`
 
@@ -105,8 +105,8 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 | **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `remembered_drawing`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
 | **Chapel Key** | Kreślarz + Ofiary (`remembered_drawing`, `richer_damned`) | Kaplica (Pokój Ofiary) otwarta od startu każdego życia | 30 | `flag room_chapel_open_at_start` | `chapel_key` | `icon_perk_chapel_key` |
 | **Mercy Ledger** | Ofiary + Pomocnicy (`richer_damned`, `one_stays`) | +10 pkt szansy na Ocalonego (Próby i Pokuta II+) | 28 | `add survivor_chance_add +10` | `mercy_ledger` | `icon_perk_mercy_ledger` |
-| ~~Demon's Wager~~ **POZA MVP (D2, P1)** | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | zbieg wolny – projektant perków **zapisuje zamiennik od razu do danych** (D17b) | 28 | – | `junction_helpers_gamble` (do podmiany) | – |
-| ~~Double or Nothing~~ **POZA MVP (D2, P1)** | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | zbieg wolny – projektant perków **zapisuje zamiennik od razu do danych** (D17b) | 28 | – | `junction_gamble_hourglass` (do podmiany) | – |
+| **Prayer Bones** (zamiennik Demon's Wager – D17b, M3) | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | Próby: +10 pkt szansy na przeżycie (cap 95% nietykalny, bez zakładu) | 28 | `add trial_survive_add +10` | `prayer_bones` | `icon_perk_prayer_bones` |
+| **Turned Glass** (zamiennik Double or Nothing – D17b, M3) | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15/min (P-026; zła waluta nie liczy się) | 28 | `trigger victim_died {trial, reason=""} → instant sand +5` | `turned_glass` | `icon_perk_turned_glass` |
 
 Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine_built` z Budowy (Maszyna startowa jest `placed_at_start`). Master's Workshop: Warsztat w nowym modelu to pomieszczenie za kluczem, nie budowla, więc stara „budowle Warsztatu −30%” nie ma czego obniżać; Złomowisko = `BUILD` 60 Krwi + 15 Dusz (Z3), perk oszczędza tyle. Chapel Key: perk siedzi w zbiegu Kreślarz+Ofiary, podczas gdy Kolejka v3 §8 mówi „Kaplica w gałęzi Klepsydry” – **obowiązuje drzewo** (D19), wzmianka w Kolejce nie obowiązuje („dokładne miejsca do ustalenia”). Chapel Key nie zużywa klucza; karta `KEY` przy wszystkim otwartym daje do wyboru +1 Gniazdo albo +1 rok (D1 – Klucz to wybór pomieszczenie / Gniazdo / rok). Demon's Wager i Double or Nothing – poza MVP (D2): w MVP nie ma żadnego zakładu. Zbieg wyryty od startu na makiecie (Clockwork Heart) to tylko podgląd.
 
@@ -154,11 +154,11 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 ## 8. Suma, tempo, pytania
 
-**Stan po 29.10:** drzewo ma nadal **34 węzły**, ale **4 z nich są wolne**: Kept Sketch (Kreślarz I) i Sin Revealed (Ofiary II) – usunięte (D17); zbiegi Demon's Wager i Double or Nothing – poza MVP (D2). **Decyzja autora (D17b): projektant perków zapisuje od razu 4 najlepsze zamienniki do danych** (`data/perks/*.tres` + wiersze w tabelach wyżej), bez pokazywania kandydatów autorowi; zadanie w M3. Deeper Pockets zajął węzeł Loaded Help (D18). Ceny wolnych węzłów (5, 9, 28, 28) zostają jako robocze.
+**Stan po M3 (02.11.2026):** 4 wolne węzły wypełnione (D17b) – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass; dane w `data/perks/*.tres`, odrzuceni kandydaci: `2026-11-02-wolne-wezly.md`. **Stan po 29.10:** drzewo ma nadal **34 węzły**, ale **4 z nich są wolne**: Kept Sketch (Kreślarz I) i Sin Revealed (Ofiary II) – usunięte (D17); zbiegi Demon's Wager i Double or Nothing – poza MVP (D2). **Decyzja autora (D17b): projektant perków zapisuje od razu 4 najlepsze zamienniki do danych** (`data/perks/*.tres` + wiersze w tabelach wyżej), bez pokazywania kandydatów autorowi; zadanie w M3. Deeper Pockets zajął węzeł Loaded Help (D18). Ceny wolnych węzłów (5, 9, 28, 28) zostają jako robocze.
 
 **Ceny bazowe:** gałęzie 52 + 54 + 52 + 53 + 78 + 53 = **342**; zbiegi 28+28+30+28+28+28 = **170**; Pakty **180**; szczyt **80** → **772 Blizny** (w tym 70 na 4 wolnych węzłach). Dopłata +1 za każdy wyryty perk: 0+1+…+33 = **561** → pełne drzewo **1333**. Przy 80–90 Bliznach za dobre życie: ok. **15–17 żyć** na całość; przy wzorze roboczym (lata × 0,5 + minuty) życie 10 (ok. 12 min, 40 lat) daje ~32 + premie – **rozbieżność z „80–90” rozstrzyga Analityk po M3** (D6).
 
-**Kolejność zakupów bota (do symulacji):** 1. Sand Reserve (4) → 2. Longer Queue (5) → 3. Cheap Envelopes (6) → 4. Fifth Slot (8) → 5. Quick Conversion (9) → 6. Deeper Pockets (10) … – po życiu 1 (3–4 Blizny) nic; po życiu 2 pierwszy perk (cel skilla „pierwszy zakup po 1. życiu” wymaga ≥ 4 Blizn za życie 1 – sprawdzić).
+**Kolejność zakupów bota (do symulacji):** 1. Sand Reserve (4) → 2. Longer Queue (5) → 3. Cheap Envelopes (6) → 4. Fifth Slot (8) → 5. Quick Recruit (9) → 6. Deeper Pockets (10) … – po życiu 1 (3–4 Blizny) nic; po życiu 2 pierwszy perk (cel skilla „pierwszy zakup po 1. życiu” wymaga ≥ 4 Blizn za życie 1 – sprawdzić).
 
 **Rozstrzygnięte 29.10:** D2 (Loaded Help, Demon's Wager, Double or Nothing poza MVP – `POZA_MVP.md` P1), D17 (Kept Sketch i Sin Revealed usunięte; Longer Queue +1 pierścień, Open Door fale 15% szybciej), D17b (4 wolne węzły: projektant perków wpisuje zamienniki od razu do danych), D18 (Deeper Pockets zamiast Loaded Help, Ręka 2 → max 3), D19 (Chapel Key w zbiegu), D20 (Pact of Flesh +5/+5), D13b (`ScreenPactChoice` – ekran wyboru Paktu, `../mechaniki/16_wybor_paktu.md`).
 
@@ -175,6 +175,6 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 - Każdy z 34 perków zmienia dokładnie jeden mierzalny wynik w symulacji (długość życia, Krew/min, Dusze/min, Ocaleni/życie); perk z 0% wpływu → raport dlaczego.
 - Żaden perk poziomu I–II nie wydłuża życia > 60%; żaden Pakt netto (efekt − cena) nie jest ujemny dla stylu, pod który jest zaprojektowany, ani dodatni dla wszystkich stylów naraz.
-- Tempo: po 5 życiach ≥ 3 perki, po 10 ≥ 7, po 17 całe drzewo (±20%) – przy wzorze roboczym Blizn; w razie rozjazdu dźwignie: mnożniki wzoru Blizn (Analityk, D6), nie ceny perków.
+- Tempo: po 5 życiach ≥ 3 perki, po 10 ≥ 7, całe drzewo w 15–17 dobrych (80–90 Blizn) życiach ≈ życie 22–25 kampanii (P-028, krzywa D7) – przy wzorze roboczym Blizn; w razie rozjazdu dźwignie: mnożniki wzoru Blizn (Analityk, D6), nie ceny perków.
 - Kolejność nakładania (perki → postać → `grant_on_life_start` → Pakty) daje te same wartości w `GameAPI.available_actions()` co w tooltipie (F9: liczba w UI = liczba w kodzie).
 - Open Door × Pact of Flesh × Tłum IV: `wave_interval_s` ≥ 7,5; Longer Queue + Tłum IV: `rings` ≤ 9 (mieszczą się na ścianie 180 px? – pytanie do grafika).

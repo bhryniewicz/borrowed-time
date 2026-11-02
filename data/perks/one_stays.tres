@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"one_stays"
+name_key = "PERK_ONE_STAYS_NAME"
+desc_key = "PERK_ONE_STAYS_DESC"
+branch = &"helpers"
+tier = 3
+base_cost = 38
+requires = Array[StringName]([&"steady_hand"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "flag_set", "flag": "helper_carryover"}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_one_stays"
+pos = Vector2(223, 421)
+shape = &"octagon"
+status = &"waiting_for_effect"
+effect_milestone = "M6"
+note = "perki/01 §2.5 · wybór na ScreenLifeSummary (KEEP), bez Szczególnego · czytelnik M6 · ROBOCZE"

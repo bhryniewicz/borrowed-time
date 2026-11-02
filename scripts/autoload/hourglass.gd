@@ -12,6 +12,8 @@ const PAUSE_REASONS: Array[StringName] = [
 ]
 ## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.
 const SOURCE_CURSE: StringName = &"curse"
+## Zrodlo bazowego dodatku za zabojstwo (C3).
+const SOURCE_KILL: StringName = &"kill"
 const CURSE_SOURCES: Array[StringName] = [SOURCE_CURSE]
 
 var _pauses: Dictionary = {}  # StringName -> int (licznik per powod)
@@ -193,20 +195,29 @@ func remove_sand(ticks: int, source: StringName, floor_ticks: int = 0) -> int:
 ## Zabojstwo: + kill_bonus_s, ale najwyzej kill_bonus_cap_s_per_min w oknie kroczacym kill_bonus_window_s czasu
 ## zycia (bez pauz) – C3. Zwraca dodane sekundy (0 = limit; wtedy kill_bonus_capped).
 func kill_bonus() -> float:
+	return add_kill_sand(_stat(&"kill_bonus_s"), SOURCE_KILL)
+
+
+## Piasek „za zabojstwo” z dowolnego zrodla (bazowy dodatek, perki na victim_died – P-026): wspolny limit
+## kill_bonus_cap_s_per_min w oknie kroczacym. Dodaje min(amount_s, reszta limitu) ze zrodlem `source`.
+## Zwraca dodane sekundy (0 = limit wyczerpany -> kill_bonus_capped {given_s, cap_s, source, requested_s}).
+func add_kill_sand(amount_s: float, source: StringName) -> float:
+	if amount_s <= 0.0 or not Run.is_alive:
+		return 0.0
 	var now := Run.life_time_ticks
 	var window := DB.balance.s_to_ticks(float(DB.balance.get_value("hourglass.kill_bonus_window_s", 0.0)))
 	while not _kill_window.is_empty() and now - int(_kill_window[0]["t"]) >= window:
 		_kill_window.pop_front()
-	var given := 0.0
-	for k in _kill_window:
-		given += float(k["s"])
+	var given := kill_bonus_given_s()
 	var cap := _stat(&"kill_bonus_cap_s_per_min")
-	var allowed := minf(_stat(&"kill_bonus_s"), cap - given)
+	var allowed := minf(amount_s, cap - given)
 	if allowed <= 0.0:
-		EventBus.emit(&"kill_bonus_capped", {"given_s": given, "cap_s": cap})
+		EventBus.emit(&"kill_bonus_capped", {
+			"given_s": given, "cap_s": cap, "source": String(source), "requested_s": amount_s,
+		})
 		return 0.0
-	_kill_window.append({"t": now, "s": allowed})
-	add_sand(DB.balance.s_to_ticks(allowed), &"kill")
+	_kill_window.append({"t": now, "s": allowed, "source": String(source)})
+	add_sand(DB.balance.s_to_ticks(allowed), source)
 	return allowed
 
 

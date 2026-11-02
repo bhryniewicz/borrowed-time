@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chalk_outline"
+name_key = "PERK_CHALK_OUTLINE_NAME"
+desc_key = "PERK_CHALK_OUTLINE_DESC"
+branch = &"draftsman"
+tier = 1
+base_cost = 5
+requires = Array[StringName]([])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "build_sand_mult", "op": "mult", "value": 0.9}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_chalk_outline"
+pos = Vector2(417, 383)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "ZAMIENNIK D17b (węzeł draftsman_1, d. Kept Sketch). Kreślarz rysuje kredą miejsce pod Maszynę. Nie daje schematu (S5). Składa się z Warsztatem ×0.85 (D14b) wg §5.3. Obie waluty (neutralny). Faza: życie 2–5, minuta 0–5 · ROBOCZE · węzeł makiety: draftsman_1"

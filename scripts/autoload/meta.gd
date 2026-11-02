@@ -1,10 +1,14 @@
 # Stan trwaly (miedzy zyciami). to_dict()/load_from_dict() symetryczne (wym. 8): --meta=plik.json w symulacji.
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
+# Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
+## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
+## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
+const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
 const DEFAULT_CHARACTER: StringName = &"condemned"
-const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s"]
+const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won"]
 
 var scars: int = 0
 var lives_played: int = 0
@@ -17,6 +21,10 @@ var machines_known: Array[StringName] = []
 var tutorial_flags: Dictionary = {}
 var circle_unlocked: int = 1
 var totals: Dictionary = {}
+## Aktywny Pakt od Kregu V (L5, D13b – wybor na ScreenPactChoice w M11); &"" = brak. Reset drzewa czysci.
+var active_pact: StringName = &""
+## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
+var best_life_s: float = 0.0
 
 
 func _init() -> void:
@@ -33,6 +41,8 @@ func reset() -> void:
 	machines_known = []
 	tutorial_flags = {}
 	circle_unlocked = 1
+	active_pact = &""
+	best_life_s = 0.0
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -52,11 +62,15 @@ func to_dict() -> Dictionary:
 		"tutorial_flags": tutorial_flags.duplicate(true),
 		"circle_unlocked": circle_unlocked,
 		"totals": totals.duplicate(true),
+		"active_pact": String(active_pact),
+		"best_life_s": best_life_s,
 	}
 
 
 ## Wczytuje stan z slownika (np. z JSON – liczby jako float sa rzutowane). Brakujace pola = wartosci swiezego konta.
-func load_from_dict(d: Dictionary) -> void:
+## Starszy schemat jest najpierw migrowany (migrate). Nowszy niz SCHEMA_VERSION – Save go nie wczytuje (read_only).
+func load_from_dict(src: Dictionary) -> void:
+	var d := migrate(src)
 	reset()
 	scars = int(d.get("scars", scars))
 	lives_played = int(d.get("lives_played", lives_played))
@@ -81,6 +95,52 @@ func load_from_dict(d: Dictionary) -> void:
 	if t is Dictionary:
 		for key: Variant in t:
 			totals[str(key)] = int(t[key])
+	active_pact = StringName(str(d.get("active_pact", "")))
+	best_life_s = float(d.get("best_life_s", 0.0))
+
+
+## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1). 1 -> 2 (M3): active_pact "", best_life_s 0,
+## totals.trials_won 0, perks_paid dla wyrytych bez ceny = 0 (zwrot przy resecie 0).
+static func migrate(src: Dictionary) -> Dictionary:
+	var d := src.duplicate(true)
+	var from := int(d.get("schema", 1))
+	if from < 2:
+		d["active_pact"] = str(d.get("active_pact", ""))
+		d["best_life_s"] = float(d.get("best_life_s", 0.0))
+		var t: Dictionary = d.get("totals", {}) if d.get("totals", {}) is Dictionary else {}
+		t["trials_won"] = int(t.get("trials_won", 0))
+		d["totals"] = t
+		var paid: Dictionary = d.get("perks_paid", {}) if d.get("perks_paid", {}) is Dictionary else {}
+		var owned: Variant = d.get("perks_owned", [])
+		if owned is Array:
+			for p: Variant in owned:
+				if not paid.has(str(p)):
+					paid[str(p)] = 0
+		d["perks_paid"] = paid
+		d["schema"] = 2
+	_apply_perk_aliases(d)
+	return d
+
+
+## Mapuje stare id perkow (PERK_ALIASES) w perks_owned (bez duplikatow, kolejnosc zachowana) i perks_paid
+## (gdy oba klucze istnieja – zostaje wieksza cena, zeby zwrot przy resecie niczego nie zgubil).
+static func _apply_perk_aliases(d: Dictionary) -> void:
+	var owned: Variant = d.get("perks_owned", [])
+	if owned is Array:
+		var out: Array = []
+		for p: Variant in owned:
+			var id := str(PERK_ALIASES.get(str(p), str(p)))
+			if not out.has(id):
+				out.append(id)
+		d["perks_owned"] = out
+	var paid: Variant = d.get("perks_paid", {})
+	if paid is Dictionary:
+		var out_paid: Dictionary = {}
+		for key: Variant in paid:
+			var id := str(PERK_ALIASES.get(str(key), str(key)))
+			var price := int(paid[key])
+			out_paid[id] = maxi(price, int(out_paid.get(id, 0))) if out_paid.has(id) else price
+		d["perks_paid"] = out_paid
 
 
 ## Wczytuje Meta z pliku JSON (--meta=plik.json). Akceptuje sam slownik Meta albo zapis {"meta": {...}}.

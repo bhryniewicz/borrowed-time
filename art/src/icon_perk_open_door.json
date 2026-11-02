@@ -1,0 +1,44 @@
+{
+ "id": "icon_perk_open_door",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_open_door.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'v4'",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...................VV.....",
+   "....VVVVVVVVVVVVVVVffV....",
+   "...VbbbbbbbbbbbbfffffV....",
+   "...VbaAAAAAAAAAffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffafffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VbAbbbbbBBBBffffffV....",
+   "...VaABBBBBBBBBafffffV....",
+   "..VbbbbbbbbbbbbbbbVffV....",
+   ".VbbbbbbbbbbbbbbbbbbbV....",
+   "..VVVVVVVVVVVVVVVVVVV....."
+  ]
+ ]
+}

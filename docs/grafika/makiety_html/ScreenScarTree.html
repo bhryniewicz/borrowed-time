@@ -1,4 +1,4 @@
-<!-- @dsCard group="Ekrany" height=1088 width=1928 subtitle="Drzewo Blizn – perki globalne na zawsze · koncept HD 1920×1080, napisy EN · przeciągnij = przesuń, najedź = opis, klik = wyryj (rana dorasta do węzła), RESET = zwrot Blizn" page -->
+<!-- @dsCard group="Ekrany" height=1088 width=1928 subtitle="Drzewo Blizn – perki globalne na zawsze · koncept HD 1920×1080, napisy EN · przeciągnij = przesuń, najedź = opis, klik = wyryj (rana dorasta do węzła), RESET = zwrot Blizn · w grze M3 (scenes/screens/scar_tree), 4 wolne węzły = zamienniki D17b" page -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
 <style>
 html,body{margin:0;background:var(--void);}
@@ -134,13 +134,13 @@ var ICON24={
  m3:function(G){G.poly([[12,0],[17,5],[17,15],[12,20],[7,15],[7,5]],'d');G.poly([[12,0],[12,20],[7,15],[7,5]],'f');G.shade();G.line(9,4,9,14,'w');G.ell(12,21.5,9,2.5,'p');G.set(19,3,'w');G.set(18,4,'e');G.set(20,4,'e');},
  m4:function(G){G.line(4,20,15,9,'a',3);G.disc(17,7,5,'a');G.shade();G.poly([[16,1],[20,1],[20,7],[16,6]],'.');G.disc(17,18,4,'e');G.disc(17,18,1.5,'.');G.rect(16,13,2,1,'e');G.rect(21,17,1,2,'e');},
  /* ---------- Kreślarz ---------- */
- d1:function(G){G.poly([[3,2],[17,2],[21,6],[21,22],[3,22]],'w');G.shade();G.poly([[17,2],[17,6],[21,6]],'e');G.rect(6,6,5,4,'k');G.rect(7,7,3,2,'w');G.line(8,10,8,15,'k');G.line(8,15,13,15,'k');G.rect(13,13,3,4,'k');G.line(6,18,14,18,'p');G.disc(17,18,2.5,'r');},
+ d1:function(G){/* Chalk Outline: obrys Maszyny kredą na kaflu posadzki + kreda */ G.poly([[1,15],[12,9],[23,15],[12,21]],'p');G.line(15,7,21,1,'w',3); G.shade(); G.line(5,15,12,11.5,'w');G.line(12,11.5,19,15,'w');G.line(19,15,12,18.5,'w');G.line(12,18.5,5,15,'w'); G.set(12,13,'e');G.set(11,15,'e');G.set(13,15,'e');G.set(12,17,'e');G.set(14,9,'e');G.set(12,8,'e');G.set(16,10,'e');},
  d2:function(G){G.poly([[3,3],[21,3],[18,6],[19,9],[14,12],[15,15],[9,17],[8,20],[3,21]],'w');G.shade();G.line(6,6,12,6,'k');G.line(6,6,6,11,'k');G.line(6,9,10,9,'p');G.rect(13,7,2,2,'k');},
  d3:function(G){G.ell(12,14,11,6,'w');G.shade();G.disc(12,14,4.5,'d');G.disc(12,14,2,'k');G.set(10,12,'w');G.line(12,1,12,4,'f');G.line(5,3,7,6,'f');G.line(19,3,17,6,'f');},
  d4:function(G){G.poly([[4,13],[16,13],[17,22],[3,22]],'p');G.rect(7,10,6,3,'a');G.shade();G.rect(5,16,10,5,'v');G.line(22,1,11,15,'w',3);G.line(21,2,12,14,'e');G.line(11,15,10,17,'d');G.rect(16,19,6,2,'R');},
  /* ---------- Ofiary ---------- */
  v1:function(G){[[4,'d'],[12,'d'],[20,'r']].forEach(function(f){G.disc(f[0],6,3,'e');G.rect(f[0]-3,10,6,9,f[1]);G.rect(f[0]-3,19,2,4,f[1]);G.rect(f[0]+1,19,2,4,f[1]);});G.shade();},
- v2:function(G){G.ell(12,12,9,11,'w');G.shade();G.ell(8,10,2.5,2,'k');G.ell(16,10,2.5,2,'k');G.set(8,10,'R');G.set(16,10,'R');G.rect(10,17,4,1,'k');G.line(13,1,11,5,'k');G.line(11,5,13,8,'k');G.line(12,22,12,23,'r');G.set(12,21,'r');},
+ v2:function(G){/* Ripe Sinners: nabrzmiały worek zszyty strupem, kropla krwi */ G.ell(11,15,9,8,'d');G.poly([[9,2],[13,2],[13,7],[9,7]],'d'); G.shade(); G.rect(8,6,6,2,'s');G.line(11,9,11,21,'s');for(var i=10;i<21;i+=3)G.line(10,i,12,i,'s'); G.set(7,11,'f');G.set(6,12,'f');G.poly([[20,15],[22,19],[21,21],[19,21],[18,19]],'r');G.set(20,18,'R');},
  v3:function(G){G.ell(12,10,8,9,'f');G.shade();G.rect(5,17,14,2,'a');G.rect(8,19,8,3,'d');G.rect(8,9,3,1,'k');G.rect(13,9,3,1,'k');G.line(7,4,9,7,'d');G.line(16,3,15,7,'d');G.poly([[19,15],[22,20],[21,22],[17,22],[16,20]],'r');G.set(18,18,'R');},
  v4:function(G){G.rect(3,1,13,21,'a');G.rect(5,3,9,19,'w');G.shade();G.rect(5,3,9,19,'w');G.poly([[5,3],[10,3],[10,21],[5,21]],'e');G.poly([[14,2],[20,0],[20,23],[14,21]],'d');G.set(16,12,'a');G.poly([[3,22],[16,22],[22,24],[0,24]],'e');},
  /* ---------- Pomocnicy ---------- */
@@ -150,7 +150,7 @@ var ICON24={
  e4:function(G){[[6,9],[9,5],[12,4],[15,5]].forEach(function(p){G.rect(p[0],p[1],2,10,'f');});G.rect(6,12,12,8,'f');G.poly([[18,13],[22,10],[23,12],[18,18]],'f');G.rect(7,20,10,3,'G');G.shade();G.rect(18,1,2,6,'g');G.rect(16,3,6,2,'g');},
  /* ---------- Hazard ---------- */
  g1:function(G){G.rect(1,6,22,14,'r');G.shade();G.line(1,6,12,14,'s');G.line(22,6,11,14,'s');G.disc(12,14,2,'w');G.rect(15,19,8,3,'w');G.rect(17,20,4,1,'k');},
- g2:function(G){G.poly([[12,2],[22,7],[12,12],[2,7]],'w');G.poly([[2,7],[12,12],[12,22],[2,17]],'e');G.poly([[12,12],[22,7],[22,17],[12,22]],'f');G.shade();G.rect(11,6,2,1,'k');G.rect(5,11,2,2,'k');G.rect(8,15,2,2,'k');G.rect(15,12,2,2,'r');G.rect(18,16,2,2,'k');G.rect(10,23,4,1,'p');},
+ g2:function(G){/* Deeper Pockets (D18): karty w kieszeni, +1 slot Ręki */G.rect(4,3,6,11,'e');G.rect(9,1,6,12,'w');G.rect(14,3,6,11,'r');G.poly([[2,11],[22,11],[20,23],[4,23]],'d');G.shade();G.rect(16,5,2,2,'s');G.rect(11,3,2,1,'f');G.rect(11,5,2,1,'f');G.rect(6,5,2,1,'f');G.line(4,13,20,13,'s');for(var i=5;i<20;i+=3)G.set(i,15,'s');G.rect(11,17,2,3,'w');G.rect(10,18,4,1,'w');},
  g3:function(G){G.rect(7,7,11,15,'r');G.shade();G.rect(9,9,7,11,'s');G.rect(10,10,5,9,'r');G.arc(12,12,11,2,200,340,'w');G.poly([[18,2],[23,6],[18,8]],'w');},
  g4:function(G){G.rect(1,4,22,16,'p');G.shade();G.line(1,4,12,12,'v');G.line(22,4,11,12,'v');G.disc(12,13,6,'r');G.ring(12,13,6,1,'s');G.disc(12,12,2.5,'s');G.rect(11,15,2,2,'s');G.set(9,10,'R');},
  /* ---------- Zbiegi ---------- */
@@ -158,8 +158,8 @@ var ICON24={
  jMD:function(G){G.poly([[2,12],[22,12],[19,15],[14,15],[16,22],[8,22],[10,15],[5,15]],'a');G.shade();G.line(4,10,12,2,'d',2);G.rect(10,0,7,4,'a');G.rect(10,0,7,1,'e');},
  jDV:function(G){G.disc(12,6,5.5,'r');G.shade();G.disc(12,6,2.5,'.');G.rect(11,11,3,12,'e');G.rect(14,16,4,2,'e');G.rect(14,20,3,2,'e');G.rect(11,11,1,12,'w');},
  jVE:function(G){G.rect(3,4,17,18,'p');G.rect(19,5,2,16,'w');G.shade();G.rect(6,7,10,2,'a');G.rect(6,11,8,1,'a');G.rect(6,14,9,1,'a');G.rect(14,0,3,10,'g');G.poly([[14,10],[17,10],[15.5,8]],'.');G.set(21,21,'r');},
- jEG:function(G){G.poly([[3,1],[8,7],[5,8]],'r');G.poly([[21,1],[16,7],[19,8]],'r');G.rect(4,8,16,14,'w');G.shade();G.rect(7,11,3,3,'k');G.rect(14,11,3,3,'k');G.set(8,12,'R');G.set(15,12,'R');G.rect(10,17,4,2,'k');},
- jGH:function(G){hourglass(G,0,1,0.8);die(G,10,7,'w','e','f');G.shade();hgSand(G,0,1,0.8,'f');G.rect(15,9,2,1,'k');G.rect(12,13,2,2,'r');G.rect(18,14,2,2,'k');G.line(1,19,5,23,'R',2);G.line(5,19,1,23,'R',2);},
+ jEG:function(G){/* Prayer Bones: skrzyżowane kości i różaniec łaski */ G.line(5,19,19,5,'w',2.5);G.line(5,5,19,19,'w',2.5); [[4,4],[20,4],[4,20],[20,20]].forEach(function(p){G.disc(p[0],p[1],2.6,'w');}); G.shade(); for(var i=0;i<10;i++){var a=i*Math.PI/5+0.3;G.set(12+Math.cos(a)*7,12+Math.sin(a)*7,'g');} G.rect(11,20,2,4,'G');G.rect(10,21,4,1,'G');},
+ jGH:function(G){/* Turned Glass: odwrócona klepsydra (piasek u góry), kropla krwi w szyjce, strzałka obrotu */ hourglass(G,2,1,1.2); G.shade(); var X=function(v){return 2+v*1.2;},Y=function(v){return 1+v*1.2;}; G.poly([[X(1.4),Y(2)],[X(6),Y(7.6)],[X(10.6),Y(2)]],'f');G.line(X(2),Y(2.4),X(4.6),Y(5.5),'e'); G.set(X(6)-0.5,Y(9),'r');G.set(X(6)-0.5,Y(10),'r');G.poly([[X(5),Y(15.4)],[X(7),Y(15.4)],[X(6),Y(13.8)]],'r'); G.arc(12,12,11.5,1.5,-70,40,'e');G.poly([[19,17],[23,16],[22,20]],'e');},
  /* ---------- Pakty ---------- */
  pH:function(G){G.poly([[1,0],[6,5],[3,6]],'R');G.poly([[23,0],[18,5],[21,6]],'R');hourglass(G,3,4,1.5,'R','w');G.shade();hgSand(G,3,4,1.5,'R');},
  pF:function(G){G.arc(12,6,4,2,180,360,'a');G.line(16,6,16,12,'a',2);G.arc(12,12,4,2,0,140,'a');G.ell(13,18,7,5,'r');G.shade();G.line(9,16,16,20,'s');G.set(11,15,'w');G.set(15,17,'w');},
@@ -201,10 +201,10 @@ function polOff(a,r,o){var t=a*Math.PI/180;return [Math.round(CX+Math.cos(t)*r-M
 var PERKS={
  h:[['Sand Reserve',4,'Every life starts with +0:30 sand.'],['Slow Grains',8,'Sand falls 5% slower.'],['Borrowed Minute',16,'Once per life: when the sand hits 0:00 you get one more minute.'],['Deep Reserve',24,'Every life starts with +1:00 sand (stacks with Sand Reserve).']],
  m:[['Fifth Slot',5,'Start with 5 Slots instead of 4.'],['Scrap Stash',9,'Start every life with 6 Scrap.'],['Quartz Seed',16,'Start every life with 1 Quartz. For machines only – never for schematics.'],['Careful Hands',24,'Dismantling returns 75% of parts instead of 50%.']],
- d:[['Kept Sketch',5,'One tier I schematic of a family you pick is already inked at the start.'],['Torn Corner',9,'Start with 1 schematic scrap of the family you played most last life.'],['Remembered Drawing',16,'One tier II of a family you pick is discovered at the start. You still pay to ink it.'],['Cheaper Ink',22,'Inking schematics costs 15% less Blood and Souls.']],
- v:[['Longer Queue',4,'One more victim waits at the door.'],['Sin Revealed',9,'See a victim\'s sin before you choose the machine.'],['Richer Damned',16,'Masked and bagged victims give +20% loot.'],['Open Door',24,'Victims arrive 15% faster.']],
- e:[['Quick Conversion',5,'Converting a Survivor costs 20% less sand.'],['Steady Hand',9,'Executioner and Confessor work 10% faster.'],['One Stays',38,'One helper of your choice walks with you into the next life.'],['Third Hand',26,'+1 helper at the same time.']],
- g:[['Cheap Envelopes',4,'Envelopes cost 10% less Blood.'],['Loaded Help',9,'Helping a Trial costs 25% less sand.'],['Free Reroll',16,'One free Envelope reroll per life.'],['Wax Seal',24,'The first Black Envelope of each life cannot curse you.']]};
+ d:[['Chalk Outline',5,'Building a Machine costs 10% less sand.'],['Torn Corner',9,'Start with 1 schematic scrap of the family you played most last life.'],['Remembered Drawing',16,'One tier II of a family you pick is discovered at the start. You still pay to ink it.'],['Cheaper Ink',22,'Inking schematics costs 15% less Blood and Souls.']],
+ v:[['Longer Queue',4,'One more victim waits at the door.'],['Ripe Sinners',9,'Every Damned is worth 10% more Blood and Souls.'],['Richer Damned',16,'Masked and bagged victims give +20% loot.'],['Open Door',24,'Victims arrive 15% faster.']],
+ e:[['Quick Recruit',5,'Recruiting a Survivor costs 20% less sand.'],['Steady Hand',9,'Executioner and Confessor work 10% faster.'],['One Stays',38,'One helper of your choice walks with you into the next life.'],['Third Hand',26,'+1 helper at the same time.']],
+ g:[['Cheap Envelopes',4,'Envelopes cost 10% less Blood.'],['Deeper Pockets',9,'+1 Hand slot: hold 3 Fate Cards instead of 2.'],['Free Reroll',16,'One free Envelope reroll per life.'],['Wax Seal',24,'The first Black Envelope of each life cannot curse you.']]};
 var N={},ORDER=[],EDGES=[];
 function add(n){N[n.id]=n;ORDER.push(n.id);}
 add({id:'root',kind:'root',x:CX,y:CY,r:14,shape:'disc',icon:'root',name:'First Scar',cost:0,req:[],col:'blood',desc:'Where the pact was signed. Every branch grows from here.'});
@@ -216,8 +216,8 @@ var J=[['jHM',0,'Clockwork Heart',28,'Every machine you build gives back 0:10 sa
  ['jMD',1,'Master\'s Workshop',28,'The Scrapyard is inked from the start. Workshop buildings cost 30% less.'],
  ['jDV',2,'Chapel Key',30,'Opens the Sacrifice Room: give a part of yourself for sand. The wound stays until death.'],
  ['jVE',3,'Mercy Ledger',28,'Spared victims: +10 pts chance for a Survivor.'],
- ['jEG',4,'Demon\'s Wager',28,'Kill-or-spare bets pay ×1.5.'],
- ['jGH',5,'Double or Nothing',28,'Once per life, bet up to 1:00 of sand on a Trial: win and it doubles, lose and it is gone.']];
+ ['jEG',4,'Prayer Bones',28,'Trials: +10 pts chance to survive.'],
+ ['jGH',5,'Turned Glass',28,'Every death in a Trial gives 0:05 sand.']];
 J.forEach(function(j){var a=j[1],b2=(a+1)%6,xy=pol(BR[a].a+30,RJ);
  add({id:j[0],kind:'junction',br:[a,b2],x:Math.round(xy[0]),y:Math.round(xy[1]),r:17,shape:'diamond',icon:j[0],name:j[2],cost:j[3],desc:j[4],req:[BR[a].id+'3',BR[b2].id+'3'],col:BR[a].col,col2:BR[b2].col});
  EDGES.push({a:BR[a].id+'3',b:j[0],bend:0.16,col:BR[a].col});EDGES.push({a:BR[b2].id+'3',b:j[0],bend:-0.16,col:BR[b2].col});});

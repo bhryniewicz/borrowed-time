@@ -19,7 +19,7 @@ Maszyny (dawne pułapki, `machine`) to urządzenia na posadzce Piwnicy, do któr
 | | Wyrok `verdict` | Pokuta `penance` | Próba `trial` |
 | --- | --- | --- | --- |
 | Wynik | zawsze śmierć | zawsze przeżycie | los: `survive_chance` |
-| Łup | Krew ×1 | Dusze ×1 | śmierć: Krew ×2; przeżycie: Dusze ×2 |
+| Łup | Krew ×1 | Dusze ×1 | śmierć: Krew ×1,15; przeżycie: Dusze ×1,15 (D60, P-022 – było ×2; `resolve.trial_mult`) |
 | Łup dodatkowy | Trofeum: tier II 5%, III 10% | Ocalony: tier II 5%, III 10% | Trofeum (śmierć) / Ocalony (przeżycie): 30/40/60% |
 | Kto przesuwa szansę | – | – | Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci (D16), Kwarc +10, Hazardzista w Chórze +5, Łaska (Lada) +20 przez 0:30, Łaska Prób +5, Łut Szczęścia +20 (następna), Zatwardziałość −20 (3 Próby), Szczególny −15, Grzech +20 |
 | Zakres szansy | – | – | przycięta do **[5%, 95%]** |
@@ -157,7 +157,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Walidator | tier I ⇒ `crystal_slots == 0`; `series` ⇒ `slot_size ≥ 2`; `trial` ⇒ `survive_chance` w [0,1] |
 | Stan instancji | `MachineInstance` (`def_id`, `spot_index`, `state`, `victims: Array`, `crystal: StringName`, `helper_id`, `timer_s`, `idle_since_s`, `wheel_streak`) |
 | Systemy | `FloorSystem` (miejsca, Gniazda), `MachineSystem` (stany, timery, budowa, rozbiórka), `ResolveSystem` (`resolve(machine, victim) -> Outcome`) |
-| Staty | `slots_total` (perki + Klucze `+1 SLOT` – D1), `build_sand_mult` (Warsztat 0.85 – D14b), `work_time_mult_all`, `work_time_mult_verdict`, `trial_survive_add`, `trial_survive_cap` 0.95, `trial_survive_floor` 0.05, `trophy_chance_add`, `survivor_chance_add`, `dismantle_refund_pct` 0.5, `machine_cost_mult_verdict/penance/trial` |
+| Staty (nazwy z `data/stats.json`, Q-046) | `slots_start` (Fifth Slot +1; `Run.slots_total` = stat na start + Klucze `+1 SLOT` – D1), `build_sand_mult` (Warsztat 0.85 – D14b), `build_cost_sand_add_s` (M10), `machine_cycle_mult`, `machine_cycle_mult_verdict/penance/trial` (d. `work_time_mult_*`), `machine_cooldown_s`, `double_cycle_chance_pct` (M10), `trial_survive_add`, `trial_survive_cap` 0.95, minimum szansy `balance.json → resolve.trial_survive_min` 0.05 (bez statu; `trial_survive_floor` to inny stat – Kajdany M9), `trophy_chance_add`, `trophy_chance_cap` 0.9 (M3), `survivor_chance_add`, `survivor_chance_mult` (M3), `survivor_chance_cap` 0.9, `salvage_return_pct` 0.5 (d. `dismantle_refund_pct`; Careful Hands +0.25), `build_cost_mult_verdict/penance/trial` (d. `machine_cost_mult_*`) |
 | Sygnały | `machine_built(instance_id, def_id, spot)`, `machine_dismantled(instance_id, refund)`, `machine_state_changed(instance_id, state)`, `victim_entered(instance_id, victim_id)`, `cycle_started(instance_id, victims)`, `cycle_finished(instance_id, outcomes)`, `victim_killed(victim_id, machine_id)`, `victim_spared(victim_id, machine_id)`, `trial_resolved(machine_id, victim_id, chance, survived)`, `backfire(machine_id, sand_lost)`, `machine_idle_long(instance_id)`, `crystal_socketed(instance_id, crystal)` |
 | GameAPI | `decide({type:"build_machine", def_id})`, `decide({type:"dismantle", instance_id})`, `decide({type:"place_victim", victim_id, instance_id})`, `decide({type:"start_series", instance_id})`, `decide({type:"socket_crystal", instance_id, crystal})` |
 | Dane | `data/machines/<id>.tres` ×12; `data/balance.json`: `floor_cols` 5, `floor_rows` 3, `grid_x` 160, `grid_y` 180, `idle_pulse_s` 15, `series_wait_s` 3 |
@@ -236,7 +236,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 
 ## 10. Implementacja M2 (dopisuje Mechanik)
 
-Decyzja gracza: **którą Maszynę zbudować za piasek** (Krew teraz / Dusze później / los ×2) i **do której Maszyny położyć którą ofiarę** (zła waluta = nic). Rutyna (praca, łup) bez pauzy; pauza tylko na ekranie Budowy.
+Decyzja gracza: **którą Maszynę zbudować za piasek** (Krew teraz / Dusze później / los ×1,15 + Ocalony/Trofeum) i **do której Maszyny położyć którą ofiarę** (zła waluta = nic). Rutyna (praca, łup) bez pauzy; pauza tylko na ekranie Budowy.
 
 ### 10.1 Reguły dla kodu
 

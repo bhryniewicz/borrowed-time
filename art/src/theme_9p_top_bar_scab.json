@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_top_bar_scab",
+ "out": "assets/theme/9p_top_bar_scab.png",
+ "note": "Górny pasek Drzewa Blizn 104 px (.st-top): void-2, dół scab 3 + ink 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "vvvv",
+   "vvvv",
+   "vvvv",
+   "vvvv",
+   "vvvv",
+   "DDDD",
+   "DDDD",
+   "DDDD",
+   "KKKK",
+   "KKKK",
+   "KKKK",
+   "KKKK"
+  ]
+ ]
+}

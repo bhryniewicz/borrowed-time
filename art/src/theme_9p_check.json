@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_check",
+ "out": "assets/theme/9p_check.png",
+ "note": "Kwadracik wymagania niespełnionego (.st-tip .ck): void, ink 3, ramka flesh-dark 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "f": "flesh-dark",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKffffffffKKK",
+   "KKKffffffffKKK",
+   "KKKffVVVVffKKK",
+   "KKKffVVVVffKKK",
+   "KKKffVVVVffKKK",
+   "KKKffVVVVffKKK",
+   "KKKffffffffKKK",
+   "KKKffffffffKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

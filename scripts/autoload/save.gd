@@ -1,5 +1,6 @@
 # Zapis stanu trwalego (Meta) do user://save.json. Format v1: {"version", "meta", "rng", "settings_hash"}.
-# Zapis: po rozliczeniu zycia (GameAPI._settle) i przy zamknieciu okna. Zycie w toku – M12 (D29).
+# Zapis: po rozliczeniu zycia (GameAPI._settle), przy zakupie perka i resecie drzewa (ScarTreeSystem) i przy
+# zamknieciu okna. Meta ma wlasny schemat (Meta.SCHEMA_VERSION 2, migracja w Meta.migrate). Zycie w toku – M12 (D29).
 # Symulacja i testy: Save.enabled = false (runner, tests/run.gd). Specyfikacja: docs/mechaniki/API.md §Save.
 extends Node
 
@@ -84,6 +85,12 @@ func load_meta() -> bool:
 	var meta: Variant = d.get("meta", {})
 	if not meta is Dictionary:
 		_quarantine("brak slownika meta")
+		return false
+	var schema := int((meta as Dictionary).get("schema", 1))
+	if schema > Meta.SCHEMA_VERSION:
+		read_only = true
+		last_error = "Meta w schemacie %d, gra obsluguje %d – nie wczytuje i nie nadpisuje" % [schema, Meta.SCHEMA_VERSION]
+		push_warning("Save: " + last_error)
 		return false
 	Meta.load_from_dict(meta)
 	var rng_state: Variant = d.get("rng", {})

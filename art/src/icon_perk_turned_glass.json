@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_turned_glass",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'tg' (nowa, Q-063 D17b)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "r": "blood",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........................",
+   "...VVVVVVVVVVVVVVV........",
+   "..VFFFFFFFFFFFFFfbV.......",
+   "..VfAAAAAAAAAAAAbbbVV.....",
+   "...VabFFFFFFFFFFVVbbbV....",
+   "....VbbFFFFFFFFvV.VVbbV...",
+   "....VAbbFFFFFFvV....VbV...",
+   ".....VAbFFFFFvV.....VbbV..",
+   "......VabFFFAvV......VbbV.",
+   "......VAAFFFvV.......VbbV.",
+   ".......VaAFAvV........VbV.",
+   ".......VAAAvV.........VbV.",
+   "........VaAvV.........VbV.",
+   "........VarvV.........VbV.",
+   ".......VaArvV.........VbV.",
+   "......VaAAAAAV........VbV.",
+   "......VaAAAAAAV......VbbV.",
+   ".....VaAAAAAAvV.....VVbbV.",
+   ".....VaAAAAAAAAV...VbbbbV.",
+   "....VaAAAArAAAvV....VbbV..",
+   "...VVAvvvvvvvvvvV....VbV..",
+   "..VFFFFFFFFFFFFFfV....V...",
+   "..VfAAAAAAAAAAAAAV........",
+   "...VVVVVVVVVVVVVV.........",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

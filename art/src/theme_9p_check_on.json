@@ -1,0 +1,28 @@
+{
+ "id": "theme_9p_check_on",
+ "out": "assets/theme/9p_check_on.png",
+ "note": "Kwadracik wymagania spełnionego (.st-tip .ck.on): bone, ink 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKBBBBBBBBKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

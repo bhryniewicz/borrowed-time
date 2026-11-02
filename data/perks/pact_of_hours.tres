@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pact_of_hours"
+name_key = "PERK_PACT_OF_HOURS_NAME"
+desc_key = "PERK_PACT_OF_HOURS_DESC"
+branch = &"pact"
+tier = 0
+base_cost = 60
+requires = Array[StringName]([&"deep_reserve", &"careful_hands", &"cheaper_ink"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "event_hook", "event": "victim_died", "first_per": "machine", "effect": {"type": "stop_sand_timed", "duration_s": 15}}, {"type": "stat_mod", "stat": "machine_cycle_mult", "op": "mult", "value": 0.85}])
+price_effects = Array[Dictionary]([{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": -60}])
+icon_id = &"icon_perk_pact_of_hours"
+pos = Vector2(592, 216)
+shape = &"pact"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §4 · zatrzymanie, nie pauza (D54) · machine_cycle_mult ×0.85 (Q-046) · ROBOCZE"

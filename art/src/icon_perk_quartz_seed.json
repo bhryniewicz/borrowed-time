@@ -1,0 +1,44 @@
+{
+ "id": "icon_perk_quartz_seed",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_quartz_seed.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'm3'",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "............V.............",
+   "...........VbV............",
+   "..........VbfFV...........",
+   ".........VbFfFfV....V.....",
+   "........VbFFfFffV..VBV....",
+   ".......VbFBFfFfffVVbVbV...",
+   ".......VbFBFfFffffVV.V....",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VbFBFfFfffAV.......",
+   ".......VFFFFfFffAV........",
+   "........VFFFfFfAV.........",
+   ".........VFFfFAV..........",
+   "........VVVFfAVVVV........",
+   ".....VVVAAAAAAAAAAVVV.....",
+   "....VAAAAAAAAAAAAAAAAV....",
+   "...VAAAAAAAAAAAAAAAAAAV...",
+   "....VAAAAAAAAAAAAAAAAV....",
+   ".....VVVAAAAAAAAAAVVV.....",
+   "........VVVVVVVVVV........"
+  ]
+ ]
+}

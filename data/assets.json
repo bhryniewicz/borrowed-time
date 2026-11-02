@@ -675,7 +675,7 @@
       "scale": 3,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
+      "status": "ok",
       "source": "art/src/demon_portrait.json"
     },
     {
@@ -839,7 +839,7 @@
       "file": "assets/theme/9p_pipe_h.png",
       "size": [
         8,
-        16
+        10
       ],
       "scale": 1,
       "frames": 1,
@@ -851,7 +851,7 @@
       "id": "theme_9p_pipe_v",
       "file": "assets/theme/9p_pipe_v.png",
       "size": [
-        16,
+        10,
         8
       ],
       "scale": 1,
@@ -1952,7 +1952,7 @@
       "animations": [
         "talk"
       ],
-      "status": "placeholder",
+      "status": "ok",
       "source": "art/anim/demon_avatar/demon_avatar_talk.json"
     },
     {
@@ -2683,6 +2683,1295 @@
       "source": "art/src/machine_glass_path.json",
       "alias_of": "machine_glass_path",
       "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_perk_root",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_root.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_root.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_sand_reserve",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_sand_reserve.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_sand_reserve.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_slow_grains",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_slow_grains.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_slow_grains.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_borrowed_minute",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_borrowed_minute.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_borrowed_minute.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_deep_reserve",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_deep_reserve.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_deep_reserve.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_fifth_slot",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_fifth_slot.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_fifth_slot.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_scrap_stash",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_scrap_stash.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_scrap_stash.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_quartz_seed",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_quartz_seed.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_quartz_seed.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_careful_hands",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_careful_hands.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_careful_hands.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_torn_corner",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_torn_corner.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_torn_corner.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_remembered_drawing",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_remembered_drawing.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_remembered_drawing.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_cheaper_ink",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_cheaper_ink.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_cheaper_ink.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_longer_queue",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_longer_queue.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_longer_queue.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_richer_damned",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_richer_damned.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_richer_damned.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_open_door",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_open_door.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_open_door.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_quick_recruit",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_quick_recruit.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_quick_recruit.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_steady_hand",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_steady_hand.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_steady_hand.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_one_stays",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_one_stays.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_one_stays.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_third_hand",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_third_hand.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_third_hand.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_cheap_envelopes",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_cheap_envelopes.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_cheap_envelopes.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_deeper_pockets",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_deeper_pockets.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "ok",
+      "source": "art/src/icon_perk_deeper_pockets.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_free_reroll",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_free_reroll.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_free_reroll.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_wax_seal",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_wax_seal.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_wax_seal.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_clockwork_heart",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_clockwork_heart.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_clockwork_heart.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_masters_workshop",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_masters_workshop.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_masters_workshop.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_chapel_key",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_chapel_key.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_chapel_key.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_mercy_ledger",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_mercy_ledger.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_mercy_ledger.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_pact_of_hours",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_hours.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_pact_of_hours.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_pact_of_flesh",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_flesh.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_pact_of_flesh.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_pact_of_the_flock",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_the_flock.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_pact_of_the_flock.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_perk_one_more_chance",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_one_more_chance.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_perk_one_more_chance.json",
+      "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie"
+    },
+    {
+      "id": "icon_branch_hourglass",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_hourglass.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_hourglass.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "icon_branch_machines",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_machines.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_machines.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "icon_branch_draftsman",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_draftsman.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_draftsman.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "icon_branch_victims",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_victims.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_victims.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "icon_branch_helpers",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_helpers.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_helpers.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "icon_branch_gamble",
+      "file": "assets/sprites/scar_tree/icons/icon_branch_gamble.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_branch_gamble.json",
+      "note": "emblemat kierunku (wypalony też w scar_tree_bg); ×2–×3"
+    },
+    {
+      "id": "scar_tree_bg",
+      "file": "assets/sprites/scar_tree/scar_tree_bg.png",
+      "size": [
+        720,
+        700
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "świat drzewa 2160×2100: skóra, kręgi, tarcza zegara, 6 znaków kierunku"
+    },
+    {
+      "id": "scar_tree_node_shapes",
+      "file": "assets/sprites/scar_tree/node_shapes.png",
+      "size": [
+        56,
+        56
+      ],
+      "scale": 3,
+      "frames": 5,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "atlas: wiersz = węzeł, kolumna = stan (owned/open/poor/locked/flash); mapa w assets/sprites/scar_tree/node_shapes.json"
+    },
+    {
+      "id": "life_summary_bg",
+      "file": "assets/sprites/life_summary/life_summary_bg.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "tło blood + strupy ditherem scab/ink; bez krwi wtopionej w postać (tło ekranu)"
+    },
+    {
+      "id": "hourglass_rain_big_far",
+      "file": "assets/sprites/life_summary/hourglass_rain_big_far.png",
+      "size": [
+        18,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "hourglass_rain_big_mid",
+      "file": "assets/sprites/life_summary/hourglass_rain_big_mid.png",
+      "size": [
+        18,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "hourglass_rain_big_near",
+      "file": "assets/sprites/life_summary/hourglass_rain_big_near.png",
+      "size": [
+        18,
+        16
+      ],
+      "scale": 6,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "hourglass_rain_small_far",
+      "file": "assets/sprites/life_summary/hourglass_rain_small_far.png",
+      "size": [
+        9,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "hourglass_rain_small_mid",
+      "file": "assets/sprites/life_summary/hourglass_rain_small_mid.png",
+      "size": [
+        9,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "hourglass_rain_small_near",
+      "file": "assets/sprites/life_summary/hourglass_rain_small_near.png",
+      "size": [
+        9,
+        10
+      ],
+      "scale": 6,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "note": "klatka 0; obroty 90° = hourglass_tumble (Animator)"
+    },
+    {
+      "id": "theme_9p_card_summary",
+      "file": "assets/theme/9p_card_summary.png",
+      "size": [
+        36,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_card_summary.json"
+    },
+    {
+      "id": "theme_9p_modal_scab",
+      "file": "assets/theme/9p_modal_scab.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_modal_scab.json"
+    },
+    {
+      "id": "theme_9p_score_scab",
+      "file": "assets/theme/9p_score_scab.png",
+      "size": [
+        18,
+        18
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_score_scab.json"
+    },
+    {
+      "id": "theme_9p_section_inset",
+      "file": "assets/theme/9p_section_inset.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_section_inset.json"
+    },
+    {
+      "id": "theme_9p_tooltip",
+      "file": "assets/theme/9p_tooltip.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tooltip.json"
+    },
+    {
+      "id": "theme_9p_price_scab",
+      "file": "assets/theme/9p_price_scab.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_price_scab.json"
+    },
+    {
+      "id": "theme_9p_button_warn",
+      "file": "assets/theme/9p_button_warn.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_button_warn.json"
+    },
+    {
+      "id": "theme_9p_pill",
+      "file": "assets/theme/9p_pill.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pill.json"
+    },
+    {
+      "id": "theme_9p_pill_scab",
+      "file": "assets/theme/9p_pill_scab.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pill_scab.json"
+    },
+    {
+      "id": "theme_9p_pill_blood",
+      "file": "assets/theme/9p_pill_blood.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pill_blood.json"
+    },
+    {
+      "id": "theme_9p_check",
+      "file": "assets/theme/9p_check.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_check.json"
+    },
+    {
+      "id": "theme_9p_check_on",
+      "file": "assets/theme/9p_check_on.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_check_on.json"
+    },
+    {
+      "id": "theme_9p_top_bar_scab",
+      "file": "assets/theme/9p_top_bar_scab.png",
+      "size": [
+        4,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_top_bar_scab.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_big_far",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_far.png",
+      "category": "Animacje",
+      "size": [
+        18,
+        18
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_big_far"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_big_far.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_big_mid",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_mid.png",
+      "category": "Animacje",
+      "size": [
+        18,
+        18
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_big_mid"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_big_mid.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_big_near",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_big_near.png",
+      "category": "Animacje",
+      "size": [
+        18,
+        18
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_big_near"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_big_near.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_small_far",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_far.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        10
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_small_far"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_small_far.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_small_mid",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_mid.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        10
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_small_mid"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_small_mid.json"
+    },
+    {
+      "id": "hourglass_rain_tumble_small_near",
+      "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_near.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        10
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass_rain/hourglass_rain.tres",
+      "animations": [
+        "tumble_small_near"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass_rain/hourglass_rain_tumble_small_near.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_diamond17",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_diamond17.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_diamond17"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_diamond17.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_disc12",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_disc12.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_disc12"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_disc12.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_disc14",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_disc14.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_disc14"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_disc14.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_oct14",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct14.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_oct14"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_oct14.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_oct16",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct16.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_oct16"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_oct16.json"
+    },
+    {
+      "id": "scar_tree_carve_flash_oct19",
+      "file": "assets/anim/scar_tree/scar_tree_carve_flash_oct19.png",
+      "category": "Animacje",
+      "size": [
+        56,
+        56
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve_flash_oct19"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve_flash_oct19.json"
+    },
+    {
+      "id": "scar_tree_carve",
+      "file": "assets/anim/scar_tree/scar_tree_carve.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        11
+      ],
+      "frames": 10,
+      "fps": 40,
+      "loop": false,
+      "durations": [
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "hit_frame": 9,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "carve"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_carve.json"
+    },
+    {
+      "id": "scar_tree_scar_pop",
+      "file": "assets/anim/scar_tree/scar_tree_scar_pop.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        12
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "scar_pop"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_scar_pop.json"
+    },
+    {
+      "id": "scar_tree_seam_burst_reduced",
+      "file": "assets/anim/scar_tree/scar_tree_seam_burst_reduced.png",
+      "category": "Animacje",
+      "size": [
+        15,
+        15
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 1,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "seam_burst_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_seam_burst_reduced.json"
+    },
+    {
+      "id": "scar_tree_seam_burst",
+      "file": "assets/anim/scar_tree/scar_tree_seam_burst.png",
+      "category": "Animacje",
+      "size": [
+        15,
+        15
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 1,
+      "gore": "full",
+      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
+      "animations": [
+        "seam_burst"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/scar_tree/scar_tree_seam_burst.json"
+    },
+    {
+      "id": "icon_perk_chalk_outline",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_chalk_outline.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
+      "source": "art/src/icon_perk_chalk_outline.json"
+    },
+    {
+      "id": "icon_perk_ripe_sinners",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_ripe_sinners.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
+      "source": "art/src/icon_perk_ripe_sinners.json"
+    },
+    {
+      "id": "icon_perk_prayer_bones",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_prayer_bones.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
+      "source": "art/src/icon_perk_prayer_bones.json"
+    },
+    {
+      "id": "icon_perk_turned_glass",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
+      "source": "art/src/icon_perk_turned_glass.json"
     }
   ]
 }

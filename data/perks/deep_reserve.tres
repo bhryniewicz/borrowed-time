@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"deep_reserve"
+name_key = "PERK_DEEP_RESERVE_NAME"
+desc_key = "PERK_DEEP_RESERVE_DESC"
+branch = &"hourglass"
+tier = 4
+base_cost = 24
+requires = Array[StringName]([&"borrowed_minute"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 60}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_deep_reserve"
+pos = Vector2(354, 152)
+shape = &"circle"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §2.1 · z Sand Reserve razem 4:30 · ROBOCZE"

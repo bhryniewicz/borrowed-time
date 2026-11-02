@@ -1,0 +1,46 @@
+{
+ "id": "icon_perk_cheaper_ink",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_cheaper_ink.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'd4'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".....................VVV..",
+   "....................VBBBV.",
+   "....................VBBBV.",
+   "...................VBbbBV.",
+   "..................VBbbBV..",
+   ".................VBbbBV...",
+   ".................VBbBV....",
+   "................VBbBBV....",
+   "...............VBbbBV.....",
+   "..............VBbbBV......",
+   "........VVVVVVBBbBV.......",
+   ".......VbbbbbaBbBV........",
+   ".......VbaaaaBbbBV........",
+   ".....VVVaAAABbbBV.........",
+   "....VaaaaaaBBbBaAV........",
+   "....VaAAAAABBbAAvV........",
+   "....VaAAAAAffBAAvV........",
+   "....VavvvvvfvvvvvV........",
+   "...VaAvvvvvfvvvvvV........",
+   "...VaAvvvvvvvvvvAAVVVVV...",
+   "...VaAvvvvvvvvvvARRRRRRV..",
+   "...VaAvvvvvvvvvvARRRRRRV..",
+   "...VAvvvvvvvvvvvvvVVVVV...",
+   "....VVVVVVVVVVVVVV........",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

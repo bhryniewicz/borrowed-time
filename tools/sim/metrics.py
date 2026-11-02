@@ -210,13 +210,24 @@ def sand_removed_by_source(life_events: List[dict], life_summary: dict) -> Dict[
     return _by_source(life_events, "sand_removed")
 
 
+RESCUE_SOURCES = ("perk:borrowed_minute", "last_chance")
+
+
 def sand_net_rate_60s(life_events: List[dict], life_summary: dict) -> Optional[float]:
     """Najwyższa zmiana piasku w oknie 60 s gry bez pauzy, w s/s: (piasek(t+60) − piasek(t)) / 60.
     Sam odpływ = −rate (−1,0). ≥ 0 = dochód piasku ≥ odpływ przez 60 s → alarm „nieskończone życie”.
     None – życie krótsze niż 60 s albo każde okno zawiera pauzę."""
     ts = _tick_s(life_events)
     w = int(round(60.0 / ts))
-    samples = [(int(ev.get("t", 0)), int(ev.get("sand", 0))) for ev in life_events if "sand" in ev]
+    # próbki od `life_started` – wcześniejsze (`effect_added` perków przy t = 0) mają jeszcze piasek 0 (M3)
+    # Ratunki jednorazowe (Borrowed Minute, od M9 Ostatnia Szansa) odjęte od piasku – to nie jest dochód w tempie.
+    k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
+    samples, rescued = [], 0
+    for ev in life_events[k0:]:
+        if ev.get("e") == "sand_added" and str(ev.get("p", {}).get("source", "")) in RESCUE_SOURCES:
+            rescued += int(round(float(ev["p"].get("amount_s", 0.0)) / ts))
+        if "sand" in ev:
+            samples.append((int(ev.get("t", 0)), int(ev.get("sand", 0)) - rescued))
     if not samples:
         return None
     pauses = _intervals(life_events, "pause_changed", "", flag="paused")
@@ -486,6 +497,56 @@ def streak_time_share(life_events, life_summary):
     return round(on * ts / lt, 3) if lt else None
 
 
+def _streak_levels_time(life_events):
+    """[(stopień, ticki)] – czas życia na każdym stopniu Passy (z `streak_changed.level`)."""
+    end = _end_tick(life_events)
+    lvl, t0, out = 0, 0, {}
+    for ev in life_events:
+        if ev.get("e") == "streak_changed":
+            t = int(ev.get("t", 0))
+            out[lvl] = out.get(lvl, 0) + t - t0
+            lvl, t0 = int(ev.get("p", {}).get("level", 0)), t
+    out[lvl] = out.get(lvl, 0) + max(0, end - t0)
+    return out
+
+
+def streak_cap_share(life_events, life_summary):
+    """Udział czasu życia z Passą na maksimum (`streak_changed.mult` ≥ 2,0 = ×2,0). Snowball (polecenie
+    autora 2026-11-02): > 0,30. Maksimum z `mult`, nie z `level` – niezależne od `streak.max_level`."""
+    ts, end = _tick_s(life_events), _end_tick(life_events)
+    mult, t0, on = 1.0, 0, 0
+    for ev in life_events:
+        if ev.get("e") == "streak_changed":
+            t = int(ev.get("t", 0))
+            if mult >= 1.999:
+                on += t - t0
+            mult, t0 = float(ev.get("p", {}).get("mult", 1.0)), t
+    if mult >= 1.999:
+        on += end - t0
+    lt = life_length_s(life_events, life_summary)
+    return round(on * ts / lt, 3) if lt else None
+
+
+def streak_level_mean_kill(life_events, life_summary):
+    """Średni stopień Passy przy zabójstwie z Krwią (`victim_died.streak_level`, blood > 0)."""
+    lv = [int(ev.get("p", {}).get("streak_level", 0)) for ev in life_events
+          if ev.get("e") == "victim_died" and int(ev.get("p", {}).get("blood", 0) or 0) > 0]
+    return round(sum(lv) / len(lv), 2) if lv else None
+
+
+def streak_kill_ge2_share(life_events, life_summary):
+    """Udział zabójstw z Krwią przy Passie ≥ 2 (premia ≥ +10%) – „Passa żyje” w typowej grze."""
+    lv = [int(ev.get("p", {}).get("streak_level", 0)) for ev in life_events
+          if ev.get("e") == "victim_died" and int(ev.get("p", {}).get("blood", 0) or 0) > 0]
+    return round(sum(1 for x in lv if x >= 2) / len(lv), 3) if lv else None
+
+
+def streak_breaks(life_events, life_summary):
+    """Liczba wygaśnięć Passy (`streak_changed.reason = expired`) – Passa żyje = rośnie i pęka."""
+    return float(sum(1 for ev in life_events if ev.get("e") == "streak_changed"
+                     and ev.get("p", {}).get("reason") == "expired"))
+
+
 def kill_bonus_s(life_events, life_summary):
     """Piasek z zabójstw (Σ `victim_died.kill_bonus_s`); limit 15 s / 60 s."""
     return round(sum(float(ev.get("p", {}).get("kill_bonus_s", 0) or 0) for ev in life_events
@@ -499,6 +560,71 @@ def kill_bonus_capped(life_events, life_summary):
 def build_sand_s(life_events, life_summary):
     """Piasek wydany na budowę (`sand_removed.source = build`)."""
     return _by_source(life_events, "sand_removed").get("build", 0.0)
+
+
+# ---------------------------------------------------------------- M3: Blizny i Drzewo Blizn
+# Źródło: summary życia (`life_settled` = API.md §4.5) + `lives[].perks_bought` / `scars_left` z runnera.
+
+def _len_list(key):
+    def f(life_events, life_summary):
+        v = life_summary.get(key)
+        return float(len(v)) if isinstance(v, list) else None
+    f.__doc__ = "Długość listy `%s` z summary życia." % key
+    return f
+
+
+def perks_after(life_events, life_summary):
+    """Perki wyryte po rozliczeniu tego życia = `perks` (na starcie życia) + `perks_bought` (po nim).
+    Tempo `perki/01` §9: po 5 życiach ≥ 3, po 10 ≥ 7."""
+    a, b = life_summary.get("perks"), life_summary.get("perks_bought")
+    if not isinstance(a, list) or not isinstance(b, list):
+        return None
+    return float(len(a) + len(b))
+
+
+def bonus_share(life_events, life_summary):
+    """`scars_bonus / scars_total` – alarm `mechaniki/00` §7: > 0,50 (premie dominują nad czasem)."""
+    tot = life_summary.get("scars_total")
+    if not tot:
+        return None
+    return round(float(life_summary.get("scars_bonus", 0) or 0) / float(tot), 3)
+
+
+def scars_per_min(life_events, life_summary):
+    """Blizny za życie / minuty życia (`scars_total / minutes`)."""
+    m = float(life_summary.get("minutes", 0) or 0)
+    return round(float(life_summary.get("scars_total", 0) or 0) / m, 3) if m else None
+
+
+def rescues_per_life(life_events, life_summary):
+    """Borrowed Minute: liczba `borrowed_minute_used` w życiu (kontrola, że perk działa)."""
+    return float(sum(1 for ev in life_events if ev.get("e") == "borrowed_minute_used"))
+
+
+def effect_triggers(life_events, life_summary):
+    """Hooki perków: `effect_triggered` wg `source` (np. `perk:turned_glass`) + `total`."""
+    out = {}  # type: Dict[str, float]
+    for ev in life_events:
+        if ev.get("e") == "effect_triggered":
+            s = str(ev.get("p", {}).get("source", "?")).replace("perk:", "")
+            out[s] = out.get(s, 0.0) + 1.0
+    out["total"] = sum(v for k, v in out.items())
+    return out
+
+
+def perk_sand_s(life_events, life_summary):
+    """Piasek dodany przez perki (Σ `sand_added` ze źródłem `perk:*` – Clockwork Heart, Turned Glass,
+    Borrowed Minute)."""
+    return round(sum(v for k, v in _by_source(life_events, "sand_added").items() if k.startswith("perk:")), 3)
+
+
+def bonus_by_id(life_events, life_summary):
+    """Premie `first_bonuses` przyznane w życiu wg id (Blizny)."""
+    out = {}
+    for b in life_summary.get("first_bonuses") or []:
+        if isinstance(b, dict):
+            out[str(b.get("id"))] = float(b.get("scars", 0) or 0)
+    return out
 
 
 LIFE_METRICS = {
@@ -557,9 +683,28 @@ LIFE_METRICS = {
     "chute_full_share": chute_full_share,
     "waves_fallen": waves_fallen,
     "streak_time_share": streak_time_share,
+    "streak_cap_share": streak_cap_share,
+    "streak_level_mean_kill": streak_level_mean_kill,
+    "streak_kill_ge2_share": streak_kill_ge2_share,
+    "streak_breaks": streak_breaks,
     "kill_bonus_s": kill_bonus_s,
     "kill_bonus_capped": kill_bonus_capped,
     "build_sand_s": build_sand_s,
+    # M3
+    "scars_per_life": _summary_num("scars_total"),
+    "scars_time": _summary_num("scars_time"),
+    "scars_bonus": _summary_num("scars_bonus"),
+    "scars_found": _summary_num("scars_found"),
+    "scars_left": _summary_num("scars_left"),
+    "scars_per_min": scars_per_min,
+    "bonus_share": bonus_share,
+    "bonus_by_id": bonus_by_id,
+    "perks_owned_start": _len_list("perks"),
+    "perks_bought_per_life": _len_list("perks_bought"),
+    "perks_after": perks_after,
+    "rescues_per_life": rescues_per_life,
+    "effect_triggers": effect_triggers,
+    "perk_sand_s": perk_sand_s,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 
@@ -589,8 +734,62 @@ def tutorial_repeats(events: List[dict], summary: dict, run_info: dict) -> Optio
     return float(len(flags) - len(set(flags)))
 
 
+def _lives(summary):
+    return [ls for ls in summary.get("lives", []) if isinstance(ls, dict)]
+
+
+def lives_without_purchase(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Najdłuższy ciąg żyć bez zakupu perka (`perks_bought` pusty) – D7: ≤ 2. Ostatnie życie liczy się
+    (bot kupuje też po nim). Ciąg po wyczerpaniu listy `perk_priority` też się liczy – czytać z `perks_final`."""
+    best = cur = 0
+    for ls in _lives(summary):
+        if ls.get("perks_bought"):
+            cur = 0
+        else:
+            cur += 1
+            best = max(best, cur)
+    return float(best) if _lives(summary) else None
+
+
+def power_jump(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Największy stosunek długości życia i / i−1, gdy po życiu i−1 coś kupiono (D7: ≤ 1,8). Szum seedów
+    wchodzi w wynik (każde życie ma inny seed) – dokładnie: A/B perka na tych samych seedach (`perki`)."""
+    lv = _lives(summary)
+    best = None
+    for prev, cur in zip(lv, lv[1:]):
+        if prev.get("perks_bought") and prev.get("seconds") and cur.get("seconds"):
+            r = float(cur["seconds"]) / float(prev["seconds"])
+            best = r if best is None else max(best, r)
+    return None if best is None else round(best, 3)
+
+
+def perks_final(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Perki wyryte na koniec sesji (`meta.perks_owned`)."""
+    m = summary.get("meta") or {}
+    return float(len(m.get("perks_owned", []))) if m else None
+
+
+def first_purchase_life(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Numer życia, po którym bot kupił pierwszy perk (None – nic)."""
+    for ls in _lives(summary):
+        if ls.get("perks_bought"):
+            return float(ls.get("life", 0))
+    return None
+
+
+def scars_sum(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Σ Blizn zarobionych w sesji (wszystkie życia)."""
+    lv = _lives(summary)
+    return float(sum(float(ls.get("scars_total", 0) or 0) for ls in lv)) if lv else None
+
+
 SESSION_METRICS = {
     "lives_ok": lives_ok,
+    "lives_without_purchase": lives_without_purchase,
+    "power_jump": power_jump,
+    "perks_final": perks_final,
+    "first_purchase_life": first_purchase_life,
+    "scars_sum": scars_sum,
     "tutorial_flags_seen": tutorial_flags_seen,
     "tutorial_repeats": tutorial_repeats,
 }  # type: Dict[str, Callable[[List[dict], dict, dict], Optional[float]]]

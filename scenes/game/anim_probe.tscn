@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="SpriteFrames" path="res://assets/anim/machine/machine.tres" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/machine_key_box/machine_key_box.tres" id="2"]
@@ -11,9 +11,11 @@
 [ext_resource type="SpriteFrames" path="res://assets/anim/gore_splash/gore_splash.tres" id="9"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/cellar_chute_legs/cellar_chute_legs.tres" id="10"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/hourglass/hourglass.tres" id="11"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/hourglass_rain/hourglass_rain.tres" id="12"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/scar_tree/scar_tree.tres" id="13"]
 
 [node name="AnimProbe" type="Node2D"]
-editor_description = "Sprawdzenie pipeline'u animacji: machine, machine_key_box, machine_sand_cage, machine_glass_path, victim_light, victim_medium, victim_heavy, victim_innocent, gore_splash, cellar_chute_legs, hourglass ×3. Generowane: tools/art/anim.py probe. Nie w grze."
+editor_description = "Sprawdzenie pipeline'u animacji: machine, machine_key_box, machine_sand_cage, machine_glass_path, victim_light, victim_medium, victim_heavy, victim_innocent, gore_splash, cellar_chute_legs, hourglass, hourglass_rain, scar_tree ×3. Generowane: tools/art/anim.py probe. Nie w grze."
 
 [node name="machine_gear_16_ash" type="AnimatedSprite2D" parent="."]
 position = Vector2(64, 64)
@@ -349,4 +351,132 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("11")
 animation = &"flow"
 autoplay = "flow"
+centered = false
+
+[node name="hourglass_rain_tumble_big_far" type="AnimatedSprite2D" parent="."]
+position = Vector2(946, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_big_far"
+autoplay = "tumble_big_far"
+centered = false
+
+[node name="hourglass_rain_tumble_big_mid" type="AnimatedSprite2D" parent="."]
+position = Vector2(1048, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_big_mid"
+autoplay = "tumble_big_mid"
+centered = false
+
+[node name="hourglass_rain_tumble_big_near" type="AnimatedSprite2D" parent="."]
+position = Vector2(1150, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_big_near"
+autoplay = "tumble_big_near"
+centered = false
+
+[node name="hourglass_rain_tumble_small_far" type="AnimatedSprite2D" parent="."]
+position = Vector2(1252, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_small_far"
+autoplay = "tumble_small_far"
+centered = false
+
+[node name="hourglass_rain_tumble_small_mid" type="AnimatedSprite2D" parent="."]
+position = Vector2(1330, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_small_mid"
+autoplay = "tumble_small_mid"
+centered = false
+
+[node name="hourglass_rain_tumble_small_near" type="AnimatedSprite2D" parent="."]
+position = Vector2(1408, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12")
+animation = &"tumble_small_near"
+autoplay = "tumble_small_near"
+centered = false
+
+[node name="scar_tree_carve" type="AnimatedSprite2D" parent="."]
+position = Vector2(1486, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve"
+autoplay = "carve"
+centered = false
+
+[node name="scar_tree_carve_flash_diamond17" type="AnimatedSprite2D" parent="."]
+position = Vector2(1555, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_diamond17"
+autoplay = "carve_flash_diamond17"
+centered = false
+
+[node name="scar_tree_carve_flash_disc12" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_disc12"
+autoplay = "carve_flash_disc12"
+centered = false
+
+[node name="scar_tree_carve_flash_disc14" type="AnimatedSprite2D" parent="."]
+position = Vector2(280, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_disc14"
+autoplay = "carve_flash_disc14"
+centered = false
+
+[node name="scar_tree_carve_flash_oct14" type="AnimatedSprite2D" parent="."]
+position = Vector2(496, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_oct14"
+autoplay = "carve_flash_oct14"
+centered = false
+
+[node name="scar_tree_carve_flash_oct16" type="AnimatedSprite2D" parent="."]
+position = Vector2(712, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_oct16"
+autoplay = "carve_flash_oct16"
+centered = false
+
+[node name="scar_tree_carve_flash_oct19" type="AnimatedSprite2D" parent="."]
+position = Vector2(928, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"carve_flash_oct19"
+autoplay = "carve_flash_oct19"
+centered = false
+
+[node name="scar_tree_scar_pop" type="AnimatedSprite2D" parent="."]
+position = Vector2(1144, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"scar_pop"
+autoplay = "scar_pop"
+centered = false
+
+[node name="scar_tree_seam_burst" type="AnimatedSprite2D" parent="."]
+position = Vector2(1222, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"seam_burst"
+autoplay = "seam_burst"
+centered = false
+
+[node name="scar_tree_seam_burst_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(1315, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13")
+animation = &"seam_burst_reduced"
+autoplay = "seam_burst_reduced"
 centered = false

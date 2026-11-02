@@ -1,6 +1,6 @@
 # Architektura kodu gry
 
-**Stan na:** 02.11.2026 · **Kamień:** M0–M2 (zaimplementowane: M0, M1, M2) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
+**Stan na:** 02.11.2026 · **Kamień:** M0–M3 (zaimplementowane: M0, M1, M2, M3 – logika) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
 **Źródło:** `../kamienie_milowe/00_przeglad.md` §3–5 (ten plik to stan kodu, przegląd to plan). Kontrakty: `API.md`; symulacja: `symulacja.md`.
 
 ---
@@ -30,8 +30,8 @@ Logika żyje w autoloadach i systemach `RefCounted` bez węzłów; liczy czas w 
 | Folder | Zawartość | Właściciel |
 | --- | --- | --- |
 | `scripts/autoload/` | `pal.gd` (generowany), `rng.gd`, `event_bus.gd`, `db.gd`, `settings.gd`, `meta.gd`, `run.gd`, `hourglass.gd`, `save.gd`, `game_api.gd` | Mechanik (`pal.gd` – Grafik) |
-| `scripts/resources/` | `balance.gd` (`Balance`); M2: `machine_def.gd` (`MachineDef`), `victim_def.gd` (`VictimDef`), `sin_def.gd` (`SinDef`) | Mechanik |
-| `scripts/systems/` | M1: `stat_layer.gd` (`StatLayer`), `effect_system.gd` (`EffectSystem`), `demon_system.gd`, `tutorial_system.gd`, `life_system.gd`; M2: `floor_system.gd`, `victim_system.gd`, `chute_system.gd`, `machine_system.gd`, `resolve_system.gd`, `streak_system.gd`, `run_profile.gd` (`RunProfile`), `survivor_system.gd` (zaślepka Chóru) (`class_name XSystem extends RefCounted`) | Mechanik |
+| `scripts/resources/` | `balance.gd` (`Balance`); M2: `machine_def.gd` (`MachineDef`), `victim_def.gd` (`VictimDef`), `sin_def.gd` (`SinDef`); M3: `perk_def.gd` (`PerkDef`, dane `data/perks/` – Projektant) | Mechanik |
+| `scripts/systems/` | M1: `stat_layer.gd` (`StatLayer`), `effect_system.gd` (`EffectSystem`), `demon_system.gd`, `tutorial_system.gd`, `life_system.gd`; M2: `floor_system.gd`, `victim_system.gd`, `chute_system.gd`, `machine_system.gd`, `resolve_system.gd`, `streak_system.gd`, `run_profile.gd` (`RunProfile`), `survivor_system.gd` (zaślepka Chóru); M3: `scar_tree_system.gd` (`ScarTreeSystem` – statyczny, stan w `Meta`, poza `Run.systems`; wołany tylko przez `GameAPI` między życiami) (`class_name XSystem extends RefCounted`) | Mechanik |
 | `scripts/main/` | `boot.gd`, `main.gd`, `game_loop.gd` (`GameLoop`), `screen_router.gd` (`ScreenRouter`), `debug_overlay.gd` | Mechanik |
 | `scripts/sim/` | `headless_runner.gd`, `sim_session.gd`, `bot_base.gd` (`BotBase`), `bot_random.gd` (`BotRandom`), `event_log.gd` (`EventLog`); `bots/bot_*.gd` – Analityk (D50) | Mechanik / Analityk |
 | `scenes/main/` | `boot.tscn` (scena startowa), `main.tscn` | Mechanik (M0) |
@@ -51,18 +51,19 @@ Zakazy (harness `gd`, wymagania 1–3): w `scripts/systems/` i autoloadach poza 
 - Gra: `GameLoop._process(delta)` akumuluje `delta`, woła `Run.tick()` w `while acc >= TICK`, maks. 10 ticków na klatkę (`MAX_TICKS_PER_FRAME`, nadwyżka odrzucana – ochrona przed spiralą śmierci).
 - Headless: `GameAPI.advance(n)` woła `Run.tick()` n razy bez czekania. `advance(100)` = 10 × `advance(10)` (test).
 - `Run.tick()`: `tick_count += 1` → `Hourglass.tick()` → `for s in systems: s.tick(1)` (przerywa, gdy życie się skończyło) → `tick_1s` (tylko `EventBus.verbose`). Kolejność systemów jak w diagramie §1; system z przyszłego kamienia po prostu nie jest na liście. M1: `Hourglass` → `effects` (EffectSystem – wygaszanie efektów na czas, poza listą z przeglądu) → `demon` → `tutorial` → `life`. **M2:** `Hourglass` → `effects` → `chute` (krok postępu wyceny, fala) → `machines` (cykle; koniec cyklu woła `ResolveSystem.resolve` – `Resolve` nie tickuje sam) → `survivors` (Chór-zaślepka) → `streak` (wygaszanie Passy) → `demon` → `tutorial` → `life`. `floor_sys`, `victims`, `resolve`, `profile` nie są na liście (wołane przez inne systemy). W tym samym ticku: fala spada przed pracą Maszyn; zabójstwo w ticku N odnawia Passę przed jej wygaszeniem w tym ticku.
+- **Między życiami (M3):** `GameAPI.state = between_lives` (`Run.is_alive == false`), `Run.tick()` nic nie robi, systemy starego życia żyją do następnego `Run.start()` (wtedy `dispose()` rozłącza hooki `EffectSystem`, źródła Blizn `LifeSystem`, samouczek). Zmiany `Meta` między życiami – tylko akcje `buy_perk`/`reset_tree` (`ScarTreeSystem`) i rozliczenie (`LifeSystem.settle`).
 - **Pauza (decyzja M1 §7.4, obowiązuje od M2):** gdy `Hourglass.is_paused()` na początku ticku, `Run.tick()` woła tylko systemy z `runs_in_pause() == true` – w M1 `DemonSystem` (dialogi znikają; oferty same stoją) i `TutorialSystem` (samouczek nie czeka – T2). Wszystkie pozostałe (Maszyny, Zsyp, efekty na czas, Lata, Życie) stoją: ekran decyzji = gra logicznie stoi. `tick_count` płynie zawsze, `Run.life_time_ticks` (czas życia bez pauz – fale, wycena, efekty na czas, okno +1 s) tylko poza pauzą.
 - **Zatrzymana Klepsydra** (`Hourglass.stop_for_ticks`) to nie pauza: stoi piasek i Lata (D54, `Hourglass.years_flowing()`), reszta płynie razem z `life_time_ticks`.
 - Systemy żyją jedno życie: `Run.start()` woła `dispose()` starych (odłączenie od `EventBus`) i buduje nowe. Wyjątek: dymki demona po śmierci `sand_out` przechodzą na nowe życie (`DemonSystem.carry_over()`).
 
 ## 5. Losowość
 
-`Rng.set_seed(seed)` tworzy strumienie `victims, trials, loot (M2), alembic, envelopes, marked, offers, shackles, upgrade` z `hash(str(seed) + nazwa)`. Losowanie w jednym strumieniu nie przesuwa innego (test). Seed życia ustawia `GameAPI.start_life`; bez seeda (gra z ekranem) – `Rng.random_seed()` z zegara. Stan wszystkich strumieni: `Rng.state()` / `restore()` (zapis). Boty mają własny `RandomNumberGenerator` z seedem z argumentów i nie ruszają `Rng`.
+`Rng.set_seed(seed)` tworzy strumienie `victims, trials, loot (M2), alembic, envelopes, marked, offers, shackles, upgrade, scars, flavor (M3)` z `hash(str(seed) + nazwa)`. Losowanie w jednym strumieniu nie przesuwa innego (test). Seed życia ustawia `GameAPI.start_life`; bez seeda (gra z ekranem) – `Rng.random_seed()` z zegara. Stan wszystkich strumieni: `Rng.state()` / `restore()` (zapis). Boty mają własny `RandomNumberGenerator` z seedem z argumentów i nie ruszają `Rng`.
 
 ## 6. Dane i nadpisania
 
 - `DB._ready()` → `reload()`: `Balance.from_json("res://data/balance.json")`, rejestry `stats.json` / `effects_catalog.json` (brak pliku = pusta lista), `scan()` każdej kategorii z `DB.CATEGORIES` po **posortowanych** nazwach plików (`.remap` obsłużone), potem nadpisania definicji.
-- Nadpisania tylko w pamięci: `DB.balance.override(path, v)`, `DB.override_def("kategoria/id", pole, v)`, `GameAPI.start_life({overrides})`, runner `--override` / `--overrides`. Pliki nigdy nie są zapisywane (test: md5 `balance.json` bez zmian). `DB.reload()` przywraca wartości z plików.
+- Nadpisania tylko w pamięci: `DB.balance.override(path, v)`, `DB.override_def("kategoria/id", pole, v)` (pole może być ścieżką `effects.0.value`; listy typowane z JSON – Q-078), `GameAPI.start_life({overrides})`, runner `--override` / `--overrides`. Pliki nigdy nie są zapisywane (test: md5 `balance.json` bez zmian). `DB.reload()` przywraca wartości z plików. Słuchacze `EventBus` w systemach: jedno podłączenie na sygnał i lista odbiorców (Godot 4.7 uznaje `metoda.bind(x)` i `metoda.bind(y)` za ten sam callable – drugi `connect` zawodzi, Q-077).
 - `DB.validate()` → lista błędów (`UWAGA:` = ostrzeżenie): w M0 `balance.json` parsuje się i ma `time.tick_seconds > 0`, plus `_validate()` każdej definicji. Harness: `tools/harness/validate_data.gd`.
 
 ## 7. Przepływ scen (M0)

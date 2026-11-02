@@ -1,0 +1,43 @@
+{
+ "id": "icon_perk_clockwork_heart",
+ "out": "assets/sprites/scar_tree/icons/icon_perk_clockwork_heart.png",
+ "note": "system designu: views/ScreenScarTree.html ICON24 'jHM'",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "r": "blood",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "..........................",
+   "..........................",
+   "......VVVVV....VVVVV......",
+   ".....VRRRRrV..VRRRRrV.....",
+   "....VRrrrrrrVVRrrrrrrV....",
+   "...VRrrrrrrrRRrrrrrrrrV...",
+   "..VRrrrrrrrrrrrrrrrrrrrV..",
+   "..VRrrrrraarrrraarrrrrDV..",
+   "..VRrrrrraarrrraarrrrrDV..",
+   "..VRrrrrrrraaaarrrrrrrDV..",
+   "..VRrrrrrraaaaaarrrrrrDV..",
+   "..VrrrraaraaDDaaraarrrDV..",
+   "...VrrraaraaDDaaraarrDV...",
+   "....VrrrrraaaaaarrrrDV....",
+   ".....VrrrrraaaarrrrDV.....",
+   "......VrrraarrraarDV......",
+   ".......VRraarrraaDV.......",
+   ".......VrrrrrrrrrDV.......",
+   "........VrrrrrrrDV........",
+   ".........VrrrrrDV.........",
+   "..........VrrrDV..........",
+   "...........VrDV...........",
+   "............VV............",
+   "..........................",
+   "..........................",
+   ".........................."
+  ]
+ ]
+}

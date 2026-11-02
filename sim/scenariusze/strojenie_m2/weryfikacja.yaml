@@ -1,0 +1,25 @@
+# Weryfikacja strojenia po M2 na NOWYCH seedach (2000–2029; pomiary na auto = 1000–1029): każda zmiana osobno,
+# potem kombinacja (P-066 Próba ×1,15 + P-067 okno Passy 8 s + P-021 fala 12 s). Tłum-podobna fala 3 – kontrola snowballu (M7). Złom 6: brak ścieżki balance dla scrap_start – papier.
+nazwa: strojenie-m2-weryfikacja
+hipoteza: "Kombinacja: proba/krwawy ≤ 1,15, Passa żyje (streak_max > 1 u krwawego ≥ 80% żyć), brak snowballu (cap_share ≤ 0,30), krwawy 180–240 s, 0 alarmów"
+kryterium: "jw."
+typ: ab
+warianty:
+  - {}
+  - {resolve.trial_mult: 1.15}
+  - {streak.window_s: 8}
+  - {chute.wave_interval_s: 12}
+  - {streak.window_s: 8, chute.wave_interval_s: 12}
+  - {resolve.trial_mult: 1.15, streak.window_s: 8, chute.wave_interval_s: 12}
+  - {resolve.trial_mult: 1.15, streak.window_s: 8, chute.wave_interval_s: 12, chute.wave_size: 3}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, losowy]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029]
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_per_min, souls_per_min, blood_share, streak_max, streak_cap_share,
+          streak_level_mean_kill, streak_kill_ge2_share, streak_breaks, survivors, trophies, kill_bonus_s,
+          chute_full_share, idle_share, victims_per_min, wrong_currency_share, sand_net_rate_60s, actions_rejected]
+cele: [life_length_s]

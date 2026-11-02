@@ -32,3 +32,11 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 - Zastępcza rodzina (`route[1:]`) dopiero po `fallback_after_s` od pojawienia się ofiary, jeśli Maszyna preferowanej rodziny stoi na posadzce; przy pełnym Zsypie (`chute.full`) od razu.
 - `route` – Ciężar (`heavy`, `medium`, `light`, `hardened`, `contrite`, `innocent`, `default`) → lista rodzin (`verdict`, `penance`, `trial`, `flex` = Wyrok/Pokuta wg `profile.blood_share` vs `balance_target`).
 - **Odstępstwo od M2 §11** (trasa „Lekki/Skruszony → Pokuta jeśli jest, reszta → Próba”): z nią krwawy miał 38% Krwi (seed 1) – Próba ×2 na Lekkim daje 30 Dusz – czyli nie spełniał progu ≥ 65% z tego samego §11. Boty M2 grają „czysto” swoją walutą; Próba tylko dla ofiar drugiej waluty.
+
+## Drzewo Blizn od M3 (`perk_priority`)
+
+- `BotBase.on_life_settled` (runner, po każdym życiu, także ostatnim) → `buy_perks(perk_priority)`: idzie po liście; wyryty / zablokowany – pomija; `no_scars` – przerywa (oszczędza na następny z listy). Pole `perk_priority` w `sim/boty/<profil>.json`, sweep: `bot.perk_priority` w scenariuszu.
+- Listy (M3, Q-064 – propozycja Projektanta + wymagania): **krwawy** sand_reserve → longer_queue → fifth_slot → chalk_outline → slow_grains → scrap_stash → ripe_sinners → borrowed_minute → richer_damned → deep_reserve → open_door → quartz_seed → clockwork_heart → careful_hands → gałąź Hazardu → turned_glass; **duszny** jw. z quick_recruit/steady_hand/one_stays/mercy_ledger; **pol-na-pol** Klepsydra wcześniej; **proba** Hazard (cheap_envelopes → deeper_pockets → free_reroll → turned_glass). Perki `waiting_for_effect` tylko jako droga do wyższych węzłów.
+- Bot nie resetuje drzewa (`reset_tree`) – do M13 (`optymalizator`).
+- Ograniczenie M3: boty budują 1 Maszynę (+ startowa) – Fifth Slot, Longer Queue, Careful Hands nic im nie dają (`m3-perki-wartosc`); przy M4–M5 `build_list` rośnie z ujściem walut.
+

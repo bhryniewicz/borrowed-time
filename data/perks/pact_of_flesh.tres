@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pact_of_flesh"
+name_key = "PERK_PACT_OF_FLESH_NAME"
+desc_key = "PERK_PACT_OF_FLESH_DESC"
+branch = &"pact"
+tier = 0
+base_cost = 60
+requires = Array[StringName]([&"cheaper_ink", &"open_door", &"third_hand"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "event_hook", "event": "victim_died", "effect": {"type": "add_souls", "value": 5}}, {"type": "event_hook", "event": "victim_spared", "effect": {"type": "add_blood", "value": 5}}, {"type": "stat_mod", "stat": "wave_interval_mult", "op": "mult", "value": 0.8}])
+price_effects = Array[Dictionary]([{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 1.1}])
+icon_id = &"icon_perk_pact_of_flesh"
+pos = Vector2(360, 618)
+shape = &"pact"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §4 · D20 · ROBOCZE"

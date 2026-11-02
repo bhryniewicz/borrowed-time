@@ -96,7 +96,9 @@ def text(img, x: int, y: int, s: str, color, k: int = 2) -> None:
                 if c == "#":
                     for dy in range(k):
                         for dx in range(k):
-                            px[x + gx * k + dx, y + gy * k + dy] = color
+                            tx, ty = x + gx * k + dx, y + gy * k + dy
+                            if 0 <= tx < img.width and 0 <= ty < img.height:  # poza obrazem → pomiń
+                                px[tx, ty] = color
         x += 4 * k
 
 
@@ -109,7 +111,9 @@ def strip_bytes(src: dict) -> bytes:
     k = 3 if max(w, h) <= 32 else 2
     dur = src.get("durations") or [1] * len(frames)
     hit = src.get("hit_frame")
-    cw, ch = w * k + 12, h * k + 12 + 14
+    labels = [f"{i + 1} · ×{dur[i]:g}" for i in range(len(frames))]
+    # komórka co najmniej tak szeroka jak najdłuższa etykieta (wąskie kadry: etykiety nie nachodzą)
+    cw, ch = max(w * k + 12, max(len(t) * 8 - 2 for t in labels) + 8), h * k + 12 + 14
     gap, edge = 6, 8
     img = Image.new("RGB", (edge * 2 + len(frames) * cw + (len(frames) - 1) * gap, edge * 2 + ch), pal["V"][:3])
     d = ImageDraw.Draw(img)
@@ -118,8 +122,9 @@ def strip_bytes(src: dict) -> bytes:
         d.rectangle([x0, edge, x0 + cw - 1, edge + ch - 1], fill=pal["V"][:3], outline=(0, 0, 0), width=2)
         ring = pal["R"][:3] if i == hit else pal["A"][:3]
         d.rectangle([x0 + 2, edge + 2, x0 + cw - 3, edge + ch - 3], outline=ring, width=2)
-        img.paste(f.resize((w * k, h * k), Image.NEAREST), (x0 + 6, edge + 6), f.resize((w * k, h * k), Image.NEAREST))
-        label = f"{i + 1} · ×{dur[i]:g}"
+        big = f.resize((w * k, h * k), Image.NEAREST)
+        img.paste(big, (x0 + (cw - w * k) // 2, edge + 6), big)
+        label = labels[i]
         tw = len(label) * 8 - 2
         text(img, x0 + (cw - tw) // 2, edge + ch - 15, label, pal["R"][:3] if i == hit else pal["F"][:3])
     buf = io.BytesIO()

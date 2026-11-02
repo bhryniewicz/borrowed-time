@@ -1,0 +1,24 @@
+# Strojenie po M2 (polecenie autora 2026-11-02, Q-050 a): Próba zostaje „jedna waluta na rozstrzygnięcie”,
+# mnożnik w dół. ×0,9 = trial_mult 1,0 (min statu) × key_chest.loot_mult 0,9 (jedyna Maszyna Próby w M2).
+nazwa: strojenie-m2-proba-mnoznik
+hipoteza: "Przy ×2 bot proba ma ≈ 1,8× łupu/min krwawego; mnożnik 1,0–1,15 sprowadza go do 0,9–1,15× średniej krwawy/duszny"
+kryterium: "loot_per_min proba / średnia(krwawy, duszny) ∈ [0,90; 1,15]; pol-na-pol nie traci > 10% vs krwawy"
+typ: sweep
+warianty:
+  - {resolve.trial_mult: 2.0}
+  - {resolve.trial_mult: 1.5}
+  - {resolve.trial_mult: 1.25}
+  - {resolve.trial_mult: 1.15}
+  - {resolve.trial_mult: 1.1}
+  - {resolve.trial_mult: 1.0}
+  - {resolve.trial_mult: 1.0, machines/key_chest.loot_mult: 0.9}
+postacie: [condemned]
+boty: [krwawy, duszny, proba, pol-na-pol]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_per_min, souls_per_min, blood_share, survivors, trophies,
+          trial_count, loot_by_family, streak_max, wrong_currency_share]
+cele: [life_length_s]

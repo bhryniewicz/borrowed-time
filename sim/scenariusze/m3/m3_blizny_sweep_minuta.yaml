@@ -1,0 +1,19 @@
+# M3: kampania 10 żyć (Meta płynie w procesie) – krzywa życie/Blizny/perki po numerze życia (M3 §11 p. 7).
+# Boty kupują wg `perk_priority` (sim/boty/*.json). Wzór Blizn roboczy (D6): minuty × 1 + premie (Lata od M9).
+nazwa: m3-blizny-sweep-minuta
+hipoteza: "scars_per_minute 2 (≈ minuty + Lata × 0,5 po M9, papier) domyka tempo perków/01 §9 bez skoku > 1,8"
+kryterium: "perki/01 §9: perks_after życie 5 ≥ 3, życie 10 ≥ 7; D7: lives_without_purchase ≤ 2, power_jump ≤ 1,8; życie niemalejące w trendzie"
+typ: sweep
+nadpisania:
+  life.scars_per_minute: [1.5, 2.0, 2.5]   # 1,0 = m3-kampania (te same seedy)
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 10
+grupuj_po_zyciu: true
+metryki: [life_length_s, scars_per_life, scars_time, scars_bonus, bonus_share, scars_per_min, perks_owned_start,
+          perks_bought_per_life, perks_after, scars_left, rescues_per_life, perk_sand_s, actions_rejected,
+          lives_without_purchase, power_jump, perks_final, first_purchase_life, scars_sum, lives_ok]

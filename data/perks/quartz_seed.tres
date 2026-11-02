@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"quartz_seed"
+name_key = "PERK_QUARTZ_SEED_NAME"
+desc_key = "PERK_QUARTZ_SEED_DESC"
+branch = &"machines"
+tier = 3
+base_cost = 16
+requires = Array[StringName]([&"scrap_stash"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "add_crystal_start", "crystal": "quartz", "count": 1, "machines_only": true}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_quartz_seed"
+pos = Vector2(490, 267)
+shape = &"octagon"
+status = &"waiting_for_effect"
+effect_milestone = "M4"
+note = "perki/01 §2.2 · S4/S5 · add_crystal_start planned M4 · ROBOCZE"

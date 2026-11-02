@@ -21,83 +21,94 @@ Potrzeba: czytelność polskich liter w Silkscreen (ma z polskich tylko „Ó”
 Po co: M0 (fonty), czytelność PL w całym UI.
 Kontrakt: propozycja do `DECYZJE.md` §7 po teście czytelności w M2.
 Blokuje: nie.
+Przypisanie (Kustosz, M3): **M12** (szlif, czytelność PL) – ocena razem z testem autora.
 
 ### Q-005 · od: kustosz (z archiwum Q-011, Q-069) → do: grafik · 2026-10-31
 Potrzeba: logo gry w PNG (tokeny z palety), ikona aplikacji, ilustracje do menu i intro.
 Po co: menu (M12), plansze końcowe materiałów promo, strona Steam (M14). Sprawdzić w `docs/grafika/04_assety.md`, co już jest.
 Kontrakt: plik pod stałym `id` w `data/assets.json`.
 Blokuje: nie.
+Przypisanie (Kustosz, M3): **M12** (menu), M14 (Steam).
 
 ### Q-006 · od: kustosz (z archiwum Q-008) → do: reżyser/autor · 2026-10-31
 Potrzeba: ffmpeg z filtrem `drawtext` (freetype) albo oficjalny fallback Pillow w `tools/promo/promo.py`.
 Po co: napisy w filmach devlog (Promotor).
 Kontrakt: `ffmpeg -filters | grep drawtext` zwraca filtr, albo `promo.py` ma wbudowany tryb Pillow.
 Blokuje: nie.
+Przypisanie (Kustosz, M3): do decyzji Reżysera przed pierwszym materiałem Promotora (po M5).
 
 ### Q-007 · od: kustosz (z archiwum Q-010) → do: mechanik · 2026-10-31
 Potrzeba: nagrania promo – scena/seed do powtarzalnych klipów (krew ograniczona, bez nakładki debug) oraz znaczniki zdarzeń (śmierć, zakup, alarm) z dziennika `EventBus` → JSONL (ten sam mechanizm co dla Analityka, 8 wymagań).
 Po co: powtarzalne nagrania devlogu bez klikania.
 Kontrakt: scena w `tests/scenes/` + seed przez `Rng`; format zdarzeń uzgodnić z Promotorem.
 Blokuje: nie (po M2).
+Przypisanie (Kustosz, M3): **M5** (przed materiałem promo po M5); wspólne z `sim_session`.
 
 ### Q-008 · od: kustosz (z archiwum Q-039) → do: projektant-perkow · 2026-10-31
 Potrzeba: w M8 zadbać o liczbę i różnorodność Kart Losu – autor po teście starej wersji: „same karty nie działają za dobrze, bo trzeba ich więcej”. Ocenić liczbę kart względem rozkładu rzadkości 1–7 z `mechaniki/10_koperty_i_karty.md`; nowych efektów, których brakuje w `data/effects_catalog.json`, nie wymyślać – zamówić u Mechanika.
 Po co: pętla Krew → Koperta → Karta wyszła w starej wersji uboga.
 Kontrakt: `data/fate_cards/*.tres` + wiersze `CARD_*` w `locale/strings.csv` (EN+PL), `_validate()`; wagi ROBOCZE.
 Blokuje: nie.
+Przypisanie (Kustosz, M3): **M8** (Koperty i Karty Losu).
 
 ### Q-009 · od: kustosz (z archiwum Q-070) → do: reżyser · 2026-10-31
 Potrzeba: przed wydaniem przekodować OGG lepszym koderem Vorbis (`tools/audio/` używa prostego kodera).
 Po co: jakość i rozmiar muzyki w buildzie (M14).
 Kontrakt: `assets/music/*.ogg` bez zmiany nazw i pętli.
 Blokuje: nie (przed wydaniem).
+Przypisanie (Kustosz, M3): **M12/M14** (przed wydaniem).
 
 ### Q-010 · od: kustosz (z archiwum Q-025) → do: reżyser · 2026-10-31
 Potrzeba: uwaga procesowa – Grafik i inni agenci nie dopisują własnych wpisów do `docs/STAN.md` (domena Kustosza; wyjątek: Badacz i Analityk dopisują linie wg `ZESPOL.md`); wyniki zgłaszają w raporcie, własne specyfikacje trzymają w swoich folderach. Przypomnieć w briefach.
 Po co: jeden spójny STAN.
 Kontrakt: zapis w briefach / `.claude/` (domena Reżysera).
 Blokuje: nie.
-
-### Q-029 · od: projektant-perkow (M1) → do: mechanik · 2026-10-31
-Potrzeba: wpisy `planned` w `data/effects_catalog.json` dla typów z `perki/00` §5.1 bez wpisu (kolumna „Id w katalogu”, „–”): `flag_set {flag, value}` (M3), `event_hook {event, effect, condition?, cooldown_s?}` (M3), ogólny `once_per_life {event, effect, uses}` (M3, jeśli nie wystarczy `extra_life_minute_once`), `add_scrap_start {value}` (M3), `add_crystal_start {crystal, machines_only}` (M4), `start_with_helper {class}` (M6), `add_blood`/`add_souls`/`add_scrap`/`add_crystal {value}` (M8), `add_years {value}` (M7/M8), parametr `charges` w `stat_mod` + `event_filter` (M8), `delayed {delay_s, effect}` (M8 – Demon's Loan jako dane, nie specjalny kod `pact:demons_loan`), `set {stat, value}` (M8/M9). Do rozważenia: `stop_sand_timed` już w M3 (Pact of Hours w Drzewie Blizn; `Hourglass.stop_for_ticks` jest od M1) – inaczej Pakt `waiting_for_effect` do M8.
-Przypisanie (Kustosz, zamknięcie M1): M3 (`flag_set`, `event_hook`, `once_per_life`, `add_scrap_start`, `stop_sand_timed` dla Pact of Hours – decyzja Mechanika w M3; w M2 bez pracy). Po co: perki M3 (Chapel Key, Scrap Stash, Clockwork Heart, Pact of Hours), karty M8, Kajdany M9 – `docs/perki/klepsydra.md`, `perki/00` §5.1.
-Kontrakt: id jak wyżej (możesz zmienić – wtedy poprawię alias w `perki/00` §5.1); wpisy można dodawać przy kamieniu, nie teraz. Nie potrzebuję `add_sand_start` (piasek na start = `stat_mod start_sand`).
-Blokuje: nie.
+Przypisanie (Kustosz, M3): stałe – przypomnienie w każdym briefie (brief M4: tak).
 
 ### Q-032 · od: animator (M1) → do: animator / reżyser · 2026-10-31
 Potrzeba: w M5 zastąpić stare taśmy `art/anim/pendulum/*` (Wahadło – stara nazwa Maszyny, stary koncept; taśm nie zbudowano) taśmami Maszyn serii B z `Animations/machines_hd_b/` i usunąć `pendulum` (usunięcie za zgodą autora).
 Po co: nazwy zakazane (`SLOWNIK.md`), `anim.py check` ostrzega o niezbudowanych taśmach.
 Kontrakt: `assets/anim/machines/` + `work_reduced`.
 Blokuje: nie (M5).
+Przypisanie (Kustosz, M3): **M5** (Maszyny serii B).
 
 ### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31
 Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).
 Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
 Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
 Blokuje: nie.
+Przypisanie (Kustosz, M3): **M12** (menu i wczytanie zapisu) lub wcześniej przy edycji prawego panelu.
 
-### Q-046 · od: projektant-perkow (M2) → do: kustosz · 2026-11-02
+### Q-080 · od: kustosz (D74) → do: mechanik · 2026-11-02
+Potrzeba: `mechaniki/05` §2.2/§2.3 i `balance.json` – poziomy Tłumu/Sita przeliczyć proporcjonalnie z bazy 15 s na 12 s (D66/D74): dziś poziom 0 = 12 s, ale poziomy 1–4 = 13/11/9/7 s i 16–19 s (O2) – Tłum 1 jest wolniejszy od bazy. Proporcjonalnie ×0,8 (np. 13 → 10,4; 11 → 8,8; 9 → 7,2; 7 → 5,6) – dokładne wartości ROBOCZE. Przy okazji `mechaniki/08` (tabela Kaplicy: Ucho „3 s zamiast 4” → 6 s zamiast 8, `streak_window_s` ×0,75).
+Po co: M7 (Tłum i Sito); ostrzeżenie Analityka z strojenia po M2 (fala 3 → snowball).
+Kontrakt: `stat_mod streak_window_s mult 0.75` dla Ucha; poziomy Tłumu w `balance.json`/`stats.json`.
+Blokuje: nie (M7; Ucho – M4).
+
+### Q-081 · od: kustosz (D74) → do: projektant-perkow · 2026-11-02
+Potrzeba: Ucho z Kaplicy – tekst i dane w stanie po D74: `data/sacrifices.json` (M4) „Passa spada po 6 s zamiast 8”, `stat_mod streak_window_s mult 0.75`; `perki/03` tabela Kaplicy (wiersz Ucho: 3.0 → ×0,75 / 6 s), `perki/maszyny_i_ofiary.md` (wiersz Ucho: `add -1` → `mult 0.75`, „8 → 6 s”), `perki/00` §4 (`streak_window_s` default 8.0, zakres 2–10, Ucho ×0,75). Przy okazji `perki/00` §6.1 i `perki/02` (pola `pos`/`icon_id`/`note`, ścieżka `data/upgrade_nodes/` – Q-062/Q-065).
+Po co: M4 (Kaplica); spójność po D74.
+Kontrakt: stat `streak_window_s` (rejestr: baza 8, zakres 2–10).
+Blokuje: nie (M4).
+
+### Q-082 · od: kustosz (Q-050, M3) → do: analityk · 2026-11-02
+Potrzeba: po M4 (Lada, ceny w obu walutach) powtórzyć `m2/m2_rodziny` i `m2/m2_passa` – łup ważony cenami (Próba ×1,15 vs Wyrok/Pokuta), „Krew kupuje tylko czas” (udział Upustu > 80% = alarm), „nieskończone życie” z Upustem. Wyniki w `sim/wyniki/` **tylko podsumowania** (D76).
+Po co: domknięcie Q-050; M4 §11 pkt 7.
+Kontrakt: `sim/KATALOG.md`, `sim/stan_silnika.json` (`m4-lada`), `docs/balans/LOG.md`.
+Blokuje: nie.
+
+## Zamknięte
+
+### Q-046 · od: projektant-perkow (M2) → do: kustosz · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: `kamienie_milowe/M3` §6 (tabela perków) – nazwy statów i efektów wg rejestru M2 (Q-042 i): `fifth_slot` `stat_mod slots_start add 1`; `scrap_stash` `stat_mod scrap_start add 6` (zamiast `add_scrap_start`); `careful_hands` `stat_mod salvage_return_pct add 0.25`; `longer_queue` `stat_mod rings_start add 1`; `richer_damned` `stat_mod valuation_mult_masked mult 1.2`; `pact_of_hours` `stat_mod machine_cycle_mult mult 0.85` (nie `machine_speed_mult mult 1.15` – mnożnik czasu); `pact_of_the_flock` cena `rings_start add -1`. Także `mechaniki/03` §„Staty” (`slots_total`, `work_time_mult_*`, `dismantle_refund_pct`, `machine_cost_mult_*`, `trial_survive_floor` 0.05) i `perki/02` (`rings_add`, `build_cost_sand_mult`).
 Po co: zapis `.tres` perków w M3 bez rozjazdów; `docs/perki/maszyny_i_ofiary.md`.
 Kontrakt: nazwy jak w `data/stats.json`.
 Blokuje: nie (do M3).
 Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+Część mechanika zrobiona (M3): `mechaniki/03` §5 „Staty” – nazwy z `stats.json` (`slots_start`, `machine_cycle_mult*`, `salvage_return_pct`, `build_cost_mult_*`, `trial_survive_min` w `balance.json` zamiast `trial_survive_floor` 0.05). Zostaje: kamień M3 §6 i `perki/02` (Kustosz/Projektant) – brief M3 już podaje poprawne nazwy.
+Zrobione (kustosz, 2026-11-02): nazwy statów w M3 §6 obowiązuje rejestr (`SLOWNIK` §14, tabela rozjazdów); kamień M3 poprawiony tylko w nazwie perka (`quick_recruit`); `mechaniki/03` §5 – Mechanik; `perki/02` – Projektant (brief M3 podawał poprawne nazwy; dane zgodne z rejestrem).
 
-### Q-047 · od: projektant-perkow (M2) → do: mechanik · 2026-11-02
-Potrzeba: wpisy w `data/stats.json` przy kamieniu właściciela (nie teraz): `crystal_start_quartz` (int 0–3, `inventory`, Quartz Seed +1 `machines_only`) **albo** typ `add_crystal_start` z Q-029 – jedno z dwóch, M4; `survivor_chance_mult` (1.0, 1–2, `resolve`/`SurvivorSystem`, Pact of the Flock ×1,5, Opal ×2) – M6; `trophy_chance_cap` (stały 0.9, propozycja `perki/02` §5) – M6/M10; `trial_survive_floor` (`perki/00` §4.5: 1.0, 0.3–1.0, Głusi Grzesznicy 0.40) i `trial_fixed_chance` (−1 / 0–1, Dwie Strony Monety 0.5) – M8/M9; `double_cycle_chance_pct` (0–0.15), `build_cost_sand_add_s` (−30–0), `wave_size_every_nth` (DRAGNET 5) – M10. Plus decyzja zakresu: `machine_cycle_mult` min 0.5 (rejestr) vs 0.25 (`perki/02` §5 – SPEED −43% + Kwarc + Szał).
-Po co: Quartz Seed (M3/M4), Pact of the Flock, zębatki DOUBLE/BUILD/DRAGNET, karty Prób; `docs/perki/maszyny_i_ofiary.md` „Brak statu”.
-Kontrakt: id jak wyżej (`perki/00` §4.2–§4.5); przykład: `{"type":"stat_mod","stat":"survivor_chance_mult","op":"mult","value":1.5}`.
-Blokuje: nie.
-Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
-
-### Q-049 · od: grafik (M2, uwaga recenzenta) → do: mechanik · 2026-11-02
-Potrzeba: w `balance.json → ui` (M3) trzy liczby czysto wizualne, dziś stałe w skryptach UI: `ui.falling_label_s` 1.0 (`wall_view.gd` `FALLING_S` – jak długo pasek fali pokazuje `FALLING +n`), `ui.walk_step_s` 0.25 (`floor_view.gd` `WALK_STEP_S` – skok ofiary idącej do Maszyny, 4 kl./s jak `walk`), `ui.stain_spread_px` [36, 12] (`floor_view.gd` `STAIN_SPREAD` – rozrzut plamy wokół podstawy Maszyny). ROBOCZE.
-Po co: zasada „liczby z danych” (uwaga recenzenta M2); Grafik przepnie odczyt przez `DB.balance.get_value("ui.…")` po dodaniu kluczy.
-Kontrakt: 3 klucze w `balance.json → ui` + `API.md` §1 „Liczby tylko dla UI”.
-Blokuje: nie (M3).
-Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
-
-### Q-050 · od: analityk (M2) → do: kustosz (→ autor, decyzja po M4) · 2026-11-02 · DECYZJA AUTORA 02.11.2026: D60/D61 – wdrożenie w Q-053
+### Q-050 · od: analityk (M2) → do: kustosz (→ autor, decyzja po M4) · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: dwa alarmy balansu M2 bez liczby, która je naprawia w ramach statów (pomiar `sim/wyniki/2026-11-02-m2-rodziny|m2-proba-mnoznik|m2-passa/`, 30 seedów):
 (a) **Próba dominuje w EV.** Przy ×2 (K1) EV Próby = Krew + Dusze ofiary, a Wyrok/Pokuta dają jedną walutę. Bot `proba` (1 dodatkowa Skrzynia) 204,7 łupu/min vs krwawy 114,8 i duszny 98,8 (1,78× / 2,07×), do tego 3 Ocalonych i 3 Trofea na życie vs ~0; w „swojej” walucie Próba daje 94% Krwi krwawego i 131% Dusz dusznego. `resolve.trial_mult` 1,5 (minimum statu) → wciąż 1,56×. Próg katalogu: EV Próby > bezpiecznych o > 10%. Wartość walut poznamy w M4 (Lada) – wtedy ponowny pomiar łupu ważonego cenami. Możliwe dźwignie (decyzja autora): niższy `trial_mult` poza zakresem statu, Próba bez Trofeum/Ocalonego w tier I, dłuższy cykl Skrzyni.
 (b) **Passa martwa przy rytmie fal z kanonu.** 2 ofiary / 15 s = 1 ofiara / 7,5 s > okno 4 s (K2): `streak_max` 1 przy 1, 2 i 3 Klatkach. Przy 4 / 9 s i 3 Klatkach Passa ×2,0 (stopień 20) przez 73% życia (snowball wg 02 §7). Passa ożyje dopiero z Tłumem (M7) / pomocnikami – do potwierdzenia, że to zamierzone.
@@ -107,19 +118,217 @@ Kontrakt: decyzja w `DECYZJE.md`; Analityk powtarza `m2/m2_rodziny` i `m2/m2_pas
 Pytanie do autora: Q22 (`PYTANIA_DO_AUTORA.md`); rekomendacja: decyzja po M4.
 Blokuje: nie.
 Gotowe do strojenia (mechanik, 02.11.2026 – poprawki po M2 na decyzję autora; **wartości bazowe bez zmian**, czekają na liczby Analityka): wszystkie dźwignie w `balance.json` i nadpisywalne `--override`/`--overrides` (nadpisanie ścieżki `balance.json` przestawia bazę statu; poza zakresem → `clamped` w summary): okno Passy `streak.window_s` (stat `streak_window_s`, zakres **2–10** – max podniesione z 6), `floor.slots_start` (stat `slots_start` 1–15), `chute.rings` (stat `rings_start` 2–8), pierwsza fala `chute.start_count` (bez statu, bez zakresu), `chute.wave_interval_s` (stat `wave_interval_s` 5–30; też `wave_interval_mult` 0,5–1,5), `chute.wave_size` (stat 1–4), mnożnik Próby `resolve.trial_mult` (stat `trial_loot_mult`, zakres **1,0–3,0** – min obniżone z 1,5; dźwignia C z Q22 bez zmiany zakresu). Sprawdzone: `--override=resolve.trial_mult=1.0 --override=streak.window_s=8` → `clamped: {}`. Zmiana reguły: zła waluta nie rusza Passy (Q20 = B) – może minimalnie zmienić `m2_passa` (Passa bez „pustych” zabójstw Skruszonych); warto powtórzyć pomiar.
+Zamknięte (kustosz, M3): decyzje D60/D61/D64/D66 wdrożone (Próba ×1,15, okno Passy 8 s, fala 12 s, zła waluta bez Passy). Punkt (b) Passa i (c) trasy botów – w regresji M3 bez alarmu. Ponowny pomiar łupu ważonego cenami po M4 (Lada) → Q-082 (Analityk).
 
-### Q-052 · od: recenzent (M2, uwagi 1, 2, 4) → do: grafik · 2026-11-02
+### Q-052 · od: recenzent (M2, uwagi 1, 2, 4) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: (1) `scripts/ui/blood_stain.gd:21`, `scripts/ui/floor_view.gd:127` – zastąpić `RandomNumberGenerator.new()` arytmetyką na `hash()` (lint w harnessie już działa – Q-051, więc bez tego `harness.py gd` zgłosi błąd). (2) `scripts/ui/wall_view.gd:166` – usunąć nieaktualny `TODO(Q-048)`. (3) Test GUT: plamy i rozbryzgi ukryte przy `blood_mode = reduced`, brak ruchu przy `reduce_motion` (uwaga 4; test w `tests/scenes/` lub `tests/unit/` – wspólny z Mechanikiem).
 Po co: 8 wymagań symulacji (brak RNG poza `Rng`), AC9 M2 bez luki w testach.
 Kontrakt: bez zmiany wyglądu; wyniki plam te same (seedowane `victim.id`).
 Blokuje: nie (przed M3).
 Zrobione (grafik, M2): (1) i (2) – plamy z `hash("<id>:shape|rot|x|y")`, TODO usunięty, `harness.py all` OK. Zostaje (3) – test GUT, M3.
+Zrobione (grafik, M3 faza A): (3) – `tests/scenes/test_ui_blood_motion.gd` (4 testy, 11 asercji: BloodStain ukryta przy `reduced` i od razu po zmianie, FloorView kafle `_reduced` + `Fx` ukryte, UiAnim stoi na klatce 0 przy `reduce_motion`) – przechodzi przez `gut_cmdln.gd -gdir=res://tests/scenes`. Do `harness testy` trafi po Q-054.
+Zamknięte (kustosz, M3): wszystkie 3 punkty zrobione (testy `tests/scenes/test_ui_blood_motion.gd`).
 
-### Q-053 · od: kustosz (D60, D61, D64) → do: analityk, potem mechanik · 2026-11-02
+### Q-053 · od: kustosz (D60, D61, D64) → do: analityk, potem mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: (1) Analityk: dobrać `resolve.trial_mult` < 2 dla Próby jako jednej waluty (zginie → Krew, przeżyje → Dusze) (D60); sprawdzić dłuższe okno Passy i więcej miejsc na starcie razem z P-021 (fale 12 s) (D61); sprawdzić Złom na starcie 0 vs 6 (D62). (2) Mechanik po wartościach: Próba na jedną walutę, Passa nie rośnie przy złej walucie (D64), zaokrąglanie `nearest` (D63, już w kodzie); poprawić `mechaniki/02`.
 Blokuje: nie (M3 idzie równolegle).
+Zamknięte (kustosz, M3): Analityk – P-021…P-024 (D66), Mechanik – Q-066/Q-056 wdrożone; regresja m0–m3 zielona.
 
-## Zamknięte
+### Q-058 · od: animator (M3) → do: reżyser · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: `tools/art/anim_ds.py` `strip_bytes` – dla kadru węższego niż etykieta (`10 · ×2`, kadr ≤ 11 px) etykiety nachodzą na sąsiednie komórki, a przy kadrze 7 px wychodzą poza obraz (`IndexError` w `text()`); minimalna szerokość komórki ≥ szerokość etykiety. Obejście w M3: ostrze `carve` w kadrze 11×11.
+Po co: taśmy małych animacji w systemie designu. Blokuje: nie.
+Zrobione (reżyser, 2026-11-02): `strip_bytes` – szerokość komórki = max(kadr·k + 12, najdłuższa etykieta + 8), kadr wyśrodkowany w komórce (szerokie kadry bez zmian, `carve` 690×75 jak wcześniej); `text()` pomija piksele poza obrazem. Test w scratchpadzie: kadry 1, 7, 11, 40 px, do 12 klatek – bez wyjątku, etykiety `10 · ×2`…`12 · ×2` nie nachodzą. Nic nie publikowano do systemu designu.
+Zamknięte (kustosz, M3): poprawka `anim_ds.py` zrobiona przez Reżysera (patrz wyżej).
+
+### Q-059 · od: mechanik (M3) → do: projektant-perkow · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: 34 perki w `data/perks/<id>.tres` wg kontraktu M3. Klasa `PerkDef` (`scripts/resources/perk_def.gd`): `id`, `name_key`/`desc_key` (`PERK_<ID>_NAME/_DESC` – wiersze w `strings.csv`), `branch` (hourglass/machines/draftsman/victims/helpers/gamble/junction/pact/capstone), `tier` (1–4; 0 zbieg/Pakt/szczyt), `base_cost`, `requires` (`Array[StringName]`), `requires_any` (Druga Szansa 2), `effects`/`price_effects` (`Array[Dictionary]`, format katalogu `{"type": …}`; `price_effects` tylko Pakty), `icon_id` (`icon_perk_<id>`), `pos: Vector2` (świat 720×700), `shape` (circle/octagon/diamond/pact/capstone), `status` (`implemented` / `waiting_for_effect` + `effect_milestone` "M4"… / `placeholder` – niekupowalny), `note`. Wzory `.tres`: `tests/fixtures/perks/sand_reserve.tres` (stat_mod), `clockwork_heart.tres` (event_hook). **Typy implemented (M3):** `stat_mod`, `add_sand_instant`, `stop_sand_timed`, `flag_set`, `event_hook {event, effect, where?, first_per?}`, `extra_life_minute_once`, `add_blood`, `add_souls`, `add_scrap`. Przykłady: Borrowed Minute `{"type":"extra_life_minute_once","value":60}`; Clockwork Heart `{"type":"event_hook","event":"machine_built","where":{"free":false},"effect":{"type":"add_sand_instant","value":10}}`; Pact of Hours `{"type":"event_hook","event":"victim_died","first_per":"machine","effect":{"type":"stop_sand_timed","duration_s":15}}` + `stat_mod machine_cycle_mult mult 0.85`, cena `stat_mod start_sand add -60`; Pact of Flesh `event_hook victim_died → add_souls 5`, `victim_spared → add_blood 5`, `stat_mod wave_interval_mult mult 0.8`, cena `stat_mod sand_rate_mult mult 1.1`; Pact of the Flock `stat_mod survivor_chance_mult mult 1.5` (czyta Resolve od M3) + `start_with_helper` (planned M6), cena `stat_mod envelope_price_blood_mult mult 1.25` + `stat_mod rings_start add -1`. **Nazwy statów wg `stats.json` / `perki/00` §4** (kamień §6 miał inne): `envelope_price_blood_mult`, `envelope_reroll_uses`, `hand_slots`, `helper_slots_start`, `helper_speed_mult`, `recruit_cost_mult`, `schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`, `backroom_upgrade_price_mult`, `last_chance_uses`, `survivor_chance_mult`; flagi (`flag_set`): `black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover`. Perk, którego stat/flaga nie ma jeszcze czytelnika (M4–M9) albo typ jest `planned` = `waiting_for_effect` (walidator: `implemented` z typem planned = błąd). Quartz Seed – `add_crystal_start {crystal: quartz, count: 1, machines_only: true}` (planned M4). Remembered Drawing – `schematic_goal_met` (planned M5). One Stays – `flag_set helper_carryover` (M6).
+Po co: M3 – Drzewo Blizn (34 węzły), AC „Zakup / BEGIN LIFE 2 / NOT YET IN GAME”.
+Kontrakt: `DB.validate()` (harness `dane`) sprawdza `requires`, typy z katalogu, staty/flagi z rejestru, `*_cap` nietykalne, klucze tekstów. Brak statu/typu → prośba do mnie.
+Blokuje: tak (ekran Drzewa i perki w grze).
+Zrobione (projektant-perkow, M3, 2026-11-02): 34 × `data/perks/<id>.tres` (pozycje = `mockup_pos` z `assets/sprites/scar_tree/node_shapes.json`, kształty circle/octagon/diamond/pact/capstone), 68 wierszy `PERK_*` EN+PL. Status: **implemented 18** (sand_reserve, slow_grains, borrowed_minute, deep_reserve, fifth_slot, scrap_stash, careful_hands, chalk_outline, longer_queue, ripe_sinners, richer_damned, open_door, clockwork_heart, mercy_ledger, prayer_bones, turned_glass, pact_of_hours, pact_of_flesh); **waiting_for_effect 16**: M4 quartz_seed, masters_workshop, chapel_key · M5 torn_corner, remembered_drawing, cheaper_ink · M6 quick_conversion, steady_hand, one_stays, third_hand, pact_of_the_flock (`start_with_helper {class: choice}`) · M8 cheap_envelopes, deeper_pockets, free_reroll, wax_seal · M9 one_more_chance. 4 wolne węzły (D17b): `chalk_outline` (draftsman_1), `ripe_sinners` (victims_2), `prayer_bones` (junction_helpers_gamble), `turned_glass` (junction_gamble_hourglass) – `docs/perki/2026-11-02-wolne-wezly.md`. Harness `all` OK; headless `--bot=bloody --lives=10` z `BT_BOT_PARAMS` `perk_priority` → 5 × `perk_carved`. Nowe statów/efektów nie potrzeba.
+Zamknięte (kustosz, M3): 34 perki w danych (18 `implemented`, 16 `waiting_for_effect`), recenzja M3 AC7 ✅.
+
+### Q-062 · od: mechanik (M3) → do: kustosz · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: (1) `SLOWNIK.md`: akcje `begin_life`, `buy_perk`, `reset_tree`, `open_scar_tree`, `close_scar_tree`, `debug_add_scars`; `kind: meta`; stany `in_life`/`between_lives`; zdarzenia `perk_carved`, `tree_reset`, `scars_changed`, `scar_found`, `borrowed_minute_used`, `effect_triggered`; klasy `PerkDef`, `ScarTreeSystem`; stany węzła `carved`/`open`/`poor`/`locked`; statusy `implemented`/`waiting_for_effect`/`placeholder`; typy efektów M3 (`flag_set`, `event_hook`, `add_blood`, `add_souls`, `add_scrap`); strumienie `scars`, `flavor`; staty M3 (Q-047 + `recruit_cost_mult`, `helper_speed_mult`, `helper_slots_start`, `envelope_price_blood_mult`, `envelope_reroll_uses`, `hand_slots`, `schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`, `backroom_upgrade_price_mult`, `last_chance_uses`) i flagi (`black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover`). (2) Rozjazdy (obowiązuje kod + `perki/00` §4): kamień M3 §6 – `slots_total`/`rings_bonus`/`loot_mult_masked`/`machine_speed_mult`/`add_scrap_start` (już w Q-046), `envelope_blood_cost_mult` → `envelope_price_blood_mult`, `helper_slots` → `helper_slots_start`, `last_chance_per_life` → `last_chance_uses`, `schematic_cost_mult` → `schematic_cost_currency_mult`, `room_build_cost_mult` → `backroom_upgrade_price_mult`, `first_black_safe` → `black_first_safe`; `counter_grace_cost_mult` i `trial_extra_loot_pts` z §6 **nie powstały** (brak w `perki/00`, żaden perk M3 ich nie używa). `perki/00` §6.1: pole `tree_pos: Vector3` → w kodzie `pos: Vector2` (kamień M3 §5), `icon` → `icon_id`, statusy `draft|ready|retired` → `implemented|waiting_for_effect|placeholder`, `design_note` → `note`. `perki/01` §6 premie (pierwsze Trofeum, Próba tier III) vs kamień §5 (`first_survivor`, `no_wrong_currency`, `three_machines`) – w danych kamień (ROBOCZE, D6). Kamień §5: `life.first_bonuses` z polami `when`/`label_key`, bez `scar_tree.reset_cost`/`second_chance_pacts` (reset zawsze darmowy – B3; „2 Pakty” = `requires_any` w danych). (3) DECYZJE „Propozycje”: każdy powód końca życia (także `restarted`) daje Blizny (ROBOCZE).
+Po co: spójność `docs/` po M3.
+Kontrakt: wpisy w `SLOWNIK.md`, poprawki `perki/00` (Projektant) i kamienia (po decyzji).
+Blokuje: nie.
+Zrobione (kustosz, 2026-11-02): `SLOWNIK.md` §14 (akcje, zdarzenia, klasy, stany, typy efektów, staty, flagi, rozjazdy kamienia M3 §6, pola `PerkDef`); (3) propozycja „każdy powód końca życia daje Blizny” – ROBOCZE, bez zmian (brak sprzeciwu; do rozważenia przy teście autora). `perki/00` §6.1 – nazwy pól do poprawy przez Projektanta przy najbliższej edycji (kod wygrywa).
+
+### Q-065 · od: projektant-perkow (M3) → do: kustosz · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: (1) `SLOWNIK.md` – nowe perki: Chalk Outline / Kredowy Obrys `perk.chalk_outline`, Ripe Sinners / Dojrzali Grzesznicy `perk.ripe_sinners`, Prayer Bones / Modlitewne Kości `perk.prayer_bones`, Turned Glass / Odwrócona Klepsydra `perk.turned_glass`; usunąć `draftsman_1`, `victims_2`, `junction_helpers_gamble`, `junction_gamble_hourglass` z dokumentów (kamień M3, `grafika/04_assety.md`, `perki/maszyny_i_ofiary.md`). (2) `perki/01` §2.3/§2.4/§3/§8 – zaktualizowałem tabele; do usunięcia zdania „gałąź ma 3 perki do czasu zamiennika” i punkt „Do zrobienia”. (3) `perki/00` §6.1 i `perki/02`: ścieżka `data/machine_tree/` → `data/upgrade_nodes/`; pola `tree_pos`/`icon`/`design_note` → `pos`/`icon_id`/`note` (Q-062).
+Po co: spójność `docs/` po M3.
+Kontrakt: nazwy jak wyżej (EN na ekranie).
+Blokuje: nie.
+Zrobione (kustosz, 2026-11-02): (1) `SLOWNIK.md` §14 – 4 nowe perki i zakaz nazw roboczych węzłów; (2) `perki/01` zaktualizowane przez Projektanta; (3) `perki/00` §6.1 / `perki/02` ścieżka `data/upgrade_nodes/` i pola `pos`/`icon_id`/`note` – Projektant przy najbliższej edycji.
+
+### Q-071 · od: mechanik (D66) → do: kustosz, projektant-perkow · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: (1) Ucho z Kaplicy po D66 (okno Passy 8 s): kod/dane = `stat_mod streak_window_s add −1` (`perki/maszyny_i_ofiary.md`) → 7 s; opisy „Passa spada po 3 s zamiast 4” (`mechaniki/08` §… tabela Kaplicy, `perki/03` tabela – „`streak_window_s` 3.0”) i `perki/00` §4 (`streak_window_s` default 4.0, zakres 2–6; rejestr ma 8, 2–10) – ujednolicić: −1 s (7 s) czy proporcjonalnie (−25% → 6 s)? Robocze: −1 s. Rejestr max 10 wystarcza w obu wariantach (kara skraca). (2) Kustosz: `balans.md` (Próba ×2 → ×1,15 w tabeli łupu, Passa okno 4 → 8 s, „fala 2 co 15 s = 8 ofiar/min” → 12 s = 10 ofiar/min), `KONCEPT.md` (Próba). (3) `mechaniki/05` §2.2/§2.3: Tłum/Sito poziom 0 = 12 s (D66), poziomy 1–4 dalej 13/11/9/7 s i 16–19 s (O2) – Tłum 1 (13 s) jest teraz wolniejszy od bazy; decyzja autora przed M7 (przeskalować względem 12 s?).
+Po co: spójność po D66.
+Kontrakt: `stats.json` bez zmian w wariancie −1 s.
+Blokuje: nie (M7/M8).
+Zrobione (kustosz, 2026-11-02): decyzja autora **D74** (Ucho: okno Passy −25% → 6 s przy 8 s); `balans.md` (Próba ×1,15, Passa 8 s, fala 12 s = 10 ofiar/min), `KONCEPT.md` (Próba) zaktualizowane; kamień M4 – Ucho skorygowane. Dalej: **Q-080** (Mechanik, poziomy Tłumu 12 s, M7) i **Q-081** (Projektant, tekst i dane Ucha, M4).
+
+### ~~Q-074~~ ZAMKNIĘTA 2026-11-02 · od: projektant-perkow (rename Quick Conversion → Quick Recruit) → do: mechanik · 2026-11-02
+**Zamknięcie (mechanik):** `Meta.PERK_ALIASES` + `_apply_perk_aliases` w `Meta.migrate` (każde wczytanie, idempotentne, bez duplikatów; `perks_paid` – większa cena), testy `test_meta_migration.gd` (3 nowe); probe `m3_screens_probe.gd:12`; `mechaniki/01|06|07|12` i `stats.json` → „Quick Recruit”.
+Potrzeba: (1) migracja zapisu: `Meta.perks_owned` (i ewentualnie liczniki/kolejność wyrytych, `perks_order` itp.) – mapować `quick_conversion` → `quick_recruit` przy wczytaniu (`Save`/`Meta` migracja). (2) `tests/scenes/m3_screens_probe.gd:12` – `&"quick_conversion"` → `&"quick_recruit"` (folder wspólny z Grafikiem). (3) `docs/mechaniki/01` (tabela kosztów), `06` §rekrutacja i tabela statów, `07` §modyfikatory, `12` (Pokutnik) – „Quick Conversion” → „Quick Recruit”. (4) `data/stats.json` `recruit_cost_mult.note` – „Quick Conversion ×0.8” → „Quick Recruit ×0.8”.
+Po co: perk przemianowany (D32 – bez „Conversion/Nawrócenie”); stary zapis z wyrytym perkiem straciłby go bez mapowania.
+Kontrakt: id `quick_recruit`; klucze `PERK_QUICK_RECRUIT_NAME/_DESC`.
+Blokuje: nie (zapisy testowe).
+Zamknięte wcześniej (mechanik); przeniesione do archiwum zamkniętych przez kustosza.
+
+### Q-076 · od: projektant-perkow (rename) → do: kustosz · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: zapisać decyzję autora 2026-11-02 w `DECYZJE.md` (perk `quick_conversion` → `quick_recruit`, EN QUICK RECRUIT, PL SZYBKA REKRUTACJA; PL Longer Queue „DŁUŻSZA KOLEJKA” → „DŁUŻSZY ZSYP”); poprawić `DECYZJE.md:380` („perk „Quick Conversion””), `kamienie_milowe/M3` (tabela, `quick_conversion`), `M6` (AC „Quick Conversion (0:12)”), `SLOWNIK.md` (id perka i PL Longer Queue, jeśli są). Q-072 zamknięta (Open Door 10,2 s).
+Blokuje: nie.
+Zrobione (kustosz, 2026-11-02): D75 w `DECYZJE.md` (§2.21, §3 wiersz „Nawrócenie” poprawiony); `kamienie_milowe/M3` (tabela: `quick_recruit`) i `M6` (AC: Quick Recruit 0:12) poprawione jako korekta spójności; `SLOWNIK` §14 i §11. PL Longer Queue „Dłuższy Zsyp” – wdrożone (Q-075).
+
+### Q-079 · od: mechanik (M3, P-025/P-026 zatwierdzone 2026-11-02) → do: kustosz, projektant-perkow, analityk · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: wdrożone w danych i kodzie: (1) `life.scars_per_minute` 1.0 → **2.0** do M9 (notka w `balance.json` i `mechaniki/00` §10: w M9 wraca 1.0 + Lata × 0,5); (2) piasek z perków na `victim_died` liczy się do `kill_bonus_cap_s_per_min` – `Hourglass.add_kill_sand`, `balance.json → hourglass.kill_capped_events ["victim_died"]`, param `kill_capped?` w `add_sand_instant` (`effects_catalog.json`), `kill_bonus_capped {source, requested_s}`. **Kustosz:** P-025, P-026 → `DECYZJE.md` sekcja 2 (+ sekcja 3: wzór Blizn D6 „minuty × 1” → ×2 do M9; C3 obejmuje piasek z perków za zabójstwo), `balans.md`. **Projektant:** `note` w `data/perks/turned_glass.tres` („Poza limitem kill_bonus_cap…”) i opis w `perki/01` – teraz w limicie; danych efektu zmieniać nie trzeba. **Analityk:** regresja `m3_blizny`/`m3_profile` i alarm „nieskończone życie” dla Turned Glass + Open Door + Pact of Flesh (dźwignia `hourglass.kill_capped_events=[]` = stan sprzed P-026).
+Po co: spójność kanonu i opisów z kodem; potwierdzenie P-025/P-026 symulacją.
+Blokuje: nie.
+Zrobione (analityk, 2026-11-02): regresja `m3_blizny`/`m3_profile` (i m0–m2) zielona; stres Turned Glass + Open Door + Pact of Flesh (`m3/m3_turned_glass_stres`, 480 żyć): z limitem okno 60 s z dochodem ≥ odpływ 0/240 (maks. −0,75 s/s), `hourglass.kill_capped_events=[]` 52/240 (maks. +0,30 s/s) – alarm zamknięty; P-025 tempo perków po 10 życiach min 7. Wpisy: `sim/KATALOG.md`, `sim/stan_silnika.json` (`m3-final`), `docs/balans/LOG.md`.
+Zrobione (kustosz, 2026-11-02): P-025/P-026 → **D69/D70** (`DECYZJE.md` §2.21, §3), `balans.md` §6, `KONCEPT.md`; Projektant: `perki/01` §2.6 już opisuje Turned Glass w limicie (D70); `note` w `turned_glass.tres` bez starego zdania „Poza limitem” (sprawdzone); Analityk: regresja zielona (patrz wyżej).
+
+### Q-077 · od: analityk (M3) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: **błąd** – drugi `event_hook` na tym samym sygnale `EventBus` się nie podłącza. `EffectSystem.add_hook` łączy `_on_hook.bind(h)`; Godot 4.7 uznaje callables z `bind` tej samej metody za równe (`ERROR: Signal 'victim_died' is already connected to given callable 'RefCounted(EffectSystem)::_on_hook'`, `effect_system.gd:142`). Dowód (seed 1, bot `trial`, `--meta` z perkami): `[pact_of_flesh, pact_of_hours]` → `effect_triggered` tylko od Flesh; `[pact_of_hours, turned_glass]` → tylko od Hours. Dotyczy dziś trzech perków na `victim_died` (Turned Glass, Pact of Flesh, Pact of Hours) – w `konto-pozne` Pact of Hours nie zatrzymuje piasku. Propozycja: jeden handler na sygnał (słownik `event → [hooki]`) albo `CONNECT_REFERENCE_COUNTED`/osobny obiekt na hook; test GUT: dwa hooki na tym samym zdarzeniu → oba `effect_triggered`.
+Po co: Pakty i zbiegi (M3), każdy przyszły hook (Kajdany M9, karty M8); regresja `m3_profile` (konto-pozne).
+Kontrakt: każdy hook z `perks_owned` daje `effect_triggered {source}` niezależnie od kolejności; brak `ERROR` na stderr runnera.
+Blokuje: nie (pomiar pojedynczych perków działa; kombinacje Paktów niemierzalne).
+Zrobione (mechanik, 2026-11-02): `EffectSystem` – jedno podłączenie na sygnał (`_handlers`, `_on_event.bind(event)`), hooki zdarzenia wykonywane z listy `hooks` posortowanej po źródle (`perk:<id>`, stabilnie) – kolejność niezależna od `perks_owned`; ostatni hook zdarzenia rozłącza sygnał. Ten sam ukryty błąd usunięty w `TutorialSystem` (wpisy per zdarzenie) i `LifeSystem` (`scar_sources` per zdarzenie). Testy: `test_effect_perks.gd` – `test_two_hooks_same_event_both_fire`, `test_hook_order_independent_of_perks_owned`, `test_remove_one_hook_keeps_other`. Runner `konto-pozne` seed 1000: `effect_triggered` od Flesh i Hours, zero `ERROR` na stderr. Opis: `API.md` §EffectSystem, `ARCHITEKTURA.md`.
+
+### Q-078 · od: analityk (M3) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: nadpisanie w pamięci liczb w efektach perków, np. `--override-def=perks/turned_glass.effects=[…value: 3…]` – runner przyjmuje i wypisuje w `def_overrides`, ale życie się nie zmienia (seed 1000, bot `trial`: 373 s przy 5 i przy 3). Potrzebna ścieżka do wartości efektu (np. `perks/<id>.effects.0.effect.value` albo `effects` stosowane po override) + ścieżka `balance` dla statów `valuation_mult` / `valuation_mult_masked` (sweep bez perka).
+Po co: weryfikacja P-026 (Turned Glass) i P-027 (Ripe Sinners) symulacją zamiast papieru; sweep wartości perków (perki/01 §9).
+Kontrakt: wynik życia zmienia się z nadpisaniem; `data/` bez zmian (hash).
+Blokuje: nie.
+Zrobione (mechanik, 2026-11-02): przyczyna – JSON z CLI daje `Array` bez typu, a `PerkDef.effects` to `Array[Dictionary]`; Godot po cichu odrzucał `set`, `try_override_def` zwracał OK. Teraz `DB.set_def_field`: lista typowana przepisywana do typu (zły element = błąd), weryfikacja po `set` (pole nie przyjęło = błąd, kod wyjścia 2), ścieżka do wnętrza pola `perks/<id>.effects.<i>.effect.value=v` (indeks/klucz musi istnieć). Nadpisanie działa od najbliższego `start_life`. Wycena bez perka: `victims.valuation_mult` / `victims.valuation_mult_masked` w `balance.json` (1.0, pole `balance` w `stats.json`). Sprawdzone: seed 1000, bot `trial`, `[turned_glass, pact_of_hours]` – `value` 5 → 5660 ticków, 0 → 2940; `data/` bez zmian (md5 w teście). Testy: `test_override_def.gd` (3 nowe), `test_effect_perks.gd::test_override_def_effects_applies_on_life_start`. Opis: `symulacja.md` (`--override-def`, dźwignie M3).
+
+### Q-075 · od: projektant-perkow (rename) → do: analityk · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: `sim/boty/duszny.json:42` i `sim/profile_meta/konto-pozne.json:21,49` mają `quick_conversion` → `quick_recruit`.
+Po co: bot/profil z nieistniejącym id perka nie kupi go / profil nie załaduje perka.
+Blokuje: nie.
+Zrobione (analityk, 2026-11-02): `quick_recruit` w `sim/boty/duszny.json` i `sim/profile_meta/konto-pozne.json` (`perks_owned` + `perks_paid`); regresja po rename zielona.
+
+### Q-064 · od: projektant-perkow (M3) → do: analityk · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: (1) `perk_priority` w `sim/boty/{krwawy,duszny,pol-na-pol,proba}.json` – bez niego boty nic nie kupują (sprawdzone przez `BT_BOT_PARAMS`). Propozycja krwawy: sand_reserve, longer_queue, fifth_slot, chalk_outline, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, richer_damned, deep_reserve, open_door, careful_hands, clockwork_heart, turned_glass; duszny: jw. z prayer_bones i mercy_ledger zamiast turned_glass. (2) Symulacja 4 zamienników D17b (nadpisanie `perks_owned`): Chalk Outline (−10% piasku budowy), Ripe Sinners (`valuation_mult` ×1.1 – czy nie przyćmiewa Richer Damned III), Prayer Bones (+10 pkt Prób), **Turned Glass** (+0:05 za śmierć w Próbie, poza `kill_bonus_cap` – alarm „nieskończone życie” z Pact of Flesh + Open Door + bot `proba`). (3) Uwaga z przebiegu seed 1, bloody, 10 żyć: 3–5 Blizn/życie (życie ≈ 224 s) – 5 perków po 10 życiach (cel `perki/01` §9: ≥ 7) – do wzoru Blizn (D6).
+Po co: regresja `m3_blizny`, raport „życie +X%” dla 34 perków.
+Kontrakt: `sim/boty/*.json → perk_priority`; wynik w `docs/balans/LOG.md`.
+Blokuje: nie.
+Zrobione (analityk, M3): (1) `perk_priority` wg propozycji + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). (2) A/B 18 perków `implemented` × 4 boty × 30 seedów (`sim/wyniki/2026-11-02-m3-perki-wartosc/`): Chalk Outline +1–2% życia; **Ripe Sinners ×1,1 = +1% łupu** (zaokrąglenie do 5 zjada ×1,1 – nie przyćmiewa Richer Damned +12%; P-027 ×1,15); Prayer Bones 0% życia (bot proba −2%); **Turned Glass** sam: proba ×1,71 życia (< 1,8), z Open Door + Pact of Flesh: okno 60 s z dochodem ≥ odpływ w 32/60 żyć (maks. +0,30 s/s) – alarm „nieskończone życie” (P-026); życie skończone (maks. 519 s). (3) Tempo: przy 1/min 5–6 perków po 10 życiach (cel ≥ 7) → P-025 `scars_per_minute` 2 → 7–8 (zweryfikowane seedy 2000–2029).
+
+### Q-061 · od: mechanik (M3) → do: analityk · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: (1) profile botów strategii: pole `perk_priority: [id…]` w `sim/boty/<profil>.json` – `BotBase.on_life_settled` (runner woła po każdym życiu) kupuje po kolei, przy `no_scars` oszczędza na następny z listy; bez pola bot nic nie kupuje. (2) Runner: życia przez `begin_life`, `lives[].perks_bought`, `lives[].scars_left`; `--meta` z `perks_owned` działa (perk bez `.tres` – ostrzeżenie, pominięty). (3) Dźwignie D6: `life.scars_per_minute`, `life.scars_per_year`, `life.first_bonuses` (`when` – zakresy pól summary), `scar_tree.price_step_per_perk`, `--override-def=perks/<id>.base_cost`, `run.scrap_start` (Q-056 p. 2). (4) Zdarzenia do metryk: `perk_carved`, `tree_reset`, `scars_changed {source}`, `scar_found`, `borrowed_minute_used`, `effect_triggered`, `life_started.perks`, `life_settled` (`scars_time`, `scars_bonus`, `first_bonuses`, `time_s`, `wrong_currency`, `victims_processed`, `trials_won`) – `symulacja.md` §8, `mechaniki/00` §7.
+Po co: regresja `m3_blizny`, profile `konto-srednie`/`konto-pozne`, propozycja wzoru Blizn (D6).
+Kontrakt: jak wyżej; perki z `data/perks/` dopiero po Projektancie (Q-059).
+Blokuje: nie.
+Zrobione (analityk, M3): `perk_priority` w 4 profilach (`sim/boty/*.json`), metryki M3 w `tools/sim/metrics.py` (`scars_per_life`, `scars_time/bonus/found`, `bonus_share`, `perks_after`, `perks_bought_per_life`, `rescues_per_life`, `effect_triggers`, `perk_sand_s`; sesja: `lives_without_purchase`, `power_jump`, `perks_final`, `first_purchase_life`), `sim_run.py` (`perki:` – warianty `perks_owned` na tych samych seedach, `grupuj_po_zyciu`, kontrola per `zycie`), profile `konto-srednie`/`konto-pozne`, regresja `m3_blizny` + `m3_profile` zielone, propozycja wzoru Blizn P-025. Znalezione: Q-077 (drugi hook na tym samym zdarzeniu się nie podłącza), Q-078 (nadpisanie wartości efektu perka).
+
+### Q-073 · od: projektant-perkow (decyzja autora 2026-11-02: Quick Conversion → Quick Recruit) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: przemianować ikonę perka: id `icon_perk_quick_conversion` → `icon_perk_quick_recruit` w `data/assets.json` (id, `file`, `source`), plik `assets/sprites/scar_tree/icons/icon_perk_quick_conversion.png` (+ `.import`) → `icon_perk_quick_recruit.png`, źródło `art/src/icon_perk_quick_conversion.json` (pola `id`, `out`), klucz `quick_conversion` w `assets/sprites/scar_tree/node_shapes.json` → `quick_recruit`, `art/scar_tree/gen_scar_tree.py` (`"e1": "quick_conversion"`), `docs/grafika/ds_snapshot.json`, makieta `ScreenScarTree.html` (`'Quick Conversion'`, „Converting a Survivor…”) i system designu.
+Po co: perk ma już id `quick_recruit` (`data/perks/quick_recruit.tres`); `icon_id` tymczasowo = `icon_perk_quick_conversion`, żeby gra nie pokazała placeholdera. `node_shapes.json` – ekran trafia w węzeł przez fallback po `mockup_pos` (303, 383), więc działa, ale klucz powinien być zgodny.
+Kontrakt: po przemianowaniu Grafik (albo Projektant na sygnał) ustawia `icon_id = &"icon_perk_quick_recruit"` w `data/perks/quick_recruit.tres`; grafika bez zmian.
+Blokuje: nie.
+Zrobione (grafik, 2026-11-02): id `icon_perk_quick_recruit` w `data/assets.json` (id, `file`, `source`), PNG + `.import` (ten sam uid, reimport), `art/src/icon_perk_quick_recruit.json`, klucz `quick_recruit` w `node_shapes.json` i `gen_scar_tree.py`, `icon_id` w `data/perks/quick_recruit.tres` (za zgodą Reżysera), makieta `ScreenScarTree` lokalnie i w systemie designu v133 („Quick Recruit” / „Recruiting a Survivor…”), `ds_snapshot`. Zostaje dla Projektanta: dopisek „(tymczasowo `icon_perk_quick_conversion` – Q-073)” w `perki/01_drzewo_blizn.md`.
+
+### Q-069 · od: grafik (M3, przegląd zasady 12) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: przerysować demona za Ladą (`docs/grafika/assets/Characters/demon-counter-{centre,left,right,pleased}.png`, 74×80 ×3, w systemie `Characters/`) według wybranego wariantu portretu – obecny ma białą porcelanową twarz z czerwonymi kreskami na policzkach i czerwone oczy (ten sam problem co stary portret, zasada 12).
+Po co: Lada w grze (M4) – bez znaków „Piły”.
+Kontrakt: te same nazwy plików i kadr 74×80; system designu (Characters) razem z grą.
+Blokuje: M4 (Lada), po wyborze wariantu A/B przez autora.
+Zrobione (grafik, 2026-11-02): demon za Ladą wg wariantu A portretu (rogi `bone`/`bone-shade`, twarz `flesh`/`flesh-dark`, znamię-klepsydra `scab`, skośne brwi, oczodoły `void` ze źrenicą `bone` przesuniętą w left/right, kły `bone`; `pleased` – zmrużone oczy, szerszy uśmiech; kołnierz `scab`, szata `void-2`). Generator `art/counter/gen_demon_counter.py` → `art/src/demon_counter_*.json` → `docs/grafika/assets/Characters/demon-counter-*.png` (74×80). System designu v133: `Characters/demon-counter-*.png`, `ScreenDemonCounter`, `Characters/README`; lokalna makieta `ScreenDemonCounter.html` też. W grze jeszcze nie ma (M4 dopisze wpisy w `assets.json`). Placeholder – jeśli autor wybierze B, przerysować wg `demon_portrait_vB.json`.
+Zrobione (grafik, 2026-11-02, po wyborze autora): wariant B wdrożony – portret, `demon_avatar_talk` i demon za Ladą (`gen_demon_counter.py` przepisany na kozi demon: żelazne rogi, uszy, puste oczodoły ze strugami piasku `bone-shade`, bródka, płaszcz `void-2` z zapinką); system designu v135–136; `art/src/demon_portrait_vB.json` usunięty (scalony w `demon_portrait.json`).
+
+### Q-072 · od: mechanik (D66) → do: projektant-perkow · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: `PERK_OPEN_DOOR_DESC` podaje „every 12.75 s instead of 15 s” / „co 12,75 s zamiast 15 s” – po D66 baza 12 s; `wave_interval_mult` 0.85 → 10.2 s. Najlepiej bez sekund bazowych w tekście („Waves fall 15% faster”) albo nowe liczby.
+Po co: F9 – liczby w opisie = kod.
+Blokuje: nie.
+Zrobione (projektant-perkow, 2026-11-02): `PERK_OPEN_DOOR_DESC` EN „Waves fall 15% faster: every 10.2 s instead of 12 s.” / PL „Fale spadają 15% szybciej: co 10,2 s zamiast 12 s.”; `perki/01` §2 (Ofiary IV) i `perki/maszyny_i_ofiary.md` – 12 s → 10,2 s (D66). Dane `.tres` bez zmian (0.85).
+
+### Q-056 · od: analityk (strojenie po M2, Q-053 p. 1) → do: mechanik (po decyzji autora o P-021/P-022/P-023) · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3, D66)
+Potrzeba: (1) Po zatwierdzeniu: `data/balance.json` `resolve.trial_mult` 2.0 → **1.15** (P-022), `streak.window_s` 4 → **8** (P-023), `chute.wave_interval_s` 15 → **12** (P-021) + te same wartości w `data/stats.json` jako `default` (`trial_loot_mult` 1.15, `streak_window_s` 8, `wave_interval_s` 12 – `DB._validate_stats` pilnuje zgodności). Zakresy: `trial_loot_mult` 1,0–3,0 zostaje; `streak_window_s` max 10 wystarcza dla bazy 8, ale sprawdź Ucho z Kaplicy (M8, „3.0”) – jeśli to +3 s, potrzeba max ≥ 11. (2) `scrap_start` bez ścieżki `balance` – dodaj `run.scrap_start: 0` w `balance.json` i pole `balance` w `stats.json`, żeby `--override` działał (sweep 0/3/6 po M5, P-024). (3) `mechaniki/02` §2.2 (Próba ×1,15 jedna waluta), §2.4 (okno 8 s).
+Po co: D60, D61, D62; liczby zweryfikowane drugą symulacją na nowych seedach (`sim/wyniki/2026-11-02-strojenie-m2-weryfikacja/`, regresja `…-strojenie-m2-regresja-kombinacja/` – 0 alarmów).
+Kontrakt: tylko dane, bez zmian kodu (Próba już liczy `_kill`/`_spare` × `trial_loot_mult` na jedną walutę – sprawdzone w `resolve_system.gd` na 34ac347); po wdrożeniu Analityk puszcza regresję `m2_posadzka`.
+Blokuje: nie. (Informacyjnie: drzewo robocze M3 przez chwilę nie startowało życia – `run.gd:84` – minęło; regresję strojenia puściłem w czystym worktree 34ac347.)
+Część (2) zrobiona (mechanik, M3): `balance.json → run.scrap_start: 0` + `stats.json scrap_start.balance = run.scrap_start` – `--override=run.scrap_start=6` działa (wartość bez zmian). (1) i (3) czekają na decyzję autora o P-021/P-022/P-023 (Reżyser zakazał zmiany baz w M3).
+Zrobione (mechanik, 2026-11-02, D66): (1) `balance.json` `resolve.trial_mult` 1.15, `streak.window_s` 8, `chute.wave_interval_s` 12 + `stats.json` `default` 1.15 / 8 / 12 (note: „zatwierdzone przez autora 2026-11-02 (D66, P-02x), robocze do M13”; zakresy bez zmian). Ucho z Kaplicy = `stat_mod streak_window_s add −1` (`perki/maszyny_i_ofiary.md`, test) – kara skraca okno (8 → 7 s), więc max 10 wystarcza; rozjazd opisów „3 s zamiast 4” → Q-071. (3) `mechaniki/02` (§2.3, §2.4, wzór, staty, kod, testy), `03` §1/§10, `05` §1/§2.1–2.3/§10, `API.md` (`NEXT WAVE 0:12`); `MACHINE_KEY_CHEST_DESC` ×1.15. Testy GUT biorą wartości z danych (`test_chute_system` `_interval_s()`, `test_streak_system` `_window_s()`, `test_resolve_system` `trial_mult` z danych + `--override` 2.0 → 20); `test_headless_life` – determinizm: kolejka dymków demona (carried, Q-034b) czyszczona między przejściami (stan wejścia). GUT 239/239, harness `all` OK.
+
+### Q-066 · od: kustosz (D66) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: wdrożyć D66: `resolve.trial_mult` 1,15 (+ `stats.json` `trial_loot_mult.default`), `streak.window_s` 8 (+ `streak_window_s.default`), `chute.wave_interval_s` 12; ujednolicić `mechaniki/02` (K1, K2, §2.3), `mechaniki/05` §2.1, `balans.md`, `KONCEPT` (Próba). Dołączyć do Q-053.
+Po co: zatwierdzone strojenie M2 (wartości ROBOCZE).
+Kontrakt: `data/balance.json`, `data/stats.json`; testy GUT na nowe domyślne.
+Blokuje: nie.
+Zrobione (mechanik): jak Q-056 (dane, `mechaniki/02|03|05`, `API.md`, testy). `balans.md` i `KONCEPT.md` (Próba ×1,15, okno 8 s, fala 12 s) – pliki Kustosza → Q-071 p. 2.
+
+### Q-068 · od: recenzent (M3, uwaga 2) → do: projektant perków · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: zmienić PL `PERK_QUICK_CONVERSION_NAME` w `locale/strings.csv` – „SZYBKIE NAWRÓCENIE” jest zakazane (D32, SLOWNIK §11); proponowane **„SZYBKA REKRUTACJA”** (lub zgodnie ze SLOWNIK: Ocaleni/Chór/pomocnicy); sprawdzić też opis perka i EN `QUICK CONVERSION`.
+Po co: nazwy przestarzałe ze starego konceptu.
+Kontrakt: wiersze `PERK_*` w `locale/strings.csv`.
+Blokuje: nie.
+Wynik: PL `PERK_QUICK_CONVERSION_NAME` = „SZYBKA REKRUTACJA”; opis PL („Rekrutacja Ocalonego…”) bez zmian – poprawny. EN `QUICK CONVERSION` i id `quick_conversion` zostają (nazwa z kanonu perki/01, rename = decyzja autora). Przegląd `PERK_*` i `docs/perki/`: innych nazw zakazanych brak (Gniazdo jako licznik i Longer Queue = kanon D17). Harness `dane` OK.
+
+### Q-067 · od: recenzent (M3) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: przeprojektować demona (portret + `demon_avatar`) tak, by nie przypominał lalki z „Piły” (CLAUDE.md, „Treści”); przygotować warianty do wyboru przez autora (D68). Recenzja: `docs/recenzje/M3.md`.
+Po co: zasada „bez znaków Piły”.
+Kontrakt: `data/assets.json` (te same `id`), 17 tokenów; Animator – ponowne klatki `demon_avatar_talk` po wybranym wariancie.
+Blokuje: nie (decyzja wariantu u autora).
+Zrobione (Grafik): wariant A (rogaty demon czasu, twarz `flesh`/`flesh-dark`, znamię-klepsydra `scab`, bez białej twarzy i czerwonych policzków) wdrożony w grze (`demon_portrait`, `demon_avatar_talk` przebudowany `anim.py build`) i w systemie designu (v132: `GRIDS.demon`, `Characters/demon.svg`, `Animations/demon_avatar/`); wariant B w `art/src/demon_portrait_vB.json`; porównanie `art/previews/demon_redesign.png`. Status `placeholder` – wybór A/B u autora. Dalej: Q-069 (demon za Ladą).
+
+
+### Q-063 · od: projektant-perkow (M3) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: 4 ikony 24×24 dla zamienników wolnych węzłów (D17b) – nowe id `missing` w `data/assets.json`: `icon_perk_chalk_outline` (kreda/obrys Maszyny na posadzce, gałąź Kreślarz, `bone-shade`), `icon_perk_ripe_sinners` (nabrzmiały worek/ofiara, Ofiary, `blood`), `icon_perk_prayer_bones` (kości z różańcem, zbieg Pomocnicy+Hazard: `grace` + `bone`), `icon_perk_turned_glass` (odwrócona klepsydra z kroplą krwi, zbieg Hazard+Klepsydra: `bone` + `flesh`). Do czasu rysunku można skopiować tymczasowe `icon_perk_draftsman_1`, `_victims_2`, `_junction_helpers_gamble`, `_junction_gamble_hourglass` pod nowe id (status `placeholder`) i usunąć stare 4 wpisy. W `node_shapes.json` / `gen_scar_tree.py` klucze węzłów `draftsman_1` → `chalk_outline`, `victims_2` → `ripe_sinners`, `junction_helpers_gamble` → `prayer_bones`, `junction_gamble_hourglass` → `turned_glass` (perki mają `icon_id = icon_perk_<perk_id>`, `pos` = `mockup_pos`). Makieta/system designu: nazwy węzłów.
+Po co: `ScreenScarTree` – 34 węzły z ikonami (AC M3).
+Kontrakt: id jak wyżej; `PerkDef.icon_id`.
+Blokuje: nie (ikona `missing` = placeholder w UI).
+Zrobione (grafik, M3 faza B): 4 ikony (`icon_perk_chalk_outline`, `_ripe_sinners`, `_prayer_bones`, `_turned_glass`) prymitywami `ICON24` (`art/scar_tree/export_mockup.js`, status `placeholder` do akceptacji autora); `node_shapes.json`/`gen_scar_tree.py` z nowymi kluczami; stare id i pliki (`draftsman_1`, `victims_2`, `junction_*`) usunięte; system designu v131: `ScreenScarTree` z nazwami i ikonami zamienników.
+
+### Q-060 · od: mechanik (M3) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: kontrakt UI M3 w `docs/mechaniki/API.md`: §2 akcje między życiami (`begin_life`, `open_scar_tree`/`close_scar_tree` – `screen_opened/closed {id: scar_tree}`, bez pauzy; `buy_perk {perk}` z `preview` = dane tooltipa; `reset_tree` z `preview {count, refund}`), §4.4 `snapshot().scar_tree` (`scars`, `perks_count`/`perks_max`, `refund`, `nodes[]` ze `state` carved/open/poor/locked, `price`, `base_cost`, `carved_count`, `waiting` → `NOT YET IN GAME`, `requires[{perk, carved}]`, `pos`, `shape`, `icon_id`), §4.5 `summary` (= `life_settled`: `scar_rows[{id, label_key, args, scars}]` gotowe wiersze „Where the scars came from”, `scars_total`, `scars_before`/`scars_after`, `time_s`, kafle `kills`/`spared`/`survivors`/`machines_built`, `demon_key`, `years` 0 → wiersz `YEARS` ukryty). Zdarzenia: `perk_carved` (rana dorasta + błysk), `tree_reset`, `scars_changed`, `scar_found {amount, source, machine?}` → `scar_pop` nad Maszyną/klepsydrą (bez licznika), `borrowed_minute_used`, `tutorial_shown {target: life_summary|scar_tree}`. `GameAPI.state` (`in_life`/`between_lives`), `GameAPI.between_screen`. Teksty systemowe dodane: `ACTION_*` (M3), `WHY_*`, `SCARS_*`, `DEMON_DEATH_1..5`, `DEMON_BORROWED_MINUTE`, `TUT_FIRST_SUMMARY/SCAR_TREE/PERK/SCAR_FOUND`. **`scripts/main/main.gd` nadal startuje nowe życie automatycznie po `life_settled`** – zastąp to `ScreenRouter.show(&"life_summary", summary)` i przyciskiem `BEGIN LIFE` → `decide(begin_life)` (F6/F7 już dopisane). Q-049: przepnij stałe UI na `ui.falling_label_s`, `ui.walk_step_s`, `ui.stain_spread_px`.
+Po co: `ScreenLifeSummary`, `ScreenScarTree`, `scar_pop` (M3 §8).
+Kontrakt: UI tylko czyta snapshot/zdarzenia i woła `decide`; nie pisze do `Meta`.
+Blokuje: nie (logika gotowa).
+Zrobione (grafik, M3 faza B): `scenes/screens/life_summary/` + `scar_tree/` (skrypty `life_summary_screen.gd`, `scar_tree_screen.gd`, `perk_tooltip.gd`, `scar_line.gd`, `hourglass_rain.gd`, `scar_pop.gd`), UI tylko snapshot + `decide`; `main.gd` – minimalnie: rejestr 2 ekranów, `life_settled` → `life_summary`, `screen_opened/closed {scar_tree}` → router, `life_started` zdejmuje ekrany (zamiast auto-restartu); Q-049: `wall_view.gd`/`floor_view.gd` czytają `ui.falling_label_s`, `ui.walk_step_s`, `ui.stain_spread_px`. Spec: `docs/grafika/ekrany/life_summary.md`, `scar_tree.md`.
+
+### Q-057 · od: animator (M3) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: `docs/grafika/05_animacje.md` – dopisać animacje M3: `hourglass_rain/tumble_*` (6× 4 kl., 12 fps, pętla, 4/3/2 tiki), `scar_tree/carve` (10 kroków, 40 fps, 0,5 s, hit 9), `carve_flash_<kształt>` (6× 3 kl., 12 fps, hit 0), `scar_pop` (4 kl., 12 fps), `seam_burst`(+`_reduced`, 6 kl., hit 1); przy podpinaniu (faza B): błysk = `carve_flash_<shape><r>` wg `node_shapes.json`, odtwarzany na `hit` animacji `carve`; po końcu akcji nakładkę/pop ukryć.
+Po co: katalog animacji = kanon liczb. Kontrakt: liczby jak w `data/assets.json` (kategoria Animacje). Blokuje: nie.
+Zrobione (grafik, M3 faza B): `05_animacje.md` §10 – tabela taśm M3 (kadry, klatki, fps, tiki, hit) + podłączenie: `HourglassRain` (tumble ×6), `ScarTreeScreen` (`carve` = 10 skoków `ScarLine.progress` + ostrze, `carve_flash_<kształt><r>` na hit, `seam_burst`/`_reduced` na `tree_reset`), `ScarPop` (`scar_pop` na `scar_found`).
+
+### Q-029 · od: projektant-perkow (M1) → do: mechanik · 2026-10-31 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: wpisy `planned` w `data/effects_catalog.json` dla typów z `perki/00` §5.1 bez wpisu (kolumna „Id w katalogu”, „–”): `flag_set {flag, value}` (M3), `event_hook {event, effect, condition?, cooldown_s?}` (M3), ogólny `once_per_life {event, effect, uses}` (M3, jeśli nie wystarczy `extra_life_minute_once`), `add_scrap_start {value}` (M3), `add_crystal_start {crystal, machines_only}` (M4), `start_with_helper {class}` (M6), `add_blood`/`add_souls`/`add_scrap`/`add_crystal {value}` (M8), `add_years {value}` (M7/M8), parametr `charges` w `stat_mod` + `event_filter` (M8), `delayed {delay_s, effect}` (M8 – Demon's Loan jako dane, nie specjalny kod `pact:demons_loan`), `set {stat, value}` (M8/M9). Do rozważenia: `stop_sand_timed` już w M3 (Pact of Hours w Drzewie Blizn; `Hourglass.stop_for_ticks` jest od M1) – inaczej Pakt `waiting_for_effect` do M8.
+Przypisanie (Kustosz, zamknięcie M1): M3 (`flag_set`, `event_hook`, `once_per_life`, `add_scrap_start`, `stop_sand_timed` dla Pact of Hours – decyzja Mechanika w M3; w M2 bez pracy). Po co: perki M3 (Chapel Key, Scrap Stash, Clockwork Heart, Pact of Hours), karty M8, Kajdany M9 – `docs/perki/klepsydra.md`, `perki/00` §5.1.
+Kontrakt: id jak wyżej (możesz zmienić – wtedy poprawię alias w `perki/00` §5.1); wpisy można dodawać przy kamieniu, nie teraz. Nie potrzebuję `add_sand_start` (piasek na start = `stat_mod start_sand`).
+Blokuje: nie.
+Zrobione (mechanik, M3): `effects_catalog.json` – `implemented`: `flag_set {flag, value?}`, `event_hook {event, effect, where?, first_per?}`, `stop_sand_timed` (decyzja: od M3 – Pact of Hours), `extra_life_minute_once`, `add_blood`/`add_souls`/`add_scrap`; `planned`: `once_per_life` (M9 – w M3 wystarcza `extra_life_minute_once` + `event_hook first_per`), `add_crystal_start {crystal, count, machines_only?}` (M4), `start_with_helper {class}` (M6; jedna nazwa z M11), `schematic_goal_met` (M5), `add_years` (M8), `delayed` (M8), `set` (M8). `add_scrap_start` i `add_sand_start` **nie powstały** – `stat_mod scrap_start` / `start_sand`. `cooldown_s` w `event_hook` i `charges` – M8.
+
+### Q-047 · od: projektant-perkow (M2) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: wpisy w `data/stats.json` przy kamieniu właściciela (nie teraz): `crystal_start_quartz` (int 0–3, `inventory`, Quartz Seed +1 `machines_only`) **albo** typ `add_crystal_start` z Q-029 – jedno z dwóch, M4; `survivor_chance_mult` (1.0, 1–2, `resolve`/`SurvivorSystem`, Pact of the Flock ×1,5, Opal ×2) – M6; `trophy_chance_cap` (stały 0.9, propozycja `perki/02` §5) – M6/M10; `trial_survive_floor` (`perki/00` §4.5: 1.0, 0.3–1.0, Głusi Grzesznicy 0.40) i `trial_fixed_chance` (−1 / 0–1, Dwie Strony Monety 0.5) – M8/M9; `double_cycle_chance_pct` (0–0.15), `build_cost_sand_add_s` (−30–0), `wave_size_every_nth` (DRAGNET 5) – M10. Plus decyzja zakresu: `machine_cycle_mult` min 0.5 (rejestr) vs 0.25 (`perki/02` §5 – SPEED −43% + Kwarc + Szał).
+Po co: Quartz Seed (M3/M4), Pact of the Flock, zębatki DOUBLE/BUILD/DRAGNET, karty Prób; `docs/perki/maszyny_i_ofiary.md` „Brak statu”.
+Kontrakt: id jak wyżej (`perki/00` §4.2–§4.5); przykład: `{"type":"stat_mod","stat":"survivor_chance_mult","op":"mult","value":1.5}`.
+Blokuje: nie.
+Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+Zrobione (mechanik, M3): `stats.json` – `survivor_chance_mult` (1.0, 1–2; **czyta `ResolveSystem` od M3**: szansa Ocalonego = min((baza + add)/100 × mult, cap)), `trophy_chance_cap` (0.9 stały, `resolve.trophy_chance_cap`; czyta `ResolveSystem`), `trial_survive_floor` (1.0, 0.3–1.0, czytelnik M9), `trial_fixed_chance` (−1, −1–1, M8), `double_cycle_chance_pct` (0–0.15, M10), `build_cost_sand_add_s` (−30–0, M10), `wave_size_every_nth` (0 = off, 0–10, M10). Quartz Seed: **typ `add_crystal_start`** (planned M4), bez statu `crystal_start_quartz`. `machine_cycle_mult` min **0.5 zostaje** (ROBOCZE) – zakres 0.25 z `perki/02` §5 do decyzji przy M10 (pomiar drzewka SPEED + Kwarc + Szał).
+
+### Q-049 · od: grafik (M2, uwaga recenzenta) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: w `balance.json → ui` (M3) trzy liczby czysto wizualne, dziś stałe w skryptach UI: `ui.falling_label_s` 1.0 (`wall_view.gd` `FALLING_S` – jak długo pasek fali pokazuje `FALLING +n`), `ui.walk_step_s` 0.25 (`floor_view.gd` `WALK_STEP_S` – skok ofiary idącej do Maszyny, 4 kl./s jak `walk`), `ui.stain_spread_px` [36, 12] (`floor_view.gd` `STAIN_SPREAD` – rozrzut plamy wokół podstawy Maszyny). ROBOCZE.
+Po co: zasada „liczby z danych” (uwaga recenzenta M2); Grafik przepnie odczyt przez `DB.balance.get_value("ui.…")` po dodaniu kluczy.
+Kontrakt: 3 klucze w `balance.json → ui` + `API.md` §1 „Liczby tylko dla UI”.
+Blokuje: nie (M3).
+Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+Zrobione (mechanik, M3): `balance.json → ui.falling_label_s` 1.0, `ui.walk_step_s` 0.25, `ui.stain_spread_px` [36, 12] (ROBOCZE) + `API.md` §1 „Liczby tylko dla UI”. Do Grafika: przepiąć `wall_view.gd` (`FALLING_S`) i `floor_view.gd` (`WALK_STEP_S`, `STAIN_SPREAD`) na `DB.balance.get_value("ui.…")`.
+
+### Q-054 · od: grafik (M3, Q-052 p. 3) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: dopisać `"res://tests/scenes"` do `TEST_DIRS` w `tests/run.gd` (albo przenieść `tests/scenes/test_ui_blood_motion.gd` do `tests/unit/`), żeby test krwi ograniczonej / „Ogranicz ruch” w UI chodził w `harness.py testy`.
+Po co: AC M3 „Krew ograniczona / reduce_motion” i uwaga 4 recenzji M2 bez luki w harnessie.
+Kontrakt: test już przechodzi (`godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/scenes -gprefix=test_ -gexit` → 4/4); pliki `*_probe.gd` w `tests/scenes/` nie mają prefiksu `test_`, GUT ich nie weźmie.
+Blokuje: nie.
+Zrobione (mechanik, M3): `tests/run.gd` `TEST_DIRS` + `res://tests/scenes` (GUT bierze tylko `test_*.gd`; `*_probe.gd` bez zmian). Część logiczna Q-052 (3): `tests/unit/test_ui_blood_modes.gd` – rozbryzg (`FloorView.add_splash`) nie powstaje przy `reduced` ani `reduce_motion`, ofiara nie idzie (`walk`) przy `reduce_motion` – na żywym życiu z Maszyną. `harness.py testy` liczy oba pliki.
+
+### Q-055 · od: grafik (M3 faza A) → do: animator · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
+Potrzeba: animacje M3 na grafikach statycznych z `art/scar_tree/gen_scar_tree.py` (wg kamienia M3 §9): (a) `hourglass_tumble` – 4 kl. obrotu o 90° (obrót siatki, nie bitmapy w scenie), 12 fps, pętla, dla 6 sprite'ów `hourglass_rain_{big,small}_{far,mid,near}` (klatka 0 = obecny PNG; makieta obraca co 10/7/5 tików dla far/mid/near – tempo ROBOCZE); (b) `carve_flash` – błysk węzła 3 kl. (kolumna `flash` w `scar_tree_node_shapes` = klatka docelowa); (c) `carve` – tabela czasów 10 kroków dorastania rany w 0,5 s (rysuje `ScarLine` proceduralnie); (d) `scar_pop` – 4 kl. (`icon_scar` skok 3 px i zanik podmianą na mniejszą ikonę, bez alfy); (e) opcjonalnie reset – szwy pękają 6 kl. Bez krwi wtopionej: `carve` przy krwi ograniczonej = linia bez `blood` (scena), więc taśmy bez `_reduced`, poza ewentualnym (e).
+Po co: M3 – ekrany Koniec życia i Drzewo Blizn (faza B Grafika podpina `UiAnim`).
+Kontrakt: id wpisów jak wyżej w `data/assets.json` (kategoria Animacje); `reduce_motion` → klatka 0.
+Blokuje: nie (sceny działają na klatce 0).
+Zrobione (animator, M3): `art/anim/_gen_m3.py` → `hourglass_rain` (SpriteFrames `assets/anim/hourglass_rain/hourglass_rain.tres`): `tumble_{big,small}_{far,mid,near}` – 4 kl., kadr 18×18 / 10×10 (klatka 0 = PNG Grafika, obrót siatki 90° w prawo), 12 fps, pętla, 4/3/2 tiki na ćwierć obrotu far/mid/near (ROBOCZE). `scar_tree` (`assets/anim/scar_tree/scar_tree.tres`): `carve` – tabela czasów 10 kroków (klatka i → `ScarLine.progress = (i+1)/10`), 40 fps, durations 4,3,2,2,2,2,1,1,1,2 = 0,5 s, `hit_frame` 9, klatki = ostrze 11×11 na czubku rany (środek kadru = czubek; opcjonalne); `carve_flash_{disc12,disc14,oct14,oct16,oct19,diamond17}` – nakładka 56×56 na komórkę `node_shapes` (środek 27,27), 3 kl. · 12 fps · 4,3,2 tiki, `hit_frame` 0, klatka 0 = różnica kolumn `flash`−`owned` atlasu (sprawdzone pikselami); `scar_pop` – 4 kl. 10×12, 12 fps, 2,1,3,2 tiki (skok 3 px, zanik podmianą na ikonę 6×6); `seam_burst` + `seam_burst_reduced` – 15×15, 6 kl. · 12 fps, `hit_frame` 1 (ROBOCZE). Wpisy w `data/assets.json` (`placeholder`), `scenes/game/anim_probe.tscn` zaktualizowana, system designu v129 (Animations/`hourglass_rain/`, `scar_tree/`, sekcja `01-3-Ekrany-Miedzy-zyciami-ruch.md`).
 
 ### Q-051 · od: kustosz (recenzja M2, uwaga 1) → do: reżyser · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
 Potrzeba: lint `RandomNumberGenerator.new` w `scripts/ui/` (harness `gd`) – `blood_stain.gd`, `floor_view.gd` (kosmetyka UI, uwaga recenzenta).

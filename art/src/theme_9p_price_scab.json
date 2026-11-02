@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_price_scab",
+ "out": "assets/theme/9p_price_scab.png",
+ "note": "Cena Paktu w tooltipie (.st-tip .price): void-2, ink 3, ramka scab 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKDDDvvDDDKKK",
+   "KKKDDDvvDDDKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKDDDDDDDDKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}
