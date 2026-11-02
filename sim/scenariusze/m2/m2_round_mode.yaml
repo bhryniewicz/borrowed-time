@@ -1,0 +1,20 @@
+# M2 · wpływ resolve.round_mode (nearest – dane; up – mechaniki/02 §2.3; down) na łup (Q-042).
+nazwa: m2-round-mode
+hipoteza: "Tryb zaokrąglenia zmienia łup/min o < 3% przy Passie ≤ ×1,05 (M2 – Passa prawie nie rośnie)"
+kryterium: "loot_per_min: up/down vs nearest < 3%"
+typ: ab
+warianty:               # baza Zsypu (Passa ≤ 1) i Zsyp 4/9 s z 3 Klatkami (Passa do 20) – tam tryb ma znaczenie
+  - {resolve.round_mode: nearest}
+  - {resolve.round_mode: up}
+  - {resolve.round_mode: down}
+  - {resolve.round_mode: nearest, chute.wave_size: 4, chute.wave_interval_s: 9, bot.build_list: [sand_cage, sand_cage, sand_cage]}
+  - {resolve.round_mode: up, chute.wave_size: 4, chute.wave_interval_s: 9, bot.build_list: [sand_cage, sand_cage, sand_cage]}
+  - {resolve.round_mode: down, chute.wave_size: 4, chute.wave_interval_s: 9, bot.build_list: [sand_cage, sand_cage, sand_cage]}
+postacie: [condemned]
+boty: [krwawy]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_per_min, souls_per_min, streak_max]

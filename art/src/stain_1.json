@@ -1,0 +1,20 @@
+{
+ "id": "stain_1",
+ "out": "assets/sprites/gore/stain_1.png",
+ "note": "system designu: GRIDS.stain1 (BloodStain, ×3; brak w trybie ograniczonym) (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "..rr....",
+   ".rRRr.r.",
+   "rRRRRr..",
+   ".rRRRRr.",
+   "..rRRr..",
+   "....r..r"
+  ]
+ ]
+}

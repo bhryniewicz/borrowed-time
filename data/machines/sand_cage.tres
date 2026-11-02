@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sand_cage"
+name_key = "MACHINE_SAND_CAGE_NAME"
+desc_key = "MACHINE_SAND_CAGE_DESC"
+family = &"verdict"
+tier = 1
+slot_size = 1
+cost_sand_s = 15.0
+work_time_s = 6.0
+trial_base_survive = 0
+trophy_chance = 0
+survivor_chance = 0
+art_id = &"machine_sand_cage"
+icon_id = &"icon_machine_sand_cage"
+note = "SAND CAGE · koszt 0:15, cykl 6 s, Trofeum tier I 0 (K1) · ROBOCZE (balans.md §4.1)"

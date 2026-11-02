@@ -70,7 +70,7 @@ Konwencje kodu: pliki i funkcje `snake_case`, klasy i węzły `PascalCase`, iden
 | Wyrok | II | Żelazna Panna | IRON MAIDEN | `machine.iron_maiden` |
 | Wyrok | II (S2) | Kwasowa Kadź | ACID VAT | `machine.acid_vat` |
 | Wyrok | III (S3) | Wielki Kołowrót | GREAT WHEEL | `machine.great_wheel` |
-| Pokuta | I | Szklana Ścieżka | GLASS WALK | `machine.glass_walk` |
+| Pokuta | I | Szklana Ścieżka | GLASS PATH | `machine.glass_walk` |
 | Pokuta | II | Krzesło Igieł | NEEDLE CHAIR | `machine.needle_chair` |
 | Pokuta | II (S2) | Klatka Wstydu | CAGE OF SHAME | `machine.cage_of_shame` |
 | Pokuta | III (S3) | Komora Oddechu | BREATH CHAMBER | `machine.breath_chamber` |
@@ -336,3 +336,33 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | `build_sand_mult` (koszt budowy Maszyn w piasku; Warsztat 0.85 – D14b, Palec 1.25) | `build_cost_sand_mult`, `machine_cost_mult` dla piasku |
 | Łaska: Ciepły Chór / WARM CHOIR; Kajdany: Zimny Chór / COLD CHOIR, Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT; Kajdany „Zatwardziałe Serca”/„Twarde Serca” usunięte (D31) | Ciepła Ława, Zimne Ławy, Zatwardziałe Serca, Twarde Serca, HARD HEARTS, SHUTTERED ABATTOIR |
 | `verdict` (rodzina Wyrok), `schematic`, `ScreenSchematics` | `judgment`, `blueprint`, `ScreenDraftingTable` |
+
+## 13. Pojęcia i identyfikatory z M2 (kanon = kod + `mechaniki/API.md`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Maszyna tier I (id logiki) | `key_chest`, `sand_cage`, `glass_walk` | wg §2.1; kamień M2 §5 miał `key_box`/`glass_path` – nieaktualne (Q-042 h) |
+| EN na ekranie | `KEY CHEST`, `SAND CAGE`, `GLASS PATH` | system designu (Grafik) ma `GLASS PATH`; §2.1 `GLASS WALK` – obowiązuje ekran |
+| Id grafiki Maszyny | `MachineDef.art_id` (`machine_key_box`, `machine_sand_cage`, `machine_glass_path`), `icon_id` | id logiki ≠ id assetu; spina je pole `art_id`. `VictimDef.art_id` = `victim_<Ciężar>`; aliasy `victim_contrite`/`victim_hardened` (placeholdery) |
+| Grzech (pole definicji) | `MachineDef.sin_id` (nie `sin`) | `sin` zasłania funkcję wbudowaną GDScript |
+| Posadzka (stan) | `Run.floor_sys` (nie `Run.floor`), `FloorSystem`, `snapshot.floor.cells[i].x/y` | `floor` zasłania funkcję wbudowaną; siatka 5×3, `floor.origin_px` [400, 340] |
+| Komórka siatki | `cell` | jedno z 15 miejsc; Maszyna rozmiaru 2/4 zajmuje sąsiednie / 2×2 (kamień M2; `mechaniki/03` §2.6 poprawione) |
+| Cykl Maszyny | `cycle`, `machine_cycle_finished`, stat `machine_cycle_mult[_verdict|_penance|_trial]` | mnożnik czasu (< 1 = szybciej); `machine_cycle_finished` = moment wyniku = `hit_frame` |
+| Podgląd akcji | `preview` (w `available_actions()`) | `place_victim.preview = {family, blood?, souls?, p_survive?, sin_match…}`; UI i boty nie liczą łupu same |
+| Pierścień | `ring`, `snapshot.chute.rings`, `chute.ring_prices` [40, 80, 160, 320] | mocowania pierścieni disabled do M7 (D28) |
+| Rynna | `gutter` (`chute.gutter_cap`), `chute_full`, `chute_drained {waited_s}` | bufor ofiar przy pełnej posadzce; nic nie przepada; nogi w rynnie; `chute_full_s` = Σ `waited_s` |
+| Fala | `wave_fell {n, victims, start, rings_free}` | `chute.wave_interval_s` (15 – ROBOCZE, P-021: 12), `wave_size`; pasek `NEXT WAVE`/`FALLING +n`; `chute.wave_timer_stops_when_full` |
+| Przeliczenie wycen | `victims_revalued {progress_mult, step}` | ×1,25 co 5 min życia |
+| Passa | `StreakSystem`, `streak_changed {level, prev, mult, reason}`, `streak.window_s` 4, `step` 0,05, `max_level` 20 | liczona przed podniesieniem stopnia (ROBOCZE); zabójstwo przy złej walucie też podnosi (Q20) |
+| Waga / nastrój | `RunProfile`, `scales_changed {scales, prev, mood, blood_share}`, `DemonSystem.mood()` | `bloody`/`soulful`/`even`; `HUNGRY`/`INTRIGUED`/`neutral`; próg `profile.scales_threshold` |
+| Zła waluta | `⊘`, `wrong_currency`, `why_disabled` `WHY_*` | Zatwardziały w Pokucie / Skruszony w Wyroku: `+0` z przekreśloną ikoną, zabójstwo/oszczędzenie nadal się liczy |
+| Waluty (zdarzenie) | `currency_changed {currency, delta, total, source, machine?}` | każdy przychód `Run.earn` i wydatek `Run.spend` |
+| Ekrany | `screen_opened {id, machine}`, `screen_closed`, akcje `open_build`, `close_screen`, `build_machine`, `dismantle` | pauza Budowy przez akcję (`push_pause(&"build")`), nie przez `PAUSING_SCREENS` |
+| Bezczynność | `machine_idle_long {machine, def, idle_s}`, `IdlePulse`, `machines.idle_pulse_after_s` 15 | puls Maszyny; napis `PULL!` (moment – Q18) |
+| Próba (zdarzenie) | `trial_resolved {…, p_survive, survived, sin_match}`, strumień `Rng` `trials` | wynik = jeden rzut; łup z `loot` |
+| Strumienie Rng M2 | `trials`, `loot`, `victims` | nie mieszać (test determinizmu) |
+| Chór (zaślepka) | `SurvivorSystem` | limit 3, pełny = Ocalony przepada do M6 |
+| Profil biegu (klasa) | `RunProfile` | |
+| Wyświetlenie ofiary | `look` ∈ {`plain`, `mask`, `sack`} w `victim_arrived` | UI nie zmienia sprite'a (wygląd = Ciężar) |
+| Boty M2 | `scripts/sim/bots/bot_krwawy.gd`, `bot_duszny.gd`, `bot_pol_na_pol.gd`, `bot_proba.gd` | Analityk (D50); parametry `sim/boty/<profil>.json` |
+| Staty M2 (kanon) | `slots_start`, `rings_start`, `machine_cycle_mult*`, `souls_mult_penance`, `trial_survive_add`, `build_sand_mult`, `salvage_return_pct`, `valuation_mult_masked` | rozjazdy z kamienia M2 §5 → §12 i `perki/00` §4 (Q-042 i, Q-046) |

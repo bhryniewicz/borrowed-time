@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_pip_on",
+ "out": "assets/theme/9p_pip_on.png",
+ "note": "Gniazdo (SlotPips) zajęte: bone-shade, ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKbbbbbbKK",
+   "KKbbbbbbKK",
+   "KKbbbbbbKK",
+   "KKbbbbbbKK",
+   "KKbbbbbbKK",
+   "KKbbbbbbKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

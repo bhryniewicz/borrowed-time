@@ -1,0 +1,33 @@
+{
+ "id": "icon_weight_innocent",
+ "out": "assets/sprites/ui/icon_weight_innocent.png",
+ "note": "Ciężar INNOCENT (Niewinny) – aureola bone nad głową (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "...VVVVVVVVVV...",
+   "..VBBBBBBBBbbV..",
+   "..VbVVVVVVVVfV..",
+   "...VVV....VVV...",
+   "................",
+   ".....VVVVVV.....",
+   "....VFFFFFfV....",
+   "....VFbFFFfV....",
+   "....VFVFFVfV....",
+   "....VFFFFFfV....",
+   ".....VfFFfV.....",
+   "....VVVVVVVV....",
+   "...VbbbbbbbbV...",
+   "...VbBbbbbbfV...",
+   "...VVVVVVVVVV..."
+  ]
+ ]
+}

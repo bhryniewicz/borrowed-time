@@ -26,15 +26,15 @@
    "....VB..BV....",
    "...VB....BV...",
    "..VB......BV..",
-   ".VB..FFFF..BV.",
-   ".VBFFFFFFFFBV.",
-   ".VBFFFFFFFFBV.",
-   ".VBFFFFFFFFBV.",
+   ".VB..RRRR..BV.",
+   ".VBRRRRRRRRBV.",
+   ".VBRRRRRRRRBV.",
+   ".VBRRRRRRRRBV.",
    "VVVVVVVVVVVVVV",
    "VaaaaaaaaaaaaV",
    "VVVVVVVVVVVVVV"
   ]
  ],
  "title": "Klepsydra · pusta",
- "note": "Górna komora i strużka puste, piasek na dole. 1 klatka."
+ "note": "Baza ui_hourglass_alarm: górna komora i strużka puste, piasek na dole w `alarm` (D58). 1 klatka."
 }

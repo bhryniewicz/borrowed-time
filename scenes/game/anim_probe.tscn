@@ -1,9 +1,19 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="SpriteFrames" path="res://assets/anim/machine/machine.tres" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/machine_key_box/machine_key_box.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/machine_sand_cage/machine_sand_cage.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/machine_glass_path/machine_glass_path.tres" id="4"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/victim_light/victim_light.tres" id="5"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/victim_medium/victim_medium.tres" id="6"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/victim_heavy/victim_heavy.tres" id="7"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/victim_innocent/victim_innocent.tres" id="8"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/gore_splash/gore_splash.tres" id="9"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/cellar_chute_legs/cellar_chute_legs.tres" id="10"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/hourglass/hourglass.tres" id="11"]
 
 [node name="AnimProbe" type="Node2D"]
-editor_description = "Sprawdzenie pipeline'u animacji: machine ×3. Generowane: tools/art/anim.py probe. Nie w grze."
+editor_description = "Sprawdzenie pipeline'u animacji: machine, machine_key_box, machine_sand_cage, machine_glass_path, victim_light, victim_medium, victim_heavy, victim_innocent, gore_splash, cellar_chute_legs, hourglass ×3. Generowane: tools/art/anim.py probe. Nie w grze."
 
 [node name="machine_gear_16_ash" type="AnimatedSprite2D" parent="."]
 position = Vector2(64, 64)
@@ -67,4 +77,276 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("1")
 animation = &"node_owned"
 autoplay = "node_owned"
+centered = false
+
+[node name="machine_key_box_idle_pulse" type="AnimatedSprite2D" parent="."]
+position = Vector2(1120, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2")
+animation = &"idle_pulse"
+autoplay = "idle_pulse"
+centered = false
+
+[node name="machine_key_box_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(1318, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="machine_key_box_work" type="AnimatedSprite2D" parent="."]
+position = Vector2(1510, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2")
+animation = &"work"
+autoplay = "work"
+centered = false
+
+[node name="machine_key_box_idle_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(1702, 64)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2")
+animation = &"idle_reduced"
+autoplay = "idle_reduced"
+centered = false
+
+[node name="machine_key_box_work_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2")
+animation = &"work_reduced"
+autoplay = "work_reduced"
+centered = false
+
+[node name="machine_sand_cage_idle_pulse" type="AnimatedSprite2D" parent="."]
+position = Vector2(256, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3")
+animation = &"idle_pulse"
+autoplay = "idle_pulse"
+centered = false
+
+[node name="machine_sand_cage_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(454, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="machine_sand_cage_work" type="AnimatedSprite2D" parent="."]
+position = Vector2(646, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3")
+animation = &"work"
+autoplay = "work"
+centered = false
+
+[node name="machine_sand_cage_idle_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(838, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3")
+animation = &"idle_reduced"
+autoplay = "idle_reduced"
+centered = false
+
+[node name="machine_sand_cage_work_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(1030, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3")
+animation = &"work_reduced"
+autoplay = "work_reduced"
+centered = false
+
+[node name="machine_glass_path_idle_pulse" type="AnimatedSprite2D" parent="."]
+position = Vector2(1222, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4")
+animation = &"idle_pulse"
+autoplay = "idle_pulse"
+centered = false
+
+[node name="machine_glass_path_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(1420, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="machine_glass_path_work" type="AnimatedSprite2D" parent="."]
+position = Vector2(1612, 262)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4")
+animation = &"work"
+autoplay = "work"
+centered = false
+
+[node name="machine_glass_path_idle_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4")
+animation = &"idle_reduced"
+autoplay = "idle_reduced"
+centered = false
+
+[node name="machine_glass_path_work_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(256, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4")
+animation = &"work_reduced"
+autoplay = "work_reduced"
+centered = false
+
+[node name="victim_light_fall" type="AnimatedSprite2D" parent="."]
+position = Vector2(448, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5")
+animation = &"fall"
+autoplay = "fall"
+centered = false
+
+[node name="victim_light_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(568, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="victim_light_walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(688, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5")
+animation = &"walk"
+autoplay = "walk"
+centered = false
+
+[node name="victim_medium_fall" type="AnimatedSprite2D" parent="."]
+position = Vector2(808, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6")
+animation = &"fall"
+autoplay = "fall"
+centered = false
+
+[node name="victim_medium_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(928, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="victim_medium_walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(1048, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6")
+animation = &"walk"
+autoplay = "walk"
+centered = false
+
+[node name="victim_heavy_fall" type="AnimatedSprite2D" parent="."]
+position = Vector2(1168, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("7")
+animation = &"fall"
+autoplay = "fall"
+centered = false
+
+[node name="victim_heavy_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(1288, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("7")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="victim_heavy_walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(1408, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("7")
+animation = &"walk"
+autoplay = "walk"
+centered = false
+
+[node name="victim_innocent_fall" type="AnimatedSprite2D" parent="."]
+position = Vector2(1528, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8")
+animation = &"fall"
+autoplay = "fall"
+centered = false
+
+[node name="victim_innocent_glow" type="AnimatedSprite2D" parent="."]
+position = Vector2(1648, 460)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8")
+animation = &"glow"
+autoplay = "glow"
+centered = false
+
+[node name="victim_innocent_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="victim_innocent_walk" type="AnimatedSprite2D" parent="."]
+position = Vector2(184, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8")
+animation = &"walk"
+autoplay = "walk"
+centered = false
+
+[node name="gore_splash_splash" type="AnimatedSprite2D" parent="."]
+position = Vector2(304, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("9")
+animation = &"splash"
+autoplay = "splash"
+centered = false
+
+[node name="gore_splash_splash_reduced" type="AnimatedSprite2D" parent="."]
+position = Vector2(388, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("9")
+animation = &"splash_reduced"
+autoplay = "splash_reduced"
+centered = false
+
+[node name="cellar_chute_legs_legs" type="AnimatedSprite2D" parent="."]
+position = Vector2(472, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("10")
+animation = &"legs"
+autoplay = "legs"
+centered = false
+
+[node name="hourglass_alarm_flow" type="AnimatedSprite2D" parent="."]
+position = Vector2(676, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11")
+animation = &"alarm_flow"
+autoplay = "alarm_flow"
+centered = false
+
+[node name="hourglass_empty" type="AnimatedSprite2D" parent="."]
+position = Vector2(766, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11")
+animation = &"empty"
+autoplay = "empty"
+centered = false
+
+[node name="hourglass_flow" type="AnimatedSprite2D" parent="."]
+position = Vector2(856, 664)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11")
+animation = &"flow"
+autoplay = "flow"
 centered = false

@@ -5,7 +5,7 @@ Uruchom: python3 art/anim/hourglass/_gen.py, potem tools/art/anim.py build art/a
 Źródło: art/src/ui_hourglass.json i ui_hourglass_alarm.json (14×21, ×5 w scenie). Klatka 0 = sprite statyczny.
 Pętla `flow` (4 kl. · 4 fps, ping-pong bez skoku): w górnej komorze (wiersz 5) lej pośrodku 0/2/4/2 px,
 strużka (kolumna 7, wiersze 11–14) z przerwą wędrującą w dół (brak/12/13/14), kopiec (wiersz 15) 3/3/5/5 px.
-`alarm_flow` – to samo w `alarm`. `empty` – górna komora i strużka puste, dół pełny.
+`alarm_flow` – to samo w `alarm`. `empty` – górna komora i strużka puste, dół pełny, piasek `alarm` (D58, Q-040).
 """
 import json
 from pathlib import Path
@@ -38,10 +38,11 @@ def flow_frames(name, s):
 
 
 def empty_frame():
-    g = base("ui_hourglass")
+    # D58 (Q16 → Q-040): piasek pustej klepsydry w `alarm` – ciągłość z alarm_flow.
+    g = base("ui_hourglass_alarm")
     for y in range(3, 11):
         for x in range(14):
-            if g[y][x] == "F":
+            if g[y][x] == "R":
                 g[y][x] = "."
     for y in range(11, 15):
         g[y][7] = "."
@@ -49,7 +50,7 @@ def empty_frame():
     for y, xs in fill.items():
         for x in xs:
             if g[y][x] == ".":
-                g[y][x] = "F"
+                g[y][x] = "R"
     return ["".join(r) for r in g]
 
 
@@ -67,4 +68,4 @@ write("flow", flow_frames("ui_hourglass", "F"), 4, True, "Klepsydra · przesypyw
 write("alarm_flow", flow_frames("ui_hourglass_alarm", "R"), 4, True, "Klepsydra · przesypywanie w alarmie",
       "Jak flow, piasek `alarm` (baza ui_hourglass_alarm). Ogranicz ruch = klatka 0.")
 write("empty", [empty_frame()], 1, False, "Klepsydra · pusta",
-      "Górna komora i strużka puste, piasek na dole. 1 klatka.")
+      "Baza ui_hourglass_alarm: górna komora i strużka puste, piasek na dole w `alarm` (D58). 1 klatka.")

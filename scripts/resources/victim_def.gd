@@ -1,0 +1,47 @@
+# Definicja Ciezaru grzechu ofiary (data/victims/*.tres): wycena, udzial w fali, mnoznik czasu pracy.
+# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.4, 02_krew_i_dusze.md §2.1 (O3). Liczby [K] z balans.md §3.1.
+class_name VictimDef
+extends Resource
+
+const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
+
+## contrite / light / medium / heavy / hardened / innocent
+@export var id: StringName = &""
+@export var name_key: String = ""
+## Udzial w fali (Sito 0). Suma po wszystkich Ciezarach = 1.0 (DB.validate).
+@export var weight_share: float = 0.0
+## Wycena bazowa (przed postepem zycia i mnoznikami Zsypu).
+@export var blood: int = 0
+@export var souls: int = 0
+## Ofiara jednej waluty: &"blood" (Zatwardzialy) / &"souls" (Skruszony) / &"" (obie).
+@export var only: StringName = &""
+@export var is_rare: bool = false
+## Mnoznik czasu pracy Maszyny (Niewinny 1.5 – M11).
+@export var work_time_mult: float = 1.0
+## Dodatek do szansy przezycia w Probie (pkt; Szczegolny −15 – M7).
+@export var trial_points_add: int = 0
+## Poswiata rzadkich (M7, tylko UI).
+@export var glow: bool = false
+## Szczegolny Potepiony (M7): clockmaker/smith/usurer/gambler/priest; pusty = zwykly.
+@export var special_id: StringName = &""
+## id grafiki w data/assets.json (warianty plain/mask/sack: <art_id>_<look>).
+@export var art_id: StringName = &""
+
+
+func _validate() -> PackedStringArray:
+	var out := PackedStringArray()
+	if id == &"":
+		out.append("brak id")
+	if not ONLY_VALUES.has(only):
+		out.append("only '%s' spoza {'', blood, souls}" % only)
+	if only == &"blood" and souls != 0:
+		out.append("only=blood, a souls != 0")
+	if only == &"souls" and blood != 0:
+		out.append("only=souls, a blood != 0")
+	if weight_share < 0.0 or weight_share > 1.0:
+		out.append("weight_share poza 0–1")
+	if work_time_mult <= 0.0:
+		out.append("work_time_mult musi byc > 0")
+	if name_key == "":
+		out.append("brak name_key")
+	return out

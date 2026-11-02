@@ -1,0 +1,32 @@
+{
+ "id": "icon_weight_contrite",
+ "out": "assets/sprites/ui/icon_weight_contrite.png",
+ "note": "Ciężar CONTRITE (Skruszony, tylko Dusze) – łza bone-shade (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   ".......VV.......",
+   "......VBbV......",
+   "......VBbV......",
+   ".....VBBbbV.....",
+   ".....VBbbbV.....",
+   "....VBBbbbfV....",
+   "....VBbbbbfV....",
+   "...VBBbbbbbfV...",
+   "...VBbbbbbbfV...",
+   "...VbbbbbbffV...",
+   "....VbbbbffV....",
+   ".....VffffV.....",
+   "......VVVV......",
+   "................",
+   "................"
+  ]
+ ]
+}

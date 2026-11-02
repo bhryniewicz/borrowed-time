@@ -9,6 +9,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | `02_drzewko_maszyny.md` | drzewko Maszyny (70 zębatek) |
 | `03_laski_pakty_i_modyfikatory.md` | Łaski, Pakty z kart, Kajdany, modyfikatory postaci |
 | `klepsydra.md` | przegląd zawartości Klepsydry pod staty i efekty M1 (wyrażalne / brak typu / brak statu) |
+| `maszyny_i_ofiary.md` | przegląd gałęzi Maszyny i Ofiary (+ zbiegi, Pakty, karty Maszyn) pod staty i efekty M2; opisy `MACHINE_*_DESC` |
 
 ## Proces: najpierw `planned`, potem dane
 

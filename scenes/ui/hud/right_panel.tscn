@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/right_panel.gd" id="1_rp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/hourglass_hud.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/resource_counter.tscn" id="3_rc"]
 [ext_resource type="Script" path="res://scripts/ui/scales_bar.gd" id="4_scales"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/tabs/machines_tab.tscn" id="9_mtab"]
 
 [node name="RightPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(372, 0)
@@ -259,10 +260,13 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 14
 
-[node name="Note" type="Label" parent="VBox/List"]
+[node name="Scroll" type="ScrollContainer" parent="VBox/List"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="MachinesTab" parent="VBox/List/Scroll" instance=ExtResource("9_mtab")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 0
-theme_type_variation = &"LabelBody"
-text = "HUD_NO_SCHEMATICS"
-autowrap_mode = 3
+size_flags_horizontal = 3

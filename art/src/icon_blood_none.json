@@ -1,0 +1,27 @@
+{
+ "id": "icon_blood_none",
+ "out": "assets/sprites/ui/icon_blood_none.png",
+ "note": "Krew przekreślona (⊘): ofiara nie da Krwi – plakietka `20 ⊘`, łup `+0` (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "...VV..f",
+   "..VAAVf.",
+   "..VAAf..",
+   ".VAAAfV.",
+   ".VAafvV.",
+   "VAAfAAvV",
+   "VAfAAAvV",
+   "VvfAAvvV",
+   ".fvvvvV.",
+   "f.VVVV.."
+  ]
+ ]
+}

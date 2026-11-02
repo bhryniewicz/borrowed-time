@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M1 2026-10-31 zielona, punkty odniesienia, Q-034 (przycinanie statów), plan na M2
+- [Stan silnika](stan-po-pivocie.md) — regresja M2 2026-11-02 zielona, punkty odniesienia, P-021/Q-050 otwarte, pułapki pul i botów

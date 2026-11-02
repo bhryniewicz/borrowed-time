@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VictimDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/victim_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"contrite"
+name_key = "WEIGHT_CONTRITE"
+weight_share = 0.1
+blood = 0
+souls = 20
+only = &"souls"
+is_rare = false
+work_time_mult = 1.0
+glow = false
+art_id = &"victim_contrite"

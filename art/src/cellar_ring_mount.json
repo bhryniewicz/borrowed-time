@@ -1,0 +1,21 @@
+{
+ "id": "cellar_ring_mount",
+ "out": "assets/sprites/cellar/cellar_ring_mount.png",
+ "note": "makieta ring(locked): puste mocowanie 7×6 (RING 40/80/160/320 – disabled do M7) (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "W": "wall-seam",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "VVVVVVV",
+   "VWvvvvV",
+   "VvvVvvV",
+   "VvvvvvV",
+   "VvvvvvV",
+   "VVVVVVV"
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_fam_verdict",
+ "out": "assets/theme/9p_fam_verdict.png",
+ "note": "Plakietka rodziny VERDICT · I (.bt-mcard__fam) i kwadracik rodziny: blood, ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KKKKKK",
+   "KKrrKK",
+   "KKrrKK",
+   "KKKKKK",
+   "KKKKKK"
+  ]
+ ]
+}

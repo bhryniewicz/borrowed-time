@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_fam_penance",
+ "out": "assets/theme/9p_fam_penance.png",
+ "note": "Plakietka rodziny PENANCE: bone-shade, ink 2 (tekst void) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KKKKKK",
+   "KKbbKK",
+   "KKbbKK",
+   "KKKKKK",
+   "KKKKKK"
+  ]
+ ]
+}

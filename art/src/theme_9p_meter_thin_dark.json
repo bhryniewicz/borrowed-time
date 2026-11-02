@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_meter_thin_dark",
+ "out": "assets/theme/9p_meter_thin_dark.png",
+ "note": "Pasek fali (.cl-wave .bar): ink 2, tło void-2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KKKKKK",
+   "KKvvKK",
+   "KKvvKK",
+   "KKKKKK",
+   "KKKKKK"
+  ]
+ ]
+}

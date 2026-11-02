@@ -1,0 +1,30 @@
+{
+ "id": "theme_9p_val_special",
+ "out": "assets/theme/9p_val_special.png",
+ "note": "Plakietka wyceny Szczególnego (.cl-val.spc): ramka flesh 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKFFFFFFKKKKKK",
+   "KKKFFFFFFKKKKKK",
+   "KKKFFVVFFKKKKKK",
+   "KKKFFVVFFKKKKKK",
+   "KKKFFFFFFKKKKKK",
+   "KKKFFFFFFKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

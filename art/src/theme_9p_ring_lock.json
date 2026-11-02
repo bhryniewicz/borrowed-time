@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_ring_lock",
+ "out": "assets/theme/9p_ring_lock.png",
+ "note": "Plakietka pustego mocowania RING 40 (.cl-ringlock): void, ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKVVVVKK",
+   "KKVVVVKK",
+   "KKVVVVKK",
+   "KKVVVVKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

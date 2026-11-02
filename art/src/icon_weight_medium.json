@@ -1,0 +1,33 @@
+{
+ "id": "icon_weight_medium",
+ "out": "assets/sprites/ui/icon_weight_medium.png",
+ "note": "Ciężar MEDIUM – 2 odważniki (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "...VVVV...VVVV..",
+   "...V..V...V..V..",
+   "..VVVVVV.VVVVVV.",
+   "..VfAAvV.VfAAvV.",
+   ".VaAAAAvVaAAAAvV",
+   ".VaAAAAvVaAAAAvV",
+   ".VaAAAAvVaAAAAvV",
+   ".VVVVVVVVVVVVVVV",
+   "................",
+   "................"
+  ]
+ ]
+}

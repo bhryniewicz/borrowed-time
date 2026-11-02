@@ -42,6 +42,20 @@ static func anim_name(id: StringName) -> StringName:
 	return StringName(names[0]) if not names.is_empty() else &""
 
 
+## Id bazowej grafiki: wpis z `alias_of` (np. `victim_contrite` → `victim_light`, Q-043) wskazuje grafikę i taśmy
+## innego wpisu. Animacje szukamy po id bazowym: `<base>_<anim>`.
+static func base_of(id: StringName) -> StringName:
+	_load_manifest()
+	var a := String((_by_id.get(String(id), {}) as Dictionary).get("alias_of", ""))
+	return StringName(a) if a != "" else id
+
+
+## Czy w manifeście jest wpis o tym id.
+static func has(id: StringName) -> bool:
+	_load_manifest()
+	return _by_id.has(String(id))
+
+
 ## Skala całkowita z manifestu (domyślnie 1).
 static func scale_of(id: StringName) -> int:
 	_load_manifest()

@@ -124,8 +124,8 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 
 | Animacja | Klatki / czas | Opis | Pliki |
 | --- | --- | --- | --- |
-| Spadanie ofiary z Zsypu | 3–4 kl. + kreski ruchu nad głową | ofiara zjeżdża po listwach i staje pod pierścieniem; pasek `FALLING +n` | DO NARYSOWANIA |
-| `PULL!` | dymek, 2 klatki co 0,5 s | gdy Maszyna z ofiarą czeka na pociągnięcie | DO NARYSOWANIA (plakietka 16 px) |
+| Spadanie ofiary z Zsypu | 3–4 kl. + kreski ruchu nad głową | ofiara zjeżdża po listwach i staje pod pierścieniem; pasek `FALLING +n` | klatka 0: `victim_*`, Zsyp `cellar_chute`; nogi w rynnie `cellar_chute_legs` (M2, statyczne); taśma `fall` – Animator |
+| `PULL!` | dymek, 2 klatki co 0,5 s | gdy Maszyna stoi, a ofiary czekają przy pierścieniach | statycznie: `9p_pull` + `icon_pull_tail` (M2); ruch – kod (skok 3 px) |
 | Pulsowanie bezczynnej Maszyny | 2 klatki obwódki `bone`/brak, 1 kl./s | po 15 s bez ofiary (M12) | kod (obwódka), bez pliku |
 | Awatar demona wsuwa się | 3 klatki (3 skoki po 28 px) | od dołu paska; znika odwrotnie | kod |
 | Dymek demona | typewriter 1 znak / 30 ms | – | kod |
@@ -137,6 +137,29 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 | Pomocnik przy akcji | `execute`/`spare` + podskok 2 px (tylko bez „ogranicz ruch”) i błysk ramki `bone` | – | taśmy §2–3 |
 | Kryształ w Maszynie | statyczny; przy włożeniu 2 klatki błysku `bone` | – | DO NARYSOWANIA (ikona 16×16) |
 | Śmierć (0 piasku) | ekran ciemnieje ditherem w 4 krokach, przejście do Końca życia | – | kod + shader `dither_dark` |
+
+### 11.1 W grze – HUD Piwnicy (M1, Animator, 31.10.2026)
+
+| Rzecz | Taśma / `SpriteFrames` | Animacje | Klatki / fps | Uwagi |
+| --- | --- | --- | --- | --- |
+| Klepsydra HUD | `assets/anim/hourglass/hourglass_flow.png`, `hourglass_alarm_flow.png`, `hourglass_empty.png` → `hourglass.tres` | `flow`, `alarm_flow`, `empty` | 4 kl. 4 fps (pętla), 4 kl. 4 fps, 1 kl. | 14×21 ×5; `ui_hourglass` / `ui_hourglass_alarm` zostają jako klatka 0 i zapas |
+| Żarówki ramy | `assets/anim/bulbs/` (nie `frame/`) → `bulbs.tres` | `on`, `alarm_blink` | 1 kl.; 2 kl. 2 fps | 6×6 ×3; `bulb_on` / `bulb_alarm_0/1` jako klatki statyczne; `reduce_motion` – klatka 0 |
+| Awatar demona | `assets/anim/demon_avatar/` → `demon_avatar.tres` | `talk` | 2 kl. 4 fps | 20×20 ×3; `demon_portrait` = klatka 0; wsuwanie – kod (3 skoki) |
+
+### 11.2 M2 – klatki 0 od Grafika, ruch Animatora (zrobione 02.11.2026, Q-045; podłączone w scenach – Grafik, faza B)
+
+| id (klatka 0) | Animacja | Klatki / fps | `hit_frame` | Krew |
+| --- | --- | --- | --- | --- |
+| `machine_key_box` | `work` z `keyBoxHd_strip.png` (kl. 1–8) | 8 / 5 | ostatnia klatka (wynik losu) | brak krwi w pracy; spoczynek ma plamę na płycie → `idle_reduced` = `machine_key_box_reduced` |
+| `machine_sand_cage` | `work` z `sandCageHd_strip.png` + **`work_reduced`** (piasek zasypuje, bez rozbryzgu) | 8 / 5 | klatka zgonu (Animator ustala) | `_reduced` wymagany |
+| `machine_glass_path` | `work` z `glassPathHd_strip.png` + **`work_reduced`** (szkło bez śladów krwi) | 8 / 6 | ostatnia (wyjście ofiary) | `_reduced` wymagany |
+| `machine_*_outline` | `idle_pulse` – obrys `bone` / brak | 2 / 1 | – | – |
+| `victim_light/medium/heavy/innocent` | `idle` 2 kl. 2 fps, `walk` 2 kl. 4 fps, `fall` 3 kl. 8 fps (Zsyp → pierścień) | – | – | – |
+| `victim_innocent_glow_1/2` | `glow` (gotowe klatki) | 2 / 2 | – | – |
+| `gore_splash` | `splash` 3 kl. 12 fps, jednorazowo przy `hit_frame` | 3 / 12 | – | tylko `full`; w trybie ograniczonym brak |
+| `cellar_chute_legs` | `legs` (nogi drgają) | 2 / 2 | – | – |
+
+Podłączenie w scenach (Grafik, M2 faza B): `machine_view.gd` gra `idle`/`work` (+ `_reduced` przy `blood_mode = reduced`) z `SpriteFrames` wpisu `<art>_work`, na `machine_cycle_finished` pokazuje `hit_frame` z metadanej `.tres` i trzyma ją `ui.hit_stop_s` (hit-stop tylko wizualny), puls `idle_pulse` jako osobny węzeł (−2, −2) przy `idle_long`; `damned.gd` – `fall` przy pojawieniu się przy pierścieniu (raz, potem `idle`), `walk` w drodze do Maszyny (`machines.place_walk_s`, skok co 0,25 s); `floor_view.gd` – `splash` na klatce wyniku zgonu (tylko krew pełna, bez „Ogranicz ruch”); `wall_view.gd` – `legs` przy niepustej rynnie. „Ogranicz ruch”: pętle na klatce 0, `fall`/`splash`/`walk` pominięte (od razu stan końcowy), bez wstrząsu i hit-stopu.
 
 ## 12. Format taśm i `.tres`
 
@@ -202,7 +225,7 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 
 | P | Animacja | Kadr | Klatki / fps |
 | --- | --- | --- | --- |
-| A | Maszyny: warianty `work_reduced` (Klatka z Piaskiem, Żelazna Panna, Szklana Ścieżka, Klatka Wstydu, Słój Krwi) | 48×48 | jak `work` |
+| A | Maszyny: warianty `work_reduced` (Żelazna Panna, Klatka Wstydu, Słój Krwi; Klatka z Piaskiem i Szklana Ścieżka – zrobione w M2, Q-045) | 48×48 | jak `work` |
 | A | Maszyny: animacje wyniku – zgon (Wyrok), wyjście żywej ofiary (Pokuta), los (Próba: błysk + wynik) jako krótkie sekwencje 4–6 kl. 8 fps + `_reduced` | 48×48 | 4–6 / 8 |
 | A | Maszyna: wejście ofiary (2–3 kl.) | 48×48 | 3 / 8 |
 | A | Zsyp: spadanie ofiary, pełny Zsyp (nogi), kreski ruchu | ×3 | 4 / 8 |

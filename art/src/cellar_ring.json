@@ -1,0 +1,32 @@
+{
+ "id": "cellar_ring",
+ "out": "assets/sprites/cellar/cellar_ring.png",
+ "note": "makieta ring(): pierścień z mocowaniem 11×17, ×3 (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light"
+ },
+ "frames": [
+  [
+   "..VVVVVVV..",
+   "..VFaaaaV..",
+   "..VaaVaaV..",
+   "..VaaaaaV..",
+   "..VaaaaaV..",
+   "..VVVVVVV..",
+   "...VVaVV...",
+   "..VFFFFFV..",
+   ".VFF...FFV.",
+   "VFF.....FFV",
+   "VF.......FV",
+   "Va.......aV",
+   "Va.......aV",
+   "Vaa.....aaV",
+   ".Vaa...aaV.",
+   "..VaaaaaV..",
+   "...VVVVV..."
+  ]
+ ]
+}

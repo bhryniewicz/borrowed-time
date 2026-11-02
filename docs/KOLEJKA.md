@@ -70,42 +70,138 @@ Po co: nazwy zakazane (`SLOWNIK.md`), `anim.py check` ostrzega o niezbudowanych 
 Kontrakt: `assets/anim/machines/` + `work_reduced`.
 Blokuje: nie (M5).
 
-### Q-033 · od: animator (M1) → do: grafik · 2026-10-31
-Potrzeba: `docs/grafika/05_animacje.md` – dopisać animacje HUD M1: `hourglass` (`flow`/`alarm_flow` 4 kl. 4 fps, `empty` 1 kl.), `bulbs` (`on`, `alarm_blink` 2 kl. 2 fps), `demon_avatar` (`talk` 2 kl. 4 fps); folder żarówek `assets/anim/bulbs/` (nie `frame/`); w §13 „DO ZROBIENIA” odhaczyć. Przy okazji: `ui_hourglass`/`bulb_alarm_0/1`/`demon_portrait` zostają jako klatki 0 i zapas.
-Po co: katalog animacji zgodny z grą i systemem (v122).
-Blokuje: nie.
-
-### Q-034 · od: analityk (M1) → do: mechanik · 2026-10-31
-Potrzeba: (a) runner: ostrzeżenie, gdy `--override`/`--overrides` ustawia wartość poza `min`/`max` statu z `stats.json` (dziś po cichu przycinane: `hourglass.start_sand` 30 → 60, 1200 → 600; `hourglass.rate` 3,0 → 2,0) – np. pole `clamped: {"hourglass.start_sand": [1200, 600]}` w summary albo linia na stderr (bez zmiany kodu wyjścia). (b) potwierdzić, czy to zamierzone: dymek `TUT_FIRST_DEATH` wysłany przy `sand_out` życia N (bez `demon_speech_ended` w tym życiu) jest wysyłany drugi raz (`demon_speech`, ten sam `key`) na starcie życia N+1 – dla metryk „dymki na życie” liczę go podwójnie.
-Po co: (a) sweepy dźwigni z rejestru statów (D7 „życie 1”, perki Klepsydry od M3) – przycięty sweep wygląda jak płaski wynik; (b) metryka dymków/samouczka (M10–M12 `tutorial_flags_seen`).
-Kontrakt: (a) summary runnera `clamped` (słownik ścieżka → [żądane, użyte]); `symulacja.md` §2. (b) odpowiedź w tej kolejce albo `API.md` §3 (`demon_speech` – ponowne wysłanie przy starcie życia).
-Blokuje: nie (do M2; obejście: porównuję `start_sand_s` z `life_started` z nadpisaniem; `sim/KATALOG.md` „Nadpisanie poza granicami statu”).
-
-### Q-035 · od: recenzent (M1, uwaga 1) → do: grafik / mechanik · 2026-10-31
-Potrzeba: `scripts/ui/hourglass_hud.gd:8` `SHAKE_S := 0.5` (ROBOCZE) przenieść do danych (`data/balance.json`, np. `ui.hourglass_shake_s`; wzór: `tick_display_hz`) – bez liczb w skryptach UI.
-Po co: zasada „liczby z `DB.balance`”; podmiana bez ruszania kodu.
-Kontrakt: klucz w `balance.json` + odczyt `DB.balance.get_value`.
-Blokuje: nie (M2).
-
 ### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31
 Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).
 Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
 Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
 Blokuje: nie.
 
-### Q-037 · od: recenzent (M1, uwaga 5) → do: grafik · 2026-10-31
+### Q-046 · od: projektant-perkow (M2) → do: kustosz · 2026-11-02
+Potrzeba: `kamienie_milowe/M3` §6 (tabela perków) – nazwy statów i efektów wg rejestru M2 (Q-042 i): `fifth_slot` `stat_mod slots_start add 1`; `scrap_stash` `stat_mod scrap_start add 6` (zamiast `add_scrap_start`); `careful_hands` `stat_mod salvage_return_pct add 0.25`; `longer_queue` `stat_mod rings_start add 1`; `richer_damned` `stat_mod valuation_mult_masked mult 1.2`; `pact_of_hours` `stat_mod machine_cycle_mult mult 0.85` (nie `machine_speed_mult mult 1.15` – mnożnik czasu); `pact_of_the_flock` cena `rings_start add -1`. Także `mechaniki/03` §„Staty” (`slots_total`, `work_time_mult_*`, `dismantle_refund_pct`, `machine_cost_mult_*`, `trial_survive_floor` 0.05) i `perki/02` (`rings_add`, `build_cost_sand_mult`).
+Po co: zapis `.tres` perków w M3 bez rozjazdów; `docs/perki/maszyny_i_ofiary.md`.
+Kontrakt: nazwy jak w `data/stats.json`.
+Blokuje: nie (do M3).
+Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+
+### Q-047 · od: projektant-perkow (M2) → do: mechanik · 2026-11-02
+Potrzeba: wpisy w `data/stats.json` przy kamieniu właściciela (nie teraz): `crystal_start_quartz` (int 0–3, `inventory`, Quartz Seed +1 `machines_only`) **albo** typ `add_crystal_start` z Q-029 – jedno z dwóch, M4; `survivor_chance_mult` (1.0, 1–2, `resolve`/`SurvivorSystem`, Pact of the Flock ×1,5, Opal ×2) – M6; `trophy_chance_cap` (stały 0.9, propozycja `perki/02` §5) – M6/M10; `trial_survive_floor` (`perki/00` §4.5: 1.0, 0.3–1.0, Głusi Grzesznicy 0.40) i `trial_fixed_chance` (−1 / 0–1, Dwie Strony Monety 0.5) – M8/M9; `double_cycle_chance_pct` (0–0.15), `build_cost_sand_add_s` (−30–0), `wave_size_every_nth` (DRAGNET 5) – M10. Plus decyzja zakresu: `machine_cycle_mult` min 0.5 (rejestr) vs 0.25 (`perki/02` §5 – SPEED −43% + Kwarc + Szał).
+Po co: Quartz Seed (M3/M4), Pact of the Flock, zębatki DOUBLE/BUILD/DRAGNET, karty Prób; `docs/perki/maszyny_i_ofiary.md` „Brak statu”.
+Kontrakt: id jak wyżej (`perki/00` §4.2–§4.5); przykład: `{"type":"stat_mod","stat":"survivor_chance_mult","op":"mult","value":1.5}`.
+Blokuje: nie.
+Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+
+### Q-049 · od: grafik (M2, uwaga recenzenta) → do: mechanik · 2026-11-02
+Potrzeba: w `balance.json → ui` (M3) trzy liczby czysto wizualne, dziś stałe w skryptach UI: `ui.falling_label_s` 1.0 (`wall_view.gd` `FALLING_S` – jak długo pasek fali pokazuje `FALLING +n`), `ui.walk_step_s` 0.25 (`floor_view.gd` `WALK_STEP_S` – skok ofiary idącej do Maszyny, 4 kl./s jak `walk`), `ui.stain_spread_px` [36, 12] (`floor_view.gd` `STAIN_SPREAD` – rozrzut plamy wokół podstawy Maszyny). ROBOCZE.
+Po co: zasada „liczby z danych” (uwaga recenzenta M2); Grafik przepnie odczyt przez `DB.balance.get_value("ui.…")` po dodaniu kluczy.
+Kontrakt: 3 klucze w `balance.json → ui` + `API.md` §1 „Liczby tylko dla UI”.
+Blokuje: nie (M3).
+Przypisanie (Kustosz, zamknięcie M2): **M3** – ujęte w briefie M3 (po teście #1).
+
+### Q-050 · od: analityk (M2) → do: kustosz (→ autor, decyzja po M4) · 2026-11-02
+Potrzeba: dwa alarmy balansu M2 bez liczby, która je naprawia w ramach statów (pomiar `sim/wyniki/2026-11-02-m2-rodziny|m2-proba-mnoznik|m2-passa/`, 30 seedów):
+(a) **Próba dominuje w EV.** Przy ×2 (K1) EV Próby = Krew + Dusze ofiary, a Wyrok/Pokuta dają jedną walutę. Bot `proba` (1 dodatkowa Skrzynia) 204,7 łupu/min vs krwawy 114,8 i duszny 98,8 (1,78× / 2,07×), do tego 3 Ocalonych i 3 Trofea na życie vs ~0; w „swojej” walucie Próba daje 94% Krwi krwawego i 131% Dusz dusznego. `resolve.trial_mult` 1,5 (minimum statu) → wciąż 1,56×. Próg katalogu: EV Próby > bezpiecznych o > 10%. Wartość walut poznamy w M4 (Lada) – wtedy ponowny pomiar łupu ważonego cenami. Możliwe dźwignie (decyzja autora): niższy `trial_mult` poza zakresem statu, Próba bez Trofeum/Ocalonego w tier I, dłuższy cykl Skrzyni.
+(b) **Passa martwa przy rytmie fal z kanonu.** 2 ofiary / 15 s = 1 ofiara / 7,5 s > okno 4 s (K2): `streak_max` 1 przy 1, 2 i 3 Klatkach. Przy 4 / 9 s i 3 Klatkach Passa ×2,0 (stopień 20) przez 73% życia (snowball wg 02 §7). Passa ożyje dopiero z Tłumem (M7) / pomocnikami – do potwierdzenia, że to zamierzone.
+(c) Trasy botów z M2 §11 („Lekki/Skruszony → Pokuta, reszta → Próba”) dają krwawemu 38% Krwi (< 65% z tego samego §11) – boty grają „czysto” swoją walutą (`tools/sim/bots.md`); poprawka tekstu §11 opcjonalna.
+Po co: test z autorem #1 (wrażenie z Próby i Passy), M4 (ceny w obu walutach), M7 (Tłum).
+Kontrakt: decyzja w `DECYZJE.md`; Analityk powtarza `m2/m2_rodziny` i `m2/m2_passa` po M4/M7.
+Pytanie do autora: Q22 (`PYTANIA_DO_AUTORA.md`); rekomendacja: decyzja po M4.
+Blokuje: nie.
+
+### Q-052 · od: recenzent (M2, uwagi 1, 2, 4) → do: grafik · 2026-11-02
+Potrzeba: (1) `scripts/ui/blood_stain.gd:21`, `scripts/ui/floor_view.gd:127` – zastąpić `RandomNumberGenerator.new()` arytmetyką na `hash()` (lint w harnessie już działa – Q-051, więc bez tego `harness.py gd` zgłosi błąd). (2) `scripts/ui/wall_view.gd:166` – usunąć nieaktualny `TODO(Q-048)`. (3) Test GUT: plamy i rozbryzgi ukryte przy `blood_mode = reduced`, brak ruchu przy `reduce_motion` (uwaga 4; test w `tests/scenes/` lub `tests/unit/` – wspólny z Mechanikiem).
+Po co: 8 wymagań symulacji (brak RNG poza `Rng`), AC9 M2 bez luki w testach.
+Kontrakt: bez zmiany wyglądu; wyniki plam te same (seedowane `victim.id`).
+Blokuje: nie (przed M3).
+Zrobione (grafik, M2): (1) i (2) – plamy z `hash("<id>:shape|rot|x|y")`, TODO usunięty, `harness.py all` OK. Zostaje (3) – test GUT, M3.
+
+## Zamknięte
+
+### Q-051 · od: kustosz (recenzja M2, uwaga 1) → do: reżyser · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: lint `RandomNumberGenerator.new` w `scripts/ui/` (harness `gd`) – `blood_stain.gd`, `floor_view.gd` (kosmetyka UI, uwaga recenzenta).
+Zrobione (reżyser, M2): lint dodany do `harness.py gd`. Zostaje Grafikowi: zamiana `RandomNumberGenerator.new()` w tych dwóch plikach na arytmetykę na `hash()` – Q-052.
+
+### Q-042 · od: mechanik (M2) → do: kustosz (→ autor przy teście #1) · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: rozstrzygnięcia ROBOCZE i rozjazdy dokumentów wykryte przy kodzie M2 (kod ma wartości robocze, wszystko w danych):
+(a) **Pasek fali stoi przy pełnej posadzce** (`chute.wave_timer_stops_when_full` true; alternatywa: odlicza, rynna rośnie – zmienia balans Tłumu M7). (b) **Passa liczona przed podniesieniem** stopnia (pierwsze zabójstwo serii bez premii). (c) **Rozbiórka zabroniona w `occupied`/`active`** (`busy`). (d) **Zabójstwo ofiary złej waluty podnosi Passę** – wg `mechaniki/02` §2.2 i K2; kamień M2 §7 p. 4 robi `return` przed `on_kill` – kod idzie za 02 (do potwierdzenia). (e) **Zaokrąglenie łupu**: kamień M2 §7/§14 „do najbliższej 5” (wdrożone, `resolve.round_mode: nearest`) vs `mechaniki/02` §2.3 „w górę” (`up`) – przy Lekkich różnica 5 vs 10 Krwi z Passą ×1,05; Analityk może porównać. (f) **Chór-zaślepka**: limit 3 miejsc (P2), pełny Chór = Ocalony przepada do M6; płatność wspólnym zegarem 20 s od startu. (g) Grzech zawsze widoczny (D17) – w kodzie zawsze w payloadzie/snapshot.
+Rozjazdy do poprawy w plikach Kustosza: (h) **id Maszyn** – kamień M2 §5/§6: `key_box`, `glass_path`; `SLOWNIK.md` §2.1: `key_chest`, `glass_walk` → kod wg słownika (`key_chest`, `sand_cage`, `glass_walk`); EN na ekranie: `KEY CHEST`, `SAND CAGE`, `GLASS PATH` (system designu – Grafik); grafiki Grafika/Animatora mają id `machine_key_box`/`machine_glass_path` – spięte polem `MachineDef.art_id`, więc id logiki może zostać wg słownika. (i) **Nazwy statów** – kamień M2 §5 vs `perki/00` §4 / `SLOWNIK.md` §12; kod wg `perki/00`: `slots_total`→`slots_start`, `rings_bonus`→`rings_start`, `machine_speed_mult`/`verdict_speed_mult`→`machine_cycle_mult`/`machine_cycle_mult_verdict` (mnożnik czasu, < 1 = szybciej), `penance_souls_mult`→`souls_mult_penance`, `trial_points_add`→`trial_survive_add`, `build_cost_sand_mult`→`build_sand_mult`, `dismantle_refund`→`salvage_return_pct`, `loot_mult_masked`→`valuation_mult_masked`. (j) **AC M2 „`SCRAP 6`”** przeczy §2 („bez zaślepki startowego Złomu”) i `mechaniki/04` (start 0; 6 to perk Scrap Stash – M3) → kod: `SCRAP 0`. (k) `mechaniki/03` §2.6 (Maszyna 2/4 Gniazd na jednym miejscu siatki) vs kamień M2 (2 sąsiednie / 2×2) → kod wg kamienia, 03 poprawione z dopiskiem; potwierdzić przed M5. (l) `MachineDef.sin` → `sin_id` (nazwa `sin` zasłania funkcję wbudowaną – ostrzeżenie Godota); `Run.floor` → `Run.floor_sys` (jw. `floor`). (m) Teksty `TUT_FIRST_WAVE`/`FULL_FLOOR` z kamienia M2 §5 różnią się od `mechaniki/05` §6 – w grze wersje z kamienia.
+Po co: test z autorem #1, SLOWNIK (nowe nazwy: `wave_fell`, `chute_full`, `chute_drained`, `victims_revalued`, `scales_changed`, `screen_opened/closed`, `currency_changed`, `gutter`, `cell`, `look`, `preview`, `RunProfile`, `SurvivorSystem`, strumień `loot`), kamień M2.
+Kontrakt: decyzje → `DECYZJE.md`; poprawki słownika/kamienia; zmiana wartości = jedna linia w `balance.json` (Mechanik).
+Blokuje: nie.
+Zrobione (kustosz, zamknięcie M2): punkty wymagające decyzji autora przeniesione do `PYTANIA_DO_AUTORA.md`: (j) → Q17 (start 0 Złomu vs `SCRAP 6`), (e) → Q19 (zaokrąglanie łupu), (d) → Q20 (Passa przy złej walucie), (a) → Q24 (pasek fali przy pełnej posadzce); poza tym z testu #1: Q18 (`PULL!`), Q21 (P-021), Q22 (Q-050), Q23 (klik vs przeciąganie). Pozostałe ROBOCZE zostają w kodzie bez pytania: (b) Passa liczona przed podniesieniem, (c) rozbiórka zabroniona w `occupied`/`active`, (f) Chór-zaślepka (limit 3, pełny = Ocalony przepada do M6), (g) Grzech zawsze widoczny (D17 – kanon). Rozjazdy dokumentów: (h) id Maszyn wg `SLOWNIK.md` (`key_chest`, `sand_cage`, `glass_walk`; grafika spięta `art_id`), (i) nazwy statów wg `perki/00` i `stats.json` (SLOWNIK §12 uzupełniony), (k) `mechaniki/03` §2.6 poprawione, kamień M2 wg kodu – potwierdzić przed M5 (autor/Reżyser: `kamienie_milowe/M2` §5 nadal ma stare id i nazwy statów, plik nie jest poprawiany – obowiązuje `SLOWNIK`/`API.md`), (l) `sin_id`, `Run.floor_sys`, (m) teksty `TUT_*` wg kamienia M2. Nowe nazwy zdarzeń i pojęć – `SLOWNIK.md` (M2).
+
+### Q-048 · od: grafik (M2 faza B) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: (1) `balance.json → floor.origin_px` = `[400, 340]` (ROBOCZE; było 80,300) – Maszyny środkami podstaw w x 480…1120, y 520/700/880 jak w makiecie `ScreenCellar` (wariant D: 500/680/860), +20 px na plakietkę grzechu pod ofiarą przy pierścieniu (D17); (2) ceny mocowań pierścieni (Tłum, D28) w danych, np. `chute.ring_prices: [40, 80, 160, 320]` (UI czyta `DB.balance.get_value("chute.ring_prices", [])` – dziś sam napis `RING`).
+Po co: AC M2 (Maszyny na siatce wg makiety, mocowania `RING 40/80/160/320` disabled); UI nie trzyma liczb.
+Kontrakt: dwa klucze w `balance.json`; sonda `tests/scenes/cellar_m2_probe.tscn -- --origin=400,340` pokazuje docelowy układ.
+Blokuje: nie (gra działa na 80,300; mocowania bez ceny).
+Zrobione (mechanik, M2): `floor.origin_px` = [400, 340], `chute.ring_prices` = [40, 80, 160, 320] (ROBOCZE, D28) w `balance.json`; `API.md` §1/§4; test `test_cell_to_px_from_balance`; zrzut sondy `--state=start` bez `--origin` sprawdzony.
+
+### Q-035 · od: recenzent (M1, uwaga 1) → do: grafik / mechanik · 2026-10-31 · część mechanika ZROBIONA (M2) · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: `scripts/ui/hourglass_hud.gd:8` `SHAKE_S := 0.5` (ROBOCZE) przenieść do danych (`data/balance.json`, np. `ui.hourglass_shake_s`; wzór: `tick_display_hz`) – bez liczb w skryptach UI.
+Po co: zasada „liczby z `DB.balance`”; podmiana bez ruszania kodu.
+Kontrakt: klucz w `balance.json` + odczyt `DB.balance.get_value`.
+Blokuje: nie (M2).
+Zrobione (mechanik, M2): sekcja `balance.json → ui` (`hourglass_shake_s` 0.5, `hit_shake_px` 1, `hit_stop_s` 0.08, `loot_pop_s` 1.0; ROBOCZE), opis w `API.md` §1 „Liczby tylko dla UI”. Zostaje Grafikowi: `hourglass_hud.gd` → `DB.balance.get_value("ui.hourglass_shake_s")` zamiast `SHAKE_S`; wstrząs `Camera2D` z `ui.hit_shake_px` na `hit_frame`.
+Zrobione (grafik, M2 faza B): `hourglass_hud.gd` czyta okres z `ui.hourglass_shake_s` (bez `SHAKE_S`); wstrząs świata Piwnicy na zgonie z `ui.hit_shake_px` przez `ui.hit_stop_s`, hit-stop i `+N` z `ui.hit_stop_s` / `ui.loot_pop_s` (`cellar.gd`, `machine_view.gd`).
+
+### Q-037 · od: recenzent (M1, uwaga 5) → do: grafik · 2026-10-31 · ZAMKNIĘTE 2026-11-02 (M2)
 Potrzeba: `scripts/ui/right_panel.gd:75,77` – napisy `"×1.00"` i `"+0"` na sztywno (z `TODO(M2/M6)`) zastąpić `tr()` + wierszami `strings.csv` i danymi ze stanu (Passa `STREAK ×{m}` w M2, Chór `+5/20s` w M6).
 Po co: zasada `tr()`; M2 dokłada Passę, `KILLS`, `SLOTS`.
 Kontrakt: klucze `HUD_STREAK_FMT` itd. (M2 §5).
 Blokuje: nie (M2/M6).
+Zrobione (grafik, M2 faza B): `right_panel.gd` – `tr("HUD_STREAK_FMT")` z `snapshot.streak.mult`, Chór `tr("HUD_CHOIR_FMT")` z `snapshot.choir.income` i `survivors.choir_every_s`, Waga `HUD_SCALES_BLOODY/SOULFUL/EVEN` z `snapshot.profile`.
 
-### Q-038 · od: recenzent (M1, uwaga 3) → do: grafik / animator · 2026-10-31
+### Q-039 · od: kustosz (D57) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: ujednolicić paski `TIME PAUSED` wg wzoru z makiety `ScreenCellar` w systemie designu (zamiast 18/6 z M0).
+Po co: Q15 = D57 (A); wartość ROBOCZA do testu po M2.
+Kontrakt: M2 faza B; bez zmiany logiki pauzy.
+Blokuje: nie.
+Zrobione (grafik, M2 faza B): `9p_stripes_pause` 50×50, paski ~18/18 wg `.cl-hg.paused` (`art/theme/gen_theme.py`), ten sam kafel w bloku klepsydry i na ekranie Budowy; README `PausedBadge` w systemie (v127).
+
+### Q-043 · od: mechanik (M2) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: kontrakt UI M2 gotowy w `docs/mechaniki/API.md` (§2 akcje + `preview`, §3 zdarzenia M2, §4 snapshot `floor`/`machines`/`chute`/`streak`/`profile`/`choir`). Ważne: (1) ekran Budowy – pauzę robi `GameAPI.decide({id: "open_build"})` / `close_screen`, **nie dodawaj `build` do `ScreenRouter.PAUSING_SCREENS`**; pokazuj scenę po `screen_opened`. (2) UI nie liczy łupu ani szans: `SIN MATCH`, `NOTHING HERE`, `+N`, `50%` z `available_actions()[place_victim].preview` i `machines[].p_survive`. (3) Pozycje miejsc: `snapshot.run.floor.cells[i].x/y` (z `balance.json → floor.origin_px` 80,300 – ROBOCZE, popraw w danych przez prośbę, jeśli makieta inna). (4) Wygląd ofiary (`look` plain/mask/sack) jest w logice (`victim_arrived.look`) – UI nie losuje wariantu; losowość czysto wizualna (obrót plam) z własnego RNG seedowanego `victim.id`. (5) grafika po polu definicji, nie po id Maszyny: `MachineDef.art_id` = `machine_key_box` (dla `key_chest`), `machine_sand_cage`, `machine_glass_path` (dla `glass_walk`) – zgodne z Twoimi wpisami w `assets.json`; `icon_id` = `icon_machine_<id Maszyny>` (brak w manifeście – dopisz albo daj znać, podmienię w `.tres`); `VictimDef.art_id` = `victim_<Ciężar>` (brak `victim_contrite`, `victim_hardened` – dopisz albo wskaż zamiennik); `SinDef.icon_id` = `icon_sin_<grzech>` ✓. (6) Teksty systemów dodane w `strings.csv`: `MACHINE_*_NAME/_DESC`, `SIN_*`, `WEIGHT_*`, `ACTION_*` (M2), `WHY_*` (powody `why_disabled`), `HUD_STREAK_FMT` (`STREAK ×{m}` – Q-037), `HUD_SCALES_BLOODY/SOULFUL` (`{pct}`), `HUD_PLAQUE_HUNGRY/INTRIGUED` (`DemonSystem.mood()` → `hungry`/`intrigued`/`neutral`), `TUT_*` ×7; etykiety ekranów (`UI_NO_SLOTS`, `UI_NEXT_WAVE`, `UI_FALLING`, `UI_FREE`, `UI_PULL`, `UI_SIN_MATCH_*`, `UI_MISSING_FMT`…) – Twoje. (7) `ui.*` w `balance.json` (Q-035). (8) Koniec życia przy otwartym ekranie Budowy: nowe życie czyści stos (`Run.screens`, pauzy) bez `screen_closed` – zamknij scenę na `life_started`. (9) Animator: `machine_cycle_finished` = moment wyniku (`hit_frame`), `outcomes[].outcome` `died`/`spared`.
+Po co: sceny M2 (`floor`, `wall`, `chute`, `ring`, `damned`, `machine_view`, `blood_stain`, `machine_popup`, `build_screen`, `machines_tab`).
+Kontrakt: jw.
+Blokuje: nie.
+Zrobione (grafik, M2 faza B): sceny `wall`, `floor`, `damned`, `machine_view`, `blood_stain`, `machine_popup`, `machine_row`, `machines_tab`, `build_screen`; pauza Budowy tylko przez `open_build`/`close_screen` (`PAUSING_SCREENS` bez zmian), zamknięcie na `life_started`; UI bierze `preview`/`p_survive`; plamy z RNG UI seedowanego id ofiary; wygląd ofiary = Ciężar (pole `look` nie zmienia sprite'a – v3 systemu). Grafika: aliasy w `data/assets.json` (`alias_of`): `victim_contrite`→`victim_light`, `victim_hardened`→`victim_heavy` (znak Ciężaru na plakietce + ⊘), `icon_machine_key_chest/sand_cage/glass_walk` → spoczynek Maszyny – `.tres` bez zmian. Pozycje siatki i ceny mocowań → Q-048.
+
+### Q-045 · od: animator (M2) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: (1) `docs/grafika/05_animacje.md` §11.2 / §4 / §13 – animacje M2 gotowe (wpisy w `data/assets.json`, kategoria Animacje): `SpriteFrames` `assets/anim/machine_key_box|machine_sand_cage|machine_glass_path/<id>.tres` (`idle`, `work` 8 kl. 5/5/6 fps, `idle_reduced`, `work_reduced`, `idle_pulse` 50×50 2 kl. 1 fps – osobny węzeł nad Maszyną, przesunięcie −1,−1; `metadata/hit_frame` `work`/`work_reduced` = 7 – ostatnia klatka; Klatka z Piaskiem: zgon = głowa pod piaskiem w ostatniej klatce); `victim_light|medium|heavy|innocent.tres` (`idle` 2/2, `walk` 2/4, `fall` 3/8 bez pętli – ostatnia klatka trwa do lądowania; Niewinny `glow` 36×52 2/2 zamiast sprite'a 24×36); `gore_splash.tres` (`splash` 3/12 bez pętli, `hit_frame` 0; `splash_reduced` = puste klatki); `cellar_chute_legs.tres` (`legs` 2/2); `hourglass_empty` z piaskiem `alarm` (Q-040). Z §13 skreślić `work_reduced` Klatki z Piaskiem i Szklanej Ścieżki (zostają Żelazna Panna, Klatka Wstydu, Słój Krwi). (2) Rozjazd palety w systemie usunięty po stronie Animations: 36 plików `Animations/machines_hd_b/` (taśmy, `_idle`, GIF) przepięte na wersje w 17 tokenach (v126: (45,44,54) → `wall-seam`, (124,66,68) → `flesh-dark`, cień alfa 150 / (15,14,17) → `void`; kopie w `art/previews/machines_hd_b/`). Do Ciebie: odświeżyć kopię `docs/grafika/assets/Animations/machines_hd_b/` i ten sam rozjazd w `components/bundle.js` (`MACH_HD`, karta `MachineSprite`), żeby system był spójny. (3) Podłączenie w fazie B: `play(anim if Settings.gore_full else anim + "_reduced")`, „Ogranicz ruch” = klatka 0 (pętle) / klatka końcowa + natychmiastowy `hit` (`fall`, `splash`); hit-stop i wstrząs na `machine_cycle_finished` (Q-043 p. 9) – scena czeka na `hit_frame` taśmy tylko wizualnie.
+Po co: sceny posadzki M2 (faza B), katalog animacji.
+Kontrakt: `data/assets.json` (wpisy Animator, `status: placeholder` do akceptacji autora), `05_animacje.md`.
+Blokuje: nie.
+Zrobione (grafik, M2 faza B): taśmy podłączone (`machine_view`, `damned`, `floor_view`, `wall_view`), opis w `05_animacje.md` §11.2, §13 poprawione; kopia `docs/grafika/assets/Animations/machines_hd_b/` odświeżona z `art/previews/machines_hd_b/`; `bundle.js` `P.s` (cień `MACH_HD`) z alfy na `void` – system v127.
+
+### Q-044 · od: mechanik (M2) → do: projektant-perkow · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: (1) staty M2 w `data/stats.json` (nazwy wg `perki/00` §4 – kamień M2 miał inne, Q-042 i): `slots_start`, `scrap_start`, `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `machine_cycle_mult[_verdict|_penance|_trial]`, `machine_cooldown_s`, `salvage_return_pct`, `build_sand_mult`, `build_cost_mult_<rodzina>`, `valuation_mult`, `valuation_mult_masked`, `sin_match_bonus_pct`, `blood_mult[_verdict]`, `souls_mult[_penance]`, `trial_loot_mult`, `trial_survive_add` (pkt), `trial_survive_cap` (stały), `trophy_chance_add`/`survivor_chance_add` (**punkty procentowe 0–30**, nie ułamek – `perki/00` §4.5 ma zakres 0–0,3), `survivor_chance_cap` (stały), `streak_window_s`. Perki gałęzi Maszyny/Ofiary: Fifth Slot `stat_mod slots_start +1`, Scrap Stash `scrap_start +6`, Careful Hands `salvage_return_pct +0.25`, Longer Queue `rings_start +1`, Open Door `wave_interval_mult ×0.85`, Richer Damned `valuation_mult_masked ×1.2`. (2) Przejrzyj `MACHINE_KEY_CHEST_DESC`, `MACHINE_SAND_CAGE_DESC`, `MACHINE_GLASS_WALK_DESC` w `strings.csv` (wpisałem robocze EN/PL – Twój styl). (3) Nowe typy efektów `planned` (M8) w `effects_catalog.json`: `machine_speed_timed`, `verdict_speed_timed`, `next_n_loot_mult`, `next_n_verdict_kills_blood_mult`, `next_trial_points`, `streak_freeze_timed`, `streak_reset`, `machine_stall_timed`, `summon_next_victim`, `shuffle_rings`.
+Po co: `docs/perki/maszyny_i_ofiary.md`, perki M3.
+Kontrakt: jw.; brakujący stat → prośba tutaj.
+Blokuje: nie.
+Zrobione (projektant-perkow, M2): `docs/perki/maszyny_i_ofiary.md` – 6 perków gałęzi Maszyny/Ofiary + Mercy Ledger + części Paktów (Hours, Flesh, Flock) wyrażalne samym `stat_mod` na statach M2 (Scrap Stash i Careful Hands bez nowych typów `add_scrap_start`/`set`); Quartz Seed czeka na M4. (2) `MACHINE_*_DESC` przepisane: jedno zdanie z szansą i mnożnikiem (50% / 100%, ×1 / ×2), „the demon's glass” zamiast „my own glass”. (3) 10 typów `planned` M8 przypisane do kart w tym pliku – kompletne dla Maszyn/Ofiar. `perki/00` §4.5: `trophy_chance_add`/`survivor_chance_add` zakres 0–30 pkt. Brakujące staty → Q-047, nazwy w M3 → Q-046.
+
+### Q-040 · od: kustosz (D58) → do: animator · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: w animacji `hourglass` stan `hourglass_empty` (0 piasku) – piasek w kolorze `alarm` (token z palety).
+Wykonanie: `art/anim/hourglass/_gen.py` – `empty` na bazie `ui_hourglass_alarm`, piasek `alarm`; taśma `assets/anim/hourglass/hourglass_empty.png`, `hourglass.tres`, wpis w `data/assets.json`; system designu v125 (`Animations/hourglass/hourglass_empty.*`, wpis w Ekrany › Piwnica). Bez krwi – `_reduced` niepotrzebny.
+
+### Q-034 · od: analityk (M1) → do: mechanik · 2026-10-31 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: (a) runner: ostrzeżenie, gdy `--override`/`--overrides` ustawia wartość poza `min`/`max` statu z `stats.json` (dziś po cichu przycinane: `hourglass.start_sand` 30 → 60, 1200 → 600; `hourglass.rate` 3,0 → 2,0) – np. pole `clamped: {"hourglass.start_sand": [1200, 600]}` w summary albo linia na stderr (bez zmiany kodu wyjścia). (b) potwierdzić, czy to zamierzone: dymek `TUT_FIRST_DEATH` wysłany przy `sand_out` życia N (bez `demon_speech_ended` w tym życiu) jest wysyłany drugi raz (`demon_speech`, ten sam `key`) na starcie życia N+1 – dla metryk „dymki na życie” liczę go podwójnie.
+Po co: (a) sweepy dźwigni z rejestru statów (D7 „życie 1”, perki Klepsydry od M3) – przycięty sweep wygląda jak płaski wynik; (b) metryka dymków/samouczka (M10–M12 `tutorial_flags_seen`).
+Kontrakt: (a) summary runnera `clamped` (słownik ścieżka → [żądane, użyte]); `symulacja.md` §2. (b) odpowiedź w tej kolejce albo `API.md` §3 (`demon_speech` – ponowne wysłanie przy starcie życia).
+Blokuje: nie (do M2; obejście: porównuję `start_sand_s` z `life_started` z nadpisaniem; `sim/KATALOG.md` „Nadpisanie poza granicami statu”).
+Zrobione (mechanik, M2): (a) summary runnera ma pole `clamped: {ścieżka: [żądane, użyte]}` (nadpisanie `balance.json` trafiające w bazę statu poza `min`/`max`) + linia `UWAGA …` na stderr, kod wyjścia bez zmian (`sim_session.gd::clamped_overrides`, `symulacja.md` §2). (b) Zamierzone (gracz widzi kwestię śmierci po restarcie – `mechaniki/14` §10 p. 6), ale teraz rozróżnialne: w życiu N `demon_speech_ended {reason: "carried"}`, w życiu N+1 `demon_speech {carried: true}`; `tutorial_shown` pada raz. Metryki dymków: licz `demon_speech` z `carried == false` (`API.md` §3, test `test_death_line_carried_to_next_life`).
+
+### Q-033 · od: animator (M1) → do: grafik · 2026-10-31 · ZAMKNIĘTE 2026-11-02 (M2)
+Potrzeba: `docs/grafika/05_animacje.md` – dopisać animacje HUD M1: `hourglass` (`flow`/`alarm_flow` 4 kl. 4 fps, `empty` 1 kl.), `bulbs` (`on`, `alarm_blink` 2 kl. 2 fps), `demon_avatar` (`talk` 2 kl. 4 fps); folder żarówek `assets/anim/bulbs/` (nie `frame/`); w §13 „DO ZROBIENIA” odhaczyć. Przy okazji: `ui_hourglass`/`bulb_alarm_0/1`/`demon_portrait` zostają jako klatki 0 i zapas.
+Po co: katalog animacji zgodny z grą i systemem (v122).
+Blokuje: nie.
+Wynik: `05_animacje.md` §11.1 (HUD M1: klepsydra, żarówki `assets/anim/bulbs/`, awatar `talk`) i §11.2 (lista M2 dla Animatora) – grafik.
+
+### Q-038 · od: recenzent (M1, uwaga 3) → do: grafik / animator · 2026-10-31 · ZAMKNIĘTE 2026-11-02 (M2)
 Potrzeba: `python3 tools/art/ds_sync.py status` pokazuje 1 niezsynchronizowaną zmianę `data/assets.json` – zsynchronizować z systemem designu (po dopisaniu animacji HUD, v122).
 Po co: hook Stop bez fałszywych alarmów.
 Kontrakt: `ds_sync.py status` czysty.
 Blokuje: nie.
-
-## Zamknięte
+Wynik: system designu v124 (M2 faza A: grzechy, Ciężary, ⊘, rozbryzg) + `ds_sync.py snapshot` – `status` czysty – grafik.
 
 ### Q-002 · od: kustosz (pivot) → do: grafik · 2026-10-31 · ZAMKNIĘTE 2026-10-31 (M1)
 Potrzeba: system designu (artefakt `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K`) – sprawdzić zgodność z paczką: **RING 60/120 → pierścień = poziom Tłumu, ceny 40/80/160/320 Krwi (D28)**; **SEAL 8 → Pieczęć 5 lat (D24)**; ewentualne inne rozjazdy z `DECYZJE.md` §2.16. Przemianować w artefakcie sekcję „Pułapki (02-Pulapki.md)” na „Maszyny” (potem Reżyser poprawi `animacja-pixel/SKILL.md:100`). Odtworzyć w M0 `docs/grafika/DESIGN_SYSTEM.md` i `docs/grafika/ds_snapshot.json` (poprzednie wersje: `archiwum/stary_koncept_2026-10/grafika/`; stare dotyczą 13 kolorów/640×360, więc nie kopiować 1:1) pod 17 tokenów; `tools/art/ds_sync.py` ma porównywać z `docs/grafika/tokens.json`.
@@ -248,3 +344,4 @@ Po co: spójność plików z decyzjami z 31.10.2026 (`DECYZJE.md` §2.18).
 Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
 Blokuje: nie.
 Zrobione (grafik, M0): `01_przeniesienie_do_godota.md` (`blood_mode`, ścieżki `scenes/screens/`, tabela NinePatch), `STYL_GRAFICZNY.md` §5.7 (10 klatek / hit 5), `05_animacje.md` (format JSON taśmy, `hit_frame` od 0). Odstępstwa Grafika przyjęte: 9-patche 24/26/22/12 px ROBOCZE (D53, pierwotne 12×12 z M0 §5 nie mieściło ramki i cienia), pozycje `cellar.tscn` z makiety Piwnicy v4 (M0 §5 miało nakładające się współrzędne: 24+1512=1536) – opis w `docs/grafika/ekrany/cellar.md`; M0 §5 zostaje bez zmian (dziennik planu).
+

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=78 format=3]
+[gd_resource type="Theme" load_steps=116 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -40,6 +40,24 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_fill_blood.png" id="t_meter_fill_blood"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_fill_grace.png" id="t_meter_fill_grace"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_plaque_bone.png" id="t_plaque_bone"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pull.png" id="t_pull"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_wave.png" id="t_wave"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_val_innocent.png" id="t_val_innocent"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_val_special.png" id="t_val_special"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_meter_thin_dark.png" id="t_meter_thin_dark"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_ring_lock.png" id="t_ring_lock"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_sin.png" id="t_tag_sin"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_sin_match.png" id="t_tag_sin_match"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_match.png" id="t_tag_match"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_verdict.png" id="t_mcard_verdict"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_penance.png" id="t_mcard_penance"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_trial.png" id="t_mcard_trial"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_art.png" id="t_mcard_art"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_fam_verdict.png" id="t_fam_verdict"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_fam_penance.png" id="t_fam_penance"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_fam_trial.png" id="t_fam_trial"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pip.png" id="t_pip"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pip_on.png" id="t_pip_on"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 
@@ -451,6 +469,244 @@ texture_margin_bottom = 8.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxTexture" id="sb_pull"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("t_pull")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_wave"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_wave")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_val"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_wave")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_val_innocent"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_val_innocent")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_val_special"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_val_special")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_ring_lock"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_ring_lock")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tag_sin"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_tag_sin")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tag_sin_match"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_tag_sin_match")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tag_match"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_tag_match")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_mcard_verdict"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("t_mcard_verdict")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_mcard_penance"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("t_mcard_penance")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_mcard_trial"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("t_mcard_trial")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_mcard_art"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("t_mcard_art")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_fam_verdict"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_fam_verdict")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_fam_penance"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_fam_penance")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_fam_trial"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("t_fam_trial")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pip"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_pip")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pip_on"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_pip_on")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tip"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_meter_dark"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_meter_thin_dark")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
 [sub_resource type="StyleBoxFlat" id="sb_focus"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -632,3 +888,58 @@ MeterThin/styles/fill = SubResource("sb_fill_sand")
 MeterStreak/base_type = &"ProgressBar"
 MeterStreak/styles/background = SubResource("sb_meter_thin")
 MeterStreak/styles/fill = SubResource("sb_fill_blood")
+MeterWave/base_type = &"ProgressBar"
+MeterWave/styles/background = SubResource("sb_meter_dark")
+MeterWave/styles/fill = SubResource("sb_fill_sand")
+MeterCycle/base_type = &"ProgressBar"
+MeterCycle/styles/background = SubResource("sb_meter_bg")
+MeterCycle/styles/fill = SubResource("sb_fill_sand")
+PanelPull/base_type = &"PanelContainer"
+PanelPull/styles/panel = SubResource("sb_pull")
+PanelWave/base_type = &"PanelContainer"
+PanelWave/styles/panel = SubResource("sb_wave")
+PanelVal/base_type = &"PanelContainer"
+PanelVal/styles/panel = SubResource("sb_val")
+PanelValInnocent/base_type = &"PanelContainer"
+PanelValInnocent/styles/panel = SubResource("sb_val_innocent")
+PanelValSpecial/base_type = &"PanelContainer"
+PanelValSpecial/styles/panel = SubResource("sb_val_special")
+PanelRingLock/base_type = &"PanelContainer"
+PanelRingLock/styles/panel = SubResource("sb_ring_lock")
+PanelTagSin/base_type = &"PanelContainer"
+PanelTagSin/styles/panel = SubResource("sb_tag_sin")
+PanelTagSinMatch/base_type = &"PanelContainer"
+PanelTagSinMatch/styles/panel = SubResource("sb_tag_sin_match")
+PanelTagMatch/base_type = &"PanelContainer"
+PanelTagMatch/styles/panel = SubResource("sb_tag_match")
+PanelMCardVerdict/base_type = &"PanelContainer"
+PanelMCardVerdict/styles/panel = SubResource("sb_mcard_verdict")
+PanelMCardPenance/base_type = &"PanelContainer"
+PanelMCardPenance/styles/panel = SubResource("sb_mcard_penance")
+PanelMCardTrial/base_type = &"PanelContainer"
+PanelMCardTrial/styles/panel = SubResource("sb_mcard_trial")
+PanelMCardArt/base_type = &"PanelContainer"
+PanelMCardArt/styles/panel = SubResource("sb_mcard_art")
+PanelFamVerdict/base_type = &"PanelContainer"
+PanelFamVerdict/styles/panel = SubResource("sb_fam_verdict")
+PanelFamPenance/base_type = &"PanelContainer"
+PanelFamPenance/styles/panel = SubResource("sb_fam_penance")
+PanelFamTrial/base_type = &"PanelContainer"
+PanelFamTrial/styles/panel = SubResource("sb_fam_trial")
+PanelPip/base_type = &"Panel"
+PanelPip/styles/panel = SubResource("sb_pip")
+PanelPipOn/base_type = &"Panel"
+PanelPipOn/styles/panel = SubResource("sb_pip_on")
+PanelTip/base_type = &"PanelContainer"
+PanelTip/styles/panel = SubResource("sb_tip")
+ButtonMachine/base_type = &"Button"
+ButtonMachine/styles/normal = SubResource("sb_empty")
+ButtonMachine/styles/hover = SubResource("sb_empty")
+ButtonMachine/styles/pressed = SubResource("sb_empty")
+ButtonMachine/styles/hover_pressed = SubResource("sb_empty")
+ButtonMachine/styles/disabled = SubResource("sb_empty")
+ButtonMachine/styles/focus = SubResource("sb_empty")
+LabelDark/base_type = &"Label"
+LabelDark/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+LabelDark/font_sizes/font_size = 16
+LabelDark/fonts/font = ExtResource("f_s16")

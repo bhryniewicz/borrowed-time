@@ -1,5 +1,319 @@
-# Piwnica 1920×1080 (M1: rama z rurami i żarówkami, tablica, prawy panel HUD, dymek demona, LAST CHANCE,
-# TIME PAUSED). Spec: docs/grafika/ekrany/cellar.md, makieta ScreenCellar.html (v4, system designu – D56).
-# Komponenty same czytają stan (Run, Hourglass, Settings) i słuchają EventBus; nic tu nie liczy i nic nie zapisuje.
-# Kotwice: PlayField rozciąga się z oknem (aspect=expand), RightPanel trzyma się prawej krawędzi.
+# Piwnica 1920×1080 (M1: rama, tablica, prawy panel HUD, dymek demona, LAST CHANCE, TIME PAUSED; M2: ściana z Zsypem
+# i pierścieniami, posadzka z Maszynami, gra ręczna, ekran Budowy, plamy). Spec: docs/grafika/ekrany/cellar.md,
+# makieta ScreenCellar.html (v4, wariant D – system designu, D56).
+# Gra ręczna (M2 §7): klik ofiary → podświetlenie wolnych Maszyn (preview z available_actions) → klik Maszyny =
+# `GameAPI.decide(place_victim)`; przeciąganie ofiary na Maszynę – ta sama akcja; Esc / PPM / klik w posadzkę
+# anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
+# Ekran Budowy: pauzę robi akcja `open_build` / `close_screen` (Q-043) – Piwnica pokazuje scenę po `screen_opened`.
+# Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
+
+const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
+const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
+const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const DRAG_PX := 8.0  # próg przeciągania (px ekranu)
+const TOAST_Y := -64  # dymki wyniku nad Maszyną (nad `+N`)
+const TOAST_STEP := -36
+
+@onready var _play: Control = $PlayField
+@onready var _world: Control = %World
+@onready var _floor: FloorView = %Floor
+@onready var _wall: WallView = %Wall
+@onready var _walkers: Control = %Walkers
+@onready var _overlay: Control = %Overlay
+@onready var _build_layer: Control = %BuildLayer
+
+var _selected := -1
+var _press_victim := -1
+var _press_pos := Vector2.ZERO
+var _dragging := false
+var _ghost: Damned = null
+var _targets_dirty := false
+var _popup: MachinePopup = null
+var _build: BuildScreen = null
+var _shake_t := 0.0
+var _world_pos := Vector2.ZERO
+var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
+
+
+func _ready() -> void:
+	_world_pos = _world.position
+	_floor.walk_layer = _walkers
+	_wall.victim_pressed.connect(_on_victim_pressed)
+	_wall.victim_released.connect(_on_victim_released)
+	_floor.machine_pressed.connect(_on_machine_pressed)
+	EventBus.victim_placed.connect(_on_victim_placed)
+	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
+	EventBus.trial_resolved.connect(_on_trial_resolved)
+	EventBus.trophy_dropped.connect(func(p: Dictionary) -> void:
+		_toast(int(p.get("machine", -1)), tr("UI_TROPHY_DROP"), &"icon_trophy"))
+	EventBus.survivor_appeared.connect(func(p: Dictionary) -> void:
+		var key := "UI_SURVIVOR_CHOIR" if str(p.get("to", "")) == "choir" else "UI_SURVIVOR_LOST"
+		_toast(int(p.get("machine", -1)), tr(key), &"icon_soul"))
+	EventBus.screen_opened.connect(_on_screen_opened)
+	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _close_build())
+	EventBus.life_started.connect(_on_life_started)
+	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
+			EventBus.machine_built, EventBus.machine_dismantled]:
+		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
+
+
+func _process(delta: float) -> void:
+	if Run.is_alive:
+		var snap := Run.snapshot()
+		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
+		_wall.sync(snap.get("chute", {}), delta)
+		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
+			_cancel()
+	if _targets_dirty and _selected >= 0:
+		_targets_dirty = false
+		_highlight()
+	_tick_drag()
+	_tick_shake(delta)
+	_tick_toasts(delta)
+
+
+# --- zaznaczenie i położenie ofiary ------------------------------------------------------------------------------
+
+func _on_victim_pressed(victim_id: int) -> void:
+	_close_popup()
+	_press_victim = victim_id
+	_press_pos = get_global_mouse_position()
+	_dragging = false
+	if _selected == victim_id:
+		return
+	_select(victim_id)
+
+
+func _on_victim_released(victim_id: int, global_pos: Vector2) -> void:
+	var was_drag := _dragging
+	_press_victim = -1
+	_dragging = false
+	_free_ghost()
+	if not was_drag:
+		return
+	var m := _floor.machine_at(global_pos)
+	if m >= 0:
+		_place(victim_id, m)
+	else:
+		_cancel()
+
+
+func _select(victim_id: int) -> void:
+	_selected = victim_id
+	_wall.set_selected(victim_id)
+	_highlight()
+
+
+func _highlight() -> void:
+	var targets := {}
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
+				and int(a["params"].get("victim", -1)) == _selected:
+			targets[int(a["params"]["machine"])] = a.get("preview", {})
+	_floor.set_targets(targets)
+
+
+func _cancel() -> void:
+	_selected = -1
+	_press_victim = -1
+	_dragging = false
+	_free_ghost()
+	_wall.set_selected(-1)
+	_floor.set_targets({})
+
+
+func _place(victim_id: int, machine_id: int) -> void:
+	var r := GameAPI.decide({"id": "place_victim", "params": {"victim": victim_id, "machine": machine_id}})
+	_cancel()
+	if not bool(r.get("ok", false)):
+		_on_machine_pressed(machine_id)  # nie można (zajęta) → dymek Maszyny z powodem
+
+
+func _on_machine_pressed(machine_id: int) -> void:
+	if _selected >= 0:
+		var v := _floor.view(machine_id)
+		if v != null and v.highlighted:
+			_place(_selected, machine_id)
+			return
+		_cancel()
+	_open_popup(machine_id)
+
+
+func _tick_drag() -> void:
+	if _press_victim < 0:
+		return
+	var mp := get_global_mouse_position()
+	if not _dragging and mp.distance_to(_press_pos) >= DRAG_PX:
+		_dragging = true
+		_ghost = DAMNED.instantiate() as Damned
+		_ghost.show_plaques = false
+		_ghost.set_victim(_wall.victim_data(_press_victim))
+		_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_overlay.add_child(_ghost)
+		_ghost.propagate_call(&"set_mouse_filter", [Control.MOUSE_FILTER_IGNORE])
+	if _ghost != null:
+		_ghost.global_position = UiBits.snap(mp + Vector2(0, 54), 3)
+
+
+func _free_ghost() -> void:
+	if _ghost != null:
+		_ghost.queue_free()
+		_ghost = null
+
+
+func _on_victim_placed(p: Dictionary) -> void:
+	var vid := int(p.get("victim", -1))
+	_floor.walk(_wall.victim_data(vid), _wall.victim_feet(vid), int(p.get("machine", -1)))
+
+
+# --- wynik cyklu: klatka wyniku, łup, plama, wstrząs --------------------------------------------------------------
+
+func _on_cycle_finished(p: Dictionary) -> void:
+	var mid := int(p.get("machine", -1))
+	var v := _floor.view(mid)
+	if v == null:
+		return
+	var outcomes: Array = p.get("outcomes", [])
+	v.show_hit()
+	v.show_loot(outcomes)
+	var died := false
+	for o: Dictionary in outcomes:
+		if str(o.get("outcome", "")) == "died":
+			died = true
+			_floor.add_stain(mid, int(o.get("victim", -1)))
+	if died:
+		_floor.add_splash(mid)
+		if not Settings.reduce_motion and Settings.screen_shake:
+			_shake_t = float(DB.balance.get_value("ui.hit_stop_s", 0.0))
+
+
+func _tick_shake(delta: float) -> void:
+	if _shake_t > 0.0:
+		_shake_t -= delta
+		var px := float(DB.balance.get_value("ui.hit_shake_px", 0))
+		_world.position = _world_pos + Vector2(px if int(_shake_t * 60.0) % 2 == 0 else -px, 0)
+		if _shake_t <= 0.0:
+			_world.position = _world_pos
+
+
+func _on_trial_resolved(p: Dictionary) -> void:
+	var pct := roundi(float(p.get("p_survive", 0.0)) * 100.0)
+	_toast(int(p.get("machine", -1)), "%d%%" % pct, &"icon_soul" if bool(p.get("survived", false)) else &"icon_blood")
+
+
+## Dymek nad Maszyną (Próba `50%`, `+1 TROPHY`, `SURVIVOR → CHOIR`) na `ui.loot_pop_s`.
+func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
+	var v := _floor.view(machine_id)
+	if v == null:
+		return
+	var slot := 0
+	for t in _toasts:
+		if int(t["machine"]) == machine_id:
+			slot = maxi(slot, int(t["slot"]) + 1)
+	var p := UiBits.panel(&"PanelPull")
+	var row := UiBits.hbox(4)
+	row.add_child(UiBits.icon(icon_id, 2))
+	row.add_child(UiBits.label(text, &"LabelDark"))
+	p.add_child(row)
+	_overlay.add_child(p)
+	p.reset_size()
+	var top := _overlay.get_global_transform().affine_inverse() * v.global_position
+	p.position = Vector2(roundf(top.x + (MachineView.SIZE.x - p.size.x) * 0.5), top.y + TOAST_Y + slot * TOAST_STEP)
+	_toasts.append({"node": p, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)), "machine": machine_id,
+		"slot": slot})
+
+
+func _tick_toasts(delta: float) -> void:
+	for t in _toasts.duplicate():
+		t["t"] = float(t["t"]) - delta
+		if float(t["t"]) <= 0.0:
+			(t["node"] as Node).queue_free()
+			_toasts.erase(t)
+
+
+# --- dymek Maszyny ------------------------------------------------------------------------------------------------
+
+func _open_popup(machine_id: int) -> void:
+	_close_popup()
+	var v := _floor.view(machine_id)
+	if v == null:
+		return
+	var dis: Dictionary = {}
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"dismantle" and int(a["params"].get("machine", -1)) == machine_id:
+			dis = a
+	_popup = POPUP.instantiate() as MachinePopup
+	_overlay.add_child(_popup)
+	_popup.setup(v.machine, dis)
+	_popup.dismantle_requested.connect(_on_dismantle)
+	var inv := _overlay.get_global_transform().affine_inverse()
+	var r := Rect2(inv * v.global_position, MachineView.SIZE)
+	_popup.place_near.call_deferred(r, Rect2(%Field.position, %Field.size))
+
+
+func _close_popup() -> void:
+	if _popup != null:
+		_popup.queue_free()
+		_popup = null
+
+
+func _on_dismantle(machine_id: int) -> void:
+	GameAPI.decide({"id": "dismantle", "params": {"machine": machine_id}})
+	_close_popup()
+
+
+# --- ekran Budowy -------------------------------------------------------------------------------------------------
+
+func _on_screen_opened(p: Dictionary) -> void:
+	if str(p.get("id", "")) != "build":
+		return
+	_close_build()
+	_cancel()
+	_close_popup()
+	_build = BUILD.instantiate() as BuildScreen
+	_build.setup({"machine": str(p.get("machine", ""))})
+	_build.close_requested.connect(func() -> void: GameAPI.decide({"id": "close_screen"}))
+	_build_layer.add_child(_build)
+
+
+func _close_build() -> void:
+	if _build != null:
+		_build.queue_free()
+		_build = null
+
+
+func _on_life_started(_p: Dictionary) -> void:
+	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
+	_close_popup()
+	_cancel()
+	for t in _toasts:
+		(t["node"] as Node).queue_free()
+	_toasts.clear()
+
+
+# --- anulowanie ---------------------------------------------------------------------------------------------------
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+		var b := (e as InputEventMouseButton).button_index
+		if b == MOUSE_BUTTON_LEFT or b == MOUSE_BUTTON_RIGHT:
+			_cancel()
+			_close_popup()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
+		_cancel()
+		_close_popup()
+	elif e.is_action_pressed(&"ui_cancel"):
+		if _build != null:
+			GameAPI.decide({"id": "close_screen"})
+		elif _popup != null:
+			_close_popup()
+		elif _selected >= 0:
+			_cancel()
+		else:
+			return
+		get_viewport().set_input_as_handled()

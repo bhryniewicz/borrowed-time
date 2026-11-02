@@ -1,0 +1,169 @@
+# Damned (system designu, Postacie; makieta ScreenCellar `.cl-val`): ofiara 24×36 ×3 stojąca stopami w punkcie
+# węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluta, której nie da – ⊘), pod stopami plakietka
+# Ciężaru i grzechu (grzech zawsze widoczny – D17). Zaznaczona: strzałka `icon_select_arrow` nad plakietką.
+# Wygląd = Ciężar (twarz / maska / worek – v3 systemu); pole logiki `look` nie zmienia sprite'a (04_assety, M2 faza A).
+# Animacje Animatora: `idle` (pętla), `fall` (raz, przy pojawieniu się), `walk` (droga do Maszyny).
+# Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
+class_name Damned
+extends Control
+
+signal pressed(victim_id: int)
+signal released(victim_id: int, global_pos: Vector2)
+
+const SCALE := 3
+const VAL_GAP := 6  # .cl-val margin-bottom
+const TAG_GAP := 6
+const ARROW_GAP := 4
+
+var victim: Dictionary = {}
+var victim_id := -1
+var selected := false:
+	set(v):
+		selected = v
+		if _arrow != null:
+			_arrow.visible = v
+var show_plaques := true
+
+var _sprite: TextureRect
+var _anim := UiAnim.new()
+var _val: PanelContainer
+var _tag: PanelContainer
+var _arrow: TextureRect
+var _art := &""
+var _base := &""
+var _key := ""
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sprite = TextureRect.new()
+	_sprite.mouse_filter = Control.MOUSE_FILTER_STOP
+	_sprite.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_sprite.gui_input.connect(_on_sprite_input)
+	add_child(_sprite)
+	_anim.target = _sprite
+	_anim.finished.connect(_on_anim_finished)
+	add_child(_anim)
+	_val = UiBits.panel(&"PanelVal")
+	_val.resized.connect(_layout)
+	add_child(_val)
+	_tag = UiBits.panel(&"PanelTagSin")
+	_tag.resized.connect(_layout)
+	add_child(_tag)
+	_arrow = UiBits.icon(&"icon_select_arrow", SCALE)
+	_arrow.visible = selected
+	add_child(_arrow)
+	_layout()
+	if not victim.is_empty():
+		_build()
+
+
+## Dane ofiary (wpis snapshotu). Przebudowa tylko przy zmianie wyceny/Ciężaru.
+func set_victim(v: Dictionary) -> void:
+	victim = v
+	victim_id = int(v.get("id", -1))
+	if is_node_ready():
+		_build()
+
+
+## Pojawienie się przy pierścieniu: `fall` (raz), potem `idle`. Ogranicz ruch → od razu `idle` na klatce 0.
+func play_fall() -> void:
+	if Settings.reduce_motion or not _anim.play(_anim_id(&"fall"), &"fall"):
+		_play_idle()
+
+
+func play_walk() -> void:
+	if not _anim.play(_anim_id(&"walk"), &"walk"):
+		_play_idle()
+
+
+func _play_idle() -> void:
+	if not _anim.play(_anim_id(&"idle"), &"idle"):
+		UiAssets.set_sprite(_sprite, _art, SCALE)
+
+
+func _anim_id(anim: StringName) -> StringName:
+	return StringName("%s_%s" % [_base, anim])
+
+
+func _on_anim_finished() -> void:
+	if _anim.is_playing(&"fall"):
+		_play_idle()
+
+
+func _build() -> void:
+	var weight := StringName(str(victim.get("weight", "")))
+	var def := DB.victim(weight) as VictimDef
+	var art: StringName = def.art_id if def != null and def.art_id != &"" else StringName("victim_%s" % weight)
+	if art != _art:
+		_art = art
+		_base = UiAssets.base_of(art)
+		UiAssets.set_sprite(_sprite, _art, SCALE)
+		_sprite.position = Vector2(-_sprite.size.x * 0.5, -_sprite.size.y)
+		if not _anim.is_playing(&"fall") and not _anim.is_playing(&"walk"):
+			_play_idle()
+	var key := "%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
+		victim.get("only", ""), TranslationServer.get_locale()]
+	if key == _key:
+		return
+	_key = key
+	_build_val(def)
+	_build_tag(weight, def)
+	_val.visible = show_plaques
+	_tag.visible = show_plaques
+	_sprite.tooltip_text = "%s · %s" % [tr("WEIGHT_%s" % String(weight).to_upper()),
+		tr("SIN_%s" % String(victim.get("sin", "")).to_upper())]
+
+
+func _build_val(def: VictimDef) -> void:
+	UiBits.clear(_val)
+	var only := str(victim.get("only", ""))
+	_val.theme_type_variation = &"PanelValInnocent" if def != null and def.is_rare else &"PanelVal"
+	var row := UiBits.hbox(4)
+	for cur in ["blood", "souls"]:
+		var none: bool = only != "" and only != cur
+		row.add_child(UiBits.currency_icon(cur, none))
+		if not none:
+			row.add_child(UiBits.label(str(int(victim.get(cur, 0)))))
+	_val.add_child(row)
+
+
+func _build_tag(weight: StringName, _def: VictimDef) -> void:
+	UiBits.clear(_tag)
+	var row := UiBits.hbox(4)
+	var wicon := StringName("icon_weight_%s" % weight)
+	if UiAssets.has(wicon):
+		row.add_child(UiBits.icon(wicon, 2))
+	var sin := StringName(str(victim.get("sin", "")))
+	var sd := DB.sin_def(sin) as SinDef
+	if sd != null and sd.icon_id != &"":
+		row.add_child(UiBits.icon(sd.icon_id, 2))
+	# Tag „w grze”: pod ofiarą w kolejce 3 litery, gdy pełna nazwa się nie mieści (README Tag)
+	var name := tr(sd.name_key if sd != null else "SIN_%s" % String(sin).to_upper())
+	row.add_child(UiBits.label(name.substr(0, 3)))
+	_tag.add_child(row)
+
+
+func _layout() -> void:
+	if _sprite == null or _val == null or _tag == null or _arrow == null:
+		return
+	var top := -_sprite.size.y
+	_val.position = Vector2(roundf(-_val.size.x * 0.5), top - VAL_GAP - _val.size.y)
+	_tag.position = Vector2(roundf(-_tag.size.x * 0.5), TAG_GAP)
+	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), _val.position.y - ARROW_GAP - _arrow.size.y)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_key = ""
+		_build()
+
+
+func _on_sprite_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		var mb := e as InputEventMouseButton
+		if mb.pressed:
+			pressed.emit(victim_id)
+		else:
+			released.emit(victim_id, mb.global_position)
+		accept_event()

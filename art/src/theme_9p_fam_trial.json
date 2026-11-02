@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_fam_trial",
+ "out": "assets/theme/9p_fam_trial.png",
+ "note": "Plakietka rodziny TRIAL: flesh, ink 2 (tekst void) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KKKKKK",
+   "KKFFKK",
+   "KKFFKK",
+   "KKKKKK",
+   "KKKKKK"
+  ]
+ ]
+}

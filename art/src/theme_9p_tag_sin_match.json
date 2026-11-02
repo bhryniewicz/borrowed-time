@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_tag_sin_match",
+ "out": "assets/theme/9p_tag_sin_match.png",
+ "note": "Plakietka grzechu z dopasowaniem (Tag sin – w grze): blood, obrys alarm 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "RRRRRRRR",
+   "RRRRRRRR",
+   "RRRRRRRR",
+   "RRRrrRRR",
+   "RRRrrRRR",
+   "RRRRRRRR",
+   "RRRRRRRR",
+   "RRRRRRRR"
+  ]
+ ]
+}

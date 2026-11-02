@@ -76,8 +76,11 @@ def pipe(horizontal: bool) -> list:
     return g
 
 
-def stripes() -> list:  # 24×24, paski 45°: void 18 / pause-stripe 6 (kafelek bezszwowy)
-    return [["pause-stripe" if (x + y) % 24 < 6 else "void" for x in range(24)] for y in range(24)]
+def stripes() -> list:
+    # Q-039 (D57): wzór makiety ScreenCellar `.cl-hg.paused` – repeating-linear-gradient(45deg, void 0 18px,
+    # pause-stripe 18px 36px): paski równej grubości ~18 px w poprzek. Kafel 50×50 bezszwowy: (x+y) mod 50 < 25
+    # → void, reszta pause-stripe (okres w poprzek 50/√2 ≈ 35 px ≈ 36 px makiety). Było 24×24, 18/6 (M0).
+    return [["void" if (x + y) % 50 < 25 else "pause-stripe" for x in range(50)] for y in range(50)]
 
 
 def checker() -> list:  # 2×2: void / przezroczyste
@@ -154,6 +157,43 @@ NINE = {
     "meter_fill_grace": (fill(4, 6, "grace", bottom=("grace-dark", 2)), (0, 0, 0, 2), (0, 0),
                          "fill grace + 2 px grace-dark u dołu"),
     "plaque_bone": (boxed(12, 12, INK4, "bone", 4), (4, 4, 8, 8), (4, 4), "PausedBadge (.ov-badge): bone, ink 4, cień 4"),
+    # ---- M2: Piwnica (ściana, posadzka, Maszyny) – CSS makiety ScreenCellar / bundle.css systemu
+    "pull": (boxed(10, 10, [("ink", 3)], "bone", 3), (3, 3, 6, 6), (3, 3),
+             "Dymek PULL! / etykieta celu (.cl-pull, .cl-tgtlbl): bone, ink 3, cień 3"),
+    "wave": (boxed(12, 12, [("ink", 3), ("panel", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+             "Pasek fali NEXT WAVE (.cl-wave) i plakietka wyceny (.cl-val): void, ink 3, ramka panel 2, cień 3"),
+    "val_innocent": (boxed(12, 12, [("ink", 3), ("bone", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                     "Plakietka wyceny Niewinnego (.cl-val.inn): ramka bone 2"),
+    "val_special": (boxed(12, 12, [("ink", 3), ("flesh", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                    "Plakietka wyceny Szczególnego (.cl-val.spc): ramka flesh 2"),
+    "meter_thin_dark": (boxed(6, 6, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
+                        "Pasek fali (.cl-wave .bar): ink 2, tło void-2"),
+    "ring_lock": (boxed(8, 8, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
+                  "Plakietka pustego mocowania RING 40 (.cl-ringlock): void, ink 2"),
+    "tag_sin": (boxed(8, 8, [("ash-light", 3)], "void-2", False), (3, 3, 3, 3), (0, 0),
+                "Plakietka grzechu bez dopasowania (Tag – w grze): void-2, obrys ash-light 3"),
+    "tag_sin_match": (boxed(8, 8, [("alarm", 3)], "blood", False), (3, 3, 3, 3), (0, 0),
+                      "Plakietka grzechu z dopasowaniem (Tag sin – w grze): blood, obrys alarm 3"),
+    "tag_match": (boxed(8, 8, [("blood", 3)], "void", False), (3, 3, 3, 3), (0, 0),
+                  "Tag match SIN MATCH +50% (.bt-tag--match): obrys blood 3, tekst alarm"),
+    "mcard_verdict": (boxed(24, 24, INK4 + [("blood", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
+                      "MachineCard Wyrok: void-2, ink 4, ramka rodziny blood 4, cień 4"),
+    "mcard_penance": (boxed(24, 24, INK4 + [("bone-shade", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
+                      "MachineCard Pokuta: ramka bone-shade 4"),
+    "mcard_trial": (boxed(24, 24, INK4 + [("flesh", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
+                    "MachineCard Próba: ramka flesh 4"),
+    "mcard_art": (boxed(10, 10, [("ink", 2), ("panel", 2)], "void", False), (4, 4, 4, 4), (0, 0),
+                  "MachineCard pole grafiki (.bt-mcard__art): void, ink 2, frame-neutral 2"),
+    "fam_verdict": (boxed(6, 6, [("ink", 2)], "blood", False), (2, 2, 2, 2), (0, 0),
+                    "Plakietka rodziny VERDICT · I (.bt-mcard__fam) i kwadracik rodziny: blood, ink 2"),
+    "fam_penance": (boxed(6, 6, [("ink", 2)], "bone-shade", False), (2, 2, 2, 2), (0, 0),
+                    "Plakietka rodziny PENANCE: bone-shade, ink 2 (tekst void)"),
+    "fam_trial": (boxed(6, 6, [("ink", 2)], "flesh", False), (2, 2, 2, 2), (0, 0),
+                  "Plakietka rodziny TRIAL: flesh, ink 2 (tekst void)"),
+    "pip": (boxed(10, 10, [("panel", 2)], "void", False), (2, 2, 2, 2), (0, 0),
+            "Gniazdo (SlotPips) puste: 10×10 void, ramka panel 2"),
+    "pip_on": (boxed(10, 10, [("ink", 2)], "bone-shade", False), (2, 2, 2, 2), (0, 0),
+               "Gniazdo (SlotPips) zajęte: bone-shade, ink 2"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -291,6 +331,27 @@ def write_theme() -> None:
     sbt("sb_fill_blood", "meter_fill_blood")
     sbt("sb_fill_grace", "meter_fill_grace")
     sbt("sb_badge", "plaque_bone", (16, 8, 16, 8))
+    # M2: Piwnica (ściana, posadzka, Maszyny, ekran Budowy)
+    sbt("sb_pull", "pull", (8, 4, 8, 4))
+    sbt("sb_wave", "wave", (8, 4, 8, 6))
+    sbt("sb_val", "wave", (6, 2, 6, 2))
+    sbt("sb_val_innocent", "val_innocent", (6, 2, 6, 2))
+    sbt("sb_val_special", "val_special", (6, 2, 6, 2))
+    sbt("sb_ring_lock", "ring_lock", (6, 2, 6, 2))
+    sbt("sb_tag_sin", "tag_sin", (6, 2, 6, 2))
+    sbt("sb_tag_sin_match", "tag_sin_match", (6, 2, 6, 2))
+    sbt("sb_tag_match", "tag_match", (6, 2, 6, 2))
+    sbt("sb_mcard_verdict", "mcard_verdict", (12, 10, 12, 10))
+    sbt("sb_mcard_penance", "mcard_penance", (12, 10, 12, 10))
+    sbt("sb_mcard_trial", "mcard_trial", (12, 10, 12, 10))
+    sbt("sb_mcard_art", "mcard_art", (4, 4, 4, 4))
+    sbt("sb_fam_verdict", "fam_verdict", (6, 2, 6, 2))
+    sbt("sb_fam_penance", "fam_penance", (6, 2, 6, 2))
+    sbt("sb_fam_trial", "fam_trial", (6, 2, 6, 2))
+    sbt("sb_pip", "pip")
+    sbt("sb_pip_on", "pip_on")
+    sbt("sb_tip", "panel", (14, 12, 14, 12))
+    sbt("sb_meter_dark", "meter_thin_dark")
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
     sbflat("sb_empty")
@@ -388,6 +449,38 @@ def write_theme() -> None:
         'MeterThin/styles/fill = SubResource("sb_fill_sand")',
         'MeterStreak/base_type = &"ProgressBar"', 'MeterStreak/styles/background = SubResource("sb_meter_thin")',
         'MeterStreak/styles/fill = SubResource("sb_fill_blood")',
+        # M2: pasek fali (.cl-wave .bar) i pasek cyklu Maszyny (.cl-cyc)
+        'MeterWave/base_type = &"ProgressBar"', 'MeterWave/styles/background = SubResource("sb_meter_dark")',
+        'MeterWave/styles/fill = SubResource("sb_fill_sand")',
+        'MeterCycle/base_type = &"ProgressBar"', 'MeterCycle/styles/background = SubResource("sb_meter_bg")',
+        'MeterCycle/styles/fill = SubResource("sb_fill_sand")',
+        # M2: plakietki i panele Piwnicy
+        'PanelPull/base_type = &"PanelContainer"', 'PanelPull/styles/panel = SubResource("sb_pull")',
+        'PanelWave/base_type = &"PanelContainer"', 'PanelWave/styles/panel = SubResource("sb_wave")',
+        'PanelVal/base_type = &"PanelContainer"', 'PanelVal/styles/panel = SubResource("sb_val")',
+        'PanelValInnocent/base_type = &"PanelContainer"', 'PanelValInnocent/styles/panel = SubResource("sb_val_innocent")',
+        'PanelValSpecial/base_type = &"PanelContainer"', 'PanelValSpecial/styles/panel = SubResource("sb_val_special")',
+        'PanelRingLock/base_type = &"PanelContainer"', 'PanelRingLock/styles/panel = SubResource("sb_ring_lock")',
+        'PanelTagSin/base_type = &"PanelContainer"', 'PanelTagSin/styles/panel = SubResource("sb_tag_sin")',
+        'PanelTagSinMatch/base_type = &"PanelContainer"', 'PanelTagSinMatch/styles/panel = SubResource("sb_tag_sin_match")',
+        'PanelTagMatch/base_type = &"PanelContainer"', 'PanelTagMatch/styles/panel = SubResource("sb_tag_match")',
+        'PanelMCardVerdict/base_type = &"PanelContainer"', 'PanelMCardVerdict/styles/panel = SubResource("sb_mcard_verdict")',
+        'PanelMCardPenance/base_type = &"PanelContainer"', 'PanelMCardPenance/styles/panel = SubResource("sb_mcard_penance")',
+        'PanelMCardTrial/base_type = &"PanelContainer"', 'PanelMCardTrial/styles/panel = SubResource("sb_mcard_trial")',
+        'PanelMCardArt/base_type = &"PanelContainer"', 'PanelMCardArt/styles/panel = SubResource("sb_mcard_art")',
+        'PanelFamVerdict/base_type = &"PanelContainer"', 'PanelFamVerdict/styles/panel = SubResource("sb_fam_verdict")',
+        'PanelFamPenance/base_type = &"PanelContainer"', 'PanelFamPenance/styles/panel = SubResource("sb_fam_penance")',
+        'PanelFamTrial/base_type = &"PanelContainer"', 'PanelFamTrial/styles/panel = SubResource("sb_fam_trial")',
+        'PanelPip/base_type = &"Panel"', 'PanelPip/styles/panel = SubResource("sb_pip")',
+        'PanelPipOn/base_type = &"Panel"', 'PanelPipOn/styles/panel = SubResource("sb_pip_on")',
+        'PanelTip/base_type = &"PanelContainer"', 'PanelTip/styles/panel = SubResource("sb_tip")',
+        'ButtonMachine/base_type = &"Button"', 'ButtonMachine/styles/normal = SubResource("sb_empty")',
+        'ButtonMachine/styles/hover = SubResource("sb_empty")', 'ButtonMachine/styles/pressed = SubResource("sb_empty")',
+        'ButtonMachine/styles/hover_pressed = SubResource("sb_empty")',
+        'ButtonMachine/styles/disabled = SubResource("sb_empty")', 'ButtonMachine/styles/focus = SubResource("sb_empty")',
+        # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
+        'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
+        "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',
     ]
     n = len(ext) + len(subs) + 1
     out = [f'[gd_resource type="Theme" load_steps={n} format=3]', "",

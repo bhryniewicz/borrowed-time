@@ -68,6 +68,120 @@
       "owner": "life",
       "milestone": "M3",
       "note": "Borrowed Minute: przy 0 piasku +value s raz na życie (mechaniki/01 §2.7); hak LifeSystem.before_death() istnieje od M1"
+    },
+    {
+      "id": "machine_speed_timed",
+      "kind": "stat_mod",
+      "params": [
+        "value",
+        "duration_s"
+      ],
+      "status": "planned",
+      "owner": "machine",
+      "milestone": "M8",
+      "note": "Naoliwione Tryby ×0.8 przez 0:20, Szał ×0.5 – skrót stat_mod{stat: machine_cycle_mult, op: mult, duration_s}; może zostać aliasem (M2 §5)"
+    },
+    {
+      "id": "verdict_speed_timed",
+      "kind": "stat_mod",
+      "params": [
+        "value",
+        "duration_s"
+      ],
+      "status": "planned",
+      "owner": "machine",
+      "milestone": "M8",
+      "note": "Ostrzałka (Wyroki ×0.75 przez 0:30) – skrót stat_mod{stat: machine_cycle_mult_verdict}; może zostać aliasem"
+    },
+    {
+      "id": "next_n_loot_mult",
+      "kind": "event_hook",
+      "params": [
+        "n",
+        "value",
+        "currency?"
+      ],
+      "status": "planned",
+      "owner": "resolve",
+      "milestone": "M8",
+      "note": "Pełna Garść: następne n łupów +25% (charges na victim_died/victim_spared)"
+    },
+    {
+      "id": "next_n_verdict_kills_blood_mult",
+      "kind": "event_hook",
+      "params": [
+        "n",
+        "value"
+      ],
+      "status": "planned",
+      "owner": "resolve",
+      "milestone": "M8",
+      "note": "Rzeźnicki Hak: 5 zabójstw w Wyroku +50% Krwi"
+    },
+    {
+      "id": "next_trial_points",
+      "kind": "event_hook",
+      "params": [
+        "value",
+        "n?"
+      ],
+      "status": "planned",
+      "owner": "resolve",
+      "milestone": "M8",
+      "note": "Łut Szczęścia +20 pkt na następną Próbę; Zatwardziałość −20 na 3 Próby"
+    },
+    {
+      "id": "streak_freeze_timed",
+      "kind": "instant",
+      "params": [
+        "duration_s"
+      ],
+      "status": "planned",
+      "owner": "streak",
+      "milestone": "M8",
+      "note": "Gorąca Passa: Passa nie wygasa przez 0:30 (StreakSystem.freeze_until_tick)"
+    },
+    {
+      "id": "streak_reset",
+      "kind": "instant",
+      "params": [],
+      "status": "planned",
+      "owner": "streak",
+      "milestone": "M8",
+      "note": "Krzepnięcie: Passa natychmiast 0 (StreakSystem.reset, streak_changed reason=reset)"
+    },
+    {
+      "id": "machine_stall_timed",
+      "kind": "instant",
+      "params": [
+        "duration_s",
+        "target?"
+      ],
+      "status": "planned",
+      "owner": "machine",
+      "milestone": "M8",
+      "note": "Zacięcie: losowa pracująca Maszyna stoi 20 s (Rng strumień do ustalenia w M8)"
+    },
+    {
+      "id": "summon_next_victim",
+      "kind": "instant",
+      "params": [
+        "weight",
+        "value_mult?"
+      ],
+      "status": "planned",
+      "owner": "chute",
+      "milestone": "M8",
+      "note": "Wezwij Ciężkiego/Niewinnego: następna ofiara z Zsypu (FIFO przyzwań – mechaniki/05 §2.9)"
+    },
+    {
+      "id": "shuffle_rings",
+      "kind": "instant",
+      "params": [],
+      "status": "planned",
+      "owner": "chute",
+      "milestone": "M8",
+      "note": "Przetasuj Kolejkę: ofiary z pierścieni znikają, od razu nowa fala w liczbie wolnych pierścieni (ChuteSystem.return_all_to_gutter)"
     }
   ]
 }

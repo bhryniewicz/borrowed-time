@@ -1,0 +1,26 @@
+{
+ "id": "icon_streak",
+ "out": "assets/sprites/ui/icon_streak.png",
+ "note": "STREAK – trzy rosnące słupki blood (Passa), 10×10 (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "R": "alarm",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "......VVV.",
+   "......VRV.",
+   "...VVVVrV.",
+   "...VRVVrV.",
+   "VVVVrVVrV.",
+   "VRVVrVVrV.",
+   "VrVVrVVrV.",
+   "VrVVrVVrV.",
+   "VDVVDVVDV.",
+   "VVVVVVVVV."
+  ]
+ ]
+}

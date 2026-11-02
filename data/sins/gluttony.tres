@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SinDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/sin_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gluttony"
+name_key = "SIN_GLUTTONY"
+icon_id = &"icon_sin_gluttony"
+weight = 1.0

@@ -1,0 +1,39 @@
+{
+  "_note": "M2 · Pokuta dla wszystkich z Duszami (Lekki/Średni/Skruszony/Ciężki), Niewinny do Pokuty (60 Dusz pewne), Zatwardziały (sama Krew) do Próby. Odstępstwo od M2 §11 jak u krwawego (Próba ×2 przesuwa udział waluty). Buduje 1 Szklaną Ścieżkę. fallback_after_s 20 (czeka na Pokutę; sim 2026-11-02 m2-boty-trasy: udział Krwi 0,31 → 0,22 przy 8 → 20 s, życie −2 s; druga Ścieżka: −22 s życia, podaż 8/min jej nie wykorzysta).",
+  "route": {
+    "light": [
+      "penance",
+      "trial"
+    ],
+    "medium": [
+      "penance",
+      "trial"
+    ],
+    "contrite": [
+      "penance",
+      "trial"
+    ],
+    "heavy": [
+      "penance",
+      "trial"
+    ],
+    "hardened": [
+      "trial",
+      "penance"
+    ],
+    "innocent": [
+      "penance",
+      "trial"
+    ]
+  },
+  "build_list": [
+    "glass_walk"
+  ],
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 20,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true,
+  "build_first_note": "build_first: najpierw Ścieżka, potem ofiary (inaczej 2 startowe idą do Skrzyni)"
+}

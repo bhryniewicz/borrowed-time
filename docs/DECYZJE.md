@@ -339,6 +339,8 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | D54 | Zatrzymana Klepsydra a Lata (Q13) | Autor wybrał **opcję A (tak)**: Zatrzymana Klepsydra (`stop_for_ticks`) zatrzymuje też **Lata**; Maszyny nadal pracują. | `mechaniki/01` (linia o „Lata z czasu idą dalej”) do poprawy – `KOLEJKA.md` Q-023; M9 (Lata); brief M1 |
 | D55 | Własność `docs/agenci/Analityk – plan.md` (Q14) | Autor wybrał **opcję A**: właścicielem jest **Analityk** (wiersz w `ZESPOL.md` dopisał Reżyser). | ZESPOL |
 | D56 | Hierarchia źródeł wyglądu | Autor: **system designu (`https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K#readme`) jest źródłem prawdy o wyglądzie**; gdy gra lub dokumenty wyglądają inaczej – poprawiamy według systemu. **Liczby mechaniki w makietach muszą zgadzać się z `DECYZJE.md`** – gdy się różnią, poprawiamy makietę. | `README.md` §6, `STYL_GRAFICZNY.md` (Grafik, Q-024), `grafika/` |
+| D57 | Okres pasków `TIME PAUSED` (Q15, P-019) | Autor: „q13 – może tak być” (Reżyser: to odpowiedź na **Q15**, nie na Q13, które jest już D54) → **opcja A**: paski wg wzoru z makiety `ScreenCellar` w systemie designu (D56). | Grafik ujednolica w M2 faza B – `KOLEJKA.md` Q-039; wartość nadal ROBOCZA do testu po M2 |
+| D58 | Klepsydra `empty` (Q16, P-020) | Autor (ta sama odpowiedź, Reżyser: dotyczy też Q16) → **opcja A**: piasek stanu `empty` (0 piasku) w kolorze `alarm`. | Animator – `KOLEJKA.md` Q-040; `grafika/05_animacje.md` |
 
 ---
 
@@ -417,6 +419,7 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | 2026-10-31 | Pivot: plik jest teraz kanonem i dziennikiem w jednym (nagłówek-notka); sekcja 2.17 (D32–D35: nowa paczka = kanon, kod od zera z odzyskiem, commit per kamień, JSON + `.tres`); trzy wiersze w sekcji 3; nowa sekcja 7 „Propozycje”; odwołania `decyzje.md` → `DECYZJE.md` w całym `docs/`. | Kustosz (na polecenie autora) |
 | 2026-10-31 | Sekcja 2.18 (D36–D53: autor przyjął P-001…P-018); wiersze w sekcji 3; statusy w §7 „przyjęta → Dxx”. | Kustosz (na polecenie autora) |
 | 2026-10-31 | Sekcja 2.19 (D54–D56: Q13=A, Q14=A, system designu jako źródło prawdy o wyglądzie). | Kustosz (na polecenie autora) |
+| 2026-11-02 | D57–D58 (Q15=A, Q16=A; odpowiedź autora „q13 – może tak być” odczytana przez Reżysera jako Q15/Q16); P-019, P-020 przeniesione z §7. | Kustosz (na polecenie autora) |
 
 ---
 
@@ -545,14 +548,9 @@ Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12�
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
 
-### P-019 · 2026-11-02 · kustosz (zebrane z zamknięcia M1) · Okres pasków `TIME PAUSED`
-Propozycja: ujednolicić paski pauzy wg makiety `ScreenCellar` w systemie designu (system ma 18/18, 6/2, 8/8, 12/4, 14/14; gra 18/6 z M0).
-Opcje: A) wzór z makiety systemu (D56) B) zostaje 18/6 (rekomendacja: A)
-Dotyczy: grafika, `PYTANIA_DO_AUTORA.md` Q15
+### P-021 · 2026-11-02 · analityk · Rytm fal Zsypu: `chute.wave_interval_s` 15 → 12 [sim]
+Propozycja: `data/balance.json` `chute.wave_interval_s`: 15 → 12 (ROBOCZE; O1 „2 co 15 s”). Przy 2/15 s podaż to 8 ofiar/min, a Maszyna rodziny + Skrzynia przerabiają więcej – Maszyny stoją: `idle_share` krwawy 0,53, duszny 0,48 (próg `mechaniki/03` §7: 0,50). Przy 12 s: 0,43 / 0,39, łup/min +43% / +48%, życie krwawego 189 → 192 s (D7 `life_1_s` 180–240), Zsyp pełny 0% (próg 25%); regresja `m2_posadzka` z nadpisaniem bez nowych alarmów (sweep 30 seedów × 16 wariantów, `sim/wyniki/2026-11-02-m2-fale-sweep/`, weryfikacja `…-m2-posadzka-fala12/`). Symulacja nie pokazuje, czy 12 s nie jest za gęsto dla człowieka (klik ~20/min) – to ocena testu #1.
+Opcje: A) 12 s B) zostaje 15 s (Maszyny ~50% bezczynne do Tłumu w M7) C) fala 3 co 15 s (`chute.wave_size` 3: `idle_share` 0,34/0,32, łup +76%/+87%, większy skok przy wejściu) (rekomendacja: A po teście #1 – jedna zmiana, rozmiar fali zostaje dla Tłumu/Sita)
+Dotyczy: `data/balance.json` (Mechanik), `mechaniki/05` §2.1, `balans.md`, O1
 Status: otwarta
 
-### P-020 · 2026-11-02 · kustosz (zebrane z zamknięcia M1) · Klepsydra `empty` przy 0 piasku
-Propozycja: piasek w stanie `empty` w kolorze `alarm`.
-Opcje: A) `alarm` B) `flesh` (rekomendacja: A, ciągłość z alarmem)
-Dotyczy: animacja `hourglass`, `PYTANIA_DO_AUTORA.md` Q16
-Status: otwarta

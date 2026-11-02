@@ -1,6 +1,7 @@
 # Prawy panel Piwnicy 372 px (makieta ScreenCellar .cl-side, Piwnica v4 §7): HourglassHud, kafle Krwi i Dusz,
 # zasoby 3 kolumny (Gniazda, Złom, Trofea, Szczególni, Blizny), Waga, zakładki-ikony, nagłówek i lista.
-# M1: liczniki zerowe z Run/Meta, Waga i Passa/Chór jako zaślepki, zakładki poza MACHINES zablokowane (`NOT YET`).
+# M2: Passa `STREAK ×m` (Q-037), Chór `+n / 20S`, Waga ze snapshotu `profile`, zakładka MACHINES (MachinesTab);
+# zakładki poza MACHINES zablokowane (`NOT YET`). Trofea na Hakach (M7) – zaślepka.
 # UI tylko czyta stan i słucha EventBus – nic nie liczy, nic nie zapisuje.
 extends PanelContainer
 
@@ -38,7 +39,8 @@ var _tab_buttons: Dictionary = {}
 @onready var _tabs_row: HBoxContainer = %TabsRow
 @onready var _list_title: Label = %ListTitle
 @onready var _list_info: Label = %ListInfo
-@onready var _note: Label = %Note
+@onready var _streak_bar: ProgressBar = %StreakBar
+@onready var _scales_bar: ScalesBar = %Bar
 
 
 func _ready() -> void:
@@ -53,9 +55,10 @@ func _ready() -> void:
 	sw.anti_aliasing = false
 	_swatch.add_theme_stylebox_override(&"panel", sw)
 	_build_tabs()
-	EventBus.sand_changed.connect(_on_any)
-	EventBus.life_started.connect(_on_any)
-	EventBus.life_settled.connect(_on_any)
+	for s: Signal in [EventBus.sand_changed, EventBus.life_started, EventBus.life_settled, EventBus.currency_changed,
+			EventBus.streak_changed, EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
+			EventBus.survivor_appeared, EventBus.victim_died]:
+		s.connect(_on_any)
 	refresh()
 
 
@@ -69,26 +72,53 @@ func _on_any(_payload: Dictionary) -> void:
 
 
 func refresh() -> void:
+	var snap := Run.snapshot() if Run.is_alive else {}
 	_blood_value.text = str(Run.blood)
 	_souls_value.text = str(Run.souls)
-	_streak_label.text = tr("HUD_STREAK")
-	_streak_value.text = "×1.00"  # TODO(M2): Passa z Run (BloodSystem) – dziś brak pola w snapshot
+	var streak: Dictionary = snap.get("streak", {})
+	# Q-037: Passa przez tr() i dane – `STREAK ×{m}` (mnożnik ze snapshotu, 1 + 0,05 × stopień)
+	_streak_label.text = tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
+	_streak_value.text = ""
+	var window := float(DB.balance.get_value("streak.window_s", 0.0))
+	var on := window > 0.0 and int(streak.get("level", 0)) > 0
+	_streak_bar.value = float(streak.get("left_s", 0.0)) / window if on else 0.0
+	var choir: Dictionary = snap.get("choir", {})
 	_choir_label.text = tr("HUD_CHOIR")
-	_choir_value.text = "+0"  # TODO(M6): dochód Chóru z Run – dziś brak pola w snapshot
+	_choir_value.text = tr("HUD_CHOIR_FMT").format({"n": int(choir.get("income", 0)),
+		"s": int(DB.balance.get_value("survivors.choir_every_s", 0))})
 	_slots.set_value("%d/%d" % [Run.slots_used, Run.slots_total])
 	_scrap.set_value(str(Run.scrap))
 	_trophies.set_value("0/0")  # TODO(M7): Trofea na Hakach / Haki – brak pól w Run
-	_special.set_value("0/0")  # TODO(M2): Szczególni Potępieni / miejsca – brak pól w Run
+	_special.set_value("0/0")  # TODO(M7): Szczególni Potępieni / miejsca – brak pól w Run
 	_scars.set_value(str(Meta.scars))
 	_scales_label.text = tr("HUD_SCALES")
-	_zone_label.text = tr("HUD_SCALES_EVEN")  # TODO(M2): strefa Wagi z profilu runu (DemonSystem)
+	var prof: Dictionary = snap.get("profile", {})
+	var blood_share := float(prof.get("blood_share", 0.5))
+	var scales := str(prof.get("scales", "even"))
+	match scales:
+		"bloody":
+			_zone_label.text = tr("HUD_SCALES_BLOODY").format({"pct": roundi(blood_share * 100.0)})
+			_scales_bar.zone = 1
+		"soulful":
+			_zone_label.text = tr("HUD_SCALES_SOULFUL").format({"pct": roundi((1.0 - blood_share) * 100.0)})
+			_scales_bar.zone = 3
+		_:
+			_zone_label.text = tr("HUD_SCALES_EVEN")
+			_scales_bar.zone = 2
+	_scales_bar.share = 1.0 - blood_share
+	_swatch_color(scales)
 	_list_title.text = tr("TAB_MACHINES")
 	_list_info.text = tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total})
-	_note.text = tr("HUD_NO_SCHEMATICS")
 	for id: StringName in _tab_buttons:
 		var b: Button = _tab_buttons[id]
 		var key: String = b.get_meta(&"key")
 		b.tooltip_text = tr(key) if TABS_OPEN.has(id) else "%s · %s" % [tr(key), tr("UI_NOT_YET")]
+
+
+func _swatch_color(scales: String) -> void:
+	var sb := _swatch.get_theme_stylebox(&"panel") as StyleBoxFlat
+	if sb != null:
+		sb.bg_color = Pal.BLOOD if scales == "bloody" else (Pal.BONE if scales == "soulful" else Pal.PANEL)
 
 
 func _build_tabs() -> void:

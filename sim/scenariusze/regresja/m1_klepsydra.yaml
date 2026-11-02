@@ -1,12 +1,14 @@
 # Regresja M1: Klepsydra kończy życie (`sand_out`), alarm < 30 s, sand_changed co 0,25 s.
-# Bot losowy bez akcji debug (Q-019b) nie ma czym ruszyć piasku → życie = start_sand.
+# Od M2 bot losowy buduje Maszyny (piasek) i zabija (+1 s) → regresja Klepsydry na bocie bezczynnym
+# (symulacja.md §7: bezczynny nadal żyje dokładnie 180 s; fale spadają, nikt nie kładzie ofiar).
+# Do M1 (2026-10-31) był tu bot losowy – wyniki `2026-10-31-m1-klepsydra` porównywalne co do życia.
 nazwa: m1-klepsydra
 hipoteza: "Bot, który nie rusza piasku, żyje dokładnie start_sand (180 s), raz wchodzi w alarm przed sand_out, nie pauzuje"
 kryterium: "0 alarmów: life_length_s ∈ [179, 181], life_vs_start_sand_s ∈ [−1, 1], alarm_count = 1, alarm przed sand_out, pause_total_s = 0, sand_changed 3,9–4,1/s, samouczek bez powtórek; M0 (kod, dziennik, determinizm) bez zmian"
 typ: regresja
 nadpisania: {}
 postacie: [condemned]
-boty: [losowy]
+boty: [bezczynny]
 meta: { profil: nowe }
 krag: 1
 tryb: szybki

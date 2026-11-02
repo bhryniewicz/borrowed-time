@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_pip",
+ "out": "assets/theme/9p_pip.png",
+ "note": "Gniazdo (SlotPips) puste: 10×10 void, ramka panel 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "AAAAAAAAAA",
+   "AAAAAAAAAA",
+   "AAVVVVVVAA",
+   "AAVVVVVVAA",
+   "AAVVVVVVAA",
+   "AAVVVVVVAA",
+   "AAVVVVVVAA",
+   "AAVVVVVVAA",
+   "AAAAAAAAAA",
+   "AAAAAAAAAA"
+  ]
+ ]
+}

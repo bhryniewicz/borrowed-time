@@ -1,0 +1,24 @@
+{
+ "id": "gore_splash",
+ "out": "assets/sprites/gore/gore_splash.png",
+ "note": "rozbryzg przy hit_frame – klatka 0 (animacja: Animator); tylko blood_mode full (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "...r......r.",
+   "r.....r.....",
+   "..r.rRr..r..",
+   "....rRRr....",
+   ".r.rRRRRr.r.",
+   "...rRRRRr...",
+   "r..rRRRr..r.",
+   "....rrr.....",
+   ".r.......r..",
+   "....r..r...."
+  ]
+ ]
+}

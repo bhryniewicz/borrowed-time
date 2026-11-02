@@ -173,8 +173,8 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `trial_survive_cap` | float | 0.95 | stałe | `TrialSystem` | nigdy nie zmieniany perkiem |
 | `trial_survive_floor` | float | 1.0 | 0.3–1.0 | `TrialSystem` | Ostatnie Kajdany „Głusi Grzesznicy” 0.40 |
 | `trial_fixed_chance` | float | −1 (brak) | 0–1 | `TrialSystem` | Dwie Strony Monety 0.5 (3 Próby) |
-| `trophy_chance_add` | float (pkt) | 0 | 0–0.3 | `LootSystem` | Kat w Próbie +10, drzewko TROPHY % (D3) |
-| `survivor_chance_add` | float (pkt) | 0 | 0–0.3 | `SurvivorSystem` | Mercy Ledger +10, Hazardzista (postać) +5, drzewko SURVIVOR % (D3) |
+| `trophy_chance_add` | float (pkt) | 0 | 0–30 (pkt) | `LootSystem` | Kat w Próbie +10, drzewko TROPHY % (D3) |
+| `survivor_chance_add` | float (pkt) | 0 | 0–30 (pkt) | `SurvivorSystem` | Mercy Ledger +10, Hazardzista (postać) +5, drzewko SURVIVOR % (D3) |
 | `survivor_chance_mult` | float | 1.0 | 1–2 | `SurvivorSystem` | Pact of the Flock ×1.5, Opal (Próba) ×2 |
 | `survivor_chance_cap` | float | 0.90 | stałe | `SurvivorSystem` | twardy limit |
 

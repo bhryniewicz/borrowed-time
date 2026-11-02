@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/machine_popup.gd" id="1_pop"]
+
+[node name="MachinePopup" type="PanelContainer"]
+theme_type_variation = &"PanelTip"
+script = ExtResource("1_pop")

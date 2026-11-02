@@ -52,6 +52,8 @@ UI_FORBIDDEN = [
     (re.compile(r"\bRun\.systems\b"), "UI sięga do Run.systems – tylko odczyt stanu i GameAPI.decide()"),
     (re.compile(r"\w_system\."), "UI woła system bezpośrednio – tylko GameAPI.decide()"),
     (re.compile(r"\bRun\.[a-z_][a-z0-9_.]*\s*([-+*/]?=)(?!=)"), "UI zapisuje stan Run – tylko GameAPI.decide()"),
+    (re.compile(r"\bRandomNumberGenerator\.new\s*\("),
+     "własny RandomNumberGenerator w UI – kosmetyka deterministycznie z hash(id) (recenzja M2)"),
 ]
 
 NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?![\w.])")

@@ -2,7 +2,8 @@
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
-#   M1: Hourglass (osobno, pierwszy) -> effects -> demon -> tutorial -> life.
+#   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak -> demon
+#   -> tutorial -> life. victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
 #   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
 # Zmiany stanu tylko przez GameAPI i systemy. Specyfikacja: docs/mechaniki/API.md §Run.
@@ -31,12 +32,28 @@ var crystals: Dictionary = {}
 var keys: int = 0
 var kills: int = 0
 var spared: int = 0
+## Lup zarobiony w zyciu (Waga, metryki) – tylko przychody, bez wydatkow.
+var blood_total_earned: int = 0
+var souls_total_earned: int = 0
+## Zaslepki M2: Chor (M6) i Trofea czekajace na tace (M7).
+var choir_count: int = 0
+var trophies_pending: int = 0
+## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
+var screens: Array[StringName] = []
 ## Systemy RefCounted z metoda tick(ticks: int); kolejnosc listy = kolejnosc ticku.
 var systems: Array = []
 var effects: EffectSystem = null
 var demon: DemonSystem = null
 var tutorial: TutorialSystem = null
 var life: LifeSystem = null
+var floor_sys: FloorSystem = null
+var victims: VictimSystem = null
+var chute: ChuteSystem = null
+var streak: StreakSystem = null
+var profile: RunProfile = null
+var survivors: SurvivorSystem = null
+var resolve: ResolveSystem = null
+var machines: MachineSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -54,6 +71,11 @@ func start(opts: Dictionary = {}) -> void:
 	keys = 0
 	kills = 0
 	spared = 0
+	blood_total_earned = 0
+	souls_total_earned = 0
+	choir_count = 0
+	trophies_pending = 0
+	screens = []
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
@@ -64,8 +86,91 @@ func start(opts: Dictionary = {}) -> void:
 	demon = DemonSystem.new(carry if carry is Array else [])
 	tutorial = TutorialSystem.new(demon)
 	life = LifeSystem.new(effects, demon)
-	systems = [effects, demon, tutorial, life]
+	floor_sys = FloorSystem.new()
+	victims = VictimSystem.new(effects)
+	chute = ChuteSystem.new(victims, effects)
+	streak = StreakSystem.new(effects)
+	profile = RunProfile.new()
+	survivors = SurvivorSystem.new()
+	resolve = ResolveSystem.new(effects, streak, profile, survivors)
+	machines = MachineSystem.new(floor_sys, effects, resolve)
+	systems = [effects, chute, machines, survivors, streak, demon, tutorial, life]
 	is_alive = true
+
+
+## Posadzka i Zsyp na start zycia (po life_started): zasoby startowe ze statow, Maszyna startowa (darmowa),
+## ofiary startowe. M11: Maszyna startowa z postaci.
+func start_floor() -> void:
+	scrap = int(effects.stat(&"scrap_start"))
+	slots_total = int(effects.stat(&"slots_start"))
+	slots_used = 0
+	floor_sys.reset()
+	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
+	if start_id != &"" and DB.machine(start_id) != null:
+		machines.build(start_id, true)
+	chute.start_life()
+
+
+## Przychod waluty (blood/souls/scrap) -> currency_changed. Krew i Dusze licza sie do Wagi.
+func earn(currency: StringName, amount: int, source: StringName, machine: int = -1) -> void:
+	if amount <= 0:
+		return
+	match currency:
+		&"blood":
+			blood += amount
+			blood_total_earned += amount
+		&"souls":
+			souls += amount
+			souls_total_earned += amount
+		&"scrap":
+			scrap += amount
+		_:
+			push_error("Run.earn: nieznana waluta '%s'" % currency)
+			return
+	_emit_currency(currency, amount, source, machine)
+	if profile != null and currency != &"scrap":
+		profile.refresh()
+
+
+## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane).
+func spend(currency: StringName, amount: int, source: StringName) -> bool:
+	if amount <= 0:
+		return true
+	if currency_value(currency) < amount:
+		return false
+	match currency:
+		&"blood":
+			blood -= amount
+		&"souls":
+			souls -= amount
+		&"scrap":
+			scrap -= amount
+	_emit_currency(currency, -amount, source, -1)
+	return true
+
+
+func currency_value(currency: StringName) -> int:
+	match currency:
+		&"blood":
+			return blood
+		&"souls":
+			return souls
+		&"scrap":
+			return scrap
+	return 0
+
+
+func screen() -> StringName:
+	return screens.back() if not screens.is_empty() else &""
+
+
+func _emit_currency(currency: StringName, delta: int, source: StringName, machine: int) -> void:
+	var d := {
+		"currency": String(currency), "delta": delta, "total": currency_value(currency), "source": String(source),
+	}
+	if machine >= 0:
+		d["machine"] = machine
+	EventBus.emit(&"currency_changed", d)
 
 
 ## Odlacza systemy od EventBus (przed nowym zyciem).
@@ -119,6 +224,17 @@ func snapshot() -> Dictionary:
 		"keys": keys,
 		"kills": kills,
 		"spared": spared,
+		"blood_total": blood_total_earned,
+		"souls_total": souls_total_earned,
+		"choir_count": choir_count,
+		"trophies_pending": trophies_pending,
+		"screen": String(screen()),
+		"floor": floor_sys.to_json() if floor_sys != null else {},
+		"machines": machines.to_json() if machines != null else [],
+		"chute": chute.to_json() if chute != null else {},
+		"streak": streak.to_json() if streak != null else {},
+		"profile": profile.to_json() if profile != null else {},
+		"choir": survivors.to_json() if survivors != null else {},
 		"speech": demon.current_json() if demon != null else {},
 		"effects": effects.mods_json() if effects != null else [],
 	}

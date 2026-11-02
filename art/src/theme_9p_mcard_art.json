@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_mcard_art",
+ "out": "assets/theme/9p_mcard_art.png",
+ "note": "MachineCard pole grafiki (.bt-mcard__art): void, ink 2, frame-neutral 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKAAAAAAKK",
+   "KKAAAAAAKK",
+   "KKAAVVAAKK",
+   "KKAAVVAAKK",
+   "KKAAAAAAKK",
+   "KKAAAAAAKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

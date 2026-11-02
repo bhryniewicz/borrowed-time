@@ -1,0 +1,33 @@
+{
+ "id": "icon_weight_heavy",
+ "out": "assets/sprites/ui/icon_weight_heavy.png",
+ "note": "Ciężar HEAVY – 3 odważniki (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   "......V..V......",
+   ".....VVVVVV.....",
+   ".....VfAAvV.....",
+   "....VaAAAAvV....",
+   "....VaAAAAvV....",
+   "....VaAAAAvV....",
+   "...VVVVVVVVVVV..",
+   "...V..V...V..V..",
+   "..VVVVVV.VVVVVV.",
+   "..VfAAvV.VfAAvV.",
+   ".VaAAAAvVaAAAAvV",
+   ".VaAAAAvVaAAAAvV",
+   ".VaAAAAvVaAAAAvV",
+   ".VVVVVVVVVVVVVVV"
+  ]
+ ]
+}

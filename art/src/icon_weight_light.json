@@ -1,0 +1,33 @@
+{
+ "id": "icon_weight_light",
+ "out": "assets/sprites/ui/icon_weight_light.png",
+ "note": "Ciężar LIGHT – 1 odważnik (16×16) (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "......VVVV......",
+   "......V..V......",
+   ".....VVVVVV.....",
+   ".....VfAAvV.....",
+   "....VaAAAAvV....",
+   "....VaAAAAvV....",
+   "....VaAAAAvV....",
+   "....VVVVVVVV....",
+   "................",
+   "................"
+  ]
+ ]
+}

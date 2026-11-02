@@ -89,6 +89,14 @@ func machine(id: StringName) -> Resource:
 	return get_def(&"machines", id)
 
 
+func victim(id: StringName) -> Resource:
+	return get_def(&"victims", id)
+
+
+func sin_def(id: StringName) -> Resource:
+	return get_def(&"sins", id)
+
+
 func machines_by_family(family: StringName) -> Array:
 	var out: Array = []
 	for m: Resource in all(&"machines"):
@@ -136,6 +144,7 @@ func validate() -> Array[String]:
 			out.append("balance.json: " + msg)
 	out.append_array(_validate_stats())
 	out.append_array(_validate_tutorial())
+	out.append_array(_validate_m2())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -180,6 +189,32 @@ func _validate_tutorial() -> Array[String]:
 			out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
 		if not EventBus.has_signal(StringName(str(e.get("event", "")))):
 			out.append("tutorial.json '%s': zdarzenie '%s' bez sygnalu w EventBus" % [flag, e.get("event")])
+	return out
+
+
+## M2: udzialy Ciezarow sumuja sie do 1 (O3), klucze tekstow Maszyn/Ciezarow/grzechow w strings.csv,
+## Maszyna startowa istnieje.
+func _validate_m2() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var victims_list := all(&"victims")
+	if not victims_list.is_empty():
+		var total := 0.0
+		for v: Resource in victims_list:
+			total += float(v.get(&"weight_share"))
+		if absf(total - 1.0) > 0.0001:
+			out.append("victims: suma weight_share = %s (ma byc 1.0, O3)" % total)
+	for category: StringName in [&"machines", &"victims", &"sins"]:
+		for res: Resource in all(category):
+			for field: StringName in [&"name_key", &"desc_key"]:
+				if not field in res:
+					continue
+				var key := str(res.get(field))
+				if key != "" and not keys.has(key):
+					out.append("%s/%s: klucz '%s' nie istnieje w strings.csv" % [category, res.get(&"id"), key])
+	var start := str(balance.get_value("machines.start_machine", "")) if balance != null else ""
+	if start != "" and machine(StringName(start)) == null:
+		out.append("balance.json machines.start_machine '%s' bez definicji w data/machines/" % start)
 	return out
 
 

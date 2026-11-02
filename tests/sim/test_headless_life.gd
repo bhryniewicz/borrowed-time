@@ -6,6 +6,8 @@ const LOG_B := "user://test_life_b.jsonl"
 
 func before_each() -> void:
 	EventBus.disable_log()
+	if Run.demon != null:
+		Run.demon.clear()
 	GameAPI.max_ticks = 0
 	Meta.reset()
 
@@ -93,10 +95,11 @@ func test_tick_1s_only_verbose() -> void:
 	assert_eq(EventLog.count(EventLog.read(LOG_A), "tick_1s"), 3)
 
 
-func test_random_bot_dies_at_start_sand() -> void:
+## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz 180 s) – czysta Klepsydra.
+func test_idle_bot_dies_at_start_sand() -> void:
 	EventBus.enable_log(LOG_A)
 	GameAPI.max_ticks = 0
-	var bot := BotRandom.new(5)
+	var bot := BotBase.new(5)
 	GameAPI.start_life({"seed": 5})
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
@@ -114,9 +117,64 @@ func test_random_bot_dies_at_start_sand() -> void:
 	assert_eq(flow.size(), 180 * 4, "sand_changed co 0,25 s")
 	for i in range(1, flow.size()):
 		assert_eq(int(flow[i]["t"]) - int(flow[i - 1]["t"]), DB.balance.s_to_ticks(0.25))
+
+
+
+func test_random_bot_no_debug_or_screen_actions() -> void:
+	EventBus.enable_log(LOG_A)
+	_play_life(5, 5)
+	EventBus.disable_log()
+	var lines := EventLog.read(LOG_A)
+	assert_gt(EventLog.count(lines, "action"), 0)
 	for l in lines:
 		if l["e"] == "action":
 			assert_false(String(l["p"]["id"]).begins_with("debug_"), "bot losowy bez akcji debug")
+			assert_false(String(l["p"]["id"]) in ["open_build", "close_screen"], "bot bez ekranow (pauza)")
+
+
+## Prosty bot krwawy w tescie (boty strategii pisze Analityk): buduje Klatki z Piaskiem, kladzie do Wyroku.
+func test_bloody_bot_life() -> void:
+	GameAPI.max_ticks = 0
+	GameAPI.start_life({"seed": 3})
+	var step := DB.balance.s_to_ticks(1.0)
+	while Run.is_alive:
+		GameAPI.advance(step)
+		if not Run.is_alive:
+			break
+		for a in GameAPI.available_actions():
+			if a["id"] == &"build_machine" and a["params"]["machine"] == "sand_cage" and a["enabled"] \
+					and Run.machines.instances.size() < 2:
+				GameAPI.decide(a)
+				break
+		var placed := true
+		while placed:
+			placed = false
+			for a in GameAPI.available_actions():
+				if a["id"] == &"place_victim" and a["preview"]["family"] == "verdict" and not a["preview"]["nothing"]:
+					placed = bool(GameAPI.decide(a)["ok"])
+					break
+	var s := GameAPI.last_summary
+	assert_eq(s["reason"], "sand_out")
+	assert_gt(int(s["kills"]), 0)
+	assert_gt(int(s["blood_total"]), 0)
+	assert_almost_eq(float(s["life_time_s"]), 180.0 - 15.0 + float(s["kills"]), 1.0,
+		"3:00 − 0:15 budowy + 1 s za zabojstwo (limit 15/min nieosiagniety)")
+	assert_eq(s["scales"], "bloody")
+
+
+func test_determinism_with_machines() -> void:
+	EventBus.enable_log(LOG_A)
+	_play_life(9, 4)
+	EventBus.disable_log()
+	Meta.reset()
+	EventBus.enable_log(LOG_B)
+	_play_life(9, 4)
+	EventBus.disable_log()
+	var a := FileAccess.get_file_as_string(LOG_A)
+	assert_eq(a, FileAccess.get_file_as_string(LOG_B))
+	var lines := EventLog.read(LOG_A)
+	assert_gt(EventLog.count(lines, "victim_arrived"), 2)
+	assert_gt(EventLog.count(lines, "machine_cycle_finished"), 0, "bot losowy uruchamia Maszyny")
 
 
 func test_override_start_sand_changes_length() -> void:

@@ -1,0 +1,25 @@
+{
+ "id": "icon_kill",
+ "out": "assets/sprites/ui/icon_kill.png",
+ "note": "KILLS – czaszka 10×10 (×2–×3) (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   "..VVVVVV..",
+   ".VBBBBBbV.",
+   "VBBBBBBbbV",
+   "VBVVBBVVbV",
+   "VBVVBBVVbV",
+   "VBBBVVBbbV",
+   ".VbBBBBbV.",
+   "..VbVbVV..",
+   "..VVVVVV..",
+   ".........."
+  ]
+ ]
+}

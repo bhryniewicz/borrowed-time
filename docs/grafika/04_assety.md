@@ -270,6 +270,30 @@ Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280
 | `speech_tail` | `assets/sprites/ui/` | 16×20 | ×1 | `.cl-speech:before` (wariant D) |
 | `theme_9p_frame(_alarm)`, `theme_9p_pipe_h/v`, `theme_9p_hud_head`, `theme_9p_section_void/dark`, `theme_9p_tile(_scab/_ash)`, `theme_9p_tab(_active)`, `theme_9p_meter_thin`, `theme_9p_speech`, `theme_9p_avatar`, `theme_9p_last_chance(_dim)` | `assets/theme/` | – | ×1 | CSS makiety `ScreenCellar` / `bundle.css` (`.bt-lastchance`) |
 
+## W grze – Posadzka, Maszyny, Zsyp (M2 faza A, 02.11.2026, status `placeholder`)
+
+Generator: `python3 art/cellar/gen_m2_sprites.py` → `art/src/<id>.json` → `assets/sprites/…`; 9-patche: `art/theme/gen_theme.py`. Podgląd arkuszy: `art/previews/m2_icons.png`, `m2_machines.png`, `m2_chars.png`, `m2_cellar_comp.png`.
+
+| id | Plik | Rozmiar | Skala | Źródło w systemie |
+| --- | --- | --- | --- | --- |
+| `machine_key_box`, `machine_sand_cage`, `machine_glass_path` (+ `_reduced`, `_outline`) | `assets/sprites/machines/` | 48×48 (obrys 50×50, −1,−1) | ×2 | klatka 0 taśm `Animations/machines_hd_b/<kod>Hd_strip.png`; poprawki palety (45,44,54)→`wall-seam`, (124,66,68)→`flesh-dark`, cień alfa→`void`; `_reduced` = plama na płycie (wiersze 39–40) zamalowana `ash-light`; `_outline` = obrys `bone` sylwetki |
+| `victim_light`, `victim_medium`, `victim_heavy`, `victim_innocent`, `victim_innocent_glow_1/2` | `assets/sprites/victims/` | 24×36 / 36×52 | ×3 | `Characters/victim-*.png` 1:1 (Skruszony = `light`, Zatwardziały = `heavy`) |
+| `stain_1..3` | `assets/sprites/gore/` | 8×6, 9×9, 10×6 | ×3 | `GRIDS.stain1..3` (`BloodStain`) |
+| `gore_splash` | `assets/sprites/gore/` | 12×10 | ×3 | własny (`goreSplash` w bundlu, v124), klatka 0 |
+| `cellar_floor` (+ `_reduced`) | `assets/sprites/cellar/` | 475×323 | ×3 | `drawFloor` makiety `ScreenCellar` (o 3 px szerzej/wyżej – pole gry 1424×968); `_reduced` – rynny bez krwi |
+| `cellar_wall` (+ `_reduced`) | `assets/sprites/cellar/` | 475×60 | ×3 | `drawWall` bez pierścieni; `_reduced` bez zacieków |
+| `cellar_ring`, `cellar_ring_mount` | `assets/sprites/cellar/` | 11×17, 7×6 | ×3 | `ring()` / `ring(locked)` makiety |
+| `cellar_chute` (+ `_reduced`), `cellar_chute_legs` | `assets/sprites/cellar/` | 52×50 | ×3 | `drawChute`; nogi = `Q.full` jako nakładka |
+| `icon_sin_greed/wrath/sloth/pride/envy/gluttony/lust` | `assets/sprites/ui/` | 16×16 | ×2–×3 | własne (`sin*` w bundlu, v124) |
+| `icon_weight_contrite/light/medium/heavy/hardened/innocent` | `assets/sprites/ui/` | 16×16 | ×2 | własne (`weight*`, v124) |
+| `icon_blood_none`, `icon_soul_none` | `assets/sprites/ui/` | 8×10, 8×8 | ×3 | `blood`/`soul` przygaszone + skos `flesh-dark` (⊘; `bloodNone`/`soulNone`, v124) |
+| `icon_kill`, `icon_streak`, `icon_select_arrow`, `icon_pull_tail` | `assets/sprites/ui/` | 10×10, 10×10, 9×6, 8×4 | ×3 | własne; ogon dymka wg `.cl-pull` |
+| `theme_9p_pull`, `wave`, `val_innocent`, `val_special`, `meter_thin_dark`, `ring_lock`, `tag_sin`, `tag_sin_match`, `tag_match`, `mcard_verdict/penance/trial`, `mcard_art`, `fam_verdict/penance/trial`, `pip`, `pip_on` | `assets/theme/` | – | ×1 | CSS makiety `ScreenCellar` (`.cl-pull`, `.cl-wave`, `.cl-val`, `.cl-ringlock`) i `bundle.css` (`.bt-mcard`, `.bt-tag`, `.bt-pips`); Tag grzechu „w grze” wg README `Tag` |
+
+**M2 faza B (02.11.2026):** aliasy w `data/assets.json` (pole `alias_of`, Q-043) – `victim_contrite` → `victim_light`, `victim_hardened` → `victim_heavy` (Ciężar pokazuje znak `icon_weight_*` na plakietce, wycena ⊘), `icon_machine_key_chest/sand_cage/glass_walk` → `machine_key_box/sand_cage/glass_path` (ikona listy = spoczynek ×2). `9p_stripes_pause` 50×50 (D57, Q-039), `9p_mcard_*` 28×28 (środek 4 px – wcześniej zerowy).
+
+Rozjazdy z systemem: brak w wyglądzie (sprite'y 1:1). Świadomie: M2 §9 prosi o 9 wariantów ofiar (plain/mask/sack × 3 Ciężary) – system v3 rozróżnia Ciężar głową (twarz/maska/worek), więc zostają 3 sprite'y; osobne ikony 20 px Maszyn do listy niepotrzebne (`MachineListItem` używa spoczynku ×2).
+
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
@@ -283,11 +307,10 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | A | **Ikony 18 Kajdan** (3 progi × wybór 1 z 3 + Ostatnie; tagi kill/spare/gamble/automation/time/economy) + rząd ikon w HUD | 16×16 ×2 | L4, L6 |
 | A | **Pasek Lat** `YEARS n / 100` z kreskami progów 25/50/75/90 % | 340×20 | L6 |
 | A | Ikony zasobów jako pliki: **Kwarc, Onyks, Opal** (Złom, Granat, Gniazdo, Klucz – są w grze od M1 jako PNG z siatek bundla, wyżej; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
-| A | **7 ikon grzechów** (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta) do plakietek i tagu Grzech Maszyny | 16×16 | O4, M10 |
-| A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) i stan „pełny” (nogi w rynnie) | ×3 | O1 |
-| A | **`PULL!`** dymek i **pulsowanie bezczynnej Maszyny** (2 klatki obwódki) | – | M12 |
+| A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) – Animator; stan „pełny” (nogi) jest od M2 (`cellar_chute_legs`) | ×3 | O1 |
+| A | **Pulsowanie bezczynnej Maszyny** (2 klatki obwódki – Animator z `machine_*_outline`); `PULL!` jest od M2 (`9p_pull`) | – | M12 |
 | A | **Awatar demona `talk`** (2 kl., 4 fps) – wsuwanie robi scena 3 skokami (M1) | 84×84 | W2 |
-| A | Warianty **`work_reduced`** 5 Maszyn z krwią | 48×48 | F4 |
+| A | Warianty **`work_reduced`** 5 Maszyn z krwią (Animator; spoczynek `_reduced` 3 Maszyn tier I jest od M2) + `_reduced` spoczynku 9 Maszyn tier II–III (plama na płycie) | 48×48 | F4 |
 | A | **Animacje wyniku** Maszyny (zgon / ocalenie / los Próby) – krótkie sekwencje | 48×48 | 02-Pulapki „do zrobienia” |
 | B | **Złomowisko** – stany: zbudowane / pracujące (2–4 klatki) | 48×48 ×3 | Z3 |
 | B | **Warsztat** – obiekt otwarty na mapie (kłódka zdjęta, drzwi otwarte) z plakietką `BUILD −15% SAND`; **bez wnętrza/ekranu** (nic nie produkuje – D14b); żeton `−15% SAND` do HUD 32×32 | 48×48, 32×32 | Z3, D14b |

@@ -1,0 +1,21 @@
+{
+ "id": "icon_select_arrow",
+ "out": "assets/sprites/ui/icon_select_arrow.png",
+ "note": "strzałka wyboru nad zaznaczoną ofiarą (SelectArrow, bone), 9×6 ×3 (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   "VVVVVVVVV",
+   "VBBBBBBbV",
+   ".VBBBBbV.",
+   "..VBBbV..",
+   "...VbV...",
+   "....V...."
+  ]
+ ]
+}

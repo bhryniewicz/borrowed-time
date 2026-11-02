@@ -1,0 +1,25 @@
+{
+ "id": "icon_soul_none",
+ "out": "assets/sprites/ui/icon_soul_none.png",
+ "note": "Dusza przekreślona (⊘): ofiara nie da Dusz (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..VVVV.f",
+   ".VAAAAf.",
+   "VAvaafAV",
+   "VAaVfaAV",
+   "VAafaaAV",
+   "VAfaavAV",
+   ".fAAAAV.",
+   "f.VVVV.."
+  ]
+ ]
+}

@@ -1,6 +1,6 @@
 # Symulacja · gra bez ekranu
 
-**Stan na:** 31.10.2026 · **Kamień:** M0–M1 (zaimplementowane: M0, M1) · **Kanon:** `../DECYZJE.md` F12, D45, D50
+**Stan na:** 02.11.2026 · **Kamień:** M0–M2 (zaimplementowane: M0, M1, M2) · **Kanon:** `../DECYZJE.md` F12, D45, D50
 **Źródło:** `../kamienie_milowe/00_przeglad.md` §4, `../agenci/Analityk – plan.md` §6, §9. Kontrakty: `API.md`.
 **Właściciel:** Mechanik (runner, `bot_base.gd`, ten plik); boty strategii `scripts/sim/bots/bot_*.gd`, `tools/sim/`, `sim/` – Analityk (D50).
 
@@ -39,6 +39,7 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | `--override=a.b=v` | – | nadpisanie `DB.balance` (wielokrotnie; `v` parsowane jako JSON, inaczej tekst). Klucz z `/` (`kat/id.pole=v`) działa jak `--override-def` |
 | `--overrides=f.json` | – | płaski słownik `{"a.b": v, "machines/sand_cage.work_time_s": 4}`; klucze z `/` → definicje (`DB.override_def`), reszta → `DB.balance`; stosowany przed `--override` |
 | `--override-def=kat/id.pole=v` | – | nadpisanie pola definicji `.tres` w pamięci (M1, Q-019a; wielokrotnie). **Ścisłe:** nieznana kategoria (`DB.CATEGORIES`), id albo pole → komunikat na stderr i kod wyjścia 2 (nic nie jest cicho pomijane). Kolejność: plik → `--override` → `--override-def` |
+| (wyjście) `clamped` | – | M2, Q-034a: nadpisania `balance.json`, które trafiają w bazę statu (pole `balance` w `stats.json`) poza jego `min`/`max` – `{"hourglass.start_sand": [1200, 600]}` (żądane, użyte); dodatkowo linia `UWAGA …` na stderr. Kod wyjścia bez zmian – gra i tak przycina (`StatLayer`), więc sweep poza zakresem jest płaski |
 | `--allow-debug` | off | bot widzi akcje `kind: debug` (`debug_end_life`, `debug_add_sand`…). Domyślnie `BotBase.legal()` je pomija – życie kończy piasek (Q-019b) |
 | `--meta=path` | świeże konto | `Meta` z pliku (sam słownik `Meta.to_dict()` albo zapis `{"meta": …}`) |
 | `--character=id`, `--circle=n` | `condemned`, 1 | przekazywane do `start_life` |
@@ -50,10 +51,12 @@ Pętla: `Save.enabled = false`, `GameAPI.sim_mode = true`; dla każdego życia `
 Wynik: **ostatnia linia stdout** to JSON (wcześniej Godot drukuje baner):
 
 ```json
-{"ok": true, "seed": 1, "bot": "random", "bot_seed": 1, "tick_seconds": 0.05, "overrides": {},
+{"ok": true, "seed": 1, "bot": "random", "bot_seed": 1, "tick_seconds": 0.05, "overrides": {}, "clamped": {},
  "def_overrides": {}, "allow_debug": false, "max_ticks": 24000, "ticks_total": 10800,
  "lives": [{"life": 1, "seed": 1, "character": "condemned", "circle": 1, "ticks": 3600, "seconds": 180.0,
-            "life_time_s": 180.0, "reason": "sand_out", "scars_gained": 0}, …],
+            "life_time_s": 180.0, "reason": "sand_out", "scars_gained": 0, "kills": 4, "spared": 1,
+            "blood_total": 75, "souls_total": 40, "machines_built": 2, "streak_max": 1, "survivors": 0,
+            "trophies": 1, "scales": "bloody"}, …],
  "meta": { Meta.to_dict() po ostatnim życiu }}
 ```
 
@@ -98,6 +101,8 @@ func step() -> void:
 		decide(actions[0])                 # GameAPI.decide({id, params})
 ```
 
+Pomocniki `BotBase` (M2): `legal_of(&"place_victim")` – legalne akcje o danym id; `state()` – `Run.snapshot()` bez listy akcji (tańsze niż `GameAPI.snapshot()`); `allow_screens` (domyślnie `false`) – `legal()` pomija `kind: screen` (`open_build`/`close_screen` – pauza), bo `build_machine` działa bez ekranu. Akcja `place_victim` ma `preview` z łupem tej pary teraz (`blood`/`souls`, `nothing`, `sin_match`, `p_survive`) – bot nie liczy łupu sam.
+
 Zasady: bot widzi grę wyłącznie przez `available_actions()`, `snapshot()` i zdarzenia `EventBus` (może się podłączyć do sygnałów); nie pisze do `Run`/`Meta`; nie używa `Rng` gry. `BotRandom.act_chance = 0.3` (`# ROBOCZE`). `legal()` pomija `kind: debug`, chyba że `allow_debug = true` (`--allow-debug`).
 
 ## 5. Co jest w M0
@@ -108,3 +113,10 @@ Akcje `noop`, `end_life` (debug); zdarzenia `life_started`, `life_ended`, `life_
 
 Akcje: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_remove_sand`, `debug_pause`, `debug_end_life` (`debug` – bot ich nie widzi). Bot losowy nie ma czym skrócić ani wydłużyć życia: **każde życie trwa dokładnie `start_sand`** (3600 ticków = 180 s, `reason: sand_out`), `alarm_started` raz na życie, `sand_changed` z `reason: flow` co 0,25 s (720 na życie). Zdarzenia M1 i payloady: `API.md` §3. Dźwignie do sweepów: `--override=hourglass.start_sand=…` (stat `start_sand`, min 60), `hourglass.rate`, `hourglass.alarm_threshold_s`, `hourglass.tick_display_hz`.
 
+## 7. Co jest w M2
+
+Posadzka, Maszyny tier I, Zsyp, rozstrzyganie, Passa, Waga, Chór-zaślepka. Akcje `build_machine`, `dismantle`, `place_victim` (+ `open_build`/`close_screen`, `kind: screen` – bot ich nie widzi). Zdarzenia i payloady: `API.md` §3 (M2). Bot bezczynny (`--bot=idle`) nadal żyje dokładnie 180 s (Skrzynia Kluczy stoi, ofiary czekają, `FULL_FLOOR` po 30 s); bot losowy buduje i rozbiera Maszyny i umiera wcześniej (seed 1: 54 s). Boty strategii: `--bot=<nazwa>` ładuje `scripts/sim/bots/bot_<nazwa>.gd` (Analityk: `krwawy`, `duszny`).
+
+Dźwignie do sweepów (balance → stat): `chute.wave_interval_s` (stat `wave_interval_s` 5–30), `chute.wave_size` (1–4), `chute.rings` (`rings_start` 2–8), `floor.slots_start` (1–15), `machines.cooldown_s` (0,25–3), `machines.dismantle_refund`, `streak.window_s` (2–6), `resolve.trial_mult` (1,5–3), `resolve.sin_match_loot`; bez statu: `chute.start_count`, `victims.progress_mult`, `victims.progress_every_s`, `resolve.round_mode` (`nearest`/`up`/`down`), `resolve.min_loot`, `streak.step`, `streak.max_level`, `survivors.*`, `profile.scales_threshold`. Definicje: `--override-def=machines/sand_cage.work_time_s=5`, `machines/key_chest.trial_base_survive=40`, `victims/heavy.weight_share=…` (suma ≠ 1 – `DB.validate` tego nie sprawdza w runnerze).
+
+Metryki z dziennika (M2 §11 p. 7): `blood_total`/`souls_total` (summary albo Σ `currency_changed.delta > 0` po `currency`), `victims_processed` (`victim_placed`), `streak_max` (summary), `trial_survive_rate` vs średnie `trial_resolved.p_survive`, `machines_built` (`machine_built` z `free: false`), `wrong_currency_count` (`victim_died`/`victim_spared` z `reason: wrong_currency`), `chute_full_s` (Σ `chute_drained.waited_s` + otwarty `chute_full` do końca życia), `sand_net_rate_60s` (`sand_added`/`sand_removed`), `idle_share` (`machine_state_changed`).

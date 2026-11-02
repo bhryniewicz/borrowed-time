@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glass_walk"
+name_key = "MACHINE_GLASS_WALK_NAME"
+desc_key = "MACHINE_GLASS_WALK_DESC"
+family = &"penance"
+tier = 1
+slot_size = 1
+cost_sand_s = 20.0
+work_time_s = 7.0
+trial_base_survive = 0
+trophy_chance = 0
+survivor_chance = 0
+art_id = &"machine_glass_path"
+icon_id = &"icon_machine_glass_walk"
+note = "GLASS WALK (system designu: GLASS PATH) · koszt 0:20, cykl 7 s, Ocalony tier I 0 (K1) · ROBOCZE (balans.md §4.1)"

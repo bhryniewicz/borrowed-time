@@ -1,0 +1,32 @@
+{
+ "id": "icon_weight_hardened",
+ "out": "assets/sprites/ui/icon_weight_hardened.png",
+ "note": "Ciężar HARDENED (Zatwardziały, tylko Krew) – serce z kamienia z pęknięciem (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "..VVVV...VVVV...",
+   ".VaaAAV.VaAAvV..",
+   "VaaAAAAVaAAAAvV.",
+   "VaAAvAAAAAvAAvV.",
+   "VaAAAvAAAvAAAvV.",
+   "VaAAAAAvAAAAvvV.",
+   ".VaAAAAvAAAAvV..",
+   "..VaAAvAAAAvV...",
+   "...VaAvAAAvV....",
+   "....VAAvAvV.....",
+   ".....VAvvV......",
+   "......VvV.......",
+   ".......V........",
+   "................",
+   "................"
+  ]
+ ]
+}

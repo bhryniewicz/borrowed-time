@@ -1,13 +1,19 @@
 # PYTANIA DO AUTORA – otwarte decyzje
 
-> Stan na 02.11.2026 (po M1). **Otwarte: Q15, Q16** (drobne, wygląd; nie blokują M2). Q13 = D54 (A), Q14 = D55 (A), zamknięte 31.10.2026. Q12 = D12, po MVP; rozjazdy w paczce – `DECYZJE.md` §7 Propozycje. Trzy rundy odpowiedzi są w `DECYZJE.md` §2.16 (D1–D31, D13c, D17c…). Rzeczy odłożone: `POZA_MVP.md`.
+> Stan na 02.11.2026 (po M2, przed testem autora #1). Otwarte: Q17–Q24 (do rozstrzygnięcia przy teście #1 – formularz w `testy/2026-11-02-test1.md`). Zamknięte: Q15 = D57 A, Q16 = D58 A (02.11.2026). Q13 = D54 (A), Q14 = D55 (A), zamknięte 31.10.2026. Q12 = D12, po MVP; rozjazdy w paczce – `DECYZJE.md` §7 Propozycje. Trzy rundy odpowiedzi są w `DECYZJE.md` §2.16 (D1–D31, D13c, D17c…). Rzeczy odłożone: `POZA_MVP.md`.
 
 ## Otwarte pytania
 
 | Nr | Pytanie | Opcje | Dziś robimy | Kiedy |
 | --- | --- | --- | --- | --- |
-| Q15 | Paski `TIME PAUSED`: system designu ma kilka okresów (18/18, 6/2, 8/8, 12/4, 14/14), gra używa 18/6 z M0. Który wzór? | A) wzór z makiety `ScreenCellar` w systemie designu (D56) B) zostaje 18/6 z M0 C) inny okres wskaże autor | A (D56: system = źródło prawdy o wyglądzie) – wartość ROBOCZA; Grafik ujednolica w M2 | do testu po M2 |
-| Q16 | Klepsydra w stanie `empty` (0 piasku, ułamek sekundy przed nowym życiem): piasek `flesh` czy `alarm`? | A) `alarm` (ciągłość z alarmem) B) `flesh` (jak normalny stan) | A – ROBOCZE | do testu po M2 |
+| Q17 | Start życia: **0 Złomu** (D14: tier I bez części; `mechaniki/04`) czy `SCRAP 6` z AC M2 (6 to perk Scrap Stash, M3)? | A) 0 B) 6 na starcie | A – kod: `SCRAP 0` (rek.: A, zgodne z D14) | test #1 |
+| Q18 | Napis `PULL!` – od razu, gdy Maszyna stoi, a ofiary czekają, czy dopiero po 15 s bezczynności (z pulsem)? | A) od razu (dziś) B) po 15 s (AC10) | A (rek.: B – AC10 mówi „15 s”, mniej szumu; do oceny wrażeniem) | test #1 |
+| Q19 | Zaokrąglanie łupu do wielokrotności 5: do najbliższej (kamień M2 §7/§14) czy w górę (`mechaniki/02` §2.3)? Lekkie z Passą ×1,05: 5 vs 10 Krwi. | A) najbliższa (`nearest`) B) w górę (`up`) | A (rek.: A – wdrożone wg kamienia M2; B daje wyższe łupy i szybciej ożywia Passę – jeśli chcesz, Analityk zmierzy oba) | po teście #1 |
+| Q20 | Czy zabójstwo ofiary w złej walucie (`+0`, ⊘) podnosi Passę? | A) tak (`mechaniki/02` §2.2, K2 – dziś) B) nie (kamień M2 §7 p. 4: `return` przed `on_kill`) | A (rek.: A – kanon K2) | test #1 |
+| Q21 | **P-021:** rytm fal Zsypu 15 s → 12 s (2 ofiary). Maszyny ~50% bezczynne, łup/min +43–48%, Zsyp pełny 0%. | A) 12 s B) zostaje 15 s C) fala 3 co 15 s | 15 s do testu (rek.: A po teście, jeśli klikanie 12 s jest wygodne) | test #1 |
+| Q22 | **Q-050: Próba dominuje** (EV ×2 = Krew + Dusze: 204,7 łupu/min vs 114,8 / 98,8; 3 Ocalonych i 3 Trofea na życie) i Passa martwa przy fali 2/15 s. | A) decyzja po M4 (ceny walut, kryształy, Grzechy zmienią wycenę – Analityk mierzy ponownie) B) Próba daje ×2 tylko jednej waluty C) mniejszy `trial_mult` (poza zakresem statu) D) Próba bez Trofeum/Ocalonego w tier I / dłuższy cykl Skrzyni (koszt) | nic nie zmieniamy (rek.: A) | po M4 |
+| Q23 | Sterowanie ofiarą: klik ofiary → klik Maszyny, czy przeciąganie – zostaje jedno czy oba? | A) oba do M5 B) tylko klik C) tylko przeciąganie | oba (rek.: A; decyzja po wrażeniach z testu) | test #1 (M2 AC14) |
+| Q24 | Pasek fali przy pełnej posadzce: stoi (dziś, `wave_timer_stops_when_full`), czy odlicza i rynna rośnie (zmienia balans Tłumu M7)? | A) stoi B) odlicza | A (rek.: A do M7) | przed M7 |
 
 ## Robocze liczby, które stroi Analityk (nie wymagają decyzji autora)
 

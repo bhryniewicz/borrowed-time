@@ -8,9 +8,10 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | --- | --- | --- | --- | --- | --- |
 | `losowy` | `random` | z prawdopodobieństwem `act_chance` losowa legalna akcja – dolna granica | `act_chance` 0,3 (`# ROBOCZE`, w kodzie Mechanika) | M0 | **działa** (M1: akcje `noop`, `dismiss_speech`; akcje `kind: debug` tylko z `pozwol_debug: true` w scenariuszu → `--allow-debug`) |
 | `bezczynny` | `idle` | nic nie robi – kontrola (życie kończy tylko gra albo `--max-ticks`) | – | M0 | **działa** |
-| `krwawy` | `bloody` | zabija: Wyrok, Próba po stronie Krwi, buduje pod Krew i Passę, Hak zamiast Pieca | `reserve_sand_s`, `family_pref`, `build_when`, `hang_vs_burn` | M2 | czeka |
-| `duszny` | `soulful` | ocala: Pokuta, Chór, pomocnicy, Okup | `reserve_sand_s`, `family_pref`, `survivor_policy`, `tribute_when` | M2 | czeka |
-| `pol-na-pol` | `balanced` | trzyma proporcję Krew/Dusze w środku, Próba | `family_pref`, `reserve_sand_s` | M2–M5 | czeka |
+| `krwawy` | `bloody` | Wyrok dla wszystkich z Krwią (Ciężki/Średni/Zatwardziały/Lekki/Niewinny), Skruszony do Próby; buduje 1 Klatkę z Piaskiem zanim położy pierwszą ofiarę; czeka na Wyrok do 8 s (pełny Zsyp → od razu Próba) | `route`, `build_list`, `build_first`, `reserve_sand_s` 60, `build_before_s`, `fallback_after_s` 8, `sin_match_bonus` | M2 | **działa** (M2: życie 189,5 s, 87% Krwi, zła waluta 5%) |
+| `duszny` | `soulful` | Pokuta dla wszystkich z Duszami (Lekki/Średni/Skruszony/Ciężki/Niewinny), Zatwardziały do Próby; 1 Szklana Ścieżka; czeka na Pokutę do 20 s | jw.; `fallback_after_s` 20 | M2 | **działa** (M2: życie 161 s, 84% Dusz) |
+| `pol-na-pol` | `balanced` | trzyma proporcję Krew/Dusze w środku, Próba | `family_pref`, `reserve_sand_s` | M2–M5 | **działa** (M2: kod gotowy, bez kontroli w regresji – profil `pol-na-pol.json`: Klatka + Ścieżka, Średni wg Wagi `flex`) |
+| `proba` | `trial` | **bot kontrolny, nie styl gracza**: wszystko do Próby, 1 dodatkowa Skrzynia Kluczy (stres 10 000 rzutów: `bot.build_list` ×3) | `route.default`, `build_list`, `allow_nothing` | M2 | **działa** (`m2/m2_proba_10k`, `m2/m2_rodziny`) |
 | `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `survivor_policy`, `upgrade_policy` | M6 | czeka |
 | `hazardzista` | `gambler` | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk | `envelope_policy`, `black_threshold_s`, `sign_if_seals_le` | M8 | czeka |
 | `chciwy` | `greedy` | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | `seal_at_pct`, `shackle_pref`, `tribute_when` | M9 | czeka |
@@ -23,3 +24,11 @@ Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `bui
 Priorytety kroku (wszystkie boty strategii): wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → Trofea → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
 
 Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot losowy nie ma czym ruszyć piasku i żyje dokładnie `start_sand` (180 s, `reason: sand_out`). To dolna granica „bez żadnej decyzji”. Z `pozwol_debug: true` (scenariusz `m1_debug_stres`) widzi `debug_add_sand`/`debug_remove_sand`/`debug_pause`/`debug_end_life` – tylko do kontroli metryk, nie do balansu.
+
+## Boty strategii od M2 (`scripts/sim/bots/`, Analityk – D50)
+
+- `bot_strategy.gd` – wspólna logika (`extends BotBase`); `bot_bloody.gd`, `bot_soulful.gd`, `bot_balanced.gd`, `bot_trial.gd` – cienkie podklasy, `load_profile("<profil PL>")` czyta `res://sim/boty/<profil>.json`, potem nadpisania z `BT_BOT_PARAMS` (klucze `bot.<param>` w scenariuszu).
+- Krok (co 1 s gry): `[build_first → budowa]` → kładzenie ofiar w pętli (najlepsza para z `legal_of(place_victim)`: pozycja rodziny w `route[Ciężar]`, potem łup z `preview`, `sin_match_bonus`; pomija `preview.nothing`, chyba że `allow_nothing`) → budowa (`build_list`: docelowy skład bez Maszyny startowej; tylko gdy `sand_s ≥ koszt + reserve_sand_s` i `seconds ≤ build_before_s`).
+- Zastępcza rodzina (`route[1:]`) dopiero po `fallback_after_s` od pojawienia się ofiary, jeśli Maszyna preferowanej rodziny stoi na posadzce; przy pełnym Zsypie (`chute.full`) od razu.
+- `route` – Ciężar (`heavy`, `medium`, `light`, `hardened`, `contrite`, `innocent`, `default`) → lista rodzin (`verdict`, `penance`, `trial`, `flex` = Wyrok/Pokuta wg `profile.blood_share` vs `balance_target`).
+- **Odstępstwo od M2 §11** (trasa „Lekki/Skruszony → Pokuta jeśli jest, reszta → Próba”): z nią krwawy miał 38% Krwi (seed 1) – Próba ×2 na Lekkim daje 30 Dusz – czyli nie spełniał progu ≥ 65% z tego samego §11. Boty M2 grają „czysto” swoją walutą; Próba tylko dla ofiar drugiej waluty.

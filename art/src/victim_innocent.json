@@ -1,0 +1,53 @@
+{
+ "id": "victim_innocent",
+ "out": "assets/sprites/victims/victim_innocent.png",
+ "note": "system designu: Characters/victim-innocent.png (24×36 ×3) (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "..........VVVV..........",
+   ".........VffffV.........",
+   "........VffffffV........",
+   "........VBBBBBBBV.......",
+   "........VfFFFffVbV......",
+   "........VFFfFFfVbV......",
+   ".........VFfffV.V.......",
+   "........VVVffVVV........",
+   ".......VFBBbFBbFV.......",
+   ".......VbBBBFBbfV.......",
+   ".......VbBBBBBbfV.......",
+   ".......VbBBbBBbfV.......",
+   ".......VbBbbBBbfV.......",
+   ".......VbBbBBBbfV.......",
+   ".......VbBBBBBbfV.......",
+   ".......VbBBBbBbfV.......",
+   ".......VfBBBbBbfV.......",
+   ".......VbBBBBBbfV.......",
+   ".......VfBBbBBbfV.......",
+   "........VBBbBBbV........",
+   ".......VBBBBBbBbV.......",
+   ".......VBBBBBBBbV.......",
+   ".......VbbbbbbbbV.......",
+   "........VVFVVfVV........",
+   ".........VFVVfV.........",
+   "........VVFVVfVV........",
+   ".......VbFFVVFFfV.......",
+   ".......VfffVVfffV.......",
+   "........VVV..VVV........",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ ]
+}

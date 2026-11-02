@@ -10,6 +10,14 @@ const WHY_NO_SPEECH: StringName = &"no_speech"
 const KIND_DEBUG: StringName = &"debug"
 const KIND_WAIT: StringName = &"wait"
 const KIND_UI: StringName = &"ui"
+## Akcje otwierajace/zamykajace ekrany decyzji (pauza). BotBase.legal() pomija je domyslnie (M2 §7: boty w
+## headless nie otwieraja ekranu Budowy – build_machine jest dostepne bezposrednio).
+const KIND_SCREEN: StringName = &"screen"
+const KIND_BUILD: StringName = &"build"
+const KIND_PLACE: StringName = &"place"
+const SCREEN_BUILD: StringName = &"build"
+const WHY_SCREEN_OPEN: StringName = &"screen_open"
+const WHY_NO_SCREEN: StringName = &"no_screen"
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -25,7 +33,9 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
 		end_life(&"restarted")
 	# Dymki demona przechodza na nowe zycie tylko po prawdziwej smierci (np. TUT_FIRST_DEATH przed „Again. Life n.”).
-	var carry: Array = Run.demon.carry_over() if Run.demon != null and Run.end_reason == &"sand_out" else []
+	# Q-034b: biezacy dymek konczy sie w starym zyciu zdarzeniem demon_speech_ended {reason: carried}, a w nowym
+	# wraca demon_speech z carried: true (metryki dymkow licza tylko carried == false).
+	var carry: Array = Run.demon.hand_over() if Run.demon != null and Run.end_reason == &"sand_out" else []
 	var overrides: Variant = opts.get("overrides", {})
 	if overrides is Dictionary:
 		for path: Variant in overrides:
@@ -52,6 +62,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"start_sand_s": Hourglass.sand_s(),
 	})
 	Hourglass.announce()
+	Run.start_floor()
 	Run.life.after_life_started()
 	return {"ok": true, "life": Run.life_index, "seed": life_seed}
 
@@ -102,7 +113,43 @@ func available_actions() -> Array[Dictionary]:
 	out.append(_action(&"debug_remove_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_REMOVE_SAND"))
 	out.append(_action(&"debug_pause", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_PAUSE"))
 	out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
+	if alive and Run.machines != null:
+		_floor_actions(out)
 	return out
+
+
+## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna), place_victim (kazda
+## para ofiara przy pierscieniu × wolna Maszyna; tylko enabled – pary z zajetymi Maszynami nie sa generowane).
+func _floor_actions(out: Array[Dictionary]) -> void:
+	var open := Run.screen() != &""
+	out.append(_action(&"open_build", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
+		"ACTION_OPEN_BUILD"))
+	out.append(_action(&"close_screen", KIND_SCREEN, {}, {}, open, &"" if open else WHY_NO_SCREEN,
+		"ACTION_CLOSE_SCREEN"))
+	for def: Resource in DB.all(&"machines"):
+		var md := def as MachineDef
+		if md == null or not Run.machines.is_unlocked(md):
+			continue
+		var can := Run.machines.can_build(md.id)
+		var a := _action(&"build_machine", KIND_BUILD, {"machine": String(md.id)}, Run.machines.build_cost(md),
+			bool(can["ok"]), can["why"], "ACTION_BUILD_MACHINE")
+		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
+			"work_time_s": md.work_time_s}
+		out.append(a)
+	for m in Run.machines.instances:
+		var cd := Run.machines.can_dismantle(m.id)
+		var def := DB.machine(m.def_id) as MachineDef
+		var a2 := _action(&"dismantle", KIND_BUILD, {"machine": m.id}, {}, bool(cd["ok"]), cd["why"],
+			"ACTION_DISMANTLE")
+		a2["preview"] = {"refund_scrap": Run.machines.dismantle_refund(def) if def != null else 0}
+		out.append(a2)
+	var idle := Run.machines.idle_machines()
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		for m in idle:
+			var a3 := _action(&"place_victim", KIND_PLACE, {"victim": v.id, "machine": m.id}, {}, true, &"",
+				"ACTION_PLACE_VICTIM")
+			a3["preview"] = Run.resolve.preview(m, v)
+			out.append(a3)
 
 
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
@@ -135,7 +182,41 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"paused": Hourglass.is_paused()}
 		&"debug_end_life":
 			result = end_life(&"end_life_action")
+		&"open_build":
+			Run.screens.append(SCREEN_BUILD)
+			Hourglass.push_pause(SCREEN_BUILD)
+			var focus := str(params.get("machine", ""))
+			EventBus.emit(&"screen_opened", {"id": String(SCREEN_BUILD), "machine": focus})
+			result = {"screen": String(SCREEN_BUILD)}
+		&"close_screen":
+			var top: StringName = Run.screens.pop_back()
+			Hourglass.pop_pause(top)
+			EventBus.emit(&"screen_closed", {"id": String(top)})
+			result = {"screen": String(top)}
+		&"build_machine":
+			var m := Run.machines.build(StringName(str(listed["params"]["machine"])))
+			result = {"machine": m.id if m != null else -1}
+		&"dismantle":
+			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
+		&"place_victim":
+			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
 	return {"ok": true, "reason": "", "result": result}
+
+
+func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
+	var m := Run.machines.get_inst(machine_id)
+	var ring := Run.chute.ring_of(victim_id)
+	var v := Run.chute.take(victim_id)
+	Run.victims.revalue(v)
+	var def := DB.machine(m.def_id) as MachineDef
+	EventBus.emit(&"victim_placed", {
+		"victim": v.id, "machine": m.id, "def": String(m.def_id), "family": String(def.family), "ring": ring,
+		"weight": String(v.weight_id), "sin": String(v.sin_id), "blood": v.blood, "souls": v.souls,
+		"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - v.arrived_tick),
+		"sin_match": ResolveSystem.sin_match(def, v), "placed_by": "player",
+	})
+	Run.machines.place_victim(m, v)
+	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
 
 
 ## Stan dla botow: {run, meta, actions}.
@@ -155,8 +236,19 @@ func _settle() -> Dictionary:
 		"reason": String(Run.end_reason),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 		"scars_gained": 0,
+		"kills": Run.kills,
+		"spared": Run.spared,
+		"blood_total": Run.blood_total_earned,
+		"souls_total": Run.souls_total_earned,
+		"machines_built": Run.machines.built_count if Run.machines != null else 0,
+		"streak_max": Run.streak.max_reached if Run.streak != null else 0,
+		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
+		"trophies": Run.trophies_pending,
+		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
 	}
 	Meta.lives_played += 1
+	for key: String in ["kills", "spared", "survivors"]:
+		Meta.totals[key] = int(Meta.totals.get(key, 0)) + int(summary[key])
 	Meta.totals["lives"] = int(Meta.totals.get("lives", 0)) + 1
 	Meta.totals["time_s"] = int(Meta.totals.get("time_s", 0)) + floori(seconds)
 	Save.save_meta()

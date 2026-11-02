@@ -40,14 +40,22 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 
 | Ekran | Makieta | Stan | W Godocie |
 | --- | --- | --- | --- |
-| Piwnica | `views/ScreenCellar.html` (system v121) / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (sprzed v120) | HD v4 + alarm/pauza (v121) | M0: rama; **M1: rama z rurami/żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE`, `TIME PAUSED`** (`scenes/cellar/cellar.tscn`, `scenes/ui/hud/`, spec `ekrany/cellar.md`) |
+| Piwnica | `views/ScreenCellar.html` (system v121) / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (sprzed v120) | HD v4 + alarm/pauza (v121) | M0: rama; M1: rama z rurami/żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE`, `TIME PAUSED`; **M2: ściana z Zsypem i pierścieniami, posadzka, Maszyny, ofiary z wyceną, plamy, zakładka MACHINES** (`scenes/cellar/cellar.tscn`, `wall.tscn`, `floor.tscn`, `scenes/ui/`, spec `ekrany/cellar.md`) |
+| Budowa Maszyny | `views/ScreenBuildMachine.html` (system v127) / `makiety_html/ScreenBuildMachine.html` – zastępuje `ScreenBuildTrap` (pułapki) | HD, w grze M2 | **M2: nakładka z pauzą** (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`) |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
 
 Poprawione w grze według systemu: (1) `9p_frame` ma dolny pas `void-2` 4 px (`.cl-frame` inset −4), (2) tablica 4 px w prawo – x 462…1082 jak w makiecie, (3) rury na 4 bokach (10 px, border-box) + 6 złączek + żarówki z dwiema warstwami `bulb-glow` wg `.cl-pipe/.cl-joint/.cl-bulb`, (4) dolny pasek wg wariantu D (awatar 84×84 (264, 962), dymek 700 (368, 966), ogon), (5) interlinia etykiet jak `lineHeight` w tokenach (`silkscreen_<n>.tres`), `LabelBody` bez dodatkowych 6 px. Dodane do systemu (v121): `LastChanceButton` z ceną w Latach (L3) zamiast Blizn/szansy, położenie w alarmie i pauza bloku klepsydry w `ScreenCellar`, opis w `01-1-Ekrany.md`.
 
-Otwarte (pytanie do autora, bez zmian): wzór pasków pauzy ma w systemie kilka okresów (`ov--pause` 18/18, kafelki 6/2, 8/8, 12/4, 14/14); gra ma jeden kafel `9p_stripes_pause` 18/6 (M0).
+Wzór pasków pauzy – rozstrzygnięte (D57, Q-039, M2): jeden wzór jak w Piwnicy (`.cl-hg.paused`, 18/18); w grze kafel `9p_stripes_pause` 50×50 (`(x+y) mod 50 < 25` → `void`), opis w README `PausedBadge` (v127). Stare kafelki 6/2 itd. w innych widokach systemu – nieaktualne (poprawka tylko na prośbę autora).
+
+## Rozjazdy gra → system – M2 faza B, 02.11.2026
+
+- Siatka posadzki: makieta (wariant D) stawia Maszyny środkami podstaw w x 480…1120 co 160, y 500/680/860 (w px pola). Gra bierze pozycje z `balance.json → floor.origin_px` (Mechanik, ROBOCZE 80,300). Propozycja Grafika: `[400, 340]` (o 20 px niżej niż makieta – miejsce na plakietkę grzechu pod ofiarą, D17) – Q-048.
+- Ceny mocowań `RING 40/80/160/320` (D28): brak klucza w danych – napis `RING` bez ceny do Q-048.
+- Plakietka grzechu pod ofiarą (Tag „w grze”: znak Ciężaru + ikona grzechu + 3 litery) – makieta Piwnicy jej nie pokazuje (README `Tag` i `Damned` mówią o niej); zostaje wg D17.
+- `MACH_HD` w `bundle.js`: cień `s` z alfy na `void` (v127) – spójnie z taśmami `machines_hd_b` (v126) i sprite'ami gry (Q-045).
 
 ## Rozjazdy systemu z kanonem (Q-002) – zamknięte 31.10.2026
 
@@ -83,3 +91,7 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-10-31 | M1 HUD Piwnicy: rama (pas void-2, rury 4 boki, złączki, żarówki, alarm), tablica 462…1082, prawy panel, dymek demona (wariant D), LAST CHANCE, TIME PAUSED, interlinia fontów wg tokenów; system v121: LastChanceButton (12 Lat, L3) + alarm/pauza w ScreenCellar (94 plików) | grafik |
 | 2026-10-31 | M1 v122: hourglass flow/alarm_flow/empty, bulbs on/alarm_blink, demon_avatar talk (Ekrany › Piwnica); executioner_hd/confessor_hd bez zmian względem systemu; pendulum = stary koncept, nie publikowany (Q-032) (23 plików) | animator |
 | 2026-10-31 | bez zmian w systemie: jedyna zmiana w data/assets.json to 6 wpisów Animacje animatora (hourglass, bulbs, demon_avatar), już opublikowanych w v122 (1 plików) | grafik |
+| 2026-11-02 | M2 faza A: system v124 – Maszyny tier I (spoczynek, _reduced, obrys), ofiary v3, plamy + rozbryzg, posadzka/ściana/Zsyp/pierścienie z makiety ScreenCellar, ikony 7 grzechów i 6 Ciężarów, waluta ⊘, HUD STREAK/KILLS, 9-patche M2 (PULL!, fala, wycena, Tag grzechu, MachineCard) (132 plików) | grafik |
+| 2026-11-02 | M2 v125: Maszyny tier I work/work_reduced/idle_pulse, ofiary idle/walk/fall(+glow), gore_splash, cellar_chute_legs, hourglass_empty alarm (Q-040); sekcja 02-Pulapki-Posadzka.md (61 plików) | animator |
+| 2026-11-02 | v126: machines_hd_b (36 plików) w palecie 17 tokenów (0 plików) | animator |
+| 2026-11-02 | M2 faza B: system v127 – Ekrany: ScreenBuildMachine (Budowa w grze), Piwnica M2 (ściana/posadzka/Maszyny/ofiary/plamy, zakładka MACHINES); Interfejs: paski pauzy 18/18 (D57, README PausedBadge), MachineListItem w grze, 9p_mcard 28×28, Theme M2; Maszyny: MACH_HD cień s → void (Q-045); manifest: aliasy Q-043 (22 plików) | grafik |

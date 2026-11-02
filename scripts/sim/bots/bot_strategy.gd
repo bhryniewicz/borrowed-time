@@ -1,0 +1,155 @@
+# Wspolna logika botow strategii Analityka (D50): krwawy, duszny, pol-na-pol, proba.
+# Profil = plik sim/boty/<profil>.json (+ zmienna srodowiska BT_BOT_PARAMS z JSON-em nadpisan – sweepy tools/sim).
+# Bot widzi gre tylko przez available_actions() (legal_of) i Run.snapshot() (state); decyduje przez GameAPI.decide.
+# Zadnych liczb balansu – parametry zachowania w JSON-ie profilu, lup i szanse z preview akcji (gra liczy sama).
+extends BotBase
+
+## Rodzina zastepcza "flex" w trasie = Wyrok albo Pokuta wg biezacego udzialu Krwi (bot pol-na-pol).
+const FLEX := "flex"
+## Gorny limit decyzji w jednym kroku (ochrona przed petla, gdy decide nie zmienia stanu).
+const MAX_DECISIONS_PER_STEP := 32
+
+var profile: String = ""
+var params: Dictionary = {}
+## id ofiary -> sekunda zycia, kiedy bot ja pierwszy raz zobaczyl przy pierscieniu.
+var _seen_at: Dictionary = {}
+var _life_seed: int = -1
+
+
+func _init(bot_seed: int = 0) -> void:
+	super(bot_seed)
+
+
+func load_profile(profile_name: String) -> void:
+	profile = profile_name
+	params = {}
+	var path := "res://sim/boty/%s.json" % profile_name
+	if FileAccess.file_exists(path):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if data is Dictionary:
+			params = data
+	var extra_json := OS.get_environment("BT_BOT_PARAMS")
+	if extra_json != "":
+		var extra: Variant = JSON.parse_string(extra_json)
+		if extra is Dictionary:
+			for k: String in extra:
+				params[k] = extra[k]
+
+
+func step() -> void:
+	var st := state()
+	if int(st.get("seed", -1)) != _life_seed:  # nowe zycie – zapominamy ofiary
+		_life_seed = int(st.get("seed", -1))
+		_seen_at.clear()
+	# build_first: najpierw budowa (start zycia – pierwsze ofiary ida juz do Maszyny swojej rodziny)
+	if bool(params.get("build_first", false)):
+		_build(st)
+		st = state()
+	var n := 0
+	while n < MAX_DECISIONS_PER_STEP and _place_one(st):
+		n += 1
+		st = state()
+	if n < MAX_DECISIONS_PER_STEP and not bool(params.get("build_first", false)):
+		_build(st)
+
+
+# ---------------------------------------------------------------- kladzenie ofiar
+
+func _place_one(st: Dictionary) -> bool:
+	var acts := legal_of(&"place_victim")
+	if acts.is_empty():
+		return false
+	var now := float(st.get("seconds", 0.0))
+	var chute: Dictionary = st.get("chute", {})
+	var full := bool(chute.get("full", false))
+	var weights := {}
+	for v: Variant in chute.get("rings", []):
+		if v is Dictionary:
+			var vid := int(v["id"])
+			weights[vid] = String(v.get("weight", ""))
+			if not _seen_at.has(vid):
+				_seen_at[vid] = now
+	var on_floor := _families_on_floor(st)
+	var best: Dictionary = {}
+	var best_score := -1.0
+	for a: Dictionary in acts:
+		var vid := int(a["params"]["victim"])
+		var pv: Dictionary = a.get("preview", {})
+		var route := _route_for(String(weights.get(vid, "")), st)
+		var fam := String(pv.get("family", ""))
+		var idx := route.find(fam)
+		if idx < 0:
+			continue
+		if bool(pv.get("nothing", false)) and not bool(params.get("allow_nothing", false)):
+			continue
+		# Zastepcza rodzina tylko po odczekaniu fallback_after_s (preferowana Maszyna stoi na posadzce
+		# i zaraz sie zwolni) – chyba ze posadzka pelna (fala czeka).
+		if idx > 0 and not full and on_floor.has(route[0]):
+			var waited := now - float(_seen_at.get(vid, now))
+			if waited < float(params.get("fallback_after_s", 0.0)):
+				continue
+		var value := float(pv.get("blood", 0)) + float(pv.get("souls", 0))
+		var score := float(route.size() - idx) * 1000.0 + value
+		if bool(pv.get("sin_match", false)):
+			score += float(params.get("sin_match_bonus", 0.0))
+		if score > best_score:
+			best_score = score
+			best = a
+	if best.is_empty():
+		return false
+	return bool(decide(best).get("ok", false))
+
+
+func _route_for(weight: String, st: Dictionary) -> Array:
+	var routes: Dictionary = params.get("route", {})
+	var raw: Array = routes.get(weight, routes.get("default", []))
+	var out: Array = []
+	for fam: Variant in raw:
+		if String(fam) == FLEX:
+			var share := float(st.get("profile", {}).get("blood_share", 0.5))
+			if share > float(params.get("balance_target", 0.5)):
+				out.append_array(["penance", "verdict"])
+			else:
+				out.append_array(["verdict", "penance"])
+		else:
+			out.append(String(fam))
+	return out
+
+
+func _families_on_floor(st: Dictionary) -> Dictionary:
+	var out := {}
+	for m: Variant in st.get("machines", []):
+		if m is Dictionary:
+			out[String(m.get("family", ""))] = true
+	return out
+
+
+# ---------------------------------------------------------------- budowa
+
+func _build(st: Dictionary) -> void:
+	var wanted: Array = params.get("build_list", [])
+	if wanted.is_empty():
+		return
+	if float(st.get("seconds", 0.0)) > float(params.get("build_before_s", 1.0e9)):
+		return
+	var have := {}
+	for m: Variant in st.get("machines", []):
+		if m is Dictionary and not bool(m.get("free", false)):
+			var d := String(m.get("def", ""))
+			have[d] = int(have.get(d, 0)) + 1
+	var need := {}
+	var next_def := ""
+	for d: Variant in wanted:
+		var ds := String(d)
+		need[ds] = int(need.get(ds, 0)) + 1
+		if next_def == "" and int(need[ds]) > int(have.get(ds, 0)):
+			next_def = ds
+	if next_def == "":
+		return
+	for a: Dictionary in legal_of(&"build_machine"):
+		if String(a["params"].get("machine", "")) != next_def:
+			continue
+		var cost := float(a.get("cost", {}).get("sand_s", 0.0))
+		if float(st.get("sand_s", 0.0)) >= cost + float(params.get("reserve_sand_s", 0.0)):
+			decide(a)
+		return

@@ -80,6 +80,287 @@
       "owner": "hourglass",
       "balance": "hourglass.curse_floor_s",
       "note": "E2 · M1 · mechaniki/01 §2.1 · przekleństwo nie zabija · ROBOCZE zakres"
+    },
+    {
+      "id": "slots_start",
+      "default": 4,
+      "min": 1,
+      "max": 15,
+      "kind": "add",
+      "owner": "floor",
+      "balance": "floor.slots_start",
+      "note": "M4 · M2 · perki/00 §4.2 · Fifth Slot +1; Klucz +1 SLOT (D1, M8) dokłada do Run.slots_total, nie do statu"
+    },
+    {
+      "id": "scrap_start",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "kind": "add",
+      "owner": "run",
+      "note": "M2 · mechaniki/04 §2 (start 0) · perk Scrap Stash +6 (M3)"
+    },
+    {
+      "id": "machine_cycle_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2)"
+    },
+    {
+      "id": "machine_cycle_mult_verdict",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "M11 · M2 · Ostrzałka ×0.75, Tępe Ostrza ×1.3 (M2: verdict_speed_mult)"
+    },
+    {
+      "id": "machine_cycle_mult_penance",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "M11 · M2 · perki/00 §4.2"
+    },
+    {
+      "id": "machine_cycle_mult_trial",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "M11 · M2 · perki/00 §4.2"
+    },
+    {
+      "id": "machine_cooldown_s",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 3,
+      "kind": "add",
+      "owner": "machine",
+      "balance": "machines.cooldown_s",
+      "note": "M11 (1 s) · M2 · drzewko COOLDOWN (M10)"
+    },
+    {
+      "id": "salvage_return_pct",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "kind": "add",
+      "owner": "machine",
+      "balance": "machines.dismantle_refund",
+      "note": "M5 (50%, w dół) · M2 · Careful Hands 0.75 (M2: dismantle_refund – nazwa z perki/00 §4.2)"
+    },
+    {
+      "id": "build_sand_mult",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "D14b · SLOWNIK §12 · Warsztat ×0.85, Palec ×1.25 (M2: build_cost_sand_mult = to samo)"
+    },
+    {
+      "id": "build_cost_mult_verdict",
+      "default": 1.0,
+      "min": 0.7,
+      "max": 1.3,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "H2 · Rzeźnik 0.85 / Pokutnik 1.15 · ROBOCZE: mnoży wszystkie składniki kosztu budowy (też piasek tier I)"
+    },
+    {
+      "id": "build_cost_mult_penance",
+      "default": 1.0,
+      "min": 0.7,
+      "max": 1.3,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "H2 · Pokutnik 0.85 / Rzeźnik 1.15 · ROBOCZE jw."
+    },
+    {
+      "id": "build_cost_mult_trial",
+      "default": 1.0,
+      "min": 0.7,
+      "max": 1.3,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "perki/00 §4.2 · ROBOCZE jw."
+    },
+    {
+      "id": "rings_start",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "kind": "add",
+      "owner": "chute",
+      "balance": "chute.rings",
+      "note": "O1 · M2 · Longer Queue +1 (D17), Pact of the Flock −1 (M2: rings_bonus – nazwa z perki/00 §4.4)"
+    },
+    {
+      "id": "wave_size",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "kind": "add",
+      "owner": "chute",
+      "balance": "chute.wave_size",
+      "note": "O1 · M2 · Tłum (M7)"
+    },
+    {
+      "id": "wave_interval_s",
+      "default": 15,
+      "min": 5,
+      "max": 30,
+      "kind": "add",
+      "owner": "chute",
+      "balance": "chute.wave_interval_s",
+      "note": "O1 · M2"
+    },
+    {
+      "id": "wave_interval_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "chute",
+      "note": "D17 · M2 · Open Door ×0.85, Pact of Flesh ×0.8, Tłum/Sito (M7)"
+    },
+    {
+      "id": "valuation_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "victim",
+      "note": "O2 · M2 · Tłum/Sito (M7); postęp życia osobno (victims.progress_mult)"
+    },
+    {
+      "id": "valuation_mult_masked",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "victim",
+      "note": "perki/00 §4.4 · M2 · Richer Damned 1.2 (look mask/sack) (M2: loot_mult_masked)"
+    },
+    {
+      "id": "sin_match_bonus_pct",
+      "default": 0.5,
+      "min": 0.25,
+      "max": 1,
+      "kind": "add",
+      "owner": "resolve",
+      "balance": "resolve.sin_match_loot",
+      "note": "M10 · M2 · tag Grzech w Wyroku/Pokucie"
+    },
+    {
+      "id": "blood_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "perki/00 §4.5 · M2 · drzewko BLOOD (M10)"
+    },
+    {
+      "id": "blood_mult_verdict",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "perki/00 §4.5 · M2 · Kajdany Wyschnięte Żyły 0.75 (M9)"
+    },
+    {
+      "id": "souls_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "perki/00 §4.5 · M2 · drzewko SOULS (M10)"
+    },
+    {
+      "id": "souls_mult_penance",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "perki/00 §4.5 · M2 · Żałobny Welon 1.1 (M8) (M2: penance_souls_mult)"
+    },
+    {
+      "id": "trial_loot_mult",
+      "default": 2.0,
+      "min": 1.5,
+      "max": 3,
+      "kind": "add",
+      "owner": "resolve",
+      "balance": "resolve.trial_mult",
+      "note": "K1 · M2 · Próba ×2"
+    },
+    {
+      "id": "trial_survive_add",
+      "default": 0,
+      "min": -30,
+      "max": 30,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "D16 · M2 · punkty procentowe: Spowiednik +10, Kat −10 (M6), Kwarc +10 (M4), Łaski (M8) (M2: trial_points_add – nazwa ze SLOWNIK §12)"
+    },
+    {
+      "id": "trial_survive_cap",
+      "default": 0.95,
+      "min": 0.95,
+      "max": 0.95,
+      "kind": "add",
+      "owner": "resolve",
+      "balance": "resolve.trial_survive_cap",
+      "note": "F9 · twardy limit – nigdy nie zmieniany efektem (min = max)"
+    },
+    {
+      "id": "trophy_chance_add",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "K1 · M2 · punkty procentowe · Kat w Próbie +10 (M6), drzewko TROPHY % (M10)"
+    },
+    {
+      "id": "survivor_chance_add",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "K1 · M2 · punkty procentowe · Mercy Ledger +10, Hazardzista +5"
+    },
+    {
+      "id": "survivor_chance_cap",
+      "default": 0.9,
+      "min": 0.9,
+      "max": 0.9,
+      "kind": "add",
+      "owner": "resolve",
+      "balance": "resolve.survivor_chance_cap",
+      "note": "perki/00 §4.5 · twardy limit (min = max)"
+    },
+    {
+      "id": "streak_window_s",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "kind": "add",
+      "owner": "streak",
+      "balance": "streak.window_s",
+      "note": "K2 · M2 · Ucho z Kaplicy 3.0 (M8)"
     }
   ]
 }

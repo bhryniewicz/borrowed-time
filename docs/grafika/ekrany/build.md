@@ -1,0 +1,24 @@
+# Ekran: Budowa Maszyny (`scenes/screens/build/build_screen.tscn`)
+Źródło: M2 §8, makieta systemu `views/ScreenBuildMachine.html` (v127; zastępuje wzór okna `ScreenBuildTrap`), `03_ekrany.md` §15, DECYZJE D14 (tier I tylko piasek), D57 (paski pauzy), `mechaniki/API.md` §2 (Q-043).
+Piasek: **stoi** – `GameAPI.decide({id: "open_build", params: {machine?}})` robi `push_pause(&"build")`, `close_screen` – `pop_pause`. Scena nie pauzuje sama (`build` NIE jest w `ScreenRouter.PAUSING_SCREENS`). Piwnica pokazuje ją po `screen_opened {id: build}` w `PlayField/BuildLayer`, zamyka po `screen_closed` i `life_started` (Q-043 p. 8).
+
+## Układ (px pola gry; pole = PlayField 1512×1056 przy 1920×1080)
+- Tło: kafel `theme_9p_stripes_pause` (Tile) na całym polu (tablica, `TIME PAUSED · m:ss` i dolny pasek zostają nad nakładką).
+- Okno: (60, 150), 1392×790, `PanelContainer` (void-2, ink 4, ramka `panel` 3, cień 6).
+- Nagłówek: pas `panel`, padding 16/10: `BUILD A MACHINE` (24), `SLOTS 1 / 4` (16 `flesh`), `CLOSE` (`ButtonSecondary`).
+- Treść (padding 16, odstęp 16): lewa kolumna 360 – `MachineRow` (kolejność Wyrok, Pokuta, Próba), środek – podgląd `PanelDark`: Maszyna w spoczynku ×4, Tagi rodzina+tier (`PanelFam*`), `CYCLE 6S`, `1 SLOT`, nazwa 32, opis `MACHINE_*_DESC` (Pixelify 22, 560 px); prawa 300 – `COST` + koszt (klepsydra + m:ss 32 `flesh`, Krew/Dusze/Złom gdy są), `SLOTS n / m` + pipsy Gniazd 16×16 (`PanelPip`/`PanelPipOn`), przycisk `ButtonLg` na dole.
+
+## Elementy
+| Element | Węzeł / komponent | Wariant Theme | Dane | Akcja | Grafika |
+| --- | --- | --- | --- | --- | --- |
+| Lista | `MachineRow` | `ButtonMachine` + `PanelTip` / zaznaczona `PanelMCardVerdict`, ikona `PanelMCard<Rodzina>` | akcje `build_machine` (`cost`, `enabled`, `why_disabled`, `preview`), liczba zbudowanych ze snapshotu | klik → podgląd | `icon_machine_<id>` (alias spoczynku) |
+| Podgląd | `PanelDark` | `LabelPlaque`, `LabelBody`, `PanelFam*`, `PanelTagSin` | `MachineDef` (nazwa, opis, rodzina, tier, `work_time_s`, `slot_size`) | – | `MachineDef.art_id` ×4 |
+| Koszt | `MachineRow.cost_row` | `LabelPlaque` `flesh`, brak środków `alarm` | `action.cost` | – | `ui_hourglass_small`, `icon_blood/soul/scrap` |
+| Przycisk | `Button` `ButtonLg` | disabled = `void-2` + tekst `flesh-dark` | `enabled` / `why_disabled` → `BUILD` / `NO SLOTS` / `MISSING n SCRAP` / `NO SAND` / `FLOOR FULL` | `build_machine {machine}` → `close_screen` | – |
+| Zamknięcie | `CLOSE`, Esc | `ButtonSecondary` | – | `close_screen` | – |
+
+## Stany
+domyślny (pierwsza Maszyna albo `machine` z `open_build`) / brak środków (koszt `alarm`, przycisk disabled z powodem) / brak Gniazd (`NO SLOTS`) / krew ograniczona – bez zmian (podgląd w spoczynku) / ogranicz ruch – bez zmian (ekran statyczny).
+
+## Brakujące API i grafika
+Brak. Złom tier II+ i schematy – M5 (zakładka schematów w tym oknie).

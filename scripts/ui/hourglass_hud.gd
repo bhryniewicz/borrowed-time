@@ -1,11 +1,11 @@
 # HourglassHud (prawy panel Piwnicy, makieta ScreenCellar .cl-hg + .cl-cap): klepsydra ×5, timer `m:ss` (hd-timer),
-# tempo i numer życia, pasek KILLS (+n / limit na minutę). Alarm: klepsydra i timer `alarm` + drganie 1 px co 0,5 s
-# (ROBOCZE; wyłączone przy reduce_motion albo bez screen_shake). Pauza: tło w paski 45° + `SAND · PAUSED`.
+# tempo i numer życia, pasek KILLS (+n / limit na minutę). Alarm: klepsydra i timer `alarm` + drganie 1 px
+# (okres `ui.hourglass_shake_s`; wyłączone przy reduce_motion albo bez screen_shake).
+# Pauza: tło w paski 45° + `SAND · PAUSED`.
 # UI tylko czyta stan (Run, Hourglass, Settings) i słucha EventBus – nic nie liczy, nic nie zapisuje.
 # Klepsydra: taśma `hourglass` (flow / alarm_flow / empty) przez UiAnim; pauza = stop na bieżącej klatce.
 extends MarginContainer
 
-const SHAKE_S := 0.5  # ROBOCZE (M1 §5): drganie HUD w alarmie co 0,5 s
 const PAD_X := 18  # .cl-hg padding
 
 var _shake_t := 0.0
@@ -48,9 +48,13 @@ func _process(delta: float) -> void:
 			_shake_on = false
 			_set_shake(false)
 		return
+	# Q-035: okres drgania z danych (balance.json → ui.hourglass_shake_s, ROBOCZE 0,5 s)
+	var period := float(DB.balance.get_value("ui.hourglass_shake_s", 0.0))
+	if period <= 0.0:
+		return
 	_shake_t += delta
-	if _shake_t >= SHAKE_S:
-		_shake_t = fmod(_shake_t, SHAKE_S)
+	if _shake_t >= period:
+		_shake_t = fmod(_shake_t, period)
 		_shake_on = not _shake_on
 		_set_shake(_shake_on)
 

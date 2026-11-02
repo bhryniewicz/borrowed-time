@@ -79,9 +79,9 @@ func clear() -> void:
 	queue.clear()
 
 
-## Nastroj na tablicy (M2+: z profilu runu). M1: zawsze neutral.
+## Nastroj na tablicy (W3) z profilu runu: hungry / intrigued / neutral.
 func mood() -> StringName:
-	return &"neutral"
+	return Run.profile.mood() if Run.profile != null else &"neutral"
 
 
 ## Dymki do przeniesienia na kolejne zycie: biezacy (z pelnym ttl) + kolejka.
@@ -93,6 +93,19 @@ func carry_over() -> Array:
 		out.append(c)
 	for q in queue:
 		out.append(q.duplicate(true))
+	return out
+
+
+## Przekazanie dymkow na kolejne zycie (GameAPI.start_life po sand_out, Q-034b): biezacy konczy sie zdarzeniem
+## demon_speech_ended {reason: carried} w starym zyciu; wszystkie przenoszone wpisy dostaja carried = true
+## (demon_speech w nowym zyciu ma pole carried – metryki dymkow licza tylko carried == false).
+func hand_over() -> Array:
+	var out := carry_over()
+	if not current.is_empty():
+		_end_current(&"carried")
+	queue.clear()
+	for d: Variant in out:
+		(d as Dictionary)["carried"] = true
 	return out
 
 
@@ -111,6 +124,7 @@ func _show_next() -> void:
 	EventBus.emit(&"demon_speech", {
 		"kind": String(current["kind"]), "key": current["key"], "args": current["args"],
 		"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"])), "queued": queue.size(),
+		"carried": bool(current.get("carried", false)),
 	})
 
 

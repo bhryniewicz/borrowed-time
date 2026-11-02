@@ -247,14 +247,15 @@
       "id": "theme_9p_stripes_pause",
       "file": "assets/theme/9p_stripes_pause.png",
       "size": [
-        24,
-        24
+        50,
+        50
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/src/theme_9p_stripes_pause.json"
+      "source": "art/src/theme_9p_stripes_pause.json",
+      "note": "Q-039 (D57): wzór makiety ScreenCellar .cl-hg.paused – paski ~18/18 px; kafel 50×50 (było 24×24, 18/6)."
     },
     {
       "id": "machine_gear_16_ash",
@@ -964,6 +965,851 @@
       "source": "art/src/theme_9p_tile_scab.json"
     },
     {
+      "id": "cellar_chute",
+      "file": "assets/sprites/cellar/cellar_chute.png",
+      "size": [
+        52,
+        50
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_chute.json"
+    },
+    {
+      "id": "cellar_chute_legs",
+      "file": "assets/sprites/cellar/cellar_chute_legs.png",
+      "size": [
+        52,
+        50
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_chute_legs.json"
+    },
+    {
+      "id": "cellar_chute_reduced",
+      "file": "assets/sprites/cellar/cellar_chute_reduced.png",
+      "size": [
+        52,
+        50
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_chute_reduced.json"
+    },
+    {
+      "id": "cellar_floor",
+      "file": "assets/sprites/cellar/cellar_floor.png",
+      "size": [
+        475,
+        323
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_floor.json"
+    },
+    {
+      "id": "cellar_floor_reduced",
+      "file": "assets/sprites/cellar/cellar_floor_reduced.png",
+      "size": [
+        475,
+        323
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_floor_reduced.json"
+    },
+    {
+      "id": "cellar_ring",
+      "file": "assets/sprites/cellar/cellar_ring.png",
+      "size": [
+        11,
+        17
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_ring.json"
+    },
+    {
+      "id": "cellar_ring_mount",
+      "file": "assets/sprites/cellar/cellar_ring_mount.png",
+      "size": [
+        7,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_ring_mount.json"
+    },
+    {
+      "id": "cellar_wall",
+      "file": "assets/sprites/cellar/cellar_wall.png",
+      "size": [
+        475,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_wall.json"
+    },
+    {
+      "id": "cellar_wall_reduced",
+      "file": "assets/sprites/cellar/cellar_wall_reduced.png",
+      "size": [
+        475,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/src/cellar_wall_reduced.json"
+    },
+    {
+      "id": "gore_splash",
+      "file": "assets/sprites/gore/gore_splash.png",
+      "size": [
+        12,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/gore_splash.json"
+    },
+    {
+      "id": "icon_blood_none",
+      "file": "assets/sprites/ui/icon_blood_none.png",
+      "size": [
+        8,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_blood_none.json"
+    },
+    {
+      "id": "icon_kill",
+      "file": "assets/sprites/ui/icon_kill.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_kill.json"
+    },
+    {
+      "id": "icon_pull_tail",
+      "file": "assets/sprites/ui/icon_pull_tail.png",
+      "size": [
+        8,
+        4
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_pull_tail.json"
+    },
+    {
+      "id": "icon_select_arrow",
+      "file": "assets/sprites/ui/icon_select_arrow.png",
+      "size": [
+        9,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_select_arrow.json"
+    },
+    {
+      "id": "icon_sin_envy",
+      "file": "assets/sprites/ui/icon_sin_envy.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_envy.json"
+    },
+    {
+      "id": "icon_sin_gluttony",
+      "file": "assets/sprites/ui/icon_sin_gluttony.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_gluttony.json"
+    },
+    {
+      "id": "icon_sin_greed",
+      "file": "assets/sprites/ui/icon_sin_greed.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_greed.json"
+    },
+    {
+      "id": "icon_sin_lust",
+      "file": "assets/sprites/ui/icon_sin_lust.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_lust.json"
+    },
+    {
+      "id": "icon_sin_pride",
+      "file": "assets/sprites/ui/icon_sin_pride.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_pride.json"
+    },
+    {
+      "id": "icon_sin_sloth",
+      "file": "assets/sprites/ui/icon_sin_sloth.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_sloth.json"
+    },
+    {
+      "id": "icon_sin_wrath",
+      "file": "assets/sprites/ui/icon_sin_wrath.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_sin_wrath.json"
+    },
+    {
+      "id": "icon_soul_none",
+      "file": "assets/sprites/ui/icon_soul_none.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_soul_none.json"
+    },
+    {
+      "id": "icon_streak",
+      "file": "assets/sprites/ui/icon_streak.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_streak.json"
+    },
+    {
+      "id": "icon_weight_contrite",
+      "file": "assets/sprites/ui/icon_weight_contrite.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_contrite.json"
+    },
+    {
+      "id": "icon_weight_hardened",
+      "file": "assets/sprites/ui/icon_weight_hardened.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_hardened.json"
+    },
+    {
+      "id": "icon_weight_heavy",
+      "file": "assets/sprites/ui/icon_weight_heavy.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_heavy.json"
+    },
+    {
+      "id": "icon_weight_innocent",
+      "file": "assets/sprites/ui/icon_weight_innocent.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_innocent.json"
+    },
+    {
+      "id": "icon_weight_light",
+      "file": "assets/sprites/ui/icon_weight_light.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_light.json"
+    },
+    {
+      "id": "icon_weight_medium",
+      "file": "assets/sprites/ui/icon_weight_medium.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_weight_medium.json"
+    },
+    {
+      "id": "machine_glass_path",
+      "file": "assets/sprites/machines/machine_glass_path.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_glass_path.json"
+    },
+    {
+      "id": "machine_glass_path_outline",
+      "file": "assets/sprites/machines/machine_glass_path_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_glass_path_outline.json"
+    },
+    {
+      "id": "machine_glass_path_reduced",
+      "file": "assets/sprites/machines/machine_glass_path_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_glass_path_reduced.json"
+    },
+    {
+      "id": "machine_key_box",
+      "file": "assets/sprites/machines/machine_key_box.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_key_box.json"
+    },
+    {
+      "id": "machine_key_box_outline",
+      "file": "assets/sprites/machines/machine_key_box_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_key_box_outline.json"
+    },
+    {
+      "id": "machine_key_box_reduced",
+      "file": "assets/sprites/machines/machine_key_box_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_key_box_reduced.json"
+    },
+    {
+      "id": "machine_sand_cage",
+      "file": "assets/sprites/machines/machine_sand_cage.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_sand_cage.json"
+    },
+    {
+      "id": "machine_sand_cage_outline",
+      "file": "assets/sprites/machines/machine_sand_cage_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_sand_cage_outline.json"
+    },
+    {
+      "id": "machine_sand_cage_reduced",
+      "file": "assets/sprites/machines/machine_sand_cage_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_sand_cage_reduced.json"
+    },
+    {
+      "id": "stain_1",
+      "file": "assets/sprites/gore/stain_1.png",
+      "size": [
+        8,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/stain_1.json"
+    },
+    {
+      "id": "stain_2",
+      "file": "assets/sprites/gore/stain_2.png",
+      "size": [
+        9,
+        9
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/stain_2.json"
+    },
+    {
+      "id": "stain_3",
+      "file": "assets/sprites/gore/stain_3.png",
+      "size": [
+        10,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/stain_3.json"
+    },
+    {
+      "id": "theme_9p_fam_penance",
+      "file": "assets/theme/9p_fam_penance.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_fam_penance.json"
+    },
+    {
+      "id": "theme_9p_fam_trial",
+      "file": "assets/theme/9p_fam_trial.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_fam_trial.json"
+    },
+    {
+      "id": "theme_9p_fam_verdict",
+      "file": "assets/theme/9p_fam_verdict.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_fam_verdict.json"
+    },
+    {
+      "id": "theme_9p_mcard_art",
+      "file": "assets/theme/9p_mcard_art.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_mcard_art.json"
+    },
+    {
+      "id": "theme_9p_mcard_penance",
+      "file": "assets/theme/9p_mcard_penance.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_mcard_penance.json"
+    },
+    {
+      "id": "theme_9p_mcard_trial",
+      "file": "assets/theme/9p_mcard_trial.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_mcard_trial.json"
+    },
+    {
+      "id": "theme_9p_mcard_verdict",
+      "file": "assets/theme/9p_mcard_verdict.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_mcard_verdict.json"
+    },
+    {
+      "id": "theme_9p_meter_thin_dark",
+      "file": "assets/theme/9p_meter_thin_dark.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter_thin_dark.json"
+    },
+    {
+      "id": "theme_9p_pip",
+      "file": "assets/theme/9p_pip.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pip.json"
+    },
+    {
+      "id": "theme_9p_pip_on",
+      "file": "assets/theme/9p_pip_on.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pip_on.json"
+    },
+    {
+      "id": "theme_9p_pull",
+      "file": "assets/theme/9p_pull.png",
+      "size": [
+        13,
+        13
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pull.json"
+    },
+    {
+      "id": "theme_9p_ring_lock",
+      "file": "assets/theme/9p_ring_lock.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_ring_lock.json"
+    },
+    {
+      "id": "theme_9p_tag_match",
+      "file": "assets/theme/9p_tag_match.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tag_match.json"
+    },
+    {
+      "id": "theme_9p_tag_sin",
+      "file": "assets/theme/9p_tag_sin.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tag_sin.json"
+    },
+    {
+      "id": "theme_9p_tag_sin_match",
+      "file": "assets/theme/9p_tag_sin_match.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tag_sin_match.json"
+    },
+    {
+      "id": "theme_9p_val_innocent",
+      "file": "assets/theme/9p_val_innocent.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_val_innocent.json"
+    },
+    {
+      "id": "theme_9p_val_special",
+      "file": "assets/theme/9p_val_special.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_val_special.json"
+    },
+    {
+      "id": "theme_9p_wave",
+      "file": "assets/theme/9p_wave.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_wave.json"
+    },
+    {
+      "id": "victim_heavy",
+      "file": "assets/sprites/victims/victim_heavy.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_heavy.json"
+    },
+    {
+      "id": "victim_innocent",
+      "file": "assets/sprites/victims/victim_innocent.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_innocent.json"
+    },
+    {
+      "id": "victim_innocent_glow_1",
+      "file": "assets/sprites/victims/victim_innocent_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_innocent_glow_1.json"
+    },
+    {
+      "id": "victim_innocent_glow_2",
+      "file": "assets/sprites/victims/victim_innocent_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_innocent_glow_2.json"
+    },
+    {
+      "id": "victim_light",
+      "file": "assets/sprites/victims/victim_light.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_light.json"
+    },
+    {
+      "id": "victim_medium",
+      "file": "assets/sprites/victims/victim_medium.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_medium.json"
+    },
+    {
       "id": "hourglass_alarm_flow",
       "file": "assets/anim/hourglass/hourglass_alarm_flow.png",
       "category": "Animacje",
@@ -1108,6 +1954,735 @@
       ],
       "status": "placeholder",
       "source": "art/anim/demon_avatar/demon_avatar_talk.json"
+    },
+    {
+      "id": "machine_key_box_idle_pulse",
+      "file": "assets/anim/machine_key_box/machine_key_box_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_key_box/machine_key_box.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_key_box/machine_key_box_idle_pulse.json"
+    },
+    {
+      "id": "machine_key_box_work_reduced",
+      "file": "assets/anim/machine_key_box/machine_key_box_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_key_box/machine_key_box.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_key_box/machine_key_box_work_reduced.json"
+    },
+    {
+      "id": "machine_key_box_work",
+      "file": "assets/anim/machine_key_box/machine_key_box_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_key_box/machine_key_box.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_key_box/machine_key_box_work.json"
+    },
+    {
+      "id": "machine_sand_cage_idle_pulse",
+      "file": "assets/anim/machine_sand_cage/machine_sand_cage_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_sand_cage/machine_sand_cage.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_sand_cage/machine_sand_cage_idle_pulse.json"
+    },
+    {
+      "id": "machine_sand_cage_work_reduced",
+      "file": "assets/anim/machine_sand_cage/machine_sand_cage_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_sand_cage/machine_sand_cage.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_sand_cage/machine_sand_cage_work_reduced.json"
+    },
+    {
+      "id": "machine_sand_cage_work",
+      "file": "assets/anim/machine_sand_cage/machine_sand_cage_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_sand_cage/machine_sand_cage.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_sand_cage/machine_sand_cage_work.json"
+    },
+    {
+      "id": "machine_glass_path_idle_pulse",
+      "file": "assets/anim/machine_glass_path/machine_glass_path_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_glass_path/machine_glass_path.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_glass_path/machine_glass_path_idle_pulse.json"
+    },
+    {
+      "id": "machine_glass_path_work_reduced",
+      "file": "assets/anim/machine_glass_path/machine_glass_path_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_glass_path/machine_glass_path.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_glass_path/machine_glass_path_work_reduced.json"
+    },
+    {
+      "id": "machine_glass_path_work",
+      "file": "assets/anim/machine_glass_path/machine_glass_path_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_glass_path/machine_glass_path.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_glass_path/machine_glass_path_work.json"
+    },
+    {
+      "id": "victim_light_fall",
+      "file": "assets/anim/victim_light/victim_light_fall.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_light/victim_light.tres",
+      "animations": [
+        "fall"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_light/victim_light_fall.json"
+    },
+    {
+      "id": "victim_light_idle",
+      "file": "assets/anim/victim_light/victim_light_idle.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_light/victim_light.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_light/victim_light_idle.json"
+    },
+    {
+      "id": "victim_light_walk",
+      "file": "assets/anim/victim_light/victim_light_walk.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_light/victim_light.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_light/victim_light_walk.json"
+    },
+    {
+      "id": "victim_medium_fall",
+      "file": "assets/anim/victim_medium/victim_medium_fall.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
+      "animations": [
+        "fall"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_medium/victim_medium_fall.json"
+    },
+    {
+      "id": "victim_medium_idle",
+      "file": "assets/anim/victim_medium/victim_medium_idle.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_medium/victim_medium_idle.json"
+    },
+    {
+      "id": "victim_medium_walk",
+      "file": "assets/anim/victim_medium/victim_medium_walk.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_medium/victim_medium_walk.json"
+    },
+    {
+      "id": "victim_heavy_fall",
+      "file": "assets/anim/victim_heavy/victim_heavy_fall.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
+      "animations": [
+        "fall"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_heavy/victim_heavy_fall.json"
+    },
+    {
+      "id": "victim_heavy_idle",
+      "file": "assets/anim/victim_heavy/victim_heavy_idle.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_heavy/victim_heavy_idle.json"
+    },
+    {
+      "id": "victim_heavy_walk",
+      "file": "assets/anim/victim_heavy/victim_heavy_walk.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_heavy/victim_heavy_walk.json"
+    },
+    {
+      "id": "victim_innocent_fall",
+      "file": "assets/anim/victim_innocent/victim_innocent_fall.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
+      "animations": [
+        "fall"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_innocent/victim_innocent_fall.json"
+    },
+    {
+      "id": "victim_innocent_glow",
+      "file": "assets/anim/victim_innocent/victim_innocent_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_innocent/victim_innocent_glow.json"
+    },
+    {
+      "id": "victim_innocent_idle",
+      "file": "assets/anim/victim_innocent/victim_innocent_idle.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_innocent/victim_innocent_idle.json"
+    },
+    {
+      "id": "victim_innocent_walk",
+      "file": "assets/anim/victim_innocent/victim_innocent_walk.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        36
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_innocent/victim_innocent_walk.json"
+    },
+    {
+      "id": "gore_splash_splash_reduced",
+      "file": "assets/anim/gore_splash/gore_splash_splash_reduced.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        10
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/gore_splash/gore_splash.tres",
+      "animations": [
+        "splash_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/gore_splash/gore_splash_splash_reduced.json"
+    },
+    {
+      "id": "gore_splash_splash",
+      "file": "assets/anim/gore_splash/gore_splash_splash.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        10
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "full",
+      "spriteframes": "assets/anim/gore_splash/gore_splash.tres",
+      "animations": [
+        "splash"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/gore_splash/gore_splash_splash.json"
+    },
+    {
+      "id": "cellar_chute_legs_legs",
+      "file": "assets/anim/cellar_chute_legs/cellar_chute_legs_legs.png",
+      "category": "Animacje",
+      "size": [
+        52,
+        50
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cellar_chute_legs/cellar_chute_legs.tres",
+      "animations": [
+        "legs"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/cellar_chute_legs/cellar_chute_legs_legs.json"
+    },
+    {
+      "id": "victim_contrite",
+      "file": "assets/sprites/victims/victim_light.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_light.json",
+      "alias_of": "victim_light",
+      "note": "Q-043: Skruszony = sylwetka Lekkiego (system v3 rozróżnia Ciężar głową); Ciężar pokazuje znak icon_weight_contrite na plakietce"
+    },
+    {
+      "id": "victim_hardened",
+      "file": "assets/sprites/victims/victim_heavy.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/victim_heavy.json",
+      "alias_of": "victim_heavy",
+      "note": "Q-043: Zatwardziały = sylwetka Ciężkiego; Ciężar pokazuje znak icon_weight_hardened na plakietce"
+    },
+    {
+      "id": "icon_machine_key_chest",
+      "file": "assets/sprites/machines/machine_key_box.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_key_box.json",
+      "alias_of": "machine_key_box",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_sand_cage",
+      "file": "assets/sprites/machines/machine_sand_cage.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_sand_cage.json",
+      "alias_of": "machine_sand_cage",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_glass_walk",
+      "file": "assets/sprites/machines/machine_glass_path.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_glass_path.json",
+      "alias_of": "machine_glass_path",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
     }
   ]
 }

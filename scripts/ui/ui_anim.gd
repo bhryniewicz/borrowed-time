@@ -6,6 +6,8 @@
 class_name UiAnim
 extends Node
 
+signal finished
+
 var target: TextureRect = null
 var paused := false
 
@@ -14,6 +16,7 @@ var _anim := &""
 var _id := &""
 var _frame := 0
 var _t := 0.0
+var _done := false
 
 
 func _init(p_target: TextureRect = null) -> void:
@@ -21,21 +24,61 @@ func _init(p_target: TextureRect = null) -> void:
 
 
 ## Gra animację o id z data/assets.json (od klatki 0, gdy to inna animacja). Brak taśmy → false (zostaje sprite).
-func play(id: StringName) -> bool:
-	if id == _id and _frames != null:
+## `anim` – nazwa animacji w SpriteFrames wpisu (M2: jeden .tres ma idle/work/work_reduced…); puste = pierwsza.
+func play(id: StringName, anim: StringName = &"") -> bool:
+	var name := anim if anim != &"" else UiAssets.anim_name(id)
+	if id == _id and name == _anim and _frames != null:
 		_show()  # ktoś mógł podmienić teksturę (UiAssets.set_sprite) – przywróć bieżącą klatkę
 		return true
 	_frames = UiAssets.sprite_frames(id)
-	_anim = UiAssets.anim_name(id)
+	_anim = name
 	if _frames == null or not _frames.has_animation(_anim):
 		_frames = null
 		_id = &""
+		_anim = &""
 		return false
 	_id = id
 	_frame = 0
 	_t = 0.0
+	_done = false
 	_show()
 	return true
+
+
+## Zatrzymuje animację (zostaje bieżąca tekstura celu).
+func stop() -> void:
+	_frames = null
+	_id = &""
+	_anim = &""
+
+
+## Skok do klatki (np. `hit_frame` wyniku albo ostatnia klatka przy „Ogranicz ruch”).
+func show_frame(i: int) -> void:
+	if _frames == null:
+		return
+	_frame = clampi(i, 0, _frames.get_frame_count(_anim) - 1)
+	_t = 0.0
+	_show()
+
+
+func frame_count() -> int:
+	return _frames.get_frame_count(_anim) if _frames != null else 0
+
+
+## Metadana `hit_frame` SpriteFrames (słownik anim → klatka); brak → ostatnia klatka.
+func hit_frame() -> int:
+	if _frames == null:
+		return 0
+	var meta: Variant = _frames.get_meta(&"hit_frame", {})
+	if meta is Dictionary and (meta as Dictionary).has(String(_anim)):
+		return int((meta as Dictionary)[String(_anim)])
+	if meta is Dictionary and (meta as Dictionary).has(_anim):
+		return int((meta as Dictionary)[_anim])
+	return frame_count() - 1
+
+
+func is_playing(anim: StringName) -> bool:
+	return _frames != null and _anim == anim
 
 
 ## Powrót do klatki 0 (np. koniec mówienia).
@@ -54,7 +97,7 @@ func _process(delta: float) -> void:
 			_t = 0.0
 			_show()
 		return
-	if paused:
+	if paused or _done:
 		return
 	var n := _frames.get_frame_count(_anim)
 	var fps := _frames.get_animation_speed(_anim)
@@ -66,6 +109,8 @@ func _process(delta: float) -> void:
 		_t -= step
 		if _frame + 1 >= n and not _frames.get_animation_loop(_anim):
 			_t = 0.0
+			_done = true
+			finished.emit()
 			break
 		_frame = (_frame + 1) % n
 		step = _frames.get_frame_duration(_anim, _frame) / fps

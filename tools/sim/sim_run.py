@@ -47,6 +47,7 @@ BOT_IDS = {
     "krwawy": "bloody",
     "duszny": "soulful",
     "pol-na-pol": "balanced",
+    "proba": "trial",  # bot kontrolny M2 (wszystko do Próby) – nie styl gracza
     "automation": "automation",
     "hazardzista": "gambler",
     "chciwy": "greedy",
@@ -58,6 +59,7 @@ BOT_IDS = {
 IGNORED_DATA = ("assets.json",)  # manifest grafik – zmiana nie wymaga regresji
 MODE_SESSIONS = {"szybki": 30, "dokladny": 200}
 AUTO_SEED_BASE = 1000
+BOT_PARAM_PREFIX = "bot."  # nadpisanie `bot.<param>` → BT_BOT_PARAMS (bot_strategy.gd), nie --override
 EXIT_NAMES = {0: "OK", 1: "błąd skryptu", 2: "złe argumenty", 3: "błąd pliku"}
 
 
@@ -238,10 +240,18 @@ def run_one(r, godot, ev_dir):
         cmd.append("--allow-debug")
     if r.get("max_ticks"):
         cmd.append("--max-ticks=%d" % int(r["max_ticks"]))
+    bot_params = {}
     for k, v in sorted(r["overrides"].items()):
+        if k.startswith(BOT_PARAM_PREFIX):  # parametr zachowania bota (sim/boty/<profil>.json), nie gry
+            bot_params[k[len(BOT_PARAM_PREFIX):]] = v
+            continue
         cmd.append("--override=%s=%s" % (k, json.dumps(v)))
+    env = dict(os.environ)
+    env.pop("BT_BOT_PARAMS", None)
+    if bot_params:
+        env["BT_BOT_PARAMS"] = json.dumps(bot_params)
     t0 = time.time()
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env)
     wall = time.time() - t0
     summary = {}
     lines = [ln for ln in proc.stdout.strip().splitlines() if ln.strip()]
@@ -275,8 +285,8 @@ def content_digest(events):
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def analyse(results, wanted):
-    """Per sesja i per życie: metryki + alarmy M0."""
+def analyse(results, wanted, seed_alarm=True):
+    """Per sesja i per życie: metryki + alarmy M0 (od M2: seed bez wpływu na grę = alarm)."""
     life_rows, sess_rows, alarms, notes = [], [], [], []
     for res in results:
         events = metrics.read_log(res["log"]) if os.path.exists(res["log"]) else []
@@ -296,6 +306,10 @@ def analyse(results, wanted):
                                                     tag, res["stderr"].splitlines()[-1:] or ""))
         if not events:
             alarms.append("PUSTY DZIENNIK: %s" % tag)
+        clamped = res["summary"].get("clamped") or {}
+        if clamped and not res["rep"]:
+            alarms.append("PRZYCIĘTE NADPISANIE (stat min/max, sweep płaski): %s – %s" % (
+                tag, ", ".join("%s: żądane %s → użyte %s" % (k, v[0], v[1]) for k, v in sorted(clamped.items()))))
         if srow.get("lives_ok") == 0.0 and res["exit_code"] == 0:
             alarms.append("NIEPEŁNE ŻYCIA (start/settled/summary ≠ --lives): %s" % tag)
         if res["rep"]:
@@ -340,6 +354,10 @@ def analyse(results, wanted):
         for seeds in content.values():
             if len(seeds) > 1:
                 seed_content_dupes += 1
+                if seed_alarm:
+                    alarms.append("SEED NIE ZMIENIA GRY: %s – seedy %s: dziennik identyczny po usunięciu pól `seed` "
+                                  "(od M2 Zsyp i Próba losują)" % (glabel, seeds))
+                    continue
                 notes.append("%s – seedy %s: dziennik identyczny po usunięciu pól `seed` "
                              "(seed nie zmienia przebiegu gry; w M0 oczekiwane – gra jeszcze nie losuje)"
                              % (glabel, seeds))
@@ -408,11 +426,18 @@ def scenario_checks(sc, life_rows):
     """Kontrole ze scenariusza (sim/KATALOG.md): `kontrole` (zakres metryki na każde życie → alarm),
     `liniowosc` (metryka vs wartość nadpisania → alarm), `cele` (D7 – tylko uwaga)."""
     alarms, notes, info = [], [], []
+    def match(r, k):
+        bots = k.get("bot")
+        if bots is not None and r["bot"] not in (bots if isinstance(bots, list) else [bots]):
+            return False
+        var = k.get("wariant")
+        return var is None or r["variant"] == var
+
     for k in sc.get("kontrole") or []:
         m, lo, hi = k["metryka"], k["zakres"][0], k["zakres"][1]
         bad, n, none = [], 0, 0
         for r in life_rows:
-            if m not in r:
+            if m not in r or not match(r, k):
                 continue
             v = r[m]
             if v is None:
@@ -426,13 +451,49 @@ def scenario_checks(sc, life_rows):
         if n == 0 and none == 0:
             alarms.append("KONTROLA %s: brak metryki w danych" % m)
             continue
-        info.append("%s ∈ [%s, %s]: %d/%d żyć OK" % (m, lo, hi, n + none - len(bad), n + none))
+        info.append("%s%s ∈ [%s, %s]: %d/%d żyć OK" % (m, (" (%s)" % k["bot"]) if k.get("bot") else "", lo, hi,
+                                                    n + none - len(bad), n + none))
         for r, v in bad[:5]:
             alarms.append("%s: %s = %s poza [%s, %s] (%s, seed %s, życie %s)%s" % (
                 k.get("nazwa", "KONTROLA"), m, "brak" if v is None else metrics.fmt_num(v), lo, hi,
                 r["variant"], r["seed"], r["life"], " – " + k["opis"] if k.get("opis") else ""))
         if len(bad) > 5:
             alarms.append("… i %d kolejnych naruszeń %s" % (len(bad) - 5, m))
+    # pule: Σ licznik / Σ mianownik (opcjonalnie − Σ odjemna / Σ mianownik) na grupę wariant × bot – dla
+    # rzadkich zdarzeń (Próba, rozkład Ciężarów), gdzie pojedyncze życie to szum
+    # `grupuj: wariant` – jedna pula na wariant (wszystkie boty z filtra razem); `sigma: N` – zakres ± N·σ
+    # wokół 0 (częstość − szansa; σ = sqrt(p̄(1−p̄)/n)) zamiast stałego `zakres` – regresja na małych n
+    for k in sc.get("pule") or []:
+        lo, hi = k.get("zakres", [float("-inf"), float("inf")])
+        groups = {}
+        for r in life_rows:
+            if match(r, k):
+                gk = (r["variant"], "+".join(k["bot"]) if isinstance(k.get("bot"), list) else (k.get("bot") or "wszystkie")) \
+                    if k.get("grupuj") == "wariant" else (r["variant"], r["bot"])
+                groups.setdefault(gk, []).append(r)
+        if not groups:
+            alarms.append("PULA %s: brak danych" % k.get("nazwa", "?"))
+        for (var, bot), rows in sorted(groups.items()):
+            den = sum(float(r.get(k["mianownik"]) or 0) for r in rows)
+            num = sum(float(r.get(k["licznik"]) or 0) for r in rows)
+            sub = sum(float(r.get(k["odjemna"]) or 0) for r in rows) if k.get("odjemna") else 0.0
+            if den < k.get("min_mianownik", 1):
+                alarms.append("PULA %s · %s · %s: za mało danych (%s = %d < %d)" % (
+                    k.get("nazwa", "?"), var, bot, k["mianownik"], den, k.get("min_mianownik", 1)))
+                continue
+            v = (num - sub) / den
+            se = ""
+            if k.get("odjemna"):  # częstość vs szansa: błąd standardowy ≈ sqrt(p(1−p)/n)
+                pbar = sub / den
+                sig = (pbar * (1 - pbar) / den) ** 0.5
+                se = ", 1σ ≈ %.4f" % sig
+                if k.get("sigma"):
+                    lo, hi = -float(k["sigma"]) * sig, float(k["sigma"]) * sig
+            info.append("pula %s · %s · %s: %.4f ∈ [%.4g, %.4g] (n = %d%s)" % (
+                k.get("nazwa", "?"), var, bot, v, lo, hi, den, se))
+            if not lo <= v <= hi:
+                alarms.append("%s: %.4f poza [%.4g, %.4g] (%s, %s, n = %d)" % (
+                    k.get("nazwa", "PULA"), v, lo, hi, var, bot, den))
     lin = sc.get("liniowosc")
     if lin:
         key, m = lin["nadpisanie"], lin["metryka"]
@@ -559,7 +620,8 @@ def main(argv=None):
     results.sort(key=lambda r: (r["variant"], r["character"], r["bot"], r["seed"], r["rep"]))
     elapsed = time.time() - t_start
 
-    life_rows, sess_rows, alarms, notes, checks, aggs = analyse(results, wanted)
+    life_rows, sess_rows, alarms, notes, checks, aggs = analyse(
+        results, wanted, seed_alarm=bool(sc.get("seed_zmienia_gre", True)))
     sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows)
     alarms += sc_alarms
     notes += sc_notes

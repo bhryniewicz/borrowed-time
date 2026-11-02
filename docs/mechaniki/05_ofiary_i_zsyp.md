@@ -1,8 +1,8 @@
 # 05 · Ofiary i Zsyp
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` O1–O9, O3, K4, E4, E5, L2 (Naznaczeni), D1
+**Stan na:** 02.11.2026 · **Kamień:** M2 (zaimplementowane: fale, rynna, pierścienie, 6 Ciężarów, 7 grzechów, wygląd; Tłum/Sito, rzadcy Szczególni, Naznaczeni – M7; przyzwania – M8) · **Kanon:** `../DECYZJE.md` O1–O9, O3, K4, E4, E5, L2 (Naznaczeni), D1
 **Źródła:** Kolejka ofiar v3 (28.10 wieczór) §1–§4, §10; Krew i Dusze v3 2.1, 2.1a, 2.6; Lata v3 3.2–3.3; Piwnica v4 §3, §6; Koperty v2 (karty Ofiary); Koncept v2 §5; Perki §4 (gałąź Ofiary).
-**Liczby robocze**, `data/chute/*.tres`, `data/victims/*.tres`.
+**Liczby robocze**, `data/balance.json → chute`, `victims`; `data/victims/*.tres`, `data/sins/*.tres` (Tłum/Sito `data/chute/*.tres` – M7).
 
 ---
 
@@ -240,3 +240,30 @@ Dopasowanie: +50% łupu (Wyrok/Pokuta) albo +20 pkt szansy przeżycia (Próba). 
 | Postęp ×1,25 | K4 |
 | Przyzwania na Zsyp, Shuffle | E4, E5 |
 | Klucz = pomieszczenie albo +1 Gniazdo (nie pierścień); Pierścień w Ścianie poza katalogiem | D1 |
+
+---
+
+## 10. Implementacja M2 (dopisuje Mechanik)
+
+Decyzja gracza: **którą ofiarę wziąć i do której Maszyny** (wycena i grzech widać na plakietce). Zsyp to mechanika tła – bez pauzy, bez kary.
+
+### 10.1 Reguły dla kodu
+
+1. Start (`ChuteSystem.start_life`, po `life_started`): pierścieni `stat rings_start` (4), `chute.start_count` (2) ofiar od razu → `wave_fell {start: true}` → `victim_arrived` ×2 (pierścienie 0, 1); licznik fali = pełny interwał (`NEXT WAVE 0:15`).
+2. `tick()` (poza pauzą): najpierw krok postępu (`VictimSystem.update_progress`) – przy zmianie wyceny ofiar przy pierścieniach i w rynnie przeliczone → `victims_revalued`. Potem: rynna niepusta i `chute.wave_timer_stops_when_full` → **licznik stoi** (ROBOCZE, Q-042); inaczej `wave_left − 1`; 0 → fala.
+3. Fala: `stat wave_size` (2) ofiar losowanych do rynny (`wave_fell`) → `drain()`: dopóki jest wolny pierścień (od lewej) i ofiara w rynnie → przeniesienie (`victim_arrived`, `arrived_tick` = teraz). Rynna niepusta po `drain` → `chute_full` (raz na stan); opróżniona → `chute_drained {waited_s}`. Interwał = `s_to_ticks(wave_interval_s × wave_interval_mult)`. Rynna bez limitu w praktyce (`chute.gutter_cap` 99 – bezpiecznik).
+4. `take(victim)` (akcja `place_victim`): zdejmuje z pierścienia i od razu `drain()` – następna z rynny spada natychmiast.
+5. Losowanie ofiary (`VictimSystem.roll_victim`, strumień `victims`, w tej kolejności): Ciężar `pick_weighted` po `VictimDef.weight_share` (10/20/32/25/10/3, suma 1 – `DB.validate`), grzech po `SinDef.weight` (równe), wygląd po `victims.looks`/`look_weights` (`plain/mask/sack` równo; **w logice**, bo Richer Damned – `valuation_mult_masked` – zależy od wyglądu; UI nie losuje wyglądu). Rzadcy Szczególni i Naznaczeni – M7 (Niewinny już jest jako Ciężar 3%, ×1,5 czasu).
+6. Wycena = `round_currency(def × 1,25^⌊life_time_s / 300⌋ × valuation_mult × [valuation_mult_masked dla mask/sack])` – plakietka pokazuje to, co wypłaci Maszyna przed premiami (F9). Przeliczana przy każdym kroku postępu i przy wejściu do Maszyny.
+
+### 10.2 Dane i kontrakty (M2)
+
+`VictimDef` (`id`, `name_key` `WEIGHT_*`, `weight_share`, `blood`, `souls`, `only` `""`/`blood`/`souls`, `is_rare`, `work_time_mult`, `trial_points_add`, `glow`, `special_id`, `art_id`), `SinDef` (`id`, `name_key` `SIN_*`, `icon_id`, `weight`). `balance.json → chute {start_count 2, wave_size 2, wave_interval_s 15, rings 4, gutter_cap 99, wave_timer_stops_when_full true}`, `victims {progress_mult 1.25, progress_every_s 300, looks, look_weights, masked_looks}`. Staty: `rings_start`, `wave_size`, `wave_interval_s`, `wave_interval_mult`, `valuation_mult`, `valuation_mult_masked`. Zdarzenia: `wave_fell`, `victim_arrived`, `chute_full`, `chute_drained`, `victims_revalued`, `victim_placed` (`API.md` §3). Snapshot: `chute` (pierścienie, rynna, licznik).
+
+### 10.3 Samouczek (M2)
+
+`FIRST_WAVE` (`victim_arrived` + 2 s, ROBOCZE) – „Fresh ones. Pick one, then pick where it goes.”; `FULL_FLOOR` (`chute_full`) – „They'll wait. They have nowhere else to go.” (teksty z kamienia M2 §5 zastępują wersje z §6 tego pliku – Kustosz ujednolica).
+
+### 10.4 Testy
+
+`tests/unit/test_chute_system.gd` (start 2, `NEXT WAVE 0:15`, fala co 300 ticków, rynna bez strat, licznik stoi, zsunięcie po `take`, `chute_drained`, akcja `place_victim`, `wave_interval_mult`), `test_victim_system.gd` (wycena 6 Ciężarów, `only`, zaokrąglenie, ×1,25 / ×1,5625, przeliczenie na kroku, Richer Damned, strumień `victims` nie rusza `trials`), `tests/stats/test_victim_distribution.gd` (10 000: Ciężary ±1 pp, grzechy i wygląd ±1,5 pp).

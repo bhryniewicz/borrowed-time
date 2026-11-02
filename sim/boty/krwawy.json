@@ -1,0 +1,38 @@
+{
+  "_note": "M2 · Wyrok dla wszystkich z Krwią (Ciężki/Średni/Zatwardziały/Lekki), Niewinny do Wyroku (60 Krwi pewne), Skruszony (sama Dusza) do Próby. Odstępstwo od M2 §11 (Lekki/Skruszony → Pokuta/Próba): trasa z kamienia daje udział Krwi 38% (seed 1) < progu 65% z tego samego §11, bo Próba ×2 na Lekkim = 30 Dusz. Buduje 1 Klatkę z Piaskiem (podaż 8 ofiar/min ≈ przepustowość Klatki 60/7). fallback_after_s 8 = cykl 6 s + przerwa 1 s. Strojenie od M13.",
+  "route": {
+    "heavy": [
+      "verdict",
+      "trial"
+    ],
+    "medium": [
+      "verdict",
+      "trial"
+    ],
+    "hardened": [
+      "verdict",
+      "trial"
+    ],
+    "light": [
+      "verdict",
+      "trial"
+    ],
+    "contrite": [
+      "trial",
+      "verdict"
+    ],
+    "innocent": [
+      "verdict",
+      "trial"
+    ]
+  },
+  "build_list": [
+    "sand_cage"
+  ],
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 8,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true
+}

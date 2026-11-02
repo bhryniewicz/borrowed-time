@@ -2,8 +2,10 @@
 # Nastrój tylko napisem (W3): DemonSystem.mood() → klucz; alarm → `LAST GRAINS` w `alarm`. Tylko odczyt stanu.
 extends PanelContainer
 
-## nastrój demona → klucz napisu (M2+ dopisuje HUNGRY / INTRIGUED…)
-const MOOD_KEYS := {&"neutral": "HUD_PLAQUE_DEFAULT"}
+## nastrój demona (DemonSystem.mood() z Wagi – M2) → klucz napisu
+const MOOD_KEYS := {
+	&"neutral": "HUD_PLAQUE_DEFAULT", &"hungry": "HUD_PLAQUE_HUNGRY", &"intrigued": "HUD_PLAQUE_INTRIGUED",
+}
 
 @onready var _text: Label = %Text
 
@@ -14,6 +16,7 @@ func _ready() -> void:
 	EventBus.alarm_started.connect(_on_any)
 	EventBus.alarm_ended.connect(_on_any)
 	EventBus.life_started.connect(_on_any)
+	EventBus.scales_changed.connect(_on_any)
 	refresh()
 
 

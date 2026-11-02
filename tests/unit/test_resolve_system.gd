@@ -1,0 +1,245 @@
+extends GutTest
+# ResolveSystem (M2 §12): Wyrok/Pokuta/Proba, ×2, clamp 5–95, zla waluta = nic (+1 s zostaje), Grzech, Passa przed
+# podniesieniem, min 5, Trofeum/Ocalony na strumieniu loot, Chor-zaslepka, profil runu.
+
+const Recorder := preload("res://tests/fixtures/event_recorder.gd")
+
+var rec: RefCounted = null
+
+
+func before_each() -> void:
+	EventBus.disable_log()
+	GameAPI.max_ticks = 0
+	Meta.reset()
+	GameAPI.start_life({"seed": 41})
+	rec = Recorder.new(["victim_died", "victim_spared", "trial_resolved", "trophy_dropped", "survivor_appeared",
+		"currency_changed", "sand_added"])
+
+
+func after_each() -> void:
+	rec.call(&"stop")
+	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+
+
+func _machine(def_id: StringName) -> MachineSystem.MachineInst:
+	return Run.machines.build(def_id, true)
+
+
+func _run_cycle(m: MachineSystem.MachineInst, weight: StringName, sin_id: StringName = &"greed") -> Array:
+	m.victims.append(Run.victims.make_victim(weight, sin_id, &"plain"))
+	var out := Run.resolve.resolve(m)
+	m.victims.clear()
+	return out
+
+
+func _sin_fixture(family: StringName) -> MachineDef:
+	var d := MachineDef.new()
+	d.id = StringName("fixture_sin_%s" % family)
+	d.name_key = "MACHINE_SAND_CAGE_NAME"
+	d.family = family
+	d.tier = 2
+	d.slot_size = 1
+	d.work_time_s = 6.0
+	d.tags = [&"sin"] as Array[StringName]
+	d.sin_id = &"pride"
+	d.trial_base_survive = 50 if family == &"trial" else 0
+	(DB.defs[&"machines"] as Dictionary)[d.id] = d
+	return d
+
+
+func test_verdict_always_kills() -> void:
+	var m := _machine(&"sand_cage")
+	for i in 20:
+		var o: Dictionary = _run_cycle(m, &"heavy")[0]
+		assert_eq(o["outcome"], "died")
+	assert_eq(Run.kills, 20)
+	assert_eq(Run.spared, 0)
+	assert_eq(rec.call(&"count", "trial_resolved"), 0)
+
+
+func test_verdict_blood_and_kill_bonus() -> void:
+	var m := _machine(&"sand_cage")
+	var s := Run.sand_ticks
+	var o: Dictionary = _run_cycle(m, &"heavy")[0]
+	assert_eq(o["blood"], 15)
+	assert_eq(Run.blood, 15)
+	assert_eq(Run.sand_ticks - s, DB.balance.s_to_ticks(1.0), "+1 s za zabojstwo")
+	assert_eq(m.last_loot, {"blood": 15, "souls": 0})
+
+
+func test_penance_always_spares() -> void:
+	var m := _machine(&"glass_walk")
+	for i in 20:
+		var o: Dictionary = _run_cycle(m, &"light")[0]
+		assert_eq(o["outcome"], "spared")
+		assert_eq(o["souls"], 15)
+	assert_eq(Run.souls, 300)
+	assert_eq(Run.kills, 0)
+
+
+func test_trial_uses_trials_stream() -> void:
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	var loot_before: Dictionary = Rng.state()["streams"]["loot"]
+	var victims_before: Dictionary = Rng.state()["streams"]["victims"]
+	var trials_before: Dictionary = Rng.state()["streams"]["trials"]
+	_run_cycle(m, &"medium")
+	var st: Dictionary = Rng.state()["streams"]
+	assert_ne(st["trials"], trials_before, "Proba losuje na strumieniu trials")
+	assert_eq(st["victims"], victims_before)
+	assert_ne(st["loot"], loot_before, "Trofeum/Ocalony (30%) na strumieniu loot")
+	assert_eq(rec.call(&"count", "trial_resolved"), 1)
+	var p: Dictionary = rec.call(&"of", "trial_resolved")[0]
+	assert_almost_eq(float(p["p_survive"]), 0.5, 0.0001, "50% jak w popupie")
+
+
+func test_trial_clamp_5_95() -> void:
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	Run.effects.add_mod(&"trial_survive_add", &"add", 30.0, &"test:plus")
+	(DB.machine(&"key_chest") as MachineDef).trial_base_survive = 90
+	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.95, 0.0001, "sufit 95% (trial_survive_cap)")
+	(DB.machine(&"key_chest") as MachineDef).trial_base_survive = 1
+	Run.effects.remove_source(&"test:plus")
+	Run.effects.add_mod(&"trial_survive_add", &"add", -30.0, &"test:minus")
+	assert_almost_eq(Run.resolve.trial_chance(m, null), 0.05, 0.0001, "podloga 5%")
+
+
+func test_trial_cap_not_modifiable() -> void:
+	Run.effects.add_mod(&"trial_survive_cap", &"add", 0.05, &"test:cheat")
+	assert_almost_eq(Run.effects.stat(&"trial_survive_cap"), 0.95, 0.0001)
+
+
+func test_trial_x2_loot() -> void:
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	var died := 0
+	var spared := 0
+	for i in 40:
+		Run.streak.reset()
+		var o: Dictionary = _run_cycle(m, &"medium")[0]
+		if o["outcome"] == "died":
+			died += 1
+			assert_eq(o["blood"], 20, "Sredni 10 × 2")
+		else:
+			spared += 1
+			assert_eq(o["souls"], 20)
+	assert_gt(died, 0, "wynik raz tak")
+	assert_gt(spared, 0, "raz nie")
+
+
+func test_wrong_currency_gives_nothing_but_kill_bonus() -> void:
+	var m := _machine(&"sand_cage")
+	var s := Run.sand_ticks
+	var o: Dictionary = _run_cycle(m, &"contrite")[0]
+	assert_eq(o["blood"], 0)
+	assert_eq(o["reason"], "wrong_currency")
+	assert_false(o["trophy"])
+	assert_eq(Run.blood, 0)
+	assert_eq(Run.kills, 1)
+	assert_eq(Run.sand_ticks - s, DB.balance.s_to_ticks(1.0), "+1 s zostaje")
+	var pen := _machine(&"glass_walk")
+	var o2: Dictionary = _run_cycle(pen, &"hardened")[0]
+	assert_eq(o2["souls"], 0)
+	assert_eq(o2["reason"], "wrong_currency")
+	assert_false(o2["survivor"])
+	assert_eq(Run.souls, 0)
+	assert_eq(rec.call(&"count", "currency_changed"), 0, "nic nie wplynelo")
+
+
+func test_wrong_currency_preview_nothing() -> void:
+	var m := _machine(&"sand_cage")
+	var v := Run.victims.make_victim(&"contrite", &"greed", &"plain")
+	var pv := Run.resolve.preview(m, v)
+	assert_true(pv["nothing"])
+	assert_eq(pv["blood"], 0)
+
+
+func test_sin_match_loot_50() -> void:
+	var d := _sin_fixture(&"verdict")
+	var m := _machine(d.id)
+	assert_eq(_run_cycle(m, &"medium", &"pride")[0]["blood"], 15, "10 × 1.5")
+	assert_true(_run_cycle(m, &"medium", &"pride")[0]["sin_match"])
+	assert_eq(_run_cycle(m, &"medium", &"wrath")[0]["sin_match"], false)
+
+
+func test_sin_match_trial_20pts() -> void:
+	var d := _sin_fixture(&"trial")
+	var m := _machine(d.id)
+	var v := Run.victims.make_victim(&"medium", &"pride", &"plain")
+	assert_almost_eq(Run.resolve.trial_chance(m, v), 0.70, 0.0001)
+	var other := Run.victims.make_victim(&"medium", &"lust", &"plain")
+	assert_almost_eq(Run.resolve.trial_chance(m, other), 0.50, 0.0001)
+	assert_true(Run.resolve.preview(m, v)["sin_match"])
+
+
+func test_streak_applied_before_increment() -> void:
+	var m := _machine(&"sand_cage")
+	var blood: Array = []
+	for i in 3:
+		blood.append(_run_cycle(m, &"hardened")[0]["blood"])
+	assert_eq(blood, [20, 20, 20], "stopnie 0, 0, 1 -> 20, 20, 21 -> 20")
+	assert_eq(Run.streak.level, 2)
+	assert_almost_eq(Run.streak.mult(), 1.10, 0.0001, "STREAK ×1.10 po 3 zabojstwach")
+	var o: Dictionary = _run_cycle(m, &"hardened")[0]
+	assert_eq(o["streak_level"], 2)
+	assert_eq(o["blood"], 20, "20 × 1.10 = 22 -> 20")
+	for i in 6:
+		_run_cycle(m, &"hardened")
+	assert_eq(Run.streak.level, 9)
+	assert_eq(_run_cycle(m, &"hardened")[0]["blood"], 30, "20 × 1.45 = 29 -> 30")
+
+
+func test_min_loot_5() -> void:
+	DB.balance.override("resolve.round_mode", "down")
+	var m := _machine(&"sand_cage")
+	Run.effects.add_mod(&"blood_mult", &"mult", 0.5, &"test:half")
+	assert_eq(_run_cycle(m, &"light")[0]["blood"], 5, "5 × 0.5 = 2.5 -> 0 -> min 5")
+
+
+func test_trophy_roll_on_loot_stream() -> void:
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	var trophies := 0
+	for i in 200:
+		var o: Dictionary = _run_cycle(m, &"medium")[0]
+		if o["outcome"] == "died" and o["trophy"]:
+			trophies += 1
+	var drops: int = rec.call(&"count", "trophy_dropped")
+	assert_eq(drops, trophies)
+	assert_gt(drops, 0)
+	assert_eq(Run.trophies_pending, drops)
+	var sand_cage := _machine(&"sand_cage")
+	var before: Dictionary = Rng.state()["streams"]["loot"]
+	_run_cycle(sand_cage, &"medium")
+	assert_eq(Rng.state()["streams"]["loot"], before, "Wyrok tier I: szansa 0 – bez losowania")
+
+
+func test_survivor_increments_choir_stub() -> void:
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	for i in 100:
+		_run_cycle(m, &"medium")
+	var appeared: Array = rec.call(&"of", "survivor_appeared")
+	assert_gt(appeared.size(), 0)
+	assert_eq(Run.choir_count, mini(appeared.size(), 3), "Chor: max 3 miejsca (P2)")
+	assert_eq(appeared[0]["to"], "choir")
+	var souls := Run.souls
+	Run.survivors.choir_ticks = DB.balance.s_to_ticks(20.0) - 1
+	GameAPI.advance(1)
+	assert_eq(Run.souls - souls, 5 * Run.choir_count, "+5 Dusz / 20 s za czlonka")
+
+
+func test_profile_counts() -> void:
+	var v := _machine(&"sand_cage")
+	var p := _machine(&"glass_walk")
+	for i in 10:
+		_run_cycle(v, &"heavy")
+	assert_eq(Run.profile.scales_state(), &"bloody")
+	assert_eq(Run.profile.mood(), &"hungry")
+	assert_eq(Run.demon.mood(), &"hungry", "tablica: HUNGRY")
+	assert_eq(int(Run.profile.counts[&"kill"]), 10)
+	for i in 30:
+		_run_cycle(p, &"contrite")
+	assert_eq(Run.profile.scales_state(), &"soulful")
+	assert_eq(Run.profile.mood(), &"intrigued")
+	assert_eq(int(Run.profile.counts[&"spare"]), 30)
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	_run_cycle(m, &"medium")
+	assert_eq(int(Run.profile.counts[&"gamble"]), 1)

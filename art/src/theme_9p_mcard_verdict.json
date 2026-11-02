@@ -1,0 +1,43 @@
+{
+ "id": "theme_9p_mcard_verdict",
+ "out": "assets/theme/9p_mcard_verdict.png",
+ "note": "MachineCard Wyrok: void-2, ink 4, ramka rodziny blood 4, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrvvvvvvvvrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKrrrrrrrrrrrrrrrrKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

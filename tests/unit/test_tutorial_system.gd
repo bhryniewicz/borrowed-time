@@ -11,7 +11,7 @@ func before_each() -> void:
 	Meta.reset()
 	if Run.demon != null:
 		Run.demon.clear()
-	rec = Recorder.new(["tutorial_shown", "demon_speech"])
+	rec = Recorder.new(["tutorial_shown", "demon_speech", "demon_speech_ended"])
 
 
 func after_each() -> void:
@@ -45,7 +45,8 @@ func test_flag_once_per_game() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_false(Run.is_alive)
 	var flags: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
-	assert_eq(flags, ["FIRST_SAND", "FIRST_ALARM", "FIRST_DEATH"])
+	assert_eq(flags, ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_ALARM", "FIRST_DEATH"],
+		"bezczynne zycie: M1 + fala i pelna posadzka (M2)")
 	rec.clear()
 	GameAPI.start_life({"seed": 2})
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
@@ -83,5 +84,12 @@ func test_death_line_carried_to_next_life() -> void:
 	rec.clear()
 	GameAPI.start_life({"seed": 2})
 	assert_eq(Run.demon.current.get("key"), "TUT_FIRST_DEATH", "kwestia smierci przechodzi na nowe zycie")
+	# Q-034b: w starym zyciu konczy sie (carried), w nowym wraca z carried = true.
+	assert_eq(rec.of("demon_speech_ended")[0]["reason"], "carried")
+	var again: Array = rec.of("demon_speech").filter(func(p: Dictionary) -> bool:
+		return p["key"] == "TUT_FIRST_DEATH")
+	assert_eq(again.size(), 1)
+	assert_true(again[0]["carried"])
+	assert_eq(rec.count("tutorial_shown"), 0, "flaga nie pada drugi raz")
 	assert_eq(Run.demon.queue.back()["key"], "DEMON_LIFE_RESTART")
 	assert_eq(Run.demon.queue.back()["args"], {"n": 2})

@@ -51,6 +51,10 @@ func run(args: PackedStringArray) -> int:
 		if e3 != "":
 			printerr("headless_runner: --override-def: " + e3)
 			return EXIT_BAD_ARGS
+	var clamped := clamped_overrides()
+	for path: String in clamped:
+		printerr("headless_runner: UWAGA nadpisanie %s = %s poza zakresem statu – gra uzyje %s (stats.json min/max)"
+			% [path, clamped[path][0], clamped[path][1]])
 	if _opts["meta"] != "":
 		if not Meta.load_from_file(_abs_path(_opts["meta"])):
 			return EXIT_FILE
@@ -85,6 +89,7 @@ func run(args: PackedStringArray) -> int:
 		"bot_seed": bot_seed,
 		"tick_seconds": DB.balance.tick_seconds,
 		"overrides": DB.balance.overrides.duplicate(true),
+		"clamped": clamped,
 		"def_overrides": DB.def_overrides(),
 		"allow_debug": bool(_opts["allow_debug"]),
 		"max_ticks": int(_opts["max_ticks"]),
@@ -148,6 +153,29 @@ func apply_override(key: String, value: Variant) -> String:
 	if dot < 0:
 		return "'%s': brak pola – postac kategoria/id.pole" % key
 	return DB.try_override_def(key.substr(0, dot), key.substr(dot + 1), value)
+
+
+## Q-034a: nadpisania balance.json, ktore trafiaja w baze statu (pole `balance` w stats.json) poza min/max –
+## {sciezka: [zadane, uzyte]}. Gra przycina wartosc (StatLayer), runner tylko ostrzega (kod wyjscia bez zmian).
+func clamped_overrides() -> Dictionary:
+	var out := {}
+	for e: Variant in DB.stats:
+		if not e is Dictionary:
+			continue
+		var path: Variant = (e as Dictionary).get("balance", null)
+		if not path is String or not DB.balance.overrides.has(path):
+			continue
+		var v: Variant = DB.balance.overrides[path]
+		if not (v is float or v is int):
+			continue
+		var used := float(v)
+		if e.get("min", null) != null:
+			used = maxf(used, float(e["min"]))
+		if e.get("max", null) != null:
+			used = minf(used, float(e["max"]))
+		if not is_equal_approx(used, float(v)):
+			out[path] = [v, used]
+	return out
 
 
 func _make_bot(bot_name: String, bot_seed: int) -> BotBase:

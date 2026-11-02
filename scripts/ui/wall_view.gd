@@ -1,0 +1,238 @@
+# Ściana Piwnicy z Zsypem i pierścieniami (makieta ScreenCellar, wariant D: `drawWall`, `drawChute`, `.cl-wave`,
+# `.cl-ringfree`, `.cl-ringlock`). Układ w px pola gry = współrzędne makiety względem wnętrza ramy (PlayField).
+# Ofiary (`Damned`) stoją stopami w (x pierścienia, VICTIM_FEET_Y). Pełna rynna → nogi w Zsypie (taśma `legs`).
+# Tryb krwi ograniczonej: ściana i Zsyp `_reduced` (bez zacieków i krwi na blasze). Dane: snapshot `chute`.
+class_name WallView
+extends Control
+
+signal victim_pressed(victim_id: int)
+signal victim_released(victim_id: int, global_pos: Vector2)
+signal chute_pressed
+
+const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const SCALE := 3
+const WALL_POS := Vector2(60, 60)
+const CHUTE_POS := Vector2(92, 96)  # ZX makiety D
+const WAVE_POS := Vector2(70, 66)  # .cl-wave left:ZX-22, top:66
+const WAVE_W := 200
+const WAVE_BAR_H := 12  # 8 + krawędź 2×2
+## x środków miejsc na pierścienie (RINGX + LOCKX makiety D; dwa dalsze mocowania co 140 – ceny Tłumu D28)
+const RING_X: Array[int] = [330, 470, 610, 750, 890, 1030, 1170, 1310]
+const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
+const VICTIM_FEET_Y := 342  # VY makiety
+const FREE_Y := 300  # .cl-ringfree top
+const LOCK_Y := 176  # .cl-ringlock top
+const FALLING_S := 1.0  # jak długo pasek mówi FALLING po fali (UI)
+
+var _wall: TextureRect
+var _chute: TextureRect
+var _legs: TextureRect
+var _legs_anim := UiAnim.new()
+var _wave: PanelContainer
+var _wave_label: Label
+var _wave_time: Label
+var _wave_bar: Meter
+var _rings: Array[TextureRect] = []
+var _locks: Array[PanelContainer] = []
+var _free: Array[Label] = []
+var _victims: Dictionary = {}  # victim id → Damned
+var _falling_t := 0.0
+var _falling_n := 0
+var _selected := -1
+var _ring_count := -1
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wall = UiAssets.sprite(&"cellar_wall")
+	_wall.position = WALL_POS
+	add_child(_wall)
+	_chute = UiAssets.sprite(&"cellar_chute")
+	_chute.position = CHUTE_POS
+	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
+	_chute.gui_input.connect(_on_chute_input)
+	add_child(_chute)
+	_legs = UiAssets.sprite(&"cellar_chute_legs")
+	_legs.position = CHUTE_POS
+	_legs.visible = false
+	add_child(_legs)
+	_legs_anim.target = _legs
+	add_child(_legs_anim)
+	_build_wave()
+	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
+	EventBus.wave_fell.connect(_on_wave_fell)
+	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
+	_apply_blood()
+
+
+func _build_wave() -> void:
+	_wave = UiBits.panel(&"PanelWave")
+	_wave.position = WAVE_POS
+	_wave.custom_minimum_size = Vector2(WAVE_W, 0)
+	var col := UiBits.vbox(4)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wave_label = UiBits.label("")
+	_wave_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_wave_time = UiBits.label("", &"LabelMuted")
+	row.add_child(_wave_label)
+	row.add_child(_wave_time)
+	col.add_child(row)
+	_wave_bar = Meter.new()
+	_wave_bar.kind = &"wave"
+	_wave_bar.max_value = 1.0
+	_wave_bar.step = 0.0
+	_wave_bar.custom_minimum_size = Vector2(0, WAVE_BAR_H)
+	_wave_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(_wave_bar)
+	_wave.add_child(col)
+	add_child(_wave)
+
+
+func _reset() -> void:
+	for id: int in _victims:
+		(_victims[id] as Node).queue_free()
+	_victims.clear()
+	_falling_t = 0.0
+
+
+## Co klatkę z Piwnicy: snapshot `chute` (pierścienie, rynna, licznik fali).
+func sync(chute: Dictionary, delta: float) -> void:
+	var rings: Array = chute.get("rings", [])
+	if rings.size() != _ring_count:
+		_build_rings(rings.size())
+	var seen := {}
+	for i in rings.size():
+		var v: Variant = rings[i]
+		_free[i].visible = v == null
+		if v == null:
+			continue
+		var vid := int((v as Dictionary).get("id", -1))
+		seen[vid] = true
+		var d: Damned = _victims.get(vid, null)
+		if d == null:
+			d = DAMNED.instantiate() as Damned
+			d.set_victim(v)
+			d.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
+			d.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
+			add_child(d)
+			d.play_fall()
+			_victims[vid] = d
+		else:
+			d.set_victim(v)
+		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
+		d.selected = vid == _selected
+	for vid: int in _victims.keys():
+		if not seen.has(vid):
+			(_victims[vid] as Node).queue_free()
+			_victims.erase(vid)
+	_sync_wave(chute, delta)
+	var full := int(chute.get("gutter_count", 0)) > 0
+	if full != _legs.visible:
+		_legs.visible = full
+		if full:
+			_legs_anim.play(&"cellar_chute_legs_legs", &"legs")
+
+
+func _sync_wave(chute: Dictionary, delta: float) -> void:
+	var interval := float(chute.get("wave_interval_s", 0.0))
+	var left := float(chute.get("wave_left_s", 0.0))
+	if _falling_t > 0.0:
+		_falling_t -= delta
+		_wave_label.text = tr("UI_FALLING")
+		_wave_time.text = "+%d" % _falling_n
+		_wave_bar.value = 1.0
+		return
+	if int(chute.get("gutter_count", 0)) > 0:
+		_wave_label.text = tr("UI_CHUTE_FULL")
+		_wave_time.text = "+%d" % int(chute.get("gutter_count", 0))
+	else:
+		_wave_label.text = tr("UI_NEXT_WAVE")
+		_wave_time.text = Hourglass.format_seconds(ceili(left))
+	_wave_bar.value = 1.0 - left / interval if interval > 0.0 else 0.0
+	_chute.tooltip_text = tr("UI_CHUTE_TIP").format({"n": int(chute.get("wave_size", 0)),
+		"t": Hourglass.format_seconds(roundi(interval))})
+
+
+func _build_rings(n: int) -> void:
+	for r in _rings:
+		r.queue_free()
+	for l in _locks:
+		l.queue_free()
+	for f in _free:
+		f.queue_free()
+	_rings.clear()
+	_locks.clear()
+	_free.clear()
+	_ring_count = n
+	# ceny mocowań = poziomy Tłumu (D28) z balance.json → chute.ring_prices (Q-048)
+	var prices: Array = DB.balance.get_value("chute.ring_prices", [])
+	for i in RING_X.size():
+		var cx := RING_X[i]
+		var x0 := WALL_POS.x + (roundi((cx - WALL_POS.x) / SCALE) - 3) * SCALE
+		var locked := i >= n
+		var r := UiAssets.sprite(&"cellar_ring_mount" if locked else &"cellar_ring")
+		r.position = Vector2(x0, RING_Y)
+		add_child(r)
+		move_child(r, _wall.get_index() + 1)
+		_rings.append(r)
+		if locked:
+			var p := UiBits.panel(&"PanelRingLock")
+			var row := UiBits.hbox(4)
+			row.add_child(UiBits.label(tr("UI_RING"), &"LabelLabel", Pal.FLESH_DARK))
+			var k := i - n
+			if k < prices.size():
+				row.add_child(UiBits.currency_icon("blood"))
+				row.add_child(UiBits.label(str(int(prices[k])), &"LabelLabel", Pal.FLESH_DARK))
+			p.add_child(row)
+			p.mouse_filter = Control.MOUSE_FILTER_STOP
+			p.tooltip_text = tr("UI_RING_LATER")
+			p.resized.connect(func() -> void: p.position = Vector2(roundf(cx - p.size.x * 0.5), LOCK_Y))
+			add_child(p)
+			_locks.append(p)
+		else:
+			var f := UiBits.label(tr("UI_FREE"), &"LabelLabel", Pal.FLESH)
+			f.add_theme_constant_override(&"shadow_offset_x", 2)
+			f.add_theme_constant_override(&"shadow_offset_y", 2)
+			f.resized.connect(func() -> void: f.position = Vector2(roundf(cx - f.size.x * 0.5), FREE_Y))
+			add_child(f)
+			_free.append(f)
+
+
+func _on_wave_fell(p: Dictionary) -> void:
+	if bool(p.get("start", false)):
+		return
+	_falling_n = int(p.get("n", 0))
+	_falling_t = FALLING_S
+
+
+func _apply_blood() -> void:
+	var reduced := Settings.blood_mode != &"full"
+	UiAssets.set_sprite(_wall, &"cellar_wall_reduced" if reduced else &"cellar_wall")
+	UiAssets.set_sprite(_chute, &"cellar_chute_reduced" if reduced else &"cellar_chute")
+
+
+## Zaznaczenie ofiary (stan UI, nie gry).
+func set_selected(victim_id: int) -> void:
+	_selected = victim_id
+	for vid: int in _victims:
+		(_victims[vid] as Damned).selected = vid == victim_id
+
+
+## Punkt stóp ofiary przy pierścieniu (start drogi do Maszyny) albo Vector2.INF.
+func victim_feet(victim_id: int) -> Vector2:
+	var d: Damned = _victims.get(victim_id, null)
+	return d.position if d != null else Vector2.INF
+
+
+## Dane ofiary przy pierścieniu (dla drogi do Maszyny).
+func victim_data(victim_id: int) -> Dictionary:
+	var d: Damned = _victims.get(victim_id, null)
+	return d.victim if d != null else {}
+
+
+func _on_chute_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		chute_pressed.emit()
+		accept_event()

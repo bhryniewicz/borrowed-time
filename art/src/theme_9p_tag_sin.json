@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_tag_sin",
+ "out": "assets/theme/9p_tag_sin.png",
+ "note": "Plakietka grzechu bez dopasowania (Tag – w grze): void-2, obrys ash-light 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "aaaaaaaa",
+   "aaaaaaaa",
+   "aaaaaaaa",
+   "aaavvaaa",
+   "aaavvaaa",
+   "aaaaaaaa",
+   "aaaaaaaa",
+   "aaaaaaaa"
+  ]
+ ]
+}

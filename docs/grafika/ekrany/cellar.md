@@ -2,8 +2,8 @@
 
 Źródło (D56 – system designu wygrywa): system v121, `views/ScreenCellar.html` (HD v4, wariant D – demon na dolnym pasku; kopia `makiety_html/ScreenCellar.html`), sekcja `01-1-Ekrany.md` „Piwnica”, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (zrzut sprzed v120: `RING 60/120` i `CELL` – nieaktualne), DECYZJE W1–W3, D27, D28, D56; `mechaniki/13_piwnica_hud_demon.md`, `mechaniki/API.md`.
 Piasek: płynie. Pauza tylko przez `Hourglass.push_pause` (akcja/system) – UI pokazuje stan (`pause_changed`).
-Stan: **M1** – rama z rurami i żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE` (zaślepka), `TIME PAUSED`. Ściana, posadzka, Maszyny, Ręka – M2+.
-Skrypty: `scripts/ui/cellar.gd` (korzeń), komponenty same czytają stan (`Run`, `Hourglass`, `Settings`, `Meta`) i słuchają `EventBus`; jedyna akcja: `GameAPI.decide({"id": "dismiss_speech"})`.
+Stan: **M2** – M1 (rama, tablica, prawy panel, dymek, `LAST CHANCE`, `TIME PAUSED`) + ściana z Zsypem i pierścieniami, posadzka z Maszynami, gra ręczna (klik / przeciąganie), plamy, ekran Budowy (`ekrany/build.md`), zakładka MACHINES. Ręka – M8.
+Skrypty: `scripts/ui/cellar.gd` (korzeń: zaznaczenie, przeciąganie, dymek Maszyny, Budowa, wstrząs, dymki wyniku), `wall_view.gd`, `floor_view.gd`, komponenty `damned.gd`, `machine_view.gd`, `blood_stain.gd`, `machine_popup.gd`, `machine_row.gd`, `machines_tab.gd`, `build_screen.gd`. Stan co klatkę z `Run.snapshot()` + zdarzenia `EventBus`; akcje: `dismiss_speech`, `place_victim`, `dismantle`, `open_build`, `close_screen`, `build_machine`.
 
 ## Układ (px ekranu 1920×1080; makieta: pozycje względem wnętrza ramy = +16 px)
 
@@ -24,16 +24,41 @@ Skrypty: `scripts/ui/cellar.gd` (korzeń), komponenty same czytają stan (`Run`,
 
 Przyszłe strefy dolnego paska (M5/M8, makieta): przycisk Ręki (44, 974), przycisk oferty `FINE PRINT` (1094, 958).
 
+### M2 – świat w polu gry (px pola = współrzędne makiety względem wnętrza ramy; `PlayField/FieldClip/World`)
+
+| Strefa | Węzeł | Pozycja | Źródło |
+| --- | --- | --- | --- |
+| Przycięcie świata | `FieldClip` (`clip_contents`) | wnętrze `Field` (64, 64)…(−32, −32); `World` przesunięty o (−64, −64) – dzieci w px makiety | – |
+| Posadzka | `World/Floor` (`floor.tscn`): `cellar_floor` ×3 (475×323) | (60, 60) | `drawFloor` |
+| Plamy | `Floor/Decals` (`BloodStain` `stain_1..3` ×3, obrót 0/90/180/270 z RNG UI seedowanego id ofiary) | pod podstawą Maszyny ± 36 / +0…12 px | `STAINS` |
+| Maszyny | `Floor/Machines` (`MachineView` 96×96) | środek dolnej krawędzi = środek dołu komórek z `snapshot.floor.cells` (`floor.origin_px` + kol. × 160, rząd × 180; ROBOCZE 80,300 – propozycja **400,340**, Q-048) | `M` makiety (x 480…1120, y 500/680/860) |
+| Ściana | `World/Wall` (`wall.tscn`): `cellar_wall` ×3 (475×60) | (60, 60), 1425×180 | `drawWall` |
+| Zsyp | `Wall`: `cellar_chute` ×3 (52×50), nogi `cellar_chute_legs` (taśma `legs`) | (92, 96) | `drawChute`, `ZX` |
+| Pasek fali | `Wall`: `PanelWave` 200 px, `NEXT WAVE` + `m:ss` (`flesh`) / `FALLING +n` (1 s po fali) / `CHUTE FULL +n`, `MeterWave` 8 px | (70, 66) | `.cl-wave` |
+| Pierścienie | `Wall`: `cellar_ring` ×3 | x środka 330, 470, 610, 750; góra y 120 | `RINGX` |
+| Mocowania | `Wall`: `cellar_ring_mount` + `PanelRingLock` `RING` (+ cena Krwi z danych – Q-048), podpowiedź `RING · LATER` | x 890, 1030, 1170, 1310; napis góra y 176 | `LOCKX`, `.cl-ringlock` |
+| `FREE` | `Wall`: Label 16 `flesh`, cień 2 px | środek x pierścienia, góra y 300 | `.cl-ringfree` |
+| Ofiary | `Wall`: `Damned` (24×36 ×3) stopami w (x pierścienia, 342); wycena `PanelVal` 6 px nad głową; Tag grzechu (znak Ciężaru + ikona grzechu + 3 litery) 6 px pod stopami; strzałka zaznaczenia nad wyceną | | `VICT`, `VY`, `.cl-val`, README `Damned`/`Tag` |
+| Ofiara w drodze | `World/Walkers` (`Damned` bez plakietek, `walk`) | od stóp przy pierścieniu do Maszyny, skok co 0,25 s, `machines.place_walk_s` | M2 §7 |
+| Dymki | `PlayField/Overlay`: dymek Maszyny (`MachinePopup`, `PanelTip` 300 px, obok Maszyny), dymki wyniku (`50%`, `+1 TROPHY`, `SURVIVOR → CHOIR`, `PanelPull`, 64 px nad Maszyną, `ui.loot_pop_s`), duch przeciąganej ofiary | | `.cl-tip`, `.cl-pull` |
+| Budowa | `PlayField/BuildLayer` (`build_screen.tscn`) – pod tablicą, `TIME PAUSED` i dolnym paskiem | całe pole | `ekrany/build.md` |
+
+MachineView (wg `.cl-obj`): pasek cyklu `MeterCycle` 60×10 na −20 (stan `active`), `PULL!` (`PanelPull` + `LabelDark`) na −36 (pole `pull`), podpowiedź celu w tym samym miejscu przy zaznaczonej ofierze (`preview` akcji `place_victim`: `+N` z ikoną, `NOTHING HERE` z ⊘, `50% LIVE`, `SIN MATCH +50%` / `+20`), obrys `<art>_outline` (−2, −2) gdy cel, puls `idle_pulse` gdy `idle_long`, `+N` (LootPop) na −30 / −50 nad paskiem / −60 nad dymkiem, skok 3 px w połowie `ui.loot_pop_s`.
+
+Gra ręczna: klik ofiary → zaznaczenie (stan UI) + cele z `available_actions()`; klik celu → `place_victim`; przeciąganie ≥ 8 px → duch ofiary, upuszczenie na Maszynie → ta sama akcja, poza nią – anulowanie; Esc (najpierw zamyka Budowę / dymek), PPM, klik w posadzkę – anulowanie. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE · +n SCRAP` (zablokowany → `WORKING`). Klik Zsypu → podpowiedź `UI_CHUTE_TIP`.
+
+Juice (dane `balance.json → ui`): klatka wyniku `hit_frame` + hit-stop `ui.hit_stop_s` (tylko wizualny), wstrząs świata `ui.hit_shake_px` przy zgonie, rozbryzg `gore_splash` (tylko krew pełna), plama do końca życia. „Ogranicz ruch”: bez wstrząsu, hit-stopu, rozbryzgu, `fall`, `walk`; pętle na klatce 0. Krew ograniczona: posadzka / ściana / Zsyp `_reduced`, Maszyny `idle_reduced`/`work_reduced`, plamy i rozbryzgi ukryte natychmiast (`settings_changed`).
+
 ### Prawy panel (od góry, makieta `.cl-side`)
 
 | Blok | Węzeł | Wygląd | Dane |
 | --- | --- | --- | --- |
 | Klepsydra + KILLS | `HourglassHud` (`PanelHudHead`) | `panel`, blik `ash-light` 4, dół ink 4; klepsydra 14×21 ×5 (70×105), `SAND LEFT` 16 `flesh`, timer `hd-timer` 64, `1.0 S / S · LIFE n` 16 `flesh`; `KILLS` + pasek 10 px (`MeterThin`) + `+0:00 / 0:15` | `Hourglass.format_mmss(Run.sand_ticks)`, `Hourglass.rate()`, `Run.life_index`, `Hourglass.kill_bonus_given_s()`, stat `kill_bonus_cap_s_per_min` |
-| Waluty | `Currency` (`PanelSectionVoid`) | kafle 2 kol.: Krew (`PanelTileScab`, ikona ×3, liczba 32, `STREAK ×1.00`, pasek 8 px `MeterStreak`), Dusze (`PanelTileAsh`, `CHOIR +0`) | `Run.blood`, `Run.souls`; Passa i Chór – zaślepki (M2/M6) |
+| Waluty | `Currency` (`PanelSectionVoid`) | kafle 2 kol.: Krew (`PanelTileScab`, ikona ×3, liczba 32, `STREAK ×1.00`, pasek 8 px `MeterStreak`), Dusze (`PanelTileAsh`, `CHOIR +n / 20S`) | `Run.blood`, `Run.souls`; M2: `HUD_STREAK_FMT` z `snapshot.streak.mult`, pasek = `left_s / streak.window_s`; Chór `snapshot.choir.income` / `survivors.choir_every_s` (Q-037) |
 | Zasoby | `Resources` (3 kol., `ResourceCounter` 34 px) | Gniazda `0/0`, Złom, Trofea `0/0`, Szczególni `0/0`, Blizny (`PanelTilePerm`) | `Run.slots_used/slots_total`, `Run.scrap`, `Meta.scars`; Trofea i Szczególni – zaślepki (M7/M2) |
-| Waga | `Scales` (`PanelSectionDark`) | `THE SCALES` 16 `flesh`, kwadracik strefy + `50 / 50` 24; pasek 20 px, 3 strefy, znacznik `bone` 8×32 | zaślepka (M2/M9) |
+| Waga | `Scales` (`PanelSectionDark`) | `THE SCALES` 16 `flesh`, kwadracik strefy + `50 / 50` / `BLOODY 71%` / `SOULFUL 68%` 24; pasek 20 px, 3 strefy, znacznik `bone` 8×32 | M2: `snapshot.profile` (`scales`, `blood_share`); tablica: `HUD_PLAQUE_HUNGRY` / `INTRIGUED` z `DemonSystem.mood()` |
 | Zakładki | `Tabs` (6 × `TabButton` 50×50, odstęp 7) | ikony: Gniazdo ×3, Granat, Kat, Koperta, Klucz, Pakt ×2; aktywna `panel` + ramka `blood` | MACHINES aktywna; reszta disabled, podpowiedź `… · NOT YET` |
-| Lista | `ListHead` + `List` | `MACHINES` 24 + `SLOTS 0 / 0` 16 `flesh`; `NO SCHEMATICS YET` (`LabelBody`) | M2: `MachineListItem` |
+| Lista | `ListHead` + `List/Scroll/MachinesTab` | `MACHINES` 24 + `SLOTS 1 / 4` 16 `flesh`; nagłówki rodzin (kwadracik, nazwa, `n BUILT`) + `MachineRow` (ikona ×2 w ramce rodziny, nazwa, rodzina·tier·Gniazda, koszt klepsydra `0:15`, `×n`, powód blokady `alarm`) | akcje `build_machine`; klik → `open_build {machine}` |
 
 ### Nieaktualne w makiecie / świadome różnice (nie przenosić)
 - Makieta pokazuje timer `02:47`; w grze `m:ss` (`2:47`) – AC M1 i `Hourglass.format_mmss`.
@@ -68,6 +93,6 @@ Przyszłe strefy dolnego paska (M5/M8, makieta): przycisk Ręki (44, 974), przyc
 Typewriter dymka +1 znak / 30 ms (pierwszy klik dopisuje, drugi zamyka); wsunięcie awatara od dołu w 3 klatkach po 0,05 s (56 → 28 → 0 px); miganie żarówek 2 kl./s; drganie HUD w alarmie 1 px / 0,5 s.
 
 ## Brakujące API (atrapy w skryptach) i grafika
-- `TODO(M2)` Passa (`STREAK ×n`, pasek) i strefa Wagi; `TODO(M6)` dochód Chóru; `TODO(M7)` Trofea / Haki; `TODO(M2)` Szczególni / miejsca; `TODO(M9)` `LAST CHANCE` – akcja z `available_actions()` (koszt w Latach, `why_disabled`). Pola dojdą z kamieniami – teraz bez prośby.
+- M2 zrobione: Passa, Waga, Chór-zaślepka, `KILLS`, `SLOTS`. `TODO(M7)` Trofea / Haki, Szczególni / miejsca; `TODO(Q-048)` ceny mocowań i `floor.origin_px`; `TODO(M9)` `LAST CHANCE` – akcja z `available_actions()` (koszt w Latach, `why_disabled`). Pola dojdą z kamieniami – teraz bez prośby.
 - Animacje (Animator): klepsydra `hourglass` (`flow` / `alarm_flow` / `empty`), żarówki jako `SpriteFrames` (dziś podmiana tekstur w `cellar_frame.gd`), awatar `talk`.
-- Zrzuty kontrolne: `tests/scenes/cellar_state_probe.tscn` (`-- --state=normal|alarm|pause|reduced`), `tests/scenes/cellar_aspect_probe.tscn` (21:9, 16:10).
+- Zrzuty kontrolne: `tests/scenes/cellar_state_probe.tscn` (`-- --state=normal|alarm|pause|reduced`), `tests/scenes/cellar_aspect_probe.tscn` (21:9, 16:10), **M2:** `tests/scenes/cellar_m2_probe.tscn` (`-- --state=start|select|work|build|full|stains|stains_reduced [--origin=400,340]`).

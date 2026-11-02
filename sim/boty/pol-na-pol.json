@@ -1,0 +1,40 @@
+{
+  "_note": "M2–M5 · Ciężcy/Zatwardziali do Wyroku, Lekcy/Skruszeni do Pokuty, Średni wg Wagi (flex = rodzina waluty, której jest mniej), Niewinni do Próby. Buduje Klatkę i Ścieżkę.",
+  "route": {
+    "heavy": [
+      "verdict",
+      "trial"
+    ],
+    "hardened": [
+      "verdict",
+      "trial"
+    ],
+    "light": [
+      "penance",
+      "trial"
+    ],
+    "contrite": [
+      "penance",
+      "trial"
+    ],
+    "medium": [
+      "flex",
+      "trial"
+    ],
+    "innocent": [
+      "trial",
+      "flex"
+    ]
+  },
+  "build_list": [
+    "sand_cage",
+    "glass_walk"
+  ],
+  "balance_target": 0.5,
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 8,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true
+}

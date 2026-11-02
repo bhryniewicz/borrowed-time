@@ -264,12 +264,19 @@ Reguły dla kodu:
 3. Zdarzenie → jeśli flaga niewidziana i `match` pasuje: `delay_s = 0` → `trigger(flag)` od razu, inaczej wpis `pending {flag, at_tick = tick_count + s_to_ticks(delay_s)}`; `tick()` (także w pauzie – T2) wyzwala dojrzałe.
 4. `trigger(flag)`: flaga w `Meta.tutorial_flags[flag] = true` od razu (zapis przy `life_settled`), `DemonSystem.say(&"tutorial", key, tutorial.speech_ttl_s)`, zdarzenie `tutorial_shown {flag, key}`. Druga próba → nic (`false`).
 5. `skip_all()` ustawia wszystkie flagi z listy i czyści `pending` (ustawienie „pomiń samouczek” – M12).
-6. Dymek z życia, które skończyło się `sand_out` (np. `TUT_FIRST_DEATH`), przechodzi na następne życie (`DemonSystem.carry_over()`), przed `DEMON_LIFE_RESTART`.
+6. Dymek z życia, które skończyło się `sand_out` (np. `TUT_FIRST_DEATH`), przechodzi na następne życie (`DemonSystem.hand_over()` – M2), przed `DEMON_LIFE_RESTART`. Q-034b (M2): w starym życiu kończy się `demon_speech_ended {reason: carried}`, w nowym wraca `demon_speech {carried: true}` – to zamierzone (gracz widzi kwestię po restarcie), metryki „dymki na życie” liczą tylko `carried == false`; `tutorial_shown` pada raz.
 
 | Flaga (`Meta.tutorial_flags`) | Kwestia (klucz `TUT_*`) | Wyzwalacz (zdarzenie `EventBus`) | Kamień |
 | --- | --- | --- | --- |
 | `FIRST_SAND` | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` – „Hear that? That's the last of you.” | `alarm_started` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` – „The sand ran out. It always does.” | `life_ended` z `reason = sand_out` | M1 |
+| `FIRST_WAVE` | `TUT_FIRST_WAVE` – „Fresh ones. Pick one, then pick where it goes.” | `victim_arrived` + 2 s (ROBOCZE – po `FIRST_SAND`) | M2 |
+| `FIRST_PLACE` | `TUT_FIRST_PLACE` – „Now the machine does the rest. You just watch.” | `machine_cycle_started` | M2 |
+| `FIRST_LOOT` | `TUT_FIRST_LOOT` – „Blood buys now. Souls buy later. You'll need both.” | `currency_changed` z `source = machine` | M2 |
+| `FIRST_BUILD` | `TUT_FIRST_BUILD` – „More machines, more mouths. Mind your sand.” | `machine_built` z `free = false` | M2 |
+| `FIRST_TRIAL_RESULT` | `TUT_FIRST_TRIAL_RESULT` – „Fifty-fifty. I never lie in numbers.” | `trial_resolved` | M2 |
+| `FIRST_STREAK` | `TUT_FIRST_STREAK` – „Keep them coming. Blood likes a rhythm.” | `streak_changed` z `level = 3` | M2 |
+| `FULL_FLOOR` | `TUT_FULL_FLOOR` – „They'll wait. They have nowhere else to go.” | `chute_full` | M2 |
 
 Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`LifeSystem.after_life_started()`, od 2. życia, `args {n}`).

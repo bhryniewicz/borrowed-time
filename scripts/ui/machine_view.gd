@@ -1,0 +1,234 @@
+# MachineSprite na posadzce (system designu, Maszyny; makieta ScreenCellar `.cl-obj`/`.cl-pull`/`.cl-cyc`/`.cl-loot`):
+# Maszyna HD 48×48 ×2 (96×96) stojąca środkiem dolnej krawędzi w punkcie bazy. Nad nią: pasek cyklu (60×10,
+# MeterCycle, w stanie `active`), `PULL!` (gdy stoi, a ofiary czekają – pole `pull` snapshotu), podpowiedź celu
+# przy zaznaczonej ofierze (łup z `preview` akcji `place_victim`: `+N`, `NOTHING HERE`, `50% LIVE`, `SIN MATCH`),
+# `+N` po cyklu (LootPop, `ui.loot_pop_s`), obrys `bone` (wolna Maszyna dla zaznaczonej ofiary), puls po 15 s
+# bezczynności (`idle_long`, taśma `idle_pulse`). Animacje Animatora z SpriteFrames `<art>`: idle / work
+# (+ `_reduced` przy Settings.blood_mode == reduced), klatka wyniku = `hit_frame` (hit-stop tylko wizualny).
+# Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
+class_name MachineView
+extends Control
+
+signal pressed(machine_id: int)
+
+const SCALE := 2
+const SIZE := Vector2(96, 96)
+const BAR := Vector2(60, 10)
+const BAR_Y := -20  # .cl-cyc top:-20
+const PULL_Y := -36  # .cl-pull top:-36
+const LOOT_Y := -30  # .cl-loot top:-30 (-50 nad paskiem)
+const LOOT_Y_BAR := -50
+const LOOT_Y_BUBBLE := -60  # nad dymkiem PULL! / podpowiedzią celu
+const LOOT_RISE := 3  # skok w górę całymi pikselami
+const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−1 px grafiki
+
+var machine_id := -1
+var machine: Dictionary = {}
+var art := &""
+var highlighted := false
+
+var _sprite: TextureRect
+var _anim := UiAnim.new()
+var _outline: TextureRect
+var _pulse: TextureRect
+var _pulse_anim := UiAnim.new()
+var _bar: Meter
+var _pull: PanelContainer
+var _hint: PanelContainer
+var _pop: Control
+var _pop_t := 0.0
+var _hit_t := 0.0
+var _mode := &""
+
+
+func _ready() -> void:
+	size = SIZE
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_outline = TextureRect.new()
+	_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_outline.visible = false
+	add_child(_outline)
+	_pulse = TextureRect.new()
+	_pulse.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pulse.visible = false
+	add_child(_pulse)
+	_pulse_anim.target = _pulse
+	add_child(_pulse_anim)
+	_sprite = TextureRect.new()
+	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_sprite)
+	_anim.target = _sprite
+	add_child(_anim)
+	_bar = Meter.new()
+	_bar.kind = &"cycle"
+	_bar.max_value = 1.0
+	_bar.step = 0.0
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar.custom_minimum_size = BAR
+	_bar.size = BAR
+	_bar.position = Vector2(roundf((SIZE.x - BAR.x) * 0.5), BAR_Y)
+	_bar.visible = false
+	add_child(_bar)
+	_pull = _bubble(tr("UI_PULL"))
+	_pull.visible = false
+	add_child(_pull)
+	_hint = UiBits.panel(&"PanelPull")
+	_hint.visible = false
+	_hint.resized.connect(_layout_bubbles)
+	add_child(_hint)
+	_pop = UiBits.hbox(4)
+	_pop.visible = false
+	add_child(_pop)
+	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
+
+
+func setup(m: Dictionary) -> void:
+	machine_id = int(m.get("id", -1))
+	var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
+	art = def.art_id if def != null else &""
+	tooltip_text = tr(def.name_key) if def != null else ""
+	UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)
+	_outline.position = OUTLINE_OFF
+	UiAssets.set_sprite(_pulse, StringName("%s_outline" % art), SCALE)  # kadr 50×50 jak klatka taśmy idle_pulse
+	_pulse.position = OUTLINE_OFF
+	sync(m)
+
+
+## Stan ze snapshotu (co klatkę z Piwnicy).
+func sync(m: Dictionary) -> void:
+	machine = m
+	var state := str(m.get("state", "idle"))
+	var active := state == "active"
+	_bar.visible = active
+	if active:
+		_bar.value = float(m.get("progress", 0.0))
+	_pull.visible = bool(m.get("pull", false)) and not highlighted
+	var pulsing := bool(m.get("idle_long", false)) and state == "idle"
+	if pulsing != _pulse.visible:
+		_pulse.visible = pulsing
+		if pulsing:
+			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	_apply_visual(false)
+
+
+## Podświetlenie celu dla zaznaczonej ofiary; `preview` = pole `preview` akcji place_victim (puste = brak celu).
+func set_target(preview: Dictionary) -> void:
+	highlighted = not preview.is_empty()
+	_outline.visible = highlighted
+	_hint.visible = highlighted
+	_pull.visible = bool(machine.get("pull", false)) and not highlighted
+	if not highlighted:
+		return
+	UiBits.clear(_hint)
+	var row := UiBits.hbox(4)
+	var fam := str(preview.get("family", ""))
+	if bool(preview.get("nothing", false)):
+		var cur := "souls" if fam == "penance" else "blood"
+		row.add_child(UiBits.currency_icon(cur, true))
+		row.add_child(UiBits.label(tr("UI_NOTHING_HERE"), &"LabelDark"))
+	elif fam == "trial":
+		row.add_child(UiBits.label(tr("UI_TRIAL_ODDS_FMT").format(
+			{"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0)}), &"LabelDark"))
+	for cur in ["blood", "souls"]:
+		if not bool(preview.get("nothing", false)) and preview.has(cur):
+			row.add_child(UiBits.currency_icon(cur))
+			row.add_child(UiBits.label("+%d" % int(preview[cur]), &"LabelDark"))
+	if bool(preview.get("sin_match", false)):
+		var key := "UI_SIN_MATCH_TRIAL" if fam == "trial" else "UI_SIN_MATCH_LOOT"
+		row.add_child(UiBits.label(tr(key), &"LabelDark", Pal.BLOOD))
+	_hint.add_child(row)
+
+
+## `+N` nad Maszyną po cyklu (payload `machine_cycle_finished.outcomes`); `+0` z ⊘ przy złej walucie.
+func show_loot(outcomes: Array) -> void:
+	UiBits.clear(_pop)
+	for o: Dictionary in outcomes:
+		var died := str(o.get("outcome", "")) == "died"
+		var cur := "blood" if died else "souls"
+		var n := int(o.get(cur, 0))
+		_pop.add_child(UiBits.currency_icon(cur, n <= 0))
+		var l := UiBits.label("+%d" % n)
+		l.add_theme_constant_override(&"shadow_offset_x", 2)
+		l.add_theme_constant_override(&"shadow_offset_y", 2)
+		_pop.add_child(l)
+	_pop.reset_size()
+	_pop.visible = true
+	_pop_t = float(DB.balance.get_value("ui.loot_pop_s", 0.0))
+	_place_pop(0)
+
+
+## Klatka wyniku (`hit_frame`) i hit-stop tylko wizualny (`ui.hit_stop_s`; bez niego przy „Ogranicz ruch”).
+func show_hit() -> void:
+	var work := &"work_reduced" if Settings.blood_mode != &"full" else &"work"
+	if not _anim.is_playing(work):
+		_anim.play(StringName("%s_work" % art), work)
+	_anim.show_frame(_anim.hit_frame())
+	_anim.paused = true
+	_hit_t = 0.0 if Settings.reduce_motion else float(DB.balance.get_value("ui.hit_stop_s", 0.0))
+	if _hit_t <= 0.0:
+		_anim.paused = false
+		_apply_visual(true)
+
+
+## Punkt bazy (środek dolnej krawędzi) w układzie rodzica.
+func base_point() -> Vector2:
+	return position + Vector2(SIZE.x * 0.5, SIZE.y)
+
+
+func _process(delta: float) -> void:
+	if _hit_t > 0.0:
+		_hit_t -= delta
+		if _hit_t <= 0.0:
+			_anim.paused = false
+			_apply_visual(true)
+	if _pop_t > 0.0:
+		var total := float(DB.balance.get_value("ui.loot_pop_s", 0.0))
+		_pop_t -= delta
+		_place_pop(0 if Settings.reduce_motion or _pop_t > total * 0.5 else LOOT_RISE)
+		if _pop_t <= 0.0:
+			_pop.visible = false
+
+
+func _place_pop(rise: int) -> void:
+	var y := LOOT_Y_BUBBLE if _pull.visible or _hint.visible else (LOOT_Y_BAR if _bar.visible else LOOT_Y)
+	_pop.position = Vector2(roundf((SIZE.x - _pop.size.x) * 0.5), y - rise - _pop.size.y * 0.5)
+
+
+## Animacja wg stanu i trybu krwi: active → `work`(`_reduced`), inaczej `idle`(`_reduced`) albo sprite statyczny.
+func _apply_visual(force: bool) -> void:
+	if _hit_t > 0.0:
+		return
+	var reduced := Settings.blood_mode != &"full"
+	var active := str(machine.get("state", "idle")) == "active"
+	var anim: StringName = (&"work" if active else &"idle")
+	if reduced:
+		anim = StringName("%s_reduced" % anim)
+	var mode := StringName("%s:%s" % [anim, art])
+	if mode == _mode and not force:
+		return
+	_mode = mode
+	UiAssets.set_sprite(_sprite, StringName("%s_reduced" % art) if reduced else art, SCALE)
+	_sprite.position = Vector2.ZERO
+	if not _anim.play(StringName("%s_work" % art), anim):
+		_anim.stop()
+
+
+func _bubble(text: String) -> PanelContainer:
+	var p := UiBits.panel(&"PanelPull")
+	p.add_child(UiBits.label(text, &"LabelDark"))
+	p.resized.connect(_layout_bubbles)
+	return p
+
+
+func _layout_bubbles() -> void:
+	for p: Control in [_pull, _hint]:
+		if p != null:
+			p.position = Vector2(roundf((SIZE.x - p.size.x) * 0.5), PULL_Y - maxf(0.0, p.size.y - 30.0))
+
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		pressed.emit(machine_id)
+		accept_event()

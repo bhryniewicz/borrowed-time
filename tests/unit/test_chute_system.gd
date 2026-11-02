@@ -1,0 +1,99 @@
+extends GutTest
+# ChuteSystem (M2 §12): start 2, fala 2 co 15 s, rynna przy pelnych pierscieniach (nic nie przepada),
+# zsuwanie po zabraniu, licznik fali stoi przy pelnej rynnie (ROBOCZE).
+
+const Recorder := preload("res://tests/fixtures/event_recorder.gd")
+
+var rec: RefCounted = null
+
+
+func before_each() -> void:
+	EventBus.disable_log()
+	GameAPI.max_ticks = 0
+	Meta.reset()
+	rec = Recorder.new(["victim_arrived", "wave_fell", "chute_full", "chute_drained"])
+	GameAPI.start_life({"seed": 21})
+
+
+func after_each() -> void:
+	rec.call(&"stop")
+	GameAPI.end_life(&"test")
+	DB.reload()
+
+
+func test_start_two_victims() -> void:
+	assert_eq(Run.chute.rings.size(), 4)
+	assert_eq(Run.chute.waiting().size(), 2)
+	assert_eq(Run.chute.gutter.size(), 0)
+	assert_almost_eq(Run.chute.next_wave_s(), 15.0, 0.001, "NEXT WAVE 0:15")
+
+
+func test_victim_arrived_events() -> void:
+	var arrived: Array = rec.call(&"of", "victim_arrived")
+	assert_eq(arrived.size(), 2)
+	assert_eq(int(arrived[0]["ring"]), 0)
+	assert_eq(int(arrived[1]["ring"]), 1)
+	for p: Dictionary in arrived:
+		for key: String in ["victim", "weight", "sin", "look", "blood", "souls", "only", "ring"]:
+			assert_true(p.has(key), "victim_arrived ma %s" % key)
+
+
+func test_wave_every_15s_size_2() -> void:
+	var t := DB.balance.s_to_ticks(15.0)
+	GameAPI.advance(t - 1)
+	assert_eq(Run.chute.waiting().size(), 2)
+	GameAPI.advance(1)
+	assert_eq(Run.chute.waiting().size(), 4)
+	assert_eq(Run.chute.waves, 1)
+	assert_eq(rec.call(&"count", "wave_fell"), 2, "startowa + pierwsza fala")
+
+
+func test_full_floor_buffers_in_gutter_no_loss() -> void:
+	var t := DB.balance.s_to_ticks(15.0)
+	GameAPI.advance(t * 2)
+	assert_eq(Run.chute.waiting().size(), 4)
+	assert_eq(Run.chute.gutter.size(), 2, "druga fala czeka w rynnie")
+	assert_true(Run.chute.is_full())
+	assert_eq(rec.call(&"count", "chute_full"), 1)
+	assert_eq(Run.victims.next_id - 1, 6, "6 ofiar wylosowanych, zadna nie przepadla")
+
+
+func test_wave_timer_stops_when_full() -> void:
+	var t := DB.balance.s_to_ticks(15.0)
+	GameAPI.advance(t * 2)
+	var left := Run.chute.wave_left_ticks
+	GameAPI.advance(t * 3)
+	assert_eq(Run.chute.wave_left_ticks, left, "pasek fali stoi (ROBOCZE)")
+	assert_eq(Run.chute.gutter.size(), 2)
+
+
+func test_drain_on_take() -> void:
+	var t := DB.balance.s_to_ticks(15.0)
+	GameAPI.advance(t * 2)
+	var first: VictimSystem.VictimInst = Run.chute.rings[0]
+	var next: VictimSystem.VictimInst = Run.chute.gutter[0]
+	var v := Run.chute.take(first.id)
+	assert_eq(v, first)
+	assert_eq(Run.chute.rings[0], next, "nastepna spada od razu na zwolniony pierscien")
+	assert_eq(Run.chute.gutter.size(), 1)
+	Run.chute.take((Run.chute.rings[1] as VictimSystem.VictimInst).id)
+	assert_false(Run.chute.is_full())
+	assert_eq(rec.call(&"count", "chute_drained"), 1)
+	assert_null(Run.chute.take(9999), "brak ofiary = null")
+
+
+func test_place_victim_action_takes_from_ring() -> void:
+	var v: VictimSystem.VictimInst = Run.chute.rings[0]
+	var m: MachineSystem.MachineInst = Run.machines.instances[0]
+	var r := GameAPI.decide({"id": "place_victim", "params": {"victim": v.id, "machine": m.id}})
+	assert_true(r["ok"])
+	assert_eq(Run.chute.waiting().size(), 1)
+	assert_eq(m.victims[0], v)
+	var other: VictimSystem.VictimInst = Run.chute.waiting()[0]
+	var r2 := GameAPI.decide({"id": "place_victim", "params": {"victim": other.id, "machine": m.id}})
+	assert_false(r2["ok"], "Maszyna zajeta – brak pary na liscie")
+
+
+func test_wave_interval_mult_stat() -> void:
+	Run.effects.add_mod(&"wave_interval_mult", &"mult", 0.8, &"test:open_door")
+	assert_eq(Run.chute.interval_ticks(), DB.balance.s_to_ticks(12.0))

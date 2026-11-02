@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="Script" path="res://scripts/ui/cellar_frame.gd" id="2_frame"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/demon_speech.tscn" id="5_speech"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/last_chance_button.tscn" id="6_lc"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/paused_badge.tscn" id="7_badge"]
+[ext_resource type="PackedScene" path="res://scenes/cellar/floor.tscn" id="8_floor"]
+[ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -64,6 +66,7 @@ frame_panel = NodePath("../Frame")
 plaque = NodePath("../Plaque")
 
 [node name="Field" type="Panel" parent="PlayField"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,6 +79,60 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"PanelField"
+
+[node name="FieldClip" type="Control" parent="PlayField"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="World" type="Control" parent="PlayField/FieldClip"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 1448.0
+offset_bottom = 992.0
+mouse_filter = 2
+
+[node name="Floor" parent="PlayField/FieldClip/World" instance=ExtResource("8_floor")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="Wall" parent="PlayField/FieldClip/World" instance=ExtResource("9_wall")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="Walkers" type="Control" parent="PlayField/FieldClip/World"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Overlay" type="Control" parent="PlayField"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="BuildLayer" type="Control" parent="PlayField"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="BottomBar" type="Control" parent="PlayField"]
 layout_mode = 1

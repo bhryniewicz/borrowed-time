@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"key_chest"
+name_key = "MACHINE_KEY_CHEST_NAME"
+desc_key = "MACHINE_KEY_CHEST_DESC"
+family = &"trial"
+tier = 1
+slot_size = 1
+cost_sand_s = 20.0
+work_time_s = 5.0
+trial_base_survive = 50
+trophy_chance = 30
+survivor_chance = 30
+art_id = &"machine_key_box"
+icon_id = &"icon_machine_key_chest"
+note = "KEY CHEST · Maszyna startowa (H2, D22b) · koszt 0:20, cykl 5 s, Trofeum/Ocalony 30% (K1) · ROBOCZE (balans.md §4.1, mechaniki/03 §2.2)"

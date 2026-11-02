@@ -1,6 +1,8 @@
 {
   "_note": "Wszystkie liczby ROBOCZE, chyba że note sekcji mówi inaczej. Źródło: DECYZJE.md §4, balans.md",
-  "time": {"tick_seconds": 0.05},
+  "time": {
+    "tick_seconds": 0.05
+  },
   "hourglass": {
     "_note": "M1 · mechaniki/01. Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 180 (C4), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
     "start_sand": 180,
@@ -14,12 +16,78 @@
     "last_chance_sand_s": 60,
     "tick_display_hz": 4
   },
-  "floor": {},
-  "machines": {},
-  "chute": {},
-  "victims": {},
-  "resolve": {},
-  "survivors": {},
+  "floor": {
+    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 340] wg makiety ScreenCellar (Q-048, Grafik)",
+    "cols": 5,
+    "rows": 3,
+    "cell_w_px": 160,
+    "cell_h_px": 180,
+    "origin_px": [
+      400,
+      340
+    ],
+    "slots_start": 4
+  },
+  "machines": {
+    "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%), M11 (przerwa 1 s), M12 (idle 15 s). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci)",
+    "cooldown_s": 1.0,
+    "idle_pulse_after_s": 15,
+    "place_walk_s": 1.0,
+    "dismantle_refund": 0.5,
+    "start_machine": "key_chest"
+  },
+  "chute": {
+    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2 co 15 s, 4 pierścienie). ROBOCZE: pasek fali stoi, gdy rynna niepusta (wave_timer_stops_when_full; KOLEJKA), gutter_cap 99 (bez limitu w praktyce) · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled)",
+    "start_count": 2,
+    "wave_size": 2,
+    "wave_interval_s": 15,
+    "rings": 4,
+    "gutter_cap": 99,
+    "wave_timer_stops_when_full": true,
+    "ring_prices": [
+      40,
+      80,
+      160,
+      320
+    ]
+  },
+  "victims": {
+    "_note": "M2 · mechaniki/05 §2.4, 02 §2.5 · K4 (×1,25 co 5 min). ROBOCZE: look_weights równe (O7), wycena przeliczana przy wejściu do Maszyny i co krok postępu",
+    "progress_mult": 1.25,
+    "progress_every_s": 300,
+    "looks": [
+      "plain",
+      "mask",
+      "sack"
+    ],
+    "look_weights": [
+      1,
+      1,
+      1
+    ],
+    "masked_looks": [
+      "mask",
+      "sack"
+    ]
+  },
+  "resolve": {
+    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 (Próba ×2), M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). ROBOCZE: round_mode nearest (02 mówi 'w górę' – KOLEJKA), min_loot 5 (gdy wycena > 0), trial_survive_min 0.05",
+    "trial_mult": 2.0,
+    "sin_match_loot": 0.5,
+    "sin_match_trial_pts": 20,
+    "trial_survive_min": 0.05,
+    "trial_survive_cap": 0.95,
+    "round_to": 5,
+    "round_mode": "nearest",
+    "min_loot": 5,
+    "survivor_chance_cap": 0.9
+  },
+  "survivors": {
+    "_note": "M2 zaślepka Chóru (M2 §2 ROBOCZE: Ocalony od razu do Chóru) · P2 (+5 Dusz / 20 s, start 3 miejsca). M6 rozbuduje (karta Ocalonego)",
+    "choir_income": 5,
+    "choir_every_s": 20,
+    "choir_slots_start": 3
+  },
   "helpers": {},
   "trophies": {},
   "backroom": {},
@@ -40,8 +108,25 @@
     "speech_ttl_s": 5,
     "offer_priority": true
   },
+  "ui": {
+    "_note": "Q-035 · liczby wyłącznie wizualne czytane przez UI (Grafik/Animator) – logika ich nie używa. ROBOCZE: hourglass_shake_s 0.5 (M1 §5), hit_shake_px 1, hit_stop_s 0.08 (M2 §9), loot_pop_s 1 (M2 §5)",
+    "hourglass_shake_s": 0.5,
+    "hit_shake_px": 1,
+    "hit_stop_s": 0.08,
+    "loot_pop_s": 1.0
+  },
   "debug": {
     "_note": "Akcje debug_* (F1/F2). Nie balans – tylko narzędzie.",
     "sand_step_s": 60
+  },
+  "streak": {
+    "_note": "M2 · mechaniki/02 §2.4 · K2 (okno 4 s, +5%/stopień, max 20 = +100%). ROBOCZE: Passa liczona przed podniesieniem stopnia; zabójstwo bez Krwi (zła waluta) też podnosi (02 §2.2)",
+    "window_s": 4,
+    "step": 0.05,
+    "max_level": 20
+  },
+  "profile": {
+    "_note": "M2 · K3, W3 (Waga tylko widok: krwawy ≥65% Krwi, duszny ≥65% Dusz)",
+    "scales_threshold": 0.65
   }
 }

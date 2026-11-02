@@ -1,23 +1,23 @@
 {
-  "milestone": "M1",
+  "milestone": "M2",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
-    "--sim",
-    "--seed",
-    "--lives",
+    "--allow-debug",
     "--bot",
     "--bot-seed",
-    "--log-events",
-    "--override",
-    "--overrides",
-    "--meta",
     "--character",
     "--circle",
+    "--lives",
+    "--log-events",
     "--max-ticks",
-    "--verbose",
+    "--meta",
+    "--override",
     "--override-def",
-    "--allow-debug"
+    "--overrides",
+    "--seed",
+    "--sim",
+    "--verbose"
   ],
   "log_format": {
     "t": "tick",
@@ -29,11 +29,17 @@
   },
   "bots_working": [
     "random",
-    "idle"
+    "idle",
+    "bloody",
+    "soulful",
+    "balanced",
+    "trial"
   ],
   "metrics": [
     "life_length_ticks",
     "life_length_s",
+    "events_total",
+    "actions_rejected",
     "life_time_s",
     "start_sand_s",
     "life_vs_start_sand_s",
@@ -46,40 +52,76 @@
     "sand_added_by_source",
     "sand_removed_by_source",
     "sand_net_rate_60s",
-    "events_total",
-    "actions_rejected",
+    "kills",
+    "spared",
+    "blood_total",
+    "souls_total",
+    "machines_built",
+    "streak_max",
+    "survivors",
+    "trophies",
+    "loot_total",
+    "blood_share",
+    "blood_per_min",
+    "souls_per_min",
+    "loot_per_min",
+    "currency_by_source",
+    "loot_by_family",
+    "victims_arrived",
+    "victims_processed",
+    "victims_per_min",
+    "victim_wait_s_mean",
+    "wrong_currency_count",
+    "wrong_currency_share",
+    "nothing_rate",
+    "trial_count",
+    "trial_survived",
+    "trial_p_sum",
+    "trial_survive_rate",
+    "trial_p_mean",
+    "sin_match_rate",
+    "weight_count",
+    "machines_built_by_def",
+    "idle_share",
+    "machine_idle_share",
+    "income_per_machine_min",
+    "chute_full_s",
+    "chute_full_share",
+    "waves_fallen",
+    "streak_time_share",
+    "kill_bonus_s",
+    "kill_bonus_capped",
+    "build_sand_s",
     "lives_ok",
     "tutorial_flags_seen",
     "tutorial_repeats"
   ],
   "regression": [
     "sim/scenariusze/regresja/m0_pusty.yaml",
-    "sim/scenariusze/regresja/m1_klepsydra.yaml"
+    "sim/scenariusze/regresja/m1_klepsydra.yaml",
+    "sim/scenariusze/regresja/m2_posadzka.yaml"
   ],
   "last_regression": {
-    "date": "2026-10-31",
+    "date": "2026-11-02",
     "result": [
-      "sim/wyniki/2026-10-31-m0-pusty/",
-      "sim/wyniki/2026-10-31-m1-klepsydra/"
+      "sim/wyniki/2026-11-02-m0-pusty/",
+      "sim/wyniki/2026-11-02-m1-klepsydra/",
+      "sim/wyniki/2026-11-02-m2-posadzka/"
     ],
     "verdict": "PRZECHODZI",
-    "alarms": 0
+    "alarms": 0,
+    "note": "m1-klepsydra od M2 na bocie bezczynnym (losowy buduje i zabija); m0-pusty: losowy umiera po 54–101 s (budowa/rozbiórka Maszyn, 85–130 s piasku)"
   },
   "baseline": {
     "m0-pusty": {
-      "note": "od M1 życie kończy sand_out (bot losowy bez akcji debug, Q-019b) – M0 80 ticków → 3600",
-      "life_length_ticks_median": 3600,
+      "note": "od M2 bot losowy wydaje piasek na budowę (7 budów ≈ 130 s) – życie 54–98 s",
+      "life_length_ticks_median": 1680,
       "life_length_ticks_range": [
-        3600,
-        3600
+        1080,
+        1960
       ],
-      "events_total_median": 793,
-      "events_total_range": [
-        783,
-        795
-      ],
-      "actions_rejected": 0,
-      "wall_s_per_session": 0.4
+      "events_total_median": 533,
+      "actions_rejected": 0
     },
     "perf_idle_24000_ticks_s": 0.24,
     "m1-klepsydra": {
@@ -100,7 +142,8 @@
       "events_total_median": 783,
       "tutorial_flags_seen": 3,
       "tutorial_repeats": 0,
-      "wall_s_per_session_3_lives": 0.56
+      "wall_s_per_session_3_lives": 0.56,
+      "bot": "bezczynny (od M2)"
     },
     "m1-start-sand-sweep": {
       "values": [
@@ -124,7 +167,117 @@
         ]
       }
     },
-    "perf_20min_random_s": 0.46
+    "perf_20min_random_s": 0.46,
+    "m2-posadzka": {
+      "sessions": 10,
+      "seeds": "1–10",
+      "bots": {
+        "krwawy": {
+          "life_length_s": 189.5,
+          "life_range": [
+            188,
+            190
+          ],
+          "blood_share_pool": 0.87,
+          "loot_per_min": 129.8,
+          "victims_per_min": 8.23,
+          "streak_max": 1,
+          "wrong_currency_pool": 0.05,
+          "idle_share": 0.53,
+          "chute_full_share": 0,
+          "kill_bonus_s": 24.5
+        },
+        "duszny": {
+          "life_length_s": 161.5,
+          "blood_share_pool": 0.16,
+          "loot_per_min": 119.8,
+          "victims_per_min": 7.83,
+          "idle_share": 0.48,
+          "chute_full_share": 0
+        },
+        "losowy": {
+          "life_length_s": 85.5,
+          "life_range": [
+            54,
+            104
+          ],
+          "build_sand_s": 95,
+          "machines_built": 6
+        }
+      },
+      "wall_s_total": 3.8
+    },
+    "m2-fale-sweep": {
+      "seeds": "1000–1029",
+      "grid": "wave_interval_s 9/12/15/18 × wave_size 1–4",
+      "base_2_15": {
+        "krwawy": {
+          "loot_per_min": 114.8,
+          "idle": 0.53,
+          "life": 189
+        },
+        "duszny": {
+          "loot_per_min": 98.8,
+          "idle": 0.48,
+          "life": 161
+        }
+      },
+      "2_12": {
+        "krwawy": {
+          "loot_per_min": 163.6,
+          "idle": 0.43,
+          "life": 192
+        },
+        "duszny": {
+          "loot_per_min": 145.9,
+          "idle": 0.39,
+          "life": 163
+        }
+      },
+      "chute_full_over_0_25": "tylko 4/9 s (0,30–0,34) i 3/9 s nie"
+    },
+    "m2-proba-10k": {
+      "n_trials": 13788,
+      "freq_minus_p": 0.002,
+      "sigma": 0.0043,
+      "weights_max_dev_pp": 0.76
+    },
+    "m2-rodziny": {
+      "loot_per_min": {
+        "krwawy": 114.8,
+        "duszny": 98.8,
+        "proba": 204.7
+      },
+      "life_s": {
+        "krwawy": 189,
+        "duszny": 161,
+        "proba": 172
+      },
+      "trial_mult_1_5_proba_loot": 171.3
+    },
+    "m2-passa": {
+      "base_streak_max": 1,
+      "wave_4_9_3cages": {
+        "streak_max": 20,
+        "streak_time_share": 0.73,
+        "kill_bonus_s_per_min": 15.0
+      }
+    },
+    "m2-round-mode": {
+      "base_delta": 0,
+      "streak20_up_pct": 8,
+      "streak20_down_pct": -6
+    },
+    "m2-klatka-ab": {
+      "work_6_vs_5_loot_per_min": [
+        114.8,
+        114.8
+      ],
+      "idle": [
+        0.53,
+        0.59
+      ]
+    }
   },
   "elements": {
     "headless_life": "aktywne",
@@ -133,10 +286,10 @@
     "seed_effect": "aktywne",
     "decide_interface": "aktywne",
     "balance_overrides": "aktywne",
-    "def_overrides_cli": "aktywne (ścieżka CLI, negatywny test; pozytywny od M2)",
+    "def_overrides_cli": "aktywne (pozytywny test M2: machines/sand_cage.work_time_s)",
     "meta_input": "aktywne",
     "headless_perf": "aktywne",
-    "override_clamp": "aktywne (ręcznie; Q-034a)",
+    "override_clamp": "aktywne (summary.clamped → alarm, Q-034a)",
     "hourglass_life_equals_start_sand": "aktywne",
     "hourglass_life_vs_d7": "aktywne (logowane)",
     "infinite_life": "aktywne (sand_net_rate_60s)",
@@ -145,15 +298,47 @@
     "alarm": "aktywne",
     "sand_changed_rate": "aktywne",
     "tutorial_once": "aktywne",
-    "timed_effects_stop_killcap": "czeka (M2–M8)"
+    "timed_effects_stop_killcap": "kill_bonus_cap aktywne (M2 stres: max 15,0 s/min); efekty i Zatrzymana Klepsydra czeka (M3–M8)",
+    "bots_strategy": "aktywne (krwawy, duszny, pol-na-pol, proba)",
+    "machines_tier1_idle": "aktywne – żółte (0,53 krwawy)",
+    "machines_tier1_income": "aktywne",
+    "chute_waves": "aktywne",
+    "weight_distribution": "aktywne (10k)",
+    "wrong_currency": "aktywne",
+    "blood_souls": "aktywne",
+    "streak": "aktywne – żółte (martwa przy 2/15 s)",
+    "round_mode": "aktywne",
+    "trial_ui_vs_code": "aktywne (10k: +0,2 pp)",
+    "trial_ev_vs_safe": "aktywne – czerwone (1,78×; Q-050)",
+    "scales": "aktywne",
+    "choir_stub": "aktywne",
+    "slots": "czeka (M4)",
+    "life_progress_x1_25": "czeka (życia < 5 min)",
+    "sin_match": "czeka (M4 – tier I bez grzechu)"
   },
-  "commit": "8b77954",
+  "commit": "69aa60b",
   "dirty": true,
   "data_hashes": {
-    "data/balance.json": "f31e2e5c81e8",
-    "data/effects_catalog.json": "7825b919dd0f",
-    "data/stats.json": "0ea59f305842",
-    "data/tutorial.json": "b8cd52553145"
+    "data/balance.json": "eeb8f65aed2b",
+    "data/effects_catalog.json": "0a70e7ff4bd3",
+    "data/machines/glass_walk.tres": "13a6f34707cf",
+    "data/machines/key_chest.tres": "37f1748a7623",
+    "data/machines/sand_cage.tres": "1d8dcf604a88",
+    "data/sins/envy.tres": "f3de37268e3c",
+    "data/sins/gluttony.tres": "2e7fb415d4c7",
+    "data/sins/greed.tres": "402239c1c6f5",
+    "data/sins/lust.tres": "721cd1118498",
+    "data/sins/pride.tres": "aa923677f264",
+    "data/sins/sloth.tres": "25e1d66b224c",
+    "data/sins/wrath.tres": "b7e5ce0ff316",
+    "data/stats.json": "fd3715169674",
+    "data/tutorial.json": "42b81f23dcf9",
+    "data/victims/contrite.tres": "2256e9ac7abd",
+    "data/victims/hardened.tres": "58997aab0f52",
+    "data/victims/heavy.tres": "d8f0937e6976",
+    "data/victims/innocent.tres": "45a47104ccae",
+    "data/victims/light.tres": "48419054ef67",
+    "data/victims/medium.tres": "3bca1e62d05d"
   },
   "actions_known": [
     "noop",
@@ -161,7 +346,12 @@
     "debug_add_sand",
     "debug_remove_sand",
     "debug_pause",
-    "debug_end_life"
+    "debug_end_life",
+    "open_build",
+    "close_screen",
+    "build_machine",
+    "dismantle",
+    "place_victim"
   ],
   "events_known": [
     "life_started",
@@ -185,7 +375,37 @@
     "effect_removed",
     "tutorial_shown",
     "demon_speech",
-    "demon_speech_ended"
+    "demon_speech_ended",
+    "machine_built",
+    "machine_dismantled",
+    "machine_state_changed",
+    "machine_cycle_started",
+    "machine_cycle_finished",
+    "machine_idle_long",
+    "victim_arrived",
+    "victim_placed",
+    "victim_died",
+    "victim_spared",
+    "trial_resolved",
+    "trophy_dropped",
+    "survivor_appeared",
+    "wave_fell",
+    "chute_full",
+    "chute_drained",
+    "victims_revalued",
+    "streak_changed",
+    "currency_changed",
+    "scales_changed",
+    "screen_opened",
+    "screen_closed"
   ],
-  "updated": "2026-10-31"
+  "updated": "2026-11-02",
+  "bot_profiles": {
+    "losowy": "random",
+    "bezczynny": "idle",
+    "krwawy": "bloody (sim/boty/krwawy.json)",
+    "duszny": "soulful (sim/boty/duszny.json)",
+    "pol-na-pol": "balanced (sim/boty/pol-na-pol.json)",
+    "proba": "trial – kontrolny (sim/boty/proba.json)"
+  }
 }

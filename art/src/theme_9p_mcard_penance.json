@@ -1,0 +1,43 @@
+{
+ "id": "theme_9p_mcard_penance",
+ "out": "assets/theme/9p_mcard_penance.png",
+ "note": "MachineCard Pokuta: ramka bone-shade 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKKKKKKKKKK....",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbvvvvvvvvbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKbbbbbbbbbbbbbbbbKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

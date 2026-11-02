@@ -1,0 +1,18 @@
+{
+ "id": "icon_pull_tail",
+ "out": "assets/sprites/ui/icon_pull_tail.png",
+ "note": "ogon dymka PULL! / 50% (×3 → 24×12), pod 9p_pull (M2, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KBBBBBBK",
+   ".KBBBBK.",
+   "..KBBK..",
+   "...KK..."
+  ]
+ ]
+}

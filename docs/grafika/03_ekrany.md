@@ -215,7 +215,10 @@ Makieta: `ScreenSchematics.html`. Scena: `scenes/schematics/drafting_table.tscn`
 
 **Nieaktualne względem kanonu:** rząd Warsztatu (Złomowisko, Kostnica, Kuźnia, Alembik jako schematy) – zastąpiony Zapleczem (S6); stany UNDISCOVERED / `SCRAPS` (strzępy z Kopert) – schematy nie pochodzą z Kopert (S1), zostaje ścieżka **cel → zakup** (S2); SACRIFICE / ofiara – Legendarne poza MVP (M14); nazwy Maszyn serii A na pergaminie – do podmiany na serię B; ikony 20×20 to szkice – DO NARYSOWANIA 12 rysunków tuszem. Zostaje: pergamin, 3 kolumny, GOAL/AVAILABLE/UNLOCKED/LOCKED, panel boczny, oferta demona 1 z 3 (S3) – osobne okno w tym stylu DO ZAPROJEKTOWANIA.
 
-## 15. Budowa (makieta pomocnicza)
+## 15. Budowa (makieta pomocnicza → `ScreenBuildMachine`, M2)
+
+**M2 (02.11.2026):** ekran Budowy Maszyn jest w grze (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`), wzorcowa makieta HD w systemie `views/ScreenBuildMachine.html` (v127). Otwiera go `open_build` (zakładka MACHINES), pauza z akcji (Q-043); tło pasków jak w Piwnicy (D57).
+
 
 Makieta: `ScreenBuildTrap.html` (3,5 KB; `NEST 4 · CHOOSE SCHEMATIC`, lista `SchematicRow`, podgląd na siatce, `REQUIRED PARTS`, koszt, `MISSING 1 PART`). Brak zrzutu. **Treść nieaktualna** (Gniazda na ekranie, wytrzymałość `6 USES`, części chain/spring/clockwork, Ruletka). Zostaje jako wzór okna z pauzą: tło paski 45°, `PausedBadge`, okno `void-2` z ramką 4 `ink`, wewnętrzną 2 `panel` i cieniem 6 px, pasek tytułu `panel` z `×` `alarm`. W grze budowa = klik w `MachineListItem`.
 

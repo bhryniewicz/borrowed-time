@@ -1,0 +1,30 @@
+{
+ "id": "theme_9p_wave",
+ "out": "assets/theme/9p_wave.png",
+ "note": "Pasek fali NEXT WAVE (.cl-wave) i plakietka wyceny (.cl-val): void, ink 3, ramka panel 2, cień 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAVVAAKKKKKK",
+   "KKKAAVVAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

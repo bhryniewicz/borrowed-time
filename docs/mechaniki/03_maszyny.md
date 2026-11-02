@@ -1,6 +1,6 @@
 # 03 · Maszyny
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
+**Stan na:** 02.11.2026 · **Kamień:** M2 (zaimplementowane: tier I, budowa, cykl, rozbiórka; tier II–III/Seria – M5, kryształy – M4) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
 **Źródła:** Maszyny v3 (24–27.10) §1–§9; Krew i Dusze v3 2.2, 4.1; Kolejka v3 §1, §3; Schematy §4; Piwnica v4 §4; Postacie §2; Koperty v2 (Rozbiórka, Zacięcie).
 **Liczby robocze**, `data/machines/*.tres`.
 
@@ -90,7 +90,7 @@ Budowa (`ScreenBuildMachine`): pauza `build`, lista Maszyn z odblokowanym schema
 ### 2.6 Siatka posadzki (M1, W1)
 
 - Kolumny co **160 px**, rzędy co **180 px**, 3 rzędy × 5 kolumn = **15 miejsc** (`floor_spots[15]`), pierwszy rząd pod ofiarami. Siatka niewidoczna.
-- Maszyna HD 48×48 ×2 = 96×96 px; Maszyny 2 i 4 Gniazd zajmują **jedno miejsce siatki** (większa bryła wizualnie, nie zajmuje sąsiednich miejsc – ROBOCZE: tak, bo „15 Maszyn” to limit sztuk).
+- Maszyna HD 48×48 ×2 = 96×96 px. **Kod (M2, wg kamienia M2 §2/§5 – ma pierwszeństwo przed wcześniejszym zapisem tutaj):** Maszyna 2 Gniazd zajmuje **2 sąsiednie miejsca w rzędzie**, 4 Gniazd – **kwadrat 2×2** (`FloorSystem.find_place`). Wcześniejszy zapis „jedno miejsce siatki, bo 15 Maszyn to limit sztuk” – ROBOCZE, do potwierdzenia przy M5 (KOLEJKA Q-042).
 - Pas ok. 80 px nad dolnym paskiem wolny.
 - W MVP Maszyna stoi tam, gdzie się pojawiła; bez przesuwania.
 
@@ -230,3 +230,26 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Perki/karty po usunięciu zakładów | D2 (poza MVP, `POZA_MVP.md` P1) |
 | Schemat odblokowuje, każda sztuka płatna | D15 |
 | Maszyny serii B samoczynne; Zegarmistrz z Katem | D22 |
+
+---
+
+## 10. Implementacja M2 (dopisuje Mechanik)
+
+Decyzja gracza: **którą Maszynę zbudować za piasek** (Krew teraz / Dusze później / los ×2) i **do której Maszyny położyć którą ofiarę** (zła waluta = nic). Rutyna (praca, łup) bez pauzy; pauza tylko na ekranie Budowy.
+
+### 10.1 Reguły dla kodu
+
+1. Start życia (`Run.start_floor()` po `life_started`): `Run.scrap = stat scrap_start` (0), `Run.slots_total = stat slots_start` (4), `slots_used = 0`, posadzka pusta, Maszyna `balance.json → machines.start_machine` (`key_chest`; M11 – z postaci) budowana **za darmo** na miejscu 0 → `machine_built {free: true}`.
+2. Budowa (`build_machine {machine}`): koszt = `cost_sand_s × build_sand_mult × build_cost_mult_<rodzina>` (piasek, `Hourglass.remove_sand(…, &"build")`), waluty `× build_cost_mult_<rodzina>` zaokrąglone do 5, Złom bez zmian. Warunki w kolejności: `locked` (M2: tylko tier I odblokowany; schematy – M5) → `no_slots` (`slots_used + slot_size > slots_total`) → `no_place` (`FloorSystem.find_place` puste) → `no_scrap` → `no_blood` → `no_souls` → `no_sand` (piasek < koszt; równy = wolno, piasek spada do 0 → `sand_out`). Miejsce: pierwsze wolne rząd po rzędzie od lewej. `Meta.machines_known` dostaje id przy pierwszej budowie.
+3. Ofiara wchodzi (`place_victim`): `ChuteSystem.take` → wycena przeliczona (postęp życia) → `occupied` → od razu `active` (M2; Seria – M5) z `work_ticks = s_to_ticks(work_time_s × victim.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>)`, min 1. Animacja wejścia (`machines.place_walk_s` = 1 s) jest tylko w UI – cykl liczy się od `decide`.
+4. `tick()` (poza pauzą, Maszyny w kolejności budowy): `active` → `work_left − 1`; 0 → `ResolveSystem.resolve` → `machine_cycle_finished` → `cooldown` (`cooldown_s` z definicji, a gdy < 0 – stat `machine_cooldown_s` = 1 s) → 0 → `idle`. `idle` → `idle_ticks + 1`; przy `machines.idle_pulse_after_s` (15 s) jednorazowo `machine_idle_long` (puls). `PULL!` = `idle` i ofiary czekają przy pierścieniach (snapshot `pull`; od razu, nie po 15 s – AC M2).
+5. Rozbiórka (`dismantle {machine}`): zabroniona w `occupied`/`active` (`busy`, ROBOCZE – Q-042); zwrot `floor(cost_scrap × salvage_return_pct)` (0,5; tier I → 0), miejsca i Gniazda zwolnione, kryształ przepada (M4).
+6. Próba: `p = clamp((trial_base_survive + Grzech 20 + pomocnik 0 (M6) + kryształ 0 (M4) + trial_survive_add + ofiara.trial_points_add) / 100, 0,05, trial_survive_cap 0,95)`; rzut `Rng.roll(&"trials", p)`. Szansa w `place_victim.preview.p_survive` i w `machines[].p_survive` = ta sama liczba (F9).
+
+### 10.2 Dane (M2)
+
+`MachineDef` (`scripts/resources/machine_def.gd`): `id`, `name_key`, `desc_key`, `family`, `tier`, `slot_size`, `cost_sand_s`, `cost_blood`, `cost_souls`, `cost_scrap`, `cost_crystal_any`, `work_time_s`, `cooldown_s` (−1 = stat), `crystal_slots`, `tags`, `series_size`, `sin_id` (nie `sin` – nazwa funkcji wbudowanej), `trial_base_survive` (pkt), `trophy_chance` (pkt), `survivor_chance` (pkt), `loot_mult`, `special_rule`, `art_id`, `icon_id` (grafika po id z `data/assets.json`), `note`; `_validate()`: rodzina, `slot_size ∈ {1,2,4}`, tier I bez kryształu i Złomu, tagi, Seria ⇒ ≥ 2 Gniazda, Próba ma bazę. Pliki: `data/machines/key_chest.tres` (Próba, 0:20, 5 s, 50 / 30 / 30), `sand_cage.tres` (Wyrok, 0:15, 6 s), `glass_walk.tres` (Pokuta, 0:20, 7 s) – id wg `SLOWNIK.md` §2.1 (kamień M2 pisze `key_box`/`glass_path` – Q-042). `balance.json → floor`, `machines`; staty: `slots_start`, `machine_cycle_mult[_verdict|_penance|_trial]`, `machine_cooldown_s`, `salvage_return_pct`, `build_sand_mult`, `build_cost_mult_<rodzina>`, `trial_survive_add`, `trial_survive_cap`, `trophy_chance_add`, `survivor_chance_add`, `survivor_chance_cap`.
+
+### 10.3 Testy
+
+`tests/unit/test_floor_system.gd` (kształty 1/2/4, 15 miejsc, px), `test_machine_system.gd` (koszt piasku i Złomu, `no_slots`/`no_scrap`/`no_sand`, Maszyna startowa za darmo, cykl 120 + 20 ticków, kolejność stanów, pauza, zwrot 2 → 1 / 3 → 1 / tier I → 0, `busy`, `machine_idle_long` po 15 s + `pull`, Niewinny 5 s × 1,5 = 150 ticków, `machine_cycle_mult`, `open_build`/`close_screen` z pauzą), `test_resolve_system.gd` (Próba na `trials`, clamp 5–95, cap nie do ruszenia), `tests/stats/test_trial_odds.gd` (10 000 rzutów dla p ∈ {5, 30, 50, 70, 95} – ±1 pp od `preview.p_survive`).

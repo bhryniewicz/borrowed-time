@@ -32,6 +32,64 @@
       "match": {
         "reason": "sand_out"
       }
+    },
+    {
+      "flag": "FIRST_WAVE",
+      "key": "TUT_FIRST_WAVE",
+      "event": "victim_arrived",
+      "delay_s": 2,
+      "milestone": "M2"
+    },
+    {
+      "flag": "FIRST_PLACE",
+      "key": "TUT_FIRST_PLACE",
+      "event": "machine_cycle_started",
+      "delay_s": 0,
+      "milestone": "M2"
+    },
+    {
+      "flag": "FIRST_LOOT",
+      "key": "TUT_FIRST_LOOT",
+      "event": "currency_changed",
+      "delay_s": 0,
+      "milestone": "M2",
+      "match": {
+        "source": "machine"
+      }
+    },
+    {
+      "flag": "FIRST_BUILD",
+      "key": "TUT_FIRST_BUILD",
+      "event": "machine_built",
+      "delay_s": 0,
+      "milestone": "M2",
+      "match": {
+        "free": "false"
+      }
+    },
+    {
+      "flag": "FIRST_TRIAL_RESULT",
+      "key": "TUT_FIRST_TRIAL_RESULT",
+      "event": "trial_resolved",
+      "delay_s": 0,
+      "milestone": "M2"
+    },
+    {
+      "flag": "FIRST_STREAK",
+      "key": "TUT_FIRST_STREAK",
+      "event": "streak_changed",
+      "delay_s": 0,
+      "milestone": "M2",
+      "match": {
+        "level": "3"
+      }
+    },
+    {
+      "flag": "FULL_FLOOR",
+      "key": "TUT_FULL_FLOOR",
+      "event": "chute_full",
+      "delay_s": 0,
+      "milestone": "M2"
     }
   ]
 }
