@@ -30,7 +30,7 @@ Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzys
 
 | Źródło | Ile | Ograniczenie | Tag profilu | Plik |
 | --- | --- | --- | --- | --- |
-| Płynący czas | min 0–10: **1/min**; 10–20: **1,5/min**; 20+: **2/min** (naliczane co sekundę ułamkowo, HUD pokazuje całe) | stoi w pauzie | `time` | `01` |
+| Płynący czas | min 0–10: **1/min**; 10–20: **1,5/min**; 20+: **2/min** (naliczane co sekundę ułamkowo, HUD pokazuje całe) | stoi w pauzie **i przy Zatrzymanej Klepsydrze** (D54; kod: `Hourglass.years_flowing()`) | `time` | `01` |
 | Naznaczony zabity (Wyrok, Próba-śmierć) | **+4** od razu | 6% + 1 pp zabezpieczenie | `kill` | `05` |
 | Naznaczony ocalony (Próba) | **+1 co 30 s przez 3 min = 6** | przepada przy śmierci; kilku Naznaczonych – równolegle | `spare` | `05` |
 | Naznaczony w Pokucie | 0 | – | – | `05` |

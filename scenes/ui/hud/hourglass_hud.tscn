@@ -1,0 +1,111 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hourglass_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="2_stripes"]
+
+[node name="HourglassHud" type="MarginContainer"]
+mouse_filter = 1
+script = ExtResource("1_hud")
+
+[node name="Bg" type="Panel" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PanelHudHead"
+
+[node name="StripesBox" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 4
+
+[node name="Stripes" type="TextureRect" parent="StripesBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_stripes")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Content" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="Row" type="HBoxContainer" parent="Content/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Glass" type="TextureRect" parent="Content/VBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Col" type="VBoxContainer" parent="Content/VBox/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SandLabel" type="Label" parent="Content/VBox/Row/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "HUD_SAND_LEFT"
+uppercase = true
+
+[node name="Timer" type="Label" parent="Content/VBox/Row/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelTimer"
+text = "3:00"
+
+[node name="RateLabel" type="Label" parent="Content/VBox/Row/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "1.0 S / S · LIFE 1"
+uppercase = true
+
+[node name="Kills" type="HBoxContainer" parent="Content/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="KillsLabel" type="Label" parent="Content/VBox/Kills"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "HUD_KILLS"
+uppercase = true
+
+[node name="KillsBar" type="ProgressBar" parent="Content/VBox/Kills"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"MeterThin"
+max_value = 1.0
+show_percentage = false
+
+[node name="KillsValue" type="Label" parent="Content/VBox/Kills"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelLabel"
+text = "+0:00 / 0:15"

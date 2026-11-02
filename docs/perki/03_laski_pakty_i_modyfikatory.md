@@ -68,7 +68,7 @@ Zasady (E6, Z6): ikona z licznikiem pod klepsydrą; **ta sama karta odświeża**
 | 20 | Gorąca Passa | HOT STREAK | 4 | Cz | Passa nie wygasa | 0:30 | `streak_frozen` true | Passa rośnie dalej do +100% | `EffectChip`, płomień, `0:30`; pasek Passy przy Krwi świeci `alarm` |
 | – | **Szał** (Lada) | FRENZY | – | 40 Krwi | Wybrana Maszyna 50% szybciej | 0:30 | `machine_cycle_mult` ×0.5 (jedna Maszyna, `target`) | + reszta SPEED | `EffectChip` z miniaturą Maszyny `0:30`; Maszyna ma iskry |
 | – | **Łaska** (Lada) | GRACE | – | 40 Dusz | Próby +20 pkt | 0:30 | `trial_survive_add` +20 (wszystkie Próby) | + Łut Szczęścia (+40 w tej Próbie), cap 95% | `EffectChip`, aureola, `0:30` |
-| – | Zatrzymana Klepsydra (Czas) | STILLED GLASS | 6 | Ca | Piasek stoi, Maszyny pracują | 0:45 | `sand_rate_mult` ×0 (warstwa `freeze`) | nie stackuje z Pact of Hours (dłuższy wygrywa) | Klepsydra z lodem, `0:45` |
+| – | Zatrzymana Klepsydra (Czas) | STILLED GLASS | 6 | Ca | Piasek stoi, Maszyny pracują | 0:45 | `stop_sand_timed` 45 → `Hourglass.stop_for_ticks` (nie `sand_rate_mult` ×0) | nie stackuje z Pact of Hours (dłuższy wygrywa) | Klepsydra z lodem, `0:45` |
 
 Boosty z Lady kupione drugi raz w trakcie działania: **odświeżają** licznik (jak karta), nie wydłużają – tooltip ceny ostrzega `REFRESHES 0:12 → 0:30`.
 
@@ -176,7 +176,7 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 
 | Stat | Źródła (wszystkie warstwy) | Składanie | Limit |
 | --- | --- | --- | --- |
-| `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = warstwa `freeze` | suma odchyleń, potem `freeze` | min 0.5, max 2.0 (poza `freeze`) |
+| `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = `stop_sand_timed` (poza statem) | suma odchyleń; zatrzymanie nadrzędne | min 0.5, max 2.0 |
 | `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Grzech +20; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 |
 | `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; Grzech +50%; Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25%; Zamknięta Rzeźnia ×0 | suma odchyleń; ×0 jako warstwa | – |
 | `recruit_cost_mult` | Quick Conversion 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |

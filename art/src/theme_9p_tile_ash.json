@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_tile_ash",
+ "out": "assets/theme/9p_tile_ash.png",
+ "note": "Kafel Dusz (.cl-wal--souls): ramka ash-light 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKaaaaaaKKK",
+   "KKKaaaaaaKKK",
+   "KKKaavvaaKKK",
+   "KKKaavvaaKKK",
+   "KKKaaaaaaKKK",
+   "KKKaaaaaaKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

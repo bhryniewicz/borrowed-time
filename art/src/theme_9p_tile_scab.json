@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_tile_scab",
+ "out": "assets/theme/9p_tile_scab.png",
+ "note": "Kafel Krwi / trwały (.cl-wal--blood, .perm): ramka scab 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKDDDDDDKKK",
+   "KKKDDDDDDKKK",
+   "KKKDDvvDDKKK",
+   "KKKDDvvDDKKK",
+   "KKKDDDDDDKKK",
+   "KKKDDDDDDKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

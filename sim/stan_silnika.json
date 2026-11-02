@@ -1,5 +1,5 @@
 {
-  "milestone": "M0",
+  "milestone": "M1",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -15,7 +15,9 @@
     "--character",
     "--circle",
     "--max-ticks",
-    "--verbose"
+    "--verbose",
+    "--override-def",
+    "--allow-debug"
   ],
   "log_format": {
     "t": "tick",
@@ -32,31 +34,97 @@
   "metrics": [
     "life_length_ticks",
     "life_length_s",
+    "life_time_s",
+    "start_sand_s",
+    "life_vs_start_sand_s",
+    "pause_total_s",
+    "pause_time_s",
+    "alarm_count",
+    "alarm_time_s",
+    "alarm_before_sand_out",
+    "sand_changed_per_s",
+    "sand_added_by_source",
+    "sand_removed_by_source",
+    "sand_net_rate_60s",
     "events_total",
     "actions_rejected",
-    "lives_ok"
+    "lives_ok",
+    "tutorial_flags_seen",
+    "tutorial_repeats"
   ],
   "regression": [
-    "sim/scenariusze/regresja/m0_pusty.yaml"
+    "sim/scenariusze/regresja/m0_pusty.yaml",
+    "sim/scenariusze/regresja/m1_klepsydra.yaml"
   ],
   "last_regression": {
     "date": "2026-10-31",
-    "result": "sim/wyniki/2026-10-31-m0-pusty/",
+    "result": [
+      "sim/wyniki/2026-10-31-m0-pusty/",
+      "sim/wyniki/2026-10-31-m1-klepsydra/"
+    ],
     "verdict": "PRZECHODZI",
     "alarms": 0
   },
   "baseline": {
     "m0-pusty": {
-      "life_length_ticks_median": 80,
+      "note": "od M1 życie kończy sand_out (bot losowy bez akcji debug, Q-019b) – M0 80 ticków → 3600",
+      "life_length_ticks_median": 3600,
       "life_length_ticks_range": [
-        40,
-        100
+        3600,
+        3600
       ],
-      "events_total_median": 4,
+      "events_total_median": 793,
+      "events_total_range": [
+        783,
+        795
+      ],
       "actions_rejected": 0,
-      "wall_s_per_session": 0.36
+      "wall_s_per_session": 0.4
     },
-    "perf_idle_24000_ticks_s": 0.24
+    "perf_idle_24000_ticks_s": 0.24,
+    "m1-klepsydra": {
+      "sessions": 5,
+      "lives_per_session": 3,
+      "life_length_s": [
+        180,
+        180
+      ],
+      "life_time_s": 180,
+      "life_vs_start_sand_s": 0,
+      "pause_total_s": 0,
+      "alarm_count": 1,
+      "alarm_time_s": 29.95,
+      "sand_changed_per_s": 4.0,
+      "sand_added_total_s": 0,
+      "sand_net_rate_60s": -1.0,
+      "events_total_median": 783,
+      "tutorial_flags_seen": 3,
+      "tutorial_repeats": 0,
+      "wall_s_per_session_3_lives": 0.56
+    },
+    "m1-start-sand-sweep": {
+      "values": [
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "slope": 1.0,
+      "intercept_s": 0.0,
+      "r2": 1.0,
+      "stat_clamp": {
+        "start_sand": [
+          60,
+          600
+        ],
+        "rate": [
+          0.5,
+          2.0
+        ]
+      }
+    },
+    "perf_20min_random_s": 0.46
   },
   "elements": {
     "headless_life": "aktywne",
@@ -65,20 +133,35 @@
     "seed_effect": "aktywne",
     "decide_interface": "aktywne",
     "balance_overrides": "aktywne",
-    "def_overrides_cli": "nie do zmierzenia (Q-019)",
+    "def_overrides_cli": "aktywne (ścieżka CLI, negatywny test; pozytywny od M2)",
     "meta_input": "aktywne",
-    "headless_perf": "aktywne"
+    "headless_perf": "aktywne",
+    "override_clamp": "aktywne (ręcznie; Q-034a)",
+    "hourglass_life_equals_start_sand": "aktywne",
+    "hourglass_life_vs_d7": "aktywne (logowane)",
+    "infinite_life": "aktywne (sand_net_rate_60s)",
+    "sand_sources": "aktywne",
+    "pause": "aktywne",
+    "alarm": "aktywne",
+    "sand_changed_rate": "aktywne",
+    "tutorial_once": "aktywne",
+    "timed_effects_stop_killcap": "czeka (M2–M8)"
   },
-  "commit": "7876ded",
+  "commit": "8b77954",
   "dirty": true,
   "data_hashes": {
-    "data/balance.json": "ebac63fe3d3a",
-    "data/effects_catalog.json": "3ac7f71394d0",
-    "data/stats.json": "df24f5fc6925"
+    "data/balance.json": "f31e2e5c81e8",
+    "data/effects_catalog.json": "7825b919dd0f",
+    "data/stats.json": "0ea59f305842",
+    "data/tutorial.json": "b8cd52553145"
   },
   "actions_known": [
     "noop",
-    "end_life"
+    "dismiss_speech",
+    "debug_add_sand",
+    "debug_remove_sand",
+    "debug_pause",
+    "debug_end_life"
   ],
   "events_known": [
     "life_started",
@@ -86,7 +169,23 @@
     "life_settled",
     "tick_1s",
     "settings_changed",
-    "action"
+    "action",
+    "sand_changed",
+    "sand_rate_changed",
+    "sand_added",
+    "sand_removed",
+    "sand_out",
+    "sand_stopped",
+    "sand_resumed",
+    "pause_changed",
+    "alarm_started",
+    "alarm_ended",
+    "kill_bonus_capped",
+    "effect_added",
+    "effect_removed",
+    "tutorial_shown",
+    "demon_speech",
+    "demon_speech_ended"
   ],
   "updated": "2026-10-31"
 }

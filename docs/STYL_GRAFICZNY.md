@@ -1,5 +1,7 @@
 # STYL GRAFICZNY – skrót z systemu designu „Borrowed Time”
 
+> **Hierarchia źródeł wyglądu (D56, 31.10.2026):** system designu `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K#readme` jest **źródłem prawdy o wyglądzie** – gdy gra albo te dokumenty wyglądają inaczej, poprawiamy grę/dokumenty według systemu. **Liczby mechaniki w makietach muszą zgadzać się z `DECYZJE.md`** – gdy się różnią, poprawiamy makietę w systemie (nie grę). Mechanika (zasady, liczby, przepływ) żyje tylko w `docs/` (A4).
+>
 > Źródło prawdy o wyglądzie: system designu (artefakt typu Design System) https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K – pełna kopia z 28.10.2026 jest w `grafika/` (tokeny, makiety HTML, 231 assetów + archiwum, katalogi komponentów, ekranów i animacji). Ten plik to jednostronicowa ściąga; szczegóły w `grafika/00_styl_i_zasady.md` i dalej. **Wszystkie obecne grafiki są robocze i będą zmieniane** (docelowe postacie, demon i tła mają być „o wiele dokładniejsze”), ale paleta, zasady i wymiary obowiązują.
 
 ## 1. Rozdzielczość i skale

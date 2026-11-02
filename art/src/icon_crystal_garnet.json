@@ -1,0 +1,33 @@
+{
+ "id": "icon_crystal_garnet",
+ "out": "assets/sprites/ui/icon_crystal_garnet.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "R": "alarm",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".....VVV.....",
+   "....VrrrV....",
+   "...VrrrDrV...",
+   "..VrrRrDrrV..",
+   ".VrrRrrDrrrV.",
+   "VrrrRrrrDrrrV",
+   "VrrrRrrrDrrrV",
+   "VrrrRrrrDrrrV",
+   "VrrrRrrrDrrrV",
+   "VrrrRrrrDrrrV",
+   "VrrrRrrrDrrrV",
+   ".VrrrrrrDrrV.",
+   "..VrrrrrDrV..",
+   "...VrrrrDV...",
+   "....VrrrV....",
+   ".....VrV.....",
+   "......V......"
+  ]
+ ]
+}

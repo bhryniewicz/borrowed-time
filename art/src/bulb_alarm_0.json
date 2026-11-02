@@ -1,0 +1,20 @@
+{
+ "id": "bulb_alarm_0",
+ "out": "assets/sprites/ui/bulb_alarm_0.png",
+ "note": "żarówka w alarmie – klatka zapalona (alarm) (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "R": "alarm"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KRRRRK",
+   "KRRRRK",
+   "KRRRRK",
+   "KRRRRK",
+   "KKKKKK"
+  ]
+ ]
+}

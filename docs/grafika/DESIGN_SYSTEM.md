@@ -40,14 +40,37 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 
 | Ekran | Makieta | Stan | W Godocie |
 | --- | --- | --- | --- |
-| Piwnica | `components/ScreenCellar` / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` | HD v4 | M0: rama (`scenes/cellar/cellar.tscn`, spec `ekrany/cellar.md`) |
+| Piwnica | `views/ScreenCellar.html` (system v121) / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (sprzed v120) | HD v4 + alarm/pauza (v121) | M0: rama; **M1: rama z rurami/żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE`, `TIME PAUSED`** (`scenes/cellar/cellar.tscn`, `scenes/ui/hud/`, spec `ekrany/cellar.md`) |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
-## Rozjazdy systemu z kanonem (Q-002, do poprawki tylko na prośbę autora)
+## Rozjazdy gra → system (D56) – M1, 31.10.2026
 
-- `ScreenCellar`: puste mocowania `RING 60 / RING 120` → kanon `RING 40 / 80 / 160 / 320` Krwi (D28).
-- Wspólny bundle makiet: pozycja `SEAL` (cena w Latach, `SEALED`) → kanon: Pieczęć 5 lat (D24) – sprawdzić liczbę w bundlu przy poprawce.
-- Sekcja „Pułapki (02-Pulapki.md)” → przemianować na „Maszyny” (w indeksie 29.10 brak tej nazwy w `sections`/grupach – do potwierdzenia przy następnej publikacji).
+Poprawione w grze według systemu: (1) `9p_frame` ma dolny pas `void-2` 4 px (`.cl-frame` inset −4), (2) tablica 4 px w prawo – x 462…1082 jak w makiecie, (3) rury na 4 bokach (10 px, border-box) + 6 złączek + żarówki z dwiema warstwami `bulb-glow` wg `.cl-pipe/.cl-joint/.cl-bulb`, (4) dolny pasek wg wariantu D (awatar 84×84 (264, 962), dymek 700 (368, 966), ogon), (5) interlinia etykiet jak `lineHeight` w tokenach (`silkscreen_<n>.tres`), `LabelBody` bez dodatkowych 6 px. Dodane do systemu (v121): `LastChanceButton` z ceną w Latach (L3) zamiast Blizn/szansy, położenie w alarmie i pauza bloku klepsydry w `ScreenCellar`, opis w `01-1-Ekrany.md`.
+
+Otwarte (pytanie do autora, bez zmian): wzór pasków pauzy ma w systemie kilka okresów (`ov--pause` 18/18, kafelki 6/2, 8/8, 12/4, 14/14); gra ma jeden kafel `9p_stripes_pause` 18/6 (M0).
+
+## Rozjazdy systemu z kanonem (Q-002) – zamknięte 31.10.2026
+
+Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby mechaniki w makietach poprawiamy według `DECYZJE.md`. Publikacja: wersja 120 (`1793459705-902e`).
+
+| Rozjazd | Było w systemie | Jest (kanon) | Pliki systemu |
+| --- | --- | --- | --- |
+| Pierścienie (D28) | `RING 60 / RING 120` | `RING 40 / 80` (dalej 160, 320 Krwi; pierścień = poziom Tłumu) | `views/ScreenCellar.html`, `01-1-Ekrany.md` |
+| Pieczęć (D24) | `SEAL` 8 lat | 5 lat, opis „Two at once: you pick one.” | 7 widoków z Ladą (`ScreenCellar/DemonCounter/Backroom/Choir/Alembic/Hooks/Chapel`), `01-5-Ekrany-Lada-i-Zaplecze.md` |
+| Mechanizm (D14, D14c) | kafel `Mechanism` w HUD, koszty `mechanism`, karty MECHANISM / TINKER'S CRATE, kafel części | tylko Złom; karty SCRAP HANDFUL (+4) / SCRAP CRATE (+12) | widoki j.w., `bundle.js` (`FATE_CARDS`), `PartTile`, `MachineCard`, `MachineListItem`, `index.d.ts` |
+| Ceny Maszyn (balans §4.1, D14) | tier I z Złomem, tier II–III z piaskiem | tier I tylko piasek; tier II 75/15 + 3 Złom, Seria 125/25 + 6, tier III 250/50 + 10 (Próba 60+60 / 175+175) | widoki j.w., `MachineCard`, `MachineListItem` |
+| Cela → Chór | `CELL` (kafel Dusz), WARM CELL, „flees the Cell”, CONVERTED | `CHOIR`, WARM CHOIR, „flees the Choir”, RECRUIT | widoki j.w., `bundle.js`, `EffectChip`, `ClassChoice` |
+| Karty Losu (mechaniki/10) | „Play on the door / line”, „conversion”, THE KEY „+1 Slot” | Zsyp i pierścienie, rekrutacja −20%, KEY „Open a room or +1 Slot” (D1) | `bundle.js` (`FATE_CARDS`) |
+| Postacie (mechaniki/12, D22b) | start TRAPDOOR / STOCKS / THE SCALE, „SELF-ACTING”, „CONVERT 5” | SAND CAGE / GLASS PATH / KEY CHEST (+ Kat u Zegarmistrza), „HAND ACTIONS 20% SLOWER”, „RECRUIT 5”, „+5 PTS” | `bundle.js` (`CHARACTERS`, `sprAt` rysuje Maszyny HD), `ScreenCharacterUnlock.html` |
+| Nazwy zakazane w podglądach | HELP / HINDER, `durability`, THE PRESS, KEY IN GLASS, „Build traps” | BUILD / FURY, bez wytrzymałości, ACID VAT, BLOOD JAR, „Build machines” | `Button`, `Meter`, `MachinePanel`, `Cover` |
+| Sekcja i grupa „Pułapki” | „Pułapki” (sekcja `02-Pulapki.md`, grupa kart, README) | „Maszyny” (ścieżka pliku `project/02-Pulapki.md` bez zmian) | `02-Pulapki.md`, `README.md`, podglądy `MachineSprite/MachineCard/MachinePanel/BloodStain`, `LastChanceButton` → „Koniec czasu” |
+
+Świadomie zostawione (koncepty do przerobienia razem z ekranem, nie liczby):
+- `views/ScreenSchematics.html` – Maszyny serii A, Legendarne i ceny ze starego konceptu; przeróbka na serię B przy M5 (`03_ekrany.md` §14 opisuje, co nieaktualne).
+- `views/ScreenBuildTrap.html` – tylko wzór okna z pauzą (`03_ekrany.md` §15).
+- Komponenty wycofane bez scen (`PerkBranch`, `SurvivorRow`, `TrapCard`, `Nest`, `SchematicRow`, `BetOption`…) – zostają w systemie do wglądu; usunięcie tylko na prośbę autora.
+- Ilustracje kart `mechanism` / `tinkers_crate` / `warm_cell` (atlas `Cards/hd`) pokazują stary motyw – do przerysowania (lista DO NARYSOWANIA).
+- Angielskie nazwy Maszyn w systemie (`THE RACK`, `GLASS PATH`, `GIBBET OF SHAME`) różnią się od propozycji w `SLOWNIK.md` §2.1 (`GREAT WHEEL`, `GLASS WALK`, `CAGE OF SHAME`) – słownik oddaje decyzję grafikowi; zostają nazwy systemu, zgłoszone Kustoszowi.
 
 ## Dziennik synchronizacji
 
@@ -55,3 +78,8 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | --- | --- | --- |
 | 2026-10-31 | bez zmian w systemie: sceny Mechanika (boot/main) i scena testowa Animatora (3 plików) | grafik |
 | 2026-10-31 | pierwsza synchronizacja po pivocie (M0): 17 tokenów = project/tokens.json systemu, Theme HD i 9-patche z tokenów, rama Piwnicy v4 z prostokątów – bez publikacji (45 plików) | grafik |
+| 2026-10-31 | bez zmian w systemie: wpisy animacji Animatora w manifeście (1 plików) | grafik |
+| 2026-10-31 | Q-002: makiety zgodne z kanonem (RING 40/80 D28, SEAL 5 D24, tylko Złom D14, Chór zamiast Celi, postacie seria B, sekcja Pułapki → Maszyny) – system v120 (0 plików) | grafik |
+| 2026-10-31 | M1 HUD Piwnicy: rama (pas void-2, rury 4 boki, złączki, żarówki, alarm), tablica 462…1082, prawy panel, dymek demona (wariant D), LAST CHANCE, TIME PAUSED, interlinia fontów wg tokenów; system v121: LastChanceButton (12 Lat, L3) + alarm/pauza w ScreenCellar (94 plików) | grafik |
+| 2026-10-31 | M1 v122: hourglass flow/alarm_flow/empty, bulbs on/alarm_blink, demon_avatar talk (Ekrany › Piwnica); executioner_hd/confessor_hd bez zmian względem systemu; pendulum = stary koncept, nie publikowany (Q-032) (23 plików) | animator |
+| 2026-10-31 | bez zmian w systemie: jedyna zmiana w data/assets.json to 6 wpisów Animacje animatora (hourglass, bulbs, demon_avatar), już opublikowanych w v122 (1 plików) | grafik |

@@ -1,0 +1,41 @@
+{
+ "id": "theme_9p_last_chance_dim",
+ "out": "assets/theme/9p_last_chance_dim.png",
+ "note": "LastChanceButton dim/disabled: blood, dół scab 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKrrrrrrrrrrrrKKKK......",
+   "KKKKrrrrrrrrrrrrKKKK......",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKDDDDDDDDDDDDKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

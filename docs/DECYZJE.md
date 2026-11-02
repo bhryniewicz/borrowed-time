@@ -332,6 +332,14 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | D52 | Ścieżki scen ekranów (`P-017`) | **`scenes/screens/<ekran>/`.** | `grafika/01` §6, M11 |
 | D53 | NinePatch (`P-018`) | **Rozmiar ustala Grafik w M0 przy Theme**; M0 i `grafika/01` zgodnie. | M0, `grafika/01` |
 
+### 2.19 Decyzje autora z 31.10.2026 (po M0)
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D54 | Zatrzymana Klepsydra a Lata (Q13) | Autor wybrał **opcję A (tak)**: Zatrzymana Klepsydra (`stop_for_ticks`) zatrzymuje też **Lata**; Maszyny nadal pracują. | `mechaniki/01` (linia o „Lata z czasu idą dalej”) do poprawy – `KOLEJKA.md` Q-023; M9 (Lata); brief M1 |
+| D55 | Własność `docs/agenci/Analityk – plan.md` (Q14) | Autor wybrał **opcję A**: właścicielem jest **Analityk** (wiersz w `ZESPOL.md` dopisał Reżyser). | ZESPOL |
+| D56 | Hierarchia źródeł wyglądu | Autor: **system designu (`https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K#readme`) jest źródłem prawdy o wyglądzie**; gdy gra lub dokumenty wyglądają inaczej – poprawiamy według systemu. **Liczby mechaniki w makietach muszą zgadzać się z `DECYZJE.md`** – gdy się różnią, poprawiamy makietę. | `README.md` §6, `STYL_GRAFICZNY.md` (Grafik, Q-024), `grafika/` |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -408,6 +416,7 @@ Autor: „przyjmuję wszystkie propozycje” – P-001…P-018 zatwierdzone w wa
 | 2026-10-29 | Sekcja 2.16: 40 decyzji autora (odpowiedzi na PYTANIA_DO_AUTORA.md). Największe: tylko Złom (bez Mechanizmu), tier I bez części, ±10 w Próbie, cele schematów 15/30, oferta tier II darmowa, Pieczęć 5 lat, Ruletka o lata i demo poza MVP, drzewko Maszyny z nowymi statami i wykładniczymi cenami, ekran wyboru Paktu. | Claude (dla autora) |
 | 2026-10-31 | Pivot: plik jest teraz kanonem i dziennikiem w jednym (nagłówek-notka); sekcja 2.17 (D32–D35: nowa paczka = kanon, kod od zera z odzyskiem, commit per kamień, JSON + `.tres`); trzy wiersze w sekcji 3; nowa sekcja 7 „Propozycje”; odwołania `decyzje.md` → `DECYZJE.md` w całym `docs/`. | Kustosz (na polecenie autora) |
 | 2026-10-31 | Sekcja 2.18 (D36–D53: autor przyjął P-001…P-018); wiersze w sekcji 3; statusy w §7 „przyjęta → Dxx”. | Kustosz (na polecenie autora) |
+| 2026-10-31 | Sekcja 2.19 (D54–D56: Q13=A, Q14=A, system designu jako źródło prawdy o wyglądzie). | Kustosz (na polecenie autora) |
 
 ---
 
@@ -535,3 +544,15 @@ Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
 Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
+
+### P-019 · 2026-11-02 · kustosz (zebrane z zamknięcia M1) · Okres pasków `TIME PAUSED`
+Propozycja: ujednolicić paski pauzy wg makiety `ScreenCellar` w systemie designu (system ma 18/18, 6/2, 8/8, 12/4, 14/14; gra 18/6 z M0).
+Opcje: A) wzór z makiety systemu (D56) B) zostaje 18/6 (rekomendacja: A)
+Dotyczy: grafika, `PYTANIA_DO_AUTORA.md` Q15
+Status: otwarta
+
+### P-020 · 2026-11-02 · kustosz (zebrane z zamknięcia M1) · Klepsydra `empty` przy 0 piasku
+Propozycja: piasek w stanie `empty` w kolorze `alarm`.
+Opcje: A) `alarm` B) `flesh` (rekomendacja: A, ciągłość z alarmem)
+Dotyczy: animacja `hourglass`, `PYTANIA_DO_AUTORA.md` Q16
+Status: otwarta

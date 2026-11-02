@@ -35,7 +35,7 @@ function Unlock(){
       h('span',{className:'cu-name'},c.name),
       h('span',{className:'cu-ep'},c.ep),
       h('div',{className:'cu-card'},h('span',{className:'cu-k'},'CONDITION MET'),h(B.UnlockGoal,{kind:'lives',label:'PLAY 2 LIVES',value:'2 / 2',done:true}),
-        h('div',{className:'cu-row'},h('span',{className:'cu-k'},'STARTS WITH'),spr('machTrapdoor',2),h('span',{style:{fontSize:24}},'TRAPDOOR'),h('span',{className:'cu-k',style:{marginLeft:18}},'STYLE'),h('span',{className:'bt-chtag'},h('i',{className:'bt-famdot',style:{background:B.FAMILY.verdict.color}}),'VERDICTS'))),
+        h('div',{className:'cu-row'},h('span',{className:'cu-k'},'STARTS WITH'),h(B.MachineSprite,{name:c.start[0],scale:1}),h('span',{style:{fontSize:24}},c.start[1]),h('span',{className:'cu-k',style:{marginLeft:18}},'STYLE'),h('span',{className:'bt-chtag'},h('i',{className:'bt-famdot',style:{background:B.FAMILY.verdict.color}}),'VERDICTS'))),
       h('div',{className:'cu-mods'},h(B.CharacterMod,{kind:'boon',sprite:c.boon[0],title:c.boon[1],text:c.boon[2]}),h(B.CharacterMod,{kind:'bane',sprite:c.bane[0],title:c.bane[1],text:c.bane[2]})),
       h('span',{className:'cu-avail'},'NOW AVAILABLE IN CHARACTER SELECT'),
       h('div',{style:{display:'flex',gap:18}},h('button',{type:'button',className:'bt-chbtn bt-chbtn--p'},'PLAY AS '+c.name),h('button',{type:'button',className:'bt-chbtn'},'CONTINUE'))));

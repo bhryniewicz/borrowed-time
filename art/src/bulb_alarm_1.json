@@ -1,0 +1,20 @@
+{
+ "id": "bulb_alarm_1",
+ "out": "assets/sprites/ui/bulb_alarm_1.png",
+ "note": "żarówka w alarmie – klatka zgaszona (scab), miganie 2 kl./s (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KDDDDK",
+   "KDDDDK",
+   "KDDDDK",
+   "KDDDDK",
+   "KKKKKK"
+  ]
+ ]
+}

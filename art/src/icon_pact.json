@@ -1,0 +1,34 @@
+{
+ "id": "icon_pact",
+ "out": "assets/sprites/ui/icon_pact.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "R": "alarm",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".VVVVVVVVVVVV...",
+   ".VBBBBBBBBBBV...",
+   ".VBFFFFFFFFBV...",
+   ".VBBBBBBBBBbV...",
+   ".VBFFFFFFFBbV...",
+   ".VBBBBBBBBBbV...",
+   ".VBFFFFFBBVbV...",
+   ".VBBBBBBBVRVV...",
+   ".VBBBBBBVRRrV...",
+   ".VBFrFBVRBRRrV..",
+   ".VBBrrBVRBRRrV..",
+   ".VbbbbbVRRRRrV..",
+   ".VVVVVVVrRRrrV..",
+   "........VrrrV...",
+   ".........VVV....",
+   "................"
+  ]
+ ]
+}

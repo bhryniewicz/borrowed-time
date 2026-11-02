@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_pipe_h",
+ "out": "assets/theme/9p_pipe_h.png",
+ "note": "Rura pozioma ramy (.cl-pipe--h): 10 px (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "f": "flesh-dark",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKFFKKK",
+   "KKKFFKKK",
+   "KKKFFKKK",
+   "KKKffKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

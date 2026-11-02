@@ -1,0 +1,31 @@
+{
+ "id": "icon_envelope_red",
+ "out": "assets/sprites/ui/icon_envelope_red.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVVVVVVVVVV",
+   "VDDDDDDDDDDDDDDDDDDDDDDV",
+   "VrrDDDDDDDDDDDDDDDDDDrrV",
+   "VrrrrDDDDDDDDDDDDDDrrrrV",
+   "VrrrrrrDDDDDDDDDDrrrrrrV",
+   "VrrrrrrrrDVVVVDrrrrrrrrV",
+   "VrrrrrrrrrVrrVrrrrrrrrrV",
+   "VrrrrrrrrrVrrVrrrrrrrrrV",
+   "VrrrrrrrrrVVVVrrrrrrrrrV",
+   "VrrrrrrrrrrrrrrrrrrrrrrV",
+   "VrrrrrrrrrrrrrrrrrrrrrrV",
+   "VrrrrrrrrrrrrrrrrrrrrrrV",
+   "VrrrrrrrrrrrrrrrrrrrrrrV",
+   "VrrrrrrrrrrrrrrrrrrrrrrV",
+   "VDDDDDDDDDDDDDDDDDDDDDDV",
+   "VVVVVVVVVVVVVVVVVVVVVVVV"
+  ]
+ ]
+}

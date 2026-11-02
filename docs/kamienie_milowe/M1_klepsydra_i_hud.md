@@ -30,7 +30,7 @@ M0 (autoloady, GameAPI, tick, headless, Theme).
 ## 4. Mechaniki
 
 - `../DECYZJE.md` F5, C1, C3, C4, C5, T1, T2, W1, W2.
-- `../mechaniki/01_klepsydra_i_czas.md` (istnieje; mechanik uzupełnia w tym kamieniu): piasek = czas = waluta; 1 s/s; pauza tylko przez `push_pause/pop_pause`; alarm < 30 s; +1 s/zabójstwo max 0:15/min; przekleństwo nie zabija (0:05); `stop_for_ticks` ≠ pauza (Maszyny pracują, lata nie płyną – Lata liczą się od „piasek płynie”? – **ROBOCZE: Zatrzymana Klepsydra zatrzymuje też lata**, zgłosić w KOLEJKA).
+- `../mechaniki/01_klepsydra_i_czas.md` (istnieje; mechanik uzupełnia w tym kamieniu): piasek = czas = waluta; 1 s/s; pauza tylko przez `push_pause/pop_pause`; alarm < 30 s; +1 s/zabójstwo max 0:15/min; przekleństwo nie zabija (0:05); `stop_for_ticks` ≠ pauza (Maszyny pracują, lata nie płyną – **D54: Zatrzymana Klepsydra zatrzymuje też Lata**).
 - `../mechaniki/14_samouczki.md` (istnieje) – zalążek flag: T1 (raz na grę), T2 (nie blokuje, nie pauzuje).
 
 ## 5. Pliki do utworzenia / zmiany

@@ -6,6 +6,8 @@ extends Node
 const DATA_DIR := "res://data"
 const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
+const TUTORIAL_PATH := "res://data/tutorial.json"
+const STRINGS_PATH := "res://locale/strings.csv"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
 	&"machines", &"crystals", &"parts", &"sins", &"victims", &"helpers", &"rooms", &"characters",
@@ -19,6 +21,8 @@ var defs: Dictionary = {}
 var stats: Array = []
 ## Wpisy z data/effects_catalog.json -> "effects".
 var effects: Array = []
+## Wpisy z data/tutorial.json -> "entries" (TutorialSystem).
+var tutorial: Array = []
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -32,6 +36,7 @@ func reload() -> void:
 	load_balance()
 	stats = _load_list(STATS_PATH, "stats")
 	effects = _load_list(EFFECTS_PATH, "effects")
+	tutorial = _load_list(TUTORIAL_PATH, "entries")
 	defs.clear()
 	for category: StringName in CATEGORIES:
 		scan("%s/%s" % [DATA_DIR, category], category)
@@ -100,6 +105,23 @@ func override_def(path: String, field: String, value: Variant) -> bool:
 	return _apply_one_override(path, field, value)
 
 
+## Jak override_def, ale scisle (CLI runnera, Q-019a): nieznana kategoria, id albo pole = komunikat bledu
+## i brak zmian. "" = OK.
+func try_override_def(path: String, field: String, value: Variant) -> String:
+	var parts := path.split("/")
+	if parts.size() != 2 or parts[0] == "" or parts[1] == "":
+		return "nadpisanie definicji '%s': sciezka ma byc 'kategoria/id'" % path
+	if not CATEGORIES.has(StringName(parts[0])):
+		return "nadpisanie definicji '%s': nieznana kategoria '%s' (DB.CATEGORIES)" % [path, parts[0]]
+	var res := get_def(StringName(parts[0]), StringName(parts[1]))
+	if res == null:
+		return "nadpisanie definicji '%s': brak definicji '%s' w data/%s/" % [path, parts[1], parts[0]]
+	if field == "" or not field in res:
+		return "nadpisanie definicji '%s': definicja nie ma pola '%s'" % [path, field]
+	override_def(path, field, value)
+	return ""
+
+
 func def_overrides() -> Dictionary:
 	return _def_overrides.duplicate(true)
 
@@ -112,6 +134,8 @@ func validate() -> Array[String]:
 	else:
 		for msg in balance._validate():
 			out.append("balance.json: " + msg)
+	out.append_array(_validate_stats())
+	out.append_array(_validate_tutorial())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -119,6 +143,55 @@ func validate() -> Array[String]:
 			if res.has_method("_validate"):
 				for msg: String in res.call("_validate"):
 					out.append("%s/%s: %s" % [category, id, msg])
+	return out
+
+
+## Rejestr statow: baza w balance.json (pole `balance`) zgodna z `default` (chyba ze sciezka nadpisana w pamieci).
+func _validate_stats() -> Array[String]:
+	var out: Array[String] = []
+	for e: Variant in stats:
+		if not e is Dictionary:
+			continue
+		var path: Variant = (e as Dictionary).get("balance", null)
+		if not path is String or path == "" or balance == null:
+			continue
+		var v: Variant = balance.get_value(path, null)
+		if v == null:
+			out.append("stats.json '%s': brak %s w balance.json" % [e.get("id"), path])
+		elif not balance.overrides.has(path) and not is_equal_approx(float(v), float(e.get("default", 0.0))):
+			out.append("stats.json '%s': default %s != balance.json %s = %s" % [e.get("id"), e.get("default"), path, v])
+	return out
+
+
+## data/tutorial.json: flaga i klucz unikalne, klucz w strings.csv, zdarzenie ma sygnal w EventBus.
+func _validate_tutorial() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var seen: Dictionary = {}
+	for e: Variant in tutorial:
+		if not e is Dictionary:
+			out.append("tutorial.json: wpis nie jest obiektem")
+			continue
+		var flag := str(e.get("flag", ""))
+		if flag == "" or seen.has(flag):
+			out.append("tutorial.json: pusta albo zdublowana flaga '%s'" % flag)
+		seen[flag] = true
+		if not keys.has(str(e.get("key", ""))):
+			out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
+		if not EventBus.has_signal(StringName(str(e.get("event", "")))):
+			out.append("tutorial.json '%s': zdarzenie '%s' bez sygnalu w EventBus" % [flag, e.get("event")])
+	return out
+
+
+func _string_keys() -> Dictionary:
+	var out: Dictionary = {}
+	var f := FileAccess.open(STRINGS_PATH, FileAccess.READ)
+	if f == null:
+		return out
+	while not f.eof_reached():
+		var row := f.get_csv_line()
+		if row.size() > 0 and row[0] != "":
+			out[row[0]] = true
 	return out
 
 

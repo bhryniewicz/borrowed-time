@@ -143,7 +143,7 @@ Kontrakty między domenami: `data/stats.json` (rejestr statów), `data/effects_c
 
 | Co | Link |
 | --- | --- |
-| System designu „Borrowed Time” (źródło prawdy o wyglądzie) | https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K |
+| System designu „Borrowed Time” (**źródło prawdy o wyglądzie, D56**; gdy gra/docs wyglądają inaczej – poprawiamy według systemu; liczby mechaniki w makietach muszą zgadzać się z `DECYZJE.md`) | https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K#readme |
 | Koncept v2 (dokument, częściowo nieaktualny) | https://claude.ai/artifact/DNVMWWgxFbJ4tJsKes4DJv |
 | Maszyny v3 | https://claude.ai/artifact/UaZuimU7FKqjU5Vk8GEX8N |
 | Postacie | https://claude.ai/artifact/KLBuQTwvptT1JAwFNME8YF |

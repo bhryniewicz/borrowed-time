@@ -9,7 +9,7 @@ func test_get_path() -> void:
 	assert_almost_eq(float(DB.balance.get_value("time.tick_seconds")), 0.05, 0.000001)
 	assert_almost_eq(DB.balance.tick_seconds, 0.05, 0.000001)
 	assert_eq(DB.balance.get_value("time.missing", 7), 7)
-	assert_eq(DB.balance.get_value("hourglass", null), {})
+	assert_eq(DB.balance.get_value("hourglass.start_sand", null), 180.0)
 
 
 func test_override_in_memory_only() -> void:

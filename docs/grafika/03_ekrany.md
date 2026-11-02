@@ -12,21 +12,21 @@ Makiety `ScreenCellar / DemonCounter / Backroom / Choir / Alembic / Hooks / Chap
 
 ![Piwnica v4](assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp)
 
-Makieta: `makiety_html/ScreenCellar.html`. Scena: `scenes/cellar/cellar.tscn`. Zasada: wszystko z zewnątrz wchodzi przez ścianę (Zsyp); posadzka należy do gracza.
+Makieta: `makiety_html/ScreenCellar.html` (system v121). Scena: `scenes/cellar/cellar.tscn`; dokładne pozycje i węzły: [`ekrany/cellar.md`](ekrany/cellar.md) (Q-022 – jedna wersja z makiety v4). W alarmie `LastChanceButton` 440×86 w prawym dolnym rogu pola nad dolnym paskiem; w pauzie `PausedBadge` pod tablicą i paski 45° w bloku klepsydry. Zasada: wszystko z zewnątrz wchodzi przez ścianę (Zsyp); posadzka należy do gracza.
 
 | Strefa | Położenie (px) | Treść |
 | --- | --- | --- |
-| Rama | obwód, 4 px `ink`; rura `flesh-dark` i żarówki `bone` z `bulb-glow` wzdłuż górnej i bocznych krawędzi pola gry | w alarmie rama i żarówki `alarm` |
-| Tablica stanu | u góry pola gry, wyśrodkowana, Silkscreen 32 | `HUNGRY · BLOOD ×1.2` / `LAST GRAINS`; jedyne stałe „miejsce demona” |
-| Pole gry | x 4…1548 (szer. 1544), y 4…ok. 980 | ściana + posadzka |
+| Rama | (12, 12) 1512×1056: 4 px `ink`, blik `ash-light` 4 u góry, pas `void-2` 4 u dołu, cień 6; rury 10 px `flesh-dark` na **4 bokach** (dolna i prawa w większości pod polem), złączki 22×22 w rogach i w połowie wysokości, żarówki 18×18 `bone` z `bulb-glow` co 120 (góra, dół) / 125 px (boki) | w alarmie rama i żarówki `alarm`, żarówki migają 2 kl./s (`ogranicz ruch` – stale `alarm`) |
+| Tablica stanu | x 462…1082, y 16…92 (620×76), Silkscreen 32, `+` `blood` po bokach | `HUNGRY · BLOOD ×1.2` / `LAST GRAINS`; jedyne stałe „miejsce demona” |
+| Pole gry | x 72…1496, y 72…1040 (wewnątrz ramy, krawędź ink 4) | ściana + posadzka |
 | Ściana z Zsypem | górne **180 px** pola | cegły `panel`/`wall-seam` ×3, listwa i cień przy posadzce, zacieki `scab`; **Zsyp** na lewym końcu: żelazny okap z nitami, ciemny otwór, zjeżdżalnia z listew, blacha na posadzce ze śladem krwi; nad nim pasek fali `NEXT WAVE 0:06` (`flesh`), `FALLING +n` gdy fala spada; pełny Zsyp = nogi czekającej ofiary w rynnie |
-| Pierścienie | w ścianie, **4 na start, co 140 px** | pod każdym jedna ofiara 72×108; wolny: napis `FREE`; dalej puste mocowania z ceną następnego poziomu Tłumu `RING 40 / 80 / 160 / 320` (Krew; pierścień = poziom Tłumu, D28 – makieta pokazuje `RING 60/120`, **do poprawki**) |
+| Pierścienie | w ścianie, **4 na start, co 140 px** | pod każdym jedna ofiara 72×108; wolny: napis `FREE`; dalej puste mocowania z ceną następnego poziomu Tłumu `RING 40 / 80 / 160 / 320` (Krew; pierścień = poziom Tłumu, D28 – makieta poprawiona 31.10, Q-002) |
 | Ofiary | przy pierścieniach, nie chodzą | plakietka wyceny nad głową (Krew / Dusze); Niewinny ramka `bone`, Szczególny `flesh` + poświata, z karty `alarm` (`20 · WICKED`) |
 | Posadzka | od y ≈ 184 do dolnego paska − 80 | kafle 3/4, rynny z krwią; Maszyny 96×96 na siatce **kolumny co 160, rzędy co 180**, pierwszy rząd pod ofiarami, max 15; nad Maszyną: dymek `PULL!`, pasek cyklu `flesh`, łup z ikoną, `+1 TROPHY · CLOCK`; pomocnik obok; kryształ na Maszynie; plamy krwi; wolny pas ok. 80 px nad dolnym paskiem |
 | Karta SURVIVOR | prawy górny róg pola gry, ramka `grace` | `CHOIR +5/20S` · `ALEMBIC · CRYSTAL` · `RECRUIT HELPER`, pasek `TO THE CHOIR IN 0:10 IF YOU DO NOTHING` |
-| Dolny pasek | dół pola gry, wys. ok. 96 | od lewej: przycisk `HAND 2/2`, awatar demona 84×84 (demon ×3, ramka `scab`), dymek do 700 px (`THE DEMON · CLICK HIM · COUNTER`), przycisk oferty (`FINE PRINT` z paskiem 0:20 / oferta schematu) |
+| Dolny pasek | x 40…1496, y 960…1040: Ręka (44, 974), awatar (264, 962), dymek (368, 966) szer. 700, oferta (1094, 958) | od lewej: przycisk `HAND 2/2`, awatar demona 84×84 (demon ×3, ramka `scab`), dymek do 700 px (`THE DEMON · CLICK HIM · COUNTER`), przycisk oferty (`FINE PRINT` z paskiem 0:20 / oferta schematu) |
 | Okno Ręki | nad przyciskiem `HAND` | `FateCard` 240×344 w slotach (`HandSlot`), 2 na start; pod kartą `CLICK · PLAY NOW` / `GOES TO · THE CHUTE` / `SIGNED WITH · THE DEMON`; toast `NAZWA · PLAYED` |
-| Prawy panel | x 1548…1920 (372), od góry | klepsydra (timer 64) i tempo; żetony efektów (`EffectChip`); pasek `KILLS` (limit 0:15); kafle Krew (z Passą) i Dusze (z Chórem); siatka zasobów 3×2; `THE SCALES`; 6 zakładek-ikon + lista |
+| Prawy panel | (1536, 12) 372×1056, od góry | klepsydra (timer 64) i tempo; żetony efektów (`EffectChip`); pasek `KILLS` (limit 0:15); kafle Krew (z Passą) i Dusze (z Chórem); siatka zasobów 3×2; `THE SCALES`; 6 zakładek-ikon + lista |
 
 ![Piwnica – otwarta Ręka](assets/Ekrany_zrzuty/piwnica_otwarta_reka_klik_w_karte_zagranie.webp)
 
@@ -48,10 +48,10 @@ Makieta: `ScreenDemonCounter.html`. Scena: `scenes/counter/demon_counter.tscn` (
 | Lada | `counter.png` 178×42 ×3 = 534×126, ręce 14×7 ×3, strzałka 7×5 ×3 nad wybranym towarem |
 | Lewa ściana `PAID IN BLOOD` | Upust `BLOODLET` (fiolka), Furia `FURY` (kielich), `HIRE AN EXECUTIONER` 100 Krwi (×1,5), Danina `TRIBUTE`, Kwarc 75 |
 | Prawa ściana `PAID IN SOULS` | Okup `RANSOM`, Łaska `GRACE`, `HIRE A CONFESSOR` 100 Dusz (×1,5), Granat 150 |
-| Lada `PAID IN YEARS` | Pieczęć `SEAL` **5** (D24; makieta pokazuje 8 – do poprawki), `BREAK SHACKLES` 12, `LAST CHANCE` 12 – plakietki z ikoną postaci |
+| Lada `PAID IN YEARS` | Pieczęć `SEAL` **5** (D24; makieta poprawiona 31.10, Q-002), `BREAK SHACKLES` 12, `LAST CHANCE` 12 – plakietki z ikoną postaci |
 | Towary | `item-*.png` ×5 (55–85 px) + plakietka z ceną i ikoną waluty pod każdym; brak środków: cena `alarm`, przycisk `void-2` |
 | Pod ladą | przycisk `BUY` z ceną po kliku; notka „Click anything around the demon…”, uwaga: Onyks i Opal tylko z Alembiku |
-| Prawy panel, zakładka DEMON | skrót cen (`BLOODLET +0:15 · 95`, `RANSOM −5% SAND · 100`, `SEAL 8 YEARS`), `BACK TO THE CELLAR` |
+| Prawy panel, zakładka DEMON | skrót cen (`BLOODLET +0:15 · 95`, `RANSOM −5% SAND · 100`, `SEAL 5 YEARS`), `BACK TO THE CELLAR` |
 
 Komponenty: `PausedBadge`, `DemonSpeech`, `Button`, `Tag`, `CrystalTile`, `ShopItem`, `HourglassHud`. Zgodne z Z6; ceny robocze. Dodać Daninę wg Z7. `WAGER YEARS` (Ruletka o lata) **nie wchodzi** – poza MVP (D9, `POZA_MVP.md` P2).
 

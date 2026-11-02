@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_hud_head",
+ "out": "assets/theme/9p_hud_head.png",
+ "note": "Klepsydra + KILLS w panelu (.cl-hg/.cl-cap): panel, blik ash-light 4, dół ink 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "aaaa",
+   "aaaa",
+   "aaaa",
+   "aaaa",
+   "AAAA",
+   "AAAA",
+   "AAAA",
+   "AAAA",
+   "KKKK",
+   "KKKK",
+   "KKKK",
+   "KKKK"
+  ]
+ ]
+}

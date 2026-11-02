@@ -2,19 +2,19 @@
 
 Właściciel: Kustosz. Aktualizowany po każdym zamkniętym kamieniu/zadaniu. Kamienie i kryteria akceptacji: `docs/kamienie_milowe/` (przegląd: `00_przeglad.md`). Kanon: `docs/DECYZJE.md`.
 
-_Ostatnia aktualizacja: 2026-10-31 (zamknięcie M0)_
+_Ostatnia aktualizacja: 2026-11-02 (zamknięcie M1)_
 
 ## Faza
 
-**M0 zamknięty technicznie** (gałąź `m00-szkielet`, recenzja `recenzje/M0.md`: ZATWIERDZONE Z UWAGAMI, regresja Analityka `m0-pusty` zielona). Czeka na test wizualny autora (AC1, AC2 – patrz „W toku”), potem commit Reżysera i merge do `main` po akceptacji (D34). **Następny kamień: M1 – Klepsydra i HUD** (brief: `briefy/2026-10-31-m01.md`, gałąź `m01-klepsydra`).
+**M0 zrobiony** (testy wizualne AC1–2 autor odłożył „przy okazji” – do sprawdzenia przy teście po M2; gałąź `m00-szkielet`, recenzja `recenzje/M0.md`: ZATWIERDZONE Z UWAGAMI, regresja Analityka `m0-pusty` zielona). Merge do `main` po akceptacji autora (D34). **M1 zrobiony** (gałąź `m01-klepsydra`, recenzja `recenzje/M1.md`: ZATWIERDZONE Z UWAGAMI, regresja Analityka `m1-klepsydra` zielona). **W toku: M2 – Posadzka, Maszyny, Zsyp** (brief: `briefy/2026-11-02-m02.md`, gałąź `m02-posadzka`); **po M2 STOP – test z autorem #1**.
 
 ## Kamienie milowe
 
 | Kamień | Tytuł | Plik | Status | Uwagi |
 | --- | --- | --- | --- | --- |
-| M0 | Szkielet projektu | `kamienie_milowe/M0_szkielet_projektu.md` | **zrobiony (AC 3–9); AC 1–2 czekają na autora** | recenzja `recenzje/M0.md`; harness OK, GUT 38/38 |
-| M1 | Klepsydra i HUD | `kamienie_milowe/M1_klepsydra_i_hud.md` | następny (brief gotowy) | Q-019b, Q-012 §5.1, Q-021 |
-| M2 | Posadzka, Maszyny, Zsyp | `kamienie_milowe/M2_posadzka_maszyny_zsyp.md` | nie rozpoczęty | **test z autorem** |
+| M0 | Szkielet projektu | `kamienie_milowe/M0_szkielet_projektu.md` | **zrobiony (AC 3–9); AC 1–2 do testu przy teście autora po M2** | recenzja `recenzje/M0.md`; harness OK, GUT 38/38 |
+| M1 | Klepsydra i HUD | `kamienie_milowe/M1_klepsydra_i_hud.md` | **zrobiony (AC 1–7, 9; AC8 do obejrzenia przez autora)** | recenzja `recenzje/M1.md`; harness OK, GUT 101/101 |
+| M2 | Posadzka, Maszyny, Zsyp | `kamienie_milowe/M2_posadzka_maszyny_zsyp.md` | **w toku** (brief gotowy) | **test z autorem #1** po M2 |
 | M3 | Śmierć, Blizny, Drzewo Blizn | `kamienie_milowe/M3_smierc_blizny_drzewo_blizn.md` | nie rozpoczęty |  |
 | M4 | Kryształy, części, Lada Demona, Zaplecze | `kamienie_milowe/M4_krysztaly_czesci_lada_zaplecze.md` | nie rozpoczęty |  |
 | M5 | Schematy i 12 Maszyn | `kamienie_milowe/M5_schematy_i_12_maszyn.md` | nie rozpoczęty | **test z autorem** |
@@ -32,16 +32,23 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 
 ## W toku
 
-- **Test wizualny autora (M0 AC1, AC2)** – sondy: `tests/scenes/cellar_aspect_probe.tscn` (F11, zmiana rozmiaru okna, 1440p/4K, „skala całkowita” w `Settings.scale_mode`) i `tests/scenes/cellar_font_probe.tscn` (nagłówek Silkscreen „ŻĄDŁO”, fallback Pixelify). Zrzut 1920×1080 wykonany (recenzent). Nie blokuje startu M1, blokuje merge `m00-szkielet` do `main`.
-- Commit M0 na `m00-szkielet` – Reżyser.
+- **M2 – Posadzka, Maszyny, Zsyp** (gałąź `m02-posadzka`; brief `briefy/2026-11-02-m02.md`). Do obejrzenia przez autora przy teście po M2: M0 AC1–2, **M1 AC8** (`reduce_motion`: brak drgania i migania) i odczucie alarmu (rama, żarówki, klepsydra).
+- Commit M1 na `m01-klepsydra` – Reżyser; merge do `main` po akceptacji autora (D34).
+- **Test wizualny autora (M0 AC1, AC2)** – autor zgodził się 31.10 zrobić „przy okazji później” (następny test po M2) – sondy: `tests/scenes/cellar_aspect_probe.tscn` (F11, zmiana rozmiaru okna, 1440p/4K, „skala całkowita” w `Settings.scale_mode`) i `tests/scenes/cellar_font_probe.tscn` (nagłówek Silkscreen „ŻĄDŁO”, fallback Pixelify). Zrzut 1920×1080 wykonany (recenzent). Nie blokuje M1.
 
 ## Następne
 
-1. **M1 – Klepsydra i HUD** (`briefy/2026-10-31-m01.md`): Mechanik (`Hourglass`, `LifeSystem`, `TutorialSystem`, `DemonSystem`, `EffectSystem`), Projektant (efekty `planned`), Grafik (prawy panel, rama), Animator, Recenzent, Analityk (`m1_klepsydra`).
-2. M2 – Posadzka, Maszyny, Zsyp (**test z autorem**); przed nim Q-002 (rozjazdy w artefakcie: pierścienie D28, Pieczęć D24) i Q-019a (nadpisania definicji z CLI).
+1. **M2 – Posadzka, Maszyny, Zsyp** (`briefy/2026-11-02-m02.md`) – **test z autorem #1**; Q-002 i Q-019a zamknięte.
+2. M3 – Śmierć, Blizny, Drzewo Blizn (Q-029: efekty M3 dla Projektanta/Mechanika).
 
 ## Zrobione
 
+- **2026-10-31 – M1 Klepsydra i HUD** (gałąź `m01-klepsydra`; brief `briefy/2026-10-31-m01.md`; recenzja `recenzje/M1.md`).
+  - Powstało: `Hourglass` pełny (piasek w tickach, pauzy z licznikiem per powód, tempo, `stop_for_ticks` – D54, alarm z histerezą, `kill_bonus` 15 s/min, `sand_out`), `LifeSystem`, `TutorialSystem` + `data/tutorial.json`, `DemonSystem`, `EffectSystem`/`StatLayer` (`stat_mod`, `add_sand_instant`), 16 zdarzeń i akcje `dismiss_speech`/`debug_*` (`API.md`), nadpisania definicji z CLI (Q-019a), bot losowy bez akcji debug (Q-019b), prawy panel HUD, tablica, dymek demona, rama i żarówki alarmu, `LAST CHANCE` (zaślepka), animacje HUD (klepsydra `flow`/`alarm_flow`/`empty`, żarówki, awatar `talk`), F1–F4, selftest harnessu (Q-021).
+  - AC (M1 §13): 1 piasek 3:00, `m:ss`, `1.0 S/S` ✅; 2 F3/`TIME PAUSED` ✅; 3 alarm < 0:30 ✅ (powrót > 0:31 – logika + test); 4 nowe życie, `Again. Life 2.`, `lives_played` ✅ (`LIFE 3` po restarcie – pośrednio, Q-036); 5 pierwsza kwestia raz ✅; 6 F1/F2 ±60 s ✅; 7 headless 3 × 180 s ✅; **8 `reduce_motion` – w kodzie ✅, do obejrzenia przez autora**; 9 testy/harness/regresja/docs ✅.
+  - Harness `all -q`: selftest, dane, grafika (17 tokenów), gd (58 plików), GUT 101/101 (1171 asercji), sym – OK.
+  - Pomiar odniesienia (Analityk, `m1-klepsydra`, `sim/stan_silnika.json`): 5 seedów × 3 życia, determinizm 5/5, życie 180 s, alarm 1/życie, 0 pauz, `sand_changed` 4/s; sweep `hourglass.start_sand` 60–300 liniowy (nachylenie 1,00, R² 1); regresja `m0-pusty` zielona.
+  - Zamknięte prośby: Q-002, Q-012, Q-019, Q-020, Q-021, Q-022, Q-023, Q-024, Q-025, Q-026, Q-027, Q-028, Q-030, Q-031. Nowe/otwarte: Q-034 (Mechanik, M2), Q-035–Q-038 (uwagi recenzenta). Nowe pytania do autora: Q15, Q16 (paski pauzy, kolor `empty`).
 - **2026-10-31 – M0 Szkielet projektu** (gałąź `m00-szkielet`; brief `briefy/2026-10-31-m00.md`; recenzja `recenzje/M0.md`).
   - Powstało: `project.godot` (1920×1080, `canvas_items`, `expand`, Nearest, 10 autoloadów), `Balance` + `data/balance.json`, `GameLoop`, `ScreenRouter`, `GameAPI` (`start_life/end_life/advance/available_actions/decide/snapshot`), `EventBus` + dziennik JSONL, `Rng` (strumienie), `Save` v1, `Settings` (`blood_mode`, `scale_mode`), `Pal` (17 tokenów, `tools/sync_palette.py`), Theme HD + 9-patche (ROBOCZE, D53), `cellar.tscn` (pusta rama), headless runner + `sim_session.gd`, `BotBase`/`BotRandom`, harness 5 części + hook, GUT 38 testów (135 asercji), `tools/art/anim.py`, silnik Analityka (`tools/sim/`, `sim/`), `mechaniki/ARCHITEKTURA|API|symulacja.md`, `docs/balans/LOG.md`.
   - AC (M0 §13): **1 (1920×1080, F11, 1440p/4K, skala całkowita) i 2 („ŻĄDŁO”) – do sprawdzenia przez autora**; 3 headless 2 życia + JSONL ✅; 4 override bez zmian plików ✅; 5 `--meta` + round-trip ✅; 6 GUT, harness, wykrycie wstrzykniętego `randi()` ✅; 7 `Pal` = 17 tokenów, 26 PNG w palecie ✅; 8 regresja `m0-pusty` + `LOG.md` ✅; 9 STAN, KOLEJKA, SLOWNIK, API ✅.
@@ -57,6 +64,9 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 | Data | Zdarzenie |
 | --- | --- |
 | 2026-10-31 | Pivot; M0 zaimplementowany, zrecenzowany i zamknięty technicznie; brief M1; do `PYTANIA_DO_AUTORA.md` dopisano Q13 (Zatrzymana Klepsydra a lata) i Q14 (właściciel `Analityk – plan.md`) |
+| 2026-10-31 | M1 Animator: HUD – klepsydra `flow`/`alarm_flow`/`empty`, żarówki `on`/`alarm_blink`, awatar demona `talk` (SpriteFrames + `UiAnim`), system designu v122; Q-031 zamknięte, Q-032/Q-033 |
+| 2026-11-02 | M1 zamknięty: recenzja ZATWIERDZONE Z UWAGAMI, STAN/KOLEJKA/SLOWNIK, Q15–Q16 do autora, P-019/P-020, brief M2 (`2026-11-02-m02.md`) |
+| 2026-10-31 | M1 Analityk: regresja `m1-klepsydra` **zielona** (5 seedów × 3 życia, determinizm 5/5: życie 180 s, alarm 1/życie, 0 pauz, `sand_changed` 4/s) i `m0-pusty` zielona; sweep `hourglass.start_sand` 60–300 liniowy (nachylenie 1,00, R² 1); nowe metryki pauzy/alarmu/źródeł piasku, `sim/KATALOG.md` Klepsydra → aktywne; Q-034 do Mechanika (przycinanie nadpisań, podwójny dymek po śmierci) |
 
 ## Odzysk ze starego kodu
 
@@ -64,12 +74,10 @@ Zrealizowany w M0 (stary kod usunięty z drzewa, `Rng`, `Save`, `Settings`, GUT,
 
 ## Znane braki
 
-- Efekty `planned`: 0 (`data/effects_catalog.json` ma `effects: []`; pierwsze wpisy w M1). Assety `missing`: 0; `placeholder`: 27, `ok`: 2 (`data/assets.json`).
-- AC1 i AC2 M0 bez oceny człowieka (test autora).
-- `Hourglass` to stub (pauzy bez piasku) – piasek w M1.
-- Bot losowy kończy życie akcją debug `end_life` (`life_length_s` mierzy bota) – Q-019b, przed regresją M1; nadpisania definicji `.tres` z CLI – Q-019a, przed M2.
-- Harness nie ma automatycznego testu własnego (wstrzyknięcie zakazanego wywołania sprawdzone ręcznie) – Q-021.
-- System designu: rozjazdy w artefakcie (RING 60/120, SEAL, sekcja „Pułapki”) – Q-002, przed M2.
+- Efekty `planned`: 3, `implemented`: 2 (`data/effects_catalog.json`; kolejne typy – Q-029). Assety `missing`: 0; `placeholder`: 70, `ok`: 2 (`data/assets.json`).
+- M0 AC1–2 i M1 AC8 (`reduce_motion`, odczucie alarmu) bez oceny człowieka (test autora po M2).
+- Q-034: runner przycina nadpisania poza `min`/`max` statu po cichu; dymek `TUT_FIRST_DEATH` wysyłany drugi raz po śmierci (Mechanik, M2).
+- Uwagi recenzenta M1: `SHAKE_S` w skrypcie (Q-035), napisy na sztywno w `right_panel.gd` (Q-037), `ds_sync` do synchronizacji (Q-038), taśmy `pendulum` do wymiany w M5 (Q-032).
 - Python 3.9.6 zamiast zalecanego 3.10+ – działa (`SETUP.md`).
 - Odstępstwa od planu M0 §5 przyjęte do dokumentacji (Q-016, Q-013): `Run.run_seed`, `load_settings/save_settings`, sygnały z jednym `payload`, `ScreenRouter` w `scripts/main/`, `sim_session.gd`, 9-patche 24/26/22/12 (ROBOCZE), pozycje Piwnicy z makiety v4. Pliki `kamienie_milowe/M0*.md` nie są poprawiane – obowiązuje `API.md`.
-- Otwarte pytania do autora: Q13, Q14 (`PYTANIA_DO_AUTORA.md`).
+- Otwarte pytania do autora: Q15, Q16 (`PYTANIA_DO_AUTORA.md`; propozycje P-019, P-020).

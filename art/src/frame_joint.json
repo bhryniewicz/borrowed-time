@@ -1,0 +1,37 @@
+{
+ "id": "frame_joint",
+ "out": "assets/sprites/ui/frame_joint.png",
+ "note": "makieta .cl-joint 22×22 (×1) (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "K": "ink",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKFFFFFFFFFFFFFFFFKKK",
+   "KKKFFFFFFFFFFFFFFFFKKK",
+   "KKKFFFFFFFFFFFFFFFFKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKffffffffffffffffKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

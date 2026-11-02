@@ -65,7 +65,7 @@ python3 tools/art/anim.py build art/anim/<rzecz>/<id>.json   # taśma PNG + art/
 python3 tools/art/anim.py tres <rzecz>                        # assets/anim/<rzecz>/<rzecz>.tres (SpriteFrames, wszystkie animacje)
 python3 tools/art/anim.py check                               # walidacja źródeł (paleta, klatki, krew w _reduced)
 python3 tools/art/anim_ds.py files <json>...                  # art/previews/<id>_ds.gif + <id>_ds_strip.png dla systemu
-python3 tools/art/anim_ds.py apply <kopia sekcji.md> <json>... [--group "Kat"]   # wpis animacji w sekcji
+python3 tools/art/anim_ds.py apply <plik sekcji.md> <json>... [--part "<nagłówek>"] [--group "Kat"]   # wpis animacji w sekcji
 ```
 
 **Zawsze obejrzyj** `art/previews/<id>_sheet.png` narzędziem Read (klatka uderzenia w czerwonej ramce) i popraw, aż sylwetka czyta się w każdej klatce, narzędzie jest widoczne, ruch ma przygotowanie i powrót, a kadr niczego nie ucina. GIF jest dla autora.
@@ -77,7 +77,7 @@ python3 tools/art/anim_ds.py apply <kopia sekcji.md> <json>... [--group "Kat"]  
 3. **Taśmy Maszyn:** jedna taśma → dwie animacje `idle` (klatka 0) i `work` (1…n) – pole np. `"split": {"idle": [0, 0], "work": [1, n]}` w `tres`.
 4. **Metadane:** `tres` dopisuje `hit_frame` do meta animacji; `build` dopisuje/aktualizuje wpis w **`data/assets.json`** zamiast `art/manifest.json` (także w `ds_sync.py`: lista skanowanych plików i kategorie).
 5. **Podglądy:** GIF na tle `panel`, skala wg rzeczy (Maszyny ×3, postacie i karty ×2, zębatki ×5–×9), start od spoczynku 0,5 s.
-6. **`anim_ds.py apply`:** w systemie nie ma już `project/Animacje.md` – parametr pliku sekcji (`project/02-Pulapki.md`, `03-Pomocnicy.md`, `04-Koperty-i-karty.md`, `01-6-Ekrany-Perki-w-grze.md`) i nagłówka części, w której podmienia wpis.
+6. ~~**`anim_ds.py apply`:** parametr pliku sekcji i nagłówka części~~ – zrobione (Q-020): pierwszy argument = dowolny plik sekcji, `--part "<tekst nagłówka>"` = część (`##`/`###`), na której końcu dopisuje wpis.
 
 Sprawdzenie pipeline'u (M0): taśmy `docs/grafika/assets/Animations/machine/*.png` → `art/anim/machine/*.json` (import) → `assets/anim/machine/machine.tres` (8 animacji: `gear_16_flesh`, `gear_16_ash`, `gear_24_ash`, `gear_32_panel`, `gear_48_panel`, `node_owned`, `node_next`, `hub`; fps z `05_animacje.md` §8) → `scenes/game/anim_probe.tscn` ×3; format opisany w `docs/grafika/animacje.md`.
 
@@ -97,7 +97,7 @@ Link: https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K (rejestr `docs/grafika/D
 | --- | --- | --- |
 | Components | wszystko **statycznie** (klatka 0) | grafik |
 | grupa zasobów **Animations** (`project/assets/Animations/<folder>/`) | para na animację: GIF podglądu (tło `panel`, powiększony) + taśma PNG skala 1; README z jednym zdaniem na folder | **Ty** |
-| opisy animacji w sekcjach: **Pułapki** (`02-Pulapki.md`, Maszyny), **Pomocnicy** (`03-Pomocnicy.md`), **Koperty i karty** (`04-Koperty-i-karty.md`), **Ekrany · Perki w grze** (zębatki) | tabela i taśma klatek przy danej rzeczy | **Ty** – tylko części o ruchu; reszta sekcji należy do grafika |
+| opisy animacji w sekcjach: **Maszyny** (`02-Pulapki.md` – plik ma starą nazwę, sekcja nazywa się „Maszyny”), **Pomocnicy** (`03-Pomocnicy.md`), **Koperty i karty** (`04-Koperty-i-karty.md`), **Ekrany · Perki w grze** (zębatki) | tabela i taśma klatek przy danej rzeczy | **Ty** – tylko części o ruchu; reszta sekcji należy do grafika |
 
 Osobnej sekcji `Animacje.md` obecnie nie ma (stan 31.10). Animacji nigdy nie dodajesz jako komponentu i nie zmieniasz komponentów, `bundle.js`, `index.d.ts` ani ekranów. Ruchomy podgląd komponentu → prośba do grafika.
 
@@ -106,7 +106,7 @@ Osobnej sekcji `Animacje.md` obecnie nie ma (stan 31.10). Animacji nigdy nie dod
 1. `python3 tools/art/ds_sync.py status --scope anim`.
 2. `python3 tools/art/anim_ds.py files art/anim/<rzecz>/<id>.json …` → `art/previews/<id>_ds.gif` + taśma `assets/anim/<rzecz>/<id>.png`. **Obejrzyj** `art/previews/<id>_ds_strip.png`.
 3. Odczyt plików jednym wywołaniem (`paths`): `project/design-system.json`, sekcja, której dotyczy zmiana, `project/assets/Animations/README.md`; kopia sekcji do scratchpadu `<dir>/project/<sekcja>.md`. **Przed publikacją jeden odczyt całego artefaktu (`action: "read"` tylko z `url`, bez `path`/`paths`)** – bez niego publikacja zostanie odrzucona.
-4. `anim_ds.py apply <dir>/project/<sekcja>.md <json>…` – podmienia wpis animacji albo dopisuje go przy jej rzeczy. Ostrzeżenie o rozmiarze (> 180 KB) → przenieś część do nowej sekcji `<sekcja>-<rzecz>.md` z jednym zdaniem odsyłającym.
+4. `anim_ds.py apply <dir>/project/<sekcja>.md <json>… --part "<nagłówek rzeczy>"` (np. `02-Pulapki.md --part "Wyrok"`, `03-Pomocnicy.md --part "Kat"`) – podmienia istniejący wpis animacji w całym pliku albo dopisuje go na końcu części, której nagłówek `##`/`###` zawiera ten tekst (brak nagłówka → błąd, nic nie zapisuje). Bez `--part` – część „## … `<rzecz>/`” albo nowa przed „## Dodawanie animacji”/na końcu pliku. Ostrzeżenie o rozmiarze (> 180 KB) → przenieś część do nowej sekcji `<sekcja>-<rzecz>.md` z jednym zdaniem odsyłającym.
 5. Zasoby: `Artifact` `publish` z `url`, `asset: true`, `file_paths` (GIF + PNG). W indeksie `assetGroups.Animations.files` dopisz/podmień rekordy `<folder>/<id>.gif` i `<folder>/<id>.png` (`name` = klucz, `blob` = id z wyniku, `size`, `type`) i klucze parami w `order`. Nowy folder → jedno zdanie w README grupy. Starych blobów nie usuwasz.
 6. Jedna publikacja: `root` = `<dir>`, `files` = zmienione sekcje (+ README), `file_path` = indeks odczytany ponownie tuż przed publikacją, zmienione tylko rekordy Animations i `lastChange` = `{"by": "Barti", "at": <teraz>, "via": "Claude Code · animator", "note": "…"}`.
 7. `python3 tools/art/ds_sync.py snapshot --scope anim --note "<co>"` i aktualizacja `docs/grafika/05_animacje.md` przez prośbę do grafika (plik jego) – nowe liczby klatek/fps.

@@ -1,6 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
+[ext_resource type="Script" path="res://scripts/ui/cellar_frame.gd" id="2_frame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/plaque.tscn" id="3_plaque"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/right_panel.tscn" id="4_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/demon_speech.tscn" id="5_speech"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/last_chance_button.tscn" id="6_lc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/paused_badge.tscn" id="7_badge"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -45,6 +51,18 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"PanelFrame"
 
+[node name="FrameDeco" type="Control" parent="PlayField" node_paths=PackedStringArray("frame_panel", "plaque")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_frame")
+frame_panel = NodePath("../Frame")
+plaque = NodePath("../Plaque")
+
 [node name="Field" type="Panel" parent="PlayField"]
 layout_mode = 1
 anchors_preset = 15
@@ -73,29 +91,50 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="Plaque" type="PanelContainer" parent="PlayField"]
+[node name="DemonSpeech" parent="PlayField/BottomBar" instance=ExtResource("5_speech")]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 2.0
+offset_right = 1028.0
+offset_bottom = 86.0
+
+[node name="LastChance" parent="PlayField" instance=ExtResource("6_lc")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -490.0
+offset_top = -216.0
+offset_right = -50.0
+offset_bottom = -130.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PausedBadge" parent="PlayField" instance=ExtResource("7_badge")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -310.0
+offset_left = 16.0
+offset_top = 90.0
+offset_right = 16.0
+offset_bottom = 90.0
+grow_horizontal = 2
+
+[node name="Plaque" parent="PlayField" instance=ExtResource("3_plaque")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -306.0
 offset_top = 4.0
-offset_right = 310.0
+offset_right = 314.0
 offset_bottom = 80.0
 grow_horizontal = 2
-mouse_filter = 2
-theme_type_variation = &"PanelPlaque"
 
-[node name="PlaqueLabel" type="Label" parent="PlayField/Plaque"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"LabelPlaque"
-text = "HUD_PLAQUE_DEFAULT"
-horizontal_alignment = 1
-vertical_alignment = 1
-uppercase = true
-
-[node name="RightPanel" type="PanelContainer" parent="."]
+[node name="RightPanel" parent="." instance=ExtResource("4_panel")]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -107,15 +146,3 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 2
-mouse_filter = 1
-
-[node name="VBox" type="VBoxContainer" parent="RightPanel"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="SandHeader" type="Label" parent="RightPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"LabelTitle"
-text = "HUD_SAND"
-uppercase = true

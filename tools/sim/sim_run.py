@@ -95,7 +95,7 @@ def api_contract():
             if line.startswith("## "):
                 section = line[3:5]
                 continue
-            m = re.match(r"^\| `([a-z_0-9]+)` \|", line)
+            m = re.match(r"^\| `([a-z_0-9]+)`", line)  # także „`debug_end_life` (M0: `end_life`)”
             if not m:
                 continue
             if section == "2." and m.group(1) not in actions:
@@ -173,12 +173,12 @@ def resolve_meta(sc):
 
 def override_variants(sc):
     """Iloczyn kartezjański nadpisań: {ścieżka: [wartości]} → lista słowników."""
+    # Klucz z '/' (`kat/id.pole`) = definicja .tres → runner przekazuje do DB.try_override_def
+    # (M1, Q-019a; ścisłe – nieznana kategoria/id/pole = kod 2 = alarm).
+    if sc.get("warianty"):
+        # jawna lista wariantów (bez iloczynu) – np. brzegi kilku dźwigni naraz; {} = baza
+        return [dict(v or {}) for v in sc["warianty"]]
     ov = sc.get("nadpisania") or {}
-    for key in ov:
-        if "/" in key:
-            # Runner M0 nie ma CLI dla DB.override_def – prośba Q-019 do Mechanika.
-            raise SystemExit("nadpisanie definicji `%s` nie jest jeszcze możliwe z CLI runnera "
-                             "(KOLEJKA Q-019) – element nie do zmierzenia" % key)
     keys = sorted(ov)
     lists = [ov[k] if isinstance(ov[k], list) else [ov[k]] for k in keys]
     return [dict(zip(keys, combo)) for combo in itertools.product(*lists)] if keys else [{}]
@@ -218,6 +218,7 @@ def build_runs(sc, mode):
                     "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 1)),
                     "meta_label": meta_label, "meta_path": meta_path,
                     "max_ticks": sc.get("max_ticks"),
+                    "allow_debug": bool(sc.get("pozwol_debug", False)),
                 })
     return runs
 
@@ -233,6 +234,8 @@ def run_one(r, godot, ev_dir):
            "--seed=%d" % r["seed"], "--lives=%d" % r["lives"], "--bot=%s" % BOT_IDS[r["bot"]],
            "--log-events=%s" % log_path, "--meta=%s" % r["meta_path"],
            "--character=%s" % r["character"], "--circle=%d" % r["circle"]]
+    if r.get("allow_debug"):
+        cmd.append("--allow-debug")
     if r.get("max_ticks"):
         cmd.append("--max-ticks=%d" % int(r["max_ticks"]))
     for k, v in sorted(r["overrides"].items()):
@@ -301,9 +304,10 @@ def analyse(results, wanted):
         for i, ls in enumerate(res["summary"].get("lives", [])):
             life_no = int(ls.get("life", i + 1))
             lrow = {k: res[k] for k in ("variant", "character", "bot", "seed")}
-            lrow.update({"life": life_no, "life_seed": ls.get("seed"), "reason": ls.get("reason")})
+            lrow.update({"life": life_no, "life_seed": ls.get("seed"), "reason": ls.get("reason"),
+                         "_ov": tuple(sorted(res["overrides"].items()))})
             for name, fn in metrics.LIFE_METRICS.items():
-                lrow[name] = fn(by_life.get(life_no, []), ls)
+                lrow.update(metrics.expand(name, fn(by_life.get(life_no, []), ls)))
             life_rows.append(lrow)
             if lrow.get("actions_rejected"):
                 alarms.append("ODRZUCONE AKCJE BOTA (%d): %s życie %d" % (lrow["actions_rejected"], tag, life_no))
@@ -344,11 +348,19 @@ def analyse(results, wanted):
 
     # agregaty per wariant × postać × bot
     aggs = {}
+    # metryki słownikowe: brak klucza (np. źródło piasku, którego w tym życiu nie było) = 0
+    dict_cols = sorted({c for r in life_rows for c in r
+                        if "." in c and c.split(".", 1)[0] in metrics.LIFE_METRICS})
+    for r in life_rows:
+        for c in dict_cols:
+            r.setdefault(c, 0.0)
+    id_cols = ("variant", "character", "bot", "seed", "life", "life_seed", "reason", "_ov")
     for lrow in life_rows:
         g = "%s | %s | %s" % (lrow["variant"], lrow["character"], lrow["bot"])
         aggs.setdefault(g, {})
-        for name in metrics.LIFE_METRICS:
-            aggs[g].setdefault(name, []).append(lrow[name])
+        for col, v in lrow.items():
+            if col not in id_cols:
+                aggs[g].setdefault(col, []).append(v)
     for srow in sess_rows:
         if srow["rep"]:
             continue
@@ -360,12 +372,103 @@ def analyse(results, wanted):
     return life_rows, sess_rows, alarms, notes, checks, agg_out
 
 
+# Cele D7 (skill `balans`; od M13 sim/cele.yaml): numer życia → zakres life_length_s. Tylko logowane.
+CELE_D7_LIFE = {1: ("life_1_s", 180, 240), 5: ("life_5_s", 360, 480), 10: ("life_10_s", 600, 900)}
+
+
+def expand_wanted(wanted, aggs):
+    """Nazwy metryk ze scenariusza → kolumny (metryka słownikowa → wszystkie `nazwa.klucz`)."""
+    present = []
+    for ms in aggs.values():
+        for c in ms:
+            if c not in present:
+                present.append(c)
+    out = []
+    for m in wanted:
+        cols = [c for c in present if c == m or c.startswith(m + ".")]
+        cols = sorted(cols, key=lambda c: (c != m, not c.endswith(".total"), c))
+        out += [c for c in (cols or [m]) if c not in out]
+    return out
+
+
+def _fit(xs, ys):
+    """Najmniejsze kwadraty y = a·x + b; zwraca (a, b, r2)."""
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    syy = sum((y - my) ** 2 for y in ys)
+    a = sxy / sxx if sxx else 0.0
+    b = my - a * mx
+    r2 = (sxy * sxy / (sxx * syy)) if sxx and syy else 1.0
+    return a, b, r2
+
+
+def scenario_checks(sc, life_rows):
+    """Kontrole ze scenariusza (sim/KATALOG.md): `kontrole` (zakres metryki na każde życie → alarm),
+    `liniowosc` (metryka vs wartość nadpisania → alarm), `cele` (D7 – tylko uwaga)."""
+    alarms, notes, info = [], [], []
+    for k in sc.get("kontrole") or []:
+        m, lo, hi = k["metryka"], k["zakres"][0], k["zakres"][1]
+        bad, n, none = [], 0, 0
+        for r in life_rows:
+            if m not in r:
+                continue
+            v = r[m]
+            if v is None:
+                none += 1
+                if k.get("wymagana", True):
+                    bad.append((r, None))
+                continue
+            n += 1
+            if not (lo <= v <= hi):
+                bad.append((r, v))
+        if n == 0 and none == 0:
+            alarms.append("KONTROLA %s: brak metryki w danych" % m)
+            continue
+        info.append("%s ∈ [%s, %s]: %d/%d żyć OK" % (m, lo, hi, n + none - len(bad), n + none))
+        for r, v in bad[:5]:
+            alarms.append("%s: %s = %s poza [%s, %s] (%s, seed %s, życie %s)%s" % (
+                k.get("nazwa", "KONTROLA"), m, "brak" if v is None else metrics.fmt_num(v), lo, hi,
+                r["variant"], r["seed"], r["life"], " – " + k["opis"] if k.get("opis") else ""))
+        if len(bad) > 5:
+            alarms.append("… i %d kolejnych naruszeń %s" % (len(bad) - 5, m))
+    lin = sc.get("liniowosc")
+    if lin:
+        key, m = lin["nadpisanie"], lin["metryka"]
+        pts = [(float(dict(r["_ov"])[key]), float(r[m])) for r in life_rows
+               if r.get(m) is not None and key in dict(r["_ov"])]
+        if len(pts) < 2:
+            alarms.append("LINIOWOŚĆ %s: za mało punktów" % m)
+        else:
+            a, b, r2 = _fit([p[0] for p in pts], [p[1] for p in pts])
+            lo, hi = lin.get("nachylenie", [0.0, float("inf")])
+            info.append("liniowość %s vs %s: nachylenie %.4f, wyraz wolny %.2f, R² %.5f (%d punktów)" % (
+                m, key, a, b, r2, len(pts)))
+            if not (lo <= a <= hi) or r2 < lin.get("r2_min", 0.0):
+                alarms.append("LINIOWOŚĆ %s vs %s: nachylenie %.4f (cel %s–%s), R² %.5f (min %s)" % (
+                    m, key, a, lo, hi, r2, lin.get("r2_min", 0.0)))
+    if "life_length_s" in (sc.get("cele") or []):
+        groups = sorted({(r["variant"], r["bot"]) for r in life_rows})
+        for life_no, (cel, lo, hi) in sorted(CELE_D7_LIFE.items()):
+            for var, bot in groups:
+                vals = sorted(r["life_length_s"] for r in life_rows if r["life"] == life_no
+                              and (r["variant"], r["bot"]) == (var, bot) and r.get("life_length_s") is not None)
+                if not vals:
+                    continue
+                out = sum(1 for v in vals if not lo <= v <= hi)
+                notes.append("cel D7 %s [%d–%d] s · %s · %s: mediana %s, poza celem %d/%d (tylko logowane)" % (
+                    cel, lo, hi, var, bot, metrics.fmt_num(metrics.aggregate(vals)["median"]), out, len(vals)))
+    return alarms, notes, info
+
+
 def previous_result(name, current_dir):
     if not os.path.isdir(RESULTS):
         return None, None
-    cands = sorted(d for d in os.listdir(RESULTS)
-                   if re.match(r"^\d{4}-\d{2}-\d{2}(-\d+)?-" + re.escape(name) + "$", d)
-                   and os.path.join(RESULTS, d) != current_dir)
+    pat = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-(\d+))?-" + re.escape(name) + "$")
+    cands = sorted((d for d in os.listdir(RESULTS)
+                    if pat.match(d) and os.path.join(RESULTS, d) != current_dir),
+                   key=lambda d: (pat.match(d).group(1), int(pat.match(d).group(2) or 1)))
     for d in reversed(cands):
         p = os.path.join(RESULTS, d, "wynik.json")
         if os.path.exists(p):
@@ -378,7 +481,11 @@ def write_csv(path, rows):
     if not rows:
         open(path, "w").close()
         return
-    cols = list(rows[0].keys())
+    cols = []
+    for r in rows:  # unia kolumn (metryki słownikowe mają różne klucze w różnych życiach)
+        for k in r:
+            if k not in cols:
+                cols.append(k)
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
@@ -396,6 +503,7 @@ def main(argv=None):
     ap.add_argument("--estimate", action="store_true", help="zmierz 3 sesje i podaj szacunek czasu")
     ap.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
     ap.add_argument("--no-compare", action="store_true")
+    ap.add_argument("--nadpisz", action="store_true", help="nadpisz dzisiejszy wynik tej nazwy zamiast <data>-<n>-")
     ap.add_argument("--stan", action="store_true", help="porównaj grę z sim/stan_silnika.json")
     ap.add_argument("--zapisz", action="store_true", help="z --stan: zapisz bieżący odcisk")
     a = ap.parse_args(argv)
@@ -415,6 +523,11 @@ def main(argv=None):
 
     stamp = datetime.date.today().isoformat()
     out_dir = os.path.join(RESULTS, "%s-%s" % (stamp, sc["nazwa"]))
+    if not a.estimate and not a.nadpisz:
+        n = 2  # starych wyników nie kasujemy: kolejny przebieg tego dnia → <data>-<n>-<nazwa>
+        while os.path.isdir(out_dir):
+            out_dir = os.path.join(RESULTS, "%s-%d-%s" % (stamp, n, sc["nazwa"]))
+            n += 1
     ev_dir = os.path.join(out_dir, "zdarzenia")
     if a.estimate:
         ev_dir = os.path.join(out_dir + "-szacunek", "zdarzenia")
@@ -447,6 +560,12 @@ def main(argv=None):
     elapsed = time.time() - t_start
 
     life_rows, sess_rows, alarms, notes, checks, aggs = analyse(results, wanted)
+    sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows)
+    alarms += sc_alarms
+    notes += sc_notes
+    wanted = expand_wanted(wanted, aggs)
+    for r in life_rows:
+        r.pop("_ov", None)
     if data_hashes() != hashes_before:
         alarms.append("PLIKI data/ ZMIENIŁY SIĘ W TRAKCIE SYMULACJI (nadpisania mają być tylko w pamięci)")
 
@@ -457,7 +576,8 @@ def main(argv=None):
     wynik = {"nazwa": sc["nazwa"], "data": stamp, "tryb": mode, "commit": fp["commit"],
              "dirty": fp["dirty"], "przebiegi": len(runs), "procesy": jobs,
              "czas_s": round(elapsed, 2), "seedy": sorted({r["seed"] for r in runs}),
-             "agregaty": aggs, "kontrole": checks, "alarmy": alarms, "uwagi": notes,
+             "agregaty": aggs, "kontrole": checks, "kontrole_scenariusza": sc_info,
+             "alarmy": alarms, "uwagi": notes,
              "werdykt": "PRZECHODZI" if not alarms else "ALARM"}
     with open(os.path.join(out_dir, "wynik.json"), "w", encoding="utf-8") as fh:
         json.dump(wynik, fh, indent=2, ensure_ascii=False)
@@ -498,6 +618,7 @@ def render_console(sc, w, wanted, prev_name, prev):
     k = w["kontrole"]
     lines.append("kontrole: determinizm %d par, grupy seedów %d, duplikaty surowe %d, duplikaty treści %d" % (
         k["determinism_pairs"], k["seed_groups"], k["seed_raw_duplicates"], k["seed_content_duplicates"]))
+    lines += ["kontrola: " + x for x in w.get("kontrole_scenariusza", [])]
     lines += ["ALARM " + x for x in w["alarmy"]] or ["alarmy: –"]
     lines += ["uwaga: " + x for x in w["uwagi"]]
     lines.append("porównanie: %s" % (prev_name or "brak poprzedniego wyniku"))
@@ -527,8 +648,9 @@ def render_summary(sc, w, wanted, prev_name, prev):
     k = w["kontrole"]
     out += ["- Determinizm (ten sam seed dwa razy → identyczny dziennik bajt w bajt): %d par sprawdzonych" % k["determinism_pairs"],
             "- Różne seedy → różne dzienniki (surowo): %d grup, duplikatów %d" % (k["seed_groups"], k["seed_raw_duplicates"]),
-            "- Różne seedy → różny przebieg (bez pól `seed`): duplikatów %d" % k["seed_content_duplicates"],
-            "", "## Alarmy", ""]
+            "- Różne seedy → różny przebieg (bez pól `seed`): duplikatów %d" % k["seed_content_duplicates"]]
+    out += ["- " + x for x in w.get("kontrole_scenariusza", [])]
+    out += ["", "## Alarmy", ""]
     out += ["- " + x for x in w["alarmy"]] or ["- brak"]
     if w["uwagi"]:
         out += ["", "## Uwagi", ""] + ["- " + x for x in w["uwagi"]]

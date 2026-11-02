@@ -1,0 +1,34 @@
+{
+ "id": "icon_key",
+ "out": "assets/sprites/ui/icon_key.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "R": "alarm",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".....VVVVVV.....",
+   "....VBBbbbbV....",
+   "...VBbVVVVbFV...",
+   "...VbVVRRVVFV...",
+   "...VbVRRrRVFV...",
+   "...VbVVrrVVFV...",
+   "...VFbVVVVbFV...",
+   "....VFFbbFFV....",
+   ".....VVbFVV.....",
+   "......VbFV......",
+   "......VbFV......",
+   "......VbFVVVV...",
+   "......VbFFFFV...",
+   "......VbFVVVV...",
+   "......VbFFFV....",
+   "......VVVVV....."
+  ]
+ ]
+}

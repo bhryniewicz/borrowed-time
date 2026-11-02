@@ -33,7 +33,7 @@ Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po pr
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Sand Reserve** | Każde życie zaczyna się z +0:30 piasku | 4 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
 | II | **Slow Grains** | Piasek sypie się 5% wolniej | 8 | `mult sand_rate_mult 0.95` | `slow_grains` | `icon_perk_slow_grains` |
-| III ★ | **Borrowed Minute** | Raz na życie: gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00 | 16 | `once_per_life sand_reached_zero → instant sand +60` | `borrowed_minute` | `icon_perk_borrowed_minute` |
+| III ★ | **Borrowed Minute** | Raz na życie: gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00 | 16 | `extra_life_minute_once` 60 (P M3; hak `LifeSystem.before_death`) | `borrowed_minute` | `icon_perk_borrowed_minute` |
 | IV | **Deep Reserve** | +1:00 piasku na start (sumuje się z Sand Reserve: razem 4:30) | 24 | `add start_sand +60` | `deep_reserve` | `icon_perk_deep_reserve` |
 
 Uwagi: Slow Grains **nie** liczy się do limitu Okupu/Cichego Piasku (`sand_slow_cap_pct` 15% dotyczy tylko zakupów w życiu). Borrowed Minute odpala się **przed** przyciskiem Ostatniej Szansy (za 12 lat) – najpierw darmowa minuta, dopiero przy drugim zerze Ostatnia Szansa.
@@ -116,7 +116,7 @@ Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine
 
 | Nazwa EN | Gałęzie (wymaga) | Efekt | Cena (zawsze) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Pact of Hours** | Klepsydra + Maszyny + Kreślarz (`deep_reserve`, `careful_hands`, `cheaper_ink`) | Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s; cykle Maszyn −15% | Każde życie zaczyna się z 1:00 piasku mniej | 60 | `trigger victim_killed{first_for_machine} → Hourglass.push_pause("pact_hours", 15)`; `mult machine_cycle_mult 0.85`; cena: `add start_sand −60` | `pact_of_hours` | `icon_perk_pact_of_hours` |
+| **Pact of Hours** | Klepsydra + Maszyny + Kreślarz (`deep_reserve`, `careful_hands`, `cheaper_ink`) | Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s; cykle Maszyn −15% | Każde życie zaczyna się z 1:00 piasku mniej | 60 | `event_hook victim_killed{first_for_machine} → stop_sand_timed 15` (zatrzymanie, nie pauza – D54); `mult machine_cycle_mult 0.85`; cena: `add start_sand −60` | `pact_of_hours` | `icon_perk_pact_of_hours` |
 | **Pact of Flesh** | Kreślarz + Ofiary + Pomocnicy (`cheaper_ink`, `open_door`, `third_hand`) | Każde zabójstwo daje też **+5 Dusz**, każde ocalenie **+5 Krwi** (D20, wielokrotności 5); fale 20% szybciej | Piasek sypie się 10% szybciej | 60 | `trigger victim_killed → instant souls +5`; `trigger victim_spared → instant blood +5`; `mult wave_interval_mult 0.8`; cena: `mult sand_rate_mult 1.10` | `pact_of_flesh` | `icon_perk_pact_of_flesh` |
 | **Pact of the Flock** | Pomocnicy + Hazard + Klepsydra (`third_hand`, `wax_seal`, `deep_reserve`) | Każde życie zaczyna się z pomocnikiem (Kat albo Spowiednik, wybór przed życiem); szansa na Ocalonego ×1,5 | Koperty za Krew +25%; 1 pierścień mniej | 60 | `set start_helper_class`; `mult survivor_chance_mult 1.5`; cena: `mult envelope_price_blood_mult 1.25`, `add rings_start −1` | `pact_of_the_flock` | `icon_perk_pact_of_the_flock` |
 

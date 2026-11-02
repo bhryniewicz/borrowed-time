@@ -1,5 +1,73 @@
 {
   "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md.",
-  "_schema": {"id": "string", "kind": "stat_mod|instant|event_hook|flag", "params": [], "status": "planned|implemented", "owner": "system", "milestone": "M?", "note": ""},
-  "effects": []
+  "_schema": {
+    "id": "string",
+    "kind": "stat_mod|instant|event_hook|flag",
+    "params": [],
+    "status": "planned|implemented",
+    "owner": "system",
+    "milestone": "M?",
+    "note": ""
+  },
+  "effects": [
+    {
+      "id": "stat_mod",
+      "kind": "stat_mod",
+      "params": [
+        "stat",
+        "op",
+        "value",
+        "duration_s?"
+      ],
+      "status": "implemented",
+      "owner": "effect",
+      "milestone": "M1",
+      "note": "op: add | mult (odchylenie od 1 sumowane – perki/00 §5.3) | layer (mnożnik warstwowy). Bez duration_s = do końca życia (perki/00 §5.1 'add'/'mult'); z duration_s = 'timed' – licznik stoi w pauzie (E6), to samo źródło+stat odświeża. charges – planned M8. Test: tests/unit/test_effect_system.gd"
+    },
+    {
+      "id": "add_sand_instant",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "hourglass",
+      "milestone": "M1",
+      "note": "value w s: > 0 → Hourglass.add_sand(źródło), < 0 → Hourglass.remove_sand(źródło 'curse', floor curse_floor_s – E2). Alias perki/00 §5.1 'instant' resource=sand. Test: test_effect_system.gd"
+    },
+    {
+      "id": "sand_rate_mult_timed",
+      "kind": "stat_mod",
+      "params": [
+        "value",
+        "duration_s"
+      ],
+      "status": "planned",
+      "owner": "hourglass",
+      "milestone": "M8",
+      "note": "Pośpiech ×2 przez 15 s, Klatka Wstydu −20% przez 10 s; skrót stat_mod{stat:sand_rate_mult, op:mult, duration_s} – może zostać aliasem"
+    },
+    {
+      "id": "stop_sand_timed",
+      "kind": "instant",
+      "params": [
+        "duration_s"
+      ],
+      "status": "planned",
+      "owner": "hourglass",
+      "milestone": "M8",
+      "note": "Zatrzymana Klepsydra 45 s → Hourglass.stop_for_ticks (już jest, M1). To NIE pauza: Maszyny i fale pracują, Lata stoją (D54)"
+    },
+    {
+      "id": "extra_life_minute_once",
+      "kind": "event_hook",
+      "params": [
+        "value"
+      ],
+      "status": "planned",
+      "owner": "life",
+      "milestone": "M3",
+      "note": "Borrowed Minute: przy 0 piasku +value s raz na życie (mechaniki/01 §2.7); hak LifeSystem.before_death() istnieje od M1"
+    }
+  ]
 }

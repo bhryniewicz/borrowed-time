@@ -91,3 +91,37 @@ func test_tick_1s_only_verbose() -> void:
 	EventBus.verbose = false
 	EventBus.disable_log()
 	assert_eq(EventLog.count(EventLog.read(LOG_A), "tick_1s"), 3)
+
+
+func test_random_bot_dies_at_start_sand() -> void:
+	EventBus.enable_log(LOG_A)
+	GameAPI.max_ticks = 0
+	var bot := BotRandom.new(5)
+	GameAPI.start_life({"seed": 5})
+	while Run.is_alive:
+		GameAPI.advance(DB.balance.s_to_ticks(1.0))
+		if Run.is_alive:
+			bot.step()
+	EventBus.disable_log()
+	var summary := GameAPI.last_summary
+	assert_eq(summary["reason"], "sand_out")
+	assert_between(float(summary["seconds"]), 179.0, 181.0)
+	var lines := EventLog.read(LOG_A)
+	assert_eq(EventLog.count(lines, "alarm_started"), 1)
+	assert_eq(EventLog.count(lines, "sand_out"), 1)
+	var flow: Array = lines.filter(func(l: Dictionary) -> bool:
+		return l["e"] == "sand_changed" and l["p"]["reason"] == "flow")
+	assert_eq(flow.size(), 180 * 4, "sand_changed co 0,25 s")
+	for i in range(1, flow.size()):
+		assert_eq(int(flow[i]["t"]) - int(flow[i - 1]["t"]), DB.balance.s_to_ticks(0.25))
+	for l in lines:
+		if l["e"] == "action":
+			assert_false(String(l["p"]["id"]).begins_with("debug_"), "bot losowy bez akcji debug")
+
+
+func test_override_start_sand_changes_length() -> void:
+	GameAPI.max_ticks = 0
+	GameAPI.start_life({"seed": 1, "overrides": {"hourglass.start_sand": 120}})
+	GameAPI.advance(DB.balance.s_to_ticks(300.0))
+	assert_almost_eq(float(GameAPI.last_summary["seconds"]), 120.0, 0.05)
+	DB.reload()

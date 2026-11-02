@@ -144,6 +144,9 @@ html,body{margin:0;background:var(--void);}
 .cl-handpop .hd span{font-size:16px;color:var(--flesh);}
 .cl-handpop .row{display:flex;gap:14px;align-items:flex-start;}
 .cl-fpo{position:absolute;left:150px;top:214px;z-index:131;}
+/* M1 (31.10.2026, gra): Ostatnia Szansa w alarmie – prawy dolny rog pola nad dolnym paskiem; pauza – tlo klepsydry w paski */
+.cl-lc{position:absolute;left:1018px;top:836px;z-index:6;}
+.cl-hg.paused{background:repeating-linear-gradient(45deg,var(--void) 0 18px,var(--pause-stripe) 18px 36px);}
 .cl-handpop .empty{width:192px;height:288px;border:3px dashed var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;color:var(--flesh-dark);}
 /* ===== wspolne: ekrany nalozone na pole gry (Lada Demona, Zaplecze) ===== */
 .ov{position:absolute;z-index:120;left:60px;top:60px;width:1416px;height:960px;box-sizing:content-box;border:4px solid var(--ink);margin:-4px 0 0 -4px;overflow:hidden;}
@@ -584,17 +587,17 @@ var FAMC={verdict:'var(--blood)',penance:'var(--bone-shade)',trial:'var(--flesh)
 var FAML={verdict:'VERDICT',penance:'PENANCE',trial:'TRIAL'};
 /* ceny v3 (wielokrotnosci 5, druga waluta ok. 20%): tier II = 75 + 15, II/2 Gniazda = 125 + 25, III = 250 + 50; Proba po polowie */
 var LIST=[
- {sprite:'sandCageHd',name:'SAND CAGE',family:'verdict',tier:1,slots:1,owned:2,cost:{sand:'0:15',scrap:2}},
- {sprite:'ironMaidenHd',name:'IRON MAIDEN',family:'verdict',tier:2,slots:1,owned:1,cost:{sand:'0:25',blood:75,souls:15,scrap:3}},
- {sprite:'acidVatHd',name:'ACID VAT',family:'verdict',tier:2,slots:2,owned:1,cost:{sand:'0:40',blood:125,souls:25,scrap:4,mechanism:1}},
+ {sprite:'sandCageHd',name:'SAND CAGE',family:'verdict',tier:1,slots:1,owned:2,cost:{sand:'0:15'}},
+ {sprite:'ironMaidenHd',name:'IRON MAIDEN',family:'verdict',tier:2,slots:1,owned:1,cost:{blood:75,souls:15,scrap:3}},
+ {sprite:'acidVatHd',name:'ACID VAT',family:'verdict',tier:2,slots:2,owned:1,cost:{blood:125,souls:25,scrap:6}},
  {sprite:'rackHd',name:'THE RACK',family:'verdict',tier:3,slots:4,owned:0,locked:'NO SCHEMATIC YET'},
- {sprite:'glassPathHd',name:'GLASS PATH',family:'penance',tier:1,slots:1,owned:2,cost:{sand:'0:20',scrap:2}},
- {sprite:'needleChairHd',name:'NEEDLE CHAIR',family:'penance',tier:2,slots:1,owned:1,cost:{sand:'0:30',souls:75,blood:15,scrap:3}},
- {sprite:'gibbetHd',name:'GIBBET OF SHAME',family:'penance',tier:2,slots:2,owned:0,cost:{sand:'0:45',souls:125,blood:25,scrap:4,mechanism:1,missing:'mechanism'}},
- {sprite:'breathChamberHd',name:'BREATH CHAMBER',family:'penance',tier:3,slots:4,owned:1,cost:{sand:'1:20',souls:250,blood:50,scrap:8,mechanism:3}},
- {sprite:'keyBoxHd',name:'KEY CHEST',family:'trial',tier:1,slots:1,owned:1,cost:{sand:'0:20',scrap:2}},
- {sprite:'clockCollarHd',name:'CLOCK COLLAR',family:'trial',tier:2,slots:1,owned:0,cost:{sand:'0:30',blood:60,souls:60,scrap:3}},
- {sprite:'bloodJarHd',name:'BLOOD JAR',family:'trial',tier:2,slots:2,owned:1,cost:{sand:'0:45',blood:60,souls:60,scrap:4,mechanism:1}},
+ {sprite:'glassPathHd',name:'GLASS PATH',family:'penance',tier:1,slots:1,owned:2,cost:{sand:'0:20'}},
+ {sprite:'needleChairHd',name:'NEEDLE CHAIR',family:'penance',tier:2,slots:1,owned:1,cost:{souls:75,blood:15,scrap:3}},
+ {sprite:'gibbetHd',name:'GIBBET OF SHAME',family:'penance',tier:2,slots:2,owned:0,cost:{souls:125,blood:25,scrap:6,missing:'scrap'}},
+ {sprite:'breathChamberHd',name:'BREATH CHAMBER',family:'penance',tier:3,slots:4,owned:1,cost:{souls:250,blood:50,scrap:10}},
+ {sprite:'keyBoxHd',name:'KEY CHEST',family:'trial',tier:1,slots:1,owned:1,cost:{sand:'0:20'}},
+ {sprite:'clockCollarHd',name:'CLOCK COLLAR',family:'trial',tier:2,slots:1,owned:0,cost:{blood:60,souls:60,scrap:3}},
+ {sprite:'bloodJarHd',name:'BLOOD JAR',family:'trial',tier:2,slots:2,owned:1,cost:{blood:60,souls:60,scrap:6}},
  {sprite:'teslaCoilHd',name:'COIL OF FATE',family:'trial',tier:3,slots:4,owned:0,locked:'NO SCHEMATIC YET'}
 ];
 var CATS=[['verdict','VERDICT','var(--blood)'],['penance','PENANCE','var(--bone-shade)'],['trial','TRIAL','var(--flesh)']];
@@ -992,7 +995,7 @@ function CounterRoom(p){
     {k:'crystalGarnet',x:1060,y:516,side:1,cat:'CRYSTAL',name:'GARNET',cur:'souls',price:150,eff:'+50% loot in one machine.',tag:'NEW OFFER IN 3:12',can:wal.souls>=150&&!c.g,done:c.g&&'SOLD',buy:function(){setWal(Object.assign({},wal,{souls:wal.souls-150}));ZS.crystals.crystalGarnet++;return {g:1};}},
     {k:'hireExec',icon:'executionerIcon',x:360,y:354,side:-1,cat:'HELPER',name:'HIRE AN EXECUTIONER',cur:'blood',price:hireP,eff:'A helper right now. Cheaper: recruit a Survivor.',tag:'HELPERS '+ZS.helpers.length+' / 2 · EACH HIRE ×1.5',can:wal.blood>=hireP&&ZS.helpers.length<2,done:ZS.helpers.length>=2&&'NO PLACE',buy:function(){setWal(Object.assign({},wal,{blood:wal.blood-hireP}));ZS.helpers.push('executioner');ZS.hired++;}},
     {k:'hireConf',icon:'confessorIcon',x:1320,y:354,side:1,cat:'HELPER',name:'HIRE A CONFESSOR',cur:'souls',price:hireP,eff:'A helper right now. Cheaper: recruit a Survivor.',tag:'HELPERS '+ZS.helpers.length+' / 2 · EACH HIRE ×1.5',can:wal.souls>=hireP&&ZS.helpers.length<2,done:ZS.helpers.length>=2&&'NO PLACE',buy:function(){setWal(Object.assign({},wal,{souls:wal.souls-hireP}));ZS.helpers.push('confessor');ZS.hired++;}},
-    {k:'seal',x:510,y:570,side:-1,cat:'YEARS',name:'SEAL',cur:'years',price:8,eff:'Blocks the next Shackles.',tag:'NEXT SHACKLES AT 25 YEARS',can:wal.years>=8&&!c.seal,done:c.seal&&'SEALED',buy:function(){setWal(Object.assign({},wal,{years:wal.years-8}));return {seal:1};}},
+    {k:'seal',x:510,y:570,side:-1,cat:'YEARS',name:'SEAL',cur:'years',price:5,eff:'Blocks the next Shackles. Two at once: you pick one.',tag:'NEXT SHACKLES AT 25 YEARS',can:wal.years>=5&&!c.seal,done:c.seal&&'SEALED',buy:function(){setWal(Object.assign({},wal,{years:wal.years-5}));return {seal:1};}},
     {k:'shackles',x:600,y:570,side:0,cat:'YEARS',name:'BREAK SHACKLES',cur:'years',price:12,eff:'Removes one active Shackles.',tag:'ACTIVE · HEAVY SAND',can:wal.years>=12&&!c.brk,done:c.brk&&'BROKEN',buy:function(){setWal(Object.assign({},wal,{years:wal.years-12}));return {brk:1};}},
     {k:'lastchance',x:906,y:570,side:1,cat:'YEARS',name:'LAST CHANCE',cur:'years',price:12,eff:'At 0:00 come back with 1:00.',tag:'ONCE A LIFE',can:wal.years>=12&&!c.last,done:c.last&&'KEPT',buy:function(){setWal(Object.assign({},wal,{years:wal.years-12}));return {last:1};}}];
   var sel=IT.filter(function(i){return i.k===c.sel;})[0];
@@ -1151,7 +1154,7 @@ function Cellar(){
   else if(tab==='demon') listBody=[
     h('div',{key:1,className:'cl-hrow'},img('blood',2),'BLOODLET +0:15',h('em',null,h('img',{src:S.blood,alt:'',style:{width:14}}),upP)),
     h('div',{key:2,className:'cl-hrow'},img('soul',2),'RANSOM −5% SAND',h('em',null,okMax?'MAX':[h('img',{key:1,src:S.soul,alt:'',style:{width:16}}),okP])),
-    h('div',{key:3,className:'cl-hrow'},img('chain',2),'SEAL',h('em',null,'8 YEARS')),
+    h('div',{key:3,className:'cl-hrow'},img('chain',2),'SEAL',h('em',null,'5 YEARS')),
     h('div',{key:4,className:'cl-note',style:{color:'var(--flesh)'}},'Time, years, crystals and boosts. Click the demon or the button.'),
     h('button',{key:5,type:'button',className:'cl-go',onClick:function(){openOv(ov==='counter'?null:'counter');}},img('cardIconPact',2),ov==='counter'?'BACK TO THE CELLAR':'GO TO THE COUNTER')];
   else listBody=[h('div',{key:1,style:{display:'flex',flexDirection:'column',gap:10}},h(B.EnvelopeRow,{type:'grey',sub:'3 CARDS',price:{blood:25,sand:'0:05'}}),h(B.EnvelopeRow,{type:'red',sub:'3 CARDS',price:{blood:75,sand:'0:10'},bought:1}),h(B.EnvelopeRow,{type:'ash',sub:'PICK 1 OF 3',price:{souls:120,sand:'0:10'}}),h(B.EnvelopeRow,{type:'black',sub:'1 CARD',price:{sand:'2:00'}})),h('div',{key:2,className:'cl-note',style:{color:'var(--flesh)'}},'Click = buy. Odds stay hidden. Opening: screen Envelope Opening.')];
@@ -1171,7 +1174,7 @@ function Cellar(){
       ov?null:h('div',{className:'cl-wave',style:{left:ZX}},h('div',{className:'l'},PLAYED?'FALLING':'NEXT WAVE',h('em',null,PLAYED?'+1':'0:06')),h('div',{className:'bar'},h('div',{style:{width:PLAYED?'100%':'60%'}}))),
       ov?null:h('button',{type:'button',className:'cl-chute'+(HS==='summon'?' tgt':''),style:{left:ZX},'aria-label':'The Chute: next wave 0:06, 2 victims'},h('canvas',{ref:zref})),
       ov||PLAYED?null:RINGX.slice(VICT.length).map(function(x,k){return h('div',{key:'fr'+k,className:'cl-ringfree',style:{left:x}},'FREE');}),
-      ov?null:LOCKX.map(function(x,k){return h('div',{key:'lk'+k,className:'cl-ringlock',style:{left:x}},'RING',h('img',{src:S.blood,alt:'',style:{width:14}}),k===0?'60':'120');}),
+      ov?null:LOCKX.map(function(x,k){return h('div',{key:'lk'+k,className:'cl-ringlock',style:{left:x}},'RING',h('img',{src:S.blood,alt:'',style:{width:14}}),['40','80','160','320'][k]);}),
       VAR==='A'?h('div',{className:'cl-hatch',style:{left:1252,top:60,width:172,height:178}},[[10,10],[147,10],[10,153],[147,153]].map(function(p,k){return h('i',{key:k,style:{left:p[0],top:p[1]}});})):null,
       VAR==='B'?h('div',{className:'cl-desk',style:{left:1302,top:960,width:164,height:40}}):null,
       h('div',{style:{position:'absolute',left:60,top:60,width:1416,height:960,overflow:'hidden'}},
@@ -1201,11 +1204,12 @@ function Cellar(){
       PLAYED?h('div',{className:'cl-toast',style:{left:28,top:880}},img('cardIconVictim',2),'CALL THE WICKED · PLAYED'):null,
       ov?null:h('div',{className:'cl-fpo'},h(B.FinePrintOffer,{seconds:14})),
       h('div',{className:'cl-plaque'},h('i',null,'+'),alarm?'LAST GRAINS':ov?TITLES[ov]:'HUNGRY · BLOOD ×1.2',h('i',null,'+')),
+      (alarm&&!ov)?h('div',{className:'cl-lc'},h(B.LastChanceButton,{years:12})):null,
       (ov&&VAR==='D')?null:h('div',{className:'cl-demon'+(HS==='pact'?' tgt':''),role:'button',tabIndex:0,title:'The Demon\'s Counter: time, years, crystals, boosts',onClick:function(){openOv('counter');}},img('demon',VAR==='D'?3:5),h('span',{className:'hint'},'COUNTER')),
       ov==='counter'?null:(ov&&VAR==='D')?null:h('div',{className:'cl-speech'+(HS==='pact'?' up':'')},VAR==='D'?h('b',null,'THE DEMON',h('em',null,'CLICK HIM · COUNTER')):h('b',null,'THE DEMON'),HS==='pact'?'Sign, and two minutes are yours. I will come back for my share.':HS==='summon'?'Pick well. I only send what you ask for.':PLAYED?'Two minutes on loan, and one of mine is falling.':alarm?'Under thirty seconds, men become very creative.':ov?SAYS[ov]:'Nine keys, one lock. Choose, or feed him to the acid.')),
     h('div',{className:'cl-side'},
       /* klepsydra */
-      h('div',{className:'cl-hg',role:'button',tabIndex:0,title:'Click: alarm on / off',style:{position:'relative'},onClick:function(){setAlarm(!alarm);}},PLAYED?h('span',{className:'cl-plus'},'+2:00'):null,
+      h('div',{className:'cl-hg'+(ov==='counter'?' paused':''),role:'button',tabIndex:0,title:'Click: alarm on / off',style:{position:'relative'},onClick:function(){setAlarm(!alarm);}},PLAYED?h('span',{className:'cl-plus'},'+2:00'):null,
         img(alarm?'hourglassAlarm':'hourglass',5),
         h('div',{style:{display:'flex',flexDirection:'column',gap:8}},h('span',{className:'s'},ov==='counter'?'SAND · PAUSED':'SAND LEFT'),h('span',{className:'t'},alarm?'00:24':mmss(wal.sec+(PLAYED?120:0))),h('span',{className:'s'},rate+' S / S · LIFE 4'))),
       /* limit piasku z zabojstw: najwyzej 0:15 na minute */
@@ -1220,12 +1224,11 @@ function Cellar(){
           h('div',{className:'cl-streak'},h('div',{style:{width:'62%'}}))),
         h('div',{className:'cl-wal cl-wal--souls',title:'Souls · Cell: each Survivor in the Cell gives 5 Souls every 20 s. No multiplier.'},
           h('div',{className:'a'},img('soul',3),wal.souls),
-          h('div',{className:'b'},'CELL',h('b',null,'+'+(CELLN*5)+'/20S')),
+          h('div',{className:'b'},'CHOIR',h('b',null,'+'+(CELLN*5)+'/20S')),
           h('div',{className:'cl-choir'},choirPips))),
       h('div',{className:'cl-res'},
         h('div',{title:'Slots used / all'},img('slot',2),'11/12'),
-        h('div',{title:'Scrap'},img('scrap',2),'14'),
-        h('div',{title:'Mechanism'},img('mechanism',2),'1'),
+        h('div',{title:'Scrap'},img('scrap',2),'5'),
         h('div',{title:'Trophies on hooks / hooks'},pix(TOOTH,3),'1/2'),
         h('div',{title:'Special Damned kept / places'},img('victimMask',2),'1/1'),
         h('div',{className:'perm',title:'Scars'},img('scar',2),'12')),

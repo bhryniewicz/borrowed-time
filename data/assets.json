@@ -117,8 +117,8 @@
       "id": "theme_9p_frame",
       "file": "assets/theme/9p_frame.png",
       "size": [
-        22,
-        22
+        26,
+        26
       ],
       "scale": 1,
       "frames": 1,
@@ -234,8 +234,8 @@
       "id": "theme_9p_plaque_bone",
       "file": "assets/theme/9p_plaque_bone.png",
       "size": [
-        12,
-        12
+        16,
+        16
       ],
       "scale": 1,
       "frames": 1,
@@ -481,6 +481,633 @@
       ],
       "status": "placeholder",
       "source": "art/anim/machine/machine_node_owned.json"
+    },
+    {
+      "id": "ui_hourglass",
+      "file": "assets/sprites/ui/ui_hourglass.png",
+      "size": [
+        14,
+        21
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/ui_hourglass.json"
+    },
+    {
+      "id": "ui_hourglass_alarm",
+      "file": "assets/sprites/ui/ui_hourglass_alarm.png",
+      "size": [
+        14,
+        21
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/ui_hourglass_alarm.json"
+    },
+    {
+      "id": "ui_hourglass_small",
+      "file": "assets/sprites/ui/ui_hourglass_small.png",
+      "size": [
+        7,
+        8
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/ui_hourglass_small.json"
+    },
+    {
+      "id": "icon_blood",
+      "file": "assets/sprites/ui/icon_blood.png",
+      "size": [
+        8,
+        10
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_blood.json"
+    },
+    {
+      "id": "icon_soul",
+      "file": "assets/sprites/ui/icon_soul.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_soul.json"
+    },
+    {
+      "id": "icon_scar",
+      "file": "assets/sprites/ui/icon_scar.png",
+      "size": [
+        10,
+        9
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_scar.json"
+    },
+    {
+      "id": "icon_slot",
+      "file": "assets/sprites/ui/icon_slot.png",
+      "size": [
+        14,
+        11
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_slot.json"
+    },
+    {
+      "id": "icon_scrap",
+      "file": "assets/sprites/ui/icon_scrap.png",
+      "size": [
+        18,
+        14
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_scrap.json"
+    },
+    {
+      "id": "icon_victim_mask",
+      "file": "assets/sprites/ui/icon_victim_mask.png",
+      "size": [
+        16,
+        18
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_victim_mask.json"
+    },
+    {
+      "id": "icon_crystal_garnet",
+      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_garnet.json"
+    },
+    {
+      "id": "icon_helper",
+      "file": "assets/sprites/ui/icon_helper.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_helper.json"
+    },
+    {
+      "id": "icon_envelope_red",
+      "file": "assets/sprites/ui/icon_envelope_red.png",
+      "size": [
+        24,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_envelope_red.json"
+    },
+    {
+      "id": "icon_key",
+      "file": "assets/sprites/ui/icon_key.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_key.json"
+    },
+    {
+      "id": "icon_pact",
+      "file": "assets/sprites/ui/icon_pact.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_pact.json"
+    },
+    {
+      "id": "demon_portrait",
+      "file": "assets/sprites/characters/demon_portrait.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/demon_portrait.json"
+    },
+    {
+      "id": "icon_trophy",
+      "file": "assets/sprites/ui/icon_trophy.png",
+      "size": [
+        7,
+        9
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_trophy.json"
+    },
+    {
+      "id": "bulb_on",
+      "file": "assets/sprites/ui/bulb_on.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/bulb_on.json"
+    },
+    {
+      "id": "bulb_alarm_0",
+      "file": "assets/sprites/ui/bulb_alarm_0.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/bulb_alarm_0.json"
+    },
+    {
+      "id": "bulb_alarm_1",
+      "file": "assets/sprites/ui/bulb_alarm_1.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/bulb_alarm_1.json"
+    },
+    {
+      "id": "frame_joint",
+      "file": "assets/sprites/ui/frame_joint.png",
+      "size": [
+        22,
+        22
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/frame_joint.json"
+    },
+    {
+      "id": "speech_tail",
+      "file": "assets/sprites/ui/speech_tail.png",
+      "size": [
+        16,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/speech_tail.json"
+    },
+    {
+      "id": "theme_9p_avatar",
+      "file": "assets/theme/9p_avatar.png",
+      "size": [
+        18,
+        18
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_avatar.json"
+    },
+    {
+      "id": "theme_9p_frame_alarm",
+      "file": "assets/theme/9p_frame_alarm.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_frame_alarm.json"
+    },
+    {
+      "id": "theme_9p_hud_head",
+      "file": "assets/theme/9p_hud_head.png",
+      "size": [
+        4,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_hud_head.json"
+    },
+    {
+      "id": "theme_9p_last_chance",
+      "file": "assets/theme/9p_last_chance.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_last_chance.json"
+    },
+    {
+      "id": "theme_9p_last_chance_dim",
+      "file": "assets/theme/9p_last_chance_dim.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_last_chance_dim.json"
+    },
+    {
+      "id": "theme_9p_meter_thin",
+      "file": "assets/theme/9p_meter_thin.png",
+      "size": [
+        6,
+        6
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_meter_thin.json"
+    },
+    {
+      "id": "theme_9p_pipe_h",
+      "file": "assets/theme/9p_pipe_h.png",
+      "size": [
+        8,
+        16
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pipe_h.json"
+    },
+    {
+      "id": "theme_9p_pipe_v",
+      "file": "assets/theme/9p_pipe_v.png",
+      "size": [
+        16,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pipe_v.json"
+    },
+    {
+      "id": "theme_9p_section_dark",
+      "file": "assets/theme/9p_section_dark.png",
+      "size": [
+        4,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_section_dark.json"
+    },
+    {
+      "id": "theme_9p_section_void",
+      "file": "assets/theme/9p_section_void.png",
+      "size": [
+        4,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_section_void.json"
+    },
+    {
+      "id": "theme_9p_speech",
+      "file": "assets/theme/9p_speech.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_speech.json"
+    },
+    {
+      "id": "theme_9p_tab",
+      "file": "assets/theme/9p_tab.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tab.json"
+    },
+    {
+      "id": "theme_9p_tab_active",
+      "file": "assets/theme/9p_tab_active.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tab_active.json"
+    },
+    {
+      "id": "theme_9p_tile",
+      "file": "assets/theme/9p_tile.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tile.json"
+    },
+    {
+      "id": "theme_9p_tile_ash",
+      "file": "assets/theme/9p_tile_ash.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tile_ash.json"
+    },
+    {
+      "id": "theme_9p_tile_scab",
+      "file": "assets/theme/9p_tile_scab.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_tile_scab.json"
+    },
+    {
+      "id": "hourglass_alarm_flow",
+      "file": "assets/anim/hourglass/hourglass_alarm_flow.png",
+      "category": "Animacje",
+      "size": [
+        14,
+        21
+      ],
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass/hourglass.tres",
+      "animations": [
+        "alarm_flow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass/hourglass_alarm_flow.json"
+    },
+    {
+      "id": "hourglass_empty",
+      "file": "assets/anim/hourglass/hourglass_empty.png",
+      "category": "Animacje",
+      "size": [
+        14,
+        21
+      ],
+      "frames": 1,
+      "fps": 1,
+      "loop": false,
+      "durations": [
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass/hourglass.tres",
+      "animations": [
+        "empty"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass/hourglass_empty.json"
+    },
+    {
+      "id": "hourglass_flow",
+      "file": "assets/anim/hourglass/hourglass_flow.png",
+      "category": "Animacje",
+      "size": [
+        14,
+        21
+      ],
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hourglass/hourglass.tres",
+      "animations": [
+        "flow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hourglass/hourglass_flow.json"
+    },
+    {
+      "id": "bulbs_alarm_blink",
+      "file": "assets/anim/bulbs/bulbs_alarm_blink.png",
+      "category": "Animacje",
+      "size": [
+        6,
+        6
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/bulbs/bulbs.tres",
+      "animations": [
+        "alarm_blink"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/bulbs/bulbs_alarm_blink.json"
+    },
+    {
+      "id": "bulbs_on",
+      "file": "assets/anim/bulbs/bulbs_on.png",
+      "category": "Animacje",
+      "size": [
+        6,
+        6
+      ],
+      "frames": 1,
+      "fps": 1,
+      "loop": false,
+      "durations": [
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/bulbs/bulbs.tres",
+      "animations": [
+        "on"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/bulbs/bulbs_on.json"
+    },
+    {
+      "id": "demon_avatar_talk",
+      "file": "assets/anim/demon_avatar/demon_avatar_talk.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
+      "animations": [
+        "talk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_avatar/demon_avatar_talk.json"
     }
   ]
 }

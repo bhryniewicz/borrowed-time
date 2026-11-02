@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M0 2026-10-31 przechodzi, punkty odniesienia, Q-019 (override_def CLI, end_life bota), D50 boty moje od M2
+- [Stan silnika](stan-po-pivocie.md) — regresja M1 2026-10-31 zielona, punkty odniesienia, Q-034 (przycinanie statów), plan na M2

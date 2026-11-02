@@ -1,0 +1,27 @@
+{
+ "id": "icon_slot",
+ "out": "assets/sprites/ui/icon_slot.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".VVVVVVVVVVVV.",
+   "VaaaaaaaaaaaaV",
+   "VAAAAAAAAAAAAV",
+   "VAAAVVVVVVAAAV",
+   "VAAAVvvvvVAAAV",
+   "VAAAVVVVVVAAAV",
+   "VAAAAAAAAAAAAV",
+   "VAAAAAAAAAAAAV",
+   "VvvvvvvvvvvvvV",
+   "VvvvvvvvvvvvvV",
+   ".VVVVVVVVVVVV."
+  ]
+ ]
+}

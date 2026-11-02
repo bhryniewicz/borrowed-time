@@ -1,0 +1,37 @@
+{
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10).",
+  "_schema": {
+    "flag": "string",
+    "key": "string",
+    "event": "string",
+    "delay_s": "number",
+    "milestone": "M?",
+    "match": null
+  },
+  "entries": [
+    {
+      "flag": "FIRST_SAND",
+      "key": "TUT_FIRST_SAND",
+      "event": "life_started",
+      "delay_s": 1,
+      "milestone": "M1"
+    },
+    {
+      "flag": "FIRST_ALARM",
+      "key": "TUT_FIRST_ALARM",
+      "event": "alarm_started",
+      "delay_s": 0,
+      "milestone": "M1"
+    },
+    {
+      "flag": "FIRST_DEATH",
+      "key": "TUT_FIRST_DEATH",
+      "event": "life_ended",
+      "delay_s": 0,
+      "milestone": "M1",
+      "match": {
+        "reason": "sand_out"
+      }
+    }
+  ]
+}

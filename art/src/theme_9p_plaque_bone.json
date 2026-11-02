@@ -1,7 +1,7 @@
 {
  "id": "theme_9p_plaque_bone",
  "out": "assets/theme/9p_plaque_bone.png",
- "note": "PausedBadge: bone, ink 4 (ROBOCZE, D53)",
+ "note": "PausedBadge (.ov-badge): bone, ink 4, cień 4 (ROBOCZE, D53)",
  "legend": {
   ".": null,
   "B": "bone",
@@ -9,18 +9,22 @@
  },
  "frames": [
   [
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKBBBBKKKK",
-   "KKKKBBBBKKKK",
-   "KKKKBBBBKKKK",
-   "KKKKBBBBKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK",
-   "KKKKKKKKKKKK"
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK"
   ]
  ]
 }

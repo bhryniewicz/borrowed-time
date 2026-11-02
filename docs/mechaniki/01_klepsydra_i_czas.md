@@ -1,8 +1,9 @@
 # 01 · Klepsydra i czas
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` F5, C1–C6, L3, Z1, Z5, E2, E6, B2 (Klepsydra), D8c, D9, D14b, D25
+**Stan na:** 31.10.2026 (M1) · **Kanon:** `../DECYZJE.md` F5, C1–C6, L3, Z1, Z5, E2, E6, B2 (Klepsydra), D8c, D9, D14b, D25, D43, D54
+**Kamień:** M1 (zaimplementowane: piasek, pauzy, tempo, Zatrzymana Klepsydra, +1 s z limitem, alarm, `sand_out` → koniec życia; Upust/Okup – M4, Borrowed Minute – M3, Ostatnia Szansa – M9) · status: zaimplementowana (M1)
 **Źródła:** Koncept v2 §2; Krew i Dusze v3 2.3, 4.2; Lata v3 3.1, 4.1; Kolejka v3 §1, §7, §8; Koperty v2 §2, 4.4; Perki §4 (gałąź Klepsydra); Schematy 2.1; Agenci (skill „Implementacja w Godocie” – Klepsydra i pauza).
-**Liczby robocze** – `data/balance.json`, `data/counter/*.tres`.
+**Liczby robocze** – `data/balance.json → hourglass`, `data/stats.json` (owner `hourglass`), `data/counter/*.tres` (M4).
 
 ---
 
@@ -29,13 +30,14 @@ Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spa
 | Borrowed Minute (perk III Klepsydry) | `borrowed_minute_s` | **60 s**, raz na życie | Perki |
 | Krótszy Lont (Kajdany) | – | alarm od 60 s, Ostatnia Szansa daje 30 s | Lata 5.5 |
 
-Tempo końcowe: `sand_drain_per_sec = sand_rate × Π mult`, gdzie mnożniki: Okup (−5% każdy, do 3), Cichy Piasek (−2%, własny limit −4% za 2 Łaski, niezależny od Okupu – D8c), Slow Grains (perk, −5%), Hazardzista (postać, +5%), Pośpiech (×2 przez 0:15), Ciężki Piasek (Kajdany ×1,2), Pęknięta Klepsydra (Ostatnie Kajdany ×1,5), Pact of Flesh (+10%), Klatka Wstydu (−20% przez 10 s). **Mnożniki się mnożą** w `Stats` (`(default + Σ add) × Π mult`), poza limitem Okup+Cichy Piasek, który jest przycięty do −15% jako jedna grupa `ransom_group`.
+Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rate_mult(...)`; stat liczony wzorem `perki/00` §5.3 (D43: mnożniki efektów się **dodają** jako odchylenia od 1, warstwy się mnożą). Dawny opis: `sand_drain_per_sec = sand_rate × Π mult`, gdzie mnożniki: Okup (−5% każdy, do 3), Cichy Piasek (−2%, własny limit −4% za 2 Łaski, niezależny od Okupu – D8c), Slow Grains (perk, −5%), Hazardzista (postać, +5%), Pośpiech (×2 przez 0:15), Ciężki Piasek (Kajdany ×1,2), Pęknięta Klepsydra (Ostatnie Kajdany ×1,5), Pact of Flesh (+10%), Klatka Wstydu (−20% przez 10 s). **Mnożniki się mnożą** w `Stats` (`(default + Σ add) × Π mult`), poza limitem Okup+Cichy Piasek, który jest przycięty do −15% jako jedna grupa `ransom_group`.
 
 ### 2.2 Stos pauz
 
-- `Hourglass.push_pause(reason: StringName) -> void`, `Hourglass.pop_pause(reason: StringName) -> void`. Powód można wepchnąć raz; drugi push tego samego powodu jest ignorowany z `push_warning`.
+- `Hourglass.push_pause(reason: StringName) -> void`, `Hourglass.pop_pause(reason: StringName) -> void`. **Licznik per powód** (M1 §7.4): dwa `push` tego samego powodu wymagają dwóch `pop`; `pop` bez pauzy = `push_warning`, bez zmian. Powód spoza listy = `push_warning`, pauza działa.
+- Pauza zatrzymuje w `Run.tick()` wszystkie systemy poza `DemonSystem` i `TutorialSystem` (dymki dialogów znikają, samouczek odlicza – AC M1); `Run.tick_count` płynie, `Run.life_time_ticks` stoi.
 - Piasek, Lata z czasu, timery Maszyn, fal, efektów na czas, Alembiku, Chóru, utrzymania pomocników i ofert demona **stoją**, gdy stos niepusty.
-- Lista powodów MVP: `build`, `drafting`, `envelope`, `counter`, `shackles`, `offer`, `demon_scene`, `upgrade_tree`, `menu`, `tutorial_modal` (tylko ekrany, które i tak pauzują – T2).
+- Lista powodów MVP (`Hourglass.PAUSE_REASONS`): `build`, `drafting`, `envelope`, `counter`, `shackles`, `offer`, `demon_scene`, `upgrade_tree`, `menu`, `tutorial_modal` (tylko ekrany, które i tak pauzują – T2) + `debug` (F3).
 - Na Kręgu III `drafting` **nie** pauzuje (C2): `Hourglass` sprawdza `DB.balance.get_value("years.circle_rules")[circle].drafting_pauses`.
 - Zaplecze i pomieszczenia **nie** pauzują (Z3).
 - `decision_pause_s` (limit pauzy) = 0 w MVP (wyłączony).
@@ -82,13 +84,12 @@ Tempo końcowe: `sand_drain_per_sec = sand_rate × Π mult`, gdzie mnożniki: Ok
 ### 2.5 +1 s za zabójstwo – algorytm
 
 ```
-on victim_killed:
-    window = kills_sand_log w ostatnich 60 s czasu życia (bez pauz)
-    granted = sum(window)
-    if granted < kill_sand_cap_per_min_s:
-        add = min(kill_sand_bonus_s, cap - granted)
-        Hourglass.add_sand(add, &"kill_bonus")
-        kills_sand_log.append({t: life_time_s, amount: add})
+Hourglass.kill_bonus() -> float          # woła ResolveSystem przy każdym zabójstwie (M2)
+    usuń z okna wpisy, dla których life_time_ticks − t >= s_to_ticks(hourglass.kill_bonus_window_s)   # 60 s bez pauz
+    given = Σ okno
+    allowed = min(stat(kill_bonus_s), stat(kill_bonus_cap_s_per_min) − given)
+    allowed <= 0 → emit kill_bonus_capped {given_s, cap_s}; return 0
+    okno.append({t: life_time_ticks, s: allowed}); add_sand(s_to_ticks(allowed), &"kill"); return allowed
 ```
 
 - Liczy się każde zabójstwo w każdej Maszynie, także z „nic” (ofiara jednej waluty w złej Maszynie – O3) i także przy Serii (3 zabójstwa = 3 s, w limicie).
@@ -96,17 +97,17 @@ on victim_killed:
 
 ### 2.6 Alarm
 
-- Przejście `sand < alarm_threshold_s` emituje `alarm_entered` **raz**; powrót ≥ próg emituje `alarm_exited`. Kolejne wejście emituje ponownie.
+- Przejście `sand < alarm_threshold_s` (stat) emituje `alarm_started` **raz**; powrót `sand > próg + hourglass.alarm_hysteresis_s` (1 s, ROBOCZE – AC M1 „powyżej 0:31”) emituje `alarm_ended`. Kolejne wejście emituje ponownie. Sprawdzane po każdej zmianie piasku (tick, `add_sand`, `remove_sand`) i na starcie życia. (Dawne nazwy `alarm_entered/alarm_exited` – zastąpione nazwami ze `SLOWNIK.md` §9.)
 - Efekty: rama i żarówki `alarm`, tablica `LAST GRAINS`, tykanie głośniej, przycisk **`LAST CHANCE · 12 YEARS`** pojawia się w prawym panelu pod klepsydrą (aktywny tylko gdy `years ≥ 12` i `last_chance_used == false`).
 - Demon mówi przy pierwszym alarmie w grze (samouczek) i potem przy każdym alarmie krótko („Słyszysz? To twoje ostatnie ziarna.” – max raz na życie).
 
 ### 2.7 Zero piasku – kolejność
 
-1. `sand <= 0` i stos pauz pusty.
-2. Jeśli perk **Borrowed Minute** i nieużyty w tym życiu → `sand = 60`, `borrowed_minute_used = true`, sygnał `borrowed_minute_used`. Gra toczy się dalej.
+1. `sand <= 0` (`Hourglass` emituje `sand_out` raz – ponownie dopiero po dodaniu piasku) i stos pauz pusty: `LifeSystem` (ostatni w `Run.tick()`, stoi w pauzie) sprawdza `Hourglass.is_out()`; zero osiągnięte w pauzie (np. F2) czeka na jej koniec.
+2. Hak `LifeSystem.before_death() -> bool` (M1: zawsze `false`) – tu wchodzą kroki 2–4. Jeśli perk **Borrowed Minute** i nieużyty w tym życiu → `sand = 60`, `borrowed_minute_used = true`, sygnał `borrowed_minute_used`. Gra toczy się dalej.
 3. W przeciwnym razie, jeśli gracz **wcześniej** kliknął `LAST CHANCE` (zakup w alarmie, pauza `counter` nie jest wymagana – przycisk działa natychmiast): piasek nie spada poniżej 0, zamiast tego `sand = 60`, `years −= 12`, `last_chance_used = true`. **Decyzja projektowa (ROBOCZE):** Ostatnia Szansa jest kupowana **w alarmie, przed zerem**, a wchodzi w życie w momencie zera („przy 0:00 wracasz z 1:00” – Lata 4.1). Gracz może ją kupić w dowolnym momencie alarmu; jeśli nie zdąży, umiera.
 4. W przeciwnym razie, jeśli Lata osiągnęły 100% Progu po raz pierwszy, a Scena Demona jeszcze się nie odbyła → najpierw **Scena Demona** (piasek stoi), po niej śmierć (D25: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena, potem śmierć).
-5. W przeciwnym razie `life_ended(life_index, survived_s, &"sand_out")`.
+5. W przeciwnym razie `GameAPI.end_life(&"sand_out")` → `life_ended {life, reason, ticks, life_time_s}` → `life_settled`.
 
 Kolejność Borrowed Minute → Ostatnia Szansa: najpierw darmowa minuta (perk), potem płatna. Obie mogą zadziałać w jednym życiu (łącznie +2:00).
 
@@ -127,8 +128,8 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 
 ## 3. Przypadki brzegowe i interakcje
 
-- **Zatrzymana Klepsydra (karta) vs pauza:** to nie pauza, tylko `sand_rate_mult = 0` na 45 s – Maszyny, fale, Lata z czasu idą dalej. Licznik karty stoi w prawdziwej pauzie.
-- **Pośpiech + Zatrzymana Klepsydra:** 0 × 2 = 0; piasek stoi.
+- **Zatrzymana Klepsydra (karta) vs pauza:** to nie pauza, tylko `Hourglass.stop_for_ticks(n)` (45 s; kolejne karty się sumują) – piasek stoi, Maszyny, fale i efekty na czas idą dalej (`Run.life_time_ticks` płynie), **Lata z czasu stoją** (D54; `Hourglass.years_flowing()` → M9). Licznik zatrzymania stoi w prawdziwej pauzie. Zdarzenia `sand_stopped`, `sand_resumed`.
+- **Pośpiech + Zatrzymana Klepsydra:** piasek stoi (zatrzymanie sprawdzane przed tempem); licznik Pośpiechu płynie.
 - **Limit +15 s/min a Seria 3 w Wielkim Kołowrocie:** 3 s naraz; licznik okna rośnie szybciej – krwawy run z Tłumem 4 uderza w limit po 15 zabójstwach na minutę.
 - **Okup przy pełnym limicie:** pozycja wyszarzona `MAX −15%`. Cichy Piasek ma osobny limit (2 Łaski = −4%, D8c), więc dalej może wypaść w Popielatej, dopóki nie ma 2 sztuk.
 - **Ostatnia Szansa bez 12 lat:** przycisk widoczny, nieaktywny, tooltip `NEED 12 YEARS`. Po Scenie Demona dalej dostępna.
@@ -157,18 +158,31 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 
 ## 5. Dane i kod
 
+Stan po M1 (kanon kodu: `API.md`). Dawne nazwy z tego pliku (`sand_drain_per_sec`, `kill_sand_bonus_s`, `alarm_entered`, `pause_pushed`) zastąpione – rozjazd nazw statów z `perki/00` §4.1 zgłoszony w `KOLEJKA.md`.
+
 | Element | Nazwa | Opis |
 | --- | --- | --- |
-| Autoload | `Hourglass` | `tick()` (z `Run.tick()`, bez `_process`): `Run.sand_ticks -= EffectSystem.stat(&"sand_drain_per_sec")` na tick (w tickach), gdy stos pusty; `life_time_s` liczony w tickach |
-| Metody | `push_pause(reason)`, `pop_pause(reason)`, `is_paused() -> bool`, `pause_reasons() -> Array[StringName]` | |
-| `Hourglass` / `Run` | `spend_sand(amount, reason) -> bool`, `add_sand(amount, reason)`, `sand: float`, `life_time_s: float`, `last_chance_used: bool`, `borrowed_minute_used: bool`, `kills_sand_log: Array` | nigdy nie zmieniać `sand` bezpośrednio |
-| Staty | `sand_drain_per_sec` (default 1.0, min 0, max 5), `ransom_group_mult` (min 0.85), `kill_sand_bonus_s`, `kill_sand_cap_per_min_s`, `alarm_threshold_s`, `start_sand` | `data/stats.json` |
-| Sygnały EventBus | `sand_changed(sand, delta, reason)`, `sand_spent(amount, reason)`, `sand_added(amount, reason)`, `alarm_entered`, `alarm_exited`, `pause_pushed(reason)`, `pause_popped(reason)`, `kill_sand_capped`, `borrowed_minute_used`, `last_chance_used`, `life_ended(life_index, survived_s, cause)` | czas przeszły |
-| GameAPI | `decide({id: "counter_buy", params: {item_id: "bleed_out"}})`, `decide({id: "counter_buy", params: {item_id: "ransom"}})`, `decide({id: "last_chance", params: {}})` (D45, SLOWNIK §10) | `available_actions()` zwraca cenę i czy stać |
-| Dane Lady | `data/counter/bleed_out.tres` (`CounterItemDef`: `id`, `currency`, `price_mode` = `percent_owned`, `price_pct` 10, `price_min` 25, `price_step_pp` 5, `effect`), `data/counter/ransom.tres` (`price_mode` = `table`, `prices` [25,50,100], `max_buys` 3) | propozycja |
-| Zapis | `Run` → `life_time_s`, `sand`, flagi | w MVP opcjonalny |
+| Autoload | `Hourglass` (`scripts/autoload/hourglass.gd`) | `tick()` – pierwszy w `Run.tick()`: pauza → nic; zatrzymanie → odlicza, `life_time_ticks += 1`; inaczej `_acc += rate()`, `sand_ticks -= floor(_acc)` (akumulator ułamków), `life_time_ticks += 1`, `sand_changed` co `1 / tick_display_hz` s, alarm, zero |
+| Stan | `Run.sand_ticks` (jedyne źródło; `Hourglass.sand_ticks` to odczyt), `Run.life_time_ticks` | zmiany tylko metodami `Hourglass` |
+| Metody | `start_life(ticks)`, `announce()`, `reset()`, `push_pause/pop_pause/is_paused/is_paused_by/pause_reasons`, `rate()`, `push_rate_mult(id, m)/pop_rate_mult(id)`, `stop_for_ticks(n)/stopped_ticks()/is_stopped()/years_flowing()`, `add_sand(ticks, source)`, `remove_sand(ticks, source, floor_ticks := 0) -> int`, `kill_bonus() -> float`, `kill_bonus_given_s()`, `sand_s()`, `is_out()`, `format_mmss(ticks)`, `static format_seconds(s)`, `snapshot()` | sekundy w górę: `2:59.95` → `3:00` |
+| Zasada przekleństwa | `CURSE_SOURCES = [&"curse"]` | `remove_sand` ze źródłem `curse` nie schodzi poniżej `curse_floor_s`; gdy piasku już mniej – nic nie zabiera (E2). Inne źródła (np. odbicie Słoja) mogą zabić |
+| System | `LifeSystem` (`scripts/systems/life_system.gd`) | `on_life_start()` → `Hourglass.start_life(s_to_ticks(stat(start_sand)))`; `after_life_started()` → dymek `DEMON_LIFE_RESTART {n}` od 2. życia; `tick()` (ostatni) → `before_death()` → `GameAPI.end_life(&"sand_out")` |
+| `balance.json → hourglass` | `start_sand` 180, `rate` 1.0, `alarm_threshold_s` 30, `alarm_hysteresis_s` 1, `kill_bonus_s` 1, `kill_bonus_cap_s_per_min` 15, `kill_bonus_window_s` 60, `curse_floor_s` 5, `last_chance_sand_s` 60, `tick_display_hz` 4 | ROBOCZE: `rate`, `alarm_hysteresis_s`, `kill_bonus_window_s`, `tick_display_hz` |
+| Staty (`stats.json`, owner `hourglass`, baza z pola `balance`) | `start_sand` (60–600), `sand_rate_mult` (0.5–2.0), `alarm_threshold_s` (15–90), `kill_bonus_s` (0–3), `kill_bonus_cap_s_per_min` (0–30), `last_chance_sand_s` (30–60), `curse_floor_s` (0–30) | czytane `Run.effects.stat(&"id")` |
+| Efekty (`effects_catalog.json`) | `stat_mod`, `add_sand_instant` – implemented; `sand_rate_mult_timed`, `stop_sand_timed` (M8), `extra_life_minute_once` (M3) – planned | |
+| Zdarzenia | `sand_changed {sand_s, sand_ticks, reason}`, `sand_rate_changed {rate}`, `sand_added {ticks, amount_s, source, sand_s}`, `sand_removed {ticks, amount_s, requested_s, source, sand_s}`, `sand_out {life_time_s}`, `sand_stopped {ticks, remaining_s, fresh}`, `sand_resumed {sand_s}`, `pause_changed {paused, reason, reasons}`, `alarm_started {sand_s, threshold_s}`, `alarm_ended {sand_s, threshold_s}`, `kill_bonus_capped {given_s, cap_s}` | `API.md` §3 |
+| Akcje (debug) | `debug_add_sand {s}`, `debug_remove_sand {s}` (`s` = `debug.sand_step_s` 60), `debug_pause`, `debug_end_life` | `kind: debug`, boty ich nie widzą (Q-019b) |
+| Akcje (docelowe) | `counter_buy {item_id: bleed_out / ransom}` (M4), `last_chance` (M9) | `available_actions()` zwraca cenę i czy stać |
+| Dane Lady | `data/counter/bleed_out.tres`, `ransom.tres` (`CounterItemDef`) | propozycja, M4 |
+| Zapis | życie w toku – M12 (D29) | |
 
----
+### 5.1 Reguły dla kodu (M1)
+
+1. Start życia (`GameAPI.start_life`): `Hourglass.reset()` → `Run.start()` (nowe systemy) → `effects.apply_life_start()` → `LifeSystem.on_life_start()` (piasek bez zdarzeń) → `life_started {…, start_sand_s}` → `Hourglass.announce()` (`sand_changed reason=life_start`, `sand_rate_changed`, alarm, jeśli start < próg) → `LifeSystem.after_life_started()`.
+2. Tick: `Run.tick_count += 1` → `Hourglass.tick()` → systemy w kolejności `effects, demon, tutorial, life` (w pauzie tylko `demon`, `tutorial`). `life` kończy życie w tym samym ticku, w którym piasek doszedł do 0 → życie 180 s = 3600 ticków dokładnie.
+3. `sand_changed` z `reason: flow` co `s_to_ticks(1 / tick_display_hz)` = 5 ticków płynącego piasku (0,25 s) i przy 0; dodatkowo przy każdym `add_sand`/`remove_sand` (`reason` = źródło) i starcie życia.
+4. `rate()` przeliczane co tick; zmiana (także z efektów) → `sand_rate_changed`.
+5. Efekty na czas liczą `Run.life_time_ticks` – stoją w pauzie (E6), płyną przy Zatrzymanej Klepsydrze.
 
 ## 6. Samouczek
 
@@ -194,6 +208,10 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 | `pause_share` | > 40% |
 | `death_in_alarm_share` – ile śmierci po pierwszym alarmie bez ratunku | < 60% (alarm nie straszy) |
 | `alarm_count_per_life` | > 5 (gra „na alarmie”) |
+| `life_length_s` (M1: `life_ended.p.life_time_s` albo `t × tick_seconds`) | bot bez akcji ≠ `start_sand` ± 1 s |
+| `pause_total_s` (suma odcinków `pause_changed paused=true → false`) | > 0 u bota, który nie pauzuje |
+| `sand_added_by_source` (`sand_added.p.source`, `amount_s`) / `sand_removed_by_source` | jedno źródło > 50% dochodu (od M2) |
+| `kill_cap_hit_share` (`kill_bonus_capped` / zabójstwa) | jw. wyżej |
 
 ---
 
@@ -225,3 +243,19 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 | Ruletka o lata – poza MVP (`POZA_MVP.md` P2) | D9 |
 | 0 piasku: Ostatnia Szansa → Scena → śmierć | D25 |
 | Cichy Piasek własny limit −4% | D8c |
+| Zatrzymana Klepsydra zatrzymuje też Lata | D54 |
+| Wzór statu `(base + Σ add) × (1 + Σ pct) × Π layer` | D43 |
+
+## 10. Testy (M1)
+
+`tests/unit/test_hourglass.gd`, `test_effect_system.gd`, `test_tutorial_system.gd`, `test_demon_system.gd`, `test_game_api.gd`, `tests/sim/test_headless_life.gd`:
+- [x] 20 ticków = 1 s; `sand_changed` co 0,25 s; tempo 0,95 × 2,0 = 1,9; 100 s przy 0,95 → 95 s ± 1 tick
+- [x] pauza: dwa powody / ten sam powód dwa razy; piasek i `life_time_ticks` stoją, `tick_count` płynie
+- [x] `stop_for_ticks` ≠ pauza (czas życia płynie, `years_flowing() == false`, licznik stoi w pauzie)
+- [x] alarm < 30 s, gaśnie > 31 s; raz na życie bez akcji; start poniżej progu → alarm od razu
+- [x] `sand_out` raz; zero w pauzie czeka na koniec pauzy; F2 poniżej 0 → 0
+- [x] +1 s: 60 zabójstw w minucie → +15 s; okno przesuwa się po 60 s czasu życia, nie liczy pauz
+- [x] przekleństwo: 20 s − 60 s → 5 s; przy 3 s nic nie zabiera; inne źródło zabija
+- [x] `format_mmss`, `--override hourglass.start_sand=120` → życie 120 s; `start_sand` min 60
+- [x] bot losowy: 180 s ± 1, `alarm_started` 1×, bez akcji debug; ten sam seed → ten sam JSONL
+

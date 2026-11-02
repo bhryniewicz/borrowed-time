@@ -1,6 +1,6 @@
 # Architektura kodu gry
 
-**Stan na:** 31.10.2026 · **Kamień:** M0 (zaimplementowane: M0) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
+**Stan na:** 31.10.2026 · **Kamień:** M0–M1 (zaimplementowane: M0, M1) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
 **Źródło:** `../kamienie_milowe/00_przeglad.md` §3–5 (ten plik to stan kodu, przegląd to plan). Kontrakty: `API.md`; symulacja: `symulacja.md`.
 
 ---
@@ -31,7 +31,7 @@ Logika żyje w autoloadach i systemach `RefCounted` bez węzłów; liczy czas w 
 | --- | --- | --- |
 | `scripts/autoload/` | `pal.gd` (generowany), `rng.gd`, `event_bus.gd`, `db.gd`, `settings.gd`, `meta.gd`, `run.gd`, `hourglass.gd`, `save.gd`, `game_api.gd` | Mechanik (`pal.gd` – Grafik) |
 | `scripts/resources/` | `balance.gd` (`Balance`); klasy `*Def` od M2 | Mechanik |
-| `scripts/systems/` | puste w M0; od M1 `*_system.gd` (`class_name XSystem extends RefCounted`) | Mechanik |
+| `scripts/systems/` | M1: `stat_layer.gd` (`StatLayer`), `effect_system.gd` (`EffectSystem`), `demon_system.gd`, `tutorial_system.gd`, `life_system.gd` (`class_name XSystem extends RefCounted`) | Mechanik |
 | `scripts/main/` | `boot.gd`, `main.gd`, `game_loop.gd` (`GameLoop`), `screen_router.gd` (`ScreenRouter`), `debug_overlay.gd` | Mechanik |
 | `scripts/sim/` | `headless_runner.gd`, `sim_session.gd`, `bot_base.gd` (`BotBase`), `bot_random.gd` (`BotRandom`), `event_log.gd` (`EventLog`); `bots/bot_*.gd` – Analityk (D50) | Mechanik / Analityk |
 | `scenes/main/` | `boot.tscn` (scena startowa), `main.tscn` | Mechanik (M0) |
@@ -50,7 +50,10 @@ Zakazy (harness `gd`, wymagania 1–3): w `scripts/systems/` i autoloadach poza 
 - `TICK = DB.balance.tick_seconds` (`balance.json → time.tick_seconds` = 0,05 s, 20 ticków/s). Konwersje tylko `DB.balance.s_to_ticks(s)` (najbliższy tick, połówki w górę) i `ticks_to_s(t)`.
 - Gra: `GameLoop._process(delta)` akumuluje `delta`, woła `Run.tick()` w `while acc >= TICK`, maks. 10 ticków na klatkę (`MAX_TICKS_PER_FRAME`, nadwyżka odrzucana – ochrona przed spiralą śmierci).
 - Headless: `GameAPI.advance(n)` woła `Run.tick()` n razy bez czekania. `advance(100)` = 10 × `advance(10)` (test).
-- `Run.tick()`: `tick_count += 1` → `Hourglass.tick()` → `for s in systems: s.tick(1)` → `tick_1s` (tylko `EventBus.verbose`). Kolejność systemów jak w diagramie §1; system z przyszłego kamienia po prostu nie jest na liście. Pauza (`Hourglass.is_paused()`) zatrzymuje systemy od M1 – licznik `tick_count` płynie zawsze.
+- `Run.tick()`: `tick_count += 1` → `Hourglass.tick()` → `for s in systems: s.tick(1)` (przerywa, gdy życie się skończyło) → `tick_1s` (tylko `EventBus.verbose`). Kolejność systemów jak w diagramie §1; system z przyszłego kamienia po prostu nie jest na liście. M1: `Hourglass` → `effects` (EffectSystem – wygaszanie efektów na czas, poza listą z przeglądu) → `demon` → `tutorial` → `life`.
+- **Pauza (decyzja M1 §7.4, obowiązuje od M2):** gdy `Hourglass.is_paused()` na początku ticku, `Run.tick()` woła tylko systemy z `runs_in_pause() == true` – w M1 `DemonSystem` (dialogi znikają; oferty same stoją) i `TutorialSystem` (samouczek nie czeka – T2). Wszystkie pozostałe (Maszyny, Zsyp, efekty na czas, Lata, Życie) stoją: ekran decyzji = gra logicznie stoi. `tick_count` płynie zawsze, `Run.life_time_ticks` (czas życia bez pauz – fale, wycena, efekty na czas, okno +1 s) tylko poza pauzą.
+- **Zatrzymana Klepsydra** (`Hourglass.stop_for_ticks`) to nie pauza: stoi piasek i Lata (D54, `Hourglass.years_flowing()`), reszta płynie razem z `life_time_ticks`.
+- Systemy żyją jedno życie: `Run.start()` woła `dispose()` starych (odłączenie od `EventBus`) i buduje nowe. Wyjątek: dymki demona po śmierci `sand_out` przechodzą na nowe życie (`DemonSystem.carry_over()`).
 
 ## 5. Losowość
 

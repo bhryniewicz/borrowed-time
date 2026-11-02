@@ -19,7 +19,7 @@ Import `.ttf`: `antialiasing = 0`, `hinting = 0`, `subpixel_positioning = 0`, `a
 | `LabelPlaque` | `hd-plaque` | Silkscreen 32 | `bone` |
 | `LabelTitle` | `hd-title` | Silkscreen 24 | `bone` |
 | `LabelLabel` (i domyślny `Label`) | `hd-label` | Silkscreen 16 | `bone` |
-| `LabelBody` | `hd-body` | Pixelify 22, `line_spacing` 6 (linia 28) | `bone-shade` |
+| `LabelBody` | `hd-body` | Pixelify 22, `line_spacing` 0 (linia fontu = 28) | `bone-shade` |
 | `LabelMuted` | – | Silkscreen 16 | `flesh` (tylko na `void`/`void-2`) |
 | `LabelAlarm` | – | Silkscreen 16 | `alarm` |
 | `Button` / `ButtonPrimary` / `ButtonSecondary` | – | Silkscreen 24 (`ButtonLg` 32) | `bone`, disabled `flesh-dark` |
@@ -37,3 +37,7 @@ Z tego samego zrzutu („ŻĄDŁO · ZAŻÓŁĆ GĘŚLĄ JAŹŃ” w `hd-plaque`
 - Ó i Ć mają własne glify Silkscreen z akcentem wysoko nad wersalikiem – w tablicy stanu (32) akcent wychodzi ponad górną ramkę tablicy (nachodzi na `scab`).
 - Kropka nad Ż przy 16 px jest widoczna (2×2 px).
 - Do propozycji w M2 (Q-004): (a) własne glify PL w stylu Silkscreen (FontFile z dorysowanymi znakami), albo (b) Pixelify dla etykiet PL; plus +4 px górnego marginesu tablicy przy PL. EN (ekran gry) nie jest dotknięty.
+
+## Interlinia jak w systemie (M1, 31.10.2026)
+
+Tokeny systemu: `hd-timer` i `hd-plaque` – `lineHeight` 1.0, `hd-title` i `hd-label` – 1.1, `hd-body` – 28 px. Godot liczy wysokość linii jako ascent + descent fontu (zmierzone: Silkscreen 16 → 17 + 5, 24 → 25 + 7, 32 → 33 + 9, 64 → 66 + 18; Pixelify 22 → 21 + 7 = 28), więc etykiety były o 4–20 px wyższe niż w makiecie (HUD klepsydry +25 px). Theme używa osobnych `FontVariation` na rozmiar z ujemnym `spacing_top/bottom` = połowa (L − (A + D)): `silkscreen_16.tres` −2/−2 (18), `silkscreen_24.tres` −3/−3 (26), `silkscreen_32.tres` −5/−5 (32), `silkscreen_64.tres` −10/−10 (64). Pixelify 22 ma już 28 px, więc `line_spacing` = 0 (wcześniejsze 6 dawało 34 px). Generuje `art/theme/gen_theme.py` (`SILK_TIGHT`). Glify się nie przycinają (`clip_text` wyłączone).

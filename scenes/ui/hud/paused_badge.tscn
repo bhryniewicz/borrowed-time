@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/paused_badge.gd" id="1_pb"]
+
+[node name="PausedBadge" type="PanelContainer"]
+mouse_filter = 2
+theme_type_variation = &"PausedBadge"
+script = ExtResource("1_pb")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelBadge"
+text = "HUD_TIME_PAUSED"
+uppercase = true

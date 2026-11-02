@@ -1,0 +1,37 @@
+{
+ "id": "ui_hourglass_alarm",
+ "out": "assets/sprites/ui/ui_hourglass_alarm.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "a": "ash-light"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV",
+   ".VB........BV.",
+   ".VB........BV.",
+   ".VBRRRRRRRRBV.",
+   "..VBRRRRRRBV..",
+   "...VBRRRRBV...",
+   "....VBRRBV....",
+   ".....VRRV.....",
+   ".....VBRV.....",
+   "....VB.RBV....",
+   "...VB..R.BV...",
+   "..VB...R..BV..",
+   ".VB....R...BV.",
+   ".VB...RRR..BV.",
+   ".VB.RRRRRR.BV.",
+   ".VBRRRRRRRRBV.",
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV"
+  ]
+ ]
+}

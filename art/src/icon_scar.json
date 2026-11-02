@@ -1,0 +1,24 @@
+{
+ "id": "icon_scar",
+ "out": "assets/sprites/ui/icon_scar.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "R": "alarm",
+  "V": "void"
+ },
+ "frames": [
+  [
+   ".......VV.",
+   "......VRV.",
+   ".V.V.VRV..",
+   "VBVBVRVB..",
+   ".VBVRVBV..",
+   "..VRVBVBV.",
+   ".VRV.V.V..",
+   "VRV.......",
+   "VV........"
+  ]
+ ]
+}

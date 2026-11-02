@@ -1,0 +1,43 @@
+{
+ "id": "theme_9p_frame_alarm",
+ "out": "assets/theme/9p_frame_alarm.png",
+ "note": "Rama pola gry w alarmie (.cl--alarm .cl-frame): krawędź alarm 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "K": "ink",
+  "A": "panel",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "RRRRRRRRRRRRRRRRRRRR......",
+   "RRRRRRRRRRRRRRRRRRRR......",
+   "RRRRRRRRRRRRRRRRRRRR......",
+   "RRRRRRRRRRRRRRRRRRRR......",
+   "RRRRaaaaaaaaaaaaRRRR......",
+   "RRRRaaaaaaaaaaaaRRRR......",
+   "RRRRaaaaaaaaaaaaRRRRKKKKKK",
+   "RRRRaaaaaaaaaaaaRRRRKKKKKK",
+   "RRRRAAAAAAAAAAAARRRRKKKKKK",
+   "RRRRAAAAAAAAAAAARRRRKKKKKK",
+   "RRRRAAAAAAAAAAAARRRRKKKKKK",
+   "RRRRAAAAAAAAAAAARRRRKKKKKK",
+   "RRRRvvvvvvvvvvvvRRRRKKKKKK",
+   "RRRRvvvvvvvvvvvvRRRRKKKKKK",
+   "RRRRvvvvvvvvvvvvRRRRKKKKKK",
+   "RRRRvvvvvvvvvvvvRRRRKKKKKK",
+   "RRRRRRRRRRRRRRRRRRRRKKKKKK",
+   "RRRRRRRRRRRRRRRRRRRRKKKKKK",
+   "RRRRRRRRRRRRRRRRRRRRKKKKKK",
+   "RRRRRRRRRRRRRRRRRRRRKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

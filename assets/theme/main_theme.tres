@@ -1,14 +1,34 @@
-[gd_resource type="Theme" load_steps=40 format=3]
+[gd_resource type="Theme" load_steps=78 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
 [ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]
 [ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]
+[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_16.tres" id="f_s16"]
+[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_24.tres" id="f_s24"]
+[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_32.tres" id="f_s32"]
+[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_64.tres" id="f_s64"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_panel.png" id="t_panel"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_panel_permanent.png" id="t_panel_permanent"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_panel_dark.png" id="t_panel_dark"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_plaque.png" id="t_plaque"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_frame.png" id="t_frame"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_frame_alarm.png" id="t_frame_alarm"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pipe_h.png" id="t_pipe_h"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_pipe_v.png" id="t_pipe_v"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_hud_head.png" id="t_hud_head"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_section_void.png" id="t_section_void"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_section_dark.png" id="t_section_dark"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tile.png" id="t_tile"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tile_scab.png" id="t_tile_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tile_ash.png" id="t_tile_ash"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tab.png" id="t_tab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tab_active.png" id="t_tab_active"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_meter_thin.png" id="t_meter_thin"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_speech.png" id="t_speech"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_avatar.png" id="t_avatar"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_last_chance.png" id="t_last_chance"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_last_chance_dim.png" id="t_last_chance_dim"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_primary.png" id="t_button_primary"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_primary_hover.png" id="t_button_primary_hover"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_primary_pressed.png" id="t_button_primary_pressed"]
@@ -82,7 +102,221 @@ texture = ExtResource("t_frame")
 texture_margin_left = 6.0
 texture_margin_top = 8.0
 texture_margin_right = 10.0
-texture_margin_bottom = 10.0
+texture_margin_bottom = 14.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_frame_alarm"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_frame_alarm")
+texture_margin_left = 6.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 14.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pipe_h"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_pipe_h")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pipe_v"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_pipe_v")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_hud_head"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+texture = ExtResource("t_hud_head")
+texture_margin_left = 0.0
+texture_margin_top = 4.0
+texture_margin_right = 0.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_section_void"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+texture = ExtResource("t_section_void")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_section_dark"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("t_section_dark")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tile"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+texture = ExtResource("t_tile")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tile_perm"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+texture = ExtResource("t_tile_scab")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_side"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("t_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tile_scab"]
+content_margin_left = 13.0
+content_margin_top = 11.0
+content_margin_right = 13.0
+content_margin_bottom = 13.0
+texture = ExtResource("t_tile_scab")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tile_ash"]
+content_margin_left = 13.0
+content_margin_top = 11.0
+content_margin_right = 13.0
+content_margin_bottom = 13.0
+texture = ExtResource("t_tile_ash")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tab"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_tab")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tab_active"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_tab_active")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_meter_thin"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_meter_thin")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_speech"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_speech")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_avatar"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_avatar")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_last_chance"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("t_last_chance")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 14.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_last_chance_dim"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("t_last_chance_dim")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 14.0
 expand_margin_right = 6.0
 expand_margin_bottom = 6.0
 
@@ -212,8 +446,10 @@ content_margin_bottom = 8.0
 texture = ExtResource("t_plaque_bone")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="sb_focus"]
 content_margin_left = 0.0
@@ -257,39 +493,52 @@ Label/colors/font_shadow_color = Color(0, 0, 0, 1)
 Label/constants/shadow_offset_x = 0
 Label/constants/shadow_offset_y = 0
 Label/font_sizes/font_size = 16
-Label/fonts/font = ExtResource("f_silk")
+Label/fonts/font = ExtResource("f_s16")
 LabelTimer/base_type = &"Label"
 LabelTimer/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 LabelTimer/colors/font_shadow_color = Color(0, 0, 0, 1)
 LabelTimer/constants/shadow_offset_x = 4
 LabelTimer/constants/shadow_offset_y = 4
 LabelTimer/font_sizes/font_size = 64
-LabelTimer/fonts/font = ExtResource("f_silk")
+LabelTimer/fonts/font = ExtResource("f_s64")
 LabelPlaque/base_type = &"Label"
 LabelPlaque/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 LabelPlaque/font_sizes/font_size = 32
-LabelPlaque/fonts/font = ExtResource("f_silk")
+LabelPlaque/fonts/font = ExtResource("f_s32")
 LabelTitle/base_type = &"Label"
 LabelTitle/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 LabelTitle/font_sizes/font_size = 24
-LabelTitle/fonts/font = ExtResource("f_silk")
+LabelTitle/fonts/font = ExtResource("f_s24")
 LabelLabel/base_type = &"Label"
 LabelLabel/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 LabelLabel/font_sizes/font_size = 16
-LabelLabel/fonts/font = ExtResource("f_silk")
+LabelLabel/fonts/font = ExtResource("f_s16")
 LabelBody/base_type = &"Label"
 LabelBody/colors/font_color = Color(0.847059, 0.709804, 0.709804, 1)
-LabelBody/constants/line_spacing = 6
+LabelBody/constants/line_spacing = 0
 LabelBody/font_sizes/font_size = 22
 LabelBody/fonts/font = ExtResource("f_body")
 LabelMuted/base_type = &"Label"
 LabelMuted/colors/font_color = Color(0.694118, 0.545098, 0.545098, 1)
 LabelMuted/font_sizes/font_size = 16
-LabelMuted/fonts/font = ExtResource("f_silk")
+LabelMuted/fonts/font = ExtResource("f_s16")
+LabelSpeech/base_type = &"Label"
+LabelSpeech/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+LabelSpeech/constants/line_spacing = 0
+LabelSpeech/font_sizes/font_size = 22
+LabelSpeech/fonts/font = ExtResource("f_body")
+LabelSpeechWho/base_type = &"Label"
+LabelSpeechWho/colors/font_color = Color(0.67451, 0.0901961, 0.0901961, 1)
+LabelSpeechWho/font_sizes/font_size = 16
+LabelSpeechWho/fonts/font = ExtResource("f_s16")
+LabelBadge/base_type = &"Label"
+LabelBadge/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
+LabelBadge/font_sizes/font_size = 24
+LabelBadge/fonts/font = ExtResource("f_s24")
 LabelAlarm/base_type = &"Label"
 LabelAlarm/colors/font_color = Color(0.937255, 0.101961, 0.101961, 1)
 LabelAlarm/font_sizes/font_size = 16
-LabelAlarm/fonts/font = ExtResource("f_silk")
+LabelAlarm/fonts/font = ExtResource("f_s16")
 Panel/styles/panel = SubResource("sb_panel")
 PanelContainer/styles/panel = SubResource("sb_panel")
 PanelPermanent/base_type = &"PanelContainer"
@@ -304,6 +553,34 @@ PanelField/base_type = &"Panel"
 PanelField/styles/panel = SubResource("sb_field")
 PausedBadge/base_type = &"PanelContainer"
 PausedBadge/styles/panel = SubResource("sb_badge")
+PanelFrameAlarm/base_type = &"Panel"
+PanelFrameAlarm/styles/panel = SubResource("sb_frame_alarm")
+PipeH/base_type = &"Panel"
+PipeH/styles/panel = SubResource("sb_pipe_h")
+PipeV/base_type = &"Panel"
+PipeV/styles/panel = SubResource("sb_pipe_v")
+PanelHudHead/base_type = &"PanelContainer"
+PanelHudHead/styles/panel = SubResource("sb_hud_head")
+PanelSectionVoid/base_type = &"PanelContainer"
+PanelSectionVoid/styles/panel = SubResource("sb_section_void")
+PanelSectionDark/base_type = &"PanelContainer"
+PanelSectionDark/styles/panel = SubResource("sb_section_dark")
+PanelTile/base_type = &"PanelContainer"
+PanelTile/styles/panel = SubResource("sb_tile")
+PanelTilePerm/base_type = &"PanelContainer"
+PanelTilePerm/styles/panel = SubResource("sb_tile_perm")
+PanelSide/base_type = &"PanelContainer"
+PanelSide/styles/panel = SubResource("sb_side")
+PanelTileScab/base_type = &"PanelContainer"
+PanelTileScab/styles/panel = SubResource("sb_tile_scab")
+PanelTileAsh/base_type = &"PanelContainer"
+PanelTileAsh/styles/panel = SubResource("sb_tile_ash")
+PanelSpeech/base_type = &"PanelContainer"
+PanelSpeech/styles/panel = SubResource("sb_speech")
+PanelAvatar/base_type = &"PanelContainer"
+PanelAvatar/styles/panel = SubResource("sb_avatar")
+PanelBare/base_type = &"PanelContainer"
+PanelBare/styles/panel = SubResource("sb_empty")
 Button/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_hover_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_pressed_color = Color(0.952941, 0.847059, 0.847059, 1)
@@ -311,7 +588,7 @@ Button/colors/font_focus_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_hover_pressed_color = Color(0.952941, 0.847059, 0.847059, 1)
 Button/colors/font_disabled_color = Color(0.541176, 0.415686, 0.423529, 1)
 Button/font_sizes/font_size = 24
-Button/fonts/font = ExtResource("f_silk")
+Button/fonts/font = ExtResource("f_s24")
 Button/styles/normal = SubResource("sb_btn")
 Button/styles/hover = SubResource("sb_btn_hover")
 Button/styles/pressed = SubResource("sb_btn_pressed")
@@ -325,6 +602,20 @@ ButtonSecondary/styles/normal = SubResource("sb_btn2")
 ButtonSecondary/styles/hover = SubResource("sb_btn2_hover")
 ButtonLg/base_type = &"Button"
 ButtonLg/font_sizes/font_size = 32
+ButtonLg/fonts/font = ExtResource("f_s32")
+TabButton/base_type = &"Button"
+TabButton/styles/normal = SubResource("sb_tab")
+TabButton/styles/hover = SubResource("sb_tab")
+TabButton/styles/pressed = SubResource("sb_tab_active")
+TabButton/styles/hover_pressed = SubResource("sb_tab_active")
+TabButton/styles/disabled = SubResource("sb_tab")
+TabButton/styles/focus = SubResource("sb_focus")
+ButtonLastChance/base_type = &"Button"
+ButtonLastChance/styles/normal = SubResource("sb_last_chance")
+ButtonLastChance/styles/hover = SubResource("sb_last_chance")
+ButtonLastChance/styles/pressed = SubResource("sb_last_chance_dim")
+ButtonLastChance/styles/disabled = SubResource("sb_last_chance_dim")
+ButtonLastChance/colors/font_disabled_color = Color(0.952941, 0.847059, 0.847059, 1)
 ProgressBar/styles/background = SubResource("sb_meter_bg")
 ProgressBar/styles/fill = SubResource("sb_fill_sand")
 ProgressBar/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
@@ -335,3 +626,9 @@ MeterBlood/base_type = &"ProgressBar"
 MeterBlood/styles/fill = SubResource("sb_fill_blood")
 MeterGrace/base_type = &"ProgressBar"
 MeterGrace/styles/fill = SubResource("sb_fill_grace")
+MeterThin/base_type = &"ProgressBar"
+MeterThin/styles/background = SubResource("sb_meter_thin")
+MeterThin/styles/fill = SubResource("sb_fill_sand")
+MeterStreak/base_type = &"ProgressBar"
+MeterStreak/styles/background = SubResource("sb_meter_thin")
+MeterStreak/styles/fill = SubResource("sb_fill_blood")

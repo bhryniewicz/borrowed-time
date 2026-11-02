@@ -1,0 +1,38 @@
+{
+ "id": "demon_portrait",
+ "out": "assets/sprites/characters/demon_portrait.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "a": "ash-light",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "......VVVVVVVV......",
+   "....VVVVVVVVVVVV....",
+   "...VVBBBBBBBBBBVV...",
+   "...VBBBBBBBBBBBBV...",
+   "...VBVVVBBBBVVVBV...",
+   "...VBVRVBBBBVRVBV...",
+   "...VBVVVBBBBVVVBV...",
+   "...VRrRBBBBBBRrRV...",
+   "...VrRrBBVVBBrRrV...",
+   "..VVAAVVVVVVVVAAVV..",
+   ".VaAAaAAAAAAAAaAAaV.",
+   ".VAAVAVaVaVaVAVAAV..",
+   "VAAAVAVaVaVaVAVAAAV.",
+   "VaV.VAAAAAAAAAAV.VaV",
+   "VaV..VAAArrAAAV..VaV",
+   "VaVV..VVVVVVVV..VVaV",
+   ".VaaVVVVVVVVVVVVaaV.",
+   "..VVAAAAAAAAAAAAVV..",
+   ".VAAAAAAArrAAAAAAAV.",
+   "VAAAAAAAArrAAAAAAAAV"
+  ]
+ ]
+}

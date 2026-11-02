@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_section_dark",
+ "out": "assets/theme/9p_section_dark.png",
+ "note": "Sekcja panelu (.cl-eye): void-2, dół ink 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "vvvv",
+   "vvvv",
+   "vvvv",
+   "vvvv",
+   "KKKK",
+   "KKKK",
+   "KKKK",
+   "KKKK"
+  ]
+ ]
+}

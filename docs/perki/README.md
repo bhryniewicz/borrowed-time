@@ -8,6 +8,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | `01_drzewo_blizn.md` | Drzewo Blizn (34 perki) |
 | `02_drzewko_maszyny.md` | drzewko Maszyny (70 zębatek) |
 | `03_laski_pakty_i_modyfikatory.md` | Łaski, Pakty z kart, Kajdany, modyfikatory postaci |
+| `klepsydra.md` | przegląd zawartości Klepsydry pod staty i efekty M1 (wyrażalne / brak typu / brak statu) |
 
 ## Proces: najpierw `planned`, potem dane
 

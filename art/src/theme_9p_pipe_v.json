@@ -1,0 +1,23 @@
+{
+ "id": "theme_9p_pipe_v",
+ "out": "assets/theme/9p_pipe_v.png",
+ "note": "Rura pionowa ramy (.cl-pipe--v): 10 px (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "f": "flesh-dark",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKFFFfKKK",
+   "KKKFFFfKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

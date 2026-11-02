@@ -87,16 +87,19 @@ Konwencja: `snake_case`, końcówki `_mult` (mnożnik, domyślnie 1.0), `_add` (
 | `sand_rate_mult` | float | 1.0 | 0.5–2.0 | `Hourglass` | Slow Grains ×0.95, Okup/Cichy Piasek (do `sand_slow_cap`), Hazardzista ×1.05, Pact of Flesh ×1.10, Kajdany ×1.2/×1.5, Pośpiech ×2 (0:15) |
 | `sand_slow_cap_pct` | float | 0.15 | stałe | `DemonCounter` | limit Okupu (C6); Cichy Piasek ma własny limit (D8c) |
 | `quiet_sand_cap_pct` | float | 0.04 | stałe | `Blessings` | limit Cichego Piasku: 2 Łaski × −2% (D8c) |
-| `kill_sand_add_s` | float | 1.0 | 0–3 | `LootSystem` | C3 |
-| `kill_sand_cap_per_min_s` | float | 15 | 0–30 | `LootSystem` | C3 |
+| `kill_bonus_s` | float | 1.0 | 0–3 | `Hourglass` | C3 (d. `kill_sand_add_s`; nazwa z rejestru, M1) |
+| `kill_bonus_cap_s_per_min` | float | 15 | 0–30 | `Hourglass` | C3 (d. `kill_sand_cap_per_min_s`; nazwa z rejestru, M1) |
 | `alarm_threshold_s` | float | 30 | 15–90 | `Hourglass`, HUD | Kajdany „Krótszy Lont” 60 |
 | `last_chance_uses` | int | 1 | 0–2 | `YearsSystem` | One More Chance 2 |
 | `last_chance_sand_s` | float | 60 | 30–60 | `YearsSystem` | „Krótszy Lont” ×0.5 |
-| `borrowed_minute_available` | bool | false | – | `Hourglass` | Borrowed Minute (once_per_life) |
+| ~~`borrowed_minute_available`~~ | – | – | – | – | niepotrzebny: Borrowed Minute to typ efektu `extra_life_minute_once` (M3), nie stat |
 | `build_sand_refund_s` | float | 0 | 0–15 | `BuildSystem` | Clockwork Heart +10 |
 | `survivor_sand_add_s` | float | 0 | 0–5 | `SurvivorSystem` | Odkupienie +3 (klauzula +6) |
 | `souls_sand_mult` | float | 1.0 | 0.5–1.0 | `DemonCounter` (Okup), `SurvivorSystem` | Oko (Kaplica) # ROBOCZE: ×0.75 |
 | `years_from_time_mult` | float | 1.0 | 0.5–1.5 | `YearsSystem` | Kręgi, przyszłe perki |
+| `curse_floor_s` | float | 5 | 0–30 | `Hourglass` | E2: złe karty nie schodzą poniżej 0:05 (nie zmieniać efektem zawartości) |
+
+W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, `kill_bonus_s`, `kill_bonus_cap_s_per_min`, `last_chance_sand_s`, `curse_floor_s`. Reszta tej tabeli – przy kamieniu systemu-właściciela (przegląd: `klepsydra.md`).
 
 ### 4.2 Maszyny, budowa, części, kryształy
 
@@ -220,21 +223,24 @@ Konwencja: `snake_case`, końcówki `_mult` (mnożnik, domyślnie 1.0), `_add` (
 
 ### 5.1 Typy
 
-| Typ | Pola | Działa | Przykład |
-| --- | --- | --- | --- |
-| `add` | `stat`, `value: float` | do końca życia (perk, Łaska, postać) | `{"type":"add","stat":"start_sand","value":30}` |
-| `mult` | `stat`, `value: float` | jw. | `{"type":"mult","stat":"sand_rate_mult","value":0.95}` |
-| `flag` | `flag: StringName`, `value: bool` | jw.; tylko `max_level: 1` | `{"type":"flag","flag":"room_chapel_open_at_start","value":true}` |
-| `grant_on_life_start` | `item: StringName`, `count: int`, `tags[]` | przy `life_started` | `{"type":"grant_on_life_start","item":"crystal_quartz","count":1,"tags":["machines_only"]}` |
-| `instant` | `resource` (sand/blood/souls/scrap/years/crystal_*), `value` | natychmiast (karty) | `{"type":"instant","resource":"blood","value":120}` |
-| `timed` | `stat`, `op: add/mult`, `value`, `duration_s` | przez czas; licznik stoi w pauzie (E6) | `{"type":"timed","stat":"machine_cycle_mult","op":"mult","value":0.8,"duration_s":20}` |
-| `charges` | `stat`, `op`, `value`, `charges: int`, `event_filter` | na następne N pasujących zdarzeń | Rzeźnicki Hak: `blood_mult_verdict` ×1.5, 5× `victim_killed{family=verdict}` |
-| `once_per_life` | `trigger: event`, `effect: {…}`, `uses: int` | raz (lub `uses`) na życie | Borrowed Minute: `sand_reached_zero` → `instant sand +60` |
-| `trigger` | `event`, `effect`, `condition` (opcjonalnie), `cooldown_s` | przy każdym zdarzeniu | Clockwork Heart: `machine_built` → `instant sand +10` |
-| `delayed` | `delay_s`, `effect` | po czasie (Pożyczka u Demona) | `{"type":"delayed","delay_s":180,"effect":{"type":"instant","resource":"sand","value":-150,"floor_s":5}}` |
-| `set` | `stat`, `value` | nadpisanie (Dwie Strony Monety, Ostatnie Kajdany) | `{"type":"set","stat":"trial_fixed_chance","value":0.5}` + `charges` |
+Kolumna „Typ” to **semantyka** (jak projektant myśli o efekcie). W danych (`effects: [{"type": …}]`) obowiązuje **id z `data/effects_catalog.json`** (D44 – typy zatwierdza Mechanik); nazwy z tej tabeli są aliasami. Uzgodnione w M1 (Q-012, Q-026). Status: ✓ = `implemented`, P = `planned` w katalogu, – = brak wpisu (prośba Q-029, kamień wg pliku kamienia).
 
-Zdarzenia (czas przeszły, `EventBus`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight,sin}`, `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `trophy_gained`, `trophy_hung`, `trophy_burnt`, `helper_recruited`, `helper_hired`, `sand_reached_zero`, `alarm_entered`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
+| Typ | Pola | Działa | Id w katalogu (status, kamień) | Przykład (format danych) |
+| --- | --- | --- | --- | --- |
+| `add` | `stat`, `value: float` | do końca życia (perk, Łaska, postać) | `stat_mod` `op: add` (✓ M1) | `{"type":"stat_mod","stat":"start_sand","op":"add","value":30}` |
+| `mult` | `stat`, `value: float` | jw. | `stat_mod` `op: mult` (✓ M1; odchylenia sumowane – 5.3) | `{"type":"stat_mod","stat":"sand_rate_mult","op":"mult","value":0.95}` |
+| `flag` | `flag: StringName`, `value: bool` | jw.; tylko `max_level: 1` | `flag_set` (– M3) | `{"type":"flag_set","flag":"room_chapel_open_at_start","value":true}` |
+| `grant_on_life_start` | `item: StringName`, `count: int`, `tags[]` | przy `life_started` | `add_scrap_start` (– M3), `add_crystal_start` (– M4), `start_with_helper` / `start_helper` (– M6/M11). Piasek na start = `stat_mod start_sand`, nie osobny typ | `{"type":"add_crystal_start","crystal":"quartz","machines_only":true}` |
+| `instant` | `resource`, `value` | natychmiast (karty) | sand: `add_sand_instant` (✓ M1; ujemny = floor `curse_floor_s`); blood/souls/scrap/crystal: `add_blood`, `add_souls`, `add_scrap`, `add_crystal` (– M8); years: `add_years` (– M7/M8) | `{"type":"add_sand_instant","value":30}` |
+| `timed` | `stat`, `op: add/mult`, `value`, `duration_s` | przez czas; licznik stoi w pauzie (E6) | `stat_mod` + `duration_s` (✓ M1); skrót `sand_rate_mult_timed` (P M8) | `{"type":"stat_mod","stat":"sand_rate_mult","op":"mult","value":2.0,"duration_s":15}` |
+| zatrzymanie piasku | `duration_s` | piasek stoi, Maszyny i fale pracują, Lata stoją (D54); **nie** pauza, **nie** `sand_rate_mult` ×0 | `stop_sand_timed` (P M8) → `Hourglass.stop_for_ticks` | `{"type":"stop_sand_timed","duration_s":45}` |
+| `charges` | `stat`, `op`, `value`, `charges: int`, `event_filter` | na następne N pasujących zdarzeń | `stat_mod` + `charges` (– M8) i typy `next_n_*`, `next_trial_points` (P M2 / ✓ M8) | Rzeźnicki Hak: `blood_mult_verdict` ×1.5, 5× `victim_killed{family=verdict}` |
+| `once_per_life` | `trigger: event`, `effect: {…}`, `uses: int` | raz (lub `uses`) na życie | Borrowed Minute: `extra_life_minute_once` (P M3; hak `LifeSystem.before_death`); ogólny `once_per_life` (– M3) | `{"type":"extra_life_minute_once","value":60}` |
+| `trigger` | `event`, `effect`, `condition` (opcjonalnie), `cooldown_s` | przy każdym zdarzeniu | `event_hook` (– M3) | Clockwork Heart: `{"type":"event_hook","event":"machine_built","effect":{"type":"add_sand_instant","value":10}}` |
+| `delayed` | `delay_s`, `effect` | po czasie (Pożyczka u Demona) | `delayed` (– M8; kamień M8 ma tylko `pact:demons_loan`) | `{"type":"delayed","delay_s":180,"effect":{"type":"add_sand_instant","value":-150}}` |
+| `set` | `stat`, `value` | nadpisanie (Dwie Strony Monety, Ostatnie Kajdany) | `set` (– M8/M9; kamień M8: `pact:two_faced_coin`) | `{"type":"set","stat":"trial_fixed_chance","value":0.5}` + `charges` |
+
+Zdarzenia (czas przeszły, `EventBus`; nazwy M1 wg `mechaniki/API.md`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight,sin}`, `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `trophy_gained`, `trophy_hung`, `trophy_burnt`, `helper_recruited`, `helper_hired`, `sand_out` (d. `sand_reached_zero`), `alarm_started` / `alarm_ended` (d. `alarm_entered`), `sand_added`, `sand_removed`, `effect_added` / `effect_removed`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
 
 ### 5.2 Zasady składania
 

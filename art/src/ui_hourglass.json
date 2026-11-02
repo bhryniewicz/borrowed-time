@@ -1,0 +1,37 @@
+{
+ "id": "ui_hourglass",
+ "out": "assets/sprites/ui/ui_hourglass.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV",
+   ".VB........BV.",
+   ".VB........BV.",
+   ".VBFFFFFFFFBV.",
+   "..VBFFFFFFBV..",
+   "...VBFFFFBV...",
+   "....VBFFBV....",
+   ".....VFFV.....",
+   ".....VBFV.....",
+   "....VB.FBV....",
+   "...VB..F.BV...",
+   "..VB...F..BV..",
+   ".VB....F...BV.",
+   ".VB...FFF..BV.",
+   ".VB.FFFFFF.BV.",
+   ".VBFFFFFFFFBV.",
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV"
+  ]
+ ]
+}

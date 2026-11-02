@@ -7,6 +7,9 @@ extends RefCounted
 
 var bot_name: StringName = &"idle"
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## true = legal() zwraca tez akcje kind "debug" (runner: --allow-debug). Domyslnie bot ich nie widzi (Q-019b),
+## wiec zycie konczy piasek, a nie bot.
+var allow_debug: bool = false
 
 
 func _init(bot_seed: int = 0) -> void:
@@ -18,9 +21,10 @@ func step() -> void:
 	pass
 
 
-## Legalne akcje (enabled) z GameAPI.
+## Legalne akcje (enabled) z GameAPI; bez kind "debug", chyba ze allow_debug.
 func legal() -> Array[Dictionary]:
-	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return bool(a["enabled"]))
+	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG))
 
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).

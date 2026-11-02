@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_section_void",
+ "out": "assets/theme/9p_section_void.png",
+ "note": "Sekcja panelu (.cl-cur/.cl-res): void, dół ink 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "VVVV",
+   "VVVV",
+   "VVVV",
+   "VVVV",
+   "KKKK",
+   "KKKK",
+   "KKKK",
+   "KKKK"
+  ]
+ ]
+}

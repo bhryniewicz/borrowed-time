@@ -1,7 +1,19 @@
 {
-  "_note": "Wszystkie liczby ROBOCZE. Źródło: DECYZJE.md §4",
+  "_note": "Wszystkie liczby ROBOCZE, chyba że note sekcji mówi inaczej. Źródło: DECYZJE.md §4, balans.md",
   "time": {"tick_seconds": 0.05},
-  "hourglass": {},
+  "hourglass": {
+    "_note": "M1 · mechaniki/01. Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 180 (C4), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
+    "start_sand": 180,
+    "rate": 1.0,
+    "alarm_threshold_s": 30,
+    "alarm_hysteresis_s": 1,
+    "kill_bonus_s": 1,
+    "kill_bonus_cap_s_per_min": 15,
+    "kill_bonus_window_s": 60,
+    "curse_floor_s": 5,
+    "last_chance_sand_s": 60,
+    "tick_display_hz": 4
+  },
   "floor": {},
   "machines": {},
   "chute": {},
@@ -19,5 +31,17 @@
   "scar_tree": {},
   "upgrade_tree": {},
   "characters": {},
-  "tutorial": {}
+  "tutorial": {
+    "_note": "M1 · mechaniki/14 §10 · ROBOCZE (M1 §6). Opóźnienia kwestii per flaga: data/tutorial.json → delay_s",
+    "speech_ttl_s": 5
+  },
+  "demon": {
+    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: speech_ttl_s 5 (dialog 4–6 s), offer_priority true (W2 – decyzja)",
+    "speech_ttl_s": 5,
+    "offer_priority": true
+  },
+  "debug": {
+    "_note": "Akcje debug_* (F1/F2). Nie balans – tylko narzędzie.",
+    "sand_step_s": 60
+  }
 }

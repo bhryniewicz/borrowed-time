@@ -1,0 +1,16 @@
+# Kontrola metryk Klepsydry na akcjach debug (bot losowy z --allow-debug): pauzy, dodawanie/zabieranie piasku.
+# Nie mówi nic o balansie – sprawdza, że metryki liczą to, co gra robi.
+nazwa: m1-debug-stres
+hipoteza: "pause_total_s = life_length_s − life_time_s; sand_added_by_source.debug = 60 s × liczba debug_add_sand"
+kryterium: "różnica |life_length_s − life_time_s − pause_total_s| ≤ 0,05 s w każdym życiu; 0 odrzuconych akcji"
+typ: stres
+pozwol_debug: true
+nadpisania: {}
+postacie: [condemned]
+boty: [losowy]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+zycia_na_sesje: 1
+max_ticks: 24000
+metryki: [life_length_s, life_time_s, pause_total_s, alarm_count, alarm_time_s, sand_added_by_source, sand_removed_by_source, sand_net_rate_60s, actions_rejected]

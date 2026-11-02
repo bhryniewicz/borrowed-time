@@ -252,6 +252,24 @@ Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280
 
 ---
 
+## W grze – HUD Piwnicy (M1, 31.10.2026, status `placeholder`)
+
+Źródło siatek: `GRIDS` w `components/bundle.js` systemu (kopia `art/ui/system_grids.json`) i CSS makiety `ScreenCellar` (rama). Generator: `python3 art/ui/gen_hud_sprites.py` → `art/src/<id>.json` → `assets/sprites/…`. 9-patche: `art/theme/gen_theme.py` → `assets/theme/9p_*.png`.
+
+| id | Plik | Rozmiar | Skala | Źródło w systemie |
+| --- | --- | --- | --- | --- |
+| `ui_hourglass`, `ui_hourglass_alarm` | `assets/sprites/ui/` | 14×21 | ×5 | `GRIDS.hourglass` / `hourglassAlarm` (prawy panel `.cl-hg`) |
+| `ui_hourglass_small` | `assets/sprites/ui/` | 7×8 | ×3 | `GRIDS.hourglassSmall` (`PausedBadge`) |
+| `icon_blood`, `icon_soul` | `assets/sprites/ui/` | 8×10, 8×8 | ×3 | `GRIDS.blood` / `soul` |
+| `icon_scar`, `icon_slot`, `icon_scrap`, `icon_victim_mask` | `assets/sprites/ui/` | 10×9, 14×11, 18×14, 16×18 | ×2 | `GRIDS.*` (siatka zasobów `.cl-res`) |
+| `icon_trophy` | `assets/sprites/ui/` | 7×9 | ×3 | `TOOTH` w makiecie `ScreenCellar` |
+| `icon_crystal_garnet`, `icon_helper`, `icon_envelope_red`, `icon_key`, `icon_pact` | `assets/sprites/ui/` | 13×17, 16×16, 24×16, 16×16, 16×16 | ×2 (`icon_slot` w zakładce ×3) | `GRIDS.crystalGarnet / executionerIcon / envelopeRed / cardIconKey / cardIconPact` (zakładki `TABS`) |
+| `demon_portrait` | `assets/sprites/characters/` | 20×20 | ×3 | `GRIDS.demon` (awatar 84×84 na dolnym pasku) |
+| `bulb_on`, `bulb_alarm_0`, `bulb_alarm_1` | `assets/sprites/ui/` | 6×6 | ×3 | `.cl-bulb` (18×18, krawędź `ink`); alarm: zapalona `alarm` / zgaszona `scab` |
+| `frame_joint` | `assets/sprites/ui/` | 22×22 | ×1 | `.cl-joint` |
+| `speech_tail` | `assets/sprites/ui/` | 16×20 | ×1 | `.cl-speech:before` (wariant D) |
+| `theme_9p_frame(_alarm)`, `theme_9p_pipe_h/v`, `theme_9p_hud_head`, `theme_9p_section_void/dark`, `theme_9p_tile(_scab/_ash)`, `theme_9p_tab(_active)`, `theme_9p_meter_thin`, `theme_9p_speech`, `theme_9p_avatar`, `theme_9p_last_chance(_dim)` | `assets/theme/` | – | ×1 | CSS makiety `ScreenCellar` / `bundle.css` (`.bt-lastchance`) |
+
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
@@ -264,11 +282,11 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | A | **Trofea specjalne** Szczególnych: Młot (Kowal), Sakiewka (Lichwiarz), Talia (Hazardzista), Różaniec (Kapłan); Zegar jest | ok. 10×12 | Z2 |
 | A | **Ikony 18 Kajdan** (3 progi × wybór 1 z 3 + Ostatnie; tagi kill/spare/gamble/automation/time/economy) + rząd ikon w HUD | 16×16 ×2 | L4, L6 |
 | A | **Pasek Lat** `YEARS n / 100` z kreskami progów 25/50/75/90 % | 340×20 | L6 |
-| A | Ikony zasobów jako pliki: **Złom, Kwarc, Granat, Onyks, Opal, Gniazda, Klucz** (w bundlu tylko siatki; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
+| A | Ikony zasobów jako pliki: **Kwarc, Onyks, Opal** (Złom, Granat, Gniazdo, Klucz – są w grze od M1 jako PNG z siatek bundla, wyżej; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
 | A | **7 ikon grzechów** (Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta) do plakietek i tagu Grzech Maszyny | 16×16 | O4, M10 |
 | A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) i stan „pełny” (nogi w rynnie) | ×3 | O1 |
 | A | **`PULL!`** dymek i **pulsowanie bezczynnej Maszyny** (2 klatki obwódki) | – | M12 |
-| A | **Awatar demona wsuwa się** – 3 klatki (albo przesunięcie 3 skokami) | 84×84 | W2 |
+| A | **Awatar demona `talk`** (2 kl., 4 fps) – wsuwanie robi scena 3 skokami (M1) | 84×84 | W2 |
 | A | Warianty **`work_reduced`** 5 Maszyn z krwią | 48×48 | F4 |
 | A | **Animacje wyniku** Maszyny (zgon / ocalenie / los Próby) – krótkie sekwencje | 48×48 | 02-Pulapki „do zrobienia” |
 | B | **Złomowisko** – stany: zbudowane / pracujące (2–4 klatki) | 48×48 ×3 | Z3 |

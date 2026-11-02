@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_tile",
+ "out": "assets/theme/9p_tile.png",
+ "note": "Kafel zasobu (.cl-res>div) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKvvvvKKK",
+   "KKKvvvvKKK",
+   "KKKvvvvKKK",
+   "KKKvvvvKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

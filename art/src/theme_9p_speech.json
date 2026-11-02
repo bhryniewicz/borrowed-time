@@ -1,0 +1,30 @@
+{
+ "id": "theme_9p_speech",
+ "out": "assets/theme/9p_speech.png",
+ "note": "Dymek demona (.cl-speech): bone, ink 4, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKBBBBKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK"
+  ]
+ ]
+}

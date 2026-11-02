@@ -1,41 +1,321 @@
-# Klepsydra – STUB M0: stos pauz bez piasku. Pelna logika (upływ, mnozniki, alarm, koniec zycia) – M1,
-# docs/mechaniki/01_klepsydra_i_czas.md. Kazda pauza piasku tylko przez push_pause/pop_pause (powody z 01 §2.2).
+# Klepsydra (M1): piasek w tickach, stos pauz, mnozniki tempa, Zatrzymana Klepsydra, +1 s za zabojstwo z limitem,
+# alarm z histereza, sand_out przy 0. Bez Timer/delta/Time – tylko Run.tick() i GameAPI (wym. 1, 2).
+# Stan piasku zyje w Run.sand_ticks (dziennik JSONL czyta go w kazdej linii); zmiany tylko metodami tego pliku.
+# Pauza != zatrzymanie: pauza (push_pause) stoi wszystko poza Demon/Tutorial; stop_for_ticks stoi tylko piasek
+# i Lata (D54) – Maszyny, fale i efekty na czas plyna. Specyfikacja: docs/mechaniki/01_klepsydra_i_czas.md, API.md.
 extends Node
 
-var _pauses: Array[StringName] = []
+## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
+const PAUSE_REASONS: Array[StringName] = [
+	&"build", &"drafting", &"envelope", &"counter", &"shackles", &"offer", &"demon_scene", &"upgrade_tree",
+	&"menu", &"tutorial_modal", &"debug",
+]
+## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.
+const SOURCE_CURSE: StringName = &"curse"
+const CURSE_SOURCES: Array[StringName] = [SOURCE_CURSE]
+
+var _pauses: Dictionary = {}  # StringName -> int (licznik per powod)
+var _rate_mults: Dictionary = {}  # StringName -> float
+var _stop_ticks: int = 0
+var _acc: float = 0.0
+## Zabojstwa z dodatkiem w oknie: [{t: life_time_ticks, s: float}]
+var _kill_window: Array[Dictionary] = []
+var _flow_ticks: int = 0
+var _out_emitted: bool = false
+var _last_rate: float = -1.0
+var alarm: bool = false
+
+## Piasek w tickach (= Run.sand_ticks).
+var sand_ticks: int:
+	get:
+		return Run.sand_ticks
 
 
-## Czysci stos pauz (start zycia).
+## Czysci stan (start zycia): pauzy, mnozniki, zatrzymanie, okno zabojstw, alarm. Pauza zdjeta -> pause_changed.
 func reset() -> void:
+	var was_paused := is_paused()
 	_pauses.clear()
+	_rate_mults.clear()
+	_stop_ticks = 0
+	_acc = 0.0
+	_kill_window.clear()
+	_flow_ticks = 0
+	_out_emitted = false
+	_last_rate = -1.0
+	alarm = false
+	Run.sand_ticks = 0
+	if was_paused:
+		EventBus.emit(&"pause_changed", {"paused": false, "reason": "reset", "reasons": []})
 
+
+## Ustawia piasek startowy bez zdarzen (GameAPI.start_life ogłasza stan przez announce()).
+func start_life(start_ticks: int) -> void:
+	Run.sand_ticks = maxi(0, start_ticks)
+	_out_emitted = false
+	alarm = false
+
+
+## Ogłasza stan po starcie zycia: sand_changed, sand_rate_changed, ewentualny alarm.
+func announce() -> void:
+	_emit_sand(&"life_start")
+	_check_rate()
+	_check_alarm()
+	_check_zero()
+
+
+# --- pauza -------------------------------------------------------------------------------------------------
 
 func push_pause(reason: StringName) -> void:
-	_pauses.append(reason)
+	if not PAUSE_REASONS.has(reason):
+		push_warning("Hourglass.push_pause: powod '%s' spoza PAUSE_REASONS (mechaniki/01 §2.2)" % reason)
+	var was := is_paused()
+	_pauses[reason] = int(_pauses.get(reason, 0)) + 1
+	if not was:
+		_emit_pause(reason)
 
 
-## Zdejmuje ostatnie wystapienie `reason`. Brak takiej pauzy = ostrzezenie, bez zmian.
+## Zdejmuje jedno wystapienie `reason`. Brak takiej pauzy = ostrzezenie, bez zmian.
 func pop_pause(reason: StringName) -> void:
-	var i := _pauses.rfind(reason)
-	if i < 0:
+	if not _pauses.has(reason):
 		push_warning("Hourglass.pop_pause: brak pauzy '%s' na stosie" % reason)
 		return
-	_pauses.remove_at(i)
+	_pauses[reason] = int(_pauses[reason]) - 1
+	if int(_pauses[reason]) <= 0:
+		_pauses.erase(reason)
+	if not is_paused():
+		_emit_pause(reason)
 
 
 func is_paused() -> bool:
 	return not _pauses.is_empty()
 
 
+func is_paused_by(reason: StringName) -> bool:
+	return _pauses.has(reason)
+
+
+## Powody pauzy w kolejnosci alfabetycznej (determinizm dziennika).
 func pause_reasons() -> Array[StringName]:
-	return _pauses.duplicate()
+	var out: Array[StringName] = []
+	for r: StringName in _pauses:
+		out.append(r)
+	out.sort_custom(func(a: StringName, b: StringName) -> bool: return String(a) < String(b))
+	return out
 
 
-## M0: nic. M1: upływ piasku w tickach.
-func tick() -> void:
-	pass
+# --- tempo ---------------------------------------------------------------------------------------------------
+
+## Tempo w s/s = stat sand_rate_mult × Π mnozniki z push_rate_mult.
+func rate() -> float:
+	var r := _stat(&"sand_rate_mult")
+	for id: StringName in _rate_mults:
+		r *= float(_rate_mults[id])
+	return maxf(r, 0.0)
 
 
-## M0: zawsze 0 (piasek wchodzi w M1).
+## Mnoznik tempa z id (np. &"curse_haste", 2.0). Ten sam id zastepuje poprzedni.
+func push_rate_mult(id: StringName, mult: float) -> void:
+	_rate_mults[id] = mult
+	_check_rate()
+
+
+func pop_rate_mult(id: StringName) -> void:
+	if _rate_mults.erase(id):
+		_check_rate()
+
+
+# --- Zatrzymana Klepsydra (to NIE pauza) ---------------------------------------------------------------------
+
+## Piasek stoi przez n tickow (sumuje sie). Maszyny/fale/efekty plyna; Lata stoja (D54 – YearsSystem w M9
+## pyta years_flowing()). Licznik stoi w prawdziwej pauzie.
+func stop_for_ticks(n: int) -> void:
+	if n <= 0:
+		return
+	var was := _stop_ticks > 0
+	_stop_ticks += n
+	EventBus.emit(&"sand_stopped", {"ticks": n, "remaining_s": DB.balance.ticks_to_s(_stop_ticks), "fresh": not was})
+
+
+func stopped_ticks() -> int:
+	return _stop_ticks
+
+
+func is_stopped() -> bool:
+	return _stop_ticks > 0
+
+
+## Czy Lata z czasu plyna (M9): nie w pauzie i nie przy Zatrzymanej Klepsydrze (D54).
+func years_flowing() -> bool:
+	return not is_paused() and _stop_ticks == 0
+
+
+# --- piasek ----------------------------------------------------------------------------------------------------
+
 func sand_s() -> float:
-	return 0.0
+	return DB.balance.ticks_to_s(Run.sand_ticks)
+
+
+func add_sand(ticks: int, source: StringName) -> void:
+	if ticks <= 0 or not Run.is_alive:
+		return
+	Run.sand_ticks += ticks
+	_out_emitted = false
+	EventBus.emit(&"sand_added", {
+		"ticks": ticks, "amount_s": DB.balance.ticks_to_s(ticks), "source": String(source), "sand_s": sand_s(),
+	})
+	_emit_sand(source)
+	_check_alarm()
+
+
+## Odejmuje piasek (floor 0). Zrodlo z CURSE_SOURCES nie zbija ponizej curse_floor_s (E2) – a gdy piasku jest juz
+## mniej, nic nie zabiera. floor_ticks > 0 = wlasny prog. Zwraca faktycznie zabrane ticki.
+func remove_sand(ticks: int, source: StringName, floor_ticks: int = 0) -> int:
+	if ticks <= 0 or not Run.is_alive:
+		return 0
+	var floor_t := floor_ticks
+	if CURSE_SOURCES.has(source):
+		floor_t = maxi(floor_t, DB.balance.s_to_ticks(_stat(&"curse_floor_s")))
+	var old := Run.sand_ticks
+	var new_value := maxi(old - ticks, mini(old, floor_t))
+	Run.sand_ticks = maxi(0, new_value)
+	var taken := old - Run.sand_ticks
+	EventBus.emit(&"sand_removed", {
+		"ticks": taken, "amount_s": DB.balance.ticks_to_s(taken), "requested_s": DB.balance.ticks_to_s(ticks),
+		"source": String(source), "sand_s": sand_s(),
+	})
+	if taken > 0:
+		_emit_sand(source)
+	_check_alarm()
+	_check_zero()
+	return taken
+
+
+## Zabojstwo: + kill_bonus_s, ale najwyzej kill_bonus_cap_s_per_min w oknie kroczacym kill_bonus_window_s czasu
+## zycia (bez pauz) – C3. Zwraca dodane sekundy (0 = limit; wtedy kill_bonus_capped).
+func kill_bonus() -> float:
+	var now := Run.life_time_ticks
+	var window := DB.balance.s_to_ticks(float(DB.balance.get_value("hourglass.kill_bonus_window_s", 0.0)))
+	while not _kill_window.is_empty() and now - int(_kill_window[0]["t"]) >= window:
+		_kill_window.pop_front()
+	var given := 0.0
+	for k in _kill_window:
+		given += float(k["s"])
+	var cap := _stat(&"kill_bonus_cap_s_per_min")
+	var allowed := minf(_stat(&"kill_bonus_s"), cap - given)
+	if allowed <= 0.0:
+		EventBus.emit(&"kill_bonus_capped", {"given_s": given, "cap_s": cap})
+		return 0.0
+	_kill_window.append({"t": now, "s": allowed})
+	add_sand(DB.balance.s_to_ticks(allowed), &"kill")
+	return allowed
+
+
+## Suma dodatkow z zabojstw w biezacym oknie (HUD: pasek KILLS / „+0 · CAP”).
+func kill_bonus_given_s() -> float:
+	var given := 0.0
+	for k in _kill_window:
+		given += float(k["s"])
+	return given
+
+
+## m:ss, sekundy zaokraglane w gore (0:00 dopiero przy zerze).
+func format_mmss(ticks: int) -> String:
+	var tps := DB.balance.ticks_per_second()
+	@warning_ignore("integer_division")
+	var secs: int = (maxi(0, ticks) + tps - 1) / tps
+	return format_seconds(secs)
+
+
+static func format_seconds(secs: int) -> String:
+	@warning_ignore("integer_division")
+	return "%d:%02d" % [secs / 60, secs % 60]
+
+
+# --- tick ------------------------------------------------------------------------------------------------------
+
+## Jeden krok (pierwszy w Run.tick()). Pauza: nic. Zatrzymanie: odlicza, czas zycia plynie, piasek stoi.
+func tick() -> void:
+	if not Run.is_alive or is_paused():
+		return
+	Run.life_time_ticks += 1
+	if _stop_ticks > 0:
+		_stop_ticks -= 1
+		if _stop_ticks == 0:
+			EventBus.emit(&"sand_resumed", {"sand_s": sand_s()})
+		return
+	_check_rate()
+	_acc += _last_rate
+	var whole := floori(_acc)
+	_acc -= whole
+	Run.sand_ticks = maxi(0, Run.sand_ticks - whole)
+	_flow_ticks += 1
+	if _flow_ticks % _display_interval() == 0 or Run.sand_ticks == 0:
+		_emit_sand(&"flow")
+	_check_alarm()
+	_check_zero()
+
+
+func is_out() -> bool:
+	return Run.sand_ticks <= 0
+
+
+func snapshot() -> Dictionary:
+	var reasons: Array = []
+	for r in pause_reasons():
+		reasons.append(String(r))
+	return {
+		"sand_s": sand_s(),
+		"rate": rate(),
+		"alarm": alarm,
+		"paused": is_paused(),
+		"pause_reasons": reasons,
+		"stopped_s": DB.balance.ticks_to_s(_stop_ticks),
+		"kill_bonus_given_s": kill_bonus_given_s(),
+	}
+
+
+# --- wewnetrzne ------------------------------------------------------------------------------------------------
+
+func _stat(id: StringName) -> float:
+	return Run.effects.stat(id) if Run.effects != null else EffectSystem.base_value(id)
+
+
+func _display_interval() -> int:
+	var hz := float(DB.balance.get_value("hourglass.tick_display_hz", 1.0))
+	return maxi(1, DB.balance.s_to_ticks(1.0 / maxf(hz, 0.001)))
+
+
+func _emit_sand(reason: StringName) -> void:
+	EventBus.emit(&"sand_changed", {"sand_s": sand_s(), "sand_ticks": Run.sand_ticks, "reason": String(reason)})
+
+
+func _emit_pause(reason: StringName) -> void:
+	var reasons: Array = []
+	for r in pause_reasons():
+		reasons.append(String(r))
+	EventBus.emit(&"pause_changed", {"paused": is_paused(), "reason": String(reason), "reasons": reasons})
+
+
+func _check_rate() -> void:
+	var r := rate()
+	if not is_equal_approx(r, _last_rate):
+		_last_rate = r
+		EventBus.emit(&"sand_rate_changed", {"rate": r})
+
+
+## Alarm: wejscie przy sand < prog, wyjscie przy sand > prog + histereza (mechaniki/01 §2.6).
+func _check_alarm() -> void:
+	var threshold := _stat(&"alarm_threshold_s")
+	var s := sand_s()
+	if not alarm and s < threshold:
+		alarm = true
+		EventBus.emit(&"alarm_started", {"sand_s": s, "threshold_s": threshold})
+	elif alarm and s > threshold + float(DB.balance.get_value("hourglass.alarm_hysteresis_s", 0.0)):
+		alarm = false
+		EventBus.emit(&"alarm_ended", {"sand_s": s, "threshold_s": threshold})
+
+
+func _check_zero() -> void:
+	if Run.sand_ticks <= 0 and not _out_emitted and Run.is_alive:
+		_out_emitted = true
+		EventBus.emit(&"sand_out", {"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})

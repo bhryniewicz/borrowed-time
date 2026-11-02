@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_tab_active",
+ "out": "assets/theme/9p_tab_active.png",
+ "note": "Zakładka aktywna (.cl-tab.on): panel, ramka blood 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKrrrrrrKKKKKK",
+   "KKKrrrrrrKKKKKK",
+   "KKKrrrrrrKKKKKK",
+   "KKKrrrrrrKKKKKK",
+   "KKKrrrrrrKKKKKK",
+   "KKKrrrrrrKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

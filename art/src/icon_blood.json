@@ -1,0 +1,26 @@
+{
+ "id": "icon_blood",
+ "out": "assets/sprites/ui/icon_blood.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "...VV...",
+   "..VRRV..",
+   "..VRRV..",
+   ".VRRRrV.",
+   ".VRBRrV.",
+   "VRRBRRrV",
+   "VRRRRRrV",
+   "VrRRRrrV",
+   ".VrrrrV.",
+   "..VVVV.."
+  ]
+ ]
+}

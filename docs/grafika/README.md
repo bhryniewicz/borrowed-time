@@ -4,6 +4,8 @@ Dokumentacja wyglądu gry dla agentów **grafik** i **animator** (i każdego LLM
 
 Źródła: system designu (artefakt `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K`, kopia z 28.10.2026 poza repo; wygląd = `tokens.json`, `04_assety.md`, `assets/` w tym folderze) – **wygląd**; `../DECYZJE.md` – **mechaniki i co jest nieaktualne**. Przy sprzeczności: mechanika → `DECYZJE.md`, wygląd → system designu → te pliki.
 
+**Hierarchia (D56, 31.10.2026):** 1) system designu (`https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K#readme`) – źródło prawdy o wyglądzie; gra i pliki w `grafika/` poprawiamy według niego; 2) `DECYZJE.md` – liczby i zasady mechaniki; makieta z liczbą mechaniki niezgodną z `DECYZJE.md` jest poprawiana **w systemie** (Grafik, potem kopia w `makiety_html/`); 3) pliki w tym folderze – opis systemu dla Godota (wymiary, sceny); przy rozjeździe z systemem wygrywa system, a plik się poprawia.
+
 ## Pliki
 
 | Plik | Co zawiera | Kiedy czytać |
@@ -49,4 +51,4 @@ Razem w `assets/`: **356 plików** (231 z indeksu + 93 archiwum + 31 zrzutów + 
 - 640×360 i „dziel przez 2” – **nieaktualne**; wartości tokenów stosujemy 1:1 w px ekranu.
 - Pułapki → **Maszyny**, 12 w serii B, rodziny Wyrok / Pokuta / Próba, bez wytrzymałości, 1 część (Złom – D14, Mechanizm usunięty), 4 kryształy.
 - Kolejka przy drzwiach → **Zsyp i pierścienie**; Cela → **Chór**; pasek nawrócenia → rekrutacja natychmiastowa; demon tylko na dolnym pasku; klik w kartę = zagranie.
-- Ekrany Hazard i Zabić czy ocalić – wycofane; Menu / Ustawienia / Intro / Pauza / samouczek – do przeróbki na HD; **Wybór Paktu (`ScreenPactChoice`, od Kręgu V, przed postacią – D13, D13b) – układ opisany w `03_ekrany.md` §19, komponent `PactCard` w `02_komponenty.md`, makieta `makiety_html/ScreenPactChoice.html` gotowa (zrzuty w `assets/Ekrany_zrzuty/`)**; drzewko Maszyny – render do odświeżenia (D3); `RING 60/120` i `SEAL 8` na makietach – do poprawki (D28, D24).
+- Ekrany Hazard i Zabić czy ocalić – wycofane; Menu / Ustawienia / Intro / Pauza / samouczek – do przeróbki na HD; **Wybór Paktu (`ScreenPactChoice`, od Kręgu V, przed postacią – D13, D13b) – układ opisany w `03_ekrany.md` §19, komponent `PactCard` w `02_komponenty.md`, makieta `makiety_html/ScreenPactChoice.html` gotowa (zrzuty w `assets/Ekrany_zrzuty/`)**; drzewko Maszyny – render do odświeżenia (D3); `RING 40/80` i `SEAL 5` na makietach poprawione 31.10 (Q-002, D28, D24).

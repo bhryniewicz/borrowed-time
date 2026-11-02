@@ -1,0 +1,24 @@
+{
+ "id": "icon_soul",
+ "out": "assets/sprites/ui/icon_soul.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "..VVVV..",
+   ".VRRRRV.",
+   "VRrBBrRV",
+   "VRBVVBRV",
+   "VRBBBBRV",
+   "VRrBBrRV",
+   ".VRRRRV.",
+   "..VVVV.."
+  ]
+ ]
+}

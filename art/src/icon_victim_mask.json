@@ -1,0 +1,35 @@
+{
+ "id": "icon_victim_mask",
+ "out": "assets/sprites/ui/icon_victim_mask.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".....VVVVV......",
+   "....VBBBBBV.....",
+   "...VBBBBBBBV....",
+   "...VBVVBVVBV....",
+   "...VBVVBVVBV....",
+   "...VBBBBBBBV....",
+   "...VBBVVVBBV....",
+   "...VBBBBBBBV....",
+   "....VfVfVfV.....",
+   ".....VVVVV......",
+   "...VVbbbbbVV....",
+   "..VbbbbbbbbbV...",
+   "..VbVbbbbbVbV...",
+   "..VbVbbbbbVbV...",
+   "..VFVbbbbbVFV...",
+   "...V.VbVbV.V....",
+   ".....VbVbV......",
+   ".....VVVVV......"
+  ]
+ ]
+}

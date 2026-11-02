@@ -14,7 +14,9 @@ Gra w liczbach na prawdziwej logice Godota (`godot --headless`, `scripts/sim/hea
 ```
 python3 tools/sim/sim_run.py --stan                                   # czy gra się zmieniła od ostatniej regresji
 python3 tools/sim/sim_run.py sim/scenariusze/regresja/m0_pusty.yaml   # regresja M0
+python3 tools/sim/sim_run.py sim/scenariusze/regresja/m1_klepsydra.yaml  # regresja M1
 python3 tools/sim/sim_run.py <scenariusz>.yaml --estimate             # szacunek czasu przed dużym przebiegiem
+python3 tools/sim/sim_run.py <scenariusz>.yaml --nadpisz              # nadpisz dzisiejszy wynik (domyślnie <data>-<n>-<nazwa>)
 ```
 
 Ścieżki do runnera (`--meta`, `--log-events`) `sim_run.py` podaje jako bezwzględne – runner liczy względne od `PWD`.

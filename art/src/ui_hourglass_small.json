@@ -1,0 +1,23 @@
+{
+ "id": "ui_hourglass_small",
+ "out": "assets/sprites/ui/ui_hourglass_small.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light"
+ },
+ "frames": [
+  [
+   "VVVVVVV",
+   ".VaaaV.",
+   ".VFFFV.",
+   "..VFV..",
+   "..VFV..",
+   ".VaFaV.",
+   ".VFFFV.",
+   "VVVVVVV"
+  ]
+ ]
+}

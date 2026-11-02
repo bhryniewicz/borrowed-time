@@ -1,0 +1,41 @@
+{
+ "id": "theme_9p_last_chance",
+ "out": "assets/theme/9p_last_chance.png",
+ "note": "LastChanceButton: alarm, dół blood 4, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "r": "blood",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKRRRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRRRKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

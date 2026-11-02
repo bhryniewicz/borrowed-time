@@ -256,8 +256,20 @@ Ten plik jest samouczkiem. Zasada nadrzędna: **każda nowa mechanika dopisana d
 
 ## 10. Implementacja – rejestr flag (dopisuje Mechanik)
 
-Stan M0: `Meta.tutorial_flags` istnieje (pusty słownik `id → bool`, w `Meta.to_dict()` i zapisie), `TutorialSystem` jeszcze nie (stub w M1, pełny w M12). Obowiązują **T1** (głos demona, każda kwestia raz na całą grę, przy pierwszym pojawieniu się rzeczy) i **T2** (samouczek nie blokuje gry ani piasku; pierwsze życie ok. 3 min uczy pętli). Każda flaga trafia do tej tabeli w kamieniu, który ją wprowadza; zdarzenie `tutorial_shown(key)` (SLOWNIK §9) dochodzi razem z `TutorialSystem`.
+Stan M1: `TutorialSystem` (`scripts/systems/tutorial_system.gd`, instancja `Run.tutorial`) i `DemonSystem` (`Run.demon`). Obowiązują **T1** (każda kwestia raz na całą grę) i **T2** (nie blokuje gry ani piasku).
+
+Reguły dla kodu:
+1. Lista kwestii: `data/tutorial.json → entries[]`: `{flag, key, event, delay_s, match?, milestone}` (`event` = sygnał `EventBus`, `match` = pola payloadu, które muszą się zgadzać). `DB.validate()` sprawdza: flaga unikalna, `key` w `locale/strings.csv`, `event` ma sygnał. (Odstępstwo od M1 §5: zamiast napisu `"when": "life_started+1s"` – pola `event` + `delay_s`; `balance.json → tutorial.first_speech_delay_s` zbędne.)
+2. `TutorialSystem._init` łączy się z sygnałami z listy; `dispose()` odłącza (nowe życie = nowe systemy).
+3. Zdarzenie → jeśli flaga niewidziana i `match` pasuje: `delay_s = 0` → `trigger(flag)` od razu, inaczej wpis `pending {flag, at_tick = tick_count + s_to_ticks(delay_s)}`; `tick()` (także w pauzie – T2) wyzwala dojrzałe.
+4. `trigger(flag)`: flaga w `Meta.tutorial_flags[flag] = true` od razu (zapis przy `life_settled`), `DemonSystem.say(&"tutorial", key, tutorial.speech_ttl_s)`, zdarzenie `tutorial_shown {flag, key}`. Druga próba → nic (`false`).
+5. `skip_all()` ustawia wszystkie flagi z listy i czyści `pending` (ustawienie „pomiń samouczek” – M12).
+6. Dymek z życia, które skończyło się `sand_out` (np. `TUT_FIRST_DEATH`), przechodzi na następne życie (`DemonSystem.carry_over()`), przed `DEMON_LIFE_RESTART`.
 
 | Flaga (`Meta.tutorial_flags`) | Kwestia (klucz `TUT_*`) | Wyzwalacz (zdarzenie `EventBus`) | Kamień |
 | --- | --- | --- | --- |
-| – | – | – | – |
+| `FIRST_SAND` | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
+| `FIRST_ALARM` | `TUT_FIRST_ALARM` – „Hear that? That's the last of you.” | `alarm_started` | M1 |
+| `FIRST_DEATH` | `TUT_FIRST_DEATH` – „The sand ran out. It always does.” | `life_ended` z `reason = sand_out` | M1 |
+
+Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`LifeSystem.after_life_started()`, od 2. życia, `args {n}`).

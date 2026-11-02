@@ -1,0 +1,32 @@
+{
+ "id": "theme_9p_avatar",
+ "out": "assets/theme/9p_avatar.png",
+ "note": "Awatar demona (.vD .cl-demon): void, ink 4, ramka scab 3, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKK....",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKDDDDDDKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKK"
+  ]
+ ]
+}

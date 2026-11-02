@@ -59,7 +59,7 @@ Skrypt `tools/sync_palette.py` czyta [`tokens.json`](tokens.json) (`color.tokens
 | wariant `MeterYears` | `Meter kind=years` | fill `blood` + blik `alarm`, border 4 |
 | wariant `MeterGrace` | `Meter kind=grace` | fill `grace`, cień 2 px `grace-dark` |
 | `TabBar` / `TabContainer` | `ShopTabs` | aktywna: bg `void-2`, tekst `alarm`, bez dolnej krawędzi (zlana z panelem); nieaktywna: bg `void`, tekst `flesh-dark`; Silkscreen 16 |
-| `Label` warianty | style `hd-*` | `LabelTimer` 64/`bone`/cień 4,4 `ink`; `LabelPlaque` 32; `LabelTitle` 24; `LabelLabel` 16; `LabelBody` Pixelify 22, `line_spacing` 6 (= 28 px linii), kolor `bone-shade`; `LabelMuted` 16 `flesh`; `LabelAlarm` 16 `alarm` |
+| `Label` warianty | style `hd-*` | `LabelTimer` 64/`bone`/cień 4,4 `ink`; `LabelPlaque` 32; `LabelTitle` 24; `LabelLabel` 16; `LabelBody` Pixelify 22, `line_spacing` 0 (wysokość linii fontu = 28 px – M1); Silkscreen przez `silkscreen_16/24/32/64.tres` z ujemnym `spacing_top/bottom` = interlinia z tokenów (1.1 / 1.0) – `typografia.md`, kolor `bone-shade`; `LabelMuted` 16 `flesh`; `LabelAlarm` 16 `alarm` |
 | `Tag` (własna scena `tag.tscn`) | `Tag` | `PanelContainer` + `Label` 16; warianty jak README: `sin` bg `blood`; `plain` bg `panel`; `match` border `blood`, tekst `alarm`; `neutral` border `ash-light`; `flow` bg `void-2` border+tekst `flesh`; `bored` border `flesh` tekst `bone-shade`; `angry` bg `scab` border+tekst `alarm`; `grace` bg `void-2` border `grace` cień `grace-dark`; border 3 px; `lg` = 24 px |
 | `HSlider` (Ustawienia) | suwak menu | 10 segmentów 24×24 (8×8 ×3) co 6 px, wypełnienie `bone-shade` (nie `flesh` – piasek to czas), puste `void-2` border `panel` |
 | `CheckButton` / przełącznik | para zakładek | jak `TabBar`: aktywna `void-2` + tekst `alarm` |

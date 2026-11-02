@@ -1,6 +1,6 @@
 # Symulacja · gra bez ekranu
 
-**Stan na:** 31.10.2026 · **Kamień:** M0 (zaimplementowane: M0) · **Kanon:** `../DECYZJE.md` F12, D45, D50
+**Stan na:** 31.10.2026 · **Kamień:** M0–M1 (zaimplementowane: M0, M1) · **Kanon:** `../DECYZJE.md` F12, D45, D50
 **Źródło:** `../kamienie_milowe/00_przeglad.md` §4, `../agenci/Analityk – plan.md` §6, §9. Kontrakty: `API.md`.
 **Właściciel:** Mechanik (runner, `bot_base.gd`, ten plik); boty strategii `scripts/sim/bots/bot_*.gd`, `tools/sim/`, `sim/` – Analityk (D50).
 
@@ -16,7 +16,7 @@
 | 4 | Interfejs decyzji | każda decyzja = `GameAPI.decide({id, params})` | `test_game_api.gd` |
 | 5 | Lista akcji | `available_actions()` w pełnym kształcie; `decide` odrzuca resztę (`not_available`) | `test_decide_rejects_unlisted/disabled`, `test_every_enabled_action_succeeds` |
 | 6 | Dziennik zdarzeń | `EventBus.emit` → JSONL (`--log-events`) | `test_event_bus.gd` |
-| 7 | Nadpisywanie | `--override`, `--overrides`, `DB.balance.override`, `DB.override_def` – tylko pamięć | `test_override_in_memory_only` (md5 pliku) |
+| 7 | Nadpisywanie | `--override`, `--overrides`, `--override-def` (M1), `DB.balance.override`, `DB.override_def` / `try_override_def` – tylko pamięć | `test_override_in_memory_only` (md5 pliku), `test_override_def.gd` (M1) |
 | 8 | Stan meta z wejścia | `--meta=plik.json` → `Meta.load_from_file` → `load_from_dict` | `test_meta_roundtrip.gd` |
 
 ## 2. Uruchomienie
@@ -24,7 +24,8 @@
 ```
 godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 --lives=3 --bot=random \
   --log-events=out.jsonl --override=time.tick_seconds=0.1 --overrides=f.json --meta=profile.json \
-  --character=condemned --circle=1 [--bot-seed=N] [--max-ticks=24000] [--verbose]
+  --override-def=machines/sand_cage.work_time_s=4 --character=condemned --circle=1 [--bot-seed=N] \
+  [--max-ticks=24000] [--verbose] [--allow-debug]
 ```
 
 | Argument | Domyślnie | Znaczenie |
@@ -35,8 +36,10 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | `--bot=name` | `random` | `random` (`BotRandom`), `idle`/`none` (`BotBase`, nic nie robi), inaczej `res://scripts/sim/bots/bot_<name>.gd` albo `res://scripts/sim/bot_<name>.gd` (klasa dziedziczy `BotBase`, konstruktor `_init(bot_seed)`) |
 | `--bot-seed=N` | = `--seed` | seed RNG bota (jeden bot na cały proces) |
 | `--log-events=path` | brak | dziennik JSONL (ścieżka względna = od katalogu roboczego) |
-| `--override=a.b=v` | – | nadpisanie `DB.balance` (wielokrotnie; `v` parsowane jako JSON, inaczej tekst) |
-| `--overrides=f.json` | – | płaski słownik `{"a.b": v}`; stosowany przed `--override` |
+| `--override=a.b=v` | – | nadpisanie `DB.balance` (wielokrotnie; `v` parsowane jako JSON, inaczej tekst). Klucz z `/` (`kat/id.pole=v`) działa jak `--override-def` |
+| `--overrides=f.json` | – | płaski słownik `{"a.b": v, "machines/sand_cage.work_time_s": 4}`; klucze z `/` → definicje (`DB.override_def`), reszta → `DB.balance`; stosowany przed `--override` |
+| `--override-def=kat/id.pole=v` | – | nadpisanie pola definicji `.tres` w pamięci (M1, Q-019a; wielokrotnie). **Ścisłe:** nieznana kategoria (`DB.CATEGORIES`), id albo pole → komunikat na stderr i kod wyjścia 2 (nic nie jest cicho pomijane). Kolejność: plik → `--override` → `--override-def` |
+| `--allow-debug` | off | bot widzi akcje `kind: debug` (`debug_end_life`, `debug_add_sand`…). Domyślnie `BotBase.legal()` je pomija – życie kończy piasek (Q-019b) |
 | `--meta=path` | świeże konto | `Meta` z pliku (sam słownik `Meta.to_dict()` albo zapis `{"meta": …}`) |
 | `--character=id`, `--circle=n` | `condemned`, 1 | przekazywane do `start_life` |
 | `--max-ticks=N` | 24 000 (`# ROBOCZE`, 20 min gry przy 0,05 s) | strażnik: koniec życia powodem `max_ticks` |
@@ -48,9 +51,9 @@ Wynik: **ostatnia linia stdout** to JSON (wcześniej Godot drukuje baner):
 
 ```json
 {"ok": true, "seed": 1, "bot": "random", "bot_seed": 1, "tick_seconds": 0.05, "overrides": {},
- "max_ticks": 24000, "ticks_total": 80,
- "lives": [{"life": 1, "seed": 1, "character": "condemned", "circle": 1, "ticks": 40, "seconds": 2.0,
-            "reason": "end_life_action", "scars_gained": 0}, …],
+ "def_overrides": {}, "allow_debug": false, "max_ticks": 24000, "ticks_total": 10800,
+ "lives": [{"life": 1, "seed": 1, "character": "condemned", "circle": 1, "ticks": 3600, "seconds": 180.0,
+            "life_time_s": 180.0, "reason": "sand_out", "scars_gained": 0}, …],
  "meta": { Meta.to_dict() po ostatnim życiu }}
 ```
 
@@ -69,7 +72,7 @@ Jedna linia na zdarzenie, klucze posortowane:
 | Pole | Znaczenie |
 | --- | --- |
 | `t` | `Run.tick_count` w chwili zdarzenia |
-| `sand` | `Run.sand_ticks` (M0: 0) |
+| `sand` | `Run.sand_ticks` (piasek w tickach) |
 | `life` | `Run.life_index` |
 | `seed` | seed życia |
 | `e` | nazwa zdarzenia (`API.md` §3) |
@@ -95,8 +98,13 @@ func step() -> void:
 		decide(actions[0])                 # GameAPI.decide({id, params})
 ```
 
-Zasady: bot widzi grę wyłącznie przez `available_actions()`, `snapshot()` i zdarzenia `EventBus` (może się podłączyć do sygnałów); nie pisze do `Run`/`Meta`; nie używa `Rng` gry. `BotRandom.act_chance = 0.3` (`# ROBOCZE`).
+Zasady: bot widzi grę wyłącznie przez `available_actions()`, `snapshot()` i zdarzenia `EventBus` (może się podłączyć do sygnałów); nie pisze do `Run`/`Meta`; nie używa `Rng` gry. `BotRandom.act_chance = 0.3` (`# ROBOCZE`). `legal()` pomija `kind: debug`, chyba że `allow_debug = true` (`--allow-debug`).
 
 ## 5. Co jest w M0
 
 Akcje `noop`, `end_life` (debug); zdarzenia `life_started`, `life_ended`, `life_settled`, `tick_1s`, `settings_changed`, `action`. Życie kończy tylko akcja `end_life` albo `--max-ticks` – bot losowy kończy życie po kilku sekundach gry. Klepsydra (koniec życia przez `sand_out`) – M1.
+
+## 6. Co jest w M1
+
+Akcje: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_remove_sand`, `debug_pause`, `debug_end_life` (`debug` – bot ich nie widzi). Bot losowy nie ma czym skrócić ani wydłużyć życia: **każde życie trwa dokładnie `start_sand`** (3600 ticków = 180 s, `reason: sand_out`), `alarm_started` raz na życie, `sand_changed` z `reason: flow` co 0,25 s (720 na życie). Zdarzenia M1 i payloady: `API.md` §3. Dźwignie do sweepów: `--override=hourglass.start_sand=…` (stat `start_sand`, min 60), `hourglass.rate`, `hourglass.alarm_threshold_s`, `hourglass.tick_display_hz`.
+

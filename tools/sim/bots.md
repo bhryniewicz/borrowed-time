@@ -6,7 +6,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 
 | Profil (YAML) | `--bot=` | Jak gra | Parametry | Od | Status |
 | --- | --- | --- | --- | --- | --- |
-| `losowy` | `random` | z prawdopodobieństwem `act_chance` losowa legalna akcja – dolna granica | `act_chance` 0,3 (`# ROBOCZE`, w kodzie Mechanika) | M0 | **działa** (M0: akcje `noop`, `end_life`) |
+| `losowy` | `random` | z prawdopodobieństwem `act_chance` losowa legalna akcja – dolna granica | `act_chance` 0,3 (`# ROBOCZE`, w kodzie Mechanika) | M0 | **działa** (M1: akcje `noop`, `dismiss_speech`; akcje `kind: debug` tylko z `pozwol_debug: true` w scenariuszu → `--allow-debug`) |
 | `bezczynny` | `idle` | nic nie robi – kontrola (życie kończy tylko gra albo `--max-ticks`) | – | M0 | **działa** |
 | `krwawy` | `bloody` | zabija: Wyrok, Próba po stronie Krwi, buduje pod Krew i Passę, Hak zamiast Pieca | `reserve_sand_s`, `family_pref`, `build_when`, `hang_vs_burn` | M2 | czeka |
 | `duszny` | `soulful` | ocala: Pokuta, Chór, pomocnicy, Okup | `reserve_sand_s`, `family_pref`, `survivor_policy`, `tribute_when` | M2 | czeka |
@@ -22,4 +22,4 @@ Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `bui
 
 Priorytety kroku (wszystkie boty strategii): wymuszone (Kajdany, ekrany) → `place_victim` → Ocaleni → Trofea → zakupy → oferty → Ręka → nic. Między życiami: `perk_carve` wg `perk_priority`.
 
-Uwaga M0: bot losowy losuje też `end_life` (akcja debug) – życie trwa 2–5 s gry. Od M1 (Klepsydra) bot losowy nie może kończyć życia akcją debug, inaczej `life_length_s` nic nie mówi – prośba Q-019 (b).
+Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot losowy nie ma czym ruszyć piasku i żyje dokładnie `start_sand` (180 s, `reason: sand_out`). To dolna granica „bez żadnej decyzji”. Z `pozwol_debug: true` (scenariusz `m1_debug_stres`) widzi `debug_add_sand`/`debug_remove_sand`/`debug_pause`/`debug_end_life` – tylko do kontroli metryk, nie do balansu.

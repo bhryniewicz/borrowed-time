@@ -1,12 +1,14 @@
 """Jedno wejście do wszystkich sprawdzeń „Borrowed Time” (kanon: docs/DECYZJE.md, plan M0 §5).
 
-Użycie: python3 tools/harness/harness.py [all|dane|grafika|gd|testy|sym] [-q]
+Użycie: python3 tools/harness/harness.py [all|dane|grafika|gd|testy|sym|selftest] [-q]
   all      – wszystko (domyślnie)
   dane     – data/**/*.json, stats/effects_catalog/balance/assets, locale/strings.csv, .tres + DB.validate()
   grafika  – 17 tokenów (docs/grafika/tokens.json), art/palette.json, scripts/autoload/pal.gd, piksele PNG
   gd       – gdlint (gdtoolkit, tools/harness/gdlintrc) + zakazane wywołania + literały balansu (ostrzeżenia)
   testy    – GUT: godot --headless --path . -s tests/run.gd
   sym      – headless życie: scripts/sim/headless_runner.gd -- --sim --seed=1 --lives=1 --bot=random
+  selftest – test regresyjny harnessu (tools/harness/test_harness.py, katalog tymczasowy, < 1 s): czy gd/grafika/dane
+             nadal wykrywają randi() w systemie, zapis Run w UI, kolor spoza palety, zły JSON (Q-021)
   -q       – bez linii [info]
 Kod wyjścia 1, gdy którakolwiek część ma błędy; 2 przy złym argumencie.
 """
@@ -19,11 +21,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Report, setup_stdout  # noqa: E402
 
-PARTS = ("dane", "grafika", "gd", "testy", "sym")
+PARTS = ("selftest", "dane", "grafika", "gd", "testy", "sym")
 
 
 def _run_part(name: str) -> Report:
     try:
+        if name == "selftest":
+            import test_harness
+            return test_harness.run()
         if name == "dane":
             import validate_data
             return validate_data.run()

@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_tab",
+ "out": "assets/theme/9p_tab.png",
+ "note": "Zakładka panelu (.cl-tab): void, ink 3, ramka panel 3, cień 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKAAAAAAKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

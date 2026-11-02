@@ -1,0 +1,33 @@
+{
+ "id": "icon_scrap",
+ "out": "assets/sprites/ui/icon_scrap.png",
+ "note": "system designu: GRIDS w components/bundle.js (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "..................",
+   "..................",
+   "...........VVV....",
+   "...VVVVV..VaaaV...",
+   "..VFFFFFVVVaVaV...",
+   "..VfffffVaaaaaV.V.",
+   "..VFFFFFVaVaVVVVbV",
+   "..VfffffVaaaVVBbV.",
+   ".VaaaaaaaaaaaabaV.",
+   ".VAAAAAAAAAAAbAAV.",
+   ".VAAAAAAAAAAAAAAV.",
+   ".VAAAAAAAAAAAAAAV.",
+   "..VVVVVVVVVVVVVV..",
+   ".................."
+  ]
+ ]
+}

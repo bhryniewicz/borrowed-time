@@ -9,10 +9,14 @@ Użycie:
   python3 tools/art/anim_ds.py files art/anim/<rzecz>/<id>.json ...
       → art/previews/<id>_ds.gif (podgląd do systemu: pętla, przy akcji pauza 0,9 s na końcu)
         i art/previews/<id>_ds_strip.png (taśma z numerami); do wgrania jako zasoby
-  python3 tools/art/anim_ds.py apply <kopia Animacje.md> art/anim/<rzecz>/<id>.json ... \
-        [--title "Execute"] [--note "Opis ruchu w jednym zdaniu."] [--group "Kat"]
-      → podmienia wpis tej animacji w sekcji albo dopisuje go w części swojej rzeczy
-        (gdy części nie ma – zakłada „## <group> · `<rzecz>/`” przed „## Dodawanie animacji”)
+  python3 tools/art/anim_ds.py apply <plik sekcji.md> art/anim/<rzecz>/<id>.json ... \
+        [--part "Maszyna Wyroku"] [--title "Execute"] [--note "Opis ruchu w jednym zdaniu."] [--group "Kat"]
+      <plik sekcji.md> = kopia dowolnej sekcji systemu designu (np. <dir>/project/02-Pulapki.md,
+        03-Pomocnicy.md, 04-Koperty-i-karty.md, 01-6-Ekrany-Perki-w-grze.md)
+      → podmienia wpis tej animacji (szukany po `<rzecz>/<id>.gif`) w całym pliku albo go dopisuje:
+        --part „tekst” → na końcu części, której nagłówek (## lub ###) zawiera ten tekst (brak → błąd);
+        bez --part → w części „## … `<rzecz>/`”, a gdy jej nie ma – zakłada „## <group> · `<rzecz>/`”
+        przed „## Dodawanie animacji” albo na końcu pliku
 
 <rzecz> = pole "character" w JSON-ie (executioner, machine, …) = folder w grupie zasobów Animations.
 """
@@ -152,7 +156,9 @@ def entry(src: dict, title: str, note: str) -> str:
     return "\n".join(out)
 
 
-def apply(md_path: Path, srcs: list[dict], title: str, note: str, group: str) -> None:
+def apply(md_path: Path, srcs: list[dict], title: str, note: str, group: str, part: str = "") -> None:
+    if not md_path.is_file():
+        raise SystemExit(f"brak pliku sekcji: {md_path}")
     md = md_path.read_text(encoding="utf-8")
     for src in srcs:
         rz, fid = src.get("character", "misc"), src["id"]
@@ -169,7 +175,15 @@ def apply(md_path: Path, srcs: list[dict], title: str, note: str, group: str) ->
                 lines[s:e] = block.split("\n")
                 done = True
                 break
-        if not done:
+        if not done and part:
+            head = next((i for i, l in enumerate(lines) if l.startswith(("## ", "### ")) and part in l), None)
+            if head is None:
+                raise SystemExit(f"{md_path}: brak nagłówka ##/### z tekstem „{part}” (--part)")
+            lvl = lines[head].split(" ")[0]
+            stop = ("## ",) if lvl == "##" else ("## ", "### ")
+            e = next((j for j in range(head + 1, len(lines)) if lines[j].startswith(stop)), len(lines))
+            lines[e:e] = block.split("\n")
+        elif not done:
             head = next((i for i, l in enumerate(lines) if l.startswith("## ") and f"`{rz}/`" in l), None)
             if head is None:
                 tail = next((i for i, l in enumerate(lines) if l.startswith("## Dodawanie animacji")), len(lines))
@@ -213,12 +227,12 @@ def main() -> int:
             return v
         return ""
 
-    title, note, group = opt("--title"), opt("--note"), opt("--group")
+    title, note, group, part = opt("--title"), opt("--note"), opt("--group"), opt("--part")
     if len(a) >= 2 and a[0] == "files":
         files([load(p)[0] for p in a[1:]])
         return 0
     if len(a) >= 3 and a[0] == "apply":
-        apply(Path(a[1]), [load(p)[0] for p in a[2:]], title, note, group)
+        apply(Path(a[1]), [load(p)[0] for p in a[2:]], title, note, group, part)
         return 0
     print(__doc__)
     return 2

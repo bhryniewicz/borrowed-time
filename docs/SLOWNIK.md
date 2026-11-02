@@ -16,6 +16,12 @@ Konwencje kodu: pliki i funkcje `snake_case`, klasy i węzły `PascalCase`, iden
 | Piasek | sand | `sand` (float, sekundy) | Jednostka czasu i waluty. `sand_rate` = tempo (s/s). |
 | Pauza decyzyjna | TIME PAUSED | `Hourglass.push_pause(reason)` / `pop_pause(reason)` | Stos powodów; piasek stoi, gdy stos niepusty. |
 | Alarm | LAST GRAINS | `alarm_started`, `alarm_threshold` | < 30 s. |
+| Zatrzymana Klepsydra | (żeton `STOPPED`) | `Hourglass.stop_for_ticks(n)`, `is_stopped()` | Piasek i Lata stoją, Maszyny/fale płyną; ≠ pauza (D54). |
+| Tempo | `1.0 S/S` | `Hourglass.rate()`, stat `sand_rate_mult` | Mnożnik s/s; zdarzenie `sand_rate_changed`. |
+| Premia za zabójstwo | `+1` | `Hourglass.kill_bonus()`, `kill_bonus_s`, `kill_bonus_cap_s_per_min` | +1 s, limit 15 s / 60 s (`kill_bonus_capped`). |
+| Dymek (demona) | speech | `Run.demon.say()`, `demon_speech`, `demon_speech_ended`, akcja `dismiss_speech` | Kolejka dymków; klik zamyka. |
+| Powód pauzy | pause reason | `Hourglass.PAUSE_REASONS` (`mechaniki/01` §2.2 + `debug`) | Licznik per powód; `pause_changed`. |
+| Czas życia | – | `Run.life_time_ticks` | Bez pauz; zegar efektów na czas. |
 | Krew | Blood | `blood` (int) | Waluta „teraz”. |
 | Dusze | Souls | `souls` (int) | Waluta „później”. |
 | Passa | STREAK | `streak` (int 0–20), `streak_window_s` | +5% Krwi za stopień. |
@@ -218,7 +224,7 @@ MachineNodeDef  id, branch(drive|spring|hook|floor), lane, ring_k, rank(1–5), 
 CharacterDef    id, start_machine, modifiers[EffectDef], unlock{mode, lives?, goal?}, background, portrait, silhouette
 ShackleDef      id, tag, final: bool, effects[EffectDef], text_key
 Balance         start_sand, sand_rate, alarm_threshold, slots_start(4), rings_start(4), wave_size(2), wave_interval_s(15),
-                kill_sand_add(1), kill_sand_cap_per_min(15), streak_window_s(4), streak_step(0.05), streak_max(20),
+                kill_bonus_s(1), kill_bonus_cap_s_per_min(15), streak_window_s(4), streak_step(0.05), streak_max(20),
                 life_progress_mult(1.25), life_progress_every_s(300), survivor_timeout_s(15), rare_timeout_s(30),
                 recruit_sand(15), choir_income{souls:5, every_s:20}, alembic_time_s(180), tray_max(4), hook_bonus(0.05),
                 burn_sand(20), hire_cost(100), hire_growth(1.5), helper_slots(2), hand_slots(2),
@@ -232,7 +238,7 @@ Stan: `Run` (życie: sand, blood, souls, streak, machines[], victims[], survivor
 
 Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` – `mechaniki/symulacja.md` §3) i **jeden argument `payload: Dictionary`** (`API.md` §3; zapisy typu `life_started(life_index, character)` poniżej to skrót pól payloadu). Emisja tylko `EventBus.emit(&"nazwa", {...})`. Zdarzenia M0: `life_started`, `life_ended`, `life_settled`, `tick_1s`, `settings_changed`, `action` (każda próba `GameAPI.decide`). Minimum:
 
-`sand_changed(sand)`, `pause_pushed(reason)`, `pause_popped(reason)`, `alarm_started`, `alarm_ended`, `life_started(life_index, character)`, `life_ended(reason)`, `life_settled(summary)`,
+`sand_changed(sand_s, sand_ticks, reason)`, `sand_rate_changed(rate)`, `sand_added(source)`, `sand_removed(source)`, `sand_out`, `sand_stopped`, `sand_resumed`, `pause_changed(paused, reason, reasons)` (zastępuje `pause_pushed/pause_popped`), `alarm_started`, `alarm_ended` (nie `alarm_entered`), `kill_bonus_capped`, `effect_added`, `effect_removed`, `life_started(life_index, character)`, `life_ended(reason)`, `life_settled(summary)`,
 `wave_dropped(victims[])`, `victim_placed(victim, machine)`, `victim_died(victim, machine, loot)`, `victim_survived(victim, machine, loot)`, `victim_spared_nothing(victim, machine)`,
 `machine_built(machine)`, `machine_dismantled(machine)`, `machine_state_changed(machine, state)`, `crystal_installed(machine, crystal)`,
 `streak_changed(streak)`, `blood_changed`, `souls_changed`, `scrap_changed`,
@@ -244,11 +250,11 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 `envelope_bought(kind)`, `card_revealed(card)`, `card_played(card, target)`, `hand_full_discard(card)`, `fine_print_shown`, `fine_print_signed|refused`,
 `years_changed(years, peak)`, `unrest_changed(stage)`, `shackle_offered(cards[])`, `shackle_chosen(id)`, `demon_scene`, `game_won`,
 `scar_found(amount, source)`, `perk_carved(id)`, `scar_tree_reset`, `node_installed(id)`,
-`character_unlocked(id)`, `pact_chosen(id)`, `tutorial_shown(key)`, `demon_said(key)`.
+`character_unlocked(id)`, `pact_chosen(id)`, `tutorial_shown(flag, key)`, `demon_speech(kind, key, args, ttl_s)`, `demon_speech_ended(kind, key, reason)` (zastępują `demon_said`).
 
 ## 10. GameAPI (interfejs decyzji – to samo dla gracza, pomocników i botów)
 
-`GameAPI.available_actions() -> Array[Action]` (kształt od M0: `{id, kind, params, cost, enabled, why_disabled, label_key}`; `kind` ∈ {`debug`, …}) i `GameAPI.decide(action: Dictionary) -> Dictionary` (`{id, params}` → `{ok, reason, result}`; D45). Akcje M0: `noop`, `end_life` (obie `kind: debug`, boty je pomijają od M1 – Q-019b). Docelowe akcje (`id` + `params`):
+`GameAPI.available_actions() -> Array[Action]` (kształt od M0: `{id, kind, params, cost, enabled, why_disabled, label_key}`; `kind` ∈ {`debug`, …}) i `GameAPI.decide(action: Dictionary) -> Dictionary` (`{id, params}` → `{ok, reason, result}`; D45). Akcje M1: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_remove_sand`, `debug_pause`, `debug_end_life` (zastępuje `end_life`) – wszystkie `debug_*` z `kind: debug`, boty je pomijają (Q-019b). Docelowe akcje (`id` + `params`):
 
 `place_victim(victim_id, machine_id)`, `buy_machine(machine_id, spot?)`, `dismantle_machine(machine_id)`, `install_crystal(machine_id, crystal_id)`,
 `survivor_choice(survivor_id, choir|alembic|recruit, class?)`, `recruit_from_choir(member_id, class)`, `hire_helper(class)`, `assign_helper(helper_id, machine_id)`,
@@ -259,6 +265,15 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 `envelope_buy(kind)`, `card_reveal(i)`, `card_pick(i)`, `envelope_take()`, `envelope_reroll()`, `fine_print_sign()`, `fine_print_refuse()`, `hand_play(card_id)`, `hand_discard(card_id)`,
 `shackle_choose(id)`, `last_chance()`,
 `node_install(node_id)`, `perk_carve(id)`, `scar_tree_reset()`, `pact_choose(id|null)` (Krąg V+, `null` = `NO PACT` – D13b), `character_select(id)`, `begin_life()`, `open_screen(name)`, `close_screen()`.
+
+### 10.2 Aliasy typów efektów (Q-030; kanon = `data/effects_catalog.json`, mapa `perki/00` §5.1)
+
+| W dokumentach/kamieniach | W katalogu |
+| --- | --- |
+| `add_sand_start` (M3) | `stat_mod` na `start_sand` |
+| `timed_stat_mod`, „`stat_mod timed`” (M4) | `stat_mod` + `duration_s` |
+| `start_helper` (M11) = `start_with_helper` (M3) | `start_with_helper` (planned, M6) |
+| `upgrade_stat_mod` (M10) | `stat_mod` ze źródłem `node:<id>` |
 
 ### 10.1 Nazwy infrastruktury z M0 (kod: `scripts/`)
 

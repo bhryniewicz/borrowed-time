@@ -1,0 +1,20 @@
+{
+ "id": "theme_9p_meter_thin",
+ "out": "assets/theme/9p_meter_thin.png",
+ "note": "Cienki pasek (.cl-cap .bar, .cl-streak): ink 2, tło void (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KKKKKK",
+   "KKVVKK",
+   "KKVVKK",
+   "KKKKKK",
+   "KKKKKK"
+  ]
+ ]
+}

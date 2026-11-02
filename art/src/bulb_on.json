@@ -1,0 +1,20 @@
+{
+ "id": "bulb_on",
+ "out": "assets/sprites/ui/bulb_on.png",
+ "note": "makieta .cl-bulb: bone, krawędź ink (×3); poświata bulb-glow w scenie (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKK",
+   "KBBBBK",
+   "KBBBBK",
+   "KBBBBK",
+   "KBBBBK",
+   "KKKKKK"
+  ]
+ ]
+}

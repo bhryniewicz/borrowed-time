@@ -14,7 +14,7 @@ const EXIT_FILE := 3
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
 	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 1,
-	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false,
+	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
 }
 
 
@@ -26,16 +26,31 @@ func run(args: PackedStringArray) -> int:
 	Save.enabled = false
 	GameAPI.sim_mode = true
 	GameAPI.max_ticks = int(_opts["max_ticks"])
-	# Nadpisania tylko w pamieci (wym. 7): najpierw plik, potem pojedyncze --override.
+	# Nadpisania tylko w pamieci (wym. 7): najpierw plik, potem --override, potem --override-def.
+	# Klucz z "/" ("machines/sand_cage.work_time_s") = definicja .tres (DB.override_def), inaczej balance (Q-019a).
 	if _opts["overrides_file"] != "":
 		var parsed: Variant = JSON.parse_string(_read_text(_opts["overrides_file"]))
 		if not parsed is Dictionary:
 			printerr("headless_runner: --overrides=%s nie jest obiektem JSON" % _opts["overrides_file"])
 			return EXIT_FILE
 		for path: Variant in parsed:
-			DB.balance.override(str(path), parsed[path])
+			var e1 := apply_override(str(path), parsed[path])
+			if e1 != "":
+				printerr("headless_runner: --overrides: " + e1)
+				return EXIT_BAD_ARGS
 	for pair: Array in _opts["overrides"]:
-		DB.balance.override(pair[0], pair[1])
+		var e2 := apply_override(pair[0], pair[1])
+		if e2 != "":
+			printerr("headless_runner: --override: " + e2)
+			return EXIT_BAD_ARGS
+	for pair: Array in _opts["override_defs"]:
+		if not String(pair[0]).contains("/"):
+			printerr("headless_runner: --override-def ma postac kategoria/id.pole=wartosc (jest '%s')" % pair[0])
+			return EXIT_BAD_ARGS
+		var e3 := apply_override(pair[0], pair[1])
+		if e3 != "":
+			printerr("headless_runner: --override-def: " + e3)
+			return EXIT_BAD_ARGS
 	if _opts["meta"] != "":
 		if not Meta.load_from_file(_abs_path(_opts["meta"])):
 			return EXIT_FILE
@@ -50,6 +65,7 @@ func run(args: PackedStringArray) -> int:
 		printerr("headless_runner: nieznany bot '%s'" % _opts["bot"])
 		EventBus.disable_log()
 		return EXIT_BAD_ARGS
+	bot.allow_debug = bool(_opts["allow_debug"])
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
@@ -69,6 +85,8 @@ func run(args: PackedStringArray) -> int:
 		"bot_seed": bot_seed,
 		"tick_seconds": DB.balance.tick_seconds,
 		"overrides": DB.balance.overrides.duplicate(true),
+		"def_overrides": DB.def_overrides(),
+		"allow_debug": bool(_opts["allow_debug"]),
 		"max_ticks": int(_opts["max_ticks"]),
 		"ticks_total": ticks_total,
 		"lives": lives,
@@ -91,6 +109,8 @@ func _parse_args(args: PackedStringArray) -> String:
 				_opts["sim"] = true
 			"--verbose":
 				_opts["verbose"] = true
+			"--allow-debug":
+				_opts["allow_debug"] = true
 			"--seed", "--lives", "--bot-seed", "--circle", "--max-ticks":
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]
@@ -103,11 +123,11 @@ func _parse_args(args: PackedStringArray) -> String:
 				if value == "":
 					return "--overrides wymaga sciezki pliku JSON"
 				_opts["overrides_file"] = value
-			"--override":
+			"--override", "--override-def":
 				var inner := value.find("=")
 				if inner <= 0:
-					return "--override ma postac sciezka=wartosc (jest '%s')" % value
-				(_opts["overrides"] as Array).append(
+					return "%s ma postac sciezka=wartosc (jest '%s')" % [key, value]
+				(_opts["overrides" if key == "--override" else "override_defs"] as Array).append(
 					[value.substr(0, inner), Balance.parse_cli_value(value.substr(inner + 1))]
 				)
 			_:
@@ -115,6 +135,19 @@ func _parse_args(args: PackedStringArray) -> String:
 	if int(_opts["lives"]) < 1:
 		return "--lives musi byc >= 1"
 	return ""
+
+
+## Jedno nadpisanie: "kategoria/id.pole" -> DB.try_override_def (scisle), inaczej DB.balance.override.
+## Zwraca "" albo komunikat bledu.
+func apply_override(key: String, value: Variant) -> String:
+	if not key.contains("/"):
+		DB.balance.override(key, value)
+		return ""
+	var slash := key.find("/")
+	var dot := key.find(".", slash)
+	if dot < 0:
+		return "'%s': brak pola – postac kategoria/id.pole" % key
+	return DB.try_override_def(key.substr(0, dot), key.substr(dot + 1), value)
 
 
 func _make_bot(bot_name: String, bot_seed: int) -> BotBase:

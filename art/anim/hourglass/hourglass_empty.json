@@ -1,0 +1,40 @@
+{
+ "id": "hourglass_empty",
+ "character": "hourglass",
+ "animation": "empty",
+ "out": "assets/anim/hourglass/hourglass_empty.png",
+ "fps": 1,
+ "loop": false,
+ "durations": [
+  1
+ ],
+ "gore": "none",
+ "preview_scale": 8,
+ "frames": [
+  [
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV",
+   ".VB........BV.",
+   ".VB........BV.",
+   ".VB........BV.",
+   "..VB......BV..",
+   "...VB....BV...",
+   "....VB..BV....",
+   ".....V..V.....",
+   ".....VB.V.....",
+   "....VB..BV....",
+   "...VB....BV...",
+   "..VB......BV..",
+   ".VB..FFFF..BV.",
+   ".VBFFFFFFFFBV.",
+   ".VBFFFFFFFFBV.",
+   ".VBFFFFFFFFBV.",
+   "VVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaV",
+   "VVVVVVVVVVVVVV"
+  ]
+ ],
+ "title": "Klepsydra · pusta",
+ "note": "Górna komora i strużka puste, piasek na dole. 1 klatka."
+}

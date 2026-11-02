@@ -1,0 +1,33 @@
+{
+ "id": "speech_tail",
+ "out": "assets/sprites/ui/speech_tail.png",
+ "note": "makieta .cl-speech:before (×1) (M1, placeholder)",
+ "legend": {
+  ".": null,
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "...............K",
+   "..............KK",
+   "............KKKK",
+   "..........KKKKKK",
+   ".........KKKKKKK",
+   ".......KKKKKKKKK",
+   "......KKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "..KKKKKKKKKKKKKK",
+   ".KKKKKKKKKKKKKKK",
+   ".KKKKKKKKKKKKKKK",
+   "..KKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "......KKKKKKKKKK",
+   ".......KKKKKKKKK",
+   ".........KKKKKKK",
+   "..........KKKKKK",
+   "............KKKK",
+   "..............KK",
+   "...............K"
+  ]
+ ]
+}

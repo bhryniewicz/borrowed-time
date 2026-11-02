@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2]).resolve()
+# Korzeń projektu: HARNESS_ROOT (np. katalog tymczasowy w test_harness.py) > CLAUDE_PROJECT_DIR > repo.
+ROOT = Path(os.environ.get("HARNESS_ROOT") or os.environ.get("CLAUDE_PROJECT_DIR")
+            or Path(__file__).resolve().parents[2]).resolve()
 HERE = Path(__file__).resolve().parent
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 

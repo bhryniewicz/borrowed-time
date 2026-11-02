@@ -69,7 +69,7 @@ func test_action_logged() -> void:
 
 
 func test_end_life_action_settles() -> void:
-	var r := GameAPI.decide({"id": "end_life"})
+	var r := GameAPI.decide({"id": "debug_end_life"})
 	assert_true(r["ok"])
 	assert_false(Run.is_alive)
 	assert_eq(r["result"]["reason"], "end_life_action")
@@ -88,3 +88,54 @@ func test_start_life_overrides_apply_in_memory() -> void:
 	GameAPI.start_life({"seed": 1, "overrides": {"time.tick_seconds": 0.1}})
 	assert_almost_eq(DB.balance.tick_seconds, 0.1, 0.000001)
 	DB.reload()
+
+
+func _find(id: StringName) -> Dictionary:
+	for a in GameAPI.available_actions():
+		if a["id"] == id:
+			return a
+	return {}
+
+
+func test_debug_sand_actions() -> void:
+	var a := _find(&"debug_add_sand")
+	assert_eq(a["kind"], &"debug")
+	var s := Hourglass.sand_ticks
+	assert_true(GameAPI.decide({"id": "debug_add_sand", "params": a["params"]})["ok"])
+	assert_eq(Hourglass.sand_ticks, s + DB.balance.s_to_ticks(60.0))
+	for i in 5:
+		GameAPI.decide({"id": "debug_remove_sand", "params": a["params"]})
+	assert_eq(Hourglass.sand_ticks, 0, "F2 ponizej 0 daje 0")
+	GameAPI.advance(1)
+	assert_false(Run.is_alive)
+	assert_eq(GameAPI.last_summary["reason"], "sand_out")
+
+
+func test_debug_add_sand_rejects_other_amount() -> void:
+	var r := GameAPI.decide({"id": "debug_add_sand", "params": {"s": 9999}})
+	assert_false(r["ok"])
+	assert_eq(r["reason"], "not_available")
+
+
+func test_debug_pause_toggles() -> void:
+	var r := GameAPI.decide({"id": "debug_pause"})
+	assert_true(r["result"]["paused"])
+	assert_true(Hourglass.is_paused())
+	GameAPI.decide({"id": "debug_pause"})
+	assert_false(Hourglass.is_paused())
+
+
+func test_debug_actions_hidden_without_debug_build_or_sim() -> void:
+	# Build testowy jest debug – akcje wlaczone; kind = debug, wiec bot ich nie widzi (Q-019b).
+	var bot := BotBase.new(1)
+	for a in bot.legal():
+		assert_ne(a["kind"], &"debug", "BotBase.legal() pomija %s" % a["id"])
+	bot.allow_debug = true
+	var ids: Array = bot.legal().map(func(a: Dictionary) -> StringName: return a["id"])
+	assert_true(ids.has(&"debug_end_life"), "--allow-debug odslania akcje debug")
+
+
+func test_life_settled_has_life_time() -> void:
+	GameAPI.advance(40)
+	GameAPI.decide({"id": "debug_end_life"})
+	assert_almost_eq(float(GameAPI.last_summary["life_time_s"]), 2.0, 0.0001)

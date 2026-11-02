@@ -23,9 +23,11 @@ SH = 6  # twardy cień (shadow-hard-lg)
 
 
 # ---------------------------------------------------------------- siatki 9-patchy
-def boxed(w: int, h: int, layers: list, center: str, shadow: bool, bevel_top=None, bevel_bottom=None) -> list:
-    """layers: [(token, grubość), …] od zewnątrz; bevel_*: (token, grubość) pas pod obramowaniem."""
-    W, H = (w + SH, h + SH) if shadow else (w, h)
+def boxed(w: int, h: int, layers: list, center: str, shadow, bevel_top=None, bevel_bottom=None) -> list:
+    """layers: [(token, grubość), …] od zewnątrz; bevel_*: (token, grubość) pas pod obramowaniem.
+    shadow: False / True (SH = 6 px) / liczba px twardego cienia `ink` (prawo-dół)."""
+    sh = SH if shadow is True else int(shadow or 0)
+    W, H = (w + sh, h + sh)
     g = [[None] * W for _ in range(H)]
     for y in range(h):
         for x in range(w):
@@ -48,11 +50,29 @@ def boxed(w: int, h: int, layers: list, center: str, shadow: bool, bevel_top=Non
         for y in range(h - outer - t, h - outer):
             for x in range(outer, w - outer):
                 g[y][x] = tok
-    if shadow:
-        for y in range(SH, H):
-            for x in range(SH, W):
+    if sh:
+        for y in range(sh, H):
+            for x in range(sh, W):
                 if g[y][x] is None:
                     g[y][x] = "ink"
+    return g
+
+
+def pipe(horizontal: bool) -> list:
+    """Rura ramy (makieta .cl-pipe, border-box): 10 px = ink 3, blik flesh 3, flesh-dark 1, ink 3; końce ink 3."""
+    n, L = 10, 8
+    g = []
+    for y in range(n if horizontal else L):
+        row = []
+        for x in range(L if horizontal else n):
+            a, b = (y, x) if horizontal else (x, y)  # a – w poprzek rury, b – wzdłuż
+            if a < 3 or a >= n - 3 or b < 3 or b >= L - 3:
+                row.append("ink")
+            elif a < 6:
+                row.append("flesh")
+            else:
+                row.append("flesh-dark")
+        g.append(row)
     return g
 
 
@@ -86,8 +106,36 @@ NINE = {
     "panel_dark": (boxed(12, 12, INK4, "void", False), (4, 4, 4, 4), (0, 0), "PanelDark: ink 4, środek void"),
     "plaque": (boxed(20, 20, INK4 + [("scab", 4)], "void", True), (8, 8, 14, 14), (SH, SH),
                "Tablica stanu: ink 4, scab 4, środek void, cień 6"),
-    "frame": (boxed(16, 16, INK4, "panel", True, bevel_top=("ash-light", 4)), (6, 8, 10, 10), (SH, SH),
-              "Rama pola gry: ink 4, blik ash-light 4 u góry, środek panel, cień 6"),
+    "frame": (boxed(20, 20, INK4, "panel", True, ("ash-light", 4), ("void-2", 4)), (6, 8, 10, 14), (SH, SH),
+              "Rama pola gry (.cl-frame): ink 4, blik ash-light 4 u góry, void-2 4 u dołu, środek panel, cień 6"),
+    "frame_alarm": (boxed(20, 20, [("alarm", 4)], "panel", True, ("ash-light", 4), ("void-2", 4)), (6, 8, 10, 14),
+                    (SH, SH), "Rama pola gry w alarmie (.cl--alarm .cl-frame): krawędź alarm 4"),
+    "pipe_h": (pipe(True), (3, 3, 3, 3), (0, 0), "Rura pozioma ramy (.cl-pipe--h): 10 px"),
+    "pipe_v": (pipe(False), (3, 3, 3, 3), (0, 0), "Rura pionowa ramy (.cl-pipe--v): 10 px"),
+    "hud_head": (fill(4, 12, "panel", top=("ash-light", 4), bottom=("ink", 4)), (0, 4, 0, 4), (0, 0),
+                 "Klepsydra + KILLS w panelu (.cl-hg/.cl-cap): panel, blik ash-light 4, dół ink 4"),
+    "section_void": (fill(4, 8, "void", bottom=("ink", 4)), (0, 0, 0, 4), (0, 0),
+                     "Sekcja panelu (.cl-cur/.cl-res): void, dół ink 4"),
+    "section_dark": (fill(4, 8, "void-2", bottom=("ink", 4)), (0, 0, 0, 4), (0, 0),
+                     "Sekcja panelu (.cl-eye): void-2, dół ink 4"),
+    "tile": (boxed(10, 10, [("ink", 3)], "void-2", False), (3, 3, 3, 3), (0, 0), "Kafel zasobu (.cl-res>div)"),
+    "tile_scab": (boxed(12, 12, [("ink", 3), ("scab", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
+                  "Kafel Krwi / trwały (.cl-wal--blood, .perm): ramka scab 2"),
+    "tile_ash": (boxed(12, 12, [("ink", 3), ("ash-light", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
+                 "Kafel Dusz (.cl-wal--souls): ramka ash-light 2"),
+    "tab": (boxed(12, 12, [("ink", 3), ("panel", 3)], "void", 3), (6, 6, 9, 9), (3, 3),
+            "Zakładka panelu (.cl-tab): void, ink 3, ramka panel 3, cień 3"),
+    "tab_active": (boxed(12, 12, [("ink", 3), ("blood", 3)], "panel", 3), (6, 6, 9, 9), (3, 3),
+                   "Zakładka aktywna (.cl-tab.on): panel, ramka blood 3"),
+    "meter_thin": (boxed(6, 6, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
+                   "Cienki pasek (.cl-cap .bar, .cl-streak): ink 2, tło void"),
+    "speech": (boxed(12, 12, INK4, "bone", 4), (4, 4, 8, 8), (4, 4), "Dymek demona (.cl-speech): bone, ink 4, cień 4"),
+    "avatar": (boxed(14, 14, INK4 + [("scab", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
+               "Awatar demona (.vD .cl-demon): void, ink 4, ramka scab 3, cień 4"),
+    "last_chance": (boxed(20, 20, INK4, "alarm", True, None, ("blood", 4)), (6, 6, 10, 14), (SH, SH),
+                    "LastChanceButton: alarm, dół blood 4, cień 6"),
+    "last_chance_dim": (boxed(20, 20, INK4, "blood", True, None, ("scab", 4)), (6, 6, 10, 14), (SH, SH),
+                        "LastChanceButton dim/disabled: blood, dół scab 4"),
     "button_primary": (boxed(20, 20, INK4, "blood", True, ("alarm", 4), ("scab", 4)), (6, 8, 10, 14), (SH, SH),
                        "Button: ink 4, blik alarm 4 / scab 4, środek blood, cień 6"),
     "button_primary_hover": (boxed(20, 20, INK4, "alarm", True, None, ("scab", 4)), (6, 8, 10, 14), (SH, SH),
@@ -105,7 +153,7 @@ NINE = {
     "meter_fill_blood": (fill(4, 6, "blood", top=("alarm", 2)), (0, 2, 0, 0), (0, 0), "fill blood + 2 px alarm"),
     "meter_fill_grace": (fill(4, 6, "grace", bottom=("grace-dark", 2)), (0, 0, 0, 2), (0, 0),
                          "fill grace + 2 px grace-dark u dołu"),
-    "plaque_bone": (boxed(12, 12, INK4, "bone", False), (4, 4, 4, 4), (0, 0), "PausedBadge: bone, ink 4"),
+    "plaque_bone": (boxed(12, 12, INK4, "bone", 4), (4, 4, 8, 8), (4, 4), "PausedBadge (.ov-badge): bone, ink 4, cień 4"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -137,7 +185,24 @@ def col(tok: str) -> str:
     return f"Color({r:.6g}, {g:.6g}, {b:.6g}, 1)"
 
 
+# Interlinia jak w tokenach systemu (hd-timer/hd-plaque 1.0, hd-title/hd-label 1.1): Godot daje wysokość linii
+# ascent+descent (Silkscreen 16 → 22 px), CSS – line-height. spacing_top/bottom = połowa (L − (A + D)) na stronę,
+# osobny FontVariation na rozmiar (spacing jest w px). A/D zmierzone w Godocie 4 (M1): 16→17/5, 24→25/7,
+# 32→33/9, 64→66/18.
+SILK_TIGHT = {16: (-2, -2), 24: (-3, -3), 32: (-5, -5), 64: (-10, -10)}
+
+
 def write_fonts() -> None:
+    for size, (top, bottom) in SILK_TIGHT.items():
+        (ROOT / f"assets/fonts/silkscreen_{size}.tres").write_text(
+            '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
+            '[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_base"]\n'
+            '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
+            "[resource]\n"
+            "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
+            'base_font = ExtResource("1_base")\n'
+            f"spacing_top = {top}\n"
+            f"spacing_bottom = {bottom}\n", encoding="utf-8")
     (ROOT / "assets/fonts/silkscreen.tres").write_text(
         '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
         '[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_base"]\n'
@@ -155,6 +220,8 @@ def write_fonts() -> None:
 def write_theme() -> None:
     ext = ['[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]',
            '[ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]']
+    for size in SILK_TIGHT:
+        ext.append(f'[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_{size}.tres" id="f_s{size}"]')
     for nid in NINE:
         ext.append(f'[ext_resource type="Texture2D" path="res://assets/theme/9p_{nid}.png" id="t_{nid}"]')
     subs = []
@@ -195,6 +262,24 @@ def write_theme() -> None:
     sbt("sb_panel_dark", "panel_dark", P16)
     sbt("sb_plaque", "plaque", (24, 12, 24, 12))
     sbt("sb_frame", "frame")
+    sbt("sb_frame_alarm", "frame_alarm")
+    sbt("sb_pipe_h", "pipe_h")
+    sbt("sb_pipe_v", "pipe_v")
+    sbt("sb_hud_head", "hud_head", (18, 16, 18, 16))
+    sbt("sb_section_void", "section_void", (14, 12, 14, 16))
+    sbt("sb_section_dark", "section_dark", (14, 8, 14, 14))
+    sbt("sb_tile", "tile", (9, 3, 9, 3))
+    sbt("sb_tile_perm", "tile_scab", (9, 3, 9, 3))
+    sbt("sb_side", "panel", (4, 4, 4, 4))
+    sbt("sb_tile_scab", "tile_scab", (13, 11, 13, 13))
+    sbt("sb_tile_ash", "tile_ash", (13, 11, 13, 13))
+    sbt("sb_tab", "tab")
+    sbt("sb_tab_active", "tab_active")
+    sbt("sb_meter_thin", "meter_thin")
+    sbt("sb_speech", "speech", (18, 12, 18, 12))
+    sbt("sb_avatar", "avatar")
+    sbt("sb_last_chance", "last_chance", (16, 16, 16, 16))
+    sbt("sb_last_chance_dim", "last_chance_dim", (16, 16, 16, 16))
     sbt("sb_btn", "button_primary", BTN)
     sbt("sb_btn_hover", "button_primary_hover", BTN)
     sbt("sb_btn_pressed", "button_primary_pressed", BTN_P)
@@ -218,25 +303,32 @@ def write_theme() -> None:
         f"Label/colors/font_shadow_color = {col('ink')}",
         "Label/constants/shadow_offset_x = 0", "Label/constants/shadow_offset_y = 0",
         "Label/font_sizes/font_size = 16",
-        'Label/fonts/font = ExtResource("f_silk")',
+        'Label/fonts/font = ExtResource("f_s16")',
         # Style hd-*
         'LabelTimer/base_type = &"Label"', f"LabelTimer/colors/font_color = {col('bone')}",
         f"LabelTimer/colors/font_shadow_color = {col('ink')}",
         "LabelTimer/constants/shadow_offset_x = 4", "LabelTimer/constants/shadow_offset_y = 4",
-        "LabelTimer/font_sizes/font_size = 64", 'LabelTimer/fonts/font = ExtResource("f_silk")',
+        "LabelTimer/font_sizes/font_size = 64", 'LabelTimer/fonts/font = ExtResource("f_s64")',
         'LabelPlaque/base_type = &"Label"', f"LabelPlaque/colors/font_color = {col('bone')}",
-        "LabelPlaque/font_sizes/font_size = 32", 'LabelPlaque/fonts/font = ExtResource("f_silk")',
+        "LabelPlaque/font_sizes/font_size = 32", 'LabelPlaque/fonts/font = ExtResource("f_s32")',
         'LabelTitle/base_type = &"Label"', f"LabelTitle/colors/font_color = {col('bone')}",
-        "LabelTitle/font_sizes/font_size = 24", 'LabelTitle/fonts/font = ExtResource("f_silk")',
+        "LabelTitle/font_sizes/font_size = 24", 'LabelTitle/fonts/font = ExtResource("f_s24")',
         'LabelLabel/base_type = &"Label"', f"LabelLabel/colors/font_color = {col('bone')}",
-        "LabelLabel/font_sizes/font_size = 16", 'LabelLabel/fonts/font = ExtResource("f_silk")',
+        "LabelLabel/font_sizes/font_size = 16", 'LabelLabel/fonts/font = ExtResource("f_s16")',
         'LabelBody/base_type = &"Label"', f"LabelBody/colors/font_color = {col('bone-shade')}",
-        "LabelBody/constants/line_spacing = 6",
+        "LabelBody/constants/line_spacing = 0",
         "LabelBody/font_sizes/font_size = 22", 'LabelBody/fonts/font = ExtResource("f_body")',
         'LabelMuted/base_type = &"Label"', f"LabelMuted/colors/font_color = {col('flesh')}",
-        "LabelMuted/font_sizes/font_size = 16", 'LabelMuted/fonts/font = ExtResource("f_silk")',
+        "LabelMuted/font_sizes/font_size = 16", 'LabelMuted/fonts/font = ExtResource("f_s16")',
+        'LabelSpeech/base_type = &"Label"', f"LabelSpeech/colors/font_color = {col('void')}",
+        "LabelSpeech/constants/line_spacing = 0",
+        "LabelSpeech/font_sizes/font_size = 22", 'LabelSpeech/fonts/font = ExtResource("f_body")',
+        'LabelSpeechWho/base_type = &"Label"', f"LabelSpeechWho/colors/font_color = {col('blood')}",
+        "LabelSpeechWho/font_sizes/font_size = 16", 'LabelSpeechWho/fonts/font = ExtResource("f_s16")',
+        'LabelBadge/base_type = &"Label"', f"LabelBadge/colors/font_color = {col('void')}",
+        "LabelBadge/font_sizes/font_size = 24", 'LabelBadge/fonts/font = ExtResource("f_s24")',
         'LabelAlarm/base_type = &"Label"', f"LabelAlarm/colors/font_color = {col('alarm')}",
-        "LabelAlarm/font_sizes/font_size = 16", 'LabelAlarm/fonts/font = ExtResource("f_silk")',
+        "LabelAlarm/font_sizes/font_size = 16", 'LabelAlarm/fonts/font = ExtResource("f_s16")',
         # Panele
         'Panel/styles/panel = SubResource("sb_panel")',
         'PanelContainer/styles/panel = SubResource("sb_panel")',
@@ -246,12 +338,28 @@ def write_theme() -> None:
         'PanelFrame/base_type = &"Panel"', 'PanelFrame/styles/panel = SubResource("sb_frame")',
         'PanelField/base_type = &"Panel"', 'PanelField/styles/panel = SubResource("sb_field")',
         'PausedBadge/base_type = &"PanelContainer"', 'PausedBadge/styles/panel = SubResource("sb_badge")',
+        'PanelFrameAlarm/base_type = &"Panel"', 'PanelFrameAlarm/styles/panel = SubResource("sb_frame_alarm")',
+        'PipeH/base_type = &"Panel"', 'PipeH/styles/panel = SubResource("sb_pipe_h")',
+        'PipeV/base_type = &"Panel"', 'PipeV/styles/panel = SubResource("sb_pipe_v")',
+        'PanelHudHead/base_type = &"PanelContainer"', 'PanelHudHead/styles/panel = SubResource("sb_hud_head")',
+        'PanelSectionVoid/base_type = &"PanelContainer"',
+        'PanelSectionVoid/styles/panel = SubResource("sb_section_void")',
+        'PanelSectionDark/base_type = &"PanelContainer"',
+        'PanelSectionDark/styles/panel = SubResource("sb_section_dark")',
+        'PanelTile/base_type = &"PanelContainer"', 'PanelTile/styles/panel = SubResource("sb_tile")',
+        'PanelTilePerm/base_type = &"PanelContainer"', 'PanelTilePerm/styles/panel = SubResource("sb_tile_perm")',
+        'PanelSide/base_type = &"PanelContainer"', 'PanelSide/styles/panel = SubResource("sb_side")',
+        'PanelTileScab/base_type = &"PanelContainer"', 'PanelTileScab/styles/panel = SubResource("sb_tile_scab")',
+        'PanelTileAsh/base_type = &"PanelContainer"', 'PanelTileAsh/styles/panel = SubResource("sb_tile_ash")',
+        'PanelSpeech/base_type = &"PanelContainer"', 'PanelSpeech/styles/panel = SubResource("sb_speech")',
+        'PanelAvatar/base_type = &"PanelContainer"', 'PanelAvatar/styles/panel = SubResource("sb_avatar")',
+        'PanelBare/base_type = &"PanelContainer"', 'PanelBare/styles/panel = SubResource("sb_empty")',
         # Przyciski
         f"Button/colors/font_color = {col('bone')}", f"Button/colors/font_hover_color = {col('bone')}",
         f"Button/colors/font_pressed_color = {col('bone')}", f"Button/colors/font_focus_color = {col('bone')}",
         f"Button/colors/font_hover_pressed_color = {col('bone')}",
         f"Button/colors/font_disabled_color = {col('flesh-dark')}",
-        "Button/font_sizes/font_size = 24", 'Button/fonts/font = ExtResource("f_silk")',
+        "Button/font_sizes/font_size = 24", 'Button/fonts/font = ExtResource("f_s24")',
         'Button/styles/normal = SubResource("sb_btn")', 'Button/styles/hover = SubResource("sb_btn_hover")',
         'Button/styles/pressed = SubResource("sb_btn_pressed")',
         'Button/styles/hover_pressed = SubResource("sb_btn_pressed")',
@@ -259,7 +367,16 @@ def write_theme() -> None:
         'ButtonPrimary/base_type = &"Button"', 'ButtonPrimary/styles/normal = SubResource("sb_btn")',
         'ButtonSecondary/base_type = &"Button"', 'ButtonSecondary/styles/normal = SubResource("sb_btn2")',
         'ButtonSecondary/styles/hover = SubResource("sb_btn2_hover")',
-        'ButtonLg/base_type = &"Button"', "ButtonLg/font_sizes/font_size = 32",
+        'ButtonLg/base_type = &"Button"', "ButtonLg/font_sizes/font_size = 32", 'ButtonLg/fonts/font = ExtResource("f_s32")',
+        'TabButton/base_type = &"Button"', 'TabButton/styles/normal = SubResource("sb_tab")',
+        'TabButton/styles/hover = SubResource("sb_tab")', 'TabButton/styles/pressed = SubResource("sb_tab_active")',
+        'TabButton/styles/hover_pressed = SubResource("sb_tab_active")',
+        'TabButton/styles/disabled = SubResource("sb_tab")', 'TabButton/styles/focus = SubResource("sb_focus")',
+        'ButtonLastChance/base_type = &"Button"', 'ButtonLastChance/styles/normal = SubResource("sb_last_chance")',
+        'ButtonLastChance/styles/hover = SubResource("sb_last_chance")',
+        'ButtonLastChance/styles/pressed = SubResource("sb_last_chance_dim")',
+        'ButtonLastChance/styles/disabled = SubResource("sb_last_chance_dim")',
+        f"ButtonLastChance/colors/font_disabled_color = {col('bone')}",
         # Paski
         'ProgressBar/styles/background = SubResource("sb_meter_bg")',
         'ProgressBar/styles/fill = SubResource("sb_fill_sand")',
@@ -267,6 +384,10 @@ def write_theme() -> None:
         'MeterSand/base_type = &"ProgressBar"', 'MeterSand/styles/fill = SubResource("sb_fill_sand")',
         'MeterBlood/base_type = &"ProgressBar"', 'MeterBlood/styles/fill = SubResource("sb_fill_blood")',
         'MeterGrace/base_type = &"ProgressBar"', 'MeterGrace/styles/fill = SubResource("sb_fill_grace")',
+        'MeterThin/base_type = &"ProgressBar"', 'MeterThin/styles/background = SubResource("sb_meter_thin")',
+        'MeterThin/styles/fill = SubResource("sb_fill_sand")',
+        'MeterStreak/base_type = &"ProgressBar"', 'MeterStreak/styles/background = SubResource("sb_meter_thin")',
+        'MeterStreak/styles/fill = SubResource("sb_fill_blood")',
     ]
     n = len(ext) + len(subs) + 1
     out = [f'[gd_resource type="Theme" load_steps={n} format=3]', "",
