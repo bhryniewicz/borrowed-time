@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_crystal_gem_quartz",
+ "out": "assets/theme/9p_crystal_gem_quartz.png",
+ "note": "Pole kryształu 64×64 – Kwarc (rzadkość 2): ramka flesh-dark 4 + ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "f": "flesh-dark",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKffffVVffffKK",
+   "KKffffVVffffKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKffffffffffKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,63 @@
+# M4 · A/B perków po Ladzie (te same seedy): 7 perków „0%” z M3, 3 perki M4, 2 odniesienia. Polityka: Upust/Okup/Złomowisko/Kaplica (gdy otwarta), wkłada tylko Kwarc z Quartz Seed (kryształy tier I – build debug).
+nazwa: m4-perki-wartosc
+hipoteza: Po M4 (ujścia walut na Ladzie) perki łupu i Prób zaczynają wydłużać życie; 3 perki M4 działają; Chapel Key to skok > 1,8× (Kaplica 234
+  s bez kary w M4)
+kryterium: 'iloraz life_length_s(perk)/baza: ≠ 1 dla 7 perków „bez wpływu” z M3 (lub powód), ≤ 1,8 (D7)'
+typ: ab
+nadpisania: {}
+parametry_bota:
+  economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    scrapyard: true
+    insert:
+    - quartz
+    sacrifice:
+    - hand
+    - finger
+    - ear
+    - eye
+    sacrifice_below_sand_s: 30
+perki:
+- []
+- - careful_hands
+- - fifth_slot
+- - longer_queue
+- - scrap_stash
+- - mercy_ledger
+- - richer_damned
+- - prayer_bones
+- - quartz_seed
+- - masters_workshop
+- - chapel_key
+- - sand_reserve
+- - borrowed_minute
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+- proba
+meta:
+  profil: nowe
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- loot_per_min
+- sand_bought_s
+- ransom_saved_s
+- time_bought_s
+- sacrifice_sand_s
+- scrapyard_built_at_s
+- crystals_inserted_by_kind
+- survivors
+- trial_survive_rate
+- machines_built
+- actions_rejected
+cele:
+- life_length_s

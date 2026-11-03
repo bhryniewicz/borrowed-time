@@ -1,8 +1,8 @@
 {
-  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md.",
+  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect).",
   "_schema": {
     "id": "string",
-    "kind": "stat_mod|instant|event_hook|flag",
+    "kind": "stat_mod|instant|event_hook|flag|crystal",
     "params": [],
     "status": "planned|implemented",
     "owner": "system",
@@ -80,7 +80,7 @@
       "status": "planned",
       "owner": "machine",
       "milestone": "M8",
-      "note": "Naoliwione Tryby ×0.8 przez 0:20, Szał ×0.5 – skrót stat_mod{stat: machine_cycle_mult, op: mult, duration_s}; może zostać aliasem (M2 §5)"
+      "note": "Naoliwione Tryby ×0.8 przez 0:20, Szał ×0.5 – skrót stat_mod{stat: machine_cycle_mult, op: mult, duration_s}; może zostać aliasem (M2 §5) · Szał z Lady (M4) używa machine_boost_timed (boost na jednej Maszynie)"
     },
     {
       "id": "verdict_speed_timed",
@@ -261,13 +261,13 @@
       "kind": "instant",
       "params": [
         "crystal",
-        "count",
+        "count?",
         "machines_only?"
       ],
-      "status": "planned",
-      "owner": "inventory",
+      "status": "implemented",
+      "owner": "run",
       "milestone": "M4",
-      "note": "Quartz Seed: 1 Kwarc na start z tagiem machines_only (S4). Decyzja Q-047: typ zamiast statu crystal_start_quartz"
+      "note": "Quartz Seed: kryształy do zapasu na start życia (EffectSystem.apply_life_start → Run.add_crystal, źródło perk:<id>); machines_only = osobny zapas Run.crystals_machines_only (nie do schematów M5, S4). count domyślnie 1. Zdarzenie crystal_gained. Test: test_crystals.gd"
     },
     {
       "id": "start_with_helper",
@@ -327,6 +327,283 @@
       "owner": "effect",
       "milestone": "M8",
       "note": "Dwie Strony Monety (trial_fixed_chance 0.5), Ostatnie Kajdany (M9)"
+    },
+    {
+      "id": "add_crystal",
+      "kind": "instant",
+      "params": [
+        "crystal",
+        "count?",
+        "machines_only?"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M4",
+      "note": "Lada (Kwarc/Granat), karty i Alembik (M6/M8): Run.add_crystal(crystal, count, źródło) → crystal_gained. Test: test_counter_system.gd"
+    },
+    {
+      "id": "room_prebuilt",
+      "kind": "flag",
+      "params": [
+        "room"
+      ],
+      "status": "implemented",
+      "owner": "backroom",
+      "milestone": "M4",
+      "note": "Pomieszczenie kind build zbudowane od startu życia (room_built {source: perk}). Równoważne flag_set room_scrapyard_built_at_start (Master's Workshop) – obie drogi czyta BackroomSystem.start_life. Test: test_backroom_system.gd"
+    },
+    {
+      "id": "room_open_start",
+      "kind": "flag",
+      "params": [
+        "room"
+      ],
+      "status": "implemented",
+      "owner": "backroom",
+      "milestone": "M4",
+      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Równoważne flag_set room_chapel_open_at_start (Chapel Key). Test: test_backroom_system.gd"
+    },
+    {
+      "id": "timed_stat_mod",
+      "kind": "stat_mod",
+      "params": [
+        "stat",
+        "op",
+        "value",
+        "duration_s",
+        "chip?"
+      ],
+      "status": "implemented",
+      "owner": "effect",
+      "milestone": "M4",
+      "note": "stat_mod na czas + żeton EffectChip (chip {id, label_key, icon_id, kind good|bad}); boost_started/boost_ended. To samo źródło odświeża (nie sumuje), różne źródła się dodają (E6); licznik stoi w pauzie. Łaska z Lady. Test: test_effect_chips.gd"
+    },
+    {
+      "id": "machine_boost_timed",
+      "kind": "stat_mod",
+      "params": [
+        "boost",
+        "value",
+        "duration_s",
+        "machine",
+        "chip?"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "M4",
+      "note": "Boost jednej Maszyny na czas (Szał: value 1.5 = praca 1,5× szybciej; MachineSystem odejmuje value ticków pracy na tick). machine = id instancji (z params akcji). Ten sam boost na tej samej Maszynie odświeża, na różnych – osobno; stoi w pauzie; boost_started/boost_ended {machine}. Test: test_counter_system.gd, test_effect_chips.gd"
+    },
+    {
+      "id": "ransom_step",
+      "kind": "instant",
+      "params": [],
+      "status": "implemented",
+      "owner": "counter",
+      "milestone": "M4",
+      "note": "Okup: +1 stopień spowolnienia piasku (counter.ransom_step × souls_to_sand_mult na stopień, łącznie ≤ stat ransom_cap; Hourglass.push_rate_mult(&\"ransom\")). Cichy Piasek osobno (quiet_sand_pct, D8c). Test: test_counter_system.gd"
+    },
+    {
+      "id": "counter_item_unlock",
+      "kind": "flag",
+      "params": [
+        "item"
+      ],
+      "status": "implemented",
+      "owner": "counter",
+      "milestone": "M4",
+      "note": "Odblokowuje pozycję Lady z polem requires_unlock: true (do końca życia). W M4 żadna pozycja tego nie wymaga – typ gotowy dla perków/kart. Test: test_counter_system.gd"
+    },
+    {
+      "id": "hire_helper",
+      "kind": "instant",
+      "params": [
+        "class"
+      ],
+      "status": "planned",
+      "owner": "helper",
+      "milestone": "M6",
+      "note": "Najem z Lady (Kat/Spowiednik, 100 × 1,5^n) – pozycja Lady NOT YET do M6"
+    },
+    {
+      "id": "seal_shackle",
+      "kind": "instant",
+      "params": [],
+      "status": "planned",
+      "owner": "years",
+      "milestone": "M9",
+      "note": "Pieczęć (5 lat, D24) – pozycja Lady NOT YET do M9"
+    },
+    {
+      "id": "break_shackle",
+      "kind": "instant",
+      "params": [],
+      "status": "planned",
+      "owner": "years",
+      "milestone": "M9",
+      "note": "Zerwanie Kajdan (12 lat) – NOT YET do M9"
+    },
+    {
+      "id": "last_chance_arm",
+      "kind": "instant",
+      "params": [],
+      "status": "planned",
+      "owner": "years",
+      "milestone": "M9",
+      "note": "Ostatnia Szansa (12 lat; przy 0:00 wraca z 1:00) – NOT YET do M9"
+    },
+    {
+      "id": "cycle_mult",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "M4",
+      "note": "Kwarc w Wyroku: czas pracy × value (0.6 → 6 s = 3,6 s) · test_crystals.gd"
+    },
+    {
+      "id": "sand_per_victim_s",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Kwarc w Pokucie: +value s piasku za każdą ocaloną ofiarę (Hourglass.add_sand, źródło crystal:quartz; poza limitem zabójstw) · test_crystals.gd"
+    },
+    {
+      "id": "trial_points",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Kwarc w Próbie: +value pkt szansy przeżycia (w trial_chance – ta sama liczba w UI, F9) · test_crystals.gd"
+    },
+    {
+      "id": "loot_bonus_pct",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Granat w Wyroku/Pokucie: +value do sumy premii łupu (mechaniki/02 §2.3) – +50% Krwi / Dusz · test_crystals.gd"
+    },
+    {
+      "id": "cross_currency_pct",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Granat w Próbie: śmierć daje też Dusze, przeżycie też Krew = value × wycena drugiej waluty (do 5); ofiara jednej waluty → 0 · test_crystals.gd"
+    },
+    {
+      "id": "loot_x3_chance",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Onyks w Wyroku: z szansą value łup × crystals.onyx_verdict_x3_mult (strumień crystals) · test_crystals.gd"
+    },
+    {
+      "id": "loot_x3_mult",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Onyks w Wyroku: mnożnik łupu przy trafieniu (3) · test_crystals.gd"
+    },
+    {
+      "id": "backfire_chance",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Onyks w Wyroku: z szansą value odbicie −backfire_s piasku (sand_removed {source: crystal:onyx}; bez progu) · test_crystals.gd"
+    },
+    {
+      "id": "backfire_s",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Onyks w Wyroku: sekundy odbicia (10) · test_crystals.gd"
+    },
+    {
+      "id": "repeat_cycle_chance",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "M4",
+      "note": "Onyks w Pokucie: z szansą value ofiara zostaje na drugi cykl (raz; drugi łup bez nowej ofiary; placed_by crystal) · test_crystals.gd"
+    },
+    {
+      "id": "survive_rolls",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Onyks w Próbie: value rzutów, liczy się lepszy (przeżycie): p = 1 − (1 − p)^value, ucięte do trial_survive_cap; jeden rzut z p efektywnym (F9) · test_crystals.gd"
+    },
+    {
+      "id": "souls_per_kill",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Opal w Wyroku: każde zabójstwo daje też value Dusz (source crystal:opal) · test_crystals.gd"
+    },
+    {
+      "id": "survivor_points",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Opal w Pokucie: +value pkt szansy na Ocalonego (sumuje się z tierem i survivor_chance_add) · test_crystals.gd"
+    },
+    {
+      "id": "survivor_mult",
+      "kind": "crystal",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M4",
+      "note": "Opal w Próbie: szansa na Ocalonego × value (przed survivor_chance_cap) · test_crystals.gd"
     }
   ]
 }

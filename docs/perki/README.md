@@ -17,7 +17,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 2. Brak statu albo typu → prośba w `docs/KOLEJKA.md` do Mechanika (id, parametry, kiedy działa, kto czyta, przykład wpisu, kamień). Mechanik dopisuje wpis `planned` (D44: typy efektów zatwierdza Mechanik).
 3. Dane `.tres` z typem `planned` → `status = waiting_for_effect` (perk widoczny, efekt nie działa). Kod + test GUT Mechanika → typ `implemented` → status `ready`.
 4. Teksty w `locale/strings.csv`, ikona w `data/assets.json` (tylko nowe id `missing`).
-5. `python3 tools/harness/harness.py dane` musi być OK; potem prośba o symulację do Analityka (liczby robocze: `# ROBOCZE` w `design_note`/`note`).
+5. `python3 tools/harness/harness.py dane` musi być OK; potem prośba o symulację do Analityka (liczby robocze: `# ROBOCZE` w polu `note`).
 
 ## Formaty
 

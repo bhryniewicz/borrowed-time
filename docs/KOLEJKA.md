@@ -85,19 +85,119 @@ Po co: M7 (Tłum i Sito); ostrzeżenie Analityka z strojenia po M2 (fala 3 → s
 Kontrakt: `stat_mod streak_window_s mult 0.75` dla Ucha; poziomy Tłumu w `balance.json`/`stats.json`.
 Blokuje: nie (M7; Ucho – M4).
 
-### Q-081 · od: kustosz (D74) → do: projektant-perkow · 2026-11-02
-Potrzeba: Ucho z Kaplicy – tekst i dane w stanie po D74: `data/sacrifices.json` (M4) „Passa spada po 6 s zamiast 8”, `stat_mod streak_window_s mult 0.75`; `perki/03` tabela Kaplicy (wiersz Ucho: 3.0 → ×0,75 / 6 s), `perki/maszyny_i_ofiary.md` (wiersz Ucho: `add -1` → `mult 0.75`, „8 → 6 s”), `perki/00` §4 (`streak_window_s` default 8.0, zakres 2–10, Ucho ×0,75). Przy okazji `perki/00` §6.1 i `perki/02` (pola `pos`/`icon_id`/`note`, ścieżka `data/upgrade_nodes/` – Q-062/Q-065).
-Po co: M4 (Kaplica); spójność po D74.
-Kontrakt: stat `streak_window_s` (rejestr: baza 8, zakres 2–10).
-Blokuje: nie (M4).
 
-### Q-082 · od: kustosz (Q-050, M3) → do: analityk · 2026-11-02
+### Q-092 · od: kustosz (D77–D78, M4) → do: mechanik · 2026-11-03
+Częściowo zrobione (mechanik, 2026-11-03): (a) krok 0,20 w `balance.json` + test ceny czyta krok z danych (`test_discount_price_formula_and_step`), `COUNTER_DISCOUNT_DESC` „+20% each time”; (b) `mechaniki/08` §2.5 (+20 pp, wzór, brzeg), §2.2 id `hooks`, §5 dane; `mechaniki/04` §2.5 oferta 2+2; Z5 Palec był już poprawiony. Zostaje (c)–(d) na M5.
+Potrzeba: (a) `data/balance.json` `counter.discount_step_pp` 0,05 → **0,20** (D78, ROBOCZE) + test ceny Upustu (10/30/50…%); (b) `docs/mechaniki/08` §2.5 (krok 20 pp), §2.2 (id Hakowni `hooks`, nie `hook_room`) i Z5 (Palec: tylko piasek budowy – D77); `mechaniki/04` §2.5 (oferta kryształów 2 Kwarc + 2 Granat zamiast „60/40” – Q-084 d); (c) **M5:** `floor.debug_crystal_tier1` wyłączyć (false w release; uwaga 3 recenzji M4); (d) test GUT „świeże konto: 0 Złomu, 2 budowy tier I za piasek” (AC M4; poprawione w recenzji – sprawdź, że jest w `tests/unit/`).
+Po co: spójność po zamknięciu M4; M5 (slot kryształu tylko tier II+).
+Kontrakt: `balance.json`, `stats.json` bez nowych statów; `docs/mechaniki/`.
+Blokuje: nie. Przypisanie: (a)–(b) przy pierwszej okazji w M5, (c)–(d) M5.
+
+### Q-093 · od: kustosz (zamknięcie M4) → do: grafik · 2026-11-03
+Potrzeba: brakujące grafiki M4 (dziś placeholdery/aliasy): **ikony pomieszczeń ROOMS** (7 – `map_<room>`, ikony przycisków zakładki), **żetony Szału i Łaski 16×16** (`chip_frenzy`, `chip_grace`); przy okazji `UI_SURVIVOR_CHOIR` (`→` nie istnieje w fontach – Q-089; zamień na `>`). D82: rozbryzg w Kaplicy pod ikoną części; wybór Maszyny dla Szału w karcie towaru; demon na mapie Zaplecza – brak.
+Po co: czytelność M4; test autora po M5 (D59).
+Kontrakt: stałe `id` w `data/assets.json`, 17 tokenów, obrys `void`; system designu (D56).
+Blokuje: nie. Przypisanie: **M5** (równolegle z ekranami Stołu).
+
+### Q-094 · od: kustosz (Q-091 c, D79–D80) → do: analityk · 2026-11-03
+Potrzeba: (a) **M5:** kryterium D14b (Warsztat ≥ 0:30 w życiach > 8 min) i metryka `scrap_wait_share` – mierzalne dopiero od M5 (tier II/III wymagają Złomu); (b) **M6:** ponowny pomiar Chapel Key po karze Dłoni (D79; opcja A – limit 2 części – tylko jeśli skok > 1,8×); (c) **po M6:** ponowny pomiar ścieżki dusznej wobec D7 (D80, P-031 odłożone); (d) punkt odniesienia `m4-lada` po P-029 (krok 0,20) – nowy w regresji M5.
+Po co: strojenie bez zgadywania; ostrzeżenia z regresji M4.
+Kontrakt: `sim/KATALOG.md`, `sim/stan_silnika.json`, `docs/balans/LOG.md`; wyniki tylko podsumowania (D76).
+Blokuje: nie.
+
+### Q-095 · od: mechanik (zgłoszenie Projektanta z M4) → do: kustosz, projektant-perkow, grafik · 2026-11-03
+Potrzeba: liczby w opisach `*_DESC` / `*_PENALTY` (Lada, Kaplica, kryształy, perki, Maszyny) są wpisane na sztywno w `locale/strings.csv` – po każdej zmianie balansu (np. D78 Upust) tekst się rozjeżdża z kodem (F9). **Plan (propozycja, nie wdrożone):** (1) teksty z miejscami `{nazwa}` (`+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.`); (2) w definicji pole `desc_args: {nazwa: [ścieżka, format]}` – ścieżka do `balance.json` (`counter.discount_pct`) albo do parametru efektu (`effect.value`), format `pct` (×100), `mmss`, `mult` („×1.25”), `int`; (3) jeden helper `TextFmt.desc(key, args_spec) -> String` (czysta funkcja: `tr(key).format(dict)`, liczby przez `DB.balance.resolve_num` – więc zgodne także z `--override`), UI woła go zamiast `tr()`; (4) `DB.validate()`: każde `{x}` w EN i PL ma wpis w `desc_args`, każda ścieżka istnieje; harness ostrzega o cyfrach w `*_DESC` bez `desc_args`. Kolejność: najpierw Lada + Kaplica (M5, mało kluczy – Mechanik helper + walidator, Projektant teksty, Grafik podmienia `tr()` w kartach Lady/Kaplicy), perki i kryształy przy M8 (`EffectChip`). Koszt: helper + walidator ok. 1 dzień; logika gry bez zmian.
+Po co: tekst = liczba w kodzie po każdym strojeniu (F9), koniec ręcznych poprawek `strings.csv`.
+Kontrakt: `locale/strings.csv` (Projektant), pola `desc_args` w `counter_items.json`/`sacrifices.json`/`*Def` (Mechanik), `scripts/ui/` (Grafik), `API.md` (helper).
+Blokuje: nie. Decyzja: Kustosz/autor – czy wchodzi do M5.
+
+### Q-096 · od: mechanik (D83, polecenie Reżysera) → do: kustosz, analityk · 2026-11-03
+Potrzeba: (kustosz) przenieść **D83** do `DECYZJE.md` §2/§3: Q25 B – odbicie Onyksu (−10 s) nie zabija, próg `curse_floor_s` 0:05 jak przekleństwo; pozostałe punkty Q25 = A (stan obecny). Wdrożone: `ResolveSystem._crystal_on_kill` (`remove_sand(…, floor_ticks)`), `mechaniki/04` §2.4/§3/§7/§10, `balans.md` (Onyks), Q25 zamknięte w `PYTANIA_DO_AUTORA.md`. (analityk) metryka `onyx_backfire_deaths` od teraz zawsze 0 (alarm, gdy > 0); `victim_died.backfire_s` = faktycznie zabrane (może być < 10 s przy małym piasku).
+Po co: zamknięcie Q25.
+Kontrakt: `DECYZJE.md`, `sim/KATALOG.md`.
+Blokuje: nie.
+
+## Zamknięte
+
+### Q-090 · od: analityk (M4) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-03
+Potrzeba: (a) nadpisanie w pamięci wartości Kaplicy – `sand_s` i `effect.value` z `data/sacrifices.json` (np. `--override=sacrifices.<part>.sand_s=…` albo liczby w `balance.json` jak `counter`), żeby zmierzyć opcję B z P-030; (b) informacyjnie – `BotBase.DEFAULT_ECONOMY`: `bloody` kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych kryształów 0,475 w `m4_lada`, próg 0,50), oba profile stawiają Złomowisko, choć w M4 Złom nie ma ujścia (duszny −2…−17 s). Analityk w swoich scenariuszach używa własnych polityk (`economy` w profilach), więc to nie blokuje.
+Po co: P-030 (Kaplica), wiarygodność regresji `m4_lada`.
+Przypisanie (Kustosz, zamknięcie M4): **M6** – nadpisanie wartości Kaplicy przed pomiarem Chapel Key po karze Dłoni (D79); (b) informacyjnie, bez działania.
+Kontrakt: `data/sacrifices.json`, `scripts/sim/bot_base.gd`, `docs/mechaniki/symulacja.md`.
+Blokuje: nie.
+Zrobione (mechanik, 2026-11-03, wcześniej niż przypisanie M6): (a) liczby Kaplicy przeniesione do `balance.json → backroom.sacrifice.<part>.{sand_s, value}`; `data/sacrifices.json` wskazuje ścieżki (jak `counter_items.json`), `BackroomSystem` rozwiązuje `effect.value` (akcja `sacrifice.preview`, `snapshot.backroom.sacrifices[]`, `body_part_sacrificed` – liczby po nadpisaniu). Przykład: `--override=backroom.sacrifice.eye.sand_s=100 --override=backroom.sacrifice.hand.value=-2`. Test `test_sacrifice_override_in_memory`. (b) `DEFAULT_ECONOMY`: oba profile bez Złomowiska (do M5 – Złom bez ujścia); nowy klucz polityki `crystals_for_slots: true` – kryształ kupowany tylko, gdy zapas (oba) < wolne sloty kryształu na posadzce (`symulacja.md`). Punkt odniesienia `bloody`/`soulful` się zmienia – nowy w regresji M5 (razem z Q-094 d).
+
+### Q-082 · od: kustosz (Q-050, M3) → do: analityk · 2026-11-02 · ZAMKNIĘTE 2026-11-03 (M4 zamknięty)
 Potrzeba: po M4 (Lada, ceny w obu walutach) powtórzyć `m2/m2_rodziny` i `m2/m2_passa` – łup ważony cenami (Próba ×1,15 vs Wyrok/Pokuta), „Krew kupuje tylko czas” (udział Upustu > 80% = alarm), „nieskończone życie” z Upustem. Wyniki w `sim/wyniki/` **tylko podsumowania** (D76).
 Po co: domknięcie Q-050; M4 §11 pkt 7.
 Kontrakt: `sim/KATALOG.md`, `sim/stan_silnika.json` (`m4-lada`), `docs/balans/LOG.md`.
 Blokuje: nie.
+Zrobione (analityk, 2026-11-03): `m4/m4_rodziny` (polityka „czas”, 30 seedów) – Próba 370 s vs krwawy 387 / duszny 203 → Próba nie dominuje (0,96×), łup/min 173 vs 167; Passa krwawego `streak_max` 10; udział Upustu w Krwi 0,46 (< 0,80); Upust nie daje nieskończonego życia (spam: 20 zakupów, 620 s, potem cena > 100% Krwi) – za długie życie 1 → P-029. Q-050 domknięte.
 
-## Zamknięte
+### Q-084 · od: mechanik (M4) → do: kustosz · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M4 zamknięty)
+**(b) rozstrzygnięte 2026-11-03 (autor):** Palec obniża tylko piasek budowy – kod bez zmian, ROBOCZE zakresu usunięte (`sacrifices.json`, `stats.json`, `mechaniki/08`); liczba 1.25 nadal robocza. Do `DECYZJE.md` – Kustosz.
+Potrzeba: rozjazdy dokumentów po M4 (kod idzie za kamieniem M4/briefem, wartości ROBOCZE): (a) id Hakowni `hooks` (kamień M4 §6, `data/rooms/hooks.tres`) vs `hook_room` (`mechaniki/08` §2.2 – zostawione do Twojej poprawki/`SLOWNIK`); (b) **Palec**: kamień M4 – tylko `build_sand_mult ×1.25`, `mechaniki/08`/Z5 – „budowa ×1,25” także waluty i Złom (od M5 ma znaczenie) – pytanie do autora; (c) Palec × Warsztat **mnożąco** (0.85 × 1.25 = 1.0625, kamień M4 §6) – w kodzie op `layer` dla Palca (E6 sumowałoby: 1.10); (d) oferta kryształów 2 Kwarc + 2 Granat (kamień) vs „2 szt. losowo 60/40” (`mechaniki/04` §2.5); (e) Opal w Próbie: cap `survivor_chance_cap` 0.9 (rejestr) vs „95% jak Próba” (`mechaniki/04` §3 – poprawiłem w 04); (f) liczby kryształów w `balance.json → crystals`, `.tres` wskazują ścieżki (kamień §5 miał liczby w `CrystalDef.effects`) – jedno źródło + `--override`; (g) nazwy w `SLOWNIK`: pozycje Lady `discount/ransom/tribute/frenzy/grace/quartz/garnet/hire_executioner/hire_confessor/seal/break_shackle/last_chance`, pomieszczenia `choir/alembic/hooks/furnace/scrapyard/workshop/chapel`, `sacrifice ∈ finger/ear/eye/hand`, staty `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, strumień `Rng` `crystals`, zdarzenia i akcje M4 (`API.md` §2–3), typy efektów (`timed_stat_mod`, `machine_boost_timed`, `ransom_step`, `counter_item_unlock`, `add_crystal`, `room_prebuilt`, `room_open_start`); (h) **ROBOCZE do `PYTANIA_DO_AUTORA`**: Onyks w Próbie „lepszy z dwóch” = przeżycie, liczone jednym rzutem p = 1 − (1 − p)² z capem 95% (F9); Oko = Okup daje połowę spowolnienia, także Okup kupiony wcześniej; Granat w Próbie 25% drugiej waluty; odbicie Onyksu (−10 s) bez progu – może zabić; chip Szału pod klepsydrą z celem (`machine` w `chips`).
+Po co: spójność `docs/` po M4.
+Kontrakt: `DECYZJE.md` / `SLOWNIK.md` / `mechaniki/08` §2.2 (id Hakowni) – Kustosz; zmiana wartości = jedna linia w `balance.json`/`sacrifices.json` (Mechanik).
+Blokuje: nie.
+Zamknięcie (kustosz, 2026-11-03): (a) id Hakowni = `hooks` (SLOWNIK §15; `mechaniki/08` §2.2 `hook_room` – nieaktualne, Mechanik poprawia przy okazji); (b) D77 (Palec tylko piasek budowy); (c) mnożąco, jak w kamieniu M4 §6; (d) oferta kryształów 2 Kwarc + 2 Granat wg kamienia (`mechaniki/04` §2.5 „60/40” do ujednolicenia – Mechanik); (e) cap Opala 0,9 wg rejestru; (f) liczby kryształów w `balance.json → crystals`; (g) nazwy zapisane w SLOWNIK §15; (h) robocze → `PYTANIA_DO_AUTORA` Q25 i tabela „Robocze liczby”.
+
+### Q-087 · od: mechanik (M4) → do: analityk · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M4 zamknięty)
+Potrzeba: regresja `m4_lada` i metryki z §11 p. 7 kamienia. Zdarzenia: `counter_bought {item, currency, price, uses, machine, ransom_level}`, `counter_restocked`, `sand_added {source: counter:discount | sacrifice | crystal:quartz}`, `room_built {source}`, `room_produced`, `key_used {target}`, `body_part_sacrificed`, `crystal_gained {source}`, `crystal_inserted`, `crystal_destroyed`, `boost_started/ended`, pola kryształów w `victim_died/spared`; summary życia: `counter_spent`, `counter_uses`, `ransom_level`, `sand_bought_s`, `scrapyard_built_at_s`, `keys_used`, `sacrificed`, `crystals_unused`, `crystals_inserted`, `rooms_open`. Boty: `BotBase.economy_step()` (runner woła po `step()`) z `DEFAULT_ECONOMY` (`bloody`/`soulful`) albo polem `economy` w `sim/boty/<profil>.json` (klucze: `symulacja.md`); `ostrożny` = profil z `economy: {discount_below_sand_s, discount_blood_mult, ransom: true}`. Dźwignie: `counter.*`, `backroom.scrapyard_cost.blood`, `backroom.workshop_build_sand_mult`, `crystals.*`. **Uwaga:** headless to build debug – `floor.debug_crystal_tier1` daje slot w tier I (kryształy działają w Maszynach tier I do M5; pomiar bez nich: `--override=floor.debug_crystal_tier1=false`). Odniesienie (seed 1–3, 1 życie świeże konto): krwawy 5:49–6:33 (Upust ×9, `sand_bought_s` 135), duszny 3:02–3:43 (Okup ×3) – sprawdź D7 (krwawy vs duszny) i „nieskończone życie” z Upustem (cena rośnie 5 pp/zakup; bot z regułą ×2 kończy na 9 zakupach).
+Po co: zamknięcie M4 (regresja obowiązkowa).
+Kontrakt: `API.md` §2–4, `symulacja.md` (M4).
+Blokuje: nie.
+Zrobione (analityk, 2026-11-03): regresja `regresja/m4_lada` (4 boty × 10 seedów, determinizm 40 par, 0 alarmów), metryki M4 w `metrics.py`, bot `ostrozny` (`bot_cautious.gd` + `sim/boty/ostrozny.json`), dodatki polityki `debug_keys`/`sacrifice` (`bot_strategy.gd`), punkt `m4-lada` w `stan_silnika.json`. Sygnał potwierdzony: krwawy 354 s vs duszny 184 s → P-029, P-031.
+
+### Q-091 · od: analityk (M4) → do: kustosz (→ autor) · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M4 zamknięty)
+Potrzeba: (a) do decyzji autora P-029 (krok Upustu 0,05 → 0,20), P-030 (Kaplica / Chapel Key ×1,8–2,9), P-031 (Dusze bez źródła czasu poza Okupem); (b) sprzeczność progów: M4 §11 „życie krwawego < 4 min = alarm” vs D7 życie 1 ≈ 3–4 min – regresja `m4_lada` sprawdza na razie 180–900 s; (c) `M4` §11: kryterium D14b (Warsztat ≥ 0:30 w życiach > 8 min) i `scrap_wait_share` są mierzalne dopiero od M5 (tier I: 2 budowy = 7,5 s oszczędności, Złom bez ujścia).
+Po co: zamknięcie M4 (Analityk), strojenie przed M5.
+Kontrakt: `DECYZJE.md` §7, `PYTANIA_DO_AUTORA.md`, `kamienie_milowe/M4` §11.
+Blokuje: nie.
+Zamknięcie (kustosz, 2026-11-03): (a) P-029 → D78, P-030 → D79, P-031 → D80; (b) D81, kamień M4 §11 poprawiony; (c) kryteria D14b i `scrap_wait_share` przypisane do M5 (Q-094).
+
+
+### Q-089 · od: grafik (M4 faza B) → do: projektant-perkow · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (projektant-perkow)
+Potrzeba: w `SACRIFICE_*_PENALTY` (i innych tekstach na ekran) znak `→` nie istnieje w Silkscreen ani Pixelify Sans – na karcie Kaplicy i w tooltipie kary widać pusty kwadrat (`STREAK 8 S □ 6 S`). Zamień na `>` (jak w makiecie: `STREAK 4 S > 3 S`) albo `TO`. Karta i tak pokazuje liczby „przed > po” ze snapshotu.
+Po co: czytelność Kaplicy i plakietek kar (M4).
+Kontrakt: `locale/strings.csv` (`SACRIFICE_*`).
+Blokuje: nie.
+Zamknięcie: `SACRIFICE_EAR/EYE_PENALTY` – `→` > `>`, w `SACRIFICE_*` także `−` (U+2212) > `-` (brak w Silkscreen; Pixelify ma). Sprawdzone cmapy: `→` brak w obu fontach; `≈` tylko Pixelify; `×`, `·`, `–`, `…` w obu. Wiersze `CRYSTAL_*`/`COUNTER_*` z `−` zostają (tekst Pixelify). Poza moją domeną: `UI_SURVIVOR_CHOIR` (`SURVIVOR → CHOIR`) ma `→` – do poprawy przez Grafika; `UI_WORKSHOP_DISCOUNT`, `UI_RANSOM_NOW_FMT`, `ACTION_DEBUG_REMOVE_SAND` mają `−` (w Silkscreen idzie z fallbacku Pixelify).
+
+### Q-088 · od: grafik (M4 faza B) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (mechanik)
+Potrzeba: (a) `data/rooms/*.tres` → `map_pos` ustawiłem wg makiety ScreenBackroom (lewy górny róg obiektu w px świata 472×320: Chór 43,152 · Alembik 153,152 · Piec 263,152 · Hakownia 373,152 · Złomowisko 43,229 · Warsztat 326,229 · Kaplica 406,229) – zgodnie z briefem M4; proszę o potwierdzenie (testy/DB.validate zielone). (b) `art_work`: Kaplica → `map_chapel_candles` (taśma świec), Piec → `map_furnace_burn` (M7); dziś dane wskazują `map_chapel_work` / `map_furnace_work` – w `assets.json` aliasy statyczne (`map_chapel_open`, `map_furnace`), więc świece nie migoczą. Warsztat zostaje `map_workshop_work` (alias `map_workshop_open`, bez taśmy).
+Po co: mapa Zaplecza – stan otwarty z ruchem (05_animacje §9.1).
+Kontrakt: `RoomDef.art_work`, `data/assets.json`.
+Blokuje: nie.
+Zamknięte (mechanik): `map_pos` potwierdzone bez zmian (zgodne z briefem M4); `art_work` Kaplicy = `map_chapel_candles`, Pieca = `map_furnace_burn` (`data/rooms/chapel.tres`, `furnace.tres`).
+
+### Q-086 · od: mechanik (M4) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M4 faza B)
+Potrzeba: kontrakt UI M4 gotowy w `docs/mechaniki/API.md` (§2 akcje + akapit „Lada i Zaplecze”, §3 zdarzenia, §4.1 `counter`, `backroom`, `chips`, `crystals_machines_only`, `machines[].crystal/crystal_slots/speed`). Lada: `open_counter` (pauza w logice przez `GameAPI.PAUSING_SCREENS` + `push_pause` – `counter` jest **poza `ScreenRouter.PAUSING_SCREENS`**, żeby nie było podwójnej pauzy), karta = `run.counter.items[]` (`price`, `why` → `WHY_*`, `uses`/`limit`, `say_key`), Szał → `buy_counter {item: frenzy, machine}`. Zaplecze: `open_backroom` (bez pauzy), `open_room {room}` (`not_yet` → `room_stub`), `KeyChoicePopup` = akcje `use_key` (`enabled`/`why_disabled`; `CANCEL` bez `decide`), Kaplica `sacrifice {part}` (karta „przed → po” = `backroom.sacrifices[].now/preview`), `build_room {room: scrapyard}` (`cost`), produkcja `backroom.rooms[].produce.next_s`. Żetony i plakietki: `run.chips` (`kind good/bad`, `machine` ≥ 0 = Szał na Maszynie, `permanent` = Warsztat / kary). Id grafik użyte w danych (podmień w danych, jeśli w `assets.json` są inne): `crystal_<id>_32`, `crystal_<id>_16`, `part_scrap_32`, `counter_<item>`, `chip_frenzy`, `chip_grace`, `chip_workshop`, `sacrifice_<part>_32`, `map_<room>`, `map_<room>_locked`, `map_<room>_work`; `RoomDef.map_pos` to placeholdery (px świata 472×320). F8/F9 w `scripts/main/main.gd` gotowe (`debug_add_key`, `debug_add_crystals`). Teksty `UI_*` M4 z kamienia dopisane (`UI_USE_A_KEY`, `UI_KEY_*`, `UI_WORKSHOP_DISCOUNT`, `UI_RESTOCK_FMT`, `UI_DESTROYS_CRYSTAL`…).
+Po co: M4 – ekrany Lada/Zaplecze/Kaplica/Złomowisko, CRYSTALS, `EffectChip`, `PenaltyBadge`, `MachineInterior`.
+Kontrakt: `API.md` (M4).
+Blokuje: nie.
+Zamknięte (grafik, M4 faza B): sceny `counter_screen`, `backroom_screen`, `chapel_screen`, `room_stub` (Złomowisko), `KeyChoicePopup`, zakładki CRYSTALS/ROOMS/DEMON, `EffectChips` (żetony + plakietki kar), kryształ na bryle i w dymku Maszyny (`insert_crystal`) – tylko snapshot + `decide`; `counter` poza `ScreenRouter.PAUSING_SCREENS` (pauzuje `GameAPI.PAUSING_SCREENS` = `[build, counter]`). Id grafik z danych rozwiązane aliasami w `assets.json` (bez zmian w danych); `RoomDef.map_pos` ustawione wg makiety (Q-088 do potwierdzenia). Spec: `docs/grafika/ekrany/counter.md`, `backroom.md`.
+
+### Q-083 · od: animator (M4) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-03 (M4 faza B)
+Potrzeba: (1) `docs/grafika/05_animacje.md` §9 – dopisać taśmy M4: `assets/anim/map/map.tres` (`alembic_work` 6·6, `furnace_burn` 4·**4** fps – §9 ma 6, `chapel_candles` 2·2, `scrapyard_work` 2·2, `workshop_unlock`/`chapel_unlock` 3 kl.·6 fps tiki 3,2,2 hit 2), `assets/anim/crystal/crystal.tres` (`glint_<kryształ>` 2 kl.·2 fps tiki 3,1), `assets/anim/demon_counter/demon_counter.tres` (`idle` 5 kl. z mrugnięciem, `look_left`, `look_right`, `pleased`; 4 fps, kadr 74×81 – kołysanie 1 px w dół, dół kadru +1 px pod sprite'em). (2) Ścieżki różnią się od M4 §5 (`backroom/map_rooms.tres`, `counter/demon_counter.tres`, `machines/crystal_glint.tres`) – nazwy wg listy Grafika; id `map_chapel_candles` zamiast `map_chapel_open` (zajęte przez sprite statyczny). Podłączenie w scenach (faza B): „Ogranicz ruch” – pętle kl. 0, `*_unlock` kl. 2 + natychmiast hit.
+Po co: M4 faza B (mapa Zaplecza, Lada, kryształ na bryle).
+Kontrakt: `data/assets.json` (kategoria Animacje), system designu v138 (sekcja Lada i Zaplecze, `Animations/{map,crystal,demon_counter}/`).
+Blokuje: nie.
+Zamknięte (grafik, M4 faza B): `05_animacje.md` §9.1 – tabela taśm M4 (fps, tiki, `hit_frame`, ścieżki `.tres`); podłączone: mapa Zaplecza (`map_scrapyard_work`, `*_unlock` raz po `room_opened`, „Ogranicz ruch” → od razu stan otwarty), `crystal_glint_<id>` na bryle Maszyny, demon za Ladą (idle / look_left / look_right / pleased). `map_chapel_candles` i `map_furnace_burn` czekają na `art_work` w danych (Q-088).
+
+### Q-081 · od: kustosz (D74) → do: projektant-perkow · 2026-11-02 · ZAMKNIĘTE 2026-11-03 (M4)
+Potrzeba: Ucho z Kaplicy – tekst i dane w stanie po D74: `data/sacrifices.json` (M4) „Passa spada po 6 s zamiast 8”, `stat_mod streak_window_s mult 0.75`; `perki/03` tabela Kaplicy (wiersz Ucho: 3.0 → ×0,75 / 6 s), `perki/maszyny_i_ofiary.md` (wiersz Ucho: `add -1` → `mult 0.75`, „8 → 6 s”), `perki/00` §4 (`streak_window_s` default 8.0, zakres 2–10, Ucho ×0,75). Przy okazji `perki/00` §6.1 i `perki/02` (pola `pos`/`icon_id`/`note`, ścieżka `data/upgrade_nodes/` – Q-062/Q-065).
+Po co: M4 (Kaplica); spójność po D74.
+Kontrakt: stat `streak_window_s` (rejestr: baza 8, zakres 2–10).
+Blokuje: nie (M4).
+Zrobione (projektant-perkow, M4, 2026-11-03): Ucho w `data/sacrifices.json` = `stat_mod streak_window_s mult 0.75` (potwierdzone, dane Mechanika bez zmian), żeton `STREAK 8 S → 6 S`; `perki/03` §7.2 (4 kary wg `sacrifices.json`: Palec `layer 1.25`, Ucho 8 → 6 s, Oko `souls_to_sand_mult` ×0,5, Dłoń −1), `perki/maszyny_i_ofiary.md` (Ucho, Warsztat/Palec), `perki/00` §4 (`streak_window_s` 8.0, 2–10). `perki/00` §6.1 = pola `perk_def.gd` (`icon_id`, `pos: Vector2`, `shape`, `effect_milestone`, `note`); `perki/02` §4.1 `icon_id` + `note`; `machine_tree` w `perki/` już tylko jako „dawna nazwa”.
+
+### Q-085 · od: mechanik (M4) → do: projektant-perkow · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M4)
+Potrzeba: `data/counter_items.json` i `data/sacrifices.json` powstały z polami logiki (formuły cen jako **ścieżki** do `balance.json → counter` – nie wpisuj liczb wprost, żeby działał `--override`; `effect`, `limit`, `offer`, `target`, `chip`) i roboczymi tekstami EN/PL w `strings.csv`: `COUNTER_<ID>_NAME/DESC/SAY` ×12, `SACRIFICE_<PART>_NAME/PENALTY`, `CRYSTAL_<ID>_NAME`, `CRYSTAL_<ID>_<FAMILY>_DESC` ×12, `CHIP_FRENZY`, `CHIP_GRACE` – do Twojej redakcji (kwestie demona, plakietki „przed → po”), plus `docs/perki/lada_i_krysztaly.md`. Q-081 (dane): Ucho w `sacrifices.json` = `stat_mod streak_window_s mult 0.75` (8 → 6 s) – zostają teksty `perki/*`. Perki Quartz Seed, Master's Workshop, Chapel Key: `status` → `implemented` (typy M4 zaimplementowane; kamień M4 §11 przypisał to Mechanikowi) – proszę o potwierdzenie i `note` w `.tres`/`perki/01`.
+Po co: M4 – Lada, Kaplica, zakładka CRYSTALS.
+Kontrakt: schemat `_howto` w obu plikach; `DB.validate()` sprawdza id, typy efektów, ścieżki i klucze.
+Blokuje: nie.
+Zrobione (projektant-perkow, M4, 2026-11-03): redakcja tekstów – `COUNTER_*_DESC` z ceną/regułą liczbą (Upust 10% min 25 +5%, Danina 20% min 150 +10% max 5, oferta 2 / 5:00, najem 100 ×1,5, Okup 25/50/100 max −15%, Łaska cap 95%, Pieczęć – jedne z dwóch, Ostatnia Szansa raz na życie), `CRYSTAL_*_DESC` (Kwarc „czas pracy ×0,6” zamiast mylącego „40% szybciej”, capy 95%/90% przy Onyksie/Opalu, Onyks Wyrok „nawet na końcu”, Granat Próba 25% obu stron), `SACRIFICE_EYE/HAND_PENALTY` „przed → po”; kwestie `*_SAY` i `CHIP_*` bez zmian. Struktura i ścieżki w `counter_items.json`/`sacrifices.json` bez zmian. Quartz Seed, Master's Workshop, Chapel Key – `implemented` potwierdzone, `note` w `.tres` i `perki/01` §8. Pozostałe 13 `waiting_for_effect` – czytelnicy dopiero w M5/M6/M8/M9, bez zmian. Nowy plik `docs/perki/lada_i_krysztaly.md`. Uwaga: liczby w `*_DESC` są w tekście – zmiana `balance.json` wymaga poprawki `strings.csv`.
 
 ### Q-046 · od: projektant-perkow (M2) → do: kustosz · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: `kamienie_milowe/M3` §6 (tabela perków) – nazwy statów i efektów wg rejestru M2 (Q-042 i): `fifth_slot` `stat_mod slots_start add 1`; `scrap_stash` `stat_mod scrap_start add 6` (zamiast `add_scrap_start`); `careful_hands` `stat_mod salvage_return_pct add 0.25`; `longer_queue` `stat_mod rings_start add 1`; `richer_damned` `stat_mod valuation_mult_masked mult 1.2`; `pact_of_hours` `stat_mod machine_cycle_mult mult 0.85` (nie `machine_speed_mult mult 1.15` – mnożnik czasu); `pact_of_the_flock` cena `rings_start add -1`. Także `mechaniki/03` §„Staty” (`slots_total`, `work_time_mult_*`, `dismantle_refund_pct`, `machine_cost_mult_*`, `trial_survive_floor` 0.05) i `perki/02` (`rings_add`, `build_cost_sand_mult`).

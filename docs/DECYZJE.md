@@ -376,6 +376,20 @@ Pozostałe Q bez odpowiedzi (Q18 `PULL!` od razu vs po 15 s, Q24 pasek fali przy
 
 Cytaty autora Reżyser przekazał w poleceniu zamknięcia M3 (2026-11-02).
 
+### 2.22 Decyzje autora z 03.11.2026 (zamknięcie M4: Lada, Kaplica, wygląd)
+
+| # | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D77 | Palec (Q-084 b) | Autor: **Palec obniża tylko piasek budowy** (`build_sand_mult` ×1,25 – bez walut i Złomu); liczba 1,25 nadal ROBOCZA. Rozstrzygnięte 03.11 (przekazane przez Reżysera), kod bez zmian. | `mechaniki/08` Z5 (wiersz Palca), kamień M4 §6 zgodny; §3 |
+| D78 | Upust (P-029) | Autor odpowiedział „kontynuuj” na rekomendacje Reżysera → **zatwierdzona rekomendacja A:** `counter.discount_step_pp` **0,05 → 0,20** (ROBOCZE; „+0:15” zostaje). Pomiar Analityka: krwawy 354 → 247 s, iloraz krwawy/duszny 1,94 → 1,36, 0 alarmów regresji. | Mechanik wdraża (Q-092): `balance.json`, `balans.md` §5/§6, `mechaniki/08` §2.5; §3 |
+| D79 | Kaplica / Chapel Key (P-030) | Zatwierdzona rekomendacja D: **bez zmian do M6** (kara Dłoni zaczyna działać); ponowny pomiar Chapel Key w M6. Ewentualny **limit 2 części na życie** (opcja A, zmiana Z5) – decyzja dopiero po pomiarze w M6. | Analityk M6 (pomiar), Q-090 (nadpisanie `sacrifices.json`); `perki/03` bez zmian |
+| D80 | Dusze → czas (P-031) | Zatwierdzona rekomendacja A: **odłożone do po M6** (Chór, Alembik, pomocnicy), potem ponowny pomiar ścieżki dusznej (D7). Bez nowej pozycji Lady i bez zmiany C6 na razie. | Analityk po M6; `POZA_MVP` bez zmian |
+| D81 | Próg alarmu M4 §11 | Próg „życie krwawego po M4 < 4 min = alarm” **uchylony – obowiązuje D7** (życie 1 ≈ 3–4 min; kampania 6–10 h). Regresja `m4_lada` sprawdza 180–900 s. | Kamień M4 §11 poprawiony (Kustosz, korekta spójności, Q-091); Analityk |
+| D82 | Wygląd M4 | Przyjęte rekomendacje Reżysera (domyślnie): **rozbryzg w Kaplicy pod ikoną części**; **wybór Maszyny dla Szału w karcie towaru** na Ladzie; **demon na mapie Zaplecza – brak**. | Grafik: bez zmian; `grafika/ekrany/counter.md`, `backroom.md` |
+| D83 | Zasada procesu (zgoda z góry) | Przekazane przez Reżysera jako decyzja autora (03.11): autor **z góry przyjmuje wszystkie rekomendacje Reżysera** (zapis: „zatwierdzona rekomendacja Reżysera, zgoda autora z góry”); kamienie idą **jeden po drugim bez zatrzymywania** na decyzje i testy (D59); **Analityk robi więcej symulacji**. **Wyjątki zostają dla autora:** twarde zasady `CLAUDE.md`, rzeczy z `POZA_MVP.md`, merge do `main` (D34), M14 (Steam). Otwarte decyzje rozstrzyga Reżyser rekomendacją. | Briefy (M5+): brak STOP na test/decyzję; `STAN.md`, `orkiestracja`; rozszerza D59; Kustosz zapisuje rekomendacje jako „zatwierdzona rekomendacja Reżysera” |
+
+Cytaty: D77 – odpowiedź autora na Q-084 (b) (03.11); D78–D82 – autor odpowiedział „kontynuuj” na rekomendacje Reżysera (zapis jako zatwierdzone rekomendacje; Reżyser przekazał w poleceniu zamknięcia M4, 2026-11-03).
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -422,6 +436,9 @@ Cytaty autora Reżyser przekazał w poleceniu zamknięcia M3 (2026-11-02).
 | Demon (wygląd) | wariant A (lalka-podobny, recenzja M3) | D73: wariant B (kozi demon) | **D73** |
 | Okno Passy a Ucho | −1 s (7 s) / „3 s zamiast 4” | D74: −25% → 6 s przy bazie 8 s | **D74** |
 | Perk Quick Conversion | „Quick Conversion” (Kolejka v3) | D75: Quick Recruit / Szybka Rekrutacja | **D75** |
+| Krok ceny Upustu | +5 pp za zakup (`mechaniki/08` §2.5, `balans.md` §5) | D78: +20 pp (ROBOCZE) | **D78** |
+| Palec (kara Kaplicy) | „budowa ×1,25” także waluty i Złom (`mechaniki/08` Z5) | D77: tylko piasek budowy | **D77** |
+| Próg alarmu krwawego po M4 | „< 4 min” (kamień M4 §11) | D81: obowiązuje D7 (życie 1 ≈ 3–4 min) | **D81** |
 
 ---
 
@@ -464,6 +481,7 @@ Cytaty autora Reżyser przekazał w poleceniu zamknięcia M3 (2026-11-02).
 | 2026-11-02 | Sekcja 2.20 (D59–D65: test #1 odłożony, Próba jedna waluta z mniejszym mnożnikiem, Passa, zaokrąglanie, Passa przy złej walucie, klik+przeciąganie). | Kustosz (na polecenie autora) |
 | 2026-11-02 | D66–D68 (strojenie M2: Próba ×1,15, Passa 8 s + fala 12 s, Złom 0; wygląd M3; demon a „Piła”); P-021…P-024 przeniesione z §7. | Kustosz (na polecenie autora) |
 | 2026-11-02 | Sekcja 2.21 (D69–D76: zamknięcie M3 – P-025…P-028 zatwierdzone i przeniesione z §7, demon wariant B, Ucho 6 s, nazwy perków, wyniki symulacji tylko podsumowania); 5 wierszy w §3; poprawka wiersza „Nawrócenie” (Quick Recruit). | Kustosz (na polecenie autora) |
+| 2026-11-03 | Sekcja 2.22 (D77–D83: zamknięcie M4 – Palec tylko piasek budowy, Upust krok 0,20, Kaplica do M6, Dusze→czas po M6, próg alarmu = D7, wygląd M4, D83 zgoda z góry na rekomendacje Reżysera); P-029…P-031 przeniesione z §7; 3 wiersze w §3. | Kustosz (na polecenie autora) |
 
 ---
 
@@ -591,3 +609,5 @@ Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
 Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
+
+Propozycje P-019…P-031 zostały zatwierdzone przez autora i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80). Brak otwartych propozycji (stan 03.11.2026, po M4).

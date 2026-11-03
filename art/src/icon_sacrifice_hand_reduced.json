@@ -1,0 +1,32 @@
+{
+ "id": "icon_sacrifice_hand_reduced",
+ "out": "assets/sprites/rooms/icon_sacrifice_hand_reduced.png",
+ "note": "GRIDS.sacrificeHandReduced: krew ograniczona (opatrunek bone/bone-shade) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "......VV.VV.....",
+   "...VV.VBVVBVVV..",
+   "..VBV.VBVVBVVBV.",
+   "..VBVVVbVVbVVbV.",
+   "..VbVVBbVBbVVbV.",
+   "..VbVVbbVbbVbbV.",
+   "..VbVbbbbbbbbfV.",
+   ".VBVbbbbbbbbbfV.",
+   ".VBBbbbbbbbbbfV.",
+   "..VBbbbbbbbbffV.",
+   "...VBBBBBBBBBV..",
+   "...VbBbBbBbBbV..",
+   "...VBBBBBBBBBV..",
+   "...VbbbbbbbbbV..",
+   "....VVVVVVVVV...",
+   "................"
+  ]
+ ]
+}

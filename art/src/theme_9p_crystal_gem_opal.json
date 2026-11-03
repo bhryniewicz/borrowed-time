@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_crystal_gem_opal",
+ "out": "assets/theme/9p_crystal_gem_opal.png",
+ "note": "Pole kryształu – Opal (rz. 5): ramka alarm 4 na scab + ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRDDRRRRKK",
+   "KKRRRRDDRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKRRRRRRRRRRKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

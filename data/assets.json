@@ -3972,6 +3972,2214 @@
       "status": "placeholder",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
       "source": "art/src/icon_perk_turned_glass.json"
+    },
+    {
+      "id": "icon_crystal_quartz",
+      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_quartz.json",
+      "note": "GRIDS.crystalQuartz (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady"
+    },
+    {
+      "id": "icon_crystal_onyx",
+      "file": "assets/sprites/ui/icon_crystal_onyx.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_onyx.json",
+      "note": "GRIDS.crystalOnyx (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady"
+    },
+    {
+      "id": "icon_crystal_opal",
+      "file": "assets/sprites/ui/icon_crystal_opal.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_opal.json",
+      "note": "GRIDS.crystalOpal (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady"
+    },
+    {
+      "id": "icon_years",
+      "file": "assets/sprites/ui/icon_years.png",
+      "size": [
+        8,
+        12
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_years.json",
+      "note": "GRIDS.years (8×12): Lata – ceny Lady PAID IN YEARS, opcja +1 YEAR"
+    },
+    {
+      "id": "icon_confessor",
+      "file": "assets/sprites/ui/icon_confessor.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_confessor.json",
+      "note": "GRIDS.confessorIcon: Spowiednik – HIRE A CONFESSOR na Ladzie (×5), para do icon_helper (Kat)"
+    },
+    {
+      "id": "icon_lock_closed",
+      "file": "assets/sprites/rooms/icon_lock_closed.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_lock_closed.json",
+      "note": "GRIDS.lockClosed (16×16): kłódka pomieszczenia za Kluczem"
+    },
+    {
+      "id": "icon_lock_open",
+      "file": "assets/sprites/rooms/icon_lock_open.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_lock_open.json",
+      "note": "GRIDS.lockOpen (16×16): kłódka otwarta"
+    },
+    {
+      "id": "icon_room_workshop",
+      "file": "assets/sprites/rooms/icon_room_workshop.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_workshop.json",
+      "note": "GRIDS.roomWorkshop (16×16): Warsztat (kowadło) – ROOMS, okno Klucza OPEN · WORKSHOP, chip −15% SAND"
+    },
+    {
+      "id": "icon_room_chapel",
+      "file": "assets/sprites/rooms/icon_room_chapel.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_chapel.json",
+      "note": "GRIDS.roomChapel (16×16): Kaplica (świeca w ostrołuku) – ROOMS, okno Klucza OPEN · CHAPEL"
+    },
+    {
+      "id": "icon_sacrifice_finger",
+      "file": "assets/sprites/rooms/icon_sacrifice_finger.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_finger.json",
+      "note": "GRIDS.sacrificeFinger: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
+    },
+    {
+      "id": "icon_sacrifice_finger_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_finger_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_finger_reduced.json",
+      "note": "GRIDS.sacrificeFingerReduced: krew ograniczona (opatrunek bone/bone-shade)"
+    },
+    {
+      "id": "icon_sacrifice_finger_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_finger_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_finger_mini.json",
+      "note": "GRIDS.sacrificeFingerMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
+    },
+    {
+      "id": "icon_sacrifice_ear",
+      "file": "assets/sprites/rooms/icon_sacrifice_ear.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_ear.json",
+      "note": "GRIDS.sacrificeEar: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
+    },
+    {
+      "id": "icon_sacrifice_ear_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_ear_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_ear_reduced.json",
+      "note": "GRIDS.sacrificeEarReduced: krew ograniczona (opatrunek bone/bone-shade)"
+    },
+    {
+      "id": "icon_sacrifice_ear_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_ear_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_ear_mini.json",
+      "note": "GRIDS.sacrificeEarMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
+    },
+    {
+      "id": "icon_sacrifice_eye",
+      "file": "assets/sprites/rooms/icon_sacrifice_eye.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_eye.json",
+      "note": "GRIDS.sacrificeEye: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
+    },
+    {
+      "id": "icon_sacrifice_eye_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_eye_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_eye_reduced.json",
+      "note": "GRIDS.sacrificeEyeReduced: krew ograniczona (opatrunek bone/bone-shade)"
+    },
+    {
+      "id": "icon_sacrifice_eye_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_eye_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_eye_mini.json",
+      "note": "GRIDS.sacrificeEyeMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
+    },
+    {
+      "id": "icon_sacrifice_hand",
+      "file": "assets/sprites/rooms/icon_sacrifice_hand.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_hand.json",
+      "note": "GRIDS.sacrificeHand: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
+    },
+    {
+      "id": "icon_sacrifice_hand_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_hand_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_hand_reduced.json",
+      "note": "GRIDS.sacrificeHandReduced: krew ograniczona (opatrunek bone/bone-shade)"
+    },
+    {
+      "id": "icon_sacrifice_hand_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_hand_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_hand_mini.json",
+      "note": "GRIDS.sacrificeHandMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
+    },
+    {
+      "id": "sacrifice_splash",
+      "file": "assets/sprites/rooms/sacrifice_splash.png",
+      "size": [
+        32,
+        20
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/sacrifice_splash.json",
+      "note": "GRIDS.sacrificeSplash (32×20): rozbryzg na oddanej karcie – tylko krew pełna (w reduced ukryty)"
+    },
+    {
+      "id": "counter_desk",
+      "file": "assets/sprites/counter/counter_desk.png",
+      "size": [
+        178,
+        42
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/counter.png",
+      "note": "lada 178×42 ×3 = 534×126"
+    },
+    {
+      "id": "counter_hands",
+      "file": "assets/sprites/counter/counter_hands.png",
+      "size": [
+        14,
+        7
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/hands.png",
+      "note": "dłonie demona na blacie"
+    },
+    {
+      "id": "counter_arrow",
+      "file": "assets/sprites/counter/counter_arrow.png",
+      "size": [
+        7,
+        5
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/arrow.png",
+      "note": "wskaźnik nad wybranym towarem"
+    },
+    {
+      "id": "counter_item_bloodlet",
+      "file": "assets/sprites/counter/counter_item_bloodlet.png",
+      "size": [
+        12,
+        16
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-bloodlet.png",
+      "note": "towar ×5: Upust (discount)"
+    },
+    {
+      "id": "counter_item_fury",
+      "file": "assets/sprites/counter/counter_item_fury.png",
+      "size": [
+        14,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-fury.png",
+      "note": "towar ×5: Szał (frenzy) – też ikona chipu"
+    },
+    {
+      "id": "counter_item_tribute",
+      "file": "assets/sprites/counter/counter_item_tribute.png",
+      "size": [
+        11,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-tribute.png",
+      "note": "towar ×5: Danina (M9)"
+    },
+    {
+      "id": "counter_item_ransom",
+      "file": "assets/sprites/counter/counter_item_ransom.png",
+      "size": [
+        11,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-ransom.png",
+      "note": "towar ×5: Okup"
+    },
+    {
+      "id": "counter_item_grace",
+      "file": "assets/sprites/counter/counter_item_grace.png",
+      "size": [
+        11,
+        14
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-grace.png",
+      "note": "towar ×5: Łaska – też ikona chipu"
+    },
+    {
+      "id": "counter_item_seal",
+      "file": "assets/sprites/counter/counter_item_seal.png",
+      "size": [
+        11,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-seal.png",
+      "note": "towar ×5: Pieczęć (M9)"
+    },
+    {
+      "id": "counter_item_shackles",
+      "file": "assets/sprites/counter/counter_item_shackles.png",
+      "size": [
+        17,
+        10
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-shackles.png",
+      "note": "towar ×5: Zerwanie Kajdan (M9)"
+    },
+    {
+      "id": "counter_item_lastchance",
+      "file": "assets/sprites/counter/counter_item_lastchance.png",
+      "size": [
+        12,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-lastchance.png",
+      "note": "towar ×5: Ostatnia Szansa (M9)"
+    },
+    {
+      "id": "demon_counter_centre",
+      "file": "assets/sprites/characters/demon_counter_centre.png",
+      "size": [
+        74,
+        80
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "docs/grafika/assets/Characters/demon-counter-centre.png",
+      "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_centre.json"
+    },
+    {
+      "id": "demon_counter_left",
+      "file": "assets/sprites/characters/demon_counter_left.png",
+      "size": [
+        74,
+        80
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "docs/grafika/assets/Characters/demon-counter-left.png",
+      "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_left.json"
+    },
+    {
+      "id": "demon_counter_right",
+      "file": "assets/sprites/characters/demon_counter_right.png",
+      "size": [
+        74,
+        80
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "docs/grafika/assets/Characters/demon-counter-right.png",
+      "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_right.json"
+    },
+    {
+      "id": "demon_counter_pleased",
+      "file": "assets/anim/demon_counter/demon_counter_pleased.png",
+      "size": [
+        74,
+        81
+      ],
+      "scale": 3,
+      "frames": 2,
+      "category": "Animacje",
+      "status": "ok",
+      "source": "art/anim/demon_counter/demon_counter_pleased.json",
+      "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_pleased.json",
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        4,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "pleased"
+      ]
+    },
+    {
+      "id": "bg_counter",
+      "file": "assets/sprites/backgrounds/bg_counter.png",
+      "size": [
+        472,
+        320
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bg-counter.png",
+      "note": "tło 472×320 ×3 = 1416×960 w polu gry"
+    },
+    {
+      "id": "bg_chapel",
+      "file": "assets/sprites/backgrounds/bg_chapel.png",
+      "size": [
+        472,
+        320
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bg-chapel.png",
+      "note": "tło 472×320 ×3 = 1416×960 w polu gry"
+    },
+    {
+      "id": "bg_choir",
+      "file": "assets/sprites/backgrounds/bg_choir.png",
+      "size": [
+        472,
+        320
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bg-choir.png",
+      "note": "tło 472×320 ×3 = 1416×960 w polu gry (room_stub M4)"
+    },
+    {
+      "id": "bg_alembic",
+      "file": "assets/sprites/backgrounds/bg_alembic.png",
+      "size": [
+        472,
+        320
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bg-alembic.png",
+      "note": "tło 472×320 ×3 = 1416×960 w polu gry (room_stub M4)"
+    },
+    {
+      "id": "bg_hooks",
+      "file": "assets/sprites/backgrounds/bg_hooks.png",
+      "size": [
+        472,
+        320
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bg-hooks.png",
+      "note": "tło 472×320 ×3 = 1416×960 w polu gry (room_stub M4)"
+    },
+    {
+      "id": "map_floor",
+      "file": "assets/sprites/backroom/map_floor.png",
+      "size": [
+        1416,
+        960
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-floor.png",
+      "note": "posadzka mapy 1416×960 – plik systemu jest już w skali ekranu (×1)"
+    },
+    {
+      "id": "map_choir_0",
+      "file": "assets/sprites/backroom/map_choir_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-0.png",
+      "note": "Chór: ławy z 0 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_choir_1",
+      "file": "assets/sprites/backroom/map_choir_1.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-1.png",
+      "note": "Chór: ławy z 1 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_choir_2",
+      "file": "assets/sprites/backroom/map_choir_2.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-2.png",
+      "note": "Chór: ławy z 2 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_choir_3",
+      "file": "assets/sprites/backroom/map_choir_3.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-3.png",
+      "note": "Chór: ławy z 3 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_choir_4",
+      "file": "assets/sprites/backroom/map_choir_4.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-4.png",
+      "note": "Chór: ławy z 4 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_choir_5",
+      "file": "assets/sprites/backroom/map_choir_5.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-5.png",
+      "note": "Chór: ławy z 5 śpiewającymi (stan)"
+    },
+    {
+      "id": "map_hooks_0",
+      "file": "assets/sprites/backroom/map_hooks_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-0.png",
+      "note": "Haki z 0 Trofeami (stan)"
+    },
+    {
+      "id": "map_hooks_1",
+      "file": "assets/sprites/backroom/map_hooks_1.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-1.png",
+      "note": "Haki z 1 Trofeami (stan)"
+    },
+    {
+      "id": "map_hooks_2",
+      "file": "assets/sprites/backroom/map_hooks_2.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-2.png",
+      "note": "Haki z 2 Trofeami (stan)"
+    },
+    {
+      "id": "map_alembic",
+      "file": "assets/sprites/backroom/map_alembic.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-alembic-0.png",
+      "note": "Alembik – klatka 0 (praca: animacja Animatora)"
+    },
+    {
+      "id": "map_furnace",
+      "file": "assets/sprites/backroom/map_furnace.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-furnace-0.png",
+      "note": "Piec – klatka 0 (ogień: animacja Animatora)"
+    },
+    {
+      "id": "map_tray",
+      "file": "assets/sprites/backroom/map_tray.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-tray.png",
+      "note": "Taca Trofeów"
+    },
+    {
+      "id": "map_scrapyard",
+      "file": "assets/sprites/backroom/map_scrapyard.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-scrapyard.png",
+      "note": "Złomowisko niezbudowane (zarys, BUILD)"
+    },
+    {
+      "id": "map_workshop",
+      "file": "assets/sprites/backroom/map_workshop.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-workshop.png",
+      "note": "Warsztat zamknięty (kłódka)"
+    },
+    {
+      "id": "map_chapel",
+      "file": "assets/sprites/backroom/map_chapel.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-chapel.png",
+      "note": "Kaplica zamknięta (kłódka)"
+    },
+    {
+      "id": "map_chapel_open",
+      "file": "assets/sprites/backroom/map_chapel_open.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-chapel-open-0.png",
+      "note": "Kaplica otwarta – klatka 0 (świece: animacja Animatora)"
+    },
+    {
+      "id": "map_door",
+      "file": "assets/sprites/backroom/map_door.png",
+      "size": [
+        36,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/door.png",
+      "note": "drzwi na ścianie (Próg – M6)"
+    },
+    {
+      "id": "map_scrapyard_built",
+      "file": "assets/sprites/backroom/map_scrapyard_built.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/map_scrapyard_built.json",
+      "note": "WŁASNE (DO NARYSOWANIA): Złomowisko zbudowane – hałda w rdzy, dźwig w żelazie; klatka 0 dla scrapyard_work"
+    },
+    {
+      "id": "map_workshop_open",
+      "file": "assets/sprites/backroom/map_workshop_open.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/map_workshop_open.json",
+      "note": "WŁASNE (DO NARYSOWANIA, D14b): Warsztat otwarty – kłódka zdjęta, szafka z narzędziami, blat z drewna"
+    },
+    {
+      "id": "icon_chip_frenzy",
+      "file": "assets/sprites/counter/counter_item_fury.png",
+      "size": [
+        14,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-fury.png",
+      "alias_of": "counter_item_fury",
+      "note": "EffectChip Szał (FURY): towar Lady ×2"
+    },
+    {
+      "id": "icon_chip_grace",
+      "file": "assets/sprites/counter/counter_item_grace.png",
+      "size": [
+        11,
+        14
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-grace.png",
+      "alias_of": "counter_item_grace",
+      "note": "EffectChip Łaska (GRACE): towar Lady ×2"
+    },
+    {
+      "id": "icon_chip_workshop",
+      "file": "assets/sprites/rooms/icon_room_workshop.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_workshop.json",
+      "alias_of": "icon_room_workshop",
+      "note": "EffectChip stały −15% SAND po otwarciu Warsztatu (D14b)"
+    },
+    {
+      "id": "icon_key_opt_workshop",
+      "file": "assets/sprites/rooms/icon_room_workshop.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_workshop.json",
+      "alias_of": "icon_room_workshop",
+      "note": "KeyChoicePopup: OPEN · WORKSHOP (D1), ×2"
+    },
+    {
+      "id": "icon_key_opt_chapel",
+      "file": "assets/sprites/rooms/icon_room_chapel.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_chapel.json",
+      "alias_of": "icon_room_chapel",
+      "note": "KeyChoicePopup: OPEN · CHAPEL (D1), ×2"
+    },
+    {
+      "id": "icon_key_opt_slot",
+      "file": "assets/sprites/ui/icon_slot.png",
+      "size": [
+        14,
+        11
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_slot.json",
+      "alias_of": "icon_slot",
+      "note": "KeyChoicePopup: +1 SLOT (D1), ×2"
+    },
+    {
+      "id": "icon_key_opt_year",
+      "file": "assets/sprites/ui/icon_years.png",
+      "size": [
+        8,
+        12
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_years.json",
+      "alias_of": "icon_years",
+      "note": "KeyChoicePopup: +1 YEAR (D1, M9), ×3"
+    },
+    {
+      "id": "icon_part_scrap",
+      "file": "assets/sprites/ui/icon_scrap.png",
+      "size": [
+        18,
+        14
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_scrap.json",
+      "alias_of": "icon_scrap",
+      "note": "PartDef scrap – ta sama ikona co zasób Złomu (D14c)"
+    },
+    {
+      "id": "map_alembic_work",
+      "file": "assets/anim/map/map_alembic_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "alembic_work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_alembic_work.json"
+    },
+    {
+      "id": "map_chapel_candles",
+      "file": "assets/anim/map/map_chapel_candles.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "chapel_candles"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_chapel_candles.json"
+    },
+    {
+      "id": "map_chapel_unlock",
+      "file": "assets/anim/map/map_chapel_unlock.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "fps": 6,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "chapel_unlock"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_chapel_unlock.json"
+    },
+    {
+      "id": "map_furnace_burn",
+      "file": "assets/anim/map/map_furnace_burn.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "furnace_burn"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_furnace_burn.json"
+    },
+    {
+      "id": "map_scrapyard_work",
+      "file": "assets/anim/map/map_scrapyard_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "scrapyard_work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_scrapyard_work.json"
+    },
+    {
+      "id": "map_workshop_unlock",
+      "file": "assets/anim/map/map_workshop_unlock.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "fps": 6,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/map/map.tres",
+      "animations": [
+        "workshop_unlock"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/map/map_workshop_unlock.json"
+    },
+    {
+      "id": "crystal_glint_garnet",
+      "file": "assets/anim/crystal/crystal_glint_garnet.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        17
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        3,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_garnet"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/crystal/crystal_glint_garnet.json"
+    },
+    {
+      "id": "crystal_glint_onyx",
+      "file": "assets/anim/crystal/crystal_glint_onyx.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        17
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        3,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_onyx"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/crystal/crystal_glint_onyx.json"
+    },
+    {
+      "id": "crystal_glint_opal",
+      "file": "assets/anim/crystal/crystal_glint_opal.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        17
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        3,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_opal"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/crystal/crystal_glint_opal.json"
+    },
+    {
+      "id": "crystal_glint_quartz",
+      "file": "assets/anim/crystal/crystal_glint_quartz.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        17
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        3,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/crystal/crystal.tres",
+      "animations": [
+        "glint_quartz"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/crystal/crystal_glint_quartz.json"
+    },
+    {
+      "id": "demon_counter_idle",
+      "file": "assets/anim/demon_counter/demon_counter_idle.png",
+      "category": "Animacje",
+      "size": [
+        74,
+        81
+      ],
+      "frames": 5,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        4,
+        4,
+        3,
+        1,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_counter/demon_counter_idle.json"
+    },
+    {
+      "id": "demon_counter_look_left",
+      "file": "assets/anim/demon_counter/demon_counter_look_left.png",
+      "category": "Animacje",
+      "size": [
+        74,
+        81
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        4,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "look_left"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_counter/demon_counter_look_left.json"
+    },
+    {
+      "id": "demon_counter_look_right",
+      "file": "assets/anim/demon_counter/demon_counter_look_right.png",
+      "category": "Animacje",
+      "size": [
+        74,
+        81
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        4,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "look_right"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_counter/demon_counter_look_right.json"
+    },
+    {
+      "id": "crystal_quartz_32",
+      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_quartz.json",
+      "alias_of": "icon_crystal_quartz",
+      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+    },
+    {
+      "id": "crystal_quartz_16",
+      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_quartz.json",
+      "alias_of": "icon_crystal_quartz",
+      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+    },
+    {
+      "id": "crystal_garnet_32",
+      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_garnet.json",
+      "alias_of": "icon_crystal_garnet",
+      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+    },
+    {
+      "id": "crystal_garnet_16",
+      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_garnet.json",
+      "alias_of": "icon_crystal_garnet",
+      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+    },
+    {
+      "id": "crystal_onyx_32",
+      "file": "assets/sprites/ui/icon_crystal_onyx.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_onyx.json",
+      "alias_of": "icon_crystal_onyx",
+      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+    },
+    {
+      "id": "crystal_onyx_16",
+      "file": "assets/sprites/ui/icon_crystal_onyx.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_onyx.json",
+      "alias_of": "icon_crystal_onyx",
+      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+    },
+    {
+      "id": "crystal_opal_32",
+      "file": "assets/sprites/ui/icon_crystal_opal.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_opal.json",
+      "alias_of": "icon_crystal_opal",
+      "note": "M4 faza B: id z data/crystals (icon_id) – CrystalTile, Maszyna"
+    },
+    {
+      "id": "crystal_opal_16",
+      "file": "assets/sprites/ui/icon_crystal_opal.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_opal.json",
+      "alias_of": "icon_crystal_opal",
+      "note": "M4 faza B: id z data/crystals (art_id) – mała ikona"
+    },
+    {
+      "id": "counter_discount",
+      "file": "assets/sprites/counter/counter_item_bloodlet.png",
+      "size": [
+        12,
+        16
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-bloodlet.png",
+      "alias_of": "counter_item_bloodlet",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_tribute",
+      "file": "assets/sprites/counter/counter_item_tribute.png",
+      "size": [
+        11,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-tribute.png",
+      "alias_of": "counter_item_tribute",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_frenzy",
+      "file": "assets/sprites/counter/counter_item_fury.png",
+      "size": [
+        14,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-fury.png",
+      "alias_of": "counter_item_fury",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_ransom",
+      "file": "assets/sprites/counter/counter_item_ransom.png",
+      "size": [
+        11,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-ransom.png",
+      "alias_of": "counter_item_ransom",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_grace",
+      "file": "assets/sprites/counter/counter_item_grace.png",
+      "size": [
+        11,
+        14
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-grace.png",
+      "alias_of": "counter_item_grace",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_seal",
+      "file": "assets/sprites/counter/counter_item_seal.png",
+      "size": [
+        11,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-seal.png",
+      "alias_of": "counter_item_seal",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_break_shackle",
+      "file": "assets/sprites/counter/counter_item_shackles.png",
+      "size": [
+        17,
+        10
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-shackles.png",
+      "alias_of": "counter_item_shackles",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_last_chance",
+      "file": "assets/sprites/counter/counter_item_lastchance.png",
+      "size": [
+        12,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-lastchance.png",
+      "alias_of": "counter_item_lastchance",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_quartz",
+      "file": "assets/sprites/ui/icon_crystal_quartz.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_quartz.json",
+      "alias_of": "icon_crystal_quartz",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_garnet",
+      "file": "assets/sprites/ui/icon_crystal_garnet.png",
+      "size": [
+        13,
+        17
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/src/icon_crystal_garnet.json",
+      "alias_of": "icon_crystal_garnet",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_hire_confessor",
+      "file": "assets/sprites/ui/icon_confessor.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/src/icon_confessor.json",
+      "alias_of": "icon_confessor",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "counter_hire_executioner",
+      "file": "assets/sprites/ui/icon_helper.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/src/icon_helper.json",
+      "alias_of": "icon_helper",
+      "note": "M4 faza B: id z data/counter_items.json (icon_id) – towar na półce ×5"
+    },
+    {
+      "id": "chip_frenzy",
+      "file": "assets/sprites/counter/counter_item_fury.png",
+      "size": [
+        14,
+        12
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-fury.png",
+      "alias_of": "counter_item_fury",
+      "note": "M4 faza B: EffectChip Szału"
+    },
+    {
+      "id": "chip_grace",
+      "file": "assets/sprites/counter/counter_item_grace.png",
+      "size": [
+        11,
+        14
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Counter/item-grace.png",
+      "alias_of": "counter_item_grace",
+      "note": "M4 faza B: EffectChip Łaski"
+    },
+    {
+      "id": "chip_workshop",
+      "file": "assets/sprites/rooms/icon_room_workshop.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_room_workshop.json",
+      "alias_of": "icon_room_workshop",
+      "note": "M4 faza B: EffectChip Warsztatu (−15% piasku)"
+    },
+    {
+      "id": "sacrifice_finger_32",
+      "file": "assets/sprites/rooms/icon_sacrifice_finger.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_finger.json",
+      "alias_of": "icon_sacrifice_finger",
+      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary"
+    },
+    {
+      "id": "sacrifice_finger_32_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_finger_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_finger_reduced.json",
+      "alias_of": "icon_sacrifice_finger_reduced",
+      "note": "M4 faza B: wariant krwi ograniczonej"
+    },
+    {
+      "id": "sacrifice_ear_32",
+      "file": "assets/sprites/rooms/icon_sacrifice_ear.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_ear.json",
+      "alias_of": "icon_sacrifice_ear",
+      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary"
+    },
+    {
+      "id": "sacrifice_ear_32_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_ear_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_ear_reduced.json",
+      "alias_of": "icon_sacrifice_ear_reduced",
+      "note": "M4 faza B: wariant krwi ograniczonej"
+    },
+    {
+      "id": "sacrifice_eye_32",
+      "file": "assets/sprites/rooms/icon_sacrifice_eye.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_eye.json",
+      "alias_of": "icon_sacrifice_eye",
+      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary"
+    },
+    {
+      "id": "sacrifice_eye_32_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_eye_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_eye_reduced.json",
+      "alias_of": "icon_sacrifice_eye_reduced",
+      "note": "M4 faza B: wariant krwi ograniczonej"
+    },
+    {
+      "id": "sacrifice_hand_32",
+      "file": "assets/sprites/rooms/icon_sacrifice_hand.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_hand.json",
+      "alias_of": "icon_sacrifice_hand",
+      "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary"
+    },
+    {
+      "id": "sacrifice_hand_32_reduced",
+      "file": "assets/sprites/rooms/icon_sacrifice_hand_reduced.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_hand_reduced.json",
+      "alias_of": "icon_sacrifice_hand_reduced",
+      "note": "M4 faza B: wariant krwi ograniczonej"
+    },
+    {
+      "id": "part_scrap_32",
+      "file": "assets/sprites/ui/icon_scrap.png",
+      "size": [
+        18,
+        14
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_scrap.json",
+      "alias_of": "icon_scrap",
+      "note": "M4 faza B: id z data/parts (icon_id)"
+    },
+    {
+      "id": "map_choir",
+      "file": "assets/sprites/backroom/map_choir_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-0.png",
+      "alias_of": "map_choir_0",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_hooks",
+      "file": "assets/sprites/backroom/map_hooks_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-0.png",
+      "alias_of": "map_hooks_0",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_workshop_locked",
+      "file": "assets/sprites/backroom/map_workshop.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-workshop.png",
+      "alias_of": "map_workshop",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_chapel_locked",
+      "file": "assets/sprites/backroom/map_chapel.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-chapel.png",
+      "alias_of": "map_chapel",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_scrapyard_locked",
+      "file": "assets/sprites/backroom/map_scrapyard.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-scrapyard.png",
+      "alias_of": "map_scrapyard",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_choir_locked",
+      "file": "assets/sprites/backroom/map_choir_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-0.png",
+      "alias_of": "map_choir_0",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_alembic_locked",
+      "file": "assets/sprites/backroom/map_alembic.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-alembic-0.png",
+      "alias_of": "map_alembic",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_furnace_locked",
+      "file": "assets/sprites/backroom/map_furnace.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-furnace-0.png",
+      "alias_of": "map_furnace",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "map_hooks_locked",
+      "file": "assets/sprites/backroom/map_hooks_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-0.png",
+      "alias_of": "map_hooks_0",
+      "note": "M4 faza B: id z data/rooms (art_locked/art_idle)"
+    },
+    {
+      "id": "theme_9p_room_wall",
+      "file": "assets/theme/9p_room_wall.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_room_wall.json"
+    },
+    {
+      "id": "theme_9p_crystal_tile",
+      "file": "assets/theme/9p_crystal_tile.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_crystal_tile.json"
+    },
+    {
+      "id": "theme_9p_crystal_gem_quartz",
+      "file": "assets/theme/9p_crystal_gem_quartz.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_crystal_gem_quartz.json"
+    },
+    {
+      "id": "theme_9p_crystal_gem_garnet",
+      "file": "assets/theme/9p_crystal_gem_garnet.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_crystal_gem_garnet.json"
+    },
+    {
+      "id": "theme_9p_crystal_gem_onyx",
+      "file": "assets/theme/9p_crystal_gem_onyx.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_crystal_gem_onyx.json"
+    },
+    {
+      "id": "theme_9p_crystal_gem_opal",
+      "file": "assets/theme/9p_crystal_gem_opal.png",
+      "size": [
+        14,
+        14
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_crystal_gem_opal.json"
+    },
+    {
+      "id": "theme_9p_chip_good",
+      "file": "assets/theme/9p_chip_good.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_chip_good.json"
+    },
+    {
+      "id": "theme_9p_chip_bad",
+      "file": "assets/theme/9p_chip_bad.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_chip_bad.json"
+    },
+    {
+      "id": "theme_9p_penalty",
+      "file": "assets/theme/9p_penalty.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_penalty.json"
+    },
+    {
+      "id": "theme_9p_ptag",
+      "file": "assets/theme/9p_ptag.png",
+      "size": [
+        13,
+        13
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_ptag.json"
+    },
+    {
+      "id": "theme_9p_offer",
+      "file": "assets/theme/9p_offer.png",
+      "size": [
+        30,
+        30
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_offer.json"
+    },
+    {
+      "id": "theme_9p_part_given",
+      "file": "assets/theme/9p_part_given.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_part_given.json"
+    },
+    {
+      "id": "theme_9p_stamp",
+      "file": "assets/theme/9p_stamp.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_stamp.json"
+    },
+    {
+      "id": "theme_9p_badge_run",
+      "file": "assets/theme/9p_badge_run.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_badge_run.json"
+    },
+    {
+      "id": "theme_9p_select",
+      "file": "assets/theme/9p_select.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_select.json"
+    },
+    {
+      "id": "map_workshop_work",
+      "file": "assets/sprites/backroom/map_workshop_open.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/map_workshop_open.json",
+      "alias_of": "map_workshop_open",
+      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
+    },
+    {
+      "id": "map_chapel_work",
+      "file": "assets/sprites/backroom/map_chapel_open.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-chapel-open-0.png",
+      "alias_of": "map_chapel_open",
+      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
+    },
+    {
+      "id": "map_furnace_work",
+      "file": "assets/sprites/backroom/map_furnace.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-furnace-0.png",
+      "alias_of": "map_furnace",
+      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
+    },
+    {
+      "id": "map_choir_work",
+      "file": "assets/sprites/backroom/map_choir_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-choir-0.png",
+      "alias_of": "map_choir_0",
+      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
+    },
+    {
+      "id": "map_hooks_work",
+      "file": "assets/sprites/backroom/map_hooks_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/map-hooks-0.png",
+      "alias_of": "map_hooks_0",
+      "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
     }
   ]
 }

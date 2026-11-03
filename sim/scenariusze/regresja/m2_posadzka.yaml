@@ -5,6 +5,7 @@ hipoteza: "Boty krwawy/duszny/losowy kończą życia; krwawy żyje 185–260 s i
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
 nadpisania: {}
+parametry_bota: { economy: {} }   # M4: bez Lady/Zaplecza/kryształów – regresja systemów M2/M3 (Lada: regresja/m4_lada)
 postacie: [condemned]
 boty: [krwawy, duszny, losowy]
 meta: { profil: nowe }
@@ -24,7 +25,7 @@ kontrole:
   - {nazwa: ŻYCIE < 120 S (BOT STRATEGII), metryka: life_length_s, bot: [duszny], zakres: [120, 400]}
   - {nazwa: ZSYP STOI > 25% ŻYCIA, metryka: chute_full_share, bot: [krwawy, duszny], zakres: [0, 0.25]}
   - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
-  - {nazwa: NIESKOŃCZONE ŻYCIE, metryka: sand_net_rate_60s, zakres: [-99, -0.001], wymagana: false}
+  - {nazwa: NIESKOŃCZONE ŻYCIE, metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001], wymagana: false}
 pule:
   - {nazwa: KRWAWY < 65% KRWI, bot: krwawy, licznik: blood_total, mianownik: loot_total, zakres: [0.65, 1]}
   - {nazwa: DUSZNY < 65% DUSZ, bot: duszny, licznik: blood_total, mianownik: loot_total, zakres: [0, 0.35]}

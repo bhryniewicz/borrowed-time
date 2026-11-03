@@ -1,11 +1,14 @@
 # Dymek Maszyny tier I (makieta ScreenCellar `.cl-tip`, 300 px): nazwa, rodzina + tier + Gniazda (kwadracik w kolorze
 # rodziny `Pal.FAMILY_FRAME`), cykl, ostatni łup, szansa Próby (`p_survive` ze snapshotu), `DISMANTLE · +n SCRAP`
 # (akcja `dismantle` z available_actions: zwrot z `preview.refund_scrap`, zablokowana → powód `WHY_*`).
+# M4: gniazdo kryształu (snapshot `crystal_slots`/`crystal`): kryształ w gnieździe + ostrzeżenie o rozbiórce albo
+# `EMPTY SLOT` i przyciski kryształów z zapasu (akcje `insert_crystal` dla tej Maszyny); tempo ≠ 1 (Szał) – `×1.5`.
 # Esc / klik poza dymkiem zamyka (Piwnica). Nic nie liczy.
 class_name MachinePopup
 extends PanelContainer
 
 signal dismantle_requested(machine_id: int)
+signal insert_requested(machine_id: int, crystal: String)
 
 const WIDTH := 300
 const GAP := 20  # odstęp od Maszyny (makieta: half + 20)
@@ -21,7 +24,7 @@ func _ready() -> void:
 
 
 ## Buduje treść ze wpisu snapshotu Maszyny i akcji `dismantle` (pełny kształt z available_actions).
-func setup(m: Dictionary, dismantle: Dictionary) -> void:
+func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 	UiBits.clear(self)
 	machine_id = int(m.get("id", -1))
 	var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
@@ -53,8 +56,13 @@ func setup(m: Dictionary, dismantle: Dictionary) -> void:
 				lr.add_child(UiBits.currency_icon(cur))
 				lr.add_child(UiBits.label("+%d" % int(last[cur])))
 		col.add_child(lr)
-	if def != null and def.crystal_slots == 0:
+	if not is_equal_approx(float(m.get("speed", 1.0)), 1.0):
+		col.add_child(UiBits.label(tr("UI_SPEED_FMT").format({"m": "%.2f" % float(m.get("speed", 1.0))}),
+			&"LabelLabel", Pal.BONE_SHADE))
+	if int(m.get("crystal_slots", 0)) <= 0:
 		col.add_child(UiBits.label(tr("UI_NO_CRYSTAL_SLOT"), &"LabelMuted"))
+	else:
+		col.add_child(_crystal_row(m, inserts))
 	var b := Button.new()
 	b.theme_type_variation = &"ButtonSecondary"
 	b.add_theme_font_size_override(&"font_size", 16)
@@ -69,6 +77,46 @@ func setup(m: Dictionary, dismantle: Dictionary) -> void:
 	b.pressed.connect(func() -> void: dismantle_requested.emit(machine_id))
 	col.add_child(b)
 	add_child(col)
+
+
+## Gniazdo kryształu: obsadzony → ikona + nazwa + ostrzeżenie; pusty → `EMPTY SLOT` + kryształy z zapasu (INSERT).
+func _crystal_row(m: Dictionary, inserts: Array) -> Control:
+	var box := UiBits.vbox(4)
+	var cid := str(m.get("crystal", ""))
+	var row := UiBits.hbox(6)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	if cid != "":
+		var cdef := DB.crystal(StringName(cid))
+		row.add_child(UiBits.icon(StringName(cdef.get(&"icon_id")) if cdef != null else &"", 2))
+		row.add_child(UiBits.label(tr("UI_CRYSTAL_IN_FMT").format(
+			{"name": tr(str(cdef.get(&"name_key"))) if cdef != null else cid})))
+		box.add_child(row)
+		box.add_child(UiBits.label(tr("UI_DESTROYS_CRYSTAL"), &"LabelMuted"))
+		return box
+	row.add_child(UiBits.label(tr("UI_CRYSTAL_EMPTY"), &"LabelMuted"))
+	box.add_child(row)
+	var picks := UiBits.hbox(6)
+	picks.alignment = BoxContainer.ALIGNMENT_BEGIN
+	for a: Dictionary in inserts:
+		var c := str(a["params"]["crystal"])
+		var cdef := DB.crystal(StringName(c))
+		var b := Button.new()
+		b.theme_type_variation = &"ButtonSecondary"
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(48, 48)
+		b.tooltip_text = "%s · %s" % [tr("UI_INSERT"), tr(str(cdef.get(&"name_key"))) if cdef != null else c]
+		var cc := CenterContainer.new()
+		cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cc.add_child(UiBits.icon(StringName(cdef.get(&"icon_id")) if cdef != null else &"", 2))
+		b.add_child(cc)
+		b.disabled = not bool(a.get("enabled", false))
+		b.pressed.connect(func() -> void: insert_requested.emit(machine_id, c))
+		picks.add_child(b)
+	if picks.get_child_count() > 0:
+		box.add_child(UiBits.label(tr("UI_INSERT"), &"LabelMuted"))
+		box.add_child(picks)
+	return box
 
 
 ## Ustawia dymek obok Maszyny (prawa strona, a gdy brak miejsca – lewa), w granicach pola.

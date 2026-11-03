@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_chip_good",
+ "out": "assets/theme/9p_chip_good.png",
+ "note": "EffectChip dobry (.bt-chip): void, ink 3, wewn. bone-shade 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKbbbbbbKKK",
+   "KKKbbbbbbKKK",
+   "KKKbbVVbbKKK",
+   "KKKbbVVbbKKK",
+   "KKKbbbbbbKKK",
+   "KKKbbbbbbKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_stamp",
+ "out": "assets/theme/9p_stamp.png",
+ "note": "Pieczęć GIVEN (.rm-part .stamp): scab, wewn. bone-shade 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "bbbbbbbb",
+   "bbbbbbbb",
+   "bbDDDDbb",
+   "bbDDDDbb",
+   "bbDDDDbb",
+   "bbDDDDbb",
+   "bbbbbbbb",
+   "bbbbbbbb"
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "icon_sacrifice_eye_reduced",
+ "out": "assets/sprites/rooms/icon_sacrifice_eye_reduced.png",
+ "note": "GRIDS.sacrificeEyeReduced: krew ograniczona (opatrunek bone/bone-shade) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "VVVV........VVVV",
+   "VaaVVVVVVVVVVaaV",
+   "VVAVBBBBBBBBVAVV",
+   "...VBbBbBbBbV...",
+   "...VBBVBBVBBV...",
+   "...VbBBVVBBbV...",
+   "...VBBVBBVBBV...",
+   "...VbbbbbbbbV...",
+   "....VVVVVVVV....",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

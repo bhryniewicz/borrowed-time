@@ -1,0 +1,104 @@
+# M4 · D7 po Ladzie (Q-087, sygnał Mechanika: krwawy 5:49–6:33, duszny 3:02–3:43). Polityki: `domyslna` = BotBase.DEFAULT_ECONOMY
+# (kryształy w tier I – build debug), `czas` = obie waluty tylko na czas (Upust przy piasku < 60 s i Krwi ≥ 2 × cena, Okup od razu),
+# `chciwy` = Upust przy Krwi ≥ cena. Bez kryształów w tier I (release do M5). Dźwignie po jednej (skill balans).
+nazwa: m4-d7-sciezki
+hipoteza: 'Po M4 krwawy i duszny żyją podobnie (D7: życie 1 180–240 s, ten sam czas obu stylów); dźwignia Upustu (cena/sekundy/krok) zbliża krwawego
+  do dusznego bez psucia dusznego'
+kryterium: life_length_s krwawy/duszny ≤ 1,25 i obie mediany w 180–260 s przy polityce `czas` i `chciwy`
+typ: ab
+warianty:
+- _etykieta: domyslna
+- _etykieta: domyslna-bez-krysztalow
+  floor.debug_crystal_tier1: false
+- _etykieta: czas
+  bot.economy: &id001
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+  floor.debug_crystal_tier1: false
+- _etykieta: czas-sand10
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_sand_s: 10
+- _etykieta: czas-min50
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_min: 50
+- _etykieta: czas-step10
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_step_pp: 0.1
+- _etykieta: czas-pct05
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_pct: 0.05
+- _etykieta: czas-pct15
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_pct: 0.15
+- _etykieta: czas-okup15-30-60
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.ransom_prices: &id003
+  - 15
+  - 30
+  - 60
+- _etykieta: chciwy
+  bot.economy: &id002
+    discount_below_sand_s: 60
+    discount_blood_mult: 1
+    ransom: true
+  floor.debug_crystal_tier1: false
+- _etykieta: chciwy-sand10
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.discount_sand_s: 10
+- _etykieta: chciwy-min50
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.discount_min: 50
+- _etykieta: chciwy-step10
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.discount_step_pp: 0.1
+- _etykieta: chciwy-pct05
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.discount_pct: 0.05
+- _etykieta: chciwy-pct15
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.discount_pct: 0.15
+- _etykieta: chciwy-okup15-30-60
+  bot.economy: *id002
+  floor.debug_crystal_tier1: false
+  counter.ransom_prices: *id003
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+meta:
+  profil: nowe
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- kill_bonus_s
+- sand_bought_s
+- ransom_saved_s
+- time_bought_s
+- blood_total
+- souls_total
+- counter_uses_by_item
+- counter_spend_by_item
+- blood_unspent_share
+- souls_unspent_share
+- ransom_level_at_death
+- sand_net_rate_60s
+- sand_net_rate_60s_flow
+- actions_rejected
+cele:
+- life_length_s

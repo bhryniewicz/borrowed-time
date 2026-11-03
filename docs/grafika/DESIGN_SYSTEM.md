@@ -43,6 +43,7 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | Piwnica | `views/ScreenCellar.html` (system v121) / `makiety_html/ScreenCellar.html`, zrzut `assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp` (sprzed v120) | HD v4 + alarm/pauza (v121) | M0: rama; M1: rama z rurami/żarówkami, tablica, prawy panel HUD, dymek demona, `LAST CHANCE`, `TIME PAUSED`; **M2: ściana z Zsypem i pierścieniami, posadzka, Maszyny, ofiary z wyceną, plamy, zakładka MACHINES** (`scenes/cellar/cellar.tscn`, `wall.tscn`, `floor.tscn`, `scenes/ui/`, spec `ekrany/cellar.md`) |
 | Budowa Maszyny | `views/ScreenBuildMachine.html` (system v127) / `makiety_html/ScreenBuildMachine.html` – zastępuje `ScreenBuildTrap` (pułapki) | HD, w grze M2 | **M2: nakładka z pauzą** (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`) |
 | Drzewo Blizn, Koniec życia | `views/ScreenScarTree.html` (v131: zamienniki D17b – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass), `views/ScreenLifeSummary.html` | HD koncept | **w grze (M3 faza B)**: `scenes/screens/scar_tree/`, `scenes/screens/life_summary/` (grafiki z kodu makiet – `art/scar_tree/gen_scar_tree.py`) |
+| Lada, Zaplecze, Kaplica | `views/ScreenDemonCounter.html`, `views/ScreenBackroom.html`, `views/ScreenChapel.html` (v138) + `components/KeyChoicePopup` (v139) | HD v3 (demon B) | **w grze (M4 faza B)**: `scenes/screens/counter/`, `scenes/screens/backroom/` (mapa, Złomowisko-okno), `scenes/screens/chapel/`, `scenes/ui/components/key_choice_popup.tscn` (spec `ekrany/counter.md`, `ekrany/backroom.md`) |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -81,6 +82,20 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 - Ilustracje kart `mechanism` / `tinkers_crate` / `warm_cell` (atlas `Cards/hd`) pokazują stary motyw – do przerysowania (lista DO NARYSOWANIA).
 - Angielskie nazwy Maszyn w systemie (`THE RACK`, `GLASS PATH`, `GIBBET OF SHAME`) różnią się od propozycji w `SLOWNIK.md` §2.1 (`GREAT WHEEL`, `GLASS WALK`, `CAGE OF SHAME`) – słownik oddaje decyzję grafikowi; zostają nazwy systemu, zgłoszone Kustoszowi.
 
+## Rozjazdy gra → system – M4 faza A, 02.11.2026
+
+- Wszystkie grafiki Lady, Zaplecza i Kaplicy wzięte 1:1 z systemu (v136; zgodność piksel w piksel z `ScreenDemonCounter`). Nowe w systemie (v137): `Backroom/map-scrapyard-built.png`, `map-workshop-open.png`.
+- `map-floor.png` jest w systemie w skali ekranu (1416×960, ×1) i ma ok. 800 px poza siatką ×3 (rejon x 220–380, y 152–173) – zostaje jak w systemie.
+- `mechaniki/04` mówi o krysztale na bryle 8×8 ×2; makieta Piwnicy pokazuje pełną ikonę 13×17 ×2 przy prawym boku – obowiązuje system (D56).
+- Ścieżki scen: `03_ekrany.md` (`scenes/counter/`, `scenes/backroom/`) vs kamień M4 (`scenes/screens/counter/`, `scenes/screens/backroom/`) – w fazie B wg kamienia i `zasoby-godot`.
+
+## Rozjazdy gra → system – M4 faza B, 03.11.2026
+
+- Nowy komponent w systemie (v139): `KeyChoicePopup` (D1) – makieta mapy nadal pokazuje stary modal `… IS LOCKED` (poprawka tylko na prośbę autora).
+- 9-patche M4 z CSS makiet (`.rm-ptag`, `.rm-offer`, `.rm-part.given`, `.stamp`, `.ov-badge--run`, obrys wyboru) – bez zmiany wyglądu względem systemu; `9p_chip_*`, `9p_crystal_tile`, `9p_badge_run` powiększone o 2 px (środek 9-patcha był 0 px – rozjechane tło).
+- Gra bez demona-awatara w rogu ramy na Ladzie/Zapleczu (W2) i bez Progu/tacy z Trofeami (M6/M7). Chór/Alembik/Piec/Hakownia na mapie jako `NOT YET`.
+- Furia (makieta) = Szał `FRENZY` (dane); wybór Maszyny w karcie towaru (ROBOCZE, API.md).
+
 ## Dziennik synchronizacji
 
 | Data | Co zsynchronizowano | Kto |
@@ -105,3 +120,6 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-02 | Drzewka: icon_perk_quick_conversion → icon_perk_quick_recruit, ScreenScarTree Quick Recruit (Q-073); Postacie: demon za Ladą wariant A (Q-069) – system v133 (9 plików) | grafik |
 | 2026-11-02 | Postacie: demon wariant B (wybór autora) – GRIDS.demon, Characters/demon.svg, demon-counter-*.png (B), Characters/README, ScreenDemonCounter; Animacje: demon_avatar talk (B) – system v135–136 (8 plików) | grafik |
 | 2026-11-02 | Animacje: demon_avatar talk przebudowany po wyborze wariantu B demona – GIF/PNG i wpis 01-1-Ekrany w systemie v135–136 (2 plików) | animator |
+| 2026-11-02 | M4 faza A: system v137 – Zaplecze: map-scrapyard-built, map-workshop-open (Backroom + README); reszta grafik Lady/Zaplecza/Kaplicy, kryształy, demon za Ladą (B) i 9-patche M4 (CSS makiet) skopiowane 1:1 z systemu (106 plików) | grafik |
+| 2026-11-02 | M4: map/ (6), crystal/ (4), demon_counter/ (4) – v138 (31 plików) | animator |
+| 2026-11-03 | M4 faza B: system v139 – Interfejs: KeyChoicePopup (preview + README); Ekrany: Lada, Zaplecze, Kaplica, Złomowisko w grze (sceny wg ScreenDemonCounter/ScreenBackroom/ScreenChapel v138); Theme M4 (9p ptag/offer/part_given/stamp/badge_run/select z CSS makiet, poprawka rozmiaru chip/crystal_tile/badge_run); manifest: aliasy id z danych M4 (27 plików) | grafik |

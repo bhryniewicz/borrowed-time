@@ -213,7 +213,18 @@ def sand_removed_by_source(life_events: List[dict], life_summary: dict) -> Dict[
 RESCUE_SOURCES = ("perk:borrowed_minute", "last_chance")
 
 
-def sand_net_rate_60s(life_events: List[dict], life_summary: dict) -> Optional[float]:
+# M4: jednorazowe zakupy czasu (Upust, Kaplica) – osobna metryka bez nich (dochód „w tempie” vs zakup paczki czasu)
+PURCHASE_SOURCES = ("counter:discount", "sacrifice")
+
+
+def sand_net_rate_60s_flow(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """Jak `sand_net_rate_60s`, ale bez zakupów jednorazowych (Upust, Kaplica): dochód piasku w tempie (zabójstwa,
+    perki, Kwarc, Okup) vs odpływ. ≥ 0 = alarm „nieskończone życie” bez Lady; paczki czasu z Lady mierzy stres
+    Upustu (`m4/m4_upust_stres`: życie do `max_ticks`)."""
+    return sand_net_rate_60s(life_events, life_summary, RESCUE_SOURCES + PURCHASE_SOURCES)
+
+
+def sand_net_rate_60s(life_events: List[dict], life_summary: dict, skip=RESCUE_SOURCES) -> Optional[float]:
     """Najwyższa zmiana piasku w oknie 60 s gry bez pauzy, w s/s: (piasek(t+60) − piasek(t)) / 60.
     Sam odpływ = −rate (−1,0). ≥ 0 = dochód piasku ≥ odpływ przez 60 s → alarm „nieskończone życie”.
     None – życie krótsze niż 60 s albo każde okno zawiera pauzę."""
@@ -224,7 +235,7 @@ def sand_net_rate_60s(life_events: List[dict], life_summary: dict) -> Optional[f
     k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
     samples, rescued = [], 0
     for ev in life_events[k0:]:
-        if ev.get("e") == "sand_added" and str(ev.get("p", {}).get("source", "")) in RESCUE_SOURCES:
+        if ev.get("e") == "sand_added" and str(ev.get("p", {}).get("source", "")) in skip:
             rescued += int(round(float(ev["p"].get("amount_s", 0.0)) / ts))
         if "sand" in ev:
             samples.append((int(ev.get("t", 0)), int(ev.get("sand", 0)) - rescued))
@@ -627,6 +638,194 @@ def bonus_by_id(life_events, life_summary):
     return out
 
 
+# ---------------------------------------------------------------- M4: Lada, Zaplecze, kryształy, Kaplica
+# Zdarzenia: API.md §3 (counter_bought, sand_rate_changed, room_built/produced/opened, key_used, crystal_*,
+# body_part_sacrificed, effect_added); summary życia §4.5 (counter_spent, counter_uses, ransom_level, sand_bought_s,
+# scrapyard_built_at_s, keys_used, sacrificed, crystals_unused, crystals_inserted, rooms_open).
+
+def _evs(life_events, name):
+    return [ev.get("p", {}) for ev in life_events if ev.get("e") == name]
+
+
+def counter_spend_by_item(life_events, life_summary):
+    """Waluta wydana na Ladzie wg pozycji (Σ `counter_bought.price`) + `total_blood`, `total_souls`."""
+    out = {}
+    for p in _evs(life_events, "counter_bought"):
+        it = str(p.get("item", "?"))
+        out[it] = out.get(it, 0.0) + float(p.get("price", 0) or 0)
+        k = "total_" + str(p.get("currency", "?"))
+        out[k] = out.get(k, 0.0) + float(p.get("price", 0) or 0)
+    return out
+
+
+def counter_uses_by_item(life_events, life_summary):
+    """Liczba zakupów na Ladzie wg pozycji."""
+    out = {}
+    for p in _evs(life_events, "counter_bought"):
+        it = str(p.get("item", "?"))
+        out[it] = out.get(it, 0.0) + 1.0
+    return out
+
+
+def ransom_saved_s(life_events, life_summary):
+    """Piasek zaoszczędzony spowolnieniem (Okup; Oko z Kaplicy osłabia): ∫ (tempo startowe − tempo) dt po
+    `sand_rate_changed`. Tempo startowe = pierwsze `sand_rate_changed` po `life_started` (perki tempa wliczone)."""
+    ts = _tick_s(life_events)
+    k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
+    base, cur, t_prev, saved = None, None, None, 0.0
+    for ev in life_events[k0:]:
+        if ev.get("e") != "sand_rate_changed":
+            continue
+        r, t = float(ev.get("p", {}).get("rate", 1.0)), int(ev.get("t", 0))
+        if base is None:
+            base, cur, t_prev = r, r, t
+            continue
+        saved += max(0.0, base - cur) * (t - t_prev) * ts
+        cur, t_prev = r, t
+    if base is None:
+        return 0.0
+    saved += max(0.0, base - cur) * max(0, _end_tick(life_events) - t_prev) * ts
+    return round(saved, 2)
+
+
+def sacrifice_sand_s(life_events, life_summary):
+    """Piasek z Kaplicy (Σ `sand_added.source = sacrifice`)."""
+    return _by_source(life_events, "sand_added").get("sacrifice", 0.0)
+
+
+def time_bought_s(life_events, life_summary):
+    """Czas kupiony w życiu: Upust (`sand_bought_s`) + Okup (`ransom_saved_s`) + Kaplica + Kwarc w Pokucie."""
+    add = _by_source(life_events, "sand_added")
+    return round(float(life_summary.get("sand_bought_s", 0) or 0) + ransom_saved_s(life_events, life_summary)
+                 + add.get("sacrifice", 0.0) + add.get("crystal:quartz", 0.0), 2)
+
+
+def time_bought_share(life_events, life_summary):
+    """Czas kupiony / długość życia (ile życia „z Lady i Zaplecza”)."""
+    lt = life_time_s(life_events, life_summary)
+    return round(time_bought_s(life_events, life_summary) / lt, 3) if lt else None
+
+
+def blood_spent(life_events, life_summary):
+    """Krew wydana: Lada + Zaplecze (`room_built.cost.blood`) + budowy (`machine_built.cost.blood`)."""
+    b = sum(float(p.get("price", 0) or 0) for p in _evs(life_events, "counter_bought") if p.get("currency") == "blood")
+    b += sum(float((p.get("cost") or {}).get("blood", 0) or 0) for p in _evs(life_events, "room_built"))
+    b += sum(float((p.get("cost") or {}).get("blood", 0) or 0) for p in _evs(life_events, "machine_built"))
+    return b
+
+
+def blood_time_share(life_events, life_summary):
+    """Udział Krwi wydanej na czas (Upust) w całej wydanej Krwi – > 0,80 = „Krew kupuje tylko czas” (M4 §11).
+    None – nic nie wydał."""
+    tot = blood_spent(life_events, life_summary)
+    up = sum(float(p.get("price", 0) or 0) for p in _evs(life_events, "counter_bought") if p.get("item") == "discount")
+    return round(up / tot, 3) if tot else None
+
+
+def blood_unspent_share(life_events, life_summary):
+    """Krew niewydana przy śmierci / zarobiona."""
+    b = _summary_num("blood_total")(life_events, life_summary)
+    return round(1.0 - blood_spent(life_events, life_summary) / b, 3) if b else None
+
+
+def souls_unspent_share(life_events, life_summary):
+    """Dusze niewydane przy śmierci / zarobione (Lada + Zaplecze + budowy)."""
+    s = _summary_num("souls_total")(life_events, life_summary)
+    if not s:
+        return None
+    sp = sum(float(p.get("price", 0) or 0) for p in _evs(life_events, "counter_bought") if p.get("currency") == "souls")
+    sp += sum(float((p.get("cost") or {}).get("souls", 0) or 0) for p in _evs(life_events, "room_built"))
+    sp += sum(float((p.get("cost") or {}).get("souls", 0) or 0) for p in _evs(life_events, "machine_built"))
+    return round(1.0 - sp / s, 3)
+
+
+def scrapyard_built_at_s(life_events, life_summary):
+    """Sekunda życia, gdy stanęło Złomowisko (summary; −1 / brak = nie zbudowane → None)."""
+    v = life_summary.get("scrapyard_built_at_s")
+    return None if v is None or float(v) < 0 else float(v)
+
+
+def scrap_produced(life_events, life_summary):
+    """Złom ze Złomowiska (Σ `room_produced.amount`)."""
+    return float(sum(int(p.get("amount", 0) or 0) for p in _evs(life_events, "room_produced")))
+
+
+def scrap_spent(life_events, life_summary):
+    """Złom wydany na budowy (`machine_built.cost.scrap`) – w M4 tier I nie kosztuje Złomu (D14)."""
+    return float(sum(int((p.get("cost") or {}).get("scrap", 0) or 0) for p in _evs(life_events, "machine_built")))
+
+
+def crystals_gained(life_events, life_summary):
+    """Kryształy zdobyte w życiu (Σ `crystal_gained.count`) wg źródła + `total`."""
+    out = {"total": 0.0}
+    for p in _evs(life_events, "crystal_gained"):
+        src = str(p.get("source", "?")).split(":")[0]
+        out[src] = out.get(src, 0.0) + float(p.get("count", 1) or 1)
+        out["total"] += float(p.get("count", 1) or 1)
+    return out
+
+
+def crystals_inserted_by_kind(life_events, life_summary):
+    """Kryształy włożone do Maszyn wg rodzaju (`crystal_inserted`)."""
+    out = {}
+    for p in _evs(life_events, "crystal_inserted"):
+        c = str(p.get("crystal", "?"))
+        out[c] = out.get(c, 0.0) + 1.0
+    return out
+
+
+def crystals_unused_share(life_events, life_summary):
+    """Kryształy niewykorzystane przy śmierci / zdobyte (> 0,50 = martwe kryształy, M4 §11). None – brak kryształów."""
+    g = crystals_gained(life_events, life_summary)["total"]
+    return round(float(life_summary.get("crystals_unused", 0) or 0) / g, 3) if g else None
+
+
+def sacrifices_used(life_events, life_summary):
+    """Części ciała oddane w Kaplicy (`sacrificed`)."""
+    v = life_summary.get("sacrificed")
+    return float(len(v)) if isinstance(v, list) else None
+
+
+def keys_used_n(life_events, life_summary):
+    v = life_summary.get("keys_used")
+    return float(len(v)) if isinstance(v, list) else None
+
+
+def key_target_share(life_events, life_summary):
+    """Udział celów Klucza (`key_used.target`: workshop / chapel / slot / year) – alarm: jedno > 0,80 albo
+    `year` > 0,10 (na puli, M4 §11)."""
+    out = {}
+    tg = [str(p.get("target", "?")) for p in _evs(life_events, "key_used")]
+    for t in tg:
+        out[t] = out.get(t, 0.0) + 1.0
+    return {k: round(v / len(tg), 3) for k, v in out.items()} if tg else {}
+
+
+def workshop_sand_saved_s(life_events, life_summary):
+    """Piasek zaoszczędzony przez Warsztat (D14b): Σ budów po otwarciu, koszt / bieżący `build_sand_mult` ×
+    (1 − mnożnik Warsztatu). Mnożnik i stat z `effect_added` (source `room:workshop`)."""
+    ws, cur, saved = None, 1.0, 0.0
+    for ev in life_events:
+        e, p = ev.get("e"), ev.get("p", {})
+        if e == "effect_added" and p.get("stat") == "build_sand_mult":
+            cur = float(p.get("stat_value", cur) or cur)
+            if p.get("source") == "room:workshop":
+                ws = float(p.get("value", 1.0))
+        elif e == "machine_built" and ws is not None and cur > 0:
+            c = float((p.get("cost") or {}).get("sand_s", 0) or 0)
+            saved += c / cur * (1.0 - ws)
+    return round(saved, 2)
+
+
+def boosts_started(life_events, life_summary):
+    """Boosty na czas wg rodzaju (`boost_started.boost` – Szał, Łaska)."""
+    out = {}
+    for p in _evs(life_events, "boost_started"):
+        b = str(p.get("boost", p.get("id", "?")))
+        out[b] = out.get(b, 0.0) + 1.0
+    return out
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -705,6 +904,32 @@ LIFE_METRICS = {
     "rescues_per_life": rescues_per_life,
     "effect_triggers": effect_triggers,
     "perk_sand_s": perk_sand_s,
+    # M4
+    "counter_spend_by_item": counter_spend_by_item,
+    "counter_uses_by_item": counter_uses_by_item,
+    "sand_bought_s": _summary_num("sand_bought_s"),
+    "sand_net_rate_60s_flow": sand_net_rate_60s_flow,
+    "ransom_level_at_death": _summary_num("ransom_level"),
+    "ransom_saved_s": ransom_saved_s,
+    "sacrifice_sand_s": sacrifice_sand_s,
+    "time_bought_s": time_bought_s,
+    "time_bought_share": time_bought_share,
+    "blood_spent": blood_spent,
+    "blood_time_share": blood_time_share,
+    "blood_unspent_share": blood_unspent_share,
+    "souls_unspent_share": souls_unspent_share,
+    "scrapyard_built_at_s": scrapyard_built_at_s,
+    "scrap_produced": scrap_produced,
+    "scrap_spent": scrap_spent,
+    "crystals_gained": crystals_gained,
+    "crystals_inserted_by_kind": crystals_inserted_by_kind,
+    "crystals_unused_at_death": _summary_num("crystals_unused"),
+    "crystals_unused_share": crystals_unused_share,
+    "sacrifices_used": sacrifices_used,
+    "keys_used": keys_used_n,
+    "key_target_share": key_target_share,
+    "workshop_sand_saved_s": workshop_sand_saved_s,
+    "boosts_started": boosts_started,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 

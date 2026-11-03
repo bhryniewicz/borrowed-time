@@ -1,0 +1,33 @@
+{
+ "id": "icon_crystal_onyx",
+ "out": "assets/sprites/ui/icon_crystal_onyx.png",
+ "note": "GRIDS.crystalOnyx (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   ".....VVV.....",
+   "....VaaaV....",
+   "...VaaaAaV...",
+   "..VaabaAaaV..",
+   ".VaabaaAaaaV.",
+   "VaaabaaaAaaaV",
+   "VaaabaaaAaaaV",
+   "VaaabaaaAaaaV",
+   "VaaabaaaAaaaV",
+   "VaaabaaaAaaaV",
+   "VaaabaaaAaaaV",
+   ".VaaaaaaAaaV.",
+   "..VaaaaaAaV..",
+   "...VaaaaAV...",
+   "....VaaaV....",
+   ".....VaV.....",
+   "......V......"
+  ]
+ ]
+}

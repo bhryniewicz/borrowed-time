@@ -87,6 +87,26 @@ static func set_sprite(r: TextureRect, id: StringName, scale_override := 0) -> v
 	r.size = r.custom_minimum_size
 
 
+## Wariant krwi (F4): `<id>_reduced`, gdy Settings.blood_mode == reduced i taki wpis jest w manifeście.
+static func blood_variant(id: StringName) -> StringName:
+	var r := StringName("%s_reduced" % id)
+	return r if Settings.blood_mode == &"reduced" and has(r) else id
+
+
+## Grafika obiektu w kadrze `frame_px` × skala: taśma Animatora (wpis z `spriteframes`) przez UiAnim albo sprite
+## statyczny. Zwraca true, gdy gra animacja.
+static func show_art(r: TextureRect, anim: UiAnim, id: StringName, scale: int, frame_px: Vector2i) -> bool:
+	if sprite_frames(id) != null and anim.play(id):
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_SCALE
+		r.custom_minimum_size = Vector2(frame_px) * scale
+		r.size = r.custom_minimum_size
+		return true
+	anim.stop()
+	set_sprite(r, id, scale)
+	return false
+
+
 static func _load_manifest() -> void:
 	if not _by_id.is_empty():
 		return

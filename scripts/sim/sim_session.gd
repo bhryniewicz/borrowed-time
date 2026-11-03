@@ -93,7 +93,8 @@ func run(args: PackedStringArray) -> int:
 	return EXIT_OK
 
 
-## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.step() →
+## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.step()
+## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
 ## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
 func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
@@ -111,6 +112,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			GameAPI.advance(maxi(1, step))
 			if Run.is_alive:
 				bot.step()
+			if Run.is_alive:
+				bot.economy_step()
 		var summary := GameAPI.last_summary.duplicate(true)
 		summary["perks_bought"] = bot.on_life_settled(GameAPI.last_summary.duplicate(true))
 		summary["scars_left"] = Meta.scars

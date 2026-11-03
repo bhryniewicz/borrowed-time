@@ -166,7 +166,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `souls_mult` | float | 1.0 | 0.5–2.0 | `LootSystem` | drzewko SOULS |
 | `souls_mult_penance` | float | 1.0 | 0.5–1.5 | `LootSystem` | Żałobny Welon 1.1 (×2 z klauzulą) |
 | `trial_loot_mult` | float | 2.0 | 1.5–3 | `LootSystem` | K1; Kajdany Krzywy Bęben ROBOCZE 1.6 (`perki/03`) – rozjazd z `mechaniki/11` (`extra_loot_add` −10), do ujednolicenia po D9; Dwie Strony Monety ×2; Ostatnia Próba ×3 Krwi |
-| `streak_window_s` | float | 4.0 | 2–6 | `StreakSystem` | Ucho 3.0 |
+| `streak_window_s` | float | 8.0 | 2–10 | `StreakSystem` | Ucho ×0,75 → 6 s (D74) |
 | `streak_step_pct` / `streak_max_pct` | float | 0.05 / 1.0 | – | `StreakSystem` | K2 |
 | `streak_frozen` | bool (timed) | false | – | `StreakSystem` | Gorąca Passa (0:30) |
 | `trial_survive_add` | float (pkt) | 0 | −30–+30 | `TrialSystem` | Spowiednik +10, Kat −10 (jego Maszyna; D16), Kwarc +10, Łaska Prób +5, Hazardzista w Chórze +5, Łaska (Lada) +20 (0:30), Łut Szczęścia +20 (1 Próba), Zatwardziałość −20 (3 Próby), tag Grzech +20 (Kajdany „Twarde Serca” −10 usunięte – D31) |
@@ -266,7 +266,7 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 
 ## 6. Format danych
 
-### 6.1 `PerkDef` (`data/perks/<id>.tres`, `class_name PerkDef extends Resource`)
+### 6.1 `PerkDef` (`data/perks/<id>.tres`, `class_name PerkDef extends Resource`; źródło prawdy: `scripts/resources/perk_def.gd`)
 
 ```gdscript
 @export var id: StringName                 # "sand_reserve" (w kodzie i logach: perk.sand_reserve)
@@ -279,10 +279,12 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 @export var requires_any: int = 0          # Druga Szansa: 2 (dowolne 2 z requires)
 @export var effects: Array[Dictionary]     # efekty z katalogu (sekcja 5)
 @export var price_effects: Array[Dictionary]  # tylko Pakty: cena działająca zawsze (od Kręgu V tylko gdy id == Meta.active_pact – wybór na ScreenPactChoice, D13b)
-@export var icon: StringName               # tag ikony 24×24 z data/assets.json
-@export var tree_pos: Vector3              # (kąt°, promień, przesunięcie) – układ promienisty
-@export var status: StringName             # draft | ready | waiting_for_effect | retired
-@export var design_note: String            # po co istnieje, faza gry, z czym się łączy
+@export var icon_id: StringName            # icon_perk_<id> – ikona 24×24 z data/assets.json
+@export var pos: Vector2                   # px świata drzewa 720×700 (na ekranie ×3); dana, grafik może korygować
+@export var shape: StringName              # circle | octagon | diamond | pact | capstone
+@export var status: StringName             # implemented | waiting_for_effect | placeholder
+@export var effect_milestone: String       # kamień, w którym efekt zacznie działać (tylko waiting_for_effect, np. "M6")
+@export var note: String                   # źródło, faza gry, # ROBOCZE
 ```
 
 Zapis meta: `Meta.perks_owned: Array[StringName]`, `Meta.perks_paid: Dictionary[StringName,int]` (`user://save.json`). Reset: `scars += sum(perks_paid.values())`, oba puste. Szczegóły w `01_drzewo_blizn.md` §6.

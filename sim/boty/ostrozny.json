@@ -1,0 +1,62 @@
+{
+  "_note": "M4 · ostrożny (M4 §11 p. 7): trasa i budowy jak pol-na-pol (obie waluty), na Ladzie tylko Upust (piasek < 60 s i Krew ≥ 2 × cena) i Okup (jak najwcześniej); bez kryształów, Złomowiska, Szału i Łaski. Klucze polityki economy: docs/mechaniki/symulacja.md (M4) + dodatki Analityka w bot_strategy.gd (debug_keys, sacrifice).",
+  "route": {
+    "heavy": [
+      "verdict",
+      "trial"
+    ],
+    "hardened": [
+      "verdict",
+      "trial"
+    ],
+    "light": [
+      "penance",
+      "trial"
+    ],
+    "contrite": [
+      "penance",
+      "trial"
+    ],
+    "medium": [
+      "flex",
+      "trial"
+    ],
+    "innocent": [
+      "trial",
+      "flex"
+    ]
+  },
+  "build_list": [
+    "sand_cage",
+    "glass_walk"
+  ],
+  "balance_target": 0.5,
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 8,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true,
+  "perk_priority": [
+    "sand_reserve",
+    "slow_grains",
+    "longer_queue",
+    "fifth_slot",
+    "borrowed_minute",
+    "chalk_outline",
+    "ripe_sinners",
+    "scrap_stash",
+    "richer_damned",
+    "deep_reserve",
+    "quartz_seed",
+    "clockwork_heart",
+    "open_door",
+    "careful_hands"
+  ],
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13.",
+  "economy": {
+    "discount_below_sand_s": 60,
+    "discount_blood_mult": 2,
+    "ransom": true
+  }
+}

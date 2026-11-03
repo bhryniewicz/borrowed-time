@@ -223,6 +223,38 @@ NINE = {
     "top_bar_scab": ([["void-2"] * 4 for _ in range(5)] + [["scab"] * 4 for _ in range(3)]
                      + [["ink"] * 4 for _ in range(4)], (0, 0, 0, 7), (0, 0),
                      "Górny pasek Drzewa Blizn 104 px (.st-top): void-2, dół scab 3 + ink 4"),
+    # M4 – Lada, Zaplecze, kryształy, chipy, kary (CSS makiet ScreenDemonCounter/ScreenBackroom, bundle.css)
+    "room_wall": (boxed(12, 12, [("ink", 3), ("scab", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                  "Napis działu na ścianie (.rm-wall: PAID IN BLOOD, THE ALEMBIC): void, ink 3, scab 2, cień 3"),
+    "crystal_tile": (boxed(14, 14, [("ink", 3), ("panel", 3)], "void", False), (6, 6, 6, 6), (0, 0),
+                     "CrystalTile (.bt-crystal): void, ink 3, wewn. panel 3"),
+    "crystal_gem_quartz": (boxed(14, 14, [("ink", 2), ("flesh-dark", 4)], "void", False), (6, 6, 6, 6), (0, 0),
+                           "Pole kryształu 64×64 – Kwarc (rzadkość 2): ramka flesh-dark 4 + ink 2"),
+    "crystal_gem_garnet": (boxed(14, 14, [("ink", 2), ("flesh", 4)], "void", False), (6, 6, 6, 6), (0, 0),
+                           "Pole kryształu – Granat (rz. 3): ramka flesh 4 + ink 2"),
+    "crystal_gem_onyx": (boxed(14, 14, [("ink", 2), ("blood", 4)], "void", False), (6, 6, 6, 6), (0, 0),
+                         "Pole kryształu – Onyks (rz. 4): ramka blood 4 + ink 2"),
+    "crystal_gem_opal": (boxed(14, 14, [("ink", 2), ("alarm", 4)], "scab", False), (6, 6, 6, 6), (0, 0),
+                         "Pole kryształu – Opal (rz. 5): ramka alarm 4 na scab + ink 2"),
+    "chip_good": (boxed(12, 12, [("ink", 3), ("bone-shade", 2)], "void", False), (5, 5, 5, 5), (0, 0),
+                  "EffectChip dobry (.bt-chip): void, ink 3, wewn. bone-shade 2"),
+    "chip_bad": (boxed(12, 12, [("ink", 3), ("alarm", 2)], "void", False), (5, 5, 5, 5), (0, 0),
+                 "EffectChip zły (.bt-chip--bad): void, ink 3, wewn. alarm 2"),
+    "penalty": (boxed(8, 8, [("void", 2)], "scab", False), (2, 2, 2, 2), (0, 0),
+                "PenaltyBadge – plakietka kary w HUD (RoomsPanel): scab z obrysem void 2 (12×10 ×2)"),
+    # M4 faza B – sceny Lady, Zaplecza i Kaplicy (CSS makiet: .rm-ptag, .rm-offer, .rm-part.given, .stamp, .ov-badge--run)
+    "ptag": (boxed(10, 10, [("ink", 3)], "bone", 3), (3, 3, 6, 6), (3, 3),
+             "Cena pod towarem Lady (.rm-ptag): bone, ink 3, cień 3"),
+    "offer": (boxed(24, 24, INK4 + [("scab", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
+              "Karta towaru Lady / okno Klucza (.rm-offer): void-2, ink 4, wewn. scab 3, cień 6"),
+    "part_given": (boxed(18, 18, INK4 + [("flesh-dark", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
+                   "Oddana część ciała (.rm-part.given): void, ink 4, wewn. flesh-dark 3, cień 6"),
+    "stamp": (boxed(8, 8, [("bone-shade", 2)], "scab", False), (2, 2, 2, 2), (0, 0),
+              "Pieczęć GIVEN (.rm-part .stamp): scab, wewn. bone-shade 2"),
+    "badge_run": (boxed(16, 16, INK4 + [("flesh-dark", 3)], "void", 4), (7, 7, 11, 11), (4, 4),
+                  "THE SAND STILL FALLS (.ov-badge--run): void, ink 4, wewn. flesh-dark 3, cień 4"),
+    "select": (boxed(8, 8, [("bone", 3)], None, False), (3, 3, 3, 3), (0, 0),
+               "Obrys wybranej opcji / towaru: bone 3, środek pusty"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -400,6 +432,25 @@ def write_theme() -> None:
     sbt("sb_check", "check")
     sbt("sb_check_on", "check_on")
     sbt("sb_top_bar_scab", "top_bar_scab", (28, 0, 28, 7))
+    # M4: Lada, Zaplecze, Kaplica, kryształy, żetony, kary
+    sbt("sb_room_wall", "room_wall", (17, 11, 17, 11))
+    sbt("sb_crystal_tile", "crystal_tile", (12, 8, 12, 8))
+    for _c in ("quartz", "garnet", "onyx", "opal"):
+        sbt(f"sb_gem_{_c}", f"crystal_gem_{_c}", (6, 6, 6, 6))
+    sbt("sb_chip_good", "chip_good", (11, 5, 11, 5))
+    sbt("sb_chip_bad", "chip_bad", (11, 5, 11, 5))
+    sbt("sb_penalty", "penalty", (6, 4, 6, 4))
+    sbt("sb_ptag", "ptag", (11, 5, 11, 5))
+    sbt("sb_ptag_done", "wave", (11, 5, 11, 5))
+    sbt("sb_offer", "offer", (23, 21, 23, 21))
+    sbt("sb_offer_help", "panel", (23, 21, 23, 21))
+    sbt("sb_map_label", "wave", (15, 9, 15, 9))
+    sbt("sb_badge_run", "badge_run", (23, 10, 23, 10))
+    sbt("sb_part", "panel", (19, 21, 19, 23))
+    sbt("sb_part_given", "part_given", (19, 21, 19, 23))
+    sbt("sb_stamp", "stamp", (14, 6, 14, 6))
+    sbt("sb_select", "select")
+    sbt("sb_icon_box", "mcard_art", (8, 8, 8, 8))
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
     sbflat("sb_empty")
@@ -551,6 +602,27 @@ def write_theme() -> None:
         f"ButtonWarn/colors/font_color = {col('alarm')}", f"ButtonWarn/colors/font_hover_color = {col('alarm')}",
         f"ButtonWarn/colors/font_pressed_color = {col('alarm')}",
         f"ButtonWarn/colors/font_hover_pressed_color = {col('alarm')}",
+        # M4 – Lada, Zaplecze, Kaplica
+        'PanelRoomWall/base_type = &"PanelContainer"', 'PanelRoomWall/styles/panel = SubResource("sb_room_wall")',
+        'PanelCrystalTile/base_type = &"PanelContainer"', 'PanelCrystalTile/styles/panel = SubResource("sb_crystal_tile")',
+        'PanelGemQuartz/base_type = &"PanelContainer"', 'PanelGemQuartz/styles/panel = SubResource("sb_gem_quartz")',
+        'PanelGemGarnet/base_type = &"PanelContainer"', 'PanelGemGarnet/styles/panel = SubResource("sb_gem_garnet")',
+        'PanelGemOnyx/base_type = &"PanelContainer"', 'PanelGemOnyx/styles/panel = SubResource("sb_gem_onyx")',
+        'PanelGemOpal/base_type = &"PanelContainer"', 'PanelGemOpal/styles/panel = SubResource("sb_gem_opal")',
+        'PanelChipGood/base_type = &"PanelContainer"', 'PanelChipGood/styles/panel = SubResource("sb_chip_good")',
+        'PanelChipBad/base_type = &"PanelContainer"', 'PanelChipBad/styles/panel = SubResource("sb_chip_bad")',
+        'PanelPenalty/base_type = &"PanelContainer"', 'PanelPenalty/styles/panel = SubResource("sb_penalty")',
+        'PanelPtag/base_type = &"PanelContainer"', 'PanelPtag/styles/panel = SubResource("sb_ptag")',
+        'PanelPtagDone/base_type = &"PanelContainer"', 'PanelPtagDone/styles/panel = SubResource("sb_ptag_done")',
+        'PanelOffer/base_type = &"PanelContainer"', 'PanelOffer/styles/panel = SubResource("sb_offer")',
+        'PanelOfferHelp/base_type = &"PanelContainer"', 'PanelOfferHelp/styles/panel = SubResource("sb_offer_help")',
+        'PanelMapLabel/base_type = &"PanelContainer"', 'PanelMapLabel/styles/panel = SubResource("sb_map_label")',
+        'PanelBadgeRun/base_type = &"PanelContainer"', 'PanelBadgeRun/styles/panel = SubResource("sb_badge_run")',
+        'PanelPart/base_type = &"PanelContainer"', 'PanelPart/styles/panel = SubResource("sb_part")',
+        'PanelPartGiven/base_type = &"PanelContainer"', 'PanelPartGiven/styles/panel = SubResource("sb_part_given")',
+        'PanelStamp/base_type = &"PanelContainer"', 'PanelStamp/styles/panel = SubResource("sb_stamp")',
+        'PanelSelect/base_type = &"PanelContainer"', 'PanelSelect/styles/panel = SubResource("sb_select")',
+        'PanelIconBox/base_type = &"PanelContainer"', 'PanelIconBox/styles/panel = SubResource("sb_icon_box")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',

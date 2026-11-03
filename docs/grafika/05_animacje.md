@@ -110,6 +110,25 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 | Haki (mapa) | `map-hooks-0..2.png` | stany | – | – |
 | Spalanie Trofeum | – | – | – | DO ZROBIENIA: Trofeum znika w piecu, `+0:20` leci do klepsydry (4 klatki) |
 
+### 9.1 W grze – M4 (Animator, 02.11.2026, Q-083; podłączone w scenach – Grafik, faza B 03.11.2026)
+
+Kadr 48×48, w grze ×3 (mapa Zaplecza `scenes/screens/backroom/backroom_screen.tscn`); kryształ 13×17 ×2 na bryle Maszyny (`MachineView`); demon za Ladą 74×81 ×3 (`scenes/screens/counter/counter_screen.tscn`). Czas klatki = tiki / fps.
+
+| Taśma (`id` w `data/assets.json`) | `SpriteFrames` → animacja | Klatki | fps | Tiki | Pętla | `hit_frame` | Gdzie w grze |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `map_alembic_work` | `assets/anim/map/map.tres` → `alembic_work` | 6 | 6 | 1 | tak | – | mapa (Alembik M6 – na M4 obiekt `NOT YET` stoi na klatce statycznej) |
+| `map_furnace_burn` | `map.tres` → `furnace_burn` | 4 | **4** (§9 wyżej: 6 – nieaktualne) | 1 | tak | – | mapa (Piec M7 – jak wyżej) |
+| `map_chapel_candles` | `map.tres` → `chapel_candles` | 2 | 2 | 1 | tak | – | Kaplica otwarta (`art_work`; do Q-088 dane wskazują statyczne `map_chapel_work` = `map_chapel_open`) |
+| `map_scrapyard_work` | `map.tres` → `scrapyard_work` | 2 | 2 | 1 | tak | – | Złomowisko zbudowane (`art_work`) + okno Złomowiska |
+| `map_workshop_unlock` | `map.tres` → `workshop_unlock` | 3 | 6 | 3, 2, 2 | nie | 2 | raz po `room_opened` (klucz), potem stan otwarty |
+| `map_chapel_unlock` | `map.tres` → `chapel_unlock` | 3 | 6 | 3, 2, 2 | nie | 2 | jak wyżej |
+| `crystal_glint_<quartz/garnet/onyx/opal>` | `assets/anim/crystal/crystal.tres` → `glint_<id>` | 2 | 2 | 3, 1 | tak | – | kryształ w gnieździe na bryle Maszyny |
+| `demon_counter_idle` | `assets/anim/demon_counter/demon_counter.tres` → `idle` | 5 (mrugnięcie) | 4 | 4, 4, 3, 1, 4 | tak | – | Lada – nic nie wybrane / towar z lady (Lata) |
+| `demon_counter_look_left` / `_look_right` | `demon_counter.tres` → `look_left` / `look_right` | 2 | 4 | – | tak | – | wybrany towar z lewej ściany (Krew) / prawej (Dusze) |
+| `demon_counter_pleased` | `demon_counter.tres` → `pleased` | 2 | 4 | – | – | – | 1,5 s po `counter_bought`, potem powrót do spojrzenia |
+
+Kołysanie demona: 1 px w dół w taśmie (kadr 81 px = sprite 80 + 1 px pod spodem). „Ogranicz ruch”: pętle na klatce 0 (`UiAnim`), `*_unlock` pomijane – od razu stan otwarty. Ścieżki różnią się od kamienia M4 §5 (`backroom/map_rooms.tres`, `counter/demon_counter.tres`, `machines/crystal_glint.tres`) – obowiązują powyższe; `map_chapel_candles` zamiast `map_chapel_open` (id zajęte przez sprite statyczny).
+
 ## 10. Drzewo Blizn i Koniec życia (makiety `ScreenScarTree`, `ScreenLifeSummary`) – w grze M3
 
 Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`); liczby = kanon (jak w `data/assets.json`, kategoria Animacje). Podłączenie: Grafik, M3 faza B (Q-057).

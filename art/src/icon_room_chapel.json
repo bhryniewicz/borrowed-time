@@ -1,0 +1,35 @@
+{
+ "id": "icon_room_chapel",
+ "out": "assets/sprites/rooms/icon_room_chapel.png",
+ "note": "GRIDS.roomChapel (16×16): Kaplica (świeca w ostrołuku) – ROOMS, okno Klucza OPEN · CHAPEL (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".......VV.......",
+   "......VAaV......",
+   ".....VAvvaV.....",
+   "....VAvvvvaV....",
+   "...VAvvvVvvaV...",
+   "...VAvvVBVvaV...",
+   "..VAvvVBbVvvaV..",
+   "..VAvvVbBVvvaV..",
+   "..VAvvvVVvvvaV..",
+   "..VAvvVBbVvvaV..",
+   "..VAvvVBbVvvaV..",
+   "..VAvVBBbbVvaV..",
+   "..VVVVVVVVVVVV..",
+   ".VBBBBBBBBBBBbV.",
+   ".VffffffffffffV.",
+   ".VVVVVVVVVVVVVV."
+  ]
+ ]
+}

@@ -41,6 +41,7 @@ func step() -> void:
 	if int(st.get("seed", -1)) != _life_seed:  # nowe zycie – zapominamy ofiary
 		_life_seed = int(st.get("seed", -1))
 		_seen_at.clear()
+		_start_keys()
 	# build_first: najpierw budowa (start zycia – pierwsze ofiary ida juz do Maszyny swojej rodziny)
 	if bool(params.get("build_first", false)):
 		_build(st)
@@ -153,3 +154,33 @@ func _build(st: Dictionary) -> void:
 		if float(st.get("sand_s", 0.0)) >= cost + float(params.get("reserve_sand_s", 0.0)):
 			decide(a)
 		return
+
+
+# ---------------------------------------------------------------- ekonomia M4 (ponad BotBase)
+
+## Dodatki Analityka do polityki `economy` (BotBase.economy_step robi reszte): `debug_keys: n` – n Kluczy na start
+## zycia (akcja debug_add_key, tylko z --allow-debug; zastepuje Karte KEY do M8), uzyte od razu wg `keys` (przed
+## pierwsza budowa – Warsztat liczy sie od startu), `sacrifice: [part]` + `sacrifice_below_sand_s` – Kaplica
+## (gdy otwarta) w kolejnosci listy, gdy piasek < prog.
+func _start_keys() -> void:
+	var eco := economy()
+	for i in int(eco.get("debug_keys", 0)):
+		for a in legal_of(&"debug_add_key"):
+			decide(a)
+	for t: Variant in eco.get("keys", []):
+		for a in legal_of(&"use_key"):
+			if String(a["params"]["target"]) == String(t):
+				decide(a)
+				break
+
+
+func economy_step() -> void:
+	super()
+	var eco := economy()
+	if eco.has("sacrifice") and float(state().get("sand_s", 0.0)) < float(eco.get("sacrifice_below_sand_s", 0.0)):
+		var acts := legal_of(&"sacrifice")
+		for part: Variant in eco["sacrifice"]:
+			for a in acts:
+				if String(a["params"].get("part", "")) == String(part):
+					decide(a)
+					return

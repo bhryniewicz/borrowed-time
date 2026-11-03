@@ -5,6 +5,9 @@
 # Start zycia (M3): apply_life_start() naklada perki z Meta.perks_owned (+ aktywne Pakty i ich ceny).
 # Hooki (event_hook) lacza sie z EventBus przy nalozeniu i rozlaczaja w dispose() / remove_source().
 # Czas efektow na czas liczony w Run.life_time_ticks – stoi w pauzie (E6), plynie przy Zatrzymanej Klepsydrze.
+# M4: zetony EffectChip (mod z polem chip: Lada – Laska; Warsztat; kary Kaplicy) i boosty jednej Maszyny
+# (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
+# timed_stat_mod, machine_boost_timed, ransom_step, counter_item_unlock. active_chips() -> HUD i boty.
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5.
 class_name EffectSystem
 extends RefCounted
@@ -23,6 +26,13 @@ var hooks: Array[Dictionary] = []
 var _handlers: Dictionary = {}
 ## Ratunki przy 0 piasku (extra_life_minute_once): {source, value_s, used}. LifeSystem.before_death() bierze pierwszy.
 var rescues: Array[Dictionary] = []
+## M4: boosty jednej Maszyny na czas: {id, machine, value, source, until_tick, chip}. Ten sam id na tej samej
+## Maszynie odswieza; MachineSystem.speed(m) = Π value aktywnych boostow Maszyny.
+var machine_boosts: Array[Dictionary] = []
+## M4: pomieszczenia na start z efektow room_prebuilt / room_open_start: room -> "built" | "open" (+ source).
+var start_rooms: Dictionary = {}
+## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
+var unlocked_items: Dictionary = {}
 
 
 func _init(registry: Variant = null) -> void:
@@ -54,6 +64,13 @@ func tick(_ticks: int = 1) -> void:
 			layer.mods.remove_at(i)
 			_emit_removed(m, &"expired")
 		i -= 1
+	var j := machine_boosts.size() - 1
+	while j >= 0:
+		var b: Dictionary = machine_boosts[j]
+		if int(b["until_tick"]) <= now:
+			machine_boosts.remove_at(j)
+			_emit_boost_ended(b, &"expired")
+		j -= 1
 
 
 func stat(id: StringName) -> float:
@@ -69,7 +86,10 @@ func has_stat(id: StringName) -> bool:
 
 ## Dodaje modyfikator. duration_ticks > 0 = na czas (zegar Run.life_time_ticks). To samo zrodlo + stat + op
 ## odswieza poprzedni wpis (E6: ta sama karta odswieza, rozne zrodla sumuja sie). false = zly stat/op.
-func add_mod(stat_id: StringName, op: StringName, value: float, source: StringName, duration_ticks: int = 0) -> bool:
+## chip (M4, opcjonalnie): {id, label_key, icon_id, kind: good|bad} – zeton EffectChip; przy duration_ticks > 0
+## dodatkowo boost_started / boost_ended.
+func add_mod(stat_id: StringName, op: StringName, value: float, source: StringName, duration_ticks: int = 0,
+		chip: Dictionary = {}) -> bool:
 	if not layer.has_stat(stat_id):
 		push_error("EffectSystem.add_mod: nieznany stat '%s'" % stat_id)
 		return false
@@ -82,12 +102,94 @@ func add_mod(stat_id: StringName, op: StringName, value: float, source: StringNa
 			layer.mods.remove_at(i)
 	var until := Run.life_time_ticks + duration_ticks if duration_ticks > 0 else 0
 	var m := {"stat": stat_id, "op": op, "value": value, "source": source, "until_tick": until}
+	if not chip.is_empty():
+		m["chip"] = chip.duplicate(true)
 	layer.mods.append(m)
 	EventBus.emit(&"effect_added", {
 		"source": String(source), "stat": String(stat_id), "op": String(op), "value": value,
 		"duration_s": DB.balance.ticks_to_s(duration_ticks), "stat_value": layer.value(stat_id),
 	})
+	if not chip.is_empty() and duration_ticks > 0:
+		EventBus.emit(&"boost_started", {
+			"id": str(chip.get("id", "")), "source": String(source), "machine": -1, "stat": String(stat_id),
+			"value": value, "duration_s": DB.balance.ticks_to_s(duration_ticks),
+		})
 	return true
+
+
+## M4: boost jednej Maszyny na czas (Szal). Ten sam id na tej samej Maszynie odswieza licznik (E6); rozne
+## Maszyny – osobno. value = mnoznik tempa pracy (1.5 = 1,5× szybciej). false = zly czas/wartosc.
+func add_machine_boost(id: StringName, machine: int, value: float, source: StringName, duration_ticks: int,
+		chip: Dictionary = {}) -> bool:
+	if duration_ticks <= 0 or value <= 0.0:
+		push_error("EffectSystem.add_machine_boost: czas i wartosc musza byc > 0 (%s)" % source)
+		return false
+	for i in range(machine_boosts.size() - 1, -1, -1):
+		var old: Dictionary = machine_boosts[i]
+		if old["id"] == id and int(old["machine"]) == machine:
+			machine_boosts.remove_at(i)
+	var b := {
+		"id": id, "machine": machine, "value": value, "source": source,
+		"until_tick": Run.life_time_ticks + duration_ticks, "chip": chip.duplicate(true),
+	}
+	machine_boosts.append(b)
+	EventBus.emit(&"boost_started", {
+		"id": String(id), "source": String(source), "machine": machine, "stat": "", "value": value,
+		"duration_s": DB.balance.ticks_to_s(duration_ticks),
+	})
+	return true
+
+
+## Mnoznik tempa pracy Maszyny z aktywnych boostow (1.0 = bez boostu).
+func machine_speed(machine: int) -> float:
+	var v := 1.0
+	for b in machine_boosts:
+		if int(b["machine"]) == machine:
+			v *= float(b["value"])
+	return v
+
+
+## Usuwa boosty Maszyny (rozbiorka) – boost_ended {reason: removed}.
+func remove_machine_boosts(machine: int) -> void:
+	for i in range(machine_boosts.size() - 1, -1, -1):
+		var b: Dictionary = machine_boosts[i]
+		if int(b["machine"]) == machine:
+			machine_boosts.remove_at(i)
+			_emit_boost_ended(b, &"removed")
+
+
+## Zetony pod klepsydra (EffectChip) i plakietki kar (PenaltyBadge): modyfikatory z polem chip + boosty Maszyn.
+## [{id, source, label_key, icon_id, kind (good/bad), stat, value, remaining_s (0 = do konca zycia), permanent,
+## machine (-1 = globalny)}] – kolejnosc: najpierw na czas (rosnaco wg remaining_s), potem stale (kolejnosc dodania).
+func active_chips() -> Array:
+	var timed: Array = []
+	var permanent: Array = []
+	for m in layer.mods:
+		if not m.has("chip"):
+			continue
+		var c := _chip_json(m["chip"], m["source"], int(m["until_tick"]), -1)
+		c["stat"] = String(m["stat"])
+		c["value"] = m["value"]
+		(permanent if bool(c["permanent"]) else timed).append(c)
+	for b in machine_boosts:
+		var c2 := _chip_json(b["chip"], b["source"], int(b["until_tick"]), int(b["machine"]))
+		c2["id"] = str((b["chip"] as Dictionary).get("id", b["id"]))
+		c2["stat"] = ""
+		c2["value"] = b["value"]
+		timed.append(c2)
+	timed.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["remaining_s"]) < float(b["remaining_s"]) or \
+			(is_equal_approx(float(a["remaining_s"]), float(b["remaining_s"])) and int(a["machine"]) < int(b["machine"])))
+	return timed + permanent
+
+
+func _chip_json(chip: Dictionary, source: StringName, until_tick: int, machine: int) -> Dictionary:
+	return {
+		"id": str(chip.get("id", "")), "source": String(source), "label_key": str(chip.get("label_key", "")),
+		"icon_id": str(chip.get("icon_id", "")), "kind": str(chip.get("kind", "good")), "machine": machine,
+		"permanent": until_tick <= 0,
+		"remaining_s": DB.balance.ticks_to_s(maxi(0, until_tick - Run.life_time_ticks)) if until_tick > 0 else 0.0,
+	}
 
 
 ## Usuwa wszystkie modyfikatory, flagi, hooki i ratunki zrodla. Zwraca liczbe usunietych.
@@ -171,15 +273,16 @@ func rescues_left() -> int:
 ## Wykonuje efekt z danych zawartosci: {"type": "<id z effects_catalog.json>", …}. false = pominiety.
 func apply_effect(effect: Dictionary, source: StringName) -> bool:
 	var type := StringName(str(effect.get("type", "")))
-	if not _is_implemented(type):
+	if not is_implemented(type):
 		_warn_once("type:" + type,
 			"EffectSystem: typ efektu '%s' nie jest implemented (effects_catalog.json) – pominiety" % type)
 		return false
 	match type:
 		&"stat_mod":
 			var dur := DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0)))
+			var chip0: Variant = effect.get("chip", {})
 			return add_mod(StringName(str(effect.get("stat", ""))), StringName(str(effect.get("op", "add"))),
-				float(effect.get("value", 0.0)), source, dur)
+				float(effect.get("value", 0.0)), source, dur, chip0 if chip0 is Dictionary else {})
 		&"add_sand_instant":
 			var v := float(effect.get("value", 0.0))
 			if v > 0.0 and bool(effect.get("kill_capped", false)):
@@ -202,6 +305,42 @@ func apply_effect(effect: Dictionary, source: StringName) -> bool:
 			return add_hook(effect, source)
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
+			return true
+		&"add_crystal", &"add_crystal_start", &"room_prebuilt", &"room_open_start", &"timed_stat_mod", \
+				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock":
+			return _apply_m4(type, effect, source)
+	return false
+
+
+## Typy M4 (krysztaly, Zaplecze, Lada, zetony) – wydzielone z apply_effect.
+func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	match type:
+		&"add_crystal", &"add_crystal_start":
+			var cid := StringName(str(effect.get("crystal", "")))
+			if DB.crystal(cid) == null:
+				push_error("EffectSystem: nieznany krysztal '%s' (%s)" % [cid, source])
+				return false
+			Run.add_crystal(cid, int(effect.get("count", 1)), source, bool(effect.get("machines_only", false)))
+			return true
+		&"room_prebuilt", &"room_open_start":
+			start_rooms[StringName(str(effect.get("room", "")))] = {
+				"state": "built" if type == &"room_prebuilt" else "open", "source": source,
+			}
+			return true
+		&"timed_stat_mod":
+			var chip: Variant = effect.get("chip", {})
+			return add_mod(StringName(str(effect.get("stat", ""))), StringName(str(effect.get("op", "add"))),
+				float(effect.get("value", 0.0)), source, DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0))),
+				chip if chip is Dictionary else {})
+		&"machine_boost_timed":
+			var chip2: Variant = effect.get("chip", {})
+			return add_machine_boost(StringName(str(effect.get("boost", ""))), int(effect.get("machine", -1)),
+				float(effect.get("value", 1.0)), source, DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0))),
+				chip2 if chip2 is Dictionary else {})
+		&"ransom_step":
+			return Run.counter != null and Run.counter.add_ransom_level(source)
+		&"counter_item_unlock":
+			unlocked_items[StringName(str(effect.get("item", "")))] = source
 			return true
 	return false
 
@@ -267,6 +406,12 @@ func _remove_where(pred: Callable) -> int:
 		if pred.call(rescues[i]):
 			rescues.remove_at(i)
 			n += 1
+	for i in range(machine_boosts.size() - 1, -1, -1):
+		var b: Dictionary = machine_boosts[i]
+		if pred.call(b):
+			machine_boosts.remove_at(i)
+			_emit_boost_ended(b, &"removed")
+			n += 1
 	return n
 
 
@@ -318,9 +463,18 @@ func _emit_removed(m: Dictionary, reason: StringName) -> void:
 		"source": String(m["source"]), "stat": String(m["stat"]), "op": String(m["op"]),
 		"reason": String(reason), "stat_value": layer.value(m["stat"]),
 	})
+	if m.has("chip") and int(m["until_tick"]) > 0:
+		_emit_boost_ended({"id": (m["chip"] as Dictionary).get("id", ""), "machine": -1, "source": m["source"]}, reason)
 
 
-static func _is_implemented(type: StringName) -> bool:
+func _emit_boost_ended(b: Dictionary, reason: StringName) -> void:
+	EventBus.emit(&"boost_ended", {
+		"id": str(b["id"]), "source": String(b["source"]), "machine": int(b["machine"]), "reason": String(reason),
+	})
+
+
+## Typ efektu ma status implemented w effects_catalog.json (Lada: pozycja z typem planned = NOT YET).
+static func is_implemented(type: StringName) -> bool:
 	for e: Variant in DB.effects:
 		if e is Dictionary and StringName(str(e.get("id", ""))) == type:
 			return str(e.get("status", "")) == "implemented"

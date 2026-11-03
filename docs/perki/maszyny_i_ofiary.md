@@ -24,9 +24,9 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | Kajdany Wyschnięte Żyły | Kajdany (M9) | `stat_mod blood_mult_verdict mult 0.75` | |
 | Kajdany Tępe Ostrza | Kajdany (M9) | `stat_mod machine_cycle_mult_verdict mult 1.3` | |
 | Żałobny Welon | Łaska (M8) | `stat_mod souls_mult_penance mult 1.1` | |
-| Ucho (Kaplica) | kara/dar pokoju (M7/M8) | `stat_mod streak_window_s add -1` | 4 → 3 s |
+| Ucho (Kaplica) | kara Kaplicy (M4, `data/sacrifices.json`) | `stat_mod streak_window_s mult 0.75` | 8 → 6 s (D74) |
 | Rzeźnik / Pokutnik (postać) | modyfikator (M11, dane Mechanika) | `stat_mod build_cost_mult_verdict mult 0.85` / `_penance 1.15` i odwrotnie | |
-| Warsztat / Palec | pokój / kara (M4/M7) | `stat_mod build_sand_mult mult 0.85` / `1.25` | nie dotyczy zębatek |
+| Warsztat / Palec | pokój / kara Kaplicy (M4) | `stat_mod build_sand_mult mult 0.85` / `layer 1.25` (razem ×1,0625) | nie dotyczy zębatek |
 | Zębatki SPEED, BLOOD, SOULS, TROPHY %, SURVIVOR %, WAVES, COOLDOWN | drzewko Maszyny (M10) | `stat_mod machine_cycle_mult[_trial]`, `blood_mult`, `souls_mult`, `trophy_chance_add`, `survivor_chance_add`, `wave_interval_mult`, `machine_cooldown_s` | liczby z `perki/02` §3 (ROBOCZE) |
 
 ## Brak typu efektu (stat jest albo niepotrzebny)

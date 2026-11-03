@@ -38,7 +38,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą) | Krew i Dusze 2.3 [K] |
 | Spalone Trofeum | +0:20 | taca max 4; piąte spala się samo | Kolejka v3 [K] |
 | Specjalne Trofeum Zegarmistrza | +0:30 | 1 na zabitego Zegarmistrza | Kolejka v3 [K] |
-| Upust (Lada, Krew) | +0:15 | cena 10% posiadanej Krwi (min 25), każdy kolejny +5 pp (10, 15, 20…%) | Krew i Dusze 4.2 [K] |
+| Upust (Lada, Krew) | +0:15 | cena 10% posiadanej Krwi (min 25), każdy kolejny +20 pp (10, 30, 50…%; D78, ROBOCZE – było +5 pp) | Krew i Dusze 4.2 [K] |
 | Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (3 zakupy: 25, 50, 100 Dusz) | [K] |
 | Cichy Piasek (Łaska) | −2% tempa | własny limit −4% (2 Łaski), niezależny od Okupu (D8c) | Koperty [R] |
 | Zegarmistrz w Chórze | +0:05 co minutę | 1 miejsce Szczególnego | Kolejka v3 [K] |
@@ -97,7 +97,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Grzech pasuje (tag Grzech) | +50% łupu albo +20 pkt szansy | Maszyny v3 [K] |
 | Premie Maszyn | Żelazna Panna +60% Krwi, Kwasowa Kadź Krew ×2 (Seria 2), Wielki Kołowrót passa +20% bez przerwy, Krzesło Igieł +60% Dusz | Maszyny v3 [R] |
 | Granat | +50% (Wyrok/Pokuta); w Próbie druga waluta też | [K] |
-| Onyks (Wyrok) | 15%: łup ×3, 5%: odbicie −10 s | [R] |
+| Onyks (Wyrok) | 15%: łup ×3, 5%: odbicie −10 s (nie zabija – próg 0:05, D83) | [R] |
 | Passa | +5% Krwi za stopień, max +100% (20 stopni); okno 8 s (D66; ROBOCZE; było 4 s); zła waluta nie podnosi Passy (D64) | Krew i Dusze 3.1 [K], D66 |
 | Powieszone Trofea | +5% Krwi każde, max 5 Haków = +25% | Kolejka v3 [K] |
 | Kat przy Maszynie | +15% Krwi | [K] |
@@ -170,7 +170,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 
 | Dział | Pozycja | Waluta | Cena | Efekt |
 | --- | --- | --- | --- | --- |
-| Czas | Upust | Krew | 10% posiadanej (min 25), +5 pp za każdy | +0:15 |
+| Czas | Upust | Krew | 10% posiadanej (min 25), +20 pp za każdy (D78, ROBOCZE) | +0:15 |
 | Czas | Okup | Dusze | 25 / 50 / 100 | piasek −5% (max −15%) |
 | Lata | Danina | Krew | 20% posiadanej (min 150), +10 pp, max 5/życie | +2 lata |
 | Lata | Ostatnia Szansa | Lata | 12 | raz na życie, wracasz z 1:00 |

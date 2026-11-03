@@ -1,0 +1,35 @@
+{
+ "id": "sacrifice_splash",
+ "out": "assets/sprites/rooms/sacrifice_splash.png",
+ "note": "GRIDS.sacrificeSplash (32×20): rozbryzg na oddanej karcie – tylko krew pełna (w reduced ukryty) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "..........r.....................",
+   "....r.....r..........r..........",
+   ".........VrV.....r.......r......",
+   "..r.....VrrrV.....V.............",
+   "......VVrrDrV....VrV......r.....",
+   ".....VrrrrrrrVVVVrrV............",
+   "..V.VrrDrrrrrrrrrrDrVV....V.....",
+   ".VrVVrrrrDDrrrrrrrrrrrV..VrV....",
+   "..VVrrrrrDDDrrrrDrrrrrrVVrrV....",
+   "...VrrDrrrDrrrrrrrrDrrrrrrV.....",
+   "..VrrrrrrrrrrrDrrrrrrrrrrV...r..",
+   "r..VrrrrDrrrrrrrrrDDrrrrV.......",
+   "...VVrrrrrrrDrrrrrrrrrrrrV......",
+   "....VrrrDrrrrrrrrrrrDrrVV...r...",
+   ".....VVrrrrrrDrrrrrrrrV.........",
+   "..r....VVrrVVVrrrrVVVV..........",
+   ".........VV...VrrV..............",
+   "..........r....VV.......r.......",
+   "................................",
+   "......r.........r..............."
+  ]
+ ]
+}

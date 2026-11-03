@@ -200,6 +200,11 @@ def seeds_for(sc, mode):
 
 
 def variant_label(ov):
+    """Etykieta wariantu; `_etykieta` (M4) w wariancie z `warianty` = nazwa zamiast listy nadpisań (np. polityki
+    `bot.economy` jako słowniki). Klucze z `_` nie trafiają do runnera."""
+    if ov.get("_etykieta"):
+        return str(ov["_etykieta"])
+    ov = {k: v for k, v in ov.items() if not k.startswith("_")}
     return "baza" if not ov else ",".join("%s=%s" % (k, v) for k, v in sorted(ov.items()))
 
 
@@ -250,6 +255,9 @@ def build_runs(sc, mode, meta_dir=None):
                     "meta_label": m_label, "meta_path": m_path,
                     "max_ticks": sc.get("max_ticks"),
                     "allow_debug": bool(sc.get("pozwol_debug", False)),
+                    # M4: parametry botów strategii dla całego scenariusza (BT_BOT_PARAMS), bez wpływu na etykietę –
+                    # np. `parametry_bota: {economy: {}}` = bot bez Lady (regresje M2–M3 izolują swoje systemy)
+                    "bot_params": dict(sc.get("parametry_bota") or {}),
                 })
     return runs
 
@@ -269,8 +277,10 @@ def run_one(r, godot, ev_dir):
         cmd.append("--allow-debug")
     if r.get("max_ticks"):
         cmd.append("--max-ticks=%d" % int(r["max_ticks"]))
-    bot_params = {}
+    bot_params = dict(r.get("bot_params") or {})
     for k, v in sorted(r["overrides"].items()):
+        if k.startswith("_"):  # metadane wariantu (`_etykieta`)
+            continue
         if k.startswith(BOT_PARAM_PREFIX):  # parametr zachowania bota (sim/boty/<profil>.json), nie gry
             bot_params[k[len(BOT_PARAM_PREFIX):]] = v
             continue

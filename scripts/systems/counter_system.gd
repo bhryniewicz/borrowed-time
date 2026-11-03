@@ -1,0 +1,244 @@
+# Lada Demona (M4, Z6, C6, M8): pozycje z data/counter_items.json, ceny z formul w danych (sciezki balance.json →
+# counter), zakupy na zycie, oferta krysztalow odnawiana co counter.restock_s czasu zycia (stoi w pauzie), Okup jako
+# mnoznik tempa Klepsydry (Hourglass.push_rate_mult(&"ransom")). Efekt pozycji wykonuje EffectSystem.apply_effect
+# (zrodlo counter:<id>); pozycja z typem planned = NOT YET. Bez UI – ekran Lady czyta to_json() i woła
+# GameAPI.decide(buy_counter). Specyfikacja: docs/mechaniki/08_trofea_haki_zaplecze_lada.md §2.5, API.md.
+# Instancja: Run.counter.
+class_name CounterSystem
+extends RefCounted
+
+const SOURCE_PREFIX := "counter:"
+const TARGET_MACHINE: StringName = &"machine"
+const RATE_ID: StringName = &"ransom"
+const MODE_PERCENT: StringName = &"percent_of_blood"
+const MODE_LIST: StringName = &"list"
+const MODE_FIXED: StringName = &"fixed"
+const MODE_GROWTH: StringName = &"growth"
+## Powody why_disabled (kolejnosc sprawdzania jak tu).
+const WHY_UNKNOWN: StringName = &"unknown"
+const WHY_NOT_YET: StringName = &"not_yet"
+const WHY_LOCKED: StringName = &"locked"
+const WHY_LIMIT: StringName = &"limit"
+const WHY_SOLD_OUT: StringName = &"sold_out"
+const WHY_NO_TARGET: StringName = &"no_target"
+const WHY_NO_CURRENCY: StringName = &"no_currency"
+## Pola efektu z liczbami (moga byc sciezkami balance.json).
+const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
+
+var effects: EffectSystem
+## Zakupy w zyciu: id pozycji -> liczba.
+var uses: Dictionary = {}
+## Oferta krysztalow: id krysztalu -> sztuki.
+var offer: Dictionary = {}
+var restock_left_ticks: int = 0
+var restocks: int = 0
+## Stopien Okupu (0–3).
+var ransom_level: int = 0
+## Wydane na Ladzie w zyciu: waluta -> suma (metryka counter_spend_by_item: zdarzenia counter_bought).
+var spent: Dictionary = {}
+## Piasek kupiony na Ladzie (Upust) w tickach – metryka sand_bought_s.
+var sand_bought_ticks: int = 0
+
+
+func _init(effect_system: EffectSystem) -> void:
+	effects = effect_system
+
+
+func runs_in_pause() -> bool:
+	return false
+
+
+func dispose() -> void:
+	pass
+
+
+## Start zycia: zakupy 0, pelna oferta, licznik odnowienia od nowa, Okup zdjety.
+func start_life() -> void:
+	uses = {}
+	spent = {}
+	sand_bought_ticks = 0
+	ransom_level = 0
+	restocks = 0
+	offer = offer_max()
+	restock_left_ticks = _restock_ticks()
+	Hourglass.pop_rate_mult(RATE_ID)
+
+
+## Odnowienie oferty krysztalow (czas zycia bez pauz – na Ladzie stoi, bo Lada to pauza).
+func tick(_ticks: int = 1) -> void:
+	restock_left_ticks -= 1
+	if restock_left_ticks > 0:
+		return
+	offer = offer_max()
+	restocks += 1
+	restock_left_ticks = _restock_ticks()
+	EventBus.emit(&"counter_restocked", {"offer": offer.duplicate(), "restocks": restocks})
+
+
+## Pelna oferta: {krysztal: counter.offer_<krysztal>} dla kazdej pozycji z polem offer.
+func offer_max() -> Dictionary:
+	var out := {}
+	for it: Variant in DB.counter_items:
+		var c := str((it as Dictionary).get("offer", ""))
+		if c != "":
+			out[c] = int(DB.balance.get_value("counter.offer_%s" % c, 0))
+	return out
+
+
+## Cena w walucie pozycji (int). -1 = brak ceny (koniec listy cen = limit).
+func price(id: StringName) -> int:
+	var it := DB.counter_item(id)
+	if it.is_empty():
+		return -1
+	var p: Dictionary = it.get("price", {})
+	var n := int(uses.get(id, 0))
+	var b := DB.balance
+	match StringName(str(p.get("mode", ""))):
+		MODE_PERCENT:
+			var pct := b.resolve_num(p.get("pct")) + b.resolve_num(p.get("step_pp")) * n
+			return maxi(roundi(b.resolve_num(p.get("min"))), ResolveSystem.round_currency(Run.blood * pct))
+		MODE_LIST:
+			var values: Variant = b.resolve(p.get("values"), [])
+			return int(values[n]) if values is Array and n < (values as Array).size() else -1
+		MODE_FIXED:
+			return roundi(b.resolve_num(p.get("value")))
+		MODE_GROWTH:
+			return ResolveSystem.round_currency(b.resolve_num(p.get("base")) * pow(b.resolve_num(p.get("mult"), 1.0), n))
+	push_error("CounterSystem.price: nieznany price.mode '%s' (%s)" % [p.get("mode", ""), id])
+	return -1
+
+
+func limit_of(id: StringName) -> int:
+	return roundi(DB.balance.resolve_num(DB.counter_item(id).get("limit", 0)))
+
+
+## {ok, why}. check_target = false: bez sprawdzania celu (karta pozycji w UI przed wyborem Maszyny).
+func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true) -> Dictionary:
+	var it := DB.counter_item(id)
+	if it.is_empty():
+		return _no(WHY_UNKNOWN)
+	var effect: Dictionary = it.get("effect", {})
+	var type := StringName(str(effect.get("type", "")))
+	if not EffectSystem.is_implemented(type):
+		return _no(WHY_NOT_YET)
+	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
+		return _no(WHY_LOCKED)
+	var lim := limit_of(id)
+	var p := price(id)
+	if (lim > 0 and int(uses.get(id, 0)) >= lim) or p < 0:
+		return _no(WHY_LIMIT)
+	if type == &"ransom_step" and not _ransom_room():
+		return _no(WHY_LIMIT)
+	var c := str(it.get("offer", ""))
+	if c != "" and int(offer.get(c, 0)) <= 0:
+		return _no(WHY_SOLD_OUT)
+	if check_target and StringName(str(it.get("target", ""))) == TARGET_MACHINE:
+		if not params.has("machine") or Run.machines == null or Run.machines.get_inst(int(params["machine"])) == null:
+			return _no(WHY_NO_TARGET)
+	if Run.currency_value(StringName(str(it.get("currency", "")))) < p:
+		return _no(WHY_NO_CURRENCY)
+	return {"ok": true, "why": &""}
+
+
+## Zakup (sprawdz can_buy wczesniej): zaplata, licznik, oferta, efekt (zrodlo counter:<id>) -> counter_bought.
+func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
+	var it := DB.counter_item(id)
+	var p := price(id)
+	var currency := StringName(str(it.get("currency", "")))
+	var source := StringName(SOURCE_PREFIX + String(id))
+	Run.spend(currency, p, source)
+	uses[id] = int(uses.get(id, 0)) + 1
+	spent[String(currency)] = int(spent.get(String(currency), 0)) + p
+	var c := str(it.get("offer", ""))
+	if c != "":
+		offer[c] = int(offer.get(c, 0)) - 1
+	var effect := resolved_effect(it, params)
+	var sand_before := Run.sand_ticks
+	effects.apply_effect(effect, source)
+	if str(effect.get("type", "")) == "add_sand_instant":
+		sand_bought_ticks += Run.sand_ticks - sand_before
+	var payload := {
+		"item": String(id), "section": str(it.get("section", "")), "currency": String(currency), "price": p,
+		"uses": int(uses[id]), "machine": int(params.get("machine", -1)), "ransom_level": ransom_level,
+		"offer_left": int(offer.get(c, 0)) if c != "" else -1, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
+	}
+	EventBus.emit(&"counter_bought", payload)
+	return payload
+
+
+## Efekt pozycji z liczbami rozwiazanymi z balance.json, celem (machine) i zetonem (chip) – gotowy do apply_effect.
+func resolved_effect(it: Dictionary, params: Dictionary = {}) -> Dictionary:
+	var effect: Dictionary = (it.get("effect", {}) as Dictionary).duplicate(true)
+	for k in NUMERIC_FIELDS:
+		if effect.has(k):
+			effect[k] = DB.balance.resolve_num(effect[k])
+	if StringName(str(it.get("target", ""))) == TARGET_MACHINE:
+		effect["machine"] = int(params.get("machine", -1))
+	if it.has("chip"):
+		effect["chip"] = (it["chip"] as Dictionary).duplicate(true)
+	return effect
+
+
+# --- Okup ------------------------------------------------------------------------------------------------------
+
+## Efekt ransom_step: +1 stopien (false = limit). Tempo przeliczane od razu.
+func add_ransom_level(_source: StringName) -> bool:
+	if not _ransom_room():
+		return false
+	ransom_level += 1
+	refresh_ransom()
+	return true
+
+
+## Spowolnienie z Okupu (0–ransom_cap) po Oku z Kaplicy (souls_to_sand_mult).
+func ransom_pct() -> float:
+	var step := float(DB.balance.get_value("counter.ransom_step", 0.0))
+	return minf(step * ransom_level, effects.stat(&"ransom_cap")) * effects.stat(&"souls_to_sand_mult")
+
+
+## Mnoznik tempa Okupu w Klepsydrze (podmiana; wolane po zakupie i po oddaniu Oka).
+func refresh_ransom() -> void:
+	if ransom_level <= 0:
+		Hourglass.pop_rate_mult(RATE_ID)
+	else:
+		Hourglass.push_rate_mult(RATE_ID, 1.0 - ransom_pct())
+
+
+func _ransom_room() -> bool:
+	var step := float(DB.balance.get_value("counter.ransom_step", 0.0))
+	return step * (ransom_level + 1) <= effects.stat(&"ransom_cap") + ResolveSystem.EPS
+
+
+# --- stan ------------------------------------------------------------------------------------------------------
+
+## Stan Lady dla UI i botow (API.md §4.1 counter).
+func to_json() -> Dictionary:
+	var items: Array = []
+	for it: Variant in DB.counter_items:
+		var d: Dictionary = it
+		var id := StringName(str(d.get("id", "")))
+		var can := can_buy(id, {}, false)
+		var row := {
+			"id": String(id), "section": str(d.get("section", "")), "currency": str(d.get("currency", "")),
+			"price": price(id), "uses": int(uses.get(id, 0)), "limit": limit_of(id), "enabled": bool(can["ok"]),
+			"why": String(can["why"]), "milestone": str(d.get("milestone", "")), "target": str(d.get("target", "")),
+			"offer": str(d.get("offer", "")), "effect": str((d.get("effect", {}) as Dictionary).get("type", "")),
+			"name_key": str(d.get("name_key", "")), "desc_key": str(d.get("desc_key", "")),
+			"say_key": str(d.get("say_key", "")), "icon_id": str(d.get("icon_id", "")),
+		}
+		items.append(row)
+	return {
+		"items": items, "offer": offer.duplicate(), "offer_max": offer_max(),
+		"restock_left_s": DB.balance.ticks_to_s(maxi(0, restock_left_ticks)),
+		"restock_s": float(DB.balance.get_value("counter.restock_s", 0.0)), "restocks": restocks,
+		"ransom_level": ransom_level, "ransom_pct": ransom_pct(), "ransom_cap": effects.stat(&"ransom_cap"),
+		"spent": spent.duplicate(), "sand_bought_s": DB.balance.ticks_to_s(sand_bought_ticks),
+	}
+
+
+func _restock_ticks() -> int:
+	return maxi(1, DB.balance.s_to_ticks(float(DB.balance.get_value("counter.restock_s", 0.0))))
+
+
+static func _no(why: StringName) -> Dictionary:
+	return {"ok": false, "why": why}

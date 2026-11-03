@@ -50,6 +50,19 @@ func get_value(path: String, default: Variant = null) -> Variant:
 	return node
 
 
+## M4: wartosc z danych zawartosci (counter_items.json, CrystalDef, RoomDef): tekst = sciezka w balance.json
+## (np. "counter.discount_pct" – wtedy --override ja zmienia), liczba/lista = wartosc wprost.
+func resolve(v: Variant, default: Variant = null) -> Variant:
+	if v is String or v is StringName:
+		return get_value(String(v), default)
+	return default if v == null else v
+
+
+func resolve_num(v: Variant, default: float = 0.0) -> float:
+	var r: Variant = resolve(v, default)
+	return float(r) if (r is float or r is int) else default
+
+
 func has_value(path: String) -> bool:
 	return get_value(path, null) != null
 

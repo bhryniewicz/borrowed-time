@@ -38,7 +38,7 @@ Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścien
 
 ![Lada Demona](assets/Ekrany_zrzuty/lada_demona_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenDemonCounter.html`. Scena: `scenes/counter/demon_counter.tscn` (nakładka na Piwnicę, czas stoi). Otwiera zakładka `DEMON` (i klik w awatar, gdy jest); `BACK TO THE CELLAR` / Esc.
+Makieta: `ScreenDemonCounter.html`. Scena: `scenes/screens/counter/counter_screen.tscn` (nakładka na pole gry Piwnicy, czas stoi) – **w grze od M4** (spec `ekrany/counter.md`). Otwiera zakładka `DEMON` (i klik w awatar, gdy jest); `BACK TO THE CELLAR` / Esc.
 
 | Strefa | Treść |
 | --- | --- |
@@ -59,7 +59,7 @@ Komponenty: `PausedBadge`, `DemonSpeech`, `Button`, `Tag`, `CrystalTile`, `ShopI
 
 ![Zaplecze](assets/Ekrany_zrzuty/zaplecze_mapa_pomieszczen_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenBackroom.html`. Scena: `scenes/backroom/backroom_map.tscn`. Zakładka `ROOMS`; czas **płynie** (`THE SAND STILL FALLS · n WAITING` prawy górny róg pola).
+Makieta: `ScreenBackroom.html`. Scena: `scenes/screens/backroom/backroom_screen.tscn` + `KeyChoicePopup` (`scenes/ui/components/key_choice_popup.tscn`), Złomowisko `scenes/screens/backroom/room_stub.tscn` – **w grze od M4** (spec `ekrany/backroom.md`). Zakładka `ROOMS`; czas **płynie** (`THE SAND STILL FALLS · n WAITING` prawy górny róg pola).
 
 | Strefa | Treść |
 | --- | --- |
@@ -114,7 +114,7 @@ Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Sz
 
 ![Kaplica](assets/Ekrany_zrzuty/kaplica_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenChapel.html`. Scena: `scenes/backroom/chapel.tscn`. Tło `bg-chapel.png` ×3 (witraż `blood`, świece). Nagłówek `SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH`.
+Makieta: `ScreenChapel.html`. Scena: `scenes/screens/chapel/chapel_screen.tscn` – **w grze od M4** (spec `ekrany/backroom.md` §Kaplica). Tło `bg-chapel.png` ×3 (witraż `blood`, świece). Nagłówek `SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH`.
 
 - 4 karty obok siebie (ikony `sacrifice-*.svg` ×4): `FINGER +0:36` (budowa ×1,25), `EAR +0:45` (Passa spada po 3 s), `EYE +1:03` (piasek z Dusz −25 %), `HAND +1:30` (pomocnicy 2 → 1). Układ: ikona w ramce, nazwa 24, `SAND NOW` duża liczba `bone`, `UNTIL DEATH` opis `bone-shade`, przycisk `GIVE THE …` (`blood`).
 - Oddana: tło `void`, ramka `flesh-dark`, pieczęć `GIVEN`. Kara w HUD jako plakietka z mini ikoną. Krew ograniczona: `-reduced`. Kary = `scab`, nie `alarm`.

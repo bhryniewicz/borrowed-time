@@ -1,0 +1,35 @@
+{
+ "id": "icon_lock_closed",
+ "out": "assets/sprites/rooms/icon_lock_closed.png",
+ "note": "GRIDS.lockClosed (16×16): kłódka pomieszczenia za Kluczem (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   ".....VaaaaV.....",
+   "....VaVVVVaV....",
+   "....VaV..VaV....",
+   "....VAV..VAV....",
+   "...VVVVVVVVVV...",
+   "...VBBBBBBBBbV..",
+   "...VbbVVVVbbFV..",
+   "...VbbVVVVbbFV..",
+   "...VbbbVVbbbFV..",
+   "...VFbbVVbbFFV..",
+   "...VFFFFFFFFfV..",
+   "....VVVVVVVVV...",
+   "................",
+   "................"
+  ]
+ ]
+}

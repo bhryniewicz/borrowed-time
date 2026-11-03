@@ -1,13 +1,17 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – końcowa regresja M3 (2026-11-02, P-025–P-027 wdrożone), punkty odniesienia, P-028 otwarte, polityka wyników, pułapki sim_run (pule, wspólne rzuty Próby, zaokrąglenie do 5, drzewo robocze w ruchu, hooki)
+description: Stan silnika Analityka – regresja M4 (2026-11-03, m0–m4 zielone, P-029–P-031 otwarte), punkty odniesienia, polityki economy botów, polityka wyników, pułapki sim_run
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
 
-- **Ostatnia regresja: 2026-11-02, M3 końcowa** (34ac347 + niezacommitowany M3 + D66 + P-025 2 Blizny/min, P-026 Turned Glass w limicie, P-027 Ripe Sinners ×1,15, Q-077/Q-078 naprawione): m0–m3 zielone. Punkt: `stan_silnika.json` → `baseline.m3-final`.
+- **Ostatnia regresja: 2026-11-03, M4** (f4e6793 + niezacommitowany M4): m0–m4 zielone, punkt `baseline.m4-lada` / `m4-d7`. m2/m3 mają `parametry_bota: {economy: {}}` (bez Lady). Otwarte u autora: P-029 (krok Upustu 0,05 → 0,20), P-030 (Kaplica/Chapel Key skok ×1,8–2,9; Z5 kanon), P-031 (Dusze bez czasu poza Okupem – zasada). Q-090 (Mechanik: override `sacrifices.json`), Q-091 (Kustosz: próg M4 §11 „krwawy ≥ 4 min” vs D7).
+- M4 wnioski: Upust ogranicza tylko `discount_step_pp` (min 25 = realna cena); perki łupu ≈ 0, bo Upust nasycony; Złom/Gniazda/Warsztat bez sensu w tier I – mierzyć w M5 (D14b, scrap_wait, Złom 3/6/10); kryształy tier I tylko w buildzie debug – do D7 `floor.debug_crystal_tier1=false`.
+- Silnik M4: polityki `economy` w profilach / `bot.economy` / `parametry_bota`; moje dodatki w `bot_strategy.gd`: `debug_keys` (wymaga `pozwol_debug`), `sacrifice`; bot `ostrozny` = `bot_cautious.gd`; `_etykieta` w `warianty`; `sand_net_rate_60s_flow` (bez paczek Upustu/Kaplicy). Polityki pomiarowe: domyslna / czas / chciwy / spam.
+- **Pułapka 2026-11-03:** edycja `bot_strategy.gd` przez wycinek „do końca pliku” skasowała `_place_one`/`_build` → harness `testy` czerwony u Reżysera. Edytować punktowo, po zmianie botów od razu `harness.py gd testy`.
+- Poprzednia: 2026-11-02, M3 końcowa (34ac347 + niezacommitowany M3 + D66 + P-025 2 Blizny/min, P-026 Turned Glass w limicie, P-027 Ripe Sinners ×1,15, Q-077/Q-078 naprawione): m0–m3 zielone. Punkt: `stan_silnika.json` → `baseline.m3-final`.
 - M3 po wdrożeniu: perki po 10 życiach min 7; stres TG+OD+Flesh 0/240 okien ≥ 0 (bez limitu 52/240); Turned Glass już tylko ×1,03–1,17 życia (obserwować po M4); valuation 1,15 → łup ×1,05–1,08. P-028 (cel „drzewo po 17 życiach”) nadal u autora.
 - W M3 7 perków bez wpływu (brak ujść walut/Złomu do M4/M5, boty budują 1 Maszynę); Pact of Hours ujemny przy 1–2 Maszynach – sprawdzić po M5.
 - Otwarte na później: M4 – ceny walut → powtórzyć Próbę, perki łupu; M5 – `scrap_start` 0/3/6, Pact of Hours; M6 – Ocaleni poza Chórem; M7 – fala 3 + okno 8 → snowball; M9 – wzór Blizn z Latami.

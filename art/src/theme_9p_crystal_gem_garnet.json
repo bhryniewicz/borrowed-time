@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_crystal_gem_garnet",
+ "out": "assets/theme/9p_crystal_gem_garnet.png",
+ "note": "Pole kryształu – Granat (rz. 3): ramka flesh 4 + ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFVVFFFFKK",
+   "KKFFFFVVFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKFFFFFFFFFFKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

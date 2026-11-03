@@ -1,0 +1,56 @@
+{
+ "id": "crystal_glint_opal",
+ "character": "crystal",
+ "animation": "glint_opal",
+ "out": "assets/anim/crystal/crystal_glint_opal.png",
+ "fps": 2,
+ "loop": true,
+ "durations": [
+  3,
+  1
+ ],
+ "gore": "none",
+ "preview_scale": 10,
+ "title": "Kryształ · błysk (opal)",
+ "note": "Na icon_crystal_opal: 0 = ikona, 1 = błysk bone. Ogranicz ruch = kl. 0.",
+ "frames": [
+  [
+   ".....VVV.....",
+   "....VbbbV....",
+   "...VbbbfbV...",
+   "..VbbBbfbbV..",
+   ".VbbBbbfbbbV.",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBRbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbFfbbbV",
+   ".VbbbbbbfbbV.",
+   "..VbbbrbfbV..",
+   "...VbbbbfV...",
+   "....VbbbV....",
+   ".....VbV.....",
+   "......V......"
+  ],
+  [
+   ".....VVV.....",
+   "....VbbbV....",
+   "...VBbbfbV...",
+   "..VBBBbfbbV..",
+   ".VbBBBbfbbbV.",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBRbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbFfbbbV",
+   ".VbbbbbbfbbV.",
+   "..VbbbrbfbV..",
+   "...VbbbbfV...",
+   "....VbbbV....",
+   ".....VbV.....",
+   "......V......"
+  ]
+ ]
+}

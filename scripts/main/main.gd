@@ -1,14 +1,15 @@
 # Korzen gry z ekranem: router ekranow, staly krok, F11. Otwiera Piwnice i zaczyna zycie (M0: bez menu).
 # M1: po life_settled od razu nowe zycie (ekran konca zycia – M3); debug F1 +60 s, F2 −60 s, F3 pauza, F4 koniec
 # zycia – tylko build debug, wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug).
-# M3: F6 = koniec zycia z rozliczeniem (jak F4), F7 = +50 Blizn (debug.scars_step). Po life_settled ekran
+# M3: F6 = koniec zycia z rozliczeniem (jak F4), F7 = +50 Blizn (debug.scars_step). M4: F8 = +1 klucz, F9 = +1 kazdy
+# krysztal. Po life_settled ekran
 # podsumowania (life_summary) → SCAR TREE (open/close_scar_tree → screen_opened/closed) → BEGIN LIFE (begin_life →
 # life_started zdejmuje ekrany do Piwnicy). Bez automatycznego restartu (Q-060, zmiana Grafika za zgoda Rezysera).
 extends Node
 
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
-	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars",
+	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F8: &"debug_add_key", KEY_F9: &"debug_add_crystals",
 }
 
 @onready var router: ScreenRouter = $ScreenRouter

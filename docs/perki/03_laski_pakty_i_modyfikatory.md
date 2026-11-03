@@ -144,12 +144,14 @@ Uwaga do Zegarmistrza (D22): Maszyny serii B są samoczynne, ale musi przy nich 
 
 ### 7.2 Kary z Kaplicy (Pokój Ofiary) – raz na życie każda, do końca życia, nie stackują
 
+Dane: `data/sacrifices.json` (M4, wartości ROBOCZE), teksty `SACRIFICE_<PART>_NAME/PENALTY`.
+
 | Część | EN | Piasek teraz | Kara | Stat | HUD |
 | --- | --- | --- | --- | --- | --- |
-| Palec | FINGER | +0:36 | Budowa Maszyn ×1,25 piasku | `build_cost_sand_mult` ×1.25 | plakietka `sacrifice-finger-mini` w panelu; tooltip `0:15 → 0:19` |
-| Ucho | EAR | +0:45 | Passa spada po 3 s zamiast 4 s | `streak_window_s` 3.0 | plakietka; pasek Passy krótszy |
-| Oko | EYE | +1:03 | Dusze dają mniej piasku: Okup i Odkupienie ×0,75 `# ROBOCZE` (źródło: „Dusze dają mniej piasku” bez liczby) | `souls_sand_mult` ×0.75 | plakietka; ceny Okupu z dopiskiem |
-| Dłoń | HAND | +1:30 | Jedno miejsce pomocnika mniej (pomocnik z zajętego miejsca odchodzi – gracz wybiera który) | `helper_slots_start` −1 | plakietka; `HELPERS 1/1` |
+| Palec | FINGER | +0:36 | Budowa Maszyn ×1,25 piasku (M4: tylko piasek; waluty/Złom – pytanie, Q-084) | `build_sand_mult` ×1.25, op `layer` (z Warsztatem mnożąco: 0,85 × 1,25 = 1,0625) | żeton `SACRIFICE_FINGER_PENALTY` „BUILD SAND ×1.25” |
+| Ucho | EAR | +0:45 | Passa spada po 6 s zamiast 8 s (−25%, D74) | `streak_window_s` mult 0.75 | żeton „STREAK 8 S → 6 S”; pasek Passy krótszy |
+| Oko | EYE | +1:03 | Dusze dają mniej piasku ×0,5 `# ROBOCZE` – w M4 Okup −2,5% na stopień zamiast −5% (także kupiony wcześniej) | `souls_to_sand_mult` ×0.5 | żeton „RANSOM −5% → −2.5%” |
+| Dłoń | HAND | +1:30 | Jedno miejsce pomocnika mniej (pomocnik z zajętego miejsca odchodzi – gracz wybiera który; czytelnik M6) | `helper_slots_start` add −1 | żeton „HELPER SLOTS −1” |
 
 Krew ograniczona: ikony z opatrunkiem (`_reduced`). Chapel Key (Drzewo Blizn) otwiera Kaplicę od startu; bez niego klucz z karty `KEY`. Lata z Kaplicy (Lata 3.6, 2–3 za część) – **nie w MVP** jako osobna opcja; piasek wg tabeli.
 

@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_part_given",
+ "out": "assets/theme/9p_part_given.png",
+ "note": "Oddana część ciała (.rm-part.given): void, ink 4, wewn. flesh-dark 3, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "f": "flesh-dark",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKffffffffffKKKK......",
+   "KKKKffffffffffKKKK......",
+   "KKKKffffffffffKKKKKKKKKK",
+   "KKKKfffVVVVfffKKKKKKKKKK",
+   "KKKKfffVVVVfffKKKKKKKKKK",
+   "KKKKfffVVVVfffKKKKKKKKKK",
+   "KKKKfffVVVVfffKKKKKKKKKK",
+   "KKKKffffffffffKKKKKKKKKK",
+   "KKKKffffffffffKKKKKKKKKK",
+   "KKKKffffffffffKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

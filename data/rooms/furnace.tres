@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/room_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"furnace"
+name_key = "ROOM_FURNACE_NAME"
+desc_key = "ROOM_FURNACE_DESC"
+kind = &"start"
+map_pos = Vector2(263, 152)
+art_idle = &"map_furnace"
+art_locked = &"map_furnace_locked"
+art_work = &"map_furnace_burn"
+screen_id = &"hooks"
+screen_milestone = "M7"
+note = "Piec · Z1 · w Hakowni (M7)"

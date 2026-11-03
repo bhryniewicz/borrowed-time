@@ -15,7 +15,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `survivor_policy`, `upgrade_policy` | M6 | czeka |
 | `hazardzista` | `gambler` | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk | `envelope_policy`, `black_threshold_s`, `sign_if_seals_le` | M8 | czeka |
 | `chciwy` | `greedy` | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | `seal_at_pct`, `shackle_pref`, `tribute_when` | M9 | czeka |
-| `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie | `reserve_sand_s` (wysokie) | M9–M13 | czeka |
+| `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
 | `nowicjusz` | `novice` | sensownie, ale z opóźnieniem i błędami | `delay_s` 2–6 s, `error_rate` | M12 | czeka |
 | `optymalizator` | `optimizer` | wszystkie `bot_param` zestrojone (`tuner.py`) – górna granica | pełny zestaw | M13 | czeka |
 
@@ -40,3 +40,21 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 - Bot nie resetuje drzewa (`reset_tree`) – do M13 (`optymalizator`).
 - Ograniczenie M3: boty budują 1 Maszynę (+ startowa) – Fifth Slot, Longer Queue, Careful Hands nic im nie dają (`m3-perki-wartosc`); przy M4–M5 `build_list` rośnie z ujściem walut.
 
+
+
+## Ekonomia od M4 (`economy`)
+
+`BotBase.economy_step()` (Mechanik) – runner woła po `step()`. Polityka = pole `economy` w `sim/boty/<profil>.json`, a gdy go brak – `BotBase.DEFAULT_ECONOMY` (`bloody`, `soulful`). Nadpisanie: `bot.economy` w wariancie (cały słownik) albo `parametry_bota: {economy: …}` dla całego scenariusza (bez zmiany etykiety; `{}` = bez Lady – regresje M2/M3).
+
+| Klucz | Co robi | Źródło |
+| --- | --- | --- |
+| `discount_below_sand_s`, `discount_blood_mult` | Upust, gdy piasek < próg i Krew ≥ cena × mnożnik | BotBase |
+| `ransom` | Okup jak najwcześniej | BotBase |
+| `scrapyard` | Złomowisko, gdy stać | BotBase |
+| `frenzy_min_blood`, `grace_min_souls` | Szał na pracującą Maszynę / Łaska przy Próbie | BotBase |
+| `crystals: [id]`, `insert: [id]` | kupno z oferty, kolejność wkładania | BotBase |
+| `keys: [cel]` | kolejność użycia Klucza | BotBase (+ start życia w `bot_strategy.gd`) |
+| `debug_keys: n` | n Kluczy na start życia (`debug_add_key`, wymaga `pozwol_debug: true`) – zastępuje Kartę KEY do M8 | `bot_strategy.gd` (Analityk) |
+| `sacrifice: [część]`, `sacrifice_below_sand_s` | Kaplica (gdy otwarta) w kolejności listy, gdy piasek < próg | `bot_strategy.gd` (Analityk) |
+
+Polityki pomiarowe M4 (scenariusze `m4/`): `domyslna` (DEFAULT_ECONOMY), `czas` = `{discount_below_sand_s: 60, discount_blood_mult: 2, ransom: true}` (obie waluty tylko na czas – porównanie stylów), `chciwy` = jak `czas`, ale `discount_blood_mult: 1`, `spam` = Upust zawsze, gdy stać (stres). Znane słabości DEFAULT_ECONOMY (Mechanik, informacyjnie): krwawy kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych 0,475), oba boty stawiają Złomowisko, choć w M4 Złom nie ma ujścia.

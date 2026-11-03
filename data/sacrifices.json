@@ -1,0 +1,90 @@
+{
+  "_howto": "Pokój Ofiary w Kaplicy (M4, Z5, mechaniki/08 §2.4). Logika: BackroomSystem.sacrifice(part) – raz na życie, Hourglass.add_sand(sand_s, źródło sacrifice) + efekt do końca życia (źródło sacrifice:<part>) + żeton kary (chip). UI: plakietka „przed → po” z body_part_sacrificed {before, after}. Teksty SACRIFICE_<PART>_NAME/PENALTY – Projektant perków. Liczby (sand_s, effect.value) to ścieżki do balance.json → backroom.sacrifice (--override działa, Q-090). Wartości ROBOCZE.",
+  "_schema": {
+    "part": "finger|ear|eye|hand",
+    "sand_s": "number|ścieżka balance.json (backroom.sacrifice.<part>.sand_s)",
+    "effect": {},
+    "chip": {},
+    "name_key": "string",
+    "penalty_key": "string",
+    "note": null
+  },
+  "parts": [
+    {
+      "part": "finger",
+      "sand_s": "backroom.sacrifice.finger.sand_s",
+      "effect": {
+        "type": "stat_mod",
+        "stat": "build_sand_mult",
+        "op": "layer",
+        "value": "backroom.sacrifice.finger.value"
+      },
+      "chip": {
+        "id": "sacrifice_finger",
+        "label_key": "SACRIFICE_FINGER_PENALTY",
+        "icon_id": "sacrifice_finger_32",
+        "kind": "bad"
+      },
+      "name_key": "SACRIFICE_FINGER_NAME",
+      "penalty_key": "SACRIFICE_FINGER_PENALTY",
+      "note": "Z5 · M4 §6 · piasek budowy ×1.25, mnożąco z Warsztatem (0.85 × 1.25) – op layer · zakres: tylko piasek budowy (decyzja autora 2026-11-03, Q-084b) · wartość 1.25 ROBOCZE"
+    },
+    {
+      "part": "ear",
+      "sand_s": "backroom.sacrifice.ear.sand_s",
+      "effect": {
+        "type": "stat_mod",
+        "stat": "streak_window_s",
+        "op": "mult",
+        "value": "backroom.sacrifice.ear.value"
+      },
+      "chip": {
+        "id": "sacrifice_ear",
+        "label_key": "SACRIFICE_EAR_PENALTY",
+        "icon_id": "sacrifice_ear_32",
+        "kind": "bad"
+      },
+      "name_key": "SACRIFICE_EAR_NAME",
+      "penalty_key": "SACRIFICE_EAR_PENALTY",
+      "note": "Z5 · D74 · okno Passy ×0.75 (8 → 6 s)"
+    },
+    {
+      "part": "eye",
+      "sand_s": "backroom.sacrifice.eye.sand_s",
+      "effect": {
+        "type": "stat_mod",
+        "stat": "souls_to_sand_mult",
+        "op": "mult",
+        "value": "backroom.sacrifice.eye.value"
+      },
+      "chip": {
+        "id": "sacrifice_eye",
+        "label_key": "SACRIFICE_EYE_PENALTY",
+        "icon_id": "sacrifice_eye_32",
+        "kind": "bad"
+      },
+      "name_key": "SACRIFICE_EYE_NAME",
+      "penalty_key": "SACRIFICE_EYE_PENALTY",
+      "note": "Z5 · M4 §2 ROBOCZE: Okup daje połowę spowolnienia (−2,5% zamiast −5%)"
+    },
+    {
+      "part": "hand",
+      "sand_s": "backroom.sacrifice.hand.sand_s",
+      "effect": {
+        "type": "stat_mod",
+        "stat": "helper_slots_start",
+        "op": "add",
+        "value": "backroom.sacrifice.hand.value"
+      },
+      "chip": {
+        "id": "sacrifice_hand",
+        "label_key": "SACRIFICE_HAND_PENALTY",
+        "icon_id": "sacrifice_hand_32",
+        "kind": "bad"
+      },
+      "name_key": "SACRIFICE_HAND_NAME",
+      "penalty_key": "SACRIFICE_HAND_PENALTY",
+      "note": "Z5 · −1 miejsce pomocnika (czytelnik M6)"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# M4 · stres Upustu (Q-082: „nieskończone życie” z Upustem; M4 §14 ryzyko C6). Bez kryształów tier I.
+nazwa: m4-upust-stres
+hipoteza: 'Upust nie daje nieskończonego życia: przy kupowaniu zawsze, gdy Krew ≥ cena (bez progu piasku), cena dochodzi do 100% Krwi po (1 −
+  0,10)/krok + 1 zakupach'
+kryterium: 0 żyć do max_ticks (20 min); liczba Upustów = sufit z kroku; sand_net_rate_60s_flow < 0
+typ: stres
+warianty:
+- _etykieta: spam-step05
+  bot.economy: &id001
+    discount_below_sand_s: 100000
+    discount_blood_mult: 1
+    ransom: true
+  floor.debug_crystal_tier1: false
+  counter.discount_step_pp: 0.05
+- _etykieta: spam-step15
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_step_pp: 0.15
+- _etykieta: spam-step20
+  bot.economy: *id001
+  floor.debug_crystal_tier1: false
+  counter.discount_step_pp: 0.2
+postacie:
+- condemned
+boty:
+- krwawy
+- pol-na-pol
+meta:
+  profil: nowe
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- sand_bought_s
+- counter_uses_by_item
+- counter_spend_by_item
+- blood_total
+- sand_net_rate_60s
+- sand_net_rate_60s_flow
+- actions_rejected
+kontrole:
+- nazwa: ŻYCIE DO MAX_TICKS (NIESKOŃCZONE)
+  metryka: life_length_s
+  zakres:
+  - 0
+  - 1190
+- nazwa: NIESKOŃCZONE ŻYCIE (W TEMPIE)
+  metryka: sand_net_rate_60s_flow
+  zakres:
+  - -99
+  - -0.001
+  wymagana: false
+cele:
+- life_length_s

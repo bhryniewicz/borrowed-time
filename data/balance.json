@@ -20,7 +20,7 @@
     "tick_display_hz": 4
   },
   "floor": {
-    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 340] wg makiety ScreenCellar (Q-048, Grafik)",
+    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 340] wg makiety ScreenCellar (Q-048, Grafik) · M4: debug_crystal_tier1 true – slot kryształu w Maszynie tier I tylko w buildzie debug (do M5; M4 §1 ROBOCZE, test pilnuje release)",
     "cols": 5,
     "rows": 3,
     "cell_w_px": 160,
@@ -29,7 +29,8 @@
       400,
       340
     ],
-    "slots_start": 4
+    "slots_start": 4,
+    "debug_crystal_tier1": true
   },
   "run": {
     "_note": "M3 (Q-056 p. 2) · zasoby życia na start: scrap_start 0 (D14, D62 – Analityk sprawdza 0 vs 6; wartość bez zmian). Ścieżka dla --override (stat scrap_start)",
@@ -100,8 +101,76 @@
   },
   "helpers": {},
   "trophies": {},
-  "backroom": {},
-  "counter": {},
+  "backroom": {
+    "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
+    "scrapyard_cost": {
+      "blood": 60,
+      "souls": 15
+    },
+    "scrapyard_amount": 5,
+    "scrapyard_every_s": 60,
+    "workshop_build_sand_mult": 0.85,
+    "key_slot_max_spots": 15,
+    "sacrifice": {
+      "_note": "Kaplica (Z5, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s=… / .value=…, Q-090). ROBOCZE: piasek 36/45/63/90 s; kary: palec piasek budowy ×1.25 (layer), ucho okno Passy ×0.75, oko Okup ×0.5, ręka −1 pomocnik",
+      "finger": {"sand_s": 36, "value": 1.25},
+      "ear": {"sand_s": 45, "value": 0.75},
+      "eye": {"sand_s": 63, "value": 0.5},
+      "hand": {"sand_s": 90, "value": -1}
+    }
+  },
+  "counter": {
+    "_note": "M4 · mechaniki/08 §2.5 · C6, Z6, M8, D24, D8c. Formuły cen w data/counter_items.json (ścieżki do tej sekcji – --override działa). ROBOCZE (Krew i Dusze 4.2): Upust 10% Krwi min 25 +20 pp/zakup (P-029, autor 2026-11-03), +0:15; Okup 25/50/100 Dusz, −5% tempa, cap −15% (stat ransom_cap); Danina 20% min 150 +10 pp, max 5, +2 lata (M9); Szał 40 Krwi ×1,5 przez 30 s; Łaska 40 Dusz +20 pkt przez 30 s (stała cena – Loaded Help poza MVP); Kwarc 75 Krwi, Granat 150 Dusz, oferta 2+2 co 300 s czasu życia (stoi w pauzie); najem 100 ×1,5^n (M6); Pieczęć 5 lat (D24), Zerwanie 12, Ostatnia Szansa 12 (M9)",
+    "restock_s": 300,
+    "offer_quartz": 2,
+    "offer_garnet": 2,
+    "ransom_cap": 0.15,
+    "ransom_step": 0.05,
+    "ransom_prices": [
+      25,
+      50,
+      100
+    ],
+    "discount_pct": 0.1,
+    "discount_min": 25,
+    "discount_step_pp": 0.2,
+    "discount_sand_s": 15,
+    "tribute_pct": 0.2,
+    "tribute_min": 150,
+    "tribute_step_pp": 0.1,
+    "tribute_max": 5,
+    "tribute_years": 2,
+    "frenzy_cost": 40,
+    "frenzy_mult": 1.5,
+    "frenzy_s": 30,
+    "grace_cost": 40,
+    "grace_pts": 20,
+    "grace_s": 30,
+    "quartz_cost": 75,
+    "garnet_cost": 150,
+    "hire_cost": 100,
+    "hire_growth": 1.5,
+    "seal_years": 5,
+    "break_shackle_years": 12,
+    "last_chance_years": 12
+  },
+  "crystals": {
+    "_note": "M4 · mechaniki/04 §2.3 · M7 (Maszyny v3 §5). Wartości czytają data/crystals/*.tres przez ścieżki (--override działa). ROBOCZE: Granat w Próbie 25% drugiej waluty (Krew i Dusze 2.2), Onyks w Próbie = dwa rzuty, lepszy = przeżycie (1 − (1 − p)², ucięte do trial_survive_cap – F9), Opal w Próbie ×2 do survivor_chance_cap; odbicie Onyksu nie ma progu (może zabić)",
+    "quartz_verdict_cycle": 0.6,
+    "quartz_penance_sand_s": 3,
+    "quartz_trial_pts": 10,
+    "garnet_loot_pct": 0.5,
+    "garnet_trial_other": 0.25,
+    "onyx_verdict_x3": 0.15,
+    "onyx_verdict_x3_mult": 3,
+    "onyx_verdict_backfire": 0.05,
+    "onyx_backfire_s": 10,
+    "onyx_penance_repeat": 0.25,
+    "onyx_trial_rolls": 2,
+    "opal_verdict_souls": 1,
+    "opal_penance_survivor": 15,
+    "opal_trial_survivor_mult": 2
+  },
   "schematics": {},
   "envelopes": {},
   "years": {},

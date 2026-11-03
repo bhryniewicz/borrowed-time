@@ -1,0 +1,24 @@
+{
+ "id": "icon_sacrifice_finger_mini",
+ "out": "assets/sprites/rooms/icon_sacrifice_finger_mini.png",
+ "note": "GRIDS.sacrificeFingerMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...VV...",
+   "..VbbV..",
+   "..VBBV..",
+   "..VffV..",
+   "..VBBV..",
+   "..VffV..",
+   "..VBbV..",
+   "...VV..."
+  ]
+ ]
+}

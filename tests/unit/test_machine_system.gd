@@ -94,6 +94,29 @@ func test_build_action_cost_in_list() -> void:
 	assert_almost_eq(Hourglass.sand_s(), 160.0, 0.001)
 
 
+func test_fresh_account_life1_zero_scrap_two_tier1_builds_sand_only() -> void:
+	# Recenzja M4 uwaga 2 (D14): swieze konto (Meta.reset w before_each), zycie 1 – 0 Zlomu na start,
+	# dwie budowy Maszyn tier I przez GameAPI placa wylacznie piaskiem.
+	assert_eq(Run.scrap, 0, "0 Zlomu na start swiezego konta")
+	for d: MachineDef in DB.all(&"machines"):
+		if d.tier == 1:
+			assert_eq(d.cost_scrap, 0, "tier I bez Zlomu (D14): %s" % d.id)
+	for id: StringName in [&"sand_cage", &"glass_walk"]:
+		var a := _find_action(&"build_machine", {"machine": String(id)})
+		assert_true(a["enabled"], "budowa %s dostepna bez Zlomu" % id)
+		assert_eq(a["cost"].keys(), ["sand_s"], "koszt %s tylko piasek" % id)
+		var s0 := Run.sand_ticks
+		var b0 := Run.blood
+		var so0 := Run.souls
+		var r := GameAPI.decide({"id": "build_machine", "params": {"machine": String(id)}})
+		assert_true(r["ok"])
+		assert_eq(s0 - Run.sand_ticks, DB.balance.s_to_ticks(float(a["cost"]["sand_s"])))
+		assert_eq(Run.blood, b0)
+		assert_eq(Run.souls, so0)
+		assert_eq(Run.scrap, 0)
+	assert_eq(Run.machines.instances.size(), 3, "startowa + 2 budowy")
+
+
 func test_state_cycle_idle_active_cooldown_idle() -> void:
 	var m := Run.machines.build(&"sand_cage", true)
 	Run.machines.place_victim(m, _medium())

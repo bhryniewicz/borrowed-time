@@ -1,8 +1,8 @@
 # 04 · Części i kryształy
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` M5–M8, S4–S7, Z3, P3, E1, E3, B2 (Maszyny), D14, D14b, D14c
+**Stan na:** 03.11.2026 · **Kamień:** M4 (zaimplementowane: M4 – logika; slot tier II+ i schematy M5) · **Kanon:** `../DECYZJE.md` M5–M8, S4–S7, Z3, P3, E1, E3, B2 (Maszyny), D14, D14b, D14c
 **Źródła:** Maszyny v3 §4–§5; Kolejka v3 §5, §7, §8; Krew i Dusze v3 2.5, 4.2, 4.3; Schematy §4, §7–§8; Koperty v2 §4, §6; Perki §4 (gałąź Maszyny).
-**Liczby robocze**, `data/parts/*.tres`, `data/crystals/*.tres`.
+**Liczby robocze** – `data/balance.json → crystals` (wartości efektów; `.tres` wskazują ścieżki), `data/parts/scrap.tres`, `data/crystals/*.tres`, `data/balance.json → counter` (oferta Lady), `backroom` (Złomowisko).
 
 ---
 
@@ -46,7 +46,7 @@ Tempo: krwawy run z Złomowiskiem od 2. minuty ma po 10 minutach ok. 40 Złomu �
 | --- | --- | --- | --- | --- | --- |
 | **Kwarc** | `quartz` | niepospolity | czas pracy **−40%** | każda ofiara oddaje **+3 s** piasku | **+10 pkt** szansy przeżycia |
 | **Granat** | `garnet` | rzadki | **+50% Krwi** | **+50% Dusz** | śmierć daje też Dusze, przeżycie też Krew (**25%** wyceny drugiej waluty) |
-| **Onyks** | `onyx` | epicki | **15%**: łup ×3; **5%**: odbicie (−10 s) | **25%**: ofiara zostaje na drugi cykl (drugi łup, bez wchodzenia nowej ofiary) | **dwa rzuty**, liczy się lepszy dla gracza (ROBOCZE: przeżycie) |
+| **Onyks** | `onyx` | epicki | **15%**: łup ×3; **5%**: odbicie (−10 s, **nie zabija** – próg `curse_floor_s` 0:05, D83) | **25%**: ofiara zostaje na drugi cykl (drugi łup, bez wchodzenia nowej ofiary) | **dwa rzuty**, liczy się lepszy dla gracza (ROBOCZE: przeżycie) |
 | **Opal** | `opal` | legendarny | każde zabójstwo daje też **1 Duszę** | **15%** szansy na Ocalonego (sumuje się z tierem) | szansa na Ocalonego **×2** (60% → 95% cap? – ROBOCZE: cap 95% jak szansa Próby) |
 
 - Procenty Granatu i Opalu liczone zgodnie z `02` 2.3 (Granat w sumie premii; Opal w Próbie mnoży `survivor_chance`).
@@ -75,7 +75,7 @@ Tempo: krwawy run z Złomowiskiem od 2. minuty ma po 10 minutach ok. 40 Złomu �
 | **Alembik** – zwykły Ocalony | 30% | 17% | 7% | 1% | 45% Dusze ×3; ok. 3:00 sączenia |
 | Alembik – Szczególny | – | 60% | 30% | 10% | |
 | Alembik – Niewinny | – | – | 70% | 30% | |
-| **Lada Demona** | 75 Krwi | 150 Dusz | – | – | oferta **2 szt.** (losowo Kwarc/Granat, ROBOCZE 60/40), odnawia się co **5:00** `life_time_s`; kupione nie wracają do odnowienia |
+| **Lada Demona** | 75 Krwi | 150 Dusz | – | – | oferta **2 Kwarc + 2 Granat** (`counter.offer_quartz`/`offer_garnet`, kamień M4, Q-084 d; ROBOCZE), odnawia się co **5:00** `life_time_s`; kupione nie wracają do odnowienia |
 | **Koperty** | Szara (rzadko, rz. 3), Popielata | Czerwona, Popielata, DD (rz. 4) | Czarna (rz. 5) | Czarna (rz. 6) | `10` |
 | **Perk Quartz Seed** (Maszyny III) | 1 na start | – | – | – | tylko do Maszyn |
 | Perki Kreślarza „Kryształ na start I–III” (Schematy §8) | – | – | – | – | **nieaktualne** – w Drzewie Blizn jest tylko Quartz Seed (B2); Schematy §8 zastąpione |
@@ -84,10 +84,23 @@ Tempo: krwawy run z Złomowiskiem od 2. minuty ma po 10 minutach ok. 40 Złomu �
 
 Przykład: gracz ma 1 Kwarc w 4. minucie. Opcja A: Kwarc do Żelaznej Panny (czas 10 → 6 s, +67% ofiar/min). Opcja B: Kwarc na schemat Kwasowej Kadzi (Seria 2, Krew ×2). Analityk sprawdza, czy obie opcje są wybierane (próg 80/20).
 
+### 2.7 Reguły dla kodu (M4)
+
+1. **Złom** = `Run.scrap` (`Run.earn/spend(&"scrap")`); start = stat `scrap_start` (0; Scrap Stash +6). Jedyna `PartDef`: `data/parts/scrap.tres` (`_validate`: id ≠ `scrap` = błąd – D14c).
+2. **Zapas kryształów**: `Run.crystals {id: n}` (ogólny – też schematy M5) i `Run.crystals_machines_only` (Quartz Seed, S4). `Run.add_crystal(id, n, source, machines_only)` → `crystal_gained`. Liczba w CRYSTALS = `Run.crystal_count(id)` (suma).
+3. **Slot**: `MachineSystem.crystal_slots(m)` = `MachineDef.crystal_slots` (tier II+: 1); tier I = 1 **tylko** gdy `OS.is_debug_build()` i `balance.json → floor.debug_crystal_tier1` (ROBOCZE do M5; w release tier I bez slotu).
+4. **Wkładanie** (`insert_crystal {machine, crystal}`): odmowy `no_machine` → `no_slot` → `occupied` → `no_crystal`; zdejmuje najpierw z zapasu `machines_only`; `inst.crystal = id` do końca życia (bez wyjmowania i wymiany). Bez pauzy.
+5. **Efekty** czytane w chwili użycia (kryształ = referencja do `CrystalDef`): `CrystalDef.value(rodzina Maszyny, efekt)` → liczba z `balance.json → crystals.*`. Typy efektów (kind `crystal` w `effects_catalog.json`): `cycle_mult`, `sand_per_victim_s`, `trial_points`, `loot_bonus_pct`, `cross_currency_pct`, `loot_x3_chance` + `loot_x3_mult`, `backfire_chance` + `backfire_s`, `repeat_cycle_chance`, `survive_rolls`, `souls_per_kill`, `survivor_points`, `survivor_mult`.
+6. **Wzory**: Kwarc Wyrok – `work_ticks × 0.6` (przy wejściu ofiary); Granat Wyrok/Pokuta – `+0.5` do **sumy premii** łupu (z Passą i Grzechem, `02` §2.3); Granat Próba – druga waluta = do 5(`wycena × 0.25`) (`crystal_souls` przy śmierci, `crystal_blood` przy przeżyciu); Onyks Wyrok – `Rng.roll(crystals, 0.15)` → łup do 5(× 3), osobno `roll(crystals, 0.05)` → `Hourglass.remove_sand(10 s, crystal:onyx)` (bez progu – może zabić); Onyks Pokuta – `roll(crystals, 0.25)` po cyklu → ta sama ofiara po przerwie wchodzi drugi raz (`placed_by: crystal`; drugi cykl nie losuje trzeciego); Onyks Próba – **p = min(1 − (1 − p)², trial_survive_cap)**, jeden rzut `trials` z tym p (UI = kod, F9); Opal Wyrok – `+1` Dusza za zabójstwo (`crystal:opal`); Opal Pokuta – `+15` pkt do szansy Ocalonego; Opal Próba – szansa Ocalonego × 2 przed `survivor_chance_cap`; Kwarc Pokuta – `Hourglass.add_sand(3 s, crystal:quartz)` za ocalenie (nie zabójstwo – poza limitem C3); Kwarc Próba – `+10` pkt w `trial_chance`.
+7. **Rozbiórka** z kryształem → `crystal_destroyed {cause: dismantle}`, potem `machine_dismantled {crystal_lost}`; kryształ nie wraca. Boosty Maszyny (Szał) zdjęte.
+8. **Losowość** kryształów: strumień `Rng` `crystals` (nie przesuwa `loot`/`trials`).
+9. **Oferta Lady**: `quartz` 2 + `garnet` 2 (`counter.offer_*`), odnowienie do pełna co `counter.restock_s` (300 s) czasu życia – licznik stoi w pauzie (Lada to pauza). ROBOCZE (liczby 2+2; Q-084 d – tak jak w kamieniu M4).
+
 ---
 
 ## 3. Przypadki brzegowe i interakcje
 
+- **Odbicie Onyksu przy małym piasku (D83, Q25 B):** odbicie podlega progowi `curse_floor_s` (0:05) jak przekleństwo (E2) – zabiera najwyżej do progu, przy piasku ≤ progu nic nie zabiera, **nie kończy życia**. Źródło w `sand_removed` zostaje `crystal:onyx`; `victim_died.backfire_s` = faktycznie zabrane sekundy. Kod: `ResolveSystem._crystal_on_kill` → `Hourglass.remove_sand(…, floor_ticks = curse_floor_s)`.
 - **Złomowisko a pauza:** produkcja stoi w pauzie (timer gry).
 - **Warsztat a pauza:** nie dotyczy – Warsztat niczego nie produkuje ani nie zużywa (D14b); zniżka −15% piasku działa przy każdym `BUILD` do końca życia (dawne `WAITING FOR SCRAP` nieaktualne).
 - **Rozbiórka Maszyny tier I:** nie ma części → zwrot 0 (D14).
@@ -95,7 +108,10 @@ Przykład: gracz ma 1 Kwarc w 4. minucie. Opcja A: Kwarc do Żelaznej Panny (cza
 - **Kruchy Kryształ a Quartz Seed:** jeśli jedyny kryształ to Kwarc z perka – też pęka przy włożeniu.
 - **Oferta Lady a Demon Pamięta:** 75 → 95 Krwi (×1,25, w górę do 5).
 - **Opal w Pokucie tier III:** 10% + 15% = 25% Ocalonego; Mercy Ledger +10 pkt → 35%.
-- **Opal w Próbie tier III:** 60% ×2 = 120% → cap **95%** (ROBOCZE).
+- **Opal w Próbie tier III:** 60% ×2 = 120% → cap `survivor_chance_cap` **90%** (M4: rejestr – twardy limit Ocalonego 0.9, nie 95% Próby).
+- **Onyks w Próbie przy wysokiej szansie (M4):** 1 − (1 − 0.95)² = 99,75% → ucięte do `trial_survive_cap` 95% (F9).
+- **Quartz Seed + Kwarc z Lady:** dwa zapasy; Maszyna bierze najpierw ten z perka (nie przyda się w schemacie).
+- **Kryształ w Maszynie tier I w release (M4):** brak slotu (`no_slot`) – akcja `insert_crystal` się nie pojawia.
 - **Granat w Próbie przy ofierze jednej waluty:** Zatwardziały ginie → 40 Krwi + 25% z 0 Dusz = 0; przeżyje → „nic” (Granat nie ratuje).
 - **Onyks w Wyroku ×3 i Seria 3:** rzut osobno dla każdej ofiary.
 - **Onyks w Pokucie, drugi cykl, a karta Krwawy Weksel (Pokuta stoi):** drugi cykl nie rusza, ofiara wychodzi normalnie.
@@ -120,6 +136,21 @@ Przykład: gracz ma 1 Kwarc w 4. minucie. Opcja A: Kwarc do Żelaznej Panny (cza
 ---
 
 ## 5. Dane i kod
+
+**Stan po M4 (kod):**
+
+| Element | Nazwa | Opis |
+| --- | --- | --- |
+| Klasy | `PartDef` (`id`, `name_key`, `desc_key`, `rarity` 1, `icon_id`); `CrystalDef` (`id`, `name_key`, `desc_key_by_family {rodzina: klucz}`, `rarity` 2–5, `effects {rodzina: [{effect, value}]}` – `value` liczba albo ścieżka `balance.json`, `icon_id`, `art_id`; `value()`, `has_effect()`, `effects_json()`, `_validate` – efekty z katalogu kind `crystal`, ścieżki istnieją, 3 rodziny) | `scripts/resources/` |
+| Dane | `data/parts/scrap.tres`; `data/crystals/{quartz,garnet,onyx,opal}.tres`; `balance.json → crystals.*` (`quartz_verdict_cycle` 0.6, `quartz_penance_sand_s` 3, `quartz_trial_pts` 10, `garnet_loot_pct` 0.5, `garnet_trial_other` 0.25, `onyx_verdict_x3` 0.15, `onyx_verdict_x3_mult` 3, `onyx_verdict_backfire` 0.05, `onyx_backfire_s` 10, `onyx_penance_repeat` 0.25, `onyx_trial_rolls` 2, `opal_verdict_souls` 1, `opal_penance_survivor` 15, `opal_trial_survivor_mult` 2), `floor.debug_crystal_tier1` | wszystko ROBOCZE |
+| Stan | `Run.scrap`, `Run.crystals`, `Run.crystals_machines_only`, `MachineInst.crystal`, `.repeat_victims`, `.repeating` | |
+| Metody | `Run.add_crystal`, `crystal_count`, `take_crystal_for_machine`; `MachineSystem.crystal_slots`, `can_insert`, `insert_crystal`, `crystal_value`; `ResolveSystem._crystal`, `_crystal_on_kill`, `_crystal_on_spare` | |
+| Efekty | `add_crystal_start` (Quartz Seed), `add_crystal` (Lada, karty) – `implemented`; 14 efektów kind `crystal` | `effects_catalog.json` |
+| Akcje | `insert_crystal {machine, crystal}`, `buy_counter {item: quartz|garnet}`, `build_room {room: scrapyard}`, `debug_add_crystals` (F9) | `API.md` §2 |
+| Zdarzenia | `crystal_gained`, `crystal_inserted`, `crystal_destroyed`, `room_produced`, `counter_restocked`; pola `crystal`, `onyx_x3`, `crystal_souls`, `backfire_s`, `crystal_blood`, `crystal_sand_s` w `victim_died`/`victim_spared` | `API.md` §3 |
+| Snapshot | `run.crystals`, `run.crystals_machines_only`, `run.machines[].crystal/crystal_slots/repeating`, `run.counter.offer/restock_left_s`, `run.backroom.rooms[scrapyard].produce` | `API.md` §4.1 |
+
+**Projekt sprzed M4 (nazwy z dokumentów źródłowych – kod używa tabeli wyżej):**
 
 | Element | Nazwa |
 | --- | --- |
@@ -155,7 +186,7 @@ Przykład: gracz ma 1 Kwarc w 4. minucie. Opcja A: Kwarc do Żelaznej Panny (cza
 | `crystal_value_by_family[crystal][family]` – zysk z kryształu na minutę | jedno pole dominuje > 3× nad resztą tej rzadkości |
 | `crystal_source_share` | Lada > 70% (Alembik bez sensu) |
 | `alembic_distribution` vs tabela | odchylenie > 2 pp na 10 000 |
-| `onyx_backfire_deaths` | > 5% śmierci w runach z Onyksem w Wyroku |
+| `onyx_backfire_deaths` | od D83 zawsze 0 (odbicie nie zabija) – alarm, gdy > 0; zamiast tego `backfire_s` przy piasku < 0:30 (odbicie „w alarmie”) |
 | `scrapyard_build_minute` | zestrojony bot zawsze przed 2:00 (obowiązkowy zakup) |
 
 ---
@@ -190,3 +221,14 @@ Przykład: gracz ma 1 Kwarc w 4. minucie. Opcja A: Kwarc do Żelaznej Panny (cza
 | Tabela Alembiku, kotły | P3 |
 | Kryształy w Kopertach | E1, E3 |
 | Perki Maszyn (Scrap Stash, Quartz Seed, Careful Hands) | B2 |
+
+## 10. Testy (M4)
+
+- [x] Kwarc w Klatce z Piaskiem: cykl 6 s → 3,6 s (`test_crystals.gd::test_quartz_verdict_cycle_60pct`)
+- [x] Kwarc Pokuta +3 s, Próba +10 pkt (popup = kod) (`test_quartz_penance_sand_3s`, `test_quartz_trial_plus10`)
+- [x] Granat +50% Krwi/Dusz, Próba 25% drugiej waluty, Zatwardziały → 0 (`test_garnet_*`)
+- [x] Onyks Pokuta – drugi cykl raz (`test_onyx_penance_repeat_cycle`); Wyrok ×3 i odbicie (wymuszone); odbicie nie zabija – próg `curse_floor_s` (`test_onyx_backfire_does_not_kill`, D83); Próba 1 − (1 − p)² z capem
+- [x] Opal: +1 Dusza, Pokuta +15 pkt (4000 rzutów), Próba ×2 (4000 rzutów)
+- [x] slot: release bez slotu tier I (`floor.debug_crystal_tier1 false` → `no_slot`, brak akcji), debug – `insert_crystal`, `occupied`
+- [x] rozbiórka niszczy kryształ (`crystal_destroyed`, `crystal_lost`), Quartz Seed tylko w zapasie `machines_only`
+- [x] statystyka 10 000: Onyks ×3 15% ± 1 pp, odbicie 5% ± 0,5 pp, Próba p 40% → 64% ± 1 pp (`tests/stats/test_onyx_rolls.gd`)

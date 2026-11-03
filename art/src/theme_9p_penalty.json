@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_penalty",
+ "out": "assets/theme/9p_penalty.png",
+ "note": "PenaltyBadge – plakietka kary w HUD (RoomsPanel): scab z obrysem void 2 (12×10 ×2) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "VVVVVVVV",
+   "VVVVVVVV",
+   "VVDDDDVV",
+   "VVDDDDVV",
+   "VVDDDDVV",
+   "VVDDDDVV",
+   "VVVVVVVV",
+   "VVVVVVVV"
+  ]
+ ]
+}

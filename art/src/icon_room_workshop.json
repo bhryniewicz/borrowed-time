@@ -1,0 +1,33 @@
+{
+ "id": "icon_room_workshop",
+ "out": "assets/sprites/rooms/icon_room_workshop.png",
+ "note": "GRIDS.roomWorkshop (16×16): Warsztat (kowadło) – ROOMS, okno Klucza OPEN · WORKSHOP, chip −15% SAND (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light"
+ },
+ "frames": [
+  [
+   "..........VVV...",
+   ".........VaaaV..",
+   "........VaBaAV..",
+   ".......VVaaAV...",
+   "......VFVVAV....",
+   ".....VFV.VV.....",
+   "....VFV.........",
+   "...VFV..........",
+   "..VVVVVVVVVVVVV.",
+   ".VBBBBBBBBBBBaV.",
+   ".VVaaaaaaaaaAV..",
+   "...VVaaaaaAVV...",
+   ".....VaaaAV.....",
+   "....VaaaaaAV....",
+   "...VAAAAAAAAV...",
+   "...VVVVVVVVVV..."
+  ]
+ ]
+}

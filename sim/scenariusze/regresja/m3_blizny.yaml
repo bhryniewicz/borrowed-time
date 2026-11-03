@@ -5,6 +5,7 @@ hipoteza: "Boty kupują perk do 3. życia, Blizny ≥ 0, perki działają od sta
 kryterium: "0 alarmów: kod 0, determinizm, 0 odrzuconych akcji, kontrole niżej"
 typ: regresja
 nadpisania: {}
+parametry_bota: { economy: {} }   # M4: bez Lady/Zaplecza/kryształów – regresja systemów M2/M3 (Lada: regresja/m4_lada)
 perki:
   - []
   - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed,
@@ -32,5 +33,5 @@ kontrole:
   - {nazwa: ŻYCIE KRWAWEGO POZA 185–260 S (BEZ PERKÓW), metryka: life_length_s, bot: krwawy, wariant: "perki=-", zycie: 1,
      zakres: [185, 260]}
   - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
-  - {nazwa: NIESKOŃCZONE ŻYCIE, metryka: sand_net_rate_60s, zakres: [-99, -0.001], wymagana: false}
+  - {nazwa: NIESKOŃCZONE ŻYCIE, metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001], wymagana: false}
 cele: [life_length_s]

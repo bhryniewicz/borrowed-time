@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/room_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hooks"
+name_key = "ROOM_HOOKS_NAME"
+desc_key = "ROOM_HOOKS_DESC"
+kind = &"start"
+upgrades = Array[Dictionary]([{"costs": [50, 100, 150], "currency": "blood", "id": "hooks"}])
+map_pos = Vector2(373, 152)
+art_idle = &"map_hooks"
+art_locked = &"map_hooks_locked"
+art_work = &"map_hooks_work"
+screen_id = &"hooks"
+screen_milestone = "M7"
+note = "Hakownia · Z1 · Haki M7 · ROBOCZE"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="SpriteFrames" path="res://assets/anim/machine/machine.tres" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/machine_key_box/machine_key_box.tres" id="2"]
@@ -13,9 +13,12 @@
 [ext_resource type="SpriteFrames" path="res://assets/anim/hourglass/hourglass.tres" id="11"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/hourglass_rain/hourglass_rain.tres" id="12"]
 [ext_resource type="SpriteFrames" path="res://assets/anim/scar_tree/scar_tree.tres" id="13"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/map/map.tres" id="14"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/crystal/crystal.tres" id="15"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/demon_counter/demon_counter.tres" id="16"]
 
 [node name="AnimProbe" type="Node2D"]
-editor_description = "Sprawdzenie pipeline'u animacji: machine, machine_key_box, machine_sand_cage, machine_glass_path, victim_light, victim_medium, victim_heavy, victim_innocent, gore_splash, cellar_chute_legs, hourglass, hourglass_rain, scar_tree ×3. Generowane: tools/art/anim.py probe. Nie w grze."
+editor_description = "Sprawdzenie pipeline'u animacji: machine, machine_key_box, machine_sand_cage, machine_glass_path, victim_light, victim_medium, victim_heavy, victim_innocent, gore_splash, cellar_chute_legs, hourglass, hourglass_rain, scar_tree, map, crystal, demon_counter ×3. Generowane: tools/art/anim.py probe. Nie w grze."
 
 [node name="machine_gear_16_ash" type="AnimatedSprite2D" parent="."]
 position = Vector2(64, 64)
@@ -410,7 +413,7 @@ autoplay = "carve"
 centered = false
 
 [node name="scar_tree_carve_flash_diamond17" type="AnimatedSprite2D" parent="."]
-position = Vector2(1555, 664)
+position = Vector2(1567, 664)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("13")
 animation = &"carve_flash_diamond17"
@@ -479,4 +482,116 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("13")
 animation = &"seam_burst_reduced"
 autoplay = "seam_burst_reduced"
+centered = false
+
+[node name="map_alembic_work" type="AnimatedSprite2D" parent="."]
+position = Vector2(1408, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"alembic_work"
+autoplay = "alembic_work"
+centered = false
+
+[node name="map_chapel_candles" type="AnimatedSprite2D" parent="."]
+position = Vector2(1600, 880)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"chapel_candles"
+autoplay = "chapel_candles"
+centered = false
+
+[node name="map_chapel_unlock" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"chapel_unlock"
+autoplay = "chapel_unlock"
+centered = false
+
+[node name="map_furnace_burn" type="AnimatedSprite2D" parent="."]
+position = Vector2(256, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"furnace_burn"
+autoplay = "furnace_burn"
+centered = false
+
+[node name="map_scrapyard_work" type="AnimatedSprite2D" parent="."]
+position = Vector2(448, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"scrapyard_work"
+autoplay = "scrapyard_work"
+centered = false
+
+[node name="map_workshop_unlock" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("14")
+animation = &"workshop_unlock"
+autoplay = "workshop_unlock"
+centered = false
+
+[node name="crystal_glint_garnet" type="AnimatedSprite2D" parent="."]
+position = Vector2(832, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("15")
+animation = &"glint_garnet"
+autoplay = "glint_garnet"
+centered = false
+
+[node name="crystal_glint_onyx" type="AnimatedSprite2D" parent="."]
+position = Vector2(919, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("15")
+animation = &"glint_onyx"
+autoplay = "glint_onyx"
+centered = false
+
+[node name="crystal_glint_opal" type="AnimatedSprite2D" parent="."]
+position = Vector2(1006, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("15")
+animation = &"glint_opal"
+autoplay = "glint_opal"
+centered = false
+
+[node name="crystal_glint_quartz" type="AnimatedSprite2D" parent="."]
+position = Vector2(1093, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("15")
+animation = &"glint_quartz"
+autoplay = "glint_quartz"
+centered = false
+
+[node name="demon_counter_idle" type="AnimatedSprite2D" parent="."]
+position = Vector2(1180, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("16")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="demon_counter_look_left" type="AnimatedSprite2D" parent="."]
+position = Vector2(1450, 1096)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("16")
+animation = &"look_left"
+autoplay = "look_left"
+centered = false
+
+[node name="demon_counter_look_right" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 1387)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("16")
+animation = &"look_right"
+autoplay = "look_right"
+centered = false
+
+[node name="demon_counter_pleased" type="AnimatedSprite2D" parent="."]
+position = Vector2(334, 1387)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("16")
+animation = &"pleased"
+autoplay = "pleased"
 centered = false

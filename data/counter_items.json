@@ -1,0 +1,263 @@
+{
+  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada).",
+  "_schema": {
+    "id": "string",
+    "section": "blood|souls|years",
+    "currency": "blood|souls|years",
+    "price": {},
+    "effect": {},
+    "milestone": "string",
+    "name_key": "string",
+    "desc_key": "string",
+    "say_key": "string",
+    "icon_id": "string",
+    "limit": null,
+    "offer": null,
+    "target": null,
+    "chip": null
+  },
+  "items": [
+    {
+      "id": "discount",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "percent_of_blood",
+        "pct": "counter.discount_pct",
+        "min": "counter.discount_min",
+        "step_pp": "counter.discount_step_pp"
+      },
+      "effect": {
+        "type": "add_sand_instant",
+        "value": "counter.discount_sand_s"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_DISCOUNT_NAME",
+      "desc_key": "COUNTER_DISCOUNT_DESC",
+      "say_key": "COUNTER_DISCOUNT_SAY",
+      "icon_id": "counter_discount"
+    },
+    {
+      "id": "tribute",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "percent_of_blood",
+        "pct": "counter.tribute_pct",
+        "min": "counter.tribute_min",
+        "step_pp": "counter.tribute_step_pp"
+      },
+      "limit": "counter.tribute_max",
+      "effect": {
+        "type": "add_years",
+        "value": "counter.tribute_years"
+      },
+      "milestone": "M9",
+      "name_key": "COUNTER_TRIBUTE_NAME",
+      "desc_key": "COUNTER_TRIBUTE_DESC",
+      "say_key": "COUNTER_TRIBUTE_SAY",
+      "icon_id": "counter_tribute"
+    },
+    {
+      "id": "frenzy",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.frenzy_cost"
+      },
+      "target": "machine",
+      "effect": {
+        "type": "machine_boost_timed",
+        "boost": "frenzy",
+        "value": "counter.frenzy_mult",
+        "duration_s": "counter.frenzy_s"
+      },
+      "chip": {
+        "id": "frenzy",
+        "label_key": "CHIP_FRENZY",
+        "icon_id": "chip_frenzy",
+        "kind": "good"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_FRENZY_NAME",
+      "desc_key": "COUNTER_FRENZY_DESC",
+      "say_key": "COUNTER_FRENZY_SAY",
+      "icon_id": "counter_frenzy"
+    },
+    {
+      "id": "quartz",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.quartz_cost"
+      },
+      "offer": "quartz",
+      "effect": {
+        "type": "add_crystal",
+        "crystal": "quartz",
+        "count": 1
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_QUARTZ_NAME",
+      "desc_key": "COUNTER_QUARTZ_DESC",
+      "say_key": "COUNTER_QUARTZ_SAY",
+      "icon_id": "counter_quartz"
+    },
+    {
+      "id": "hire_executioner",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "growth",
+        "base": "counter.hire_cost",
+        "mult": "counter.hire_growth"
+      },
+      "effect": {
+        "type": "hire_helper",
+        "class": "executioner"
+      },
+      "milestone": "M6",
+      "name_key": "COUNTER_HIRE_EXECUTIONER_NAME",
+      "desc_key": "COUNTER_HIRE_EXECUTIONER_DESC",
+      "say_key": "COUNTER_HIRE_EXECUTIONER_SAY",
+      "icon_id": "counter_hire_executioner"
+    },
+    {
+      "id": "ransom",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "list",
+        "values": "counter.ransom_prices"
+      },
+      "effect": {
+        "type": "ransom_step"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_RANSOM_NAME",
+      "desc_key": "COUNTER_RANSOM_DESC",
+      "say_key": "COUNTER_RANSOM_SAY",
+      "icon_id": "counter_ransom"
+    },
+    {
+      "id": "grace",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.grace_cost"
+      },
+      "effect": {
+        "type": "timed_stat_mod",
+        "stat": "trial_survive_add",
+        "op": "add",
+        "value": "counter.grace_pts",
+        "duration_s": "counter.grace_s"
+      },
+      "chip": {
+        "id": "grace",
+        "label_key": "CHIP_GRACE",
+        "icon_id": "chip_grace",
+        "kind": "good"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_GRACE_NAME",
+      "desc_key": "COUNTER_GRACE_DESC",
+      "say_key": "COUNTER_GRACE_SAY",
+      "icon_id": "counter_grace"
+    },
+    {
+      "id": "garnet",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.garnet_cost"
+      },
+      "offer": "garnet",
+      "effect": {
+        "type": "add_crystal",
+        "crystal": "garnet",
+        "count": 1
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_GARNET_NAME",
+      "desc_key": "COUNTER_GARNET_DESC",
+      "say_key": "COUNTER_GARNET_SAY",
+      "icon_id": "counter_garnet"
+    },
+    {
+      "id": "hire_confessor",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "growth",
+        "base": "counter.hire_cost",
+        "mult": "counter.hire_growth"
+      },
+      "effect": {
+        "type": "hire_helper",
+        "class": "confessor"
+      },
+      "milestone": "M6",
+      "name_key": "COUNTER_HIRE_CONFESSOR_NAME",
+      "desc_key": "COUNTER_HIRE_CONFESSOR_DESC",
+      "say_key": "COUNTER_HIRE_CONFESSOR_SAY",
+      "icon_id": "counter_hire_confessor"
+    },
+    {
+      "id": "seal",
+      "section": "years",
+      "currency": "years",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.seal_years"
+      },
+      "effect": {
+        "type": "seal_shackle"
+      },
+      "milestone": "M9",
+      "name_key": "COUNTER_SEAL_NAME",
+      "desc_key": "COUNTER_SEAL_DESC",
+      "say_key": "COUNTER_SEAL_SAY",
+      "icon_id": "counter_seal"
+    },
+    {
+      "id": "break_shackle",
+      "section": "years",
+      "currency": "years",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.break_shackle_years"
+      },
+      "effect": {
+        "type": "break_shackle"
+      },
+      "milestone": "M9",
+      "name_key": "COUNTER_BREAK_SHACKLE_NAME",
+      "desc_key": "COUNTER_BREAK_SHACKLE_DESC",
+      "say_key": "COUNTER_BREAK_SHACKLE_SAY",
+      "icon_id": "counter_break_shackle"
+    },
+    {
+      "id": "last_chance",
+      "section": "years",
+      "currency": "years",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.last_chance_years"
+      },
+      "limit": 1,
+      "effect": {
+        "type": "last_chance_arm"
+      },
+      "milestone": "M9",
+      "name_key": "COUNTER_LAST_CHANCE_NAME",
+      "desc_key": "COUNTER_LAST_CHANCE_DESC",
+      "say_key": "COUNTER_LAST_CHANCE_SAY",
+      "icon_id": "counter_last_chance"
+    }
+  ]
+}

@@ -27,6 +27,17 @@ const SCREEN_LIFE_SUMMARY: StringName = &"life_summary"
 const SCREEN_SCAR_TREE: StringName = &"scar_tree"
 const KIND_META: StringName = &"meta"
 const WHY_NO_PERKS: StringName = &"no_perks"
+## M4: Lada (pauza counter), Zaplecze (czas plynie), krysztaly. Akcje kind counter/crystal/backroom widza boty.
+const KIND_COUNTER: StringName = &"counter"
+const KIND_CRYSTAL: StringName = &"crystal"
+const KIND_BACKROOM: StringName = &"backroom"
+const SCREEN_COUNTER: StringName = &"counter"
+const SCREEN_BACKROOM: StringName = &"backroom"
+## Ekrany zycia z pauza (akcja open_* robi push_pause, close_screen – pop_pause). Zaplecze i pomieszczenia: bez pauzy.
+const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter"]
+const WHY_NO_BACKROOM: StringName = &"no_backroom"
+const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
+const WHY_ROOM_CLOSED: StringName = &"room_closed"
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -135,8 +146,11 @@ func available_actions() -> Array[Dictionary]:
 	out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
 	out.append(_action(&"debug_add_scars", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.scars_step", 0))}, {},
 		debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
+	out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
+	out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 	if alive and Run.machines != null:
 		_floor_actions(out)
+		_m4_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -198,6 +212,77 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			out.append(a3)
 
 
+## M4: Lada (open_counter, buy_counter per pozycja; Szal – per Maszyna), Zaplecze (open_backroom, open_room,
+## build_room, use_key per cel, sacrifice per czesc), krysztaly (insert_crystal per Maszyna ze slotem × krysztal
+## w zapasie; tylko pary z wolnym slotem i zapasem – jak place_victim).
+func _m4_actions(out: Array[Dictionary]) -> void:
+	var open := Run.screen() != &""
+	out.append(_action(&"open_counter", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
+		"ACTION_OPEN_COUNTER"))
+	out.append(_action(&"open_backroom", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
+		"ACTION_OPEN_BACKROOM"))
+	var in_backroom := Run.screen() == SCREEN_BACKROOM
+	for res: Resource in DB.all(&"rooms"):
+		var rd := res as RoomDef
+		if rd == null:
+			continue
+		var why: StringName = &""
+		if not in_backroom:
+			why = WHY_NO_BACKROOM
+		elif rd.screen_id == &"":
+			why = WHY_NO_ROOM_SCREEN
+		elif not Run.backroom.is_open(rd.id):
+			why = WHY_ROOM_CLOSED
+		elif rd.screen_milestone != "M4":
+			why = CounterSystem.WHY_NOT_YET
+		var ar := _action(&"open_room", KIND_SCREEN, {"room": String(rd.id)}, {}, why == &"", why, "ACTION_OPEN_ROOM")
+		ar["preview"] = {"screen": String(rd.screen_id), "milestone": rd.screen_milestone}
+		out.append(ar)
+		if rd.kind == BackroomSystem.KIND_BUILD:
+			var cb := Run.backroom.can_build(rd.id)
+			out.append(_action(&"build_room", KIND_BACKROOM, {"room": String(rd.id)}, Run.backroom.build_cost(rd),
+				bool(cb["ok"]), cb["why"], "ACTION_BUILD_ROOM"))
+	for t in Run.backroom.key_targets():
+		var ck := Run.backroom.can_use_key(t)
+		out.append(_action(&"use_key", KIND_BACKROOM, {"target": String(t)}, {"keys": 1}, bool(ck["ok"]), ck["why"],
+			"ACTION_USE_KEY"))
+	for sp: Variant in DB.sacrifices:
+		var part := StringName(str((sp as Dictionary).get("part", "")))
+		var cs := Run.backroom.can_sacrifice(part)
+		var a := _action(&"sacrifice", KIND_BACKROOM, {"part": String(part)}, {}, bool(cs["ok"]), cs["why"],
+			"ACTION_SACRIFICE")
+		a["preview"] = {"sand_s": DB.balance.resolve_num((sp as Dictionary).get("sand_s", 0))}
+		out.append(a)
+	for it: Variant in DB.counter_items:
+		var item := StringName(str((it as Dictionary).get("id", "")))
+		var cur := str((it as Dictionary).get("currency", ""))
+		var price := Run.counter.price(item)
+		var cost := {cur: price} if price >= 0 else {}
+		if StringName(str((it as Dictionary).get("target", ""))) == CounterSystem.TARGET_MACHINE \
+				and not Run.machines.instances.is_empty():
+			for m in Run.machines.instances:
+				var cm := Run.counter.can_buy(item, {"machine": m.id})
+				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id}, cost,
+					bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
+			continue
+		var c := Run.counter.can_buy(item)
+		out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item)}, cost, bool(c["ok"]), c["why"],
+			"ACTION_BUY_COUNTER"))
+	var stock: Array[StringName] = []
+	for res2: Resource in DB.all(&"crystals"):
+		if Run.crystal_count(res2.get(&"id")) > 0:
+			stock.append(res2.get(&"id"))
+	for m2 in Run.machines.instances:
+		if Run.machines.crystal_slots(m2) <= 0 or m2.crystal != &"":
+			continue
+		for cid in stock:
+			var ai := _action(&"insert_crystal", KIND_CRYSTAL, {"machine": m2.id, "crystal": String(cid)},
+				{"crystal": String(cid)}, true, &"", "ACTION_INSERT_CRYSTAL")
+			var cdef := DB.crystal(cid) as CrystalDef
+			ai["preview"] = {"family": String(m2.family), "effects": cdef.effects_json(m2.family)}
+			out.append(ai)
+
+
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
 func decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
@@ -257,16 +342,38 @@ func decide(action: Dictionary) -> Dictionary:
 			result = ScarTreeSystem.reset()
 			result["scars"] = Meta.scars
 		&"open_build":
-			Run.screens.append(SCREEN_BUILD)
-			Hourglass.push_pause(SCREEN_BUILD)
-			var focus := str(params.get("machine", ""))
-			EventBus.emit(&"screen_opened", {"id": String(SCREEN_BUILD), "machine": focus})
-			result = {"screen": String(SCREEN_BUILD)}
+			result = _open_screen(SCREEN_BUILD, str(params.get("machine", "")))
+		&"open_counter":
+			result = _open_screen(SCREEN_COUNTER, "")
+		&"open_backroom":
+			result = _open_screen(SCREEN_BACKROOM, "")
+		&"open_room":
+			result = _open_screen(StringName(str(listed["params"]["room"])), "")
 		&"close_screen":
 			var top: StringName = Run.screens.pop_back()
-			Hourglass.pop_pause(top)
+			if PAUSING_SCREENS.has(top):
+				Hourglass.pop_pause(top)
 			EventBus.emit(&"screen_closed", {"id": String(top)})
 			result = {"screen": String(top)}
+		&"buy_counter":
+			var bp: Dictionary = listed["params"]
+			result = Run.counter.buy(StringName(str(bp["item"])), bp)
+		&"insert_crystal":
+			result = Run.machines.insert_crystal(int(listed["params"]["machine"]),
+				StringName(str(listed["params"]["crystal"])))
+		&"build_room":
+			result = Run.backroom.build(StringName(str(listed["params"]["room"])))
+		&"use_key":
+			result = Run.backroom.use_key(StringName(str(listed["params"]["target"])))
+		&"sacrifice":
+			result = Run.backroom.sacrifice(StringName(str(listed["params"]["part"])))
+		&"debug_add_key":
+			Run.add_keys(1, &"debug")
+			result = {"keys": Run.keys}
+		&"debug_add_crystals":
+			for res: Resource in DB.all(&"crystals"):
+				Run.add_crystal(res.get(&"id"), 1, &"debug")
+			result = {"crystals": Run.crystals.duplicate()}
 		&"build_machine":
 			var m := Run.machines.build(StringName(str(listed["params"]["machine"])))
 			result = {"machine": m.id if m != null else -1}
@@ -275,6 +382,15 @@ func decide(action: Dictionary) -> Dictionary:
 		&"place_victim":
 			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
 	return {"ok": true, "reason": "", "result": result}
+
+
+## Otwiera ekran zycia (stos Run.screens): pauza tylko dla PAUSING_SCREENS (build, counter) -> screen_opened.
+func _open_screen(id: StringName, focus: String) -> Dictionary:
+	Run.screens.append(id)
+	if PAUSING_SCREENS.has(id):
+		Hourglass.push_pause(id)
+	EventBus.emit(&"screen_opened", {"id": String(id), "machine": focus})
+	return {"screen": String(id)}
 
 
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
@@ -325,6 +441,7 @@ func _settle() -> Dictionary:
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
 		"perks": Meta.perks_owned.map(func(p: StringName) -> String: return String(p)),
 	}
+	_settle_m4(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)
@@ -336,6 +453,41 @@ func _settle() -> Dictionary:
 	EventBus.emit(&"life_settled", summary.duplicate(true))
 	EventBus.flush()
 	return summary
+
+
+## M4: pola podsumowania dla Analityka (Lada, Zaplecze, krysztaly) – API.md §4.5.
+func _settle_m4(summary: Dictionary) -> void:
+	if Run.counter != null:
+		summary["counter_spent"] = Run.counter.spent.duplicate()
+		var uses := {}
+		for k: Variant in Run.counter.uses:
+			uses[String(k)] = int(Run.counter.uses[k])
+		summary["counter_uses"] = uses
+		summary["ransom_level"] = Run.counter.ransom_level
+		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
+	if Run.backroom != null:
+		summary["keys_used"] = Run.backroom.keys_used.duplicate()
+		summary["keys_left"] = Run.keys
+		summary["sacrificed"] = Run.backroom.sacrificed.map(func(x: Dictionary) -> String: return str(x["part"]))
+		var built_at: float = -1.0
+		if Run.backroom.opened_at.has(&"scrapyard"):
+			built_at = DB.balance.ticks_to_s(int(Run.backroom.opened_at[&"scrapyard"]))
+		summary["scrapyard_built_at_s"] = built_at
+		summary["rooms_open"] = Run.backroom.rooms.keys().filter(func(r: StringName) -> bool:
+			return Run.backroom.is_open(r) and (DB.room(r) as RoomDef).kind != BackroomSystem.KIND_START).map(
+				func(r: StringName) -> String: return String(r))
+	var unused := 0
+	for c: Variant in Run.crystals:
+		unused += int(Run.crystals[c])
+	for c2: Variant in Run.crystals_machines_only:
+		unused += int(Run.crystals_machines_only[c2])
+	summary["crystals_unused"] = unused
+	var inserted := {}
+	if Run.machines != null:
+		for m in Run.machines.instances:
+			if m.crystal != &"":
+				inserted[String(m.crystal)] = int(inserted.get(String(m.crystal), 0)) + 1
+	summary["crystals_inserted"] = inserted
 
 
 func _action(

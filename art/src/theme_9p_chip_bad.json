@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_chip_bad",
+ "out": "assets/theme/9p_chip_bad.png",
+ "note": "EffectChip zły (.bt-chip--bad): void, ink 3, wewn. alarm 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKRRRRRRKKK",
+   "KKKRRRRRRKKK",
+   "KKKRRVVRRKKK",
+   "KKKRRVVRRKKK",
+   "KKKRRRRRRKKK",
+   "KKKRRRRRRKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

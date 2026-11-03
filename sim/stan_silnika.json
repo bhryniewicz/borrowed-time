@@ -1,643 +1,829 @@
 {
-  "milestone": "M3",
-  "phase": 1,
-  "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
-  "runner_args": [
-    "--allow-debug",
-    "--bot",
-    "--bot-seed",
-    "--character",
-    "--circle",
-    "--lives",
-    "--log-events",
-    "--max-ticks",
-    "--meta",
-    "--override",
-    "--override-def",
-    "--overrides",
-    "--seed",
-    "--sim",
-    "--verbose"
+ "milestone": "M4",
+ "phase": 1,
+ "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
+ "runner_args": [
+  "--allow-debug",
+  "--bot",
+  "--bot-seed",
+  "--character",
+  "--circle",
+  "--lives",
+  "--log-events",
+  "--max-ticks",
+  "--meta",
+  "--override",
+  "--override-def",
+  "--overrides",
+  "--seed",
+  "--sim",
+  "--verbose"
+ ],
+ "log_format": {
+  "t": "tick",
+  "sand": "sand_ticks",
+  "life": "life",
+  "seed": "seed",
+  "e": "event",
+  "p": "payload"
+ },
+ "bots_working": [
+  "balanced",
+  "bloody",
+  "cautious",
+  "duszny",
+  "idle",
+  "krwawy",
+  "ostrozny",
+  "pol-na-pol",
+  "proba",
+  "random",
+  "soulful",
+  "trial"
+ ],
+ "metrics": [
+  "actions_rejected",
+  "alarm_before_sand_out",
+  "alarm_count",
+  "alarm_time_s",
+  "blood_per_min",
+  "blood_share",
+  "blood_spent",
+  "blood_time_share",
+  "blood_total",
+  "blood_unspent_share",
+  "bonus_by_id",
+  "bonus_share",
+  "boosts_started",
+  "build_sand_s",
+  "chute_full_s",
+  "chute_full_share",
+  "counter_spend_by_item",
+  "counter_uses_by_item",
+  "crystals_gained",
+  "crystals_inserted_by_kind",
+  "crystals_unused_at_death",
+  "crystals_unused_share",
+  "currency_by_source",
+  "effect_triggers",
+  "events_total",
+  "first_purchase_life",
+  "idle_share",
+  "income_per_machine_min",
+  "key_target_share",
+  "keys_used",
+  "kill_bonus_capped",
+  "kill_bonus_s",
+  "kills",
+  "life_length_s",
+  "life_length_ticks",
+  "life_time_s",
+  "life_vs_start_sand_s",
+  "lives_ok",
+  "lives_without_purchase",
+  "loot_by_family",
+  "loot_per_min",
+  "loot_total",
+  "machine_idle_share",
+  "machines_built",
+  "machines_built_by_def",
+  "nothing_rate",
+  "pause_time_s",
+  "pause_total_s",
+  "perk_sand_s",
+  "perks_after",
+  "perks_bought_per_life",
+  "perks_final",
+  "perks_owned_start",
+  "power_jump",
+  "ransom_level_at_death",
+  "ransom_saved_s",
+  "rescues_per_life",
+  "sacrifice_sand_s",
+  "sacrifices_used",
+  "sand_added_by_source",
+  "sand_bought_s",
+  "sand_changed_per_s",
+  "sand_net_rate_60s",
+  "sand_net_rate_60s_flow",
+  "sand_removed_by_source",
+  "scars_bonus",
+  "scars_found",
+  "scars_left",
+  "scars_per_life",
+  "scars_per_min",
+  "scars_sum",
+  "scars_time",
+  "scrap_produced",
+  "scrap_spent",
+  "scrapyard_built_at_s",
+  "sin_match_rate",
+  "souls_per_min",
+  "souls_total",
+  "souls_unspent_share",
+  "spared",
+  "start_sand_s",
+  "streak_breaks",
+  "streak_cap_share",
+  "streak_kill_ge2_share",
+  "streak_level_mean_kill",
+  "streak_max",
+  "streak_time_share",
+  "survivors",
+  "time_bought_s",
+  "time_bought_share",
+  "trial_count",
+  "trial_p_mean",
+  "trial_p_sum",
+  "trial_survive_rate",
+  "trial_survived",
+  "trophies",
+  "tutorial_flags_seen",
+  "tutorial_repeats",
+  "victim_wait_s_mean",
+  "victims_arrived",
+  "victims_per_min",
+  "victims_processed",
+  "waves_fallen",
+  "weight_count",
+  "workshop_sand_saved_s",
+  "wrong_currency_count",
+  "wrong_currency_share"
+ ],
+ "regression": [
+  "sim/scenariusze/regresja/m0_pusty.yaml",
+  "sim/scenariusze/regresja/m1_klepsydra.yaml",
+  "sim/scenariusze/regresja/m2_posadzka.yaml",
+  "sim/scenariusze/regresja/m3_blizny.yaml",
+  "sim/scenariusze/regresja/m3_profile.yaml",
+  "sim/scenariusze/regresja/m4_lada.yaml"
+ ],
+ "last_regression": {
+  "date": "2026-11-03",
+  "commit": "f4e6793 + niezacommitowany M4 (gałąź m04-krysztaly)",
+  "result": [
+   "sim/wyniki/2026-11-03-m0-pusty/",
+   "sim/wyniki/2026-11-03-m1-klepsydra/",
+   "sim/wyniki/2026-11-03-m2-posadzka/",
+   "sim/wyniki/2026-11-03-m3-blizny/",
+   "sim/wyniki/2026-11-03-m3-profile-pozne/",
+   "sim/wyniki/2026-11-03-m4-lada/"
   ],
-  "log_format": {
-    "t": "tick",
-    "sand": "sand_ticks",
-    "life": "life",
-    "seed": "seed",
-    "e": "event",
-    "p": "payload"
+  "verdict": "PRZECHODZI",
+  "alarms": 0,
+  "note": "m2/m3 z `parametry_bota: {economy: {}}` (bez Lady – izolacja systemów M2/M3): wyniki = m3-final (pula Krwi krwawego 0,82, zła waluta 3,7%). Kontrola nieskończonego życia na sand_net_rate_60s_flow (bez paczek Upustu/Kaplicy). m4_lada: 4 boty × 10 seedów, determinizm 40 par."
+ },
+ "baseline": {
+  "m0-pusty": {
+   "note": "od M2 bot losowy wydaje piasek na budowę (7 budów ≈ 130 s) – życie 54–98 s",
+   "life_length_ticks_median": 1680,
+   "life_length_ticks_range": [
+    1080,
+    1960
+   ],
+   "events_total_median": 533,
+   "actions_rejected": 0
   },
-  "bots_working": [
-    "balanced",
-    "bloody",
-    "duszny",
-    "idle",
-    "krwawy",
-    "pol-na-pol",
-    "proba",
-    "random",
-    "soulful",
-    "trial"
-  ],
-  "metrics": [
-    "actions_rejected",
-    "alarm_before_sand_out",
-    "alarm_count",
-    "alarm_time_s",
-    "blood_per_min",
-    "blood_share",
-    "blood_total",
-    "bonus_by_id",
-    "bonus_share",
-    "build_sand_s",
-    "chute_full_s",
-    "chute_full_share",
-    "currency_by_source",
-    "effect_triggers",
-    "events_total",
-    "first_purchase_life",
-    "idle_share",
-    "income_per_machine_min",
-    "kill_bonus_capped",
-    "kill_bonus_s",
-    "kills",
-    "life_length_s",
-    "life_length_ticks",
-    "life_time_s",
-    "life_vs_start_sand_s",
-    "lives_ok",
-    "lives_without_purchase",
-    "loot_by_family",
-    "loot_per_min",
-    "loot_total",
-    "machine_idle_share",
-    "machines_built",
-    "machines_built_by_def",
-    "nothing_rate",
-    "pause_time_s",
-    "pause_total_s",
-    "perk_sand_s",
-    "perks_after",
-    "perks_bought_per_life",
-    "perks_final",
-    "perks_owned_start",
-    "power_jump",
-    "rescues_per_life",
-    "sand_added_by_source",
-    "sand_changed_per_s",
-    "sand_net_rate_60s",
-    "sand_removed_by_source",
-    "scars_bonus",
-    "scars_found",
-    "scars_left",
-    "scars_per_life",
-    "scars_per_min",
-    "scars_sum",
-    "scars_time",
-    "sin_match_rate",
-    "souls_per_min",
-    "souls_total",
-    "spared",
-    "start_sand_s",
-    "streak_breaks",
-    "streak_cap_share",
-    "streak_kill_ge2_share",
-    "streak_level_mean_kill",
-    "streak_max",
-    "streak_time_share",
-    "survivors",
-    "trial_count",
-    "trial_p_mean",
-    "trial_p_sum",
-    "trial_survive_rate",
-    "trial_survived",
-    "trophies",
-    "tutorial_flags_seen",
-    "tutorial_repeats",
-    "victim_wait_s_mean",
-    "victims_arrived",
-    "victims_per_min",
-    "victims_processed",
-    "waves_fallen",
-    "weight_count",
-    "wrong_currency_count",
-    "wrong_currency_share"
-  ],
-  "regression": [
-    "sim/scenariusze/regresja/m0_pusty.yaml",
-    "sim/scenariusze/regresja/m1_klepsydra.yaml",
-    "sim/scenariusze/regresja/m2_posadzka.yaml",
-    "sim/scenariusze/regresja/m3_blizny.yaml",
-    "sim/scenariusze/regresja/m3_profile.yaml"
-  ],
-  "last_regression": {
-    "date": "2026-11-02",
-    "commit": "34ac347 + niezacommitowany M3 (gałąź m03-blizny) + D66 + P-025/P-026/P-027 + Q-077/Q-078 + quick_recruit",
-    "result": [
-      "sim/wyniki/2026-11-02-5-m0-pusty/",
-      "sim/wyniki/2026-11-02-4-m1-klepsydra/",
-      "sim/wyniki/2026-11-02-5-m2-posadzka/",
-      "sim/wyniki/2026-11-02-2-m3-blizny/",
-      "sim/wyniki/2026-11-02-2-m3-profile-pozne/"
+  "perf_idle_24000_ticks_s": 0.24,
+  "m1-klepsydra": {
+   "sessions": 5,
+   "lives_per_session": 3,
+   "life_length_s": [
+    180,
+    180
+   ],
+   "life_time_s": 180,
+   "life_vs_start_sand_s": 0,
+   "pause_total_s": 0,
+   "alarm_count": 1,
+   "alarm_time_s": 29.95,
+   "sand_changed_per_s": 4.0,
+   "sand_added_total_s": 0,
+   "sand_net_rate_60s": -1.0,
+   "events_total_median": 783,
+   "tutorial_flags_seen": 3,
+   "tutorial_repeats": 0,
+   "wall_s_per_session_3_lives": 0.56,
+   "bot": "bezczynny (od M2)"
+  },
+  "m1-start-sand-sweep": {
+   "values": [
+    60,
+    120,
+    180,
+    240,
+    300
+   ],
+   "slope": 1.0,
+   "intercept_s": 0.0,
+   "r2": 1.0,
+   "stat_clamp": {
+    "start_sand": [
+     60,
+     600
     ],
-    "verdict": "PRZECHODZI",
-    "alarms": 0,
-    "note": "końcowa regresja M3. m0–m2 bez zmian vs D66 (pula Krwi krwawego 0,82, zła waluta 3,7%). m3_blizny: Blizny/życie ×≈1,8 (4–5 → 7–9 bez perków; 7–8 → 13–15 z 12 perkami), lives_without_purchase ≤ 1. m3_profile: Pact of Hours wyzwala się (Q-077), życie 311 → 348 s. Od 2026-11-02 w wynikach tylko podsumowania (bez dzienników)."
+    "rate": [
+     0.5,
+     2.0
+    ]
+   }
   },
-  "baseline": {
-    "m0-pusty": {
-      "note": "od M2 bot losowy wydaje piasek na budowę (7 budów ≈ 130 s) – życie 54–98 s",
-      "life_length_ticks_median": 1680,
-      "life_length_ticks_range": [
-        1080,
-        1960
-      ],
-      "events_total_median": 533,
-      "actions_rejected": 0
+  "perf_20min_random_s": 0.46,
+  "m2-posadzka": {
+   "sessions": 10,
+   "seeds": "1–10",
+   "bots": {
+    "krwawy": {
+     "life_length_s": 189.5,
+     "life_range": [
+      188,
+      190
+     ],
+     "blood_share_pool": 0.87,
+     "loot_per_min": 129.8,
+     "victims_per_min": 8.23,
+     "streak_max": 1,
+     "wrong_currency_pool": 0.05,
+     "idle_share": 0.53,
+     "chute_full_share": 0,
+     "kill_bonus_s": 24.5
     },
-    "perf_idle_24000_ticks_s": 0.24,
-    "m1-klepsydra": {
-      "sessions": 5,
-      "lives_per_session": 3,
-      "life_length_s": [
-        180,
-        180
-      ],
-      "life_time_s": 180,
-      "life_vs_start_sand_s": 0,
-      "pause_total_s": 0,
-      "alarm_count": 1,
-      "alarm_time_s": 29.95,
-      "sand_changed_per_s": 4.0,
-      "sand_added_total_s": 0,
-      "sand_net_rate_60s": -1.0,
-      "events_total_median": 783,
-      "tutorial_flags_seen": 3,
-      "tutorial_repeats": 0,
-      "wall_s_per_session_3_lives": 0.56,
-      "bot": "bezczynny (od M2)"
+    "duszny": {
+     "life_length_s": 161.5,
+     "blood_share_pool": 0.16,
+     "loot_per_min": 119.8,
+     "victims_per_min": 7.83,
+     "idle_share": 0.48,
+     "chute_full_share": 0
     },
-    "m1-start-sand-sweep": {
-      "values": [
-        60,
-        120,
-        180,
-        240,
-        300
-      ],
-      "slope": 1.0,
-      "intercept_s": 0.0,
-      "r2": 1.0,
-      "stat_clamp": {
-        "start_sand": [
-          60,
-          600
-        ],
-        "rate": [
-          0.5,
-          2.0
-        ]
-      }
-    },
-    "perf_20min_random_s": 0.46,
-    "m2-posadzka": {
-      "sessions": 10,
-      "seeds": "1–10",
-      "bots": {
-        "krwawy": {
-          "life_length_s": 189.5,
-          "life_range": [
-            188,
-            190
-          ],
-          "blood_share_pool": 0.87,
-          "loot_per_min": 129.8,
-          "victims_per_min": 8.23,
-          "streak_max": 1,
-          "wrong_currency_pool": 0.05,
-          "idle_share": 0.53,
-          "chute_full_share": 0,
-          "kill_bonus_s": 24.5
-        },
-        "duszny": {
-          "life_length_s": 161.5,
-          "blood_share_pool": 0.16,
-          "loot_per_min": 119.8,
-          "victims_per_min": 7.83,
-          "idle_share": 0.48,
-          "chute_full_share": 0
-        },
-        "losowy": {
-          "life_length_s": 85.5,
-          "life_range": [
-            54,
-            104
-          ],
-          "build_sand_s": 95,
-          "machines_built": 6
-        }
-      },
-      "wall_s_total": 3.8
-    },
-    "m2-fale-sweep": {
-      "seeds": "1000–1029",
-      "grid": "wave_interval_s 9/12/15/18 × wave_size 1–4",
-      "base_2_15": {
-        "krwawy": {
-          "loot_per_min": 114.8,
-          "idle": 0.53,
-          "life": 189
-        },
-        "duszny": {
-          "loot_per_min": 98.8,
-          "idle": 0.48,
-          "life": 161
-        }
-      },
-      "2_12": {
-        "krwawy": {
-          "loot_per_min": 163.6,
-          "idle": 0.43,
-          "life": 192
-        },
-        "duszny": {
-          "loot_per_min": 145.9,
-          "idle": 0.39,
-          "life": 163
-        }
-      },
-      "chute_full_over_0_25": "tylko 4/9 s (0,30–0,34) i 3/9 s nie"
-    },
-    "m2-proba-10k": {
-      "n_trials": 13788,
-      "freq_minus_p": 0.002,
-      "sigma": 0.0043,
-      "weights_max_dev_pp": 0.76
-    },
-    "m2-rodziny": {
-      "loot_per_min": {
-        "krwawy": 114.8,
-        "duszny": 98.8,
-        "proba": 204.7
-      },
-      "life_s": {
-        "krwawy": 189,
-        "duszny": 161,
-        "proba": 172
-      },
-      "trial_mult_1_5_proba_loot": 171.3
-    },
-    "m2-passa": {
-      "base_streak_max": 1,
-      "wave_4_9_3cages": {
-        "streak_max": 20,
-        "streak_time_share": 0.73,
-        "kill_bonus_s_per_min": 15.0
-      }
-    },
-    "m2-round-mode": {
-      "base_delta": 0,
-      "streak20_up_pct": 8,
-      "streak20_down_pct": -6
-    },
-    "m2-klatka-ab": {
-      "work_6_vs_5_loot_per_min": [
-        114.8,
-        114.8
-      ],
-      "idle": [
-        0.53,
-        0.59
-      ]
-    },
-    "m2-posadzka-34ac347": {
-      "sessions": 10,
-      "seeds": "1–10",
-      "note": "po D64: krwawy pula Krwi 0,87, zła waluta 5,0%, życia w progach; bez zmian vs 0812929 poza Passą (zła waluta nie podnosi)"
-    },
-    "strojenie-m2": {
-      "seeds_measure": "1000–1029",
-      "seeds_verify": "2000–2029",
-      "sessions_per_variant": 30,
-      "trial_mult": {
-        "2.0": {
-          "proba_vs_krwawy": 1.88
-        },
-        "1.15": {
-          "proba_vs_krwawy": 1.12,
-          "proba_vs_avg": 1.09
-        },
-        "combo": {
-          "proba_vs_krwawy": 0.98,
-          "proba_vs_avg": 1.03
-        }
-      },
-      "streak_w8_f12": {
-        "krwawy_streak_max": 7.5,
-        "streak_max_gt1": "30/30",
-        "mean_level_kill": 1.65,
-        "kills_ge2_share": 0.34,
-        "cap_share_max": 0.0,
-        "breaks_per_life": 5
-      },
-      "streak_w8_f12_wave3_snowball": {
-        "krwawy_hits_x2": "22/30",
-        "cap_share_gt_0_30": "11/30",
-        "cap_share_max": 0.48
-      },
-      "life_krwawy_combo_s": 192,
-      "result": "sim/wyniki/2026-11-02-strojenie-m2-weryfikacja/"
-    },
-    "m3-kampania-d66": {
-      "sessions_per_variant": 30,
-      "seeds": "1000–1029",
-      "lives": 10,
-      "scars_per_minute_1.0": {
-        "scars_per_life": "4–6",
-        "perks_after_L5": "3–4",
-        "perks_after_L10": "5–6",
-        "lives_without_purchase_gt2": "pol-na-pol 18/30, duszny 2/30",
-        "bonus_share": "0,33–0,50",
-        "life_L1_L10_s": "159–192 → 204–270"
-      },
-      "scars_per_minute_2.0_verify_2000-2029": {
-        "perks_after_L5": "4–5",
-        "perks_after_L10": "7–8 (min 7)",
-        "lives_without_purchase_gt2": "0/120",
-        "power_jump_max": 1.39,
-        "bonus_share_max": 0.29
-      },
-      "result": [
-        "sim/wyniki/2026-11-02-m3-kampania/",
-        "sim/wyniki/2026-11-02-m3-blizny-sweep-minuta/",
-        "sim/wyniki/2026-11-02-m3-blizny-weryfikacja/"
-      ]
-    },
-    "m3-perki-wartosc-d66": {
-      "life_ratio": {
-        "turned_glass_proba": 1.71,
-        "borrowed_minute": "1.37–1.41",
-        "deep_reserve": "1.37–1.41",
-        "sand_reserve": "1.18–1.21",
-        "clockwork_heart": "1.06–1.14",
-        "slow_grains": "1.05–1.06",
-        "pact_of_flesh": 0.92,
-        "pact_of_hours": "0.71–0.82"
-      },
-      "zero_effect_M3": [
-        "careful_hands",
-        "fifth_slot",
-        "longer_queue",
-        "scrap_stash",
-        "ripe_sinners",
-        "mercy_ledger",
-        "richer_damned",
-        "prayer_bones"
-      ],
-      "loot_ratio": {
-        "pact_of_flesh": "1.62–1.82",
-        "open_door": "1.15–1.29",
-        "richer_damned": "1.12–1.13",
-        "ripe_sinners": 1.01
-      },
-      "result": "sim/wyniki/2026-11-02-m3-perki-wartosc/"
-    },
-    "m3-turned-glass-stres": {
-      "tg_od_flesh_window_ge0": "32/60",
-      "max_rate_s_per_s": 0.3,
-      "tg_alone_window_ge0": "1/60",
-      "life_max_s": 519,
-      "result": "sim/wyniki/2026-11-02-m3-turned-glass-stres/"
-    },
-    "m3-final": {
-      "seeds_regression": "1–10",
-      "p025_verify_2000-2029": {
-        "scars_per_minute": 2.0,
-        "perks_after_L5": "4–5 (min 4)",
-        "perks_after_L10": "7–8 (min 7)",
-        "lives_without_purchase_max": 2,
-        "power_jump_max": 1.39,
-        "life_L10_s": "207–290",
-        "result": "sim/wyniki/2026-11-02-2-m3-blizny-weryfikacja/"
-      },
-      "p026_turned_glass_stres": {
-        "capped_window_ge0": "0/240",
-        "capped_max_rate": -0.75,
-        "capped_life_max_s": 381,
-        "uncapped_window_ge0": "52/240",
-        "uncapped_max_rate": 0.3,
-        "uncapped_life_max_s": 842,
-        "result": "sim/wyniki/2026-11-02-2-m3-turned-glass-stres/"
-      },
-      "p027_valuation_sweep": {
-        "loot_ratio_vs_1.0": {
-          "1.1": "1.00–1.01",
-          "1.15": "1.05–1.08",
-          "1.2": "1.17–1.23",
-          "1.25": "1.30–1.33"
-        },
-        "ripe_sinners_equals_1.15": true,
-        "result": "sim/wyniki/2026-11-02-m3-wycena-sweep/"
-      },
-      "perk_value": {
-        "turned_glass_life": "1.03–1.17",
-        "ripe_sinners_loot": "1.05–1.08",
-        "richer_damned_loot": "1.12–1.15",
-        "open_door_loot": "1.12–1.36",
-        "pact_of_hours_life": "0.71–0.82",
-        "pact_of_flesh": "life 0.92–0.93, loot 1.64–1.85",
-        "result": "sim/wyniki/2026-11-02-2-m3-perki-wartosc/"
-      },
-      "perf_wall_s_per_session": "m0 0,54 s"
+    "losowy": {
+     "life_length_s": 85.5,
+     "life_range": [
+      54,
+      104
+     ],
+     "build_sand_s": 95,
+     "machines_built": 6
     }
+   },
+   "wall_s_total": 3.8
   },
-  "elements": {
-    "headless_life": "aktywne",
-    "event_log": "aktywne",
-    "determinism": "aktywne",
-    "seed_effect": "aktywne",
-    "decide_interface": "aktywne",
-    "balance_overrides": "aktywne",
-    "def_overrides_cli": "aktywne (pozytywny test M2: machines/sand_cage.work_time_s)",
-    "meta_input": "aktywne",
-    "headless_perf": "aktywne",
-    "override_clamp": "aktywne (summary.clamped → alarm, Q-034a)",
-    "hourglass_life_equals_start_sand": "aktywne",
-    "hourglass_life_vs_d7": "aktywne (logowane)",
-    "infinite_life": "aktywne (sand_net_rate_60s)",
-    "sand_sources": "aktywne",
-    "pause": "aktywne",
-    "alarm": "aktywne",
-    "sand_changed_rate": "aktywne",
-    "tutorial_once": "aktywne",
-    "timed_effects_stop_killcap": "kill_bonus_cap aktywne (M2 stres: max 15,0 s/min); efekty i Zatrzymana Klepsydra czeka (M3–M8)",
-    "bots_strategy": "aktywne (krwawy, duszny, pol-na-pol, proba)",
-    "machines_tier1_idle": "aktywne – żółte (0,53 krwawy)",
-    "machines_tier1_income": "aktywne",
-    "chute_waves": "aktywne",
-    "weight_distribution": "aktywne (10k)",
-    "wrong_currency": "aktywne",
-    "blood_souls": "aktywne",
-    "streak": "aktywne – żółte: martwa przy oknie 4 s; P-023 (okno 8 s + fala 12 s) żyje bez snowballu; ALARM M7: fala 3 → ×2,0 > 30% życia w 11/30",
-    "round_mode": "aktywne",
-    "trial_ui_vs_code": "aktywne (10k: +0,2 pp)",
-    "trial_ev_vs_safe": "aktywne – czerwone przy ×2 (1,88×); P-022 ×1,15 → 1,12× (zielone po wdrożeniu)",
-    "scales": "aktywne",
-    "choir_stub": "aktywne",
-    "slots": "czeka (M4)",
-    "life_progress_x1_25": "czeka (życia < 5 min)",
-    "sin_match": "czeka (M4 – tier I bez grzechu)",
-    "scrap_start": "nie do zmierzenia (brak ścieżki balance dla scrap_start; w M2 nic nie zużywa Złomu) – Q-056",
-    "scar_formula_m3": "aktywne – zielone po P-025 2,0/min (perki po 10 życiach min 7); w M9 pomiar od nowa",
-    "scar_formula_good_life": "papier (M9) – P-028",
-    "scar_tree_stalls": "aktywne – czerwone przy 1,0 (pol-na-pol 18/30 > 2 życia); 0/120 przy 2,0",
-    "perk_value_ab": "aktywne – 7 perków 0% w M3 (brak ujść walut/Złomu, 1 Maszyna); Ripe Sinners ×1,05–1,08 łupu po P-027; Turned Glass ×1,03–1,17 życia",
-    "turned_glass": "aktywne – zielone po P-026 (0/240 okien ≥ 0; bez limitu 52/240)",
-    "pacts_net": "aktywne – żółte (Hours ujemny przy 1–2 Maszynach)",
-    "borrowed_minute": "aktywne",
-    "hooks_same_event": "aktywne – Q-077 naprawione (konto-pozne: Flesh + Hours; stres: 3 hooki na victim_died)",
-    "perk_effect_overrides": "aktywne – Q-078 naprawione (m3/m3_wycena_sweep: victims.valuation_mult; --override-def perks/<id>.effects.<i>.value)",
-    "perks_waiting_for_effect": "nie do zmierzenia (16 perków)",
-    "meta_profiles": "aktywne"
+  "m2-fale-sweep": {
+   "seeds": "1000–1029",
+   "grid": "wave_interval_s 9/12/15/18 × wave_size 1–4",
+   "base_2_15": {
+    "krwawy": {
+     "loot_per_min": 114.8,
+     "idle": 0.53,
+     "life": 189
+    },
+    "duszny": {
+     "loot_per_min": 98.8,
+     "idle": 0.48,
+     "life": 161
+    }
+   },
+   "2_12": {
+    "krwawy": {
+     "loot_per_min": 163.6,
+     "idle": 0.43,
+     "life": 192
+    },
+    "duszny": {
+     "loot_per_min": 145.9,
+     "idle": 0.39,
+     "life": 163
+    }
+   },
+   "chute_full_over_0_25": "tylko 4/9 s (0,30–0,34) i 3/9 s nie"
   },
-  "commit": "34ac347",
-  "dirty": true,
-  "data_hashes": {
-    "data/balance.json": "ba2212260585",
-    "data/effects_catalog.json": "0e085d46b4ef",
-    "data/machines/glass_walk.tres": "13a6f34707cf",
-    "data/machines/key_chest.tres": "37f1748a7623",
-    "data/machines/sand_cage.tres": "1d8dcf604a88",
-    "data/perks/borrowed_minute.tres": "67269eff2d95",
-    "data/perks/careful_hands.tres": "2131a3924eee",
-    "data/perks/chalk_outline.tres": "48102e5cb51c",
-    "data/perks/chapel_key.tres": "0bb1d4a38548",
-    "data/perks/cheap_envelopes.tres": "fb261e7ed535",
-    "data/perks/cheaper_ink.tres": "8c042903caeb",
-    "data/perks/clockwork_heart.tres": "3087dd403419",
-    "data/perks/deep_reserve.tres": "645b695107cc",
-    "data/perks/deeper_pockets.tres": "f3a9e43713b4",
-    "data/perks/fifth_slot.tres": "2fa36aafc81f",
-    "data/perks/free_reroll.tres": "c493c248c11e",
-    "data/perks/longer_queue.tres": "b446af17a9b8",
-    "data/perks/masters_workshop.tres": "d3a4f3e77733",
-    "data/perks/mercy_ledger.tres": "a013dbc711d1",
-    "data/perks/one_more_chance.tres": "5162635a3bc8",
-    "data/perks/one_stays.tres": "8f49f999f008",
-    "data/perks/open_door.tres": "e41c2009c89a",
-    "data/perks/pact_of_flesh.tres": "946c5de5d93f",
-    "data/perks/pact_of_hours.tres": "31199f0cd595",
-    "data/perks/pact_of_the_flock.tres": "709844cc897c",
-    "data/perks/prayer_bones.tres": "f0553d84a81e",
-    "data/perks/quartz_seed.tres": "4a2fe3bc9277",
-    "data/perks/quick_recruit.tres": "1ed74adf43ca",
-    "data/perks/remembered_drawing.tres": "436f97c8ed4d",
-    "data/perks/richer_damned.tres": "b97b21fedd61",
-    "data/perks/ripe_sinners.tres": "7ee9d8b15137",
-    "data/perks/sand_reserve.tres": "6f03c633f9de",
-    "data/perks/scrap_stash.tres": "494060ff7728",
-    "data/perks/slow_grains.tres": "40dad0737f96",
-    "data/perks/steady_hand.tres": "7e54c91739a5",
-    "data/perks/third_hand.tres": "b4f2f07c4062",
-    "data/perks/torn_corner.tres": "34edd567d418",
-    "data/perks/turned_glass.tres": "6f4f597de07c",
-    "data/perks/wax_seal.tres": "9e271b59fad8",
-    "data/sins/envy.tres": "f3de37268e3c",
-    "data/sins/gluttony.tres": "2e7fb415d4c7",
-    "data/sins/greed.tres": "402239c1c6f5",
-    "data/sins/lust.tres": "721cd1118498",
-    "data/sins/pride.tres": "aa923677f264",
-    "data/sins/sloth.tres": "25e1d66b224c",
-    "data/sins/wrath.tres": "b7e5ce0ff316",
-    "data/stats.json": "e7c296a0c3fa",
-    "data/tutorial.json": "d9559dc05973",
-    "data/victims/contrite.tres": "2256e9ac7abd",
-    "data/victims/hardened.tres": "58997aab0f52",
-    "data/victims/heavy.tres": "d8f0937e6976",
-    "data/victims/innocent.tres": "45a47104ccae",
-    "data/victims/light.tres": "48419054ef67",
-    "data/victims/medium.tres": "3bca1e62d05d"
+  "m2-proba-10k": {
+   "n_trials": 13788,
+   "freq_minus_p": 0.002,
+   "sigma": 0.0043,
+   "weights_max_dev_pp": 0.76
   },
-  "actions_known": [
-    "noop",
-    "dismiss_speech",
-    "debug_add_sand",
-    "debug_remove_sand",
-    "debug_pause",
-    "debug_end_life",
-    "open_build",
-    "close_screen",
-    "build_machine",
-    "dismantle",
-    "place_victim",
-    "debug_add_scars",
-    "begin_life",
-    "open_scar_tree",
-    "close_scar_tree",
-    "buy_perk",
-    "reset_tree"
-  ],
-  "events_known": [
-    "life_started",
-    "life_ended",
-    "life_settled",
-    "tick_1s",
-    "settings_changed",
-    "action",
-    "sand_changed",
-    "sand_rate_changed",
-    "sand_added",
-    "sand_removed",
-    "sand_out",
-    "sand_stopped",
-    "sand_resumed",
-    "pause_changed",
-    "alarm_started",
-    "alarm_ended",
-    "kill_bonus_capped",
-    "effect_added",
-    "effect_removed",
-    "tutorial_shown",
-    "demon_speech",
-    "demon_speech_ended",
-    "machine_built",
-    "machine_dismantled",
-    "machine_state_changed",
-    "machine_cycle_started",
-    "machine_cycle_finished",
-    "machine_idle_long",
-    "victim_arrived",
-    "victim_placed",
-    "victim_died",
-    "victim_spared",
-    "trial_resolved",
-    "trophy_dropped",
-    "survivor_appeared",
-    "wave_fell",
-    "chute_full",
-    "chute_drained",
-    "victims_revalued",
-    "streak_changed",
-    "currency_changed",
-    "scales_changed",
-    "screen_opened",
-    "screen_closed",
-    "perk_carved",
-    "tree_reset",
-    "scars_changed",
-    "scar_found",
-    "borrowed_minute_used",
-    "effect_triggered"
-  ],
-  "updated": "2026-11-02",
-  "bot_profiles": {
-    "losowy": "random",
-    "bezczynny": "idle",
-    "krwawy": "bloody (sim/boty/krwawy.json)",
-    "duszny": "soulful (sim/boty/duszny.json)",
-    "pol-na-pol": "balanced (sim/boty/pol-na-pol.json)",
-    "proba": "trial – kontrolny (sim/boty/proba.json)",
-    "perk_priority": "sim/boty/{krwawy,duszny,pol-na-pol,proba}.json (M3)"
+  "m2-rodziny": {
+   "loot_per_min": {
+    "krwawy": 114.8,
+    "duszny": 98.8,
+    "proba": 204.7
+   },
+   "life_s": {
+    "krwawy": 189,
+    "duszny": 161,
+    "proba": 172
+   },
+   "trial_mult_1_5_proba_loot": 171.3
   },
-  "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis"
+  "m2-passa": {
+   "base_streak_max": 1,
+   "wave_4_9_3cages": {
+    "streak_max": 20,
+    "streak_time_share": 0.73,
+    "kill_bonus_s_per_min": 15.0
+   }
+  },
+  "m2-round-mode": {
+   "base_delta": 0,
+   "streak20_up_pct": 8,
+   "streak20_down_pct": -6
+  },
+  "m2-klatka-ab": {
+   "work_6_vs_5_loot_per_min": [
+    114.8,
+    114.8
+   ],
+   "idle": [
+    0.53,
+    0.59
+   ]
+  },
+  "m2-posadzka-34ac347": {
+   "sessions": 10,
+   "seeds": "1–10",
+   "note": "po D64: krwawy pula Krwi 0,87, zła waluta 5,0%, życia w progach; bez zmian vs 0812929 poza Passą (zła waluta nie podnosi)"
+  },
+  "strojenie-m2": {
+   "seeds_measure": "1000–1029",
+   "seeds_verify": "2000–2029",
+   "sessions_per_variant": 30,
+   "trial_mult": {
+    "2.0": {
+     "proba_vs_krwawy": 1.88
+    },
+    "1.15": {
+     "proba_vs_krwawy": 1.12,
+     "proba_vs_avg": 1.09
+    },
+    "combo": {
+     "proba_vs_krwawy": 0.98,
+     "proba_vs_avg": 1.03
+    }
+   },
+   "streak_w8_f12": {
+    "krwawy_streak_max": 7.5,
+    "streak_max_gt1": "30/30",
+    "mean_level_kill": 1.65,
+    "kills_ge2_share": 0.34,
+    "cap_share_max": 0.0,
+    "breaks_per_life": 5
+   },
+   "streak_w8_f12_wave3_snowball": {
+    "krwawy_hits_x2": "22/30",
+    "cap_share_gt_0_30": "11/30",
+    "cap_share_max": 0.48
+   },
+   "life_krwawy_combo_s": 192,
+   "result": "sim/wyniki/2026-11-02-strojenie-m2-weryfikacja/"
+  },
+  "m3-kampania-d66": {
+   "sessions_per_variant": 30,
+   "seeds": "1000–1029",
+   "lives": 10,
+   "scars_per_minute_1.0": {
+    "scars_per_life": "4–6",
+    "perks_after_L5": "3–4",
+    "perks_after_L10": "5–6",
+    "lives_without_purchase_gt2": "pol-na-pol 18/30, duszny 2/30",
+    "bonus_share": "0,33–0,50",
+    "life_L1_L10_s": "159–192 → 204–270"
+   },
+   "scars_per_minute_2.0_verify_2000-2029": {
+    "perks_after_L5": "4–5",
+    "perks_after_L10": "7–8 (min 7)",
+    "lives_without_purchase_gt2": "0/120",
+    "power_jump_max": 1.39,
+    "bonus_share_max": 0.29
+   },
+   "result": [
+    "sim/wyniki/2026-11-02-m3-kampania/",
+    "sim/wyniki/2026-11-02-m3-blizny-sweep-minuta/",
+    "sim/wyniki/2026-11-02-m3-blizny-weryfikacja/"
+   ]
+  },
+  "m3-perki-wartosc-d66": {
+   "life_ratio": {
+    "turned_glass_proba": 1.71,
+    "borrowed_minute": "1.37–1.41",
+    "deep_reserve": "1.37–1.41",
+    "sand_reserve": "1.18–1.21",
+    "clockwork_heart": "1.06–1.14",
+    "slow_grains": "1.05–1.06",
+    "pact_of_flesh": 0.92,
+    "pact_of_hours": "0.71–0.82"
+   },
+   "zero_effect_M3": [
+    "careful_hands",
+    "fifth_slot",
+    "longer_queue",
+    "scrap_stash",
+    "ripe_sinners",
+    "mercy_ledger",
+    "richer_damned",
+    "prayer_bones"
+   ],
+   "loot_ratio": {
+    "pact_of_flesh": "1.62–1.82",
+    "open_door": "1.15–1.29",
+    "richer_damned": "1.12–1.13",
+    "ripe_sinners": 1.01
+   },
+   "result": "sim/wyniki/2026-11-02-m3-perki-wartosc/"
+  },
+  "m3-turned-glass-stres": {
+   "tg_od_flesh_window_ge0": "32/60",
+   "max_rate_s_per_s": 0.3,
+   "tg_alone_window_ge0": "1/60",
+   "life_max_s": 519,
+   "result": "sim/wyniki/2026-11-02-m3-turned-glass-stres/"
+  },
+  "m3-final": {
+   "seeds_regression": "1–10",
+   "p025_verify_2000-2029": {
+    "scars_per_minute": 2.0,
+    "perks_after_L5": "4–5 (min 4)",
+    "perks_after_L10": "7–8 (min 7)",
+    "lives_without_purchase_max": 2,
+    "power_jump_max": 1.39,
+    "life_L10_s": "207–290",
+    "result": "sim/wyniki/2026-11-02-2-m3-blizny-weryfikacja/"
+   },
+   "p026_turned_glass_stres": {
+    "capped_window_ge0": "0/240",
+    "capped_max_rate": -0.75,
+    "capped_life_max_s": 381,
+    "uncapped_window_ge0": "52/240",
+    "uncapped_max_rate": 0.3,
+    "uncapped_life_max_s": 842,
+    "result": "sim/wyniki/2026-11-02-2-m3-turned-glass-stres/"
+   },
+   "p027_valuation_sweep": {
+    "loot_ratio_vs_1.0": {
+     "1.1": "1.00–1.01",
+     "1.15": "1.05–1.08",
+     "1.2": "1.17–1.23",
+     "1.25": "1.30–1.33"
+    },
+    "ripe_sinners_equals_1.15": true,
+    "result": "sim/wyniki/2026-11-02-m3-wycena-sweep/"
+   },
+   "perk_value": {
+    "turned_glass_life": "1.03–1.17",
+    "ripe_sinners_loot": "1.05–1.08",
+    "richer_damned_loot": "1.12–1.15",
+    "open_door_loot": "1.12–1.36",
+    "pact_of_hours_life": "0.71–0.82",
+    "pact_of_flesh": "life 0.92–0.93, loot 1.64–1.85",
+    "result": "sim/wyniki/2026-11-02-2-m3-perki-wartosc/"
+   },
+   "perf_wall_s_per_session": "m0 0,54 s"
+  },
+  "m4-lada": {
+   "sessions": 10,
+   "seeds": "1–10",
+   "account": "nowe",
+   "crystals_tier1": "debug (floor.debug_crystal_tier1 true)",
+   "bots": {
+    "krwawy": {
+     "life_length_s": 354,
+     "sand_bought_s": 135,
+     "discount_uses": 9,
+     "kill_bonus_s": 54,
+     "blood_time_share_pool": 0.46,
+     "crystals_unused_pool_krwawy_duszny": 0.475,
+     "scrapyard_built_at_s": 72
+    },
+    "duszny": {
+     "life_length_s": 184.3,
+     "ransom_level": 3,
+     "ransom_saved_s": 19.8,
+     "scrapyard_built_at_s": 123
+    },
+    "ostrozny": {
+     "life_length_s": 344.9,
+     "sand_bought_s": 135,
+     "ransom_saved_s": 39.1
+    },
+    "losowy": {
+     "life_length_s": 92.2
+    }
+   }
+  },
+  "m4-d7": {
+   "seeds": "1000–1029",
+   "note": "polityka czas (obie waluty na czas, bez kryształów tier I) / chciwy (Upust przy Krwi ≥ cena)",
+   "czas": {
+    "krwawy": 387.3,
+    "duszny": 203.0
+   },
+   "chciwy": {
+    "krwawy": 606.4,
+    "duszny": 237.5
+   },
+   "domyslna": {
+    "krwawy": 354,
+    "duszny": 182.4
+   },
+   "P-029_step_0.20": {
+    "czas": {
+     "krwawy": 264.0,
+     "duszny": 203.0
+    },
+    "chciwy": {
+     "krwawy": 305.2,
+     "duszny": 237.5
+    },
+    "domyslna": {
+     "krwawy": 247,
+     "duszny": 182.4
+    }
+   },
+   "kampania_czas_L1_L5_L10": {
+    "krwawy": [
+     384,
+     464,
+     651
+    ],
+    "duszny": [
+     203,
+     279,
+     299
+    ],
+    "P-029": {
+     "krwawy": [
+      263,
+      329,
+      424
+     ],
+     "duszny": [
+      203,
+      270,
+      270
+     ]
+    }
+   },
+   "upust_stres_spam_max": {
+    "step_0.05": {
+     "uses": 20,
+     "life_s": 620.6
+    },
+    "step_0.20": {
+     "uses": 5,
+     "life_s": 305.2
+    }
+   },
+   "kaplica_wszystkie_ratio": {
+    "krwawy": 1.83,
+    "duszny": 3.0
+   },
+   "chapel_key_ratio": [
+    1.8,
+    2.87
+   ],
+   "rodziny_czas": {
+    "proba": 370.1,
+    "krwawy": 387.3,
+    "duszny": 203.0
+   }
+  }
+ },
+ "elements": {
+  "headless_life": "aktywne",
+  "event_log": "aktywne",
+  "determinism": "aktywne",
+  "seed_effect": "aktywne",
+  "decide_interface": "aktywne",
+  "balance_overrides": "aktywne",
+  "def_overrides_cli": "aktywne (pozytywny test M2: machines/sand_cage.work_time_s)",
+  "meta_input": "aktywne",
+  "headless_perf": "aktywne",
+  "override_clamp": "aktywne (summary.clamped → alarm, Q-034a)",
+  "hourglass_life_equals_start_sand": "aktywne",
+  "hourglass_life_vs_d7": "aktywne (logowane)",
+  "infinite_life": "aktywne (sand_net_rate_60s)",
+  "sand_sources": "aktywne",
+  "pause": "aktywne",
+  "alarm": "aktywne",
+  "sand_changed_rate": "aktywne",
+  "tutorial_once": "aktywne",
+  "timed_effects_stop_killcap": "kill_bonus_cap aktywne (M2 stres: max 15,0 s/min); efekty i Zatrzymana Klepsydra czeka (M3–M8)",
+  "bots_strategy": "aktywne (krwawy, duszny, pol-na-pol, proba)",
+  "machines_tier1_idle": "aktywne – żółte (0,53 krwawy)",
+  "machines_tier1_income": "aktywne",
+  "chute_waves": "aktywne",
+  "weight_distribution": "aktywne (10k)",
+  "wrong_currency": "aktywne",
+  "blood_souls": "aktywne",
+  "streak": "aktywne – żółte: martwa przy oknie 4 s; P-023 (okno 8 s + fala 12 s) żyje bez snowballu; ALARM M7: fala 3 → ×2,0 > 30% życia w 11/30",
+  "round_mode": "aktywne",
+  "trial_ui_vs_code": "aktywne (10k: +0,2 pp)",
+  "trial_ev_vs_safe": "aktywne – czerwone przy ×2 (1,88×); P-022 ×1,15 → 1,12× (zielone po wdrożeniu)",
+  "scales": "aktywne",
+  "choir_stub": "aktywne",
+  "slots": "czeka (M4)",
+  "life_progress_x1_25": "czeka (życia < 5 min)",
+  "sin_match": "czeka (M4 – tier I bez grzechu)",
+  "scrap_start": "nie do zmierzenia (brak ścieżki balance dla scrap_start; w M2 nic nie zużywa Złomu) – Q-056",
+  "scar_formula_m3": "aktywne – zielone po P-025 2,0/min (perki po 10 życiach min 7); w M9 pomiar od nowa",
+  "scar_formula_good_life": "papier (M9) – P-028",
+  "scar_tree_stalls": "aktywne – czerwone przy 1,0 (pol-na-pol 18/30 > 2 życia); 0/120 przy 2,0",
+  "perk_value_ab": "aktywne – 7 perków 0% w M3 (brak ujść walut/Złomu, 1 Maszyna); Ripe Sinners ×1,05–1,08 łupu po P-027; Turned Glass ×1,03–1,17 życia",
+  "turned_glass": "aktywne – zielone po P-026 (0/240 okien ≥ 0; bez limitu 52/240)",
+  "pacts_net": "aktywne – żółte (Hours ujemny przy 1–2 Maszynach)",
+  "borrowed_minute": "aktywne",
+  "hooks_same_event": "aktywne – Q-077 naprawione (konto-pozne: Flesh + Hours; stres: 3 hooki na victim_died)",
+  "perk_effect_overrides": "aktywne – Q-078 naprawione (m3/m3_wycena_sweep: victims.valuation_mult; --override-def perks/<id>.effects.<i>.value)",
+  "perks_waiting_for_effect": "nie do zmierzenia (16 perków)",
+  "meta_profiles": "aktywne",
+  "counter_discount": "aktywne",
+  "counter_ransom": "aktywne",
+  "counter_frenzy_grace": "aktywne (tylko licznik użyć)",
+  "crystals_tier1_debug": "aktywne (do M5)",
+  "scrapyard": "aktywne",
+  "workshop": "aktywne (debug_keys)",
+  "key_choice": "aktywne (debug_keys; Karta KEY – M8)",
+  "chapel": "aktywne (debug_keys / Chapel Key)",
+  "scrap_wait": "czeka M5 (tier I bez Złomu)",
+  "crystal_choice": "czeka M5 (schematy)"
+ },
+ "commit": "f4e6793",
+ "dirty": true,
+ "data_hashes": {
+  "data/balance.json": "44671d5e569b",
+  "data/counter_items.json": "f363ffb91c38",
+  "data/crystals/garnet.tres": "86eabddce76b",
+  "data/crystals/onyx.tres": "22de04656406",
+  "data/crystals/opal.tres": "c253aeac7e5a",
+  "data/crystals/quartz.tres": "5335df3cb29f",
+  "data/effects_catalog.json": "a61523fce0ac",
+  "data/machines/glass_walk.tres": "13a6f34707cf",
+  "data/machines/key_chest.tres": "37f1748a7623",
+  "data/machines/sand_cage.tres": "1d8dcf604a88",
+  "data/parts/scrap.tres": "8e76aa5d0647",
+  "data/perks/borrowed_minute.tres": "67269eff2d95",
+  "data/perks/careful_hands.tres": "2131a3924eee",
+  "data/perks/chalk_outline.tres": "48102e5cb51c",
+  "data/perks/chapel_key.tres": "703c7fc6d56f",
+  "data/perks/cheap_envelopes.tres": "fb261e7ed535",
+  "data/perks/cheaper_ink.tres": "8c042903caeb",
+  "data/perks/clockwork_heart.tres": "3087dd403419",
+  "data/perks/deep_reserve.tres": "645b695107cc",
+  "data/perks/deeper_pockets.tres": "f3a9e43713b4",
+  "data/perks/fifth_slot.tres": "2fa36aafc81f",
+  "data/perks/free_reroll.tres": "c493c248c11e",
+  "data/perks/longer_queue.tres": "b446af17a9b8",
+  "data/perks/masters_workshop.tres": "a4ba4ed0b7d1",
+  "data/perks/mercy_ledger.tres": "a013dbc711d1",
+  "data/perks/one_more_chance.tres": "5162635a3bc8",
+  "data/perks/one_stays.tres": "8f49f999f008",
+  "data/perks/open_door.tres": "e41c2009c89a",
+  "data/perks/pact_of_flesh.tres": "946c5de5d93f",
+  "data/perks/pact_of_hours.tres": "31199f0cd595",
+  "data/perks/pact_of_the_flock.tres": "709844cc897c",
+  "data/perks/prayer_bones.tres": "f0553d84a81e",
+  "data/perks/quartz_seed.tres": "6f8de868c527",
+  "data/perks/quick_recruit.tres": "1ed74adf43ca",
+  "data/perks/remembered_drawing.tres": "436f97c8ed4d",
+  "data/perks/richer_damned.tres": "b97b21fedd61",
+  "data/perks/ripe_sinners.tres": "7ee9d8b15137",
+  "data/perks/sand_reserve.tres": "6f03c633f9de",
+  "data/perks/scrap_stash.tres": "494060ff7728",
+  "data/perks/slow_grains.tres": "40dad0737f96",
+  "data/perks/steady_hand.tres": "7e54c91739a5",
+  "data/perks/third_hand.tres": "b4f2f07c4062",
+  "data/perks/torn_corner.tres": "34edd567d418",
+  "data/perks/turned_glass.tres": "6f4f597de07c",
+  "data/perks/wax_seal.tres": "9e271b59fad8",
+  "data/rooms/alembic.tres": "be7755ae6df0",
+  "data/rooms/chapel.tres": "d8b4f8d7afc8",
+  "data/rooms/choir.tres": "e0c2c0851314",
+  "data/rooms/furnace.tres": "dbcb72fe9fcf",
+  "data/rooms/hooks.tres": "6935ca21fb33",
+  "data/rooms/scrapyard.tres": "a9d6662a002d",
+  "data/rooms/workshop.tres": "562d95e7c956",
+  "data/sacrifices.json": "516161fbf5c5",
+  "data/sins/envy.tres": "f3de37268e3c",
+  "data/sins/gluttony.tres": "2e7fb415d4c7",
+  "data/sins/greed.tres": "402239c1c6f5",
+  "data/sins/lust.tres": "721cd1118498",
+  "data/sins/pride.tres": "aa923677f264",
+  "data/sins/sloth.tres": "25e1d66b224c",
+  "data/sins/wrath.tres": "b7e5ce0ff316",
+  "data/stats.json": "318554c6e298",
+  "data/tutorial.json": "7088b9f10fcc",
+  "data/victims/contrite.tres": "2256e9ac7abd",
+  "data/victims/hardened.tres": "58997aab0f52",
+  "data/victims/heavy.tres": "d8f0937e6976",
+  "data/victims/innocent.tres": "45a47104ccae",
+  "data/victims/light.tres": "48419054ef67",
+  "data/victims/medium.tres": "3bca1e62d05d"
+ },
+ "actions_known": [
+  "noop",
+  "dismiss_speech",
+  "debug_add_sand",
+  "debug_remove_sand",
+  "debug_pause",
+  "debug_end_life",
+  "open_build",
+  "close_screen",
+  "build_machine",
+  "dismantle",
+  "place_victim",
+  "debug_add_scars",
+  "begin_life",
+  "open_scar_tree",
+  "close_scar_tree",
+  "buy_perk",
+  "reset_tree",
+  "open_counter",
+  "open_backroom",
+  "open_room",
+  "buy_counter",
+  "insert_crystal",
+  "build_room",
+  "use_key",
+  "sacrifice",
+  "debug_add_key",
+  "debug_add_crystals"
+ ],
+ "events_known": [
+  "life_started",
+  "life_ended",
+  "life_settled",
+  "tick_1s",
+  "settings_changed",
+  "action",
+  "sand_changed",
+  "sand_rate_changed",
+  "sand_added",
+  "sand_removed",
+  "sand_out",
+  "sand_stopped",
+  "sand_resumed",
+  "pause_changed",
+  "alarm_started",
+  "alarm_ended",
+  "kill_bonus_capped",
+  "effect_added",
+  "effect_removed",
+  "tutorial_shown",
+  "demon_speech",
+  "demon_speech_ended",
+  "machine_built",
+  "machine_dismantled",
+  "machine_state_changed",
+  "machine_cycle_started",
+  "machine_cycle_finished",
+  "machine_idle_long",
+  "victim_arrived",
+  "victim_placed",
+  "victim_died",
+  "victim_spared",
+  "trial_resolved",
+  "trophy_dropped",
+  "survivor_appeared",
+  "wave_fell",
+  "chute_full",
+  "chute_drained",
+  "victims_revalued",
+  "streak_changed",
+  "currency_changed",
+  "scales_changed",
+  "screen_opened",
+  "screen_closed",
+  "perk_carved",
+  "tree_reset",
+  "scars_changed",
+  "scar_found",
+  "borrowed_minute_used",
+  "effect_triggered",
+  "crystal_gained",
+  "crystal_inserted",
+  "crystal_destroyed",
+  "counter_bought",
+  "counter_restocked",
+  "boost_started",
+  "boost_ended",
+  "room_built",
+  "room_opened",
+  "room_produced",
+  "key_gained",
+  "key_used",
+  "body_part_sacrificed"
+ ],
+ "updated": "2026-11-03",
+ "bot_profiles": {
+  "losowy": "random",
+  "bezczynny": "idle",
+  "krwawy": "bloody (sim/boty/krwawy.json)",
+  "duszny": "soulful (sim/boty/duszny.json)",
+  "pol-na-pol": "balanced (sim/boty/pol-na-pol.json)",
+  "proba": "trial – kontrolny (sim/boty/proba.json)",
+  "perk_priority": "sim/boty/{krwawy,duszny,pol-na-pol,proba}.json (M3)",
+  "ostrozny": "sim/boty/ostrozny.json (bot_cautious.gd) – trasa pol-na-pol, Lada: tylko Upust (piasek < 60 s, Krew ≥ 2 × cena) i Okup",
+  "economy": "pole `economy` w profilu albo `bot.economy` (BT_BOT_PARAMS) / `parametry_bota` w scenariuszu; dodatki Analityka: debug_keys, sacrifice, sacrifice_below_sand_s (bot_strategy.gd)"
+ },
+ "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis"
 }

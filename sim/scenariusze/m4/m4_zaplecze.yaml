@@ -1,0 +1,128 @@
+# M4 · Zaplecze: Złomowisko (sweep 40/60/90 Krwi), Klucz (debug_add_key = Karta KEY do M8) → Warsztat ×0,85 vs ×0,75 vs +1 SLOT (D14b vs D1), Kaplica (4 części). Boty budują do 4 Maszyn tier I, polityka `czas`, bez kryształów tier I.
+nazwa: m4-zaplecze
+hipoteza: 'Zaplecze M4: Złomowisko bez ujścia Złomu kosztuje życie (60 Krwi + 15 Dusz mniej na Upust); Warsztat oszczędza < 0:30 przy 4 budowach
+  tier I (D14b – mierzalne od M5); Kaplica = paczka 234 s piasku bez odczuwalnej kary w M4 (skok > 1,8×)'
+kryterium: 'Kaplica: life_length_s(kaplica)/life_length_s(bez) ≤ 1,8 (D7 skok mocy); Warsztat: workshop_sand_saved_s ≥ 30 w życiach > 8 min (D14b);
+  klucz: żaden cel > 80% u zestrojonego bota (M13)'
+typ: ab
+warianty:
+- floor.debug_crystal_tier1: false
+  bot.build_list: &id001
+  - sand_cage
+  - glass_walk
+  - sand_cage
+  - glass_walk
+  _etykieta: bez-zaplecza
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: zlomowisko-60
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    scrapyard: true
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: zlomowisko-40
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    scrapyard: true
+  backroom.scrapyard_cost.blood: 40
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: zlomowisko-90
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    scrapyard: true
+  backroom.scrapyard_cost.blood: 90
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: klucz-warsztat-085
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    debug_keys: 1
+    keys:
+    - workshop
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: klucz-warsztat-075
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    debug_keys: 1
+    keys:
+    - workshop
+  backroom.workshop_build_sand_mult: 0.75
+- floor.debug_crystal_tier1: false
+  bot.build_list:
+  - sand_cage
+  - glass_walk
+  - sand_cage
+  - glass_walk
+  - sand_cage
+  _etykieta: klucz-slot
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    debug_keys: 1
+    keys:
+    - slot
+- floor.debug_crystal_tier1: false
+  bot.build_list: *id001
+  _etykieta: klucz-kaplica
+  bot.economy:
+    discount_below_sand_s: 60
+    discount_blood_mult: 2
+    ransom: true
+    debug_keys: 1
+    keys:
+    - chapel
+    sacrifice:
+    - hand
+    - finger
+    - ear
+    - eye
+    sacrifice_below_sand_s: 30
+pozwol_debug: true
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil: nowe
+krag: 1
+tryb: szybki
+seedy: auto
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- machines_built
+- build_sand_s
+- workshop_sand_saved_s
+- scrapyard_built_at_s
+- scrap_produced
+- sacrifices_used
+- sacrifice_sand_s
+- time_bought_s
+- sand_bought_s
+- ransom_saved_s
+- streak_max
+- key_target_share
+- blood_unspent_share
+- actions_rejected
+cele:
+- life_length_s

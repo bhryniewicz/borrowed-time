@@ -7,6 +7,8 @@ const DATA_DIR := "res://data"
 const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
+const COUNTER_ITEMS_PATH := "res://data/counter_items.json"
+const SACRIFICES_PATH := "res://data/sacrifices.json"
 const STRINGS_PATH := "res://locale/strings.csv"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
@@ -23,6 +25,10 @@ var stats: Array = []
 var effects: Array = []
 ## Wpisy z data/tutorial.json -> "entries" (TutorialSystem).
 var tutorial: Array = []
+## M4: pozycje Lady (data/counter_items.json -> "items", CounterSystem) i Pokoj Ofiary (data/sacrifices.json ->
+## "parts", BackroomSystem).
+var counter_items: Array = []
+var sacrifices: Array = []
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -37,6 +43,8 @@ func reload() -> void:
 	stats = _load_list(STATS_PATH, "stats")
 	effects = _load_list(EFFECTS_PATH, "effects")
 	tutorial = _load_list(TUTORIAL_PATH, "entries")
+	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
+	sacrifices = _load_list(SACRIFICES_PATH, "parts")
 	defs.clear()
 	for category: StringName in CATEGORIES:
 		scan("%s/%s" % [DATA_DIR, category], category)
@@ -99,6 +107,30 @@ func sin_def(id: StringName) -> Resource:
 
 func perk(id: StringName) -> Resource:
 	return get_def(&"perks", id)
+
+
+func crystal(id: StringName) -> Resource:
+	return get_def(&"crystals", id)
+
+
+func room(id: StringName) -> Resource:
+	return get_def(&"rooms", id)
+
+
+## Pozycja Lady po id ({} = brak).
+func counter_item(id: StringName) -> Dictionary:
+	for e: Variant in counter_items:
+		if e is Dictionary and StringName(str(e.get("id", ""))) == id:
+			return e
+	return {}
+
+
+## Czesc ciala Kaplicy po id ({} = brak).
+func sacrifice(part: StringName) -> Dictionary:
+	for e: Variant in sacrifices:
+		if e is Dictionary and StringName(str(e.get("part", ""))) == part:
+			return e
+	return {}
 
 
 func machines_by_family(family: StringName) -> Array:
@@ -219,6 +251,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_tutorial())
 	out.append_array(_validate_m2())
 	out.append_array(_validate_perks())
+	out.append_array(_validate_m4())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -363,6 +396,85 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append("event_hook: zagniezdzony event_hook")
 			else:
 				out.append_array(_validate_effect(inner, catalog, stat_kinds))
+	return out
+
+
+## M4: pozycje Lady (unikalne id, efekt z katalogu, sciezki balance.json istnieja, klucze tekstow), Kaplica (stat
+## istnieje), klucze tekstow krysztalow, czesci i pomieszczen.
+func _validate_m4() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var catalog := {}
+	for e: Variant in effects:
+		if e is Dictionary:
+			catalog[str(e.get("id", ""))] = true
+	var stat_ids := {}
+	for e: Variant in stats:
+		if e is Dictionary:
+			stat_ids[str(e.get("id", ""))] = true
+	var seen := {}
+	for it: Variant in counter_items:
+		if not it is Dictionary:
+			out.append("counter_items.json: wpis nie jest obiektem")
+			continue
+		var id := str(it.get("id", ""))
+		var where := "counter_items.json '%s'" % id
+		if id == "" or seen.has(id):
+			out.append("%s: puste albo zdublowane id" % where)
+		seen[id] = true
+		var eff: Variant = it.get("effect", {})
+		if not eff is Dictionary or not catalog.has(str((eff as Dictionary).get("type", ""))):
+			out.append("%s: efekt spoza effects_catalog.json" % where)
+		out.append_array(_validate_paths(where, it))
+		for field: String in ["name_key", "desc_key", "say_key"]:
+			var key := str(it.get(field, ""))
+			if key != "" and not keys.has(key):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])
+		var offer := str(it.get("offer", ""))
+		if offer != "" and crystal(StringName(offer)) == null:
+			out.append("%s: offer '%s' – brak krysztalu w data/crystals/" % [where, offer])
+	for sp: Variant in sacrifices:
+		if not sp is Dictionary:
+			continue
+		var where2 := "sacrifices.json '%s'" % sp.get("part", "")
+		var st := str((sp.get("effect", {}) as Dictionary).get("stat", ""))
+		if not stat_ids.has(st):
+			out.append("%s: nieznany stat '%s'" % [where2, st])
+		for num: Variant in [sp.get("sand_s", 0), (sp.get("effect", {}) as Dictionary).get("value", 0)]:
+			if (num is String or num is StringName) and not balance.has_value(String(num)):
+				out.append("%s: sciezka '%s' nie istnieje w balance.json" % [where2, num])
+		for field: String in ["name_key", "penalty_key"]:
+			if not keys.has(str(sp.get(field, ""))):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where2, sp.get(field, "")])
+	for category: StringName in [&"crystals", &"parts", &"rooms"]:
+		for res: Resource in all(category):
+			for field: StringName in [&"name_key", &"desc_key"]:
+				if not field in res:
+					continue
+				var key := str(res.get(field))
+				if key != "" and not keys.has(key):
+					out.append("%s/%s: klucz '%s' nie istnieje w strings.csv" % [category, res.get(&"id"), key])
+			if category == &"rooms":
+				for e: Variant in res.get(&"on_open_effects"):
+					out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), e))
+				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"build_cost")))
+				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"produce")))
+	return out
+
+
+## Wartosci tekstowe zaczynajace sie od sekcji balance.json (counter., backroom., crystals.) musza istniec.
+func _validate_paths(where: String, v: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if v is Dictionary:
+		for k: Variant in v:
+			out.append_array(_validate_paths(where, v[k]))
+	elif v is Array:
+		for x: Variant in v:
+			out.append_array(_validate_paths(where, x))
+	elif v is String and balance != null:
+		var head := (v as String).get_slice(".", 0)
+		if (v as String).contains(".") and head in ["counter", "backroom", "crystals"] and not balance.has_value(v):
+			out.append("%s: brak sciezki '%s' w balance.json" % [where, v])
 	return out
 
 

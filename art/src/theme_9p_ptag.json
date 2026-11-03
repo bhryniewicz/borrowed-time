@@ -1,0 +1,27 @@
+{
+ "id": "theme_9p_ptag",
+ "out": "assets/theme/9p_ptag.png",
+ "note": "Cena pod towarem Lady (.rm-ptag): bone, ink 3, cień 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK...",
+   "KKKKKKKKKK...",
+   "KKKKKKKKKK...",
+   "KKKBBBBKKKKKK",
+   "KKKBBBBKKKKKK",
+   "KKKBBBBKKKKKK",
+   "KKKBBBBKKKKKK",
+   "KKKKKKKKKKKKK",
+   "KKKKKKKKKKKKK",
+   "KKKKKKKKKKKKK",
+   "...KKKKKKKKKK",
+   "...KKKKKKKKKK",
+   "...KKKKKKKKKK"
+  ]
+ ]
+}

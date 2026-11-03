@@ -1,0 +1,33 @@
+{
+ "id": "icon_crystal_quartz",
+ "out": "assets/sprites/ui/icon_crystal_quartz.png",
+ "note": "GRIDS.crystalQuartz (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   ".....VVV.....",
+   "....VbbbV....",
+   "...VbbbFbV...",
+   "..VbbBbFbbV..",
+   ".VbbBbbFbbbV.",
+   "VbbbBbbbFbbbV",
+   "VbbbBbbbFbbbV",
+   "VbbbBbbbFbbbV",
+   "VbbbBbbbFbbbV",
+   "VbbbBbbbFbbbV",
+   "VbbbBbbbFbbbV",
+   ".VbbbbbbFbbV.",
+   "..VbbbbbFbV..",
+   "...VbbbbFV...",
+   "....VbbbV....",
+   ".....VbV.....",
+   "......V......"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "theme_9p_badge_run",
+ "out": "assets/theme/9p_badge_run.png",
+ "note": "THE SAND STILL FALLS (.ov-badge--run): void, ink 4, wewn. flesh-dark 3, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "f": "flesh-dark",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKKKKKKKKKKKKK....",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKfffVVfffKKKKKKKK",
+   "KKKKfffVVfffKKKKKKKK",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKffffffffKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "icon_sacrifice_ear_reduced",
+ "out": "assets/sprites/rooms/icon_sacrifice_ear_reduced.png",
+ "note": "GRIDS.sacrificeEarReduced: krew ograniczona (opatrunek bone/bone-shade) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVVV.....",
+   ".....VbbbbbV....",
+   "....VbffffbbV...",
+   "..VVVVVVVVVVVV..",
+   "..VBBBBBBBBBbV..",
+   "..VbBbBbBbBbbV..",
+   "..VBBBBBBBBBbV..",
+   "..VbbbbbbbbbbV..",
+   "..VVVVVVVVVVVV..",
+   "....VbbbfVbbfV..",
+   "....VVVbbbbfV...",
+   ".....VVVVffV....",
+   "........VVV.....",
+   "................",
+   "................"
+  ]
+ ]
+}

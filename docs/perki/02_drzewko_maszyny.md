@@ -111,8 +111,9 @@ class_name MachineNodeDef extends Resource
 @export var value: float              # np. -3 dla "−3%"
 @export var cost_sand_s: int          # 10..300 (10 × 1,6^k zaokr. do 5; NOTABLE 120, KEYSTONE 300)
 @export var neighbors: Array[StringName]  # wyliczane z (branch, lane, ring) w edytorze, zapisane dla symulatora
-@export var icon: StringName          # icon_cog_<name>
+@export var icon_id: StringName       # icon_cog_<name> (data/assets.json)
 @export var status: StringName        # placeholder | draft | ready
+@export var note: String              # źródło, # ROBOCZE
 ```
 
 Węzły dostają `status = draft` z danymi z §2.2–§2.3 (D3); `placeholder` (`stat = &""`, kupuje się za cenę i nic nie zmienia) zostaje tylko jako stan przejściowy dla węzłów, których projektant perków jeszcze nie wpisał.

@@ -5,7 +5,7 @@ UI_BACK,BACK,WRÓĆ
 ACTION_NOOP,WAIT,CZEKAJ
 ACTION_DEBUG_END_LIFE,END LIFE (DEBUG),ZAKOŃCZ ŻYCIE (DEBUG)
 ACTION_DEBUG_ADD_SAND,+60 S (DEBUG),+60 S (DEBUG)
-ACTION_DEBUG_REMOVE_SAND,−60 S (DEBUG),−60 S (DEBUG)
+ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
 ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
 TUT_FIRST_SAND,"Every grain is yours. Spend them well, or don't – they fall either way.","Każde ziarno jest twoje. Wydaj je dobrze albo nie – i tak spadną."
@@ -110,7 +110,7 @@ UI_NOTHING_HERE,NOTHING HERE,NIC TU
 UI_TRIAL_ODDS_FMT,{p}% LIVE,{p}% PRZEŻYJE
 UI_TRIAL_FMT,TRIAL {p}%,PRÓBA {p}%
 UI_TROPHY_DROP,+1 TROPHY,+1 TROFEUM
-UI_SURVIVOR_CHOIR,SURVIVOR → CHOIR,OCALONY → CHÓR
+UI_SURVIVOR_CHOIR,SURVIVOR > CHOIR,OCALONY > CHÓR
 UI_SURVIVOR_LOST,SURVIVOR · CHOIR FULL,OCALONY · CHÓR PEŁNY
 UI_CYCLE_FMT,CYCLE {s}S,CYKL {s}S
 UI_LAST_LOOT,LAST,OSTATNIO
@@ -293,3 +293,188 @@ UI_STAT_SURVIVORS,SURVIVORS,OCALENI
 UI_STAT_MACHINES,MACHINES,MASZYNY
 UI_SUMMARY_FOOT,Scars and perks stay with you forever.,Blizny i perki zostają z tobą na zawsze.
 UI_TO_SPEND_FMT,{n} TO SPEND,{n} DO WYDANIA
+ACTION_OPEN_COUNTER,GO TO THE COUNTER,IDŹ DO LADY
+ACTION_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
+ACTION_OPEN_ROOM,ENTER,WEJDŹ
+ACTION_BUILD_ROOM,BUILD,ZBUDUJ
+ACTION_USE_KEY,USE A KEY,UŻYJ KLUCZA
+ACTION_SACRIFICE,GIVE,ODDAJ
+ACTION_BUY_COUNTER,BUY,KUP
+ACTION_INSERT_CRYSTAL,INSERT,WŁÓŻ
+ACTION_DEBUG_ADD_KEY,+1 KEY (DEBUG),+1 KLUCZ (DEBUG)
+ACTION_DEBUG_ADD_CRYSTALS,+1 EACH CRYSTAL (DEBUG),+1 KAŻDY KRYSZTAŁ (DEBUG)
+WHY_NOT_YET,NOT YET,JESZCZE NIE
+WHY_LIMIT,MAX,MAKS.
+WHY_SOLD_OUT,SOLD OUT,WYPRZEDANE
+WHY_NO_TARGET,PICK A MACHINE,WYBIERZ MASZYNĘ
+WHY_NO_CURRENCY,CAN'T AFFORD,NIE STAĆ CIĘ
+WHY_NO_KEY,NO KEY,BRAK KLUCZA
+WHY_NOT_LOCKED,ALREADY OPEN,JUŻ OTWARTE
+WHY_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
+WHY_ALREADY,GIVEN,ODDANE
+WHY_CHAPEL_CLOSED,CHAPEL LOCKED,KAPLICA ZAMKNIĘTA
+WHY_BUILT,BUILT,ZBUDOWANE
+WHY_NOT_BUILDABLE,CAN'T BUILD,NIE DO ZBUDOWANIA
+WHY_NO_SLOT,NO CRYSTAL SLOT,BRAK SLOTU
+WHY_OCCUPIED,SLOT TAKEN,SLOT ZAJĘTY
+WHY_NO_CRYSTAL,NO CRYSTAL,BRAK KRYSZTAŁU
+WHY_NO_MACHINE,NO MACHINE,BRAK MASZYNY
+WHY_NO_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
+WHY_NO_ROOM_SCREEN,NOTHING TO SEE,NIC DO OGLĄDANIA
+WHY_ROOM_CLOSED,LOCKED · NEED A KEY,ZAMKNIĘTE · POTRZEBA KLUCZA
+UI_USE_A_KEY,USE A KEY · KEYS {n},UŻYJ KLUCZA · KLUCZE {n}
+UI_NO_KEY,NO KEY,BRAK KLUCZA
+UI_KEY_OPEN_FMT,OPEN · {room},OTWÓRZ · {room}
+UI_KEY_SLOT,+1 SLOT,+1 GNIAZDO
+UI_KEY_YEAR,+1 YEAR,+1 ROK
+UI_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
+UI_WORKSHOP_DISCOUNT,BUILD -15% SAND,BUDOWA -15% PIASKU
+UI_GO_TO_COUNTER,GO TO THE COUNTER,IDŹ DO LADY
+UI_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
+UI_SOLD_OUT,SOLD OUT,WYPRZEDANE
+UI_RESTOCK_FMT,RESTOCK {t},DOSTAWA {t}
+UI_DESTROYS_CRYSTAL,DISMANTLING DESTROYS THE CRYSTAL,ROZBIÓRKA NISZCZY KRYSZTAŁ
+CHIP_FRENZY,FRENZY,SZAŁ
+CHIP_GRACE,GRACE,ŁASKA
+PART_SCRAP_NAME,SCRAP,ZŁOM
+PART_SCRAP_DESC,"Springs, chains, teeth. Every machine past the first tier wants some.","Sprężyny, łańcuchy, zęby. Każda Maszyna powyżej pierwszego tieru chce trochę."
+CRYSTAL_QUARTZ_NAME,QUARTZ,KWARC
+CRYSTAL_GARNET_NAME,GARNET,GRANAT
+CRYSTAL_ONYX_NAME,ONYX,ONYKS
+CRYSTAL_OPAL_NAME,OPAL,OPAL
+CRYSTAL_QUARTZ_VERDICT_DESC,Verdict: work time ×0.6.,"Wyrok: czas pracy ×0,6."
+CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +0:03 sand.,Pokuta: każdy ocalony daje +0:03 piasku.
+CRYSTAL_QUARTZ_TRIAL_DESC,Trial: +10 to survive.,Próba: +10 do przeżycia.
+CRYSTAL_GARNET_VERDICT_DESC,Verdict: +50% blood.,Wyrok: +50% Krwi.
+CRYSTAL_GARNET_PENANCE_DESC,Penance: +50% souls.,Pokuta: +50% Dusz.
+CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays 25% in souls, a survival 25% in blood.","Próba: śmierć daje też 25% w Duszach, przeżycie 25% w Krwi."
+CRYSTAL_ONYX_VERDICT_DESC,"Verdict: 15% – loot ×3. 5% – it bites back (−0:10, even at the end).","Wyrok: 15% – łup ×3. 5% – odbicie (−0:10, nawet na końcu)."
+CRYSTAL_ONYX_PENANCE_DESC,Penance: 25% – the same one goes round again.,Pokuta: 25% – ten sam idzie na drugi cykl.
+CRYSTAL_ONYX_TRIAL_DESC,"Trial: two rolls, survival counts if either hits (never above 95%).","Próba: dwa rzuty, przeżycie, jeśli trafi którykolwiek (nigdy ponad 95%)."
+CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives 1 soul.,Wyrok: każde zabójstwo daje też 1 Duszę.
+CRYSTAL_OPAL_PENANCE_DESC,Penance: +15 to the survivor chance.,Pokuta: +15 do szansy na Ocalonego.
+CRYSTAL_OPAL_TRIAL_DESC,Trial: survivor chance ×2 (never above 90%).,Próba: szansa na Ocalonego ×2 (nigdy ponad 90%).
+ROOM_CHOIR_NAME,CHOIR,CHÓR
+ROOM_CHOIR_DESC,"The spared sing here. Souls, slowly.","Tu śpiewają ocaleni. Dusze, powoli."
+ROOM_ALEMBIC_NAME,ALEMBIC,ALEMBIK
+ROOM_ALEMBIC_DESC,Distil a survivor into something harder.,Przedestyluj ocalonego w coś twardszego.
+ROOM_HOOKS_NAME,HOOKS,HAKOWNIA
+ROOM_HOOKS_DESC,Hang what they left behind.,"Powieś, co po nich zostało."
+ROOM_FURNACE_NAME,FURNACE,PIEC
+ROOM_FURNACE_DESC,Burn a trophy for time.,Spal Trofeum za czas.
+ROOM_SCRAPYARD_NAME,SCRAPYARD,ZŁOMOWISKO
+ROOM_SCRAPYARD_DESC,+5 scrap every minute.,+5 Złomu co minutę.
+ROOM_WORKSHOP_NAME,WORKSHOP,WARSZTAT
+ROOM_WORKSHOP_DESC,Every machine you build costs 15% less sand until you die.,Każda budowana Maszyna kosztuje 15% mniej piasku do końca życia.
+ROOM_CHAPEL_NAME,CHAPEL,KAPLICA
+ROOM_CHAPEL_DESC,Give a piece of yourself for time.,Oddaj kawałek siebie za czas.
+SACRIFICE_FINGER_NAME,FINGER,PALEC
+SACRIFICE_FINGER_PENALTY,BUILD SAND ×1.25,"PIASEK BUDOWY ×1,25"
+SACRIFICE_EAR_NAME,EAR,UCHO
+SACRIFICE_EAR_PENALTY,STREAK 8 S > 6 S,PASSA 8 S > 6 S
+SACRIFICE_EYE_NAME,EYE,OKO
+SACRIFICE_EYE_PENALTY,RANSOM -5% > -2.5%,"OKUP -5% > -2,5%"
+SACRIFICE_HAND_NAME,HAND,DŁOŃ
+SACRIFICE_HAND_PENALTY,HELPER SLOTS -1,MIEJSCA POMOCNIKÓW -1
+TUT_FIRST_COUNTER,Everything has a price. Mine are honest.,Wszystko ma cenę. Moje są uczciwe.
+TUT_FIRST_BACKROOM,"The back rooms. Time doesn't stop here, so don't dawdle.","Zaplecze. Czas tu nie staje, więc nie zwlekaj."
+TUT_FIRST_CRYSTAL,Put it in a machine. It'll know what to do.,"Włóż go do Maszyny. Będzie wiedział, co robić."
+TUT_FIRST_KEY,A key. It opens a door back there – or makes room for one more machine. Your choice.,Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.
+TUT_FIRST_WORKSHOP,The workshop. Every machine you build from now on costs less sand.,"Warsztat. Każda Maszyna, którą od teraz zbudujesz, kosztuje mniej piasku."
+TUT_FIRST_CHAPEL,The chapel. Give a piece of yourself for time. The piece doesn't grow back.,Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.
+TUT_FIRST_SACRIFICE,That won't grow back.,To nie odrośnie.
+TUT_FIRST_RESTOCK,Fresh stones on the counter. Same prices.,Świeże kamienie na ladzie. Ceny te same.
+COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
+COUNTER_DISCOUNT_DESC,+0:15 sand for 10% of your blood (at least 25); +20% each time.,+0:15 piasku za 10% twojej Krwi (min. 25); +20% za każdym razem.
+COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
+COUNTER_TRIBUTE_NAME,TRIBUTE,DANINA
+COUNTER_TRIBUTE_DESC,"+2 years for 20% of your blood (at least 150); each next one +10%, 5 per life.","+2 lata za 20% twojej Krwi (min. 150); każda kolejna +10%, 5 na życie."
+COUNTER_TRIBUTE_SAY,Blood for years. Generous of me.,Krew za lata. Hojne z mojej strony.
+COUNTER_FRENZY_NAME,FRENZY,SZAŁ
+COUNTER_FRENZY_DESC,One machine works 50% faster for 0:30.,Jedna Maszyna pracuje 50% szybciej przez 0:30.
+COUNTER_FRENZY_SAY,Faster. Faster!,Szybciej. Szybciej!
+COUNTER_QUARTZ_NAME,QUARTZ,KWARC
+COUNTER_QUARTZ_DESC,"+1 quartz crystal. 2 on the shelf, fresh ones every 5:00.","+1 kryształ Kwarcu. 2 na półce, nowe co 5:00."
+COUNTER_QUARTZ_SAY,"Pretty, isn't it? Put it to work.","Ładny, prawda? Zagoń go do roboty."
+COUNTER_HIRE_EXECUTIONER_NAME,EXECUTIONER FOR HIRE,KAT DO WYNAJĘCIA
+COUNTER_HIRE_EXECUTIONER_DESC,"A helper who kills for you. 100 blood, each next one ×1.5.","Pomocnik, który zabija za ciebie. 100 Krwi, każdy kolejny ×1,5."
+COUNTER_HIRE_EXECUTIONER_SAY,He doesn't talk. I like that.,Nie gada. Lubię to.
+COUNTER_RANSOM_NAME,RANSOM,OKUP
+COUNTER_RANSOM_DESC,"Sand falls 5% slower until you die (25 / 50 / 100 souls, at most −15%).","Piasek sypie się 5% wolniej do końca życia (25 / 50 / 100 Dusz, max −15%)."
+COUNTER_RANSOM_SAY,Souls buy patience. Mine.,Dusze kupują cierpliwość. Moją.
+COUNTER_GRACE_NAME,GRACE,ŁASKA
+COUNTER_GRACE_DESC,Trials: +20 to survive for 0:30 (never above 95%).,Próby: +20 do przeżycia przez 0:30 (nigdy ponad 95%).
+COUNTER_GRACE_SAY,Feeling merciful? It passes.,Czujesz litość? Przejdzie.
+COUNTER_GARNET_NAME,GARNET,GRANAT
+COUNTER_GARNET_DESC,"+1 garnet crystal. 2 on the shelf, fresh ones every 5:00.","+1 kryształ Granatu. 2 na półce, nowe co 5:00."
+COUNTER_GARNET_SAY,Red suits you.,Do twarzy ci w czerwieni.
+COUNTER_HIRE_CONFESSOR_NAME,CONFESSOR FOR HIRE,SPOWIEDNIK DO WYNAJĘCIA
+COUNTER_HIRE_CONFESSOR_DESC,"A helper who spares for you. 100 souls, each next one ×1.5.","Pomocnik, który ocala za ciebie. 100 Dusz, każdy kolejny ×1,5."
+COUNTER_HIRE_CONFESSOR_SAY,He listens. Somebody should.,Słucha. Ktoś powinien.
+COUNTER_SEAL_NAME,THE SEAL,PIECZĘĆ
+COUNTER_SEAL_DESC,"Blocks the next shackles; if two come at once, you pick one.","Blokuje najbliższe Kajdany; gdy przyjdą dwie pary naraz, wybierasz jedną."
+COUNTER_SEAL_SAY,"A promise. Mine, for once.",Obietnica. Tym razem moja.
+COUNTER_BREAK_SHACKLE_NAME,BREAK THE SHACKLE,ZERWANIE KAJDAN
+COUNTER_BREAK_SHACKLE_DESC,Removes one shackle you wear.,Zdejmuje jedne noszone Kajdany.
+COUNTER_BREAK_SHACKLE_SAY,Snap. Doesn't that feel better?,Trzask. Czy nie lepiej?
+COUNTER_LAST_CHANCE_NAME,LAST CHANCE,OSTATNIA SZANSA
+COUNTER_LAST_CHANCE_DESC,At 0:00 you come back with 1:00. Once per life.,Przy 0:00 wracasz z 1:00. Raz na życie.
+COUNTER_LAST_CHANCE_SAY,One more minute. Just one.,Jeszcze minuta. Tylko jedna.
+HUD_PLAQUE_COUNTER,THE DEMON'S COUNTER,LADA DEMONA
+HUD_PLAQUE_BACKROOM,THE BACKROOM,ZAPLECZE
+HUD_PLAQUE_CHAPEL,THE CHAPEL,KAPLICA
+UI_BACK_TO_CELLAR,BACK TO THE CELLAR,WRÓĆ DO PIWNICY
+UI_BUY,BUY,KUP
+UI_CANCEL,CANCEL,ANULUJ
+UI_CAT_TIME,TIME,CZAS
+UI_CAT_BOOST,BOOST,DOPALACZ
+UI_CAT_CRYSTAL,CRYSTAL,KRYSZTAŁ
+UI_CAT_HELPER,HELPER,POMOCNIK
+UI_CAT_YEARS,YEARS,LATA
+UI_THE_DEMON,THE DEMON,DEMON
+UI_COUNTER_HELP,"Click anything around the demon. He names the price, BUY pays it.","Kliknij cokolwiek wokół demona. On poda cenę, KUP ją płaci."
+UI_COUNTER_NOTE,ONYX AND OPAL ARE NEVER SOLD HERE. ONLY THE ALEMBIC MAKES THEM.,ONYKSU I OPALU TU NIE SPRZEDAJĄ. ROBI JE TYLKO ALEMBIK.
+UI_COUNTER_SAY_IDLE,Come closer. Everything around me is for sale.,Podejdź bliżej. Wszystko wokół mnie jest na sprzedaż.
+UI_COUNTER_SAY_BOUGHT,A pleasure. Truly.,Przyjemność po mojej stronie. Naprawdę.
+UI_COUNTER_SAY_POOR,Your pockets are lighter than your sins.,Twoje kieszenie są lżejsze niż twoje grzechy.
+UI_PAID_IN_BLOOD,PAID IN BLOOD,PŁATNE KRWIĄ
+UI_PAID_IN_SOULS,PAID IN SOULS,PŁATNE DUSZAMI
+UI_PAID_IN_YEARS,PAID IN YEARS,PŁATNE LATAMI
+UI_OFFER_FMT,OFFER {n} / {max},OFERTA {n} / {max}
+UI_RANSOM_NOW_FMT,NOW -{now}% · MAX -{max}%,TERAZ -{now}% · MAKS. -{max}%
+UI_USES_FMT,{n} / {max},{n} / {max}
+UI_USED_FMT,USED {n},UŻYTE {n}
+UI_NOT_YET_MS_FMT,NOT YET · {m},JESZCZE NIE · {m}
+UI_ESC,ESC,ESC
+UI_SPEED_FMT,SPEED ×{m},TEMPO ×{m}
+UI_CRYSTAL_IN_FMT,CRYSTAL · {name},KRYSZTAŁ · {name}
+UI_CRYSTAL_EMPTY,EMPTY CRYSTAL SLOT,PUSTE GNIAZDO KRYSZTAŁU
+UI_INSERT,INSERT,WŁÓŻ
+UI_INSERT_FMT,INSERT · {m},WŁÓŻ · {m}
+UI_CRYSTAL_STOCK_FMT,×{n} IN STOCK,×{n} W ZAPASIE
+UI_CRYSTALS_NOTE,"Pick a crystal, then a machine with a free slot. Dismantling destroys the crystal.","Wybierz kryształ, potem Maszynę z wolnym gniazdem. Rozbiórka niszczy kryształ."
+UI_OWNED_FMT,{n} OWNED,MASZ {n}
+UI_KEYS_FMT,KEYS {n},KLUCZE {n}
+UI_LOCKED_KEY,LOCKED · KEY,ZAMKNIĘTE · KLUCZ
+UI_OPEN,OPEN,OTWARTE
+UI_SACRIFICE_ROOM,SACRIFICE ROOM,POKÓJ OFIARY
+UI_PRODUCE_FMT,+{n} · {t},+{n} · {t}
+UI_PRODUCE_EVERY_FMT,+{n} SCRAP EVERY {every} · NEXT {t},+{n} ZŁOMU CO {every} · NASTĘPNY {t}
+UI_TRAY,TRAY,TACA
+UI_SAND_STILL_FALLS_FMT,THE SAND STILL FALLS · {n} WAITING,PIASEK WCIĄŻ SYPIE · CZEKA {n}
+UI_NAV_BACKROOM,< BACKROOM,< ZAPLECZE
+UI_NAV_CHOIR,THE CHOIR,CHÓR
+UI_NAV_ALEMBIC,THE ALEMBIC,ALEMBIK
+UI_NAV_HOOKS,HOOKS & FURNACE,HAKOWNIA I PIEC
+UI_NAV_CHAPEL,CHAPEL,KAPLICA
+UI_USE_KEY,USE A KEY,UŻYJ KLUCZA
+UI_THE_CHAPEL,THE CHAPEL,KAPLICA
+UI_CHAPEL_SUB,"SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH","POKÓJ OFIARY · PIASEK TERAZ, KARA DO ŚMIERCI"
+UI_CHAPEL_HELP,Each part can be given once per life. The penalty shows in the HUD as a small badge.,Każdą część można oddać raz na życie. Kara wisi w HUD jako mała plakietka.
+UI_SAND_NOW,SAND NOW,PIASEK TERAZ
+UI_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
+UI_GIVEN,GIVEN,ODDANE
+UI_GIVE_FMT,GIVE THE {part},ODDAJ: {part}
+UI_GIVEN_FMT,{n} / {max} GIVEN,ODDANE {n} / {max}
+UI_DEMON_NOTE,"Time, crystals and boosts. Time stops at the counter.","Czas, kryształy i dopalacze. Przy Ladzie czas stoi."
+UI_TIME_STOPS,TIME STOPS THERE,TAM CZAS STOI

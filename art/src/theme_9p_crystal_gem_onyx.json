@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_crystal_gem_onyx",
+ "out": "assets/theme/9p_crystal_gem_onyx.png",
+ "note": "Pole kryształu – Onyks (rz. 4): ramka blood 4 + ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrVVrrrrKK",
+   "KKrrrrVVrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKrrrrrrrrrrKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

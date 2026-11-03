@@ -5,6 +5,8 @@
 # `+N` po cyklu (LootPop, `ui.loot_pop_s`), obrys `bone` (wolna Maszyna dla zaznaczonej ofiary), puls po 15 s
 # bezczynności (`idle_long`, taśma `idle_pulse`). Animacje Animatora z SpriteFrames `<art>`: idle / work
 # (+ `_reduced` przy Settings.blood_mode == reduced), klatka wyniku = `hit_frame` (hit-stop tylko wizualny).
+# M4: kryształ w gnieździe na bryle (makieta ScreenCellar: ikona ×2 przy prawej krawędzi, 35% wysokości) z błyskiem
+# `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0).
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -21,6 +23,8 @@ const LOOT_Y_BAR := -50
 const LOOT_Y_BUBBLE := -60  # nad dymkiem PULL! / podpowiedzią celu
 const LOOT_RISE := 3  # skok w górę całymi pikselami
 const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−1 px grafiki
+const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
+const CRYSTAL_TOP := 34
 
 var machine_id := -1
 var machine: Dictionary = {}
@@ -39,6 +43,9 @@ var _pop: Control
 var _pop_t := 0.0
 var _hit_t := 0.0
 var _mode := &""
+var _crystal: TextureRect
+var _crystal_anim := UiAnim.new()
+var _crystal_id := ""
 
 
 func _ready() -> void:
@@ -60,6 +67,12 @@ func _ready() -> void:
 	add_child(_sprite)
 	_anim.target = _sprite
 	add_child(_anim)
+	_crystal = TextureRect.new()
+	_crystal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_crystal.visible = false
+	add_child(_crystal)
+	_crystal_anim.target = _crystal
+	add_child(_crystal_anim)
 	_bar = Meter.new()
 	_bar.kind = &"cycle"
 	_bar.max_value = 1.0
@@ -109,7 +122,25 @@ func sync(m: Dictionary) -> void:
 		_pulse.visible = pulsing
 		if pulsing:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	_sync_crystal(str(m.get("crystal", "")))
 	_apply_visual(false)
+
+
+## Kryształ w gnieździe: sprite `crystal_<id>_32` (×2) + błysk `crystal_glint_<id>`; brak → ukryty.
+func _sync_crystal(id: String) -> void:
+	if id == _crystal_id:
+		return
+	_crystal_id = id
+	_crystal.visible = id != ""
+	if id == "":
+		_crystal_anim.stop()
+		return
+	var cdef := DB.crystal(StringName(id))
+	var art_id: StringName = cdef.get(&"icon_id") if cdef != null else StringName("crystal_%s_32" % id)
+	UiAssets.set_sprite(_crystal, art_id, SCALE)
+	_crystal.position = Vector2(SIZE.x - CRYSTAL_RIGHT - _crystal.size.x, CRYSTAL_TOP)
+	UiAssets.show_art(_crystal, _crystal_anim, StringName("crystal_glint_%s" % id), SCALE,
+		Vector2i(_crystal.size / SCALE))
 
 
 ## Podświetlenie celu dla zaznaczonej ofiary; `preview` = pole `preview` akcji place_victim (puste = brak celu).

@@ -1,0 +1,34 @@
+{
+ "id": "icon_sacrifice_finger",
+ "out": "assets/sprites/rooms/icon_sacrifice_finger.png",
+ "note": "GRIDS.sacrificeFinger: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "..VVVVVVVVVV....",
+   ".VDrVBBBBBBVVV..",
+   ".VrDVbBbBBVBBbV.",
+   ".VrBVbbfbbVbbbV.",
+   ".VDrVbbfbbbVVbV.",
+   ".VDDVffffffffbV.",
+   "..VVVVVVVVVVVV..",
+   "..VrV...........",
+   "..VrV...........",
+   "...V..VV........",
+   ".....VrrV.VV....",
+   "......VV.VrV...."
+  ]
+ ]
+}

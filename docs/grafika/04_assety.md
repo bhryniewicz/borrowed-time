@@ -294,6 +294,26 @@ Generator: `python3 art/cellar/gen_m2_sprites.py` → `art/src/<id>.json` → `a
 
 Rozjazdy z systemem: brak w wyglądzie (sprite'y 1:1). Świadomie: M2 §9 prosi o 9 wariantów ofiar (plain/mask/sack × 3 Ciężary) – system v3 rozróżnia Ciężar głową (twarz/maska/worek), więc zostają 3 sprite'y; osobne ikony 20 px Maszyn do listy niepotrzebne (`MachineListItem` używa spoczynku ×2).
 
+## W grze – Kryształy, Lada, Zaplecze, Kaplica (M4 faza A, 02.11.2026, status `placeholder`, demon za Ladą `ok`)
+
+Generator: `python3 art/backroom/gen_m4_sprites.py` (siatki z `art/backroom/system_grids_m4.json` = `GRIDS` bundla v136; PNG systemu kopiowane 1:1, sprawdzone piksel w piksel z makietą `ScreenDemonCounter`) – zapisuje też wpisy w `data/assets.json`. 9-patche: `art/theme/gen_theme.py`. Podglądy: `art/previews/m4_icons.png`, `m4_map_states.png`.
+
+| id | Plik | Rozmiar | Skala | Źródło w systemie |
+| --- | --- | --- | --- | --- |
+| `icon_crystal_quartz/onyx/opal` (+ `garnet` z M1) | `assets/sprites/ui/` | 13×17 | ×2 (bryła, HUD), ×3 kafel, ×5 półka | `GRIDS.crystal*` |
+| `icon_years`, `icon_confessor` | `assets/sprites/ui/` | 8×12, 16×16 | ×3 / ×2 (×5 na Ladzie) | `GRIDS.years`, `confessorIcon` |
+| `icon_lock_closed/open`, `icon_room_workshop/chapel` | `assets/sprites/rooms/` | 16×16 | ×2 | `GRIDS.lock*`, `room*` |
+| `icon_sacrifice_<finger/ear/eye/hand>` (+ `_reduced`, `_mini` 8×8), `sacrifice_splash` 32×20 | `assets/sprites/rooms/` | 16×16 | ×4 / mini ×2 | `GRIDS.sacrifice*` |
+| `counter_desk`, `counter_hands`, `counter_arrow`, `counter_item_<bloodlet/fury/tribute/ransom/grace/seal/shackles/lastchance>` | `assets/sprites/counter/` | jak w systemie | ×3 / towary ×5 | `Counter/*.png` |
+| `demon_counter_centre/left/right/pleased` | `assets/sprites/characters/` | 74×80 | ×3 | `Characters/demon-counter-*.png` (wariant B, D73) |
+| `bg_counter/chapel/choir/alembic/hooks` | `assets/sprites/backgrounds/` | 472×320 | ×3 | `Backroom/bg-*.png` |
+| `map_floor` (1416×960 ×1), `map_choir_0..5`, `map_hooks_0..2`, `map_alembic`, `map_furnace`, `map_tray`, `map_scrapyard`, `map_workshop`, `map_chapel`, `map_chapel_open`, `map_door` | `assets/sprites/backroom/` | 48×48 (drzwi 36×60) | ×3 | `Backroom/map-*.png` (alembik, piec, świece – klatka 0) |
+| **`map_scrapyard_built`**, **`map_workshop_open`** | `assets/sprites/backroom/` | 48×48 | ×3 | **własne**, przemalowane z obiektów systemu; system v137 (`Backroom/map-scrapyard-built.png`, `map-workshop-open.png`) |
+| aliasy: `icon_chip_frenzy/grace/workshop`, `icon_key_opt_workshop/chapel/slot/year`, `icon_part_scrap` | – | – | – | `alias_of` → towar Lady / ikona pomieszczenia / `icon_slot` / `icon_years` / `icon_scrap` |
+| `theme_9p_room_wall`, `crystal_tile`, `crystal_gem_<quartz/garnet/onyx/opal>`, `chip_good/bad`, `penalty` | `assets/theme/` | – | ×1 | CSS `.rm-wall`, `.bt-crystal`, `.bt-crystal__gem`, `.bt-chip`, plakietka kar z `RoomsPanel` |
+
+Bez nowych plików (istniejące wzory): etykiety obiektów mapy = `9p_wave`, cena towaru = `9p_pull` (`.rm-ptag`), `SOLD` = `9p_wave`, karta oferty = `9p_panel_permanent` (`.rm-offer`), okno Klucza = `9p_panel` + `9p_button_secondary(_hover)` (obrys `bone` wybranej opcji). Ikony grzechów na Maszynach (SIN MATCH) – są od M2 (`icon_sin_*`, `9p_tag_sin_match`). Kryształ na bryle Maszyny = `icon_crystal_*` ×2 przy prawym boku płyty (makieta ScreenCellar) – osobnego sprite'a 8×8 z `mechaniki/04` nie rysujemy (D56).
+
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
@@ -306,17 +326,18 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | A | **Trofea specjalne** Szczególnych: Młot (Kowal), Sakiewka (Lichwiarz), Talia (Hazardzista), Różaniec (Kapłan); Zegar jest | ok. 10×12 | Z2 |
 | A | **Ikony 18 Kajdan** (3 progi × wybór 1 z 3 + Ostatnie; tagi kill/spare/gamble/automation/time/economy) + rząd ikon w HUD | 16×16 ×2 | L4, L6 |
 | A | **Pasek Lat** `YEARS n / 100` z kreskami progów 25/50/75/90 % | 340×20 | L6 |
-| A | Ikony zasobów jako pliki: **Kwarc, Onyks, Opal** (Złom, Granat, Gniazdo, Klucz – są w grze od M1 jako PNG z siatek bundla, wyżej; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
+| A | ~~Ikony zasobów jako pliki: **Kwarc, Onyks, Opal**~~ (M4: `icon_crystal_*`) (Złom, Granat, Gniazdo, Klucz – są w grze od M1 jako PNG z siatek bundla, wyżej; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
 | A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) – Animator; stan „pełny” (nogi) jest od M2 (`cellar_chute_legs`) | ×3 | O1 |
 | A | **Pulsowanie bezczynnej Maszyny** (2 klatki obwódki – Animator z `machine_*_outline`); `PULL!` jest od M2 (`9p_pull`) | – | M12 |
 | A | **Awatar demona `talk`** (2 kl., 4 fps) – wsuwanie robi scena 3 skokami (M1) | 84×84 | W2 |
 | A | Warianty **`work_reduced`** 5 Maszyn z krwią (Animator; spoczynek `_reduced` 3 Maszyn tier I jest od M2) + `_reduced` spoczynku 9 Maszyn tier II–III (plama na płycie) | 48×48 | F4 |
 | A | **Animacje wyniku** Maszyny (zgon / ocalenie / los Próby) – krótkie sekwencje | 48×48 | 02-Pulapki „do zrobienia” |
-| B | **Złomowisko** – stany: zbudowane / pracujące (2–4 klatki) | 48×48 ×3 | Z3 |
-| B | **Warsztat** – obiekt otwarty na mapie (kłódka zdjęta, drzwi otwarte) z plakietką `BUILD −15% SAND`; **bez wnętrza/ekranu** (nic nie produkuje – D14b); żeton `−15% SAND` do HUD 32×32 | 48×48, 32×32 | Z3, D14b |
-| B | **Okno wyboru Klucza** `KeyChoicePopup` – 3 ikony opcji (drzwi Warsztatu, ołtarz Kaplicy, Gniazdo `+1`) + mała klepsydra roku | 32×32 | D1 |
+| B | **Złomowisko** – ~~zbudowane~~ (M4: `map_scrapyard_built`); pracujące 2 klatki – Animator | 48×48 ×3 | Z3 |
+| B | ~~**Warsztat** otwarty na mapie~~ (M4: `map_workshop_open`; plakietka `BUILD −15% SAND` – tekst UI; chip = `icon_chip_workshop`) | 48×48 | Z3, D14b |
+| B | ~~**Okno wyboru Klucza**~~ – M4: aliasy `icon_key_opt_*` (ikony pomieszczeń, Gniazdo, Lata ×2–×3); osobne ikony 32×32 tylko na prośbę autora | 32×32 | D1 |
 | A | **`ScreenPactChoice`** – 3 karty `PactCard` 480×680 (pieczęć Paktu ×3, 3 ikony gałęzi z `ICON24`), przycisk `NO PACT`, demon na dolnym pasku; zrzut `assets/Ekrany_zrzuty/ScreenPactChoice.png` po makiecie | 1920×1080 | D13, D13b |
-| B | Ikony pomieszczeń do zakładki ROOMS: Chór, Alembik, Hakownia/Piec, Złomowisko | 16×16 | Z3 |
+| B | Ikony pomieszczeń do zakładki ROOMS: Chór, Alembik, Hakownia/Piec, Złomowisko (M4 faza B: zastępczo `icon_soul`, `icon_crystal_quartz`, `icon_trophy`, `icon_scrap` w `RoomsTab`) | 16×16 | Z3 |
+| C | **Ikony żetonów** Szał i Łaska 16×16 (M4: aliasy `chip_frenzy` / `chip_grace` → towary Lady 14×12 / 11×14 ×1) | 16×16 | M4 |
 | B | Haki / taca **bez kropel** (`_reduced`) | – | F4 |
 | C | **Karta „Pierścień w Ścianie”** (+1 pierścień) – kandydat poza katalogiem 48; osobna karta „+1 Gniazdo rz. 7” **niepotrzebna** (Klucz daje Gniazdo w wyborze – D1) | 108×72 | D1 |
 | B | **Oferta schematu 1 z 3** – okno + 12 rysunków Maszyn tuszem na pergaminie (zamiast szkiców 20×20) | 20×20 → ok. 32×32 | S3, Schematy |
@@ -330,5 +351,7 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | C | **Menu HD**: logo gry, tło piwnicy HD, 4 plansze intro 1680×600 (+ `_reduced`) | – | W4 |
 | C | Okładka/klucz Steam | – | promotor |
 | C | Rzadcy 32×48 (jeśli decyzja o większym sprite'cie) | – | O5 |
+
+M4 faza B – aliasy id z danych Mechanika w `data/assets.json` (bez nowych plików): `crystal_<id>_32/_16` → `icon_crystal_<id>`, `counter_<item>` → `counter_item_*` / `icon_crystal_*` / `icon_helper` / `icon_confessor` (×5), `chip_frenzy/grace/workshop`, `sacrifice_<part>_32[_reduced]` → `icon_sacrifice_<part>[_reduced]`, `part_scrap_32` → `icon_scrap`, `map_<room>[_locked|_work]` → obiekty mapy (`map_workshop_work` = `map_workshop_open`, `map_chapel_work` = `map_chapel_open` do Q-088). Theme M4: `9p_ptag`, `9p_offer`, `9p_part_given`, `9p_stamp`, `9p_badge_run`, `9p_select` + warianty `Panel*` (Lada, Zaplecze, Kaplica, żetony).
 
 Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (wyeksportowane w M3: `assets/sprites/scar_tree/icons/icon_perk_<id>.png` + `icon_branch_<gałąź>.png`, 26×26 = 24×24 + obrys, generator `art/scar_tree/gen_scar_tree.py`), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.

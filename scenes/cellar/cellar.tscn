@@ -169,6 +169,16 @@ offset_bottom = -130.0
 grow_horizontal = 0
 grow_vertical = 0
 
+[node name="RoomLayer" type="Control" parent="PlayField"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 1480.0
+offset_bottom = 1024.0
+mouse_filter = 2
+
 [node name="PausedBadge" parent="PlayField" instance=ExtResource("7_badge")]
 layout_mode = 1
 anchors_preset = 5

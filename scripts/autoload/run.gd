@@ -2,8 +2,9 @@
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
-#   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak -> demon
-#   -> tutorial -> life. victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
+#   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
+#   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> demon -> tutorial -> life.
+#   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
 #   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
 # Zmiany stanu tylko przez GameAPI i systemy. Specyfikacja: docs/mechaniki/API.md §Run.
@@ -28,7 +29,9 @@ var souls: int = 0
 var scrap: int = 0
 var slots_total: int = 0
 var slots_used: int = 0
+## Zapas krysztalow: id -> liczba (M4). crystals_machines_only – osobny zapas tylko do Maszyn (Quartz Seed, S4).
 var crystals: Dictionary = {}
+var crystals_machines_only: Dictionary = {}
 var keys: int = 0
 var kills: int = 0
 var spared: int = 0
@@ -54,6 +57,9 @@ var profile: RunProfile = null
 var survivors: SurvivorSystem = null
 var resolve: ResolveSystem = null
 var machines: MachineSystem = null
+## M4: Zaplecze (pomieszczenia, klucze, Kaplica) i Lada Demona.
+var backroom: BackroomSystem = null
+var counter: CounterSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -68,6 +74,7 @@ func start(opts: Dictionary = {}) -> void:
 	slots_total = 0
 	slots_used = 0
 	crystals = {}
+	crystals_machines_only = {}
 	keys = 0
 	kills = 0
 	spared = 0
@@ -94,7 +101,9 @@ func start(opts: Dictionary = {}) -> void:
 	survivors = SurvivorSystem.new()
 	resolve = ResolveSystem.new(effects, streak, profile, survivors)
 	machines = MachineSystem.new(floor_sys, effects, resolve)
-	systems = [effects, chute, machines, survivors, streak, demon, tutorial, life]
+	backroom = BackroomSystem.new(effects, floor_sys)
+	counter = CounterSystem.new(effects)
+	systems = [effects, chute, machines, survivors, streak, backroom, counter, demon, tutorial, life]
 	is_alive = true
 
 
@@ -108,6 +117,8 @@ func start_floor() -> void:
 	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
 	if start_id != &"" and DB.machine(start_id) != null:
 		machines.build(start_id, true)
+	backroom.start_life()
+	counter.start_life()
 	chute.start_life()
 
 
@@ -147,6 +158,45 @@ func spend(currency: StringName, amount: int, source: StringName) -> bool:
 			scrap -= amount
 	_emit_currency(currency, -amount, source, -1)
 	return true
+
+
+## M4: krysztaly do zapasu (Lada, perk Quartz Seed, karty M8) -> crystal_gained. machines_only = zapas tylko do
+## Maszyn (nie do schematow – S4).
+func add_crystal(id: StringName, count: int, source: StringName, machines_only: bool = false) -> void:
+	if count <= 0:
+		return
+	var stock := crystals_machines_only if machines_only else crystals
+	stock[id] = int(stock.get(id, 0)) + count
+	EventBus.emit(&"crystal_gained", {
+		"crystal": String(id), "count": count, "source": String(source), "machines_only": machines_only,
+		"stock": crystal_count(id),
+	})
+
+
+## Zapas krysztalu (oba zapasy) – liczba w zakladce CRYSTALS.
+func crystal_count(id: StringName) -> int:
+	return int(crystals.get(id, 0)) + int(crystals_machines_only.get(id, 0))
+
+
+## Zdejmuje 1 krysztal do Maszyny: najpierw z zapasu machines_only (tylko tam sie przyda), potem ogolny.
+## Zwraca {ok, machines_only}.
+func take_crystal_for_machine(id: StringName) -> Dictionary:
+	for pair: Array in [[crystals_machines_only, true], [crystals, false]]:
+		var stock: Dictionary = pair[0]
+		if int(stock.get(id, 0)) > 0:
+			stock[id] = int(stock[id]) - 1
+			if int(stock[id]) <= 0:
+				stock.erase(id)
+			return {"ok": true, "machines_only": pair[1]}
+	return {"ok": false, "machines_only": false}
+
+
+## M4: +n kluczy (debug F8; karta KEY – M8) -> key_gained.
+func add_keys(n: int, source: StringName) -> void:
+	if n <= 0:
+		return
+	keys += n
+	EventBus.emit(&"key_gained", {"count": n, "keys": keys, "source": String(source)})
 
 
 func currency_value(currency: StringName) -> int:
@@ -221,6 +271,7 @@ func snapshot() -> Dictionary:
 		"slots_total": slots_total,
 		"slots_used": slots_used,
 		"crystals": crystals.duplicate(true),
+		"crystals_machines_only": crystals_machines_only.duplicate(true),
 		"keys": keys,
 		"kills": kills,
 		"spared": spared,
@@ -239,6 +290,9 @@ func snapshot() -> Dictionary:
 		"effects": effects.mods_json() if effects != null else [],
 		"scars_found": life.scars_found if life != null else 0,
 		"rescues_left": effects.rescues_left() if effects != null else 0,
+		"chips": effects.active_chips() if effects != null else [],
+		"backroom": backroom.to_json() if backroom != null else {},
+		"counter": counter.to_json() if counter != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/part_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scrap"
+name_key = "PART_SCRAP_NAME"
+desc_key = "PART_SCRAP_DESC"
+rarity = 1
+icon_id = &"part_scrap_32"

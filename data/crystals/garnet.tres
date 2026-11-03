@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CrystalDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/crystal_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"garnet"
+name_key = "CRYSTAL_GARNET_NAME"
+desc_key_by_family = {"penance": "CRYSTAL_GARNET_PENANCE_DESC", "trial": "CRYSTAL_GARNET_TRIAL_DESC", "verdict": "CRYSTAL_GARNET_VERDICT_DESC"}
+rarity = 3
+effects = {"penance": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}], "trial": [{"effect": "cross_currency_pct", "value": "crystals.garnet_trial_other"}], "verdict": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}]}
+icon_id = &"crystal_garnet_32"
+art_id = &"crystal_garnet_16"
+note = "Granat · rzadki · M7, M8 (Lada 150 Dusz) · Próba 25% drugiej waluty ROBOCZE"

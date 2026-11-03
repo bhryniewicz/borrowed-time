@@ -1,0 +1,21 @@
+{
+ "id": "theme_9p_select",
+ "out": "assets/theme/9p_select.png",
+ "note": "Obrys wybranej opcji / towaru: bone 3, środek pusty (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone"
+ },
+ "frames": [
+  [
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBB..BBB",
+   "BBB..BBB",
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBBBBBBB"
+  ]
+ ]
+}

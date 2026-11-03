@@ -1,0 +1,32 @@
+{
+ "id": "icon_sacrifice_finger_reduced",
+ "out": "assets/sprites/rooms/icon_sacrifice_finger_reduced.png",
+ "note": "GRIDS.sacrificeFingerReduced: krew ograniczona (opatrunek bone/bone-shade) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "..VVVVVVVVVV....",
+   ".VBVBBVBBBBVVV..",
+   ".VBBVbbVbBVBBbV.",
+   ".VbBbVbbVbVbbbV.",
+   ".VBbbbVbbVbVVbV.",
+   ".VbVffffVfffffV.",
+   "..VVVVVVVVVVVV..",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

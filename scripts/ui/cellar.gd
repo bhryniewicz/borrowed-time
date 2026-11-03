@@ -5,10 +5,20 @@
 # `GameAPI.decide(place_victim)`; przeciąganie ofiary na Maszynę – ta sama akcja; Esc / PPM / klik w posadzkę
 # anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
 # Ekran Budowy: pauzę robi akcja `open_build` / `close_screen` (Q-043) – Piwnica pokazuje scenę po `screen_opened`.
+# M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
+# Kaplica (`chapel`), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens: `screen_opened` dokłada ekran,
+# `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
 const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
+## id ekranu z `screen_opened` → scena nakładki pola gry (M4)
+const ROOM_SCREENS := {
+	"counter": "res://scenes/screens/counter/counter_screen.tscn",
+	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
+	"chapel": "res://scenes/screens/chapel/chapel_screen.tscn",
+	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
+}
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -24,6 +34,7 @@ const TOAST_STEP := -36
 @onready var _walkers: Control = %Walkers
 @onready var _overlay: Control = %Overlay
 @onready var _build_layer: Control = %BuildLayer
+@onready var _room_layer: Control = %RoomLayer
 
 var _selected := -1
 var _press_victim := -1
@@ -36,6 +47,7 @@ var _build: BuildScreen = null
 var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
+var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 
 
 func _ready() -> void:
@@ -54,7 +66,7 @@ func _ready() -> void:
 		_toast(int(p.get("machine", -1)), tr(key), &"icon_soul"))
 	EventBus.scar_found.connect(_on_scar_found)
 	EventBus.screen_opened.connect(_on_screen_opened)
-	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _close_build())
+	EventBus.screen_closed.connect(_on_screen_closed)
 	EventBus.life_started.connect(_on_life_started)
 	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
 			EventBus.machine_built, EventBus.machine_dismantled]:
@@ -256,13 +268,19 @@ func _open_popup(machine_id: int) -> void:
 	if v == null:
 		return
 	var dis: Dictionary = {}
+	var inserts: Array = []
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"dismantle" and int(a["params"].get("machine", -1)) == machine_id:
 			dis = a
+		elif a["id"] == &"insert_crystal" and int(a["params"].get("machine", -1)) == machine_id:
+			inserts.append(a)
 	_popup = POPUP.instantiate() as MachinePopup
 	_overlay.add_child(_popup)
-	_popup.setup(v.machine, dis)
+	_popup.setup(v.machine, dis, inserts)
 	_popup.dismantle_requested.connect(_on_dismantle)
+	_popup.insert_requested.connect(func(mid: int, c: String) -> void:
+		GameAPI.decide({"id": "insert_crystal", "params": {"machine": mid, "crystal": c}})
+		_close_popup())
 	var inv := _overlay.get_global_transform().affine_inverse()
 	var r := Rect2(inv * v.global_position, MachineView.SIZE)
 	_popup.place_near.call_deferred(r, Rect2(%Field.position, %Field.size))
@@ -282,7 +300,11 @@ func _on_dismantle(machine_id: int) -> void:
 # --- ekran Budowy -------------------------------------------------------------------------------------------------
 
 func _on_screen_opened(p: Dictionary) -> void:
-	if str(p.get("id", "")) != "build":
+	var sid := str(p.get("id", ""))
+	if ROOM_SCREENS.has(sid):
+		_open_room_screen(sid)
+		return
+	if sid != "build":
 		return
 	_close_build()
 	_cancel()
@@ -293,6 +315,41 @@ func _on_screen_opened(p: Dictionary) -> void:
 	_build_layer.add_child(_build)
 
 
+func _on_screen_closed(p: Dictionary) -> void:
+	var sid := str(p.get("id", ""))
+	if sid == "build":
+		_close_build()
+		return
+	for i in range(_rooms.size() - 1, -1, -1):
+		if str(_rooms[i]["id"]) == sid:
+			(_rooms[i]["node"] as Node).queue_free()
+			_rooms.remove_at(i)
+			break
+	if not _rooms.is_empty():
+		(_rooms.back()["node"] as CanvasItem).visible = true
+
+
+## Nakładka M4 na szczycie stosu; poprzednia (np. mapa pod Kaplicą) ukryta, Złomowisko-stub nad mapą.
+func _open_room_screen(sid: String) -> void:
+	_cancel()
+	_close_popup()
+	var node := (load(ROOM_SCREENS[sid]) as PackedScene).instantiate() as Control
+	if node.has_method(&"setup"):
+		node.call(&"setup", {"room": sid})
+	if node.has_signal(&"close_requested"):
+		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
+	if not _rooms.is_empty() and sid != "scrapyard":
+		(_rooms.back()["node"] as CanvasItem).visible = false
+	_room_layer.add_child(node)
+	_rooms.append({"id": sid, "node": node})
+
+
+func _close_rooms() -> void:
+	for r in _rooms:
+		(r["node"] as Node).queue_free()
+	_rooms.clear()
+
+
 func _close_build() -> void:
 	if _build != null:
 		_build.queue_free()
@@ -301,6 +358,7 @@ func _close_build() -> void:
 
 func _on_life_started(_p: Dictionary) -> void:
 	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
+	_close_rooms()
 	_close_popup()
 	_cancel()
 	for t in _toasts:
@@ -324,7 +382,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		_cancel()
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
-		if _build != null:
+		if not _rooms.is_empty() and _rooms.back()["node"] is BackroomScreen \
+				and (_rooms.back()["node"] as BackroomScreen).has_popup():
+			(_rooms.back()["node"] as BackroomScreen).close_key_popup()
+		elif _build != null or not _rooms.is_empty():
 			GameAPI.decide({"id": "close_screen"})
 		elif _popup != null:
 			_close_popup()

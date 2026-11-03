@@ -1,7 +1,10 @@
 # Maszyny na posadzce (M1–M5, M11, M12): budowa (koszt, Gniazda, miejsce), rozbiorka (zwrot Zlomu w dol), stany
 # idle -> occupied -> active -> cooldown -> idle, cykl w tickach (Run.life_time_ticks – stoi w pauzie),
 # bezczynnosc idle_pulse_after_s -> machine_idle_long. Wynik cyklu liczy ResolveSystem.
-# Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8. Instancja: Run.machines.
+# M4: slot krysztalu (tier II+; tier I tylko w buildzie debug przy floor.debug_crystal_tier1), insert_crystal,
+# rozbiorka niszczy krysztal (crystal_destroyed), Kwarc w Wyroku (cycle_mult), Onyks w Pokucie (drugi cykl),
+# boosty Maszyny z EffectSystem (Szal: value ticków pracy na tick – akumulator, stoi w pauzie).
+# Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8, 04 §2.3–2.4. Instancja: Run.machines.
 class_name MachineSystem
 extends RefCounted
 
@@ -10,6 +13,14 @@ const OCCUPIED: StringName = &"occupied"
 const ACTIVE: StringName = &"active"
 const COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
+## M4: drugi cykl Onyksu w Pokucie (placed_by w machine_cycle_started).
+const PLACED_BY_CRYSTAL: StringName = &"crystal"
+## M4: strumien Rng efektow krysztalow (nie przesuwa lupu/Prob).
+const CRYSTALS_STREAM: StringName = &"crystals"
+const WHY_NO_MACHINE: StringName = &"no_machine"
+const WHY_NO_SLOT: StringName = &"no_slot"
+const WHY_OCCUPIED: StringName = &"occupied"
+const WHY_NO_CRYSTAL: StringName = &"no_crystal"
 
 
 ## Maszyna postawiona w zyciu.
@@ -34,6 +45,11 @@ class MachineInst:
 	var cycles: int = 0
 	var last_loot: Dictionary = {}
 	var is_free: bool = false
+	## M4: ulamek ticku pracy z boostu (Szal ×1.5 – co drugi tick 2 ticki pracy).
+	var work_acc: float = 0.0
+	## M4: ofiary czekajace na drugi cykl (Onyks w Pokucie) – raz.
+	var repeat_victims: Array = []
+	var repeating: bool = false
 
 	func to_json() -> Dictionary:
 		var vs: Array = []
@@ -48,6 +64,7 @@ class MachineInst:
 			"cooldown_left_s": DB.balance.ticks_to_s(cooldown_left_ticks),
 			"idle_s": DB.balance.ticks_to_s(idle_ticks), "idle_long": idle_long,
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
+			"repeating": repeating,
 		}
 
 
@@ -78,7 +95,10 @@ func tick(_ticks: int = 1) -> void:
 	for m in instances.duplicate():
 		match m.state:
 			ACTIVE:
-				m.work_left_ticks -= 1
+				m.work_acc += effects.machine_speed(m.id)
+				var step := floori(m.work_acc + ResolveSystem.EPS)
+				m.work_acc -= step
+				m.work_left_ticks -= step
 				if m.work_left_ticks <= 0:
 					_finish_cycle(m)
 			COOLDOWN:
@@ -203,6 +223,12 @@ func dismantle(inst_id: int) -> int:
 	Run.slots_used -= def.slot_size if def != null else 0
 	if refund > 0:
 		Run.earn(&"scrap", refund, &"dismantle")
+	effects.remove_machine_boosts(m.id)
+	if m.crystal != &"":
+		EventBus.emit(&"crystal_destroyed", {
+			"machine": m.id, "def": String(m.def_id), "family": String(m.family), "crystal": String(m.crystal),
+			"cause": "dismantle",
+		})
 	EventBus.emit(&"machine_dismantled", {
 		"machine": m.id, "def": String(m.def_id), "refund_scrap": refund, "cells": cells,
 		"crystal_lost": String(m.crystal), "slots_used": Run.slots_used, "slots_total": Run.slots_total,
@@ -227,17 +253,70 @@ func idle_machines() -> Array[MachineInst]:
 	return out
 
 
-## Czas pracy w tickach: work_time_s × ofiara.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>.
+## Czas pracy w tickach: work_time_s × ofiara.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>
+## × krysztal cycle_mult (M4: Kwarc w Wyroku 0.6). Szal (boost) nie zmienia liczby ticków – przyspiesza ich uplyw.
 func work_ticks(m: MachineInst, v: VictimSystem.VictimInst) -> int:
 	var def := DB.machine(m.def_id) as MachineDef
 	var s := def.work_time_s * v.work_time_mult * effects.stat(&"machine_cycle_mult") \
-		* effects.stat(StringName("machine_cycle_mult_%s" % m.family))
+		* effects.stat(StringName("machine_cycle_mult_%s" % m.family)) * crystal_value(m, &"cycle_mult", 1.0)
 	return maxi(1, DB.balance.s_to_ticks(s))
+
+
+# --- krysztaly (M4) --------------------------------------------------------------------------------------------
+
+## Wartosc efektu krysztalu w Maszynie (rodzina Maszyny) albo default (brak krysztalu/efektu).
+func crystal_value(m: MachineInst, effect: StringName, default: float = 0.0) -> float:
+	if m == null or m.crystal == &"":
+		return default
+	var c := DB.crystal(m.crystal) as CrystalDef
+	return c.value(m.family, effect, default) if c != null else default
+
+
+## Liczba slotow krysztalu: MachineDef.crystal_slots (tier II+); tier I – 1 tylko w buildzie debug przy
+## balance floor.debug_crystal_tier1 (M4 §1 ROBOCZE, do M5).
+func crystal_slots(m: MachineInst) -> int:
+	var def := DB.machine(m.def_id) as MachineDef
+	if def == null:
+		return 0
+	if def.crystal_slots > 0:
+		return def.crystal_slots
+	if OS.is_debug_build() and bool(DB.balance.get_value("floor.debug_crystal_tier1", false)):
+		return 1
+	return 0
+
+
+## {ok, why}: no_machine, no_slot, occupied, no_crystal.
+func can_insert(inst_id: int, crystal: StringName) -> Dictionary:
+	var m := get_inst(inst_id)
+	if m == null:
+		return {"ok": false, "why": WHY_NO_MACHINE}
+	if crystal_slots(m) <= 0:
+		return {"ok": false, "why": WHY_NO_SLOT}
+	if m.crystal != &"":
+		return {"ok": false, "why": WHY_OCCUPIED}
+	if DB.crystal(crystal) == null or Run.crystal_count(crystal) <= 0:
+		return {"ok": false, "why": WHY_NO_CRYSTAL}
+	return {"ok": true, "why": &""}
+
+
+## Wklada krysztal (sprawdz can_insert wczesniej) – zostaje do konca zycia; czytany przy cyklu/rozstrzygnieciu.
+func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
+	var m := get_inst(inst_id)
+	var taken := Run.take_crystal_for_machine(crystal)
+	m.crystal = crystal
+	var payload := {
+		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "tier": m.tier,
+		"crystal": String(crystal), "machines_only": bool(taken["machines_only"]), "stock": Run.crystal_count(crystal),
+		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
+	}
+	EventBus.emit(&"crystal_inserted", payload)
+	return payload
 
 
 ## Ofiara wchodzi: occupied -> od razu active (M2; Seria czeka na komplet – M5). Wycena przeliczana przy wejsciu.
 func place_victim(m: MachineInst, v: VictimSystem.VictimInst, placed_by: StringName = PLACED_BY_PLAYER) -> void:
 	m.victims.append(v)
+	m.work_acc = 0.0
 	m.placed_by = placed_by
 	_set_state(m, OCCUPIED)
 	m.work_total_ticks = work_ticks(m, v)
@@ -263,6 +342,8 @@ func to_json() -> Array:
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null and def.family == &"trial":
 			d["p_survive"] = resolver.trial_chance(m, null)
+		d["crystal_slots"] = crystal_slots(m)
+		d["speed"] = effects.machine_speed(m.id)
 		out.append(d)
 	return out
 
@@ -270,6 +351,13 @@ func to_json() -> Array:
 func _finish_cycle(m: MachineInst) -> void:
 	var outcomes := resolver.resolve(m)
 	m.cycles += 1
+	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – po przerwie Maszyna rusza bez nowej ofiary.
+	var p_repeat := crystal_value(m, &"repeat_cycle_chance", 0.0)
+	if not m.repeating and p_repeat > 0.0 and Rng.roll(CRYSTALS_STREAM, p_repeat):
+		m.repeat_victims = m.victims.duplicate()
+		for o: Variant in outcomes:
+			(o as Dictionary)["repeat"] = true
+	m.repeating = false
 	m.victims.clear()
 	EventBus.emit(&"machine_cycle_finished", {
 		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "outcomes": outcomes,
@@ -281,6 +369,17 @@ func _finish_cycle(m: MachineInst) -> void:
 
 
 func _to_idle(m: MachineInst) -> void:
+	if not m.repeat_victims.is_empty():
+		var again: Array = m.repeat_victims
+		m.repeat_victims = []
+		m.repeating = true
+		_set_state(m, IDLE)
+		for i in again.size():
+			if i == again.size() - 1:
+				place_victim(m, again[i], PLACED_BY_CRYSTAL)
+			else:
+				m.victims.append(again[i])
+		return
 	m.idle_ticks = 0
 	m.idle_long = false
 	_set_state(m, IDLE)

@@ -17,6 +17,6 @@ price_effects = Array[Dictionary]([])
 icon_id = &"icon_perk_masters_workshop"
 pos = Vector2(536, 350)
 shape = &"diamond"
-status = &"waiting_for_effect"
-effect_milestone = "M4"
-note = "perki/01 §3 · zbieg Maszyny+Kreślarz · druga część ROBOCZE · czytelnik BackroomSystem M4"
+status = &"implemented"
+effect_milestone = ""
+note = "perki/01 §3 · zbieg Maszyny+Kreślarz · implemented M4 (flaga room_scrapyard_built_at_start + backroom_upgrade_price_mult – BackroomSystem; potwierdzone Q-085) · ×0.7 w M4 bez celu (jedyne BUILD = Złomowisko, już stoi) – nabierze sensu z kolejnymi BUILD · ROBOCZE"

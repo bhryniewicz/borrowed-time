@@ -1,0 +1,30 @@
+{
+ "id": "theme_9p_room_wall",
+ "out": "assets/theme/9p_room_wall.png",
+ "note": "Napis działu na ścianie (.rm-wall: PAID IN BLOOD, THE ALEMBIC): void, ink 3, scab 2, cień 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKDDDDDDKKKKKK",
+   "KKKDDDDDDKKKKKK",
+   "KKKDDVVDDKKKKKK",
+   "KKKDDVVDDKKKKKK",
+   "KKKDDDDDDKKKKKK",
+   "KKKDDDDDDKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

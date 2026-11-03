@@ -1,0 +1,24 @@
+{
+ "id": "icon_sacrifice_ear_mini",
+ "out": "assets/sprites/rooms/icon_sacrifice_ear_mini.png",
+ "note": "GRIDS.sacrificeEarMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby) (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "..VVVV..",
+   ".VBBBbV.",
+   ".VBVVbV.",
+   ".VBV.Vb.",
+   ".VBbVVV.",
+   ".VfBbV..",
+   "..VfbV..",
+   "...VV..."
+  ]
+ ]
+}

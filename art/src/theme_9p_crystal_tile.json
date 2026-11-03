@@ -1,0 +1,29 @@
+{
+ "id": "theme_9p_crystal_tile",
+ "out": "assets/theme/9p_crystal_tile.png",
+ "note": "CrystalTile (.bt-crystal): void, ink 3, wewn. panel 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKAAAVVAAAKKK",
+   "KKKAAAVVAAAKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKAAAAAAAAKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKK"
+  ]
+ ]
+}

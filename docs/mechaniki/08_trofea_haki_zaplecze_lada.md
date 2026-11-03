@@ -1,8 +1,8 @@
 # 08 · Trofea, Haki, Zaplecze i Lada Demona
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
+**Stan na:** 03.11.2026 · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (Trofea, Haki) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
 **Źródła:** Kolejka ofiar v3 §7–§9; Krew i Dusze v3 2.3, 2.6, 4.2–4.3; Lata v3 4.1, 3.6; Maszyny v3 §4–§5; Koperty v2 (Lichwa, Demon Pamięta); Perki §4 (Chapel Key, Master's Workshop); Piwnica v4 §5, §7.
-**Liczby robocze**, `data/backroom/*.tres`, `data/counter/*.tres`.
+**Liczby robocze** – `data/balance.json → backroom`, `counter`; `data/rooms/*.tres`, `data/counter_items.json` (formuły cen), `data/sacrifices.json` (Kaplica); staty `build_sand_mult`, `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `backroom_upgrade_price_mult`.
 
 ---
 
@@ -53,7 +53,7 @@ Specjalne Trofea:
 
 | Rodzaj | Pomieszczenia | Jak się dostaje | Czas |
 | --- | --- | --- | --- |
-| Od startu | **Chór** (`choir`), **Alembik** (`alembic`), **Hakownia** (`hook_room`) z **Piecem** (`furnace`) | są; waluty kupują ulepszenia (miejsca, kotły, Haki) | płynie |
+| Od startu | **Chór** (`choir`), **Alembik** (`alembic`), **Hakownia** (`hooks`) z **Piecem** (`furnace`) | są; waluty kupują ulepszenia (miejsca, kotły, Haki) | płynie |
 | Do zbudowania | **Złomowisko** (`scrapyard`) | jeden przycisk `BUILD · 60 BLOOD + 15 SOULS`; bez schematu; 5 Złomu / min | płynie |
 | Za kluczem | **Warsztat** (`workshop`), **Kaplica** (`chapel`) | tylko klucz (albo perk od startu); bez schematu i budowy | płynie |
 | Próg (`threshold`) | czekający Ocaleni | zawsze | – |
@@ -82,10 +82,10 @@ Warsztat (D14b): po otwarciu **koszt budowy Maszyn w piasku −15% do końca ży
 
 | Część | EN | Piasek teraz | Kara do końca życia | W kodzie |
 | --- | --- | --- | --- | --- |
-| Palec | FINGER | +0:36 | budowa Maszyn ×1,25 (koszt budowy i schematu – waluty i Złom; piasek też) | `machine_cost_mult` 1.25 |
-| Ucho | EAR | +0:45 | Passa spada po 3 s zamiast 4 | `streak_window_s` 3 |
-| Oko | EYE | +1:03 | Dusze dają mniej piasku: Okup, Odkupienie, Zegarmistrz w Chórze ×0,5 (ROBOCZE) | `souls_to_sand_mult` 0.5 |
-| Dłoń | HAND | +1:30 | −1 miejsce pomocnika | `helper_slots` −1 |
+| Palec | FINGER | +0:36 | budowa Maszyn ×1,25 – **tylko piasek budowy** (decyzja autora 2026-11-03; waluty, Złom i schematy bez zmian) | `build_sand_mult` ×1.25 (op `layer` – mnożąco z Warsztatem: 0.85 × 1.25 = 1.0625) |
+| Ucho | EAR | +0:45 | Passa spada po 6 s zamiast 8 (−25%, D74) | `streak_window_s` mult 0.75 |
+| Oko | EYE | +1:03 | Dusze dają mniej piasku: Okup, Odkupienie, Zegarmistrz w Chórze ×0,5 (ROBOCZE; M4: Okup −2,5% na stopień, także kupiony wcześniej) | `souls_to_sand_mult` mult 0.5 |
+| Dłoń | HAND | +1:30 | −1 miejsce pomocnika | `helper_slots_start` add −1 (czytelnik M6) |
 
 Każda część **raz na życie**; karta pokazuje piasek i karę w liczbach „przed → po” przed `GIVE`. Plakietka kary w HUD (ikona z tooltipem). Krew ograniczona: ikony z opatrunkiem, bez rozbryzgu. Kaplica **nie daje lat** w MVP (Lata 3.6 „2–3 lata” – ROBOCZE: nie; zgłoszone).
 
@@ -95,7 +95,7 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 
 | Dział | Pozycja | EN | Waluta | Efekt | Cena | Limit / wzrost |
 | --- | --- | --- | --- | --- | --- | --- |
-| Krew | Upust | BLEED OUT | Krew | +0:15 | 10% posiadanej (min 25) | +5 pp za zakup |
+| Krew | Upust | BLEED OUT | Krew | +0:15 | 10% posiadanej (min 25) | +20 pp za zakup (D78; było +5 pp) |
 | Krew | Danina | TRIBUTE | Krew | +2 lata | 20% posiadanej (min 150) | +10 pp za zakup, max 5/życie |
 | Krew | Szał | FRENZY | Krew | wybrana Maszyna 50% szybciej przez 0:30 | 40 | ta sama Maszyna: odświeża; różne Maszyny: osobno |
 | Krew | Kwarc | QUARTZ | Krew | +1 Kwarc | 75 | oferta 2 szt. (Kwarc/Granat), odnawia się co 5:00 |
@@ -112,6 +112,23 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 Mnożniki cen: Lichwa (Kajdany) +25%; Demon Pamięta +25% przez 1:00; Krąg VI: ceny w latach +25%. Loaded Help – poza MVP (D2); Łaska bez zniżki perkowej.
 
 Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikiem; licznik stoi w pauzie.
+
+### 2.6 Reguły dla kodu (M4)
+
+**Zaplecze (`BackroomSystem`, `Run.backroom`).**
+1. Start życia (`Run.start_floor`, po perkach): `kind start` (Chór, Alembik, Hakownia, Piec) → `open`; `kind build` (Złomowisko) → `buildable`, albo `built` przy fladze `room_scrapyard_built_at_start` (Master's Workshop) / efekcie `room_prebuilt`; `kind key` (Warsztat, Kaplica) → `locked`, albo `open` przy `room_chapel_open_at_start` (Chapel Key) / `room_open_start` (zdarzenie `room_opened {by: perk}`).
+2. `build_room {room}`: koszt `build_cost × backroom_upgrade_price_mult` (do 5) – Złomowisko 60 Krwi + 15 Dusz (Master's Workshop ×0.7 → 40 + 10); odmowy `built`, `no_blood`, `no_souls`.
+3. Produkcja: pomieszczenie z `produce` po zbudowaniu co `every_s` (60 s) czasu życia bez pauz → `Run.earn(scrap, 5, room:scrapyard)` + `room_produced`. Licznik od chwili zbudowania; w pauzie stoi.
+4. Otwarcie/zbudowanie nakłada `on_open_effects` ze źródłem `room:<id>` do końca życia; Warsztat: `stat_mod build_sand_mult mult 0.85` z żetonem `UI_WORKSHOP_DISCOUNT` (D14b) – koszt piasku każdej budowy (akcja `build_machine.cost.sand_s`) ×0,85 (0:20 → 0:17).
+5. Klucz (`use_key {target}`, D1): cele = zamknięte pomieszczenia `kind key` + `slot` + `year`. Pomieszczenie → `open` do końca życia + efekty; `slot` → `Run.slots_total += 1` (ponad limit perków; odmowa `floor_full`, gdy `slots_total ≥ min(backroom.key_slot_max_spots, 15)`); `year` → `not_yet` do M9 (typ `add_years` planned). Klucz zużyty dopiero w `decide` – `CANCEL` w `KeyChoicePopup` nie woła akcji. Gniazda z Klucza i otwarte pomieszczenia wracają do bazy przy nowym życiu.
+6. Kaplica (`sacrifice {part}`, Kaplica `open`): raz na część na życie; `Hourglass.add_sand(sand_s, sacrifice)` (nie zabójstwo – poza limitem C3), efekt kary z `data/sacrifices.json` (liczby `sand_s` i `effect.value` = ścieżki do `balance.json → backroom.sacrifice.<part>` – `--override` działa, Q-090) ze źródłem `sacrifice:<part>` i żetonem `kind: bad` (plakietka w HUD); `body_part_sacrificed {before, after}`; po Oku przeliczany Okup.
+7. Ekrany: `open_backroom` (bez pauzy), `open_room {room}` tylko z mapy (szczyt stosu `backroom`): Kaplica i Złomowisko (M4), Chór/Alembik/Hakownia/Piec → `not_yet` (UI: `room_stub`), Warsztat – bez ekranu (`no_room_screen`).
+
+**Lada (`CounterSystem`, `Run.counter`).**
+8. `open_counter` → `Hourglass.push_pause(&"counter")`; `close_screen` zdejmuje. Zakupy (`buy_counter`) nie wymagają otwartej Lady (boty), UI woła je z ekranu Lady.
+9. Pozycje i formuły: `data/counter_items.json` (liczby = ścieżki w `balance.json → counter`). Upust: `max(25, do 5(Krew × (0.10 + 0.20 × zakupy)))` (D78, `counter.discount_step_pp`) → `+0:15` (`sand_added {source: counter:discount}`, poza limitem zabójstw). Okup: ceny `[25, 50, 100]`, każdy stopień −5% tempa, łącznie ≤ `ransom_cap` 0.15 (twardy limit); tempo = `1 − min(0.05 × n, 0.15) × souls_to_sand_mult` (`Hourglass.push_rate_mult(&"ransom")`, podmiana); Cichy Piasek (M8) osobno: `rate × (1 − quiet_sand_pct)`, max 0.04 (D8c). Szał: 40 Krwi, akcja per Maszyna (`machine`), `machine_boost_timed` ×1,5 tempa pracy przez 30 s (licznik stoi w pauzie; ta sama Maszyna odświeża, różne – osobno). Łaska: 40 Dusz (stała – Loaded Help poza MVP), `timed_stat_mod trial_survive_add +20` przez 30 s (źródło `counter:grace`, odświeża). Kwarc 75 Krwi / Granat 150 Dusz z oferty 2+2, odnowienie co 300 s czasu życia.
+10. Pozycja z efektem `planned` (Danina, najem Kata/Spowiednika, Pieczęć, Zerwanie, Ostatnia Szansa) = `not_yet` – widoczna z ceną liczbą, niekupowalna. Kolejność odmów: `not_yet` → `locked` → `limit` → `sold_out` → `no_target` → `no_currency`.
+11. Wszystko zerowane na start życia (zakupy, oferta, Okup, licznik odnowienia).
 
 ---
 
@@ -130,7 +147,10 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 - **Lada w alarmie:** dostępna (pauza), Ostatnia Szansa widoczna na ladzie i w panelu – ten sam zakup.
 - **Kaplica otwarta perkiem + karta KEY:** w oknie wyboru `OPEN · WORKSHOP`, `+1 SLOT`, `+1 YEAR`; drugi KEY (wszystko otwarte) → `+1 SLOT` albo `+1 YEAR` (D1).
 - **Klucz a Gniazda na limicie z perków:** `+1 SLOT` działa ponad limit perkowy; blokuje tylko fizyczny brak miejsca na posadzce (15) – wtedy opcja wyszarzona z powodem `FLOOR FULL`.
-- **Warsztat a Palec z Kaplicy:** mnożniki się składają (×1,25 × 0,85 ≈ ×1,06 na piasek); Palec dotyczy też walut i Złomu, Warsztat tylko piasku (D14b).
+- **Warsztat a Palec z Kaplicy:** mnożniki się składają (×1,25 × 0,85 = ×1,0625 na piasek; M4: Palec jako warstwa `layer`). Palec dotyczy tylko piasku budowy (decyzja autora 2026-11-03) – waluty i Złom bez zmian.
+- **Upust przy dużej Krwi (M4, D78):** cena rośnie o 20 pp na zakup – 10, 30, 50, 70, 90% posiadanej Krwi, od 5. zakupu ≥ 100% (praktyczny limit ok. 5 zakupów); Analityk sprawdza „nieskończone życie”.
+- **Oko po Okupie (M4):** Okup −15% → −7,5% od chwili oddania Oka (ROBOCZE – wariant z §3 wyżej).
+- **Szał na Maszynie w trakcie cyklu:** przyspiesza resztę bieżącego cyklu (tempo ticków pracy); rozbiórka zdejmuje Szał.
 - **Złomowisko a Pakt Master's Workshop:** `BUILT` od startu, przycisk `BUILD` znika.
 - **Oko a Okup kupiony przed Okiem:** mnożnik 0,5 działa na tempo od chwili oddania (Okup −15% → −7,5%) – ROBOCZE; prostsza alternatywa: Oko dotyczy tylko przyszłych efektów. Zgłoszone.
 - **Dłoń przy 2/2 pomocnikach:** nikt nie znika (`07`).
@@ -161,7 +181,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 | Staty | `hook_blood_add` 0.05 × n, `machine_cost_mult`, `build_sand_mult` (Warsztat 0.85 – D14b), `slots_total` (+1 za Klucz – D1), `streak_window_s`, `souls_to_sand_mult`, `helper_slots`, `price_mult_all` (Lichwa, Demon Pamięta), `years_price_mult` (Krąg VI) |
 | Sygnały | `trophy_dropped(uid, def_id, machine_id)`, `trophy_hung(uid, hook_index)`, `trophy_burnt(uid, effect, auto)`, `tray_overflow(burnt_uid)`, `hook_bought(count)`, `room_built(room)`, `room_unlocked(room, by)` (`key`/`perk`), `key_gained`, `key_used(target)` (`target`: `room_id` / `slot` / `year`), `chapel_given(part, sand, penalty)`, `counter_opened`, `counter_bought(item, price, currency)`, `counter_offer_refreshed(items)`, `boost_started(id, duration)`, `boost_ended(id)`, `seal_bought`, `seal_consumed(stage)`, `shackle_broken(id)`, `years_wagered(stake, won, payout)` |
 | GameAPI | `decide({type:"trophy", uid, action:"hang"|"burn"|"unhook_burn"})`, `decide({type:"buy_hook"})`, `decide({type:"build_room", room})`, `decide({type:"use_key", target})` (`target` ∈ {`workshop`, `chapel`, `"slot"`, `"year"`}; odmowy: `no_key`, `not_locked`, `floor_full`) – D1, `decide({type:"chapel_give", part})`, `decide({type:"buy_counter", item, target})`, `decide({type:"wager_years", stake})` |
-| Dane | `data/trophies/*.tres` ×9, `data/backroom/{choir,alembic,hook_room,scrapyard,workshop,chapel}.tres`, `data/counter/*.tres` ×13 |
+| Dane | `data/trophies/*.tres` ×9, `data/rooms/{choir,alembic,hooks,furnace,scrapyard,workshop,chapel}.tres`, `data/counter_items.json` (13 pozycji), `data/sacrifices.json` (liczby w `balance.json → backroom.sacrifice`) |
 
 ---
 
@@ -239,3 +259,14 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 | Jedna część: Złom; Mechanizm usunięty | D14, D14c |
 | Warsztat: koszt budowy Maszyn w piasku −15% do końca życia | D14b |
 | Blizna ze spalenia specjalnego Trofeum (ROBOCZE) | D6 |
+
+## 10. Testy (M4)
+
+- [x] Złomowisko 60/15 → +5 Złomu po 60 s, w pauzie stoi (`test_backroom_system.gd`)
+- [x] Master's Workshop: zbudowane od startu, koszt −30%; Chapel Key: Kaplica otwarta; `room_prebuilt`/`room_open_start`
+- [x] Klucz: pomieszczenie do końca życia (następne życie zamknięte), `+1 SLOT` ponad perki i reset, `floor_full` przy 15, `year` `not_yet`, brak `decide` = klucz zostaje, `all_open` → tylko `slot`/`year`
+- [x] Warsztat 0:20 → 0:17 w akcji `build_machine` + stały żeton; z Palcem 0.85 × 1.25
+- [x] Kaplica: 4 kary (przed → po), raz na życie, `sand_added {source: sacrifice}`, Ucho 8 → 6 s (D74)
+- [x] Lada: Upust formuła i krok, min 25, `--override counter.discount_pct`; Okup 25/50/100, cap 15% + Cichy Piasek osobno, Oko −2,5%; Szał wymaga Maszyny, przyspiesza cykl, żeton z Maszyną; Łaska +20 na 30 s, odświeża, stała cena; oferta 2/2 i odnowienie co 300 s (stoi w pauzie); NOT YET; reset na życie; pauza `counter` (`test_counter_system.gd`)
+- [x] Żetony: to samo źródło odświeża, różne dodają się, stoją w pauzie, `boost_ended` (`test_effect_chips.gd`)
+- [x] headless: krwawy kupuje Upust (życie > 180 s), duszny Okup, determinizm JSONL (`tests/sim/test_m4_life.gd`)

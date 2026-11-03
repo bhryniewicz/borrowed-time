@@ -2,6 +2,8 @@
 # zasoby 3 kolumny (Gniazda, Złom, Trofea, Szczególni, Blizny), Waga, zakładki-ikony, nagłówek i lista.
 # M2: Passa `STREAK ×m` (Q-037), Chór `+n / 20S`, Waga ze snapshotu `profile`, zakładka MACHINES (MachinesTab);
 # zakładki poza MACHINES zablokowane (`NOT YET`). Trofea na Hakach (M7) – zaślepka.
+# M4: zakładki CRYSTALS (CrystalsTab), ROOMS (RoomsTab), DEMON (DemonTab) otwarte; żetony EffectChip i plakietki
+# kar pod klepsydrą (EffectChips); otwarcie Lady → DEMON, Zaplecza → ROOMS.
 # UI tylko czyta stan i słucha EventBus – nic nie liczy, nic nie zapisuje.
 extends PanelContainer
 
@@ -15,8 +17,13 @@ const TABS := [
 	[&"demon", &"icon_pact", 2, "TAB_DEMON"],
 ]
 const TAB_SIZE := Vector2(50, 50)
-## Zakładki dostępne w M1 (reszta: M4–M8).
-const TABS_OPEN: Array[StringName] = [&"machines"]
+## Zakładki dostępne (M4: + CRYSTALS, ROOMS, DEMON; HELPERS – M6, ENVELOPES – M8).
+const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"rooms", &"demon"]
+## ekran (screen_opened) → zakładka
+const SCREEN_TAB := {"counter": &"demon", "backroom": &"rooms", "chapel": &"rooms", "scrapyard": &"rooms"}
+
+var tab := &"machines"
+var _lists: Dictionary = {}  # zakładka → węzeł listy
 
 var _tab_buttons: Dictionary = {}
 
@@ -55,6 +62,13 @@ func _ready() -> void:
 	sw.anti_aliasing = false
 	_swatch.add_theme_stylebox_override(&"panel", sw)
 	_build_tabs()
+	_build_lists()
+	var chips := EffectChips.new()
+	$VBox/HourglassHud.add_sibling(chips)
+	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
+		var t: Variant = SCREEN_TAB.get(str(p.get("id", "")), null)
+		if t != null:
+			select_tab(t))
 	for s: Signal in [EventBus.sand_changed, EventBus.life_started, EventBus.life_settled, EventBus.currency_changed,
 			EventBus.streak_changed, EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
 			EventBus.survivor_appeared, EventBus.victim_died]:
@@ -107,8 +121,16 @@ func refresh() -> void:
 			_scales_bar.zone = 2
 	_scales_bar.share = 1.0 - blood_share
 	_swatch_color(scales)
-	_list_title.text = tr("TAB_MACHINES")
-	_list_info.text = tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total})
+	_list_title.text = tr(_tab_key(tab))
+	match tab:
+		&"crystals":
+			_list_info.text = tr("UI_OWNED_FMT").format({"n": CrystalsTab.owned()})
+		&"rooms":
+			_list_info.text = tr("UI_KEYS_FMT").format({"n": Run.keys})
+		&"demon":
+			_list_info.text = tr("UI_TIME_STOPS")
+		_:
+			_list_info.text = tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total})
 	for id: StringName in _tab_buttons:
 		var b: Button = _tab_buttons[id]
 		var key: String = b.get_meta(&"key")
@@ -134,6 +156,8 @@ func _build_tabs() -> void:
 		var open := TABS_OPEN.has(t[0])
 		b.disabled = not open
 		b.button_pressed = t[0] == &"machines"
+		var tid: StringName = t[0]
+		b.pressed.connect(func() -> void: select_tab(tid))
 		var c := CenterContainer.new()
 		c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -141,3 +165,45 @@ func _build_tabs() -> void:
 		b.add_child(c)
 		_tabs_row.add_child(b)
 		_tab_buttons[t[0]] = b
+
+
+func _tab_key(id: StringName) -> String:
+	for t: Array in TABS:
+		if t[0] == id:
+			return t[3]
+	return "TAB_MACHINES"
+
+
+## Listy zakładek w jednym przewijanym kontenerze (MachinesTab ze sceny + M4 z kodu); widoczna tylko bieżąca.
+func _build_lists() -> void:
+	var scroll := $VBox/List/Scroll as ScrollContainer
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mt: Control = $VBox/List/Scroll/MachinesTab
+	scroll.remove_child(mt)
+	scroll.add_child(box)
+	box.add_child(mt)
+	_lists[&"machines"] = mt
+	for pair: Array in [[&"crystals", CrystalsTab.new()], [&"rooms", RoomsTab.new()], [&"demon", DemonTab.new()]]:
+		var n: Control = pair[1]
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n.visible = false
+		box.add_child(n)
+		_lists[pair[0]] = n
+	for s: Signal in [EventBus.key_gained, EventBus.key_used, EventBus.crystal_gained, EventBus.crystal_inserted,
+			EventBus.screen_opened, EventBus.screen_closed]:
+		s.connect(_on_any)
+
+
+## Przełącza zakładkę (klik ikony albo otwarcie Lady / Zaplecza).
+func select_tab(id: StringName) -> void:
+	if not TABS_OPEN.has(id):
+		return
+	tab = id
+	for k: StringName in _lists:
+		(_lists[k] as Control).visible = k == id
+	var b: Button = _tab_buttons.get(id)
+	if b != null and not b.button_pressed:
+		b.set_pressed_no_signal(true)
+	refresh()

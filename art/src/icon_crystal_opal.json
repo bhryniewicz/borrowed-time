@@ -1,0 +1,36 @@
+{
+ "id": "icon_crystal_opal",
+ "out": "assets/sprites/ui/icon_crystal_opal.png",
+ "note": "GRIDS.crystalOpal (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "R": "alarm",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".....VVV.....",
+   "....VbbbV....",
+   "...VbbbfbV...",
+   "..VbbBbfbbV..",
+   ".VbbBbbfbbbV.",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBRbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbbfbbbV",
+   "VbbbBbbFfbbbV",
+   ".VbbbbbbfbbV.",
+   "..VbbbrbfbV..",
+   "...VbbbbfV...",
+   "....VbbbV....",
+   ".....VbV.....",
+   "......V......"
+  ]
+ ]
+}

@@ -1,0 +1,75 @@
+# Krysztal (data/crystals/*.tres): efekt zalezy od rodziny Maszyny, do ktorej trafi (M7). Efekty to wpisy
+# {effect: <id z effects_catalog.json, kind "crystal">, value: liczba albo sciezka balance.json}. Czyta je
+# MachineSystem (cycle_mult, repeat_cycle_chance) i ResolveSystem (reszta) – krysztal to referencja do definicji.
+# Specyfikacja: docs/mechaniki/04_czesci_i_krysztaly.md §2.3–2.5; kamien M4 §5–7.
+class_name CrystalDef
+extends Resource
+
+const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+
+@export var id: StringName = &""
+@export var name_key: String = ""
+## Opis per rodzina: {"verdict": "CRYSTAL_QUARTZ_VERDICT_DESC", …} (tooltip zakladki CRYSTALS).
+@export var desc_key_by_family: Dictionary = {}
+## 2 niepospolity (Kwarc) / 3 rzadki (Granat) / 4 epicki (Onyks) / 5 legendarny (Opal).
+@export_range(2, 5) var rarity: int = 2
+## {"verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}], "penance": […], "trial": […]}
+@export var effects: Dictionary = {}
+## id ikony 32 px (zakladka) i 16 px (bryla Maszyny) w data/assets.json (Grafik).
+@export var icon_id: StringName = &""
+@export var art_id: StringName = &""
+@export var note: String = ""
+
+
+## Wartosc efektu w rodzinie (sciezka balance.json rozwiazana) albo default, gdy krysztal go nie ma.
+func value(family: StringName, effect: StringName, default: float = 0.0) -> float:
+	for e: Variant in effects.get(String(family), []):
+		if e is Dictionary and StringName(str(e.get("effect", ""))) == effect:
+			return DB.balance.resolve_num(e.get("value", null), default)
+	return default
+
+
+func has_effect(family: StringName, effect: StringName) -> bool:
+	for e: Variant in effects.get(String(family), []):
+		if e is Dictionary and StringName(str(e.get("effect", ""))) == effect:
+			return true
+	return false
+
+
+## Lista efektow rodziny z rozwiazanymi wartosciami (UI tooltip, snapshot): [{effect, value}].
+func effects_json(family: StringName) -> Array:
+	var out: Array = []
+	for e: Variant in effects.get(String(family), []):
+		if e is Dictionary:
+			out.append({"effect": str(e.get("effect", "")), "value": DB.balance.resolve_num(e.get("value", null), 0.0)})
+	return out
+
+
+func _validate() -> PackedStringArray:
+	var out := PackedStringArray()
+	if id == &"":
+		out.append("brak id")
+	if name_key == "":
+		out.append("brak name_key")
+	var known := {}
+	for e: Variant in DB.effects:
+		if e is Dictionary and str(e.get("kind", "")) == "crystal":
+			known[str(e.get("id", ""))] = true
+	for fam: Variant in effects:
+		if not FAMILIES.has(StringName(str(fam))):
+			out.append("nieznana rodzina '%s' w effects" % fam)
+			continue
+		for e: Variant in effects[fam]:
+			if not e is Dictionary:
+				out.append("%s: efekt nie jest slownikiem" % fam)
+				continue
+			var eid := str(e.get("effect", ""))
+			if not known.has(eid):
+				out.append("%s: efekt '%s' spoza effects_catalog.json (kind crystal)" % [fam, eid])
+			var v: Variant = e.get("value", null)
+			if v is String and DB.balance != null and not DB.balance.has_value(v):
+				out.append("%s.%s: brak sciezki '%s' w balance.json" % [fam, eid, v])
+	for fam in FAMILIES:
+		if not effects.has(String(fam)):
+			out.append("brak efektow dla rodziny %s (M7)" % fam)
+	return out

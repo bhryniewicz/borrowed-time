@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CrystalDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/crystal_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"onyx"
+name_key = "CRYSTAL_ONYX_NAME"
+desc_key_by_family = {"penance": "CRYSTAL_ONYX_PENANCE_DESC", "trial": "CRYSTAL_ONYX_TRIAL_DESC", "verdict": "CRYSTAL_ONYX_VERDICT_DESC"}
+rarity = 4
+effects = {"penance": [{"effect": "repeat_cycle_chance", "value": "crystals.onyx_penance_repeat"}], "trial": [{"effect": "survive_rolls", "value": "crystals.onyx_trial_rolls"}], "verdict": [{"effect": "loot_x3_chance", "value": "crystals.onyx_verdict_x3"}, {"effect": "loot_x3_mult", "value": "crystals.onyx_verdict_x3_mult"}, {"effect": "backfire_chance", "value": "crystals.onyx_verdict_backfire"}, {"effect": "backfire_s", "value": "crystals.onyx_backfire_s"}]}
+icon_id = &"crystal_onyx_32"
+art_id = &"crystal_onyx_16"
+note = "Onyks · epicki · M7 (tylko Alembik/Czarna Koperta) · Próba „lepszy = przeżycie” ROBOCZE"

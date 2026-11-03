@@ -1,0 +1,35 @@
+{
+ "id": "icon_lock_open",
+ "out": "assets/sprites/rooms/icon_lock_open.png",
+ "note": "GRIDS.lockOpen (16×16): kłódka otwarta (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".........VVVV...",
+   "........VaaaaV..",
+   ".......VaVVVVaV.",
+   ".......VaV..VaV.",
+   ".......VAV..VAV.",
+   ".......VAV...VV.",
+   "...VVVVVVVVV....",
+   "...VBBBBBBBBbV..",
+   "...VbbVVVVbbFV..",
+   "...VbbVVVVbbFV..",
+   "...VbbbVVbbbFV..",
+   "...VFbbVVbbFFV..",
+   "...VFFFFFFFFfV..",
+   "....VVVVVVVVV...",
+   "................",
+   "................"
+  ]
+ ]
+}

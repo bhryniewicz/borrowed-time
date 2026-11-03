@@ -389,3 +389,31 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Flagi (`flag_set`) | `black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover` | nazwy `first_black_safe` itd. z kamienia – nieaktualne |
 | Pole `PerkDef` (nazwy z `perki/00` §6.1) | `pos` (nie `tree_pos`), `icon_id` (nie `icon`), `note` (nie `design_note`), statusy `implemented`/`waiting_for_effect`/`placeholder` (nie `draft`/`ready`/`retired`) | kod wygrywa |
 | Demon (wygląd) | wariant B (kozi demon, rogi żelazne, piasek z oczodołów) | `demon_portrait`, `demon_avatar_talk`, demon za Ladą; D73 |
+
+## 15. Pojęcia i identyfikatory z M4 (kanon = kod + `mechaniki/API.md`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Lada Demona (ekran) | `ScreenDemonCounter`, `counter_screen`, akcja `open_counter`, `CounterSystem`, `data/counter_items.json` | pauza w logice: `GameAPI.PAUSING_SCREENS = [build, counter]` + `push_pause`; **poza** `ScreenRouter.PAUSING_SCREENS` (brak podwójnej pauzy) |
+| Pozycje Lady (id) | `discount` (Upust / DISCOUNT), `tribute` (Danina), `frenzy` (Szał / FRENZY), `quartz`, `hire_executioner`, `ransom` (Okup / RANSOM), `grace` (Łaska / GRACE), `garnet`, `hire_confessor`, `seal`, `break_shackle`, `last_chance` | sekcje `time`, `years`, `crystals`, `boost`, `hire`; `seal`/`break_shackle`/`last_chance` i najem = `NOT YET` (M6/M9) |
+| Upust | `discount`, `counter.discount_step_pp` 0,20 (D78, ROBOCZE), `counter.discount_sand_s` 15 | cena = % posiadanej Krwi (min 25), drożeje o krok za zakup |
+| Okup | `ransom`, `ransom_level`, `counter.ransom_prices` [25, 50, 100], stat `ransom_cap` | −5%/poziom piasku, twardo max −15% (C6); Oko Kaplicy = połowa efektu |
+| Szał | `frenzy`, `buy_counter {item: frenzy, machine}`, `boost_started/ended`, `machine_boost_timed` | 30 s przyspieszenia wybranej Maszyny; wybór Maszyny w karcie towaru (D82); żeton `chip_frenzy` |
+| Łaska | `grace`, żeton `chip_grace`, `timed_stat_mod` (`trial_points_add`) | +20 pkt w popupie Próby przez 30 s, cap 95% |
+| Oferta Lady / restock | `counter_restocked`, `UI_RESTOCK_FMT` (`2/2 · RESTOCK 4:59`) | 2 szt. kryształów (2 Kwarc + 2 Granat w puli – kamień M4) |
+| Zakup / zdarzenia | akcja `buy_counter {item, machine?}`, zdarzenie `counter_bought {item, currency, price, uses, machine, ransom_level}`, `sand_added {source}` (`counter:discount`, `sacrifice`, `crystal:quartz`) | `why_disabled`: `no_currency`, `limit`, `not_yet`, `sold_out` |
+| Zaplecze | `ScreenBackroom`, `backroom_screen`, `BackroomSystem`, `RoomDef`, `data/rooms/*.tres`, akcje `open_backroom`, `open_room {room}`, `build_room {room}`, zdarzenia `room_built`, `room_opened`, `room_produced` | bez pauzy; `not_yet` → `room_stub` |
+| Pomieszczenia (id) | `choir` (Chór), `alembic` (Alembik), **`hooks`** (Hakownia – nie `hook_room`), `furnace` (Piec), `scrapyard` (Złomowisko), `workshop` (Warsztat), `chapel` (Kaplica) | `RoomDef.map_pos`, `art_work` (`map_chapel_candles`, `map_furnace_burn`); działają w M4: scrapyard, workshop, chapel |
+| Złomowisko | `scrapyard`, `balance.json → backroom.scrapyard_cost` (60 Krwi / 15 s), produkcja +5 Złomu/min, `backroom.rooms[].produce.next_s` | jedyne źródło Złomu w życiu 1 poza kartami/perkami; w M4 Złom bez ujścia (od M5) |
+| Warsztat | `workshop`, `backroom.workshop_build_sand_mult` 0,85, żeton `chip_workshop` (`permanent`) | −15% piasku budowy do końca życia; z Palcem mnożnik (0,85 × 1,25) |
+| Klucz (zasób) | `keys`, akcja `use_key {target}` (`workshop`, `chapel`, `slot`, `year` od M9), `key_used`, `KeyChoicePopup`, `UI_KEY_*`, F8 `debug_add_key` | D1; `slot` = `+1 SLOT` ponad limit perków, wyszarzony przy 15 zajętych |
+| Kaplica / ofiara części ciała | `chapel`, `ScreenChapel`, `chapel_screen`, akcja `sacrifice {part}`, `body_part_sacrificed`, `data/sacrifices.json`, `balance.json → backroom.sacrifice.<part>` | raz na część na życie (Z5); karta „przed > po” z `backroom.sacrifices[].now/preview`; rozbryzg pod ikoną (D82) |
+| Części ciała (id) | `finger` (Palec), `ear` (Ucho), `eye` (Oko), `hand` (Dłoń) | piasek 36/45/63/90 s (ROBOCZE); kary: Palec `build_sand_mult` ×1,25 (tylko piasek – D77), Ucho `streak_window_s` ×0,75 (8 > 6 s, D74), Oko `souls_to_sand_mult` ×0,5, Dłoń −1 miejsce pomocnika (od M6) |
+| Część (Złom) | `PartDef`, `data/parts/scrap.tres`, `Run.scrap`, `part_scrap_32` | jedyna część (D14/D14c); zakaz „Mechanizm” (§11) |
+| Kryształy (klasa, id grafik) | `CrystalDef`, `data/crystals/{quartz,garnet,onyx,opal}.tres`, `crystal_<id>_32`, `crystal_<id>_16`, taśma `glint_<id>`, strumień `Rng` `crystals` | liczby w `balance.json → crystals` (jedno źródło + `--override`); w M4 slot w tier I tylko przez `floor.debug_crystal_tier1` (wyłączyć w M5) |
+| Akcje kryształów | `insert_crystal {machine, crystal}`, `debug_add_crystals` (F9), zdarzenia `crystal_gained {source}`, `crystal_inserted`, `crystal_destroyed` | rozbiórka ostrzega i niszczy kryształ (`UI_DESTROYS_CRYSTAL`) |
+| Staty M4 (dodane) | `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `build_sand_mult` (Palec/Warsztat jako `layer`) | rejestr `data/stats.json` |
+| Typy efektów M4 | `timed_stat_mod`, `machine_boost_timed`, `ransom_step`, `counter_item_unlock`, `add_crystal`, `room_prebuilt`, `room_open_start` | `effects_catalog.json` |
+| Żetony efektów | `EffectChip`, `PenaltyBadge`, `run.chips` (`kind` good/bad, `machine`, `permanent`) | pod klepsydrą; Szał z celem (`machine` ≥ 0) |
+| Perki M4 | `quartz_seed`, `masters_workshop`, `chapel_key` | `implemented`; Chapel Key – ponowny pomiar w M6 (D79) |
+| Boty M4 | `bot_cautious.gd` / profil `ostrozny` (tylko Okup i Upust, bez kryształów), `BotBase.economy_step()`, `DEFAULT_ECONOMY` (`bloody`/`soulful`) | Analityk; regresja `regresja/m4_lada`, punkt `m4-lada` |

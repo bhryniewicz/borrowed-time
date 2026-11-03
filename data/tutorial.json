@@ -125,6 +125,74 @@
       "event": "scar_found",
       "delay_s": 0,
       "milestone": "M3"
+    },
+    {
+      "flag": "FIRST_COUNTER",
+      "key": "TUT_FIRST_COUNTER",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M4",
+      "match": {
+        "id": "counter"
+      }
+    },
+    {
+      "flag": "FIRST_BACKROOM",
+      "key": "TUT_FIRST_BACKROOM",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M4",
+      "match": {
+        "id": "backroom"
+      }
+    },
+    {
+      "flag": "FIRST_CRYSTAL",
+      "key": "TUT_FIRST_CRYSTAL",
+      "event": "crystal_gained",
+      "delay_s": 1,
+      "milestone": "M4"
+    },
+    {
+      "flag": "FIRST_KEY",
+      "key": "TUT_FIRST_KEY",
+      "event": "key_gained",
+      "delay_s": 0,
+      "milestone": "M4"
+    },
+    {
+      "flag": "FIRST_WORKSHOP",
+      "key": "TUT_FIRST_WORKSHOP",
+      "event": "room_opened",
+      "delay_s": 0,
+      "milestone": "M4",
+      "match": {
+        "room": "workshop"
+      }
+    },
+    {
+      "flag": "FIRST_CHAPEL",
+      "key": "TUT_FIRST_CHAPEL",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M4",
+      "match": {
+        "id": "chapel"
+      }
+    },
+    {
+      "flag": "FIRST_SACRIFICE",
+      "key": "TUT_FIRST_SACRIFICE",
+      "event": "body_part_sacrificed",
+      "delay_s": 0,
+      "milestone": "M4"
+    },
+    {
+      "flag": "FIRST_RESTOCK",
+      "key": "TUT_FIRST_RESTOCK",
+      "event": "counter_restocked",
+      "delay_s": 0,
+      "milestone": "M4"
     }
   ]
 }

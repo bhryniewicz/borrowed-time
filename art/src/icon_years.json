@@ -1,0 +1,29 @@
+{
+ "id": "icon_years",
+ "out": "assets/sprites/ui/icon_years.png",
+ "note": "GRIDS.years (8×12): Lata – ceny Lady PAID IN YEARS, opcja +1 YEAR (M4, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   "...VV...",
+   "..VRRV..",
+   "..VRBV..",
+   "...VV...",
+   "..VVVV..",
+   "..VBBV..",
+   "..VBBV..",
+   "..VBbV..",
+   "..VBbV..",
+   ".VVBbVV.",
+   "VAAAAAAV",
+   "VVVVVVVV"
+  ]
+ ]
+}

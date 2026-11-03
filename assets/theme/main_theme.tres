@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=147 format=3]
+[gd_resource type="Theme" load_steps=182 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -71,6 +71,21 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_check.png" id="t_check"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_check_on.png" id="t_check_on"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_top_bar_scab.png" id="t_top_bar_scab"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_room_wall.png" id="t_room_wall"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_crystal_tile.png" id="t_crystal_tile"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_crystal_gem_quartz.png" id="t_crystal_gem_quartz"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_crystal_gem_garnet.png" id="t_crystal_gem_garnet"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_crystal_gem_onyx.png" id="t_crystal_gem_onyx"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_crystal_gem_opal.png" id="t_crystal_gem_opal"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_chip_good.png" id="t_chip_good"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_chip_bad.png" id="t_chip_bad"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_penalty.png" id="t_penalty"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_ptag.png" id="t_ptag"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_offer.png" id="t_offer"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_part_given.png" id="t_part_given"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_stamp.png" id="t_stamp"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_badge_run.png" id="t_badge_run"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_select.png" id="t_select"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 
@@ -926,6 +941,244 @@ texture_margin_top = 0.0
 texture_margin_right = 0.0
 texture_margin_bottom = 7.0
 
+[sub_resource type="StyleBoxTexture" id="sb_room_wall"]
+content_margin_left = 17.0
+content_margin_top = 11.0
+content_margin_right = 17.0
+content_margin_bottom = 11.0
+texture = ExtResource("t_room_wall")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_crystal_tile"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_crystal_tile")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_gem_quartz"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_crystal_gem_quartz")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_gem_garnet"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_crystal_gem_garnet")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_gem_onyx"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_crystal_gem_onyx")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_gem_opal"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_crystal_gem_opal")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_chip_good"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+texture = ExtResource("t_chip_good")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_chip_bad"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+texture = ExtResource("t_chip_bad")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="sb_penalty"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("t_penalty")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_ptag"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+texture = ExtResource("t_ptag")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_ptag_done"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+texture = ExtResource("t_wave")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_offer"]
+content_margin_left = 23.0
+content_margin_top = 21.0
+content_margin_right = 23.0
+content_margin_bottom = 21.0
+texture = ExtResource("t_offer")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_offer_help"]
+content_margin_left = 23.0
+content_margin_top = 21.0
+content_margin_right = 23.0
+content_margin_bottom = 21.0
+texture = ExtResource("t_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_map_label"]
+content_margin_left = 15.0
+content_margin_top = 9.0
+content_margin_right = 15.0
+content_margin_bottom = 9.0
+texture = ExtResource("t_wave")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_badge_run"]
+content_margin_left = 23.0
+content_margin_top = 10.0
+content_margin_right = 23.0
+content_margin_bottom = 10.0
+texture = ExtResource("t_badge_run")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="sb_part"]
+content_margin_left = 19.0
+content_margin_top = 21.0
+content_margin_right = 19.0
+content_margin_bottom = 23.0
+texture = ExtResource("t_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_part_given"]
+content_margin_left = 19.0
+content_margin_top = 21.0
+content_margin_right = 19.0
+content_margin_bottom = 23.0
+texture = ExtResource("t_part_given")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_stamp"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+texture = ExtResource("t_stamp")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="sb_select"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_select")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_icon_box"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_mcard_art")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="sb_focus"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -1201,6 +1454,46 @@ ButtonWarn/colors/font_color = Color(0.937255, 0.101961, 0.101961, 1)
 ButtonWarn/colors/font_hover_color = Color(0.937255, 0.101961, 0.101961, 1)
 ButtonWarn/colors/font_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
 ButtonWarn/colors/font_hover_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
+PanelRoomWall/base_type = &"PanelContainer"
+PanelRoomWall/styles/panel = SubResource("sb_room_wall")
+PanelCrystalTile/base_type = &"PanelContainer"
+PanelCrystalTile/styles/panel = SubResource("sb_crystal_tile")
+PanelGemQuartz/base_type = &"PanelContainer"
+PanelGemQuartz/styles/panel = SubResource("sb_gem_quartz")
+PanelGemGarnet/base_type = &"PanelContainer"
+PanelGemGarnet/styles/panel = SubResource("sb_gem_garnet")
+PanelGemOnyx/base_type = &"PanelContainer"
+PanelGemOnyx/styles/panel = SubResource("sb_gem_onyx")
+PanelGemOpal/base_type = &"PanelContainer"
+PanelGemOpal/styles/panel = SubResource("sb_gem_opal")
+PanelChipGood/base_type = &"PanelContainer"
+PanelChipGood/styles/panel = SubResource("sb_chip_good")
+PanelChipBad/base_type = &"PanelContainer"
+PanelChipBad/styles/panel = SubResource("sb_chip_bad")
+PanelPenalty/base_type = &"PanelContainer"
+PanelPenalty/styles/panel = SubResource("sb_penalty")
+PanelPtag/base_type = &"PanelContainer"
+PanelPtag/styles/panel = SubResource("sb_ptag")
+PanelPtagDone/base_type = &"PanelContainer"
+PanelPtagDone/styles/panel = SubResource("sb_ptag_done")
+PanelOffer/base_type = &"PanelContainer"
+PanelOffer/styles/panel = SubResource("sb_offer")
+PanelOfferHelp/base_type = &"PanelContainer"
+PanelOfferHelp/styles/panel = SubResource("sb_offer_help")
+PanelMapLabel/base_type = &"PanelContainer"
+PanelMapLabel/styles/panel = SubResource("sb_map_label")
+PanelBadgeRun/base_type = &"PanelContainer"
+PanelBadgeRun/styles/panel = SubResource("sb_badge_run")
+PanelPart/base_type = &"PanelContainer"
+PanelPart/styles/panel = SubResource("sb_part")
+PanelPartGiven/base_type = &"PanelContainer"
+PanelPartGiven/styles/panel = SubResource("sb_part_given")
+PanelStamp/base_type = &"PanelContainer"
+PanelStamp/styles/panel = SubResource("sb_stamp")
+PanelSelect/base_type = &"PanelContainer"
+PanelSelect/styles/panel = SubResource("sb_select")
+PanelIconBox/base_type = &"PanelContainer"
+PanelIconBox/styles/panel = SubResource("sb_icon_box")
 LabelDark/base_type = &"Label"
 LabelDark/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
 LabelDark/font_sizes/font_size = 16

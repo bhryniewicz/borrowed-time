@@ -1,0 +1,381 @@
+# Lada Demona (M4 §8; makieta ScreenDemonCounter, system designu v138 – D56; spec docs/grafika/ekrany/counter.md).
+# Nakładka na pole gry 1416×960: tło `bg_counter` ×3, demon za ladą (wariant B, 74×80 ×3, taśmy Animatora idle /
+# look_left / look_right / pleased), lada i ręce, napisy działów (PAID IN BLOOD / SOULS / YEARS), towary ×5 na
+# półkach z ceną liczbą pod każdym, dymek demona (`say_key` wybranego towaru), karta wybranego (nazwa, opis, stan,
+# cena, BUY), `BACK TO THE CELLAR` (Esc). Szał: wybór Maszyny w karcie (`buy_counter {item: frenzy, machine}`).
+# Pauzę robi akcja (`open_counter` → push_pause(counter), `close_screen` → pop) – ekran tylko czyta
+# `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
+class_name CounterScreen
+extends Control
+
+signal close_requested
+
+const CX := 708  # oś demona i lady (makieta: 708)
+const DEMON_TOP := 330
+const DEMON_FRAME := Vector2i(74, 81)
+const DESK_Y := 556
+const HANDS_Y := 548
+const BUBBLE_AT := Vector2(708, 300)  # dół-środek dymka
+const BUBBLE_W := 380
+const OFFER := Vector2(438, 700)
+const OFFER_W := 540
+const LIFT := 6  # uniesienie wybranego towaru (px ekranu)
+const PLEASED_S := 1.5
+## Środek podstawy towaru na półce (makieta CounterRoom `IT`: x, y).
+const SHELF := {
+	&"discount": Vector2(100, 354), &"tribute": Vector2(230, 354), &"hire_executioner": Vector2(360, 354),
+	&"frenzy": Vector2(100, 516), &"quartz": Vector2(230, 516),
+	&"ransom": Vector2(1060, 354), &"grace": Vector2(1190, 354), &"hire_confessor": Vector2(1320, 354),
+	&"garnet": Vector2(1060, 516),
+	&"seal": Vector2(510, 570), &"break_shackle": Vector2(600, 570), &"last_chance": Vector2(906, 570),
+}
+const WALLS := [["UI_PAID_IN_BLOOD", Vector2(42, 196)], ["UI_PAID_IN_SOULS", Vector2(994, 196)]]
+const YEARS_WALL := Vector2(592, 630)
+## efekt pozycji → kategoria w nagłówku karty
+const CATS := {
+	"add_sand_instant": "UI_CAT_TIME", "ransom_step": "UI_CAT_TIME", "add_years": "UI_CAT_YEARS",
+	"machine_boost_timed": "UI_CAT_BOOST", "timed_stat_mod": "UI_CAT_BOOST", "add_crystal": "UI_CAT_CRYSTAL",
+	"hire_helper": "UI_CAT_HELPER", "seal_shackle": "UI_CAT_YEARS", "break_shackle": "UI_CAT_YEARS",
+	"last_chance_arm": "UI_CAT_YEARS",
+}
+
+var selected := &""
+
+var _items_layer: Control
+var _demon: TextureRect
+var _demon_anim := UiAnim.new()
+var _bubble: PanelContainer
+var _bubble_text: Label
+var _offer: PanelContainer
+var _arrow: TextureRect
+var _say := ""
+var _pleased_t := 0.0
+var _frenzy_machine := -1
+var _dirty := true
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	size = RoomBits.FIELD
+	clip_contents = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(RoomBits.backdrop(&"bg_counter"))
+	for w: Array in WALLS:
+		var p := RoomBits.wall(tr(w[0]))
+		p.position = w[1]
+		add_child(p)
+	_demon = TextureRect.new()
+	_demon.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_demon)
+	_demon_anim.target = _demon
+	add_child(_demon_anim)
+	RoomBits.clickable(_demon, func() -> void: _select(&""))
+	var desk := UiAssets.sprite(&"counter_desk")
+	desk.position = Vector2(CX - desk.size.x * 0.5, DESK_Y)
+	add_child(desk)
+	var hands := UiAssets.sprite(&"counter_hands")
+	hands.position = Vector2(CX - hands.size.x * 0.5, HANDS_Y)
+	add_child(hands)
+	var yw := RoomBits.wall(tr("UI_PAID_IN_YEARS"))
+	yw.position = YEARS_WALL
+	add_child(yw)
+	_items_layer = Control.new()
+	_items_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_items_layer)
+	_arrow = UiAssets.sprite(&"counter_arrow")
+	_arrow.visible = false
+	add_child(_arrow)
+	_bubble = UiBits.panel(&"PanelSpeech")
+	var bcol := UiBits.vbox(2)
+	bcol.add_child(UiBits.label(tr("UI_THE_DEMON"), &"LabelSpeechWho"))
+	_bubble_text = UiBits.label("", &"LabelSpeech")
+	_bubble_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+	bcol.add_child(_bubble_text)
+	_bubble.add_child(bcol)
+	add_child(_bubble)
+	_offer = PanelContainer.new()
+	_offer.position = OFFER
+	_offer.custom_minimum_size = Vector2(OFFER_W, 0)
+	_offer.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_offer)
+	var back := Button.new()
+	back.theme_type_variation = &"ButtonSecondary"
+	back.text = tr("UI_BACK_TO_CELLAR")
+	back.tooltip_text = tr("UI_ESC")
+	back.focus_mode = Control.FOCUS_NONE
+	back.pressed.connect(func() -> void: close_requested.emit())
+	add_child(back)
+	back.reset_size()
+	back.position = Vector2(RoomBits.BACK_POS.x, size.y - RoomBits.BACK_POS.y - back.size.y)
+	for s: Signal in [EventBus.counter_bought, EventBus.counter_restocked, EventBus.currency_changed,
+			EventBus.boost_started, EventBus.boost_ended, EventBus.crystal_gained, EventBus.machine_built,
+			EventBus.machine_dismantled, EventBus.settings_changed]:
+		s.connect(func(_p: Dictionary) -> void: _dirty = true)
+	EventBus.counter_bought.connect(_on_bought)
+	_set_demon(&"idle")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_dirty = true
+
+
+func _process(delta: float) -> void:
+	if _pleased_t > 0.0:
+		_pleased_t -= delta
+		if _pleased_t <= 0.0:
+			_set_demon(_look())
+	if _dirty:
+		_dirty = false
+		refresh()
+	if _bubble.size != _bubble.get_combined_minimum_size():  # autowrap liczy wysokość po układzie – dopasuj
+		_place_later()
+
+
+func _counter() -> Dictionary:
+	return Run.snapshot().get("counter", {}) if Run.is_alive else {}
+
+
+func _item(id: StringName) -> Dictionary:
+	for it: Dictionary in _counter().get("items", []):
+		if StringName(str(it.get("id", ""))) == id:
+			return it
+	return {}
+
+
+func refresh() -> void:
+	UiBits.clear(_items_layer)
+	_arrow.visible = false
+	for it: Dictionary in _counter().get("items", []):
+		var id := StringName(str(it.get("id", "")))
+		if not SHELF.has(id):
+			continue
+		_add_item(it, SHELF[id])
+	_build_offer()
+	_show_say()
+
+
+func _add_item(it: Dictionary, base: Vector2) -> void:
+	var id := StringName(str(it["id"]))
+	var on := id == selected
+	var spr := UiAssets.sprite(StringName(str(it.get("icon_id", ""))))
+	spr.position = Vector2(roundf(base.x - spr.size.x * 0.5), base.y - spr.size.y - (LIFT if on else 0))
+	spr.tooltip_text = tr(str(it.get("name_key", "")))
+	RoomBits.clickable(spr, func() -> void: _select(&"" if selected == id else id))
+	_items_layer.add_child(spr)
+	if on:
+		_arrow.position = Vector2(roundf(base.x - _arrow.size.x * 0.5), spr.position.y - _arrow.size.y - 8)
+		_arrow.visible = true
+	var tag := _price_tag(it)
+	_items_layer.add_child(tag)
+	tag.reset_size()
+	tag.position = Vector2(roundf(base.x - tag.size.x * 0.5), base.y + 8)
+
+
+## Cena pod towarem (.rm-ptag): `bone` z ceną; brak środków → liczba `alarm`; NOT YET / SOLD OUT / MAX – ciemna.
+func _price_tag(it: Dictionary) -> PanelContainer:
+	var why := str(it.get("why", ""))
+	if why in ["sold_out", "limit"]:
+		var d := UiBits.panel(&"PanelPtagDone")
+		d.add_child(UiBits.label(tr("WHY_%s" % why.to_upper()), &"LabelMuted"))
+		return d
+	if why == "not_yet":  # cena zawsze liczbą (F9) – pozycja kolejnego kamienia przygaszona, `NOT YET` w karcie
+		var n := UiBits.panel(&"PanelPtagDone")
+		var row := RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelLabel")
+		(row.get_child(1) as Label).add_theme_color_override(&"font_color", Pal.FLESH_DARK)
+		n.add_child(row)
+		n.tooltip_text = tr("UI_NOT_YET")
+		return n
+	var p := UiBits.panel(&"PanelPtag")
+	p.add_child(RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelDark",
+		why == "no_currency", true))
+	return p
+
+
+func _select(id: StringName) -> void:
+	selected = id
+	_frenzy_machine = -1
+	_say = ""
+	if _pleased_t <= 0.0:
+		_set_demon(_look())
+	refresh()
+
+
+## Demon patrzy na wybrany towar: lewa ściana (Krew) → look_left, prawa (Dusze) → look_right, lada → idle.
+func _look() -> StringName:
+	var it := _item(selected)
+	match str(it.get("section", "")):
+		"blood":
+			return &"look_left"
+		"souls":
+			return &"look_right"
+	return &"idle"
+
+
+func _set_demon(anim: StringName) -> void:
+	var id := StringName("demon_counter_%s" % anim)
+	if not UiAssets.show_art(_demon, _demon_anim, id, 3, DEMON_FRAME):
+		UiAssets.set_sprite(_demon, &"demon_counter_centre", 3)
+	_demon.position = Vector2(CX - _demon.size.x * 0.5, DEMON_TOP)
+
+
+func _on_bought(_p: Dictionary) -> void:
+	_say = tr("UI_COUNTER_SAY_BOUGHT")
+	_pleased_t = PLEASED_S
+	_set_demon(&"pleased")
+
+
+func _show_say() -> void:
+	var text := _say
+	if text == "":
+		var it := _item(selected)
+		text = tr(str(it.get("say_key", ""))) if not it.is_empty() else tr("UI_COUNTER_SAY_IDLE")
+	_bubble_text.text = text
+	var font := _bubble_text.get_theme_font(&"font")
+	var fs := _bubble_text.get_theme_font_size(&"font_size")
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if font != null else 0.0
+	_bubble_text.custom_minimum_size = Vector2(minf(ceilf(w) + 2.0, BUBBLE_W - 36), 0)
+	_place_later.call_deferred()
+
+
+## Dymek i karta po przeliczeniu rozmiarów (autowrap liczy wysokość dopiero w układzie).
+func _place_later() -> void:
+	_bubble_text.size = Vector2(_bubble_text.custom_minimum_size.x, 0)
+	_bubble.reset_size()
+	_bubble.position = Vector2(roundf(BUBBLE_AT.x - _bubble.size.x * 0.5), BUBBLE_AT.y - _bubble.size.y)
+	_offer.reset_size()
+
+
+# --- karta wybranego towaru ---------------------------------------------------------------------------------------
+
+func _build_offer() -> void:
+	UiBits.clear(_offer)
+	var it := _item(selected)
+	var col := UiBits.vbox(8)
+	_offer.add_child(col)
+	if it.is_empty():
+		_offer.theme_type_variation = &"PanelOfferHelp"
+		col.add_child(_wrap(UiBits.label(tr("UI_COUNTER_HELP"), &"LabelBody")))
+		col.add_child(_wrap(UiBits.label(tr("UI_COUNTER_NOTE"), &"LabelMuted")))
+		return
+	_offer.theme_type_variation = &"PanelOffer"
+	var hd := UiBits.hbox(12)
+	var name_l := UiBits.label(tr(str(it.get("name_key", ""))), &"LabelPlaque")
+	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hd.add_child(name_l)
+	hd.add_child(UiBits.label(tr(CATS.get(str(it.get("effect", "")), "UI_CAT_TIME")), &"LabelMuted"))
+	col.add_child(hd)
+	col.add_child(_wrap(UiBits.label(tr(str(it.get("desc_key", ""))), &"LabelBody")))
+	var state := _state_line(it)
+	if state != "":
+		col.add_child(UiBits.label(state, &"LabelMuted"))
+	var acts := _buy_actions(StringName(str(it["id"])))
+	if str(it.get("target", "")) == "machine":
+		col.add_child(_machine_pick(acts))
+	var ft := UiBits.hbox(12)
+	var why := str(it.get("why", ""))
+	var price := RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelPlaque",
+		why == "no_currency", false, 3)
+	if why == "not_yet":  # NOT YET – cena liczbą, przygaszona jak plakietka na półce (`flesh-dark`)
+		(price.get_child(1) as Label).add_theme_color_override(&"font_color", Pal.FLESH_DARK)
+	price.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	price.alignment = BoxContainer.ALIGNMENT_BEGIN
+	ft.add_child(price)
+	var act := _pick_action(acts)
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	var ok := not act.is_empty() and bool(act.get("enabled", false))
+	b.disabled = not ok
+	b.text = tr("UI_BUY") if ok else tr("WHY_%s" % _why(it, act).to_upper())
+	b.pressed.connect(_on_buy.bind(act))
+	ft.add_child(b)
+	col.add_child(ft)
+
+
+## Etykieta z zawijaniem o stałej szerokości wnętrza karty (wysokość liczona od razu, bez skoku układu).
+func _wrap(l: Label) -> Label:
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(OFFER_W - 46, 0)
+	l.size = l.custom_minimum_size
+	return l
+
+
+func _why(it: Dictionary, act: Dictionary) -> String:
+	var w := str(act.get("why_disabled", "")) if not act.is_empty() else ""
+	if w == "":
+		w = str(it.get("why", "")) if str(it.get("why", "")) != "" else "no_target"
+	return w
+
+
+## Linia stanu pod opisem: oferta + odnowienie, poziom Okupu, zakupy / limit, kamień `NOT YET`.
+func _state_line(it: Dictionary) -> String:
+	var c := _counter()
+	var why := str(it.get("why", ""))
+	if why == "not_yet":
+		return tr("UI_NOT_YET_MS_FMT").format({"m": str(it.get("milestone", ""))})
+	var offer := str(it.get("offer", ""))
+	if offer != "":
+		var left: Dictionary = c.get("offer", {})
+		var mx: Dictionary = c.get("offer_max", {})
+		return "%s · %s" % [tr("UI_OFFER_FMT").format({"n": int(left.get(offer, 0)), "max": int(mx.get(offer, 0))}),
+			tr("UI_RESTOCK_FMT").format({"t": RoomBits.mmss(float(c.get("restock_left_s", 0.0)))})]
+	if str(it.get("effect", "")) == "ransom_step":
+		return tr("UI_RANSOM_NOW_FMT").format({"now": roundi(float(c.get("ransom_pct", 0.0)) * 100.0),
+			"max": roundi(float(c.get("ransom_cap", 0.0)) * 100.0)})
+	if int(it.get("limit", 0)) > 0:
+		return tr("UI_USES_FMT").format({"n": int(it.get("uses", 0)), "max": int(it["limit"])})
+	if int(it.get("uses", 0)) > 0:
+		return tr("UI_USED_FMT").format({"n": int(it["uses"])})
+	return ""
+
+
+func _buy_actions(id: StringName) -> Array:
+	var out: Array = []
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"buy_counter" and StringName(str(a["params"].get("item", ""))) == id:
+			out.append(a)
+	return out
+
+
+## Akcja do BUY: przy Szale – ta z wybraną Maszyną (bez wyboru: pierwsza, zablokowana z `no_target`).
+func _pick_action(acts: Array) -> Dictionary:
+	if acts.is_empty():
+		return {}
+	if not (acts[0]["params"] as Dictionary).has("machine"):
+		return acts[0]
+	for a: Dictionary in acts:
+		if int(a["params"]["machine"]) == _frenzy_machine:
+			return a
+	var a0: Dictionary = (acts[0] as Dictionary).duplicate()
+	a0["enabled"] = false
+	a0["why_disabled"] = "no_target"
+	return a0
+
+
+## Wybór Maszyny dla Szału (ROBOCZE: w karcie Lady, API.md M4) – przyciski z nazwą Maszyny, wybrana `bone`.
+func _machine_pick(acts: Array) -> Control:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override(&"h_separation", 8)
+	flow.add_theme_constant_override(&"v_separation", 8)
+	var machines := {}
+	for m: Dictionary in Run.snapshot().get("machines", []):
+		machines[int(m["id"])] = m
+	for a: Dictionary in acts:
+		var mid := int(a["params"]["machine"])
+		var m: Dictionary = machines.get(mid, {})
+		var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
+		var b := RoomBits.small_button("%s #%d" % [tr(def.name_key) if def != null else "?", mid], mid == _frenzy_machine)
+		b.pressed.connect(func() -> void:
+			_frenzy_machine = mid
+			_dirty = true)
+		flow.add_child(b)
+	return flow
+
+
+func _on_buy(act: Dictionary) -> void:
+	if act.is_empty():
+		return
+	var r := GameAPI.decide({"id": "buy_counter", "params": act["params"]})
+	if not bool(r.get("ok", false)):
+		_say = tr("UI_COUNTER_SAY_POOR")
+	_dirty = true
