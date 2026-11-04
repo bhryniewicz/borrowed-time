@@ -271,7 +271,11 @@ func _option_line(perk: String) -> Control:
 			can = can or bool(o.get("enabled", false))
 	if cur == "":
 		return null
-	var t := tr("UI_PERK_OPTION_FMT").format({"family": tr("UI_FAMILY_%s" % cur.to_upper())})
+	# Q-126: perk z własnym formatem opcji (Pact of the Flock: `HELPER · {class}`, klasa = `HELPER_<CLASS>_NAME`);
+	# reszta (Remembered Drawing) – `FAMILY · {family}`.
+	var own := "PERK_%s_OPTION_FMT" % perk.to_upper()
+	var t := tr(own).format({"class": tr("HELPER_%s_NAME" % cur.to_upper())}) if tr(own) != own \
+		else tr("UI_PERK_OPTION_FMT").format({"family": tr("UI_FAMILY_%s" % cur.to_upper())})
 	if can:
 		t += " · " + tr("UI_PERK_OPTION_CHANGE")
 	return _section(tr("UI_PERK_OPTION"), _upper(t, Pal.BONE, TEXT_W))

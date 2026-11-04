@@ -79,8 +79,8 @@ Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Quick Recruit** (PL: Szybka Rekrutacja; d. Quick Conversion – decyzja autora 2026-11-02) | Rekrutacja Ocalonego kosztuje 20% mniej piasku (0:12 zamiast 0:15) | 5 | `mult recruit_cost_mult 0.8` | `quick_recruit` | `icon_perk_quick_recruit` |
 | II | **Steady Hand** | Kat i Spowiednik pracują 10% szybciej (przyprowadzenie ofiary ok. 1,8 s zamiast 2 s) | 9 | `mult helper_speed_mult 1.1` | `steady_hand` | `icon_perk_steady_hand` |
-| III ★ | **One Stays** | Jeden wybrany pomocnik przechodzi z tobą do następnego życia | 38 | `flag helper_carryover` → `Meta.carried_helper {class}` | `one_stays` | `icon_perk_one_stays` |
-| IV | **Third Hand** | +1 miejsce pomocnika (`HELPERS 0/3`) | 26 | `add helper_slots_start +1` | `third_hand` | `icon_perk_third_hand` |
+| III ★ | **One Stays** | Jeden wybrany pomocnik przechodzi z tobą do następnego życia | 16 | `flag helper_carryover` → `Meta.carried_helper {class}` | `one_stays` | `icon_perk_one_stays` |
+| IV | **Third Hand** | +1 miejsce pomocnika (2 → 3) | 26 | `add helper_slots_start +1` | `third_hand` | `icon_perk_third_hand` |
 
 Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3: 1 − 0.2 − 0.2 = 0.6 → 0:09) i z Kapłanem w Chórze (0). One Stays: wybór na `ScreenLifeSummary` (lista pomocników z życia, przycisk `KEEP`); przeniesiony pomocnik stoi na starcie przy Maszynie startowej, nie zajmuje Ocalonego; nie można przenieść Szczególnego (P5). Najem na Ladzie (`hire_cost_mult`) perk **nie** obniża.
 
@@ -154,11 +154,13 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 ## 8. Suma, tempo, pytania
 
+**Stan po M6 (04.11.2026):** Quick Recruit, Steady Hand, One Stays, Third Hand, Pact of the Flock → `status = implemented` (czytelnik `HelperSystem`; cena Kopert w Pakcie działa od M8). Opisy bez liczb z `balance.json` (bez „0:12 zamiast 0:15”, „HELPERS 0/3”). Cena One Stays 38 → 16 (jak inne III ★) – P-037 opcja A (D83, 04.11.2026), szczegóły `pomocnicy.md` §6.
+
 **Stan po M4 (03.11.2026):** Quartz Seed, Master's Workshop, Chapel Key → `status = implemented` (typy `add_crystal_start`, flagi `room_scrapyard_built_at_start` / `room_chapel_open_at_start` i `backroom_upgrade_price_mult` czyta `BackroomSystem`; Q-085). `waiting_for_effect` zostaje 13 perków: M5 – Cheaper Ink, Torn Corner, Remembered Drawing; M6 – Steady Hand, Quick Recruit, Third Hand, One Stays, Pact of the Flock; M8 – Cheap Envelopes, Free Reroll, Deeper Pockets, Wax Seal; M9 – One More Chance. Master's Workshop ×0,7 nie ma w M4 czego obniżać (jedyne `BUILD` = Złomowisko, które perk już stawia) – `# ROBOCZE`.
 
 **Stan po M3 (02.11.2026):** 4 wolne węzły wypełnione (D17b) – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass; dane w `data/perks/*.tres`, odrzuceni kandydaci: `2026-11-02-wolne-wezly.md`. **Stan po 29.10:** drzewo ma nadal **34 węzły**, ale **4 z nich są wolne**: Kept Sketch (Kreślarz I) i Sin Revealed (Ofiary II) – usunięte (D17); zbiegi Demon's Wager i Double or Nothing – poza MVP (D2). **Decyzja autora (D17b): projektant perków zapisuje od razu 4 najlepsze zamienniki do danych** (`data/perks/*.tres` + wiersze w tabelach wyżej), bez pokazywania kandydatów autorowi; zadanie w M3. Deeper Pockets zajął węzeł Loaded Help (D18). Ceny wolnych węzłów (5, 9, 28, 28) zostają jako robocze.
 
-**Ceny bazowe:** gałęzie 52 + 54 + 52 + 53 + 78 + 53 = **342**; zbiegi 28+28+30+28+28+28 = **170**; Pakty **180**; szczyt **80** → **772 Blizny** (w tym 70 na 4 wolnych węzłach). Dopłata +1 za każdy wyryty perk: 0+1+…+33 = **561** → pełne drzewo **1333**. Przy 80–90 Bliznach za dobre życie: ok. **15–17 żyć** na całość; przy wzorze roboczym (lata × 0,5 + minuty) życie 10 (ok. 12 min, 40 lat) daje ~32 + premie – **rozbieżność z „80–90” rozstrzyga Analityk po M3** (D6).
+**Ceny bazowe:** gałęzie 52 + 54 + 52 + 53 + 56 + 53 = **320**; zbiegi 28+28+30+28+28+28 = **170**; Pakty **180**; szczyt **80** → **750 Blizn** (było 772 przed P-037) (w tym 70 na 4 wolnych węzłach). Dopłata +1 za każdy wyryty perk: 0+1+…+33 = **561** → pełne drzewo **1311**. Przy 80–90 Bliznach za dobre życie: ok. **15–17 żyć** na całość; przy wzorze roboczym (lata × 0,5 + minuty) życie 10 (ok. 12 min, 40 lat) daje ~32 + premie – **rozbieżność z „80–90” rozstrzyga Analityk po M3** (D6).
 
 **Kolejność zakupów bota (do symulacji):** 1. Sand Reserve (4) → 2. Longer Queue (5) → 3. Cheap Envelopes (6) → 4. Fifth Slot (8) → 5. Quick Recruit (9) → 6. Deeper Pockets (10) … – po życiu 1 (3–4 Blizny) nic; po życiu 2 pierwszy perk (cel skilla „pierwszy zakup po 1. życiu” wymaga ≥ 4 Blizn za życie 1 – sprawdzić).
 

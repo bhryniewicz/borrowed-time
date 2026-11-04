@@ -1,0 +1,28 @@
+# M6 · wartość opcji Ocalonego (Chór / Alembik / Rekrutacja / auto) dla każdego stylu – M6 §11.7 „jedna opcja > 80% u
+# każdego bota”: czy jedna opcja daje najdłuższe życie u wszystkich stylów (wtedy zestrojony bot wybierałby ją zawsze).
+# Polityka wymuszona przez helpers_patch (bez najmu – hire: []), reszta profilu bez zmian. Konto średnie: baza i „życie D7”.
+nazwa: m6-opcje
+hipoteza: "Żadna opcja Ocalonego nie daje najdłuższego życia u wszystkich trzech stylów (różnica median > 5%)"
+kryterium: "dla każdego stylu najlepsza opcja inna albo różnice ≤ 5% (brak dominacji)"
+typ: macierz
+warianty:
+  - {_etykieta: auto,       bot.helpers_patch: {survivor: [], hire: []}}
+  - {_etykieta: chor,       bot.helpers_patch: {survivor: [choir], hire: []}}
+  - {_etykieta: alembik,    bot.helpers_patch: {survivor: [alembic], hire: []}}
+  - {_etykieta: rekrutacja, bot.helpers_patch: {survivor: ["recruit:executioner", "recruit:confessor"], hire: []}}
+  - {_etykieta: auto-d7,       hourglass.start_sand: 400, bot.helpers_patch: {survivor: [], hire: []}}
+  - {_etykieta: chor-d7,       hourglass.start_sand: 400, bot.helpers_patch: {survivor: [choir], hire: []}}
+  - {_etykieta: alembik-d7,    hourglass.start_sand: 400, bot.helpers_patch: {survivor: [alembic], hire: []}}
+  - {_etykieta: rekrutacja-d7, hourglass.start_sand: 400, bot.helpers_patch: {survivor: ["recruit:executioner", "recruit:confessor"], hire: []}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, scars_per_life, survivors_total, survivor_choice_share, choir_income_total, choir_souls_share,
+          alembic_started, alembic_souls, alembic_crystals, recruits, recruit_sand_s, helpers_placed, automation_share,
+          helper_waiting_share, upkeep_blood, upkeep_sand_s, unpaid_s, helper_fetch_failed, executioner_bonus_blood,
+          trial_survive_rate, souls_total, blood_total, time_bought_s, ransom_saved_s, actions_rejected]
+cele: [life_length_s]

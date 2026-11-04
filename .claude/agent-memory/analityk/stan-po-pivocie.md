@@ -1,24 +1,21 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – regresja M5 po D83 (2026-11-04, m0–m5 zielone, P-036 kryterium i Q-113 otwarte), „życie D7”, polityki botów M5, pułapki sim_run
+description: Stan silnika Analityka – regresja M6 (2026-11-04, m0–m6 zielone, punkt m6-ocaleni), wnioski M6 (pomocnicy skracają życie, Chór bez wpływu), polityki helpers botów, pułapki sim_run
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
 
-- **Ostatnia regresja: 2026-11-04, M5 po D83** (P-032/034/035/036 + Q-114 wdrożone, f62d022 + niezacommitowany M5): m0–m5 zielone, punkt `m5-po-d83` w `stan_silnika.json`; progi życia wróciły sprzed M5 (m2/m3 krwawy 185–260, m4 ≥ 150, m5 konto nowe 170–300). P-032 na kodzie = emulacja co do setnej; Słój ×0,90; Seria Klatka 0,72.
-- Otwarte: P-036 – Warsztat na kodzie 18–25,5 s (< 0:30 D14b) → decyzja o kryterium (opcja B ≥ 0:15) albo pomiar po M6–M8; Q-113 (krzywa życia poniżej D7).
-- Pułapka: inne sesje (UI Grafika, testy GUT) zmieniają `data/` w trakcie długich przebiegów → alarm „PLIKI data/ ZMIENIŁY SIĘ” = środowisko, powtórzyć; uśpienie Maca zamraża procesy (etime ≫ CPU time) – długie łańcuchy puszczać z `caffeinate -i`.
-- **Wniosek M5:** w M5 waluta nie zamienia się w czas (Upust % i Okup cap) → każdy tier II/III skraca życie (tier II −2…−17%, tier III −33…−37%). Obniżka cen w piasku tylko powiększa stratę. Wąskie gardło tier II = piasek przy krótkich życiach, nie cel ani Złom. Ceny Stołu mierzyć ponownie po M6–M8 (ujścia walut) i po strojeniu krzywej D7.
-- „Życie D7” = konto-srednie + `hourglass.start_sand` 400 (stat max 600 – wyżej przycina!) → 10–13 min; do pomiarów cen, dopóki krzywa życia jest poniżej D7.
-- Silnik M5: profile `sim/boty/*.json` mają `schematics` + `economy` (rezerwa 30 s, `scrapyard_at_victims` 10). Dodatki w `bot_strategy.gd`: `buy_reserve_sand_s`, `buy_from_s`, `max_tier`, `schematics_patch`/`economy_patch` (parametr bota – sweep jednego klucza dla wszystkich botów), naprawiona pętla make_room↔odbudowa. Boty nie wołają `choose_perk_option` (Remembered Drawing = Próba). Torn Corner działa od 2. życia (last_life_top_family).
-- sim_run: `meta: {profil: [nowe, konto-srednie]}` = oś `meta=<x>`; agregaty mają `mean` (udział żyć dla metryk 0/1); tabela helper w scratchpadzie nie przetrwa – `wynik.json → agregaty[grupa][metryka].{median,mean,iqr}`.
-- **Pułapki 2026-11-04:** (1) nazwy plików meta/dzienników z długich list perków > 255 znaków → kod 3 runnera albo kolizja plików (wszystkie warianty = ten sam profil!) – naprawione hashem w `sim_run.py`; (2) `--nadpisz` przy tej samej nazwie OK; (3) DEFAULT_SCHEMATICS Mechanika kupuje bez rezerwy piasku (2 schematy tier II naraz).
-- Wcześniej: M4 (P-029–P-031 → D78–D80), M3 (P-025–P-027). Edytować `bot_strategy.gd` punktowo i po zmianie `harness.py gd testy` (pułapka z M4).
-- **Do końca MVP tylko podsumowania** (D76): `sim_run.py` kasuje dzienniki; analiza krzywych → `--zachowaj-dzienniki`.
-- Pułapki stare: ten sam seed życia = te same rzuty Próby u każdego bota; zaokrąglenie do 5 kwantuje mnożniki; nadpisania poza min/max → `summary.clamped`.
-- Otwarte na później: M6 – Chapel Key po karze Dłoni (D79), ścieżka duszna (D80), Ocaleni; M7 – fala 3 + okno 8 → snowball; M8 – ceny Stołu po ujściach walut, Cheaper Ink (≡ 1,00 w M5); M9 – wzór Blizn z Latami, tier III w długich życiach.
+- **Ostatnia regresja: 2026-11-04, M6** (b5bbfb0 + niezacommitowany M6, gałąź m06-ocaleni): m0–m6 zielone, punkt `m6-ocaleni` w `stan_silnika.json`. m2/m3 grają z `parametry_bota: {economy: {}, helpers: {}}` – domyślna polityka (rekrutacja Kata −0:15) dawała fałszywy ALARM krwawego 155–177 s.
+- Otwarte propozycje (D83 – Reżyser): P-038 Chapel Key bez limitu (×1,42–1,65 konto średnie), P-039 ścieżka duszna – D80 do M9, P-040 trial_points zostaje 10, P-041 pomocnik skraca życie (pomiar `nowicjusz` M12), poparcie P-037 A. Q-129 (BotBase.helper_step czyta Run wprost), Q-130. Starsze: P-036/D88 Warsztat ≥ 0:15, Q-113 krzywa życia < D7, Q-118 e (ceny Stołu po M8).
+- **Wnioski M6:** decyzja Chór/Alembik/auto nie zmienia życia (±1%) – Dusze bez ujścia w czas poza Okupem (C6 min=max, nie da się nadpisać); pomocnik skraca życie (Kat −1…−6%, Spowiednik −12…−21%) – bierze ofiary wg swoich Wag i zabiera je lepszym Maszynom; dźwignie utrzymanie 3→1 i fetch 2→1 nie pomagają. Pomocnik opłaca się tylko przy „nieobecnym graczu” (`attention_s` 10: +12%). Dłoń z Kaplicy przy późnym oddaniu nic nie kosztuje.
+- Silnik M6: `bot_automation.gd` + `automation.json`; w `bot_strategy.gd`: `helpers.assign: best` + `assign_families`, `helpers.leave` (none/fetch/all), `attention_s`, `helpers_patch`. Polityki w `sim/boty/*.json` → `helpers`. Proba = pusta polityka (auto-trasa).
+- „Życie D7” = konto-srednie + `hourglass.start_sand` 400 (stat max 600 – wyżej przycina!) → 10–13 min; do pomiarów, dopóki krzywa życia < D7.
+- Pułapki: inne sesje zmieniają `data/` w trakcie → alarm „PLIKI data/ ZMIENIŁY SIĘ” = środowisko, powtórzyć; uśpienie/obciążenie Maca wydłuża przebiegi ×5 (m6-perki 2385 s) – zawsze `caffeinate -i`, długie w tle; nazwy meta z długich list perków – hash w `sim_run.py`; `kontrole` z `wymagana: false` i tak alarmują poza zakresem (false tylko dla None) – progi balansu, które mają tylko ostrzegać, dawać jako pule z filtrem `bot`; pula bez danych dla bota = ALARM „za mało danych” (filtrować boty).
+- Pułapki stare: ten sam seed = te same rzuty u każdego bota (A/B na tych samych seedach nie są niezależne); zaokrąglenie do 5 kwantuje mnożniki; nadpisania poza min/max → `summary.clamped`; po edycji `bot_strategy.gd` – `harness.py gd` i `harness.py testy` (osobno).
+- **Do końca MVP tylko podsumowania** (D76): `sim_run.py` kasuje dzienniki; analiza krzywych → `--zachowaj-dzienniki`; pojedyncze diagnozy – godot ręcznie z `--log-events` do scratchpada.
+- Otwarte na później: M7 – Trofea (powieś/spal), Kat +10 pkt Trofeum, +1 Blizna z Onyksu/Opalu (D6b), fala 3 + okno 8; M8 – ceny Stołu, Cheaper Ink, Warsztat (Q-118 e); M9 – wzór Blizn z Latami, P-039 ponownie; M12 – P-041 botem `nowicjusz`.
 
 **Why:** kamień nie jest zamknięty bez regresji Analityka; silnik rośnie z każdym kamieniem.
-**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; przy M6 sprawdzić, czy waluta ma ujście w czas (tier II przestaje być pułapką).
+**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; zmiana → regresja m0–m6 (ok. 20 min w tle) i rozwój silnika dla nowego kamienia.

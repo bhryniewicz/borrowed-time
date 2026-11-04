@@ -1,8 +1,9 @@
 # Liczby w opisach z danych (Q-095, D83 – M5). Tekst w strings.csv ma miejsca {nazwa}; definicja (MachineDef,
 # pozycja Lady, czesc Kaplicy, zeton) ma desc_args = {nazwa: [zrodlo, format]}. Czysta funkcja (bez stanu, bez wezlow).
 # Zrodlo: liczba | sciezka balance.json ("counter.discount_pct" – --override dziala) | "@pole[.klucz…]" w definicji
-# (Resource albo slownik, np. "@work_time_s", "@effect.count") | iloczyn "a*b" (np. "streak.window_s*backroom.
-# sacrifice.ear.value"). Format: int | num | pct (×100) | inv_pct ((1 − v) × 100) | over_pct ((v − 1) × 100) |
+# (Resource albo slownik, np. "@work_time_s", "@effect.count"; indeks tablicy "@effects.0.value" – Q-125)
+# | iloczyn "a*b" (np. "streak.window_s*backroom.sacrifice.ear.value").
+# Format: int | num | pct (×100) | inv_pct ((1 − v) × 100) | over_pct ((v − 1) × 100) |
 # mult ("×1.5") | mmss ("0:15") | list (lista "25 / 50 / 100"). Separator dziesietny wg jezyka (pl: przecinek).
 # UI: TextFmt.text(def, "desc_key") zamiast tr(def.desc_key). Specyfikacja: API.md §1 (TextFmt).
 class_name TextFmt
@@ -138,7 +139,14 @@ static func spec_errors(spec: Variant, holder: Variant) -> Array[String]:
 	return out
 
 
+## Pole slownika/Resource albo element tablicy (k = indeks >= 0, np. "0" w "@effects.0.value"; Q-125).
 static func field_of(holder: Variant, k: String, default: Variant) -> Variant:
+	if holder is Array:
+		if not k.is_valid_int():
+			return default
+		var i := k.to_int()
+		var arr := holder as Array
+		return arr[i] if i >= 0 and i < arr.size() else default
 	if holder is Dictionary:
 		return (holder as Dictionary).get(k, default)
 	if holder is Object and k in holder:

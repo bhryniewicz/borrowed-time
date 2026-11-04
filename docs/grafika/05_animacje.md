@@ -33,9 +33,22 @@ Czasy w GIF podglądu: idle 160/330/500 ms (podgląd zwalnia niektóre klatki), 
 | Animacja | Taśma | Klatki | fps | Pętla | `hit_frame` | Opis |
 | --- | --- | --- | --- | --- | --- | --- |
 | `idle` | `confessor_hd_idle.png` 156×64 | 6 | 6 | tak | – | oddech 1 px (dół szaty stoi), ognik `grace` zmienia kształt co klatkę, róg kartki unosi się z opóźnieniem |
-| `spare` | `confessor_hd_spare.png` 260×64 | 10 | 12 | nie | **5** | 1–2 pochylenie, przygaszony ognik; 3–4 uniesienie księgi, strony się rozświetlają; 5 promień łaski `grace`/`grace-dark` z grzbietu z iskrami (16 px zapasu nad kapturem); 6–7 przytrzymanie; 8–9 promień gaśnie; 10 powrót |
+| `spare` | `confessor_hd_spare.png` 260×64 | 10 | 12 | nie | **4** (od 0; w grze `metadata/hit_frame`) | 1–2 pochylenie, przygaszony ognik; 3–4 uniesienie księgi, strony się rozświetlają; 5 promień łaski `grace`/`grace-dark` z grzbietu z iskrami (16 px zapasu nad kapturem); 6–7 przytrzymanie; 8–9 promień gaśnie; 10 powrót |
 
 Bez krwi → bez wariantu `_reduced`.
+
+### 3.1 W grze – pomocnicy przy Maszynie (M6, Animator 04.11.2026, Q-123; podłączone – Grafik, faza B)
+
+Źródła `art/anim/helper_executioner/`, `helper_confessor/` (dawne `executioner_hd/`, `confessor_hd/` – usunięte, Q-124). `SpriteFrames` `assets/anim/helper_<klasa>/helper_<klasa>.tres`, id wpisów: `helper_executioner_idle`, `_execute`, `_execute_reduced`, `_walk`; `helper_confessor_idle`, `_spare`, `_walk`.
+
+| Animacja | Klatki · fps | Do uderzenia | Całość | `hit_frame` (od 0) | Kiedy |
+| --- | --- | --- | --- | --- | --- |
+| `idle` | 6 · 6 | – | pętla | – | stoi przy Maszynie |
+| `execute` / `execute_reduced` (Kat) | 10 · 12 | 12 tików · 1,00 s | 26 tików · 2,17 s | 5 | Wyrok: start po `machine_cycle_started` z opóźnieniem `max(0, work_s − 1,00 s)`; Próba: na `machine_cycle_finished` z wynikiem `died` – od `hit_frame` |
+| `spare` (Spowiednik) | 10 · 12 | 9 tików · 0,75 s | 25 tików · 2,08 s | 4 | Pokuta: jw. z `max(0, work_s − 0,75 s)`; Próba: przy `spared` – od `hit_frame` |
+| `walk` | 2 · 4 | – | pętla 0,50 s | – | `helper_fetching.fetch_s`: do pierścienia i z powrotem, skok co `ui.walk_step_s`, w lewo `flip_h` |
+
+Kadr: Kat 53×74 (sprite 32×48 w punkcie (0, 26)), Spowiednik 26×64 (sprite w (−3, 16)); w grze kadr ×2 (106×148 / 52×128), dół kadru = dół sprite'a – stopy w tym samym pikselu we wszystkich animacjach (`HelperView`, `scripts/ui/helper_view.gd`; przy `flip_h` położenie sprite'a w kadrze lustrzane). Czas do uderzenia liczy scena z `SpriteFrames` (`duration` klatek przed `hit_frame` / fps). „Ogranicz ruch”: bez akcji i bez drogi, `idle` na klatce 0.
 
 ## 4. 12 Maszyn seria B (`machines_hd_b/`), siatka 48×48, w grze ×2
 
@@ -108,12 +121,12 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 
 | Obiekt | Pliki | Klatki | fps | Uwagi |
 | --- | --- | --- | --- | --- |
-| Alembik (ekran, ×5) | `alembic-work-0..5.png` | 6 | 6 | bulgotanie, opary `grace-dark`; `alembic-idle` 1 kl.; `alembic-locked` 1 kl. |
+| Alembik (ekran, ×5) | `alembic-work-0..5.png` | 6 | **4** (w grze, M6 – §9.2) | bulgotanie, opary `grace-dark`; `alembic-idle` 1 kl.; `alembic-locked` 1 kl. |
 | Alembik (mapa, ×3) | `map-alembic-0..5.png` | 6 | 6 | kapie z chłodnicy |
 | Piec (ekran, ×5) | `furnace-burn-0..3.png` | 4 | 6 | ogień; `furnace-cold` 1 kl. |
 | Piec (mapa) | `map-furnace-0..3.png` | 4 | 6 | – |
 | Kaplica otwarta (mapa) | `map-chapel-open-0..1.png` | 2 | 2 | świece migoczą |
-| Chór (mapa) | `map-choir-0..5.png` | stany 0–5 | – | liczba śpiewających; nuta nad ławą na ekranie Chóru – DO ZROBIENIA (2 klatki, 2 kl./s) |
+| Chór (mapa) | `map-choir-0..5.png` | stany 0–5 | – | liczba śpiewających; nuta nad ławą na ekranie Chóru – `choir_sing` (M6, §9.2) |
 | Haki (mapa) | `map-hooks-0..2.png` | stany | – | – |
 | Spalanie Trofeum | – | – | – | DO ZROBIENIA: Trofeum znika w piecu, `+0:20` leci do klepsydry (4 klatki) |
 
@@ -133,6 +146,16 @@ Kadr 48×48, w grze ×3 (mapa Zaplecza `scenes/screens/backroom/backroom_screen.
 | `demon_counter_idle` | `assets/anim/demon_counter/demon_counter.tres` → `idle` | 5 (mrugnięcie) | 4 | 4, 4, 3, 1, 4 | tak | – | Lada – nic nie wybrane / towar z lady (Lata) |
 | `demon_counter_look_left` / `_look_right` | `demon_counter.tres` → `look_left` / `look_right` | 2 | 4 | – | tak | – | wybrany towar z lewej ściany (Krew) / prawej (Dusze) |
 | `demon_counter_pleased` | `demon_counter.tres` → `pleased` | 2 | 4 | – | – | – | 1,5 s po `counter_bought`, potem powrót do spojrzenia |
+
+### 9.2 W grze – M6 Chór i Alembik (Animator 04.11.2026, Q-123; podłączone – Grafik, faza B)
+
+| Taśma (`id`) | Klatki | fps | Pętla | Kadr / skala | Gdzie w grze |
+| --- | --- | --- | --- | --- | --- |
+| `alembic_work_anim` / `_reduced` | 6 | 4 | tak | 48×48 ×5 | kocioł `working` (`alembic_screen.gd`, `UiAssets.blood_variant`) |
+| `alembic_ready` / `_reduced` | 2 | 2 | tak | 48×48 ×5 | kocioł `ready` (klatka 0 = wygaszony z pełną kolbą); nad kopułą wynik ×4, `READY · <wynik>` i `COLLECT` |
+| `choir_sing` | 2 | 2 | tak | 11×14 ×3 | nuta nad każdą zajętą niszą Chóru (`choir_screen.gd`) |
+
+Ekrany odświeżają liczniki co 1/4 s bez przebudowy kotłów i nisz – taśmy nie startują od klatki 0 przy każdym odczycie. „Ogranicz ruch”: klatka 0.
 
 Kołysanie demona: 1 px w dół w taśmie (kadr 81 px = sprite 80 + 1 px pod spodem). „Ogranicz ruch”: pętle na klatce 0 (`UiAnim`), `*_unlock` pomijane – od razu stan otwarty. Ścieżki różnią się od kamienia M4 §5 (`backroom/map_rooms.tres`, `counter/demon_counter.tres`, `machines/crystal_glint.tres`) – obowiązują powyższe; `map_chapel_candles` zamiast `map_chapel_open` (id zajęte przez sprite statyczny).
 
@@ -278,4 +301,4 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | C | Scena Demona, wybór Kajdan (odsłonięcie 3 kart jak w Kopercie) | – | – |
 | C | Ekran menu HD: żarówka migocze (2 kl., losowo), łańcuchy kołyszą się (4 kl. / 4 fps) | – | – |
 
-Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced, Spowiednik idle/spare, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.
+Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced/walk, Spowiednik idle/spare/walk (M6), Alembik work/ready (+ `_reduced`), nuta Chóru `choir_sing`, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.

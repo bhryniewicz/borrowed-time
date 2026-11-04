@@ -101,12 +101,49 @@
     "breath_survivor_pts": 10
   },
   "survivors": {
-    "_note": "M2 zaślepka Chóru (M2 §2 ROBOCZE: Ocalony od razu do Chóru) · P2 (+5 Dusz / 20 s, start 3 miejsca). M6 rozbuduje (karta Ocalonego)",
+    "_note": "M6 · mechaniki/06 · P1 (karta 15 s zwykły / 30 s rzadki, potem Próg), P2 (Chór +5 Dusz / 20 s, Niewinny +15 – D10, 3 miejsca start, kolejne 50/100/150/200 do 7, 1 miejsce Szczególnego), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json, Dusze ×3 wyceny z chwili ocalenia). ROBOCZE (D83, KOLEJKA M6): dochód Chóru wspólnym zegarem co choir_every_s czasu życia (nie per członek), wynik Alembiku losowany na końcu sączenia, Szczególny po przeżyciu zawsze Ocalonym (02 §3), Niewinny zawsze (K1). Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%)",
+    "decide_s": 15,
+    "decide_rare_s": 30,
     "choir_income": 5,
+    "choir_income_innocent": 15,
     "choir_every_s": 20,
-    "choir_slots_start": 3
+    "choir_slots_start": 3,
+    "choir_slots_max": 7,
+    "choir_seat_costs": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "choir_special_seats": 1,
+    "alembic_time_s": 180,
+    "alembic_cauldrons_start": 1,
+    "alembic_cauldron_costs": [
+      150,
+      300
+    ],
+    "alembic_souls_mult": 3
   },
-  "helpers": {},
+  "helpers": {
+    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch 2 s / helper_speed_mult, utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem: counter.hire_cost × counter.hire_growth^n (Lada). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), hire_counter_shared true (wspólny licznik najmu obu klas), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
+    "slots_start": 2,
+    "recruit_cost_s": 15,
+    "fetch_s": 2,
+    "upkeep_every_s": 30,
+    "executioner_upkeep_blood": 5,
+    "confessor_upkeep_sand_s": 3,
+    "trial_points": 10,
+    "executioner_blood_mult": 1.15,
+    "executioner_trophy_pts": 10,
+    "unpaid_blocks_work": true,
+    "hire_counter_shared": true,
+    "auto_assign_single": true,
+    "flock_class_by_family": {
+      "verdict": "executioner",
+      "penance": "confessor",
+      "trial": "confessor"
+    }
+  },
   "trophies": {},
   "backroom": {
     "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy; P-036, D83 2026-11-04: także ×0.85 piasku schematów – workshop_schematic_sand_mult), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
@@ -244,7 +281,7 @@
   "envelopes": {},
   "years": {},
   "life": {
-    "_note": "M3 · mechaniki/00 §10 · D6 + P-025 (decyzja autora 2026-11-02): scars_per_minute 2.0 do M9 – w M9 wraca 1.0 + Lata × 0,5 (scars_per_year). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + floor(lata × scars_per_year) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. scar_sources (Blizny w trakcie życia): pusta lista (D6 – źródła Trofeum M7 / Alembik M6); wpis {id, amount, event, where?, nth?, chance?}. death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
+    "_note": "M3 · mechaniki/00 §10 · D6 + P-025 (decyzja autora 2026-11-02): scars_per_minute 2.0 do M9 – w M9 wraca 1.0 + Lata × 0,5 (scars_per_year). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + floor(lata × scars_per_year) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE; Trofeum M7); wpis {id, amount, event, where?, nth?, chance?}. death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
     "scars_per_minute": 2.0,
     "scars_per_year": 0.5,
     "first_bonuses": [
@@ -286,7 +323,26 @@
         }
       }
     ],
-    "scar_sources": [],
+    "scar_sources": [
+      {
+        "id": "alembic_onyx",
+        "amount": 1,
+        "event": "alembic_collected",
+        "where": {
+          "result": "onyx"
+        },
+        "chance": 0.5
+      },
+      {
+        "id": "alembic_opal",
+        "amount": 1,
+        "event": "alembic_collected",
+        "where": {
+          "result": "opal"
+        },
+        "chance": 0.5
+      }
+    ],
     "death_lines": 5
   },
   "scar_tree": {

@@ -267,14 +267,15 @@ func test_trophy_roll_on_loot_stream() -> void:
 	assert_eq(Rng.state()["streams"]["loot"], before, "Wyrok tier I: szansa 0 – bez losowania")
 
 
-func test_survivor_increments_choir_stub() -> void:
+func test_survivor_card_then_choir() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
 	for i in 100:
 		_run_cycle(m, &"medium")
 	var appeared: Array = rec.call(&"of", "survivor_appeared")
 	assert_gt(appeared.size(), 0)
+	assert_eq(appeared[0]["to"], "card", "M6: karta przy Maszynie")
+	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("survivors.decide_s", 0))) + 1)
 	assert_eq(Run.choir_count, mini(appeared.size(), 3), "Chor: max 3 miejsca (P2)")
-	assert_eq(appeared[0]["to"], "choir")
 	var souls := Run.souls
 	Run.survivors.choir_ticks = DB.balance.s_to_ticks(20.0) - 1
 	GameAPI.advance(1)

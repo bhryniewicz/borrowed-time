@@ -6,6 +6,9 @@
 # otwarte z ekranem (Kaplica, Złomowisko) → `open_room`; Chór/Alembik/Hakownia/Piec → plakietka `NOT YET` (M6/M7).
 # Grafiki wg stanu: locked → `art_locked` + kłódka, buildable → `art_idle`, open/built → `art_work` (taśma albo
 # sprite); otwarcie kluczem → taśma `map_<room>_unlock` raz (hit 2), „Ogranicz ruch” → od razu stan końcowy.
+# M6: Próg (THE THRESHOLD) w lewym górnym rogu – drzwi `map_door` ×3, czekający Ocaleni z opaską ×3 (do 4) z
+# plakietką wyceny w Duszach, plakietka `THE THRESHOLD · n WAITING`; klik → okno Progu (ThresholdPanel w `PanelOffer`,
+# 3 decyzje na Ocalonego). Chór i Alembik otwierają prawdziwe ekrany (`screen_milestone` M6).
 # Nic nie liczy: ceny, produkcja, stany – ze snapshotu i available_actions.
 class_name BackroomScreen
 extends Control
@@ -19,6 +22,12 @@ const KEYS_AT := Vector2(1160, 176)  # makieta: .rm-keys left 1160, top 176
 const TRAY_AT := Vector2(789, 207)  # taca: map_pos (263, 69) × 3
 const POPUP_AT := Vector2(348, 300)  # 720×360 na środku pola
 const TOAST_S := 2.6
+const DOOR_AT := Vector2(84, 150)  # Próg: drzwi 36×60 ×3 na ścianie, lewy górny róg mapy
+const THR_FIRST := Vector2(250, 336)  # stopy pierwszego czekającego (px pola)
+const THR_STEP := 150
+const THR_MAX := 4
+const THR_LABEL_AT := Vector2(200, 360)
+const THR_POPUP_Y := 260
 ## Pomieszczenia z ekranem w kolejnych kamieniach – na mapie bez akcji (plakietka `NOT YET`).
 const NAV := [
 	[&"backroom", "UI_NAV_BACKROOM"], [&"choir", "UI_NAV_CHOIR"], [&"alembic", "UI_NAV_ALEMBIC"],
@@ -31,6 +40,10 @@ var _badge: PanelContainer
 var _keys: PanelContainer
 var _keys_label: Label
 var _popup: KeyChoicePopup = null
+var _thr_layer: Control
+var _thr_popup: PanelContainer = null
+var _thr_panel: ThresholdPanel = null
+var _thr_key := ""
 var _toast: PanelContainer
 var _toast_t := 0.0
 var _views: Dictionary = {}  # room id → {rect, anim, art}
@@ -48,6 +61,9 @@ func _ready() -> void:
 	var tray := UiAssets.sprite(&"map_tray", SCALE)
 	tray.position = TRAY_AT
 	add_child(tray)
+	_thr_layer = Control.new()
+	_thr_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_thr_layer)
 	_objs = Control.new()
 	_objs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_objs)
@@ -115,6 +131,7 @@ func refresh() -> void:
 		_sync_room(r, acts)
 	_keys_label.text = tr("UI_KEYS_FMT").format({"n": Run.keys})
 	RoomBits.set_badge_run(_badge)
+	_sync_threshold()
 	if _popup != null:
 		_popup.refresh()
 
@@ -166,7 +183,8 @@ func _art(r: Dictionary) -> StringName:
 		"locked":
 			return StringName(str(r.get("art_locked", "")))
 		"open", "built":
-			if str(r.get("screen_milestone", "")) == "M4" and UiAssets.has(StringName(str(r.get("art_work", "")))):
+			var ms := str(r.get("screen_milestone", ""))
+			if ms in ["M4", "M6"] and UiAssets.has(StringName(str(r.get("art_work", "")))):
 				return StringName(str(r["art_work"]))
 	return StringName(str(r.get("art_idle", "")))
 
@@ -187,8 +205,13 @@ func _status(r: Dictionary, acts: Array) -> Control:
 			if cost.has(cur):
 				row.add_child(RoomBits.price_row(cur, int(cost[cur]), &"LabelLabel", why == "no_%s" % cur))
 		return row
-	if str(r.get("screen_milestone", "")) != "M4" and str(r.get("kind", "")) == "start":
+	if not (str(r.get("screen_milestone", "")) in ["M4", "M6"]) and str(r.get("kind", "")) == "start":
 		return UiBits.label(tr("UI_NOT_YET"), &"LabelLabel", dim)
+	match str(r["id"]):  # M6: stan Chóru i Alembiku ze snapshotu (`run.choir`, `run.alembic`)
+		"choir":
+			return UiBits.label(_choir_line(), &"LabelLabel", Pal.FLESH)
+		"alembic":
+			return UiBits.label(_alembic_line(), &"LabelLabel", Pal.FLESH)
 	var prod: Dictionary = r.get("produce", {})
 	if not prod.is_empty():
 		var pr := UiBits.hbox(6)
@@ -258,7 +281,80 @@ func close_key_popup() -> void:
 
 
 func has_popup() -> bool:
-	return _popup != null
+	return _popup != null or _thr_popup != null
+
+
+## Esc w Piwnicy: najpierw okno Klucza / Progu.
+func close_popup() -> void:
+	close_key_popup()
+	close_threshold()
+
+
+## Próg na mapie: drzwi, czekający (do THR_MAX) z wyceną w Duszach, plakietka `THE THRESHOLD · n WAITING`.
+func _sync_threshold() -> void:
+	var list := SurvivorBits.threshold()
+	var key := "%s|%s" % [JSON.stringify(list), TranslationServer.get_locale()]
+	if _thr_panel != null:
+		_thr_panel.refresh()
+	if key == _thr_key:
+		return
+	_thr_key = key
+	UiBits.clear(_thr_layer)
+	var door := UiAssets.sprite(&"map_door", SCALE)
+	door.position = DOOR_AT
+	_thr_layer.add_child(door)
+	RoomBits.clickable(door, open_threshold)
+	for i in mini(list.size(), THR_MAX):
+		var s: Dictionary = list[i]
+		var v := SurvivorBits.victim_view(s)
+		v.position = THR_FIRST + Vector2(i * THR_STEP - v.size.x * 0.5, -v.size.y)
+		_thr_layer.add_child(v)
+		RoomBits.clickable(v, open_threshold)
+		v.tooltip_text = SurvivorBits.kind_text(s)
+		var val := UiBits.panel(&"PanelTagMatch" if SurvivorBits.is_rare(s) else &"PanelMapLabel")  # makieta: INNOCENT · 60
+		var vcol := UiBits.vbox(2)
+		var nm := UiBits.label(SurvivorBits.kind_text(s))
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vcol.add_child(nm)
+		var row := UiBits.hbox(4)
+		row.add_child(UiBits.currency_icon("souls"))
+		row.add_child(UiBits.label(str(SurvivorBits.souls_of(s))))
+		vcol.add_child(row)
+		val.add_child(vcol)
+		_thr_layer.add_child(val)
+		val.reset_size()
+		val.position = Vector2(roundf(v.position.x + (v.size.x - val.size.x) * 0.5), v.position.y - val.size.y - 6)
+	var line := tr("UI_WAITING_FMT").format({"n": list.size()}) if not list.is_empty() else tr("UI_THRESHOLD_MAP_SUB")
+	var lbl := RoomBits.map_label(tr("UI_THRESHOLD"), UiBits.label(line, &"LabelLabel",
+		Pal.FLESH if not list.is_empty() else Pal.FLESH_DARK))
+	_thr_layer.add_child(lbl)
+	lbl.position = THR_LABEL_AT
+	RoomBits.clickable(lbl, open_threshold)
+
+
+## Okno Progu: ThresholdPanel (karty z decyzjami) + `BACK`; czas płynie.
+func open_threshold() -> void:
+	close_threshold()
+	_thr_popup = UiBits.panel(&"PanelOffer")
+	_thr_popup.mouse_filter = Control.MOUSE_FILTER_STOP
+	var col := UiBits.vbox(12)
+	_thr_panel = ThresholdPanel.new()
+	col.add_child(_thr_panel)
+	var b := RoomBits.small_button(tr("UI_BACK"))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_END
+	b.pressed.connect(close_threshold)
+	col.add_child(b)
+	_thr_popup.add_child(col)
+	add_child(_thr_popup)
+	_thr_popup.reset_size()
+	_thr_popup.position = Vector2(roundf((size.x - _thr_popup.size.x) * 0.5), THR_POPUP_Y)
+
+
+func close_threshold() -> void:
+	if _thr_popup != null:
+		_thr_popup.queue_free()
+		_thr_popup = null
+		_thr_panel = null
 
 
 ## Otwarcie kluczem: taśma `map_<room>_unlock` raz (hit 2), potem stan otwarty; „Ogranicz ruch” – od razu.
@@ -295,3 +391,23 @@ func _nav() -> Control:
 		row.add_child(b)
 	row.add_child(UiBits.label(tr("UI_ESC"), &"LabelLabel", Pal.FLESH_DARK))
 	return row
+
+
+## `2 / 3 · +10 / 20S` – głosy / miejsca i dochód Chóru.
+func _choir_line() -> String:
+	var ch := SurvivorBits.choir()
+	var n := int(ch.get("count", ch.get("choir_count", 0)))
+	return tr("UI_CHOIR_LINE_FMT").format({"n": n, "max": int(ch.get("seats", ch.get("choir_slots", 0))),
+		"inc": int(ch.get("income", 0)), "s": int(float(ch.get("every_s", 0.0)))})
+
+
+## `1 / 2 KETTLES BUSY` (+ `· READY`, gdy coś czeka na zebranie).
+func _alembic_line() -> String:
+	var list: Array = SurvivorBits.alembic().get("cauldrons", [])
+	var busy := 0
+	var ready := 0
+	for c: Dictionary in list:
+		busy += 1 if str(c.get("state", "")) == "working" else 0
+		ready += 1 if str(c.get("state", "")) == "ready" else 0
+	var t := tr("UI_KETTLES_BUSY_FMT").format({"n": busy, "max": list.size()})
+	return "%s · %s" % [t, tr("UI_READY")] if ready > 0 else t

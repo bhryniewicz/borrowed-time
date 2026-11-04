@@ -68,5 +68,7 @@
       "slot",
       "chapel"
     ]
-  }
+  },
+  "helpers": {},
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13. Proba (bot kontrolny): pusta polityka – Ocaleni idą sami (Chór → Alembik → Próg po 15 s)."
 }

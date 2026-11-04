@@ -77,7 +77,7 @@ Komponenty: `RoomsPanel`, `Tag`, `Button`, `Damned`, `DemonSpeech`, `KeyChoicePo
 
 ![Chór](assets/Ekrany_zrzuty/chor_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenChoir.html`. Scena: `scenes/backroom/choir.tscn`. Tło `bg-choir.png` ×3. Nagłówek `SOULS ONLY · EACH SURVIVOR +5 SOULS / 20S` (ramka `grace`).
+Makieta: `ScreenChoir.html`. Scena: `scenes/screens/choir/choir_screen.tscn` – **w grze od M6** (spec `ekrany/choir.md`: Chór, karta Ocalonego, pomocnik, Próg, HELPERS). Tło `bg-choir.png` ×3. Nagłówek `SOULS ONLY · EACH SURVIVOR +5 SOULS / 20S` (ramka `grace`).
 
 - Dwie ławy `bay-*.png` 44×60 ×3: górna z miejscami (`EMPTY`, `+1 PLACE · 60`), dolna `LOCKED` w paskach 45°; śpiewający = zwykłe ofiary ×3; nuta nad ławą.
 - Miejsce Szczególnego `SPECIAL 1 / 1` (ramka `blood`) po prawej; karta po kliku: nazwa, `SPECIAL · IN THE CHOIR`, efekt, „nie da się rekrutować”.
@@ -90,7 +90,7 @@ Komponenty: `Tag grace`, `Button`, `ClassChoice`, `Damned`, `DemonSpeech`. Zgodn
 
 ![Alembik](assets/Ekrany_zrzuty/alembik_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenAlembic.html`. Scena: `scenes/backroom/alembic.tscn`. Tło `bg-alembic.png` ×3. Nagłówek `SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT 3:00`.
+Makieta: `ScreenAlembic.html`. Scena: `scenes/screens/alembic/alembic_screen.tscn` – **w grze od M6** (spec `ekrany/alembic.md`). Tło `bg-alembic.png` ×3. Nagłówek `SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT 3:00`.
 
 - Trzy kotły `alembic-*.png` 48×48 **×5** = 240×240: pracujący (6 klatek) z plakietką `SMITH · SPECIAL` i paskiem `flesh`; pusty `EMPTY KETTLE · DROP A SURVIVOR IN`; trzeci `3RD KETTLE · 300` (`alembic-locked`).
 - Panel `WHAT COMES OUT` (prawa góra): `SURVIVOR 45% · 30% · 17% · 7% · 1%`, `SPECIAL 60% · 30% · 10%`, `INNOCENT ONYX 70% · OPAL 30%` – zgodne z P3 (drugi kocioł 150 Dusz).

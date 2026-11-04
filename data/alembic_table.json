@@ -1,0 +1,21 @@
+{
+  "_howto": "Tabela losowań Alembiku (P3, mechaniki/06 §2.4) – wagi w procentach per rodzaj Ocalonego (common / special / innocent). Wynik: souls_x3 (Dusze × survivors.alembic_souls_mult wyceny z chwili ocalenia) albo id kryształu z data/crystals/. Losowanie: Rng strumień alembic, na końcu sączenia (alembic_ready). Nadpisanie w pamięci (wym. 7): --override=survivors.alembic_weights.<rodzaj>.<wynik>=n (ścieżka w balance.json ma pierwszeństwo przed tym plikiem). Suma wag rodzaju = 100 (DB.validate). Teksty (Projektant perków, M6): nazwa wyniku ALEMBIC_RESULT_<WYNIK> (souls_x3 w UI lepiej ALEMBIC_RESULT_SOULS_FMT {mult} = survivors.alembic_souls_mult), wiersz tooltipu ALEMBIC_TABLE_ROW_FMT {result} {pct}% (pct = waga z tej tabeli), wiersze łączone ALEMBIC_TABLE_SEP, kolejność jak w tabeli (od najczęstszego). Wartości ROBOCZE (P3).",
+  "tables": {
+    "common": {
+      "souls_x3": 45,
+      "quartz": 30,
+      "garnet": 17,
+      "onyx": 7,
+      "opal": 1
+    },
+    "special": {
+      "garnet": 60,
+      "onyx": 30,
+      "opal": 10
+    },
+    "innocent": {
+      "onyx": 70,
+      "opal": 30
+    }
+  }
+}

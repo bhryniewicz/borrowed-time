@@ -8,6 +8,7 @@
 # M4: zetony EffectChip (mod z polem chip: Lada – Laska; Warsztat; kary Kaplicy) i boosty jednej Maszyny
 # (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
 # timed_stat_mod, machine_boost_timed, ransom_step, counter_item_unlock. active_chips() -> HUD i boty.
+# M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5.
 class_name EffectSystem
 extends RefCounted
@@ -36,6 +37,9 @@ var unlocked_items: Dictionary = {}
 ## M5: cele schematow spelnione na start (schematic_goal_met – Remembered Drawing): [{tier, family, source}];
 ## family "" = wybor gracza (Meta.perk_choices) albo rodzina Maszyny startowej. Czyta SchematicSystem.start_life.
 var schematic_goals: Array[Dictionary] = []
+## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
+## class "choice" = Meta.perk_choices[perk] albo wg rodziny Maszyny startowej. Czyta HelperSystem.start_life.
+var start_helpers: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -311,13 +315,16 @@ func apply_effect(effect: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 		&"add_crystal", &"add_crystal_start", &"room_prebuilt", &"room_open_start", &"timed_stat_mod", \
-				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock", &"schematic_goal_met":
+				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock", &"schematic_goal_met", \
+				&"hire_helper", &"start_with_helper":
 			return _apply_m4(type, effect, source)
 	return false
 
 
-## Typy M4 (krysztaly, Zaplecze, Lada, zetony) i M5 (schematic_goal_met) – wydzielone z apply_effect.
+## Typy M4 (krysztaly, Zaplecze, Lada, zetony), M5 (schematic_goal_met) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if type == &"hire_helper" or type == &"start_with_helper":
+		return _apply_m6(type, effect, source)
 	match type:
 		&"add_crystal", &"add_crystal_start":
 			var cid := StringName(str(effect.get("crystal", "")))
@@ -352,6 +359,17 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 				"source": String(source)})
 			return true
 	return false
+
+
+## Typy M6 (pomocnicy): hire_helper – najem z Lady (CounterSystem dopisuje price/currency/machine do efektu),
+## start_with_helper – pomocnik na start (HelperSystem.start_life czyta start_helpers).
+func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if type == &"hire_helper":
+		return Run.helpers != null and Run.helpers.hire(StringName(str(effect.get("class", ""))),
+			int(effect.get("price", 0)), StringName(str(effect.get("currency", ""))), int(effect.get("machine", -1)))
+	var perk := String(source).trim_prefix("perk:") if String(source).begins_with("perk:") else ""
+	start_helpers.append({"class": str(effect.get("class", "")), "perk": perk, "source": String(source)})
+	return true
 
 
 ## Start zycia (M3): perki z Meta.perks_owned (zrodlo perk:<id>), aktywne Pakty (ScarTreeSystem.active_pacts)
@@ -414,6 +432,10 @@ func _remove_where(pred: Callable) -> int:
 	for i in range(schematic_goals.size() - 1, -1, -1):
 		if pred.call(schematic_goals[i]):
 			schematic_goals.remove_at(i)
+			n += 1
+	for i in range(start_helpers.size() - 1, -1, -1):
+		if pred.call(start_helpers[i]):
+			start_helpers.remove_at(i)
 			n += 1
 	for i in range(rescues.size() - 1, -1, -1):
 		if pred.call(rescues[i]):

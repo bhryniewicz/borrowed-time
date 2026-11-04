@@ -1,0 +1,30 @@
+{
+ "id": "theme_9p_tag_grace",
+ "out": "assets/theme/9p_tag_grace.png",
+ "note": "Nagłówek Chóru/Alembiku SOULS ONLY (.rm-wall ramka grace): void, ink 3, grace 2, cień 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "G": "grace",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKKKKKKKKKK...",
+   "KKKGGGGGGKKKKKK",
+   "KKKGGGGGGKKKKKK",
+   "KKKGGVVGGKKKKKK",
+   "KKKGGVVGGKKKKKK",
+   "KKKGGGGGGKKKKKK",
+   "KKKGGGGGGKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK",
+   "...KKKKKKKKKKKK"
+  ]
+ ]
+}

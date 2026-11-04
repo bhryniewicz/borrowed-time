@@ -99,5 +99,22 @@
       "slot",
       "chapel"
     ]
-  }
+  },
+  "helpers": {
+    "survivor": [
+      "choir",
+      "alembic",
+      "recruit:confessor"
+    ],
+    "recruit_min_machines": 1,
+    "seats_mult": 2,
+    "cauldrons_mult": 3,
+    "leave": "fetch",
+    "assign": "best",
+    "assign_families": [
+      "penance",
+      "trial"
+    ]
+  },
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13."
 }

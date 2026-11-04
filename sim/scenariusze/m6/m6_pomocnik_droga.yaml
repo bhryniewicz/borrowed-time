@@ -1,0 +1,21 @@
+# M6 · P-041: czy pomocnik przestaje skracać życie, gdy chodzi szybciej? `helpers.fetch_s` 2 → 1 s (ROBOCZE, P6) – jedna
+# zmiana. Polityka: obie klasy rekrutowane (Spowiednik, potem Kat), `assign: best` z profilu, gracz obecny (attention 0),
+# konto średnie, „życie D7”. Bez najmu.
+nazwa: m6-pomocnik-droga
+hipoteza: "Droga 1 s zamiast 2 s zmniejsza stratę przepustowości (gracz czeka na pomocnika) – życie z pomocnikami ≥ 0,95 bez"
+kryterium: "life(pom, fetch 1)/life(brak) ≥ 0,95 u każdego bota"
+typ: ab
+warianty:
+  - {_etykieta: brak,       hourglass.start_sand: 400, bot.helpers_patch: {survivor: [choir, alembic], hire: []}}
+  - {_etykieta: pom-fetch2, hourglass.start_sand: 400, bot.helpers_patch: {survivor: ["recruit:confessor", "recruit:executioner", choir, alembic], hire: []}}
+  - {_etykieta: pom-fetch1, hourglass.start_sand: 400, helpers.fetch_s: 1, bot.helpers_patch: {survivor: ["recruit:confessor", "recruit:executioner", choir, alembic], hire: []}}
+postacie: [condemned]
+boty: [krwawy, duszny, automation]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, recruits, helpers_count_avg, helpers_placed, automation_share, helper_waiting_share, upkeep_blood,
+          upkeep_sand_s, victims_processed, souls_total, blood_total, time_bought_s, actions_rejected]
+cele: [life_length_s]

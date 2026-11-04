@@ -359,6 +359,7 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | B | ~~Ikony pomieszczeń ROOMS~~ (M5: `icon_room_choir/alembic/hooks/furnace/scrapyard`; podpięcie w `RoomsTab` – faza B) | 16×16 | Z3 |
 | C | ~~Ikony żetonów Szał i Łaska~~ (M5: `chip_frenzy`, `chip_grace` 16×16) | 16×16 | M4 |
 | B | Haki / taca **bez kropel** (`_reduced`) | – | F4 |
+| B | **Kotły Alembiku bez kropel** (`alembic_idle/locked/work_reduced`) – M6 | 48×48 ×5 | F4 |
 | C | **Karta „Pierścień w Ścianie”** (+1 pierścień) – kandydat poza katalogiem 48; osobna karta „+1 Gniazdo rz. 7” **niepotrzebna** (Klucz daje Gniazdo w wyborze – D1) | 108×72 | D1 |
 | B | ~~**Oferta schematu 1 z 3**~~ (M5 faza B: `ScreenSchematicOffer` w systemie, scena `offer_screen.tscn`) | 1920×1080 | S3, D4 |
 | B | **Docelowe bryły Maszyn 2/4 Gniazd** (dziś Maszyna 48×48 ×2 na roboczym podeście `void-2` przez szerokość komórek) | 96×48 / 96×96 | M5 §2 |
@@ -374,5 +375,7 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | C | Rzadcy 32×48 (jeśli decyzja o większym sprite'cie) | – | O5 |
 
 M4 faza B – aliasy id z danych Mechanika w `data/assets.json` (bez nowych plików): `crystal_<id>_32/_16` → `icon_crystal_<id>`, `counter_<item>` → `counter_item_*` / `icon_crystal_*` / `icon_helper` / `icon_confessor` (×5), `chip_frenzy/grace/workshop`, `sacrifice_<part>_32[_reduced]` → `icon_sacrifice_<part>[_reduced]`, `part_scrap_32` → `icon_scrap`, `map_<room>[_locked|_work]` → obiekty mapy (`map_workshop_work` = `map_workshop_open`, `map_chapel_work` = `map_chapel_open` do Q-088). Theme M4: `9p_ptag`, `9p_offer`, `9p_part_given`, `9p_stamp`, `9p_badge_run`, `9p_select` + warianty `Panel*` (Lada, Zaplecze, Kaplica, żetony).
+
+M6 faza A (Grafik): `helper_executioner`, `helper_confessor` (32×48 ×2, z `Characters/*-hd.svg` – rasteryzacja 1:1 bez AA), `icon_executioner`, `icon_executioner_32`, `icon_confessor_32` (aliasy `icon_helper` / `icon_confessor` = `*-icon.svg`), `survivor_band` (opaska `grace` 5×4 ×3, `art/src/survivor_band.json`), `bay_open_back/front`, `bay_special_back/front`, `bay_locked_back` (44×60 ×3), `alembic_idle`, `alembic_locked`, `alembic_work` (klatka 0; 48×48 ×5) z `Backroom/`; Theme `9p_survivor`, `9p_survivor_rare`, `9p_tag_grace` (`PanelSurvivor`, `PanelSurvivorRare`, `PanelTagGrace`). DO NARYSOWANIA po M6: **`alembic_*_reduced`** (krople `blood` u podstawy kotła – F4), opaska Ocalonego w docelowej wersji per Ciężar (dziś jedna nakładka na lewe ramię).
 
 Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (wyeksportowane w M3: `assets/sprites/scar_tree/icons/icon_perk_<id>.png` + `icon_branch_<gałąź>.png`, 26×26 = 24×24 + obrys, generator `art/scar_tree/gen_scar_tree.py`), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.

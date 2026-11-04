@@ -5,7 +5,7 @@ hipoteza: "Boty krwawy/duszny/losowy kończą życia; krwawy żyje 185–260 s i
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
 nadpisania: {}
-parametry_bota: { economy: {} }   # M4: bez Lady/Zaplecza/kryształów – regresja systemów M2/M3 (Lada: regresja/m4_lada)
+parametry_bota: { economy: {}, helpers: {} }   # M4: bez Lady/Zaplecza/kryształów; M6: bez decyzji o Ocalonych (auto-trasa) – regresja systemów M2/M3 (Lada: m4_lada, Ocaleni: m6_ocaleni)
 postacie: [condemned]
 boty: [krwawy, duszny, losowy]
 meta: { profil: nowe }

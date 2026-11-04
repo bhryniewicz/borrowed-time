@@ -66,3 +66,44 @@ func test_anim_loop_frozen_on_reduce_motion() -> void:
 	for i in 5:
 		a._process(1.0)
 	assert_eq(int(a.get(&"_frame")), 0, "reduce_motion: pętla stoi na klatce 0")
+
+
+## M6 (Q-123): HelperView – kadr taśmy ×2 ze stopami w miejscu sprite'a, czas do uderzenia z SpriteFrames,
+## krew ograniczona → `_reduced`, „Ogranicz ruch” → bez akcji i bez drogi.
+func _helper(cls: String) -> HelperView:
+	var hv := (load("res://scenes/ui/components/helper_view.tscn") as PackedScene).instantiate() as HelperView
+	hv.helper = {"id": 1, "class": cls, "machine": -1, "state": "idle", "families": []}
+	add_child_autofree(hv)
+	return hv
+
+
+func _sprite_of(hv: HelperView) -> TextureRect:
+	return hv.get(&"_sprite") as TextureRect
+
+
+func test_helper_frame_feet_stay() -> void:
+	for cls: String in ["executioner", "confessor"]:
+		var hv := _helper(cls)
+		var r := _sprite_of(hv)
+		var fpx := UiAssets.frame_size(StringName("helper_%s_idle" % cls), Vector2i(32, 48))
+		assert_eq(r.size, Vector2(fpx) * HelperView.SCALE, "%s: kadr ×2, nie zgnieciony do 64×96" % cls)
+		assert_eq(r.position.y + r.size.y, HelperView.SIZE.y, "%s: dół kadru = dół sprite'a (stopy)" % cls)
+
+
+func test_helper_hit_time_from_frames() -> void:
+	assert_almost_eq(_helper("executioner").hit_time(&"execute"), 1.0, 0.01, "execute: 12 tików do uderzenia")
+	assert_almost_eq(_helper("confessor").hit_time(&"spare"), 0.75, 0.01, "spare: 9 tików do uderzenia")
+
+
+func test_helper_action_reduced_and_motion() -> void:
+	Settings.set_value(&"blood_mode", &"reduced")
+	var hv := _helper("executioner")
+	hv.play_action(&"execute")
+	var anim := hv.get(&"_anim") as UiAnim
+	assert_eq(anim.get(&"_id"), &"helper_executioner_execute_reduced", "krew ograniczona → execute_reduced")
+	Settings.set_value(&"reduce_motion", true)
+	var hv2 := _helper("confessor")
+	hv2.play_action(&"spare")
+	assert_false((hv2.get(&"_anim") as UiAnim).is_playing(&"spare"), "ogranicz ruch: bez akcji")
+	hv2.walk(Vector2(-200, -100), 2.0)
+	assert_true((hv2.get(&"_walk") as Dictionary).is_empty(), "ogranicz ruch: bez drogi")

@@ -46,6 +46,11 @@ const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter", &"drafting", &
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
+## M6: Ocaleni (karta, Prog, Chor, Alembik) i pomocnicy – akcje kind survivor / helper widza boty.
+const KIND_SURVIVOR: StringName = &"survivor"
+const KIND_HELPER: StringName = &"helper"
+## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room); reszta NOT YET (Hakownia/Piec – M7).
+const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -161,6 +166,8 @@ func available_actions() -> Array[Dictionary]:
 		_floor_actions(out)
 		_m4_actions(out)
 		_schematic_actions(out)
+		_survivor_actions(out)
+		_helper_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -181,6 +188,7 @@ func _between_actions(out: Array[Dictionary]) -> void:
 	reset["preview"] = {"count": Meta.perks_owned.size(), "refund": ScarTreeSystem.refund_total()}
 	out.append(reset)
 	_perk_option_actions(out)
+	_carry_actions(out)
 	for def in ScarTreeSystem.all_defs():
 		var can := ScarTreeSystem.can_buy(def.id)
 		var a := _action(&"buy_perk", KIND_META, {"perk": String(def.id)}, {"scars": ScarTreeSystem.price(def.id)},
@@ -250,7 +258,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			why = WHY_NO_ROOM_SCREEN
 		elif not Run.backroom.is_open(rd.id):
 			why = WHY_ROOM_CLOSED
-		elif rd.screen_milestone != "M4":
+		elif not ROOM_SCREEN_MILESTONES.has(rd.screen_milestone):
 			why = CounterSystem.WHY_NOT_YET
 		var ar := _action(&"open_room", KIND_SCREEN, {"room": String(rd.id)}, {}, why == &"", why, "ACTION_OPEN_ROOM")
 		ar["preview"] = {"screen": String(rd.screen_id), "milestone": rd.screen_milestone}
@@ -352,17 +360,24 @@ func _perk_option_actions(out: Array[Dictionary]) -> void:
 				why = WHY_CHOSEN
 			var a := _action(&"choose_perk_option", KIND_META, {"perk": String(def.id), "option": o}, {}, why == &"",
 				why, "ACTION_CHOOSE_PERK_OPTION")
-			a["preview"] = {"current": cur if cur != "" else String(SchematicSystem.perk_family_choice(def.id))}
+			var fallback := String(SchematicSystem.perk_family_choice(def.id)) if opts[0] != String(HelperSystem.CLASSES[0]) \
+				else ""
+			a["preview"] = {"current": cur if cur != "" else fallback}
 			out.append(a)
 
 
-## Opcje wyboru perka: efekt schematic_goal_met bez pola family → rodziny (M5). Pusta = perk bez wyboru.
+## Opcje wyboru perka: efekt schematic_goal_met bez pola family → rodziny (M5); start_with_helper z class choice →
+## klasy pomocnika (M6, Pact of the Flock). Pusta = perk bez wyboru.
 static func perk_options(def: PerkDef) -> Array[String]:
 	var out: Array[String] = []
 	for e in def.effects:
 		if str(e.get("type", "")) == "schematic_goal_met" and str(e.get("family", "")) == "":
 			for f in SchematicSystem.FAMILIES:
 				out.append(String(f))
+			break
+		if str(e.get("type", "")) == "start_with_helper" and str(e.get("class", "")) == String(HelperSystem.CLASS_CHOICE):
+			for c in HelperSystem.CLASSES:
+				out.append(String(c))
 			break
 	return out
 
@@ -492,7 +507,131 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
 		&"place_victim":
 			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
+		&"survivor_choir", &"survivor_alembic":
+			result = Run.survivors.decide(int(listed["params"]["survivor"]),
+				SurvivorSystem.CHOICE_CHOIR if id == &"survivor_choir" else SurvivorSystem.CHOICE_ALEMBIC)
+		&"survivor_recruit", &"choir_recruit":
+			var lp: Dictionary = listed["params"]
+			var key := "survivor" if id == &"survivor_recruit" else "member"
+			result = Run.helpers.recruit(int(lp[key]), id == &"choir_recruit", StringName(str(lp["class"])),
+				int(params.get("machine", -1)))
+		&"choir_buy_seat":
+			result = Run.survivors.buy_seat()
+		&"alembic_buy_cauldron":
+			result = Run.survivors.buy_cauldron()
+		&"alembic_collect":
+			result = Run.survivors.collect(int(listed["params"]["cauldron"]))
+		&"helper_assign":
+			var hp: Dictionary = listed["params"]
+			Run.helpers.assign(Run.helpers.get_helper(int(hp["helper"])), int(hp["machine"]), false)
+			result = {"helper": int(hp["helper"]), "machine": int(hp["machine"])}
+		&"helper_unassign":
+			Run.helpers.unassign(Run.helpers.get_helper(int(listed["params"]["helper"])), &"player")
+			result = {"helper": int(listed["params"]["helper"])}
+		&"helper_dismiss":
+			Run.helpers.dismiss(Run.helpers.get_helper(int(listed["params"]["helper"])))
+			result = {"helper": int(listed["params"]["helper"])}
+		&"carry_helper":
+			Meta.carried_helper = StringName(str(listed["params"]["class"]))
+			last_summary["carried"] = String(Meta.carried_helper)
+			Save.save_meta()
+			EventBus.emit(&"helper_carried", {"class": String(Meta.carried_helper)})
+			result = {"class": String(Meta.carried_helper)}
 	return {"ok": true, "reason": "", "result": result}
+
+
+## M6: Ocaleni na karcie i na Progu (survivor_choir / survivor_alembic / survivor_recruit × klasa), Chor
+## (choir_recruit per czlonek × klasa, choir_buy_seat), Alembik (alembic_buy_cauldron, alembic_collect per kociol).
+## Bez otwartego ekranu (Zaplecze nie pauzuje; boty go nie otwieraja).
+func _survivor_actions(out: Array[Dictionary]) -> void:
+	var sv := Run.survivors
+	var hs := Run.helpers
+	var rcost := {"sand_s": hs.recruit_cost_s()}
+	var can_rec := hs.can_recruit()
+	for s in sv.pending_all():
+		var sj := s.to_json()
+		var where := String(s.state)
+		var cc := sv.can_choir(s)
+		var a := _action(&"survivor_choir", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(cc["ok"]), cc["why"],
+			"ACTION_SURVIVOR_CHOIR")
+		var inc_key := "survivors.choir_income_innocent" if s.kind == SurvivorSystem.KIND_INNOCENT \
+			else "survivors.choir_income"
+		a["preview"] = {"survivor": sj, "where": where, "income": int(DB.balance.get_value(inc_key, 0)),
+			"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0))}
+		out.append(a)
+		var ca := sv.can_alembic(s)
+		var b := _action(&"survivor_alembic", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(ca["ok"]), ca["why"],
+			"ACTION_SURVIVOR_ALEMBIC")
+		b["preview"] = {"survivor": sj, "where": where, "table": DB.alembic_weights(s.kind),
+			"time_s": DB.balance.ticks_to_s(sv.alembic_ticks())}
+		out.append(b)
+		for cls in HelperSystem.CLASSES:
+			var why: StringName = &"" if s.can_recruit() else SurvivorSystem.WHY_CANT_RECRUIT
+			if why == &"" and not bool(can_rec["ok"]):
+				why = can_rec["why"]
+			var r := _action(&"survivor_recruit", KIND_SURVIVOR, {"survivor": s.id, "class": String(cls)}, rcost,
+				why == &"", why, "ACTION_SURVIVOR_RECRUIT")
+			r["preview"] = _recruit_preview(cls)
+			(r["preview"] as Dictionary)["survivor"] = sj
+			(r["preview"] as Dictionary)["where"] = where
+			out.append(r)
+	for m in sv.choir:
+		for cls in HelperSystem.CLASSES:
+			var r2 := _action(&"choir_recruit", KIND_SURVIVOR, {"member": m.id, "class": String(cls)}, rcost,
+				bool(can_rec["ok"]), can_rec["why"], "ACTION_CHOIR_RECRUIT")
+			r2["preview"] = _recruit_preview(cls)
+			out.append(r2)
+	var seat := sv.next_seat_cost()
+	var cs := sv.can_buy_seat()
+	var a2 := _action(&"choir_buy_seat", KIND_SURVIVOR, {}, {"souls": seat} if seat >= 0 else {}, bool(cs["ok"]),
+		cs["why"], "ACTION_CHOIR_BUY_SEAT")
+	a2["preview"] = {"next": sv.seats() + 1, "max": int(DB.balance.get_value("survivors.choir_slots_max", 0))}
+	out.append(a2)
+	var cauldron := sv.next_cauldron_cost()
+	var cb := sv.can_buy_cauldron()
+	var a3 := _action(&"alembic_buy_cauldron", KIND_SURVIVOR, {}, {"souls": cauldron} if cauldron >= 0 else {},
+		bool(cb["ok"]), cb["why"], "ACTION_ALEMBIC_BUY_CAULDRON")
+	a3["preview"] = {"next": sv.cauldrons.size() + 1, "max": sv.cauldrons_max()}
+	out.append(a3)
+	for i in sv.cauldrons.size():
+		var ck := sv.can_collect(i)
+		out.append(_action(&"alembic_collect", KIND_SURVIVOR, {"cauldron": i}, {}, bool(ck["ok"]), ck["why"],
+			"ACTION_ALEMBIC_COLLECT"))
+
+
+func _recruit_preview(cls: StringName) -> Dictionary:
+	var free := Run.helpers.free_machines_for(cls)
+	var single := bool(DB.balance.get_value("helpers.auto_assign_single", false)) and free.size() == 1
+	var def := HelperSystem.def_of(cls)
+	return {"auto_machine": free[0] if single else -1,
+		"families": def.families.map(func(f: StringName) -> String: return String(f)),
+		"weights": def.weights.map(func(w: StringName) -> String: return String(w))}
+
+
+## M6: pomocnicy – helper_assign (kazda para pomocnik × Maszyna), helper_unassign, helper_dismiss.
+func _helper_actions(out: Array[Dictionary]) -> void:
+	for h in Run.helpers.list:
+		for m in Run.machines.instances:
+			var ca := Run.helpers.can_assign(h, m.id)
+			var a := _action(&"helper_assign", KIND_HELPER, {"helper": h.id, "machine": m.id}, {}, bool(ca["ok"]),
+				ca["why"], "ACTION_HELPER_ASSIGN")
+			a["preview"] = {"family": String(m.family), "def": String(m.def_id)}
+			out.append(a)
+		var assigned := h.machine >= 0
+		out.append(_action(&"helper_unassign", KIND_HELPER, {"helper": h.id}, {}, assigned,
+			&"" if assigned else HelperSystem.WHY_UNASSIGNED, "ACTION_HELPER_UNASSIGN"))
+		out.append(_action(&"helper_dismiss", KIND_HELPER, {"helper": h.id}, {}, true, &"", "ACTION_HELPER_DISMISS"))
+
+
+## M6, miedzy zyciami: One Stays – wybor klasy pomocnika na nastepne zycie (opcje z podsumowania).
+func _carry_actions(out: Array[Dictionary]) -> void:
+	var opts: Variant = last_summary.get("carry_options", [])
+	if not opts is Array:
+		return
+	for c: Variant in opts:
+		var chosen := String(Meta.carried_helper) == str(c)
+		out.append(_action(&"carry_helper", KIND_META, {"class": str(c)}, {}, not chosen,
+			WHY_CHOSEN if chosen else &"", "ACTION_CARRY_HELPER"))
 
 
 ## Po wyborze/odmowie oferty: zamyka ekran oferty, gdy jest na wierzchu (pop_pause offer).
@@ -513,19 +652,7 @@ func _open_screen(id: StringName, focus: String) -> Dictionary:
 
 
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
-	var m := Run.machines.get_inst(machine_id)
-	var ring := Run.chute.ring_of(victim_id)
-	var v := Run.chute.take(victim_id)
-	Run.victims.revalue(v)
-	var def := DB.machine(m.def_id) as MachineDef
-	EventBus.emit(&"victim_placed", {
-		"victim": v.id, "machine": m.id, "def": String(m.def_id), "family": String(def.family), "ring": ring,
-		"weight": String(v.weight_id), "sin": String(v.sin_id), "blood": v.blood, "souls": v.souls,
-		"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - v.arrived_tick),
-		"sin_match": ResolveSystem.sin_match(def, v), "placed_by": "player",
-	})
-	Run.machines.place_victim(m, v)
-	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
+	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
 
 
 ## Stan dla botow i UI: {state, screen, run, meta, summary, scar_tree, actions} (API.md §4).
@@ -563,6 +690,10 @@ func _settle() -> Dictionary:
 	_settle_m4(summary)
 	if Run.schematics != null:
 		Run.schematics.settle(summary)
+	if Run.survivors != null:
+		Run.survivors.settle(summary)
+	if Run.helpers != null:
+		Run.helpers.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

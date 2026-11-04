@@ -1,8 +1,8 @@
 # 06 · Ocaleni, Chór i Alembik
 
-**Stan na:** 28.10.2026 · **Kanon:** `../DECYZJE.md` P1–P5, P7, K1, M7–M8, Z2, Z3, O5, D6, D10, D23, sekcja 3 („Ocalony”, „Nawrócenie”)
+**Stan na:** 04.11.2026 · **Kamień:** M6 (zaimplementowane: M6 – logika; ekrany Grafik) · **Kanon:** `../DECYZJE.md` P1–P5, P7, K1, M7–M8, Z2, Z3, O5, D6, D10, D23, sekcja 3 („Ocalony”, „Nawrócenie”)
 **Źródła:** Kolejka ofiar v3 §5, §9; Krew i Dusze v3 2.4–2.6, 3.2; Maszyny v3 §5–§6; Koperty v2 (Łaski, Zgaszona Świeca); Lata v3 5.5 (Zimne Cele); Perki §4 (Mercy Ledger, One Stays); Piwnica v4 §7.
-**Liczby robocze**, `data/backroom/choir.tres`, `data/backroom/alembic.tres`.
+**Liczby robocze** – `data/balance.json → survivors`, `data/alembic_table.json`, `data/choir_specials.json`, staty `alembic_time_mult`, `choir_slots_add`, `choir_income_mult` (`data/stats.json`).
 
 ---
 
@@ -120,6 +120,30 @@ Tabela losowań (`Rng.stream(&"alembic")`):
 - Szczególnych nie da się zrekrutować.
 - Różaniec (Trofeum Kapłana, spalone): jeden Ocalony z Chóru od razu pomocnikiem za darmo (gracz wybiera, którego i klasę).
 
+
+### 2.7 Reguły dla kodu (M6 – `SurvivorSystem`, `scripts/systems/survivor_system.gd`)
+
+Tick: `Hourglass → effects → chute → machines (→ resolve) → survivors → helpers → …` – czas w tickach `Run.life_time_ticks` (stoi w pauzie, C1).
+
+1. **Pojawienie:** `ResolveSystem._spare` → `survivor` (szansa jak dotąd; **rzadki – Niewinny, Szczególny – zawsze**, bez rzutu) → `SurvivorSystem.on_survivor(m, v)`: `SurvivorInst {id, victim, weight, sin, look, kind, special, souls_value = v.souls (wycena z chwili ocalenia), machine, def_id, state: card}`; `kind = special` gdy `v.special_id ≠ ""`, `innocent` gdy `v.is_rare`, inaczej `common`. Timer `decide_s` 15 s (zwykły) / `decide_rare_s` 30 s (rzadki). Zdarzenie `survivor_appeared {to: card}`. Maszyna wraca do `idle` normalnie.
+2. **Timer 0:** rzadki → Próg (`survivor_to_threshold {reason: rare_timeout}`); zwykły → `survivor_auto_routed {to}`: Chór (wolne miejsce) → pierwszy pusty kocioł → Próg (`reason: full`). Snapshot karty niesie `route` (wynik tej reguły w bieżącym stanie, `SurvivorSystem.route()`, Q-128) – UI nie powtarza reguły.
+3. **Decyzje (akcje):** `survivor_choir` / `survivor_alembic` / `survivor_recruit {class}` – **te same dla karty i Progu** (`survivor_decided {from: card|threshold}`). Szczególny: Chór = miejsce Szczególnego, rekrutacja `cant_recruit`.
+4. **Rozbiórka Maszyny z kartą:** Ocalony od razu na Próg (`reason: machine_gone`, ROBOCZE).
+5. **Chór:** miejsca zwykłe = `min(choir_slots_start + kupione, choir_slots_max)` + stat `choir_slots_add`; zakup `choir_seat_costs[kupione]` Dusz (`choir_buy_seat`). Miejsce Szczególnego: `choir_special_seats` (1). Dochód **wspólnym zegarem** co `choir_every_s` (ROBOCZE – nie per członek): `Σ (choir_income | choir_income_innocent) × choir_income_mult`, w dół do wielokrotności `resolve.round_to`; 0 przy pustym Chórze (bez zdarzenia). Szczególny: efekty z `data/choir_specials.json` – bez `every_s` nakładane do końca życia (źródło `choir:<special>`), z `every_s` – co tyle czasu życia (obiekty Szczególnych – M7).
+6. **Rekrutacja z Chóru:** `choir_recruit {member, class}` – członek wychodzi (`choir_left {reason: recruited}`), dalej jak `07` §2.8.
+7. **Alembik:** kotły `alembic_cauldrons_start` + kupione (`alembic_cauldron_costs` 150/300); czas `alembic_time_s × alembic_time_mult`; **wynik losowany na końcu sączenia** (kamień §7; ROBOCZE zamiast „przy starcie” z §2.4) z tabeli rodzaju `DB.alembic_weights(kind)` (`data/alembic_table.json`, `--override=survivors.alembic_weights.<rodzaj>.<wynik>=n`), strumień `Rng` `alembic`. Kocioł `ready` czeka bez limitu. `alembic_collect {cauldron}`: `souls_x3` → Dusze `round_currency(souls_value × alembic_souls_mult)` (`currency_changed {source: alembic}`), inaczej +1 kryształ do zapasu ogólnego (`crystal_gained {source: alembic}`).
+8. **Blizna z Alembiku (D6, D6b):** `balance.json → life.scar_sources` – `alembic_collected` z `result` onyx/opal, szansa 0.5 (strumień `scars`) → `scar_found {source: alembic_onyx|alembic_opal}`.
+9. **Śmierć:** karty, Próg i kotły przepadają (nowy system na życie).
+
+| Stan Ocalonego | Przejście | Warunek | Zdarzenie |
+| --- | --- | --- | --- |
+| `card` | → `choir` / `alembic` / helper | akcja gracza | `survivor_decided` |
+| `card` (zwykły) | → `choir` → `alembic` → `threshold` | timer 15 s | `survivor_auto_routed` |
+| `card` (rzadki) | → `threshold` | timer 30 s | `survivor_to_threshold` |
+| `threshold` | → `choir` / `alembic` / helper | akcja gracza (bez limitu czasu) | `survivor_decided {from: threshold}` |
+| `choir` | → helper | `choir_recruit` | `choir_left`, `survivor_decided {from: choir}` |
+| `alembic` | → (usunięty) | `alembic_collect` po `alembic_ready` | `alembic_collected` |
+
 ---
 
 ## 3. Przypadki brzegowe i interakcje
@@ -156,23 +180,24 @@ Tabela losowań (`Rng.stream(&"alembic")`):
 
 ## 5. Dane i kod
 
-| Element | Nazwa |
-| --- | --- |
-| Zasoby | `ChoirDef` (`start_seats` 3, `seat_prices` [50,100,150,200], `max_seats` 7, `special_seats` 1, `income_per_member` 5, `income_innocent` 15, `tick_s` 20), `AlembicDef` (`start_cauldrons` 1, `cauldron_prices` [150,300], `time_s` 180, `tables: Dictionary` {`normal`, `special`, `innocent` → wagi}) |
-| Stan | `GameState.survivors_pending: Array[SurvivorInstance]` (przy Maszynach), `threshold: Array[SurvivorInstance]`, `choir: Array[SurvivorInstance]`, `choir_special: SurvivorInstance`, `choir_slots`, `cauldrons: Array[Cauldron]` (`survivor`, `started_t`, `result`) |
-| `SurvivorInstance` | `uid`, `victim_uid`, `kind`: `normal/innocent/special`, `special_id`, `souls_value`, `machine_instance_id`, `decision_deadline_t`, `location`: `card/threshold/choir/alembic` |
-| System | `SurvivorSystem` (karty, timery, auto-Chór, Próg), `BackroomSystem.choir_tick`, `.alembic_tick` |
-| Sygnały | `survivor_spawned(uid, machine_id, kind)`, `survivor_decided(uid, choice)`, `survivor_auto_choir(uid)`, `survivor_to_threshold(uid)`, `choir_joined(uid)`, `choir_left(uid, reason)`, `choir_paid(amount)`, `choir_seat_bought(seats)`, `choir_special_effect(special_id, payload)`, `alembic_started(cauldron, uid)`, `alembic_finished(cauldron, result)`, `alembic_collected(cauldron, result)`, `cauldron_bought(count)`, `recruit_done(uid, helper_class)` |
-| GameAPI | `decide({type:"survivor", uid, choice:"choir"|"alembic"|"recruit", helper_class, target_machine})`, `decide({type:"buy_choir_seat"})`, `decide({type:"buy_cauldron"})`, `decide({type:"collect_alembic", cauldron})`, `decide({type:"recruit_from_choir", uid, helper_class, target_machine})` |
-| Staty | `survivor_chance_add`, `survivor_chance_mult`, `choir_income_mult` (Zimny Chór (COLD CHOIR) 0.7), `choir_slots_add` (Ciepły Chór (WARM CHOIR)), `recruit_cost_mult` (Quick Recruit 0.8, Candour 0.8 – add), `recruit_free` (Kapłan) |
-
----
+| Element | Nazwa | Opis |
+| --- | --- | --- |
+| System | `SurvivorSystem` (`scripts/systems/survivor_system.gd`, `Run.survivors`) | tick po `MachineSystem`, przed `HelperSystem`; strumień `Rng` `alembic`; słucha `machine_dismantled` |
+| Klasy wewnętrzne | `SurvivorInst`, `Cauldron` | jak §2.7 |
+| Dane | `data/alembic_table.json` (`tables {common, special, innocent}`), `data/choir_specials.json` (`specials [{special, effects}]`) | `DB.alembic_weights(kind)`, `DB.choir_special(id)`, walidacja `DB._validate_m6` (suma 100, wyniki = `souls_x3` albo kryształ, typy z katalogu) |
+| `balance.json` | `survivors.{decide_s, decide_rare_s, choir_income, choir_income_innocent, choir_every_s, choir_slots_start, choir_slots_max, choir_seat_costs, choir_special_seats, alembic_time_s, alembic_cauldrons_start, alembic_cauldron_costs, alembic_souls_mult}`; `life.scar_sources` (Alembik) | ROBOCZE |
+| Staty | `alembic_time_mult` (1.0, 0.5–1.5), `choir_slots_add` (0, 0–2), `choir_income_mult` (1.0, 0.5–1.5); czytane też `survivor_chance_add/mult/cap` (Resolve) | `stats.json` |
+| Efekty | `souls_interest` (Lichwiarz) – `planned` M7 | `effects_catalog.json` |
+| Akcje | `survivor_choir`, `survivor_alembic`, `survivor_recruit {survivor, class [, machine]}`, `choir_recruit {member, class [, machine]}`, `choir_buy_seat`, `alembic_buy_cauldron`, `alembic_collect {cauldron}`, `open_room {choir|alembic}` | `API.md` §2.1 |
+| Zdarzenia | `survivor_appeared`, `survivor_decided`, `survivor_auto_routed`, `survivor_to_threshold`, `choir_joined`, `choir_left`, `choir_income`, `choir_seat_bought`, `alembic_started`, `alembic_ready`, `alembic_collected`, `cauldron_bought` | `API.md` §3 (M6) |
+| Snapshot | `run.survivors`, `run.choir`, `run.alembic` | `API.md` §4.1 (M6) |
+| Podsumowanie | `survivor_choices`, `choir_income_total`, `choir_max_members`, `alembic_results` | `API.md` §4.5 |
 
 ## 6. Samouczek
 
 | Moment | Flaga | EN / PL |
 | --- | --- | --- |
-| Pierwszy Ocalony | `tutorial_seen.first_survivor` | „He lived. Now he's yours. Choir sings for souls, the alembic boils him down, or recruit him – fifteen seconds of your sand.” / „Przeżył. Teraz jest twój. Chór śpiewa za Dusze, Alembik go wygotuje, albo zrekrutuj – piętnaście sekund twojego piasku.” |
+| Pierwszy Ocalony | `FIRST_SURVIVOR` (`data/tutorial.json`, M6; dalej: `FIRST_AUTO_CHOIR`, `FIRST_CHOIR`, `FIRST_ALEMBIC`, `FIRST_ALEMBIC_READY`, `FIRST_THRESHOLD`; teksty `TUT_*` robocze z kamienia – Projektant poprawia) | „He lived. Now he's yours. Choir sings for souls, the alembic boils him down, or recruit him – fifteen seconds of your sand.” / „Przeżył. Teraz jest twój. Chór śpiewa za Dusze, Alembik go wygotuje, albo zrekrutuj – piętnaście sekund twojego piasku.” |
 | Pierwszy auto-Chór (timer 0) | `tutorial_seen.auto_choir` | „Too slow. He joined the choir on his own. They do that.” / „Za wolno. Sam poszedł do Chóru. Tak robią.” |
 | Pierwszy rzadki Ocalony | `tutorial_seen.rare_survivor` | „That one won't wander off to sing. Decide – or find him on the threshold.” / „Ten sam nie pójdzie śpiewać. Zdecyduj – albo znajdź go na Progu.” |
 | Pierwszy Alembik gotowy | `tutorial_seen.alembic_ready` | „The alembic's done. Go see what's left of him.” / „Alembik skończył. Idź zobacz, co z niego zostało.” |
@@ -225,3 +250,12 @@ Tabela losowań (`Rng.stream(&"alembic")`):
 | Blizna z Alembiku (Onyks/Opal, ROBOCZE) | D6 |
 | Szczególni: Kolejka v3, bez wariantu latowego | D23 |
 | Łaski/Kajdany przemianowane pod Chór | sekcja 3 („Nawrócenie”) |
+
+---
+
+## 10. Testy (M6)
+
+- [x] karta 15 s → Chór; rzadki 30 s → Próg; Chór pełny → Alembik → Próg; karta nie blokuje Maszyny; decyzje z karty i z Progu; Szczególny bez rekrutacji; rozbiórka → Próg; Niewinny zawsze Ocalonym; timer stoi w pauzie (`tests/unit/test_survivor_system.gd`)
+- [x] Chór +5 / 20 s, Niewinny +15 (D10), pusty 0, miejsca 3 → 7 za 50/100/150/200, `choir_slots_add`, rekrutacja z Chóru, miejsce Szczególnego i efekty (`gambler` +5 pkt, `smith` 5 Złomu / 2 min), brak dochodu w pauzie (`test_choir.gd`)
+- [x] kocioł 180 s × `alembic_time_mult`, tabela rodzaju, Dusze ×3 wyceny, kryształ, kotły 150/300, gotowy czeka, Blizna z Onyksu (`test_alembic.gd`)
+- [x] 10 000 losowań × 3 rodzaje = tabela ±1 pp (`tests/stats/test_alembic_table.gd`)

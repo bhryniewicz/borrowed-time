@@ -255,6 +255,13 @@ NINE = {
                   "THE SAND STILL FALLS (.ov-badge--run): void, ink 4, wewn. flesh-dark 3, cień 4"),
     "select": (boxed(8, 8, [("bone", 3)], None, False), (3, 3, 3, 3), (0, 0),
                "Obrys wybranej opcji / towaru: bone 3, środek pusty"),
+    # M6 – Ocaleni, Chór, Alembik, pomocnicy (karta SURVIVOR .cl-surv, nagłówek grace .rm-wall--grace)
+    "survivor": (boxed(18, 18, INK4 + [("grace", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
+                 "Karta Ocalonego przy Maszynie (.cl-surv): void-2, ink 4, ramka grace 3, cień 6"),
+    "survivor_rare": (boxed(18, 18, INK4 + [("alarm", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
+                      "Karta rzadkiego Ocalonego (puls alarm ↔ scab = PanelPermanent): ramka alarm 3"),
+    "tag_grace": (boxed(12, 12, [("ink", 3), ("grace", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                  "Nagłówek Chóru/Alembiku SOULS ONLY (.rm-wall ramka grace): void, ink 3, grace 2, cień 3"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -450,6 +457,9 @@ def write_theme() -> None:
     sbt("sb_part_given", "part_given", (19, 21, 19, 23))
     sbt("sb_stamp", "stamp", (14, 6, 14, 6))
     sbt("sb_select", "select")
+    sbt("sb_survivor", "survivor", (14, 12, 14, 12))
+    sbt("sb_survivor_rare", "survivor_rare", (14, 12, 14, 12))
+    sbt("sb_tag_grace", "tag_grace", (17, 11, 17, 11))
     sbt("sb_icon_box", "mcard_art", (8, 8, 8, 8))
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
@@ -623,6 +633,10 @@ def write_theme() -> None:
         'PanelStamp/base_type = &"PanelContainer"', 'PanelStamp/styles/panel = SubResource("sb_stamp")',
         'PanelSelect/base_type = &"PanelContainer"', 'PanelSelect/styles/panel = SubResource("sb_select")',
         'PanelIconBox/base_type = &"PanelContainer"', 'PanelIconBox/styles/panel = SubResource("sb_icon_box")',
+        'PanelSurvivor/base_type = &"PanelContainer"', 'PanelSurvivor/styles/panel = SubResource("sb_survivor")',
+        'PanelSurvivorRare/base_type = &"PanelContainer"',
+        'PanelSurvivorRare/styles/panel = SubResource("sb_survivor_rare")',
+        'PanelTagGrace/base_type = &"PanelContainer"', 'PanelTagGrace/styles/panel = SubResource("sb_tag_grace")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',

@@ -232,7 +232,10 @@
       "delay_s": 0,
       "milestone": "M5",
       "args": {
-        "ttl": ["schematics.offer_ttl_s", "int"]
+        "ttl": [
+          "schematics.offer_ttl_s",
+          "int"
+        ]
       }
     },
     {
@@ -271,6 +274,85 @@
       "event": "machine_backfired",
       "delay_s": 0,
       "milestone": "M5"
+    },
+    {
+      "flag": "FIRST_SURVIVOR",
+      "key": "TUT_FIRST_SURVIVOR",
+      "event": "survivor_appeared",
+      "delay_s": 0,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_AUTO_CHOIR",
+      "key": "TUT_FIRST_AUTO_CHOIR",
+      "event": "survivor_auto_routed",
+      "delay_s": 0,
+      "milestone": "M6",
+      "match": {
+        "to": "choir"
+      }
+    },
+    {
+      "flag": "FIRST_CHOIR",
+      "key": "TUT_FIRST_CHOIR",
+      "event": "choir_joined",
+      "delay_s": 1,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_ALEMBIC",
+      "key": "TUT_FIRST_ALEMBIC",
+      "event": "alembic_started",
+      "delay_s": 1,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_ALEMBIC_READY",
+      "key": "TUT_FIRST_ALEMBIC_READY",
+      "event": "alembic_ready",
+      "delay_s": 0,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_RECRUIT",
+      "key": "TUT_FIRST_RECRUIT",
+      "event": "helper_recruited",
+      "delay_s": 1,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_HELPER_WAITING",
+      "key": "TUT_FIRST_HELPER_WAITING",
+      "event": "helper_waiting",
+      "delay_s": 10,
+      "milestone": "M6",
+      "match": {
+        "reason": "no_match"
+      }
+    },
+    {
+      "flag": "FIRST_UNPAID",
+      "key": "TUT_FIRST_UNPAID",
+      "event": "helper_waiting",
+      "delay_s": 0,
+      "milestone": "M6",
+      "match": {
+        "reason": "unpaid"
+      }
+    },
+    {
+      "flag": "FIRST_THRESHOLD",
+      "key": "TUT_FIRST_THRESHOLD",
+      "event": "survivor_to_threshold",
+      "delay_s": 0,
+      "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_HIRE",
+      "key": "TUT_FIRST_HIRE",
+      "event": "helper_hired",
+      "delay_s": 1,
+      "milestone": "M6"
     }
   ]
 }

@@ -189,7 +189,7 @@ func test_restock_label_starts_full() -> void:
 func test_not_yet_items_disabled() -> void:
 	Run.blood = 10000
 	Run.souls = 10000
-	for item in ["tribute", "hire_executioner", "hire_confessor", "seal", "break_shackle", "last_chance"]:
+	for item in ["tribute", "seal", "break_shackle", "last_chance"]:
 		var a := _action(item)
 		assert_false(a.is_empty(), "%s widoczne" % item)
 		assert_false(bool(a["enabled"]), item)

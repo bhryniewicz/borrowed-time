@@ -1,0 +1,26 @@
+# M6 · wartość pomocnika (Kat / Spowiednik) vs brak – przy graczu „zawsze obecnym” (attention 0 = kładzie co 1 s) i
+# „zajętym” (attention_s 4 – kładzie najwyżej co 4 s; pomocnik pracuje w tym czasie). Konto średnie, „życie D7”
+# (start_sand 400). Bez najmu (hire: []) – sama rekrutacja Ocalonych. M6 §11.7, P6, Q-118, Q-127.
+nazwa: m6-pomocnicy
+hipoteza: "Pomocnik wydłuża życie co najmniej u gracza zajętego (attention 4 s); u gracza zawsze obecnego co najmniej nie skraca"
+kryterium: "life(z pomocnikiem)/life(bez) ≥ 1,00 przy attention 4; ≥ 0,95 przy attention 0"
+typ: ab
+warianty:
+  - {_etykieta: brak-a0, hourglass.start_sand: 400, bot.helpers_patch: {survivor: [choir, alembic], hire: []}}
+  - {_etykieta: kat-a0,  hourglass.start_sand: 400, bot.helpers_patch: {survivor: ["recruit:executioner", choir, alembic], hire: []}}
+  - {_etykieta: spow-a0, hourglass.start_sand: 400, bot.helpers_patch: {survivor: ["recruit:confessor", choir, alembic], hire: []}}
+  - {_etykieta: brak-a4, hourglass.start_sand: 400, bot.attention_s: 4, bot.helpers_patch: {survivor: [choir, alembic], hire: []}}
+  - {_etykieta: kat-a4,  hourglass.start_sand: 400, bot.attention_s: 4, bot.helpers_patch: {survivor: ["recruit:executioner", choir, alembic], hire: []}}
+  - {_etykieta: spow-a4, hourglass.start_sand: 400, bot.attention_s: 4, bot.helpers_patch: {survivor: ["recruit:confessor", choir, alembic], hire: []}}
+postacie: [condemned]
+boty: [krwawy, duszny, automation]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, scars_per_life, recruits, recruit_sand_s, helpers_count_avg, helpers_placed, automation_share,
+          helper_waiting_share, upkeep_blood, upkeep_sand_s, unpaid_s, helper_fetch_failed, executioner_bonus_blood,
+          trial_survive_rate, trial_rate_confessor, trial_rate_executioner, trial_rate_nohelper, victims_processed,
+          blood_total, souls_total, time_bought_s, actions_rejected]
+cele: [life_length_s]

@@ -227,6 +227,13 @@ func set_target(preview: Dictionary) -> void:
 	elif fam == "trial":
 		row.add_child(UiBits.label(tr("UI_TRIAL_ODDS_FMT").format(
 			{"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0)}), &"LabelDark"))
+	var hpts := int(machine.get("helper_pts", 0))  # M6 (D16, D91): pomocnik przy Próbie – `+10` + ikona klasy
+	if fam == "trial" and hpts != 0:  # `p_survive` ma już punkty pomocnika (API §4.1) – tu tylko skąd
+		var cls := StringName(str(machine.get("helper_class", "")))
+		var hl := UiBits.label("%+d" % hpts, &"LabelDark", Pal.SCAB)
+		hl.tooltip_text = tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % hpts, "name": SurvivorBits.class_name_text(cls)})
+		row.add_child(hl)
+		row.add_child(SurvivorBits.class_icon(cls, 1))
 	if float(preview.get("series_bonus_pct", 0.0)) > 0.0:  # Kołowrót: ułamek z ResolveSystem → procent
 		row.add_child(UiBits.label("+%d%%" % roundi(float(preview["series_bonus_pct"]) * 100.0), &"LabelDark",
 			Pal.SCAB))

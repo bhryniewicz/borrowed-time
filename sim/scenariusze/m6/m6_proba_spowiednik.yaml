@@ -1,0 +1,29 @@
+# M6 · Spowiednik przy Próbie: (1) częstość przeżycia vs p_survive z kodu (UI = kod ± 1 pp, hazard) – pula wielu Prób;
+# (2) A/B `helpers.trial_points` 10 vs 15 (D91: kanon 10, Q-118 d) – życie i przeżycia. Bot proba (wszystko do Próby),
+# polityka: pierwszy Ocalony → Spowiednik, reszta auto. Konto średnie, start_sand 600 (max statu) – długie życia, dużo Prób.
+nazwa: m6-proba-spowiednik
+hipoteza: "Próba ze Spowiednikiem trafia w p_survive z kodu (± 3σ); 15 pkt nie daje skoku > 1,8× ani dominacji Próby"
+kryterium: "pula freq − p ∈ ± 3σ; life(15)/life(10) ≤ 1,10"
+typ: ab
+warianty:
+  - {_etykieta: pts10, hourglass.start_sand: 600}
+  - {_etykieta: pts15, hourglass.start_sand: 600, helpers.trial_points: 15}
+  - {_etykieta: bez,   hourglass.start_sand: 600, bot.helpers: {}}
+parametry_bota: { helpers: {survivor: ["recruit:confessor"], assign: best, assign_families: [trial], leave: fetch} }
+postacie: [condemned]
+boty: [proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+zycia_na_sesje: 1
+metryki: [life_length_s, scars_per_life, survivors_total, recruits, helpers_placed, upkeep_sand_s, trial_count,
+          trial_survived, trial_p_sum, trial_survive_rate, trial_p_mean, trial_n_confessor, trial_surv_confessor,
+          trial_p_confessor, trial_rate_confessor, trial_n_nohelper, trial_rate_nohelper, souls_total, blood_total,
+          choir_income_total, actions_rejected]
+pule:
+  - {nazwa: PRÓBA ZE SPOWIEDNIKIEM ≠ SZANSA Z KODU (± 3σ), licznik: trial_surv_confessor, mianownik: trial_n_confessor,
+     odjemna: trial_p_confessor, sigma: 3, min_mianownik: 100}
+  - {nazwa: PRÓBA (WSZYSTKIE) ≠ SZANSA Z KODU (± 3σ), licznik: trial_survived, mianownik: trial_count,
+     odjemna: trial_p_sum, sigma: 3, min_mianownik: 100}
+cele: [life_length_s]

@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_survivor",
+ "out": "assets/theme/9p_survivor.png",
+ "note": "Karta Ocalonego przy Maszynie (.cl-surv): void-2, ink 4, ramka grace 3, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "G": "grace",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKGGGGGGGGGGKKKK......",
+   "KKKKGGGGGGGGGGKKKK......",
+   "KKKKGGGGGGGGGGKKKKKKKKKK",
+   "KKKKGGGvvvvGGGKKKKKKKKKK",
+   "KKKKGGGvvvvGGGKKKKKKKKKK",
+   "KKKKGGGvvvvGGGKKKKKKKKKK",
+   "KKKKGGGvvvvGGGKKKKKKKKKK",
+   "KKKKGGGGGGGGGGKKKKKKKKKK",
+   "KKKKGGGGGGGGGGKKKKKKKKKK",
+   "KKKKGGGGGGGGGGKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

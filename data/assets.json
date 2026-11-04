@@ -8247,6 +8247,561 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/src/chip_slow_sand.json"
+    },
+    {
+      "id": "helper_executioner",
+      "file": "assets/sprites/helpers/helper_executioner.png",
+      "size": [
+        32,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/executioner-hd.svg",
+      "note": "Kat HD – klatka spoczynku; przy Maszynie ×2 (HelperView), w ClassChoice ×3"
+    },
+    {
+      "id": "helper_confessor",
+      "file": "assets/sprites/helpers/helper_confessor.png",
+      "size": [
+        32,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/confessor-hd.svg",
+      "note": "Spowiednik HD – klatka spoczynku"
+    },
+    {
+      "id": "icon_executioner",
+      "file": "assets/sprites/ui/icon_helper.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/executioner-icon.svg",
+      "alias_of": "icon_helper"
+    },
+    {
+      "id": "icon_executioner_32",
+      "file": "assets/sprites/ui/icon_helper.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/executioner-icon.svg",
+      "alias_of": "icon_helper"
+    },
+    {
+      "id": "icon_confessor_32",
+      "file": "assets/sprites/ui/icon_confessor.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/confessor-icon.svg",
+      "alias_of": "icon_confessor"
+    },
+    {
+      "id": "survivor_band",
+      "file": "assets/sprites/survivors/survivor_band.png",
+      "size": [
+        5,
+        4
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/survivor_band.json",
+      "note": "opaska grace na ramieniu ofiary 24×36 (karta Ocalonego, Chór, Próg)"
+    },
+    {
+      "id": "bay_open_back",
+      "file": "assets/sprites/backroom/bay_open_back.png",
+      "size": [
+        44,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bay-open-back.png"
+    },
+    {
+      "id": "bay_open_front",
+      "file": "assets/sprites/backroom/bay_open_front.png",
+      "size": [
+        44,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bay-open-front.png"
+    },
+    {
+      "id": "bay_special_back",
+      "file": "assets/sprites/backroom/bay_special_back.png",
+      "size": [
+        44,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bay-special-back.png"
+    },
+    {
+      "id": "bay_special_front",
+      "file": "assets/sprites/backroom/bay_special_front.png",
+      "size": [
+        44,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bay-special-front.png"
+    },
+    {
+      "id": "bay_locked_back",
+      "file": "assets/sprites/backroom/bay_locked_back.png",
+      "size": [
+        44,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/bay-locked-back.png"
+    },
+    {
+      "id": "alembic_idle",
+      "file": "assets/sprites/backroom/alembic_idle.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/alembic-idle.png"
+    },
+    {
+      "id": "alembic_locked",
+      "file": "assets/sprites/backroom/alembic_locked.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/alembic-locked.png"
+    },
+    {
+      "id": "alembic_work",
+      "file": "assets/sprites/backroom/alembic_work_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/alembic-work-0.png"
+    },
+    {
+      "id": "theme_9p_survivor",
+      "file": "assets/theme/9p_survivor.png",
+      "size": [
+        18,
+        18
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "PanelSurvivor – karta Ocalonego (ramka grace)"
+    },
+    {
+      "id": "theme_9p_survivor_rare",
+      "file": "assets/theme/9p_survivor_rare.png",
+      "size": [
+        18,
+        18
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "PanelSurvivorRare – rzadki Ocalony (ramka alarm)"
+    },
+    {
+      "id": "theme_9p_tag_grace",
+      "file": "assets/theme/9p_tag_grace.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "PanelTagGrace – nagłówek SOULS ONLY Chóru/Alembiku"
+    },
+    {
+      "id": "helper_executioner_execute_reduced",
+      "file": "assets/anim/helper_executioner/helper_executioner_execute_reduced.png",
+      "category": "Animacje",
+      "size": [
+        53,
+        74
+      ],
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        3,
+        2,
+        4,
+        1,
+        2,
+        4,
+        3,
+        2,
+        3
+      ],
+      "hit_frame": 5,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
+      "animations": [
+        "execute_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_executioner/helper_executioner_execute_reduced.json"
+    },
+    {
+      "id": "helper_executioner_execute",
+      "file": "assets/anim/helper_executioner/helper_executioner_execute.png",
+      "category": "Animacje",
+      "size": [
+        53,
+        74
+      ],
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        3,
+        2,
+        4,
+        1,
+        2,
+        4,
+        3,
+        2,
+        3
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
+      "animations": [
+        "execute"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_executioner/helper_executioner_execute.json"
+    },
+    {
+      "id": "helper_executioner_idle",
+      "file": "assets/anim/helper_executioner/helper_executioner_idle.png",
+      "category": "Animacje",
+      "size": [
+        53,
+        74
+      ],
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        3,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_executioner/helper_executioner_idle.json"
+    },
+    {
+      "id": "helper_executioner_walk",
+      "file": "assets/anim/helper_executioner/helper_executioner_walk.png",
+      "category": "Animacje",
+      "size": [
+        53,
+        74
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_executioner/helper_executioner_walk.json"
+    },
+    {
+      "id": "helper_confessor_idle",
+      "file": "assets/anim/helper_confessor/helper_confessor_idle.png",
+      "category": "Animacje",
+      "size": [
+        26,
+        64
+      ],
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        3,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
+      "animations": [
+        "idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_confessor/helper_confessor_idle.json"
+    },
+    {
+      "id": "helper_confessor_spare",
+      "file": "assets/anim/helper_confessor/helper_confessor_spare.png",
+      "category": "Animacje",
+      "size": [
+        26,
+        64
+      ],
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        2,
+        2,
+        2,
+        3
+      ],
+      "hit_frame": 4,
+      "gore": "none",
+      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
+      "animations": [
+        "spare"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_confessor/helper_confessor_spare.json"
+    },
+    {
+      "id": "helper_confessor_walk",
+      "file": "assets/anim/helper_confessor/helper_confessor_walk.png",
+      "category": "Animacje",
+      "size": [
+        26,
+        64
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
+      "animations": [
+        "walk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/helper_confessor/helper_confessor_walk.json"
+    },
+    {
+      "id": "alembic_ready_reduced",
+      "file": "assets/anim/alembic/alembic_ready_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/alembic/alembic.tres",
+      "animations": [
+        "ready_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/alembic/alembic_ready_reduced.json"
+    },
+    {
+      "id": "alembic_ready",
+      "file": "assets/anim/alembic/alembic_ready.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/alembic/alembic.tres",
+      "animations": [
+        "ready"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/alembic/alembic_ready.json"
+    },
+    {
+      "id": "alembic_work_anim_reduced",
+      "file": "assets/anim/alembic/alembic_work_anim_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/alembic/alembic.tres",
+      "animations": [
+        "work_anim_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/alembic/alembic_work_anim_reduced.json"
+    },
+    {
+      "id": "alembic_work_anim",
+      "file": "assets/anim/alembic/alembic_work_anim.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/alembic/alembic.tres",
+      "animations": [
+        "work_anim"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/alembic/alembic_work_anim.json"
+    },
+    {
+      "id": "choir_sing",
+      "file": "assets/anim/choir/choir_sing.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        14
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/choir/choir.tres",
+      "animations": [
+        "sing"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/choir/choir_sing.json"
     }
   ]
 }

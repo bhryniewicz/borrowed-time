@@ -17,15 +17,17 @@ const TABS := [
 	[&"demon", &"icon_pact", 2, "TAB_DEMON"],
 ]
 const TAB_SIZE := Vector2(50, 50)
-## Zakładki dostępne (M4: + CRYSTALS, ROOMS, DEMON; HELPERS – M6, ENVELOPES – M8).
-const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"rooms", &"demon"]
+## Zakładki dostępne (M4: + CRYSTALS, ROOMS, DEMON; M6: + HELPERS; ENVELOPES – M8).
+const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"helpers", &"rooms", &"demon"]
 ## ekran (screen_opened) → zakładka
-const SCREEN_TAB := {"counter": &"demon", "backroom": &"rooms", "chapel": &"rooms", "scrapyard": &"rooms"}
+const SCREEN_TAB := {"counter": &"demon", "backroom": &"rooms", "chapel": &"rooms", "scrapyard": &"rooms",
+	"choir": &"rooms", "alembic": &"rooms"}
 
 var tab := &"machines"
 var _lists: Dictionary = {}  # zakładka → węzeł listy
 
 var _tab_buttons: Dictionary = {}
+var _rooms_badge: PanelContainer  # M6: `!n` na zakładce ROOMS – Ocaleni na Progu czekają na decyzję
 
 @onready var _blood_icon: TextureRect = %BloodIcon
 @onready var _souls_icon: TextureRect = %SoulsIcon
@@ -71,7 +73,9 @@ func _ready() -> void:
 			select_tab(t))
 	for s: Signal in [EventBus.sand_changed, EventBus.life_started, EventBus.life_settled, EventBus.currency_changed,
 			EventBus.streak_changed, EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
-			EventBus.survivor_appeared, EventBus.victim_died]:
+			EventBus.survivor_appeared, EventBus.victim_died, EventBus.survivor_decided, EventBus.survivor_auto_routed,
+			EventBus.survivor_to_threshold, EventBus.choir_joined, EventBus.choir_left, EventBus.choir_seat_bought,
+			EventBus.helper_added, EventBus.helper_dismissed]:  # M6: kafel Chóru, `!n` Progu, `HELPERS n/max`
 		s.connect(_on_any)
 	refresh()
 
@@ -97,9 +101,13 @@ func refresh() -> void:
 	var on := window > 0.0 and int(streak.get("level", 0)) > 0
 	_streak_bar.value = float(streak.get("left_s", 0.0)) / window if on else 0.0
 	var choir: Dictionary = snap.get("choir", {})
-	_choir_label.text = tr("HUD_CHOIR")
-	_choir_value.text = tr("HUD_CHOIR_FMT").format({"n": int(choir.get("income", 0)),
-		"s": int(DB.balance.get_value("survivors.choir_every_s", 0))})
+	# M6: `CHOIR 4/3+1 · +20/20S` – głosy / miejsca + miejsce Szczególnego (snapshot `choir`; M2: choir_count/slots)
+	var ch := choir
+	var voices := int(ch.get("count", ch.get("choir_count", 0)))
+	_choir_label.text = tr("HUD_CHOIR_SEATS_FMT").format({"n": voices,
+		"seats": int(ch.get("seats", ch.get("choir_slots", 0))), "sp": int(ch.get("special_seats", 0))})
+	_choir_value.text = tr("HUD_CHOIR_FMT").format({"n": int(ch.get("income", 0)),
+		"s": int(ch.get("every_s", DB.balance.get_value("survivors.choir_every_s", 0)))})
 	_slots.set_value("%d/%d" % [Run.slots_used, Run.slots_total])
 	_scrap.set_value(str(Run.scrap))
 	_trophies.set_value("0/0")  # TODO(M7): Trofea na Hakach / Haki – brak pól w Run
@@ -129,12 +137,15 @@ func refresh() -> void:
 			_list_info.text = tr("UI_KEYS_FMT").format({"n": Run.keys})
 		&"demon":
 			_list_info.text = tr("UI_TIME_STOPS")
+		&"helpers":
+			_list_info.text = HelpersTab.header()
 		_:
 			_list_info.text = tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total})
 	for id: StringName in _tab_buttons:
 		var b: Button = _tab_buttons[id]
 		var key: String = b.get_meta(&"key")
 		b.tooltip_text = tr(key) if TABS_OPEN.has(id) else "%s · %s" % [tr(key), tr("UI_NOT_YET")]
+	_sync_rooms_badge(SurvivorBits.threshold().size())
 
 
 func _swatch_color(scales: String) -> void:
@@ -185,8 +196,10 @@ func _build_lists() -> void:
 	scroll.add_child(box)
 	box.add_child(mt)
 	_lists[&"machines"] = mt
-	for pair: Array in [[&"crystals", CrystalsTab.new()], [&"rooms", RoomsTab.new()], [&"demon", DemonTab.new()]]:
+	for pair: Array in [[&"crystals", CrystalsTab.new()], [&"helpers", HelpersTab.new()], [&"rooms", RoomsTab.new()],
+			[&"demon", DemonTab.new()]]:
 		var n: Control = pair[1]
+		n.name = "%sTab" % String(pair[0]).capitalize()
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		n.visible = false
 		box.add_child(n)
@@ -207,3 +220,21 @@ func select_tab(id: StringName) -> void:
 	if b != null and not b.button_pressed:
 		b.set_pressed_no_signal(true)
 	refresh()
+
+
+## Plakietka `!n` w rogu zakładki ROOMS (03_ekrany §3: czerwony wykrzyknik = czeka decyzja) – n Ocalonych na Progu.
+## `PanelTagSinMatch` (blood, obrys alarm) – decyzja gracza, nie kolor jedynym nośnikiem (tekst `!n`).
+func _sync_rooms_badge(n: int) -> void:
+	var b: Button = _tab_buttons.get(&"rooms")
+	if b == null:
+		return
+	if _rooms_badge == null:
+		_rooms_badge = UiBits.panel(&"PanelTagSinMatch")
+		_rooms_badge.add_child(UiBits.label("", &"LabelLabel", Pal.BONE))
+		b.add_child(_rooms_badge)
+	_rooms_badge.visible = n > 0
+	(_rooms_badge.get_child(0) as Label).text = "!%d" % n
+	_rooms_badge.reset_size()
+	_rooms_badge.position = Vector2(TAB_SIZE.x - _rooms_badge.size.x + 6, -8)
+	b.tooltip_text = "%s · %s" % [tr("TAB_ROOMS"), tr("UI_AT_THRESHOLD_FMT").format({"n": n})] if n > 0 \
+		else tr("TAB_ROOMS")

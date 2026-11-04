@@ -153,7 +153,7 @@ func test_catalog_statuses() -> void:
 	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
 			"machine_boost_timed", "ransom_step", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
-	for id in ["sand_rate_mult_timed", "once_per_life", "start_with_helper", "add_years", "hire_helper"]:
+	for id in ["sand_rate_mult_timed", "once_per_life", "souls_interest", "add_years"]:
 		assert_eq(status.get(id), "planned", id)
 
 

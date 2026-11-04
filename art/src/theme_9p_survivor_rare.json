@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_survivor_rare",
+ "out": "assets/theme/9p_survivor_rare.png",
+ "note": "Karta rzadkiego Ocalonego (puls alarm ↔ scab = PanelPermanent): ramka alarm 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRKKKK......",
+   "KKKKRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRvvvvRRRKKKKKKKKKK",
+   "KKKKRRRvvvvRRRKKKKKKKKKK",
+   "KKKKRRRvvvvRRRKKKKKKKKKK",
+   "KKKKRRRvvvvRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRKKKKKKKKKK",
+   "KKKKRRRRRRRRRRKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

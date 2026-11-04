@@ -1,4 +1,4 @@
-# Wspolna logika botow strategii Analityka (D50): krwawy, duszny, pol-na-pol, proba.
+# Wspolna logika botow strategii Analityka (D50): krwawy, duszny, pol-na-pol, proba, ostrozny, automation (M6).
 # Profil = plik sim/boty/<profil>.json (+ zmienna srodowiska BT_BOT_PARAMS z JSON-em nadpisan – sweepy tools/sim).
 # Bot widzi gre tylko przez available_actions() (legal_of) i Run.snapshot() (state); decyduje przez GameAPI.decide.
 # Zadnych liczb balansu – parametry zachowania w JSON-ie profilu, lup i szanse z preview akcji (gra liczy sama).
@@ -14,6 +14,7 @@ var params: Dictionary = {}
 ## id ofiary -> sekunda zycia, kiedy bot ja pierwszy raz zobaczyl przy pierscieniu.
 var _seen_at: Dictionary = {}
 var _life_seed: int = -1
+var _last_place_s: float = -1.0e9
 
 
 func _init(bot_seed: int = 0) -> void:
@@ -41,13 +42,20 @@ func step() -> void:
 	if int(st.get("seed", -1)) != _life_seed:  # nowe zycie – zapominamy ofiary
 		_life_seed = int(st.get("seed", -1))
 		_seen_at.clear()
+		_last_place_s = -1.0e9
 		_start_keys()
 	# build_first: najpierw budowa (start zycia – pierwsze ofiary ida juz do Maszyny swojej rodziny)
 	if bool(params.get("build_first", false)):
 		_build(st)
 		st = state()
 	var n := 0
-	while n < MAX_DECISIONS_PER_STEP and _place_one(st):
+	# M6: `attention_s` – gracz kładzie ofiary najwyżej co tyle sekund (zajęty Ladą/Zapleczem; pomocnik pracuje
+	# w tym czasie sam). 0 = co krok (1 s).
+	var now_s := float(st.get("seconds", 0.0))
+	var attentive := now_s - _last_place_s >= float(params.get("attention_s", 0.0)) or now_s < _last_place_s
+	if attentive:
+		_last_place_s = now_s
+	while attentive and n < MAX_DECISIONS_PER_STEP and _place_one(st):
 		n += 1
 		st = state()
 	if n < MAX_DECISIONS_PER_STEP and not bool(params.get("build_first", false)):
@@ -71,10 +79,13 @@ func _place_one(st: Dictionary) -> bool:
 			if not _seen_at.has(vid):
 				_seen_at[vid] = now
 	var on_floor := _families_on_floor(st)
+	var held := _helper_holds(st)
 	var best: Dictionary = {}
 	var best_score := -1.0
 	for a: Dictionary in acts:
 		var vid := int(a["params"]["victim"])
+		if _left_to_helper(held, vid, int(a["params"]["machine"]), String(weights.get(vid, ""))):
+			continue
 		var pv: Dictionary = a.get("preview", {})
 		var route := _route_for(String(weights.get(vid, "")), st)
 		var fam := String(pv.get("family", ""))
@@ -99,6 +110,38 @@ func _place_one(st: Dictionary) -> bool:
 	if best.is_empty():
 		return false
 	return bool(decide(best).get("ok", false))
+
+
+## M6: co zostawić pomocnikom (`helpers.leave` profilu): "none" – gracz bierze wszystko (pierwszeństwo, droga
+## pomocnika przepada); "fetch" (domyślnie) – nie zabiera ofiary, po którą pomocnik już idzie, i nie zajmuje jego
+## Maszyny w trakcie drogi; "all" – dodatkowo nie kładzie do Maszyny z pracującym pomocnikiem ofiar z jego Wag.
+func _helper_holds(st: Dictionary) -> Dictionary:
+	var mode := String(helper_policy().get("leave", "fetch"))
+	var out := {"mode": mode, "victims": {}, "machines": {}, "weights": {}}
+	if mode == "none":
+		return out
+	var hl: Variant = st.get("helpers", {}).get("list", [])
+	if not hl is Array:
+		return out
+	for h: Variant in hl:
+		if not h is Dictionary or int(h.get("machine", -1)) < 0 or bool(h.get("unpaid", false)):
+			continue
+		var m := int(h["machine"])
+		if String(h.get("state", "")) == "fetching":
+			out["victims"][int(h.get("fetch_victim", -1))] = true
+			out["machines"][m] = true
+		if mode == "all":
+			out["weights"][m] = h.get("weights", [])
+	return out
+
+
+func _left_to_helper(held: Dictionary, vid: int, machine: int, weight: String) -> bool:
+	if String(held.get("mode", "none")) == "none":
+		return false
+	if (held["victims"] as Dictionary).has(vid) or (held["machines"] as Dictionary).has(machine):
+		return true
+	var w: Variant = (held["weights"] as Dictionary).get(machine, null)
+	return w is Array and weight in (w as Array)
 
 
 func _route_for(weight: String, st: Dictionary) -> Array:
@@ -205,6 +248,54 @@ func schematic_policy() -> Dictionary:
 	var out := pol.duplicate()
 	out["buy"] = (pol.get("buy", []) as Array).filter(func(id: Variant) -> bool: return String(id) in keep)
 	return out
+
+
+## M6: po BotBase.helper_step (odbiór Alembiku, przypisanie wolnych, Ocaleni, najem) – `helpers.assign: "best"`
+## przenosi pomocnika do najlepszej wolnej Maszyny: rodzina wg `assign_families` (kolejność), potem wyższy tier
+## (gra auto-przypisuje do jedynej pasującej – często startowej Próby, skąd pomocnik zabiera ofiary lepszym Maszynom).
+func helper_step() -> void:
+	super()
+	var pol := helper_policy()
+	if String(pol.get("assign", "")) != "best":
+		return
+	var fams: Array = pol.get("assign_families", [])
+	var st := state()
+	var by_id := {}
+	for m: Variant in st.get("machines", []):
+		if m is Dictionary:
+			by_id[int(m["id"])] = m
+	var hl: Variant = st.get("helpers", {}).get("list", [])
+	if not hl is Array:
+		return
+	for h: Variant in hl:
+		if not h is Dictionary:
+			continue
+		var cur: Variant = by_id.get(int(h.get("machine", -1)), null)
+		var best_score := _machine_score(cur, fams) if cur is Dictionary else -1.0e9
+		var best: Dictionary = {}
+		for a in legal_of(&"helper_assign"):
+			if int(a["params"]["helper"]) != int(h["id"]):
+				continue
+			var m2: Variant = by_id.get(int(a["params"]["machine"]), null)
+			if m2 is Dictionary and _machine_score(m2, fams) > best_score:
+				best_score = _machine_score(m2, fams)
+				best = a
+		if not best.is_empty():
+			decide(best)
+
+
+func _machine_score(m: Dictionary, fams: Array) -> float:
+	var idx := fams.find(String(m.get("family", "")))
+	return float((fams.size() - idx) if idx >= 0 else 0) * 10.0 + float(m.get("tier", 1))
+
+
+## M6: `params.helpers_patch` – klucze nakładane na politykę `helpers` profilu (sweep jednego klucza dla każdego bota).
+func helper_policy() -> Dictionary:
+	var pol: Dictionary = super()
+	if params.get("helpers_patch", null) is Dictionary:
+		pol = pol.duplicate()
+		pol.merge(params["helpers_patch"], true)
+	return pol
 
 
 ## M5: `params.economy_patch` – klucze nakladane na polityke `economy` profilu (sweep jednego klucza dla kazdego bota).

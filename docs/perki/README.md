@@ -11,6 +11,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | `klepsydra.md` | przegląd zawartości Klepsydry pod staty i efekty M1 (wyrażalne / brak typu / brak statu) |
 | `maszyny_i_ofiary.md` | przegląd gałęzi Maszyny i Ofiary (+ zbiegi, Pakty, karty Maszyn) pod staty i efekty M2; opisy `MACHINE_*_DESC` |
 | `schematy.md` | M5: treść 12 Maszyn (`MACHINE_*` z `desc_args`), cele i teksty celów, ceny schematów (profile `balance.json`), perki Kreślarza, `OFFER_SAY_*`, przegląd atrakcyjności tier II/III |
+| `pomocnicy.md` | M6: perki Pomocników i Pact of the Flock (`implemented`), teksty pomocników i kwestii `TUT_FIRST_*`, tabela Alembiku i format tooltipu, Szczególni w Chórze (`CHOIR_SPECIAL_*`), One Stays 16 Blizn (P-037 A, było 38) |
 
 ## Proces: najpierw `planned`, potem dane
 

@@ -315,7 +315,7 @@
       "max": 30,
       "kind": "add",
       "owner": "resolve",
-      "note": "D16 · M2 · punkty procentowe: Spowiednik +10, Kat −10 (M6), Kwarc +10 (M4), Łaski (M8) (M2: trial_points_add – nazwa ze SLOWNIK §12) · M4: Łaska z Lady +20 na 30 s (timed, źródło counter:grace)"
+      "note": "D16 · M2 · punkty procentowe: Kwarc +10 (M4), Łaski (M8) (M2: trial_points_add – nazwa ze SLOWNIK §12) · M4: Łaska z Lady +20 na 30 s (timed, źródło counter:grace) · M6: premia pomocnika ±helpers.trial_points liczona per Maszyna w ResolveSystem.trial_chance (nie przez ten stat)"
     },
     {
       "id": "trial_survive_cap",
@@ -334,7 +334,7 @@
       "max": 30,
       "kind": "add",
       "owner": "resolve",
-      "note": "K1 · M2 · punkty procentowe · Kat w Próbie +10 (M6), drzewko TROPHY % (M10)"
+      "note": "K1 · M2 · punkty procentowe · drzewko TROPHY % (M10) · M6: Kat w Próbie +helpers.executioner_trophy_pts per Maszyna (ResolveSystem, nie przez ten stat)"
     },
     {
       "id": "survivor_chance_add",
@@ -436,7 +436,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "helper",
-      "note": "perki/00 §4.6 · M3 rejestr, czytelnik M6 · Quick Recruit ×0.8"
+      "note": "perki/00 §4.6 · P4 · M6: czyta HelperSystem.recruit_cost_s() (helpers.recruit_cost_s × mult, min 0 – D89 FREE) · Quick Recruit ×0.8 (0:12), Candour ×0.8 (M8, sumują się addytywnie – perki/00 §5.3) · nie obniża najmu na Ladzie"
     },
     {
       "id": "helper_speed_mult",
@@ -445,7 +445,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "helper",
-      "note": "perki/00 §4.6 · M3 rejestr, czytelnik M6 · Steady Hand ×1.1"
+      "note": "perki/00 §4.6 · M6: czyta HelperSystem (czas przyprowadzenia = helpers.fetch_s / mult; ROBOCZE: tylko fetch, nie cykl Maszyny) · Steady Hand ×1.1 (1,8 s), Kajdany Głuchy Kat/Ślepy Spowiednik ×0.7 (M9)"
     },
     {
       "id": "helper_slots_start",
@@ -454,7 +454,8 @@
       "max": 4,
       "kind": "add",
       "owner": "helper",
-      "note": "perki/00 §4.6 · M3 rejestr, czytelnik M6 (baza do balance.json → helpers w M6) · Third Hand +1 · Dłoń z Kaplicy −1 (M4, efekt nałożony, czytelnik M6) · ROBOCZE"
+      "note": "perki/00 §4.6 · P5 · M6: czyta HelperSystem.slots() (limit wszystkich pomocników niezależnie od źródła; mniej miejsc niż pomocników – nikt nie znika, blokuje tylko nowych – ROBOCZE) · Third Hand +1 · Dłoń z Kaplicy −1 · SLOWNIK/brief: „helper_slots” = ten stat · ROBOCZE",
+      "balance": "helpers.slots_start"
     },
     {
       "id": "envelope_price_blood_mult",
@@ -562,7 +563,34 @@
       "max": 1,
       "kind": "flag",
       "owner": "helper",
-      "note": "perki/00 §4.6 · flaga (flag_set) · One Stays · czytelnik M6"
+      "note": "perki/00 §4.6 · flaga (flag_set) · One Stays · M6: czyta LifeSystem.settle (carry_options) i HelperSystem.start_life (Meta.carried_helper)"
+    },
+    {
+      "id": "alembic_time_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "survivor",
+      "note": "mechaniki/06 §2.4 · M6: czas sączenia = survivors.alembic_time_s × mult (perki skracające Alembik – poza MVP; dźwignia Analityka) · ROBOCZE"
+    },
+    {
+      "id": "choir_slots_add",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "kind": "add",
+      "owner": "survivor",
+      "note": "mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max"
+    },
+    {
+      "id": "choir_income_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "survivor",
+      "note": "mechaniki/06 §2.3 · M6: dochód Chóru × mult, zaokr. do 5 w dół (Zimny Chór / COLD CHOIR ×0.7 – Kajdany M9) · ROBOCZE"
     },
     {
       "id": "souls_to_sand_mult",

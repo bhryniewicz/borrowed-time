@@ -3,6 +3,7 @@
 # Kolejnosc ticku: Hourglass -> Years -> Chute -> Machine -> Resolve -> Survivor -> Helper -> Backroom
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
+#   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
 #   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> demon -> tutorial -> life.
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
@@ -38,7 +39,7 @@ var spared: int = 0
 ## Lup zarobiony w zyciu (Waga, metryki) – tylko przychody, bez wydatkow.
 var blood_total_earned: int = 0
 var souls_total_earned: int = 0
-## Zaslepki M2: Chor (M6) i Trofea czekajace na tace (M7).
+## Chor: czlonkowie na miejscach zwyklych (M6 – SurvivorSystem) i Trofea czekajace na tace (M7).
 var choir_count: int = 0
 var trophies_pending: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
@@ -55,6 +56,8 @@ var chute: ChuteSystem = null
 var streak: StreakSystem = null
 var profile: RunProfile = null
 var survivors: SurvivorSystem = null
+## M6: pomocnicy (Kat, Spowiednik).
+var helpers: HelperSystem = null
 var resolve: ResolveSystem = null
 var machines: MachineSystem = null
 ## M4: Zaplecze (pomieszczenia, klucze, Kaplica) i Lada Demona.
@@ -100,13 +103,15 @@ func start(opts: Dictionary = {}) -> void:
 	chute = ChuteSystem.new(victims, effects)
 	streak = StreakSystem.new(effects)
 	profile = RunProfile.new()
-	survivors = SurvivorSystem.new()
+	survivors = SurvivorSystem.new(effects)
+	helpers = HelperSystem.new(effects)
 	resolve = ResolveSystem.new(effects, streak, profile, survivors)
+	resolve.helpers = helpers
 	machines = MachineSystem.new(floor_sys, effects, resolve)
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
 	schematics = SchematicSystem.new(effects, demon)
-	systems = [effects, chute, machines, survivors, streak, backroom, counter, schematics, demon, tutorial, life]
+	systems = [effects, chute, machines, survivors, helpers, streak, backroom, counter, schematics, demon, tutorial, life]
 	is_alive = true
 
 
@@ -121,6 +126,8 @@ func start_floor() -> void:
 	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
 	if start_id != &"" and DB.machine(start_id) != null:
 		machines.build(start_id, true)
+	survivors.start_life()
+	helpers.start_life()
 	backroom.start_life()
 	counter.start_life()
 	chute.start_life()
@@ -301,6 +308,9 @@ func snapshot() -> Dictionary:
 		"streak": streak.to_json() if streak != null else {},
 		"profile": profile.to_json() if profile != null else {},
 		"choir": survivors.to_json() if survivors != null else {},
+		"survivors": survivors.survivors_json() if survivors != null else {},
+		"alembic": survivors.alembic_json() if survivors != null else {},
+		"helpers": helpers.to_json() if helpers != null else {},
 		"speech": demon.current_json() if demon != null else {},
 		"effects": effects.mods_json() if effects != null else [],
 		"scars_found": life.scars_found if life != null else 0,

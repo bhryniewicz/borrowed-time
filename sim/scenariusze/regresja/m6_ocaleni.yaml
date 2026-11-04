@@ -1,0 +1,46 @@
+# Regresja M6: Ocaleni (karta 15/30 s, Chór, Alembik, Próg), pomocnicy (rekrutacja 0:15, najem, utrzymanie, ±10 pkt
+# w Próbie, Kat +15% Krwi, pierwszeństwo gracza), bot `automation`. Boty z polityką `helpers` profili (sim/boty/*.json;
+# proba = pusta polityka – auto-trasa). Konto nowe i średnie; „życie D7” (start_sand 400). M6 §11.7, Q-122.
+nazwa: m6-ocaleni
+hipoteza: "Ocaleni i pomocnicy działają w pętli bota: decyzje bez odrzuceń, auto-trasa, Alembik, utrzymanie; bez nieskończonego życia"
+kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
+typ: regresja
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: zycie-d7, hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation, proba]
+meta: { profil: [nowe, konto-srednie] }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4]
+zycia_na_sesje: 1
+determinizm: true
+metryki: [life_length_s, scars_per_life, survivors_total, survivor_choice_n, survivor_choice_share, survivor_decided_share,
+          choir_income_total, choir_income_per_min, choir_souls_share, choir_max_members, choir_fill_s,
+          alembic_results_dist, alembic_started, alembic_souls, alembic_crystals, alembic_idle_s,
+          helpers_max, helper_has, helpers_count_avg, helper_waiting_s, helper_alive_s, helper_waiting_share, victims_processed, helpers_placed, automation_share, placed_by_player,
+          upkeep_blood, upkeep_sand_s, unpaid_s, hires, recruits, recruit_first_s, recruit_sand_s, helper_fetch_failed,
+          trial_points_helper_avg, trial_n_confessor, trial_surv_confessor, trial_p_confessor, trial_rate_confessor,
+          trial_rate_executioner, trial_rate_nohelper, executioner_bonus_blood, trial_survive_rate,
+          blood_total, souls_total, time_bought_s, sand_net_rate_60s_flow, events_total, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
+  - {nazwa: ŻYCIE 1 POZA 150–300 S (KONTO NOWE), metryka: life_length_s, wariant_zawiera: "meta=nowe,baza", zakres: [150, 300],
+     opis: "m6 2026-11-04: krwawy ~211 (rekrutacja Kata −0:15), duszny ~181, pol-na-pol ~229, proba ~252, automation – nowy"}
+  - {nazwa: ŻYCIE D7 POZA 480–1200 S, metryka: life_length_s, wariant_zawiera: "konto-srednie,zycie-d7", zakres: [480, 1200]}
+  - {nazwa: AUTOMATYZACJA > 90% U BOTA NIE-AUTOMATION (M6 §11.7), metryka: automation_share, bot: [krwawy, duszny, pol-na-pol, proba],
+     zakres: [0, 0.90]}
+  - {nazwa: UNPAID > 0 (KAT BEZ KRWI), metryka: unpaid_s, bot: [krwawy, automation], zakres: [0, 60], wymagana: false}
+  - {nazwa: NIESKOŃCZONE ŻYCIE (W TEMPIE), metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001], wymagana: false}
+pule:
+  - {nazwa: POMOCNIK CZEKA > 60% CZASU (REGRESJA; PRÓG M6 §11.7 = 50%), licznik: helper_waiting_s, mianownik: helper_alive_s,
+     bot: [krwawy, automation], zakres: [0, 0.60], min_mianownik: 60,
+     opis: "regresja: punkt m6 2026-11-04 – Kat u krwawego 0,50–0,55 (Lekkich nie bierze), automation ~0,50, duszny ~0,30; próg balansu 0,50 raportowany w m6-pomocnicy"}
+  - {nazwa: PRÓBA ZE SPOWIEDNIKIEM ≠ SZANSA Z KODU (± 3σ), licznik: trial_surv_confessor, mianownik: trial_n_confessor,
+     odjemna: trial_p_confessor, sigma: 3, grupuj: wariant, wariant_zawiera: "zycie-d7", min_mianownik: 30,
+     opis: "częstość przeżycia vs p_survive z kodu (z +10 pkt Spowiednika) – UI = kod"}
+  - {nazwa: AUTOMATION BEZ AUTOMATYZACJI (< 20% POŁOŻEŃ, ŻYCIE D7), licznik: helpers_placed, mianownik: victims_processed,
+     bot: automation, wariant_zawiera: "konto-srednie,zycie-d7", grupuj: wariant, zakres: [0.2, 1], min_mianownik: 50}
+cele: [life_length_s]

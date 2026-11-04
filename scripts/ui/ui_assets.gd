@@ -63,6 +63,15 @@ static func scale_of(id: StringName) -> int:
 	return maxi(1, int(entry.get("scale", 1)))
 
 
+## Rozmiar klatki z manifestu (`size`, px grafiki) – np. kadr taśmy Animatora; brak → `fallback`.
+static func frame_size(id: StringName, fallback := Vector2i(16, 16)) -> Vector2i:
+	_load_manifest()
+	var sz: Variant = (_by_id.get(String(id), {}) as Dictionary).get("size", null)
+	if sz is Array and (sz as Array).size() >= 2:
+		return Vector2i(int(sz[0]), int(sz[1]))
+	return fallback
+
+
 ## Rozmiar na ekranie = rozmiar grafiki × skala z manifestu.
 static func screen_size(id: StringName) -> Vector2:
 	var tex := texture(id)

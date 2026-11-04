@@ -9,6 +9,12 @@ const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
 const COUNTER_ITEMS_PATH := "res://data/counter_items.json"
 const SACRIFICES_PATH := "res://data/sacrifices.json"
+## M6: tabela Alembiku (P3) i efekty Szczegolnych w Chorze (P2; zrodlo M7).
+const ALEMBIC_TABLE_PATH := "res://data/alembic_table.json"
+const CHOIR_SPECIALS_PATH := "res://data/choir_specials.json"
+## Wynik Alembiku, ktory nie jest krysztalem (Dusze × survivors.alembic_souls_mult).
+const ALEMBIC_SOULS: StringName = &"souls_x3"
+const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
 const STRINGS_PATH := "res://locale/strings.csv"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
@@ -29,6 +35,9 @@ var tutorial: Array = []
 ## "parts", BackroomSystem).
 var counter_items: Array = []
 var sacrifices: Array = []
+## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables"); efekty Szczegolnych w Chorze.
+var alembic_tables: Dictionary = {}
+var choir_specials: Array = []
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -45,6 +54,8 @@ func reload() -> void:
 	tutorial = _load_list(TUTORIAL_PATH, "entries")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	sacrifices = _load_list(SACRIFICES_PATH, "parts")
+	choir_specials = _load_list(CHOIR_SPECIALS_PATH, "specials")
+	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	defs.clear()
 	for category: StringName in CATEGORIES:
 		scan("%s/%s" % [DATA_DIR, category], category)
@@ -119,6 +130,33 @@ func room(id: StringName) -> Resource:
 
 func schematic(id: StringName) -> Resource:
 	return get_def(&"schematics", id)
+
+
+func helper(id: StringName) -> Resource:
+	return get_def(&"helpers", id)
+
+
+## M6: wagi Alembiku dla rodzaju Ocalonego {wynik: waga} – data/alembic_table.json, a gdy w balance.json jest
+## survivors.alembic_weights.<rodzaj>.<wynik> (--override) – ta wartosc ma pierwszenstwo (wym. 7).
+func alembic_weights(kind: StringName) -> Dictionary:
+	var out: Dictionary = {}
+	var table: Variant = alembic_tables.get(String(kind), {})
+	if table is Dictionary:
+		for r: Variant in table:
+			out[String(r)] = float(table[r])
+	var ov: Variant = balance.get_value("survivors.alembic_weights.%s" % kind, null) if balance != null else null
+	if ov is Dictionary:
+		for r2: Variant in ov:
+			out[String(r2)] = float(ov[r2])
+	return out
+
+
+## M6: wpis Szczegolnego w Chorze ({} = brak).
+func choir_special(special: StringName) -> Dictionary:
+	for e: Variant in choir_specials:
+		if e is Dictionary and StringName(str(e.get("special", ""))) == special:
+			return e
+	return {}
 
 
 ## Pozycja Lady po id ({} = brak).
@@ -257,6 +295,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_perks())
 	out.append_array(_validate_m4())
 	out.append_array(_validate_m5())
+	out.append_array(_validate_m6())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -505,7 +544,8 @@ func _validate_m5() -> Array[String]:
 	return out
 
 
-## [opis, holder, pole klucza, pole desc_args] – teksty z liczbami z danych (Q-095, zakres M5).
+## [opis, holder, pole klucza, pole desc_args] – teksty z liczbami z danych
+## (Q-095 M5; M6 – Q-125: Szczegolni Choru, pomocnicy).
 func _desc_holders() -> Array:
 	var out: Array = []
 	for m: Resource in all(&"machines"):
@@ -521,6 +561,12 @@ func _desc_holders() -> Array:
 	for e: Variant in tutorial:
 		if e is Dictionary:
 			out.append(["tutorial.json '%s'" % e.get("flag", ""), e, "key", "args"])
+	for cs: Variant in choir_specials:
+		if cs is Dictionary:
+			out.append(["choir_specials.json '%s'" % cs.get("special", ""), cs, "desc_key", "desc_args"])
+	for hd: Resource in all(&"helpers"):
+		if str(hd.get(&"desc_key")) != "":
+			out.append(["helpers/%s" % hd.get(&"id"), hd, "desc_key", "desc_args"])
 	return out
 
 
@@ -634,3 +680,52 @@ func _load_list(path: String, key: String) -> Array:
 		return []
 	var list: Variant = (parsed as Dictionary).get(key, [])
 	return list if list is Array else []
+
+
+func _load_dict(path: String, key: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not parsed is Dictionary:
+		push_error("DB: %s nie jest obiektem JSON" % path)
+		return {}
+	var d: Variant = (parsed as Dictionary).get(key, {})
+	return d if d is Dictionary else {}
+
+
+## M6: tabela Alembiku (rodzaje, wyniki = souls_x3 albo krysztal, suma 100), pomocnicy (2 klasy, pozycja Lady
+## z typem hire_helper), Szczegolni w Chorze (typy efektow z katalogu), klucze tekstow pomocnikow.
+func _validate_m6() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	for kind in ALEMBIC_KINDS:
+		var w := alembic_weights(kind)
+		if w.is_empty():
+			out.append("alembic_table.json: brak tabeli '%s'" % kind)
+			continue
+		var total := 0.0
+		for r: Variant in w:
+			total += float(w[r])
+			if StringName(str(r)) != ALEMBIC_SOULS and crystal(StringName(str(r))) == null:
+				out.append("alembic_table.json %s: wynik '%s' – ani %s, ani krysztal" % [kind, r, ALEMBIC_SOULS])
+		var overridden := balance.overrides.keys().any(func(k: Variant) -> bool:
+			return str(k).begins_with("survivors.alembic_weights"))
+		if not overridden and absf(total - 100.0) > 0.001:
+			out.append("alembic_table.json %s: suma wag %s != 100" % [kind, total])
+	var catalog := {}
+	for e: Variant in effects:
+		if e is Dictionary:
+			catalog[str(e.get("id", ""))] = true
+	for sp: Variant in choir_specials:
+		if not sp is Dictionary:
+			out.append("choir_specials.json: wpis nie jest obiektem")
+			continue
+		for e2: Variant in (sp as Dictionary).get("effects", []):
+			if not e2 is Dictionary or not catalog.has(str((e2 as Dictionary).get("type", ""))):
+				out.append("choir_specials.json '%s': efekt spoza effects_catalog.json" % sp.get("special", ""))
+	for res: Resource in all(&"helpers"):
+		for field: StringName in [&"name_key", &"desc_key"]:
+			var key := str(res.get(field))
+			if key != "" and not keys.has(key):
+				out.append("helpers/%s: klucz '%s' nie istnieje w strings.csv" % [res.get(&"id"), key])
+	return out

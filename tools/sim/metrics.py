@@ -1152,6 +1152,226 @@ def scrap_wait_share(life_events, life_summary):
     return None if not lt else round(scrap_wait_s(life_events, life_summary) / lt, 3)
 
 
+# ---------------------------------------------------------------- M6: Ocaleni, Chór, Alembik, pomocnicy
+# Źródło: summary życia (API.md §4.5 „M6 – pola podsumowania”) + zdarzenia §3 M6 (survivor_*, choir_*, alembic_*,
+# helper_*, trial_resolved.helper_pts, victim_placed.by). Kamień M6 §11 p. 7.
+
+SURVIVOR_CHOICES = ("choir", "alembic", "recruit", "auto_choir", "auto_alembic", "threshold")
+
+
+def _choices(life_events, life_summary):
+    p = _settled(life_events) or {}
+    c = p.get("survivor_choices", life_summary.get("survivor_choices"))
+    return c if isinstance(c, dict) else None
+
+
+def survivor_choice_n(life_events, life_summary):
+    """Liczba decyzji o Ocalonych wg opcji (`survivor_choices`; auto = brak decyzji 15 s)."""
+    c = _choices(life_events, life_summary)
+    if c is None:
+        return None
+    out = {k: float(c.get(k, 0) or 0) for k in SURVIVOR_CHOICES}
+    out["total"] = sum(out.values())
+    return out
+
+
+def survivor_choice_share(life_events, life_summary):
+    """Udział opcji Ocalonego (Chór/Alembik/Rekrutacja; auto_* osobno). Alarm M6 §11.7: jedna opcja > 80% u każdego bota."""
+    c = survivor_choice_n(life_events, life_summary)
+    if not c or not c["total"]:
+        return None
+    tot = c.pop("total")
+    out = {k: round(v / tot, 3) for k, v in c.items()}
+    out["choir_all"] = round((c["choir"] + c["auto_choir"]) / tot, 3)
+    out["alembic_all"] = round((c["alembic"] + c["auto_alembic"]) / tot, 3)
+    return out
+
+
+def survivor_decided_share(life_events, life_summary):
+    """Udział Ocalonych, o których zdecydował gracz/bot (nie auto, nie Próg)."""
+    c = survivor_choice_n(life_events, life_summary)
+    if not c or not c["total"]:
+        return None
+    return round((c["choir"] + c["alembic"] + c["recruit"]) / c["total"], 3)
+
+
+def alembic_results_dist(life_events, life_summary):
+    """Wyniki Alembiku (`alembic_ready.result`) – liczba na wynik; rozkład vs tabela > 1 pp = alarm (pula)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "alembic_ready":
+            r = str(ev.get("p", {}).get("result", ""))
+            out[r] = out.get(r, 0.0) + 1.0
+    if not out:
+        return None
+    out["total"] = sum(out.values())
+    return out
+
+
+def _alembic_kind_dist(kind):
+    def f(life_events, life_summary):
+        out = {}
+        for ev in life_events:
+            if ev.get("e") == "alembic_ready" and str(ev.get("p", {}).get("kind", "")) == kind:
+                r = str(ev.get("p", {}).get("result", ""))
+                out[r] = out.get(r, 0.0) + 1.0
+        if not out:
+            return None
+        out["total"] = sum(out.values())
+        return out
+    f.__doc__ = "Wyniki Alembiku dla rodzaju `%s` (pula vs data/alembic_table.json)." % kind
+    return f
+
+
+def alembic_started_n(life_events, life_summary):
+    return float(sum(1 for ev in life_events if ev.get("e") == "alembic_started"))
+
+
+def alembic_collected_souls(life_events, life_summary):
+    return float(sum(float(ev.get("p", {}).get("souls", 0) or 0) for ev in life_events if ev.get("e") == "alembic_collected"))
+
+
+def alembic_crystals(life_events, life_summary):
+    return float(sum(1 for ev in life_events if ev.get("e") == "alembic_collected" and ev.get("p", {}).get("crystal")))
+
+
+def alembic_idle_s(life_events, life_summary):
+    """Czas pustych kotłów (s): Σ kotły × czas − Σ (start sączenia → odbiór/koniec życia). Kocioł kupiony liczy się od zakupu."""
+    ts = _tick_s(life_events)
+    end = _end_tick(life_events)
+    owned = 0.0
+    n_start = None
+    busy = 0.0
+    open_at = {}
+    for ev in life_events:
+        e, p, t = ev.get("e"), ev.get("p", {}), int(ev.get("t", 0))
+        if e == "life_started":
+            n_start = None
+        elif e == "cauldron_bought":
+            owned += (end - t) * ts
+        elif e == "alembic_started":
+            open_at[int(p.get("cauldron", 0))] = t
+        elif e == "alembic_collected":
+            c = int(p.get("cauldron", 0))
+            if c in open_at:
+                busy += (t - open_at.pop(c)) * ts
+    for t in open_at.values():
+        busy += (end - t) * ts
+    lt = life_time_s(life_events, life_summary)
+    if not lt:
+        return None
+    return round(max(0.0, lt + owned - busy), 2)
+
+
+def choir_fill_s(life_events, life_summary):
+    """Sekunda życia, gdy Chór pierwszy raz pełny (`choir_joined.members >= seats`); None = nigdy."""
+    ts = _tick_s(life_events)
+    for ev in life_events:
+        if ev.get("e") == "choir_joined":
+            p = ev.get("p", {})
+            if int(p.get("members", 0)) >= int(p.get("seats", 99)):
+                return round(int(ev.get("t", 0)) * ts, 2)
+    return None
+
+
+def choir_income_per_min(life_events, life_summary):
+    return _per_min(_summary_num("choir_income_total")(life_events, life_summary), life_events, life_summary)
+
+
+def choir_souls_share(life_events, life_summary):
+    """Dochód Chóru / wszystkie Dusze życia."""
+    c = _summary_num("choir_income_total")(life_events, life_summary)
+    s = _summary_num("souls_total")(life_events, life_summary)
+    return None if c is None or not s else round(c / s, 3)
+
+
+def helper_waiting_share(life_events, life_summary):
+    """`helper_waiting_s / helper_alive_s` (M6 §11.7: > 0,50 = pomocnik bezużyteczny). None – bez pomocników."""
+    w = _summary_num("helper_waiting_s")(life_events, life_summary)
+    a = _summary_num("helper_alive_s")(life_events, life_summary)
+    return None if w is None or not a else round(w / a, 3)
+
+
+def helpers_count_avg(life_events, life_summary):
+    """Średnia liczba pomocników w życiu = helper_alive_s / czas życia."""
+    a = _summary_num("helper_alive_s")(life_events, life_summary)
+    lt = life_time_s(life_events, life_summary)
+    return None if a is None or not lt else round(a / lt, 3)
+
+
+def helper_fetch_failed(life_events, life_summary):
+    """Drogi pomocnika bez położenia (gracz zabrał ofiarę / Maszyna zajęta) – `player_priority_hits`."""
+    return float(sum(1 for ev in life_events if ev.get("e") == "helper_fetch_failed"))
+
+
+def helper_has(life_events, life_summary):
+    """1 – w życiu był choć jeden pomocnik."""
+    m = _summary_num("helpers_max")(life_events, life_summary)
+    return None if m is None else (1.0 if m > 0 else 0.0)
+
+
+def recruit_first_s(life_events, life_summary):
+    """Sekunda pierwszej rekrutacji (`helper_recruited`); None = brak (próg: duszny bez rekrutacji 10 min)."""
+    ts = _tick_s(life_events)
+    for ev in life_events:
+        if ev.get("e") == "helper_recruited":
+            return round(int(ev.get("t", 0)) * ts, 2)
+    return None
+
+
+def recruit_sand_s(life_events, life_summary):
+    """Piasek wydany na rekrutację (`sand_removed {source: recruit}`)."""
+    return round(sand_removed_by_source(life_events, life_summary).get("recruit", 0.0), 2)
+
+
+def trial_points_helper_avg(life_events, life_summary):
+    """Średnie `trial_resolved.helper_pts` (Spowiednik +, Kat −) po wszystkich Próbach."""
+    pts = [float(ev.get("p", {}).get("helper_pts", 0) or 0) for ev in life_events if ev.get("e") == "trial_resolved"]
+    return round(sum(pts) / len(pts), 3) if pts else None
+
+
+def _trial_by_helper(cls):
+    def f(life_events, life_summary):
+        tr = [ev.get("p", {}) for ev in life_events if ev.get("e") == "trial_resolved"
+              and str(ev.get("p", {}).get("helper_class", "")) == cls]
+        return float(len(tr)) if tr else None
+    return f
+
+
+def _trial_rate_by_helper(cls):
+    def f(life_events, life_summary):
+        tr = [ev.get("p", {}) for ev in life_events if ev.get("e") == "trial_resolved"
+              and str(ev.get("p", {}).get("helper_class", "")) == cls]
+        return round(sum(1 for p in tr if p.get("survived")) / len(tr), 3) if tr else None
+    return f
+
+
+def _trial_sum_by_helper(cls, field):
+    def f(life_events, life_summary):
+        return round(sum(float((1 if ev["p"].get("survived") else 0) if field == "survived" else ev["p"].get(field, 0) or 0)
+                         for ev in life_events if ev.get("e") == "trial_resolved"
+                         and str(ev.get("p", {}).get("helper_class", "")) == cls), 4)
+    return f
+
+
+def placed_by_player(life_events, life_summary):
+    return float(sum(1 for ev in life_events if ev.get("e") == "victim_placed"
+                     and str(ev.get("p", {}).get("placed_by", ev.get("p", {}).get("by", "player"))) != "helper"))
+
+
+def executioner_bonus_blood(life_events, life_summary):
+    """Krew dzięki premii Kata (+15% do sumy premii): Σ łup × bonus/(1+suma premii) – przybliżenie z `helper_bonus_pct`."""
+    tot = 0.0
+    for ev in life_events:
+        if ev.get("e") == "victim_died":
+            p = ev.get("p", {})
+            b = float(p.get("helper_bonus_pct", 0) or 0)
+            if b > 0:
+                blood = float(p.get("blood", 0) or 0)
+                tot += blood * b / (1.0 + b)
+    return round(tot, 1)
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -1302,6 +1522,52 @@ LIFE_METRICS = {
     "scrap_wait_s": scrap_wait_s,
     "scrap_wait_share": scrap_wait_share,
     "family_share": loot_by_family,
+    # M6
+    "survivors_total": _summary_num("survivors"),
+    "survivor_choice_n": survivor_choice_n,
+    "survivor_choice_share": survivor_choice_share,
+    "survivor_decided_share": survivor_decided_share,
+    "choir_income_total": _summary_num("choir_income_total"),
+    "choir_income_per_min": choir_income_per_min,
+    "choir_souls_share": choir_souls_share,
+    "choir_max_members": _summary_num("choir_max_members"),
+    "choir_fill_s": choir_fill_s,
+    "alembic_results_dist": alembic_results_dist,
+    "alembic_common_dist": _alembic_kind_dist("common"),
+    "alembic_innocent_dist": _alembic_kind_dist("innocent"),
+    "alembic_started": alembic_started_n,
+    "alembic_souls": alembic_collected_souls,
+    "alembic_crystals": alembic_crystals,
+    "alembic_idle_s": alembic_idle_s,
+    "helpers_max": _summary_num("helpers_max"),
+    "helper_has": helper_has,
+    "helpers_count_avg": helpers_count_avg,
+    "helper_waiting_s": _summary_num("helper_waiting_s"),
+    "helper_alive_s": _summary_num("helper_alive_s"),
+    "helper_waiting_share": helper_waiting_share,
+    "helper_placed_victims": _summary_num("helpers_placed"),
+    "helpers_placed": _summary_num("helpers_placed"),
+    "placed_by_player": placed_by_player,
+    "automation_share": _summary_num("automation_share"),
+    "upkeep_paid_blood": _summary_num("upkeep_blood"),
+    "upkeep_blood": _summary_num("upkeep_blood"),
+    "upkeep_sand_s": _summary_num("upkeep_sand_s"),
+    "unpaid_s": _summary_num("unpaid_s"),
+    "hires": _summary_num("hires"),
+    "recruits": _summary_num("recruits"),
+    "recruit_first_s": recruit_first_s,
+    "recruit_sand_s": recruit_sand_s,
+    "helper_fetch_failed": helper_fetch_failed,
+    "trial_points_helper_avg": trial_points_helper_avg,
+    "trial_n_confessor": _trial_by_helper("confessor"),
+    "trial_n_executioner": _trial_by_helper("executioner"),
+    "trial_n_nohelper": _trial_by_helper(""),
+    "trial_rate_confessor": _trial_rate_by_helper("confessor"),
+    "trial_rate_executioner": _trial_rate_by_helper("executioner"),
+    "trial_rate_nohelper": _trial_rate_by_helper(""),
+    "trial_surv_confessor": _trial_sum_by_helper("confessor", "survived"),
+    "trial_p_confessor": _trial_sum_by_helper("confessor", "p_survive"),
+    "executioner_bonus_blood": executioner_bonus_blood,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 

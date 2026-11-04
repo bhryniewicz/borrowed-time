@@ -1,0 +1,126 @@
+{
+  "_note": "M6 §11 p. 7 · automation: trasa i budowy jak pol-na-pol (Klatka z Piaskiem + Szklana Ścieżka – Kat i Spowiednik mają Maszynę), Ocaleni najpierw na pomocników (Kat do Wyroku, Spowiednik do Pokuty/Próby), najem na Ladzie (hire_mult 1,5), helpers.leave all – gracz nie zabiera pomocnikowi ofiar z jego Wag; perki gałęzi Pomocnicy na początku listy. ROBOCZE – Analityk, strojenie M13.",
+  "route": {
+    "heavy": [
+      "verdict",
+      "trial"
+    ],
+    "hardened": [
+      "verdict",
+      "trial"
+    ],
+    "light": [
+      "penance",
+      "trial"
+    ],
+    "contrite": [
+      "penance",
+      "trial"
+    ],
+    "medium": [
+      "flex",
+      "trial"
+    ],
+    "innocent": [
+      "trial",
+      "flex"
+    ]
+  },
+  "build_list": [
+    "sand_cage",
+    "glass_walk"
+  ],
+  "balance_target": 0.5,
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 8,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true,
+  "perk_priority": [
+    "sand_reserve",
+    "quick_recruit",
+    "longer_queue",
+    "steady_hand",
+    "fifth_slot",
+    "slow_grains",
+    "one_stays",
+    "third_hand",
+    "borrowed_minute",
+    "chalk_outline",
+    "ripe_sinners",
+    "richer_damned",
+    "mercy_ledger",
+    "scrap_stash",
+    "deep_reserve",
+    "quartz_seed",
+    "clockwork_heart",
+    "open_door"
+  ],
+  "perk_priority_note": "M6 · gałąź Pomocnicy (Quick Recruit → Steady Hand → One Stays → Third Hand) wcześnie; reszta jak pol-na-pol.",
+  "schematics": {
+    "buy": [
+      "sand_cage",
+      "glass_walk",
+      "iron_maiden",
+      "needle_chair"
+    ],
+    "build": [
+      "iron_maiden",
+      "needle_chair"
+    ],
+    "offer": [
+      "penance",
+      "verdict",
+      "trial"
+    ],
+    "make_room": true,
+    "build_reserve_sand_s": 30,
+    "buy_reserve_sand_s": 30,
+    "crystals": [
+      "quartz",
+      "garnet"
+    ]
+  },
+  "economy": {
+    "scrapyard_at_victims": 10,
+    "discount_below_sand_s": 60,
+    "discount_blood_mult": 2,
+    "ransom": true,
+    "crystals_for_slots": true,
+    "insert": [
+      "quartz",
+      "garnet",
+      "onyx",
+      "opal"
+    ],
+    "keys": [
+      "workshop",
+      "slot",
+      "chapel"
+    ]
+  },
+  "helpers": {
+    "survivor": [
+      "recruit:confessor",
+      "recruit:executioner",
+      "choir",
+      "alembic"
+    ],
+    "hire": [
+      "executioner",
+      "confessor"
+    ],
+    "hire_mult": 1.5,
+    "seats_mult": 2,
+    "cauldrons_mult": 3,
+    "leave": "all",
+    "assign": "best",
+    "assign_families": [
+      "verdict",
+      "trial",
+      "penance"
+    ]
+  },
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13."
+}

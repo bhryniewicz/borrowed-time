@@ -12,6 +12,10 @@
 # breath_survivor_pts na ofiare), coil_fixed (role wg kolejnosci wejscia: 3 → ginie/zyje/los, 2 → ginie/los,
 # 1 → los), jar_backfire (3 wyniki: przezycie p, odbicie b = min(jar_backfire_pct, 1 − p), smierc reszta; odbicie =
 # smierc z normalna Krwia + −jar_backfire_s piasku z progiem curse_floor_s – jak Onyks, D83). Wszystko strumien trials.
+# M6: pomocnik przy Maszynie (HelperSystem.active_at – przypisany, nie UNPAID): Proba ±helpers.trial_points (D16,
+# D91 – Spowiednik +, Kat −; w trial_chance – ta sama liczba w UI), Kat +(executioner_blood_mult − 1) do sumy premii
+# Krwi w swojej Maszynie (Wyrok i Proba, takze ofiary gracza – ROBOCZE), +executioner_trophy_pts pkt Trofeum w Probie.
+# Rzadki (Niewinny, Szczegolny) po przezyciu zawsze Ocalonym (K1; Szczegolny ROBOCZE – 02 §3).
 # Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9. Instancja: Run.resolve.
 class_name ResolveSystem
 extends RefCounted
@@ -38,6 +42,8 @@ var effects: EffectSystem
 var streak: StreakSystem
 var profile: RunProfile
 var survivors: SurvivorSystem
+## M6: pomocnicy (ustawiane w Run.start po utworzeniu HelperSystem; null = brak premii).
+var helpers: HelperSystem = null
 ## M5: kontekst biezacej ofiary w grupie (series_index, series_size, rule) – dopisywany do payloadu victim_died/spared.
 var _ctx: Dictionary = {}
 
@@ -90,7 +96,7 @@ static func sin_match(def: MachineDef, v: VictimSystem.VictimInst) -> bool:
 ## v = null -> szansa Maszyny bez ofiary (popup).
 func trial_chance(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> float:
 	var def := DB.machine(m.def_id) as MachineDef
-	var pts := float(def.trial_base_survive) + effects.stat(&"trial_survive_add") + _helper_pts(m) + _crystal_pts(m)
+	var pts := float(def.trial_base_survive) + effects.stat(&"trial_survive_add") + helper_pts(m) + _crystal_pts(m)
 	if v != null:
 		pts += float(v.trial_points_add)
 		if sin_match(def, v):
@@ -222,6 +228,7 @@ func _trial(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"sin": String(v.sin_id), "p_survive": p, "survived": survived, "sin_match": match_sin,
 		"crystal": String(m.crystal), "outcome": outcome, "p_backfire": pb,
 		"p_die": die_p(p, pb), "role": String(role), "rule": String(def.special_rule),
+		"helper_pts": helper_pts(m), "helper_class": _helper_class(m),
 	})
 	var tm := effects.stat(&"trial_loot_mult")
 	if survived:
@@ -277,8 +284,8 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	var trophy := false
 	if not nothing:
 		Run.earn(&"blood", blood, &"machine", m.id)
-		var chance := minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")) / PCT,
-			effects.stat(&"trophy_chance_cap"))
+		var chance := minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")
+			+ (_helper_trophy_pts(m) if trial else 0.0)) / PCT, effects.stat(&"trophy_chance_cap"))
 		if chance > 0.0:
 			trophy = Rng.roll(LOOT, chance)
 	var extra := _crystal_on_kill(m, v, trial)
@@ -289,6 +296,8 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		"trial": trial, "kill_bonus_s": bonus_s, "reason": String(REASON_WRONG_CURRENCY) if nothing else "",
 		"crystal": String(m.crystal), "onyx_x3": x3, "crystal_souls": int(extra["souls"]),
 		"backfire_s": extra["backfire_s"], "series_bonus_pct": extra_pct,
+		"helper_class": _helper_class(m), "placed_by": String(m.placed_by), "helper_bonus_pct": _helper_blood_pct(m),
+		"trophy_helper_pts": _helper_trophy_pts(m) if trial else 0.0,
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
@@ -317,7 +326,9 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		var chance := minf((base_pts + effects.stat(&"survivor_chance_add")
 			+ _crystal(m, &"survivor_points")) / PCT * effects.stat(&"survivor_chance_mult")
 			* _crystal(m, &"survivor_mult", 1.0), effects.stat(&"survivor_chance_cap"))
-		if chance > 0.0:
+		if v.is_rare:
+			survivor = true
+		elif chance > 0.0:
 			survivor = Rng.roll(LOOT, chance)
 	var extra := _crystal_on_spare(m, v, trial)
 	var o := {
@@ -326,6 +337,7 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"souls": souls, "value_souls": v.souls, "survivor": survivor, "sin_match": match_sin, "trial": trial,
 		"reason": String(REASON_WRONG_CURRENCY) if nothing else "", "crystal": String(m.crystal),
 		"crystal_blood": int(extra["blood"]), "crystal_sand_s": extra["sand_s"],
+		"helper_class": _helper_class(m), "placed_by": String(m.placed_by),
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
@@ -338,7 +350,7 @@ func _blood(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		match_sin: bool, extra_pct: float = 0.0) -> int:
 	if v.blood <= 0:
 		return 0
-	var pct := streak.bonus() + _crystal(m, &"loot_bonus_pct") + extra_pct
+	var pct := streak.bonus() + _crystal(m, &"loot_bonus_pct") + extra_pct + _helper_blood_pct(m)
 	if match_sin:
 		pct += effects.stat(&"sin_match_bonus_pct")
 	var mult := effects.stat(&"blood_mult")
@@ -362,9 +374,34 @@ func _final(value: float) -> int:
 	return maxi(round_currency(value), int(DB.balance.get_value("resolve.min_loot", 0)))
 
 
-## Pomocnik przy Maszynie (D16, M6): Spowiednik +10, Kat −10. M2: brak pomocnikow.
-func _helper_pts(_m: MachineSystem.MachineInst) -> float:
-	return 0.0
+## Pomocnik przy Maszynie (D16, D91, M6): Spowiednik +helpers.trial_points, Kat −. 0 bez pomocnika / UNPAID.
+func helper_pts(m: MachineSystem.MachineInst) -> float:
+	var def := _helper_def(m)
+	return def.trial_pts() if def != null else 0.0
+
+
+## Kat w swojej Maszynie: +(executioner_blood_mult − 1) do sumy premii Krwi (0 bez premii).
+func _helper_blood_pct(m: MachineSystem.MachineInst) -> float:
+	var def := _helper_def(m)
+	if def == null or def.loot_mult_blood == "":
+		return 0.0
+	return def.num(&"loot_mult_blood", 1.0) - 1.0
+
+
+## Kat w Probie: +executioner_trophy_pts pkt szansy Trofeum przy smierci.
+func _helper_trophy_pts(m: MachineSystem.MachineInst) -> float:
+	var def := _helper_def(m)
+	return def.num(&"trophy_pts") if def != null else 0.0
+
+
+func _helper_class(m: MachineSystem.MachineInst) -> String:
+	var h := helpers.active_at(m.id) if helpers != null and m != null else null
+	return String(h.def_id) if h != null else ""
+
+
+func _helper_def(m: MachineSystem.MachineInst) -> HelperDef:
+	var h := helpers.active_at(m.id) if helpers != null and m != null else null
+	return HelperSystem.def_of(h.def_id) if h != null else null
 
 
 ## Krysztal (M4): Kwarc w Probie +10 pkt.

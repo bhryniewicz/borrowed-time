@@ -124,13 +124,14 @@ func _v2() -> Dictionary:
 	var d := Meta.migrate(_v1())
 	d.erase("perk_choices")
 	d.erase("last_life_top_family")
+	d.erase("carried_helper")
 	d["schema"] = 2
 	return d
 
 
 func test_v2_to_v3_adds_choices() -> void:
 	var m := Meta.migrate(_v2())
-	assert_eq(int(m["schema"]), 3)
+	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(m["perk_choices"], {})
 	assert_eq(m["last_life_top_family"], "")
 	Meta.perk_choices = {"remembered_drawing": "trial"}
@@ -139,4 +140,21 @@ func test_v2_to_v3_adds_choices() -> void:
 	assert_eq(Meta.perk_choices, {})
 	assert_eq(Meta.last_life_top_family, &"")
 	assert_eq(Meta.scars, 17)
-	assert_eq(int(Meta.to_dict()["schema"]), 3)
+	assert_eq(int(Meta.to_dict()["schema"]), Meta.SCHEMA_VERSION)
+
+
+# M6: schemat 3 -> 4 dodaje carried_helper "" (One Stays).
+func test_v3_to_v4_adds_carried_helper() -> void:
+	var d := Meta.migrate(_v1())
+	d.erase("carried_helper")
+	d["schema"] = 3
+	var m := Meta.migrate(d)
+	assert_eq(int(m["schema"]), 4)
+	assert_eq(m["carried_helper"], "")
+	Meta.carried_helper = &"executioner"
+	Meta.load_from_dict(d)
+	assert_eq(Meta.carried_helper, &"")
+	Meta.carried_helper = &"confessor"
+	var once := Meta.to_dict()
+	Meta.load_from_dict(once)
+	assert_eq(Meta.to_dict(), once, "round-trip z carried_helper")

@@ -11,6 +11,8 @@
 # M5: Stół kreślarski (`drafting`, pełny ekran nad prawym panelem – warstwa TopLayer), oferta schematu (`offer`,
 # okno na polu gry jak Budowa) i przycisk oferty na dolnym pasku (OfferButton obok dymka – W2); odbicie Słoja
 # (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
+# M6: ekrany Chóru i Alembiku (`choir`, `alembic` – nakładki pola, czas płynie), karty Ocalonych przy Maszynach
+# (warstwa Walkers nad ścianą), pomocnicy na posadzce; klik pomocnika → HelperPopup (Esc / klik obok zamyka).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -21,6 +23,8 @@ const ROOM_SCREENS := {
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
 	"chapel": "res://scenes/screens/chapel/chapel_screen.tscn",
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
+	"choir": "res://scenes/screens/choir/choir_screen.tscn",
+	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
 }
 ## M5: ekrany Schematów – id → scena; drafting na warstwie pełnoekranowej, offer na polu gry
 const SCHEM_SCREENS := {
@@ -58,6 +62,7 @@ var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
+var _helper_popup: HelperPopup = null  # M6
 
 
 func _ready() -> void:
@@ -75,6 +80,8 @@ func _ready() -> void:
 		if v != null:
 			v.show_backfire(float(p.get("removed_s", 0.0))))
 	_floor.walk_layer = _walkers
+	_floor.card_layer = _walkers
+	_floor.helper_pressed.connect(_open_helper_popup)
 	_wall.victim_pressed.connect(_on_victim_pressed)
 	_wall.victim_released.connect(_on_victim_released)
 	_floor.machine_pressed.connect(_on_machine_pressed)
@@ -84,8 +91,13 @@ func _ready() -> void:
 	EventBus.trophy_dropped.connect(func(p: Dictionary) -> void:
 		_toast(int(p.get("machine", -1)), tr("UI_TROPHY_DROP"), &"icon_trophy"))
 	EventBus.survivor_appeared.connect(func(p: Dictionary) -> void:
-		var key := "UI_SURVIVOR_CHOIR" if str(p.get("to", "")) == "choir" else "UI_SURVIVOR_LOST"
-		_toast(int(p.get("machine", -1)), tr(key), &"icon_soul"))
+		# M6 (Q-121): `to: card` – Ocalony staje przy Maszynie z kartą (SurvivorCard), bez dymka `CHOIR FULL`;
+		# dymek tylko, gdy system od razu wysłał go do Chóru (`to: choir`).
+		if str(p.get("to", "")) == "choir":
+			_toast(int(p.get("machine", -1)), tr("UI_SURVIVOR_CHOIR"), &"icon_soul"))
+	EventBus.helper_fetching.connect(func(p: Dictionary) -> void:  # Q-123: `walk` po ofiarę i z powrotem
+		_floor.helper_walk(int(p.get("helper", -1)), _wall.victim_feet(int(p.get("victim", -1))),
+			float(p.get("fetch_s", 0.0))))
 	EventBus.scar_found.connect(_on_scar_found)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
@@ -97,7 +109,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Run.is_alive:
-		var snap := Run.snapshot()
+		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
@@ -312,6 +324,24 @@ func _close_popup() -> void:
 	if _popup != null:
 		_popup.queue_free()
 		_popup = null
+	if _helper_popup != null:
+		_helper_popup.queue_free()
+		_helper_popup = null
+
+
+## M6: dymek pomocnika obok HelperView (akcje helper_assign / unassign / dismiss z available_actions).
+func _open_helper_popup(helper_id: int) -> void:
+	_close_popup()
+	var hv := _floor.helper_view(helper_id)
+	if hv == null:
+		return
+	_helper_popup = HelperPopup.new()
+	_overlay.add_child(_helper_popup)
+	_helper_popup.setup(hv.helper, SurvivorBits.actions())
+	_helper_popup.closed.connect(_close_popup)
+	var inv := _overlay.get_global_transform().affine_inverse()
+	_helper_popup.place_near.call_deferred(Rect2(inv * hv.global_position, HelperView.SIZE),
+		Rect2(%Field.position, %Field.size))
 
 
 func _on_dismantle(machine_id: int) -> void:
@@ -410,12 +440,14 @@ func _unhandled_input(e: InputEvent) -> void:
 		_cancel()
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
-		if not _rooms.is_empty() and _rooms.back()["node"] is BackroomScreen \
-				and (_rooms.back()["node"] as BackroomScreen).has_popup():
-			(_rooms.back()["node"] as BackroomScreen).close_key_popup()
+		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
+		if top is BackroomScreen and (top as BackroomScreen).has_popup():
+			(top as BackroomScreen).close_key_popup()
+		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
+			top.call(&"close_popup")  # M6: wybór klasy w Chórze / Alembiku / na Progu
 		elif _build != null or not _rooms.is_empty():
 			GameAPI.decide({"id": "close_screen"})
-		elif _popup != null:
+		elif _popup != null or _helper_popup != null:
 			_close_popup()
 		elif _selected >= 0:
 			_cancel()

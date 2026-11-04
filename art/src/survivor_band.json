@@ -1,0 +1,7 @@
+{
+  "id": "survivor_band",
+  "out": "assets/sprites/survivors/survivor_band.png",
+  "_note": "Opaska Ocalonego (M6): nakładka na lewe ramię ofiary 24×36 (piksel (6,12), Ciężki (4,13)), kolor łaski – grace/grace-dark, obrys void.",
+  "legend": {".": null, "V": "void", "G": "grace", "g": "grace-dark"},
+  "frames": [["VVVVV", "VGGGV", "VgggV", "VVVVV"]]
+}

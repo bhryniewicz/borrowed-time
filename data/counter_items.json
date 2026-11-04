@@ -1,5 +1,5 @@
 {
-  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count).",
+  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count). uses_group (M6): pozycje z tą samą grupą liczą cenę od sumy zakupów grupy, gdy helpers.hire_counter_shared (najem Kata i Spowiednika – licznik wspólny, ROBOCZE). Pozycja z efektem hire_helper: helpers_full, gdy brak miejsca pomocnika; opcjonalny params.machine = wskazana Maszyna.",
   "_schema": {
     "id": "string",
     "section": "blood|souls|years",
@@ -15,7 +15,8 @@
     "offer": null,
     "target": null,
     "chip": null,
-    "desc_args": null
+    "desc_args": null,
+    "uses_group": null
   },
   "items": [
     {
@@ -197,7 +198,8 @@
           "counter.hire_growth",
           "mult"
         ]
-      }
+      },
+      "uses_group": "hire"
     },
     {
       "id": "ransom",
@@ -332,7 +334,8 @@
           "counter.hire_growth",
           "mult"
         ]
-      }
+      },
+      "uses_group": "hire"
     },
     {
       "id": "seal",

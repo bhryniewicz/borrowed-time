@@ -192,13 +192,13 @@ PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give 20% more loot.,Potępien
 PERK_OPEN_DOOR_NAME,OPEN DOOR,OTWARTE DRZWI
 PERK_OPEN_DOOR_DESC,Waves fall 15% faster: every 10.2 s instead of 12 s.,"Fale spadają 15% szybciej: co 10,2 s zamiast 12 s."
 PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
-PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs 20% less sand: 0:12 instead of 0:15.,Rekrutacja Ocalonego kosztuje 20% mniej piasku: 0:12 zamiast 0:15.
+PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs 20% less sand.,Rekrutacja Ocalonego kosztuje 20% mniej piasku.
 PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
-PERK_STEADY_HAND_DESC,The Executioner and the Confessor work 10% faster.,Kat i Spowiednik pracują 10% szybciej.
+PERK_STEADY_HAND_DESC,The Executioner and the Confessor fetch victims 10% faster.,Kat i Spowiednik przyprowadzają ofiary 10% szybciej.
 PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
-PERK_ONE_STAYS_DESC,1 chosen helper follows you into the next life.,1 wybrany pomocnik przechodzi z tobą do następnego życia.
+PERK_ONE_STAYS_DESC,1 helper of your choice follows you into the next life.,1 wybrany pomocnik przechodzi z tobą do następnego życia.
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
-PERK_THIRD_HAND_DESC,+1 helper place: HELPERS 0/3.,+1 miejsce pomocnika: POMOCNICY 0/3.
+PERK_THIRD_HAND_DESC,+1 helper place.,+1 miejsce pomocnika.
 PERK_CHEAP_ENVELOPES_NAME,CHEAP ENVELOPES,TANIE KOPERTY
 PERK_CHEAP_ENVELOPES_DESC,Grey and Red Envelopes cost 10% less Blood.,Szara i Czerwona Koperta kosztują 10% mniej Krwi.
 PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
@@ -224,7 +224,8 @@ PERK_PACT_OF_HOURS_DESC,The first kill on each Machine stops the sand for 15 s a
 PERK_PACT_OF_FLESH_NAME,PACT OF FLESH,PAKT CIAŁA
 PERK_PACT_OF_FLESH_DESC,"Every kill also gives +5 Souls, every spare +5 Blood, and waves fall 20% faster; price: sand falls 10% faster.","Każde zabójstwo daje też +5 Dusz, każde ocalenie +5 Krwi, a fale spadają 20% szybciej; cena: piasek sypie się 10% szybciej."
 PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
-PERK_PACT_OF_THE_FLOCK_DESC,Every life starts with 1 helper of your choice and Survivor chance is ×1.5; price: Blood Envelopes cost 25% more and you have 1 ring less.,"Każde życie zaczyna się z 1 pomocnikiem do wyboru, a szansa na Ocalonego ×1,5; cena: Koperty za Krew +25% i 1 pierścień mniej."
+PERK_PACT_OF_THE_FLOCK_DESC,Every life starts with 1 helper of your choice and Survivor chance ×1.5; price: Blood Envelopes cost 25% more and you have 1 ring fewer.,"Każde życie zaczyna się z 1 pomocnikiem do wyboru, a szansa na Ocalonego ×1,5; cena: Koperty za Krew +25% i 1 pierścień mniej."
+PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
 PERK_ONE_MORE_CHANCE_DESC,Last Chance (12 years) works 2 times per life instead of 1.,Ostatnia Szansa (12 lat) działa 2 razy na życie zamiast 1.
 UI_BEGIN_LIFE_FMT,BEGIN LIFE {n},ZACZNIJ ŻYCIE {n}
@@ -592,3 +593,123 @@ WHY_NOT_OFFERED,NOT OFFERED,NIE W OFERCIE
 WHY_BAD_CRYSTALS,WRONG CRYSTALS,ZŁE KRYSZTAŁY
 WHY_NO_CHOICE,NO CHOICE,BEZ WYBORU
 WHY_CHOSEN,CHOSEN,WYBRANE
+ACTION_SURVIVOR_CHOIR,CHOIR,CHÓR
+ACTION_SURVIVOR_ALEMBIC,ALEMBIC,ALEMBIK
+ACTION_SURVIVOR_RECRUIT,RECRUIT,REKRUTUJ
+ACTION_CHOIR_RECRUIT,RECRUIT,REKRUTUJ
+ACTION_CHOIR_BUY_SEAT,+1 PLACE,+1 MIEJSCE
+ACTION_ALEMBIC_BUY_CAULDRON,BUY KETTLE,KUP KOCIOŁ
+ACTION_ALEMBIC_COLLECT,COLLECT,ODBIERZ
+ACTION_HELPER_ASSIGN,ASSIGN,PRZYPISZ
+ACTION_HELPER_UNASSIGN,OFF THE MACHINE,ZDEJMIJ Z MASZYNY
+ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
+ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
+WHY_CHOIR_FULL,CHOIR FULL,CHÓR PEŁNY
+WHY_SPECIAL_SEAT_FULL,SPECIAL PLACE TAKEN,MIEJSCE SZCZEGÓLNEGO ZAJĘTE
+WHY_NO_CAULDRON,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
+WHY_CANT_RECRUIT,SPECIALS CAN'T BE RECRUITED,SZCZEGÓLNYCH NIE DA SIĘ ZWERBOWAĆ
+WHY_HELPERS_FULL,NO FREE SLOT,BRAK WOLNEGO MIEJSCA
+WHY_MAX_SEATS,NO MORE PLACES,WIĘCEJ MIEJSC NIE MA
+WHY_MAX_CAULDRONS,NO MORE KETTLES,WIĘCEJ KOTŁÓW NIE MA
+WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
+WHY_NOT_READY,STILL DRIPPING,JESZCZE SIĘ SĄCZY
+WHY_WRONG_FAMILY,WRONG MACHINE,ZŁA MASZYNA
+WHY_MACHINE_TAKEN,MACHINE TAKEN,MASZYNA ZAJĘTA
+WHY_SAME_MACHINE,ALREADY HERE,JUŻ TU STOI
+WHY_UNASSIGNED,NOT ON A MACHINE,NIE STOI PRZY MASZYNIE
+HELPER_EXECUTIONER_NAME,EXECUTIONER,KAT
+HELPER_EXECUTIONER_DESC,"Drags heavy sinners to Verdicts and Trials: more Blood, worse odds, paid in Blood.","Wlecze ciężkich grzeszników do Wyroków i Prób: więcej Krwi, gorsze szanse, płacisz Krwią."
+HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
+HELPER_CONFESSOR_DESC,"Leads light sinners to Penance and Trials: better odds, paid in sand.","Prowadzi lekkich grzeszników do Pokut i Prób: lepsze szanse, płacisz piaskiem."
+TUT_FIRST_SURVIVOR,"This one lived. Choir, cauldron, or put him to work. The clock on his card is ticking.","Ten przeżył. Chór, kocioł albo do roboty. Zegar na jego karcie już tyka."
+TUT_FIRST_AUTO_CHOIR,Too slow. He wandered off to the choir. They always do.,Za wolno. Sam powlókł się do Chóru. Zawsze tak robią.
+TUT_FIRST_CHOIR,Hear them? They sing for souls. Not for you.,Słyszysz? Śpiewają za Dusze. Nie dla ciebie.
+TUT_FIRST_ALEMBIC,Into the cauldron. What drips out depends on who went in.,"Do kotła. Co z niego skapnie, zależy od tego, kto wszedł."
+TUT_FIRST_ALEMBIC_READY,The alembic has stopped dripping. Come see what's left of him.,"Alembik przestał kapać. Chodź zobaczyć, co z niego zostało."
+TUT_FIRST_RECRUIT,He's yours now. He'll only touch the ones that suit him.,"Teraz jest twój. Tknie tylko tych, którzy mu pasują."
+TUT_FIRST_HELPER_WAITING,"Picky, isn't he? Nothing on the rings suits him.","Wybredny, co? Nic na pierścieniach mu nie pasuje."
+TUT_FIRST_UNPAID,"No Blood, no work. He doesn't do it for love.","Nie ma Krwi, nie ma roboty. Nie robi tego z miłości."
+TUT_FIRST_THRESHOLD,The rare ones wait at the threshold. I won't choose for you.,Rzadcy czekają na Progu. Nie wybiorę za ciebie.
+TUT_FIRST_HIRE,"Bought, not saved. Works just the same. The next one costs more.","Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy."
+UI_KIND_COMMON,SURVIVOR,OCALONY
+UI_KIND_SPECIAL,SPECIAL,SZCZEGÓLNY
+UI_KIND_INNOCENT,INNOCENT,NIEWINNY
+UI_NO_MACHINE,NO MACHINE,BEZ MASZYNY
+UI_UPKEEP_BLOOD_FMT,-{n} BLOOD / {s}S,-{n} KRWI / {s}S
+UI_UPKEEP_SAND_FMT,-{t} SAND / {s}S,-{t} PIASKU / {s}S
+UI_HELPER_TRIAL_FMT,TRIAL {pts},PRÓBA {pts}
+UI_HELPER_BLOOD_FMT,BLOOD {pct}%,KREW {pct}%
+UI_HELPER_PTS_FMT,{pts} {name},{pts} {name}
+UI_UNPAID,UNPAID,NIEOPŁACONY
+UI_FETCHING,FETCHING,PRZYPROWADZA
+UI_WAITING,WAITING,CZEKA
+UI_HELPER_WORKING,WORKING,PRACUJE
+UI_HELPER_IDLE,READY,GOTOWY
+UI_RECRUIT_FMT,RECRUIT · {t},REKRUTUJ · {t}
+UI_SURVIVOR,SURVIVOR,OCALONY
+UI_CHOIR_FULL,CHOIR FULL,CHÓR PEŁNY
+UI_NO_KETTLE,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
+UI_ALEMBIC_FMT,ALEMBIC · {t},ALEMBIK · {t}
+UI_CHOIR_PLUS_FMT,CHOIR +{n}/{s}S,CHÓR +{n}/{s}S
+UI_DECIDE_IN,DECIDE · {t},DECYDUJ · {t}
+UI_TO_CHOIR_IN,TO THE CHOIR IN {t},DO CHÓRU ZA {t}
+UI_TO_ALEMBIC_IN,TO THE ALEMBIC IN {t},DO ALEMBIKU ZA {t}
+UI_TO_THRESHOLD_IN,TO THE THRESHOLD IN {t},NA PRÓG ZA {t}
+ALEMBIC_RESULT_SOULS_X3,SOULS ×3,DUSZE ×3
+ALEMBIC_RESULT_QUARTZ,QUARTZ,KWARC
+ALEMBIC_RESULT_GARNET,GARNET,GRANAT
+ALEMBIC_RESULT_ONYX,ONYX,ONYKS
+ALEMBIC_RESULT_OPAL,OPAL,OPAL
+ALEMBIC_RESULT_SOULS_FMT,SOULS ×{mult},DUSZE ×{mult}
+ALEMBIC_TABLE_ROW_FMT,{result} {pct}%,{result} {pct}%
+ALEMBIC_TABLE_SEP, · , · 
+CHOIR_SPECIAL_CLOCKMAKER_DESC,"Sings for time, not Souls: +{sand} sand every {every}.","Śpiewa za czas, nie za Dusze: +{sand} piasku co {every}."
+CHOIR_SPECIAL_SMITH_DESC,Hammers instead of singing: +{scrap} Scrap every {every}.,Kuje zamiast śpiewać: +{scrap} Złomu co {every}.
+CHOIR_SPECIAL_USURER_DESC,"Counts your Souls: +{pct}% of them every {every}, at most {cap}.","Liczy twoje Dusze: +{pct}% z nich co {every}, najwyżej {cap}."
+CHOIR_SPECIAL_GAMBLER_DESC,"Whispers to the coin: +{pts} pts survival in every Trial, cap {cap}%.","Szepcze do monety: +{pts} pkt przeżycia w każdej Próbie, limit {cap}%."
+CHOIR_SPECIAL_PRIEST_DESC,Absolves your recruits: recruiting a Survivor costs no sand.,Rozgrzesza twoich rekrutów: rekrutacja Ocalonego nie kosztuje piasku.
+UI_ASSIGN_FMT,ASSIGN · {m},PRZYPISZ · {m}
+UI_UNASSIGN,UNASSIGN,ODWOŁAJ
+UI_DISMISS,DISMISS,ZWOLNIJ
+UI_THRESHOLD,THE THRESHOLD,PRÓG
+UI_THRESHOLD_SUB_CHOIR,{n} WAITING · RARE ONES NEVER JOIN BY THEMSELVES,CZEKA {n} · RZADCY NIGDY NIE DOŁĄCZAJĄ SAMI
+UI_THRESHOLD_SUB_ALEMBIC,{n} WAITING · NO KETTLE TAKES THEM BY ITSELF,CZEKA {n} · ŻADEN KOCIOŁ NIE WEŹMIE ICH SAM
+UI_THRESHOLD_EMPTY,Nobody waits at the threshold.,Na progu nikt nie czeka.
+UI_THRESHOLD_MAP_SUB,RARE ONES AND OVERFLOW WAIT HERE,TU CZEKAJĄ RZADCY I NADMIAR
+UI_MORE_FMT,+{n} MORE,+{n} WIĘCEJ
+UI_FROM_FMT,FROM {m},Z: {m}
+UI_THE_CHOIR,THE CHOIR,CHÓR
+UI_CHOIR_SUB_FMT,SOULS ONLY · EACH SURVIVOR +{n} SOULS / {s}S,TYLKO DUSZE · KAŻDY OCALONY +{n} DUSZ / {s}S
+UI_EMPTY,EMPTY,PUSTE
+UI_LOCKED,LOCKED,ZAMKNIĘTE
+UI_SPECIAL_SEAT_FMT,SPECIAL {n} / {max},SZCZEGÓLNY {n} / {max}
+UI_CHOIR_RECRUIT_TIP,CLICK · RECRUIT HIM,KLIKNIJ · ZWERBUJ GO
+UI_PLUS_PLACE,+1 PLACE ·,+1 MIEJSCE ·
+UI_CHOIR_SINGS,THE CHOIR SINGS,CHÓR ŚPIEWA
+UI_VOICES_FMT,{n} / {max} VOICES,{n} / {max} GŁOSÓW
+UI_SOULS,SOULS,DUSZE
+UI_NEXT_FMT,NEXT IN {t},NASTĘPNE ZA {t}
+UI_HELPERS_RECRUITED_FMT,HELPERS RECRUITED {n},ZWERBOWANI POMOCNICY {n}
+UI_CHOIR_HELP,"Click a singer to recruit him. Those at the threshold wait for you: choir, alembic or recruit.","Kliknij śpiewającego, żeby go zwerbować. Ci na Progu czekają na ciebie: Chór, Alembik albo rekrutacja."
+UI_THE_ALEMBIC,THE ALEMBIC,ALEMBIK
+UI_ALEMBIC_SUB_FMT,SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT {t},TYLKO DUSZE · OCALONY STAJE SIĘ KRYSZTAŁEM · OKOŁO {t}
+UI_LEFT_FMT,{t} LEFT,ZOSTAŁO {t}
+UI_READY,READY,GOTOWE
+UI_COLLECT,COLLECT,ODBIERZ
+UI_EMPTY_KETTLE,EMPTY KETTLE,PUSTY KOCIOŁ
+UI_DROP_SURVIVOR,DROP A SURVIVOR IN,WRZUĆ OCALONEGO
+UI_KETTLE_FMT,KETTLE {n} ·,KOCIOŁ {n} ·
+UI_WHAT_COMES_OUT,WHAT COMES OUT,CO WYCHODZI
+UI_WHO_DECIDES,WHO GOES IN DECIDES,"DECYDUJE TEN, KTO WCHODZI"
+UI_ALEMBIC_NOTE,Onyx and Opal are not sold at the Counter. Only here.,Onyksu i Opalu nie ma na Ladzie. Tylko tutaj.
+UI_YOUR_CRYSTALS,YOUR CRYSTALS,TWOJE KRYSZTAŁY
+UI_ALEMBIC_CRYSTALS_NOTE,Set them into tier II+ machines in the Cellar.,Osadź je w Maszynach tier II+ w Piwnicy.
+UI_HELPERS_FMT,HELPERS {n} / {max},POMOCNICY {n} / {max}
+UI_NO_HELPERS,"No helpers yet. Recruit a survivor, or hire one at the Counter.",Jeszcze bez pomocników. Zwerbuj Ocalonego albo wynajmij na Ladzie.
+UI_HIRE_AT_COUNTER,HIRE AT THE COUNTER >,NAJMIJ NA LADZIE >
+HUD_CHOIR_SEATS_FMT,CHOIR {n}/{seats}+{sp},CHÓR {n}/{seats}+{sp}
+UI_AT_THRESHOLD_FMT,{n} AT THE THRESHOLD,{n} NA PROGU
+UI_WAITING_FMT,{n} WAITING,CZEKA {n}
+UI_CHOIR_LINE_FMT,{n} / {max} · +{inc} / {s}S,{n} / {max} · +{inc} / {s}S
+UI_KETTLES_BUSY_FMT,{n} / {max} KETTLES BUSY,{n} / {max} KOTŁY ZAJĘTE
+UI_DECIDE,DECIDE,DECYDUJ

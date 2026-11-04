@@ -12,7 +12,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `duszny` | `soulful` | Pokuta dla wszystkich z Duszami (Lekki/Średni/Skruszony/Ciężki/Niewinny), Zatwardziały do Próby; 1 Szklana Ścieżka; czeka na Pokutę do 20 s | jw.; `fallback_after_s` 20 | M2 | **działa** (M2: życie 161 s, 84% Dusz) |
 | `pol-na-pol` | `balanced` | trzyma proporcję Krew/Dusze w środku, Próba | `family_pref`, `reserve_sand_s` | M2–M5 | **działa** (M2: kod gotowy, bez kontroli w regresji – profil `pol-na-pol.json`: Klatka + Ścieżka, Średni wg Wagi `flex`) |
 | `proba` | `trial` | **bot kontrolny, nie styl gracza**: wszystko do Próby, 1 dodatkowa Skrzynia Kluczy (stres 10 000 rzutów: `bot.build_list` ×3) | `route.default`, `build_list`, `allow_nothing` | M2 | **działa** (`m2/m2_proba_10k`, `m2/m2_rodziny`) |
-| `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `survivor_policy`, `upgrade_policy` | M6 | czeka |
+| `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `helpers.*` (`survivor_policy` = `survivor`, `hire_when` = `hire`/`hire_mult`, `assign_policy` = `assign`/`assign_families`, `leave`), `attention_s` | M6 | **działa** (M6 2026-11-04: `scripts/sim/bots/bot_automation.gd`, profil `automation.json` – trasa i budowy jak pol-na-pol, Ocaleni najpierw na Spowiednika i Kata, najem ×1,5, `leave: all`, gałąź Pomocnicy w `perk_priority`) |
 | `hazardzista` | `gambler` | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk | `envelope_policy`, `black_threshold_s`, `sign_if_seals_le` | M8 | czeka |
 | `chciwy` | `greedy` | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | `seal_at_pct`, `shackle_pref`, `tribute_when` | M9 | czeka |
 | `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
@@ -77,3 +77,19 @@ Dodatki Analityka (`bot_strategy.gd`):
 Profile M5 (2026-11-03): **krwawy** `buy [sand_cage, iron_maiden, great_wheel]`, `build [iron_maiden, great_wheel]`, oferta Wyrok → Próba → Pokuta; **duszny** `glass_walk, needle_chair, breath_chamber`; **pol-na-pol** `sand_cage, glass_walk, iron_maiden, needle_chair`; **proba** `clock_collar, coil_of_fate`; **ostrozny** tylko tier I, oferty odrzuca. Wszystkie: rezerwa 30 s, Złomowisko przy 10 ofiarach rodziny, `make_room`. Parametry z M5 §11 p. 7: `family_pref` = kolejność `offer`/`buy`, `take_offer_if` = `offer` (pusta = nigdy), `crystal_to_schematic_pref` = `crystals` (kryształ na schemat tylko, gdy jest jedynym brakiem).
 
 „Życie D7” (scenariusze `m5/`): konto-srednie + `hourglass.start_sand: 400` (z perkami 490 s startu → życie 10–13 min ≈ D7 życie 10) – do pomiaru cen przy długości życia z celu, dopóki krzywa życia jest poniżej D7.
+
+## Ocaleni i pomocnicy od M6 (`helpers`)
+
+Polityka `params.helpers` profilu (BotBase.helper_step – Mechanik; dodatki w `bot_strategy.gd` – Analityk). Zawsze: odbiór gotowego Alembiku, przypisanie wolnego pomocnika do pierwszej dozwolonej Maszyny.
+
+| Klucz | Znaczenie (parametr z M6 §11 p. 7) |
+| --- | --- |
+| `survivor: [opcja]` | `survivor_policy` – kolejność dla karty/Progu: `choir`, `alembic`, `recruit:<klasa>` (rekrutacja tylko przy wolnej Maszynie tej klasy, `recruit_min_machines`); pusta lista = bot nie decyduje (auto-trasa po 15 s) |
+| `hire: [klasa]`, `hire_mult` | `hire_when` – najem na Ladzie, gdy waluta ≥ cena × mult i jest wolna Maszyna klasy |
+| `seats_mult`, `cauldrons_mult` | zakup miejsca Chóru / kotła, gdy Dusze ≥ cena × mult |
+| `assign: best`, `assign_families` | `assign_policy` (Analityk) – pomocnik przenoszony do najlepszej wolnej Maszyny: rodzina wg listy, potem wyższy tier (auto-assign gry stawia go przy jedynej pasującej, często startowej Próbie – stamtąd zabiera ofiary lepszym Maszynom) |
+| `leave` | co bot zostawia pomocnikom: `none` (gracz zabiera wszystko – pierwszeństwo), `fetch` (domyślnie: nie zabiera ofiary, po którą pomocnik idzie, i nie zajmuje jego Maszyny w drodze), `all` (+ nie kładzie do Maszyny z pomocnikiem ofiar z jego Wag) |
+| `attention_s` (poziom profilu) | gracz kładzie ofiary najwyżej co tyle sekund (zajęty ekranami; pomocnik pracuje) – model „nieobecnego gracza” |
+| `helpers_patch` (poziom profilu) | klucze nakładane na `helpers` (sweep jednego klucza dla każdego bota) |
+
+Profile M6 (2026-11-04): **krwawy** Kat najpierw (`recruit:executioner`), najem Kata ×2, Chór, Alembik; **duszny** Chór → Alembik → Spowiednik, miejsca ×2, kotły ×3; **pol-na-pol** Chór → Alembik → Kat; **ostrozny** Chór → Alembik (bez rekrutacji – kosztuje piasek); **proba** pusta polityka (auto-trasa); **automation** Spowiednik → Kat → Chór → Alembik, najem obu ×1,5, `leave: all`. Wszystkie (poza proba) `assign: best`, `leave: fetch`. Regresje M2/M3 grają z `parametry_bota: {economy: {}, helpers: {}}` (systemy M2/M3 bez Lady i bez decyzji o Ocalonych). Wynik M6: decyzja o Ocalonym nie zmienia długości życia (Chór/Alembik/auto ±1%), rekrutacja skraca (−5…−23%) – polityki ROBOCZE, strojenie M13.

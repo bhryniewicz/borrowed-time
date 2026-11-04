@@ -251,8 +251,11 @@ func test_backroom_screen_no_pause_and_rooms() -> void:
 	rec = Recorder.new(["screen_opened"])
 	assert_true(bool(GameAPI.decide({"id": "open_backroom", "params": {}})["ok"]))
 	assert_false(Hourglass.is_paused(), "Zaplecze – czas płynie")
-	var r := GameAPI.decide({"id": "open_room", "params": {"room": "choir"}})
-	assert_eq(r["result"]["why_disabled"], "not_yet", "Chór – NOT YET (M6)")
+	var r := GameAPI.decide({"id": "open_room", "params": {"room": "hooks"}})
+	assert_eq(r["result"]["why_disabled"], "not_yet", "Hakownia – NOT YET (M7)")
+	assert_true(bool(GameAPI.decide({"id": "open_room", "params": {"room": "choir"}})["ok"]), "Chór – M6")
+	assert_false(Hourglass.is_paused(), "Chór – czas płynie")
+	GameAPI.decide({"id": "close_screen", "params": {}})
 	assert_eq(GameAPI.decide({"id": "open_room", "params": {"room": "chapel"}})["result"]["why_disabled"],
 		"room_closed")
 	Run.add_keys(1, &"test")

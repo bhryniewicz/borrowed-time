@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=182 format=3]
+[gd_resource type="Theme" load_steps=188 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -86,6 +86,9 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stamp.png" id="t_stamp"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_badge_run.png" id="t_badge_run"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_select.png" id="t_select"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_survivor.png" id="t_survivor"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_survivor_rare.png" id="t_survivor_rare"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_grace.png" id="t_tag_grace"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 
@@ -1168,6 +1171,45 @@ texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
 
+[sub_resource type="StyleBoxTexture" id="sb_survivor"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_survivor")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_survivor_rare"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_survivor_rare")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 13.0
+texture_margin_bottom = 13.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="sb_tag_grace"]
+content_margin_left = 17.0
+content_margin_top = 11.0
+content_margin_right = 17.0
+content_margin_bottom = 11.0
+texture = ExtResource("t_tag_grace")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
 [sub_resource type="StyleBoxTexture" id="sb_icon_box"]
 content_margin_left = 8.0
 content_margin_top = 8.0
@@ -1494,6 +1536,12 @@ PanelSelect/base_type = &"PanelContainer"
 PanelSelect/styles/panel = SubResource("sb_select")
 PanelIconBox/base_type = &"PanelContainer"
 PanelIconBox/styles/panel = SubResource("sb_icon_box")
+PanelSurvivor/base_type = &"PanelContainer"
+PanelSurvivor/styles/panel = SubResource("sb_survivor")
+PanelSurvivorRare/base_type = &"PanelContainer"
+PanelSurvivorRare/styles/panel = SubResource("sb_survivor_rare")
+PanelTagGrace/base_type = &"PanelContainer"
+PanelTagGrace/styles/panel = SubResource("sb_tag_grace")
 LabelDark/base_type = &"Label"
 LabelDark/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
 LabelDark/font_sizes/font_size = 16

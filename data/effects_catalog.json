@@ -275,10 +275,10 @@
       "params": [
         "class"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "Pact of the Flock (wybór klasy przed życiem), Zegarmistrz (M11 – ta sama nazwa, Q-030). class: executioner | confessor | choice"
+      "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd"
     },
     {
       "id": "schematic_goal_met",
@@ -419,10 +419,10 @@
       "params": [
         "class"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "Najem z Lady (Kat/Spowiednik, 100 × 1,5^n) – pozycja Lady NOT YET do M6"
+      "note": "M6: najem z Lady (Kat/Spowiednik) – HelperSystem.hire(class); cena counter.hire_cost × counter.hire_growth^n (n wspólne – uses_group hire, helpers.hire_counter_shared); bez miejsca → pozycja helpers_full · test_helper_system.gd"
     },
     {
       "id": "seal_shackle",
@@ -659,6 +659,19 @@
       "owner": "resolve",
       "milestone": "M5",
       "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
+    },
+    {
+      "id": "souls_interest",
+      "kind": "instant",
+      "params": [
+        "value",
+        "cap",
+        "every_s"
+      ],
+      "status": "planned",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Lichwiarz w Chórze (data/choir_specials.json): co every_s +value × posiadane Dusze (w dół do 5), max cap; 0 przy 0 Dusz (mechaniki/06 §3)"
     }
   ]
 }

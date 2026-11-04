@@ -17,6 +17,8 @@ const OCCUPIED: StringName = &"occupied"
 const ACTIVE: StringName = &"active"
 const COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
+## M6: pomocnik kladzie ofiare ta sama sciezka (place_from_ring) – victim_placed {by: helper}.
+const PLACED_BY_HELPER: StringName = &"helper"
 ## M4: drugi cykl Onyksu w Pokucie (placed_by w machine_cycle_started).
 const PLACED_BY_CRYSTAL: StringName = &"crystal"
 ## M4: strumien Rng efektow krysztalow (nie przesuwa lupu/Prob).
@@ -84,6 +86,8 @@ var effects: EffectSystem
 var resolver: ResolveSystem
 ## Zbudowane w zyciu (bez darmowej startowej) – metryka machines_built.
 var built_count: int = 0
+## M6: ofiary polozone z pierscieni (gracz + pomocnicy) – mianownik automation_share.
+var placed_total: int = 0
 
 
 func _init(floor_system: FloorSystem, effect_system: EffectSystem, resolve_system: ResolveSystem) -> void:
@@ -340,6 +344,25 @@ func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	return payload
 
 
+## Jedyna sciezka kladzenia ofiary z pierscienia (gracz – GameAPI.place_victim, pomocnik – HelperSystem, M6):
+## zdjecie z pierscienia, wycena biezaca, victim_placed {placed_by, by, helper}, place_victim. Sprawdz wczesniej,
+## ze ofiara jest przy pierscieniu i Maszyna przyjmuje.
+func place_from_ring(m: MachineInst, victim_id: int, by: StringName = PLACED_BY_PLAYER, helper: int = -1) -> Dictionary:
+	var ring := Run.chute.ring_of(victim_id)
+	var v := Run.chute.take(victim_id)
+	Run.victims.revalue(v)
+	var def := DB.machine(m.def_id) as MachineDef
+	placed_total += 1
+	EventBus.emit(&"victim_placed", {
+		"victim": v.id, "machine": m.id, "def": String(m.def_id), "family": String(def.family), "ring": ring,
+		"weight": String(v.weight_id), "sin": String(v.sin_id), "blood": v.blood, "souls": v.souls,
+		"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - v.arrived_tick),
+		"sin_match": ResolveSystem.sin_match(def, v), "placed_by": String(by), "by": String(by), "helper": helper,
+	})
+	place_victim(m, v, by)
+	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
+
+
 ## Ofiara wchodzi (M5 Seria): gdy grupa niepelna – occupied i (przy pierwszej) odliczanie series_wait_s;
 ## komplet → cykl. Wycena przeliczana przy wejsciu (GameAPI).
 func place_victim(m: MachineInst, v: VictimSystem.VictimInst, placed_by: StringName = PLACED_BY_PLAYER) -> void:
@@ -395,6 +418,10 @@ func to_json() -> Array:
 			d["sin"] = String(def.sin_id)
 		d["crystal_slots"] = crystal_slots(m)
 		d["speed"] = effects.machine_speed(m.id)
+		var h: HelperSystem.HelperInst = Run.helpers.for_machine(m.id) if Run.helpers != null else null
+		d["helper"] = h.id if h != null else -1
+		d["helper_class"] = String(h.def_id) if h != null else ""
+		d["helper_pts"] = resolver.helper_pts(m)
 		out.append(d)
 	return out
 

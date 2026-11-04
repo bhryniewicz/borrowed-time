@@ -53,11 +53,14 @@ func refresh() -> void:
 	for sp: Dictionary in br.get("sacrifices", []):
 		if bool(sp.get("given", false)):
 			given += 1
+	var thr := SurvivorBits.threshold().size()  # M6: Próg na górze listy – czerwony `!` = czeka decyzja
+	if thr > 0:
+		add_child(_hrow(&"icon_victim_mask", tr("UI_AT_THRESHOLD_FMT").format({"n": thr}), tr("UI_DECIDE")))
 	for id in ORDER:
 		if rooms.has(id):
 			add_child(_row(rooms[id], given, br.get("sacrifices", []).size()))
 	add_child(_hrow(&"icon_key", tr("UI_KEYS_FMT").format({"n": Run.keys}), ""))
-	var in_backroom := Run.screen() in [&"backroom", &"chapel", &"scrapyard"]
+	var in_backroom := Run.screen() in [&"backroom", &"chapel", &"scrapyard", &"choir", &"alembic"]
 	var b := RoomBits.small_button(tr("UI_BACK_TO_CELLAR") if in_backroom else tr("UI_OPEN_BACKROOM"), true)
 	b.pressed.connect(func() -> void:
 		if in_backroom:
@@ -87,13 +90,24 @@ func _row(r: Dictionary, given: int, parts: int) -> Control:
 	elif state == "buildable":
 		var cost: Dictionary = r.get("cost", {})
 		em = "%s %d · %d" % [tr("UI_BUILD"), int(cost.get("blood", 0)), int(cost.get("souls", 0))]
-	elif str(r.get("screen_milestone", "")) != "M4" and str(r.get("kind", "")) == "start":
+	elif not (str(r.get("screen_milestone", "")) in ["M4", "M6"]) and str(r.get("kind", "")) == "start":
 		em = tr("UI_NOT_YET")
 	elif not (r.get("produce", {}) as Dictionary).is_empty():
 		var prod: Dictionary = r["produce"]
 		var next_s := float(prod.get("next_s", -1.0))
 		em = tr("UI_PRODUCE_FMT").format({"n": int(prod.get("amount", 0)),
 			"t": RoomBits.mmss(next_s) if next_s >= 0.0 else "-"})
+	elif id == "choir":  # M6: głosy / miejsca · dochód (snapshot `run.choir`)
+		var ch := SurvivorBits.choir()
+		var n := int(ch.get("count", ch.get("choir_count", 0)))
+		em = tr("UI_CHOIR_LINE_FMT").format({"n": n, "max": int(ch.get("seats", ch.get("choir_slots", 0))),
+			"inc": int(ch.get("income", 0)), "s": int(float(ch.get("every_s", 0.0)))})
+	elif id == "alembic":
+		var busy := 0
+		var list: Array = SurvivorBits.alembic().get("cauldrons", [])
+		for c: Dictionary in list:
+			busy += 1 if str(c.get("state", "")) == "working" else 0
+		em = tr("UI_KETTLES_BUSY_FMT").format({"n": busy, "max": list.size()})
 	elif id == "workshop":
 		em = RoomBits.workshop_discount(true)
 	elif id == "chapel":

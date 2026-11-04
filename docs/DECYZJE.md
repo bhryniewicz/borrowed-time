@@ -408,6 +408,22 @@ Zapis wg D83: „zatwierdzona rekomendacja Reżysera, zgoda autora z góry (03.1
 
 Cytat: polecenie Reżysera z 04.11.2026 („Decyzje Reżysera wg D83 – zatwierdzona rekomendacja Reżysera, zgoda autora z góry 2026-11-03”).
 
+### 2.24 Decyzje z 04.11.2026 (zamknięcie M6: Ocaleni, Chór, Alembik, pomocnicy)
+
+Zapis wg D83: „zatwierdzona rekomendacja Reżysera, zgoda autora z góry (03.11.2026)”. Liczby nadal ROBOCZE. Pomiary: `balans/LOG.md` (wpis M6, regresja m0–m6 zielona, punkt `m6-ocaleni` w `sim/stan_silnika.json`); wyniki pod `sim/wyniki/2026-11-04-m6-*` (tylko podsumowania, D76). P-037…P-041 przeniesione z §7.
+
+| # | Temat | Decyzja (zatwierdzona rekomendacja Reżysera, D83) | Skutki / wynik na kodzie |
+| --- | --- | --- | --- |
+| D93 | One Stays – cena (P-037, opcja A) | `data/perks/one_stays.tres` `base_cost` **38 → 16 Blizn** (jak inne III ★; drzewo 772 → 750 bazowo). ROBOCZE. **Wdrożone** (Projektant). | Pomiar Analityka (konto średnie, 8 seedów, życie 2): automation +4% (404 → 419 s), krwawy −0,4%; skok ≤ 1,04× (warunek: ≤ 60% i ≤ 1,8×). `perki/01` §2.5, `perki/pomocnicy.md` §6 |
+| D94 | Chapel Key po karze Dłoni (P-038; domyka D79) | **Bez limitu 2 części na życie** (opcja A z D79 niepotrzebna, Z5 bez zmian). Dłoń dalej blokuje tylko nową rekrutację (D98). | Skok Chapel Key przy 4 częściach ×1,42 krwawy / ×1,61 duszny / ×1,65 automation (< 1,8; ×1,80–2,87 z M4 mierzono na koncie nowym, gdzie perka nie da się kupić). Obserwacja: kara Dłoni przy późnym oddaniu nic nie kosztuje (wariant B – Dłoń zwalnia pomocnika – nie wdrażamy) |
+| D95 | Ścieżka duszna vs D7 (P-039; zmienia D80) | **D80 utrzymane do M9:** bez nowej pozycji Lady, bez zmiany C6; ponowny pomiar ścieżki dusznej dopiero przy Latach i Progu (M9). Dusze bez ujścia w czas poza Okupem do M9. | duszny/krwawy (życie) 0,86 (konto nowe, 181/210 s) / 0,94 (średnie) / 1,10 („życie D7”); Chór i Alembik nie zmieniają życia (± 1%). `POZA_MVP` bez zmian |
+| D96 | `helpers.trial_points` (P-040; potwierdza D91) | **Zostaje 10** (D16). Dane bez zmian. | A/B 10 vs 15 (bot proba, 20 seedów): przeżycie Próby 0,587 vs 0,653, życie 607,0 vs 606,9 s (Δ 0%) |
+| D97 | Liczby pomocników (P-041, opcja A) | **Bez zmian do M12**; pomiar botem `nowicjusz` (opóźnienia 2–6 s) w M12. Dźwignie utrzymanie Spowiednika 3 → 1 s i droga 2 → 1 s sprawdzone i odrzucone. | Pomocnik skraca życie gracza zawsze obecnego: Kat −1…−6%, Spowiednik −12…−21%, oba −11%; przy graczu nieobecnym 10 s automation +12%. Wygody gracza symulacja nie mierzy. `mechaniki/07` §2.4, M12 |
+| D98 | ROBOCZE M6 (Q-119; zatwierdzone w całości) | Kat bierze też Zatwardziałych, Spowiednik Skruszonych (`HelperDef.weights`); licznik najmu **wspólny** obu klas; `UNPAID` = Kat stoi i premie nie działają (zdejmowany przy następnym udanym pobraniu); Spowiednik utrzymanie 3 s / 30 s; Steady Hand tylko droga (`fetch_s / helper_speed_mult`); auto-assign przy jednej pasującej wolnej Maszynie; Dłoń blokuje tylko nowych; Kat +15% Krwi do sumy premii w swojej Maszynie (Wyrok **i Próba**, także ofiary gracza); Pact of the Flock bez wyboru → klasa wg rodziny Maszyny startowej; One Stays domyślnie zabiera najstarszego pomocnika (akcja `carry_helper`), zabrany startuje bez Maszyny; dochód Chóru wspólnym zegarem; wynik Alembiku losowany **na końcu** sączenia; Szczególny po przeżyciu zawsze Ocalonym, Niewinny zawsze (K1); rozbiórka Maszyny z kartą → Próg; Blizna z Onyksu/Opalu w Alembiku 50% przy odbiorze; w kodzie stat `helper_slots_start` (nie `helper_slots`); `Meta` schemat 4 (`carried_helper`). Wartości **ROBOCZE**. | `mechaniki/06`, `07` (nagłówek „Rozjazdy”), `API.md`, `SLOWNIK` §4, §12, §17; zmienia punkt odniesienia (K1: Ocalony po przeżyciu Szczególnego) |
+| D99 | Stare źródła animacji pomocników (Q-124) | Usunięte `art/anim/executioner_hd/`, `confessor_hd/` i podglądy (kopia w gałęzi `archiwum/stary-koncept`); jedyne źródło: `art/anim/helper_executioner/`, `helper_confessor/`. | `anim.py check` bez ostrzeżeń (112 źródeł) |
+
+Cytat: polecenie Reżysera z 04.11.2026 („Autor przyjmuje wszystkie rekomendacje Reżysera (D83) – poniższe rozstrzygnięcia zapisz jako decyzje”: P-037 A, P-038 bez limitu, P-039 D80 do M9, P-040 trial_points 10, P-041 bez zmian do M12, Q-119 ROBOCZE zostają).
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -462,6 +478,11 @@ Cytat: polecenie Reżysera z 04.11.2026 („Decyzje Reżysera wg D83 – zatwier
 | Odbicie Słoja Krwi | −0:15 (Maszyny v3) | D86: −0:05 | **D86** |
 | Czekanie Serii na grupę | 8 s (M5 przed D87) | D87: 12 s | **D87** |
 | Pomocnik przy Próbie (punkty) | ±15 (Maszyny v3; kamień M6 §1/§5 `trial_points` 15) | D16 + D91: ±10; 15 tylko wariant A/B Analityka | **D16, D91** |
+| One Stays – cena | 38 Blizn (`perki/01` do 04.11, `base_cost` 38) | D93: 16 Blizn (ROBOCZE) | **D93** |
+| Chapel Key – limit części | D79: opcja A (limit 2 części na życie) warunkowo po pomiarze w M6 | D94: bez limitu (skok ×1,42–1,65 < 1,8) | **D94** |
+| Pomiar ścieżki dusznej | D80: „po M6” | D95: do M9 (Lata i Próg); Dusze bez ujścia w czas poza Okupem | **D95** |
+| Rozjazdy pomocników `mechaniki/07` §2.1/§2.3/§2.7 | licznik najmu per klasa, Spowiednik 5 s, brak +15% Kata w Próbie | D98: licznik wspólny, Spowiednik 3 s / 30 s, Kat +15% także w Próbie | **D98** |
+| Moment losowania wyniku Alembiku | „przy starcie” (`mechaniki/06` §2.4) | D98: na końcu sączenia (kamień M6 §7) | **D98** |
 
 ---
 
@@ -506,6 +527,7 @@ Cytat: polecenie Reżysera z 04.11.2026 („Decyzje Reżysera wg D83 – zatwier
 | 2026-11-02 | Sekcja 2.21 (D69–D76: zamknięcie M3 – P-025…P-028 zatwierdzone i przeniesione z §7, demon wariant B, Ucho 6 s, nazwy perków, wyniki symulacji tylko podsumowania); 5 wierszy w §3; poprawka wiersza „Nawrócenie” (Quick Recruit). | Kustosz (na polecenie autora) |
 | 2026-11-03 | Sekcja 2.22 (D77–D83: zamknięcie M4 – Palec tylko piasek budowy, Upust krok 0,20, Kaplica do M6, Dusze→czas po M6, próg alarmu = D7, wygląd M4, D83 zgoda z góry na rekomendacje Reżysera); P-029…P-031 przeniesione z §7; 3 wiersze w §3. | Kustosz (na polecenie autora) |
 | 2026-11-04 | Sekcja 2.23 (D84–D91: zamknięcie M5 – P-032…P-036 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, Warsztat obejmuje schematy (zmiana D14b), `FREE` w UI, ROBOCZE Q-102/Q-110, M6 `trial_points` = D16 ±10); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
+| 2026-11-04 | Sekcja 2.24 (D93–D99: zamknięcie M6 – P-037…P-041 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, ROBOCZE M6 (Q-119), usunięcie starych źródeł animacji); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
 
 ---
 
@@ -634,4 +656,4 @@ Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12�
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
 
-Propozycje P-019…P-036 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-036 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88). Brak otwartych propozycji (stan 04.11.2026, po M5).
+Propozycje P-019…P-041 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-041 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88, D93–D97). Brak otwartych propozycji (stan 04.11.2026, po M6).

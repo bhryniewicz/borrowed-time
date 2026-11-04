@@ -159,8 +159,10 @@ func test_scar_found_sources() -> void:
 	assert_eq(s["scars_total"], int(s["scars_time"]) + int(s["scars_bonus"]) + 2)
 
 
-func test_scar_sources_empty_by_default() -> void:
-	assert_eq(DB.balance.get_value("life.scar_sources", null), [], "D6: zrodla w zyciu dopiero M6/M7")
+func test_scar_sources_alembic_m6() -> void:
+	var ids: Array = (DB.balance.get_value("life.scar_sources", []) as Array).map(func(e: Dictionary) -> String:
+		return str(e.get("id", "")))
+	assert_eq(ids, ["alembic_onyx", "alembic_opal"], "D6: Alembik (M6); Trofeum – M7")
 
 
 func test_machines_known_union() -> void:

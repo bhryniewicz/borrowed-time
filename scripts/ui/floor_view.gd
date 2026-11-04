@@ -5,14 +5,22 @@
 # Pozycje miejsc: snapshot `floor.cells[i].x/y` (lewy górny róg komórki, balance `floor.*`), Maszyna stoi środkiem
 # dolnej krawędzi w środku dolnej krawędzi swoich komórek. Krew ograniczona: kafle `_reduced`, plamy i rozbryzgi
 # ukryte natychmiast. Dane wyłącznie ze snapshotu i zdarzeń.
+# M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`) i karty Ocalonych
+# (SurvivorCard nad płytą, przesunięta w prawo – w `card_layer` nad ścianą); odczyt przez SurvivorBits co 1/4 s.
 class_name FloorView
 extends Control
 
 signal machine_pressed(machine_id: int)
+signal helper_pressed(helper_id: int)
 
 const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
 const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
+const CARD := preload("res://scenes/ui/components/survivor_card.tscn")
+const CARD_GAP := 40  # karta: dolna krawędź 40 px nad płytą Maszyny (nad paskiem cyklu), środkiem nad Maszyną
+const M6_EVERY_S := 0.25
+const FETCH_BELOW_RING := 48  # pomocnik staje pod ofiarą przy pierścieniu (pod plakietką Ciężaru), px ekranu
 const FLOOR_POS := Vector2(60, 60)
 const SCALE := 3
 const PLINTH_H := 48.0  # wysokość podestu bryły 2/4 Gniazd (px ekranu, siatka ×3)
@@ -28,6 +36,13 @@ var _views: Dictionary = {}  # machine id → MachineView
 var _plinths: Dictionary = {}  # machine id → podest bryły 2/4 Gniazd (M5)
 var _cell: Vector2 = Vector2.ZERO
 var _walks: Array[Dictionary] = []  # {node, from, to, t, total}
+## M6: warstwa kart Ocalonych (nad ścianą; ustawia Piwnica), pomocnicy na posadzce
+var card_layer: Control = null
+var _helpers: Control
+var _helper_views: Dictionary = {}  # helper id → HelperView
+var _cards: Dictionary = {}  # survivor id → SurvivorCard
+var _m6_t := 0.0
+var _expanded := -1  # karta Ocalonego rozwinięta (jedna naraz); jedyna karta – zawsze rozwinięta
 
 
 func _ready() -> void:
@@ -38,6 +53,7 @@ func _ready() -> void:
 	_plinth_layer = _layer(&"Plinths")
 	_decals = _layer(&"Decals")
 	_machines = _layer(&"Machines")
+	_helpers = _layer(&"Helpers")
 	_fx = _layer(&"Fx")
 	_cell = Vector2(float(DB.balance.get_value("floor.cell_w_px", 0)), float(DB.balance.get_value("floor.cell_h_px", 0)))
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
@@ -56,8 +72,12 @@ func _layer(n: StringName) -> Control:
 func _reset() -> void:
 	for w in _walks:
 		(w["node"] as Node).queue_free()
-	for layer in [_plinth_layer, _decals, _machines, _fx]:
+	for layer in [_plinth_layer, _decals, _machines, _helpers, _fx]:
 		UiBits.clear(layer)
+	for c: Node in _cards.values():
+		c.queue_free()
+	_cards.clear()
+	_helper_views.clear()
 	_views.clear()
 	_plinths.clear()
 	_walks.clear()
@@ -91,6 +111,77 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 			(_plinths[id] as Node).queue_free()
 			_plinths.erase(id)
 	_tick_walks(delta)
+	_m6_t += delta
+	if _m6_t >= M6_EVERY_S:
+		_m6_t = 0.0
+		sync_m6()
+
+
+## M6: pomocnicy przy Maszynach i karty Ocalonych (snapshot `run.helpers.list`, `run.survivors` – SurvivorBits).
+func sync_m6() -> void:
+	var seen := {}
+	for h: Dictionary in SurvivorBits.helper_list():
+		var hid := int(h.get("id", -1))
+		var v := view(int(h.get("machine", -1)))
+		if v == null:
+			continue  # bez Maszyny – tylko w zakładce HELPERS
+		seen[hid] = true
+		var hv: HelperView = _helper_views.get(hid, null)
+		if hv == null:
+			hv = HELPER.instantiate() as HelperView
+			_helpers.add_child(hv)
+			hv.pressed.connect(func(id: int) -> void: helper_pressed.emit(id))
+			_helper_views[hid] = hv
+		hv.sync(h)
+		var at := v.position + Vector2(-HelperView.SIZE.x + 4, MachineView.SIZE.y - HelperView.SIZE.y)
+		hv.position = UiBits.snap(at, HelperView.SCALE)
+	for id: int in _helper_views.keys():
+		if not seen.has(id):
+			(_helper_views[id] as Node).queue_free()
+			_helper_views.erase(id)
+	var list := SurvivorBits.survivors()
+	var acts: Array = SurvivorBits.actions() if not list.is_empty() else []
+	var cseen := {}
+	var layer := card_layer if card_layer != null else _fx
+	for s: Dictionary in list:
+		var sid := int(s.get("id", -1))
+		var v := view(int(s.get("machine", -1)))
+		if v == null:
+			continue
+		cseen[sid] = true
+		var c: SurvivorCard = _cards.get(sid, null)
+		if c == null:
+			c = CARD.instantiate() as SurvivorCard
+			layer.add_child(c)
+			c.expand_requested.connect(func(id: int) -> void:
+				_expanded = id
+				_m6_t = M6_EVERY_S)
+			_cards[sid] = c
+		c.expanded = list.size() == 1 or sid == _expanded
+		c.sync(s, acts)
+		c.reset_size()
+		if c.expanded:
+			c.move_to_front()
+		var p := v.position + Vector2((MachineView.SIZE.x - c.size.x) * 0.5, -CARD_GAP - c.size.y)
+		var right := FLOOR_POS.x + RoomBits.FIELD.x - c.size.x
+		c.position = Vector2(roundf(clampf(p.x, FLOOR_POS.x, right)), roundf(maxf(p.y, FLOOR_POS.y)))
+	for id: int in _cards.keys():
+		if not cseen.has(id):
+			(_cards[id] as Node).queue_free()
+			_cards.erase(id)
+
+
+func helper_view(helper_id: int) -> HelperView:
+	return _helper_views.get(helper_id, null)
+
+
+## Q-123: pomocnik idzie po ofiarę (`helper_fetching`) – do miejsca pod pierścieniem i z powrotem przez `fetch_s`;
+## `ring_feet` – punkt stóp ofiary przy pierścieniu (WallView), INF → bez drogi.
+func helper_walk(helper_id: int, ring_feet: Vector2, fetch_s: float) -> void:
+	var hv := helper_view(helper_id)
+	if hv == null or ring_feet == Vector2.INF:
+		return
+	hv.walk(UiBits.snap(ring_feet + Vector2(0, FETCH_BELOW_RING) - hv.feet(), HelperView.SCALE), fetch_s)
 
 
 func _base_of(idx: Array, cells: Array) -> Vector2:

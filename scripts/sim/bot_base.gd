@@ -60,6 +60,24 @@ const DEFAULT_SCHEMATICS := {
 }
 
 
+## M6: polityka Ocalonych i pomocnikow (helper_step) – `params.helpers` profilu bota strategii (Analityk), a gdy go
+## brak – DEFAULT_HELPERS[bot_name]. Pusta = bot nie decyduje (Ocaleni ida sami: Chor → Alembik → Prog po 15 s).
+## Klucze: survivor: [opcja] – kolejnosc dla Ocalonego na karcie/Progu: "choir", "alembic", "recruit:<klasa>"
+## (rekrutacja tylko, gdy wolnych Maszyn tej klasy >= recruit_min_machines, domyslnie 1); hire: [klasa] – najem
+## na Ladzie, gdy waluta >= cena × hire_mult (domyslnie 2) i jest wolna Maszyna tej klasy; seats_mult / cauldrons_mult
+## – kup miejsce Choru / kociol, gdy Dusze >= cena × mult; zawsze: odbior Alembiku, przypisanie wolnych pomocnikow
+## (pierwsza dozwolona Maszyna), Pact of the Flock bez wyboru klasy (gra wybiera wg Maszyny startowej).
+const DEFAULT_HELPERS := {
+	"bloody": {
+		"survivor": ["recruit:executioner", "choir", "alembic"], "hire": ["executioner"], "hire_mult": 2,
+	},
+	"soulful": {
+		"survivor": ["choir", "alembic", "recruit:confessor"], "recruit_min_machines": 1, "seats_mult": 2,
+		"cauldrons_mult": 3,
+	},
+}
+
+
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
@@ -117,10 +135,10 @@ func economy_step() -> void:
 		if bool(eco.get("crystals_for_slots", false)) and _crystal_stock(state()) >= _free_crystal_slots(state()):
 			break
 		_try(_counter_action(String(c)))
-	if eco.has("grace_min_souls") and float(Run.souls) >= float(eco["grace_min_souls"]) and _has_family(st, "trial") \
-			and not _chip_active(st, "grace"):
+	if eco.has("grace_min_souls") and float(state().get("souls", 0)) >= float(eco["grace_min_souls"]) \
+			and _has_family(st, "trial") and not _chip_active(st, "grace"):
 		_try(_counter_action("grace"))
-	if eco.has("frenzy_min_blood") and float(Run.blood) >= float(eco["frenzy_min_blood"]):
+	if eco.has("frenzy_min_blood") and float(state().get("blood", 0)) >= float(eco["frenzy_min_blood"]):
 		for m: Variant in st.get("machines", []):
 			if m is Dictionary and str(m.get("state", "")) == "active" and float(m.get("speed", 1.0)) <= 1.0:
 				_try(_counter_action("frenzy", int(m["id"])))
@@ -237,6 +255,90 @@ func _make_room(st: Dictionary, below_tier: int) -> void:
 			_room_made[String(best.get("def", ""))] = true
 			decide(a)
 			return
+
+
+## M6: jeden krok Ocalonych i pomocnikow (runner wola po schematic_step). Tylko przez akcje (wym. 4) i odczyty
+## snapshotu (run.helpers, run.machines[].family/helper, waluty) – bot widzi to, co gracz (Q-129).
+func helper_step() -> void:
+	var pol := helper_policy()
+	for a in legal_of(&"alembic_collect"):
+		decide(a)
+	for a2 in legal_of(&"helper_assign"):
+		var h := _helper_of(state(), int(a2["params"]["helper"]))
+		if not h.is_empty() and int(h.get("machine", -1)) < 0:
+			decide(a2)
+	if pol.is_empty():
+		return
+	var seen := {}
+	for a3 in legal().filter(func(x: Dictionary) -> bool: return String(x["id"]).begins_with("survivor_")):
+		var sid := int(a3["params"]["survivor"])
+		if seen.has(sid):
+			continue
+		seen[sid] = true
+		_decide_survivor(sid, pol)
+	for cls: Variant in pol.get("hire", []):
+		var st := state()
+		var info := _helper_class(st, str(cls))
+		if info.is_empty() or _free_machines_for(st, str(cls)) == 0:
+			continue
+		var a4 := _counter_action(str(info.get("hire_item", "")))
+		if a4.is_empty():
+			continue
+		var cur := str((a4["cost"] as Dictionary).keys()[0]) if not (a4["cost"] as Dictionary).is_empty() else "blood"
+		if float(st.get(cur, 0)) >= float((a4["cost"] as Dictionary).get(cur, 0)) * float(pol.get("hire_mult", 2)):
+			decide(a4)
+	for pair: Array in [["seats_mult", &"choir_buy_seat"], ["cauldrons_mult", &"alembic_buy_cauldron"]]:
+		if not pol.has(pair[0]):
+			continue
+		var a5 := _first(legal_of(pair[1]))
+		if not a5.is_empty() and float(state().get("souls", 0)) >= float((a5["cost"] as Dictionary).get("souls", 0)) \
+				* float(pol[pair[0]]):
+			decide(a5)
+
+
+func _decide_survivor(sid: int, pol: Dictionary) -> void:
+	for opt: Variant in pol.get("survivor", []):
+		var o := String(opt)
+		var id := &"survivor_" + StringName(o.get_slice(":", 0))
+		var cls := o.get_slice(":", 1) if o.contains(":") else ""
+		if cls != "" and _free_machines_for(state(), cls) < int(pol.get("recruit_min_machines", 1)):
+			continue
+		for a in legal_of(id):
+			if int(a["params"]["survivor"]) == sid and (cls == "" or String(a["params"].get("class", "")) == cls):
+				decide(a)
+				return
+
+
+## Pomocnik o id ze snapshotu (run.helpers.list[]); {} = brak.
+static func _helper_of(st: Dictionary, id: int) -> Dictionary:
+	for h: Variant in (st.get("helpers", {}) as Dictionary).get("list", []):
+		if h is Dictionary and int((h as Dictionary).get("id", -1)) == id:
+			return h
+	return {}
+
+
+## Opis klasy pomocnika ze snapshotu (run.helpers.classes[cls]: families, hire_item); {} = nieznana klasa.
+static func _helper_class(st: Dictionary, cls: String) -> Dictionary:
+	var c: Variant = ((st.get("helpers", {}) as Dictionary).get("classes", {}) as Dictionary).get(cls, {})
+	return c if c is Dictionary else {}
+
+
+## Liczba Maszyn bez pomocnika, ktorych rodzina pasuje do klasy (jak HelperSystem.free_machines_for).
+static func _free_machines_for(st: Dictionary, cls: String) -> int:
+	var fams: Array = _helper_class(st, cls).get("families", [])
+	var n := 0
+	for m: Variant in st.get("machines", []):
+		if m is Dictionary and fams.has(str((m as Dictionary).get("family", ""))) \
+				and int((m as Dictionary).get("helper", -1)) < 0:
+			n += 1
+	return n
+
+
+func helper_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("helpers", null) is Dictionary:
+		return (p as Dictionary)["helpers"]
+	return DEFAULT_HELPERS.get(String(bot_name), {})
 
 
 static func _first(arr: Array) -> Dictionary:

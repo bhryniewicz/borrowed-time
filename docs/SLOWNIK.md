@@ -108,18 +108,18 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Ocalony | Survivor | `survivor`, `SurvivorSystem` | z Próby/Pokuty/Opalu |
 | Karta przy Maszynie | – | `survivor_card`, `survivor_decision_timeout_s` (15 / 30 rzadki) | CHOIR / ALEMBIC / RECRUIT |
 | Chór | CHOIR | `choir`, `choir_slots`, `choir_income` | zastępuje Celę |
-| Alembik | ALEMBIC | `alembic`, `alembic_vats` (1–3), `alembic_time_s` (180) | |
-| Kocioł | vat | `vat` | |
-| Próg (Zaplecza) | THE THRESHOLD | `threshold_queue` | czekający Ocaleni |
-| Rekrutacja | RECRUIT | `recruit_survivor(class)` | 0:15 piasku |
-| Najem | HIRE | `hire_helper(class)` | Lada |
-| Pomocnik | Helper | `helper`, `HelperDef`, `HelperSystem`, `helper_slots` | |
+| Alembik | ALEMBIC | `alembic`, `run.alembic.cauldrons` (1–3), `survivors.alembic_time_s` (180) | M6; `alembic_vats` nieużywane |
+| Kocioł | cauldron (EN w UI: KETTLE) | `cauldron` (`empty`/`working`/`ready`) | M6; `vat` nieużywane |
+| Próg (Zaplecza) | THE THRESHOLD | `survivors.threshold` (`threshold_count`, `threshold_rare`), `survivor_to_threshold` | czekający Ocaleni; `!n` na ROOMS |
+| Rekrutacja | RECRUIT | akcje `survivor_recruit {survivor, class}`, `choir_recruit {member, class}` | 0:15 piasku (`helpers.recruit_cost_s`); `recruit_survivor` nieużywane |
+| Najem | HIRE | `buy_counter {item: hire_executioner / hire_confessor}`, zdarzenie `helper_hired` | Lada; licznik wspólny (D98); `hire_helper` nieużywane |
+| Pomocnik | Helper | `helper`, `HelperDef`, `HelperSystem`, stat `helper_slots_start` | w kodzie `helper_slots_start` (nie `helper_slots`) |
 | Kat | Executioner | `helper.executioner` | Wyrok/Próba, Ciężcy+Średni |
 | Spowiednik | Confessor | `helper.confessor` | Pokuta/Próba, Lekcy+Średni |
 | Czeka | WAITING | `HelperState.waiting` | brak pasującej |
 | Nie płaci / UNPAID (M6) | UNPAID | `HelperState.waiting` + `reason: unpaid` | Kat bez Krwi na utrzymanie; ROBOCZE |
 | Przyprowadza (M6) | fetching | `HelperState.fetching`, `fetch_time_s` (2) | pomocnik idzie po ofiarę; gracz ma pierwszeństwo |
-| Stany Ocalonego (M6) | – | `SurvivorInst.state`: `at_machine` / `threshold` / `choir` / `alembic` / `recruited` / `gone`; `kind`: `common` / `innocent` / `special` | |
+| Stany Ocalonego (M6) | – | `SurvivorInst.state`: `card` / `threshold` / `choir` / `alembic` / `recruited` / `gone`; `kind`: `common` / `innocent` / `special` | |
 | Kocioł (stan) | – | `cauldron {survivor, left_ticks, result}`, `ready` | wynik czeka na `alembic_collect` |
 | Utrzymanie | upkeep | `upkeep {blood_per_30s}` / `{sand_per_10s}` | |
 | Trofeum | TROPHY | `trophy`, `TrophyDef`, `TrophySystem` | |
@@ -444,3 +444,22 @@ Stany węzła schematu, `series_wait`, `special_rule:*`, `TextFmt`/`desc_args` �
 | Teksty UI cen (M5) | `UI_PRICE_FREE` (`FREE`), `UI_WORKSHOP_DISCOUNT` (`WORKSHOP -{pct}% SAND`, żeton), `UI_WORKSHOP_DISCOUNT_SHORT` (`-{pct}% SAND`, plakietka mapy i wiersz ROOMS), `UI_SCHEM_BUY_FMT` | D89; piasek 0 → brak „0:00”; `{pct}` z `backroom.workshop_build_sand_mult` przez `TextFmt` |
 | Perki Kreślarza (implemented od M5) | `torn_corner`, `remembered_drawing`, `cheaper_ink` | `docs/perki/schematy.md` |
 | Boty / metryki M5 | `BotBase.schematic_step()`, `DEFAULT_SCHEMATICS` (`buy`, `build`, `offer`, `make_room`, `crystals`, `buy_reserve_sand_s`), `scrap_wait_share`, `workshop_sand_saved_s`, `series_fill_rate`; regresja `regresja/m5_schematy`, punkt `m5-po-d83` | Analityk; `symulacja.md` §9 |
+
+## 17. Pojęcia i identyfikatory z M6 (kanon = kod + `mechaniki/API.md` §2.1, §3 „M6”, §4.1)
+
+Stany Ocalonego, rodzaje, kocioł, stany i powody pomocnika – w §4 (wiersze M6). Poniżej reszta.
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Stany Ocalonego (kod M6) | `SurvivorInst.state`: `card` / `threshold` / `choir` / `alembic` / `recruited` (+ `gone`); `kind`: `common` / `innocent` / `special`; trasa karty `route` ∈ {`choir`, `alembic`, `threshold`} | `run.survivors.cards[]`, `threshold[]` (Q-128) |
+| Wynik Alembiku | `souls_x3`, `quartz`, `garnet`, `onyx`, `opal`; tabela `data/alembic_table.json` (rodzaje `common`/`special`/`innocent`); strumień `Rng.stream(&"alembic")`; los na końcu sączenia (D98) | `run.alembic.tables`, `souls_mult`; `ALEMBIC_RESULT_*` |
+| Pomocnik – stany i powody | `unassigned` / `idle` / `fetching` / `waiting`; powody `no_match` / `unpaid`; pochodzenie `origin` ∈ {`recruit`, `hire`, `perk`, `carry`} | `helper_state_changed`, `helper_added` |
+| Dane M6 | `data/helpers/*.tres` (`HelperDef`: `families`, `weights`, `upkeep`, `trial_points`, `desc_key`, `desc_args`), `data/alembic_table.json`, `data/choir_specials.json` (efekty Szczególnych w Chórze, M7), `balance.json` → `survivors.*` (`decide_s`, `choir_every_s`, `choir_seat_costs`, `alembic_cauldron_costs`, `alembic_souls_mult`, `alembic_weights`), `helpers.*` (`recruit_cost_s`, `fetch_s`, `upkeep_every_s`, `trial_points`, `executioner_blood_mult`, `confessor_upkeep_sand_s`, `hire_counter_shared`, `unpaid_blocks_work`, `auto_assign_single`, `flock_class_by_family`) | liczby ROBOCZE (D98) |
+| Staty M6 | `alembic_time_mult`, `choir_slots_add`, `choir_income_mult`, `helper_speed_mult`, `recruit_cost_mult`, `helper_slots_start`, `survivor_chance_mult` | §12; `stats.json` |
+| Akcje M6 (`GameAPI.decide`) | `survivor_choir {survivor}`, `survivor_alembic {survivor}`, `survivor_recruit {survivor, class[, machine]}`, `choir_recruit {member, class[, machine]}`, `choir_buy_seat`, `alembic_buy_cauldron`, `alembic_collect {cauldron}`, `helper_assign {helper, machine}`, `helper_unassign {helper}`, `helper_dismiss {helper}`, `carry_helper {class}` (`kind: meta`), `open_room {choir/alembic}` aktywne; `buy_counter` z `hire_executioner`/`hire_confessor` | karta i Próg używają tych samych `survivor_*` (`preview.where` = `card`/`threshold`); `why_disabled`: `choir_full`, `special_seat_full`, `no_cauldron`, `cant_recruit`, `helpers_full`, `max_seats`, `max_cauldrons`, `empty`, `not_ready`, `wrong_family`, `machine_taken`, `same_machine`, `unassigned` |
+| Zdarzenia M6 | `survivor_appeared` (`to: card`), `survivor_decided`, `survivor_auto_routed`, `survivor_to_threshold`, `choir_joined`, `choir_left`, `choir_income`, `choir_seat_bought`, `alembic_started`, `alembic_ready`, `alembic_collected`, `cauldron_bought`, `helper_added`, `helper_recruited`, `helper_hired`, `helper_assigned`, `helper_unassigned`, `helper_state_changed`, `helper_waiting`, `helper_fetching`, `helper_fetch_failed`, `helper_upkeep`, `helper_dismissed`, `helper_carried`; `victim_placed {by: player/helper}`; `trial_resolved` + `helper_pts`, `helper_class` | `API.md` §3 |
+| Odczyty snapshotu | `run.survivors`, `run.choir` (`members[].income`, `income_per_member`, `income_per_innocent`, `seats`, `special_seats`, `next_seat_cost`), `run.alembic`, `run.helpers` (`list`, `slots`, `hire`, `hires`, **`classes {families, hire_item}`** – Q-129), `machines[].helper/helper_class/helper_pts`; `Meta.carried_helper` (schemat 4) | boty czytają pomocników tylko ze snapshotu |
+| Klasy / sceny UI | `SurvivorCard` (`survivor_card.gd`), `SurvivorBits`, `ChoirScreen`, `AlembicScreen`, `HelperView`; taśmy `helper_executioner_*`, `helper_confessor_*`, `alembic_work_anim`, `alembic_ready`, `choir_sing` (+ `_reduced`) | Grafik/Animator; źródła `art/anim/helper_*` (D99) |
+| Teksty UI (M6) | `UI_SURVIVOR_CHOIR`, `UI_PRICE_FREE` przy darmowej rekrutacji, `ALEMBIC_RESULT_*`, `ALEMBIC_TABLE_ROW_FMT`, `ALEMBIC_TABLE_SEP`, `PERK_PACT_OF_THE_FLOCK_OPTION_FMT`, `CHOIR_SPECIAL_<ID>_DESC`, `HELPER_<KLASA>_NAME/DESC`, `TUT_FIRST_*` (Ocalony, Chór, Alembik, rekrutacja, `HELPER_WAITING`, `UNPAID`, Próg, najem) | `locale/strings.csv` |
+| Perki Pomocników (implemented od M6) | `quick_recruit`, `steady_hand`, `third_hand`, `one_stays` (16 Blizn – D93), `pact_of_the_flock` | `perki/pomocnicy.md` |
+| Boty / metryki M6 | bot `automation` (`sim/boty/automation.json`), `BotBase.helper_step()`, `DEFAULT_HELPERS`, `survivor_choice_share`, `choir_income_total`, `alembic_*_dist`, `helpers_count_avg`, `helper_waiting_share`, `automation_share`, `upkeep_*`, `unpaid_s`, `trial_points_helper_avg`; regresja `regresja/m6_ocaleni`, punkt `m6-ocaleni` | Analityk |

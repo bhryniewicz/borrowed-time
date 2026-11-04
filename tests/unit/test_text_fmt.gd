@@ -58,5 +58,36 @@ func test_literal_digit_detection() -> void:
 	assert_eq(TextFmt.placeholders("{a} and {b} and {a}"), ["a", "b"] as Array[String])
 
 
-func test_no_hardcoded_digits_in_m5_scope() -> void:
-	assert_eq(DB.desc_warnings(), [] as Array[String], "Lada, Kaplica, Maszyny – liczby z danych (Q-095)")
+func test_no_hardcoded_digits_in_m5_m6_scope() -> void:
+	assert_eq(DB.desc_warnings(), [] as Array[String],
+			"Lada, Kaplica, Maszyny, samouczek, Szczegolni Choru, pomocnicy – liczby z danych (Q-095, Q-125)")
+
+
+func test_desc_holders_cover_m6() -> void:
+	var names: Array = []
+	for h: Array in DB._desc_holders():
+		names.append(str(h[0]))
+	for sp: Variant in DB.choir_specials:
+		assert_has(names, "choir_specials.json '%s'" % (sp as Dictionary).get("special", ""))
+	for hd: Resource in DB.all(&"helpers"):
+		assert_has(names, "helpers/%s" % hd.get(&"id"))
+
+
+func test_array_index_in_path() -> void:
+	var h := {"effects": [{"value": 5, "every_s": 60}, {"value": 0.05}], "tags": [7, 8]}
+	assert_eq(int(TextFmt.value("@effects.0.value", h)), 5)
+	assert_eq(int(TextFmt.value("@effects.0.every_s", h)), 60)
+	assert_almost_eq(float(TextFmt.value("@effects.1.value", h)), 0.05, 0.0001)
+	assert_eq(int(TextFmt.value("@tags.1", h)), 8)
+	assert_null(TextFmt.value("@effects.2.value", h), "indeks poza tablica")
+	assert_null(TextFmt.value("@effects.-1.value", h), "indeks ujemny")
+	assert_null(TextFmt.value("@effects.x.value", h), "indeks nie liczba")
+	var spec := {"sand": ["@effects.0.value", "mmss"], "every": ["@effects.0.every_s", "mmss"]}
+	assert_eq(TextFmt.args(spec, h), {"sand": "0:05", "every": "1:00"})
+	assert_eq(TextFmt.spec_errors({"a": ["@effects.3.value", "int"]}, h).size(), 1)
+
+
+func test_choir_special_desc_resolves() -> void:
+	for sp: Variant in DB.choir_specials:
+		var t := TextFmt.text(sp)
+		assert_false(t.contains("{") or t.contains("?"), t)

@@ -57,6 +57,10 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 		col.add_child(jar)
 	elif m.has("p_survive"):
 		col.add_child(UiBits.label(tr("UI_TRIAL_FMT").format({"p": roundi(float(m["p_survive"]) * 100.0)})))
+	if int(m.get("helper_pts", 0)) != 0:  # M6 (D16, D91): pomocnik przy Maszynie – `TRIAL +10 · CONFESSOR`
+		col.add_child(UiBits.label(tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % int(m["helper_pts"]),
+			"name": SurvivorBits.class_name_text(StringName(str(m.get("helper_class", ""))))}), &"LabelLabel",
+			Pal.BONE_SHADE))
 	var tags: Array[String] = []
 	if int(m.get("series_size", 1)) > 1:
 		tags.append(tr("UI_SCHEM_SERIES_FMT").format({"n": int(m["series_size"])}))

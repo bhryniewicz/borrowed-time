@@ -22,6 +22,8 @@ const WHY_LIMIT: StringName = &"limit"
 const WHY_SOLD_OUT: StringName = &"sold_out"
 const WHY_NO_TARGET: StringName = &"no_target"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
+## M6: najem pomocnika bez wolnego miejsca (HelperSystem.can_add).
+const WHY_HELPERS_FULL: StringName = &"helpers_full"
 ## Pola efektu z liczbami (moga byc sciezkami balance.json).
 const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
 
@@ -91,7 +93,7 @@ func price(id: StringName) -> int:
 	if it.is_empty():
 		return -1
 	var p: Dictionary = it.get("price", {})
-	var n := int(uses.get(id, 0))
+	var n := uses_count(id)
 	var b := DB.balance
 	match StringName(str(p.get("mode", ""))):
 		MODE_PERCENT:
@@ -106,6 +108,19 @@ func price(id: StringName) -> int:
 			return ResolveSystem.round_currency(b.resolve_num(p.get("base")) * pow(b.resolve_num(p.get("mult"), 1.0), n))
 	push_error("CounterSystem.price: nieznany price.mode '%s' (%s)" % [p.get("mode", ""), id])
 	return -1
+
+
+## Zakupy liczone do ceny: pozycja albo (M6, uses_group + helpers.hire_counter_shared) suma zakupow grupy
+## (najem Kata i Spowiednika – licznik wspolny, ROBOCZE).
+func uses_count(id: StringName) -> int:
+	var group := str(DB.counter_item(id).get("uses_group", ""))
+	if group == "" or not bool(DB.balance.get_value("helpers.hire_counter_shared", false)):
+		return int(uses.get(id, 0))
+	var n := 0
+	for it: Variant in DB.counter_items:
+		if str((it as Dictionary).get("uses_group", "")) == group:
+			n += int(uses.get(StringName(str((it as Dictionary).get("id", ""))), 0))
+	return n
 
 
 func limit_of(id: StringName) -> int:
@@ -129,6 +144,8 @@ func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true)
 		return _no(WHY_LIMIT)
 	if type == &"ransom_step" and not _ransom_room():
 		return _no(WHY_LIMIT)
+	if type == &"hire_helper" and (Run.helpers == null or not Run.helpers.can_add()):
+		return _no(WHY_HELPERS_FULL)
 	var c := str(it.get("offer", ""))
 	if c != "" and int(offer.get(c, 0)) <= 0:
 		return _no(WHY_SOLD_OUT)
@@ -153,6 +170,10 @@ func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 	if c != "":
 		offer[c] = int(offer.get(c, 0)) - 1
 	var effect := resolved_effect(it, params)
+	if str(effect.get("type", "")) == "hire_helper":
+		effect["price"] = p
+		effect["currency"] = String(currency)
+		effect["machine"] = int(params.get("machine", -1))
 	var sand_before := Run.sand_ticks
 	effects.apply_effect(effect, source)
 	if str(effect.get("type", "")) == "add_sand_instant":
