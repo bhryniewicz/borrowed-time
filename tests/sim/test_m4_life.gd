@@ -43,8 +43,7 @@ func test_bloody_bot_buys_discount() -> void:
 	assert_gt(int((s["counter_uses"] as Dictionary).get("discount", 0)), 0, "Upust kupiony")
 	assert_gt(float(s["sand_bought_s"]), 0.0)
 	assert_gt(float(s["life_time_s"]), 180.0, "życie dłuższe niż sam piasek startowy")
-	# Q-090 b: domyslny profil nie stawia Zlomowiska w M4 (Zlom bez ujscia) i nie kupuje krysztalow ponad wolne sloty.
-	assert_lt(float(s["scrapyard_built_at_s"]), 0.0, "Złomowisko niezbudowane (do M5)")
+	# Q-090 b: do M4 domyslny profil nie stawial Zlomowiska; od M5 stawia (tier II/III kosztuja Zlom – D14).
 	assert_eq(int(s["crystals_unused"]), 0, "kryształ kupowany tylko pod wolny slot (od razu włożony)")
 
 

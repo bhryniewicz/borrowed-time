@@ -1,0 +1,37 @@
+{
+ "id": "icon_room_alembic",
+ "out": "assets/sprites/rooms/icon_room_alembic.png",
+ "note": "Alembik (miedziana kopuła, kocioł, płomień) – ROOMS, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".....VV.........",
+   "....VbBV........",
+   "...VBbbFVVVV....",
+   "..VBbbbbFFFbVV..",
+   "..VBbbbbFVVVVbV.",
+   "..VbbbbbfV...VfV",
+   "...VFFFfV....VfV",
+   "...VVVVVV...VVVV",
+   "..VAaAAAvV..VAaV",
+   ".VAaAAAAAvV.VAAV",
+   ".VaAAAAAAvV.VAvV",
+   ".VAAAAAAAvV.VVVV",
+   "..VAAAAAvV......",
+   "..VVrVBVrV......",
+   "...VrBbrV.......",
+   "..VVVVVVVV......"
+  ]
+ ]
+}

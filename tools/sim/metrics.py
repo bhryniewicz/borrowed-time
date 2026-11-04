@@ -802,7 +802,7 @@ def key_target_share(life_events, life_summary):
 
 
 def workshop_sand_saved_s(life_events, life_summary):
-    """Piasek zaoszczędzony przez Warsztat (D14b): Σ budów po otwarciu, koszt / bieżący `build_sand_mult` ×
+    """Piasek zaoszczędzony przez Warsztat (D14b + P-036): Σ budów po otwarciu, koszt / bieżący `build_sand_mult` ×
     (1 − mnożnik Warsztatu). Mnożnik i stat z `effect_added` (source `room:workshop`)."""
     ws, cur, saved = None, 1.0, 0.0
     for ev in life_events:
@@ -814,7 +814,14 @@ def workshop_sand_saved_s(life_events, life_summary):
         elif e == "machine_built" and ws is not None and cur > 0:
             c = float((p.get("cost") or {}).get("sand_s", 0) or 0)
             saved += c / cur * (1.0 - ws)
+        elif e == "schematic_bought":
+            saved += float(p.get("sand_saved_s", 0) or 0)   # P-036 (D83): Warsztat ×0,85 piasku schematów
     return round(saved, 2)
+
+
+def workshop_schematic_saved_s(life_events, life_summary):
+    """Część `workshop_sand_saved_s` ze schematów: Σ `schematic_bought.sand_saved_s` (P-036, D83)."""
+    return round(sum(float(p.get("sand_saved_s", 0) or 0) for p in _evs(life_events, "schematic_bought")), 2)
 
 
 def boosts_started(life_events, life_summary):
@@ -824,6 +831,325 @@ def boosts_started(life_events, life_summary):
         b = str(p.get("boost", p.get("id", "?")))
         out[b] = out.get(b, 0.0) + 1.0
     return out
+
+
+# ---------------------------------------------------------------- M5: Stół kreślarski, 12 Maszyn, Seria, reguły
+# Zdarzenia: API.md §3 (schematic_bought/goal_met/offer_*, crystal_spent, machine_backfired, machine_cycle_started
+# z polami Serii, victim_died.series_bonus_pct); summary §4.5 (schematics_bought, tier2/3_first_at_s, goal_progress,
+# offers_shown, offers_picked, top_family). M5 §11 p. 7, Q-094 (scrap_wait_share), Q-106, Q-109.
+
+def _neg_none(key):
+    def f(life_events, life_summary):
+        p = _settled(life_events) or {}
+        v = p.get(key, life_summary.get(key))
+        return None if v is None or float(v) < 0 else float(v)
+    f.__doc__ = "Pole `%s` z summary; −1 (brak) → None (agregat tylko z żyć, w których nastąpiło)." % key
+    return f
+
+
+def _has_tier(tier, before_s=None, source=None):
+    def f(life_events, life_summary):
+        for p in _evs(life_events, "schematic_bought"):
+            if int(p.get("tier", 0)) != tier or p.get("source") == "start":
+                continue
+            if source is not None and p.get("source") != source:
+                continue
+            if before_s is not None and float(p.get("life_time_s", 0)) >= before_s:
+                continue
+            return 1.0
+        return 0.0
+    f.__doc__ = "1 – w życiu kupiony schemat tier %d%s%s, inaczej 0 (udział żyć = średnia)." % (
+        tier, "" if source is None else " (source %s)" % source, "" if before_s is None else " przed %d s" % before_s)
+    return f
+
+
+def _goal_met_at(tier):
+    def f(life_events, life_summary):
+        ts = [float(p.get("life_time_s", 0)) for p in _evs(life_events, "schematic_goal_met")
+              if int(p.get("tier", 0)) == tier and p.get("source") == "progress"]
+        return min(ts) if ts else None
+    f.__doc__ = "Sekunda życia, gdy cel tier %d pierwszy raz spełniony grą (`schematic_goal_met.source = progress`)." % tier
+    return f
+
+
+def _goal_met_flag(tier):
+    def f(life_events, life_summary):
+        return 1.0 if _goal_met_at(tier)(life_events, life_summary) is not None else 0.0
+    f.__doc__ = "1 – cel tier %d spełniony grą w tym życiu." % tier
+    return f
+
+
+def schematics_bought_per_life(life_events, life_summary):
+    """Schematy kupione w życiu (`schematic_bought`, bez startowej; z oferty też)."""
+    return float(sum(1 for p in _evs(life_events, "schematic_bought") if p.get("source") != "start"))
+
+
+def schematics_bought_by_id(life_events, life_summary):
+    """Schematy kupione wg id (bez startowej) – udział w puli = `machine_share` po stronie Stołu."""
+    out = {}
+    for p in _evs(life_events, "schematic_bought"):
+        if p.get("source") != "start":
+            k = str(p.get("schematic", "?"))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def schematic_sand_s(life_events, life_summary):
+    """Piasek wydany na schematy (`schematic_bought.cost.sand_s`)."""
+    return round(sum(float((p.get("cost") or {}).get("sand_s", 0) or 0) for p in _evs(life_events, "schematic_bought")), 2)
+
+
+def tier23_sand_s(life_events, life_summary):
+    """Piasek na tier II/III: schematy tier ≥ 2 + budowy tier ≥ 2 (ile życia kosztuje postęp na Stole)."""
+    s = sum(float((p.get("cost") or {}).get("sand_s", 0) or 0) for p in _evs(life_events, "schematic_bought")
+            if int(p.get("tier", 0)) >= 2)
+    s += sum(float((p.get("cost") or {}).get("sand_s", 0) or 0) for p in _evs(life_events, "machine_built")
+             if int(p.get("tier", 0)) >= 2)
+    return round(s, 2)
+
+
+def tier23_built_by_def(life_events, life_summary):
+    """Zbudowane sztuki tier II/III wg definicji (`machine_built`, tier ≥ 2) + `total`."""
+    out = {}
+    for p in _evs(life_events, "machine_built"):
+        if int(p.get("tier", 0)) >= 2:
+            k = str(p.get("def", "?"))
+            out[k] = out.get(k, 0.0) + 1.0
+            out["total"] = out.get("total", 0.0) + 1.0
+    return out
+
+
+def tier2_built_at_s(life_events, life_summary):
+    """Sekunda pierwszej zbudowanej sztuki tier II (schemat sam nic nie daje – D15)."""
+    ts = _tick_s(life_events)
+    t = [int(ev.get("t", 0)) for ev in life_events if ev.get("e") == "machine_built"
+         and int(ev.get("p", {}).get("tier", 0)) == 2]
+    return round(min(t) * ts, 2) if t else None
+
+
+def tier2_built(life_events, life_summary):
+    """1 – w życiu stanęła sztuka tier II."""
+    return 1.0 if tier2_built_at_s(life_events, life_summary) is not None else 0.0
+
+
+def tier3_built(life_events, life_summary):
+    """1 – w życiu stanęła sztuka tier III."""
+    return 1.0 if any(int(p.get("tier", 0)) == 3 for p in _evs(life_events, "machine_built")) else 0.0
+
+
+def offers_shown_n(life_events, life_summary):
+    """Oferty demona pokazane w życiu (`schematic_offer_shown`)."""
+    return float(len(_evs(life_events, "schematic_offer_shown")))
+
+
+def offers_picked_n(life_events, life_summary):
+    return float(len(_evs(life_events, "schematic_offer_picked")))
+
+
+def offer_pick_rate(life_events, life_summary):
+    """Wybrane / pokazane oferty (None – brak oferty)."""
+    n = len(_evs(life_events, "schematic_offer_shown"))
+    return None if n == 0 else round(len(_evs(life_events, "schematic_offer_picked")) / n, 3)
+
+
+def offer_family_bias(life_events, life_summary):
+    """Wybory z oferty wg rodziny (`schematic_offer_picked.family`) i tieru."""
+    out = {}
+    for p in _evs(life_events, "schematic_offer_picked"):
+        for k in (str(p.get("family", "?")), "tier%d" % int(p.get("tier", 0))):
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def offer_tier2_share(life_events, life_summary):
+    """Udział tier II z oferty we wszystkich schematach tier II kupionych w życiu (None – brak tier II).
+    Alarm KATALOG: > 0,80 = oferta jedyną drogą do tier II."""
+    t2 = [p for p in _evs(life_events, "schematic_bought") if int(p.get("tier", 0)) == 2]
+    return None if not t2 else round(sum(1 for p in t2 if p.get("source") == "offer") / len(t2), 3)
+
+
+def offer_built_share(life_events, life_summary):
+    """Schematy z oferty, z których stanęła sztuka / schematy z oferty (darmowy schemat bez piasku na budowę)."""
+    got = [str(p.get("schematic")) for p in _evs(life_events, "schematic_bought") if p.get("source") == "offer"]
+    if not got:
+        return None
+    built = {str(p.get("def")) for p in _evs(life_events, "machine_built")}
+    return round(sum(1 for g in got if g in built) / len(got), 3)
+
+
+def crystal_to_schematic_ratio(life_events, life_summary):
+    """Kryształy wydane na schematy / (na schematy + włożone do Maszyn). None – żadnego."""
+    sp = len(_evs(life_events, "crystal_spent"))
+    ins = len(_evs(life_events, "crystal_inserted"))
+    return None if sp + ins == 0 else round(sp / (sp + ins), 3)
+
+
+def series_fill_rate(life_events, life_summary):
+    """Serie (series_size > 1) ruszone z pełną grupą / wszystkie Serie (`machine_cycle_started.full`). Próg < 0,50."""
+    s = [p for p in _evs(life_events, "machine_cycle_started") if int(p.get("series_size", 1)) > 1]
+    return None if not s else round(sum(1 for p in s if p.get("full")) / len(s), 3)
+
+
+def series_wait_avg_s(life_events, life_summary):
+    """Średnie czekanie Serii na grupę (`machine_cycle_started.waited_s`, series_size > 1)."""
+    s = [float(p.get("waited_s", 0) or 0) for p in _evs(life_events, "machine_cycle_started")
+         if int(p.get("series_size", 1)) > 1]
+    return None if not s else round(sum(s) / len(s), 2)
+
+
+def series_size_avg(life_events, life_summary):
+    """Średni rozmiar grupy Serii (`filled`, series_size > 1)."""
+    s = [float(p.get("filled", 1) or 1) for p in _evs(life_events, "machine_cycle_started")
+         if int(p.get("series_size", 1)) > 1]
+    return None if not s else round(sum(s) / len(s), 2)
+
+
+def jar_trials(life_events, life_summary):
+    """Rozstrzygnięcia w Słoju Krwi (mianownik `backfire_rate`)."""
+    return float(sum(1 for p in _evs(life_events, "trial_resolved") if p.get("def") == "blood_jar"))
+
+
+def jar_backfires(life_events, life_summary):
+    return float(sum(1 for p in _evs(life_events, "machine_backfired") if p.get("rule") == "jar_backfire"))
+
+
+def backfire_rate(life_events, life_summary):
+    """Odbicia Słoja / Próby w Słoju (cel `resolve.jar_backfire_pct` ± 1 pp na puli)."""
+    n = jar_trials(life_events, life_summary)
+    return None if not n else round(jar_backfires(life_events, life_summary) / n, 3)
+
+
+def backfire_sand_s(life_events, life_summary):
+    """Piasek zabrany przez odbicia Słoja (`machine_backfired.removed_s`)."""
+    return round(sum(float(p.get("removed_s", 0) or 0) for p in _evs(life_events, "machine_backfired")), 2)
+
+
+def series_bonus_kills(life_events, life_summary):
+    """Zabójstwa z premią Kołowrotu (`victim_died.series_bonus_pct > 0`)."""
+    return float(sum(1 for p in _evs(life_events, "victim_died") if float(p.get("series_bonus_pct", 0) or 0) > 0))
+
+
+def rule_outcomes(life_events, life_summary):
+    """Rozstrzygnięcia z regułą szczególną (`victim_*.rule`) wg reguły."""
+    out = {}
+    for p in _outcomes(life_events):
+        r = str(p.get("rule", "") or "")
+        if r:
+            out[r] = out.get(r, 0.0) + 1.0
+    return out
+
+
+def cage_slow_count(life_events, life_summary):
+    """Spowolnienia Klatki Wstydu (`effect_added` ze źródłem Klatki)."""
+    return float(sum(1 for p in _evs(life_events, "effect_added") if "cage" in str(p.get("source", ""))))
+
+
+def loot_by_def(life_events, life_summary):
+    """Łup (Krew + Dusze) wg definicji Maszyny + udział `share_<def>` (dominacja Maszyn)."""
+    out = {}
+    for p in _outcomes(life_events):
+        d = str(p.get("def", "?"))
+        out[d] = out.get(d, 0.0) + float(p.get("blood", 0) or 0) + float(p.get("souls", 0) or 0)
+    tot = sum(out.values())
+    if tot > 0:
+        for d in list(out):
+            out["share_" + d] = round(out[d] / tot, 3)
+    return out
+
+
+def income_per_slot_min(life_events, life_summary):
+    """`machine_income_per_slot_min`: łup na minutę istnienia / Gniazda (`machine_built.slot_size`) wg definicji."""
+    inc = income_per_machine_min(life_events, life_summary)
+    size = {}
+    for p in _evs(life_events, "machine_built"):
+        size[str(p.get("def", "?"))] = max(1, int(p.get("slot_size", 1) or 1))
+    return {d: round(v / size.get(d, 1), 2) for d, v in inc.items()}
+
+
+def tier23_loot_vs_cost(life_events, life_summary):
+    """Łup z Maszyn tier II/III / waluta wydana na ich schematy i sztuki (≥ 1 = zwróciły się w walucie w tym życiu).
+    None – brak wydatków tier II/III."""
+    cost = 0.0
+    for e in ("schematic_bought", "machine_built"):
+        for p in _evs(life_events, e):
+            if int(p.get("tier", 0)) >= 2:
+                c = p.get("cost") or {}
+                cost += float(c.get("blood", 0) or 0) + float(c.get("souls", 0) or 0)
+    if cost <= 0:
+        return None
+    loot = sum(float(p.get("blood", 0) or 0) + float(p.get("souls", 0) or 0) for p in _outcomes(life_events)
+               if int(p.get("tier", 1) or 1) >= 2)
+    return round(loot / cost, 3)
+
+
+def goal_met_share(life_events, life_summary):
+    """Cele spełnione wg źródła (`schematic_goal_met.source`: progress / offer / perk:<id>)."""
+    out = {}
+    for p in _evs(life_events, "schematic_goal_met"):
+        k = str(p.get("source", "?"))
+        out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def _currency_timeline(life_events):
+    """{waluta: [(tick, total)]} z `currency_changed.total` (stan po zmianie)."""
+    out = {"blood": [(0, 0.0)], "souls": [(0, 0.0)], "scrap": [(0, 0.0)]}
+    for ev in life_events:
+        if ev.get("e") == "currency_changed":
+            c = str(ev.get("p", {}).get("currency", ""))
+            if c in out:
+                out[c].append((int(ev.get("t", 0)), float(ev["p"].get("total", 0) or 0)))
+    return out
+
+
+def _at(tl, t):
+    v = tl[0][1]
+    for tt, x in tl:
+        if tt > t:
+            break
+        v = x
+    return v
+
+
+def scrap_wait_s(life_events, life_summary):
+    """Q-094 / D14d: czas czekania tylko na Złom. Dla każdego zakupu tier II/III (schemat `source: buy` i sztuka):
+    od chwili, gdy był możliwy (cel spełniony / schemat kupiony) do zakupu – sekundy, w których Krew i Dusze już
+    wystarczały, a Złomu brakowało (ceny z kosztu zakupu). Liczone na siatce 1 s."""
+    ts = _tick_s(life_events)
+    per_s = max(1, int(round(1.0 / ts)))
+    tl = _currency_timeline(life_events)
+    ready = {}
+    for ev in life_events:
+        e, p = ev.get("e"), ev.get("p", {})
+        if e == "schematic_goal_met":
+            ready.setdefault("s:" + str(p.get("schematic")), int(ev.get("t", 0)))
+        elif e == "schematic_bought":
+            ready.setdefault("m:" + str(p.get("machine", p.get("schematic"))), int(ev.get("t", 0)))
+    waits = set()
+    for ev in life_events:
+        e, p = ev.get("e"), ev.get("p", {})
+        if e == "schematic_bought" and p.get("source") == "buy" and int(p.get("tier", 0)) >= 2:
+            key = "s:" + str(p.get("schematic"))
+        elif e == "machine_built" and int(p.get("tier", 0)) >= 2 and not p.get("free"):
+            key = "m:" + str(p.get("def"))
+        else:
+            continue
+        c = p.get("cost") or {}
+        need_s = float(c.get("scrap", 0) or 0)
+        if need_s <= 0 or key not in ready:
+            continue
+        t1 = int(ev.get("t", 0))
+        for t in range(ready[key], t1, per_s):
+            if _at(tl["scrap"], t) < need_s and _at(tl["blood"], t) >= float(c.get("blood", 0) or 0) \
+                    and _at(tl["souls"], t) >= float(c.get("souls", 0) or 0):
+                waits.add(t // per_s)
+    return float(len(waits))
+
+
+def scrap_wait_share(life_events, life_summary):
+    """scrap_wait_s / długość życia (KATALOG: > 0,25 = Złom blokuje)."""
+    lt = life_time_s(life_events, life_summary)
+    return None if not lt else round(scrap_wait_s(life_events, life_summary) / lt, 3)
 
 
 LIFE_METRICS = {
@@ -929,7 +1255,53 @@ LIFE_METRICS = {
     "keys_used": keys_used_n,
     "key_target_share": key_target_share,
     "workshop_sand_saved_s": workshop_sand_saved_s,
+    "workshop_schematic_saved_s": workshop_schematic_saved_s,
     "boosts_started": boosts_started,
+    # M5
+    "tier2_first_at_s": _neg_none("tier2_first_at_s"),
+    "tier3_first_at_s": _neg_none("tier3_first_at_s"),
+    "tier2_bought": _has_tier(2),
+    "tier3_bought": _has_tier(3),
+    "tier2_bought_buy": _has_tier(2, source="buy"),
+    "tier2_before_720_no_offer": _has_tier(2, before_s=720, source="buy"),
+    "tier2_goal_met_at_s": _goal_met_at(2),
+    "tier3_goal_met_at_s": _goal_met_at(3),
+    "schematic_goal_met_s": _goal_met_at(2),
+    "tier2_goal_met": _goal_met_flag(2),
+    "tier3_goal_met": _goal_met_flag(3),
+    "tier2_built_at_s": tier2_built_at_s,
+    "tier2_built": tier2_built,
+    "tier3_built": tier3_built,
+    "schematics_bought_per_life": schematics_bought_per_life,
+    "schematics_bought_by_id": schematics_bought_by_id,
+    "schematic_sand_s": schematic_sand_s,
+    "tier23_sand_s": tier23_sand_s,
+    "tier23_built_by_def": tier23_built_by_def,
+    "machine_share_by_id": machines_built_by_def,
+    "offers_shown": offers_shown_n,
+    "offers_picked": offers_picked_n,
+    "offer_pick_rate": offer_pick_rate,
+    "offer_family_bias": offer_family_bias,
+    "offer_tier2_share": offer_tier2_share,
+    "offer_built_share": offer_built_share,
+    "crystal_to_schematic_ratio": crystal_to_schematic_ratio,
+    "series_fill_rate": series_fill_rate,
+    "series_wait_avg_s": series_wait_avg_s,
+    "series_size_avg": series_size_avg,
+    "jar_trials": jar_trials,
+    "jar_backfires": jar_backfires,
+    "backfire_rate": backfire_rate,
+    "backfire_sand_s": backfire_sand_s,
+    "series_bonus_kills": series_bonus_kills,
+    "rule_outcomes": rule_outcomes,
+    "cage_slow_count": cage_slow_count,
+    "loot_by_def": loot_by_def,
+    "machine_income_per_slot_min": income_per_slot_min,
+    "tier23_loot_vs_cost": tier23_loot_vs_cost,
+    "goal_met_share": goal_met_share,
+    "scrap_wait_s": scrap_wait_s,
+    "scrap_wait_share": scrap_wait_share,
+    "family_share": loot_by_family,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 
@@ -1034,7 +1406,7 @@ def expand(name: str, value) -> Dict[str, Optional[float]]:
 # ---------------------------------------------------------------- agregaty
 
 def aggregate(values: List[float]) -> dict:
-    """Mediana, IQR (Q1–Q3, metoda inclusive), min, max, n."""
+    """Mediana, IQR (Q1–Q3, metoda inclusive), min, max, n; `mean` (M5 – udział żyć dla metryk 0/1)."""
     vals = sorted(v for v in values if v is not None)
     if not vals:
         return {"n": 0, "median": None, "q1": None, "q3": None, "iqr": None, "min": None, "max": None}
@@ -1050,6 +1422,7 @@ def aggregate(values: List[float]) -> dict:
         "iqr": q3 - q1,
         "min": vals[0],
         "max": vals[-1],
+        "mean": round(statistics.fmean(vals), 4),
     }
 
 

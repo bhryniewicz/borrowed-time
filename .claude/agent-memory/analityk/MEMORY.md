@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M4 2026-11-03 zielona (P-029–P-031, Q-090/91 otwarte), polityki economy botów, wyniki tylko podsumowania, pułapki
+- [Stan silnika](stan-po-pivocie.md) — regresja M5 po D83 2026-11-04 zielona (P-036 kryterium, Q-113 otwarte), „życie D7”, pułapki sim_run/caffeinate

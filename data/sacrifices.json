@@ -1,5 +1,5 @@
 {
-  "_howto": "Pokój Ofiary w Kaplicy (M4, Z5, mechaniki/08 §2.4). Logika: BackroomSystem.sacrifice(part) – raz na życie, Hourglass.add_sand(sand_s, źródło sacrifice) + efekt do końca życia (źródło sacrifice:<part>) + żeton kary (chip). UI: plakietka „przed → po” z body_part_sacrificed {before, after}. Teksty SACRIFICE_<PART>_NAME/PENALTY – Projektant perków. Liczby (sand_s, effect.value) to ścieżki do balance.json → backroom.sacrifice (--override działa, Q-090). Wartości ROBOCZE.",
+  "_howto": "Pokój Ofiary w Kaplicy (M4, Z5, mechaniki/08 §2.4). Logika: BackroomSystem.sacrifice(part) – raz na życie, Hourglass.add_sand(sand_s, źródło sacrifice) + efekt do końca życia (źródło sacrifice:<part>) + żeton kary (chip). UI: plakietka „przed → po” z body_part_sacrificed {before, after}. Teksty SACRIFICE_<PART>_NAME/PENALTY – Projektant perków. Liczby (sand_s, effect.value) to ścieżki do balance.json → backroom.sacrifice (--override działa, Q-090). Wartości ROBOCZE. desc_args (Q-095, M5): liczby w SACRIFICE_<PART>_PENALTY (TextFmt.text(part, \"penalty_key\")); chip.label_args – te same liczby w żetonie (active_chips → args).",
   "_schema": {
     "part": "finger|ear|eye|hand",
     "sand_s": "number|ścieżka balance.json (backroom.sacrifice.<part>.sand_s)",
@@ -7,7 +7,8 @@
     "chip": {},
     "name_key": "string",
     "penalty_key": "string",
-    "note": null
+    "note": null,
+    "desc_args": null
   },
   "parts": [
     {
@@ -23,11 +24,23 @@
         "id": "sacrifice_finger",
         "label_key": "SACRIFICE_FINGER_PENALTY",
         "icon_id": "sacrifice_finger_32",
-        "kind": "bad"
+        "kind": "bad",
+        "label_args": {
+          "v": [
+            "backroom.sacrifice.finger.value",
+            "mult"
+          ]
+        }
       },
       "name_key": "SACRIFICE_FINGER_NAME",
       "penalty_key": "SACRIFICE_FINGER_PENALTY",
-      "note": "Z5 · M4 §6 · piasek budowy ×1.25, mnożąco z Warsztatem (0.85 × 1.25) – op layer · zakres: tylko piasek budowy (decyzja autora 2026-11-03, Q-084b) · wartość 1.25 ROBOCZE"
+      "note": "Z5 · M4 §6 · piasek budowy ×1.25, mnożąco z Warsztatem (0.85 × 1.25) – op layer · zakres: tylko piasek budowy (decyzja autora 2026-11-03, Q-084b) · wartość 1.25 ROBOCZE",
+      "desc_args": {
+        "v": [
+          "backroom.sacrifice.finger.value",
+          "mult"
+        ]
+      }
     },
     {
       "part": "ear",
@@ -42,11 +55,31 @@
         "id": "sacrifice_ear",
         "label_key": "SACRIFICE_EAR_PENALTY",
         "icon_id": "sacrifice_ear_32",
-        "kind": "bad"
+        "kind": "bad",
+        "label_args": {
+          "a": [
+            "streak.window_s",
+            "int"
+          ],
+          "b": [
+            "streak.window_s*backroom.sacrifice.ear.value",
+            "num"
+          ]
+        }
       },
       "name_key": "SACRIFICE_EAR_NAME",
       "penalty_key": "SACRIFICE_EAR_PENALTY",
-      "note": "Z5 · D74 · okno Passy ×0.75 (8 → 6 s)"
+      "note": "Z5 · D74 · okno Passy ×0.75 (8 → 6 s)",
+      "desc_args": {
+        "a": [
+          "streak.window_s",
+          "int"
+        ],
+        "b": [
+          "streak.window_s*backroom.sacrifice.ear.value",
+          "num"
+        ]
+      }
     },
     {
       "part": "eye",
@@ -61,11 +94,31 @@
         "id": "sacrifice_eye",
         "label_key": "SACRIFICE_EYE_PENALTY",
         "icon_id": "sacrifice_eye_32",
-        "kind": "bad"
+        "kind": "bad",
+        "label_args": {
+          "a": [
+            "counter.ransom_step",
+            "pct"
+          ],
+          "b": [
+            "counter.ransom_step*backroom.sacrifice.eye.value",
+            "pct"
+          ]
+        }
       },
       "name_key": "SACRIFICE_EYE_NAME",
       "penalty_key": "SACRIFICE_EYE_PENALTY",
-      "note": "Z5 · M4 §2 ROBOCZE: Okup daje połowę spowolnienia (−2,5% zamiast −5%)"
+      "note": "Z5 · M4 §2 ROBOCZE: Okup daje połowę spowolnienia (−2,5% zamiast −5%)",
+      "desc_args": {
+        "a": [
+          "counter.ransom_step",
+          "pct"
+        ],
+        "b": [
+          "counter.ransom_step*backroom.sacrifice.eye.value",
+          "pct"
+        ]
+      }
     },
     {
       "part": "hand",
@@ -80,11 +133,23 @@
         "id": "sacrifice_hand",
         "label_key": "SACRIFICE_HAND_PENALTY",
         "icon_id": "sacrifice_hand_32",
-        "kind": "bad"
+        "kind": "bad",
+        "label_args": {
+          "v": [
+            "backroom.sacrifice.hand.value",
+            "int"
+          ]
+        }
       },
       "name_key": "SACRIFICE_HAND_NAME",
       "penalty_key": "SACRIFICE_HAND_PENALTY",
-      "note": "Z5 · −1 miejsce pomocnika (czytelnik M6)"
+      "note": "Z5 · −1 miejsce pomocnika (czytelnik M6)",
+      "desc_args": {
+        "v": [
+          "backroom.sacrifice.hand.value",
+          "int"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+ "id": "icon_tier_3",
+ "out": "assets/sprites/ui/icon_tier_3.png",
+ "note": "tier 3 – 3× szewron (kość, światło z lewej), 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   ".....VBBbFV.....",
+   "....VBFVVFfV....",
+   "...VBFV..VFfV...",
+   "..VBFVVVVVVFfV..",
+   "..VVVVBBbFVVVV..",
+   "....VBFVVFfV....",
+   "...VBFV..VFfV...",
+   "..VBFVVVVVVFfV..",
+   "..VVVVBBbFVVVV..",
+   "....VBFVVFfV....",
+   "...VBFV..VFfV...",
+   "..VBFV....VFfV..",
+   "..VVV......VVV..",
+   "................"
+  ]
+ ]
+}

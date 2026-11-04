@@ -58,6 +58,13 @@ Taśma `<kod>Hd_strip.png`: **klatka 0 = spoczynek**, klatki 1…n = pętla prac
 
 Czas pracy Maszyny w mechanice (M11: 5–10 s) jest dłuższy niż pętla – pętla się powtarza; pasek cyklu `flesh` nad Maszyną pokazuje postęp. Kwarc w Wyroku −40 % czasu nie zmienia fps pętli.
 
+### 4.1 W grze – M5 (Animator, 03.11.2026, Q-097; podłączone w scenach – Grafik, faza B)
+
+- **9 Maszyn serii B** zbudowane jak tier I (M2): `assets/anim/machine_<id>/machine_<id>.tres` – animacje `idle`, `idle_reduced`, `work`, `work_reduced` (na każdej taśmie jest krew przynajmniej na płycie, więc `_reduced` dla wszystkich 9), `idle_pulse` (kadr 50×50 z obrysem); `hit_frame` = ostatnia klatka pętli. Id: `iron_maiden`, `acid_vat`, `rack` (Wielki Kołowrót), `needle_chair`, `gibbet` (Klatka Wstydu), `breath_chamber`, `clock_collar`, `blood_jar`, `tesla_coil` (Cewka Losu) – taśmy po `art_id` (Q-102 a). Generator `art/anim/_gen_m5.py`.
+- **Słój Krwi – odbicie:** `backfire` / `backfire_reduced` (48×48, 3 kl. · 12 fps, tiki 1/2/2, hit 1; obrys słoja `alarm`, w wariancie ograniczonym `bone`) – `MachineView.show_backfire` przy zdarzeniu `machine_backfired` (+ `−0:15` `alarm` nad Maszyną, liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
+- **Schematy (§13 B):** `schematics_ink_blot` 13×9, 6 kl. · 12 fps, po 2 tiki, ostatnia = `schem_ink_blot`; `schematics_seal_stamp` 13×16, 3 kl. · 12 fps (1/2/4 tiki), hit 1, ostatnia = `schem_seal` – Stół kreślarski gra obie raz przy `schematic_bought` (×3, nad węzłem); „Ogranicz ruch” = od razu stan końcowy (pieczęć statyczna na węźle).
+- Nie zrobione: pergamin płonie od krawędzi przy końcu życia (8 kl.) – ROBOCZE „później” (kamień M5 §9), w §13.
+
 ## 5. Karty Losu i Koperty (`Cards/hd/*.png`, podglądy `cards_hd/*.gif`)
 
 | Animacja | Źródło | Kadr | Klatki | fps | Pętla | Opis |
@@ -252,7 +259,6 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 
 | P | Animacja | Kadr | Klatki / fps |
 | --- | --- | --- | --- |
-| A | Maszyny: warianty `work_reduced` (Żelazna Panna, Klatka Wstydu, Słój Krwi; Klatka z Piaskiem i Szklana Ścieżka – zrobione w M2, Q-045) | 48×48 | jak `work` |
 | A | Maszyny: animacje wyniku – zgon (Wyrok), wyjście żywej ofiary (Pokuta), los (Próba: błysk + wynik) jako krótkie sekwencje 4–6 kl. 8 fps + `_reduced` | 48×48 | 4–6 / 8 |
 | A | Maszyna: wejście ofiary (2–3 kl.) | 48×48 | 3 / 8 |
 | A | Zsyp: spadanie ofiary, pełny Zsyp (nogi), kreski ruchu | ×3 | 4 / 8 |
@@ -264,7 +270,7 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | C | `ScreenPactChoice`: wybrana karta `PactCard` unosi się o 12 px (2 klatki), blik `bone` na pieczęci przy `SEAL THE PACT` (3 kl.); „ogranicz ruch” – tylko zmiana ramki | 480×680 | 2 / 3 |
 | B | Haki `_reduced` (bez kropel) | – | – |
 | B | Drzewo Blizn: reset (szwy pękają), ostrze wyrycia | – | – |
-| B | Schematy: tusz rozlewa się po zapłacie (ok. 1 s), pieczęć spada, pergamin płonie od krawędzi przy końcu życia | ×3 | 8 / 8 |
+| B | Schematy: pergamin płonie od krawędzi przy końcu życia (tusz i pieczęć – zrobione w M5, §4.1) | ×3 | 8 / 8 |
 | B | Koniec życia: latające klepsydry jako sprite'y (3 warstwy, obrót 4 kl.) | 14×21 ×3/×6 | 4 / 12 |
 | B | Demon za ladą: oddech 2 kl. | 74×80 | 2 / 2 |
 | B | Plansza odblokowania: wjazd postaci sylwetka → kolor | 128×200 | 7 / 12 |
@@ -272,4 +278,4 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | C | Scena Demona, wybór Kajdan (odsłonięcie 3 kart jak w Kopercie) | – | – |
 | C | Ekran menu HD: żarówka migocze (2 kl., losowo), łańcuchy kołyszą się (4 kl. / 4 fps) | – | – |
 
-Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced, Spowiednik idle/spare, 12 Maszyn idle+work, zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.
+Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced, Spowiednik idle/spare, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.

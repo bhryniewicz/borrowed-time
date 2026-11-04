@@ -11,6 +11,8 @@ const NAV_BOTTOM := 22  # .rm-nav bottom:22
 const BACK_POS := Vector2(40, 22)  # .ov-back--left: left 40, bottom 22
 const BADGE_RIGHT := 40  # .ov-badge--run right:40, top:22
 const BADGE_TOP := 22
+## Liczba w `UI_WORKSHOP_DISCOUNT` (`WORKSHOP -{pct}% SAND`) – ścieżka balance.json, formatuje TextFmt (Q-095, Q-116).
+const WORKSHOP_ARGS := {"pct": ["backroom.workshop_build_sand_mult", "inv_pct"]}
 
 
 ## Napis działu na ścianie: tytuł 24 + dopisek 16 `flesh` (PAID IN BLOOD, THE CHAPEL · SACRIFICE ROOM…).
@@ -104,6 +106,12 @@ static func small_button(text: String, primary := false) -> Button:
 
 
 ## Czas `m:ss` z sekund (wyświetlanie wartości z snapshotu).
+## Żeton Warsztatu `WORKSHOP -15% SAND` (budowa i schematy; liczba z balance.json, nie z tekstu). `short` – bez
+## nazwy pomieszczenia (plakietka mapy i wiersz ROOMS stoją przy nazwie `WORKSHOP`): `-15% SAND`.
+static func workshop_discount(short := false) -> String:
+	return TextFmt.desc("UI_WORKSHOP_DISCOUNT_SHORT" if short else "UI_WORKSHOP_DISCOUNT", WORKSHOP_ARGS)
+
+
 static func mmss(s: float) -> String:
 	return Hourglass.format_seconds(maxi(0, ceili(s)))
 

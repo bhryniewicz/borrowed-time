@@ -1,0 +1,23 @@
+# M5 · D14b / P-036 na kodzie: Warsztat ×0,85 na budowy i piasek schematów (schematic_sand_mult, schematic_bought.sand_saved_s).
+# Zastępuje emulację m5-warsztat-schematy; te same seedy co m5-warsztat. Klucz z debug_keys (jak w m5-warsztat).
+nazwa: m5-warsztat-kod
+hipoteza: "Po P-036 oszczędność Warsztatu w życiu 10 min wynosi ≈ 7–25 s – poniżej D14b ≥ 0:30 przy 1 tier II na życie"
+kryterium: "workshop_sand_saved_s (budowy + schematy) ≥ 30 w życiach > 480 s (D14b)"
+typ: ab
+pozwol_debug: true
+warianty:
+  - {_etykieta: bez-klucza, hourglass.start_sand: 400}
+  - {_etykieta: warsztat, hourglass.start_sand: 400, bot.economy_patch: {debug_keys: 1, keys: [workshop]}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, workshop_sand_saved_s, workshop_schematic_saved_s, build_sand_s, schematic_sand_s, tier23_sand_s,
+          machines_built, tier2_built, tier3_built, keys_used, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: WARSZTAT < 0:30 (D14b), metryka: workshop_sand_saved_s, wariant_zawiera: warsztat, zakres: [30, 100000], wymagana: false}
+cele: []

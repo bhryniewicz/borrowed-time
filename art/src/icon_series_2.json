@@ -1,0 +1,34 @@
+{
+ "id": "icon_series_2",
+ "out": "assets/sprites/ui/icon_series_2.png",
+ "note": "Seria 2 – dwie zamaskowane ofiary naraz (plakietka na płycie, Budowa), 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "...VVV....VVV...",
+   "..VBBbV..VBBbV..",
+   "..VVbVV..VVbVV..",
+   "..VBbbV..VBbbV..",
+   "...VVV....VVV...",
+   "..VfffV..VfffV..",
+   ".VfFffDVVfFffDV.",
+   ".VfFffDVVfFffDV.",
+   ".VfFffDVVfFffDV.",
+   ".VVVVVVVVVVVVVV.",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

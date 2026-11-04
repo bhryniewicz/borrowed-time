@@ -1,0 +1,28 @@
+{
+ "id": "schem_seal",
+ "out": "assets/sprites/schematics/schem_seal.png",
+ "note": "pieczęć woskowa `blood`/`scab` z blikiem `bone` – węzeł BOUGHT (×3) (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "...VVVVV...",
+   "..VDrrrrDV.",
+   ".VDrBrrrrDV",
+   "VDrBrrrrrrD",
+   "VDrrrrbrrrD",
+   "VDrrrbBbrrD",
+   "VDrrrrbrrrD",
+   "VDrrrrrrrDV",
+   ".VDrrrrrDV.",
+   "..VDDDDDV..",
+   "...VVVVV..."
+  ]
+ ]
+}

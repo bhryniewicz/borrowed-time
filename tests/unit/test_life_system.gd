@@ -167,6 +167,7 @@ func test_machines_known_union() -> void:
 	GameAPI.start_life({"seed": 1})
 	assert_true(Meta.machines_known.has(&"key_chest"), "Maszyna startowa tez trafia do wiedzy")
 	Run.scrap = 50
+	Run.schematics.grant(&"sand_cage", &"debug")
 	GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})
 	GameAPI.end_life(&"test")
 	assert_true(Meta.machines_known.has(&"sand_cage"))

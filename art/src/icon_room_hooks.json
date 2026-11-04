@@ -1,0 +1,35 @@
+{
+ "id": "icon_room_hooks",
+ "out": "assets/sprites/rooms/icon_room_hooks.png",
+ "note": "Hakownia (belka, haki z żelaza, bez krwi) – ROOMS, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVV",
+   "VBbbbbbbbbbbbbFV",
+   "VFfffffffffffffV",
+   "VVVVVVVVVVVVVVVV",
+   "...VaV....VaV...",
+   "...VaV....VaV...",
+   "...VaV....VaV...",
+   "..VaAV...VaAV...",
+   ".VaVAV..VaVAV...",
+   ".VaVVaV.VaVVaV..",
+   ".VaV.VaVVaV.VaV.",
+   ".VAV.VAVVAV.VAV.",
+   "..VaVaAV.VaVaAV.",
+   "...VAAV...VAAV..",
+   "....VV.....VV...",
+   "................"
+  ]
+ ]
+}

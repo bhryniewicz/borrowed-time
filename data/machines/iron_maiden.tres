@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_maiden"
+name_key = "MACHINE_IRON_MAIDEN_NAME"
+desc_key = "MACHINE_IRON_MAIDEN_DESC"
+desc_args = {
+"loot": ["@loot_mult", "mult"],
+"sin": ["resolve.sin_match_loot", "pct"]
+}
+family = &"verdict"
+tier = 2
+slot_size = 1
+cost_sand_s = 30.0
+cost_blood = 75
+cost_souls = 15
+cost_scrap = 3
+work_time_s = 10.0
+crystal_slots = 1
+tags = Array[StringName]([&"sin"])
+series_size = 1
+sin_id = &"pride"
+trial_base_survive = 0
+trophy_chance = 5
+survivor_chance = 0
+loot_mult = 1.6
+art_id = &"machine_iron_maiden"
+icon_id = &"icon_machine_iron_maiden"
+note = "Żelazna Panna · Grzech: Pycha (+50% łupu) · łup ×1.6 · koszt 0:30 / 75 Krwi / 15 Dusz / 3 Złomu, cykl 10 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

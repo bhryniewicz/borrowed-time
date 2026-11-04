@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clock_collar"
+machine_id = &"clock_collar"
+family = &"trial"
+tier = 2
+requires = Array[StringName]([&"key_chest"])
+requires_any = 0
+goal = {
+"kind": "family_victims",
+"victims": "schematics.goal_tier2_victims"
+}
+cost = {
+"currency": "schematics.cost.tier2.currency",
+"other_pct": "schematics.cost.tier2.other_pct",
+"sand_s": "schematics.cost.tier2.sand_s",
+"scrap": "schematics.cost.tier2.scrap",
+"crystals": "schematics.cost.tier2.crystals"
+}
+offerable = true
+pos = Vector2(6, 2)
+silhouette_id = &"silhouette_clock_collar"
+note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier2, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"

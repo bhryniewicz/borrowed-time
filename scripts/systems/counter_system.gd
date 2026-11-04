@@ -224,6 +224,7 @@ func to_json() -> Dictionary:
 			"why": String(can["why"]), "milestone": str(d.get("milestone", "")), "target": str(d.get("target", "")),
 			"offer": str(d.get("offer", "")), "effect": str((d.get("effect", {}) as Dictionary).get("type", "")),
 			"name_key": str(d.get("name_key", "")), "desc_key": str(d.get("desc_key", "")),
+			"desc_args": TextFmt.args(d.get("desc_args", {}), d) if d.get("desc_args", null) is Dictionary else {},
 			"say_key": str(d.get("say_key", "")), "icon_id": str(d.get("icon_id", "")),
 		}
 		items.append(row)

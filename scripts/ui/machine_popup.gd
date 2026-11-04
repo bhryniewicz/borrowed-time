@@ -3,6 +3,8 @@
 # (akcja `dismantle` z available_actions: zwrot z `preview.refund_scrap`, zablokowana → powód `WHY_*`).
 # M4: gniazdo kryształu (snapshot `crystal_slots`/`crystal`): kryształ w gnieździe + ostrzeżenie o rozbiórce albo
 # `EMPTY SLOT` i przyciski kryształów z zapasu (akcje `insert_crystal` dla tej Maszyny); tempo ≠ 1 (Szał) – `×1.5`.
+# M5: Gniazda 2/4, `SERIES n`, grzech Maszyny (`SIN · PRIDE`), reguła szczególna (`TextFmt.text(def, "rule_key")`),
+# Słój Krwi – `LIVE 40% · DIE 45% · BACKFIRE 15%` (`p_survive`, `p_die`, `p_backfire` ze snapshotu; D83, F9).
 # Esc / klik poza dymkiem zamyka (Piwnica). Nic nie liczy.
 class_name MachinePopup
 extends PanelContainer
@@ -39,13 +41,34 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(dot)
 	var fam_txt := "%s %s" % [tr("UI_FAMILY_%s" % fam.to_upper()), tr("UI_TIER_%d" % int(m.get("tier", 1)))]
-	var slots_txt := tr("UI_SLOTS_FMT").format({"n": def.slot_size if def != null else 1})
+	var slots_txt := SchemBits.slots_text(def.slot_size if def != null else 1)
 	row.add_child(UiBits.label("%s · %s" % [fam_txt, slots_txt], &"LabelLabel", Pal.BONE_SHADE))
 	col.add_child(row)
 	var cyc := UiBits.label(tr("UI_CYCLE_FMT").format({"s": _num(def.work_time_s if def != null else 0.0)}), &"LabelMuted")
 	col.add_child(cyc)
-	if m.has("p_survive"):
+	if m.has("p_backfire"):
+		var ps := float(m.get("p_survive", 0.0))
+		var pb := float(m["p_backfire"])
+		var pd := float(m.get("p_die", 0.0))
+		var jar := UiBits.label(tr("UI_JAR_FMT").format({"p": roundi(ps * 100.0), "d": roundi(pd * 100.0),
+			"b": roundi(pb * 100.0)}))
+		jar.autowrap_mode = TextServer.AUTOWRAP_WORD
+		jar.custom_minimum_size = Vector2(WIDTH - 32, 0)
+		col.add_child(jar)
+	elif m.has("p_survive"):
 		col.add_child(UiBits.label(tr("UI_TRIAL_FMT").format({"p": roundi(float(m["p_survive"]) * 100.0)})))
+	var tags: Array[String] = []
+	if int(m.get("series_size", 1)) > 1:
+		tags.append(tr("UI_SCHEM_SERIES_FMT").format({"n": int(m["series_size"])}))
+	if str(m.get("sin", "")) != "":
+		tags.append(tr("UI_SCHEM_SIN_FMT").format({"sin": tr("SIN_" + str(m["sin"]).to_upper())}))
+	if not tags.is_empty():
+		col.add_child(UiBits.label(" · ".join(tags), &"LabelLabel", Pal.BONE_SHADE))
+	if def != null and def.rule_key != "":
+		var rule := UiBits.label(TextFmt.text(def, "rule_key"), &"LabelBody")
+		rule.autowrap_mode = TextServer.AUTOWRAP_WORD
+		rule.custom_minimum_size = Vector2(WIDTH - 32, 0)
+		col.add_child(rule)
 	var last: Dictionary = m.get("last_loot", {})
 	if not last.is_empty():
 		var lr := UiBits.hbox(4)

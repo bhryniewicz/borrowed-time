@@ -1,8 +1,8 @@
 {
-  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect).",
+  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect). Kind 'machine_rule' (M5): reguła szczególna Maszyny – MachineDef.special_rule (id bez prefiksu), liczby w balance.json → resolve.*, kod ResolveSystem; nie do użycia w perkach/kartach.",
   "_schema": {
     "id": "string",
-    "kind": "stat_mod|instant|event_hook|flag|crystal",
+    "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule",
     "params": [],
     "status": "planned|implemented",
     "owner": "system",
@@ -46,7 +46,7 @@
       "status": "planned",
       "owner": "hourglass",
       "milestone": "M8",
-      "note": "Pośpiech ×2 przez 15 s, Klatka Wstydu −20% przez 10 s; skrót stat_mod{stat:sand_rate_mult, op:mult, duration_s} – może zostać aliasem"
+      "note": "Pośpiech ×2 przez 15 s, Klatka Wstydu −20% przez 10 s; skrót stat_mod{stat:sand_rate_mult, op:mult, duration_s} – może zostać aliasem · M5: Klatka Wstydu robi to regułą cage_slow (stat_mod sand_rate_mult mult 0.8 na 10 s, żeton slow_sand) – typ dla kart zostaje M8"
     },
     {
       "id": "stop_sand_timed",
@@ -287,10 +287,10 @@
         "tier",
         "family?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "schematic",
       "milestone": "M5",
-      "note": "Remembered Drawing: cel tier II wybranej rodziny spełniony na start (wybór rodziny w Drzewie Blizn – Meta, M5). Torn Corner = stat_mod schematic_goal_tier2_progress_add"
+      "note": "Remembered Drawing: cel tier II rodziny spełniony od startu życia (oba tier II rodziny – jeden licznik; S5: cel, nie schemat). family pominięte = wybór gracza Meta.perk_choices[<perk>] (akcja choose_perk_option między życiami), a bez wyboru – rodzina Maszyny startowej (M5 §7 ROBOCZE). EffectSystem.schematic_goals → SchematicSystem.start_life → schematic_goal_met {source: perk:<id>}. Torn Corner = stat_mod schematic_goal_tier2_progress_add (licznik rodziny Meta.last_life_top_family). Test: test_schematic_system.gd"
     },
     {
       "id": "add_years",
@@ -604,6 +604,61 @@
       "owner": "resolve",
       "milestone": "M4",
       "note": "Opal w Próbie: szansa na Ocalonego × value (przed survivor_chance_cap) · test_crystals.gd"
+    },
+    {
+      "id": "special_rule:wheel_streak",
+      "kind": "machine_rule",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M5",
+      "note": "Wielki Kołowrót: w grupie Serii każde kolejne zabójstwo + resolve.wheel_series_step do sumy premii łupu (2. +20%, 3. +40%). victim_died.series_bonus_pct · test_special_rules.gd, test_series.gd · ROBOCZE"
+    },
+    {
+      "id": "special_rule:cage_slow",
+      "kind": "machine_rule",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M5",
+      "note": "Klatka Wstydu: po cyklu stat_mod sand_rate_mult mult resolve.cage_slow_mult przez resolve.cage_slow_s (źródło machine:cage_of_shame – to samo źródło odświeża; żeton slow_sand, CHIP_SLOW_SAND) · test_special_rules.gd, test_series.gd · ROBOCZE"
+    },
+    {
+      "id": "special_rule:breath_survivor",
+      "kind": "machine_rule",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M5",
+      "note": "Komora Oddechu: szansa Ocalonego na każdą ocaloną ofiarę = resolve.breath_survivor_pts (+ survivor_chance_add, × mult, cap) · test_special_rules.gd, test_series.gd · ROBOCZE"
+    },
+    {
+      "id": "special_rule:coil_fixed",
+      "kind": "machine_rule",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M5",
+      "note": "Cewka Losu: role wg kolejności wejścia – 3 ofiary: ginie / żyje / rzut; 2: ginie / rzut (ROBOCZE); 1: rzut. trial_resolved.role, preview.role i p_survive wg roli (F9) · test_special_rules.gd, test_series.gd · ROBOCZE"
+    },
+    {
+      "id": "special_rule:jar_backfire",
+      "kind": "machine_rule",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "resolve",
+      "milestone": "M5",
+      "note": "Słój Krwi: jeden rzut randf(trials): < p przeżycie, < p + b odbicie (b = min(resolve.jar_backfire_pct/100, 1 − p)), reszta śmierć. Odbicie = śmierć z Krwią + −resolve.jar_backfire_s piasku z progiem curse_floor_s (jak Onyks, D83) → machine_backfired · test_special_rules.gd, test_series.gd · ROBOCZE"
     }
   ]
 }

@@ -31,7 +31,7 @@ kontrole:
   - {nazwa: BORROWED MINUTE NIE RATUJE RAZ, metryka: rescues_per_life, zakres: [1, 1],
      wariant: "perki=sand_reserve+longer_queue+fifth_slot+slow_grains+scrap_stash+ripe_sinners+borrowed_minute+quartz_seed+richer_damned+deep_reserve+careful_hands+clockwork_heart"}
   - {nazwa: ŻYCIE KRWAWEGO POZA 185–260 S (BEZ PERKÓW), metryka: life_length_s, bot: krwawy, wariant: "perki=-", zycie: 1,
-     zakres: [185, 260]}
+     zakres: [185, 260], opis: "M5 przed P-032: 155–159 s (próg 145); po P-032 (D83) 189–194 s – próg sprzed M5"}
   - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
   - {nazwa: NIESKOŃCZONE ŻYCIE, metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001], wymagana: false}
 cele: [life_length_s]

@@ -7,6 +7,9 @@ script = ExtResource("1")
 id = &"glass_walk"
 name_key = "MACHINE_GLASS_WALK_NAME"
 desc_key = "MACHINE_GLASS_WALK_DESC"
+desc_args = {
+"loot": ["@loot_mult", "mult"]
+}
 family = &"penance"
 tier = 1
 slot_size = 1

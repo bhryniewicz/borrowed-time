@@ -707,8 +707,30 @@ func _buy(id: String) -> void:
 		return
 	var a := _action(&"buy_perk", {"perk": id})
 	if a.is_empty() or not bool(a.get("enabled", false)):
+		_next_option(id)
 		return
 	GameAPI.decide({"id": "buy_perk", "params": {"perk": id}})
+
+
+## M5: wyryty perk z wyborem (Remembered Drawing – rodzina): klik przełącza na następną opcję
+## (`choose_perk_option`; kolejność opcji z akcji, bieżąca z `preview.current`).
+func _next_option(id: String) -> void:
+	var opts: Array = []
+	var cur := ""
+	for o: Dictionary in GameAPI.available_actions():
+		if o["id"] == &"choose_perk_option" and str(o["params"].get("perk", "")) == id:
+			opts.append(o)
+			cur = str((o.get("preview", {}) as Dictionary).get("current", cur))
+	if opts.is_empty():
+		return
+	var i := 0
+	for k in opts.size():
+		if str(opts[k]["params"]["option"]) == cur:
+			i = k
+	var nxt: Dictionary = opts[(i + 1) % opts.size()]
+	if bool(nxt.get("enabled", false)):
+		GameAPI.decide({"id": "choose_perk_option", "params": nxt["params"]})
+		_show_tip(id)
 
 
 func _action(id: StringName, params: Dictionary = {}) -> Dictionary:

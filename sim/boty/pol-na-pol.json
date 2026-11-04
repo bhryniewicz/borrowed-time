@@ -53,5 +53,48 @@
     "open_door",
     "careful_hands"
   ],
-  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13."
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13.",
+  "schematics": {
+    "buy": [
+      "sand_cage",
+      "glass_walk",
+      "iron_maiden",
+      "needle_chair"
+    ],
+    "build": [
+      "iron_maiden",
+      "needle_chair"
+    ],
+    "offer": [
+      "penance",
+      "verdict",
+      "trial"
+    ],
+    "make_room": true,
+    "build_reserve_sand_s": 30,
+    "buy_reserve_sand_s": 30,
+    "crystals": [
+      "quartz",
+      "garnet"
+    ]
+  },
+  "schematics_note": "M5 · polityka Stołu (BotBase.schematic_step + bot_strategy.schematic_policy): buy = kolejność schematów (z buy_reserve_sand_s 30 s = próg alarmu – zostaje piasek po zapłacie), build = sztuki tier II/III, offer = kolejność rodzin z oferty (pusta = odmowa), make_room = rozbiórka tier I pod Serię. Ekonomia: Złomowisko dopiero przy 10 ofiarach rodziny (scrapyard_at_victims). ROBOCZE – Analityk, strojenie M13.",
+  "economy": {
+    "scrapyard_at_victims": 10,
+    "discount_below_sand_s": 60,
+    "discount_blood_mult": 2,
+    "ransom": true,
+    "crystals_for_slots": true,
+    "insert": [
+      "quartz",
+      "garnet",
+      "onyx",
+      "opal"
+    ],
+    "keys": [
+      "workshop",
+      "slot",
+      "chapel"
+    ]
+  }
 }

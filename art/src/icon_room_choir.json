@@ -1,0 +1,34 @@
+{
+ "id": "icon_room_choir",
+ "out": "assets/sprites/rooms/icon_room_choir.png",
+ "note": "Chór (ławka z oparciem, świece) – ROOMS, mapa Zaplecza, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "..V....V....V...",
+   ".VBV..VBV..VBV..",
+   ".VbV..VbV..VbV..",
+   "VVVVVVVVVVVVVVV.",
+   "VBbbbbbbbbbbbFV.",
+   "VFffffffffffffV.",
+   "VVVVVVVVVVVVVVV.",
+   "VfV.VfV.VfV.VfV.",
+   "VfV.VfV.VfV.VfV.",
+   "VVVVVVVVVVVVVVVV",
+   "VBbbbbbbbbbbbbFV",
+   "VFfffffffffffffV",
+   "VVVVVVVVVVVVVVVV",
+   ".VDV........VDV.",
+   ".VDV........VDV.",
+   ".VVV........VVV."
+  ]
+ ]
+}

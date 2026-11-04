@@ -58,3 +58,22 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 | `sacrifice: [część]`, `sacrifice_below_sand_s` | Kaplica (gdy otwarta) w kolejności listy, gdy piasek < próg | `bot_strategy.gd` (Analityk) |
 
 Polityki pomiarowe M4 (scenariusze `m4/`): `domyslna` (DEFAULT_ECONOMY), `czas` = `{discount_below_sand_s: 60, discount_blood_mult: 2, ransom: true}` (obie waluty tylko na czas – porównanie stylów), `chciwy` = jak `czas`, ale `discount_blood_mult: 1`, `spam` = Upust zawsze, gdy stać (stres). Znane słabości DEFAULT_ECONOMY (Mechanik, informacyjnie): krwawy kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych 0,475), oba boty stawiają Złomowisko, choć w M4 Złom nie ma ujścia.
+
+## Stół kreślarski od M5 (`schematics`)
+
+`BotBase.schematic_step()` (Mechanik) – runner woła po `economy_step()`: oferta (`offer` = kolejność rodzin; pusta = `decline_offer`), zakup schematów (`buy` po kolei, gdy `enabled`; brak kryształu → kup z Lady wg `crystals` i od razu wydaj), budowa po jednej sztuce z `build` (z `build_reserve_sand_s`; `make_room` = rozbiórka najniższego tieru bezczynnej). Polityka = pole `schematics` profilu, a gdy go brak – `DEFAULT_SCHEMATICS` (`bloody`, `soulful`; kupują wszystko z listy, gdy tylko stać – także 2 schematy tier II naraz).
+
+Dodatki Analityka (`bot_strategy.gd`):
+
+| Klucz | Co robi |
+| --- | --- |
+| `schematics.buy_reserve_sand_s` | schemat z `buy` tylko, gdy po zapłacie zostaje tyle piasku (profile: 30 s = próg alarmu) |
+| `schematics.buy_from_s` | tier II+ dopiero od tej sekundy życia |
+| `schematics.max_tier` | najwyżej ten tier (kontrola „tylko tier I”: `{max_tier: 1, offer: []}`) |
+| `schematics_patch` / `economy_patch` (parametr bota) | klucze nakładane na politykę profilu – sweep jednego klucza dla wszystkich botów (`bot.schematics_patch: {…}`) |
+| `economy.scrapyard_at_victims: n` | Złomowisko dopiero przy n ofiarach którejś rodziny (`snapshot.schematics.progress`) – zamiast `scrapyard: true` od startu |
+| — | `_build` nie odbudowuje Maszyny rozebranej w tym życiu przez `make_room` (pętla rozbiórka ↔ budowa, 15 s piasku na obrót – znalezione 2026-11-03) |
+
+Profile M5 (2026-11-03): **krwawy** `buy [sand_cage, iron_maiden, great_wheel]`, `build [iron_maiden, great_wheel]`, oferta Wyrok → Próba → Pokuta; **duszny** `glass_walk, needle_chair, breath_chamber`; **pol-na-pol** `sand_cage, glass_walk, iron_maiden, needle_chair`; **proba** `clock_collar, coil_of_fate`; **ostrozny** tylko tier I, oferty odrzuca. Wszystkie: rezerwa 30 s, Złomowisko przy 10 ofiarach rodziny, `make_room`. Parametry z M5 §11 p. 7: `family_pref` = kolejność `offer`/`buy`, `take_offer_if` = `offer` (pusta = nigdy), `crystal_to_schematic_pref` = `crystals` (kryształ na schemat tylko, gdy jest jedynym brakiem).
+
+„Życie D7” (scenariusze `m5/`): konto-srednie + `hourglass.start_sand: 400` (z perkami 490 s startu → życie 10–13 min ≈ D7 życie 10) – do pomiaru cen przy długości życia z celu, dopóki krzywa życia jest poniżej D7.

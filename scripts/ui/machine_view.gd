@@ -7,6 +7,9 @@
 # (+ `_reduced` przy Settings.blood_mode == reduced), klatka wyniku = `hit_frame` (hit-stop tylko wizualny).
 # M4: kryształ w gnieździe na bryle (makieta ScreenCellar: ikona ×2 przy prawej krawędzi, 35% wysokości) z błyskiem
 # `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0).
+# M5: Seria – dymek `2/3 · WAITING 0:05` (`victims_count`/`series_size`/`series_wait_left_s`, stan `occupied`),
+# ikona grzechu Maszyny na płycie (`sin`, ×1 w lewym dolnym rogu), odbicie Słoja (`machine_backfired`): taśma
+# `backfire`(`_reduced`) + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -46,6 +49,11 @@ var _mode := &""
 var _crystal: TextureRect
 var _crystal_anim := UiAnim.new()
 var _crystal_id := ""
+var _series: PanelContainer
+var _series_l: Label
+var _sin: TextureRect
+var _sin_id := ""
+var _back_t := 0.0
 
 
 func _ready() -> void:
@@ -90,6 +98,16 @@ func _ready() -> void:
 	_hint.visible = false
 	_hint.resized.connect(_layout_bubbles)
 	add_child(_hint)
+	_series = UiBits.panel(&"PanelPull")
+	_series_l = UiBits.label("", &"LabelDark")
+	_series.add_child(_series_l)
+	_series.visible = false
+	_series.resized.connect(_layout_bubbles)
+	add_child(_series)
+	_sin = TextureRect.new()
+	_sin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sin.visible = false
+	add_child(_sin)
 	_pop = UiBits.hbox(4)
 	_pop.visible = false
 	add_child(_pop)
@@ -123,7 +141,50 @@ func sync(m: Dictionary) -> void:
 		if pulsing:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
 	_sync_crystal(str(m.get("crystal", "")))
+	_sync_series(m, state)
+	_sync_sin(str(m.get("sin", "")))
 	_apply_visual(false)
+
+
+## Seria czeka na komplet: `2/3 · WAITING 0:05` (tylko `occupied` przy series_size > 1).
+func _sync_series(m: Dictionary, state: String) -> void:
+	var size_n := int(m.get("series_size", 1))
+	var on := size_n > 1 and state == "occupied"
+	if on:
+		_series_l.text = tr("UI_SERIES_WAIT_FMT").format({"n": int(m.get("victims_count", 0)), "size": size_n,
+			"t": RoomBits.mmss(float(m.get("series_wait_left_s", 0.0)))})
+	if on != _series.visible:
+		_series.visible = on
+		_layout_bubbles()
+
+
+func _sync_sin(id: String) -> void:
+	if id == _sin_id:
+		return
+	_sin_id = id
+	_sin.visible = id != ""
+	if id != "":
+		UiAssets.set_sprite(_sin, StringName("icon_sin_" + id), 1)
+		_sin.position = Vector2(4, SIZE.y - _sin.size.y - 4)
+
+
+## Odbicie Słoja Krwi: taśma `backfire` (z `_reduced`) i `−m:ss` `alarm` nad Maszyną.
+func show_backfire(removed_s: float) -> void:
+	UiBits.clear(_pop)
+	var l := UiBits.label("-%s" % RoomBits.mmss(removed_s), &"LabelTitle", Pal.ALARM)
+	l.add_theme_constant_override(&"shadow_offset_x", 2)
+	l.add_theme_constant_override(&"shadow_offset_y", 2)
+	_pop.add_child(UiBits.icon(&"ui_hourglass_small", 1))
+	_pop.add_child(l)
+	_pop.reset_size()
+	_pop.visible = true
+	_pop_t = float(DB.balance.get_value("ui.loot_pop_s", 0.0))
+	_place_pop(0)
+	if Settings.reduce_motion:
+		return
+	var anim := &"backfire" if Settings.blood_mode == &"full" else &"backfire_reduced"
+	if _anim.play(StringName("%s_%s" % [art, anim]), anim):
+		_back_t = float(_anim.frame_count()) / 4.0
 
 
 ## Kryształ w gnieździe: sprite `crystal_<id>_32` (×2) + błysk `crystal_glint_<id>`; brak → ukryty.
@@ -158,9 +219,17 @@ func set_target(preview: Dictionary) -> void:
 		var cur := "souls" if fam == "penance" else "blood"
 		row.add_child(UiBits.currency_icon(cur, true))
 		row.add_child(UiBits.label(tr("UI_NOTHING_HERE"), &"LabelDark"))
+	elif preview.has("p_backfire"):  # Słój Krwi: przeżycie / śmierć / odbicie (liczby z preview – F9)
+		row.add_child(UiBits.label(tr("UI_JAR_ODDS_FMT").format({
+			"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0),
+			"d": roundi(float(preview.get("p_die", 0.0)) * 100.0),
+			"b": roundi(float(preview["p_backfire"]) * 100.0)}), &"LabelDark"))
 	elif fam == "trial":
 		row.add_child(UiBits.label(tr("UI_TRIAL_ODDS_FMT").format(
 			{"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0)}), &"LabelDark"))
+	if float(preview.get("series_bonus_pct", 0.0)) > 0.0:  # Kołowrót: ułamek z ResolveSystem → procent
+		row.add_child(UiBits.label("+%d%%" % roundi(float(preview["series_bonus_pct"]) * 100.0), &"LabelDark",
+			Pal.SCAB))
 	for cur in ["blood", "souls"]:
 		if not bool(preview.get("nothing", false)) and preview.has(cur):
 			row.add_child(UiBits.currency_icon(cur))
@@ -208,6 +277,10 @@ func base_point() -> Vector2:
 
 
 func _process(delta: float) -> void:
+	if _back_t > 0.0:
+		_back_t -= delta
+		if _back_t <= 0.0:
+			_apply_visual(true)
 	if _hit_t > 0.0:
 		_hit_t -= delta
 		if _hit_t <= 0.0:
@@ -228,7 +301,7 @@ func _place_pop(rise: int) -> void:
 
 ## Animacja wg stanu i trybu krwi: active → `work`(`_reduced`), inaczej `idle`(`_reduced`) albo sprite statyczny.
 func _apply_visual(force: bool) -> void:
-	if _hit_t > 0.0:
+	if _hit_t > 0.0 or _back_t > 0.0:
 		return
 	var reduced := Settings.blood_mode != &"full"
 	var active := str(machine.get("state", "idle")) == "active"
@@ -253,9 +326,11 @@ func _bubble(text: String) -> PanelContainer:
 
 
 func _layout_bubbles() -> void:
-	for p: Control in [_pull, _hint]:
+	for p: Control in [_pull, _hint, _series]:
 		if p != null:
 			p.position = Vector2(roundf((SIZE.x - p.size.x) * 0.5), PULL_Y - maxf(0.0, p.size.y - 30.0))
+	if _series != null and _pull != null and _series.visible and _pull.visible:
+		_series.position.y = _pull.position.y + PULL_Y
 
 
 func _gui_input(e: InputEvent) -> void:

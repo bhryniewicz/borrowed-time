@@ -1,0 +1,26 @@
+# M5 · Złom w cenach tier II/III (D14d 3/6/10) i Złom na starcie (P-024 / D66c: 0 vs 6) – w „życiu D7” (konto-srednie,
+# start_sand 400), gdzie boty kupują i budują tier II. Konto-srednie ma Scrap Stash (+6 Złomu na start) – warianty
+# „-stash” zdejmują perk (perks_owned bez scrap_stash). Q-094 (a): scrap_wait_share ≤ 0,25.
+nazwa: m5-zlom
+hipoteza: "Złom 3/6/10 nie blokuje (scrap_wait_share ≈ 0); dopiero ×2 (6/12/20) zaczyna czekać; Złom na starcie 6 zastępuje Złomowisko przy pierwszym tier II"
+kryterium: "scrap_wait_share ≤ 0,25 (D14d); tier2_built_at_s nie później niż +60 s wobec bazy"
+typ: sweep
+warianty:
+  - {_etykieta: zlom-3-6-10-baza, hourglass.start_sand: 400}
+  - {_etykieta: zlom-0, hourglass.start_sand: 400, machines/iron_maiden.cost_scrap: 0, machines/needle_chair.cost_scrap: 0, machines/clock_collar.cost_scrap: 0, machines/acid_vat.cost_scrap: 0, machines/cage_of_shame.cost_scrap: 0, machines/blood_jar.cost_scrap: 0, machines/great_wheel.cost_scrap: 0, machines/breath_chamber.cost_scrap: 0, machines/coil_of_fate.cost_scrap: 0}
+  - {_etykieta: zlom-x2-6-12-20, hourglass.start_sand: 400, machines/iron_maiden.cost_scrap: 6, machines/needle_chair.cost_scrap: 6, machines/clock_collar.cost_scrap: 6, machines/acid_vat.cost_scrap: 12, machines/cage_of_shame.cost_scrap: 12, machines/blood_jar.cost_scrap: 12, machines/great_wheel.cost_scrap: 20, machines/breath_chamber.cost_scrap: 20, machines/coil_of_fate.cost_scrap: 20}
+  - {_etykieta: zlom-x3-9-18-30, hourglass.start_sand: 400, machines/iron_maiden.cost_scrap: 9, machines/needle_chair.cost_scrap: 9, machines/clock_collar.cost_scrap: 9, machines/acid_vat.cost_scrap: 18, machines/cage_of_shame.cost_scrap: 18, machines/blood_jar.cost_scrap: 18, machines/great_wheel.cost_scrap: 30, machines/breath_chamber.cost_scrap: 30, machines/coil_of_fate.cost_scrap: 30}
+  - {_etykieta: bez-zlomowiska, hourglass.start_sand: 400, bot.economy_patch: {scrapyard_at_victims: 100000}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, tier2_built_at_s, tier2_bought_buy, tier3_bought, tier3_built, scrap_wait_s,
+          scrap_wait_share, scrap_produced, scrap_spent, scrapyard_built_at_s, blood_total, tier23_sand_s, scars_per_life,
+          actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

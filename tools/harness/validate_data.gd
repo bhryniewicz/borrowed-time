@@ -102,3 +102,7 @@ func _check_db() -> void:
 	for msg in problems:
 		_out("ERROR", "DB.validate: %s" % String(msg))
 	_out("INFO", "DB.validate(): %d błędów" % problems.size())
+	# Q-095: liczby wpisane na sztywno w opisach (ostrzeżenie, nie błąd).
+	if db.has_method("desc_warnings"):
+		for w in db.call("desc_warnings"):
+			_out("WARN", "DB.desc_warnings: %s" % String(w).trim_prefix("UWAGA:").strip_edges())

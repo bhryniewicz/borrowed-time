@@ -33,8 +33,16 @@ const KIND_CRYSTAL: StringName = &"crystal"
 const KIND_BACKROOM: StringName = &"backroom"
 const SCREEN_COUNTER: StringName = &"counter"
 const SCREEN_BACKROOM: StringName = &"backroom"
+## M5: Stol kreslarski i oferta schematu (pauzy drafting / offer – mechaniki/01 §2.2). Akcje kind schematic widza boty.
+const KIND_SCHEMATIC: StringName = &"schematic"
+const SCREEN_DRAFTING: StringName = &"drafting"
+const SCREEN_OFFER: StringName = &"offer"
+const WHY_NOT_YET: StringName = &"not_yet"
+const WHY_NO_CHOICE: StringName = &"no_choice"
+const WHY_CHOSEN: StringName = &"chosen"
 ## Ekrany zycia z pauza (akcja open_* robi push_pause, close_screen – pop_pause). Zaplecze i pomieszczenia: bez pauzy.
-const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter"]
+## M5: + drafting (Krag I–II; Krag III – M9), offer.
+const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter", &"drafting", &"offer"]
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
@@ -148,9 +156,11 @@ func available_actions() -> Array[Dictionary]:
 		debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
 	out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
 	out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
+	out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
 	if alive and Run.machines != null:
 		_floor_actions(out)
 		_m4_actions(out)
+		_schematic_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -170,6 +180,7 @@ func _between_actions(out: Array[Dictionary]) -> void:
 		"ACTION_RESET_TREE")
 	reset["preview"] = {"count": Meta.perks_owned.size(), "refund": ScarTreeSystem.refund_total()}
 	out.append(reset)
+	_perk_option_actions(out)
 	for def in ScarTreeSystem.all_defs():
 		var can := ScarTreeSystem.can_buy(def.id)
 		var a := _action(&"buy_perk", KIND_META, {"perk": String(def.id)}, {"scars": ScarTreeSystem.price(def.id)},
@@ -193,8 +204,14 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 		var can := Run.machines.can_build(md.id)
 		var a := _action(&"build_machine", KIND_BUILD, {"machine": String(md.id)}, Run.machines.build_cost(md),
 			bool(can["ok"]), can["why"], "ACTION_BUILD_MACHINE")
+		var built := 0
+		for inst in Run.machines.instances:
+			if inst.def_id == md.id:
+				built += 1
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
-			"work_time_s": md.work_time_s}
+			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": md.crystal_slots,
+			"rule": String(md.special_rule), "sin": String(md.sin_id), "built": built,
+			"desc_args": TextFmt.args(md.desc_args, md)}
 		out.append(a)
 	for m in Run.machines.instances:
 		var cd := Run.machines.can_dismantle(m.id)
@@ -281,6 +298,73 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			var cdef := DB.crystal(cid) as CrystalDef
 			ai["preview"] = {"family": String(m2.family), "effects": cdef.effects_json(m2.family)}
 			out.append(ai)
+
+
+## M5: Stol kreslarski (open_drafting – ekran z pauza; buy_schematic per wezel, takze zamkniete – tooltip/why),
+## oferta demona (open_offer – ekran z pauza; pick_offer per karta, decline_offer, reroll_offer – NOT YET do M9).
+## buy_schematic i pick_offer nie wymagaja otwartego ekranu (boty go nie otwieraja).
+func _schematic_actions(out: Array[Dictionary]) -> void:
+	var sch := Run.schematics
+	var open := Run.screen() != &""
+	out.append(_action(&"open_drafting", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
+		"ACTION_OPEN_DRAFTING"))
+	for d in SchematicSystem.all_defs():
+		var can := sch.can_buy(d.id)
+		var a := _action(&"buy_schematic", KIND_SCHEMATIC, {"schematic": String(d.id)}, sch.price(d.id),
+			bool(can["ok"]), can["why"], "ACTION_BUY_SCHEMATIC")
+		a["preview"] = sch.node_json(d)
+		var need := int(sch.price(d.id)["crystals"])
+		if need > 0:
+			(a["preview"] as Dictionary)["crystals_auto"] = sch.choose_crystals(need).map(
+				func(c: StringName) -> String: return String(c))
+		out.append(a)
+	var has := sch.has_offer()
+	var why_offer: StringName = &"" if has else SchematicSystem.WHY_NO_OFFER
+	var can_open := has and not open
+	out.append(_action(&"open_offer", KIND_SCREEN, {}, {}, can_open,
+		&"" if can_open else (why_offer if not has else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER"))
+	for card: Variant in sch.offer_cards():
+		var cd: Dictionary = card
+		var ap := _action(&"pick_offer", KIND_SCHEMATIC, {"schematic": cd["id"]},
+			{} if bool(cd["free"]) else cd["price"], true, &"", "ACTION_PICK_OFFER")
+		ap["preview"] = cd
+		out.append(ap)
+	out.append(_action(&"decline_offer", KIND_SCHEMATIC, {}, {}, has, why_offer, "ACTION_DECLINE_OFFER"))
+	out.append(_action(&"reroll_offer", KIND_SCHEMATIC, {},
+		{"years": int(DB.balance.get_value("schematics.reroll_years", 0))}, false,
+		WHY_NOT_YET if has else why_offer, "ACTION_REROLL_OFFER"))
+
+
+## M5, miedzy zyciami: wybor opcji perka (Remembered Drawing – rodzina, gdy efekt schematic_goal_met bez family).
+## Jedna akcja na opcje; wybrana – disabled (chosen). Perk musi byc wyryty.
+func _perk_option_actions(out: Array[Dictionary]) -> void:
+	for def in ScarTreeSystem.all_defs():
+		var opts := perk_options(def)
+		if opts.is_empty():
+			continue
+		var owned := Meta.perks_owned.has(def.id)
+		var cur := str(Meta.perk_choices.get(String(def.id), ""))
+		for o in opts:
+			var why: StringName = &""
+			if not owned:
+				why = WHY_NO_CHOICE
+			elif cur == o:
+				why = WHY_CHOSEN
+			var a := _action(&"choose_perk_option", KIND_META, {"perk": String(def.id), "option": o}, {}, why == &"",
+				why, "ACTION_CHOOSE_PERK_OPTION")
+			a["preview"] = {"current": cur if cur != "" else String(SchematicSystem.perk_family_choice(def.id))}
+			out.append(a)
+
+
+## Opcje wyboru perka: efekt schematic_goal_met bez pola family → rodziny (M5). Pusta = perk bez wyboru.
+static func perk_options(def: PerkDef) -> Array[String]:
+	var out: Array[String] = []
+	for e in def.effects:
+		if str(e.get("type", "")) == "schematic_goal_met" and str(e.get("family", "")) == "":
+			for f in SchematicSystem.FAMILIES:
+				out.append(String(f))
+			break
+	return out
 
 
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
@@ -374,6 +458,33 @@ func decide(action: Dictionary) -> Dictionary:
 			for res: Resource in DB.all(&"crystals"):
 				Run.add_crystal(res.get(&"id"), 1, &"debug")
 			result = {"crystals": Run.crystals.duplicate()}
+		&"debug_buy_schematics":
+			for d in SchematicSystem.all_defs():
+				if not d.legendary:
+					Run.schematics.grant(d.id, SchematicSystem.SOURCE_DEBUG)
+			result = {"bought": Run.schematics.bought.size()}
+		&"open_drafting":
+			result = _open_screen(SCREEN_DRAFTING, "")
+		&"open_offer":
+			result = _open_screen(SCREEN_OFFER, "")
+		&"buy_schematic":
+			var chosen: Variant = params.get("crystals", [])
+			result = Run.schematics.buy(StringName(str(listed["params"]["schematic"])),
+				chosen if chosen is Array else [])
+			if result.is_empty():
+				return {"ok": false, "reason": String(SchematicSystem.WHY_BAD_CRYSTALS), "result": {}}
+		&"pick_offer":
+			result = Run.schematics.pick_offer(StringName(str(listed["params"]["schematic"])))
+			_close_offer_screen()
+		&"decline_offer":
+			Run.schematics.decline_offer()
+			_close_offer_screen()
+		&"choose_perk_option":
+			var perk_id := str(listed["params"]["perk"])
+			Meta.perk_choices[perk_id] = str(listed["params"]["option"])
+			Save.save_meta()
+			EventBus.emit(&"perk_option_chosen", {"perk": perk_id, "option": Meta.perk_choices[perk_id]})
+			result = {"perk": perk_id, "option": Meta.perk_choices[perk_id]}
 		&"build_machine":
 			var m := Run.machines.build(StringName(str(listed["params"]["machine"])))
 			result = {"machine": m.id if m != null else -1}
@@ -382,6 +493,14 @@ func decide(action: Dictionary) -> Dictionary:
 		&"place_victim":
 			result = _place_victim(int(listed["params"]["victim"]), int(listed["params"]["machine"]))
 	return {"ok": true, "reason": "", "result": result}
+
+
+## Po wyborze/odmowie oferty: zamyka ekran oferty, gdy jest na wierzchu (pop_pause offer).
+func _close_offer_screen() -> void:
+	if Run.screen() == SCREEN_OFFER:
+		Run.screens.pop_back()
+		Hourglass.pop_pause(SCREEN_OFFER)
+		EventBus.emit(&"screen_closed", {"id": String(SCREEN_OFFER)})
 
 
 ## Otwiera ekran zycia (stos Run.screens): pauza tylko dla PAUSING_SCREENS (build, counter) -> screen_opened.
@@ -442,6 +561,8 @@ func _settle() -> Dictionary:
 		"perks": Meta.perks_owned.map(func(p: StringName) -> String: return String(p)),
 	}
 	_settle_m4(summary)
+	if Run.schematics != null:
+		Run.schematics.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

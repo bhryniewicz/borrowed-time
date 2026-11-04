@@ -49,6 +49,9 @@ func show_node(node: Dictionary, scars: int, branch_of: Dictionary) -> void:
 		nb.add_child(_upper(tr("UI_NOT_YET_IN_GAME") + ("" if ms == "" else " · " + ms), Pal.FLESH))
 		nb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		body.add_child(nb)
+	var opt := _option_line(str(node.get("perk", node.get("id", ""))))
+	if opt != null:
+		body.add_child(opt)
 	var req: Array = node.get("requires", [])
 	if not req.is_empty():
 		body.add_child(_requires(node, branch, req))
@@ -255,6 +258,23 @@ func _action(node: Dictionary, branch: StringName, req: Array, scars: int, is_ro
 	if kind == "go":
 		v.add_child(_rect(Pal.SCAB, Vector2(0, 4)))
 	return v
+
+
+## M5: perk z wyborem opcji (Remembered Drawing): `FAMILY · VERDICT` + `CLICK TO CHANGE` (gdy wyryty) –
+## akcje `choose_perk_option` (bieżąca w `preview.current`).
+func _option_line(perk: String) -> Control:
+	var cur := ""
+	var can := false
+	for o: Dictionary in GameAPI.available_actions():
+		if o["id"] == &"choose_perk_option" and str(o["params"].get("perk", "")) == perk:
+			cur = str((o.get("preview", {}) as Dictionary).get("current", cur))
+			can = can or bool(o.get("enabled", false))
+	if cur == "":
+		return null
+	var t := tr("UI_PERK_OPTION_FMT").format({"family": tr("UI_FAMILY_%s" % cur.to_upper())})
+	if can:
+		t += " · " + tr("UI_PERK_OPTION_CHANGE")
+	return _section(tr("UI_PERK_OPTION"), _upper(t, Pal.BONE, TEXT_W))
 
 
 func _section(title: String, content: Control, title_color: Color = Pal.FLESH) -> Control:

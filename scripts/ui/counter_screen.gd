@@ -265,7 +265,8 @@ func _build_offer() -> void:
 	hd.add_child(name_l)
 	hd.add_child(UiBits.label(tr(CATS.get(str(it.get("effect", "")), "UI_CAT_TIME")), &"LabelMuted"))
 	col.add_child(hd)
-	col.add_child(_wrap(UiBits.label(tr(str(it.get("desc_key", ""))), &"LabelBody")))
+	var desc := tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {}))
+	col.add_child(_wrap(UiBits.label(desc, &"LabelBody")))
 	var state := _state_line(it)
 	if state != "":
 		col.add_child(UiBits.label(state, &"LabelMuted"))

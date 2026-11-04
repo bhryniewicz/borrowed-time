@@ -7,6 +7,9 @@ script = ExtResource("1")
 id = &"sand_cage"
 name_key = "MACHINE_SAND_CAGE_NAME"
 desc_key = "MACHINE_SAND_CAGE_DESC"
+desc_args = {
+"loot": ["@loot_mult", "mult"]
+}
 family = &"verdict"
 tier = 1
 slot_size = 1

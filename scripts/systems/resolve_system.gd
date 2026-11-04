@@ -6,7 +6,13 @@
 # M4: krysztaly (mechaniki/04 §2.3) – Kwarc (Proba +pkt, Pokuta +s piasku), Granat (+% do sumy premii; Proba druga
 # waluta), Onyks (Wyrok ×3 / odbicie; Proba – lepszy z rzutow), Opal (Wyrok +Dusze; Pokuta/Proba – Ocalony).
 # Losowanie krysztalow: strumien Rng "crystals". Wartosci: CrystalDef → balance.json → crystals.
-# Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1. Instancja: Run.resolve.
+# M5 reguly szczegolne (MachineDef.special_rule, liczby balance.json → resolve.*): wheel_streak (kolejne zabojstwo
+# w grupie Serii + wheel_series_step do sumy premii), cage_slow (po cyklu piasek × cage_slow_mult przez cage_slow_s –
+# stat sand_rate_mult, zrodlo machine:<def>, to samo zrodlo odswieza), breath_survivor (szansa Ocalonego
+# breath_survivor_pts na ofiare), coil_fixed (role wg kolejnosci wejscia: 3 → ginie/zyje/los, 2 → ginie/los,
+# 1 → los), jar_backfire (3 wyniki: przezycie p, odbicie b = min(jar_backfire_pct, 1 − p), smierc reszta; odbicie =
+# smierc z normalna Krwia + −jar_backfire_s piasku z progiem curse_floor_s – jak Onyks, D83). Wszystko strumien trials.
+# Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9. Instancja: Run.resolve.
 class_name ResolveSystem
 extends RefCounted
 
@@ -17,11 +23,23 @@ const CRYSTALS: StringName = &"crystals"
 const EPS := 0.000001
 const PCT := 100.0
 const REASON_WRONG_CURRENCY: StringName = &"wrong_currency"
+const RULE_WHEEL: StringName = &"wheel_streak"
+const RULE_CAGE: StringName = &"cage_slow"
+const RULE_BREATH: StringName = &"breath_survivor"
+const RULE_COIL: StringName = &"coil_fixed"
+const RULE_JAR: StringName = &"jar_backfire"
+const ROLE_DIE: StringName = &"die"
+const ROLE_LIVE: StringName = &"live"
+const ROLE_ROLL: StringName = &"roll"
+## Role Cewki Losu wg liczby ofiar w grupie (M5 §7 p. 8; dla 2 – ROBOCZE).
+const COIL_ROLES := {1: [&"roll"], 2: [&"die", &"roll"], 3: [&"die", &"live", &"roll"]}
 
 var effects: EffectSystem
 var streak: StreakSystem
 var profile: RunProfile
 var survivors: SurvivorSystem
+## M5: kontekst biezacej ofiary w grupie (series_index, series_size, rule) – dopisywany do payloadu victim_died/spared.
+var _ctx: Dictionary = {}
 
 
 func _init(effect_system: EffectSystem, streak_system: StreakSystem, run_profile: RunProfile,
@@ -105,7 +123,39 @@ func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictio
 			out["souls"] = _souls(m, def, v, tm, match_sin)
 			out["p_survive"] = trial_chance(m, v)
 			out["nothing"] = false
+	# M5: Seria – pozycja nowej ofiary w grupie; Cewka – rola i szansa wg roli; Sloj – trzy wyniki (F9).
+	var idx := m.victims.size()
+	out["series_index"] = idx
+	out["series_size"] = def.series_size
+	out["rule"] = String(def.special_rule)
+	if def.special_rule == RULE_COIL:
+		var role := coil_role(idx, def.series_size)
+		out["role"] = String(role)
+		out["p_survive"] = 0.0 if role == ROLE_DIE else (1.0 if role == ROLE_LIVE else float(out["p_survive"]))
+	elif def.special_rule == RULE_JAR:
+		var pb := jar_backfire_p(float(out["p_survive"]))
+		out["p_backfire"] = pb
+		out["p_die"] = die_p(float(out["p_survive"]), pb)
+	elif def.special_rule == RULE_WHEEL:
+		out["series_bonus_pct"] = float(DB.balance.get_value("resolve.wheel_series_step", 0.0)) * idx
 	return out
+
+
+## Rola Cewki Losu dla ofiary na pozycji idx przy grupie wielkosci n (role wg COIL_ROLES[n]; n > 3 – jak 3).
+static func coil_role(idx: int, n: int) -> StringName:
+	var roles: Array = COIL_ROLES.get(clampi(n, 1, COIL_ROLES.size()), [ROLE_ROLL])
+	return roles[clampi(idx, 0, roles.size() - 1)]
+
+
+## Szansa odbicia Sloja Krwi przy szansie przezycia p: min(jar_backfire_pct / 100, 1 − p).
+func jar_backfire_p(p: float) -> float:
+	return clampf(float(DB.balance.get_value("resolve.jar_backfire_pct", 0.0)) / PCT, 0.0, maxf(0.0, 1.0 - p))
+
+
+## Szansa smierci przy trzech wynikach (Sloj Krwi): reszta do 1 po przezyciu p i odbiciu pb.
+## Jedno zrodlo dla preview, trial_resolved i MachineSystem.to_json (Q-112).
+static func die_p(p: float, pb: float) -> float:
+	return maxf(0.0, 1.0 - p - pb)
 
 
 ## Rozstrzyga wszystkie ofiary w Maszynie (M2: jedna). Zwraca liste wynikow (typy JSON) i ustawia m.last_loot.
@@ -113,40 +163,102 @@ func resolve(m: MachineSystem.MachineInst) -> Array:
 	var def := DB.machine(m.def_id) as MachineDef
 	var outcomes: Array = []
 	var loot := {"blood": 0, "souls": 0}
-	for v: VictimSystem.VictimInst in m.victims:
-		var o := _resolve_one(m, def, v)
+	var n := m.victims.size()
+	var kills := 0
+	for i in n:
+		var v: VictimSystem.VictimInst = m.victims[i]
+		var o := _resolve_one(m, def, v, i, n, kills)
+		if str(o.get("outcome", "")) == "died":
+			kills += 1
 		outcomes.append(o)
 		loot["blood"] = int(loot["blood"]) + int(o.get("blood", 0)) + int(o.get("crystal_blood", 0))
 		loot["souls"] = int(loot["souls"]) + int(o.get("souls", 0)) + int(o.get("crystal_souls", 0))
 	m.last_loot = loot
+	if def.special_rule == RULE_CAGE:
+		_cage_slow(def)
 	return outcomes
 
 
-func _resolve_one(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst) -> Dictionary:
+## idx = pozycja w grupie (kolejnosc wejscia), n = wielkosc grupy, kills = zabojstwa wczesniej w tej grupie.
+func _resolve_one(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, idx: int = 0,
+		n: int = 1, kills: int = 0) -> Dictionary:
 	var match_sin := sin_match(def, v)
+	var extra := float(DB.balance.get_value("resolve.wheel_series_step", 0.0)) * kills \
+		if def.special_rule == RULE_WHEEL else 0.0
+	_ctx = {"series_index": idx, "series_size": n, "rule": String(def.special_rule)}
+	var o := {}
 	match def.family:
 		&"verdict":
-			return _kill(m, def, v, 1.0, match_sin, false)
+			o = _kill(m, def, v, 1.0, match_sin, false, extra)
 		&"penance":
-			return _spare(m, def, v, 1.0, match_sin, false)
+			o = _spare(m, def, v, 1.0, match_sin, false)
 		&"trial":
-			var p := trial_chance(m, v)
-			var survived := Rng.roll(TRIALS, p)
-			EventBus.emit(&"trial_resolved", {
-				"machine": m.id, "def": String(def.id), "victim": v.id, "weight": String(v.weight_id),
-				"sin": String(v.sin_id), "p_survive": p, "survived": survived, "sin_match": match_sin,
-				"crystal": String(m.crystal),
-			})
-			var tm := effects.stat(&"trial_loot_mult")
-			return _spare(m, def, v, tm, match_sin, true) if survived else _kill(m, def, v, tm, match_sin, true)
-	return {}
+			o = _trial(m, def, v, match_sin, idx, n, extra)
+	_ctx = {}
+	return o
+
+
+## Proba (M2) + Cewka Losu (role) i Sloj Krwi (trzy wyniki) – M5. Jeden rzut strumienia trials (role stale – bez rzutu).
+func _trial(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, match_sin: bool, idx: int,
+		n: int, extra: float) -> Dictionary:
+	var p := trial_chance(m, v)
+	var role := coil_role(idx, n) if def.special_rule == RULE_COIL else ROLE_ROLL
+	var pb := jar_backfire_p(p) if def.special_rule == RULE_JAR else 0.0
+	var survived := false
+	var backfire := false
+	match role:
+		ROLE_DIE:
+			p = 0.0
+		ROLE_LIVE:
+			p = 1.0
+			survived = true
+		_:
+			var r := Rng.randf(TRIALS)
+			survived = r < p
+			backfire = not survived and r < p + pb
+	var outcome := "survived" if survived else ("backfire" if backfire else "died")
+	EventBus.emit(&"trial_resolved", {
+		"machine": m.id, "def": String(def.id), "victim": v.id, "weight": String(v.weight_id),
+		"sin": String(v.sin_id), "p_survive": p, "survived": survived, "sin_match": match_sin,
+		"crystal": String(m.crystal), "outcome": outcome, "p_backfire": pb,
+		"p_die": die_p(p, pb), "role": String(role), "rule": String(def.special_rule),
+	})
+	var tm := effects.stat(&"trial_loot_mult")
+	if survived:
+		return _spare(m, def, v, tm, match_sin, true)
+	var o := _kill(m, def, v, tm, match_sin, true, extra)
+	if backfire:
+		_jar_backfire(m, def, v, o)
+	return o
+
+
+## Odbicie Sloja Krwi: −jar_backfire_s piasku (prog curse_floor_s – nie zabija, jak Onyks D83) -> machine_backfired.
+func _jar_backfire(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, o: Dictionary) -> void:
+	var taken := Hourglass.remove_sand(
+		DB.balance.s_to_ticks(float(DB.balance.get_value("resolve.jar_backfire_s", 0.0))),
+		StringName("machine:%s" % def.id), DB.balance.s_to_ticks(effects.stat(&"curse_floor_s")))
+	var removed := DB.balance.ticks_to_s(taken)
+	o["backfire"] = true
+	o["backfire_s"] = float(o.get("backfire_s", 0.0)) + removed
+	EventBus.emit(&"machine_backfired", {
+		"machine": m.id, "def": String(def.id), "victim": v.id, "removed_s": removed, "sand_s": Hourglass.sand_s(),
+		"rule": String(RULE_JAR),
+	})
+
+
+## Klatka Wstydu: piasek × cage_slow_mult przez cage_slow_s (zeton SLOW SAND; to samo zrodlo odswieza – E6).
+func _cage_slow(def: MachineDef) -> void:
+	effects.add_mod(&"sand_rate_mult", &"mult", float(DB.balance.get_value("resolve.cage_slow_mult", 1.0)),
+		StringName("machine:%s" % def.id),
+		DB.balance.s_to_ticks(float(DB.balance.get_value("resolve.cage_slow_s", 0.0))),
+		{"id": "slow_sand", "label_key": "CHIP_SLOW_SAND", "icon_id": "chip_slow_sand", "kind": "good"})
 
 
 func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, fam_mult: float,
-		match_sin: bool, trial: bool) -> Dictionary:
+		match_sin: bool, trial: bool, extra_pct: float = 0.0) -> Dictionary:
 	var level := streak.level
 	var nothing := v.only == &"souls"
-	var blood := 0 if nothing else _blood(m, def, v, fam_mult, match_sin)
+	var blood := 0 if nothing else _blood(m, def, v, fam_mult, match_sin, extra_pct)
 	# Onyks w Wyroku (M4): z szansa lup ×3.
 	var x3 := false
 	var p_x3 := _crystal(m, &"loot_x3_chance")
@@ -176,8 +288,9 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		"blood": blood, "value_blood": v.blood, "trophy": trophy, "streak_level": level, "sin_match": match_sin,
 		"trial": trial, "kill_bonus_s": bonus_s, "reason": String(REASON_WRONG_CURRENCY) if nothing else "",
 		"crystal": String(m.crystal), "onyx_x3": x3, "crystal_souls": int(extra["souls"]),
-		"backfire_s": extra["backfire_s"],
+		"backfire_s": extra["backfire_s"], "series_bonus_pct": extra_pct,
 	}
+	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
 	if trophy:
 		Run.trophies_pending += 1
@@ -199,7 +312,9 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		Run.earn(&"souls", souls, &"machine", m.id)
 		# M3 (Q-047): survivor_chance_mult (Pact of the Flock ×1.5, Opal ×2) na sumie punktow, potem twardy cap.
 		# M4: Opal – Pokuta +pkt (survivor_points), Proba ×mult (survivor_mult); cap bez zmian (F9).
-		var chance := minf((float(def.survivor_chance) + effects.stat(&"survivor_chance_add")
+		var base_pts := float(DB.balance.get_value("resolve.breath_survivor_pts", 0.0)) \
+			if def.special_rule == RULE_BREATH else float(def.survivor_chance)
+		var chance := minf((base_pts + effects.stat(&"survivor_chance_add")
 			+ _crystal(m, &"survivor_points")) / PCT * effects.stat(&"survivor_chance_mult")
 			* _crystal(m, &"survivor_mult", 1.0), effects.stat(&"survivor_chance_cap"))
 		if chance > 0.0:
@@ -212,6 +327,7 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"reason": String(REASON_WRONG_CURRENCY) if nothing else "", "crystal": String(m.crystal),
 		"crystal_blood": int(extra["blood"]), "crystal_sand_s": extra["sand_s"],
 	}
+	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
 	if survivor:
 		survivors.on_survivor(m, v)
@@ -219,10 +335,10 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 
 
 func _blood(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, fam_mult: float,
-		match_sin: bool) -> int:
+		match_sin: bool, extra_pct: float = 0.0) -> int:
 	if v.blood <= 0:
 		return 0
-	var pct := streak.bonus() + _crystal(m, &"loot_bonus_pct")
+	var pct := streak.bonus() + _crystal(m, &"loot_bonus_pct") + extra_pct
 	if match_sin:
 		pct += effects.stat(&"sin_match_bonus_pct")
 	var mult := effects.stat(&"blood_mult")

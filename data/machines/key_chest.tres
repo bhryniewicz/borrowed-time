@@ -7,6 +7,10 @@ script = ExtResource("1")
 id = &"key_chest"
 name_key = "MACHINE_KEY_CHEST_NAME"
 desc_key = "MACHINE_KEY_CHEST_DESC"
+desc_args = {
+"p": ["@trial_base_survive", "int"],
+"mult": ["resolve.trial_mult", "mult"]
+}
 family = &"trial"
 tier = 1
 slot_size = 1

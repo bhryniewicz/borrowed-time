@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cage_of_shame"
+name_key = "MACHINE_CAGE_OF_SHAME_NAME"
+desc_key = "MACHINE_CAGE_OF_SHAME_DESC"
+rule_key = "MACHINE_CAGE_OF_SHAME_RULE"
+desc_args = {
+"n": ["@series_size", "int"],
+"loot": ["@loot_mult", "mult"],
+"slow": ["resolve.cage_slow_mult", "inv_pct"],
+"s": ["resolve.cage_slow_s", "mmss"]
+}
+family = &"penance"
+tier = 2
+slot_size = 2
+cost_sand_s = 40.0
+cost_blood = 25
+cost_souls = 125
+cost_scrap = 6
+work_time_s = 12.0
+crystal_slots = 1
+tags = Array[StringName]([&"series"])
+series_size = 2
+trial_base_survive = 0
+trophy_chance = 0
+survivor_chance = 5
+loot_mult = 1.0
+special_rule = &"cage_slow"
+art_id = &"machine_gibbet"
+icon_id = &"icon_machine_cage_of_shame"
+note = "Klatka Wstydu (taśma: gibbet) · Seria 2 · po cyklu piasek −20% przez 10 s · koszt 0:40 / 25 Krwi / 125 Dusz / 6 Złomu, cykl 12 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

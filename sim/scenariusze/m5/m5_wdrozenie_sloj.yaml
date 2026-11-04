@@ -1,0 +1,24 @@
+# M5 · potwierdzenie P-034 (Słój 5 s) i P-035 (Seria 12 s) na kodzie – bez nadpisań liczb, te same seedy co
+# m5-sloj-weryfikacja i m5-p035-weryfikacja („życie D7”: konto-srednie + start_sand 400).
+nazwa: m5-wdrozenie-sloj
+hipoteza: "Na kodzie (jar_backfire_s 5) Słój ≥ 0,90× Obroży, odbicie 15% ± 2σ"
+kryterium: "life(sloj)/life(obroza) ≥ 0,90 (bot proba); pula odbić 0,11–0,19"
+typ: ab
+warianty:
+  - {_etykieta: obroza, hourglass.start_sand: 400, bot.schematics_patch: {buy: [clock_collar], build: [clock_collar], offer: []}}
+  - {_etykieta: sloj, hourglass.start_sand: 400, bot.schematics_patch: {buy: [blood_jar], build: [blood_jar], offer: []}}
+postacie: [condemned]
+boty: [proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, backfire_rate, jar_trials, jar_backfires, backfire_sand_s, series_fill_rate, series_wait_avg_s,
+          loot_per_min, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+pule:
+  - {nazwa: ODBICIE SŁOJA ≠ 15%, licznik: jar_backfires, mianownik: jar_trials, wariant_zawiera: sloj, grupuj: wariant,
+     zakres: [0.11, 0.19], min_mianownik: 100}
+cele: []

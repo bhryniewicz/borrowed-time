@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blood_jar"
+name_key = "MACHINE_BLOOD_JAR_NAME"
+desc_key = "MACHINE_BLOOD_JAR_DESC"
+rule_key = "MACHINE_BLOOD_JAR_RULE"
+desc_args = {
+"n": ["@series_size", "int"],
+"p": ["@trial_base_survive", "int"],
+"mult": ["resolve.trial_mult", "mult"],
+"back": ["resolve.jar_backfire_pct", "int"],
+"s": ["resolve.jar_backfire_s", "mmss"]
+}
+family = &"trial"
+tier = 2
+slot_size = 2
+cost_sand_s = 40.0
+cost_blood = 90
+cost_souls = 90
+cost_scrap = 6
+work_time_s = 11.0
+crystal_slots = 1
+tags = Array[StringName]([&"series"])
+series_size = 2
+trial_base_survive = 40
+trophy_chance = 40
+survivor_chance = 40
+loot_mult = 1.5
+special_rule = &"jar_backfire"
+art_id = &"machine_blood_jar"
+icon_id = &"icon_machine_blood_jar"
+note = "Słój Krwi · Seria 2 · 40 przeżycie / 45 śmierć / 15 odbicie (−15 s) · koszt 0:40 / 90 Krwi / 90 Dusz / 6 Złomu, cykl 11 s · łup ×1,5 (Q-108, D83 – ryzyko za nagrodę) · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

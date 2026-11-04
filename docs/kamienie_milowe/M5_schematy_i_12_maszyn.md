@@ -11,7 +11,7 @@ Pełny katalog MVP: **12 Maszyn seria B** (4 na rodzinę: tier I, 2× tier II, t
 ## 2. Zakres
 
 **Wchodzi:**
-- 9 nowych `MachineDef` (`data/machines/`): iron_maiden, acid_vat, rack (Wyrok); needle_chair, gibbet, breath_chamber (Pokuta); clock_collar, blood_jar, tesla_coil (Próba). Ids = nazwy taśm z systemu designu (`Animations/machines_hd_b/`).
+- 9 nowych `MachineDef` (`data/machines/`): iron_maiden, acid_vat, great_wheel (Wyrok); needle_chair, cage_of_shame, breath_chamber (Pokuta); clock_collar, blood_jar, coil_of_fate (Próba) – id wg `SLOWNIK` §2.1 (D90); `art_id` taśm: `machine_rack` (great_wheel), `machine_gibbet` (cage_of_shame), `machine_tesla_coil` (coil_of_fate). Nazwy taśm z systemu designu (`Animations/machines_hd_b/`).
 - `MachineSystem`: Seria – Maszyna przyjmuje do `series_size` ofiar, startuje cykl gdy komplet **albo** po `series_wait_s` (ROBOCZE 8 s) od pierwszej ofiary z niepełną grupą (żeby nie blokować); czas pracy dla całej grupy = `work_time × max(mult ofiar)`; Gniazda 2/4 → `FloorSystem.find_place`; slot kryształu tier II+ (wyłączenie `debug_crystal_tier1`); `special_rule` dispatch w `ResolveSystem`.
 - Tag Grzech: `def.sin` + `tags.has(&"sin")` → `SIN MATCH` w UI i rozstrzyganiu (kod z M2 zaczyna działać).
 - Koszty budowy tier II/III z `MachineDef.cost` (waluta rodziny, druga 20%, Złom 3/6/10 – jedyna część D14/D14c, liczby ROBOCZE) – `can_build` sprawdza wszystko; Próba po połowie. Tier I: tylko piasek (D14). Każda sztuka, także pierwsza po zakupie schematu, płatna (D15).
@@ -75,15 +75,15 @@ M4 (kryształy, Złom, Warsztat). Grafika: 12 taśm seria B z systemu designu, m
 | sand_cage | verdict | I | 1 | 6 | 15 / – / – / 0 | 0 | – | – |
 | iron_maiden | verdict | II | 1 | 10 | 30 / 75 Krwi / 15 Dusz / 3 | 1 | sin: pride | loot ×1.6 |
 | acid_vat | verdict | II | 2 | 12 | 40 / 125 / 25 / 6 | 1 | series 2 | loot ×2 |
-| rack | verdict | III | 4 | 15 | 60 / 250 / 50 / 10 | 1 | series 3 | passa serii +20% |
+| great_wheel (art `rack`) | verdict | III | 4 | 15 | 60 / 250 / 50 / 10 | 1 | series 3 | passa serii +20% |
 | glass_path | penance | I | 1 | 7 | 20 / – / – / 0 | 0 | – | – |
 | needle_chair | penance | II | 1 | 9 | 30 / 75 Dusz / 15 Krwi / 3 | 1 | sin: lust | loot ×1.6 |
-| gibbet | penance | II | 2 | 12 | 40 / 125 / 25 / 6 | 1 | series 2 | piasek −20% 10 s |
+| cage_of_shame (art `gibbet`) | penance | II | 2 | 12 | 40 / 125 / 25 / 6 | 1 | series 2 | piasek −20% 10 s |
 | breath_chamber | penance | III | 4 | 16 | 60 / 250 / 50 / 10 | 1 | series 3 | ocalony 10% Ocalony |
 | key_box | trial | I | 1 | 5 | 20 / – / – / 0 | 0 | – | 50% |
 | clock_collar | trial | II | 1 | 8 | 30 / 60 Krwi + 60 Dusz / 3 | 1 | sin: sloth | 40% |
 | blood_jar | trial | II | 2 | 11 | 40 / 90 + 90 / 6 | 1 | series 2 | 3 wyniki, odbicie −15 s |
-| tesla_coil | trial | III | 4 | 14 | 60 / 175 + 175 / 10 | 1 | series 3 | 1 ginie, 1 żyje, 1 los |
+| coil_of_fate (art `tesla_coil`) | trial | III | 4 | 14 | 60 / 175 + 175 / 10 | 1 | series 3 | 1 ginie, 1 żyje, 1 los |
 
 Trofeum/Ocalony: Wyrok II 5%, III 10%; Pokuta II 5%, III 10%; Próba I/II/III 30/40/60%. `trial_base_survive`: key_box 50, clock_collar 40, blood_jar 40 (+15 odbicie z puli śmierci? – ROBOCZE: p_survive 40, backfire 15, death 45), tesla_coil – reguła.
 

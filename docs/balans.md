@@ -55,11 +55,12 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Odpływ | Ile | Skąd |
 | --- | --- | --- |
 | Budowa Maszyny tier I | Wyrok 0:15, Pokuta 0:20, Próba 0:20; z otwartym Warsztatem ×0,85 (D14b) | Krew i Dusze 4.1 [R], D14b |
-| Schemat tier I / II / III | 0:30 / 1:00–1:30 / 3:00 | Schematy [R] |
+| Schemat tier I / II / III | **0:00** (P-032, D84; było 0:30) / 1:00–1:30 (w danych 1:15) / 3:00; z Warsztatem × 0,85 (P-036, D88) | Schematy [R], D84, D88 |
 | Koperta | +0:05 (Szara) / +0:10 (Czerwona, Popielata) / 2:00 (Czarna, +0:30 za każdy zakup) | Koperty [R] |
 | Rekrutacja Ocalonego | 0:15 (0 z Kapłanem w Chórze) | Kolejka v3 [K] |
 | Utrzymanie Spowiednika | piasek (wartość robocza: 1 s co 10 s) | Krew i Dusze 2.7 [R] |
-| Odbicie w Słoju Krwi | −0:15 | Maszyny v3 [R] |
+| Odbicie w Słoju Krwi | **−0:05** (P-034, D86; ROBOCZE; było −0:15 – po ×1,5 łupu życie ×0,79 Obroży, teraz ×0,90) | Maszyny v3 [R], D86 |
+| Czekanie Serii na pełną grupę | **12 s** (P-035, D87; ROBOCZE; było 8 s – Klatka Wstydu pełna w 43–46% cykli, teraz ≈ 72%) | D87 |
 | Przekleństwa: Sypki Piasek −0:10, Pośpiech (2× przez 0:15), Głód Demona −1:00 | – | Koperty [R] |
 | Kajdany: Ciężki Piasek (×1,2), Pęknięta Klepsydra (×1,5, Ostatnie) | do końca życia | Lata [R] |
 | Hazardzista (postać) | Klepsydra 5% szybciej | Postacie [R] |
@@ -139,7 +140,7 @@ Krew ok. 25% szybsza na starcie, bo Dusze mają Chór i Okup później. **Analit
 | Maszyna tier II, 2 Gniazda (Seria) | – | 125 | 25 | 6 Złom (liczba ROBOCZE) | – |
 | Maszyna tier III (4 Gniazda) | – | 250 | 50 | 10 Złom (liczba ROBOCZE) | – |
 | Próba tier II / III | – | 60 Krwi + 60 Dusz / 175 + 175 | – | Złom jw. wg Gniazd | – |
-| Schemat tier I | 0:30 | 15 | – | – (bez Złomu – D14, D14c) | – |
+| Schemat tier I | **0:00** (P-032, D84) | 15 | – | – (bez Złomu – D14, D14c) | – |
 | Schemat tier II | 1:00–1:30 | 50–60 | ok. 20% | 3 Złom | 1 (tylko z Serią) |
 | Schemat tier III | 3:00 | 150 | ok. 20% | 4 Złom | 2 |
 | Reroll oferty demona | – | – | – | – | 3 lata (rośnie) |
@@ -159,7 +160,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Alembik: 2. i 3. kocioł | 150 / 300 Dusz | Kolejka v3 |
 | Haki 3–5 | 50 / 100 / 150 Krwi | Kolejka v3 |
 | Złomowisko | 60 Krwi + 15 Dusz → 5 Złomu / min | Kolejka v3, Krew i Dusze |
-| Warsztat | klucz → koszt budowy Maszyn **w piasku −15%** do końca życia (`build_sand_mult` 0.85; waluty i Złom bez zmian; nic nie produkuje) | Kolejka v3, D14b |
+| Warsztat | klucz → koszt budowy Maszyn **w piasku −15%** do końca życia (`build_sand_mult` 0.85; waluty i Złom bez zmian; nic nie produkuje) **oraz w piasku schematów tier II/III** (`schematic_sand_mult` 0.85, `backroom.workshop_schematic_sand_mult`; P-036, D88) | Kolejka v3, D14b, D88 |
 | Kaplica | klucz | Kolejka v3 |
 | Klucz (karta `KEY`, Czarna) | przy użyciu: otwórz Warsztat/Kaplicę **albo** +1 Gniazdo do końca życia (ponad limit perków, max 15 miejsc); +1 rok tylko gdy gracz nie chce żadnego | D1 |
 | Rekrutacja | 0:15 piasku (+ Ocalony przestaje dawać Dusze) | Kolejka v3 |
@@ -263,7 +264,7 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 | --- | --- | --- |
 | Próba tier I (Skrzynia Kluczy) | 50% | Spowiednik +10, Kat −10 (D16), Kwarc +10, Łaska Prób +5, Łaska (boost) +20 przez 0:30, Łut Szczęścia +20, Hazardzista w Chórze +5, Szczególny −15, Zatwardziałość −20; **max 95%** |
 | Próba tier II (Obroża z Zegarem) | 40% | jw. |
-| Słój Krwi | przeżycie / śmierć / odbicie (−15 s) – rozkład robocze 40/45/15 | jw. (odbicie poza modyfikatorami) |
+| Słój Krwi | przeżycie / śmierć / odbicie (−5 s, P-034) – rozkład robocze 40/45/15 | jw. (odbicie poza modyfikatorami) |
 | Cewka Losu (Seria 3) | jedna ginie, jedna przeżywa, trzecia losowo 50% | jw. |
 | Ocalony z Próby | 30 / 40 / 60% (tier) | Opal ×2, Mercy Ledger +10, Hazardzista (postać) +5, Pact of the Flock ×1,5, Komora Oddechu +10 per ocalony |
 | Ocalony z Pokuty | 5 / 10% (tier II / III) | Opal 15% |
@@ -291,7 +292,7 @@ Wszystkie losowania przez `Rng` z osobnym strumieniem (`rng.victims`, `rng.trial
 | Kryształ na schemat vs do Maszyny | jedna opcja > 80% |
 | Części | bot czeka na części > 25% życia |
 | Klucz | `+1 YEAR` > 10% użyć (pomieszczenia i Gniazdo za słabe); jedna opcja > 80% |
-| Warsztat | piasek zaoszczędzony do śmierci < 0:30 w życiach > 8 min (klucz lepiej wydać na Gniazdo) |
+| Warsztat | piasek zaoszczędzony do śmierci **< 0:15** w życiach > 8 min (klucz lepiej wydać na Gniazdo); D88: obniżone z 0:30 (na kodzie 18–25,5 s/życie), ponowny pomiar po M6–M8 (Q-113) |
 | Cele schematów (30/60) | cel tier II spełniany średnio później niż 12:00 albo w < 30% żyć bez oferty (D5b do korekty) |
 | Krew/Dusze | run duszny wygrywa bez ocaleń; krwawy bez jednej Próby |
 | Zsyp | Tłum 4 bez pomocników nadążalny (ma nie być); Sito nigdy nie kupowane |

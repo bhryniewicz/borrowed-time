@@ -1,0 +1,25 @@
+# M5 · życie 1 na świeżym koncie po M5: tier I wymaga schematu (15 waluty + 0:30) – regresja pokazała spadek życia 1
+# (m4-lada: krwawy 354 → 210 s, duszny 184 → 145 s, ostrożny 345 → 166 s). Które źródło: piasek schematu tier I czy
+# Złomowisko budowane, zanim tier II jest osiągalny? D7 life_1_s 180–240 s.
+nazwa: m5-zycie1
+hipoteza: "Spadek życia 1 po M5 to głównie 0:30 piasku schematu tier I; tier I za 0:15 przywraca D7 life_1 (180–240 s) dla dusznego bez zmiany innych żyć"
+kryterium: "life_length_s ∈ [180, 240] dla krwawego i dusznego (mediana)"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: bez-zlomowiska, bot.economy_patch: {scrapyard_at_victims: 100000}}
+  - {_etykieta: t1-piasek-15, schematics.cost.tier1.sand_s: 15}
+  - {_etykieta: t1-piasek-0, schematics.cost.tier1.sand_s: 0}
+  - {_etykieta: t1-waluta-0, schematics.cost.tier1.currency: 0}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [3000, 3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010, 3011, 3012, 3013, 3014, 3015, 3016, 3017, 3018, 3019]
+zycia_na_sesje: 1
+metryki: [life_length_s, schematic_sand_s, build_sand_s, scrapyard_built_at_s, blood_total, souls_total, sand_bought_s,
+          ransom_saved_s, kill_bonus_s, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

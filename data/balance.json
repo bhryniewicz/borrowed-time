@@ -20,7 +20,7 @@
     "tick_display_hz": 4
   },
   "floor": {
-    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 340] wg makiety ScreenCellar (Q-048, Grafik) · M4: debug_crystal_tier1 true – slot kryształu w Maszynie tier I tylko w buildzie debug (do M5; M4 §1 ROBOCZE, test pilnuje release)",
+    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 340] wg makiety ScreenCellar (Q-048, Grafik) · M5 (Q-092c): debug_crystal_tier1 false – slot kryształu tylko tier II+; true działa wyłącznie w buildzie debug (narzędzie, --override)",
     "cols": 5,
     "rows": 3,
     "cell_w_px": 160,
@@ -30,19 +30,20 @@
       340
     ],
     "slots_start": 4,
-    "debug_crystal_tier1": true
+    "debug_crystal_tier1": false
   },
   "run": {
     "_note": "M3 (Q-056 p. 2) · zasoby życia na start: scrap_start 0 (D14, D62 – Analityk sprawdza 0 vs 6; wartość bez zmian). Ścieżka dla --override (stat scrap_start)",
     "scrap_start": 0
   },
   "machines": {
-    "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%), M11 (przerwa 1 s), M12 (idle 15 s). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci)",
+    "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%), M11 (przerwa 1 s), M12 (idle 15 s). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci) · M5: series_wait_s 12 – Seria startuje z niepełną grupą po tylu sekundach od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12, Klatka pełna 43% → 68–75% cykli · ROBOCZE)",
     "cooldown_s": 1.0,
     "idle_pulse_after_s": 15,
     "place_walk_s": 1.0,
     "dismantle_refund": 0.5,
-    "start_machine": "key_chest"
+    "start_machine": "key_chest",
+    "series_wait_s": 12
   },
   "chute": {
     "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. ROBOCZE: pasek fali stoi, gdy rynna niepusta (wave_timer_stops_when_full; KOLEJKA), gutter_cap 99 (bez limitu w praktyce) · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled)",
@@ -81,7 +82,7 @@
     "valuation_mult_masked": 1.0
   },
   "resolve": {
-    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE)",
+    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę",
     "trial_mult": 1.15,
     "sin_match_loot": 0.5,
     "sin_match_trial_pts": 20,
@@ -91,7 +92,13 @@
     "round_mode": "nearest",
     "min_loot": 5,
     "survivor_chance_cap": 0.9,
-    "trophy_chance_cap": 0.9
+    "trophy_chance_cap": 0.9,
+    "jar_backfire_pct": 15,
+    "jar_backfire_s": 5,
+    "wheel_series_step": 0.2,
+    "cage_slow_mult": 0.8,
+    "cage_slow_s": 10,
+    "breath_survivor_pts": 10
   },
   "survivors": {
     "_note": "M2 zaślepka Chóru (M2 §2 ROBOCZE: Ocalony od razu do Chóru) · P2 (+5 Dusz / 20 s, start 3 miejsca). M6 rozbuduje (karta Ocalonego)",
@@ -102,7 +109,7 @@
   "helpers": {},
   "trophies": {},
   "backroom": {
-    "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
+    "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy; P-036, D83 2026-11-04: także ×0.85 piasku schematów – workshop_schematic_sand_mult), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
     "scrapyard_cost": {
       "blood": 60,
       "souls": 15
@@ -110,13 +117,26 @@
     "scrapyard_amount": 5,
     "scrapyard_every_s": 60,
     "workshop_build_sand_mult": 0.85,
+    "workshop_schematic_sand_mult": 0.85,
     "key_slot_max_spots": 15,
     "sacrifice": {
       "_note": "Kaplica (Z5, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s=… / .value=…, Q-090). ROBOCZE: piasek 36/45/63/90 s; kary: palec piasek budowy ×1.25 (layer), ucho okno Passy ×0.75, oko Okup ×0.5, ręka −1 pomocnik",
-      "finger": {"sand_s": 36, "value": 1.25},
-      "ear": {"sand_s": 45, "value": 0.75},
-      "eye": {"sand_s": 63, "value": 0.5},
-      "hand": {"sand_s": 90, "value": -1}
+      "finger": {
+        "sand_s": 36,
+        "value": 1.25
+      },
+      "ear": {
+        "sand_s": 45,
+        "value": 0.75
+      },
+      "eye": {
+        "sand_s": 63,
+        "value": 0.5
+      },
+      "hand": {
+        "sand_s": 90,
+        "value": -1
+      }
     }
   },
   "counter": {
@@ -171,7 +191,56 @@
     "opal_penance_survivor": 15,
     "opal_trial_survivor_mult": 2
   },
-  "schematics": {},
+  "schematics": {
+    "_note": "M5 · mechaniki/09 · S1–S4, D4, D5b, D14, D14c, D15. Cele 30/60 (+1 Trofeum/Ocalony dla tier III) – D5b (kamień §5 miał 15/30 – nie obowiązuje). Ceny odblokowania (cost.<profil>) – ROBOCZE (kamień M5 §5–6, mechaniki/09 §2.4; Projektant może różnicować w data/schematics/*.tres): currency = waluta rodziny (Próba: po połowie obu), other_pct = druga waluta jako ułamek currency (zaokr. do 5), sand_s, scrap, crystals (dowolne z zapasu ogólnego – nie machines_only, S4; tier II z Serią 1, tier III 2 – odstępstwo od S4 z kamienia, mierzy Analityk). Oferta demona: 5:00, potem co 10:00 czasu życia (stoi w pauzie), 3 karty z różnych rodzin (tier II–III, tylko z kupionym poprzednikiem, najpierw węzły z niespełnionym celem), ttl 20 s; tier II z oferty darmowy, tier III płatny (D4). reroll_years 3 – M9 (akcja disabled). P-032 (D83 2026-11-04): tier1.sand_s 30 → 0 (życie 1 w D7). Piasek schematu × stat schematic_sand_mult (Warsztat ×0.85 – P-036). crystal_auto_order – kolejność kryształów pobieranych, gdy gracz/bot nie wskazał (najtańsze najpierw) · ROBOCZE",
+    "goal_tier2_victims": 30,
+    "goal_tier3_victims": 60,
+    "goal_tier3_loot": 1,
+    "offer_first_s": 300,
+    "offer_every_s": 600,
+    "offer_count": 3,
+    "offer_ttl_s": 20,
+    "offer_tier2_free": true,
+    "offer_say_lines": 3,
+    "reroll_years": 3,
+    "reroll_growth": 1,
+    "crystal_auto_order": [
+      "quartz",
+      "garnet",
+      "onyx",
+      "opal"
+    ],
+    "cost": {
+      "tier1": {
+        "currency": 15,
+        "other_pct": 0,
+        "sand_s": 0,
+        "scrap": 0,
+        "crystals": 0
+      },
+      "tier2": {
+        "currency": 55,
+        "other_pct": 0.2,
+        "sand_s": 75,
+        "scrap": 3,
+        "crystals": 0
+      },
+      "tier2_series": {
+        "currency": 55,
+        "other_pct": 0.2,
+        "sand_s": 75,
+        "scrap": 3,
+        "crystals": 1
+      },
+      "tier3": {
+        "currency": 150,
+        "other_pct": 0.2,
+        "sand_s": 180,
+        "scrap": 4,
+        "crystals": 2
+      }
+    }
+  },
   "envelopes": {},
   "years": {},
   "life": {

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"great_wheel"
+machine_id = &"great_wheel"
+family = &"verdict"
+tier = 3
+requires = Array[StringName]([&"iron_maiden", &"acid_vat"])
+requires_any = 1
+goal = {
+"kind": "family_victims_plus_loot",
+"victims": "schematics.goal_tier3_victims",
+"loot": "schematics.goal_tier3_loot"
+}
+cost = {
+"currency": "schematics.cost.tier3.currency",
+"other_pct": "schematics.cost.tier3.other_pct",
+"sand_s": "schematics.cost.tier3.sand_s",
+"scrap": "schematics.cost.tier3.scrap",
+"crystals": "schematics.cost.tier3.crystals"
+}
+offerable = true
+pos = Vector2(1, 1)
+silhouette_id = &"silhouette_great_wheel"
+note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier3, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"

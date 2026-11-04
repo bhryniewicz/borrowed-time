@@ -70,9 +70,10 @@ func trigger(flag: StringName) -> bool:
 		return false
 	Meta.tutorial_flags[String(flag)] = true
 	var key := str(entry.get("key", ""))
+	var args := text_args(entry)
 	if demon != null:
-		demon.say(DemonSystem.KIND_TUTORIAL, key, float(DB.balance.get_value("tutorial.speech_ttl_s", -1.0)))
-	EventBus.emit(&"tutorial_shown", {"flag": String(flag), "key": key})
+		demon.say(DemonSystem.KIND_TUTORIAL, key, float(DB.balance.get_value("tutorial.speech_ttl_s", -1.0)), args)
+	EventBus.emit(&"tutorial_shown", {"flag": String(flag), "key": key, "args": args})
 	return true
 
 
@@ -90,6 +91,12 @@ static func trigger_meta(flag: StringName) -> String:
 		return key
 	push_error("TutorialSystem.trigger_meta: brak flagi '%s' w data/tutorial.json" % flag)
 	return ""
+
+
+## {nazwa: tekst liczby} z pola `args` wpisu (spec jak desc_args – TextFmt; Q-108). Brak pola = {}.
+static func text_args(entry: Dictionary) -> Dictionary:
+	var spec: Variant = entry.get("args", null)
+	return TextFmt.args(spec) if spec is Dictionary else {}
 
 
 ## Ustawia wszystkie flagi (ustawienie „pomin samouczek” – M12).

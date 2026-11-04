@@ -1,0 +1,24 @@
+# M5 · weryfikacja P-034 (Słój Krwi: `resolve.jar_backfire_s` 15 → 5) na nowych seedach (6000–6019). Pierwszy pomiar
+# m5-sloj (seedy 2000–2019): Słój 521 s → 594 s vs Obroża 660 s (0,79 → 0,90), odbicia 16,4% / 15,6%.
+nazwa: m5-sloj-weryfikacja
+hipoteza: "Kara odbicia 5 s daje życie ze Słojem ≥ 0,90× Obroży, szansa odbicia bez zmian (15% ± 2σ)"
+kryterium: "life_length_s(sloj-5s) / life_length_s(obroza) ≥ 0,90; pula odbić 15% ± 2σ"
+typ: ab
+warianty:
+  - {_etykieta: obroza, hourglass.start_sand: 400, bot.schematics_patch: {buy: [clock_collar], build: [clock_collar], offer: []}}
+  - {_etykieta: sloj-15s, hourglass.start_sand: 400, bot.schematics_patch: {buy: [blood_jar], build: [blood_jar], offer: []}}
+  - {_etykieta: sloj-5s, hourglass.start_sand: 400, resolve.jar_backfire_s: 5, bot.schematics_patch: {buy: [blood_jar], build: [blood_jar], offer: []}}
+postacie: [condemned]
+boty: [proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, backfire_rate, jar_trials, jar_backfires, backfire_sand_s, loot_per_min, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+pule:
+  - {nazwa: ODBICIE SŁOJA ≠ 15%, licznik: jar_backfires, mianownik: jar_trials, wariant_zawiera: sloj, grupuj: wariant,
+     zakres: [0.11, 0.19], min_mianownik: 100}
+cele: []

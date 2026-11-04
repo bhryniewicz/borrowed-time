@@ -1,9 +1,10 @@
 # Stan trwaly (miedzy zyciami). to_dict()/load_from_dict() symetryczne (wym. 8): --meta=plik.json w symulacji.
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
-# Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Starszy slownik -> migrate() przy load_from_dict().
+# Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
+# Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 2
+const SCHEMA_VERSION := 3
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
 ## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
 const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
@@ -25,6 +26,10 @@ var totals: Dictionary = {}
 var active_pact: StringName = &""
 ## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
 var best_life_s: float = 0.0
+## M5: wybory w perkach (id perka -> opcja), np. remembered_drawing -> "verdict" (akcja choose_perk_option).
+var perk_choices: Dictionary = {}
+## M5: rodzina z najwieksza liczba ofiar w poprzednim zyciu (Torn Corner); "" = brak.
+var last_life_top_family: StringName = &""
 
 
 func _init() -> void:
@@ -43,6 +48,8 @@ func reset() -> void:
 	circle_unlocked = 1
 	active_pact = &""
 	best_life_s = 0.0
+	perk_choices = {}
+	last_life_top_family = &""
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -64,6 +71,8 @@ func to_dict() -> Dictionary:
 		"totals": totals.duplicate(true),
 		"active_pact": String(active_pact),
 		"best_life_s": best_life_s,
+		"perk_choices": perk_choices.duplicate(true),
+		"last_life_top_family": String(last_life_top_family),
 	}
 
 
@@ -97,9 +106,17 @@ func load_from_dict(src: Dictionary) -> void:
 			totals[str(key)] = int(t[key])
 	active_pact = StringName(str(d.get("active_pact", "")))
 	best_life_s = float(d.get("best_life_s", 0.0))
+	perk_choices = {}
+	var pc: Variant = d.get("perk_choices", {})
+	if pc is Dictionary:
+		for key: Variant in pc:
+			perk_choices[str(key)] = str(pc[key])
+	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 
 
-## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1). 1 -> 2 (M3): active_pact "", best_life_s 0,
+## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
+## 1 -> 2 (M3): active_pact "", best_life_s 0,
 ## totals.trials_won 0, perks_paid dla wyrytych bez ceny = 0 (zwrot przy resecie 0).
 static func migrate(src: Dictionary) -> Dictionary:
 	var d := src.duplicate(true)
@@ -118,6 +135,10 @@ static func migrate(src: Dictionary) -> Dictionary:
 					paid[str(p)] = 0
 		d["perks_paid"] = paid
 		d["schema"] = 2
+	if int(d.get("schema", 1)) < 3:
+		d["perk_choices"] = d.get("perk_choices", {}) if d.get("perk_choices", {}) is Dictionary else {}
+		d["last_life_top_family"] = str(d.get("last_life_top_family", ""))
+		d["schema"] = 3
 	_apply_perk_aliases(d)
 	return d
 

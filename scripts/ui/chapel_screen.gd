@@ -125,7 +125,8 @@ func _card(sp: Dictionary, act: Dictionary) -> PanelContainer:
 	col.add_child(_center(UiBits.label("+%s" % RoomBits.mmss(float(sp.get("sand_s", 0))), &"LabelPlaque",
 		Pal.FLESH_DARK if given else null)))
 	col.add_child(_center(UiBits.label(tr("UI_UNTIL_DEATH"), &"LabelLabel", Pal.FLESH_DARK)))
-	var pen := UiBits.label(tr(str(sp.get("penalty_key", ""))), &"LabelLabel", Pal.BONE_SHADE)
+	var pen_text := tr(str(sp.get("penalty_key", ""))).format(sp.get("penalty_args", {}))
+	var pen := UiBits.label(pen_text, &"LabelLabel", Pal.BONE_SHADE)
 	pen.autowrap_mode = TextServer.AUTOWRAP_WORD
 	pen.custom_minimum_size = Vector2(CARD_W - 40, 0)
 	col.add_child(_center(pen))

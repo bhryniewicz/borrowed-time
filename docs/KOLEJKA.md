@@ -65,13 +65,6 @@ Kontrakt: zapis w briefach / `.claude/` (domena Reżysera).
 Blokuje: nie.
 Przypisanie (Kustosz, M3): stałe – przypomnienie w każdym briefie (brief M4: tak).
 
-### Q-032 · od: animator (M1) → do: animator / reżyser · 2026-10-31
-Potrzeba: w M5 zastąpić stare taśmy `art/anim/pendulum/*` (Wahadło – stara nazwa Maszyny, stary koncept; taśm nie zbudowano) taśmami Maszyn serii B z `Animations/machines_hd_b/` i usunąć `pendulum` (usunięcie za zgodą autora).
-Po co: nazwy zakazane (`SLOWNIK.md`), `anim.py check` ostrzega o niezbudowanych taśmach.
-Kontrakt: `assets/anim/machines/` + `work_reduced`.
-Blokuje: nie (M5).
-Przypisanie (Kustosz, M3): **M5** (Maszyny serii B).
-
 ### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31
 Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).
 Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
@@ -86,38 +79,185 @@ Kontrakt: `stat_mod streak_window_s mult 0.75` dla Ucha; poziomy Tłumu w `balan
 Blokuje: nie (M7; Ucho – M4).
 
 
-### Q-092 · od: kustosz (D77–D78, M4) → do: mechanik · 2026-11-03
-Częściowo zrobione (mechanik, 2026-11-03): (a) krok 0,20 w `balance.json` + test ceny czyta krok z danych (`test_discount_price_formula_and_step`), `COUNTER_DISCOUNT_DESC` „+20% each time”; (b) `mechaniki/08` §2.5 (+20 pp, wzór, brzeg), §2.2 id `hooks`, §5 dane; `mechaniki/04` §2.5 oferta 2+2; Z5 Palec był już poprawiony. Zostaje (c)–(d) na M5.
-Potrzeba: (a) `data/balance.json` `counter.discount_step_pp` 0,05 → **0,20** (D78, ROBOCZE) + test ceny Upustu (10/30/50…%); (b) `docs/mechaniki/08` §2.5 (krok 20 pp), §2.2 (id Hakowni `hooks`, nie `hook_room`) i Z5 (Palec: tylko piasek budowy – D77); `mechaniki/04` §2.5 (oferta kryształów 2 Kwarc + 2 Granat zamiast „60/40” – Q-084 d); (c) **M5:** `floor.debug_crystal_tier1` wyłączyć (false w release; uwaga 3 recenzji M4); (d) test GUT „świeże konto: 0 Złomu, 2 budowy tier I za piasek” (AC M4; poprawione w recenzji – sprawdź, że jest w `tests/unit/`).
-Po co: spójność po zamknięciu M4; M5 (slot kryształu tylko tier II+).
-Kontrakt: `balance.json`, `stats.json` bez nowych statów; `docs/mechaniki/`.
-Blokuje: nie. Przypisanie: (a)–(b) przy pierwszej okazji w M5, (c)–(d) M5.
-
 ### Q-093 · od: kustosz (zamknięcie M4) → do: grafik · 2026-11-03
 Potrzeba: brakujące grafiki M4 (dziś placeholdery/aliasy): **ikony pomieszczeń ROOMS** (7 – `map_<room>`, ikony przycisków zakładki), **żetony Szału i Łaski 16×16** (`chip_frenzy`, `chip_grace`); przy okazji `UI_SURVIVOR_CHOIR` (`→` nie istnieje w fontach – Q-089; zamień na `>`). D82: rozbryzg w Kaplicy pod ikoną części; wybór Maszyny dla Szału w karcie towaru; demon na mapie Zaplecza – brak.
 Po co: czytelność M4; test autora po M5 (D59).
 Kontrakt: stałe `id` w `data/assets.json`, 17 tokenów, obrys `void`; system designu (D56).
 Blokuje: nie. Przypisanie: **M5** (równolegle z ekranami Stołu).
+Stan (kustosz, 2026-11-04): zostaje otwarte – Grafik sprawdza w M6 (decyzja Reżysera); brief M6 uzupełniony.
 
-### Q-094 · od: kustosz (Q-091 c, D79–D80) → do: analityk · 2026-11-03
-Potrzeba: (a) **M5:** kryterium D14b (Warsztat ≥ 0:30 w życiach > 8 min) i metryka `scrap_wait_share` – mierzalne dopiero od M5 (tier II/III wymagają Złomu); (b) **M6:** ponowny pomiar Chapel Key po karze Dłoni (D79; opcja A – limit 2 części – tylko jeśli skok > 1,8×); (c) **po M6:** ponowny pomiar ścieżki dusznej wobec D7 (D80, P-031 odłożone); (d) punkt odniesienia `m4-lada` po P-029 (krok 0,20) – nowy w regresji M5.
-Po co: strojenie bez zgadywania; ostrzeżenia z regresji M4.
+### Q-111 · od: mechanik (M5, Q-108 c) → do: mechanik (M8) · 2026-11-03
+Potrzeba: w M8 pole `desc_args` (spec `TextFmt`, jak `MachineDef`) w `PerkDef` i `CrystalDef` + `DB._desc_holders()` (walidacja `{x}`, ostrzeżenia o cyfrach na sztywno) + `GameAPI`/snapshot Drzewa Blizn z `desc_args`; potem Projektant przepisuje `PERK_TORN_CORNER_DESC` („10/30”), `PERK_CHEAPER_INK_DESC` („15%”) i resztę opisów perków/kryształów na `{nazwa}`, Grafik – `TextFmt.text(def)` w kartach perków.
+Po co: F9 (liczby w UI = liczby w danych po strojeniu i `--override`), Q-095.
+Kontrakt: `scripts/resources/perk_def.gd`, `crystal_def.gd`, `scripts/autoload/db.gd`, `data/perks/`, `locale/strings.csv`, `API.md`.
+Blokuje: nie (M8).
+
+### Q-113 · od: analityk (M5) → do: kustosz, reżyser · 2026-11-04
+Potrzeba: (a) zapisać P-032…P-036 (DECYZJE §7) wg D83 – P-032, P-034, P-035 zweryfikowane drugą symulacją; P-033 = bez zmian w danych (zamyka D14d 3/6/10, D66c, potwierdza D5b); P-036 = zmiana zasady Warsztatu (decyzja); (b) **krzywa życia poniżej D7** – kampania 15 żyć × 6 seedów (`m5-kampania`): życie 5 = 182–304 s (D7 360–480), życie 10 = 195–397 s (D7 600–900), Blizny 8–15 za życie, 9–11 perków po 15 życiach (duszny stoi na ≈ 195 s w życiach 3–13); przez to tier II z celu jest dziś nieosiągalny u 3 z 4 botów (P-033). Propozycja: osobne zadanie strojenia krzywej D7 (dźwignie wg skilla `balans`: tańsze perki Klepsydry/Zsypu, wzór Blizn – D6) przed M6 albo po M9 (Lata); (c) tier II/III = pułapka czasu, dopóki waluta nie ma ujść (to samo, co D80 dla Dusz) – ponowny pomiar cen Stołu po M6–M8.
+Po co: D7, D5b; decyzja, czy stroić ceny Stołu teraz, czy po ujściach walut.
+Kontrakt: `DECYZJE.md` §7, `PYTANIA_DO_AUTORA.md` (jeśli Reżyser uzna za pytanie do autora), plan kamieni (zadanie Analityka).
+Blokuje: nie.
+Stan (kustosz, 2026-11-04): (a) zrobione – D84–D88 w `DECYZJE.md` §2.23. **Otwarte: (b) krzywa życia poniżej D7 i (c) ponowny pomiar cen Stołu oraz kryterium Warsztatu (D88 ≥ 0:15) po M6–M8** (D85, D88). Przypisanie: Analityk po M8; decyzja o osobnym strojeniu krzywej D7 – Reżyser.
+
+### Q-118 · od: kustosz (z Q-094 b, c; D79, D80) → do: analityk · 2026-11-04
+Potrzeba: (b) **M6:** ponowny pomiar Chapel Key po zadziałaniu kary Dłoni (D79; opcja A – limit 2 części na życie, zmiana Z5 – tylko jeśli skok > 1,8×); (c) **po M6:** ponowny pomiar ścieżki dusznej wobec D7 (D80, P-031 odłożone – Chór, Alembik, pomocnicy już są); (d) A/B `helpers.trial_points` 10 vs 15 (D91 – kanon D16 = 10); (e) **po M8:** ponowny pomiar cen Stołu i kryterium Warsztatu (D85, D88, Q-113).
+Po co: strojenie bez zgadywania; brief M6 („Pomiary odroczone na M6”).
 Kontrakt: `sim/KATALOG.md`, `sim/stan_silnika.json`, `docs/balans/LOG.md`; wyniki tylko podsumowania (D76).
 Blokuje: nie.
 
-### Q-095 · od: mechanik (zgłoszenie Projektanta z M4) → do: kustosz, projektant-perkow, grafik · 2026-11-03
-Potrzeba: liczby w opisach `*_DESC` / `*_PENALTY` (Lada, Kaplica, kryształy, perki, Maszyny) są wpisane na sztywno w `locale/strings.csv` – po każdej zmianie balansu (np. D78 Upust) tekst się rozjeżdża z kodem (F9). **Plan (propozycja, nie wdrożone):** (1) teksty z miejscami `{nazwa}` (`+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.`); (2) w definicji pole `desc_args: {nazwa: [ścieżka, format]}` – ścieżka do `balance.json` (`counter.discount_pct`) albo do parametru efektu (`effect.value`), format `pct` (×100), `mmss`, `mult` („×1.25”), `int`; (3) jeden helper `TextFmt.desc(key, args_spec) -> String` (czysta funkcja: `tr(key).format(dict)`, liczby przez `DB.balance.resolve_num` – więc zgodne także z `--override`), UI woła go zamiast `tr()`; (4) `DB.validate()`: każde `{x}` w EN i PL ma wpis w `desc_args`, każda ścieżka istnieje; harness ostrzega o cyfrach w `*_DESC` bez `desc_args`. Kolejność: najpierw Lada + Kaplica (M5, mało kluczy – Mechanik helper + walidator, Projektant teksty, Grafik podmienia `tr()` w kartach Lady/Kaplicy), perki i kryształy przy M8 (`EffectChip`). Koszt: helper + walidator ok. 1 dzień; logika gry bez zmian.
-Po co: tekst = liczba w kodzie po każdym strojeniu (F9), koniec ręcznych poprawek `strings.csv`.
-Kontrakt: `locale/strings.csv` (Projektant), pola `desc_args` w `counter_items.json`/`sacrifices.json`/`*Def` (Mechanik), `scripts/ui/` (Grafik), `API.md` (helper).
-Blokuje: nie. Decyzja: Kustosz/autor – czy wchodzi do M5.
+## Zamknięte
 
-### Q-096 · od: mechanik (D83, polecenie Reżysera) → do: kustosz, analityk · 2026-11-03
+### Q-096 · od: mechanik (D83, polecenie Reżysera) → do: kustosz, analityk · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
 Potrzeba: (kustosz) przenieść **D83** do `DECYZJE.md` §2/§3: Q25 B – odbicie Onyksu (−10 s) nie zabija, próg `curse_floor_s` 0:05 jak przekleństwo; pozostałe punkty Q25 = A (stan obecny). Wdrożone: `ResolveSystem._crystal_on_kill` (`remove_sand(…, floor_ticks)`), `mechaniki/04` §2.4/§3/§7/§10, `balans.md` (Onyks), Q25 zamknięte w `PYTANIA_DO_AUTORA.md`. (analityk) metryka `onyx_backfire_deaths` od teraz zawsze 0 (alarm, gdy > 0); `victim_died.backfire_s` = faktycznie zabrane (może być < 10 s przy małym piasku).
 Po co: zamknięcie Q25.
 Kontrakt: `DECYZJE.md`, `sim/KATALOG.md`.
 Blokuje: nie.
+Zamknięcie (kustosz, 2026-11-04): zapisane jako **D92** (`DECYZJE.md` §2.23).
 
-## Zamknięte
+### Q-092 · od: kustosz (D77–D78, M4) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Zrobione (mechanik, M5, 2026-11-03): (c) `floor.debug_crystal_tier1` → **false** (true działa tylko w buildzie debug – narzędzie; testy M4 kryształów nadpisują je w pamięci), test `test_tier1_no_crystal_slot_release` (`tests/unit/test_special_rules.gd`); (d) `test_fresh_account_life1_zero_scrap_two_tier1_builds_sand_only` jest i przechodzi (od M5 z podarowanym schematem tier I – budowa sztuki dalej tylko za piasek). Do zamknięcia (Kustosz).
+Częściowo zrobione (mechanik, 2026-11-03): (a) krok 0,20 w `balance.json` + test ceny czyta krok z danych (`test_discount_price_formula_and_step`), `COUNTER_DISCOUNT_DESC` „+20% each time”; (b) `mechaniki/08` §2.5 (+20 pp, wzór, brzeg), §2.2 id `hooks`, §5 dane; `mechaniki/04` §2.5 oferta 2+2; Z5 Palec był już poprawiony. Zostaje (c)–(d) na M5.
+Potrzeba: (a) `data/balance.json` `counter.discount_step_pp` 0,05 → **0,20** (D78, ROBOCZE) + test ceny Upustu (10/30/50…%); (b) `docs/mechaniki/08` §2.5 (krok 20 pp), §2.2 (id Hakowni `hooks`, nie `hook_room`) i Z5 (Palec: tylko piasek budowy – D77); `mechaniki/04` §2.5 (oferta kryształów 2 Kwarc + 2 Granat zamiast „60/40” – Q-084 d); (c) **M5:** `floor.debug_crystal_tier1` wyłączyć (false w release; uwaga 3 recenzji M4); (d) test GUT „świeże konto: 0 Złomu, 2 budowy tier I za piasek” (AC M4; poprawione w recenzji – sprawdź, że jest w `tests/unit/`).
+Po co: spójność po zamknięciu M4; M5 (slot kryształu tylko tier II+).
+Kontrakt: `balance.json`, `stats.json` bez nowych statów; `docs/mechaniki/`.
+Blokuje: nie. Przypisanie: (a)–(b) przy pierwszej okazji w M5, (c)–(d) M5.
+Zamknięcie (kustosz, M5, 2026-11-04): (a)–(d) zrobione (krok Upustu 0,20, `debug_crystal_tier1` false, testy); `mechaniki/08` §2.5 i `balans.md` zgodne (D78).
+
+### Q-094 · od: kustosz (Q-091 c, D79–D80) → do: analityk · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) **M5:** kryterium D14b (Warsztat ≥ 0:30 w życiach > 8 min) i metryka `scrap_wait_share` – mierzalne dopiero od M5 (tier II/III wymagają Złomu); (b) **M6:** ponowny pomiar Chapel Key po karze Dłoni (D79; opcja A – limit 2 części – tylko jeśli skok > 1,8×); (c) **po M6:** ponowny pomiar ścieżki dusznej wobec D7 (D80, P-031 odłożone); (d) punkt odniesienia `m4-lada` po P-029 (krok 0,20) – nowy w regresji M5.
+Po co: strojenie bez zgadywania; ostrzeżenia z regresji M4.
+Kontrakt: `sim/KATALOG.md`, `sim/stan_silnika.json`, `docs/balans/LOG.md`; wyniki tylko podsumowania (D76).
+Blokuje: nie.
+Zrobione (analityk, M5, 2026-11-04): (a) `scrap_wait_share` w `metrics.py` (czekanie tylko na Złom od gotowości do zakupu) – 0–1,7% życia przy Złomie ×1–×3 (`m5-zlom`); D14b: kryterium 0:30 nieosiągalne (×0,85 = 6,8–14,2 s; budowy 45–80 s/życie) → **P-036**; (d) punkt odniesienia po P-029 = regresja `m4_lada` 2026-11-04 (nowa baza z kosztem schematu tier I). (b), (c) – po M6.
+Zamknięcie (kustosz, M5, 2026-11-04): (a), (d) zrobione, wynik → D88 (kryterium D14b ≥ 0:15, ROBOCZE). (b), (c) przeniesione do **Q-118** (M6).
+
+### Q-095 · od: mechanik (zgłoszenie Projektanta z M4) → do: kustosz, projektant-perkow, grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: liczby w opisach `*_DESC` / `*_PENALTY` (Lada, Kaplica, kryształy, perki, Maszyny) są wpisane na sztywno w `locale/strings.csv` – po każdej zmianie balansu (np. D78 Upust) tekst się rozjeżdża z kodem (F9). **Plan (propozycja, nie wdrożone):** (1) teksty z miejscami `{nazwa}` (`+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.`); (2) w definicji pole `desc_args: {nazwa: [ścieżka, format]}` – ścieżka do `balance.json` (`counter.discount_pct`) albo do parametru efektu (`effect.value`), format `pct` (×100), `mmss`, `mult` („×1.25”), `int`; (3) jeden helper `TextFmt.desc(key, args_spec) -> String` (czysta funkcja: `tr(key).format(dict)`, liczby przez `DB.balance.resolve_num` – więc zgodne także z `--override`), UI woła go zamiast `tr()`; (4) `DB.validate()`: każde `{x}` w EN i PL ma wpis w `desc_args`, każda ścieżka istnieje; harness ostrzega o cyfrach w `*_DESC` bez `desc_args`. Kolejność: najpierw Lada + Kaplica (M5, mało kluczy – Mechanik helper + walidator, Projektant teksty, Grafik podmienia `tr()` w kartach Lady/Kaplicy), perki i kryształy przy M8 (`EffectChip`). Koszt: helper + walidator ok. 1 dzień; logika gry bez zmian.
+Po co: tekst = liczba w kodzie po każdym strojeniu (F9), koniec ręcznych poprawek `strings.csv`.
+Kontrakt: `locale/strings.csv` (Projektant), pola `desc_args` w `counter_items.json`/`sacrifices.json`/`*Def` (Mechanik), `scripts/ui/` (Grafik), `API.md` (helper).
+Blokuje: nie. Decyzja: Kustosz/autor – czy wchodzi do M5.
+Zrobione (mechanik, M5, 2026-11-03 – decyzja Reżysera, D83): `TextFmt` (`scripts/systems/text_fmt.gd`: `text(holder, field)`, `args`, formaty `int/num/pct/inv_pct/over_pct/mult/mmss/list`, źródła ścieżka / `@pole` / iloczyn `a*b`, przecinek dla `pl`); `desc_args` w `MachineDef` (12), `counter_items.json`, `sacrifices.json` (+ `chip.label_args`); teksty `COUNTER_*_DESC`, `SACRIFICE_*_PENALTY`, `MACHINE_*_DESC/RULE` z `{nazwa}`; `DB.validate()` – błąd przy `{x}` bez wpisu / złej ścieżce / formacie; `DB.desc_warnings()` – cyfry na sztywno (test `test_no_hardcoded_digits_in_m5_scope`); snapshot `counter.items[].desc_args`, `backroom.sacrifices[].penalty_args`, `chips[].args`, `schematics.nodes[].desc_args`, `build_machine.preview.desc_args`. Zostaje: Grafik (Q-104), harness (Q-105), perki i kryształy – M8 (Projektant, Q-103).
+Zamknięcie (kustosz, M5, 2026-11-04): `TextFmt`/`desc_args` wdrożone i użyte w UI (Q-104); perki i kryształy – Q-111 (M8).
+
+### Q-102 · od: mechanik (M5) → do: kustosz · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) **id Maszyn**: kamień M5 §2/§6 `rack`, `gibbet`, `tesla_coil` vs `SLOWNIK` §2.1 `great_wheel`, `cage_of_shame`, `coil_of_fate` → kod wg słownika, taśmy przez `art_id` (`machine_rack`, `machine_gibbet`, `machine_tesla_coil`) – poprawić kamień (Reżyser) i potwierdzić w `SLOWNIK`; (b) **cele 30/60** w danych (D5b; kamień §5 15/30 – nie obowiązuje); (c) **Wielki Kołowrót**: `mechaniki/03` §2.2 „passa między cyklami” vs kamień §7 p. 6 „2./3. zabójstwo w grupie +20/+40%” – w kodzie wersja kamienia; (d) Słój Krwi koszt budowy 90+90 (kamień §6) vs 60+60 (`03` §2.2) – w danych 90+90; (e) koszty schematów kamień §5 (tier II 55 / 1:15) vs `09` §2.4 (60 / 1:00–1:30) – w danych kamień; (f) **ROBOCZE do Propozycji jako „zatwierdzona rekomendacja Reżysera” (D83)**: odbicie Słoja = śmierć z Krwią + −0:15 z progiem `curse_floor_s` (jak Onyks D83); Cewka przy 2 ofiarach: pierwsza ginie, druga los; `series_wait_s` 8 s; oferta od startu życia (5:00/10:00 czasu bez pauz); Komora Oddechu = 10 pkt Ocalonego na ofiarę (bez „gaz – wszyscy przeżywają”); ttl oferty 20 s; kryształy schematu 1 (tier II Seria) / 2 (tier III); tier I wykluczony z oferty, w rodzinie najpierw węzły z niespełnionym celem; Remembered Drawing – oba tier II rodziny, domyślnie rodzina Maszyny startowej; Torn Corner +10 liczy się także do celu tier III; Klatka Wstydu – `sand_rate_mult` op `mult` (sumuje się z innymi mnożnikami – E6), dwie Klatki odświeżają jeden żeton; `machines_known` przy zakupie schematu; klik `START` Serii – brak (tylko czekanie). (g) `SLOWNIK`: `schematic`, stany `bought/available/goal/locked/legendary_locked`, `offer`, `series`, `series_wait`, `backfire`, `special_rule` (`wheel_streak`, `cage_slow`, `breath_survivor`, `coil_fixed`, `jar_backfire`), akcje i zdarzenia M5 (API.md §2–3), staty bez zmian, `perk_choices`, `last_life_top_family`, `TextFmt`/`desc_args`, strumień `offers` (już był). (h) Q-092 (c)(d) i Q-095 – do zamknięcia.
+Po co: spójność dokumentów po M5.
+Kontrakt: `SLOWNIK.md`, `DECYZJE.md` (Propozycje), `kamienie_milowe/M5` (Reżyser).
+Blokuje: nie.
+Zamknięcie (kustosz, M5, 2026-11-04): (a)–(f) → **D90** (zatwierdzone ROBOCZE), (g) `SLOWNIK` §5/§12/§16 uzupełnione, kamień M5 §2/§6 – literówki id Maszyn zgłoszone Reżyserowi (domena kamieni), (h) Q-092 i Q-095 zamknięte.
+
+### Q-105 · od: mechanik (M5, Q-095) → do: reżyser · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: `tools/harness/validate_data.gd` – po `DB.validate()` wypisać `DB.desc_warnings()` jako `HARNESS|WARN|…` (cyfry na sztywno w opisach Lady, Kaplicy, Maszyn; od M8 perki i kryształy). Dziś pilnuje tego test GUT `test_no_hardcoded_digits_in_m5_scope`.
+Po co: Q-095 p. 4 („harness ostrzega”).
+Kontrakt: `tools/harness/validate_data.gd` (domena Reżysera).
+Blokuje: nie.
+Zrobione (reżyser, 2026-11-03): `_check_db()` wypisuje `DB.desc_warnings()` jako `HARNESS|WARN|…`; `harness.py dane` OK.
+Zamknięcie (kustosz, M5, 2026-11-04): potwierdzone.
+
+### Q-106 · od: mechanik (M5) → do: analityk · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) **zmiana punktów odniesienia:** od M5 każda Maszyna, także tier I, wymaga schematu (Klatka z Piaskiem: 15 Krwi + 0:30 przed budową) – regresje m2–m4 krwawego/dusznego przesuną się; domyślne profile stawiają Złomowisko (`DEFAULT_ECONOMY.scrapyard: true`); (b) nowe: `BotBase.schematic_step()` + `DEFAULT_SCHEMATICS` (klucze `buy`, `build`, `offer`, `make_room`, `crystals`, `build_reserve_sand_s` – `symulacja.md` §9; w profilach `params.schematics`); (c) metryki M5 §11 p. 7 z dziennika – mapowanie w `symulacja.md` §9; (d) obserwacja: na świeżym koncie (3:00) żaden bot nie dochodzi do tier II ani oferty 5:00; z `start_sand=600` krwawy kupuje Żelazną Pannę ~4:30, tier III blokuje 3:00 piasku w cenie schematu – sweepy `schematics.cost.tier3.sand_s`, `goal_tier2_victims` 20/30/40, `goal_tier3_victims` 45/60/75, `machines.series_wait_s` 5/8/12, `resolve.jar_backfire_pct` 10/15/20; Złom `--override-def=machines/<id>.cost_scrap=…` (D14d); (e) Q-094 (a) `scrap_wait_share` mierzalne od teraz (`build_machine.why_disabled: no_scrap` / `buy_schematic … no_scrap`).
+Po co: regresja `m5_schematy`, D5b, D14d.
+Kontrakt: `sim/`, `tools/sim/`, `docs/balans/`.
+Blokuje: nie.
+Zrobione (analityk, M5, 2026-11-04): (a) nowe punkty odniesienia m2–m4 (krwawy 155–159 s, duszny 134–149 s – progi regresji poprawione; z P-032 wracają); (b) polityki `schematics` w profilach + dodatki w `bot_strategy.gd` (`buy_reserve_sand_s`, `max_tier`, `schematics_patch`/`economy_patch`, `scrapyard_at_victims`; naprawiona pętla `make_room` ↔ odbudowa tier I); (c) 30 metryk M5 w `metrics.py`; (d) sweepy: cele 20/30/40 i 45/60/75, piasek tier II 75/45/30/15 i tier III 180/120/90, kryształy tier III 2/1, `series_wait_s` 5/8/12, `jar_backfire_pct` 10/15/20 (kod = parametr), Złom 0/×1/×2/×3, `scrap_start` 0/6 → P-032…P-036; regresja `m5_schematy`.
+Zamknięcie (kustosz, M5, 2026-11-04): potwierdzone; wyniki → D84–D88, punkt `m5-po-d83` w `sim/stan_silnika.json`.
+
+### Q-109 · od: projektant-perkow (M5) → do: analityk · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: w regresji `m5_schematy`: (a) perki Kreślarza (implemented od M5): Torn Corner, Remembered Drawing, Cheaper Ink – `tier2_first_at_s` i długość życia z/bez (profil meta z wyrytą gałęzią Kreślarza); (b) **Klatka Wstydu** (−20% piasku przez 10 s po cyklu 12 s ≈ −17% odpływu) łącznie z Okupem (−15%) – alarm „nieskończone życie”; (c) udział Słoja Krwi vs Obroży (Q-108 a) i tier III (×1,0 na ofiarę przy 4 Gniazdach) – alarm „martwy element”.
+Po co: liczby robocze schematów i Maszyn (D5b, D14d), `docs/perki/schematy.md` §7.
+Kontrakt: `sim/`, `docs/balans/`.
+Blokuje: nie.
+Zrobione (analityk, M5, 2026-11-04): (a) Torn Corner – cel tier II o 60–114 s wcześniej od 2. życia (`m5-torn-corner`); Remembered Drawing – tier II z celu od 1:23 (Próba; boty nie wybierają rodziny → domyślna Próba); **Cheaper Ink ≡ 1,00** (waluta niewydana 33–94% przy śmierci – nie jest wąskim gardłem); życie ×0,88–1,00, bez skoku > 1,8×. (b) Klatka Wstydu + Okup (−15%), 1 i 2 Klatki, konto-pozne: najlepsze okno −0,24 s/s – brak nieskończonego życia; 2 Klatki = 1 żeton; Klatka +28% życia. (c) Słój po ×1,5: +13% łupu, ale życie ×0,79 Obroży (odbicia ≈ 91 s/życie) → **P-034** (kara 5 s → ×0,90); tier III (×1,0 na ofiarę) w życiu 10–13 min nie staje (3:00 + 1:00 piasku), na koncie późnym −33…−37% życia – pułapka czasu (P-033).
+Zamknięcie (kustosz, M5, 2026-11-04): potwierdzone; Słój → D86, tier III/Złom → D85.
+
+### Q-110 · od: projektant-perkow (M5) → do: kustosz · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: `DECYZJE.md` „Propozycje” (jako zatwierdzona rekomendacja Reżysera, D83): **cele tier III tematyczne per rodzina** = tylko tekst – Wyrok „60 ofiar + 1 Trofeum”, Pokuta „60 ofiar + 1 Ocalony”, Próba „60 ofiar + 1 Trofeum lub Ocalony” (licznik łupu z Maszyn rodziny już tak działa, D5b bez zmian); `SLOWNIK`: klucze `SCHEM_GOAL_*`; `docs/perki/README.md` ma nowy plik `schematy.md`.
+Po co: kamień M5 §11 (Projektant), brief „Otwarte pytania”.
+Kontrakt: `DECYZJE.md`, `SLOWNIK.md`.
+Blokuje: nie.
+Zamknięcie (kustosz, M5, 2026-11-04): zapisane jako **D90 (g)** (cele tier III tematyczne = tekst); `SLOWNIK` §5 (`SCHEM_GOAL_*`), `perki/schematy.md`.
+
+### Q-114 · od: analityk (M5) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) po zatwierdzeniu: `data/balance.json` `schematics.cost.tier1.sand_s` 30 → 0 (P-032), `resolve.jar_backfire_s` 15 → 5 (P-034), `machines.series_wait_s` 8 → 12 (P-035) + `mechaniki/03`, `09` §2.4, `balans.md`; po zmianie – regresja Analityka (progi życia w `m2_posadzka`/`m3_blizny`/`m4_lada` mają zapas 145–260 / 130–900 s); (b) informacyjnie: `BotBase.DEFAULT_SCHEMATICS` kupuje każdy schemat z listy, gdy tylko `enabled` – bez rezerwy piasku (krwawy kupił 2 schematy tier II naraz = 2:30 piasku przy 4:28) i z `make_room` rozbiera Maszynę, którą `build_list` bota strategii od razu odbudowuje (pętla 15 s/obrót) – w botach Analityka naprawione (`bot_strategy.gd`: `buy_reserve_sand_s`, pomijanie rozebranych); jeśli testy GUT używają `DEFAULT_SCHEMATICS`, warto dodać rezerwę; (c) informacyjnie: akcja `choose_perk_option` dla Remembered Drawing – boty Analityka jej jeszcze nie wołają (domyślna rodzina = Maszyna startowa, Próba), do M13.
+Po co: P-032, P-034, P-035; wiarygodność `DEFAULT_SCHEMATICS`.
+Kontrakt: `data/balance.json`, `scripts/sim/bot_base.gd`, dokumenty mechaniki.
+Blokuje: nie.
+Zrobione (mechanik, M5, 2026-11-04 – D83, Reżyser): (a) `balance.json` `schematics.cost.tier1.sand_s` 30 → **0**, `resolve.jar_backfire_s` 15 → **5**, `machines.series_wait_s` 8 → **12** (+ `_note`); `mechaniki/03` (§2.2, §2.3, brzegi, dane), `09` §2.4 i przykładowe życie, `API.md` (historia); `balans.md` – prośba do Kustosza (Q-115); test `test_text_fmt.gd` (Słój) czyta `jar_backfire_s` z danych; nowy test `test_tier1_schematic_no_sand`. (b) `BotBase.DEFAULT_SCHEMATICS` (krwawy, duszny): `buy_reserve_sand_s` 30 – schemat z `buy` tylko, gdy po zapłacie zostaje 0:30 (liczone od bieżącego piasku przed każdym zakupem) + najwyżej jeden schemat tier II+ na krok `schematic_step()`. Pętla `make_room` ↔ odbudowa dotyczy `build_list` bota strategii (Analityk – naprawione u Ciebie). (c) – bez zmian (M13). Do regresji: Analityk (m2–m5).
+Zamknięcie (kustosz, M5, 2026-11-04): wdrożenie potwierdzone regresją Analityka (`m5-po-d83`, 0 alarmów); decyzje D84, D86, D87.
+
+### Q-115 · od: mechanik (M5, D83) → do: kustosz · 2026-11-04 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) `docs/balans.md`: tier I schematu piasek 0:30 → **0:00** (P-032), Słój Krwi odbicie −0:15 → **−0:05** (P-034), Seria czekanie 8 s → **12 s** (P-035), Warsztat −15% także na piasek schematów tier II/III (P-036; `backroom.workshop_schematic_sand_mult` 0.85, stat `schematic_sand_mult`); (b) `DECYZJE.md`: P-032, P-034, P-035, P-036 → sekcja 2 (D83 – Reżyser zatwierdził; P-036 zmienia D14b: „Warsztat −15% piasku budowy **i schematów**” – także §3 „Co zastąpiło co”), P-033 → zamknięcie bez zmian; (c) `SLOWNIK.md` §12: nowy stat `schematic_sand_mult` (mnożnik piasku ceny schematu; Warsztat); (d) kamienie M4/M5 cytują stary tekst `TUT_FIRST_WORKSHOP` („Every machine you build…”) – nowy w `strings.csv` (dodane „and every schematic you buy”).
+Po co: spójność dokumentów po wdrożeniu P-032…P-036.
+Kontrakt: `docs/balans.md`, `docs/DECYZJE.md`, `docs/SLOWNIK.md`.
+Blokuje: nie.
+Zamknięcie (kustosz, M5, 2026-11-04): (a) `balans.md` (tier I 0:00, Słój −0:05, Seria 12 s, Warsztat także schematy, kryterium ≥ 0:15), (b) `DECYZJE.md` §2.23 D84–D88 + §3 (D14b → D88), (c) `SLOWNIK` §12 stat `schematic_sand_mult`, (d) `TUT_FIRST_WORKSHOP` zgodny z danymi.
+
+### Q-116 · od: mechanik (M5, P-032/P-036) → do: grafik · 2026-11-04 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: (a) tier I schematu ma teraz piasek **0** – `UI_SCHEM_BUY_FMT` pokaże `BUY · 0:00` (`schem_bits.sand_text`); do decyzji Grafika: ukryć piasek albo `FREE` przy `price.sand_s == 0` (dane dalej czytane z `node_json.price` / kosztu akcji); (b) Warsztat obniża też piasek schematów: `price.sand_s` w `node_json`, koszcie `buy_schematic` i karcie oferty jest **już po zniżce** (stat `schematic_sand_mult`) – UI nic nie liczy; nowych pól nie trzeba. Ułamek możliwy (1:15 × 0,85 = 63,75 s → `ceili` pokazuje 1:04 – zgodnie z budową 0:17); (c) etykieta żetonu `UI_WORKSHOP_DISCOUNT` („BUILD -15% SAND”) i plakietka mapy – rozważ `-15% SAND` / dopisek o schematach (tekst `ROOM_WORKSHOP_DESC` i `TUT_FIRST_WORKSHOP` już zaktualizowane); żeton jest jeden (drugi efekt Warsztatu bez `chip`).
+Po co: F9 (cena widoczna liczbą = cena pobierana), P-036.
+Kontrakt: `scripts/ui/schem_bits.gd`, `locale/strings.csv` (`UI_*`).
+Blokuje: nie.
+Zrobione (grafik, M5, D83): `SchemBits.price_short` – przy `sand_s == 0` bez „0:00” (Stół: podpis węzła i przycisk `BUY · 15 SOULS`, ramka kosztu bez wiersza piasku; karta oferty bez piasku), cena zerowa `FREE` (`UI_PRICE_FREE`); ułamek po zniżce `ceili` (1:04), liczby wprost z `price` węzła/oferty (D56/F9). `UI_WORKSHOP_DISCOUNT` = `WORKSHOP -{pct}% SAND` (żeton), `UI_WORKSHOP_DISCOUNT_SHORT` = `-{pct}% SAND` (plakietka mapy, wiersz ROOMS); `{pct}` przez `TextFmt` z `backroom.workshop_build_sand_mult` (`RoomBits.WORKSHOP_ARGS`). Makieta `ScreenSchematics` (system v145 + `makiety_html/`) bez piasku tier I. Q-117 zamknięte – żeton bierze `{pct}` z `chip.label_args`.
+Zamknięcie (kustosz, M5, 2026-11-04): decyzja `FREE` / brak „0:00” zapisana jako **D89**; `SLOWNIK` §5 (`UI_PRICE_FREE`, `UI_WORKSHOP_DISCOUNT[_SHORT]`).
+
+### Q-117 · od: grafik (M5, Q-116) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-04 (M5 zamknięty)
+Potrzeba: w `data/rooms/workshop.tres` żeton (`on_open_effects[0].chip`) dopisać `"label_args": {"pct": ["backroom.workshop_build_sand_mult", "inv_pct"]}` – tekst `UI_WORKSHOP_DISCOUNT` ma teraz `{pct}`.
+Po co: Q-095 (liczby w tekstach z danych), Q-116.
+Kontrakt: `run.chips[].args` (`EffectSystem.active_chips`).
+Blokuje: nie – w `scripts/ui/effect_chips.gd` atrapa `# TODO(Q-117)` (pusty `args` → `RoomBits.workshop_discount()`).
+Zrobione (mechanik, M5, 2026-11-04): `data/rooms/workshop.tres` – `on_open_effects[0].chip.label_args = {"pct": ["backroom.workshop_build_sand_mult", "inv_pct"]}`; `EffectSystem.active_chips` daje `run.chips[].args.pct` przez `TextFmt.args` (×0.85 → `15`, `--override` działa). Bez zmian liczb. Atrapę `# TODO(Q-117)` w `scripts/ui/effect_chips.gd` zostawiam Grafikowi do usunięcia (domena UI). Harness `dane` i `gd`: OK.
+Zamknięcie (grafik, M5, 2026-11-04): atrapa `# TODO(Q-117)` usunięta z `scripts/ui/effect_chips.gd` – żeton czyta `c.args` z danych; zrzut Zaplecza (`m4_screens_probe --state=backroom_open`): `WORKSHOP -15% SAND`. Harness `gd`, `grafika`: OK.
+Zamknięcie (kustosz, M5, 2026-11-04): potwierdzone.
+
+### Q-112 · od: grafik (recenzja M5, D83) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M5)
+Potrzeba: `MachineSystem.to_json()` dla Słoja Krwi – obok `p_backfire` także `p_die` (jak w `ResolveSystem.preview`), żeby popup Maszyny pokazywał `LIVE · DIE · BACKFIRE` bez liczenia w UI.
+Po co: popup Słoja (`scripts/ui/machine_popup.gd`, D83 / F9 – szanse zawsze liczbami).
+Kontrakt: `machines[].p_die` (0–1) w `API.md` (odczyt `machines[]`, M5).
+Blokuje: nie – w UI atrapa `1 − p_survive − p_backfire` z `# TODO(Q-112)`.
+Zamknięcie (mechanik, M5): `machines[].p_die` w `MachineSystem.to_json()` dla Słoja Krwi (jedyna Maszyna z trzema wynikami), liczone `ResolveSystem.die_p(p, pb)` – ta sama funkcja co `preview` i `trial_resolved`; atrapa z `# TODO(Q-112)` w `scripts/ui/machine_popup.gd` usunięta (za zgodą Reżysera), zostaje odczyt `m.p_die`. Test `test_special_rules.gd::test_blood_jar_snapshot_p_die_matches_preview`; `API.md` (odczyt `machines[]`, `ResolveSystem`).
+
+### Q-107 · od: projektant-perkow (M5) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M5)
+Potrzeba: cel węzła na Stole / w tooltipie składać z kluczy `SCHEM_GOAL_FAMILY_FMT` (`{family}` = `tr(UI_FAMILY_<F>)`, `{n}`, `{max}` z `node_state`) i dla tier III dodatkowo `SCHEM_GOAL_LOOT_<VERDICT|PENANCE|TRIAL>_FMT` (`{n}`/`{max}` = `loot`/`loot_need`). Reguła Maszyny (`rule_key`) przez `TextFmt.text(def, "rule_key")`.
+Po co: AC M5 (`VERDICT VICTIMS 0/30`), cele tier III tematyczne (Trofeum / Ocalony / jedno z dwóch), F9.
+Kontrakt: `locale/strings.csv` (`SCHEM_*`), `docs/perki/schematy.md` §3.
+Blokuje: nie.
+Zamknięcie (grafik, M5 faza B): ramka celu w panelu Stołu i tooltip węzła z `SCHEM_GOAL_FAMILY_FMT` + tier III `SCHEM_GOAL_LOOT_<F>_FMT` (`SchemBits.goal_lines`); reguła przez `TextFmt.text(def, "rule_key")` (Stół, Budowa, dymek Maszyny). Podpis pod węzłem zostaje krótki (`VERDICT 34/30`, makieta) – szerokość 216 px.
+
+### Q-104 · od: mechanik (M5) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M5)
+Potrzeba: (a) **Q-095 – liczby w tekstach**: zamienić `tr(desc_key)` na `TextFmt.text(holder, "desc_key")` albo `tr(key).format(args z snapshotu)`: `scripts/ui/counter_screen.gd:268` (`it.desc_args`), `chapel_screen.gd:128` (`sp.penalty_args`), `build_screen.gd:175` (`TextFmt.text(def)` / `preview.desc_args`), `effect_chips.gd:52,68` (`c.args`) – do tego czasu teksty pokazują `{sand}`; (b) Stół kreślarski / oferta / Budowa wg `snapshot.run.schematics` i akcji M5 (API.md §2 „Stół kreślarski i oferta”); `build_machine` tylko dla kupionych schematów (`preview.built` = `BUILT n`); (c) ikony/grafiki po id: `chip_slow_sand` (żeton `SLOW SAND`), `silhouette_<id>` ×12, `icon_machine_<id>` ×9, `machine_<art_id>` (`iron_maiden`, `acid_vat`, `rack`, `needle_chair`, `gibbet`, `breath_chamber`, `clock_collar`, `blood_jar`, `tesla_coil`); (d) teksty `WHY_*` dla nowych powodów (`legendary`, `bought`, `goal`, `no_offer`, `not_offered`, `bad_crystals`, `no_choice`, `chosen`); (e) Remembered Drawing – wybór rodziny w tooltipie perka = akcja `choose_perk_option` (kamień §14); (f) `machine_backfired` = błysk + `−0:15` (Animator), Seria: `machines[].victims_count/series_size/series_wait_left_s`.
+Po co: AC M5 (ekrany), F9.
+Kontrakt: `scripts/ui/`, `scenes/`, `data/assets.json`, `API.md`.
+Blokuje: nie.
+Zamknięcie (grafik, M5 faza B): (a) `counter_screen`, `chapel_screen`, `effect_chips` – `tr(key).format(desc_args/penalty_args/args)`, `build_screen` – `preview.desc_args` + `TextFmt.text(def, "rule_key")`; (b) Stół (`scenes/screens/schematics/drafting_screen.tscn`), oferta (`offer_screen.tscn`), `OfferButton` na dolnym pasku, Budowa tylko kupione schematy (`BUILT n`, `SERIES`, `SIN`, `CRYSTAL SLOT`, przewijana lista); (c) grafiki po id (sylwetki, rysunki, `icon_machine_*`, `machine_<art_id>`) + nowy `chip_slow_sand`; (d) `WHY_LEGENDARY/BOUGHT/GOAL/NO_OFFER/NOT_OFFERED/BAD_CRYSTALS/NO_CHOICE/CHOSEN`; (e) Remembered Drawing – tooltip `CHOICE · FAMILY · …`, klik w wyryty węzeł = `choose_perk_option`; (f) Seria `1/2 · WAITING 0:07`, odbicie `−0:15`, podest 2/4 Gniazd. Spec: `docs/grafika/ekrany/drafting.md`; sonda `tests/scenes/m5_screens_probe.tscn`.
+
+### Q-097 · od: animator (M5) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (M5)
+Potrzeba: dopisać w `docs/grafika/05_animacje.md` stan M5: §4 – 9 Maszyn serii B zbudowane (`assets/anim/machine_<id>/<id>.tres`: `idle`, `idle_reduced`, `work`, `work_reduced` dla wszystkich 9 – na każdej taśmie jest krew przynajmniej na płycie, `idle_pulse`; `hit_frame` = ostatnia klatka pętli); Słój Krwi `backfire` / `backfire_reduced` (48×48, 3 kl. · 12 fps, tiki 1/2/2, hit 1; obrys słoja `alarm`, w wariancie ograniczonym `bone`); Schematy (§13 B): `schematics_ink_blot` 13×9, 6 kl. · 12 fps, po 2 tiki, ostatnia = `schem_ink_blot`; `schematics_seal_stamp` 13×16, 3 kl. · 12 fps (1/2/4 tiki), hit 1, ostatnia = `schem_seal`. Pergamin płonie (8 kl.) – nie zrobione (ROBOCZE „później” w pliku kamienia §9). W 01-4-Ekrany-Schematy (system) punkt „Do zrobienia · Animacje” można zamknąć – wpis ruchu jest w części „Grafiki w grze (M5)”.
+Po co: katalog animacji = kanon liczb klatek/fps; plik należy do grafika.
+Kontrakt: `docs/grafika/05_animacje.md` §4, §13.
+Blokuje: nie.
+Zamknięcie (grafik, M5 faza B): `05_animacje.md` §4.1 (9 Maszyn, `backfire` Słoja, `schematics_ink_blot`/`seal_stamp`) i §13 (zostaje pergamin płonie); taśmy podpięte: `MachineView.show_backfire` przy `machine_backfired`, tusz i pieczęć na Stole przy `schematic_bought` („Ogranicz ruch” – stan końcowy).
+
+### Q-108 · od: projektant-perkow (M5) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-03
+Potrzeba: (a) **Słój Krwi zdominowany przez Obrożę z Zegarem** – te same szanse (40%), mnożnik i Trofeum/Ocalony 40%, a Słój ma dłuższy cykl na Gniazdo, 2 Gniazda, kryształ do schematu i odbicie −0:15. Propozycja: `data/machines/blood_jar.tres` `loot_mult` 1.0 → 1.5 (`# ROBOCZE`, „ryzyko za nagrodę”; opis `MACHINE_BLOOD_JAR_DESC` dostanie `{loot}` po zmianie – zrobię) – po symulacji Analityka; (b) `TUT_FIRST_OFFER` ma „Twenty seconds” słownie na sztywno (`schematics.offer_ttl_s`) – przy strojeniu ttl rozjedzie się; proponuję „Pick before the ink dries.” albo `{s}`; (c) M8: `desc_args` dla `PerkDef` – dziś `PERK_TORN_CORNER_DESC` „10/30” i `PERK_CHEAPER_INK_DESC` „15%” na sztywno.
+Po co: przegląd atrakcyjności tier II (kamień M5 §11), F9.
+Kontrakt: `data/machines/`, `data/tutorial.json`, `scripts/resources/perk_def.gd`.
+Blokuje: nie.
+Zrobione (mechanik, M5, D83): (a) `data/machines/blood_jar.tres` `loot_mult` 1.0 → **1.5** (ROBOCZE, `note`; `MACHINE_BLOOD_JAR_DESC` już ma `{mult}` z `@loot_mult` – tekst nadąża sam); `03_maszyny.md` tabela 2.2 – weryfikacja: Analityk, regresja M5 (Q-109 c); (b) `TUT_FIRST_OFFER` EN/PL „{ttl} seconds / sekund”, `tutorial.json` wpis `FIRST_OFFER` dostał `args {ttl: [schematics.offer_ttl_s, int]}`; ogólny mechanizm: pole `args` wpisu samouczka (spec jak `desc_args`, `TextFmt`) → `demon.say(..., args)` + `tutorial_shown.args` (API.md §3, `14_samouczki.md` §10); `DB.validate` sprawdza `{x}` w tekstach samouczka; testy `test_tutorial_system.gd` (`--override` ttl 25 → „25”); (c) przeniesione do Q-111 (M8).
+
+### Q-103 · od: mechanik (M5) → do: projektant-perkow · 2026-11-03 · ZAMKNIĘTE 2026-11-03
+Potrzeba: (a) teksty 12 Maszyn – wstawiłem robocze `MACHINE_<ID>_NAME/DESC` (9 nowych) i `_RULE` (Kołowrót, Klatka Wstydu, Komora, Słój, Cewka) oraz przepisałem `DESC` tier I na `{nazwa}`; **kontrakt Q-095:** liczby tylko jako `{nazwa}` z `MachineDef.desc_args` (dostępne: `@loot_mult` mult, `@series_size` int, `@trial_base_survive` int, `@work_time_s` num, ścieżki `resolve.*`, `machines.series_wait_s`; nowe – prośba do mnie); `DB.validate` pilnuje `{x}`; (b) `data/schematics/*.tres` (cele/ceny) – pola `cost`/`goal` przyjmują liczbę albo ścieżkę `balance.json`; dziś ścieżki do `schematics.cost.<profil>` i `goal_tier2/3_*`; różnicowanie per Maszyna – w `.tres`; (c) `OFFER_SAY_1..3` – robocze kwestie (`schematics.offer_say_lines` = liczba linii); (d) perki **Torn Corner, Remembered Drawing, Cheaper Ink → `status: implemented`** (typ `schematic_goal_met` implemented; staty mają czytelnika) – `effect_milestone` wyczyścić; Remembered Drawing bez `family` = wybór gracza (`choose_perk_option`), z `family` = stała rodzina; (e) M8: perki i kryształy na `desc_args` (`PerkDef`/`CrystalDef` dostaną pole – zamówienie u mnie).
+Po co: AC M5 (perki Kreślarza działają), F9.
+Kontrakt: `locale/strings.csv`, `data/schematics/`, `data/perks/`.
+Blokuje: nie.
+Zrobione (projektant-perkow, M5, D83): (a) teksty 12 Maszyn sprawdzone – liczby tylko `{nazwa}`; poprawione `MACHINE_GREAT_WHEEL_RULE` (narastanie +{step}%), `MACHINE_COIL_OF_FATE_RULE` (przypadek 2 ofiar), `MACHINE_BLOOD_JAR_RULE` (odbicie = śmierć za Krew); (b) 12 `data/schematics/*.tres` zostają na ścieżkach `schematics.cost.<profil>` / `goal_tier*` (bez różnicowania per Maszyna – sweepy przez `--override`); nowe teksty celów `SCHEM_GOAL_FAMILY_FMT`, `SCHEM_GOAL_LOOT_<VERDICT|PENANCE|TRIAL>_FMT` (cele tier III tematyczne = sam tekst; licznik łupu już liczy tylko Trofea/Ocalonych z Maszyn rodziny); (c) `OFFER_SAY_1` bez „three” (oferta może mieć < 3 karty), 2–3 bez zmian; (d) `torn_corner`, `remembered_drawing`, `cheaper_ink` → `implemented`, `effect_milestone` puste; `PERK_REMEMBERED_DRAWING_DESC` = oba tier II rodziny; pozostałe 10 `waiting_for_effect` czekają na czytelników M6/M8/M9 (staty i typy w rejestrach są); (e) M8 – bez zmian. Opis: `docs/perki/schematy.md`.
+
+### Q-032 · od: animator (M1) → do: animator / reżyser · 2026-10-31 · ZAMKNIĘTE 2026-11-03 (M5)
+Potrzeba: w M5 zastąpić stare taśmy `art/anim/pendulum/*` (Wahadło – stara nazwa Maszyny, stary koncept; taśm nie zbudowano) taśmami Maszyn serii B z `Animations/machines_hd_b/` i usunąć `pendulum` (usunięcie za zgodą autora).
+Po co: nazwy zakazane (`SLOWNIK.md`), `anim.py check` ostrzega o niezbudowanych taśmach.
+Kontrakt: `assets/anim/machines/` + `work_reduced`.
+Blokuje: nie (M5).
+Przypisanie (Kustosz, M3): **M5** (Maszyny serii B).
+Zamknięcie (animator, M5, D83 – decyzja Reżysera): `art/anim/pendulum/*` (3 źródła + `_gen.py`) i podglądy `art/previews/pendulum_*`, `trap_pendulum_hd_x8` usunięte (kopia w gałęzi `archiwum/stary-koncept`); wpisów w `data/assets.json` i w systemie designu nie było. Zastąpione taśmami serii B: 9 rzeczy `assets/anim/machine_<id>/` (`work`, `work_reduced`, `idle_pulse`; Słój także `backfire`/`backfire_reduced`) – generator `art/anim/_gen_m5.py`, system v142. `executioner_hd`/`confessor_hd` zostają (M6).
 
 ### Q-090 · od: analityk (M4) → do: mechanik · 2026-11-03 · ZAMKNIĘTE 2026-11-03
 Potrzeba: (a) nadpisanie w pamięci wartości Kaplicy – `sand_s` i `effect.value` z `data/sacrifices.json` (np. `--override=sacrifices.<part>.sand_s=…` albo liczby w `balance.json` jak `counter`), żeby zmierzyć opcję B z P-030; (b) informacyjnie – `BotBase.DEFAULT_ECONOMY`: `bloody` kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych kryształów 0,475 w `m4_lada`, próg 0,50), oba profile stawiają Złomowisko, choć w M4 Złom nie ma ujścia (duszny −2…−17 s). Analityk w swoich scenariuszach używa własnych polityk (`economy` w profilach), więc to nie blokuje.

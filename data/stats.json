@@ -484,6 +484,15 @@
       "note": "D18 · perki/00 §4.7 · M3 rejestr, czytelnik M8 · Deeper Pockets +1"
     },
     {
+      "id": "schematic_sand_mult",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "schematic",
+      "note": "P-036 (D83 2026-11-04) · M5: czyta SchematicSystem.price (piasek odblokowania schematu, tier II/III; tier I 0 s – P-032) · Warsztat ×0.85 (mult, room:workshop – balance backroom.workshop_schematic_sand_mult). Palec z Kaplicy nie działa na schematy (decyzja autora 2026-11-03) – stąd osobny stat, nie build_sand_mult · ROBOCZE"
+    },
+    {
       "id": "schematic_cost_currency_mult",
       "default": 1.0,
       "min": 0.7,

@@ -1,0 +1,24 @@
+# M5 · kiedy pojawia się pierwszy tier II/III – świeże konto vs konto-srednie (10 żyć, 12 perków) vs konto-pozne (25 żyć,
+# 26 perków, w tym Kreślarz). Boty z polityką `schematics` z profili (sim/boty/*.json: buy z rezerwą piasku 60 s,
+# Złomowisko przy 10 ofiarach rodziny, oferta – rodzina bota). Q-106 (d), D5b, M5 §11 p. 7.
+nazwa: m5-postep-konta
+hipoteza: "Tier II (30 ofiar rodziny + 55 waluty + 1:15 piasku + 3 Złomu, sztuka 0:30–0:40 + 3–6 Złomu) jest osiągalny na koncie średnim (D5b: przed 12:00 bez oferty w ≥ 30% żyć); tier III pojawia się na koncie średnim"
+kryterium: "tier2_before_720_no_offer ≥ 0,30 na konto-srednie; tier3_bought > 0 na konto-srednie; scrap_wait_share ≤ 0,25"
+typ: macierz
+nadpisania: {}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: [nowe, konto-srednie, konto-pozne] }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_goal_met, tier2_goal_met_at_s, tier2_bought, tier2_bought_buy, tier2_before_720_no_offer,
+          tier2_first_at_s, tier2_built, tier2_built_at_s, tier3_goal_met, tier3_goal_met_at_s, tier3_bought, tier3_built,
+          tier3_first_at_s, schematics_bought_per_life, schematic_sand_s, tier23_sand_s, offers_shown, offer_pick_rate,
+          offer_tier2_share, offer_built_share, scrap_wait_s, scrap_wait_share, scrap_produced, scrapyard_built_at_s,
+          blood_total, souls_total, blood_unspent_share, souls_unspent_share, family_share, tier23_built_by_def,
+          tier23_loot_vs_cost, series_fill_rate, crystal_to_schematic_ratio, scars_per_life, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

@@ -2,11 +2,11 @@
 
 Właściciel: Kustosz. Aktualizowany po każdym zamkniętym kamieniu/zadaniu. Kamienie i kryteria akceptacji: `docs/kamienie_milowe/` (przegląd: `00_przeglad.md`). Kanon: `docs/DECYZJE.md`.
 
-_Ostatnia aktualizacja: 2026-11-03 (M4 zamknięty; decyzje D77–D83; brief M5)_
+_Ostatnia aktualizacja: 2026-11-04 (M5 zamknięty; decyzje D84–D92; M6 w toku, brief `briefy/2026-11-04-m06.md`)_
 
 ## Faza
 
-**M0–M4 zrobione** (recenzje `recenzje/M0.md`…`M4.md`; testy wizualne i testy z autorem odłożone, D59). **M4 zrobiony** (gałąź `m04-krysztaly`, brief `briefy/2026-11-02-m04.md`, recenzja `recenzje/M4.md`: ZATWIERDZONE Z UWAGAMI; regresja Analityka m0–m4 zielona, punkt `m4-lada`). Merge do `main` po akceptacji autora (D34) – commity M0–M4 czekają. **Następny: M5 – Schematy i 12 Maszyn** (brief `briefy/2026-11-03-m05.md`). **D83:** kamienie idą jeden po drugim bez STOP na decyzje i testy; otwarte kwestie rozstrzyga Reżyser rekomendacją (wyjątki: `CLAUDE.md`, `POZA_MVP`, merge do `main`, M14).
+**M0–M5 zrobione** (recenzje `recenzje/M0.md`…`M5.md`; testy wizualne i testy z autorem odłożone, D59, D83). **M5 zrobiony** (gałąź `m05-schematy`, brief `briefy/2026-11-03-m05.md`, recenzja `recenzje/M5.md`: ZATWIERDZONE Z UWAGAMI, uwagi 1–5 zamknięte; regresja Analityka m0–m5 zielona, 0 alarmów, punkt `m5-po-d83`). Merge do `main` po akceptacji autora (D34) – commity M0–M4 czekają, M5 do commitu na `m05-schematy` (Reżyser). **M6 w toku** – Ocaleni, Chór, Alembik, pomocnicy (gałąź `m06-ocaleni`, brief `briefy/2026-11-04-m06.md`). **D83:** kamienie idą jeden po drugim bez STOP na decyzje i testy; otwarte kwestie rozstrzyga Reżyser rekomendacją (wyjątki: `CLAUDE.md`, `POZA_MVP`, merge do `main`, M14).
 
 ## Kamienie milowe
 
@@ -17,8 +17,8 @@ _Ostatnia aktualizacja: 2026-11-03 (M4 zamknięty; decyzje D77–D83; brief M5)_
 | M2 | Posadzka, Maszyny, Zsyp | `kamienie_milowe/M2_posadzka_maszyny_zsyp.md` | **zrobiony (AC 1–13 z uwagami; AC14 pominięty – test autora odłożony, D59)** | recenzja `recenzje/M2.md`; harness OK, GUT 170/170 |
 | M3 | Śmierć, Blizny, Drzewo Blizn | `kamienie_milowe/M3_smierc_blizny_drzewo_blizn.md` | **zrobiony (AC 1–10; AC11 test #2 odłożony, D59)** | recenzja `recenzje/M3.md`; harness OK, GUT 238/238 |
 | M4 | Kryształy, części, Lada Demona, Zaplecze | `kamienie_milowe/M4_krysztaly_czesci_lada_zaplecze.md` | **zrobiony (AC 1–9 wg recenzji; czucie i czytelność odłożone, D59)** | recenzja `recenzje/M4.md`; harness OK, GUT 308/308 |
-| M5 | Schematy i 12 Maszyn | `kamienie_milowe/M5_schematy_i_12_maszyn.md` | **następny** (brief `briefy/2026-11-03-m05.md`) | test z autorem odłożony (D59, D83) |
-| M6 | Ocaleni, Chór, Alembik, pomocnicy | `kamienie_milowe/M6_ocaleni_chor_alembik_pomocnicy.md` | nie rozpoczęty |  |
+| M5 | Schematy i 12 Maszyn | `kamienie_milowe/M5_schematy_i_12_maszyn.md` | **zrobiony (AC 1–9 wg recenzji; czucie i czytelność odłożone, D59/D83)** | recenzja `recenzje/M5.md`; harness OK, GUT 382/382; regresja m0–m5 zielona |
+| M6 | Ocaleni, Chór, Alembik, pomocnicy | `kamienie_milowe/M6_ocaleni_chor_alembik_pomocnicy.md` | **w toku** (brief `briefy/2026-11-04-m06.md`) | bez STOP (D83); `trial_points` = D91 (±10) |
 | M7 | Trofea, Haki, rzadcy, Tłum i Sito | `kamienie_milowe/M7_trofea_haki_rzadcy.md` | nie rozpoczęty |  |
 | M8 | Koperty, Karty Losu, Ręka, demon na dolnym pasku | `kamienie_milowe/M8_koperty_karty_reka.md` | nie rozpoczęty | **test z autorem** |
 | M9 | Lata, Kajdany, finał, Kręgi | `kamienie_milowe/M9_lata_kajdany_final_kregi.md` | nie rozpoczęty |  |
@@ -33,14 +33,24 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 ## W toku
 
 - Testy z autorem (#1, #2, ew. po M5) **odłożone** (D59, D83); scenariusz `testy/2026-11-02-test1.md` czeka. Zaległe AC wizualne (M0 AC1–2, M1 AC8, M2 AC2/AC8/AC10/AC14, M3 AC2/AC11, M4 czucie i czytelność Lady/Zaplecza/Kaplicy) zbierają się na późniejszy test.
-- Commit M4 na `m04-krysztaly` – Reżyser; merge do `main` po akceptacji autora (D34). Commity M0–M3 czekają na merge.
+- **M6 – Ocaleni, Chór, Alembik, pomocnicy** (gałąź `m06-ocaleni`; brief `briefy/2026-11-04-m06.md`): Mechanik ‖ Grafik faza A ‖ Projektant; potem Animator, Recenzent, Kustosz, Analityk (regresja `m6_ocaleni`, A/B `trial_points` 10 vs 15, pomiary P-030/P-031 – Q-118).
+- Commit M5 na `m05-schematy` – Reżyser; merge do `main` po akceptacji autora (D34). Commity M0–M4 czekają na merge.
 
 ## Następne
 
-1. **M5 – Schematy i 12 Maszyn** (`briefy/2026-11-03-m05.md`).
-2. Z kolejki do M5: Q-007, Q-032, Q-092 (Mechanik: Upust 0,20, `debug_crystal_tier1` off), Q-093 (Grafik: ikony ROOMS, żetony Szału/Łaski), Q-094 (Analityk: D14b, `scrap_wait_share`, punkt po P-029). Do M6: Q-090, pomiar Chapel Key (D79); po M6 pomiar ścieżki dusznej (D80). Do M7: Q-080.
+1. **M6 – Ocaleni, Chór, Alembik, pomocnicy** (`briefy/2026-11-04-m06.md`).
+2. Z kolejki: Q-118 (Analityk: Chapel Key, ścieżka duszna po M6, A/B `trial_points`, ponowny pomiar cen Stołu i Warsztatu po M8), Q-093 (Grafik: ikony ROOMS, żetony Szału/Łaski – sprawdzić, czy domknięte w M5), Q-007 (promo, scena/seed), Q-113 (krzywa życia poniżej D7 – decyzja Reżysera). Do M7: Q-080. Do M8: Q-111 (`desc_args` w `PerkDef`/`CrystalDef`). Q-096 zapisane jako D92 (zamknięte).
 
 ## Zrobione
+
+- **2026-11-04 – M5 Schematy i 12 Maszyn** (gałąź `m05-schematy`; brief `briefy/2026-11-03-m05.md`; recenzja `recenzje/M5.md`: ZATWIERDZONE Z UWAGAMI).
+  - Powstało: `SchematicSystem` (Stół kreślarski, cele 30/60, oferta demona 1 z 3, kryształy w cenie schematu, `Meta` schema 3), 9 nowych Maszyn serii B (razem 12: Żelazna Panna, Kwasowa Kadź, Wielki Kołowrót, Szklana Ścieżka/Krzesło Igieł/Klatka Wstydu/Komora Oddechu, Skrzynia Kluczy/Obroża z Zegarem/Słój Krwi/Cewka Losu – id wg `SLOWNIK` §2.1), Seria (2/3 Gniazda, `series_wait_s` 12), reguły specjalne (`special_rule:*`), `SIN MATCH`, slot kryształu tier II+, odbicie Słoja, `TextFmt`/`desc_args` (liczby w opisach z danych), perki Kreślarza (Torn Corner, Remembered Drawing, Cheaper Ink – `implemented`), akcje `open_drafting`, `buy_schematic`, `open_offer`, `pick_offer`, `decline_offer`, `reroll_offer`, `choose_perk_option`, ekrany Stół/Oferta/Budowa (`BUILT n`), popup Słoja `LIVE · DIE · BACKFIRE`, taśmy 9 Maszyn + `backfire`/`schematics_ink_blot`/`seal_stamp`, `pendulum` usunięte.
+  - AC (M5 §13): 1–8 ✅; 9 (10 000 rzutów, macierz, sweepy) ✅ po Analityku; **czucie i czytelność – odłożone (D59/D83)**. Cele schematów 30/60 (D5b).
+  - Harness `all -q` OK (selftest, dane, grafika 17 tokenów/436 PNG, gd 150 plików, **GUT 382/382, 3427 asercji**, sym seed 1), `DB.validate()` 0 błędów, `desc_warnings` czyste, konsola czysta, 8 wymagań symulacji spełnione (determinizm seed 1–2 `cmp`); efekty `implemented` 37 / `planned` 20; perki `waiting_for_effect` 10; assety: `ok` 9, `placeholder` 495, `missing` 0.
+  - Pomiar odniesienia (Analityk, regresja m0–m5, determinizm 293 par, punkt `m5-po-d83` w `sim/stan_silnika.json`): życie 1 duszny 181 s / krwawy 243 s / pół-na-pół 232 s / ostrożny 232 s / proba 252 s (w D7); Słój ×0,90 Obroży (594 vs 660 s, łup +13%); Seria: Klatka 0,72, Kadź 0,82; Warsztat 18–25,5 s/życie (kryterium D14b obniżone do ≥ 0:15 – D88); tier II z celu 100% w „życiu D7”, `scrap_wait_share` ≤ 25% 80/80; Klatka Wstydu + Okup – brak nieskończonego życia. Wyniki w `sim/wyniki/` tylko podsumowania (D76).
+  - Decyzje: **D84–D92** (zatwierdzone rekomendacje Reżysera wg D83, `DECYZJE.md` §2.23): D84 schemat tier I 0 s (P-032), D85 cele 30/60 + Złom 3/6/10 + `scrap_start` 0 + ceny tier II/III bez zmian (P-033; ponowny pomiar po M6–M8), D86 Słój odbicie 5 s (P-034), D87 Seria 12 s (P-035), D88 Warsztat −15% także na piasek schematów + kryterium ≥ 0:15 (P-036, zmiana D14b), D89 `FREE` / brak „0:00” w UI, D90 ROBOCZE Mechanika (Q-102, Q-110), D91 M6 `trial_points` = D16 ±10 (kamień M6 poprawiony), D92 odbicie Onyksu nie zabija (Q-096). P-032…P-036 przeniesione z §7 (brak otwartych propozycji).
+  - Zamknięte prośby: Q-092, Q-094 (b, c → Q-118), Q-095, Q-096, Q-097, Q-102, Q-103, Q-104, Q-105, Q-106, Q-107, Q-108, Q-109, Q-110, Q-112, Q-114, Q-115, Q-116, Q-117. Otwarte nowe: Q-113 (krzywa życia poniżej D7 – decyzja Reżysera; ponowny pomiar po M6–M8), Q-118 (Analityk, M6/M8). Q-111 (M8) bez zmian.
+  - Uwagi recenzji M5: 1 testy migracji Meta 2→3 i round-trip `perk_choices`/`last_life_top_family` ✅ (Mechanik); 2 popup Słoja 3 szanse ✅ (Q-112); 3 dymek oferty ✅ (mieści się); 4 ceny tier II/III ROBOCZE ✅ (Analityk, D85); 5 bot `random` bez oferty ✅ (pokrycie `test_m5_life.gd` + regresja).
 
 - **2026-11-03 – M4 Kryształy, części, Lada Demona, Zaplecze** (gałąź `m04-krysztaly`; brief `briefy/2026-11-02-m04.md`; recenzja `recenzje/M4.md`: ZATWIERDZONE Z UWAGAMI).
   - Powstało: `PartDef` (Złom), `CrystalDef` ×4 (Kwarc, Granat, Onyks, Opal), `RoomDef` ×7, `CounterSystem` (12 pozycji, `counter_items.json`), `BackroomSystem` (Złomowisko, Warsztat, Kaplica; Chór/Alembik/Hakownia/Piec – `NOT YET`), klucze i `KeyChoicePopup`, Kaplica (4 części ciała, `sacrifices.json`), kryształy w `MachineSystem`/`ResolveSystem`, żetony efektów (`EffectChip`), akcje `open_counter`, `buy_counter`, `open_backroom`, `open_room`, `build_room`, `use_key`, `sacrifice`, `insert_crystal`, perki Quartz Seed / Master's Workshop / Chapel Key (`implemented`), ekrany Lada, Zaplecze, Kaplica, zakładki CRYSTALS/ROOMS/DEMON, demon za Ladą (wariant B), taśmy M4.
@@ -96,6 +106,8 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 | 2026-11-02 | M3 zamknięty: recenzja ZATWIERDZONE Z UWAGAMI, końcowa regresja Analityka zielona (`m3-final`), D69–D76 w `DECYZJE.md` §2.21, `balans.md`/`KONCEPT.md`/`SLOWNIK` §14/`KOLEJKA` zaktualizowane, Q-080…Q-082, brief M4 (`2026-11-02-m04.md`) |
 | 2026-11-03 | M4 Analityk: regresja m0–m4 **zielona** (nowa `regresja/m4_lada`: krwawy/duszny/ostrożny/losowy × 10 seedów, determinizm 40 par; m2/m3 izolowane bez Lady = m3-final); punkt `m4-lada`. **Alarmy:** D7 – krwawy 354 s vs duszny 184 s (×1,94; „chciwy” Upust 606 s) → P-029 (krok Upustu 0,20: 247–305 s, ×1,28–1,36); Kaplica/Chapel Key skok ×1,8–2,9 → P-030; Dusze bez czasu poza Okupem (+20 s) → P-031. Q-082: Próba nie dominuje po Ladzie (0,96×). Q-090 (Mechanik), Q-091 (Kustosz) |
 | 2026-11-03 | M4 zamknięty: recenzja ZATWIERDZONE Z UWAGAMI, D77–D83 w `DECYZJE.md` §2.22 (P-029…P-031 przeniesione), `balans.md` (Upust +20 pp), kamień M4 §11 (próg D81), `SLOWNIK` §15, `KOLEJKA` (Q-092…Q-094), Q25 do autora, brief M5 (`2026-11-03-m05.md`) |
+| 2026-11-04 | M5 Analityk – końcowa regresja m0–m5 **zielona** po D83 (P-032/P-034/P-035/P-036, Q-114; determinizm 293 par): życie 1 duszny 181 / krwawy 245 / pół-na-pół 230 s (D7), progi m2–m4 wróciły sprzed M5; na kodzie Słój ×0,90 Obroży, Seria Klatka 0,72 / Kadź 0,82, Warsztat 18–25,5 s (< 0:30 D14b – P-036 opcja B do decyzji); punkt `m5-po-d83` w `sim/stan_silnika.json` |
+| 2026-11-04 | M5 zamknięty: recenzja ZATWIERDZONE Z UWAGAMI, końcowa regresja Analityka zielona (`m5-po-d83`), D84–D92 w `DECYZJE.md` §2.23 (P-032…P-036 przeniesione z §7, zmiana D14b → D88), `balans.md` (tier I 0:00, Słój −0:05, Seria 12 s, Warsztat także schematy), `mechaniki/08` (kryterium ≥ 0:15), `SLOWNIK` §12/§16, `KOLEJKA` (zamknięte Q-092, Q-094, Q-095, Q-102, Q-105, Q-106, Q-109, Q-110, Q-114…Q-117; nowe Q-118), brief M6 uzupełniony o D91 i D88 |
 
 ## Odzysk ze starego kodu
 
@@ -103,7 +115,7 @@ Zrealizowany w M0 (stary kod usunięty z drzewa, `Rng`, `Save`, `Settings`, GUT,
 
 ## Znane braki
 
-- Efekty `planned`/`implemented` i perki `waiting_for_effect` – liczby z `harness.py all -q` (po M3: 18 / 9 / 16; M4 wdrożył quartz_seed, masters_workshop, chapel_key; do weryfikacji w M5). Perki `waiting_for_effect` po M4 (M5: torn_corner, remembered_drawing, cheaper_ink; M6: quick_recruit, steady_hand, one_stays, third_hand, pact_of_the_flock; M8: cheap_envelopes, deeper_pockets, free_reroll, wax_seal; M9: one_more_chance). Assety `missing`: 0; `placeholder`: 381, `ok`: 9 (po M4); brakujące grafiki M4: ikony pomieszczeń ROOMS, żetony Szału/Łaski 16×16 (Q-093) (`data/assets.json`).
+- Efekty `planned`/`implemented` i perki `waiting_for_effect` – liczby z `harness.py all -q` (po M3: 18 / 9 / 16; M4 wdrożył quartz_seed, masters_workshop, chapel_key; do weryfikacji w M5). Perki `waiting_for_effect` po M4 (M5: torn_corner, remembered_drawing, cheaper_ink; M6: quick_recruit, steady_hand, one_stays, third_hand, pact_of_the_flock; M8: cheap_envelopes, deeper_pockets, free_reroll, wax_seal; M9: one_more_chance). Assety `missing`: 0; `placeholder`: 381, `ok`: 9 (po M4); brakujące grafiki M4: ikony pomieszczeń ROOMS, żetony Szału/Łaski 16×16 (Q-093) (`data/assets.json`). **Po M5 (04.11):** efekty `implemented` 37 / `planned` 20; perki `waiting_for_effect` 10 (M6: quick_recruit, steady_hand, one_stays, third_hand, pact_of_the_flock; M8: cheap_envelopes, deeper_pockets, free_reroll, wax_seal; M9: one_more_chance); assety `ok` 9, `placeholder` 495, `missing` 0; brakujące grafiki M4 (ikony ROOMS, żetony Szału/Łaski – Q-093) do potwierdzenia.
 - M0 AC1–2, M1 AC8 (`reduce_motion`, odczucie alarmu), M2 AC2/AC8/AC10/AC14 i M3 AC2/AC11 bez oceny człowieka (testy odłożone, D59).
 - Uwagi recenzenta M1: `SHAKE_S` w skrypcie (Q-035), napisy na sztywno w `right_panel.gd` (Q-037), `ds_sync` do synchronizacji (Q-038), taśmy `pendulum` do wymiany w M5 (Q-032).
 - Python 3.9.6 zamiast zalecanego 3.10+ – działa (`SETUP.md`).
@@ -111,5 +123,6 @@ Zrealizowany w M0 (stary kod usunięty z drzewa, `Rng`, `Save`, `Settings`, GUT,
 - M2: uwagi recenzenta – `RandomNumberGenerator.new()` w UI (`blood_stain.gd`, `floor_view.gd`; lint w `scripts/ui/` dodany przez Reżysera – poprawka po stronie Grafika: Q-052), nieaktualny `TODO(Q-048)` w `wall_view.gd`, stałe wizualne → `balance.json → ui` (Q-049, M3), brak testu GUT plam w `reduced`/`reduce_motion`; `anim.py check` ostrzega o starych `executioner_hd_idle`, `pendulum_*` (Q-032, M5). Chór to zaślepka (limit 3, pełny = Ocalony przepada do M6). Aliasy grafik: `victim_contrite`/`victim_hardened`, `icon_machine_*` (placeholdery).
 - Alarmy balansu M2 (Analityk): Próba dominuje (Q-050), Passa martwa przy fali 15 s, duszny 161 s < 180 s; propozycja P-021 (fale 12 s). Decyzje autora 02.11: D60 (Próba: jedna waluta, mniejszy mnożnik), D61 (Passa: dłuższe okno, więcej miejsc), D62–D65 – Q-053.
 - Otwarte pytania do autora: Q18 (`PULL!` od razu vs po 15 s), Q24 (pasek fali przy pełnej posadzce) – wartości robocze; reszta Q17–Q24 rozstrzygnięta (D59–D66). `DECYZJE.md` §7: brak otwartych propozycji z M3 (P-025…P-028 → D69–D72).
+- Wartości ROBOCZE po M5 (04.11): `schematics.cost.tier1.sand_s` 0 (D84); `resolve.jar_backfire_s` 5 (D86); `machines.series_wait_s` 12 (D87); Warsztat −15% także schematów, kryterium D14b ≥ 0:15 (D88); cele schematów 30/60, Złom 3/6/10, `scrap_start` 0, ceny tier II/III (D85 – ponowny pomiar po M6–M8, Q-113); ROBOCZE Mechanika (D90). **Ostrzeżenie Analityka:** krzywa życia poniżej D7 (życie 10 = 195–397 s vs 600–900 s) i tier II/III jako „pułapka czasu” do czasu ujść walut (Q-113).
 - Wartości ROBOCZE po M4: `counter.discount_step_pp` 0,20 (D78, do wdrożenia – Q-092); Palec ×1,25 tylko piasek budowy (D77); Kaplica 36/45/63/90 s (D79 – pomiar M6); Q25 (Onyks, odbicie −10 s).
 - Wartości ROBOCZE po M3: `life.scars_per_minute` 2,0 do M9 (D69, w M9 powrót 1,0 + Lata × 0,5); Ucho 6 s (D74); Passa 8 s, fala 12 s, Próba ×1,15 (D66).

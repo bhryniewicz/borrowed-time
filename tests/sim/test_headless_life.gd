@@ -144,6 +144,7 @@ func test_random_bot_no_debug_or_screen_actions() -> void:
 func test_bloody_bot_life() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.start_life({"seed": 3})
+	Run.schematics.grant(&"sand_cage", &"debug")  # M5: schemat podarowany – test zycia, nie Stolu
 	var step := DB.balance.s_to_ticks(1.0)
 	while Run.is_alive:
 		GameAPI.advance(step)

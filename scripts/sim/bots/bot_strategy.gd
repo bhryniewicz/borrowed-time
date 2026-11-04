@@ -147,6 +147,9 @@ func _build(st: Dictionary) -> void:
 			next_def = ds
 	if next_def == "":
 		return
+	# M5: Maszyna rozebrana w tym zyciu pod tier II/III (BotBase._make_room) – nie odbudowujemy (petla rozbiorki).
+	if _room_life == int(st.get("seed", -1)) and _room_made.has(next_def):
+		return
 	for a: Dictionary in legal_of(&"build_machine"):
 		if String(a["params"].get("machine", "")) != next_def:
 			continue
@@ -174,9 +177,59 @@ func _start_keys() -> void:
 				break
 
 
+## M5 – dodatki Analityka do polityki `schematics` (BotBase.schematic_step robi reszte):
+## `buy_reserve_sand_s` – schemat z `buy` tylko, gdy po zaplacie zostaje tyle piasku (BotBase kupuje, gdy enabled);
+## `buy_from_s` – tier II+ dopiero od tej sekundy zycia;
+## `max_tier` – schematy najwyzej tego tieru (kontrola „tylko tier I”).
+## `params.schematics_patch` – klucze nakladane na polityke profilu (sweep jednego klucza dla kazdego bota).
+func schematic_policy() -> Dictionary:
+	var pol: Dictionary = super()
+	if params.get("schematics_patch", null) is Dictionary:
+		pol = pol.duplicate()
+		pol.merge(params["schematics_patch"], true)
+	if pol.is_empty() or not (pol.has("buy_reserve_sand_s") or pol.has("buy_from_s") or pol.has("max_tier")):
+		return pol
+	var st := state()
+	var sand := float(st.get("sand_s", 0.0))
+	var reserve := float(pol.get("buy_reserve_sand_s", 0.0))
+	var early := float(st.get("seconds", 0.0)) < float(pol.get("buy_from_s", 0.0))
+	var keep: Array = []
+	for a in GameAPI.available_actions():
+		if a["id"] != &"buy_schematic" or not String(a["params"]["schematic"]) in pol.get("buy", []):
+			continue
+		var tier := int(a.get("preview", {}).get("tier", 1))
+		if (early and tier > 1) or tier > int(pol.get("max_tier", 99)):
+			continue
+		if sand >= float(a.get("cost", {}).get("sand_s", 0.0)) + reserve:
+			keep.append(String(a["params"]["schematic"]))
+	var out := pol.duplicate()
+	out["buy"] = (pol.get("buy", []) as Array).filter(func(id: Variant) -> bool: return String(id) in keep)
+	return out
+
+
+## M5: `params.economy_patch` – klucze nakladane na polityke `economy` profilu (sweep jednego klucza dla kazdego bota).
+func economy() -> Dictionary:
+	var eco: Dictionary = super()
+	if params.get("economy_patch", null) is Dictionary:
+		eco = eco.duplicate()
+		eco.merge(params["economy_patch"], true)
+	return eco
+
+
+## M5: `scrapyard_at_victims: n` (zamiast `scrapyard: true`) – Zlomowisko dopiero, gdy licznik celu ktorejs rodziny
+## (snapshot schematics.progress) >= n (Zlom potrzebny tylko pod tier II/III).
 func economy_step() -> void:
 	super()
 	var eco := economy()
+	if eco.has("scrapyard_at_victims"):
+		var best := 0
+		var prog: Variant = state().get("schematics", {}).get("progress", {})
+		if prog is Dictionary:
+			for fam: Variant in prog:
+				best = maxi(best, int((prog[fam] as Dictionary).get("victims", 0)))
+		if best >= int(eco["scrapyard_at_victims"]):
+			for a in legal_of(&"build_room"):
+				decide(a)
 	if eco.has("sacrifice") and float(state().get("sand_s", 0.0)) < float(eco.get("sacrifice_below_sand_s", 0.0)):
 		var acts := legal_of(&"sacrifice")
 		for part: Variant in eco["sacrifice"]:

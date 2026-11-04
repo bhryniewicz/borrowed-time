@@ -6,10 +6,18 @@ extends Resource
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 const SLOT_SIZES: Array[int] = [1, 2, 4]
 const TAGS: Array[StringName] = [&"series", &"sin"]
+## Reguly szczegolne (M5, mechaniki/03 §2.9): parametry w balance.json → resolve.*.
+const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_survivor", &"coil_fixed", &"jar_backfire"]
 
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var desc_key: String = ""
+## M5: opis reguly szczegolnej (MACHINE_<ID>_RULE; pusty = brak reguly).
+@export var rule_key: String = ""
+## Q-095 (M5): liczby w opisie z danych – {nazwa: [zrodlo, format]}; zrodlo = sciezka balance.json, liczba albo
+## "@pole" definicji (np. "@work_time_s"); format: int | num | pct | mult | mmss (TextFmt).
+## Tekst: {nazwa} w strings.csv.
+@export var desc_args: Dictionary = {}
 ## verdict (Wyrok – Krew) / penance (Pokuta – Dusze) / trial (Proba – los ×2).
 @export var family: StringName = &"verdict"
 @export_range(1, 3) var tier: int = 1
@@ -28,6 +36,7 @@ const TAGS: Array[StringName] = [&"series", &"sin"]
 @export_range(0, 1) var crystal_slots: int = 0
 ## Tagi M10: series, sin (tier I – brak).
 @export var tags: Array[StringName] = []
+## Seria (M5): ile ofiar naraz (2–3); start cyklu, gdy komplet albo po machines.series_wait_s od pierwszej.
 @export_range(1, 3) var series_size: int = 1
 ## Grzech dla tagu sin (pusty = brak).
 @export var sin_id: StringName = &""
@@ -71,6 +80,18 @@ func _validate() -> PackedStringArray:
 		out.append("tag series wymaga slot_size >= 2 (mechaniki/03 §5)")
 	if has_tag(&"sin") and sin_id == &"":
 		out.append("tag sin bez grzechu")
+	if has_tag(&"series") != (series_size > 1):
+		out.append("tag series wymaga series_size >= 2 (i odwrotnie)")
+	if series_size > slot_size:
+		out.append("series_size %d > slot_size %d" % [series_size, slot_size])
+	if special_rule != &"" and not RULES.has(special_rule):
+		out.append("nieznana regula '%s' (%s)" % [special_rule, RULES])
+	if special_rule != &"" and rule_key == "":
+		out.append("UWAGA: regula bez rule_key")
+	if tier >= 2 and crystal_slots == 0:
+		out.append("UWAGA: tier II+ bez slotu krysztalu (mechaniki/04 §2.4)")
+	if tier >= 2 and (cost_blood + cost_souls <= 0 or cost_scrap <= 0):
+		out.append("tier II+ kosztuje walute i Zlom (D14, M5 §6)")
 	if family == &"trial" and trial_base_survive <= 0:
 		out.append("Proba bez trial_base_survive")
 	if work_time_s <= 0.0:

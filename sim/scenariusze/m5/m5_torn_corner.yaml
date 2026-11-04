@@ -1,0 +1,24 @@
+# M5 · Q-109 (a) – Torn Corner (+10 do celu tier II rodziny granej najdłużej w poprzednim życiu – Meta.last_life_top_family)
+# działa dopiero od 2. życia sesji (konto-srednie nie ma last_life_top_family). 2 życia na sesję, porównanie życia 2:
+# konto-srednie + Chalk Outline (wymagany) vs + Chalk Outline + Torn Corner. Boty kupują perki między życiami (jednakowo).
+nazwa: m5-torn-corner
+hipoteza: "Torn Corner przyspiesza cel tier II o ≈ 1 min (10 z 30 ofiar) od 2. życia, bez skoku życia > 1,8×"
+kryterium: "tier2_goal_met_at_s (L02) z perkiem < bez; life_length_s z / bez ≤ 1,8"
+typ: ab
+perki:
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart, chalk_outline]
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart, chalk_outline, torn_corner]
+nadpisania: {}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 2
+grupuj_po_zyciu: true
+metryki: [life_length_s, tier2_goal_met, tier2_goal_met_at_s, tier2_bought_buy, tier2_built, tier2_built_at_s, goal_met_share,
+          scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

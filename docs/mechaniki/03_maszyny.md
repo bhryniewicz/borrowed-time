@@ -1,6 +1,6 @@
 # 03 · Maszyny
 
-**Stan na:** 02.11.2026 · **Kamień:** M2 (zaimplementowane: tier I, budowa, cykl, rozbiórka; tier II–III/Seria – M5, kryształy – M4) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
+**Stan na:** 02.11.2026 · **Kamień:** M2, M4, M5 (zaimplementowane: tier I, budowa, cykl, rozbiórka – M2; kryształy – M4; 12 Maszyn, tier II–III, Seria, Grzech, reguły szczególne – M5) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
 **Źródła:** Maszyny v3 (24–27.10) §1–§9; Krew i Dusze v3 2.2, 4.1; Kolejka v3 §1, §3; Schematy §4; Piwnica v4 §4; Postacie §2; Koperty v2 (Rozbiórka, Zacięcie).
 **Liczby robocze**, `data/machines/*.tres`.
 
@@ -35,15 +35,15 @@ Maszyny (dawne pułapki, `machine`) to urządzenia na posadzce Piwnicy, do któr
 | 1 | Klatka z Piaskiem | SAND CAGE | `sand_cage` | Wyrok | I | 1 | 6 s | – | 0:15 piasku | – | Piasek z klepsydry demona zasypuje ofiarę. Krew ×1 |
 | 2 | Żelazna Panna | IRON MAIDEN | `iron_maiden` | Wyrok | II | 1 | 10 s | Złom 3 (ROBOCZE) | 75 Krwi + 15 Dusz | **Grzech: Pycha** | Krew +60% |
 | 3 | Kwasowa Kadź | ACID VAT | `acid_vat` | Wyrok | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Krwi + 25 Dusz | **Seria 2** | Krew ×2 (za każdą ofiarę) |
-| 4 | Wielki Kołowrót | GREAT WHEEL | `great_wheel` | Wyrok | III | 4 | 15 s | Złom 10 (ROBOCZE) | 250 Krwi + 50 Dusz | **Seria 3** | passa Maszyny: każdy kolejny cykl bez przerwy (następna grupa wchodzi w ≤ 1 s po cooldown) +20% Krwi, kumulacja bez limitu, reset przy przerwie |
+| 4 | Wielki Kołowrót | GREAT WHEEL | `great_wheel` | Wyrok | III | 4 | 15 s | Złom 10 (ROBOCZE) | 250 Krwi + 50 Dusz | **Seria 3** | **M5 (kamień §7 p. 6 – obowiązuje w kodzie):** w jednej grupie Serii 2. zabójstwo +20%, 3. +40% Krwi (`resolve.wheel_series_step` do sumy premii). Wcześniejszy opis „passa między cyklami” – nie wdrożony (ROBOCZE, KOLEJKA Q-102) |
 | 5 | Szklana Ścieżka | GLASS WALK | `glass_walk` | Pokuta | I | 1 | 7 s | – | 0:20 piasku | – | Ofiara przechodzi po szkle i dzwoni. Dusze ×1 |
 | 6 | Krzesło Igieł | NEEDLE CHAIR | `needle_chair` | Pokuta | II | 1 | 9 s | Złom 3 (ROBOCZE) | 75 Dusz + 15 Krwi | **Grzech: Rozpusta** | Dusze +60% |
 | 7 | Klatka Wstydu | CAGE OF SHAME | `cage_of_shame` | Pokuta | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Dusz + 25 Krwi | **Seria 2** | po cyklu Klepsydra 20% wolniej przez 10 s (nie kumuluje, odświeża) |
 | 8 | Komora Oddechu | BREATH CHAMBER | `breath_chamber` | Pokuta | III | 4 | 16 s | Złom 10 (ROBOCZE) | 250 Dusz + 50 Krwi | **Seria 3** | każdy ocalony 10% na Ocalonego (zamiast standardowych 10% tier III – to samo; zielony gaz, antidotum) |
 | 9 | Skrzynia Kluczy | KEY CHEST | `key_chest` | Próba | I | 1 | 5 s | – | 0:20 piasku | – | **Maszyna startowa.** 50% czysty los: pasuje jeden klucz |
 | 10 | Obroża z Zegarem | CLOCK COLLAR | `clock_collar` | Próba | II | 1 | 8 s | Złom 3 (ROBOCZE) | 60 Krwi + 60 Dusz | **Grzech: Lenistwo** | 40% przeżycia bazowo; zegar odlicza do wyniku |
-| 11 | Słój Krwi | BLOOD JAR | `blood_jar` | Próba | II | 2 | 11 s | Złom 6 (ROBOCZE) | 60 Krwi + 60 Dusz | **Seria 2** | trzy wyniki: przeżycie 40% / śmierć 45% / **odbicie 15%** (−15 s piasku gracza, ofiara wychodzi bez łupu – ROBOCZE podział) |
-| 12 | Cewka Losu | COIL OF FATE | `coil_of_fate` | Próba | III | 4 | 14 s | Złom 10 (ROBOCZE) | 175 Krwi + 175 Dusz | **Seria 3** | z trzech ofiar: jedna zawsze ginie, jedna zawsze przeżywa, trzecia losowo 50%. Przy 2 ofiarach: jedna ginie, jedna przeżywa; przy 1: 50% |
+| 11 | Słój Krwi | BLOOD JAR | `blood_jar` | Próba | II | 2 | 11 s | Złom 6 (ROBOCZE) | 60 Krwi + 60 Dusz | **Seria 2** | trzy wyniki: przeżycie 40% / śmierć 45% / **odbicie 15%**. **M5 (ROBOCZE, kamień §5):** odbicie = śmierć z normalną Krwią + −5 s piasku gracza (`resolve.jar_backfire_s`; P-034, D83 2026-11-04: 15 → 5) z progiem `curse_floor_s` (jak Onyks – D83, nie zabija); ceny budowy 90+90 (kamień §6); **łup ×1,5** (`loot_mult`, ROBOCZE – Q-108, D83: ryzyko za nagrodę wobec Obroży; Analityk – regresja M5) |
+| 12 | Cewka Losu | COIL OF FATE | `coil_of_fate` | Próba | III | 4 | 14 s | Złom 10 (ROBOCZE) | 175 Krwi + 175 Dusz | **Seria 3** | z trzech ofiar: jedna zawsze ginie, jedna zawsze przeżywa, trzecia losowo 50%. **M5 (ROBOCZE, kamień §7 p. 8):** role wg kolejności wejścia; przy 2 ofiarach: pierwsza ginie, druga losowo; przy 1: losowo |
 
 Uwagi do katalogu:
 - Koszty tier II/III z Krew i Dusze 4.1 (75+15 / 125+25 / 250+50; Próba 60+60 / 175+175). Złom (jedyna część, D14): tier I **0** (tylko piasek), tier II 1 Gn. 3, tier II Seria 6, tier III 10 – liczby ROBOCZE. Maszyna płaci osobno od schematu – patrz 2.4 (D15).
@@ -57,7 +57,7 @@ Stany: `idle → occupied → active → cooldown → idle`.
 | Krok | Czas | Co się dzieje |
 | --- | --- | --- |
 | `idle` | – | czeka; po 15 s bez ofiary płyta lekko pulsuje, dymek `PULL!` |
-| `occupied` | ok. 0,5 s (ofiara wchodzi) | ofiara zdjęta z pierścienia, Seria: czeka na komplet? **Nie** – Seria rusza po pierwszym wsadzeniu z opóźnieniem `series_wait_s` = 3 s na dołożenie kolejnych (ROBOCZE), albo od razu po kliknięciu `START` nad Maszyną |
+| `occupied` | ok. 0,5 s (ofiara wchodzi) | ofiara zdjęta z pierścienia, Seria: czeka na komplet? **Nie** – Seria rusza po pierwszym wsadzeniu z opóźnieniem `series_wait_s` = 12 s na dołożenie kolejnych (P-035; ROBOCZE), albo od razu po kliknięciu `START` nad Maszyną |
 | `active` | `work_time` × mnożniki | animacja pracy, pasek cyklu nad Maszyną |
 | wynik | 0 | `ResolveSystem` losuje (Próba), wypłaca łup, Trofeum/Ocalonego, +1 s za zabójstwo |
 | `cooldown` | **1 s** | przerwa; Kołowrót liczy „bez przerwy”, jeśli następna grupa wejdzie w ≤ 1 s po końcu cooldown |
@@ -70,7 +70,7 @@ Mnożniki czasu pracy (mnożą się): Niewinny ×1,5; Szczególny ×2; w Serii c
 
 | Tier | Schemat (Stół, odblokowanie) | Budowa każdej sztuki |
 | --- | --- | --- |
-| I | 15 waluty rodziny (Próba 10+10 – ROBOCZE zaokrąglenie 7,5→10) + 0:30 (bez Złomu – D14, D14c) | 0:15 / 0:20 / 0:20 piasku, bez części (D14) |
+| I | 15 waluty rodziny (Próba 10+10 – ROBOCZE zaokrąglenie 7,5→10) + 0:00 piasku (P-032; wcześniej 0:30; bez Złomu – D14, D14c) | 0:15 / 0:20 / 0:20 piasku, bez części (D14) |
 | II (1 Gn.) | 50–60 rodziny + ~20% drugiej + 1:00 + Złom 3 | 75 + 15 + Złom 3 (ROBOCZE) |
 | II (2 Gn., Seria) | jw. + **1 kryształ** + 1:30 | 125 + 25 + Złom 6 (ROBOCZE) |
 | III | 150 + ~20% + 3:00 + Złom 4 + **2 kryształy** | 250 + 50 + Złom 10 (ROBOCZE) |
@@ -108,7 +108,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 ### 2.9 Seria
 
 - Maszyna z Serią N przyjmuje do N ofiar; cykl liczy czas dla całej grupy (najdłuższy mnożnik).
-- Start cyklu: automatycznie, gdy grupa pełna, **albo** po `series_wait_s` = 3 s od pierwszej ofiary (ROBOCZE), **albo** klik `START` nad Maszyną. Pomocnik: czeka do pełna, max 3 s.
+- Start cyklu: automatycznie, gdy grupa pełna, **albo** po `machines.series_wait_s` = **12 s** od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12 – przy 8 s Klatka Wstydu ruszała pełna w 43% cykli, próg M5 §11 < 50%; ROBOCZE). Klik `START` – nie wdrożony w M5 (brak akcji; ROBOCZE). Odliczanie stoi w pauzie.
 - Każda ofiara rozstrzygana osobno (Próba: osobny rzut, poza Cewką Losu), wyceniana osobno.
 
 ### 2.10 Stany Maszyny na ekranie i interakcje z ofiarą
@@ -125,7 +125,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 - **Próba 5%/95% przycięcie:** Dwie Strony Monety wymusza dokładnie 50% (bez modyfikatorów); Ostatnia Próba wymusza śmierć; Głusi Grzesznicy (Ostatnie Kajdany) sufit 40%.
 - **Onyks w Próbie** (dwa rzuty, lepszy dla gracza): „lepszy” = przeżycie, jeśli gracz oznaczył Maszynę `PREFER SPARE`, inaczej śmierć; **ROBOCZE: domyślnie przeżycie** (Ocalony + Dusze ×2). Do decyzji.
 - **Onyks w Wyroku** 5% odbicie −10 s: zabójstwo się odbywa, łup wpada, dodatkowo −10 s.
-- **Słój Krwi odbicie:** ofiara wraca na wolny pierścień? **Nie** – ofiara znika (demon ją zabiera), bez łupu, bez +1 s (nie było zabójstwa), −15 s. W Serii 2 każdy rzut osobno; dwa odbicia = −30 s.
+- **Słój Krwi odbicie:** ofiara wraca na wolny pierścień? **Nie** – ofiara znika (demon ją zabiera), bez łupu, bez +1 s (nie było zabójstwa), −0:05 (`jar_backfire_s`, P-034; wcześniej −0:15). W Serii 2 każdy rzut osobno; dwa odbicia = −0:10.
 - **Cewka Losu z 1 ofiarą:** 50%. Z 2: jedna ginie, jedna przeżywa – która, losowo. Kryształ Kwarc (+10) działa tylko na „trzecią” losową.
 - **Komora Oddechu „10% na Ocalonego”:** to standardowy tier III Pokuty; Opal w Pokucie +15% → 25% łącznie (sumuje się).
 - **Kołowrót passa Maszyny** jest niezależna od Passy Krwi (`02`): +20% za cykl bez przerwy, premia osobna (`machine_streak_bonus`) dodawana do sumy premii.
@@ -160,7 +160,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Staty (nazwy z `data/stats.json`, Q-046) | `slots_start` (Fifth Slot +1; `Run.slots_total` = stat na start + Klucze `+1 SLOT` – D1), `build_sand_mult` (Warsztat 0.85 – D14b), `build_cost_sand_add_s` (M10), `machine_cycle_mult`, `machine_cycle_mult_verdict/penance/trial` (d. `work_time_mult_*`), `machine_cooldown_s`, `double_cycle_chance_pct` (M10), `trial_survive_add`, `trial_survive_cap` 0.95, minimum szansy `balance.json → resolve.trial_survive_min` 0.05 (bez statu; `trial_survive_floor` to inny stat – Kajdany M9), `trophy_chance_add`, `trophy_chance_cap` 0.9 (M3), `survivor_chance_add`, `survivor_chance_mult` (M3), `survivor_chance_cap` 0.9, `salvage_return_pct` 0.5 (d. `dismantle_refund_pct`; Careful Hands +0.25), `build_cost_mult_verdict/penance/trial` (d. `machine_cost_mult_*`) |
 | Sygnały | `machine_built(instance_id, def_id, spot)`, `machine_dismantled(instance_id, refund)`, `machine_state_changed(instance_id, state)`, `victim_entered(instance_id, victim_id)`, `cycle_started(instance_id, victims)`, `cycle_finished(instance_id, outcomes)`, `victim_killed(victim_id, machine_id)`, `victim_spared(victim_id, machine_id)`, `trial_resolved(machine_id, victim_id, chance, survived)`, `backfire(machine_id, sand_lost)`, `machine_idle_long(instance_id)`, `crystal_socketed(instance_id, crystal)` |
 | GameAPI | `decide({type:"build_machine", def_id})`, `decide({type:"dismantle", instance_id})`, `decide({type:"place_victim", victim_id, instance_id})`, `decide({type:"start_series", instance_id})`, `decide({type:"socket_crystal", instance_id, crystal})` |
-| Dane | `data/machines/<id>.tres` ×12; `data/balance.json`: `floor_cols` 5, `floor_rows` 3, `grid_x` 160, `grid_y` 180, `idle_pulse_s` 15, `series_wait_s` 3 |
+| Dane | `data/machines/<id>.tres` ×12; `data/balance.json`: `floor_cols` 5, `floor_rows` 3, `grid_x` 160, `grid_y` 180, `idle_pulse_s` 15, `series_wait_s` 12 (P-035) |
 
 ---
 
@@ -233,6 +233,22 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Maszyny serii B samoczynne; Zegarmistrz z Katem | D22 |
 
 ---
+
+## 11. Implementacja M5 (dopisuje Mechanik)
+
+### 11.1 Reguły dla kodu
+1. Budowa tylko z kupionym schematem (`MachineSystem.is_unlocked` → `SchematicSystem.is_bought`); każda sztuka płatna (D15). Koszt = `MachineDef.cost_*` × `build_cost_mult_<rodzina>` na walutach (do 5), piasek × `build_sand_mult`; Złom bez mnożnika. `can_build` – kolejność: `locked`, `no_slots`, `no_place`, `no_scrap`, `no_blood`, `no_souls`, `no_sand`.
+2. Seria: `place_victim` dokłada ofiarę; `victims < series_size` → `occupied`, pierwsza ofiara ustawia `series_wait_left_ticks = s_to_ticks(series_wait_s)`; `MachineSystem.tick` w `occupied` odlicza (poza pauzą); komplet albo 0 → `_start_cycle` (`machine_cycle_started {series_size, filled, full, waited_s}`). Czas pracy = `work_time_s × max(work_time_mult ofiar) × staty × kryształ`.
+3. Rozstrzyganie po kolei (kolejność wejścia), każda ofiara osobno: łup, Passa `on_kill` per zabójstwo, Trofeum/Ocalony per ofiara (strumień `loot`).
+4. Reguły (`MachineDef.special_rule`, liczby `balance.json → resolve`): `wheel_streak` (+`wheel_series_step` × zabójstwa wcześniej w grupie do Σ premii), `cage_slow` (po cyklu `stat_mod sand_rate_mult mult cage_slow_mult` na `cage_slow_s`, źródło `machine:cage_of_shame` – odświeża, żeton `slow_sand`), `breath_survivor` (szansa Ocalonego = `breath_survivor_pts` + `survivor_chance_add`, × mult, cap), `coil_fixed` (role `ResolveSystem.COIL_ROLES`), `jar_backfire` (jeden `Rng.randf(trials)`: < p przeżycie, < p + b odbicie, b = min(`jar_backfire_pct`/100, 1 − p)).
+5. Grzech: `tags` zawiera `sin` + `sin_id` = grzech ofiary → +`sin_match_bonus_pct` łupu (Wyrok/Pokuta) albo +`resolve.sin_match_trial_pts` (Próba).
+6. Slot kryształu: `crystal_slots` (tier II+ = 1); tier I = 0 (`floor.debug_crystal_tier1` false; true tylko w buildzie debug – narzędzie).
+
+### 11.2 Dane (M5)
+`data/machines/*.tres` ×12 (tabela 2.2; id wg `SLOWNIK` – `great_wheel`, `cage_of_shame`, `coil_of_fate`; `art_id` wg taśm systemu designu: `machine_rack`, `machine_gibbet`, `machine_tesla_coil`), pola `rule_key`, `desc_args` (Q-095), `series_size`, `sin_id`, `loot_mult`, `special_rule`. Rozjazd: Słój 90+90 (kamień §6) vs 60+60 (tabela 2.2 – stara) – w danych 90+90.
+
+### 11.3 Testy
+`tests/unit/test_series.gd`, `test_special_rules.gd`, `test_build_costs_tier2.gd`; `tests/stats/test_blood_jar.gd` (10 000: 40/45/15 ± 1 pp), `test_coil_of_fate.gd` (10 000 grup: 0% / 100% / p ± 1 pp).
 
 ## 10. Implementacja M2 (dopisuje Mechanik)
 

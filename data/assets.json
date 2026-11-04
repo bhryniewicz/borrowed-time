@@ -4855,33 +4855,33 @@
     },
     {
       "id": "icon_chip_frenzy",
-      "file": "assets/sprites/counter/counter_item_fury.png",
+      "file": "assets/sprites/counter/chip_frenzy.png",
       "size": [
-        14,
-        12
+        16,
+        16
       ],
       "scale": 5,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "docs/grafika/assets/Counter/item-fury.png",
-      "alias_of": "counter_item_fury",
-      "note": "EffectChip Szał (FURY): towar Lady ×2"
+      "source": "art/src/chip_frenzy.json",
+      "alias_of": "chip_frenzy",
+      "note": "EffectChip Szał (FURY) – alias chip_frenzy (16×16, Q-093)"
     },
     {
       "id": "icon_chip_grace",
-      "file": "assets/sprites/counter/counter_item_grace.png",
+      "file": "assets/sprites/counter/chip_grace.png",
       "size": [
-        11,
-        14
+        16,
+        16
       ],
       "scale": 5,
       "frames": 1,
       "category": "Lada",
       "status": "placeholder",
-      "source": "docs/grafika/assets/Counter/item-grace.png",
-      "alias_of": "counter_item_grace",
-      "note": "EffectChip Łaska (GRACE): towar Lady ×2"
+      "source": "art/src/chip_grace.json",
+      "alias_of": "chip_grace",
+      "note": "EffectChip Łaska (GRACE) – alias chip_grace (16×16, Q-093)"
     },
     {
       "id": "icon_chip_workshop",
@@ -5598,33 +5598,31 @@
     },
     {
       "id": "chip_frenzy",
-      "file": "assets/sprites/counter/counter_item_fury.png",
+      "file": "assets/sprites/counter/chip_frenzy.png",
       "size": [
-        14,
-        12
+        16,
+        16
       ],
       "scale": 2,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "docs/grafika/assets/Counter/item-fury.png",
-      "alias_of": "counter_item_fury",
-      "note": "M4 faza B: EffectChip Szału"
+      "source": "art/src/chip_frenzy.json",
+      "note": "żeton Szału (FURY) 16×16: zębatka `ash-light` z rdzeniem `blood`, smugi pędu – EffectChip ×2"
     },
     {
       "id": "chip_grace",
-      "file": "assets/sprites/counter/counter_item_grace.png",
+      "file": "assets/sprites/counter/chip_grace.png",
       "size": [
-        11,
-        14
+        16,
+        16
       ],
       "scale": 2,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "docs/grafika/assets/Counter/item-grace.png",
-      "alias_of": "counter_item_grace",
-      "note": "M4 faza B: EffectChip Łaski"
+      "source": "art/src/chip_grace.json",
+      "note": "żeton Łaski (GRACE) 16×16: aureola `grace`/`grace-dark` nad kroplą `bone` – EffectChip ×2"
     },
     {
       "id": "chip_workshop",
@@ -6180,6 +6178,2075 @@
       "source": "docs/grafika/assets/Backroom/map-hooks-0.png",
       "alias_of": "map_hooks_0",
       "note": "M4 faza B: id z data/rooms (art_work) – stan otwarty/pracujący bez taśmy (Q-088)"
+    },
+    {
+      "id": "icon_room_alembic",
+      "file": "assets/sprites/rooms/icon_room_alembic.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_alembic.json",
+      "note": "Alembik (miedziana kopuła, kocioł, płomień) – ROOMS, 16×16 ×2"
+    },
+    {
+      "id": "icon_room_choir",
+      "file": "assets/sprites/rooms/icon_room_choir.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_choir.json",
+      "note": "Chór (ławka z oparciem, świece) – ROOMS, mapa Zaplecza, 16×16 ×2"
+    },
+    {
+      "id": "icon_room_furnace",
+      "file": "assets/sprites/rooms/icon_room_furnace.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_furnace.json",
+      "note": "Piec (ceglany łuk `scab`/`flesh-dark`, płomień `blood`/`flesh`/`bone`) – ROOMS, 16×16 ×2"
+    },
+    {
+      "id": "icon_room_hooks",
+      "file": "assets/sprites/rooms/icon_room_hooks.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_hooks.json",
+      "note": "Hakownia (belka, haki z żelaza, bez krwi) – ROOMS, 16×16 ×2"
+    },
+    {
+      "id": "icon_room_scrapyard",
+      "file": "assets/sprites/rooms/icon_room_scrapyard.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_room_scrapyard.json",
+      "note": "Złomowisko (zębatka, belka, kupka złomu) – ROOMS, 16×16 ×2"
+    },
+    {
+      "id": "icon_series_2",
+      "file": "assets/sprites/ui/icon_series_2.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_series_2.json",
+      "note": "Seria 2 – dwie zamaskowane ofiary naraz (plakietka na płycie, Budowa), 16×16 ×2"
+    },
+    {
+      "id": "icon_series_3",
+      "file": "assets/sprites/ui/icon_series_3.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_series_3.json",
+      "note": "Seria 3 – trzy zamaskowane ofiary naraz, 16×16 ×2"
+    },
+    {
+      "id": "icon_tier_1",
+      "file": "assets/sprites/ui/icon_tier_1.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_tier_1.json",
+      "note": "tier 1 – 1× szewron (kość, światło z lewej), 16×16 ×2"
+    },
+    {
+      "id": "icon_tier_2",
+      "file": "assets/sprites/ui/icon_tier_2.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_tier_2.json",
+      "note": "tier 2 – 2× szewron (kość, światło z lewej), 16×16 ×2"
+    },
+    {
+      "id": "icon_tier_3",
+      "file": "assets/sprites/ui/icon_tier_3.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_tier_3.json",
+      "note": "tier 3 – 3× szewron (kość, światło z lewej), 16×16 ×2"
+    },
+    {
+      "id": "machine_acid_vat",
+      "file": "assets/sprites/machines/machine_acid_vat.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_acid_vat.json",
+      "note": "system designu: Animations/machines_hd_b/acidVatHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_acid_vat_outline",
+      "file": "assets/sprites/machines/machine_acid_vat_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_acid_vat_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_acid_vat_reduced",
+      "file": "assets/sprites/machines/machine_acid_vat_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_acid_vat_reduced.json",
+      "note": "jak machine_acid_vat: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_blood_jar",
+      "file": "assets/sprites/machines/machine_blood_jar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_blood_jar.json",
+      "note": "system designu: Animations/machines_hd_b/bloodJarHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_blood_jar_outline",
+      "file": "assets/sprites/machines/machine_blood_jar_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_blood_jar_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_blood_jar_reduced",
+      "file": "assets/sprites/machines/machine_blood_jar_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_blood_jar_reduced.json",
+      "note": "jak machine_blood_jar: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_breath_chamber",
+      "file": "assets/sprites/machines/machine_breath_chamber.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_breath_chamber.json",
+      "note": "system designu: Animations/machines_hd_b/breathChamberHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_breath_chamber_outline",
+      "file": "assets/sprites/machines/machine_breath_chamber_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_breath_chamber_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_breath_chamber_reduced",
+      "file": "assets/sprites/machines/machine_breath_chamber_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_breath_chamber_reduced.json",
+      "note": "jak machine_breath_chamber: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_clock_collar",
+      "file": "assets/sprites/machines/machine_clock_collar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_clock_collar.json",
+      "note": "system designu: Animations/machines_hd_b/clockCollarHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_clock_collar_outline",
+      "file": "assets/sprites/machines/machine_clock_collar_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_clock_collar_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_clock_collar_reduced",
+      "file": "assets/sprites/machines/machine_clock_collar_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_clock_collar_reduced.json",
+      "note": "jak machine_clock_collar: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_gibbet",
+      "file": "assets/sprites/machines/machine_gibbet.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_gibbet.json",
+      "note": "system designu: Animations/machines_hd_b/gibbetHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_gibbet_outline",
+      "file": "assets/sprites/machines/machine_gibbet_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_gibbet_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_gibbet_reduced",
+      "file": "assets/sprites/machines/machine_gibbet_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_gibbet_reduced.json",
+      "note": "jak machine_gibbet: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_iron_maiden",
+      "file": "assets/sprites/machines/machine_iron_maiden.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_iron_maiden.json",
+      "note": "system designu: Animations/machines_hd_b/ironMaidenHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_iron_maiden_outline",
+      "file": "assets/sprites/machines/machine_iron_maiden_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_iron_maiden_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_iron_maiden_reduced",
+      "file": "assets/sprites/machines/machine_iron_maiden_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_iron_maiden_reduced.json",
+      "note": "jak machine_iron_maiden: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_needle_chair",
+      "file": "assets/sprites/machines/machine_needle_chair.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_needle_chair.json",
+      "note": "system designu: Animations/machines_hd_b/needleChairHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_needle_chair_outline",
+      "file": "assets/sprites/machines/machine_needle_chair_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_needle_chair_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_needle_chair_reduced",
+      "file": "assets/sprites/machines/machine_needle_chair_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_needle_chair_reduced.json",
+      "note": "jak machine_needle_chair: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_rack",
+      "file": "assets/sprites/machines/machine_rack.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_rack.json",
+      "note": "system designu: Animations/machines_hd_b/rackHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_rack_outline",
+      "file": "assets/sprites/machines/machine_rack_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_rack_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_rack_reduced",
+      "file": "assets/sprites/machines/machine_rack_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_rack_reduced.json",
+      "note": "jak machine_rack: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "machine_tesla_coil",
+      "file": "assets/sprites/machines/machine_tesla_coil.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_tesla_coil.json",
+      "note": "system designu: Animations/machines_hd_b/teslaCoilHd_strip.png klatka 0 (spoczynek), 48×48 ×2"
+    },
+    {
+      "id": "machine_tesla_coil_outline",
+      "file": "assets/sprites/machines/machine_tesla_coil_outline.png",
+      "size": [
+        50,
+        50
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_tesla_coil_outline.json",
+      "note": "obrys podświetlenia 1 px bone (50×50, przesunięcie −1,−1 względem Maszyny); ofiara zaznaczona → wolna Maszyna"
+    },
+    {
+      "id": "machine_tesla_coil_reduced",
+      "file": "assets/sprites/machines/machine_tesla_coil_reduced.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_tesla_coil_reduced.json",
+      "note": "jak machine_tesla_coil: plama na płycie → ash-light, świeża krew → kolor sąsiadów (krew ograniczona)"
+    },
+    {
+      "id": "schem_ink_acid_vat",
+      "file": "assets/sprites/schematics/schem_ink_acid_vat.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_acid_vat.json",
+      "note": "rysunek tuszem acidVatHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_blood_jar",
+      "file": "assets/sprites/schematics/schem_ink_blood_jar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_blood_jar.json",
+      "note": "rysunek tuszem bloodJarHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_blot",
+      "file": "assets/sprites/schematics/schem_ink_blot.png",
+      "size": [
+        13,
+        9
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_blot.json",
+      "note": "kleks tuszu `void` na pergaminie (zakup schematu, klatka końcowa) ×3"
+    },
+    {
+      "id": "schem_ink_breath_chamber",
+      "file": "assets/sprites/schematics/schem_ink_breath_chamber.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_breath_chamber.json",
+      "note": "rysunek tuszem breathChamberHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_cage_of_shame",
+      "file": "assets/sprites/schematics/schem_ink_cage_of_shame.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_cage_of_shame.json",
+      "note": "rysunek tuszem gibbetHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_clock_collar",
+      "file": "assets/sprites/schematics/schem_ink_clock_collar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_clock_collar.json",
+      "note": "rysunek tuszem clockCollarHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_coil_of_fate",
+      "file": "assets/sprites/schematics/schem_ink_coil_of_fate.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_coil_of_fate.json",
+      "note": "rysunek tuszem teslaCoilHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_glass_walk",
+      "file": "assets/sprites/schematics/schem_ink_glass_walk.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_glass_walk.json",
+      "note": "rysunek tuszem glassPathHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_great_wheel",
+      "file": "assets/sprites/schematics/schem_ink_great_wheel.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_great_wheel.json",
+      "note": "rysunek tuszem rackHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_iron_maiden",
+      "file": "assets/sprites/schematics/schem_ink_iron_maiden.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_iron_maiden.json",
+      "note": "rysunek tuszem ironMaidenHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_key_chest",
+      "file": "assets/sprites/schematics/schem_ink_key_chest.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_key_chest.json",
+      "note": "rysunek tuszem keyBoxHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_needle_chair",
+      "file": "assets/sprites/schematics/schem_ink_needle_chair.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_needle_chair.json",
+      "note": "rysunek tuszem needleChairHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_ink_sand_cage",
+      "file": "assets/sprites/schematics/schem_ink_sand_cage.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_ink_sand_cage.json",
+      "note": "rysunek tuszem sandCageHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)"
+    },
+    {
+      "id": "schem_node_available",
+      "file": "assets/sprites/schematics/schem_node_available.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_available.json",
+      "note": "ramka węzła Stołu – stan available (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3"
+    },
+    {
+      "id": "schem_node_bought",
+      "file": "assets/sprites/schematics/schem_node_bought.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_bought.json",
+      "note": "ramka węzła Stołu – stan bought (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3"
+    },
+    {
+      "id": "schem_node_goal",
+      "file": "assets/sprites/schematics/schem_node_goal.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_goal.json",
+      "note": "ramka węzła Stołu – stan goal (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3"
+    },
+    {
+      "id": "schem_node_legendary",
+      "file": "assets/sprites/schematics/schem_node_legendary.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_legendary.json",
+      "note": "ramka węzła Stołu – stan legendary (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3"
+    },
+    {
+      "id": "schem_node_locked",
+      "file": "assets/sprites/schematics/schem_node_locked.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_locked.json",
+      "note": "ramka węzła Stołu – stan locked (karta 54×54 od 2,2; rysunek 48×48 od 5,5) ×3"
+    },
+    {
+      "id": "schem_node_selected",
+      "file": "assets/sprites/schematics/schem_node_selected.png",
+      "size": [
+        58,
+        58
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_node_selected.json",
+      "note": "wybrany węzeł: narożniki 6×2 px `blood` na ramce 58×58 (nakładka) ×3"
+    },
+    {
+      "id": "schem_offer_card",
+      "file": "assets/sprites/schematics/schem_offer_card.png",
+      "size": [
+        120,
+        172
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_offer_card.json",
+      "note": "karta oferty schematu 120×172 ×2 (= 240×344, jak FateCard): ramka `flesh`, okno ilustracji 108×72 od 6,6 (scena kładzie schem_ink_<id> 48×48 ×3 = 144 px w oknie 216×144), nazwa/opis/cena – tekst UI"
+    },
+    {
+      "id": "schem_parchment",
+      "file": "assets/sprites/schematics/schem_parchment.png",
+      "size": [
+        445,
+        323
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_parchment.json",
+      "note": "pergamin Stołu kreślarskiego 445×323 (siatka 640×360, lewy górny róg 10,34) ×3; tło pod nim: 9p_stripes_pause"
+    },
+    {
+      "id": "schem_parchment_reduced",
+      "file": "assets/sprites/schematics/schem_parchment_reduced.png",
+      "size": [
+        445,
+        323
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_parchment_reduced.json",
+      "note": "jak schem_parchment, plama krwi (437,200) → flesh (krew ograniczona)"
+    },
+    {
+      "id": "schem_seal",
+      "file": "assets/sprites/schematics/schem_seal.png",
+      "size": [
+        11,
+        11
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_seal.json",
+      "note": "pieczęć woskowa `blood`/`scab` z blikiem `bone` – węzeł BOUGHT (×3)"
+    },
+    {
+      "id": "schem_seal_goal",
+      "file": "assets/sprites/schematics/schem_seal_goal.png",
+      "size": [
+        11,
+        11
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/schem_seal_goal.json",
+      "note": "pieczęć celu (klepsydra `bone-shade` na `void`, obręcz `scab`) – węzeł GOAL, środek dolnej krawędzi (×3)"
+    },
+    {
+      "id": "silhouette_acid_vat",
+      "file": "assets/sprites/schematics/silhouette_acid_vat.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_acid_vat.json",
+      "note": "sylwetka acidVatHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_blood_jar",
+      "file": "assets/sprites/schematics/silhouette_blood_jar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_blood_jar.json",
+      "note": "sylwetka bloodJarHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_breath_chamber",
+      "file": "assets/sprites/schematics/silhouette_breath_chamber.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_breath_chamber.json",
+      "note": "sylwetka breathChamberHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_cage_of_shame",
+      "file": "assets/sprites/schematics/silhouette_cage_of_shame.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_cage_of_shame.json",
+      "note": "sylwetka gibbetHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_clock_collar",
+      "file": "assets/sprites/schematics/silhouette_clock_collar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_clock_collar.json",
+      "note": "sylwetka clockCollarHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_coil_of_fate",
+      "file": "assets/sprites/schematics/silhouette_coil_of_fate.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_coil_of_fate.json",
+      "note": "sylwetka teslaCoilHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_glass_walk",
+      "file": "assets/sprites/schematics/silhouette_glass_walk.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_glass_walk.json",
+      "note": "sylwetka glassPathHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_great_wheel",
+      "file": "assets/sprites/schematics/silhouette_great_wheel.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_great_wheel.json",
+      "note": "sylwetka rackHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_iron_maiden",
+      "file": "assets/sprites/schematics/silhouette_iron_maiden.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_iron_maiden.json",
+      "note": "sylwetka ironMaidenHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_key_chest",
+      "file": "assets/sprites/schematics/silhouette_key_chest.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_key_chest.json",
+      "note": "sylwetka keyBoxHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_needle_chair",
+      "file": "assets/sprites/schematics/silhouette_needle_chair.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_needle_chair.json",
+      "note": "sylwetka needleChairHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "silhouette_sand_cage",
+      "file": "assets/sprites/schematics/silhouette_sand_cage.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/silhouette_sand_cage.json",
+      "note": "sylwetka sandCageHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3"
+    },
+    {
+      "id": "icon_machine_iron_maiden",
+      "file": "assets/sprites/machines/machine_iron_maiden.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_iron_maiden.json",
+      "alias_of": "machine_iron_maiden",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_acid_vat",
+      "file": "assets/sprites/machines/machine_acid_vat.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_acid_vat.json",
+      "alias_of": "machine_acid_vat",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_great_wheel",
+      "file": "assets/sprites/machines/machine_rack.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_rack.json",
+      "alias_of": "machine_rack",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_needle_chair",
+      "file": "assets/sprites/machines/machine_needle_chair.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_needle_chair.json",
+      "alias_of": "machine_needle_chair",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_cage_of_shame",
+      "file": "assets/sprites/machines/machine_gibbet.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_gibbet.json",
+      "alias_of": "machine_gibbet",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_breath_chamber",
+      "file": "assets/sprites/machines/machine_breath_chamber.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_breath_chamber.json",
+      "alias_of": "machine_breath_chamber",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_clock_collar",
+      "file": "assets/sprites/machines/machine_clock_collar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_clock_collar.json",
+      "alias_of": "machine_clock_collar",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_blood_jar",
+      "file": "assets/sprites/machines/machine_blood_jar.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_blood_jar.json",
+      "alias_of": "machine_blood_jar",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "icon_machine_coil_of_fate",
+      "file": "assets/sprites/machines/machine_tesla_coil.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/machine_tesla_coil.json",
+      "alias_of": "machine_tesla_coil",
+      "note": "Q-043: ikona listy = Maszyna w spoczynku ×2 (MachineListItem w systemie) – bez osobnej ikony 20 px"
+    },
+    {
+      "id": "machine_iron_maiden_idle_pulse",
+      "file": "assets/anim/machine_iron_maiden/machine_iron_maiden_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_iron_maiden/machine_iron_maiden.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_iron_maiden/machine_iron_maiden_idle_pulse.json"
+    },
+    {
+      "id": "machine_iron_maiden_work_reduced",
+      "file": "assets/anim/machine_iron_maiden/machine_iron_maiden_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_iron_maiden/machine_iron_maiden.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_iron_maiden/machine_iron_maiden_work_reduced.json"
+    },
+    {
+      "id": "machine_iron_maiden_work",
+      "file": "assets/anim/machine_iron_maiden/machine_iron_maiden_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_iron_maiden/machine_iron_maiden.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_iron_maiden/machine_iron_maiden_work.json"
+    },
+    {
+      "id": "machine_acid_vat_idle_pulse",
+      "file": "assets/anim/machine_acid_vat/machine_acid_vat_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_acid_vat/machine_acid_vat.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_acid_vat/machine_acid_vat_idle_pulse.json"
+    },
+    {
+      "id": "machine_acid_vat_work_reduced",
+      "file": "assets/anim/machine_acid_vat/machine_acid_vat_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_acid_vat/machine_acid_vat.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_acid_vat/machine_acid_vat_work_reduced.json"
+    },
+    {
+      "id": "machine_acid_vat_work",
+      "file": "assets/anim/machine_acid_vat/machine_acid_vat_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_acid_vat/machine_acid_vat.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_acid_vat/machine_acid_vat_work.json"
+    },
+    {
+      "id": "machine_rack_idle_pulse",
+      "file": "assets/anim/machine_rack/machine_rack_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_rack/machine_rack.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_rack/machine_rack_idle_pulse.json"
+    },
+    {
+      "id": "machine_rack_work_reduced",
+      "file": "assets/anim/machine_rack/machine_rack_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 7,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_rack/machine_rack.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_rack/machine_rack_work_reduced.json"
+    },
+    {
+      "id": "machine_rack_work",
+      "file": "assets/anim/machine_rack/machine_rack_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 7,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_rack/machine_rack.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_rack/machine_rack_work.json"
+    },
+    {
+      "id": "machine_needle_chair_idle_pulse",
+      "file": "assets/anim/machine_needle_chair/machine_needle_chair_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_needle_chair/machine_needle_chair.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_needle_chair/machine_needle_chair_idle_pulse.json"
+    },
+    {
+      "id": "machine_needle_chair_work_reduced",
+      "file": "assets/anim/machine_needle_chair/machine_needle_chair_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_needle_chair/machine_needle_chair.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_needle_chair/machine_needle_chair_work_reduced.json"
+    },
+    {
+      "id": "machine_needle_chair_work",
+      "file": "assets/anim/machine_needle_chair/machine_needle_chair_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_needle_chair/machine_needle_chair.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_needle_chair/machine_needle_chair_work.json"
+    },
+    {
+      "id": "machine_gibbet_idle_pulse",
+      "file": "assets/anim/machine_gibbet/machine_gibbet_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_gibbet/machine_gibbet.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_gibbet/machine_gibbet_idle_pulse.json"
+    },
+    {
+      "id": "machine_gibbet_work_reduced",
+      "file": "assets/anim/machine_gibbet/machine_gibbet_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 11,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 10,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_gibbet/machine_gibbet.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_gibbet/machine_gibbet_work_reduced.json"
+    },
+    {
+      "id": "machine_gibbet_work",
+      "file": "assets/anim/machine_gibbet/machine_gibbet_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 11,
+      "fps": 7,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 10,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_gibbet/machine_gibbet.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_gibbet/machine_gibbet_work.json"
+    },
+    {
+      "id": "machine_breath_chamber_idle_pulse",
+      "file": "assets/anim/machine_breath_chamber/machine_breath_chamber_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_breath_chamber/machine_breath_chamber.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_breath_chamber/machine_breath_chamber_idle_pulse.json"
+    },
+    {
+      "id": "machine_breath_chamber_work_reduced",
+      "file": "assets/anim/machine_breath_chamber/machine_breath_chamber_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_breath_chamber/machine_breath_chamber.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_breath_chamber/machine_breath_chamber_work_reduced.json"
+    },
+    {
+      "id": "machine_breath_chamber_work",
+      "file": "assets/anim/machine_breath_chamber/machine_breath_chamber_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_breath_chamber/machine_breath_chamber.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_breath_chamber/machine_breath_chamber_work.json"
+    },
+    {
+      "id": "machine_clock_collar_idle_pulse",
+      "file": "assets/anim/machine_clock_collar/machine_clock_collar_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_clock_collar/machine_clock_collar.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_clock_collar/machine_clock_collar_idle_pulse.json"
+    },
+    {
+      "id": "machine_clock_collar_work_reduced",
+      "file": "assets/anim/machine_clock_collar/machine_clock_collar_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 13,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 12,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_clock_collar/machine_clock_collar.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_clock_collar/machine_clock_collar_work_reduced.json"
+    },
+    {
+      "id": "machine_clock_collar_work",
+      "file": "assets/anim/machine_clock_collar/machine_clock_collar_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 13,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 12,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_clock_collar/machine_clock_collar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_clock_collar/machine_clock_collar_work.json"
+    },
+    {
+      "id": "machine_blood_jar_backfire_reduced",
+      "file": "assets/anim/machine_blood_jar/machine_blood_jar_backfire_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2
+      ],
+      "hit_frame": 1,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
+      "animations": [
+        "backfire_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_blood_jar/machine_blood_jar_backfire_reduced.json"
+    },
+    {
+      "id": "machine_blood_jar_backfire",
+      "file": "assets/anim/machine_blood_jar/machine_blood_jar_backfire.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2
+      ],
+      "hit_frame": 1,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
+      "animations": [
+        "backfire"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_blood_jar/machine_blood_jar_backfire.json"
+    },
+    {
+      "id": "machine_blood_jar_idle_pulse",
+      "file": "assets/anim/machine_blood_jar/machine_blood_jar_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_blood_jar/machine_blood_jar_idle_pulse.json"
+    },
+    {
+      "id": "machine_blood_jar_work_reduced",
+      "file": "assets/anim/machine_blood_jar/machine_blood_jar_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_blood_jar/machine_blood_jar_work_reduced.json"
+    },
+    {
+      "id": "machine_blood_jar_work",
+      "file": "assets/anim/machine_blood_jar/machine_blood_jar_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 9,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 8,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_blood_jar/machine_blood_jar_work.json"
+    },
+    {
+      "id": "machine_tesla_coil_idle_pulse",
+      "file": "assets/anim/machine_tesla_coil/machine_tesla_coil_idle_pulse.png",
+      "category": "Animacje",
+      "size": [
+        50,
+        50
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/machine_tesla_coil/machine_tesla_coil.tres",
+      "animations": [
+        "idle_pulse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_tesla_coil/machine_tesla_coil_idle_pulse.json"
+    },
+    {
+      "id": "machine_tesla_coil_work_reduced",
+      "file": "assets/anim/machine_tesla_coil/machine_tesla_coil_work_reduced.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 7,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/machine_tesla_coil/machine_tesla_coil.tres",
+      "animations": [
+        "idle_reduced",
+        "work_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_tesla_coil/machine_tesla_coil_work_reduced.json"
+    },
+    {
+      "id": "machine_tesla_coil_work",
+      "file": "assets/anim/machine_tesla_coil/machine_tesla_coil_work.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 7,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/machine_tesla_coil/machine_tesla_coil.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/machine_tesla_coil/machine_tesla_coil_work.json"
+    },
+    {
+      "id": "schematics_ink_blot",
+      "file": "assets/anim/schematics/schematics_ink_blot.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        9
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/schematics/schematics.tres",
+      "animations": [
+        "ink_blot"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/schematics/schematics_ink_blot.json"
+    },
+    {
+      "id": "schematics_seal_stamp",
+      "file": "assets/anim/schematics/schematics_seal_stamp.png",
+      "category": "Animacje",
+      "size": [
+        13,
+        16
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/schematics/schematics.tres",
+      "animations": [
+        "seal_stamp"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/schematics/schematics_seal_stamp.json"
+    },
+    {
+      "id": "chip_slow_sand",
+      "file": "assets/sprites/counter/chip_slow_sand.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/chip_slow_sand.json"
     }
   ]
 }

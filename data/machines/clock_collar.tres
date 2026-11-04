@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clock_collar"
+name_key = "MACHINE_CLOCK_COLLAR_NAME"
+desc_key = "MACHINE_CLOCK_COLLAR_DESC"
+desc_args = {
+"p": ["@trial_base_survive", "int"],
+"mult": ["resolve.trial_mult", "mult"],
+"pts": ["resolve.sin_match_trial_pts", "int"]
+}
+family = &"trial"
+tier = 2
+slot_size = 1
+cost_sand_s = 30.0
+cost_blood = 60
+cost_souls = 60
+cost_scrap = 3
+work_time_s = 8.0
+crystal_slots = 1
+tags = Array[StringName]([&"sin"])
+series_size = 1
+sin_id = &"sloth"
+trial_base_survive = 40
+trophy_chance = 40
+survivor_chance = 40
+loot_mult = 1.0
+art_id = &"machine_clock_collar"
+icon_id = &"icon_machine_clock_collar"
+note = "Obroża z Zegarem · Grzech: Lenistwo (+20 pkt) · 40% · koszt 0:30 / 60 Krwi / 60 Dusz / 3 Złomu, cykl 8 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

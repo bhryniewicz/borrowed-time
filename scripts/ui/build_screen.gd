@@ -2,6 +2,9 @@
 # piasek). Nakładka na pole gry: tło w paski pauzy (Q-039, wzór ScreenCellar), okno PanelContainer: nagłówek
 # `BUILD A MACHINE` + `SLOTS n/m` + `CLOSE`, lewa lista MachineRow, środek podgląd (Maszyna ×4, opis, rodzina, cykl,
 # `TRIAL 50%`), prawa kolumna koszt + Gniazda + `BUILD` / `NO SLOTS` / `MISSING n SCRAP` / `NO SAND`.
+# M5: tylko Maszyny z kupionym schematem (akcje `build_machine`), tier I–III, pełne koszty (tier I – waluta +
+# piasek, II/III + Złom), plakietki `SERIES n` / `SIN · …` / `CRYSTAL SLOT`, Gniazda 2/4 (pipy na liście miejsc),
+# `BUILT n`, opis z liczbami z `preview.desc_args` + reguła (`TextFmt`), `MISSING n SCRAP`.
 # Pauzę robi akcja (`open_build` → push_pause(build), `close_screen` → pop) – ekran tylko pokazuje i woła decide.
 class_name BuildScreen
 extends Control
@@ -43,6 +46,7 @@ func _ready() -> void:
 	win.size = WIN.size
 	win.add_theme_stylebox_override(&"panel", _win_style())
 	add_child(win)
+	win.clip_contents = true
 	var col := UiBits.vbox(0)
 	win.add_child(col)
 	col.add_child(_header())
@@ -55,9 +59,14 @@ func _ready() -> void:
 	m.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	m.add_child(body)
 	col.add_child(m)
+	var scroll := ScrollContainer.new()  # M5: do 12 Maszyn – lista przewijana w oknie
+	scroll.custom_minimum_size = Vector2(LIST_W + 16, 0)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_rows = UiBits.vbox(10)
 	_rows.custom_minimum_size = Vector2(LIST_W, 0)
-	body.add_child(_rows)
+	scroll.add_child(_rows)
+	body.add_child(scroll)
 	var pv := UiBits.panel(&"PanelDark")
 	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview = UiBits.vbox(10)
@@ -167,17 +176,31 @@ func _build_preview(a: Dictionary) -> void:
 		tr("UI_FAMILY_%s" % String(def.family).to_upper()), tr("UI_TIER_%d" % def.tier)],
 		def.family != &"verdict"))
 	tags.add_child(_tag(&"PanelTagSin", tr("UI_CYCLE_FMT").format({"s": MachinePopup._num(def.work_time_s)}), false))
-	tags.add_child(_tag(&"PanelTagSin", tr("UI_SLOTS_FMT").format({"n": def.slot_size}), false))
+	tags.add_child(_tag(&"PanelTagSin", SchemBits.slots_text(def.slot_size), false))
+	var prev: Dictionary = a.get("preview", {})
+	if int(prev.get("series_size", 1)) > 1:
+		tags.add_child(_tag(&"PanelTagSin", tr("UI_SCHEM_SERIES_FMT").format({"n": int(prev["series_size"])}), false))
+	if str(prev.get("sin", "")) != "":
+		tags.add_child(_tag(&"PanelTagSinMatch", tr("UI_SCHEM_SIN_FMT").format(
+			{"sin": tr("SIN_" + str(prev["sin"]).to_upper())}), false))
+	if int(prev.get("crystal_slots", 0)) > 0:
+		tags.add_child(_tag(&"PanelTagSin", tr("UI_SCHEM_CRYSTAL_SLOT"), false))
 	_preview.add_child(tags)
 	var name_l := UiBits.label(tr(def.name_key), &"LabelPlaque")
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_preview.add_child(name_l)
-	var desc := UiBits.label(tr(def.desc_key), &"LabelBody")
+	var text := tr(def.desc_key).format(prev.get("desc_args", {}))
+	if def.rule_key != "":
+		text += " " + TextFmt.text(def, "rule_key")
+	var desc := UiBits.label(text, &"LabelBody")
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.custom_minimum_size = Vector2(560, 0)
 	desc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_preview.add_child(desc)
+	var built := UiBits.label(tr("UI_BUILT_FMT").format({"n": int(prev.get("built", 0))}), &"LabelMuted")
+	built.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_preview.add_child(built)
 
 
 func _tag(variation: StringName, text: String, dark: bool) -> PanelContainer:

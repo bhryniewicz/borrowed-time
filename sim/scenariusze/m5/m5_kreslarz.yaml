@@ -1,0 +1,25 @@
+# M5 · Q-109 (a): perki Kreślarza (implemented od M5) – Torn Corner (+10 do celu tier II rodziny z poprzedniego życia),
+# Remembered Drawing (cel tier II rodziny spełniony na start), Cheaper Ink (waluta schematów ×0,85). Konto-srednie (12
+# perków) + jeden perk Kreślarza; dziś (życie 6–8 min). Remembered Drawing bez wyboru = rodzina Maszyny startowej (Próba).
+nazwa: m5-kreslarz
+hipoteza: "Remembered Drawing przyspiesza tier II najmocniej (cel na start), Torn Corner o ok. 1 min, Cheaper Ink ≈ 0 (waluta nie jest wąskim gardłem); żaden nie daje skoku życia > 1,8×"
+kryterium: "tier2_first_at_s z perkiem < bez; life_length_s z perkiem / bez ≤ 1,8 (D7 skok mocy)"
+typ: ab
+perki:
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart]
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart, chalk_outline, torn_corner]
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart, chalk_outline, torn_corner, remembered_drawing]
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart, chalk_outline, torn_corner, remembered_drawing, cheaper_ink]
+nadpisania: {}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_goal_met, tier2_goal_met_at_s, tier2_bought_buy, tier2_first_at_s, tier2_built,
+          tier2_built_at_s, goal_met_share, tier23_sand_s, blood_total, souls_total, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

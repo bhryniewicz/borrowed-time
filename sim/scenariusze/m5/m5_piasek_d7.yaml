@@ -1,0 +1,29 @@
+# M5 · czy ceny schematów pasują do życia z celu D7 (życie 10 ≈ 10–15 min)? Konto-srednie daje dziś 6–8 min (poniżej D7 –
+# brak treści M6–M9), więc tu `hourglass.start_sand` 400 (z perkami 490 s startu) symuluje życie ≈ 10–12 min.
+# Pytanie: czy przy „życiu D7” tier II/III z celu pojawia się sam przy obecnych cenach (75 / 180 s) i ile kosztuje życia.
+nazwa: m5-piasek-d7
+hipoteza: "Przy życiu D7 (10–12 min) tier II z celu kupują wszystkie boty rodzin (≥ 30%), a tier III pojawia się (> 0); obniżka piasku zmienia czas pierwszego tier II/III"
+kryterium: "tier2_before_720_no_offer ≥ 0,30; tier3_bought > 0; life_length_s / tylko-tier1 ≥ 0,90"
+typ: sweep
+warianty:
+  - {_etykieta: d7-tylko-tier1, hourglass.start_sand: 400, bot.schematics_patch: {max_tier: 1, offer: []}}
+  - {_etykieta: d7-baza, hourglass.start_sand: 400}
+  - {_etykieta: d7-t2-45, hourglass.start_sand: 400, schematics.cost.tier2.sand_s: 45, schematics.cost.tier2_series.sand_s: 45}
+  - {_etykieta: d7-t2-30, hourglass.start_sand: 400, schematics.cost.tier2.sand_s: 30, schematics.cost.tier2_series.sand_s: 30}
+  - {_etykieta: d7-t3-90, hourglass.start_sand: 400, schematics.cost.tier3.sand_s: 90}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_goal_met, tier2_goal_met_at_s, tier2_bought_buy, tier2_before_720_no_offer, tier2_first_at_s,
+          tier2_built, tier2_built_at_s, tier3_goal_met, tier3_goal_met_at_s, tier3_bought, tier3_first_at_s, tier3_built,
+          schematics_bought_per_life, schematic_sand_s, tier23_sand_s, offer_tier2_share, offer_built_share, scrap_wait_s,
+          scrap_wait_share, scrap_produced, blood_total, souls_total, blood_unspent_share, souls_unspent_share,
+          loot_per_min, family_share, tier23_built_by_def, tier23_loot_vs_cost, series_fill_rate, series_wait_avg_s,
+          crystal_to_schematic_ratio, backfire_rate, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

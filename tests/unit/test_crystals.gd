@@ -11,6 +11,8 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	# M5 (Q-092c): domyslnie slot tylko tier II+; efekty M4 testowane na Maszynach tier I narzedziem debug.
+	DB.balance.override("floor.debug_crystal_tier1", true)
 	GameAPI.start_life({"seed": 21})
 
 

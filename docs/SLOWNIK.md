@@ -117,6 +117,10 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Kat | Executioner | `helper.executioner` | Wyrok/Próba, Ciężcy+Średni |
 | Spowiednik | Confessor | `helper.confessor` | Pokuta/Próba, Lekcy+Średni |
 | Czeka | WAITING | `HelperState.waiting` | brak pasującej |
+| Nie płaci / UNPAID (M6) | UNPAID | `HelperState.waiting` + `reason: unpaid` | Kat bez Krwi na utrzymanie; ROBOCZE |
+| Przyprowadza (M6) | fetching | `HelperState.fetching`, `fetch_time_s` (2) | pomocnik idzie po ofiarę; gracz ma pierwszeństwo |
+| Stany Ocalonego (M6) | – | `SurvivorInst.state`: `at_machine` / `threshold` / `choir` / `alembic` / `recruited` / `gone`; `kind`: `common` / `innocent` / `special` | |
+| Kocioł (stan) | – | `cauldron {survivor, left_ticks, result}`, `ready` | wynik czeka na `alembic_collect` |
 | Utrzymanie | upkeep | `upkeep {blood_per_30s}` / `{sand_per_10s}` | |
 | Trofeum | TROPHY | `trophy`, `TrophyDef`, `TrophySystem` | |
 | Specjalne Trofeum | – | `trophy.special.<special>` (`clock`, `hammer`, `purse`, `deck`, `rosary`), `trophy.marked_hourglass` | |
@@ -125,7 +129,7 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Piec | FURNACE | `burn_trophy` | +0:20 |
 | Hakownia | HOOKS | `ScreenHooks` | |
 | Złomowisko | SCRAPYARD | `room.scrapyard` (`BUILD`) | 5 Złomu/min |
-| Warsztat | WORKSHOP | `room.workshop` (klucz), stat `build_sand_mult` 0.85 | koszt budowy Maszyn w piasku −15% do końca życia (D14b); nic nie produkuje |
+| Warsztat | WORKSHOP | `room.workshop` (klucz), staty `build_sand_mult` 0.85 i `schematic_sand_mult` 0.85 | −15% piasku budowy Maszyn **i schematów** tier II/III do końca życia (D14b + D88); nic nie produkuje |
 | Kaplica / Pokój Ofiary | CHAPEL | `room.chapel` (klucz), `ScreenChapel` | 4 części ciała |
 | Część ciała | – | `sacrifice` ∈ {`finger`, `ear`, `eye`, `hand`} | raz na życie |
 | Kara (z Kaplicy) | – | `sacrifice_penalty.<part>` | plakietka w HUD |
@@ -139,6 +143,11 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Stół kreślarski | DRAFTING TABLE | `ScreenSchematics` | pauza |
 | Cel schematu | goal | `goal {kind, target, progress}`; `family_victims` 30 (tier II) / 60 + `extra` 1 (tier III) | tylko w życiu; liczby D5b (weryfikacja w balansie) |
 | Oferta demona | DEMON'S OFFER | `demon_offer`, `offer_at_s` (300, co 600) | 3 schematy |
+| Stany węzła schematu (M5) | – | `SchematicSystem.STATE_*`: `bought` / `available` / `goal` (cel niespełniony) / `locked` / `legendary_locked` (`???`) / `unknown` (sylwetka) | inne niż stany węzła Drzewa Blizn (`carved`/`open`/`poor`/`locked`) |
+| Czekanie Serii | – | `machines.series_wait_s` (**12** – D87, było 8), `series_wait_left_s` | grupa niepełna czeka, potem rusza |
+| Reguła specjalna Maszyny | – | `special_rule:*` (`effects_catalog.json`), `MachineDef.desc_args` | Kołowrót, Klatka Wstydu, Komora, Słój, Cewka |
+| Odbicie Słoja | BACKFIRE | `jar_backfire` (śmierć z Krwią + `resolve.jar_backfire_s` **5 s** – D86, było 15; próg `curse_floor_s`) | D83, D86, D90 |
+| Opis z liczbami z danych | – | `TextFmt.text(holder, field)`, `desc_args` | Q-095; nie wpisywać liczb w `strings.csv` |
 | Koperta | Envelope | `envelope`, `EnvelopeDef`, `EnvelopeSystem` | |
 | Szara / Czerwona / Popielata / Czarna / Drobny Druk | Grey / Red / Ash / Black / Fine Print | `envelope.grey`, `.red`, `.ash`, `.black`, `.fine_print` | |
 | Lakowa / Cudza | Wax / Stranger's | `envelope.wax`, `.strangers` | poza MVP |
@@ -334,6 +343,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | `choir_slots`, `choir_slots_add` | `choir_seats*` |
 | `start_sand` (sekundy) | `start_sand_s` |
 | `build_sand_mult` (koszt budowy Maszyn w piasku; Warsztat 0.85 – D14b, Palec 1.25) | `build_cost_sand_mult`, `machine_cost_mult` dla piasku |
+| `schematic_sand_mult` (mnożnik piasku w cenie schematu; owner `schematic`; Warsztat 0.85 – D88; Palec nie działa; klucz danych `backroom.workshop_schematic_sand_mult`) | `schematic_cost_mult`, `workshop_schematic_discount` |
 | Łaska: Ciepły Chór / WARM CHOIR; Kajdany: Zimny Chór / COLD CHOIR, Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT; Kajdany „Zatwardziałe Serca”/„Twarde Serca” usunięte (D31) | Ciepła Ława, Zimne Ławy, Zatwardziałe Serca, Twarde Serca, HARD HEARTS, SHUTTERED ABATTOIR |
 | `verdict` (rodzina Wyrok), `schematic`, `ScreenSchematics` | `judgment`, `blueprint`, `ScreenDraftingTable` |
 
@@ -405,7 +415,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Zaplecze | `ScreenBackroom`, `backroom_screen`, `BackroomSystem`, `RoomDef`, `data/rooms/*.tres`, akcje `open_backroom`, `open_room {room}`, `build_room {room}`, zdarzenia `room_built`, `room_opened`, `room_produced` | bez pauzy; `not_yet` → `room_stub` |
 | Pomieszczenia (id) | `choir` (Chór), `alembic` (Alembik), **`hooks`** (Hakownia – nie `hook_room`), `furnace` (Piec), `scrapyard` (Złomowisko), `workshop` (Warsztat), `chapel` (Kaplica) | `RoomDef.map_pos`, `art_work` (`map_chapel_candles`, `map_furnace_burn`); działają w M4: scrapyard, workshop, chapel |
 | Złomowisko | `scrapyard`, `balance.json → backroom.scrapyard_cost` (60 Krwi / 15 s), produkcja +5 Złomu/min, `backroom.rooms[].produce.next_s` | jedyne źródło Złomu w życiu 1 poza kartami/perkami; w M4 Złom bez ujścia (od M5) |
-| Warsztat | `workshop`, `backroom.workshop_build_sand_mult` 0,85, żeton `chip_workshop` (`permanent`) | −15% piasku budowy do końca życia; z Palcem mnożnik (0,85 × 1,25) |
+| Warsztat | `workshop`, `backroom.workshop_build_sand_mult` 0,85, `backroom.workshop_schematic_sand_mult` 0,85 (D88), żeton `chip_workshop` (`permanent`) | −15% piasku budowy i schematów do końca życia; z Palcem budowa × (0,85 × 1,25), schematy bez Palca |
 | Klucz (zasób) | `keys`, akcja `use_key {target}` (`workshop`, `chapel`, `slot`, `year` od M9), `key_used`, `KeyChoicePopup`, `UI_KEY_*`, F8 `debug_add_key` | D1; `slot` = `+1 SLOT` ponad limit perków, wyszarzony przy 15 zajętych |
 | Kaplica / ofiara części ciała | `chapel`, `ScreenChapel`, `chapel_screen`, akcja `sacrifice {part}`, `body_part_sacrificed`, `data/sacrifices.json`, `balance.json → backroom.sacrifice.<part>` | raz na część na życie (Z5); karta „przed > po” z `backroom.sacrifices[].now/preview`; rozbryzg pod ikoną (D82) |
 | Części ciała (id) | `finger` (Palec), `ear` (Ucho), `eye` (Oko), `hand` (Dłoń) | piasek 36/45/63/90 s (ROBOCZE); kary: Palec `build_sand_mult` ×1,25 (tylko piasek – D77), Ucho `streak_window_s` ×0,75 (8 > 6 s, D74), Oko `souls_to_sand_mult` ×0,5, Dłoń −1 miejsce pomocnika (od M6) |
@@ -417,3 +427,20 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Żetony efektów | `EffectChip`, `PenaltyBadge`, `run.chips` (`kind` good/bad, `machine`, `permanent`) | pod klepsydrą; Szał z celem (`machine` ≥ 0) |
 | Perki M4 | `quartz_seed`, `masters_workshop`, `chapel_key` | `implemented`; Chapel Key – ponowny pomiar w M6 (D79) |
 | Boty M4 | `bot_cautious.gd` / profil `ostrozny` (tylko Okup i Upust, bez kryształów), `BotBase.economy_step()`, `DEFAULT_ECONOMY` (`bloody`/`soulful`) | Analityk; regresja `regresja/m4_lada`, punkt `m4-lada` |
+
+## 16. Pojęcia i identyfikatory z M5 (kanon = kod + `mechaniki/API.md`)
+
+Stany węzła schematu, `series_wait`, `special_rule:*`, `TextFmt`/`desc_args` – w §5 (wiersze M5). Poniżej reszta.
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Id Maszyn tier III/Seria (kod = §2.1; kamień M5 §2/§6 ma stare id) | kamień `rack` → kod `great_wheel`, `gibbet` → `cage_of_shame`, `tesla_coil` → `coil_of_fate`; taśmy i grafiki przez `art_id` (`machine_rack`, `machine_gibbet`, `machine_tesla_coil`) | D90 (a); w kodzie zawsze id z §2.1 |
+| Reguły specjalne Maszyn | `wheel_streak`, `cage_slow`, `breath_survivor`, `coil_fixed`, `jar_backfire` | `effects_catalog.json`, `MachineDef.special_rule` |
+| Stół / oferta (akcje) | `open_drafting`, `buy_schematic {schematic, crystals?}`, `open_offer`, `pick_offer`, `decline_offer`, `reroll_offer` (zawsze `not_yet` do M9), `choose_perk_option {perk, option}`, `debug_buy_schematics` | `API.md` §2 |
+| Zdarzenia M5 | `schematic_bought` (`free`, `cost`, `sand_saved_s`), `schematic_goal_met`, `schematic_offer_shown/picked/declined/expired/skipped`, `crystal_spent`, `machine_backfired`, `perk_option_chosen`, `machine_cycle_started` (`series_size`, `filled`, `full`, `waited_s`) | `API.md` §3 |
+| Stat Warsztatu | `schematic_sand_mult` | §12; D88 |
+| Dane / Meta | `perk_choices`, `last_life_top_family` (Torn Corner), `Meta` schema 3; strumień `Rng` `offers` | `API.md` §4.2 |
+| Klucze tekstów celu | `SCHEM_GOAL_FAMILY_FMT` (`{family}`, `{n}`, `{max}`), `SCHEM_GOAL_LOOT_VERDICT_FMT` / `_PENANCE_FMT` / `_TRIAL_FMT` | cele tier III tematyczne (D90 g); `docs/perki/schematy.md` |
+| Teksty UI cen (M5) | `UI_PRICE_FREE` (`FREE`), `UI_WORKSHOP_DISCOUNT` (`WORKSHOP -{pct}% SAND`, żeton), `UI_WORKSHOP_DISCOUNT_SHORT` (`-{pct}% SAND`, plakietka mapy i wiersz ROOMS), `UI_SCHEM_BUY_FMT` | D89; piasek 0 → brak „0:00”; `{pct}` z `backroom.workshop_build_sand_mult` przez `TextFmt` |
+| Perki Kreślarza (implemented od M5) | `torn_corner`, `remembered_drawing`, `cheaper_ink` | `docs/perki/schematy.md` |
+| Boty / metryki M5 | `BotBase.schematic_step()`, `DEFAULT_SCHEMATICS` (`buy`, `build`, `offer`, `make_room`, `crystals`, `buy_reserve_sand_s`), `scrap_wait_share`, `workshop_sand_saved_s`, `series_fill_rate`; regresja `regresja/m5_schematy`, punkt `m5-po-d83` | Analityk; `symulacja.md` §9 |

@@ -23,18 +23,46 @@ var perk_priority: Array = []
 ## Krew >= prog), grace_min_souls (Laska, gdy jest Proba i Dusze >= prog), crystals: [id] (kupuj z oferty, gdy stac;
 ## z crystals_for_slots: true tylko gdy zapas < wolne sloty krysztalu na posadzce – Q-090b),
 ## insert: [id] (kolejnosc wkladania do wolnych slotow), keys: [cel] (kolejnosc uzycia Klucza).
-## Domyslne profile nie stawiaja Zlomowiska (Q-090b: w M4 Zlom nie ma ujscia – wlaczyc od M5, tier II).
+## M5: oba domyslne profile stawiaja Zlomowisko (tier II/III kosztuja Zlom – D14).
 const DEFAULT_ECONOMY := {
 	"bloody": {
-		"discount_below_sand_s": 60, "discount_blood_mult": 2, "frenzy_min_blood": 150,
+		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2, "frenzy_min_blood": 150,
 		"crystals": ["quartz"], "crystals_for_slots": true, "insert": ["quartz", "garnet", "onyx", "opal"],
 		"keys": ["workshop", "slot", "chapel"],
 	},
 	"soulful": {
-		"ransom": true, "grace_min_souls": 120, "crystals": ["garnet"], "crystals_for_slots": true,
+		"scrapyard": true, "ransom": true, "grace_min_souls": 120, "crystals": ["garnet"], "crystals_for_slots": true,
 		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot", "chapel"],
 	},
 }
+
+
+## M5: polityka Stolu kreslarskiego (schematic_step) – `params.schematics` profilu bota strategii (Analityk), a gdy go
+## brak – DEFAULT_SCHEMATICS[bot_name], a gdy i tego brak – kup schematy Maszyn z `params.build_list`.
+## Klucze: buy: [id] (kolejnosc zakupu schematow, gdy enabled – krysztaly wybiera gra: crystals_auto),
+## build: [id] (po jednej sztuce kazdej, gdy schemat kupiony i stac), offer: [rodzina] (kolejnosc wyboru karty
+## z oferty demona; brak/pusta = odmowa), make_room: true (gdy budowa z `build` nie ma miejsca – rozbierz najnizszy
+## tier stojacy bezczynnie, najpierw darmowa startowa), build_reserve_sand_s (piasek zostawiany po budowie),
+## crystals: [id] (gdy schemat z `buy` czeka tylko na krysztal – kup z Lady w tej kolejnosci; mierzone
+## crystal_to_schematic – M5 §7 p. 11), buy_reserve_sand_s (schemat tylko, gdy po zaplacie zostaje tyle piasku;
+## liczone od biezacego piasku przed kazdym zakupem) – najwyzej jeden schemat tier II+ na krok (Q-114 b).
+const DEFAULT_SCHEMATICS := {
+	"bloody": {
+		"buy": ["sand_cage", "iron_maiden", "acid_vat", "great_wheel"],
+		"build": ["iron_maiden", "great_wheel", "acid_vat"], "offer": ["verdict", "trial", "penance"],
+		"make_room": true, "build_reserve_sand_s": 30, "buy_reserve_sand_s": 30, "crystals": ["quartz", "garnet"],
+	},
+	"soulful": {
+		"buy": ["glass_walk", "needle_chair", "cage_of_shame", "breath_chamber"],
+		"build": ["needle_chair", "breath_chamber", "cage_of_shame"], "offer": ["penance", "trial", "verdict"],
+		"make_room": true, "build_reserve_sand_s": 30, "buy_reserve_sand_s": 30, "crystals": ["garnet", "quartz"],
+	},
+}
+
+
+## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
+var _room_made: Dictionary = {}
+var _room_life: int = -1
 
 
 func _init(bot_seed: int = 0) -> void:
@@ -109,6 +137,110 @@ func economy_step() -> void:
 			if String(a["params"]["target"]) == String(t):
 				decide(a)
 				break
+
+
+## M5: jeden krok Stolu kreslarskiego (runner wola po economy_step): oferta demona, zakup schematow, budowa
+## tier II/III (z ewentualna rozbiorka). Tylko przez akcje (wym. 4).
+func schematic_step() -> void:
+	var pol := schematic_policy()
+	if pol.is_empty():
+		return
+	var picks := legal_of(&"pick_offer")
+	if not picks.is_empty():
+		var chosen: Dictionary = {}
+		for fam: Variant in pol.get("offer", []):
+			for a in picks:
+				if String(a["preview"].get("family", "")) == String(fam):
+					chosen = a
+					break
+			if not chosen.is_empty():
+				break
+		if chosen.is_empty():
+			_try(_first(legal_of(&"decline_offer")))
+		else:
+			decide(chosen)
+	var all_buys := GameAPI.available_actions().filter(func(x: Dictionary) -> bool: return x["id"] == &"buy_schematic")
+	var reserve := float(pol.get("buy_reserve_sand_s", 0.0))
+	var bought_high := false
+	for id: Variant in pol.get("buy", []):
+		for a in all_buys:
+			if String(a["params"]["schematic"]) != String(id):
+				continue
+			var high := int(a.get("preview", {}).get("tier", 1)) > 1
+			# Q-114 b: rezerwa piasku liczona od biezacego piasku; najwyzej jeden tier II+ na krok.
+			if (high and bought_high) or float(state().get("sand_s", 0.0)) < float(a["cost"].get("sand_s", 0.0)) + reserve:
+				pass
+			elif bool(a["enabled"]):
+				if bool(decide(a).get("ok", false)) and high:
+					bought_high = true
+			elif a["why_disabled"] == SchematicSystem.WHY_NO_CRYSTAL:
+				# Krysztal kupiony i od razu wydany na schemat (inaczej economy_step wlozy go do slotu).
+				for c: Variant in pol.get("crystals", []):
+					if not _counter_action(String(c)).is_empty():
+						decide(_counter_action(String(c)))
+						break
+				_try(_first(legal_of(&"buy_schematic").filter(func(x: Dictionary) -> bool:
+					return String(x["params"]["schematic"]) == String(id))))
+			break
+	_build_from(pol)
+
+
+func schematic_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("schematics", null) is Dictionary:
+		return (p as Dictionary)["schematics"]
+	if DEFAULT_SCHEMATICS.has(String(bot_name)):
+		return DEFAULT_SCHEMATICS[String(bot_name)]
+	if p is Dictionary and (p as Dictionary).get("build_list", null) is Array:
+		return {"buy": (p as Dictionary)["build_list"]}
+	return {}
+
+
+func _build_from(pol: Dictionary) -> void:
+	var st := state()
+	if int(st.get("seed", -1)) != _room_life:
+		_room_life = int(st.get("seed", -1))
+		_room_made.clear()
+	var have := _room_made.duplicate()
+	for m: Variant in st.get("machines", []):
+		have[String(m.get("def", ""))] = true
+	for id: Variant in pol.get("build", []):
+		if have.has(String(id)):
+			continue
+		var a := _first(GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+			return x["id"] == &"build_machine" and String(x["params"]["machine"]) == String(id)))
+		if a.is_empty():
+			continue
+		var reserve := float(pol.get("build_reserve_sand_s", 0.0))
+		if bool(a["enabled"]) and float(st.get("sand_s", 0.0)) >= float(a["cost"].get("sand_s", 0.0)) + reserve:
+			decide(a)
+			return
+		if bool(pol.get("make_room", false)) and a["why_disabled"] in [&"no_slots", &"no_place"]:
+			_make_room(st, int(a["preview"].get("tier", 1)))
+			return
+
+
+## Rozbiera najnizszy tier (< tier docelowej) stojacy bezczynnie; najpierw darmowa Maszyna startowa.
+func _make_room(st: Dictionary, below_tier: int) -> void:
+	var best: Dictionary = {}
+	for m: Variant in st.get("machines", []):
+		var md: Dictionary = m
+		if int(md.get("tier", 1)) >= below_tier or not str(md.get("state", "")) in ["idle", "cooldown"]:
+			continue
+		if best.is_empty() or int(md["tier"]) < int(best["tier"]) or (int(md["tier"]) == int(best["tier"])
+				and bool(md.get("free", false)) and not bool(best.get("free", false))):
+			best = md
+	if best.is_empty():
+		return
+	for a in legal_of(&"dismantle"):
+		if int(a["params"]["machine"]) == int(best["id"]):
+			_room_made[String(best.get("def", ""))] = true
+			decide(a)
+			return
+
+
+static func _first(arr: Array) -> Dictionary:
+	return arr[0] if not arr.is_empty() else {}
 
 
 func economy() -> Dictionary:

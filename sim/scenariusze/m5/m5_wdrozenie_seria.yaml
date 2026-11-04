@@ -1,0 +1,22 @@
+# M5 · potwierdzenie P-034 (Słój 5 s) i P-035 (Seria 12 s) na kodzie – bez nadpisań liczb, te same seedy co
+# m5-sloj-weryfikacja i m5-p035-weryfikacja („życie D7”: konto-srednie + start_sand 400).
+nazwa: m5-wdrozenie-seria
+hipoteza: "Na kodzie (series_wait_s 12) Seria Klatki i Kadzi rusza pełna ≥ 50% cykli"
+kryterium: "series_fill_rate ≥ 0,50 (klatka, kadz; krwawy, duszny); życie jak w emulacji klatka-12/kadz-12"
+typ: ab
+warianty:
+  - {_etykieta: klatka, hourglass.start_sand: 400, bot.schematics_patch: {buy: [glass_walk, cage_of_shame], build: [cage_of_shame], offer: []}}
+  - {_etykieta: kadz, hourglass.start_sand: 400, bot.schematics_patch: {buy: [sand_cage, acid_vat], build: [acid_vat], offer: []}}
+postacie: [condemned]
+boty: [duszny, krwawy]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, backfire_rate, jar_trials, jar_backfires, backfire_sand_s, series_fill_rate, series_wait_avg_s,
+          loot_per_min, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: SERIA PEŁNA < 50%, metryka: series_fill_rate, zakres: [0.5, 1], wymagana: false}
+cele: []

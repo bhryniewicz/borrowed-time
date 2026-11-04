@@ -60,6 +60,8 @@ var machines: MachineSystem = null
 ## M4: Zaplecze (pomieszczenia, klucze, Kaplica) i Lada Demona.
 var backroom: BackroomSystem = null
 var counter: CounterSystem = null
+## M5: Stol kreslarski (schematy, cele, oferta demona).
+var schematics: SchematicSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -103,7 +105,8 @@ func start(opts: Dictionary = {}) -> void:
 	machines = MachineSystem.new(floor_sys, effects, resolve)
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
-	systems = [effects, chute, machines, survivors, streak, backroom, counter, demon, tutorial, life]
+	schematics = SchematicSystem.new(effects, demon)
+	systems = [effects, chute, machines, survivors, streak, backroom, counter, schematics, demon, tutorial, life]
 	is_alive = true
 
 
@@ -114,6 +117,7 @@ func start_floor() -> void:
 	slots_total = int(effects.stat(&"slots_start"))
 	slots_used = 0
 	floor_sys.reset()
+	schematics.start_life()
 	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
 	if start_id != &"" and DB.machine(start_id) != null:
 		machines.build(start_id, true)
@@ -189,6 +193,17 @@ func take_crystal_for_machine(id: StringName) -> Dictionary:
 				stock.erase(id)
 			return {"ok": true, "machines_only": pair[1]}
 	return {"ok": false, "machines_only": false}
+
+
+## M5: zdejmuje 1 krysztal z zapasu ogolnego (nie machines_only) – zaplata za schemat (S4). false = brak.
+func take_crystal_general(id: StringName) -> bool:
+	if int(crystals.get(id, 0)) <= 0:
+		return false
+	crystals[id] = int(crystals[id]) - 1
+	if int(crystals[id]) <= 0:
+		crystals.erase(id)
+	EventBus.emit(&"crystal_spent", {"crystal": String(id), "target": "schematic", "stock": crystal_count(id)})
+	return true
 
 
 ## M4: +n kluczy (debug F8; karta KEY – M8) -> key_gained.
@@ -293,6 +308,7 @@ func snapshot() -> Dictionary:
 		"chips": effects.active_chips() if effects != null else [],
 		"backroom": backroom.to_json() if backroom != null else {},
 		"counter": counter.to_json() if counter != null else {},
+		"schematics": schematics.to_json() if schematics != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

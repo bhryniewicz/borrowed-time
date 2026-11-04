@@ -1,0 +1,83 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/anim/schematics/schematics_ink_blot.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/anim/schematics/schematics_seal_stamp.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1")
+region = Rect2(13, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1")
+region = Rect2(26, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("1")
+region = Rect2(39, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("1")
+region = Rect2(52, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("1")
+region = Rect2(65, 0, 13, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("2")
+region = Rect2(13, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("2")
+region = Rect2(26, 0, 13, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_5")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_6")
+}],
+"loop": false,
+"name": &"ink_blot",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_8")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_9")
+}],
+"loop": false,
+"name": &"seal_stamp",
+"speed": 12.0
+}]
+metadata/hit_frame = {
+"seal_stamp": 1
+}

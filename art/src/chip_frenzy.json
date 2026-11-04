@@ -1,0 +1,34 @@
+{
+ "id": "chip_frenzy",
+ "out": "assets/sprites/counter/chip_frenzy.png",
+ "note": "żeton Szału (FURY) 16×16: zębatka `ash-light` z rdzeniem `blood`, smugi pędu – EffectChip ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "................",
+   "........V.V.....",
+   ".......VaVaV....",
+   "......VaAAAaV.V.",
+   ".VVV.VaAVVVAaVaV",
+   "......VAVrrVAAAV",
+   "VVVV.VaVrFrrVaV.",
+   ".....VAVrrrDVAV.",
+   "..VVVVaAVDDVAaV.",
+   "......VAaVVVaAAV",
+   "......VVAAaAAVV.",
+   ".......VaVAVaV..",
+   "........V.V.V...",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

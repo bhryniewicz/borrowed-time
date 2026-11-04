@@ -35,7 +35,7 @@ func _v1() -> Dictionary:
 
 func test_v1_to_v2_adds_perks() -> void:
 	var m := Meta.migrate(_v1())
-	assert_eq(int(m["schema"]), 2)
+	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(m["active_pact"], "")
 	assert_eq(m["best_life_s"], 0.0)
 	assert_eq(m["totals"]["trials_won"], 0)
@@ -57,7 +57,7 @@ func test_v1_save_file_loads() -> void:
 	assert_eq(Meta.perks_paid, {"sand_reserve": 4, "fifth_slot": 0})
 	assert_true(Save.save_meta())
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_PATH))
-	assert_eq(int(d["meta"]["schema"]), 2, "zapis po wczytaniu – nowy schemat")
+	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION, "zapis po wczytaniu – nowy schemat")
 
 
 func test_roundtrip_v2() -> void:
@@ -117,3 +117,26 @@ func test_alias_idempotent_roundtrip() -> void:
 	var once := Meta.to_dict()
 	Meta.load_from_dict(once)
 	assert_eq(Meta.to_dict(), once)
+
+
+# M5 (recenzja M5 uwaga 1): schemat 2 -> 3 dodaje perk_choices {} i last_life_top_family "".
+func _v2() -> Dictionary:
+	var d := Meta.migrate(_v1())
+	d.erase("perk_choices")
+	d.erase("last_life_top_family")
+	d["schema"] = 2
+	return d
+
+
+func test_v2_to_v3_adds_choices() -> void:
+	var m := Meta.migrate(_v2())
+	assert_eq(int(m["schema"]), 3)
+	assert_eq(m["perk_choices"], {})
+	assert_eq(m["last_life_top_family"], "")
+	Meta.perk_choices = {"remembered_drawing": "trial"}
+	Meta.last_life_top_family = &"penance"
+	Meta.load_from_dict(_v2())
+	assert_eq(Meta.perk_choices, {})
+	assert_eq(Meta.last_life_top_family, &"")
+	assert_eq(Meta.scars, 17)
+	assert_eq(int(Meta.to_dict()["schema"]), 3)

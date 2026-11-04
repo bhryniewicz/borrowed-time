@@ -73,6 +73,17 @@ func tick(_ticks: int = 1) -> void:
 		_show_next()
 
 
+## M5: zdejmuje oferty (biezaca konczy sie powodem withdrawn, kolejkowane znikaja) – oferta schematu
+## zamknieta (wybor, odmowa, czas).
+func withdraw_offers() -> void:
+	for i in range(queue.size() - 1, -1, -1):
+		if queue[i]["kind"] == KIND_OFFER:
+			queue.remove_at(i)
+	if not current.is_empty() and current["kind"] == KIND_OFFER:
+		_end_current(&"withdrawn")
+		_show_next()
+
+
 ## Czysci biezacy dymek i kolejke bez zdarzen (testy, „pomin samouczek”).
 func clear() -> void:
 	current = {}

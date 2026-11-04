@@ -1,0 +1,62 @@
+extends GutTest
+# TextFmt (Q-095, M5): liczby w opisach z danych – formaty, zrodla (sciezka, @pole, iloczyn), --override, walidacja.
+
+
+func after_each() -> void:
+	DB.reset_overrides()
+	TranslationServer.set_locale("en")
+
+
+func test_formats() -> void:
+	assert_eq(TextFmt.fmt(0.1, "pct"), "10")
+	assert_eq(TextFmt.fmt(0.025, "pct"), "2.5")
+	assert_eq(TextFmt.fmt(0.8, "inv_pct"), "20")
+	assert_eq(TextFmt.fmt(1.5, "over_pct"), "50")
+	assert_eq(TextFmt.fmt(1.25, "mult"), "×1.25")
+	assert_eq(TextFmt.fmt(15, "mmss"), "0:15")
+	assert_eq(TextFmt.fmt(75, "mmss"), "1:15")
+	assert_eq(TextFmt.fmt(-1, "int"), "-1")
+	assert_eq(TextFmt.fmt([25, 50, 100], "list"), "25 / 50 / 100")
+
+
+func test_sources_and_override() -> void:
+	assert_eq(TextFmt.value("counter.discount_pct"), DB.balance.get_value("counter.discount_pct"))
+	assert_almost_eq(float(TextFmt.value("streak.window_s*backroom.sacrifice.ear.value")), 6.0, 0.0001)
+	var def := DB.machine(&"blood_jar")
+	assert_eq(int(TextFmt.value("@series_size", def)), 2)
+	assert_eq(int(TextFmt.value("@effect.count", DB.counter_item(&"quartz"))), 1)
+	DB.balance.override("counter.discount_pct", 0.3)
+	var t := TextFmt.text(DB.counter_item(&"discount"))
+	assert_true(t.contains("30%"), "opis idzie za --override: %s" % t)
+	assert_false(t.contains("{"))
+
+
+func test_machine_desc_resolves() -> void:
+	var t := TextFmt.text(DB.machine(&"blood_jar"), "rule_key")
+	assert_false(t.contains("{"), t)
+	var backfire := TextFmt.fmt(DB.balance.get_value("resolve.jar_backfire_s", 0.0), "mmss")
+	assert_true(t.contains("15%") and t.contains(backfire), t)
+
+
+func test_polish_decimal_comma() -> void:
+	TranslationServer.set_locale("pl")
+	assert_eq(TextFmt.fmt(1.25, "mult"), "×1,25")
+
+
+func test_validate_clean_and_detects_missing_arg() -> void:
+	assert_eq(DB.validate(), [] as Array[String])
+	var h := {"desc_key": "COUNTER_DISCOUNT_DESC", "desc_args": {"sand": ["counter.discount_sand_s", "mmss"]}}
+	var errs := DB._validate_desc("probe", h, "desc_key", "desc_args")
+	assert_gt(errs.size(), 0, "brak {pct} w desc_args")
+	var h2 := {"desc_key": "X", "desc_args": {"a": ["no.such.path", "int"], "b": [1, "zly"]}}
+	assert_eq(DB._validate_desc("probe", h2, "desc_key", "desc_args").size(), 2)
+
+
+func test_literal_digit_detection() -> void:
+	assert_true(TextFmt.has_literal_digits("+0:15 sand"))
+	assert_false(TextFmt.has_literal_digits("+{sand} sand for {pct}%"))
+	assert_eq(TextFmt.placeholders("{a} and {b} and {a}"), ["a", "b"] as Array[String])
+
+
+func test_no_hardcoded_digits_in_m5_scope() -> void:
+	assert_eq(DB.desc_warnings(), [] as Array[String], "Lada, Kaplica, Maszyny – liczby z danych (Q-095)")

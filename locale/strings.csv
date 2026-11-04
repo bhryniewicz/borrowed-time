@@ -8,7 +8,7 @@ ACTION_DEBUG_ADD_SAND,+60 S (DEBUG),+60 S (DEBUG)
 ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
 ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
-TUT_FIRST_SAND,"Every grain is yours. Spend them well, or don't – they fall either way.","Każde ziarno jest twoje. Wydaj je dobrze albo nie – i tak spadną."
+TUT_FIRST_SAND,"Every grain is yours. Spend them well, or don't – they fall either way.",Każde ziarno jest twoje. Wydaj je dobrze albo nie – i tak spadną.
 TUT_FIRST_ALARM,Hear that? That's the last of you.,"Słyszysz? To ostatnie, co z ciebie zostało."
 TUT_FIRST_DEATH,The sand ran out. It always does.,Piasek się skończył. Zawsze się kończy.
 DEMON_LIFE_RESTART,Again. Life {n}.,Jeszcze raz. Życie {n}.
@@ -45,11 +45,11 @@ TAB_DEMON,DEMON,DEMON
 UI_LAST_CHANCE,LAST CHANCE,OSTATNIA SZANSA
 UI_NOT_YET,NOT YET,JESZCZE NIE
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
-MACHINE_KEY_CHEST_DESC,"One key fits, they guess: 50% they walk out for Souls ×1.15, 50% they bleed for Blood ×1.15.","Pasuje jeden klucz, oni zgadują: 50% wychodzą za Dusze ×1,15, 50% wykrwawiają się za Krew ×1,15."
+MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
 MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
-MACHINE_SAND_CAGE_DESC,"Sand from the demon's glass buries them: 100% death, Blood ×1.","Piasek z klepsydry demona ich zasypuje: 100% śmierci, Krew ×1."
+MACHINE_SAND_CAGE_DESC,"Sand from the demon's glass buries them: always death, Blood {loot}.","Piasek z klepsydry demona ich zasypuje: zawsze śmierć, Krew {loot}."
 MACHINE_GLASS_WALK_NAME,GLASS PATH,SZKLANA ŚCIEŻKA
-MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: 100% live, Souls ×1.","Idą po szkle i dzwonią przy każdym kroku: 100% przeżywa, Dusze ×1."
+MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: always live, Souls {loot}.","Idą po szkle i dzwonią przy każdym kroku: zawsze przeżywają, Dusze {loot}."
 SIN_GREED,GREED,CHCIWOŚĆ
 SIN_WRATH,WRATH,GNIEW
 SIN_SLOTH,SLOTH,LENISTWO
@@ -90,7 +90,7 @@ TUT_FIRST_STREAK,Keep them coming. Blood likes a rhythm.,Dawaj następnych. Krew
 TUT_FULL_FLOOR,They'll wait. They have nowhere else to go.,Poczekają. Nie mają dokąd pójść.
 UI_BUILD,BUILD,ZBUDUJ
 UI_BUILD_TITLE,BUILD A MACHINE,ZBUDUJ MASZYNĘ
-UI_BUILD_HINT,"Pick a machine. It goes to the first free place on the floor.","Wybierz Maszynę. Stanie na pierwszym wolnym miejscu posadzki."
+UI_BUILD_HINT,Pick a machine. It goes to the first free place on the floor.,Wybierz Maszynę. Stanie na pierwszym wolnym miejscu posadzki.
 UI_CLOSE,CLOSE,ZAMKNIJ
 UI_NO_SLOTS,NO SLOTS,BRAK GNIAZD
 UI_MISSING_FMT,MISSING {n} {part},BRAKUJE {n} {part}
@@ -151,11 +151,11 @@ SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
 SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
 DEMON_BORROWED_MINUTE,One more minute. I'll want it back.,Jeszcze minuta. Będę chciał ją z powrotem.
 DEMON_DEATH_1,Three minutes. My cat lasted longer.,Trzy minuty. Mój kot wytrzymał dłużej.
-DEMON_DEATH_2,"Down you go. Up you come. Again.","W dół. W górę. Jeszcze raz."
-DEMON_DEATH_3,"The sand is patient. You, less so.","Piasek jest cierpliwy. Ty mniej."
-DEMON_DEATH_4,"Dead again. You're getting good at it.","Znowu martwy. Zaczynasz być w tym dobry."
-DEMON_DEATH_5,"Every scar is a lesson. Most of mine were fun.","Każda blizna to lekcja. Moje były głównie zabawne."
-TUT_FIRST_SUMMARY,"Every minute you lasted left a scar. Scars are the only thing you keep.","Każda przetrwana minuta zostawiła bliznę. Blizny to jedyne, co zatrzymujesz."
+DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
+DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
+DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
+DEMON_DEATH_5,Every scar is a lesson. Most of mine were fun.,Każda blizna to lekcja. Moje były głównie zabawne.
+TUT_FIRST_SUMMARY,Every minute you lasted left a scar. Scars are the only thing you keep.,"Każda przetrwana minuta zostawiła bliznę. Blizny to jedyne, co zatrzymujesz."
 TUT_FIRST_SCAR_TREE,"Carve wisely. Scars don't heal, but they do come back if you ask.","Ryj z głową. Blizny się nie goją, ale wracają, jeśli poprosisz."
 TUT_FIRST_PERK,There. Now a part of me lives in you.,No proszę. Teraz cząstka mnie żyje w tobie.
 TUT_FIRST_SCAR_FOUND,Feel that? A scar. Keep it – you'll spend it later.,Czujesz? Blizna. Zachowaj ją – wydasz później.
@@ -180,7 +180,7 @@ PERK_CHALK_OUTLINE_DESC,Building a Machine costs 10% less sand.,Budowa Maszyny k
 PERK_TORN_CORNER_NAME,TORN CORNER,ODDARTY RÓG
 PERK_TORN_CORNER_DESC,The tier II goal of your longest-played family from last life starts at 10/30.,"Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna od 10/30."
 PERK_REMEMBERED_DRAWING_NAME,REMEMBERED DRAWING,ZAPAMIĘTANY RYSUNEK
-PERK_REMEMBERED_DRAWING_DESC,The tier II goal of 1 chosen family is met at the start; you still pay for it.,Cel tier II 1 wybranej rodziny jest spełniony na start; płacisz sam.
+PERK_REMEMBERED_DRAWING_DESC,Both tier II goals of the family you choose are met at the start; you still pay for the schematics.,Oba cele tier II wybranej rodziny są spełnione na start; za schematy płacisz sam.
 PERK_CHEAPER_INK_NAME,CHEAPER INK,TAŃSZY ATRAMENT
 PERK_CHEAPER_INK_DESC,Schematics cost 15% less Blood and Souls.,Schematy kosztują 15% mniej Krwi i Dusz.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
@@ -328,7 +328,9 @@ UI_KEY_OPEN_FMT,OPEN · {room},OTWÓRZ · {room}
 UI_KEY_SLOT,+1 SLOT,+1 GNIAZDO
 UI_KEY_YEAR,+1 YEAR,+1 ROK
 UI_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
-UI_WORKSHOP_DISCOUNT,BUILD -15% SAND,BUDOWA -15% PIASKU
+UI_WORKSHOP_DISCOUNT,WORKSHOP -{pct}% SAND,WARSZTAT -{pct}% PIASKU
+UI_WORKSHOP_DISCOUNT_SHORT,-{pct}% SAND,-{pct}% PIASKU
+UI_PRICE_FREE,FREE,ZA DARMO
 UI_GO_TO_COUNTER,GO TO THE COUNTER,IDŹ DO LADY
 UI_OPEN_BACKROOM,OPEN THE BACKROOM,OTWÓRZ ZAPLECZE
 UI_SOLD_OUT,SOLD OUT,WYPRZEDANE
@@ -365,51 +367,51 @@ ROOM_FURNACE_DESC,Burn a trophy for time.,Spal Trofeum za czas.
 ROOM_SCRAPYARD_NAME,SCRAPYARD,ZŁOMOWISKO
 ROOM_SCRAPYARD_DESC,+5 scrap every minute.,+5 Złomu co minutę.
 ROOM_WORKSHOP_NAME,WORKSHOP,WARSZTAT
-ROOM_WORKSHOP_DESC,Every machine you build costs 15% less sand until you die.,Każda budowana Maszyna kosztuje 15% mniej piasku do końca życia.
+ROOM_WORKSHOP_DESC,Every machine you build and every schematic you buy costs 15% less sand until you die.,Każda budowana Maszyna i każdy kupiony schemat kosztuje 15% mniej piasku do końca życia.
 ROOM_CHAPEL_NAME,CHAPEL,KAPLICA
 ROOM_CHAPEL_DESC,Give a piece of yourself for time.,Oddaj kawałek siebie za czas.
 SACRIFICE_FINGER_NAME,FINGER,PALEC
-SACRIFICE_FINGER_PENALTY,BUILD SAND ×1.25,"PIASEK BUDOWY ×1,25"
+SACRIFICE_FINGER_PENALTY,BUILD SAND {v},PIASEK BUDOWY {v}
 SACRIFICE_EAR_NAME,EAR,UCHO
-SACRIFICE_EAR_PENALTY,STREAK 8 S > 6 S,PASSA 8 S > 6 S
+SACRIFICE_EAR_PENALTY,STREAK {a} S > {b} S,PASSA {a} S > {b} S
 SACRIFICE_EYE_NAME,EYE,OKO
-SACRIFICE_EYE_PENALTY,RANSOM -5% > -2.5%,"OKUP -5% > -2,5%"
+SACRIFICE_EYE_PENALTY,RANSOM -{a}% > -{b}%,OKUP -{a}% > -{b}%
 SACRIFICE_HAND_NAME,HAND,DŁOŃ
-SACRIFICE_HAND_PENALTY,HELPER SLOTS -1,MIEJSCA POMOCNIKÓW -1
+SACRIFICE_HAND_PENALTY,HELPER SLOTS {v},MIEJSCA POMOCNIKÓW {v}
 TUT_FIRST_COUNTER,Everything has a price. Mine are honest.,Wszystko ma cenę. Moje są uczciwe.
 TUT_FIRST_BACKROOM,"The back rooms. Time doesn't stop here, so don't dawdle.","Zaplecze. Czas tu nie staje, więc nie zwlekaj."
 TUT_FIRST_CRYSTAL,Put it in a machine. It'll know what to do.,"Włóż go do Maszyny. Będzie wiedział, co robić."
 TUT_FIRST_KEY,A key. It opens a door back there – or makes room for one more machine. Your choice.,Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.
-TUT_FIRST_WORKSHOP,The workshop. Every machine you build from now on costs less sand.,"Warsztat. Każda Maszyna, którą od teraz zbudujesz, kosztuje mniej piasku."
+TUT_FIRST_WORKSHOP,"The workshop. Every machine you build and every schematic you buy from now on costs less sand.","Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku."
 TUT_FIRST_CHAPEL,The chapel. Give a piece of yourself for time. The piece doesn't grow back.,Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.
 TUT_FIRST_SACRIFICE,That won't grow back.,To nie odrośnie.
 TUT_FIRST_RESTOCK,Fresh stones on the counter. Same prices.,Świeże kamienie na ladzie. Ceny te same.
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
-COUNTER_DISCOUNT_DESC,+0:15 sand for 10% of your blood (at least 25); +20% each time.,+0:15 piasku za 10% twojej Krwi (min. 25); +20% za każdym razem.
+COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
 COUNTER_TRIBUTE_NAME,TRIBUTE,DANINA
-COUNTER_TRIBUTE_DESC,"+2 years for 20% of your blood (at least 150); each next one +10%, 5 per life.","+2 lata za 20% twojej Krwi (min. 150); każda kolejna +10%, 5 na życie."
+COUNTER_TRIBUTE_DESC,"+{years} years for {pct}% of your blood (at least {min}); each next one +{step}%, {max} per life.","+{years} lata za {pct}% twojej Krwi (min. {min}); każda kolejna +{step}%, {max} na życie."
 COUNTER_TRIBUTE_SAY,Blood for years. Generous of me.,Krew za lata. Hojne z mojej strony.
 COUNTER_FRENZY_NAME,FRENZY,SZAŁ
-COUNTER_FRENZY_DESC,One machine works 50% faster for 0:30.,Jedna Maszyna pracuje 50% szybciej przez 0:30.
+COUNTER_FRENZY_DESC,One machine works {boost}% faster for {s}.,Jedna Maszyna pracuje {boost}% szybciej przez {s}.
 COUNTER_FRENZY_SAY,Faster. Faster!,Szybciej. Szybciej!
 COUNTER_QUARTZ_NAME,QUARTZ,KWARC
-COUNTER_QUARTZ_DESC,"+1 quartz crystal. 2 on the shelf, fresh ones every 5:00.","+1 kryształ Kwarcu. 2 na półce, nowe co 5:00."
+COUNTER_QUARTZ_DESC,"+{count} quartz crystal. {n} on the shelf, fresh ones every {s}.","+{count} kryształ Kwarcu. {n} na półce, nowe co {s}."
 COUNTER_QUARTZ_SAY,"Pretty, isn't it? Put it to work.","Ładny, prawda? Zagoń go do roboty."
 COUNTER_HIRE_EXECUTIONER_NAME,EXECUTIONER FOR HIRE,KAT DO WYNAJĘCIA
-COUNTER_HIRE_EXECUTIONER_DESC,"A helper who kills for you. 100 blood, each next one ×1.5.","Pomocnik, który zabija za ciebie. 100 Krwi, każdy kolejny ×1,5."
+COUNTER_HIRE_EXECUTIONER_DESC,"A helper who kills for you. {cost} blood, each next one {mult}.","Pomocnik, który zabija za ciebie. {cost} Krwi, każdy kolejny {mult}."
 COUNTER_HIRE_EXECUTIONER_SAY,He doesn't talk. I like that.,Nie gada. Lubię to.
 COUNTER_RANSOM_NAME,RANSOM,OKUP
-COUNTER_RANSOM_DESC,"Sand falls 5% slower until you die (25 / 50 / 100 souls, at most −15%).","Piasek sypie się 5% wolniej do końca życia (25 / 50 / 100 Dusz, max −15%)."
+COUNTER_RANSOM_DESC,"Sand falls {step}% slower until you die ({prices} souls, at most −{cap}%).","Piasek sypie się {step}% wolniej do końca życia ({prices} Dusz, max −{cap}%)."
 COUNTER_RANSOM_SAY,Souls buy patience. Mine.,Dusze kupują cierpliwość. Moją.
 COUNTER_GRACE_NAME,GRACE,ŁASKA
-COUNTER_GRACE_DESC,Trials: +20 to survive for 0:30 (never above 95%).,Próby: +20 do przeżycia przez 0:30 (nigdy ponad 95%).
+COUNTER_GRACE_DESC,Trials: +{pts} to survive for {s} (never above {cap}%).,Próby: +{pts} do przeżycia przez {s} (nigdy ponad {cap}%).
 COUNTER_GRACE_SAY,Feeling merciful? It passes.,Czujesz litość? Przejdzie.
 COUNTER_GARNET_NAME,GARNET,GRANAT
-COUNTER_GARNET_DESC,"+1 garnet crystal. 2 on the shelf, fresh ones every 5:00.","+1 kryształ Granatu. 2 na półce, nowe co 5:00."
+COUNTER_GARNET_DESC,"+{count} garnet crystal. {n} on the shelf, fresh ones every {s}.","+{count} kryształ Granatu. {n} na półce, nowe co {s}."
 COUNTER_GARNET_SAY,Red suits you.,Do twarzy ci w czerwieni.
 COUNTER_HIRE_CONFESSOR_NAME,CONFESSOR FOR HIRE,SPOWIEDNIK DO WYNAJĘCIA
-COUNTER_HIRE_CONFESSOR_DESC,"A helper who spares for you. 100 souls, each next one ×1.5.","Pomocnik, który ocala za ciebie. 100 Dusz, każdy kolejny ×1,5."
+COUNTER_HIRE_CONFESSOR_DESC,"A helper who spares for you. {cost} souls, each next one {mult}.","Pomocnik, który ocala za ciebie. {cost} Dusz, każdy kolejny {mult}."
 COUNTER_HIRE_CONFESSOR_SAY,He listens. Somebody should.,Słucha. Ktoś powinien.
 COUNTER_SEAL_NAME,THE SEAL,PIECZĘĆ
 COUNTER_SEAL_DESC,"Blocks the next shackles; if two come at once, you pick one.","Blokuje najbliższe Kajdany; gdy przyjdą dwie pary naraz, wybierasz jedną."
@@ -418,7 +420,7 @@ COUNTER_BREAK_SHACKLE_NAME,BREAK THE SHACKLE,ZERWANIE KAJDAN
 COUNTER_BREAK_SHACKLE_DESC,Removes one shackle you wear.,Zdejmuje jedne noszone Kajdany.
 COUNTER_BREAK_SHACKLE_SAY,Snap. Doesn't that feel better?,Trzask. Czy nie lepiej?
 COUNTER_LAST_CHANCE_NAME,LAST CHANCE,OSTATNIA SZANSA
-COUNTER_LAST_CHANCE_DESC,At 0:00 you come back with 1:00. Once per life.,Przy 0:00 wracasz z 1:00. Raz na życie.
+COUNTER_LAST_CHANCE_DESC,When the sand runs out you come back with {sand}. Once per life.,"Gdy piasek się skończy, wracasz z {sand}. Raz na życie."
 COUNTER_LAST_CHANCE_SAY,One more minute. Just one.,Jeszcze minuta. Tylko jedna.
 HUD_PLAQUE_COUNTER,THE DEMON'S COUNTER,LADA DEMONA
 HUD_PLAQUE_BACKROOM,THE BACKROOM,ZAPLECZE
@@ -478,3 +480,115 @@ UI_GIVE_FMT,GIVE THE {part},ODDAJ: {part}
 UI_GIVEN_FMT,{n} / {max} GIVEN,ODDANE {n} / {max}
 UI_DEMON_NOTE,"Time, crystals and boosts. Time stops at the counter.","Czas, kryształy i dopalacze. Przy Ladzie czas stoi."
 UI_TIME_STOPS,TIME STOPS THERE,TAM CZAS STOI
+MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
+MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}. Pride fits perfectly: +{sin}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}. Pycha pasuje idealnie: +{sin}% łupu."
+MACHINE_ACID_VAT_NAME,ACID VAT,KWASOWA KADŹ
+MACHINE_ACID_VAT_DESC,"Takes {n} at once and waits at most {wait} for company. Always death, Blood {loot} each.","Bierze {n} naraz i czeka na towarzystwo najwyżej {wait}. Zawsze śmierć, Krew {loot} za każdą."
+MACHINE_GREAT_WHEEL_NAME,GREAT WHEEL,WIELKI KOŁOWRÓT
+MACHINE_GREAT_WHEEL_DESC,"Breaks {n} on one turn: always death, Blood {loot}.","Łamie {n} na jednym obrocie: zawsze śmierć, Krew {loot}."
+MACHINE_GREAT_WHEEL_RULE,Each next kill in one turn adds another +{step}% Blood on top of the last.,Każde kolejne zabójstwo w jednym obrocie dokłada kolejne +{step}% Krwi do poprzedniego.
+MACHINE_NEEDLE_CHAIR_NAME,NEEDLE CHAIR,KRZESŁO IGIEŁ
+MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Souls {loot}. Lust fits perfectly: +{sin}% loot.","Każda igła to spowiedź: zawsze przeżywają, Dusze {loot}. Żądza pasuje idealnie: +{sin}% łupu."
+MACHINE_CAGE_OF_SHAME_NAME,CAGE OF SHAME,KLATKA WSTYDU
+MACHINE_CAGE_OF_SHAME_DESC,"Shames {n} at once: always live, Souls {loot}.","Zawstydza {n} naraz: zawsze przeżywają, Dusze {loot}."
+MACHINE_CAGE_OF_SHAME_RULE,After each turn the sand falls {slow}% slower for {s}.,Po każdym cyklu piasek sypie się {slow}% wolniej przez {s}.
+MACHINE_BREATH_CHAMBER_NAME,BREATH CHAMBER,KOMORA ODDECHU
+MACHINE_BREATH_CHAMBER_DESC,"Holds {n} breaths at once: always live, Souls {loot}.","Wstrzymuje {n} oddechy naraz: zawsze przeżywają, Dusze {loot}."
+MACHINE_BREATH_CHAMBER_RULE,Each one spared: {pts}% chance to stay as a Survivor.,"Każdy ocalony: {pts}% szansy, że zostanie Ocalonym."
+MACHINE_CLOCK_COLLAR_NAME,CLOCK COLLAR,OBROŻA Z ZEGAREM
+MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}. Sloth fits: +{pts} to live.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}. Lenistwo pasuje: +{pts} do przeżycia."
+MACHINE_BLOOD_JAR_NAME,BLOOD JAR,SŁÓJ KRWI
+MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
+MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of sand.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} piasku."
+MACHINE_COIL_OF_FATE_NAME,COIL OF FATE,CEWKA LOSU
+MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Krew {mult} za martwych."
+MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
+CHIP_SLOW_SAND,SLOW SAND,WOLNY PIASEK
+ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
+ACTION_OPEN_DRAFTING,DRAFTING TABLE,STÓŁ KREŚLARSKI
+ACTION_BUY_SCHEMATIC,BUY,KUP
+ACTION_OPEN_OFFER,SCHEMATIC OFFER,OFERTA SCHEMATU
+ACTION_PICK_OFFER,PICK,WEŹ
+ACTION_DECLINE_OFFER,REFUSE,ODMÓW
+ACTION_REROLL_OFFER,REROLL,LOSUJ PONOWNIE
+ACTION_CHOOSE_PERK_OPTION,CHOOSE,WYBIERZ
+OFFER_SAY_1,"I drew something for you. Pick one, no questions asked.","Narysowałem coś dla ciebie. Weź jeden, bez pytań."
+OFFER_SAY_2,Fresh ink. Take one before it dries.,"Świeży tusz. Weź jeden, zanim wyschnie."
+OFFER_SAY_3,Another drawing. I'm in a generous mood.,Kolejny rysunek. Mam hojny nastrój.
+SCHEM_GOAL_FAMILY_FMT,{family} VICTIMS {n}/{max},OFIARY – {family} {n}/{max}
+SCHEM_GOAL_LOOT_VERDICT_FMT,+ TROPHY {n}/{max},+ TROFEUM {n}/{max}
+SCHEM_GOAL_LOOT_PENANCE_FMT,+ SURVIVOR {n}/{max},+ OCALONY {n}/{max}
+SCHEM_GOAL_LOOT_TRIAL_FMT,+ TROPHY OR SURVIVOR {n}/{max},+ TROFEUM LUB OCALONY {n}/{max}
+TUT_FIRST_DRAFTING,Plans. You'll draw what you've earned the right to draw.,"Plany. Narysujesz to, do czego zasłużysz."
+TUT_FIRST_GOAL_MET,Enough practice. Go and buy it.,Dość ćwiczeń. Idź i kup.
+TUT_FIRST_SCHEMATIC_BOUGHT,"A drawing isn't a machine. Build it, and pay again.",Rysunek to nie Maszyna. Zbuduj ją i zapłać jeszcze raz.
+TUT_FIRST_OFFER,I'll save you the trouble. One of three. {ttl} seconds.,Oszczędzę ci kłopotu. Jeden z trzech. {ttl} sekund.
+TUT_FIRST_SERIES,Three at once. Don't keep them waiting too long.,Trzech naraz. Nie każ im długo czekać.
+TUT_FIRST_SIN_MATCH,That one fits. See the red? That's extra.,Ten pasuje. Widzisz czerwień? To ekstra.
+TUT_FIRST_TIER3,The big one. Feed it well.,Ta duża. Karm ją dobrze.
+TUT_FIRST_BACKFIRE,The jar bites back sometimes. I did say.,Słój czasem odgryza. Mówiłem.
+UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
+UI_DRAFT_TITLE,DRAFTING TABLE,STÓŁ KREŚLARSKI
+UI_DRAFT_SUB,Schematics · this life only,Schematy · tylko to życie
+UI_DRAFT_MACHINES_FMT,MACHINES {n} / {total},MASZYNY {n} / {total}
+UI_DRAFT_CUR_VERDICT,BLOOD,KREW
+UI_DRAFT_CUR_TRIAL,CHANCE,LOS
+UI_DRAFT_CUR_PENANCE,SOULS,DUSZE
+UI_DRAFT_TAB_FMT,{ready} READY · {met} GOAL MET!,{ready} DO KUPIENIA · {met} CEL SPEŁNIONY!
+UI_SCHEM_STARTING,STARTING,STARTOWA
+UI_SCHEM_BOUGHT,BOUGHT,KUPIONY
+UI_SCHEM_BOUGHT_OFFER,BOUGHT · OFFER,KUPIONY · OFERTA
+UI_SCHEM_LOCKED,LOCKED,ZAMKNIĘTY
+UI_SCHEM_GOAL_FMT,{fam} {n}/{need},{fam} {n}/{need}
+UI_SCHEM_BUY_FMT,BUY · {sand},KUP · {sand}
+UI_SCHEM_NOT_THIS_LIFE,NOT IN THIS LIFE,NIE W TYM ŻYCIU
+UI_SCHEM_TIER_FMT,TIER {t},POZIOM {t}
+UI_SCHEM_BUILDS,BUILDS,BUDUJE
+UI_SCHEM_LEGENDARY,LEGENDARY,LEGENDARNY
+UI_SCHEM_LEGENDARY_DESC,A drawing the demon keeps to himself. Not in this life.,"Rysunek, który demon trzyma dla siebie. Nie w tym życiu."
+UI_SCHEM_SERIES_FMT,SERIES {n},SERIA {n}
+UI_SCHEM_SIN_FMT,SIN · {sin},GRZECH · {sin}
+UI_SCHEM_CRYSTAL_SLOT,CRYSTAL SLOT,SLOT KRYSZTAŁU
+UI_SCHEM_UNKNOWN_DESC,Unknown machine. Reach the goal to see the drawing.,"Nieznana Maszyna. Spełnij cel, żeby zobaczyć rysunek."
+UI_SCHEM_COST,SCHEMATIC COST,CENA SCHEMATU
+UI_SCHEM_PAID,PAID,ZAPŁACONO
+UI_SCHEM_ROW_BLOOD,Blood,Krew
+UI_SCHEM_ROW_SOULS,Souls,Dusze
+UI_SCHEM_ROW_SAND,Sand (paid at once),Piasek (płatny od razu)
+UI_SCHEM_ROW_SCRAP,Scrap,Złom
+UI_SCHEM_ROW_CRYSTAL,"Crystal, any (consumed)","Kryształ, dowolny (zużyty)"
+UI_SCHEM_CRYSTAL_PICK,SPEND WHICH CRYSTAL? Click to choose.,"KTÓRY KRYSZTAŁ WYDAĆ? Kliknij, by wybrać."
+UI_SCHEM_GOAL,GOAL,CEL
+UI_SCHEM_GOAL_MET,GOAL MET!,CEL SPEŁNIONY!
+UI_SCHEM_GOAL_WAIVED,The demon waived the goal.,Demon darował ci cel.
+UI_SCHEM_NOTE,A schematic only unlocks the machine – every build is paid in MACHINES.,Schemat tylko odblokowuje Maszynę – każdą budowę opłacasz w MASZYNACH.
+UI_SCHEM_BTN_STARTING,STARTING MACHINE,MASZYNA STARTOWA
+UI_SCHEM_BTN_BOUGHT,BOUGHT · BUILD IN MACHINES,KUPIONY · BUDUJ W MASZYNACH
+UI_SCHEM_BTN_LOCKED_FMT,NEEDS TIER {t} {fam},WYMAGA POZIOMU {t} {fam}
+UI_SCHEM_BTN_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
+UI_OFFER_BTN,SCHEMATIC OFFER,OFERTA SCHEMATU
+UI_OFFER_BTN_SUB,CLICK TO SEE,KLIKNIJ I ZOBACZ
+UI_OFFER_TITLE,SCHEMATIC OFFER,OFERTA SCHEMATU
+UI_OFFER_SUB,PICK ONE · OR NONE,WEŹ JEDEN · ALBO ŻADEN
+UI_OFFER_LEFT_FMT,OFFER LEFT · {t},OFERTA · {t}
+UI_OFFER_NOTE,"Time stands still while you look. Tier II is yours at once; tier III skips the goal, you still pay at the table.","Czas stoi, gdy patrzysz. Poziom II od razu twój; poziom III bez celu, płacisz przy Stole."
+UI_OFFER_FREE,FREE · YOURS NOW,GRATIS · TWÓJ
+UI_OFFER_FREE_SUB,NO GOAL · NO PRICE,BEZ CELU · BEZ CENY
+UI_OFFER_NO_GOAL,NO GOAL · PAY LATER,BEZ CELU · PŁACISZ PÓŹNIEJ
+UI_OFFER_PICK,PICK,WEŹ
+UI_OFFER_REFUSE,REFUSE,ODMÓW
+UI_OFFER_REROLL_FMT,REROLL · {n} YEARS,NOWE KARTY · {n} LATA
+UI_SERIES_WAIT_FMT,{n}/{size} · WAITING {t},{n}/{size} · CZEKA {t}
+UI_JAR_FMT,LIVE {p}% · DIE {d}% · BACKFIRE {b}%,PRZEŻYJE {p}% · GINIE {d}% · ODBICIE {b}%
+UI_JAR_ODDS_FMT,{p} / {d} / {b},{p} / {d} / {b}
+UI_PERK_OPTION,CHOICE,WYBÓR
+UI_PERK_OPTION_FMT,FAMILY · {family},RODZINA · {family}
+UI_PERK_OPTION_CHANGE,CLICK TO CHANGE,"KLIKNIJ, BY ZMIENIĆ"
+WHY_LEGENDARY,NOT IN THIS LIFE,NIE W TYM ŻYCIU
+WHY_BOUGHT,BOUGHT,KUPIONY
+WHY_GOAL,COMPLETE THE GOAL,SPEŁNIJ CEL
+WHY_NO_OFFER,NO OFFER,BRAK OFERTY
+WHY_NOT_OFFERED,NOT OFFERED,NIE W OFERCIE
+WHY_BAD_CRYSTALS,WRONG CRYSTALS,ZŁE KRYSZTAŁY
+WHY_NO_CHOICE,NO CHOICE,BEZ WYBORU
+WHY_CHOSEN,CHOSEN,WYBRANE

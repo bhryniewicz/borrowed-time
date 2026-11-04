@@ -1,0 +1,25 @@
+# M5 · D14b: Warsztat (−15% piasku budowy) – kryterium „oszczędność ≥ 0:30 w życiach > 8 min”, mierzalne od M5 (tier II
+# 30–40 s, tier III 60 s). Klucz z debug_add_key (Karta KEY do M8). „Życie D7” (konto-srednie, start_sand 400).
+# Warianty: bez Klucza, Warsztat ×0,85, ×0,70; bot buduje tier II rodziny (+ tier III przy celu 30, żeby było co budować).
+nazwa: m5-warsztat
+hipoteza: "Przy 2–4 budowach w życiu Warsztat ×0,85 oszczędza < 0:30 (tier I 15–20 s, tier II 30–40 s) – kryterium D14b nie jest spełnione bez zmiany zakresu (np. także piasek schematów)"
+kryterium: "workshop_sand_saved_s ≥ 30 w życiach > 480 s (D14b)"
+typ: ab
+pozwol_debug: true
+warianty:
+  - {_etykieta: bez-klucza, hourglass.start_sand: 400}
+  - {_etykieta: warsztat-085, hourglass.start_sand: 400, bot.economy_patch: {debug_keys: 1, keys: [workshop]}}
+  - {_etykieta: warsztat-070, hourglass.start_sand: 400, backroom.workshop_build_sand_mult: 0.7, bot.economy_patch: {debug_keys: 1, keys: [workshop]}}
+  - {_etykieta: warsztat-085-t3, hourglass.start_sand: 400, schematics.goal_tier3_victims: 30, bot.economy_patch: {debug_keys: 1, keys: [workshop]}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, workshop_sand_saved_s, build_sand_s, schematic_sand_s, tier23_sand_s, machines_built, tier2_built,
+          tier3_built, keys_used, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

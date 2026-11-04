@@ -296,7 +296,9 @@ func to_json() -> Dictionary:
 			"part": String(part), "sand_s": DB.balance.resolve_num(sp.get("sand_s", 0)), "stat": String(st),
 			"op": str(eff.get("op", "")), "value": eff.get("value", 0), "now": effects.stat(st),
 			"preview": _preview_after(eff), "given": is_sacrificed(part), "name_key": str(sp.get("name_key", "")),
-			"penalty_key": str(sp.get("penalty_key", "")), "icon_id": str((sp.get("chip", {}) as Dictionary).get("icon_id", "")),
+			"penalty_key": str(sp.get("penalty_key", "")),
+			"penalty_args": TextFmt.args(sp.get("desc_args", {}), sp) if sp.get("desc_args", null) is Dictionary else {},
+			"icon_id": str((sp.get("chip", {}) as Dictionary).get("icon_id", "")),
 		})
 	return {
 		"rooms": list, "keys": Run.keys, "all_open": all_open(), "key_targets": key_targets().map(

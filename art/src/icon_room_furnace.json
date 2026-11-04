@@ -1,0 +1,35 @@
+{
+ "id": "icon_room_furnace",
+ "out": "assets/sprites/rooms/icon_room_furnace.png",
+ "note": "Piec (ceglany łuk `scab`/`flesh-dark`, płomień `blood`/`flesh`/`bone`) – ROOMS, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".........VVV....",
+   ".........VAV....",
+   "....VVVVVVAVV...",
+   "...VDfDDfDDfDV..",
+   "..VfDDfDDfDDfDV.",
+   "..VDDVVVVVVDDfV.",
+   ".VfDV......VDDfV",
+   ".VDfV.....rVfDDV",
+   ".VDDV..r..rVDfDV",
+   ".VfDV.rFr.rVDDfV",
+   ".VDfVrFBFrrVfDDV",
+   ".VDDVrBBBFrVDfDV",
+   ".VfDVVVVVVVVDDfV",
+   ".VDDfDDfDDfDDfDV",
+   ".VVVVVVVVVVVVVVV",
+   "................"
+  ]
+ ]
+}

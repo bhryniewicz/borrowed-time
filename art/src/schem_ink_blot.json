@@ -1,0 +1,22 @@
+{
+ "id": "schem_ink_blot",
+ "out": "assets/sprites/schematics/schem_ink_blot.png",
+ "note": "kleks tuszu `void` na pergaminie (zakup schematu, klatka końcowa) ×3 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void"
+ },
+ "frames": [
+  [
+   "....VV.......",
+   "..VVVVV...V..",
+   ".VVVVVVV.....",
+   "VVVVVVVVVV...",
+   ".VVVVVVVVVV..",
+   "..VVVVVVVV...",
+   "V..VVVVVV..V.",
+   "....VV.VV....",
+   ".........V..."
+  ]
+ ]
+}

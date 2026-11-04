@@ -135,7 +135,7 @@ Uwagi kanoniczne: `warm_cell` („Ciepła Cela”) i `candour` („Szczerość�
 | `sacrifice-*-mini.svg` (4) | 8×8 | plakietki kar w HUD, bez krwi | aktualne |
 | `sacrifice-splash.svg` | 32×20 | rozbryzg na oddanej karcie (tylko krew pełna) | aktualne |
 
-Brakuje ikon: Chór, Alembik, Hakownia/Piec, Złomowisko (w zakładce ROOMS) – DO NARYSOWANIA.
+Ikony Chóru, Alembiku, Hakowni, Pieca i Złomowiska – M5 (`room-<id>.png`, PNG 16×16).
 
 ## Counter (11) — Lada Demona v3, ×3 (lada) / ×5 (towary)
 ![](assets/Counter/counter.png)
@@ -314,6 +314,26 @@ Generator: `python3 art/backroom/gen_m4_sprites.py` (siatki z `art/backroom/syst
 
 Bez nowych plików (istniejące wzory): etykiety obiektów mapy = `9p_wave`, cena towaru = `9p_pull` (`.rm-ptag`), `SOLD` = `9p_wave`, karta oferty = `9p_panel_permanent` (`.rm-offer`), okno Klucza = `9p_panel` + `9p_button_secondary(_hover)` (obrys `bone` wybranej opcji). Ikony grzechów na Maszynach (SIN MATCH) – są od M2 (`icon_sin_*`, `9p_tag_sin_match`). Kryształ na bryle Maszyny = `icon_crystal_*` ×2 przy prawym boku płyty (makieta ScreenCellar) – osobnego sprite'a 8×8 z `mechaniki/04` nie rysujemy (D56).
 
+## W grze – 12 Maszyn, Stół kreślarski, Q-093 (M5 faza A, 03.11.2026, status `placeholder`)
+
+Generator: `python3 art/machines/gen_m5_sprites.py` → `art/src/<id>.json` → `assets/sprites/…`. System designu v141: `views/ScreenSchematics.html` (kanon), grupy `Machine` (`schematics/`, `icons/`), `Rooms`, `Counter`.
+
+| id | Plik | Rozmiar | Skala | Źródło |
+| --- | --- | --- | --- | --- |
+| `machine_iron_maiden/acid_vat/rack/needle_chair/gibbet/breath_chamber/clock_collar/blood_jar/tesla_coil` (+ `_reduced`, `_outline` 50×50) | `assets/sprites/machines/` | 48×48 | ×2 | klatka 0 taśm `machines_hd_b` (w palecie od v126); `_reduced`: plama na płycie → `ash-light`, świeża krew `blood` na bryle → kolor sąsiadów |
+| aliasy `icon_machine_<id danych>` ×9 | – | 48×48 | ×2 | `alias_of` → spoczynek (Q-043) |
+| `schem_ink_<id>` ×12, `silhouette_<id>` ×12 (`<id>` = id Maszyny w danych) | `assets/sprites/schematics/` | 48×48 | ×3 (karta oferty też ×3 w oknie 216×144) | własne: rysunek tuszem ze spoczynku (obrys `void`, kreskowanie `flesh-dark`, linia podłoża) / sylwetka `void` |
+| `schem_node_bought/available/goal/locked/legendary/selected` | `assets/sprites/schematics/` | 58×58 (karta 54×54 od 2,2; rysunek od 5,5) | ×3 | własne wg stanów makiety |
+| `schem_seal`, `schem_seal_goal`, `schem_ink_blot` | `assets/sprites/schematics/` | 11×11, 13×9 | ×3 | własne |
+| `schem_parchment` (+ `_reduced`) | `assets/sprites/schematics/` | 445×323 (lewy górny róg 10,34 w siatce 640×360) | ×3 | port `parchment()` makiety; cień `void` zamiast `ink` |
+| `schem_offer_card` | `assets/sprites/schematics/` | 120×172 | ×2 | własne (ramka `flesh`, okno 108×72) |
+| `icon_series_2/3`, `icon_tier_1/2/3` | `assets/sprites/ui/` | 16×16 | ×2 | własne |
+| `icon_room_choir/alembic/hooks/furnace/scrapyard` | `assets/sprites/rooms/` | 16×16 | ×2 | własne (Q-093) |
+| `chip_frenzy`, `chip_grace` (+ aliasy `icon_chip_*`) | `assets/sprites/counter/` | 16×16 | ×2 | własne (Q-093), zamiast aliasów do towarów Lady |
+| `chip_slow_sand` | `assets/sprites/counter/` | 16×16 | ×1–×2 | własne (M5 faza B): klepsydra za kratami – żeton `SLOW SAND` Klatki Wstydu |
+
+Bez plików (decyzja Grafika, D83): podesty `plinth_2/4` – Maszyna 2/4 Gniazd = sprite ×2 na środku komórek (kamień: opcjonalne); osobne ikony 20×20 Maszyn – lista używa spoczynku ×2 (Q-043).
+
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
@@ -330,17 +350,18 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | A | **Zsyp – animacja spadania** ofiary (3–4 klatki z kreskami ruchu) – Animator; stan „pełny” (nogi) jest od M2 (`cellar_chute_legs`) | ×3 | O1 |
 | A | **Pulsowanie bezczynnej Maszyny** (2 klatki obwódki – Animator z `machine_*_outline`); `PULL!` jest od M2 (`9p_pull`) | – | M12 |
 | A | **Awatar demona `talk`** (2 kl., 4 fps) – wsuwanie robi scena 3 skokami (M1) | 84×84 | W2 |
-| A | Warianty **`work_reduced`** 5 Maszyn z krwią (Animator; spoczynek `_reduced` 3 Maszyn tier I jest od M2) + `_reduced` spoczynku 9 Maszyn tier II–III (plama na płycie) | 48×48 | F4 |
+| A | Warianty **`work_reduced`** Maszyn z krwią (Animator); spoczynek `_reduced` wszystkich 12 Maszyn jest (M2 + M5) | 48×48 | F4 |
 | A | **Animacje wyniku** Maszyny (zgon / ocalenie / los Próby) – krótkie sekwencje | 48×48 | 02-Pulapki „do zrobienia” |
 | B | **Złomowisko** – ~~zbudowane~~ (M4: `map_scrapyard_built`); pracujące 2 klatki – Animator | 48×48 ×3 | Z3 |
-| B | ~~**Warsztat** otwarty na mapie~~ (M4: `map_workshop_open`; plakietka `BUILD −15% SAND` – tekst UI; chip = `icon_chip_workshop`) | 48×48 | Z3, D14b |
+| B | ~~**Warsztat** otwarty na mapie~~ (M4: `map_workshop_open`; plakietka `−15% SAND`, żeton `WORKSHOP −15% SAND` – tekst UI, Q-116; chip = `icon_chip_workshop`) | 48×48 | Z3, D14b |
 | B | ~~**Okno wyboru Klucza**~~ – M4: aliasy `icon_key_opt_*` (ikony pomieszczeń, Gniazdo, Lata ×2–×3); osobne ikony 32×32 tylko na prośbę autora | 32×32 | D1 |
 | A | **`ScreenPactChoice`** – 3 karty `PactCard` 480×680 (pieczęć Paktu ×3, 3 ikony gałęzi z `ICON24`), przycisk `NO PACT`, demon na dolnym pasku; zrzut `assets/Ekrany_zrzuty/ScreenPactChoice.png` po makiecie | 1920×1080 | D13, D13b |
-| B | Ikony pomieszczeń do zakładki ROOMS: Chór, Alembik, Hakownia/Piec, Złomowisko (M4 faza B: zastępczo `icon_soul`, `icon_crystal_quartz`, `icon_trophy`, `icon_scrap` w `RoomsTab`) | 16×16 | Z3 |
-| C | **Ikony żetonów** Szał i Łaska 16×16 (M4: aliasy `chip_frenzy` / `chip_grace` → towary Lady 14×12 / 11×14 ×1) | 16×16 | M4 |
+| B | ~~Ikony pomieszczeń ROOMS~~ (M5: `icon_room_choir/alembic/hooks/furnace/scrapyard`; podpięcie w `RoomsTab` – faza B) | 16×16 | Z3 |
+| C | ~~Ikony żetonów Szał i Łaska~~ (M5: `chip_frenzy`, `chip_grace` 16×16) | 16×16 | M4 |
 | B | Haki / taca **bez kropel** (`_reduced`) | – | F4 |
 | C | **Karta „Pierścień w Ścianie”** (+1 pierścień) – kandydat poza katalogiem 48; osobna karta „+1 Gniazdo rz. 7” **niepotrzebna** (Klucz daje Gniazdo w wyborze – D1) | 108×72 | D1 |
-| B | **Oferta schematu 1 z 3** – okno + 12 rysunków Maszyn tuszem na pergaminie (zamiast szkiców 20×20) | 20×20 → ok. 32×32 | S3, Schematy |
+| B | ~~**Oferta schematu 1 z 3**~~ (M5 faza B: `ScreenSchematicOffer` w systemie, scena `offer_screen.tscn`) | 1920×1080 | S3, D4 |
+| B | **Docelowe bryły Maszyn 2/4 Gniazd** (dziś Maszyna 48×48 ×2 na roboczym podeście `void-2` przez szerokość komórek) | 96×48 / 96×96 | M5 §2 |
 | B | Ikony 16×16 premii drzewka Maszyny jako osobny arkusz; płytki i rury jako tekstury | – | U2 |
 | B | **Drzewo Blizn – reset** (szwy pękają) i ostrze prowadzące wyrycie | – | B3 |
 | B | **Scena Demona** (ekran) i **wybór Kajdan 1 z 3** (okno) | 1920×1080 | L1, L4 |

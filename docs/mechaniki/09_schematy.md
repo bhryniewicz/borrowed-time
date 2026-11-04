@@ -1,8 +1,8 @@
 # 09 · Schematy – drzewko na Stole kreślarskim
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` S1–S7, C1, C2, M9, M13, W2, L3, B2 (gałąź Kreślarz), D4, D5, D5b, D14, D14c, D15, D17, D17b
+**Stan na:** 03.11.2026 · **Kanon:** `../DECYZJE.md` S1–S7, C1, C2, M9, M13, W2, L3, B2 (gałąź Kreślarz), D4, D5, D5b, D14, D14c, D15, D17, D17b
 **Źródła:** Schematy (25–28.10) §1–§12; Maszyny v3 §4, §7; Krew i Dusze v3 4.1; Piwnica v4 §5; Lata v3 4.1; Perki §4; Kolejka v3 §8.
-**Liczby robocze**, `data/schematics/*.tres`. Nazwy Maszyn: **seria B** (stare nazwy z dokumentu Schematy nie obowiązują).
+**Liczby robocze** – `data/balance.json → schematics`, `data/schematics/*.tres`, `data/stats.json` (`schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`). **Kamień:** M5 (zaimplementowane: M5 – logika · status: zaimplementowana; §10 – reguły dla kodu). Nazwy Maszyn: **seria B** (stare nazwy z dokumentu Schematy nie obowiązują).
 
 ---
 
@@ -48,6 +48,8 @@ Gałąź Warsztatu (Złomowisko, Kostnica, Kuźnia, Alembik) z dokumentu Schemat
 
 Legenda stanów w panelu – **usunięta** (Schematy dec. 17); stany czytelne na pergaminie + tooltip.
 
+**W kodzie (M5 – kamień §5):** `state` ∈ `bought` (= owned), `available`, `goal` (= locked_unknown / locked_known – rozróżnia pole `known`), `locked` (= blocked), `legendary_locked`; „z oferty” = `available` + pole `offered: true`; „brak środków” = `available` + `can_buy: false`, `why: no_*`.
+
 ### 2.3 Cele (S2, D5, D5b)
 
 | Tier | Cel | Licznik |
@@ -64,10 +66,12 @@ Cele liczą się **tylko w bieżącym życiu**; wszystkie Maszyny rodziny liczą
 
 | Tier | Waluta rodziny | Druga waluta (~20%) | Piasek | Złom | Kryształ |
 | --- | --- | --- | --- | --- | --- |
-| I | 15 | – | 0:30 | – (bez Złomu – D14, D14c) | – |
+| I | 15 | – | **0:00** (P-032, D83 2026-11-04; wcześniej 0:30) | – (bez Złomu – D14, D14c) | – |
 | II (1 Gn.) | 60 | 15 (ROBOCZE: zaokr. z 12 do 15) | 1:00 | 3 | – |
 | II (2 Gn., Seria) | 60 | 15 | 1:30 | 3 | **1** |
 | III | 150 | 30 | 3:00 | 4 | **2** |
+
+**W danych (M5, kamień §5–6 – ROBOCZE):** `balance.json → schematics.cost`: tier I 15 / **0:00** (P-032 – od M5 każda Maszyna wymaga schematu, 0:30 wypychało życie 1 poza D7) / 0 Złomu; tier II 55 (+20% drugiej → 10) / 1:15 / 3 Złomu (Seria: + 1 kryształ); tier III 150 (+30) / 3:00 / 4 Złomu / 2 kryształy. Waluty × `schematic_cost_currency_mult` (Cheaper Ink) × `build_cost_mult_<rodzina>` (postać), zaokrąglenie do 5; **piasek × `schematic_sand_mult`** – Warsztat ×0,85 (P-036, D83 2026-11-04: zniżka Warsztatu z D14b obejmuje także piasek schematów; tier II 1:15 → 1:03,75, tier III 3:00 → 2:33; bez zaokrąglenia, jak budowa); Złom i kryształy bez zmian. Palec (D77) – nie dotyczy schematów (osobny stat, nie `build_sand_mult`). Tabela wyżej (60 / 1:00 vs 1:30) zostaje jako wcześniejsza wersja – Projektant może różnicować ceny w `data/schematics/*.tres`.
 
 Próba płaci po połowie: tier I 10 Krwi + 10 Dusz (ROBOCZE zaokr. 7,5→10), tier II 30+30, tier III 75+75. Kryształ dowolny (Kwarc z perka Quartz Seed – nie). Cheaper Ink (perk): −15% Krwi i Dusz. Palec (Kaplica): ×1,25. Postać: Rzeźnik −15% Wyrok / +15% Pokuta; Pokutnik odwrotnie (dotyczy schematu i budowy sztuk). Lichwa/Demon Pamięta +25%.
 
@@ -95,7 +99,7 @@ Przy życiu 20 min gracz widzi 2 oferty; przy 10 – jedną.
 ### 2.6 Przykładowe życie (seria B, Skazaniec, gra w Wyroki)
 
 1. **0:00** – Skrzynia Kluczy stoi. Na pergaminie: Klatka z Piaskiem i Szklana Ścieżka `available`; reszta zakryta z celami (`???`). Perk Quartz Seed dał 1 Kwarc (do Maszyn).
-2. **0:40** – Stół (piasek stoi): kupno schematu **Klatki z Piaskiem** za 15 Krwi + 0:30 (bez Złomu – D14). Potem w zakładce `MACHINES` budowa sztuki za 0:15 piasku (D15). Staje na posadzce.
+2. **0:40** – Stół (piasek stoi): kupno schematu **Klatki z Piaskiem** za 15 Krwi (piasek 0 – P-032; bez Złomu – D14). Potem w zakładce `MACHINES` budowa sztuki za 0:15 piasku (D15). Staje na posadzce.
 3. **ok. 7:00–9:00** – 30 ofiar w Wyrokach (D5b): cele Żelaznej Panny i Kwasowej Kadzi spełnione, rysunki odsłonięte. Kupno schematu **Żelaznej Panny** (60+15, 1:00, 3 Złomu) i budowa sztuki (75+15, 3 Złomu). Wcześniej `BUILD` Złomowiska.
 4. **5:00** (czyli jeszcze przed spełnieniem celu) – oferta demona: Kwasowa Kadź / Krzesło Igieł / Obroża z Zegarem. Gracz bierze **Krzesło Igieł** (Dusze bez grania Szklaną Ścieżką) – tier II z oferty darmowy (D4), płaci tylko za budowę sztuki.
 5. **Kryształ:** Kadź wymaga 1 kryształu (Kwarc z perka nie liczy się). Granat z Alembiku: do Panny (+50%) czy na Kadź? Gracz czeka na drugi.
@@ -219,3 +223,43 @@ Krąg I–II: `Hourglass.push_pause(&"drafting")`. Krąg III+: bez pauzy; każda
 | Cele 30 / 60 (+1 Trofeum/Ocalony), weryfikacja w balansie | D5, D5b |
 | Schemat odblokowuje, każda sztuka płatna | D15 |
 | Perki Kreślarza | B2 |
+
+---
+
+## 10. Implementacja M5 (dopisuje Mechanik)
+
+### 10.1 Reguły dla kodu
+1. `SchematicSystem.start_life()` (z `Run.start_floor`, przed budową Maszyny startowej): `bought = [machines.start_machine]` (`schematic_bought {source: start}`), cele z `EffectSystem.schematic_goals` (Remembered Drawing: oba tier II rodziny; rodzina z efektu `family` → `Meta.perk_choices[perk]` → rodzina Maszyny startowej – ROBOCZE), Torn Corner: `progress[Meta.last_life_top_family].victims = stat schematic_goal_tier2_progress_add` (liczy się też do tier III – ROBOCZE), `next_offer_tick = offer_first_s`.
+2. Liczniki (tylko w życiu): `victim_died`/`victim_spared` → `progress[payload.family].victims += 1` (każda ofiara Serii, także „nic”); `trophy_dropped`/`survivor_appeared` → rodzina Maszyny `machine` → `loot += 1`. Po każdej zmianie: węzły rodziny tier II+ z celem spełnionym pierwszy raz → `schematic_goal_met`.
+3. Stan: legendarny → `legendary_locked`; kupiony → `bought`; poprzednicy niespełnieni (`requires_any = 0` – wszyscy, inaczej ≥ `requires_any`) → `locked`; tier I albo cel (albo `goal_override` z oferty/perka) → `available`; inaczej `goal`.
+4. Zakup (`buy_schematic`): `can_buy` → piasek (`remove_sand(&"schematic")`), Złom, Krew, Dusze (`Run.spend(…, &"schematic")`), kryształy z zapasu **ogólnego** (`Run.take_crystal_general` → `crystal_spent`; zapas `machines_only` – nie, S4); wybór gracza `crystals: [id]` albo auto `schematics.crystal_auto_order`. Maszyna nie staje (D15); `Meta.machines_known` od razu (sylwetka). Cena piasku = `cost.sand_s × schematic_sand_mult` (Warsztat – P-036); ta sama liczba w koszcie akcji `buy_schematic`, `node_json.price` i karcie oferty – UI nie liczy zniżki samo. `schematic_bought.sand_saved_s` = piasek zaoszczędzony przez zniżkę (metryka `workshop_sand_saved_s`).
+5. Oferta: `SchematicSystem.tick` (czas życia, stoi w pauzie): `life_time ≥ next_offer_tick` → `next += offer_every_s`, gdy brak aktywnej – `make_offer()`: po jednej karcie z rodziny (kolejność `verdict, penance, trial`), kandydaci tier II–III, `offerable`, niekupieni, z poprzednikiem; w rodzinie najpierw węzły z niespełnionym celem; wybór `Rng.randi_range(&"offers", …)`; > `offer_count` → `Rng.shuffle(&"offers")` i obcięcie; 0 kart → `schematic_offer_skipped`. Dymek `DemonSystem.say(offer, OFFER_SAY_n, offer_ttl_s, {}, {id: open_offer})`. Ttl liczony czasem życia → `schematic_offer_expired`.
+6. `pick_offer`: `goal_override[id] = offer`; tier II (`offer_tier2_free`) → darmowy zakup (`schematic_bought {source: offer, free: true}`), tier III → `available`, płatny przy `buy_schematic` (D4); oferta zamknięta, dymek `withdrawn`, ekran oferty (jeśli otwarty) zamknięty.
+7. `settle`: `Meta.last_life_top_family` = rodzina z największą liczbą ofiar (remis – kolejność rodzin; 0 → `""`), pola summary (API §4.5).
+
+### 10.2 Brzegi
+- Pauza: Stół (`drafting`) i oferta (`offer`) zatrzymują ttl oferty i termin następnej (czas życia). Krąg III bez pauzy – M9.
+- Oferta w tej samej sekundzie co inna oferta demona (Drobny Druk – M8): `DemonSystem` trzyma oferty w kolejce; system schematów odlicza własny ttl (ROBOCZE).
+- Zakup ze Stołu przy otwartej ofercie – dozwolony; jeśli kupiony węzeł jest na karcie, karta zostaje (pick daje już kupiony – nic nie robi poza zamknięciem; ROBOCZE).
+- Rozbiórka ostatniej sztuki – schemat zostaje `bought`.
+- Koniec życia – wszystko przepada poza `Meta.machines_known`, `last_life_top_family`, `perk_choices`.
+
+### 10.3 Dane i kod (stan po M5)
+| Element | Nazwa |
+| --- | --- |
+| Klasa | `SchematicDef` (`scripts/resources/schematic_def.gd`): `id` (= id Maszyny), `machine_id`, `family`, `tier` (1–3; 4 legendarny), `requires`, `requires_any`, `goal {kind: none / family_victims / family_victims_plus_loot / not_in_mvp, victims, loot}`, `cost {currency, other_pct, sand_s, scrap, crystals}` (liczba albo ścieżka `balance.json`), `offerable`, `legendary`, `pos` (siatka pergaminu), `silhouette_id`, `note` |
+| Dane | `data/schematics/*.tres` ×15 (12 + `legendary_verdict/penance/trial`) |
+| System | `SchematicSystem` (`Run.schematics`, tick po `counter`, strumień `offers`) |
+| `balance.json` | `schematics.*` (cele 30/60/1 – D5b, oferta 300/600/20/3, `offer_tier2_free`, `reroll_years` 3 – M9, `crystal_auto_order`, `cost.<profil>`) |
+| Staty | `schematic_cost_currency_mult` (Cheaper Ink ×0.85), `schematic_goal_tier2_progress_add` (Torn Corner +10), `build_cost_mult_<rodzina>` |
+| Efekty | `schematic_goal_met {tier, family?}` – implemented (Remembered Drawing) |
+| Akcje | `open_drafting`, `buy_schematic {schematic, crystals?}`, `open_offer`, `pick_offer {schematic}`, `decline_offer`, `reroll_offer` (disabled – M9), `choose_perk_option {perk, option}`, `debug_buy_schematics` – API.md §2 |
+| Zdarzenia | `schematic_bought`, `schematic_goal_met`, `schematic_offer_shown/picked/declined/expired/skipped`, `crystal_spent`, `perk_option_chosen` – API.md §3 |
+| Snapshot | `run.schematics {nodes, progress, bought, offer, next_offer_s, offers_shown, offers_picked}` – API.md §4.1 |
+| Meta | `perk_choices`, `last_life_top_family` (schemat 3) |
+| Samouczek | `FIRST_DRAFTING`, `FIRST_GOAL_MET`, `FIRST_SCHEMATIC_BOUGHT`, `FIRST_OFFER`, `FIRST_SERIES`, `FIRST_SIN_MATCH`, `FIRST_TIER3`, `FIRST_BACKFIRE` (`data/tutorial.json`, teksty kamienia §10) |
+
+Nazwy w kodzie różnią się od §5 wyżej (pierwotny szkic): sygnały `schematic_*` zamiast `goal_met`/`offer_*`, akcje z kamienia M5 (`pick_offer`, `decline_offer`, `reroll_offer`) zamiast `offer_choose/refuse/reroll`; staty z rejestru (`schematic_cost_currency_mult`). Obowiązuje API.md.
+
+### 10.4 Testy
+`tests/unit/test_schematic_system.gd` (start, tier I, Próba po połowie, cel 30 rodziny, tier III 60 + łup, zakup z kryształem wybranym / auto / złym, Cheaper Ink, Remembered Drawing z wyborem i domyślnie, `choose_perk_option`, Torn Corner, settle, oferta 5:00/ttl/15:00, 3 rodziny, mniej kart, determinizm, pick tier II darmowy / tier III płatny, decline, sylwetka, legendarny, `not_available`, pauza Stołu, snapshot, P-032 tier I bez piasku, P-036 Warsztat ×0,85 piasku schematu tier II/III z `sand_saved_s`, Palec bez wpływu); `tests/sim/test_m5_life.gd` (bot krwawy na koncie średnim → tier II ≤ 10:00, bot buduje tier III z make_room, JSONL deterministyczny z ofertą).

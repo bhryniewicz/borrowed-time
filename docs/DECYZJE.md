@@ -390,6 +390,24 @@ Cytaty autora Reżyser przekazał w poleceniu zamknięcia M3 (2026-11-02).
 
 Cytaty: D77 – odpowiedź autora na Q-084 (b) (03.11); D78–D82 – autor odpowiedział „kontynuuj” na rekomendacje Reżysera (zapis jako zatwierdzone rekomendacje; Reżyser przekazał w poleceniu zamknięcia M4, 2026-11-03).
 
+### 2.23 Decyzje z 04.11.2026 (zamknięcie M5: strojenie schematów, Warsztat, ROBOCZE M5, M6)
+
+Zapis wg D83: „zatwierdzona rekomendacja Reżysera, zgoda autora z góry (03.11.2026)”. Liczby nadal ROBOCZE. Pomiary: `balans/LOG.md` (najnowszy wpis, regresja m0–m5 zielona, 0 alarmów); pełne sweepy za P-032…P-036: dwa wpisy M5 z 04.11 w `balans/LOG.md` (regresja `m5-schematy` i „po D83”).
+
+| # | Temat | Decyzja (zatwierdzona rekomendacja Reżysera, D83) | Skutki / wynik na kodzie |
+| --- | --- | --- | --- |
+| D84 | Schemat tier I – piasek (P-032) | `schematics.cost.tier1.sand_s` **30 → 0** (zostaje 15 waluty rodziny). Od M5 każda Maszyna wymaga schematu; 0:30 wypychało życie 1 poza D7 (duszny 145 s, pół-na-pół 155–177 s). **Wdrożone.** | Życie 1 (`m5-wdrozenie-zycie1`, seedy 5000–5019): duszny 181,8 s, krwawy 243 s, pół-na-pół 232 s, ostrożny 232 s, proba 252 s (mediany w D7); progi regresji m2–m4 wróciły sprzed M5. `mechaniki/09` §2.4, `03`, `balans.md`; test `test_tier1_schematic_no_sand` |
+| D85 | Cele, Złom, ceny tier II/III (P-033) | Bez zmian w danych: **cele schematów 30 / 60** (D5b), **Złom w cenach 3 / 6 / 10** (D14d zamknięte), **`run.scrap_start` 0** (D66c zamknięte), ceny tier II **55 + 20% + 1:15 + 3 Złomu**, tier III **150 + 20% + 3:00 + 4 Złomu + 2 kryształy**. **Ponowny pomiar cen Stołu po M6–M8** (ujścia walut, krzywa życia poniżej D7 – **Q-113**). | „Życie D7”: tier II z celu 100% (n 20), `scrap_wait_share` ≤ 25% 80/80, kryształy niewykorzystane 0. Ostrzeżenie: tier II/III to dziś „pułapka czasu” (waluta nie zamienia się w piasek poza Upustem/Okupem); krzywa życia 10 = 195–397 s vs D7 600–900 s |
+| D86 | Słój Krwi – odbicie (P-034) | `resolve.jar_backfire_s` **15 → 5** (szansa 15% bez zmian, rozkład 40/45/15; tekst `−0:05` z `desc_args`). **Wdrożone.** | Słój 594 s vs Obroża 660 s = ×0,90 (było ×0,79), odbicia 15,2% (kod = parametr), łup +13%. `mechaniki/03` §2.2, `balans.md` |
+| D87 | Seria – czekanie na grupę (P-035) | `machines.series_wait_s` **8 → 12**. **Wdrożone.** | Klatka Wstydu pełna 0,72 (było 0,43–0,44; próg M5 §11 < 0,50), Kadź 0,82; regresja `series_fill_rate` ≥ 0,50 80/80. `mechaniki/03` §2.3; UI `WAITING 0:12` |
+| D88 | Warsztat obejmuje schematy (P-036; **zmienia D14b**) | Warsztat: −15% piasku **budowy Maszyn i schematów** tier II/III (stat `schematic_sand_mult` ×0,85, `backroom.workshop_schematic_sand_mult`, jeden żeton; Palec bez wpływu). Kryterium D14b „oszczędność ≥ 0:30 w życiach > 8 min” **obniżone do „≥ 0:15 w życiach > 8 min” (ROBOCZE)** – 0:30 nieosiągalne (budowy 45–80 s/życie). Ponowny pomiar po M6–M8 razem z Q-113. **Wdrożone.** | Na kodzie (`m5-warsztat-kod`): 18–25,5 s/życie (budowy 6,75–14,25 + schemat tier II 11,25; tier I 0 s po D84), życie +23–41 s vs bez Klucza; ≥ 0:30 w 0/48 żyć. `mechaniki/08` §2.2 i tabela metryk, `09`, `14`, `API.md`, `balans.md`, `SLOWNIK` §12; §3 |
+| D89 | Zerowa cena schematu w UI (Q-116) | Przy `price.sand_s == 0` UI **nie pokazuje „0:00”**; przy cenie całkowicie zerowej napis **`FREE`** (`UI_PRICE_FREE`). Ułamek po zniżce `ceili` (1:04). Żeton Warsztatu `WORKSHOP -{pct}% SAND` (`UI_WORKSHOP_DISCOUNT`), plakietka `-{pct}% SAND` (`UI_WORKSHOP_DISCOUNT_SHORT`), `{pct}` z danych. | Wdrożone (Grafik); `SLOWNIK` §5 |
+| D90 | ROBOCZE rozstrzygnięcia Mechanika M5 (Q-102, Q-110) | Zatwierdzone w całości: **(a)** id Maszyn wg `SLOWNIK` §2.1 (`great_wheel`, `cage_of_shame`, `coil_of_fate`), taśmy przez `art_id` (`machine_rack`, `machine_gibbet`, `machine_tesla_coil`); **(b)** cele 30/60; **(c)** Wielki Kołowrót: 2./3. zabójstwo w grupie +20/+40% (wersja kamienia); **(d)** Słój Krwi koszt budowy 90+90; **(e)** koszty schematów wg kamienia (tier II 55 / 1:15); **(f)** odbicie Słoja = śmierć z Krwią + kara piasku z progiem `curse_floor_s` (jak Onyks; wartość kary: D86), Cewka przy 2 ofiarach: pierwsza ginie, druga los, oferta od startu życia (5:00 / co 10:00 czasu bez pauz), ttl oferty 20 s, Komora Oddechu = 10 pkt Ocalonego na ofiarę, kryształy schematu 1 (tier II Seria) / 2 (tier III), tier I wykluczony z oferty (w rodzinie najpierw węzły z niespełnionym celem), Remembered Drawing – oba tier II rodziny (domyślnie rodzina Maszyny startowej), Torn Corner +10 liczy się też do celu tier III, Klatka Wstydu = `sand_rate_mult` op `mult` (dwie Klatki odświeżają jeden żeton), `machines_known` przy zakupie schematu, brak ręcznego `START` Serii; **(g)** cele tier III tematyczne per rodzina = tylko tekst: Wyrok „60 ofiar + 1 Trofeum”, Pokuta „60 ofiar + 1 Ocalony”, Próba „60 ofiar + 1 Trofeum lub Ocalony” (D5b bez zmian). | Wszystko wdrożone w M5; `SLOWNIK` §5 (`SCHEM_GOAL_*`), `perki/schematy.md`; id Maszyn w kamieniu M5 §2/§6 do poprawy przez Reżysera |
+| D91 | M6 – `helpers.trial_points` (kamień M6 poprawiony na 10, popup `+10`, ≈60%) | Obowiązuje kanon **D16: ±10 pkt**. Wartość **15** (kamień M6 §1/§5, popup `+15`) to wyłącznie wariant A/B Analityka w M6 (10 vs 15), nie decyzja. AC popupu i „10 000 ≈ 65%” czytać dla wartości z `balance.json` (start 10 → 60%). | Brief M6 (`briefy/2026-11-04-m06.md`) uzupełniony; Mechanik: 10 w `balance.json`; Analityk: A/B |
+| D92 | Odbicie Onyksu (Q25 B, Q-096) | Odbicie Onyksu (−10 s) **nie zabija**: piasek spada najwyżej do progu `curse_floor_s` (0:05), jak przekleństwo; pozostałe punkty Q25 = A (stan obecny). **Wdrożone.** | `ResolveSystem._crystal_on_kill` (`remove_sand(…, floor_ticks)`), `mechaniki/04` §2.4/§3/§7/§10, `balans.md`; metryka `onyx_backfire_deaths` zawsze 0 (alarm, gdy > 0); `victim_died.backfire_s` = faktycznie zabrane |
+
+Cytat: polecenie Reżysera z 04.11.2026 („Decyzje Reżysera wg D83 – zatwierdzona rekomendacja Reżysera, zgoda autora z góry 2026-11-03”).
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -439,6 +457,11 @@ Cytaty: D77 – odpowiedź autora na Q-084 (b) (03.11); D78–D82 – autor odpo
 | Krok ceny Upustu | +5 pp za zakup (`mechaniki/08` §2.5, `balans.md` §5) | D78: +20 pp (ROBOCZE) | **D78** |
 | Palec (kara Kaplicy) | „budowa ×1,25” także waluty i Złom (`mechaniki/08` Z5) | D77: tylko piasek budowy | **D77** |
 | Próg alarmu krwawego po M4 | „< 4 min” (kamień M4 §11) | D81: obowiązuje D7 (życie 1 ≈ 3–4 min) | **D81** |
+| Warsztat (zniżka piasku) | −15% tylko piasku budowy Maszyn; kryterium ≥ 0:30 w życiach > 8 min (D14b) | D88: −15% także piasku schematów tier II/III (`schematic_sand_mult`); kryterium ≥ 0:15 (ROBOCZE) | **D88** |
+| Schemat tier I – piasek | 0:30 (`mechaniki/09` §2.4, `balans.md`) | D84: 0:00 | **D84** |
+| Odbicie Słoja Krwi | −0:15 (Maszyny v3) | D86: −0:05 | **D86** |
+| Czekanie Serii na grupę | 8 s (M5 przed D87) | D87: 12 s | **D87** |
+| Pomocnik przy Próbie (punkty) | ±15 (Maszyny v3; kamień M6 §1/§5 `trial_points` 15) | D16 + D91: ±10; 15 tylko wariant A/B Analityka | **D16, D91** |
 
 ---
 
@@ -482,6 +505,7 @@ Cytaty: D77 – odpowiedź autora na Q-084 (b) (03.11); D78–D82 – autor odpo
 | 2026-11-02 | D66–D68 (strojenie M2: Próba ×1,15, Passa 8 s + fala 12 s, Złom 0; wygląd M3; demon a „Piła”); P-021…P-024 przeniesione z §7. | Kustosz (na polecenie autora) |
 | 2026-11-02 | Sekcja 2.21 (D69–D76: zamknięcie M3 – P-025…P-028 zatwierdzone i przeniesione z §7, demon wariant B, Ucho 6 s, nazwy perków, wyniki symulacji tylko podsumowania); 5 wierszy w §3; poprawka wiersza „Nawrócenie” (Quick Recruit). | Kustosz (na polecenie autora) |
 | 2026-11-03 | Sekcja 2.22 (D77–D83: zamknięcie M4 – Palec tylko piasek budowy, Upust krok 0,20, Kaplica do M6, Dusze→czas po M6, próg alarmu = D7, wygląd M4, D83 zgoda z góry na rekomendacje Reżysera); P-029…P-031 przeniesione z §7; 3 wiersze w §3. | Kustosz (na polecenie autora) |
+| 2026-11-04 | Sekcja 2.23 (D84–D91: zamknięcie M5 – P-032…P-036 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, Warsztat obejmuje schematy (zmiana D14b), `FREE` w UI, ROBOCZE Q-102/Q-110, M6 `trial_points` = D16 ±10); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
 
 ---
 
@@ -610,4 +634,4 @@ Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12�
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
 
-Propozycje P-019…P-031 zostały zatwierdzone przez autora i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80). Brak otwartych propozycji (stan 03.11.2026, po M4).
+Propozycje P-019…P-036 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-036 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88). Brak otwartych propozycji (stan 04.11.2026, po M5).

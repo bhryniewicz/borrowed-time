@@ -117,6 +117,10 @@ func room(id: StringName) -> Resource:
 	return get_def(&"rooms", id)
 
 
+func schematic(id: StringName) -> Resource:
+	return get_def(&"schematics", id)
+
+
 ## Pozycja Lady po id ({} = brak).
 func counter_item(id: StringName) -> Dictionary:
 	for e: Variant in counter_items:
@@ -252,6 +256,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m2())
 	out.append_array(_validate_perks())
 	out.append_array(_validate_m4())
+	out.append_array(_validate_m5())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -313,7 +318,7 @@ func _validate_m2() -> Array[String]:
 			out.append("victims: suma weight_share = %s (ma byc 1.0, O3)" % total)
 	for category: StringName in [&"machines", &"victims", &"sins"]:
 		for res: Resource in all(category):
-			for field: StringName in [&"name_key", &"desc_key"]:
+			for field: StringName in [&"name_key", &"desc_key", &"rule_key"]:
 				if not field in res:
 					continue
 				var key := str(res.get(field))
@@ -460,6 +465,105 @@ func _validate_m4() -> Array[String]:
 				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"build_cost")))
 				out.append_array(_validate_paths("rooms/%s" % res.get(&"id"), res.get(&"produce")))
 	return out
+
+
+## M5: schematy (Maszyna istnieje i zgadza sie rodzina/tier, poprzednicy istnieja, sciezki ceny/celu w balance.json,
+## kazda Maszyna ma schemat, Maszyna startowa ma schemat); Q-095: kazde {x} w EN i PL ma wpis desc_args, zrodla
+## istnieja, formaty znane (Maszyny, Lada, Kaplica).
+func _validate_m5() -> Array[String]:
+	var out: Array[String] = []
+	var has_schem := {}
+	for res: Resource in all(&"schematics"):
+		var d := res as SchematicDef
+		if d == null:
+			continue
+		var where := "schematics/%s" % d.id
+		for r in d.requires:
+			if get_def(&"schematics", r) == null:
+				out.append("%s: requires '%s' – brak schematu" % [where, r])
+		if d.legendary:
+			continue
+		var md := machine(d.machine_id) as MachineDef
+		if md == null:
+			out.append("%s: brak Maszyny '%s' w data/machines/" % [where, d.machine_id])
+			continue
+		has_schem[d.machine_id] = true
+		if md.family != d.family or md.tier != d.tier:
+			out.append("%s: rodzina/tier rozne od Maszyny (%s %d)" % [where, md.family, md.tier])
+		for k: Variant in d.cost:
+			if d.cost[k] is String and not balance.has_value(d.cost[k]):
+				out.append("%s: cost.%s – brak sciezki '%s' w balance.json" % [where, k, d.cost[k]])
+		for k2: Variant in d.goal:
+			if k2 != "kind" and d.goal[k2] is String and not balance.has_value(d.goal[k2]):
+				out.append("%s: goal.%s – brak sciezki '%s' w balance.json" % [where, k2, d.goal[k2]])
+	if not all(&"schematics").is_empty():
+		for m: Resource in all(&"machines"):
+			if not has_schem.has(m.get(&"id")):
+				out.append("machines/%s: brak schematu w data/schematics/" % m.get(&"id"))
+	for h in _desc_holders():
+		out.append_array(_validate_desc(h[0], h[1], h[2], h[3]))
+	return out
+
+
+## [opis, holder, pole klucza, pole desc_args] – teksty z liczbami z danych (Q-095, zakres M5).
+func _desc_holders() -> Array:
+	var out: Array = []
+	for m: Resource in all(&"machines"):
+		for f: String in ["desc_key", "rule_key"]:
+			if str(m.get(f)) != "":
+				out.append(["machines/%s" % m.get(&"id"), m, f, "desc_args"])
+	for it: Variant in counter_items:
+		if it is Dictionary:
+			out.append(["counter_items.json '%s'" % it.get("id", ""), it, "desc_key", "desc_args"])
+	for sp: Variant in sacrifices:
+		if sp is Dictionary:
+			out.append(["sacrifices.json '%s'" % sp.get("part", ""), sp, "penalty_key", "desc_args"])
+	for e: Variant in tutorial:
+		if e is Dictionary:
+			out.append(["tutorial.json '%s'" % e.get("flag", ""), e, "key", "args"])
+	return out
+
+
+func _validate_desc(where: String, holder: Variant, key_field: String, args_field: String) -> Array[String]:
+	var out: Array[String] = []
+	var key := str(TextFmt.field_of(holder, key_field, ""))
+	var spec: Variant = TextFmt.field_of(holder, args_field, {})
+	var texts: Array = _string_row(key)
+	for t: Variant in texts:
+		for ph in TextFmt.placeholders(str(t)):
+			if not spec is Dictionary or not (spec as Dictionary).has(ph):
+				out.append("%s: %s ma {%s} bez wpisu w %s" % [where, key, ph, args_field])
+	if spec is Dictionary and not (spec as Dictionary).is_empty():
+		for e in TextFmt.spec_errors(spec, holder):
+			out.append("%s: %s" % [where, e])
+	return out
+
+
+## Ostrzezenia Q-095 (nie bledy): cyfry wpisane na sztywno poza {…} w tekstach z _desc_holders (EN albo PL).
+## Harness: tools/harness/validate_data.gd moze je drukowac jako WARN (prosba do Rezysera w KOLEJKA).
+func desc_warnings() -> Array[String]:
+	var out: Array[String] = []
+	for h: Array in _desc_holders():
+		var key := str(TextFmt.field_of(h[1], h[2], ""))
+		for t: Variant in _string_row(key):
+			if TextFmt.has_literal_digits(str(t)):
+				out.append("UWAGA: %s: %s ma liczbe wpisana na sztywno – uzyj {nazwa} + desc_args (Q-095)" % [h[0], key])
+				break
+	return out
+
+
+## [en, pl] dla klucza ([] = brak).
+func _string_row(key: String) -> Array:
+	if key == "":
+		return []
+	var f := FileAccess.open(STRINGS_PATH, FileAccess.READ)
+	if f == null:
+		return []
+	while not f.eof_reached():
+		var row := f.get_csv_line()
+		if row.size() > 2 and row[0] == key:
+			return [row[1], row[2]]
+	return []
 
 
 ## Wartosci tekstowe zaczynajace sie od sekcji balance.json (counter., backroom., crystals.) musza istniec.

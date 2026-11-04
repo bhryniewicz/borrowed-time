@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glass_walk"
+machine_id = &"glass_walk"
+family = &"penance"
+tier = 1
+requires = Array[StringName]([])
+requires_any = 0
+goal = {
+"kind": "none"
+}
+cost = {
+"currency": "schematics.cost.tier1.currency",
+"other_pct": "schematics.cost.tier1.other_pct",
+"sand_s": "schematics.cost.tier1.sand_s",
+"scrap": "schematics.cost.tier1.scrap",
+"crystals": "schematics.cost.tier1.crystals"
+}
+offerable = false
+pos = Vector2(4, 3)
+silhouette_id = &"silhouette_glass_walk"
+note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier1, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"

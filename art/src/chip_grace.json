@@ -1,0 +1,34 @@
+{
+ "id": "chip_grace",
+ "out": "assets/sprites/counter/chip_grace.png",
+ "note": "żeton Łaski (GRACE) 16×16: aureola `grace`/`grace-dark` nad kroplą `bone` – EffectChip ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "G": "grace",
+  "V": "void",
+  "b": "bone-shade",
+  "g": "grace-dark"
+ },
+ "frames": [
+  [
+   "....VVVVVVVV....",
+   "..VVGGGGGGGGVV..",
+   ".VGgVVVVVVVVgGV.",
+   "..VVg......gVV..",
+   "....VVVVVVVV....",
+   ".......VV.......",
+   "......VBbV......",
+   ".....VBbbbV.....",
+   "....VBbbbbbV....",
+   "....VBbbbbbV....",
+   "...VBBbbbbbFV...",
+   "...VBbbbbbbFV...",
+   "....VbbbbbFV....",
+   ".....VFFFFV.....",
+   "......VVVV......",
+   "................"
+  ]
+ ]
+}

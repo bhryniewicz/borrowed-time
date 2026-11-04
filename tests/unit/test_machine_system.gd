@@ -11,6 +11,8 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	GameAPI.start_life({"seed": 11})
+	Run.schematics.grant(&"sand_cage", &"debug")  # M5: schemat tier I podarowany (test budowy, nie Stolu)
+	Run.schematics.grant(&"glass_walk", &"debug")
 
 
 func after_each() -> void:

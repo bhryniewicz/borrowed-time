@@ -1,0 +1,26 @@
+# M5 · tier III (cel 60 + 1 Trofeum/Ocalony, schemat 150 + 20% + 3:00 + 4 Złomu + 2 kryształy, sztuka 60 s + 250/50 waluty
+# + 10 Złomu) – czy pojawia się w długim życiu późnego konta? Konto-pozne (26 perków) + start_sand 1000 → życie ≈ 20+ min
+# (D7: udane życie 40–50 min po 15–25 życiach). Sweep piasku schematu tier III 180 / 120 / 90 i kryształów 2 / 1.
+nazwa: m5-tier3
+hipoteza: "Tier III przy 3:00 piasku + 2 kryształach pojawia się dopiero w życiach > 15 min; 1:30 i 1 kryształ przesuwają go do życia D7 10 (10–15 min)"
+kryterium: "tier3_built > 0 na koncie późnym (KATALOG M5 §11: tier III nigdy na koncie średnim = alarm); życie z tier III / bez ≥ 0,90"
+typ: sweep
+warianty:
+  - {_etykieta: t3-180-baza, hourglass.start_sand: 1000}
+  - {_etykieta: t3-120, hourglass.start_sand: 1000, schematics.cost.tier3.sand_s: 120}
+  - {_etykieta: t3-90, hourglass.start_sand: 1000, schematics.cost.tier3.sand_s: 90}
+  - {_etykieta: t3-180-kr1, hourglass.start_sand: 1000, schematics.cost.tier3.crystals: 1}
+  - {_etykieta: tylko-tier2, hourglass.start_sand: 1000, bot.schematics_patch: {max_tier: 2, offer: []}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-pozne }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, tier2_built_at_s, tier3_goal_met, tier3_goal_met_at_s, tier3_bought, tier3_first_at_s,
+          tier3_built, crystal_to_schematic_ratio, tier23_sand_s, tier23_built_by_def, tier23_loot_vs_cost, offer_family_bias,
+          blood_total, souls_total, scrap_wait_share, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

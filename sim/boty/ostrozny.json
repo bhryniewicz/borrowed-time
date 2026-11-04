@@ -58,5 +58,16 @@
     "discount_below_sand_s": 60,
     "discount_blood_mult": 2,
     "ransom": true
-  }
+  },
+  "schematics": {
+    "buy": [
+      "sand_cage",
+      "glass_walk"
+    ],
+    "build": [],
+    "offer": [],
+    "make_room": false,
+    "buy_reserve_sand_s": 60
+  },
+  "schematics_note": "M5 · polityka Stołu (BotBase.schematic_step + bot_strategy.schematic_policy): buy = kolejność schematów (z buy_reserve_sand_s – zostaje piasek po zapłacie), build = sztuki tier II/III, offer = kolejność rodzin z oferty (pusta = odmowa), make_room = rozbiórka tier I pod Serię. Ekonomia: Złomowisko dopiero przy 10 ofiarach rodziny (scrapyard_at_victims). ROBOCZE – Analityk, strojenie M13."
 }

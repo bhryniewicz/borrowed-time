@@ -1,0 +1,20 @@
+# M5 · potwierdzenie P-032 na kodzie (D83: schematics.cost.tier1.sand_s = 0 wdrożone) – bez nadpisań, te same seedy co
+# m5-p032-weryfikacja (wariant t1-piasek-0 = punkt odniesienia emulacji).
+nazwa: m5-wdrozenie-zycie1
+hipoteza: "Po wdrożeniu P-032 życie 1 (konto nowe) wraca do D7 180–240 s dla botów z Maszyną tier I, jak w emulacji t1-piasek-0"
+kryterium: "mediana life_length_s ∈ [180, 245] dla krwawego, dusznego, pol-na-pol; zgodność z emulacją ± 2 s"
+typ: ab
+warianty:
+  - {_etykieta: kod}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, ostrozny]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [5000, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019]
+zycia_na_sesje: 1
+metryki: [life_length_s, schematic_sand_s, build_sand_s, blood_total, souls_total, sand_bought_s, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: ŻYCIE 1 POZA D7 (180–245 S), metryka: life_length_s, bot: [krwawy, duszny, pol-na-pol], zakres: [180, 245], wymagana: false}
+cele: [life_length_s]

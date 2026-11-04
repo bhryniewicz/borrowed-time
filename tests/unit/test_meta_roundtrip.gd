@@ -20,6 +20,8 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.totals["kills"] = 10
 	Meta.active_pact = &"pact_of_flesh"
 	Meta.best_life_s = 245.5
+	Meta.perk_choices = {"remembered_drawing": "verdict", "torn_corner": "trial"}
+	Meta.last_life_top_family = &"penance"
 	var d1 := Meta.to_dict()
 	Meta.reset()
 	Meta.load_from_dict(d1)
@@ -28,6 +30,8 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.reset()
 	Meta.load_from_dict(JSON.parse_string(JSON.stringify(d1)))
 	assert_eq(JSON.stringify(Meta.to_dict()), JSON.stringify(d1))
+	assert_eq(Meta.perk_choices, {"remembered_drawing": "verdict", "torn_corner": "trial"})
+	assert_eq(Meta.last_life_top_family, &"penance")
 
 
 func test_fresh_meta_defaults() -> void:

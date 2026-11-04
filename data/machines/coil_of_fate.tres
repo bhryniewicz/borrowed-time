@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"coil_of_fate"
+name_key = "MACHINE_COIL_OF_FATE_NAME"
+desc_key = "MACHINE_COIL_OF_FATE_DESC"
+rule_key = "MACHINE_COIL_OF_FATE_RULE"
+desc_args = {
+"n": ["@series_size", "int"],
+"p": ["@trial_base_survive", "int"],
+"mult": ["resolve.trial_mult", "mult"]
+}
+family = &"trial"
+tier = 3
+slot_size = 4
+cost_sand_s = 60.0
+cost_blood = 175
+cost_souls = 175
+cost_scrap = 10
+work_time_s = 14.0
+crystal_slots = 1
+tags = Array[StringName]([&"series"])
+series_size = 3
+trial_base_survive = 50
+trophy_chance = 60
+survivor_chance = 60
+loot_mult = 1.0
+special_rule = &"coil_fixed"
+art_id = &"machine_tesla_coil"
+icon_id = &"icon_machine_coil_of_fate"
+note = "Cewka Losu (taśma: tesla_coil) · Seria 3 · 1 ginie, 1 żyje, 1 los · koszt 1:00 / 175 Krwi / 175 Dusz / 10 Złomu, cykl 14 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

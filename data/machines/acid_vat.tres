@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"acid_vat"
+name_key = "MACHINE_ACID_VAT_NAME"
+desc_key = "MACHINE_ACID_VAT_DESC"
+desc_args = {
+"n": ["@series_size", "int"],
+"wait": ["machines.series_wait_s", "mmss"],
+"loot": ["@loot_mult", "mult"]
+}
+family = &"verdict"
+tier = 2
+slot_size = 2
+cost_sand_s = 40.0
+cost_blood = 125
+cost_souls = 25
+cost_scrap = 6
+work_time_s = 12.0
+crystal_slots = 1
+tags = Array[StringName]([&"series"])
+series_size = 2
+trial_base_survive = 0
+trophy_chance = 5
+survivor_chance = 0
+loot_mult = 2.0
+art_id = &"machine_acid_vat"
+icon_id = &"icon_machine_acid_vat"
+note = "Kwasowa Kadź · Seria 2 · łup ×2 (Krew ×2 każda) · koszt 0:40 / 125 Krwi / 25 Dusz / 6 Złomu, cykl 12 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

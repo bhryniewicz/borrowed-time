@@ -199,7 +199,7 @@ func _status(r: Dictionary, acts: Array) -> Control:
 		return pr
 	match str(r["id"]):
 		"workshop":
-			return UiBits.label(tr("UI_WORKSHOP_DISCOUNT"), &"LabelLabel", Pal.FLESH)
+			return UiBits.label(RoomBits.workshop_discount(true), &"LabelLabel", Pal.FLESH)
 		"chapel":
 			return UiBits.label(tr("UI_SACRIFICE_ROOM"), &"LabelLabel", Pal.FLESH)
 	return UiBits.label(tr("UI_OPEN"), &"LabelLabel", Pal.FLESH)

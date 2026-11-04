@@ -1,0 +1,26 @@
+{
+ "id": "chip_slow_sand",
+ "out": "assets/sprites/counter/chip_slow_sand.png",
+ "note": "żeton SLOW SAND 16×16 (Klatka Wstydu, M5): klepsydra `bone`/`flesh` za kratami klatki (żelazo `panel`/`ash-light`), piasek cienką strużką – EffectChip ×1/×2 (placeholder)",
+ "legend": {".": null, "V": "void", "v": "void-2", "A": "panel", "a": "ash-light", "B": "bone", "b": "bone-shade", "F": "flesh", "f": "flesh-dark"},
+ "frames": [
+  [
+   ".VVVVVVVVVVVVVV.",
+   ".VaAAaAAAAaAAaV.",
+   ".VVVVVVVVVVVVVV.",
+   ".Va.VbbbbbbV.aV.",
+   ".VA.VBFFFFbV.AV.",
+   ".VA.VBFFFFbV.AV.",
+   ".Va..VBFFbV..aV.",
+   ".VA...VBbV...AV.",
+   ".VA...VbFV...AV.",
+   ".Va..VB.FbV..aV.",
+   ".VA.VB..F.bV.AV.",
+   ".VA.VBFFFFbV.AV.",
+   ".Va.VbbbbbbV.aV.",
+   ".VVVVVVVVVVVVVV.",
+   ".VaAAaAAAAaAAaV.",
+   ".VVVVVVVVVVVVVV."
+  ]
+ ]
+}

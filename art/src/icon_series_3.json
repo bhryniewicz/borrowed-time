@@ -1,0 +1,34 @@
+{
+ "id": "icon_series_3",
+ "out": "assets/sprites/ui/icon_series_3.png",
+ "note": "Seria 3 – trzy zamaskowane ofiary naraz, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "......VVV.......",
+   ".VVV.VBBbV.VVV..",
+   "VBBbVVVbVVVBBbV.",
+   "VVbVVVBbbVVVbVV.",
+   "VBbbV.VVV.VBbbV.",
+   ".VVV.VfffV.VVV..",
+   "VfffVVFffVVfffV.",
+   "VFffVVFfDVVFffV.",
+   "VFfDVVFfDVVFfDV.",
+   "VFfDVVVVVVVFfDV.",
+   "VVVVV.....VVVVV.",
+   "................",
+   "................"
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"great_wheel"
+name_key = "MACHINE_GREAT_WHEEL_NAME"
+desc_key = "MACHINE_GREAT_WHEEL_DESC"
+rule_key = "MACHINE_GREAT_WHEEL_RULE"
+desc_args = {
+"n": ["@series_size", "int"],
+"loot": ["@loot_mult", "mult"],
+"step": ["resolve.wheel_series_step", "pct"]
+}
+family = &"verdict"
+tier = 3
+slot_size = 4
+cost_sand_s = 60.0
+cost_blood = 250
+cost_souls = 50
+cost_scrap = 10
+work_time_s = 15.0
+crystal_slots = 1
+tags = Array[StringName]([&"series"])
+series_size = 3
+trial_base_survive = 0
+trophy_chance = 10
+survivor_chance = 0
+loot_mult = 1.0
+special_rule = &"wheel_streak"
+art_id = &"machine_rack"
+icon_id = &"icon_machine_great_wheel"
+note = "Wielki Kołowrót (taśma systemu designu: rack) · Seria 3 · kolejne zabójstwo w grupie +20%/+40% · koszt 1:00 / 250 Krwi / 50 Dusz / 10 Złomu, cykl 15 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

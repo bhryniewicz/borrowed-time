@@ -60,7 +60,7 @@ func setup(action: Dictionary, built: int) -> void:
 	col.add_child(head)
 	var prev: Dictionary = action.get("preview", {})
 	col.add_child(UiBits.label("%s %s · %s" % [tr("UI_FAMILY_%s" % String(_family).to_upper()),
-		tr("UI_TIER_%d" % int(prev.get("tier", 1))), tr("UI_SLOTS_FMT").format({"n": int(prev.get("slot_size", 1))})],
+		tr("UI_TIER_%d" % int(prev.get("tier", 1))), SchemBits.slots_text(int(prev.get("slot_size", 1)))],
 		&"LabelLabel", Pal.BONE_SHADE))
 	col.add_child(cost_row(action))
 	if not bool(action.get("enabled", false)):
@@ -106,8 +106,8 @@ static func why_text(action: Dictionary) -> String:
 	match why:
 		"no_slots":
 			return TranslationServer.translate("UI_NO_SLOTS")
-		"no_scrap":
-			var need := int((action.get("cost", {}) as Dictionary).get("scrap", 0))
+		"no_scrap":  # brakująca różnica: cena − Złom w zapasie (Q-104)
+			var need := maxi(1, int((action.get("cost", {}) as Dictionary).get("scrap", 0)) - Run.scrap)
 			return TranslationServer.translate("UI_MISSING_FMT").format({"n": need,
 				"part": TranslationServer.translate("HUD_SCRAP")})
 	return TranslationServer.translate("WHY_%s" % why.to_upper()) if why != "" else ""

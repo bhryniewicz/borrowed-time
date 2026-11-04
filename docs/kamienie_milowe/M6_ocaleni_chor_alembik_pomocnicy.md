@@ -35,7 +35,7 @@ M5 (12 Maszyn – Próby z 3 tierami dają Ocalonych 30/40/60%). Grafika: `Anima
 
 | Ścieżka | Zawartość |
 | --- | --- |
-| `scripts/resources/helper_def.gd` | `class_name HelperDef`: `id` (executioner/confessor), `name_key`, `families: Array[StringName]`, `weights: Array[StringName]`, `trial_points: int` (−15 / +15), `loot_mult_blood: float` (1.15 / 1.0), `trophy_pts: int` (10 / 0), `upkeep_blood: int` (5 / 0), `upkeep_sand_s: float` (0 / 3), `upkeep_every_s: float` (30), `hire_cost: int` (100), `hire_currency`, `hire_growth: float` (1.5), `fetch_time_s: float` (2), `sprite_frames`, `icon` |
+| `scripts/resources/helper_def.gd` | `class_name HelperDef`: `id` (executioner/confessor), `name_key`, `families: Array[StringName]`, `weights: Array[StringName]`, `trial_points: int` (−10 / +10, D16/D91), `loot_mult_blood: float` (1.15 / 1.0), `trophy_pts: int` (10 / 0), `upkeep_blood: int` (5 / 0), `upkeep_sand_s: float` (0 / 3), `upkeep_every_s: float` (30), `hire_cost: int` (100), `hire_currency`, `hire_growth: float` (1.5), `fetch_time_s: float` (2), `sprite_frames`, `icon` |
 | `data/helpers/executioner.tres`, `confessor.tres` | §6 |
 | `data/alembic_table.json` | `{"common": {"souls_x3": 45, "quartz": 30, "garnet": 17, "onyx": 7, "opal": 1}, "special": {"garnet": 60, "onyx": 30, "opal": 10}, "innocent": {"onyx": 70, "opal": 30}}` |
 | `data/choir_specials.json` | efekty Szczególnych w Chórze (M7 źródło): `clockmaker: add_sand 5 every 60`, `smith: add_scrap 5 every 120`, `usurer: souls_interest 0.05 every 60 cap 25`, `gambler: trial_points_add 5`, `priest: recruit_free` |
@@ -57,7 +57,7 @@ M5 (12 Maszyn – Próby z 3 tierami dają Ocalonych 30/40/60%). Grafika: `Anima
 | `scripts/sim/bots/*.gd` (analityk) | strategia Ocalonych i pomocników per profil |
 | `assets/anim/helpers/executioner.tres`, `confessor.tres` (z systemu: idle 6 kl. 6 fps, execute/spare 12 fps hit 4, `_reduced`, + `walk` 2 kl. – animator dorabia), `assets/anim/backroom/alembic.tres` (work 6 kl.), `choir_sing.tres` (2 kl. członków) | animator |
 | `assets/sprites/survivors/survivor_band.png` (opaska `grace` nakładana na ofiarę), `helpers/*` import, `ui/icon_executioner_32.png`, `icon_confessor_32.png` (z `Characters/*-icon.svg` → PNG), `ui/badge_waiting.png`, `badge_unpaid.png`, choir/alembic UI | grafik |
-| `data/balance.json` (zmiana) | `survivors: {decide_s: 15, decide_rare_s: 30, choir_income: 5, choir_income_innocent: 15, choir_every_s: 20, choir_slots_start: 3, choir_seat_costs: [50,100,150,200], choir_special_seats: 1, alembic_time_s: 180, alembic_cauldrons_start: 1, alembic_cauldron_costs: [150, 300]}`; `helpers: {slots_start: 2, recruit_cost_s: 15, hire_cost: 100, hire_growth: 1.5, hire_counter_shared: true, fetch_s: 2, upkeep_every_s: 30, executioner_upkeep_blood: 5, confessor_upkeep_sand_s: 3, trial_points: 15, executioner_blood_mult: 1.15, executioner_trophy_pts: 10, unpaid_blocks_work: true}` |
+| `data/balance.json` (zmiana) | `survivors: {decide_s: 15, decide_rare_s: 30, choir_income: 5, choir_income_innocent: 15, choir_every_s: 20, choir_slots_start: 3, choir_seat_costs: [50,100,150,200], choir_special_seats: 1, alembic_time_s: 180, alembic_cauldrons_start: 1, alembic_cauldron_costs: [150, 300]}`; `helpers: {slots_start: 2, recruit_cost_s: 15, hire_cost: 100, hire_growth: 1.5, hire_counter_shared: true, fetch_s: 2, upkeep_every_s: 30, executioner_upkeep_blood: 5, confessor_upkeep_sand_s: 3, trial_points: 10, executioner_blood_mult: 1.15, executioner_trophy_pts: 10, unpaid_blocks_work: true}` |
 | `data/stats.json` (zmiana) | `helper_slots` (2), `helper_speed_mult`, `recruit_cost_mult`, `alembic_time_mult`, `choir_slots_add`, `survivor_chance_mult` |
 | `data/tutorial.json` (zmiana) | `FIRST_SURVIVOR` („He lived. Choir, cauldron, or put him to work. Fifteen seconds.”), `FIRST_CHOIR`, `FIRST_ALEMBIC`, `FIRST_RECRUIT` („Yours now. He'll only touch what suits him.”), `FIRST_HELPER_WAITING`, `FIRST_UNPAID`, `FIRST_ALEMBIC_READY`, `FIRST_THRESHOLD` („The rare ones wait for you. I won't choose for you.”), `FIRST_HIRE` |
 | `locale/strings.csv` (zmiana) | `HELPER_*`, `UI_CHOIR`, `UI_ALEMBIC`, `UI_RECRUIT_FMT,RECRUIT · {t}`, `UI_TO_CHOIR_IN,TO THE CHOIR IN {t}`, `UI_DECIDE_IN`, `UI_WAITING`, `UI_UNPAID`, `UI_ASSIGN`, `UI_DISMISS`, `UI_SEAT_FMT,SEAT {n} SOULS`, `UI_CAULDRON_FMT`, `UI_COLLECT`, `UI_INCOME_FMT`, `ALEMBIC_RESULT_*`, `TUT_*` |
@@ -87,7 +87,7 @@ M5 (12 Maszyn – Próby z 3 tierami dają Ocalonych 30/40/60%). Grafika: `Anima
 
 - Makiety: `ScreenChoir.html`, `ScreenAlembic.html`, Piwnica v3/v4 (karta Ocalonego przy Maszynie, pomocnik obok Maszyny), `ScreenBackroom.html` (Próg = drzwi), Lada (najem aktywny).
 - Komponenty: `SurvivorCard`, `HelperView`, `CharacterCard` (Chór), bay/cauldron widoki, `helper_row`.
-- Pokazać: karta z 3 przyciskami i paskiem, auto-Chór, rzadki czeka i idzie na Próg, Chór z ławami i dochodem, Alembik z kotłem i tabelą, zebranie kryształu, rekrutacja z karty i z Chóru, najem na Ladzie, pomocnik idzie po ofiarę, `WAITING`, `UNPAID`, premie w popupie Próby (`50% +15 CONFESSOR`), HELPERS tab.
+- Pokazać: karta z 3 przyciskami i paskiem, auto-Chór, rzadki czeka i idzie na Próg, Chór z ławami i dochodem, Alembik z kotłem i tabelą, zebranie kryształu, rekrutacja z karty i z Chóru, najem na Ladzie, pomocnik idzie po ofiarę, `WAITING`, `UNPAID`, premie w popupie Próby (`50% +10 CONFESSOR`), HELPERS tab.
 - Zaślepki: miejsce Szczególnego w Chórze puste (`SPECIAL SEAT · EMPTY`), efekty Szczególnych nieaktywne, Hakownia/Piec stub (M7).
 
 ## 9. Grafika i animacje
@@ -126,7 +126,7 @@ M5 (12 Maszyn – Próby z 3 tierami dają Ocalonych 30/40/60%). Grafika: `Anima
 - [ ] `ALEMBIC` → ekran pokazuje kocioł, czas, tabelę; po 3:00 wynik, `COLLECT` daje kryształ albo Dusze ×3.
 - [ ] `RECRUIT` → wybór klasy, −0:15, pomocnik obok Maszyny (auto-assign gdy jedna pasuje); `HELPERS 1/2`.
 - [ ] Kat przy Wyroku sam bierze Ciężkich/Średnich/Zatwardziałych (najpierw pasujący grzech), idzie 2 s, kładzie; Lekkich nie rusza → `WAITING`; Krew −5/30 s; przy 0 Krwi `UNPAID` i stoi.
-- [ ] Spowiednik przy Próbie: popup `50% +15` i wynik 10 000 ≈ 65%; Kat −15.
+- [ ] Spowiednik przy Próbie: popup `50% +10` i wynik 10 000 ≈ 60% (D91); Kat −10.
 - [ ] Najem na Ladzie: 100 → 150 → 225; wymaga miejsca.
 - [ ] Niewinny ocalony: karta 30 s z pulsem, potem Próg (`!1` na ROOMS), decyzja z Progu działa; Niewinny w Chórze +15 / 20 s i nic więcej (D10).
 - [ ] Chór: zakup miejsc 50/100/150/200 do 7; rekrutacja z ławy. Alembik: 2. kocioł 150, 3. 300.

@@ -49,7 +49,7 @@ func _chip(c: Dictionary) -> Control:
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var row := UiBits.hbox(6)
 	row.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 1))
-	var text := tr(str(c.get("label_key", "")))
+	var text := tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	if int(c.get("machine", -1)) >= 0:
 		text += " #%d" % int(c["machine"])
 	row.add_child(UiBits.label(text))
@@ -65,5 +65,5 @@ func _penalty(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelPenalty")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 2))
-	p.tooltip_text = tr(str(c.get("label_key", "")))
+	p.tooltip_text = tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	return p

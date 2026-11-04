@@ -15,14 +15,17 @@ const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const FLOOR_POS := Vector2(60, 60)
 const SCALE := 3
+const PLINTH_H := 48.0  # wysokość podestu bryły 2/4 Gniazd (px ekranu, siatka ×3)
 
 var _tiles: TextureRect
 var _decals: Control
+var _plinth_layer: Control
 var _machines: Control
 ## Warstwa dla ofiar idących do Maszyny (nad ścianą); brak → własna warstwa.
 var walk_layer: Control = null
 var _fx: Control
 var _views: Dictionary = {}  # machine id → MachineView
+var _plinths: Dictionary = {}  # machine id → podest bryły 2/4 Gniazd (M5)
 var _cell: Vector2 = Vector2.ZERO
 var _walks: Array[Dictionary] = []  # {node, from, to, t, total}
 
@@ -32,6 +35,7 @@ func _ready() -> void:
 	_tiles = UiAssets.sprite(&"cellar_floor")
 	_tiles.position = FLOOR_POS
 	add_child(_tiles)
+	_plinth_layer = _layer(&"Plinths")
 	_decals = _layer(&"Decals")
 	_machines = _layer(&"Machines")
 	_fx = _layer(&"Fx")
@@ -52,9 +56,10 @@ func _layer(n: StringName) -> Control:
 func _reset() -> void:
 	for w in _walks:
 		(w["node"] as Node).queue_free()
-	for layer in [_decals, _machines, _fx]:
+	for layer in [_plinth_layer, _decals, _machines, _fx]:
 		UiBits.clear(layer)
 	_views.clear()
+	_plinths.clear()
 	_walks.clear()
 
 
@@ -75,10 +80,16 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		else:
 			v.sync(m)
 		v.position = _base_of(m.get("cells", []), cells) - Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)
+		if (m.get("cells", []) as Array).size() > 1 and not _plinths.has(id):
+			_plinths[id] = _plinth(m.get("cells", []), cells)
 	for id: int in _views.keys():
 		if not seen.has(id):
 			(_views[id] as Node).queue_free()
 			_views.erase(id)
+	for id: int in _plinths.keys():
+		if not seen.has(id):
+			(_plinths[id] as Node).queue_free()
+			_plinths.erase(id)
 	_tick_walks(delta)
 
 
@@ -96,6 +107,38 @@ func _base_of(idx: Array, cells: Array) -> Vector2:
 	if lo.x == INF:
 		return Vector2.ZERO
 	return Vector2(roundf((lo.x + hi.x) * 0.5), hi.y)
+
+
+## Podest bryły 2/4 Gniazd (M5, robocze do docelowych brył): płyta `void-2` z krawędzią `void` i blikiem `panel`
+## u góry, na szerokości zajętych komórek przy ich dolnej krawędzi, pod Maszyną – widać, ile miejsca zajmuje Seria.
+func _plinth(idx: Array, cells: Array) -> Control:
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for i: Variant in idx:
+		var k := int(i)
+		if k < 0 or k >= cells.size():
+			continue
+		var p := Vector2(float((cells[k] as Dictionary).get("x", 0)), float((cells[k] as Dictionary).get("y", 0)))
+		lo = lo.min(p)
+		hi = hi.max(p + _cell)
+	var pad := float(SCALE * 4)
+	var r := Rect2(Vector2(lo.x + pad, hi.y - PLINTH_H), Vector2(hi.x - lo.x - pad * 2, PLINTH_H - pad))
+	var p := Panel.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := SchemBits.flat(Pal.VOID_2, SCALE, Vector4.ZERO, Pal.VOID)
+	sb.border_width_top = SCALE * 2
+	sb.border_color = Pal.VOID
+	p.add_theme_stylebox_override(&"panel", sb)
+	p.position = UiBits.snap(r.position, SCALE)
+	p.size = UiBits.snap(r.size, SCALE)
+	var hl := ColorRect.new()
+	hl.color = Pal.PANEL
+	hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hl.position = Vector2(SCALE, SCALE * 2)
+	hl.size = Vector2(p.size.x - SCALE * 2, SCALE)
+	p.add_child(hl)
+	_plinth_layer.add_child(p)
+	return p
 
 
 func view(machine_id: int) -> MachineView:

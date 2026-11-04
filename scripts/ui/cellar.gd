@@ -8,6 +8,9 @@
 # M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
 # Kaplica (`chapel`), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens: `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
+# M5: Stół kreślarski (`drafting`, pełny ekran nad prawym panelem – warstwa TopLayer), oferta schematu (`offer`,
+# okno na polu gry jak Budowa) i przycisk oferty na dolnym pasku (OfferButton obok dymka – W2); odbicie Słoja
+# (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -19,6 +22,12 @@ const ROOM_SCREENS := {
 	"chapel": "res://scenes/screens/chapel/chapel_screen.tscn",
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
 }
+## M5: ekrany Schematów – id → scena; drafting na warstwie pełnoekranowej, offer na polu gry
+const SCHEM_SCREENS := {
+	"drafting": "res://scenes/screens/schematics/drafting_screen.tscn",
+	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
+}
+const OFFER_BUTTON_AT := Vector2(1050, -4)  # dolny pasek (makieta v4 wariant D: .cl-fpo left 1078, top 942)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -48,10 +57,23 @@ var _shake_t := 0.0
 var _world_pos := Vector2.ZERO
 var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
+var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
 
 
 func _ready() -> void:
 	_world_pos = _world.position
+	_top_layer = Control.new()
+	_top_layer.name = "TopLayer"
+	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_top_layer)
+	var ob := OfferButton.new()
+	ob.position = OFFER_BUTTON_AT
+	$PlayField/BottomBar.add_child(ob)
+	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
+		var v := _floor.view(int(p.get("machine", -1)))
+		if v != null:
+			v.show_backfire(float(p.get("removed_s", 0.0))))
 	_floor.walk_layer = _walkers
 	_wall.victim_pressed.connect(_on_victim_pressed)
 	_wall.victim_released.connect(_on_victim_released)
@@ -301,7 +323,7 @@ func _on_dismantle(machine_id: int) -> void:
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
-	if ROOM_SCREENS.has(sid):
+	if ROOM_SCREENS.has(sid) or SCHEM_SCREENS.has(sid):
 		_open_room_screen(sid)
 		return
 	if sid != "build":
@@ -333,14 +355,20 @@ func _on_screen_closed(p: Dictionary) -> void:
 func _open_room_screen(sid: String) -> void:
 	_cancel()
 	_close_popup()
-	var node := (load(ROOM_SCREENS[sid]) as PackedScene).instantiate() as Control
+	var path: String = ROOM_SCREENS.get(sid, SCHEM_SCREENS.get(sid, ""))
+	var node := (load(path) as PackedScene).instantiate() as Control
 	if node.has_method(&"setup"):
 		node.call(&"setup", {"room": sid})
 	if node.has_signal(&"close_requested"):
 		node.connect(&"close_requested", func() -> void: GameAPI.decide({"id": "close_screen"}))
 	if not _rooms.is_empty() and sid != "scrapyard":
 		(_rooms.back()["node"] as CanvasItem).visible = false
-	_room_layer.add_child(node)
+	var parent := _room_layer
+	if sid == "drafting":
+		parent = _top_layer
+	elif sid == "offer":
+		parent = _build_layer
+	parent.add_child(node)
 	_rooms.append({"id": sid, "node": node})
 
 

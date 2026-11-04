@@ -21,7 +21,7 @@ metryki: [life_length_s, blood_total, souls_total, blood_share, blood_per_min, s
           loot_by_family, sand_net_rate_60s, events_total, actions_rejected, lives_ok]
 kontrole:
   - {nazwa: ŻYCIE KRWAWEGO POZA 185–260 S, metryka: life_length_s, bot: krwawy, zakres: [185, 260],
-     opis: "M2 §11: Krew nie kupuje czasu do M4; życie = 180 s − budowa + zabójstwa"}
+     opis: "M2 §11: Krew nie kupuje czasu do M4; życie = 180 s − budowa + zabójstwa; M5 przed P-032: 155–159 s (próg 145); po P-032 (D83, tier I 0 s piasku) 189–194 s – próg wrócił do 185–260"}
   - {nazwa: ŻYCIE < 120 S (BOT STRATEGII), metryka: life_length_s, bot: [duszny], zakres: [120, 400]}
   - {nazwa: ZSYP STOI > 25% ŻYCIA, metryka: chute_full_share, bot: [krwawy, duszny], zakres: [0, 0.25]}
   - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}

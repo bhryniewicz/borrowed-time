@@ -7,8 +7,9 @@ extends VBoxContainer
 
 ## pomieszczenie → ikona wiersza (assets.json)
 const ICONS := {
-	"choir": &"icon_soul", "alembic": &"icon_crystal_quartz", "hooks": &"icon_trophy", "furnace": &"icon_trophy",
-	"scrapyard": &"icon_scrap", "workshop": &"icon_room_workshop", "chapel": &"icon_room_chapel",
+	"choir": &"icon_room_choir", "alembic": &"icon_room_alembic", "hooks": &"icon_room_hooks",
+	"furnace": &"icon_room_furnace", "scrapyard": &"icon_room_scrapyard", "workshop": &"icon_room_workshop",
+	"chapel": &"icon_room_chapel",
 }
 const ORDER: Array[String] = ["scrapyard", "workshop", "chapel", "choir", "alembic", "hooks", "furnace"]
 
@@ -94,7 +95,7 @@ func _row(r: Dictionary, given: int, parts: int) -> Control:
 		em = tr("UI_PRODUCE_FMT").format({"n": int(prod.get("amount", 0)),
 			"t": RoomBits.mmss(next_s) if next_s >= 0.0 else "-"})
 	elif id == "workshop":
-		em = tr("UI_WORKSHOP_DISCOUNT")
+		em = RoomBits.workshop_discount(true)
 	elif id == "chapel":
 		em = tr("UI_GIVEN_FMT").format({"n": given, "max": parts})
 	return _hrow(ICONS.get(id, &"icon_key"), tr(str(r.get("name_key", ""))), em,

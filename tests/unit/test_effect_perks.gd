@@ -76,6 +76,7 @@ func test_event_hook_machine_built_adds_sand() -> void:
 	_start(["clockwork_heart"])
 	Run.scrap = 99
 	var s := Hourglass.sand_ticks
+	Run.schematics.grant(&"sand_cage", &"debug")
 	var def := DB.machine(&"sand_cage") as MachineDef
 	var cost := DB.balance.s_to_ticks(def.cost_sand_s)
 	assert_true(GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})["ok"])

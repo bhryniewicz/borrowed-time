@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"breath_chamber"
+machine_id = &"breath_chamber"
+family = &"penance"
+tier = 3
+requires = Array[StringName]([&"needle_chair", &"cage_of_shame"])
+requires_any = 1
+goal = {
+"kind": "family_victims_plus_loot",
+"victims": "schematics.goal_tier3_victims",
+"loot": "schematics.goal_tier3_loot"
+}
+cost = {
+"currency": "schematics.cost.tier3.currency",
+"other_pct": "schematics.cost.tier3.other_pct",
+"sand_s": "schematics.cost.tier3.sand_s",
+"scrap": "schematics.cost.tier3.scrap",
+"crystals": "schematics.cost.tier3.crystals"
+}
+offerable = true
+pos = Vector2(4, 1)
+silhouette_id = &"silhouette_breath_chamber"
+note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier3, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"

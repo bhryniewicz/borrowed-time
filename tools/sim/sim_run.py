@@ -224,16 +224,37 @@ def meta_variants(sc, meta_label, meta_path, meta_dir):
         lst = [str(x) for x in (lst or [])]
         tag = "+".join(lst) if lst else "-"
         d = dict(base, perks_owned=lst, perks_paid={})
-        path = os.path.join(meta_dir, re.sub(r"[^A-Za-z0-9_.+-]+", "_", tag)[:120] + ".json")
+        # skrót + hash (2026-11-04: długie listy perków ucięte do 120 znaków dawały ten sam plik dla różnych wariantów)
+        path = os.path.join(meta_dir, "%s_%s.json" % (re.sub(r"[^A-Za-z0-9_.+-]+", "_", meta_label + "__" + tag)[:80],
+                                                      hashlib.sha1(tag.encode("utf-8")).hexdigest()[:10]))
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(d, fh, indent=1)
         out.append(("perki=" + tag, "%s+perki" % meta_label, path))
     return out
 
 
+def resolve_metas(sc):
+    """M5: `meta: {profil: [nowe, konto-srednie, …]}` – kilka profili w jednym scenariuszu (oś wariantu `meta=<x>`).
+    Jeden profil → [(None, etykieta, ścieżka)] (etykieta wariantu bez zmian – zgodność z wcześniejszymi wynikami)."""
+    meta = sc.get("meta") or {"profil": "nowe"}
+    if isinstance(meta, dict) and isinstance(meta.get("profil"), list):
+        out = []
+        for prof in meta["profil"]:
+            label, path = resolve_meta(dict(sc, meta={"profil": prof}))
+            out.append(("meta=" + label, label, path))
+        return out
+    label, path = resolve_meta(sc)
+    return [(None, label, path)]
+
+
 def build_runs(sc, mode, meta_dir=None):
-    meta_label, meta_path = resolve_meta(sc)
-    metas = meta_variants(sc, meta_label, meta_path, meta_dir or os.path.join(RESULTS, ".meta"))
+    metas = []
+    for mtag, meta_label, meta_path in resolve_metas(sc):
+        for mv, m_label, m_path in meta_variants(sc, meta_label, meta_path,
+                                                 meta_dir or os.path.join(RESULTS, ".meta")):
+            if mtag:
+                mv = mtag if not mv else "%s,%s" % (mtag, mv)
+            metas.append((mv, m_label, m_path))
     chars = sc.get("postacie") or ["condemned"]
     bots = sc.get("boty") or ["losowy"]
     lives = sc.get("zycia_na_sesje", 1)
@@ -264,6 +285,8 @@ def build_runs(sc, mode, meta_dir=None):
 
 def run_tag(r):
     safe = re.sub(r"[^A-Za-z0-9_.=-]+", "_", r["variant"])
+    if len(safe) > 120:  # 2026-11-04: nazwa pliku > 255 znaków (długie listy perków) → kod 3 runnera
+        safe = "%s_%s" % (safe[:100], hashlib.sha1(r["variant"].encode("utf-8")).hexdigest()[:10])
     return "%s__%s__%s__s%d%s" % (safe, r["character"], r["bot"], r["seed"], "_rep" if r["rep"] else "")
 
 

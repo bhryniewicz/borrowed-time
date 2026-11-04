@@ -1,0 +1,24 @@
+# M5 · Q-109 (b): Klatka Wstydu (piasek ×0,8 przez 10 s po cyklu 12 s) razem z Okupem (−15%) – alarm „nieskończone
+# życie” (dochód piasku ≥ odpływ przez > 60 s). Stres: duszny, cel tier II 5 (Klatka od ok. 0:40), 1 lub 2 Klatki,
+# Okup od startu (polityka dusznego), konto-pozne (26 perków) i start_sand 400.
+nazwa: m5-klatka-stres
+hipoteza: "Klatka + Okup nie dają nieskończonego życia (sand_net_rate_60s_flow < 0 w każdym oknie), 2 Klatki odświeżają jeden żeton (bez kumulacji)"
+kryterium: "sand_net_rate_60s_flow < 0 we wszystkich życiach; ransom_saved_s 2 Klatki ≈ 1 Klatka"
+typ: stres
+warianty:
+  - {_etykieta: bez-klatki, hourglass.start_sand: 400, schematics.goal_tier2_victims: 5, bot.schematics_patch: {max_tier: 1, offer: []}}
+  - {_etykieta: 1-klatka, hourglass.start_sand: 400, schematics.goal_tier2_victims: 5, bot.schematics_patch: {buy: [glass_walk, cage_of_shame], build: [cage_of_shame], offer: []}}
+  - {_etykieta: 2-klatki, hourglass.start_sand: 400, schematics.goal_tier2_victims: 5, bot.build_list: [glass_walk, cage_of_shame, cage_of_shame], bot.schematics_patch: {buy: [glass_walk, cage_of_shame], build: [], offer: []}}
+postacie: [condemned]
+boty: [duszny]
+meta: { profil: konto-pozne }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, cage_slow_count, ransom_saved_s, ransom_level_at_death, sand_net_rate_60s,
+          sand_net_rate_60s_flow, series_fill_rate, series_wait_avg_s, souls_total, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: NIESKOŃCZONE ŻYCIE (W TEMPIE), metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001]}
+cele: []

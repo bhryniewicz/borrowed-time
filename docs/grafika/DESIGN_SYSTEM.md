@@ -44,6 +44,8 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | Budowa Maszyny | `views/ScreenBuildMachine.html` (system v127) / `makiety_html/ScreenBuildMachine.html` – zastępuje `ScreenBuildTrap` (pułapki) | HD, w grze M2 | **M2: nakładka z pauzą** (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`) |
 | Drzewo Blizn, Koniec życia | `views/ScreenScarTree.html` (v131: zamienniki D17b – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass), `views/ScreenLifeSummary.html` | HD koncept | **w grze (M3 faza B)**: `scenes/screens/scar_tree/`, `scenes/screens/life_summary/` (grafiki z kodu makiet – `art/scar_tree/gen_scar_tree.py`) |
 | Lada, Zaplecze, Kaplica | `views/ScreenDemonCounter.html`, `views/ScreenBackroom.html`, `views/ScreenChapel.html` (v138) + `components/KeyChoicePopup` (v139) | HD v3 (demon B) | **w grze (M4 faza B)**: `scenes/screens/counter/`, `scenes/screens/backroom/` (mapa, Złomowisko-okno), `scenes/screens/chapel/`, `scenes/ui/components/key_choice_popup.tscn` (spec `ekrany/counter.md`, `ekrany/backroom.md`) |
+| Stół kreślarski | `views/ScreenSchematics.html` (v141, kanon M5) / `makiety_html/ScreenSchematics.html`, zrzut `assets/Ekrany_zrzuty/schematy_hd_1920_1080_m5.webp` | HD, kanon | **tak (M5 faza B)** – `scenes/screens/schematics/drafting_screen.tscn`, spec `ekrany/drafting.md` |
+| Oferta schematu 1 z 3 | `views/ScreenSchematicOffer.html` (v143) / `makiety_html/ScreenSchematicOffer.html`, zrzut z gry `assets/Ekrany_zrzuty/schematy_oferta_hd_1920_1080_m5.png` | HD | **tak (M5 faza B)** – `scenes/screens/schematics/offer_screen.tscn` + `OfferButton` na dolnym pasku |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -76,7 +78,7 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | Sekcja i grupa „Pułapki” | „Pułapki” (sekcja `02-Pulapki.md`, grupa kart, README) | „Maszyny” (ścieżka pliku `project/02-Pulapki.md` bez zmian) | `02-Pulapki.md`, `README.md`, podglądy `MachineSprite/MachineCard/MachinePanel/BloodStain`, `LastChanceButton` → „Koniec czasu” |
 
 Świadomie zostawione (koncepty do przerobienia razem z ekranem, nie liczby):
-- `views/ScreenSchematics.html` – Maszyny serii A, Legendarne i ceny ze starego konceptu; przeróbka na serię B przy M5 (`03_ekrany.md` §14 opisuje, co nieaktualne).
+- ~~`views/ScreenSchematics.html`~~ – przerobiona na kanon w M5 (v141).
 - `views/ScreenBuildTrap.html` – tylko wzór okna z pauzą (`03_ekrany.md` §15).
 - Komponenty wycofane bez scen (`PerkBranch`, `SurvivorRow`, `TrapCard`, `Nest`, `SchematicRow`, `BetOption`…) – zostają w systemie do wglądu; usunięcie tylko na prośbę autora.
 - Ilustracje kart `mechanism` / `tinkers_crate` / `warm_cell` (atlas `Cards/hd`) pokazują stary motyw – do przerysowania (lista DO NARYSOWANIA).
@@ -123,3 +125,7 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-02 | M4 faza A: system v137 – Zaplecze: map-scrapyard-built, map-workshop-open (Backroom + README); reszta grafik Lady/Zaplecza/Kaplicy, kryształy, demon za Ladą (B) i 9-patche M4 (CSS makiet) skopiowane 1:1 z systemu (106 plików) | grafik |
 | 2026-11-02 | M4: map/ (6), crystal/ (4), demon_counter/ (4) – v138 (31 plików) | animator |
 | 2026-11-03 | M4 faza B: system v139 – Interfejs: KeyChoicePopup (preview + README); Ekrany: Lada, Zaplecze, Kaplica, Złomowisko w grze (sceny wg ScreenDemonCounter/ScreenBackroom/ScreenChapel v138); Theme M4 (9p ptag/offer/part_given/stamp/badge_run/select z CSS makiet, poprawka rozmiaru chip/crystal_tile/badge_run); manifest: aliasy id z danych M4 (27 plików) | grafik |
+| 2026-11-03 | M5 faza A (v141): Maszyny – 9 Maszyn seria B (+_reduced, _outline); Drzewka – Stół kreślarski na kanon (ScreenSchematics), rysunki tuszem/sylwetki 12 Maszyn, węzły, pieczęcie, pergamin, karta oferty; Interfejs – ikony Serii/tierów, żetony Szału/Łaski; Zaplecze – 5 ikon pomieszczeń (Q-093) (151 plików) | grafik |
+| 2026-11-03 | M5 v142: 9 Maszyn seria B (work/_reduced/idle_pulse, Słój backfire), schematics/ ink_blot + seal_stamp; sekcje 02-Pulapki-Seria-B-ruch(-2), wpis w 01-4-Ekrany-Schematy; pendulum usunięte (D83, Q-032) (75 plików) | animator |
+| 2026-11-03 | M5 faza B: system v143 – Ekrany: ScreenSchematicOffer (oferta 1 z 3 + przycisk oferty), Ekrany · Schematy w grze (Stół, oferta – sceny), Lada: chip-slow-sand; manifest: chip_slow_sand; anim_probe (scena testowa Animatora) bez zmian w systemie (6 plików) | grafik |
+| 2026-11-04 | Q-116: Ekrany – ScreenSchematics v145, tier I bez piasku (BUY · waluta / FREE) (0 plików) | grafik |

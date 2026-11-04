@@ -1,0 +1,34 @@
+{
+ "id": "icon_room_scrapyard",
+ "out": "assets/sprites/rooms/icon_room_scrapyard.png",
+ "note": "Złomowisko (zębatka, belka, kupka złomu) – ROOMS, 16×16 ×2 (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..........VVV...",
+   ".........VaAV...",
+   "...V.V..VaAV....",
+   "..VaVaV.VAV.....",
+   ".VaAAAaVAV......",
+   "VaAVVVAaVV......",
+   ".VAVvVAVfV......",
+   "VaAVVVAaVfV.....",
+   ".VAAAAAVVVfVV...",
+   "..VAVAVVfFVVfV..",
+   "...V.VVFfVaAVfV.",
+   "....VFfVVaAAAVfV",
+   "...VFfVaAAvAAAVV",
+   "..VFfVaAAAAvAAAV",
+   ".VVVVVVVVVVVVVVV",
+   "................"
+  ]
+ ]
+}

@@ -62,7 +62,7 @@ Wejście: zakładka `ROOMS` w prawym panelu → mapa (`ScreenBackroom`); klik po
 
 Złomowisko: po `BUILD` licznik `+5 IN 0:42`; Master's Workshop (zbieg): zbudowane od startu, „budowle −30%” → cena kotłów/miejsc/Haków −30% (ROBOCZE przemapowanie).
 
-Warsztat (D14b): po otwarciu **koszt budowy Maszyn w piasku −15% do końca życia** (stat `build_sand_mult` 0.85; dotyczy tylko piasku – waluty i Złom bez zmian). Nic nie produkuje, nie ma licznika; na mapie po otwarciu plakietka `WORKSHOP · BUILD −15% SAND`. Dawne „Warsztat produkuje Mechanizm” (Kolejka v3) i „5 Złomu / min” (robocze z D14) – **nieaktualne**; Mechanizm usunięty (D14, D14c). Krew i Dusze 4.3 podawało dodatkowy koszt (125 Krwi + 25 Dusz) – **nieaktualne**, Kolejka v3: tylko klucz.
+Warsztat (D14b): po otwarciu **koszt budowy Maszyn w piasku −15% do końca życia** (stat `build_sand_mult` 0.85; dotyczy tylko piasku – waluty i Złom bez zmian). **P-036 (D83 2026-11-04):** zniżka obejmuje także **piasek schematów** na Stole (tier II/III; tier I ma 0 – P-032) – stat `schematic_sand_mult` 0.85 (`backroom.workshop_schematic_sand_mult`); Palec z Kaplicy na schematy nie działa (osobny stat). Nic nie produkuje, nie ma licznika; na mapie po otwarciu plakietka `WORKSHOP · BUILD −15% SAND`. Dawne „Warsztat produkuje Mechanizm” (Kolejka v3) i „5 Złomu / min” (robocze z D14) – **nieaktualne**; Mechanizm usunięty (D14, D14c). Krew i Dusze 4.3 podawało dodatkowy koszt (125 Krwi + 25 Dusz) – **nieaktualne**, Kolejka v3: tylko klucz.
 
 ### 2.3 Klucze (Z4, D1)
 
@@ -119,7 +119,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 1. Start życia (`Run.start_floor`, po perkach): `kind start` (Chór, Alembik, Hakownia, Piec) → `open`; `kind build` (Złomowisko) → `buildable`, albo `built` przy fladze `room_scrapyard_built_at_start` (Master's Workshop) / efekcie `room_prebuilt`; `kind key` (Warsztat, Kaplica) → `locked`, albo `open` przy `room_chapel_open_at_start` (Chapel Key) / `room_open_start` (zdarzenie `room_opened {by: perk}`).
 2. `build_room {room}`: koszt `build_cost × backroom_upgrade_price_mult` (do 5) – Złomowisko 60 Krwi + 15 Dusz (Master's Workshop ×0.7 → 40 + 10); odmowy `built`, `no_blood`, `no_souls`.
 3. Produkcja: pomieszczenie z `produce` po zbudowaniu co `every_s` (60 s) czasu życia bez pauz → `Run.earn(scrap, 5, room:scrapyard)` + `room_produced`. Licznik od chwili zbudowania; w pauzie stoi.
-4. Otwarcie/zbudowanie nakłada `on_open_effects` ze źródłem `room:<id>` do końca życia; Warsztat: `stat_mod build_sand_mult mult 0.85` z żetonem `UI_WORKSHOP_DISCOUNT` (D14b) – koszt piasku każdej budowy (akcja `build_machine.cost.sand_s`) ×0,85 (0:20 → 0:17).
+4. Otwarcie/zbudowanie nakłada `on_open_effects` ze źródłem `room:<id>` do końca życia; Warsztat: `stat_mod build_sand_mult mult 0.85` z żetonem `UI_WORKSHOP_DISCOUNT` (D14b) – koszt piasku każdej budowy (akcja `build_machine.cost.sand_s`) ×0,85 (0:20 → 0:17) + `stat_mod schematic_sand_mult mult 0.85` bez żetonu (P-036) – piasek schematu (akcja `buy_schematic.cost.sand_s`) ×0,85 (1:15 → 1:03,75).
 5. Klucz (`use_key {target}`, D1): cele = zamknięte pomieszczenia `kind key` + `slot` + `year`. Pomieszczenie → `open` do końca życia + efekty; `slot` → `Run.slots_total += 1` (ponad limit perków; odmowa `floor_full`, gdy `slots_total ≥ min(backroom.key_slot_max_spots, 15)`); `year` → `not_yet` do M9 (typ `add_years` planned). Klucz zużyty dopiero w `decide` – `CANCEL` w `KeyChoicePopup` nie woła akcji. Gniazda z Klucza i otwarte pomieszczenia wracają do bazy przy nowym życiu.
 6. Kaplica (`sacrifice {part}`, Kaplica `open`): raz na część na życie; `Hourglass.add_sand(sand_s, sacrifice)` (nie zabójstwo – poza limitem C3), efekt kary z `data/sacrifices.json` (liczby `sand_s` i `effect.value` = ścieżki do `balance.json → backroom.sacrifice.<part>` – `--override` działa, Q-090) ze źródłem `sacrifice:<part>` i żetonem `kind: bad` (plakietka w HUD); `body_part_sacrificed {before, after}`; po Oku przeliczany Okup.
 7. Ekrany: `open_backroom` (bez pauzy), `open_room {room}` tylko z mapy (szczyt stosu `backroom`): Kaplica i Złomowisko (M4), Chór/Alembik/Hakownia/Piec → `not_yet` (UI: `room_stub`), Warsztat – bez ekranu (`no_room_screen`).
@@ -195,7 +195,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 | Pierwsze otwarcie Zaplecza | `tutorial_seen.rooms` | „The back rooms. Time doesn't stop here, so don't dawdle.” / „Zaplecze. Czas tu nie staje, więc nie zwlekaj.” |
 | Pierwsza otwarta Lada | `tutorial_seen.counter` | „My counter. Blood on the left, souls on the right, years on the glass. Everything has a price. Everything.” / „Moja lada. Krew po lewej, Dusze po prawej, lata na szkle. Wszystko ma cenę. Wszystko.” |
 | Pierwszy klucz | `tutorial_seen.key` | „A key. It opens a door back there – or makes room for one more machine. Your choice.” / „Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.” |
-| Pierwszy otwarty Warsztat | `tutorial_seen.workshop` | „The workshop. Every machine you build from now on costs less sand.” / „Warsztat. Każda Maszyna, którą od teraz zbudujesz, kosztuje mniej piasku.” |
+| Pierwszy otwarty Warsztat | `tutorial_seen.workshop` | „The workshop. Every machine you build and every schematic you buy from now on costs less sand.” / „Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku.” (P-036) |
 | Pierwsza Kaplica | `tutorial_seen.chapel` | „The chapel. Give a piece of yourself for time. The piece doesn't grow back.” / „Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.” |
 | Pierwsza Danina | `tutorial_seen.tribute` | „Blood for years. Generous of me. The next one costs more.” / „Krew za lata. Hojne z mojej strony. Następna kosztuje więcej.” |
 
@@ -211,7 +211,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 | `room_visit_interval_s` | > 3 min między wizytami (Zaplecze zapomniane) |
 | `scrapyard_build_minute` | zawsze < 2:00 (obowiązkowy) |
 | `key_usage_share` (Warsztat / Kaplica / `+1 SLOT` / `+1 YEAR`) | > 80% jedno; `+1 YEAR` > 10% (gracz nie chce niczego – reszta za słaba) |
-| `workshop_sand_saved_s` – piasek zaoszczędzony przez Warsztat do śmierci | < 0:30 w życiach > 8 min (Warsztat nie wart klucza) |
+| `workshop_sand_saved_s` – piasek zaoszczędzony przez Warsztat do śmierci (budowy + `schematic_bought.sand_saved_s` – D88) | **< 0:15** w życiach > 8 min (Warsztat nie wart klucza); D88: obniżone z 0:30 (na kodzie 18–25,5 s/życie, ROBOCZE); ponowny pomiar po M6–M8 (Q-113) |
 | `chapel_give_share`, `chapel_death_delay_s` | Kaplica używana w > 80% żyć (za tania) / nigdy |
 | `counter_item_buy_share[id]` | pozycja < 2% zakupów (martwa) |
 | `tribute_years_share` | Danina > 25% lat w krwawym runie (L2: ≤ 10% Progu naraz, ale suma 5×2 = 10 lat OK) |
@@ -266,6 +266,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 - [x] Master's Workshop: zbudowane od startu, koszt −30%; Chapel Key: Kaplica otwarta; `room_prebuilt`/`room_open_start`
 - [x] Klucz: pomieszczenie do końca życia (następne życie zamknięte), `+1 SLOT` ponad perki i reset, `floor_full` przy 15, `year` `not_yet`, brak `decide` = klucz zostaje, `all_open` → tylko `slot`/`year`
 - [x] Warsztat 0:20 → 0:17 w akcji `build_machine` + stały żeton; z Palcem 0.85 × 1.25
+- [x] P-036: Warsztat – piasek schematu tier II/III ×0,85 w `buy_schematic.cost` i pobraniu, tier I 0, waluty/Złom bez zmian, Palec nie działa, jeden żeton (`test_schematic_system.gd::test_workshop_discounts_schematic_sand`)
 - [x] Kaplica: 4 kary (przed → po), raz na życie, `sand_added {source: sacrifice}`, Ucho 8 → 6 s (D74)
 - [x] Lada: Upust formuła i krok, min 25, `--override counter.discount_pct`; Okup 25/50/100, cap 15% + Cichy Piasek osobno, Oko −2,5%; Szał wymaga Maszyny, przyspiesza cykl, żeton z Maszyną; Łaska +20 na 30 s, odświeża, stała cena; oferta 2/2 i odnowienie co 300 s (stoi w pauzie); NOT YET; reset na życie; pauza `counter` (`test_counter_system.gd`)
 - [x] Żetony: to samo źródło odświeża, różne dodają się, stoją w pauzie, `boost_ended` (`test_effect_chips.gd`)

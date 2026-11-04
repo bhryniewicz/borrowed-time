@@ -66,12 +66,12 @@ Makieta: `ScreenBackroom.html`. Scena: `scenes/screens/backroom/backroom_screen.
 | Posadzka | `map-floor.png` 1416×960 (w skali ekranu) w polu gry |
 | Próg `THE THRESHOLD` | lewy górny róg: rzadcy Ocaleni z plakietką w Duszach |
 | Taca `TRAY n / 4` | stół `map-tray.png` 48×48 ×3; Trofea ×3 |
-| Obiekty 144×144 | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · BUILD −15% SAND` – D14b: Warsztat nie produkuje, obniża koszt budowy Maszyn w piasku do końca życia; bez licznika produkcji), `CHAPEL · LOCKED · KEY` (`map-chapel` → `map-chapel-open-0/1`), drzwi 36×60 ×3 na ścianie |
+| Obiekty 144×144 | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · −15% SAND` – D14b + P-036: Warsztat nie produkuje, obniża piasek budowy Maszyn i schematów do końca życia; żeton `WORKSHOP −15% SAND`, liczba z `balance.json` (Q-116); bez licznika produkcji), `CHAPEL · LOCKED · KEY` (`map-chapel` → `map-chapel-open-0/1`), drzwi 36×60 ×3 na ścianie |
 | Licznik kluczy | `KEYS n` u góry; **klikalny** (D1): klik `KEYS n` albo kłódki → okno `KeyChoicePopup` (`Panel` 720×360 na środku pola): tytuł `USE A KEY · KEYS n`, 2–3 duże przyciski w rzędzie `OPEN · WORKSHOP` / `OPEN · CHAPEL` (tylko zamknięte) / `+1 SLOT`, pod nimi mniejszy `+1 YEAR` (`ButtonSecondary`) i `CANCEL`; wybrana opcja obrys `bone`; klucz zużywa się po potwierdzeniu; czas płynie |
 | Pasek przejść | dół: `◂ BACKROOM · THE CHOIR · THE ALEMBIC · HOOKS & FURNACE` |
 | Prawy panel ROOMS | `2 AT THE THRESHOLD · DECIDE`, `TRAY 4 / 4 · ! SPECIAL`, `CHOIR …`, `ALEMBIC …`, `HOOKS …`, `KEYS 1 · HELPERS 0 / 2`; czerwony wykrzyknik = czeka decyzja |
 
-Komponenty: `RoomsPanel`, `Tag`, `Button`, `Damned`, `DemonSpeech`, `KeyChoicePopup` (nowy, D1). Zgodne z Z3–Z4, D1, D14b. Stany Złomowiska po zbudowaniu (pracujące) – DO NARYSOWANIA; **Warsztat otwarty**: tylko obiekt na mapie (kłódka zdjęta, drzwi otwarte, plakietka `BUILD −15% SAND`) – DO NARYSOWANIA 1 stan; **bez osobnego ekranu wnętrza** (D14b – nic nie produkuje, nie ma czego pokazywać).
+Komponenty: `RoomsPanel`, `Tag`, `Button`, `Damned`, `DemonSpeech`, `KeyChoicePopup` (nowy, D1). Zgodne z Z3–Z4, D1, D14b. Stany Złomowiska po zbudowaniu (pracujące) – DO NARYSOWANIA; **Warsztat otwarty**: tylko obiekt na mapie (kłódka zdjęta, drzwi otwarte, plakietka `−15% SAND`, Q-116) – DO NARYSOWANIA 1 stan; **bez osobnego ekranu wnętrza** (D14b – nic nie produkuje, nie ma czego pokazywać).
 
 ## 4. Chór — HD v3
 
@@ -207,17 +207,17 @@ Kanon B1–B5 zgodny (34 perki, +1 Blizna za każdy wyryty, reset darmowy). Po 2
 
 Grafiki w grze (M3 faza A, generator `art/scar_tree/gen_scar_tree.py` z kodu makiety): `scar_tree_bg` 720×700 ×3 (skóra, kręgi, tarcza, znaki kierunku), `scar_tree_node_shapes` (atlas 56×56: węzeł × owned/open/poor/locked/flash, mapa `node_shapes.json`), ikony `icon_perk_<id>` / `icon_branch_<gałąź>`, 9-patche `9p_tooltip`, `9p_pill`, `9p_pill_scab`, `9p_pill_blood`, `9p_score_scab`, `9p_button_warn`, `9p_modal_scab`, `9p_price_scab`, `9p_check`, `9p_check_on`, `9p_top_bar_scab`. Linie ran rysuje `ScarLine` proceduralnie (port `stroke()`).
 
-## 14. Schematy (Stół kreślarski) — HD koncept
+## 14. Schematy (Stół kreślarski) — HD, kanon M5 (03.11.2026)
 
-![Schematy](assets/Ekrany_zrzuty/schematy_hd_1920_1080.webp)
+![Schematy](assets/Ekrany_zrzuty/schematy_hd_1920_1080_m5.webp)
 
-Makieta: `ScreenSchematics.html`. Scena: `scenes/schematics/drafting_table.tscn`. Pergamin na siatce 640×360 ×3; tekst i panel natywnie (Silkscreen 16/24/32/40, Pixelify 22). Tło stołu = paski pauzy (czas stoi na Kręgu I, C2).
+Makieta: `ScreenSchematics.html` (system v141, przerobiona na kanon S1–S7, D4, D5b, D15; stary zrzut `schematy_hd_1920_1080.webp` – seria A, nieaktualny). Scena: `scenes/screens/schematics/` (M5 faza B). Pergamin na siatce 640×360 ×3 (`schem_parchment` od 10,34); tekst i panel natywnie. Tło stołu = paski pauzy jak w Piwnicy (D57).
 
-- Układ: Wyrok lewo, Próba środek, Pokuta prawo; w każdej kolumnie tier I → 2× tier II → tier III → Legendarna; na dole rząd `POKÓJ ── BUDOWLA ── STÓŁ ── BUDOWLA ── POKÓJ`.
-- Kolory pergaminu i tuszu: `00_styl_i_zasady.md` §2. Stany węzła: UNLOCKED (karta `bone`, pieczęć czerwona), AVAILABLE (narożniki, linia przerywana), UNDISCOVERED (kropki, `?`, `SCRAPS 1/2`), GOAL (pieczęć z klepsydrą, `GOAL 31/40`), LOCKED (szkic `flesh-dark`), SACRIFICE (podwójna ramka `void`+`scab`, czaszka), wybrany (narożniki `blood`). Podpisy 16 `void` na podkładce `bone-shade`.
-- Panel boczny `void-2`: podgląd ×3, nazwa, docelowy sprite Maszyny (`BUILDS`), koszt (brak `alarm`), cel z paskiem, strzępy, ofiara w ramce `scab`, przycisk z ceną w piasku, legenda stanów.
-
-**Nieaktualne względem kanonu:** rząd Warsztatu (Złomowisko, Kostnica, Kuźnia, Alembik jako schematy) – zastąpiony Zapleczem (S6); stany UNDISCOVERED / `SCRAPS` (strzępy z Kopert) – schematy nie pochodzą z Kopert (S1), zostaje ścieżka **cel → zakup** (S2); SACRIFICE / ofiara – Legendarne poza MVP (M14); nazwy Maszyn serii A na pergaminie – do podmiany na serię B; ikony 20×20 to szkice – DO NARYSOWANIA 12 rysunków tuszem. Zostaje: pergamin, 3 kolumny, GOAL/AVAILABLE/UNLOCKED/LOCKED, panel boczny, oferta demona 1 z 3 (S3) – osobne okno w tym stylu DO ZAPROJEKTOWANIA.
+- Układ: Wyrok lewo, Próba środek, Pokuta prawo; kolumny x 84/231/378 (tier II ±32), rzędy y 292 (I), 216 (II), 140 (III), 76 (Legendarna `???`); nagłówki rodzin y 38. Węzeł 58×58 (karta 54×54), rysunek 48×48 ×3. Linie tuszu szyną pod podpisem wyższego węzła.
+- Stany: BOUGHT (rysunek + pieczęć `blood`), AVAILABLE (narożniki, `BUY · 1:15`), GOAL (kropkowana ramka, pieczęć z klepsydrą, `???` albo sylwetka znanej Maszyny, `VERDICT 34/60`), LOCKED (kropkowany szkic), LEGENDARY (podwójna ramka, kłódka, panel `NOT IN THIS LIFE`), wybrany (narożniki `blood`). Bez legendy (dec. 17).
+- Górny pasek 96 px: `DRAFTING TABLE`, `TIME PAUSED · m:ss`, `MACHINES n / 12`, Krew, Dusze, Złom, 4 kryształy, `BACK`. Panel boczny 548 px: podgląd ×3, nazwa, BUILDS (Maszyna ×2), rodzina · tier · Gniazda, `SERIES n` / `SIN · …` / `CRYSTAL SLOT`, opis, koszt schematu (kryształ – wybór z zapasu), cel z paskiem (tier III + łup), przypomnienie D15, przycisk.
+- **W grze (M5 faza B):** `drafting_screen.tscn` (pełny ekran nad prawym panelem), `offer_screen.tscn` (okno oferty 1 z 3 na polu gry, wzór Drobnego Druku: 3 karty `schem_offer_card` ×2 z rysunkiem tuszem, `FREE · YOURS NOW` / `NO GOAL · PAY LATER` + cena, `PICK`, `REFUSE`, `REROLL · 3 YEARS` disabled do M9), `OfferButton` na dolnym pasku (`.bt-fpo`, `SCHEMATIC OFFER 0:20`). W systemie: `ScreenSchematicOffer` (Ekrany). Spec: `ekrany/drafting.md`.
+- Nieznana Maszyna (cel/zamknięty tier II+ bez `known`) – `???` zamiast nazwy (AC M5: po śmierci drzewko puste poza startową); makieta pokazuje nazwy zamkniętych – w grze obowiązuje AC.
 
 ## 15. Budowa (makieta pomocnicza → `ScreenBuildMachine`, M2)
 

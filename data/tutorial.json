@@ -1,5 +1,5 @@
 {
-  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu.",
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s.",
   "_schema": {
     "flag": "string",
     "key": "string",
@@ -7,7 +7,8 @@
     "delay_s": "number",
     "milestone": "M?",
     "match": null,
-    "target": null
+    "target": null,
+    "args": null
   },
   "entries": [
     {
@@ -193,6 +194,83 @@
       "event": "counter_restocked",
       "delay_s": 0,
       "milestone": "M4"
+    },
+    {
+      "flag": "FIRST_DRAFTING",
+      "key": "TUT_FIRST_DRAFTING",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "id": "drafting"
+      }
+    },
+    {
+      "flag": "FIRST_GOAL_MET",
+      "key": "TUT_FIRST_GOAL_MET",
+      "event": "schematic_goal_met",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "source": "progress"
+      }
+    },
+    {
+      "flag": "FIRST_SCHEMATIC_BOUGHT",
+      "key": "TUT_FIRST_SCHEMATIC_BOUGHT",
+      "event": "schematic_bought",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "source": "buy"
+      }
+    },
+    {
+      "flag": "FIRST_OFFER",
+      "key": "TUT_FIRST_OFFER",
+      "event": "schematic_offer_shown",
+      "delay_s": 0,
+      "milestone": "M5",
+      "args": {
+        "ttl": ["schematics.offer_ttl_s", "int"]
+      }
+    },
+    {
+      "flag": "FIRST_SERIES",
+      "key": "TUT_FIRST_SERIES",
+      "event": "machine_built",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "series": true
+      }
+    },
+    {
+      "flag": "FIRST_SIN_MATCH",
+      "key": "TUT_FIRST_SIN_MATCH",
+      "event": "victim_placed",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "sin_match": true
+      }
+    },
+    {
+      "flag": "FIRST_TIER3",
+      "key": "TUT_FIRST_TIER3",
+      "event": "schematic_bought",
+      "delay_s": 0,
+      "milestone": "M5",
+      "match": {
+        "tier": 3
+      }
+    },
+    {
+      "flag": "FIRST_BACKFIRE",
+      "key": "TUT_FIRST_BACKFIRE",
+      "event": "machine_backfired",
+      "delay_s": 0,
+      "milestone": "M5"
     }
   ]
 }

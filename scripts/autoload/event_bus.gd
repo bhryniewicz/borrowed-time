@@ -139,6 +139,28 @@ signal key_used(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal body_part_sacrificed(payload: Dictionary)
 
+# M5 – Stol kreslarski, oferta schematu, reguly szczegolne Maszyn (API.md §3)
+@warning_ignore("unused_signal")
+signal schematic_bought(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_goal_met(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_shown(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_picked(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_declined(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_expired(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_skipped(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal crystal_spent(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal machine_backfired(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal perk_option_chosen(payload: Dictionary)
+
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
 

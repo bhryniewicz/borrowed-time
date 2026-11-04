@@ -33,6 +33,9 @@ var machine_boosts: Array[Dictionary] = []
 var start_rooms: Dictionary = {}
 ## M4: pozycje Lady odblokowane efektem counter_item_unlock: item -> source.
 var unlocked_items: Dictionary = {}
+## M5: cele schematow spelnione na start (schematic_goal_met – Remembered Drawing): [{tier, family, source}];
+## family "" = wybor gracza (Meta.perk_choices) albo rodzina Maszyny startowej. Czyta SchematicSystem.start_life.
+var schematic_goals: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -189,6 +192,7 @@ func _chip_json(chip: Dictionary, source: StringName, until_tick: int, machine: 
 		"icon_id": str(chip.get("icon_id", "")), "kind": str(chip.get("kind", "good")), "machine": machine,
 		"permanent": until_tick <= 0,
 		"remaining_s": DB.balance.ticks_to_s(maxi(0, until_tick - Run.life_time_ticks)) if until_tick > 0 else 0.0,
+		"args": TextFmt.args(chip["label_args"]) if chip.get("label_args", null) is Dictionary else {},
 	}
 
 
@@ -307,12 +311,12 @@ func apply_effect(effect: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 		&"add_crystal", &"add_crystal_start", &"room_prebuilt", &"room_open_start", &"timed_stat_mod", \
-				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock":
+				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock", &"schematic_goal_met":
 			return _apply_m4(type, effect, source)
 	return false
 
 
-## Typy M4 (krysztaly, Zaplecze, Lada, zetony) – wydzielone z apply_effect.
+## Typy M4 (krysztaly, Zaplecze, Lada, zetony) i M5 (schematic_goal_met) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	match type:
 		&"add_crystal", &"add_crystal_start":
@@ -341,6 +345,11 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 			return Run.counter != null and Run.counter.add_ransom_level(source)
 		&"counter_item_unlock":
 			unlocked_items[StringName(str(effect.get("item", "")))] = source
+			return true
+		&"schematic_goal_met":
+			# M5: Remembered Drawing – czyta SchematicSystem.start_life.
+			schematic_goals.append({"tier": int(effect.get("tier", 0)), "family": str(effect.get("family", "")),
+				"source": String(source)})
 			return true
 	return false
 
@@ -401,6 +410,10 @@ func _remove_where(pred: Callable) -> int:
 			hooks.remove_at(i)
 			if not hooks.any(func(x: Dictionary) -> bool: return x["event"] == event):
 				_disconnect_event(event)
+			n += 1
+	for i in range(schematic_goals.size() - 1, -1, -1):
+		if pred.call(schematic_goals[i]):
+			schematic_goals.remove_at(i)
 			n += 1
 	for i in range(rescues.size() - 1, -1, -1):
 		if pred.call(rescues[i]):

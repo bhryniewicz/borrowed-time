@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"legendary_penance"
+family = &"penance"
+tier = 4
+requires = Array[StringName]([&"breath_chamber"])
+requires_any = 0
+goal = {
+"kind": "not_in_mvp"
+}
+offerable = false
+legendary = true
+pos = Vector2(4, 0)
+note = "M5 · zaślepka legendarnej Maszyny (poza MVP – POZA_MVP, mechaniki/09 §8): węzeł ??? zamknięty na szczycie gałęzi · ROBOCZE"

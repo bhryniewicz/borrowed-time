@@ -22,3 +22,8 @@ domyślny (pierwsza Maszyna albo `machine` z `open_build`) / brak środków (kos
 
 ## Brakujące API i grafika
 Brak. Złom tier II+ i schematy – M5 (zakładka schematów w tym oknie).
+
+## M5 (03.11.2026, faza B)
+- Lista tylko Maszyn z **kupionym schematem** (także tier I – od M5 każda Maszyna wymaga schematu; schematy kupuje się na Stole kreślarskim, `drafting.md`); do 12 pozycji w `ScrollContainer`, okno `clip_contents`.
+- Podgląd: plakietki `CYCLE`, `n SLOT(S)` (`UI_SLOTS_FMT`/`UI_SLOTS_PL_FMT`), `SERIES n`, `SIN · PRIDE` (`PanelTagSinMatch`), `CRYSTAL SLOT` (z `preview`: `series_size`, `sin`, `crystal_slots`); opis `tr(desc_key).format(preview.desc_args)` + reguła `TextFmt.text(def, "rule_key")` (Q-095), `n BUILT` (`preview.built`).
+- Koszt pełny: tier I waluta + piasek, tier II/III + Złom; `MISSING n SCRAP` = cena − Złom w zapasie (Q-104).

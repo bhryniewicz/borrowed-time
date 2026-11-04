@@ -4,6 +4,10 @@
 # M4: slot krysztalu (tier II+; tier I tylko w buildzie debug przy floor.debug_crystal_tier1), insert_crystal,
 # rozbiorka niszczy krysztal (crystal_destroyed), Kwarc w Wyroku (cycle_mult), Onyks w Pokucie (drugi cykl),
 # boosty Maszyny z EffectSystem (Szal: value ticków pracy na tick – akumulator, stoi w pauzie).
+# M5: Seria – Maszyna przyjmuje do series_size ofiar (occupied), cykl startuje przy komplecie albo po
+# machines.series_wait_s od pierwszej ofiary (niepelna grupa); czas pracy grupy = work_time × max(mult ofiar).
+# Budowa tylko z kupionym schematem (SchematicSystem; Maszyna bez definicji schematu – tier I wolny, fixture testow).
+# Slot krysztalu tylko tier II+ (floor.debug_crystal_tier1 false – Q-092c).
 # Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8, 04 §2.3–2.4. Instancja: Run.machines.
 class_name MachineSystem
 extends RefCounted
@@ -50,6 +54,10 @@ class MachineInst:
 	## M4: ofiary czekajace na drugi cykl (Onyks w Pokucie) – raz.
 	var repeat_victims: Array = []
 	var repeating: bool = false
+	## M5: Seria – ile tickow zostalo do startu z niepelna grupa (od pierwszej ofiary).
+	var series_wait_left_ticks: int = 0
+	var series_wait_total_ticks: int = 0
+	var series_size: int = 1
 
 	func to_json() -> Dictionary:
 		var vs: Array = []
@@ -64,7 +72,8 @@ class MachineInst:
 			"cooldown_left_s": DB.balance.ticks_to_s(cooldown_left_ticks),
 			"idle_s": DB.balance.ticks_to_s(idle_ticks), "idle_long": idle_long,
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
-			"repeating": repeating,
+			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
+			"series_wait_left_s": DB.balance.ticks_to_s(series_wait_left_ticks) if state == &"occupied" else 0.0,
 		}
 
 
@@ -101,6 +110,10 @@ func tick(_ticks: int = 1) -> void:
 				m.work_left_ticks -= step
 				if m.work_left_ticks <= 0:
 					_finish_cycle(m)
+			OCCUPIED:
+				m.series_wait_left_ticks -= 1
+				if m.series_wait_left_ticks <= 0 and not m.victims.is_empty():
+					_start_cycle(m)
 			COOLDOWN:
 				m.cooldown_left_ticks -= 1
 				if m.cooldown_left_ticks <= 0:
@@ -153,8 +166,10 @@ func can_build(def_id: StringName) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## M2: odblokowany jest tier I (schematy tier II+ – M5).
+## M5: odblokowana = schemat kupiony na Stole (D15). Maszyna bez definicji schematu (fixture) – tylko tier I.
 func is_unlocked(def: MachineDef) -> bool:
+	if Run.schematics != null and SchematicSystem.def_of(def.id) != null:
+		return Run.schematics.is_bought(def.id)
 	return def.tier == 1
 
 
@@ -184,6 +199,7 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	m.cells = place
 	m.is_free = free_build
 	m.built_tick = Run.life_time_ticks
+	m.series_size = def.series_size
 	floor_sys.occupy(place, m.id)
 	instances.append(m)
 	Run.slots_used += def.slot_size
@@ -192,7 +208,8 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	EventBus.emit(&"machine_built", {
 		"machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
 		"cells": place.duplicate(), "free": free_build, "cost": cost, "slots_used": Run.slots_used,
-		"slots_total": Run.slots_total,
+		"slots_total": Run.slots_total, "slot_size": def.slot_size, "series": def.series_size > 1,
+		"series_size": def.series_size,
 	})
 	return m
 
@@ -245,19 +262,28 @@ func get_inst(inst_id: int) -> MachineInst:
 	return null
 
 
+## Maszyny przyjmujace ofiare: idle albo occupied (Seria niepelna; M5).
 func idle_machines() -> Array[MachineInst]:
 	var out: Array[MachineInst] = []
 	for m in instances:
-		if m.state == IDLE and m.victims.size() < _series_size(m):
+		if (m.state == IDLE or m.state == OCCUPIED) and m.victims.size() < m.series_size:
 			out.append(m)
 	return out
 
 
 ## Czas pracy w tickach: work_time_s × ofiara.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>
 ## × krysztal cycle_mult (M4: Kwarc w Wyroku 0.6). Szal (boost) nie zmienia liczby ticków – przyspiesza ich uplyw.
-func work_ticks(m: MachineInst, v: VictimSystem.VictimInst) -> int:
+## v = null → Seria: max work_time_mult ofiar w Maszynie (M5).
+func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null) -> int:
 	var def := DB.machine(m.def_id) as MachineDef
-	var s := def.work_time_s * v.work_time_mult * effects.stat(&"machine_cycle_mult") \
+	var vm := 1.0
+	if v != null:
+		vm = v.work_time_mult
+	elif not m.victims.is_empty():
+		vm = 0.0
+		for x: VictimSystem.VictimInst in m.victims:
+			vm = maxf(vm, x.work_time_mult)
+	var s := def.work_time_s * vm * effects.stat(&"machine_cycle_mult") \
 		* effects.stat(StringName("machine_cycle_mult_%s" % m.family)) * crystal_value(m, &"cycle_mult", 1.0)
 	return maxi(1, DB.balance.s_to_ticks(s))
 
@@ -280,6 +306,7 @@ func crystal_slots(m: MachineInst) -> int:
 		return 0
 	if def.crystal_slots > 0:
 		return def.crystal_slots
+	# Q-092c (M5): domyslnie false – tylko narzedzie debug (--override=floor.debug_crystal_tier1=true).
 	if OS.is_debug_build() and bool(DB.balance.get_value("floor.debug_crystal_tier1", false)):
 		return 1
 	return 0
@@ -313,23 +340,40 @@ func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	return payload
 
 
-## Ofiara wchodzi: occupied -> od razu active (M2; Seria czeka na komplet – M5). Wycena przeliczana przy wejsciu.
+## Ofiara wchodzi (M5 Seria): gdy grupa niepelna – occupied i (przy pierwszej) odliczanie series_wait_s;
+## komplet → cykl. Wycena przeliczana przy wejsciu (GameAPI).
 func place_victim(m: MachineInst, v: VictimSystem.VictimInst, placed_by: StringName = PLACED_BY_PLAYER) -> void:
 	m.victims.append(v)
-	m.work_acc = 0.0
 	m.placed_by = placed_by
-	_set_state(m, OCCUPIED)
-	m.work_total_ticks = work_ticks(m, v)
-	m.work_left_ticks = m.work_total_ticks
 	m.idle_ticks = 0
 	m.idle_long = false
+	if m.victims.size() < m.series_size:
+		if m.victims.size() == 1:
+			m.series_wait_total_ticks = maxi(1, DB.balance.s_to_ticks(
+				float(DB.balance.get_value("machines.series_wait_s", 0.0))))
+			m.series_wait_left_ticks = m.series_wait_total_ticks
+		_set_state(m, OCCUPIED)
+		return
+	_start_cycle(m)
+
+
+## Start cyklu dla ofiar w Maszynie (komplet albo koniec oczekiwania Serii) -> machine_cycle_started.
+func _start_cycle(m: MachineInst) -> void:
+	var waited := m.series_wait_total_ticks - m.series_wait_left_ticks if m.state == OCCUPIED else 0
+	m.work_acc = 0.0
+	_set_state(m, OCCUPIED)
+	m.work_total_ticks = work_ticks(m)
+	m.work_left_ticks = m.work_total_ticks
+	m.series_wait_left_ticks = 0
 	_set_state(m, ACTIVE)
 	var ids: Array = []
 	for x: VictimSystem.VictimInst in m.victims:
 		ids.append(x.id)
 	EventBus.emit(&"machine_cycle_started", {
 		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "victims": ids,
-		"work_s": DB.balance.ticks_to_s(m.work_total_ticks), "placed_by": String(placed_by),
+		"work_s": DB.balance.ticks_to_s(m.work_total_ticks), "placed_by": String(m.placed_by),
+		"series_size": m.series_size, "filled": ids.size(), "full": ids.size() >= m.series_size,
+		"waited_s": DB.balance.ticks_to_s(maxi(0, waited)),
 	})
 
 
@@ -342,6 +386,13 @@ func to_json() -> Array:
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null and def.family == &"trial":
 			d["p_survive"] = resolver.trial_chance(m, null)
+			if def.special_rule == ResolveSystem.RULE_JAR:
+				d["p_backfire"] = resolver.jar_backfire_p(d["p_survive"])
+				d["p_die"] = ResolveSystem.die_p(d["p_survive"], d["p_backfire"])
+		if def != null:
+			d["slot_size"] = def.slot_size
+			d["rule"] = String(def.special_rule)
+			d["sin"] = String(def.sin_id)
 		d["crystal_slots"] = crystal_slots(m)
 		d["speed"] = effects.machine_speed(m.id)
 		out.append(d)
@@ -374,11 +425,9 @@ func _to_idle(m: MachineInst) -> void:
 		m.repeat_victims = []
 		m.repeating = true
 		_set_state(m, IDLE)
-		for i in again.size():
-			if i == again.size() - 1:
-				place_victim(m, again[i], PLACED_BY_CRYSTAL)
-			else:
-				m.victims.append(again[i])
+		m.victims = again
+		m.placed_by = PLACED_BY_CRYSTAL
+		_start_cycle(m)
 		return
 	m.idle_ticks = 0
 	m.idle_long = false
@@ -404,7 +453,3 @@ func _cooldown_ticks(m: MachineInst) -> int:
 func _idle_long_ticks() -> int:
 	return maxi(1, DB.balance.s_to_ticks(float(DB.balance.get_value("machines.idle_pulse_after_s", 0.0))))
 
-
-func _series_size(m: MachineInst) -> int:
-	var def := DB.machine(m.def_id) as MachineDef
-	return def.series_size if def != null else 1

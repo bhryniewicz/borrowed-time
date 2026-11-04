@@ -1,5 +1,5 @@
 {
-  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada).",
+  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count).",
   "_schema": {
     "id": "string",
     "section": "blood|souls|years",
@@ -14,7 +14,8 @@
     "limit": null,
     "offer": null,
     "target": null,
-    "chip": null
+    "chip": null,
+    "desc_args": null
   },
   "items": [
     {
@@ -35,7 +36,25 @@
       "name_key": "COUNTER_DISCOUNT_NAME",
       "desc_key": "COUNTER_DISCOUNT_DESC",
       "say_key": "COUNTER_DISCOUNT_SAY",
-      "icon_id": "counter_discount"
+      "icon_id": "counter_discount",
+      "desc_args": {
+        "sand": [
+          "counter.discount_sand_s",
+          "mmss"
+        ],
+        "pct": [
+          "counter.discount_pct",
+          "pct"
+        ],
+        "min": [
+          "counter.discount_min",
+          "int"
+        ],
+        "step": [
+          "counter.discount_step_pp",
+          "pct"
+        ]
+      }
     },
     {
       "id": "tribute",
@@ -56,7 +75,29 @@
       "name_key": "COUNTER_TRIBUTE_NAME",
       "desc_key": "COUNTER_TRIBUTE_DESC",
       "say_key": "COUNTER_TRIBUTE_SAY",
-      "icon_id": "counter_tribute"
+      "icon_id": "counter_tribute",
+      "desc_args": {
+        "years": [
+          "counter.tribute_years",
+          "int"
+        ],
+        "pct": [
+          "counter.tribute_pct",
+          "pct"
+        ],
+        "min": [
+          "counter.tribute_min",
+          "int"
+        ],
+        "step": [
+          "counter.tribute_step_pp",
+          "pct"
+        ],
+        "max": [
+          "counter.tribute_max",
+          "int"
+        ]
+      }
     },
     {
       "id": "frenzy",
@@ -83,7 +124,17 @@
       "name_key": "COUNTER_FRENZY_NAME",
       "desc_key": "COUNTER_FRENZY_DESC",
       "say_key": "COUNTER_FRENZY_SAY",
-      "icon_id": "counter_frenzy"
+      "icon_id": "counter_frenzy",
+      "desc_args": {
+        "boost": [
+          "counter.frenzy_mult",
+          "over_pct"
+        ],
+        "s": [
+          "counter.frenzy_s",
+          "mmss"
+        ]
+      }
     },
     {
       "id": "quartz",
@@ -103,7 +154,21 @@
       "name_key": "COUNTER_QUARTZ_NAME",
       "desc_key": "COUNTER_QUARTZ_DESC",
       "say_key": "COUNTER_QUARTZ_SAY",
-      "icon_id": "counter_quartz"
+      "icon_id": "counter_quartz",
+      "desc_args": {
+        "count": [
+          "@effect.count",
+          "int"
+        ],
+        "n": [
+          "counter.offer_quartz",
+          "int"
+        ],
+        "s": [
+          "counter.restock_s",
+          "mmss"
+        ]
+      }
     },
     {
       "id": "hire_executioner",
@@ -122,7 +187,17 @@
       "name_key": "COUNTER_HIRE_EXECUTIONER_NAME",
       "desc_key": "COUNTER_HIRE_EXECUTIONER_DESC",
       "say_key": "COUNTER_HIRE_EXECUTIONER_SAY",
-      "icon_id": "counter_hire_executioner"
+      "icon_id": "counter_hire_executioner",
+      "desc_args": {
+        "cost": [
+          "counter.hire_cost",
+          "int"
+        ],
+        "mult": [
+          "counter.hire_growth",
+          "mult"
+        ]
+      }
     },
     {
       "id": "ransom",
@@ -139,7 +214,21 @@
       "name_key": "COUNTER_RANSOM_NAME",
       "desc_key": "COUNTER_RANSOM_DESC",
       "say_key": "COUNTER_RANSOM_SAY",
-      "icon_id": "counter_ransom"
+      "icon_id": "counter_ransom",
+      "desc_args": {
+        "step": [
+          "counter.ransom_step",
+          "pct"
+        ],
+        "prices": [
+          "counter.ransom_prices",
+          "list"
+        ],
+        "cap": [
+          "counter.ransom_cap",
+          "pct"
+        ]
+      }
     },
     {
       "id": "grace",
@@ -166,7 +255,21 @@
       "name_key": "COUNTER_GRACE_NAME",
       "desc_key": "COUNTER_GRACE_DESC",
       "say_key": "COUNTER_GRACE_SAY",
-      "icon_id": "counter_grace"
+      "icon_id": "counter_grace",
+      "desc_args": {
+        "pts": [
+          "counter.grace_pts",
+          "int"
+        ],
+        "s": [
+          "counter.grace_s",
+          "mmss"
+        ],
+        "cap": [
+          "resolve.trial_survive_cap",
+          "pct"
+        ]
+      }
     },
     {
       "id": "garnet",
@@ -186,7 +289,21 @@
       "name_key": "COUNTER_GARNET_NAME",
       "desc_key": "COUNTER_GARNET_DESC",
       "say_key": "COUNTER_GARNET_SAY",
-      "icon_id": "counter_garnet"
+      "icon_id": "counter_garnet",
+      "desc_args": {
+        "count": [
+          "@effect.count",
+          "int"
+        ],
+        "n": [
+          "counter.offer_garnet",
+          "int"
+        ],
+        "s": [
+          "counter.restock_s",
+          "mmss"
+        ]
+      }
     },
     {
       "id": "hire_confessor",
@@ -205,7 +322,17 @@
       "name_key": "COUNTER_HIRE_CONFESSOR_NAME",
       "desc_key": "COUNTER_HIRE_CONFESSOR_DESC",
       "say_key": "COUNTER_HIRE_CONFESSOR_SAY",
-      "icon_id": "counter_hire_confessor"
+      "icon_id": "counter_hire_confessor",
+      "desc_args": {
+        "cost": [
+          "counter.hire_cost",
+          "int"
+        ],
+        "mult": [
+          "counter.hire_growth",
+          "mult"
+        ]
+      }
     },
     {
       "id": "seal",
@@ -257,7 +384,13 @@
       "name_key": "COUNTER_LAST_CHANCE_NAME",
       "desc_key": "COUNTER_LAST_CHANCE_DESC",
       "say_key": "COUNTER_LAST_CHANCE_SAY",
-      "icon_id": "counter_last_chance"
+      "icon_id": "counter_last_chance",
+      "desc_args": {
+        "sand": [
+          "hourglass.last_chance_sand_s",
+          "mmss"
+        ]
+      }
     }
   ]
 }

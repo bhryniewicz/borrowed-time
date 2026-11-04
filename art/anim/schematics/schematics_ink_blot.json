@@ -1,0 +1,90 @@
+{
+  "id": "schematics_ink_blot",
+  "character": "schematics",
+  "animation": "ink_blot",
+  "out": "assets/anim/schematics/schematics_ink_blot.png",
+  "fps": 12,
+  "loop": false,
+  "durations": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "split": null,
+  "preview_scale": 8,
+  "title": "Tusz · rozlewanie",
+  "note": "Zakup schematu: kropla tuszu void rozlewa się po pergaminie od środka (elipsa), w 5. klatce dochodzą odpryski; klatka 5 = sprite schem_ink_blot (13×9, ×3) – zostaje na węźle. 6 kl. · 12 fps · po 2 tiki (1 s), bez pętli. Ogranicz ruch = klatka końcowa (kleks).",
+  "frames": [
+    [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".....V.......",
+      ".............",
+      ".............",
+      ".............",
+      "............."
+    ],
+    [
+      ".............",
+      ".............",
+      ".............",
+      "....VVV......",
+      "...VVVVV.....",
+      "....VVV......",
+      ".............",
+      ".............",
+      "............."
+    ],
+    [
+      ".............",
+      ".............",
+      "...VVVVV.....",
+      "..VVVVVVV....",
+      "..VVVVVVV....",
+      "..VVVVVVV....",
+      "...VVVVV.....",
+      ".............",
+      "............."
+    ],
+    [
+      ".............",
+      "...VVVV......",
+      ".VVVVVVV.....",
+      ".VVVVVVVVV...",
+      ".VVVVVVVVV...",
+      "..VVVVVVVV...",
+      "...VVVVVV....",
+      "....VV.V.....",
+      "............."
+    ],
+    [
+      "....VV.......",
+      "..VVVVV...V..",
+      ".VVVVVVV.....",
+      "VVVVVVVVVV...",
+      ".VVVVVVVVVV..",
+      "..VVVVVVVV...",
+      "V..VVVVVV..V.",
+      "....VV.VV....",
+      ".........V..."
+    ],
+    [
+      "....VV.......",
+      "..VVVVV...V..",
+      ".VVVVVVV.....",
+      "VVVVVVVVVV...",
+      ".VVVVVVVVVV..",
+      "..VVVVVVVV...",
+      "V..VVVVVV..V.",
+      "....VV.VV....",
+      ".........V..."
+    ]
+  ]
+}

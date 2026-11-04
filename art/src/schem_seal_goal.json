@@ -1,0 +1,26 @@
+{
+ "id": "schem_seal_goal",
+ "out": "assets/sprites/schematics/schem_seal_goal.png",
+ "note": "pieczęć celu (klepsydra `bone-shade` na `void`, obręcz `scab`) – węzeł GOAL, środek dolnej krawędzi (×3) (M5, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "V": "void",
+  "b": "bone-shade"
+ },
+ "frames": [
+  [
+   "...VVVVV...",
+   "..VDVVVVDV.",
+   ".VDbbbbbVDV",
+   "VDVVbbbVVVD",
+   "VDVVVbVVVVD",
+   "VDVVVbVVVVD",
+   "VDVVbVbVVVD",
+   "VDVbbbbbVVD",
+   ".VDVVVVVVD.",
+   "..VDDDDDDV.",
+   "...VVVVV..."
+  ]
+ ]
+}

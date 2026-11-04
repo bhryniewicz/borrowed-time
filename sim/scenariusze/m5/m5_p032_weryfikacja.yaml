@@ -1,0 +1,22 @@
+# M5 · weryfikacja P-032 (schemat tier I bez piasku: `schematics.cost.tier1.sand_s` 30 → 0) na nowych seedach (5000–5019)
+# i wartość pośrednia 10. Pierwszy pomiar: m5-zycie1 (seedy 3000–3019): duszny 145 → 181, krwawy 210 → 245,
+# pol-na-pol 155 → 231, proba 248 bez zmian (Skrzynia startowa). D7 life_1_s 180–240.
+nazwa: m5-p032-weryfikacja
+hipoteza: "Tier I bez piasku przywraca życie 1 do D7 (180–240 s) dla botów, które budują Maszynę tier I"
+kryterium: "mediana life_length_s ∈ [180, 245] dla krwawego, dusznego, pol-na-pol; bez nowych alarmów"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: t1-piasek-10, schematics.cost.tier1.sand_s: 10}
+  - {_etykieta: t1-piasek-0, schematics.cost.tier1.sand_s: 0}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, ostrozny]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [5000, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019]
+zycia_na_sesje: 1
+metryki: [life_length_s, schematic_sand_s, build_sand_s, blood_total, souls_total, sand_bought_s, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

@@ -1,0 +1,26 @@
+# M5 · P-024 / D66c – Złom na starcie 0 vs 6 teraz, gdy tier II kosztuje Złom (schemat 3 + sztuka 3–6). Konto-srednie
+# bez Scrap Stash (perk = +6 na start), „życie D7” (start_sand 400). Z Złomowiskiem (bot buduje przy 10 ofiarach rodziny)
+# i bez niego.
+nazwa: m5-zlom-start
+hipoteza: "Złom na starcie 6 pozwala kupić pierwszy tier II bez Złomowiska (60 Krwi + 15 Dusz) i nie zmienia czasu tier II, gdy Złomowisko stoi – zostaje 0 (D66c), bo Złomowisko i tak nadąża"
+kryterium: "scrap_wait_share ≤ 0,25; tier2_built (bez Złomowiska) przy 0 vs 6"
+typ: ab
+perki:
+  - [sand_reserve, longer_queue, fifth_slot, slow_grains, ripe_sinners, borrowed_minute, quartz_seed, richer_damned, deep_reserve, careful_hands, clockwork_heart]
+warianty:
+  - {_etykieta: start-0-zlomowisko, hourglass.start_sand: 400}
+  - {_etykieta: start-6-zlomowisko, hourglass.start_sand: 400, run.scrap_start: 6}
+  - {_etykieta: start-0-bez-zlomowiska, hourglass.start_sand: 400, bot.economy_patch: {scrapyard_at_victims: 100000}}
+  - {_etykieta: start-6-bez-zlomowiska, hourglass.start_sand: 400, run.scrap_start: 6, bot.economy_patch: {scrapyard_at_victims: 100000}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011]
+zycia_na_sesje: 1
+metryki: [life_length_s, tier2_built, tier2_built_at_s, tier2_bought_buy, scrap_wait_s, scrap_wait_share, scrap_produced,
+          scrapyard_built_at_s, blood_total, tier23_sand_s, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

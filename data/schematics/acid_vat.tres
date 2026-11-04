@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"acid_vat"
+machine_id = &"acid_vat"
+family = &"verdict"
+tier = 2
+requires = Array[StringName]([&"sand_cage"])
+requires_any = 0
+goal = {
+"kind": "family_victims",
+"victims": "schematics.goal_tier2_victims"
+}
+cost = {
+"currency": "schematics.cost.tier2_series.currency",
+"other_pct": "schematics.cost.tier2_series.other_pct",
+"sand_s": "schematics.cost.tier2_series.sand_s",
+"scrap": "schematics.cost.tier2_series.scrap",
+"crystals": "schematics.cost.tier2_series.crystals"
+}
+offerable = true
+pos = Vector2(2, 2)
+silhouette_id = &"silhouette_acid_vat"
+note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier2_series, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"
