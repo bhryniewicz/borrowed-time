@@ -1,21 +1,20 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – regresja M6 (2026-11-04, m0–m6 zielone, punkt m6-ocaleni), wnioski M6 (pomocnicy skracają życie, Chór bez wpływu), polityki helpers botów, pułapki sim_run
+description: Stan silnika Analityka – końcowa regresja M7 na danych D83 (2026-11-05, m0–m7 zielone, punkt m7-trofea-final), P-051/P-052 wdrożone, pułapki sim_run
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
 
-- **Ostatnia regresja: 2026-11-04, M6** (b5bbfb0 + niezacommitowany M6, gałąź m06-ocaleni): m0–m6 zielone, punkt `m6-ocaleni` w `stan_silnika.json`. m2/m3 grają z `parametry_bota: {economy: {}, helpers: {}}` – domyślna polityka (rekrutacja Kata −0:15) dawała fałszywy ALARM krwawego 155–177 s.
-- Otwarte propozycje (D83 – Reżyser): P-038 Chapel Key bez limitu (×1,42–1,65 konto średnie), P-039 ścieżka duszna – D80 do M9, P-040 trial_points zostaje 10, P-041 pomocnik skraca życie (pomiar `nowicjusz` M12), poparcie P-037 A. Q-129 (BotBase.helper_step czyta Run wprost), Q-130. Starsze: P-036/D88 Warsztat ≥ 0:15, Q-113 krzywa życia < D7, Q-118 e (ceny Stołu po M8).
-- **Wnioski M6:** decyzja Chór/Alembik/auto nie zmienia życia (±1%) – Dusze bez ujścia w czas poza Okupem (C6 min=max, nie da się nadpisać); pomocnik skraca życie (Kat −1…−6%, Spowiednik −12…−21%) – bierze ofiary wg swoich Wag i zabiera je lepszym Maszynom; dźwignie utrzymanie 3→1 i fetch 2→1 nie pomagają. Pomocnik opłaca się tylko przy „nieobecnym graczu” (`attention_s` 10: +12%). Dłoń z Kaplicy przy późnym oddaniu nic nie kosztuje.
-- Silnik M6: `bot_automation.gd` + `automation.json`; w `bot_strategy.gd`: `helpers.assign: best` + `assign_families`, `helpers.leave` (none/fetch/all), `attention_s`, `helpers_patch`. Polityki w `sim/boty/*.json` → `helpers`. Proba = pusta polityka (auto-trasa).
-- „Życie D7” = konto-srednie + `hourglass.start_sand` 400 (stat max 600 – wyżej przycina!) → 10–13 min; do pomiarów, dopóki krzywa życia < D7.
-- Pułapki: inne sesje zmieniają `data/` w trakcie → alarm „PLIKI data/ ZMIENIŁY SIĘ” = środowisko, powtórzyć; uśpienie/obciążenie Maca wydłuża przebiegi ×5 (m6-perki 2385 s) – zawsze `caffeinate -i`, długie w tle; nazwy meta z długich list perków – hash w `sim_run.py`; `kontrole` z `wymagana: false` i tak alarmują poza zakresem (false tylko dla None) – progi balansu, które mają tylko ostrzegać, dawać jako pule z filtrem `bot`; pula bez danych dla bota = ALARM „za mało danych” (filtrować boty).
-- Pułapki stare: ten sam seed = te same rzuty u każdego bota (A/B na tych samych seedach nie są niezależne); zaokrąglenie do 5 kwantuje mnożniki; nadpisania poza min/max → `summary.clamped`; po edycji `bot_strategy.gd` – `harness.py gd` i `harness.py testy` (osobno).
-- **Do końca MVP tylko podsumowania** (D76): `sim_run.py` kasuje dzienniki; analiza krzywych → `--zachowaj-dzienniki`; pojedyncze diagnozy – godot ręcznie z `--log-events` do scratchpada.
-- Otwarte na później: M7 – Trofea (powieś/spal), Kat +10 pkt Trofeum, +1 Blizna z Onyksu/Opalu (D6b), fala 3 + okno 8; M8 – ceny Stołu, Cheaper Ink, Warsztat (Q-118 e); M9 – wzór Blizn z Latami, P-039 ponownie; M12 – P-041 botem `nowicjusz`.
+- **Ostatnia regresja: 2026-11-05, M7 końcowa** (D83: P-051 A Kwarc w C3, P-052 B Piec 10 s / Zegar 15 s; 3ab6383 + niezacommitowany M7, gałąź m07-trofea-rzadcy): m0–m7 zielone bez izolacji (`sim/wyniki/2026-11-05-*`, `2026-11-04-6-m5-schematy`, `2026-11-04-7-m7-trofea`, `2026-11-05-m7-final-tlum`). Punkt `m7-trofea-final` w `stan_silnika.json`. Progi m7 bez zmian: życie 1 150–330, D7 480–900, `PIEC PONAD LIMIT C3` capped_share ≥ 0,3 (proba min 0,52 przy 10 s).
+- Izolacja Pieca w m2–m6 zdjęta (od P-050). Nowy scenariusz `m7/m7_final_tlum` (Tłum 4, seedy 1–16) – resztka do 20:00 zamknięta (0/32).
+- Fakt nieoczywisty: Trofeum rodzi się z zabójstwa, które już zajęło ≥ 1 s limitu C3 → przy burn ≥ 14 s każde spalenie ucięte; przy 10 s krwawy/automation dalej 0% pełnych (limit zapychają zabójstwa). Kwarc i Piec dzielą limit → koszt dusznego łącznie (−4…−7% D7) > suma A/B osobno.
+- **Otwarte:** P-045 (Lata krwawy ~9/min, M9), P-047 B (Sito, M9), P-042, Q-131, Q-133, Q-134, Q-141. Obserwacja: życie 1 proba 281 > 240, automation 176 < 180.
+- „Życie D7” = konto-srednie + `hourglass.start_sand` 400.
+- Pułapki: **ten sam seed = te same rzuty u każdego bota i wariantu** – pule po botach to jedna próba; bot id w runnerze po angielsku (`--bot=bloody`); `timeout` nie istnieje na macOS; xargs psuje JSON w BT_BOT_PARAMS; zmiany w `bot_strategy.gd`/profilach w trakcie biegu wpływają na kolejne procesy; brak `--nadpisz` → wyniki `<data>-<n>-<nazwa>` (data ze startu – przez północ zostaje stara); zawsze `caffeinate -i`; 2 łańcuchy × `--jobs 7`: cała regresja m0–m7 ≈ 45 min (m7 192 przebiegi ≈ 20 min, m6 ≈ 14, m3 ≈ 8); `sim_run` wypisuje dopiero na końcu – czekać pętlą `until grep` (foreground ≤ 10 min na wywołanie); `stan_silnika.json` zapisywać z indent 2.
+- **Do końca MVP tylko podsumowania** (D76): `sim_run.py` kasuje dzienniki; diagnozy – godot ręcznie z `--log-events` do scratchpada.
+- STAN.md: agenci nie dopisują (Q-010) – linię podaję Reżyserowi w raporcie.
 
 **Why:** kamień nie jest zamknięty bez regresji Analityka; silnik rośnie z każdym kamieniem.
-**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; zmiana → regresja m0–m6 (ok. 20 min w tle) i rozwój silnika dla nowego kamienia.
+**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; zmiana → regresja m0–m7 w tle (2 łańcuchy) i rozwój silnika (M8: Koperty, bot hazardzista).

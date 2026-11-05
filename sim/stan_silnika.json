@@ -1,5 +1,5 @@
 {
-  "milestone": "M6",
+  "milestone": "M7",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -73,10 +73,13 @@
     "choir_income_total",
     "choir_max_members",
     "choir_souls_share",
+    "choir_special_income",
     "chute_full_s",
     "chute_full_share",
     "counter_spend_by_item",
     "counter_uses_by_item",
+    "crowd_first_s",
+    "crowd_level_at_death",
     "crystal_to_schematic_ratio",
     "crystals_gained",
     "crystals_inserted_by_kind",
@@ -87,19 +90,33 @@
     "events_total",
     "executioner_bonus_blood",
     "family_share",
+    "first_purchase_life",
+    "free_envelopes",
     "goal_met_share",
     "helper_alive_s",
     "helper_fetch_failed",
     "helper_has",
     "helper_placed_victims",
+    "helper_took_rare",
     "helper_waiting_s",
     "helper_waiting_share",
     "helpers_count_avg",
     "helpers_max",
     "helpers_placed",
     "hires",
+    "hook_blood_spent",
+    "hooks_blood_est",
+    "hooks_bonus_avg",
+    "hooks_bonus_end",
+    "hooks_bought",
+    "hooks_end",
+    "hooks_hung_end",
     "idle_share",
     "income_per_machine_min",
+    "innocent_arrived",
+    "innocent_kill_vs_spare",
+    "innocent_killed",
+    "innocent_spared",
     "jar_backfires",
     "jar_trials",
     "key_target_share",
@@ -111,6 +128,8 @@
     "life_length_ticks",
     "life_time_s",
     "life_vs_start_sand_s",
+    "lives_ok",
+    "lives_without_purchase",
     "loot_by_def",
     "loot_by_family",
     "loot_per_min",
@@ -120,6 +139,11 @@
     "machine_share_by_id",
     "machines_built",
     "machines_built_by_def",
+    "marked_gap_max",
+    "marked_kill_vs_spare",
+    "marked_outcome_n",
+    "marked_regular",
+    "marked_total",
     "nothing_rate",
     "offer_built_share",
     "offer_family_bias",
@@ -132,20 +156,26 @@
     "perk_sand_s",
     "perks_after",
     "perks_bought_per_life",
+    "perks_final",
     "perks_owned_start",
     "placed_by_player",
+    "power_jump",
     "ransom_level_at_death",
     "ransom_saved_s",
+    "rare_victims",
+    "rare_victims_total",
     "recruit_first_s",
     "recruit_sand_s",
     "recruits",
     "rescues_per_life",
+    "rosary_used",
     "rule_outcomes",
     "sacrifice_sand_s",
     "sacrifices_used",
     "sand_added_by_source",
     "sand_bought_s",
     "sand_changed_per_s",
+    "sand_net_rate_180s_flow",
     "sand_net_rate_60s",
     "sand_net_rate_60s_flow",
     "sand_removed_by_source",
@@ -154,6 +184,7 @@
     "scars_left",
     "scars_per_life",
     "scars_per_min",
+    "scars_sum",
     "scars_time",
     "schematic_goal_met_s",
     "schematic_sand_s",
@@ -168,11 +199,18 @@
     "series_fill_rate",
     "series_size_avg",
     "series_wait_avg_s",
+    "sieve_first_s",
+    "sieve_level_at_death",
     "sin_match_rate",
     "souls_per_min",
     "souls_total",
     "souls_unspent_share",
     "spared",
+    "special_arrived",
+    "special_kill_vs_spare",
+    "special_killed",
+    "special_spared",
+    "specials_in_choir",
     "start_sand_s",
     "streak_breaks",
     "streak_cap_share",
@@ -203,6 +241,7 @@
     "tier3_goal_met_at_s",
     "time_bought_s",
     "time_bought_share",
+    "tray_overflow_share",
     "trial_count",
     "trial_n_confessor",
     "trial_n_executioner",
@@ -218,28 +257,52 @@
     "trial_survive_rate",
     "trial_survived",
     "trophies",
+    "trophies_auto_burnt",
+    "trophies_burnt",
+    "trophies_by_kind",
+    "trophies_hung",
+    "trophies_total",
+    "trophy_auto_burnt_share",
+    "trophy_choice_n",
+    "trophy_choice_share",
+    "trophy_hang_vs_burn",
+    "trophy_sand_s",
+    "trophy_special_scars",
+    "tutorial_flags_seen",
+    "tutorial_repeats",
     "unpaid_s",
     "upkeep_blood",
     "upkeep_paid_blood",
     "upkeep_sand_s",
+    "usurer_cap_hits",
+    "value_mult_effective",
     "victim_wait_s_mean",
     "victims_arrived",
     "victims_per_min",
+    "victims_per_min_by_crowd",
     "victims_processed",
+    "victims_rolled",
     "waves_fallen",
     "weight_count",
     "workshop_sand_saved_s",
     "workshop_schematic_saved_s",
     "wrong_currency_count",
     "wrong_currency_share",
-    "first_purchase_life",
-    "lives_ok",
-    "lives_without_purchase",
-    "perks_final",
-    "power_jump",
-    "scars_sum",
-    "tutorial_flags_seen",
-    "tutorial_repeats"
+    "years_by_source",
+    "years_collected",
+    "years_from_marked",
+    "years_lost_streams",
+    "years_per_min",
+    "years_source_share",
+    "trophy_sand_requested_s",
+    "trophy_sand_capped_s",
+    "trophy_sand_capped_share",
+    "trophy_burn_capped_n",
+    "trophy_burn_capped_share",
+    "kill_bonus_capped_by_source",
+    "kill_bonus_capped_s_by_source",
+    "c3_sand_by_source",
+    "quartz_sand_s"
   ],
   "regression": [
     "sim/scenariusze/regresja/m0_pusty.yaml",
@@ -249,22 +312,25 @@
     "sim/scenariusze/regresja/m3_profile.yaml",
     "sim/scenariusze/regresja/m4_lada.yaml",
     "sim/scenariusze/regresja/m5_schematy.yaml",
-    "sim/scenariusze/regresja/m6_ocaleni.yaml"
+    "sim/scenariusze/regresja/m6_ocaleni.yaml",
+    "sim/scenariusze/regresja/m7_trofea.yaml"
   ],
   "last_regression": {
-    "date": "2026-11-04",
-    "commit": "b5bbfb0 + niezacommitowany M6 (gałąź m06-ocaleni)",
+    "date": "2026-11-05",
+    "commit": "3ab6383 + niezacommitowany M7 po D83 (P-051 A: crystals.quartz_penance_capped true; P-052 B: trophies.burn_sand_s 10, trophies.special.clock_sand_s 15; gałąź m07-trofea-rzadcy)",
     "result": [
-      "sim/wyniki/2026-11-04-m0-pusty/",
-      "sim/wyniki/2026-11-04-m1-klepsydra/",
-      "sim/wyniki/2026-11-04-m2-posadzka/",
-      "sim/wyniki/2026-11-04-m3-blizny/",
-      "sim/wyniki/2026-11-04-m3-profile-pozne/",
-      "sim/wyniki/2026-11-04-m4-lada/",
-      "sim/wyniki/2026-11-04-m5-schematy/",
-      "sim/wyniki/2026-11-04-m6-ocaleni/"
+      "sim/wyniki/2026-11-05-m0-pusty/",
+      "sim/wyniki/2026-11-05-m1-klepsydra/",
+      "sim/wyniki/2026-11-05-m2-posadzka/",
+      "sim/wyniki/2026-11-05-m3-blizny/",
+      "sim/wyniki/2026-11-05-m3-profile-pozne/",
+      "sim/wyniki/2026-11-05-m4-lada/",
+      "sim/wyniki/2026-11-04-6-m5-schematy/",
+      "sim/wyniki/2026-11-05-m6-ocaleni/",
+      "sim/wyniki/2026-11-04-7-m7-trofea/",
+      "sim/wyniki/2026-11-05-m7-final-tlum/"
     ],
-    "verdict": "PRZECHODZI (m0–m6); m2/m3 z parametry_bota {economy: {}, helpers: {}}"
+    "verdict": "PRZECHODZI (m0–m7, 0 alarmów, bez izolacji, 707 przebiegów regresji + 32 Tłum; determinizm m0/m1/m5 par OK). m0–m4, m3-profile: 0 różnic vs -6-; m5 D7 duszny −6,7%, pol-na-pol −1,9%; m6 D7 duszny −4,0%; m7: życie 1 bez zmian poza dusznym −2,2%, D7 duszny −4,4%, pol-na-pol −1,6%, reszta ≤ 0,1%. Progi m7 bez zmian (150–330 / 480–900 / capped_share ≥ 0,3 – proba min 0,52)."
   },
   "baseline": {
     "m0-pusty": {
@@ -1005,6 +1071,420 @@
         "third_hand": "-12%",
         "pact_of_the_flock": "-10…-16%"
       }
+    },
+    "m7-trofea": {
+      "seeds": "1–4 (regresja), 1–8 / 5–10 (pomiary)",
+      "piec_20s": {
+        "life_nowe_s": {
+          "krwawy": 352.5,
+          "duszny": 242.0,
+          "pol-na-pol": 235.6,
+          "proba": 429.5,
+          "automation": 175.6
+        },
+        "life_d7_s": {
+          "krwawy": 1200,
+          "duszny": 750,
+          "pol-na-pol": 712,
+          "proba": 996,
+          "automation": 848
+        },
+        "life_konto_srednie_s": {
+          "krwawy": 1200,
+          "duszny": 446,
+          "pol-na-pol": 490,
+          "proba": 839,
+          "automation": 523
+        }
+      },
+      "bez_pieca_d7_s": {
+        "krwawy": 615,
+        "duszny": 706,
+        "pol-na-pol": 721,
+        "proba": 659,
+        "automation": 664
+      },
+      "piec_sweep_d7_s": {
+        "20": {
+          "krwawy": 1200,
+          "duszny": 643,
+          "pol-na-pol": 714,
+          "proba": 1064
+        },
+        "15": {
+          "krwawy": 1200,
+          "duszny": 634,
+          "proba": 885
+        },
+        "10": {
+          "krwawy": 1000,
+          "duszny": 626,
+          "pol-na-pol": 714,
+          "proba": 780
+        },
+        "5": {
+          "krwawy": 817,
+          "duszny": 622,
+          "pol-na-pol": 714,
+          "proba": 726
+        },
+        "0": {
+          "krwawy": 675,
+          "duszny": 618,
+          "pol-na-pol": 714,
+          "proba": 661
+        }
+      },
+      "rare_share": "0,044–0,050 (bez Sita)",
+      "marked_share": {
+        "6_1": 0.116,
+        "2_1": 0.091,
+        "4_05": 0.082,
+        "regresja_seedy_1_4": 0.129
+      },
+      "years_per_min_d7": {
+        "krwawy": "5,6–14",
+        "proba": 6.1,
+        "automation": 7.0,
+        "pol-na-pol": "2,4–3,0",
+        "duszny": "0,8–1,5"
+      },
+      "trophy_special_scars_krwawy_d7": "13 z 56 Blizn (+33% vs bez źródła)",
+      "hooks_piec10_d7": {
+        "krwawy": {
+          "a": 874,
+          "b": 924,
+          "c": 884,
+          "d": 975,
+          "e": 1030
+        },
+        "pol-na-pol": {
+          "a": 720,
+          "b": 770,
+          "c": 729,
+          "d": 770,
+          "e": 729
+        }
+      },
+      "crowd_vs_sieve_pol_piec10_d7": {
+        "nic": 720,
+        "sito": 712,
+        "tlum": 1200,
+        "oba": 781
+      },
+      "crowd4_krwawy_piec10": {
+        "chute_full_2kat": 0.3,
+        "chute_full_bez": 0.38,
+        "loot_min_2kat": 1028,
+        "loot_min_bez": 595
+      },
+      "bonus_model": "addytywny = kod M2–M6; mnożny: Krew +26…+35% krwawy/automation, życie ±6%"
+    },
+    "m7-trofea-po-d83": {
+      "seeds": "1–4 (regresja), 1–8 / 5–10 / 9–24 (pomiary)",
+      "piec_5s_life_nowe_s": {
+        "krwawy": 258.5,
+        "duszny": 193.2,
+        "pol-na-pol": 235.6,
+        "proba": 294.4,
+        "automation": 175.6
+      },
+      "piec_5s_life_d7_s": {
+        "krwawy": 824.8,
+        "duszny": 653.0,
+        "pol-na-pol": 712.1,
+        "proba": 772.7,
+        "automation": 626.1
+      },
+      "piec_5s_life_konto_srednie_s": {
+        "krwawy": 544.2,
+        "duszny": 417.7,
+        "pol-na-pol": 490.4,
+        "proba": 421.0,
+        "automation": 472.5
+      },
+      "piec_sweep_d7_s_seedy_5_10": {
+        "b5": {
+          "krwawy": 826,
+          "duszny": 623,
+          "pol-na-pol": 714,
+          "proba": 726
+        },
+        "b5cap": {
+          "krwawy": 649,
+          "duszny": 623,
+          "pol-na-pol": 714,
+          "proba": 708
+        },
+        "a10cap": {
+          "krwawy": 649,
+          "duszny": 626,
+          "pol-na-pol": 714,
+          "proba": 719
+        },
+        "a20cap": {
+          "krwawy": 649,
+          "duszny": 628,
+          "pol-na-pol": 714,
+          "proba": 720
+        }
+      },
+      "piec_nowe_life1_s": {
+        "b5": {
+          "krwawy": 256,
+          "duszny": 192,
+          "pol-na-pol": 231,
+          "proba": 281,
+          "automation": 183
+        },
+        "a20cap": {
+          "krwawy": 232,
+          "duszny": 209,
+          "pol-na-pol": 231,
+          "proba": 273,
+          "automation": 180
+        }
+      },
+      "stres_proba_d7_s": {
+        "b5": {
+          "pal": 669,
+          "pal_tlum": 592,
+          "pal_tlum_kat": 589,
+          "okno60_max": 0.63
+        },
+        "a20cap": {
+          "pal": 763,
+          "pal_tlum": 483,
+          "pal_tlum_kat": 472,
+          "okno60_max": -0.26
+        }
+      },
+      "crowd_vs_sieve_pol_d7_s": {
+        "b5": {
+          "nic": 718,
+          "sito": 712,
+          "tlum": 1006,
+          "oba": 687,
+          "tlum_do_20min": "2/8",
+          "okno180_max": 0.11
+        },
+        "a20cap": {
+          "nic": 720,
+          "sito": 712,
+          "tlum": 735,
+          "oba": 602,
+          "tlum_do_20min": "1/8 (Kwarc)",
+          "okno180_max": -0.25
+        }
+      },
+      "crowd_vs_sieve_duszny_d7_s": {
+        "b5": {
+          "nic": 682,
+          "sito": 622,
+          "tlum": 646,
+          "oba": 610
+        },
+        "a20cap": {
+          "nic": 689,
+          "sito": 628,
+          "tlum": 647,
+          "oba": 602
+        }
+      },
+      "hooks_d7_s": {
+        "b5": {
+          "krwawy": {
+            "a": 828,
+            "b": 803,
+            "c": 835,
+            "d": 877,
+            "d05": 838
+          },
+          "pol-na-pol": {
+            "a": 718,
+            "b": 739,
+            "c": 724,
+            "d": 738,
+            "d05": 730
+          }
+        },
+        "a20cap": {
+          "krwawy": {
+            "a": 649,
+            "b": 669,
+            "d": 659,
+            "d05": 659
+          },
+          "pol-na-pol": {
+            "a": 720,
+            "b": 749,
+            "d": 742,
+            "d05": 742
+          }
+        }
+      },
+      "quartz_penance_sweep_pol_tlum_d7_s": {
+        "q3": 1006,
+        "q2": 1006,
+        "q1": 989,
+        "q0": 916,
+        "q1_nic_pol": 674,
+        "q1_nic_duszny": 591,
+        "q3_nic_duszny": 682
+      },
+      "marked_share": {
+        "2_1_seedy_9_24": 0.0869,
+        "n": 4961,
+        "gap_max": 38,
+        "regresja_seedy_1_4": "0,096–0,099"
+      },
+      "trophy_special_scars_d7_mean": {
+        "krwawy": {
+          "0.5": 31.25,
+          "0.1": 29.38,
+          "0": 28.88
+        },
+        "proba": {
+          "0.5": 26.62,
+          "0": 26.0
+        },
+        "pol-na-pol": {
+          "0.5": 28.5,
+          "0": 28.5
+        }
+      },
+      "years_per_min_d7": {
+        "krwawy": "9,3–9,6",
+        "automation": 5.3,
+        "proba": 4.1,
+        "pol-na-pol": 1.9,
+        "duszny": 0.8
+      },
+      "izolacja_m2_m6": "potrzebna: bez Pieca 0 s proba +12…+17% (m5/m6), reszta ≤ +6%"
+    },
+    "m7-trofea-p050": {
+      "seeds": "1–4 (regresja), 1–16 (Kwarc), 1–8 (Piec 10 nowe)",
+      "life_nowe_s": {
+        "krwawy": 226.5,
+        "duszny": 211.4,
+        "pol-na-pol": 235.6,
+        "proba": 280.5,
+        "automation": 175.6
+      },
+      "life_d7_s": {
+        "krwawy": 641.6,
+        "duszny": 676.5,
+        "pol-na-pol": 712.0,
+        "proba": 748.9,
+        "automation": 589.6
+      },
+      "life_konto_srednie_s": {
+        "krwawy": 446.4,
+        "duszny": 437.5,
+        "pol-na-pol": 490.4,
+        "proba": 410.5,
+        "automation": 463.2
+      },
+      "trophy_sand_capped_share_d7": {
+        "krwawy": 0.985,
+        "automation": 0.889,
+        "proba": 0.775,
+        "duszny": 0.519
+      },
+      "trophy_sand_s_d7": {
+        "krwawy": 5.5,
+        "automation": 16,
+        "proba": 77,
+        "duszny": 26.5,
+        "pol-na-pol": 0
+      },
+      "burns_uncapped_at_15s": "0/167 (Trofeum z zabójstwa zajmuje ≥ 1 s limitu)",
+      "piec15_vs_20": "identyczne (D7, 5 botów × 4 seedy)",
+      "piec10_d7_delta": {
+        "duszny": -0.013,
+        "proba": -0.001,
+        "inne": 0.0
+      },
+      "piec10_nowe_delta": {
+        "duszny": -0.016,
+        "inne": 0.0
+      },
+      "piec10_full_value_share": {
+        "duszny_d7": 0.57,
+        "proba_d7": 0.38,
+        "duszny_nowe": 0.81,
+        "proba_nowe": 0.32
+      },
+      "cap20_d7_delta": {
+        "krwawy": 0.089,
+        "proba": 0.071
+      },
+      "kwarc_pol_tlum_d7_s": {
+        "q3": "734 [559–1200], 1/16 do 20:00",
+        "qcap": "702 [559–799], 0/16"
+      },
+      "kwarc_qcap_delta": {
+        "duszny_nic": -0.031,
+        "pol_nic": -0.018,
+        "duszny_tlum": -0.088
+      },
+      "izolacja_m2_m6": "zdjęta – bez niej 0 alarmów; proba +8…+14%, reszta ≤ +4%"
+    },
+    "m7-trofea-final": {
+      "seeds": "1–4 (regresja), 1–16 (Tłum)",
+      "life_nowe_s": {
+        "krwawy": 226.5,
+        "duszny": 206.7,
+        "pol-na-pol": 235.6,
+        "proba": 280.5,
+        "automation": 175.6
+      },
+      "life_d7_s": {
+        "krwawy": 641.6,
+        "duszny": 646.9,
+        "pol-na-pol": 700.9,
+        "proba": 748.2,
+        "automation": 589.6
+      },
+      "life_konto_srednie_s": {
+        "krwawy": 446.4,
+        "duszny": 432.6,
+        "pol-na-pol": 488.5,
+        "proba": 408.6,
+        "automation": 463.2
+      },
+      "lives_to_20min": "0/20 D7 (5 botów), 0/32 Tłum 4 (pol-na-pol, duszny); okna 180 s ≤ −0,43",
+      "trophy_sand_capped_share_d7": {
+        "krwawy": 0.969,
+        "automation": 0.778,
+        "proba": 0.58,
+        "duszny": 0.346
+      },
+      "burn_full_value_share": {
+        "duszny_d7": 0.62,
+        "proba_d7": 0.35,
+        "duszny_nowe": 0.78,
+        "proba_nowe": 0.27,
+        "krwawy": 0.0,
+        "automation": 0.0
+      },
+      "trophy_sand_s_d7": {
+        "krwawy": 5.5,
+        "automation": 16,
+        "proba": 72,
+        "duszny": 22,
+        "pol-na-pol": 0
+      },
+      "quartz_sand_s_d7": {
+        "duszny": 67,
+        "pol-na-pol": 38
+      },
+      "tlum_d7_s": {
+        "pol-na-pol": "702 [559–799]",
+        "duszny": "597 [491–754]"
+      },
+      "krwawy_div_duszny_d7": 0.99,
+      "style_spread_d7": 1.27
     }
   },
   "elements": {
@@ -1082,20 +1562,32 @@
     "chapel_key_after_hand": "aktywne (P-038 ×1,42–1,65)",
     "soul_path_d7": "aktywne (P-039)",
     "trial_points_ab": "aktywne (P-040)",
-    "scar_alembic_onyx_opal": "czeka (M7 z Trofeami)"
+    "scar_alembic_onyx_opal": "aktywne (M6 Alembik ≤ 1 na kilka żyć; M7 Trofeum specjalne – czerwone: Klepsydry Naznaczonych +33% Blizn krwawego, P-049)",
+    "trophies_hang_burn": "aktywne M7 – żółte (H-M7-1: zdejmij i spal = Hak bez kosztu, P-046)",
+    "special_trophies": "aktywne M7 (obserwacja)",
+    "rare_victims": "aktywne M7 – 4,4–5,0% bez Sita, pomocnik 0 rzadkich",
+    "choir_specials": "aktywne M7 (Lichwiarz limit 25 gryzie w 37–75% wypłat, gdy siedzi)",
+    "crowd_sieve": "aktywne M7 – czerwone (Tłum dominuje, Sito −9% dusznego, P-047)",
+    "marked": "aktywne M7 – żółte (11,6% vs 7–9% kamienia, P-043)",
+    "years_sources": "aktywne M7 (tylko Naznaczeni) – czerwone dla M9 (P-045)",
+    "piec_infinite_life": "aktywne M7 – czerwone (Piec 20 s → życie do 20:00, P-044)",
+    "hooks": "aktywne M7",
+    "bonus_model": "aktywne M7 (addytywny zostaje, P-048)",
+    "passa_snowball_crowd": "aktywne M7 – czerwone (Tłum → ×2,0 przez 40–77% życia)"
   },
-  "commit": "b5bbfb0",
+  "commit": "3ab6383",
   "dirty": true,
   "data_hashes": {
     "data/alembic_table.json": "7adef3bfea66",
-    "data/balance.json": "a11fca44046c",
+    "data/balance.json": "20ad0368654b",
     "data/choir_specials.json": "d44b7cea6e92",
+    "data/chute_upgrades.json": "44bf67ef7821",
     "data/counter_items.json": "94ed5b22927f",
     "data/crystals/garnet.tres": "86eabddce76b",
     "data/crystals/onyx.tres": "22de04656406",
     "data/crystals/opal.tres": "c253aeac7e5a",
     "data/crystals/quartz.tres": "5335df3cb29f",
-    "data/effects_catalog.json": "b1eb1b5e7030",
+    "data/effects_catalog.json": "97cdb3fb9954",
     "data/helpers/confessor.tres": "a2200610d6e3",
     "data/helpers/executioner.tres": "85af26da24d3",
     "data/machines/acid_vat.tres": "c047c1913e48",
@@ -1126,7 +1618,7 @@
     "data/perks/masters_workshop.tres": "a4ba4ed0b7d1",
     "data/perks/mercy_ledger.tres": "a013dbc711d1",
     "data/perks/one_more_chance.tres": "5162635a3bc8",
-    "data/perks/one_stays.tres": "59ce6ebea3e1",
+    "data/perks/one_stays.tres": "26f8f656f49b",
     "data/perks/open_door.tres": "e41c2009c89a",
     "data/perks/pact_of_flesh.tres": "946c5de5d93f",
     "data/perks/pact_of_hours.tres": "31199f0cd595",
@@ -1175,14 +1667,20 @@
     "data/sins/pride.tres": "aa923677f264",
     "data/sins/sloth.tres": "25e1d66b224c",
     "data/sins/wrath.tres": "b7e5ce0ff316",
-    "data/stats.json": "6527aefe8390",
-    "data/tutorial.json": "5a00e1eeb279",
+    "data/stats.json": "93f54df3fcff",
+    "data/trophies.json": "5bca494d84cb",
+    "data/tutorial.json": "fae7dcb23b69",
     "data/victims/contrite.tres": "2256e9ac7abd",
     "data/victims/hardened.tres": "58997aab0f52",
     "data/victims/heavy.tres": "d8f0937e6976",
     "data/victims/innocent.tres": "45a47104ccae",
     "data/victims/light.tres": "48419054ef67",
-    "data/victims/medium.tres": "3bca1e62d05d"
+    "data/victims/medium.tres": "3bca1e62d05d",
+    "data/victims/special_clockmaker.tres": "d068158729dc",
+    "data/victims/special_gambler.tres": "b449ca33fcc3",
+    "data/victims/special_priest.tres": "f9964d3011f0",
+    "data/victims/special_smith.tres": "3b25ac3cfbe1",
+    "data/victims/special_usurer.tres": "6a00f008652f"
   },
   "actions_known": [
     "noop",
@@ -1230,7 +1728,14 @@
     "helper_assign",
     "helper_unassign",
     "helper_dismiss",
-    "carry_helper"
+    "carry_helper",
+    "trophy_hang",
+    "trophy_burn",
+    "trophy_unhang_burn",
+    "buy_hook",
+    "buy_crowd",
+    "buy_sieve",
+    "rosary_pick"
   ],
   "events_known": [
     "life_started",
@@ -1327,9 +1832,22 @@
     "helper_fetch_failed",
     "helper_upkeep",
     "helper_dismissed",
-    "helper_carried"
+    "helper_carried",
+    "trophy_added",
+    "trophy_auto_burnt",
+    "trophy_burnt",
+    "trophy_hung",
+    "hook_bought",
+    "trophy_special_unseen",
+    "rosary_offered",
+    "rosary_used",
+    "years_changed",
+    "years_stream_started",
+    "years_stream_ended",
+    "marked_resolved",
+    "chute_upgraded"
   ],
-  "updated": "2026-11-04",
+  "updated": "2026-11-05",
   "bot_profiles": {
     "losowy": "random",
     "bezczynny": "idle",
@@ -1342,7 +1860,9 @@
     "economy": "pole `economy` w profilu albo `bot.economy` (BT_BOT_PARAMS) / `parametry_bota` w scenariuszu; dodatki Analityka: debug_keys, sacrifice, sacrifice_below_sand_s (bot_strategy.gd)",
     "schematics": "pole `schematics` w profilu (buy/build/offer/make_room/build_reserve_sand_s/crystals + Analityk: buy_reserve_sand_s, buy_from_s, max_tier) albo `bot.schematics` / `bot.schematics_patch`; `economy.scrapyard_at_victims`, `bot.economy_patch` (bot_strategy.gd)",
     "automation": "automation (sim/boty/automation.json, bot_automation.gd – M6): trasa pol-na-pol, Spowiednik → Kat, najem ×1,5, leave all, perki Pomocników",
-    "helpers": "M6: params.helpers w każdym profilu (survivor, hire, seats/cauldrons_mult, assign best, leave fetch); proba – pusta (auto-trasa)"
+    "helpers": "M6: params.helpers w każdym profilu (survivor, hire, seats/cauldrons_mult, assign best, leave fetch); proba – pusta (auto-trasa)",
+    "trophies": "M7: params.trophies w każdym profilu (BotBase.trophy_step; rozszerzenia Analityka w bot_strategy: hang_before_s, burn_below_sand_s, hold, unhang_below_sand_s, hang_specials, trophies_patch) + route.special (rare_policy); proba – pusta (Piec sam)"
   },
-  "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis"
+  "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis",
+  "scenario_keys_m7": "nadpisania_stale (nadpisania poza etykietą wariantu), odrzucenia_znane {bot: {max, q}}"
 }

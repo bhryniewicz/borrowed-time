@@ -1,0 +1,34 @@
+{
+ "id": "icon_special_usurer",
+ "out": "assets/sprites/ui/icon_special_usurer.png",
+ "note": "znak zawodu Szczególnego (sakiewka) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   ".....V....V.....",
+   "....VDVVVVDV....",
+   ".....VDDDDV.....",
+   ".....VfFFfV.....",
+   "....VFFFFFfV....",
+   "...VFbFFFFffV...",
+   "..VFbFFFFFFffV..",
+   "..VFFFFbBFFffV..",
+   "..VFFFFbbFFffV..",
+   "..VFFFFFFFFffV..",
+   "..VfFFFFFFfffV..",
+   "...VffffffffV...",
+   "....VVVVVVVV....",
+   "................",
+   "................"
+  ]
+ ]
+}

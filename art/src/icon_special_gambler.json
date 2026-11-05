@@ -1,0 +1,33 @@
+{
+ "id": "icon_special_gambler",
+ "out": "assets/sprites/ui/icon_special_gambler.png",
+ "note": "znak zawodu Szczególnego (karty) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "........VVVVVV..",
+   ".......VBBBBBFV.",
+   ".......VBbbbbFV.",
+   "..VVVVVVVVVbbFV.",
+   "..VBBBBBBbVbbFV.",
+   "..VBBBBBBbVbbFV.",
+   "..VBBBBBBbVbbFV.",
+   "..VBBBBBBbVbbFV.",
+   "..VBBBrBBbVbbFV.",
+   "..VBBrrrBbVbbFV.",
+   "..VBBBrBBbVFFFV.",
+   "..VBBBBBBbVVVV..",
+   "..VBBBBBBbV.....",
+   "..VbbbbbbbV.....",
+   "..VVVVVVVVV.....",
+   "................"
+  ]
+ ]
+}

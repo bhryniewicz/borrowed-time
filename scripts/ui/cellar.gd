@@ -25,6 +25,7 @@ const ROOM_SCREENS := {
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
 	"choir": "res://scenes/screens/choir/choir_screen.tscn",
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
+	"hooks": "res://scenes/screens/hooks/hooks_screen.tscn",
 }
 ## M5: ekrany Schematów – id → scena; drafting na warstwie pełnoekranowej, offer na polu gry
 const SCHEM_SCREENS := {
@@ -39,6 +40,10 @@ const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym 
 const DRAG_PX := 8.0  # próg przeciągania (px ekranu)
 const TOAST_Y := -64  # dymki wyniku nad Maszyną (nad `+N`)
 const TOAST_STEP := -36
+const TROPHY_POP := preload("res://scenes/ui/components/trophy_pop.tscn")
+const TROPHY_POP_S := 3.0  # plakietka `+1 TROPHY` nad Maszyną (s; klik → Hakownia)
+const TROPHY_POP_GAP := 12  # obok Maszyny z prawej (nad nią stoją dymki wyniku i plakietki ofiar)
+const TROPHY_POP_Y := 24
 
 @onready var _play: Control = $PlayField
 @onready var _world: Control = %World
@@ -63,6 +68,8 @@ var _toasts: Array[Dictionary] = []  # {node, t, machine, slot}
 var _rooms: Array[Dictionary] = []  # stos nakładek M4: {id, node}
 var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
 var _helper_popup: HelperPopup = null  # M6
+var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
+var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 
 
 func _ready() -> void:
@@ -72,6 +79,8 @@ func _ready() -> void:
 	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_top_layer)
+	_rosary = RosaryPanel.new()
+	_play.add_child(_rosary)
 	var ob := OfferButton.new()
 	ob.position = OFFER_BUTTON_AT
 	$PlayField/BottomBar.add_child(ob)
@@ -88,8 +97,11 @@ func _ready() -> void:
 	EventBus.victim_placed.connect(_on_victim_placed)
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
 	EventBus.trial_resolved.connect(_on_trial_resolved)
-	EventBus.trophy_dropped.connect(func(p: Dictionary) -> void:
-		_toast(int(p.get("machine", -1)), tr("UI_TROPHY_DROP"), &"icon_trophy"))
+	EventBus.trophy_added.connect(_on_trophy_added)
+	EventBus.trophy_auto_burnt.connect(func(p: Dictionary) -> void:
+		_tray_full_msg = tr("UI_TRAY_FULL_MSG").format({"name": TrophyBits.name_of({"kind": str(p.get("kind", ""))}),
+			"effect": _burn_text(p)}))
+	EventBus.rosary_offered.connect(func(_p: Dictionary) -> void: _rosary.refresh())
 	EventBus.survivor_appeared.connect(func(p: Dictionary) -> void:
 		# M6 (Q-121): `to: card` – Ocalony staje przy Maszynie z kartą (SurvivorCard), bez dymka `CHOIR FULL`;
 		# dymek tylko, gdy system od razu wysłał go do Chóru (`to: choir`).
@@ -159,8 +171,21 @@ func _highlight() -> void:
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
 				and int(a["params"].get("victim", -1)) == _selected:
-			targets[int(a["params"]["machine"])] = a.get("preview", {})
+			targets[int(a["params"]["machine"])] = _with_victim_pts(a.get("preview", {}))
 	_floor.set_targets(targets)
+
+
+## M7: punkty Próby ofiary (`trial_points_add` – Szczególny −15) do dymka celu: `p_survive` z preview już je ma,
+## dymek pokazuje tylko skąd (`−15` + znak zawodu) – wartości z wpisu ofiary, nic tu nie liczymy.
+func _with_victim_pts(preview: Dictionary) -> Dictionary:
+	var v := _wall.victim_data(_selected)
+	var pts := int(v.get("trial_points_add", 0))
+	if pts == 0 or str(preview.get("family", "")) != "trial":
+		return preview
+	var out := preview.duplicate()
+	out["victim_pts"] = pts
+	out["victim_special"] = str(v.get("special", ""))
+	return out
 
 
 func _cancel() -> void:
@@ -281,7 +306,34 @@ func _tick_toasts(delta: float) -> void:
 			_toasts.erase(t)
 
 
-## M3: `+n` Blizny przy źródle (nad Maszyną z payloadu albo przy klepsydrze) – ScarPop, bez licznika w HUD.
+### M7: TrophyPop `+1 TROPHY` (ikona, nazwa; specjalne `!`) nad Maszyną; pełna taca → dymek `TRAY FULL · … BURNT`.
+func _on_trophy_added(p: Dictionary) -> void:
+	var mid := int(p.get("machine", -1))
+	var v := _floor.view(mid)
+	if _tray_full_msg != "":
+		_toast(mid, _tray_full_msg, &"icon_trophy")
+		_tray_full_msg = ""
+	if v == null:
+		return
+	var pop := TROPHY_POP.instantiate() as TrophyPop
+	pop.set_trophy(p.get("trophy", {}))
+	_overlay.add_child(pop)
+	var top := _overlay.get_global_transform().affine_inverse() * v.global_position
+	pop.position = Vector2(top.x + MachineView.SIZE.x + TROPHY_POP_GAP, top.y + TROPHY_POP_Y)
+	_toasts.append({"node": pop, "t": TROPHY_POP_S, "machine": -1, "slot": 0})
+
+
+## Efekt spalenia słownie: specjalne – TROPHY_<KIND>_EFFECT, zwykłe – piasek PO limicie zabójstw z payloadu
+## (`sand_s`, ` · CAP` przy `sand_capped` – P-050 A, F9).
+static func _burn_text(p: Dictionary) -> String:
+	if bool(p.get("special", false)):
+		return TrophyBits.effect_of({"kind": str(p.get("kind", ""))}, p)
+	if TrophyBits.has_sand(p):
+		return TrophyBits.sand_text(p)
+	return "+" + TextFmt.fmt(DB.balance.get_value("trophies.burn_sand_s", 0), "mmss")
+
+
+# M3: `+n` Blizny przy źródle (nad Maszyną z payloadu albo przy klepsydrze) – ScarPop, bez licznika w HUD.
 func _on_scar_found(p: Dictionary) -> void:
 	var pop := SCAR_POP.instantiate() as ScarPop
 	pop.amount = int(p.get("amount", 1))

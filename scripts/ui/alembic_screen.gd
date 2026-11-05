@@ -48,7 +48,7 @@ var _bars: Dictionary = {}  # indeks kotła → [ProgressBar, Label LEFT]
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = RoomBits.FIELD
-	clip_contents = true
+	clip_contents = false  # M7: portret demona wystaje na ramę (RoomDemon, W2)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(RoomBits.backdrop(&"bg_alembic"))
 	var w := UiBits.panel(&"PanelTagGrace")
@@ -73,6 +73,7 @@ func _ready() -> void:
 	_threshold.position = THRESHOLD_AT
 	add_child(_threshold)
 	_badge = RoomBits.badge_run()
+	add_child(RoomDemon.new("UI_DEMON_SAY_ALEMBIC"))  # Q-132 a: demon ze stałym miejscem (W2)
 	add_child(_badge)
 	M6Nav.build(self, &"alembic", NAV, func() -> void: close_requested.emit())
 	refresh()

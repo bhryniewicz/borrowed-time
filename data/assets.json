@@ -1764,11 +1764,12 @@
         36,
         52
       ],
-      "scale": 3,
+      "scale": 2,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/src/victim_innocent_glow_1.json"
+      "source": "docs/grafika/assets/Characters/victim-innocent-glow-1.png",
+      "note": "Niewinny z poświatą – klatka 1 (36×52 ×2 = 72×104 jak makiety ScreenCellar/ScreenHooks, Q1 M7); puls 2 kl. 2 fps – Animator `victim_innocent_glow`"
     },
     {
       "id": "victim_innocent_glow_2",
@@ -1777,11 +1778,12 @@
         36,
         52
       ],
-      "scale": 3,
+      "scale": 2,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/src/victim_innocent_glow_2.json"
+      "source": "docs/grafika/assets/Characters/victim-innocent-glow-2.png",
+      "note": "Niewinny z poświatą – klatka 2 (36×52 ×2 = 72×104 jak makiety ScreenCellar/ScreenHooks, Q1 M7); puls 2 kl. 2 fps – Animator `victim_innocent_glow`"
     },
     {
       "id": "victim_light",
@@ -8802,6 +8804,1268 @@
       ],
       "status": "placeholder",
       "source": "art/anim/choir/choir_sing.json"
+    },
+    {
+      "id": "victim_clockmaker",
+      "file": "assets/sprites/victims/victim_clockmaker.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-clockmaker.png",
+      "note": "Szczególny: Zegarmistrz (zegarek) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą"
+    },
+    {
+      "id": "victim_smith",
+      "file": "assets/sprites/victims/victim_smith.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-smith.png",
+      "note": "Szczególny: Kowal (młot) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą"
+    },
+    {
+      "id": "victim_usurer",
+      "file": "assets/sprites/victims/victim_usurer.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-usurer.png",
+      "note": "Szczególny: Lichwiarz (sakiewka) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą"
+    },
+    {
+      "id": "victim_gambler",
+      "file": "assets/sprites/victims/victim_gambler.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-gambler.png",
+      "note": "Szczególny: Hazardzista (karty) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą"
+    },
+    {
+      "id": "victim_priest",
+      "file": "assets/sprites/victims/victim_priest.png",
+      "size": [
+        24,
+        36
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-priest.png",
+      "note": "Szczególny: Kapłan (krzyżyk) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą"
+    },
+    {
+      "id": "victim_clockmaker_glow_1",
+      "file": "assets/sprites/victims/victim_clockmaker_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-clockmaker-glow-1.png",
+      "note": "Szczególny: Zegarmistrz (zegarek) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_clockmaker_glow_2",
+      "file": "assets/sprites/victims/victim_clockmaker_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-clockmaker-glow-2.png",
+      "note": "Szczególny: Zegarmistrz (zegarek) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_smith_glow_1",
+      "file": "assets/sprites/victims/victim_smith_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-smith-glow-1.png",
+      "note": "Szczególny: Kowal (młot) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_smith_glow_2",
+      "file": "assets/sprites/victims/victim_smith_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-smith-glow-2.png",
+      "note": "Szczególny: Kowal (młot) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_usurer_glow_1",
+      "file": "assets/sprites/victims/victim_usurer_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-usurer-glow-1.png",
+      "note": "Szczególny: Lichwiarz (sakiewka) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_usurer_glow_2",
+      "file": "assets/sprites/victims/victim_usurer_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-usurer-glow-2.png",
+      "note": "Szczególny: Lichwiarz (sakiewka) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_gambler_glow_1",
+      "file": "assets/sprites/victims/victim_gambler_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-gambler-glow-1.png",
+      "note": "Szczególny: Hazardzista (karty) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_gambler_glow_2",
+      "file": "assets/sprites/victims/victim_gambler_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-gambler-glow-2.png",
+      "note": "Szczególny: Hazardzista (karty) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_priest_glow_1",
+      "file": "assets/sprites/victims/victim_priest_glow_1.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-priest-glow-1.png",
+      "note": "Szczególny: Kapłan (krzyżyk) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "victim_priest_glow_2",
+      "file": "assets/sprites/victims/victim_priest_glow_2.png",
+      "size": [
+        36,
+        52
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Characters/victim-priest-glow-2.png",
+      "note": "Szczególny: Kapłan (krzyżyk) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)"
+    },
+    {
+      "id": "hooks_beam",
+      "file": "assets/sprites/backroom/hooks_beam.png",
+      "size": [
+        302,
+        12
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/beam.png",
+      "note": "belka Hakowni 302×12 ×3 = 906×36 (ScreenHooks)"
+    },
+    {
+      "id": "hooks_hook",
+      "file": "assets/sprites/backroom/hooks_hook.png",
+      "size": [
+        9,
+        17
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/hook.png",
+      "note": "hak 9×17 ×4 = 36×68 (ScreenHooks), Trofeum wisi od wiersza 13"
+    },
+    {
+      "id": "hooks_nail",
+      "file": "assets/sprites/backroom/hooks_nail.png",
+      "size": [
+        4,
+        4
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/nail.png",
+      "note": "gwóźdź pod niekupionym hakiem ×3"
+    },
+    {
+      "id": "furnace_cold",
+      "file": "assets/sprites/backroom/furnace_cold.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/furnace-cold.png",
+      "note": "Piec zimny 48×48 ×5 = 240×240"
+    },
+    {
+      "id": "furnace_burn_0",
+      "file": "assets/sprites/backroom/furnace_burn_0.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/furnace-burn-0.png",
+      "note": "Piec pali – klatka 0 (taśma `furnace_burn` 4 kl. – Animator)"
+    },
+    {
+      "id": "furnace_burn_1",
+      "file": "assets/sprites/backroom/furnace_burn_1.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/furnace-burn-1.png",
+      "note": "Piec pali – klatka 1 (taśma `furnace_burn` 4 kl. – Animator)"
+    },
+    {
+      "id": "furnace_burn_2",
+      "file": "assets/sprites/backroom/furnace_burn_2.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/furnace-burn-2.png",
+      "note": "Piec pali – klatka 2 (taśma `furnace_burn` 4 kl. – Animator)"
+    },
+    {
+      "id": "furnace_burn_3",
+      "file": "assets/sprites/backroom/furnace_burn_3.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/furnace-burn-3.png",
+      "note": "Piec pali – klatka 3 (taśma `furnace_burn` 4 kl. – Animator)"
+    },
+    {
+      "id": "trophy_tooth",
+      "file": "assets/sprites/trophies/trophy_tooth.png",
+      "size": [
+        9,
+        10
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/trophy-tooth.png",
+      "note": "Ząb (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY"
+    },
+    {
+      "id": "trophy_tooth_reduced",
+      "file": "assets/sprites/trophies/trophy_tooth_reduced.png",
+      "size": [
+        9,
+        10
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_tooth_reduced.json",
+      "note": "Ząb (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt"
+    },
+    {
+      "id": "trophy_mask",
+      "file": "assets/sprites/trophies/trophy_mask.png",
+      "size": [
+        11,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/trophy-mask.png",
+      "note": "Maska (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY"
+    },
+    {
+      "id": "trophy_mask_reduced",
+      "file": "assets/sprites/trophies/trophy_mask_reduced.png",
+      "size": [
+        11,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_mask_reduced.json",
+      "note": "Maska (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt"
+    },
+    {
+      "id": "trophy_hair",
+      "file": "assets/sprites/trophies/trophy_hair.png",
+      "size": [
+        10,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/trophy-hair.png",
+      "note": "Pukiel włosów (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY"
+    },
+    {
+      "id": "trophy_hair_reduced",
+      "file": "assets/sprites/trophies/trophy_hair_reduced.png",
+      "size": [
+        10,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_hair_reduced.json",
+      "note": "Pukiel włosów (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt"
+    },
+    {
+      "id": "trophy_clock",
+      "file": "assets/sprites/trophies/trophy_clock.png",
+      "size": [
+        10,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/trophy-clock.png",
+      "note": "Zegar – specjalne Trofeum Zegarmistrza; ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY"
+    },
+    {
+      "id": "trophy_clock_reduced",
+      "file": "assets/sprites/trophies/trophy_clock_reduced.png",
+      "size": [
+        10,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_clock_reduced.json",
+      "note": "Zegar – specjalne Trofeum Zegarmistrza – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt"
+    },
+    {
+      "id": "trophy_glass",
+      "file": "assets/sprites/trophies/trophy_glass.png",
+      "size": [
+        9,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "docs/grafika/assets/Backroom/trophy-glass.png",
+      "note": "Klepsydra Naznaczonego (nie wisi, spalenie +2 lata); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY"
+    },
+    {
+      "id": "trophy_hammer",
+      "file": "assets/sprites/trophies/trophy_hammer.png",
+      "size": [
+        11,
+        11
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_hammer.json",
+      "note": "Młot – specjalne Trofeum Kowala (spalenie: Złom); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu"
+    },
+    {
+      "id": "trophy_purse",
+      "file": "assets/sprites/trophies/trophy_purse.png",
+      "size": [
+        11,
+        12
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_purse.json",
+      "note": "Sakiewka – specjalne Trofeum Lichwiarza (spalenie: Krew); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu"
+    },
+    {
+      "id": "trophy_deck",
+      "file": "assets/sprites/trophies/trophy_deck.png",
+      "size": [
+        11,
+        13
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_deck.json",
+      "note": "Talia – specjalne Trofeum Hazardzisty (spalenie: darmowa Koperta); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu"
+    },
+    {
+      "id": "trophy_rosary",
+      "file": "assets/sprites/trophies/trophy_rosary.png",
+      "size": [
+        11,
+        15
+      ],
+      "scale": 5,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/trophy_rosary.json",
+      "note": "Różaniec – specjalne Trofeum Kapłana (spalenie: pomocnik z Chóru); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu"
+    },
+    {
+      "id": "icon_special_clockmaker",
+      "file": "assets/sprites/ui/icon_special_clockmaker.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_special_clockmaker.json",
+      "note": "znak zawodu Szczególnego (zegarek) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów"
+    },
+    {
+      "id": "icon_special_smith",
+      "file": "assets/sprites/ui/icon_special_smith.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_special_smith.json",
+      "note": "znak zawodu Szczególnego (młot) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów"
+    },
+    {
+      "id": "icon_special_usurer",
+      "file": "assets/sprites/ui/icon_special_usurer.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_special_usurer.json",
+      "note": "znak zawodu Szczególnego (sakiewka) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów"
+    },
+    {
+      "id": "icon_special_gambler",
+      "file": "assets/sprites/ui/icon_special_gambler.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_special_gambler.json",
+      "note": "znak zawodu Szczególnego (karty) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów"
+    },
+    {
+      "id": "icon_special_priest",
+      "file": "assets/sprites/ui/icon_special_priest.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_special_priest.json",
+      "note": "znak zawodu Szczególnego (krzyżyk) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów"
+    },
+    {
+      "id": "icon_marked",
+      "file": "assets/sprites/ui/icon_marked.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_marked.json",
+      "note": "Naznaczony – klepsydra przy wycenie ofiary (niesie lata); 16×16 ×2, piasek `alarm` jak ikona Lat"
+    },
+    {
+      "id": "icon_crowd",
+      "file": "assets/sprites/ui/icon_crowd.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_crowd.json",
+      "note": "Tłum (ulepszenie Zsypu, poziom = pierścień) – tooltip Zsypu, 16×16 ×2"
+    },
+    {
+      "id": "icon_sieve",
+      "file": "assets/sprites/ui/icon_sieve.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "placeholder",
+      "source": "art/src/icon_sieve.json",
+      "note": "Sito (ulepszenie Zsypu, Dusze) – tooltip Zsypu, 16×16 ×2"
+    },
+    {
+      "id": "theme_9p_trophy_card_rare",
+      "file": "assets/theme/9p_trophy_card_rare.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "Karta specjalnego Trofeum / +1 TROPHY ! (M7) – 9-patch z CSS makiety ScreenHooks"
+    },
+    {
+      "id": "theme_9p_trophy_card_on",
+      "file": "assets/theme/9p_trophy_card_on.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "Wybrana karta Trofeum (M7) – 9-patch z CSS makiety ScreenHooks"
+    },
+    {
+      "id": "theme_9p_sum_blood",
+      "file": "assets/theme/9p_sum_blood.png",
+      "size": [
+        15,
+        15
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "Suma Haków / +1 TROPHY (M7) – 9-patch z CSS makiety ScreenHooks"
+    },
+    {
+      "id": "theme_9p_bang",
+      "file": "assets/theme/9p_bang.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/theme/gen_theme.py",
+      "note": "Wykrzyknik specjalnego Trofeum (M7) – 9-patch z CSS makiety ScreenHooks"
+    },
+    {
+      "id": "victim_clockmaker_glow",
+      "file": "assets/anim/victim_clockmaker/victim_clockmaker_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_clockmaker/victim_clockmaker.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_clockmaker/victim_clockmaker_glow.json"
+    },
+    {
+      "id": "victim_gambler_glow",
+      "file": "assets/anim/victim_gambler/victim_gambler_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_gambler/victim_gambler.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_gambler/victim_gambler_glow.json"
+    },
+    {
+      "id": "victim_priest_glow",
+      "file": "assets/anim/victim_priest/victim_priest_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_priest/victim_priest.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_priest/victim_priest_glow.json"
+    },
+    {
+      "id": "victim_smith_glow",
+      "file": "assets/anim/victim_smith/victim_smith_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_smith/victim_smith.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_smith/victim_smith_glow.json"
+    },
+    {
+      "id": "victim_usurer_glow",
+      "file": "assets/anim/victim_usurer/victim_usurer_glow.png",
+      "category": "Animacje",
+      "size": [
+        36,
+        52
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim_usurer/victim_usurer.tres",
+      "animations": [
+        "glow"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/victim_usurer/victim_usurer_glow.json"
+    },
+    {
+      "id": "furnace_burn",
+      "file": "assets/anim/furnace/furnace_burn.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/furnace/furnace.tres",
+      "animations": [
+        "burn"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/furnace/furnace_burn.json"
+    },
+    {
+      "id": "furnace_flare",
+      "file": "assets/anim/furnace/furnace_flare.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/furnace/furnace.tres",
+      "animations": [
+        "flare"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/furnace/furnace_flare.json"
+    },
+    {
+      "id": "trophy_pop_special",
+      "file": "assets/anim/trophy/trophy_pop_special.png",
+      "category": "Animacje",
+      "size": [
+        25,
+        25
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/trophy/trophy.tres",
+      "animations": [
+        "pop_special"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/trophy/trophy_pop_special.json"
+    },
+    {
+      "id": "trophy_pop",
+      "file": "assets/anim/trophy/trophy_pop.png",
+      "category": "Animacje",
+      "size": [
+        25,
+        25
+      ],
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/trophy/trophy.tres",
+      "animations": [
+        "pop"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/trophy/trophy_pop.json"
+    },
+    {
+      "id": "hooks_sway_clock_reduced",
+      "file": "assets/anim/hooks/hooks_sway_clock_reduced.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        11
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_clock_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_clock_reduced.json"
+    },
+    {
+      "id": "hooks_sway_clock",
+      "file": "assets/anim/hooks/hooks_sway_clock.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        11
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_clock"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_clock.json"
+    },
+    {
+      "id": "hooks_sway_deck",
+      "file": "assets/anim/hooks/hooks_sway_deck.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        13
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_deck"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_deck.json"
+    },
+    {
+      "id": "hooks_sway_hair_reduced",
+      "file": "assets/anim/hooks/hooks_sway_hair_reduced.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        13
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_hair_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_hair_reduced.json"
+    },
+    {
+      "id": "hooks_sway_hair",
+      "file": "assets/anim/hooks/hooks_sway_hair.png",
+      "category": "Animacje",
+      "size": [
+        11,
+        13
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_hair"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_hair.json"
+    },
+    {
+      "id": "hooks_sway_hammer",
+      "file": "assets/anim/hooks/hooks_sway_hammer.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        11
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_hammer"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_hammer.json"
+    },
+    {
+      "id": "hooks_sway_mask_reduced",
+      "file": "assets/anim/hooks/hooks_sway_mask_reduced.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        11
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_mask_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_mask_reduced.json"
+    },
+    {
+      "id": "hooks_sway_mask",
+      "file": "assets/anim/hooks/hooks_sway_mask.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        11
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_mask"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_mask.json"
+    },
+    {
+      "id": "hooks_sway_purse",
+      "file": "assets/anim/hooks/hooks_sway_purse.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        12
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_purse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_purse.json"
+    },
+    {
+      "id": "hooks_sway_rosary",
+      "file": "assets/anim/hooks/hooks_sway_rosary.png",
+      "category": "Animacje",
+      "size": [
+        12,
+        15
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_rosary"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_rosary.json"
+    },
+    {
+      "id": "hooks_sway_tooth_reduced",
+      "file": "assets/anim/hooks/hooks_sway_tooth_reduced.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        10
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_tooth_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_tooth_reduced.json"
+    },
+    {
+      "id": "hooks_sway_tooth",
+      "file": "assets/anim/hooks/hooks_sway_tooth.png",
+      "category": "Animacje",
+      "size": [
+        10,
+        10
+      ],
+      "frames": 2,
+      "fps": 1,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "full",
+      "spriteframes": "assets/anim/hooks/hooks.tres",
+      "animations": [
+        "sway_tooth"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/hooks/hooks_sway_tooth.json"
+    },
+    {
+      "id": "marked_hourglass_badge",
+      "file": "assets/anim/marked/marked_hourglass_badge.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "fps": 2,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/marked/marked.tres",
+      "animations": [
+        "hourglass_badge"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/marked/marked_hourglass_badge.json"
+    },
+    {
+      "id": "schematics_parchment_burn",
+      "file": "assets/anim/schematics/schematics_parchment_burn.png",
+      "category": "Animacje",
+      "size": [
+        445,
+        323
+      ],
+      "frames": 8,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "hit_frame": 7,
+      "gore": "none",
+      "spriteframes": "assets/anim/schematics/schematics.tres",
+      "animations": [
+        "parchment_burn"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/schematics/schematics_parchment_burn.json"
+    },
+    {
+      "id": "plinth_2",
+      "file": "assets/sprites/cellar/plinth_2.png",
+      "size": [
+        96,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/plinth_2.json",
+      "note": "Bryła Maszyny 2 Gniazd (Q-132 c, M7): żelazny podest 3/4 pod Maszyną na 2 komórkach (288×144); statyczny – ruch brył Animator później"
+    },
+    {
+      "id": "plinth_4",
+      "file": "assets/sprites/cellar/plinth_4.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Maszyny",
+      "status": "placeholder",
+      "source": "art/src/plinth_4.json",
+      "note": "Bryła Maszyny 4 Gniazd (Q-132 c, M7): żelazny podest 3/4 pod Maszyną na 2×2 komórkach (288×288); statyczny"
     }
   ]
 }

@@ -93,3 +93,26 @@ Polityka `params.helpers` profilu (BotBase.helper_step – Mechanik; dodatki w `
 | `helpers_patch` (poziom profilu) | klucze nakładane na `helpers` (sweep jednego klucza dla każdego bota) |
 
 Profile M6 (2026-11-04): **krwawy** Kat najpierw (`recruit:executioner`), najem Kata ×2, Chór, Alembik; **duszny** Chór → Alembik → Spowiednik, miejsca ×2, kotły ×3; **pol-na-pol** Chór → Alembik → Kat; **ostrozny** Chór → Alembik (bez rekrutacji – kosztuje piasek); **proba** pusta polityka (auto-trasa); **automation** Spowiednik → Kat → Chór → Alembik, najem obu ×1,5, `leave: all`. Wszystkie (poza proba) `assign: best`, `leave: fetch`. Regresje M2/M3 grają z `parametry_bota: {economy: {}, helpers: {}}` (systemy M2/M3 bez Lady i bez decyzji o Ocalonych). Wynik M6: decyzja o Ocalonym nie zmienia długości życia (Chór/Alembik/auto ±1%), rekrutacja skraca (−5…−23%) – polityki ROBOCZE, strojenie M13.
+
+## Trofea, Haki, rzadcy, Tłum i Sito od M7 (`trophies`, `route.special`)
+
+Polityka `params.trophies` profilu (BotBase.trophy_step – Mechanik; gdy profil nie ma klucza – `DEFAULT_TROPHIES` po nazwie bota: bloody/soulful). Rozszerzenia Analityka w `bot_strategy.gd` (gdy polityka ma któryś klucz z `TROPHY_EXT_KEYS`). Pusta polityka = bot nie zagląda do Hakowni (piąte Trofeum spala najstarsze – `trophy_auto_burnt`).
+
+| Klucz | Znaczenie (parametr z M7 §11.7 / M13 §5) |
+| --- | --- |
+| `hang` | `hang_vs_burn` – true: wieszaj przy wolnym Haku, resztę pal; false: pal wszystko od razu |
+| `hook_mult` | kup Hak, gdy Krew ≥ cena × mult (brak = nie kupuje) |
+| `crowd_mult`, `crowd_min_helpers` | `crowd_vs_sieve` – kup poziom Tłumu, gdy Krew ≥ cena × mult i ma ≥ n pomocników |
+| `sieve_mult` | kup poziom Sita, gdy Dusze ≥ cena × mult |
+| `rosary_class` | klasa pomocnika z Różańca (`rosary_pick`) |
+| `hang_before_s` (A) | wieszaj (i kupuj Haki) tylko do tej sekundy życia, potem pal – heurystyka H-M7-1 (c) |
+| `burn_below_sand_s` (A) | przy piasku poniżej – pal wszystko z tacy, nie wieszaj |
+| `hold` (A) | zwykłe Trofea czekają na tacy (bank czasu; spalane poniżej `burn_below_sand_s` albo same przy piątym) |
+| `unhang_below_sand_s` (A) | przy piasku poniżej – zdejmij i spal jedno powieszone na krok (Hak przez życie + Piec na końcu) |
+| `hang_specials` (A) | specjalne Trofea traktuj jak zwykłe (domyślnie przy rozszerzonej polityce – spal od razu; Klepsydry nie da się powiesić) |
+| `trophies_patch` (poziom profilu, A) | klucze nakładane na `trophies` (sweep jednego klucza dla każdego bota) |
+| `route.special` | `rare_policy` – trasa Szczególnych (weight `special_<zawód>`); brak = `route.default`; Niewinny – `route.innocent` jak od M2 |
+
+(A) = dodatek Analityka w `bot_strategy.gd`. Znalezione 2026-11-04 (M7): profile bez `route.special` **nie kładły Szczególnych** – stali przy pierścieniu do końca życia (krwawy D7 seed 7: 7 Szczególnych, 0 położonych) – naprawione trasą `special` w każdym profilu.
+
+Profile M7 (2026-11-04): **krwawy** Szczególni → Wyrok (Trofeum specjalne), wieszaj, Haki ×2, Tłum ×2 przy ≥ 1 pomocniku, Różaniec → Kat; **duszny** Szczególni → Pokuta (Chór), pal, Sito ×2, Różaniec → Spowiednik; **pol-na-pol** Szczególni → Pokuta, wieszaj, Haki ×3, Tłum ×2 (≥ 1 pomocnik) i Sito ×2; **automation** jak pol-na-pol, Różaniec → Kat; **ostrozny** Szczególni → Pokuta, pal (czas), bez Tłumu/Sita; **proba** Szczególni → Próba (route.default), polityka pusta (kontrolny – Piec sam). Regresje m2–m6 grają z `parametry_bota: {…, trophies: {}}` i `nadpisania_stale` (Piec 0 s: `trophies.burn_sand_s`, `trophies.special.clock_sand_s`, `trophies.special.rosary_fallback_sand_s`) – izolacja od reguły Pieca M7 (dekompozycja: bez Pieca życie = punkt m6 ± 6%); Trofea i Piec mierzy `regresja/m7_trofea`. Wynik M7: polityka Trofeów ma znaczenie tylko z Piecem – przy 20 s Tłum/Próba dają życie do 20:00 (P-044). Po D83 (Piec 5 s, 2026-11-04) izolacja zostaje: bez niej proba (bez polityki, auto-spalanie) +12…+17% życia (m6 życie 1 255 → 294 s, ALARM progu i okna 60 s > 0), reszta ≤ +6% (`sim/wyniki/2026-11-04-m7-bez-izolacji-m5/m6-*`). Q-140 zrobione – bot losowy 0 odrzuceń; `unhang_below_sand_s` daje `trophies.burn_sand_s` × `trophies.unhang_burn_mult`.

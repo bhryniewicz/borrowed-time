@@ -1,0 +1,28 @@
+{
+ "id": "trophy_hair_reduced",
+ "out": "assets/sprites/trophies/trophy_hair_reduced.png",
+ "note": "Pukiel włosów (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "V": "void",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "....VV....",
+   "...VffV...",
+   "..VfFffV..",
+   ".VfFfffV..",
+   ".VffffffV.",
+   "..VfFfffV.",
+   "..VfFfffV.",
+   "...VfFffV.",
+   "...VfFffV.",
+   "....VfffV.",
+   ".....VffV.",
+   "......VfV.",
+   ".......V.."
+  ]
+ ]
+}

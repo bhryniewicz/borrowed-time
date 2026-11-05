@@ -353,6 +353,94 @@
       "event": "helper_hired",
       "delay_s": 1,
       "milestone": "M6"
+    },
+    {
+      "flag": "FIRST_TROPHY",
+      "key": "TUT_FIRST_TROPHY",
+      "event": "trophy_added",
+      "delay_s": 1,
+      "milestone": "M7"
+    },
+    {
+      "flag": "FIRST_TRAY_FULL",
+      "key": "TUT_FIRST_TRAY_FULL",
+      "event": "trophy_auto_burnt",
+      "delay_s": 0,
+      "milestone": "M7"
+    },
+    {
+      "flag": "FIRST_SPECIAL_VICTIM",
+      "key": "TUT_FIRST_SPECIAL_VICTIM",
+      "event": "victim_arrived",
+      "delay_s": 1,
+      "milestone": "M7",
+      "match": {
+        "rare_kind": "special"
+      }
+    },
+    {
+      "flag": "FIRST_INNOCENT",
+      "key": "TUT_FIRST_INNOCENT",
+      "event": "victim_arrived",
+      "delay_s": 1,
+      "milestone": "M7",
+      "match": {
+        "rare_kind": "innocent"
+      }
+    },
+    {
+      "flag": "FIRST_MARKED",
+      "key": "TUT_FIRST_MARKED",
+      "event": "victim_arrived",
+      "delay_s": 1,
+      "milestone": "M7",
+      "match": {
+        "marked": true
+      }
+    },
+    {
+      "flag": "FIRST_SPECIAL_TROPHY",
+      "key": "TUT_FIRST_SPECIAL_TROPHY",
+      "event": "trophy_added",
+      "delay_s": 1,
+      "milestone": "M7",
+      "match": {
+        "special": true
+      }
+    },
+    {
+      "flag": "FIRST_HOOK",
+      "key": "TUT_FIRST_HOOK",
+      "event": "trophy_hung",
+      "delay_s": 0,
+      "milestone": "M7"
+    },
+    {
+      "flag": "FIRST_CROWD",
+      "key": "TUT_FIRST_CROWD",
+      "event": "chute_upgraded",
+      "delay_s": 0,
+      "milestone": "M7",
+      "match": {
+        "path": "crowd"
+      }
+    },
+    {
+      "flag": "FIRST_SIEVE",
+      "key": "TUT_FIRST_SIEVE",
+      "event": "chute_upgraded",
+      "delay_s": 0,
+      "milestone": "M7",
+      "match": {
+        "path": "sieve"
+      }
+    },
+    {
+      "flag": "FIRST_YEARS",
+      "key": "TUT_FIRST_YEARS",
+      "event": "years_changed",
+      "delay_s": 1,
+      "milestone": "M7"
     }
   ]
 }

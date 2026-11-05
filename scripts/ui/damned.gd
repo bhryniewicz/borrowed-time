@@ -3,6 +3,11 @@
 # Ciężaru i grzechu (grzech zawsze widoczny – D17). Zaznaczona: strzałka `icon_select_arrow` nad plakietką.
 # Wygląd = Ciężar (twarz / maska / worek – v3 systemu); pole logiki `look` nie zmienia sprite'a (04_assety, M2 faza A).
 # Animacje Animatora: `idle` (pętla), `fall` (raz, przy pojawieniu się), `walk` (droga do Maszyny).
+# M7 (Q1, system designu – D56): rzadcy (`VictimDef.glow`) stoją jako sprite z poświatą `<art>_glow_1` 36×52
+# ×2 (72×104, makiety ScreenCellar/ScreenHooks) – puls `<art>_glow` (Animator), bez taśm fall/walk 24×36; wycena
+# w ramce `PanelValInnocent` (bone) / `PanelValSpecial` (flesh) jak `.cl-val.inn/.spc`; Szczególny ma znak zawodu
+# `icon_special_<id>` na plakietce; Naznaczony – klepsydra przy wycenie (pole `marked`; taśma `marked_hourglass_badge`
+# Animatora, klatka 0 = `icon_marked`), w tooltipie lata `+4 / +6` (`marked_years {kill, spare}`).
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
 extends Control
@@ -31,6 +36,7 @@ var _tag: PanelContainer
 var _arrow: TextureRect
 var _art := &""
 var _base := &""
+var _rare := false  # sprite z poświatą (36×52 ×2) – bez taśm fall/walk
 var _key := ""
 
 
@@ -68,16 +74,20 @@ func set_victim(v: Dictionary) -> void:
 
 ## Pojawienie się przy pierścieniu: `fall` (raz), potem `idle`. Ogranicz ruch → od razu `idle` na klatce 0.
 func play_fall() -> void:
-	if Settings.reduce_motion or not _anim.play(_anim_id(&"fall"), &"fall"):
+	if _rare or Settings.reduce_motion or not _anim.play(_anim_id(&"fall"), &"fall"):
 		_play_idle()
 
 
 func play_walk() -> void:
-	if not _anim.play(_anim_id(&"walk"), &"walk"):
+	if _rare or not _anim.play(_anim_id(&"walk"), &"walk"):
 		_play_idle()
 
 
 func _play_idle() -> void:
+	if _rare:
+		if not _anim.play(_anim_id(&"glow"), &"glow"):
+			UiAssets.set_sprite(_sprite, _art)
+		return
 	if not _anim.play(_anim_id(&"idle"), &"idle"):
 		UiAssets.set_sprite(_sprite, _art, SCALE)
 
@@ -95,15 +105,23 @@ func _build() -> void:
 	var weight := StringName(str(victim.get("weight", "")))
 	var def := DB.victim(weight) as VictimDef
 	var art: StringName = def.art_id if def != null and def.art_id != &"" else StringName("victim_%s" % weight)
+	var glow_art := StringName("%s_glow_1" % art)
+	var rare := def != null and def.glow and UiAssets.has(glow_art)
+	if rare:
+		art = glow_art
 	if art != _art:
 		_art = art
-		_base = UiAssets.base_of(art)
-		UiAssets.set_sprite(_sprite, _art, SCALE)
+		_rare = rare
+		_base = UiAssets.base_of(StringName(String(art).trim_suffix("_glow_1")))
+		if _rare:
+			UiAssets.set_sprite(_sprite, _art)  # skala z manifestu (×2)
+		else:
+			UiAssets.set_sprite(_sprite, _art, SCALE)
 		_sprite.position = Vector2(-_sprite.size.x * 0.5, -_sprite.size.y)
 		if not _anim.is_playing(&"fall") and not _anim.is_playing(&"walk"):
 			_play_idle()
-	var key := "%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
-		victim.get("only", ""), TranslationServer.get_locale()]
+	var key := "%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
+		victim.get("only", ""), victim.get("marked", false), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
@@ -111,15 +129,31 @@ func _build() -> void:
 	_build_tag(weight, def)
 	_val.visible = show_plaques
 	_tag.visible = show_plaques
-	_sprite.tooltip_text = "%s · %s" % [tr("WEIGHT_%s" % String(weight).to_upper()),
+	_sprite.tooltip_text = "%s · %s" % [tr(def.name_key) if def != null and def.name_key != "" else
+		tr("WEIGHT_%s" % String(weight).to_upper()),
 		tr("SIN_%s" % String(victim.get("sin", "")).to_upper())]
+	var my: Dictionary = victim.get("marked_years", {})
+	if bool(victim.get("marked", false)) and not my.is_empty():
+		_sprite.tooltip_text += "\n" + tr("UI_MARKED_YEARS_FMT").format({"kill": TextFmt.fmt(my.get("kill", 0.0), "num"),
+			"spare": TextFmt.fmt(my.get("spare", 0.0), "num")})
 
 
 func _build_val(def: VictimDef) -> void:
 	UiBits.clear(_val)
 	var only := str(victim.get("only", ""))
-	_val.theme_type_variation = &"PanelValInnocent" if def != null and def.is_rare else &"PanelVal"
+	var variation := &"PanelVal"
+	if def != null and def.special_id != &"":
+		variation = &"PanelValSpecial"
+	elif def != null and def.is_rare:
+		variation = &"PanelValInnocent"
+	_val.theme_type_variation = variation
 	var row := UiBits.hbox(4)
+	if bool(victim.get("marked", false)):
+		var badge := UiBits.icon(&"icon_marked", 2)
+		var anim := UiAnim.new(badge)
+		badge.add_child(anim)
+		anim.play(&"marked_hourglass_badge", &"hourglass_badge")
+		row.add_child(badge)
 	for cur in ["blood", "souls"]:
 		var none: bool = only != "" and only != cur
 		row.add_child(UiBits.currency_icon(cur, none))
@@ -128,9 +162,13 @@ func _build_val(def: VictimDef) -> void:
 	_val.add_child(row)
 
 
-func _build_tag(weight: StringName, _def: VictimDef) -> void:
+func _build_tag(weight: StringName, def: VictimDef) -> void:
 	UiBits.clear(_tag)
 	var row := UiBits.hbox(4)
+	if def != null and def.special_id != &"":  # M7: znak zawodu Szczególnego przed grzechem (D17 – grzech zostaje)
+		var sicon := StringName("icon_special_%s" % def.special_id)
+		if UiAssets.has(sicon):
+			row.add_child(UiBits.icon(sicon, 2))
 	var wicon := StringName("icon_weight_%s" % weight)
 	if UiAssets.has(wicon):
 		row.add_child(UiBits.icon(wicon, 2))

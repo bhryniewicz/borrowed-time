@@ -70,6 +70,23 @@ func test_quartz_penance_sand_3s() -> void:
 	assert_almost_eq(float(o["crystal_sand_s"]), 3.0, 0.001)
 
 
+# Q-142 -> P-051 A (D83): Kwarc w Pokucie domyslnie w limicie C3; false (nadpisanie) = stara zasada, poza limitem.
+func test_quartz_penance_capped_override() -> void:
+	assert_true(bool(DB.balance.get_value("crystals.quartz_penance_capped", false)), "P-051 A: domyslnie w limicie")
+	DB.balance.override("crystals.quartz_penance_capped", false)
+	var m := _machine(&"glass_walk", &"quartz")
+	var cap := Run.effects.stat(&"kill_bonus_cap_s_per_min")
+	Hourglass.add_kill_sand(cap, &"test")
+	var s0 := Run.sand_ticks
+	_resolve(m, _victim())
+	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_b("crystals.quartz_penance_sand_s")), "false: poza limitem")
+	DB.balance.override("crystals.quartz_penance_capped", true)
+	s0 = Run.sand_ticks
+	var o := _resolve(m, _victim())
+	assert_eq(Run.sand_ticks, s0, "true: limit wyczerpany -> 0")
+	assert_almost_eq(float(o["crystal_sand_s"]), 0.0, 0.001, "payload = faktycznie dodane")
+
+
 func test_quartz_trial_plus10() -> void:
 	var m := _machine(&"key_chest")
 	var base := Run.resolve.trial_chance(m, null)

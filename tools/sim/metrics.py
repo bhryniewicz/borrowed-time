@@ -224,12 +224,18 @@ def sand_net_rate_60s_flow(life_events: List[dict], life_summary: dict) -> Optio
     return sand_net_rate_60s(life_events, life_summary, RESCUE_SOURCES + PURCHASE_SOURCES)
 
 
-def sand_net_rate_60s(life_events: List[dict], life_summary: dict, skip=RESCUE_SOURCES) -> Optional[float]:
+def sand_net_rate_180s_flow(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M7: jak `sand_net_rate_60s_flow`, okno 180 s – odróżnia trwały dochód ≥ odpływ od paczek (Piec +0:20 za Trofeum:
+    3 spalenia w minucie dają okno 60 s > 0). ≥ 0 = 3 minuty bez straty piasku."""
+    return sand_net_rate_60s(life_events, life_summary, RESCUE_SOURCES + PURCHASE_SOURCES, window_s=180.0)
+
+
+def sand_net_rate_60s(life_events: List[dict], life_summary: dict, skip=RESCUE_SOURCES, window_s=60.0) -> Optional[float]:
     """Najwyższa zmiana piasku w oknie 60 s gry bez pauzy, w s/s: (piasek(t+60) − piasek(t)) / 60.
     Sam odpływ = −rate (−1,0). ≥ 0 = dochód piasku ≥ odpływ przez 60 s → alarm „nieskończone życie”.
     None – życie krótsze niż 60 s albo każde okno zawiera pauzę."""
     ts = _tick_s(life_events)
-    w = int(round(60.0 / ts))
+    w = int(round(window_s / ts))
     # próbki od `life_started` – wcześniejsze (`effect_added` perków przy t = 0) mają jeszcze piasek 0 (M3)
     # Ratunki jednorazowe (Borrowed Minute, od M9 Ostatnia Szansa) odjęte od piasku – to nie jest dochód w tempie.
     k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
@@ -1372,6 +1378,376 @@ def executioner_bonus_blood(life_events, life_summary):
     return round(tot, 1)
 
 
+# ---------------------------------------------------------------- M7: Trofea, Haki, rzadcy, Naznaczeni, Tłum/Sito
+# Zdarzenia: API.md §3 M7 (trophy_added/hung/burnt/auto_burnt, hook_bought, years_changed, years_stream_*,
+# marked_resolved, chute_upgraded, rosary_*; victim_arrived/died/spared + rare_kind, marked, hooks_bonus_pct).
+# Summary (§4.5): trophies_*, hooks_*, years_collected, years_by_source, years_lost_streams, crowd_level,
+# sieve_level, victims_rolled, rare_victims {special, innocent}, marked_total, free_envelopes.
+
+def _summary_dict(key):
+    def f(life_events, life_summary):
+        p = _settled(life_events) or {}
+        v = p.get(key, life_summary.get(key))
+        if not isinstance(v, dict):
+            return None
+        return {str(k): float(x) for k, x in v.items() if isinstance(x, (int, float))}
+    f.__doc__ = "Pole słownikowe `%s` z `life_settled` (summary runnera)." % key
+    return f
+
+
+def _count(life_events, name, pred=None):
+    return float(sum(1 for ev in life_events if ev.get("e") == name and (pred is None or pred(ev.get("p", {})))))
+
+
+def trophy_choice_n(life_events, life_summary):
+    """Los Trofeów: hang (`trophy_hung`), burn (`trophy_burnt` z tacy, auto false), unhang_burn (zdjęte z Haka i spalone –
+    dodatkowo do hang), auto (`trophy_auto_burnt`), left (na tacy przy śmierci) + `total` (= `trophy_added`)."""
+    added = _count(life_events, "trophy_added")
+    if not added:
+        return None
+    hang = _count(life_events, "trophy_hung")
+    auto = _count(life_events, "trophy_auto_burnt")
+    burn = _count(life_events, "trophy_burnt", lambda p: not p.get("auto"))
+    # zdjęte i spalone: od D83 pole `unhung` w `trophy_burnt` (Q-139 c); starsze dzienniki – Trofeum wcześniej na Haku
+    hung_ids, unhang = set(), 0.0
+    for ev in life_events:
+        p = ev.get("p", {})
+        if ev.get("e") == "trophy_hung":
+            hung_ids.add(p.get("trophy"))
+        elif ev.get("e") == "trophy_burnt" and (p.get("unhung") if "unhung" in p else p.get("trophy") in hung_ids):
+            unhang += 1.0
+    return {"hang": hang, "burn": burn - unhang, "unhang_burn": unhang, "auto": auto,
+            "left": max(0.0, added - hang - (burn - unhang) - auto), "total": added}
+    # udziały liczone od `total` (hang + burn + auto + left = total; unhang_burn to część hang)
+
+
+def trophy_choice_share(life_events, life_summary):
+    """Udziały `trophy_choice_n` (próg katalogu: hang lub burn > 80% u każdego bota = brak wyboru)."""
+    c = trophy_choice_n(life_events, life_summary)
+    if not c:
+        return None
+    tot = c.pop("total")
+    return {k: round(v / tot, 3) for k, v in c.items()}
+
+
+def trophy_auto_burnt_share(life_events, life_summary):
+    """Auto-spalone / wszystkie Trofea (M7 §11.7: > 0,50 = gracz nie zagląda do Hakowni – UX)."""
+    c = trophy_choice_n(life_events, life_summary)
+    return None if not c else round(c["auto"] / c["total"], 3)
+
+
+def trophy_sand_s(life_events, life_summary):
+    """Piasek z Pieca (Σ `sand_added` ze źródłem `trophy:*` – zwykłe +0:20, Zegar +0:30, Różaniec fallback)."""
+    return round(sum(float(ev["p"].get("amount_s", 0) or 0) for ev in life_events if ev.get("e") == "sand_added"
+                     and str(ev.get("p", {}).get("source", "")).startswith("trophy:")), 2)
+
+
+def _c3_group(src: str) -> str:
+    """Źródło piasku w limicie C3 → grupa: kill / perk / trophy / crystal (P-050 A, Q-142)."""
+    src = str(src)
+    for g in ("perk", "trophy", "crystal"):
+        if src.startswith(g + ":"):
+            return g
+    return src or "?"
+
+
+def _burns_with_sand(life_events):
+    return [ev.get("p", {}) for ev in life_events if ev.get("e") == "trophy_burnt"
+            and float(ev.get("p", {}).get("sand_requested_s", 0) or 0) > 0]
+
+
+def trophy_sand_requested_s(life_events, life_summary):
+    """Piasek z Pieca przed limitem C3 (Σ `trophy_burnt.sand_requested_s`; P-050 A)."""
+    b = _burns_with_sand(life_events)
+    return round(sum(float(p.get("sand_requested_s", 0) or 0) for p in b), 2) if b else None
+
+
+def trophy_sand_capped_s(life_events, life_summary):
+    """Piasek z Pieca ucięty limitem C3 (Σ requested − `sand_s`; P-050 A)."""
+    b = _burns_with_sand(life_events)
+    if not b:
+        return None
+    return round(sum(max(0.0, float(p.get("sand_requested_s", 0) or 0) - float(p.get("sand_s", 0) or 0)) for p in b), 2)
+
+
+def trophy_burn_capped_n(life_events, life_summary):
+    """Spalenia z piaskiem: full (0 s – cały limit wyczerpany), partial (ucięte częściowo), ok (pełny piasek), n."""
+    b = _burns_with_sand(life_events)
+    if not b:
+        return None
+    full = sum(1 for p in b if p.get("sand_capped") and float(p.get("sand_s", 0) or 0) <= 0)
+    part = sum(1 for p in b if p.get("sand_capped") and float(p.get("sand_s", 0) or 0) > 0)
+    return {"full": float(full), "partial": float(part), "ok": float(len(b) - full - part), "n": float(len(b))}
+
+
+def trophy_burn_capped_share(life_events, life_summary):
+    """Udział spaleń z piaskiem uciętych limitem C3 (całkiem albo częściowo; `trophy_burnt.sand_capped`)."""
+    b = _burns_with_sand(life_events)
+    return round(sum(1 for p in b if p.get("sand_capped")) / len(b), 3) if b else None
+
+
+def trophy_sand_capped_share(life_events, life_summary):
+    """Sekundy z Pieca ucięte / sekundy żądane (ile Pieca zjada limit C3)."""
+    r = trophy_sand_requested_s(life_events, life_summary)
+    return round(trophy_sand_capped_s(life_events, life_summary) / r, 3) if r else None
+
+
+def kill_bonus_capped_by_source(life_events, life_summary):
+    """Zdarzenia `kill_bonus_capped` (limit wyczerpany do zera) po grupie źródła: kill / perk / trophy / crystal."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "kill_bonus_capped":
+            g = _c3_group(ev.get("p", {}).get("source", "?"))
+            out[g] = out.get(g, 0.0) + 1.0
+    return out or None
+
+
+def kill_bonus_capped_s_by_source(life_events, life_summary):
+    """Sekundy odrzucone w `kill_bonus_capped` (Σ `requested_s`) po grupie źródła."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "kill_bonus_capped":
+            p = ev.get("p", {})
+            g = _c3_group(p.get("source", "?"))
+            out[g] = round(out.get(g, 0.0) + float(p.get("requested_s", 0) or 0), 2)
+    return out or None
+
+
+def c3_sand_by_source(life_events, life_summary):
+    """Piasek faktycznie dodany ze źródeł limitu C3 (`sand_added`: kill, trophy:*, crystal:quartz) po grupie. Bez `perk:*` –
+    `sand_added` nie mówi, czy perk był w limicie (borrowed_minute / clockwork_heart są poza C3; perki na victim_died – w)."""
+    out = {}
+    for src, v in _by_source(life_events, "sand_added").items():
+        if src == "kill" or src.startswith(("trophy:", "crystal:quartz")):
+            g = _c3_group(src)
+            out[g] = round(out.get(g, 0.0) + v, 2)
+    return out or None
+
+
+def quartz_sand_s(life_events, life_summary):
+    """Piasek z Kwarcu w Pokucie (`sand_added.source = crystal:quartz`; Q-142)."""
+    return _by_source(life_events, "sand_added").get("crystal:quartz", 0.0)
+
+
+def hooks_bonus_avg(life_events, life_summary):
+    """Średnia premia Haków przy zabójstwie z Krwią (`victim_died.hooks_bonus_pct`, blood > 0)."""
+    v = [float(ev["p"].get("hooks_bonus_pct", 0) or 0) for ev in life_events if ev.get("e") == "victim_died"
+         and float(ev.get("p", {}).get("blood", 0) or 0) > 0]
+    return round(sum(v) / len(v), 4) if v else None
+
+
+def hooks_blood_est(life_events, life_summary):
+    """Krew dzięki Hakom (przybliżenie dolne): Σ blood × h / (1 + h + Kat + Seria) – reszta premii (Passa, Grzech,
+    Granat) nieznana w payloadzie. Dokładnie: A/B `trophies.hook_bonus` na tych samych seedach."""
+    tot = 0.0
+    for ev in life_events:
+        if ev.get("e") != "victim_died":
+            continue
+        p = ev.get("p", {})
+        h = float(p.get("hooks_bonus_pct", 0) or 0)
+        if h > 0:
+            other = float(p.get("helper_bonus_pct", 0) or 0) + float(p.get("series_bonus_pct", 0) or 0)
+            tot += float(p.get("blood", 0) or 0) * h / (1.0 + h + other)
+    return round(tot, 1)
+
+
+def hook_blood_spent(life_events, life_summary):
+    """Krew wydana na Haki (Σ `hook_bought.price`)."""
+    return float(sum(float(ev["p"].get("price", 0) or 0) for ev in life_events if ev.get("e") == "hook_bought"))
+
+
+def rare_victims_total(life_events, life_summary):
+    """Rzadcy w życiu (summary `rare_victims` special + innocent)."""
+    d = _summary_dict("rare_victims")(life_events, life_summary)
+    return None if d is None else float(sum(d.values()))
+
+
+def _rare_arrived(kind):
+    def f(life_events, life_summary):
+        return _count(life_events, "victim_arrived", lambda p: str(p.get("rare_kind", "")) == kind)
+    f.__doc__ = "Przybyli rzadcy rodzaju `%s` (`victim_arrived.rare_kind`)." % kind
+    return f
+
+
+def _rare_outcome(kind, name):
+    def f(life_events, life_summary):
+        return _count(life_events, name, lambda p: str(p.get("rare_kind", "")) == kind)
+    f.__doc__ = "`%s` z `rare_kind = %s`." % (name, kind)
+    return f
+
+
+def _kill_share(kind):
+    def f(life_events, life_summary):
+        k = _count(life_events, "victim_died", lambda p: str(p.get("rare_kind", "")) == kind)
+        s = _count(life_events, "victim_spared", lambda p: str(p.get("rare_kind", "")) == kind)
+        return None if k + s == 0 else round(k / (k + s), 3)
+    f.__doc__ = "Udział zabitych wśród rozstrzygniętych `%s` (próg katalogu: > 0,80 jedna strona)." % kind
+    return f
+
+
+def marked_regular(life_events, life_summary):
+    """Mianownik szansy Naznaczonego: zwykli (nie rzadcy) = `victims_rolled` − rzadcy (rzadcy nie bywają Naznaczeni)."""
+    n = _summary_num("victims_rolled")(life_events, life_summary)
+    r = rare_victims_total(life_events, life_summary)
+    return None if n is None else n - (r or 0.0)
+
+
+def marked_outcome_n(life_events, life_summary):
+    """`marked_resolved.outcome`: kill / spare / lost (Pokuta) + total."""
+    out = {"kill": 0.0, "spare": 0.0, "lost": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "marked_resolved":
+            o = str(ev.get("p", {}).get("outcome", "?"))
+            out[o] = out.get(o, 0.0) + 1.0
+    out["total"] = sum(out.values())
+    return out if out["total"] else None
+
+
+def marked_kill_share(life_events, life_summary):
+    c = marked_outcome_n(life_events, life_summary)
+    return None if not c else round(c["kill"] / c["total"], 3)
+
+
+def marked_gap_max(life_events, life_summary):
+    """Najdłuższa susza: najwięcej zwykłych ofiar pod rząd bez Naznaczonego (`victim_arrived` source chute/start,
+    rare_kind pusty). Test M7: < 40."""
+    best = cur = 0
+    for ev in life_events:
+        if ev.get("e") != "victim_arrived":
+            continue
+        p = ev.get("p", {})
+        if str(p.get("rare_kind", "")):
+            continue
+        if p.get("marked"):
+            cur = 0
+        else:
+            cur += 1
+            best = max(best, cur)
+    return float(best)
+
+
+def years_from_marked(life_events, life_summary):
+    """Lata ze źródeł Naznaczonych (marked_kill, marked_spare, trophy:marked_hourglass) – w M7 = wszystkie Lata."""
+    d = _summary_dict("years_by_source")(life_events, life_summary) or {}
+    return float(sum(v for k, v in d.items() if k.startswith("marked") or k == "trophy:marked_hourglass"))
+
+
+def years_per_min(life_events, life_summary):
+    return _per_min(_summary_num("years_collected")(life_events, life_summary), life_events, life_summary)
+
+
+def years_source_share(life_events, life_summary):
+    """Udział źródeł Lat (`years_by_source` / `years_collected`). M9: jedno źródło ≤ 10% Progu."""
+    d = _summary_dict("years_by_source")(life_events, life_summary)
+    tot = _summary_num("years_collected")(life_events, life_summary)
+    if not d or not tot:
+        return None
+    return {k: round(v / tot, 3) for k, v in d.items()}
+
+
+def _upgrade_first_s(path):
+    def f(life_events, life_summary):
+        ts = _tick_s(life_events)
+        for ev in life_events:
+            if ev.get("e") == "chute_upgraded" and str(ev.get("p", {}).get("path", "")) == path:
+                return round(int(ev.get("t", 0)) * ts, 2)
+        return None
+    f.__doc__ = "Sekunda pierwszego zakupu `%s` (`chute_upgraded`); None = brak." % path
+    return f
+
+
+def _chute_levels(life_events):
+    """[(tick_od, crowd, sieve, value_mult)] od `life_started` – zmiany z `chute_upgraded`."""
+    t0 = next((int(ev.get("t", 0)) for ev in life_events if ev.get("e") == "life_started"), 0)
+    seq = [(t0, 0, 0, 1.0)]
+    vm = {"crowd": 1.0, "sieve": 1.0}
+    for ev in life_events:
+        if ev.get("e") == "chute_upgraded":
+            p = ev.get("p", {})
+            vm[str(p.get("path", ""))] = float(p.get("value_mult", 1.0) or 1.0)
+            seq.append((int(ev.get("t", 0)), int(p.get("crowd_level", 0)), int(p.get("sieve_level", 0)),
+                        vm["crowd"] * vm["sieve"]))
+    return seq
+
+
+def value_mult_effective(life_events, life_summary):
+    """Mnożnik wyceny Zsypu (Tłum × Sito) uśredniony po czasie życia."""
+    seq = _chute_levels(life_events)
+    end = _end_tick(life_events)
+    tot = w = 0.0
+    for i, (t, c, s, vm) in enumerate(seq):
+        t1 = seq[i + 1][0] if i + 1 < len(seq) else end
+        tot += vm * max(0, t1 - t)
+        w += max(0, t1 - t)
+    return round(tot / w, 3) if w else None
+
+
+def victims_per_min_by_crowd(life_events, life_summary):
+    """Przybyłe ofiary na minutę wg poziomu Tłumu (`victim_arrived` z Zsypu w czasie na poziomie)."""
+    seq = _chute_levels(life_events)
+    end = _end_tick(life_events)
+    ts = _tick_s(life_events)
+    out = {}
+    for i, (t, c, s, vm) in enumerate(seq):
+        t1 = seq[i + 1][0] if i + 1 < len(seq) else end
+        n = sum(1 for ev in life_events if ev.get("e") == "victim_arrived" and t <= int(ev.get("t", 0)) < t1)
+        dur = (t1 - t) * ts
+        key = str(c)
+        a = out.setdefault(key, [0.0, 0.0])
+        a[0] += n
+        a[1] += dur
+    return {k: round(v[0] * 60.0 / v[1], 2) for k, v in out.items() if v[1] >= 30.0} or None
+
+
+def choir_special_income(life_events, life_summary):
+    """Dochód Szczególnych w Chórze wg źródła `choir:<special>`: piasek (s), Dusze, Złom (Kowal przez currency?)."""
+    out = {}
+    for ev in life_events:
+        p = ev.get("p", {})
+        src = str(p.get("source", ""))
+        if not src.startswith("choir:"):
+            continue
+        if ev.get("e") == "sand_added":
+            k = "%s.sand_s" % src[6:]
+            out[k] = round(out.get(k, 0.0) + float(p.get("amount_s", 0) or 0), 2)
+        elif ev.get("e") == "currency_changed" and float(p.get("delta", 0) or 0) > 0:
+            k = "%s.%s" % (src[6:], p.get("currency", "?"))
+            out[k] = out.get(k, 0.0) + float(p["delta"])
+    return out or None
+
+
+def usurer_cap_hits(life_events, life_summary):
+    """Wypłaty Lichwiarza równe limitowi (25) / wszystkie wypłaty – czy cap gryzie (None = brak Lichwiarza)."""
+    v = [float(ev["p"].get("delta", 0) or 0) for ev in life_events if ev.get("e") == "currency_changed"
+         and str(ev.get("p", {}).get("source", "")) == "choir:usurer" and float(ev["p"].get("delta", 0) or 0) > 0]
+    return None if not v else round(sum(1 for x in v if x >= 25) / len(v), 3)
+
+
+def specials_in_choir(life_events, life_summary):
+    """Szczególni, którzy usiedli w Chórze (`choir_joined.kind = special`)."""
+    return _count(life_events, "choir_joined", lambda p: str(p.get("kind", "")) == "special")
+
+
+def helper_took_rare(life_events, life_summary):
+    """Ofiary rzadkie położone przez pomocnika (`victim_placed.placed_by = helper` × `victim_arrived.rare`). Ma być 0."""
+    rare = {int(ev["p"].get("victim", ev["p"].get("id", -1))) for ev in life_events if ev.get("e") == "victim_arrived"
+            and ev.get("p", {}).get("rare")}
+    return float(sum(1 for ev in life_events if ev.get("e") == "victim_placed"
+                     and str(ev.get("p", {}).get("placed_by", "")) == "helper"
+                     and int(ev["p"].get("victim", -1)) in rare))
+
+
+def rosary_used_n(life_events, life_summary):
+    return _count(life_events, "rosary_used")
+
+
+def trophy_special_scars(life_events, life_summary):
+    """Blizny znalezione ze spalenia specjalnego Trofeum (`scar_found.source = trophy_special`)."""
+    return float(sum(float(ev["p"].get("amount", 1) or 1) for ev in life_events if ev.get("e") == "scar_found"
+                     and str(ev.get("p", {}).get("source", "")) == "trophy_special"))
+
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -1390,6 +1766,7 @@ LIFE_METRICS = {
     "sand_added_by_source": sand_added_by_source,
     "sand_removed_by_source": sand_removed_by_source,
     "sand_net_rate_60s": sand_net_rate_60s,
+    "sand_net_rate_180s_flow": sand_net_rate_180s_flow,
     # M2
     "kills": _summary_num("kills"),
     "spared": _summary_num("spared"),
@@ -1568,6 +1945,69 @@ LIFE_METRICS = {
     "trial_surv_confessor": _trial_sum_by_helper("confessor", "survived"),
     "trial_p_confessor": _trial_sum_by_helper("confessor", "p_survive"),
     "executioner_bonus_blood": executioner_bonus_blood,
+    # M7
+    "trophies_total": _summary_num("trophies_total"),
+    "trophies_hung": _summary_num("trophies_hung"),
+    "trophies_burnt": _summary_num("trophies_burnt"),
+    "trophies_auto_burnt": _summary_num("trophies_auto_burnt"),
+    "trophies_by_kind": _summary_dict("trophies_by_kind"),
+    "trophy_choice_n": trophy_choice_n,
+    "trophy_choice_share": trophy_choice_share,
+    "trophy_hang_vs_burn": trophy_choice_share,  # alias ze skilla 
+    "trophy_auto_burnt_share": trophy_auto_burnt_share,
+    "tray_overflow_share": trophy_auto_burnt_share,  # alias z API.md
+    "trophy_sand_s": trophy_sand_s,
+    "trophy_sand_requested_s": trophy_sand_requested_s,
+    "trophy_sand_capped_s": trophy_sand_capped_s,
+    "trophy_sand_capped_share": trophy_sand_capped_share,
+    "trophy_burn_capped_n": trophy_burn_capped_n,
+    "trophy_burn_capped_share": trophy_burn_capped_share,
+    "kill_bonus_capped_by_source": kill_bonus_capped_by_source,
+    "kill_bonus_capped_s_by_source": kill_bonus_capped_s_by_source,
+    "c3_sand_by_source": c3_sand_by_source,
+    "quartz_sand_s": quartz_sand_s,
+    "hooks_end": _summary_num("hooks_end"),
+    "hooks_bought": _summary_num("hooks_bought"),
+    "hooks_hung_end": _summary_num("hooks_hung_end"),
+    "hooks_bonus_end": _summary_num("hooks_bonus_end"),
+    "hooks_bonus_avg": hooks_bonus_avg,
+    "hooks_blood_est": hooks_blood_est,
+    "hook_blood_spent": hook_blood_spent,
+    "free_envelopes": _summary_num("free_envelopes"),
+    "victims_rolled": _summary_num("victims_rolled"),
+    "rare_victims": _summary_dict("rare_victims"),
+    "rare_victims_total": rare_victims_total,
+    "special_arrived": _rare_arrived("special"),
+    "innocent_arrived": _rare_arrived("innocent"),
+    "special_killed": _rare_outcome("special", "victim_died"),
+    "special_spared": _rare_outcome("special", "victim_spared"),
+    "innocent_killed": _rare_outcome("innocent", "victim_died"),
+    "innocent_spared": _rare_outcome("innocent", "victim_spared"),
+    "special_kill_vs_spare": _kill_share("special"),
+    "innocent_kill_vs_spare": _kill_share("innocent"),
+    "marked_total": _summary_num("marked_total"),
+    "marked_regular": marked_regular,
+    "marked_outcome_n": marked_outcome_n,
+    "marked_kill_vs_spare": marked_kill_share,
+    "marked_gap_max": marked_gap_max,
+    "years_collected": _summary_num("years_collected"),
+    "years_by_source": _summary_dict("years_by_source"),
+    "years_lost_streams": _summary_num("years_lost_streams"),
+    "years_from_marked": years_from_marked,
+    "years_per_min": years_per_min,
+    "years_source_share": years_source_share,
+    "crowd_level_at_death": _summary_num("crowd_level"),
+    "sieve_level_at_death": _summary_num("sieve_level"),
+    "crowd_first_s": _upgrade_first_s("crowd"),
+    "sieve_first_s": _upgrade_first_s("sieve"),
+    "value_mult_effective": value_mult_effective,
+    "victims_per_min_by_crowd": victims_per_min_by_crowd,
+    "choir_special_income": choir_special_income,
+    "usurer_cap_hits": usurer_cap_hits,
+    "specials_in_choir": specials_in_choir,
+    "helper_took_rare": helper_took_rare,
+    "rosary_used": rosary_used_n,
+    "trophy_special_scars": trophy_special_scars,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 

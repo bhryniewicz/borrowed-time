@@ -3,7 +3,12 @@
 # Fala: wave_size co wave_interval_s × wave_interval_mult (staty), licznik w Run.life_time_ticks (stoi w pauzie).
 # ROBOCZE (M2 §7, chute.wave_timer_stops_when_full): licznik fali stoi, gdy rynna niepusta.
 # Na poczatku ticku: postep zycia (VictimSystem.update_progress) -> przeliczenie wyceny -> victims_revalued.
-# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1. Instancja: Run.chute.
+# M7 – Tlum (crowd, Krew) i Sito (sieve, Dusze) 0–4 z data/chute_upgrades.json (DB.chute_level): pierscienie
+# = stat rings_start + (rings Tlumu − chute.rings), fala = stat wave_size + (wave Tlumu − chute.wave_size),
+# interwal = (stat wave_interval_s + (interval_s Tlumu − baza) + (interval_s Sita − baza)) × wave_interval_mult
+# (ROBOCZE, kamien M7 §7.6; nowy interwal od nastepnej fali), wycena × value_mult obu (VictimSystem). Zakup ->
+# nowy pierscien od razu (drain), przeliczenie wyceny czekajacych (plakietka = wyplata, F9), chute_upgraded.
+# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1–2.3, §11. Instancja: Run.chute.
 class_name ChuteSystem
 extends RefCounted
 
@@ -15,6 +20,11 @@ var wave_left_ticks: int = 0
 var waves: int = 0
 var victims: VictimSystem
 var effects: EffectSystem
+## M7: poziomy Tlumu i Sita (0 = baza).
+var crowd_level: int = 0
+var sieve_level: int = 0
+## Q-135: why_disabled przy ostatnim poziomie Tlumu/Sita.
+const WHY_MAX: StringName = &"max"
 var _full: bool = false
 var _full_since: int = 0
 
@@ -34,8 +44,12 @@ func dispose() -> void:
 
 ## Start zycia: pierscienie wg rings_start, start_count ofiar od razu (O1), licznik fali od pelnego interwalu.
 func start_life() -> void:
+	crowd_level = 0
+	sieve_level = 0
+	victims.crowd_level = 0
+	victims.sieve_level = 0
 	rings.clear()
-	rings.resize(maxi(0, int(effects.stat(&"rings_start"))))
+	rings.resize(rings_count())
 	gutter.clear()
 	waves = 0
 	_full = false
@@ -55,11 +69,84 @@ func tick(_ticks: int = 1) -> void:
 
 
 func interval_ticks() -> int:
-	return maxi(1, DB.balance.s_to_ticks(effects.stat(&"wave_interval_s") * effects.stat(&"wave_interval_mult")))
+	return maxi(1, DB.balance.s_to_ticks(interval_s()))
+
+
+## Interwal fali w sekundach (przed zaokragleniem do tickow).
+func interval_s() -> float:
+	var base := float(DB.balance.get_value("chute.wave_interval_s", 0.0))
+	var s := effects.stat(&"wave_interval_s")
+	for pair: Array in [[&"crowd", crowd_level], [&"sieve", sieve_level]]:
+		var lv := DB.chute_level(pair[0], pair[1])
+		if lv.has("interval_s"):
+			s += float(lv["interval_s"]) - base
+	return maxf(0.0, s) * effects.stat(&"wave_interval_mult")
 
 
 func wave_size() -> int:
-	return maxi(0, int(effects.stat(&"wave_size")))
+	var add := 0
+	var lv := DB.chute_level(&"crowd", crowd_level)
+	if lv.has("wave"):
+		add = int(lv["wave"]) - int(DB.balance.get_value("chute.wave_size", 0))
+	return maxi(0, int(effects.stat(&"wave_size")) + add)
+
+
+## Pierscienie: stat rings_start + dodatek Tlumu (rings poziomu − chute.rings).
+func rings_count() -> int:
+	var add := 0
+	var lv := DB.chute_level(&"crowd", crowd_level)
+	if lv.has("rings"):
+		add = int(lv["rings"]) - int(DB.balance.get_value("chute.rings", 0))
+	return maxi(0, int(effects.stat(&"rings_start")) + add)
+
+
+# --- Tlum i Sito (M7) -------------------------------------------------------------------------------------------
+
+func level_of(path: StringName) -> int:
+	return crowd_level if path == &"crowd" else sieve_level
+
+
+## Nastepny poziom ({} = max) z chute_upgrades.json.
+func next_level(path: StringName) -> Dictionary:
+	return DB.chute_level(path, level_of(path) + 1)
+
+
+## {ok, why}: max_level / no_blood / no_souls.
+func can_upgrade(path: StringName) -> Dictionary:
+	var nx := next_level(path)
+	if nx.is_empty():
+		return {"ok": false, "why": WHY_MAX}
+	var cur := StringName(str(nx.get("currency", "blood")))
+	if Run.currency_value(cur) < int(nx.get("cost", 0)):
+		return {"ok": false, "why": StringName("no_%s" % cur)}
+	return {"ok": true, "why": &""}
+
+
+## Zakup poziomu (sprawdz can_upgrade wczesniej): zaplata, poziom +1, nowe pierscienie od razu, przeliczenie wyceny.
+func upgrade(path: StringName) -> Dictionary:
+	var nx := next_level(path)
+	var cur := StringName(str(nx.get("currency", "blood")))
+	var cost := int(nx.get("cost", 0))
+	Run.spend(cur, cost, StringName("chute:%s" % path))
+	if path == &"crowd":
+		crowd_level += 1
+	else:
+		sieve_level += 1
+	victims.crowd_level = crowd_level
+	victims.sieve_level = sieve_level
+	var want := rings_count()
+	while rings.size() < want:
+		rings.append(null)
+	_revalue_all()
+	var p := {
+		"path": String(path), "level": level_of(path), "cost": cost, "currency": String(cur), "rings": rings.size(),
+		"wave_size": wave_size(), "interval_s": DB.balance.ticks_to_s(interval_ticks()),
+		"value_mult": victims.chute_value_mult(), "rare_pct": victims.rare_share() * VictimSystem.PCT,
+		"light_pct": victims.light_pct(), "crowd_level": crowd_level, "sieve_level": sieve_level,
+	}
+	EventBus.emit(&"chute_upgraded", p)
+	drain()
+	return p
 
 
 ## Fala: wave_size ofiar do rynny, potem drain(). Licznik od nowa.
@@ -144,10 +231,20 @@ func to_json() -> Dictionary:
 	var g: Array = []
 	for v: VictimSystem.VictimInst in gutter:
 		g.append(v.to_json())
+	var shares := {}
+	var table := victims.share_table()
+	for k: Variant in table:
+		shares[String(k)] = float(table[k])
 	return {
 		"rings": r, "gutter": g, "gutter_count": gutter.size(), "full": is_full(),
 		"wave_left_s": next_wave_s(), "wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
 		"wave_size": wave_size(), "waves": waves, "progress_mult": victims.progress_mult(),
+		"crowd_level": crowd_level, "sieve_level": sieve_level, "crowd_max": DB.chute_max_level(&"crowd"),
+		"sieve_max": DB.chute_max_level(&"sieve"), "crowd_next": next_level(&"crowd"),
+		"sieve_next": next_level(&"sieve"), "value_mult": victims.chute_value_mult(),
+		"rare_pct": victims.rare_share() * VictimSystem.PCT, "light_pct": victims.light_pct(),
+		"marked_pct": victims.marked_chance() * VictimSystem.PCT, "marked_since": victims.marked_since,
+		"shares": shares,
 	}
 
 

@@ -1,0 +1,30 @@
+{
+ "id": "trophy_purse",
+ "out": "assets/sprites/trophies/trophy_purse.png",
+ "note": "Sakiewka – specjalne Trofeum Lichwiarza (spalenie: Krew); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...V...V...",
+   "..VDVVVDV..",
+   "...VDDDV...",
+   "...VfFfV...",
+   "..VFFFFfV..",
+   ".VFbFFFffV.",
+   "VFbFFFFFffV",
+   "VFFFbBFFffV",
+   "VFFFFFFFffV",
+   "VfFFFFFfffV",
+   ".VfffffffV.",
+   "..VVVVVVV.."
+  ]
+ ]
+}

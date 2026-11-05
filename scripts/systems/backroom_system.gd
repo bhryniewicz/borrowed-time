@@ -167,6 +167,11 @@ func all_open() -> bool:
 	return true
 
 
+## Kamien, od ktorego Klucz daje +1 YEAR (balance.json → backroom.key_year_milestone, M9).
+static func key_year_milestone() -> String:
+	return str(DB.balance.get_value("backroom.key_year_milestone", "M9"))
+
+
 ## {ok, why}: no_key, unknown, not_locked (pomieszczenie), floor_full (slot – D1), not_yet (year do M9).
 func can_use_key(target: StringName) -> Dictionary:
 	if Run.keys <= 0:
@@ -177,7 +182,8 @@ func can_use_key(target: StringName) -> Dictionary:
 				return _no(WHY_FLOOR_FULL)
 			return {"ok": true, "why": &""}
 		TARGET_YEAR:
-			if not EffectSystem.is_implemented(&"add_years"):
+			# M7: add_years implemented (licznik Lat), ale Klucz → +1 YEAR dopiero z Progiem (M9 – mechaniki/08 §2.6).
+			if not EffectSystem.is_implemented(&"add_years") or not DB.milestone_ready(key_year_milestone()):
 				return _no(WHY_NOT_YET)
 			return {"ok": true, "why": &""}
 	var def := DB.room(target) as RoomDef

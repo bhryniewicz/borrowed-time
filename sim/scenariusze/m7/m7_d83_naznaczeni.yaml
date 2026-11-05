@@ -1,0 +1,21 @@
+# Po D83: P-043 B – Naznaczeni 2% + 1 pp (rachunek 9,08%, test_marked_pity limit suszy 47). Nowe seedy (9–24), krwawy, „życie D7”.
+nazwa: m7-d83-naznaczeni
+hipoteza: "2% + 1 pp daje 8,5–9,5% zwykłych ofiar, najdłuższa susza < 47"
+kryterium: "pula marked_total / marked_regular ∈ [0,07, 0,11]; marked_gap_max < 47"
+typ: regresja
+warianty:
+  - {_etykieta: b2-p1, hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+zycia_na_sesje: 1
+metryki: [life_length_s, victims_rolled, marked_total, marked_regular, marked_gap_max, marked_outcome_n, years_collected, years_per_min,
+          years_by_source, actions_rejected]
+kontrole:
+  - {nazwa: SUSZA NAZNACZONYCH ≥ 47 (TEST GUT), metryka: marked_gap_max, zakres: [0, 46]}
+pule:
+  - {nazwa: NAZNACZENI POZA 7–11% ZWYKŁYCH, licznik: marked_total, mianownik: marked_regular, grupuj: wariant, zakres: [0.07, 0.11], min_mianownik: 500}
+cele: [life_length_s]

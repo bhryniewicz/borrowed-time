@@ -1,0 +1,23 @@
+# Po D83 (2026-11-04): P-044 A (Piec w limicie zabójstw C3, Q-139 a) vs B (wdrożone: 5 s bez limitu). Seedy jak m7-piec5.
+nazwa: m7-d83-piec
+hipoteza: "A (20 s w limicie C3) trzyma 0 żyć do 20:00 i okna 180 s < 0 przy dłuższym życiu bez Tłumu niż B (5 s)"
+kryterium: "0 żyć ≥ 1199 s; sand_net_rate_180s_flow < 0; krwawy/duszny ≤ 1,35 (B: 1,31)"
+typ: ab
+warianty:
+  - {_etykieta: b5,     hourglass.start_sand: 400}
+  - {_etykieta: b5cap,  hourglass.start_sand: 400, trophies.burn_kill_capped: true}
+  - {_etykieta: a10cap, hourglass.start_sand: 400, trophies.burn_sand_s: 10, trophies.burn_kill_capped: true}
+  - {_etykieta: a20cap, hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [5, 6, 7, 8, 9, 10]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, trophies_total, trophy_sand_s, trophy_choice_share, sand_added_by_source, kill_bonus_s,
+          crowd_level_at_death, sieve_level_at_death, sand_net_rate_60s_flow, sand_net_rate_180s_flow, years_per_min, scars_per_life, actions_rejected]
+kontrole:
+  - {nazwa: ŻYCIE DO 20:00 (NIESKOŃCZONE), metryka: life_length_s, zakres: [0, 1199]}
+  - {nazwa: TRWAŁY DOCHÓD ≥ ODPŁYW (OKNO 180 S), metryka: sand_net_rate_180s_flow, zakres: [-99, -0.001]}
+cele: [life_length_s]

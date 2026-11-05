@@ -1,8 +1,8 @@
 {
-  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect). Kind 'machine_rule' (M5): reguła szczególna Maszyny – MachineDef.special_rule (id bez prefiksu), liczby w balance.json → resolve.*, kod ResolveSystem; nie do użycia w perkach/kartach.",
+  "_howto": "Katalog typów efektów (D44: typy zatwierdza Mechanik). Nowy typ: wpis wg _schema ze status 'planned' i milestone; potem kod w EffectSystem + test GUT Mechanika -> status 'implemented'. Dane zawartości (perki, karty, Kajdany, węzły) mogą użyć typu 'planned' tylko ze statusem waiting_for_effect. Projektant zamawia typ przez docs/KOLEJKA.md. Kind 'crystal' (M4): efekt kryształu w Maszynie danej rodziny – wpisy w CrystalDef.effects {effect, value}, czyta MachineSystem/ResolveSystem (nie EffectSystem.apply_effect). Kind 'machine_rule' (M5): reguła szczególna Maszyny – MachineDef.special_rule (id bez prefiksu), liczby w balance.json → resolve.*, kod ResolveSystem; nie do użycia w perkach/kartach. Kind 'trophy_burn' (M7): efekt spalenia Trofeum danego rodzaju w Piecu (data/trophies.json → kinds.<id>.burn – lista efektów typów instant; kod TrophySystem.burn); nie do użycia w perkach/kartach. Kind 'choir_special' (M7): efekt Szczególnego na miejscu Szczególnego w Chórze (data/choir_specials.json – lista efektów typów z katalogu; kod SurvivorSystem); nie do użycia w perkach/kartach.",
   "_schema": {
     "id": "string",
-    "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule",
+    "kind": "stat_mod|instant|event_hook|flag|crystal|machine_rule|trophy_burn|choir_special",
     "params": [],
     "status": "planned|implemented",
     "owner": "system",
@@ -298,10 +298,10 @@
       "params": [
         "value"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "years",
-      "milestone": "M8",
-      "note": "karty/klucz (M7/M8)"
+      "milestone": "M7",
+      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz/Danina – M8/M9 · test_marked.gd, test_trophy_system.gd"
     },
     {
       "id": "delayed",
@@ -668,10 +668,154 @@
         "cap",
         "every_s"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "survivor",
       "milestone": "M7",
-      "note": "Lichwiarz w Chórze (data/choir_specials.json): co every_s +value × posiadane Dusze (w dół do 5), max cap; 0 przy 0 Dusz (mechaniki/06 §3)"
+      "note": "Lichwiarz w Chórze (data/choir_specials.json): co every_s +value × posiadane Dusze, w dół do resolve.round_to, max cap; 0 przy 0 Dusz → Run.earn(souls, źródło choir:usurer) · test_choir_specials.gd"
+    },
+    {
+      "id": "years_stream",
+      "kind": "instant",
+      "params": [
+        "value",
+        "every_s",
+        "count"
+      ],
+      "status": "implemented",
+      "owner": "years",
+      "milestone": "M7",
+      "note": "YearsSystem.add_stream: +value lat co every_s czasu życia (stoi w pauzie) × count; przepada przy śmierci (years_stream_lost). M7: Naznaczony ocalony w Próbie (1 rok / 30 s × 6) · test_marked.gd"
+    },
+    {
+      "id": "free_envelope",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M7",
+      "note": "Talia (THE DECK): Run.free_envelopes += value (licznik FREE ENVELOPE n; użycie – M8, ROBOCZE: nie podnosi licznika ceny, Czarna też) · test_trophy_system.gd"
+    },
+    {
+      "id": "choir_to_helper_free",
+      "kind": "instant",
+      "params": [
+        "value",
+        "fallback_sand_s"
+      ],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Różaniec (THE ROSARY): +value wyborów rosary_pick {member, class} (członek Chóru → pomocnik za darmo, HelperSystem.recruit free); pusty Chór (bez zwykłych członków) → +fallback_sand_s piasku od razu (ROBOCZE) · test_trophy_system.gd"
+    },
+    {
+      "id": "trophy_burn:common",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum common w Piecu: add_sand_instant trophies.burn_sand_s (+0:05 – P-044 B, D83; poza limitem zabójstw, chyba że trophies.burn_kill_capped – Q-139) – data/trophies.json kinds.common.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:clock",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum clock w Piecu: add_sand_instant trophies.special.clock_sand_s (+0:30) – data/trophies.json kinds.clock.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:hammer",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum hammer w Piecu: add_scrap trophies.special.hammer_scrap (15) – data/trophies.json kinds.hammer.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:purse",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum purse w Piecu: add_blood trophies.special.purse_blood (100) – data/trophies.json kinds.purse.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:deck",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum deck w Piecu: free_envelope trophies.special.deck_envelopes (1 – użycie M8) – data/trophies.json kinds.deck.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:rosary",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum rosary w Piecu: choir_to_helper_free trophies.special.rosary_helpers / rosary_fallback_sand_s – data/trophies.json kinds.rosary.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn:marked_hourglass",
+      "kind": "trophy_burn",
+      "params": [],
+      "status": "implemented",
+      "owner": "trophy",
+      "milestone": "M7",
+      "note": "Spalenie Trofeum marked_hourglass w Piecu: add_years trophies.special.marked_years (+2; nie da się powiesić) – data/trophies.json kinds.marked_hourglass.burn · test_trophy_system.gd · ROBOCZE"
+    },
+    {
+      "id": "choir_special:clockmaker",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny clockmaker na miejscu Szczególnego w Chórze (P2): add_sand_instant 5 co 60 s – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
+    },
+    {
+      "id": "choir_special:smith",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny smith na miejscu Szczególnego w Chórze (P2): add_scrap 5 co 120 s – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
+    },
+    {
+      "id": "choir_special:usurer",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny usurer na miejscu Szczególnego w Chórze (P2): souls_interest 5% Dusz co 60 s, max 25 – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
+    },
+    {
+      "id": "choir_special:gambler",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny gambler na miejscu Szczególnego w Chórze (P2): stat_mod trial_survive_add +5 (do końca życia) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
+    },
+    {
+      "id": "choir_special:priest",
+      "kind": "choir_special",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M7",
+      "note": "Szczególny priest na miejscu Szczególnego w Chórze (P2): stat_mod recruit_cost_mult ×0 (rekrutacja FREE – D89) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
     }
   ]
 }

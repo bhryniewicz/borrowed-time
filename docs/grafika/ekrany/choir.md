@@ -11,7 +11,7 @@ Odczyt stanu w jednym miejscu: `SurvivorBits` (`scripts/ui/survivor_bits.gd`) �
 - Próg (40,650; 1010): `ThresholdPanel` (niżej). Plakietka `THE SAND STILL FALLS · n WAITING` (prawy górny róg). Pasek przejść (`M6Nav`, 22 od dołu; `THE CHOIR` bieżący).
 - Klik śpiewającego → `ClassChoice` obok niszy: `RECRUIT · 0:15` (cena `cost.sand_s` akcji `choir_recruit {member, class}`, 0 → `FREE`), Kat / Spowiednik ×3 + rodziny (`preview.families`); zablokowane z powodem `WHY_*`.
 
-Nieaktualne w makiecie: `+1 PLACE · 60` (P2: 50/100/150/200 – cena z akcji), ławy zamiast nisz (system: nisze `bay-*`), demon w rogu (w grze dymek demona tylko przez samouczek), `CELL +15/20S` na kaflu Dusz (Ciepła Cela – M8).
+Nieaktualne w makiecie: `+1 PLACE · 60` (P2: 50/100/150/200 – cena z akcji), ławy zamiast nisz (system: nisze `bay-*`), `CELL +15/20S` na kaflu Dusz (Ciepła Cela – M8). **M7 (Q-132):** (a) demon w rogu jest – `RoomDemon` (portret ×5 w ramce 132×132 na ramie + dymek `UI_DEMON_SAY_CHOIR`; to samo w Alembiku i Kaplicy; bez przycisku `COUNTER` – W2); (b) panel `THE CHOIR SINGS`: wiersz `SPECIAL 1 / 1 · CLOCKMAKER` (ikona `icon_special_<id>`) i tekst efektu Szczególnego `TextFmt.text(choir_specials.json)` (Pixelify `bone`), puste miejsce `SPECIAL 0 / 1 · EMPTY`.
 
 ## Karta Ocalonego przy Maszynie (`scenes/ui/components/survivor_card.tscn`, `SurvivorCard`)
 - Warstwa `Walkers` (nad ścianą), dolna krawędź 40 px nad płytą Maszyny, środkiem nad Maszyną; nie blokuje Maszyny.

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=188 format=3]
+[gd_resource type="Theme" load_steps=197 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -89,6 +89,10 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_survivor.png" id="t_survivor"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_survivor_rare.png" id="t_survivor_rare"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_tag_grace.png" id="t_tag_grace"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_trophy_card_rare.png" id="t_trophy_card_rare"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_trophy_card_on.png" id="t_trophy_card_on"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_sum_blood.png" id="t_sum_blood"]
+[ext_resource type="Texture2D" path="res://assets/theme/9p_bang.png" id="t_bang"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_stripes_pause.png" id="t_stripes_pause"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_checker.png" id="t_checker"]
 
@@ -1221,6 +1225,69 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxTexture" id="sb_trophy_card"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_wave")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_trophy_card_rare"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_trophy_card_rare")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_trophy_card_on"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_trophy_card_on")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_sum_blood"]
+content_margin_left = 17.0
+content_margin_top = 8.0
+content_margin_right = 17.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_sum_blood")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="sb_bang"]
+content_margin_left = 5.0
+content_margin_top = 0.0
+content_margin_right = 5.0
+content_margin_bottom = 0.0
+texture = ExtResource("t_bang")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
 [sub_resource type="StyleBoxFlat" id="sb_focus"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -1542,6 +1609,16 @@ PanelSurvivorRare/base_type = &"PanelContainer"
 PanelSurvivorRare/styles/panel = SubResource("sb_survivor_rare")
 PanelTagGrace/base_type = &"PanelContainer"
 PanelTagGrace/styles/panel = SubResource("sb_tag_grace")
+PanelTrophyCard/base_type = &"PanelContainer"
+PanelTrophyCard/styles/panel = SubResource("sb_trophy_card")
+PanelTrophyCardRare/base_type = &"PanelContainer"
+PanelTrophyCardRare/styles/panel = SubResource("sb_trophy_card_rare")
+PanelTrophyCardOn/base_type = &"PanelContainer"
+PanelTrophyCardOn/styles/panel = SubResource("sb_trophy_card_on")
+PanelSumBlood/base_type = &"PanelContainer"
+PanelSumBlood/styles/panel = SubResource("sb_sum_blood")
+PanelBang/base_type = &"PanelContainer"
+PanelBang/styles/panel = SubResource("sb_bang")
 LabelDark/base_type = &"Label"
 LabelDark/colors/font_color = Color(0.105882, 0.101961, 0.113725, 1)
 LabelDark/font_sizes/font_size = 16

@@ -2,6 +2,8 @@
 # `.cl-ringfree`, `.cl-ringlock`). Układ w px pola gry = współrzędne makiety względem wnętrza ramy (PlayField).
 # Ofiary (`Damned`) stoją stopami w (x pierścienia, VICTIM_FEET_Y). Pełna rynna → nogi w Zsypie (taśma `legs`).
 # Tryb krwi ograniczonej: ściana i Zsyp `_reduced` (bez zacieków i krwi na blasze). Dane: snapshot `chute`.
+# M7: klik Zsypu → ChuteTip (fala, Tłum, Sito z zakupem `buy_sieve`, RARE, MARKED); pierwsze wolne mocowanie
+# `RING 40` = następny poziom Tłumu (D28) – klik → `buy_crowd` (cena z akcji; brak Krwi → cena `alarm`).
 class_name WallView
 extends Control
 
@@ -39,6 +41,9 @@ var _falling_t := 0.0
 var _falling_n := 0
 var _selected := -1
 var _ring_count := -1
+var _tip: ChuteTip = null
+var _crowd_t := 0.0
+var _crowd_key := ""
 
 
 func _ready() -> void:
@@ -99,7 +104,7 @@ func _reset() -> void:
 func sync(chute: Dictionary, delta: float) -> void:
 	var rings: Array = chute.get("rings", [])
 	if rings.size() != _ring_count:
-		_build_rings(rings.size())
+		_build_rings(rings.size(), int(chute.get("crowd_level", 0)))
 	var seen := {}
 	for i in rings.size():
 		var v: Variant = rings[i]
@@ -126,6 +131,14 @@ func sync(chute: Dictionary, delta: float) -> void:
 			(_victims[vid] as Node).queue_free()
 			_victims.erase(vid)
 	_sync_wave(chute, delta)
+	_crowd_t -= delta
+	if _crowd_t <= 0.0:  # stan zakupu Tłumu i tooltip – odczyt co 1/4 s (available_actions)
+		_crowd_t = 0.25
+		_sync_crowd()
+		if _tip != null and _tip.visible:
+			_tip.refresh()  # MARKED n% rośnie z pity, Sito/fala po zakupach
+		if _tip != null and _tip.visible:
+			_tip.refresh()
 	var full := int(chute.get("gutter_count", 0)) > 0
 	if full != _legs.visible:
 		_legs.visible = full
@@ -153,7 +166,43 @@ func _sync_wave(chute: Dictionary, delta: float) -> void:
 		"t": Hourglass.format_seconds(roundi(interval))})
 
 
-func _build_rings(n: int) -> void:
+## Pierwsze wolne mocowanie = zakup Tłumu (`buy_crowd`): cena z akcji, jasny napis gdy stać, `alarm` gdy brak Krwi.
+func _sync_crowd() -> void:
+	if _locks.is_empty():
+		return
+	var a := SurvivorBits.find(GameAPI.available_actions(), ["buy_crowd"])
+	var key := JSON.stringify(a)
+	if key == _crowd_key:
+		return
+	_crowd_key = key
+	var p := _locks[0]
+	if a.is_empty():
+		return
+	var ok := bool(a.get("enabled", false))
+	var row := p.get_child(0) as HBoxContainer
+	var price := int((a.get("cost", {}) as Dictionary).get("blood", 0))
+	for c in row.get_children():
+		if c is Label:
+			(c as Label).add_theme_color_override(&"font_color", Pal.BONE if ok else Pal.FLESH_DARK)
+	if price > 0 and row.get_child_count() >= 3:
+		var pl := row.get_child(2) as Label
+		pl.text = str(price)
+		if not ok and str(a.get("why_disabled", "")) == "no_blood":
+			pl.add_theme_color_override(&"font_color", Pal.ALARM)
+	p.tooltip_text = tr("ACTION_BUY_CROWD") if ok else SurvivorBits.why(a)
+	p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if ok else Control.CURSOR_ARROW
+
+
+func _on_lock_input(e: InputEvent, k: int) -> void:
+	if k != 0 or not (e is InputEventMouseButton and (e as InputEventMouseButton).pressed
+			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT):
+		return
+	SurvivorBits.decide(SurvivorBits.find(GameAPI.available_actions(), ["buy_crowd"]))
+	_crowd_key = ""
+	accept_event()
+
+
+func _build_rings(n: int, crowd_level := 0) -> void:
 	for r in _rings:
 		r.queue_free()
 	for l in _locks:
@@ -164,7 +213,9 @@ func _build_rings(n: int) -> void:
 	_locks.clear()
 	_free.clear()
 	_ring_count = n
-	# ceny mocowań = poziomy Tłumu (D28) z balance.json → chute.ring_prices (Q-048)
+	_crowd_key = ""
+	# ceny mocowań = kolejne poziomy Tłumu (D28) z balance.json → chute.ring_prices (Q-048), od bieżącego poziomu;
+	# pierwsze mocowanie dostaje cenę z akcji `buy_crowd` (_sync_crowd)
 	var prices: Array = DB.balance.get_value("chute.ring_prices", [])
 	for i in RING_X.size():
 		var cx := RING_X[i]
@@ -180,12 +231,13 @@ func _build_rings(n: int) -> void:
 			var row := UiBits.hbox(4)
 			row.add_child(UiBits.label(tr("UI_RING"), &"LabelLabel", Pal.FLESH_DARK))
 			var k := i - n
-			if k < prices.size():
+			if crowd_level + k < prices.size():
 				row.add_child(UiBits.currency_icon("blood"))
-				row.add_child(UiBits.label(str(int(prices[k])), &"LabelLabel", Pal.FLESH_DARK))
+				row.add_child(UiBits.label(str(int(prices[crowd_level + k])), &"LabelLabel", Pal.FLESH_DARK))
 			p.add_child(row)
 			p.mouse_filter = Control.MOUSE_FILTER_STOP
 			p.tooltip_text = tr("UI_RING_LATER")
+			p.gui_input.connect(_on_lock_input.bind(k))
 			p.resized.connect(func() -> void: p.position = Vector2(roundf(cx - p.size.x * 0.5), LOCK_Y))
 			add_child(p)
 			_locks.append(p)
@@ -234,4 +286,18 @@ func _on_chute_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		chute_pressed.emit()
+		_toggle_tip()
 		accept_event()
+
+
+## Tooltip Zsypu (M7): obok Zsypu, nad ścianą; drugi klik chowa.
+func _toggle_tip() -> void:
+	if _tip == null:
+		_tip = ChuteTip.new()
+		_tip.z_index = 10
+		_tip.position = Vector2(CHUTE_POS.x + 168, WAVE_POS.y)
+		add_child(_tip)
+		return
+	_tip.visible = not _tip.visible
+	if _tip.visible:
+		_tip.refresh()

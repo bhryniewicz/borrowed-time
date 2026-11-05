@@ -271,7 +271,10 @@ def build_runs(sc, mode, meta_dir=None):
         for seed in seeds_for(sc, mode):
             for rep in ([0, 1] if repeat else [0]):
                 runs.append({
-                    "variant": label, "overrides": ov, "character": char, "bot": bot,
+                    # M7: `nadpisania_stale` – nadpisania gry dla każdego przebiegu, poza etykietą wariantu (izolacja
+                    # starszych regresji od reguł nowego kamienia bez zmiany etykiet i porównań, np. Piec 0 s w m2–m6)
+                    "variant": label, "overrides": dict(dict(sc.get("nadpisania_stale") or {}), **ov),
+                    "character": char, "bot": bot,
                     "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 1)),
                     "meta_label": m_label, "meta_path": m_path,
                     "max_ticks": sc.get("max_ticks"),
@@ -347,7 +350,7 @@ def content_digest(events):
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def analyse(results, wanted, seed_alarm=True, by_life=False):
+def analyse(results, wanted, seed_alarm=True, by_life=False, known_rejects=None):
     """Per sesja i per życie: metryki + alarmy M0 (od M2: seed bez wpływu na grę = alarm)."""
     life_rows, sess_rows, alarms, notes = [], [], [], []
     for res in results:
@@ -386,7 +389,13 @@ def analyse(results, wanted, seed_alarm=True, by_life=False):
                 lrow.update(metrics.expand(name, fn(by_life.get(life_no, []), ls)))
             life_rows.append(lrow)
             if lrow.get("actions_rejected"):
-                alarms.append("ODRZUCONE AKCJE BOTA (%d): %s życie %d" % (lrow["actions_rejected"], tag, life_no))
+                # M7: `odrzucenia_znane: {bot: {max: n, q: "Q-…"}}` – znany błąd bota (prośba w KOLEJKA) → uwaga, nie alarm
+                kr = (known_rejects or {}).get(res["bot"]) or {}
+                if kr and lrow["actions_rejected"] <= float(kr.get("max", 0)):
+                    notes.append("odrzucone akcje bota (%d) – znany błąd %s: %s życie %d" % (
+                        lrow["actions_rejected"], kr.get("q", "?"), tag, life_no))
+                else:
+                    alarms.append("ODRZUCONE AKCJE BOTA (%d): %s życie %d" % (lrow["actions_rejected"], tag, life_no))
 
     # determinizm: ten sam seed (powtórka) = bajt w bajt ten sam dziennik
     key = lambda r: (r["variant"], r["character"], r["bot"], r["seed"])  # noqa: E731
@@ -713,7 +722,7 @@ def main(argv=None):
 
     life_rows, sess_rows, alarms, notes, checks, aggs = analyse(
         results, wanted, seed_alarm=bool(sc.get("seed_zmienia_gre", True)),
-        by_life=bool(sc.get("grupuj_po_zyciu", False)))
+        by_life=bool(sc.get("grupuj_po_zyciu", False)), known_rejects=sc.get("odrzucenia_znane"))
     sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows)
     alarms += sc_alarms
     notes += sc_notes

@@ -1,0 +1,28 @@
+{
+ "id": "trophy_mask_reduced",
+ "out": "assets/sprites/trophies/trophy_mask_reduced.png",
+ "note": "Maska (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...VVVVV...",
+   "..VBBBBBV..",
+   ".VBBBBBBbV.",
+   "VaBVVBVVbaV",
+   ".VBVVBVVbV.",
+   ".VBBBbBBbV.",
+   ".VBBbbbBbV.",
+   "..VBVVVfV..",
+   "..VbBBbfV..",
+   "...VbffV...",
+   "....VVV...."
+  ]
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "trophy_hammer",
+ "out": "assets/sprites/trophies/trophy_hammer.png",
+ "note": "Młot – specjalne Trofeum Kowala (spalenie: Złom); bez krwi – bez wariantu _reduced; ×5 jak Trofea systemu (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".VVVVVV....",
+   "VaaaaaaV...",
+   "VaAAAAAvV..",
+   "VvvvFfvvV..",
+   ".VVVFfVV...",
+   "...VFfV....",
+   "...VFfV....",
+   "...VFfV....",
+   "...VFfV....",
+   "...VfDV....",
+   "....VV....."
+  ]
+ ]
+}

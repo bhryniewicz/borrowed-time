@@ -9,9 +9,15 @@
 # (machine_boost_timed – Szal) z boost_started/boost_ended; typy add_crystal(_start), room_prebuilt, room_open_start,
 # timed_stat_mod, machine_boost_timed, ransom_step, counter_item_unlock. active_chips() -> HUD i boty.
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
+# M7: add_years, years_stream (Run.years_sys), free_envelope (Run.free_envelopes), choir_to_helper_free (Rozaniec –
+# Run.trophies.offer_rosary), souls_interest (Lichwiarz w Chorze: +value × Dusze w dol do round_to, max cap).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5.
 class_name EffectSystem
 extends RefCounted
+
+## Typy M7 (Lata, Trofea, Szczegolni w Chorze) – _apply_m7.
+const M7_TYPES: Array[StringName] = [&"add_years", &"years_stream", &"free_envelope", &"choir_to_helper_free",
+	&"souls_interest"]
 
 ## Ostrzezenia o typach planned/nieznanych – raz na typ w procesie.
 static var _warned: Dictionary = {}
@@ -316,14 +322,50 @@ func apply_effect(effect: Dictionary, source: StringName) -> bool:
 			return true
 		&"add_crystal", &"add_crystal_start", &"room_prebuilt", &"room_open_start", &"timed_stat_mod", \
 				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock", &"schematic_goal_met", \
-				&"hire_helper", &"start_with_helper":
+				&"hire_helper", &"start_with_helper", &"add_years", &"years_stream", &"free_envelope", \
+				&"choir_to_helper_free", &"souls_interest":
 			return _apply_m4(type, effect, source)
+	return false
+
+
+## Typy M7 (Lata, Trofea, Szczegolni w Chorze).
+func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	match type:
+		&"add_years":
+			if Run.years_sys == null:
+				return false
+			Run.years_sys.add_years(float(effect.get("value", 0.0)), source)
+			return true
+		&"years_stream":
+			return Run.years_sys != null and Run.years_sys.add_stream(float(effect.get("value", 0.0)),
+				float(effect.get("every_s", 0.0)), int(effect.get("count", 0)), source) >= 0
+		&"free_envelope":
+			var n := int(effect.get("value", 0))
+			if n <= 0:
+				return false
+			Run.free_envelopes += n
+			return true
+		&"choir_to_helper_free":
+			if Run.trophies == null:
+				return false
+			Run.trophies.offer_rosary(int(effect.get("value", 1)), float(effect.get("fallback_sand_s", 0.0)), source)
+			return true
+		&"souls_interest":
+			var raw := float(Run.souls) * float(effect.get("value", 0.0))
+			var step := float(DB.balance.get_value("resolve.round_to", 1))
+			var amount := int(floorf(raw / step + ResolveSystem.EPS) * step) if step > 0.0 else floori(raw)
+			var cap := float(effect.get("cap", 0.0))
+			if cap > 0.0:
+				amount = mini(amount, int(cap))
+			if amount > 0:
+				Run.earn(&"souls", amount, source)
+			return true
 	return false
 
 
 ## Typy M4 (krysztaly, Zaplecze, Lada, zetony), M5 (schematic_goal_met) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if type == &"hire_helper" or type == &"start_with_helper":
+	if type == &"hire_helper" or type == &"start_with_helper" or M7_TYPES.has(type):
 		return _apply_m6(type, effect, source)
 	match type:
 		&"add_crystal", &"add_crystal_start":
@@ -364,6 +406,8 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 ## Typy M6 (pomocnicy): hire_helper – najem z Lady (CounterSystem dopisuje price/currency/machine do efektu),
 ## start_with_helper – pomocnik na start (HelperSystem.start_life czyta start_helpers).
 func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if M7_TYPES.has(type):
+		return _apply_m7(type, effect, source)
 	if type == &"hire_helper":
 		return Run.helpers != null and Run.helpers.hire(StringName(str(effect.get("class", ""))),
 			int(effect.get("price", 0)), StringName(str(effect.get("currency", ""))), int(effect.get("machine", -1)))

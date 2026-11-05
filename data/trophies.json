@@ -1,0 +1,48 @@
+{
+  "_howto": "Rodzaje Trofeów (Z1, Z2, O6; mechaniki/08 §2.1). Struktura i liczby: Mechanik (liczby = ścieżki w balance.json → trophies.*, --override działa); teksty (name_key, desc_key) i desc_args: Projektant perków. kind = id rodzaju (SLOWNIK §4: common, clock, hammer, purse, deck, rosary, marked_hourglass); special = specjalne Trofeum (ramka alarm, ! w ROOMS, Blizna z szansą przy spaleniu – life.scar_sources); hang = da się powiesić na Haku (+stat hook_bonus_each Krwi); burn = lista efektów (typy z data/effects_catalog.json; liczby: liczba albo ścieżka balance.json) wykonywana przez TrophySystem.burn ze źródłem trophy:<kind> (katalog: trophy_burn:<kind>); art_id / art_by_look (common: wariant wg wyglądu ofiary plain/mask/sack) – id w data/assets.json (Grafik). from_special: Szczególny, który zostawia to Trofeum (VictimDef.trophy_special). Wartości ROBOCZE.",
+  "kinds": [
+    {
+      "kind": "common", "special": false, "hang": true,
+      "burn": [{"type": "add_sand_instant", "value": "trophies.burn_sand_s"}],
+      "art_id": "trophy_tooth", "art_by_look": {"plain": "trophy_tooth", "mask": "trophy_mask", "sack": "trophy_hair"},
+      "name_key": "TROPHY_COMMON_NAME", "desc_key": "TROPHY_COMMON_EFFECT",
+      "desc_args": {"sand": ["@burn.0.value", "mmss"]}
+    },
+    {
+      "kind": "clock", "special": true, "hang": true, "from_special": "clockmaker",
+      "burn": [{"type": "add_sand_instant", "value": "trophies.special.clock_sand_s"}],
+      "art_id": "trophy_clock", "name_key": "TROPHY_CLOCK_NAME", "desc_key": "TROPHY_CLOCK_EFFECT",
+      "desc_args": {"sand": ["@burn.0.value", "mmss"]}
+    },
+    {
+      "kind": "hammer", "special": true, "hang": true, "from_special": "smith",
+      "burn": [{"type": "add_scrap", "value": "trophies.special.hammer_scrap"}],
+      "art_id": "trophy_hammer", "name_key": "TROPHY_HAMMER_NAME", "desc_key": "TROPHY_HAMMER_EFFECT",
+      "desc_args": {"scrap": ["@burn.0.value", "int"]}
+    },
+    {
+      "kind": "purse", "special": true, "hang": true, "from_special": "usurer",
+      "burn": [{"type": "add_blood", "value": "trophies.special.purse_blood"}],
+      "art_id": "trophy_purse", "name_key": "TROPHY_PURSE_NAME", "desc_key": "TROPHY_PURSE_EFFECT",
+      "desc_args": {"blood": ["@burn.0.value", "int"]}
+    },
+    {
+      "kind": "deck", "special": true, "hang": true, "from_special": "gambler",
+      "burn": [{"type": "free_envelope", "value": "trophies.special.deck_envelopes"}],
+      "art_id": "trophy_deck", "name_key": "TROPHY_DECK_NAME", "desc_key": "TROPHY_DECK_EFFECT",
+      "desc_args": {"n": ["@burn.0.value", "int"]}
+    },
+    {
+      "kind": "rosary", "special": true, "hang": true, "from_special": "priest",
+      "burn": [{"type": "choir_to_helper_free", "value": "trophies.special.rosary_helpers", "fallback_sand_s": "trophies.special.rosary_fallback_sand_s"}],
+      "art_id": "trophy_rosary", "name_key": "TROPHY_ROSARY_NAME", "desc_key": "TROPHY_ROSARY_EFFECT",
+      "desc_args": {"sand": ["@burn.0.fallback_sand_s", "mmss"]}
+    },
+    {
+      "kind": "marked_hourglass", "special": true, "hang": false,
+      "burn": [{"type": "add_years", "value": "trophies.special.marked_years"}],
+      "art_id": "trophy_glass", "name_key": "TROPHY_MARKED_HOURGLASS_NAME", "desc_key": "TROPHY_MARKED_HOURGLASS_EFFECT",
+      "desc_args": {"years": ["@burn.0.value", "int"]}
+    }
+  ]
+}

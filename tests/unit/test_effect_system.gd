@@ -153,8 +153,12 @@ func test_catalog_statuses() -> void:
 	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
 			"machine_boost_timed", "ransom_step", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
-	for id in ["sand_rate_mult_timed", "once_per_life", "souls_interest", "add_years"]:
+	for id in ["sand_rate_mult_timed", "once_per_life"]:
 		assert_eq(status.get(id), "planned", id)
+	# M7
+	for id in ["souls_interest", "add_years", "years_stream", "free_envelope", "choir_to_helper_free",
+			"trophy_burn:common", "trophy_burn:marked_hourglass", "choir_special:usurer"]:
+		assert_eq(status.get(id), "implemented", id)
 
 
 func test_every_stat_owner_and_balance() -> void:

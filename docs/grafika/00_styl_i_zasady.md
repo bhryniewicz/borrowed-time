@@ -120,7 +120,7 @@ Siatka świata: **640×360 pikseli grafiki → ×3 = 1920×1080.** UI, fonty i l
 | Rzecz | Rozmiar grafiki | Skala | Na ekranie |
 | --- | --- | --- | --- |
 | Ofiary v3 (`victim-*.png`) | 24×36 (20×32 + obrys) | ×3 | 72×108 przy pierścieniach |
-| Rzadcy z poświatą (`-glow-1/2`) | 36×52 | ×3 | 108×156 |
+| Rzadcy z poświatą (`-glow-1/2`) | 36×52 (pełna postać z poświatą, nie podkład) | **×2** (makiety ScreenCellar / ScreenHooks / ScreenChoir – D56; Q1 M7) | 72×104 przy pierścieniach i w niszach; zwykły sprite 24×36 rzadkiego tylko w miniaturach |
 | Ofiara wewnątrz Maszyny | ok. 11×20 w klatce Maszyny | ×2 (z Maszyną) | – |
 | Maszyny HD seria B | 48×48 | **×2** | 96×96 na posadzce; w liście panelu ×2 w polu 100 px; ułamek tylko w małych ikonach list |
 | Kat HD | kadr 53×74 (postać 32×48) | ×2 | 106×148; `HelperStatus` w HD opisuje ×3 = 96×144 dla postaci 32×48 – w grze przyjmujemy **×2 obok Maszyny** (jak Maszyny), ×3–×5 w oknach (`ClassChoice` ×5 = 160×240) |

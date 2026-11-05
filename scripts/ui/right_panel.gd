@@ -1,7 +1,7 @@
 # Prawy panel Piwnicy 372 px (makieta ScreenCellar .cl-side, Piwnica v4 §7): HourglassHud, kafle Krwi i Dusz,
 # zasoby 3 kolumny (Gniazda, Złom, Trofea, Szczególni, Blizny), Waga, zakładki-ikony, nagłówek i lista.
 # M2: Passa `STREAK ×m` (Q-037), Chór `+n / 20S`, Waga ze snapshotu `profile`, zakładka MACHINES (MachinesTab);
-# zakładki poza MACHINES zablokowane (`NOT YET`). Trofea na Hakach (M7) – zaślepka.
+# zakładki poza MACHINES zablokowane (`NOT YET`).
 # M4: zakładki CRYSTALS (CrystalsTab), ROOMS (RoomsTab), DEMON (DemonTab) otwarte; żetony EffectChip i plakietki
 # kar pod klepsydrą (EffectChips); otwarcie Lady → DEMON, Zaplecza → ROOMS.
 # UI tylko czyta stan i słucha EventBus – nic nie liczy, nic nie zapisuje.
@@ -21,7 +21,7 @@ const TAB_SIZE := Vector2(50, 50)
 const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"helpers", &"rooms", &"demon"]
 ## ekran (screen_opened) → zakładka
 const SCREEN_TAB := {"counter": &"demon", "backroom": &"rooms", "chapel": &"rooms", "scrapyard": &"rooms",
-	"choir": &"rooms", "alembic": &"rooms"}
+	"choir": &"rooms", "alembic": &"rooms", "hooks": &"rooms"}
 
 var tab := &"machines"
 var _lists: Dictionary = {}  # zakładka → węzeł listy
@@ -75,7 +75,8 @@ func _ready() -> void:
 			EventBus.streak_changed, EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled,
 			EventBus.survivor_appeared, EventBus.victim_died, EventBus.survivor_decided, EventBus.survivor_auto_routed,
 			EventBus.survivor_to_threshold, EventBus.choir_joined, EventBus.choir_left, EventBus.choir_seat_bought,
-			EventBus.helper_added, EventBus.helper_dismissed]:  # M6: kafel Chóru, `!n` Progu, `HELPERS n/max`
+			EventBus.helper_added, EventBus.helper_dismissed,  # M6: kafel Chóru, `!n` Progu, `HELPERS n/max`
+			EventBus.trophy_hung, EventBus.trophy_burnt, EventBus.hook_bought]:  # M7: kafel Trofeów/Haków
 		s.connect(_on_any)
 	refresh()
 
@@ -110,8 +111,11 @@ func refresh() -> void:
 		"s": int(ch.get("every_s", DB.balance.get_value("survivors.choir_every_s", 0)))})
 	_slots.set_value("%d/%d" % [Run.slots_used, Run.slots_total])
 	_scrap.set_value(str(Run.scrap))
-	_trophies.set_value("0/0")  # TODO(M7): Trofea na Hakach / Haki – brak pól w Run
-	_special.set_value("0/0")  # TODO(M7): Szczególni Potępieni / miejsca – brak pól w Run
+	var tro: Dictionary = snap.get("trophies", {})  # M7: Trofea na Hakach / Haki
+	_trophies.set_value("%d/%d" % [(tro.get("hung_list", []) as Array).size(), int(tro.get("hooks", 0))])
+	# M7: Szczególny w Chórze / miejsca Szczególnego (snapshot `choir.special_member`, `special_seats`)
+	var sp_in := 0 if (ch.get("special_member", {}) as Dictionary).is_empty() else 1
+	_special.set_value("%d/%d" % [sp_in, int(ch.get("special_seats", 0))])
 	_scars.set_value(str(Meta.scars))
 	_scales_label.text = tr("HUD_SCALES")
 	var prof: Dictionary = snap.get("profile", {})

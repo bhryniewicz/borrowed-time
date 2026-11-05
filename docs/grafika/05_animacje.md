@@ -76,7 +76,7 @@ Czas pracy Maszyny w mechanice (M11: 5–10 s) jest dłuższy niż pętla – p�
 - **9 Maszyn serii B** zbudowane jak tier I (M2): `assets/anim/machine_<id>/machine_<id>.tres` – animacje `idle`, `idle_reduced`, `work`, `work_reduced` (na każdej taśmie jest krew przynajmniej na płycie, więc `_reduced` dla wszystkich 9), `idle_pulse` (kadr 50×50 z obrysem); `hit_frame` = ostatnia klatka pętli. Id: `iron_maiden`, `acid_vat`, `rack` (Wielki Kołowrót), `needle_chair`, `gibbet` (Klatka Wstydu), `breath_chamber`, `clock_collar`, `blood_jar`, `tesla_coil` (Cewka Losu) – taśmy po `art_id` (Q-102 a). Generator `art/anim/_gen_m5.py`.
 - **Słój Krwi – odbicie:** `backfire` / `backfire_reduced` (48×48, 3 kl. · 12 fps, tiki 1/2/2, hit 1; obrys słoja `alarm`, w wariancie ograniczonym `bone`) – `MachineView.show_backfire` przy zdarzeniu `machine_backfired` (+ `−0:15` `alarm` nad Maszyną, liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
 - **Schematy (§13 B):** `schematics_ink_blot` 13×9, 6 kl. · 12 fps, po 2 tiki, ostatnia = `schem_ink_blot`; `schematics_seal_stamp` 13×16, 3 kl. · 12 fps (1/2/4 tiki), hit 1, ostatnia = `schem_seal` – Stół kreślarski gra obie raz przy `schematic_bought` (×3, nad węzłem); „Ogranicz ruch” = od razu stan końcowy (pieczęć statyczna na węźle).
-- Nie zrobione: pergamin płonie od krawędzi przy końcu życia (8 kl.) – ROBOCZE „później” (kamień M5 §9), w §13.
+- Pergamin płonie (M7, Q-132 c): `schematics_parchment_burn` – §9.3.
 
 ## 5. Karty Losu i Koperty (`Cards/hd/*.png`, podglądy `cards_hd/*.gif`)
 
@@ -97,7 +97,7 @@ Czas pracy Maszyny w mechanice (M11: 5–10 s) jest dłuższy niż pętla – p�
 Rzadkość 1–3 bez efektu. Nakładka efektu = karta + 12 px marginesu (144×196 ×2 = 288×392). GIF-y `reveal_*` w `cards_hd/` zawierają też rewers i odwrócenie (15–19 klatek) – to podgląd całej sekwencji.
 
 ## 6. Ofiary rzadkie – poświata
-`victim-<typ>-glow-1.png` / `-glow-2.png` (36×52, ×3): 2 klatki, **2 kl./s**, pętla; poświata `blood`/`alarm` wokół obrysu. Rysowana jako osobny `AnimatedSprite2D` pod sprite'em ofiary (sprite 24×36 wyśrodkowany w 36×52). Dotyczy: Niewinny, Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan.
+`victim-<typ>-glow-1.png` / `-glow-2.png` (36×52, **×2** = 72×104 – jak makiety ScreenCellar/ScreenHooks, Q1 M7): 2 klatki, **2 kl./s**, pętla; poświata `blood`/`alarm` wokół obrysu. Klatka z poświatą **zastępuje** zwykły sprite 24×36 (pełna postać, nie podkład pod sprite'em); rzadcy nie mają taśm `fall`/`walk` – stoją od razu na klatce 0. Taśmy: `victim_<typ>_glow` → `assets/anim/victim_<typ>/victim_<typ>.tres` → `glow` (§9.3). Dotyczy: Niewinny, Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan.
 
 ## 7. Demon za ladą
 4 klatki-stany 74×80 ×3: `left` / `centre` / `right` wg położenia klikniętego towaru (natychmiastowa podmiana), `pleased` po zakupie na ok. 1,5 s, potem powrót do `centre`. Bez pętli oddechu (DO ZROBIENIA: oddech 2 klatki 2 kl./s, opcjonalnie).
@@ -123,12 +123,12 @@ Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe
 | --- | --- | --- | --- | --- |
 | Alembik (ekran, ×5) | `alembic-work-0..5.png` | 6 | **4** (w grze, M6 – §9.2) | bulgotanie, opary `grace-dark`; `alembic-idle` 1 kl.; `alembic-locked` 1 kl. |
 | Alembik (mapa, ×3) | `map-alembic-0..5.png` | 6 | 6 | kapie z chłodnicy |
-| Piec (ekran, ×5) | `furnace-burn-0..3.png` | 4 | 6 | ogień; `furnace-cold` 1 kl. |
+| Piec (ekran, ×5) | `furnace-burn-0..3.png` → `furnace_burn` (§9.3) | 4 | 6 | ogień; `furnace-cold` 1 kl.; spalenie – `furnace_flare` |
 | Piec (mapa) | `map-furnace-0..3.png` | 4 | 6 | – |
 | Kaplica otwarta (mapa) | `map-chapel-open-0..1.png` | 2 | 2 | świece migoczą |
 | Chór (mapa) | `map-choir-0..5.png` | stany 0–5 | – | liczba śpiewających; nuta nad ławą na ekranie Chóru – `choir_sing` (M6, §9.2) |
 | Haki (mapa) | `map-hooks-0..2.png` | stany | – | – |
-| Spalanie Trofeum | – | – | – | DO ZROBIENIA: Trofeum znika w piecu, `+0:20` leci do klepsydry (4 klatki) |
+| Spalanie Trofeum | `furnace_flare` (§9.3) | 4 | 12 | płomień wybucha w palenisku (hit = Trofeum spłonęło); lot `+0:20` – kod |
 
 ### 9.1 W grze – M4 (Animator, 02.11.2026, Q-083; podłączone w scenach – Grafik, faza B 03.11.2026)
 
@@ -158,6 +158,23 @@ Kadr 48×48, w grze ×3 (mapa Zaplecza `scenes/screens/backroom/backroom_screen.
 Ekrany odświeżają liczniki co 1/4 s bez przebudowy kotłów i nisz – taśmy nie startują od klatki 0 przy każdym odczycie. „Ogranicz ruch”: klatka 0.
 
 Kołysanie demona: 1 px w dół w taśmie (kadr 81 px = sprite 80 + 1 px pod spodem). „Ogranicz ruch”: pętle na klatce 0 (`UiAnim`), `*_unlock` pomijane – od razu stan otwarty. Ścieżki różnią się od kamienia M4 §5 (`backroom/map_rooms.tres`, `counter/demon_counter.tres`, `machines/crystal_glint.tres`) – obowiązują powyższe; `map_chapel_candles` zamiast `map_chapel_open` (id zajęte przez sprite statyczny).
+
+### 9.3 W grze – M7 Hakownia, Piec, rzadcy, Naznaczony (Animator 04.11.2026; podłączenie – Grafik, faza B)
+
+Generator `art/anim/_gen_m7.py`; system designu v151, sekcja **Ekrany · Zaplecze: Hakownia · ruch** (pergamin – **Ekrany · Schematy**). Czas klatki = tiki / fps; `hit_frame` od 0.
+
+| Taśma (`id` w `data/assets.json`) | `SpriteFrames` → animacja | Kadr / skala | Klatki · fps · tiki | Pętla | `hit_frame` | Krew | Gdzie w grze |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `victim_<typ>_glow` (6: innocent, clockmaker, smith, usurer, gambler, priest) | `assets/anim/victim_<typ>/victim_<typ>.tres` → `glow` | 36×52 ×2 | 2 · 2 · 1,1 | tak | – | – | rzadki przy pierścieniu, w Maszynie, nisze (`Damned`: `<art>_glow`) |
+| `furnace_burn` | `assets/anim/furnace/furnace.tres` → `burn` | 48×48 ×5 | 4 · 6 · 1×4 | tak | – | – | Piec gotów (wybrane Trofeum); klatka 0 = `furnace_burn_0` |
+| `furnace_flare` | `furnace.tres` → `flare` | 48×48 ×5 | 4 · 12 · 1,2,3,2 | nie | 2 | – | raz po `trophy_burn` / `trophy_unhang_burn`, potem `burn`; na hit plakietka `+0:20` / efekt |
+| `trophy_pop` / `trophy_pop_special` | `assets/anim/trophy/trophy.tres` → `pop` / `pop_special` | 25×25 ×3 (środek = środek Trofeum) | 4 · 12 · 2,2,2,3 | nie | – | – | nakładka-iskry przy `+1 TROPHY` (zwykłe / specjalne – czubki `alarm`) |
+| `hooks_sway_<rodzaj>` (8: tooth, mask, hair, clock, hammer, purse, deck, rosary) | `assets/anim/hooks/hooks.tres` → `sway_<rodzaj>` | sprite + 1 kolumna z prawej, ×5 (lewy górny róg = sprite statyczny) | 2 · 1 · 1,1 | tak | – | `tooth/mask/hair/clock` pełna | powieszone Trofeum; haki startują od różnych klatek; Klepsydra nie wisi |
+| `hooks_sway_<tooth/mask/hair/clock>_reduced` | `hooks.tres` → `sway_<rodzaj>_reduced` | jw. | 2 · 1 | tak | – | ograniczona | krew ograniczona (sprite'y `trophy_*_reduced`) |
+| `marked_hourglass_badge` | `assets/anim/marked/marked.tres` → `hourglass_badge` | 16×16 ×2 | 2 · 2 · 1,1 | tak | – | – | klepsydra Naznaczonego przy wycenie; klatka 0 = `icon_marked` |
+| `schematics_parchment_burn` | `assets/anim/schematics/schematics.tres` → `parchment_burn` | 445×323 ×3 (nakładka na pergamin **i** węzły; lewy górny róg = `schem_parchment`) | 8 · 8 · 2,1,1,1,1,1,1,4 | nie | 7 | – | koniec życia (`09_schematy` §2.8 – miejsce ROBOCZE: Stół przed `ScreenLifeSummary`); ostatnia klatka = popiół |
+
+„Ogranicz ruch”: pętle na klatce 0 (poświata, Piec `furnace_burn_0`, haki bez kołysania, klepsydra); `furnace_flare`, `trophy_pop*` pominięte (od razu hit / stan końcowy); `parchment_burn` – od razu ostatnia klatka. Krew ograniczona: `hooks_sway_*_reduced`; poświata, Piec, iskry, klepsydra i pergamin bez krwi (pod pergaminem `schem_parchment_reduced`).
 
 ## 10. Drzewo Blizn i Koniec życia (makiety `ScreenScarTree`, `ScreenLifeSummary`) – w grze M3
 
@@ -212,7 +229,7 @@ Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`)
 | `machine_glass_path` | `work` z `glassPathHd_strip.png` + **`work_reduced`** (szkło bez śladów krwi) | 8 / 6 | ostatnia (wyjście ofiary) | `_reduced` wymagany |
 | `machine_*_outline` | `idle_pulse` – obrys `bone` / brak | 2 / 1 | – | – |
 | `victim_light/medium/heavy/innocent` | `idle` 2 kl. 2 fps, `walk` 2 kl. 4 fps, `fall` 3 kl. 8 fps (Zsyp → pierścień) | – | – | – |
-| `victim_innocent_glow_1/2` | `glow` (gotowe klatki) | 2 / 2 | – | – |
+| `victim_innocent_glow_1/2` | `glow` (gotowe klatki; od M7 ×2 zamiast zwykłego sprite'a, bez `fall`/`walk` – §6) | 2 / 2 | – | – |
 | `gore_splash` | `splash` 3 kl. 12 fps, jednorazowo przy `hit_frame` | 3 / 12 | – | tylko `full`; w trybie ograniczonym brak |
 | `cellar_chute_legs` | `legs` (nogi drgają) | 2 / 2 | – | – |
 
@@ -289,11 +306,11 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | A | `PULL!` dymek | 16 px | 2 / 2 |
 | A | Kryształ: błysk przy włożeniu | 16×16 | 2 / 6 |
 | A | Trofeum: wylot `+1 TROPHY`, lądowanie na tacy | – | kod |
-| B | Zaplecze: spalanie Trofeum w piecu, nuta nad Chórem, Złomowisko pracujące, drzwi Warsztatu/Kaplicy otwierane kluczem (3 kl.); Warsztat **bez** animacji pracy (nic nie produkuje – D14b), tylko stan otwarty | 48×48 | 2–4 / 2–6 |
+| B | Zaplecze: ~~spalanie Trofeum w piecu (M7 `furnace_flare`), nuta nad Chórem (M6)~~, Złomowisko pracujące, drzwi Warsztatu/Kaplicy otwierane kluczem (3 kl.); Warsztat **bez** animacji pracy (nic nie produkuje – D14b), tylko stan otwarty | 48×48 | 2–4 / 2–6 |
 | C | `ScreenPactChoice`: wybrana karta `PactCard` unosi się o 12 px (2 klatki), blik `bone` na pieczęci przy `SEAL THE PACT` (3 kl.); „ogranicz ruch” – tylko zmiana ramki | 480×680 | 2 / 3 |
-| B | Haki `_reduced` (bez kropel) | – | – |
+| ~~B~~ | ~~Haki `_reduced` (bez kropel)~~ – zrobione M7 (`hooks_sway_*_reduced`, §9.3) | – | – |
 | B | Drzewo Blizn: reset (szwy pękają), ostrze wyrycia | – | – |
-| B | Schematy: pergamin płonie od krawędzi przy końcu życia (tusz i pieczęć – zrobione w M5, §4.1) | ×3 | 8 / 8 |
+| ~~B~~ | ~~Schematy: pergamin płonie od krawędzi przy końcu życia~~ – zrobione M7 (`schematics_parchment_burn`, §9.3) | ×3 | 8 / 8 |
 | B | Koniec życia: latające klepsydry jako sprite'y (3 warstwy, obrót 4 kl.) | 14×21 ×3/×6 | 4 / 12 |
 | B | Demon za ladą: oddech 2 kl. | 74×80 | 2 / 2 |
 | B | Plansza odblokowania: wjazd postaci sylwetka → kolor | 128×200 | 7 / 12 |
@@ -301,4 +318,4 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | C | Scena Demona, wybór Kajdan (odsłonięcie 3 kart jak w Kopercie) | – | – |
 | C | Ekran menu HD: żarówka migocze (2 kl., losowo), łańcuchy kołyszą się (4 kl. / 4 fps) | – | – |
 
-Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced/walk, Spowiednik idle/spare/walk (M6), Alembik work/ready (+ `_reduced`), nuta Chóru `choir_sing`, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.
+Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced/walk, Spowiednik idle/spare/walk (M6), Alembik work/ready (+ `_reduced`), nuta Chóru `choir_sing`, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), pergamin płonie, Piec `burn`/`flare`, `+1 TROPHY` iskry, kołysanie Trofeów (+ `_reduced`), klepsydra Naznaczonego, poświata 6 rzadkich (M7), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.

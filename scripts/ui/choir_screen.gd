@@ -42,7 +42,7 @@ var _clock := 0.0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = RoomBits.FIELD
-	clip_contents = true
+	clip_contents = false  # M7: portret demona wystaje na ramę (RoomDemon, W2)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(RoomBits.backdrop(&"bg_choir"))
 	var w := UiBits.panel(&"PanelTagGrace")
@@ -69,6 +69,7 @@ func _ready() -> void:
 	_threshold.position = THRESHOLD_AT
 	add_child(_threshold)
 	_badge = RoomBits.badge_run()
+	add_child(RoomDemon.new("UI_DEMON_SAY_CHOIR"))  # Q-132 a: demon ze stałym miejscem (W2)
 	add_child(_badge)
 	M6Nav.build(self, &"choir", NAV, func() -> void: close_requested.emit())
 	refresh()
@@ -236,10 +237,39 @@ func _sings_refresh(ch: Dictionary, every: int) -> void:
 	var choices: Dictionary = (SurvivorBits.state().get("survivors", {}) as Dictionary).get("choices", {})
 	_sings.add_child(UiBits.label(tr("UI_HELPERS_RECRUITED_FMT").format({"n": int(choices.get("recruit", 0))}),
 		&"LabelLabel", Pal.BONE_SHADE))
+	_special_text(ch)
 	var help := UiBits.label(tr("UI_CHOIR_HELP"), &"LabelBody")
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD
 	help.custom_minimum_size = Vector2(SINGS_W - 32, 0)
 	_sings.add_child(help)
+
+
+## Q-132 b: efekt Szczególnego na jego miejscu – `SPECIAL 1 / 1 · CLOCKMAKER` + tekst z choir_specials.json
+## (TextFmt – liczby z danych); puste miejsce: `SPECIAL 0 / 1 · EMPTY`.
+func _special_text(ch: Dictionary) -> void:
+	var seats := int(ch.get("special_seats", 0))
+	if seats <= 0:
+		return
+	var spm: Variant = ch.get("special_member", {})
+	var sm: Dictionary = spm if spm is Dictionary else {}
+	var head := "%s · %s" % [tr("UI_SPECIAL_SEAT_FMT").format({"n": 0 if sm.is_empty() else 1, "max": seats}),
+		tr("UI_EMPTY") if sm.is_empty() else SurvivorBits.kind_text(sm)]
+	var row := UiBits.hbox(6)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var sp := str(sm.get("special", ""))
+	if sp != "" and UiAssets.has(StringName("icon_special_%s" % sp)):
+		row.add_child(UiBits.icon(StringName("icon_special_%s" % sp), 2))
+	row.add_child(UiBits.label(head, &"LabelLabel", Pal.FLESH))
+	_sings.add_child(row)
+	if sp == "":
+		return
+	var entry := DB.choir_special(StringName(sp))
+	if entry.is_empty():
+		return
+	var d := UiBits.label(TextFmt.text(entry), &"LabelBody", Pal.BONE)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD
+	d.custom_minimum_size = Vector2(SINGS_W - 32, 0)
+	_sings.add_child(d)
 
 
 func _open_choice(member_id: int, anchor: Control) -> void:

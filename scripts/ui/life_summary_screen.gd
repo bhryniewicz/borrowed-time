@@ -4,6 +4,7 @@
 # środek „Where the scars came from” = gotowe wiersze `summary.scar_rows` + suma, prawa `+n` i saldo `SCARS a > b`
 # + 4 kafelki; stopka `SCAR TREE · n TO SPEND` (open_scar_tree) i `BEGIN LIFE n` (begin_life).
 # Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) i Meta – nic nie liczy.
+# M7: na wejściu warstwa ParchmentBurn (Stół kreślarski płonie – `schematics_parchment_burn`), potem karta.
 class_name LifeSummaryScreen
 extends Control
 
@@ -70,6 +71,7 @@ func _ready() -> void:
 	EventBus.scars_changed.connect(func(_p: Dictionary) -> void: _sync_spend())
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _sync_spend())
 	_sync_spend()
+	add_child(ParchmentBurn.new())  # M7 (Q-132 c, D83 ROBOCZE): Stół kreślarski płonie przed podsumowaniem
 
 
 ## Kotwica w środku ekranu (aspect `expand` – przy innych proporcjach karta zostaje na środku).

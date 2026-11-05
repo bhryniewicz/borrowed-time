@@ -101,14 +101,14 @@ Makieta: `ScreenAlembic.html`. Scena: `scenes/screens/alembic/alembic_screen.tsc
 
 ![Hakownia](assets/Ekrany_zrzuty/hakownia_i_piec_hd_1920_1080_v3.webp)
 
-Makieta: `ScreenHooks.html`. Scena: `scenes/backroom/hooks.tscn`. Tło `bg-hooks.png` ×3. Nagłówek `BLOOD ONLY · EACH TROPHY ON A HOOK: +5% BLOOD FROM KILLS`.
+Makieta: `ScreenHooks.html`. Scena: `scenes/screens/hooks/hooks_screen.tscn` (M7 faza A; spec [`ekrany/hooks.md`](ekrany/hooks.md)). Tło `bg-hooks.png` ×3. Nagłówek `BLOOD ONLY · EACH TROPHY ON A HOOK: +5% BLOOD FROM KILLS`.
 
 - Belka `beam.png` 302×12 ×3 = 906×36 z hakami 9×17 ×3; pod hakiem `TOOTH +5%` / `FREE HOOK` / `+1 HOOK · 50` / `NO HOOK`; pasek `HOOKS 1 / 2 · Max 5 hooks (+25%)`.
 - Piec `furnace-*.png` 48×48 ×5 po prawej: `THE FURNACE · BURN A TROPHY · +0:20`.
 - Taca `THE TRAY · 4 / 4` (dół): karty Trofeów (ikona ×5, nazwa, skąd, `BURN +0:20 · HANG +5%`); specjalne: wykrzyknik i ramka `alarm`, `MARKED GLASS · ONLY BURNS · +2 YEARS`; `WHEN FULL, THE OLDEST BURNS BY ITSELF`.
 - Panel `BURN OR HANG?`.
 
-Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Szczególnych (Zegar, Młot, Sakiewka, Talia, Różaniec) – w assetach jest tylko `trophy-clock`; reszta DO NARYSOWANIA.
+Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Szczególnych: Zegar z systemu, Młot / Sakiewka / Talia / Różaniec – placeholdery M7 (`trophy_hammer/purse/deck/rosary`). Demon w lewym górnym rogu ramy z dymkiem – stałe miejsce na ekranach Zaplecza (W2, Q-132 a; w grze także Chór, Alembik, Kaplica; bez przycisku `COUNTER` – W2: demon nie jest skrótem do Lady).
 
 ## 7. Kaplica (Pokój Ofiary) — HD v3
 

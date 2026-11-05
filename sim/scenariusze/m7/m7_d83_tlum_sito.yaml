@@ -1,0 +1,25 @@
+# Po D83: P-047 – Tłum vs Sito przy Piecu 5 s (wdrożone) i przy A (20 s w C3). Seedy jak m7-tlum-sito-piec10.
+nazwa: m7-d83-tlum-sito
+hipoteza: "Po P-044 Tłum nie dominuje Sita u pol-na-pol (różnica życia < 10%)"
+kryterium: "|life(T)/life(S) − 1| < 0,10 u pol-na-pol; Zsyp pełny ≤ 25%"
+typ: ab
+warianty:
+  - {_etykieta: b5-nic,  hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, rosary_class: executioner}}
+  - {_etykieta: b5-tlum, hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, rosary_class: executioner}}
+  - {_etykieta: b5-sito, hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+  - {_etykieta: b5-oba,  hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+  - {_etykieta: a20cap-nic,  hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, rosary_class: executioner}}
+  - {_etykieta: a20cap-tlum, hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, rosary_class: executioner}}
+  - {_etykieta: a20cap-sito, hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+  - {_etykieta: a20cap-oba,  hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+postacie: [condemned]
+boty: [pol-na-pol, duszny]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_total, souls_total, souls_unspent_share, crowd_level_at_death, sieve_level_at_death,
+          crowd_first_s, sieve_first_s, victims_processed, chute_full_share, rare_victims_total, victims_rolled, trophy_sand_s,
+          kill_bonus_s, ransom_saved_s, streak_cap_share, sand_net_rate_180s_flow, actions_rejected]
+cele: [life_length_s]

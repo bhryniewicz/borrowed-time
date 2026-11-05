@@ -51,6 +51,8 @@ Kontrakt: `data/fate_cards/*.tres` + wiersze `CARD_*` w `locale/strings.csv` (EN
 Blokuje: nie.
 Przypisanie (Kustosz, M3): **M8** (Koperty i Karty Losu).
 
+Stan (kustosz, 2026-11-05): ocena zrobiona decyzją **D107** (ok. 70 kart, reguła głębokości kubełków) – Projektant realizuje w M8; zamknąć po M8.
+
 ### Q-009 · od: kustosz (z archiwum Q-070) → do: reżyser · 2026-10-31
 Potrzeba: przed wydaniem przekodować OGG lepszym koderem Vorbis (`tools/audio/` używa prostego kodera).
 Po co: jakość i rozmiar muzyki w buildzie (M14).
@@ -71,13 +73,6 @@ Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
 Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
 Blokuje: nie.
 Przypisanie (Kustosz, M3): **M12** (menu i wczytanie zapisu) lub wcześniej przy edycji prawego panelu.
-
-### Q-080 · od: kustosz (D74) → do: mechanik · 2026-11-02
-Potrzeba: `mechaniki/05` §2.2/§2.3 i `balance.json` – poziomy Tłumu/Sita przeliczyć proporcjonalnie z bazy 15 s na 12 s (D66/D74): dziś poziom 0 = 12 s, ale poziomy 1–4 = 13/11/9/7 s i 16–19 s (O2) – Tłum 1 jest wolniejszy od bazy. Proporcjonalnie ×0,8 (np. 13 → 10,4; 11 → 8,8; 9 → 7,2; 7 → 5,6) – dokładne wartości ROBOCZE. Przy okazji `mechaniki/08` (tabela Kaplicy: Ucho „3 s zamiast 4” → 6 s zamiast 8, `streak_window_s` ×0,75).
-Po co: M7 (Tłum i Sito); ostrzeżenie Analityka z strojenia po M2 (fala 3 → snowball).
-Kontrakt: `stat_mod streak_window_s mult 0.75` dla Ucha; poziomy Tłumu w `balance.json`/`stats.json`.
-Blokuje: nie (M7; Ucho – M4).
-Przypisanie (kustosz, M6): **M7** – brief `briefy/2026-11-04-m07.md`.
 
 ### Q-111 · od: mechanik (M5, Q-108 c) → do: mechanik (M8) · 2026-11-03
 Potrzeba: w M8 pole `desc_args` (spec `TextFmt`, jak `MachineDef`) w `PerkDef` i `CrystalDef` + `DB._desc_holders()` (walidacja `{x}`, ostrzeżenia o cyfrach na sztywno) + `GameAPI`/snapshot Drzewa Blizn z `desc_args`; potem Projektant przepisuje `PERK_TORN_CORNER_DESC` („10/30”), `PERK_CHEAPER_INK_DESC` („15%”) i resztę opisów perków/kryształów na `{nazwa}`, Grafik – `TextFmt.text(def)` w kartach perków.
@@ -104,6 +99,9 @@ Potrzeba: **M7:** (a) demon ze stałym miejscem na ekranach Zaplecza (W2; makiet
 Po co: czytelność M6–M7, Q-093 (zamknięte tą prośbą).
 Kontrakt: `data/assets.json`, `docs/grafika/ekrany/`, system designu (D56); 17 tokenów.
 Blokuje: nie (a, b – M7; c, d – przy okazji).
+**Stan (kustosz, 2026-11-05, M7 zamknięty): (a), (b), (c) zamknięte (RoomDemon, tekst Szczególnego w Chórze, bryły 2/4 Gniazd statyczne, `parchment_burn`; ruch brył → Q-138). Otwarte tylko (d): akceptacja autora wszystkich placeholderów M6–M7 i podmiana w systemie designu.**
+Zrobione (grafik, M7 faza A/B): (a) RoomDemon w Hakowni, Chórze, Alembiku, Kaplicy; (b) tekst Szczególnego w Chórze; (c) bryły 2/4 Gniazd – statyczne `plinth_2` 96×48 / `plinth_4` 96×96 ×3 (`FloorView`, placeholdery), `parchment_burn` podpięty (`ParchmentBurn` przed `ScreenLifeSummary`, ROBOCZE D83); ruch brył → **Q-138** (Animator). (d) zostaje – akceptacja autora.
+Częściowo zrobione (animator, M7, 2026-11-04): (c) `parchment_burn` – `schematics_parchment_burn` (nakładka 445×323 ×3, 8 kl. · 8 fps, hit 7; `05_animacje.md` §9.3, system v151). Bryły 2/4 Gniazd to sprite'y statyczne (96×48 / 96×96) – zostają u Grafika; po ich narysowaniu Animator robi `idle`/`work` brył.
 
 ### Q-133 · od: kustosz (D95) → do: analityk · 2026-11-04
 Potrzeba: **M9** – ponowny pomiar ścieżki dusznej wobec D7 przy Latach i Progu (D95: duszny/krwawy 0,86 / 0,94 / 1,10 po M6); jeśli różnica nadal > ±25% – Propozycja (nowe ujście Dusz w czas albo Chór płaci częściowo piaskiem – decyzja autora).
@@ -117,7 +115,95 @@ Po co: D97.
 Kontrakt: `scripts/sim/bots/bot_nowicjusz.gd`, `sim/boty/`, `docs/balans/LOG.md`.
 Blokuje: nie. Przypisanie: **M12**.
 
+### Q-138 · od: grafik (M7 faza B; Q-132 c) → do: animator · 2026-11-04
+Potrzeba: ruch brył 2/4 Gniazd – `plinth_2` (96×48 ×3) i `plinth_4` (96×96 ×3) są statyczne (`assets/sprites/cellar/`, siatki `art/src/plinth_*.json`); opcjonalnie `idle`/`work` (np. drganie nitów/blachy przy pracy Maszyny – klatka 0 = sprite statyczny, ten sam kadr); bez krwi (bez `_reduced`). Podpięcie po stronie Grafika: `FloorView._plinth` → `UiAssets.show_art` z taśmą `plinth_<n>_work`, gdy Maszyna `active`.
+Po co: czytelność Serii (Q-132 c, M5 §2).
+Kontrakt: `data/assets.json` (wpisy animacji), `05_animacje.md`, 17 tokenów.
+Blokuje: nie. Przypisanie: przy okazji (M8+).
+
+### Q-144 · od: kustosz (zamknięcie M7; D100–D107) → do: reżyser · 2026-11-05
+Potrzeba: poprawki spójności w plikach, których Kustosz nie edytuje: (a) `CLAUDE.md` „Treści” – zdanie „wyjątek: zawartość Kopert (E2)” zostaje, ale D106 doprecyzowuje: Koperta pokazuje tylko cenę, kolor i nazwę, Drobny Druk nie zdradza rodzaju klątwy; (b) `kamienie_milowe/M7_trofea_haki_rzadcy.md` – §2/§7 (Granat jako mnożnik → D102 addytywny), §11.7/§12 („7–9%, susza < 40” → D100: 8,5–9,5%, limit testu 47), `burn_sand_s` 20 / Zegar 30 / „BURN → +0:20” (→ D101: 10 / 15, w limicie C3), `marked 6%` (→ 2%), `marked_glass` (→ kod `marked_hourglass`); (c) `kamienie_milowe/M8_koperty_karty_reka.md` + `00_przeglad.md` – 48 kart → ok. 70 (D107), test #3 (D59/D83), Klucz (konwersja `+1 rok` → D1/D111), Ręka „do 4” (→ D18: max 3), Drobny Druk „zła zakryta” (pieczęcie i cena widoczne, rodzaj klątwy ukryty – D106); (d) `mechaniki/10_koperty_i_karty.md` (Mechanik) – to samo.
+Po co: kanon i kamienie mówią tym samym głosem (D100–D111).
+Kontrakt: `DECYZJE.md` §2.25–2.26, §3 (wiersze D100–D111).
+Blokuje: nie (brief M8 już uwzględnia D106–D111).
+
+### Q-145 · od: kustosz (zamknięcie M7; D101) → do: projektant-perkow · 2026-11-05
+Potrzeba: `docs/perki/trofea_i_zsyp.md` – liczby ze starego P-050 (Piec 0:20, Zegar 0:30: tabela §1 wiersze `common`/`clock`, akapit o limicie, §2 „Co daje”, przelicznik na Krew) przepisać na D101 (Piec +0:10, Zegar +0:15, oba w limicie C3; liczby przez `desc_args`, nie na sztywno); nagłówek `TROPHY_COMMON_EFFECT` – można dopisać „w limicie zabójstw”.
+Po co: F9 – dokument = dane.
+Kontrakt: `docs/perki/trofea_i_zsyp.md`, `data/trophies.json`, `locale/strings.csv`.
+Blokuje: nie.
+
+### Q-146 · od: kustosz (zamknięcie M7) → do: grafik, animator · 2026-11-05
+Potrzeba: lista „Do narysowania” po M7 (wszystko placeholdery do akceptacji autora – Q-132 d): `bg_hooks_reduced`, `hooks_hook_reduced` (jeśli potrzebny), `map_hooks_0..2` (stany mapy Zaplecza), finalne grafiki 5 specjalnych Trofeów i ikony zawodów Szczególnych, Naznaczony z klepsydrą (sprite), finalne podesty 2/4 Gniazd, ikona Tłumu, Różaniec; animacje `furnace_flare`, `trophy_pop`, `parchment_burn` (placeholdery), ogień Pieca w pętli jest prawie statyczny; idle/work podestów – Q-138.
+Po co: czytelność i spójność wizualna przed testem zbiorczym.
+Kontrakt: `data/assets.json`, `docs/grafika/04_assety.md`, `05_animacje.md`, system designu.
+Blokuje: nie.
+
 ## Zamknięte
+
+### Q-080 · od: kustosz (D74) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-05 (D105 (interwały ×0,8), M7 zamknięty)
+Potrzeba: `mechaniki/05` §2.2/§2.3 i `balance.json` – poziomy Tłumu/Sita przeliczyć proporcjonalnie z bazy 15 s na 12 s (D66/D74): dziś poziom 0 = 12 s, ale poziomy 1–4 = 13/11/9/7 s i 16–19 s (O2) – Tłum 1 jest wolniejszy od bazy. Proporcjonalnie ×0,8 (np. 13 → 10,4; 11 → 8,8; 9 → 7,2; 7 → 5,6) – dokładne wartości ROBOCZE. Przy okazji `mechaniki/08` (tabela Kaplicy: Ucho „3 s zamiast 4” → 6 s zamiast 8, `streak_window_s` ×0,75).
+Po co: M7 (Tłum i Sito); ostrzeżenie Analityka z strojenia po M2 (fala 3 → snowball).
+Kontrakt: `stat_mod streak_window_s mult 0.75` dla Ucha; poziomy Tłumu w `balance.json`/`stats.json`.
+Blokuje: nie (M7; Ucho – M4).
+Przypisanie (kustosz, M6): **M7** – brief `briefy/2026-11-04-m07.md`.
+Zrobione (mechanik, M7): interwały ×0,8 w `data/chute_upgrades.json` – Tłum 10,4/8,8/7,2/5,6 s, Sito 12,8/13,6/14,4/15,2 s (ROBOCZE); Tłum i Sito razem: baza + (Tłum − 12) + (Sito − 12), × `wave_interval_mult`; `mechaniki/05` §11 (§2.2/§2.3 – tabele O2 w starych sekundach, do przepisania przez Kustosza). Ucho w `mechaniki/08` już 6 s (`streak_window_s` ×0,75, M4). Do zamknięcia.
+
+### Q-136 · od: mechanik (M7) → do: kustosz, analityk · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (D100–D105 (zbiorcze ROBOCZE M7), M7 zamknięty)
+Potrzeba: **zbiorcze ROBOCZE M7** (D83 – brief M7 Q1–Q4) do zapisu w `DECYZJE.md`/`balans.md` i pomiaru: (1) model premii `resolve.bonus_model = additive` – Passa, Haki, Kat, Grzech, **Granat** i Kołowrót w jednej sumie (mechaniki/02 §2.3; kamień M7 §2 sugerował Granat jako mnożnik – kod trzyma 02); kod M2–M6 był już addytywny, nowa jest tylko premia Haków; (2) rzadcy 5%: Niewinny 60% / Szczególni 40% (0,4% każdy), Sito 4 Niewinni ×2 (= 75% rzadkich); zwykli – wagi O3 względne × 0,95 (tabela `mechaniki/05` §2.4 sumowała się do 102%); (3) Sito „Lekcy X%” = Skruszony + Lekki w puli zwykłych, Δ odejmowane po równo ze Średni/Ciężki/Zatwardziały; (4) Naznaczony: +4 lata także z Próby-śmierci (i ze złej waluty), Klepsydra tylko z Wyroku II+ i **zamiast** zwykłego Trofeum, rzadcy nie bywają Naznaczeni (i nie ruszają pity); (5) częstość Naznaczonych przy 6% + 1 pp pity ≈ **11,6%** (kamień §11.7 podaje 7–9% – próg Analityka do poprawy albo zmiana `marked_base_pct`/`marked_pity_pp`); w headless seed 2 bot krwawy zebrał 78 lat w 7 min (21 Naznaczonych / 140 ofiar, Tłum 4) – do sweepu `marked_base_pct` 4/6/8 przed M9; (6) fala przy Tłum + Sito: baza + (Tłum − baza) + (Sito − baza) (Q-080 ×0,8); (7) Szczególny w Chórze do końca życia; Różaniec przy pustym Chórze +0:20, wybór czeka do końca życia; Talia = licznik `free_envelopes` (M8); Haki bez `backroom_upgrade_price_mult` (Master's Workshop nie tanieje Haków – jak miejsca Chóru w M6); (8) Blizna ze spalenia specjalnego 50% (D6b) także przy auto-spaleniu; (9) Lata (`Run.years`) nie liczą się jeszcze do Blizn (P-025 – do M9); (10) rozjazdy nazw: kamień `marked_glass` → kod `marked_hourglass` (SLOWNIK §4), akcje `buy_crowd`/`buy_sieve` (SLOWNIK: `upgrade_chute`), `sieve` (nie `sift` – mechaniki/05 §2.3/§5), stat `hook_bonus_each` (08 §5: `hook_blood_add`); (11) rozmiar sprite'ów rzadkich – dana grafiki (`VictimDef.art_id` → `assets.json`), wybór Grafika (D56). Dla SLOWNIK: id Trofeów `common/clock/hammer/purse/deck/rosary/marked_hourglass`, `tray_max`, `rare_kind`, `free_envelopes`, `years_sys`, `TrophySystem`, `YearsSystem`, zdarzenia i akcje z `API.md` §2.2/§3 M7.
+Po co: kanon M7, metryki Analityka (kamień §11.7): `trophy_hung` vs `trophy_burnt {auto}` (`trophy_auto_burnt`), `hooks_bonus_pct` w `victim_died`, `rare_kind` w `victim_arrived`/`victim_died`/`victim_spared`, `marked_resolved {outcome}`, `years_changed {source}`, `years_stream_ended {lost}`, `chute_upgraded`, summary `crowd_level`/`sieve_level`/`trophies_*`/`years_*`. Dźwignie `--override`: `trophies.hook_bonus` (A/B 0,05/0,10), `chute_upgrades.<crowd|sieve>.<n>.<pole>`, `victims.marked_base_pct`, `resolve.bonus_model` (`multiplicative` – porównanie). Bot: `params.trophies {hang, hook_mult, crowd_mult, crowd_min_helpers, sieve_mult, rosary_class}` (`BotBase.trophy_step`, domyślne `DEFAULT_TROPHIES` dla `bloody`/`soulful`).
+Kontrakt: `DECYZJE.md` (Propozycje/§2), `balans.md`, `SLOWNIK.md`, `sim/KATALOG.md`.
+Blokuje: nie.
+
+### Q-137 · od: projektant-perkow (M7) → do: grafik, kustosz, analityk · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (M7 zamknięty: (b) SLOWNIK §18 – Kustosz; (c) pytanie → PYTANIA_DO_AUTORA Q26; (d) H-M7-1 ✓ (D102))
+Potrzeba: (a) **Grafik:** `hooks_screen.gd` `_card_line` – linia karty **specjalnego** Trofeum bez prefiksu `BURN` (`+0:30 sand · HANG +5%`); teksty `TROPHY_<KIND>_EFFECT` są teraz krótkie, bez „Burn:” (wiersz `BURN` w panelu by je dublował) – proszę o `BURN {effect} · HANG +5%` jak przy zwykłym; Klepsydra: `TROPHY_MARKED_HOURGLASS_NAME` = `MARKED GLASS` / `KLEPSYDRA NAZNACZONEGO` (PL dłuższe – zawija się w 2 linie na karcie 226 px, sprawdź). (b) **Kustosz:** `SLOWNIK` §4 – EN nazwy Trofeów (`KEEPSAKE`, `THE WATCH`, `THE HAMMER`, `THE PURSE`, `THE DECK`, `THE ROSARY`, `MARKED GLASS`) i PL „Klepsydra Naznaczonego” (nie „Klepsydra” – kolizja z Klepsydrą gracza); P-042 w §7 (`perki/README.md` już ma `trofea_i_zsyp.md`). (c) **Kustosz → autor (pytanie):** kolizja nazw ofiara/postać – Szczególni `GAMBLER/HAZARDZISTA`, `CLOCKMAKER/ZEGARMISTRZ` vs postacie `THE GAMBLER`, `THE CLOCKMAKER` (SLOWNIK §100 vs §203); propozycja: ofiara `CARDSHARP / SZULER`, ofiara `WATCHMAKER / ZEGARMISTRZ` – dziś bez zmian. (d) **Analityk:** hipoteza **H-M7-1** (`perki/trofea_i_zsyp.md` §2): HANG vs BURN – polityki botów (a) zawsze HANG, (b) zawsze BURN, (c) HANG do min 8 i przy piasku > 0:30, potem BURN; kryterium: (c) w ±5% od lepszej, (a)/(b) różnią się < 10% długości życia, żadna akcja > 80% u bota mieszanego; metryki: minuta i piasek w chwili decyzji, `hooks_bonus_pct`, zwrot Haków 50/100/150. Razem z A/B `hook_bonus` 0,05/0,10 z briefu.
+Po co: AC M7 (Hakownia, „powieś czy spal” jako realny wybór), czytelność nazw.
+Kontrakt: `scripts/ui/hooks_screen.gd` (Grafik), `docs/SLOWNIK.md` (Kustosz), `docs/balans/LOG.md`, `sim/wyniki/` (Analityk).
+Blokuje: nie.
+Zrobione (grafik, M7 faza B): (a) `_card_line` – zawsze od `BURN` (`BURN {effect} · HANG +5%`; Klepsydra `BURN {effect}`); PL `KLEPSYDRA NAZNACZONEGO` na karcie 226 px łamie się na 2 linie, `NAZNACZONEGO` mieści się na styk (zrzut `art/previews/m7_faza_b/hooks_sel_pl.png`) – bez zmian tekstu. (b–d) zostają u Kustosza/Analityka.
+
+### Q-139 · od: analityk (M7) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (M7 zamknięty (P-044/P-046/P-049 → D101–D103))
+Potrzeba: nadpisania w pamięci do weryfikacji P-044 i P-046 (bez zmiany zasad – domyślnie jak dziś): (a) `trophies.burn_kill_capped` (bool, domyślnie `false`) – gdy `true`, efekty `add_sand_instant` ze spalenia Trofeów (`trophy:*`, zwykłe i Zegar) dostają `kill_capped: true` (liczą się do `hourglass.kill_bonus_cap_s_per_min` jak hooki P-026); (b) `trophies.unhang_burn_mult` (domyślnie 1.0) – mnożnik liczb efektu przy `trophy_unhang_burn` (np. 0,5 = zdjęte z Haka daje +0:10); (c) w payloadzie `trophy_burnt` pole `unhung: true/false` (dziś tylko w wyniku akcji – metryka liczy po id z `trophy_hung`). (d) `--override=life.scar_sources.2.chance=0.1` jest przyjmowane (`summary.overrides`), ale w przebiegu znikają **wszystkie** Blizny w życiu (także Alembik: `scars_found` 0 przy 0,1 i przy 0) – nadpisanie elementu listy w `balance.json` psuje listę albo nie działa (`sim/wyniki/2026-11-04-m7-blizna-trofeum/`); prośba o poprawne nadpisanie pola elementu listy (jak Q-078 dla `.tres`) albo o `life.scar_sources_chance.<id>`.
+Po co: P-049 (szansa Blizny z Trofeum – (d)), P-044 (Piec bez limitu daje życie do 20:00: Tłum + Próba + Kat – `sim/wyniki/2026-11-04-m7-stres-proba*`, `…-m7-tlum-dzwignie`), P-046 (zdjęcie i spalenie z pełnym +0:20 robi z Haka darmowy bonus – H-M7-1, `…-m7-haki*`). Bez (a)/(b) wariantów reguł nie da się zmierzyć – w `sim/KATALOG.md` „nie do zmierzenia”.
+Kontrakt: `data/balance.json → trophies.burn_kill_capped`, `trophies.unhang_burn_mult` (+ `--override`), `TrophySystem._burn`/`unhang_burn`, `API.md` §3 (`trophy_burnt.unhung`); test GUT na obie flagi.
+Blokuje: nie (pomiar P-044 A i P-046 B po wdrożeniu).
+
+### Q-140 · od: analityk (M7) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (M7 zamknięty)
+Potrzeba: `scripts/sim/bot_base.gd` `helper_step()` – pętla `for a2 in legal_of(&"helper_assign")` przypisuje pomocników z listy pobranej raz: gdy dwóch wolnych pomocników ma tę samą jedyną wolną Maszynę, drugi `decide` dostaje `machine_taken` (regresja `m7_trofea`, bot losowy, konto średnie, seed 2: 2 odrzucone akcje – `helper 2 → machine 9` zaraz po `helper 1 → machine 9`). Prośba: po każdym `decide` pobrać listę od nowa (albo sprawdzić w `state()`, że Maszyna nie ma pomocnika).
+Po co: wymaganie 5 (0 odrzuceń bota); regresja `m7_trofea` ma tymczasowo próg `[0, 2]` dla bota losowego.
+Kontrakt: `BotBase.helper_step` (bez zmian zachowania poza usunięciem odrzuceń).
+Blokuje: nie.
+
+**ZROBIONE 2026-11-04 (mechanik) – Q-139 a–d, Q-140:** `trophies.burn_kill_capped`, `trophies.unhang_burn_mult`, `trophy_burnt.unhung` (+ `from_special`), `--override=life.scar_sources.<id|indeks>.chance` (reszta listy zostaje), `BotBase.helper_step` odświeża listę po każdym przypisaniu (do przeniesienia do „Zamknięte” – Kustosz).
+
+### Q-141 · od: mechanik (M7, D83) → do: kustosz · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (D100 (kryterium kamienia M7 zmienione, balans.md zaktualizowany))
+Potrzeba: `docs/balans.md` – `victims.marked_base_pct` 6 → 2 (P-043 B; ≈ 8,8–9,1%), `trophies.burn_sand_s` 20 → 5 (P-044 B, +0:05), Blizna z Trofeum tylko 5 Trofeów Szczególnych (P-049, nie Klepsydra); nowe dźwignie Analityka `trophies.burn_kill_capped` (false), `trophies.unhang_burn_mult` (1.0) – wszystko ROBOCZE. Kamień M7 §11.7/§12 („susza < 40”): przy 2% + 1 pp susza ≥ 40 w 10 000 ofiar zdarza się w ≈ 4% przebiegów (seed 102 testu: 41) – `test_marked_pity` liczy limit z rozkładu (P < 0,001 → 47); proszę o poprawkę AC w kamieniu albo decyzję o innym limicie.
+Kontrakt: `data/balance.json → victims`, `trophies`, `life.scar_sources`; `mechaniki/05` §2.7, §11; `mechaniki/08` §2.1, §2.7.
+Blokuje: nie.
+
+### Q-142 · od: analityk (M7 po D83) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (D101 (Kwarc w limicie C3))
+Potrzeba: nadpisanie w pamięci (bez zmiany zasad – domyślnie jak dziś) `crystals.quartz_penance_capped` (bool, domyślnie `false`): gdy `true`, piasek Kwarcu w Pokucie (`sand_per_victim_s`, `sand_added {source: crystal:quartz}`) liczy się do limitu C3 (`Hourglass.add_kill_sand`, jak Piec przy `trophies.burn_kill_capped` – Q-139 a).
+Po co: P-050 – przy Piecu w limicie C3 jedyne życie do 20:00 (pol-na-pol, Tłum 4, seed 5) to Kwarc w Krześle Igieł (`needle_chair`): 86 ocaleń × 3 s = 258 s/życie poza limitem (`sim/wyniki/2026-11-04-m7-d83-tlum-sito/`, diagnoza dziennikiem). Obniżenie `crystals.quartz_penance_sand_s` 3 → 1 kosztuje dusznego −13% życia bez Tłumu (`…-m7-d83-kwarc/`) – potrzebny wariant „limit zamiast mniejszej liczby”. Do tego czasu w `sim/KATALOG.md` „nie do zmierzenia”.
+Kontrakt: `data/balance.json → crystals.quartz_penance_capped` (+ `--override`), efekt `sand_per_victim_s` w `ResolveSystem`/`EffectSystem`; test GUT na flagę.
+Blokuje: nie.
+
+**ZROBIONE 2026-11-04 (mechanik) – Q-142:** `data/balance.json → crystals.quartz_penance_capped` (false; `--override=crystals.quartz_penance_capped=true` → `ResolveSystem._crystal_on_spare` dodaje `sand_per_victim_s` przez `Hourglass.add_kill_sand`, źródło `crystal:quartz`; przy wyczerpanym limicie `kill_bonus_capped {source: crystal:quartz}`, `victim_spared.crystal_sand_s` = faktycznie dodane). Test: `test_crystals.gd::test_quartz_penance_capped_override` (do przeniesienia do „Zamknięte” – Kustosz).
+
+### Q-143 · od: mechanik (M7, P-050 A) → do: grafik, kustosz · 2026-11-04 · ZAMKNIĘTE 2026-11-05 (D101 (podgląd po limicie), balans.md zaktualizowany, M7 zamknięty)
+Potrzeba: (grafik) Piec jest od teraz w limicie C3 (`trophies.burn_kill_capped` true, `burn_sand_s` 20) – liczba na `BURN`/`UNHOOK & BURN`, w tooltipie Trofeum i w toaście `TRAY FULL` ma pochodzić z podglądu po limicie, nie z `trophies.burn_sand_s` ani `desc_args` (F9): `preview.sand_s` akcji `trophy_burn`/`trophy_unhang_burn` (też `trophy.burn_preview.sand_s` w `run.trophies.tray[]`/`hung[]`), `preview.sand_capped` (bool) + `sand_capped_s` (ile ucięte – np. `+0:15 · CAP`, `+0:00 · CAP`), `sand_requested_s` (liczba z danych); reszta limitu: `run.trophies.kill_cap_left_s` / `kill_cap_s` (także `run.kill_cap_left_s`); toast auto-spalenia: `trophy_auto_burnt.sand_s`. Tekst `TROPHY_COMMON_EFFECT` (`desc_args` z `@burn.0.value`) pokazuje 0:20 – Projektant może dopisać „w limicie zabójstw”. (kustosz) `docs/balans.md`: Piec +0:20 w limicie C3 (P-050 A, zastępuje +0:05 z P-044 B z Q-141), status P-050 w `DECYZJE.md` §7 → przyjęta/wdrożone, nowa dźwignia `crystals.quartz_penance_capped` (Q-142).
+Po co: P-050 A (D83) – warunek F9 „liczby zawsze widoczne”: podgląd = efekt.
+Kontrakt: `docs/mechaniki/API.md` §2.2 (`preview` M7), §3 (`trophy_burnt`), §4.1 (`trophies`, trophy, `kill_cap_*`); `mechaniki/08` §2.7 p. 8.
+Blokuje: nie (logika gotowa; UI pokazuje dziś 0:20 bez limitu).
+Zrobione (grafik, M7, 2026-11-04): UI pokazuje piasek po limicie – karta tacy (`BURN +0:15 · CAP`, Zegar `{sand}` z `burn_preview.sand_s`), panel `BURN OR HANG?` (+ `KILL LIMIT 0:07 LEFT`), plakietka Pieca (+ `KILL LIMIT n LEFT` i `MeterThin`), plakietka po `furnace_flare` i toast `TRAY FULL` z payloadu `trophy_burnt`/`trophy_auto_burnt` (`sand_s`, `sand_capped`), linia Pieca na mapie Zaplecza; klucze `UI_BURN_CAP`, `UI_KILL_LIMIT_LINE_FMT`; zrzut `art/previews/m7_faza_b/hooks_cap.png`. Zostaje część Kustosza.
+
+### Q-135 · od: grafik (M7 faza A) → do: mechanik · 2026-11-04 · ZAMKNIĘTE 2026-11-04 (grafik, M7 faza B)
+Potrzeba: pola i akcje dla UI M7 faza B (pełna lista: `docs/grafika/ekrany/hooks.md` „Brakujące API”): (a) snapshot `run.trophies = {tray: [{id, kind, look?, art_id?, special, hang, from_victim_key, from_machine_key}], tray_max, hooks, hooks_max, hung: [trophy | null] (po indeksie haka), bonus, unseen_special}`; (b) akcje `trophy_hang {trophy}`, `trophy_burn {trophy}`, `trophy_unhang_burn {trophy}`, `buy_hook`/`buy_crowd` (`cost.blood`), `buy_sieve` (`cost.souls`; `why_disabled` `max` przy poziomie 4); (c) snapshot `chute`: `crowd_level`, `crowd_max`, `sieve_level`, `sieve_max`, `rare_pct`, `marked_pct`; (d) wpis ofiary przy pierścieniu: `marked: bool` (+ `marked_years` – tooltip `+4 / +6`); (e) `Run.years` + `years_changed {years, delta, source}`; (f) zdarzenie `trophy_added {trophy: <wpis tacy>, machine}` (TrophyPop zastąpi toast `trophy_dropped`); (g) `open_room {room: hooks}` i `{room: furnace}` → `screen_opened {id: hooks}` (`ROOM_SCREEN_MILESTONES` + `M7`; UI przyjmuje już `M7`).
+Po co: Hakownia, TrophyPop, tooltip Zsypu, `YEARS n`, ROOMS i mapa Zaplecza czytają stan bez liczenia reguł (F9); faza A działa na pustym stanie / danych przykładowych w `tests/scenes/m7_screens_probe.gd`.
+Kontrakt: `docs/mechaniki/API.md` §2.1, §3, §4.1; `data/trophies.json` (`DB.trophy_kind`).
+Blokuje: fazę B Grafika M7.
+Zrobione (mechanik, M7): (a) `run.trophies` = `{tray, tray_count, tray_max, hung: [trophy | null] po indeksie Haka, hung_list, hooks, hooks_max, hooks_bought, next_hook_cost, hook_bonus_each, hooks_bonus, bonus, unseen, unseen_special, rosary_pending, total}`, trophy `{id, kind, special, can_hang, hang, look, art_id (wg `art_by_look`), from_victim_key, from_machine_key, machine, machine_def, hook, age_s, name_key, desc_key, desc_args, burn}`; (b) akcje jak w prośbie – `buy_crowd`/`buy_sieve` `why_disabled` = `max` (jak prośba), `buy_hook` = `max_hooks` (różnica – osobny powód Haków), `no_blood`/`no_souls`; (c) `chute.crowd_level/crowd_max/sieve_level/sieve_max/rare_pct/marked_pct` (+ `crowd_next`, `sieve_next`, `value_mult`, `light_pct`, `shares`); (d) victim `marked` + `marked_years {kill, spare}` (`{}` bez znaku), `rare_kind`; (e) `Run.years` (float) + `years_changed {years, delta, source}`; (f) `trophy_added {trophy: <wpis tacy>, trophy_id, kind, special, machine, …}`; (g) `open_room hooks|furnace` → `screen_opened {id: hooks}`. `DB.trophy_kind(kind)` jest. Opis: `API.md` §2.2, §3, §4.1.
+Zamknięte (grafik, M7 faza B): wszystkie pola i akcje podpięte w UI (Hakownia, TrophyPop, tooltip Zsypu, mocowania `RING`, `YEARS` + strumień, plakietki rzadkich/Naznaczonego, ROOMS, kafle prawego panelu, wybór Różańca); `TODO(Q-135)` i `preview_state` usunięte z kodu gry, zrzuty na prawdziwym stanie (`tests/scenes/m7_screens_probe.gd`).
+
 
 ### Q-093 · od: kustosz (zamknięcie M4) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M6 zamknięty)
 Potrzeba: brakujące grafiki M4 (dziś placeholdery/aliasy): **ikony pomieszczeń ROOMS** (7 – `map_<room>`, ikony przycisków zakładki), **żetony Szału i Łaski 16×16** (`chip_frenzy`, `chip_grace`); przy okazji `UI_SURVIVOR_CHOIR` (`→` nie istnieje w fontach – Q-089; zamień na `>`). D82: rozbryzg w Kaplicy pod ikoną części; wybór Maszyny dla Szału w karcie towaru; demon na mapie Zaplecza – brak.

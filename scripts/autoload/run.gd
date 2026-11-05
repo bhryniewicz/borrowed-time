@@ -4,6 +4,7 @@
 #   -> Counter -> Envelope -> Schematic -> Demon -> Tutorial -> Life (docs/mechaniki/ARCHITEKTURA.md §Tick).
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
 #   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
+#   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
 #   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> demon -> tutorial -> life.
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
@@ -41,7 +42,11 @@ var blood_total_earned: int = 0
 var souls_total_earned: int = 0
 ## Chor: czlonkowie na miejscach zwyklych (M6 – SurvivorSystem) i Trofea czekajace na tace (M7).
 var choir_count: int = 0
+## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
 var trophies_pending: int = 0
+## M7: Lata (licznik bez Progu – YearsSystem minimalny; M9 rozbuduje) i darmowe Koperty z Talii (uzycie – M8).
+var years: float = 0.0
+var free_envelopes: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
 var screens: Array[StringName] = []
 ## Systemy RefCounted z metoda tick(ticks: int); kolejnosc listy = kolejnosc ticku.
@@ -65,6 +70,9 @@ var backroom: BackroomSystem = null
 var counter: CounterSystem = null
 ## M5: Stol kreslarski (schematy, cele, oferta demona).
 var schematics: SchematicSystem = null
+## M7: Lata (licznik, strumienie Naznaczonych) i Trofea (taca, Haki, Piec).
+var years_sys: YearsSystem = null
+var trophies: TrophySystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -87,6 +95,8 @@ func start(opts: Dictionary = {}) -> void:
 	souls_total_earned = 0
 	choir_count = 0
 	trophies_pending = 0
+	years = 0.0
+	free_envelopes = 0
 	screens = []
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
@@ -105,13 +115,18 @@ func start(opts: Dictionary = {}) -> void:
 	profile = RunProfile.new()
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
+	years_sys = YearsSystem.new()
+	trophies = TrophySystem.new(effects)
 	resolve = ResolveSystem.new(effects, streak, profile, survivors)
 	resolve.helpers = helpers
+	resolve.trophies = trophies
+	resolve.years = years_sys
 	machines = MachineSystem.new(floor_sys, effects, resolve)
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
 	schematics = SchematicSystem.new(effects, demon)
-	systems = [effects, chute, machines, survivors, helpers, streak, backroom, counter, schematics, demon, tutorial, life]
+	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, schematics,
+		demon, tutorial, life]
 	is_alive = true
 
 
@@ -319,6 +334,11 @@ func snapshot() -> Dictionary:
 		"backroom": backroom.to_json() if backroom != null else {},
 		"counter": counter.to_json() if counter != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
+		"years": years,
+		"years_streams": years_sys.streams_json() if years_sys != null else [],
+		"years_pending": years_sys.pending() if years_sys != null else 0.0,
+		"free_envelopes": free_envelopes,
+		"trophies": trophies.to_json() if trophies != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

@@ -1,0 +1,47 @@
+{
+  "id": "hooks_sway_purse",
+  "character": "hooks",
+  "animation": "sway_purse",
+  "out": "assets/anim/hooks/hooks_sway_purse.png",
+  "fps": 1,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "preview_scale": 6,
+  "title": "Hak · Sakiewka",
+  "note": "Powieszone Trofeum (Sakiewka) kołysze się: górna 1/3 (zaczep) stoi, dół przesuwa się o 1 px w prawo. 2 kl. · 1 fps, pętla; kadr = sprite trophy_purse + 1 kolumna z prawej (lewy górny róg jak sprite statyczny, ×5). Scena startuje haki od różnych klatek. Ogranicz ruch = klatka 0 (= sprite statyczny).",
+  "frames": [
+    [
+      "...V...V....",
+      "..VDVVVDV...",
+      "...VDDDV....",
+      "...VfFfV....",
+      "..VFFFFfV...",
+      ".VFbFFFffV..",
+      "VFbFFFFFffV.",
+      "VFFFbBFFffV.",
+      "VFFFFFFFffV.",
+      "VfFFFFFfffV.",
+      ".VfffffffV..",
+      "..VVVVVVV..."
+    ],
+    [
+      "...V...V....",
+      "..VDVVVDV...",
+      "...VDDDV....",
+      "...VfFfV....",
+      "...VFFFFfV..",
+      "..VFbFFFffV.",
+      ".VFbFFFFFffV",
+      ".VFFFbBFFffV",
+      ".VFFFFFFFffV",
+      ".VfFFFFFfffV",
+      "..VfffffffV.",
+      "...VVVVVVV.."
+    ]
+  ]
+}

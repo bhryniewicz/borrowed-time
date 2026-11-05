@@ -47,6 +47,7 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | Stół kreślarski | `views/ScreenSchematics.html` (v141, kanon M5) / `makiety_html/ScreenSchematics.html`, zrzut `assets/Ekrany_zrzuty/schematy_hd_1920_1080_m5.webp` | HD, kanon | **tak (M5 faza B)** – `scenes/screens/schematics/drafting_screen.tscn`, spec `ekrany/drafting.md` |
 | Oferta schematu 1 z 3 | `views/ScreenSchematicOffer.html` (v143) / `makiety_html/ScreenSchematicOffer.html`, zrzut z gry `assets/Ekrany_zrzuty/schematy_oferta_hd_1920_1080_m5.png` | HD | **tak (M5 faza B)** – `scenes/screens/schematics/offer_screen.tscn` + `OfferButton` na dolnym pasku |
 | Chór, Alembik, Próg, karta Ocalonego, pomocnik | `views/ScreenChoir.html`, `views/ScreenAlembic.html` (sekcja **Ekrany · Zaplecze: Chór i Alembik** – akapit „W grze (M6)”, v147), `components/SurvivorCard` (v146) | HD v3 | **tak (M6 faza A, placeholdery na kontrakcie API §4.1)** – `scenes/screens/choir/`, `scenes/screens/alembic/`, `survivor_card.tscn`, `helper_view.tscn`, `helpers_tab.tscn`, Próg na mapie Zaplecza (spec `ekrany/choir.md`, `ekrany/alembic.md`) |
+| Hakownia i Piec | `views/ScreenHooks.html` (sekcja **Ekrany · Zaplecze: Hakownia i Kaplica** – akapit „W grze (M7)”, v149) / `makiety_html/ScreenHooks.html`, zrzut `assets/Ekrany_zrzuty/hakownia_i_piec_hd_1920_1080_v3.webp` | HD v3 | **tak (M7 faza A, pusty stan / dane przykładowe w `tests/scenes/m7_screens_probe`)** – `scenes/screens/hooks/hooks_screen.tscn`, `trophy_pop.tscn`, `ChuteTip`, `RoomDemon` (spec `ekrany/hooks.md`) |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -99,6 +100,13 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 - Gra bez demona-awatara w rogu ramy na Ladzie/Zapleczu (W2) i bez Progu/tacy z Trofeami (M6/M7). Chór/Alembik/Piec/Hakownia na mapie jako `NOT YET`.
 - Furia (makieta) = Szał `FRENZY` (dane); wybór Maszyny w karcie towaru (ROBOCZE, API.md).
 
+## Rozjazdy gra → system – M7 faza A, 04.11.2026
+
+- **Rozmiar rzadkich (Q1, D83, D56):** gra jak makiety – `victim-<typ>-glow-1/2` 36×52 **×2** (72×104) jako pełna postać zamiast zwykłego 24×36 ×3. Kanon O5 („32×48 HD”, „ramka wyceny `alarm`”) – obowiązuje system: ramka wyceny `bone` (Niewinny) / `flesh` (Szczególny), `alarm` niesie poświata. `00_styl_i_zasady.md` §6 i `05_animacje.md` (×3, „podkład pod sprite”) były niezgodne z makietami – §6 poprawione; `05` (Animator) do ujednolicenia.
+- Demon ze stałym miejscem na ekranach pomieszczeń Zaplecza (W2, Q-132 a) jak w makietach v3, ale **bez przycisku `COUNTER`** pod portretem (W2: demon nie jest skrótem do Lady); na mapie Zaplecza bez demona (D82).
+- Nowe w systemie (v149–150): `Backroom/trophy-hammer/purse/deck/rosary.png`, `trophy-tooth/mask/hair/clock-reduced.png`, `Characters/special-<typ>.png` (5), `Resources/marked.png`, `crowd.png`, `sieve.png`; README grup, `Damned` README, akapity „W grze (M7)” w sekcjach Hakownia/Kaplica i Chór/Alembik. Tooltip Zsypu nie ma makiety – opisany w sekcji Hakowni (nowy element, panel `.rm-det`).
+- Hak w makiecie ×4 (36×68), belka/gwóźdź ×3, piec i Trofea ×5 – skale w `data/assets.json` wg makiety.
+
 ## Dziennik synchronizacji
 
 | Data | Co zsynchronizowano | Kto |
@@ -134,3 +142,6 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-04 | M6: helper_executioner/confessor (idle, execute(+reduced), spare, walk), alembic work_anim/ready (+reduced), choir_sing; system v148 (28 plików) | animator |
 | 2026-11-04 | Q-124: usunięte stare źródła executioner_hd/confessor_hd (zastąpione helper_*) (5 plików) | animator |
 | 2026-11-04 | bez zmian w systemie: wpisy animacji M6 Animatora (helper_*, alembic_*, choir_sing – system v148); faza B Grafika M6 – sceny/skrypty UI na prawdziwym stanie, teksty wg systemu, bez nowych grafik (1 plików) | grafik |
+| 2026-11-04 | M7 faza A: system v149–150 – Zaplecze: Trofea specjalne (Młot, Sakiewka, Talia, Różaniec) i Trofea _reduced; Postacie: rzadcy z poświatą ×2 (Q1), znaki zawodów Szczególnych; Zasoby: Naznaczony, Tłum, Sito; Ekrany: Hakownia w grze, demon w pomieszczeniach Zaplecza (Q-132 a), tekst Szczególnego w Chórze (Q-132 b), tooltip Zsypu; Interfejs: 9p trophy_card/sum_blood/bang; reszta grafik Hakowni i rzadkich 1:1 z systemu (72 plików) | grafik |
+| 2026-11-04 | M7: victim_<5 Szczególnych>_glow, furnace burn/flare, trophy pop/pop_special, hooks sway ×8 (+4 _reduced), marked hourglass_badge, schematics parchment_burn; nowa sekcja 01-5-Ekrany-Zaplecze-Hakownia-ruch (v151) (57 plików) | animator |
+| 2026-11-04 | M7 faza B: system v152 – Maszyny: bryły 2/4 Gniazd plinth_2/plinth_4 (placeholder, assety Machine/plinth/); Ekrany · Zaplecze: Hakownia w grze – karta od BURN (Q-137 a), +1 TROPHY obok Maszyny, spalenie z plakietką, dymek Próby −15, wybór Różańca, Stół płonie, strumień lat, ceny mocowań; manifest: plinth_2/4 (5 plików) | grafik |

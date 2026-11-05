@@ -123,7 +123,8 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Kocioł (stan) | – | `cauldron {survivor, left_ticks, result}`, `ready` | wynik czeka na `alembic_collect` |
 | Utrzymanie | upkeep | `upkeep {blood_per_30s}` / `{sand_per_10s}` | |
 | Trofeum | TROPHY | `trophy`, `TrophyDef`, `TrophySystem` | |
-| Specjalne Trofeum | – | `trophy.special.<special>` (`clock`, `hammer`, `purse`, `deck`, `rosary`), `trophy.marked_hourglass` | |
+| Specjalne Trofeum | – | `trophy.special.<special>` (`clock`, `hammer`, `purse`, `deck`, `rosary`), `trophy.marked_hourglass` | EN/PL nazwy – §18 |
+| Klepsydra Naznaczonego (Trofeum) | MARKED GLASS | `marked_hourglass` (kod), `TROPHY_MARKED_HOURGLASS_NAME` | PL zawsze „Klepsydra Naznaczonego” (nie samo „Klepsydra” – kolizja z Klepsydrą gracza); nie da się powiesić, nie daje Blizny (D103) |
 | Taca | TRAY | `tray` (max 4) | |
 | Hak | HOOK | `hooks`, `hooks_max` (2→5) | +5% Krwi |
 | Piec | FURNACE | `burn_trophy` | +0:20 |
@@ -305,6 +306,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 
 | Stare | Zamiast |
 | --- | --- |
+| `marked_glass` (kamień M7), `sift` (Sito), `hook_blood_add` (08 §5), `TrophyDef` | `marked_hourglass`, `sieve`, `hook_bonus_each`, dane w `data/trophies.json` (bez klasy `Resource`) |
 | `trap`, `TrapDef`, `TrapSystem`, `trap_slot`, `nest`, Gniazdo jako miejsce na ekranie | `machine`, `MachineDef`, `MachineSystem`, `slot` jako licznik, `floor_spot` |
 | `durability`, `base_durability`, Mechanik (pomocnik naprawiający) | usunięte |
 | `demon_cog`, Trybik demona, 7 części (`rusty_spring`, `chain`, `barbed_wire`, `clockwork`, `poison_vial`, `machine_heart`) | `part.scrap` |
@@ -463,3 +465,23 @@ Stany Ocalonego, rodzaje, kocioł, stany i powody pomocnika – w §4 (wiersze M
 | Teksty UI (M6) | `UI_SURVIVOR_CHOIR`, `UI_PRICE_FREE` przy darmowej rekrutacji, `ALEMBIC_RESULT_*`, `ALEMBIC_TABLE_ROW_FMT`, `ALEMBIC_TABLE_SEP`, `PERK_PACT_OF_THE_FLOCK_OPTION_FMT`, `CHOIR_SPECIAL_<ID>_DESC`, `HELPER_<KLASA>_NAME/DESC`, `TUT_FIRST_*` (Ocalony, Chór, Alembik, rekrutacja, `HELPER_WAITING`, `UNPAID`, Próg, najem) | `locale/strings.csv` |
 | Perki Pomocników (implemented od M6) | `quick_recruit`, `steady_hand`, `third_hand`, `one_stays` (16 Blizn – D93), `pact_of_the_flock` | `perki/pomocnicy.md` |
 | Boty / metryki M6 | bot `automation` (`sim/boty/automation.json`), `BotBase.helper_step()`, `DEFAULT_HELPERS`, `survivor_choice_share`, `choir_income_total`, `alembic_*_dist`, `helpers_count_avg`, `helper_waiting_share`, `automation_share`, `upkeep_*`, `unpaid_s`, `trial_points_helper_avg`; regresja `regresja/m6_ocaleni`, punkt `m6-ocaleni` | Analityk |
+
+## 18. Pojęcia i identyfikatory z M7 (kanon = kod + `mechaniki/API.md` §2.2, §3 „M7”, §4.1)
+
+Id Trofeów, Hak, taca – w §4. Poniżej reszta; rozjazdy nazw z kamienia M7 rozstrzygnięte w Q-136 (zamknięte, D105).
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Rodzaje Trofeów (`kind`) i nazwy | `common` – KEEPSAKE / PAMIĄTKA; `clock` – THE WATCH / ZEGAR; `hammer` – THE HAMMER / MŁOT; `purse` – THE PURSE / SAKIEWKA; `deck` – THE DECK / TALIA; `rosary` – THE ROSARY / RÓŻANIEC; `marked_hourglass` – MARKED GLASS / KLEPSYDRA NAZNACZONEGO | `TROPHY_<KIND>_NAME`; dane `data/trophies.json` (`kinds.<kind>.burn` – efekty z liczbami = ścieżki `balance.json → trophies.*`); EN w kamieniu `marked_glass` = **przestarzałe** (§11) |
+| Systemy | `TrophySystem` (`Run.trophies`), `YearsSystem` (`Run.years_sys`, `Run.years`, minimalny – Próg w M9), `Run.free_envelopes` (licznik Talii; użycie w M8) | RefCounted, bez węzłów |
+| Akcje M7 (`GameAPI.decide`) | `trophy_hang {trophy}`, `trophy_burn {trophy}`, `trophy_unhang_burn {trophy}`, `buy_hook`, `buy_crowd`, `buy_sieve`, `rosary_pick {member, class}`; `open_room` z `hooks` / `furnace` (Piec = ekran Hakowni) | kinds `trophy` / `chute`; powody: `cant_hang`, `no_hook`, `max_hooks`, `no_blood`, `max`, `no_souls`, `helpers_full`. Kamień pisał `upgrade_chute` – obowiązują `buy_crowd` / `buy_sieve` |
+| Zdarzenia M7 | `trophy_added`, `trophy_dropped` (+`kind`, `family`, `tier`), `trophy_hung`, `trophy_burnt` (+`unhung`, `from_special`, `sand_s`, `sand_requested_s`, `sand_capped`), `trophy_auto_burnt`, `hook_bought`, `trophy_special_unseen`, `rosary_offered`, `rosary_used`, `years_changed`, `years_stream_started`, `years_stream_ended`, `marked_resolved`, `chute_upgraded`, `kill_bonus_capped {source}` (Piec, Zegar, Kwarc) | `API.md` §3 „M7” |
+| Pola snapshotu | `run.trophies` (`tray`, `hung`, `hooks`, `hooks_bonus`, `kill_cap_s`, `kill_cap_left_s`, `burn_kill_capped`, `rosary_pending`, `unseen*`), `trophy` (`can_hang`, `burn`, `burn_preview {sand_s, sand_requested_s, sand_capped, sand_capped_s}`), `run.years`, `years_streams`, `years_pending`, `run.free_envelopes`, `chute` (+`crowd_level`, `sieve_level`, `value_mult`, `rare_pct`, `light_pct`, `marked_pct`, `marked_since`, `shares`), victim (+`rare_kind`, `marked_years`) | `API.md` §4.1; `preview` akcji `trophy_burn` = piasek **po limicie C3** (F9, D101) |
+| Staty M7 | `hook_bonus_each` (`trophies.hook_bonus`), `tray_max`, `rare_pct_add`, `marked_pct_add`, `wave_size`, `wave_interval_mult`, `valuation_mult`, `backroom_upgrade_price_mult` | `stats.json`; kamień M7 §2 używał `hook_blood_add` – obowiązuje `hook_bonus_each` |
+| Efekty `implemented` (M7) | `add_years`, `years_stream`, `souls_interest`, `free_envelope`, `choir_to_helper_free`, `trophy_burn:<kind>` ×7, `choir_special:<id>` (`clockmaker`, `smith`, `usurer`, `gambler`, `priest`) | `effects_catalog.json` |
+| Dane / parametry (ROBOCZE) | `data/trophies.json`, `data/chute_upgrades.json` (Tłum `crowd`, Sito `sieve`), `data/choir_specials.json`; `balance.json`: `trophies.{tray_max, burn_sand_s 10, hook_bonus 0.05, hooks_start, hook_costs, hooks_max, burn_kill_capped true, unhang_burn_mult 1.0, special.clock_sand_s 15}`, `crystals.quartz_penance_capped true`, `victims.{rare_pct_base, marked_base_pct 2, marked_pity_pp 1, marked_kill_years, marked_spare_count}`, `resolve.bonus_model` (`additive`/`multiplicative`), `life.scar_sources` (`trophy_burnt` z `where {from_special: true}`) | D100–D103; nadpisania `--override` (Q-139, Q-142) |
+| Strumienie `Rng` | `marked` (osobny – nie przesuwa `victims`) | |
+| Klasy / sceny UI | `HooksScreen` (Hakownia + Piec), `TrophyPop` (iskry `+1 TROPHY` przy Maszynie), `ChuteTip` (tooltip Zsypu `CROWD n/4 · SIEVE n/4`, `RARE`, `MARKED`), `RosaryPanel` (wybór członka Chóru po spaleniu Różańca), `ParchmentBurn` (nakładka przed `ScreenLifeSummary`), `RoomDemon` (demon na ekranach Zaplecza, W2); taśmy `furnace_burn`, `furnace_flare`, `trophy_pop` (+`_special`), `hooks_sway_<8>` (+4 `_reduced`), `victim_<rzadki>_glow`, `marked_hourglass_badge`, `schematics_parchment_burn` | Grafik/Animator; wszystkie nowe grafiki = placeholdery (Q-146) |
+| Teksty UI (M7) | `UI_BURN_CAP` (CAP / LIMIT), `UI_KILL_LIMIT_LINE_FMT`, `UI_TRAY_FMT`, `UI_TRAY_FULL_MSG`, `UI_TRAY_TITLE_FMT`, `UI_TRAY_SPECIAL`, `UI_HOOKS_*`, `UI_YEARS_FMT`, `UI_CROWD_LEVEL_FMT`, `UI_SIEVE_LEVEL_FMT`, `UI_ROSARY_*`, `TROPHY_<KIND>_NAME/EFFECT`, `TUT_FIRST_*` (`FIRST_TROPHY`, `FIRST_HOOK`, `FIRST_TRAY_FULL`, `FIRST_CROWD`, `FIRST_SPECIAL_VICTIM`, `FIRST_YEARS`) | `strings.csv` |
+| Odczyty UI / napisy (kod ekranu) | `TRAY 3/4 !` (ROOMS), `BURN +0:10 · CAP`, `KILL LIMIT n LEFT`, `MARKED n%`, `RING n` (mocowania), `SIN MATCH` w `Pal.ALARM` | F9: liczba na ekranie = liczba w kodzie |
+| Metryki / boty M7 | `trophy_hung` vs `trophy_burnt {auto}`, `hooks_bonus_pct`, `rare_kind`, `marked_resolved.outcome`, `years_by_source`; `BotBase.trophy_step`, `params.trophies {hang, hook_mult, crowd_mult, crowd_min_helpers, sieve_mult, rosary_class}`, `DEFAULT_TROPHIES`; regresja `m7_trofea`, punkt `m7-trofea-final` | `sim/KATALOG.md`; wyniki tylko podsumowania (D76) |

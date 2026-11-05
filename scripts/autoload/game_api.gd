@@ -49,8 +49,11 @@ const WHY_ROOM_CLOSED: StringName = &"room_closed"
 ## M6: Ocaleni (karta, Prog, Chor, Alembik) i pomocnicy – akcje kind survivor / helper widza boty.
 const KIND_SURVIVOR: StringName = &"survivor"
 const KIND_HELPER: StringName = &"helper"
-## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room); reszta NOT YET (Hakownia/Piec – M7).
-const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6"]
+## M7: Trofea, Haki, Rozaniec (kind trophy) i Tlum/Sito (kind chute) – widza je boty.
+const KIND_TROPHY: StringName = &"trophy"
+const KIND_CHUTE: StringName = &"chute"
+## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
+const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -168,6 +171,7 @@ func available_actions() -> Array[Dictionary]:
 		_schematic_actions(out)
 		_survivor_actions(out)
 		_helper_actions(out)
+		_m7_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -447,7 +451,10 @@ func decide(action: Dictionary) -> Dictionary:
 		&"open_backroom":
 			result = _open_screen(SCREEN_BACKROOM, "")
 		&"open_room":
-			result = _open_screen(StringName(str(listed["params"]["room"])), "")
+			# M7: ekran pomieszczenia = RoomDef.screen_id (Piec otwiera Hakownie).
+			var rdef := DB.room(StringName(str(listed["params"]["room"]))) as RoomDef
+			result = _open_screen(rdef.screen_id if rdef != null and rdef.screen_id != &"" \
+				else StringName(str(listed["params"]["room"])), "")
 		&"close_screen":
 			var top: StringName = Run.screens.pop_back()
 			if PAUSING_SCREENS.has(top):
@@ -531,6 +538,18 @@ func decide(action: Dictionary) -> Dictionary:
 		&"helper_dismiss":
 			Run.helpers.dismiss(Run.helpers.get_helper(int(listed["params"]["helper"])))
 			result = {"helper": int(listed["params"]["helper"])}
+		&"trophy_hang":
+			result = Run.trophies.hang(int(listed["params"]["trophy"]))
+		&"trophy_burn":
+			result = Run.trophies.burn(int(listed["params"]["trophy"]))
+		&"trophy_unhang_burn":
+			result = Run.trophies.unhang_burn(int(listed["params"]["trophy"]))
+		&"buy_hook":
+			result = Run.trophies.buy_hook()
+		&"buy_crowd", &"buy_sieve":
+			result = Run.chute.upgrade(&"crowd" if id == &"buy_crowd" else &"sieve")
+		&"rosary_pick":
+			result = Run.trophies.rosary_pick(int(listed["params"]["member"]), StringName(str(listed["params"]["class"])))
 		&"carry_helper":
 			Meta.carried_helper = StringName(str(listed["params"]["class"]))
 			last_summary["carried"] = String(Meta.carried_helper)
@@ -623,6 +642,64 @@ func _helper_actions(out: Array[Dictionary]) -> void:
 		out.append(_action(&"helper_dismiss", KIND_HELPER, {"helper": h.id}, {}, true, &"", "ACTION_HELPER_DISMISS"))
 
 
+## Pola piasku po limicie C3 w preview trophy_burn / trophy_unhang_burn (P-050 A, F9).
+func _burn_sand_preview(kind: StringName, unhung: bool) -> Dictionary:
+	var pv := TrophySystem.burn_preview(kind, unhung)
+	return {"sand_s": pv["sand_s"], "sand_requested_s": pv["sand_requested_s"], "sand_capped": pv["sand_capped"],
+		"sand_capped_s": pv["sand_capped_s"], "kill_capped": pv["kill_capped"], "kill_cap_left_s": pv["kill_cap_left_s"]}
+
+
+## M7: Trofea (trophy_hang / trophy_burn per Trofeum na tacy, trophy_unhang_burn per powieszone, buy_hook),
+## Rozaniec (rosary_pick per czlonek Choru × klasa – tylko gdy czeka wybor), Zsyp (buy_crowd, buy_sieve).
+## Bez otwartego ekranu (Hakownia nie pauzuje; boty go nie otwieraja).
+func _m7_actions(out: Array[Dictionary]) -> void:
+	var tsys := Run.trophies
+	for t in tsys.tray:
+		var tj := tsys.trophy_json(t)
+		var ch := tsys.can_hang(t)
+		var a := _action(&"trophy_hang", KIND_TROPHY, {"trophy": t.id}, {}, bool(ch["ok"]), ch["why"],
+			"ACTION_TROPHY_HANG")
+		a["preview"] = {"trophy": tj, "bonus_pct": tsys.effects.stat(&"hook_bonus_each"),
+			"hooks_bonus_after": tsys.hooks_bonus() + tsys.effects.stat(&"hook_bonus_each")}
+		out.append(a)
+		var b := _action(&"trophy_burn", KIND_TROPHY, {"trophy": t.id}, {}, true, &"", "ACTION_TROPHY_BURN")
+		b["preview"] = {"trophy": tj, "effect": TrophySystem.burn_effects(t.kind)}
+		(b["preview"] as Dictionary).merge(_burn_sand_preview(t.kind, false))
+		out.append(b)
+	for t2 in tsys.hung:
+		var tj2 := tsys.trophy_json(t2)
+		var c := _action(&"trophy_unhang_burn", KIND_TROPHY, {"trophy": t2.id}, {}, true, &"",
+			"ACTION_TROPHY_UNHANG_BURN")
+		c["preview"] = {"trophy": tj2, "effect": TrophySystem.burn_effects(t2.kind, true),
+			"hooks_bonus_after": tsys.hooks_bonus() - tsys.effects.stat(&"hook_bonus_each")}
+		(c["preview"] as Dictionary).merge(_burn_sand_preview(t2.kind, true))
+		out.append(c)
+	var hc := tsys.next_hook_cost()
+	var ch2 := tsys.can_buy_hook()
+	var d := _action(&"buy_hook", KIND_TROPHY, {}, {"blood": hc} if hc >= 0 else {}, bool(ch2["ok"]), ch2["why"],
+		"ACTION_BUY_HOOK")
+	d["preview"] = {"next": tsys.hooks() + 1, "max": tsys.hooks_max()}
+	out.append(d)
+	if tsys.rosary_pending > 0:
+		var cr := tsys.can_rosary_pick()
+		for m in tsys.rosary_members():
+			var ms := m as SurvivorSystem.SurvivorInst
+			for cls in HelperSystem.CLASSES:
+				var r := _action(&"rosary_pick", KIND_TROPHY, {"member": ms.id, "class": String(cls)}, {},
+					bool(cr["ok"]), cr["why"], "ACTION_ROSARY_PICK")
+				r["preview"] = _recruit_preview(cls)
+				(r["preview"] as Dictionary)["survivor"] = ms.to_json()
+				out.append(r)
+	for path: StringName in DB.CHUTE_PATHS:
+		var nx := Run.chute.next_level(path)
+		var cu := Run.chute.can_upgrade(path)
+		var cost := {str(nx.get("currency", "")): int(nx.get("cost", 0))} if not nx.is_empty() else {}
+		var e := _action(StringName("buy_%s" % path), KIND_CHUTE, {}, cost, bool(cu["ok"]), cu["why"],
+			"ACTION_BUY_%s" % String(path).to_upper())
+		e["preview"] = {"level": Run.chute.level_of(path), "max": DB.chute_max_level(path), "next": nx}
+		out.append(e)
+
+
 ## M6, miedzy zyciami: One Stays – wybor klasy pomocnika na nastepne zycie (opcje z podsumowania).
 func _carry_actions(out: Array[Dictionary]) -> void:
 	var opts: Variant = last_summary.get("carry_options", [])
@@ -694,6 +771,7 @@ func _settle() -> Dictionary:
 		Run.survivors.settle(summary)
 	if Run.helpers != null:
 		Run.helpers.settle(summary)
+	_settle_m7(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)
@@ -705,6 +783,21 @@ func _settle() -> Dictionary:
 	EventBus.emit(&"life_settled", summary.duplicate(true))
 	EventBus.flush()
 	return summary
+
+
+## M7: pola podsumowania (Trofea, Haki, Lata, Zsyp, rzadcy, Naznaczeni) – API.md §4.5.
+func _settle_m7(summary: Dictionary) -> void:
+	if Run.trophies != null:
+		Run.trophies.settle(summary)
+	if Run.years_sys != null:
+		Run.years_sys.settle(summary)
+	if Run.chute != null:
+		summary["crowd_level"] = Run.chute.crowd_level
+		summary["sieve_level"] = Run.chute.sieve_level
+	if Run.victims != null:
+		summary["victims_rolled"] = Run.victims.rolled_total
+		summary["rare_victims"] = Run.victims.rare_total.duplicate()
+		summary["marked_total"] = Run.victims.marked_total
 
 
 ## M4: pola podsumowania dla Analityka (Lada, Zaplecze, krysztaly) – API.md §4.5.

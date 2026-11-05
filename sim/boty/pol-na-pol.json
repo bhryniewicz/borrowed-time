@@ -24,6 +24,10 @@
     "innocent": [
       "trial",
       "flex"
+    ],
+    "special": [
+      "penance",
+      "trial"
     ]
   },
   "build_list": [
@@ -113,5 +117,14 @@
       "trial"
     ]
   },
-  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13."
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13.",
+  "trophies": {
+    "hang": true,
+    "hook_mult": 3,
+    "crowd_mult": 2,
+    "crowd_min_helpers": 1,
+    "sieve_mult": 2,
+    "rosary_class": "executioner"
+  },
+  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), sieve_mult (Sito), rosary_class. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk, strojenie M13."
 }

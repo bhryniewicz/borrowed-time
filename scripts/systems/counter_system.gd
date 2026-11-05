@@ -134,7 +134,7 @@ func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true)
 		return _no(WHY_UNKNOWN)
 	var effect: Dictionary = it.get("effect", {})
 	var type := StringName(str(effect.get("type", "")))
-	if not EffectSystem.is_implemented(type):
+	if not EffectSystem.is_implemented(type) or not DB.milestone_ready(it.get("milestone", "")):
 		return _no(WHY_NOT_YET)
 	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
 		return _no(WHY_LOCKED)

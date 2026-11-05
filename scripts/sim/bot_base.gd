@@ -78,6 +78,18 @@ const DEFAULT_HELPERS := {
 }
 
 
+## M7: polityka Trofeow, Hakow i Zsypu (trophy_step) – `params.trophies` profilu bota strategii (Analityk), a gdy go
+## brak – DEFAULT_TROPHIES[bot_name]. Pusta = bot nic nie robi (Trofea spalaja sie same przy pelnej tacy).
+## Klucze: hang (true = wieszaj, gdy jest wolny Hak, reszte pal; false = pal wszystko od razu), hook_mult (kup Hak,
+## gdy Krew >= cena × mult; brak = nie kupuj), crowd_mult / sieve_mult (kup poziom Tlumu / Sita, gdy waluta >= cena ×
+## mult), crowd_min_helpers (Tlum tylko z tyloma pomocnikami – kamien M7 §7 p. 7), rosary_class (klasa z Rozanca;
+## domyslnie pierwsza dozwolona). Zawsze (przy niepustej polityce): rosary_pick, gdy czeka wybor.
+const DEFAULT_TROPHIES := {
+	"bloody": {"hang": true, "hook_mult": 2, "crowd_mult": 2, "crowd_min_helpers": 1, "rosary_class": "executioner"},
+	"soulful": {"hang": false, "sieve_mult": 2, "rosary_class": "confessor"},
+}
+
+
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
@@ -263,10 +275,21 @@ func helper_step() -> void:
 	var pol := helper_policy()
 	for a in legal_of(&"alembic_collect"):
 		decide(a)
-	for a2 in legal_of(&"helper_assign"):
-		var h := _helper_of(state(), int(a2["params"]["helper"]))
-		if not h.is_empty() and int(h.get("machine", -1)) < 0:
-			decide(a2)
+	# Q-140: lista akcji od nowa po kazdym przypisaniu (dwoch wolnych pomocnikow – jedna wolna Maszyna).
+	var assigned := {}
+	var progress := true
+	while progress:
+		progress = false
+		for a2 in legal_of(&"helper_assign"):
+			var hid := int(a2["params"]["helper"])
+			if assigned.has(hid):
+				continue
+			var h := _helper_of(state(), hid)
+			if not h.is_empty() and int(h.get("machine", -1)) < 0:
+				assigned[hid] = true
+				decide(a2)
+				progress = true
+				break
 	if pol.is_empty():
 		return
 	var seen := {}
@@ -332,6 +355,49 @@ static func _free_machines_for(st: Dictionary, cls: String) -> int:
 				and int((m as Dictionary).get("helper", -1)) < 0:
 			n += 1
 	return n
+
+
+## M7: jeden krok Trofeow, Hakow, Rozanca i Zsypu (runner wola po helper_step). Tylko akcje i snapshot (wym. 4).
+func trophy_step() -> void:
+	var pol := trophy_policy()
+	if pol.is_empty():
+		return
+	var picks := legal_of(&"rosary_pick")
+	if not picks.is_empty():
+		var want := str(pol.get("rosary_class", ""))
+		var chosen := _first(picks.filter(func(a: Dictionary) -> bool: return String(a["params"]["class"]) == want))
+		decide(chosen if not chosen.is_empty() else picks[0])
+	var hook := _first(legal_of(&"buy_hook"))
+	if pol.has("hook_mult") and not hook.is_empty() and float(state().get("blood", 0)) \
+			>= float((hook["cost"] as Dictionary).get("blood", 0)) * float(pol["hook_mult"]):
+		decide(hook)
+	var tray: Array = (state().get("trophies", {}) as Dictionary).get("tray", [])
+	for t: Variant in tray:
+		var tid := int((t as Dictionary).get("id", -1))
+		var hang := _first(legal_of(&"trophy_hang").filter(func(a: Dictionary) -> bool:
+			return int(a["params"]["trophy"]) == tid))
+		if bool(pol.get("hang", false)) and not hang.is_empty():
+			decide(hang)
+			continue
+		_try(_first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
+			return int(a["params"]["trophy"]) == tid)))
+	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
+	for pair: Array in [["crowd_mult", &"buy_crowd", "blood"], ["sieve_mult", &"buy_sieve", "souls"]]:
+		if not pol.has(pair[0]):
+			continue
+		if pair[1] == &"buy_crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
+			continue
+		var a := _first(legal_of(pair[1]))
+		if not a.is_empty() and float(state().get(pair[2], 0)) \
+				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
+			decide(a)
+
+
+func trophy_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("trophies", null) is Dictionary:
+		return (p as Dictionary)["trophies"]
+	return DEFAULT_TROPHIES.get(String(bot_name), {})
 
 
 func helper_policy() -> Dictionary:

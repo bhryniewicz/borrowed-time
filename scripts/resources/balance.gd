@@ -41,13 +41,40 @@ static func from_dict(d: Dictionary) -> Balance:
 
 
 ## Wartosc po sciezce z kropkami, np. "time.tick_seconds". Brak = `default`.
+## Q-139 d: segment na liscie = indeks ("life.scar_sources.2.chance") albo `id` elementu
+## ("life.scar_sources.trophy_special.chance").
 func get_value(path: String, default: Variant = null) -> Variant:
 	var node: Variant = data
 	for key in path.split("."):
-		if not node is Dictionary or not (node as Dictionary).has(key):
+		var r := _child(node, key)
+		if not r["found"]:
 			return default
-		node = (node as Dictionary)[key]
+		node = r["value"]
 	return node
+
+
+## Dziecko wezla: klucz slownika, indeks listy albo element listy o polu `id` == key. {found, value, index}.
+static func _child(node: Variant, key: String) -> Dictionary:
+	if node is Dictionary:
+		var d := node as Dictionary
+		return {"found": d.has(key), "value": d.get(key), "index": -1}
+	if node is Array:
+		var a := node as Array
+		var i := _list_index(a, key)
+		if i >= 0:
+			return {"found": true, "value": a[i], "index": i}
+	return {"found": false, "value": null, "index": -1}
+
+
+## Indeks elementu listy: liczba (0..n-1) albo pierwszy slownik z `id` == key; -1 = brak.
+static func _list_index(a: Array, key: String) -> int:
+	if key.is_valid_int():
+		var i := key.to_int()
+		return i if i >= 0 and i < a.size() else -1
+	for i in a.size():
+		if a[i] is Dictionary and str((a[i] as Dictionary).get("id", "")) == key:
+			return i
+	return -1
 
 
 ## M4: wartosc z danych zawartosci (counter_items.json, CrystalDef, RoomDef): tekst = sciezka w balance.json
@@ -68,15 +95,33 @@ func has_value(path: String) -> bool:
 
 
 ## Nadpisanie w pamieci (tworzy brakujace sekcje). Plik zostaje nietkniety.
+## Q-139 d: przez listy przechodzi po indeksie albo `id` elementu i zmienia tylko to pole – reszta listy zostaje.
+## Brakujacy element listy = blad (lista bez zmian); brakujace sekcje slownika sa tworzone.
 func override(path: String, value: Variant) -> void:
 	var keys := path.split(".")
-	var node: Dictionary = data
+	var node: Variant = data
 	for i in keys.size() - 1:
 		var key := keys[i]
-		if not node.has(key) or not node[key] is Dictionary:
-			node[key] = {}
-		node = node[key]
-	node[keys[keys.size() - 1]] = value
+		if node is Array:
+			var idx := _list_index(node as Array, key)
+			if idx < 0 or not ((node as Array)[idx] is Dictionary or (node as Array)[idx] is Array):
+				push_error("Balance.override: '%s' – brak elementu '%s' na liscie" % [path, key])
+				return
+			node = (node as Array)[idx]
+			continue
+		var d := node as Dictionary
+		if not d.has(key) or not (d[key] is Dictionary or d[key] is Array):
+			d[key] = {}
+		node = d[key]
+	var last := keys[keys.size() - 1]
+	if node is Array:
+		var li := _list_index(node as Array, last)
+		if li < 0:
+			push_error("Balance.override: '%s' – brak elementu '%s' na liscie" % [path, last])
+			return
+		(node as Array)[li] = value
+	else:
+		(node as Dictionary)[last] = value
 	overrides[path] = value
 	_refresh_cache()
 

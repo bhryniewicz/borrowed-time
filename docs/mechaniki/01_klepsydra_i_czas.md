@@ -52,7 +52,7 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 | Zegar (Trofeum Zegarmistrza) | +30 s | po spaleniu | `08` |
 | Upust (Lada) | +15 s | 10% posiadanej Krwi (min 25), każdy kolejny +5 pp | `08` |
 | Zegarmistrz w Chórze | +5 s co 60 s | jedno miejsce Szczególnego | `06` |
-| Kwarc w Pokucie | +3 s za ofiarę | tylko ta Maszyna | `04` |
+| Kwarc w Pokucie | +3 s za ofiarę, w limicie C3 zabójstw (P-051 A) | tylko ta Maszyna | `04` |
 | Odkupienie (Łaska) | +3 s za Ocalonego | max 2 sztuki | `10` |
 | Kaplica – Palec / Ucho / Oko / Dłoń | +36 / +45 / +63 / +90 s | każda część raz na życie, kara do końca życia | `08` |
 | Karty: Ziarenka / Garść / Pożyczona Godzina | +10 / +30 / +180 s | – | `10` |
@@ -96,6 +96,8 @@ Hourglass.add_kill_sand(amount_s, source) -> float   # każdy piasek „za zabó
 ```
 
 - **Piasek z perków za zabójstwo liczy się do tego samego limitu** (P-026, decyzja autora 2026-11-02). Efekt `add_sand_instant` wykonany przez `event_hook` na zdarzeniu z `balance.json → hourglass.kill_capped_events` (dziś `["victim_died"]` – np. Turned Glass) idzie przez `add_kill_sand` ze źródłem `perk:<id>`; jawne `kill_capped: true/false` w efekcie nadpisuje regułę. Bazowy `+1 s` jest dodawany przed `victim_died`, więc ma pierwszeństwo; perk dostaje resztę limitu (może częściowo). Pact of Hours (zatrzymanie, nie piasek) i Open Door (więcej fal) limitu nie omijają ani nie zużywają.
+
+- **Piec w limicie (P-050 A, D83 04.11.2026):** spalenie Trofeum (`add_sand_instant` z `data/trophies.json`, zwykłe 10 s, Zegar 15 s – P-052 B, D83, ROBOCZE; wcześniej 20 / 30) idzie przez `add_kill_sand` ze źródłem `trophy:<kind>`, gdy `balance.json → trophies.burn_kill_capped` = true (domyślnie). Kwarc w Pokucie – **też w limicie** (`crystals.quartz_penance_capped` = true, P-051 A, D83 04.11; źródło `crystal:quartz`); nadpisanie `false` przywraca starą zasadę (poza limitem). Podgląd bez skutków (F9): `kill_cap_s()`, `kill_cap_left_s()` (= cap − suma okna, ≥ 0), `kill_sand_preview(amount_s)` (= `min(amount_s, kill_cap_left_s())`, to samo co `add_kill_sand` w tym samym ticku); `kill_bonus_given_s()` pomija wpisy starsze niż okno bez ich usuwania (HUD widzi zwolniony limit od razu).
 
 - Liczy się każde zabójstwo w każdej Maszynie, także z „nic” (ofiara jednej waluty w złej Maszynie – O3) i także przy Serii (3 zabójstwa = 3 s, w limicie).
 - HUD pokazuje przy klepsydrze `+1` przy każdym dodaniu; gdy limit wyczerpany, `+0 · CAP`.
@@ -169,7 +171,7 @@ Stan po M1 (kanon kodu: `API.md`). Dawne nazwy z tego pliku (`sand_drain_per_sec
 | --- | --- | --- |
 | Autoload | `Hourglass` (`scripts/autoload/hourglass.gd`) | `tick()` – pierwszy w `Run.tick()`: pauza → nic; zatrzymanie → odlicza, `life_time_ticks += 1`; inaczej `_acc += rate()`, `sand_ticks -= floor(_acc)` (akumulator ułamków), `life_time_ticks += 1`, `sand_changed` co `1 / tick_display_hz` s, alarm, zero |
 | Stan | `Run.sand_ticks` (jedyne źródło; `Hourglass.sand_ticks` to odczyt), `Run.life_time_ticks` | zmiany tylko metodami `Hourglass` |
-| Metody | `start_life(ticks)`, `announce()`, `reset()`, `push_pause/pop_pause/is_paused/is_paused_by/pause_reasons`, `rate()`, `push_rate_mult(id, m)/pop_rate_mult(id)`, `stop_for_ticks(n)/stopped_ticks()/is_stopped()/years_flowing()`, `add_sand(ticks, source)`, `remove_sand(ticks, source, floor_ticks := 0) -> int`, `kill_bonus() -> float`, `kill_bonus_given_s()`, `sand_s()`, `is_out()`, `format_mmss(ticks)`, `static format_seconds(s)`, `snapshot()` | sekundy w górę: `2:59.95` → `3:00` |
+| Metody | `start_life(ticks)`, `announce()`, `reset()`, `push_pause/pop_pause/is_paused/is_paused_by/pause_reasons`, `rate()`, `push_rate_mult(id, m)/pop_rate_mult(id)`, `stop_for_ticks(n)/stopped_ticks()/is_stopped()/years_flowing()`, `add_sand(ticks, source)`, `remove_sand(ticks, source, floor_ticks := 0) -> int`, `kill_bonus() -> float`, `add_kill_sand(amount_s, source) -> float`, `kill_bonus_given_s()`, `kill_cap_s()`, `kill_cap_left_s()`, `kill_sand_preview(amount_s)` (P-050), `sand_s()`, `is_out()`, `format_mmss(ticks)`, `static format_seconds(s)`, `snapshot()` | sekundy w górę: `2:59.95` → `3:00` |
 | Zasada przekleństwa | `CURSE_SOURCES = [&"curse"]` | `remove_sand` ze źródłem `curse` nie schodzi poniżej `curse_floor_s`; gdy piasku już mniej – nic nie zabiera (E2). Inne źródła (np. odbicie Słoja) mogą zabić |
 | System | `LifeSystem` (`scripts/systems/life_system.gd`) | `on_life_start()` → `Hourglass.start_life(s_to_ticks(stat(start_sand)))`; `after_life_started()` → dymek `DEMON_LIFE_RESTART {n}` od 2. życia; `tick()` (ostatni) → `before_death()` → `GameAPI.end_life(&"sand_out")` |
 | `balance.json → hourglass` | `start_sand` 180, `rate` 1.0, `alarm_threshold_s` 30, `alarm_hysteresis_s` 1, `kill_bonus_s` 1, `kill_bonus_cap_s_per_min` 15, `kill_bonus_window_s` 60, `curse_floor_s` 5, `last_chance_sand_s` 60, `tick_display_hz` 4 | ROBOCZE: `rate`, `alarm_hysteresis_s`, `kill_bonus_window_s`, `tick_display_hz` |

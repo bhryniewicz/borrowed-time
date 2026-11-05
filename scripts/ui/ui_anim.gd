@@ -61,6 +61,11 @@ func show_frame(i: int) -> void:
 	_show()
 
 
+## Bieżąca klatka (np. moment `hit_frame` animacji jednorazowej).
+func frame() -> int:
+	return _frame
+
+
 func frame_count() -> int:
 	return _frames.get_frame_count(_anim) if _frames != null else 0
 

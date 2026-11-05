@@ -13,6 +13,8 @@ extends Control
 signal machine_pressed(machine_id: int)
 signal helper_pressed(helper_id: int)
 
+const HINT_GAP := 4  # min. odstęp między dymkami celów (px ekranu)
+const HINT_MAX_LIFT := 240  # bezpiecznik pętli rozsuwania
 const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
 const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
@@ -23,7 +25,6 @@ const M6_EVERY_S := 0.25
 const FETCH_BELOW_RING := 48  # pomocnik staje pod ofiarą przy pierścieniu (pod plakietką Ciężaru), px ekranu
 const FLOOR_POS := Vector2(60, 60)
 const SCALE := 3
-const PLINTH_H := 48.0  # wysokość podestu bryły 2/4 Gniazd (px ekranu, siatka ×3)
 
 var _tiles: TextureRect
 var _decals: Control
@@ -110,6 +111,7 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		if not seen.has(id):
 			(_plinths[id] as Node).queue_free()
 			_plinths.erase(id)
+	_stagger_hints()
 	_tick_walks(delta)
 	_m6_t += delta
 	if _m6_t >= M6_EVERY_S:
@@ -200,8 +202,8 @@ func _base_of(idx: Array, cells: Array) -> Vector2:
 	return Vector2(roundf((lo.x + hi.x) * 0.5), hi.y)
 
 
-## Podest bryły 2/4 Gniazd (M5, robocze do docelowych brył): płyta `void-2` z krawędzią `void` i blikiem `panel`
-## u góry, na szerokości zajętych komórek przy ich dolnej krawędzi, pod Maszyną – widać, ile miejsca zajmuje Seria.
+## Bryła 2/4 Gniazd (M7, Q-132 c – sprite'y statyczne `plinth_2` 96×48 / `plinth_4` 96×96 ×3): żelazny podest
+## pod Maszyną na zajętych komórkach – środkiem pod Maszyną, dolną krawędzią przy dolnej krawędzi komórek.
 func _plinth(idx: Array, cells: Array) -> Control:
 	var lo := Vector2(INF, INF)
 	var hi := Vector2(-INF, -INF)
@@ -212,24 +214,10 @@ func _plinth(idx: Array, cells: Array) -> Control:
 		var p := Vector2(float((cells[k] as Dictionary).get("x", 0)), float((cells[k] as Dictionary).get("y", 0)))
 		lo = lo.min(p)
 		hi = hi.max(p + _cell)
-	var pad := float(SCALE * 4)
-	var r := Rect2(Vector2(lo.x + pad, hi.y - PLINTH_H), Vector2(hi.x - lo.x - pad * 2, PLINTH_H - pad))
-	var p := Panel.new()
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := SchemBits.flat(Pal.VOID_2, SCALE, Vector4.ZERO, Pal.VOID)
-	sb.border_width_top = SCALE * 2
-	sb.border_color = Pal.VOID
-	p.add_theme_stylebox_override(&"panel", sb)
-	p.position = UiBits.snap(r.position, SCALE)
-	p.size = UiBits.snap(r.size, SCALE)
-	var hl := ColorRect.new()
-	hl.color = Pal.PANEL
-	hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hl.position = Vector2(SCALE, SCALE * 2)
-	hl.size = Vector2(p.size.x - SCALE * 2, SCALE)
-	p.add_child(hl)
-	_plinth_layer.add_child(p)
-	return p
+	var spr := UiAssets.sprite(&"plinth_4" if idx.size() >= 4 else &"plinth_2", SCALE)
+	spr.position = UiBits.snap(Vector2((lo.x + hi.x - spr.size.x) * 0.5, hi.y - spr.size.y), SCALE)
+	_plinth_layer.add_child(spr)
+	return spr
 
 
 func view(machine_id: int) -> MachineView:
@@ -249,6 +237,45 @@ func machine_at(global_pos: Vector2) -> int:
 func set_targets(targets: Dictionary) -> void:
 	for id: int in _views:
 		(_views[id] as MachineView).set_target(targets.get(id, {}))
+
+
+## Dymki celów sąsiednich Maszyn nie mogą się nakładać (recenzja M7, Tłum 5 pierścieni): od lewej, dymek, który
+## nachodzi na już ustawiony, idzie pod Maszynę (naprzemiennie); gdy i tam koliduje – piętro wyżej. Czysto wizualnie.
+func _stagger_hints() -> void:
+	var order: Array = _views.keys()
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var pa := (_views[a] as MachineView).position
+		var pb := (_views[b] as MachineView).position
+		return pa.x < pb.x or (pa.x == pb.x and pa.y < pb.y))
+	var placed: Array[Rect2] = []
+	for id: int in order:
+		var v: MachineView = _views[id]
+		if v.hint_rect_at(false).size == Vector2.ZERO:
+			v.hint_below = false
+			v.hint_lift = 0
+			continue
+		var below := false
+		var lift := 0
+		var r := v.hint_rect_at(false)
+		if _hits(r, placed):
+			r = v.hint_rect_at(true)
+			below = true
+			if _hits(r, placed):
+				below = false
+				r = v.hint_rect_at(false)
+				while _hits(r, placed) and lift < HINT_MAX_LIFT:
+					lift += int(r.size.y) + HINT_GAP + (int(r.size.y) + HINT_GAP) % 2
+					r = v.hint_rect_at(false, lift)
+		v.hint_below = below
+		v.hint_lift = lift
+		placed.append(r)
+
+
+func _hits(r: Rect2, placed: Array[Rect2]) -> bool:
+	for q: Rect2 in placed:
+		if r.grow(HINT_GAP * 0.5).intersects(q.grow(HINT_GAP * 0.5)):
+			return true
+	return false
 
 
 ## Plama pod Maszyną po zabójstwie (rozrzut czysto wizualny, deterministyczny z hash(id ofiary)).

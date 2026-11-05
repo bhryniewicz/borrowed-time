@@ -1,0 +1,26 @@
+# M7 · A/B Tłum vs Sito (kamień M7 §11.7 – bot pół na pół; D95/Q-133: Sito jako ujście Dusz ścieżki dusznej).
+# Bot kupuje od razu, gdy waluta ≥ 2 × cena (crowd bez warunku pomocników); Trofea: wieszaj (Haki ×2).
+nazwa: m7-tlum-sito
+hipoteza: "Żadna ścieżka nie dominuje u pol-na-pol (różnica życia < 10%); Sito daje dusznemu ujście Dusz (souls_unspent_share spada)"
+kryterium: "|life(T)/life(S) − 1| < 0,10 u pol-na-pol; souls_unspent_share(S) < souls_unspent_share(nic) u dusznego"
+typ: ab
+warianty:
+  - {_etykieta: nic,    hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, rosary_class: executioner}}
+  - {_etykieta: tlum,   hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, rosary_class: executioner}}
+  - {_etykieta: sito,   hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+  - {_etykieta: oba,    hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, sieve_mult: 2, rosary_class: executioner}}
+postacie: [condemned]
+boty: [pol-na-pol, duszny]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_total, souls_total, blood_share, souls_unspent_share, blood_unspent_share,
+          crowd_level_at_death, sieve_level_at_death, crowd_first_s, sieve_first_s, value_mult_effective, victims_arrived,
+          victims_processed, chute_full_share, rare_victims_total, victims_rolled, special_arrived, innocent_arrived,
+          special_kill_vs_spare, specials_in_choir, choir_special_income, usurer_cap_hits, marked_total, years_collected,
+          time_bought_s, ransom_saved_s, trophy_sand_s, streak_cap_share, sand_net_rate_180s_flow, actions_rejected]
+pule:
+  - {nazwa: RZADCY (INFO – SITO PODNOSI), licznik: rare_victims_total, mianownik: victims_rolled, zakres: [0, 1], min_mianownik: 100}
+cele: [life_length_s]

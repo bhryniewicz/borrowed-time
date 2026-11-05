@@ -1,12 +1,20 @@
 # Ofiary (M2): losowanie Ciezaru, grzechu i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4).
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
 # Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Grzech) – F9.
-# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.4, 02_krew_i_dusze.md §2.1, §2.5. Instancja: Run.victims.
+# M7: rzadcy (Niewinny + 5 Szczegolnych) i przesuniecie Ciezarow wg Sita – share_table() (jeden pick_weighted
+# strumienia victims, ta sama liczba losowan co w M2); Naznaczeni – osobny strumien "marked" (tylko zwykli; szansa
+# marked_base_pct + marked_pity_pp × ofiary bez Naznaczonego + stat marked_pct_add, reset po trafieniu);
+# wycena × value_mult Tlumu × value_mult Sita (warstwa – mnozniki sie mnoza, O2).
+# Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.3–2.7, §11, 02_krew_i_dusze.md §2.1, §2.5. Instancja: Run.victims.
 class_name VictimSystem
 extends RefCounted
 
 const STREAM: StringName = &"victims"
+const MARKED_STREAM: StringName = &"marked"
 const SOURCE_CHUTE: StringName = &"chute"
+const RARE_SPECIAL: StringName = &"special"
+const RARE_INNOCENT: StringName = &"innocent"
+const PCT := 100.0
 
 
 ## Ofiara w zyciu (przy pierscieniu, w rynnie albo w Maszynie).
@@ -29,11 +37,23 @@ class VictimInst:
 	var arrived_tick: int = 0
 	var source: StringName = &"chute"
 
+	## "special" / "innocent" / "" (UI: poswiata, ramka alarm, ikona zawodu – M7).
+	func rare_kind() -> StringName:
+		if special_id != &"":
+			return &"special"
+		return &"innocent" if is_rare else &""
+
 	func to_json() -> Dictionary:
 		return {
 			"id": id, "weight": String(weight_id), "sin": String(sin_id), "look": String(look),
 			"blood": blood, "souls": souls, "only": String(only), "rare": is_rare,
-			"special": String(special_id), "marked": marked, "source": String(source),
+			"special": String(special_id), "marked": marked, "source": String(source), "rare_kind": String(rare_kind()),
+			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
+			"marked_years": {
+				"kill": float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
+				"spare": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
+					* int(DB.balance.get_value("victims.marked_spare_count", 0)),
+			} if marked else {},
 		}
 
 
@@ -41,6 +61,14 @@ var next_id: int = 1
 ## Krok postepu zycia (floor(life_time_s / progress_every_s)).
 var progress_step: int = 0
 var effects: EffectSystem
+## M7: poziomy Zsypu (ustawia ChuteSystem.set_levels) – udzialy, wycena.
+var crowd_level: int = 0
+var sieve_level: int = 0
+## M7: ofiary zwykle bez Naznaczonego od ostatniego (pity) i liczniki do metryk.
+var marked_since: int = 0
+var marked_total: int = 0
+var rolled_total: int = 0
+var rare_total: Dictionary = {}
 
 
 func _init(effect_system: EffectSystem) -> void:
@@ -63,9 +91,10 @@ func tick(_ticks: int = 1) -> void:
 ## Nowa ofiara z fali: Ciezar wg weight_share, grzech wg wag, wyglad wg victims.look_weights (wszystko "victims").
 func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var defs := DB.all(&"victims")
+	var table := share_table()
 	var weights: Array = []
 	for d: Resource in defs:
-		weights.append(float(d.get(&"weight_share")))
+		weights.append(float(table.get(StringName(str(d.get(&"id"))), 0.0)))
 	var def: Resource = Rng.pick_weighted(STREAM, defs, weights)
 	var sins := DB.all(&"sins")
 	var sin_w: Array = []
@@ -74,9 +103,127 @@ func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var sin_def: Resource = Rng.pick_weighted(STREAM, sins, sin_w)
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
-	return make_victim(StringName(str(def.get(&"id"))) if def != null else &"",
+	var v := make_victim(StringName(str(def.get(&"id"))) if def != null else &"",
 		StringName(str(sin_def.get(&"id"))) if sin_def != null else &"",
 		StringName(str(look)) if look != null else &"plain", source)
+	rolled_total += 1
+	if v.is_rare:
+		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
+	roll_marked(v)
+	return v
+
+
+## Naznaczony (O6, L2): strumien marked, tylko zwykli (rzadcy – victims.marked_rare, ROBOCZE: nie); trafienie
+## zeruje pity, pudlo +1. Rzadki nie rzuca i nie rusza pity.
+func roll_marked(v: VictimInst) -> void:
+	if v.is_rare and not bool(DB.balance.get_value("victims.marked_rare", false)):
+		return
+	v.marked = Rng.roll(MARKED_STREAM, marked_chance())
+	if v.marked:
+		marked_since = 0
+		marked_total += 1
+	else:
+		marked_since += 1
+
+
+## Biezaca szansa Naznaczonego dla nastepnej zwyklej ofiary (0–1) – tooltip Zsypu MARKED n% (F9).
+func marked_chance() -> float:
+	var pts := float(DB.balance.get_value("victims.marked_base_pct", 0.0)) \
+		+ float(DB.balance.get_value("victims.marked_pity_pp", 0.0)) * marked_since
+	if effects != null:
+		pts += effects.stat(&"marked_pct_add")
+	return clampf(pts / PCT, 0.0, 1.0)
+
+
+## Udzial rzadkich (0–1): rare_pct poziomu Sita (baza victims.rare_pct_base) + stat rare_pct_add.
+func rare_share() -> float:
+	var lv := DB.chute_level(&"sieve", sieve_level)
+	var pct := float(lv.get("rare_pct", DB.balance.get_value("victims.rare_pct_base", 0.0)))
+	if effects != null:
+		pct += effects.stat(&"rare_pct_add")
+	return clampf(pct / PCT, 0.0, 1.0)
+
+
+## Udzial light_group w puli zwyklych (%) – light_pct poziomu Sita, baza victims.light_pct_base.
+func light_pct() -> float:
+	var lv := DB.chute_level(&"sieve", sieve_level)
+	return float(lv.get("light_pct", DB.balance.get_value("victims.light_pct_base", 0.0)))
+
+
+## Mnoznik wyceny Zsypu: value_mult Tlumu × value_mult Sita (O2 – warstwa, mnoza sie).
+func chute_value_mult() -> float:
+	return float(DB.chute_level(&"crowd", crowd_level).get("value_mult", 1.0)) \
+		* float(DB.chute_level(&"sieve", sieve_level).get("value_mult", 1.0))
+
+
+## Prawdopodobienstwo kazdego Ciezaru (id -> 0–1, suma 1) przy biezacym Sicie (mechaniki/05 §11):
+## rzadcy = rare_share() – Niewinny innocent_share_of_rare × innocent_mult Sita, Szczegolni po rowno reszta;
+## zwykli = weight_share / Σ zwyklych × (1 − rzadcy), przesuniete Sitem: light_group dostaje (light_pct −
+## light_pct_base) pp puli zwyklych proporcjonalnie do udzialow, heavy_group oddaje po rowno (ROBOCZE, min 0).
+func share_table() -> Dictionary:
+	var out := {}
+	var commons: Array = []
+	var specials: Array = []
+	var innocents: Array = []
+	var common_sum := 0.0
+	for d: Resource in DB.all(&"victims"):
+		var id := StringName(str(d.get(&"id")))
+		out[id] = 0.0
+		if not bool(d.get(&"is_rare")):
+			commons.append(d)
+			common_sum += float(d.get(&"weight_share"))
+		elif StringName(str(d.get(&"special_id"))) != &"":
+			specials.append(id)
+		else:
+			innocents.append(id)
+	var rare := rare_share() if not (specials.is_empty() and innocents.is_empty()) else 0.0
+	var inn_w := float(DB.balance.get_value("victims.innocent_share_of_rare", 0.0)) if not innocents.is_empty() else 0.0
+	inn_w *= float(DB.chute_level(&"sieve", sieve_level).get("innocent_mult", 1.0))
+	var spec_w := (1.0 - float(DB.balance.get_value("victims.innocent_share_of_rare", 0.0))) \
+		if not specials.is_empty() else 0.0
+	var rare_w := inn_w + spec_w
+	if rare_w > 0.0:
+		for id2: StringName in innocents:
+			out[id2] = rare * inn_w / rare_w / innocents.size()
+		for id3: StringName in specials:
+			out[id3] = rare * spec_w / rare_w / specials.size()
+	else:
+		rare = 0.0
+	if common_sum <= 0.0:
+		return out
+	var pool := {}
+	for d2: Resource in commons:
+		pool[StringName(str(d2.get(&"id")))] = float(d2.get(&"weight_share")) / common_sum
+	_shift_light(pool)
+	for id4: StringName in pool:
+		out[id4] = float(pool[id4]) * (1.0 - rare)
+	return out
+
+
+## Sito: light_group +delta proporcjonalnie, heavy_group −delta po rowno (min 0; reszta proporcjonalnie do
+## pozostalych udzialow, zeby suma puli zostala 1 – test).
+func _shift_light(pool: Dictionary) -> void:
+	var delta := (light_pct() - float(DB.balance.get_value("victims.light_pct_base", 0.0))) / PCT
+	if is_zero_approx(delta):
+		return
+	var light: Array = DB.balance.get_value("victims.light_group", [])
+	var heavy: Array = DB.balance.get_value("victims.heavy_group", [])
+	var light_sum := 0.0
+	for id: Variant in light:
+		light_sum += float(pool.get(StringName(str(id)), 0.0))
+	var heavy_ids: Array = heavy.filter(func(x: Variant) -> bool: return pool.has(StringName(str(x))))
+	if light_sum <= 0.0 or heavy_ids.is_empty():
+		return
+	var taken := 0.0
+	for id2: Variant in heavy_ids:
+		var k := StringName(str(id2))
+		var cut := minf(float(pool[k]), delta / heavy_ids.size())
+		pool[k] = float(pool[k]) - cut
+		taken += cut
+	for id3: Variant in light:
+		var k2 := StringName(str(id3))
+		if pool.has(k2):
+			pool[k2] = float(pool[k2]) + taken * float(pool[k2]) / light_sum
 
 
 ## Ofiara o zadanym Ciezarze (testy, przyzwania z kart – M8). Bez losowania.
@@ -114,7 +261,7 @@ func revalue(v: VictimInst) -> void:
 	var def := DB.get_def(&"victims", v.weight_id)
 	if def == null:
 		return
-	var mult := progress_mult() * effects.stat(&"valuation_mult")
+	var mult := progress_mult() * effects.stat(&"valuation_mult") * chute_value_mult()
 	var masked: Array = DB.balance.get_value("victims.masked_looks", [])
 	if masked.has(String(v.look)):
 		mult *= effects.stat(&"valuation_mult_masked")

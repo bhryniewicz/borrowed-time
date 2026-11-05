@@ -1,0 +1,53 @@
+{
+  "id": "hooks_sway_rosary",
+  "character": "hooks",
+  "animation": "sway_rosary",
+  "out": "assets/anim/hooks/hooks_sway_rosary.png",
+  "fps": 1,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "preview_scale": 6,
+  "title": "Hak · Różaniec",
+  "note": "Powieszone Trofeum (Różaniec) kołysze się: górna 1/3 (zaczep) stoi, dół przesuwa się o 1 px w prawo. 2 kl. · 1 fps, pętla; kadr = sprite trophy_rosary + 1 kolumna z prawej (lewy górny róg jak sprite statyczny, ×5). Scena startuje haki od różnych klatek. Ogranicz ruch = klatka 0 (= sprite statyczny).",
+  "frames": [
+    [
+      ".V.......V..",
+      "VbV.....VbV.",
+      "VBV.....VBV.",
+      "VbV.....VbV.",
+      ".VBV...VBV..",
+      ".VbV...VbV..",
+      "..VBVVVBV...",
+      "...VbBbV....",
+      "....VbV.....",
+      "...VVFVV....",
+      "..VFFFFfV...",
+      "...VVfVV....",
+      "....VfV.....",
+      "....VDV.....",
+      ".....V......"
+    ],
+    [
+      ".V.......V..",
+      "VbV.....VbV.",
+      "VBV.....VBV.",
+      "VbV.....VbV.",
+      ".VBV...VBV..",
+      "..VbV...VbV.",
+      "...VBVVVBV..",
+      "....VbBbV...",
+      ".....VbV....",
+      "....VVFVV...",
+      "...VFFFFfV..",
+      "....VVfVV...",
+      ".....VfV....",
+      ".....VDV....",
+      "......V....."
+    ]
+  ]
+}

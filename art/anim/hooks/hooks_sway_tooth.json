@@ -1,0 +1,43 @@
+{
+  "id": "hooks_sway_tooth",
+  "character": "hooks",
+  "animation": "sway_tooth",
+  "out": "assets/anim/hooks/hooks_sway_tooth.png",
+  "fps": 1,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "full",
+  "preview_scale": 6,
+  "title": "Hak · Ząb",
+  "note": "Powieszone Trofeum (Ząb) kołysze się: górna 1/3 (zaczep) stoi, dół przesuwa się o 1 px w prawo. 2 kl. · 1 fps, pętla; kadr = sprite trophy_tooth + 1 kolumna z prawej (lewy górny róg jak sprite statyczny, ×5). Scena startuje haki od różnych klatek. Ogranicz ruch = klatka 0 (= sprite statyczny).",
+  "frames": [
+    [
+      "..VVVVV...",
+      ".VBBBBbV..",
+      "VBBBBBbfV.",
+      "VBBBBBbfV.",
+      "VBBBBbbfV.",
+      ".VBBbbfV..",
+      ".VBbVbfV..",
+      ".VBbVbfV..",
+      ".VrV.VrV..",
+      "..V...V..."
+    ],
+    [
+      "..VVVVV...",
+      ".VBBBBbV..",
+      "VBBBBBbfV.",
+      ".VBBBBBbfV",
+      ".VBBBBbbfV",
+      "..VBBbbfV.",
+      "..VBbVbfV.",
+      "..VBbVbfV.",
+      "..VrV.VrV.",
+      "...V...V.."
+    ]
+  ]
+}

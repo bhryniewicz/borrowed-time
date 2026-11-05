@@ -1,0 +1,20 @@
+# M7 · D6b: +1 Blizna (50%) ze spalenia specjalnego Trofeum – Szczególnego ALBO Klepsydry Naznaczonego (life.scar_sources[2]
+# `where {special: true}`). Regresja m7_trofea: krwawy D7 trophy_special_scars 13 [10–15] z 56 Blizn (23%) – kryterium D6b
+# „bardzo rzadko, nie zmienia krzywej Blizn > 10%”. A/B szansy 0,5 / 0,1 / 0 (0 = krzywa bez tego źródła).
+nazwa: m7-blizna-trofeum
+hipoteza: "Przy 0,5 specjalne Trofea (głównie Klepsydry Naznaczonych) dają > 10% Blizn krwawego; 0,1 schodzi poniżej 10%"
+kryterium: "scars(0,5 lub 0,1) / scars(0) − 1 ≤ 0,10"
+typ: ab
+warianty:
+  - {_etykieta: szansa-05, hourglass.start_sand: 400}
+  - {_etykieta: szansa-01, hourglass.start_sand: 400, life.scar_sources.2.chance: 0.1}
+  - {_etykieta: szansa-0,  hourglass.start_sand: 400, life.scar_sources.2.chance: 0}
+postacie: [condemned]
+boty: [krwawy, proba, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4]
+zycia_na_sesje: 1
+metryki: [life_length_s, scars_per_life, scars_found, trophy_special_scars, trophies_by_kind, actions_rejected]
+cele: [life_length_s]

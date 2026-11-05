@@ -4,13 +4,21 @@
 # Pauza: tło w paski 45° + `SAND · PAUSED`.
 # UI tylko czyta stan (Run, Hourglass, Settings) i słucha EventBus – nic nie liczy, nic nie zapisuje.
 # Klepsydra: taśma `hourglass` (flow / alarm_flow / empty) przez UiAnim; pauza = stop na bieżącej klatce.
+# M7: `YEARS n` (ikona Lat ×2) pod tempem – licznik `Run.years` bez Progu i paska (M9); obok strumień lat
+# Naznaczonego ocalonego w Próbie: klepsydra + `+1 IN 0:22 (4/6)` (snapshot `years_streams`, najbliższa wypłata).
 extends MarginContainer
 
 const PAD_X := 18  # .cl-hg padding
+const STREAM_EVERY_S := 0.25
 
 var _shake_t := 0.0
 var _shake_on := false
 var _glass_anim := UiAnim.new()
+var _years_row: HBoxContainer
+var _years_label: Label
+var _stream_label: Label
+var _stream_icon: TextureRect
+var _stream_t := 0.0
 
 @onready var _stripes: Control = %StripesBox
 @onready var _content: MarginContainer = %Content
@@ -26,6 +34,19 @@ var _glass_anim := UiAnim.new()
 func _ready() -> void:
 	_glass_anim.target = _glass
 	add_child(_glass_anim)
+	_years_row = UiBits.hbox(6)
+	_years_row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_years_row.add_child(UiBits.icon(&"icon_years", 2))
+	_years_label = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
+	_years_row.add_child(_years_label)
+	_stream_icon = UiBits.icon(&"icon_marked", 1)
+	_stream_icon.visible = false
+	_years_row.add_child(_stream_icon)
+	_stream_label = UiBits.label("", &"LabelLabel", Pal.FLESH)
+	_years_row.add_child(_stream_label)
+	_rate.add_sibling(_years_row)
+	for s: Signal in [EventBus.years_changed, EventBus.years_stream_started, EventBus.years_stream_ended]:
+		s.connect(_on_any)
 	EventBus.sand_changed.connect(_on_any)
 	EventBus.sand_rate_changed.connect(_on_any)
 	EventBus.alarm_started.connect(_on_any)
@@ -42,6 +63,11 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	_stream_t -= delta
+	if _stream_t <= 0.0:  # strumień lat – odczyt snapshotu co STREAM_EVERY_S (licznik do wypłaty)
+		_stream_t = STREAM_EVERY_S
+		_stream_label.text = _stream_text()
+		_stream_icon.visible = _stream_label.text != ""
 	var shaking := Hourglass.alarm and not Settings.reduce_motion and Settings.screen_shake
 	if not shaking:
 		if _shake_on:
@@ -79,7 +105,22 @@ func refresh() -> void:
 	_stripes.visible = paused
 	_sand_label.text = tr("HUD_SAND_PAUSED") if paused else tr("HUD_SAND_LEFT")
 	_rate.text = tr("HUD_RATE_LIFE").format({"rate": format_rate(Hourglass.rate()), "life": Run.life_index})
+	_years_label.text = tr("UI_YEARS_FMT").format({"n": int(Run.years)})
 	_refresh_kills()
+
+
+## Najbliższa wypłata strumienia lat (`years_streams[]`: amount, next_s, remaining, total) – `+1 IN 0:22 (4/6)`.
+func _stream_text() -> String:
+	var best: Dictionary = {}
+	for st: Variant in (Run.snapshot().get("years_streams", []) if Run.is_alive else []):
+		if st is Dictionary and (best.is_empty() or float(st.get("next_s", 0.0)) < float(best.get("next_s", 0.0))):
+			best = st
+	if best.is_empty():
+		return ""
+	var total := int(best.get("total", 0))
+	return tr("UI_MARKED_STREAM_FMT").format({"n": TextFmt.fmt(best.get("amount", 0.0), "num"),
+		"t": Hourglass.format_seconds(ceili(float(best.get("next_s", 0.0)))),
+		"i": total - int(best.get("remaining", 0)) + 1, "max": total})
 
 
 func _refresh_kills() -> void:

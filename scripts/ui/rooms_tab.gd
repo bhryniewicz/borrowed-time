@@ -60,7 +60,8 @@ func refresh() -> void:
 		if rooms.has(id):
 			add_child(_row(rooms[id], given, br.get("sacrifices", []).size()))
 	add_child(_hrow(&"icon_key", tr("UI_KEYS_FMT").format({"n": Run.keys}), ""))
-	var in_backroom := Run.screen() in [&"backroom", &"chapel", &"scrapyard", &"choir", &"alembic"]
+	var in_backroom := Run.screen() in [&"backroom", &"chapel", &"scrapyard", &"choir", &"alembic",
+		&"hooks"]
 	var b := RoomBits.small_button(tr("UI_BACK_TO_CELLAR") if in_backroom else tr("UI_OPEN_BACKROOM"), true)
 	b.pressed.connect(func() -> void:
 		if in_backroom:
@@ -90,7 +91,7 @@ func _row(r: Dictionary, given: int, parts: int) -> Control:
 	elif state == "buildable":
 		var cost: Dictionary = r.get("cost", {})
 		em = "%s %d · %d" % [tr("UI_BUILD"), int(cost.get("blood", 0)), int(cost.get("souls", 0))]
-	elif not (str(r.get("screen_milestone", "")) in ["M4", "M6"]) and str(r.get("kind", "")) == "start":
+	elif not (str(r.get("screen_milestone", "")) in ["M4", "M6", "M7"]) and str(r.get("kind", "")) == "start":
 		em = tr("UI_NOT_YET")
 	elif not (r.get("produce", {}) as Dictionary).is_empty():
 		var prod: Dictionary = r["produce"]
@@ -108,6 +109,16 @@ func _row(r: Dictionary, given: int, parts: int) -> Control:
 		for c: Dictionary in list:
 			busy += 1 if str(c.get("state", "")) == "working" else 0
 		em = tr("UI_KETTLES_BUSY_FMT").format({"n": busy, "max": list.size()})
+	elif id == "hooks":  # M7: `1 / 2 · +5%` (snapshot `run.trophies`, Q-135)
+		var st := TrophyBits.state()
+		var hung := (st.get("hung", []) as Array).filter(func(x: Variant) -> bool: return x is Dictionary).size()
+		em = "%d / %d · %s" % [hung, int(st.get("hooks", 0)),
+			tr("UI_PCT_FMT").format({"pct": TextFmt.fmt(st.get("bonus", 0.0), "pct")})]
+	elif id == "furnace":  # M7: `TRAY 3 / 4 !` – taca przy Piecu; `!` = nieobejrzane specjalne Trofeum
+		var st := TrophyBits.state()
+		em = tr("UI_TRAY_FMT").format({"n": (st.get("tray", []) as Array).size(), "max": int(st.get("tray_max", 0))})
+		if int(st.get("unseen_special", 0)) > 0:
+			em += " " + tr("UI_TRAY_SPECIAL")
 	elif id == "workshop":
 		em = RoomBits.workshop_discount(true)
 	elif id == "chapel":

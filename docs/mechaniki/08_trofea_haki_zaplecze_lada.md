@@ -1,6 +1,6 @@
 # 08 · Trofea, Haki, Zaplecze i Lada Demona
 
-**Stan na:** 03.11.2026 · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (Trofea, Haki) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
+**Stan na:** 04.11.2026 (P-050 A, P-051 A, P-052 B) · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (zaimplementowane: Trofea, Haki, Piec, specjalne Trofea, Klepsydra, ekran Hakowni – §2.7) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
 **Źródła:** Kolejka ofiar v3 §7–§9; Krew i Dusze v3 2.3, 2.6, 4.2–4.3; Lata v3 4.1, 3.6; Maszyny v3 §4–§5; Koperty v2 (Lichwa, Demon Pamięta); Perki §4 (Chapel Key, Master's Workshop); Piwnica v4 §5, §7.
 **Liczby robocze** – `data/balance.json → backroom`, `counter`; `data/rooms/*.tres`, `data/counter_items.json` (formuły cen), `data/sacrifices.json` (Kaplica); staty `build_sand_mult`, `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `backroom_upgrade_price_mult`.
 
@@ -8,7 +8,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:20 piasku). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) i Kaplica (Pokój Ofiary: 4 części ciała). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, Danina, Szał, Kwarc, Kat), za Dusze (Okup, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
+Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:10 piasku **w limicie zabójstw C3** – 15 s / 60 s dzielone z zabójstwami; P-050 A + P-052 B, D83, ROBOCZE; wcześniej +0:20 w limicie, a przed nim P-044 B +0:05 bez limitu). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) i Kaplica (Pokój Ofiary: 4 części ciała). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, Danina, Szał, Kwarc, Kat), za Dusze (Okup, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
 
 ---
 
@@ -25,12 +25,12 @@ Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, 
 | Zabity Naznaczony w Wyroku tier II+ | zawsze, Klepsydra Naznaczonego (dodatkowo do zwykłego rzutu) |
 | Ofiara jednej waluty w złej Maszynie | nigdy („nic”) |
 
-Przepływ: `trophy_dropped` → znacznik `+1 TROPHY` nad Maszyną (zwykłe ramka `blood`, specjalne `alarm` + wykrzyknik) → taca w Hakowni (`TRAY 3/4`). Taca pełna + nowe: **najstarsze** spala się samo z efektem spalenia; komunikat `TRAY FULL · TOOTH BURNT · +0:20` (specjalne też – z własnym efektem).
+Przepływ: `trophy_dropped` → znacznik `+1 TROPHY` nad Maszyną (zwykłe ramka `blood`, specjalne `alarm` + wykrzyknik) → taca w Hakowni (`TRAY 3/4`). Taca pełna + nowe: **najstarsze** spala się samo z efektem spalenia; komunikat `TRAY FULL · TOOTH BURNT · +0:15` (liczba = piasek faktycznie dodany po limicie C3 – `trophy_burnt.sand_s`) (specjalne też – z własnym efektem).
 
 | Wybór | Gdzie | Efekt |
 | --- | --- | --- |
 | Powieś (`HANG`) | wolny Hak | +5% Krwi z każdego zabójstwa do końca życia (do sumy premii) |
-| Spal (`BURN`) | Piec | zwykłe +0:20; specjalne wg tabeli |
+| Spal (`BURN`) | Piec | zwykłe +0:10 (`trophies.burn_sand_s`, P-052 B) w limicie C3 (`trophies.burn_kill_capped`, P-050 A) – podgląd pokazuje piasek po limicie; specjalne wg tabeli |
 | Zdejmij i spal (`UNHOOK → BURN`) | Hak → Piec | efekt spalenia, tracisz +5% |
 | Klepsydra Naznaczonego | tylko Piec | +2 lata |
 
@@ -40,14 +40,14 @@ Specjalne Trofea:
 
 | Szczególny | Trofeum | EN | Spalenie | Powieszenie |
 | --- | --- | --- | --- | --- |
-| Zegarmistrz | Zegar | THE WATCH | +0:30 piasku | +5% jak zwykłe |
+| Zegarmistrz | Zegar | THE WATCH | +0:15 piasku (`trophies.special.clock_sand_s`, P-052 B; w limicie C3) | +5% jak zwykłe |
 | Kowal | Młot | THE HAMMER | 15 Złomu | +5% |
 | Lichwiarz | Sakiewka | THE PURSE | 100 Krwi | +5% |
 | Hazardzista | Talia | THE DECK | darmowa Koperta (gracz wybiera rodzaj ze sklepu; Czarna też; nie podnosi licznika ceny – ROBOCZE) | +5% |
 | Kapłan | Różaniec | THE ROSARY | jeden Ocalony z Chóru → pomocnik za darmo (wybór i klasa gracza) | +5% |
 | Naznaczony | Klepsydra | THE HOURGLASS | +2 lata | **nie da się** |
 
-**Blizna ze spalenia (D6, ROBOCZE):** spalenie **specjalnego** Trofeum (Szczególnego lub Klepsydry Naznaczonego) daje **z szansą 50% (ROBOCZE, D6b)** dodatkowo **+1 Bliznę** (krótkie `+1` nad Piecem, bez licznika w HUD). To jedno z dwóch bardzo rzadkich źródeł Blizn w trakcie życia (drugie: Alembik – Onyks/Opal, `06`); wzór Blizn za życie dobiera Analityk po M3.
+**Blizna ze spalenia (D6, ROBOCZE):** spalenie Trofeum **Szczególnego** (5 rodzajów: Zegar, Młot, Sakiewka, Talia, Różaniec – **nie** Klepsydra Naznaczonego, P-049, D83) daje **z szansą 50% (ROBOCZE, D6b)** dodatkowo **+1 Bliznę** (krótkie `+1` nad Piecem, bez licznika w HUD). To jedno z dwóch bardzo rzadkich źródeł Blizn w trakcie życia (drugie: Alembik – Onyks/Opal, `06`); wzór Blizn za życie dobiera Analityk po M3.
 
 ### 2.2 Zaplecze – mapa (Z3)
 
@@ -130,6 +130,21 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 10. Pozycja z efektem `planned` (Danina, najem Kata/Spowiednika, Pieczęć, Zerwanie, Ostatnia Szansa) = `not_yet` – widoczna z ceną liczbą, niekupowalna. Kolejność odmów: `not_yet` → `locked` → `limit` → `sold_out` → `no_target` → `no_currency`.
 11. Wszystko zerowane na start życia (zakupy, oferta, Okup, licznik odnowienia).
 
+### 2.7 Reguły dla kodu (M7 – `TrophySystem`, `Run.trophies`)
+
+Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / efekt specjalny)** – i kiedy zajrzeć do Hakowni, zanim taca sama spali najstarsze.
+
+1. **Źródła** (`ResolveSystem._kill`, strumień `loot`): Szczególny → zawsze jego specjalne Trofeum (`VictimDef.trophy_special`); Naznaczony w Wyroku tier ≥ `trophies.marked_min_tier` (2) → `marked_hourglass` **zamiast** zwykłego rzutu (ROBOCZE, D83 – brief M7 Q4; §2.1 „dodatkowo” nie obowiązuje); inaczej rzut `MachineDef.trophy_chance` + `trophy_chance_add` (+ Kat 10 pkt w Próbie), cap `trophy_chance_cap`. „Nic” (zła waluta) → nigdy. Każde Trofeum: `trophy_dropped {kind}` (licznik schematów) → `TrophySystem.add` → `trophy_added`.
+2. **Taca:** pojemność stat `tray_max` (4). Przy pełnej nowe Trofeum najpierw spala **najstarsze** z jego efektem (`trophy_auto_burnt` + `trophy_burnt {auto: true}`; specjalne też – Różaniec/Klepsydra działają normalnie). Plakietka: `unseen` (nowe) i `unseen_special` – zerowane przy `screen_opened {id: hooks}` (Hakownia albo Piec – Piec otwiera ekran Hakowni).
+3. **Haki:** `trophies.hooks_start` 2 + kupione `hook_costs` 50/100/150 Krwi do `hooks_max` 5 (bez `backroom_upgrade_price_mult` – ROBOCZE, jak miejsca Chóru w M6). Powieszenie (`trophy_hang`) tylko rodzaj z `hang: true` i wolny Hak (`cant_hang`, `no_hook`). Premia = stat `hook_bonus_each` (0,05) × powieszone → do **sumy premii Krwi** (`ResolveSystem`, Wyrok i Próba, tylko Krew).
+4. **Model premii** (`resolve.bonus_model`, ROBOCZE `additive`): `łup = wycena × rodzina × loot_mult × (1 + Passa + Haki + Kat + Grzech + Granat + Kołowrót) × blood_mult…` (mechaniki/02 §2.3 – Granat w sumie; kamień M7 §2 sugerował Granat jako mnożnik – rozjazd, KOLEJKA). `multiplicative` = Π(1 + p) – tylko A/B Analityka. **P-048 (D83): zostaje `additive`, Granat w sumie; P-046: `hook_bonus` 0,05 bez zmian.** Kod M2–M6 był już addytywny – nowa jest tylko premia Haków.
+5. **Piec** (`trophy_burn`, `trophy_unhang_burn` – zdjęcie i spalenie to jedna akcja): efekty `data/trophies.json → kinds.<kind>.burn` (liczby = ścieżki `balance.json → trophies.*`), źródło `trophy:<kind>`: zwykłe `add_sand_instant` `trophies.burn_sand_s` 10 s, Zegar `trophies.special.clock_sand_s` 15 s (P-052 B, D83 04.11 – wcześniej 20 / 30; ROBOCZE) – oba **w limicie C3** (`trophies.burn_kill_capped` true, P-050 A, D83; efekt dostaje `kill_capped: true` → `Hourglass.add_kill_sand`, dodaje `min(v, reszta limitu)`, przy zerze `kill_bonus_capped {source: trophy:<kind>}`; Zegar = cały pusty limit 15 s, zwykłe – dwa spalenia na okno 60 s – ROBOCZE), Młot `add_scrap` 15, Sakiewka `add_blood` 100 (do Wagi), Talia `free_envelope` 1 (`Run.free_envelopes`, użycie M8), Różaniec `choir_to_helper_free` (+1 wybór `rosary_pick {member, class}` – członek Chóru z miejsca zwykłego → pomocnik za darmo; Chór bez zwykłych członków → `rosary_fallback_sand_s` 20 s od razu – ROBOCZE; wybór czeka do końca życia, `helpers_full` blokuje), Klepsydra `add_years` 2.
+6. **Blizna:** `trophy_burnt {from_special: true}` (rodzaj z `from_special` w `data/trophies.json` – 5 Trofeów Szczególnych; Klepsydra Naznaczonego ma `special: true`, ale `from_special: false` – P-049, D83) → `life.scar_sources` `trophy_special` z szansą 0,5 (D6b, ROBOCZE; strumień `scars`), także przy auto-spaleniu. Szansa do sweepów: `--override=life.scar_sources.trophy_special.chance=0.1` (Q-139 d – pole elementu listy po `id` albo indeksie, reszta listy bez zmian).
+7. **Zdjęcie i spalenie** (`trophy_unhang_burn`, P-046 – bez zmian, D83): pełny efekt spalenia × `trophies.unhang_burn_mult` (1.0 – P-050: w limicie bez znaczenia; nadpisanie Analityka, Q-139 b – np. 0,5 = połowa); podgląd akcji (`preview.effect`) i `trophy_burnt.effect` pokazują liczby po mnożniku; `trophy_burnt.unhung` true (Q-139 c).
+8. **Podgląd po limicie C3 (F9 – UI = kod, P-050 A):** `TrophySystem.burn_preview(kind, unhung)` liczy piasek z `add_sand_instant` z `burn_effects` tak jak wykonanie w tym samym ticku: efekt z `kill_capped` dostaje `min(v, reszta)`, reszta = `Hourglass.kill_cap_left_s()` (stat `kill_bonus_cap_s_per_min` − suma okna `kill_bonus_window_s`; kolejne efekty jednego spalenia zmniejszają resztę). Wynik: `sand_s` (faktycznie wejdzie), `sand_requested_s` (przed limitem), `sand_capped` (bool), `sand_capped_s` (ile ucięte), `kill_capped`, `kill_cap_left_s`. Te pola są w `preview` akcji `trophy_burn`/`trophy_unhang_burn`, w `trophy_json(t).burn_preview` (taca i Haki – Hak liczony jako „zdejmij i spal”) i w `trophy_burnt`/`trophy_auto_burnt` (`sand_s`, `sand_requested_s`, `sand_capped`). Różaniec (`fallback_sand_s`) nie jest w podglądzie piasku – działa tylko przy pustym Chórze i jest poza limitem.
+9. **Kwarc w Pokucie a limit (Q-142 → P-051 A, D83 04.11):** `crystals.quartz_penance_capped` domyślnie `true` – piasek Kwarcu z Pokuty liczy się do limitu C3 zabójstw (dzielony z zabójstwami, Piecem i Zegarem; `false` = stara zasada, poza limitem – tylko nadpisanie Analityka). `true` → `ResolveSystem._crystal_on_spare` dodaje `sand_per_victim_s` przez `Hourglass.add_kill_sand` (źródło `crystal:<id>`); `victim_spared.crystal_sand_s` = faktycznie dodane (0 przy wyczerpanym limicie).
+8. Wszystko na jedno życie (nowy system przy starcie). Hakownia **bez pauzy**.
+
 ---
 
 ## 3. Przypadki brzegowe i interakcje
@@ -137,6 +152,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 - **Taca pełna, spalane najstarsze = Klepsydra Naznaczonego:** +2 lata automatycznie (zgodnie z zasadą). Gracz dostaje toast `TRAY FULL · HOURGLASS BURNT · +2 YEARS`.
 - **Talia spalona automatycznie:** darmowa Koperta czeka jako żeton `FREE ENVELOPE` w zakładce `ENVELOPES` do użycia (ROBOCZE).
 - **Różaniec spalony automatycznie przy pustym Chórze:** efekt przepada (toast `ROSARY BURNT · NO ONE TO FREE`) – ROBOCZE; alternatywa: żeton do użycia później.
+- **Piec przy wyczerpanym limicie C3 (P-050 A):** spalenie jest zawsze dozwolone (efekty nie-piaskowe działają w całości), piasek = 0 i `kill_bonus_capped {source: trophy:<kind>}`; podgląd pokazuje `+0:00` z `sand_capped: true` przed decyzją. Auto-spalenie piątego Trofeum też w limicie. Okno 60 s liczy czas życia bez pauz, więc Hakownia (bez pauzy) nie „odnawia” limitu szybciej niż gra.
 - **Hak zdjęty:** Trofeum wraca na tacę? **Nie** – „zdejmij i spal” to jedna akcja (Hak → Piec). Nie ma zdjęcia bez spalenia.
 - **+5% a Niewinny/Szczególny zabity:** liczy się normalnie.
 - **Pieczęć kupiona, a próg daje 2 Kajdany (75%):** Pieczęć blokuje **jedne z dwóch** – na ekranie Kajdan gracz wybiera, które Kajdany zdjąć Pieczęcią, drugie przyjmuje normalnie (D24).
@@ -162,7 +178,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 
 - **Piwnica:** `+1 TROPHY` nad Maszyną (klik → otwiera Hakownię); przycisk Zaplecza (zakładka `ROOMS`) z licznikiem Trofeów i czerwonym wykrzyknikiem przy specjalnym do obejrzenia i przy rzadkim na Progu.
 - **Mapa Zaplecza** (`ScreenBackroom`): plan pomieszczeń w stylu Piwnicy; Chór, Alembik, Hakownia+Piec, Złomowisko (`BUILD` z ceną / `+5 IN 0:42`), Warsztat i Kaplica jako ciemne sylwetki z kłódką (`USE A KEY` / `LOCKED · NEED A KEY`), Próg z czekającymi, licznik `KEYS 1` (klik → okno wyboru Klucza, D1; `13` §UI).
-- **Hakownia** (`RoomHooks`): belka z Hakami (`HOOKS 2/2 · +10%` – suma 2 powieszonych × 5%, puste mocowania z ceną `50 BLOOD`), taca `TRAY 3/4` z Trofeami (specjalne z wykrzyknikiem i tooltipem efektu), Piec z płomieniem; klik Trofeum → `HANG` / `BURN · +0:20`; klik powieszonego → `UNHOOK & BURN`.
+- **Hakownia** (`RoomHooks`): belka z Hakami (`HOOKS 2/2 · +10%` – suma 2 powieszonych × 5%, puste mocowania z ceną `50 BLOOD`), taca `TRAY 3/4` z Trofeami (specjalne z wykrzyknikiem i tooltipem efektu), Piec z płomieniem; klik Trofeum → `HANG` / `BURN · +0:15` (liczba = `preview.sand_s` akcji `trophy_burn` – po limicie C3; gdy `preview.sand_capped`, obok ucięta część, np. `+0:15 · CAP` / `+0:00 · CAP`, i pasek limitu z `run.trophies.kill_cap_left_s`); klik powieszonego → `UNHOOK & BURN`.
 - **Kaplica** (`RoomChapel`): ołtarz z 4 kartami części (`FINGER · +0:36 · BUILD ×1.25`), `GIVE`; oddane karty wyszarzone; animacja krótka, krew na ołtarzu (`_reduced`: opatrunek).
 - **Warsztat** (`RoomWorkshop`): bez własnego ekranu – po otwarciu obiekt na mapie z plakietką `BUILD −15% SAND` i tooltipem „koszt budowy Maszyn w piasku −15% do końca życia” (D14b); w HUD mały żeton przy `SLOTS`/koszcie budowy (jak plakietki Kaplicy, ale „dobra”).
 - **Okno wyboru Klucza** (`KeyChoicePopup`, D1): tytuł `USE A KEY · KEYS n`, 2–3 opcje w rzędzie (`OPEN · WORKSHOP`, `OPEN · CHAPEL`, `+1 SLOT`), pod nimi mniejszy `+1 YEAR`; `CANCEL`/Esc bez zużycia klucza; czas płynie (to Zaplecze/Piwnica).
@@ -205,9 +221,9 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 
 | Metryka | Alarm |
 | --- | --- |
-| `trophy_hang_vs_burn` | > 85% jedna opcja |
+| `trophy_hang_vs_burn` (M7: `trophy_hung` vs `trophy_burnt {auto: false}`) | > 85% jedna opcja |
 | `tray_overflow_share` – ile Trofeów spalonych automatycznie | > 50% (gracz nie zagląda) |
-| `hook_value_s` – zysk z Haka vs +0:20 | Hak nigdy się nie zwraca przed śmiercią w życiach < 5 min |
+| `hook_value_s` – zysk z Haka vs piasek Pieca po limicie (`trophy_burnt.sand_s`, do +0:10) | Hak nigdy się nie zwraca przed śmiercią w życiach < 5 min |
 | `room_visit_interval_s` | > 3 min między wizytami (Zaplecze zapomniane) |
 | `scrapyard_build_minute` | zawsze < 2:00 (obowiązkowy) |
 | `key_usage_share` (Warsztat / Kaplica / `+1 SLOT` / `+1 YEAR`) | > 80% jedno; `+1 YEAR` > 10% (gracz nie chce niczego – reszta za słaba) |
@@ -240,7 +256,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 
 | Temat | DECYZJE.md |
 | --- | --- |
-| Trofea, taca 4, Haki +5%, Piec +0:20, Haki 2→5 | Z1 |
+| Trofea, taca 4, Haki +5%, Piec +0:20 → +0:05 (P-044 B) → +0:20 w limicie C3 (P-050 A) → +0:10 w limicie, Zegar +0:15 (P-052 B), Kwarc Pokuty w limicie C3 (P-051 A), Haki 2→5 | Z1, D83 |
 | Specjalne Trofea | Z2 |
 | Zaplecze: 3 rodzaje, czas płynie, Złomowisko `BUILD` | Z3 |
 | Klucz uniwersalny, perki otwierające | Z4 |
@@ -258,7 +274,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 | Pieczęć 5 lat, jedne z dwóch Kajdan | D24 |
 | Jedna część: Złom; Mechanizm usunięty | D14, D14c |
 | Warsztat: koszt budowy Maszyn w piasku −15% do końca życia | D14b |
-| Blizna ze spalenia specjalnego Trofeum (ROBOCZE) | D6 |
+| Blizna ze spalenia specjalnego Trofeum (ROBOCZE) – tylko 5 Szczególnych, nie Klepsydra (P-049) | D6, D6b, D83 |
 
 ## 10. Testy (M4)
 
@@ -271,3 +287,16 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 - [x] Lada: Upust formuła i krok, min 25, `--override counter.discount_pct`; Okup 25/50/100, cap 15% + Cichy Piasek osobno, Oko −2,5%; Szał wymaga Maszyny, przyspiesza cykl, żeton z Maszyną; Łaska +20 na 30 s, odświeża, stała cena; oferta 2/2 i odnowienie co 300 s (stoi w pauzie); NOT YET; reset na życie; pauza `counter` (`test_counter_system.gd`)
 - [x] Żetony: to samo źródło odświeża, różne dodają się, stoją w pauzie, `boost_ended` (`test_effect_chips.gd`)
 - [x] headless: krwawy kupuje Upust (życie > 180 s), duszny Okup, determinizm JSONL (`tests/sim/test_m4_life.gd`)
+
+## 11. Testy (M7)
+
+- [x] Taca: dodanie, piąte spala najstarsze z efektem (+`burn_sand_s`), `tray_max` ze statu (`test_trophy_system.gd`)
+- [x] Haki: wolny Hak, 50/100/150 do 5, `no_blood`, `max_hooks`; +5% za powieszone (35 zamiast 30 przy 2 Hakach), tylko Krew
+- [x] Piec: zwykłe +`burn_sand_s` (+ `--override`), 6 efektów specjalnych, Klepsydra bez Haka, zdejmij i spal, reset na życie, Różaniec (wybór + darmowy pomocnik / fallback), plakietka zerowana w Hakowni (także z Pieca), Blizna ze specjalnego
+- [x] P-049: Blizna z 5 Trofeów Szczególnych, nie z Klepsydry Naznaczonego (`test_special_burn_scar_chance`)
+- [x] Q-139: `burn_kill_capped` (przycięcie do limitu C3), `unhang_burn_mult` (×0,5 przy zdjęciu, z tacy bez mnożnika), `trophy_burnt.unhung` (`test_trophy_system.gd`); `Balance.override` pola elementu listy po indeksie / `id` (`test_balance.gd`)
+- [x] P-050 A + P-052 B: domyślnie Piec 10 s, Zegar 15 s (asercja w `test_burn_capped_by_default`, pozostałe testy czytają liczby z danych) w limicie C3; wyczerpany limit → 0 s + `kill_bonus_capped {source: trophy:common}`, `preview.sand_s` 0 / `sand_capped`; częściowy limit → podgląd (akcja, `trophy_json.burn_preview`, `trophies.kill_cap_left_s`) = faktyczny piasek = `trophy_burnt.sand_s`; „zdejmij i spal” po mnożniku i limicie; `false` → pełna liczba (`test_trophy_system.gd`); `Hourglass.kill_cap_left_s`/`kill_sand_preview` bez skutków, okno wygasa bez `add_kill_sand` (`test_hourglass.gd`)
+- [x] Q-142 / P-051 A: `crystals.quartz_penance_capped` domyślnie true; nadpisanie false → Kwarc poza limitem; true + wyczerpany limit → 0 s, `crystal_sand_s` 0 (`test_crystals.gd`)
+- [x] Model premii: Passa 50 + Haki 10 + Kat 15 + Grzech 50 → ×2,25; `loot_mult` mnoży, Granat w sumie; `multiplicative` (`test_resolve_bonus_model.gd`)
+- [x] 10 000 Prób tier I: Trofeum 30 ± 1 pp, z Katem 40 ± 1 (`tests/stats/test_trophy_chances.gd`)
+- [x] headless: bot krwawy wiesza, determinizm JSONL (`tests/sim/test_m7_life.gd`)

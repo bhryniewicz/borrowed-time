@@ -52,3 +52,27 @@ func test_override_def_unknown_returns_false() -> void:
 	assert_false(DB.override_def("machines/no_such_machine", "work_time_s", 4))
 	DB.reset_overrides()
 	assert_eq(DB.def_overrides(), {})
+
+
+## Q-139 d: nadpisanie pola elementu listy (indeks albo id) zmienia tylko to pole – reszta listy zostaje.
+func test_override_list_element_field() -> void:
+	var b := Balance.from_dict({"life": {"scar_sources": [
+		{"id": "alembic_onyx", "chance": 0.5}, {"id": "alembic_opal", "chance": 0.5},
+		{"id": "trophy_special", "chance": 0.5}]}})
+	b.override("life.scar_sources.2.chance", 0.1)
+	assert_eq((b.get_value("life.scar_sources") as Array).size(), 3, "lista cala")
+	assert_eq(b.get_value("life.scar_sources.2.chance"), 0.1)
+	assert_eq(b.get_value("life.scar_sources.0.chance"), 0.5, "inne elementy bez zmian")
+	b.override("life.scar_sources.alembic_opal.chance", 0.0)
+	assert_eq(b.get_value("life.scar_sources.1.chance"), 0.0, "po id elementu")
+	assert_eq(b.get_value("life.scar_sources.alembic_onyx.chance"), 0.5)
+	assert_eq(b.overrides.size(), 2)
+	assert_eq(b.get_value("life.scar_sources.9.chance", -1), -1, "brak elementu = default")
+
+
+func test_override_list_element_in_db() -> void:
+	DB.balance.override("life.scar_sources.trophy_special.chance", 0.1)
+	var list: Array = DB.balance.get_value("life.scar_sources", [])
+	assert_gt(list.size(), 1, "pozostale zrodla Blizn zostaja (Q-139 d)")
+	assert_eq(DB.balance.get_value("life.scar_sources.alembic_onyx.chance"), 0.5)
+	assert_eq(DB.balance.get_value("life.scar_sources.trophy_special.chance"), 0.1)

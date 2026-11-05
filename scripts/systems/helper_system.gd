@@ -141,12 +141,13 @@ func add(cls: StringName, origin: StringName) -> HelperInst:
 
 ## Rekrutacja Ocalonego (akcje survivor_recruit / choir_recruit): −piasek, pomocnik, auto-assign.
 ## machine >= 0 – Maszyna wskazana przez gracza (gdy pasuje). Zwraca {helper, survivor, cost_s, machine}.
-func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int = -1) -> Dictionary:
+## M7: free = true – Rozaniec (bez piasku; helper_recruited {free: true}).
+func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int = -1, free: bool = false) -> Dictionary:
 	var where := SurvivorSystem.AT_CHOIR
 	var s0 := Run.survivors.choir_member(survivor_id) if from_choir else Run.survivors.pending(survivor_id)
 	if s0 != null:
 		where = s0.state
-	var cost := recruit_cost_s()
+	var cost := 0.0 if free else recruit_cost_s()
 	if cost > 0.0:
 		Hourglass.remove_sand(DB.balance.s_to_ticks(cost), SOURCE_RECRUIT)
 	var s := Run.survivors.take_for_recruit(survivor_id, from_choir, cls)
@@ -154,7 +155,7 @@ func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int =
 	recruits += 1
 	EventBus.emit(&"helper_recruited", {
 		"helper": h.id, "class": String(cls), "source": String(where), "survivor": s.id if s != null else -1,
-		"cost_s": cost,
+		"cost_s": cost, "free": free,
 	})
 	try_auto_assign(h, machine)
 	return {"helper": h.id, "survivor": s.id if s != null else -1, "cost_s": cost, "machine": h.machine}

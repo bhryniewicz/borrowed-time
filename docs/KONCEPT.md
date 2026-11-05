@@ -24,7 +24,7 @@ flowchart TD
   D --> G[Krew: Koperty, Upust, Szał, Tłum, Haki, Złomowisko, Maszyny Wyroku]
   E --> H[Dusze: Chór, Okup, Łaska, Sito, Alembik, pomocnicy, Maszyny Pokuty]
   E2 --> I[Ocalony przy Maszynie: CHÓR / ALEMBIK / REKRUTUJ]
-  D2 --> J[Trofeum: POWIEŚ +5% Krwi / SPAL +0:20]
+  D2 --> J[Trofeum: POWIEŚ +5% Krwi / SPAL +0:10]
   G --> K[Schematy: cel → zakup, oferta demona co 10 min]
   H --> K
   K --> L[Więcej i lepsze Maszyny, kryształy, Zaplecze]
@@ -65,13 +65,13 @@ Fale spadają przez Zsyp na 4 pierścienie w ścianie (2 ofiary co 15 s). **Tłu
 
 Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kryształ) / **REKRUTUJ** (0:15 piasku, od razu wybór klasy). Pomocników można też **wynająć na Ladzie** (100, kolejny ×1,5). **Kat** (Wyrok/Próba, bierze Ciężkich i Średnich, +15% Krwi) i **Spowiednik** (Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia; Kat +10 pkt śmierci – DECYZJE.md D16) sami biorą pasujące ofiary z posadzki, a gdy pasującej nie ma – czekają. Rzadkich nigdy nie biorą.
 
-**Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:20; taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
+**Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:10 w limicie zabójstw 15 s/min (D101); taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
 
 **Lada Demona** (czas stoi): Upust, Danina, Szał, Kwarc, Kat (Krew); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
 
 ## 8. Koperty i Karty Losu
 
-Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmocnienia Wyroku i Pakty), **Popielata** (za Dusze, wybór 1 z 3, Łaski do końca życia z jawnymi klauzulami), **Czarna** (za 2:00 piasku, jedna karta w ciemno, 45% zła, tylko tu Klucz, Lata, Onyks, Opal) i **Drobny Druk** (demon sam podsuwa: dobra karta odkryta + zła zakryta z pieczęciami, SIGN albo REFUSE). 48 kart w 11 rodzajach. Szans nie pokazujemy; złe karty bolą krótko. **Ręka** (2 sloty, max 3 z perkiem Deeper Pockets – D18) na Ofiary i Pakty, klik = zagranie.
+Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmocnienia Wyroku i Pakty), **Popielata** (za Dusze, wybór 1 z 3, Łaski do końca życia z jawnymi klauzulami), **Czarna** (za 2:00 piasku, jedna karta w ciemno, 45% zła, tylko tu Klucz, Lata, Onyks, Opal) i **Drobny Druk** (demon sam podsuwa: dobra karta odkryta + zła zakryta z pieczęciami, SIGN albo REFUSE). Ok. 70 kart w 11 rodzajach (D107). Zawartości i szans nie pokazujemy **nigdy** – Koperta to tylko cena, kolor i nazwa, a Drobny Druk nie zdradza rodzaju klątwy (D106); złe karty bolą krótko. **Ręka** (2 sloty, max 3 z perkiem Deeper Pockets – D18) na Ofiary i Pakty, klik = zagranie.
 
 ## 9. Lata i koniec gry
 

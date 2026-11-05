@@ -262,6 +262,15 @@ NINE = {
                       "Karta rzadkiego Ocalonego (puls alarm ↔ scab = PanelPermanent): ramka alarm 3"),
     "tag_grace": (boxed(12, 12, [("ink", 3), ("grace", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
                   "Nagłówek Chóru/Alembiku SOULS ONLY (.rm-wall ramka grace): void, ink 3, grace 2, cień 3"),
+    # M7 – Hakownia i Piec (.rm-card.tro, .rm-card.rare/.on, .rm-sum, .rm-drop, .rm-bang – makieta ScreenHooks)
+    "trophy_card_rare": (boxed(12, 12, [("ink", 3), ("alarm", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                         "Karta specjalnego Trofeum / +1 TROPHY ! (.rm-card.rare, .rm-drop.sp): void, ink 3, alarm 2, cień 3"),
+    "trophy_card_on": (boxed(14, 14, [("ink", 3), ("bone", 3)], "panel", 3), (6, 6, 9, 9), (3, 3),
+                       "Wybrana karta Trofeum (.rm-card.on): panel, ink 3, bone 3, cień 3"),
+    "sum_blood": (boxed(12, 12, [("ink", 3), ("blood", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
+                  "Suma Haków KILLS GIVE +n% / +1 TROPHY (.rm-sum, .rm-drop): void, ink 3, blood 2, cień 3"),
+    "bang": (boxed(8, 8, [("ink", 3)], "alarm", False), (3, 3, 3, 3), (0, 0),
+             "Wykrzyknik specjalnego Trofeum (.rm-bang): alarm, ink 3, tekst void"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -461,6 +470,11 @@ def write_theme() -> None:
     sbt("sb_survivor_rare", "survivor_rare", (14, 12, 14, 12))
     sbt("sb_tag_grace", "tag_grace", (17, 11, 17, 11))
     sbt("sb_icon_box", "mcard_art", (8, 8, 8, 8))
+    sbt("sb_trophy_card", "wave", (15, 10, 15, 12))
+    sbt("sb_trophy_card_rare", "trophy_card_rare", (15, 10, 15, 12))
+    sbt("sb_trophy_card_on", "trophy_card_on", (15, 10, 15, 12))
+    sbt("sb_sum_blood", "sum_blood", (17, 8, 17, 8))
+    sbt("sb_bang", "bang", (5, 0, 5, 0))
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
     sbflat("sb_empty")
@@ -637,6 +651,13 @@ def write_theme() -> None:
         'PanelSurvivorRare/base_type = &"PanelContainer"',
         'PanelSurvivorRare/styles/panel = SubResource("sb_survivor_rare")',
         'PanelTagGrace/base_type = &"PanelContainer"', 'PanelTagGrace/styles/panel = SubResource("sb_tag_grace")',
+        'PanelTrophyCard/base_type = &"PanelContainer"', 'PanelTrophyCard/styles/panel = SubResource("sb_trophy_card")',
+        'PanelTrophyCardRare/base_type = &"PanelContainer"',
+        'PanelTrophyCardRare/styles/panel = SubResource("sb_trophy_card_rare")',
+        'PanelTrophyCardOn/base_type = &"PanelContainer"',
+        'PanelTrophyCardOn/styles/panel = SubResource("sb_trophy_card_on")',
+        'PanelSumBlood/base_type = &"PanelContainer"', 'PanelSumBlood/styles/panel = SubResource("sb_sum_blood")',
+        'PanelBang/base_type = &"PanelContainer"', 'PanelBang/styles/panel = SubResource("sb_bang")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',

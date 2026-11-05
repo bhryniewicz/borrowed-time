@@ -184,13 +184,13 @@ PERK_REMEMBERED_DRAWING_DESC,Both tier II goals of the family you choose are met
 PERK_CHEAPER_INK_NAME,CHEAPER INK,TAŃSZY ATRAMENT
 PERK_CHEAPER_INK_DESC,Schematics cost 15% less Blood and Souls.,Schematy kosztują 15% mniej Krwi i Dusz.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
-PERK_LONGER_QUEUE_DESC,The wall has 1 more ring: 5 at the start.,Ściana ma 1 pierścień więcej: 5 na start.
+PERK_LONGER_QUEUE_DESC,"The wall has 1 more ring, on top of the Crowd.","Ściana ma 1 pierścień więcej, ponad Tłum."
 PERK_RIPE_SINNERS_NAME,RIPE SINNERS,DOJRZALI GRZESZNICY
 PERK_RIPE_SINNERS_DESC,Every Damned is worth 15% more Blood and Souls.,Każdy Potępiony jest wart 15% więcej Krwi i Dusz.
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give 20% more loot.,Potępieni w masce i w worku dają 20% więcej łupu.
 PERK_OPEN_DOOR_NAME,OPEN DOOR,OTWARTE DRZWI
-PERK_OPEN_DOOR_DESC,Waves fall 15% faster: every 10.2 s instead of 12 s.,"Fale spadają 15% szybciej: co 10,2 s zamiast 12 s."
+PERK_OPEN_DOOR_DESC,"Waves fall 15% faster, with the Crowd and the Sieve too.","Fale spadają 15% szybciej, także z Tłumem i Sitem."
 PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
 PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs 20% less sand.,Rekrutacja Ocalonego kosztuje 20% mniej piasku.
 PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
@@ -665,7 +665,7 @@ ALEMBIC_TABLE_ROW_FMT,{result} {pct}%,{result} {pct}%
 ALEMBIC_TABLE_SEP, · , · 
 CHOIR_SPECIAL_CLOCKMAKER_DESC,"Sings for time, not Souls: +{sand} sand every {every}.","Śpiewa za czas, nie za Dusze: +{sand} piasku co {every}."
 CHOIR_SPECIAL_SMITH_DESC,Hammers instead of singing: +{scrap} Scrap every {every}.,Kuje zamiast śpiewać: +{scrap} Złomu co {every}.
-CHOIR_SPECIAL_USURER_DESC,"Counts your Souls: +{pct}% of them every {every}, at most {cap}.","Liczy twoje Dusze: +{pct}% z nich co {every}, najwyżej {cap}."
+CHOIR_SPECIAL_USURER_DESC,"Counts your Souls: +{pct}% of them every {every}, at most {cap} Souls.","Liczy twoje Dusze: +{pct}% z nich co {every}, najwyżej {cap} Dusz."
 CHOIR_SPECIAL_GAMBLER_DESC,"Whispers to the coin: +{pts} pts survival in every Trial, cap {cap}%.","Szepcze do monety: +{pts} pkt przeżycia w każdej Próbie, limit {cap}%."
 CHOIR_SPECIAL_PRIEST_DESC,Absolves your recruits: recruiting a Survivor costs no sand.,Rozgrzesza twoich rekrutów: rekrutacja Ocalonego nie kosztuje piasku.
 UI_ASSIGN_FMT,ASSIGN · {m},PRZYPISZ · {m}
@@ -713,3 +713,86 @@ UI_WAITING_FMT,{n} WAITING,CZEKA {n}
 UI_CHOIR_LINE_FMT,{n} / {max} · +{inc} / {s}S,{n} / {max} · +{inc} / {s}S
 UI_KETTLES_BUSY_FMT,{n} / {max} KETTLES BUSY,{n} / {max} KOTŁY ZAJĘTE
 UI_DECIDE,DECIDE,DECYDUJ
+VICTIM_SPECIAL_CLOCKMAKER_NAME,CLOCKMAKER,ZEGARMISTRZ
+VICTIM_SPECIAL_SMITH_NAME,SMITH,KOWAL
+VICTIM_SPECIAL_USURER_NAME,USURER,LICHWIARZ
+VICTIM_SPECIAL_GAMBLER_NAME,GAMBLER,HAZARDZISTA
+VICTIM_SPECIAL_PRIEST_NAME,PRIEST,KAPŁAN
+TROPHY_COMMON_NAME,KEEPSAKE,PAMIĄTKA
+TROPHY_COMMON_EFFECT,+{sand} sand (kill limit),+{sand} piasku (limit zabójstw)
+TROPHY_CLOCK_NAME,THE WATCH,ZEGAR
+TROPHY_CLOCK_EFFECT,+{sand} sand (kill limit),+{sand} piasku (limit zabójstw)
+TROPHY_HAMMER_NAME,THE HAMMER,MŁOT
+TROPHY_HAMMER_EFFECT,+{scrap} Scrap,+{scrap} Złomu
+TROPHY_PURSE_NAME,THE PURSE,SAKIEWKA
+TROPHY_PURSE_EFFECT,+{blood} Blood,+{blood} Krwi
+TROPHY_DECK_NAME,THE DECK,TALIA
+TROPHY_DECK_EFFECT,Free Envelope ×{n},Darmowa Koperta ×{n}
+TROPHY_ROSARY_NAME,THE ROSARY,RÓŻANIEC
+TROPHY_ROSARY_EFFECT,A Choir singer becomes your helper for free; empty Choir: +{sand} sand,Śpiewak z Chóru zostaje twoim pomocnikiem za darmo; pusty Chór: +{sand} piasku
+TROPHY_MARKED_HOURGLASS_NAME,MARKED GLASS,KLEPSYDRA NAZNACZONEGO
+TROPHY_MARKED_HOURGLASS_EFFECT,+{years} Years; it cannot be hung,Lata +{years}; nie da się jej powiesić
+ACTION_TROPHY_HANG,HANG,POWIEŚ
+ACTION_TROPHY_BURN,BURN,SPAL
+ACTION_TROPHY_UNHANG_BURN,TAKE DOWN & BURN,ZDEJMIJ I SPAL
+ACTION_BUY_HOOK,+1 HOOK,+1 HAK
+ACTION_BUY_CROWD,CROWD,TŁUM
+ACTION_BUY_SIEVE,SIEVE,SITO
+ACTION_ROSARY_PICK,FREE HELPER,DARMOWY POMOCNIK
+HUD_YEARS,YEARS,LATA
+UI_MARKED_FMT,MARKED {p}%,NAZNACZENI {p}%
+UI_RARE_FMT,RARE {p}%,RZADCY {p}%
+UI_TRAY_FULL_MSG,TRAY FULL · {name} BURNT · {effect},TACA PEŁNA · SPALONO: {name} · {effect}
+TUT_FIRST_TROPHY,"A keepsake. Hang it for Blood, or burn it for time.",Pamiątka. Powieś ją za Krew albo spal za czas.
+TUT_FIRST_TRAY_FULL,The tray is full. The oldest went in the fire. You're welcome.,Taca pełna. Najstarsze poszło w ogień. Nie ma za co.
+TUT_FIRST_SPECIAL_VICTIM,That one's not like the others. Look at the glow.,Ten nie jest jak inni. Spójrz na tę poświatę.
+TUT_FIRST_INNOCENT,Innocent. Worth a lot either way. That's the point.,Niewinny. Dużo wart tak czy inaczej. O to chodzi.
+TUT_FIRST_MARKED,"See the hourglass? He's carrying years. Mine, once. Yours, if you take them.","Widzisz klepsydrę? Niesie lata. Kiedyś moje. Twoje, jeśli je weźmiesz."
+TUT_FIRST_SPECIAL_TROPHY,Keep that one. Or don't. Burn it and see.,Zatrzymaj to. Albo nie. Spal i zobacz.
+TUT_FIRST_HOOK,Every kill drips a little extra now. Hooks are patient.,Teraz każde zabójstwo kapie trochę obficiej. Haki są cierpliwe.
+TUT_FIRST_CROWD,"More of them, worth less. Can you keep up?","Więcej ich, mniej warci. Nadążysz?"
+TUT_FIRST_SIEVE,"Fewer, better. Patience pays in Souls.","Mniej, ale lepszych. Cierpliwość płaci Duszami."
+TUT_FIRST_YEARS,Years. The only thing I don't sell. Collect enough and we'll talk.,"Lata. Jedyne, czego nie sprzedaję. Uzbieraj dość, to pogadamy."
+UI_THE_HOOKS,THE HOOKS,HAKOWNIA
+UI_HOOKS_SUB_FMT,BLOOD ONLY · EACH TROPHY ON A HOOK: +{pct}% BLOOD FROM KILLS,TYLKO KREW · KAŻDE TROFEUM NA HAKU: +{pct}% KRWI Z ZABÓJSTW
+UI_FREE_HOOK,FREE HOOK,WOLNY HAK
+UI_NO_HOOK,NO HOOK,BRAK HAKA
+UI_PCT_FMT,+{pct}%,+{pct}%
+UI_HOOKS_SUM_FMT,KILLS GIVE +{pct}%,ZABÓJSTWA DAJĄ +{pct}%
+UI_HOOKS_COUNT_FMT,HOOKS {n} / {max},HAKI {n} / {max}
+UI_HOOKS_SUM_NOTE_FMT,Until this life ends. Max {max} hooks (+{pct}%).,Do końca tego życia. Najwyżej {max} haków (+{pct}%).
+UI_THE_FURNACE,THE FURNACE,PIEC
+UI_FURNACE_SUB_FMT,BURN A TROPHY · +{t},SPAL TROFEUM · +{t}
+UI_BURN_CAP,CAP,LIMIT
+UI_KILL_LIMIT_LINE_FMT,KILL LIMIT {left} LEFT,LIMIT ZABÓJSTW: ZOSTAŁO {left}
+UI_TRAY_TITLE_FMT,THE TRAY · {n} / {max},TACA · {n} / {max}
+UI_TRAY_NOTE,"WHEN FULL, THE OLDEST BURNS BY ITSELF","GDY PEŁNA, NAJSTARSZE SPALA SIĘ SAMO"
+UI_TRAY_EMPTY,No Trophies. They drop from deaths in Trials and Verdicts II+.,Brak Trofeów. Zostają po śmierciach w Próbach i Wyrokach II+.
+UI_BURN_OR_HANG,BURN OR HANG?,SPALIĆ CZY POWIESIĆ?
+UI_SPECIAL_ROW,SPECIAL,SPECJALNE
+UI_OWN_EFFECT,! OWN EFFECT,! WŁASNY EFEKT
+UI_TILL_DEATH,TILL DEATH,DO ŚMIERCI
+UI_BURN_HELP,Burn when sand runs low. Hang while there is time.,"Pal, gdy piasku mało. Wieszaj, póki jest czas."
+UI_SPECIAL_HELP,Special Trophies burn for their own effect. Check them before the tray fills.,"Specjalne Trofea płoną z własnym efektem. Zajrzyj do nich, zanim taca się zapełni."
+UI_NO,NO,NIE
+UI_ONLY_BURNS,ONLY BURNS,TYLKO SPALENIE
+UI_SPECIAL_FROM_FMT,SPECIAL · {from},SPECJALNE · {from}
+UI_GLASS_NO_HANG,MARKED GLASS CAN ONLY BURN,KLEPSYDRĘ MOŻNA TYLKO SPALIĆ
+UI_TRAY_FMT,TRAY {n} / {max},TACA {n} / {max}
+UI_TRAY_SPECIAL,! SPECIAL,! SPECJALNE
+UI_YEARS_FMT,YEARS {n},LATA {n}
+UI_THE_CHUTE,THE CHUTE,ZSYP
+UI_CROWD_LEVEL_FMT,CROWD {n} / {max},TŁUM {n} / {max}
+UI_SIEVE_LEVEL_FMT,SIEVE {n} / {max},SITO {n} / {max}
+UI_WAVE_EVERY_FMT,{n} EVERY {t},{n} CO {t}
+UI_MAX,MAX,MAKS.
+UI_DEMON_SAY_HOOKS,"Hang what they left behind, or burn it for time.","Powieś, co po nich zostało, albo spal to za czas."
+UI_DEMON_SAY_CHOIR,Let them sing for me. Their voices pay in Souls.,Niech śpiewają dla mnie. Ich głosy płacą Duszami.
+UI_DEMON_SAY_ALEMBIC,"Pour a man in, pour a stone out. Do not ask how.","Wlej człowieka, wylej kamień. Nie pytaj jak."
+UI_DEMON_SAY_CHAPEL,A finger for half a minute. Bargain.,Palec za pół minuty. Okazja.
+UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
+UI_MARKED_YEARS_FMT,MARKED · KILL: +{kill} YEARS · SPARE: +{spare} YEARS,NAZNACZONY · ZABÓJSTWO: +{kill} LAT · OCALENIE: +{spare} LAT
+UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT W PRÓBIE
+UI_ROSARY_TITLE,THE ROSARY · FREE HELPER,RÓŻANIEC · DARMOWY POMOCNIK
+UI_ROSARY_HELP,"Pick a Choir singer and a trade. They leave the Choir and work for free.","Wybierz śpiewaka z Chóru i fach. Odejdzie z Chóru i będzie pracować za darmo."
+UI_SCHEM_BURN,THE SCHEMATICS BURN,SCHEMATY PŁONĄ

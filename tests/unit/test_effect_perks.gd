@@ -212,7 +212,7 @@ func test_validate_perks_catches_errors() -> void:
 	assert_string_contains(text, "flag_set: 'start_sand'")
 	assert_string_contains(text, "twardy limit")
 	assert_string_contains(text, "zdarzenie 'no_event'")
-	var waiting := PerkTree.make(&"bad2", &"hourglass", 1, 4, [{"type": "add_years", "value": 1}])
+	var waiting := PerkTree.make(&"bad2", &"hourglass", 1, 4, [{"type": "delayed", "delay_s": 1, "effect": {}}])
 	DB.defs[&"perks"][&"bad2"] = waiting
 	assert_string_contains("\n".join(DB._validate_perks()), "perks/bad2: status implemented")
 

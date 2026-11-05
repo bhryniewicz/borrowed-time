@@ -222,12 +222,33 @@ func add_kill_sand(amount_s: float, source: StringName) -> float:
 	return allowed
 
 
-## Suma dodatkow z zabojstw w biezacym oknie (HUD: pasek KILLS / „+0 · CAP”).
+## Suma dodatkow z zabojstw w biezacym oknie (HUD: pasek KILLS / „+0 · CAP”). Bez mutacji: wpisy starsze niz
+## okno (kill_bonus_window_s) pomijane, nawet gdy add_kill_sand jeszcze ich nie usunal.
 func kill_bonus_given_s() -> float:
+	var now := Run.life_time_ticks
+	var window := DB.balance.s_to_ticks(float(DB.balance.get_value("hourglass.kill_bonus_window_s", 0.0)))
 	var given := 0.0
 	for k in _kill_window:
-		given += float(k["s"])
+		if now - int(k["t"]) < window:
+			given += float(k["s"])
 	return given
+
+
+## Limit C3 (stat kill_bonus_cap_s_per_min) – sekundy na okno.
+func kill_cap_s() -> float:
+	return _stat(&"kill_bonus_cap_s_per_min")
+
+
+## Ile zostalo w limicie C3 w biezacym oknie (>= 0).
+func kill_cap_left_s() -> float:
+	return maxf(0.0, kill_cap_s() - kill_bonus_given_s())
+
+
+## Podglad add_kill_sand bez skutkow (F9: podglad = wykonanie w tym samym ticku): ile sekund faktycznie wejdzie.
+func kill_sand_preview(amount_s: float) -> float:
+	if amount_s <= 0.0 or not Run.is_alive:
+		return 0.0
+	return minf(amount_s, kill_cap_left_s())
 
 
 ## m:ss, sekundy zaokraglane w gore (0:00 dopiero przy zerze).
@@ -283,6 +304,8 @@ func snapshot() -> Dictionary:
 		"pause_reasons": reasons,
 		"stopped_s": DB.balance.ticks_to_s(_stop_ticks),
 		"kill_bonus_given_s": kill_bonus_given_s(),
+		"kill_cap_s": kill_cap_s(),
+		"kill_cap_left_s": kill_cap_left_s(),
 	}
 
 

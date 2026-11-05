@@ -1,0 +1,28 @@
+# Po D83: stres Próba + palenie (+ Tłum, + Kat) – B (5 s, wdrożone) vs A (20 s w limicie C3). Seedy jak m7-stres-proba-piec.
+nazwa: m7-d83-stres
+hipoteza: "A (20 s w limicie C3) nie daje nieskończonego życia w stresie Próba + Tłum + Kat"
+kryterium: "0 żyć z max_ticks; sand_net_rate_180s_flow < 0"
+typ: stres
+warianty:
+  - {_etykieta: b5-pal,           hourglass.start_sand: 400, bot.trophies: {hang: false}}
+  - {_etykieta: b5-pal-tlum,      hourglass.start_sand: 400, bot.trophies: {hang: false, crowd_mult: 1}}
+  - {_etykieta: b5-pal-tlum-kat,  hourglass.start_sand: 400, bot.trophies: {hang: false, crowd_mult: 1},
+     bot.helpers: {survivor: [recruit:executioner, choir, alembic], hire: [executioner], hire_mult: 1, leave: fetch, assign: best, assign_families: [trial]}}
+  - {_etykieta: a20cap-pal,          hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: false}}
+  - {_etykieta: a20cap-pal-tlum,     hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: false, crowd_mult: 1}}
+  - {_etykieta: a20cap-pal-tlum-kat, hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: false, crowd_mult: 1},
+     bot.helpers: {survivor: [recruit:executioner, choir, alembic], hire: [executioner], hire_mult: 1, leave: fetch, assign: best, assign_families: [trial]}}
+postacie: [condemned]
+boty: [proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+max_ticks: 24000
+metryki: [life_length_s, trophies_total, trophy_sand_s, kill_bonus_s, sand_added_by_source, sand_net_rate_60s_flow, sand_net_rate_180s_flow,
+          crowd_level_at_death, helpers_max, victims_processed, actions_rejected]
+kontrole:
+  - {nazwa: NIESKOŃCZONE ŻYCIE (20:00), metryka: life_length_s, zakres: [0, 1199]}
+  - {nazwa: TRWAŁY DOCHÓD ≥ ODPŁYW (OKNO 180 S), metryka: sand_net_rate_180s_flow, zakres: [-99, -0.001]}
+cele: [life_length_s]

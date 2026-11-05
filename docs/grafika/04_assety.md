@@ -332,7 +332,7 @@ Generator: `python3 art/machines/gen_m5_sprites.py` → `art/src/<id>.json` → 
 | `chip_frenzy`, `chip_grace` (+ aliasy `icon_chip_*`) | `assets/sprites/counter/` | 16×16 | ×2 | własne (Q-093), zamiast aliasów do towarów Lady |
 | `chip_slow_sand` | `assets/sprites/counter/` | 16×16 | ×1–×2 | własne (M5 faza B): klepsydra za kratami – żeton `SLOW SAND` Klatki Wstydu |
 
-Bez plików (decyzja Grafika, D83): podesty `plinth_2/4` – Maszyna 2/4 Gniazd = sprite ×2 na środku komórek (kamień: opcjonalne); osobne ikony 20×20 Maszyn – lista używa spoczynku ×2 (Q-043).
+Podesty `plinth_2` (96×48) / `plinth_4` (96×96) ×3 (`assets/sprites/cellar/`, siatki `art/src/plinth_*.json` z `art/floor/gen_plinths.py`; M7, Q-132 c): żelazna płyta 3/4 z nitami pod Maszyną 2/4 Gniazd – Maszyna stoi sprite'em ×2 na środku dolnej krawędzi komórek; statyczne (placeholder), ruch brył – Animator. Osobne ikony 20×20 Maszyn – lista używa spoczynku ×2 (Q-043).
 
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
@@ -340,10 +340,11 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 
 | P | Rzecz | Rozmiar / skala | Dlaczego |
 | --- | --- | --- | --- |
-| A | **Ikony ulepszeń Zsypu: Tłum i Sito** (2 × 16×16 + plakietki `RING n` na ścianie) | ×2–×3 | O2 |
-| A | **Naznaczony** – znacznik klepsydry nad ofiarą (ikona 8×12 lub 16×16) i wariant sprite'a z klepsydrą w ręku | ×3 | O6 |
-| A | **Klepsydra Naznaczonego** jako Trofeum – jest `trophy-glass.png`; dodać wersję z latami (`+2 YEARS`) | 10×11 ×5 | O6 |
-| A | **Trofea specjalne** Szczególnych: Młot (Kowal), Sakiewka (Lichwiarz), Talia (Hazardzista), Różaniec (Kapłan); Zegar jest | ok. 10×12 | Z2 |
+| A | ~~Ikony ulepszeń Zsypu: Tłum i Sito~~ (M7: `icon_crowd`, `icon_sieve` 16×16 ×2 – placeholdery; plakietki `RING n` = ceny Tłumu na ścianie) | ×2–×3 | O2 |
+| A | **Naznaczony** – ~~znacznik klepsydry~~ (M7: `icon_marked` 16×16 ×2 przy wycenie); zostaje wariant sprite'a z klepsydrą w ręku (opcjonalnie) | ×3 | O6 |
+| A | ~~Klepsydra Naznaczonego jako Trofeum~~ (`trophy_glass` z systemu; `+2 YEARS` = tekst UI) | 10×11 ×5 | O6 |
+| A | ~~Trofea specjalne Szczególnych~~ (M7: `trophy_hammer`, `trophy_purse`, `trophy_deck`, `trophy_rosary` – placeholdery 11×11–11×15; Zegar z systemu) – do akceptacji autora | ok. 10×12 ×5 | Z2 |
+| A | **Ikony zawodów Szczególnych** – M7: `icon_special_<id>` 16×16 ×2 (placeholdery: zegarek, młot, sakiewka, karty, krzyżyk) | 16×16 | O5 |
 | A | **Ikony 18 Kajdan** (3 progi × wybór 1 z 3 + Ostatnie; tagi kill/spare/gamble/automation/time/economy) + rząd ikon w HUD | 16×16 ×2 | L4, L6 |
 | A | **Pasek Lat** `YEARS n / 100` z kreskami progów 25/50/75/90 % | 340×20 | L6 |
 | A | ~~Ikony zasobów jako pliki: **Kwarc, Onyks, Opal**~~ (M4: `icon_crystal_*`) (Złom, Granat, Gniazdo, Klucz – są w grze od M1 jako PNG z siatek bundla, wyżej; Mechanizm wycofany – D14) | 16×16 | D14, M7–M8, Z4 |
@@ -358,11 +359,11 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | A | **`ScreenPactChoice`** – 3 karty `PactCard` 480×680 (pieczęć Paktu ×3, 3 ikony gałęzi z `ICON24`), przycisk `NO PACT`, demon na dolnym pasku; zrzut `assets/Ekrany_zrzuty/ScreenPactChoice.png` po makiecie | 1920×1080 | D13, D13b |
 | B | ~~Ikony pomieszczeń ROOMS~~ (M5: `icon_room_choir/alembic/hooks/furnace/scrapyard`; podpięcie w `RoomsTab` – faza B) | 16×16 | Z3 |
 | C | ~~Ikony żetonów Szał i Łaska~~ (M5: `chip_frenzy`, `chip_grace` 16×16) | 16×16 | M4 |
-| B | Haki / taca **bez kropel** (`_reduced`) | – | F4 |
+| B | Haki / taca **bez kropel** (`_reduced`) – Trofea bez krwi zrobione (M7: `trophy_tooth/mask/hair/clock_reduced`); `bg_hooks_reduced` (zacieki na ścianie Hakowni) i `hooks_hook_reduced` – DO NARYSOWANIA | – | F4 |
 | B | **Kotły Alembiku bez kropel** (`alembic_idle/locked/work_reduced`) – M6 | 48×48 ×5 | F4 |
 | C | **Karta „Pierścień w Ścianie”** (+1 pierścień) – kandydat poza katalogiem 48; osobna karta „+1 Gniazdo rz. 7” **niepotrzebna** (Klucz daje Gniazdo w wyborze – D1) | 108×72 | D1 |
 | B | ~~**Oferta schematu 1 z 3**~~ (M5 faza B: `ScreenSchematicOffer` w systemie, scena `offer_screen.tscn`) | 1920×1080 | S3, D4 |
-| B | **Docelowe bryły Maszyn 2/4 Gniazd** (dziś Maszyna 48×48 ×2 na roboczym podeście `void-2` przez szerokość komórek) | 96×48 / 96×96 | M5 §2 |
+| B | **Docelowe bryły Maszyn 2/4 Gniazd** (M7: placeholdery `plinth_2`/`plinth_4` – żelazny podest; docelowo bryła spójna z Maszyną, np. rynny, łańcuchy) | 96×48 / 96×96 | M5 §2, Q-132 c |
 | B | Ikony 16×16 premii drzewka Maszyny jako osobny arkusz; płytki i rury jako tekstury | – | U2 |
 | B | **Drzewo Blizn – reset** (szwy pękają) i ostrze prowadzące wyrycie | – | B3 |
 | B | **Scena Demona** (ekran) i **wybór Kajdan 1 z 3** (okno) | 1920×1080 | L1, L4 |
@@ -372,10 +373,12 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | B | **Postacie grywalne docelowe** („o wiele dokładniejsze”) + tła | 128×200, 640×360 | Postacie |
 | C | **Menu HD**: logo gry, tło piwnicy HD, 4 plansze intro 1680×600 (+ `_reduced`) | – | W4 |
 | C | Okładka/klucz Steam | – | promotor |
-| C | Rzadcy 32×48 (jeśli decyzja o większym sprite'cie) | – | O5 |
+| C | ~~Rzadcy 32×48~~ – rozstrzygnięte w M7 (Q1, D56): w grze stoi `victim-<typ>-glow-1/2` 36×52 ×2 jak w makietach systemu | – | O5 |
 
 M4 faza B – aliasy id z danych Mechanika w `data/assets.json` (bez nowych plików): `crystal_<id>_32/_16` → `icon_crystal_<id>`, `counter_<item>` → `counter_item_*` / `icon_crystal_*` / `icon_helper` / `icon_confessor` (×5), `chip_frenzy/grace/workshop`, `sacrifice_<part>_32[_reduced]` → `icon_sacrifice_<part>[_reduced]`, `part_scrap_32` → `icon_scrap`, `map_<room>[_locked|_work]` → obiekty mapy (`map_workshop_work` = `map_workshop_open`, `map_chapel_work` = `map_chapel_open` do Q-088). Theme M4: `9p_ptag`, `9p_offer`, `9p_part_given`, `9p_stamp`, `9p_badge_run`, `9p_select` + warianty `Panel*` (Lada, Zaplecze, Kaplica, żetony).
 
 M6 faza A (Grafik): `helper_executioner`, `helper_confessor` (32×48 ×2, z `Characters/*-hd.svg` – rasteryzacja 1:1 bez AA), `icon_executioner`, `icon_executioner_32`, `icon_confessor_32` (aliasy `icon_helper` / `icon_confessor` = `*-icon.svg`), `survivor_band` (opaska `grace` 5×4 ×3, `art/src/survivor_band.json`), `bay_open_back/front`, `bay_special_back/front`, `bay_locked_back` (44×60 ×3), `alembic_idle`, `alembic_locked`, `alembic_work` (klatka 0; 48×48 ×5) z `Backroom/`; Theme `9p_survivor`, `9p_survivor_rare`, `9p_tag_grace` (`PanelSurvivor`, `PanelSurvivorRare`, `PanelTagGrace`). DO NARYSOWANIA po M6: **`alembic_*_reduced`** (krople `blood` u podstawy kotła – F4), opaska Ocalonego w docelowej wersji per Ciężar (dziś jedna nakładka na lewe ramię).
 
 Już są (nie rysować ponownie): 13 ikon premii drzewka Maszyny v2 (w `machine-hd-icons.png`), 41 ikon Drzewa Blizn (wyeksportowane w M3: `assets/sprites/scar_tree/icons/icon_perk_<id>.png` + `icon_branch_<gałąź>.png`, 26×26 = 24×24 + obrys, generator `art/scar_tree/gen_scar_tree.py`), 48 ilustracji kart, 5 Kopert, ramki rz. 1–7, ofiary v3, 12 Maszyn, Kat i Spowiednik, obiekty Zaplecza v3, towary Lady, części ciała Kaplicy.
+
+M7 faza A (Grafik, `art/backroom/gen_m7_sprites.py`): rzadcy `victim_{clockmaker,smith,usurer,gambler,priest}` (24×36 ×3) + `_glow_1/_glow_2` (36×52 **×2**; Niewinny `victim_innocent_glow_*` przestawiony na ×2) z `Characters/`; Hakownia `hooks_beam` (×3), `hooks_hook` (×4), `hooks_nail` (×3), `furnace_cold`, `furnace_burn_0..3` (×5) z `Backroom/`; Trofea `trophy_tooth/mask/hair/clock/glass` (×5, `assets/sprites/trophies/`) + `_reduced` (tooth/mask/hair/clock, bez `blood`/`scab`); własne placeholdery `trophy_hammer/purse/deck/rosary`, `icon_special_<id>` (5), `icon_marked`, `icon_crowd`, `icon_sieve`; Theme `9p_trophy_card_rare`, `9p_trophy_card_on`, `9p_sum_blood`, `9p_bang` (`PanelTrophyCard*`, `PanelSumBlood`, `PanelBang` – CSS makiety ScreenHooks). Klatki pieca/poświaty składa Animator (`furnace_burn`, `victim_<typ>_glow`).

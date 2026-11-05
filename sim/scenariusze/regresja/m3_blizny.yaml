@@ -5,7 +5,14 @@ hipoteza: "Boty kupują perk do 3. życia, Blizny ≥ 0, perki działają od sta
 kryterium: "0 alarmów: kod 0, determinizm, 0 odrzuconych akcji, kontrole niżej"
 typ: regresja
 nadpisania: {}
-parametry_bota: { economy: {}, helpers: {} }   # M4: bez Lady/Zaplecza/kryształów; M6: bez decyzji o Ocalonych (auto-trasa) – regresja systemów M2/M3 (Lada: m4_lada, Ocaleni: m6_ocaleni)
+parametry_bota: { economy: {}, helpers: {}, trophies: {} }   # M4: bez Lady/Zaplecza/kryształów; M6: bez decyzji o Ocalonych (auto-trasa); M7: bez Trofeów/Tłumu/Sita – regresja systemów M2/M3 (Lada: m4_lada, Ocaleni: m6_ocaleni, Trofea: m7_trofea)
+# M7 (2026-11-04): izolacja od Trofeów – bot nie zagląda do Hakowni/Zsypu (trophies {}) i Piec daje 0 s (reguła M7: przy
+# 20 s Próba/Tłum dają życie do 20:00 – m7-dekompozycja: bez Pieca życie = punkt m6-ocaleni ± 6%; Piec mierzy m7_trofea / m7-piec)
+# D83 (Piec 5 s, 2026-11-04): izolacja dalej potrzebna – bez niej proba (bez polityki Trofeów, auto-spalanie) +12…+17% życia
+# (m6 życie 1 255 → 294 s, D7 659 → 773 s; ALARM progu 300 s i okna 60 s > 0), reszta botów ≤ +6% – `…-m7-bez-izolacji-m5/m6-*`
+# P-050 A (2026-11-04, Piec 20 s w limicie C3): izolacja Pieca (nadpisania_stale burn/clock/rosary 0 s) ZDJĘTA – bez niej
+# m5/m6 przechodzą, 0 alarmów, okna 60 s < 0; proba (auto-spalanie) +8…+14% życia, reszta ≤ +4% (`…-m7-p050-bez-izolacji-m5/m6-*`).
+# Bot dalej bez polityki Trofeów (trophies {}) – Trofea mierzy m7_trofea.
 perki:
   - []
   - [sand_reserve, longer_queue, fifth_slot, slow_grains, scrap_stash, ripe_sinners, borrowed_minute, quartz_seed,

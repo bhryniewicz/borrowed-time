@@ -1,0 +1,35 @@
+{
+ "id": "icon_marked",
+ "out": "assets/sprites/ui/icon_marked.png",
+ "note": "Naznaczony – klepsydra przy wycenie ofiary (niesie lata); 16×16 ×2, piasek `alarm` jak ikona Lat (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "F": "flesh",
+  "R": "alarm",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "..VVVVVVVVVVVV..",
+   ".VFFFFFFFFFFFfV.",
+   ".VfffffffffffDV.",
+   "..VbRRRRRRRRbV..",
+   "..VbRRRRRRRRbV..",
+   "...VbRRRRRRbV...",
+   "....VbRRRRbV....",
+   ".....VbRRbV.....",
+   ".....VbvRbV.....",
+   "....VbvvRvbV....",
+   "...VbvvvRvvbV...",
+   "..VbvvvRRRvvbV..",
+   "..VbRRRRRRRRbV..",
+   ".VFFFFFFFFFFFfV.",
+   ".VfffffffffffDV.",
+   "..VVVVVVVVVVVV.."
+  ]
+ ]
+}

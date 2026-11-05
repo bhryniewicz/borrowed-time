@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M6 2026-11-04 zielona (punkt m6-ocaleni), P-038–P-041 otwarte, polityki helpers, pułapki sim_run/caffeinate
+- [Stan silnika](stan-po-pivocie.md) — końcowa regresja M7 na D83 2026-11-05 zielona (punkt m7-trofea-final), P-051/P-052 wdrożone, pułapki sim_run

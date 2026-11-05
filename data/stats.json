@@ -619,6 +619,44 @@
       "owner": "counter",
       "balance": "counter.ransom_cap",
       "note": "C6 · M4 · twardy limit spowolnienia z Okupu (min = max) – nigdy nie zmieniany efektem"
+    },
+    {
+      "id": "hook_bonus_each",
+      "default": 0.05,
+      "min": 0,
+      "max": 0.15,
+      "kind": "add",
+      "owner": "trophy",
+      "balance": "trophies.hook_bonus",
+      "note": "Z1 · M7 · premia Krwi za każde powieszone Trofeum (do sumy premii – ResolveSystem, model resolve.bonus_model) · A/B 0.05 vs 0.10 (Analityk) · ROBOCZE"
+    },
+    {
+      "id": "tray_max",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "kind": "add",
+      "owner": "trophy",
+      "balance": "trophies.tray_max",
+      "note": "Z1 · M7 · pojemność tacy w Hakowni (piąte spala najstarsze) · ROBOCZE"
+    },
+    {
+      "id": "rare_pct_add",
+      "default": 0,
+      "min": -5,
+      "max": 15,
+      "kind": "add",
+      "owner": "victim",
+      "note": "O2, O5 · M7 · punkty procentowe udziału rzadkich ponad victims.rare_pct_base / poziom Sita (karty, perki – M8+) · ROBOCZE"
+    },
+    {
+      "id": "marked_pct_add",
+      "default": 0,
+      "min": -6,
+      "max": 10,
+      "kind": "add",
+      "owner": "victim",
+      "note": "O6, L2 · M7 · punkty procentowe szansy Naznaczonego ponad victims.marked_base_pct + pity (Krąg VI, Wyschnięte Źródło – M9) · ROBOCZE"
     }
   ]
 }

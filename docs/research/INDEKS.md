@@ -12,15 +12,17 @@ Prowadzi agent `badacz`. Karty gier w `gry/`, raporty tematyczne w `tematy/`.
 | Dome Keeper | `gry/dome-keeper.md` | roguelike, kopanie, tower defense | 2026-10-24 |
 | Universal Paperclips | `gry/universal-paperclips.md` | incremental | 2026-10-24 |
 | Brotato | `gry/brotato.md` | arena shooter roguelite | 2026-10-24 |
+| Balatro | `gry/balatro.md` | roguelike deckbuilder, poker, hazard symulowany | 2026-11-04 |
 
-Gry sprawdzone tylko w raporcie tematycznym (bez karty, do rozbudowy): Cookie Clicker, Hades / Hades II, Darkest Dungeon, Balatro, Luck be a Landlord, CloverPit, Ballionaire, Slots & Diapers, Scritchy Scratchy, Cult of the Lamb, Endless Dungeon (devlog), Orcs Must Die!, Dungeon Keeper, Inscryption, Vampire Survivors, Valheim – zob. `tematy/czesci-materialy.md`.
+Gry sprawdzone tylko w raportach tematycznych (bez karty, do rozbudowy): Cookie Clicker, Hades / Hades II, Darkest Dungeon, Luck be a Landlord, CloverPit, Ballionaire, Slots & Diapers, Scritchy Scratchy, Cult of the Lamb, Endless Dungeon (devlog), Orcs Must Die!, Dungeon Keeper, Inscryption, Vampire Survivors, Valheim – zob. `tematy/czesci-materialy.md` (stary koncept); Slay the Spire, Peglin, Hearthstone (tylko jako punkt odniesienia dla otwierania paczek) – zob. `tematy/koperty-i-karty.md`.
 
 ## Raporty tematyczne
 
 | Temat | Plik | Dla kogo | Data |
 | --- | --- | --- | --- |
-| Części (materiały do pułapek): ile rodzajów, skąd je brać; katalog kanałów pozyskiwania | `tematy/czesci-materialy.md` | autor, Projektant perków, Mechanik, Grafik | 2026-10-24 |
-| Hazard a oceny wiekowe (PEGI, Steam) | `tematy/hazard-oceny.md` | autor, Promotor (M10) | 2026-10-24 |
+| Części (materiały do pułapek): ile rodzajów, skąd je brać; katalog kanałów pozyskiwania – **stary koncept** (7 części, pułapki); fakty o grach aktualne, wnioski „dla naszej gry” nie (kanon: jedna część Złom, D14) | `tematy/czesci-materialy.md` | autor, Projektant perków, Mechanik, Grafik | 2026-10-24 |
+| Hazard a oceny wiekowe (PEGI, Steam) i deklaracje sklepów | `tematy/hazard-oceny.md` | autor, Promotor (M10) | 2026-11-04 |
+| Koperty i Karty Losu: paczki o ukrytej zawartości, rozmiar puli vs powtarzalność (Q-008 – głębokość kubełków Koperta × rzadkość), reroll, sloty Ręki, juice otwierania; 8 propozycji z oceną wpływ × koszt | `tematy/koperty-i-karty.md` | autor (Q-008, E2/E3/E4), Projektant perków, Mechanik, Grafik, Animator, Analityk | 2026-11-04 |
 
 ---
 

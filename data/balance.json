@@ -46,7 +46,7 @@
     "series_wait_s": 12
   },
   "chute": {
-    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. ROBOCZE: pasek fali stoi, gdy rynna niepusta (wave_timer_stops_when_full; KOLEJKA), gutter_cap 99 (bez limitu w praktyce) · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled)",
+    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. ROBOCZE: pasek fali stoi, gdy rynna niepusta (wave_timer_stops_when_full; KOLEJKA), gutter_cap 99 (bez limitu w praktyce) · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled) · M7: poziomy Tłumu i Sita w data/chute_upgrades.json (Q-080: interwały ×0,8 z bazy 15 s na 12 s – ROBOCZE); ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). --override=chute_upgrades.<crowd|sieve>.<poziom>.<pole>=…",
     "start_count": 2,
     "wave_size": 2,
     "wave_interval_s": 12,
@@ -61,7 +61,7 @@
     ]
   },
   "victims": {
-    "_note": "M2 · mechaniki/05 §2.4, 02 §2.5 · K4 (×1,25 co 5 min). ROBOCZE: look_weights równe (O7), wycena przeliczana przy wejściu do Maszyny i co krok postępu. valuation_mult, valuation_mult_masked = baza statów (1.0; ścieżka do --override, Q-078)",
+    "_note": "M2 · mechaniki/05 §2.4, 02 §2.5 · K4 (×1,25 co 5 min). ROBOCZE: look_weights równe (O7), wycena przeliczana przy wejściu do Maszyny i co krok postępu. valuation_mult, valuation_mult_masked = baza statów (1.0; ścieżka do --override, Q-078) · M7 (mechaniki/05 §2.3, §2.6–2.7; O2, O5, O6, L2): rare_pct_base 5 (Niewinny innocent_share_of_rare 0.6 = 3%, Szczególni po równo 0.4% – ROBOCZE), Sito podnosi (data/chute_upgrades.json), Niewinni ×innocent_mult przy Sicie 4. Zwykli: weight_share VictimDef = waga względna w puli zwykłych (O3), × (1 − rzadcy). light_pct_base 30 = udział light_group w puli zwykłych przy Sicie 0; Sito przesuwa: light_group rośnie proporcjonalnie, heavy_group traci po równo (ROBOCZE, kamień §2). Naznaczeni: marked_base_pct 2 (P-043 B, D83 – było 6) + marked_pity_pp × ofiary bez Naznaczonego (reset po trafieniu), strumień Rng marked; rzadcy nie bywają Naznaczeni (marked_rare false – ROBOCZE). Zabity (Wyrok i Próba-śmierć – ROBOCZE) +marked_kill_years, ocalony w Próbie +marked_spare_years_each co marked_spare_every_s × marked_spare_count (przepada przy śmierci), Pokuta nic",
     "progress_mult": 1.25,
     "progress_every_s": 300,
     "looks": [
@@ -79,10 +79,30 @@
       "sack"
     ],
     "valuation_mult": 1.0,
-    "valuation_mult_masked": 1.0
+    "valuation_mult_masked": 1.0,
+    "rare_pct_base": 5,
+    "innocent_share_of_rare": 0.6,
+    "light_pct_base": 30,
+    "light_group": [
+      "contrite",
+      "light"
+    ],
+    "heavy_group": [
+      "medium",
+      "heavy",
+      "hardened"
+    ],
+    "marked_base_pct": 2,
+    "marked_pity_pp": 1,
+    "marked_rare": false,
+    "marked_kill_years": 4,
+    "marked_trial_death_years": 4,
+    "marked_spare_years_each": 1,
+    "marked_spare_every_s": 30,
+    "marked_spare_count": 6
   },
   "resolve": {
-    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę",
+    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Haki, Kat, Grzech, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
     "trial_mult": 1.15,
     "sin_match_loot": 0.5,
     "sin_match_trial_pts": 20,
@@ -98,7 +118,8 @@
     "wheel_series_step": 0.2,
     "cage_slow_mult": 0.8,
     "cage_slow_s": 10,
-    "breath_survivor_pts": 10
+    "breath_survivor_pts": 10,
+    "bonus_model": "additive"
   },
   "survivors": {
     "_note": "M6 · mechaniki/06 · P1 (karta 15 s zwykły / 30 s rzadki, potem Próg), P2 (Chór +5 Dusz / 20 s, Niewinny +15 – D10, 3 miejsca start, kolejne 50/100/150/200 do 7, 1 miejsce Szczególnego), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json, Dusze ×3 wyceny z chwili ocalenia). ROBOCZE (D83, KOLEJKA M6): dochód Chóru wspólnym zegarem co choir_every_s czasu życia (nie per członek), wynik Alembiku losowany na końcu sączenia, Szczególny po przeżyciu zawsze Ocalonym (02 §3), Niewinny zawsze (K1). Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%)",
@@ -144,7 +165,31 @@
       "trial": "confessor"
     }
   },
-  "trophies": {},
+  "trophies": {
+    "_note": "M7 · mechaniki/08 §2.1, §2.7 · Z1 (taca 4, piąte spala najstarsze, Haki start 2 + 50/100/150 Krwi do 5, +5% Krwi na powieszone do sumy premii, Piec +0:10 w limicie C3 zabójstw – burn_sand_s 10 (P-052 B, D83 04.11; wcześniej 20 z Z1 +0:20 – zmiana kanonu Z1 u Kustosza), Zegar clock_sand_s 15 (P-052 B; wcześniej 30), burn_kill_capped true: P-050 A, D83 04.11; wcześniej P-044 B 5 s bez limitu), Z2 (specjalne Trofea), O6 (Klepsydra Naznaczonego +2 lata). Wszystko ROBOCZE. hook_bonus = baza statu hook_bonus_each (A/B 0.05 vs 0.10 – Analityk). special.* = liczby efektów spalenia z data/trophies.json (ścieżki – --override działa). rosary_fallback_sand_s: Różaniec przy pustym Chórze (ROBOCZE, kamień M7 §2). marked_min_tier: Klepsydra tylko z Wyroku tier ≥ 2, ZAMIAST zwykłego Trofeum (ROBOCZE, D83 – brief M7 Q4). Haki bez backroom_upgrade_price_mult (jak miejsca Chóru w M6 – ROBOCZE, KOLEJKA). burn_kill_capped (Q-139 a → P-050 A: true) – piasek add_sand_instant z Pieca (także Zegar) liczy się do limitu C3 zabójstw, podgląd akcji pokazuje piasek po limicie (F9); unhang_burn_mult – mnożnik liczb efektu przy trophy_unhang_burn (P-046/P-050: 1.0, w limicie bez znaczenia)",
+    "tray_max": 4,
+    "burn_sand_s": 10,
+    "burn_kill_capped": true,
+    "unhang_burn_mult": 1.0,
+    "hook_bonus": 0.05,
+    "hooks_start": 2,
+    "hook_costs": [
+      50,
+      100,
+      150
+    ],
+    "hooks_max": 5,
+    "marked_min_tier": 2,
+    "special": {
+      "clock_sand_s": 15,
+      "hammer_scrap": 15,
+      "purse_blood": 100,
+      "deck_envelopes": 1,
+      "rosary_helpers": 1,
+      "rosary_fallback_sand_s": 20,
+      "marked_years": 2
+    }
+  },
   "backroom": {
     "_note": "M4 · mechaniki/08 §2.2–2.4 · Z3 (Złomowisko 60 Krwi + 15 Dusz, 5 Złomu/min), D14b (Warsztat ×0.85 piasku budowy; P-036, D83 2026-11-04: także ×0.85 piasku schematów – workshop_schematic_sand_mult), D1 (Klucz +1 SLOT do 15 miejsc). ROBOCZE: wszystkie liczby (balans.md §5); produkcja Złomowiska liczy czas życia bez pauz od zbudowania; key_slot_max_spots = liczba miejsc posadzki",
     "scrapyard_cost": {
@@ -212,9 +257,10 @@
     "last_chance_years": 12
   },
   "crystals": {
-    "_note": "M4 · mechaniki/04 §2.3 · M7 (Maszyny v3 §5). Wartości czytają data/crystals/*.tres przez ścieżki (--override działa). ROBOCZE: Granat w Próbie 25% drugiej waluty (Krew i Dusze 2.2), Onyks w Próbie = dwa rzuty, lepszy = przeżycie (1 − (1 − p)², ucięte do trial_survive_cap – F9), Opal w Próbie ×2 do survivor_chance_cap; odbicie Onyksu nie ma progu (może zabić)",
+    "_note": "M4 · mechaniki/04 §2.3 · M7 (Maszyny v3 §5). Wartości czytają data/crystals/*.tres przez ścieżki (--override działa). ROBOCZE: Granat w Próbie 25% drugiej waluty (Krew i Dusze 2.2), Onyks w Próbie = dwa rzuty, lepszy = przeżycie (1 − (1 − p)², ucięte do trial_survive_cap – F9), Opal w Próbie ×2 do survivor_chance_cap; odbicie Onyksu nie ma progu (może zabić). quartz_penance_capped (Q-142 → P-051 A, D83 04.11: true) – piasek Kwarcu w Pokucie (sand_per_victim_s) liczy się do limitu C3 zabójstw (false = stara zasada, poza limitem – nadpisanie)",
     "quartz_verdict_cycle": 0.6,
     "quartz_penance_sand_s": 3,
+    "quartz_penance_capped": true,
     "quartz_trial_pts": 10,
     "garnet_loot_pct": 0.5,
     "garnet_trial_other": 0.25,
@@ -279,9 +325,11 @@
     }
   },
   "envelopes": {},
-  "years": {},
+  "years": {
+    "_note": "M7 · mechaniki/05 §2.7 · tylko licznik Run.years (YearsSystem minimalny: add_years, strumienie Naznaczonych). Liczby Naznaczonych w victims.marked_*, Klepsydra w trophies.special.marked_years. Lata z czasu, Próg, Kajdany – M9"
+  },
   "life": {
-    "_note": "M3 · mechaniki/00 §10 · D6 + P-025 (decyzja autora 2026-11-02): scars_per_minute 2.0 do M9 – w M9 wraca 1.0 + Lata × 0,5 (scars_per_year). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + floor(lata × scars_per_year) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE; Trofeum M7); wpis {id, amount, event, where?, nth?, chance?}. death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
+    "_note": "M3 · mechaniki/00 §10 · D6 + P-025 (decyzja autora 2026-11-02): scars_per_minute 2.0 do M9 – w M9 wraca 1.0 + Lata × 0,5 (scars_per_year). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + floor(lata × scars_per_year) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); M7 – spalenie Trofeum Szczególnego (5 rodzajów z from_special; NIE Klepsydra Naznaczonego – P-049, D83) z szansą 0.5 (D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
     "scars_per_minute": 2.0,
     "scars_per_year": 0.5,
     "first_bonuses": [
@@ -339,6 +387,15 @@
         "event": "alembic_collected",
         "where": {
           "result": "opal"
+        },
+        "chance": 0.5
+      },
+      {
+        "id": "trophy_special",
+        "amount": 1,
+        "event": "trophy_burnt",
+        "where": {
+          "from_special": true
         },
         "chance": 0.5
       }

@@ -1,0 +1,19 @@
+# M7 · resolve.bonus_model additive (ROBOCZE, kamień M7 §2) vs multiplicative (Π(1 + premia) – jak w M2–M6) – skok
+# względem m6-ocaleni (Q-136, Granat w sumie vs mnożnik). Te same seedy; konto nowe (życie 1) i „życie D7”.
+nazwa: m7-model-premii
+hipoteza: "Model addytywny obniża Krew krwawego o kilka–kilkanaście % (Passa × Haki × Kat × Granat przestają się mnożyć), życie zmienia się < 5%"
+kryterium: "|life(add)/life(mult) − 1| < 0,05; skok Krwi raportowany"
+typ: ab
+nadpisania:
+  resolve.bonus_model: [additive, multiplicative]
+  hourglass.start_sand: [180, 400]
+postacie: [condemned]
+boty: [krwawy, pol-na-pol, automation]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, blood_per_min, loot_per_min, streak_max, hooks_bonus_avg, executioner_bonus_blood,
+          time_bought_s, sand_bought_s, scars_per_life, actions_rejected]
+cele: [life_length_s]

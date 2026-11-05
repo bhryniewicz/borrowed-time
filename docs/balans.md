@@ -13,7 +13,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 1. **Krew = „teraz”, Dusze = „później”.** Krew przychodzi szybciej (ok. 2,0/s z Maszyny tier I vs 1,6/s Dusz), snowballuje Passą, kupuje efekty natychmiastowe i czas (Upust, drożejący). Dusze rosną liniowo (Chór, Pokuta), kupują rzeczy trwałe (Okup, pomocnicy, Sito, Alembik).
 2. **Każdy run potrzebuje obu walut**, ale krwawy run ma móc wygrać *prawie* samą Krwią, a duszny *prawie* samymi Duszami. Mechanizm: druga waluta = ok. **20%** ceny Maszyn tier II–III; Próba płaci po połowie; Złomowisko 60 Krwi + 15 Dusz; Warsztat tylko klucz (zniżka −15% piasku na budowę – D14b). Jedyna część to Złom (D14, D14c – kryształy osobno); tier I kosztuje tylko piasek.
-3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa (także piasek z perków za zabójstwo, D70) dają max 0:15/min, Okup max −15%, Zegarmistrz w Chórze +0:05/min.
+3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa (także piasek z perków za zabójstwo, D70) dają max 0:15/min (do tego samego limitu liczą się też Piec, Zegar i Kwarc w Pokucie – D100–D102), Okup max −15%, Zegarmistrz w Chórze +0:05/min.
 
 **Cel symulacji (Maszyny v3, Analityk):** żaden styl (krwawy / duszny / 50/50 / hazardowy) nie wygrywa w ponad **60%** symulacji; krwawy run wygrywa krótkie, ostre życia, duszny dłuższe; oba dochodzą do Progu Lat w podobnym czasie (35–45 min) [R].
 
@@ -36,14 +36,14 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Źródło | Ile | Limit | Skąd |
 | --- | --- | --- | --- |
 | Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą) | Krew i Dusze 2.3 [K] |
-| Spalone Trofeum | +0:20 | taca max 4; piąte spala się samo | Kolejka v3 [K] |
-| Specjalne Trofeum Zegarmistrza | +0:30 | 1 na zabitego Zegarmistrza | Kolejka v3 [K] |
+| Spalone Trofeum | +0:10 (`trophies.burn_sand_s`; było +0:20 – D101, ROBOCZE) | w limicie zabójstw C3 (`trophies.burn_kill_capped` true); taca max 4; piąte spala się samo; UI pokazuje piasek po limicie (`· CAP`) | Kolejka v3 [K], D101 |
+| Specjalne Trofeum Zegarmistrza | +0:15 (`trophies.special.clock_sand_s`; było +0:30 – D101, ROBOCZE) | w limicie zabójstw C3; 1 na zabitego Zegarmistrza | Kolejka v3 [K], D101 |
 | Upust (Lada, Krew) | +0:15 | cena 10% posiadanej Krwi (min 25), każdy kolejny +20 pp (10, 30, 50…%; D78, ROBOCZE – było +5 pp) | Krew i Dusze 4.2 [K] |
 | Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (3 zakupy: 25, 50, 100 Dusz) | [K] |
 | Cichy Piasek (Łaska) | −2% tempa | własny limit −4% (2 Łaski), niezależny od Okupu (D8c) | Koperty [R] |
 | Zegarmistrz w Chórze | +0:05 co minutę | 1 miejsce Szczególnego | Kolejka v3 [K] |
 | Odkupienie (Łaska) | +0:03 za każdego Ocalonego | max 2 Łaski | Koperty [R] |
-| Kwarc w Pokucie | +3 s za ofiarę | – | Maszyny v3 [K] |
+| Kwarc w Pokucie | +3 s za ofiarę | w limicie zabójstw C3 (`crystals.quartz_penance_capped` true – D101) | Maszyny v3 [K], D101 |
 | Karty: Ziarenka +0:10, Garść +0:30, Pożyczona Godzina +3:00, Zatrzymana Klepsydra (stoi 0:45), Pożyczka (+2:00, po 3:00 −2:30) | – | Czarna +0:30 ceny za każdy zakup | Koperty [R] |
 | Kaplica (Pokój Ofiary) | Palec +0:36, Ucho +0:45, Oko +1:03, Dłoń +1:30 | każda część raz na życie, kara do śmierci | Kolejka v3 [K] |
 | Ostatnia Szansa | przy 0:00 wracasz z 1:00 | 12 lat, raz na życie; perk One More Chance → 2 razy | Lata [K] |
@@ -159,6 +159,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Chór: miejsca 4–7 | 50 / 100 / 150 / 200 Dusz | Kolejka v3 |
 | Alembik: 2. i 3. kocioł | 150 / 300 Dusz | Kolejka v3 |
 | Haki 3–5 | 50 / 100 / 150 Krwi | Kolejka v3 |
+| Premia Haka | +5% Krwi z zabójstwa na Hak (`trophies.hook_bonus`), model premii addytywny (Passa + Haki + Kat + Grzech + Granat + Kołowrót w jednej sumie – `resolve.bonus_model`); „zdejmij i spal” bez mnożnika (`trophies.unhang_burn_mult` 1,0) | D102 |
 | Złomowisko | 60 Krwi + 15 Dusz → 5 Złomu / min | Kolejka v3, Krew i Dusze |
 | Warsztat | klucz → koszt budowy Maszyn **w piasku −15%** do końca życia (`build_sand_mult` 0.85; waluty i Złom bez zmian; nic nie produkuje) **oraz w piasku schematów tier II/III** (`schematic_sand_mult` 0.85, `backroom.workshop_schematic_sand_mult`; P-036, D88) | Kolejka v3, D14b, D88 |
 | Kaplica | klucz | Kolejka v3 |
@@ -203,7 +204,7 @@ Rzadkości: Szara 1:60/2:30/3:9/4:1; Czerwona 1:20/2:35/3:30/4:12/5:3; Popielata
 | Źródło | Ile | Ograniczenie |
 | --- | --- | --- |
 | Czas | 1 / min (0–10), 1,5 / min (10–20), 2 / min (20+) | pauza zatrzymuje lata |
-| Naznaczony zabity (Wyrok) | +4 od razu | 6% szansy/ofiara + 1 pp za suszę |
+| Naznaczony zabity (Wyrok) | +4 od razu | 2% szansy/ofiara + 1 pp za suszę (`victims.marked_base_pct` 2, D100; było 6% → ok. 11,6%; teraz ok. 8,5–9,5%) |
 | Naznaczony ocalony (Próba) | +1 co 30 s przez 3 min (=6) | przepada przy śmierci |
 | Klepsydra Naznaczonego (Trofeum, Wyrok II+) | +2 po spaleniu | nie da się powiesić |
 | Zegarmistrz (wariant latowy) | zabity: lata od razu; ocalony: +0,25/min | max 1 na życie, po 10. minucie |
@@ -271,7 +272,7 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 | Trofeum z Wyroku | 5 / 10% | Onyks (Wyrok) 15% łup ×3 |
 | Trofeum z Próby | 30 / 40 / 60% | Kat +10 |
 | Rzadki w fali | 5% (Sito do 18%, Niewinni 2× przy Sito 4) | Wezwij Niewinnego / Ciężkiego |
-| Naznaczony | 6% + 1 pp/ofiara | Krąg VI −25% |
+| Naznaczony | 2% + 1 pp/ofiara (D100; ok. 9% zwykłych ofiar) | Krąg VI −25% |
 | Alembik zwykły | Dusze×3 45 / Kwarc 30 / Granat 17 / Onyks 7 / Opal 1 | Szczególny 0/0/60/30/10; Niewinny 0/0/0/70/30 |
 | Onyks w Pokucie | 25% ofiara zostaje na drugi cykl | – |
 | Oferta demona | 5:00, co 10:00, 3 schematy | reroll 3 lata |
@@ -312,6 +313,7 @@ Wszystkie losowania przez `Rng` z osobnym strumieniem (`rng.victims`, `rng.trial
 ## 9. Otwarte liczby (do decyzji / symulatora)
 
 - Czy wydatki nie są za małe wobec zarobku (Krew i Dusze §9).
+- M7 (D100–D105, ROBOCZE): Lata z Naznaczonych ok. 13× ponad cel L2 przy Progu 100 (P-045) i Sito jako ujście Dusz (P-047) – decyzja w M9 razem z Q-133; wariant latowy Szczególnych (P-042) – decyzja w M9 po Q-133.
 - Wzór Blizn od M9 (D6/D69 – Analityk mierzy ponownie z Latami); Złom w tier II/III (3/6/10 ROBOCZE); wysokość zniżki Warsztatu (−15% – D14b, do potwierdzenia w symulacji); cele schematów 30/60 (D5b – weryfikacja w balansie).
 - Rozstrzygnięte 29.10: pierścienie = Tłum (D28), cele schematów 30/60 (D5b), oferta tier II darmowa (D4), cele balansu (D7), Koperty (D8a–k), Ruletka o lata poza MVP (D9, `POZA_MVP.md` P2), Klucz z wyborem pomieszczenie / +1 Gniazdo (D1), Warsztat = −15% piasku na budowę (D14b), tylko Złom (D14c).
 - Utrzymanie Spowiednika w piasku (wartość).

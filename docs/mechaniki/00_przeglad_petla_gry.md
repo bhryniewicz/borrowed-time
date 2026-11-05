@@ -44,7 +44,7 @@ flowchart TD
     C -->|Próba| F{Los}
     F -->|śmierć| D2[Krew ×2 · Trofeum 30/40/60%]
     F -->|przeżycie| E2[Dusze ×2 · Ocalony 30/40/60%]
-    D --> G[Trofeum? → taca → Hak +5% / Piec +0:20]
+    D --> G[Trofeum? → taca → Hak +5% / Piec +0:10]
     E2 --> H[Ocalony → Chór / Alembik / Rekrutuj]
     D --> I[Inwestycje]
     E --> I
@@ -101,12 +101,12 @@ Stos pauz: wiele powodów naraz jest dozwolonych; piasek rusza, gdy stos jest pu
 
 | Zasób | W kodzie | Skąd | Na co | Po śmierci |
 | --- | --- | --- | --- | --- |
-| Piasek (czas) | `sand` (float, s) | start 3:00; +1 s/zabójstwo (max 0:15/min); Upust; spalone Trofea +0:20; Okup (wolniej); karty; Zegarmistrz w Chórze; Kaplica; Ostatnia Szansa; Kwarc w Pokucie +3 s/ofiara | budowa Maszyn, schematy, Koperty (Czarna: sam piasek), rekrutacja 0:15, utrzymanie Spowiednika, Drzewko Maszyny | znika |
+| Piasek (czas) | `sand` (float, s) | start 3:00; +1 s/zabójstwo (max 0:15/min); Upust; spalone Trofea +0:10 (w limicie C3, D101); Okup (wolniej); karty; Zegarmistrz w Chórze; Kaplica; Ostatnia Szansa; Kwarc w Pokucie +3 s/ofiara | budowa Maszyn, schematy, Koperty (Czarna: sam piasek), rekrutacja 0:15, utrzymanie Spowiednika, Drzewko Maszyny | znika |
 | Krew | `blood` (int, wielokrotności 5) | Wyrok, przegrana Próba (×2), karty, Sakiewka, Lichwiarz? (nie – Lichwiarz daje Dusze) | Maszyny Wyroku/Próby, Tłum, Haki, Koperty Szara/Czerwona, Upust, Danina, Szał, Kwarc, najem Kata, Złomowisko (część), utrzymanie Kata | znika |
 | Dusze | `souls` (int, wielokrotności 5) | Pokuta, wygrana Próba (×2), Chór (+5/20 s na Ocalonego), Alembik ×3, Lichwiarz, karty | Maszyny Pokuty/Próby, Sito, miejsca Chóru, kotły, Popielata, Okup, Łaska, Granat, najem Spowiednika, Złomowisko (część) | znikają |
 | Złom (jedyna część, D14, D14c) | `scrap` | start 0 (perk Scrap Stash 6); Złomowisko 5/min; rozbiórka 50%; karty; Kowal; Młot (Warsztat **nie** produkuje – daje −15% piasku na budowę, D14b) | Maszyny tier II–III (tier I tylko piasek), schematy | znika |
 | Kryształy (4) | `crystals[quartz/garnet/onyx/opal]` | Alembik, Lada (Kwarc, Granat), Koperty, perk Quartz Seed | slot Maszyny tier II–III, schematy tier II Seria / III | znikają (także te w Maszynach) |
-| Trofea | `trophies[]` (taca max 4) | Wyrok II/III 5/10%, Próba 30/40/60%, Szczególny zawsze, Naznaczony w Wyroku II+ | Hak +5% Krwi / Piec +0:20 lub efekt specjalny | znikają |
+| Trofea | `trophies[]` (taca max 4) | Wyrok II/III 5/10%, Próba 30/40/60%, Szczególny zawsze, Naznaczony w Wyroku II+ | Hak +5% Krwi / Piec +0:10 (w limicie C3, D101) lub efekt specjalny | znikają |
 | Ocaleni | `survivors` | wygrana Próba 30/40/60%, Pokuta II/III 5/10%, Opal | Chór, Alembik, rekrutacja | znikają (perk One Stays: 1 pomocnik przechodzi) |
 | Pomocnicy | `helpers[]` (max `helper_slots` = 2) | rekrutacja (0:15), najem (100, ×1,5) | automatyczna obsługa Maszyny | znikają (perk One Stays) |
 | Klucze | `keys` | karta `KEY` | przy użyciu wybór (D1): otwarcie Warsztatu / Kaplicy **albo** +1 Gniazdo do końca życia; +1 rok tylko gdy gracz nie chce żadnego | znikają |

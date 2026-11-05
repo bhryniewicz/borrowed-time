@@ -1,0 +1,17 @@
+# Po D83: P-044 A vs B na koncie nowym (życie 1, D7 180–240 s) – uzupełnienie `m7-d83-piec` (życie D7).
+nazwa: m7-d83-piec-nowe
+hipoteza: "A (20 s w limicie C3) zbliża życie 1 krwawego i proby do D7 180–240 s, nie skracając dusznego"
+kryterium: "mediany życia 1 w 180–240 s u większej liczby botów niż B"
+typ: ab
+warianty:
+  - {_etykieta: b5}
+  - {_etykieta: a20cap, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, automation]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, trophy_sand_s, kill_bonus_s, trophies_total, scars_per_life, sand_net_rate_180s_flow, actions_rejected]
+cele: [life_length_s]

@@ -11,10 +11,9 @@
   ],
   "hit_frame": null,
   "gore": "none",
-  "split": null,
   "preview_scale": 4,
   "title": "Niewinny · poświata",
-  "note": "Ofiara z poświatą 36×52 (sprite'y victim_innocent_glow_1/2; zamiast 24×36, przesunięcie −6,−8, stopy w tym samym pikselu): 2 kl. · 2 fps. Ogranicz ruch = klatka 0.",
+  "note": "Rzadki stoi jako pełna postać z poświatą 36×52 (sprite'y victim_innocent_glow_1/2 Grafika; w grze ×2 = 72×104, ZASTĘPUJE zwykły sprite 24×36 – nie jest podkładem). Obwódka alarm/blood pulsuje: 2 kl. · 2 fps, pętla; bez taśm fall/walk – rzadki od razu stoi na klatce 0. Ogranicz ruch = klatka 0.",
   "frames": [
     [
       "....................................",

@@ -188,6 +188,20 @@ func test_kill_bonus_window_slides() -> void:
 	assert_almost_eq(Hourglass.kill_bonus(), 1.0, 0.0001, "po 60 s okno sie zwalnia")
 
 
+# P-050 A (F9): reszta limitu C3 i podglad bez skutkow; okno wygasa bez wolania add_kill_sand.
+func test_kill_cap_left_and_preview() -> void:
+	var cap := Hourglass.kill_cap_s()
+	assert_almost_eq(Hourglass.kill_cap_left_s(), cap, 0.0001)
+	Hourglass.add_kill_sand(cap - 5.0, &"test")
+	assert_almost_eq(Hourglass.kill_cap_left_s(), 5.0, 0.0001)
+	assert_almost_eq(Hourglass.kill_sand_preview(20.0), 5.0, 0.0001)
+	assert_almost_eq(Hourglass.kill_cap_left_s(), 5.0, 0.0001, "podglad nic nie zmienia")
+	assert_almost_eq(float(Hourglass.snapshot()["kill_cap_left_s"]), 5.0, 0.0001)
+	GameAPI.advance(60 * tps)
+	assert_almost_eq(Hourglass.kill_bonus_given_s(), 0.0, 0.0001, "okno wygaslo bez add_kill_sand")
+	assert_almost_eq(Hourglass.kill_cap_left_s(), cap, 0.0001)
+
+
 func test_kill_bonus_window_ignores_pause() -> void:
 	for i in 15:
 		Hourglass.kill_bonus()

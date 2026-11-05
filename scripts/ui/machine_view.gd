@@ -24,6 +24,7 @@ const PULL_Y := -36  # .cl-pull top:-36
 const LOOT_Y := -30  # .cl-loot top:-30 (-50 nad paskiem)
 const LOOT_Y_BAR := -50
 const LOOT_Y_BUBBLE := -60  # nad dymkiem PULL! / podpowiedzią celu
+const HINT_BELOW_GAP := 6  # dymek celu pod Maszyną (naprzemiennie z sąsiadem)
 const LOOT_RISE := 3  # skok w górę całymi pikselami
 const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−1 px grafiki
 const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
@@ -42,6 +43,18 @@ var _pulse_anim := UiAnim.new()
 var _bar: Meter
 var _pull: PanelContainer
 var _hint: PanelContainer
+## Miejsce dymka celu – ustawia FloorView, gdy dymki sąsiednich Maszyn by się nałożyły (naprzemiennie):
+## `below` = pod Maszyną zamiast nad nią, `lift` = dodatkowe podniesienie (px ekranu, parzyste; ostateczność).
+var hint_below := false:
+	set(v):
+		if v != hint_below:
+			hint_below = v
+			_layout_bubbles()
+var hint_lift := 0:
+	set(v):
+		if v != hint_lift:
+			hint_lift = v
+			_layout_bubbles()
 var _pop: Control
 var _pop_t := 0.0
 var _hit_t := 0.0
@@ -213,7 +226,12 @@ func set_target(preview: Dictionary) -> void:
 	if not highlighted:
 		return
 	UiBits.clear(_hint)
+	# Jedna linia (szansa + modyfikatory · łup · SIN MATCH) – dymek nie wchodzi w tagi ofiar nad posadzką;
+	# kolizje sąsiednich Maszyn (co 160 px) rozsuwa FloorView naprzemiennie nad / pod Maszynę (recenzja M7).
+	var col := UiBits.hbox(4)
 	var row := UiBits.hbox(4)
+	var loot := UiBits.hbox(4)
+	var sin_l: Label = null
 	var fam := str(preview.get("family", ""))
 	if bool(preview.get("nothing", false)):
 		var cur := "souls" if fam == "penance" else "blood"
@@ -234,17 +252,33 @@ func set_target(preview: Dictionary) -> void:
 		hl.tooltip_text = tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % hpts, "name": SurvivorBits.class_name_text(cls)})
 		row.add_child(hl)
 		row.add_child(SurvivorBits.class_icon(cls, 1))
+	var vpts := int(preview.get("victim_pts", 0))  # M7: Szczególny w Próbie `−15` + znak zawodu (dane ofiary)
+	if fam == "trial" and vpts != 0:
+		var vl := UiBits.label("%+d" % vpts, &"LabelDark", Pal.SCAB)
+		vl.tooltip_text = tr("UI_VICTIM_PTS_FMT").format({"pts": "%+d" % vpts})
+		row.add_child(vl)
+		var sicon := StringName("icon_special_%s" % str(preview.get("victim_special", "")))
+		if UiAssets.has(sicon):
+			row.add_child(UiBits.icon(sicon, 1))
 	if float(preview.get("series_bonus_pct", 0.0)) > 0.0:  # Kołowrót: ułamek z ResolveSystem → procent
 		row.add_child(UiBits.label("+%d%%" % roundi(float(preview["series_bonus_pct"]) * 100.0), &"LabelDark",
 			Pal.SCAB))
 	for cur in ["blood", "souls"]:
 		if not bool(preview.get("nothing", false)) and preview.has(cur):
-			row.add_child(UiBits.currency_icon(cur))
-			row.add_child(UiBits.label("+%d" % int(preview[cur]), &"LabelDark"))
+			loot.add_child(UiBits.currency_icon(cur))
+			loot.add_child(UiBits.label("+%d" % int(preview[cur]), &"LabelDark"))
 	if bool(preview.get("sin_match", false)):
 		var key := "UI_SIN_MATCH_TRIAL" if fam == "trial" else "UI_SIN_MATCH_LOOT"
-		row.add_child(UiBits.label(tr(key), &"LabelDark", Pal.BLOOD))
-	_hint.add_child(row)
+		sin_l = UiBits.label(tr(key), &"LabelDark", Pal.ALARM)  # system: .bt-tag--match color alarm (D83)
+	for part: Control in [row, loot, sin_l]:
+		if part == null or (part is HBoxContainer and part.get_child_count() == 0):
+			if part != null:
+				part.free()
+			continue
+		col.add_child(part)
+	_hint.add_child(col)
+	_hint.reset_size()
+	_layout_bubbles()
 
 
 ## `+N` nad Maszyną po cyklu (payload `machine_cycle_finished.outcomes`); `+0` z ⊘ przy złej walucie.
@@ -276,6 +310,15 @@ func show_hit() -> void:
 	if _hit_t <= 0.0:
 		_anim.paused = false
 		_apply_visual(true)
+
+
+## Prostokąt dymka celu w układzie rodzica dla danego miejsca; pusty, gdy dymek ukryty.
+func hint_rect_at(below: bool, lift := 0) -> Rect2:
+	if _hint == null or not _hint.visible:
+		return Rect2()
+	var x := roundf((SIZE.x - _hint.size.x) * 0.5)
+	var y := SIZE.y + HINT_BELOW_GAP if below else PULL_Y - maxf(0.0, _hint.size.y - 30.0) - lift
+	return Rect2(position + Vector2(x, y), _hint.size)
 
 
 ## Punkt bazy (środek dolnej krawędzi) w układzie rodzica.
@@ -336,6 +379,8 @@ func _layout_bubbles() -> void:
 	for p: Control in [_pull, _hint, _series]:
 		if p != null:
 			p.position = Vector2(roundf((SIZE.x - p.size.x) * 0.5), PULL_Y - maxf(0.0, p.size.y - 30.0))
+	if _hint != null and _hint.visible:
+		_hint.position = hint_rect_at(hint_below, hint_lift).position - position
 	if _series != null and _pull != null and _series.visible and _pull.visible:
 		_series.position.y = _pull.position.y + PULL_Y
 

@@ -1,0 +1,25 @@
+# Po D83: H-M7-1 i P-046 B – polityki a/b/c/d przy Piecu 5 s (wdrożone) i przy A (20 s w C3); d05 = zdjęte i spalone × 0,5 (Q-139 b).
+nazwa: m7-d83-haki
+hipoteza: "Przy 5 s (d) – wieszaj + zdejmij i spal – zysk ≤ +3% nad (a); unhang_burn_mult 0,5 sprowadza (d) do (a)"
+kryterium: "life(d)/life(a) − 1 ≤ 0,03 (zdjęcie nie jest darmowe); |life(a)/life(b) − 1| < 0,10; life(c) ≥ 0,95 × max(a, b)"
+typ: ab
+warianty:
+  - {_etykieta: b5-a-wies,      hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: b5-b-pal,       hourglass.start_sand: 400, bot.trophies: {hang: false, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: b5-c-heur,      hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, hang_before_s: 480, burn_below_sand_s: 30, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: b5-d-zdejmij,   hourglass.start_sand: 400, bot.trophies: {hang: true, hook_mult: 2, unhang_below_sand_s: 30, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: b5-d05-zdejmij, hourglass.start_sand: 400, trophies.unhang_burn_mult: 0.5, bot.trophies: {hang: true, hook_mult: 2, unhang_below_sand_s: 30, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: a20cap-a-wies,      hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: a20cap-b-pal,       hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: false, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: a20cap-d-zdejmij,   hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, bot.trophies: {hang: true, hook_mult: 2, unhang_below_sand_s: 30, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+  - {_etykieta: a20cap-d05-zdejmij, hourglass.start_sand: 400, trophies.burn_sand_s: 20, trophies.burn_kill_capped: true, trophies.unhang_burn_mult: 0.5, bot.trophies: {hang: true, hook_mult: 2, unhang_below_sand_s: 30, crowd_mult: 2, crowd_min_helpers: 1, rosary_class: executioner}}
+postacie: [condemned]
+boty: [krwawy, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, blood_per_min, trophies_total, trophy_choice_n, trophy_choice_share, trophy_auto_burnt_share,
+          trophy_sand_s, hooks_end, hooks_bought, hooks_bonus_avg, crowd_level_at_death, kill_bonus_s, sand_net_rate_180s_flow, actions_rejected]
+cele: [life_length_s]

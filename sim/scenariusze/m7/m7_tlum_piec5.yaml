@@ -1,0 +1,23 @@
+# Uzupełnienie m7-tlum-dzwignie: Tłum bez warunku pomocników przy Piecu 5 s / 0 s.
+# M7 · dźwignie Tłumu przy Piecu 10 s (P-044): m7-tlum-sito-piec10 – pol-na-pol z Tłumem 4 żyje do 20:00 (986–1200 s)
+# vs Sito 712 / nic 720 s (Tłum dominuje; Passa ×2,0 przez 49% życia). Warianty (jedna zmiana naraz – tabela Tłumu):
+# wycena Tłumu głębiej (0,8 / 0,6 / 0,5 / 0,4 zamiast 0,9 / 0,8 / 0,75 / 0,7) albo interwały sprzed Q-080 (13/11/9/7 s).
+nazwa: m7-tlum-piec5
+hipoteza: "Głębsza wycena Tłumu albo wolniejsze fale sprowadzają Tłum do ±10% Sita/bez ulepszeń u pol-na-pol bez nieskończonego życia"
+kryterium: "life(tlum)/life(nic) ≤ 1,10 u pol-na-pol; 0 żyć ≥ 1199 s"
+typ: ab
+warianty:
+  - {_etykieta: tlum-piec5, hourglass.start_sand: 400, trophies.burn_sand_s: 5, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, rosary_class: executioner}}
+  - {_etykieta: tlum-piec0, hourglass.start_sand: 400, trophies.burn_sand_s: 0, bot.trophies: {hang: true, hook_mult: 2, crowd_mult: 2, rosary_class: executioner}}
+postacie: [condemned]
+boty: [pol-na-pol, krwawy]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+metryki: [life_length_s, loot_per_min, blood_total, souls_total, victims_processed, chute_full_share, crowd_level_at_death, value_mult_effective,
+          streak_cap_share, kill_bonus_s, trophy_sand_s, ransom_saved_s, time_bought_s, sand_net_rate_180s_flow, years_per_min, actions_rejected]
+kontrole:
+  - {nazwa: ŻYCIE DO 20:00, metryka: life_length_s, zakres: [0, 1199]}
+cele: [life_length_s]

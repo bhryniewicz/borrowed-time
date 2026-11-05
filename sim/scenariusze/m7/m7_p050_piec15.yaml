@@ -1,0 +1,25 @@
+# Po P-050 A (D83): czytelność Pieca. Limit C3 = 15 s / 60 s (`hourglass.kill_bonus_cap_s_per_min`), Piec żąda 20 s
+# (`trophies.burn_sand_s`) → każde spalenie jest ucięte (`+0:15 · CAP` w najlepszym razie). Pytanie Reżysera: 15 (= limit)
+# zamiast 20 – bez zmiany balansu? 10 – kontrola, że niżej limitu wartość już działa. Zegar (`special.clock_sand_s` 30) tak samo.
+nazwa: m7-p050-piec15
+hipoteza: "burn_sand_s 15 daje identyczne życie co 20 (min(v, reszta limitu) przy reszcie ≤ 15), a 10 – już inne"
+kryterium: "life_length_s(15) = life_length_s(20) na każdym seedzie i bocie; trophy_burn_capped_share(15) << 1"
+typ: ab
+warianty:
+  - {_etykieta: d7-b20, hourglass.start_sand: 400}
+  - {_etykieta: d7-b15, hourglass.start_sand: 400, trophies.burn_sand_s: 15}
+  - {_etykieta: d7-b15-zegar15, hourglass.start_sand: 400, trophies.burn_sand_s: 15, trophies.special.clock_sand_s: 15}
+  - {_etykieta: d7-b10, hourglass.start_sand: 400, trophies.burn_sand_s: 10}
+  - {_etykieta: d7-b20-cap20, hourglass.start_sand: 400, hourglass.kill_bonus_cap_s_per_min: 20}
+  - {_etykieta: d7-b15-cap20, hourglass.start_sand: 400, trophies.burn_sand_s: 15, hourglass.kill_bonus_cap_s_per_min: 20}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation, proba]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4]
+zycia_na_sesje: 1
+metryki: [life_length_s, trophy_sand_s, trophy_sand_requested_s, trophy_sand_capped_s, trophy_sand_capped_share, trophy_burn_capped_n,
+          trophy_burn_capped_share, trophies_burnt, trophies_auto_burnt, kill_bonus_s, c3_sand_by_source, kill_bonus_capped_by_source,
+          scars_per_life, actions_rejected]
+cele: [life_length_s]

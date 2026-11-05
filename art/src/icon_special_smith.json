@@ -1,0 +1,35 @@
+{
+ "id": "icon_special_smith",
+ "out": "assets/sprites/ui/icon_special_smith.png",
+ "note": "znak zawodu Szczególnego (młot) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "...VVVVVVVVV....",
+   "..VaaaaaaaaaV...",
+   "..VaAAAAAAAvV...",
+   "..VAAAAAAAAvV...",
+   "..VvvvvFfvvvV...",
+   "...VVVVFfVVV....",
+   "......VFfV......",
+   "......VFfV......",
+   "......VFfV......",
+   "......VFfV......",
+   "......VFfV......",
+   "......VfDV......",
+   ".......VV.......",
+   "................",
+   "................"
+  ]
+ ]
+}

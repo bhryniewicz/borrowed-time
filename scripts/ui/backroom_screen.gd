@@ -61,6 +61,9 @@ func _ready() -> void:
 	var tray := UiAssets.sprite(&"map_tray", SCALE)
 	tray.position = TRAY_AT
 	add_child(tray)
+	# M7: taca → Hakownia (`open_room {room: hooks}`, gdy akcja włączona)
+	RoomBits.clickable(tray, func() -> void:
+		SurvivorBits.decide(SurvivorBits.find(GameAPI.available_actions(), ["open_room"], {"room": "hooks"})))
 	_thr_layer = Control.new()
 	_thr_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_thr_layer)
@@ -122,7 +125,7 @@ func _rooms() -> Array:
 
 func refresh() -> void:
 	UiBits.clear(_labels)
-	var tray_l := RoomBits.map_label(tr("UI_TRAY"), UiBits.label(tr("UI_NOT_YET"), &"LabelLabel", Pal.FLESH_DARK))
+	var tray_l := RoomBits.map_label(tr("UI_TRAY"), _tray_line())
 	_labels.add_child(tray_l)
 	tray_l.reset_size()
 	tray_l.position = Vector2(roundf(TRAY_AT.x + 72 - tray_l.size.x * 0.5), TRAY_AT.y + 144 + LABEL_GAP)
@@ -184,7 +187,7 @@ func _art(r: Dictionary) -> StringName:
 			return StringName(str(r.get("art_locked", "")))
 		"open", "built":
 			var ms := str(r.get("screen_milestone", ""))
-			if ms in ["M4", "M6"] and UiAssets.has(StringName(str(r.get("art_work", "")))):
+			if ms in ["M4", "M6", "M7"] and UiAssets.has(StringName(str(r.get("art_work", "")))):
 				return StringName(str(r["art_work"]))
 	return StringName(str(r.get("art_idle", "")))
 
@@ -205,13 +208,11 @@ func _status(r: Dictionary, acts: Array) -> Control:
 			if cost.has(cur):
 				row.add_child(RoomBits.price_row(cur, int(cost[cur]), &"LabelLabel", why == "no_%s" % cur))
 		return row
-	if not (str(r.get("screen_milestone", "")) in ["M4", "M6"]) and str(r.get("kind", "")) == "start":
+	if not (str(r.get("screen_milestone", "")) in ["M4", "M6", "M7"]) and str(r.get("kind", "")) == "start":
 		return UiBits.label(tr("UI_NOT_YET"), &"LabelLabel", dim)
-	match str(r["id"]):  # M6: stan Chóru i Alembiku ze snapshotu (`run.choir`, `run.alembic`)
-		"choir":
-			return UiBits.label(_choir_line(), &"LabelLabel", Pal.FLESH)
-		"alembic":
-			return UiBits.label(_alembic_line(), &"LabelLabel", Pal.FLESH)
+	var line := _room_line(str(r["id"]))
+	if line != "":
+		return UiBits.label(line, &"LabelLabel", Pal.FLESH)
 	var prod: Dictionary = r.get("produce", {})
 	if not prod.is_empty():
 		var pr := UiBits.hbox(6)
@@ -226,6 +227,39 @@ func _status(r: Dictionary, acts: Array) -> Control:
 		"chapel":
 			return UiBits.label(tr("UI_SACRIFICE_ROOM"), &"LabelLabel", Pal.FLESH)
 	return UiBits.label(tr("UI_OPEN"), &"LabelLabel", Pal.FLESH)
+
+
+## M6: stan Chóru i Alembiku ze snapshotu (`run.choir`, `run.alembic`); M7: Haki, Piec ("" = inne pomieszczenie).
+func _room_line(id: String) -> String:
+	match id:
+		"hooks":
+			return _hooks_line()
+		"furnace":
+			return _furnace_line()
+		"choir":
+			return _choir_line()
+		"alembic":
+			return _alembic_line()
+	return ""
+
+
+## M7: linia tacy `3 / 4 !` (snapshot `run.trophies`, Q-135; `!` = nieobejrzane specjalne); brak stanu → NOT YET.
+func _tray_line() -> Label:
+	var st := TrophyBits.state()
+	if st.is_empty():
+		return UiBits.label(tr("UI_NOT_YET"), &"LabelLabel", Pal.FLESH_DARK)
+	var t := "%d / %d" % [(st.get("tray", []) as Array).size(), int(st.get("tray_max", 0))]
+	if int(st.get("unseen_special", 0)) > 0:
+		t += " !"
+	return UiBits.label(t, &"LabelLabel", Pal.FLESH)
+
+
+## M7: `1 / 2 · +5%` – powieszone / kupione Haki i suma premii (snapshot `run.trophies`).
+func _hooks_line() -> String:
+	var st := TrophyBits.state()
+	var hung := (st.get("hung", []) as Array).filter(func(x: Variant) -> bool: return x is Dictionary).size()
+	return "%s · %s" % [tr("UI_HOOKS_COUNT_FMT").format({"n": hung, "max": int(st.get("hooks", 0))}),
+		tr("UI_PCT_FMT").format({"pct": TextFmt.fmt(st.get("bonus", 0.0), "pct")})]
 
 
 func _action(acts: Array, id: StringName, key: String, value: String) -> Dictionary:
@@ -411,3 +445,12 @@ func _alembic_line() -> String:
 		ready += 1 if str(c.get("state", "")) == "ready" else 0
 	var t := tr("UI_KETTLES_BUSY_FMT").format({"n": busy, "max": list.size()})
 	return "%s · %s" % [t, tr("UI_READY")] if ready > 0 else t
+
+
+## Piec na mapie: `BURN A TROPHY · +0:15 · CAP` – piasek pierwszego Trofeum po limicie zabójstw (P-050 A, F9);
+## nic do spalenia – liczba z danych.
+func _furnace_line() -> String:
+	var pv := TrophyBits.first_preview(TrophyBits.state())
+	if TrophyBits.has_sand(pv):
+		return tr("UI_FURNACE_SUB_FMT").format({"t": TrophyBits.sand_text(pv).trim_prefix("+")})
+	return TextFmt.desc("UI_FURNACE_SUB_FMT", {"t": ["trophies.burn_sand_s", "mmss"]})

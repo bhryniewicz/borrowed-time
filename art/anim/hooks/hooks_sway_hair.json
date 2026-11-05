@@ -1,0 +1,49 @@
+{
+  "id": "hooks_sway_hair",
+  "character": "hooks",
+  "animation": "sway_hair",
+  "out": "assets/anim/hooks/hooks_sway_hair.png",
+  "fps": 1,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "full",
+  "preview_scale": 6,
+  "title": "Hak · Pukiel",
+  "note": "Powieszone Trofeum (Pukiel) kołysze się: górna 1/3 (zaczep) stoi, dół przesuwa się o 1 px w prawo. 2 kl. · 1 fps, pętla; kadr = sprite trophy_hair + 1 kolumna z prawej (lewy górny róg jak sprite statyczny, ×5). Scena startuje haki od różnych klatek. Ogranicz ruch = klatka 0 (= sprite statyczny).",
+  "frames": [
+    [
+      "....VV.....",
+      "...VffV....",
+      "..VfFffV...",
+      ".VfFfDfV...",
+      ".VfDrrrfV..",
+      "..VfFfDfV..",
+      "..VfFfffV..",
+      "...VfFDfV..",
+      "...VfFffV..",
+      "....VfDfV..",
+      ".....VffV..",
+      "......VfV..",
+      ".......V..."
+    ],
+    [
+      "....VV.....",
+      "...VffV....",
+      "..VfFffV...",
+      ".VfFfDfV...",
+      "..VfDrrrfV.",
+      "...VfFfDfV.",
+      "...VfFfffV.",
+      "....VfFDfV.",
+      "....VfFffV.",
+      ".....VfDfV.",
+      "......VffV.",
+      ".......VfV.",
+      "........V.."
+    ]
+  ]
+}

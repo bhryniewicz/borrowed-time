@@ -1,0 +1,35 @@
+{
+ "id": "icon_special_clockmaker",
+ "out": "assets/sprites/ui/icon_special_clockmaker.png",
+ "note": "znak zawodu Szczególnego (zegarek) – plakietka pod ofiarą, karta Trofeum, miejsce Szczególnego w Chórze; 16×16 ×2 jak ikony grzechów (M7, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".......VV.......",
+   "......VaAV......",
+   ".....VaVVAV.....",
+   ".....VaAAAV.....",
+   ".....VVaAVV.....",
+   "....VFFFFffV....",
+   "...VFBBBBBbfV...",
+   "..VFBBBVBBBbfV..",
+   "..VFBBBVBBBbfV..",
+   "..VFBBBVVVBbfV..",
+   "..VFBBBBBBBbfV..",
+   "..VfBBBBBBbbfV..",
+   "...VfbbbbbbfV...",
+   "....VffffffV....",
+   ".....VVVVVV.....",
+   "................"
+  ]
+ ]
+}

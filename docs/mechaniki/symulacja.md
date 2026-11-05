@@ -16,7 +16,7 @@
 | 4 | Interfejs decyzji | każda decyzja = `GameAPI.decide({id, params})` | `test_game_api.gd` |
 | 5 | Lista akcji | `available_actions()` w pełnym kształcie; `decide` odrzuca resztę (`not_available`) | `test_decide_rejects_unlisted/disabled`, `test_every_enabled_action_succeeds` |
 | 6 | Dziennik zdarzeń | `EventBus.emit` → JSONL (`--log-events`) | `test_event_bus.gd` |
-| 7 | Nadpisywanie | `--override`, `--overrides`, `--override-def` (M1), `DB.balance.override`, `DB.override_def` / `try_override_def` – tylko pamięć | `test_override_in_memory_only` (md5 pliku), `test_override_def.gd` (M1) |
+| 7 | Nadpisywanie | `--override`, `--overrides`, `--override-def` (M1), `DB.balance.override` (pole elementu listy: `a.lista.<indeks|id>.pole` – Q-139 d), `DB.override_def` / `try_override_def` – tylko pamięć | `test_override_in_memory_only` (md5 pliku), `test_override_def.gd` (M1) |
 | 8 | Stan meta z wejścia | `--meta=plik.json` → `Meta.load_from_file` → `load_from_dict` | `test_meta_roundtrip.gd` |
 
 ## 2. Uruchomienie

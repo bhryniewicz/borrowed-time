@@ -1,0 +1,45 @@
+{
+  "id": "hooks_sway_clock_reduced",
+  "character": "hooks",
+  "animation": "sway_clock_reduced",
+  "out": "assets/anim/hooks/hooks_sway_clock_reduced.png",
+  "fps": 1,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "reduced",
+  "preview_scale": 6,
+  "title": "Hak · Zegar (krew ograniczona)",
+  "note": "Powieszone Trofeum (Zegar) kołysze się: górna 1/3 (zaczep) stoi, dół przesuwa się o 1 px w prawo. 2 kl. · 1 fps, pętla; kadr = sprite trophy_clock_reduced + 1 kolumna z prawej (lewy górny róg jak sprite statyczny, ×5). Scena startuje haki od różnych klatek. Ogranicz ruch = klatka 0 (= sprite statyczny). Ten sam ruch co pełna wersja, bez kropli krwi.",
+  "frames": [
+    [
+      "...VVVV....",
+      "..VffffV...",
+      ".VfbBBbfV..",
+      "VfbBVBBbfV.",
+      "VfBBVBBBfV.",
+      "VfBBVVVBfV.",
+      "VfbBBBBbfV.",
+      ".VfbBBbfV..",
+      "..VffffV...",
+      "...VaVV....",
+      "....VV....."
+    ],
+    [
+      "...VVVV....",
+      "..VffffV...",
+      ".VfbBBbfV..",
+      ".VfbBVBBbfV",
+      ".VfBBVBBBfV",
+      ".VfBBVVVBfV",
+      ".VfbBBBBbfV",
+      "..VfbBBbfV.",
+      "...VffffV..",
+      "....VaVV...",
+      ".....VV...."
+    ]
+  ]
+}

@@ -1,3 +1,4 @@
 - [Badanie Części (2026-10-24) – NIEAKTUALNE po pivocie](project_badania_czesci.md) – stary koncept; kanon ma tylko Złom; co odświeżyć w INDEKS
 - [Źródła o grach](reference_zrodla_gier.md) – które wiki działają z WebFetch, które blokują; najlepsze strony per gra
 - [Autor: Barti](user_autor.md) – decyduje, zleca przez Reżysera, chce katalogu w fikcji gry; zapisywać raport wcześnie
+- [Badanie Kopert przed M8 (2026-11-04)](project_badanie_kopert_m8.md) – Q-008: liczyć kubełki Koperta × rzadkość, nie sumę kart; 8 propozycji; otwarte pytania

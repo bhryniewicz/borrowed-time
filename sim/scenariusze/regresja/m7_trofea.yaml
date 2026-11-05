@@ -1,0 +1,49 @@
+# Regresja M7: Trofea (taca 4, Haki 2→5, Piec – od P-050 A (D83) w limicie C3 (`trophies.burn_kill_capped` true), od P-052 B +0:10, Zegar +0:15; Kwarc w C3 – P-051 A, specjalne), rzadcy (Niewinny + 5 Szczególnych, 5%), Naznaczeni
+# (pity – od D83 2% + 1 pp, Lata – licznik bez Progu), Tłum i Sito, Szczególni w Chórze, Różaniec. Boty z polityką `trophies` profili
+# (sim/boty/*.json; proba – pusta: Piec sam), trasa `special`. Konto nowe (baza) i „życie D7”. M7 §11.7.
+nazwa: m7-trofea
+hipoteza: "Trofea, rzadcy, Naznaczeni i Zsyp działają w pętli bota: 0 odrzuceń, pomocnik nie bierze rzadkich, rzadcy ~5%"
+kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
+typ: regresja
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: zycie-d7, hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation, proba, losowy]
+meta: { profil: [nowe, konto-srednie] }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4]
+zycia_na_sesje: 1
+determinizm: true
+metryki: [life_length_s, blood_total, souls_total, loot_per_min, victims_rolled, victims_arrived, victims_processed,
+          trophies_total, trophies_hung, trophies_burnt, trophies_auto_burnt, trophies_by_kind, trophy_choice_n, trophy_choice_share,
+          trophy_auto_burnt_share, trophy_sand_s, trophy_sand_requested_s, trophy_sand_capped_s, trophy_sand_capped_share,
+          trophy_burn_capped_n, trophy_burn_capped_share, kill_bonus_s, kill_bonus_capped, kill_bonus_capped_by_source,
+          kill_bonus_capped_s_by_source, c3_sand_by_source, quartz_sand_s, hooks_end, hooks_bought, hooks_bonus_end, hooks_bonus_avg, hooks_blood_est,
+          rare_victims, rare_victims_total, special_arrived, innocent_arrived, special_killed, special_spared, innocent_killed,
+          innocent_spared, special_kill_vs_spare, innocent_kill_vs_spare, specials_in_choir, choir_special_income, usurer_cap_hits,
+          marked_total, marked_regular, marked_outcome_n, marked_kill_vs_spare, marked_gap_max, years_collected, years_by_source,
+          years_lost_streams, years_from_marked, years_per_min, crowd_level_at_death, sieve_level_at_death, crowd_first_s,
+          sieve_first_s, value_mult_effective, victims_per_min_by_crowd, chute_full_share, helper_took_rare, rosary_used,
+          free_envelopes, trophy_special_scars, scars_per_life, helpers_max, sand_net_rate_60s_flow, sand_net_rate_180s_flow, events_total, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0],
+     opis: "od D83 (Q-140 zrobione: BotBase.helper_step odświeża listę po przypisaniu) – także bot losowy 0"}
+  - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
+  - {nazwa: POMOCNIK WZIĄŁ RZADKIEGO (M7 §2), metryka: helper_took_rare, zakres: [0, 0]}
+  - {nazwa: ŻYCIE D7 POZA 480–900 S, metryka: life_length_s, wariant_zawiera: "konto-srednie,zycie-d7", bot: [krwawy, duszny, pol-na-pol, automation, proba], zakres: [480, 900],
+     opis: "punkt m7-trofea-final (P-051 A + P-052 B, 2026-11-05): proba ~748 [745–760], pol-na-pol ~701, duszny ~647, krwawy ~642, automation ~590 [528–679]; po P-050 A (Piec 20 s w limicie C3, 2026-11-04): proba ~749 [747–763], pol-na-pol ~712, duszny ~677, krwawy ~642 [620–654], automation ~590 [528–679]; D83 (5 s bez limitu): krwawy 825, proba 773; Piec 20 s bez limitu: krwawy 1200, proba 996 – górny próg łapie wyjście Pieca z limitu"}
+  - {nazwa: ŻYCIE 1 POZA 150–330 S (KONTO NOWE), metryka: life_length_s, wariant_zawiera: "meta=nowe,baza", bot: [krwawy, duszny, pol-na-pol, automation, proba], zakres: [150, 330],
+     opis: "punkt m7-trofea-final (2026-11-05): proba ~281 [255–289], pol-na-pol ~236, krwawy ~227, duszny ~207 [181–209], automation ~176 [162–232]; po P-050 A (2026-11-04): proba ~281 [255–289], pol-na-pol ~236, krwawy ~227 [222–239], duszny ~211, automation ~176 [162–232]; D83 5 s: krwawy 259, proba 294; Piec 20 s bez limitu: krwawy 352, proba 429"}
+  - {nazwa: PIEC PONAD LIMIT C3 (P-050 A), metryka: trophy_sand_capped_share, bot: [krwawy, proba], wariant_zawiera: "zycie-d7", zakres: [0.3, 1],
+     opis: "Piec 10 s (P-052 B): krwawy ucina 90–98%, proba 52–59% żądanego piasku (przy 20 s: 94–99% / 73–84%); < 0,3 = Piec wyszedł z limitu (burn_kill_capped false) albo limit urósł"}
+pule:
+  - {nazwa: RZADCY POZA 5% ± 1 PP (BEZ SITA; M7 §11.7), licznik: rare_victims_total, mianownik: victims_rolled,
+     bot: [krwawy, proba, losowy], grupuj: wariant, zakres: [0.04, 0.06], min_mianownik: 300}
+  - {nazwa: NAZNACZENI POZA 6,5–12% ZWYKŁYCH (REGUŁA 2% + 1 PP, D83 / P-043 B), licznik: marked_total,
+     mianownik: marked_regular, grupuj: wariant, wariant_zawiera: "zycie-d7", zakres: [0.065, 0.12], min_mianownik: 500,
+     opis: "rachunek z pity: 2% + 1 pp = 9,08% (test_marked_pity; przed D83 6% + 1 pp = 11,6%); strumień marked zależy tylko od seeda – boty i warianty na tych samych seedach to JEDNA próba (4 seedy), stąd zakres szerszy niż ± 3σ puli"}
+  - {nazwa: AUTO-SPALONE > 50% TROFEÓW (UX; M7 §11.7), licznik: trophies_auto_burnt, mianownik: trophies_total,
+     bot: [krwawy, duszny, pol-na-pol, automation], grupuj: wariant, zakres: [0, 0.5], min_mianownik: 20}
+cele: [life_length_s]

@@ -32,7 +32,7 @@ var _clock := 0.0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = RoomBits.FIELD
-	clip_contents = true
+	clip_contents = false  # M7: portret demona wystaje na ramę (RoomDemon, W2)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(RoomBits.backdrop(&"bg_chapel"))
 	var w := RoomBits.wall(tr("UI_THE_CHAPEL"), tr("UI_CHAPEL_SUB"))
@@ -49,6 +49,7 @@ func _ready() -> void:
 	help.add_child(hl)
 	add_child(help)
 	_badge = RoomBits.badge_run()
+	add_child(RoomDemon.new("UI_DEMON_SAY_CHAPEL"))  # Q-132 a: demon ze stałym miejscem (W2)
 	add_child(_badge)
 	var nav := UiBits.hbox(8)
 	nav.mouse_filter = Control.MOUSE_FILTER_PASS

@@ -1,0 +1,49 @@
+# Regresja M5: Stół kreślarski (schemat tier I wymagany do budowy, tier II/III z celem 30/60, oferta 5:00), 12 Maszyn,
+# Seria, reguły szczególne. Boty z polityką `schematics` profili (sim/boty/*.json). Konto nowe i konto-srednie; wariant
+# „życie D7” (start_sand 400 → 10–13 min na koncie średnim), w którym boty kupują i budują tier II. Q-094, Q-106, Q-109.
+nazwa: m7-p050-bez-izolacji-m5-schematy
+hipoteza: "Stół działa w pętli bota: tier I kupowany na starcie, tier II z celu i z oferty, Złom nie blokuje, bez nieskończonego życia"
+kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
+typ: regresja
+parametry_bota: { trophies: {} }
+# M7 (2026-11-04): izolacja od Trofeów – bot nie zagląda do Hakowni/Zsypu (trophies {}) i Piec daje 0 s (reguła M7: przy
+# 20 s Próba/Tłum dają życie do 20:00 – m7-dekompozycja: bez Pieca życie = punkt m6-ocaleni ± 6%; Piec mierzy m7_trofea / m7-piec)
+# D83 (Piec 5 s, 2026-11-04): izolacja dalej potrzebna – bez niej proba (bez polityki Trofeów, auto-spalanie) +12…+17% życia
+# (m6 życie 1 255 → 294 s, D7 659 → 773 s; ALARM progu 300 s i okna 60 s > 0), reszta botów ≤ +6% – `…-m7-bez-izolacji-m5/m6-*`
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: zycie-d7, hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba]
+meta: { profil: [nowe, konto-srednie] }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5]
+zycia_na_sesje: 1
+determinizm: false
+metryki: [life_length_s, scars_per_life, schematics_bought_per_life, schematic_sand_s, tier2_goal_met, tier2_goal_met_at_s,
+          tier2_bought_buy, tier2_before_720_no_offer, tier2_bought, tier2_first_at_s, tier2_built, tier2_built_at_s,
+          tier3_goal_met, tier3_bought, tier3_built, tier23_sand_s, offers_shown, offer_pick_rate, offer_tier2_share,
+          offer_built_share, offer_family_bias, crystal_to_schematic_ratio, crystals_gained, crystals_unused_at_death,
+          scrap_wait_s, scrap_wait_share, scrap_produced, scrapyard_built_at_s, series_fill_rate, series_wait_avg_s,
+          family_share, tier23_built_by_def, tier23_loot_vs_cost, blood_total, souls_total, sand_net_rate_60s_flow,
+          events_total, actions_rejected, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: PUSTY DZIENNIK ŻYCIA, metryka: events_total, zakres: [1, 1000000]}
+  - {nazwa: ŻYCIE 1 POZA 170–300 S (KONTO NOWE), metryka: life_length_s, wariant_zawiera: "meta=nowe,baza", zakres: [170, 300],
+     opis: "po P-032 (D83, tier I 0 s): krwawy 241–248, duszny 179–186, pol-na-pol 221–235, proba 251–264 (przed: 208/145/155–183/248, próg 120; D7 180–240 tylko logowane)"}
+  - {nazwa: ŻYCIE D7 POZA 480–1200 S, metryka: life_length_s, wariant_zawiera: "konto-srednie,zycie-d7", zakres: [480, 1200]}
+  - {nazwa: BRAK SCHEMATU TIER I (BOT Z MASZYNĄ TIER I), metryka: schematics_bought_per_life, bot: [krwawy, duszny, pol-na-pol],
+     zakres: [1, 20]}
+  - {nazwa: ZŁOM BLOKUJE > 25% ŻYCIA (D14d), metryka: scrap_wait_share, zakres: [0, 0.25], wymagana: false}
+  - {nazwa: SERIA PEŁNA < 50%, metryka: series_fill_rate, zakres: [0.5, 1], wymagana: false,
+     opis: "M5 §11: series_fill_rate < 0,50 = Seria za wolna (gdy bot zbudował Serię)"}
+  - {nazwa: NIESKOŃCZONE ŻYCIE (W TEMPIE), metryka: sand_net_rate_60s_flow, zakres: [-99, -0.001], wymagana: false}
+pule:
+  - {nazwa: TIER II Z CELU NIEOSIĄGALNY (≥ 80% ŻYĆ, ŻYCIE D7), licznik: tier2_built, mianownik: tier2_goal_met,
+     wariant_zawiera: "konto-srednie,zycie-d7", grupuj: wariant, zakres: [0.2, 1], min_mianownik: 5,
+     opis: "KATALOG M5: tier II nieosiągalny w 80% żyć konta średniego = alarm (tu: sztuka stoi / cel spełniony)"}
+  - {nazwa: MARTWE KRYSZTAŁY (> 50% NIEWYKORZYSTANYCH), licznik: crystals_unused_at_death, mianownik: crystals_gained.total,
+     wariant_zawiera: "konto-srednie,zycie-d7", grupuj: wariant, zakres: [0, 0.50], min_mianownik: 5}
+cele: [life_length_s]

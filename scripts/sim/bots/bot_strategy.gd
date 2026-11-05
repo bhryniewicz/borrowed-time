@@ -146,7 +146,11 @@ func _left_to_helper(held: Dictionary, vid: int, machine: int, weight: String) -
 
 func _route_for(weight: String, st: Dictionary) -> Array:
 	var routes: Dictionary = params.get("route", {})
-	var raw: Array = routes.get(weight, routes.get("default", []))
+	# M7: Szczególni (weight `special_<zawód>`) – trasa `special` profilu (rare_policy), potem `default`.
+	var fallback: Array = routes.get("default", [])
+	if weight.begins_with("special_"):
+		fallback = routes.get("special", fallback)
+	var raw: Array = routes.get(weight, fallback)
 	var out: Array = []
 	for fam: Variant in raw:
 		if String(fam) == FLEX:
@@ -295,6 +299,80 @@ func helper_policy() -> Dictionary:
 	if params.get("helpers_patch", null) is Dictionary:
 		pol = pol.duplicate()
 		pol.merge(params["helpers_patch"], true)
+	return pol
+
+
+## M7 (Analityk): rozszerzona polityka Trofeów – gdy `trophies` ma któryś z kluczy niżej, zamiast BotBase.trophy_step:
+## hang_before_s – wieszaj tylko do tej sekundy życia (potem pal; Haki też kupuje tylko do niej); burn_below_sand_s –
+## przy piasku poniżej pal wszystko z tacy (nie wieszaj); hold: true – zwykłe Trofea czekają na tacy (bank czasu,
+## piąte i tak spala się samo) i płoną dopiero poniżej burn_below_sand_s; unhang_below_sand_s – poniżej zdejmij
+## i spal jedno powieszone na krok (piasek = `trophies.burn_sand_s` × `trophies.unhang_burn_mult` z balance.json);
+## specjalne (poza Klepsydrą) pal od razu, chyba że hang_specials: true.
+## Różaniec, Haki (hook_mult), Tłum/Sito (crowd_mult, crowd_min_helpers, sieve_mult) – jak BotBase.
+const TROPHY_EXT_KEYS := ["hang_before_s", "burn_below_sand_s", "unhang_below_sand_s", "hold", "hang_specials"]
+
+
+func trophy_step() -> void:
+	var pol := trophy_policy()
+	var ext := false
+	for k: String in TROPHY_EXT_KEYS:
+		ext = ext or pol.has(k)
+	if not ext:
+		super()
+		return
+	var st := state()
+	var now := float(st.get("seconds", 0.0))
+	var sand := float(st.get("sand_s", 0.0))
+	var picks := legal_of(&"rosary_pick")
+	if not picks.is_empty():
+		var want := str(pol.get("rosary_class", ""))
+		var chosen := _first(picks.filter(func(a: Dictionary) -> bool: return String(a["params"]["class"]) == want))
+		decide(chosen if not chosen.is_empty() else picks[0])
+	var early := now < float(pol.get("hang_before_s", 1.0e9))
+	var low := pol.has("burn_below_sand_s") and sand < float(pol["burn_below_sand_s"])
+	var hook := _first(legal_of(&"buy_hook"))
+	if pol.has("hook_mult") and early and not hook.is_empty() and float(state().get("blood", 0)) \
+			>= float((hook["cost"] as Dictionary).get("blood", 0)) * float(pol["hook_mult"]):
+		decide(hook)
+	var tray: Array = (state().get("trophies", {}) as Dictionary).get("tray", [])
+	for t: Variant in tray:
+		var td := t as Dictionary
+		var tid := int(td.get("id", -1))
+		var special := bool(td.get("special", false))
+		var burn := _first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
+			return int(a["params"]["trophy"]) == tid))
+		if special and not bool(pol.get("hang_specials", false)):
+			_try(burn)
+			continue
+		if bool(pol.get("hang", false)) and early and not low:
+			var hang := _first(legal_of(&"trophy_hang").filter(func(a: Dictionary) -> bool:
+				return int(a["params"]["trophy"]) == tid))
+			if not hang.is_empty():
+				decide(hang)
+				continue
+		if bool(pol.get("hold", false)) and not low:
+			continue
+		_try(burn)
+	if pol.has("unhang_below_sand_s") and float(state().get("sand_s", 0.0)) < float(pol["unhang_below_sand_s"]):
+		_try(_first(legal_of(&"trophy_unhang_burn")))
+	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
+	for pair: Array in [["crowd_mult", &"buy_crowd", "blood"], ["sieve_mult", &"buy_sieve", "souls"]]:
+		if not pol.has(pair[0]):
+			continue
+		if pair[1] == &"buy_crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
+			continue
+		var a := _first(legal_of(pair[1]))
+		if not a.is_empty() and float(state().get(pair[2], 0)) \
+				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
+			decide(a)
+
+
+## M7: `params.trophies_patch` – klucze nakładane na politykę `trophies` (profil albo DEFAULT_TROPHIES BotBase).
+func trophy_policy() -> Dictionary:
+	var pol: Dictionary = super()
+	if params.get("trophies_patch", null) is Dictionary:
+		pol = pol.duplicate()
+		pol.merge(params["trophies_patch"], true)
 	return pol
 
 
