@@ -1,0 +1,44 @@
+{
+ "id": "icon_final_dry_spring",
+ "out": "assets/sprites/ui/shackles/icon_final_dry_spring.png",
+ "note": "Ostatnie Kajdany dry_spring (top tag time) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "......VVVVVVVVVVVV......",
+   ".....VFFFFFFFFFFFFV.....",
+   ".....VffffffffffffV.....",
+   "......VbvvvvvvvvbV......",
+   ".......VbvvvvvvbV.......",
+   "........VbvvvvbV........",
+   ".........VbvvbV.........",
+   ".........VbvvbV.........",
+   "........VbvvbvbV........",
+   ".......VbvvvvbvbV.......",
+   "......VbvvvvvvvvbV......",
+   ".....VFFFFFFFFFFFFV.....",
+   ".....VffffffffffffV.....",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

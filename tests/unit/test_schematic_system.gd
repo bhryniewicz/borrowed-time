@@ -328,7 +328,7 @@ func test_decline_offer() -> void:
 	assert_false(_sch().has_offer())
 	assert_eq(rec.call(&"count", "schematic_offer_declined"), 1)
 	assert_false(GameAPI.decide({"id": "decline_offer"})["ok"], "brak oferty")
-	assert_false(_action(&"reroll_offer", {})["enabled"], "reroll – M9")
+	assert_eq(_action(&"reroll_offer", {})["why_disabled"], SchematicSystem.WHY_NO_OFFER, "reroll bez oferty")
 
 
 func test_known_silhouette_persists_meta() -> void:

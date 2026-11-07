@@ -178,6 +178,25 @@ func test_kill_bonus_cap_15_per_min() -> void:
 	assert_eq(added.size(), 15)
 
 
+## P-059 A / P-063 B: limit C3 to stat modyfikowalny – Suche Zyly ×0.5 (15 → 7,5 s/min), perk/wezel +add do max.
+func test_kill_bonus_cap_stat_mult_and_max() -> void:
+	Run.effects.add_mod(&"kill_bonus_cap_s_per_min", &"mult", 0.5, &"shackle:dry_veins")
+	assert_almost_eq(Hourglass.kill_cap_s(), 7.5, 0.0001)
+	var total := 0.0
+	for i in 20:
+		total += Hourglass.kill_bonus()
+	assert_almost_eq(total, 7.5, 0.0001, "7 × 1 s + reszta 0,5 s, potem limit")
+	Run.effects.remove_source(&"shackle:dry_veins")
+	Run.effects.add_mod(&"kill_bonus_cap_s_per_min", &"add", 100.0, &"node:test")
+	var mx := 0.0
+	for st: Dictionary in DB.stats:
+		if st["id"] == "kill_bonus_cap_s_per_min":
+			mx = float(st["max"])
+	assert_almost_eq(Hourglass.kill_cap_s(), mx, 0.0001, "max ze stats.json")
+	assert_true(DB._validate_effect({"type": "stat_mod", "stat": "kill_bonus_cap_s_per_min", "op": "mult",
+		"value": 0.5}, {"stat_mod": "implemented"}, {"kill_bonus_cap_s_per_min": "add"}).is_empty())
+
+
 func test_kill_bonus_window_slides() -> void:
 	for i in 15:
 		Hourglass.kill_bonus()

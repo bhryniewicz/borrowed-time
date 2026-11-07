@@ -1,0 +1,36 @@
+{
+ "id": "icon_shackle_forged_envelopes",
+ "out": "assets/sprites/ui/shackles/icon_shackle_forged_envelopes.png",
+ "note": "Kajdany forged_envelopes (tag gamble) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "................",
+   "...VVVVVVVVVV...",
+   "..VbBBBBBBBBbV..",
+   "..VbbBBBBBBbfV..",
+   "..VbfbBBBBbffV..",
+   "..VbffbrrbfffV..",
+   "..VbffrrrrfffV..",
+   "..VbfffrrffffV..",
+   "..VffffffffffV..",
+   "...VVVVVVVVVV...",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

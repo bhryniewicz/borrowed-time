@@ -5,7 +5,11 @@ nazwa: m7-trofea
 hipoteza: "Trofea, rzadcy, Naznaczeni i Zsyp działają w pętli bota: 0 odrzuceń, pomocnik nie bierze rzadkich, rzadcy ~5%"
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
-parametry_bota: { envelopes: {} }
+# M9 (2026-11-07): izolacja od Lat – `years: {}` (bot bez Ostatniej Szansy/Daniny/Pieczęci; nakładki domyka) i Próg 100000
+# (Kajdany i Scena nieosiągalne; lata z czasu i Naznaczonych dalej płyną → Blizny 1,0/min + 0,5/rok, D69). Bez izolacji
+# (`…-m9-bez-izolacji`): Ostatnia Szansa +60 s krwawego/dusznego (m2: 189–194 → 261–264 s, okno 60 s > 0), Kajdany w życiu D7.
+nadpisania_stale: {circles.1.threshold: 100000}
+parametry_bota: { envelopes: {}, years: {} }
 # M8 (2026-11-05): izolacja od Kopert – envelopes {} (bot nie kupuje Kopert, nie podpisuje Drobnego Druku; stół domyka). Bez niej krwawy/duszny (DEFAULT_ENVELOPES) i profile z polityką `envelopes` kupują Koperty – wpływ mierzy regresja/m8_koperty (A/B koperty-off vs profil, te same seedy)
 warianty:
   - {_etykieta: baza}
@@ -43,9 +47,9 @@ kontrole:
 pule:
   - {nazwa: RZADCY POZA 5% ± 1 PP (BEZ SITA; M7 §11.7), licznik: rare_victims_total, mianownik: victims_rolled,
      bot: [krwawy, proba, losowy], grupuj: wariant, zakres: [0.04, 0.06], min_mianownik: 300}
-  - {nazwa: NAZNACZENI POZA 6,5–12% ZWYKŁYCH (REGUŁA 2% + 1 PP, D83 / P-043 B), licznik: marked_total,
-     mianownik: marked_regular, grupuj: wariant, wariant_zawiera: "zycie-d7", zakres: [0.065, 0.12], min_mianownik: 500,
-     opis: "rachunek z pity: 2% + 1 pp = 9,08% (test_marked_pity; przed D83 6% + 1 pp = 11,6%); strumień marked zależy tylko od seeda – boty i warianty na tych samych seedach to JEDNA próba (4 seedy), stąd zakres szerszy niż ± 3σ puli"}
+  - {nazwa: NAZNACZENI POZA 3–6% ZWYKŁYCH (REGUŁA 1% + 0,25 PP, P-058 A / D83), licznik: marked_total,
+     mianownik: marked_regular, grupuj: wariant, wariant_zawiera: "zycie-d7", zakres: [0.03, 0.06], min_mianownik: 500,
+     opis: "rachunek z pity: 1% + 0,25 pp = 4,5% (przed P-058: 2% + 1 pp = 9,08%, zakres 6,5–12%); pierwszy przebieg po wdrożeniu 4,33–4,36% (n 1 823 / 3 073); strumień marked zależy tylko od seeda – boty i warianty na tych samych seedach to JEDNA próba (4 seedy)"}
   - {nazwa: AUTO-SPALONE > 50% TROFEÓW (UX; M7 §11.7), licznik: trophies_auto_burnt, mianownik: trophies_total,
      bot: [krwawy, duszny, pol-na-pol, automation], grupuj: wariant, zakres: [0, 0.5], min_mianownik: 20}
 cele: [life_length_s]

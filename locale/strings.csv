@@ -1007,7 +1007,7 @@ CARD_LOOSE_SAND_NAME,LOOSE SAND,SYPKI PIASEK
 CARD_LOOSE_SAND_DESC,−{s} sand.,−{s} piasku.
 CARD_JAMMED_NAME,JAMMED,ZACIĘCIE
 CARD_JAMMED_DESC,A working Machine stops for {s}.,Losowa pracująca Maszyna stoi {s}.
-CARD_USURY_NAME,USURY,LICHWA
+CARD_USURY_NAME,PRICE GOUGE,ZDZIERSTWO
 CARD_USURY_DESC,Your next Envelope costs {pct}% more.,Następna Koperta kosztuje {pct}% więcej.
 CARD_HASTE_NAME,HASTE,POŚPIECH
 CARD_HASTE_DESC,The sand falls {m} faster for {s}.,Piasek sypie się {m} szybciej przez {s}.
@@ -1081,3 +1081,134 @@ CARD_SEIZED_GEARS_NAME,SEIZED GEARS,ZATARTE TRYBY
 CARD_SEIZED_GEARS_DESC,All Machines stop for {s}.,Wszystkie Maszyny stoją {s}.
 CARD_BLED_DRY_NAME,BLED DRY,WYKRWAWIENIE
 CARD_BLED_DRY_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.
+UI_YEARS_THRESHOLD_FMT,YEARS {n} / {max},LATA {n} / {max}
+UI_YEARS_STAGE_TIP_FMT,"{pct}% · {n} YEARS · {count} SHACKLES","{pct}% · {n} LAT · KAJDANY: {count}"
+UI_UNREST_CALM,CALM,SPOKÓJ
+UI_UNREST_WATCHFUL,WATCHFUL,CZUJNOŚĆ
+UI_UNREST_UNEASY,UNEASY,NIEPOKÓJ
+UI_UNREST_WRATHFUL,WRATHFUL,GNIEW
+UI_UNREST_FURIOUS,FURIOUS,FURIA
+UI_SHACKLE_TAG_KILL,KILL,ZABIJANIE
+UI_SHACKLE_TAG_SPARE,SPARE,OSZCZĘDZANIE
+UI_SHACKLE_TAG_GAMBLE,GAMBLE,HAZARD
+UI_SHACKLE_TAG_AUTOMATION,AUTOMATION,AUTOMATYZACJA
+UI_SHACKLE_TAG_TIME,TIME,CZAS
+UI_SHACKLE_TAG_ECONOMY,ECONOMY,EKONOMIA
+UI_SHACKLE_TAG_DEFAULT,ANY STYLE,KAŻDY STYL
+UI_SHACKLE_PICK_TITLE_FMT,THE DEMON IS {stage} · {n} / {max} YEARS,DEMON: {stage} · {n} / {max} LAT
+UI_SHACKLE_PICK_SUB_FMT,PICK ONE SHACKLE · {i} OF {count} · UNTIL DEATH,WYBIERZ KAJDANY · {i} Z {count} · DO ŚMIERCI
+UI_SHACKLE_PICK_SEAL_SUB,YOUR SEAL HOLDS ONE OF THESE · PICK WHICH,TWOJA PIECZĘĆ ZATRZYMA JEDNE · WYBIERZ KTÓRE
+UI_TAKE_THIS_ONE,TAKE THIS ONE,BIORĘ TE
+UI_SEAL_ONE,SEAL THIS ONE,PIECZĘĆ NA TE
+UI_SEAL_HOLDS,SEAL HOLDS · NO SHACKLE,PIECZĘĆ TRZYMA · BEZ KAJDAN
+UI_SHACKLE_YOUR_STYLE,YOUR STYLE,TWÓJ STYL
+UI_SHACKLE_ANY_STYLE,ANY STYLE,DOWOLNY STYL
+UI_SHACKLE_BREAK_FMT,BREAK · {n} YEARS,ZERWIJ · {n} LAT
+UI_SHACKLE_UNBREAKABLE,CANNOT BE BROKEN,NIE DO ZERWANIA
+UI_SHACKLE_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
+UI_SHACKLES_WORN_FMT,SHACKLES {n},KAJDANY {n}
+UI_SCENE_TITLE_FMT,{n} YEARS · THE DEMON CALLS,{n} LAT · DEMON WZYWA
+UI_SCENE_STEP_FMT,{i} / {count} · CLICK · NEXT,{i} / {count} · KLIKNIJ · DALEJ
+UI_SCENE_YEARS_FMT,YEARS {from} > {to},LATA {from} > {to}
+UI_SCENE_FINAL_FMT,LAST SHACKLES · {name},OSTATNIE KAJDANY · {name}
+UI_SCENE_CONTINUE,THE GAME GOES ON,GRA TOCZY SIĘ DALEJ
+UI_END_TITLE,THE DEMON IS FURIOUS,DEMON JEST WŚCIEKŁY
+UI_A_DEAL,A DEAL IS A DEAL,UMOWA TO UMOWA
+UI_NEW_CIRCLE_UNLOCKED,NEW CIRCLE UNLOCKED,NOWY KRĄG ODBLOKOWANY
+UI_CIRCLE_FMT,CIRCLE {n},KRĄG {n}
+UI_CIRCLE_THRESHOLD_FMT,THRESHOLD {n} YEARS,PRÓG {n} LAT
+UI_END_STAT_TIME,TIME THIS LIFE,CZAS TEGO ŻYCIA
+UI_END_STAT_YEARS,YEARS GATHERED,ZEBRANE LATA
+UI_END_STAT_SHACKLES,SHACKLES WORN,NOSZONE KAJDANY
+UI_END_STAT_LIFE,LIFE,ŻYCIE
+UI_END_CREDITS,CREDITS,NAPISY
+UI_END_CREDITS_LINES,"BORROWED TIME · MADE IN GODOT 4\nFONTS · SILKSCREEN · PIXELIFY SANS (OFL)\nTHE DEMON · STILL WAITING","BORROWED TIME · ZROBIONE W GODOT 4\nFONTY · SILKSCREEN · PIXELIFY SANS (OFL)\nDEMON · WCIĄŻ CZEKA"
+UI_CONTINUE_CAPS,CONTINUE,DALEJ
+UI_ARMED,ARMED,UZBROJONA
+UI_LAST_CHANCE_BUY_FMT,{n} YEARS · ONCE A LIFE,{n} LAT · RAZ NA ŻYCIE
+UI_LAST_CHANCE_ARMED_FMT,AT 0:00 · +{t},PRZY 0:00 · +{t}
+UI_LAST_CHANCE_USED,USED THIS LIFE,ZUŻYTA W TYM ŻYCIU
+UI_LAST_CHANCE_NO_YEARS_FMT,NEED {n} YEARS,POTRZEBA {n} LAT
+UI_SEALED,SEALED,ZAPIECZĘTOWANE
+UI_BLOODY_HOUR_FMT,+{n} YEAR · BLOODY HOUR,+{n} ROK · KRWAWA GODZINA
+UI_SHACKLE_BROKEN_FMT,{name} · BROKEN,{name} · ZERWANE
+UI_LAST_CHANCE_FIRED_FMT,LAST CHANCE · +{t},OSTATNIA SZANSA · +{t}
+UI_CIRCLE_AWAITS_FMT,CIRCLE {n} AWAITS,KRĄG {n} CZEKA
+UI_PICK_SHACKLE,PICK THE SHACKLES TO BREAK,WYBIERZ KAJDANY DO ZERWANIA
+UI_SEAL_NEXT,SEAL ON THE NEXT MARK,PIECZĘĆ NA NASTĘPNEJ KRESCE
+UI_YEARS_PRICE_TIP,PAID IN YEARS,PŁATNE LATAMI
+UI_DEAL_PAID,THE DEAL IS PAID,UMOWA SPŁACONA
+WHY_SEALED_ALREADY,SEAL ALREADY SET,PIECZĘĆ JUŻ JEST
+WHY_NO_STAGE,NO SHACKLES LEFT TO SEAL,NIE MA JUŻ CZEGO PIECZĘTOWAĆ
+WHY_IS_FINAL,CANNOT BE BROKEN,NIE DO ZERWANIA
+WHY_NO_SHACKLE,NO SHACKLES,BRAK KAJDAN
+WHY_ARMED,ARMED,UZBROJONA
+WHY_SEAL_REQUIRED,YOUR SEAL MUST HOLD THIS ONE,PIECZĘĆ MUSI ZATRZYMAĆ TE
+WHY_NO_SEAL,NO SEAL,BRAK PIECZĘCI
+WHY_NO_ALARM,ONLY WHEN THE SAND RUNS LOW,TYLKO GDY PIASKU MAŁO
+ACTION_PICK_SHACKLE,TAKE THIS ONE,BIORĘ TE
+ACTION_SEAL_PICK,SEAL THIS ONE,PIECZĘĆ NA TE
+ACTION_CONTINUE_SCENE,CONTINUE,DALEJ
+ACTION_CONTINUE_END,A DEAL IS A DEAL,UMOWA TO UMOWA
+ACTION_USE_LAST_CHANCE,LAST CHANCE,OSTATNIA SZANSA
+ACTION_DEBUG_ADD_YEARS,+25 YEARS (DEBUG),+25 LAT (DEBUG)
+ACTION_DEBUG_SET_CIRCLE,SET CIRCLE (DEBUG),USTAW KRĄG (DEBUG)
+CIRCLE_1_RULE,The demon wants his {threshold} years back. Bring them.,Demon chce swoich {threshold} lat z powrotem. Przynieś je.
+CIRCLE_2_RULE,"The demon grows wary sooner: shackle marks come {stage_shift_pp} pp earlier, at {stage_pcts}% of the Threshold.","Demon szybciej się niepokoi: kreski Kajdan są o {stage_shift_pp} pp wcześniej, przy {stage_pcts}% Progu."
+CIRCLE_3_RULE,"The Threshold is {threshold} years, and the sand keeps falling at the drafting table.","Próg to {threshold} lat, a przy Stole kreślarskim piasek dalej się sypie."
+CIRCLE_4_RULE,The demon's scene takes {scene_pct}% of the Threshold from your years.,Scena Demona zabiera ci {scene_pct}% Progu w latach.
+CIRCLE_5_RULE,Only {shackle_choices} shackle cards to choose from. Only one Pact works.,Tylko {shackle_choices} karty Kajdan do wyboru. Działa tylko jeden Pakt.
+CIRCLE_6_RULE,{marked_cut_pct}% fewer Marked fall. Prices in years are {years_price_pct}% higher.,O {marked_cut_pct}% mniej Naznaczonych spada. Ceny w latach są o {years_price_pct}% wyższe.
+CIRCLE_7_RULE,The demon locks {final_shackles} Final Shackles on you at his scene.,Na Scenie Demona zakłada ci {final_shackles} Ostatnie Kajdany.
+TUT_FIRST_UNREST,Every mark on your years bar costs you a chain. Pick one; it stays until you die.,Każda kreska na pasku lat kosztuje cię łańcuch. Wybierz jeden; zostanie do śmierci.
+TUT_FIRST_SHACKLE_PICKED,Wear it well. Only Break the Shackle at my Counter takes it off.,Noś je z godnością. Zdejmie je tylko Zerwanie Kajdan na mojej Ladzie.
+TUT_FIRST_SEAL,"Sealed. The next time I reach for you, my hand will slip. Once.","Zapieczętowane. Następnym razem, gdy po ciebie sięgnę, ręka mi się omsknie. Raz."
+TUT_FIRST_BREAK,Snap. Your years paid for it. I'll forge another.,Trzask. Zapłaciłeś latami. Wykuję nowe.
+TUT_FIRST_TRIBUTE,Blood for years. A fair trade. For me. The next one costs more.,Krew za lata. Uczciwa wymiana. Dla mnie. Następna kosztuje więcej.
+TUT_FIRST_BLOOD_HOUR,"Look at you, bleeding them in rhythm. Have a year.","Proszę, wykrwawiasz ich do rytmu. Masz rok."
+TUT_FIRST_LAST_CHANCE,Desperate. I like desperate. Your sand is back; your years are mine.,Desperacja. Lubię desperację. Piasek wrócił; lata są moje.
+SHACKLE_HEAVY_SAND_NAME,HEAVY SAND,CIĘŻKI PIASEK
+SHACKLE_HEAVY_SAND_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybciej.
+SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
+SHACKLE_SHORT_FUSE_DESC,The alarm sounds {a} sooner and Last Chance returns {l} less sand.,"Alarm włącza się {a} wcześniej, a Ostatnia Szansa oddaje {l} piasku mniej."
+SHACKLE_USURY_NAME,USURY,LICHWA
+SHACKLE_USURY_DESC,"Envelopes, Counter goods, Machines and schematics cost {v}% more.","Koperty, towary z Lady, Maszyny i schematy kosztują {v}% więcej."
+SHACKLE_YEAR_THIEF_NAME,YEAR THIEF,ZŁODZIEJ LAT
+SHACKLE_YEAR_THIEF_DESC,Every {s} the demon takes back {n} years.,Co {s} demon odbiera ci lata: {n}.
+SHACKLE_DRY_VEINS_NAME,DRY VEINS,WYSCHNIĘTE ŻYŁY
+SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of sand per minute.,Zabójstwa oddają najwyżej {c} s piasku na minutę.
+SHACKLE_DULL_BLADES_NAME,DULL BLADES,TĘPE OSTRZA
+SHACKLE_DULL_BLADES_DESC,Verdict Machines work {v}% longer.,Maszyny Wyroku pracują {v}% dłużej.
+SHACKLE_COLD_CHOIR_NAME,COLD CHOIR,ZIMNY CHÓR
+SHACKLE_COLD_CHOIR_DESC,The Ransom slows the sand by at most {c}%.,Okup spowalnia piasek najwyżej o {c}%.
+SHACKLE_FORGED_ENVELOPES_NAME,FORGED ENVELOPES,FAŁSZYWE KOPERTY
+SHACKLE_FORGED_ENVELOPES_DESC,Every Envelope except Fine Print holds +{n} bad card.,Każda Koperta poza Drobnym Drukiem ma złe karty: +{n}.
+SHACKLE_CROOKED_DIE_NAME,CROOKED DIE,KRZYWA KOŚĆ
+SHACKLE_CROOKED_DIE_DESC,Trials give {v}% less loot.,Próby dają {v}% mniej łupu.
+SHACKLE_RUSTED_GEARS_NAME,RUSTED GEARS,ZARDZEWIAŁE TRYBY
+SHACKLE_RUSTED_GEARS_DESC,The gears rust: time gives {v}% fewer years.,Tryby rdzewieją: czas daje {v}% mniej lat.
+SHACKLE_DEAF_EXECUTIONER_NAME,DEAF EXECUTIONER,GŁUCHY KAT
+SHACKLE_DEAF_EXECUTIONER_DESC,Each Executioner takes {n} Blood upkeep every {s}.,Każdy Kat bierze {n} Krwi utrzymania co {s}.
+SHACKLE_BLIND_CONFESSOR_NAME,BLIND CONFESSOR,ŚLEPY SPOWIEDNIK
+SHACKLE_BLIND_CONFESSOR_DESC,Each Confessor takes {n} of sand upkeep every {s}.,Każdy Spowiednik bierze {n} piasku utrzymania co {s}.
+SHACKLE_CRACKED_HOURGLASS_NAME,CRACKED HOURGLASS,PĘKNIĘTA KLEPSYDRA
+SHACKLE_CRACKED_HOURGLASS_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybciej.
+SHACKLE_SLAUGHTERHOUSE_SHUT_NAME,SLAUGHTERHOUSE SHUT,ZAMKNIĘTA RZEŹNIA
+SHACKLE_SLAUGHTERHOUSE_SHUT_DESC,Verdicts give no Blood and no years.,Wyroki nie dają Krwi ani lat.
+SHACKLE_DEAF_SINNERS_NAME,DEAF SINNERS,GŁUSI GRZESZNICY
+SHACKLE_DEAF_SINNERS_DESC,No Trial survives with a chance above {v}%.,Żadna Próba nie ma szansy przeżycia wyższej niż {v}%.
+SHACKLE_DEMON_FOLDS_NAME,THE DEMON FOLDS,DEMON NIE GRA
+SHACKLE_DEMON_FOLDS_DESC,"No more Envelopes, Fine Print included.","Koniec Kopert, Drobnego Druku też."
+SHACKLE_MUTINY_NAME,MUTINY,BUNT
+SHACKLE_MUTINY_DESC,"Helpers revolt: every {s} each Executioner takes {k} Blood and each Confessor {c} of sand.","Pomocnicy się buntują: co {s} każdy Kat bierze {k} Krwi, a każdy Spowiednik {c} piasku."
+SHACKLE_DRY_WELL_NAME,DRY WELL,WYSCHNIĘTE ŹRÓDŁO
+SHACKLE_DRY_WELL_DESC,No new Marked appear; years already flowing keep coming.,Nowi Naznaczeni się nie pojawiają; trwające raty lat biegną dalej.
+SHACKLE_SAY_1,Already this far? Let me slow you down. Pick a chain.,Już tak daleko? Muszę cię spowolnić. Wybierz łańcuch.
+SHACKLE_SAY_2,You keep climbing. I keep forging. Choose.,Ty się wspinasz. Ja kuję. Wybieraj.
+SHACKLE_SAY_3,Now I am angry. More iron for you.,Teraz jestem zły. Więcej żelaza dla ciebie.
+SHACKLE_SAY_4,So close. So heavy. Wear these to the end.,Tak blisko. Tak ciężko. Noś je do końca.
+DEMON_SCENE_1,All {threshold} of them. Did you really think I'd give them all back?,"Wszystkie {threshold}. Naprawdę myślałeś, że oddam ci wszystkie?"
+DEMON_SCENE_2,I'll keep {cut}. For my trouble.,{cut} zostawię sobie. Za fatygę.
+DEMON_SCENE_3,And so you remember whose years these are…,"A żebyś pamiętał, czyje to lata…"
+DEMON_END_1,A deal's a deal. I hate deals.,Umowa to umowa. Nienawidzę umów.
+DEMON_END_2,Go. The glass runs out eventually anyway.,Idź. Klepsydra i tak kiedyś się przesypie.

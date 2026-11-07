@@ -13,7 +13,7 @@ const EXIT_FILE := 3
 
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
-	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 1,
+	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
 }
 
@@ -93,7 +93,8 @@ func run(args: PackedStringArray) -> int:
 	return EXIT_OK
 
 
-## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.step()
+## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.years_step()
+## (M9: nakladka Lat – Kajdany, Scena, koniec gry; Ostatnia Szansa, Danina, Pieczec) + bot.step()
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
 ## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum/Sito) →
@@ -104,14 +105,20 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
-		var started := GameAPI.decide({"id": "begin_life", "params": {
-			"seed": base_seed + i, "character": _opts["character"], "circle": _opts["circle"]}})
+		# --circle=0 (domyslnie) = Krag z Meta.circle_unlocked (po wygranej – nastepny; Q-166 p. 14).
+		var params := {"seed": base_seed + i, "character": _opts["character"]}
+		if int(_opts["circle"]) > 0:
+			params["circle"] = _opts["circle"]
+		var started := GameAPI.decide({"id": "begin_life", "params": params})
 		if not bool(started.get("ok", false)):
 			printerr("headless_runner: begin_life odrzucone: %s" % started)
 			return {"ok": false}
 		var step := DB.balance.s_to_ticks(STEP_S)
 		while Run.is_alive:
 			GameAPI.advance(maxi(1, step))
+			# M9: nakladka Lat (Kajdany, Scena, koniec gry) pauzuje gre – bot domyka ja przed innymi krokami.
+			if Run.is_alive:
+				bot.years_step()
 			if Run.is_alive:
 				bot.step()
 			if Run.is_alive:

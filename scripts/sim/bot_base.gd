@@ -16,6 +16,13 @@ var allow_screens: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
 var perk_priority: Array = []
+## true = available_actions() i Run.snapshot() liczone raz na stan (klucz: tick, zycie, is_alive, EventBus.emitted)
+## – te same wyniki co bez pamieci (test JSONL), ok. 10x szybsze kroki bota (runner, tests/sim). Ustaw false, gdy
+## kod zmienia Run/Meta wprost (bez zdarzenia) miedzy krokami bota w tym samym ticku.
+var cache_reads: bool = true
+var _cache_key: Array = []
+var _cache_actions: Array[Dictionary] = []
+var _cache_state: Dictionary = {}
 ## M4: polityka Lady/Zaplecza/krysztalow (economy_step) – `params.economy` profilu bota strategii (Analityk),
 ## a gdy go brak – DEFAULT_ECONOMY[bot_name]. Pusta = bot nie uzywa Lady (bot random wybiera akcje sam).
 ## Klucze: discount_below_sand_s + discount_blood_mult (Upust, gdy piasek < prog i Krew >= cena × mult – M4 §7 p. 12),
@@ -105,6 +112,28 @@ const DEFAULT_ENVELOPES := {
 }
 
 
+## M9: polityka Lat (years_step) – `params.years` profilu bota strategii (Analityk), a gdy go brak –
+## DEFAULT_YEARS[bot_name]. ZAWSZE (takze przy pustej polityce) bot domyka nakladke Lat, bo pauzuje gre: wybor Kajdan
+## (pick_shackle – karta z tagiem najwczesniej na liscie prefer_tags, remis – pierwsza; domyslnie DEFAULT_PREFER_TAGS),
+## seal_pick (gdy wymagany albo seal_first: true), continue_scene, continue_end. Klucze: last_chance (true = przycisk
+## przy alarmie, gdy stac), tribute_mult (Danina, gdy Krew >= cena × mult), seal_from_stage (Pieczec, gdy najblizszy
+## niezaliczony etap >= n, 1–4), break_tags: [tag] (Zerwanie noszonych Kajdan tych tagow, gdy stac),
+## years_reserve (tyle lat zostaje po wydatku na Pieczec/Zerwanie/reroll).
+## Q-179 (M9): break_ids: [shackle] (Zerwanie po id, przed break_tags), reroll_offer_max: n (reroll oferty demona
+## na Stole za Lata – reroll_offer – najwyzej n razy na zycie, gdy oferta nie ma karty z pierwszej rodziny
+## schematics.offer, a po rerollu zostaja lata na rezerwe; w schematic_step przed wyborem karty), key_year: true
+## (use_key {target: year} – Klucz na +1 rok, gdy zaden cel z economy.keys nie jest dostepny).
+## greedy (chciwy – kamien M9 §7 p. 10): wydaje lata na Pieczecie i reroll ofert, nic nie odklada (ROBOCZE).
+const DEFAULT_YEARS := {
+	"bloody": {"last_chance": true, "tribute_mult": 2, "seal_from_stage": 3, "years_reserve": 12},
+	"soulful": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
+	"greedy": {"last_chance": true, "tribute_mult": 2, "seal_from_stage": 1, "years_reserve": 0,
+		"reroll_offer_max": 3, "key_year": true},
+}
+## Kolejnosc tagow przy wyborze Kajdan, gdy polityka nie podaje prefer_tags (ROBOCZE – ogolne bola najmniej).
+const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble", "kill"]
+
+
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
@@ -121,7 +150,7 @@ func step() -> void:
 
 ## Legalne akcje (enabled) z GameAPI; bez kind "debug" (chyba ze allow_debug) i "screen" (chyba ze allow_screens).
 func legal() -> Array[Dictionary]:
-	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN))
 
@@ -133,7 +162,30 @@ func legal_of(id: StringName) -> Array[Dictionary]:
 
 ## Stan zycia w typach JSON (Run.snapshot(): Maszyny, pierscienie, Passa, waluty…) – bez listy akcji.
 func state() -> Dictionary:
-	return Run.snapshot()
+	if not cache_reads:
+		return Run.snapshot()
+	_check_cache()
+	if _cache_state.is_empty():
+		_cache_state = Run.snapshot()
+	return _cache_state
+
+
+## GameAPI.available_actions() (z pamiecia podreczna przy cache_reads). Wynik tylko do odczytu.
+func all_actions() -> Array[Dictionary]:
+	if not cache_reads:
+		return GameAPI.available_actions()
+	_check_cache()
+	if _cache_actions.is_empty():
+		_cache_actions = GameAPI.available_actions()
+	return _cache_actions
+
+
+func _check_cache() -> void:
+	var key := [Run.tick_count, Run.life_index, Run.is_alive, EventBus.emitted]
+	if key != _cache_key:
+		_cache_key = key
+		_cache_actions = []
+		_cache_state = {}
 
 
 ## M3: runner wola po life_settled, przed begin_life. Domyslnie: kupuje perki wg perk_priority_list().
@@ -190,6 +242,7 @@ func schematic_step() -> void:
 	var pol := schematic_policy()
 	if pol.is_empty():
 		return
+	_reroll_offer(pol.get("offer", []))
 	var picks := legal_of(&"pick_offer")
 	if not picks.is_empty():
 		var chosen: Dictionary = {}
@@ -209,7 +262,7 @@ func schematic_step() -> void:
 	for id: Variant in pol.get("buy", []):
 		# Q-164 (jak Q-140): akcja schematu od nowa przed kazda decyzja – po zakupie (takze przez krysztal)
 		# enabled/why_disabled pozostalych schematow moga sie zmienic (waluty, krysztal).
-		var a := _first(GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+		var a := _first(all_actions().filter(func(x: Dictionary) -> bool:
 			return x["id"] == &"buy_schematic" and String(x["params"]["schematic"]) == String(id)))
 		if a.is_empty():
 			continue
@@ -255,7 +308,7 @@ func _build_from(pol: Dictionary) -> void:
 	for id: Variant in pol.get("build", []):
 		if have.has(String(id)):
 			continue
-		var a := _first(GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+		var a := _first(all_actions().filter(func(x: Dictionary) -> bool:
 			return x["id"] == &"build_machine" and String(x["params"]["machine"]) == String(id)))
 		if a.is_empty():
 			continue
@@ -454,6 +507,116 @@ func envelope_step() -> void:
 				return
 
 
+## M9: jeden krok Lat (runner wola go PIERWSZY po advance – nakladka Lat pauzuje gre i blokuje inne akcje):
+## domkniecie nakladek (Kajdany, Scena, koniec gry), potem Ostatnia Szansa, Danina, Pieczec, Zerwanie wg polityki.
+func years_step() -> void:
+	var pol := years_policy()
+	for guard in 16:
+		if not Run.is_alive or not _overlay_step(pol):
+			break
+	if not Run.is_alive or pol.is_empty():
+		return
+	var ys: Dictionary = state().get("years_state", {})
+	if bool(pol.get("last_chance", false)):
+		_try(_first(legal_of(&"use_last_chance")))
+	if pol.has("tribute_mult"):
+		var a := _counter_action("tribute")
+		if not a.is_empty() and float(state().get("blood", 0)) >= float(a["cost"].get("blood", 0)) \
+				* float(pol["tribute_mult"]):
+			decide(a)
+	var reserve := float(pol.get("years_reserve", 0.0))
+	if pol.has("seal_from_stage") and not bool(ys.get("seal_armed", false)):
+		var next := int(ys.get("stage", 0)) + 1
+		var sa := _counter_action("seal")
+		if next >= int(pol["seal_from_stage"]) and not sa.is_empty() \
+				and float(state().get("years", 0.0)) >= float(sa["cost"].get("years", 0)) + reserve:
+			decide(sa)
+	# Q-179: Zerwanie po id (break_ids), potem po tagu (break_tags).
+	for sid: Variant in pol.get("break_ids", []):
+		_try_break(str(sid), reserve)
+	for t: Variant in pol.get("break_tags", []):
+		for w: Variant in (state().get("years_state", {}) as Dictionary).get("shackles", []):
+			if w is Dictionary and str(w.get("tag", "")) == str(t) and bool(w.get("breakable", false)):
+				_try_break(str(w.get("shackle", "")), reserve)
+	# Q-179: Klucz na rok – tylko gdy zaden cel z economy.keys nie jest dostepny (Zaplecze ma pierwszenstwo).
+	if bool(pol.get("key_year", false)):
+		for guard in 8:
+			var keys := legal_of(&"use_key")
+			var pref: Array = economy().get("keys", [])
+			if keys.any(func(k: Dictionary) -> bool: return pref.has(String(k["params"]["target"]))):
+				break
+			var ky := _first(keys.filter(func(k: Dictionary) -> bool: return String(k["params"]["target"]) == "year"))
+			if ky.is_empty() or not bool(decide(ky).get("ok", false)):
+				break
+
+
+## Zerwanie noszonych Kajdan `shackle` na Ladzie, gdy akcja legalna i zostaje `reserve` lat.
+func _try_break(shackle_id: String, reserve: float) -> void:
+	for b in legal_of(&"buy_counter"):
+		if str(b["params"].get("item", "")) == "break_shackle" and str(b["params"].get("shackle", "")) == shackle_id \
+				and float(state().get("years", 0.0)) >= float(b["cost"].get("years", 0)) + reserve:
+			decide(b)
+			return
+
+
+## Q-179: reroll oferty demona za Lata (reroll_offer_max z polityki Lat), gdy oferta nie ma karty z pierwszej
+## rodziny `offer` polityki Stolu. Liczba rerolli w zyciu z preview akcji (gra liczy sama).
+func _reroll_offer(offer_pref: Array) -> void:
+	var pol := years_policy()
+	var max_n := int(pol.get("reroll_offer_max", 0))
+	if max_n <= 0 or offer_pref.is_empty():
+		return
+	var reserve := float(pol.get("years_reserve", 0.0))
+	for guard in max_n:
+		var picks := legal_of(&"pick_offer")
+		if picks.is_empty() or picks.any(func(a: Dictionary) -> bool:
+				return String(a["preview"].get("family", "")) == String(offer_pref[0])):
+			return
+		var rr := _first(legal_of(&"reroll_offer"))
+		if rr.is_empty() or int(rr.get("preview", {}).get("rerolls", 0)) >= max_n \
+				or float(state().get("years", 0.0)) < float(rr["cost"].get("years", 0)) + reserve:
+			return
+		if not bool(decide(rr).get("ok", false)):
+			return
+
+
+func years_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("years", null) is Dictionary:
+		return (p as Dictionary)["years"]
+	return DEFAULT_YEARS.get(String(bot_name), {})
+
+
+## Jeden ruch w nakladce Lat (false = brak nakladki).
+func _overlay_step(pol: Dictionary) -> bool:
+	var ov := String(GameAPI.overlay())
+	match ov:
+		"shackles":
+			var seals := legal_of(&"seal_pick")
+			if not seals.is_empty() and (legal_of(&"pick_shackle").is_empty() or bool(pol.get("seal_first", false))):
+				decide(seals[0])
+				return true
+			var picks := legal_of(&"pick_shackle")
+			if picks.is_empty():
+				return false
+			var order: Array = pol.get("prefer_tags", DEFAULT_PREFER_TAGS)
+			var best: Dictionary = picks[0]
+			var best_i := order.size()
+			for a in picks:
+				var i := order.find(str((a.get("preview", {}) as Dictionary).get("tag", "")))
+				if i >= 0 and i < best_i:
+					best_i = i
+					best = a
+			decide(best)
+		"demon_scene":
+			_try(_first(legal_of(&"continue_scene")))
+		"game_end":
+			_try(_first(legal_of(&"continue_end")))
+		_:
+			return false
+	return true
+
+
 func envelope_policy() -> Dictionary:
 	var p: Variant = get(&"params")
 	if p is Dictionary and (p as Dictionary).get("envelopes", null) is Dictionary:
@@ -623,7 +786,7 @@ func buy_perks(priority: Array) -> Array:
 
 
 func _buy_action(perk: String) -> Dictionary:
-	for a in GameAPI.available_actions():
+	for a in all_actions():
 		if a["id"] == &"buy_perk" and String(a["params"].get("perk", "")) == perk:
 			return a
 	return {}

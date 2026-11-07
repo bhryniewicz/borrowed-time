@@ -13701,6 +13701,1108 @@
       "source": "art/src/chip_hands.json",
       "note": "Łagodne Ręce – domyślny żeton `chip_<id karty>`; tymczasowo grafika `chip_hands` – DO NARYSOWANIA (Q-159 b)",
       "alias_of": "chip_hands"
+    },
+    {
+      "id": "icon_shackle_blind_confessor",
+      "file": "assets/sprites/ui/shackles/icon_shackle_blind_confessor.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_blind_confessor.json",
+      "note": "Kajdany blind_confessor (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_cold_choir",
+      "file": "assets/sprites/ui/shackles/icon_shackle_cold_choir.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_cold_choir.json",
+      "note": "Kajdany cold_choir (tag spare) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_crooked_die",
+      "file": "assets/sprites/ui/shackles/icon_shackle_crooked_die.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_crooked_die.json",
+      "note": "Kajdany crooked_die (tag gamble) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_deaf_executioner",
+      "file": "assets/sprites/ui/shackles/icon_shackle_deaf_executioner.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_deaf_executioner.json",
+      "note": "Kajdany deaf_executioner (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_dry_veins",
+      "file": "assets/sprites/ui/shackles/icon_shackle_dry_veins.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_dry_veins.json",
+      "note": "Kajdany dry_veins (tag kill) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_dull_blades",
+      "file": "assets/sprites/ui/shackles/icon_shackle_dull_blades.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_dull_blades.json",
+      "note": "Kajdany dull_blades (tag kill) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_forged_envelopes",
+      "file": "assets/sprites/ui/shackles/icon_shackle_forged_envelopes.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_forged_envelopes.json",
+      "note": "Kajdany forged_envelopes (tag gamble) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_heavy_sand",
+      "file": "assets/sprites/ui/shackles/icon_shackle_heavy_sand.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_heavy_sand.json",
+      "note": "Kajdany heavy_sand (tag time) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_rusted_gears",
+      "file": "assets/sprites/ui/shackles/icon_shackle_rusted_gears.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_rusted_gears.json",
+      "note": "Kajdany rusted_gears (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_short_fuse",
+      "file": "assets/sprites/ui/shackles/icon_shackle_short_fuse.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_short_fuse.json",
+      "note": "Kajdany short_fuse (tag time) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_usury",
+      "file": "assets/sprites/ui/shackles/icon_shackle_usury.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_usury.json",
+      "note": "Kajdany usury (tag economy) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_shackle_year_thief",
+      "file": "assets/sprites/ui/shackles/icon_shackle_year_thief.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_shackle_year_thief.json",
+      "note": "Kajdany year_thief (tag economy) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)"
+    },
+    {
+      "id": "icon_final_cracked_glass",
+      "file": "assets/sprites/ui/shackles/icon_final_cracked_glass.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_cracked_glass.json",
+      "note": "Ostatnie Kajdany cracked_glass (top tag default) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_final_deaf_sinners",
+      "file": "assets/sprites/ui/shackles/icon_final_deaf_sinners.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_deaf_sinners.json",
+      "note": "Ostatnie Kajdany deaf_sinners (top tag spare) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_final_dry_spring",
+      "file": "assets/sprites/ui/shackles/icon_final_dry_spring.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_dry_spring.json",
+      "note": "Ostatnie Kajdany dry_spring (top tag time) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_final_house_closed",
+      "file": "assets/sprites/ui/shackles/icon_final_house_closed.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_house_closed.json",
+      "note": "Ostatnie Kajdany house_closed (top tag gamble) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_final_mutiny",
+      "file": "assets/sprites/ui/shackles/icon_final_mutiny.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_mutiny.json",
+      "note": "Ostatnie Kajdany mutiny (top tag automation) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_final_slaughterhouse_shut",
+      "file": "assets/sprites/ui/shackles/icon_final_slaughterhouse_shut.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_final_slaughterhouse_shut.json",
+      "note": "Ostatnie Kajdany slaughterhouse_shut (top tag kill) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)"
+    },
+    {
+      "id": "icon_unrest_0",
+      "file": "assets/sprites/ui/shackles/icon_unrest_0.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_unrest_0.json",
+      "note": "Niepokój Demona etap 0 (calm) – oko demona 16×16 ×2 (M9)"
+    },
+    {
+      "id": "icon_unrest_1",
+      "file": "assets/sprites/ui/shackles/icon_unrest_1.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_unrest_1.json",
+      "note": "Niepokój Demona etap 1 (watchful) – oko demona 16×16 ×2 (M9)"
+    },
+    {
+      "id": "icon_unrest_2",
+      "file": "assets/sprites/ui/shackles/icon_unrest_2.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_unrest_2.json",
+      "note": "Niepokój Demona etap 2 (uneasy) – oko demona 16×16 ×2 (M9)"
+    },
+    {
+      "id": "icon_unrest_3",
+      "file": "assets/sprites/ui/shackles/icon_unrest_3.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_unrest_3.json",
+      "note": "Niepokój Demona etap 3 (wrathful) – oko demona 16×16 ×2 (M9)"
+    },
+    {
+      "id": "icon_unrest_4",
+      "file": "assets/sprites/ui/shackles/icon_unrest_4.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_unrest_4.json",
+      "note": "Niepokój Demona etap 4 (furious) – oko demona 16×16 ×2 (M9)"
+    },
+    {
+      "id": "icon_circle",
+      "file": "assets/sprites/ui/shackles/icon_circle.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_circle.json",
+      "note": "Krąg – lej schodkami 24×24 (×4 na ekranie NEW CIRCLE UNLOCKED); numer Kręgu pisze UI (M9)"
+    },
+    {
+      "id": "shackle_card_frame",
+      "file": "assets/sprites/cards/shackle_card_frame.png",
+      "size": [
+        120,
+        172
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Koperty i karty",
+      "status": "placeholder",
+      "source": "art/src/shackle_card_frame.json",
+      "note": "Karta Kajdan 120×172 ×2 = 240×344 (wzór Karty Losu): ramka `blood`, okno ilustracji 108×72 w (6,6) (M9)"
+    },
+    {
+      "id": "demon_counter_angry",
+      "file": "assets/sprites/characters/demon_counter_angry.png",
+      "size": [
+        74,
+        80
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/demon_counter_angry.json",
+      "note": "Demon zdenerwowany (D11) z demon_counter_centre: brwi w dół, oczy `alarm`, zaciśnięte zęby; 74×80 ×4 (M9)"
+    },
+    {
+      "id": "demon_portrait_angry",
+      "file": "assets/sprites/characters/demon_portrait_angry.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/demon_portrait_angry.json",
+      "note": "Awatar demona zdenerwowanego 20×20 (dolny pasek, koniec gry) (M9)"
+    },
+    {
+      "id": "game_end_bg",
+      "file": "assets/sprites/life_summary/life_summary_bg.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/scar_tree/gen_scar_tree.py",
+      "alias_of": "life_summary_bg",
+      "note": "M9: tło końca gry i NEW CIRCLE UNLOCKED = tło Końca życia (wzór 03_ekrany §18 „w stylu Końca życia”); własne tło – DO NARYSOWANIA"
+    },
+    {
+      "id": "shackle_lock_heavy_sand",
+      "file": "assets/anim/shackle_lock/shackle_lock_heavy_sand.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "heavy_sand"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_heavy_sand.json"
+    },
+    {
+      "id": "shackle_lock_short_fuse",
+      "file": "assets/anim/shackle_lock/shackle_lock_short_fuse.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "short_fuse"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_short_fuse.json"
+    },
+    {
+      "id": "shackle_lock_usury",
+      "file": "assets/anim/shackle_lock/shackle_lock_usury.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "usury"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_usury.json"
+    },
+    {
+      "id": "shackle_lock_year_thief",
+      "file": "assets/anim/shackle_lock/shackle_lock_year_thief.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "year_thief"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_year_thief.json"
+    },
+    {
+      "id": "shackle_lock_dry_veins",
+      "file": "assets/anim/shackle_lock/shackle_lock_dry_veins.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "dry_veins"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_dry_veins.json"
+    },
+    {
+      "id": "shackle_lock_dull_blades",
+      "file": "assets/anim/shackle_lock/shackle_lock_dull_blades.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "dull_blades"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_dull_blades.json"
+    },
+    {
+      "id": "shackle_lock_cold_choir",
+      "file": "assets/anim/shackle_lock/shackle_lock_cold_choir.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "cold_choir"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_cold_choir.json"
+    },
+    {
+      "id": "shackle_lock_forged_envelopes",
+      "file": "assets/anim/shackle_lock/shackle_lock_forged_envelopes.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "forged_envelopes"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_forged_envelopes.json"
+    },
+    {
+      "id": "shackle_lock_crooked_die",
+      "file": "assets/anim/shackle_lock/shackle_lock_crooked_die.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "crooked_die"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_crooked_die.json"
+    },
+    {
+      "id": "shackle_lock_rusted_gears",
+      "file": "assets/anim/shackle_lock/shackle_lock_rusted_gears.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "rusted_gears"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_rusted_gears.json"
+    },
+    {
+      "id": "shackle_lock_deaf_executioner",
+      "file": "assets/anim/shackle_lock/shackle_lock_deaf_executioner.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "deaf_executioner"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_deaf_executioner.json"
+    },
+    {
+      "id": "shackle_lock_blind_confessor",
+      "file": "assets/anim/shackle_lock/shackle_lock_blind_confessor.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "blind_confessor"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_blind_confessor.json"
+    },
+    {
+      "id": "shackle_lock_final_cracked_glass",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_cracked_glass.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_cracked_glass"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_cracked_glass.json"
+    },
+    {
+      "id": "shackle_lock_final_slaughterhouse_shut",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_slaughterhouse_shut.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_slaughterhouse_shut"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_slaughterhouse_shut.json"
+    },
+    {
+      "id": "shackle_lock_final_deaf_sinners",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_deaf_sinners.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_deaf_sinners"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_deaf_sinners.json"
+    },
+    {
+      "id": "shackle_lock_final_house_closed",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_house_closed.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_house_closed"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_house_closed.json"
+    },
+    {
+      "id": "shackle_lock_final_mutiny",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_mutiny.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_mutiny"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_mutiny.json"
+    },
+    {
+      "id": "shackle_lock_final_dry_spring",
+      "file": "assets/anim/shackle_lock/shackle_lock_final_dry_spring.png",
+      "category": "Animacje",
+      "size": [
+        28,
+        28
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        4
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/shackle_lock/shackle_lock.tres",
+      "animations": [
+        "final_dry_spring"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/shackle_lock/shackle_lock_final_dry_spring.json"
+    },
+    {
+      "id": "years_tick",
+      "file": "assets/anim/years/years_tick.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 1,
+      "gore": "none",
+      "spriteframes": "assets/anim/years/years.tres",
+      "animations": [
+        "tick"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/years/years_tick.json"
+    },
+    {
+      "id": "years_bloody_hour",
+      "file": "assets/anim/years/years_bloody_hour.png",
+      "category": "Animacje",
+      "size": [
+        14,
+        18
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        1,
+        2,
+        2,
+        4
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/years/years.tres",
+      "animations": [
+        "bloody_hour"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/years/years_bloody_hour.json"
+    },
+    {
+      "id": "years_sand_to_demon",
+      "file": "assets/anim/years/years_sand_to_demon.png",
+      "category": "Animacje",
+      "size": [
+        32,
+        16
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 7,
+      "gore": "none",
+      "spriteframes": "assets/anim/years/years.tres",
+      "animations": [
+        "sand_to_demon"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/years/years_sand_to_demon.json"
+    },
+    {
+      "id": "unrest_to_1",
+      "file": "assets/anim/unrest/unrest_to_1.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        1,
+        4
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/unrest/unrest.tres",
+      "animations": [
+        "to_1"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/unrest/unrest_to_1.json"
+    },
+    {
+      "id": "unrest_to_2",
+      "file": "assets/anim/unrest/unrest_to_2.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        5
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/unrest/unrest.tres",
+      "animations": [
+        "to_2"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/unrest/unrest_to_2.json"
+    },
+    {
+      "id": "unrest_to_3",
+      "file": "assets/anim/unrest/unrest_to_3.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        5
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/unrest/unrest.tres",
+      "animations": [
+        "to_3"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/unrest/unrest_to_3.json"
+    },
+    {
+      "id": "unrest_to_4",
+      "file": "assets/anim/unrest/unrest_to_4.png",
+      "category": "Animacje",
+      "size": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "durations": [
+        3,
+        1,
+        5
+      ],
+      "hit_frame": 2,
+      "gore": "none",
+      "spriteframes": "assets/anim/unrest/unrest.tres",
+      "animations": [
+        "to_4"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/unrest/unrest_to_4.json"
+    },
+    {
+      "id": "demon_counter_talk",
+      "file": "assets/anim/demon_counter/demon_counter_talk.png",
+      "category": "Animacje",
+      "size": [
+        74,
+        81
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "talk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_counter/demon_counter_talk.json"
+    },
+    {
+      "id": "demon_counter_angry_talk",
+      "file": "assets/anim/demon_counter/demon_counter_angry_talk.png",
+      "category": "Animacje",
+      "size": [
+        74,
+        81
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "angry_talk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_counter/demon_counter_angry_talk.json"
+    },
+    {
+      "id": "demon_avatar_angry_talk",
+      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk.png",
+      "category": "Animacje",
+      "size": [
+        20,
+        20
+      ],
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
+      "animations": [
+        "angry_talk"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/demon_avatar/demon_avatar_angry_talk.json"
     }
   ]
 }

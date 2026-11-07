@@ -536,6 +536,61 @@
       "match": {
         "rarity": 7
       }
+    },
+    {
+      "flag": "FIRST_UNREST",
+      "key": "TUT_FIRST_UNREST",
+      "event": "unrest_stage",
+      "delay_s": 0,
+      "milestone": "M9",
+      "match": {
+        "stage": "1"
+      }
+    },
+    {
+      "flag": "FIRST_SHACKLE_PICKED",
+      "key": "TUT_FIRST_SHACKLE_PICKED",
+      "event": "shackle_picked",
+      "delay_s": 0,
+      "milestone": "M9"
+    },
+    {
+      "flag": "FIRST_SEAL",
+      "key": "TUT_FIRST_SEAL",
+      "event": "seal_armed",
+      "delay_s": 0,
+      "milestone": "M9"
+    },
+    {
+      "flag": "FIRST_BREAK",
+      "key": "TUT_FIRST_BREAK",
+      "event": "shackle_broken",
+      "delay_s": 0,
+      "milestone": "M9"
+    },
+    {
+      "flag": "FIRST_TRIBUTE",
+      "key": "TUT_FIRST_TRIBUTE",
+      "event": "counter_bought",
+      "delay_s": 0,
+      "milestone": "M9",
+      "match": {
+        "item": "tribute"
+      }
+    },
+    {
+      "flag": "FIRST_BLOOD_HOUR",
+      "key": "TUT_FIRST_BLOOD_HOUR",
+      "event": "bloody_hour",
+      "delay_s": 1,
+      "milestone": "M9"
+    },
+    {
+      "flag": "FIRST_LAST_CHANCE",
+      "key": "TUT_FIRST_LAST_CHANCE",
+      "event": "last_chance_used",
+      "delay_s": 1,
+      "milestone": "M9"
     }
   ]
 }

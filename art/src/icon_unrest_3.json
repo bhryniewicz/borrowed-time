@@ -1,0 +1,33 @@
+{
+ "id": "icon_unrest_3",
+ "out": "assets/sprites/ui/shackles/icon_unrest_3.png",
+ "note": "Niepokój Demona etap 3 (wrathful) – oko demona 16×16 ×2 (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "...VV......VV...",
+   "..VDDVVVVVVDDV..",
+   "..VVDDffffDDVV..",
+   ".VffbbbbbbbbffV.",
+   "VfbbbbrrrrbbbbfV",
+   "VfbbbbrVVrbbbbfV",
+   ".VfbbbbrrbbbbfV.",
+   "..VVDDDDDDDDVV..",
+   "....VVVVVVVV....",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

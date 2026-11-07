@@ -1,0 +1,36 @@
+{
+ "id": "icon_shackle_deaf_executioner",
+ "out": "assets/sprites/ui/shackles/icon_shackle_deaf_executioner.png",
+ "note": "Kajdany deaf_executioner (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "......VVVV......",
+   ".....VDDDDV.....",
+   "....VDrrrrDV....",
+   "...VDrrrrrrDV...",
+   "...VDrVrrVrDV...",
+   "...VDrRrrRrDV...",
+   "...VDrrrrrrDV...",
+   "...VDDrrrrDDV...",
+   "..VDDDDDDDDDDV..",
+   "...VVVVVVVVVV...",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

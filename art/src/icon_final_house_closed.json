@@ -1,0 +1,46 @@
+{
+ "id": "icon_final_house_closed",
+ "out": "assets/sprites/ui/shackles/icon_final_house_closed.png",
+ "note": "Ostatnie Kajdany house_closed (top tag gamble) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "........................",
+   "....VVVVVVVVVVVVVVVV....",
+   "...VbBBBBBBBBBBBBBBbV...",
+   "...VbbBBBBBBBBBBBBbfV...",
+   "...VbfbBBBBBBBBBBbffV...",
+   "...VaaaaaaaaaaaaaaaaV...",
+   "...VAfAAAAAAAAAAAAfAV...",
+   "...VbffffbBrrBbffffV....",
+   "...VbfffffrrrrfffffV....",
+   "...VbffffffrrffffffV....",
+   "...VffffffffffffffffV...",
+   "....VVVVVVVVVVVVVVVV....",
+   "........................",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

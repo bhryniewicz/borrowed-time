@@ -16,7 +16,7 @@ const ROW_GAP := 28
 const DEMON_SCALE := 10
 ## id wiersza → ikona (premie spoza listy: ikona Blizny)
 const ROW_ICON := {
-	"minutes": [&"ui_hourglass_small", 4], "years": [&"ui_hourglass_small", 4], "found": [&"icon_scar", 4],
+	"minutes": [&"ui_hourglass_small", 4], "years": [&"icon_years", 3], "found": [&"icon_scar", 4],
 	"first_survivor": [&"icon_helper", 3], "no_wrong_currency": [&"icon_soul", 4],
 	"three_machines": [&"icon_slot", 3],
 }
@@ -116,8 +116,9 @@ func _head() -> Control:
 		kick.add_child(nb)
 	t.add_child(kick)
 	var reason := str(summary.get("reason", "sand_out"))
-	var title := UiBits.label(tr("UI_SAND_RAN_OUT") if reason == "sand_out" else tr("UI_LIFE_CUT_SHORT"),
-		&"LabelTimer", Pal.ALARM)
+	# M9: wygrana (`game_won`) – `THE DEAL IS PAID`
+	var title_key: String = {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID"}.get(reason, "UI_LIFE_CUT_SHORT")
+	var title := UiBits.label(tr(title_key), &"LabelTimer", Pal.ALARM)
 	title.uppercase = true
 	title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
 	title.add_theme_constant_override(&"shadow_offset_x", 6)

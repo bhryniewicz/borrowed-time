@@ -1,0 +1,35 @@
+{
+ "id": "icon_shackle_crooked_die",
+ "out": "assets/sprites/ui/shackles/icon_shackle_crooked_die.png",
+ "note": "Kajdany crooked_die (tag gamble) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "......VV........",
+   ".....VBBVV......",
+   "....VBBBBBVV....",
+   "...VBBvBBBBbV...",
+   "..VBBBBBBvBbbV..",
+   "...VBBBvBBbbbV..",
+   "....VbBBBbbvbV..",
+   ".....VbbbbbbfV..",
+   "......VbbbffV...",
+   ".......VbfVV....",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

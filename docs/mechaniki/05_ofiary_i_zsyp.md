@@ -1,6 +1,6 @@
 # 05 · Ofiary i Zsyp
 
-**Stan na:** 04.11.2026 · **Kamień:** M2 (zaimplementowane: fale, rynna, pierścienie, 6 Ciężarów, 7 grzechów, wygląd) · M7 (zaimplementowane: Tłum/Sito, rzadcy Szczególni, Naznaczeni, Lata jako licznik – §11); przyzwania – M8 · **Kanon:** `../DECYZJE.md` O1–O9, O3, K4, E4, E5, L2 (Naznaczeni), D1
+**Stan na:** 07.11.2026 (M9: Naznaczeni P-058 H, Pokuta P-062 A) · **Kamień:** M2 (zaimplementowane: fale, rynna, pierścienie, 6 Ciężarów, 7 grzechów, wygląd) · M7 (zaimplementowane: Tłum/Sito, rzadcy Szczególni, Naznaczeni, Lata jako licznik – §11); przyzwania – M8 · **Kanon:** `../DECYZJE.md` O1–O9, O3, K4, E4, E5, L2 (Naznaczeni), D1
 **Źródła:** Kolejka ofiar v3 (28.10 wieczór) §1–§4, §10; Krew i Dusze v3 2.1, 2.1a, 2.6; Lata v3 3.2–3.3; Piwnica v4 §3, §6; Koperty v2 (karty Ofiary); Koncept v2 §5; Perki §4 (gałąź Ofiary).
 **Liczby robocze**, `data/balance.json → chute`, `victims`; `data/victims/*.tres`, `data/sins/*.tres`, Tłum/Sito `data/chute_upgrades.json` (M7; nie `data/chute/*.tres` – §5 nieaktualne).
 
@@ -103,17 +103,17 @@ Dopasowanie: +50% łupu (Wyrok/Pokuta) albo +20 pkt szansy przeżycia (Próba). 
 
 | Parametr | Wartość |
 | --- | --- |
-| Szansa bazowa | 2% na ofiarę (ROBOCZE – P-043 B, D83; było 6%) (niezależnie od Ciężaru i rzadkości – Naznaczony to flaga `marked = true` na dowolnej ofierze; ROBOCZE: rzadcy nie bywają Naznaczeni) |
-| Zabezpieczenie | +1 pp za każdą ofiarę bez Naznaczonego, reset po pojawieniu |
+| Szansa bazowa | 1% na ofiarę (ROBOCZE – M9 P-058 A zestaw H, D83; wcześniej 2% – P-043 B, a przed nim 6%) (niezależnie od Ciężaru i rzadkości – Naznaczony to flaga `marked = true` na dowolnej ofierze; ROBOCZE: rzadcy nie bywają Naznaczeni) |
+| Zabezpieczenie | +0,25 pp za każdą ofiarę bez Naznaczonego, reset po pojawieniu (P-058 H; było +1 pp) – oczekiwana częstość ≈ 4,5% zwykłych ofiar |
 | Znak | ikona klepsydry na plakietce, ramka `flesh` |
-| Zabij (Wyrok) | +4 lata od razu |
-| Zabij (Wyrok tier II+) | dodatkowo Klepsydra Naznaczonego (Trofeum: spalenie +2 lata, nie da się powiesić) |
-| Zabij (Próba – śmierć) | +4 lata (ROBOCZE: jak Wyrok, bez Klepsydry) |
-| Ocal (Próba – przeżycie) | +1 rok co 30 s przez 3 min (6 łącznie); przepada przy śmierci gracza; licznik `MARKED +1 IN 0:22 (4/6)` pod klepsydrą |
-| Pokuta | lata nie trafiają do gracza; zwykły Ocalony wg tieru |
+| Zabij (Wyrok) | +1 rok od razu (`victims.marked_kill_years`; P-058 H, było +4) |
+| Zabij (Wyrok tier II+) | dodatkowo Klepsydra Naznaczonego (Trofeum bez lat od M9 – `trophies.special.marked_years` 0, P-058 H; było +2; nie da się powiesić) |
+| Zabij (Próba – śmierć) | +1 rok (`victims.marked_trial_death_years`; ROBOCZE: jak Wyrok, bez Klepsydry) |
+| Ocal (Próba – przeżycie) | +1 rok co 30 s × 3 raty (`victims.marked_spare_count` 3 – P-064 A, D83; P-058 H dało 2, wcześniej 6); przepada przy śmierci gracza; licznik `MARKED +1 IN 0:22 (1/3)` pod klepsydrą |
+| Pokuta | **M9 P-062 A (D83):** te same raty co ocalenie w Próbie (+1 rok co 30 s × 3 – P-064 A, źródło `marked_penance`, przepadają przy śmierci); zwykły Ocalony wg tieru. Dźwignia A/B `victims.marked_penance_spare` (false = dawne „lata nie trafiają do gracza”, `outcome: lost`) |
 | Wyschnięte Źródło (Ostatnie Kajdany) | Naznaczeni przestają się pojawiać |
 | Krąg VI | Naznaczeni o 25% rzadsi |
-| HUD | aktualna szansa widoczna w tooltipie Zsypu `MARKED 9%` |
+| HUD | aktualna szansa widoczna w tooltipie Zsypu `MARKED 5%` |
 
 ### 2.8 Gra ręczna (O8)
 
@@ -144,7 +144,7 @@ Dopasowanie: +50% łupu (Wyrok/Pokuta) albo +20 pkt szansy przeżycia (Próba). 
 - **Pomocnik a rzadcy:** nigdy ich nie bierze; rzadki może blokować pierścień bez końca (limit czekania poza MVP). Gracz widzi puls `alarm`.
 - **Rzadki a pełne pierścienie:** rzadki w backlogu spada jak zwykły, gdy zwolni się pierścień.
 - **Niewinny a Zatwardziały:** rozłączne (Niewinny ma własny Ciężar).
-- **Naznaczony Skruszony w Wyroku:** „nic” z łupu, ale +4 lata? **ROBOCZE: lata są zasadą zabójstwa jak +1 s → tak, +4 lata.** Do decyzji (zgłoszone).
+- **Naznaczony Skruszony w Wyroku:** „nic” z łupu, ale lata (dziś +1)? **ROBOCZE: lata są zasadą zabójstwa jak +1 s → tak, `marked_kill_years` (1 od M9).** Do decyzji (zgłoszone).
 - **Postęp życia ×1,25 a plakietka:** plakietka pokazuje wartość aktualną; ofiara stojąca przez tick 5:00 dostaje nową wycenę (przeliczana przy wejściu do Maszyny).
 - **Sito 4 „Niewinni 2× częściej”:** w puli rzadkich 18%: Niewinny 6/7 wobec 3/5 bazowo? ROBOCZE: Niewinny = 2 × (3/5) = 1,2 udziału vs Szczególni 0,4 → Niewinny 75% rzadkich.
 - **Wszystkie Maszyny zajęte, ofiara jednej waluty:** czeka; nic nie zmusza do złej Maszyny (przy grze ręcznej). Pomocnik nie bierze niepasującej (`07`).
@@ -177,7 +177,7 @@ Dopasowanie: +50% łupu (Wyrok/Pokuta) albo +20 pkt szansy przeżycia (Próba). 
 | System | `ChuteSystem` (`tick`, `spawn_wave`, `drop_from_backlog`, `roll_victim`), `VictimSelect` (UI intencja) |
 | Sygnały | `wave_dropped(count, backlog)`, `victim_arrived(uid, ring)`, `victim_left_ring(uid, reason)`, `chute_upgraded(path, level)`, `summon_queued(card_id)`, `summon_applied(uid, card_id)`, `line_shuffled(removed, dropped)`, `marked_spawned(uid)`, `rare_spawned(uid, kind)` |
 | GameAPI | `decide({type:"upgrade_chute", path:"crowd"})`, `decide({type:"place_victim", victim_uid, instance_id})`, `decide({type:"play_card", card_uid})` |
-| Dane | `data/chute/crowd_{0..4}.tres`, `data/chute/sift_{0..4}.tres`, `data/victims/weights.tres`, `data/sins/*.tres` ×7, `data/victims/special_*.tres` ×5, `innocent.tres`; `data/balance.json`: `marked_base_pct` 2 (P-043 B), `marked_pity_pp` 1, `rare_base_pct` 5 |
+| Dane | `data/chute/crowd_{0..4}.tres`, `data/chute/sift_{0..4}.tres`, `data/victims/weights.tres`, `data/sins/*.tres` ×7, `data/victims/special_*.tres` ×5, `innocent.tres`; `data/balance.json`: `marked_base_pct` 1, `marked_pity_pp` 0.25 (P-058 H), `marked_penance_spare` true (P-062 A), `rare_base_pct` 5 |
 
 ---
 
@@ -271,7 +271,7 @@ Decyzja gracza: **którą ofiarę wziąć i do której Maszyny** (wycena i grzec
 
 ## 11. Implementacja M7 (dopisuje Mechanik)
 
-Decyzje gracza: **Tłum czy Sito** (Krew na ilość vs Dusze na jakość – `buy_crowd`/`buy_sieve`), **co z rzadkim** (zabić → specjalne Trofeum; ocalić → Szczególny w Chórze albo Alembik; pomocnik go nie weźmie) i **co z Naznaczonym** (Wyrok +4 lata od razu, Próba – strumień 6 lat, który przepada przy śmierci, Pokuta – nic).
+Decyzje gracza: **Tłum czy Sito** (Krew na ilość vs Dusze na jakość – `buy_crowd`/`buy_sieve`), **co z rzadkim** (zabić → specjalne Trofeum; ocalić → Szczególny w Chórze albo Alembik; pomocnik go nie weźmie) i **co z Naznaczonym** (Wyrok +1 rok od razu, Próba i Pokuta – raty 3 lat, które przepadają przy śmierci – M9 P-058 H, P-062 A, P-064 A).
 
 ### 11.1 Reguły dla kodu
 
@@ -280,11 +280,11 @@ Decyzje gracza: **Tłum czy Sito** (Krew na ilość vs Dusze na jakość – `bu
    - w puli rzadkich Niewinny waga `innocent_share_of_rare` (0,6) × `innocent_mult` Sita (×2 przy Sicie 4), Szczególni po równo reszta (1 − 0,6) → bazowo Niewinny 3%, każdy Szczególny 0,4%; przy Sicie 4: Niewinny 1,2 / 1,6 = 75% rzadkich (ROBOCZE);
    - zwykli: `VictimDef.weight_share` (O3 10/20/32/25/10) = **wagi względne** w puli zwykłych × (1 − rzadcy) → bazowo Skruszony 9,8%, Lekki 19,6, Średni 31,3, Ciężki 24,5, Zatwardziały 9,8 (ROBOCZE – tabela §2.4 sumowała się do 102%);
    - Sito „Lekcy X%”: `light_pct` = udział `victims.light_group` (Skruszony + Lekki) w puli zwykłych; przesunięcie Δ = `light_pct` − `light_pct_base` (30) pp: grupa lekka +Δ proporcjonalnie do udziałów, `heavy_group` (Średni, Ciężki, Zatwardziały) −Δ/3 każdy (ROBOCZE – kamień §2; min 0, suma puli = 1 – test).
-2. **Naznaczony** (`roll_marked`, strumień `marked` – osobny, nie przesuwa `victims`): tylko zwykli (`victims.marked_rare` false – ROBOCZE); p = (`marked_base_pct` 2 + `marked_pity_pp` 1 × `marked_since` + stat `marked_pct_add`)/100; trafienie → `marked_since = 0`, pudło → +1; rzadki nie rzuca i nie rusza pity. **P-043 B (D83, ROBOCZE):** baza 6 → 2, pity bez zmian – oczekiwana częstość ≈ **8,8–9,1%** (Analityk; najdłuższa susza ≈ 26; `tests/stats/test_marked_pity.gd`: rozkład z pity ± 1 pp, susza < 40). Przy 6% było ≈ 11,6% – poza 7–9% z kamienia §11.7; rozjazd zamknięty.
+2. **Naznaczony** (`roll_marked`, strumień `marked` – osobny, nie przesuwa `victims`): tylko zwykli (`victims.marked_rare` false – ROBOCZE); p = (`marked_base_pct` 1 + `marked_pity_pp` 0,25 × `marked_since` + stat `marked_pct_add`)/100 (M9 P-058 H; wcześniej 2 + 1); trafienie → `marked_since = 0`, pudło → +1; rzadki nie rzuca i nie rusza pity. **P-043 B (D83, ROBOCZE):** baza 6 → 2, pity bez zmian – oczekiwana częstość ≈ **8,8–9,1%** (Analityk; najdłuższa susza ≈ 26; `tests/stats/test_marked_pity.gd`: rozkład z pity ± 1 pp, susza < 40). Przy 6% było ≈ 11,6% – poza 7–9% z kamienia §11.7; rozjazd zamknięty. **M9 P-058 H (D83, ROBOCZE):** 1% + 0,25 pp → oczekiwana częstość ≈ **4,5%** zwykłych ofiar (Analityk: 3–4% wszystkich), limit suszy w teście z rozkładu = **95** (P(susza ≥ L) × liczba cykli w 10 000 < 0,001; przy 2% + 1 pp było 47).
 3. **Wycena** = def × postęp × `valuation_mult` × [maska] × `value_mult` Tłumu × `value_mult` Sita (mnożą się – T1·S1 ×1,08). Zakup poziomu przelicza ofiary przy pierścieniach i w rynnie (`victims_revalued`) – plakietka = wypłata (F9).
 4. **Tłum/Sito** (`ChuteSystem.upgrade`, `data/chute_upgrades.json`, poziom 0 = baza z `balance.json`): pierścienie = stat `rings_start` + (`rings` Tłumu − `chute.rings`) – nowy pierścień od razu, z rynny spada ofiara; fala = stat `wave_size` + (`wave` − `chute.wave_size`); interwał = (stat `wave_interval_s` + (`interval_s` Tłumu − 12) + (`interval_s` Sita − 12)) × stat `wave_interval_mult` (ROBOCZE, kamień §7.6; bieżące odliczanie nie jest skracane – nowy interwał od następnej fali). **Q-080:** interwały ×0,8 (bazowe 15 s → 12 s): Tłum 10,4 / 8,8 / 7,2 / 5,6 s, Sito 12,8 / 13,6 / 14,4 / 15,2 s (ROBOCZE). Ceny Tłumu = `chute.ring_prices` (40/80/160/320 – D28, `DB.validate` pilnuje zgodności).
 5. **Rzadcy w Maszynie:** Szczególny 30/30, `trial_points_add` −15 (w `trial_chance` – ta sama liczba w popupie), `work_time_mult` 2; Niewinny ×1,5; przeżycie → zawsze Ocalony (K1, D98); pomocnik ich nie bierze (`HelperSystem.pick_victim`). Zabity Szczególny → zawsze specjalne Trofeum (`VictimDef.trophy_special`, bez rzutu), także w Próbie.
-6. **Naznaczony w Maszynie** (`ResolveSystem`, `marked_resolved`): śmierć (Wyrok, Próba – ROBOCZE, także odbicie Słoja i „nic” złej waluty) → `YearsSystem.add_years(4, marked_kill)`; ocalenie w Próbie → `add_stream(1, 30 s, 6, marked_spare)` (czas życia, stoi w pauzie; przepada przy śmierci – `years_stream_ended {reason: death, lost}`); Pokuta → `outcome: lost` (Ocalony normalnie). Wyrok tier ≥ `trophies.marked_min_tier` (2) → Klepsydra **zamiast** zwykłego rzutu Trofeum (ROBOCZE); zła waluta → bez Trofeum.
+6. **Naznaczony w Maszynie** (`ResolveSystem`, `marked_resolved`): śmierć (Wyrok, Próba – ROBOCZE, także odbicie Słoja i „nic” złej waluty) → `YearsSystem.add_years(marked_kill_years 1 / marked_trial_death_years 1, marked_kill)`; ocalenie w Próbie → `add_stream(marked_spare_years_each 1, marked_spare_every_s 30, marked_spare_count 3 – P-064 A, marked_spare)` (czas życia, stoi w pauzie; przepada przy śmierci – `years_stream_ended {reason: death, lost}`); Pokuta (M9 P-062 A) → te same raty ze źródłem `marked_penance`, `marked_resolved {outcome: spare, family: penance, stream: true}`; przy `victims.marked_penance_spare` false → `outcome: lost` (Ocalony normalnie). Snapshot ofiary: `marked_years {kill, spare, penance}`. Wyrok tier ≥ `trophies.marked_min_tier` (2) → Klepsydra **zamiast** zwykłego rzutu Trofeum (ROBOCZE); zła waluta → bez Trofeum.
 7. **Lata** (`YearsSystem` minimalny): `Run.years` (float), `add_years` → `years_changed`; bez Progu, Kajdan i wpływu na Blizny do M9 (P-025).
 
 ### 11.2 Dane i kontrakty (M7)
@@ -299,4 +299,4 @@ Decyzje gracza: **Tłum czy Sito** (Krew na ilość vs Dusze na jakość – `bu
 
 ### 11.4 Testy
 
-`tests/unit/test_chute_upgrades.gd` (poziomy, AC `RING 40`, ceny, ×1,08, Niewinni ×2, udziały bazowe, `--override` poziomu), `test_rare_victims.gd`, `test_marked.gd`; `tests/stats/test_rare_distribution.gd` (5 ± 1 pp, Sito 4 18 ± 1,5, 60:40, każdy Ciężar ±1 pp od `share_table`), `test_marked_pity.gd` (częstość = wartość oczekiwana ± 1 pp, susza < 40).
+`tests/unit/test_chute_upgrades.gd` (poziomy, AC `RING 40`, ceny, ×1,08, Niewinni ×2, udziały bazowe, `--override` poziomu), `test_rare_victims.gd`, `test_marked.gd`; `tests/stats/test_rare_distribution.gd` (5 ± 1 pp, Sito 4 18 ± 1,5, 60:40, każdy Ciężar ±1 pp od `share_table`), `test_marked_pity.gd` (częstość = wartość oczekiwana ± 1 pp, susza < limitu z rozkładu – 95 przy 1% + 0,25 pp). M9: `test_marked.gd` – Pokuta = raty (`marked_penance`), dźwignia `marked_penance_spare` false.

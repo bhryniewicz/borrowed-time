@@ -2,10 +2,12 @@
 # Zapis: Save (user://save.json). Specyfikacja: docs/mechaniki/API.md §Meta.
 # Schemat 2 (M3): active_pact, best_life_s, totals.trials_won. Schemat 3 (M5): perk_choices, last_life_top_family.
 # Schemat 4 (M6): carried_helper (One Stays – klasa pomocnika na nastepne zycie).
+# Schemat 5 (M9): wins (wygrane gry – koniec gry na dowolnym Kregu), best_years (najwiecej lat w zyciu – years_peak);
+# circle_unlocked (od M0) – po wygranej Kregu n: max(circle_unlocked, n + 1), do liczby Kregow.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 4
+const SCHEMA_VERSION := 5
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
 ## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
 const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
@@ -33,6 +35,9 @@ var perk_choices: Dictionary = {}
 var last_life_top_family: StringName = &""
 ## M6: pomocnik zabrany przez One Stays (&"" / executioner / confessor) – HelperSystem.start_life go zuzywa.
 var carried_helper: StringName = &""
+## M9: wygrane (game_won) i rekord lat w zyciu (years_peak).
+var wins: int = 0
+var best_years: float = 0.0
 
 
 func _init() -> void:
@@ -54,6 +59,8 @@ func reset() -> void:
 	perk_choices = {}
 	last_life_top_family = &""
 	carried_helper = &""
+	wins = 0
+	best_years = 0.0
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -78,6 +85,8 @@ func to_dict() -> Dictionary:
 		"perk_choices": perk_choices.duplicate(true),
 		"last_life_top_family": String(last_life_top_family),
 		"carried_helper": String(carried_helper),
+		"wins": wins,
+		"best_years": best_years,
 	}
 
 
@@ -118,9 +127,12 @@ func load_from_dict(src: Dictionary) -> void:
 			perk_choices[str(key)] = str(pc[key])
 	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 	carried_helper = StringName(str(d.get("carried_helper", "")))
+	wins = maxi(0, int(d.get("wins", 0)))
+	best_years = maxf(0.0, float(d.get("best_years", 0.0)))
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 4 -> 5 (M9): wins 0, best_years 0.
 ## 3 -> 4 (M6): carried_helper "".
 ## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
 ## 1 -> 2 (M3): active_pact "", best_life_s 0,
@@ -149,6 +161,10 @@ static func migrate(src: Dictionary) -> Dictionary:
 	if int(d.get("schema", 1)) < 4:
 		d["carried_helper"] = str(d.get("carried_helper", ""))
 		d["schema"] = 4
+	if int(d.get("schema", 1)) < 5:
+		d["wins"] = int(d.get("wins", 0))
+		d["best_years"] = float(d.get("best_years", 0.0))
+		d["schema"] = 5
 	_apply_perk_aliases(d)
 	return d
 

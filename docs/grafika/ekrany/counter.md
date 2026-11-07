@@ -15,7 +15,7 @@ Piasek: **stoi** – `decide(open_counter)` robi `push_pause(&"counter")`, `clos
 | Element | Węzeł / komponent | Wariant Theme | Dane | Akcja | Grafika |
 | --- | --- | --- | --- | --- | --- |
 | Towar | `TextureRect` ×5 (klik) | – | `run.counter.items[]` (`icon_id`, `section`) | wybór (stan UI) | `counter_<item>` (aliasy → `counter_item_*`, `icon_crystal_*`, `icon_helper`, `icon_confessor`) |
-| Cena | `PanelPtag` / `PanelPtagDone` | `LabelDark`; brak środków `alarm`; NOT YET – cena `flesh-dark`; SOLD OUT / MAX | `price`, `currency`, `why` | – | `icon_blood`, `icon_soul`, `icon_years` |
+| Cena | `PanelPtag` / `PanelPtagDone`; **M9: cena w latach** – plakietka `scab` (krawędź 3 `ink`) + ikona Lat ×2, liczba `bone` (L6 „osobny kolor” = `scab` + ikona, bez nowego tokena) | `LabelDark`; brak środków `alarm`; NOT YET – cena `flesh-dark`; SOLD OUT / MAX | `price`, `currency`, `why` | – | `icon_blood`, `icon_soul`, `icon_years` |
 | Demon | `TextureRect` + `UiAnim` | – | `section` wybranego, `counter_bought` | klik = odznacz | `demon_counter_idle/look_left/look_right/pleased` (taśmy), `demon_counter_centre` |
 | Karta | `PanelOffer` | `LabelPlaque`, `LabelBody`, `LabelMuted` | `name_key`, `desc_key`, `effect` → kategoria, oferta `offer`/`offer_max` + `restock_left_s` (`OFFER 2 / 2 · RESTOCK 4:59`), Okup `ransom_pct`/`ransom_cap`, `uses`/`limit`, `milestone` | `BUY` → `buy_counter {item[, machine]}`; zablokowany → `WHY_*` | – |
 | Szał – Maszyna | `HFlowContainer` przycisków 16 | `ButtonSecondary` / wybrana `Button` | akcje `buy_counter {item: frenzy, machine}` | wybór (UI) → `BUY` | – |
@@ -29,3 +29,8 @@ domyślny (nic nie wybrane, demon `idle`) / wybrany towar (strzałka, spojrzenie
 
 ## Brakujące API i grafika
 Brak (Q-086 zamknięte). Kwestie demona `COUNTER_*_SAY` – Projektant; teksty `UI_COUNTER_SAY_*` robocze (Grafik).
+
+## M9 – dział Lat (faza B, 07.11.2026)
+- Na ladzie (`PAID IN YEARS`): Pieczęć `seal` (510, 570), Zerwanie `break_shackle` (600, 570), Ostatnia Szansa `last_chance` (906, 570) – aktywne od M9; cena w latach na plakietce `scab` z ikoną Lat. Danina (`tribute`) stoi na półce Krwi (płacona Krwią, daje +2 lata).
+- Zerwanie: karta wybranego towaru pokazuje przyciski noszonych Kajdan (`small_button`, nazwa; podpowiedź – efekt liczbami) – wybór = stan UI, `BUY` → `buy_counter {item: break_shackle, shackle}`; bez wyboru przycisk `PICK THE SHACKLES TO BREAK`; Ostatnie Kajdany nie mają akcji (nie do zerwania); bez Kajdan – `NO SHACKLES` (`why: no_shackle`).
+- Odświeżanie po `years_changed`, `shackle_picked/broken`, `seal_armed`, `stage_sealed`, `last_chance_armed`.

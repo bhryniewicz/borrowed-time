@@ -4,9 +4,12 @@
 extends Node
 
 const DATA_DIR := "res://data"
-## Ostatni kamien z logika w kodzie (M7). Pozycje danych z milestone > tego (Danina – M9, Klucz +1 YEAR – M9) sa
-## NOT YET, nawet gdy typ efektu jest juz implemented (add_years od M7 – licznik Lat).
-const MILESTONE := 8
+## Ostatni kamien z logika w kodzie (M9). Pozycje danych z milestone > tego sa NOT YET, nawet gdy typ efektu jest
+## juz implemented (M8: Danina i Klucz +1 YEAR czekaly na M9).
+const MILESTONE := 9
+## Q-176: techniczne – ulamek -> procent w argumentach tekstow, dokladnosc liczb do tekstu.
+const PCT := 100.0
+const NUM_SNAP := 0.01
 const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
@@ -19,6 +22,8 @@ const CHOIR_SPECIALS_PATH := "res://data/choir_specials.json"
 const TROPHIES_PATH := "res://data/trophies.json"
 const CHUTE_UPGRADES_PATH := "res://data/chute_upgrades.json"
 const CHUTE_PATHS: Array[StringName] = [&"crowd", &"sieve"]
+## M9: Kregi (L5) – data/circles.json -> "circles"; DB.circle(n) scala dziedziczone pola + balance.json → circles.<n>.
+const CIRCLES_PATH := "res://data/circles.json"
 ## Wynik Alembiku, ktory nie jest krysztalem (Dusze × survivors.alembic_souls_mult).
 const ALEMBIC_SOULS: StringName = &"souls_x3"
 const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
@@ -48,6 +53,8 @@ var choir_specials: Array = []
 ## M7: data/trophies.json -> "kinds" (TrophySystem); data/chute_upgrades.json -> {crowd: [poziom], sieve: [poziom]}.
 var trophy_kinds: Array = []
 var chute_upgrades: Dictionary = {}
+## M9: data/circles.json -> "circles" (posortowane po id).
+var circles: Array = []
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -67,6 +74,8 @@ func reload() -> void:
 	choir_specials = _load_list(CHOIR_SPECIALS_PATH, "specials")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	trophy_kinds = _load_list(TROPHIES_PATH, "kinds")
+	circles = _load_list(CIRCLES_PATH, "circles")
+	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
 	for path in CHUTE_PATHS:
 		chute_upgrades[path] = _load_list(CHUTE_UPGRADES_PATH, String(path))
@@ -178,6 +187,64 @@ func choir_special(special: StringName) -> Dictionary:
 static func milestone_ready(m: Variant) -> bool:
 	var t := str(m).strip_edges().trim_prefix("M")
 	return t == "" or not t.is_valid_int() or t.to_int() <= MILESTONE
+
+
+## M9: Krag n (1..circle_count) – pola Kregu 1..n scalone (kazdy dziedziczy poprzednie), na wierzch nadpisania
+## w pamieci balance.json → circles.<n>.<pole> (--override). n spoza zakresu – przyciete.
+func circle(n: int) -> Dictionary:
+	var out := {}
+	var target := clampi(n, 1, maxi(1, circle_count()))
+	for c: Variant in circles:
+		if not c is Dictionary or int((c as Dictionary).get("id", 0)) > target:
+			continue
+		for k: Variant in c:
+			if str(k) != "note":
+				out[str(k)] = (c as Dictionary)[k]
+	var ov: Variant = balance.get_value("circles.%d" % target, null) if balance != null else null
+	if ov is Dictionary:
+		for k2: Variant in ov:
+			out[str(k2)] = ov[k2]
+	out["id"] = target
+	return out
+
+
+func circle_count() -> int:
+	return circles.size()
+
+
+## Q-176: argumenty zasady Kregu n do kwestii (CIRCLE_<n>_RULE, DEMON_SCENE_*, NEW CIRCLE UNLOCKED) – liczby z
+## circles.json, calkowite jako int (bez ".0"). stage_shift_pp = (pierwszy prog Kregu I − Kregu n) × 100 (5 = progi
+## 5 pp wczesniej), scene_pct = scene_pct × 100, marked_cut_pct = (1 − marked_mult) × 100,
+## years_price_pct = (years_price_mult − 1) × 100. Opis: API.md §4.7.
+func circle_rule_args(n: int) -> Dictionary:
+	var c := circle(n)
+	var base := circle(1)
+	var pcts: Array = c.get("stage_pcts", [])
+	var base_pcts: Array = base.get("stage_pcts", [])
+	var first := float(pcts[0]) if not pcts.is_empty() else 0.0
+	var base_first := float(base_pcts[0]) if not base_pcts.is_empty() else first
+	var stage_pct_list: Array = []
+	for p: Variant in pcts:
+		stage_pct_list.append(whole_num(float(p) * PCT))
+	return {
+		"circle": int(c.get("id", n)),
+		"threshold": whole_num(float(c.get("threshold", 0.0))),
+		"stage_pcts": stage_pct_list,
+		"stage_shift_pp": whole_num((base_first - first) * PCT),
+		"scene_pct": whole_num(float(c.get("scene_pct", 0.0)) * PCT),
+		"shackle_choices": int(c.get("shackle_choices", 0)),
+		"marked_cut_pct": whole_num((1.0 - float(c.get("marked_mult", 1.0))) * PCT),
+		"years_price_pct": whole_num((float(c.get("years_price_mult", 1.0)) - 1.0) * PCT),
+		"final_shackles": int(c.get("final_shackles", 0)),
+	}
+
+
+## Q-176: liczba do tekstu – calkowita (po zaokragleniu do 0,01) jako int, inaczej float z 2 miejscami.
+static func whole_num(v: float) -> Variant:
+	var s := snappedf(v, NUM_SNAP)
+	if is_equal_approx(s, roundf(s)):
+		return roundi(s)
+	return s
 
 
 ## M7: rodzaj Trofeum z data/trophies.json ({} = nieznany).
@@ -344,6 +411,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m6())
 	out.append_array(_validate_m7())
 	out.append_array(_validate_m8())
+	out.append_array(_validate_m9())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -464,6 +532,19 @@ func _validate_perks() -> Array[String]:
 	return out
 
 
+## Twardy limit (F9): stat `*_cap` z min = max w stats.json – efekt go nie zmienia (trial_survive_cap,
+## survivor_chance_cap). `*_cap` z zakresem (ransom_cap od M9 – Q-180, P-063 B) to zwykly stat.
+func is_hard_cap(stat_id: StringName) -> bool:
+	if not String(stat_id).ends_with("_cap"):
+		return false
+	for e: Variant in stats:
+		if e is Dictionary and StringName(str((e as Dictionary).get("id", ""))) == stat_id:
+			var mn: Variant = (e as Dictionary).get("min")
+			var mx: Variant = (e as Dictionary).get("max")
+			return mn != null and mx != null and is_equal_approx(float(mn), float(mx))
+	return true
+
+
 ## Bledy jednego efektu z danych zawartosci (rekurencyjnie dla event_hook).
 func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -> Array[String]:
 	var out: Array[String] = []
@@ -481,7 +562,7 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append("stat_mod: nieznany stat '%s' (stats.json)" % st)
 			elif stat_kinds[st] == "flag":
 				out.append("stat_mod: '%s' to flaga – uzyj flag_set" % st)
-			elif st.ends_with("_cap"):
+			elif is_hard_cap(StringName(st)):
 				out.append("stat_mod: '%s' to twardy limit – efekt go nie zmienia" % st)
 			if not str(d.get("op", "add")) in ["add", "mult", "layer", "set"]:
 				out.append("stat_mod: op '%s' spoza add|mult|layer|set" % d.get("op"))
@@ -652,6 +733,10 @@ func _desc_holders() -> Array:
 	for fc: Resource in all(&"fate_cards"):
 		if str(fc.get(&"desc_key")) != "":
 			out.append(["fate_cards/%s" % fc.get(&"id"), fc, "desc_key", "desc_args"])
+	# M9: Kajdany.
+	for sd: Resource in all(&"shackles"):
+		if str(sd.get(&"desc_key")) != "":
+			out.append(["shackles/%s" % sd.get(&"id"), sd, "desc_key", "desc_args"])
 	return out
 
 
@@ -880,6 +965,72 @@ func _load_dict(path: String, key: String) -> Dictionary:
 		return {}
 	var d: Variant = (parsed as Dictionary).get(key, {})
 	return d if d is Dictionary else {}
+
+
+## M9: Kregi (7 wpisow – L5; id 1..n po kolei; Krag 1 ma wszystkie pola; listy progow 4 rosnace < 1; rule_key
+## w strings.csv) i Kajdany (efekty z katalogu – implemented, inaczej UWAGA; klucze tekstow; Ostatnie: targets_profile,
+## years.final_default istnieje i jest Ostatnimi). Pusta pula Kajdan (data/shackles – Projektant) = UWAGA.
+func _validate_m9() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var required := ["threshold", "stage_pcts", "stage_counts", "scene_pct", "shackle_choices", "final_shackles",
+		"marked_mult", "years_price_mult"]
+	for i in circles.size():
+		var c: Dictionary = circles[i] if circles[i] is Dictionary else {}
+		if int(c.get("id", 0)) != i + 1:
+			out.append("circles.json: id %s na pozycji %d (oczekiwane %d)" % [c.get("id"), i, i + 1])
+		if i == 0:
+			for f: String in required:
+				if not c.has(f):
+					out.append("circles.json: Krag 1 bez pola '%s'" % f)
+		var rk := str(c.get("rule_key", ""))
+		if rk != "" and not keys.has(rk):
+			out.append("circles.json %d: klucz '%s' nie istnieje w strings.csv" % [i + 1, rk])
+	for n in range(1, circles.size() + 1):
+		var cd := circle(n)
+		var pcts: Variant = cd.get("stage_pcts", [])
+		var counts: Variant = cd.get("stage_counts", [])
+		if not pcts is Array or not counts is Array or (pcts as Array).size() != (counts as Array).size():
+			out.append("circles.json %d: stage_pcts i stage_counts roznej dlugosci" % n)
+			continue
+		var prev := 0.0
+		for v: Variant in pcts:
+			if float(v) <= prev or float(v) >= 1.0:
+				out.append("circles.json %d: stage_pcts musza rosnac w (0, 1) – %s" % [n, pcts])
+				break
+			prev = float(v)
+	if circles.is_empty():
+		out.append("circles.json: brak Kregow")
+	var finals_tags := {}
+	for res: Resource in all(&"shackles"):
+		var d := res as ShackleDef
+		if d == null:
+			continue
+		var where := "shackles/%s" % d.id
+		for f: String in [d.name_key, d.desc_key]:
+			if f != "" and not keys.has(f):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, f])
+		for e in d.effects:
+			var t := StringName(str(e.get("type", "")))
+			if not _effect_known(t):
+				out.append("%s: typ efektu '%s' spoza effects_catalog.json" % [where, t])
+			elif not EffectSystem.is_implemented(t):
+				out.append("UWAGA: %s: typ efektu '%s' nie jest implemented" % [where, t])
+		if d.is_final:
+			finals_tags[d.targets_profile] = true
+	if not all(&"shackles").is_empty():
+		var fb := get_def(&"shackles", StringName(str(balance.get_value("years.final_default", "")))) as ShackleDef
+		if fb == null or not fb.is_final:
+			out.append("balance.json years.final_default '%s' – brak Ostatnich Kajdan o tym id" % \
+				balance.get_value("years.final_default", ""))
+	return out
+
+
+func _effect_known(t: StringName) -> bool:
+	for e: Variant in effects:
+		if e is Dictionary and StringName(str(e.get("id", ""))) == t:
+			return true
+	return false
 
 
 ## M6: tabela Alembiku (rodzaje, wyniki = souls_x3 albo krysztal, suma 100), pomocnicy (2 klasy, pozycja Lady

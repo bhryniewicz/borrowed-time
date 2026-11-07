@@ -239,6 +239,23 @@ Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`)
 
 Podłączenie w scenach (Grafik, M2 faza B): `machine_view.gd` gra `idle`/`work` (+ `_reduced` przy `blood_mode = reduced`) z `SpriteFrames` wpisu `<art>_work`, na `machine_cycle_finished` pokazuje `hit_frame` z metadanej `.tres` i trzyma ją `ui.hit_stop_s` (hit-stop tylko wizualny), puls `idle_pulse` jako osobny węzeł (−2, −2) przy `idle_long`; `damned.gd` – `fall` przy pojawieniu się przy pierścieniu (raz, potem `idle`), `walk` w drodze do Maszyny (`machines.place_walk_s`, skok co 0,25 s); `floor_view.gd` – `splash` na klatce wyniku zgonu (tylko krew pełna, bez „Ogranicz ruch”); `wall_view.gd` – `legs` przy niepustej rynnie. „Ogranicz ruch”: pętle na klatce 0, `fall`/`splash`/`walk` pominięte (od razu stan końcowy), bez wstrząsu i hit-stopu.
 
+### 11.3 W grze – M9 Lata, Kajdany, Scena Demona, koniec gry (Animator 07.11.2026, Q-171; podłączone – Grafik, faza B, Q-172)
+
+Generator `art/anim/_gen_m9.py`; system designu v162, sekcja **Ekrany · Lata, Kajdany i Scena Demona · ruch**. Wszystkie bez krwi (brak `_reduced`). Jednorazowe grają przez `ShackleBits.oneshot()` (TextureRect + `UiAnim` nad statyczną ikoną, po ostatniej klatce znika).
+
+| Taśma (`id` w `data/assets.json`) | `SpriteFrames` → animacja | Kadr / skala | Klatki · fps | Pętla | `hit_frame` | Gdzie w grze |
+| --- | --- | --- | --- | --- | --- | --- |
+| `shackle_lock_<klucz>` (12 zwykłych) / `shackle_lock_final_<klucz>` (6 Ostatnich); klucz = id ikony bez `icon_shackle_` / `icon_` | `assets/anim/shackle_lock/shackle_lock.tres` → `<klucz>` | ikona + 2 px: 20×20 / 28×28 ×2 (ostatnia klatka = ikona w (2, 2)) | 3 · 12 (tiki 3,1,4) | nie | 1 | `ShackleIcon.play_lock()` – nowe Kajdany w rzędzie `YearsBar` (po `shackle_picked`, Ostatnie po kroku 3 Sceny) |
+| `years_tick` | `assets/anim/years/years.tres` → `tick` | 16×24 ×2 (ikona Lat 8×12 w (4, 12) kadru) | 6 · 12 | nie | 1 | `YearsBar.play_tick()` – każdy pełny rok w górę (`years_changed`, `delta > 0`) |
+| `years_bloody_hour` | `years.tres` → `bloody_hour` | 14×18 ×2 | 6 · 12 | nie | 3 | toast `+1 YEAR · BLOODY HOUR` pod tablicą stanu (`bloody_hour`) |
+| `years_sand_to_demon` | `years.tres` → `sand_to_demon` | 32×16 ×4 | 8 · 12 | nie | 7 | Scena Demona, krok 2: „kometa” w `SandFx`, pozycja klatki i = lerp(licznik Lat w HUD, paszcza (764, 324), i/7) zaokrąglona do 4 px (skoki, bez tweena); na `hit` plakietka `YEARS 100` → `YEARS 100 > 90` (licznik w HUD zmienia się od razu – stan) |
+| `unrest_to_1` … `unrest_to_4` | `assets/anim/unrest/unrest.tres` → `to_<n>` | 16×16 ×2 (ostatnia = `icon_unrest_<n>`) | 4 / 3 · 8 | nie | 3 / 2 | `YearsBar.play_unrest(n)` przy `unrest_stage` |
+| `demon_counter_talk` | `assets/anim/demon_counter/demon_counter.tres` → `talk` | 74×81 ×4 | 2 · 4 | tak | – | Scena Demona – tylko w czasie pisania dymku (typewriter 30 ms/znak) |
+| `demon_counter_angry_talk` | `demon_counter.tres` → `angry_talk` | 74×81 ×4 | 2 · 4 | tak | – | koniec gry (`THE DEMON IS FURIOUS`) – w czasie pisania kwestii `DEMON_END_n` |
+| `demon_avatar_angry_talk` | `assets/anim/demon_avatar/demon_avatar.tres` → `angry_talk` | 20×20 ×3 | 2 · 4 | tak | – | Wybór Kajdan – portret w ramce `scab` w czasie pisania `SHACKLE_SAY_<etap>`; potem `demon_portrait_angry` |
+
+„Ogranicz ruch”: zatrzask, świeca, oko i toast Krwawej Godziny pominięte (od razu statyczna ikona końcowa); kometa ukryta (`SandFx`), plakietka od razu `YEARS 100 > 90`; dymki od razu pełnym tekstem, demon na klatce statycznej (bez ust); puls `LAST CHANCE` wyłączony.
+
 ## 12. Format taśm i `.tres`
 
 Pipeline (M0): `tools/art/anim.py` – źródło JSON w literach 17 tokenów → taśma PNG → `SpriteFrames` `.tres`. Paleta czytana z `docs/grafika/tokens.json` (`bulb-glow` nie wchodzi do klatek).
@@ -319,7 +336,7 @@ M0 (test pipeline'u): `assets/anim/machine/machine.tres` – 8 animacji z §8 (`
 | B | Demon za ladą: oddech 2 kl. | 74×80 | 2 / 2 |
 | B | Plansza odblokowania: wjazd postaci sylwetka → kolor | 128×200 | 7 / 12 |
 | B | Intro HD: 4 plansze + wariant `_reduced` planszy 3; dymki typewriter | 1680×600 | – |
-| C | Scena Demona, wybór Kajdan (odsłonięcie 3 kart jak w Kopercie) | – | – |
+| C | ~~Scena Demona (kometa, mówienie)~~ – zrobione M9 (§11.3); wybór Kajdan: odsłonięcie 3 kart jak w Kopercie | – | – |
 | C | Ekran menu HD: żarówka migocze (2 kl., losowo), łańcuchy kołyszą się (4 kl. / 4 fps) | – | – |
 
 Istnieje już (nie robić ponownie): Kat idle/execute/execute_reduced/walk, Spowiednik idle/spare/walk (M6), Alembik work/ready (+ `_reduced`), nuta Chóru `choir_sing`, 12 Maszyn idle+work (+ `_reduced`, `idle_pulse`; Słój `backfire` – M5), tusz i pieczęć Schematów (M5), pergamin płonie, Piec `burn`/`flare`, `+1 TROPHY` iskry, kołysanie Trofeów (+ `_reduced`), klepsydra Naznaczonego, poświata 6 rzadkich (M7), zębatki i węzły drzewka, 5 rozerwań Kopert, oko Czarnej, 16 pętli ilustracji, holo rz. 7, 5 efektów odsłonięcia + palenie, poświata rzadkich, alembik/piec/kaplica na mapie i ekranach, 4 stany demona za ladą.

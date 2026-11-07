@@ -291,11 +291,50 @@ signal victim_summoned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal rings_shuffled(payload: Dictionary)
 
+# M9 – Lata, Niepokoj, Kajdany, Scena Demona, koniec gry, Ostatnia Szansa (API.md §3)
+@warning_ignore("unused_signal")
+signal years_spent(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal unrest_stage(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal shackle_offer(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal shackle_picked(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal shackle_skipped(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal stage_sealed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal seal_armed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal shackle_broken(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal demon_scene_started(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal demon_scene_step(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal demon_scene_ended(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal game_won(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal bloody_hour(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal last_chance_armed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal last_chance_used(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal schematic_offer_rerolled(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal circle_changed(payload: Dictionary)
+
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
 
 ## true = Run emituje tick_1s (tylko z wlaczonym dziennikiem i --verbose).
 var verbose: bool = false
+## Licznik wszystkich emit() (tylko odczyt): klucz pamieci podrecznej odczytow bota (BotBase.cache_reads) –
+## kazda decyzja i kazdy skutek emituje zdarzenie, wiec zmiana licznika = mozliwa zmiana stanu.
+var emitted: int = 0
 
 var _log_file: FileAccess = null
 var _log_path: String = ""
@@ -310,6 +349,7 @@ func _notification(what: int) -> void:
 
 ## Emituje sygnal o nazwie `name` (brak sygnalu = jedno ostrzezenie, bez crasha) i dopisuje linie do dziennika.
 func emit(name: StringName, payload: Dictionary = {}) -> void:
+	emitted += 1
 	if has_signal(name):
 		emit_signal(name, payload)
 	elif not _warned_unknown.has(name):

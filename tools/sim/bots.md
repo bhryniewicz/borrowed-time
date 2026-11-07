@@ -14,7 +14,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `proba` | `trial` | **bot kontrolny, nie styl gracza**: wszystko do Próby, 1 dodatkowa Skrzynia Kluczy (stres 10 000 rzutów: `bot.build_list` ×3) | `route.default`, `build_list`, `allow_nothing` | M2 | **działa** (`m2/m2_proba_10k`, `m2/m2_rodziny`) |
 | `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `helpers.*` (`survivor_policy` = `survivor`, `hire_when` = `hire`/`hire_mult`, `assign_policy` = `assign`/`assign_families`, `leave`), `attention_s` | M6 | **działa** (M6 2026-11-04: `scripts/sim/bots/bot_automation.gd`, profil `automation.json` – trasa i budowy jak pol-na-pol, Ocaleni najpierw na Spowiednika i Kata, najem ×1,5, `leave: all`, gałąź Pomocnicy w `perk_priority`) |
 | `hazardzista` | `gambler` | wszystko do Próby (jak `proba`), Stół: Słój Krwi → Cewka Losu; Czarna Koperta zawsze, gdy piasek ≥ cena + `black_reserve_s` (60 s), potem Czerwona/Szara za Krew ×1,5; podpisuje każdy Drobny Druk (≤ 3 pieczęci); REROLL po złej karcie; gałąź Hazardu najpierw w `perk_priority` | `envelopes` (= `envelope_policy`), `black_reserve_s` (= `black_threshold_s`), `fine_print_max_seals` (= `sign_if_seals_le`) | M8 | **działa** (M8 2026-11-05: `scripts/sim/bots/bot_gambler.gd`, profil `hazardzista.json`) |
-| `chciwy` | `greedy` | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | `seal_at_pct`, `shackle_pref`, `tribute_when` | M9 | czeka |
+| `chciwy` | `greedy` | trasa i ekonomia krwawego; wydaje Lata: Pieczęć przed każdym etapem, reroll oferty Stołu (≤ 3/życie), Klucz na +1 rok, Ostatnia Szansa, Zerwanie Ciężkiego Piasku, rezerwa 0 | `years` (`seal_from_stage` = `seal_at_pct`, `prefer_tags` = `shackle_pref`, `tribute_mult` = `tribute_when`, `reroll_offer_max`, `key_year`, `break_ids`) | M9 | **działa** (M9 2026-11-07: `scripts/sim/bots/bot_greedy.gd` – Mechanik, Q-179; profil `chciwy.json`) |
 | `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
 | `nowicjusz` | `novice` | sensownie, ale z opóźnieniem i błędami | `delay_s` 2–6 s, `error_rate` | M12 | czeka |
 | `optymalizator` | `optimizer` | wszystkie `bot_param` zestrojone (`tuner.py`) – górna granica | pełny zestaw | M13 | czeka |
@@ -135,3 +135,22 @@ Profile M7 (2026-11-04): **krwawy** Szczególni → Wyrok (Trofeum specjalne), w
 
 Profile M8 (2026-11-05): **krwawy** Czerwona ×2 → Szara ×2, Talia → Czerwona; **duszny** Popielata ×1,5 → Szara ×3, Talia → Szara; **pol-na-pol** Szara ×2 → Popielata ×2 → Czerwona ×3; **automation** Szara ×2 → Popielata ×2; **proba** jak krwawy; **ostrozny** tylko Szara ×3, Drobny Druk tylko bez pieczęci (0); **hazardzista** Czarna (rezerwa 60 s) → Czerwona ×1,5 → Szara ×1,5, każdy Drobny Druk. Wszyscy (poza ostrożnym i hazardzistą) podpisują Drobny Druk z 1 pieczęcią, grają Rękę od razu, REROLL `after_bad`. Regresje m2–m7 grają z `parametry_bota: {…, envelopes: {}}` – izolacja od Kopert (wpływ mierzy `m8/m8_ab_d7`, `m8/m8_ab_l1`: te same seedy, profil vs `envelopes: {}`).
 
+
+## Lata, Kajdany, Scena, wygrana od M9 (`years`)
+
+`BotBase.years_step()` (Mechanik, Q-175) – runner woła go **pierwszego** po `advance` (nakładka Lat pauzuje grę i blokuje inne akcje). Zawsze (także przy pustej polityce) domyka nakładkę: wybór Kajdan (`pick_shackle` – karta z tagiem najwcześniej na liście `prefer_tags`; brak = `DEFAULT_PREFER_TAGS` economy → time → automation → spare → gamble → kill), `seal_pick` (wymagany albo `seal_first`), `continue_scene`, `continue_end`. Potem wg polityki: Ostatnia Szansa, Danina, Pieczęć, Zerwanie. Polityka = pole `years` profilu, a gdy go brak – `DEFAULT_YEARS` (bloody, soulful). Bot nie kupuje Lat kartą Klucza (`use_key year`) – Klucze idą wg `economy.keys`.
+
+| Klucz | Znaczenie |
+| --- | --- |
+| `last_chance: bool` | `use_last_chance` przy alarmie, gdy stać (12 lat) – uzbrojenie, działa przy 0:00 |
+| `tribute_mult: x` | Danina (`buy_counter tribute`), gdy Krew ≥ cena × x |
+| `seal_from_stage: n` | Pieczęć (5 lat), gdy najbliższy niezaliczony etap ≥ n (1–4) |
+| `years_reserve: n` | tyle lat zostaje po Pieczęci/Zerwaniu |
+| `break_tags: [tag]` | Zerwanie (12 lat) noszonych Kajdan tych tagów |
+| `prefer_tags: [tag]` | kolejność tagów przy wyborze Kajdan (`shackle_pref`) |
+| `break_ids: [shackle]` | Zerwanie noszonych Kajdan po id (przed `break_tags`; Q-179) |
+| `reroll_offer_max: n` | reroll oferty Stołu za Lata, gdy brak karty z pierwszej rodziny `schematics.offer`, najwyżej n/życie (Q-179) |
+| `key_year: bool` | Klucz na +1 rok, gdy żaden cel z `economy.keys` nie jest dostępny (Q-179) |
+| `seal_first: bool` | przy Pieczęci na etapie 2 Kajdan – najpierw `seal_pick` |
+
+Profile M9 (2026-11-07, `sim/boty/*.json` → `years`): **krwawy** Ostatnia Szansa, Danina ×2, Pieczęć od etapu 3, rezerwa 12 (= `DEFAULT_YEARS.bloody`); **duszny** Ostatnia Szansa, Pieczęć od 3, rezerwa 12 (= `DEFAULT_YEARS.soulful`); **pol-na-pol** jak krwawy, Danina ×3; **proba**, **automation** Ostatnia Szansa, Pieczęć od 3; **hazardzista** tylko Ostatnia Szansa (rezerwa 0); **ostrozny** Pieczęć od etapu 1, Ostatnia Szansa. Wszyscy: `prefer_tags` domyślne (ogólne Kajdany najpierw – oferta zawsze ma 1 kartę ogólną, więc bot nigdy nie bierze karty w swój styl; koszt kart: `m9/m9_kajdany_koszt`). Regresje m2–m8 grają z `parametry_bota: {…, years: {}}` i `nadpisania_stale: {circles.1.threshold: 100000}` – izolacja od polityki Lat i Kajdan/Sceny (wpływ mierzą `regresja/m9_lata` i `m9/*`). **chciwy** (Q-179, `chciwy.json`): trasa/Lada/Koperty/perki krwawego, `years` = Ostatnia Szansa, Danina ×1,5, Pieczęć od etapu 1, rezerwa 0, reroll oferty ≤ 3, Klucz na rok, Zerwanie `heavy_sand`.

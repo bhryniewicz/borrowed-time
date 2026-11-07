@@ -35,6 +35,8 @@ Reguła (walidator `DB._validate_m8`, test `test_d107_depth_rule_on_game_data`):
 | Drobny Druk | 5 | 20% | **3** / 3 | blood_bond (pula +DD), year_reclaimed (pula +DD), held_breath* | 3 pieczęcie | **4** / 4 | brittle_crystal, demons_hunger, lost_year (pula +DD), cracked_glass* |
 | Drobny Druk | 2 | – | – | – | 1 pieczęć | **4** / 4 | jammed, rust*, shaking_hands*, leaking_glass* |
 
+Szansa złej karty na każdą kartę (`bad_chance`, ukryta – D106): Szara **0,1** (max 3), Czerwona **0,1** (max 1; **P-060 A**, D83, M9: 0,2 → 0,1 – Δ życia krwawego z Czerwoną −6,1% → 0,0%, kryterium D112 „Δ ≥ −3%”), Popielata / Czarna / Drobny Druk 0 (złe tylko przez klauzule, wyniki `outcomes`, pieczęcie). Czerwona różni się od Szarej ceną, liczbą kart i rzadkością.
+
 `*` = nowa karta D107. Wynik: **74 karty** (49 dobrych, 25 złych; 48 z katalogu + Lak + 25 nowych), 11 rodzajów bez zmian, bez nowych typów efektów (wszystkie `implemented`). Poszerzone pule kart z katalogu (D107, zamiast nowych kart): `scrap` (+Cz), `scrap_crate` (+Sz, +DD), `hot_streak` (+DD), `blood_bond` (+DD), `year_reclaimed` (+DD), `lost_year` (+DD).
 
 Obie ścieżki wśród nowych dobrych: Krew – blood_drops, crimson_vow, blood_tide; Dusze – stray_soul, alms, censer_smoke, gentle_hands, soul_tide; neutralne – steady_candles (Pokuta), held_breath, stolen_evening, crystal_hoard. Nowe złe karty uderzają w obie rodziny po równo (nicked_blade ↔ damp_wicks, locked_blades ↔ choked_censers, pale_sinners/bled_dry – Krew i Dusze naraz).
@@ -106,7 +108,7 @@ Tekst efektu = to, co gracz widzi (EN, liczby z danych po `TextFmt`). PL w `loca
 | `hardened_hearts` | HARDENED HEARTS / ZATWARDZIAŁOŚĆ | curse | 3 | instant | Cz | Next 3 Trials: −20 pts to survive. |  |
 | `haste` | HASTE / POŚPIECH | curse | 3 | instant | Cz, DD | The sand falls ×2 faster for 0:15. |  |
 | `pale_sinners` | PALE SINNERS / BLADZI GRZESZNICY | curse | 3 | instant | Sz, Cz, DD | Machines give 20% less Blood and Souls for 0:30. | **NOWA** (D107): złe rz. 3 (Szara, Czerwona, Drobny Druk) |
-| `usury` | USURY / LICHWA | curse | 3 | instant | Sz, DD | Your next Envelope costs 50% more. |  |
+| `usury` | PRICE GOUGE / ZDZIERSTWO | curse | 3 | instant | Sz, DD | Your next Envelope costs 50% more. | D83: nowa nazwa (d. USURY / LICHWA – nazwa zostaje dla Kajdan, D31); id bez zmian |
 | `choked_censers` | CHOKED CENSERS / ZDŁAWIONE KADZIDŁA | curse | 4 | instant | Cz, DD | All Penance Machines stop for 0:20. | **NOWA** (D107): złe rz. 4 (Czerwona, Drobny Druk) |
 | `clotting` | CLOTTING / KRZEPNIĘCIE | curse | 4 | instant | DD | Your Streak drops to zero. |  |
 | `locked_blades` | LOCKED BLADES / ZABLOKOWANE OSTRZA | curse | 4 | instant | Cz, DD | All Verdict Machines stop for 0:20. | **NOWA** (D107): złe rz. 4 (Czerwona, Drobny Druk) |

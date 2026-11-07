@@ -213,11 +213,15 @@ func test_curse_never_kills() -> void:
 
 
 func test_fine_print_schedule_5_15_25() -> void:
+	# Bez Lat z czasu: przy 25% Progu nakladka Kajdan (pauza) zatrzymalaby Drobny Druk (test nie o Latach).
+	DB.balance.override("years.time_rates", [[0, 0.0]])
 	Run.schematics.next_offer_tick = 0
 	rec = Recorder.new(["fine_print_offered", "fine_print_expired"])
 	var times: Array = []
+	var guard := 0
 	for slot in 3:
-		while rec.count("fine_print_offered") == times.size() and Run.is_alive:
+		while rec.count("fine_print_offered") == times.size() and Run.is_alive and guard < 1000:
+			guard += 1
 			Hourglass.add_sand(DB.balance.s_to_ticks(60.0), &"debug")
 			GameAPI.advance(DB.balance.s_to_ticks(10.0))
 		times.append(roundi(float(rec.of("fine_print_offered").back()["life_time_s"])))

@@ -1,0 +1,37 @@
+{
+ "id": "icon_shackle_blind_confessor",
+ "out": "assets/sprites/ui/shackles/icon_shackle_blind_confessor.png",
+ "note": "Kajdany blind_confessor (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "g": "grace-dark"
+ },
+ "frames": [
+  [
+   ".......V........",
+   "......VgV.......",
+   ".....VggV.......",
+   "....VVVgVVVV....",
+   "...VfFFFFFFfV...",
+   "...VFbBBBBbFV...",
+   "...VFbBBBBbFV...",
+   "...VFbbbbbbFV...",
+   "...VfFFFFFFfV...",
+   "....VVVVVVVV....",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

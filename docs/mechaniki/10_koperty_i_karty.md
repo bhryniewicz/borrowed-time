@@ -44,7 +44,7 @@ Decyzja gracza: „Gracz wybiera, czy wydać czas i walutę na zakrytą Kopertę
 | Koperta | Kod | Skąd | Cena (1.) | Wzrost | Karty | Jak się otwiera | Złe karty |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Szara | `grey` | sklep | 25 Krwi + 0:05 | ×1,25 | 3 | wszystkie trzy | 10% na kartę, rz. 1–3 |
-| Czerwona | `red` | sklep | 60 Krwi + 0:05 (D112; było 0:10) | ×1,25 | 3 | wszystkie trzy | 20% na kartę, max 1 |
+| Czerwona | `red` | sklep | 60 Krwi + 0:05 (D112; było 0:10) | ×1,25 | 3 | wszystkie trzy | 10% na kartę, max 1 (D142; było 20%) |
 | Popielata | `ash` | sklep | 120 Dusz + 0:10 | ×1,5 | 3 | gracz bierze 1 z 3 | jawne klauzule (~30% kart) |
 | Czarna | `black` | sklep | 2:00 piasku | +0:30 | 1 | w ciemno | 45% |
 | Drobny Druk | `fine_print` | demon, 5:00 i co 10:00 | darmowa | – | 2 | obie albo żadna | zawsze 1, zakryta |

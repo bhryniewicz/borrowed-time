@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShackleDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shackle_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"short_fuse"
+name_key = "SHACKLE_SHORT_FUSE_NAME"
+desc_key = "SHACKLE_SHORT_FUSE_DESC"
+desc_args = {"a": ["@effects.0.value", "mmss"], "l": ["@effects.1.value*-1", "mmss"]}
+tag = &"time"
+is_final = false
+targets_profile = &""
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "alarm_threshold_s", "op": "add", "value": "shackles.short_fuse.alarm_add_s"}, {"type": "stat_mod", "stat": "last_chance_sand_s", "op": "add", "value": "shackles.short_fuse.last_chance_add_s"}])
+icon = &"icon_shackle_short_fuse"
+note = "L4 · mechaniki/11 §2.7 · alarm 30 → 60 s, Ostatnia Szansa 1:00 → 0:30 · tag time · ROBOCZE"

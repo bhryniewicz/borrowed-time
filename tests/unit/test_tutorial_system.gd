@@ -45,8 +45,9 @@ func test_flag_once_per_game() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_false(Run.is_alive)
 	var flags: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
-	assert_eq(flags, ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_ALARM", "FIRST_DEATH", "FIRST_SUMMARY"],
-		"bezczynne zycie: M1 + fala i pelna posadzka (M2) + kwestia podsumowania (M3, target life_summary)")
+	assert_eq(flags, ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_ALARM", "FIRST_DEATH",
+		"FIRST_SUMMARY"], "bezczynne zycie: M1 + fala i pelna posadzka (M2) + pierwszy rok z czasu (M9, 1:00) + "
+		+ "kwestia podsumowania (M3, target life_summary)")
 	assert_eq(rec.of("tutorial_shown")[-1]["target"], "life_summary")
 	assert_eq(GameAPI.last_summary["demon_key"], "TUT_FIRST_SUMMARY")
 	rec.clear()

@@ -32,7 +32,7 @@ Makieta: `makiety_html/ScreenCellar.html` (system v121). Scena: `scenes/cellar/c
 
 Komponenty: `HourglassHud`, `ResourceCounter`, `ResourceTile`, `ShopTabs`, `MachineListItem`, `ShopItem`, `CrystalTile`, `EnvelopeRow`, `EffectChip`, `Meter`, `Tag`, `Damned`, `MachineSprite`, `MachinePanel`, `HelperStatus`, `BloodStain`, `DemonSpeech`, `FinePrintOffer` (jako przycisk oferty), `HandSlot`, `FateCard`, `ClassChoice`, `LastChanceButton`, `PausedBadge` (tylko w oknach z pauzą).
 
-Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścienie, Tłum/Sito jako `RING n`, demon na pasku, klik = zagranie, karta Ocalonego). **Do uzupełnienia:** `YEARS n / 100` z paskiem progów i rząd ikon Kajdan w panelu (L6); plakietki kar Kaplicy na dolnej krawędzi HUD; ikony ulepszeń Zsypu (Tłum / Sito) – DO NARYSOWANIA; Klepsydra Naznaczonego nad ofiarą.
+Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścienie, Tłum/Sito jako `RING n`, demon na pasku, klik = zagranie, karta Ocalonego). **Do uzupełnienia:** `YEARS n / 100` z paskiem progów i rząd ikon Kajdan w panelu (L6) – **M9: `YearsBar` w `HourglassHud` pod tempem – zrobione na prawdziwym stanie (faza B)** (spec `ekrany/shackles.md`, `ekrany/cellar.md` §M9); prawy panel poprawiony do 372 px od x 1536 (kafel Dusz w 2 wierszach); plakietki kar Kaplicy na dolnej krawędzi HUD; ikony ulepszeń Zsypu (Tłum / Sito) – DO NARYSOWANIA; Klepsydra Naznaczonego nad ofiarą.
 
 ## 2. Lada Demona — HD v3
 
@@ -253,6 +253,8 @@ Zasady nakładek menu (zostają w HD): szachownica 1 px `void` pod spodem; okno 
 | Otwieranie Koperty 640×360 | HD 28.10 | Koperta HD |
 
 ## 18. Scena Demona i oferta schematu — brak makiet
+
+**M9 faza A (07.11.2026):** trzy ekrany zaprojektowane od razu w Godocie (D83 – bez pętli z autorem, akceptacja przy teście zbiorczym), wzorcowe zrzuty w systemie designu (`views/ScreenShackles.html`, `ScreenDemonScene.html`, `ScreenGameEnd.html`) i w `art/previews/m9_faza_a/`; specyfikacje [`ekrany/shackles.md`](ekrany/shackles.md) (Wybór Kajdan, `YearsBar`, `ShackleCard`, `ShackleIcon`, `LastChanceButton` `ARMED`), [`ekrany/demon_scene.md`](ekrany/demon_scene.md), [`ekrany/game_end.md`](ekrany/game_end.md). Wybór Kajdan = okno jak oferta schematu (3 karty 240×344, ramka `blood`); Scena = Piwnica przygaszona ditherem, demon ×4, duży dymek, `YEARS 100 > 90`, karta Ostatnich; koniec gry = tło Końca życia, demon zdenerwowany ×4, potem karta `NEW CIRCLE UNLOCKED`. **M9 faza B (07.11.2026):** ekrany podpięte pod `run.years_state` / `game_won` i akcje `GameAPI` (router `cellar.gd`), animacje Q-171 podłączone, dział Lat na Ladzie (`ekrany/counter.md` §M9); zrzuty `art/previews/m9_faza_b/`. Poniższe punkty – stan sprzed M9.
 
 - **Scena Demona** (pierwsze dojście do Progu lat, L1): pełnoekranowa, demon, −10 % lat, Ostatnie Kajdany bez wyboru, czas stoi. DO ZAPROJEKTOWANIA w stylu Końca życia (tło `blood`?) – decyzja autora.
 - **Wybór Kajdan 1 z 3** (L4) i **oferta schematu 1 z 3** (S3): okna z pauzą; 3 karty w rzędzie jak na stole Koperty (240×344) albo jak `MachineCard`. DO ZAPROJEKTOWANIA; ikony 17 Kajdan (11 + 6 Ostatnich, D31) DO NARYSOWANIA. Na ekranie Kajdan przy aktywnej Pieczęci i 2 Kajdanach: wybór, które Pieczęć blokuje (D24).

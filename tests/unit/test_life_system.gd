@@ -41,6 +41,8 @@ func _idle_life(life_seed: int = 1, start_sand: float = -1.0) -> Dictionary:
 func test_settle_scars_formula() -> void:
 	# 9 min bez pauz (start_sand max 600 w rejestrze): floor(9 × scars_per_minute) Blizn za czas (P-025: 2.0 do M9);
 	# premii brak (bezczynne zycie: 0 Ocalonych, 0 ofiar, 0 Maszyn).
+	# M9: lata z czasu wylaczone – ten test liczy tylko minuty (Lata: test_settle_scars_years).
+	DB.balance.override("years.time_rates", [[0, 0.0]])
 	var k := float(DB.balance.get_value("life.scars_per_minute"))
 	var n := floori(9 * k)
 	var s := _idle_life(1, 540.0)
@@ -63,6 +65,19 @@ func test_settle_scars_formula() -> void:
 	var s2 := _idle_life(2, 540.0)
 	assert_eq(s2["scars_time"], 4, "mnoznik z danych (sweep Analityka): floor(9 × 0.5)")
 	assert_eq(Meta.scars, n + 4)
+
+
+## M9 (D69, D105): Blizny = floor(minuty × 1,0) + floor(lata × 0,5); lata z czasu 1/min -> 9 min = 9 lat -> 4.
+func test_settle_scars_years() -> void:
+	assert_almost_eq(float(DB.balance.get_value("life.scars_per_minute")), 1.0, 0.0001, "D69: wraca 1,0")
+	var py := float(DB.balance.get_value("life.scars_per_year"))
+	var s := _idle_life(1, 540.0)
+	assert_eq(float(s["years"]), 9.0, "1 rok / min")
+	assert_eq(s["scars_years"], floori(9 * py))
+	assert_eq(s["scars_time"], 9)
+	assert_eq(s["scars_total"], 9 + floori(9 * py))
+	assert_true((s["scar_rows"] as Array).any(func(r: Dictionary) -> bool: return r["id"] == "years"))
+	assert_eq(Meta.best_years, 9.0)
 
 
 func test_settle_floors_partial_minutes() -> void:

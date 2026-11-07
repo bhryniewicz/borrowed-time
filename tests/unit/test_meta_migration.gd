@@ -149,7 +149,7 @@ func test_v3_to_v4_adds_carried_helper() -> void:
 	d.erase("carried_helper")
 	d["schema"] = 3
 	var m := Meta.migrate(d)
-	assert_eq(int(m["schema"]), 4)
+	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
 	assert_eq(m["carried_helper"], "")
 	Meta.carried_helper = &"executioner"
 	Meta.load_from_dict(d)

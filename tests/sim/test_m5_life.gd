@@ -29,6 +29,7 @@ func _play(bot: BotBase, seed: int, max_s: float) -> void:
 		GameAPI.advance(step)
 		if not Run.is_alive:
 			break
+		bot.years_step()
 		bot.step()
 		bot.economy_step()
 		bot.schematic_step()

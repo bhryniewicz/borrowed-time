@@ -334,6 +334,25 @@ Generator: `python3 art/machines/gen_m5_sprites.py` → `art/src/<id>.json` → 
 
 Podesty `plinth_2` (96×48) / `plinth_4` (96×96) ×3 (`assets/sprites/cellar/`, siatki `art/src/plinth_*.json` z `art/floor/gen_plinths.py`; M7, Q-132 c): żelazna płyta 3/4 z nitami pod Maszyną 2/4 Gniazd – Maszyna stoi sprite'em ×2 na środku dolnej krawędzi komórek; statyczne (placeholder), ruch brył – Animator. Osobne ikony 20×20 Maszyn – lista używa spoczynku ×2 (Q-043).
 
+## W grze – Lata, Kajdany, Scena Demona, koniec gry (M9 faza A, 07.11.2026, status `placeholder`)
+
+Źródło siatek: `art/shackles/gen_m9.py` → `art/src/*.json` → PNG (`tools/art/grid_to_png.py`); obrys `void` automatycznie, światło z lewej-góry, tylko tokeny. System designu: grupa `Years` (ikony, zrzuty ekranów), `Cards/game/shackle-card-frame.png`, `Characters/game/demon-*-angry.png`.
+
+| id | Plik | Rozmiar | Skala | Opis |
+| --- | --- | --- | --- | --- |
+| `icon_shackle_<id>` ×12 | `assets/sprites/ui/shackles/` | 16×16 | ×2 (HUD), ×6 (karta) | symbol stylu + żelazna obręcz z nitami: `heavy_sand` (klepsydra), `short_fuse` (ogarek), `usury` (monety), `year_thief` (szpon i Lata), `dry_veins` (pusta kropla), `dull_blades` (szczerbaty tasak), `cold_choir` (pęknięty dzwon), `forged_envelopes` (koperta z lakiem), `crooked_die` (krzywa kostka), `rusted_gears` (rdza), `deaf_executioner` (kaptur Kata, oczy `alarm`), `blind_confessor` (zamknięta księga, zgaszony ognik `grace-dark`) |
+| `icon_final_<id>` ×6 | jw. | 24×24 | ×2 (HUD 48 px), ×4 (karta) | Ostatnie: `cracked_glass`, `slaughterhouse_shut`, `deaf_sinners`, `house_closed`, `mutiny`, `dry_spring` – obręcz z kłódką |
+| `icon_unrest_0..4` | jw. | 16×16 | ×2 / ×4 | oko demona – Spokój … Furia (`alarm` tylko w Furii) |
+| `icon_circle` | jw. | 24×24 | ×4 | znak Kręgu (lej schodkami; numer pisze UI) |
+| `shackle_card_frame` | `assets/sprites/cards/` | 120×172 | ×2 | karta Kajdan – ramka `blood`/`scab`, okno ilustracji 108×72 (6,6), ogniwa w rogach |
+| `demon_counter_angry` | `assets/sprites/characters/` | 74×80 | ×4 | demon zdenerwowany (D11) z `demon_counter_centre` |
+| `demon_portrait_angry` | jw. | 20×20 | ×3 | awatar zdenerwowanego demona |
+| `game_end_bg` | alias `life_summary_bg` | 640×360 | ×3 | tło końca gry (robocze) |
+
+M9 faza B (07.11.2026): bez nowych plików grafiki – ekrany podpięte pod stan; animacje Animatora (Q-171) podłączone w scenach (05_animacje §11.3). Ikony Ostatnich zostają pod starymi id (`icon_final_cracked_glass` = Pęknięta Klepsydra `cracked_hourglass`, `icon_final_house_closed` = Demon nie gra `demon_folds`, `icon_final_dry_spring` = Wyschnięte Źródło `dry_well`) – `ShackleDef.icon` wskazuje id, więc zmiana nazwy nie rusza grafiki.
+
+DO NARYSOWANIA po M9: docelowe ikony 18 Kajdan (dziś symbole-placeholdery), ilustracje kart Kajdan 108×72 (dziś ikona ×6 w oknie), własne tło końca gry (dziś `life_summary_bg`) i Sceny Demona (pełnoekranowa – P20, po MVP), kajdany na postaci (wybór postaci, M11), docelowy znak Pieczęci na kresce progu w `YearsBar` (dziś blok `scab` 9 px z kropką `bone`), ikona Kajdan w przyciskach Zerwania na Ladzie (dziś sama nazwa).
+
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.

@@ -15,6 +15,8 @@
 # stat_ctx (mody z where liczone w kontekscie lupu), zegary bez statu (timers: Goraca Passa, Pozyczka – delayed,
 # zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json (cards.*) –
 # resolve_numbers() przed wykonaniem (--override dziala).
+# M9 (Kajdany, Lada za Lata): periodic (co every_s czasu zycia efekt – Zlodziej Lat, Zardzewiale Tryby), once_per_life
+# (event_hook z limitem uses), seal_shackle / break_shackle / last_chance_arm (YearsSystem) – _apply_m9.
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
@@ -28,9 +30,12 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
 	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set", &"add_key",
 	&"choir_remove_random", &"dismantle_weakest", &"shield_bad_card"]
+## Typy M9 (Lata, Kajdany) – _apply_m9.
+const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
+	&"last_chance_arm"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
-	"count"]
+	"count", "every_s", "uses"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
 ## EnvelopeSystem (envelope_buy, bad_card), MachineSystem (crystal_insert).
 const ON_LOOT: StringName = &"loot"
@@ -70,6 +75,9 @@ var start_helpers: Array[Dictionary] = []
 ## M8: zegary bez statu (zeton z licznikiem; opcjonalny efekt na koniec – delayed): {id, source, until_tick, chip,
 ## effect}. Ten sam id + zrodlo odswieza (E6). Koniec -> boost_ended {reason: expired} (+ efekt).
 var timers: Array[Dictionary] = []
+## M9: efekty cykliczne (periodic – Zlodziej Lat, Zardzewiale Tryby): {source, every, left, effect}. Czas zycia
+## (stoi w pauzie); remove_source je zdejmuje.
+var periodics: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -108,6 +116,16 @@ func tick(_ticks: int = 1) -> void:
 			machine_boosts.remove_at(j)
 			_emit_boost_ended(b, &"expired")
 		j -= 1
+	for pe: Dictionary in periodics.duplicate():
+		if not periodics.has(pe) or not Run.is_alive:
+			continue
+		pe["left"] = int(pe["left"]) - 1
+		if int(pe["left"]) > 0:
+			continue
+		pe["left"] = int(pe["every"])
+		EventBus.emit(&"effect_triggered", {"source": String(pe["source"]), "event": "periodic",
+			"type": str((pe["effect"] as Dictionary).get("type", ""))})
+		apply_effect(pe["effect"], pe["source"])
 	for t: Dictionary in timers.duplicate():
 		if int(t["until_tick"]) > now or not timers.has(t):
 			continue
@@ -386,6 +404,7 @@ func add_hook(effect: Dictionary, source: StringName) -> bool:
 		"event": event, "effect": (inner as Dictionary).duplicate(true),
 		"where": (where as Dictionary).duplicate(true) if where is Dictionary else {},
 		"first_per": str(effect.get("first_per", "")), "source": source, "seen": {},
+		"uses": int(effect.get("uses", 0)),
 	}
 	if not _handlers.has(event):
 		var c := _on_event.bind(event)
@@ -454,7 +473,9 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
-	# M4–M8: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu).
+	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu, Kajdany).
+	if M9_TYPES.has(type):
+		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
 
 
@@ -510,7 +531,7 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 			return Run.streak != null
 		&"machine_stall_timed":
 			return Run.machines != null and Run.machines.stall(StringName(str(effect.get("target", "random_active"))),
-				dur, source, chip)
+				dur, source, chip, StringName(str(effect.get("stream", MachineSystem.ENVELOPES_STREAM))))
 		&"summon_next_victim":
 			return Run.chute != null and Run.chute.summon(StringName(str(effect.get("weight", ""))),
 				float(effect.get("value_mult", 1.0)), source)
@@ -532,6 +553,30 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 		&"dismantle_weakest":
 			return Run.machines != null and Run.machines.dismantle_weakest(int(effect.get("min_tier",
 				DB.balance.get_value("cards.torn_down_min_tier", 0))), source)
+	return false
+
+
+## Typy M9 (Lata, Kajdany): periodic, once_per_life, seal_shackle, break_shackle {shackle}, last_chance_arm.
+func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	match type:
+		&"periodic":
+			var inner: Variant = effect.get("effect", {})
+			var every := DB.balance.s_to_ticks(float(effect.get("every_s", 0.0)))
+			if not inner is Dictionary or (inner as Dictionary).is_empty() or every <= 0:
+				push_error("EffectSystem: periodic bez effect albo every_s <= 0 (%s)" % source)
+				return false
+			periodics.append({"source": source, "every": every, "left": every, "effect": (inner as Dictionary).duplicate(true)})
+			return true
+		&"once_per_life":
+			var e := effect.duplicate(true)
+			e["uses"] = maxi(1, int(effect.get("uses", 1)))
+			return add_hook(e, source)
+		&"seal_shackle":
+			return Run.years_sys != null and Run.years_sys.arm_seal(source)
+		&"break_shackle":
+			return Run.years_sys != null and Run.years_sys.break_shackle(StringName(str(effect.get("shackle", ""))), source)
+		&"last_chance_arm":
+			return Run.years_sys != null and Run.years_sys.arm_last_chance(source)
 	return false
 
 
@@ -706,6 +751,10 @@ func _remove_where(pred: Callable) -> int:
 			machine_boosts.remove_at(i)
 			_emit_boost_ended(b, &"removed")
 			n += 1
+	for i in range(periodics.size() - 1, -1, -1):
+		if pred.call(periodics[i]):
+			periodics.remove_at(i)
+			n += 1
 	for i in range(timers.size() - 1, -1, -1):
 		var t: Dictionary = timers[i]
 		if pred.call(t):
@@ -736,6 +785,14 @@ func _run_hook(payload: Dictionary, h: Dictionary) -> void:
 		if seen.has(key):
 			return
 		seen[key] = true
+	# M9: once_per_life – hook z limitem wykonan (uses > 0); po ostatnim znika.
+	if int(h.get("uses", 0)) > 0:
+		h["uses"] = int(h["uses"]) - 1
+		if int(h["uses"]) <= 0:
+			var ev: StringName = h["event"]
+			hooks.erase(h)
+			if not hooks.any(func(x: Dictionary) -> bool: return x["event"] == ev):
+				_disconnect_event(ev)
 	var inner: Dictionary = h["effect"]
 	# P-026: piasek z hooka na zdarzeniu zabojstwa (hourglass.kill_capped_events) liczy sie do limitu C3,
 	# chyba ze efekt jawnie ma kill_capped: false.

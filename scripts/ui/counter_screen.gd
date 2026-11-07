@@ -3,6 +3,9 @@
 # look_left / look_right / pleased), lada i ręce, napisy działów (PAID IN BLOOD / SOULS / YEARS), towary ×5 na
 # półkach z ceną liczbą pod każdym, dymek demona (`say_key` wybranego towaru), karta wybranego (nazwa, opis, stan,
 # cena, BUY), `BACK TO THE CELLAR` (Esc). Szał: wybór Maszyny w karcie (`buy_counter {item: frenzy, machine}`).
+# M9: dział Lat na ladzie (Pieczęć, Zerwanie, Ostatnia Szansa; Danina na półce Krwi daje lata) – cena w latach na
+# plakietce `scab` z ikoną Lat (L6: „osobny kolor” = `scab` + ikona, bez nowego tokena); Zerwanie: wybór noszonych
+# Kajdan w karcie (`buy_counter {item: break_shackle, shackle}` – akcja per Kajdany; Ostatnie nie do zerwania).
 # Pauzę robi akcja (`open_counter` → push_pause(counter), `close_screen` → pop) – ekran tylko czyta
 # `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
 class_name CounterScreen
@@ -51,6 +54,7 @@ var _arrow: TextureRect
 var _say := ""
 var _pleased_t := 0.0
 var _frenzy_machine := -1
+var _break_shackle := ""  # M9: Kajdany wybrane do Zerwania (stan UI)
 var _dirty := true
 
 
@@ -111,6 +115,9 @@ func _ready() -> void:
 			EventBus.boost_started, EventBus.boost_ended, EventBus.crystal_gained, EventBus.machine_built,
 			EventBus.machine_dismantled, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
+	for s2: Signal in [EventBus.years_changed, EventBus.shackle_picked, EventBus.shackle_broken, EventBus.seal_armed,
+			EventBus.stage_sealed, EventBus.last_chance_armed]:
+		s2.connect(func(_p: Dictionary) -> void: _dirty = true)
 	EventBus.counter_bought.connect(_on_bought)
 	_set_demon(&"idle")
 
@@ -186,6 +193,14 @@ func _price_tag(it: Dictionary) -> PanelContainer:
 		n.add_child(row)
 		n.tooltip_text = tr("UI_NOT_YET")
 		return n
+	if str(it.get("currency", "")) == "years":  # M9: cena w latach – plakietka `scab` + ikona Lat, liczba `bone`
+		var y := SchemBits.box(Pal.SCAB, 3, Vector4(11, 5, 11, 5), Pal.INK)
+		var yrow := RoomBits.price_row("years", int(it.get("price", 0)), &"LabelLabel", why == "no_currency")
+		if why != "no_currency":
+			(yrow.get_child(1) as Label).add_theme_color_override(&"font_color", Pal.BONE)
+		y.add_child(yrow)
+		y.tooltip_text = tr("UI_YEARS_PRICE_TIP")
+		return y
 	var p := UiBits.panel(&"PanelPtag")
 	p.add_child(RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelDark",
 		why == "no_currency", true))
@@ -195,6 +210,7 @@ func _price_tag(it: Dictionary) -> PanelContainer:
 func _select(id: StringName) -> void:
 	selected = id
 	_frenzy_machine = -1
+	_break_shackle = ""
 	_say = ""
 	if _pleased_t <= 0.0:
 		_set_demon(_look())
@@ -273,6 +289,8 @@ func _build_offer() -> void:
 	var acts := _buy_actions(StringName(str(it["id"])))
 	if str(it.get("target", "")) == "machine":
 		col.add_child(_machine_pick(acts))
+	elif str(it.get("target", "")) == "shackle" and _has_param(acts, "shackle"):
+		col.add_child(_shackle_pick(acts))
 	var ft := UiBits.hbox(12)
 	var why := str(it.get("why", ""))
 	var price := RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelPlaque",
@@ -287,7 +305,9 @@ func _build_offer() -> void:
 	b.focus_mode = Control.FOCUS_NONE
 	var ok := not act.is_empty() and bool(act.get("enabled", false))
 	b.disabled = not ok
-	b.text = tr("UI_BUY") if ok else tr("WHY_%s" % _why(it, act).to_upper())
+	var why_b := _why(it, act)
+	b.text = tr("UI_BUY") if ok else (tr("UI_PICK_SHACKLE") if why_b == "pick_shackle" else \
+		tr("WHY_%s" % why_b.to_upper()))
 	b.pressed.connect(_on_buy.bind(act))
 	ft.add_child(b)
 	col.add_child(ft)
@@ -299,6 +319,30 @@ func _wrap(l: Label) -> Label:
 	l.custom_minimum_size = Vector2(OFFER_W - 46, 0)
 	l.size = l.custom_minimum_size
 	return l
+
+
+static func _has_param(acts: Array, key: String) -> bool:
+	return not acts.is_empty() and (acts[0]["params"] as Dictionary).has(key)
+
+
+## M9: wybór noszonych Kajdan do Zerwania – przycisk z nazwą (wybrane `Button`, podpowiedź: efekt); Ostatnie nie
+## mają akcji.
+## Zablokowane (np. brak lat) – podpis z `why_disabled` w przycisku BUY.
+func _shackle_pick(acts: Array) -> Control:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override(&"h_separation", 8)
+	flow.add_theme_constant_override(&"v_separation", 8)
+	var st := ShackleBits.years_state()
+	for a: Dictionary in acts:
+		var id := str(a["params"]["shackle"])
+		var sh := ShackleBits.find(st, id)
+		var b := RoomBits.small_button(ShackleBits.shackle_name(sh), id == _break_shackle)
+		b.tooltip_text = ShackleBits.tooltip(sh, int(st.get("break_price", 0)))
+		b.pressed.connect(func() -> void:
+			_break_shackle = id
+			_dirty = true)
+		flow.add_child(b)
+	return flow
 
 
 func _why(it: Dictionary, act: Dictionary) -> String:
@@ -338,10 +382,19 @@ func _buy_actions(id: StringName) -> Array:
 	return out
 
 
-## Akcja do BUY: przy Szale – ta z wybraną Maszyną (bez wyboru: pierwsza, zablokowana z `no_target`).
+## Akcja do BUY: przy Szale – ta z wybraną Maszyną, przy Zerwaniu – z wybranymi Kajdanami (bez wyboru: pierwsza,
+## zablokowana z `no_target`).
 func _pick_action(acts: Array) -> Dictionary:
 	if acts.is_empty():
 		return {}
+	if _has_param(acts, "shackle"):
+		for a: Dictionary in acts:
+			if str(a["params"]["shackle"]) == _break_shackle:
+				return a
+		var b0: Dictionary = (acts[0] as Dictionary).duplicate()
+		b0["enabled"] = false
+		b0["why_disabled"] = "pick_shackle"
+		return b0
 	if not (acts[0]["params"] as Dictionary).has("machine"):
 		return acts[0]
 	for a: Dictionary in acts:

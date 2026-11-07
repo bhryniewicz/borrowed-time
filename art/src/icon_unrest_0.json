@@ -1,0 +1,32 @@
+{
+ "id": "icon_unrest_0",
+ "out": "assets/sprites/ui/shackles/icon_unrest_0.png",
+ "note": "Niepokój Demona etap 0 (calm) – oko demona 16×16 ×2 (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "...VVVVVVVVVV...",
+   "..VffffffffffV..",
+   ".VfFFFFFFFFFFfV.",
+   "..VDDDDDDDDDDV..",
+   "...VVVVVVVVVV...",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

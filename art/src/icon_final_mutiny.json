@@ -1,0 +1,44 @@
+{
+ "id": "icon_final_mutiny",
+ "out": "assets/sprites/ui/shackles/icon_final_mutiny.png",
+ "note": "Ostatnie Kajdany mutiny (top tag automation) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "........VVVVV...........",
+   ".......VDDDDDV..........",
+   "......VDrrrrrDV.........",
+   ".....VDrrrrrrrDV........",
+   ".....VDrVrrrVrDV........",
+   ".....VDrrrrrrrDV........",
+   ".....VDDrrrrrDDV........",
+   "....VDDDDDDDDDDDVV......",
+   ".....VVVVVVVVVaaaaV.....",
+   "............VaAAAAV.....",
+   "..........VVaAAAAV......",
+   ".........VffaAAVV.......",
+   "........VffVVVV.........",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

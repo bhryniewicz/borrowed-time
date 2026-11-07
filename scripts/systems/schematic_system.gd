@@ -58,6 +58,8 @@ var next_offer_tick: int = 0
 var offers_shown: int = 0
 var offers_picked: int = 0
 var picked: Array[String] = []
+## M9: rerolle oferty w zyciu (cena w latach rosnie – schematics.reroll_years + reroll_growth × uzycia).
+var rerolls: int = 0
 var _connections: Array[Dictionary] = []
 
 
@@ -95,6 +97,7 @@ func start_life() -> void:
 	offers_shown = 0
 	offers_picked = 0
 	picked = []
+	rerolls = 0
 	_reset_progress()
 	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
 	if def_of(start_id) != null:
@@ -350,22 +353,7 @@ func _grant(id: StringName, source: StringName, cost: Dictionary, crystals: Arra
 ## Kandydaci: tier II–III, offerable, nie kupieni, z kupionym poprzednikiem; w rodzinie najpierw wezly z
 ## niespelnionym celem. Jedna karta na rodzine (strumien offers), najwyzej schematics.offer_count kart.
 func make_offer() -> Dictionary:
-	var cards: Array[StringName] = []
-	for fam in FAMILIES:
-		var goal_c: Array[StringName] = []
-		var avail_c: Array[StringName] = []
-		for d in all_defs():
-			if d.family != fam or not d.offerable or d.legendary or d.tier < TIER_II or bought.has(d.id) \
-					or not prereq_ok(d):
-				continue
-			(avail_c if goal_met(d.id) else goal_c).append(d.id)
-		var pool := goal_c if not goal_c.is_empty() else avail_c
-		if not pool.is_empty():
-			cards.append(pool[Rng.randi_range(OFFERS_STREAM, 0, pool.size() - 1)])
-	var max_cards := int(DB.balance.get_value("schematics.offer_count", 0))
-	if cards.size() > max_cards:
-		Rng.shuffle(OFFERS_STREAM, cards)
-		cards.resize(max_cards)
+	var cards := _offer_cards_draw()
 	if cards.is_empty():
 		EventBus.emit(&"schematic_offer_skipped", {"reason": "no_candidates",
 			"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
@@ -384,6 +372,62 @@ func make_offer() -> Dictionary:
 		"say_key": key, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)}
 	EventBus.emit(&"schematic_offer_shown", payload)
 	return payload
+
+
+## M9: cena rerolla w latach = (reroll_years + reroll_growth × rerolle w zyciu) × Krag years_price_mult (w gore).
+func reroll_price() -> int:
+	var base := float(DB.balance.get_value("schematics.reroll_years", 0)) \
+		+ float(DB.balance.get_value("schematics.reroll_growth", 0)) * rerolls
+	return ceili(base * float(Run.circle_def().get("years_price_mult", 1.0)) - ResolveSystem.EPS)
+
+
+## {ok, why}: no_offer, no_currency (za malo lat).
+func can_reroll() -> Dictionary:
+	if not has_offer():
+		return {"ok": false, "why": WHY_NO_OFFER}
+	if Run.currency_value(&"years") < reroll_price():
+		return {"ok": false, "why": CounterSystem.WHY_NO_CURRENCY}
+	return {"ok": true, "why": &""}
+
+
+## Reroll (sprawdz can_reroll): placi latami, nowe karty (strumien offers), ten sam czas oferty
+## -> schematic_offer_rerolled {ids, prev, price, rerolls}.
+func reroll_offer() -> Dictionary:
+	var price := reroll_price()
+	Run.spend(&"years", price, &"reroll_offer")
+	rerolls += 1
+	var prev: Array = (offer["ids"] as Array).duplicate()
+	var cards := _offer_cards_draw()
+	var ids: Array[String] = []
+	for c in cards:
+		ids.append(String(c))
+	if not ids.is_empty():
+		offer["ids"] = ids
+	var payload := {"ids": (offer["ids"] as Array).duplicate(), "prev": prev, "price": price, "rerolls": rerolls,
+		"cards": offer_cards(), "next_price": reroll_price()}
+	EventBus.emit(&"schematic_offer_rerolled", payload)
+	return payload
+
+
+## Karty oferty: jedna na rodzine (najpierw z niespelnionym celem), najwyzej schematics.offer_count (strumien offers).
+func _offer_cards_draw() -> Array[StringName]:
+	var cards: Array[StringName] = []
+	for fam in FAMILIES:
+		var goal_c: Array[StringName] = []
+		var avail_c: Array[StringName] = []
+		for d in all_defs():
+			if d.family != fam or not d.offerable or d.legendary or d.tier < TIER_II or bought.has(d.id) \
+					or not prereq_ok(d):
+				continue
+			(avail_c if goal_met(d.id) else goal_c).append(d.id)
+		var pool := goal_c if not goal_c.is_empty() else avail_c
+		if not pool.is_empty():
+			cards.append(pool[Rng.randi_range(OFFERS_STREAM, 0, pool.size() - 1)])
+	var max_cards := int(DB.balance.get_value("schematics.offer_count", 0))
+	if cards.size() > max_cards:
+		Rng.shuffle(OFFERS_STREAM, cards)
+		cards.resize(max_cards)
+	return cards
 
 
 func has_offer() -> bool:
@@ -527,6 +571,7 @@ func settle(summary: Dictionary) -> void:
 	summary["tier3_first_at_s"] = first3
 	summary["goal_progress"] = _progress_json()
 	summary["offers_shown"] = offers_shown
+	summary["offer_rerolls"] = rerolls
 	summary["offers_picked"] = picked.duplicate()
 	Meta.last_life_top_family = top_family()
 	summary["top_family"] = String(Meta.last_life_top_family)
@@ -567,7 +612,7 @@ func to_json() -> Dictionary:
 			if has_offer() else {},
 		"next_offer_s": DB.balance.ticks_to_s(maxi(0, next_offer_tick - Run.life_time_ticks)) if next_offer_tick > 0
 			else -1.0,
-		"offers_shown": offers_shown, "offers_picked": offers_picked,
+		"offers_shown": offers_shown, "offers_picked": offers_picked, "rerolls": rerolls, "reroll_price": reroll_price(),
 	}
 
 

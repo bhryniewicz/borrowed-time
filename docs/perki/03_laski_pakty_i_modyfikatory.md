@@ -74,36 +74,47 @@ Boosty z Lady kupione drugi raz w trakcie działania: **odświeżają** licznik 
 
 ---
 
-## 5. Kajdany – „negatywne perki” z Lat (11 + 6 Ostatnich – D31)
+## 5. Kajdany – „negatywne perki” z Lat (12 + 6 Ostatnich – D31, D83/Q-166 p. 6)
 
-Źródło: Niepokój Demona (L4): progi 25 / 50 / 75 / 90% Progu → 1 / 1 / 2 / 2 Kajdany; wybór **1 z 3** kart (2 stylu + 1 ogólna; tag < 10% udziału nie wypada; Krąg V: 2 karty). Czas: **do końca życia**; zdjęcie tylko Zerwaniem Kajdan (12 lat); Pieczęć (5 lat – D24) blokuje najbliższe Kajdany, przy progu z 2 Kajdanami jedne z dwóch (gracz wybiera). Progów się nie cofa. Kajdany **nie stackują się same ze sobą** (to samo Kajdany nie wypadnie drugi raz w życiu `# ROBOCZE`). HUD: rząd ikon Kajdan pod licznikiem `LATA`, tooltip z liczbami; Ostatnie – osobna, większa ikona (L6). Nazwy EN robocze.
+Źródło: Niepokój Demona (L4): progi 25 / 50 / 75 / 90% Progu → 1 / 1 / 2 / 2 Kajdany; wybór **1 z 3** kart (2 z tagów stylu ≥ 10% + 1 ogólna `time`/`economy`; Krąg V: 2 karty). Brak drugiej różnej karty w tagu (np. `spare` ma jedną) → inny styl ≥ 10% → pula ogólna → reszta (D83, Q-166 p. 6). Profil liczy **wszystkie 6 tagów** (`balance.profile.weights`), `top_tag()` z 6 (Q-166 p. 10). Czas: **do końca życia**; zdjęcie tylko Zerwaniem Kajdan (12 lat); Pieczęć (5 lat – D24) blokuje najbliższe Kajdany, przy progu z 2 Kajdanami jedne z dwóch (gracz wybiera). Progów się nie cofa. Te same Kajdany nie wypadną drugi raz, dopóki są noszone (zerwane mogą wrócić). Bez Zakładów i Ruletki (D9). HUD: rząd ikon Kajdan pod licznikiem `YEARS`, tooltip z liczbami; Ostatnie – osobna, większa ikona (L6).
 
-| Kajdany PL | EN (ROBOCZE) | Tag | Efekt (przemapowany) | Stat | Uwaga |
+**Dane (M9):** `data/shackles/<id>.tres` (`ShackleDef`), liczby **wyłącznie** jako ścieżki `balance.json → shackles.<id>.*` (D118; `--override` działa), opis przez `desc_args` (TextFmt) – liczba na karcie = liczba w kodzie (F9). Teksty `SHACKLE_<ID>_NAME/_DESC`. Wszystkie typy efektów `implemented`. Wszystkie liczby ROBOCZE (Lata §5.5).
+
+| id | Kajdany PL / EN | Tag | Efekt (tekst na karcie, EN) | Efekt w danych | Liczby (`balance.json`) | Ikona |
+| --- | --- | --- | --- | --- | --- | --- |
+| `heavy_sand` | Ciężki Piasek / HEAVY SAND | `time` | The sand falls ×1.1 faster. | `stat_mod sand_rate_mult` mult | `shackles.heavy_sand.value` **1.1** (P-059 A: 1.2 → 1.1) | `icon_shackle_heavy_sand` |
+| `short_fuse` | Krótszy Lont / SHORT FUSE | `time` | The alarm sounds 0:30 sooner and Last Chance returns 0:30 less sand. | `stat_mod alarm_threshold_s` add; `stat_mod last_chance_sand_s` add | `alarm_add_s` +30 (30 → 60 s), `last_chance_add_s` −30 (1:00 → 0:30) | `icon_shackle_short_fuse` |
+| `usury` | Lichwa / USURY | `economy` | Envelopes, Counter goods, Machines and schematics cost 25% more. | `stat_mod price_mult_all` mult | `shackles.usury.value` 1.25 | `icon_shackle_usury` |
+| `year_thief` | Złodziej Lat / YEAR THIEF | `economy` | Every 2:00 the demon takes back 2 years. | `periodic {every_s, add_years}` | `year_thief.every_s` 120, `year_thief.years` −2 | `icon_shackle_year_thief` |
+| `dry_veins` | Wyschnięte Żyły / DRY VEINS | `kill` | Kills return at most 7.5 s of sand per minute. | `stat_mod kill_bonus_cap_s_per_min` mult (limit C3 15 → 7,5 s/min; **P-059 A** – dawniej `blood_mult_verdict` ×0,75: krwawy +3% życia) | `shackles.dry_veins.kill_cap_mult` 0.5 | `icon_shackle_dry_veins` |
+| `dull_blades` | Tępe Ostrza / DULL BLADES | `kill` | Verdict Machines work 30% longer. | `stat_mod machine_cycle_mult_verdict` mult | `shackles.dull_blades.value` 1.3 | `icon_shackle_dull_blades` |
+| `cold_choir` | Zimny Chór (d. Zimne Cele) / COLD CHOIR | `spare` | The Ransom slows the sand by at most 5%. | `stat_mod ransom_cap` mult (limit C6 15% → 5%; **P-059 A** – dawniej `choir_income_mult` ×0,7: duszny +2% życia; tekst: `counter.ransom_cap × mult × 100`, format `int`) | `shackles.cold_choir.ransom_cap_mult` 0.33 | `icon_shackle_cold_choir` |
+| `forged_envelopes` | Fałszywe Koperty / FORGED ENVELOPES | `gamble` | Every Envelope except Fine Print holds +1 bad card. | `stat_mod extra_bad_per_envelope` add | `shackles.forged_envelopes.value` 1 | `icon_shackle_forged_envelopes` |
+| `crooked_die` | Krzywa Kość (d. Krzywy Bęben) / CROOKED DIE | `gamble` | Trials give 40% less loot. | `stat_mod trial_loot_mult` mult – **×0,6** (P-059 A: 0,8 → 0,6; Q-166 p. 8): Próba 1,15 → 0,69 | `shackles.crooked_die.value` 0.6 | `icon_shackle_crooked_die` |
+| `rusted_gears` | Zardzewiałe Tryby / RUSTED GEARS | `automation` | The gears rust: time gives 25% fewer years. | `stat_mod years_time_mult` mult (**P-059 A** – dawniej `periodic machine_stall_timed` 0:30 co 3:00: ±5% życia; automatyzacja zbiera lata głównie z czasu) | **tymczasowo** `shackles.dry_veins.value` 0.75 → docelowo `shackles.rusted_gears.years_time_mult` 0.75 (Q-184) | `icon_shackle_rusted_gears` |
+| `deaf_executioner` | Głuchy Kat / DEAF EXECUTIONER | `automation` | Each Executioner takes 10 Blood upkeep every 0:30. | `stat_mod helper_upkeep_mult_executioner` mult – utrzymanie ×2 (**P-059 A** – dawniej tempo ×0,7: 0% życia; osobny wpis – Q-166 p. 6) | `shackles.deaf_executioner.upkeep_mult` 2 | `icon_shackle_deaf_executioner` |
+| `blind_confessor` | Ślepy Spowiednik / BLIND CONFESSOR | `automation` | Each Confessor takes 0:06 of sand upkeep every 0:30. | `stat_mod helper_upkeep_mult_confessor` mult – utrzymanie ×2 (**P-059 A** – dawniej tempo ×0,7: automation +14% życia) | `shackles.blind_confessor.upkeep_mult` 2 | `icon_shackle_blind_confessor` |
+
+Rozkład tagów: `kill` 2, `spare` 1, `gamble` 2, `automation` 3, `time` 2, `economy` 2. Uwagi: Ciężki Piasek sumuje się z Pact of Flesh (odchylenia dodawane – `perki/00` §5.3); Lichwa + karta Demon Pamięta → +50%; ceny w latach (Pieczęć, Zerwanie, Ostatnia Szansa) Lichwa nie rusza (ROBOCZE, Q-174 c); Złodziej Lat nie obniża szczytu lat (progi nie wracają); Woskowa Pieczęć nadal chroni pierwszą Czarną; Zardzewiałe Tryby tną tylko lata z czasu (Naznaczeni, Danina, Krwawa Godzina bez zmian). **P-059 A (M9, D83):** Kajdany stylowe przerobione na koszt w czasie lub latach – waluta nie zamienia się w czas (limit C3, D95), więc karty tnące Krew/Dusze nie bolały; liczby ROBOCZE, pomiar Analityka (Q-184).
+
+### 5.1 Ostatnie Kajdany (Scena Demona, bez wyboru, nie do zdjęcia ani zapieczętowania; Krąg VII: dwa)
+
+Demon bierze Kajdany dla tagu profilu ≥ 10% od największego (`targets_profile == tag`); brak → `years.final_default` = Pęknięta Klepsydra.
+
+| id | PL / EN | Kogo trafia (`targets_profile`) | Efekt (tekst na karcie, EN) | Efekt w danych | Ikona |
 | --- | --- | --- | --- | --- | --- |
-| Ciężki Piasek | HEAVY SAND | `time` | Piasek leci 1,2× szybciej | `sand_rate_mult` ×1.2 | sumuje się z Pact of Flesh (+0.10) → 1.30 |
-| Krótszy Lont | SHORT FUSE | `time` | Alarm od 60 s; Ostatnia Szansa daje 0:30 zamiast 1:00 | `alarm_threshold_s` 60; `last_chance_sand_s` ×0.5 | Borrowed Minute bez zmian |
-| Lichwa | USURY | `economy` | Wszystkie ceny +25% (Lada, Koperty, Maszyny, schematy, zębatki, Zaplecze) | `all_prices_mult` ×1.25 | + karta Demon Pamięta (1:00) → +50% |
-| Złodziej Lat | YEAR THIEF | `economy` | Co 2 min demon zabiera 2 lata | `years_drain_per_2min` 2 | nie obniża szczytu Lat (progi nie wracają) |
-| Wyschnięte Żyły | DRY VEINS | `kill` | Krew z Wyroków −25% | `blood_mult_verdict` ×0.75 | |
-| Tępe Ostrza | DULL BLADES | `kill` | Wyroki pracują 30% dłużej | `machine_cycle_mult_verdict` ×1.3 | |
-| **Zimny Chór** (d. Zimne Cele) | COLD CHOIR | `spare` | Chór daje 30% mniej Dusz | `choir_income_mult` ×0.7 | d. „Nawrócenie 30% wolniej” – Nawrócenia nie ma (P4); przemapowane na dochód Chóru (sekcja 3 decyzji) |
-| Fałszywe Koperty | FORGED ENVELOPES | `gamble` | +1 zła karta w każdej Kopercie (Szara/Czerwona; Popielata: klauzula zawsze; Czarna: zła 70%) `# ROBOCZE` | `envelope_bad_add` +1 | Wax Seal nadal chroni pierwszą Czarną |
-| **Krzywy Bęben** → **Krzywa Kość** | CROOKED DIE | `gamble` | Łup z Prób ×1,6 zamiast ×2 | `trial_loot_mult` 1.6 | d. „wypłaty z Ruletki −20%” – Ruletki jako ekranu nie ma (W4); przemapowane na mnożnik Próby |
-| Zardzewiałe Tryby | RUSTED GEARS | `automation` | Jedna losowa Maszyna stoi 30 s co 3 min | `trigger every 180 s → timed 30 s flag machine_jammed{random}` | Maszyna z pomocnikiem też; `JAMMED` nad Maszyną |
-| Głuchy Kat / Ślepy Spowiednik | DEAF EXECUTIONER / BLIND CONFESSOR | `automation` | Pomocnicy danej klasy pracują 30% wolniej (karta losuje klasę, której gracz ma więcej) | `helper_speed_mult_executioner` lub `_confessor` ×0.7 | |
+| `cracked_hourglass` | Pęknięta Klepsydra / CRACKED HOURGLASS | `default` (brak tagu ≥ 10%) | The sand falls ×1.5 faster. | `stat_mod sand_rate_mult` mult, `shackles.cracked_hourglass.value` 1.5 | `icon_final_cracked_glass` |
+| `slaughterhouse_shut` | Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT | `kill` | Verdicts give no Blood and no years. | `flag_set verdict_disabled` (Trofea i Próba-śmierć bez zmian – `mechaniki/11` §3) | `icon_final_slaughterhouse_shut` |
+| `deaf_sinners` | Głusi Grzesznicy / DEAF SINNERS | `spare` | No Trial survives with a chance above 40%. | `set trial_survive_floor` (działa jako **górny limit** szansy, po `trial_survive_cap` – Q-174), `shackles.deaf_sinners.value` 0.4 | `icon_final_deaf_sinners` |
+| `demon_folds` | Demon nie gra / THE DEMON FOLDS | `gamble` | No more Envelopes, Fine Print included. | `flag_set envelopes_disabled` | `icon_final_house_closed` |
+| `mutiny` | Bunt / MUTINY | `automation` | Helpers revolt: every 0:30 each Executioner takes 10 Blood and each Confessor 0:06 of sand. | `stat_mod helper_upkeep_mult_executioner` mult + `stat_mod helper_upkeep_mult_confessor` mult – utrzymanie ×2 obu klas, pomocnicy **pracują** (**P-059 A** – dawniej `flag_set helpers_disabled`: automation +29% życia, bo pomocnicy kosztowali więcej, niż dawali; teraz Bunt podnosi cenę stylu – płać albo zwolnij). Z Głuchym Katem / Ślepym Spowiednikiem: ×3 (odchylenia dodawane, max stat 3). Liczby **tymczasowo** `shackles.deaf_executioner.upkeep_mult` / `blind_confessor.upkeep_mult` → docelowo `shackles.mutiny.upkeep_mult` (Q-184) | `icon_final_mutiny` |
+| `dry_well` | Wyschnięte Źródło / DRY WELL | `time` (Q-166 p. 9; bez osobnego tagu `marked`) | No new Marked appear; years already flowing keep coming. | `flag_set marked_disabled`; trwające raty lat biegną | `icon_final_dry_spring` |
 
-### 5.1 Ostatnie Kajdany (Scena Demona, bez wyboru, nie do zdjęcia; Krąg VII: dwa)
+Nazwy EN: CRACKED HOURGLASS zamiast CRACKED GLASS (kolizja z kartą `cracked_glass` PĘKNIĘTE SZKŁO z M8; id ikony bez zmian), THE DEMON FOLDS (jak `mechaniki/11`; dawniej tu THE HOUSE IS CLOSED), DRY WELL (dawniej DRY SPRING). HUD: Ostatnie Kajdany jako duża ikona `alarm` na początku rzędu; tooltip z „CANNOT BE BROKEN”.
 
-| PL | EN (ROBOCZE) | Kogo trafia (najwyższy tag) | Efekt | Stat |
-| --- | --- | --- | --- | --- |
-| Pęknięta Klepsydra | CRACKED GLASS | domyślne (brak wyraźnego tagu) | Piasek 1,5× szybciej | `sand_rate_mult` ×1.5 |
-| Zamknięta Rzeźnia | SLAUGHTERHOUSE SHUT | `kill` | Wyroki nie dają Krwi ani lat (Trofea i +1 s zostają `# ROBOCZE`) | `blood_mult_verdict` ×0; `years_on_marked_kill` 0 |
-| Głusi Grzesznicy | DEAF SINNERS | `spare` | Każda Próba ma szansę **maks. 40%** | `trial_survive_floor` 0.40 |
-| Demon nie gra | THE HOUSE IS CLOSED | `gamble` | Koperty wyłączone (Drobny Druk też) | `envelopes_disabled` |
-| Bunt | MUTINY | `automation` | Pomocnicy przestają pracować (stoją, utrzymanie dalej płatne `# ROBOCZE`) | `helpers_disabled` |
-| Wyschnięte Źródło | DRY SPRING | Naznaczeni (gdy lata z Naznaczonych > 50% zebranych) | Naznaczeni przestają się pojawiać | `marked_chance_pct` 0 |
+### 5.2 Kwestie demona (M9, `locale/strings.csv`)
 
-HUD: Ostatnie Kajdany jako duża ikona `alarm` na początku rzędu; tooltip z „CANNOT BE BROKEN”.
+`SHACKLE_SAY_1..4` – dymek na ekranie wyboru Kajdan wg etapu Niepokoju (bez liczb na sztywno; liczba Kajdan i % progu są na ekranie z danych). `DEMON_SCENE_1..3` – Scena (krok 2 z `{cut}` = lata zabrane, liczba z `years_state.scene.line_args`; `{threshold}` nieużyte, bo przychodzi jako float – Q-176). `DEMON_END_1..2` – koniec gry (demon zdenerwowany, D11). `CIRCLE_1..7_RULE` – zasada Kręgu na `NEW CIRCLE UNLOCKED` bez liczb na sztywno (Próg stoi osobno w `UI_CIRCLE_THRESHOLD_FMT`; liczby po Q-176).
 
 ---
 
@@ -179,9 +190,9 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 | Stat | Źródła (wszystkie warstwy) | Składanie | Limit |
 | --- | --- | --- | --- |
 | `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = `stop_sand_timed` (poza statem) | suma odchyleń; zatrzymanie nadrzędne | min 0.5, max 2.0 |
-| `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Grzech +20; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 |
-| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; Grzech +50%; Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25%; Zamknięta Rzeźnia ×0 | suma odchyleń; ×0 jako warstwa | – |
+| `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Grzech +20; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 (`set trial_survive_floor` – górny limit) |
+| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; Grzech +50%; Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25% (`blood_mult_verdict`); Zamknięta Rzeźnia = flaga `verdict_disabled` (0 Krwi i 0 lat z Wyroków, poza statem) | suma odchyleń; flaga nadrzędna | – |
 | `recruit_cost_mult` | Quick Recruit 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |
 | `helper_slots_start` | 2; Third Hand +1; Dłoń −1; Pact of the Flock (zajmuje 1 od startu); One Stays (zajmuje 1) | suma | 1–4 |
 | `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; Tłum +1 ×4; drzewko RINGS +2 | suma | 2–9 (ściana) |
-| `all_prices_mult` | Lichwa (Kajdany) 1.25; Demon Pamięta 1.25 (1:00); Krąg VI (tylko lata) | suma odchyleń | max 1.5 |
+| `price_mult_all` (d. `all_prices_mult`) | Lichwa (Kajdany) 1.25; Demon Pamięta 1.25 (1:00); ceny w latach go nie biorą – Krąg VI ma osobny `years_price_mult` 1.25 | suma odchyleń | 0.5–2.0 |

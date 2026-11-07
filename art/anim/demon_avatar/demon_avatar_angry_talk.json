@@ -1,0 +1,63 @@
+{
+  "id": "demon_avatar_angry_talk",
+  "character": "demon_avatar",
+  "animation": "angry_talk",
+  "out": "assets/anim/demon_avatar/demon_avatar_angry_talk.png",
+  "fps": 4,
+  "loop": true,
+  "durations": [
+    1,
+    1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "preview_scale": 8,
+  "title": "Demon · zdenerwowany mówi (awatar)",
+  "note": "Awatar 20×20 dolnego paska przy końcu gry: kl. 0 = demon_portrait_angry; kl. 1 = szczęka 1 px w dół (jak talk). Ogranicz ruch = kl. 0.",
+  "frames": [
+    [
+      "....VV........VV....",
+      "...VaV........VvV...",
+      "...VaAV......VAvV...",
+      "..VaAV........VAvV..",
+      "..VaAVVVVVVVVVVAvV..",
+      "...VAVFFFFfffDVAV...",
+      "....VFFbFfffffDV....",
+      "....VFDFfffffDDV....",
+      "....VVVVDffDVVVV....",
+      "....VRVVVffVVVRV....",
+      "....VFfbffffbfDV....",
+      "....VFfFfVVfFfDV....",
+      ".....VfbffffbfV.....",
+      ".....VfVBVVBVDV.....",
+      "......VffVVfDV......",
+      ".......VffDDV.......",
+      "..VVVVV.VfDV.VVVVV..",
+      ".VvvvvvVVbbVVvvvvvV.",
+      "VAvvvvvvVFFVvvvvvvaV",
+      "VaAvvvvvvbbvvvvvvAaV"
+    ],
+    [
+      "....VV........VV....",
+      "...VaV........VvV...",
+      "...VaAV......VAvV...",
+      "..VaAV........VAvV..",
+      "..VaAVVVVVVVVVVAvV..",
+      "...VAVFFFFfffDVAV...",
+      "....VFFbFfffffDV....",
+      "....VFDFfffffDDV....",
+      "....VVVVDffDVVVV....",
+      "....VRVVVffVVVRV....",
+      "....VFfbffffbfDV....",
+      "....VFfFfVVfFfDV....",
+      ".....VfbffffbfV.....",
+      ".....VfVVVVVVDV.....",
+      "......VfBVVBDV......",
+      ".......VffDDV.......",
+      "..VVVVV.VfDV.VVVVV..",
+      ".VvvvvvVVbbVVvvvvvV.",
+      "VAvvvvvvVFFVvvvvvvaV",
+      "VaAvvvvvvbbvvvvvvAaV"
+    ]
+  ]
+}

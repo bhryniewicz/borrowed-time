@@ -1,0 +1,43 @@
+{
+ "id": "icon_final_slaughterhouse_shut",
+ "out": "assets/sprites/ui/shackles/icon_final_slaughterhouse_shut.png",
+ "note": "Ostatnie Kajdany slaughterhouse_shut (top tag kill) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "....VVVV........VVVV....",
+   "...VaaaaV......VaaaaV...",
+   "...VaAAAaV....VaAAAaV...",
+   "....VaAAAaV..VaAAAaV....",
+   ".....VaAAAaVVaAAAaV.....",
+   "......VaAAAaaAAAaV......",
+   ".......VaAAAAAAaV.......",
+   "........VaAAAAaV........",
+   ".......VffAAAAffV.......",
+   "......VFffVaaVffFV......",
+   ".....VFffV.VV.VffFV.....",
+   "....VFffV......VffFV....",
+   "...VffVV........VVffV...",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

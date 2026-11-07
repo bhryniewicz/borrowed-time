@@ -37,6 +37,7 @@ func _hands_free(seed: int, max_s: float) -> Dictionary:
 	while Run.is_alive:
 		GameAPI.advance(step)
 		if Run.is_alive:
+			bot.years_step()
 			bot.helper_step()
 	return GameAPI.last_summary
 

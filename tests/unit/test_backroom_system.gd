@@ -134,12 +134,13 @@ func test_use_key_slot_refused_when_floor_full() -> void:
 	assert_eq(Run.keys, 1)
 
 
-func test_use_key_year_not_yet_before_m9() -> void:
+func test_use_key_year_active_from_m9() -> void:
 	Run.add_keys(1, &"test")
 	var a := _key_action("year")
 	assert_false(a.is_empty(), "+1 YEAR widoczne")
-	assert_eq(a["why_disabled"], BackroomSystem.WHY_NOT_YET)
-	assert_false(bool(_key("year")["ok"]))
+	assert_true(bool(a["enabled"]), "M9: Klucz +1 YEAR aktywny (D1)")
+	assert_true(bool(_key("year")["ok"]))
+	assert_eq(float(Run.years_sys.by_source.get("key", 0.0)), 1.0)
 
 
 func test_key_cancel_keeps_key() -> void:

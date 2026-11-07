@@ -531,9 +531,11 @@ func stalled_s(m: MachineInst) -> float:
 	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
 
 
-## Postoj: random_active (losowa Maszyna active – strumien envelopes; brak -> false), rodzina (verdict/penance/trial)
+## Postoj: random_active (losowa Maszyna active – strumien `stream`, domyslnie envelopes; M9 Kajdany: shackles;
+## brak -> false), rodzina (verdict/penance/trial)
 ## albo all. Zeton (chip) w EffectSystem.timers. -> machine_stalled {machine (−1 = rodzina), family, target, stall_s}.
-func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary = {}) -> bool:
+func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary = {},
+		stream: StringName = ENVELOPES_STREAM) -> bool:
 	if ticks <= 0:
 		return false
 	var until := Run.life_time_ticks + ticks
@@ -547,7 +549,7 @@ func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary 
 					active.append(m)
 			if active.is_empty():
 				return false
-			var pick := active[Rng.randi_range(ENVELOPES_STREAM, 0, active.size() - 1)]
+			var pick := active[Rng.randi_range(stream, 0, active.size() - 1)]
 			pick.stall_until_tick = maxi(pick.stall_until_tick, until)
 			machine = pick.id
 			family = String(pick.family)

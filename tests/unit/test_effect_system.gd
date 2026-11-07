@@ -134,9 +134,10 @@ func test_apply_effect_add_sand_instant() -> void:
 
 func test_planned_type_ignored() -> void:
 	var r := Run.effects.stat(&"sand_rate_mult")
-	# M8: sand_rate_mult_timed implemented – typ planned to once_per_life (M9).
-	assert_false(Run.effects.apply_effect({"type": "once_per_life", "event": "victim_died", "effect": {}, "uses": 1},
-		&"card:haste"))
+	# M9: wszystkie typy katalogu implemented – typ planned symuluje wpis dopisany w pamieci.
+	DB.effects.append({"id": "test_planned_type", "status": "planned"})
+	assert_false(Run.effects.apply_effect({"type": "test_planned_type"}, &"card:haste"))
+	DB.effects.pop_back()
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), r, 0.0001)
 	assert_false(Run.effects.apply_effect({"type": "no_such_type"}, &"card:x"))
 
@@ -154,7 +155,9 @@ func test_catalog_statuses() -> void:
 	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
 			"machine_boost_timed", "ransom_step", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
-	assert_eq(status.get("once_per_life"), "planned")
+	# M9
+	for id in ["once_per_life", "seal_shackle", "break_shackle", "last_chance_arm", "periodic"]:
+		assert_eq(status.get(id), "implemented", id)
 	# M8
 	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set", "shield_bad_card"]:
 		assert_eq(status.get(id), "implemented", id)

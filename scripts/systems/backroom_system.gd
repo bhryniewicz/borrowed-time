@@ -249,12 +249,16 @@ func sacrifice(part: StringName) -> Dictionary:
 	sacrificed.append(row)
 	if Run.counter != null:
 		Run.counter.refresh_ransom()
+	var years := float(DB.balance.get_value("years.chapel_years_each", 0.0))
 	var payload := {
 		"part": String(part), "sand_s": sand_s, "stat": String(stat_id), "op": str(effect.get("op", "")),
 		"value": float(effect.get("value", 0.0)), "before": before, "after": after,
-		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
+		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "years": years,
 	}
 	EventBus.emit(&"body_part_sacrificed", payload)
+	# M9 (Q-166 p. 2, L2 – ROBOCZE): kazda czesc ciala dodatkowo +years.chapel_years_each lat (zrodlo chapel).
+	if years > 0.0 and Run.years_sys != null:
+		Run.years_sys.add_years(years, &"chapel")
 	return payload
 
 

@@ -7,7 +7,7 @@ extends Node
 
 ## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
 const PAUSE_REASONS: Array[StringName] = [
-	&"build", &"drafting", &"envelope", &"counter", &"shackles", &"offer", &"demon_scene", &"upgrade_tree",
+	&"build", &"drafting", &"envelope", &"counter", &"shackles", &"offer", &"demon_scene", &"game_end", &"upgrade_tree",
 	&"menu", &"tutorial_modal", &"debug",
 ]
 ## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.

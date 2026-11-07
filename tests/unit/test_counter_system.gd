@@ -94,6 +94,44 @@ func test_ransom_cap_15_with_quiet_sand() -> void:
 	assert_almost_eq(Hourglass.rate(), 0.85 * 0.96, 0.0001, "Okup −15% i Cichy Piasek −4% osobno")
 
 
+## Q-180 / P-059 A / P-063 B: ransom_cap to stat z zakresem (min 0, max 0.30) – Kajdany obnizaja (Okup max 5%),
+## perki/wezly podnosza; twarde limity (min = max, np. trial_survive_cap) dalej odrzucane przez walidator.
+func test_ransom_cap_modifiable_by_effects() -> void:
+	Run.souls = 1000
+	Run.effects.add_mod(&"ransom_cap", &"mult", 0.34, &"shackle:cold_choir")
+	assert_almost_eq(Run.effects.stat(&"ransom_cap"), 0.15 * 0.34, 0.0001)
+	assert_true(bool(_buy("ransom")["ok"]), "1. Okup (5%) miesci sie w 5,1%")
+	assert_eq(Run.counter.can_buy(&"ransom")["why"], CounterSystem.WHY_LIMIT, "2. juz nie")
+	assert_almost_eq(Run.counter.ransom_pct(), _b("counter.ransom_step"), 0.0001)
+	Run.effects.remove_source(&"shackle:cold_choir")
+	Run.effects.add_mod(&"ransom_cap", &"add", 1.0, &"node:test")
+	assert_almost_eq(Run.effects.stat(&"ransom_cap"), 0.3, 0.0001, "max ze stats.json")
+	var cat := {"stat_mod": "implemented"}
+	var kinds := {"ransom_cap": "add", "trial_survive_cap": "add"}
+	assert_true(DB._validate_effect({"type": "stat_mod", "stat": "ransom_cap", "op": "mult", "value": 0.33},
+		cat, kinds).is_empty())
+	assert_string_contains("\n".join(DB._validate_effect({"type": "stat_mod", "stat": "trial_survive_cap",
+		"op": "add", "value": 0.1}, cat, kinds)), "twardy limit")
+
+
+## Q-185: Okup 15% kupiony przed Zimnym Chorem – po nalozeniu Kajdan (ransom_cap ×0,34) tempo od razu wg limitu
+## 5%; po zdjeciu efektu (Zerwanie) z powrotem 15%.
+func test_ransom_refreshes_on_cap_change() -> void:
+	Run.souls = 1000
+	for i in 3:
+		assert_true(bool(_buy("ransom")["ok"]))
+	assert_almost_eq(Hourglass.rate(), 0.85, 0.0001)
+	Run.effects.add_mod(&"ransom_cap", &"mult", float(DB.balance.get_value("shackles.cold_choir.ransom_cap_mult", 0.0)),
+		&"shackle:cold_choir")
+	var cap := Run.effects.stat(&"ransom_cap")
+	assert_almost_eq(Run.counter.ransom_pct(), cap, 0.0001)
+	assert_almost_eq(Hourglass.rate(), 1.0 - cap, 0.0001, "tempo wg limitu Zimnego Choru (~5%)")
+	Run.effects.remove_source(&"shackle:cold_choir")
+	assert_almost_eq(Hourglass.rate(), 0.85, 0.0001, "po Zerwaniu znow 15%")
+	Run.effects.add_mod(&"souls_to_sand_mult", &"mult", 0.5, &"test:eye")
+	assert_almost_eq(Hourglass.rate(), 1.0 - 0.15 * 0.5, 0.0001, "souls_to_sand_mult tez odswieza")
+
+
 func test_ransom_slows_sand() -> void:
 	Run.souls = 25
 	var s0 := Run.sand_ticks
@@ -186,15 +224,14 @@ func test_restock_label_starts_full() -> void:
 	assert_eq(j["offer"], j["offer_max"])
 
 
-func test_not_yet_items_disabled() -> void:
+func test_years_items_active_from_m9() -> void:
 	Run.blood = 10000
 	Run.souls = 10000
-	for item in ["tribute", "seal", "break_shackle", "last_chance"]:
-		var a := _action(item)
-		assert_false(a.is_empty(), "%s widoczne" % item)
-		assert_false(bool(a["enabled"]), item)
-		assert_eq(a["why_disabled"], CounterSystem.WHY_NOT_YET, item)
-		assert_false(bool(_buy(item)["ok"]), item)
+	assert_true(bool(_action("tribute")["enabled"]), "Danina aktywna (M9)")
+	# Bez lat: Pieczec i Ostatnia Szansa – brak waluty; Zerwanie – brak Kajdan (M9, nie NOT YET).
+	assert_eq(_action("seal")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
+	assert_eq(_action("last_chance")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
+	assert_eq(_action("break_shackle")["why_disabled"], YearsSystem.WHY_NO_SHACKLE)
 	var row: Array = Run.counter.to_json()["items"].filter(func(r: Dictionary) -> bool: return r["id"] == "seal")
 	assert_eq(int(row[0]["price"]), int(_b("counter.seal_years")), "cena widoczna mimo NOT YET (5 lat – D24)")
 

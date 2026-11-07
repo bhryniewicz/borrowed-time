@@ -1,0 +1,44 @@
+{
+ "id": "icon_final_cracked_glass",
+ "out": "assets/sprites/ui/shackles/icon_final_cracked_glass.png",
+ "note": "Ostatnie Kajdany cracked_glass (top tag default) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".....VVVVVVVVVVVVVV.....",
+   "....VFFFFFFFFFFFFFFV....",
+   "....VffffffffffffffV....",
+   ".....VbFFFFFFFFFFbV.....",
+   "......VbFFFFFFFFbV......",
+   ".......VbFFFFvFbV.......",
+   "........VbFFvFbV........",
+   ".........VbvFbV.........",
+   "........VbvVVvbV........",
+   ".......VbvVFVVVbV.......",
+   "......VbVVVFV.VVbV......",
+   ".....VbFFVVFVVFFFbV.....",
+   "....VffffffffffffffV....",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

@@ -42,7 +42,7 @@ Jedno życie na starcie trwa ok. 3 minuty, dziesiąte ok. 10–15 minut, a udane
 
 | | Krew | Dusze | Czas |
 | --- | --- | --- | --- |
-| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70), Trofea, Upust, Okup, karty, Kaplica |
+| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70; od M9 limit modyfikowalny – Kajdany w dół, węzły drzewka Maszyny w górę do 0:30, D145), Trofea, Upust, Okup, karty, Kaplica |
 | Charakter | wybuch teraz, snowball Passą (+5% za zabójstwo w 4 s, max +100%) | procent składany, liniowo (Chór +5 Dusz/20 s za Ocalonego) | wspólna stawka |
 | Na co | Koperty, boosty, Upust, Danina, Tłum, Haki, Kat do wynajęcia, Maszyny Wyroku | Okup, Łaska, Sito, Chór, Alembik, Spowiednik, Maszyny Pokuty | każdy zakup |
 | Ofiary | Zatwardziały (tylko Krew), Ciężki | Skruszony (tylko Dusze), Lekki | Zegarmistrz, Naznaczeni |
@@ -75,7 +75,7 @@ Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmoc
 
 ## 9. Lata i koniec gry
 
-Lata zerują się co życie. Płyną z czasu (1 → 1,5 → 2 na minutę), z Naznaczonych (zabij +4 od razu / ocal +6 w ratach), z Zegarmistrza, Daniny, Krwawej Godziny, Klepsydry Naznaczonego, kart i Kaplicy. Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 25/50/75/90% Progu demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10%, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
+Lata zerują się co życie. Płyną z czasu (1 → 1,5 → 2 na minutę), z Naznaczonych (zabij +1 od razu; ocal w Próbie albo w Pokucie +1 co 30 s × 3 – D140, D144, D146), Daniny, Krwawej Godziny, kart i Kaplicy (+2 za część – D121); Zegarmistrz w Chórze i Klepsydra Naznaczonego lat nie dają (D23, D140). Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 25/50/75/90% Progu demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10% Progu, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
 
 ## 10. Między życiami
 

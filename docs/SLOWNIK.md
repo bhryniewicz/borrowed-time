@@ -173,15 +173,15 @@ Id kart: `card.<snake_case_en>` wg `mechaniki/10_koperty_i_karty.md` (np. `card.
 
 | PL | EN | W kodzie | Uwagi |
 | --- | --- | --- | --- |
-| Niepokój demona | Unrest | `demon_unrest` ∈ {`calm`, `watchful`, `uneasy`, `wrathful`, `furious`} | Spokój / Czujność / Niepokój / Gniew / Furia |
-| Kajdany | Shackle | `shackle`, `ShackleDef`, `shackles[]` | tagi: `kill`, `spare`, `gamble`, `automation`, `time`, `economy` |
+| Niepokój demona | Unrest | `unrest_stage` (int 0–4, D130) + etykieta `demon_unrest` ∈ {`calm`, `watchful`, `uneasy`, `wrathful`, `furious`} | Spokój / Czujność / Niepokój / Gniew / Furia |
+| Kajdany | Shackle | `shackle`, `ShackleDef` (`data/shackles/*.tres` ×18: 12 + 6 Ostatnich – D125), `shackles[]` | tagi: `kill`, `spare`, `gamble`, `automation`, `time`, `economy`. **Nie istnieje klasa `ShackleSystem`** – Kajdany żyją w `YearsSystem` (oferta, wybór, Zerwanie, efekty przez `EffectSystem`) |
 | Ostatnie Kajdany | Final Shackle | `final_shackle` | bez wyboru |
-| Scena Demona | – | `demon_scene`, `years_scene_done: bool` | −10% lat |
+| Scena Demona | – | `demon_scene`, `scene_done` (D130) | −`scene_pct` Progu lat (D131) |
 | Pieczęć | SEAL | `years.seal` | 5 lat (D24); przy 2 Kajdanach blokuje jedne z dwóch (wybór gracza) |
 | Zerwanie Kajdan | BREAK SHACKLES | `years.break_shackle` | 12 lat |
-| Ostatnia Szansa | LAST CHANCE | `last_chance_uses` (1, perk 2) | 12 lat |
+| Ostatnia Szansa | LAST CHANCE | `last_chance_uses` (1, perk 2), `use_last_chance`, stan `ARMED` | 12 lat; uzbrojenie, działa przy 0:00 (D122) |
 | Danina | TRIBUTE | `counter.tribute` | +2 lata za Krew |
-| Krwawa Godzina | BLOODY HOUR | `bloody_hour` | +1 rok |
+| Krwawa Godzina | BLOODY HOUR | `bloody_hour` (D130; nie `blood_hour`) | +1 rok |
 
 ## 7. Perki, drzewka, postacie
 
@@ -350,6 +350,8 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | `schematic_sand_mult` (mnożnik piasku w cenie schematu; owner `schematic`; Warsztat 0.85 – D88; Palec nie działa; klucz danych `backroom.workshop_schematic_sand_mult`) | `schematic_cost_mult`, `workshop_schematic_discount` |
 | Łaska: Ciepły Chór / WARM CHOIR; Kajdany: Zimny Chór / COLD CHOIR, Zamknięta Rzeźnia / SLAUGHTERHOUSE SHUT; Kajdany „Zatwardziałe Serca”/„Twarde Serca” usunięte (D31) | Ciepła Ława, Zimne Ławy, Zatwardziałe Serca, Twarde Serca, HARD HEARTS, SHUTTERED ABATTOIR |
 | `verdict` (rodzina Wyrok), `schematic`, `ScreenSchematics` | `judgment`, `blueprint`, `ScreenDraftingTable` |
+| `ransom_cap`, `kill_bonus_cap_s_per_min` – **wyjątek od konwencji `*_cap`** (= twardy limit nigdy zmieniany efektem): od M9 to zwykłe staty modyfikowalne (`ransom_cap` 0–0,30, `kill_bonus_cap_s_per_min` 0–30; Kajdany w dół, węzły M10 w górę – D145, D148). Twardy limit w kodzie = `*_cap` z min = max (`DB.is_hard_cap`: `trial_survive_cap`, `survivor_chance_cap`) | rename (UI czyta `counter.ransom_cap`) |
+| `helper_upkeep_mult_executioner`, `helper_upkeep_mult_confessor` (mult, 1,0, zakres 0,5–3) | `helper_cost_mult`, `helpers_disabled` jako efekt Buntu |
 
 ## 13. Pojęcia i identyfikatory z M2 (kanon = kod + `mechaniki/API.md`)
 
@@ -526,3 +528,25 @@ Id kart: `card.<snake_case_en>` (74; pełny katalog i pule w `docs/perki/koperty
 | `bled_dry` | BLED DRY | WYKRWAWIENIE | `wax` (Lak, `shield_bad_card` – D109) | WAX | LAK |
 
 Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
+
+## 20. Pojęcia i identyfikatory z M9 (kanon = kod + `mechaniki/API.md` §2.4, §3.x „M9”, §4.7)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| System lat | `YearsSystem` (`scripts/systems/years_system.gd`, `Run.years_sys`), `Run.years`, `years_peak`, `years_state` (obiekt widoku w snapshocie) | Kajdany, Pieczęć, Scena, wygrana – wszystko w jednym systemie; strumień `Rng` `shackles` |
+| Niepokój | `unrest_stage` (int 0–4), etykiety `calm/watchful/uneasy/wrathful/furious` (EN: CALM / WATCHFUL / UNEASY / WRATHFUL / FURIOUS); zdarzenie `unrest_stage` | progi 25/50/75/90% `years_peak` (Krąg II+: 20/45/70/85) |
+| Nakładka | `overlay` ∈ {`shackles`, `demon_scene`, `game_end`, `""`}; ekrany `shackle_pick`, `demon_scene`, `game_end`; stan `game_won`; powód pauzy `game_end` (`Hourglass.PAUSE_REASONS`), pauzy `shackles`, `demon_scene` | `available_actions` = tylko akcje nakładki |
+| Akcje M9 | `pick_shackle {shackle}`, `seal_pick {shackle}`, `continue_scene`, `continue_end`, `use_last_chance`, `buy_counter {item: tribute / seal / break_shackle / last_chance}`, `reroll_offer`, `use_key {target: year}`, `debug_add_years {n}`, `debug_set_circle {circle}` | `GameAPI.decide` |
+| Zdarzenia M9 | `years_changed {source, delta, over_cap}`, `years_spent`, `unrest_stage`, `shackle_offer`, `shackle_picked`, `shackle_skipped`, `seal_armed`, `stage_sealed`, `shackle_broken`, `demon_scene_started/step/ended`, `game_won`, `bloody_hour`, `last_chance_armed`, `last_chance_used`, `schematic_offer_rerolled`, `circle_changed`, `screen_opened/closed` (`shackle_pick`, `demon_scene`, `game_end`) | źródła lat: `time`, `marked_kill`, `marked_spare`, `marked_penance` (P-062 A), `counter:tribute`, `bloody_hour` (zdarzenie) / `blood_hour` (wartość `source` w danych), `chapel`, `key`, `card:<id>`, `demon_scene` |
+| Kręgi | `data/circles.json` ×7, `DB.circle(n)`, `DB.circle_rule_args(n)` (`rule_args`), `Run.circle`, `Meta.circle_unlocked`, `Meta.wins`, `Meta.best_years`; `--circle=0` = `Meta.circle_unlocked` (D133) | Meta schemat 5; teksty `CIRCLE_<n>_RULE` |
+| Id Kajdan (12) | `heavy_sand`, `short_fuse`, `usury`, `year_thief`, `dry_veins`, `dull_blades`, `cold_choir`, `forged_envelopes`, `crooked_die`, `rusted_gears`, `deaf_executioner`, `blind_confessor` | EN: HEAVY SAND, SHORT FUSE, USURY, YEAR THIEF, DRY VEINS, DULL BLADES, COLD CHOIR, FORGED ENVELOPES, CROOKED DIE, RUSTED GEARS, DEAF EXECUTIONER, BLIND CONFESSOR; PL: Ciężki Piasek, Krótszy Lont, Lichwa, Złodziej Lat, Wyschnięte Żyły, Tępe Ostrza, Zimny Chór, Fałszywe Koperty, Krzywa Kość, Zardzewiałe Tryby, Głuchy Kat, Ślepy Spowiednik |
+| Id Ostatnich (6) | `cracked_hourglass` (= `years.final_default`), `slaughterhouse_shut` (kill), `deaf_sinners` (spare), `demon_folds` (gamble), `mutiny` (automation), `dry_well` (time) | EN: CRACKED HOURGLASS (nie CRACKED GLASS – zła karta M8), SLAUGHTERHOUSE SHUT, DEAF SINNERS, THE DEMON FOLDS, MUTINY, DRY WELL; PL: Pęknięta Klepsydra, Zamknięta Rzeźnia, Głusi Grzesznicy, Demon nie gra, Bunt, Wyschnięte Źródło |
+| Ikony | `icon_shackle_<nazwa_en>` ×12, `icon_final_<nazwa_en>` ×6 (id ikon zostają ze starych nazw: `icon_final_cracked_glass`, `icon_final_house_closed`, `icon_final_dry_spring`), `icon_unrest_<etap>` ×4 | wszystkie placeholdery do końca MVP |
+| Staty M9 (`stats.json`) | `years_time_mult`, `last_chance_uses`, `last_chance_sand_s`, `helper_upkeep_mult_executioner/_confessor`, `kill_bonus_cap_s_per_min`, `ransom_cap`, `trial_loot_mult` (min 0,5), `machine_cycle_mult_verdict`, `extra_bad_per_envelope`, `alarm_threshold_s`, `trial_survive_floor` (= górny limit Próby; P-066) | flagi: `verdict_disabled`, `envelopes_disabled`, `helpers_disabled` (bez użycia w danych), `marked_disabled` |
+| Efekty M9 (`implemented`) | `periodic {every_s, effect}`, `once_per_life`, `seal_shackle`, `break_shackle {shackle}`, `last_chance_arm`, `machine_stall_timed {stream?}` | `effects_catalog.json` |
+| Naznaczeni (M9) | `victims.marked_*` (D140, D146): `marked_base_pct` 1, `marked_pity_pp` 0,25, `marked_kill_years` 1, `marked_trial_death_years` 1, `marked_spare_count` 3, `marked_penance_spare` true (źródło lat `marked_penance`) | ROBOCZE |
+| Klasy / sceny UI | `ShackleCard` (`shackle_card.gd`), `ShackleIcon`, `YearsBar` (`years_bar.gd`), `LastChanceButton`, `shackle_pick_screen.gd`, `demon_scene_screen.gd`, `game_end_screen.gd`; `scenes/screens/shackles/`, `demon_scene/`, `game_end/` | D132 |
+| Teksty | `SHACKLE_<ID>_NAME/_DESC`, `SHACKLE_SAY_1..4`, `DEMON_SCENE_1..3`, `DEMON_END_1..2`, `CIRCLE_1..7_RULE`, `TUT_FIRST_UNREST/_SHACKLE_PICKED/_SEAL/_BREAK/_TRIBUTE/_BLOOD_HOUR/_LAST_CHANCE` | `desc_args` (TextFmt) – liczby z danych |
+| Boty / metryki M9 | bot `chciwy` (EN `greedy`, `scripts/sim/bots/bot_greedy.gd`, `sim/boty/chciwy.json`), `BotBase.years_step()` / `years_policy()` (`last_chance`, `tribute_mult`, `seal_from_stage`, `break_tags`, `break_ids`, `years_reserve`, `prefer_tags`, `seal_first`, `reroll_offer_max`, `key_year`), 50 metryk M9, regresja `regresja/m9_lata.yaml`, punkt `m9-lata` | `tools/sim/bots.md`, `sim/KATALOG.md` |
+| Dźwignie `--override` | `years.time_rates`, `years.style_min_share`, `years.blood_hour_*`, `years.chapel_years_each`, `circles.<n>.<pole>` (`final_shackles` 0 = Scena bez Ostatnich), `shackles.<id>.*`, `profile.weights.<klucz>.w`, `victims.marked_*`, `life.scars_per_minute/_year` | |
+| Kolizja nazw (otwarta) | Kajdany USURY / LICHWA (`usury`) i zła karta M8 `usury` (`CARD_USURY`) | Q-186: przemianować kartę |

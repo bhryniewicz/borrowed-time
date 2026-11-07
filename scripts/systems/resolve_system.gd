@@ -22,6 +22,8 @@
 # trophies.marked_min_tier – Klepsydra ZAMIAST zwyklego rzutu (ROBOCZE), inaczej rzut. Naznaczony: smierc (Wyrok
 # i Proba – ROBOCZE) +victims.marked_kill_years (YearsSystem), ocalenie w Probie – strumien lat, Pokuta – nic
 # (marked_resolved {outcome: lost}). Zla waluta: Lata tak (ROBOCZE, 05 §3), Trofeum nie.
+# M9 (P-062 A, D83): Pokuta = te same raty co ocalenie w Probie (zrodlo marked_penance), gdy
+# victims.marked_penance_spare true; false = dawne „Pokuta nic” (outcome lost).
 # M8 (Karty Losu): trial_fixed_chance >= 0 (set – Dwie Strony Monety 0.5, Ostatnia Proba 0) = szansa dokladnie ta
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
@@ -110,7 +112,7 @@ static func sin_match(def: MachineDef, v: VictimSystem.VictimInst) -> bool:
 func trial_chance(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> float:
 	var fixed := effects.stat(&"trial_fixed_chance")
 	if fixed >= 0.0:
-		return clampf(fixed, 0.0, 1.0)
+		return minf(clampf(fixed, 0.0, 1.0), effects.stat(&"trial_survive_floor"))
 	var def := DB.machine(m.def_id) as MachineDef
 	var pts := float(def.trial_base_survive) + effects.stat(&"trial_survive_add") + helper_pts(m) + _crystal_pts(m)
 	if v != null:
@@ -123,7 +125,13 @@ func trial_chance(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> f
 	var rolls := _crystal(m, &"survive_rolls", 1.0)
 	if rolls > 1.0:
 		p = minf(1.0 - pow(1.0 - p, rolls), effects.stat(&"trial_survive_cap"))
-	return p
+	# M9: Glusi Grzesznicy – kazda Proba najwyzej trial_survive_floor (1.0 = bez limitu).
+	return minf(p, effects.stat(&"trial_survive_floor"))
+
+
+## M9: Zamknieta Rzeznia (flaga verdict_disabled) – Wyrok bez lupu Krwi i lat; Proba-smierc bez zmian.
+func verdict_closed(def: MachineDef, trial: bool) -> bool:
+	return not trial and def.family == &"verdict" and effects.has_flag(&"verdict_disabled")
 
 
 ## Podglad lupu dla akcji place_victim (UI/boty nie licza same): {blood, souls, nothing, sin_match, p_survive?}.
@@ -134,8 +142,9 @@ func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictio
 	var out := {"sin_match": match_sin, "family": String(def.family), "crystal": String(m.crystal)}
 	match def.family:
 		&"verdict":
-			out["blood"] = _blood(m, def, v, 1.0, match_sin)
+			out["blood"] = 0 if verdict_closed(def, false) else _blood(m, def, v, 1.0, match_sin)
 			out["nothing"] = v.only == &"souls"
+			out["closed"] = verdict_closed(def, false)
 		&"penance":
 			out["souls"] = _souls(m, def, v, 1.0, match_sin)
 			out["nothing"] = v.only == &"blood"
@@ -288,7 +297,9 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		match_sin: bool, trial: bool, extra_pct: float = 0.0) -> Dictionary:
 	var level := streak.level
 	var nothing := v.only == &"souls"
-	var blood := 0 if nothing else _blood(m, def, v, fam_mult, match_sin, extra_pct)
+	# M9: Ostatnie Kajdany Zamknieta Rzeznia – Wyrok (nie Proba) bez Krwi i bez lat Naznaczonego.
+	var closed := verdict_closed(def, trial)
+	var blood := 0 if nothing or closed else _blood(m, def, v, fam_mult, match_sin, extra_pct)
 	# Onyks w Wyroku (M4): z szansa lup ×3.
 	var x3 := false
 	var p_x3 := _crystal(m, &"loot_x3_chance")
@@ -296,13 +307,10 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		x3 = true
 		blood = round_currency(blood * _crystal(m, &"loot_x3_mult", 1.0))
 	Run.kills += 1
-	profile.add(&"kill")
-	if trial:
-		profile.add(&"gamble")
 	var bonus_s := Hourglass.kill_bonus()
 	# Zla waluta (+0, ⊘) nie rusza Passy: ani nie podnosi, ani nie resetuje, ani nie odswieza okna
 	# (decyzja autora 2026-11-02, Q20 = B; mechaniki/02 §2.4).
-	if not nothing:
+	if not nothing and not closed:
 		streak.on_kill()
 	var trophy := false
 	var trophy_kind := &""
@@ -329,11 +337,11 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by), "helper_bonus_pct": _helper_blood_pct(m),
 		"trophy_helper_pts": _helper_trophy_pts(m) if trial else 0.0,
 		"trophy_kind": String(trophy_kind), "rare_kind": String(v.rare_kind()), "special": String(v.special_id),
-		"marked": v.marked, "hooks_bonus_pct": _hooks_pct(), "bonus_model": _bonus_model(),
+		"marked": v.marked, "hooks_bonus_pct": _hooks_pct(), "bonus_model": _bonus_model(), "closed": closed,
 	}
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
-	if v.marked:
+	if v.marked and not closed:
 		_marked_years(m, def, v, &"kill", float(DB.balance.get_value(
 			"victims.marked_trial_death_years" if trial else "victims.marked_kill_years", 0.0)))
 	if trophy:
@@ -359,7 +367,8 @@ func _trophy_kind(def: MachineDef, v: VictimSystem.VictimInst, trial: bool) -> S
 	return &""
 
 
-## Naznaczony rozstrzygniety: kill -> +years od razu; spare (Proba) -> strumien; lost (Pokuta) -> nic.
+## Naznaczony rozstrzygniety: kill -> +years od razu; spare (Proba; od M9 tez Pokuta – P-062 A) -> raty;
+## lost (Pokuta przy victims.marked_penance_spare false) -> nic.
 func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, outcome: StringName,
 		amount: float) -> void:
 	var stream := false
@@ -371,7 +380,8 @@ func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSyste
 			if years != null:
 				years.add_stream(float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)),
 					float(DB.balance.get_value("victims.marked_spare_every_s", 0.0)),
-					int(DB.balance.get_value("victims.marked_spare_count", 0)), &"marked_spare", v.id)
+					int(DB.balance.get_value("victims.marked_spare_count", 0)),
+					&"marked_spare" if def.family == &"trial" else &"marked_penance", v.id)
 			stream = true
 	EventBus.emit(&"marked_resolved", {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
@@ -387,9 +397,6 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	var nothing := v.only == &"blood"
 	var souls := 0 if nothing else _souls(m, def, v, fam_mult, match_sin)
 	Run.spared += 1
-	profile.add(&"spare")
-	if trial:
-		profile.add(&"gamble")
 	var survivor := false
 	if not nothing:
 		Run.earn(&"souls", souls, &"machine", m.id)
@@ -417,7 +424,8 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
 	if v.marked:
-		_marked_years(m, def, v, &"spare" if trial else &"lost", 0.0)
+		var penance_spare := bool(DB.balance.get_value("victims.marked_penance_spare", false))
+		_marked_years(m, def, v, &"spare" if trial or penance_spare else &"lost", 0.0)
 	if survivor:
 		survivors.on_survivor(m, v)
 	return o

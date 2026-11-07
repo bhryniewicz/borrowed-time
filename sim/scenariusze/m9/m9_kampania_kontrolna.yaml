@@ -1,0 +1,18 @@
+# M9 · kampania kontrolna po wdrożeniu P-058 A / P-059 A / P-060 A / P-062 A (D83) – porównanie z P-063
+# (`2026-11-07-m9-kampania-nowe`, wariant p045-H, te same seedy 4000–4002, pierwsze 15 żyć). Bez strojenia D115 (P-063 B → M10).
+nazwa: m9-kampania-kontrolna
+hipoteza: "Krzywa życia bez zmian vs P-063 (±10%); duszny zbiera więcej lat i Blizn (raty w Pokucie); 0 wygranych"
+kryterium: "life_length_s życie 5/10/15 vs p045-H; scars_per_life duszny ↑"
+typ: kampania
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, chciwy]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [4000, 4001, 4002]
+zycia_na_sesje: 15
+grupuj_po_zyciu: true
+metryki: [life_length_s, scars_per_life, scars_years, perks_after, years_peak, years_gained, years_penance_per_min, stage_reached, scene_reached,
+          won, shackles_picked_n, actions_rejected, lives_to_win, session_won, perks_final, lives_without_purchase, power_jump, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

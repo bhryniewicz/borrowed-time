@@ -1,8 +1,9 @@
 # 11 · Lata, Kajdany i finał
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` F7, L1–L6, O6, Z4, Z7, K3, W3, C1, C2, C5, B4, D6, D9, D11, D13, D13b, D24, D25, D31
+**Stan na:** 07.11.2026 · **Kanon:** `../DECYZJE.md` D120–D149 (§2.28), F7, L1–L6, O6, Z4, Z7, K3, W3, C1, C2, C5, B4, D6, D9, D11, D13, D13b, D24, D25, D31, D54, D69, D105, Q-166 (D83 – 14 rozstrzygnięć briefu M9)
 **Źródła:** Lata v3 (27.10) §1–§11; Krew i Dusze v3 §5–§6; Kolejka v3 §7–§8; Koperty v2 (karty Lat, DD a Niepokój); Perki §1, §8; Piwnica v4 §2.
-**Liczby robocze**, `data/years/*.tres`, `data/shackles/*.tres`, `data/circles/*.tres`.
+**Liczby robocze** – `data/balance.json → years`, `shackles`, `profile.weights`, `counter` (Danina, Pieczęć, Zerwanie, Ostatnia Szansa), `schematics.reroll_*`, `life.scars_per_*`; `data/circles.json` (7 Kręgów); `data/shackles/*.tres` (`ShackleDef`, 12 + 6); `data/stats.json`.
+**Kamień:** M9 (zaimplementowane: M9 · status: zaimplementowana – logika; ekrany: Grafik)
 
 ---
 
@@ -20,9 +21,9 @@ Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzys
 | --- | --- |
 | Reset | `years = 0` na start życia |
 | Próg | `years_threshold` wg Kręgu (I: 100) |
-| Scena Demona | pierwsze `years ≥ threshold`: `years = floor(years × 0.9)`, Ostatnie Kajdany, flaga `demon_scene_done` |
+| Scena Demona | pierwsze `years_peak ≥ threshold`: `years −= floor(scene_pct × threshold)` (Krąg I: −10 lat, także przy 104 → 94 – Q-166 p. 12), Ostatnie Kajdany, `scene_state = done` |
 | Koniec gry | drugie `years ≥ threshold` w tym samym życiu, po `demon_scene_done` |
-| Śmierć | Lata przepadają; Blizny z lat (wzór dobiera Analityk po M3 – D6) |
+| Śmierć | Lata przepadają; Blizny z lat: `floor(Run.years × 0,5)` w chwili końca życia (D69, D105; ROBOCZE – D139) |
 | `years_peak` | najwyższy stan w życiu; progi Niepokoju liczone od `years_peak`, nie od `years` |
 | Uczciwość | każda cena i każde Kajdany liczbami przed decyzją |
 
@@ -31,18 +32,18 @@ Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzys
 | Źródło | Ile | Ograniczenie | Tag profilu | Plik |
 | --- | --- | --- | --- | --- |
 | Płynący czas | min 0–10: **1/min**; 10–20: **1,5/min**; 20+: **2/min** (naliczane co sekundę ułamkowo, HUD pokazuje całe) | stoi w pauzie **i przy Zatrzymanej Klepsydrze** (D54; kod: `Hourglass.years_flowing()`) | `time` | `01` |
-| Naznaczony zabity (Wyrok, Próba-śmierć) | **+4** od razu | 6% + 1 pp zabezpieczenie | `kill` | `05` |
-| Naznaczony ocalony (Próba) | **+1 co 30 s przez 3 min = 6** | przepada przy śmierci; kilku Naznaczonych – równolegle | `spare` | `05` |
-| Naznaczony w Pokucie | 0 | – | – | `05` |
-| Klepsydra Naznaczonego (Trofeum, Wyrok II+) | **+2** po spaleniu | nie da się powiesić | `kill` | `08` |
-| Danina (Lada) | **+2** | 20% Krwi (min 150), +10 pp, max 5/życie (10 lat) | `kill`/`economy` | `08` |
+| Naznaczony zabity (Wyrok, Próba-śmierć) | **+1** od razu (M9 P-058 H – D83; było +4) | 1% + 0,25 pp zabezpieczenie (P-058 H; było 2% + 1 pp) – ok. 4,5% zwykłych ofiar | `kill` | `05` |
+| Naznaczony ocalony (Próba) | **+1 co 30 s × 3 = 3** (P-064 A – D83; P-058 H dało 2, wcześniej 6) | przepada przy śmierci; kilku Naznaczonych – równolegle | `spare` | `05` |
+| Naznaczony w Pokucie | **+1 co 30 s × 3 = 3** (M9 P-062 A + P-064 A – D83; było 0) – te same raty co w Próbie, źródło `marked_penance`; dźwignia `victims.marked_penance_spare` | przepada przy śmierci | `spare` | `05` |
+| Klepsydra Naznaczonego (Trofeum, Wyrok II+) | **0** (P-058 H – `trophies.special.marked_years` 0; było +2) | nie da się powiesić | `kill` | `08` |
+| Danina (Lada) | **+2** | 20% Krwi (min 150), +10 pp, max 5/życie (10 lat) | `kill` (ROBOCZE – `profile.weights.tribute`) | `08` |
 | Krwawa Godzina | **+1** | Passa na max 30 s nieprzerwanie; raz na 3 min | `kill` | `02` |
 | Karty: Odzyskany Rok / Zwrócona Dekada | **+2 / +10** | Czarna | `gamble` | `10` |
 | Karty: Utracony Rok | **−3** (nie obniża peak) | Czarna | `gamble` | `10` |
 | Klucz użyty jako `+1 YEAR` (tylko gdy gracz nie chce pomieszczenia ani Gniazda – D1) | **+1** | Czarna | `gamble` | `08` |
 | Ruletka o lata | **poza MVP** (D9, `POZA_MVP.md` P2) | – | – | – |
-| Szczególni – wariant latowy | **nie obowiązuje** (D23 – Kolejka v3; Zegarmistrz w Chórze daje piasek) | – | – | `05` |
-| Pokój Ofiary za lata (2–3) | **poza MVP** (Kaplica daje piasek) | – | – | `08` |
+| Szczególni – wariant latowy | **nie obowiązuje** (D23, Q-166 p. 5; Zegarmistrz w Chórze daje piasek; P-042 B tylko po pomiarze Q-133) | – | – | `05` |
+| Pokój Ofiary (Kaplica) | **+2** za każdą część (`years.chapel_years_each`, ROBOCZE – Q-166 p. 2, L2; maks. 8) | raz na część | – (źródło `chapel`) | `08` |
 | Pakty z Lat | poza katalogiem MVP | – | – | `10` |
 | Złodziej Lat (Kajdany) | **−2 co 2 min** | do końca życia / Zerwanie | – | – |
 | Scena Demona | **−10%** | raz | – | – |
@@ -65,9 +66,9 @@ Krąg VI: ceny w latach +25%. Wydane lata znikają z `years`, **nie** z `years_p
 | Etap | EN | Od (% Progu, Krąg I) | Kajdany | Krąg II |
 | --- | --- | --- | --- | --- |
 | Spokój | CALM | 0% | – | – |
-| Czujność | WARY | 25% (25 lat) | 1 | 20% |
+| Czujność | WATCHFUL | 25% (25 lat) | 1 | 20% |
 | Niepokój | UNEASY | 50% | 1 | 45% |
-| Gniew | ANGRY | 75% | 2 | 70% |
+| Gniew | WRATHFUL | 75% | 2 | 70% |
 | Furia | FURIOUS | 90% | 2 | 85% |
 | Scena Demona | – | 100% (pierwszy raz) | −10% + Ostatnie Kajdany | – |
 | Koniec gry | – | 100% (drugi raz) | – | – |
@@ -86,32 +87,32 @@ Krąg VI: ceny w latach +25%. Wydane lata znikają z `years`, **nie** z `years_p
 | `spare` | ofiary ocalone (Pokuta + Próba-przeżycie) |
 | `gamble` | ofiary w Próbach (każda) + Koperty kupione (1 Koperta = 2 ofiary) |
 | `automation` | ofiary położone przez pomocników |
-| `time`, `economy` | ogólne – zawsze dostępne, nie liczone z profilu |
+| `time`, `economy` | ogólne – zawsze dostępne; **od M9 liczone do udziału** (D129: `ransom`/`discount` → `time`/`economy`, żeby `top_tag()` znał `time`) |
 
-Udział = waga tagu / suma wag stylu (`kill+spare+gamble+automation`). Tag < **10%** nie wypada. Ten sam profil zasila Wagę (`02`) i nastrój demona (`HUNGRY` gdy `kill` największy, `INTRIGUED` gdy `spare`, `AMUSED` gdy `gamble`, `BORED` gdy `automation` – ROBOCZE napisy; W3: bez kar).
+**M9 (Q-166 p. 10):** udział = waga tagu / suma wag **wszystkich 6 tagów** (`time`, `economy` też liczone – Wyschnięte Źródło trafia w `time`). Wagi: `balance.json → profile.weights` (klucz zdarzenia → `{tag, w}`): `kill_victim` 1, `spare_victim` 1, `trial` 1 (`gamble`), `helper_placed` 1, `hire` 2 (`automation`), `black_envelope` 2, `envelope` 1, `fine_print_signed` 1 (`gamble`), `discount` 1, `ransom` 1 (`time`), `tribute` 1 (`kill`), `schematic` 1, `machine` 1 (nie darmowa), `hook` 1 (`economy`). Tag < **10%** nie wypada. Ten sam profil zasila Wagę (`02`) i nastrój demona (`HUNGRY` gdy `kill` największy, `INTRIGUED` gdy `spare`, `AMUSED` gdy `gamble`, `BORED` gdy `automation` – ROBOCZE napisy; W3: bez kar).
 
 ### 2.6 Wybór Kajdan (L4)
 
 - Na próg: **3 karty, wybierasz 1** (Krąg V: 2 karty). Etap z 2 Kajdanami = dwa osobne wybory (dwie trójki).
-- Dobór: **2 karty z tagów stylu** o najwyższym udziale (jeśli tylko jeden tag ≥ 10% – 2 karty z tego tagu, różne) + **1 karta ogólna** (`time`/`economy`). Bez powtórek aktywnych Kajdan.
+- Dobór: **2 karty z tagów stylu** (`years.style_tags`: kill/spare/gamble/automation) o najwyższym udziale (jeśli tylko jeden tag ≥ 10% – 2 karty z tego tagu, różne) + **1 karta ogólna** (`years.general_tags`: `time`/`economy`). Bez powtórek aktywnych Kajdan (zerwane mogą wrócić). Brak karty w tagu (np. `spare` ma jedną) → inny styl ≥ 10% → pula ogólna → reszta (Q-166 p. 6). Strumień `Rng` `shackles`.
 - Pauza `shackles`. Ekran `ScreenShackleChoice`: 3 karty w stylu Kart Losu, ramka `blood`, efekt w liczbach.
 - Kajdany trwają do końca życia; zdjąć tylko Zerwaniem.
 
-### 2.7 Pula Kajdan (11 Kajdan – D31) – z przemianowaniami
+### 2.7 Pula Kajdan (12 Kajdan – D31, D125; plus 6 Ostatnich w §2.8) – z przemianowaniami
 
 | Kajdany | EN | Efekt | Tag | W kodzie |
 | --- | --- | --- | --- | --- |
-| Ciężki Piasek | HEAVY SAND | piasek ×1,2 | `time` | `sand_rate_mult` 1.2 |
+| Ciężki Piasek | HEAVY SAND | piasek ×1,1 (M9 P-059 A – D83; było ×1,2) | `time` | `sand_rate_mult` 1.1 (`shackles.heavy_sand.value`) |
 | Krótszy Lont | SHORT FUSE | alarm od 60 s; Ostatnia Szansa daje 0:30 | `time` | `alarm_threshold_s` 60, `last_chance_sand_s` 30 |
 | Lichwa | USURY | wszystkie ceny +25% | `economy` | `price_mult_all` 1.25 |
-| Złodziej Lat | YEAR THIEF | co 2 min −2 lata | `economy` | timer |
-| Wyschnięte Żyły | DRY VEINS | Krew z Wyroków −25% | `kill` | `blood_mult_verdict` 0.75 |
-| Tępe Ostrza | DULL BLADES | Wyroki o 30% dłużej | `kill` | `work_time_mult_verdict` 1.3 |
-| Zimny Chór (dawniej Zimne Cele) | COLD CHOIR | dochód Chóru −30% (ROBOCZE przemapowanie) | `spare` | `choir_income_mult` 0.7 |
-| Fałszywe Koperty | FORGED ENVELOPES | +1 zła karta w każdej Kopercie | `gamble` | `envelope_extra_bad` 1 |
-| Krzywa Kość | CROOKED DIE | Próby: Trofeum/Ocalony −10 pkt (Ruletka o lata poza MVP – D9; dawny „Krzywy Bęben” – D48) | `gamble` | `extra_loot_add` −10 |
-| Zardzewiałe Tryby | RUSTED GEARS | losowa Maszyna stoi 30 s co 3 min | `automation` | timer |
-| Głuchy Kat / Ślepy Spowiednik | DEAF EXECUTIONER / BLIND CONFESSOR | pomocnik danej klasy 30% wolniej | `automation` | `helper_speed_mult` 0.7 |
+| Złodziej Lat | YEAR THIEF | co 2 min −2 lata | `economy` | `periodic {every_s 120, add_years −2}` |
+| Wyschnięte Żyły | DRY VEINS | zabójstwa oddają najwyżej 7,5 s piasku na minutę (limit C3 ×0,5; P-059 A; było: Krew z Wyroków −25%) | `kill` | `kill_bonus_cap_s_per_min` mult `shackles.dry_veins.kill_cap_mult` 0.5 |
+| Tępe Ostrza | DULL BLADES | Wyroki o 30% dłużej | `kill` | `machine_cycle_mult_verdict` 1.3 (nazwa wg danych; Q-177 d) |
+| Zimny Chór (dawniej Zimne Cele) | COLD CHOIR | Okup spowalnia najwyżej o 5% (P-059 A, D83; było: dochód Chóru −30%) | `spare` | `ransom_cap` mult `shackles.cold_choir.ransom_cap_mult` 0.34 (0,15 × 0,34 = 0,051 – jeden krok 5% wchodzi; 0,33 dałoby 0 zakupów) |
+| Fałszywe Koperty | FORGED ENVELOPES | +1 zła karta w każdej Kopercie | `gamble` | `extra_bad_per_envelope` 1 (nazwa wg danych; Q-177 d) |
+| Krzywa Kość | CROOKED DIE | łup z Prób ×0,6 (M9 P-059 A – D83; było ×0,8; 1,15 → 0,69) | `gamble` | `trial_loot_mult` mult 0.6 (`shackles.crooked_die.value`) |
+| Zardzewiałe Tryby | RUSTED GEARS | czas daje 25% mniej lat (P-059 A / Q-184; było: losowa Maszyna stoi 30 s co 3 min) | `automation` | `years_time_mult` mult `shackles.rusted_gears.years_time_mult` 0.75 |
+| Głuchy Kat / Ślepy Spowiednik | DEAF EXECUTIONER / BLIND CONFESSOR | utrzymanie pomocnika danej klasy ×2 – Kat 10 Krwi, Spowiednik 0:06 piasku co 0:30 (P-059 A; było: 30% wolniej; 2 osobne wpisy – Q-166 p. 6) | `automation` | `helper_upkeep_mult_executioner` / `_confessor` mult `shackles.<id>.upkeep_mult` 2 |
 
 ### 2.8 Scena Demona i Ostatnie Kajdany (L1)
 
@@ -122,18 +123,31 @@ Udział = waga tagu / suma wag stylu (`kill+spare+gamble+automation`). Tag < **1
 
 | Ostatnie Kajdany | EN | Efekt | Tag |
 | --- | --- | --- | --- |
-| Pęknięta Klepsydra | CRACKED GLASS | piasek ×1,5 | domyślne (brak tagu ≥ 10%) |
+| Pęknięta Klepsydra | CRACKED HOURGLASS (nie CRACKED GLASS – to zła karta M8; Q-177 b) | piasek ×1,5 | domyślne (brak tagu ≥ 10%) |
 | Zamknięta Rzeźnia | SLAUGHTERHOUSE SHUT | Wyroki nie dają lat ani Krwi | `kill` |
 | Głusi Grzesznicy | DEAF SINNERS | wszystkie Próby max 40% | `spare` |
 | Demon nie gra | THE DEMON FOLDS | Koperty wyłączone | `gamble` |
-| Bunt | MUTINY | pomocnicy przestają pracować | `automation` |
-| Wyschnięte Źródło | DRY WELL | Naznaczeni przestają się pojawiać; lata tylko z czasu | ROBOCZE: gdy > 40% lat z Naznaczonych |
+| Bunt | MUTINY | pomocnicy się buntują: utrzymanie obu klas ×3 (Kat 15 Krwi, Spowiednik 0:09 co 0:30; `shackles.mutiny.upkeep_mult` 3 = max statu – P-065 A, D83; Q-184 miało ×2), pracują dalej (P-059 A / Q-184; było: pomocnicy przestają pracować – `helpers_disabled`) | `automation` |
+| Wyschnięte Źródło | DRY WELL | Naznaczeni przestają się pojawiać (flaga `marked_disabled`); trwające raty biegną | `time` (Q-166 p. 9) |
 
 ### 2.9 Teksty demona (robocze, Lata §6)
 
 Scena Demona: 1. „Sto lat. Naprawdę myślałeś, że oddam ci wszystkie?” / *„A hundred years. Did you really think I'd give them all back?”* 2. „Dziesięć zostawię sobie. Za fatygę.” / *„I'll keep ten. For my trouble.”* (licznik spada) 3. „A żebyś pamiętał, czyje to lata…” / *„And so you remember whose years these are…”* (Ostatnie Kajdany).
 Koniec gry (D11 – krótka scenka, demon **zdenerwowany**, 2 kwestie): 1. „Umowa to umowa. Nienawidzę umów.” / *„A deal's a deal. I hate deals.”* 2. „Idź. Klepsydra i tak kiedyś się przesypie.” / *„Go. The glass runs out eventually anyway.”* Potem ekran `NEW CIRCLE UNLOCKED` → menu. Nazwa i wygląd demona robocze zostają (D11).
-Na wyższych Kręgach liczby w tekście z danych (`{threshold}`, `{pct}`).
+Na wyższych Kręgach liczby w tekście z danych (`{threshold}`, `{pct}`, `{cut}` – `years_state.scene.line_args`).
+
+### 2.13 Reguły dla kodu (M9)
+
+1. **Tick** (`YearsSystem`, po `effects`, przed `chute`; `runs_in_pause = true`): poza pauzą – lata z czasu `acc += time_rate(life_s) / 60 × TICK × stat years_time_mult`, gdy `Hourglass.years_flowing()` (D54), `acc ≥ 1` → `add_years(1, time)`; strumienie; Krwawa Godzina (`streak.level == streak.max_level` nieprzerwanie `blood_hour_hold_s` → +1, potem `blood_hour_cooldown_s`). Zawsze – `_maybe_open()` (zaległe nakładki).
+2. **Każda zmiana lat** → `_check()`: dla każdego niezaliczonego etapu `i` z `years_peak ≥ stage_pcts[i] × threshold` → zaliczony, `unrest_stage = i + 1`, emit `unrest_stage`; Pieczęć uzbrojona: etap z 1 Kajdanami → zablokowany (`stage_sealed {mode: auto}`), z 2 → oba wybory etapu dostają opcję `seal_pick`; reszta → kolejka `pending` (po jednym wpisie na Kajdany). `peak ≥ threshold` i Sceny nie było → Scena należna.
+3. **Nakładki** (kolejność: wybór Kajdan → Scena → koniec gry; nie w trakcie stołu Koperty): pauza `shackles` / `demon_scene` / `game_end`, `screen_opened {id: shackle_pick | demon_scene | game_end}`; `available_actions` = tylko ich akcje.
+4. **Wybór**: `pick_shackle` nakłada efekty `ShackleDef.effects` (źródło `shackle:<id>`); kolejny wpis z kolejki od razu (bez zdejmowania pauzy). **Pieczęć przy 2 Kajdanach (D24, ROBOCZE)**: na pierwszej trójce gracz może wziąć kartę albo dać `seal_pick` (ta trójka bez Kajdan, druga normalnie); jeśli wziął z pierwszej – druga trójka **musi** być zapieczętowana (`pick_shackle` why `seal_required`).
+5. **Scena** (3× `continue_scene`): krok 1 kwestia; krok 2 `years −= floor(scene_pct × threshold)` (peak bez zmian); krok 3 Ostatnie Kajdany = `pick_finals(final_shackles)` (Q-180: `final_shackles` 0 – tylko nadpisanie A/B, `--override=circles.1.final_shackles=0` – krok 3 bez Kajdan, `finals: []`) – kolejno tagi profilu ≥ 10% od największego (`targets_profile == tag`), brak → `years.final_default` (Pęknięta Klepsydra); koniec → gra dalej.
+6. **Wygrana**: po Scenie `years ≥ threshold` → `won`, `Meta.circle_unlocked = max(…, circle + 1)` (≤ 7), `Meta.wins += 1`, `game_won`; `continue_end` → `end_life(game_won)` → rozliczenie jak śmierć. Następne życie bez `circle` = `Meta.circle_unlocked` (Q-166 p. 14).
+7. **Ostatnia Szansa** (Q-166 p. 3): zakup (Lada albo przycisk przy alarmie `use_last_chance`) = zapas (`ARMED`), limit = stat `last_chance_uses`; `LifeSystem` przy 0 piasku: Borrowed Minute → zapas (+ stat `last_chance_sand_s`, Krótszy Lont 30) → należna Scena (`die_after`, po niej śmierć – D25) → `end_life(sand_out)`. Przy otwartej nakładce życie czeka.
+8. **Ceny w latach** × `years_price_mult` Kręgu, w górę do całych lat; `price_mult_all` (Lichwa) ich nie zmienia (ROBOCZE). Waluta `years` = `whole_years()`; wydatek → `years_spent`.
+9. **Blizny** (D69, D105): `floor(minuty × 1,0) + floor(Run.years × 0,5)` – lata **w chwili końca życia** (po wydatkach i Scenie; brief M9). `Meta.best_years = max(…, years_peak)`.
+10. **Kręgi**: `DB.circle(n)` scala wpisy 1..n z `data/circles.json` + `balance.json → circles.<n>` (nadpisania); Krąg III – Stół bez pauzy (`GameAPI.screen_pauses`), VI – `marked_chance × marked_mult`, ceny w latach ×1,25.
 
 ### 2.10 Kręgi (L5)
 
@@ -154,7 +168,7 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 | Minuta | Co | Lata |
 | --- | --- | --- |
 | 0–8 | budowa, czas ~1/min | 8 |
-| 9 | Naznaczony zabity w Żelaznej Pannie (+4, Klepsydra spalona +2) | 14 |
+| 9 | Naznaczony zabity w Żelaznej Pannie (+4, Klepsydra spalona +2 – liczby sprzed P-058 H; dziś +1, Klepsydra 0) | 14 |
 | 12 | Danina (−40 Krwi) | 16 |
 | 17 | **Czujność** (25) → 1 z 3: Lichwa | 25 |
 | 20 | Odzyskany Rok z Czarnej (+2) | 32 |
@@ -167,17 +181,18 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 
 ### 2.12 HUD (L6)
 
-- `YEARS 47 / 100` obok klepsydry; pasek `Meter years` z kreskami 25/50/75/90% (zaliczone przekreślone); Pieczęć jako ikona na następnej kresce.
+- `YEARS 47 / 100` obok klepsydry; pasek `Meter years` (kolor krwi – D137) z kreskami 25/50/75/90% (zaliczone przekreślone); Pieczęć jako ikona na następnej kresce.
 - Aktywne Kajdany: rząd ikon pod klepsydrą z tooltipem i liczbami; Ostatnie większa ikona.
-- Ceny w latach osobny kolor (ROBOCZE: `flesh` z obwódką `alarm`).
-- Naznaczony ocalony: żeton `MARKED +1 IN 0:22 (4/6)`.
-- Tablica: nastrój z profilu; przy etapie: `THE DEMON IS WARY`.
+- Ceny w latach na tabliczce `scab` (D138); pasek lat w kolorze krwi wg systemu designu (D137); licznik lat bez animacji (D134).
+- Naznaczony ocalony (Próba, od M9 też Pokuta): żeton `MARKED +1 IN 0:22 (1/3)`.
+- Tablica: nastrój z profilu; przy etapie: `THE DEMON IS WATCHFUL`.
 
 ---
 
 ## 3. Przypadki brzegowe i interakcje
 
 - **Lata spadają poniżej progu (Ostatnia Szansa, Złodziej Lat):** etap zostaje; ponowne przekroczenie nie daje Kajdan.
+- **M9 – kod:** Zamknięta Rzeźnia = flaga `verdict_disabled` (Wyrok 0 Krwi, bez Passy i bez lat Naznaczonego; Trofea zostają); Głusi Grzesznicy = `trial_survive_floor` 0.4 jako **górny** limit szansy (także `trial_fixed_chance`); Bunt (od Q-184) = `stat_mod helper_upkeep_mult_executioner` i `_confessor` ×`shackles.mutiny.upkeep_mult` 3 (P-065) – pomocnicy pracują, drożeją (zwolnienie `helper_dismiss` = koniec kosztu i stylu); flaga `helpers_disabled` (WAITING `mutiny`, utrzymanie stoi) nieużywana w danych – zostaje jako dźwignia efektu; Złodziej Lat = typ `periodic` (zdejmuje go `remove_source`); Zardzewiałe Tryby = `stat_mod years_time_mult` ×0,75 (typ `periodic` + `machine_stall_timed` zostaje w katalogu, nieużywany w danych). Pusta `data/shackles` → wybór pominięty (`shackle_skipped`). Lata po Scenie > Próg (np. 115 → 105) → wygrana od razu po Scenie (ROBOCZE – L2 nie pozwala na taki skok).
 - **Dwa progi naraz** (np. +10 z Dekady z 70 do 80, przeskok 75%): każdy próg osobno, kolejno (2 Kajdany Gniewu), jedna pauza.
 - **Pieczęć przy przeskoku dwóch progów:** blokuje tylko najbliższy (pierwszy); drugi działa.
 - **Scena Demona a 0 piasku w tej samej sekundzie (D25):** najpierw **Ostatnia Szansa** (jeśli kupiona / dostępna – gracz wraca z 1:00 i Scena rusza normalnie); jeśli jej nie ma – **Scena Demona** (pauza), potem śmierć. Progów się nie cofa.
@@ -186,9 +201,9 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 - **Wyschnięte Źródło a Naznaczony ocalony w trakcie (raty):** raty biegną dalej (już przyznane).
 - **Zamknięta Rzeźnia a Próba-śmierć:** Krew z Prób zostaje (tylko Wyroki).
 - **Demon nie gra a Talia (darmowa Koperta):** żeton czeka, nieużywalny do końca życia.
-- **Bunt a utrzymanie:** niepobierane; `DISMISS` możliwe.
+- **Bunt a utrzymanie (Q-184, P-065):** pobierane ×3 (Kat bez Krwi → `UNPAID` jak zwykle); `DISMISS` kończy koszt. Bunt sam dochodzi do **maksimum statu** `helper_upkeep_mult_<klasa>` = 3, więc Głuchy Kat / Ślepy Spowiednik noszony razem z Buntem nic już nie dokłada (wg `perki/00` §5.3: 1 + 1 + 2 = 4 → clamp do 3); opis Buntu liczy z mnożnika Buntu (15 Krwi / 0:09), nie z sumy.
 - **Krąg V jeden Pakt:** wybór na `ScreenPactChoice` na początku gry, przed wyborem postaci (D13, D13b; `16`); pozostałe Pakty i ich ceny nie działają; `NO PACT` zeruje efekty i ceny wszystkich Paktów. Wybór na całą grę na tym Kręgu – nie zmienia się co życie. Poniżej Kręgu V ekranu nie ma i działają wszystkie wyryte Pakty.
-- **Blizny:** `scars = years_peak × 0,5 + minutes × 1 + premie` (ROBOCZE – wzór dobiera Analityk po M3, D6); koniec gry liczy Blizny normalnie.
+- **Blizny:** `scars = floor(minuty × 1,0) + floor(Run.years × 0,5) + premie` (D69, D105; lata w chwili końca życia, nie `years_peak` – ROBOCZE D139); koniec gry liczy Blizny normalnie.
 - **Karty Lat w 1. minucie (Czarna za 2:00 – niemożliwe w pierwszym życiu bez piasku).**
 - **Postacie z latami** (Lichwiarz: Kajdany od 15%) – nie w MVP (Q12).
 
@@ -196,7 +211,7 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 
 ## 4. Na ekranie
 
-- **Prawy panel:** `YEARS 47 / 100` + pasek z kreskami (`Meter years`, kolor `flesh`), kreski zaliczone przekreślone, ikona Pieczęci; Kajdany jako ikony 24×24 ×2 w rzędzie (`ShackleIcon`), Ostatnie 48×48.
+- **Prawy panel:** `YEARS 47 / 100` + pasek z kreskami (`Meter years`, kolor krwi wg systemu designu – D137), kreski zaliczone przekreślone, ikona Pieczęci; Kajdany jako ikony 24×24 ×2 w rzędzie (`ShackleIcon`), Ostatnie 48×48.
 - **Wybór Kajdan** (`ScreenShackleChoice`): pauza, demon na dolnym pasku mówi, co zabiera (W2), 3 karty `ShackleCard` 240×344 (ikona, nazwa EN, efekt w liczbach, tag jako mały napis), `TAKE THIS ONE`; drugi wybór po pierwszym.
 - **Scena Demona** (`ScreenDemonScene`): MVP – powiększone okno dialogowe demona na środku, 3 kwestie klikane, animacja piasku z licznika; potem ikona Ostatnich Kajdan wjeżdża pod klepsydrę.
 - **Koniec gry** (`ScreenGameEnd`, D11): krótka scenka – demon zdenerwowany, 2 kwestie (2.9) → ekran `NEW CIRCLE UNLOCKED` (`CIRCLE II UNLOCKED`) → podsumowanie Blizn → menu.
@@ -207,16 +222,22 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 
 ## 5. Dane i kod
 
-| Element | Nazwa |
-| --- | --- |
-| Zasoby | `CircleDef` (`id` 1–7, `years_threshold`, `unrest_stages: Array[float]` [0.25,0.5,0.75,0.9], `shackles_per_stage` [1,1,2,2], `shackle_choices` 3, `scene_cut_pct` 0.1, `drafting_pauses`, `marked_mult`, `years_price_mult`, `final_shackles` 1, `one_active_pact`); `ShackleDef` (`id`, `name_key`, `tag`, `effects`, `is_final`, `icon`); `YearsSourceDef` (dla czasu: `rate_by_minute` [[0,1],[10,1.5],[20,2]]) |
-| Stan | `Run.years: float`, `years_peak: float`, `unrest_stage: int` (0–4), `stages_done: Array[bool]`, `shackles_active: Array[StringName]`, `final_shackle: StringName`, `demon_scene_done: bool`, `seal_active: bool`, `tribute_count`, `marked_streams: Array` (raty), `blood_hour_ready_t`; `Meta.circle_unlocked` (bieżący Krąg: `Run.circle`), `active_pact: StringName` (Krąg V+; `&""` = brak Paktu; ustawiane akcją `pact_choose`, `16`) |
-| System | `YearsSystem` (`tick_time`, `add_years(amount, source)`, `spend_years`, `check_thresholds`, `pick_shackle_cards`, `demon_scene`, `game_end`), `DemonSystem.mood` |
-| Sygnały | `years_changed(years, delta, source)`, `years_peak_changed(peak)`, `unrest_stage_entered(stage)`, `shackle_offered(stage, cards)`, `shackle_chosen(id)`, `shackle_broken(id)`, `seal_consumed(stage)`, `demon_scene_started`, `demon_scene_finished(final_shackle)`, `campaign_won(circle)`, `marked_rate_tick(uid, years_left)`, `tribute_paid(price, count)`, `blood_hour_awarded` |
-| GameAPI | `decide({id:"shackle_choose", params:{id}})`, `decide({id:"counter_buy", params:{item_id:"seal"|"break_shackle"|"tribute"}})`, `decide({id:"last_chance", params:{}})`, `decide({id:"demon_scene_continue", params:{}})` (D45) |
-| Dane | `data/circles/circle_{1..7}.tres`, `data/shackles/*.tres` ×11 (D31) + `final_*.tres` ×6, `data/balance.json`: `years_time_rates`, `marked_kill_years` 4, `marked_spare_years` 1, `marked_spare_ticks` 6, `marked_spare_interval_s` 30, `tribute_years` 2, `blood_hour_years` 1, `blood_hour_cd_s` 180, `seal_cost_years` 5 |
+(M9 – stan kodu; starsze nazwy z Lata v3 – `CircleDef`, `shackle_choose`, `counter_buy`, `campaign_won` – zastąpione.)
 
----
+| Element | Nazwa | Opis |
+| --- | --- | --- |
+| System | `YearsSystem` (`scripts/systems/years_system.gd`, `Run.years_sys`) | tick po `effects`, przed `chute`; w pauzie tylko nakładki; strumień `Rng` `shackles` |
+| System | `RunProfile` (`Run.profile`) | wagi zdarzeń per tag, `share`, `shares`, `top_tag`, `mood` (Waga – W3) |
+| Klasa | `ShackleDef` (`data/shackles/*.tres`) | `id`, `name_key`, `desc_key`, `desc_args`, `tag`, `is_final`, `targets_profile` (Ostatnie: tag albo `default`), `effects`, `icon` (`data/assets.json`), `note`; `_validate()` |
+| Dane | `data/circles.json` | 7 Kręgów, dziedziczenie, `DB.circle(n)`, `--override=circles.<n>.<pole>=…` |
+| Teksty Kręgu | `DB.circle_rule_args(n)` (Q-176) | argumenty `{x}` do `CIRCLE_<n>_RULE` / `DEMON_SCENE_*`: `circle`, `threshold`, `stage_pcts` [%], `stage_shift_pp` (dodatnie = progi wcześniej niż w Kręgu I), `scene_pct`, `shackle_choices`, `marked_cut_pct`, `years_price_pct`, `final_shackles` – int, gdy całkowite; w `years_state.rule_args`, `scene.line_args`, `game_won.rule_args` (Krąg następny), `snapshot.circle_rules` (API.md §4.7) |
+| `balance.json` | `years.*` | `time_rates`, `style_tags`, `general_tags`, `style_min_share`, `style_cards_max`, `final_default`, `blood_hour_*`, `chapel_years_each`, `source_cap_pct` |
+| `balance.json` | `shackles.<id>.*`, `profile.weights.*`, `counter.tribute_* / seal_years / break_shackle_years / last_chance_years`, `schematics.reroll_*`, `life.scars_per_minute` 1.0, `life.scars_per_year` 0.5, `victims.marked_*` (P-045 – sweep; M9 P-058 H: 1 / 0.25 pp / kill 1 / Próba-śmierć 1 / raty 3 – P-064 A; `marked_penance_spare` true – P-062 A), `debug.years_step` | |
+| Staty | M9 P-059 A / P-063 B / Q-180: `kill_bonus_cap_s_per_min` (0–30, Kajdany ×0,5 – Wyschnięte Żyły / DRY VEINS po przeróbce Projektanta; perki/węzły M10 w górę), `ransom_cap` (0–0,30 – już nie twardy limit; Zimny Chór ×0,33 = 5%), `helper_upkeep_mult_executioner/_confessor` (0,5–3, Głuchy Kat / Ślepy Spowiednik ×2, Bunt ×3 = max); `years_time_mult`, `last_chance_uses`, `last_chance_sand_s`, `alarm_threshold_s`, `helper_speed_mult_executioner/_confessor` (od P-059 A nieużywane w danych), `trial_loot_mult` (min 0.5), `trial_survive_floor` (górny limit Próby), flagi `verdict_disabled`, `helpers_disabled`, `marked_disabled`, `envelopes_disabled` | `stats.json` |
+| Efekty | `periodic`, `once_per_life`, `seal_shackle`, `break_shackle {shackle}`, `last_chance_arm` (+ `stat_mod`, `set`, `flag_set`, `machine_stall_timed {stream?}`) | `effects_catalog.json` – implemented |
+| Akcje | `pick_shackle`, `seal_pick`, `continue_scene`, `continue_end`, `use_last_chance`, `buy_counter` (tribute / seal / break_shackle {shackle} / last_chance), `reroll_offer`, `use_key {year}`, `debug_add_years`, `debug_set_circle` | `API.md` §2.4 |
+| Zdarzenia | `years_changed`, `years_spent`, `unrest_stage`, `shackle_offer`, `shackle_picked`, `shackle_skipped`, `seal_armed`, `stage_sealed`, `shackle_broken`, `demon_scene_started/step/ended`, `game_won`, `bloody_hour`, `last_chance_armed`, `last_chance_used`, `schematic_offer_rerolled`, `circle_changed` | `API.md` §3 M9 |
+| Snapshot | `state` (`game_won`), `overlay`, `run.years_peak`, `run.years_state`, `meta.wins`, `meta.best_years`, `meta.circle_unlocked` | `API.md` §4.7 |
 
 ## 6. Samouczek
 
@@ -236,7 +257,9 @@ Samouczek **nie zapowiada** Sceny Demona (ma zaskoczyć).
 
 | Metryka | Alarm |
 | --- | --- |
-| `lives_to_first_threshold`, `lives_to_campaign_win` | poza 15–25 żyć; wygrana < 5% lub > 40% prób po 25 życiach |
+| `lives_to_first_threshold`, `lives_to_campaign_win` (`game_won`, `demon_scene_started`) | poza 15–25 żyć; wygrana < 5% lub > 40% prób po 25 życiach |
+| `years_sources_share` (`years_changed.source`), `over_cap` | jedno źródło poza czasem > 10% Progu naraz (L2) |
+| `shackle_tag_vs_profile` (`shackle_offer.profile`, `shackle_picked.in_style/top_tag`) | kara nie trafia w styl |
 | `years_source_share` | jedno źródło poza czasem > 35%; pojedyncze zdarzenie > 10 lat |
 | `years_per_min_by_style` | krwawy vs duszny różnią się > 30% czasem do Progu |
 | `shackle_pick_share[id]` | Kajdany nigdy niewybierane (brak bólu) / zawsze (reszta zbyt bolesna) |
@@ -254,7 +277,7 @@ Samouczek **nie zapowiada** Sceny Demona (ma zaskoczyć).
 - Trwały licznik Lat między życiami (Koncept v2) – zastąpiony resetem.
 - „Iść czy zostać” przy Progu, drzwi, nadwyżka lat – usunięte (L1).
 - Szczególni z wariantem latowym (Zegarmistrz +0,25/min) – nie obowiązuje (D23, Kolejka v3).
-- Pokój Ofiary za lata, Pakty z Lat – poza MVP.
+- Pakty z Lat – poza MVP. (Pokój Ofiary za lata – **w MVP od D121**, +2 za część.)
 - Ofiary za Legendarne w latach, Serce Demona za lata – do balansu po MVP.
 - Perki związane z latami, postacie z latami – nie w MVP (Q12).
 - Scena Demona na cały ekran – później.
@@ -286,4 +309,14 @@ Samouczek **nie zapowiada** Sceny Demona (ma zaskoczyć).
 | Ekran wyboru Paktu od Kręgu V (`ScreenPactChoice`, na początku gry, wybór na całą grę) | D13, D13b |
 | Pieczęć 5 lat, jedne z dwóch | D24 |
 | 0 piasku: Ostatnia Szansa → Scena → śmierć | D25 |
-| Kajdany „Zatwardziałe Serca” usunięte, pula 11 | D31 |
+| Kajdany „Zatwardziałe Serca” usunięte; pula 12 + 6 Ostatnich | D31, D125 |
+
+---
+
+## 10. Testy (M9)
+
+- `tests/unit/test_years_system.gd` – 1 / 1,5 / 2 na min, pauza i Zatrzymana Klepsydra, peak vs years, progi raz na życie, 1/1/2/2, dwa progi naraz = jedna pauza, Pieczęć (auto), oferta 2 styl + 1 ogólna / jeden styl / `spare` → ogólna / < 10% / bez noszonych, Scena −10% Progu i Ostatnie wg top tagu (104 → 94), domyślne, raz, wygrana i `continue_end`, Krwawa Godzina 30 s / 180 s i przerwa, Złodziej Lat (≥ 0, peak), strumienie przy śmierci, nakładka blokuje akcje, `over_cap`, Drobny Druk czyta etap.
+- `tests/unit/test_shackles.gd` – 18 efektów (fixture), Ostatnie nie do zerwania / zapieczętowania, Zerwanie zdejmuje źródło i `periodic`, `once_per_life`.
+- `tests/unit/test_years_counter_items.gd` – Danina (20% min 150, +10 pp, max 5), Pieczęć 5 + `seal_pick` (obie ścieżki), Zerwanie 12 per Kajdany / nie Ostatnie, Ostatnia Szansa (alarm, ARMED, 0:00 → 1:00, raz; One More Chance 2; Krótszy Lont 0:30), D25 (Ostatnia Szansa → Scena → śmierć), reroll 3 → 4, Krąg VI ×1,25, Klucz +1 YEAR, Kaplica +2.
+- `tests/unit/test_circle_rule_args.gd` (Q-176) – `rule_args` = `circles.json` dla 7 Kręgów, int (brak „.0” w tekście), `--override` niecałkowity zostaje float, `years_state`/`circle_rules`/`scene.line_args`/`game_won.rule_args`.
+- `tests/unit/test_run_profile_full.gd`, `test_demon_scene.gd`, `test_circles.gd`; `tests/stats/test_shackle_offer.gd` (10 000 ofert); `tests/sim/test_campaign_to_win.gd` (konto późne, przyspieszone lata → Scena i wygrana w 1 życiu, Krąg II w następnym; determinizm).

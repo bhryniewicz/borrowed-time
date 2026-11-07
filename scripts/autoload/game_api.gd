@@ -60,6 +60,12 @@ const WHY_NO_SESSION: StringName = &"no_session"
 const WHY_NOT_READY: StringName = &"not_ready"
 const WHY_HAND_CLOSED: StringName = &"hand_closed"
 const WHY_HAND_OPEN: StringName = &"hand_open"
+## M9: Lata, Kajdany, Scena, koniec gry (kind years – widza je boty). Stan game_won: koniec gry trwa (continue_end).
+const KIND_YEARS: StringName = &"years"
+const STATE_GAME_WON: StringName = &"game_won"
+const WHY_NO_ALARM: StringName = &"no_alarm"
+## Krag III+ (drafting_no_pause): Stol kreslarski bez pauzy (C2).
+const SCREEN_DRAFTING_PAUSE_FIELD := "drafting_no_pause"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
 
@@ -71,13 +77,18 @@ var sim_mode: bool = false
 var last_summary: Dictionary = {}
 ## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu).
 var between_screen: StringName = &""
-## in_life / between_lives (tylko odczyt).
+## Ekrany z pauza otwarte przez _open_screen (pop_pause tylko dla nich – Krag III: Stol bez pauzy).
+var _paused_screens: Array[StringName] = []
+## in_life / game_won (M9: koniec gry na ekranie, zycie jeszcze trwa) / between_lives (tylko odczyt).
 var state: StringName:
 	get:
+		if Run.is_alive and Run.years_sys != null and Run.years_sys.won:
+			return STATE_GAME_WON
 		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
 
 
-## Start zycia. opts: seed (brak = z zegara), character, circle, overrides {sciezka: wartosc} (DB.balance).
+## Start zycia. opts: seed (brak = z zegara), character, circle (brak / 0 = Meta.circle_unlocked – najwyzszy
+## odblokowany; wybor Kregu w menu – M12, Q-166 p. 14), overrides {sciezka: wartosc} (DB.balance).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
 func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
@@ -93,11 +104,13 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	var life_seed: int = int(opts["seed"]) if opts.has("seed") else Rng.random_seed()
 	Rng.set_seed(life_seed)
 	Hourglass.reset()
+	_paused_screens = []
+	var circle := int(opts.get("circle", 0))
 	Run.start({
 		"seed": life_seed,
 		"life_index": Meta.lives_played + 1,
 		"character": opts.get("character", Meta.DEFAULT_CHARACTER),
-		"circle": opts.get("circle", 1),
+		"circle": circle if circle > 0 else Meta.circle_unlocked,
 		"demon_carry": carry,
 	})
 	last_summary = {}
@@ -173,6 +186,17 @@ func available_actions() -> Array[Dictionary]:
 	out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
 	out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 	out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
+	out.append(_action(&"debug_add_years", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.years_step", 0))}, {},
+		dbg_ok, dbg_why, "ACTION_DEBUG_ADD_YEARS"))
+	for c in range(1, DB.circle_count() + 1):
+		var cur := Meta.circle_unlocked == c
+		out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
+			(WHY_CHOSEN if cur else &"") if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_SET_CIRCLE"))
+	# M9: nakladka Lat (wybor Kajdan / Scena / koniec gry) – blokuje wszystkie inne akcje (kamien §7 p. 10).
+	if alive and Run.years_sys != null and Run.years_sys.overlay() != &"":
+		var only: Array[Dictionary] = []
+		_overlay_actions(only)
+		return only
 	if alive and Run.envelopes != null and Run.envelopes.busy():
 		# M8: stol Koperty (pauza envelope) – tylko akcje sesji (kamien M8 §7 p. 11).
 		_session_actions(out)
@@ -185,6 +209,7 @@ func available_actions() -> Array[Dictionary]:
 		_helper_actions(out)
 		_m7_actions(out)
 		_m8_actions(out)
+		_m9_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -307,6 +332,14 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id}, cost,
 					bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
 			continue
+		# M9: Zerwanie Kajdan – akcja per noszone (zwykle) Kajdany; bez Kajdan – jedna akcja z why.
+		if StringName(str((it as Dictionary).get("target", ""))) == CounterSystem.TARGET_SHACKLE \
+				and not Run.years_sys.shackles.is_empty():
+			for sh in Run.years_sys.shackles:
+				var csh := Run.counter.can_buy(item, {"shackle": String(sh)})
+				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "shackle": String(sh)}, cost,
+					bool(csh["ok"]), csh["why"], "ACTION_BUY_COUNTER"))
+			continue
 		var c := Run.counter.can_buy(item)
 		out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item)}, cost, bool(c["ok"]), c["why"],
 			"ACTION_BUY_COUNTER"))
@@ -361,9 +394,12 @@ func _schematic_actions(out: Array[Dictionary]) -> void:
 		ap["preview"] = cd
 		out.append(ap)
 	out.append(_action(&"decline_offer", KIND_SCHEMATIC, {}, {}, has, why_offer, "ACTION_DECLINE_OFFER"))
-	out.append(_action(&"reroll_offer", KIND_SCHEMATIC, {},
-		{"years": int(DB.balance.get_value("schematics.reroll_years", 0))}, false,
-		WHY_NOT_YET if has else why_offer, "ACTION_REROLL_OFFER"))
+	# M9: reroll oferty za Lata (3 + 1 za uzycie; Krag VI ×1.25).
+	var cr := sch.can_reroll()
+	var ar := _action(&"reroll_offer", KIND_SCHEMATIC, {}, {"years": sch.reroll_price()}, bool(cr["ok"]), cr["why"],
+		"ACTION_REROLL_OFFER")
+	ar["preview"] = {"rerolls": sch.rerolls, "price": sch.reroll_price()}
+	out.append(ar)
 
 
 ## M5, miedzy zyciami: wybor opcji perka (Remembered Drawing – rodzina, gdy efekt schematic_goal_met bez family).
@@ -476,7 +512,8 @@ func decide(action: Dictionary) -> Dictionary:
 				else StringName(str(listed["params"]["room"])), "")
 		&"close_screen":
 			var top: StringName = Run.screens.pop_back()
-			if PAUSING_SCREENS.has(top):
+			if _paused_screens.has(top):
+				_paused_screens.erase(top)
 				Hourglass.pop_pause(top)
 			EventBus.emit(&"screen_closed", {"id": String(top)})
 			result = {"screen": String(top)}
@@ -600,6 +637,26 @@ func decide(action: Dictionary) -> Dictionary:
 			EventBus.emit(&"screen_opened" if Run.hand.window_open else &"screen_closed",
 				{"id": "hand", "machine": ""} if Run.hand.window_open else {"id": "hand"})
 			result = {"open": Run.hand.window_open}
+		&"pick_shackle":
+			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
+		&"seal_pick":
+			result = Run.years_sys.seal_pick(StringName(str(listed["params"]["shackle"])))
+		&"continue_scene":
+			result = Run.years_sys.continue_scene()
+		&"continue_end":
+			Run.years_sys.close_end()
+			result = end_life(&"game_won")
+		&"use_last_chance":
+			result = Run.counter.buy(&"last_chance", {})
+		&"reroll_offer":
+			result = Run.schematics.reroll_offer()
+		&"debug_add_years":
+			Run.years_sys.add_years(float(listed["params"]["n"]), &"debug")
+			result = {"years": Run.years}
+		&"debug_set_circle":
+			Meta.circle_unlocked = int(listed["params"]["circle"])
+			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
+			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"carry_helper":
 			Meta.carried_helper = StringName(str(listed["params"]["class"]))
 			last_summary["carried"] = String(Meta.carried_helper)
@@ -839,6 +896,7 @@ func _carry_actions(out: Array[Dictionary]) -> void:
 func _close_offer_screen() -> void:
 	if Run.screen() == SCREEN_OFFER:
 		Run.screens.pop_back()
+		_paused_screens.erase(SCREEN_OFFER)
 		Hourglass.pop_pause(SCREEN_OFFER)
 		EventBus.emit(&"screen_closed", {"id": String(SCREEN_OFFER)})
 
@@ -846,23 +904,91 @@ func _close_offer_screen() -> void:
 ## Otwiera ekran zycia (stos Run.screens): pauza tylko dla PAUSING_SCREENS (build, counter) -> screen_opened.
 func _open_screen(id: StringName, focus: String) -> Dictionary:
 	Run.screens.append(id)
-	if PAUSING_SCREENS.has(id):
+	if screen_pauses(id):
+		_paused_screens.append(id)
 		Hourglass.push_pause(id)
 	EventBus.emit(&"screen_opened", {"id": String(id), "machine": focus})
 	return {"screen": String(id)}
+
+
+## Czy ekran pauzuje: PAUSING_SCREENS, poza Stolem na Kregu z drafting_no_pause (Krag III+ – C2, L5).
+func screen_pauses(id: StringName) -> bool:
+	if not PAUSING_SCREENS.has(id):
+		return false
+	return not (id == SCREEN_DRAFTING and bool(Run.circle_def().get(SCREEN_DRAFTING_PAUSE_FIELD, false)))
+
+
+## M9: nakladka Lat – wybor Kajdan (pick_shackle per karta; seal_pick per karta, gdy Pieczec na etapie z 2 Kajdanami),
+## Scena (continue_scene), koniec gry (continue_end).
+func _overlay_actions(out: Array[Dictionary]) -> void:
+	var ys := Run.years_sys
+	match ys.overlay():
+		YearsSystem.OVERLAY_PICK:
+			for c: Variant in ys.offer["cards"]:
+				var id := StringName(str(c))
+				var d := YearsSystem.shackle(id)
+				var cp := ys.can_pick(id)
+				var a := _action(&"pick_shackle", KIND_YEARS, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
+					"ACTION_PICK_SHACKLE")
+				a["preview"] = d.to_json() if d != null else {}
+				out.append(a)
+				if bool(ys.offer["seal"]):
+					var cs := ys.can_seal_pick(id)
+					out.append(_action(&"seal_pick", KIND_YEARS, {"shackle": String(id)}, {}, bool(cs["ok"]), cs["why"],
+						"ACTION_SEAL_PICK"))
+		YearsSystem.OVERLAY_SCENE:
+			var sc := _action(&"continue_scene", KIND_YEARS, {}, {}, true, &"", "ACTION_CONTINUE_SCENE")
+			sc["preview"] = {"step": int(ys.scene["step"]), "cut": int(ys.scene["cut"])}
+			out.append(sc)
+		YearsSystem.OVERLAY_END:
+			out.append(_action(&"continue_end", KIND_YEARS, {}, {}, true, &"", "ACTION_CONTINUE_END"))
+
+
+## M9: przycisk Ostatniej Szansy przy alarmie (use_last_chance = zakup last_chance z Lady – uzbrojenie, Q-166 p. 3):
+## why armed (zapas jest), no_alarm, limit, no_currency.
+func _m9_actions(out: Array[Dictionary]) -> void:
+	var ys := Run.years_sys
+	var price := Run.counter.price(&"last_chance")
+	var c := Run.counter.can_buy(&"last_chance")
+	var why: StringName = c["why"]
+	if ys.last_chance_stock > 0:
+		why = YearsSystem.WHY_ARMED
+	elif why == &"" and not Hourglass.alarm:
+		why = WHY_NO_ALARM
+	var a := _action(&"use_last_chance", KIND_YEARS, {}, {"years": price} if price >= 0 else {}, why == &"", why,
+		"ACTION_USE_LAST_CHANCE")
+	a["preview"] = {"armed": ys.last_chance_stock > 0, "used": ys.last_chance_used,
+		"limit": Run.counter.limit_of(&"last_chance"), "sand_s": Run.effects.stat(&"last_chance_sand_s")}
+	out.append(a)
 
 
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
 
 
-## Stan dla botow i UI: {state, screen, run, meta, summary, scar_tree, actions} (API.md §4).
+## M9: biezaca nakladka Lat (shackles / demon_scene / game_end / "") – UI i boty.
+func overlay() -> StringName:
+	return Run.years_sys.overlay() if Run.is_alive and Run.years_sys != null else &""
+
+
+## Stan dla botow i UI: {state, screen, overlay, run, meta, summary, scar_tree, actions} (API.md §4).
 func snapshot() -> Dictionary:
 	return {
 		"state": String(state), "screen": String(between_screen), "run": Run.snapshot(), "meta": Meta.to_dict(),
+		"overlay": String(overlay()),
 		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(Run.circle),
+		"circle_rules": _circle_rules_json(),
 		"actions": _actions_json(),
 	}
+
+
+## Q-176: zasady wszystkich Kregow dla ekranow miedzy zyciami (NEW CIRCLE UNLOCKED, wybor Kregu):
+## [{circle, rule_key, rule_args (DB.circle_rule_args)}], kolejno 1..circle_count.
+func _circle_rules_json() -> Array:
+	var out: Array = []
+	for n in range(1, DB.circle_count() + 1):
+		out.append({"circle": n, "rule_key": str(DB.circle(n).get("rule_key", "")), "rule_args": DB.circle_rule_args(n)})
+	return out
 
 
 func _settle() -> Dictionary:

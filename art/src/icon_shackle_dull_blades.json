@@ -1,0 +1,34 @@
+{
+ "id": "icon_shackle_dull_blades",
+ "out": "assets/sprites/ui/shackles/icon_shackle_dull_blades.png",
+ "note": "Kajdany dull_blades (tag kill) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...VVVVVVV......",
+   "..VaaaaaaaV.....",
+   "..VaAAAAAAaV....",
+   "..VaAAAAAAAV....",
+   "..VaVAAVAAAV....",
+   "...V.VaVVAAV....",
+   "......V.VffV....",
+   "........VFfV....",
+   "........VFfV....",
+   "........VffV....",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

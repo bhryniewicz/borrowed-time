@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShackleDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shackle_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cold_choir"
+name_key = "SHACKLE_COLD_CHOIR_NAME"
+desc_key = "SHACKLE_COLD_CHOIR_DESC"
+desc_args = {"c": ["counter.ransom_cap*@effects.0.value*100", "int"]}
+tag = &"spare"
+is_final = false
+targets_profile = &""
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "ransom_cap", "op": "mult", "value": "shackles.cold_choir.ransom_cap_mult"}])
+icon = &"icon_shackle_cold_choir"
+note = "L4 · mechaniki/11 §2.7 · P-059 A (D83, Q-182): limit Okupu (C6) ×0,33 – 15% → 5% zamiast choir_income_mult ×0,7 (waluta nie boli – D95) · tag spare · ROBOCZE"

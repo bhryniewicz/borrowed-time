@@ -1,8 +1,8 @@
 extends GutTest
-# 10 000 zwyklych ofiar (M7 §12, O6): Naznaczeni z pity (marked_base_pct 2% – P-043 B – + 1 pp / ofiare
-# bez) ok. 8,8–9,1% – oczekiwana czestosc liczona z rozkladu geometrycznego z pity (1 / E[odstep]) ± 1 pp;
-# najdluzsza susza < limitu z rozkladu (P(susza >= L) × liczba cykli < 0,001; przy 2% + 1 pp L = 47 –
-# przy 6% bylo 40; seed 102 daje 41, co przy 2% zdarza sie w ~4% przebiegow 10 000); strumien "marked".
+# 10 000 zwyklych ofiar (M7 §12, O6): Naznaczeni z pity (M9 P-058 H: marked_base_pct 1% + 0,25 pp / ofiare
+# bez) ok. 4,5% – oczekiwana czestosc liczona z rozkladu geometrycznego z pity (1 / E[odstep]) ± 1 pp;
+# najdluzsza susza < limitu z rozkladu (P(susza >= L) × liczba cykli < 0,001; przy 1% + 0,25 pp L = 95,
+# przy 2% + 1 pp bylo 47, przy 6% – 40); strumien "marked". Limit liczony z danych – --override dziala.
 
 const N := 10000
 ## Tolerancja suszy: oczekiwana liczba susz >= limitu w N ofiarach.

@@ -35,11 +35,11 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 | Źródło | Ile | Limit | Skąd |
 | --- | --- | --- | --- |
-| Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą) | Krew i Dusze 2.3 [K] |
+| Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą); od M9 limit modyfikowalny (Kajdany w dół, węzły M10 do 0:30 – D145, D148) | Krew i Dusze 2.3 [K] |
 | Spalone Trofeum | +0:10 (`trophies.burn_sand_s`; było +0:20 – D101, ROBOCZE) | w limicie zabójstw C3 (`trophies.burn_kill_capped` true); taca max 4; piąte spala się samo; UI pokazuje piasek po limicie (`· CAP`) | Kolejka v3 [K], D101 |
 | Specjalne Trofeum Zegarmistrza | +0:15 (`trophies.special.clock_sand_s`; było +0:30 – D101, ROBOCZE) | w limicie zabójstw C3; 1 na zabitego Zegarmistrza | Kolejka v3 [K], D101 |
 | Upust (Lada, Krew) | +0:15 | cena 10% posiadanej Krwi (min 25), każdy kolejny +20 pp (10, 30, 50…%; D78, ROBOCZE – było +5 pp) | Krew i Dusze 4.2 [K] |
-| Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (3 zakupy: 25, 50, 100 Dusz) | [K] |
+| Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (3 zakupy: 25, 50, 100 Dusz); od M9 `ransom_cap` modyfikowalny 0–−30% (Zimny Chór 5%, węzły M10 w górę – D145, D148) | [K] |
 | Cichy Piasek (Łaska) | −2% tempa | własny limit −4% (2 Łaski), niezależny od Okupu (D8c) | Koperty [R] |
 | Zegarmistrz w Chórze | +0:05 co minutę | 1 miejsce Szczególnego | Kolejka v3 [K] |
 | Odkupienie (Łaska) | +0:03 za każdego Ocalonego | max 2 Łaski | Koperty [R] |
@@ -62,7 +62,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Odbicie w Słoju Krwi | **−0:05** (P-034, D86; ROBOCZE; było −0:15 – po ×1,5 łupu życie ×0,79 Obroży, teraz ×0,90) | Maszyny v3 [R], D86 |
 | Czekanie Serii na pełną grupę | **12 s** (P-035, D87; ROBOCZE; było 8 s – Klatka Wstydu pełna w 43–46% cykli, teraz ≈ 72%) | D87 |
 | Przekleństwa: Sypki Piasek −0:10, Pośpiech (2× przez 0:15), Głód Demona −1:00 | – | Koperty [R] |
-| Kajdany: Ciężki Piasek (×1,2), Pęknięta Klepsydra (×1,5, Ostatnie) | do końca życia | Lata [R] |
+| Kajdany: Ciężki Piasek (×1,1 – P-059 A; było ×1,2), Pęknięta Klepsydra (×1,5, Ostatnie) | do końca życia | Lata [R] |
 | Hazardzista (postać) | Klepsydra 5% szybciej | Postacie [R] |
 
 ---
@@ -114,7 +114,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Ofiara jednej waluty w złej Maszynie | nic (0, bez Trofeum/Ocalonego); perk Second Look (poza MVP) → 25% |
 | Utrzymanie Kata | 5 Krwi co 30 s |
 | Przerwa w zabójstwach > 8 s (okno Passy, D66) | Passa = 0 |
-| Kajdany | Wyschnięte Żyły (Krew z Wyroków −25%), Zamknięta Rzeźnia (Wyroki nie dają Krwi ani lat – Ostatnie) |
+| Kajdany | Wyschnięte Żyły (limit C3 ×0,5 – P-059 A, D141), Zamknięta Rzeźnia (Wyroki nie dają Krwi ani lat – Ostatnie) |
 | Przekleństwa | Krzepnięcie (Passa do ×1), Zatwardziałość (3 Próby −20 pkt), Lichwa (następna Koperta +50%), Demon Pamięta (ceny +25% przez 1:00) |
 
 ### 3.5 Sprawdzenie tempa (tier I, bez mnożników) [R]
@@ -188,7 +188,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Koperta | 1. | 2. | 3. | 4. | 5. | Czas | Karty | Złe |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Szara (Krew) | 25 | 30 | 40 | 50 | 60 | +0:05 | 3 | 10%/karta |
-| Czerwona (Krew) | 60 | 75 | 95 | 120 | 150 | +0:05 (D112; było +0:10) | 3 | 20%/karta, max 1 |
+| Czerwona (Krew) | 60 | 75 | 95 | 120 | 150 | +0:05 (D112; było +0:10) | 3 | 10%/karta, max 1 (D142; było 20%) |
 | Popielata (Dusze) | 120 | 180 | 270 | 400 | 600 | +0:10 | 1 z 3 | klauzule jawne |
 | Czarna (piasek) | 2:00 | 2:30 | 3:00 | 3:30 | 4:00 | – | 1 w ciemno | 45% |
 | Drobny Druk | darmowa, 5:00 potem co 10:00 | | | | | 0:20 na decyzję | 2 | zawsze 1 |
@@ -204,9 +204,9 @@ Rzadkości: Szara 1:60/2:30/3:9/4:1; Czerwona 1:20/2:35/3:30/4:12/5:3; Popielata
 | Źródło | Ile | Ograniczenie |
 | --- | --- | --- |
 | Czas | 1 / min (0–10), 1,5 / min (10–20), 2 / min (20+) | pauza zatrzymuje lata |
-| Naznaczony zabity (Wyrok) | +4 od razu | 2% szansy/ofiara + 1 pp za suszę (`victims.marked_base_pct` 2, D100; było 6% → ok. 11,6%; teraz ok. 8,5–9,5%) |
-| Naznaczony ocalony (Próba) | +1 co 30 s przez 3 min (=6) | przepada przy śmierci |
-| Klepsydra Naznaczonego (Trofeum, Wyrok II+) | +2 po spaleniu | nie da się powiesić |
+| Naznaczony zabity (Wyrok, Próba-śmierć) | +1 od razu (P-058 H; było +4) | 1% szansy/ofiara + 0,25 pp za suszę (`victims.marked_base_pct` 1, `marked_pity_pp` 0.25 – P-058 H; wcześniej 2% + 1 pp ≈ 9%, przed D100 6%) – ok. 4,5% zwykłych ofiar |
+| Naznaczony ocalony (Próba) i w Pokucie (P-062 A) | +1 co 30 s × 3 (=3; P-064 A; P-058 H dało 2, wcześniej 6; Pokuta wcześniej 0) | przepada przy śmierci |
+| Klepsydra Naznaczonego (Trofeum, Wyrok II+) | 0 (P-058 H; było +2) | nie da się powiesić |
 | Zegarmistrz (wariant latowy) | zabity: lata od razu; ocalony: +0,25/min | max 1 na życie, po 10. minucie |
 | Danina | +2 | % Krwi, max 5/życie |
 | Krwawa Godzina | +1 | Passa na max przez 30 s, raz na 3 min |
@@ -272,7 +272,7 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 | Trofeum z Wyroku | 5 / 10% | Onyks (Wyrok) 15% łup ×3 |
 | Trofeum z Próby | 30 / 40 / 60% | Kat +10 |
 | Rzadki w fali | 5% (Sito do 18%, Niewinni 2× przy Sito 4) | Wezwij Niewinnego / Ciężkiego |
-| Naznaczony | 2% + 1 pp/ofiara (D100; ok. 9% zwykłych ofiar) | Krąg VI −25% |
+| Naznaczony | 1% + 0,25 pp/ofiara (P-058 H; ok. 4,5% zwykłych ofiar) | Krąg VI −25% |
 | Alembik zwykły | Dusze×3 45 / Kwarc 30 / Granat 17 / Onyks 7 / Opal 1 | Szczególny 0/0/60/30/10; Niewinny 0/0/0/70/30 |
 | Onyks w Pokucie | 25% ofiara zostaje na drugi cykl | – |
 | Oferta demona | 5:00, co 10:00, 3 schematy | reroll 3 lata |
@@ -313,7 +313,7 @@ Wszystkie losowania przez `Rng` z osobnym strumieniem (`rng.victims`, `rng.trial
 ## 9. Otwarte liczby (do decyzji / symulatora)
 
 - Czy wydatki nie są za małe wobec zarobku (Krew i Dusze §9).
-- M7 (D100–D105, ROBOCZE): Lata z Naznaczonych ok. 13× ponad cel L2 przy Progu 100 (P-045) i Sito jako ujście Dusz (P-047) – decyzja w M9 razem z Q-133; wariant latowy Szczególnych (P-042) – decyzja w M9 po Q-133.
+- M7 → M9: Lata z Naznaczonych (P-045) → D140/D146, ścieżka duszna (Q-133) → D144, wariant latowy Szczególnych (P-042) → zostaje D23 (D124); Sito bez ujścia w czas – ROBOCZE (M13). Krzywa D7 / udane życie 40–50 min: D145, D149 (pomiar po M10).
 - Wzór Blizn od M9 (D6/D69 – Analityk mierzy ponownie z Latami); Złom w tier II/III (3/6/10 ROBOCZE); wysokość zniżki Warsztatu (−15% – D14b, do potwierdzenia w symulacji); cele schematów 30/60 (D5b – weryfikacja w balansie).
 - Rozstrzygnięte 29.10: pierścienie = Tłum (D28), cele schematów 30/60 (D5b), oferta tier II darmowa (D4), cele balansu (D7), Koperty (D8a–k), Ruletka o lata poza MVP (D9, `POZA_MVP.md` P2), Klucz z wyborem pomieszczenie / +1 Gniazdo (D1), Warsztat = −15% piasku na budowę (D14b), tylko Złom (D14c).
 - Utrzymanie Spowiednika w piasku (wartość).

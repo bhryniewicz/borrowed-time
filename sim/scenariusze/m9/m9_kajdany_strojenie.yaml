@@ -1,0 +1,102 @@
+# Q-178 · weryfikacja strojenia Kajdan (jedna zmiana na wariant) – ten sam układ wymuszonego wyboru co m9/m9_kajdany_koszt.
+# Suche Żyły: efekt przestawiony w pamięci na stat kill_bonus_cap_s_per_min (limit C3) × 0,5 – propozycja treści dla Projektanta.
+nazwa: m9-kajdany-strojenie
+hipoteza: Ciężki Piasek ×1,1 boli ~−8% (dziś −16%); Suche Żyły jako limit piasku za zabójstwa ×0,5 kosztuje krwawego −5…−20% życia (dziś 0%);
+  mocniejsze Zimny Chór / Krzywa Kość / Zardzewiałe Tryby wychodzą z „martwych” (|Δ| ≥ 2%) u stylu z tagu
+kryterium: Δ life_length_s (pary seedów) u stylu z tagu w [−25%, −3%]
+typ: ab
+warianty:
+- _etykieta: bez-kajdan
+  circles.1.stage_pcts:
+  - 0.97
+  - 0.98
+  - 0.99
+  - 0.995
+- _etykieta: heavy_sand-1.1
+  shackles/heavy_sand.tag: economy
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+  shackles.heavy_sand.value: 1.1
+- _etykieta: dry_veins-limitC3x0.5
+  shackles/dry_veins.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+  shackles/dry_veins.effects.0.stat: kill_bonus_cap_s_per_min
+  shackles.dry_veins.value: 0.5
+- _etykieta: rusted_gears-60co120
+  shackles/rusted_gears.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+  shackles.rusted_gears.stall_s: 60
+  shackles.rusted_gears.every_s: 120
+- _etykieta: cold_choir-0.4
+  shackles/cold_choir.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+  shackles.cold_choir.value: 0.4
+- _etykieta: crooked_die-0.6
+  shackles/crooked_die.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+  shackles.crooked_die.value: 0.6
+nadpisania_stale:
+  hourglass.start_sand: 400
+  circles.1.threshold: 1000
+  circles.1.stage_pcts:
+  - 0.004
+  - 0.97
+  - 0.98
+  - 0.99
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+- proba
+- automation
+- hazardzista
+meta:
+  profil: konto-srednie
+tryb: szybki
+seedy:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- years_gained_per_min
+- years_at_death
+- blood_total
+- souls_total
+- scars_per_life
+- actions_rejected
+- lives_ok
+wiersze:
+- life_length_s
+- years_gained_per_min
+- years_at_death
+- blood_total
+- souls_total
+- scars_per_life
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0
+cele:
+- life_length_s

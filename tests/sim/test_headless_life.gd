@@ -36,6 +36,7 @@ func _play_life(life_seed: int, bot_seed: int) -> Dictionary:
 	while Run.is_alive:
 		GameAPI.advance(step)
 		if Run.is_alive:
+			bot.years_step()
 			bot.step()
 	return GameAPI.last_summary
 
@@ -112,6 +113,7 @@ func test_idle_bot_dies_at_start_sand() -> void:
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:
+			bot.years_step()
 			bot.step()
 	EventBus.disable_log()
 	var summary := GameAPI.last_summary

@@ -16,6 +16,10 @@
 # M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
 # przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
 # toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
+# M9: nakładki Lat (`screen_opened {id}` z YearsSystem – API.md §2.4): Wybór Kajdan (`shackle_pick` – okno na polu
+# gry jak oferta schematu), Scena Demona (`demon_scene` – pole przygaszone, HUD odsłonięty; TopLayer), koniec gry
+# (`game_end` – pełny ekran z payloadem `game_won`); toasty `SEAL HOLDS`, `+1 YEAR · BLOODY HOUR` (taśma
+# `years_bloody_hour`), `<KAJDANY> · BROKEN`, `LAST CHANCE · +1:00`.
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -38,6 +42,14 @@ const SCHEM_SCREENS := {
 const OFFER_BUTTON_AT := Vector2(1050, -4)  # dolny pasek (makieta v4 wariant D: .cl-fpo left 1078, top 942)
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
 const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
+## M9: nakładki Lat – id ekranu → scena
+const YEARS_SCREENS := {
+	"shackle_pick": "res://scenes/screens/shackles/shackle_pick.tscn",
+	"demon_scene": "res://scenes/screens/demon_scene/demon_scene.tscn",
+	"game_end": "res://scenes/screens/game_end/game_end.tscn",
+}
+const YEARS_TOAST_Y := 112  # pod tablicą stanu (PlayField), wyśrodkowany na polu
+const YEARS_TOAST_S := 3.0
 const PLAYED_TOAST_AT := Vector2(44, 884)  # nad przyciskiem HAND (PlayField)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
@@ -80,6 +92,8 @@ var _hand_btn: HandButton  # M8
 var _hand_win: HandWindow
 var _hand_sig := ""
 var _envelope: Control = null
+var _years_screens: Dictionary = {}  # M9: id → węzeł nakładki Lat
+var _game_won: Dictionary = {}  # payload `game_won` dla ekranu końca gry
 
 
 func _ready() -> void:
@@ -89,6 +103,7 @@ func _ready() -> void:
 	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_top_layer)
+	add_child(DebugKeys.new())  # M9: F10 +lata, Shift+F10 Krąg (tylko build debug)
 	_rosary = RosaryPanel.new()
 	_play.add_child(_rosary)
 	var ob := OfferButton.new()
@@ -137,6 +152,18 @@ func _ready() -> void:
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
 	EventBus.life_started.connect(_on_life_started)
+	EventBus.game_won.connect(func(p: Dictionary) -> void: _game_won = p)
+	EventBus.stage_sealed.connect(func(_p: Dictionary) -> void: _years_toast(tr("UI_SEAL_HOLDS"), &"counter_seal"))
+	EventBus.bloody_hour.connect(func(_p: Dictionary) -> void:
+		_years_toast(tr("UI_BLOODY_HOUR_FMT").format({"n": 1}), &"icon_years", &"years_bloody_hour"))
+	EventBus.shackle_broken.connect(func(p: Dictionary) -> void:
+		var sh := ShackleBits.find({}, str(p.get("shackle", "")))
+		sh["is_final"] = false
+		_years_toast(tr("UI_SHACKLE_BROKEN_FMT").format({"name": ShackleBits.shackle_name(sh)}),
+			ShackleBits.icon_id(sh)))
+	EventBus.last_chance_used.connect(func(p: Dictionary) -> void:
+		_years_toast(tr("UI_LAST_CHANCE_FIRED_FMT").format({"t": TextFmt.fmt(p.get("sand_s", 0), "mmss")}),
+			&"ui_hourglass_small"))
 	for s: Signal in [EventBus.machine_state_changed, EventBus.streak_changed, EventBus.victims_revalued,
 			EventBus.machine_built, EventBus.machine_dismantled]:
 		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
@@ -456,6 +483,9 @@ func _on_dismantle(machine_id: int) -> void:
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
+	if YEARS_SCREENS.has(sid):
+		_open_years_screen(sid)
+		return
 	if sid == "envelope":
 		_open_envelope()
 		return
@@ -475,6 +505,9 @@ func _on_screen_opened(p: Dictionary) -> void:
 
 func _on_screen_closed(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
+	if YEARS_SCREENS.has(sid):
+		_close_years_screen(sid)
+		return
 	if sid == "envelope":
 		_close_envelope()
 		return
@@ -511,6 +544,57 @@ func _open_room_screen(sid: String) -> void:
 	_rooms.append({"id": sid, "node": node})
 
 
+## M9: nakładka Lat na TopLayer (nad Ladą i innymi nakładkami). Wybór Kajdan – w ramie pola gry (współrzędne
+## PlayField, jak oferta schematu); Scena i koniec gry – współrzędne ekranu. Ekrany czytają stan same (`live`);
+## koniec gry dostaje payload `game_won`.
+func _open_years_screen(sid: String) -> void:
+	_cancel()
+	_close_popup()
+	_close_years_screen(sid)
+	var node := (load(YEARS_SCREENS[sid]) as PackedScene).instantiate() as Control
+	node.call(&"setup", _game_won if sid == "game_end" else {})
+	if sid == "shackle_pick":  # nad każdą nakładką pola (np. Lada – Danina może przekroczyć próg), w ramie pola
+		var hold := Control.new()
+		hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hold.position = _play.position
+		hold.size = _play.size
+		hold.add_child(node)
+		_top_layer.add_child(hold)
+		_years_screens[sid] = hold
+		return
+	_top_layer.add_child(node)
+	_years_screens[sid] = node
+
+
+func _close_years_screen(sid: String) -> void:
+	var n: Node = _years_screens.get(sid, null)
+	if n != null:
+		n.queue_free()
+	_years_screens.erase(sid)
+
+
+## Toast Lat pod tablicą stanu (PanelPull: ikona + tekst); `anim` – taśma Animatora zamiast ikony (jednorazowo).
+func _years_toast(text: String, icon_id: StringName, anim := &"") -> void:
+	var pnl := UiBits.panel(&"PanelPull")
+	var row := UiBits.hbox(8)
+	var ic := UiBits.icon(icon_id, 2)
+	var hold := Control.new()
+	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hold.custom_minimum_size = ic.custom_minimum_size
+	hold.add_child(ic)
+	row.add_child(hold)
+	row.add_child(UiBits.label(text, &"LabelDark"))
+	pnl.add_child(row)
+	_overlay.add_child(pnl)
+	pnl.reset_size()
+	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), YEARS_TOAST_Y)
+	if anim != &"":
+		var a := ShackleBits.oneshot(hold, anim, Vector2.ZERO, 2, func() -> void: ic.visible = true)
+		if a != null:
+			ic.visible = false
+	_toasts.append({"node": pnl, "t": YEARS_TOAST_S, "machine": -1, "slot": 0})
+
+
 ## M8: stół Koperty (pełny ekran, TopLayer) – otwiera go akcja `buy_envelope` / `open_offer` (`screen_opened`).
 func _open_envelope() -> void:
 	_cancel()
@@ -544,6 +628,8 @@ func _on_life_started(_p: Dictionary) -> void:
 	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
 	_close_rooms()
 	_close_envelope()
+	for sid: String in _years_screens.keys():
+		_close_years_screen(sid)
 	_close_popup()
 	_cancel()
 	for t in _toasts:
@@ -568,8 +654,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
 		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
-		if _envelope != null:
-			pass  # stół Koperty zamyka tylko TAKE / REFUSE / DISCARD (bez `close_screen`)
+		if _envelope != null or not _years_screens.is_empty():
+			pass  # stół Koperty i nakładki Lat zamyka tylko ich własny wybór (bez `close_screen`)
 		elif _hand_win.visible:
 			GameAPI.decide({"id": "close_hand"})
 		elif top is BackroomScreen and (top as BackroomScreen).has_popup():

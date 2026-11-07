@@ -5,7 +5,11 @@ nazwa: m6-ocaleni
 hipoteza: "Ocaleni i pomocnicy działają w pętli bota: decyzje bez odrzuceń, auto-trasa, Alembik, utrzymanie; bez nieskończonego życia"
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
-parametry_bota: { trophies: {}, envelopes: {} }
+# M9 (2026-11-07): izolacja od Lat – `years: {}` (bot bez Ostatniej Szansy/Daniny/Pieczęci; nakładki domyka) i Próg 100000
+# (Kajdany i Scena nieosiągalne; lata z czasu i Naznaczonych dalej płyną → Blizny 1,0/min + 0,5/rok, D69). Bez izolacji
+# (`…-m9-bez-izolacji`): Ostatnia Szansa +60 s krwawego/dusznego (m2: 189–194 → 261–264 s, okno 60 s > 0), Kajdany w życiu D7.
+nadpisania_stale: {circles.1.threshold: 100000}
+parametry_bota: { trophies: {}, envelopes: {}, years: {} }
 # M8 (2026-11-05): izolacja od Kopert – envelopes {} (bot nie kupuje Kopert, nie podpisuje Drobnego Druku; stół domyka). Bez niej krwawy/duszny (DEFAULT_ENVELOPES) i profile z polityką `envelopes` kupują Koperty – wpływ mierzy regresja/m8_koperty (A/B koperty-off vs profil, te same seedy)
 # M7 (2026-11-04): izolacja od Trofeów – bot nie zagląda do Hakowni/Zsypu (trophies {}) i Piec daje 0 s (reguła M7: przy
 # 20 s Próba/Tłum dają życie do 20:00 – m7-dekompozycja: bez Pieca życie = punkt m6-ocaleni ± 6%; Piec mierzy m7_trofea / m7-piec)

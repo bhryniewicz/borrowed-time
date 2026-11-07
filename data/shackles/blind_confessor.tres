@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShackleDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shackle_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blind_confessor"
+name_key = "SHACKLE_BLIND_CONFESSOR_NAME"
+desc_key = "SHACKLE_BLIND_CONFESSOR_DESC"
+desc_args = {"n": ["helpers.confessor_upkeep_sand_s*@effects.0.value", "mmss"], "s": ["helpers.upkeep_every_s", "mmss"]}
+tag = &"automation"
+is_final = false
+targets_profile = &""
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_upkeep_mult_confessor", "op": "mult", "value": "shackles.blind_confessor.upkeep_mult"}])
+icon = &"icon_shackle_blind_confessor"
+note = "L4 · mechaniki/11 §2.7 · P-059 A (D83, Q-182): utrzymanie ×2 zamiast tempa ×0,7 · osobny wpis (Q-166 p. 6) · tag automation · ROBOCZE"

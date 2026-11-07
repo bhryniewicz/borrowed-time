@@ -55,10 +55,16 @@ class VictimInst:
 			"summoned": summoned, "value_mult": value_mult,
 			"marked_years": {
 				"kill": float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
-				"spare": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
-					* int(DB.balance.get_value("victims.marked_spare_count", 0)),
+				"spare": _spare_years(),
+				# M9 (P-062 A): Pokuta = raty jak ocalenie w Probie (victims.marked_penance_spare), inaczej 0.
+				"penance": _spare_years() if bool(DB.balance.get_value("victims.marked_penance_spare", false)) else 0.0,
 			} if marked else {},
 		}
+
+	## Suma rat lat z ocalenia Naznaczonego (marked_spare_years_each × marked_spare_count).
+	static func _spare_years() -> float:
+		return float(DB.balance.get_value("victims.marked_spare_years_each", 0.0)) \
+			* int(DB.balance.get_value("victims.marked_spare_count", 0))
 
 
 var next_id: int = 1
@@ -144,6 +150,9 @@ func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 func roll_marked(v: VictimInst) -> void:
 	if v.is_rare and not bool(DB.balance.get_value("victims.marked_rare", false)):
 		return
+	# M9: Wyschniete Zrodlo – bez rzutu (pity stoi).
+	if effects != null and effects.has_flag(&"marked_disabled"):
+		return
 	v.marked = Rng.roll(MARKED_STREAM, marked_chance())
 	if v.marked:
 		marked_since = 0
@@ -158,7 +167,10 @@ func marked_chance() -> float:
 		+ float(DB.balance.get_value("victims.marked_pity_pp", 0.0)) * marked_since
 	if effects != null:
 		pts += effects.stat(&"marked_pct_add")
-	return clampf(pts / PCT, 0.0, 1.0)
+		if effects.has_flag(&"marked_disabled"):
+			return 0.0
+	# M9: Krag VI – Naznaczeni ×marked_mult (data/circles.json).
+	return clampf(pts / PCT * float(Run.circle_def().get("marked_mult", 1.0)), 0.0, 1.0)
 
 
 ## Udzial rzadkich (0–1): rare_pct poziomu Sita (baza victims.rare_pct_base) + stat rare_pct_add.

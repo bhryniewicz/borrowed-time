@@ -36,6 +36,7 @@ func _life(seed: int, max_s: float) -> Dictionary:
 		GameAPI.advance(step)
 		if not Run.is_alive:
 			break
+		bot.years_step()
 		for i in 3:
 			var places := bot.legal_of(&"place_victim")
 			if places.is_empty():

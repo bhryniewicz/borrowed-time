@@ -136,10 +136,15 @@ func test_burn_special_effects() -> void:
 	# Talia: darmowa Koperta (licznik – M8)
 	Run.trophies.burn(_add(&"deck").id)
 	assert_eq(Run.free_envelopes, int(_b("trophies.special.deck_envelopes")))
-	# Klepsydra +2 lata
+	# Klepsydra: od M9 0 lat (P-058 H) – Trofeum bez lat, nic w years_changed; sciezka --override dziala (2 lata)
 	Run.trophies.burn(_add(&"marked_hourglass").id)
 	assert_almost_eq(Run.years, float(_b("trophies.special.marked_years")), 0.0001)
-	assert_eq(rec.call(&"of", "years_changed")[0]["source"], "trophy:marked_hourglass")
+	DB.balance.override("trophies.special.marked_years", 2)
+	var y0 := Run.years
+	Run.trophies.burn(_add(&"marked_hourglass").id)
+	assert_almost_eq(Run.years - y0, 2.0, 0.0001)
+	var yc: Array = rec.call(&"of", "years_changed")
+	assert_eq(yc[yc.size() - 1]["source"], "trophy:marked_hourglass")
 	# Rozaniec przy pustym Chorze: fallback +0:20
 	sand = Run.sand_ticks
 	Run.trophies.burn(_add(&"rosary").id)

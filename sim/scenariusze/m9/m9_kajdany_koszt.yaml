@@ -1,0 +1,197 @@
+# Q-178 · koszt każdych Kajdan (Projektant): wymuszony wybór jednej karty w ~4. roku życia D7 (konto-srednie + 400),
+# A/B vs bez Kajdan na tych samych seedach. Sztuczka bez kodu: Próg 1000, etap 1 przy 0,4% (4 lata), pozostałe etapy
+# nieosiągalne; karta X dostaje tag `economy` (jedyna ogólna w puli – pozostałe 3 ogólne przetagowane na `kill`), bot
+# z DEFAULT_PREFER_TAGS (economy pierwsze) bierze zawsze X. Ostatnie Kajdany – `is_final` false (oferowane jak zwykłe).
+# Uwaga: przetagowanie zmienia skład części stylowej oferty – nieistotne (bot bierze X).
+# 2026-11-07 (po D83, Q-184): ponowny pomiar na przerobionych Kajdanach (P-059 A) + wariant `mutiny-x3` (Bunt: utrzymanie ×3 zamiast ×2).
+nazwa: m9-kajdany-koszt
+hipoteza: 'Każde Kajdany (12 zwykłych + 6 Ostatnich) „bolą, ale nie blokują”: Δ długości życia D7 po wymuszonym wyborze w ~4. roku w [−40%, −2%]
+  u bota, w którego styl celują'
+kryterium: 'Δ life_length_s vs bez-kajdan: < −2% (nie martwe) i > −40% (nie blokuje) dla stylu z tagu; Złodziej Lat – koszt w latach (≈ −1 rok/min)'
+typ: ab
+warianty:
+- _etykieta: bez-kajdan
+  circles.1.stage_pcts:
+  - 0.97
+  - 0.98
+  - 0.99
+  - 0.995
+- _etykieta: heavy_sand
+  shackles/heavy_sand.tag: economy
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: short_fuse
+  shackles/short_fuse.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: usury
+  shackles/usury.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: year_thief
+  shackles/year_thief.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+- _etykieta: dry_veins
+  shackles/dry_veins.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: dull_blades
+  shackles/dull_blades.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: cold_choir
+  shackles/cold_choir.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: forged_envelopes
+  shackles/forged_envelopes.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: crooked_die
+  shackles/crooked_die.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: rusted_gears
+  shackles/rusted_gears.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: deaf_executioner
+  shackles/deaf_executioner.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: blind_confessor
+  shackles/blind_confessor.tag: economy
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: cracked_hourglass
+  shackles/cracked_hourglass.tag: economy
+  shackles/cracked_hourglass.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: slaughterhouse_shut
+  shackles/slaughterhouse_shut.tag: economy
+  shackles/slaughterhouse_shut.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: deaf_sinners
+  shackles/deaf_sinners.tag: economy
+  shackles/deaf_sinners.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: demon_folds
+  shackles/demon_folds.tag: economy
+  shackles/demon_folds.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: mutiny
+  shackles/mutiny.tag: economy
+  shackles/mutiny.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: dry_well
+  shackles/dry_well.tag: economy
+  shackles/dry_well.is_final: false
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+- _etykieta: mutiny-x3
+  shackles/mutiny.tag: economy
+  shackles/mutiny.is_final: false
+  shackles.mutiny.upkeep_mult: 3
+  shackles/heavy_sand.tag: kill
+  shackles/short_fuse.tag: kill
+  shackles/usury.tag: kill
+  shackles/year_thief.tag: kill
+nadpisania_stale:
+  hourglass.start_sand: 400
+  circles.1.threshold: 1000
+  circles.1.stage_pcts:
+  - 0.004
+  - 0.97
+  - 0.98
+  - 0.99
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+- proba
+- automation
+- hazardzista
+meta:
+  profil: konto-srednie
+tryb: szybki
+seedy:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+zycia_na_sesje: 1
+metryki:
+- life_length_s
+- life_after_first_shackle_s
+- shackle_pick_times
+- shackles_by_id
+- years_gained
+- years_gained_per_min
+- years_at_death
+- blood_total
+- souls_total
+- loot_per_min
+- kills
+- spared
+- scars_per_life
+- envelopes_bought_n
+- helpers_placed
+- actions_rejected
+- lives_ok
+wiersze:
+- life_length_s
+- life_after_first_shackle_s
+- years_gained_per_min
+- blood_total
+- souls_total
+- scars_per_life
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0
+cele:
+- life_length_s

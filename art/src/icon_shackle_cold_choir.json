@@ -1,0 +1,35 @@
+{
+ "id": "icon_shackle_cold_choir",
+ "out": "assets/sprites/ui/shackles/icon_shackle_cold_choir.png",
+ "note": "Kajdany cold_choir (tag spare) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".......VV.......",
+   "......VffV......",
+   ".....VbBBbV.....",
+   "....VbBBbbbV....",
+   "....VbBvbbbV....",
+   "....VbBbvbbV....",
+   "...VbBBbbvbbV...",
+   "..VbBBbbbbbbfV..",
+   "..VffffffffffV..",
+   "...VVVVbbVVVV...",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

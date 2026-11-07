@@ -59,7 +59,7 @@
       "kind": "add",
       "owner": "hourglass",
       "balance": "hourglass.kill_bonus_cap_s_per_min",
-      "note": "C3 · M1 · mechaniki/01 §2.1 (perki/00: kill_sand_cap_per_min_s – rozjazd nazwy, KOLEJKA)"
+      "note": "C3 · M1 · mechaniki/01 §2.1 (perki/00: kill_sand_cap_per_min_s – rozjazd nazwy, KOLEJKA) · M9 (P-059 A, P-063 B – D83): modyfikowalny efektem stat_mod – Kajdany Suche Żyły op mult ×0.5 (15 → 7,5 s/min), późne perki/węzły drzewka Maszyny (M10) podnoszą do max 30 · ROBOCZE (zakres)"
     },
     {
       "id": "last_chance_sand_s",
@@ -301,12 +301,12 @@
     {
       "id": "trial_loot_mult",
       "default": 1.15,
-      "min": 1.0,
+      "min": 0.5,
       "max": 3,
       "kind": "add",
       "owner": "resolve",
       "balance": "resolve.trial_mult",
-      "note": "K1 · D60 · M2 · ×1.15 (było ×2) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), robocze do M13 · zakres 1.0–3.0 pod sweep (Q-050 a)"
+      "note": "K1 · D60 · M2 · ×1.15 (było ×2) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), robocze do M13 · zakres 0.5–3.0 (M9: min 1.0 → 0.5, żeby Krzywa Kość ×0.8 dała 0.92 – Q-166 p. 8 · ROBOCZE; sweep Q-050 a)"
     },
     {
       "id": "trial_survive_add",
@@ -391,7 +391,7 @@
       "max": 1.0,
       "kind": "mult",
       "owner": "resolve",
-      "note": "perki/00 §4.5 · Q-047 · czytelnik i semantyka w M9 (Ostatnie Kajdany Głusi Grzesznicy 0.40) · ROBOCZE – do M9 nikt nie czyta"
+      "note": "perki/00 §4.5 · Q-047 · M9: czyta ResolveSystem.trial_chance – GÓRNY limit szansy przeżycia Próby (min(p, wartość), także przy trial_fixed_chance; po trial_survive_cap) · Ostatnie Kajdany Głusi Grzesznicy 0.40 · nazwa myląca („floor”) – KOLEJKA (Kustosz: rename na trial_survive_max?) · ROBOCZE"
     },
     {
       "id": "trial_fixed_chance",
@@ -527,7 +527,7 @@
       "max": 2,
       "kind": "add",
       "owner": "years",
-      "note": "perki/00 §4.1 · M3 rejestr, czytelnik M9 · One More Chance +1"
+      "note": "perki/00 §4.1 · M3 rejestr · M9: limit zakupów Ostatniej Szansy w życiu (counter_items last_chance limit_stat) · One More Chance +1"
     },
     {
       "id": "room_chapel_open_at_start",
@@ -613,12 +613,12 @@
     {
       "id": "ransom_cap",
       "default": 0.15,
-      "min": 0.15,
-      "max": 0.15,
+      "min": 0.0,
+      "max": 0.3,
       "kind": "add",
       "owner": "counter",
       "balance": "counter.ransom_cap",
-      "note": "C6 · M4 · twardy limit spowolnienia z Okupu (min = max) – nigdy nie zmieniany efektem"
+      "note": "C6 · M4 · limit spowolnienia z Okupu (baza 0.15 = −15%). M9 (Q-180, P-059 A, P-063 B – D83): już nie twardy limit – Kajdany obniżają (np. Zimny Chór ×0.33 → 5%, min 0), późne perki/węzły drzewka Maszyny (M10) podnoszą do max 0.30 (przy kill_bonus_cap_s_per_min 30 odpływ netto nadal ≥ 0,2 s/s – bez nieskończonego życia) · ROBOCZE (zakres)"
     },
     {
       "id": "hook_bonus_each",
@@ -720,6 +720,78 @@
       "kind": "add",
       "owner": "envelope",
       "note": "D109 · M8 · Lak (shield_bad_card): > 0 = następna zła karta przy TAKE nie działa (spala się), zużywa ładunek (on bad_card) · zasięg i zużycie ROBOCZE"
+    },
+    {
+      "id": "years_time_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "years",
+      "note": "M9 · mechaniki/11 §2.2 · mnożnik lat z czasu (years.time_rates × mult) – dźwignia sweepów; dziś nic go nie zmienia · ROBOCZE"
+    },
+    {
+      "id": "helper_speed_mult_executioner",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "helper",
+      "note": "M9 · Kajdany Głuchy Kat ×0.7 (Q-166 p. 6: 2 wpisy) · czas przyprowadzenia Kata = fetch_s / (helper_speed_mult × ten mnożnik) · ROBOCZE"
+    },
+    {
+      "id": "helper_speed_mult_confessor",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "kind": "mult",
+      "owner": "helper",
+      "note": "M9 · Kajdany Ślepy Spowiednik ×0.7 · jw. dla Spowiednika · ROBOCZE"
+    },
+    {
+      "id": "helper_upkeep_mult_executioner",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "kind": "mult",
+      "owner": "helper",
+      "note": "M9 · P-059 A (D83) · mnożnik utrzymania Kata (Krew co helpers.upkeep_every_s: helpers.executioner_upkeep_blood × mult, roundi) – Kajdany Głuchy Kat ×2 (przeróbka – Projektant); czyta HelperSystem.upkeep_amount (też snapshot helpers[].upkeep.amount) · ROBOCZE"
+    },
+    {
+      "id": "helper_upkeep_mult_confessor",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "kind": "mult",
+      "owner": "helper",
+      "note": "M9 · P-059 A (D83) · mnożnik utrzymania Spowiednika (piasek: helpers.confessor_upkeep_sand_s × mult) – Kajdany Ślepy Spowiednik ×2 (przeróbka – Projektant) · ROBOCZE"
+    },
+    {
+      "id": "verdict_disabled",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "resolve",
+      "note": "M9 · Ostatnie Kajdany Zamknięta Rzeźnia (flag_set): Wyroki dają 0 Krwi i 0 lat (Naznaczony w Wyroku też 0); Próba-śmierć bez zmian (mechaniki/11 §3) · ROBOCZE"
+    },
+    {
+      "id": "helpers_disabled",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "helper",
+      "note": "M9 · NIEUŻYWANA w danych od Q-184 (Bunt = utrzymanie ×2, P-059 A) – zostaje jako dźwignia efektu flag_set: pomocnicy stoją WAITING (reason mutiny), utrzymanie niepobierane, DISMISS możliwe (test test_shackles::test_helpers_disabled_flag_still_works) · ROBOCZE"
+    },
+    {
+      "id": "marked_disabled",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "victim",
+      "note": "M9 · Ostatnie Kajdany Wyschnięte Źródło (flag_set): Naznaczeni przestają się pojawiać (bez rzutu, pity stoi); trwające raty lat biegną dalej · ROBOCZE"
     }
   ]
 }

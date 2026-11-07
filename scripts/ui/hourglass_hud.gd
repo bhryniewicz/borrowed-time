@@ -6,10 +6,17 @@
 # Klepsydra: taśma `hourglass` (flow / alarm_flow / empty) przez UiAnim; pauza = stop na bieżącej klatce.
 # M7: `YEARS n` (ikona Lat ×2) pod tempem – licznik `Run.years` bez Progu i paska (M9); obok strumień lat
 # Naznaczonego ocalonego w Próbie: klepsydra + `+1 IN 0:22 (4/6)` (snapshot `years_streams`, najbliższa wypłata).
+# M9: YearsBar (`YEARS n / 100`, pasek progów, oko Niepokoju, Kajdany) zamiast wiersza M7 `YEARS n` – widok
+# `run.years_state` co 0,25 s i po zdarzeniach Lat; świeca `years_tick` przy każdym pełnym roku w górę, oko
+# `unrest_to_<n>` przy `unrest_stage`. `years_override` (probe) – widok przykładowy zamiast stanu.
 extends MarginContainer
 
 const PAD_X := 18  # .cl-hg padding
 const STREAM_EVERY_S := 0.25
+const YEARS_BAR := preload("res://scenes/ui/hud/years_bar.tscn")
+
+## Widok Lat podany z zewnątrz (tylko sceny testowe – probe M9); puste = stan gry.
+var years_override: Dictionary = {}
 
 var _shake_t := 0.0
 var _shake_on := false
@@ -19,6 +26,8 @@ var _years_label: Label
 var _stream_label: Label
 var _stream_icon: TextureRect
 var _stream_t := 0.0
+var _bar: YearsBar
+var _whole := 0  # pełne lata przy ostatnim `years_changed` – świeca tylko przy przejściu w górę
 
 @onready var _stripes: Control = %StripesBox
 @onready var _content: MarginContainer = %Content
@@ -45,8 +54,20 @@ func _ready() -> void:
 	_stream_label = UiBits.label("", &"LabelLabel", Pal.FLESH)
 	_years_row.add_child(_stream_label)
 	_rate.add_sibling(_years_row)
-	for s: Signal in [EventBus.years_changed, EventBus.years_stream_started, EventBus.years_stream_ended]:
+	_years_row.get_child(0).visible = false  # ikona i `YEARS n` M7 – teraz w YearsBar; wiersz zostaje na strumień
+	_years_label.visible = false
+	_bar = YEARS_BAR.instantiate() as YearsBar
+	_years_row.add_sibling(_bar)
+	for s: Signal in [EventBus.years_changed, EventBus.years_stream_started, EventBus.years_stream_ended,
+			EventBus.unrest_stage, EventBus.shackle_picked, EventBus.shackle_broken, EventBus.stage_sealed,
+			EventBus.seal_armed, EventBus.demon_scene_step, EventBus.demon_scene_ended, EventBus.circle_changed,
+			EventBus.counter_bought]:
 		s.connect(_on_any)
+	EventBus.years_changed.connect(_on_years_changed)
+	EventBus.unrest_stage.connect(func(p: Dictionary) -> void: _bar.play_unrest(int(p.get("stage", 0))))
+	EventBus.life_started.connect(func(_p: Dictionary) -> void:
+		_bar.reset()
+		_whole = 0)
 	EventBus.sand_changed.connect(_on_any)
 	EventBus.sand_rate_changed.connect(_on_any)
 	EventBus.alarm_started.connect(_on_any)
@@ -68,6 +89,8 @@ func _process(delta: float) -> void:
 		_stream_t = STREAM_EVERY_S
 		_stream_label.text = _stream_text()
 		_stream_icon.visible = _stream_label.text != ""
+		_years_row.visible = _stream_icon.visible
+		_refresh_years()
 	var shaking := Hourglass.alarm and not Settings.reduce_motion and Settings.screen_shake
 	if not shaking:
 		if _shake_on:
@@ -106,7 +129,24 @@ func refresh() -> void:
 	_sand_label.text = tr("HUD_SAND_PAUSED") if paused else tr("HUD_SAND_LEFT")
 	_rate.text = tr("HUD_RATE_LIFE").format({"rate": format_rate(Hourglass.rate()), "life": Run.life_index})
 	_years_label.text = tr("UI_YEARS_FMT").format({"n": int(Run.years)})
+	_refresh_years()
 	_refresh_kills()
+
+
+## Widok Lat (API.md §4.7 `run.years_state`) → YearsBar.
+func _refresh_years() -> void:
+	if not years_override.is_empty():
+		_bar.set_view(years_override)
+	elif Run.is_alive:
+		_bar.set_view(Run.snapshot().get("years_state", {}))
+
+
+## Świeca `years_tick` przy przejściu na kolejny pełny rok (lata z czasu przychodzą ułamkami).
+func _on_years_changed(p: Dictionary) -> void:
+	var whole := int(floor(float(p.get("years", 0.0))))
+	if whole > _whole and float(p.get("delta", 0.0)) > 0.0:
+		_bar.play_tick()
+	_whole = whole
 
 
 ## Najbliższa wypłata strumienia lat (`years_streams[]`: amount, next_s, remaining, total) – `+1 IN 0:22 (4/6)`.

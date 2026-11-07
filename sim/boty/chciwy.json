@@ -1,0 +1,163 @@
+{
+  "_note": "M9 · chciwy (kamień M9 §7 p. 10, Q-179, bot_greedy.gd): trasa, budowy, Lada, Koperty i perki jak krwawy (Wyrok, Krew, Danina); różnica = polityka Lat: Pieczęć przed każdym etapem (od 1), reroll oferty Stołu za Lata (≤ 3/życie), Klucz na +1 rok, Ostatnia Szansa, Zerwanie Ciężkiego Piasku (najdroższa karta ogólna – P-059), rezerwa 0 (nic nie odkłada). ROBOCZE – Analityk, strojenie M13.",
+  "route": {
+    "heavy": [
+      "verdict",
+      "trial"
+    ],
+    "medium": [
+      "verdict",
+      "trial"
+    ],
+    "hardened": [
+      "verdict",
+      "trial"
+    ],
+    "light": [
+      "verdict",
+      "trial"
+    ],
+    "contrite": [
+      "trial",
+      "verdict"
+    ],
+    "innocent": [
+      "verdict",
+      "trial"
+    ],
+    "special": [
+      "verdict",
+      "trial"
+    ]
+  },
+  "build_list": [
+    "sand_cage"
+  ],
+  "reserve_sand_s": 60,
+  "build_before_s": 600,
+  "fallback_after_s": 8,
+  "sin_match_bonus": 5,
+  "allow_nothing": false,
+  "build_first": true,
+  "perk_priority": [
+    "sand_reserve",
+    "longer_queue",
+    "fifth_slot",
+    "chalk_outline",
+    "slow_grains",
+    "scrap_stash",
+    "ripe_sinners",
+    "borrowed_minute",
+    "richer_damned",
+    "deep_reserve",
+    "open_door",
+    "quartz_seed",
+    "clockwork_heart",
+    "careful_hands",
+    "cheap_envelopes",
+    "deeper_pockets",
+    "free_reroll",
+    "turned_glass"
+  ],
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13.",
+  "schematics": {
+    "buy": [
+      "sand_cage",
+      "iron_maiden",
+      "great_wheel"
+    ],
+    "build": [
+      "iron_maiden",
+      "great_wheel"
+    ],
+    "offer": [
+      "verdict",
+      "trial",
+      "penance"
+    ],
+    "make_room": true,
+    "build_reserve_sand_s": 30,
+    "buy_reserve_sand_s": 30,
+    "crystals": [
+      "quartz",
+      "garnet"
+    ]
+  },
+  "schematics_note": "M5 · polityka Stołu (BotBase.schematic_step + bot_strategy.schematic_policy): buy = kolejność schematów (z buy_reserve_sand_s 30 s = próg alarmu – zostaje piasek po zapłacie), build = sztuki tier II/III, offer = kolejność rodzin z oferty (pusta = odmowa), make_room = rozbiórka tier I pod Serię. Ekonomia: Złomowisko dopiero przy 10 ofiarach rodziny (scrapyard_at_victims). ROBOCZE – Analityk, strojenie M13.",
+  "economy": {
+    "scrapyard_at_victims": 10,
+    "discount_below_sand_s": 60,
+    "discount_blood_mult": 2,
+    "frenzy_min_blood": 150,
+    "crystals": [
+      "quartz"
+    ],
+    "crystals_for_slots": true,
+    "insert": [
+      "quartz",
+      "garnet",
+      "onyx",
+      "opal"
+    ],
+    "keys": [
+      "workshop",
+      "slot",
+      "chapel"
+    ]
+  },
+  "helpers": {
+    "survivor": [
+      "recruit:executioner",
+      "choir",
+      "alembic"
+    ],
+    "hire": [
+      "executioner"
+    ],
+    "hire_mult": 2,
+    "leave": "fetch",
+    "assign": "best",
+    "assign_families": [
+      "verdict",
+      "trial"
+    ]
+  },
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13.",
+  "trophies": {
+    "hang": true,
+    "hook_mult": 2,
+    "crowd_mult": 2,
+    "crowd_min_helpers": 1,
+    "rosary_class": "executioner"
+  },
+  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), sieve_mult (Sito), rosary_class. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk, strojenie M13.",
+  "envelopes": {
+    "buy": [
+      [
+        "red",
+        2.0
+      ],
+      [
+        "grey",
+        2.0
+      ]
+    ],
+    "free": "red",
+    "fine_print_max_seals": 1,
+    "play_hand": true,
+    "reroll": "after_bad"
+  },
+  "envelopes_note": "M8 · polityka Kopert (BotBase.envelope_step + bot_strategy._session_step/envelope_policy – klucze w tools/sim/bots.md): buy = [[id, mult]] kolejno (Krew/Dusze ≥ cena × mult; Czarna – piasek ≥ cena + black_reserve_s), free = darmowa z Talii, fine_print_max_seals = SIGN przy ≤ pieczęciach, play_hand = zagraj Rękę od razu, reroll = after_bad | before | \"\" (D110). ROBOCZE – Analityk, strojenie M13.",
+  "years": {
+    "last_chance": true,
+    "tribute_mult": 1.5,
+    "seal_from_stage": 1,
+    "years_reserve": 0,
+    "reroll_offer_max": 3,
+    "key_year": true,
+    "break_ids": [
+      "heavy_sand"
+    ]
+  },
+  "years_note": "M9 · polityka Lat chciwego (BotBase.years_step, Q-179): klucze w tools/sim/bots.md; różnice vs DEFAULT_YEARS.greedy: Danina ×1,5 (zamiast 2), break_ids [heavy_sand]. ROBOCZE."
+}

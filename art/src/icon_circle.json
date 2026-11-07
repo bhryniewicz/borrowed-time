@@ -1,0 +1,43 @@
+{
+ "id": "icon_circle",
+ "out": "assets/sprites/ui/shackles/icon_circle.png",
+ "note": "Krąg – lej schodkami 24×24 (×4 na ekranie NEW CIRCLE UNLOCKED); numer Kręgu pisze UI (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".......VaaaaaaaaV.......",
+   "......VaaaaaaaaaaV......",
+   ".....VaaAAAAAAAAaaV.....",
+   "....VaaAAAAAAAAAAaaV....",
+   "...VaaAAAvvvvvvAAAaaV...",
+   "..VaaAAAvvvvvvvvAAAffV..",
+   ".VaaAAAvvvDDDDvvvAAAffV.",
+   "VaaAAAvvvDDDDDDvvvAAAffV",
+   "aaAAAvvvDDDrrDDDvvvAAAff",
+   "aaAAvvvDDDrrrrDDDvvvAAff",
+   "aaAAvvDDDrrVVrrDDDvvAAff",
+   "aaAAvvDDrrVVVVrrDDvvAAff",
+   "aaAAvvDDrrVVVVrrDDvvAAff",
+   "aaAAvvDDDrrVVrrDDDvvAAff",
+   "aaAAvvvDDDrrrrDDDvvvAAff",
+   "aaAAAvvvDDDrrDDDvvvAAAff",
+   "VaaAAAvvvDDDDDDvvvAAAffV",
+   ".VaaAAAvvvDDDDvvvAAAffV.",
+   "..VaaAAAvvvvvvvvAAAffV..",
+   "...VafAAAvvvvvvAAAffV...",
+   "....VffAAAAAAAAAAffV....",
+   ".....VffAAAAAAAAffV.....",
+   "......VffffffffffV......",
+   ".......VffffffffV......."
+  ]
+ ]
+}

@@ -32,6 +32,7 @@ func _play(bot_path: String, life_seed: int) -> Dictionary:
 	while Run.is_alive:
 		GameAPI.advance(step)
 		if Run.is_alive:
+			bot.years_step()
 			bot.step()
 		if Run.is_alive:
 			bot.economy_step()

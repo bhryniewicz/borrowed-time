@@ -1,0 +1,42 @@
+{
+ "id": "demon_portrait_angry",
+ "out": "assets/sprites/characters/demon_portrait_angry.png",
+ "note": "Awatar demona zdenerwowanego 20×20 (dolny pasek, koniec gry) (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "R": "alarm",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "....VV........VV....",
+   "...VaV........VvV...",
+   "...VaAV......VAvV...",
+   "..VaAV........VAvV..",
+   "..VaAVVVVVVVVVVAvV..",
+   "...VAVFFFFfffDVAV...",
+   "....VFFbFfffffDV....",
+   "....VFDFfffffDDV....",
+   "....VVVVDffDVVVV....",
+   "....VRVVVffVVVRV....",
+   "....VFfbffffbfDV....",
+   "....VFfFfVVfFfDV....",
+   ".....VfbffffbfV.....",
+   ".....VfVBVVBVDV.....",
+   "......VffVVfDV......",
+   ".......VffDDV.......",
+   "..VVVVV.VfDV.VVVVV..",
+   ".VvvvvvVVbbVVvvvvvV.",
+   "VAvvvvvvVFFVvvvvvvaV",
+   "VaAvvvvvvbbvvvvvvAaV"
+  ]
+ ]
+}

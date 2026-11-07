@@ -266,6 +266,8 @@ def build_runs(sc, mode, meta_dir=None):
         if bot not in BOT_IDS:
             raise SystemExit("nieznany bot `%s` (tools/sim/bots.md)" % bot)
         label = variant_label(ov)
+        if ov.get("_meta"):  # M9: wariant z własnym profilem meta (np. `zycie-d7` = konto-srednie w scenariuszu konta późnego)
+            m_label, m_path = resolve_meta(dict(sc, meta={"profil": str(ov["_meta"])}))
         if mv:
             label = mv if not ov else "%s,%s" % (mv, label)
         for seed in seeds_for(sc, mode):
@@ -275,7 +277,8 @@ def build_runs(sc, mode, meta_dir=None):
                     # starszych regresji od reguł nowego kamienia bez zmiany etykiet i porównań, np. Piec 0 s w m2–m6)
                     "variant": label, "overrides": dict(dict(sc.get("nadpisania_stale") or {}), **ov),
                     "character": char, "bot": bot,
-                    "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 1)),
+                    # M9 (Q-175): `krag` 0 (domyślnie) = Krąg z Meta.circle_unlocked (po wygranej – następny); n > 0 – jawny
+                    "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 0)),
                     "meta_label": m_label, "meta_path": m_path,
                     "max_ticks": sc.get("max_ticks"),
                     "allow_debug": bool(sc.get("pozwol_debug", False)),

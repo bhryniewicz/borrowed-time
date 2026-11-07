@@ -214,7 +214,9 @@ RESCUE_SOURCES = ("perk:borrowed_minute", "last_chance")
 
 
 # M4: jednorazowe zakupy czasu (Upust, Kaplica) – osobna metryka bez nich (dochód „w tempie” vs zakup paczki czasu)
-PURCHASE_SOURCES = ("counter:discount", "sacrifice")
+PURCHASE_SOURCES = ("counter:discount", "sacrifice", "card:")
+# M9 (2026-11-07): `card:` = prefiks – piasek z kart Kopert (Garść Piasku, Pożyczona Godzina…) to paczka kupiona jednorazowo,
+# nie dochód w tempie (bot losowy z kartą +1:00 dawał okno 60 s > 0 w m2/m4). Wpis z „:” na końcu = prefiks źródła.
 
 
 def sand_net_rate_60s_flow(life_events: List[dict], life_summary: dict) -> Optional[float]:
@@ -241,7 +243,8 @@ def sand_net_rate_60s(life_events: List[dict], life_summary: dict, skip=RESCUE_S
     k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
     samples, rescued = [], 0
     for ev in life_events[k0:]:
-        if ev.get("e") == "sand_added" and str(ev.get("p", {}).get("source", "")) in skip:
+        src = str(ev.get("p", {}).get("source", ""))
+        if ev.get("e") == "sand_added" and (src in skip or any(k.endswith(":") and src.startswith(k) for k in skip)):
             rescued += int(round(float(ev["p"].get("amount_s", 0.0)) / ts))
         if "sand" in ev:
             samples.append((int(ev.get("t", 0)), int(ev.get("sand", 0)) - rescued))
@@ -2188,6 +2191,347 @@ def blessings_by_id(life_events, life_summary):
 
 
 
+# ---------------------------------------------------------------- M9: Lata, Niepokój, Kajdany, Scena, wygrana
+# Zdarzenia API.md §3.x M9, summary §4.7. Źródła lat (`years_changed.source`): time, marked_kill, marked_spare,
+# counter:tribute, blood_hour, chapel, key, card:<id>, trophy:marked_hourglass, shackle:year_thief (−),
+# demon_scene (−), wydatki (counter:seal/break_shackle/last_chance, reroll_offer – w summary jako `spent`).
+
+_YEARS_GROUPS = (
+    ("time", lambda s: s == "time"),
+    ("marked", lambda s: s.startswith("marked") or s == "trophy:marked_hourglass"),
+    ("tribute", lambda s: s == "counter:tribute"),
+    ("blood_hour", lambda s: s == "blood_hour"),
+    ("cards", lambda s: s.startswith("card:")),
+    ("chapel", lambda s: s == "chapel"),
+    ("key", lambda s: s == "key"),
+)
+
+
+def _years_gain_by_source(life_events, life_summary):
+    """Lata ZDOBYTE per źródło (tylko dodatnie `years_changed.delta`, bez wydatków, kart ujemnych i Sceny)."""
+    out = {}
+    seen = False
+    for ev in life_events:
+        if ev.get("e") != "years_changed":
+            continue
+        seen = True
+        p = ev.get("p", {})
+        d = float(p.get("delta", 0) or 0)
+        if d > 0:
+            src = str(p.get("source", ""))
+            out[src] = out.get(src, 0.0) + d
+    if seen:
+        return out
+    d = _summary_dict("years_by_source")(life_events, life_summary)  # awaryjnie (bez dziennika)
+    return None if d is None else {k: v for k, v in d.items() if v > 0 and k != "spent"}
+
+
+def years_gained(life_events, life_summary):
+    """Σ lat zdobytych w życiu (dodatnie zmiany; bez wydatków i odjęć) – mianownik udziału źródeł."""
+    d = _years_gain_by_source(life_events, life_summary)
+    return None if d is None else round(sum(d.values()), 2)
+
+
+def years_gain_by_group(life_events, life_summary):
+    """Lata zdobyte w grupach: time / marked (zabicie, ocalenie, Klepsydra) / tribute / blood_hour / cards /
+    chapel / key / other – docelowy podział (mechaniki/11 §2: krwawy czas ~40, Naznaczeni ~30, Danina+KG ~20, hazard ~10)."""
+    d = _years_gain_by_source(life_events, life_summary)
+    if d is None:
+        return None
+    out = {g: 0.0 for g, _ in _YEARS_GROUPS}
+    out["other"] = 0.0
+    for src, v in d.items():
+        for g, pred in _YEARS_GROUPS:
+            if pred(src):
+                out[g] += v
+                break
+        else:
+            out["other"] += v
+    return {k: round(v, 2) for k, v in out.items()}
+
+
+def years_gain_share(life_events, life_summary):
+    """Udział grup źródeł w latach zdobytych (`years_gain_by_group` / `years_gained`)."""
+    d = years_gain_by_group(life_events, life_summary)
+    if not d:
+        return None
+    tot = sum(d.values())
+    return {k: round(v / tot, 3) for k, v in d.items()} if tot > 0 else None
+
+
+def years_marked_per_min(life_events, life_summary):
+    """Lata z Naznaczonych na minutę życia (P-045: cel ok. 0,6–0,75/min; ~30 lat na run 40–50 min)."""
+    d = years_gain_by_group(life_events, life_summary)
+    return None if d is None else _per_min(d["marked"], life_events, life_summary)
+
+
+def years_time_per_min(life_events, life_summary):
+    d = years_gain_by_group(life_events, life_summary)
+    return None if d is None else _per_min(d["time"], life_events, life_summary)
+
+
+def years_gained_per_min(life_events, life_summary):
+    return _per_min(years_gained(life_events, life_summary), life_events, life_summary)
+
+
+def years_over_cap_n(life_events, life_summary):
+    """L2: zmiany lat spoza czasu z `over_cap` (naraz > years.source_cap_pct × Próg) – ma być 0."""
+    return _count(life_events, "years_changed", lambda p: bool(p.get("over_cap", False)))
+
+
+def years_max_single_pct(life_events, life_summary):
+    """Największy jednorazowy przyrost lat spoza czasu jako % Progu (L2: ≤ 10)."""
+    best = None
+    for ev in life_events:
+        if ev.get("e") != "years_changed":
+            continue
+        p = ev.get("p", {})
+        if str(p.get("source", "")) == "time":
+            continue
+        d, thr = float(p.get("delta", 0) or 0), float(p.get("threshold", 0) or 0)
+        if d > 0 and thr > 0:
+            v = 100.0 * d / thr
+            best = v if best is None else max(best, v)
+    return None if best is None else round(best, 2)
+
+
+def years_spent_by_what(life_events, life_summary):
+    """Lata wydane (`years_spent.n` per `what`: seal, break_shackle, last_chance, reroll…)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "years_spent":
+            p = ev.get("p", {})
+            k = str(p.get("what", ""))
+            out[k] = out.get(k, 0.0) + float(p.get("n", 0) or 0)
+    return out
+
+
+def _first_t_s(life_events, name, pred=None, field="life_time_s"):
+    for ev in life_events:
+        if ev.get("e") == name and (pred is None or pred(ev.get("p", {}))):
+            p = ev.get("p", {})
+            if field in p:
+                return round(float(p[field]), 1)
+            return round(int(ev.get("t", 0)) * _tick_s(life_events), 1)
+    return None
+
+
+def stage_first_s(life_events, life_summary):
+    """Sekunda życia (bez pauz) zaliczenia etapów Niepokoju 1–4 (`unrest_stage`)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "unrest_stage":
+            p = ev.get("p", {})
+            k = str(int(p.get("stage", 0)))
+            if k not in out:
+                out[k] = round(float(p.get("life_time_s", 0) or 0), 1)
+    return out
+
+
+def scene_at_s(life_events, life_summary):
+    """Sekunda pierwszego Progu (Scena Demona) – `demon_scene_started.life_time_s`; None = nie doszedł."""
+    return _first_t_s(life_events, "demon_scene_started")
+
+
+def win_at_s(life_events, life_summary):
+    """Sekunda wygranej (`game_won.time_s`); None = bez wygranej."""
+    return _first_t_s(life_events, "game_won", field="time_s")
+
+
+def shackle_offers_n(life_events, life_summary):
+    return _count(life_events, "shackle_offer")
+
+
+def shackles_picked_n(life_events, life_summary):
+    return _count(life_events, "shackle_picked")
+
+
+def shackles_skipped_n(life_events, life_summary):
+    return _count(life_events, "shackle_skipped")
+
+
+def shackles_by_id(life_events, life_summary):
+    """Wybrane Kajdany per id (`shackle_picked.shackle`)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "shackle_picked":
+            k = str(ev.get("p", {}).get("shackle", ""))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def shackles_offered_by_id(life_events, life_summary):
+    """Karty Kajdan pokazane w ofertach per id (`shackle_offer.cards`) – mianownik udziału wyborów."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "shackle_offer":
+            for c in ev.get("p", {}).get("cards", []) or []:
+                k = str(c.get("shackle", c.get("id", "")) if isinstance(c, dict) else c)
+                out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def shackles_by_tag(life_events, life_summary):
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "shackle_picked":
+            k = str(ev.get("p", {}).get("tag", ""))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def shackle_in_style_share(life_events, life_summary):
+    """Udział wybranych Kajdan z tagu stylu gracza (`shackle_picked.in_style`) – „kara trafia w styl”."""
+    ps = [ev.get("p", {}) for ev in life_events if ev.get("e") == "shackle_picked"]
+    return None if not ps else round(sum(1 for p in ps if p.get("in_style")) / len(ps), 3)
+
+
+def shackle_offer_style_share(life_events, life_summary):
+    """Udział kart w ofertach z tagiem = top_tag profilu (oferta skrojona pod styl: 2 z 3 → ≈ 0,67 gdy 1 styl)."""
+    n = hit = 0
+    for ev in life_events:
+        if ev.get("e") != "shackle_offer":
+            continue
+        p = ev.get("p", {})
+        prof = p.get("profile") or {}
+        top = max(prof, key=lambda k: prof[k]) if prof else ""
+        for t in p.get("tags", []) or []:
+            n += 1
+            hit += 1 if str(t) == top else 0
+    return None if not n else round(hit / n, 3)
+
+
+def shackle_pick_times(life_events, life_summary):
+    """Sekundy życia kolejnych wyborów Kajdan (pierwszy, drugi…) – koszt Kajdan = czas życia po wyborze."""
+    out = {}
+    i = 0
+    for ev in life_events:
+        if ev.get("e") == "shackle_picked":
+            i += 1
+            out[str(i)] = round(float(ev.get("p", {}).get("life_time_s", 0) or 0), 1)
+    return out
+
+
+def life_after_first_shackle_s(life_events, life_summary):
+    """Czas życia po pierwszych Kajdanach (koniec − pierwszy wybór); None = bez Kajdan."""
+    t = _first_t_s(life_events, "shackle_picked")
+    lt = life_time_s(life_events, life_summary)
+    return None if t is None or lt is None else round(lt - t, 1)
+
+
+def seals_bought_n(life_events, life_summary):
+    return _count(life_events, "seal_armed")
+
+
+def stages_sealed_n(life_events, life_summary):
+    return _count(life_events, "stage_sealed")
+
+
+def breaks_bought_n(life_events, life_summary):
+    return _count(life_events, "shackle_broken")
+
+
+def last_chance_armed_n(life_events, life_summary):
+    return _count(life_events, "last_chance_armed")
+
+
+def last_chance_used_n(life_events, life_summary):
+    return _count(life_events, "last_chance_used")
+
+
+def bloody_hour_n(life_events, life_summary):
+    return _count(life_events, "bloody_hour")
+
+
+def tribute_n(life_events, life_summary):
+    """Daniny (`years_changed.source == counter:tribute`)."""
+    return _count(life_events, "years_changed", lambda p: str(p.get("source", "")) == "counter:tribute")
+
+
+def final_shackle_dist(life_events, life_summary):
+    """Ostatnie Kajdany ze Sceny (`demon_scene_ended.finals`) per id."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "demon_scene_ended":
+            for f in ev.get("p", {}).get("finals", []) or []:
+                k = str(f.get("shackle", f.get("id", "")) if isinstance(f, dict) else f)
+                out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def scene_top_tag(life_events, life_summary):
+    """top_tag profilu na Scenie (krok 3 `demon_scene_step.top_tags`) – zgodność Ostatnich ze stylem."""
+    for ev in life_events:
+        if ev.get("e") == "demon_scene_step" and "top_tags" in ev.get("p", {}):
+            tt = ev["p"]["top_tags"] or []
+            return {str(tt[0]): 1.0} if tt else {}
+    return None
+
+
+def life_after_scene_s(life_events, life_summary):
+    t = scene_at_s(life_events, life_summary)
+    lt = life_time_s(life_events, life_summary)
+    return None if t is None or lt is None else round(lt - t, 1)
+
+
+def m9_events_n(life_events, life_summary):
+    names = ("years_spent", "unrest_stage", "shackle_offer", "shackle_picked", "shackle_skipped", "seal_armed",
+             "stage_sealed", "shackle_broken", "demon_scene_started", "demon_scene_step", "demon_scene_ended",
+             "game_won", "bloody_hour", "last_chance_armed", "last_chance_used", "schematic_offer_rerolled",
+             "circle_changed")
+    out = {n: 0.0 for n in names}
+    for ev in life_events:
+        if ev.get("e") in out:
+            out[ev["e"]] += 1.0
+    return out
+
+
+def life_won(life_events, life_summary):
+    """1 = życie zakończone wygraną (`game_won`), 0 – nie."""
+    return 1.0 if any(ev.get("e") == "game_won" for ev in life_events) else (
+        1.0 if life_summary.get("won") else 0.0)
+
+
+def life_scene(life_events, life_summary):
+    return 1.0 if any(ev.get("e") == "demon_scene_started" for ev in life_events) else (
+        1.0 if life_summary.get("scene_reached") else 0.0)
+
+
+
+def _circle_thresholds():
+    """Próg per Krąg z data/circles.json (dziedziczenie n−1 → n) – tylko do porównania summary z danymi."""
+    import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "circles.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cs = json.load(fh).get("circles", [])
+    except (OSError, ValueError):
+        return {}
+    out, cur = {}, None
+    for c in cs:
+        cur = float(c.get("threshold", cur))
+        out[int(c["id"])] = cur
+    return out
+
+
+def threshold_matches_circle(life_events, life_summary):
+    """1 = Próg życia (`summary.threshold`) = Próg Kręgu z data/circles.json (Krąg II po wygranej → 125), 0 – nie."""
+    c, thr = life_summary.get("circle"), life_summary.get("threshold")
+    exp = _circle_thresholds().get(int(c)) if c is not None else None
+    if exp is None or thr is None:
+        return None
+    return 1.0 if abs(float(thr) - exp) < 1e-6 else 0.0
+
+
+
+def _years_src_per_min(*srcs):
+    def f(life_events, life_summary):
+        d = _years_gain_by_source(life_events, life_summary)
+        return None if d is None else _per_min(sum(v for k, v in d.items() if k in srcs), life_events, life_summary)
+    f.__doc__ = "Lata/min ze źródeł %s (dodatnie `years_changed`)." % ", ".join(srcs)
+    return f
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -2500,6 +2844,59 @@ LIFE_METRICS = {
     "ash_pick": ash_pick,
     "blessings_by_id": blessings_by_id,
     "blessing_dist": blessings_by_id,  # alias z kamienia
+    # M9
+    "years_at_death": _summary_num("years"),
+    "scars_years": _summary_num("scars_years"),
+    "years_peak": _summary_num("years_peak"),
+    "threshold": _summary_num("threshold"),
+    "circle": _summary_num("circle"),
+    "threshold_matches_circle": threshold_matches_circle,
+    "years_gained": years_gained,
+    "years_gained_per_min": years_gained_per_min,
+    "years_gain_by_group": years_gain_by_group,
+    "years_gain_share": years_gain_share,
+    "years_sources_share": years_gain_share,  # alias z kamienia M9 §11.7
+    "years_marked_per_min": years_marked_per_min,
+    "years_time_per_min": years_time_per_min,
+    "years_penance_per_min": _years_src_per_min("marked_penance"),  # P-062 A (D83): Naznaczony w Pokucie – raty
+    "years_marked_kill_per_min": _years_src_per_min("marked_kill"),
+    "years_marked_spare_per_min": _years_src_per_min("marked_spare"),
+    "years_over_cap_n": years_over_cap_n,
+    "years_max_single_pct": years_max_single_pct,
+    "years_spent_by_what": years_spent_by_what,
+    "stage_reached": _summary_num("stage_reached"),
+    "unrest_stage_dist": _summary_num("stage_reached"),  # alias ze skilla (rozkład = agregat per wariant)
+    "stage_first_s": stage_first_s,
+    "scene_reached": life_scene,
+    "scene_at_s": scene_at_s,
+    "life_after_scene_s": life_after_scene_s,
+    "won": life_won,
+    "win_at_s": win_at_s,
+    "time_to_win_s": win_at_s,  # alias z kamienia
+    "shackle_offers_n": shackle_offers_n,
+    "shackles_picked_n": shackles_picked_n,
+    "shackles_skipped_n": shackles_skipped_n,
+    "shackles_by_id": shackles_by_id,
+    "shackles_offered_by_id": shackles_offered_by_id,
+    "shackles_picked_by_tag": shackles_by_tag,
+    "shackle_in_style_share": shackle_in_style_share,
+    "shackle_tag_vs_profile": shackle_in_style_share,  # alias z kamienia
+    "shackle_offer_style_share": shackle_offer_style_share,
+    "shackle_pick_times": shackle_pick_times,
+    "life_after_first_shackle_s": life_after_first_shackle_s,
+    "seals_bought": seals_bought_n,
+    "stages_sealed": stages_sealed_n,
+    "breaks_bought": breaks_bought_n,
+    "last_chance_armed_n": last_chance_armed_n,
+    "last_chance_used": last_chance_used_n,
+    "bloody_hour_n": bloody_hour_n,
+    "blood_hours": bloody_hour_n,
+    "tribute_n": tribute_n,
+    "tribute_total": tribute_n,
+    "final_shackle_dist": final_shackle_dist,
+    "scene_top_tag": scene_top_tag,
+    "profile_shares": _summary_dict("profile_shares"),
+    "m9_events_n": m9_events_n,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 
@@ -2578,6 +2975,60 @@ def scars_sum(events: List[dict], summary: dict, run_info: dict) -> Optional[flo
     return float(sum(float(ls.get("scars_total", 0) or 0) for ls in lv)) if lv else None
 
 
+def _won_idx(summary):
+    for i, ls in enumerate(_lives(summary), 1):
+        if ls.get("won") or str(ls.get("reason", "")) == "game_won":
+            return i
+    return None
+
+
+def lives_to_win(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Numer życia z pierwszą wygraną w sesji (D7: 15–25; alarm < 8); None = brak wygranej."""
+    i = _won_idx(summary)
+    return None if i is None else float(i)
+
+
+def session_won(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """1 = w sesji padła wygrana (win_rate = średnia), 0 – nie."""
+    return 1.0 if _won_idx(summary) is not None else 0.0 if _lives(summary) else None
+
+
+def wins_n(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    lv = _lives(summary)
+    return float(sum(1 for ls in lv if ls.get("won") or str(ls.get("reason", "")) == "game_won")) if lv else None
+
+
+def win_life_s(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Długość życia z pierwszą wygraną (D7: 2400–3000 s)."""
+    i = _won_idx(summary)
+    return None if i is None else float(_lives(summary)[i - 1].get("seconds", 0) or 0)
+
+
+def campaign_time_to_win_s(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """Σ sekund gry wszystkich żyć do pierwszej wygranej włącznie (kampania Kręgu I – D7 6–10 h)."""
+    i = _won_idx(summary)
+    if i is None:
+        return None
+    return round(sum(float(ls.get("seconds", 0) or 0) for ls in _lives(summary)[:i]), 1)
+
+
+def lives_to_first_scene(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    for i, ls in enumerate(_lives(summary), 1):
+        if ls.get("scene_reached"):
+            return float(i)
+    return None
+
+
+def circle_final(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    m = summary.get("meta") or {}
+    return float(m.get("circle_unlocked", 1)) if m else None
+
+
+def best_years_final(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    m = summary.get("meta") or {}
+    return float(m.get("best_years", 0)) if m and "best_years" in m else None
+
+
 SESSION_METRICS = {
     "lives_ok": lives_ok,
     "lives_without_purchase": lives_without_purchase,
@@ -2587,6 +3038,16 @@ SESSION_METRICS = {
     "scars_sum": scars_sum,
     "tutorial_flags_seen": tutorial_flags_seen,
     "tutorial_repeats": tutorial_repeats,
+    # M9
+    "lives_to_win": lives_to_win,
+    "session_won": session_won,
+    "win_rate": session_won,
+    "wins_n": wins_n,
+    "win_life_s": win_life_s,
+    "campaign_time_to_win_s": campaign_time_to_win_s,
+    "lives_to_first_scene": lives_to_first_scene,
+    "circle_final": circle_final,
+    "best_years_final": best_years_final,
 }  # type: Dict[str, Callable[[List[dict], dict, dict], Optional[float]]]
 
 

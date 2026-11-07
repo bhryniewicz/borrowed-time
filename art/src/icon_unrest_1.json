@@ -1,0 +1,34 @@
+{
+ "id": "icon_unrest_1",
+ "out": "assets/sprites/ui/shackles/icon_unrest_1.png",
+ "note": "Niepokój Demona etap 1 (watchful) – oko demona 16×16 ×2 (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "....VVVVVVVV....",
+   "..VVffffffffVV..",
+   ".VfFFbbbbbbFFfV.",
+   "VfFbbbvvvbbbFfV.",
+   ".VDDDDDDDDDDDDV.",
+   "..VVVVVVVVVVVV..",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

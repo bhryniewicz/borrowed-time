@@ -22,6 +22,8 @@ const FETCHING: StringName = &"fetching"
 const WAITING: StringName = &"waiting"
 const REASON_NO_MATCH: StringName = &"no_match"
 const REASON_UNPAID: StringName = &"unpaid"
+## M9: Ostatnie Kajdany Bunt.
+const REASON_MUTINY: StringName = &"mutiny"
 const ORIGIN_RECRUIT: StringName = &"recruit"
 const ORIGIN_HIRE: StringName = &"hire"
 const ORIGIN_PERK: StringName = &"perk"
@@ -308,6 +310,12 @@ func tick(_ticks: int = 1) -> void:
 		if not Run.is_alive:
 			return
 		h.alive_ticks += 1
+		# M9: Bunt (helpers_disabled) – pomocnicy stoja WAITING, utrzymanie niepobierane (licznik stoi).
+		if effects.has_flag(&"helpers_disabled"):
+			_cancel_fetch(h)
+			_set_state(h, WAITING, REASON_MUTINY)
+			h.waiting_ticks += 1
+			continue
 		h.upkeep_left_ticks -= 1
 		if h.upkeep_left_ticks <= 0:
 			_pay_upkeep(h)
@@ -345,14 +353,22 @@ func _work(h: HelperInst) -> void:
 		return
 	var def := def_of(h.def_id)
 	h.fetch_victim = v.id
-	h.fetch_total_ticks = maxi(1, DB.balance.s_to_ticks(def.num(&"fetch_s") / maxf(0.01,
-		effects.stat(&"helper_speed_mult"))))
+	h.fetch_total_ticks = maxi(1, DB.balance.s_to_ticks(def.num(&"fetch_s") / maxf(0.01, speed_mult(h.def_id))))
 	h.fetch_left_ticks = h.fetch_total_ticks
 	_set_state(h, FETCHING, &"")
 	EventBus.emit(&"helper_fetching", {
 		"helper": h.id, "class": String(h.def_id), "machine": m.id, "victim": v.id, "ring": Run.chute.ring_of(v.id),
 		"fetch_s": DB.balance.ticks_to_s(h.fetch_total_ticks),
 	})
+
+
+## Tempo przyprowadzenia: helper_speed_mult × helper_speed_mult_<klasa> (M9: Gluchy Kat / Slepy Spowiednik ×0.7).
+func speed_mult(cls: StringName) -> float:
+	var v := effects.stat(&"helper_speed_mult")
+	var per := StringName("helper_speed_mult_%s" % cls)
+	if effects.has_stat(per):
+		v *= effects.stat(per)
+	return v
 
 
 ## Maszyna przyjmuje ofiare: idle albo occupied z wolnym miejscem Serii.
@@ -411,8 +427,6 @@ func _arrive(h: HelperInst, m: MachineSystem.MachineInst) -> void:
 	Run.machines.place_from_ring(m, vid, PLACED_BY_HELPER, h.id)
 	h.placed += 1
 	placed_total += 1
-	if Run.profile != null:
-		Run.profile.add(&"automation")
 	_set_state(h, IDLE, &"")
 
 
@@ -443,10 +457,17 @@ func _upkeep_ticks(def: HelperDef) -> int:
 	return maxi(1, DB.balance.s_to_ticks(def.num(&"upkeep_every_s")))
 
 
+## Utrzymanie z danych × stat helper_upkeep_mult_<klasa> (M9 – Kajdany Gluchy Kat / Slepy Spowiednik, P-059 A).
+func upkeep_amount(def: HelperDef) -> float:
+	var stat := StringName("helper_upkeep_mult_%s" % def.id)
+	var mult := effects.stat(stat) if effects != null and effects.has_stat(stat) else 1.0
+	return def.num(&"upkeep_amount") * mult
+
+
 func _pay_upkeep(h: HelperInst) -> void:
 	var def := def_of(h.def_id)
 	h.upkeep_left_ticks = _upkeep_ticks(def)
-	var amount := def.num(&"upkeep_amount")
+	var amount := upkeep_amount(def)
 	if amount <= 0.0:
 		return
 	var paid := true
@@ -507,7 +528,7 @@ func helper_json(h: HelperInst) -> Dictionary:
 		"fetch_left_s": DB.balance.ticks_to_s(maxi(0, h.fetch_left_ticks)),
 		"fetch_s": DB.balance.ticks_to_s(h.fetch_total_ticks), "origin": String(h.origin), "placed": h.placed,
 		"upkeep": {
-			"currency": String(def.upkeep_currency), "amount": def.num(&"upkeep_amount"),
+			"currency": String(def.upkeep_currency), "amount": upkeep_amount(def),
 			"every_s": def.num(&"upkeep_every_s"), "next_s": DB.balance.ticks_to_s(maxi(0, h.upkeep_left_ticks)),
 		},
 		"trial_pts": def.trial_pts(), "blood_bonus_pct": maxf(0.0, def.num(&"loot_mult_blood", 1.0) - 1.0),

@@ -1,0 +1,26 @@
+# M9 · runda 2 (raty 3): weryfikacja wdrożenia P-058 A (Naznaczeni H w danych) i P-062 A (Naznaczony w Pokucie = raty, `marked_penance`,
+# przełącznik victims.marked_penance_spare). „Życie D7” (konto-srednie + 400), te same seedy co m9-p045-naznaczeni(-2).
+# Porównanie: wariant H z `m9-p045-naznaczeni-2` (nadpisanie przed wdrożeniem).
+nazwa: m9-weryfikacja-lat-raty3
+hipoteza: "3 raty (zamiast 2) za ocalonego/Pokutę Naznaczonego podnoszą dusznego o kolejne ~0,2 roku/min (cel +0,6–0,8 vs Pokuta-nic), krwawy zostaje ≤ 1,2 z Naznaczonych"
+kryterium: "krwawy years_marked_per_min ∈ [0,6; 1,2], udział czasu 0,3–0,5; duszny Δ years_gained_per_min (pokuta-raty − pokuta-nic) ∈ [0,6; 0,8]"
+typ: ab
+warianty:
+  - {_etykieta: dane}
+  - {_etykieta: raty3, victims.marked_spare_count: 3}
+nadpisania_stale: {hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, automation, chciwy]
+meta: { profil: konto-srednie }
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+metryki: [life_length_s, years_gained, years_gained_per_min, years_marked_per_min, years_penance_per_min, years_marked_kill_per_min,
+          years_marked_spare_per_min, years_time_per_min, years_gain_by_group, years_gain_share, years_at_death, years_peak, stage_reached,
+          shackles_picked_n, scene_reached, won, marked_total, victims_per_min, years_max_single_pct, years_over_cap_n, scars_per_life,
+          seals_bought, breaks_bought, years_spent_by_what, tribute_n, bloody_hour_n, actions_rejected, lives_ok]
+wiersze: [life_length_s, years_gained_per_min, years_penance_per_min, scars_per_life]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "L2: ŹRÓDŁO > 10% PROGU NARAZ", metryka: years_max_single_pct, zakres: [0, 10], wymagana: false}
+cele: [life_length_s]

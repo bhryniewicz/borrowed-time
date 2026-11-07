@@ -170,12 +170,13 @@
       "params": [
         "duration_s",
         "target?",
-        "chip?"
+        "chip?",
+        "stream?"
       ],
       "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "M8 · target: random_active (domyślnie – Zacięcie: losowa Maszyna w stanie active, strumień envelopes; brak – efekt nie działa → fallback_card) | verdict | penance | trial (Krwawy Weksel: cała rodzina stoi) | all. Stojąca Maszyna nie posuwa cyklu ani czekania Serii; ofiary przyjmuje → machine_stalled · test_cards_effects.gd"
+      "note": "M8 · target: random_active (domyślnie – Zacięcie: losowa Maszyna w stanie active, strumień envelopes; brak – efekt nie działa → fallback_card) | verdict | penance | trial (Krwawy Weksel: cała rodzina stoi) | all. Stojąca Maszyna nie posuwa cyklu ani czekania Serii; ofiary przyjmuje → machine_stalled · test_cards_effects.gd · M9: stream? – strumień Rng losowania Maszyny (domyślnie envelopes; Kajdany Zardzewiałe Tryby: shackles)"
     },
     {
       "id": "summon_next_victim",
@@ -264,12 +265,13 @@
       "params": [
         "event",
         "effect",
-        "uses"
+        "where?",
+        "uses?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "effect",
       "milestone": "M9",
-      "note": "Ogólny 'raz na życie' (perki/00 §5.1) – w M3 wystarczy extra_life_minute_once i event_hook z first_per (Q-029); wraca, gdy Kajdany/karty go potrzebują"
+      "note": "M9 · perki/00 §5.1 'once_per_life': event_hook z limitem uses (domyślnie 1) wykonań na życie (EffectSystem jest per życie – licznik zeruje się z nowym życiem); where jak w event_hook · test_shackles.gd"
     },
     {
       "id": "add_crystal_start",
@@ -447,28 +449,43 @@
       "id": "seal_shackle",
       "kind": "instant",
       "params": [],
-      "status": "planned",
+      "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "Pieczęć (5 lat, D24) – pozycja Lady NOT YET do M9"
+      "note": "M9 · Pieczęć (5 lat, D24): YearsSystem.arm_seal – najbliższy próg Niepokoju bez Kajdan; próg z 2 Kajdanami: gracz wskazuje, którą z dwóch trójek blokuje (seal_pick; na drugiej trójce – obowiązkowo, gdy pierwsza wzięta – ROBOCZE); nie Ostatnie; jedna aktywna (why sealed_already) · test_years_counter_items.gd"
     },
     {
       "id": "break_shackle",
       "kind": "instant",
-      "params": [],
-      "status": "planned",
+      "params": [
+        "shackle"
+      ],
+      "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "Zerwanie Kajdan (12 lat) – NOT YET do M9"
+      "note": "M9 · Zerwanie Kajdan (12 lat): YearsSystem.break_shackle(shackle) – remove_source(shackle:<id>) → shackle_broken; Ostatnich nie (why is_final); Lada: buy_counter {item: break_shackle, shackle} per noszone Kajdany · test_years_counter_items.gd"
     },
     {
       "id": "last_chance_arm",
       "kind": "instant",
       "params": [],
-      "status": "planned",
+      "status": "implemented",
       "owner": "years",
       "milestone": "M9",
-      "note": "Ostatnia Szansa (12 lat; przy 0:00 wraca z 1:00) – NOT YET do M9"
+      "note": "M9 · Ostatnia Szansa (12 lat; Q-166 p. 3 – uzbrojenie, nie piasek od razu): YearsSystem.last_chance_stock +1 (ARMED); LifeSystem.before_death po Borrowed Minute: +stat last_chance_sand_s (60; Krótszy Lont 30) → last_chance_used. Limit zakupów = stat last_chance_uses (One More Chance 2) · test_years_counter_items.gd"
+    },
+    {
+      "id": "periodic",
+      "kind": "event_hook",
+      "params": [
+        "every_s",
+        "effect",
+        "chip?"
+      ],
+      "status": "implemented",
+      "owner": "effect",
+      "milestone": "M9",
+      "note": "M9 · co every_s czasu życia (stoi w pauzie) wykonuje effect ze źródłem nadrzędnym (effect_triggered {event: periodic}); do końca życia / remove_source. Kajdany: Złodziej Lat = periodic {every_s 120, effect add_years −2} (kamień: years_drain – alias), Zardzewiałe Tryby = periodic {every_s 180, effect machine_stall_timed 30 s random_active stream shackles} (kamień: random_machine_stall – alias) · test_shackles.gd"
     },
     {
       "id": "cycle_mult",

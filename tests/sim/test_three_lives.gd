@@ -45,6 +45,7 @@ func _play(lives: int, base_seed: int) -> Array:
 		while Run.is_alive:
 			GameAPI.advance(step)
 			if Run.is_alive:
+				bot.years_step()
 				bot.step()
 		var s := GameAPI.last_summary.duplicate(true)
 		s["perks_bought"] = bot.on_life_settled(s)

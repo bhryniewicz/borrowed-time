@@ -74,5 +74,4 @@ func test_all_open_leaves_slot_and_year_options() -> void:
 	var targets := acts.map(func(a: Dictionary) -> String: return str(a["params"]["target"]))
 	assert_eq(targets, ["slot", "year"])
 	var year: Dictionary = acts[1]
-	assert_false(bool(year["enabled"]), "+1 YEAR od M9")
-	assert_eq(year["why_disabled"], &"not_yet")
+	assert_true(bool(year["enabled"]), "+1 YEAR aktywny od M9 (D1)")

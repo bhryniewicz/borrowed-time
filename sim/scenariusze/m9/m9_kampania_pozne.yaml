@@ -1,0 +1,23 @@
+# M9 §11.7: kampania od konta późnego (sim/profile_meta/konto-pozne.json, 26 perków, M3) do wygranej (max 40 żyć) – krzywa życia 1/5/10/15 vs D7 z Latami
+# (Blizny 1,0/min + 0,5/rok, D69), życia do wygranej, czas kampanii. A/B: dane dziś vs P-045 H (Naznaczeni 1/1/2 raty/0,
+# 1% + 0,25 pp – runda 2 m9-p045-naznaczeni-2). Porównanie krzywej: 2026-11-05-m8-kampania (seedy 4000–4002, 15 żyć, M8).
+nazwa: m9-kampania-pozne
+hipoteza: "Dziś krwawy wygrywa Krąg I w < 8 życiach (alarm), z P-045 H – nikt w 40 życiach (krzywa D7 za krótka: Q-165)"
+kryterium: "lives_to_win ∈ [15, 25], win_life_s ∈ [2400, 3000]; życie 5/10 vs D7"
+typ: kampania
+warianty:
+  - {_etykieta: dzis}
+  - {_etykieta: p045-H, victims.marked_kill_years: 1, victims.marked_trial_death_years: 1, victims.marked_spare_count: 2, trophies.special.marked_years: 0, victims.marked_base_pct: 1, victims.marked_pity_pp: 0.25}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-pozne }
+tryb: szybki
+seedy: [4000, 4001, 4002]
+zycia_na_sesje: 15
+grupuj_po_zyciu: true
+metryki: [life_length_s, scars_per_life, scars_years, perks_after, years_peak, years_gained, stage_reached, scene_reached, won, circle,
+          threshold_matches_circle, shackles_picked_n, tier2_built, actions_rejected, lives_to_win, session_won, wins_n, win_life_s,
+          campaign_time_to_win_s, lives_to_first_scene, circle_final, perks_final, lives_without_purchase, power_jump, lives_ok]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

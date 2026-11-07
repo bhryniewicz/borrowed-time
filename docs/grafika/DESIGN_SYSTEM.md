@@ -14,7 +14,7 @@ Do systemu trafiają grafiki, komponenty i makiety – **ustalenia mechaniczne n
 
 ## Kategorie systemu (stan indeksu 29.10.2026)
 
-Grupy podglądów / assetów w `project/design-system.json`: `Resources`, `Characters`, `Backgrounds`, `Gore`, `Cards`, `Rooms`, `Counter`, `Backroom`, `Machine`, `Animations`. Fundamenty (tokeny, typografia, krawędzie, cienie) żyją w `project/tokens.json`; komponenty i ekrany w `components/`.
+Grupy podglądów / assetów w `project/design-system.json`: `Resources`, `Characters`, `Backgrounds`, `Gore`, `Cards`, `Rooms`, `Counter`, `Backroom`, `Machine`, `Years` (od v161, M9: ikony Kajdan, Niepokoju, Kręgu, zrzuty ekranów M9), `Animations`. Fundamenty (tokeny, typografia, krawędzie, cienie) żyją w `project/tokens.json`; komponenty i ekrany w `components/`.
 
 ## Mapa: gra → system designu
 
@@ -32,6 +32,7 @@ Pole `category` w `data/assets.json` przyjmuje wartości z pierwszej kolumny; `t
 | Koperty i karty | `assets/sprites/cards/` (atlasy + `atlas.json`, żetony `chip_*`), `art/cards/`, `shaders/demonic_holo.gdshader` | `Cards` | `FateCard`, `HandSlot`, `Envelope`, `EnvelopeRow`, `EffectChip` |
 | Drzewka | ikony perków i premii (`assets/sprites/scar_tree/`, generator `art/scar_tree/`) | `Machine` (rendery) | `ScreenScarTree`, `ScreenUpgradeTree`, `ScreenSchematics` |
 | Ekrany | `scenes/cellar/`, `scenes/screens/`, `scenes/main/` | zrzuty | `components/Screen<Nazwa>/preview.html` |
+| Interfejs – Lata i Kajdany (M9) | `assets/sprites/ui/shackles/`, `art/shackles/gen_m9.py` | `Years` | `YearsBar`, `ShackleCard`, ikony Kajdan |
 | Animacje (Animator) | `art/anim/`, `assets/anim/` | `Animations` | sekcje tematyczne (D42) |
 
 Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/assets.json` (manifest – zmiana wpisu nie zmienia wyglądu sama w sobie).
@@ -49,6 +50,7 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | Chór, Alembik, Próg, karta Ocalonego, pomocnik | `views/ScreenChoir.html`, `views/ScreenAlembic.html` (sekcja **Ekrany · Zaplecze: Chór i Alembik** – akapit „W grze (M6)”, v147), `components/SurvivorCard` (v146) | HD v3 | **tak (M6 faza A, placeholdery na kontrakcie API §4.1)** – `scenes/screens/choir/`, `scenes/screens/alembic/`, `survivor_card.tscn`, `helper_view.tscn`, `helpers_tab.tscn`, Próg na mapie Zaplecza (spec `ekrany/choir.md`, `ekrany/alembic.md`) |
 | Hakownia i Piec | `views/ScreenHooks.html` (sekcja **Ekrany · Zaplecze: Hakownia i Kaplica** – akapit „W grze (M7)”, v149) / `makiety_html/ScreenHooks.html`, zrzut `assets/Ekrany_zrzuty/hakownia_i_piec_hd_1920_1080_v3.webp` | HD v3 | **tak (M7 faza A, pusty stan / dane przykładowe w `tests/scenes/m7_screens_probe`)** – `scenes/screens/hooks/hooks_screen.tscn`, `trophy_pop.tscn`, `ChuteTip`, `RoomDemon` (spec `ekrany/hooks.md`) |
 | Otwieranie Koperty, Drobny Druk, Ręka | `views/ScreenEnvelopeOpen.html` / `makiety_html/ScreenEnvelopeOpen.html`, zrzuty `otwieranie_koperty_*`, `drobny_druk_oferta_demona`, `piwnica_otwarta_reka_*` | HD | **tak (M8 faza A, stany przykładowe w `tests/scenes/m8_screens_probe`)** – `scenes/screens/envelope/envelope_open_screen.tscn`, `fate_card.tscn`, `envelope.tscn`, `hand_slot.tscn`, `hand_window.tscn`, `hand_button.tscn`, `fine_print_button.tscn`, `envelopes_tab.tscn` (spec `ekrany/envelope.md`, `ekrany/hand.md`) |
+| Wybór Kajdan, Lata w HUD, Scena Demona, koniec gry, dział Lat na Ladzie | `views/ScreenShackles.html`, `views/ScreenDemonScene.html`, `views/ScreenGameEnd.html` (v161 faza A; **v163 – zrzuty z gry na prawdziwym stanie**, `Years/screens/m9b-*`), komponenty `ShackleCard`, `YearsBar`, `LastChanceButton` (ARMED) | HD, zaprojektowane w M9 (D83) | **tak (M9 faza B)** – `scenes/screens/shackles/shackle_pick.tscn`, `demon_scene/`, `game_end/`, `scenes/ui/hud/years_bar.tscn`; router `cellar.gd`; specyfikacje `ekrany/shackles.md`, `demon_scene.md`, `game_end.md`, `counter.md` §M9 |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -152,3 +154,6 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-05 | M8 faza B: system v157 – Koperty i karty: 9 nowych żetonów kart (chip_stall, slow_machines, slow_chute, thin_loot, haste, hardened, usury, brittle, remembers); README Cards/EffectChip/FateCard/HandSlot/EnvelopeRow/FinePrintOffer – stan w grze (odsłonięcie z taśm, Ręka na dolnym pasku); MachineSprite STALLED/DOOMED, Damned SUMMONED; Ekrany: cellar.tscn (dymek demona +16 px); manifest: card_art_* missing ×26, aliasy kart i żetonów (20 plików) | grafik |
 | 2026-11-05 | Koperty i karty: FateCard README – klauzula z liczbami, wiersz karty zastępczej w podpowiedzi (recenzja M8) (0 plików) | grafik |
 | 2026-11-05 | Koperty i karty: HandSlot README – karta niegrywalna i powód odrzucenia (Q-163) (0 plików) | grafik |
+| 2026-11-07 | M9 faza A: system v161 – nowa grupa Years (18 ikon Kajdan, oko Niepokoju 0–4, znak Kręgu, zrzuty M9), komponenty ShackleCard i YearsBar, widoki ScreenShackles / ScreenDemonScene / ScreenGameEnd, LastChanceButton ARMED, Meter years z progami; Cards: shackle-card-frame; Characters: demon zdenerwowany (+ portret); przegląd autora: od v157 brak zmian treści spoza agentów (lastChange 05.11 grafik) (61 plików) | grafik |
+| 2026-11-07 | M9 Q-171: shackle_lock ×18, years tick/bloody_hour/sand_to_demon, unrest to_1–4, demon_counter talk/angry_talk, demon_avatar angry_talk; sekcja 01-91-Ekrany-Lata-i-Kajdany-ruch (v162) (61 plików) | animator |
+| 2026-11-07 | M9 faza B: system v163 – Ekrany: ScreenShackles / ScreenDemonScene / ScreenGameEnd ze zrzutami z gry na prawdziwym stanie (Years/screens/m9b-* ×10); Interfejs: YearsBar (ruch, Pieczęć na kresce), ShackleCard (stopka pod kartą), LastChanceButton (stan z akcji), HourglassHud (prawy panel 372 px – kafel Dusz w 2 wierszach, right_panel.tscn); Lada: dział Lat (cena scab + ikona Lat); manifest bez zmian wyglądu (2 plików) | grafik |

@@ -1,0 +1,25 @@
+# P-056 (D113) i Czerwona `bad_chance` (D112) po M9: Koperty, gdy Lata mają skutek (Próg, Kajdany, Blizny za lata × 0,5).
+# Te same warianty i seedy co m8-ev-kopert / m8-czerwona-kod; „życie D7”. Czerwona bad 0,1 = nadpisanie envelopes/red.bad_chance.
+nazwa: m9-koperty-lata
+hipoteza: "Po M9 Czarna i Popielata dalej skracają życie (Czarna ≈ −50%), karty lat dają ≤ 10% lat; Czerwona bad 0,1 → Δ ≥ −3%"
+kryterium: "Δ life_length_s vs bez (mediana par seedów); Czerwona bad 0,1 ≥ −3%"
+typ: ab
+warianty:
+  - {_etykieta: bez, bot.envelopes: {}}
+  - {_etykieta: czerwona, bot.envelopes_patch: {buy: [[red, 2.0]], free: "", fine_print_max_seals: -1}}
+  - {_etykieta: czerwona-bad10, envelopes/red.bad_chance: 0.1, bot.envelopes_patch: {buy: [[red, 2.0]], free: "", fine_print_max_seals: -1}}
+  - {_etykieta: popielata, bot.envelopes_patch: {buy: [[ash, 1.5]], free: "", fine_print_max_seals: -1}}
+  - {_etykieta: czarna, bot.envelopes_patch: {buy: [[black, 0]], black_reserve_s: 60, free: "", fine_print_max_seals: -1}}
+nadpisania_stale: {hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, duszny]
+meta: { profil: konto-srednie }
+tryb: szybki
+seedy: [11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, scars_per_life, scars_years, years_gained, years_gain_by_group, years_at_death, stage_reached, shackles_picked_n,
+          envelopes_bought_n, envelope_spent, env_years, card_sand_s, curses_applied_n, gamble_death, blood_total, souls_total, actions_rejected, lives_ok]
+wiersze: [life_length_s, scars_per_life, years_gained, envelopes_bought_n, env_years, card_sand_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

@@ -116,9 +116,10 @@ layout_mode = 2
 theme_type_variation = &"LabelPlaque"
 text = "0"
 
-[node name="B" type="HBoxContainer" parent="VBox/Currency/VBox/Wallets/Souls/VBox"]
+[node name="B" type="VBoxContainer" parent="VBox/Currency/VBox/Wallets/Souls/VBox"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="ChoirLabel" type="Label" parent="VBox/Currency/VBox/Wallets/Souls/VBox/B"]
 unique_name_in_owner = true

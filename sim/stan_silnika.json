@@ -1,5 +1,5 @@
 {
-  "milestone": "M8",
+  "milestone": "M9",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -32,8 +32,10 @@
     "balanced",
     "bloody",
     "cautious",
+    "chciwy",
     "duszny",
     "gambler",
+    "greedy",
     "hazardzista",
     "idle",
     "krwawy",
@@ -60,22 +62,27 @@
     "automation_share",
     "backfire_rate",
     "backfire_sand_s",
+    "best_years_final",
     "black_outcome",
     "black_outcomes",
     "blessing_dist",
     "blessings_by_id",
+    "blood_hours",
     "blood_per_min",
     "blood_share",
     "blood_spent",
     "blood_time_share",
     "blood_total",
     "blood_unspent_share",
+    "bloody_hour_n",
     "bonus_by_id",
     "bonus_share",
     "boosts_started",
+    "breaks_bought",
     "build_sand_s",
     "c3_sand_by_source",
     "cage_slow_count",
+    "campaign_time_to_win_s",
     "card_play_rate",
     "card_repeat_base_n",
     "card_repeat_n",
@@ -92,6 +99,8 @@
     "choir_special_income",
     "chute_full_s",
     "chute_full_share",
+    "circle",
+    "circle_final",
     "counter_spend_by_item",
     "counter_uses_by_item",
     "crowd_first_s",
@@ -128,6 +137,7 @@
     "events_total",
     "executioner_bonus_blood",
     "family_share",
+    "final_shackle_dist",
     "fine_print_n",
     "fine_print_seals",
     "fine_print_sign_rate",
@@ -175,6 +185,10 @@
     "kill_bonus_capped_s_by_source",
     "kill_bonus_s",
     "kills",
+    "last_chance_armed_n",
+    "last_chance_used",
+    "life_after_first_shackle_s",
+    "life_after_scene_s",
     "life_length_s",
     "life_length_ticks",
     "life_n",
@@ -182,12 +196,15 @@
     "life_vs_start_sand_s",
     "lives_ended_by_gamble",
     "lives_ok",
+    "lives_to_first_scene",
+    "lives_to_win",
     "lives_without_purchase",
     "loot_by_def",
     "loot_by_family",
     "loot_per_min",
     "loot_total",
     "m8_events_n",
+    "m9_events_n",
     "machine_idle_share",
     "machine_income_per_slot_min",
     "machine_share_by_id",
@@ -214,6 +231,7 @@
     "perks_owned_start",
     "placed_by_player",
     "power_jump",
+    "profile_shares",
     "quartz_sand_s",
     "ransom_level_at_death",
     "ransom_saved_s",
@@ -243,6 +261,10 @@
     "scars_per_min",
     "scars_sum",
     "scars_time",
+    "scars_years",
+    "scene_at_s",
+    "scene_reached",
+    "scene_top_tag",
     "schematic_goal_met_s",
     "schematic_sand_s",
     "schematics_bought_by_id",
@@ -252,10 +274,22 @@
     "scrap_wait_s",
     "scrap_wait_share",
     "scrapyard_built_at_s",
+    "seals_bought",
     "series_bonus_kills",
     "series_fill_rate",
     "series_size_avg",
     "series_wait_avg_s",
+    "session_won",
+    "shackle_in_style_share",
+    "shackle_offer_style_share",
+    "shackle_offers_n",
+    "shackle_pick_times",
+    "shackle_tag_vs_profile",
+    "shackles_by_id",
+    "shackles_offered_by_id",
+    "shackles_picked_by_tag",
+    "shackles_picked_n",
+    "shackles_skipped_n",
     "sieve_first_s",
     "sieve_level_at_death",
     "sin_match_rate",
@@ -268,6 +302,9 @@
     "special_killed",
     "special_spared",
     "specials_in_choir",
+    "stage_first_s",
+    "stage_reached",
+    "stages_sealed",
     "start_sand_s",
     "streak_breaks",
     "streak_cap_share",
@@ -280,6 +317,8 @@
     "survivor_decided_share",
     "survivors",
     "survivors_total",
+    "threshold",
+    "threshold_matches_circle",
     "tier23_built_by_def",
     "tier23_loot_vs_cost",
     "tier23_sand_s",
@@ -298,6 +337,7 @@
     "tier3_goal_met_at_s",
     "time_bought_s",
     "time_bought_share",
+    "time_to_win_s",
     "tray_overflow_share",
     "trial_count",
     "trial_n_confessor",
@@ -313,6 +353,8 @@
     "trial_surv_confessor",
     "trial_survive_rate",
     "trial_survived",
+    "tribute_n",
+    "tribute_total",
     "trophies",
     "trophies_auto_burnt",
     "trophies_burnt",
@@ -333,6 +375,7 @@
     "tutorial_flags_seen",
     "tutorial_repeats",
     "unpaid_s",
+    "unrest_stage_dist",
     "upkeep_blood",
     "upkeep_paid_blood",
     "upkeep_sand_s",
@@ -346,16 +389,36 @@
     "victims_rolled",
     "waves_fallen",
     "weight_count",
+    "win_at_s",
+    "win_life_s",
+    "win_rate",
+    "wins_n",
+    "won",
     "workshop_sand_saved_s",
     "workshop_schematic_saved_s",
     "wrong_currency_count",
     "wrong_currency_share",
+    "years_at_death",
     "years_by_source",
     "years_collected",
     "years_from_marked",
+    "years_gain_by_group",
+    "years_gain_share",
+    "years_gained",
+    "years_gained_per_min",
     "years_lost_streams",
+    "years_marked_kill_per_min",
+    "years_marked_per_min",
+    "years_marked_spare_per_min",
+    "years_max_single_pct",
+    "years_over_cap_n",
+    "years_peak",
+    "years_penance_per_min",
     "years_per_min",
-    "years_source_share"
+    "years_source_share",
+    "years_sources_share",
+    "years_spent_by_what",
+    "years_time_per_min"
   ],
   "regression": [
     "sim/scenariusze/regresja/m0_pusty.yaml",
@@ -367,24 +430,26 @@
     "sim/scenariusze/regresja/m5_schematy.yaml",
     "sim/scenariusze/regresja/m6_ocaleni.yaml",
     "sim/scenariusze/regresja/m7_trofea.yaml",
-    "sim/scenariusze/regresja/m8_koperty.yaml"
+    "sim/scenariusze/regresja/m8_koperty.yaml",
+    "sim/scenariusze/regresja/m9_lata.yaml"
   ],
   "last_regression": {
     "date": "2026-11-07",
-    "commit": "fc267ff + niezacommitowany M8 (gałąź m08-koperty, D83: red.price_time_s 5, Q-164)",
+    "commit": "41f1e30 + niezacommitowany M9 po D83 (P-058 A, P-059 A, P-060 A, P-062 A, P-063 B; Q-179, Q-180, Q-184)",
     "result": [
-      "sim/wyniki/2026-11-06-m0-pusty/",
-      "sim/wyniki/2026-11-06-m1-klepsydra/",
-      "sim/wyniki/2026-11-06-m2-posadzka/",
-      "sim/wyniki/2026-11-06-m3-blizny/",
-      "sim/wyniki/2026-11-06-m3-profile-pozne/",
-      "sim/wyniki/2026-11-06-m4-lada/",
-      "sim/wyniki/2026-11-06-m5-schematy/",
-      "sim/wyniki/2026-11-06-m6-ocaleni/",
-      "sim/wyniki/2026-11-06-m7-trofea/",
-      "sim/wyniki/2026-11-06-4-m8-koperty/"
+      "sim/wyniki/2026-11-07-2-m0-pusty/",
+      "sim/wyniki/2026-11-07-2-m1-klepsydra/",
+      "sim/wyniki/2026-11-07-2-m2-posadzka/",
+      "sim/wyniki/2026-11-07-2-m3-blizny/",
+      "sim/wyniki/2026-11-07-2-m3-profile-pozne/",
+      "sim/wyniki/2026-11-07-2-m4-lada/",
+      "sim/wyniki/2026-11-07-2-m5-schematy/",
+      "sim/wyniki/2026-11-07-2-m6-ocaleni/",
+      "sim/wyniki/2026-11-07-3-m7-trofea/",
+      "sim/wyniki/2026-11-07-2-m8-koperty/",
+      "sim/wyniki/2026-11-07-2-m9-lata/"
     ],
-    "verdict": "PRZECHODZI (m0–m8, 0 alarmów, 0 odrzuceń – także hazardzista po Q-164; determinizm 112 par; m8 przebieg 3 – alarm życia 1 proba 336 > 330 (skutek P-055) → próg 360, przebieg 4 zielony, wyniki identyczne 56/56 grup)"
+    "verdict": "PRZECHODZI (m0–m9, 0 odrzuceń także chciwy; determinizm m9 96 par). m7: pula Naznaczonych przestawiona na regułę 1% + 0,25 pp (3–6%; zmierzone 4,33–4,36%, rachunek 4,5%) – pierwszy przebieg z progiem 6,5–12% alarmował zgodnie z P-058. m8 krwawy D7 710 → 601 s (4 seedy, jeden seed z Krwią 3 045) – w progu 450–900, na seedach 11–16 krwawy +7%."
   },
   "baseline": {
     "m0-pusty": {
@@ -1637,6 +1702,150 @@
       "gamble_death": "0/16",
       "curse_death_share": 0.0125,
       "note": "seedy 1–4; m8 próg życia 1 (konto nowe) 130–360 (było 330: proba seed 3 336 s po tańszej Czerwonej); m2–m7 mediany 0 różnic vs m7-trofea-final/m8-koperty poza botem losowym"
+    },
+    "m9-lata": {
+      "note": "punkt m9-lata po D83 (2026-11-07): konto-pozne 2 życia, życie D7 (konto-srednie + 400), szybkie-lata (lata ×12 + start 600)",
+      "d7_life_s": {
+        "krwawy": 789,
+        "duszny": 629,
+        "pol-na-pol": 787,
+        "proba": 911,
+        "automation": 639,
+        "hazardzista": 499,
+        "chciwy": 872
+      },
+      "d7_years_peak": {
+        "krwawy": 26,
+        "duszny": 12,
+        "pol-na-pol": 20,
+        "proba": 18.5,
+        "automation": 12,
+        "chciwy": 27
+      },
+      "d7_win_share_krwawy": 0.0,
+      "szybkie_lata_scene_share": 0.66,
+      "szybkie_lata_win_share": 0.47,
+      "pozne_life_s": {
+        "krwawy": 443,
+        "duszny": 317,
+        "pol-na-pol": 632,
+        "proba": 488,
+        "automation": 430,
+        "chciwy": 456
+      },
+      "years_max_single_pct": "≤ 10",
+      "over_cap": 0,
+      "poprzedni (przed D83)": {
+        "d7_life_s": {
+          "krwawy": 693,
+          "duszny": 623,
+          "pol-na-pol": 789,
+          "proba": 811,
+          "automation": 614,
+          "hazardzista": 449
+        },
+        "szybkie_lata_scene_share": 0.97,
+        "szybkie_lata_win_share": 0.91
+      }
+    },
+    "m9-p045": {
+      "d7_krwawy_marked_per_min": {
+        "dzis": 8.37,
+        "H": 0.94
+      },
+      "d7_krwawy_share": {
+        "dzis": {
+          "time": 0.1,
+          "marked": 0.81,
+          "tribute": 0.07,
+          "blood_hour": 0.02
+        },
+        "H": {
+          "time": 0.38,
+          "marked": 0.33,
+          "tribute": 0.22,
+          "blood_hour": 0.08
+        }
+      },
+      "H": "marked_kill_years 1, marked_trial_death_years 1, marked_spare_count 2, trophies.special.marked_years 0, marked_base_pct 1, marked_pity_pp 0.25"
+    },
+    "m9-kampania-nowe": {
+      "wins_in_40_lives": "0/18 sesji (dziś i P-045 H)",
+      "life_s_L1_L5_L10_L15_L40": {
+        "krwawy": [
+          337,
+          362,
+          505,
+          530,
+          505
+        ],
+        "duszny": [
+          200,
+          228,
+          225,
+          305,
+          389
+        ],
+        "pol-na-pol": [
+          358,
+          410,
+          410,
+          553,
+          642
+        ]
+      },
+      "perks_final": {
+        "krwawy": 18,
+        "duszny": 17,
+        "pol-na-pol": 14
+      }
+    },
+    "m9-weryfikacja-lat": {
+      "krwawy": {
+        "years_per_min": 2.89,
+        "marked_per_min": 1.0,
+        "share_time_marked_tribute_bh": [
+          0.37,
+          0.35,
+          0.22,
+          0.07
+        ]
+      },
+      "duszny": {
+        "years_per_min": 1.53,
+        "penance_per_min": 0.43,
+        "delta_vs_penance_off": 0.51
+      },
+      "raty3_duszny_delta": 0.7
+    },
+    "m9-kampania-kontrolna": {
+      "wins": "0/12 sesji × 15 żyć",
+      "life_s_L1_L5_L10_L15": {
+        "krwawy": [
+          241,
+          297,
+          364,
+          512
+        ],
+        "duszny": [
+          200,
+          228,
+          225,
+          305
+        ],
+        "pol-na-pol": [
+          278,
+          333,
+          372,
+          453
+        ],
+        "chciwy": [
+          241,
+          314,
+          276,
+          343
+        ]
+      }
     }
   },
   "elements": {
@@ -1721,7 +1930,7 @@
     "choir_specials": "aktywne M7 (Lichwiarz limit 25 gryzie w 37–75% wypłat, gdy siedzi)",
     "crowd_sieve": "aktywne M7 – czerwone (Tłum dominuje, Sito −9% dusznego, P-047)",
     "marked": "aktywne M7 – żółte (11,6% vs 7–9% kamienia, P-043)",
-    "years_sources": "aktywne M7 (tylko Naznaczeni) – czerwone dla M9 (P-045)",
+    "years_sources": "aktywne (M9: years_gain_by_group/share, P-045 czerwone na danych, P-058)",
     "piec_infinite_life": "aktywne M7 – czerwone (Piec 20 s → życie do 20:00, P-044)",
     "hooks": "aktywne M7",
     "bonus_model": "aktywne M7 (addytywny zostaje, P-048)",
@@ -1732,26 +1941,32 @@
     "fine_print_demon": "aktywne (M8)",
     "gamble": "aktywne (M8, hazardzista)",
     "gamble_perks": "aktywne (M8, D110)",
-    "envelope_distribution_stress": "aktywne (M8, m8_stres_rozklad 299/rodzaj)"
+    "envelope_distribution_stress": "aktywne (M8, m8_stres_rozklad 299/rodzaj)",
+    "unrest_shackles": "aktywne (M9: m9_kajdany_koszt/strojenie – stylowe prawie martwe, P-059)",
+    "seal_break_last_chance": "aktywne (M9; bot chciwy czeka – Q-179)",
+    "demon_scene_win": "aktywne (M9: m9_scena, szybkie-lata; kampanie 0 wygranych w 40 życiach)",
+    "circles": "aktywne (M9: Krąg II po wygranej, Próg 125 – threshold_matches_circle)",
+    "campaign_to_win": "aktywne (M9: m9_kampania_nowe/pozne – P-063)"
   },
-  "commit": "fc267ff",
+  "commit": "41f1e30",
   "dirty": true,
   "data_hashes": {
     "data/alembic_table.json": "7adef3bfea66",
-    "data/balance.json": "87aab46ff295",
+    "data/balance.json": "44db5714d6da",
     "data/choir_specials.json": "d44b7cea6e92",
     "data/chute_upgrades.json": "44bf67ef7821",
-    "data/counter_items.json": "94ed5b22927f",
+    "data/circles.json": "8bc25bef9824",
+    "data/counter_items.json": "06b9a1714e72",
     "data/crystals/garnet.tres": "02c513a88bdc",
     "data/crystals/onyx.tres": "fadb41860737",
     "data/crystals/opal.tres": "2cdb53ef50d0",
     "data/crystals/quartz.tres": "c1e81f08741c",
-    "data/effects_catalog.json": "c9fcd1d4a380",
+    "data/effects_catalog.json": "61f94a2dd740",
     "data/envelopes/ash.tres": "5f9350caada9",
     "data/envelopes/black.tres": "d7caad3502e9",
     "data/envelopes/fine_print.tres": "41f7d9ee3449",
     "data/envelopes/grey.tres": "23d2a67fb5ba",
-    "data/envelopes/red.tres": "451a5b26e54a",
+    "data/envelopes/red.tres": "16e7120de9c3",
     "data/fate_cards/a_few_grains.tres": "af7a9e2dbc12",
     "data/fate_cards/alms.tres": "2ccebda8c2bc",
     "data/fate_cards/atonement.tres": "7232c68f0349",
@@ -1898,6 +2113,24 @@
     "data/schematics/legendary_verdict.tres": "9bcf4252d297",
     "data/schematics/needle_chair.tres": "d3afb081e40e",
     "data/schematics/sand_cage.tres": "117ad5820d45",
+    "data/shackles/blind_confessor.tres": "3a2b10847d6e",
+    "data/shackles/cold_choir.tres": "c1f3dc218f2d",
+    "data/shackles/cracked_hourglass.tres": "1020457eeae4",
+    "data/shackles/crooked_die.tres": "e62eb30b07c9",
+    "data/shackles/deaf_executioner.tres": "852e8a3e026a",
+    "data/shackles/deaf_sinners.tres": "35a0357e6aed",
+    "data/shackles/demon_folds.tres": "df8151fb7359",
+    "data/shackles/dry_veins.tres": "1f821f6ae421",
+    "data/shackles/dry_well.tres": "cab7c2fcaf79",
+    "data/shackles/dull_blades.tres": "be04f7562c22",
+    "data/shackles/forged_envelopes.tres": "1cd00cb53bf6",
+    "data/shackles/heavy_sand.tres": "00505a263d27",
+    "data/shackles/mutiny.tres": "12a848e2c599",
+    "data/shackles/rusted_gears.tres": "93cf78d4ffe4",
+    "data/shackles/short_fuse.tres": "40565e0f7fc4",
+    "data/shackles/slaughterhouse_shut.tres": "1058e5c83491",
+    "data/shackles/usury.tres": "ce68b7cae8e6",
+    "data/shackles/year_thief.tres": "3605b0a8c989",
     "data/sins/envy.tres": "f3de37268e3c",
     "data/sins/gluttony.tres": "2e7fb415d4c7",
     "data/sins/greed.tres": "402239c1c6f5",
@@ -1905,9 +2138,9 @@
     "data/sins/pride.tres": "aa923677f264",
     "data/sins/sloth.tres": "25e1d66b224c",
     "data/sins/wrath.tres": "b7e5ce0ff316",
-    "data/stats.json": "963240300e48",
+    "data/stats.json": "4e83c6ed35ab",
     "data/trophies.json": "5bca494d84cb",
-    "data/tutorial.json": "104378ddd4e3",
+    "data/tutorial.json": "3de1d9830c80",
     "data/victims/contrite.tres": "2256e9ac7abd",
     "data/victims/hardened.tres": "58997aab0f52",
     "data/victims/heavy.tres": "d8f0937e6976",
@@ -1984,7 +2217,14 @@
     "sign_fine_print",
     "refuse_fine_print",
     "play_card",
-    "open_hand"
+    "open_hand",
+    "pick_shackle",
+    "seal_pick",
+    "continue_scene",
+    "continue_end",
+    "use_last_chance",
+    "debug_add_years",
+    "debug_set_circle"
   ],
   "events_known": [
     "life_started",
@@ -2117,7 +2357,24 @@
     "machine_stalled",
     "machine_doomed",
     "victim_summoned",
-    "rings_shuffled"
+    "rings_shuffled",
+    "years_spent",
+    "unrest_stage",
+    "shackle_offer",
+    "shackle_picked",
+    "shackle_skipped",
+    "seal_armed",
+    "stage_sealed",
+    "shackle_broken",
+    "demon_scene_started",
+    "demon_scene_step",
+    "demon_scene_ended",
+    "game_won",
+    "bloody_hour",
+    "last_chance_armed",
+    "last_chance_used",
+    "schematic_offer_rerolled",
+    "circle_changed"
   ],
   "updated": "2026-11-07",
   "bot_profiles": {
@@ -2135,9 +2392,12 @@
     "helpers": "M6: params.helpers w każdym profilu (survivor, hire, seats/cauldrons_mult, assign best, leave fetch); proba – pusta (auto-trasa)",
     "trophies": "M7: params.trophies w każdym profilu (BotBase.trophy_step; rozszerzenia Analityka w bot_strategy: hang_before_s, burn_below_sand_s, hold, unhang_below_sand_s, hang_specials, trophies_patch) + route.special (rare_policy); proba – pusta (Piec sam)",
     "hazardzista": "gambler (sim/boty/hazardzista.json, scripts/sim/bots/bot_gambler.gd) – M8",
-    "envelopes": "pole `envelopes` w profilu (buy/free/fine_print_max_seals/play_hand/reroll/black_reserve_s) + Analityk: reroll `before`, `envelopes_patch` (bot_strategy.gd); izolacja `parametry_bota: {envelopes: {}}`"
+    "envelopes": "pole `envelopes` w profilu (buy/free/fine_print_max_seals/play_hand/reroll/black_reserve_s) + Analityk: reroll `before`, `envelopes_patch` (bot_strategy.gd); izolacja `parametry_bota: {envelopes: {}}`",
+    "years": "pole `years` w profilu (last_chance, tribute_mult, seal_from_stage, years_reserve, break_tags, prefer_tags, seal_first) albo DEFAULT_YEARS (bloody, soulful); `parametry_bota: {years: {}}` = tylko domykanie nakładek (M9)",
+    "chciwy": "greedy (sim/boty/chciwy.json – trasa krwawego, polityka Lat: Pieczęć od etapu 1, reroll ≤ 3, Klucz na rok, Zerwanie heavy_sand, rezerwa 0)"
   },
   "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis",
   "scenario_keys_m7": "nadpisania_stale (nadpisania poza etykietą wariantu), odrzucenia_znane {bot: {max, q}}",
-  "scenario_keys_m8": "sumy [metryka] (Σ kolumn na grupę w wynik.json), wiersze [metryka] (wartości per życie – pary A/B bez dane.csv), pule grupuj: wszystko"
+  "scenario_keys_m8": "sumy [metryka] (Σ kolumn na grupę w wynik.json), wiersze [metryka] (wartości per życie – pary A/B bez dane.csv), pule grupuj: wszystko",
+  "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)"
 }

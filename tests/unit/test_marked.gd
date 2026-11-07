@@ -1,6 +1,7 @@
 extends GutTest
-# Naznaczeni (M7 §12, O6, L2): Wyrok +4 lata, Proba-przezycie +1 rok co 30 s × 6 (strumien przepada przy smierci),
-# Proba-smierc +4 (ROBOCZE), Pokuta nic, Klepsydra tylko z Wyroku tier II+ (zamiast zwyklego), pity rosnie i zeruje sie,
+# Naznaczeni (M7 §12, O6, L2; M9 P-058 H): Wyrok +1 rok, Proba-przezycie +1 rok co 30 s × 2 (strumien przepada przy
+# smierci), Proba-smierc +1 (ROBOCZE), Pokuta – te same raty (P-062 A; victims.marked_penance_spare false = nic),
+# Klepsydra tylko z Wyroku tier II+ (zamiast zwyklego), pity rosnie i zeruje sie,
 # rzadcy nie bywaja Naznaczeni, osobny strumien Rng "marked".
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -13,6 +14,8 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
+	# M9: bez lat z czasu – licznik Run.years tylko z Naznaczonych.
+	DB.balance.override("years.time_rates", [[0, 0.0]])
 	GameAPI.start_life({"seed": 81})
 	rec = Recorder.new(["years_changed", "years_stream_started", "years_stream_ended", "marked_resolved",
 		"trophy_added"])
@@ -42,7 +45,7 @@ func _resolve(def_id: StringName, v: VictimSystem.VictimInst) -> Dictionary:
 	return o
 
 
-func test_marked_kill_4_years() -> void:
+func test_marked_kill_years() -> void:
 	_resolve(&"sand_cage", _marked())
 	assert_almost_eq(Run.years, float(_b("victims.marked_kill_years")), 0.0001)
 	var p: Dictionary = rec.call(&"of", "marked_resolved")[0]
@@ -51,7 +54,7 @@ func test_marked_kill_4_years() -> void:
 	assert_eq(Run.snapshot()["years"], Run.years)
 
 
-func test_marked_spare_stream_6_over_3min() -> void:
+func test_marked_spare_stream() -> void:
 	DB.override_def("machines/key_chest", "trial_base_survive", 100)
 	var o := {}
 	var m := Run.machines.build(&"key_chest", true)
@@ -82,7 +85,7 @@ func test_marked_spare_stream_6_over_3min() -> void:
 	assert_almost_eq(Run.years, each * count, 0.0001)
 	assert_eq(rec.call(&"of", "years_stream_ended")[0]["reason"], "done")
 	GameAPI.advance(DB.balance.s_to_ticks(every) * 2)
-	assert_almost_eq(Run.years, each * count, 0.0001, "bez wyplat po 6")
+	assert_almost_eq(Run.years, each * count, 0.0001, "bez wyplat po ostatniej racie")
 
 
 func test_marked_trial_death_years_no_glass() -> void:
@@ -94,8 +97,38 @@ func test_marked_trial_death_years_no_glass() -> void:
 	assert_ne(o["trophy_kind"], "marked_hourglass")
 
 
-func test_marked_penance_nothing() -> void:
+## P-062 A (D83): Naznaczony w Pokucie = raty jak ocalenie w Probie (zrodlo marked_penance).
+func test_marked_penance_stream_like_trial() -> void:
 	var o := _resolve(&"glass_walk", _marked(&"light"))
+	assert_eq(o["outcome"], "spared")
+	assert_eq(Run.years, 0.0, "nic od razu")
+	assert_eq(rec.call(&"count", "years_stream_started"), 1)
+	var st: Dictionary = rec.call(&"of", "years_stream_started")[0]
+	assert_eq(st["source"], "marked_penance")
+	var every := float(_b("victims.marked_spare_every_s"))
+	var count := int(_b("victims.marked_spare_count"))
+	var each := float(_b("victims.marked_spare_years_each"))
+	assert_eq(int(st["count"]), count)
+	assert_almost_eq(float(st["amount"]), each, 0.0001)
+	var mr: Dictionary = rec.call(&"of", "marked_resolved")[0]
+	assert_eq(mr["outcome"], "spare")
+	assert_eq(mr["family"], "penance")
+	assert_true(bool(mr["stream"]))
+	assert_almost_eq(float(mr["stream_years"]), each * count, 0.0001)
+	Run.sand_ticks += DB.balance.s_to_ticks(every * (count + 2))
+	GameAPI.advance(DB.balance.s_to_ticks(every) * count)
+	assert_almost_eq(Run.years, each * count, 0.0001)
+	assert_eq(rec.call(&"of", "years_changed")[0]["source"], "marked_penance")
+	assert_almost_eq(float(_marked(&"light").to_json()["marked_years"]["penance"]), each * count, 0.0001,
+		"tooltip: raty Pokuty")
+
+
+## Dzwignia A/B: victims.marked_penance_spare false = dawne „Pokuta nic” (outcome lost).
+func test_marked_penance_lever_off() -> void:
+	DB.balance.override("victims.marked_penance_spare", false)
+	var v := _marked(&"light")
+	assert_almost_eq(float(v.to_json()["marked_years"]["penance"]), 0.0, 0.0001)
+	var o := _resolve(&"glass_walk", v)
 	assert_eq(o["outcome"], "spared")
 	assert_eq(Run.years, 0.0)
 	assert_eq(rec.call(&"count", "years_stream_started"), 0)
@@ -108,7 +141,7 @@ func test_marked_glass_only_verdict_tier2() -> void:
 	var o := _resolve(&"iron_maiden", _marked())
 	assert_eq(o["trophy_kind"], "marked_hourglass")
 	assert_eq(rec.call(&"of", "trophy_added")[0]["kind"], "marked_hourglass")
-	assert_almost_eq(Run.years, 2.0 * float(_b("victims.marked_kill_years")), 0.0001, "+4 lata takze tu")
+	assert_almost_eq(Run.years, 2.0 * float(_b("victims.marked_kill_years")), 0.0001, "lata za zabicie takze tu")
 
 
 func test_marked_wrong_currency_years_no_trophy() -> void:

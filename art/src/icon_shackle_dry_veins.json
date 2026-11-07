@@ -1,0 +1,34 @@
+{
+ "id": "icon_shackle_dry_veins",
+ "out": "assets/sprites/ui/shackles/icon_shackle_dry_veins.png",
+ "note": "Kajdany dry_veins (tag kill) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   ".......VV.......",
+   "......VDDV......",
+   "......VDDV......",
+   ".....VDvvDV.....",
+   ".....VDvDDV.....",
+   "....VDvvvDDV....",
+   "....VDvDvvDV....",
+   "....VDvvDvDV....",
+   ".....VDvvDV.....",
+   "......VDDV......",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

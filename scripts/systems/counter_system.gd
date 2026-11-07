@@ -9,6 +9,9 @@ extends RefCounted
 
 const SOURCE_PREFIX := "counter:"
 const TARGET_MACHINE: StringName = &"machine"
+## M9: Zerwanie Kajdan – params.shackle (noszone, nie Ostatnie).
+const TARGET_SHACKLE: StringName = &"shackle"
+const CURRENCY_YEARS: StringName = &"years"
 const RATE_ID: StringName = &"ransom"
 const MODE_PERCENT: StringName = &"percent_of_blood"
 const MODE_LIST: StringName = &"list"
@@ -34,6 +37,9 @@ var uses: Dictionary = {}
 var offer: Dictionary = {}
 var restock_left_ticks: int = 0
 var restocks: int = 0
+## Staty, ktorych zmiana przelicza tempo Okupu (Q-185).
+const RANSOM_STATS: Array[StringName] = [&"ransom_cap", &"souls_to_sand_mult"]
+
 ## Stopien Okupu (0–3).
 var ransom_level: int = 0
 ## Wydane na Ladzie w zyciu: waluta -> suma (metryka counter_spend_by_item: zdarzenia counter_bought).
@@ -44,6 +50,10 @@ var sand_bought_ticks: int = 0
 
 func _init(effect_system: EffectSystem) -> void:
 	effects = effect_system
+	# Q-185: mnoznik Okupu odswiezany przy kazdej zmianie statow ransom_cap / souls_to_sand_mult (Kajdany, Zerwanie,
+	# efekty na czas, Oko z Kaplicy) – nie tylko przy zakupie.
+	EventBus.effect_added.connect(_on_effect_changed)
+	EventBus.effect_removed.connect(_on_effect_changed)
 
 
 func runs_in_pause() -> bool:
@@ -51,7 +61,15 @@ func runs_in_pause() -> bool:
 
 
 func dispose() -> void:
-	pass
+	if EventBus.effect_added.is_connected(_on_effect_changed):
+		EventBus.effect_added.disconnect(_on_effect_changed)
+	if EventBus.effect_removed.is_connected(_on_effect_changed):
+		EventBus.effect_removed.disconnect(_on_effect_changed)
+
+
+func _on_effect_changed(p: Dictionary) -> void:
+	if ransom_level > 0 and RANSOM_STATS.has(StringName(str(p.get("stat", "")))):
+		refresh_ransom()
 
 
 ## Start zycia: zakupy 0, pelna oferta, licznik odnowienia od nowa, Okup zdjety.
@@ -88,8 +106,12 @@ func offer_max() -> Dictionary:
 
 
 ## Cena w walucie pozycji (int) × price_mult_all (M8 Demon Pamieta, zaokr. do resolve.round_to). -1 = brak ceny.
+## M9: ceny w latach × Krag years_price_mult (VI: ×1.25), zaokr. w gore do calych lat; price_mult_all ich nie dotyczy
+## (ROBOCZE – Lichwa mnozy waluty, nie lata).
 func price(id: StringName) -> int:
 	var base := _base_price(id)
+	if base > 0 and StringName(str(DB.counter_item(id).get("currency", ""))) == CURRENCY_YEARS:
+		return ceili(base * float(Run.circle_def().get("years_price_mult", 1.0)) - ResolveSystem.EPS)
 	var pm := effects.stat(&"price_mult_all") if effects != null else 1.0
 	if base <= 0 or is_equal_approx(pm, 1.0):
 		return base
@@ -132,8 +154,13 @@ func uses_count(id: StringName) -> int:
 	return n
 
 
+## Limit zakupow w zyciu: limit (liczba/sciezka) albo M9 limit_stat (wartosc statu – Ostatnia Szansa: last_chance_uses).
 func limit_of(id: StringName) -> int:
-	return roundi(DB.balance.resolve_num(DB.counter_item(id).get("limit", 0)))
+	var it := DB.counter_item(id)
+	var ls := str(it.get("limit_stat", ""))
+	if ls != "" and effects != null:
+		return roundi(effects.stat(StringName(ls)))
+	return roundi(DB.balance.resolve_num(it.get("limit", 0)))
 
 
 ## {ok, why}. check_target = false: bez sprawdzania celu (karta pozycji w UI przed wyborem Maszyny).
@@ -151,10 +178,9 @@ func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true)
 	var p := price(id)
 	if (lim > 0 and int(uses.get(id, 0)) >= lim) or p < 0:
 		return _no(WHY_LIMIT)
-	if type == &"ransom_step" and not _ransom_room():
-		return _no(WHY_LIMIT)
-	if type == &"hire_helper" and (Run.helpers == null or not Run.helpers.can_add()):
-		return _no(WHY_HELPERS_FULL)
+	var tw := _type_why(type, params, check_target)
+	if tw != &"":
+		return _no(tw)
 	var c := str(it.get("offer", ""))
 	if c != "" and int(offer.get(c, 0)) <= 0:
 		return _no(WHY_SOLD_OUT)
@@ -190,6 +216,7 @@ func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 	var payload := {
 		"item": String(id), "section": str(it.get("section", "")), "currency": String(currency), "price": p,
 		"uses": int(uses[id]), "machine": int(params.get("machine", -1)), "ransom_level": ransom_level,
+		"shackle": str(params.get("shackle", "")),
 		"offer_left": int(offer.get(c, 0)) if c != "" else -1, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 	}
 	EventBus.emit(&"counter_bought", payload)
@@ -204,9 +231,37 @@ func resolved_effect(it: Dictionary, params: Dictionary = {}) -> Dictionary:
 			effect[k] = DB.balance.resolve_num(effect[k])
 	if StringName(str(it.get("target", ""))) == TARGET_MACHINE:
 		effect["machine"] = int(params.get("machine", -1))
+	if StringName(str(it.get("target", ""))) == TARGET_SHACKLE:
+		effect["shackle"] = str(params.get("shackle", ""))
 	if it.has("chip"):
 		effect["chip"] = (it["chip"] as Dictionary).duplicate(true)
 	return effect
+
+
+## Powody zalezne od typu efektu: Okup (limit), najem (helpers_full); M9 pozycje za Lata – Pieczec (sealed_already,
+## no_stage), Zerwanie (no_target / is_final / no_shackle), Ostatnia Szansa (armed). &"" = mozna.
+func _type_why(type: StringName, params: Dictionary, check_target: bool) -> StringName:
+	if type == &"ransom_step" and not _ransom_room():
+		return WHY_LIMIT
+	if type == &"hire_helper" and (Run.helpers == null or not Run.helpers.can_add()):
+		return WHY_HELPERS_FULL
+	var ys := Run.years_sys
+	if ys == null:
+		return &""
+	match type:
+		&"seal_shackle":
+			return ys.can_seal()["why"]
+		&"break_shackle":
+			if ys.shackles.is_empty():
+				return YearsSystem.WHY_NO_SHACKLE
+			if check_target:
+				if not params.has("shackle"):
+					return WHY_NO_TARGET
+				return ys.can_break(StringName(str(params["shackle"])))["why"]
+		&"last_chance_arm":
+			if ys.last_chance_stock > 0:
+				return YearsSystem.WHY_ARMED
+	return &""
 
 
 # --- Okup ------------------------------------------------------------------------------------------------------
@@ -226,7 +281,7 @@ func ransom_pct() -> float:
 	return minf(step * ransom_level, effects.stat(&"ransom_cap")) * effects.stat(&"souls_to_sand_mult")
 
 
-## Mnoznik tempa Okupu w Klepsydrze (podmiana; wolane po zakupie i po oddaniu Oka).
+## Mnoznik tempa Okupu w Klepsydrze (podmiana; wolane po zakupie, po oddaniu Oka i przy zmianie RANSOM_STATS – Q-185).
 func refresh_ransom() -> void:
 	if ransom_level <= 0:
 		Hourglass.pop_rate_mult(RATE_ID)

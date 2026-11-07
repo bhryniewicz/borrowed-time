@@ -89,5 +89,11 @@
     "play_hand": true,
     "reroll": "after_bad"
   },
-  "envelopes_note": "M8 · polityka Kopert (BotBase.envelope_step + bot_strategy._session_step/envelope_policy – klucze w tools/sim/bots.md): buy = [[id, mult]] kolejno (Krew/Dusze ≥ cena × mult; Czarna – piasek ≥ cena + black_reserve_s), free = darmowa z Talii, fine_print_max_seals = SIGN przy ≤ pieczęciach, play_hand = zagraj Rękę od razu, reroll = after_bad | before | \"\" (D110). ROBOCZE – Analityk, strojenie M13."
+  "envelopes_note": "M8 · polityka Kopert (BotBase.envelope_step + bot_strategy._session_step/envelope_policy – klucze w tools/sim/bots.md): buy = [[id, mult]] kolejno (Krew/Dusze ≥ cena × mult; Czarna – piasek ≥ cena + black_reserve_s), free = darmowa z Talii, fine_print_max_seals = SIGN przy ≤ pieczęciach, play_hand = zagraj Rękę od razu, reroll = after_bad | before | \"\" (D110). ROBOCZE – Analityk, strojenie M13.",
+  "years": {
+    "last_chance": true,
+    "seal_from_stage": 3,
+    "years_reserve": 12
+  },
+  "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, tribute_mult = Danina gdy Krew ≥ cena × mult, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags = Zerwanie Kajdan tych tagów, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk, strojenie M13."
 }

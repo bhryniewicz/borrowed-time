@@ -1,0 +1,45 @@
+{
+ "id": "icon_final_deaf_sinners",
+ "out": "assets/sprites/ui/shackles/icon_final_deaf_sinners.png",
+ "note": "Ostatnie Kajdany deaf_sinners (top tag spare) 24×24 ×2 – obręcz z kłódką; ramkę `alarm` rysuje scena (M9)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "........VVVVVVV.........",
+   ".......VbBBBBBbV........",
+   "......VbBBBBBBBbV.......",
+   "....VVbBBBBBBBBBbV......",
+   "...VDbBBvvBBBvvBbDV.....",
+   "...VDbBBvvBBBvvBbDV.....",
+   "...VDbBBBBBBBBBBbDV.....",
+   "....VVbBBBBBBBBBbV......",
+   ".....VbBBBDDDBBbbV......",
+   "......VbBBBBBBbbV.......",
+   ".......VbbbbbbbV........",
+   "........VVVVVVV.........",
+   "........................",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VaaaaaaaaaaaaaaaaaaV..",
+   "..VAfAAAAAaaaaAAAAAfAV..",
+   "..VAAAAAAaAAAAaAAAAAAV..",
+   "..VvvvvvvavvvvavvvvvvV..",
+   "...VVVVVFFFFFFFFVVVVV...",
+   ".......VFfffffDfV.......",
+   ".......VFffVVfDfV.......",
+   ".......VFfffVfDfV.......",
+   ".......VffffffDDV.......",
+   "........VVVVVVVV........"
+  ]
+ ]
+}

@@ -1,9 +1,11 @@
-[gd_resource type="SpriteFrames" load_steps=16 format=3]
+[gd_resource type="SpriteFrames" load_steps=22 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_idle.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_look_left.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_look_right.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_pleased.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_angry_talk.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_idle.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_look_left.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_look_right.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_pleased.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_counter/demon_counter_talk.png" id="6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1")
@@ -14,24 +16,24 @@ atlas = ExtResource("1")
 region = Rect2(74, 0, 74, 81)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
-atlas = ExtResource("1")
-region = Rect2(148, 0, 74, 81)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
-atlas = ExtResource("1")
-region = Rect2(222, 0, 74, 81)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
-atlas = ExtResource("1")
-region = Rect2(296, 0, 74, 81)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
 atlas = ExtResource("2")
 region = Rect2(0, 0, 74, 81)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
 atlas = ExtResource("2")
 region = Rect2(74, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("2")
+region = Rect2(148, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("2")
+region = Rect2(222, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("2")
+region = Rect2(296, 0, 74, 81)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8"]
 atlas = ExtResource("3")
@@ -49,37 +51,53 @@ region = Rect2(0, 0, 74, 81)
 atlas = ExtResource("4")
 region = Rect2(74, 0, 74, 81)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("5")
+region = Rect2(74, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 74, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("6")
+region = Rect2(74, 0, 74, 81)
+
 [resource]
 animations = [{
 "frames": [{
-"duration": 4.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_1")
 }, {
-"duration": 4.0,
-"texture": SubResource("AtlasTexture_2")
-}, {
-"duration": 3.0,
-"texture": SubResource("AtlasTexture_3")
-}, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4")
-}, {
-"duration": 4.0,
-"texture": SubResource("AtlasTexture_5")
+"texture": SubResource("AtlasTexture_2")
 }],
 "loop": true,
-"name": &"idle",
+"name": &"angry_talk",
 "speed": 4.0
 }, {
 "frames": [{
 "duration": 4.0,
+"texture": SubResource("AtlasTexture_3")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_4")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_5")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_6")
 }, {
 "duration": 4.0,
 "texture": SubResource("AtlasTexture_7")
 }],
 "loop": true,
-"name": &"look_left",
+"name": &"idle",
 "speed": 4.0
 }, {
 "frames": [{
@@ -90,7 +108,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_9")
 }],
 "loop": true,
-"name": &"look_right",
+"name": &"look_left",
 "speed": 4.0
 }, {
 "frames": [{
@@ -101,6 +119,28 @@ animations = [{
 "texture": SubResource("AtlasTexture_11")
 }],
 "loop": true,
+"name": &"look_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_12")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_13")
+}],
+"loop": true,
 "name": &"pleased",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15")
+}],
+"loop": true,
+"name": &"talk",
 "speed": 4.0
 }]

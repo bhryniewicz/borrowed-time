@@ -1,0 +1,34 @@
+{
+ "id": "icon_shackle_rusted_gears",
+ "out": "assets/sprites/ui/shackles/icon_shackle_rusted_gears.png",
+ "note": "Kajdany rusted_gears (tag automation) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "......V..V......",
+   ".....VfVVfV.....",
+   "....VfFFFFfV....",
+   "...VfFFffFFfV...",
+   "...VVFfVVfFVV...",
+   "..VfFFV..VfFfV..",
+   "...VVFfVVfFVV...",
+   "...VfFFffFffV...",
+   "....VfFFFffV....",
+   ".....VfVVfV.....",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAfAAAAAAAAfAV.",
+   ".VvvvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

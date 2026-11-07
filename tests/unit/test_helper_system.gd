@@ -135,6 +135,25 @@ func test_upkeep_blood_5_per_30s() -> void:
 	assert_true(bool(rec.call(&"of", "helper_upkeep")[0]["paid"]))
 
 
+## M9 (P-059 A): stat helper_upkeep_mult_<klasa> – Kajdany Gluchy Kat / Slepy Spowiednik ×2 utrzymania.
+func test_upkeep_mult_stat_per_class() -> void:
+	_sand_cage()
+	var e := _recruit("executioner")
+	Run.effects.add_mod(&"helper_upkeep_mult_executioner", &"mult", 2.0, &"shackle:deaf_executioner")
+	Run.blood = 100
+	GameAPI.advance(DB.balance.s_to_ticks(float(_b("helpers.upkeep_every_s"))))
+	var each := int(_b("helpers.executioner_upkeep_blood"))
+	assert_eq(Run.blood, 100 - 2 * each)
+	assert_almost_eq(float(rec.call(&"of", "helper_upkeep")[0]["amount"]), 2.0 * each, 0.0001)
+	assert_almost_eq(float(Run.helpers.helper_json(e)["upkeep"]["amount"]), 2.0 * each, 0.0001,
+		"snapshot = to, co zaplaci")
+	var c := HelperSystem.def_of(&"confessor")
+	Run.effects.add_mod(&"helper_upkeep_mult_confessor", &"mult", 2.0, &"shackle:blind_confessor")
+	assert_almost_eq(Run.helpers.upkeep_amount(c), 2.0 * float(_b("helpers.confessor_upkeep_sand_s")), 0.0001)
+	Run.effects.remove_source(&"shackle:blind_confessor")
+	assert_almost_eq(Run.helpers.upkeep_amount(c), float(_b("helpers.confessor_upkeep_sand_s")), 0.0001)
+
+
 func test_unpaid_blocks() -> void:
 	var cage := _sand_cage()
 	var e := _recruit("executioner")

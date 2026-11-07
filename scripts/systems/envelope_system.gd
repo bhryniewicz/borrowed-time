@@ -291,7 +291,7 @@ func _outcome(e: EnvelopeDef, safe: bool) -> Dictionary:
 	return picked if picked is Dictionary else {"bad": false, "rarities": e.rarity_weights}
 
 
-## Pieczecie zlej karty Drobnego Druku: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9: 0), reszta 1/2.
+## Pieczecie zlej karty Drobnego Druku: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9), reszta 1/2.
 func roll_seals() -> int:
 	var p3 := clampf(float(DB.balance.get_value("envelopes.seals3_base", 0.0))
 		+ float(DB.balance.get_value("envelopes.seals3_unrest_pp", 0.0)) / PCT * unrest_stage(), 0.0, 1.0)
@@ -301,9 +301,9 @@ func roll_seals() -> int:
 	return 1 if r < p3 + (1.0 - p3) * HALF else SEALS_MID
 
 
-## Etap Niepokoju demona (M9 – YearsSystem/DemonSystem); w M8 zawsze 0.
+## Etap Niepokoju demona (M9: YearsSystem.unrest_stage 0–4).
 func unrest_stage() -> int:
-	return 0
+	return Run.years_sys.unrest_stage if Run.years_sys != null else 0
 
 
 func _weighted(w: Dictionary) -> int:

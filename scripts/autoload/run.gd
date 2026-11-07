@@ -45,8 +45,10 @@ var souls_total_earned: int = 0
 var choir_count: int = 0
 ## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
 var trophies_pending: int = 0
-## M7: Lata (licznik bez Progu – YearsSystem minimalny; M9 rozbuduje) i darmowe Koperty z Talii (uzycie – M8).
+## M7: Lata; M9: Prog, Kajdany, Scena (YearsSystem). years_peak – najwyzszy stan w zyciu (progi i Scena od peak).
+## Darmowe Koperty z Talii (M7/M8).
 var years: float = 0.0
+var years_peak: float = 0.0
 var free_envelopes: int = 0
 ## Otwarte ekrany decyzji (stos id, np. [&"build"]) – akcje open_build / close_screen. Pauza: Hourglass.
 var screens: Array[StringName] = []
@@ -100,12 +102,13 @@ func start(opts: Dictionary = {}) -> void:
 	choir_count = 0
 	trophies_pending = 0
 	years = 0.0
+	years_peak = 0.0
 	free_envelopes = 0
 	screens = []
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
-	circle = maxi(1, int(opts.get("circle", 1)))
+	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
 	end_reason = &""
 	effects = EffectSystem.new()
 	var carry: Variant = opts.get("demon_carry", [])
@@ -176,10 +179,12 @@ func earn(currency: StringName, amount: int, source: StringName, machine: int = 
 		profile.refresh()
 
 
-## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane).
+## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane). M9: years – YearsSystem.spend_years.
 func spend(currency: StringName, amount: int, source: StringName) -> bool:
 	if amount <= 0:
 		return true
+	if currency == &"years":
+		return years_sys != null and years_sys.spend_years(float(amount), source)
 	if currency_value(currency) < amount:
 		return false
 	match currency:
@@ -251,7 +256,14 @@ func currency_value(currency: StringName) -> int:
 			return souls
 		&"scrap":
 			return scrap
+		&"years":
+			return years_sys.whole_years() if years_sys != null else 0
 	return 0
+
+
+## M9: pola biezacego Kregu (DB.circle scalone raz na zycie w YearsSystem; bez zycia – DB.circle).
+func circle_def() -> Dictionary:
+	return years_sys.circle if years_sys != null else DB.circle(circle)
 
 
 func screen() -> StringName:
@@ -272,6 +284,9 @@ func dispose_systems() -> void:
 	for s: Variant in systems:
 		(s as RefCounted).call(&"dispose")
 	systems = []
+	# M9: RunProfile slucha EventBus (poza lista ticku).
+	if profile != null:
+		profile.dispose()
 
 
 ## Jeden krok staly. Pauza zatrzymuje systemy bez runs_in_pause(); licznik ticku plynie zawsze.
@@ -342,8 +357,10 @@ func snapshot() -> Dictionary:
 		"counter": counter.to_json() if counter != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
 		"years": years,
+		"years_peak": years_peak,
 		"years_streams": years_sys.streams_json() if years_sys != null else [],
-		"years_pending": years_sys.pending() if years_sys != null else 0.0,
+		"years_pending": years_sys.pending_streams() if years_sys != null else 0.0,
+		"years_state": years_sys.to_json() if years_sys != null else {},
 		"free_envelopes": free_envelopes,
 		"trophies": trophies.to_json() if trophies != null else {},
 		"envelopes": envelopes.to_json() if envelopes != null else {},

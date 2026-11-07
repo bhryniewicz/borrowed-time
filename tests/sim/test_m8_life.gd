@@ -31,6 +31,7 @@ func _life(seed: int, path: String) -> Dictionary:
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:
+			bot.years_step()
 			bot.step()
 			bot.envelope_step()
 			bot.economy_step()
