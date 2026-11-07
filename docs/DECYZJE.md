@@ -146,10 +146,10 @@ Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar
 
 | # | Decyzja | Data / źródło |
 | --- | --- | --- |
-| E1 | **5 rodzajów Kopert:** Szara (25 Krwi + 0:05, ×1,25, 3 karty, 10% złych), Czerwona (60 Krwi + 0:10, ×1,25, 3 karty, 20% złych max 1), **Popielata** (120 Dusz + 0:10, ×1,5, gracz bierze 1 z 3, klauzule jawne), Czarna (2:00 piasku, +0:30, 1 karta w ciemno, 45% zła), **Drobny Druk** (demon, 5:00 i co 10:00, darmowa, 2 karty: dobra odkryta + zła zakryta z 1–3 pieczęciami, SIGN/REFUSE). Lakowa i Cudza – poza MVP. | Koperty v2 §3–4 |
+| E1 | **5 rodzajów Kopert:** Szara (25 Krwi + 0:05, ×1,25, 3 karty, 10% złych), Czerwona (60 Krwi + 0:05 – D112, było 0:10, ×1,25, 3 karty, 20% złych max 1), **Popielata** (120 Dusz + 0:10, ×1,5, gracz bierze 1 z 3, klauzule jawne), Czarna (2:00 piasku, +0:30, 1 karta w ciemno, 45% zła), **Drobny Druk** (demon, 5:00 i co 10:00, darmowa, 2 karty: dobra odkryta + zła zakryta z 1–3 pieczęciami, SIGN/REFUSE). Lakowa i Cudza – poza MVP. | Koperty v2 §3–4 |
 | E2 | (→ D106: bez wyjątków) Szans i zawartości **nie pokazujemy**; rzadkość (1–7) widać po odsłonięciu. Złe karty bolą krótko (jednorazowo albo do 1:00), nigdy do końca życia. Przekleństwo nie zabija (zostaje 0:05). Bez licznika pecha. | Koperty §2 |
 | E3 | (→ D107: ok. 70 kart) **Katalog MVP: 48 kart** (36 dobrych, 12 złych) wg `mechaniki/10_koperty_i_karty.md`. 11 rodzajów: Czas, Części, Kryształ, Waluta, Wzmocnienie, Łaska, Ofiara, Pakt, Klucz, Lata, Przekleństwo. Usunięte: Karta Schematu, Kronika, Brzemię, `pity_counter`. | Koperty §5–6 |
-| E4 | **Ręka: 2 sloty** na start, max 4 z perka (Głębsze Kieszenie). Na Rękę trafiają tylko Ofiary i Pakty. Przycisk `HAND n/m` lewy dolny róg. **Klik w kartę = zagranie od razu** (bez celowania). Pełna Ręka rozstrzyga się na stole otwierania Koperty przy `TAKE` (wybór karty do spalenia). | Koperty §7, Piwnica v4 §6 |
+| E4 | (→ D18/D111: max 3) **Ręka: 2 sloty** na start, max 4 z perka (Głębsze Kieszenie). Na Rękę trafiają tylko Ofiary i Pakty. Przycisk `HAND n/m` lewy dolny róg. **Klik w kartę = zagranie od razu** (bez celowania). Pełna Ręka rozstrzyga się na stole otwierania Koperty przy `TAKE` (wybór karty do spalenia). | Koperty §7, Piwnica v4 §6 |
 | E5 | Karty przyzwania zagrywa się na **Zsyp** („następna ofiara z Zsypu jest…”); Shuffle the Line: ofiary przy pierścieniach wracają do Zsypu, spada nowa fala. | Piwnica v4 |
 | E6 | Wzmocnienia na czas: ikona z licznikiem pod klepsydrą, ta sama karta odświeża licznik (nie sumuje), różne efekty dodają się (nie mnożą), licznik stoi w pauzie. | Koperty 2.1 |
 | E7 | Perki Hazardu: Cheap Envelopes (−10% Krwi), Free Reroll (1 `REROLL` na życie), Wax Seal (pierwsza Czarna nie może przekląć). | Perki, Koperty §8 |
@@ -160,7 +160,7 @@ Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar
 | --- | --- | --- |
 | L1 | Lata zerują się co życie. Próg Kręgu I: 100. Pierwsze dojście = **Scena Demona** (−10% lat, **Ostatnie Kajdany** bez wyboru, gra leci dalej). Drugie dojście w tym samym życiu = **koniec gry**. | Lata dec. 1–3 |
 | L2 | Źródła lat: czas (1 / 1,5 / 2 na min w kolejnych 10-minutówkach, ok. 45%), Naznaczeni, Szczególni (wariant latowy, max 1 na życie, po 10. min), Ruletka o lata (4 zabezpieczenia), Pakty i Karty, Pokój Ofiary (2–3 lata), Danina, Krwawa Godzina, Klepsydra Naznaczonego, Klucz gdy wszystko otwarte. **Żadne źródło poza czasem nie daje naraz więcej niż ok. 10% Progu.** | Lata §3, Krew i Dusze §5, Kolejka |
-| L3 | Wydatki w MVP: Ostatnia Szansa (12 lat, raz na życie), Pieczęć (8), Zerwanie Kajdan (12), reroll oferty schematów (3, rośnie). | Lata 4.1, dec. 8 |
+| L3 | Wydatki w MVP: Ostatnia Szansa (12 lat, raz na życie), Pieczęć (5 – D24; było 8), Zerwanie Kajdan (12), reroll oferty schematów (3, rośnie). | Lata 4.1, dec. 8 |
 | L4 | **Niepokój Demona:** progi 25 / 50 / 75 / 90% Progu → 1 / 1 / 2 / 2 Kajdany; wybór 1 z 3 kart dobranych do profilu runu (tagi `kill`, `spare`, `gamble`, `automation`, `time`, `economy`; 2 karty stylu + 1 ogólna; tag < 10% udziału nie wypada). Progów się nie cofa, każdy działa raz na życie. | Lata §5, dec. 5–6, 12 |
 | L5 | **7 Kręgów** trudności (Próg 100…250, co Krąg dodatkowa zasada). Od Kręgu V przed życiem wybiera się jeden aktywny Pakt Drzewa Blizn. | Lata §7, Perki dec. 11 |
 | L6 | HUD: `LATA 47 / 100` obok Klepsydry, pasek z kreskami progów, Kajdany jako rząd ikon, ceny w latach w osobnym kolorze. | Lata §9 |
@@ -454,6 +454,23 @@ Cytat: polecenie Reżysera z 05.11.2026 („Autor przyjmuje rekomendacje Reżyse
 
 Cytat: D106 – polecenie Reżysera z 05.11.2026 („AUTOR (bezpośrednio, 2026-11-04): zawartość Kopert ukryta CAŁY CZAS – E2 bez wyjątków; Drobny Druk nie zdradza rodzaju klątwy; Koperta pokazuje tylko cenę, kolor i nazwę, bez «manifestu» zawartości”). D107–D111 – „Reżyser (D83) z raportu Badacza”, pkt (2), (4), (5), (8) i pytania 1–5 briefu M8.
 
+### 2.27 Decyzje z 06–07.11.2026 (zamknięcie M8: Czerwona, Czarna/Popielata, Free Reroll, krzywa D7, doprecyzowania)
+
+Zapis wg D83: „zatwierdzona rekomendacja Reżysera, zgoda autora z góry (03.11.2026)”; polecenie Reżysera z 07.11.2026. Liczby nadal ROBOCZE. P-055, P-056, P-057 przeniesione z §7. Pomiary: `balans/LOG.md` (wpisy M8 z 06.11 i 07.11), regresja m0–m8 zielona, punkt `m8-koperty-final`.
+
+| # | Temat | Decyzja (zatwierdzona rekomendacja Reżysera, D83) | Skutki / wynik na kodzie |
+| --- | --- | --- | --- |
+| D112 | Czerwona Koperta: piasek w cenie (P-055 A; **zmiana E1**) | `data/envelopes/red.tres` `price_time_s` **0:10 → 0:05** (Krew w cenie bez zmian: 60, ×1,25). Kanon E1 „Czerwona 60 Krwi + 0:10” → **60 Krwi + 0:05**. Kryterium „Czerwona nie skraca życia: Δ ≥ −3%” **nadal niespełnione**; następny krok (`bad_chance` 0,2 → 0,1) dopiero po M9. ROBOCZE. | [sim] krwawy „życie D7”, seedy 11–16: Δ życia vs bez Kopert **−18,0% → −7,3%** (593 vs 634 s; 5/6 seedów lepiej). Regresja `m8-koperty-final`: krwawy D7 653 → 710 s (+8,7%), proba 773 → 799, pol-na-pol 713 → 725; duszny/automation bez zmian. `bad_chance` 0,1 osobno: −9,9%. `balans.md` §4.4, `mechaniki/10` §3, E1 |
+| D113 | Czarna i Popielata skracają życie każdemu botowi (P-056 A) | **Dane bez zmian do M9**; ponowny pomiar Czarnej i Popielatej w M9 (po Latach i Progu – część kart Czarnej rz. 5–6 to Lata, dziś bez wartości). Warianty B (wyższa wypłata Czarnej, Łaski Popielatej pod Dusze) i C („brave or stupid” bez EV) odłożone do wyniku pomiaru. | [sim] Czarna −53% / −55% życia (≈ −1,25 s życia na 1 s ceny; szansa złej karty i tańsza cena nie pomagają), Popielata −8,8% (duszny), Szara jedyna na plusie (+6,9% krwawy), Drobny Druk ≈ 0. Hazardzista (pętla Czarnej) D7 405 s vs proba 799 s; hazard kończy 0/16 żyć hazardzisty (próg D7 < 30%) |
+| D114 | Free Reroll po odsłonięciu (P-057 A; D110) | **E7 bez zmian**: `REROLL` zostaje także po odsłonięciu kart; bez nowego pomiaru. | [sim] `after_bad` zdejmuje 0,5 przekleństwa na życie, `before` 0; różnica długości życia mediana 0 s. Deeper Pockets 0,0% u botów (grają Rękę od razu – wartość dla gracza nieznana) |
+| D115 | Krzywa życia poniżej D7 (Q-113 b, Q-131, Q-165) | **Strojenie krzywej D7 po M9** (Lata i Próg zmieniają długość życia i Blizny); w M9 Analityk mierzy krzywą od nowa (życie 5 / 10 / 15 vs D7). Dźwignie wg skilla `balans`: tańsze perki Klepsydry/Zsypu, wzór Blizn (D6). Ceny Stołu tier II/III i kryterium Warsztatu D88 (≥ 0:15) mierzone dopiero po strojeniu. | Kampania `m8-kampania`: życie 5 = 236 / 236 / 379 s, 10 = 353 / 225 / 376 s, 15 = 401 / 293 / 452 s (D7 odpowiednio 360–480 / 600–900); tier II dopiero ok. życia 15; Warsztat 0 s w 135/135 żyć (bot nie otwiera). Zamyka Q-131; Q-165 przypisane do M9 |
+| D116 | Wahanie przed obrotem karty (doprecyzowanie D108) | Wahanie przed obrotem tylko dla **prawdziwej rzadkości 5–6 (wspólna taśma `card_hesitate`) i 7 (osobna `card_hesitate_r7`)**, grane **po ustaleniu wyniku** (po `card_revealed`, nie wcześniej) – bez fałszywego near-miss. `reduce_motion`: stan końcowy od razu. | Q-157 (d); `05_animacje.md` §5; nie dotyka rzadkości 1–4 |
+| D117 | F9 na kartach (doprecyzowanie) | (a) **Klauzula Popielatej z liczbami na karcie** (`CLAUSE · HASTE ×2 · 0:15`, klucze `CARD_<ID>_CLAUSE` z argumentami z danych); (b) **karta zastępcza w podpowiedzi** (`IF NONE: …`, `UI_CARD_FALLBACK_FMT`), bo efekt kary bez celu przechodzi w kartę zastępczą; (c) na ekranie nigdy surowe `{…}` (probe M8 `PROBE_BRACES`). | Uwagi 1–2 recenzji M8 zamknięte (Grafik, Projektant); Q-162, Q-163 |
+| D118 | Liczby kart w danych | Wszystkie liczby 74 kart gry (25 nowych kart D107) w `balance.json → cards.*` (35 nowych kluczy, razem 86; wprost w `.tres` tylko 0/1); test `test_card_numbers_in_balance` pilnuje, że każda liczba efektu to istniejąca ścieżka `cards.*`. | Zamyka Q-158; `--override=cards.*` działa; `docs/perki/koperty_i_karty.md` |
+| D119 | Wiersz Koperty w sklepie pokazuje regułę | Wiersz Koperty (ENVELOPES) obok ceny pokazuje **regułę** (`3 CARDS` / `PICK 1 OF 3` / `1 CARD`) – to reguła zakupu, **nie zawartość** (D106 nietknięte). Decyzja Reżysera (D83); **pytanie do autora otwarte** (`PYTANIA_DO_AUTORA.md`, Q31). | `EnvelopeRow`, `ekrany/envelope.md` |
+
+Cytat: polecenie Reżysera z 07.11.2026 („Autor przyjmuje rekomendacje Reżysera (D83)”: P-055 wdrożone (Czerwona 0:10 → 0:05, zmienia E1), P-056 A, P-057 A, Q-165 strojenie krzywej D7 po M9, wahanie animacji tylko dla rzadkości 5–7 po ustaleniu wyniku, F9 klauzula z liczbami i fallback w tooltipie, liczby kart w `balance.json` `cards.*`, reguła na wierszu Koperty – D106 nietknięte, pytanie do autora otwarte).
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -523,6 +540,11 @@ Cytat: D106 – polecenie Reżysera z 05.11.2026 („AUTOR (bezpośrednio, 2026-
 | Katalog Kart Losu (E3) | 48 kart (36 dobrych, 12 złych) | D107: ok. 70 kart wg reguły głębokości kubełków, bez powtórki z poprzedniej Koperty | **D107** |
 | Klucz po wszystkich pomieszczeniach (M8) | kamień M8 §1/§7.6: konwersja w `+1 rok` (Z4) | D111 (D1): karta zawsze `keys += 1`; zostają `+1 SLOT` i `+1 YEAR` (M9) | **D1, D111** |
 | Ręka – maksimum slotów (E4) | „max 4 z perka” | D18/D111: 2 sloty, max 3 (Deeper Pockets) | **D18, D111** |
+| Czerwona Koperta – piasek w cenie | 0:10 (E1, `balans.md` §4.4, `mechaniki/10` §3) | D112: 0:05 (`red.tres` `price_time_s` 5; ROBOCZE) | **D112** |
+| Czarna / Popielata skracają życie | – (brak decyzji) | D113: dane bez zmian, ponowny pomiar w M9 | **D113** |
+| Strojenie krzywej życia poniżej D7 | Q-113 b: „przed M6 albo po M9” | D115: po M9; pomiar od nowa w M9; Q-131 zamknięte | **D115** |
+| Wahanie przed obrotem karty (D108) | wg research §5 p. 4: każda rzadkość / opcjonalnie | D116: tylko rzadkość 5–6 i 7, po `card_revealed` | **D116** |
+| Wyjątek F9 dla kart (klauzula, kara bez celu) | klauzula bez liczb na karcie; kara bez celu niewidoczna | D117: liczby w klauzuli, `IF NONE: …` w podpowiedzi | **D117** |
 
 ---
 
@@ -569,6 +591,7 @@ Cytat: D106 – polecenie Reżysera z 05.11.2026 („AUTOR (bezpośrednio, 2026-
 | 2026-11-04 | Sekcja 2.23 (D84–D91: zamknięcie M5 – P-032…P-036 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, Warsztat obejmuje schematy (zmiana D14b), `FREE` w UI, ROBOCZE Q-102/Q-110, M6 `trial_points` = D16 ±10); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
 | 2026-11-04 | Sekcja 2.24 (D93–D99: zamknięcie M6 – P-037…P-041 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, ROBOCZE M6 (Q-119), usunięcie starych źródeł animacji); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
 | 2026-11-05 | Sekcja 2.25 (D100–D105: zamknięcie M7 – P-043, P-044, P-046, P-048…P-052 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7; Piec +0:10 / Zegar +0:15 / Kwarc w limicie C3, zmiana Z1; P-042, P-045, P-047 odłożone do M9); sekcja 2.26 (D106–D111: przed M8 – D106 bezpośrednia decyzja autora, zawartość Kopert ukryta cały czas; ok. 70 kart, choreografia, Lak, Free Reroll, pytania 1–5 briefu M8); 10 wierszy w §3; nowe P-053, P-054. | Kustosz (na polecenie Reżysera) |
+| 2026-11-07 | Sekcja 2.27 (D112–D119: zamknięcie M8 – P-055 Czerwona 0:10 → 0:05 (zmiana E1), P-056 A, P-057 A przeniesione z §7; krzywa D7 po M9 (Q-131/Q-165), wahanie animacji tylko rzadkość 5–7 (doprecyzowanie D108), F9 klauzula i fallback, liczby kart w `balance.json`, reguła na wierszu Koperty); 5 wierszy w §3; E1 poprawione. | Kustosz (na polecenie Reżysera) |
 
 ---
 
@@ -697,7 +720,7 @@ Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12�
 Dotyczy: M0, grafika/01, Theme
 Status: przyjęta → D53 (31.10.2026)
 
-Propozycje P-019…P-041 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-041 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88, D93–D97). P-042…P-052 (M7) przeniesione do sekcji 2 (D100–D103, D105) albo odłożone do M9 (P-042, P-045, P-047 – D104; P-044 zastąpione przez P-050/P-052 → D101).
+Propozycje P-019…P-041 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-041 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88, D93–D97). P-042…P-052 (M7) przeniesione do sekcji 2 (D100–D103, D105) albo odłożone do M9 (P-042, P-045, P-047 – D104; P-044 zastąpione przez P-050/P-052 → D101). P-055…P-057 (M8) przeniesione do sekcji 2 (D112–D114).
 
 ### P-042 · 2026-11-04 · projektant-perkow (M7) · Wariant latowy Szczególnych (D23) – powrót w M9?
 Propozycja: D23 wyłączył wariant latowy Szczególnych (`zrodla/Lata.md` §3.3: Zegarmistrz zabity daje lata od razu, ocalony +0,25 roku/min, max 1 na życie, po 10. min). W M7 obowiązuje D23 (Szczególni nie dają lat). Ścieżka duszna ma jednak mniej źródeł lat niż krwawa (D95, P-039: Danina i Krwawa Godzina są krwawe; docelowo duszny „Chór/Ocaleni ~10” – `mechaniki/11` – dziś to tylko dłuższe życie). Wariant da się złożyć **bez nowego kodu**: drugi efekt Zegarmistrza w `data/choir_specials.json` `{"type": "add_years", "value": 1, "every_s": 240}` (= 0,25 roku/min; po 40 min ok. 10 lat = 10% Progu – na granicy L2), limit „1 na życie” daje już jedno miejsce Szczególnego w Chórze (`survivors.choir_special_seats` 1); warunek „po 10. minucie” wymagałby kodu (pomijamy). Wersja „zabity daje lata” odpada – zabicie ma już Trofeum (Zegar +0:30) i dublowałoby Naznaczonego.
@@ -727,4 +750,4 @@ Status: otwarta (odłożona przez Reżysera przy M8)
 Propozycja: gdy Ręka jest pełna przy `TAKE`, obok wyboru „odrzuć kartę” przycisk `PLAY NOW` (zagraj kartę od razu zamiast ją palić). Dziś E4: pełna Ręka rozstrzyga się wyborem karty do spalenia na stole.
 Opcje: A) dodać w M8 B) po MVP, po teście Ręki (rekomendacja: B – najpierw zobaczyć, jak często Ręka bywa pełna; metryka Analityka)
 Dotyczy: E4, D18, `mechaniki/10` §Ręka
-Status: otwarta (odłożona przez Reżysera przy M8)
+Status: otwarta (odłożona przez Reżysera przy M8). Pomiar M8 [sim]: spalone przy pełnej Ręce 0/167 – boty grają kartę od razu (`card_play_rate` 1,0), więc częstość pełnej Ręki u człowieka nieznana (test zbiorczy)

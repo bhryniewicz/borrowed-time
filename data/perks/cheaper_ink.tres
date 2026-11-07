@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"cheaper_ink"
 name_key = "PERK_CHEAPER_INK_NAME"
 desc_key = "PERK_CHEAPER_INK_DESC"
+desc_args = {"pct": ["@effects.0.value", "inv_pct"]}
 branch = &"draftsman"
 tier = 4
 base_cost = 22

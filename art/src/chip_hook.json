@@ -1,0 +1,34 @@
+{
+ "id": "chip_hook",
+ "out": "assets/sprites/cards/chip_hook.png",
+ "note": "BUTCHER'S HOOK – hak `ash-light` z kroplami `blood` (ładunki Wyroku); `_reduced` bez krwi (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   ".........VfV....",
+   "........VfVfV...",
+   ".......VfVVVfV..",
+   "........VfffV...",
+   ".........VfAV...",
+   ".....V...VfAV...",
+   "....VrV..VfAV...",
+   "...VrAV..VfAV...",
+   "...VfAV..VfAV...",
+   "...VfAV..VfAV...",
+   "...VfAV.VfaAV...",
+   "...VfAVVVfAV....",
+   "....VDfffAV.....",
+   ".....VrrDV......",
+   "......VVV.......",
+   "................"
+  ]
+ ]
+}

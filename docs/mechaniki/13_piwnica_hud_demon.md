@@ -123,6 +123,9 @@ Czego demon nie robi: nie wisi jako portret, **nie jest skrótem do Lady** (zak�
 
 ---
 
+
+**M8 (zaimplementowane):** oferty mają typ (`action.type`: `schematic` – domyślnie, `fine_print`); `demon_offer_shown` / `demon_offer_expired {type}`; `withdraw_offers(type)` zdejmuje tylko oferty danego typu; dwie oferty naraz nie występują – Drobny Druk w chwili oferty schematu czeka 0:30 (`envelopes.fine_print_conflict_delay_s`), schemat czeka na koniec Drobnego Druku (pełne ttl – ROBOCZE). Komentarze do runu: co `demon.comment_check_s` (30 s) czasu życia, tylko poza pauzą i bez dymka/oferty, szansa `comment_chance` (0,3, strumień `flavor`), najwcześniej po `comment_every_s` (180 s) od startu i od poprzedniego; klucz `DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..3>` wg Wagi → `demon_comment`. Snapshot `run.demon = {offer: {type, left_s, ttl_s} | {}, mood, comments}`. Akcja `open_offer` otwiera ofertę bieżącego typu (Drobny Druk → stół Koperty). Szczegóły: `10_koperty_i_karty.md` §2.13, `API.md` §2.3.
+
 ## 3. Przypadki brzegowe i interakcje
 
 - **Dymek samouczka a oferta w tej samej sekundzie:** oferta wypiera dialog; dialog wraca po zamknięciu oferty (kwestia nie przepada – flaga ustawiana dopiero po wyświetleniu).

@@ -1,0 +1,35 @@
+{
+ "id": "chip_slow_chute",
+ "out": "assets/sprites/cards/chip_slow_chute.png",
+ "note": "SLOW CHUTE – lej Zsypu z zatyczką `scab`, pojedyncze ziarno (Suchy/Zapchany Zsyp) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "VVVVVVVVVVVVVVVV",
+   "VaaaaaaaaaaaaaAV",
+   "VAAAAAAAAAAAAAvV",
+   ".VaAAAAAAAAAAvV.",
+   "..VaAAAAAAAAvV..",
+   "...VaAAAAAAvV...",
+   "....VaAAAAvV....",
+   ".....VaAAvV.....",
+   "......VfDV......",
+   "......VDDV......",
+   "......VVVV......",
+   "................",
+   "......VVV.......",
+   "......VFV.......",
+   "......VVV......."
+  ]
+ ]
+}

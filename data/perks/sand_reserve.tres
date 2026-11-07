@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"sand_reserve"
 name_key = "PERK_SAND_RESERVE_NAME"
 desc_key = "PERK_SAND_RESERVE_DESC"
+desc_args = {"s": ["@effects.0.value", "mmss"]}
 branch = &"hourglass"
 tier = 1
 base_cost = 4

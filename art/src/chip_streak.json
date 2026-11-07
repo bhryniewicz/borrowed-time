@@ -1,0 +1,33 @@
+{
+ "id": "chip_streak",
+ "out": "assets/sprites/cards/chip_streak.png",
+ "note": "HOT STREAK – płomień `blood`/`flesh` (Passa) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "........V.......",
+   ".......VFV......",
+   "......VFDV......",
+   "......VFrFVV....",
+   ".....VFrrDVFV...",
+   "...VVFrrrrFDV...",
+   "..VFVFrrrrDVFV..",
+   "...VFrrrrrrFV...",
+   "...VFrrFrrrDV...",
+   "..VFrrFFFrrDV...",
+   "..VFrrFbFFrrFV..",
+   "..VFrrFbbFrrDV..",
+   "...VFrrFFrrDV...",
+   "....VFDDDDDV....",
+   ".....VVVVVV.....",
+   "................"
+  ]
+ ]
+}

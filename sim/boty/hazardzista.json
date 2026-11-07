@@ -1,0 +1,100 @@
+{
+  "_note": "M8 · hazardzista (bots.md): wszystko do Próby (jak proba), Stół: Słój Krwi i Cewka Losu; Czarna Koperta zawsze, gdy piasek ≥ cena + black_reserve_s (60 s), Czerwona/Szara za Krew ×1,5, podpisuje każdy Drobny Druk (do 3 pieczęci), REROLL po złej karcie, Ręka od razu. Gałąź Hazardu na Drzewie Blizn najpierw. ROBOCZE – strojenie M13.",
+  "route": {
+    "default": [
+      "trial"
+    ]
+  },
+  "build_list": [
+    "key_chest"
+  ],
+  "reserve_sand_s": 30,
+  "build_before_s": 600,
+  "fallback_after_s": 0,
+  "sin_match_bonus": 0,
+  "allow_nothing": true,
+  "perk_priority": [
+    "sand_reserve",
+    "cheap_envelopes",
+    "deeper_pockets",
+    "free_reroll",
+    "wax_seal",
+    "longer_queue",
+    "slow_grains",
+    "borrowed_minute",
+    "turned_glass",
+    "fifth_slot",
+    "deep_reserve",
+    "ripe_sinners",
+    "richer_damned",
+    "open_door"
+  ],
+  "perk_priority_note": "M3 (Q-061, Q-064) · kolejność zakupów na Drzewie Blizn po każdym życiu (BotBase.buy_perks: za mało Blizn → oszczędza na następny z listy; zablokowany/wyryty → pomija). Projektant (Q-064) + wymagania (quartz_seed przed clockwork_heart, gałąź Hazardu przed turned_glass). Perki waiting_for_effect na liście tylko jako droga do wyższych węzłów albo styl (duszny: Pomocnicy, proba: Hazard). Strojenie od M13.",
+  "schematics": {
+    "buy": [
+      "blood_jar",
+      "coil_of_fate",
+      "clock_collar"
+    ],
+    "build": [
+      "blood_jar",
+      "coil_of_fate"
+    ],
+    "offer": [
+      "trial",
+      "verdict",
+      "penance"
+    ],
+    "make_room": true,
+    "build_reserve_sand_s": 30,
+    "buy_reserve_sand_s": 30,
+    "crystals": [
+      "quartz",
+      "garnet"
+    ]
+  },
+  "schematics_note": "M5 · polityka Stołu (BotBase.schematic_step + bot_strategy.schematic_policy): buy = kolejność schematów (z buy_reserve_sand_s 30 s = próg alarmu – zostaje piasek po zapłacie), build = sztuki tier II/III, offer = kolejność rodzin z oferty (pusta = odmowa), make_room = rozbiórka tier I pod Serię. Ekonomia: Złomowisko dopiero przy 10 ofiarach rodziny (scrapyard_at_victims). ROBOCZE – Analityk, strojenie M13.",
+  "economy": {
+    "scrapyard_at_victims": 10,
+    "discount_below_sand_s": 60,
+    "discount_blood_mult": 2,
+    "ransom": true,
+    "insert": [
+      "quartz",
+      "garnet",
+      "onyx",
+      "opal"
+    ],
+    "keys": [
+      "workshop",
+      "slot",
+      "chapel"
+    ]
+  },
+  "helpers": {},
+  "helpers_note": "M6 · polityka Ocalonych i pomocników (BotBase.helper_step + bot_strategy): survivor = kolejność opcji dla karty/Progu (recruit:<klasa> tylko przy wolnej Maszynie tej klasy), hire = najem na Ladzie (waluta ≥ cena × hire_mult), seats_mult/cauldrons_mult = zakup miejsca Chóru/kotła (Dusze ≥ cena × mult), leave = co zostawić pomocnikom (none/fetch/all). ROBOCZE – Analityk, strojenie M13. Proba (bot kontrolny): pusta polityka – Ocaleni idą sami (Chór → Alembik → Próg po 15 s).",
+  "trophies": {},
+  "trophies_note": "M7 · polityka Trofeów, Haków, Różańca i Zsypu (BotBase.trophy_step + bot_strategy.trophy_step – klucze w tools/sim/bots.md): hang (wieszaj/pal), hook_mult (Hak, gdy Krew ≥ cena × mult), crowd_mult + crowd_min_helpers (Tłum), sieve_mult (Sito), rosary_class. route.special = trasa Szczególnych (rare_policy). ROBOCZE – Analityk, strojenie M13. Proba (bot kontrolny): pusta polityka – Trofea płoną same przy pełnej tacy; Szczególni → route.default (Próba).",
+  "envelopes": {
+    "buy": [
+      [
+        "black",
+        0.0
+      ],
+      [
+        "red",
+        1.5
+      ],
+      [
+        "grey",
+        1.5
+      ]
+    ],
+    "free": "red",
+    "fine_print_max_seals": 3,
+    "play_hand": true,
+    "reroll": "after_bad",
+    "black_reserve_s": 60
+  },
+  "envelopes_note": "M8 · polityka Kopert (BotBase.envelope_step + bot_strategy._session_step/envelope_policy – klucze w tools/sim/bots.md): buy = [[id, mult]] kolejno (Krew/Dusze ≥ cena × mult; Czarna – piasek ≥ cena + black_reserve_s), free = darmowa z Talii, fine_print_max_seals = SIGN przy ≤ pieczęciach, play_hand = zagraj Rękę od razu, reroll = after_bad | before | \"\" (D110). ROBOCZE – Analityk, strojenie M13."
+}

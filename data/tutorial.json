@@ -441,6 +441,101 @@
       "event": "years_changed",
       "delay_s": 1,
       "milestone": "M7"
+    },
+    {
+      "flag": "FIRST_ENVELOPE_OPEN",
+      "key": "TUT_FIRST_ENVELOPE_OPEN",
+      "event": "envelope_torn",
+      "delay_s": 0,
+      "milestone": "M8"
+    },
+    {
+      "flag": "FIRST_BAD_CARD",
+      "key": "TUT_FIRST_BAD_CARD",
+      "event": "card_revealed",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "is_bad": true
+      }
+    },
+    {
+      "flag": "FIRST_HAND_CARD",
+      "key": "TUT_FIRST_HAND_CARD",
+      "event": "card_to_hand",
+      "delay_s": 0,
+      "milestone": "M8"
+    },
+    {
+      "flag": "FIRST_PLAY_CARD",
+      "key": "TUT_FIRST_PLAY_CARD",
+      "event": "card_played",
+      "delay_s": 0,
+      "milestone": "M8"
+    },
+    {
+      "flag": "FIRST_ASH",
+      "key": "TUT_FIRST_ASH",
+      "event": "envelope_torn",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "envelope": "ash"
+      }
+    },
+    {
+      "flag": "FIRST_BLACK",
+      "key": "TUT_FIRST_BLACK",
+      "event": "envelope_torn",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "envelope": "black"
+      }
+    },
+    {
+      "flag": "FIRST_FINE_PRINT",
+      "key": "TUT_FIRST_FINE_PRINT",
+      "event": "fine_print_offered",
+      "delay_s": 0,
+      "milestone": "M8"
+    },
+    {
+      "flag": "FIRST_HAND_FULL",
+      "key": "TUT_FIRST_HAND_FULL",
+      "event": "hand_full",
+      "delay_s": 0,
+      "milestone": "M8"
+    },
+    {
+      "flag": "FIRST_KEY_CARD",
+      "key": "TUT_FIRST_KEY_CARD",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "kind": "key"
+      }
+    },
+    {
+      "flag": "FIRST_BLESSING",
+      "key": "TUT_FIRST_BLESSING",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "timing": "life"
+      }
+    },
+    {
+      "flag": "FIRST_RARITY_7",
+      "key": "TUT_FIRST_RARITY_7",
+      "event": "card_revealed",
+      "delay_s": 1,
+      "milestone": "M8",
+      "match": {
+        "rarity": 7
+      }
     }
   ]
 }

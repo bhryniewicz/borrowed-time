@@ -1,0 +1,34 @@
+{
+ "id": "chip_candour",
+ "out": "assets/sprites/cards/chip_candour.png",
+ "note": "CANDOUR – kaptur Spowiednika z oczami `grace` (rekrutacja taniej) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "G": "grace",
+  "V": "void",
+  "a": "ash-light",
+  "g": "grace-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   ".....VaaaaV.....",
+   "....VaAAAAaV....",
+   "...VaAAAAAAaV...",
+   "..VaAAVVVVAAaV..",
+   "..VaAVVVVVVAvV..",
+   "..VaAVGVVGVAvV..",
+   "..VaAVgVVgVAvV..",
+   "..VaAAVVVVAAvV..",
+   "..VaAAVVVVAAvV..",
+   "..VaAAAAAAAAvV..",
+   ".VaAAAAAAAAAAaV.",
+   ".VavvvvvvvvvvvV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

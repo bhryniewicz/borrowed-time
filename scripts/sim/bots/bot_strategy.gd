@@ -406,3 +406,29 @@ func economy_step() -> void:
 				if String(a["params"].get("part", "")) == String(part):
 					decide(a)
 					return
+
+
+## M8 (D110): `envelopes.reroll` profilu – kiedy bot używa REROLL (Free Reroll, 1 na życie):
+## "after_bad" (BotBase: odsłoń wszystko, przelosuj, gdy jest zła karta – reroll_context after_reveal),
+## "before" (przelosuj od razu po rozerwaniu, zanim cokolwiek odsłonięte – before_reveal; wariant reguły
+## „reroll tylko przed odsłonięciem”, A/B D110), "" = nigdy. Reszta stołu – BotBase._session_step.
+func _session_step(pol: Dictionary) -> bool:
+	var sess: Dictionary = (state().get("envelopes", {}) as Dictionary).get("session", {})
+	if sess.is_empty():
+		return false
+	if str(pol.get("reroll", "")) == "before" and str(sess.get("state", "")) == "reveal" \
+			and not bool(sess.get("rerolled", false)) and bool(sess.get("can_reroll", false)):
+		var acts := legal_of(&"reroll_envelope")
+		if not acts.is_empty():
+			decide(acts[0])
+			return true
+	return super(pol)
+
+
+## M8: `params.envelopes_patch` – klucze nakładane na politykę `envelopes` (profil albo DEFAULT_ENVELOPES BotBase).
+func envelope_policy() -> Dictionary:
+	var pol: Dictionary = super()
+	if params.get("envelopes_patch", null) is Dictionary:
+		pol = pol.duplicate()
+		pol.merge(params["envelopes_patch"], true)
+	return pol

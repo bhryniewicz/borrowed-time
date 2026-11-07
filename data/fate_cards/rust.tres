@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rust"
+name_key = "CARD_RUST_NAME"
+desc_key = "CARD_RUST_DESC"
+desc_args = {"pct": ["@effects.0.value", "over_pct"], "s": ["@effects.0.duration_s", "mmss"]}
+kind = &"curse"
+rarity = 2
+timing = &"instant"
+is_bad = true
+pool_tags = Array[StringName]([&"grey", &"red", &"fine_print"])
+effects = Array[Dictionary]([{"type": "machine_speed_timed", "value": "cards.rust_mult", "duration_s": "cards.rust_s"}])
+clause_ok = false
+chip_icon = &"chip_slow_machines"
+art_id = &"card_art_rust"
+note = "ROBOCZE · D107 wariant (nowa karta M8) · luka: złe rz. 2 (Szara, Czerwona, Drobny Druk) · liczby: balance.json cards.* (Q-158, D83)"

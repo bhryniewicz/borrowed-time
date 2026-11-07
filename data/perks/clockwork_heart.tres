@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"clockwork_heart"
 name_key = "PERK_CLOCKWORK_HEART_NAME"
 desc_key = "PERK_CLOCKWORK_HEART_DESC"
+desc_args = {"s": ["@effects.0.effect.value", "mmss"]}
 branch = &"junction"
 tier = 0
 base_cost = 28

@@ -1,0 +1,32 @@
+{
+ "id": "chip_remembers",
+ "out": "assets/sprites/cards/chip_remembers.png",
+ "note": "DEMON REMEMBERS – oko demona, tęczówka `scab` (Demon Pamięta) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   ".....VVVVVV.....",
+   "...VVBBBBBBVV...",
+   "..VBBBbDDbBBBV..",
+   ".VBBbDDVVDDbBbV.",
+   "VBBbDDVVVVDDbbbV",
+   ".VBbDDVVVVDDbbV.",
+   "..VbbDDVVDDbbV..",
+   "...VVbbDDbbVV...",
+   ".....VVVVVV.....",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

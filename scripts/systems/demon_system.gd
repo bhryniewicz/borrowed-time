@@ -2,6 +2,10 @@
 # pierwszenstwo (wypiera biezacy dialog, ktory wraca na poczatek kolejki); dwoch ofert naraz nie ma (druga czeka).
 # Dialogi licza ttl takze w pauzie (AC M1: pauza nie zatrzymuje dymka); oferty w pauzie stoja (mechaniki/01 §2.2).
 # Instancja: Run.demon. Kolejka przechodzi na kolejne zycie (carry_over), np. FIRST_DEATH -> „Again. Life n.”.
+# M8: oferty z typem (action.type: schematic – domyslnie, fine_print – Drobny Druk): demon_offer_shown /
+# demon_offer_expired; withdraw_offers(type) zdejmuje tylko oferty danego typu. Komentarze do runu (kamien M8 §7
+# p. 9): co demon.comment_check_s czasu zycia (poza pauza) rzut comment_chance (strumien flavor), najwyzej co
+# comment_every_s, nigdy przy dymku/ofercie; klucz DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<n> wg RunProfile.scales_state().
 class_name DemonSystem
 extends RefCounted
 
@@ -13,6 +17,13 @@ const KIND_TUTORIAL: StringName = &"tutorial"
 var current: Dictionary = {}
 ## Oczekujace dymki (oferty przed dialogami).
 var queue: Array[Dictionary] = []
+const KIND_COMMENT: StringName = &"comment"
+const OFFER_SCHEMATIC: StringName = &"schematic"
+const FLAVOR: StringName = &"flavor"
+## M8: komentarze – nastepne sprawdzenie i ostatni komentarz (ticki czasu zycia), liczba komentarzy w zyciu.
+var next_check_tick: int = 0
+var last_comment_tick: int = -1
+var comments: int = 0
 
 
 func _init(carried: Array = []) -> void:
@@ -62,6 +73,7 @@ func dismiss() -> bool:
 
 
 func tick(_ticks: int = 1) -> void:
+	_maybe_comment()
 	if current.is_empty():
 		_show_next()
 		return
@@ -69,19 +81,61 @@ func tick(_ticks: int = 1) -> void:
 		return
 	current["left_ticks"] = int(current["left_ticks"]) - 1
 	if int(current["left_ticks"]) <= 0:
+		if current["kind"] == KIND_OFFER:
+			EventBus.emit(&"demon_offer_expired", {"type": String(offer_type(current)), "key": current["key"]})
 		_end_current(&"expired")
 		_show_next()
 
 
 ## M5: zdejmuje oferty (biezaca konczy sie powodem withdrawn, kolejkowane znikaja) – oferta schematu
 ## zamknieta (wybor, odmowa, czas).
-func withdraw_offers() -> void:
+## M8: type != "" – tylko oferty tego typu (fine_print / schematic).
+func withdraw_offers(type: StringName = &"") -> void:
 	for i in range(queue.size() - 1, -1, -1):
-		if queue[i]["kind"] == KIND_OFFER:
+		if queue[i]["kind"] == KIND_OFFER and (type == &"" or offer_type(queue[i]) == type):
 			queue.remove_at(i)
-	if not current.is_empty() and current["kind"] == KIND_OFFER:
+	if not current.is_empty() and current["kind"] == KIND_OFFER and (type == &"" or offer_type(current) == type):
 		_end_current(&"withdrawn")
 		_show_next()
+
+
+## Typ oferty dymka (action.type; brak = schematic).
+static func offer_type(entry: Dictionary) -> StringName:
+	var a: Variant = entry.get("action", {})
+	var t := str((a as Dictionary).get("type", "")) if a is Dictionary else ""
+	return StringName(t) if t != "" else OFFER_SCHEMATIC
+
+
+## M8: komentarz do runu – tylko poza pauza, bez dymka i oferty, z odstepem comment_every_s (czas zycia).
+func _maybe_comment() -> void:
+	if Hourglass.is_paused() or not Run.is_alive:
+		return
+	var now := Run.life_time_ticks
+	var check := DB.balance.s_to_ticks(float(DB.balance.get_value("demon.comment_check_s", 0.0)))
+	if check <= 0:
+		return
+	if next_check_tick <= 0:
+		next_check_tick = check
+	if now < next_check_tick:
+		return
+	next_check_tick = now + check
+	if not current.is_empty() or not queue.is_empty():
+		return
+	var every := DB.balance.s_to_ticks(float(DB.balance.get_value("demon.comment_every_s", 0.0)))
+	if last_comment_tick >= 0 and now - last_comment_tick < every:
+		return
+	if now < every:
+		return
+	if not Rng.roll(FLAVOR, float(DB.balance.get_value("demon.comment_chance", 0.0))):
+		return
+	var scales := String(Run.profile.scales_state()) if Run.profile != null else "even"
+	var lines := maxi(1, int(DB.balance.get_value("demon.comment_lines", 1)))
+	var key := "DEMON_RUN_%s_%d" % [scales.to_upper(), Rng.randi_range(FLAVOR, 1, lines)]
+	last_comment_tick = now
+	comments += 1
+	EventBus.emit(&"demon_comment", {"key": key, "scales": scales, "n": comments,
+		"life_time_s": DB.balance.ticks_to_s(now)})
+	say(KIND_COMMENT, key)
 
 
 ## Czysci biezacy dymek i kolejke bez zdarzen (testy, „pomin samouczek”).
@@ -120,18 +174,32 @@ func hand_over() -> Array:
 	return out
 
 
+## M8 (Q-151): {offer: {type, left_s, ttl_s} | {}, mood, comments} – snapshot run.demon.
+func state_json() -> Dictionary:
+	var offer := {}
+	if not current.is_empty() and current["kind"] == KIND_OFFER:
+		offer = {"type": String(offer_type(current)), "left_s": DB.balance.ticks_to_s(int(current["left_ticks"])),
+			"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"]))}
+	return {"offer": offer, "mood": String(mood()), "comments": comments}
+
+
 ## Biezacy dymek w typach JSON (snapshot, UI).
 func current_json() -> Dictionary:
 	if current.is_empty():
 		return {}
 	return {"kind": String(current["kind"]), "key": current["key"], "args": current["args"],
-		"left_s": DB.balance.ticks_to_s(int(current["left_ticks"]))}
+		"left_s": DB.balance.ticks_to_s(int(current["left_ticks"])),
+		"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"])),
+		"offer_type": String(offer_type(current)) if current["kind"] == KIND_OFFER else ""}
 
 
 func _show_next() -> void:
 	if not current.is_empty() or queue.is_empty():
 		return
 	current = queue.pop_front()
+	if current["kind"] == KIND_OFFER:
+		EventBus.emit(&"demon_offer_shown", {"type": String(offer_type(current)), "key": current["key"],
+			"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"]))})
 	EventBus.emit(&"demon_speech", {
 		"kind": String(current["kind"]), "key": current["key"], "args": current["args"],
 		"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"])), "queued": queue.size(),

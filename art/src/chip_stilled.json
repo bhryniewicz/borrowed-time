@@ -1,0 +1,36 @@
+{
+ "id": "chip_stilled",
+ "out": "assets/sprites/cards/chip_stilled.png",
+ "note": "STILLED GLASS – klepsydra z kłódką (Zatrzymana Klepsydra) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   ".VVVVVVVVVV.....",
+   "VFFFFFFFFFFV....",
+   ".VaaaaaaaaV.....",
+   ".VaFbFFFFAV.....",
+   "..VaFFFFAV......",
+   "...VavvAV..V....",
+   "....VFAV..VaV...",
+   "....VFAV.VaAaV..",
+   "...VavFaVaAVaaV.",
+   "..VavFFvaBBBBBBV",
+   ".VabFFFFFBbbbbfV",
+   ".VaFFFFFFBbVVbfV",
+   "VffffffffBbVbbfV",
+   ".VVVVVVVVBfffffV",
+   ".........VVVVVV."
+  ]
+ ]
+}

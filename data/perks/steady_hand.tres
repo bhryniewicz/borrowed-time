@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"steady_hand"
 name_key = "PERK_STEADY_HAND_NAME"
 desc_key = "PERK_STEADY_HAND_DESC"
+desc_args = {"pct": ["@effects.0.value", "over_pct"]}
 branch = &"helpers"
 tier = 2
 base_cost = 9

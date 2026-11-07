@@ -1,0 +1,33 @@
+{
+ "id": "chip_usury",
+ "out": "assets/sprites/cards/chip_usury.png",
+ "note": "USURY – kropla krwi i strzałka w górę (Lichwa: ceny wyżej) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "...........VV...",
+   "..........VBBV..",
+   ".........VBBbbV.",
+   "........VBBBbbbV",
+   "........VVVBbVVV",
+   "....VV....VBbV..",
+   "...VrrV...VBbV..",
+   "...VrrV...VBbV..",
+   "..VrrrrV..VBbV..",
+   ".VrrrrrDV.VBbV..",
+   ".VrrrrDDV.VBbV..",
+   ".VrrrDDDV.VBbV..",
+   "..VrDDDV..VVVV..",
+   "...VVVV.........",
+   "................"
+  ]
+ ]
+}

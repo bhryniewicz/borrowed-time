@@ -1,0 +1,35 @@
+{
+ "id": "chip_quiet",
+ "out": "assets/sprites/cards/chip_quiet.png",
+ "note": "QUIET SAND – klepsydra (Łaska: piasek wolniej) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "...VVVVVVVVVV...",
+   "..VFFFFFFFFFFV..",
+   "...VaaaaaaaaV...",
+   "...VaFbFFFFAV...",
+   "....VaFFFFAV....",
+   ".....VavvAV.....",
+   "......VFAV......",
+   "......VFAV......",
+   ".....VavFaV.....",
+   "....VavFFvaV....",
+   "...VabFFFFFaV...",
+   "...VaFFFFFFAV...",
+   "..VffffffffffV..",
+   "...VVVVVVVVVV...",
+   "................"
+  ]
+ ]
+}

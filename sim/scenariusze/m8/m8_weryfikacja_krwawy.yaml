@@ -1,0 +1,24 @@
+# M8 · weryfikacja propozycji (jedna zmiana na wariant) na seedach i polityce m8-ev-kopert (krwawy, „życie D7”):
+# Czarna price_base 120 → 60 / 30, Czerwona bad_chance 0,2 → 0,1, Czerwona price_time_s 10 → 5. Baza = warianty
+# czarna, czerwona z 2026-11-05-m8-ev-kopert (te same seedy 11–16 i patch polityki).
+nazwa: m8-weryfikacja-krwawy
+hipoteza: "Tańsza Czarna i Czerwona z mniejszą liczbą złych kart przestają skracać życie (Δ vs bez ≥ −3%)"
+kryterium: "Δ life_length_s vs bez (m8-ev-kopert) ≥ −3% w medianie"
+typ: ab
+warianty:
+  - {_etykieta: czarna-60, envelopes/black.price_base: 60, bot.envelopes_patch: {buy: [[black, 0]], black_reserve_s: 60, free: "", fine_print_max_seals: -1}}
+  - {_etykieta: czarna-30, envelopes/black.price_base: 30, bot.envelopes_patch: {buy: [[black, 0]], black_reserve_s: 60, free: "", fine_print_max_seals: -1}}
+  - {_etykieta: czerwona-zle10, envelopes/red.bad_chance: 0.1, bot.envelopes_patch: {buy: [[red, 2.0]], free: "", fine_print_max_seals: -1}}
+  - {_etykieta: czerwona-piasek5, envelopes/red.price_time_s: 5, bot.envelopes_patch: {buy: [[red, 2.0]], free: "", fine_print_max_seals: -1}}
+nadpisania_stale: {hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_bought, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
+wiersze: [life_length_s, envelope_spent, card_sand_s, curses_applied_n, reroll_bad_avoided, rerolls_n, gamble_death, envelopes_bought_n, blood_total, souls_total]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}

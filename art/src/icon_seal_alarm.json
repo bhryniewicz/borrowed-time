@@ -1,0 +1,32 @@
+{
+ "id": "icon_seal_alarm",
+ "out": "assets/sprites/cards/icon_seal_alarm.png",
+ "note": "pieczęć Drobnego Druku `alarm` 16×16 (licznik pieczęci, D106 – bez rodzaju klątwy) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "R": "alarm",
+  "V": "void",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVV.......",
+   "...VVVRRRVV.V...",
+   "..VRRRRRRRRVRV..",
+   "..VRRBRRRRRRV...",
+   "..VRBBRRRRRrV...",
+   ".VRRRRRRRRRRRV..",
+   ".VRRRRRRRRRRrV..",
+   ".VRRRBRBRBRRrRV.",
+   "..VRRRrRrRrrVV..",
+   "..VRRRRRRRRrV...",
+   "...VRrRRRrrVV...",
+   "..VRVVRrrVVVRV..",
+   "...V..VVRV..V...",
+   "........V.......",
+   "................"
+  ]
+ ]
+}

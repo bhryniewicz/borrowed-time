@@ -33,7 +33,11 @@ func _process(delta: float) -> void:
 
 
 func refresh() -> void:
-	var chips: Array = Run.snapshot().get("chips", []) if Run.is_alive else []
+	render(Run.snapshot().get("chips", []) if Run.is_alive else [])
+
+
+## Rysuje żetony z listy (snapshot `run.chips`: ładunki `charges`, dług `debt_s`, Łaska `blessing` – API §4.6).
+func render(chips: Array) -> void:
 	var sig := JSON.stringify(chips) + String(Settings.blood_mode) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
@@ -47,14 +51,26 @@ func refresh() -> void:
 func _chip(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelChipBad" if str(c.get("kind", "")) == "bad" else &"PanelChipGood")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	var row := UiBits.hbox(6)
-	row.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 1))
+	var row := UiBits.hbox(8)
+	# ikona 16×16 ×2 = 32 px – jak `.bt-chip` systemu designu i makieta ScreenCellar (gap 8)
+	row.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 2))
 	var text := tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	if int(c.get("machine", -1)) >= 0:
 		text += " #%d" % int(c["machine"])
 	row.add_child(UiBits.label(text))
-	if not bool(c.get("permanent", false)):
+	# M8 (kamień §5 `effect_chip`): ładunki `5×`, dług `−2:30 IN 2:59` (ramka `alarm`), Łaska stała (ramka `bone`,
+	# bez licznika). Pola opcjonalne – kontrakt Q-151; bez nich żeton jak w M4.
+	if int(c.get("charges", 0)) > 0:
+		row.add_child(UiBits.label(tr("UI_CHIP_CHARGES_FMT").format({"n": int(c["charges"])}), &"LabelLabel",
+			Pal.BONE_SHADE))
+	elif c.has("debt_s"):
+		row.add_child(UiBits.label(tr("UI_CHIP_DEBT_FMT").format({"amt": "−" + RoomBits.mmss(float(c["debt_s"])),
+			"t": RoomBits.mmss(float(c.get("remaining_s", 0.0)))}), &"LabelLabel", Pal.ALARM))
+		p.add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID_2, 3, Vector4(8, 6, 10, 6), Pal.ALARM))
+	elif not bool(c.get("permanent", false)):
 		row.add_child(UiBits.label(RoomBits.mmss(float(c.get("remaining_s", 0.0))), &"LabelLabel", Pal.BONE_SHADE))
+	elif str(c.get("kind", "")) == "blessing":
+		p.add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID_2, 3, Vector4(8, 6, 10, 6), Pal.BONE))
 	p.add_child(row)
 	p.tooltip_text = text
 	return p

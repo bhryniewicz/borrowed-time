@@ -13,7 +13,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `pol-na-pol` | `balanced` | trzyma proporcję Krew/Dusze w środku, Próba | `family_pref`, `reserve_sand_s` | M2–M5 | **działa** (M2: kod gotowy, bez kontroli w regresji – profil `pol-na-pol.json`: Klatka + Ścieżka, Średni wg Wagi `flex`) |
 | `proba` | `trial` | **bot kontrolny, nie styl gracza**: wszystko do Próby, 1 dodatkowa Skrzynia Kluczy (stres 10 000 rzutów: `bot.build_list` ×3) | `route.default`, `build_list`, `allow_nothing` | M2 | **działa** (`m2/m2_proba_10k`, `m2/m2_rodziny`) |
 | `automation` | `automation` | pomocnicy (Kat/Spowiednik) i samoczynne Maszyny | `helpers.*` (`survivor_policy` = `survivor`, `hire_when` = `hire`/`hire_mult`, `assign_policy` = `assign`/`assign_families`, `leave`), `attention_s` | M6 | **działa** (M6 2026-11-04: `scripts/sim/bots/bot_automation.gd`, profil `automation.json` – trasa i budowy jak pol-na-pol, Ocaleni najpierw na Spowiednika i Kata, najem ×1,5, `leave: all`, gałąź Pomocnicy w `perk_priority`) |
-| `hazardzista` | `gambler` | Próby, Słój Krwi, Cewka Losu, Czarna Koperta, Drobny Druk | `envelope_policy`, `black_threshold_s`, `sign_if_seals_le` | M8 | czeka |
+| `hazardzista` | `gambler` | wszystko do Próby (jak `proba`), Stół: Słój Krwi → Cewka Losu; Czarna Koperta zawsze, gdy piasek ≥ cena + `black_reserve_s` (60 s), potem Czerwona/Szara za Krew ×1,5; podpisuje każdy Drobny Druk (≤ 3 pieczęci); REROLL po złej karcie; gałąź Hazardu najpierw w `perk_priority` | `envelopes` (= `envelope_policy`), `black_reserve_s` (= `black_threshold_s`), `fine_print_max_seals` (= `sign_if_seals_le`) | M8 | **działa** (M8 2026-11-05: `scripts/sim/bots/bot_gambler.gd`, profil `hazardzista.json`) |
 | `chciwy` | `greedy` | odkłada Pieczęć/Okup, wydaje Lata na ryzyko, Ostatnia Szansa | `seal_at_pct`, `shackle_pref`, `tribute_when` | M9 | czeka |
 | `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
 | `nowicjusz` | `novice` | sensownie, ale z opóźnieniem i błędami | `delay_s` 2–6 s, `error_rate` | M12 | czeka |
@@ -116,3 +116,22 @@ Polityka `params.trophies` profilu (BotBase.trophy_step – Mechanik; gdy profil
 (A) = dodatek Analityka w `bot_strategy.gd`. Znalezione 2026-11-04 (M7): profile bez `route.special` **nie kładły Szczególnych** – stali przy pierścieniu do końca życia (krwawy D7 seed 7: 7 Szczególnych, 0 położonych) – naprawione trasą `special` w każdym profilu.
 
 Profile M7 (2026-11-04): **krwawy** Szczególni → Wyrok (Trofeum specjalne), wieszaj, Haki ×2, Tłum ×2 przy ≥ 1 pomocniku, Różaniec → Kat; **duszny** Szczególni → Pokuta (Chór), pal, Sito ×2, Różaniec → Spowiednik; **pol-na-pol** Szczególni → Pokuta, wieszaj, Haki ×3, Tłum ×2 (≥ 1 pomocnik) i Sito ×2; **automation** jak pol-na-pol, Różaniec → Kat; **ostrozny** Szczególni → Pokuta, pal (czas), bez Tłumu/Sita; **proba** Szczególni → Próba (route.default), polityka pusta (kontrolny – Piec sam). Regresje m2–m6 grają z `parametry_bota: {…, trophies: {}}` i `nadpisania_stale` (Piec 0 s: `trophies.burn_sand_s`, `trophies.special.clock_sand_s`, `trophies.special.rosary_fallback_sand_s`) – izolacja od reguły Pieca M7 (dekompozycja: bez Pieca życie = punkt m6 ± 6%); Trofea i Piec mierzy `regresja/m7_trofea`. Wynik M7: polityka Trofeów ma znaczenie tylko z Piecem – przy 20 s Tłum/Próba dają życie do 20:00 (P-044). Po D83 (Piec 5 s, 2026-11-04) izolacja zostaje: bez niej proba (bez polityki, auto-spalanie) +12…+17% życia (m6 życie 1 255 → 294 s, ALARM progu i okna 60 s > 0), reszta ≤ +6% (`sim/wyniki/2026-11-04-m7-bez-izolacji-m5/m6-*`). Q-140 zrobione – bot losowy 0 odrzuceń; `unhang_below_sand_s` daje `trophies.burn_sand_s` × `trophies.unhang_burn_mult`.
+
+## Koperty, Ręka, Drobny Druk od M8 (`envelopes`)
+
+`BotBase.envelope_step()` (Mechanik) – runner woła zaraz po `step()`: domyka otwartą sesję stołu (stół pauzuje grę: odsłania wszystko, w Popielatej bierze najwyższą rzadkość, przy pełnej Ręce pali nową kartę, TAKE), Drobny Druk (SIGN/REFUSE), zagranie Ręki, darmowa z Talii, zakup (najwyżej 1 Koperta na krok). Polityka = pole `envelopes` profilu, a gdy go brak – `DEFAULT_ENVELOPES` (bloody, soulful). Pusta (`{}`) = bez zakupów i bez podpisu (oferta wygasa), stół i tak domykany. Bot widzi tylko snapshot (zakryte karty bez id/rzadkości – D106); zawartość z `envelope_torn.cards` czytają wyłącznie metryki.
+
+| Klucz | Znaczenie (parametr M13 §5) |
+| --- | --- |
+| `buy: [[id, mult], …]` | `envelope_policy` – kolejność zakupu: Krew/Dusze ≥ cena × mult; Czarna (piasek) – piasek ≥ cena + `black_reserve_s` (gra pilnuje marginesu `envelopes.sand_margin_s`) |
+| `black_reserve_s` | `black_threshold_s` – ile piasku ma zostać po Czarnej |
+| `free` | darmowa Koperta z Talii (`grey`/`red`; `""` = nie bierze) |
+| `fine_print_max_seals` | `sign_if_seals_le` – SIGN, gdy pieczęci ≤ próg (0 = tylko bez pieczęci, −1 = zawsze REFUSE, 3 = zawsze SIGN) |
+| `play_hand` | zagraj karty z Ręki od razu (kamień §7 p. 11 ROBOCZE) |
+| `reroll` | `after_bad` (BotBase: przelosuj po odsłonięciu, gdy jest zła karta), `before` (A: przelosuj w ciemno zaraz po rozerwaniu – wariant reguły D110), `""` – nigdy |
+| `envelopes_patch` (poziom profilu, A) | klucze nakładane na `envelopes` (sweep jednego klucza dla każdego bota, np. `bot.envelopes_patch: {reroll: before}`) |
+
+(A) = dodatek Analityka w `bot_strategy.gd` (`_session_step`, `envelope_policy`).
+
+Profile M8 (2026-11-05): **krwawy** Czerwona ×2 → Szara ×2, Talia → Czerwona; **duszny** Popielata ×1,5 → Szara ×3, Talia → Szara; **pol-na-pol** Szara ×2 → Popielata ×2 → Czerwona ×3; **automation** Szara ×2 → Popielata ×2; **proba** jak krwawy; **ostrozny** tylko Szara ×3, Drobny Druk tylko bez pieczęci (0); **hazardzista** Czarna (rezerwa 60 s) → Czerwona ×1,5 → Szara ×1,5, każdy Drobny Druk. Wszyscy (poza ostrożnym i hazardzistą) podpisują Drobny Druk z 1 pieczęcią, grają Rękę od razu, REROLL `after_bad`. Regresje m2–m7 grają z `parametry_bota: {…, envelopes: {}}` – izolacja od Kopert (wpływ mierzy `m8/m8_ab_d7`, `m8/m8_ab_l1`: te same seedy, profil vs `envelopes: {}`).
+

@@ -10,19 +10,19 @@ Trofeum zostaje po śmierci w Próbie i w Wyroku tier II+ (`+1 TROPHY` nad Maszy
 
 | kind | EN / PL (nazwa) | Skąd | Spalenie (tekst EN) | Liczba (ścieżka) | Haki |
 | --- | --- | --- | --- | --- | --- |
-| `common` | KEEPSAKE / PAMIĄTKA | zwykła ofiara | `+{sand} sand (kill limit)` | `trophies.burn_sand_s` 0:20 | tak |
-| `clock` | THE WATCH / ZEGAR | Zegarmistrz | `+{sand} sand (kill limit)` | `trophies.special.clock_sand_s` 0:30 | tak |
+| `common` | KEEPSAKE / PAMIĄTKA | zwykła ofiara | `+{sand} sand (kill limit)` | `trophies.burn_sand_s` 0:10 (D101) | tak |
+| `clock` | THE WATCH / ZEGAR | Zegarmistrz | `+{sand} sand (kill limit)` | `trophies.special.clock_sand_s` 0:15 (D101) | tak |
 | `hammer` | THE HAMMER / MŁOT | Kowal | `+{scrap} Scrap` | `trophies.special.hammer_scrap` 15 | tak |
 | `purse` | THE PURSE / SAKIEWKA | Lichwiarz | `+{blood} Blood` | `trophies.special.purse_blood` 100 | tak |
 | `deck` | THE DECK / TALIA | Hazardzista | `Free Envelope ×{n}` | `trophies.special.deck_envelopes` 1 (licznik, użycie M8) | tak |
 | `rosary` | THE ROSARY / RÓŻANIEC | Kapłan | `A Choir singer becomes your helper for free; empty Choir: +{sand} sand` | `rosary_helpers` 1, `rosary_fallback_sand_s` 0:20 | tak |
 | `marked_hourglass` | MARKED GLASS / KLEPSYDRA NAZNACZONEGO | Naznaczony, Wyrok II+ (zamiast zwykłego) | `+{years} Years; it cannot be hung` | `trophies.special.marked_years` 2 | nie |
 
-Teksty efektów są **krótkie i bez czasownika** („+0:30 sand”), bo UI Hakowni stawia je w wierszu `BURN` panelu `BURN OR HANG?` i w linii karty (`… · HANG +5%`). Prośba do Grafika (Q-137 a): linia karty specjalnego Trofeum z prefiksem `BURN` jak przy zwykłym (`BURN +0:30 sand · HANG +5%`).
+Teksty efektów są **krótkie i bez czasownika** („+0:15 sand”), bo UI Hakowni stawia je w wierszu `BURN` panelu `BURN OR HANG?` i w linii karty (`… · HANG +5%`). Prośba do Grafika (Q-137 a): linia karty specjalnego Trofeum z prefiksem `BURN` jak przy zwykłym (`BURN +0:15 sand · HANG +5%`).
 
 Nazwy: Klepsydra Naznaczonego ma EN `MARKED GLASS` (jak `UI_GLASS_NO_HANG`), PL `KLEPSYDRA NAZNACZONEGO` – samo „THE HOURGLASS / KLEPSYDRA” myliło się z Klepsydrą gracza (HUD). Zwykłe Trofeum ma jedną nazwę `KEEPSAKE` niezależnie od wyglądu (ząb / maska / kosmyk – `art_by_look`).
 
-Piasek z Pieca (zwykłe Trofeum 0:20, Zegar 0:30) liczy się do limitu zabójstw C3 (P-050 A, D83, ROBOCZE): wchodzi tylko reszta limitu, przy wyczerpanym 0 – dopisek `(kill limit)` / `(limit zabójstw)` w tekście, a `{sand}` podaje piasek po limicie (`burn_preview.sand_s`); fallback Różańca jest poza limitem.
+Piasek z Pieca (zwykłe Trofeum **+0:10**, Zegar **+0:15** – D101, było 0:20 / 0:30 w P-050) liczy się do limitu zabójstw C3 (P-050 A, D101, ROBOCZE): wchodzi tylko reszta limitu, przy wyczerpanym 0 – dopisek `(kill limit)` / `(limit zabójstw)` w tekście, a `{sand}` podaje piasek po limicie (`burn_preview.sand_s`); fallback Różańca jest poza limitem.
 
 Blizna ze spalenia specjalnego Trofeum (D6b, 50%, także przy auto-spaleniu) – nie jest w tekście Trofeum (to szansa meta, pokazuje ją `+1` nad Piecem po fakcie; ROBOCZE, Q-136 (8)).
 
@@ -30,19 +30,19 @@ Blizna ze spalenia specjalnego Trofeum (D6b, 50%, także przy auto-spaleniu) –
 
 | | HANG (Hak) | BURN (Piec) |
 | --- | --- | --- |
-| Co daje | +5% Krwi z każdego zabójstwa **do końca życia** (`hook_bonus_each`, addytywnie z Passą, Katem, Grzechem, Granatem, Kołowrotem) | +0:20 piasku **teraz**, ale w limicie zabójstw C3 (P-050 A) |
+| Co daje | +5% Krwi z każdego zabójstwa **do końca życia** (`hook_bonus_each`, addytywnie z Passą, Katem, Grzechem, Granatem, Kołowrotem) | +0:10 piasku **teraz** (Zegar +0:15), ale w limicie zabójstw C3 (D101) |
 | Warunek | wolny Hak (start 2, dokupienie 50/100/150 Krwi do 5) | zawsze |
 | Waluta | Krew (ścieżka krwawa) | czas (obie ścieżki) |
 
-Przelicznik na Krew: Rabat na Ladzie sprzedaje +0:15 za 10% Krwi (min. 25), więc +0:20 ≈ **33+ Krwi** (więcej, gdy gracz jest bogaty). Hak zwraca tyle, gdy po powieszeniu przejdzie przez Maszyny ≈ **660 Krwi z zabójstw** (5% × 660 = 33). Przy krwawym tempie ~100–200 Krwi/min (środek życia, ×1,25 co 5 min) to **3–7 minut**.
+Przelicznik na Krew: Rabat na Ladzie sprzedaje +0:15 za 10% Krwi (min. 25), więc +0:10 ≈ **17+ Krwi** (więcej, gdy gracz jest bogaty). Hak zwraca tyle, gdy po powieszeniu przejdzie przez Maszyny ≈ **330 Krwi z zabójstw** (5% × 330 ≈ 17). Przy krwawym tempie ~100–200 Krwi/min (środek życia, ×1,25 co 5 min) to **2–4 minuty** – po D101 HANG wygrywa wcześniej niż przy starym 0:20.
 
 **Hipoteza H-M7-1:** wybór jest realny, jeśli zależy od sytuacji, a nie od stylu:
-1. **Wcześnie (min 0–8, krwawy, wolny Hak) → HANG** opłaca się, bo do końca życia zostaje > 7 min.
+1. **Wcześnie (min 0–8, krwawy, wolny Hak) → HANG** opłaca się, bo do końca życia zostaje > 4 min.
 2. **Mało piasku (< 0:30, alarm) albo Haki pełne → BURN**; Klepsydra Naznaczonego – zawsze BURN.
 3. **Duszny run → prawie zawsze BURN** (Pokuta nie daje Krwi z zabójstw; Trofeów ma mniej – śmierci tylko w Próbach). To akceptowalne: Haki to dźwignia krwawa, Sito dźwignia duszna (obie ścieżki per warstwa).
 4. **Dokupienie Haka** (50/100/150) zwraca się po 1000 / 2000 / 3000 Krwi z zabójstw – trzeci i czwarty Hak opłacalne tylko w długim krwawym życiu.
 
-**Kryterium „realny wybór”** (do sprawdzenia przez Analityka, A2): w scenariuszu `m7_trofea` boty z polityką (a) zawsze HANG gdy wolny Hak, (b) zawsze BURN, (c) „HANG do min 8 i powyżej 0:30, potem BURN” – (c) nie gorsza od (a) i (b) o więcej niż ~5% długości życia, a (a) i (b) różnią się między sobą o < 10%; żadna akcja > 80% decyzji u bota mieszanego (alarm „dominacja wyboru”). Jeśli BURN wygrywa wszędzie – dźwignia `trophies.hook_bonus` 0,05 → 0,10 (A/B z briefu); jeśli HANG wygrywa wszędzie – `burn_sand_s` 20 → 25 albo droższe Haki. Metryki: `trophy_hung` vs `trophy_burnt {auto}`, `hooks_bonus_pct` w `victim_died`, minuta decyzji, piasek w chwili decyzji.
+**Kryterium „realny wybór”** (do sprawdzenia przez Analityka, A2): w scenariuszu `m7_trofea` boty z polityką (a) zawsze HANG gdy wolny Hak, (b) zawsze BURN, (c) „HANG do min 8 i powyżej 0:30, potem BURN” – (c) nie gorsza od (a) i (b) o więcej niż ~5% długości życia, a (a) i (b) różnią się między sobą o < 10%; żadna akcja > 80% decyzji u bota mieszanego (alarm „dominacja wyboru”). Jeśli BURN wygrywa wszędzie – dźwignia `trophies.hook_bonus` 0,05 → 0,10 (A/B z briefu); jeśli HANG wygrywa wszędzie – `burn_sand_s` 10 → 15 (D101: limit C3) albo droższe Haki. Metryki: `trophy_hung` vs `trophy_burnt {auto}`, `hooks_bonus_pct` w `victim_died`, minuta decyzji, piasek w chwili decyzji.
 
 ## 3. Szczególni (`data/victims/special_*.tres`, `data/choir_specials.json`)
 
@@ -50,7 +50,7 @@ Rzadcy: ok. 5% ofiar (`victims.rare_pct_base`; Niewinny 60%, każdy Szczególny 
 
 | id | EN / PL | Trofeum (zabity) | W Chórze (ocalony) – tekst EN | Liczby (`choir_specials.json`) | Ścieżka |
 | --- | --- | --- | --- | --- | --- |
-| `clockmaker` | CLOCKMAKER / ZEGARMISTRZ | THE WATCH +0:30 | Sings for time, not Souls: +{sand} sand every {every}. | +0:05 / 1:00 | czas |
+| `clockmaker` | CLOCKMAKER / ZEGARMISTRZ | THE WATCH +0:15 | Sings for time, not Souls: +{sand} sand every {every}. | +0:05 / 1:00 | czas |
 | `smith` | SMITH / KOWAL | THE HAMMER 15 Złomu | Hammers instead of singing: +{scrap} Scrap every {every}. | 5 / 2:00 | Złom |
 | `usurer` | USURER / LICHWIARZ | THE PURSE 100 Krwi | Counts your Souls: +{pct}% of them every {every}, at most {cap} Souls. | 5% / 1:00, max 25 (w dół do 5) | Dusze |
 | `gambler` | GAMBLER / HAZARDZISTA | THE DECK darmowa Koperta | Whispers to the coin: +{pts} pts survival in every Trial, cap {cap}%. | +5 pkt, cap `trial_survive_cap` | hazard |

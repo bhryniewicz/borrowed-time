@@ -1,0 +1,33 @@
+{
+ "id": "chip_luck",
+ "out": "assets/sprites/cards/chip_luck.png",
+ "note": "STROKE OF LUCK – kość `bone` z oczkami `void-2` (+pkt Próby) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "...VVVVVVVVVV...",
+   "..VBBBBBBBBBBV..",
+   "..VBbbbbbbbbFV..",
+   "..VBbvvbbvvbFV..",
+   "..VBbvvbbvvbFV..",
+   "..VBbbbvvbbbFV..",
+   "..VBbbbvvbbbFV..",
+   "..VBbvvbbvvbFV..",
+   "..VBbvvbbvvbFV..",
+   "..VBbbbbbbbbFV..",
+   "..VBFFFFFFFFFV..",
+   "...VVVVVVVVVV...",
+   "................",
+   "................"
+  ]
+ ]
+}

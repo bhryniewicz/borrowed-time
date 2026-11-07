@@ -551,8 +551,10 @@ def scenario_checks(sc, life_rows):
         groups = {}
         for r in life_rows:
             if match(r, k):
-                gk = (r["variant"], "+".join(k["bot"]) if isinstance(k.get("bot"), list) else (k.get("bot") or "wszystkie")) \
-                    if k.get("grupuj") == "wariant" else (r["variant"], r["bot"])
+                botlab = "+".join(k["bot"]) if isinstance(k.get("bot"), list) else (k.get("bot") or "wszystkie")
+                # M8: `grupuj: wszystko` – jedna pula na cały scenariusz (próg „% żyć” przy małym n na wariant)
+                gk = ("wszystkie warianty", botlab) if k.get("grupuj") == "wszystko" else \
+                    (r["variant"], botlab) if k.get("grupuj") == "wariant" else (r["variant"], r["bot"])
                 groups.setdefault(gk, []).append(r)
         if not groups:
             alarms.append("PULA %s: brak danych" % k.get("nazwa", "?"))
@@ -727,6 +729,27 @@ def main(argv=None):
     alarms += sc_alarms
     notes += sc_notes
     wanted = expand_wanted(wanted, aggs)
+    # M8: `sumy: [metryka, …]` – Σ kolumn metryki (także słownikowych `metryka.klucz`) na grupę wariant × postać × bot
+    # (stres 10 000 Kopert: rozkład vs wagi, martwe karty – wynik.json bez dzienników, D76)
+    sums = {}
+    for m in sc.get("sumy") or []:
+        for r in life_rows:
+            g = "%s | %s | %s" % (r["variant"], r["character"], r["bot"])
+            for col, v in r.items():
+                if (col == m or col.startswith(m + ".")) and isinstance(v, (int, float)):
+                    sums.setdefault(g, {})
+                    sums[g][col] = sums[g].get(col, 0.0) + float(v)
+    # M8: `wiersze: [metryka, …]` – wartości per życie (wariant, bot, seed, życie) w wynik.json – pary A/B na tych samych
+    # seedach bez dane.csv (D76: zostają tylko scenariusz, wynik, podsumowanie)
+    rows_out = []
+    if sc.get("wiersze"):
+        for r in life_rows:
+            row = {k: r.get(k) for k in ("variant", "bot", "seed", "life")}
+            for m in sc["wiersze"]:
+                for col, v in r.items():
+                    if col == m or col.startswith(m + "."):
+                        row[col] = v
+            rows_out.append(row)
     for r in life_rows:
         r.pop("_ov", None)
     if data_hashes() != hashes_before:
@@ -741,7 +764,7 @@ def main(argv=None):
              "dirty": fp["dirty"], "przebiegi": len(runs), "procesy": jobs,
              "czas_s": round(elapsed, 2), "seedy": sorted({r["seed"] for r in runs}),
              "wall_s_sesja": metrics.aggregate([r["wall_s"] for r in sess_rows]),  # wydajność bez sesje.csv
-             "agregaty": aggs, "kontrole": checks, "kontrole_scenariusza": sc_info,
+             "agregaty": aggs, "sumy": sums, "wiersze": rows_out, "kontrole": checks, "kontrole_scenariusza": sc_info,
              "alarmy": alarms, "uwagi": notes,
              "werdykt": "PRZECHODZI" if not alarms else "ALARM"}
     with open(os.path.join(out_dir, "wynik.json"), "w", encoding="utf-8") as fh:

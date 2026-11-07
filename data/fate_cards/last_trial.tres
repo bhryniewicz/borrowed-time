@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"last_trial"
+name_key = "CARD_LAST_TRIAL_NAME"
+desc_key = "CARD_LAST_TRIAL_DESC"
+desc_args = {"m": ["@effects.1.value", "mult"]}
+kind = &"pact"
+rarity = 5
+timing = &"hand"
+is_bad = false
+pool_tags = Array[StringName]([&"red"])
+effects = Array[Dictionary]([{"type": "set", "stat": "trial_fixed_chance", "value": 0, "charges": 1, "on": "trial"}, {"type": "next_n_loot_mult", "n": 1, "value": "cards.last_trial_mult", "family": "trial", "currency": "blood"}])
+clause_ok = false
+art_id = &"card_art_last_trial"
+note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · liczby: balance.json cards.*"

@@ -1,0 +1,32 @@
+{
+ "id": "chip_thin_loot",
+ "out": "assets/sprites/cards/chip_thin_loot.png",
+ "note": "THIN LOOT – kropla krwi do połowy pusta (Bladzi Grzesznicy, Wykrwawienie) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   ".......VV.......",
+   "......VvvV......",
+   "......VvvV......",
+   ".....VvvvvV.....",
+   ".....VvvvvV.....",
+   "....VvvvvvvV....",
+   "....VvvvvvvV....",
+   "...VrrrrrrrrV...",
+   "...VrrrrrrrDV...",
+   "...VrrrrrrDDV...",
+   "...VrrrrrDDDV...",
+   "....VrrrDDDV....",
+   ".....VDDDDV.....",
+   "......VVVV......",
+   "................"
+  ]
+ ]
+}

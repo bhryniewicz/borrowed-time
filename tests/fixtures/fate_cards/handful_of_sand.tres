@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"handful_of_sand"
+name_key = "CARD_HANDFUL_OF_SAND_NAME"
+desc_key = "CARD_HANDFUL_OF_SAND_DESC"
+kind = &"time"
+rarity = 2
+timing = &"instant"
+is_bad = false
+pool_tags = Array[StringName]([&"grey", &"red", &"fine_print"])
+effects = Array[Dictionary]([{"type": "add_sand_instant", "value": "cards.handful_s"}])
+clause_ok = false
+note = "fixture testow M8 (mechaniki/10 §2.9–2.10) – nie dane gry"

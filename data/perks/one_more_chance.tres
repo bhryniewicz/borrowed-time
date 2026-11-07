@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"one_more_chance"
 name_key = "PERK_ONE_MORE_CHANCE_NAME"
 desc_key = "PERK_ONE_MORE_CHANCE_DESC"
+desc_args = {"y": ["counter.last_chance_years", "int"], "n": ["@effects.0.value", "int"]}
 branch = &"capstone"
 tier = 0
 base_cost = 80

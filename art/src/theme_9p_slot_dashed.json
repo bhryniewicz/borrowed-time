@@ -1,0 +1,25 @@
+{
+ "id": "theme_9p_slot_dashed",
+ "out": "assets/theme/9p_slot_dashed.png",
+ "note": "pusty slot Ręki – 3 px dashed `panel` (makieta .eo-hand div.empty) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "AAAAAA...AAA",
+   "AAAAAA...AAA",
+   "AAAAAA...AAA",
+   "AAA......AAA",
+   "AAA......AAA",
+   "AAA......AAA",
+   "............",
+   "............",
+   "............",
+   "AAAAAA...AAA",
+   "AAAAAA...AAA",
+   "AAAAAA...AAA"
+  ]
+ ]
+}

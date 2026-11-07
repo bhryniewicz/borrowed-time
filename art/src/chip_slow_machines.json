@@ -1,0 +1,33 @@
+{
+ "id": "chip_slow_machines",
+ "out": "assets/sprites/cards/chip_slow_machines.png",
+ "note": "SLOW MACHINES – zardzewiała zębatka (Rdza, Szczerbate Ostrze, Wilgotne Knoty) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   "...VV.VaFV.VV...",
+   "..VaaVVaaVVfAV..",
+   "..VaFaaaaafaAV..",
+   "...VaaaVVaaAV...",
+   ".VVVaFV..VfAVVV.",
+   "VaaaaV....VAAfAV",
+   "VaFaaV....VAAAAV",
+   ".VVVaaV..VAfVVV.",
+   "...VaaAVVAAAV...",
+   "..VaAAfAAAAfAV..",
+   "..VaAVVAfVVAAV..",
+   "...VV.VAAV.VV...",
+   "......VVVV......",
+   "................"
+  ]
+ ]
+}

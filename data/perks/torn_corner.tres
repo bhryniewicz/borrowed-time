@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"torn_corner"
 name_key = "PERK_TORN_CORNER_NAME"
 desc_key = "PERK_TORN_CORNER_DESC"
+desc_args = {"n": ["@effects.0.value", "int"], "goal": ["schematics.goal_tier2_victims", "int"]}
 branch = &"draftsman"
 tier = 2
 base_cost = 9

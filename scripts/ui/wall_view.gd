@@ -4,6 +4,8 @@
 # Tryb krwi ograniczonej: ściana i Zsyp `_reduced` (bez zacieków i krwi na blasze). Dane: snapshot `chute`.
 # M7: klik Zsypu → ChuteTip (fala, Tłum, Sito z zakupem `buy_sieve`, RARE, MARKED); pierwsze wolne mocowanie
 # `RING 40` = następny poziom Tłumu (D28) – klik → `buy_crowd` (cena z akcji; brak Krwi → cena `alarm`).
+# M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`) pod paskiem
+# fali; przyzwana ofiara (`summoned`) ma plakietkę wartości z krawędzią `alarm` (Damned).
 class_name WallView
 extends Control
 
@@ -33,6 +35,8 @@ var _wave: PanelContainer
 var _wave_label: Label
 var _wave_time: Label
 var _wave_bar: Meter
+var _summon: PanelContainer  # M8
+var _summon_l: Label
 var _rings: Array[TextureRect] = []
 var _locks: Array[PanelContainer] = []
 var _free: Array[Label] = []
@@ -91,6 +95,13 @@ func _build_wave() -> void:
 	col.add_child(_wave_bar)
 	_wave.add_child(col)
 	add_child(_wave)
+	_summon = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
+	_summon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_summon_l = UiBits.label("", &"LabelLabel", Pal.BONE)
+	_summon_l.uppercase = true
+	_summon.add_child(_summon_l)
+	_summon.visible = false
+	add_child(_summon)
 
 
 func _reset() -> void:
@@ -147,6 +158,7 @@ func sync(chute: Dictionary, delta: float) -> void:
 
 
 func _sync_wave(chute: Dictionary, delta: float) -> void:
+	_sync_summons(chute.get("summons", []))
 	var interval := float(chute.get("wave_interval_s", 0.0))
 	var left := float(chute.get("wave_left_s", 0.0))
 	if _falling_t > 0.0:
@@ -164,6 +176,21 @@ func _sync_wave(chute: Dictionary, delta: float) -> void:
 	_wave_bar.value = 1.0 - left / interval if interval > 0.0 else 0.0
 	_chute.tooltip_text = tr("UI_CHUTE_TIP").format({"n": int(chute.get("wave_size", 0)),
 		"t": Hourglass.format_seconds(roundi(interval))})
+
+
+## M8: następne ofiary z kart (Wezwij Ciężkiego…) – ciężar pierwszej w kolejce i liczba (`chute.summons`).
+func _sync_summons(summons: Array) -> void:
+	_summon.visible = not summons.is_empty()
+	if summons.is_empty():
+		return
+	var w := str((summons[0] as Dictionary).get("weight", ""))
+	var t := tr("UI_SUMMONED_FMT").format({"w": tr("WEIGHT_%s" % w.to_upper())})
+	if summons.size() > 1:
+		t += " ×%d" % summons.size()
+	if _summon_l.text != t:
+		_summon_l.text = t
+		_summon.reset_size()
+	_summon.position = Vector2(WAVE_POS.x, _wave.position.y + _wave.size.y + 4)
 
 
 ## Pierwsze wolne mocowanie = zakup Tłumu (`buy_crowd`): cena z akcji, jasny napis gdy stać, `alarm` gdy brak Krwi.

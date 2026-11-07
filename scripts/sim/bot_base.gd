@@ -90,6 +90,21 @@ const DEFAULT_TROPHIES := {
 }
 
 
+## M8: polityka Kopert (envelope_step) – `params.envelopes` profilu bota strategii (Analityk), a gdy go brak –
+## DEFAULT_ENVELOPES[bot_name]. Pusta = bot nie kupuje Kopert i nie podpisuje Drobnego Druku (oferta wygasa), ale
+## ZAWSZE domyka otwarta sesje (stol pauzuje gre): odslania wszystko, w Popielatej bierze najwyzsza rzadkosc
+## (remis – pierwsza), przy pelnej Rece pali nowa karte, TAKE. Klucze: buy: [[id, mult], …] – kup Koperte, gdy
+## waluta >= cena × mult (najwyzej jedna na krok; Czarna – piasek >= cena + black_reserve_s), free: id (darmowa
+## z Talii), fine_print_max_seals (SIGN, gdy pieczeci <= prog; inaczej REFUSE), play_hand (true = zagraj karty z Reki
+## od razu – kamien §7 p. 11 ROBOCZE), reroll: "after_bad" (przelosuj, gdy odslonieta zla karta) | "" (nigdy).
+const DEFAULT_ENVELOPES := {
+	"bloody": {"buy": [["red", 2.0], ["grey", 2.0]], "free": "red", "fine_print_max_seals": 1, "play_hand": true,
+		"reroll": "after_bad"},
+	"soulful": {"buy": [["ash", 1.5], ["grey", 3.0]], "free": "grey", "fine_print_max_seals": 1, "play_hand": true,
+		"reroll": "after_bad"},
+}
+
+
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
@@ -189,29 +204,32 @@ func schematic_step() -> void:
 			_try(_first(legal_of(&"decline_offer")))
 		else:
 			decide(chosen)
-	var all_buys := GameAPI.available_actions().filter(func(x: Dictionary) -> bool: return x["id"] == &"buy_schematic")
 	var reserve := float(pol.get("buy_reserve_sand_s", 0.0))
 	var bought_high := false
 	for id: Variant in pol.get("buy", []):
-		for a in all_buys:
-			if String(a["params"]["schematic"]) != String(id):
-				continue
-			var high := int(a.get("preview", {}).get("tier", 1)) > 1
-			# Q-114 b: rezerwa piasku liczona od biezacego piasku; najwyzej jeden tier II+ na krok.
-			if (high and bought_high) or float(state().get("sand_s", 0.0)) < float(a["cost"].get("sand_s", 0.0)) + reserve:
-				pass
-			elif bool(a["enabled"]):
-				if bool(decide(a).get("ok", false)) and high:
-					bought_high = true
-			elif a["why_disabled"] == SchematicSystem.WHY_NO_CRYSTAL:
-				# Krysztal kupiony i od razu wydany na schemat (inaczej economy_step wlozy go do slotu).
-				for c: Variant in pol.get("crystals", []):
-					if not _counter_action(String(c)).is_empty():
-						decide(_counter_action(String(c)))
-						break
-				_try(_first(legal_of(&"buy_schematic").filter(func(x: Dictionary) -> bool:
-					return String(x["params"]["schematic"]) == String(id))))
-			break
+		# Q-164 (jak Q-140): akcja schematu od nowa przed kazda decyzja – po zakupie (takze przez krysztal)
+		# enabled/why_disabled pozostalych schematow moga sie zmienic (waluty, krysztal).
+		var a := _first(GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+			return x["id"] == &"buy_schematic" and String(x["params"]["schematic"]) == String(id)))
+		if a.is_empty():
+			continue
+		var high := int(a.get("preview", {}).get("tier", 1)) > 1
+		# Q-114 b: rezerwa piasku liczona od biezacego piasku; najwyzej jeden tier II+ na krok.
+		if (high and bought_high) or float(state().get("sand_s", 0.0)) < float(a["cost"].get("sand_s", 0.0)) + reserve:
+			pass
+		elif bool(a["enabled"]):
+			if bool(decide(a).get("ok", false)) and high:
+				bought_high = true
+		elif a["why_disabled"] == SchematicSystem.WHY_NO_CRYSTAL:
+			# Krysztal kupiony i od razu wydany na schemat (inaczej economy_step wlozy go do slotu).
+			for c: Variant in pol.get("crystals", []):
+				if not _counter_action(String(c)).is_empty():
+					decide(_counter_action(String(c)))
+					break
+			var b := _first(legal_of(&"buy_schematic").filter(func(x: Dictionary) -> bool:
+				return String(x["params"]["schematic"]) == String(id)))
+			if not b.is_empty() and bool(decide(b).get("ok", false)) and high:
+				bought_high = true
 	_build_from(pol)
 
 
@@ -391,6 +409,117 @@ func trophy_step() -> void:
 		if not a.is_empty() and float(state().get(pair[2], 0)) \
 				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
 			decide(a)
+
+
+## M8: jeden krok Kopert (runner wola zaraz po step()): domkniecie sesji, Drobny Druk, zagranie Reki, zakup.
+## Tylko akcje i snapshot (wym. 4).
+func envelope_step() -> void:
+	var pol := envelope_policy()
+	for guard in 16:
+		if not _session_step(pol):
+			break
+	if not Run.is_alive:
+		return
+	var st := state()
+	var env: Dictionary = st.get("envelopes", {})
+	if pol.is_empty():
+		return
+	var fp: Dictionary = env.get("fine_print", {})
+	if not fp.is_empty():
+		var ok := int(fp.get("seals", 0)) <= int(pol.get("fine_print_max_seals", 0))
+		_try(_first(legal_of(&"sign_fine_print" if ok else &"refuse_fine_print")))
+		for guard2 in 16:
+			if not _session_step(pol):
+				break
+	if bool(pol.get("play_hand", false)):
+		while Run.is_alive and not legal_of(&"play_card").is_empty():
+			if not bool(decide(legal_of(&"play_card")[0])["ok"]):
+				break
+	var free_id := str(pol.get("free", ""))
+	if free_id != "":
+		for a in legal_of(&"buy_envelope"):
+			if bool(a["params"].get("free", false)) and str(a["params"]["envelope"]) == free_id:
+				decide(a)
+				_finish_session(pol)
+				return
+	for entry: Variant in pol.get("buy", []):
+		if not entry is Array or (entry as Array).size() < 2:
+			continue
+		for a2 in legal_of(&"buy_envelope"):
+			if str(a2["params"]["envelope"]) != str(entry[0]) or bool(a2["params"].get("free", false)):
+				continue
+			if _affordable(state(), a2["cost"], float(entry[1]), float(pol.get("black_reserve_s", 0.0))):
+				decide(a2)
+				_finish_session(pol)
+				return
+
+
+func envelope_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("envelopes", null) is Dictionary:
+		return (p as Dictionary)["envelopes"]
+	return DEFAULT_ENVELOPES.get(String(bot_name), {})
+
+
+func _finish_session(pol: Dictionary) -> void:
+	for guard in 16:
+		if not _session_step(pol):
+			return
+
+
+## Jeden ruch na stole Koperty (false = brak sesji albo nic do zrobienia).
+func _session_step(pol: Dictionary) -> bool:
+	var sess: Dictionary = (state().get("envelopes", {}) as Dictionary).get("session", {})
+	if sess.is_empty():
+		return false
+	var stt := str(sess.get("state", ""))
+	match stt:
+		"sign":
+			var seals := 0
+			for c: Variant in sess.get("cards", []):
+				seals = maxi(seals, int((c as Dictionary).get("seals", 0)))
+			var ok := not pol.is_empty() and seals <= int(pol.get("fine_print_max_seals", 0))
+			_try(_first(legal_of(&"sign_fine_print" if ok else &"refuse_fine_print")))
+		"hand_full":
+			var opts := legal_of(&"discard_for_hand")
+			_try(opts[opts.size() - 1] if not opts.is_empty() else {})
+		"reveal":
+			_try(_first(legal_of(&"reveal_all")))
+		"pick":
+			var best := -1
+			var best_r := -1
+			var cards: Array = sess.get("cards", [])
+			for i in cards.size():
+				var r := int((cards[i] as Dictionary).get("rarity", 0))
+				if r > best_r:
+					best_r = r
+					best = i
+			for a in legal_of(&"pick_card"):
+				if int(a["params"]["index"]) == best:
+					decide(a)
+					break
+		"ready":
+			var bad := false
+			for c2: Variant in sess.get("cards", []):
+				bad = bad or bool((c2 as Dictionary).get("is_bad", false))
+			if bad and str(pol.get("reroll", "")) == "after_bad" and not legal_of(&"reroll_envelope").is_empty():
+				decide(legal_of(&"reroll_envelope")[0])
+			else:
+				_try(_first(legal_of(&"take_envelope")))
+		_:
+			return false
+	return Run.is_alive
+
+
+## Stac: waluta >= koszt × mult; piasek: > koszt + black_reserve_s (Czarna) – akcja i tak pilnuje marginesu.
+static func _affordable(st: Dictionary, cost: Dictionary, mult: float, reserve_s: float) -> bool:
+	for c: String in ["blood", "souls"]:
+		if cost.has(c) and float(st.get(c, 0)) < float(cost[c]) * mult:
+			return false
+	var sand_only := not cost.has("blood") and not cost.has("souls")
+	if sand_only and float(st.get("sand_s", 0.0)) < float(cost.get("sand_s", 0.0)) + reserve_s:
+		return false
+	return true
 
 
 func trophy_policy() -> Dictionary:

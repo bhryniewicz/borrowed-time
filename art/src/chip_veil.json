@@ -1,0 +1,36 @@
+{
+ "id": "chip_veil",
+ "out": "assets/sprites/cards/chip_veil.png",
+ "note": "MOURNING VEIL – welon `panel` nad duszą `bone` (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   ".....VaaaaV.....",
+   "....VaAAAAaV....",
+   "...VaAAAAAAaV...",
+   "..VaAAvvvvAAaV..",
+   "..VaAvBBBBaAvV..",
+   ".VaAvbbbbbBaAaV.",
+   ".VaAvbbbbbFaAvV.",
+   ".VaAvbfbbfFaAvV.",
+   ".VaAvbbbbbFaAvV.",
+   ".VaAvBFFFFVaAvV.",
+   "VaAAvVVVVVVaAAaV",
+   "VavvvV....VavvvV",
+   ".VVVV......VVVV.",
+   "................"
+  ]
+ ]
+}

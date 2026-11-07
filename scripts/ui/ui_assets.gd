@@ -19,6 +19,13 @@ static func texture(id: StringName, fallback_size := Vector2i(16, 16)) -> Textur
 	var file := String(entry.get("file", ""))
 	if file != "" and ResourceLoader.exists("res://" + file):
 		tex = load("res://" + file) as Texture2D
+	# M8: wpis z `region` [x, y, w, h] = wycinek atlasu (karty, Koperty – assets/sprites/cards/atlas.json)
+	var reg: Variant = entry.get("region", null)
+	if tex != null and reg is Array and (reg as Array).size() == 4:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(float(reg[0]), float(reg[1]), float(reg[2]), float(reg[3]))
+		tex = at
 	if tex == null:
 		push_warning("UiAssets: brak grafiki '%s' – placeholder" % id)
 		tex = _placeholder(fallback_size)
@@ -139,3 +146,19 @@ static func _placeholder(size: Vector2i) -> Texture2D:
 		img.set_pixel(0, y, Pal.VOID)
 		img.set_pixel(img.get_width() - 1, y, Pal.VOID)
 	return ImageTexture.create_from_image(img)
+
+
+## Czy wpis ma plik grafiki (status `missing` = wpis bez pliku – np. ilustracja karty DO NARYSOWANIA).
+static func has_file(id: StringName) -> bool:
+	_load_manifest()
+	var file := String((_by_id.get(String(id), {}) as Dictionary).get("file", ""))
+	return file != "" and ResourceLoader.exists("res://" + file)
+
+
+## Placeholder w kolorach Pal (panel + obrys void) bez ostrzeżenia – dla wpisów `missing` z założenia (np. ilustracje
+## kart DO NARYSOWANIA – `card_art_missing`).
+static func missing(id: StringName, size: Vector2i) -> Texture2D:
+	var key := StringName("%s@missing" % id)
+	if not _cache.has(key):
+		_cache[key] = _placeholder(size)
+	return _cache[key]

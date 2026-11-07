@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"demon_remembers"
+name_key = "CARD_DEMON_REMEMBERS_NAME"
+desc_key = "CARD_DEMON_REMEMBERS_DESC"
+kind = &"curse"
+rarity = 6
+timing = &"instant"
+is_bad = true
+pool_tags = Array[StringName]([&"black"])
+effects = Array[Dictionary]([{"type": "timed_stat_mod", "stat": "price_mult_all", "op": "mult", "value": "cards.remembers_mult", "duration_s": "cards.remembers_s"}])
+clause_ok = false
+note = "fixture testow M8 (mechaniki/10 §2.9–2.10) – nie dane gry"

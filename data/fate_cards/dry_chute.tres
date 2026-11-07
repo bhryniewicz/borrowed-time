@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dry_chute"
+name_key = "CARD_DRY_CHUTE_NAME"
+desc_key = "CARD_DRY_CHUTE_DESC"
+desc_args = {"pct": ["@effects.0.value", "over_pct"], "s": ["@effects.0.duration_s", "mmss"]}
+kind = &"curse"
+rarity = 1
+timing = &"instant"
+is_bad = true
+pool_tags = Array[StringName]([&"grey"])
+effects = Array[Dictionary]([{"type": "timed_stat_mod", "stat": "wave_interval_mult", "op": "mult", "value": "cards.dry_chute_mult", "duration_s": "cards.dry_chute_s"}])
+clause_ok = false
+chip_icon = &"chip_slow_chute"
+art_id = &"card_art_dry_chute"
+note = "ROBOCZE · D107 wariant (nowa karta M8) · luka: Szara złe rz. 1 · liczby: balance.json cards.* (Q-158, D83)"

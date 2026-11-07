@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stolen_evening"
+name_key = "CARD_STOLEN_EVENING_NAME"
+desc_key = "CARD_STOLEN_EVENING_DESC"
+desc_args = {"s": ["@effects.0.value", "mmss"]}
+kind = &"time"
+rarity = 7
+timing = &"instant"
+is_bad = false
+pool_tags = Array[StringName]([&"black"])
+effects = Array[Dictionary]([{"type": "add_sand_instant", "value": "cards.stolen_evening_s"}])
+clause_ok = false
+art_id = &"card_art_stolen_evening"
+note = "ROBOCZE · D107 wariant (nowa karta M8) · luka: Czarna rz. 7 · liczby: balance.json cards.* (Q-158, D83)"

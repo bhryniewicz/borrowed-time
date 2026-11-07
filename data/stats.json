@@ -400,7 +400,7 @@
       "max": 1,
       "kind": "add",
       "owner": "resolve",
-      "note": "perki/00 §4.5 · Q-047 · −1 = brak; Dwie Strony Monety 0.5 (M8) · do M8 nikt nie czyta"
+      "note": "perki/00 §4.5 · Q-047 · −1 = brak; M8: czyta ResolveSystem.trial_chance (≥ 0 → szansa dokładnie ta liczba: pomocnik, kryształy, Łaski nie działają) – Dwie Strony Monety set 0.5 ×3, Ostatnia Próba set 0 ×1 (op set z charges on trial)"
     },
     {
       "id": "double_cycle_chance_pct",
@@ -464,7 +464,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "envelope",
-      "note": "perki/00 §4.7 · M3 rejestr, czytelnik M8 · Cheap Envelopes ×0.9, Pact of the Flock ×1.25 (cena)"
+      "note": "perki/00 §4.7 · M3 rejestr, M8: czyta EnvelopeSystem.price (Krew) · Cheap Envelopes ×0.9, Pact of the Flock ×1.25 (cena)"
     },
     {
       "id": "envelope_reroll_uses",
@@ -473,7 +473,7 @@
       "max": 1,
       "kind": "add",
       "owner": "envelope",
-      "note": "perki/00 §4.7 · M3 rejestr, czytelnik M8 · Free Reroll +1"
+      "note": "perki/00 §4.7 · M3 rejestr, M8: czyta EnvelopeSystem (REROLL na życie) · Free Reroll +1"
     },
     {
       "id": "hand_slots",
@@ -482,7 +482,7 @@
       "max": 3,
       "kind": "add",
       "owner": "hand",
-      "note": "D18 · perki/00 §4.7 · M3 rejestr, czytelnik M8 · Deeper Pockets +1"
+      "note": "D18 · perki/00 §4.7 · M3 rejestr, M8: czyta HandSystem.slots() · Deeper Pockets +1"
     },
     {
       "id": "schematic_sand_mult",
@@ -554,7 +554,7 @@
       "max": 1,
       "kind": "flag",
       "owner": "envelope",
-      "note": "perki/00 §4.7 · flaga (flag_set) · Wax Seal · czytelnik M8"
+      "note": "perki/00 §4.7 · flaga (flag_set) · Wax Seal · M8: czyta EnvelopeSystem (pierwsza Czarna bez złej)"
     },
     {
       "id": "helper_carryover",
@@ -657,6 +657,69 @@
       "kind": "add",
       "owner": "victim",
       "note": "O6, L2 · M7 · punkty procentowe szansy Naznaczonego ponad victims.marked_base_pct + pity (Krąg VI, Wyschnięte Źródło – M9) · ROBOCZE"
+    },
+    {
+      "id": "price_mult_all",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "envelope",
+      "note": "D111 · M8 · Demon Pamięta ×1.25 przez 1:00 (curse) · mnoży walutę cen: Koperty (także piasek Czarnej), Lada, budowa Maszyn (Krew/Dusze), schematy (Krew/Dusze); piasek-opłata, Złom i kryształy bez zmian · ROBOCZE zakres"
+    },
+    {
+      "id": "envelope_price_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "kind": "mult",
+      "owner": "envelope",
+      "note": "M8 · Lichwa (USURY) ×1.5 na następną płatną Kopertę (stat_mod z charges 1, on envelope_buy) · Lichwa z Kajdan / Demon Pamięta +25% (M9) · ROBOCZE"
+    },
+    {
+      "id": "extra_bad_per_envelope",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "kind": "add",
+      "owner": "envelope",
+      "note": "D111 · M8 hook, czytelnik EnvelopeSystem (Szara/Czerwona/Popielata/Czarna: +n złych kart; Drobny Druk bez zmian – ROBOCZE) · Kajdany Fałszywe Koperty (M9)"
+    },
+    {
+      "id": "envelopes_disabled",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "flag",
+      "owner": "envelope",
+      "note": "D111 · M8 hook (flag_set): zakładka ENVELOPES wyłączona (buy_envelope why disabled_by_shackle), Drobny Druk nie przychodzi · Ostatnie Kajdany Demon nie gra (M9)"
+    },
+    {
+      "id": "card_loot_mult",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 5.0,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "M8 · łup z kart na ładunki (next_n_loot_mult / next_n_verdict_kills_blood_mult): mnożnik Krwi/Dusz z filtrem where {currency, family} (czytany z kontekstem łupu); Pełna Garść ×1.25, Rzeźnicki Hak ×1.5 (Wyrok, Krew), Dwie Strony Monety ×2 (Próba), Ostatnia Próba ×3 (Próba, Krew) · ROBOCZE"
+    },
+    {
+      "id": "crystal_brittle",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "kind": "add",
+      "owner": "machine",
+      "note": "M8 · Kruchy Kryształ: > 0 = następny włożony kryształ pęka (stat_mod charges 1, on crystal_insert); bez kryształów żeton wisi do końca życia"
+    },
+    {
+      "id": "bad_card_shield",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "kind": "add",
+      "owner": "envelope",
+      "note": "D109 · M8 · Lak (shield_bad_card): > 0 = następna zła karta przy TAKE nie działa (spala się), zużywa ładunek (on bad_card) · zasięg i zużycie ROBOCZE"
     }
   ]
 }

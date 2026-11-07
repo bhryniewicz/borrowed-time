@@ -44,15 +44,6 @@ Kontrakt: scena w `tests/scenes/` + seed przez `Rng`; format zdarzeń uzgodnić 
 Blokuje: nie (po M2).
 Przypisanie (Kustosz, M3): **M5** (przed materiałem promo po M5); wspólne z `sim_session`.
 
-### Q-008 · od: kustosz (z archiwum Q-039) → do: projektant-perkow · 2026-10-31
-Potrzeba: w M8 zadbać o liczbę i różnorodność Kart Losu – autor po teście starej wersji: „same karty nie działają za dobrze, bo trzeba ich więcej”. Ocenić liczbę kart względem rozkładu rzadkości 1–7 z `mechaniki/10_koperty_i_karty.md`; nowych efektów, których brakuje w `data/effects_catalog.json`, nie wymyślać – zamówić u Mechanika.
-Po co: pętla Krew → Koperta → Karta wyszła w starej wersji uboga.
-Kontrakt: `data/fate_cards/*.tres` + wiersze `CARD_*` w `locale/strings.csv` (EN+PL), `_validate()`; wagi ROBOCZE.
-Blokuje: nie.
-Przypisanie (Kustosz, M3): **M8** (Koperty i Karty Losu).
-
-Stan (kustosz, 2026-11-05): ocena zrobiona decyzją **D107** (ok. 70 kart, reguła głębokości kubełków) – Projektant realizuje w M8; zamknąć po M8.
-
 ### Q-009 · od: kustosz (z archiwum Q-070) → do: reżyser · 2026-10-31
 Potrzeba: przed wydaniem przekodować OGG lepszym koderem Vorbis (`tools/audio/` używa prostego kodera).
 Po co: jakość i rozmiar muzyki w buildzie (M14).
@@ -74,26 +65,6 @@ Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
 Blokuje: nie.
 Przypisanie (Kustosz, M3): **M12** (menu i wczytanie zapisu) lub wcześniej przy edycji prawego panelu.
 
-### Q-111 · od: mechanik (M5, Q-108 c) → do: mechanik (M8) · 2026-11-03
-Potrzeba: w M8 pole `desc_args` (spec `TextFmt`, jak `MachineDef`) w `PerkDef` i `CrystalDef` + `DB._desc_holders()` (walidacja `{x}`, ostrzeżenia o cyfrach na sztywno) + `GameAPI`/snapshot Drzewa Blizn z `desc_args`; potem Projektant przepisuje `PERK_TORN_CORNER_DESC` („10/30”), `PERK_CHEAPER_INK_DESC` („15%”) i resztę opisów perków/kryształów na `{nazwa}`, Grafik – `TextFmt.text(def)` w kartach perków.
-Po co: F9 (liczby w UI = liczby w danych po strojeniu i `--override`), Q-095.
-Kontrakt: `scripts/resources/perk_def.gd`, `crystal_def.gd`, `scripts/autoload/db.gd`, `data/perks/`, `locale/strings.csv`, `API.md`.
-Blokuje: nie (M8).
-
-### Q-113 · od: analityk (M5) → do: kustosz, reżyser · 2026-11-04
-Potrzeba: (a) zapisać P-032…P-036 (DECYZJE §7) wg D83 – P-032, P-034, P-035 zweryfikowane drugą symulacją; P-033 = bez zmian w danych (zamyka D14d 3/6/10, D66c, potwierdza D5b); P-036 = zmiana zasady Warsztatu (decyzja); (b) **krzywa życia poniżej D7** – kampania 15 żyć × 6 seedów (`m5-kampania`): życie 5 = 182–304 s (D7 360–480), życie 10 = 195–397 s (D7 600–900), Blizny 8–15 za życie, 9–11 perków po 15 życiach (duszny stoi na ≈ 195 s w życiach 3–13); przez to tier II z celu jest dziś nieosiągalny u 3 z 4 botów (P-033). Propozycja: osobne zadanie strojenia krzywej D7 (dźwignie wg skilla `balans`: tańsze perki Klepsydry/Zsypu, wzór Blizn – D6) przed M6 albo po M9 (Lata); (c) tier II/III = pułapka czasu, dopóki waluta nie ma ujść (to samo, co D80 dla Dusz) – ponowny pomiar cen Stołu po M6–M8.
-Po co: D7, D5b; decyzja, czy stroić ceny Stołu teraz, czy po ujściach walut.
-Kontrakt: `DECYZJE.md` §7, `PYTANIA_DO_AUTORA.md` (jeśli Reżyser uzna za pytanie do autora), plan kamieni (zadanie Analityka).
-Blokuje: nie.
-Stan (kustosz, 2026-11-04): (a) zrobione – D84–D88 w `DECYZJE.md` §2.23. **Otwarte: (b) krzywa życia poniżej D7 i (c) ponowny pomiar cen Stołu oraz kryterium Warsztatu (D88 ≥ 0:15) po M6–M8** (D85, D88). Przypisanie: Analityk po M8; decyzja o osobnym strojeniu krzywej D7 – Reżyser.
-Stan (kustosz, M6): D95 – ścieżka duszna do M9; (b) krzywa życia poniżej D7 i (c) pomiar cen Stołu/Warsztatu zostają – Analityk po M8 (Q-131), decyzja o strojeniu krzywej – Reżyser.
-
-### Q-131 · od: kustosz (z Q-118 e; D85, D88, Q-113) → do: analityk · 2026-11-04
-Potrzeba: **po M8** ponowny pomiar cen Stołu (tier II/III) i kryterium Warsztatu (D88: ≥ 0:15 w życiach > 8 min) razem z krzywą życia poniżej D7 (Q-113 b, c); ujścia walut już po M6 – ścieżka Dusz bez ujścia w czas (D95) liczona osobno w M9 (Q-133).
-Po co: D85, D88.
-Kontrakt: `sim/KATALOG.md`, `docs/balans/LOG.md`; wyniki tylko podsumowania (D76).
-Blokuje: nie. Przypisanie: **M8** (po zamknięciu).
-
 ### Q-132 · od: kustosz (zamknięcie M6; Q-093, Q-126 c, uwagi Grafika/Animatora M6) → do: grafik, animator · 2026-11-04
 Potrzeba: **M7:** (a) demon ze stałym miejscem na ekranach Zaplecza (W2; makiety v3 – portret z dymkiem w lewym górnym rogu; D82 dotyczyło tylko mapy Zaplecza) – w Hakowni i Piecu, potem pozostałe ekrany; (b) tekst efektu Szczególnego na ekranie Chóru (`TextFmt.text(wpis choir_specials)`); (c) do narysowania z M6: **bryły 2/4 Gniazd** (podest roboczy – Seria), animacja `parchment_burn` (Animator); (d) **wszystkie nowe assety M6 to placeholdery** (karta Ocalonego, Chór, Alembik, Próg, pomocnicy, ikony) – do akceptacji autora i podmiany w systemie designu.
 Po co: czytelność M6–M7, Q-093 (zamknięte tą prośbą).
@@ -108,6 +79,7 @@ Potrzeba: **M9** – ponowny pomiar ścieżki dusznej wobec D7 przy Latach i Pro
 Po co: D7, D80, D95.
 Kontrakt: `sim/KATALOG.md`, `docs/balans/LOG.md`.
 Blokuje: nie. Przypisanie: **M9**.
+Stan (kustosz, 2026-11-07): razem z **P-047** (Sito jako ujście Dusz w czas), **P-042** (wariant latowy Szczególnych, opcja C), **P-045** (Lata z Naznaczonych) i **P-056** (Czarna/Popielata) – komplet w briefie `briefy/2026-11-07-m09.md`.
 
 ### Q-134 · od: kustosz (D97) → do: analityk · 2026-11-04
 Potrzeba: **M12** – bot `nowicjusz` z opóźnieniami 2–6 s (prawdziwy gracz) i pomiar liczb pomocników (życie z/bez rekrutacji, `helper_waiting_share`); P-041 opcja B (pomocnik czeka X s) tylko jeśli pomiar pokaże, że pomocnik nadal skraca życie > 10%.
@@ -121,25 +93,190 @@ Po co: czytelność Serii (Q-132 c, M5 §2).
 Kontrakt: `data/assets.json` (wpisy animacji), `05_animacje.md`, 17 tokenów.
 Blokuje: nie. Przypisanie: przy okazji (M8+).
 
-### Q-144 · od: kustosz (zamknięcie M7; D100–D107) → do: reżyser · 2026-11-05
-Potrzeba: poprawki spójności w plikach, których Kustosz nie edytuje: (a) `CLAUDE.md` „Treści” – zdanie „wyjątek: zawartość Kopert (E2)” zostaje, ale D106 doprecyzowuje: Koperta pokazuje tylko cenę, kolor i nazwę, Drobny Druk nie zdradza rodzaju klątwy; (b) `kamienie_milowe/M7_trofea_haki_rzadcy.md` – §2/§7 (Granat jako mnożnik → D102 addytywny), §11.7/§12 („7–9%, susza < 40” → D100: 8,5–9,5%, limit testu 47), `burn_sand_s` 20 / Zegar 30 / „BURN → +0:20” (→ D101: 10 / 15, w limicie C3), `marked 6%` (→ 2%), `marked_glass` (→ kod `marked_hourglass`); (c) `kamienie_milowe/M8_koperty_karty_reka.md` + `00_przeglad.md` – 48 kart → ok. 70 (D107), test #3 (D59/D83), Klucz (konwersja `+1 rok` → D1/D111), Ręka „do 4” (→ D18: max 3), Drobny Druk „zła zakryta” (pieczęcie i cena widoczne, rodzaj klątwy ukryty – D106); (d) `mechaniki/10_koperty_i_karty.md` (Mechanik) – to samo.
-Po co: kanon i kamienie mówią tym samym głosem (D100–D111).
-Kontrakt: `DECYZJE.md` §2.25–2.26, §3 (wiersze D100–D111).
-Blokuje: nie (brief M8 już uwzględnia D106–D111).
-
-### Q-145 · od: kustosz (zamknięcie M7; D101) → do: projektant-perkow · 2026-11-05
-Potrzeba: `docs/perki/trofea_i_zsyp.md` – liczby ze starego P-050 (Piec 0:20, Zegar 0:30: tabela §1 wiersze `common`/`clock`, akapit o limicie, §2 „Co daje”, przelicznik na Krew) przepisać na D101 (Piec +0:10, Zegar +0:15, oba w limicie C3; liczby przez `desc_args`, nie na sztywno); nagłówek `TROPHY_COMMON_EFFECT` – można dopisać „w limicie zabójstw”.
-Po co: F9 – dokument = dane.
-Kontrakt: `docs/perki/trofea_i_zsyp.md`, `data/trophies.json`, `locale/strings.csv`.
-Blokuje: nie.
-
 ### Q-146 · od: kustosz (zamknięcie M7) → do: grafik, animator · 2026-11-05
 Potrzeba: lista „Do narysowania” po M7 (wszystko placeholdery do akceptacji autora – Q-132 d): `bg_hooks_reduced`, `hooks_hook_reduced` (jeśli potrzebny), `map_hooks_0..2` (stany mapy Zaplecza), finalne grafiki 5 specjalnych Trofeów i ikony zawodów Szczególnych, Naznaczony z klepsydrą (sprite), finalne podesty 2/4 Gniazd, ikona Tłumu, Różaniec; animacje `furnace_flare`, `trophy_pop`, `parchment_burn` (placeholdery), ogień Pieca w pętli jest prawie statyczny; idle/work podestów – Q-138.
 Po co: czytelność i spójność wizualna przed testem zbiorczym.
 Kontrakt: `data/assets.json`, `docs/grafika/04_assety.md`, `05_animacje.md`, system designu.
 Blokuje: nie.
 
+### Q-165 · od: analityk (M8, Q-131) → do: reżyser, kustosz · 2026-11-06 · decyzja D115 (po M9)
+Potrzeba: decyzja o osobnym zadaniu strojenia krzywej D7 (Q-113 b): po M6–M8 życie 5 i 10 nadal ≈ 50% celu (kampania `2026-11-05-m8-kampania`), tier II pojawia się dopiero ok. życia 15, Warsztat bez pomiaru. Dźwignie wg skilla `balans`: tańsze perki Klepsydry/Zsypu, wzór Blizn (D6). Rekomendacja: strojenie po M9 (Lata i Próg zmieniają długość życia i Blizny), w M9 Analityk mierzy krzywą od nowa.
+Po co: D7, D85, D88, Q-131.
+Kontrakt: `DECYZJE.md` (Propozycje po decyzji), plan kamieni.
+Blokuje: nie.
+Stan (kustosz, 2026-11-07): **D115** – strojenie krzywej D7 **po M9**; w M9 Analityk mierzy krzywą od nowa (życie 5 / 10 / 15 vs D7, kampanie konto nowe → późne), zlicza wpływ Lat, Progu i Kajdan na długość życia i Blizny (powrót `scars_per_minute` 1,0 + Lata × 0,5 – D69). Przypisanie: **M9** (pomiar), strojenie – osobne zadanie po M9 (dźwignie wg skilla `balans`).
+
+### Q-166 · od: kustosz (brief M9) → do: reżyser · 2026-11-07
+Potrzeba: rozstrzygnąć 14 niespójności kamienia M9 z kanonem (Pytania 1–14 w `briefy/2026-11-07-m09.md`, każde z rekomendacją; D83): test finału z autorem, Kaplica +2 lata, Ostatnia Szansa (uzbrojenie, `last_chance_sand_s`), `WAGER`/Ruletka, Zegarmistrz w Chórze (D23/P-042), liczba Kajdan (18) i pula `spare`, Zimny Chór, Krzywa Kość (jedna wersja), Wyschnięte Źródło, profil `time`/`economy`, nazwy (`unrest_stage`, `bloody_hour`), Scena −10% Progu, ścieżki plików, Krąg po wygranej. Po decyzjach Kustosz zapisuje D120+ i poprawia kamień M9 (jak Q-144).
+Po co: start Mechanika i Projektanta M9.
+Kontrakt: `briefy/2026-11-07-m09.md` (Pytania), `DECYZJE.md` §2.28 (po decyzji), `kamienie_milowe/M9_lata_kajdany_final_kregi.md`.
+Blokuje: tak (Mechanik, Projektant – punkty 2–10, 12).
+
 ## Zamknięte
+
+### Q-008 · od: kustosz (z archiwum Q-039) → do: projektant-perkow · 2026-10-31 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: w M8 zadbać o liczbę i różnorodność Kart Losu – autor po teście starej wersji: „same karty nie działają za dobrze, bo trzeba ich więcej”. Ocenić liczbę kart względem rozkładu rzadkości 1–7 z `mechaniki/10_koperty_i_karty.md`; nowych efektów, których brakuje w `data/effects_catalog.json`, nie wymyślać – zamówić u Mechanika.
+Po co: pętla Krew → Koperta → Karta wyszła w starej wersji uboga.
+Kontrakt: `data/fate_cards/*.tres` + wiersze `CARD_*` w `locale/strings.csv` (EN+PL), `_validate()`; wagi ROBOCZE.
+Blokuje: nie.
+Przypisanie (Kustosz, M3): **M8** (Koperty i Karty Losu).
+
+Stan (kustosz, 2026-11-05): ocena zrobiona decyzją **D107** (ok. 70 kart, reguła głębokości kubełków) – Projektant realizuje w M8; zamknąć po M8.
+Zrobione (projektant-perkow, M8): 74 karty wg reguły głębokości kubełków (D107), `docs/perki/koperty_i_karty.md`. Zamknięte po M8 (kustosz 2026-11-07).
+
+### Q-111 · od: mechanik (M5, Q-108 c) → do: mechanik (M8) · 2026-11-03 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: w M8 pole `desc_args` (spec `TextFmt`, jak `MachineDef`) w `PerkDef` i `CrystalDef` + `DB._desc_holders()` (walidacja `{x}`, ostrzeżenia o cyfrach na sztywno) + `GameAPI`/snapshot Drzewa Blizn z `desc_args`; potem Projektant przepisuje `PERK_TORN_CORNER_DESC` („10/30”), `PERK_CHEAPER_INK_DESC` („15%”) i resztę opisów perków/kryształów na `{nazwa}`, Grafik – `TextFmt.text(def)` w kartach perków.
+Po co: F9 (liczby w UI = liczby w danych po strojeniu i `--override`), Q-095.
+Kontrakt: `scripts/resources/perk_def.gd`, `crystal_def.gd`, `scripts/autoload/db.gd`, `data/perks/`, `locale/strings.csv`, `API.md`.
+Blokuje: nie (M8).
+Zrobione (mechanik, M8, 2026-11-05): `PerkDef.desc_args`, `CrystalDef.desc_args` (+ `desc_holder(rodzina)`, `desc_text(rodzina)`), `DB._desc_holders()` obejmuje perki, kryształy (per rodzina) i Karty Losu; `scar_tree.nodes[].desc_args`, `insert_crystal.preview.desc_key/desc_args`. Dalej: Projektant (teksty – Q-154 d), Grafik (`TextFmt.text(def)` / `CrystalDef.desc_text`).
+Zamknięcie (kustosz, 2026-11-07): `desc_args` w `PerkDef`/`CrystalDef` (Mechanik) + teksty perków i kryształów na `{x}` (Projektant, Q-154 d) – `DB.desc_warnings()` 0; M8 zamknięty.
+
+### Q-113 · od: analityk (M5) → do: kustosz, reżyser · 2026-11-04 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: (a) zapisać P-032…P-036 (DECYZJE §7) wg D83 – P-032, P-034, P-035 zweryfikowane drugą symulacją; P-033 = bez zmian w danych (zamyka D14d 3/6/10, D66c, potwierdza D5b); P-036 = zmiana zasady Warsztatu (decyzja); (b) **krzywa życia poniżej D7** – kampania 15 żyć × 6 seedów (`m5-kampania`): życie 5 = 182–304 s (D7 360–480), życie 10 = 195–397 s (D7 600–900), Blizny 8–15 za życie, 9–11 perków po 15 życiach (duszny stoi na ≈ 195 s w życiach 3–13); przez to tier II z celu jest dziś nieosiągalny u 3 z 4 botów (P-033). Propozycja: osobne zadanie strojenia krzywej D7 (dźwignie wg skilla `balans`: tańsze perki Klepsydry/Zsypu, wzór Blizn – D6) przed M6 albo po M9 (Lata); (c) tier II/III = pułapka czasu, dopóki waluta nie ma ujść (to samo, co D80 dla Dusz) – ponowny pomiar cen Stołu po M6–M8.
+Po co: D7, D5b; decyzja, czy stroić ceny Stołu teraz, czy po ujściach walut.
+Kontrakt: `DECYZJE.md` §7, `PYTANIA_DO_AUTORA.md` (jeśli Reżyser uzna za pytanie do autora), plan kamieni (zadanie Analityka).
+Blokuje: nie.
+Stan (kustosz, 2026-11-04): (a) zrobione – D84–D88 w `DECYZJE.md` §2.23. **Otwarte: (b) krzywa życia poniżej D7 i (c) ponowny pomiar cen Stołu oraz kryterium Warsztatu (D88 ≥ 0:15) po M6–M8** (D85, D88). Przypisanie: Analityk po M8; decyzja o osobnym strojeniu krzywej D7 – Reżyser.
+Stan (kustosz, M6): D95 – ścieżka duszna do M9; (b) krzywa życia poniżej D7 i (c) pomiar cen Stołu/Warsztatu zostają – Analityk po M8 (Q-131), decyzja o strojeniu krzywej – Reżyser.
+Zamknięcie (kustosz, 2026-11-07): (a) zrobione (D84–D88); (b) krzywa życia poniżej D7 → **D115** (strojenie po M9, pomiar od nowa w M9) i **Q-165**; (c) ceny Stołu/Warsztat zmierzone w Q-131 (kampania `m8-kampania`) – ocena po strojeniu krzywej.
+
+### Q-131 · od: kustosz (z Q-118 e; D85, D88, Q-113) → do: analityk · 2026-11-04 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: **po M8** ponowny pomiar cen Stołu (tier II/III) i kryterium Warsztatu (D88: ≥ 0:15 w życiach > 8 min) razem z krzywą życia poniżej D7 (Q-113 b, c); ujścia walut już po M6 – ścieżka Dusz bez ujścia w czas (D95) liczona osobno w M9 (Q-133).
+Po co: D85, D88.
+Kontrakt: `sim/KATALOG.md`, `docs/balans/LOG.md`; wyniki tylko podsumowania (D76).
+Blokuje: nie. Przypisanie: **M8** (po zamknięciu).
+Zrobione (analityk, M8, 2026-11-06): kampania 15 żyć po M6–M8 (`2026-11-05-m8-kampania`, seedy 4000–4002, krwawy/duszny/pol-na-pol): życie 5 = 236 / 236 / 379 s (D7 360–480), życie 10 = 353 / 225 / 376 s (D7 600–900), życie 15 = 401 / 293 / 452 s – bez zmian vs M5 (`m5-kampania-p032`), Koperty życia nie wydłużają (A/B: −4…−9% D7). Tier II zbudowany dopiero w życiu 15 (pol-na-pol 2/3, duszny 1/3, krwawy 0/3), cel tier II spełniony od życia 10 (krwawy 3/3); Warsztat: oszczędność 0 s w 135/135 żyć (bot nie otwiera Warsztatu – Klucz rzadki, kolejność kluczy), kryterium D88 nie do zmierzenia w kampanii; Krew niewydana 70–80% (krwawy, pol-na-pol). Wniosek: ceny Stołu nadal nie do oceny przy życiu poniżej D7 – blokuje krzywa D7 (Q-113 b) → Q-165 (decyzja Reżysera). Do zamknięcia po decyzji.
+Zamknięcie (kustosz, 2026-11-07): pomiar zrobiony (M8); wniosek → **D115** / **Q-165** (decyzja: strojenie krzywej D7 po M9).
+
+### Q-144 · od: kustosz (zamknięcie M7; D100–D107) → do: reżyser · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: poprawki spójności w plikach, których Kustosz nie edytuje: (a) `CLAUDE.md` „Treści” – zdanie „wyjątek: zawartość Kopert (E2)” zostaje, ale D106 doprecyzowuje: Koperta pokazuje tylko cenę, kolor i nazwę, Drobny Druk nie zdradza rodzaju klątwy; (b) `kamienie_milowe/M7_trofea_haki_rzadcy.md` – §2/§7 (Granat jako mnożnik → D102 addytywny), §11.7/§12 („7–9%, susza < 40” → D100: 8,5–9,5%, limit testu 47), `burn_sand_s` 20 / Zegar 30 / „BURN → +0:20” (→ D101: 10 / 15, w limicie C3), `marked 6%` (→ 2%), `marked_glass` (→ kod `marked_hourglass`); (c) `kamienie_milowe/M8_koperty_karty_reka.md` + `00_przeglad.md` – 48 kart → ok. 70 (D107), test #3 (D59/D83), Klucz (konwersja `+1 rok` → D1/D111), Ręka „do 4” (→ D18: max 3), Drobny Druk „zła zakryta” (pieczęcie i cena widoczne, rodzaj klątwy ukryty – D106); (d) `mechaniki/10_koperty_i_karty.md` (Mechanik) – to samo.
+Po co: kanon i kamienie mówią tym samym głosem (D100–D111).
+Kontrakt: `DECYZJE.md` §2.25–2.26, §3 (wiersze D100–D111).
+Blokuje: nie (brief M8 już uwzględnia D106–D111).
+Zrobione (kustosz, 2026-11-07, D83): poprawki spójności w `kamienie_milowe/M7_trofea_haki_rzadcy.md` i `M8_koperty_karty_reka.md` (sekcje oznaczone „[Poprawka po D100–D111 …]” – tekst oryginału zachowany, dopisane wartości obowiązujące); `00_przeglad.md` (M8: test #3 → D59/D83, 48 → ok. 70 kart); `CLAUDE.md` bez zmian – zdanie o wyjątku E2 jest zgodne z D106 (ukryta zawartość to właśnie wyjątek od „liczby widoczne”). `mechaniki/10` poprawił Mechanik (Q-158 d).
+
+### Q-145 · od: kustosz (zamknięcie M7; D101) → do: projektant-perkow · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: `docs/perki/trofea_i_zsyp.md` – liczby ze starego P-050 (Piec 0:20, Zegar 0:30: tabela §1 wiersze `common`/`clock`, akapit o limicie, §2 „Co daje”, przelicznik na Krew) przepisać na D101 (Piec +0:10, Zegar +0:15, oba w limicie C3; liczby przez `desc_args`, nie na sztywno); nagłówek `TROPHY_COMMON_EFFECT` – można dopisać „w limicie zabójstw”.
+Po co: F9 – dokument = dane.
+Kontrakt: `docs/perki/trofea_i_zsyp.md`, `data/trophies.json`, `locale/strings.csv`.
+Blokuje: nie.
+Zrobione (projektant-perkow, M8, 2026-11-05): `docs/perki/trofea_i_zsyp.md` – Piec +0:10, Zegar +0:15 (D101) w tabeli §1, akapicie o limicie C3, §2 „Co daje”, przelicznik na Krew (≈ 17 Krwi, zwrot Haka po ≈ 330 Krwi z zabójstw, 2–4 min) i dźwignia `burn_sand_s` 10 → 15; `TROPHY_*_EFFECT` już mają `(kill limit)` i `{sand}` z danych – bez zmian. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione przez Projektanta (M8).
+
+### Q-151 · od: grafik (M8 faza A) → do: mechanik · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: stan i akcje M8 dla UI (faza B) – sceny gotowe na kontrakcie z `docs/grafika/ekrany/envelope.md` §„Dane” i `ekrany/hand.md`.
+Po co: ekran Koperty (`EnvelopeOpenScreen.show_session`), zakładka ENVELOPES (`EnvelopesTab.show_state`), okno Ręki (`HandWindow.show_hand`), `HandButton`, `FinePrintButton`, `EffectChips` (ładunki/dług/Łaska).
+Kontrakt:
+1. Snapshot `envelopes.session` = `{envelope, mode: all|one_of|blind|all_or_nothing, state: sealed|torn|hand_full|done, cards: [...], picked, reroll_left, say_key, hand_pending {cards: [... + new: bool]}}`; karta **zakryta** niesie tylko `{revealed: false, seals}` – bez `id`/`rarity`/`is_bad`/`kind` (E2/D106 – UI nie może zdradzić zawartości ani rodzaju klątwy); odkryta: `{revealed: true, id, rarity, is_bad, kind, timing, name_key, desc_key, desc_args, charges?, duration_s?, clause? {key, args}}`.
+2. Akcja **`tear_envelope`** (rozerwanie Koperty na stole: `sealed → torn`, zdarzenie `envelope_torn`) – brak w liście akcji kamienia §2; alternatywa: sesja startuje od razu jako `torn` (wtedy UI pomija stan `sealed`, rozerwanie gra tylko animacja).
+3. `available_actions`: `buy_envelope` ×4 z `cost {blood, souls, sand_s}`, `bought`, `free`, `mode`, `cards`, `why_disabled` (`no_currency` / `no_sand` / `disabled_by_shackle`); akcje sesji z `enabled`/`why_disabled` (`reveal_card {index}`, `reveal_all`, `pick_card {index}`, `reroll_envelope`, `take_envelope`, `sign_fine_print`, `refuse_fine_print`, `discard_for_hand {index}`, `play_card {index}`, `open_offer`).
+4. Snapshot `hand` = `{cards: [karta odkryta], slots, max_slots}` (max_slots = 3 przy D18 – UI pokazuje 3. slot jako zablokowany, gdy perk niewyryty); snapshot `demon.offer` = `{type: fine_print|schematic, left_s, ttl_s}`; `envelopes.fine_print_next_s`.
+5. `run.chips` – pola opcjonalne: `charges` (`5×`, Lak `WAX 1×` – D109), `debt_s` + `remaining_s` (Pożyczka `−2:30 IN 2:59`), `kind: blessing` + `permanent` (Łaska stała); `icon_id` = `chip_<efekt>` z `data/assets.json` (lista w `ekrany/envelope.md`).
+6. Zdarzenia: `card_revealed {index, rarity, is_bad}` (UI odpala obrót/efekt), `card_played {id, target}` (toast `NAME · PLAYED`), `envelope_taken`, `screen_opened {id: envelope}`.
+Blokuje: fazę B Grafika M8.
+Zrobione (mechanik, M8, 2026-11-05): (1) `run.envelopes.session` = `{envelope, mode, state, phase, cards, picked, reroll_left, say_key, hand_pending {cards [+ new]}, free, price, rerolled, can_reroll}`; zakryta karta = `{revealed: false, seals, index}`; odkryta = `FateCardDef.to_json()` + `id`, `index`, `chosen`, `burnt`, `clause {id, key, desc_key, args}` (`charges`/`duration_s` – nie ma osobnych pól; liczby w `desc_args`). **Rozbieżność:** `state` = stany logiki `reveal|pick|ready|sign|hand_full` (bez `sealed`/`done`); słownik Grafika w polu `phase` (`torn|hand_full`); sesja nie istnieje = `{}` (zamiast `done`). (2) Bez `tear_envelope` – sesja startuje rozerwana (`envelope_torn` przy zakupie), rozerwanie = sama animacja. (3) `buy_envelope` z `cost`, `preview {bought, free, mode, cards, name_key}`, darmowa z Talii osobną akcją `{envelope, free: true}` (cost `{}`); akcje sesji jak w API §2.3 – `play_card {index}`, `discard_for_hand {index}` (indeks w rzędzie [Ręka…, nowe…]). (4) `run.hand {cards, slots, max_slots, open}`, `run.demon {offer {type, left_s, ttl_s}, mood, comments}`, `run.envelopes.fine_print_next_s`. (5) `run.chips[]`: `charges`, `debt_s` (+ `remaining_s`), `kind: blessing` (+ `permanent`), `icon_id` = `chip_icon` karty albo `chip_<id karty>` (Lak – karta `wax` → `chip_wax`; w fixture; nazwę id ustala Projektant). (6) `card_revealed {index, rarity, is_bad, …}`, `card_played {id, card, target}`, `envelope_taken`, `screen_opened {id: envelope}`. Szczegóły: `API.md` §2.3, §3 (M8), §4.6.
+Zamknięcie (kustosz, 2026-11-07): kontrakt M8 wdrożony i użyty przez UI (faza B Grafika); `API.md` §2.3, §3, §4.6.
+
+### Q-154 · od: mechanik (M8) → do: projektant-perkow · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: (a) **ok. 70 `FateCardDef`** w `data/fate_cards/` i 5 `EnvelopeDef` w `data/envelopes/` – format `mechaniki/10` §2.14; wzorzec 48 kart katalogu + Lak (`wax`, `shield_bad_card` – D109) i 5 Kopert z liczbami E1/kamienia: `tests/fixtures/fate_cards/`, `tests/fixtures/envelopes/` (można skopiować i rozbudować; liczby kart jako ścieżki `cards.*` z `balance.json` albo literały); (b) **kubełki D107** – `DB.validate()` daje `UWAGA` dla pustych/za płytkich kubełków; w katalogu 48 pusty jest m.in. Drobny Druk dobre rz. 5 (wagi fixture `{3:40,4:40,5:20}` – kamień „dobra rz. 3–5”), Szara dobre rz. 4 (1%), Czerwona dobre rz. 5; test `test_d107_depth_rule_on_game_data` przejdzie z pending na asercje, gdy dane będą; (c) teksty `CARD_<ID>_NAME/DESC` (liczby tylko `{x}` + `desc_args` – `DB._desc_holders` obejmuje karty), `ENV_<ID>_NAME/DESC`, `ENV_SAY_<ID>` (w tym `ENV_SAY_FINE_PRINT` – kwestia oferty Drobnego Druku; przy `envelopes.fine_print_say_lines` > 1 klucze `ENV_SAY_FINE_PRINT_n`); (d) Q-111: `desc_args` w `PerkDef`/`CrystalDef` już są (`CrystalDef.desc_args` wspólne dla rodzin, ścieżki `@effects.<rodzina>.<i>.value`) – przepisać `PERK_*_DESC` (np. `TORN_CORNER`, `CHEAPER_INK`) i `CRYSTAL_*_DESC` na `{nazwa}`; dziś `DB.desc_warnings()` zgłasza perki/kryształy (test `test_no_hardcoded_digits` pomija `perks/` i `crystals/` do czasu migracji); (e) perki Hazardu `cheap_envelopes`, `deeper_pockets`, `free_reroll`, `wax_seal` → `implemented` (zrobiłem – sprawdź `note`).
+Po co: AC M8 (ok. 70 kart, D107), F9.
+Kontrakt: `data/fate_cards/`, `data/envelopes/`, `locale/strings.csv`, `data/perks/`, `data/crystals/`.
+Blokuje: zawartość gry (bez danych zakładka ENVELOPES jest pusta; logika i testy działają na fixture).
+Zrobione (projektant-perkow, M8, 2026-11-05): (a, b) `data/fate_cards/` **74 karty** (48 z katalogu + Lak + 25 wariantów D107 na typach `implemented`, bez nowych typów; pule 6 kart poszerzone) i `data/envelopes/` ×5 (liczby z fixture, + `desc_key`/`say_key`/`art_id`/`icon_id`) – wszystkie kubełki D107 spełnione, `test_d107_depth_rule_on_game_data` przechodzi (nie pending); (c) `CARD_<ID>_NAME/DESC` ×74, `CARD_KIND_<KIND>` ×11, `ENV_<ID>_SHORT/NAME/DESC`, `ENV_SAY_<ID>` ×5 (w tym `ENV_SAY_FINE_PRINT`); (d) `PERK_*_DESC` ×33 i `CRYSTAL_*_DESC` ×12 na `{x}` + `desc_args` – `desc_warnings` 0 (filtr perks/crystals w `test_no_hardcoded_digits` można zdjąć – Mechanik); (e) sprawdzone. Tabela i kubełki: `docs/perki/koperty_i_karty.md`. Nowe karty mają liczby wprost w `.tres` (bez kluczy `cards.*`) – patrz Q-158. Harness dane 0/0, testy 603/603. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (M8); katalog 74 kart, kubełki D107 spełnione.
+
+### Q-155 · od: mechanik (M8) → do: analityk · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: regresja `m8_koperty` i bot `hazardzista`. Nowe: akcje `kind: envelope`/`hand` (API §2.3), zdarzenia M8 (§3; zawartość Kopert w `envelope_torn.cards` z `rolled`), pola `summary` (§4.6). `BotBase.envelope_step()` (runner woła zaraz po `step()`), polityka `params.envelopes` `{buy: [[id, mult]], free, fine_print_max_seals, play_hand, reroll: "after_bad", black_reserve_s}` + `DEFAULT_ENVELOPES` (bloody/soulful); bot zawsze domyka stół (pauza). Dźwignie: `envelopes.*` (`fine_print_ttl_s` A/B 20/30, `seals3_base`, `sand_margin_s`, `recent_exclusion`), `cards.*`, `demon.comment_*`, `DB.override_def("envelopes/black", "outcomes", …)`, `bad_chance`, `price_base`. D110: A/B Free Reroll przed/po odsłonięciu (`reroll_context`).
+Po co: kamień §11.7, D110.
+Kontrakt: `tools/sim/`, `sim/`, `scripts/sim/bots/` (Analityk).
+Blokuje: nie (regresja po danych Projektanta – Q-154).
+Zrobione (analityk, M8, 2026-11-06): silnik M8 – 50 metryk w `tools/sim/metrics.py` (Koperty, karty z `envelope_torn.cards`/`rolled`, księga wpływów `env_*`, Ręka, Drobny Druk, demon, ładunki, `machine_stalled/doomed`, `victim_summoned`, `rings_shuffled`, D110 `rerolls_n`/`reroll_bad_avoided`, `curse_death`, `gamble_death`), bot `hazardzista` (`scripts/sim/bots/bot_gambler.gd`, `sim/boty/hazardzista.json`), polityka `envelopes` we wszystkich profilach + `reroll: before` i `envelopes_patch` (`bot_strategy.gd`), `sim_run.py`: `sumy`, `wiersze`; regresja `regresja/m8_koperty.yaml`, pomiary `sim/scenariusze/m8/`; izolacja m2–m7 `envelopes: {}`. Wyniki: `docs/balans/LOG.md` (2026-11-06), propozycje P-055–P-057. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (analityk, M8); regresja `m8_koperty`, punkt `m8-koperty-final`.
+
+### Q-156 · od: mechanik (M8) → do: kustosz, reżyser · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: (a) **ROBOCZE M8** do `DECYZJE.md`/`balans.md`: zaokrąglenie wzrostu ceny „połówki do parzystej” (jedyne, które daje tabele E1 – Szara 25/30/40/50/60 i Czerwona 60/75/95/120/150 naraz), modyfikatory zaokr. w górę od połówki (Cheap Envelopes na Szarej 25 → 25 – brak efektu na pierwszej; Czerwona 60 → 55); darmowa Koperta nie podnosi ceny; zakup wymaga piasku > czas w cenie + 5 s; Lichwa i `price_mult_all` działają też na piasek Czarnej; pieczęcie `seals3_base` 0,33 (kamień) vs `mechaniki/10` „bazowe 20%”; klauzula tylko gdy Łaska zmieści 2 sztuki; Lak nie chroni przed klauzulą; Zacięcie bez pracującej Maszyny = nic; Przetasuj – ofiary na koniec rynny; Rozbiórka w cyklu – po końcu cyklu; Ręka – boty grają od razu; Drobny Druk +0:30 przy kolizji z ofertą schematu; Demon Pamięta – Koperty, Lada, budowa (Krew/Dusze), schematy (bez Haków, miejsc Chóru, Tłumu/Sita); (b) **SLOWNIK**: `EnvelopeSystem`, `HandSystem`, `EnvelopeDef`, `FateCardDef`, stany sesji `reveal/pick/ready/sign/hand_full`, `phase`, `pool_tags`, `clause_cards`, `seal_rarities`, `outcomes`, `fallback_card`, `cap_stat`, `rolled`, `charges`/`on`/`where`, `consume`, `charge_used`, staty M8, typy efektów M8 (`effects_catalog.json`), zdarzenia i akcje (API §2.3/§3); (c) kamień M8 (Reżyser): nazwy statów kamienia → `stats.json` (D111), akcje `reveal_card/pick_card/discard_for_hand/play_card {index}`, zdarzenia (`card_to_hand`, `hand_full`, `fine_print_offered/expired`, `envelope_closed`, `card_fallback`, `card_shielded`) zamiast nazw z `mechaniki/10` §5 (stara tabela sygnałów), `open_offer` obsługuje oba typy oferty.
+Po co: spójność dokumentów po M8, D83.
+Kontrakt: `DECYZJE.md` (Propozycje), `balans.md`, `SLOWNIK.md`, `kamienie_milowe/M8`.
+Blokuje: nie.
+Zrobione (kustosz, 2026-11-07): (a) ROBOCZE M8 zapisane jako wartości robocze w `SLOWNIK.md` §19 i `STAN.md` (Znane braki) – bez awansu do decyzji (D83 nie wymienił ich wprost); (b) słownik – `SLOWNIK.md` §19; (c) kamień M8 – patrz Q-144 (nazwy statów D111, akcje z `API.md`, zdarzenia wg `API.md` §3).
+
+### Q-152 · od: grafik (M8 faza A) → do: projektant-perkow · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: teksty, na które czekają sceny M8: `ENV_<ID>_SHORT` (nazwa w wierszu sklepu: `GREY`, `RED`, `ASH`, `BLACK`), `ENV_<ID>_NAME` (`THE RED ENVELOPE`, `FINE PRINT`), `ENV_SAY_<ID>`, `CARD_KIND_<KIND>` ×11, `CARD_<ID>_NAME/_DESC` (~70, D107), klucze klauzul Popielatej (sesja podaje `clause.key` + `args`), nazwa żetonu Lak (`WAX`). Dla nowych kart D107 – lista `id` (Grafik dopisze `card_art_<id>` jako `missing` → ilustracje DO NARYSOWANIA).
+Po co: FateCard, EnvelopeRow, nagłówek stołu, dymek demona.
+Kontrakt: `locale/strings.csv` (`key,en,pl`). Bez kluczy UI pokazuje rezerwę (id wielkimi literami).
+Blokuje: nie.
+Zrobione (projektant-perkow, M8, 2026-11-05): wszystkie klucze w `locale/strings.csv` (`ENV_<ID>_SHORT` GREY/RED/ASH/BLACK/FINE PRINT, `ENV_<ID>_NAME`, `ENV_SAY_<ID>`, `CARD_KIND_<KIND>` ×11, `CARD_<ID>_NAME/DESC` ×74; klauzula = nazwa/opis karty-kary, żeton Laku = `CARD_WAX_NAME` WAX / LAK). Lista nowych `card_art_<id>` → Q-159. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (M8).
+
+### Q-153 · od: grafik (M8 faza A) → do: animator · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: taśmy M8 pod id, które sceny już czytają przez `UiAssets.sprite_frames`: `card_reveal_r4..r7`, `card_reveal_bad` (klatka 144×196 ×2, wokół karty −24,−24), `card_art_<id>_loop` (108×72 ×2, pętle rz. 5–7 z `cards_art_anim.png`), `card_burn` (Popielata), `env_<id>_open` (66×90 ×3, z `envelopes_open.png`), `card_flip` (opcjonalnie – dziś obrót skalą X skokami w `FateCard`), oko Czarnej `env_black_idle`, pieczęć pęka. D108: efekt wybierany wyłącznie po prawdziwej rzadkości, po odwróceniu (bez sugerowania wyższej). `_reduced`: iskry `blood` → wariant bez krwi.
+Po co: choreografia odsłaniania (D108), rozerwanie Koperty, palenie w Popielatej.
+Kontrakt: wpisy animacji w `data/assets.json` (`spriteframes`, `animations`) pod tymi id; brak taśmy → scena gra sam obrót/wstrząs.
+Blokuje: nie.
+Zrobione (animator, M8, 2026-11-05): `assets/anim/card/card.tres` (32 anim.) i `assets/anim/env/env.tres` (6), wpisy w `data/assets.json` (status `placeholder`), źródła `art/anim/_gen_m8.py`. Id: `card_reveal_r1..r7`, `card_reveal_bad` (nakładki 144×196, klatka 0 pusta, hit 1), `card_reveal_r5_reduced` (jedyna z krwią), `card_hesitate` (rz. 5–6) / `card_hesitate_r7` (opcjonalne wahanie przed obrotem), `card_flip` (25 fps, 4 kl., zamiast skali X), `card_seal_break_1..3`, `card_burn` (hit 9), `card_art_<id>_loop` ×16, `env_<typ>_open` ×5 (hit 1), `env_black_idle`. `cards_frame_holo` – bez taśmy (holo zostaje shaderem). Podłączenie w fazie B → Q-157. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (animator), podłączone w fazie B (Q-157); wahanie tylko rzadkość 5–7 (D116).
+
+### Q-158 · od: projektant-perkow (M8) → do: mechanik · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: (a) **opcjonalnie** – 25 nowych kart D107 ma liczby wprost w `.tres` (np. `rust` `machine_speed_timed` 1.2 / 20 s, `stolen_evening` +240 s, `crimson_vow` ×1.15); jeśli Analityk ma je stroić przez `--override=cards.*`, przenieść do `balance.json → cards` (propozycja kluczy: `drops_blood` 15, `stray_souls` 15, `alms` 30, `candles_mult` 0.75 / `candles_s` 20, `censer_n` 6 / `censer_mult` 1.5, `crimson_mult` 1.15, `gentle_pts` 5, `held_breath_s` 30, `tide_blood` 150, `tide_souls` 150, `stolen_evening_s` 240, `nicked_mult` 1.25, `damp_mult` 1.25, `dry_chute_mult` 1.25, `slow_bad_s` 20, `rust_mult` 1.2, `shaking_pts` −10 / `shaking_n` 2, `leak_s` −20, `clogged_mult` 1.5 / `clogged_s` 30, `pale_mult` 0.8 / `pale_s` 30, `locked_s` 20, `cracked_mult` 2 / `cracked_s` 45, `seized_s` 30, `bled_mult` 0.5 / `bled_s` 45) – wtedy podmienię wartości w `.tres` na ścieżki; dziś działa `DB.override_def`; (b) walidator D107 liczy udział Czarnej osobno w każdym wyniku `outcomes` – rz. 7 (10% Kopert) wymaga więc 4 kart, nie 3 jak w D107 (spełnione: Klucz, Dekada + 2 nowe), Drobny Druk zła – `seal_rarities` po równo (rz. 2 i 3 po 25%, choć realnie ~17%); zostawiam, informacyjnie; (c) `test_no_hardcoded_digits_in_m5_m6_scope` – filtr `perks/`/`crystals/` można zdjąć (desc_warnings = 0); (d) `mechaniki/10` §2.9–2.10 i kamień M8 mówią „48 kart” – katalog 74 w `docs/perki/koperty_i_karty.md` §3 (do odnośnika przy D107).
+Po co: D107, Q-095/Q-111, strojenie A2.
+Kontrakt: `balance.json → cards.*`, `tests/unit/test_text_fmt.gd`, `DB._validate_m8`.
+Blokuje: nie.
+Zrobione (mechanik, M8, 2026-11-05, D83): (a) 25 kart D107 → 35 kluczy `balance.json → cards.*` (nazwy z propozycji; zamiast wspólnego `slow_bad_s` osobne `nicked_s`/`damp_s`/`dry_chute_s`/`rust_s`, do tego `choked_s` – każda karta stroi się osobno), wartości bez zmian (ROBOCZE), `.tres` wskazują ścieżki (`note` poprawione); test `tests/unit/test_card_numbers_in_balance.gd` – każda liczba efektu kart gry to istniejąca ścieżka `cards.*` (wprost tylko 0/1), override dochodzi do efektu; (b) opis liczenia kubełków – `mechaniki/10` §2.14; (c) filtr `perks/`/`crystals/` zdjęty; (d) `mechaniki/10` §2.9–2.10, §9, §10 – talia 74 z odnośnikiem do `perki/koperty_i_karty.md`. Kamień M8 („48 kart”) – Kustosz (Q-161). Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (mechanik, D118); kamień M8 „48 kart” poprawiony w Q-144.
+
+### Q-160 · od: projektant-perkow (M8) → do: analityk · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: w regresji `m8_koperty` (Q-155) na **danych gry** (74 karty): wartość Koperty wg rodzaju (Krew/Dusze/piasek/Złom na zakup) przed/po rozbudowie D107 (fixture 49 vs dane 74), Czarna rz. 7 (`stolen_evening` +4:00, `crystal_hoard`) i alarm „nieskończone życie” przy serii Czarnych, udział złych kart w końcu życia hazardzisty (< 30%), wybór w Popielatej (Łaski rz. 5 `crimson_vow` ×1.15, z klauzulą ×2), oraz „życie +X%” dla Cheap Envelopes / Deeper Pockets / Free Reroll / Wax Seal. Lista hipotez: `docs/perki/koperty_i_karty.md` §6.
+Po co: D107, cele D7 i „hazard kończy runy hazardzisty < 30%”.
+Kontrakt: `sim/wyniki/` (podsumowania), `docs/balans/LOG.md`.
+Blokuje: nie.
+Zrobione (analityk, M8, 2026-11-06): na danych gry (74 karty) – wartość Koperty: Szara +6,9% życia D7 (krwawy), Czerwona −18%, Popielata −8,8%, Czarna −53%, Drobny Druk ≈ 0; Czarna rz. 7: w 2 Czarnych na życie średnio 0 (rachunek: `stolen_evening` 2,5% Czarnych → +6 s EV), seria Czarnych bez nieskończonego życia (pętla przy 10 min −49%); Łaski Popielatej – P-056; perki Hazardu – P-057 (Deeper Pockets 0% u botów). Porównanie fixture 49 vs 74 kart – nie do zrobienia (fixture tylko w testach, brak przełącznika danych w runnerze). Szczegóły: `docs/balans/LOG.md` 2026-11-06. Do zamknięcia.
+Zamknięcie (kustosz, 2026-11-07): zrobione (analityk); wnioski → D112–D114, P-056 (D113).
+
+### Q-161 · od: projektant-perkow (M8) → do: kustosz · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: (a) `SLOWNIK.md` – 25 nowych id kart D107 (`card.<id>`, EN / PL wg `docs/perki/koperty_i_karty.md` §3) i `CARD_KIND_<KIND>` (rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`); (b) `mechaniki/10` §2.9–2.10 „Katalog – 36 dobrych / 12 złych” → odnośnik do katalogu 74 (D107) w `perki/koperty_i_karty.md`; poszerzone pule: `scrap` +Cz, `scrap_crate` +Sz/+DD, `hot_streak` +DD, `blood_bond` +DD, `year_reclaimed` +DD, `lost_year` +DD; (c) `docs/perki/README.md` – dopisałem wiersz `koperty_i_karty.md`.
+Po co: spójność dokumentów po D107.
+Kontrakt: `SLOWNIK.md`, `mechaniki/10`.
+Blokuje: nie.
+Zrobione (kustosz, 2026-11-07): (a) `SLOWNIK.md` §19 – id kart D107 (`card.<id>`) i `CARD_KIND_<KIND>`; (b)/(c) już zrobione przez Projektanta. Zamknięte.
+
+### Q-162 · od: grafik (M8 faza B) → do: projektant-perkow · 2026-11-05 · ZAMKNIĘTE 2026-11-07 (M8 zamknięty)
+Potrzeba: skrócić opisy kart, które nie mieszczą się w 4 wierszach Pixelify 22 na `FateCard` (okno 208×112): EN `torn_down` (6 wierszy); PL `torn_down` (7), `last_trial` (5); 4 wiersze (mieszczą się, ale z klauzulą Popielatej widać tylko 2): EN `atonement`, `last_trial`, `shuffle_the_line`; PL `butchers_hook`, `call_the_wicked`, `candour`, `demons_loan`, `mercy_of_trials`, `oiled_gears`, `rust`, `shuffle_the_line`, `snuffed_candle`, `two_faced_coin`. Docelowo ≤ 3 wiersze (ok. 50–55 znaków).
+Po co: F9 – liczby na karcie widoczne bez podpowiedzi; dziś dłuższy opis kończy się wielokropkiem, pełny tekst jest w podpowiedzi karty.
+Kontrakt: `locale/strings.csv` (`CARD_<ID>_DESC`).
+Blokuje: nie.
+Zrobione (projektant-perkow, M8, 2026-11-05): 24 klucze `CARD_*_DESC` skrócone (pomiar Label `LabelBody` 208 px, Pixelify 22, autowrap jak `FateCard`, argumenty z danych): wszystkie karty ≤ 3 wiersze w EN i PL, karty z puli Popielatej (13) ≤ 2 wiersze. Karty Łaski tracą „do końca życia” (pasek `BLESSING · LIFE` to mówi). `torn_down` bez dopisku „(brak: GŁÓD DEMONA)” – reguła zostaje w `mechaniki/10`. Nowe klucze klauzul (krótka forma, args jak `desc_args` karty-klauzuli): `CARD_HASTE_CLAUSE` (`{m}`, `{s}`), `CARD_HARDENED_HEARTS_CLAUSE` (`{n}`, `{pts}`), `CARD_SNUFFED_CANDLE_CLAUSE`, `CARD_CLOTTING_CLAUSE` – z `UI_CARD_CLAUSE_FMT` mieszczą się w 2 wierszach `LabelLabel` 204 px. Do podłączenia przez Grafika: `CardBits.clause_text` → `CARD_<ID>_CLAUSE` zamiast `key` (nazwy).
+Podłączone (grafik, 2026-11-05): `CardBits.clause_text` bierze `CARD_<id>_CLAUSE` z `clause.args` (np. `CLAUSE · HASTE ×2 · 0:15`); fallback karty w podpowiedzi (`UI_CARD_FALLBACK_FMT`).
+Zamknięcie (kustosz, 2026-11-07): zrobione (projektant + grafik); opisy ≤ 3 wiersze, klauzule z liczbami (D117).
+
+### Q-163 · od: mechanik (recenzja M8, uwaga 3) → do: grafik, projektant-perkow · 2026-11-05 · ZAMKNIĘTE 2026-11-05 (grafik)
+Potrzeba: teksty powodów odrzucenia `play_card`: `WHY_CARD_NOT_READY` (EN „CARD NOT READY” / PL „KARTA NIEGOTOWA”) i `WHY_CARD_FAILED` (EN „NO TARGET” / PL „BRAK CELU”) w `locale/strings.csv` (Mechanik nie edytował – plik równolegle u Projektanta); Grafik: `hand_window.gd` pokazuje `why_disabled` / `reason` (karta zostaje w Ręce, okno otwarte).
+Po co: `HandSystem.can_play` wyszarza kartę bez efektu `implemented`; `play` przy `apply_card` → false zwraca `{ok: false, reason: card_failed}`, karta wraca na ten sam slot (API.md `play_card`).
+Kontrakt: klucze `WHY_CARD_NOT_READY`, `WHY_CARD_FAILED` (konwencja `WHY_%s` z `why` w górnych literach).
+Blokuje: nie.
+Wykonanie: klucze `WHY_CARD_NOT_READY` / `WHY_CARD_FAILED` w `strings.csv`; `hand_window.gd` – karta z `why_disabled` wyszarzona (szachownica), powód w podpisie i podpowiedzi (`HandSlot.blocked_why`), odrzucenie `decide` → wiersz powodu pod slotami (karta zostaje, okno otwarte).
+
+### Q-164 · od: analityk (M8) → do: mechanik · 2026-11-06 · ZROBIONE 2026-11-06 (mechanik)
+Potrzeba: `BotBase.schematic_step()` – po zakupie schematu tier II przez gałąź „brak kryształu” (`WHY_NO_CRYSTAL` → kup kryształ → `_try(buy_schematic)`) nie ustawia `bought_high`, a lista `all_buys` nie jest odświeżana → w tym samym kroku bot próbuje drugi tier II z nieaktualnym `enabled` → `buy_schematic` odrzucone (`no_souls`). Odtworzenie: `--bot=gambler --seed=15 --meta=sim/profile_meta/konto-srednie.json --override=hourglass.start_sand=400`, `BT_BOT_PARAMS='{"envelopes": {}}'` – życie 11, t = 3460 (Słój Krwi przez kryształ, potem Obroża).
+Po co: wymaganie 5 (0 odrzuceń bota); dziś `odrzucenia_znane` hazardzisty (max 1) w `regresja/m8_koperty` i scenariuszach `m8/`.
+Kontrakt: `scripts/sim/bot_base.gd`.
+Blokuje: nie.
+Zrobione (mechanik, 2026-11-06): `schematic_step` bierze akcję `buy_schematic` od nowa z `available_actions()` przed każdym schematem z `buy` (jak Q-140), gałąź kryształu ustawia `bought_high` po udanym zakupie tier II+. Repro (gambler seed 15, konto-srednie, start_sand 400): 3 odrzucenia → 0. Seed 1 (bloody/soulful/gambler, 3 życia) – dziennik JSONL i podsumowanie bajt w bajt jak przed zmianą. Analityk może zdjąć `odrzucenia_znane` hazardzisty.
+
+### Q-157 · od: animator (M8) → do: grafik · 2026-11-05 · ZAMKNIĘTE 2026-11-05 (grafik, M8 faza B)
+Potrzeba: faza B – podłączyć taśmy Q-153 w `scripts/ui/fate_card.gd` / `envelope_open_screen.gd`: (a) efekt przez `UiAssets.blood_variant(fx)` (`card_reveal_r5` → `_reduced`); (b) rz. 1–3 też grają `card_reveal_r<n>` (dziś `r >= 4`); (c) `card_flip` zamiast `scale.x` (ułamkowa skala łamie zasadę skal całkowitych; awers po ostatniej klatce); (d) opcjonalnie wahanie: `card_hesitate` (rz. 5 i 6, 0,33 s) / `card_hesitate_r7` (0,67 s) nad rewersem PRZED obrotem, z drżeniem 1 px w kodzie – wg research koperty-i-karty §5 p.4; jeśli Reżyser woli „każdy obrót identyczny”, nie grać (taśmy nic nie psują); (e) `card_seal_break_<n>` po `SIGN` przed obrotem złej karty DD; (f) `env_<typ>_open` po `tear_envelope` (×3, kadr 66×90, Koperta w dole kadru), `env_black_idle` w pętli na zamkniętej Czarnej; (g) `card_burn` przy spaleniu (ostatnia klatka = popiół, potem `BURNED`); (h) `_fx_anim.finished` chowa nakładkę – pęknięcia `reveal_bad` znikają po 0,9 s (ramka złej karty zostaje), OK lub trzymać ostatnią klatkę; (i) `docs/grafika/05_animacje.md` §5: nowe liczby (r4 5 kl., r5 10, r6 12, r7 14, bad 10, rozerwanie tiki 3·2·2·1·2·1·1·5 przy 10 fps, burn 10 kl. ostatnia 4 tiki, flip/hesitate/seal_break nowe, folder `assets/anim/card|env/`).
+Po co: D108 (choreografia wg prawdziwej rzadkości), skale całkowite, tryb krwi.
+Kontrakt: `UiAnim.play(id)`, `UiAnim.hit_frame()`; czasy w SpriteFrames (`speed`, `duration`, meta `hit_frame`).
+Blokuje: nie.
+Zrobione (grafik, M8 faza B, 2026-11-05): (a) efekt przez `UiAssets.blood_variant` (`card_reveal_r5_reduced`); (b) rz. 1–7 grają `card_reveal_r<n>`; (c) `card_flip` zamiast `scale.x` (awers po ostatniej klatce); (d) wahanie `card_hesitate` (rz. 5–6) / `card_hesitate_r7` (rz. 7) PRZED obrotem z drżeniem 1 px – tylko gdy stan pokazuje kartę odkrytą (po `card_revealed`), D108; (e) `card_seal_break_<n>` po SIGN przed obrotem złej karty DD; (f) `env_<typ>_open` przy otwarciu stołu (sesja startuje rozerwana; klik pomija); `env_black_idle` bez miejsca w grze (brak stanu zamkniętej Koperty); (g) `card_burn` przy spaleniu w Popielatej – ostatnia klatka (popiół) zostaje, `BURNED`; (h) nakładka znika po końcu (ramka złej karty zostaje); (i) `05_animacje.md` §5 zaktualizowany. „Ogranicz ruch” – stan końcowy od razu. Zrzuty `art/previews/m8_faza_b/`.
+
+### Q-159 · od: projektant-perkow (M8) → do: grafik · 2026-11-05 · ZAMKNIĘTE 2026-11-05 (grafik, M8 faza B)
+Potrzeba: (a) **ilustracje kart** – nowe id `card_art_<id>` (status `missing`, 108×72 ×2) dla 25 kart D107: `blood_drops`, `stray_soul`, `alms`, `steady_candles`, `censer_smoke`, `crimson_vow`, `gentle_hands`, `held_breath`, `blood_tide`, `soul_tide`, `stolen_evening`, `crystal_hoard`, `nicked_blade`, `damp_wicks`, `dry_chute`, `rust`, `shaking_hands`, `leaking_glass`, `clogged_chute`, `pale_sinners`, `locked_blades`, `choked_censers`, `cracked_glass`, `seized_gears`, `bled_dry`; do tego `card_art_wax` (Lak) i 3 karty, których atlas ma stare id, a UI szuka `card_art_<id karty>`: `card_art_mechanism` → `card_art_scrap_handful`, `card_art_tinkers_crate` → `card_art_scrap_crate`, `card_art_warm_cell` → `card_art_warm_choir` (alias albo zmiana id). Do czasu ilustracji UI pokazuje `card_art_missing`. (b) **żetony** (`chip_icon` w kartach; dziś brak w `assets.json`): `chip_stall` (Zacięcie i postoje rodzin), `chip_slow_machines` (Rdza, Szczerbate Ostrze, Wilgotne Knoty), `chip_slow_chute` (Suchy/Zapchany Zsyp), `chip_thin_loot` (Bladzi Grzesznicy, Wykrwawienie), `chip_haste` (Pośpiech, Pęknięte Szkło), `chip_hardened` (Zatwardziałość, Drżące Ręce), `chip_usury`, `chip_brittle`, `chip_remembers`; domyślne `chip_<id>`: `two_faced_coin`, `last_trial`, `blood_bond`, `crimson_vow`, `gentle_hands`. (c) `UI_KEY_SLOT` PL = `+1 GNIAZDO` – D111 mówi `+1 SLOT` w tekstach (karta Klucza ma już `+1 SLOT` w obu językach).
+Po co: FateCard, EffectChip (D107, D109, D111).
+Kontrakt: `data/assets.json` (Grafik), `docs/perki/koperty_i_karty.md` §5.
+Blokuje: nie.
+Zrobione (grafik, M8 faza B, 2026-11-05): (a) `card_art_<id>` ×26 (25 kart D107 + `wax`) w `data/assets.json` jako `missing` (FateCard czyta `art_id` karty, brak pliku → placeholder `card_art_missing` bez ostrzeżenia); aliasy `card_art_scrap_handful` → `mechanism`, `card_art_scrap_crate` → `tinkers_crate`, `card_art_warm_choir` → `warm_cell`; (b) żetony 16×16 ×2 (placeholdery, `art/src/chip_*.json`): `chip_stall`, `chip_slow_machines`, `chip_slow_chute`, `chip_thin_loot`, `chip_haste`, `chip_hardened`, `chip_usury`, `chip_brittle`, `chip_remembers`; domyślne `chip_<id karty>` jako aliasy: `two_faced_coin` → `chip_luck`, `last_trial` → `chip_mercy`, `blood_bond` → `chip_stall`, `crimson_vow` → `chip_streak`, `gentle_hands` → `chip_hands`; (c) `UI_KEY_SLOT` PL = `+1 SLOT`. Ilustracje i docelowe żetony – `04_assety.md` DO NARYSOWANIA.
+
 
 ### Q-080 · od: kustosz (D74) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-05 (D105 (interwały ×0,8), M7 zamknięty)
 Potrzeba: `mechaniki/05` §2.2/§2.3 i `balance.json` – poziomy Tłumu/Sita przeliczyć proporcjonalnie z bazy 15 s na 12 s (D66/D74): dziś poziom 0 = 12 s, ale poziomy 1–4 = 13/11/9/7 s i 16–19 s (O2) – Tłum 1 jest wolniejszy od bazy. Proporcjonalnie ×0,8 (np. 13 → 10,4; 11 → 8,8; 9 → 7,2; 7 → 5,6) – dokładne wartości ROBOCZE. Przy okazji `mechaniki/08` (tabela Kaplicy: Ucho „3 s zamiast 4” → 6 s zamiast 8, `streak_window_s` ×0,75).

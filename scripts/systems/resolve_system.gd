@@ -22,6 +22,10 @@
 # trophies.marked_min_tier – Klepsydra ZAMIAST zwyklego rzutu (ROBOCZE), inaczej rzut. Naznaczony: smierc (Wyrok
 # i Proba – ROBOCZE) +victims.marked_kill_years (YearsSystem), ocalenie w Probie – strumien lat, Pokuta – nic
 # (marked_resolved {outcome: lost}). Zla waluta: Lata tak (ROBOCZE, 05 §3), Trofeum nie.
+# M8 (Karty Losu): trial_fixed_chance >= 0 (set – Dwie Strony Monety 0.5, Ostatnia Proba 0) = szansa dokladnie ta
+# liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
+# kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
+# nie zuzywaja), loot (ofiara z lupem > 0 w swojej walucie) – EffectSystem.consume.
 # Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, 08 §2.7. Instancja: Run.resolve.
 class_name ResolveSystem
 extends RefCounted
@@ -104,6 +108,9 @@ static func sin_match(def: MachineDef, v: VictimSystem.VictimInst) -> bool:
 ## przycieta do [resolve.trial_survive_min, trial_survive_cap] (F9 – ta sama liczba w UI).
 ## v = null -> szansa Maszyny bez ofiary (popup).
 func trial_chance(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> float:
+	var fixed := effects.stat(&"trial_fixed_chance")
+	if fixed >= 0.0:
+		return clampf(fixed, 0.0, 1.0)
 	var def := DB.machine(m.def_id) as MachineDef
 	var pts := float(def.trial_base_survive) + effects.stat(&"trial_survive_add") + helper_pts(m) + _crystal_pts(m)
 	if v != null:
@@ -210,6 +217,9 @@ func _resolve_one(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem
 		&"trial":
 			o = _trial(m, def, v, match_sin, idx, n, extra)
 	_ctx = {}
+	var cur := "blood" if int(o.get("blood", 0)) > 0 else ("souls" if int(o.get("souls", 0)) > 0 else "")
+	if cur != "":
+		effects.consume(EffectSystem.ON_LOOT, {"currency": cur, "family": String(def.family)})
 	return o
 
 
@@ -240,11 +250,15 @@ func _trial(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"helper_pts": helper_pts(m), "helper_class": _helper_class(m),
 	})
 	var tm := effects.stat(&"trial_loot_mult")
+	var o: Dictionary = {}
 	if survived:
-		return _spare(m, def, v, tm, match_sin, true)
-	var o := _kill(m, def, v, tm, match_sin, true, extra)
-	if backfire:
-		_jar_backfire(m, def, v, o)
+		o = _spare(m, def, v, tm, match_sin, true)
+	else:
+		o = _kill(m, def, v, tm, match_sin, true, extra)
+		if backfire:
+			_jar_backfire(m, def, v, o)
+	if role == ROLE_ROLL:
+		effects.consume(EffectSystem.ON_TRIAL, {"family": String(def.family)})
 	return o
 
 
@@ -417,7 +431,8 @@ func _blood(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		_hooks_pct()]
 	if match_sin:
 		parts.append(effects.stat(&"sin_match_bonus_pct"))
-	var mult := effects.stat(&"blood_mult")
+	var mult := effects.stat(&"blood_mult") * effects.stat_ctx(&"card_loot_mult",
+		{"currency": "blood", "family": String(def.family)})
 	if def.family == &"verdict":
 		mult *= effects.stat(&"blood_mult_verdict")
 	return _final(v.blood * fam_mult * def.loot_mult * bonus_factor(parts) * mult)
@@ -429,7 +444,8 @@ func _souls(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		return 0
 	var parts: Array[float] = [effects.stat(&"sin_match_bonus_pct") if match_sin else 0.0,
 		_crystal(m, &"loot_bonus_pct")]
-	var mult := effects.stat(&"souls_mult")
+	var mult := effects.stat(&"souls_mult") * effects.stat_ctx(&"card_loot_mult",
+		{"currency": "souls", "family": String(def.family)})
 	if def.family == &"penance":
 		mult *= effects.stat(&"souls_mult_penance")
 	return _final(v.souls * fam_mult * def.loot_mult * bonus_factor(parts) * mult)

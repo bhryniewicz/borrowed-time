@@ -4,6 +4,7 @@
 # zakładki poza MACHINES zablokowane (`NOT YET`).
 # M4: zakładki CRYSTALS (CrystalsTab), ROOMS (RoomsTab), DEMON (DemonTab) otwarte; żetony EffectChip i plakietki
 # kar pod klepsydrą (EffectChips); otwarcie Lady → DEMON, Zaplecza → ROOMS.
+# M8: zakładka ENVELOPES (EnvelopesTab – sklep Kopert, `FREE ×n`, następny Drobny Druk).
 # UI tylko czyta stan i słucha EventBus – nic nie liczy, nic nie zapisuje.
 extends PanelContainer
 
@@ -17,8 +18,8 @@ const TABS := [
 	[&"demon", &"icon_pact", 2, "TAB_DEMON"],
 ]
 const TAB_SIZE := Vector2(50, 50)
-## Zakładki dostępne (M4: + CRYSTALS, ROOMS, DEMON; M6: + HELPERS; ENVELOPES – M8).
-const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"helpers", &"rooms", &"demon"]
+## Zakładki dostępne (M4: + CRYSTALS, ROOMS, DEMON; M6: + HELPERS; M8: + ENVELOPES).
+const TABS_OPEN: Array[StringName] = [&"machines", &"crystals", &"helpers", &"envelopes", &"rooms", &"demon"]
 ## ekran (screen_opened) → zakładka
 const SCREEN_TAB := {"counter": &"demon", "backroom": &"rooms", "chapel": &"rooms", "scrapyard": &"rooms",
 	"choir": &"rooms", "alembic": &"rooms", "hooks": &"rooms"}
@@ -143,6 +144,8 @@ func refresh() -> void:
 			_list_info.text = tr("UI_TIME_STOPS")
 		&"helpers":
 			_list_info.text = HelpersTab.header()
+		&"envelopes":
+			_list_info.text = tr("UI_ENV_CLICK_BUY")
 		_:
 			_list_info.text = tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total})
 	for id: StringName in _tab_buttons:
@@ -200,8 +203,8 @@ func _build_lists() -> void:
 	scroll.add_child(box)
 	box.add_child(mt)
 	_lists[&"machines"] = mt
-	for pair: Array in [[&"crystals", CrystalsTab.new()], [&"helpers", HelpersTab.new()], [&"rooms", RoomsTab.new()],
-			[&"demon", DemonTab.new()]]:
+	for pair: Array in [[&"crystals", CrystalsTab.new()], [&"helpers", HelpersTab.new()],
+			[&"envelopes", EnvelopesTab.new()], [&"rooms", RoomsTab.new()], [&"demon", DemonTab.new()]]:
 		var n: Control = pair[1]
 		n.name = "%sTab" % String(pair[0]).capitalize()
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL

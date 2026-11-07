@@ -1,0 +1,34 @@
+{
+ "id": "icon_hand",
+ "out": "assets/sprites/cards/icon_hand.png",
+ "note": "Ręka – dwa rewersy kart (przycisk `HAND n/m` na dolnym pasku) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   ".VVVVVVVV.......",
+   "VAAAAAAAAV......",
+   "VAvvvvvvDV......",
+   "VAvvvVVVVVVVVVV.",
+   "VAvvvVrrrrrrrrV.",
+   "VAvvvVrvvvvvvDV.",
+   "VAvvvVrvvvvvvDV.",
+   "VAvvvVrvvrrvvDV.",
+   "VAvvvVrvrbrrvDV.",
+   "VAvvvVrvrrbrvDV.",
+   "VAvvvVrvvrrvvDV.",
+   "VADDDVrvvvvvvDV.",
+   ".VVVVVrvvvvvvDV.",
+   ".....VrvvvvvvDV.",
+   ".....VrDDDDDDDV.",
+   ".....VVVVVVVVVV."
+  ]
+ ]
+}

@@ -5,6 +5,8 @@ nazwa: m7-trofea
 hipoteza: "Trofea, rzadcy, Naznaczeni i Zsyp działają w pętli bota: 0 odrzuceń, pomocnik nie bierze rzadkich, rzadcy ~5%"
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
+parametry_bota: { envelopes: {} }
+# M8 (2026-11-05): izolacja od Kopert – envelopes {} (bot nie kupuje Kopert, nie podpisuje Drobnego Druku; stół domyka). Bez niej krwawy/duszny (DEFAULT_ENVELOPES) i profile z polityką `envelopes` kupują Koperty – wpływ mierzy regresja/m8_koperty (A/B koperty-off vs profil, te same seedy)
 warianty:
   - {_etykieta: baza}
   - {_etykieta: zycie-d7, hourglass.start_sand: 400}

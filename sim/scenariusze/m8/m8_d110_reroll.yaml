@@ -1,0 +1,26 @@
+# M8 · D110: Free Reroll – REROLL po odsłonięciu (after_bad: przelosuj, gdy jest zła karta; dziś) vs tylko przed
+# odsłonięciem (before: przelosuj w ciemno zaraz po rozerwaniu – wariant reguły). Konto-srednie + Cheap Envelopes + Deeper
+# Pockets + Free Reroll; „bez perka” = wariant `+deeper_pockets` z m8-perki-hazardu (te same seedy). Rekomendacja do E7.
+nazwa: m8-d110-reroll
+hipoteza: "REROLL po odsłonięciu zdejmuje ≈ 1 przekleństwo na życie i daje +1–3% życia; przed odsłonięciem ≈ 0 (los bez informacji)"
+kryterium: "reroll_bad_avoided after_bad > 0,5/życie; Δ życia after_bad vs before > 0; before ≈ bez perka ± 1%"
+typ: ab
+perki:
+  - ["sand_reserve", "longer_queue", "fifth_slot", "slow_grains", "scrap_stash", "ripe_sinners", "borrowed_minute", "quartz_seed", "richer_damned", "deep_reserve", "careful_hands", "clockwork_heart", "cheap_envelopes", "deeper_pockets", "free_reroll"]
+warianty:
+  - {_etykieta: after_bad, bot.envelopes_patch: {reroll: after_bad}}
+  - {_etykieta: before, bot.envelopes_patch: {reroll: before}}
+nadpisania_stale: {hourglass.start_sand: 400}
+postacie: [condemned]
+boty: [krwawy, hazardzista]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [11, 12, 13, 14]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_bought, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
+wiersze: [life_length_s, envelope_spent, card_sand_s, curses_applied_n, reroll_bad_avoided, rerolls_n, gamble_death, envelopes_bought_n, blood_total, souls_total]
+odrzucenia_znane: {hazardzista: {max: 1, q: "Q-164 (BotBase.schematic_step: zakup tier II przez gałąź kryształu nie ustawia bought_high, lista all_buys nieodświeżona → buy_schematic no_souls)"}}
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

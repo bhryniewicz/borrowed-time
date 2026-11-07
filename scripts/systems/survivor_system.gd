@@ -34,6 +34,9 @@ const SOURCE_ALEMBIC: StringName = &"alembic"
 const REASON_RARE: StringName = &"rare_timeout"
 const REASON_FULL: StringName = &"full"
 const REASON_MACHINE_GONE: StringName = &"machine_gone"
+## M8 Zgaszona Swieca – czlonek Choru ucieka (strumien envelopes – Karty Losu).
+const REASON_SNUFFED: StringName = &"snuffed"
+const ENVELOPES_STREAM: StringName = &"envelopes"
 const WHY_CHOIR_FULL: StringName = &"choir_full"
 const WHY_SPECIAL_FULL: StringName = &"special_seat_full"
 const WHY_NO_CAULDRON: StringName = &"no_cauldron"
@@ -328,6 +331,20 @@ func take_for_recruit(id: int, from_choir: bool, helper_class: StringName) -> Su
 
 
 # --- Chor ---------------------------------------------------------------------------------------------------------
+
+## M8 Zgaszona Swieca: losowy czlonek Choru na miejscu zwyklym (nie Szczegolny) ucieka -> choir_left {reason:
+## snuffed}. false = pusty Chor (karta stosuje fallback_card).
+func choir_remove_random(source: StringName) -> bool:
+	if choir.is_empty():
+		return false
+	var s := choir[Rng.randi_range(ENVELOPES_STREAM, 0, choir.size() - 1)]
+	choir.erase(s)
+	s.state = REASON_SNUFFED
+	Run.choir_count = choir.size()
+	EventBus.emit(&"choir_left", {"survivor": s.id, "kind": String(s.kind), "reason": String(REASON_SNUFFED),
+		"source": String(source)})
+	return true
+
 
 ## Miejsca zwykle: start + kupione (do choir_slots_max) + stat choir_slots_add (Cieply Chor – M8).
 func seats() -> int:

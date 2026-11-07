@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"opal"
 name_key = "CRYSTAL_OPAL_NAME"
 desc_key_by_family = {"penance": "CRYSTAL_OPAL_PENANCE_DESC", "trial": "CRYSTAL_OPAL_TRIAL_DESC", "verdict": "CRYSTAL_OPAL_VERDICT_DESC"}
+desc_args = {"souls": ["@effects.verdict.0.value", "int"], "pts": ["@effects.penance.0.value", "int"], "m": ["@effects.trial.0.value", "mult"], "cap": ["resolve.survivor_chance_cap", "pct"]}
 rarity = 5
 effects = {"penance": [{"effect": "survivor_points", "value": "crystals.opal_penance_survivor"}], "trial": [{"effect": "survivor_mult", "value": "crystals.opal_trial_survivor_mult"}], "verdict": [{"effect": "souls_per_kill", "value": "crystals.opal_verdict_souls"}]}
 icon_id = &"crystal_opal_32"

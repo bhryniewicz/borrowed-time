@@ -1,6 +1,6 @@
 # API · Kontrakt logiki gry (EventBus, GameAPI, snapshot)
 
-**Stan na:** 04.11.2026 · **Kamień:** M0–M7 (zaimplementowane: M0, M1, M2, M3, M4, M5, M6, M7 – logika) · **Kanon:** `../DECYZJE.md` F11, F12, D45, D50, D51
+**Stan na:** 04.11.2026 · **Kamień:** M0–M8 (zaimplementowane: M0, M1, M2, M3, M4, M5, M6, M7, M8 – logika) · **Kanon:** `../DECYZJE.md` F11, F12, D45, D50, D51
 **Właściciel:** Mechanik. Każde nowe zdarzenie, akcja, pole `snapshot()` albo metoda autoloadu trafia tutaj **w tym samym kroku** co kod.
 **Czytają:** Grafik (UI tylko czyta stan i woła `GameAPI.decide()`), Analityk (boty, metryki z dziennika), samouczek, Recenzent.
 Architektura i kolejność ticku: `ARCHITEKTURA.md`. Tryb headless i format dziennika: `symulacja.md`.
@@ -50,9 +50,11 @@ Każdy system: `tick(ticks := 1)`, `runs_in_pause() -> bool`, `dispose()` (odł�
 | `SurvivorSystem` (M6; M2 zaślepka) | `Run.survivors` | `start_life()` (kotły), `on_survivor(m, v) -> SurvivorInst` (karta 15/30 s), `pending(id)`, `pending_all()`, `choir_member(id)`, `can_choir(s)`, `can_alembic(s)`, `decide(id, choice)`, `take_for_recruit(id, from_choir, class)`, `seats()`, `special_seats()`, `next_seat_cost()`, `can_buy_seat()`, `buy_seat()`, `income()`, `next_payment_s()`, `cauldrons_max()`, `next_cauldron_cost()`, `can_buy_cauldron()`, `buy_cauldron()`, `free_cauldron()`, `alembic_ticks()`, `can_collect(i)`, `collect(i)`, `settle(summary)`, `to_json()` (= `run.choir`), `survivors_json()`, `alembic_json()`; strumień `alembic` |
 | `HelperSystem` (M6) | `Run.helpers` | `slots()`, `can_add()`, `recruit_cost_s()`, `can_recruit()`, `add(class, origin)`, `recruit(survivor, from_choir, class, machine)`, `hire(class, price, currency, machine)`, `start_life()`, `get_helper(id)`, `for_machine(m)`, `active_at(m)` (premie), `can_assign(h, m)`, `free_machines_for(class)`, `try_auto_assign(h, m)`, `assign/unassign/dismiss`, `accepts(m)`, `pick_victim(h, m)`, `settle(summary)`, `to_json()`; `HelperDef` (`DB.helper(id)`); `MachineSystem.place_from_ring(m, victim, by, helper)` – wspólna ścieżka gracza i pomocnika; `ResolveSystem.helper_pts(m)` |
 | `TrophySystem` (M7) | `Run.trophies` | Trofea, Haki, Piec (`08` §2.7): `add(kind, victim, machine)` (pełna taca → `_burn(najstarsze, auto)`), `hang(id)`, `burn(id)`, `unhang_burn(id)`, `can_hang(t) -> {ok, why}` (`cant_hang`, `no_hook`), `hooks()`, `hooks_max()`, `next_hook_cost()` (−1 = max), `can_buy_hook()` (`max_hooks`, `no_blood`), `buy_hook()`, `hooks_bonus()` (= stat `hook_bonus_each` × powieszone), `tray_max()` (stat), `offer_rosary(n, fallback_s, source)`, `rosary_members()`, `can_rosary_pick()` (`no_rosary`, `helpers_full`), `rosary_pick(member, class)`, `static is_special(t)`, `static can_hang_kind(kind)`, `trophy_json(t)`, `hooks_json()`, `settle(summary)`, `to_json()`; `tray`, `hung`, `unseen`, `unseen_special`, `rosary_pending` | – (bez timerów) |
+| `EnvelopeSystem` (M8) | `Run.envelopes` | Koperty i Karty Losu (`10`): `price(id)`, `static base_price(def, n)`, `can_buy(id, free)`, `buy(id, free)`, `_draw` (strumień `envelopes`), `reveal/reveal_all/pick/reroll/take/discard_for_hand`, `sign/refuse/open_fine_print`, `apply_card(def, times, via)` (też Ręka), `allowed(def)` (limit Łask, `cap_stat`), `roll_seals()`, `fine_print_active()`, `busy()`, `session_json()`, `to_json()`, `settle(summary)` | nie (Drobny Druk stoi) |
+| `HandSystem` (M8) | `Run.hand` | Ręka: `slots()` (stat `hand_slots`), `add(w) -> bool`, `remove_at(i)`, `play(i)`, `is_full()`, `window_open`, `to_json()`, `settle(summary)` | – |
 | `YearsSystem` (M7, minimalny) | `Run.years_sys` | `add_years(n, source) -> float` (→ `Run.years`, `years_changed`), `add_stream(amount, every_s, count, source, victim := -1) -> id` (wypłaty co `every_s` czasu życia), `pending()`, `streams`, `by_source`, `lost`, `streams_json()`, `settle(summary)`; `life_ended` → strumienie przepadają (`years_stream_ended {reason: death}`). Lata z czasu, Próg, Kajdany – M9 | nie (strumienie stoją) |
 
-Kolejność ticku (M2, M4, M5): `Hourglass` → `effects` (wygaszanie modyfikatorów i boostów Maszyn) → `years_sys` (M7: strumienie lat) → `chute` (postęp wyceny → fala) → `machines` (cykle, odliczanie Serii; koniec cyklu → `resolve`) → `survivors` (Chór) → `helpers` (M6) → `trophies` (M7, bez timerów) → `streak` (wygaszanie) → `backroom` (M4: produkcja) → `counter` (M4: odnowienie oferty) → `schematics` (M5: oferta demona) → `demon` → `tutorial` → `life`. Start życia: `start_life` → … → `effects.apply_life_start()` (M3: perki, `effect_added` ze źródłem `perk:`/`pact:`) → `life.on_life_start()` (piasek = stat `start_sand`) → `life_started {perks}` → `Hourglass.announce()` → `Run.start_floor()` (`scrap_start`, `slots_start`; M5: `schematics.start_life()` – `schematic_bought {source: start}`; Maszyna startowa `machine_built {free: true}`, `wave_fell {start: true}`, `victim_arrived` ×2; pierścienie = stat `rings_start`) → `life.after_life_started()`. Koniec (M3): `sand_out` → `life.tick()` → `before_death()` (ratunek) albo `end_life` → `life_ended` → `_settle()` (`LifeSystem.settle` → `scars_changed {source: life}`) → `Save.save_meta()` → `life_settled` → stan `between_lives`, ekran `life_summary`.
+Kolejność ticku (M2, M4, M5): `Hourglass` → `effects` (wygaszanie modyfikatorów i boostów Maszyn) → `years_sys` (M7: strumienie lat) → `chute` (postęp wyceny → fala) → `machines` (cykle, odliczanie Serii; koniec cyklu → `resolve`) → `survivors` (Chór) → `helpers` (M6) → `trophies` (M7, bez timerów) → `streak` (wygaszanie) → `backroom` (M4: produkcja) → `counter` (M4: odnowienie oferty) → `envelopes` (M8: Drobny Druk – ustępuje ofercie schematu w tej samej chwili) → `schematics` (M5: oferta demona; czeka, gdy trwa Drobny Druk) → `demon` → `tutorial` → `life`. Start życia: `start_life` → … → `effects.apply_life_start()` (M3: perki, `effect_added` ze źródłem `perk:`/`pact:`) → `life.on_life_start()` (piasek = stat `start_sand`) → `life_started {perks}` → `Hourglass.announce()` → `Run.start_floor()` (`scrap_start`, `slots_start`; M5: `schematics.start_life()` – `schematic_bought {source: start}`; Maszyna startowa `machine_built {free: true}`, `wave_fell {start: true}`, `victim_arrived` ×2; pierścienie = stat `rings_start`) → `life.after_life_started()`. Koniec (M3): `sand_out` → `life.tick()` → `before_death()` (ratunek) albo `end_life` → `life_ended` → `_settle()` (`LifeSystem.settle` → `scars_changed {source: life}`) → `Save.save_meta()` → `life_settled` → stan `between_lives`, ekran `life_summary`.
 
 Węzły sceny (nie autoloady): `Main` (`scripts/main/main.gd`: po `life_settled` startuje nowe życie – M1, do czasu ekranów M3 Grafika; F1–F4 = akcje `debug_*` przez `decide`, M3: F6 = `debug_end_life`, F7 = `debug_add_scars`; tylko build debug), `GameLoop` (`scripts/main/game_loop.gd`), `ScreenRouter` (`scripts/main/screen_router.gd`: `register(id, path)`, `show(id, args) -> Node`, `back() -> bool`, `current()`, `depth()`, `PAUSING_SCREENS`, `static instances_created`).
 
@@ -182,6 +184,29 @@ Kształt każdej akcji z `available_actions()` (stały od M0):
 `preview` M7: `trophy_hang` → `{trophy, bonus_pct, hooks_bonus_after}`; `trophy_burn`/`trophy_unhang_burn` → `{trophy, effect: [efekty z liczbami, z `kill_capped`], sand_s, sand_requested_s, sand_capped, sand_capped_s, kill_capped, kill_cap_left_s}` (`trophy_unhang_burn` – po `unhang_burn_mult`, `TrophySystem.burn_effects(kind, unhung)`) (+ `hooks_bonus_after`). **Piasek po limicie C3 (P-050 A, F9):** `sand_s` = ile piasku faktycznie wejdzie przy tej decyzji teraz (= `trophy_burnt.sand_s`), `sand_requested_s` = liczba z danych (× mnożnik), `sand_capped` (bool) / `sand_capped_s` = ile ucina limit, `kill_capped` = Piec liczy się do limitu, `kill_cap_left_s` = reszta limitu przed spaleniem; liczy `TrophySystem.burn_preview(kind, unhung)`. UI pokazuje `sand_s` (np. `BURN · +0:15 · CAP`), nie `burn_sand_s`; `buy_hook` → `{next, max}`; `buy_crowd`/`buy_sieve` → `{level, max, next: <poziom z chute_upgrades.json> | {}}`; `rosary_pick` → jak `survivor_recruit` + `survivor`. `use_key {target: year}` i Danina na Ladzie zostają `not_yet` (M9 – `DB.milestone_ready`).
 
 ---
+
+
+### 2.3 Akcje M8 – Koperty, stół otwierania, Drobny Druk, Ręka (Q-151)
+
+Stół Koperty pauzuje (`push_pause(envelope)`); **dopóki sesja trwa, `available_actions()` zwraca tylko** `noop`, `dismiss_speech`, akcje debug i akcje sesji (kamień §7 p. 11). Sesja startuje od razu **rozerwana** (`envelope_torn` przy zakupie – rozerwanie to tylko animacja UI, bez akcji `tear_envelope`; Q-151 p. 2).
+
+| id | kind | params | koszt | why_disabled | zdarzenia |
+| --- | --- | --- | --- | --- | --- |
+| `buy_envelope` | `envelope` | `envelope: grey/red/ash/black` (+ `free: true` – darmowa z Talii, tylko `envelopes.free_envelope_choices`; lista ma ją **przed** płatną) | `{blood\|souls: n, sand_s: s}` (Czarna `{sand_s}`; darmowa `{}` = FREE, D89) | `disabled_by_shackle` (flaga `envelopes_disabled`), `envelope_open`, `no_free`, `no_currency`, `no_sand` (piasek ≤ czas w cenie + `envelopes.sand_margin_s`), `not_shop` | `action`, `envelope_bought`, `screen_opened {id: envelope}`, `envelope_torn` (+ `card_revealed` dobrej karty w Drobnym Druku). `preview {bought, name_key, mode, cards, free}` |
+| `reveal_card` | `envelope` | `index` (tylko zakryte, stan `reveal`) | – | – | `card_revealed` |
+| `reveal_all` | `envelope` | – | – | `not_ready` (nic zakrytego) | `card_revealed` ×n |
+| `pick_card` | `envelope` | `index` (Popielata, stan `pick`) | – | – | `card_picked`, `card_burned {reason: not_picked}` ×2 |
+| `reroll_envelope` | `envelope` | – | – | `no_session` (też Drobny Druk), `no_reroll` (stat `envelope_reroll_uses` − użyte ≤ 0), `taken`, `picked` | `envelope_rerolled` (D110). `preview {left}` |
+| `take_envelope` | `envelope` | – | – | `not_ready` (stan ≠ `ready`) | `card_applied` / `card_to_hand` / `card_shielded` / `card_fallback`, `envelope_taken`; pełna Ręka → `hand_full` (stan `hand_full`), inaczej `envelope_closed {reason: taken}`, `screen_closed` |
+| `discard_for_hand` | `envelope` | `index` w rzędzie `[karty Ręki…, nowe…]` (stan `hand_full`) | – | – | `card_burned {reason: hand_full}`; ostatnia → `envelope_closed` |
+| `sign_fine_print` | `envelope` | – (oferta trwa albo stół w stanie `sign`; bez otwierania – otwiera sam) | – | `no_offer` | `fine_print_signed`, `card_revealed` (zła), stan `ready` → `take_envelope`. `preview {seals, left_s}` |
+| `refuse_fine_print` | `envelope` | – | – | `no_offer` | `fine_print_refused`; `envelope_closed {reason: refused}` gdy stół otwarty |
+| `open_offer` (M8) | `screen` | – | – | jw. M5 | Drobny Druk: otwiera stół (pauza `envelope`, stan `sign`); oferta schematu – jak M5. `preview {type: fine_print\|schematic}` |
+| `play_card` | `hand` | `index` w Ręce | – | `card_not_ready` (karta bez efektu `implemented` i bez karty zastępczej – `HandSystem.can_play`) | `card_played {card, id, kind, target: chute\|demon, ok}` + efekty karty; okno Ręki się zamyka. Gdy żaden efekt nie zadziała (`apply_card` → false): `{ok: false, reason: card_failed}`, karta zostaje na tym samym slocie, okno bez zmian, bez `card_played` (jest `card_applied {ok: false, via: hand}`). `preview` = karta (`FateCardDef.to_json`) |
+| `open_hand` / `close_hand` | `ui` | – | – | `hand_open` / `hand_closed` | `screen_opened/closed {id: hand}` (**bez pauzy**, poza `Run.screens`) |
+| `use_key` | – | bez zmian (M4); karta `THE KEY` daje `+1` klucz (`key_gained {source: card:the_key}`), nigdy `+1 YEAR` (D1, D111); `target: year` – `not_yet` do M9 | | | |
+
+Stany sesji (`envelopes.session.state`): `reveal` (są zakryte) → `pick` (Popielata, wszystkie odsłonięte) → `ready` (TAKE); Drobny Druk: `sign` → (`sign_fine_print`) `ready`; po TAKE przy pełnej Ręce `hand_full`. Pole `phase` = `torn` | `hand_full` (słownik Grafika).
 
 ## 3. Zdarzenia `EventBus`
 
@@ -319,6 +344,39 @@ Każdy sygnał ma **jeden argument** `payload: Dictionary` (tylko typy JSON). Em
 | `victim_spared` (M7) | + `rare_kind`, `special`, `marked` | – | Analityk | M7 |
 | `helper_recruited` (M7) | + `free` (Różaniec) | – | Analityk | M7 |
 
+| **M8** | | | | |
+| `envelope_bought` | `envelope`, `price` (koszt), `free`, `n` (otwarte tego rodzaju), `next_price`, `life_time_s`, `wax_seal` (Czarna chroniona) | zakup (klik) | UI (stół), samouczek, Analityk (`envelopes_bought_by_kind`, `envelope_buy_share`) | M8 |
+| `envelope_torn` | `envelope`, `pick`, `count`, `say_key`, `wax_seal`, `cards` [**zawartość** `{uid, card, rarity, bad, clause, seals, revealed, rolled}` – tylko dziennik, nie UI (E2/D106); `rolled` = wylosowana rzadkość kubełka przed zejściem do sąsiedniej] | start sesji (= rozerwanie) | UI (animacja otwarcia, dymek `say_key`), `FIRST_ENVELOPE_OPEN`/`FIRST_ASH`/`FIRST_BLACK`, Analityk (`rarity_dist_by_envelope`, `bad_rate_by_envelope`, `black_outcomes`) | M8 |
+| `card_revealed` | `envelope`, `index`, `uid`, `card`, `rarity`, `is_bad`, `kind`, `timing`, `clause`, `seals` | odsłonięcie karty | UI (obrót + efekt rzadkości 1–7, D108), `FIRST_BAD_CARD`/`FIRST_RARITY_7` | M8 |
+| `card_picked` | `envelope`, `index`, `card`, `rarity`, `clause`, `options` | wybór w Popielatej | Analityk (`blessing_dist`) | M8 |
+| `card_burned` | `card`, `uid`, `rarity`, `reason` (`not_picked` / `hand_full`) | karta spłonęła | UI (`burn`), Analityk (`hand_discards`) | M8 |
+| `envelope_rerolled` | `envelope`, `reroll_context` (`before_reveal`/`after_reveal` – D110), `revealed_before`, `count`, `uses_left`, `before` [karty], `after` [karty] | REROLL | Analityk (A/B Free Reroll) | M8 |
+| `envelope_taken` | `envelope`, `cards` [id wziętych], `free`, `rerolled`, `hand_pending` | TAKE | UI, Analityk (`envelope_value`) | M8 |
+| `envelope_closed` | `envelope`, `reason` (`taken`/`refused`) | koniec sesji (pop pauzy) | UI | M8 |
+| `card_applied` | `card`, `kind`, `rarity`, `timing`, `is_bad`, `times` (klauzula = `envelopes.clause_mult`), `via` (`take`/`hand`/`clause`/`fallback`), `ok` (efekt zadziałał), `count` (sztuki Łaski) | efekty karty wykonane | UI (toast), `FIRST_KEY_CARD`/`FIRST_BLESSING`, Analityk (`dead_cards`, `curse_death_contribution`) | M8 |
+| `card_fallback` | `card`, `fallback` | żaden efekt nie zadziałał → `fallback_card` (Świeca → Sypki Piasek, Rozbiórka → Głód) | Analityk | M8 |
+| `card_shielded` | `card`, `rarity`, `uid` | Lak zatrzymał złą kartę (D109) | UI (pęknięcie pieczęci), Analityk | M8 |
+| `card_to_hand` | `card`, `uid`, `hand`, `slots` | karta na Rękę | UI (`HAND n/m`), `FIRST_HAND_CARD` | M8 |
+| `hand_full` | `pending`, `hand`, `slots` | TAKE przy pełnej Ręce | UI (rząd `HAND IS FULL`), `FIRST_HAND_FULL` | M8 |
+| `card_played` | `card`, `id`, `uid`, `kind`, `target` (`chute`/`demon`), `ok` (zawsze true), `hand`, `life_time_s` | udane zagranie z Ręki (nieudane – brak zdarzenia, karta zostaje) | UI (toast `NAME · PLAYED`), `FIRST_PLAY_CARD`, Analityk (`card_play_rate`) | M8 |
+| `fine_print_offered` | `n`, `seals`, `ttl_s`, `say_key`, `life_time_s`, `cards` (dziennik) | oferta Drobnego Druku | UI (przycisk `FINE PRINT 0:20`), `FIRST_FINE_PRINT`, Analityk | M8 |
+| `fine_print_signed` / `fine_print_refused` / `fine_print_expired` | `cards`+`seals` / `seals` / `seals` | SIGN / REFUSE / ttl minął | Analityk (`fine_print_sign_rate`, `fine_print_net`) | M8 |
+| `demon_offer_shown` / `demon_offer_expired` | `type` (`schematic`/`fine_print`), `key`, `ttl_s` | dymek-oferta na wierzchu / wygasł | UI, Analityk | M8 |
+| `demon_comment` | `key` (`DEMON_RUN_<BLOODY\|SOULFUL\|EVEN>_n`), `scales`, `n`, `life_time_s` | komentarz do runu (≥ 180 s, nie przy dymku/ofercie, nie w pauzie) | UI (dymek), Analityk | M8 |
+| `charge_used` | `source`, `on` (`loot`/`trial`/`envelope_buy`/`crystal_insert`/`bad_card`), `left`, `ctx` | zużycie ładunku karty | UI (`5×` → `4×`), Analityk | M8 |
+| `machine_stalled` | `machine` (−1 = rodzina), `family`, `target`, `stall_s`, `source` | Zacięcie / Krwawy Weksel | UI (plakietka), Analityk | M8 |
+| `machine_doomed` | `machine`, `def`, `tier`, `state`, `source` | Rozbiórka wybrała cel (w cyklu – po końcu cyklu) | UI, Analityk | M8 |
+| `machine_dismantled` (M8) | + `cause` (`player`/`curse`), `tier`, `family` | – | Analityk | M8 |
+| `victim_summoned` | `weight`, `value_mult`, `source`, `queued` | przyzwanie w kolejce Zsypu | UI (plakietka `alarm` przy następnej), Analityk | M8 |
+| `rings_shuffled` | `returned` [id na koniec rynny], `fell` [id nowej fali], `source` | Przetasuj Kolejkę | UI, Analityk | M8 |
+| `choir_left` (M8) | + `reason: snuffed`, `source` | Zgaszona Świeca | UI, Analityk | M8 |
+| `crystal_destroyed` (M8) | `cause: brittle` (Kruchy Kryształ – kryształ nie trafia do Maszyny) | – | UI | M8 |
+| `effect_added` / `boost_started` (M8) | + `charges`, `on`, `where` / `charges` | mody na ładunki | UI (`EffectChip`) | M8 |
+| `effect_removed` (M8) | `reason: spent` (ładunki zużyte) | – | UI | M8 |
+| `effect_triggered` (M8) | `event: delayed` (Pożyczka – spłata) | – | Analityk | M8 |
+| `victim_arrived` (M8) | + `summoned`, `value_mult` | – | UI (plakietka `alarm`) | M8 |
+| `years_changed` (M8) | `delta < 0` (Utracony Rok, `YearsSystem.remove_years`) | – | UI | M8 |
+
 Linia dziennika (JSONL): `{"t": tick, "sand": sand_ticks, "life": n, "seed": s, "e": nazwa, "p": payload}` – klucze sortowane, jedna linia na zdarzenie. Szczegóły: `symulacja.md` §3.
 
 ---
@@ -422,6 +480,18 @@ Lista „Where the scars came from” = `scar_rows` w kolejności: `minutes` (`S
 
 ---
 
+### 4.6 Pola M8 (`run.*`, Q-151)
+
+- `run.envelopes` = `{shop: [{envelope, name_key, icon_id, art_id, mode, cards, price, bought, enabled, why, free_ok}], free (Talia), reroll_left, session, fine_print: {left_s, ttl_s, seals, n, good: karta} | {}, fine_print_next_s (−1 = brak), disabled, blessings {id: n}, shield (ładunki Laku)}`. **Ani szans, ani zawartości Koperty** (E2/D106).
+- `run.envelopes.session` = `{} | {envelope, mode (= pick: all/one_of/blind/all_or_nothing), state (reveal/pick/ready/sign/hand_full), phase (torn/hand_full), free, price, cards: [karta], picked (indeks albo −1), reroll_left, say_key, hand_pending: {cards: [karta + new: bool]}, rerolled, can_reroll}`. Karta **zakryta** = `{revealed: false, seals, index}` (bez id/rzadkości/rodzaju – D106; Drobny Druk: `seals` widać); **odkryta** = `{revealed: true, index, id, card, name_key, desc_key, desc_args, kind, rarity, timing, is_bad, target, art_id, seals, chosen, burnt, clause: {} | {id, key, desc_key, args}}`.
+- `run.hand` = `{cards: [karta odkryta + uid], slots (stat hand_slots), max_slots (3 – max rejestru, D18), open}`.
+- `run.demon` = `{offer: {} | {type: fine_print/schematic, left_s, ttl_s}, mood, comments}`; `run.speech` (M1) ma też `ttl_s`, `offer_type`.
+- `run.chips[]` (M8): + `charges` (ładunki; `0` = brak), `debt_s` (Pożyczka – ile demon zabierze; `remaining_s` = za ile), `kind` `good`/`bad`/`blessing` (Łaska stała, `permanent: true`); `icon_id` = `FateCardDef.chip_icon` albo `chip_<id karty>` (Lak – `chip_wax`), `label_key` = `name_key` karty. Zegary bez statu (Gorąca Passa, postój Maszyn, Pożyczka) – też w `chips` (`stat: ""`).
+- `run.machines[]` + `stalled_s` (pozostały postój), `doomed` (Rozbiórka po cyklu). `run.chute.summons` = `[{weight, value_mult}]`; ofiary `summoned`, `value_mult`.
+- `run.effects[]` (mods_json) + `charges`, `on`, `where`.
+- `scar_tree.nodes[]` + `desc_args` (Q-111, `TextFmt.args(PerkDef.desc_args)`); `insert_crystal.preview` + `desc_key`, `desc_args` (Q-111, `CrystalDef.desc_holder(rodzina)`).
+- `summary` (M8): `envelopes_bought`, `envelopes_opened`, `free_envelopes_used`, `rerolls_used`, `cards_applied {id: n}`, `blessings`, `fine_print {offered, signed, refused, expired}`, `cards_shielded`, `hand_played {id: n}`, `hand_unplayed [id]`, `hand_burnt`, `hand_added`.
+
 ## 5. Zapis (`user://save.json`, format 1, Meta schemat 4 – M6)
 
 `{"version": 1, "meta": Meta.to_dict(), "rng": Rng.state(), "settings_hash": int}`. M3: zapis także przy `buy_perk` i `reset_tree`; Meta ze schematem nowszym niż gra → `read_only` (nie wczytuje, nie nadpisuje); starszy → `Meta.migrate`. Migracja: v0 (sama Meta bez `version`) → owinięta w `meta`. Plik z nowszej wersji: nie wczytywany i nie nadpisywany (`read_only`). Uszkodzony: kopia `save.json.bad`, świeża Meta. Zapis: po `life_settled` i przy zamknięciu okna; `Save.enabled = false` w symulacji i testach. Życie w toku – M12 (D29). Ustawienia osobno: `user://settings.cfg`, sekcja `[settings]`.
@@ -432,6 +502,7 @@ Lista „Where the scars came from” = `scar_rows` w kolejności: `minutes` (`S
 
 | Data | Kamień | Zmiana |
 | --- | --- | --- |
+| 05.11.2026 | M8 | `EnvelopeSystem` (`Run.envelopes`, tick po `counter`, przed `schematics`), `HandSystem` (`Run.hand`, bez ticku); klasy `EnvelopeDef`, `FateCardDef` (`data/envelopes/`, `data/fate_cards/`); `PerkDef.desc_args`, `CrystalDef.desc_args` + `desc_holder/desc_text` (Q-111); `StatLayer` op `set` i `where` (kontekst), `EffectSystem` ładunki (`charges`/`on`/`where`, `consume`, `charges_left`), `stat_ctx`, zegary (`timers`, `add_timer`), `resolve_numbers` (ścieżki `cards.*`), 17 typów M8; `MachineSystem.stall/is_stalled/stalled_s/dismantle_weakest`, `dismantle(id, cause)`; `ChuteSystem.summon/shuffle_rings`; `VictimSystem.summon_victim`; `SurvivorSystem.choir_remove_random`; `YearsSystem.remove_years`; `DemonSystem` komentarze, `withdraw_offers(type)`, `offer_type`, `state_json`; `DB.MILESTONE` 8, `_validate_m8`, `envelope_buckets`, `depth_needed`, `bucket_size`; akcje §2.3, zdarzenia M8, snapshot §4.6; `BotBase.envelope_step` (domyślna polityka Kopert), runner woła po `step()` |
 | 04.11.2026 | M7+ | P-051 A / P-052 B (D83): `crystals.quartz_penance_capped` false → true (Kwarc w Pokucie w limicie C3), `trophies.burn_sand_s` 20 → 10, `trophies.special.clock_sand_s` 30 → 15. Bez nowych zdarzeń, akcji i pól. |
 | 04.11.2026 | M7+ | P-050 A (D83): `trophies.burn_kill_capped` true, `trophies.burn_sand_s` 20 (Piec w limicie C3). Podgląd po limicie (F9): `Hourglass.kill_cap_s/kill_cap_left_s/kill_sand_preview`, `TrophySystem.burn_preview(kind, unhung)`; `preview` `trophy_burn`/`trophy_unhang_burn` + `sand_s`, `sand_requested_s`, `sand_capped`, `sand_capped_s`, `kill_capped`, `kill_cap_left_s`; trophy + `burn_preview`; `run.trophies` + `burn_kill_capped`, `kill_cap_s`, `kill_cap_left_s`; `run` (Hourglass) + `kill_cap_s`, `kill_cap_left_s`; `trophy_burnt`/`trophy_auto_burnt` + `sand_s`, `sand_requested_s`, `sand_capped`; `kill_bonus_given_s` bez mutacji pomija wygasłe wpisy. Q-142: `balance.json → crystals.quartz_penance_capped` (false; true = Kwarc w Pokucie w limicie C3, `victim_spared.crystal_sand_s` = faktycznie dodane). |
 | 04.11.2026 | M7+ | D83: `victims.marked_base_pct` 6 → 2 (P-043 B), `trophies.burn_sand_s` 20 → 5 (P-044 B), Blizna z Trofeum tylko `from_special` (P-049). Q-139: `balance.json → trophies.burn_kill_capped` (false), `trophies.unhang_burn_mult` (1.0); `trophy_burnt` + `unhung`, `from_special`; `TrophySystem.burn_effects(kind, unhung)` (podgląd = wykonanie); `Balance.get_value`/`override` przez listy (indeks albo `id` elementu). Q-140: `BotBase.helper_step` odświeża `helper_assign` po każdym przypisaniu. |

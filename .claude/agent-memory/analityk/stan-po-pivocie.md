@@ -1,20 +1,20 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – końcowa regresja M7 na danych D83 (2026-11-05, m0–m7 zielone, punkt m7-trofea-final), P-051/P-052 wdrożone, pułapki sim_run
+description: Stan silnika Analityka – regresja M8 (2026-11-06, m0–m8, punkt m8-koperty), wnioski Kopert, P-055–P-057, pułapki sim_run i długich przebiegów
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
 
-- **Ostatnia regresja: 2026-11-05, M7 końcowa** (D83: P-051 A Kwarc w C3, P-052 B Piec 10 s / Zegar 15 s; 3ab6383 + niezacommitowany M7, gałąź m07-trofea-rzadcy): m0–m7 zielone bez izolacji (`sim/wyniki/2026-11-05-*`, `2026-11-04-6-m5-schematy`, `2026-11-04-7-m7-trofea`, `2026-11-05-m7-final-tlum`). Punkt `m7-trofea-final` w `stan_silnika.json`. Progi m7 bez zmian: życie 1 150–330, D7 480–900, `PIEC PONAD LIMIT C3` capped_share ≥ 0,3 (proba min 0,52 przy 10 s).
-- Izolacja Pieca w m2–m6 zdjęta (od P-050). Nowy scenariusz `m7/m7_final_tlum` (Tłum 4, seedy 1–16) – resztka do 20:00 zamknięta (0/32).
-- Fakt nieoczywisty: Trofeum rodzi się z zabójstwa, które już zajęło ≥ 1 s limitu C3 → przy burn ≥ 14 s każde spalenie ucięte; przy 10 s krwawy/automation dalej 0% pełnych (limit zapychają zabójstwa). Kwarc i Piec dzielą limit → koszt dusznego łącznie (−4…−7% D7) > suma A/B osobno.
-- **Otwarte:** P-045 (Lata krwawy ~9/min, M9), P-047 B (Sito, M9), P-042, Q-131, Q-133, Q-134, Q-141. Obserwacja: życie 1 proba 281 > 240, automation 176 < 180.
+- **Ostatnia regresja: 2026-11-07, M8 końcowa** (D83: Czerwona 0:05, Q-164 zrobione): m0–m8 zielone, 0 odrzuceń u wszystkich botów, punkt `m8-koperty-final` (D7 krwawy 710, proba 799, pol-na-pol 725, duszny 555, automation 564, hazardzista 405). Próg życia 1 w m8: 130–360.
+- Wnioski M8 (A/B seedy 11–16, D7): Koperty skracają życie (−4…−9%, hazardzista −38%), Szara jedyna na plusie (+7% krwawy), Czerwona −18% (P-055: piasek 5 s → −7%), Popielata −9%, Czarna −53% (tańsza gorsza, zła karta nie jest dźwignią – P-056, ponowny pomiar po M9), D110 – REROLL po odsłonięciu zostaje (P-057). Kampania 15 żyć: krzywa D7 dalej ~50% celu → Q-165 (decyzja Reżysera, rekomendacja: strojenie po M9).
+- Otwarte: P-045 (Lata krwawy, M9), P-047 B (Sito, M9), P-042, Q-133 (M9 duszny), Q-134, Q-165 (krzywa D7 po M9), Czerwona `bad_chance` 0,1 (po M9, P-055 dał tylko −18 → −7,3%), ponowny pomiar Czarnej/Popielatej w M9 (P-056 A).
+- Fakt nieoczywisty: **szum seedów w życiu D7 ±30%** (chaos – jedna dodatkowa karta zmienia przebieg); A/B na 4 seedach nie rozróżnia efektów < 10%. Pary A/B: `wiersze:` w scenariuszu → wynik.json (narzędzie scratch `pair.py` liczy Δ per seed).
 - „Życie D7” = konto-srednie + `hourglass.start_sand` 400.
-- Pułapki: **ten sam seed = te same rzuty u każdego bota i wariantu** – pule po botach to jedna próba; bot id w runnerze po angielsku (`--bot=bloody`); `timeout` nie istnieje na macOS; xargs psuje JSON w BT_BOT_PARAMS; zmiany w `bot_strategy.gd`/profilach w trakcie biegu wpływają na kolejne procesy; brak `--nadpisz` → wyniki `<data>-<n>-<nazwa>` (data ze startu – przez północ zostaje stara); zawsze `caffeinate -i`; 2 łańcuchy × `--jobs 7`: cała regresja m0–m7 ≈ 45 min (m7 192 przebiegi ≈ 20 min, m6 ≈ 14, m3 ≈ 8); `sim_run` wypisuje dopiero na końcu – czekać pętlą `until grep` (foreground ≤ 10 min na wywołanie); `stan_silnika.json` zapisywać z indent 2.
-- **Do końca MVP tylko podsumowania** (D76): `sim_run.py` kasuje dzienniki; diagnozy – godot ręcznie z `--log-events` do scratchpada.
+- Pułapki: ten sam seed = te same rzuty u każdego bota i wariantu; bot id w runnerze po angielsku (`--bot=gambler`); **maszyna usypia przy długich czekaniach – przebiegi tylko w tle (nohup + caffeinate -i, łańcuch .sh z plikiem `.done`)**, czekać pętlą `until grep` ≤ 10 min na wywołanie; regresja m8 224 przebiegi ≈ 20–27 min; m7 potrafi trwać ~21 h zegara, gdy maszyna śpi (CPU ~0,5 min/proces) – nie powtarzać, czekać; stres 20:00 z Kopertami za 0 – godziny (używać max_ticks 6000); backticki w niecytowanym heredoc znikają (cytuj `<<'EOF'`); `stan_silnika.json` przez `sim_run.py --stan --zapisz` + ręczne pola, indent 2.
+- **Do końca MVP tylko podsumowania** (D76); diagnozy – godot ręcznie z `--log-events` do scratchpada.
 - STAN.md: agenci nie dopisują (Q-010) – linię podaję Reżyserowi w raporcie.
 
 **Why:** kamień nie jest zamknięty bez regresji Analityka; silnik rośnie z każdym kamieniem.
-**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; zmiana → regresja m0–m7 w tle (2 łańcuchy) i rozwój silnika (M8: Koperty, bot hazardzista).
+**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; zmiana → regresja m0–m8 w tle (2 łańcuchy) i rozwój silnika (M9: Lata, Próg, Kajdany, bot chciwy; ponowny pomiar Czarnej/Popielatej i krzywej D7).

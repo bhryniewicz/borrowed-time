@@ -142,7 +142,7 @@ Komponenty: `GearSpin`, `SchemNode`, `PausedBadge`, `Button`, `Tag`. **Treść w
 
 ![Koperta – Czerwona](assets/Ekrany_zrzuty/otwieranie_koperty_czerwona_po_odslonieciu_hd_1920_1080.webp)
 
-Makieta: `ScreenEnvelopeOpen.html` (style `.eo-*`; zrzuty 1280×720 = makieta w pomniejszeniu). Scena: `scenes/envelope/envelope_open.tscn`. Nakładka nad Piwnicą z pauzą.
+Makieta: `ScreenEnvelopeOpen.html` (style `.eo-*`; zrzuty 1280×720 = makieta w pomniejszeniu). Scena: `scenes/screens/envelope/envelope_open_screen.tscn` (M8 faza B – prawdziwy stan, otwiera Piwnica na `screen_opened {id: envelope}`; spec [`ekrany/envelope.md`](ekrany/envelope.md), Ręka – [`ekrany/hand.md`](ekrany/hand.md)). Nakładka nad Piwnicą z pauzą. **D106:** Koperta pokazuje tylko cenę, kolor i nazwę (+ regułę: liczba kart / wybór); Drobny Druk – pieczęcie bez rodzaju klątwy.
 
 | Strefa | Treść |
 | --- | --- |

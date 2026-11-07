@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"chalk_outline"
 name_key = "PERK_CHALK_OUTLINE_NAME"
 desc_key = "PERK_CHALK_OUTLINE_DESC"
+desc_args = {"pct": ["@effects.0.value", "inv_pct"]}
 branch = &"draftsman"
 tier = 1
 base_cost = 5

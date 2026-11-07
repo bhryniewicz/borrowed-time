@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"careful_hands"
 name_key = "PERK_CAREFUL_HANDS_NAME"
 desc_key = "PERK_CAREFUL_HANDS_DESC"
+desc_args = {"add": ["@effects.0.value", "pct"], "base": ["machines.dismantle_refund", "pct"]}
 branch = &"machines"
 tier = 4
 base_cost = 24

@@ -11,13 +11,34 @@
 # M6: hire_helper (Run.helpers.hire), start_with_helper (start_helpers -> HelperSystem.start_life).
 # M7: add_years, years_stream (Run.years_sys), free_envelope (Run.free_envelopes), choir_to_helper_free (Rozaniec –
 # Run.trophies.offer_rosary), souls_interest (Lichwiarz w Chorze: +value × Dusze w dol do round_to, max cap).
-# Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5.
+# M8 (Karty Losu): mody na ladunki (charges + on + where – zuzywa system-wlasciciel przez consume(on, ctx)), op set,
+# stat_ctx (mody z where liczone w kontekscie lupu), zegary bez statu (timers: Goraca Passa, Pozyczka – delayed,
+# zeton z licznikiem) i typy M8_TYPES (_apply_m8). Liczby w efekcie moga byc sciezka balance.json (cards.*) –
+# resolve_numbers() przed wykonaniem (--override dziala).
+# Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
 
 ## Typy M7 (Lata, Trofea, Szczegolni w Chorze) – _apply_m7.
 const M7_TYPES: Array[StringName] = [&"add_years", &"years_stream", &"free_envelope", &"choir_to_helper_free",
 	&"souls_interest"]
+
+## Typy M8 (Karty Losu, D109) – _apply_m8.
+const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_timed", &"verdict_speed_timed",
+	&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult", &"next_trial_points", &"streak_freeze_timed",
+	&"streak_reset", &"machine_stall_timed", &"summon_next_victim", &"shuffle_rings", &"delayed", &"set", &"add_key",
+	&"choir_remove_random", &"dismantle_weakest", &"shield_bad_card"]
+## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
+const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
+	"count"]
+## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
+## EnvelopeSystem (envelope_buy, bad_card), MachineSystem (crystal_insert).
+const ON_LOOT: StringName = &"loot"
+const ON_TRIAL: StringName = &"trial"
+const ON_ENVELOPE_BUY: StringName = &"envelope_buy"
+const ON_CRYSTAL_INSERT: StringName = &"crystal_insert"
+const ON_BAD_CARD: StringName = &"bad_card"
+const CHARGE_EVENTS: Array[StringName] = [&"loot", &"trial", &"envelope_buy", &"crystal_insert", &"bad_card"]
 
 ## Ostrzezenia o typach planned/nieznanych – raz na typ w procesie.
 static var _warned: Dictionary = {}
@@ -46,6 +67,9 @@ var schematic_goals: Array[Dictionary] = []
 ## M6: pomocnicy na start zycia (start_with_helper – Pact of the Flock; M11 Zegarmistrz): [{class, perk, source}];
 ## class "choice" = Meta.perk_choices[perk] albo wg rodziny Maszyny startowej. Czyta HelperSystem.start_life.
 var start_helpers: Array[Dictionary] = []
+## M8: zegary bez statu (zeton z licznikiem; opcjonalny efekt na koniec – delayed): {id, source, until_tick, chip,
+## effect}. Ten sam id + zrodlo odswieza (E6). Koniec -> boost_ended {reason: expired} (+ efekt).
+var timers: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -84,6 +108,17 @@ func tick(_ticks: int = 1) -> void:
 			machine_boosts.remove_at(j)
 			_emit_boost_ended(b, &"expired")
 		j -= 1
+	for t: Dictionary in timers.duplicate():
+		if int(t["until_tick"]) > now or not timers.has(t):
+			continue
+		timers.erase(t)
+		_emit_boost_ended({"id": t["id"], "machine": -1, "source": t["source"]}, &"expired")
+		var eff: Dictionary = t["effect"]
+		if not eff.is_empty() and Run.is_alive:
+			EventBus.emit(&"effect_triggered", {
+				"source": String(t["source"]), "event": "delayed", "type": str(eff.get("type", "")),
+			})
+			apply_effect(eff, t["source"])
 
 
 func stat(id: StringName) -> float:
@@ -91,6 +126,14 @@ func stat(id: StringName) -> float:
 		_warn_once("stat:" + id, "EffectSystem.stat: nieznany stat '%s' (data/stats.json)" % id)
 		return 0.0
 	return layer.value(id)
+
+
+## Wartosc statu w kontekscie (M8): mody z where {currency?, family?} licza sie tylko przy zgodnym ctx.
+func stat_ctx(id: StringName, ctx: Dictionary) -> float:
+	if not layer.has_stat(id):
+		_warn_once("stat:" + id, "EffectSystem.stat_ctx: nieznany stat '%s' (data/stats.json)" % id)
+		return 0.0
+	return layer.value(id, ctx)
 
 
 func has_stat(id: StringName) -> bool:
@@ -101,8 +144,10 @@ func has_stat(id: StringName) -> bool:
 ## odswieza poprzedni wpis (E6: ta sama karta odswieza, rozne zrodla sumuja sie). false = zly stat/op.
 ## chip (M4, opcjonalnie): {id, label_key, icon_id, kind: good|bad} – zeton EffectChip; przy duration_ticks > 0
 ## dodatkowo boost_started / boost_ended.
+## M8: charges > 0 = mod na ladunki – dziala, dopoki ladunki > 0; zuzywa consume(on, ctx) (on z CHARGE_EVENTS);
+## where {currency?, family?} – mod liczy sie tylko w zgodnym kontekscie (stat_ctx) i zuzywa tylko przy zgodnym ctx.
 func add_mod(stat_id: StringName, op: StringName, value: float, source: StringName, duration_ticks: int = 0,
-		chip: Dictionary = {}) -> bool:
+		chip: Dictionary = {}, charges: int = 0, on: StringName = &"", where: Dictionary = {}) -> bool:
 	if not layer.has_stat(stat_id):
 		push_error("EffectSystem.add_mod: nieznany stat '%s'" % stat_id)
 		return false
@@ -117,17 +162,89 @@ func add_mod(stat_id: StringName, op: StringName, value: float, source: StringNa
 	var m := {"stat": stat_id, "op": op, "value": value, "source": source, "until_tick": until}
 	if not chip.is_empty():
 		m["chip"] = chip.duplicate(true)
+	if charges > 0:
+		if not CHARGE_EVENTS.has(on):
+			push_error("EffectSystem.add_mod: ladunki bez znanego 'on' (%s) – %s" % [on, CHARGE_EVENTS])
+			return false
+		m["charges"] = charges
+		m["charges_total"] = charges
+		m["on"] = on
+	if not where.is_empty():
+		m["where"] = where.duplicate(true)
 	layer.mods.append(m)
 	EventBus.emit(&"effect_added", {
 		"source": String(source), "stat": String(stat_id), "op": String(op), "value": value,
 		"duration_s": DB.balance.ticks_to_s(duration_ticks), "stat_value": layer.value(stat_id),
+		"charges": charges, "on": String(on), "where": where.duplicate(true),
 	})
-	if not chip.is_empty() and duration_ticks > 0:
+	if not chip.is_empty() and (duration_ticks > 0 or charges > 0):
 		EventBus.emit(&"boost_started", {
 			"id": str(chip.get("id", "")), "source": String(source), "machine": -1, "stat": String(stat_id),
-			"value": value, "duration_s": DB.balance.ticks_to_s(duration_ticks),
+			"value": value, "duration_s": DB.balance.ticks_to_s(duration_ticks), "charges": charges,
 		})
 	return true
+
+
+## M8: zuzywa ladunek kazdej grupy (zrodlo + on) z modem pasujacym do ctx (where ⊆ ctx). Grupa = wszystkie mody tego
+## zrodla z tym samym on (Pelna Garsc: Krew i Dusze – jeden licznik). 0 ladunkow -> mod usuniety (effect_removed
+## {reason: spent}). Zwraca liczbe zuzytych grup.
+func consume(on: StringName, ctx: Dictionary = {}) -> int:
+	var groups: Dictionary = {}
+	for m in layer.mods:
+		if int(m.get("charges", 0)) > 0 and m.get("on", &"") == on and StatLayer.where_ok(m, ctx):
+			groups[m["source"]] = true
+	if groups.is_empty():
+		return 0
+	for i in range(layer.mods.size() - 1, -1, -1):
+		var m2: Dictionary = layer.mods[i]
+		if not groups.has(m2["source"]) or m2.get("on", &"") != on or int(m2.get("charges", 0)) <= 0:
+			continue
+		m2["charges"] = int(m2["charges"]) - 1
+		if int(m2["charges"]) <= 0:
+			layer.mods.remove_at(i)
+			_emit_removed(m2, &"spent")
+	for src: Variant in groups:
+		EventBus.emit(&"charge_used", {"source": String(src), "on": String(on), "left": charges_left(src, on),
+			"ctx": ctx.duplicate(true)})
+	return groups.size()
+
+
+## Ladunki grupy (zrodlo + on) – 0, gdy brak.
+func charges_left(source: StringName, on: StringName) -> int:
+	var n := 0
+	for m in layer.mods:
+		if m["source"] == source and m.get("on", &"") == on:
+			n = maxi(n, int(m.get("charges", 0)))
+	return n
+
+
+## M8: zegar bez statu (zeton z licznikiem; effect – wykonany na koniec, np. splata Pozyczki). Ten sam id + zrodlo
+## odswieza. duration_ticks <= 0 – nic.
+func add_timer(id: StringName, source: StringName, duration_ticks: int, chip: Dictionary = {},
+		effect: Dictionary = {}) -> bool:
+	if duration_ticks <= 0:
+		return false
+	for i in range(timers.size() - 1, -1, -1):
+		if timers[i]["id"] == id and timers[i]["source"] == source:
+			timers.remove_at(i)
+	timers.append({"id": id, "source": source, "until_tick": Run.life_time_ticks + duration_ticks,
+		"chip": chip.duplicate(true), "effect": effect.duplicate(true)})
+	EventBus.emit(&"boost_started", {
+		"id": str(chip.get("id", id)), "source": String(source), "machine": -1, "stat": "", "value": 0.0,
+		"duration_s": DB.balance.ticks_to_s(duration_ticks),
+	})
+	return true
+
+
+## Liczby efektu (NUMERIC_KEYS) podane jako sciezka balance.json -> liczba (rekurencyjnie dla effect).
+static func resolve_numbers(effect: Dictionary) -> Dictionary:
+	var out := effect.duplicate(true)
+	for k: String in NUMERIC_KEYS:
+		if out.get(k, null) is String or out.get(k, null) is StringName:
+			out[k] = DB.balance.resolve_num(str(out[k]), 0.0)
+	if out.get("effect", null) is Dictionary:
+		out["effect"] = resolve_numbers(out["effect"])
+	return out
 
 
 ## M4: boost jednej Maszyny na czas (Szal). Ten sam id na tej samej Maszynie odswieza licznik (E6); rozne
@@ -183,12 +300,25 @@ func active_chips() -> Array:
 		var c := _chip_json(m["chip"], m["source"], int(m["until_tick"]), -1)
 		c["stat"] = String(m["stat"])
 		c["value"] = m["value"]
+		c["charges"] = int(m.get("charges", 0))
 		(permanent if bool(c["permanent"]) else timed).append(c)
+	for t in timers:
+		if (t["chip"] as Dictionary).is_empty():
+			continue
+		var ct := _chip_json(t["chip"], t["source"], int(t["until_tick"]), -1)
+		ct["stat"] = ""
+		ct["value"] = 0.0
+		ct["charges"] = 0
+		var te: Dictionary = t["effect"]
+		if str(te.get("type", "")) == "add_sand_instant" and float(te.get("value", 0.0)) < 0.0:
+			ct["debt_s"] = -float(te["value"])
+		timed.append(ct)
 	for b in machine_boosts:
 		var c2 := _chip_json(b["chip"], b["source"], int(b["until_tick"]), int(b["machine"]))
 		c2["id"] = str((b["chip"] as Dictionary).get("id", b["id"]))
 		c2["stat"] = ""
 		c2["value"] = b["value"]
+		c2["charges"] = 0
 		timed.append(c2)
 	timed.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return float(a["remaining_s"]) < float(b["remaining_s"]) or \
@@ -285,18 +415,22 @@ func rescues_left() -> int:
 
 
 ## Wykonuje efekt z danych zawartosci: {"type": "<id z effects_catalog.json>", …}. false = pominiety.
-func apply_effect(effect: Dictionary, source: StringName) -> bool:
-	var type := StringName(str(effect.get("type", "")))
+func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
+	var type := StringName(str(effect_in.get("type", "")))
 	if not is_implemented(type):
 		_warn_once("type:" + type,
 			"EffectSystem: typ efektu '%s' nie jest implemented (effects_catalog.json) – pominiety" % type)
 		return false
+	var effect := resolve_numbers(effect_in)
 	match type:
 		&"stat_mod":
 			var dur := DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0)))
 			var chip0: Variant = effect.get("chip", {})
+			var where0: Variant = effect.get("where", {})
 			return add_mod(StringName(str(effect.get("stat", ""))), StringName(str(effect.get("op", "add"))),
-				float(effect.get("value", 0.0)), source, dur, chip0 if chip0 is Dictionary else {})
+				float(effect.get("value", 0.0)), source, dur, chip0 if chip0 is Dictionary else {},
+				int(effect.get("charges", 0)), StringName(str(effect.get("on", ""))),
+				where0 if where0 is Dictionary else {})
 		&"add_sand_instant":
 			var v := float(effect.get("value", 0.0))
 			if v > 0.0 and bool(effect.get("kill_capped", false)):
@@ -320,11 +454,84 @@ func apply_effect(effect: Dictionary, source: StringName) -> bool:
 		&"extra_life_minute_once":
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
-		&"add_crystal", &"add_crystal_start", &"room_prebuilt", &"room_open_start", &"timed_stat_mod", \
-				&"machine_boost_timed", &"ransom_step", &"counter_item_unlock", &"schematic_goal_met", \
-				&"hire_helper", &"start_with_helper", &"add_years", &"years_stream", &"free_envelope", \
-				&"choir_to_helper_free", &"souls_interest":
-			return _apply_m4(type, effect, source)
+	# M4–M8: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu).
+	return _apply_m4(type, effect, source)
+
+
+## Typy M8 (Karty Losu). false = efekt nie zadzialal (brak celu) – EnvelopeSystem/HandSystem stosuje wtedy
+## FateCardDef.fallback_card (Zgaszona Swieca → Sypki Piasek, Rozbiorka → Glod Demona).
+func _apply_m8(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	var chip_v: Variant = effect.get("chip", {})
+	var chip: Dictionary = chip_v if chip_v is Dictionary else {}
+	var dur := DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0)))
+	var v := float(effect.get("value", 0.0))
+	match type:
+		&"sand_rate_mult_timed":
+			return add_mod(&"sand_rate_mult", &"mult", v, source, dur, chip)
+		&"machine_speed_timed":
+			return add_mod(&"machine_cycle_mult", &"mult", v, source, dur, chip)
+		&"verdict_speed_timed":
+			return add_mod(StringName("machine_cycle_mult_%s" % str(effect.get("family", "verdict"))), &"mult", v,
+				source, dur, chip)
+		&"next_n_loot_mult", &"next_n_verdict_kills_blood_mult":
+			var where := {}
+			if type == &"next_n_verdict_kills_blood_mult":
+				where = {"currency": "blood", "family": "verdict"}
+			for k: String in ["currency", "family"]:
+				if str(effect.get(k, "")) != "":
+					where[k] = str(effect[k])
+			return add_mod(&"card_loot_mult", &"mult", v, source, 0, chip, maxi(1, int(effect.get("n", 1))), ON_LOOT,
+				where)
+		&"next_trial_points":
+			return add_mod(&"trial_survive_add", &"add", v, source, 0, chip, maxi(1, int(effect.get("n", 1))), ON_TRIAL)
+		&"set":
+			var charges := int(effect.get("charges", 0))
+			var on := StringName(str(effect.get("on", "")))
+			if charges > 0 and on == &"":
+				on = ON_TRIAL
+			return add_mod(StringName(str(effect.get("stat", ""))), &"set", v, source, dur, chip, charges, on)
+		&"shield_bad_card":
+			return add_mod(&"bad_card_shield", &"add", 1.0, source, 0, chip, maxi(1, int(effect.get("charges", 1))),
+				ON_BAD_CARD)
+	return _apply_m8_actions(type, effect, source, chip, dur)
+
+
+## Typy M8 – akcje systemow (Passa, Maszyny, Zsyp, Chor, Klucz, zegary).
+func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName, chip: Dictionary, dur: int) -> bool:
+	match type:
+		&"streak_freeze_timed":
+			if Run.streak != null:
+				Run.streak.freeze_until_tick = maxi(Run.streak.freeze_until_tick, Run.life_time_ticks + dur)
+				add_timer(&"streak_freeze", source, dur, chip)
+			return Run.streak != null
+		&"streak_reset":
+			if Run.streak != null:
+				Run.streak.reset()
+			return Run.streak != null
+		&"machine_stall_timed":
+			return Run.machines != null and Run.machines.stall(StringName(str(effect.get("target", "random_active"))),
+				dur, source, chip)
+		&"summon_next_victim":
+			return Run.chute != null and Run.chute.summon(StringName(str(effect.get("weight", ""))),
+				float(effect.get("value_mult", 1.0)), source)
+		&"shuffle_rings":
+			return Run.chute != null and Run.chute.shuffle_rings(source)
+		&"delayed":
+			var inner: Variant = effect.get("effect", {})
+			var ok := inner is Dictionary and not (inner as Dictionary).is_empty()
+			if not ok:
+				push_error("EffectSystem: delayed bez effect (%s)" % source)
+			return ok and add_timer(&"delayed", source, DB.balance.s_to_ticks(float(effect.get("delay_s", 0.0))),
+				chip, inner)
+		&"add_key":
+			var n := int(effect.get("value", 0))
+			Run.add_keys(n, source)
+			return n > 0
+		&"choir_remove_random":
+			return Run.survivors != null and Run.survivors.choir_remove_random(source)
+		&"dismantle_weakest":
+			return Run.machines != null and Run.machines.dismantle_weakest(int(effect.get("min_tier",
+				DB.balance.get_value("cards.torn_down_min_tier", 0))), source)
 	return false
 
 
@@ -334,7 +541,11 @@ func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool
 		&"add_years":
 			if Run.years_sys == null:
 				return false
-			Run.years_sys.add_years(float(effect.get("value", 0.0)), source)
+			var yv := float(effect.get("value", 0.0))
+			if yv < 0.0:
+				Run.years_sys.remove_years(-yv, source)
+			else:
+				Run.years_sys.add_years(yv, source)
 			return true
 		&"years_stream":
 			return Run.years_sys != null and Run.years_sys.add_stream(float(effect.get("value", 0.0)),
@@ -365,7 +576,7 @@ func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool
 
 ## Typy M4 (krysztaly, Zaplecze, Lada, zetony), M5 (schematic_goal_met) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if type == &"hire_helper" or type == &"start_with_helper" or M7_TYPES.has(type):
+	if type == &"hire_helper" or type == &"start_with_helper" or M7_TYPES.has(type) or M8_TYPES.has(type):
 		return _apply_m6(type, effect, source)
 	match type:
 		&"add_crystal", &"add_crystal_start":
@@ -408,6 +619,8 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M7_TYPES.has(type):
 		return _apply_m7(type, effect, source)
+	if M8_TYPES.has(type):
+		return _apply_m8(type, effect, source)
 	if type == &"hire_helper":
 		return Run.helpers != null and Run.helpers.hire(StringName(str(effect.get("class", ""))),
 			int(effect.get("price", 0)), StringName(str(effect.get("currency", ""))), int(effect.get("machine", -1)))
@@ -445,6 +658,8 @@ func mods_json() -> Array:
 			"stat": String(m["stat"]), "op": String(m["op"]), "value": m["value"], "source": String(m["source"]),
 			"remaining_s": DB.balance.ticks_to_s(maxi(0, int(m["until_tick"]) - Run.life_time_ticks))
 				if int(m["until_tick"]) > 0 else 0.0,
+			"charges": int(m.get("charges", 0)), "on": String(m.get("on", &"")),
+			"where": (m.get("where", {}) as Dictionary).duplicate(true),
 		})
 	return out
 
@@ -490,6 +705,12 @@ func _remove_where(pred: Callable) -> int:
 		if pred.call(b):
 			machine_boosts.remove_at(i)
 			_emit_boost_ended(b, &"removed")
+			n += 1
+	for i in range(timers.size() - 1, -1, -1):
+		var t: Dictionary = timers[i]
+		if pred.call(t):
+			timers.remove_at(i)
+			_emit_boost_ended({"id": t["id"], "machine": -1, "source": t["source"]}, &"removed")
 			n += 1
 	return n
 
@@ -542,7 +763,7 @@ func _emit_removed(m: Dictionary, reason: StringName) -> void:
 		"source": String(m["source"]), "stat": String(m["stat"]), "op": String(m["op"]),
 		"reason": String(reason), "stat_value": layer.value(m["stat"]),
 	})
-	if m.has("chip") and int(m["until_tick"]) > 0:
+	if m.has("chip") and (int(m["until_tick"]) > 0 or m.has("on")):
 		_emit_boost_ended({"id": (m["chip"] as Dictionary).get("id", ""), "machine": -1, "source": m["source"]}, reason)
 
 

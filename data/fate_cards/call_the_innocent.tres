@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"call_the_innocent"
+name_key = "CARD_CALL_THE_INNOCENT_NAME"
+desc_key = "CARD_CALL_THE_INNOCENT_DESC"
+desc_args = {}
+kind = &"summon"
+rarity = 4
+timing = &"hand"
+is_bad = false
+pool_tags = Array[StringName]([&"ash"])
+effects = Array[Dictionary]([{"type": "summon_next_victim", "weight": "innocent"}])
+clause_ok = false
+art_id = &"card_art_call_the_innocent"
+note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · liczby: balance.json cards.*"

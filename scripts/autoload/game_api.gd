@@ -52,6 +52,14 @@ const KIND_HELPER: StringName = &"helper"
 ## M7: Trofea, Haki, Rozaniec (kind trophy) i Tlum/Sito (kind chute) – widza je boty.
 const KIND_TROPHY: StringName = &"trophy"
 const KIND_CHUTE: StringName = &"chute"
+## M8: Koperty (kind envelope – zakup i sesja otwierania), Reka (kind hand), okno Reki (kind ui).
+const KIND_ENVELOPE: StringName = &"envelope"
+const KIND_HAND: StringName = &"hand"
+const WHY_NO_OFFER: StringName = &"no_offer"
+const WHY_NO_SESSION: StringName = &"no_session"
+const WHY_NOT_READY: StringName = &"not_ready"
+const WHY_HAND_CLOSED: StringName = &"hand_closed"
+const WHY_HAND_OPEN: StringName = &"hand_open"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
 
@@ -165,6 +173,10 @@ func available_actions() -> Array[Dictionary]:
 	out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
 	out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
 	out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
+	if alive and Run.envelopes != null and Run.envelopes.busy():
+		# M8: stol Koperty (pauza envelope) – tylko akcje sesji (kamien M8 §7 p. 11).
+		_session_actions(out)
+		return out
 	if alive and Run.machines != null:
 		_floor_actions(out)
 		_m4_actions(out)
@@ -172,6 +184,7 @@ func available_actions() -> Array[Dictionary]:
 		_survivor_actions(out)
 		_helper_actions(out)
 		_m7_actions(out)
+		_m8_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -308,7 +321,9 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			var ai := _action(&"insert_crystal", KIND_CRYSTAL, {"machine": m2.id, "crystal": String(cid)},
 				{"crystal": String(cid)}, true, &"", "ACTION_INSERT_CRYSTAL")
 			var cdef := DB.crystal(cid) as CrystalDef
-			ai["preview"] = {"family": String(m2.family), "effects": cdef.effects_json(m2.family)}
+			ai["preview"] = {"family": String(m2.family), "effects": cdef.effects_json(m2.family),
+				"desc_key": str(cdef.desc_key_by_family.get(String(m2.family), "")),
+				"desc_args": TextFmt.args(cdef.desc_args, cdef.desc_holder(m2.family))}
 			out.append(ai)
 
 
@@ -332,9 +347,13 @@ func _schematic_actions(out: Array[Dictionary]) -> void:
 		out.append(a)
 	var has := sch.has_offer()
 	var why_offer: StringName = &"" if has else SchematicSystem.WHY_NO_OFFER
-	var can_open := has and not open
-	out.append(_action(&"open_offer", KIND_SCREEN, {}, {}, can_open,
-		&"" if can_open else (why_offer if not has else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER"))
+	# M8: open_offer otwiera tez Drobny Druk (oferty sie nie nakladaja – jedna naraz).
+	var fp := Run.envelopes != null and Run.envelopes.fine_print_active()
+	var can_open := (has or fp) and not open
+	var ao := _action(&"open_offer", KIND_SCREEN, {}, {}, can_open,
+		&"" if can_open else (why_offer if not (has or fp) else WHY_SCREEN_OPEN), "ACTION_OPEN_OFFER")
+	ao["preview"] = {"type": "fine_print" if fp else ("schematic" if has else "")}
+	out.append(ao)
 	for card: Variant in sch.offer_cards():
 		var cd: Dictionary = card
 		var ap := _action(&"pick_offer", KIND_SCHEMATIC, {"schematic": cd["id"]},
@@ -488,7 +507,10 @@ func decide(action: Dictionary) -> Dictionary:
 		&"open_drafting":
 			result = _open_screen(SCREEN_DRAFTING, "")
 		&"open_offer":
-			result = _open_screen(SCREEN_OFFER, "")
+			if Run.envelopes != null and Run.envelopes.fine_print_active():
+				result = Run.envelopes.open_fine_print()
+			else:
+				result = _open_screen(SCREEN_OFFER, "")
 		&"buy_schematic":
 			var chosen: Variant = params.get("crystals", [])
 			result = Run.schematics.buy(StringName(str(listed["params"]["schematic"])),
@@ -550,6 +572,34 @@ func decide(action: Dictionary) -> Dictionary:
 			result = Run.chute.upgrade(&"crowd" if id == &"buy_crowd" else &"sieve")
 		&"rosary_pick":
 			result = Run.trophies.rosary_pick(int(listed["params"]["member"]), StringName(str(listed["params"]["class"])))
+		&"buy_envelope":
+			var bp2: Dictionary = listed["params"]
+			result = Run.envelopes.buy(StringName(str(bp2["envelope"])), bool(bp2.get("free", false)))
+		&"reveal_card":
+			result = Run.envelopes.reveal(int(listed["params"]["index"]))
+		&"reveal_all":
+			result = {"cards": Run.envelopes.reveal_all()}
+		&"pick_card":
+			result = Run.envelopes.pick(int(listed["params"]["index"]))
+		&"reroll_envelope":
+			result = Run.envelopes.reroll()
+		&"take_envelope":
+			result = Run.envelopes.take()
+		&"discard_for_hand":
+			result = Run.envelopes.discard_for_hand(int(listed["params"]["index"]))
+		&"sign_fine_print":
+			result = Run.envelopes.sign()
+		&"refuse_fine_print":
+			result = Run.envelopes.refuse()
+		&"play_card":
+			result = Run.hand.play(int(listed["params"]["index"]))
+			if not bool(result.get("ok", true)):
+				return {"ok": false, "reason": String(result["why"]), "result": {}}
+		&"open_hand", &"close_hand":
+			Run.hand.window_open = id == &"open_hand"
+			EventBus.emit(&"screen_opened" if Run.hand.window_open else &"screen_closed",
+				{"id": "hand", "machine": ""} if Run.hand.window_open else {"id": "hand"})
+			result = {"open": Run.hand.window_open}
 		&"carry_helper":
 			Meta.carried_helper = StringName(str(listed["params"]["class"]))
 			last_summary["carried"] = String(Meta.carried_helper)
@@ -700,6 +750,80 @@ func _m7_actions(out: Array[Dictionary]) -> void:
 		out.append(e)
 
 
+## M8: Koperty w zakladce (buy_envelope per Koperta sklepu; darmowa z Talii – params free: true, cost {} = FREE –
+## D89, D111), Drobny Druk (sign/refuse bez otwierania stolu – boty), Reka (play_card per karta, open/close_hand).
+func _m8_actions(out: Array[Dictionary]) -> void:
+	var env := Run.envelopes
+	for e in EnvelopeSystem.shop_defs():
+		# Darmowa (Talia) przed platna: _find_listed dopasowuje params {envelope, free: true} do niej, a {envelope}
+		# (bez free) – do platnej.
+		if Run.free_envelopes > 0 and EnvelopeSystem.free_choices().has(String(e.id)):
+			var cf := env.can_buy(e.id, true)
+			var af := _action(&"buy_envelope", KIND_ENVELOPE, {"envelope": String(e.id), "free": true}, {},
+				bool(cf["ok"]), cf["why"], "ACTION_BUY_ENVELOPE")
+			af["preview"] = {"free": Run.free_envelopes, "name_key": e.name_key, "mode": String(e.pick),
+				"cards": e.card_count, "bought": int(env.bought.get(e.id, 0))}
+			out.append(af)
+		var cb := env.can_buy(e.id)
+		var a := _action(&"buy_envelope", KIND_ENVELOPE, {"envelope": String(e.id)}, env.price(e.id), bool(cb["ok"]),
+			cb["why"], "ACTION_BUY_ENVELOPE")
+		a["preview"] = {"bought": int(env.bought.get(e.id, 0)), "name_key": e.name_key, "mode": String(e.pick),
+			"cards": e.card_count, "free": Run.free_envelopes if EnvelopeSystem.free_choices().has(String(e.id)) else 0}
+		out.append(a)
+	var fp := env.fine_print_active()
+	var why_fp: StringName = &"" if fp else WHY_NO_OFFER
+	var sa := _action(&"sign_fine_print", KIND_ENVELOPE, {}, {}, fp, why_fp, "ACTION_SIGN_FINE_PRINT")
+	if fp:
+		sa["preview"] = {"seals": int(env.fp_offer["seals"]), "left_s": env.fp_left_s()}
+	out.append(sa)
+	out.append(_action(&"refuse_fine_print", KIND_ENVELOPE, {}, {}, fp, why_fp, "ACTION_REFUSE_FINE_PRINT"))
+	var hs := Run.hand
+	for i in hs.cards.size():
+		var cp := hs.can_play(i)
+		var ap := _action(&"play_card", KIND_HAND, {"index": i}, {}, bool(cp["ok"]), cp["why"], "ACTION_PLAY_CARD")
+		var d := EnvelopeSystem.card_def(hs.cards[i]["card"])
+		ap["preview"] = d.to_json() if d != null else {}
+		out.append(ap)
+	out.append(_action(&"open_hand", KIND_UI, {}, {}, not hs.window_open, WHY_HAND_OPEN if hs.window_open else &"",
+		"ACTION_OPEN_HAND"))
+	out.append(_action(&"close_hand", KIND_UI, {}, {}, hs.window_open, &"" if hs.window_open else WHY_HAND_CLOSED,
+		"ACTION_CLOSE_HAND"))
+
+
+## M8: stol Koperty – reveal_card per zakryta karta, reveal_all, pick_card (Popielata), reroll_envelope (perk),
+## take_envelope, discard_for_hand per karta rzedu (pelna Reka), sign/refuse (Drobny Druk).
+func _session_actions(out: Array[Dictionary]) -> void:
+	var env := Run.envelopes
+	var st: StringName = env.session.get("state", &"")
+	var n: int = (env.session.get("cards", []) as Array).size()
+	if st == EnvelopeSystem.ST_SIGN:
+		out.append(_action(&"sign_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_SIGN_FINE_PRINT"))
+		out.append(_action(&"refuse_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_REFUSE_FINE_PRINT"))
+		return
+	if st == EnvelopeSystem.ST_HAND_FULL:
+		for i in env.discard_options():
+			out.append(_action(&"discard_for_hand", KIND_ENVELOPE, {"index": i}, {}, true, &"", "ACTION_DISCARD_FOR_HAND"))
+		return
+	var any_hidden := false
+	for i in n:
+		var ok := env.can_reveal(i)
+		any_hidden = any_hidden or ok
+		if ok:
+			out.append(_action(&"reveal_card", KIND_ENVELOPE, {"index": i}, {}, true, &"", "ACTION_REVEAL_CARD"))
+	out.append(_action(&"reveal_all", KIND_ENVELOPE, {}, {}, any_hidden, &"" if any_hidden else WHY_NOT_READY,
+		"ACTION_REVEAL_ALL"))
+	if st == EnvelopeSystem.ST_PICK:
+		for i2 in n:
+			out.append(_action(&"pick_card", KIND_ENVELOPE, {"index": i2}, {}, true, &"", "ACTION_PICK_CARD"))
+	var cr := env.can_reroll()
+	var ar := _action(&"reroll_envelope", KIND_ENVELOPE, {}, {}, bool(cr["ok"]), cr["why"], "ACTION_REROLL_ENVELOPE")
+	ar["preview"] = {"left": maxi(0, int(Run.effects.stat(&"envelope_reroll_uses")) - env.reroll_used)}
+	out.append(ar)
+	var ready := env.can_take()
+	out.append(_action(&"take_envelope", KIND_ENVELOPE, {}, {}, ready, &"" if ready else WHY_NOT_READY,
+		"ACTION_TAKE_ENVELOPE"))
+
+
 ## M6, miedzy zyciami: One Stays – wybor klasy pomocnika na nastepne zycie (opcje z podsumowania).
 func _carry_actions(out: Array[Dictionary]) -> void:
 	var opts: Variant = last_summary.get("carry_options", [])
@@ -772,6 +896,10 @@ func _settle() -> Dictionary:
 	if Run.helpers != null:
 		Run.helpers.settle(summary)
 	_settle_m7(summary)
+	if Run.envelopes != null:
+		Run.envelopes.settle(summary)
+	if Run.hand != null:
+		Run.hand.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

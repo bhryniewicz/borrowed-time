@@ -128,6 +128,9 @@ func tick(_ticks: int = 1) -> void:
 	if not offer.is_empty() and now >= int(offer["until_tick"]):
 		_close_offer(&"schematic_offer_expired")
 	if next_offer_tick > 0 and now >= next_offer_tick:
+		# M8: oferta Drobnego Druku trwa – schemat czeka na jej koniec (z pelnym ttl; kamien §2 ROBOCZE).
+		if Run.envelopes != null and Run.envelopes.fine_print_active():
+			return
 		var every := DB.balance.s_to_ticks(float(DB.balance.get_value("schematics.offer_every_s", 0.0)))
 		next_offer_tick = now + every if every > 0 else 0
 		if offer.is_empty():
@@ -217,7 +220,7 @@ func price(id: StringName) -> Dictionary:
 	var cur := DB.balance.resolve_num(d.cost.get("currency", 0))
 	var other := DB.balance.resolve_num(d.cost.get("other_pct", 0))
 	var mult := effects.stat(&"schematic_cost_currency_mult") \
-		* effects.stat(StringName("build_cost_mult_%s" % d.family))
+		* effects.stat(StringName("build_cost_mult_%s" % d.family)) * effects.stat(&"price_mult_all")
 	match d.family:
 		&"verdict":
 			out["blood"] = ResolveSystem.round_currency(cur * mult)
@@ -439,7 +442,7 @@ func _close_offer(event: StringName) -> void:
 	var ids: Array = (offer.get("ids", []) as Array).duplicate()
 	offer = {}
 	if demon != null:
-		demon.withdraw_offers()
+		demon.withdraw_offers(DemonSystem.OFFER_SCHEMATIC)
 	if event != &"":
 		EventBus.emit(event, {"ids": ids, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
 
@@ -578,3 +581,10 @@ func _progress_json() -> Dictionary:
 func _listen(event: StringName, c: Callable) -> void:
 	EventBus.connect(event, c)
 	_connections.append({"signal": event, "callable": c})
+
+
+## M8: oferta schematu trwa albo przypada w ciagu window_ticks (Drobny Druk ustepuje – Koperty v2 §8).
+func offer_busy_or_due(window_ticks: int) -> bool:
+	if has_offer():
+		return true
+	return next_offer_tick > 0 and next_offer_tick - Run.life_time_ticks <= window_ticks

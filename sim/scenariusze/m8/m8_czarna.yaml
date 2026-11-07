@@ -1,0 +1,28 @@
+# M8 · Czarna Koperta: sweep szansy złej karty (E1 45%; 40/45/50, rz. 7 zostaje 10%) u hazardzisty w „życiu D7” + pętla
+# Czarnej przy 10 min piasku (start 600, tylko Czarna, rezerwa 0:30) vs bez Kopert – czy kupowanie w kółko się opłaca
+# (stres; alarm „nieskończone życie”: sand_net_rate_60s_flow ≥ 0 przez > 60 s).
+nazwa: m8-czarna
+hipoteza: "Czarna przy 45% złych ma EV ≈ 0 (Δ życia vs bez Czarnej w ±10% wydanego piasku); pętla przy 10 min nie daje nieskończonego życia"
+kryterium: "Δ life_length_s bad45 vs bez ≈ 0 ± 10% piasku wydanego na Czarne; gamble_death < 30%; petla-600 bez alarmu"
+typ: sweep
+warianty:
+  - {_etykieta: bez, hourglass.start_sand: 400, bot.envelopes: {}}
+  - {_etykieta: bad40, hourglass.start_sand: 400, envelopes/black.outcomes: [{"bad": true, "weight": 40, "rarities": {"5": 50, "6": 50}}, {"bad": false, "weight": 50, "rarities": {"5": 50, "6": 50}}, {"bad": false, "weight": 10, "rarities": {"7": 100}}], bot.envelopes_patch: {buy: [[black, 0]], free: ""}}
+  - {_etykieta: bad45, hourglass.start_sand: 400, bot.envelopes_patch: {buy: [[black, 0]], free: ""}}
+  - {_etykieta: bad50, hourglass.start_sand: 400, envelopes/black.outcomes: [{"bad": true, "weight": 50, "rarities": {"5": 50, "6": 50}}, {"bad": false, "weight": 40, "rarities": {"5": 50, "6": 50}}, {"bad": false, "weight": 10, "rarities": {"7": 100}}], bot.envelopes_patch: {buy: [[black, 0]], free: ""}}
+  - {_etykieta: petla-600-bez, hourglass.start_sand: 600, bot.envelopes: {}}
+  - {_etykieta: petla-600, hourglass.start_sand: 600, bot.envelopes_patch: {buy: [[black, 0]], black_reserve_s: 30, free: ""}}
+postacie: [condemned]
+boty: [hazardzista]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_bought, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
+wiersze: [life_length_s, envelope_spent, card_sand_s, curses_applied_n, reroll_bad_avoided, rerolls_n, gamble_death, envelopes_bought_n, blood_total, souls_total]
+odrzucenia_znane: {hazardzista: {max: 1, q: "Q-164 (BotBase.schematic_step: zakup tier II przez gałąź kryształu nie ustawia bought_high, lista all_buys nieodświeżona → buy_schematic no_souls)"}}
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+pule:
+  - {nazwa: HAZARD KOŃCZY ≥ 30% ŻYĆ HAZARDZISTY, licznik: gamble_death, mianownik: life_n, zakres: [0, 0.3], min_mianownik: 8}

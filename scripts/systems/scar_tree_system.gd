@@ -152,6 +152,7 @@ static func node_json(def: PerkDef) -> Dictionary:
 		"effect_milestone": def.effect_milestone, "requires": req, "requires_any": def.requires_any,
 		"pos": [def.pos.x, def.pos.y], "icon_id": String(def.icon_id), "name_key": def.name_key,
 		"desc_key": def.desc_key, "can_buy": bool(can["ok"]), "why": String(can["why"]),
+		"desc_args": TextFmt.args(def.desc_args, def),
 	}
 
 

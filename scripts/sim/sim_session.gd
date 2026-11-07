@@ -94,6 +94,7 @@ func run(args: PackedStringArray) -> int:
 
 
 ## Petla zyc: begin_life (stan between_lives; seed zycia = seed + numer w sesji) → advance 1 s + bot.step()
+## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
 ## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum/Sito) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
@@ -113,6 +114,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			GameAPI.advance(maxi(1, step))
 			if Run.is_alive:
 				bot.step()
+			if Run.is_alive:
+				bot.envelope_step()
 			if Run.is_alive:
 				bot.economy_step()
 			if Run.is_alive:

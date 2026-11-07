@@ -1748,6 +1748,446 @@ def trophy_special_scars(life_events, life_summary):
 
 
 
+# ---------------------------------------------------------------- M8: Koperty, Karty Losu, Ręka, Drobny Druk, demon
+# Zdarzenia: docs/mechaniki/API.md §3 (envelope_bought/torn/rerolled/taken/closed, card_revealed/picked/burned/applied/
+# fallback/shielded/to_hand/played, hand_full, fine_print_offered/signed/refused/expired, demon_offer_shown/expired,
+# demon_comment, charge_used, machine_stalled/doomed, victim_summoned, rings_shuffled); summary §4.6.
+# Zawartość Koperty (`envelope_torn.cards`, `envelope_rerolled.after`, pole `rolled`) jest TYLKO w dzienniku (E2/D106)
+# – metryki z niej liczą rozkład vs wagi z danych; bot jej nie widzi (snapshot pokazuje zakryte karty).
+
+ENVELOPE_KINDS = ("grey", "red", "ash", "black", "fine_print")
+CURSE_WINDOW_S = 30.0  # kamień M8 §11.7: `curse_deaths` = śmierć ≤ 30 s po przekleństwie
+
+
+def _env_draws(life_events):
+    """Lista losowań kart: (rodzaj Koperty, karta-słownik z dziennika, źródło torn|reroll|offer). Drobny Druk:
+    `fine_print_offered.cards` (oferta = losowanie; podpis tylko je przyjmuje)."""
+    out = []
+    for ev in life_events:
+        n, p = ev.get("e"), ev.get("p", {})
+        if n == "envelope_torn" and str(p.get("envelope")) != "fine_print":
+            for c in p.get("cards") or []:
+                out.append((str(p.get("envelope")), c, "torn"))
+        elif n == "envelope_rerolled":
+            for c in p.get("after") or []:
+                out.append((str(p.get("envelope")), c, "reroll"))
+        elif n == "fine_print_offered":
+            for c in p.get("cards") or []:
+                out.append(("fine_print", c, "offer"))
+    return out
+
+
+def life_n(life_events, life_summary):
+    """1 na życie – mianownik pul „udział żyć” (np. `gamble_death / life_n`)."""
+    return 1.0
+
+
+def envelopes_bought_n(life_events, life_summary):
+    """Kupione Koperty (z darmowymi z Talii) – `envelope_bought`."""
+    return _count(life_events, "envelope_bought")
+
+
+def envelopes_by_kind(life_events, life_summary):
+    """Koperty wg rodzaju (`envelope_bought.envelope`, z darmowymi)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "envelope_bought":
+            k = str(ev["p"].get("envelope"))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def envelopes_free_n(life_events, life_summary):
+    """Darmowe Koperty z Talii (`envelope_bought.free`)."""
+    return _count(life_events, "envelope_bought", lambda p: bool(p.get("free")))
+
+
+def envelope_spent(life_events, life_summary):
+    """Wydatki na Koperty: {blood, souls, sand_s} z `envelope_bought.price` (bez darmowych)."""
+    out = {"blood": 0.0, "souls": 0.0, "sand_s": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "envelope_bought" and not ev["p"].get("free"):
+            for k, v in (ev["p"].get("price") or {}).items():
+                if isinstance(v, (int, float)):
+                    out[k] = out.get(k, 0.0) + float(v)
+    return out
+
+
+def env_cards_n(life_events, life_summary):
+    """Wylosowane karty wg Koperty (torn + reroll; Drobny Druk – oferty)."""
+    out = {}
+    for kind, c, _src in _env_draws(life_events):
+        out[kind] = out.get(kind, 0.0) + 1.0
+    return out
+
+
+def env_rolled(life_events, life_summary):
+    """Rozkład wylosowanej rzadkości (`rolled` – przed zejściem do sąsiedniego kubełka) wg Koperty i dobra/zła:
+    klucz `<koperta>.g<r>` / `<koperta>.b<r>` – do pul „rozkład vs wagi” (EnvelopeDef.rarity_weights / bad_rarity_weights)."""
+    out = {}
+    for kind, c, _src in _env_draws(life_events):
+        k = "%s.%s%d" % (kind, "b" if c.get("bad") else "g", int(c.get("rolled", c.get("rarity", 0)) or 0))
+        out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def env_bad_n(life_events, life_summary):
+    """Złe karty wg Koperty (losowania)."""
+    out = {}
+    for kind, c, _src in _env_draws(life_events):
+        if c.get("bad"):
+            out[kind] = out.get(kind, 0.0) + 1.0
+    return out
+
+
+def env_rarity_shift_n(life_events, life_summary):
+    """Karty, których rzadkość ≠ `rolled` (pusty kubełek → sąsiedni) wg Koperty – reguła głębokości D107."""
+    out = {}
+    for kind, c, _src in _env_draws(life_events):
+        if "rolled" in c and int(c.get("rolled") or 0) != int(c.get("rarity") or 0):
+            out[kind] = out.get(kind, 0.0) + 1.0
+    return out
+
+
+def black_outcome(life_events, life_summary):
+    """Czarna: {bad, good, r7} z pierwszego losowania (torn; reroll osobno w `env_rolled`)."""
+    out = {"bad": 0.0, "good": 0.0, "r7": 0.0}
+    for kind, c, src in _env_draws(life_events):
+        if kind == "black" and src == "torn":
+            if c.get("bad"):
+                out["bad"] += 1
+            elif int(c.get("rarity") or 0) >= 7:
+                out["r7"] += 1
+            else:
+                out["good"] += 1
+    return out
+
+
+def cards_drawn(life_events, life_summary):
+    """Licznik wylosowań każdej karty (id) – martwe karty (0 w 10 000 Kopert), dominujące; tylko scenariusze stresu
+    z `sumy`."""
+    out = {}
+    for _kind, c, _src in _env_draws(life_events):
+        k = str(c.get("card"))
+        out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def _repeat_pairs(life_events):
+    """(powtórki, karty) – karta w Kopercie, która była w poprzedniej Kopercie tego samego rodzaju (to samo życie;
+    D107 `recent_exclusion`). Liczy tylko Koperty, które mają poprzednika."""
+    last = {}
+    rep = tot = 0
+    for ev in life_events:
+        n, p = ev.get("e"), ev.get("p", {})
+        if n == "envelope_torn" and str(p.get("envelope")) != "fine_print":
+            kind = str(p.get("envelope"))
+            ids = [str(c.get("card")) for c in p.get("cards") or []]
+            if kind in last:
+                tot += len(ids)
+                rep += sum(1 for i in ids if i in last[kind])
+            last[kind] = set(ids)
+    return rep, tot
+
+
+def card_repeat_n(life_events, life_summary):
+    """Powtórki karty z poprzedniej Koperty tego rodzaju (D107: > 40% kart = alarm)."""
+    return float(_repeat_pairs(life_events)[0])
+
+
+def card_repeat_base_n(life_events, life_summary):
+    """Mianownik `card_repeat_rate`: karty w Kopertach, które mają poprzednika tego rodzaju."""
+    return float(_repeat_pairs(life_events)[1])
+
+
+def card_repeat_rate(life_events, life_summary):
+    """Udział kart powtórzonych z poprzedniej Koperty tego rodzaju (None – brak drugiej Koperty)."""
+    rep, tot = _repeat_pairs(life_events)
+    return None if tot == 0 else rep / float(tot)
+
+
+def _ledger(life_events):
+    """Księga Kopert: wpływy bezpośrednie z kart wg rodzaju Koperty – piasek (s), Krew, Dusze, Złom, Lata.
+    Źródło `card:<id>` → Koperta, z której karta przyszła (sesja otwarta albo ostatnia z tą kartą – Ręka, Pożyczka);
+    `curse` → otwarta sesja albo ostatnia zła karta. Wzmocnienia (ładunki, mnożniki łupu) – pośrednio, tylko A/B życia."""
+    cur = None
+    card_env = {}
+    last_bad_env = "other"
+    out = {}
+
+    def add(kind, cur_name, v):
+        d = out.setdefault(kind, {})
+        d[cur_name] = d.get(cur_name, 0.0) + v
+
+    for ev in life_events:
+        n, p = ev.get("e"), ev.get("p", {})
+        if n == "envelope_torn":
+            cur = str(p.get("envelope"))
+            for c in p.get("cards") or []:
+                card_env[str(c.get("card"))] = cur
+        elif n == "envelope_rerolled":
+            for c in p.get("after") or []:
+                card_env[str(c.get("card"))] = str(p.get("envelope"))
+        elif n == "fine_print_offered":
+            for c in p.get("cards") or []:
+                card_env[str(c.get("card"))] = "fine_print"
+        elif n == "envelope_closed":
+            cur = None
+        elif n == "card_applied" and p.get("is_bad"):
+            last_bad_env = card_env.get(str(p.get("card")), cur or "other")
+        elif n in ("sand_added", "sand_removed", "currency_changed", "years_changed"):
+            src = str(p.get("source", ""))
+            if src.startswith("card:"):
+                kind = card_env.get(src[5:], cur or "other")
+            elif src == "curse":
+                kind = cur or last_bad_env
+            else:
+                continue
+            if n == "sand_added":
+                add(kind, "sand_s", float(p.get("amount_s", 0) or 0))
+            elif n == "sand_removed":
+                add(kind, "sand_s", -float(p.get("amount_s", 0) or 0))
+            elif n == "years_changed":
+                add(kind, "years", float(p.get("delta", 0) or 0))
+            else:
+                add(kind, str(p.get("currency")), float(p.get("delta", 0) or 0))
+    return out
+
+
+def _ledger_metric(field):
+    def f(life_events, life_summary):
+        return {k: v.get(field, 0.0) for k, v in _ledger(life_events).items()}
+    f.__doc__ = "Wpływ bezpośredni kart (`%s`) wg rodzaju Koperty (księga `_ledger`)." % field
+    return f
+
+
+def card_sand_s(life_events, life_summary):
+    """Netto piasek z kart (s, wszystkie Koperty) – `sand_added/removed` ze źródłem `card:*` i `curse`."""
+    return sum(v.get("sand_s", 0.0) for v in _ledger(life_events).values())
+
+
+def gamble_sand_share(life_events, life_summary):
+    """Udział piasku z kart (netto, ≥ 0) w długości życia – „udział hazardu w czasie” (cel < 30%)."""
+    L = life_length_s(life_events, life_summary)
+    if not L:
+        return None
+    return max(0.0, card_sand_s(life_events, life_summary)) / L
+
+
+def _bad_applied_times(life_events):
+    ts = _tick_s(life_events)
+    return [int(ev.get("t", 0)) * ts for ev in life_events
+            if ev.get("e") == "card_applied" and ev.get("p", {}).get("is_bad") and ev.get("p", {}).get("ok", True)]
+
+
+def curses_applied_n(life_events, life_summary):
+    """Złe karty, które zadziałały (`card_applied.is_bad`, `ok`; bez zatrzymanych Lakiem/Wax Seal)."""
+    return float(len(_bad_applied_times(life_events)))
+
+
+def cards_shielded_n(life_events, life_summary):
+    """Złe karty zatrzymane tarczą (Lak D109, Wax Seal) – `card_shielded`."""
+    return _count(life_events, "card_shielded")
+
+
+def curse_near_death(life_events, life_summary):
+    """1 = zła karta zadziałała ≤ 30 s przed końcem życia (zbieżność w czasie – przy ~5 klątwach na życie ~25% żyć
+    nawet bez wpływu; tylko obserwacja, porównuj z `curse_death`)."""
+    if not life_events:
+        return None
+    end = _end_tick(life_events) * _tick_s(life_events)
+    return 1.0 if any(0 <= end - x <= CURSE_WINDOW_S for x in _bad_applied_times(life_events)) else 0.0
+
+
+def _curse_sand_events(life_events):
+    """(czas s, utracony piasek) – piasek zabrany wprost przez przekleństwo: `sand_removed.source` = `curse` albo
+    `card:<zła karta>` (Pożyczka, Głód Demona, Sypki Piasek…)."""
+    ts = _tick_s(life_events)
+    bad_ids = set()
+    for ev in life_events:
+        if ev.get("e") in ("envelope_torn", "fine_print_offered"):
+            for c in ev.get("p", {}).get("cards") or []:
+                if c.get("bad"):
+                    bad_ids.add(str(c.get("card")))
+        elif ev.get("e") == "envelope_rerolled":
+            for c in ev.get("p", {}).get("after") or []:
+                if c.get("bad"):
+                    bad_ids.add(str(c.get("card")))
+    out = []
+    for ev in life_events:
+        if ev.get("e") != "sand_removed":
+            continue
+        src = str(ev.get("p", {}).get("source", ""))
+        if src == "curse" or (src.startswith("card:") and src[5:] in bad_ids):
+            out.append((int(ev.get("t", 0)) * ts, float(ev["p"].get("amount_s", 0) or 0)))
+    return out
+
+
+def curse_death(life_events, life_summary):
+    """1 = przekleństwo zabrało piasek ≤ 30 s przed końcem życia i ta strata ≥ czas, który został do końca – bez niej
+    życie trwałoby dłużej niż okno (kamień §11.7 `curse_deaths`; próg alarmu 5% żyć). Klątwy pośrednie (wolniejsze
+    Maszyny, mniej łupu) – tylko A/B życia."""
+    if not life_events:
+        return None
+    end = _end_tick(life_events) * _tick_s(life_events)
+    for t, amt in _curse_sand_events(life_events):
+        if 0 <= end - t <= CURSE_WINDOW_S and amt >= end - t:
+            return 1.0
+    return 0.0
+
+
+def curse_sand_lost_s(life_events, life_summary):
+    """Piasek zabrany wprost przez przekleństwa (`curse` i `card:<zła karta>`)."""
+    return float(sum(a for _t, a in _curse_sand_events(life_events)))
+
+
+def gamble_death(life_events, life_summary):
+    """1 = hazard zabrał piasek ≤ 30 s przed końcem i ta strata ≥ czas do końca (bez niej życie trwałoby dłużej):
+    cena Czarnej w piasku albo przekleństwo (`curse_death`, w tym zła karta Drobnego Druku) – `lives_ended_by_gamble`,
+    cel D7: < 30% żyć hazardzisty."""
+    if not life_events:
+        return None
+    ts = _tick_s(life_events)
+    end = _end_tick(life_events) * ts
+    for ev in life_events:
+        n, p = ev.get("e"), ev.get("p", {})
+        if n == "envelope_bought" and str(p.get("envelope")) == "black" and not p.get("free"):
+            # Czarna: cena w piasku zabrana ≤ 30 s przed końcem i ≥ pozostały czas (bez zakupu życie trwałoby dłużej)
+            t = int(ev.get("t", 0)) * ts
+            if 0 <= end - t <= CURSE_WINDOW_S and float((p.get("price") or {}).get("sand_s", 0)) >= end - t:
+                return 1.0
+    return curse_death(life_events, life_summary) or 0.0
+
+
+def hand_added_n(life_events, life_summary):
+    """Karty na Rękę (`card_to_hand`)."""
+    return _count(life_events, "card_to_hand")
+
+
+def hand_played_n(life_events, life_summary):
+    """Zagrane karty z Ręki (`card_played`)."""
+    return _count(life_events, "card_played")
+
+
+def hand_burnt_n(life_events, life_summary):
+    """Karty spalone przy pełnej Ręce (`card_burned.reason = hand_full`)."""
+    return _count(life_events, "card_burned", lambda p: str(p.get("reason")) == "hand_full")
+
+
+def card_play_rate(life_events, life_summary):
+    """Zagrane / dodane na Rękę (None – nic nie trafiło na Rękę)."""
+    a = hand_added_n(life_events, life_summary)
+    return None if not a else hand_played_n(life_events, life_summary) / a
+
+
+def hand_full_n(life_events, life_summary):
+    """TAKE przy pełnej Ręce (`hand_full`)."""
+    return _count(life_events, "hand_full")
+
+
+def fine_print_n(life_events, life_summary):
+    """Drobny Druk: {offered, signed, refused, expired} z dziennika."""
+    return {k: _count(life_events, "fine_print_" + k) for k in ("offered", "signed", "refused", "expired")}
+
+
+def fine_print_sign_rate(life_events, life_summary):
+    """Podpisane / oferowane (None – brak oferty). 0% albo 100% u wszystkich = decyzja nieciekawa (kamień §11.7)."""
+    o = _count(life_events, "fine_print_offered")
+    return None if not o else _count(life_events, "fine_print_signed") / o
+
+
+def fine_print_seals(life_events, life_summary):
+    """Rozkład pieczęci ofert Drobnego Druku: {s1, s2, s3}."""
+    out = {"s1": 0.0, "s2": 0.0, "s3": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "fine_print_offered":
+            k = "s%d" % int(ev["p"].get("seals", 0) or 0)
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def rerolls_n(life_events, life_summary):
+    """REROLL wg kontekstu (D110): {before_reveal, after_reveal}."""
+    out = {"before_reveal": 0.0, "after_reveal": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "envelope_rerolled":
+            k = str(ev["p"].get("reroll_context"))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def reroll_bad_avoided(life_events, life_summary):
+    """Σ (złe karty przed − po) przy REROLL – ile przekleństw zdjął Free Reroll (D110)."""
+    v = 0.0
+    for ev in life_events:
+        if ev.get("e") == "envelope_rerolled":
+            b = sum(1 for c in ev["p"].get("before") or [] if c.get("bad"))
+            a = sum(1 for c in ev["p"].get("after") or [] if c.get("bad"))
+            v += b - a
+    return v
+
+
+def demon_comments_n(life_events, life_summary):
+    """Komentarze demona do runu (`demon_comment`)."""
+    return _count(life_events, "demon_comment")
+
+
+def demon_comment_gap_min_s(life_events, life_summary):
+    """Najkrótsza przerwa między komentarzami (s czasu życia; kamień: ≥ 180 s). None – < 2 komentarze."""
+    ts = [float(ev["p"].get("life_time_s", 0)) for ev in life_events if ev.get("e") == "demon_comment"]
+    if len(ts) < 2:
+        return None
+    return min(b - a for a, b in zip(ts, ts[1:]))
+
+
+def demon_offers_n(life_events, life_summary):
+    """Oferty demona wg typu: {schematic, fine_print} (`demon_offer_shown`)."""
+    out = {"schematic": 0.0, "fine_print": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "demon_offer_shown":
+            k = str(ev["p"].get("type"))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def charges_used(life_events, life_summary):
+    """Zużyte ładunki kart wg `on` (`charge_used`)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") == "charge_used":
+            k = str(ev["p"].get("on"))
+            out[k] = out.get(k, 0.0) + 1.0
+    return out
+
+
+def m8_events_n(life_events, life_summary):
+    """Zdarzenia efektów kart: {machine_stalled, machine_doomed, victim_summoned, rings_shuffled, card_fallback,
+    key_from_card}."""
+    out = {k: _count(life_events, k) for k in ("machine_stalled", "machine_doomed", "victim_summoned",
+                                               "rings_shuffled", "card_fallback")}
+    out["key_from_card"] = _count(life_events, "key_gained", lambda p: str(p.get("source", "")).startswith("card:"))
+    return out
+
+
+def ash_pick(life_events, life_summary):
+    """Popielata: {picks, clause, top_rarity} – wybór z klauzulą i wybór najwyższej rzadkości (`card_picked`)."""
+    out = {"picks": 0.0, "clause": 0.0}
+    for ev in life_events:
+        if ev.get("e") == "card_picked":
+            out["picks"] += 1
+            if ev["p"].get("clause"):
+                out["clause"] += 1
+    return out
+
+
+def blessings_by_id(life_events, life_summary):
+    """Łaski wzięte w życiu (summary `blessings`)."""
+    p = _settled(life_events) or {}
+    v = p.get("blessings", life_summary.get("blessings"))
+    return {str(k): float(x) for k, x in (v or {}).items()} if isinstance(v, dict) else None
+
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -2008,6 +2448,58 @@ LIFE_METRICS = {
     "helper_took_rare": helper_took_rare,
     "rosary_used": rosary_used_n,
     "trophy_special_scars": trophy_special_scars,
+    # M8
+    "life_n": life_n,
+    "envelopes_bought_n": envelopes_bought_n,
+    "envelopes_by_kind": envelopes_by_kind,
+    "envelopes_bought_by_kind": envelopes_by_kind,  # alias z kamienia M8 §11.7
+    "envelopes_free_n": envelopes_free_n,
+    "envelope_spent": envelope_spent,
+    "env_cards_n": env_cards_n,
+    "env_rolled": env_rolled,
+    "env_bad_n": env_bad_n,
+    "env_rarity_shift_n": env_rarity_shift_n,
+    "black_outcome": black_outcome,
+    "black_outcomes": black_outcome,  # alias z kamienia
+    "cards_drawn": cards_drawn,
+    "card_repeat_n": card_repeat_n,
+    "card_repeat_base_n": card_repeat_base_n,
+    "card_repeat_rate": card_repeat_rate,
+    "env_sand_s": _ledger_metric("sand_s"),
+    "env_blood": _ledger_metric("blood"),
+    "env_souls": _ledger_metric("souls"),
+    "env_scrap": _ledger_metric("scrap"),
+    "env_years": _ledger_metric("years"),
+    "card_sand_s": card_sand_s,
+    "gamble_sand_share": gamble_sand_share,
+    "curses_applied_n": curses_applied_n,
+    "cards_shielded_n": cards_shielded_n,
+    "curse_death": curse_death,
+    "curse_near_death": curse_near_death,
+    "curse_deaths": curse_death,  # alias z kamienia
+    "curse_sand_lost_s": curse_sand_lost_s,
+    "gamble_death": gamble_death,
+    "lives_ended_by_gamble": gamble_death,  # alias ze skilla
+    "hand_added_n": hand_added_n,
+    "hand_played_n": hand_played_n,
+    "hand_cards_played": hand_played_n,  # alias z kamienia
+    "hand_burnt_n": hand_burnt_n,
+    "hand_discards": hand_burnt_n,  # alias z kamienia
+    "hand_full_n": hand_full_n,
+    "card_play_rate": card_play_rate,
+    "fine_print_n": fine_print_n,
+    "fine_print_sign_rate": fine_print_sign_rate,
+    "fine_print_seals": fine_print_seals,
+    "rerolls_n": rerolls_n,
+    "reroll_bad_avoided": reroll_bad_avoided,
+    "demon_comments_n": demon_comments_n,
+    "demon_comment_gap_min_s": demon_comment_gap_min_s,
+    "demon_offers_n": demon_offers_n,
+    "charges_used": charges_used,
+    "m8_events_n": m8_events_n,
+    "ash_pick": ash_pick,
+    "blessings_by_id": blessings_by_id,
+    "blessing_dist": blessings_by_id,  # alias z kamienia
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
 
 

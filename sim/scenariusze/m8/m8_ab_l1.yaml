@@ -1,0 +1,21 @@
+# M8 · A/B Koperty w życiu 1 (konto nowe, start 180): polityka profilu vs bez Kopert (bot.envelopes {} – jak izolacja
+# m2–m7) na tych samych seedach. Dowód, że zmiana wyników starszych regresji to polityka bota, i wpływ Kopert na życie.
+nazwa: m8-ab-l1
+hipoteza: "Koperty wydłużają życie 1 o 0–15% u każdego bota; hazardzista nie dominuje (≤ najlepszy bot + 10%)"
+kryterium: "Δ life_length_s (koperty − bez) w [0, +15%]; gamble_death hazardzisty < 30%; gamble_sand_share < 30%"
+typ: ab
+warianty:
+  - {_etykieta: koperty}
+  - {_etykieta: bez-kopert, bot.envelopes: {}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation, proba, hazardzista]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, blood_total, souls_total, envelopes_bought_n, envelopes_by_kind, envelope_spent, env_cards_n, env_bad_n, black_outcome, env_sand_s, env_blood, env_souls, env_scrap, env_years, card_sand_s, gamble_sand_share, curses_applied_n, cards_shielded_n, curse_death, gamble_death, hand_added_n, hand_played_n, hand_burnt_n, card_play_rate, fine_print_n, fine_print_sign_rate, rerolls_n, reroll_bad_avoided, ash_pick, blessings_by_id, blood_unspent_share, tier2_bought, tier2_built, tier3_built, tier23_sand_s, workshop_sand_saved_s, workshop_schematic_saved_s, scars_per_life, sand_net_rate_60s_flow, actions_rejected, lives_ok]
+wiersze: [life_length_s, envelope_spent, card_sand_s, curses_applied_n, reroll_bad_avoided, rerolls_n, gamble_death, envelopes_bought_n, blood_total, souls_total]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

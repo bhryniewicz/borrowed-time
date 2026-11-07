@@ -36,6 +36,9 @@ class VictimInst:
 	var trial_points_add: int = 0
 	var arrived_tick: int = 0
 	var source: StringName = &"chute"
+	## M8: przyzwana karta (Wezwij Ciezkiego/Niewinnego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
+	var summoned: bool = false
+	var value_mult: float = 1.0
 
 	## "special" / "innocent" / "" (UI: poswiata, ramka alarm, ikona zawodu – M7).
 	func rare_kind() -> StringName:
@@ -49,6 +52,7 @@ class VictimInst:
 			"blood": blood, "souls": souls, "only": String(only), "rare": is_rare,
 			"special": String(special_id), "marked": marked, "source": String(source), "rare_kind": String(rare_kind()),
 			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
+			"summoned": summoned, "value_mult": value_mult,
 			"marked_years": {
 				"kill": float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
 				"spare": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
@@ -86,6 +90,28 @@ func dispose() -> void:
 ## Nie tickuje sam – ChuteSystem woluje update_progress() na poczatku swojego ticku.
 func tick(_ticks: int = 1) -> void:
 	pass
+
+
+## M8: ofiara przyzwana karta – Ciezar z karty, grzech i wyglad losowane (strumien victims), wycena × value_mult.
+## Naznaczenie jak zwykla (rzadki – bez rzutu).
+func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
+	var sins := DB.all(&"sins")
+	var sin_w: Array = []
+	for s: Resource in sins:
+		sin_w.append(float(s.get(&"weight")))
+	var sin_def: Resource = Rng.pick_weighted(STREAM, sins, sin_w)
+	var looks: Array = DB.balance.get_value("victims.looks", [])
+	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
+	var v := make_victim(weight_id, StringName(str(sin_def.get(&"id"))) if sin_def != null else &"",
+		StringName(str(look)) if look != null else &"plain", SOURCE_CHUTE)
+	v.summoned = true
+	v.value_mult = value_mult
+	revalue(v)
+	rolled_total += 1
+	if v.is_rare:
+		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
+	roll_marked(v)
+	return v
 
 
 ## Nowa ofiara z fali: Ciezar wg weight_share, grzech wg wag, wyglad wg victims.look_weights (wszystko "victims").
@@ -261,7 +287,7 @@ func revalue(v: VictimInst) -> void:
 	var def := DB.get_def(&"victims", v.weight_id)
 	if def == null:
 		return
-	var mult := progress_mult() * effects.stat(&"valuation_mult") * chute_value_mult()
+	var mult := progress_mult() * effects.stat(&"valuation_mult") * chute_value_mult() * v.value_mult
 	var masked: Array = DB.balance.get_value("victims.masked_looks", [])
 	if masked.has(String(v.look)):
 		mult *= effects.stat(&"valuation_mult_masked")

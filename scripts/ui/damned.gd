@@ -120,8 +120,8 @@ func _build() -> void:
 		_sprite.position = Vector2(-_sprite.size.x * 0.5, -_sprite.size.y)
 		if not _anim.is_playing(&"fall") and not _anim.is_playing(&"walk"):
 			_play_idle()
-	var key := "%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
-		victim.get("only", ""), victim.get("marked", false), TranslationServer.get_locale()]
+	var key := "%s|%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
+		victim.get("only", ""), victim.get("marked", false), victim.get("summoned", false), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
@@ -160,6 +160,10 @@ func _build_val(def: VictimDef) -> void:
 		if not none:
 			row.add_child(UiBits.label(str(int(victim.get(cur, 0)))))
 	_val.add_child(row)
+	if bool(victim.get("summoned", false)):  # M8: przyzwana kartą – krawędź `alarm` (zagrożenie/ciężka ofiara)
+		_val.add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID_2, 3, Vector4(6, 2, 6, 2), Pal.ALARM))
+	else:
+		_val.remove_theme_stylebox_override(&"panel")
 
 
 func _build_tag(weight: StringName, def: VictimDef) -> void:

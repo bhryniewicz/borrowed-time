@@ -1,0 +1,34 @@
+{
+ "id": "chip_haste",
+ "out": "assets/sprites/cards/chip_haste.png",
+ "note": "HASTE – klepsydra z liniami pędu (Pośpiech, Pęknięte Szkło) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   ".....VVVVVVVVVV.",
+   "....VFFFFFFFFFFV",
+   ".....VaFFFFFFAV.",
+   ".....VaFFFFFFAV.",
+   "VbbV..VaFFFFAV..",
+   ".......VaFFAV...",
+   "VbbbV...VFAV....",
+   "VbbbV...VFAV....",
+   ".......VaFFAV...",
+   "VbbV..VaFFFFAV..",
+   ".....VaFFFFFFAV.",
+   ".....VFFFFFFFFV.",
+   "....VffffffffffV",
+   ".....VVVVVVVVVV.",
+   "................"
+  ]
+ ]
+}

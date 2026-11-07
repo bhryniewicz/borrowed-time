@@ -44,9 +44,14 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var offer: Dictionary = {}
+	var fine_print := false
 	if Run.is_alive:
-		offer = (Run.snapshot().get("schematics", {}) as Dictionary).get("offer", {})
-	var on := not offer.is_empty() and Run.screen() == &""
+		var snap := Run.snapshot()
+		offer = (snap.get("schematics", {}) as Dictionary).get("offer", {})
+		# M8: oferta schematu i Drobny Druk nie nakładają się – przy `fine_print` stoi FinePrintButton
+		fine_print = str(((snap.get("demon", {}) as Dictionary).get("offer", {}) as Dictionary).get("type", "")) \
+			== "fine_print"
+	var on := not offer.is_empty() and Run.screen() == &"" and not fine_print
 	var left := float(offer.get("left_s", 0.0))
 	var sig := "%s|%d" % [on, ceili(left)]
 	if sig == _sig:

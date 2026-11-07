@@ -19,6 +19,9 @@ const STATUSES: Array[StringName] = [&"implemented", &"waiting_for_effect", &"pl
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var desc_key: String = ""
+## Q-111 (M8): liczby w opisie (TextFmt, jak MachineDef) – {nazwa: [zrodlo, format]}, np.
+## {"pct": ["@effects.0.value", "inv_pct"]}; {} = opis bez liczb z danych. UI: TextFmt.text(def).
+@export var desc_args: Dictionary = {}
 @export var branch: StringName = &"hourglass"
 ## 1–4 w galezi; 0 dla zbiegu, Paktu i szczytu.
 @export_range(0, 4) var tier: int = 1

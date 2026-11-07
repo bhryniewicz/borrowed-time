@@ -64,6 +64,18 @@ func add_years(n: float, source: StringName) -> float:
 	return Run.years
 
 
+## M8: −n lat (Utracony Rok) – Run.years nie spada ponizej 0 -> years_changed {delta < 0}. years_peak – M9.
+## Zwraca nowa sume.
+func remove_years(n: float, source: StringName) -> float:
+	if n <= 0.0 or not Run.is_alive:
+		return Run.years
+	var taken := minf(n, Run.years)
+	Run.years -= taken
+	by_source[String(source)] = float(by_source.get(String(source), 0.0)) - taken
+	EventBus.emit(&"years_changed", {"years": Run.years, "delta": -taken, "source": String(source)})
+	return Run.years
+
+
 ## Strumien lat: +amount co every_s czasu zycia, count razy (pierwsza wyplata po every_s). Zwraca id strumienia.
 func add_stream(amount: float, every_s: float, count: int, source: StringName, victim: int = -1) -> int:
 	if amount <= 0.0 or count <= 0:

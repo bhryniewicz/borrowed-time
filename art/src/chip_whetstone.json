@@ -1,0 +1,35 @@
+{
+ "id": "chip_whetstone",
+ "out": "assets/sprites/cards/chip_whetstone.png",
+ "note": "WHETSTONE – ostrze `ash-light` na osełce (drewno) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "B": "bone",
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "...........VV...",
+   "..........VBBV..",
+   ".........VbbAV..",
+   ".......VVbAAV...",
+   "......VbbAVV....",
+   "....VVbAAV......",
+   "...VbbAVV.......",
+   "..VfAAV.........",
+   ".VffVVVVVVVVVV..",
+   ".VFFFFFFFFFFFFV.",
+   ".VFffffffffffDV.",
+   ".VFffffffffffDV.",
+   ".VFDDDDDDDDDDDV.",
+   "..VVVVVVVVVVVV..",
+   "................"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "chip_hardened",
+ "out": "assets/sprites/cards/chip_hardened.png",
+ "note": "HARDENED – kamienne serce z rysą (Zatwardziałość, Drżące Ręce) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone"
+ },
+ "frames": [
+  [
+   "................",
+   "..VVVV....VVVV..",
+   ".VaaaaVVVVaaAAV.",
+   "VaBaaaaVVaaaAAAV",
+   "VaaaaaaaaaaaAAAV",
+   "VaaaVaaaaaaAAAAV",
+   "VaaaaVaaaaAAAAAV",
+   ".VaaaaVVaAAAAAV.",
+   ".VaaaaaaVAAAAAV.",
+   "..VaaaaaVAAAAV..",
+   "...VaaaVAAAAV...",
+   "....VaaVAAAV....",
+   ".....VaAAAV.....",
+   "......VAAV......",
+   ".......VV.......",
+   "................"
+  ]
+ ]
+}

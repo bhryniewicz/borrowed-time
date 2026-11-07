@@ -6,7 +6,7 @@ extends Node
 const DATA_DIR := "res://data"
 ## Ostatni kamien z logika w kodzie (M7). Pozycje danych z milestone > tego (Danina – M9, Klucz +1 YEAR – M9) sa
 ## NOT YET, nawet gdy typ efektu jest juz implemented (add_years od M7 – licznik Lat).
-const MILESTONE := 7
+const MILESTONE := 8
 const STATS_PATH := "res://data/stats.json"
 const EFFECTS_PATH := "res://data/effects_catalog.json"
 const TUTORIAL_PATH := "res://data/tutorial.json"
@@ -343,6 +343,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m5())
 	out.append_array(_validate_m6())
 	out.append_array(_validate_m7())
+	out.append_array(_validate_m8())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -482,8 +483,20 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append("stat_mod: '%s' to flaga – uzyj flag_set" % st)
 			elif st.ends_with("_cap"):
 				out.append("stat_mod: '%s' to twardy limit – efekt go nie zmienia" % st)
-			if not str(d.get("op", "add")) in ["add", "mult", "layer"]:
-				out.append("stat_mod: op '%s' spoza add|mult|layer" % d.get("op"))
+			if not str(d.get("op", "add")) in ["add", "mult", "layer", "set"]:
+				out.append("stat_mod: op '%s' spoza add|mult|layer|set" % d.get("op"))
+			if int(d.get("charges", 0)) > 0 and not EffectSystem.CHARGE_EVENTS.has(StringName(str(d.get("on", "")))):
+				out.append("stat_mod: charges bez 'on' z %s" % [EffectSystem.CHARGE_EVENTS])
+		"set", "next_trial_points", "next_n_loot_mult", "timed_stat_mod":
+			var st2 := str(d.get("stat", "card_loot_mult" if type == "next_n_loot_mult" else "trial_survive_add"))
+			if not stat_kinds.has(st2):
+				out.append("%s: nieznany stat '%s' (stats.json)" % [type, st2])
+		"delayed":
+			var inner2: Variant = d.get("effect", {})
+			if not inner2 is Dictionary or (inner2 as Dictionary).is_empty():
+				out.append("delayed: brak effect")
+			else:
+				out.append_array(_validate_effect(inner2, catalog, stat_kinds))
 		"flag_set":
 			if stat_kinds.get(str(d.get("flag", "")), "") != "flag":
 				out.append("flag_set: '%s' nie jest flaga w stats.json" % d.get("flag"))
@@ -625,6 +638,20 @@ func _desc_holders() -> Array:
 	for tk: Variant in trophy_kinds:
 		if tk is Dictionary:
 			out.append(["trophies.json '%s'" % tk.get("kind", ""), tk, "desc_key", "desc_args"])
+	# Q-111 (M8): perki i krysztaly (opis per rodzina – holder CrystalDef.desc_holder).
+	for pd: Resource in all(&"perks"):
+		if str(pd.get(&"desc_key")) != "":
+			out.append(["perks/%s" % pd.get(&"id"), pd, "desc_key", "desc_args"])
+	for cd: Resource in all(&"crystals"):
+		var c := cd as CrystalDef
+		if c == null:
+			continue
+		for fam: Variant in c.desc_key_by_family:
+			out.append(["crystals/%s/%s" % [c.id, fam], c.desc_holder(StringName(str(fam))), "desc_key", "desc_args"])
+	# M8: Karty Losu i Koperty.
+	for fc: Resource in all(&"fate_cards"):
+		if str(fc.get(&"desc_key")) != "":
+			out.append(["fate_cards/%s" % fc.get(&"id"), fc, "desc_key", "desc_args"])
 	return out
 
 
@@ -684,6 +711,110 @@ func _validate_paths(where: String, v: Variant) -> Array[String]:
 		if (v as String).contains(".") and head in ["counter", "backroom", "crystals"] and not balance.has_value(v):
 			out.append("%s: brak sciezki '%s' w balance.json" % [where, v])
 	return out
+
+
+## M8: Karty Losu i Koperty – efekty z katalogu (status implemented, inaczej UWAGA), klucze tekstow, fallback_card,
+## clause_cards, cap_stat istnieja; kazdy kubelek (Koperta, rzadkosc z waga > 0, dobra/zla) ma karte; regula glebokosci
+## D107 (>= 4 przy wadze >= 25%, >= 3 przy 5–25%, >= 1 przy < 5%) – UWAGA (Projektant rozbudowuje pule).
+func _validate_m8() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var catalog := {}
+	for e: Variant in effects:
+		if e is Dictionary:
+			catalog[str(e.get("id", ""))] = str(e.get("status", ""))
+	var stat_kinds := {}
+	for e: Variant in stats:
+		if e is Dictionary:
+			stat_kinds[str(e.get("id", ""))] = str(e.get("kind", ""))
+	for res: Resource in all(&"fate_cards"):
+		var c := res as FateCardDef
+		if c == null:
+			continue
+		var where := "fate_cards/%s" % c.id
+		for e2: Dictionary in c.effects:
+			for msg in _validate_effect(e2, catalog, stat_kinds):
+				out.append("%s: %s" % [where, msg])
+			for t in _effect_types(e2):
+				if catalog.get(t, "") != "implemented":
+					out.append("UWAGA: %s: typ '%s' nie jest implemented – efekt pominiety" % [where, t])
+		for field: StringName in [&"name_key", &"desc_key"]:
+			var key := str(c.get(field))
+			if key != "" and not keys.has(key):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])
+		if c.fallback_card != &"" and get_def(&"fate_cards", c.fallback_card) == null:
+			out.append("%s: fallback_card '%s' – brak karty" % [where, c.fallback_card])
+		if c.cap_stat != &"" and not stat_kinds.has(String(c.cap_stat)):
+			out.append("%s: cap_stat '%s' – brak statu" % [where, c.cap_stat])
+	for res2: Resource in all(&"envelopes"):
+		var env := res2 as EnvelopeDef
+		if env == null:
+			continue
+		var where2 := "envelopes/%s" % env.id
+		for field2: StringName in [&"name_key", &"desc_key", &"say_key"]:
+			var key2 := str(env.get(field2))
+			if key2 != "" and not keys.has(key2):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where2, key2])
+		for cc in env.clause_cards:
+			if get_def(&"fate_cards", cc) == null:
+				out.append("%s: clause_cards '%s' – brak karty" % [where2, cc])
+		if all(&"fate_cards").is_empty():
+			continue
+		for b: Array in envelope_buckets(env):
+			var need := depth_needed(float(b[2]))
+			var have := bucket_size(env.id, int(b[0]), bool(b[1]))
+			if have <= 0:
+				out.append("UWAGA: %s: pusty kubelek rz. %d (%s) – losowanie zejdzie do sasiedniej rzadkosci" % [
+					where2, b[0], "zle" if b[1] else "dobre"])
+			elif have < need:
+				out.append("UWAGA: %s: kubelek rz. %d (%s) ma %d kart, D107 wymaga %d" % [
+					where2, b[0], "zle" if b[1] else "dobre", have, need])
+	return out
+
+
+## Kubelki Koperty: [rzadkosc, zla, udzial wagi 0–1] (wagi > 0).
+func envelope_buckets(env: EnvelopeDef) -> Array:
+	var out: Array = []
+	var tables: Array = []
+	if not env.outcomes.is_empty():
+		for o: Dictionary in env.outcomes:
+			tables.append([bool(o.get("bad", false)), EnvelopeDef.weights_of(o.get("rarities", {}))])
+	elif env.pick == &"all_or_nothing":
+		tables.append([false, env.good_weights()])
+		var sr := {}
+		for k: Variant in env.seal_rarities:
+			for r: Variant in env.seal_rarities[k]:
+				sr[int(r)] = 1.0
+		tables.append([true, sr])
+	else:
+		tables.append([false, env.good_weights()])
+		if env.bad_chance > 0.0:
+			tables.append([true, env.bad_weights()])
+	for t: Array in tables:
+		var w: Dictionary = t[1]
+		var total := 0.0
+		for k2: Variant in w:
+			total += float(w[k2])
+		for k3: Variant in w:
+			if float(w[k3]) > 0.0 and total > 0.0:
+				out.append([int(k3), t[0], float(w[k3]) / total])
+	return out
+
+
+## D107: minimalna liczba kart w kubelku o danym udziale wagi.
+static func depth_needed(share: float) -> int:
+	if share >= 0.25:
+		return 4
+	return 3 if share >= 0.05 else 1
+
+
+func bucket_size(env_id: StringName, rarity: int, bad: bool) -> int:
+	var n := 0
+	for res: Resource in all(&"fate_cards"):
+		var c := res as FateCardDef
+		if c != null and c.rarity == rarity and c.is_bad == bad and c.pool_tags.has(env_id):
+			n += 1
+	return n
 
 
 ## Typy efektu z typami zagniezdzonymi (event_hook → effect).

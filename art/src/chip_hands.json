@@ -1,0 +1,32 @@
+{
+ "id": "chip_hands",
+ "out": "assets/sprites/cards/chip_hands.png",
+ "note": "FULL HANDS – otwarta dłoń `flesh` (łup ×1,25 na n Maszyn) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "................",
+   "...VV.VV.VV.....",
+   "..VbbVbbVbbV....",
+   "..VbfVbfVbfV....",
+   "..VbfVbfVbfV....",
+   "..VbfVbfVbfVVV..",
+   "..VbfVbfVbfVbbV.",
+   "..VbFbFFbFFbfV..",
+   "..VbFFFFFFFFfV..",
+   "..VbFFFFFFFffV..",
+   "..VbFFFFFFfVV...",
+   "..VbFFFFFFfV....",
+   "..VbfffffffV....",
+   "...VVVVVVVV.....",
+   "................"
+  ]
+ ]
+}

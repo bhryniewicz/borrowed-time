@@ -8,7 +8,11 @@
 # machines.series_wait_s od pierwszej ofiary (niepelna grupa); czas pracy grupy = work_time × max(mult ofiar).
 # Budowa tylko z kupionym schematem (SchematicSystem; Maszyna bez definicji schematu – tier I wolny, fixture testow).
 # Slot krysztalu tylko tier II+ (floor.debug_crystal_tier1 false – Q-092c).
-# Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8, 04 §2.3–2.4. Instancja: Run.machines.
+# M8 (Karty Losu): stall(target, ticks) – Zaciecie (losowa Maszyna active, strumien envelopes), Krwawy Weksel (cala
+# rodzina) – stojaca Maszyna nie posuwa cyklu ani czekania Serii (machine_stalled); Kruchy Krysztal (stat
+# crystal_brittle > 0 – wlozony krysztal peka, ladunek on crystal_insert); dismantle_weakest (Rozbiorka, D8e – bez
+# zwrotu; w cyklu – po koncu cyklu, cause curse); price_mult_all (Demon Pamieta) na Krwi/Duszach budowy.
+# Specyfikacja: docs/mechaniki/03_maszyny.md §2.3–2.8, 04 §2.3–2.4, 10 §2.10. Instancja: Run.machines.
 class_name MachineSystem
 extends RefCounted
 
@@ -60,6 +64,9 @@ class MachineInst:
 	var series_wait_left_ticks: int = 0
 	var series_wait_total_ticks: int = 0
 	var series_size: int = 1
+	## M8: Zaciecie – Maszyna stoi do tego ticku czasu zycia (0 = nie stoi); doomed – Rozbiorka po koncu cyklu.
+	var stall_until_tick: int = 0
+	var doomed: bool = false
 
 	func to_json() -> Dictionary:
 		var vs: Array = []
@@ -76,6 +83,7 @@ class MachineInst:
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
 			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
 			"series_wait_left_s": DB.balance.ticks_to_s(series_wait_left_ticks) if state == &"occupied" else 0.0,
+			"doomed": doomed,
 		}
 
 
@@ -88,6 +96,12 @@ var resolver: ResolveSystem
 var built_count: int = 0
 ## M6: ofiary polozone z pierscieni (gracz + pomocnicy) – mianownik automation_share.
 var placed_total: int = 0
+## M8: Krwawy Weksel – rodzina -> tick czasu zycia, do ktorego cala rodzina stoi.
+var family_stall_until: Dictionary = {}
+## M8: strumien losowania celu Zaciecia (Karty Losu – jedno zrodlo envelopes).
+const ENVELOPES_STREAM: StringName = &"envelopes"
+const STALL_RANDOM_ACTIVE: StringName = &"random_active"
+const STALL_ALL: StringName = &"all"
 
 
 func _init(floor_system: FloorSystem, effect_system: EffectSystem, resolve_system: ResolveSystem) -> void:
@@ -106,6 +120,8 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	for m in instances.duplicate():
+		if is_stalled(m) and (m.state == ACTIVE or m.state == OCCUPIED):
+			continue
 		match m.state:
 			ACTIVE:
 				m.work_acc += effects.machine_speed(m.id)
@@ -138,10 +154,11 @@ func tick(_ticks: int = 1) -> void:
 func build_cost(def: MachineDef) -> Dictionary:
 	var fam := effects.stat(StringName("build_cost_mult_%s" % def.family))
 	var out := {"sand_s": def.cost_sand_s * effects.stat(&"build_sand_mult") * fam}
+	var pm := effects.stat(&"price_mult_all")
 	if def.cost_blood > 0:
-		out["blood"] = ResolveSystem.round_currency(def.cost_blood * fam)
+		out["blood"] = ResolveSystem.round_currency(def.cost_blood * fam * pm)
 	if def.cost_souls > 0:
-		out["souls"] = ResolveSystem.round_currency(def.cost_souls * fam)
+		out["souls"] = ResolveSystem.round_currency(def.cost_souls * fam * pm)
 	if def.cost_scrap > 0:
 		out["scrap"] = def.cost_scrap
 	if def.cost_crystal_any > 0:
@@ -233,12 +250,12 @@ func dismantle_refund(def: MachineDef) -> int:
 	return floori(def.cost_scrap * effects.stat(&"salvage_return_pct") + ResolveSystem.EPS)
 
 
-func dismantle(inst_id: int) -> int:
+func dismantle(inst_id: int, cause: StringName = &"player") -> int:
 	var m := get_inst(inst_id)
 	if m == null:
 		return 0
 	var def := DB.machine(m.def_id) as MachineDef
-	var refund := dismantle_refund(def) if def != null else 0
+	var refund := dismantle_refund(def) if def != null and cause == &"player" else 0
 	var cells := floor_sys.release(m.id)
 	instances.erase(m)
 	Run.slots_used -= def.slot_size if def != null else 0
@@ -248,11 +265,12 @@ func dismantle(inst_id: int) -> int:
 	if m.crystal != &"":
 		EventBus.emit(&"crystal_destroyed", {
 			"machine": m.id, "def": String(m.def_id), "family": String(m.family), "crystal": String(m.crystal),
-			"cause": "dismantle",
+			"cause": "dismantle" if cause == &"player" else String(cause),
 		})
 	EventBus.emit(&"machine_dismantled", {
 		"machine": m.id, "def": String(m.def_id), "refund_scrap": refund, "cells": cells,
 		"crystal_lost": String(m.crystal), "slots_used": Run.slots_used, "slots_total": Run.slots_total,
+		"cause": String(cause), "tier": m.tier, "family": String(m.family),
 	})
 	return refund
 
@@ -334,6 +352,15 @@ func can_insert(inst_id: int, crystal: StringName) -> Dictionary:
 func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 	var m := get_inst(inst_id)
 	var taken := Run.take_crystal_for_machine(crystal)
+	if effects.stat(&"crystal_brittle") > 0.0:
+		# M8 Kruchy Krysztal: krysztal peka przy wlozeniu (zuzyty z zapasu, slot zostaje wolny).
+		effects.consume(EffectSystem.ON_CRYSTAL_INSERT, {"family": String(m.family)})
+		var broke := {"machine": m.id, "def": String(m.def_id), "family": String(m.family), "crystal": String(crystal),
+			"cause": "brittle"}
+		EventBus.emit(&"crystal_destroyed", broke)
+		broke["brittle"] = true
+		broke["stock"] = Run.crystal_count(crystal)
+		return broke
 	m.crystal = crystal
 	var payload := {
 		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "tier": m.tier,
@@ -418,6 +445,7 @@ func to_json() -> Array:
 			d["sin"] = String(def.sin_id)
 		d["crystal_slots"] = crystal_slots(m)
 		d["speed"] = effects.machine_speed(m.id)
+		d["stalled_s"] = stalled_s(m)
 		var h: HelperSystem.HelperInst = Run.helpers.for_machine(m.id) if Run.helpers != null else null
 		d["helper"] = h.id if h != null else -1
 		d["helper_class"] = String(h.def_id) if h != null else ""
@@ -440,6 +468,10 @@ func _finish_cycle(m: MachineInst) -> void:
 	EventBus.emit(&"machine_cycle_finished", {
 		"machine": m.id, "def": String(m.def_id), "family": String(m.family), "outcomes": outcomes,
 	})
+	if m.doomed:
+		m.repeat_victims = []
+		dismantle(m.id, CAUSE_CURSE)
+		return
 	m.cooldown_left_ticks = _cooldown_ticks(m)
 	_set_state(m, COOLDOWN)
 	if m.cooldown_left_ticks <= 0:
@@ -480,3 +512,88 @@ func _cooldown_ticks(m: MachineInst) -> int:
 func _idle_long_ticks() -> int:
 	return maxi(1, DB.balance.s_to_ticks(float(DB.balance.get_value("machines.idle_pulse_after_s", 0.0))))
 
+
+
+# --- Karty Losu (M8) -------------------------------------------------------------------------------------------
+
+const CAUSE_CURSE: StringName = &"curse"
+
+
+## Czy Maszyna stoi (Zaciecie albo cala rodzina – Krwawy Weksel).
+func is_stalled(m: MachineInst) -> bool:
+	var now := Run.life_time_ticks
+	return m.stall_until_tick > now or int(family_stall_until.get(m.family, 0)) > now
+
+
+## Pozostale sekundy postoju (0 = pracuje).
+func stalled_s(m: MachineInst) -> float:
+	var until := maxi(m.stall_until_tick, int(family_stall_until.get(m.family, 0)))
+	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
+
+
+## Postoj: random_active (losowa Maszyna active – strumien envelopes; brak -> false), rodzina (verdict/penance/trial)
+## albo all. Zeton (chip) w EffectSystem.timers. -> machine_stalled {machine (−1 = rodzina), family, target, stall_s}.
+func stall(target: StringName, ticks: int, source: StringName, chip: Dictionary = {}) -> bool:
+	if ticks <= 0:
+		return false
+	var until := Run.life_time_ticks + ticks
+	var machine := -1
+	var family := ""
+	match target:
+		STALL_RANDOM_ACTIVE:
+			var active: Array[MachineInst] = []
+			for m in instances:
+				if m.state == ACTIVE:
+					active.append(m)
+			if active.is_empty():
+				return false
+			var pick := active[Rng.randi_range(ENVELOPES_STREAM, 0, active.size() - 1)]
+			pick.stall_until_tick = maxi(pick.stall_until_tick, until)
+			machine = pick.id
+			family = String(pick.family)
+		STALL_ALL:
+			for m2 in instances:
+				m2.stall_until_tick = maxi(m2.stall_until_tick, until)
+			family = String(STALL_ALL)
+		_:
+			family_stall_until[target] = maxi(int(family_stall_until.get(target, 0)), until)
+			family = String(target)
+	if not chip.is_empty():
+		effects.add_timer(StringName("stall_%s" % (str(machine) if machine >= 0 else family)), source, ticks, chip)
+	EventBus.emit(&"machine_stalled", {
+		"machine": machine, "family": family, "target": String(target), "stall_s": DB.balance.ticks_to_s(ticks),
+		"source": String(source),
+	})
+	return true
+
+
+## Rozbiorka (D8e): najslabsza Maszyna tier >= min_tier – najnizszy tier, potem najtansza (Krew + Dusze), remis ->
+## najstarsza. Bez zwrotu; w cyklu (active/occupied) – po koncu cyklu (doomed). false = brak celu.
+func dismantle_weakest(min_tier: int, source: StringName) -> bool:
+	var best: MachineInst = null
+	var best_key: Array[int] = []
+	for m in instances:
+		if m.tier < min_tier or m.doomed:
+			continue
+		var def := DB.machine(m.def_id) as MachineDef
+		var price := (def.cost_blood + def.cost_souls) if def != null else 0
+		var key: Array[int] = [m.tier, price, m.built_tick, m.id]
+		if best == null or _less(key, best_key):
+			best = m
+			best_key = key
+	if best == null:
+		return false
+	EventBus.emit(&"machine_doomed", {"machine": best.id, "def": String(best.def_id), "tier": best.tier,
+		"state": String(best.state), "source": String(source)})
+	if best.state == ACTIVE or best.state == OCCUPIED:
+		best.doomed = true
+	else:
+		dismantle(best.id, CAUSE_CURSE)
+	return true
+
+
+static func _less(a: Array[int], b: Array[int]) -> bool:
+	for i in mini(a.size(), b.size()):
+		if a[i] != b[i]:
+			return a[i] < b[i]
+	return false

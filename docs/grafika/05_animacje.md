@@ -83,18 +83,22 @@ Czas pracy Maszyny w mechanice (M11: 5–10 s) jest dłuższy niż pętla – p�
 | Animacja | Źródło | Kadr | Klatki | fps | Pętla | Opis |
 | --- | --- | --- | --- | --- | --- | --- |
 | Ilustracja rz. 5–7 (16 kart) | `cards_art_anim.png`, wiersz `<id>:8` | 108×72 | 8 | 8 | tak | pętla ilustracji (piasek sypie się, oko mruga, płomień); rz. 1–4 statyczne |
-| Holo ramki rz. 7 | `cards_frame_holo.png` `frame_r7_holo:8` | 120×172 | 8 | 6 | tak | paski `void`/`void-2`/`scab` przesuwane ukośnie przez ramkę |
+| Holo ramki rz. 7 | `cards_frame_holo.png` `frame_r7_holo:8` (tylko podgląd) | 120×172 | 8 | 6 | tak | w grze bez taśmy: shader `shaders/demonic_holo.gdshader` – piksele `bone`/`alarm`/`blood` ramki przesuwane ukośnymi pasami skokowo (`floor(TIME*6)`), `frozen` przy „Ogranicz ruch” |
 | Oko Czarnej Koperty | `envelopes_open.png` `env_black_idle:4` | 66×46 | 4 | 4 | tak | oko w pieczęci mruga |
-| Rozerwanie Koperty (5 typów) | `envelopes_open.png` `env_<typ>_open:8` | 66×90 | 8 | 10 | nie | pieczęć cała → pęka → rozpada się → klapa w połowie → klapa otwarta → trzy rewersy wysuwają się w 3 krokach; ostatnia klatka zostaje ok. 0,5 s, potem Koperta znika |
-| Odwrócenie karty | kod (skala X) | 240×344 | 4 kroki | 0,16 s całość | nie | `scale.x`: 1 → 0,5 → 0 (podmiana rewers→awers) → 0,5 → 1, co 0,04 s |
-| `reveal_r4` | `cards_fx.png` `reveal_r4:4` | 144×196 | 4 | 12 | nie | ramka `bone` rozchodzi się i gaśnie |
-| `reveal_r5` | `reveal_r5:8` | 144×196 | 8 | 12 | nie | rozbłysk ditherem `alarm`, iskry `alarm`/`blood` od krawędzi opadają |
-| `reveal_r6` | `reveal_r6:10` | 144×196 | 10 | 12 | nie | rozbłysk `bone`, pulsujące ramki `alarm`/`bone`, iskry |
-| `reveal_r7` | `reveal_r7:12` | 144×196 | 12 | 12 | nie | biały pas holo ukośnie przez kartę, iskry `bone` |
-| `reveal_bad` | `reveal_bad:8` | 144×196 | 8 | 12 | nie | rozbłysk `alarm`, pęknięcia rosną z rogów i ciemnieją do `scab`; ostatnia klatka zostaje |
-| `burn` | `burn:10` | 120×172 | 10 | 12 | nie | płomień `alarm`/`flesh` od dołu, zostaje popiół `void` (Popielata – karty niewybrane; pełna Ręka – odrzucona) |
+| Rozerwanie Koperty (5 typów) | `envelopes_open.png` `env_<typ>_open:8` | 66×90 | 8 | 10 | nie | pieczęć cała → pęka → rozpada się → klapa w połowie → klapa otwarta → trzy rewersy wysuwają się; tiki 3·2·2·1·2·1·1·5 (1,7 s); hit 1 |
+| Odwrócenie karty `card_flip` | taśma Animatora | 120×172 | 4 | 25 | nie | rewers zwęża się skokami (120 → 60 → 6 px) i neutralny awers 60 px – **taki sam dla każdej karty** (D108); kod podmienia na prawdziwy awers po ostatniej klatce (zastępuje skalę X – skale całkowite) |
+| Wahanie `card_hesitate` (rz. 5–6) | taśma | 144×196 | 4 | 12 | nie | nad rewersem PRZED obrotem, 0,33 s, `bone-shade`; + drżenie 1 px w kodzie; grane dopiero, gdy wynik jest ustalony (`card_revealed`) |
+| Wahanie `card_hesitate_r7` (rz. 7) | taśma | 144×196 | 8 | 12 | nie | 0,67 s, od pierwszej klatki `bone` – 5–6 nigdy nie wygląda jak początek 7 (bez near-miss) |
+| `card_reveal_r1`…`r3` | taśma | 144×196 | 3 / 3 / 4 | 12 | nie | skromny błysk po obrocie |
+| `card_reveal_r4` | `cards_fx.png` `reveal_r4` | 144×196 | 5 | 12 | nie | ramka `bone` rozchodzi się i gaśnie |
+| `card_reveal_r5` (+ `_reduced`) | `reveal_r5` | 144×196 | 10 | 12 | nie | rozbłysk ditherem `alarm`, iskry `alarm`/`blood` od krawędzi opadają; `_reduced` – bez iskier `blood` |
+| `card_reveal_r6` | `reveal_r6` | 144×196 | 12 | 12 | nie | rozbłysk `bone`, pulsujące ramki `alarm`/`bone`, iskry; + wstrząs 2 px w kodzie |
+| `card_reveal_r7` | `reveal_r7` | 144×196 | 14 | 12 | nie | biały pas holo ukośnie przez kartę, iskry `bone`; potem holo ramki zostaje (shader `demonic_holo`, `frozen` przy „Ogranicz ruch”) |
+| `card_reveal_bad` | `reveal_bad` | 144×196 | 10 | 12 | nie | rozbłysk `alarm`, pęknięcia rosną z rogów i ciemnieją do `scab`; nakładka znika po końcu (ramka złej karty zostaje); + drganie 1 px ×4 w kodzie |
+| `card_seal_break_1..3` | taśma | 120×172 | 5 | 12 | nie | Drobny Druk po SIGN: pieczęcie `alarm` na rewersie pękają (tiki 2·2·2·2·1, hit 2), ostatnia klatka = `card_back`, potem obrót |
+| `card_burn` | `burn:10` | 120×172 | 10 | 12 | nie | płomień `alarm`/`flesh` od dołu, ostatnia klatka (4 tiki) = popiół `void` – zostaje na stole (Popielata – niewybrane), podpis `BURNED`; hit 9 |
 
-Rzadkość 1–3 bez efektu. Nakładka efektu = karta + 12 px marginesu (144×196 ×2 = 288×392). GIF-y `reveal_*` w `cards_hd/` zawierają też rewers i odwrócenie (15–19 klatek) – to podgląd całej sekwencji.
+Kolejność odsłonięcia w grze (FateCard, M8 faza B): [pieczęć] → [wahanie 5–6 / 7] → `card_flip` → awers → `card_reveal_*` wg PRAWDZIWEJ rzadkości (wybór `UiAssets.blood_variant`). REVEAL ALL: karty po kolei co 0,2 s. „Ogranicz ruch” – od razu stan końcowy (bez obrotu, wahania, wstrząsu, pętli ilustracji; holo statyczne). Rozerwanie gra przy otwarciu stołu (sesja startuje rozerwana – brak akcji `tear_envelope`), klik pomija. `env_black_idle` (66×46, 4 kl., 4 fps) – bez miejsca w grze po D106/Q-151 (stół nie ma stanu „zamknięta Koperta”); zostaje w `env.tres`. Nakładka efektu = karta + 12 px marginesu (144×196 ×2 = 288×392). Pliki: `assets/anim/card/card.tres` (32 animacje), `assets/anim/env/env.tres` (6), źródła `art/anim/_gen_m8.py`.
 
 ## 6. Ofiary rzadkie – poświata
 `victim-<typ>-glow-1.png` / `-glow-2.png` (36×52, **×2** = 72×104 – jak makiety ScreenCellar/ScreenHooks, Q1 M7): 2 klatki, **2 kl./s**, pętla; poświata `blood`/`alarm` wokół obrysu. Klatka z poświatą **zastępuje** zwykły sprite 24×36 (pełna postać, nie podkład pod sprite'em); rzadcy nie mają taśm `fall`/`walk` – stoją od razu na klatce 0. Taśmy: `victim_<typ>_glow` → `assets/anim/victim_<typ>/victim_<typ>.tres` → `glow` (§9.3). Dotyczy: Niewinny, Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan.

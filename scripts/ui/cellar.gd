@@ -13,6 +13,9 @@
 # (`machine_backfired`) → `MachineView.show_backfire`; podesty bryl 2/4 Gniazd rysuje FloorView.
 # M6: ekrany Chóru i Alembiku (`choir`, `alembic` – nakładki pola, czas płynie), karty Ocalonych przy Maszynach
 # (warstwa Walkers nad ścianą), pomocnicy na posadzce; klik pomocnika → HelperPopup (Esc / klik obok zamyka).
+# M8: stół Koperty (`envelope` – pełny ekran na warstwie TopLayer, pauza w akcji `buy_envelope`/`open_offer`),
+# przycisk `HAND n/m` i okno Ręki (`run.hand.open` – akcje `open_hand`/`close_hand`/`play_card`, czas płynie),
+# toast `NAME · PLAYED`, przycisk `FINE PRINT 0:20` na dolnym pasku (oferta demona `run.demon.offer`).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -33,6 +36,9 @@ const SCHEM_SCREENS := {
 	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
 }
 const OFFER_BUTTON_AT := Vector2(1050, -4)  # dolny pasek (makieta v4 wariant D: .cl-fpo left 1078, top 942)
+## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
+const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
+const PLAYED_TOAST_AT := Vector2(44, 884)  # nad przyciskiem HAND (PlayField)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -70,6 +76,10 @@ var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
+var _hand_btn: HandButton  # M8
+var _hand_win: HandWindow
+var _hand_sig := ""
+var _envelope: Control = null
 
 
 func _ready() -> void:
@@ -84,6 +94,19 @@ func _ready() -> void:
 	var ob := OfferButton.new()
 	ob.position = OFFER_BUTTON_AT
 	$PlayField/BottomBar.add_child(ob)
+	var fp := FinePrintButton.new()
+	fp.live = true
+	$PlayField/BottomBar.add_child(fp)
+	_hand_btn = HandButton.new()
+	$PlayField/BottomBar.add_child(_hand_btn)
+	_hand_btn.pressed.connect(func() -> void:
+		var open := bool((SurvivorBits.state().get("hand", {}) as Dictionary).get("open", false))
+		GameAPI.decide({"id": "close_hand" if open else "open_hand"}))
+	_hand_win = HandWindow.new()
+	_hand_win.visible = false
+	_play.add_child(_hand_win)
+	_hand_win.closed.connect(func() -> void: GameAPI.decide({"id": "close_hand"}))
+	EventBus.card_played.connect(_on_card_played)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
 		var v := _floor.view(int(p.get("machine", -1)))
 		if v != null:
@@ -124,6 +147,7 @@ func _process(delta: float) -> void:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
+		_sync_hand(snap.get("hand", {}))
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
 			_cancel()
 	if _targets_dirty and _selected >= 0:
@@ -346,6 +370,33 @@ func _on_scar_found(p: Dictionary) -> void:
 		pop.position = _overlay.get_global_transform().affine_inverse() * SCAR_POP_AT
 
 
+# --- M8: Ręka ------------------------------------------------------------------------------------------------------
+
+## `HAND n/m` i okno Ręki ze snapshotu `run.hand` (`open` ustawiają akcje `open_hand`/`close_hand`/`play_card`).
+func _sync_hand(h: Dictionary) -> void:
+	var sig := JSON.stringify(h) + TranslationServer.get_locale() + String(Settings.blood_mode) \
+		+ str(Settings.reduce_motion)
+	if sig == _hand_sig:
+		return
+	_hand_sig = sig
+	var cards: Array = h.get("cards", [])
+	_hand_btn.show_count(cards.size(), int(h.get("slots", 2)))
+	var open := bool(h.get("open", false)) and _envelope == null
+	if open:
+		_hand_win.show_hand(h)
+	_hand_win.visible = open
+
+
+## Toast `NAME · PLAYED` nad przyciskiem Ręki (`card_played`; nazwa z klucza karty).
+func _on_card_played(p: Dictionary) -> void:
+	var pnl := UiBits.panel(&"PanelPull")
+	pnl.add_child(UiBits.label(tr("UI_PLAYED_FMT").format({"name": CardBits.card_name({"id": str(p.get("card", ""))})}),
+		&"LabelDark"))
+	_overlay.add_child(pnl)
+	pnl.position = PLAYED_TOAST_AT
+	_toasts.append({"node": pnl, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)) * 2.0, "machine": -1, "slot": 0})
+
+
 # --- dymek Maszyny ------------------------------------------------------------------------------------------------
 
 func _open_popup(machine_id: int) -> void:
@@ -405,6 +456,9 @@ func _on_dismantle(machine_id: int) -> void:
 
 func _on_screen_opened(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
+	if sid == "envelope":
+		_open_envelope()
+		return
 	if ROOM_SCREENS.has(sid) or SCHEM_SCREENS.has(sid):
 		_open_room_screen(sid)
 		return
@@ -421,6 +475,9 @@ func _on_screen_opened(p: Dictionary) -> void:
 
 func _on_screen_closed(p: Dictionary) -> void:
 	var sid := str(p.get("id", ""))
+	if sid == "envelope":
+		_close_envelope()
+		return
 	if sid == "build":
 		_close_build()
 		return
@@ -454,6 +511,23 @@ func _open_room_screen(sid: String) -> void:
 	_rooms.append({"id": sid, "node": node})
 
 
+## M8: stół Koperty (pełny ekran, TopLayer) – otwiera go akcja `buy_envelope` / `open_offer` (`screen_opened`).
+func _open_envelope() -> void:
+	_cancel()
+	_close_popup()
+	_close_envelope()
+	_envelope = (load(ENVELOPE_SCREEN) as PackedScene).instantiate() as Control
+	_top_layer.add_child(_envelope)
+	_hand_sig = ""
+
+
+func _close_envelope() -> void:
+	if _envelope != null:
+		_envelope.queue_free()
+		_envelope = null
+		_hand_sig = ""
+
+
 func _close_rooms() -> void:
 	for r in _rooms:
 		(r["node"] as Node).queue_free()
@@ -469,6 +543,7 @@ func _close_build() -> void:
 func _on_life_started(_p: Dictionary) -> void:
 	_close_build()  # Q-043 p. 8: nowe życie czyści stos ekranów bez screen_closed
 	_close_rooms()
+	_close_envelope()
 	_close_popup()
 	_cancel()
 	for t in _toasts:
@@ -493,7 +568,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		_close_popup()
 	elif e.is_action_pressed(&"ui_cancel"):
 		var top: Node = _rooms.back()["node"] if not _rooms.is_empty() else null
-		if top is BackroomScreen and (top as BackroomScreen).has_popup():
+		if _envelope != null:
+			pass  # stół Koperty zamyka tylko TAKE / REFUSE / DISCARD (bez `close_screen`)
+		elif _hand_win.visible:
+			GameAPI.decide({"id": "close_hand"})
+		elif top is BackroomScreen and (top as BackroomScreen).has_popup():
 			(top as BackroomScreen).close_key_popup()
 		elif top != null and top.has_method(&"has_popup") and bool(top.call(&"has_popup")):
 			top.call(&"close_popup")  # M6: wybór klasy w Chórze / Alembiku / na Progu

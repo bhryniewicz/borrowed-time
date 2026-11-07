@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"richer_damned"
 name_key = "PERK_RICHER_DAMNED_NAME"
 desc_key = "PERK_RICHER_DAMNED_DESC"
+desc_args = {"pct": ["@effects.0.value", "over_pct"]}
 branch = &"victims"
 tier = 3
 base_cost = 16

@@ -4,7 +4,8 @@ hipoteza: "konto-pozne: piasek startowy 180 + 30 + 60 − 60 (cena Pact of Hours
 kryterium: "start_sand_s = 210, 0 alarmów"
 typ: regresja
 nadpisania: {}
-parametry_bota: { trophies: {} }
+parametry_bota: { trophies: {}, envelopes: {} }
+# M8 (2026-11-05): izolacja od Kopert – envelopes {} (bot nie kupuje Kopert, nie podpisuje Drobnego Druku; stół domyka). Bez niej krwawy/duszny (DEFAULT_ENVELOPES) i profile z polityką `envelopes` kupują Koperty – wpływ mierzy regresja/m8_koperty (A/B koperty-off vs profil, te same seedy)
 # M7 (2026-11-04): izolacja od Trofeów – bot nie zagląda do Hakowni/Zsypu (trophies {}) i Piec daje 0 s (reguła M7: przy
 # 20 s Próba/Tłum dają życie do 20:00 – m7-dekompozycja: bez Pieca życie = punkt m6-ocaleni ± 6%; Piec mierzy m7_trofea / m7-piec)
 # D83 (Piec 5 s, 2026-11-04): izolacja dalej potrzebna – bez niej proba (bez polityki Trofeów, auto-spalanie) +12…+17% życia

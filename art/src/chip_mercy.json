@@ -1,0 +1,34 @@
+{
+ "id": "chip_mercy",
+ "out": "assets/sprites/cards/chip_mercy.png",
+ "note": "MERCY OF TRIALS – moneta Próby `flesh` z plusem `grace` (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "F": "flesh",
+  "G": "grace",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "g": "grace-dark"
+ },
+ "frames": [
+  [
+   "................",
+   ".....VVVVV......",
+   "....VbbbbbV.....",
+   "...VbFFFFFbV....",
+   "..VbFFFGGFFbV...",
+   ".VbFFFFGGFFFbV..",
+   ".VbFFFFGGFFFfV..",
+   ".VbFGGGGGGGGfV..",
+   ".VbFGGGGGgggfV..",
+   ".VbFFFFGgFFFfV..",
+   "..VbFFFGgFFfV...",
+   "...VbFFGgFfV....",
+   "....VbffffV.....",
+   ".....VVVVV......",
+   "................",
+   "................"
+  ]
+ ]
+}

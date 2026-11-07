@@ -11,6 +11,10 @@ const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 @export var name_key: String = ""
 ## Opis per rodzina: {"verdict": "CRYSTAL_QUARTZ_VERDICT_DESC", …} (tooltip zakladki CRYSTALS).
 @export var desc_key_by_family: Dictionary = {}
+## Q-111 (M8): liczby w opisach rodzin (TextFmt) – {nazwa: [zrodlo, format]}, wspolne dla wszystkich rodzin, np.
+## {"cycle": ["@effects.verdict.0.value", "mult"]} (wartosc efektu moze byc sciezka balance.json).
+## UI: desc_text(rodzina).
+@export var desc_args: Dictionary = {}
 ## 2 niepospolity (Kwarc) / 3 rzadki (Granat) / 4 epicki (Onyks) / 5 legendarny (Opal).
 @export_range(2, 5) var rarity: int = 2
 ## {"verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}], "penance": […], "trial": […]}
@@ -43,6 +47,16 @@ func effects_json(family: StringName) -> Array:
 		if e is Dictionary:
 			out.append({"effect": str(e.get("effect", "")), "value": DB.balance.resolve_num(e.get("value", null), 0.0)})
 	return out
+
+
+## Holder TextFmt opisu rodziny: {desc_key, desc_args, effects} – sciezki "@effects.<rodzina>.<i>.value" dzialaja.
+func desc_holder(family: StringName) -> Dictionary:
+	return {"desc_key": str(desc_key_by_family.get(String(family), "")), "desc_args": desc_args, "effects": effects}
+
+
+## Opis rodziny z liczbami z danych (Q-111).
+func desc_text(family: StringName) -> String:
+	return TextFmt.text(desc_holder(family))
 
 
 func _validate() -> PackedStringArray:

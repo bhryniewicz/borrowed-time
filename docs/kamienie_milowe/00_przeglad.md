@@ -13,7 +13,7 @@ Stan: 28.10.2026. Wszystkie liczby, grafiki, assety i dane w tym planie są **ro
 3. **Placeholdery w docelowym stylu.** Co jest w systemie designu (`docs/grafika/04_assety.md` (lista assetów): ofiary, Kat, Spowiednik, 12 Maszyn seria B, Zaplecze, Lada, karty, postacie, zębatki) bierzemy od razu. Brakujące rysujemy prostokątami w kolorach `Pal.*` z napisem Silkscreen i zgłaszamy grafikowi w `KOLEJKA.md`. Grafika nigdy nie blokuje kodu.
 4. **Liczby w danych, nie w kodzie.** Każda wartość balansu (koszt, szansa, czas, limit) siedzi w `data/*.tres` albo `data/balance.json`. W kodzie nie ma literałów balansu – test harnessu `gd` to sprawdza. Wartość nieustalona przez autora = `# ROBOCZE` w danych + wpis w `KOLEJKA.md`.
 5. **Po każdym kamieniu:** F5 bez błędów i ostrzeżeń w konsoli → `godot --headless -s tests/run.gd` zielone → `python tools/harness/harness.py all` → `git commit` → kustosz aktualizuje `docs/STAN.md` (sekcja „Zrobione” dostaje wpis `Mxx`), zamyka prośby w `KOLEJKA.md`, dopisuje nowe hasła do `SLOWNIK.md`.
-6. **Testy z autorem**: po **M2** (15 min: czy klik-klik i rytm fal są przyjemne), po **M5** (30 min: czy drzewko schematów i 12 Maszyn dają wybór), po **M8** (30 min: czy Koperty i Ręka są czytelne). Wrażenia autora → kustosz zapisuje w `DECYZJE.md` (sekcja Propozycje → autor zatwierdza) → dopiero potem następny kamień.
+6. **Testy z autorem**: po **M2** (15 min: czy klik-klik i rytm fal są przyjemne), po **M5** (30 min: czy drzewko schematów i 12 Maszyn dają wybór), po **M8** (30 min: czy Koperty i Ręka są czytelne) – ~~obowiązkowy~~ odłożony, bez STOP (D59, D83, D111). Wrażenia autora → kustosz zapisuje w `DECYZJE.md` (sekcja Propozycje → autor zatwierdza) → dopiero potem następny kamień.
 7. **Analityk po każdym kamieniu z nową mechaniką – obowiązkowo.** Po zakończeniu kamienia (po recenzencie, przed kustoszem albo równolegle z nim) uruchamiany jest `claude --agent analityk`. Analityk **przepisuje/rozszerza silnik symulacji** o nowy element: dopisuje kontrole do `sim/KATALOG.md`, metryki liczone z dziennika zdarzeń, zachowanie botów dla nowych akcji z `available_actions()`, scenariusz regresji w `sim/scenariusze/regresja/`, robi pierwszy pomiar (sweep głównej liczby + A/B) i zapisuje punkt odniesienia w `sim/stan_silnika.json` i `docs/balans/LOG.md`. To nie jest opcja: kamień **nie jest zamknięty**, dopóki regresja Analityka nie przechodzi, a jego wpis nie jest w `STAN.md`. Analityk nigdy nie zmienia kodu ani danych gry – prośby zgłasza w `KOLEJKA.md`.
 8. **Agent nie zgaduje decyzji.** Otwarte pytania są w `DECYZJE.md` §4 (po 29.10 zostało Q12; reszta – w tym Klucz D1, Warsztat D14b, cele schematów D5b, ekran Paktu D13b – rozstrzygnięta w §2.16 jako D-numery, część z liczbami roboczymi). Używa wartości roboczej stamtąd, oznacza `# ROBOCZE`, zgłasza w kolejce. Rzeczy odłożone są w `POZA_MVP.md` – nie implementujemy ich bez decyzji autora.
 
@@ -49,7 +49,7 @@ Własność plików (uzupełnienie do `../agenci/ZESPOL.md` pod nową architektu
 | M5 | SchematicSystem, 12 Maszyn logika, tagi, oferta | cele tier II/III, koszty, teksty 12 schematów | Stół kreślarski HD, 12 Maszyn na posadzce, panel Wnętrze | 12 Maszyn seria B taśmy → `SpriteFrames`, pergamin | AC M5, test #2 z autorem | STAN, decyzje | kontrola każdej Maszyny (martwa <5%), rodzin (>60%), sweep kosztów |
 | M6 | Survivor, Choir, Alembic, Helper | efekty Szczególnych w Chórze, tabela Alembiku | karta Ocalonego, Chór, Alembik, HELPERS tab | Kat/Spowiednik HD idle/akcja, kotły, chór | AC M6 | słownik Chór/Alembik | bot `automation`, metryki pomocników, kontrola Alembiku (rozkład) |
 | M7 | Trophy, Haki, Piec, Szczególni, Naznaczeni, Tłum/Sito | 5 specjalnych Trofeów, Tłum/Sito tabele | Hakownia, taca, poświata rzadkich, ROOMS pełny | Szczególni glow, piec, haki | AC M7 | STAN | kontrola Trofeów (powieś vs spal), Tłum vs Sito A/B |
-| M8 | Envelope, Hand, DemonSystem, Key, efekty kart | 48 kart + 5 Kopert jako dane, Drobny Druk | stół otwierania, karty 240×344, dolny pasek, EffectChip | rozerwanie Kopert, odsłonięcia r5–7, palenie | AC M8, test #3 | STAN, decyzje | kontrola Kopert (rozkład vs wagi, wartość na walutę), bot `hazardzista` |
+| M8 | Envelope, Hand, DemonSystem, Key, efekty kart | ~~48~~ ok. 70 kart (74 w danych, D107) + 5 Kopert jako dane, Drobny Druk | stół otwierania, karty 240×344, dolny pasek, EffectChip | rozerwanie Kopert, odsłonięcia r5–7, palenie | AC M8 (~~test #3~~ – bez testu, D83/D111) | STAN, decyzje | kontrola Kopert (rozkład vs wagi, wartość na walutę), bot `hazardzista` |
 | M9 | Years, Shackles, finał, Kręgi | 11 Kajdan (D31) + 6 Ostatnich jako dane | pasek lat, ikony Kajdan, karty Kajdan, Scena, koniec gry | przesypywanie lat do demona | AC M9 | STAN | kampania do finału, życia do finału, profil runu, Niepokój |
 | M10 | UpgradeTreeSystem | 70 węzłów z danymi wg `perki/02` (D3, liczby robocze) | ScreenUpgradeTree HD | zębatki, rury z piaskiem | AC M10 | STAN, KOLEJKA (kalibracja) | kontrola węzłów (martwe, obowiązkowe), sweep cen |
 | M11 | CharacterSystem, odblokowania | 5 postaci jako dane | wybór postaci, plansza odblokowania | wjazd postaci 7 klatek | AC M11 | STAN | macierz postać × bot, ±10% od Skazańca |
@@ -240,7 +240,7 @@ Szacunki dla jednej sesji Claude Code z agentami (dni pracy; „po godzinach” 
 | M5 | Schematy i 12 Maszyn | 3 | M4 | tak |
 | M6 | Ocaleni, Chór, Alembik, pomocnicy | 3 | M5 | tak |
 | M7 | Trofea, Haki, rzadcy, Tłum/Sito | 2 | M6 | tak |
-| M8 | Koperty, karty, Ręka, demon | 3 | M7 | tak (**test #3**) |
+| M8 | Koperty, karty, Ręka, demon | 3 | M7 | tak (~~test #3~~ – bez testu, D83/D111) |
 | M9 | Lata, Kajdany, finał, Kręgi | 3 | M8 | tak |
 | M10 | Drzewko Maszyny | 2 | M9 (może równolegle z M9 po M8) | tak |
 | M11 | Postacie | 2 | M9 | tak |
@@ -265,7 +265,7 @@ flowchart LR
   M0 -. silnik Analityka rośnie z każdym kamieniem .-> M13
   M2 -. test z autorem #1 .-> M3
   M5 -. test #2 .-> M6
-  M8 -. test #3 .-> M9
+  M8 -. test #3 odłożony (D83) .-> M9
 ```
 
 ---

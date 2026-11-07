@@ -1,0 +1,34 @@
+{
+ "id": "chip_oil",
+ "out": "assets/sprites/cards/chip_oil.png",
+ "note": "OILED GEARS – zębatka `panel`/`ash-light` + kropla oleju (drewno/lakier) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...........V....",
+   "..........VbV...",
+   "..........VbV...",
+   "......VV..VbbV..",
+   "..VV.VffVVbffbV.",
+   ".VffVVfAVfbffDV.",
+   ".VfaffaafaAbDV..",
+   "..VfaaaaaAVVV...",
+   ".VVfaaVaaAVV....",
+   "VffaaVVVaaffV...",
+   "VfAaaaVaaaAAV...",
+   ".VVfaaaaaAVV....",
+   ".VfaAAaaAafV....",
+   ".VfAVVfAVfAV....",
+   "..VV.VfAVVV.....",
+   "......VV........"
+  ]
+ ]
+}

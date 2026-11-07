@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — końcowa regresja M7 na D83 2026-11-05 zielona (punkt m7-trofea-final), P-051/P-052 wdrożone, pułapki sim_run
+- [Stan silnika](stan-po-pivocie.md) — regresja M8 końcowa 2026-11-07 (m0–m8, punkt m8-koperty-final), P-055–P-057 przyjęte D83, szum seedów ±30%, przebiegi tylko w tle

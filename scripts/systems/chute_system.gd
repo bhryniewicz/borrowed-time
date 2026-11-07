@@ -25,6 +25,8 @@ var crowd_level: int = 0
 var sieve_level: int = 0
 ## Q-135: why_disabled przy ostatnim poziomie Tlumu/Sita.
 const WHY_MAX: StringName = &"max"
+## M8: kolejka przyzwan z kart (FIFO): [{weight, value_mult, source}] – nastepne ofiary z Zsypu.
+var summons: Array[Dictionary] = []
 var _full: bool = false
 var _full_since: int = 0
 
@@ -52,6 +54,7 @@ func start_life() -> void:
 	rings.resize(rings_count())
 	gutter.clear()
 	waves = 0
+	summons.clear()
 	_full = false
 	var n := int(DB.balance.get_value("chute.start_count", 0))
 	_fall(n, true)
@@ -217,11 +220,49 @@ func drain() -> void:
 		EventBus.emit(&"chute_drained", {"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - _full_since)})
 
 
-## Shuffle (M8): ofiary z pierscieni znikaja, od razu nowa fala w liczbie wolnych pierscieni.
-func return_all_to_gutter() -> void:
+## M8 Wezwij Ciezkiego/Niewinnego: nastepna ofiara z Zsypu ma ten Ciezar (FIFO) -> victim_summoned.
+func summon(weight_id: StringName, value_mult: float, source: StringName) -> bool:
+	if DB.get_def(&"victims", weight_id) == null:
+		push_error("ChuteSystem.summon: nieznany Ciezar '%s' (%s)" % [weight_id, source])
+		return false
+	summons.append({"weight": weight_id, "value_mult": value_mult, "source": source})
+	EventBus.emit(&"victim_summoned", {"weight": String(weight_id), "value_mult": value_mult,
+		"source": String(source), "queued": summons.size()})
+	return true
+
+
+## M8 Przetasuj Kolejke: ofiary z pierscieni wracaja na KONIEC rynny (ROBOCZE), od razu spada nowa fala w liczbie
+## pierscieni i wchodzi na pierscienie pierwsza -> rings_shuffled {returned, fell}.
+func shuffle_rings(source: StringName) -> bool:
+	var back: Array = []
 	for k in rings.size():
-		rings[k] = null
-	_fall(free_rings(), false)
+		if rings[k] != null:
+			back.append(rings[k])
+			rings[k] = null
+	var old_gutter := gutter.duplicate()
+	gutter.clear()
+	var fresh: Array = []
+	for i in rings.size():
+		fresh.append(_next_victim())
+	gutter.append_array(fresh)
+	gutter.append_array(old_gutter)
+	gutter.append_array(back)
+	var ids: Array = []
+	for v: VictimSystem.VictimInst in fresh:
+		ids.append(v.id)
+	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": false, "rings_free": free_rings()})
+	EventBus.emit(&"rings_shuffled", {"returned": back.map(func(x: VictimSystem.VictimInst) -> int: return x.id),
+		"fell": ids, "source": String(source)})
+	drain()
+	return true
+
+
+## Ofiara z Zsypu: najpierw przyzwanie z kolejki kart (M8), inaczej losowanie.
+func _next_victim() -> VictimSystem.VictimInst:
+	if not summons.is_empty():
+		var s: Dictionary = summons.pop_front()
+		return victims.summon_victim(s["weight"], float(s["value_mult"]))
+	return victims.roll_victim()
 
 
 func to_json() -> Dictionary:
@@ -245,6 +286,8 @@ func to_json() -> Dictionary:
 		"rare_pct": victims.rare_share() * VictimSystem.PCT, "light_pct": victims.light_pct(),
 		"marked_pct": victims.marked_chance() * VictimSystem.PCT, "marked_since": victims.marked_since,
 		"shares": shares,
+		"summons": summons.map(func(x: Dictionary) -> Dictionary:
+			return {"weight": String(x["weight"]), "value_mult": x["value_mult"]}),
 	}
 
 
@@ -254,7 +297,7 @@ func _fall(n: int, start: bool) -> void:
 	for i in n:
 		if cap > 0 and gutter.size() >= cap:
 			break
-		var v := victims.roll_victim()
+		var v := _next_victim()
 		gutter.append(v)
 		ids.append(v.id)
 	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": start, "rings_free": free_rings()})

@@ -1,0 +1,33 @@
+{
+ "id": "chip_wax",
+ "out": "assets/sprites/cards/chip_wax.png",
+ "note": "D109 LAK (`shield_bad_card`) – pieczęć lakowa `blood`/`scab` z tarczą; żeton `WAX 1×` (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "D": "scab",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVV.......",
+   "...VVVFFFVV.....",
+   "..VFFFrrrFFV....",
+   "..VFrbrrrrrFV...",
+   "..VFbrrDDDrDV...",
+   ".VFrrrrDDDrrFV..",
+   ".VFrrrDDDDrrDV..",
+   ".VFrrrDDDDrrDFV.",
+   "..VFrrrDDrrDVV..",
+   "..VFrrrrrrrDV...",
+   "...VFDrrrDDVV...",
+   "....VVFDDVVVFV..",
+   "......VVFV..V...",
+   "........V.......",
+   "................"
+  ]
+ ]
+}

@@ -160,74 +160,74 @@ TUT_FIRST_SCAR_TREE,"Carve wisely. Scars don't heal, but they do come back if yo
 TUT_FIRST_PERK,There. Now a part of me lives in you.,No proszę. Teraz cząstka mnie żyje w tobie.
 TUT_FIRST_SCAR_FOUND,Feel that? A scar. Keep it – you'll spend it later.,Czujesz? Blizna. Zachowaj ją – wydasz później.
 PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
-PERK_SAND_RESERVE_DESC,Every life starts with +0:30 sand.,Każde życie zaczyna się z +0:30 piasku.
+PERK_SAND_RESERVE_DESC,Every life starts with +{s} sand.,Każde życie zaczyna się z +{s} piasku.
 PERK_SLOW_GRAINS_NAME,SLOW GRAINS,LENIWE ZIARNA
-PERK_SLOW_GRAINS_DESC,Sand falls 5% slower.,Piasek sypie się 5% wolniej.
+PERK_SLOW_GRAINS_DESC,Sand falls {pct}% slower.,Piasek sypie się {pct}% wolniej.
 PERK_BORROWED_MINUTE_NAME,BORROWED MINUTE,POŻYCZONA MINUTA
-PERK_BORROWED_MINUTE_DESC,"Once per life, when the sand hits 0:00, you get 1:00 more.","Raz na życie, gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00."
+PERK_BORROWED_MINUTE_DESC,"Once per life, when the sand runs out, you get {s} more.","Raz na życie, gdy piasek się skończy, dostajesz jeszcze {s}."
 PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
-PERK_DEEP_RESERVE_DESC,Every life starts with +1:00 more sand.,Każde życie zaczyna się z kolejną minutą piasku: +1:00.
+PERK_DEEP_RESERVE_DESC,Every life starts with +{s} more sand.,Każde życie zaczyna się z dodatkowym piaskiem: +{s}.
 PERK_FIFTH_SLOT_NAME,FIFTH SLOT,PIĄTE GNIAZDO
-PERK_FIFTH_SLOT_DESC,You start with 5 Slots instead of 4.,Zaczynasz z 5 Gniazdami zamiast 4.
+PERK_FIFTH_SLOT_DESC,+{n} SLOT at the start of every life.,+{n} SLOT na start każdego życia.
 PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
-PERK_SCRAP_STASH_DESC,Every life starts with 6 Scrap.,Każde życie zaczyna się z 6 Złomu.
+PERK_SCRAP_STASH_DESC,Every life starts with {n} Scrap.,Każde życie zaczyna się z {n} Złomu.
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
-PERK_QUARTZ_SEED_DESC,"Every life starts with 1 Quartz, for Machines only, never for schematics.","Każde życie zaczyna się z 1 Kwarcem, tylko do Maszyn, nigdy do schematów."
+PERK_QUARTZ_SEED_DESC,"Every life starts with {n} Quartz, for Machines only, never for schematics.","Każde życie zaczyna się z Kwarcem ({n}), tylko do Maszyn, nigdy do schematów."
 PERK_CAREFUL_HANDS_NAME,CAREFUL HANDS,OSTROŻNE DŁONIE
-PERK_CAREFUL_HANDS_DESC,Dismantling returns 75% of the parts instead of 50%.,Rozbiórka zwraca 75% części zamiast 50%.
+PERK_CAREFUL_HANDS_DESC,Dismantling returns +{add}% of the Scrap (base {base}%).,Rozbiórka zwraca +{add}% Złomu (bazowo {base}%).
 PERK_CHALK_OUTLINE_NAME,CHALK OUTLINE,KREDOWY OBRYS
-PERK_CHALK_OUTLINE_DESC,Building a Machine costs 10% less sand.,Budowa Maszyny kosztuje 10% mniej piasku.
+PERK_CHALK_OUTLINE_DESC,Building a Machine costs {pct}% less sand.,Budowa Maszyny kosztuje {pct}% mniej piasku.
 PERK_TORN_CORNER_NAME,TORN CORNER,ODDARTY RÓG
-PERK_TORN_CORNER_DESC,The tier II goal of your longest-played family from last life starts at 10/30.,"Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna od 10/30."
+PERK_TORN_CORNER_DESC,The tier II goal of your longest-played family from last life starts at {n}/{goal}.,"Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna od {n}/{goal}."
 PERK_REMEMBERED_DRAWING_NAME,REMEMBERED DRAWING,ZAPAMIĘTANY RYSUNEK
 PERK_REMEMBERED_DRAWING_DESC,Both tier II goals of the family you choose are met at the start; you still pay for the schematics.,Oba cele tier II wybranej rodziny są spełnione na start; za schematy płacisz sam.
 PERK_CHEAPER_INK_NAME,CHEAPER INK,TAŃSZY ATRAMENT
-PERK_CHEAPER_INK_DESC,Schematics cost 15% less Blood and Souls.,Schematy kosztują 15% mniej Krwi i Dusz.
+PERK_CHEAPER_INK_DESC,Schematics cost {pct}% less Blood and Souls.,Schematy kosztują {pct}% mniej Krwi i Dusz.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
-PERK_LONGER_QUEUE_DESC,"The wall has 1 more ring, on top of the Crowd.","Ściana ma 1 pierścień więcej, ponad Tłum."
+PERK_LONGER_QUEUE_DESC,"The wall has +{n} ring, on top of the Crowd.","Ściana ma +{n} pierścień, ponad Tłum."
 PERK_RIPE_SINNERS_NAME,RIPE SINNERS,DOJRZALI GRZESZNICY
-PERK_RIPE_SINNERS_DESC,Every Damned is worth 15% more Blood and Souls.,Każdy Potępiony jest wart 15% więcej Krwi i Dusz.
+PERK_RIPE_SINNERS_DESC,Every Damned is worth {pct}% more Blood and Souls.,Każdy Potępiony jest wart {pct}% więcej Krwi i Dusz.
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
-PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give 20% more loot.,Potępieni w masce i w worku dają 20% więcej łupu.
+PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce i w worku dają {pct}% więcej łupu.
 PERK_OPEN_DOOR_NAME,OPEN DOOR,OTWARTE DRZWI
-PERK_OPEN_DOOR_DESC,"Waves fall 15% faster, with the Crowd and the Sieve too.","Fale spadają 15% szybciej, także z Tłumem i Sitem."
+PERK_OPEN_DOOR_DESC,"Waves fall {pct}% faster, with the Crowd and the Sieve too.","Fale spadają {pct}% szybciej, także z Tłumem i Sitem."
 PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
-PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs 20% less sand.,Rekrutacja Ocalonego kosztuje 20% mniej piasku.
+PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs {pct}% less sand.,Rekrutacja Ocalonego kosztuje {pct}% mniej piasku.
 PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
-PERK_STEADY_HAND_DESC,The Executioner and the Confessor fetch victims 10% faster.,Kat i Spowiednik przyprowadzają ofiary 10% szybciej.
+PERK_STEADY_HAND_DESC,The Executioner and the Confessor fetch victims {pct}% faster.,Kat i Spowiednik przyprowadzają ofiary {pct}% szybciej.
 PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
-PERK_ONE_STAYS_DESC,1 helper of your choice follows you into the next life.,1 wybrany pomocnik przechodzi z tobą do następnego życia.
+PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next life.,Jeden wybrany pomocnik przechodzi z tobą do następnego życia.
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
-PERK_THIRD_HAND_DESC,+1 helper place.,+1 miejsce pomocnika.
+PERK_THIRD_HAND_DESC,+{n} helper place.,+{n} miejsce pomocnika.
 PERK_CHEAP_ENVELOPES_NAME,CHEAP ENVELOPES,TANIE KOPERTY
-PERK_CHEAP_ENVELOPES_DESC,Grey and Red Envelopes cost 10% less Blood.,Szara i Czerwona Koperta kosztują 10% mniej Krwi.
+PERK_CHEAP_ENVELOPES_DESC,Grey and Red Envelopes cost {pct}% less Blood.,Szara i Czerwona Koperta kosztują {pct}% mniej Krwi.
 PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
-PERK_DEEPER_POCKETS_DESC,+1 Hand slot: 3 instead of 2.,+1 slot Ręki: 3 zamiast 2.
+PERK_DEEPER_POCKETS_DESC,+{n} Hand slot.,+{n} slot Ręki.
 PERK_FREE_REROLL_NAME,FREE REROLL,DARMOWE PRZELOSOWANIE
-PERK_FREE_REROLL_DESC,1 free Envelope reroll per life.,1 darmowe przelosowanie Koperty na życie.
+PERK_FREE_REROLL_DESC,{n} free Envelope reroll per life.,Darmowe przelosowanie Koperty na życie: {n}.
 PERK_WAX_SEAL_NAME,WAX SEAL,WOSKOWA PIECZĘĆ
-PERK_WAX_SEAL_DESC,Your first Black Envelope each life cannot curse you (1 per life).,Pierwsza Czarna Koperta w życiu nie może przekląć (1 na życie).
+PERK_WAX_SEAL_DESC,Your first Black Envelope each life cannot curse you.,Pierwsza Czarna Koperta w życiu nie może przekląć.
 PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
-PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back 0:10 sand.,Każda zbudowana Maszyna oddaje 0:10 piasku.
+PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand.,Każda zbudowana Maszyna oddaje {s} piasku.
 PERK_MASTERS_WORKSHOP_NAME,MASTER'S WORKSHOP,WARSZTAT MISTRZA
-PERK_MASTERS_WORKSHOP_DESC,"The Scrapyard stands built from the start, and Backroom upgrades cost 30% less.","Złomowisko stoi zbudowane od startu, a ulepszenia Zaplecza kosztują 30% mniej."
+PERK_MASTERS_WORKSHOP_DESC,"The Scrapyard stands built from the start, and Backroom upgrades cost {pct}% less.","Złomowisko stoi zbudowane od startu, a ulepszenia Zaplecza kosztują {pct}% mniej."
 PERK_CHAPEL_KEY_NAME,CHAPEL KEY,KLUCZ DO KAPLICY
-PERK_CHAPEL_KEY_DESC,"The Chapel stands open from the start of every life (1 room, no key spent).","Kaplica jest otwarta od startu każdego życia (1 pomieszczenie, bez zużycia klucza)."
+PERK_CHAPEL_KEY_DESC,"The Chapel stands open from the start of every life, no key spent.","Kaplica jest otwarta od startu każdego życia, bez zużycia klucza."
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
-PERK_MERCY_LEDGER_DESC,+10 pts chance for a Survivor.,+10 pkt szansy na Ocalonego.
+PERK_MERCY_LEDGER_DESC,+{pts} pts chance for a Survivor.,+{pts} pkt szansy na Ocalonego.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
-PERK_PRAYER_BONES_DESC,Trials: +10 pts chance to survive.,Próby: +10 pkt szansy na przeżycie.
+PERK_PRAYER_BONES_DESC,Trials: +{pts} pts chance to survive.,Próby: +{pts} pkt szansy na przeżycie.
 PERK_TURNED_GLASS_NAME,TURNED GLASS,ODWRÓCONA KLEPSYDRA
-PERK_TURNED_GLASS_DESC,"Every death in a Trial gives 0:05 sand, within the kill sand limit of 0:15 per minute.","Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15 na minutę."
+PERK_TURNED_GLASS_DESC,"Every death in a Trial gives {s} sand, within the kill sand limit of {cap} per minute.","Każda śmierć w Próbie daje {s} piasku, w limicie piasku za zabójstwa {cap} na minutę."
 PERK_PACT_OF_HOURS_NAME,PACT OF HOURS,PAKT GODZIN
-PERK_PACT_OF_HOURS_DESC,The first kill on each Machine stops the sand for 15 s and Machine cycles are 15% shorter; price: every life starts with 1:00 less sand.,"Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s, a cykle Maszyn są 15% krótsze; cena: każde życie zaczyna się z 1:00 piasku mniej."
+PERK_PACT_OF_HOURS_DESC,The first kill on each Machine stops the sand for {stop} and Machine cycles are {pct}% shorter; price: every life starts with {price} less sand.,"Pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na {stop}, a cykle Maszyn są {pct}% krótsze; cena: każde życie zaczyna się z {price} piasku mniej."
 PERK_PACT_OF_FLESH_NAME,PACT OF FLESH,PAKT CIAŁA
-PERK_PACT_OF_FLESH_DESC,"Every kill also gives +5 Souls, every spare +5 Blood, and waves fall 20% faster; price: sand falls 10% faster.","Każde zabójstwo daje też +5 Dusz, każde ocalenie +5 Krwi, a fale spadają 20% szybciej; cena: piasek sypie się 10% szybciej."
+PERK_PACT_OF_FLESH_DESC,"Every kill also gives +{souls} Souls, every spare +{blood} Blood, and waves fall {pct}% faster; price: sand falls {price}% faster.","Każde zabójstwo daje też +{souls} Dusz, każde ocalenie +{blood} Krwi, a fale spadają {pct}% szybciej; cena: piasek sypie się {price}% szybciej."
 PERK_PACT_OF_THE_FLOCK_NAME,PACT OF THE FLOCK,PAKT TRZODY
-PERK_PACT_OF_THE_FLOCK_DESC,Every life starts with 1 helper of your choice and Survivor chance ×1.5; price: Blood Envelopes cost 25% more and you have 1 ring fewer.,"Każde życie zaczyna się z 1 pomocnikiem do wyboru, a szansa na Ocalonego ×1,5; cena: Koperty za Krew +25% i 1 pierścień mniej."
+PERK_PACT_OF_THE_FLOCK_DESC,Every life starts with a helper of your choice and Survivor chance {m}; price: Blood Envelopes cost {price}% more and you have {rings} ring fewer.,"Każde życie zaczyna się z pomocnikiem do wyboru, a szansa na Ocalonego {m}; cena: Koperty za Krew +{price}% i {rings} pierścień mniej."
 PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
-PERK_ONE_MORE_CHANCE_DESC,Last Chance (12 years) works 2 times per life instead of 1.,Ostatnia Szansa (12 lat) działa 2 razy na życie zamiast 1.
+PERK_ONE_MORE_CHANCE_DESC,Last Chance ({y} years) can save you +{n} more time each life.,Ostatnia Szansa ({y} lat) ratuje cię o +{n} raz więcej w każdym życiu.
 UI_BEGIN_LIFE_FMT,BEGIN LIFE {n},ZACZNIJ ŻYCIE {n}
 UI_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
 UI_SCAR_TREE_SUB,Perks stay with you in every game. Reset any time and rebuild.,Perki zostają z tobą w każdej grze. Resetuj kiedy chcesz i buduj od nowa.
@@ -326,7 +326,7 @@ WHY_ROOM_CLOSED,LOCKED · NEED A KEY,ZAMKNIĘTE · POTRZEBA KLUCZA
 UI_USE_A_KEY,USE A KEY · KEYS {n},UŻYJ KLUCZA · KLUCZE {n}
 UI_NO_KEY,NO KEY,BRAK KLUCZA
 UI_KEY_OPEN_FMT,OPEN · {room},OTWÓRZ · {room}
-UI_KEY_SLOT,+1 SLOT,+1 GNIAZDO
+UI_KEY_SLOT,+1 SLOT,+1 SLOT
 UI_KEY_YEAR,+1 YEAR,+1 ROK
 UI_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
 UI_WORKSHOP_DISCOUNT,WORKSHOP -{pct}% SAND,WARSZTAT -{pct}% PIASKU
@@ -345,18 +345,18 @@ CRYSTAL_QUARTZ_NAME,QUARTZ,KWARC
 CRYSTAL_GARNET_NAME,GARNET,GRANAT
 CRYSTAL_ONYX_NAME,ONYX,ONYKS
 CRYSTAL_OPAL_NAME,OPAL,OPAL
-CRYSTAL_QUARTZ_VERDICT_DESC,Verdict: work time ×0.6.,"Wyrok: czas pracy ×0,6."
-CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +0:03 sand.,Pokuta: każdy ocalony daje +0:03 piasku.
-CRYSTAL_QUARTZ_TRIAL_DESC,Trial: +10 to survive.,Próba: +10 do przeżycia.
-CRYSTAL_GARNET_VERDICT_DESC,Verdict: +50% blood.,Wyrok: +50% Krwi.
-CRYSTAL_GARNET_PENANCE_DESC,Penance: +50% souls.,Pokuta: +50% Dusz.
-CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays 25% in souls, a survival 25% in blood.","Próba: śmierć daje też 25% w Duszach, przeżycie 25% w Krwi."
-CRYSTAL_ONYX_VERDICT_DESC,"Verdict: 15% – loot ×3. 5% – it bites back (−0:10, even at the end).","Wyrok: 15% – łup ×3. 5% – odbicie (−0:10, nawet na końcu)."
-CRYSTAL_ONYX_PENANCE_DESC,Penance: 25% – the same one goes round again.,Pokuta: 25% – ten sam idzie na drugi cykl.
-CRYSTAL_ONYX_TRIAL_DESC,"Trial: two rolls, survival counts if either hits (never above 95%).","Próba: dwa rzuty, przeżycie, jeśli trafi którykolwiek (nigdy ponad 95%)."
-CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives 1 soul.,Wyrok: każde zabójstwo daje też 1 Duszę.
-CRYSTAL_OPAL_PENANCE_DESC,Penance: +15 to the survivor chance.,Pokuta: +15 do szansy na Ocalonego.
-CRYSTAL_OPAL_TRIAL_DESC,Trial: survivor chance ×2 (never above 90%).,Próba: szansa na Ocalonego ×2 (nigdy ponad 90%).
+CRYSTAL_QUARTZ_VERDICT_DESC,Verdict: work time {cyc}.,Wyrok: czas pracy {cyc}.
+CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +{sand} sand.,Pokuta: każdy ocalony daje +{sand} piasku.
+CRYSTAL_QUARTZ_TRIAL_DESC,Trial: +{pts} pts to survive.,Próba: +{pts} pkt do przeżycia.
+CRYSTAL_GARNET_VERDICT_DESC,Verdict: +{vloot}% Blood.,Wyrok: +{vloot}% Krwi.
+CRYSTAL_GARNET_PENANCE_DESC,Penance: +{ploot}% Souls.,Pokuta: +{ploot}% Dusz.
+CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays {other}% in Souls, a survival {other}% in Blood.","Próba: śmierć daje też {other}% w Duszach, przeżycie {other}% w Krwi."
+CRYSTAL_ONYX_VERDICT_DESC,"Verdict: {x3}% – loot {x3m}. {bite}% – it bites back (−{bite_s}, even at the end).","Wyrok: {x3}% – łup {x3m}. {bite}% – odbicie (−{bite_s}, nawet na końcu)."
+CRYSTAL_ONYX_PENANCE_DESC,Penance: {rep}% – the same one goes round again.,Pokuta: {rep}% – ten sam idzie na drugi cykl.
+CRYSTAL_ONYX_TRIAL_DESC,"Trial: {rolls} rolls, survival if any hits (never above {cap}%).","Próba: rzuty ({rolls}), przeżycie, jeśli trafi którykolwiek (nigdy ponad {cap}%)."
+CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives {souls} Soul.,Wyrok: każde zabójstwo daje też Dusze: {souls}.
+CRYSTAL_OPAL_PENANCE_DESC,Penance: +{pts} pts to the Survivor chance.,Pokuta: +{pts} pkt do szansy na Ocalonego.
+CRYSTAL_OPAL_TRIAL_DESC,Trial: Survivor chance {m} (never above {cap}%).,Próba: szansa na Ocalonego {m} (nigdy ponad {cap}%).
 ROOM_CHOIR_NAME,CHOIR,CHÓR
 ROOM_CHOIR_DESC,"The spared sing here. Souls, slowly.","Tu śpiewają ocaleni. Dusze, powoli."
 ROOM_ALEMBIC_NAME,ALEMBIC,ALEMBIK
@@ -796,3 +796,288 @@ UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT 
 UI_ROSARY_TITLE,THE ROSARY · FREE HELPER,RÓŻANIEC · DARMOWY POMOCNIK
 UI_ROSARY_HELP,"Pick a Choir singer and a trade. They leave the Choir and work for free.","Wybierz śpiewaka z Chóru i fach. Odejdzie z Chóru i będzie pracować za darmo."
 UI_SCHEM_BURN,THE SCHEMATICS BURN,SCHEMATY PŁONĄ
+UI_ENV_TEAR,TEAR IT OPEN,ROZERWIJ
+UI_ENV_TEAR_HINT,CLICK TO TEAR IT OPEN,"KLIKNIJ, BY ROZERWAĆ"
+UI_ENV_TITLE_FMT,THE {name} ENVELOPE,KOPERTA: {name}
+UI_ENV_MODE_ALL,{n} CARDS · ALL ARE YOURS,KARTY: {n} · WSZYSTKIE TWOJE
+UI_ENV_MODE_ONE,PICK ONE · THE OTHERS BURN,WYBIERZ JEDNĄ · RESZTA SPŁONIE
+UI_ENV_MODE_BLIND,ONE CARD · BLIND,JEDNA KARTA · W CIEMNO
+UI_ENV_MODE_SIGN,SIGN FOR BOTH · OR FOR NONE,PODPISZ OBIE · ALBO ŻADNEJ
+UI_ENV_ROW_CARDS_FMT,{n} CARDS,KARTY: {n}
+UI_ENV_ROW_PICK_FMT,PICK 1 OF {n},WYBÓR 1 Z {n}
+UI_ENV_ROW_ONE,1 CARD,1 KARTA
+UI_ENV_NOTE,THE ODDS ARE NOT SHOWN · RARITY APPEARS ONLY AFTER A CARD TURNS,SZANSE SĄ UKRYTE · RZADKOŚĆ WIDAĆ DOPIERO PO ODWRÓCENIU KARTY
+UI_ENV_CLICK_BUY,CLICK = BUY,KLIK = KUP
+UI_ENV_NO_FMT,NO. {n},NR {n}
+UI_ENV_FINE_PRINT_NEXT_FMT,FINE PRINT · FROM THE DEMON · NEXT {t},DROBNY DRUK · OD DEMONA · ZA {t}
+UI_FREE_FMT,FREE ×{n},ZA DARMO ×{n}
+UI_REVEAL_ALL,REVEAL ALL,ODKRYJ WSZYSTKIE
+UI_REROLL_FMT,REROLL ×{n},LOSUJ PONOWNIE ×{n}
+UI_TAKE,TAKE,WEŹ
+UI_TAKE_PICKED,TAKE THE PICKED,WEŹ WYBRANĄ
+UI_SIGN,SIGN,PODPISZ
+UI_REFUSE,REFUSE,ODMÓW
+UI_DISCARD,DISCARD,SPAL
+UI_CARD_CLICK_REVEAL,CLICK TO REVEAL,"KLIKNIJ, BY ODKRYĆ"
+UI_CARD_BAD,BAD CARD,ZŁA KARTA
+UI_CARD_CLICK_PICK,CLICK TO PICK,"KLIKNIJ, BY WYBRAĆ"
+UI_CARD_PICKED,PICKED,WYBRANA
+UI_CARD_BURNED,BURNED,SPALONA
+UI_CARD_TAKEN,TAKEN,WZIĘTA
+UI_CARD_HIDDEN_SEALS_FMT,HIDDEN · {n} SEALS,UKRYTA · PIECZĘCIE: {n}
+UI_CARD_CLAUSE_FMT,CLAUSE · {text},KLAUZULA · {text}
+UI_CARD_FALLBACK_FMT,IF NONE: {name},JEŚLI BRAK: {name}
+WHY_CARD_NOT_READY,CARD NOT READY,KARTA NIEGOTOWA
+WHY_CARD_FAILED,NO TARGET,BRAK CELU
+UI_TIMING_HAND,HAND,RĘKA
+UI_TIMING_LIFE,LIFE,ŻYCIE
+UI_TIMING_NOW,NOW,TERAZ
+UI_HAND_TITLE,HAND,RĘKA
+UI_HAND_BTN_FMT,HAND {n}/{m},RĘKA {n}/{m}
+UI_HAND_HINT_FMT,{n} / {m} · CLICK A CARD TO PLAY IT,"{n} / {m} · KLIKNIJ KARTĘ, BY JĄ ZAGRAĆ"
+UI_HAND_SIDE_FMT,HAND · {n} / {m},RĘKA · {n} / {m}
+UI_HAND_PERK_SLOT,+1 SLOT FROM A PERK,+1 SLOT Z PERKA
+UI_HAND_EMPTY,EMPTY,PUSTE
+UI_HAND_LOCKED,+1 SLOT · SCAR TREE PERK,+1 SLOT · PERK DRZEWA BLIZN
+UI_HAND_FULL,HAND IS FULL · PICK ONE TO DISCARD,RĘKA PEŁNA · WYBIERZ KARTĘ DO SPALENIA
+UI_HAND_IN,IN HAND,W RĘCE
+UI_HAND_NEW,NEW,NOWA
+UI_PLAY_NOW,CLICK · PLAY NOW,KLIK · ZAGRAJ
+UI_GOES_TO_CHUTE,GOES TO · THE CHUTE,TRAFIA · DO ZSYPU
+UI_SIGNED_WITH_DEMON,SIGNED WITH · THE DEMON,PODPISANA · Z DEMONEM
+UI_PLAYED_FMT,{name} · PLAYED,{name} · ZAGRANA
+UI_FINE_PRINT,FINE PRINT,DROBNY DRUK
+UI_FINE_PRINT_SUB,THE DEMON OFFERS · CLICK TO READ,"DEMON PROPONUJE · KLIKNIJ, BY PRZECZYTAĆ"
+UI_ACTIVE_EFFECTS,ACTIVE EFFECTS,AKTYWNE EFEKTY
+UI_UNDER_HOURGLASS,UNDER THE HOURGLASS,POD KLEPSYDRĄ
+UI_CHIP_CHARGES_FMT,{n}×,{n}×
+UI_CHIP_DEBT_FMT,{amt} IN {t},{amt} ZA {t}
+UI_ENV_REROLL_NOTE_FMT,REROLLS LEFT THIS LIFE · {n},PRZELOSOWANIA W TYM ŻYCIU · {n}
+UI_MACHINE_STALLED_FMT,STALLED {t},STOI {t}
+UI_MACHINE_DOOMED,DOOMED,DO ROZBIÓRKI
+UI_SUMMONED_FMT,SUMMONED · {w},PRZYZWANY · {w}
+ACTION_BUY_ENVELOPE,BUY,KUP
+ACTION_REVEAL_CARD,REVEAL,ODSŁOŃ
+ACTION_REVEAL_ALL,REVEAL ALL,ODSŁOŃ WSZYSTKIE
+ACTION_PICK_CARD,PICK,WYBIERZ
+ACTION_REROLL_ENVELOPE,REROLL,PRZELOSUJ
+ACTION_TAKE_ENVELOPE,TAKE,WEŹ
+ACTION_DISCARD_FOR_HAND,BURN,SPAL
+ACTION_SIGN_FINE_PRINT,SIGN,PODPISZ
+ACTION_REFUSE_FINE_PRINT,REFUSE,ODMÓW
+ACTION_PLAY_CARD,PLAY NOW,ZAGRAJ
+ACTION_OPEN_HAND,HAND,RĘKA
+ACTION_CLOSE_HAND,CLOSE,ZAMKNIJ
+WHY_DISABLED_BY_SHACKLE,THE DEMON WON'T DEAL,DEMON NIE GRA
+WHY_ENVELOPE_OPEN,ENVELOPE OPEN,KOPERTA OTWARTA
+WHY_NO_FREE,NO FREE ENVELOPE,BRAK DARMOWEJ
+WHY_NOT_SHOP,NOT FOR SALE,NIE NA SPRZEDAŻ
+WHY_NO_REROLL,NO REROLL,BRAK PRZELOSOWANIA
+WHY_PICKED,ALREADY PICKED,JUŻ WYBRANO
+WHY_NO_SESSION,NO ENVELOPE,BRAK KOPERTY
+WHY_TAKEN,TAKEN,WZIĘTE
+WHY_HAND_OPEN,HAND OPEN,RĘKA OTWARTA
+WHY_HAND_CLOSED,HAND CLOSED,RĘKA ZAMKNIĘTA
+DEMON_RUN_BLOODY_1,So much red. You'll stain my floor.,Ile czerwieni. Poplamisz mi podłogę.
+DEMON_RUN_BLOODY_2,Butcher's hours. I like the smell.,Godziny rzeźnika. Lubię ten zapach.
+DEMON_RUN_BLOODY_3,Nobody walks out of your cellar. Good.,Nikt nie wychodzi z twojej piwnicy. Dobrze.
+DEMON_RUN_SOULFUL_1,Mercy again? It won't save you.,Znowu litość? Ciebie nie uratuje.
+DEMON_RUN_SOULFUL_2,All those souls. Saving them for someone?,Tyle dusz. Dla kogoś je zbierasz?
+DEMON_RUN_SOULFUL_3,Gentle hands. Slow sand.,Delikatne ręce. Powolny piasek.
+DEMON_RUN_EVEN_1,A little of both. Indecisive.,"Trochę tego, trochę tamtego. Niezdecydowany."
+DEMON_RUN_EVEN_2,The scales hold. For now.,Szale się trzymają. Na razie.
+DEMON_RUN_EVEN_3,Blood and souls. You want everything.,Krew i dusze. Chcesz wszystkiego.
+TUT_FIRST_ENVELOPE_OPEN,Tear it. I never tell what's inside. I don't need to.,"Rozerwij. Nigdy nie mówię, co w środku. Nie muszę."
+TUT_FIRST_BAD_CARD,"Told you. Short, though. Everything I do to you is short. Except the last thing.","Mówiłem. Krótko, co prawda. Wszystko, co ci robię, jest krótkie. Poza ostatnim."
+TUT_FIRST_HAND_CARD,That one waits for you. Bottom left. Play it when it suits.,"Ta na ciebie poczeka. Lewy dolny róg. Zagraj, kiedy zechcesz."
+TUT_FIRST_PLAY_CARD,Played. No take-backs.,Zagrane. Bez odwrotu.
+TUT_FIRST_ASH,Souls buy one favour. Pick. The other two burn.,Dusze kupują jedną łaskę. Wybierz. Dwie pozostałe spłoną.
+TUT_FIRST_BLACK,Two minutes of your life for one card. Brave or stupid. We'll see.,Dwie minuty twojego życia za jedną kartę. Odwaga albo głupota. Zobaczymy.
+TUT_FIRST_FINE_PRINT,My offer. The good one's face up. The bad one… well. Count the seals.,Moja oferta. Dobra leży odkryta. Zła… cóż. Policz pieczęcie.
+TUT_FIRST_HAND_FULL,"Two hands, two cards. Something has to go.","Dwie ręce, dwie karty. Coś musi odejść."
+TUT_FIRST_KEY_CARD,A key. Any door downstairs. Choose.,Klucz. Do dowolnych drzwi na dole. Wybierz.
+TUT_FIRST_BLESSING,A favour that lasts. Until you don't.,"Łaska, która trwa. Dopóki ty trwasz."
+TUT_FIRST_RARITY_7,…That one's mine. Was.,…Ta była moja. Była.
+ENV_GREY_SHORT,GREY,SZARA
+ENV_GREY_NAME,THE GREY ENVELOPE,SZARA KOPERTA
+ENV_GREY_DESC,"Cheap paper, cheap luck.","Tani papier, tanie szczęście."
+ENV_SAY_GREY,"Small change, small surprises.","Drobne, to i niespodzianki drobne."
+ENV_RED_SHORT,RED,CZERWONA
+ENV_RED_NAME,THE RED ENVELOPE,CZERWONA KOPERTA
+ENV_RED_DESC,Sealed with something that isn't wax.,"Zapieczętowana czymś, co nie jest woskiem."
+ENV_SAY_RED,Red suits you. Tear it.,Do twarzy ci w czerwieni. Rozerwij.
+ENV_ASH_SHORT,ASH,POPIELATA
+ENV_ASH_NAME,THE ASH ENVELOPE,POPIELATA KOPERTA
+ENV_ASH_DESC,"Bought with Souls. You keep one, the rest burn.","Kupiona za Dusze. Zostaje jedna, reszta płonie."
+ENV_SAY_ASH,Choose. The other two never existed.,Wybierz. Tamtych dwóch nigdy nie było.
+ENV_BLACK_SHORT,BLACK,CZARNA
+ENV_BLACK_NAME,THE BLACK ENVELOPE,CZARNA KOPERTA
+ENV_BLACK_DESC,Paid in sand. Opened in the dark.,Płacisz piaskiem. Otwierasz w ciemno.
+ENV_SAY_BLACK,No peeking. That's the whole fun.,Bez podglądania. W tym cała zabawa.
+ENV_FINE_PRINT_SHORT,FINE PRINT,DROBNY DRUK
+ENV_FINE_PRINT_NAME,FINE PRINT,DROBNY DRUK
+ENV_FINE_PRINT_DESC,The demon's own paper. Sign for both or for none.,Papier samego demona. Podpisz obie albo żadnej.
+ENV_SAY_FINE_PRINT,Just a signature.,Tylko podpis.
+CARD_KIND_TIME,TIME,CZAS
+CARD_KIND_PARTS,SCRAP,ZŁOM
+CARD_KIND_CRYSTAL,CRYSTAL,KRYSZTAŁ
+CARD_KIND_CURRENCY,CURRENCY,WALUTA
+CARD_KIND_BOON,BOON,WZMOCNIENIE
+CARD_KIND_BLESSING,BLESSING,ŁASKA
+CARD_KIND_SUMMON,SUMMON,OFIARA
+CARD_KIND_PACT,PACT,PAKT
+CARD_KIND_KEY,KEY,KLUCZ
+CARD_KIND_YEARS,YEARS,LATA
+CARD_KIND_CURSE,CURSE,PRZEKLEŃSTWO
+CARD_A_FEW_GRAINS_NAME,A FEW GRAINS,ZIARENKA
+CARD_A_FEW_GRAINS_DESC,+{s} sand.,+{s} piasku.
+CARD_HANDFUL_OF_SAND_NAME,HANDFUL OF SAND,GARŚĆ PIASKU
+CARD_HANDFUL_OF_SAND_DESC,+{s} sand.,+{s} piasku.
+CARD_BORROWED_HOUR_NAME,BORROWED HOUR,POŻYCZONA GODZINA
+CARD_BORROWED_HOUR_DESC,+{s} sand.,+{s} piasku.
+CARD_STILLED_GLASS_NAME,STILLED GLASS,ZATRZYMANA KLEPSYDRA
+CARD_STILLED_GLASS_DESC,The sand stops for {s}; Machines keep working.,Piasek stoi {s}; Maszyny pracują dalej.
+CARD_SCRAP_NAME,SCRAP,ZŁOM
+CARD_SCRAP_DESC,+{n} Scrap.,+{n} Złomu.
+CARD_SCRAP_HEAP_NAME,SCRAP HEAP,KUPKA ZŁOMU
+CARD_SCRAP_HEAP_DESC,+{n} Scrap.,+{n} Złomu.
+CARD_SCRAP_HANDFUL_NAME,SCRAP HANDFUL,GARŚĆ ZŁOMU
+CARD_SCRAP_HANDFUL_DESC,+{n} Scrap.,+{n} Złomu.
+CARD_SCRAP_CRATE_NAME,SCRAP CRATE,SKRZYNIA ZŁOMU
+CARD_SCRAP_CRATE_DESC,+{n} Scrap.,+{n} Złomu.
+CARD_QUARTZ_NAME,QUARTZ,KWARC
+CARD_QUARTZ_DESC,+{n} Quartz.,+{n} Kwarc.
+CARD_GARNET_NAME,GARNET,GRANAT
+CARD_GARNET_DESC,+{n} Garnet.,+{n} Granat.
+CARD_ONYX_NAME,ONYX,ONYKS
+CARD_ONYX_DESC,+{n} Onyx.,+{n} Onyks.
+CARD_OPAL_NAME,OPAL,OPAL
+CARD_OPAL_DESC,+{n} Opal.,+{n} Opal.
+CARD_BLOOD_RUSH_NAME,BLOOD RUSH,KRWAWY ZASTRZYK
+CARD_BLOOD_RUSH_DESC,+{n} Blood.,+{n} Krwi.
+CARD_TITHE_NAME,TITHE,DZIESIĘCINA
+CARD_TITHE_DESC,+{n} Souls.,+{n} Dusz.
+CARD_OILED_GEARS_NAME,OILED GEARS,NAOLIWIONE TRYBY
+CARD_OILED_GEARS_DESC,All Machines work {pct}% faster for {s}.,Maszyny pracują {pct}% szybciej przez {s}.
+CARD_FULL_HANDS_NAME,FULL HANDS,PEŁNA GARŚĆ
+CARD_FULL_HANDS_DESC,Next {n} loots: +{pct}% each.,Następne łupy ({n}): +{pct}% każdy.
+CARD_STROKE_OF_LUCK_NAME,STROKE OF LUCK,ŁUT SZCZĘŚCIA
+CARD_STROKE_OF_LUCK_DESC,Next Trial: +{pts} pts to survive.,Następna Próba: +{pts} pkt do przeżycia.
+CARD_BUTCHERS_HOOK_NAME,BUTCHER'S HOOK,RZEŹNICKI HAK
+CARD_BUTCHERS_HOOK_DESC,Next {n} Verdict kills: +{pct}% Blood.,Zabójstwa w Wyrokach ({n}): +{pct}% Krwi.
+CARD_WHETSTONE_NAME,WHETSTONE,OSTRZAŁKA
+CARD_WHETSTONE_DESC,Verdicts work {pct}% faster for {s}.,Wyroki pracują {pct}% szybciej przez {s}.
+CARD_HOT_STREAK_NAME,HOT STREAK,GORĄCA PASSA
+CARD_HOT_STREAK_DESC,Your Streak cannot fade for {s}.,Passa nie wygasa przez {s}.
+CARD_WAX_NAME,WAX,LAK
+CARD_WAX_DESC,Shields you from the next bad card.,Chroni przed następną złą kartą.
+CARD_QUIET_SAND_NAME,QUIET SAND,CICHY PIASEK
+CARD_QUIET_SAND_DESC,Sand falls {pct}% slower.,Piasek sypie się {pct}% wolniej.
+CARD_CANDOUR_NAME,CANDOUR,SZCZEROŚĆ
+CARD_CANDOUR_DESC,Recruiting costs {pct}% less.,Rekrutacja {pct}% taniej.
+CARD_WARM_CHOIR_NAME,WARM CHOIR,CIEPŁY CHÓR
+CARD_WARM_CHOIR_DESC,+{n} Choir seat.,+{n} miejsce w Chórze.
+CARD_MERCY_OF_TRIALS_NAME,MERCY OF TRIALS,ŁASKA PRÓB
+CARD_MERCY_OF_TRIALS_DESC,All Trials: +{pts} pts to survive.,Próby: +{pts} pkt do przeżycia.
+CARD_MOURNING_VEIL_NAME,MOURNING VEIL,ŻAŁOBNY WELON
+CARD_MOURNING_VEIL_DESC,Penance gives +{pct}% Souls.,Pokuta daje +{pct}% Dusz.
+CARD_ATONEMENT_NAME,ATONEMENT,ODKUPIENIE
+CARD_ATONEMENT_DESC,Each Survivor: +{s} sand.,Każdy Ocalony: +{s} piasku.
+CARD_SHUFFLE_THE_LINE_NAME,SHUFFLE THE LINE,PRZETASUJ KOLEJKĘ
+CARD_SHUFFLE_THE_LINE_DESC,The rings go back up the Chute; a new wave falls.,Potępieni wracają do Zsypu; spada nowa fala.
+CARD_CALL_THE_WICKED_NAME,CALL THE WICKED,WEZWIJ CIĘŻKIEGO
+CARD_CALL_THE_WICKED_DESC,"The next Damned from the Chute is Heavy, worth {m}.","Następny Potępiony: Ciężki, wart {m}."
+CARD_CALL_THE_INNOCENT_NAME,CALL THE INNOCENT,WEZWIJ NIEWINNEGO
+CARD_CALL_THE_INNOCENT_DESC,Next Damned is Innocent.,Następny z Zsypu: Niewinny.
+CARD_TWO_FACED_COIN_NAME,TWO-FACED COIN,DWIE STRONY MONETY
+CARD_TWO_FACED_COIN_DESC,"Next {n} Trials: exactly {p}% to survive, loot {m}.","Próby ({n}): dokładnie {p}% przeżycia, łup {m}."
+CARD_LAST_TRIAL_NAME,LAST TRIAL,OSTATNIA PRÓBA
+CARD_LAST_TRIAL_DESC,Next Trial pays {m} Blood; the Damned always dies.,"Następna Próba: {m} Krwi, Potępiony zawsze ginie."
+CARD_BLOOD_BOND_NAME,BLOOD BOND,KRWAWY WEKSEL
+CARD_BLOOD_BOND_DESC,+{n} Blood now; Penance Machines stop for {s}.,+{n} Krwi teraz; Maszyny Pokuty stoją {s}.
+CARD_DEMONS_LOAN_NAME,DEMON'S LOAN,POŻYCZKA U DEMONA
+CARD_DEMONS_LOAN_DESC,+{give} sand now; after {after} the demon takes {take}.,+{give} piasku; po {after} demon bierze {take}.
+CARD_THE_KEY_NAME,THE KEY,KLUCZ
+CARD_THE_KEY_DESC,+{n} KEY · open a room or +{slot} SLOT.,+{n} KLUCZ · otwórz pomieszczenie albo +{slot} SLOT.
+CARD_YEAR_RECLAIMED_NAME,YEAR RECLAIMED,ODZYSKANY ROK
+CARD_YEAR_RECLAIMED_DESC,Years +{n}.,Lata +{n}.
+CARD_DECADE_RETURNED_NAME,DECADE RETURNED,ZWRÓCONA DEKADA
+CARD_DECADE_RETURNED_DESC,Years +{n}.,Lata +{n}.
+CARD_LOOSE_SAND_NAME,LOOSE SAND,SYPKI PIASEK
+CARD_LOOSE_SAND_DESC,−{s} sand.,−{s} piasku.
+CARD_JAMMED_NAME,JAMMED,ZACIĘCIE
+CARD_JAMMED_DESC,A working Machine stops for {s}.,Losowa pracująca Maszyna stoi {s}.
+CARD_USURY_NAME,USURY,LICHWA
+CARD_USURY_DESC,Your next Envelope costs {pct}% more.,Następna Koperta kosztuje {pct}% więcej.
+CARD_HASTE_NAME,HASTE,POŚPIECH
+CARD_HASTE_DESC,The sand falls {m} faster for {s}.,Piasek sypie się {m} szybciej przez {s}.
+CARD_HASTE_CLAUSE,HASTE {m} · {s},POŚPIECH {m} · {s}
+CARD_HARDENED_HEARTS_NAME,HARDENED HEARTS,ZATWARDZIAŁOŚĆ
+CARD_HARDENED_HEARTS_DESC,Next {n} Trials: −{pts} pts to survive.,Następne Próby ({n}): −{pts} pkt do przeżycia.
+CARD_HARDENED_HEARTS_CLAUSE,TRIALS ({n}) −{pts} PTS,PRÓBY ({n}) −{pts} PKT
+CARD_SNUFFED_CANDLE_NAME,SNUFFED CANDLE,ZGASZONA ŚWIECA
+CARD_SNUFFED_CANDLE_DESC,One Choir singer flees (empty Choir: LOOSE SAND).,Śpiewak ucieka z Chóru (pusty: SYPKI PIASEK).
+CARD_SNUFFED_CANDLE_CLAUSE,SINGER FLEES,ŚPIEWAK UCIEKA
+CARD_CLOTTING_NAME,CLOTTING,KRZEPNIĘCIE
+CARD_CLOTTING_DESC,Your Streak drops to zero.,Passa spada do zera.
+CARD_CLOTTING_CLAUSE,STREAK LOST,PASSA PRZEPADA
+CARD_BRITTLE_CRYSTAL_NAME,BRITTLE CRYSTAL,KRUCHY KRYSZTAŁ
+CARD_BRITTLE_CRYSTAL_DESC,The next crystal you set into a Machine shatters.,Następny kryształ włożony do Maszyny pęka.
+CARD_DEMONS_HUNGER_NAME,DEMON'S HUNGER,GŁÓD DEMONA
+CARD_DEMONS_HUNGER_DESC,−{s} sand (never below {floor}).,−{s} piasku (nigdy poniżej {floor}).
+CARD_LOST_YEAR_NAME,LOST YEAR,UTRACONY ROK
+CARD_LOST_YEAR_DESC,Years −{n}.,Lata −{n}.
+CARD_TORN_DOWN_NAME,TORN DOWN,ROZBIÓRKA
+CARD_TORN_DOWN_DESC,Weakest tier II+ Machine razed with its crystal.,Najsłabsza Maszyna tier II+ ginie z kryształem.
+CARD_DEMON_REMEMBERS_NAME,DEMON REMEMBERS,DEMON PAMIĘTA
+CARD_DEMON_REMEMBERS_DESC,All prices +{pct}% for {s}.,Wszystkie ceny +{pct}% przez {s}.
+CARD_BLOOD_DROPS_NAME,A FEW DROPS,KILKA KROPEL
+CARD_BLOOD_DROPS_DESC,+{n} Blood.,+{n} Krwi.
+CARD_STRAY_SOUL_NAME,STRAY SOUL,ZBŁĄKANA DUSZA
+CARD_STRAY_SOUL_DESC,+{n} Souls.,+{n} Dusz.
+CARD_ALMS_NAME,ALMS,JAŁMUŻNA
+CARD_ALMS_DESC,+{n} Souls.,+{n} Dusz.
+CARD_STEADY_CANDLES_NAME,STEADY CANDLES,RÓWNE ŚWIECE
+CARD_STEADY_CANDLES_DESC,Penance works {pct}% faster for {s}.,Pokuta pracuje {pct}% szybciej przez {s}.
+CARD_CENSER_SMOKE_NAME,CENSER SMOKE,DYM KADZIDŁA
+CARD_CENSER_SMOKE_DESC,Next {n} Penance loots: +{pct}% Souls.,Łupy Pokuty ({n}): +{pct}% Dusz.
+CARD_CRIMSON_VOW_NAME,CRIMSON VOW,KRWAWE ŚLUBY
+CARD_CRIMSON_VOW_DESC,Verdicts give +{pct}% Blood.,Wyroki dają +{pct}% Krwi.
+CARD_GENTLE_HANDS_NAME,GENTLE HANDS,ŁAGODNE DŁONIE
+CARD_GENTLE_HANDS_DESC,+{pts} pts Survivor chance.,+{pts} pkt szansy na Ocalonego.
+CARD_HELD_BREATH_NAME,HELD BREATH,WSTRZYMANY ODDECH
+CARD_HELD_BREATH_DESC,The sand stops for {s}; Machines keep working.,Piasek stoi {s}; Maszyny pracują dalej.
+CARD_BLOOD_TIDE_NAME,BLOOD TIDE,KRWAWY PRZYPŁYW
+CARD_BLOOD_TIDE_DESC,+{n} Blood.,+{n} Krwi.
+CARD_SOUL_TIDE_NAME,SOUL TIDE,PRZYPŁYW DUSZ
+CARD_SOUL_TIDE_DESC,+{n} Souls.,+{n} Dusz.
+CARD_STOLEN_EVENING_NAME,STOLEN EVENING,SKRADZIONY WIECZÓR
+CARD_STOLEN_EVENING_DESC,+{s} sand.,+{s} piasku.
+CARD_CRYSTAL_HOARD_NAME,CRYSTAL HOARD,SKARBIEC KRYSZTAŁÓW
+CARD_CRYSTAL_HOARD_DESC,+{a} Onyx and +{b} Opal.,+{a} Onyks i +{b} Opal.
+CARD_NICKED_BLADE_NAME,NICKED BLADE,SZCZERBATE OSTRZE
+CARD_NICKED_BLADE_DESC,Verdicts work {pct}% slower for {s}.,Wyroki pracują {pct}% wolniej przez {s}.
+CARD_DAMP_WICKS_NAME,DAMP WICKS,WILGOTNE KNOTY
+CARD_DAMP_WICKS_DESC,Penance works {pct}% slower for {s}.,Pokuta pracuje {pct}% wolniej przez {s}.
+CARD_DRY_CHUTE_NAME,DRY CHUTE,SUCHY ZSYP
+CARD_DRY_CHUTE_DESC,Waves take {pct}% longer for {s}.,Fale spadają {pct}% rzadziej przez {s}.
+CARD_RUST_NAME,RUST,RDZA
+CARD_RUST_DESC,All Machines work {pct}% slower for {s}.,Maszyny pracują {pct}% wolniej przez {s}.
+CARD_SHAKING_HANDS_NAME,SHAKING HANDS,DRŻĄCE RĘCE
+CARD_SHAKING_HANDS_DESC,Next {n} Trials: −{pts} pts to survive.,Następne Próby ({n}): −{pts} pkt do przeżycia.
+CARD_LEAKING_GLASS_NAME,LEAKING GLASS,CIEKNĄCE SZKŁO
+CARD_LEAKING_GLASS_DESC,−{s} sand.,−{s} piasku.
+CARD_CLOGGED_CHUTE_NAME,CLOGGED CHUTE,ZAPCHANY ZSYP
+CARD_CLOGGED_CHUTE_DESC,Waves take {pct}% longer for {s}.,Fale spadają {pct}% rzadziej przez {s}.
+CARD_PALE_SINNERS_NAME,PALE SINNERS,BLADZI GRZESZNICY
+CARD_PALE_SINNERS_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.
+CARD_LOCKED_BLADES_NAME,LOCKED BLADES,ZABLOKOWANE OSTRZA
+CARD_LOCKED_BLADES_DESC,All Verdict Machines stop for {s}.,Wszystkie Maszyny Wyroku stoją {s}.
+CARD_CHOKED_CENSERS_NAME,CHOKED CENSERS,ZDŁAWIONE KADZIDŁA
+CARD_CHOKED_CENSERS_DESC,All Penance Machines stop for {s}.,Wszystkie Maszyny Pokuty stoją {s}.
+CARD_CRACKED_GLASS_NAME,CRACKED GLASS,PĘKNIĘTE SZKŁO
+CARD_CRACKED_GLASS_DESC,The sand falls {m} faster for {s}.,Piasek sypie się {m} szybciej przez {s}.
+CARD_SEIZED_GEARS_NAME,SEIZED GEARS,ZATARTE TRYBY
+CARD_SEIZED_GEARS_DESC,All Machines stop for {s}.,Wszystkie Maszyny stoją {s}.
+CARD_BLED_DRY_NAME,BLED DRY,WYKRWAWIENIE
+CARD_BLED_DRY_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.

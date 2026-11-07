@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"longer_queue"
 name_key = "PERK_LONGER_QUEUE_NAME"
 desc_key = "PERK_LONGER_QUEUE_DESC"
+desc_args = {"n": ["@effects.0.value", "int"]}
 branch = &"victims"
 tier = 1
 base_cost = 4

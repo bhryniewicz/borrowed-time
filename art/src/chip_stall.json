@@ -1,0 +1,35 @@
+{
+ "id": "chip_stall",
+ "out": "assets/sprites/cards/chip_stall.png",
+ "note": "STALL / JAMMED – zębatka zablokowana drewnianym klinem (Zacięcie, postoje rodzin) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "......VVVV......",
+   "...VV.VaaV.VV...",
+   "..VaaVVaaVVaAV..",
+   "..VaaaaaaaaaAV..",
+   "...VaaaVVaaAV...",
+   "VVVVVVVVVVVVVVVV",
+   "VbFFFFFFFFFFFFfV",
+   "VffffffffffffDDV",
+   "VVVVVVVVVVVVVVVV",
+   "...VaaAVVAAAV...",
+   "..VaAAAAAAAAAV..",
+   "..VaAVVAAVVAAV..",
+   "...VV.VAAV.VV...",
+   "......VVVV......",
+   "................"
+  ]
+ ]
+}

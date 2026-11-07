@@ -10,6 +10,8 @@
 # M5: Seria – dymek `2/3 · WAITING 0:05` (`victims_count`/`series_size`/`series_wait_left_s`, stan `occupied`),
 # ikona grzechu Maszyny na płycie (`sin`, ×1 w lewym dolnym rogu), odbicie Słoja (`machine_backfired`): taśma
 # `backfire`(`_reduced`) + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
+# M8: plakietka pod Maszyną (krawędź `alarm` – zagrożenie z karty): `STALLED 0:20` (`stalled_s` – Zacięcie, postój
+# rodziny) albo `DOOMED` (`doomed` – Rozbiórka po końcu cyklu).
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -67,6 +69,9 @@ var _series_l: Label
 var _sin: TextureRect
 var _sin_id := ""
 var _back_t := 0.0
+var _curse: PanelContainer  # M8: STALLED m:ss / DOOMED
+var _curse_l: Label
+var _curse_sig := ""
 
 
 func _ready() -> void:
@@ -124,6 +129,15 @@ func _ready() -> void:
 	_pop = UiBits.hbox(4)
 	_pop.visible = false
 	add_child(_pop)
+	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
+	_curse.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_curse_l = UiBits.label("", &"LabelLabel", Pal.BONE)
+	_curse_l.uppercase = true
+	_curse.add_child(_curse_l)
+	_curse.visible = false
+	_curse.resized.connect(func() -> void:
+		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
+	add_child(_curse)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
 
 
@@ -156,7 +170,23 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
 	_sync_sin(str(m.get("sin", "")))
+	_sync_curse(m)
 	_apply_visual(false)
+
+
+## M8: `DOOMED` (Rozbiórka czeka na koniec cyklu) albo `STALLED m:ss` (postój z karty) – ze snapshotu.
+func _sync_curse(m: Dictionary) -> void:
+	var stall := float(m.get("stalled_s", 0.0))
+	var text := ""
+	if bool(m.get("doomed", false)):
+		text = tr("UI_MACHINE_DOOMED")
+	elif stall > 0.0:
+		text = tr("UI_MACHINE_STALLED_FMT").format({"t": RoomBits.mmss(stall)})
+	if text == _curse_sig:
+		return
+	_curse_sig = text
+	_curse.visible = text != ""
+	_curse_l.text = text
 
 
 ## Seria czeka na komplet: `2/3 · WAITING 0:05` (tylko `occupied` przy series_size > 1).

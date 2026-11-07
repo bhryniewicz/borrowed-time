@@ -134,7 +134,8 @@ func test_apply_effect_add_sand_instant() -> void:
 
 func test_planned_type_ignored() -> void:
 	var r := Run.effects.stat(&"sand_rate_mult")
-	assert_false(Run.effects.apply_effect({"type": "sand_rate_mult_timed", "value": 2.0, "duration_s": 15},
+	# M8: sand_rate_mult_timed implemented – typ planned to once_per_life (M9).
+	assert_false(Run.effects.apply_effect({"type": "once_per_life", "event": "victim_died", "effect": {}, "uses": 1},
 		&"card:haste"))
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), r, 0.0001)
 	assert_false(Run.effects.apply_effect({"type": "no_such_type"}, &"card:x"))
@@ -153,8 +154,10 @@ func test_catalog_statuses() -> void:
 	for id in ["add_crystal_start", "add_crystal", "room_prebuilt", "room_open_start", "timed_stat_mod",
 			"machine_boost_timed", "ransom_step", "counter_item_unlock"]:
 		assert_eq(status.get(id), "implemented", id)
-	for id in ["sand_rate_mult_timed", "once_per_life"]:
-		assert_eq(status.get(id), "planned", id)
+	assert_eq(status.get("once_per_life"), "planned")
+	# M8
+	for id in ["sand_rate_mult_timed", "machine_speed_timed", "next_n_loot_mult", "delayed", "set", "shield_bad_card"]:
+		assert_eq(status.get(id), "implemented", id)
 	# M7
 	for id in ["souls_interest", "add_years", "years_stream", "free_envelope", "choir_to_helper_free",
 			"trophy_burn:common", "trophy_burn:marked_hourglass", "choir_special:usurer"]:

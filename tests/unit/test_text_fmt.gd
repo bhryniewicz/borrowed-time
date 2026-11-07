@@ -59,8 +59,9 @@ func test_literal_digit_detection() -> void:
 
 
 func test_no_hardcoded_digits_in_m5_m6_scope() -> void:
+	# Q-158: perki i krysztaly tez na {x} + desc_args (Q-154 d) – bez filtra.
 	assert_eq(DB.desc_warnings(), [] as Array[String],
-			"Lada, Kaplica, Maszyny, samouczek, Szczegolni Choru, pomocnicy – liczby z danych (Q-095, Q-125)")
+			"Lada, Kaplica, Maszyny, perki, krysztaly, samouczek, Szczegolni Choru, pomocnicy – liczby z danych (Q-095, Q-125)")
 
 
 func test_desc_holders_cover_m6() -> void:
@@ -91,3 +92,20 @@ func test_choir_special_desc_resolves() -> void:
 	for sp: Variant in DB.choir_specials:
 		var t := TextFmt.text(sp)
 		assert_false(t.contains("{") or t.contains("?"), t)
+
+
+func test_perk_and_crystal_desc_args_q111() -> void:
+	var names: Array = []
+	for h: Array in DB._desc_holders():
+		names.append(str(h[0]))
+	for pd: Resource in DB.all(&"perks"):
+		assert_has(names, "perks/%s" % pd.get(&"id"))
+	assert_true(names.any(func(n: String) -> bool: return n.begins_with("crystals/quartz/")))
+	var c := DB.crystal(&"quartz") as CrystalDef
+	c.desc_args = {"x": ["@effects.verdict.0.value", "mult"]}
+	var h := c.desc_holder(&"verdict")
+	assert_eq(TextFmt.args(h["desc_args"], h)["x"], TextFmt.fmt(c.value(&"verdict", &"cycle_mult"), "mult"),
+		"sciezka @effects.<rodzina>.<i>.value -> liczba z balance.json")
+	c.desc_args = {}
+	var node := ScarTreeSystem.node_json(DB.all(&"perks")[0] as PerkDef)
+	assert_true(node.has("desc_args"), "snapshot Drzewa Blizn z desc_args")

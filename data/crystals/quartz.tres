@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"quartz"
 name_key = "CRYSTAL_QUARTZ_NAME"
 desc_key_by_family = {"penance": "CRYSTAL_QUARTZ_PENANCE_DESC", "trial": "CRYSTAL_QUARTZ_TRIAL_DESC", "verdict": "CRYSTAL_QUARTZ_VERDICT_DESC"}
+desc_args = {"cyc": ["@effects.verdict.0.value", "mult"], "sand": ["@effects.penance.0.value", "mmss"], "pts": ["@effects.trial.0.value", "int"]}
 rarity = 2
 effects = {"penance": [{"effect": "sand_per_victim_s", "value": "crystals.quartz_penance_sand_s"}], "trial": [{"effect": "trial_points", "value": "crystals.quartz_trial_pts"}], "verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}]}
 icon_id = &"crystal_quartz_32"

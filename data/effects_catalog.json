@@ -17,12 +17,16 @@
         "stat",
         "op",
         "value",
-        "duration_s?"
+        "duration_s?",
+        "chip?",
+        "charges?",
+        "on?",
+        "where?"
       ],
       "status": "implemented",
       "owner": "effect",
       "milestone": "M1",
-      "note": "op: add | mult (odchylenie od 1 sumowane – perki/00 §5.3) | layer (mnożnik warstwowy). Bez duration_s = do końca życia (perki/00 §5.1 'add'/'mult'); z duration_s = 'timed' – licznik stoi w pauzie (E6), to samo źródło+stat odświeża. charges – planned M8. Test: tests/unit/test_effect_system.gd"
+      "note": "op: add | mult (odchylenie od 1 sumowane – perki/00 §5.3) | layer (mnożnik warstwowy). Bez duration_s = do końca życia (perki/00 §5.1 'add'/'mult'); z duration_s = 'timed' – licznik stoi w pauzie (E6), to samo źródło+stat odświeża. charges – planned M8. Test: tests/unit/test_effect_system.gd · M8: op set (wartość statu = value, ostatni set wygrywa – trial_fixed_chance); charges n + on (zdarzenie zużycia: loot | trial | envelope_buy | crystal_insert | bad_card) – mod działa, dopóki ładunki > 0, zużywa go system-właściciel (EffectSystem.consume(on, ctx)); where {currency?, family?} – mod liczy się tylko w pasującym kontekście (EffectSystem.stat_ctx) i zużywa tylko przy pasującym zdarzeniu. To samo źródło + stat + op odświeża (E6) · test_cards_effects.gd"
     },
     {
       "id": "add_sand_instant",
@@ -34,19 +38,20 @@
       "status": "implemented",
       "owner": "hourglass",
       "milestone": "M1",
-      "note": "kill_capped (bool, P-026): true → Hourglass.add_kill_sand – wspólny limit kill_bonus_cap_s_per_min; w hooku na zdarzeniu z hourglass.kill_capped_events domyślnie true. value w s: > 0 → Hourglass.add_sand(źródło), < 0 → Hourglass.remove_sand(źródło 'curse', floor curse_floor_s – E2). Alias perki/00 §5.1 'instant' resource=sand. Test: test_effect_system.gd"
+      "note": "kill_capped (bool, P-026): true → Hourglass.add_kill_sand – wspólny limit kill_bonus_cap_s_per_min; w hooku na zdarzeniu z hourglass.kill_capped_events domyślnie true. value w s: > 0 → Hourglass.add_sand(źródło), < 0 → Hourglass.remove_sand(źródło 'curse', floor curse_floor_s – E2). Alias perki/00 §5.1 'instant' resource=sand. Test: test_effect_system.gd · M8: value < 0 = strata piasku źródłem curse (próg curse_floor_s – przekleństwo nie zabija, E2): Sypki Piasek −0:10, Głód Demona −1:00, spłata Pożyczki"
     },
     {
       "id": "sand_rate_mult_timed",
       "kind": "stat_mod",
       "params": [
         "value",
-        "duration_s"
+        "duration_s",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "hourglass",
       "milestone": "M8",
-      "note": "Pośpiech ×2 przez 15 s, Klatka Wstydu −20% przez 10 s; skrót stat_mod{stat:sand_rate_mult, op:mult, duration_s} – może zostać aliasem · M5: Klatka Wstydu robi to regułą cage_slow (stat_mod sand_rate_mult mult 0.8 na 10 s, żeton slow_sand) – typ dla kart zostaje M8"
+      "note": "M8 · skrót timed_stat_mod {stat: sand_rate_mult, op: mult} – Pośpiech ×2 przez 0:15 (Zatrzymana Klepsydra + Pośpiech = tempo 0) · test_cards_effects.gd"
     },
     {
       "id": "stop_sand_timed",
@@ -75,24 +80,27 @@
       "kind": "stat_mod",
       "params": [
         "value",
-        "duration_s"
+        "duration_s",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "Naoliwione Tryby ×0.8 przez 0:20, Szał ×0.5 – skrót stat_mod{stat: machine_cycle_mult, op: mult, duration_s}; może zostać aliasem (M2 §5) · Szał z Lady (M4) używa machine_boost_timed (boost na jednej Maszynie)"
+      "note": "M8 · skrót timed_stat_mod {stat: machine_cycle_mult, op: mult}; value = mnożnik CZASU pracy (0.8 = Naoliwione Tryby +20% szybciej) · test_cards_effects.gd"
     },
     {
       "id": "verdict_speed_timed",
       "kind": "stat_mod",
       "params": [
         "value",
-        "duration_s"
+        "duration_s",
+        "family?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "Ostrzałka (Wyroki ×0.75 przez 0:30) – skrót stat_mod{stat: machine_cycle_mult_verdict}; może zostać aliasem"
+      "note": "M8 · skrót timed_stat_mod {stat: machine_cycle_mult_<family>, op: mult} (family domyślnie verdict); Ostrzałka ×0.75 przez 0:30 · test_cards_effects.gd"
     },
     {
       "id": "next_n_loot_mult",
@@ -100,89 +108,96 @@
       "params": [
         "n",
         "value",
-        "currency?"
+        "currency?",
+        "family?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "resolve",
       "milestone": "M8",
-      "note": "Pełna Garść: następne n łupów +25% (charges na victim_died/victim_spared)"
+      "note": "M8 · Pełna Garść: następne n łupów ×value (stat card_loot_mult z where {currency?, family?}, charges n on loot – zużycie raz na ofiarę z łupem > 0 w pasującej walucie/rodzinie, ResolveSystem) · D107: filtr rodziny/waluty do wariantów · test_cards_effects.gd"
     },
     {
       "id": "next_n_verdict_kills_blood_mult",
       "kind": "event_hook",
       "params": [
         "n",
-        "value"
+        "value",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "resolve",
       "milestone": "M8",
-      "note": "Rzeźnicki Hak: 5 zabójstw w Wyroku +50% Krwi"
+      "note": "M8 · Rzeźnicki Hak: skrót next_n_loot_mult {currency: blood, family: verdict} · test_cards_effects.gd"
     },
     {
       "id": "next_trial_points",
       "kind": "event_hook",
       "params": [
         "value",
-        "n?"
+        "n?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "resolve",
       "milestone": "M8",
-      "note": "Łut Szczęścia +20 pkt na następną Próbę; Zatwardziałość −20 na 3 Próby"
+      "note": "M8 · Łut Szczęścia +20 pkt na następną Próbę, Zatwardziałość −20 na 3 Próby: stat_mod trial_survive_add z charges n (domyślnie 1) on trial – liczy się w trial_chance (ta sama liczba w UI, F9), zużycie po rzucie (role stałe Cewki nie zużywają) · test_cards_effects.gd"
     },
     {
       "id": "streak_freeze_timed",
       "kind": "instant",
       "params": [
-        "duration_s"
+        "duration_s",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "streak",
       "milestone": "M8",
-      "note": "Gorąca Passa: Passa nie wygasa przez 0:30 (StreakSystem.freeze_until_tick)"
+      "note": "M8 · Gorąca Passa: StreakSystem.freeze_until_tick (Passa nie wygasa przez duration_s czasu życia) + żeton · test_cards_effects.gd"
     },
     {
       "id": "streak_reset",
       "kind": "instant",
       "params": [],
-      "status": "planned",
+      "status": "implemented",
       "owner": "streak",
       "milestone": "M8",
-      "note": "Krzepnięcie: Passa natychmiast 0 (StreakSystem.reset, streak_changed reason=reset)"
+      "note": "M8 · Krzepnięcie: StreakSystem.reset() → streak_changed {reason: reset} · test_cards_effects.gd"
     },
     {
       "id": "machine_stall_timed",
       "kind": "instant",
       "params": [
         "duration_s",
-        "target?"
+        "target?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "machine",
       "milestone": "M8",
-      "note": "Zacięcie: losowa pracująca Maszyna stoi 20 s (Rng strumień do ustalenia w M8)"
+      "note": "M8 · target: random_active (domyślnie – Zacięcie: losowa Maszyna w stanie active, strumień envelopes; brak – efekt nie działa → fallback_card) | verdict | penance | trial (Krwawy Weksel: cała rodzina stoi) | all. Stojąca Maszyna nie posuwa cyklu ani czekania Serii; ofiary przyjmuje → machine_stalled · test_cards_effects.gd"
     },
     {
       "id": "summon_next_victim",
       "kind": "instant",
       "params": [
         "weight",
-        "value_mult?"
+        "value_mult?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "chute",
       "milestone": "M8",
-      "note": "Wezwij Ciężkiego/Niewinnego: następna ofiara z Zsypu (FIFO przyzwań – mechaniki/05 §2.9)"
+      "note": "M8 · Wezwij Ciężkiego (heavy, wycena ×1.5) / Niewinnego (innocent): kolejka przyzwań FIFO w ChuteSystem – następna ofiara z Zsypu ma ten Ciężar (grzech i wygląd losowane, strumień victims), victim_summoned; ofiara ma summoned: true (plakietka alarm) · test_cards_effects.gd"
     },
     {
       "id": "shuffle_rings",
       "kind": "instant",
       "params": [],
-      "status": "planned",
+      "status": "implemented",
       "owner": "chute",
       "milestone": "M8",
-      "note": "Przetasuj Kolejkę: ofiary z pierścieni znikają, od razu nowa fala w liczbie wolnych pierścieni (ChuteSystem.return_all_to_gutter)"
+      "note": "M8 · Przetasuj Kolejkę: ofiary z pierścieni wracają na KONIEC rynny (kamień §11.1 ROBOCZE), od razu spada nowa fala w liczbie pierścieni i wchodzi na pierścienie pierwsza → rings_shuffled · test_cards_effects.gd"
     },
     {
       "id": "add_blood",
@@ -301,19 +316,20 @@
       "status": "implemented",
       "owner": "years",
       "milestone": "M7",
-      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz/Danina – M8/M9 · test_marked.gd, test_trophy_system.gd"
+      "note": "YearsSystem.add_years(value, źródło) → years_changed {years, delta, source}. M7: Klepsydra Naznaczonego (+2), Naznaczony zabity (+4 – ResolveSystem); karty/Klucz/Danina – M8/M9 · test_marked.gd, test_trophy_system.gd · M8: value < 0 = YearsSystem.remove_years (Utracony Rok −3; Lata nie spadają poniżej 0; years_peak – M9)"
     },
     {
       "id": "delayed",
       "kind": "event_hook",
       "params": [
         "delay_s",
-        "effect"
+        "effect",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "effect",
       "milestone": "M8",
-      "note": "Pożyczka u Demona jako dane (perki/00 §5.1)"
+      "note": "M8 · Pożyczka u Demona: po delay_s czasu życia (stoi w pauzie) wykonuje effect ze źródłem karty (effect_triggered {event: delayed}); żeton z licznikiem; śmierć przed terminem – nic (dług przepada) · test_cards_effects.gd"
     },
     {
       "id": "set",
@@ -321,12 +337,15 @@
       "params": [
         "stat",
         "value",
-        "charges?"
+        "charges?",
+        "on?",
+        "duration_s?",
+        "chip?"
       ],
-      "status": "planned",
+      "status": "implemented",
       "owner": "effect",
       "milestone": "M8",
-      "note": "Dwie Strony Monety (trial_fixed_chance 0.5), Ostatnie Kajdany (M9)"
+      "note": "M8 · op set na stacie (ostatni set wygrywa, po clamp): Dwie Strony Monety trial_fixed_chance 0.5 ×3 Próby, Ostatnia Próba 0 ×1 (on domyślnie trial) · test_cards_effects.gd"
     },
     {
       "id": "add_crystal",
@@ -816,6 +835,49 @@
       "owner": "survivor",
       "milestone": "M7",
       "note": "Szczególny priest na miejscu Szczególnego w Chórze (P2): stat_mod recruit_cost_mult ×0 (rekrutacja FREE – D89) – data/choir_specials.json; do końca życia (ROBOCZE: Szczególny nie opuszcza Chóru) · test_choir_specials.gd"
+    },
+    {
+      "id": "add_key",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "implemented",
+      "owner": "run",
+      "milestone": "M8",
+      "note": "Klucz (THE KEY, D1/D111): Run.add_keys(value, źródło) → key_gained; użycie przez use_key (pomieszczenie / slot / year – M9). Karta nigdy nie zamienia się w +1 YEAR · test_key_card.gd"
+    },
+    {
+      "id": "choir_remove_random",
+      "kind": "instant",
+      "params": [],
+      "status": "implemented",
+      "owner": "survivor",
+      "milestone": "M8",
+      "note": "Zgaszona Świeca: jeden zwykły członek Chóru (nie Szczególny) ucieka – strumień envelopes → choir_left {reason: snuffed}; pusty Chór → efekt nie działa (false) → FateCardDef.fallback_card (Sypki Piasek – mechaniki/10 ROBOCZE) · test_cards_effects.gd"
+    },
+    {
+      "id": "dismantle_weakest",
+      "kind": "instant",
+      "params": [
+        "min_tier?"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "M8",
+      "note": "Rozbiórka (D8e): najsłabsza Maszyna tier ≥ min_tier (2) – najniższy tier, potem najtańsza (Krew+Dusze), remis → najstarsza; zero zwrotu, kryształ przepada, schemat zostaje, pomocnik bez Maszyny; w cyklu (active/occupied) – rozbiórka po końcu cyklu (łup wpada, ROBOCZE) → machine_dismantled {cause: curse}; brak → false → fallback_card (Głód Demona) · test_cards_effects.gd"
+    },
+    {
+      "id": "shield_bad_card",
+      "kind": "stat_mod",
+      "params": [
+        "charges?",
+        "chip?"
+      ],
+      "status": "implemented",
+      "owner": "envelope",
+      "milestone": "M8",
+      "note": "D109 · Lak: jawna tarcza na następną złą kartę – stat bad_card_shield +1 z charges (domyślnie 1) on bad_card; przy TAKE zła karta się nie stosuje (card_shielded), ładunek zużyty; klauzula Popielatej nie jest złą kartą (ROBOCZE) · test_cards_effects.gd"
     }
   ]
 }

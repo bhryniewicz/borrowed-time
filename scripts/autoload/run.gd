@@ -5,7 +5,8 @@
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
 #   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
 #   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
-#   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> demon -> tutorial -> life.
+#   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
+#   -> schematics -> demon -> tutorial -> life. HandSystem (M8) nie tickuje (Run.hand).
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
 #   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
@@ -73,6 +74,9 @@ var schematics: SchematicSystem = null
 ## M7: Lata (licznik, strumienie Naznaczonych) i Trofea (taca, Haki, Piec).
 var years_sys: YearsSystem = null
 var trophies: TrophySystem = null
+## M8: Koperty i Karty Losu, Reka.
+var envelopes: EnvelopeSystem = null
+var hand: HandSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -125,8 +129,10 @@ func start(opts: Dictionary = {}) -> void:
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
 	schematics = SchematicSystem.new(effects, demon)
-	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, schematics,
-		demon, tutorial, life]
+	envelopes = EnvelopeSystem.new(effects, demon)
+	hand = HandSystem.new(effects)
+	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, envelopes,
+		schematics, demon, tutorial, life]
 	is_alive = true
 
 
@@ -145,6 +151,7 @@ func start_floor() -> void:
 	helpers.start_life()
 	backroom.start_life()
 	counter.start_life()
+	envelopes.start_life()
 	chute.start_life()
 
 
@@ -339,6 +346,9 @@ func snapshot() -> Dictionary:
 		"years_pending": years_sys.pending() if years_sys != null else 0.0,
 		"free_envelopes": free_envelopes,
 		"trophies": trophies.to_json() if trophies != null else {},
+		"envelopes": envelopes.to_json() if envelopes != null else {},
+		"hand": hand.to_json() if hand != null else {},
+		"demon": demon.state_json() if demon != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

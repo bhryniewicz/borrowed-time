@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"brittle_crystal"
+name_key = "CARD_BRITTLE_CRYSTAL_NAME"
+desc_key = "CARD_BRITTLE_CRYSTAL_DESC"
+desc_args = {}
+kind = &"curse"
+rarity = 5
+timing = &"instant"
+is_bad = true
+pool_tags = Array[StringName]([&"black", &"fine_print"])
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "crystal_brittle", "op": "add", "value": 1, "charges": 1, "on": "crystal_insert"}])
+clause_ok = false
+chip_icon = &"chip_brittle"
+art_id = &"card_art_brittle_crystal"
+note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · liczby: balance.json cards.*"

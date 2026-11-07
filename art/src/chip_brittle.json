@@ -1,0 +1,32 @@
+{
+ "id": "chip_brittle",
+ "out": "assets/sprites/cards/chip_brittle.png",
+ "note": "BRITTLE – pęknięty kryształ (Kruchy Kryształ) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh"
+ },
+ "frames": [
+  [
+   "................",
+   ".......VV.......",
+   "......VBbV......",
+   ".....VBBbbV.....",
+   "....VBBVbbbV....",
+   "...VBBBBVbbbV...",
+   "..VBBBBVbbbbbV..",
+   ".VBBBBBBVbbbbbV.",
+   ".VbbbbbVFFFFFFV.",
+   "..VbbbbbVFFFFV..",
+   "...VbbbVFFFFV...",
+   "....VbbbVFFV....",
+   ".....VbVFFV.....",
+   "......VFFV......",
+   ".......VV.......",
+   "................"
+  ]
+ ]
+}

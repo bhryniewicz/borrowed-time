@@ -1,0 +1,32 @@
+{
+ "id": "chip_hook_reduced",
+ "out": "assets/sprites/cards/chip_hook_reduced.png",
+ "note": "BUTCHER'S HOOK – wariant krwi ograniczonej (bez kropel) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "A": "panel",
+  "V": "void",
+  "a": "ash-light",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".........VfV....",
+   "........VfVfV...",
+   ".......VfVVVfV..",
+   "........VfffV...",
+   ".........VfAV...",
+   ".....V...VfAV...",
+   "....VfV..VfAV...",
+   "...VfAV..VfAV...",
+   "...VfAV..VfAV...",
+   "...VfAV..VfAV...",
+   "...VfAV.VfaAV...",
+   "...VfAVVVfAV....",
+   "....VffffAV.....",
+   ".....VfAAV......",
+   "......VVV.......",
+   "................"
+  ]
+ ]
+}

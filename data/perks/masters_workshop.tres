@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"masters_workshop"
 name_key = "PERK_MASTERS_WORKSHOP_NAME"
 desc_key = "PERK_MASTERS_WORKSHOP_DESC"
+desc_args = {"pct": ["@effects.1.value", "inv_pct"]}
 branch = &"junction"
 tier = 0
 base_cost = 28

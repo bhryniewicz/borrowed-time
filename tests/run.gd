@@ -27,6 +27,11 @@ func _main() -> void:
 	opts["should_exit"] = true
 	opts["log_level"] = 1
 	opts["hide_orphans"] = true
+	# Opcjonalnie wybrane pliki: GUT_TESTS="res://tests/unit/test_x.gd,res://tests/unit/test_y.gd".
+	var only := OS.get_environment("GUT_TESTS")
+	if only != "":
+		opts["dirs"] = []
+		opts["tests"] = Array(only.split(","))
 	var runner: Node = (load("res://addons/gut/gui/GutRunner.tscn") as PackedScene).instantiate()
 	runner.call(&"set_gut_config", config)
 	root.add_child(runner)

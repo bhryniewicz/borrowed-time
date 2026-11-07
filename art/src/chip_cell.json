@@ -1,0 +1,33 @@
+{
+ "id": "chip_cell",
+ "out": "assets/sprites/cards/chip_cell.png",
+ "note": "WARM CHOIR (warm_cell) – świeca `bone` (+1 miejsce w Chórze) (M8, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".......V........",
+   "......VBV.......",
+   "......VBBV......",
+   ".....VBFfV......",
+   ".....VBBfV......",
+   "......VBV.......",
+   "......VVVV......",
+   ".....VBBBBV.....",
+   ".....VBbbFV.....",
+   ".....VBbbFV.....",
+   ".....VBbbFV.....",
+   ".....VBbbFV.....",
+   ".....VBbbFV.....",
+   "....VVBFFFVV....",
+   "...VFFffffffV...",
+   "....VVVVVVVV...."
+  ]
+ ]
+}

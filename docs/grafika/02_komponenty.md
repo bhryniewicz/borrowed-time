@@ -85,7 +85,7 @@ Legenda użycia ekranów: PIW Piwnica · LAD Lada · ZAP Zaplecze (mapa) · CHO 
 | --- | --- | --- | --- | --- | --- | --- |
 | 37 | `Envelope` | Koperta HD 64×44. | `type: grey/red/ash/black/fine_print` (+`sealed` legacy), `size: lg/sm`, `open`, `replay`, `still`, `name`, `caption` | lg 198×138 (×3), sm 68×48 (×2); animacja 66×90 ×3 | KOP, PIW (ENVELOPES, oferta), LAD? nie | aktualny; Lakowa i Cudza poza MVP |
 | 38 | `FateCard` | Karta Losu HD 240×344. | `id: 48 FateCardId`, `faceDown`, `seals 0–3`, `reveal: r4/r5/r6/r7/bad`, `burn`, `clause`, `selected`, `dim`, `still`, `loopFx`, (`rarity/kind/use/sprite` legacy) | 240×344; ilustracja 216×144 od (12, 36); cień 6 | KOP, PIW (Ręka) | aktualny; `kind` kanon: time, parts, crystal, currency, boon, blessing, summon, pact, key, years, curse (E3) |
-| 39 | `HandSlot` | Slot Ręki 240×344: karta / pusty / zablokowany. | `id`, `state: empty/locked/(card/curse legacy)`, `selected` | 240×344 | PIW (okno Ręki), KOP (panel `HAND n/2`) | aktualny; 2 sloty start, max 3 (D18); pod kartą `CLICK · PLAY NOW` |
+| 39 | `HandSlot` | Slot Ręki 240×344: karta / pusty / zablokowany. | `id`, `state: empty/locked/(card/curse legacy)`, `selected` | 240×344 | PIW (okno Ręki), KOP (panel `HAND n/2`) | aktualny; 2 sloty start, max 3 (D18); pod kartą `CLICK · PLAY NOW`; karta niegrywalna (`why_disabled`) – szachownica + powód w podpisie (`CARD NOT READY`), odrzucenie – wiersz powodu pod slotami (`NO TARGET`) |
 | 40 | `EnvelopeRow` | Wiersz zakładki ENVELOPES, klik = zakup. | `type`, `name`, `sub`, `price {blood, souls, sand, free}`, `bought`, `short`, `disabled`, `selected` | szer. 340, wys. ok. 100 | PIW (ENVELOPES), KOP (panel) | aktualny; ceny wg E1 |
 | 41 | `FinePrintOffer` | Plakietka Drobnego Druku z paskiem 0:20. | `seconds` | ok. 420×96 | PIW | **do przeróbki miejsca**: w v4 to przycisk oferty na **dolnym pasku** obok dymka (nie pod portretem w lewym górnym rogu) – W2; obsługuje też ofertę schematu |
 | 42 | `EffectChip` | Aktywny efekt pod klepsydrą. | `kind: boon/curse/blessing/key/debt/workshop`, `label`, `value`, `title` | ikona 32, wys. 44, szer. 340 | PIW, KOP | aktualny; `key` = licznik `KEYS n` (Klucz to wybór pomieszczenie / +1 Gniazdo przy użyciu – D1); nowy `workshop` = żeton `−15% SAND` po otwarciu Warsztatu (D14b) |
@@ -139,7 +139,8 @@ Liczba kart komponentów w systemie: 49 z README + `Cover` = **50**.
 | Pipsy rzadkości | wiersz 164 | 7 kwadracików, zapalone = rzadkość |
 | Ramka rzadkości | cała karta | `cards_frames.png`: 1 `panel`/`ash-light`; 2 `flesh-dark` + nity; 3 `flesh` + narożniki; 4 `bone-shade` + filigran; 5 `blood`, tło `void`, ciernie; 6 `alarm`+`scab` podwójna, czaszka; 7 `bone`/`alarm` potrójna, holo, klejnot |
 | Rewers | 120×172 | ukośna krata `panel` na `void-2`, ramka `scab`/`blood`, romb `blood` z klepsydrą; `card_back_seal1..3` dla Drobnego Druku |
-| Klauzula (Popielata) | pasek na dole | `CLAUSE · …` `alarm` |
+| Klauzula (Popielata) | pasek na dole | `CLAUSE · <kara z liczbami>` `alarm` (`CARD_<id>_CLAUSE`, np. `CLAUSE · HASTE ×2 · 0:15`), do 2 wierszy |
+| Karta zastępcza | tylko podpowiedź awersu | `IF NONE: <NAZWA>` (`UI_CARD_FALLBACK_FMT`, `fallback_card` z danych) |
 | Wybrana | obrys `bone` 4 px ekranu | – |
 
 ### `Envelope` – 5 typów

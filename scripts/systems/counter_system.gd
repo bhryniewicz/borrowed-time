@@ -87,8 +87,17 @@ func offer_max() -> Dictionary:
 	return out
 
 
-## Cena w walucie pozycji (int). -1 = brak ceny (koniec listy cen = limit).
+## Cena w walucie pozycji (int) × price_mult_all (M8 Demon Pamieta, zaokr. do resolve.round_to). -1 = brak ceny.
 func price(id: StringName) -> int:
+	var base := _base_price(id)
+	var pm := effects.stat(&"price_mult_all") if effects != null else 1.0
+	if base <= 0 or is_equal_approx(pm, 1.0):
+		return base
+	return ResolveSystem.round_currency(base * pm)
+
+
+## Cena bez price_mult_all (-1 = koniec listy cen = limit).
+func _base_price(id: StringName) -> int:
 	var it := DB.counter_item(id)
 	if it.is_empty():
 		return -1

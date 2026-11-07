@@ -56,7 +56,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | --- | --- | --- |
 | Budowa Maszyny tier I | Wyrok 0:15, Pokuta 0:20, Próba 0:20; z otwartym Warsztatem ×0,85 (D14b) | Krew i Dusze 4.1 [R], D14b |
 | Schemat tier I / II / III | **0:00** (P-032, D84; było 0:30) / 1:00–1:30 (w danych 1:15) / 3:00; z Warsztatem × 0,85 (P-036, D88) | Schematy [R], D84, D88 |
-| Koperta | +0:05 (Szara) / +0:10 (Czerwona, Popielata) / 2:00 (Czarna, +0:30 za każdy zakup) | Koperty [R] |
+| Koperta | +0:05 (Szara, Czerwona – D112, było 0:10) / +0:10 (Popielata) / 2:00 (Czarna, +0:30 za każdy zakup) | Koperty [R] |
 | Rekrutacja Ocalonego | 0:15 (0 z Kapłanem w Chórze) | Kolejka v3 [K] |
 | Utrzymanie Spowiednika | piasek (wartość robocza: 1 s co 10 s) | Krew i Dusze 2.7 [R] |
 | Odbicie w Słoju Krwi | **−0:05** (P-034, D86; ROBOCZE; było −0:15 – po ×1,5 łupu życie ×0,79 Obroży, teraz ×0,90) | Maszyny v3 [R], D86 |
@@ -188,7 +188,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Koperta | 1. | 2. | 3. | 4. | 5. | Czas | Karty | Złe |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Szara (Krew) | 25 | 30 | 40 | 50 | 60 | +0:05 | 3 | 10%/karta |
-| Czerwona (Krew) | 60 | 75 | 95 | 120 | 150 | +0:10 | 3 | 20%/karta, max 1 |
+| Czerwona (Krew) | 60 | 75 | 95 | 120 | 150 | +0:05 (D112; było +0:10) | 3 | 20%/karta, max 1 |
 | Popielata (Dusze) | 120 | 180 | 270 | 400 | 600 | +0:10 | 1 z 3 | klauzule jawne |
 | Czarna (piasek) | 2:00 | 2:30 | 3:00 | 3:30 | 4:00 | – | 1 w ciemno | 45% |
 | Drobny Druk | darmowa, 5:00 potem co 10:00 | | | | | 0:20 na decyzję | 2 | zawsze 1 |

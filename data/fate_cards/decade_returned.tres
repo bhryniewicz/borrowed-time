@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"decade_returned"
+name_key = "CARD_DECADE_RETURNED_NAME"
+desc_key = "CARD_DECADE_RETURNED_DESC"
+desc_args = {"n": ["@effects.0.value", "int"]}
+kind = &"years"
+rarity = 7
+timing = &"instant"
+is_bad = false
+pool_tags = Array[StringName]([&"black"])
+effects = Array[Dictionary]([{"type": "add_years", "value": "cards.decade_returned"}])
+clause_ok = false
+art_id = &"card_art_decade_returned"
+note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · liczby: balance.json cards.*"
