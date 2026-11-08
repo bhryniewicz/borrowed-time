@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_badge_bone",
+ "out": "assets/theme/9p_badge_bone.png",
+ "note": "Plakietka NEW (.cs-new): bone, ink 3, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKK....",
+   "KKKKKKKK....",
+   "KKKKKKKK....",
+   "KKKBBKKK....",
+   "KKKBBKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "....KKKKKKKK",
+   "....KKKKKKKK",
+   "....KKKKKKKK",
+   "....KKKKKKKK"
+  ]
+ ]
+}

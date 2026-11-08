@@ -25,7 +25,7 @@
 godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 --lives=3 --bot=random \
   --log-events=out.jsonl --override=time.tick_seconds=0.1 --overrides=f.json --meta=profile.json \
   --override-def=machines/sand_cage.work_time_s=4 --character=condemned --circle=1 [--bot-seed=N] \
-  [--max-ticks=24000] [--verbose] [--allow-debug]
+  [--max-ticks=24000] [--verbose] [--allow-debug] [--allow-locked]
 ```
 
 | Argument | Domyślnie | Znaczenie |
@@ -42,7 +42,8 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | (wyjście) `clamped` | – | M2, Q-034a: nadpisania `balance.json`, które trafiają w bazę statu (pole `balance` w `stats.json`) poza jego `min`/`max` – `{"hourglass.start_sand": [1200, 600]}` (żądane, użyte); dodatkowo linia `UWAGA …` na stderr. Kod wyjścia bez zmian – gra i tak przycina (`StatLayer`), więc sweep poza zakresem jest płaski |
 | `--allow-debug` | off | bot widzi akcje `kind: debug` (`debug_end_life`, `debug_add_sand`…). Domyślnie `BotBase.legal()` je pomija – życie kończy piasek (Q-019b) |
 | `--meta=path` | świeże konto | `Meta` z pliku (sam słownik `Meta.to_dict()` albo zapis `{"meta": …}`) |
-| `--character=id`, `--circle=n` | `condemned`, 0 | przekazywane do `start_life`; M9: `--circle=0` (domyślnie) = Krąg z `Meta.circle_unlocked` (po wygranej – następny, Q-166 p. 14) |
+| `--character=id`, `--circle=n` | `condemned`, 0 | przekazywane do `begin_life {character, circle}`; M9: `--circle=0` (domyślnie) = Krąg z `Meta.circle_unlocked` (po wygranej – następny, Q-166 p. 14); M11: postać zablokowana w Meta → `begin_life` odrzucone (kod 2), chyba że `--allow-locked`; `--circle=n` ustawia też `GameAPI.forced_circle` (wybór Paktu liczony dla tego Kręgu) |
+| `--allow-locked` | off | M11: `GameAPI.allow_locked = true` – dowolna postać, także zablokowana (macierz postać × bot); `character_selected.locked = true`, `Meta.last_character` bez zmian |
 | `--max-ticks=N` | 24 000 (`# ROBOCZE`, 20 min gry przy 0,05 s) | strażnik: koniec życia powodem `max_ticks` |
 | `--verbose` | off | zdarzenie `tick_1s` co sekundę gry (tylko z dziennikiem) |
 

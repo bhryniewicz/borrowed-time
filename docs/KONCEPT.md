@@ -81,7 +81,7 @@ Lata zerują się co życie. Płyną z czasu (1 → 1,5 → 2 na minutę), z Naz
 
 **Podsumowanie** (skąd Blizny) → **Drzewo Blizn**: 34 perki w 6 gałęziach (Klepsydra, Maszyny, Kreślarz, Ofiary, Pomocnicy, Hazard) + 6 zbiegów + 3 Pakty z ceną + Druga Szansa (po D2/D17 cztery wolne węzły wypełnia projektant perków od razu w danych – D17b, patrz `perki/01`). Każdy perk +1 do ceny kolejnych; reset całego drzewa darmowy. Perki nigdy nie dają schematów na start – tylko ułatwienia.
 
-**Postacie**: pierwsze życia zawsze Skazańcem; potem ekran wyboru (Rzeźnik, Pokutnik, Hazardzista, Zegarmistrz – każdy 1 plus i 1 minus, inna Maszyna startowa; Zegarmistrz: Skrzynia Kluczy + Kat na start – D22b), odblokowywane liczbą żyć lub celami.
+**Postacie**: pierwsze życia zawsze Skazańcem; potem ekran wyboru (Rzeźnik, Pokutnik, Hazardzista, Zegarmistrz – każdy 1 plus i 1 minus, inna Maszyna startowa; Zegarmistrz: Skrzynia Kluczy + Kat na start – D22b, minus: utrzymanie jego Kata ×3 – D158; Pokutnik i Zegarmistrz odblokowuje też liczba żyć 6 / 12 – D159), odblokowywane liczbą żyć lub celami.
 
 ## 11. Ekrany
 

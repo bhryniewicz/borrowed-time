@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_box_bone",
+ "out": "assets/theme/9p_box_bone.png",
+ "note": "Kwadrat spełnionego warunku, znak plusa (.bt-chgoal__box--ok, .bt-chmod--boon .sg): bone, ink 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKBBKKK",
+   "KKKBBKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

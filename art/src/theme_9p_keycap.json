@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_keycap",
+ "out": "assets/theme/9p_keycap.png",
+ "note": "Klawisz podpowiedzi (.pc-keys kbd): void-2, ink 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKvvvvKK",
+   "KKvvvvKK",
+   "KKvvvvKK",
+   "KKvvvvKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

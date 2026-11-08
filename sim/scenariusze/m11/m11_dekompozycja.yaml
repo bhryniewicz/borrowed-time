@@ -1,0 +1,26 @@
+# M11 · Q-203 p. 2 · dekompozycja odchyleń H4 Rzeźnika i Pokutnika: Maszyna startowa (H2: Klatka z Piaskiem / Szklana
+# Ścieżka zamiast Skrzyni Kluczy) vs modyfikator ceny ×0,85/×1,15. Wariant start-key: start_machine = key_chest
+# (DB.override_def characters/<id>.start_machine) – zostaje tylko modyfikator ceny. Diagnoza, nie propozycja zmiany H2.
+nazwa: m11-dekompozycja
+hipoteza: "Odchylenie Rzeźnika/Pokutnika wynika z utraty darmowej Skrzyni Kluczy (Próba), nie z ±15% ceny"
+kryterium: "start-key: |Δ par| ≤ 0,05 u wszystkich botów"
+typ: ab
+warianty:
+  - {_etykieta: zycie1-baza}
+  - {_etykieta: zycie1-start-key, characters/butcher.start_machine: key_chest, characters/penitent.start_machine: key_chest}
+  - {_etykieta: d7-baza, _meta: konto-srednie, hourglass.start_sand: 400}
+  - {_etykieta: d7-start-key, _meta: konto-srednie, hourglass.start_sand: 400, characters/butcher.start_machine: key_chest, characters/penitent.start_machine: key_chest}
+postacie: [condemned, butcher, penitent]
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, start_machine, machines_built_by_def, family_built_n, manual_mult, manual_cycle_share, manual_extra_work_s, character_helpers_n, clockmaker_helper_share, survivors_total, blood_total, souls_total, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s]
+delta_postaci: {metryka: life_length_s, odniesienie: condemned, prog: 0.10}
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

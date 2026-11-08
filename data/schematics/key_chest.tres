@@ -14,7 +14,7 @@ goal = {
 "kind": "none"
 }
 cost = {
-"currency": "schematics.cost.tier1.currency",
+"currency": 0,
 "other_pct": "schematics.cost.tier1.other_pct",
 "sand_s": "schematics.cost.tier1.sand_s",
 "scrap": "schematics.cost.tier1.scrap",
@@ -23,4 +23,4 @@ cost = {
 offerable = false
 pos = Vector2(7, 3)
 silhouette_id = &"silhouette_key_chest"
-note = "M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier1, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"
+note = "M11 · P-072 A (D83): cost.currency 0 – schemat Skrzyni Kluczy darmowy (Pokutnik/Rzeźnik dokupują Próbę bez Krwi; Skazaniec, Hazardzista, Zegarmistrz mają go na starcie) · M5 · mechaniki/09 §2.1–2.4 · koszt: balance.json → schematics.cost.tier1, cel: D5b · ceny i cele – Projektant może ustawić liczby wprost (liczba albo ścieżka) · ROBOCZE"

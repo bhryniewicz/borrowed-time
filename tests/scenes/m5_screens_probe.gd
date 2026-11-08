@@ -4,17 +4,20 @@
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=drafting|drafting_t3|drafting_fresh|offer|offer_button|build|build_t3|series|jar|
-#   counter|chapel|chips|tab [--locale=pl]
+#   counter|chapel|chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 
 var _state := "drafting"
+var _character := ""  # M11 (Q-211): --character=<id> – Maszyna startowa postaci (STARTING)
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--state="):
+		if a.begins_with("--character="):
+			_character = a.get_slice("=", 1)
+		elif a.begins_with("--state="):
 			_state = a.get_slice("=", 1)
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(a.get_slice("=", 1))  # zrzut wersji PL (np. dymek oferty)
@@ -26,7 +29,7 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 3})
+	GameAPI.start_life({"seed": 3, "character": _character} if _character != "" else {"seed": 3})
 	Meta.tutorial_flags = {}
 	Run.earn(&"blood", 260, &"probe")
 	Run.earn(&"souls", 120, &"probe")

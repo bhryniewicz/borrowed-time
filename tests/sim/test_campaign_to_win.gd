@@ -30,6 +30,7 @@ func after_each() -> void:
 func _life(seed: int, path: String = "", max_s: float = 600.0) -> Dictionary:
 	if path != "":
 		EventBus.enable_log(path)
+	preload("res://tests/fixtures/flow.gd").skip_unlocks()
 	GameAPI.decide({"id": "begin_life", "params": {"seed": seed}})
 	var bot: BotBase = BotBloody.new(seed)
 	GameAPI.max_ticks = DB.balance.s_to_ticks(max_s)

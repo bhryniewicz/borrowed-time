@@ -15602,6 +15602,1417 @@
       "source": "art/anim/cog/cog_install_flash_notable.json",
       "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode notable, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
       "scale": 3
+    },
+    {
+      "id": "icon_boon_butcher",
+      "file": "assets/sprites/characters/icon_boon_butcher.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_boon_butcher.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): tasak – Wyroki tańsze"
+    },
+    {
+      "id": "icon_bane_butcher",
+      "file": "assets/sprites/characters/icon_bane_butcher.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_bane_butcher.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): waga z Duszą – Pokuta droższa"
+    },
+    {
+      "id": "icon_boon_penitent",
+      "file": "assets/sprites/characters/icon_boon_penitent.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_boon_penitent.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): bicz pokutny z różańcem – Pokuta tańsza"
+    },
+    {
+      "id": "icon_bane_penitent",
+      "file": "assets/sprites/characters/icon_bane_penitent.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_bane_penitent.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): tasak przekreślony – Wyroki droższe"
+    },
+    {
+      "id": "icon_boon_gambler",
+      "file": "assets/sprites/characters/icon_boon_gambler.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_boon_gambler.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): kość z pipem grace – +pkt szansy na Ocalonego"
+    },
+    {
+      "id": "icon_bane_gambler",
+      "file": "assets/sprites/characters/icon_bane_gambler.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_bane_gambler.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): klepsydra z szybkim strumieniem – piasek szybciej"
+    },
+    {
+      "id": "icon_boon_clockmaker",
+      "file": "assets/sprites/characters/icon_boon_clockmaker.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_boon_clockmaker.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205): kaptur Kata nad Skrzynią Kluczy – Kat na start"
+    },
+    {
+      "id": "icon_bane_clockmaker",
+      "file": "assets/sprites/characters/icon_bane_clockmaker.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_bane_clockmaker.json",
+      "note": "M11 · ikona karty plusa/minusa postaci (BoonCard) 24×24 ×2 (Q-205, Q-212 / D83): kaptur Kata nad trzema kroplami krwi – utrzymanie Kata ×3"
+    },
+    {
+      "id": "icon_bane_clockmaker_reduced",
+      "file": "assets/sprites/characters/icon_bane_clockmaker_reduced.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/icon_bane_clockmaker_reduced.json",
+      "note": "M11 · krew ograniczona (F4) dla icon_bane_clockmaker: kaptur Kata nad trzema żetonami flesh-dark, bez krwi (Q-212)"
+    },
+    {
+      "id": "char_condemned",
+      "file": "assets/sprites/characters/char_condemned.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-condemned.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Skazaniec 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania"
+    },
+    {
+      "id": "char_condemned_locked",
+      "file": "assets/sprites/characters/char_condemned_locked.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-condemned-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Skazaniec) – void, krawędź panel"
+    },
+    {
+      "id": "bg_char_condemned",
+      "file": "assets/sprites/backgrounds/bg_char_condemned.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-condemned.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Skazaniec) 640×360 ×3 = 1920×1080"
+    },
+    {
+      "id": "thumb_char_condemned",
+      "file": "assets/sprites/characters/thumb_char_condemned.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Skazaniec) 40×40 ×1 – wycinek z char_condemned (CharacterThumbs)"
+    },
+    {
+      "id": "thumb_char_condemned_locked",
+      "file": "assets/sprites/characters/thumb_char_condemned_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Skazaniec) 40×40 ×1"
+    },
+    {
+      "id": "char_butcher",
+      "file": "assets/sprites/characters/char_butcher.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-butcher.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Rzeźnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania"
+    },
+    {
+      "id": "char_butcher_locked",
+      "file": "assets/sprites/characters/char_butcher_locked.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-butcher-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Rzeźnik) – void, krawędź panel"
+    },
+    {
+      "id": "bg_char_butcher",
+      "file": "assets/sprites/backgrounds/bg_char_butcher.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-butcher.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Rzeźnik) 640×360 ×3 = 1920×1080"
+    },
+    {
+      "id": "thumb_char_butcher",
+      "file": "assets/sprites/characters/thumb_char_butcher.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Rzeźnik) 40×40 ×1 – wycinek z char_butcher (CharacterThumbs)"
+    },
+    {
+      "id": "thumb_char_butcher_locked",
+      "file": "assets/sprites/characters/thumb_char_butcher_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Rzeźnik) 40×40 ×1"
+    },
+    {
+      "id": "char_penitent",
+      "file": "assets/sprites/characters/char_penitent.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-penitent.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Pokutnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania"
+    },
+    {
+      "id": "char_penitent_locked",
+      "file": "assets/sprites/characters/char_penitent_locked.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-penitent-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Pokutnik) – void, krawędź panel"
+    },
+    {
+      "id": "bg_char_penitent",
+      "file": "assets/sprites/backgrounds/bg_char_penitent.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-penitent.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Pokutnik) 640×360 ×3 = 1920×1080"
+    },
+    {
+      "id": "thumb_char_penitent",
+      "file": "assets/sprites/characters/thumb_char_penitent.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Pokutnik) 40×40 ×1 – wycinek z char_penitent (CharacterThumbs)"
+    },
+    {
+      "id": "thumb_char_penitent_locked",
+      "file": "assets/sprites/characters/thumb_char_penitent_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Pokutnik) 40×40 ×1"
+    },
+    {
+      "id": "char_gambler",
+      "file": "assets/sprites/characters/char_gambler.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-gambler.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Hazardzista 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania"
+    },
+    {
+      "id": "char_gambler_locked",
+      "file": "assets/sprites/characters/char_gambler_locked.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-gambler-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Hazardzista) – void, krawędź panel"
+    },
+    {
+      "id": "bg_char_gambler",
+      "file": "assets/sprites/backgrounds/bg_char_gambler.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-gambler.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Hazardzista) 640×360 ×3 = 1920×1080"
+    },
+    {
+      "id": "thumb_char_gambler",
+      "file": "assets/sprites/characters/thumb_char_gambler.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Hazardzista) 40×40 ×1 – wycinek z char_gambler (CharacterThumbs)"
+    },
+    {
+      "id": "thumb_char_gambler_locked",
+      "file": "assets/sprites/characters/thumb_char_gambler_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Hazardzista) 40×40 ×1"
+    },
+    {
+      "id": "char_clockmaker",
+      "file": "assets/sprites/characters/char_clockmaker.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-clockmaker.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Zegarmistrz 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania"
+    },
+    {
+      "id": "char_clockmaker_locked",
+      "file": "assets/sprites/characters/char_clockmaker_locked.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Characters/char-clockmaker-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Zegarmistrz) – void, krawędź panel"
+    },
+    {
+      "id": "bg_char_clockmaker",
+      "file": "assets/sprites/backgrounds/bg_char_clockmaker.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-clockmaker.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Zegarmistrz) 640×360 ×3 = 1920×1080"
+    },
+    {
+      "id": "thumb_char_clockmaker",
+      "file": "assets/sprites/characters/thumb_char_clockmaker.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Zegarmistrz) 40×40 ×1 – wycinek z char_clockmaker (CharacterThumbs)"
+    },
+    {
+      "id": "thumb_char_clockmaker_locked",
+      "file": "assets/sprites/characters/thumb_char_clockmaker_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Zegarmistrz) 40×40 ×1"
+    },
+    {
+      "id": "char_condemned_reduced",
+      "file": "assets/sprites/characters/char_condemned_reduced.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; krew ograniczona (F4): bez plam i zacieków"
+    },
+    {
+      "id": "char_butcher_reduced",
+      "file": "assets/sprites/characters/char_butcher_reduced.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; krew ograniczona (F4): bez plam i zacieków"
+    },
+    {
+      "id": "char_penitent_reduced",
+      "file": "assets/sprites/characters/char_penitent_reduced.png",
+      "size": [
+        128,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; krew ograniczona (F4): bez plam i zacieków"
+    },
+    {
+      "id": "bg_char_condemned_reduced",
+      "file": "assets/sprites/backgrounds/bg_char_condemned_reduced.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; krew ograniczona (F4): bez zacieków i plam"
+    },
+    {
+      "id": "bg_char_butcher_reduced",
+      "file": "assets/sprites/backgrounds/bg_char_butcher_reduced.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "art/characters/gen_m11.py",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; krew ograniczona (F4): bez zacieków i plam"
+    },
+    {
+      "id": "bg_char_locked",
+      "file": "assets/sprites/backgrounds/bg_char_locked.png",
+      "size": [
+        640,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "sketch": true,
+      "source": "docs/grafika/assets/Backgrounds/bg-locked.png",
+      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło zablokowanej postaci"
+    },
+    {
+      "id": "pact_seal_pact_of_hours",
+      "file": "assets/sprites/ui/pact_seal_pact_of_hours.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_hours.json",
+      "note": "M11 · pieczęć Paktu (klepsydra) 24×24 ×3 = 72×72 (PactCard)"
+    },
+    {
+      "id": "pact_seal_pact_of_flesh",
+      "file": "assets/sprites/ui/pact_seal_pact_of_flesh.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_flesh.json",
+      "note": "M11 · pieczęć Paktu (maska) 24×24 ×3 = 72×72 (PactCard)"
+    },
+    {
+      "id": "pact_seal_pact_of_the_flock",
+      "file": "assets/sprites/ui/pact_seal_pact_of_the_flock.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_the_flock.json",
+      "note": "M11 · pieczęć Paktu (kaptur z aureolą) 24×24 ×3 = 72×72 (PactCard)"
+    },
+    {
+      "id": "icon_select_arrow_left",
+      "file": "assets/sprites/ui/icon_select_arrow_left.png",
+      "size": [
+        9,
+        12
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_select_arrow_left.json",
+      "note": "M11 · grot SelectArrow ×4"
+    },
+    {
+      "id": "icon_select_arrow_right",
+      "file": "assets/sprites/ui/icon_select_arrow_right.png",
+      "size": [
+        9,
+        12
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_select_arrow_right.json",
+      "note": "M11 · grot SelectArrow ×4"
+    },
+    {
+      "id": "icon_pact_seal_mark",
+      "file": "assets/sprites/ui/icon_pact_seal_mark.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/icon_pact_seal_mark.json",
+      "note": "M11 · znak przycisku SEAL THE PACT"
+    },
+    {
+      "id": "unlock_light_cone",
+      "file": "assets/sprites/characters/unlock_light_cone.png",
+      "size": [
+        200,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/src/unlock_light_cone.json",
+      "note": "M11 · snop światła planszy odblokowania (dither bone-shade, bez alfy)"
+    },
+    {
+      "id": "theme_9p_char_win",
+      "file": "assets/theme/9p_char_win.png",
+      "size": [
+        36,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_char_win.json",
+      "note": "M11 · 9-patch: Okno postaci / panel planszy"
+    },
+    {
+      "id": "theme_9p_char_side",
+      "file": "assets/theme/9p_char_side.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_char_side.json",
+      "note": "M11 · 9-patch: CharacterSidePanel"
+    },
+    {
+      "id": "theme_9p_chip_scab",
+      "file": "assets/theme/9p_chip_scab.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_chip_scab.json",
+      "note": "M11 · 9-patch: żeton górnego paska scab"
+    },
+    {
+      "id": "theme_9p_chip_panel",
+      "file": "assets/theme/9p_chip_panel.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_chip_panel.json",
+      "note": "M11 · 9-patch: tag / warunek / żeton neutralny"
+    },
+    {
+      "id": "theme_9p_slot_dark",
+      "file": "assets/theme/9p_slot_dark.png",
+      "size": [
+        10,
+        10
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_slot_dark.json",
+      "note": "M11 · 9-patch: pole ikony / kwadrat warunku / miniatura"
+    },
+    {
+      "id": "theme_9p_thumb_on",
+      "file": "assets/theme/9p_thumb_on.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_thumb_on.json",
+      "note": "M11 · 9-patch: wybrana miniatura"
+    },
+    {
+      "id": "theme_9p_count",
+      "file": "assets/theme/9p_count.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_count.json",
+      "note": "M11 · 9-patch: CHARACTER n / 5"
+    },
+    {
+      "id": "theme_9p_badge_bone",
+      "file": "assets/theme/9p_badge_bone.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_badge_bone.json",
+      "note": "M11 · 9-patch: NEW"
+    },
+    {
+      "id": "theme_9p_box_bone",
+      "file": "assets/theme/9p_box_bone.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_box_bone.json",
+      "note": "M11 · 9-patch: warunek spełniony / znak plusa"
+    },
+    {
+      "id": "theme_9p_box_scab",
+      "file": "assets/theme/9p_box_scab.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_box_scab.json",
+      "note": "M11 · 9-patch: znak minusa"
+    },
+    {
+      "id": "theme_9p_box_ink_void2",
+      "file": "assets/theme/9p_box_ink_void2.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_box_ink_void2.json",
+      "note": "M11 · 9-patch: pasek postępu warunku"
+    },
+    {
+      "id": "theme_9p_box_ink_void",
+      "file": "assets/theme/9p_box_ink_void.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_box_ink_void.json",
+      "note": "M11 · 9-patch: plakietka gałęzi Paktu"
+    },
+    {
+      "id": "theme_9p_arrow",
+      "file": "assets/theme/9p_arrow.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_arrow.json",
+      "note": "M11 · 9-patch: SelectArrow"
+    },
+    {
+      "id": "theme_9p_arrow_hover",
+      "file": "assets/theme/9p_arrow_hover.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_arrow_hover.json",
+      "note": "M11 · 9-patch: SelectArrow najechana"
+    },
+    {
+      "id": "theme_9p_banner",
+      "file": "assets/theme/9p_banner.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_banner.json",
+      "note": "M11 · 9-patch: UnlockBanner"
+    },
+    {
+      "id": "theme_9p_plinth",
+      "file": "assets/theme/9p_plinth.png",
+      "size": [
+        26,
+        26
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_plinth.json",
+      "note": "M11 · 9-patch: podest postaci"
+    },
+    {
+      "id": "theme_9p_pact_card",
+      "file": "assets/theme/9p_pact_card.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pact_card.json",
+      "note": "M11 · 9-patch: PactCard"
+    },
+    {
+      "id": "theme_9p_pact_card_hover",
+      "file": "assets/theme/9p_pact_card_hover.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pact_card_hover.json",
+      "note": "M11 · 9-patch: PactCard najechana"
+    },
+    {
+      "id": "theme_9p_pact_card_sel",
+      "file": "assets/theme/9p_pact_card_sel.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_pact_card_sel.json",
+      "note": "M11 · 9-patch: PactCard wybrana"
+    },
+    {
+      "id": "theme_9p_keycap",
+      "file": "assets/theme/9p_keycap.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_keycap.json",
+      "note": "M11 · 9-patch: klawisz podpowiedzi"
+    },
+    {
+      "id": "char_condemned_unlock_enter",
+      "file": "assets/anim/char_condemned/char_condemned_unlock_enter.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/char_condemned/char_condemned.tres",
+      "animations": [
+        "unlock_enter"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_condemned/char_condemned_unlock_enter.json"
+    },
+    {
+      "id": "char_condemned_unlock_enter_reduced",
+      "file": "assets/anim/char_condemned/char_condemned_unlock_enter_reduced.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/char_condemned/char_condemned.tres",
+      "animations": [
+        "unlock_enter_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_condemned/char_condemned_unlock_enter_reduced.json"
+    },
+    {
+      "id": "char_butcher_unlock_enter",
+      "file": "assets/anim/char_butcher/char_butcher_unlock_enter.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/char_butcher/char_butcher.tres",
+      "animations": [
+        "unlock_enter"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_butcher/char_butcher_unlock_enter.json"
+    },
+    {
+      "id": "char_butcher_unlock_enter_reduced",
+      "file": "assets/anim/char_butcher/char_butcher_unlock_enter_reduced.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/char_butcher/char_butcher.tres",
+      "animations": [
+        "unlock_enter_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_butcher/char_butcher_unlock_enter_reduced.json"
+    },
+    {
+      "id": "char_penitent_unlock_enter",
+      "file": "assets/anim/char_penitent/char_penitent_unlock_enter.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/char_penitent/char_penitent.tres",
+      "animations": [
+        "unlock_enter"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_penitent/char_penitent_unlock_enter.json"
+    },
+    {
+      "id": "char_penitent_unlock_enter_reduced",
+      "file": "assets/anim/char_penitent/char_penitent_unlock_enter_reduced.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/char_penitent/char_penitent.tres",
+      "animations": [
+        "unlock_enter_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_penitent/char_penitent_unlock_enter_reduced.json"
+    },
+    {
+      "id": "char_gambler_unlock_enter",
+      "file": "assets/anim/char_gambler/char_gambler_unlock_enter.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "none",
+      "spriteframes": "assets/anim/char_gambler/char_gambler.tres",
+      "animations": [
+        "unlock_enter"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_gambler/char_gambler_unlock_enter.json"
+    },
+    {
+      "id": "char_clockmaker_unlock_enter",
+      "file": "assets/anim/char_clockmaker/char_clockmaker_unlock_enter.png",
+      "category": "Animacje",
+      "size": [
+        128,
+        200
+      ],
+      "frames": 7,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "none",
+      "spriteframes": "assets/anim/char_clockmaker/char_clockmaker.tres",
+      "animations": [
+        "unlock_enter"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/char_clockmaker/char_clockmaker_unlock_enter.json"
+    },
+    {
+      "id": "pact_seal_pact_of_hours_stamp",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_hours_stamp.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "full",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_hours_stamp"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_hours_stamp.json"
+    },
+    {
+      "id": "pact_seal_pact_of_flesh_stamp",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "full",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_flesh_stamp"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_flesh_stamp.json"
+    },
+    {
+      "id": "pact_seal_pact_of_the_flock_stamp",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "full",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_the_flock_stamp"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_the_flock_stamp.json"
+    },
+    {
+      "id": "pact_seal_pact_of_hours_reduced",
+      "file": "assets/sprites/ui/pact_seal_pact_of_hours_reduced.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_hours_reduced.json",
+      "note": "M11 · pieczęć Paktu (klepsydra) – krew ograniczona: sześciokąt scab z obrysem void zamiast blood (system: Wybór Paktu)"
+    },
+    {
+      "id": "pact_seal_pact_of_flesh_reduced",
+      "file": "assets/sprites/ui/pact_seal_pact_of_flesh_reduced.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_flesh_reduced.json",
+      "note": "M11 · pieczęć Paktu (maska) – krew ograniczona: sześciokąt scab z obrysem void zamiast blood (system: Wybór Paktu)"
+    },
+    {
+      "id": "pact_seal_pact_of_the_flock_reduced",
+      "file": "assets/sprites/ui/pact_seal_pact_of_the_flock_reduced.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/pact_seal_pact_of_the_flock_reduced.json",
+      "note": "M11 · pieczęć Paktu (kaptur z aureolą) – krew ograniczona: sześciokąt scab z obrysem void zamiast blood (system: Wybór Paktu)"
+    },
+    {
+      "id": "pact_seal_pact_of_hours_stamp_reduced",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_hours_stamp_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_hours_stamp_reduced.json"
+    },
+    {
+      "id": "pact_seal_pact_of_flesh_stamp_reduced",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_flesh_stamp_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.json"
+    },
+    {
+      "id": "pact_seal_pact_of_the_flock_stamp_reduced",
+      "file": "assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png",
+      "category": "Animacje",
+      "size": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
+      "animations": [
+        "pact_of_the_flock_stamp_reduced"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.json"
     }
   ]
 }

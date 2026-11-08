@@ -1,0 +1,42 @@
+{
+ "id": "pact_seal_pact_of_flesh",
+ "out": "assets/sprites/ui/pact_seal_pact_of_flesh.png",
+ "note": "M11 · pieczęć Paktu Ciała – maska, 24×24 ×3 (PactCard 72×72) · ROBOCZE",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "B": "bone",
+  "b": "bone-shade",
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...........K............",
+   ".........KKDK...........",
+   "........KDDDDK...KK.....",
+   "...KKKKKDDDDDDKKKDDK....",
+   "..KDDDDDDDDrrDDDDDDK....",
+   "..KDDDDDDrrrrrrDDDDDK...",
+   "...KDDDrrrrrrrrrrDDDK...",
+   "...KDDrrrBBBBBBrrrDDDK..",
+   "..KDDDrrBBBBBBBBrrDDDDK.",
+   ".KDDDDrrBBBBBBBBrrDDDDDK",
+   "KDDDDDrrBBVBBVBBrrDDDDK.",
+   "KDDDDDrrBBVBBVBBrrDDDDK.",
+   ".KDDDDrrBBBBBBBBrrDDDK..",
+   "..KDDDrrBBBVVBBBrrDDDK..",
+   "...KDDrrBBBBBBBBrrDDDDK.",
+   "...KDDrrrbbbbbbrrrDDDDK.",
+   "..KDDDrrrrrrrrrrrrDDDDDK",
+   "..KDDDDrrrrrrrrrrDDDDKK.",
+   "...KKDDDDrrrrrrDDDDKK...",
+   ".....KKDDDDrrDDDDDK.....",
+   ".......KDDDDKKDDDDK.....",
+   ".......KDDDK..KKDK......",
+   "........KDK.....K.......",
+   ".........K.............."
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_chip_panel",
+ "out": "assets/theme/9p_chip_panel.png",
+ "note": "Tag postaci / warunek / żeton neutralny (.bt-chtag, .bt-chgoal, .pc-chip.neutral): void, ink 3, panel 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

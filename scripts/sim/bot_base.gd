@@ -6,6 +6,9 @@ class_name BotBase
 extends RefCounted
 
 var bot_name: StringName = &"idle"
+## M11: pact_policy() – NO PACT / pierwszy wyryty.
+const PACT_NONE := "none"
+const PACT_FIRST := "first"
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## true = legal() zwraca tez akcje kind "debug" (runner: --allow-debug). Domyslnie bot ich nie widzi (Q-019b),
 ## wiec zycie konczy piasek, a nie bot.
@@ -239,6 +242,41 @@ func _check_cache() -> void:
 ## Zwraca id kupionych perkow (runner dopisuje je do summary zycia jako perks_bought).
 func on_life_settled(_summary: Dictionary) -> Array:
 	return buy_perks(perk_priority_list())
+
+
+## M11: krok miedzy zyciami (runner wola po life_settled i przed begin_life): plansze odblokowania postaci
+## (continue_unlock – bot ich nie oglada) i wybor Paktu na Kregu V+ (pact_choose wg pact_policy()).
+func between_step() -> void:
+	var guard := 0
+	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size():
+		decide(legal_of(&"continue_unlock")[0])
+		guard += 1
+	var picks := legal_of(&"pact_choose")
+	if picks.is_empty():
+		return
+	var pol := pact_policy()
+	var want := ""
+	if pol == PACT_FIRST:
+		want = String(picks[0]["params"]["pact"])
+	elif pol != PACT_NONE:
+		want = pol
+	for a in picks:
+		if String(a["params"]["pact"]) == want:
+			decide(a)
+			return
+	for a2 in picks:
+		if String(a2["params"]["pact"]) == "":
+			decide(a2)
+			return
+
+
+## M11: polityka Paktu na Kregu V+ – `params.pact` profilu: "none" (NO PACT, domyslnie – jak przed M11),
+## "first" (pierwszy wyryty w kolejnosci kart) albo id Paktu (niewyryty – NO PACT).
+func pact_policy() -> String:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("pact", null) is String:
+		return str((p as Dictionary)["pact"])
+	return PACT_NONE
 
 
 ## M4: jeden krok ekonomii (runner wola po step()): Lada, Zaplecze, krysztaly, Klucze – tylko przez akcje.

@@ -144,7 +144,7 @@ func start(opts: Dictionary = {}) -> void:
 
 
 ## Posadzka i Zsyp na start zycia (po life_started): zasoby startowe ze statow, Maszyna startowa (darmowa),
-## ofiary startowe. M11: Maszyna startowa z postaci.
+## ofiary startowe. M11: Maszyna startowa z postaci (CharacterDef.start_machine; brak – machines.start_machine).
 func start_floor() -> void:
 	scrap = int(effects.stat(&"scrap_start"))
 	slots_total = int(effects.stat(&"slots_start"))
@@ -152,7 +152,7 @@ func start_floor() -> void:
 	floor_sys.reset()
 	upgrades.start_life()
 	schematics.start_life()
-	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
+	var start_id := CharacterSystem.start_machine(character)
 	if start_id != &"" and DB.machine(start_id) != null:
 		machines.build(start_id, true)
 	survivors.start_life()

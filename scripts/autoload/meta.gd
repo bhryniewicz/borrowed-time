@@ -4,10 +4,13 @@
 # Schemat 4 (M6): carried_helper (One Stays – klasa pomocnika na nastepne zycie).
 # Schemat 5 (M9): wins (wygrane gry – koniec gry na dowolnym Kregu), best_years (najwiecej lat w zyciu – years_peak);
 # circle_unlocked (od M0) – po wygranej Kregu n: max(circle_unlocked, n + 1), do liczby Kregow.
+# Schemat 6 (M11): last_character (ostatnio wybrana postac), pact_circle (Krag, na ktorym wybrano Pakt na
+# ScreenPactChoice; 0 = brak wyboru), character_goals {recruited_total, lives_by_character}; Skazaniec zawsze
+# w characters_unlocked (stary zapis bez postaci = Skazaniec).
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 5
+const SCHEMA_VERSION := 6
 ## Stare id perkow -> obecne (stosowane przy kazdym wczytaniu, niezaleznie od schematu; idempotentne).
 ## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
 const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
@@ -20,7 +23,13 @@ var perks_owned: Array[StringName] = []
 ## id perka -> Blizny zaplacone (cena w chwili zakupu).
 var perks_paid: Dictionary = {}
 var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
+## M11: postep celow odblokowania (CharacterSystem): {recruited_total: int, lives_by_character: {id: n}}.
 var character_goals: Dictionary = {}
+## M11: ostatnio wybrana postac (begin_life / play_as) – zaznaczona na ekranie wyboru, domyslna dla begin_life {}.
+var last_character: StringName = DEFAULT_CHARACTER
+## M11 (D13, D13b): Krag, dla ktorego gracz wybral Pakt na ScreenPactChoice (pact_choose); 0 = brak wyboru.
+## Wybor trwa cala gre na tym Kregu; nowy Krag albo reset drzewa (Pakt niewyryty) – ekran wraca.
+var pact_circle: int = 0
 var machines_known: Array[StringName] = []
 var tutorial_flags: Dictionary = {}
 var circle_unlocked: int = 1
@@ -51,6 +60,8 @@ func reset() -> void:
 	perks_paid = {}
 	characters_unlocked = [DEFAULT_CHARACTER]
 	character_goals = {}
+	last_character = DEFAULT_CHARACTER
+	pact_circle = 0
 	machines_known = []
 	tutorial_flags = {}
 	circle_unlocked = 1
@@ -76,6 +87,8 @@ func to_dict() -> Dictionary:
 		"perks_paid": perks_paid.duplicate(true),
 		"characters_unlocked": _names_to_strings(characters_unlocked),
 		"character_goals": character_goals.duplicate(true),
+		"last_character": String(last_character),
+		"pact_circle": pact_circle,
 		"machines_known": _names_to_strings(machines_known),
 		"tutorial_flags": tutorial_flags.duplicate(true),
 		"circle_unlocked": circle_unlocked,
@@ -104,9 +117,18 @@ func load_from_dict(src: Dictionary) -> void:
 		for key: Variant in paid:
 			perks_paid[str(key)] = int(paid[key])
 	var chars := _strings_to_names(d.get("characters_unlocked", [String(DEFAULT_CHARACTER)]))
-	characters_unlocked = chars if not chars.is_empty() else [DEFAULT_CHARACTER]
+	characters_unlocked = []
+	if not chars.has(DEFAULT_CHARACTER):
+		characters_unlocked.append(DEFAULT_CHARACTER)
+	for c in chars:
+		if not characters_unlocked.has(c):
+			characters_unlocked.append(c)
 	var goals: Variant = d.get("character_goals", {})
-	character_goals = (goals as Dictionary).duplicate(true) if goals is Dictionary else {}
+	character_goals = _json_ints((goals as Dictionary).duplicate(true)) if goals is Dictionary else {}
+	last_character = StringName(str(d.get("last_character", String(DEFAULT_CHARACTER))))
+	if not characters_unlocked.has(last_character):
+		last_character = DEFAULT_CHARACTER
+	pact_circle = maxi(0, int(d.get("pact_circle", 0)))
 	machines_known = _strings_to_names(d.get("machines_known", []))
 	tutorial_flags = {}
 	var flags: Variant = d.get("tutorial_flags", {})
@@ -132,6 +154,8 @@ func load_from_dict(src: Dictionary) -> void:
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 5 -> 6 (M11): characters_unlocked [condemned] (gdy brak), character_goals {}, last_character condemned,
+## pact_circle 0 (wybor Paktu na Kregu V+ jeszcze raz – ScreenPactChoice).
 ## 4 -> 5 (M9): wins 0, best_years 0.
 ## 3 -> 4 (M6): carried_helper "".
 ## 2 -> 3 (M5): perk_choices {}, last_life_top_family "".
@@ -165,6 +189,13 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["wins"] = int(d.get("wins", 0))
 		d["best_years"] = float(d.get("best_years", 0.0))
 		d["schema"] = 5
+	if int(d.get("schema", 1)) < 6:
+		var ch: Variant = d.get("characters_unlocked", [])
+		d["characters_unlocked"] = ch if ch is Array and not (ch as Array).is_empty() else [String(DEFAULT_CHARACTER)]
+		d["character_goals"] = d.get("character_goals", {}) if d.get("character_goals", {}) is Dictionary else {}
+		d["last_character"] = str(d.get("last_character", String(DEFAULT_CHARACTER)))
+		d["pact_circle"] = int(d.get("pact_circle", 0))
+		d["schema"] = 6
 	_apply_perk_aliases(d)
 	return d
 
@@ -204,6 +235,17 @@ func load_from_file(file_path: String) -> bool:
 		d = d["meta"]
 	load_from_dict(d)
 	return true
+
+
+## Liczby z JSON (float) -> int w character_goals (rekurencyjnie; slowniki zostaja).
+static func _json_ints(d: Dictionary) -> Dictionary:
+	for k: Variant in d.keys():
+		var v: Variant = d[k]
+		if v is float:
+			d[k] = int(v)
+		elif v is Dictionary:
+			d[k] = _json_ints(v)
+	return d
 
 
 static func _names_to_strings(arr: Array[StringName]) -> Array:

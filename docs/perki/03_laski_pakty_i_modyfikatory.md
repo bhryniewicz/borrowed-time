@@ -141,7 +141,9 @@ Dla kompletu: nic z Koperty nie trwa do końca życia; przekleństwo nie zabija 
 
 ## 7. Modyfikatory postaci (H2) i kary z Kaplicy (Z5)
 
-### 7.1 Postacie – `CharacterDef.modifiers[]`, całe życie od startu, nie stackują (jedna postać)
+### 7.1 Postacie – `CharacterDef.boon[]` / `bane[]` (po 1 efekcie, źródło `character:<id>`), całe życie od startu, nie stackują (jedna postać)
+
+Pełny opis (teksty, motto, odblokowanie, uzasadnienie H4, ikony): `postacie.md` (M11). Liczby: `data/balance.json → characters` (w `.tres` tylko ścieżki).
 
 | Postać (EN) | id | Maszyna startowa | Plus | Minus | Staty | HUD |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -149,7 +151,7 @@ Dla kompletu: nic z Koperty nie trwa do końca życia; przekleństwo nie zabija 
 | Rzeźnik (THE BUTCHER) | `butcher` | Klatka z Piaskiem | Wyroki −15% ceny | Pokuta +15% ceny | `build_cost_mult_verdict` 0.85; `build_cost_mult_penance` 1.15 | ceny w Budowie/Stole pokazują `−15%` / `+15%` w kolorze; portret postaci w rogu panelu |
 | Pokutnik (THE PENITENT) | `penitent` | Szklana Ścieżka | Pokuta −15% ceny | Wyroki +15% ceny | `build_cost_mult_penance` 0.85; `build_cost_mult_verdict` 1.15 | jw. |
 | Hazardzista (THE GAMBLER) | `gambler` | Skrzynia Kluczy | +5 pkt szansy na Ocalonego | Klepsydra 5% szybciej | `survivor_chance_add` +5; `sand_rate_mult` ×1.05 | tempo piasku `1.05×`; plakietka Ocalonego z `+5` |
-| Zegarmistrz (THE CLOCKMAKER) | `clockmaker` | Skrzynia Kluczy (D22b) | Startuje z Katem przy Maszynie startowej | Ręczne akcje 20% wolniej | `start_helper` `executioner`; `manual_action_time_mult` ×1.2 | Kat stoi przy Maszynie od 0:00; ręczne wejście ofiary z plakietką `×1.2` |
+| Zegarmistrz (THE CLOCKMAKER) | `clockmaker` | Skrzynia Kluczy (D22b) | Startuje z Katem przy Maszynie startowej | Utrzymanie Kata ×3 (15 Krwi co 0:30; P-073 A, D83) | efekt `start_with_helper {class: executioner}` (stat `start_helper` nie powstał); `helper_upkeep_mult_executioner` ×3 (wcześniej `manual_action_time_mult` ×1.2 – wycofane, martwe w sim) | Kat stoi przy Maszynie od 0:00; utrzymanie Kata w HUD `15` Krwi |
 
 Uwaga do Zegarmistrza (D22): Maszyny serii B są samoczynne, ale musi przy nich stać osoba (gracz albo pomocnik) – stąd plus „startuje z Katem”. Kat obsługuje Wyrok/Próbę, więc Maszyna startowa = Skrzynia Kluczy, nie Szklana Ścieżka – potwierdzone przez autora (D22b: Skrzynia Kluczy + Kat na start). `auto_loot_penalty_pct` / `pull_time_mult` / „Samoczynne” – nieaktualne. Balans H4: ±10% czasu życia względem Skazańca. Perki postaci – odrzucone (B6); modyfikator **nie** zmienia zasad Kopert ani drzewek.
 

@@ -175,6 +175,8 @@ Makieta: `ScreenCharacterSelect.html`. Scena: `scenes/characters/character_selec
 | Prawy panel **520×884** | `CharacterSidePanel`: odblokowana (nazwa 40 + cień `scab`, motto, tagi, plus/minus, `BEGIN`) / zablokowana (`???`, `UnlockGoal`, `UNLOCK · ANY ONE OF`, `LOCKED`) |
 | Pod oknem | `CharacterThumbs` (42 px), podpowiedzi klawiszy Q/E/Enter |
 
+**W grze (M11, 08.11.2026):** `scenes/screens/character_select/character_select.tscn` (spec `ekrany/character_select.md`) – układ jak makieta bez pasa TBD; plus/minus jako `BoonCard` z ikonami `icon_boon/bane_<id>` i zdaniem z danych; warunki `UnlockGoalRow`; miniatury 40×40 ×1; postacie i tła = szkice z systemu (`sketch`).
+
 Kanon: H1 – pierwszy start bez tego ekranu; H2 – Maszyny startowe wg serii B (makieta pokazuje stare ikony `mach*` – do podmiany); Zegarmistrz: Skrzynia Kluczy + Kat (D22b); makieta pokazuje jeszcze pas TBD – **do usunięcia z makiety**; wybór Paktu to osobny ekran `ScreenPactChoice` (§19, D13, D13b). Grafiki postaci robocze.
 
 ## 11. Odblokowanie postaci — HD koncept
@@ -182,6 +184,8 @@ Kanon: H1 – pierwszy start bez tego ekranu; H2 – Maszyny startowe wg serii B
 ![Plansza odblokowania](assets/Ekrany_zrzuty/plansza_odblokowania_hd_1920_1080.png)
 
 Makieta: `ScreenCharacterUnlock.html`. Scena: `scenes/characters/character_unlock.tscn`. Tło postaci odbite w poziomie + dither; snop światła `bone-shade` z ditheru; `CharacterPortrait` ×4 po lewej wjeżdża z ciemności (sylwetka → kolor, 7 klatek); okno po prawej: `UnlockBanner`, nazwa 96, motto 28, `UnlockGoal done`, tagi, plus/minus, 2 przyciski. „Styl i rozmieszczenie jeszcze się zmienią.” Pokazywana na `life_settled` przed Między życiami (H3).
+
+**W grze (M11, 08.11.2026):** `scenes/screens/character_unlock/character_unlock.tscn` (spec `ekrany/character_unlock.md`) – przed podsumowaniem, kolejka plansz; `GOALS MET` zamiast `CONDITION MET`; wjazd postaci = hook Animatora `char_<id>_unlock_enter` (bez taśmy / `reduce_motion` – od razu).
 
 ## 12. Koniec życia — HD koncept
 
@@ -286,5 +290,7 @@ Kiedy: osobny ekran **na samym początku gry** (po menu, przed Wyborem postaci),
 | Klawisze | ← → (i Q/E) przesuwają wybór po kartach i `NO PACT`; Enter = `SEAL THE PACT`; Esc = powrót do menu (bez zapisu) |
 
 Komponenty: `PactCard` (nowy – `02_komponenty.md`), `Panel`, `Button`, `ButtonSecondary`, `Tag`, `DemonSpeech`, `BackgroundDither`; pieczęć i ikony gałęzi z Drzewa Blizn (`ICON24`). Krew ograniczona: ramki `scab` bez `blood` (jak szwy Drzewa). „Ogranicz ruch”: karta nie unosi się, tylko zmienia ramkę.
+
+**W grze (M11, 08.11.2026):** `scenes/screens/pact_choice/pact_choice.tscn` + `scenes/ui/components/pact_card.tscn` (spec `ekrany/pact_choice.md`) – na starcie nic nie zaznaczone (`SEAL THE PACT` nieaktywny), karty i przyciski jak makieta, tło generowane z `Pal` (ziarno, tarcza, winieta ditherem); efekt i cena z danych (Q-206).
 
 Kanon: D13 (osobny ekran na początku gry), D13b (zaprojektowany i w paczce), L5 (Krąg V: jeden Pakt). Zastępuje pas `FREE SPACE · TBD` na ekranie Wyboru postaci (§10). Napis `NONE` z wcześniejszego szkicu → `NO PACT`; `CONTINUE` → `SEAL THE PACT`.

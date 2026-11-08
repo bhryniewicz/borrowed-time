@@ -1,0 +1,42 @@
+{
+ "id": "icon_boon_gambler",
+ "out": "assets/sprites/characters/icon_boon_gambler.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): kość z pipem grace – +pkt szansy na Ocalonego · ROBOCZE",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "G": "grace",
+  "g": "grace-dark",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "........................",
+   "....VVVVVVVVVVVVVVVV....",
+   "...VBBBBBBBBBBBBBBBbV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbVVbbbbbbbbbbFV...",
+   "...VBbbVVbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbgGbbbbbbFV...",
+   "...VBbbbbbbGGbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbVVbbFV...",
+   "...VBbbbbbbbbbbVVbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VBbbbbbbbbbbbbbbFV...",
+   "...VbFFFFFFFFFFFFFFFV...",
+   "....VVVVVVVVVVVVVVVV....",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ ]
+}

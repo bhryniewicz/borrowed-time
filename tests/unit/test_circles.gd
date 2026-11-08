@@ -90,6 +90,7 @@ func test_unlock_next_on_win() -> void:
 	assert_true(ys.won)
 	assert_eq(Meta.circle_unlocked, 2)
 	GameAPI.decide({"id": "continue_end"})
+	preload("res://tests/fixtures/flow.gd").skip_unlocks()
 	GameAPI.decide({"id": "begin_life", "params": {"seed": 3}})
 	assert_eq(Run.circle, 2, "nowe zycie automatycznie na Kregu II")
 	assert_eq(Run.years_sys.threshold, 125.0)

@@ -116,6 +116,8 @@ static func reset() -> Dictionary:
 	Meta.perks_owned.clear()
 	Meta.perks_paid.clear()
 	Meta.active_pact = &""
+	# M11 (mechaniki/16 §2.1): Pakt zniknal – ekran wyboru Paktu wraca przy nastepnym starcie (>= 2 wyryte).
+	Meta.pact_circle = 0
 	Save.save_meta()
 	if refund != 0:
 		EventBus.emit(&"scars_changed", {"delta": refund, "scars": Meta.scars, "source": "tree_reset"})
@@ -123,19 +125,61 @@ static func reset() -> Dictionary:
 	return {"count": count, "refund": refund}
 
 
-## Pakty dzialajace w zyciu na Kregu `circle`: ponizej scar_tree.one_active_pact_from_circle – wszystkie wyryte;
-## od tego Kregu tylko Meta.active_pact (o ile wyryty; wybor na ScreenPactChoice – M11).
-static func active_pacts(circle: int) -> Array[StringName]:
-	var out: Array[StringName] = []
+## Kregi z jednym aktywnym Paktem (L5): circles.json one_active_pact (dziedziczone od Kregu V – mechaniki/16 §5;
+## --override=circles.<n>.one_active_pact); gdy pola brak – scar_tree.one_active_pact_from_circle (0 = nigdy).
+static func one_pact_rule(circle: int) -> bool:
+	var c := DB.circle(circle)
+	if c.has("one_active_pact"):
+		return bool(c["one_active_pact"])
 	var from := int(DB.balance.get_value("scar_tree.one_active_pact_from_circle", 0))
+	return from > 0 and circle >= from
+
+
+## Wyryte Pakty w kolejnosci kart ScreenPactChoice (scar_tree.pact_order; reszta po kolejnosci wyrycia).
+static func carved_pacts() -> Array[StringName]:
+	var owned: Array[StringName] = []
 	for id: StringName in Meta.perks_owned:
 		var def := def_of(id)
-		if def == null or not def.is_pact():
-			continue
-		if from > 0 and circle >= from and id != Meta.active_pact:
-			continue
-		out.append(id)
+		if def != null and def.is_pact():
+			owned.append(id)
+	var out: Array[StringName] = []
+	var order: Variant = DB.balance.get_value("scar_tree.pact_order", [])
+	if order is Array:
+		for o: Variant in order:
+			if owned.has(StringName(str(o))):
+				out.append(StringName(str(o)))
+	for id2 in owned:
+		if not out.has(id2):
+			out.append(id2)
 	return out
+
+
+## M11 (D13, D13b, D13c): ekran wyboru Paktu potrzebny przed zyciem na Kregu `circle` – regula jednego Paktu,
+## >= 2 wyryte i brak wyboru dla tego Kregu (Meta.pact_circle) albo wybrany Pakt juz niewyryty (reset drzewa).
+static func pact_choice_needed(circle: int) -> bool:
+	if not one_pact_rule(circle):
+		return false
+	var carved := carved_pacts()
+	if carved.size() < int(DB.balance.get_value("scar_tree.pact_choice_min_carved", 0)):
+		return false
+	if Meta.pact_circle != circle:
+		return true
+	return Meta.active_pact != &"" and not carved.has(Meta.active_pact)
+
+
+## Pakty dzialajace w zyciu na Kregu `circle` (efekty i ceny – EffectSystem.apply_life_start): ponizej Kregu
+## z regula L5 – wszystkie wyryte; od niego Meta.active_pact (o ile wyryty; ScreenPactChoice – pact_choose),
+## a przy dokladnie 1 wyrytym bez wyboru – ten jeden sam (D13c). NO PACT (&"") – zadne efekty i zadne ceny.
+static func active_pacts(circle: int) -> Array[StringName]:
+	var carved := carved_pacts()
+	if not one_pact_rule(circle):
+		return carved
+	if Meta.active_pact != &"" and carved.has(Meta.active_pact):
+		return [Meta.active_pact] as Array[StringName]
+	if not carved.is_empty() and carved.size() < int(DB.balance.get_value("scar_tree.pact_choice_min_carved", 0)) \
+			and Meta.pact_circle != circle:
+		return carved
+	return [] as Array[StringName]
 
 
 ## Dane wezla dla UI/botow (typy JSON) – tooltip: cena z rozbiciem, wymagania, status efektu.

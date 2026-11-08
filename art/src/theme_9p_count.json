@@ -1,0 +1,31 @@
+{
+ "id": "theme_9p_count",
+ "out": "assets/theme/9p_count.png",
+ "note": "Licznik CHARACTER n / 5 (.cs-count): void, ink 3, panel 2, cień 4 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKKKKKKKKKK....",
+   "KKKAAAAAAKKK....",
+   "KKKAAAAAAKKKKKKK",
+   "KKKAAVVAAKKKKKKK",
+   "KKKAAVVAAKKKKKKK",
+   "KKKAAAAAAKKKKKKK",
+   "KKKAAAAAAKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK",
+   "....KKKKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,6 +1,7 @@
 # 16 · Wybór Paktu (`ScreenPactChoice`, od Kręgu V)
 
-**Stan na:** 29.10.2026 · **Kanon:** `../DECYZJE.md` L5 (Krąg V: jeden aktywny Pakt), D13 (osobny ekran na samym początku gry), D13b (ekran zaprojektowany i dodany do paczki), B1–B6 (Drzewo Blizn), D11 (demon roboczy), D29 (`CONTINUE`)
+**Stan na:** 08.11.2026 · **Kanon:** `../DECYZJE.md` L5 (Krąg V: jeden aktywny Pakt), D13 (osobny ekran na samym początku gry), D13b (ekran zaprojektowany i dodany do paczki), D13c (1 Pakt – ekran pomijany), B1–B6 (Drzewo Blizn), D11 (demon roboczy), D29 (`CONTINUE`)
+**Kamień:** M11 (logika: `ScarTreeSystem.pact_choice_needed/active_pacts`, akcja `pact_choose`, `pact_chosen` – zaimplementowane; ekran `ScreenPactChoice` – Grafik)
 **Źródła:** Lata v3 (Kręgi, L5); Perki – Drzewo Blizn §4 (trzy Pakty, ceny); Piwnica v4 §5 (dolny pasek z demonem – wzór dymka); system designu: Drzewo Blizn HD (pieczęć Paktu, dither skóry), Wybór postaci HD (układ „duże okno + przyciski”). Układ ekranu: `../grafika/03_ekrany.md` §19; komponent `PactCard`: `../grafika/02_komponenty.md` #31a; makieta: `../grafika/makiety_html/ScreenPactChoice.html` (grafik, równolegle z tą paczką); zrzut: `../grafika/assets/Ekrany_zrzuty/ScreenPactChoice.png` (po makiecie).
 **Liczby robocze** (teksty kwestii, progi Analityka). Dane: `data/circles/circle_5.tres` (`one_active_pact`), `Meta.active_pact`.
 
@@ -18,13 +19,14 @@ Do Kręgu IV wszystkie wyryte Pakty Drzewa Blizn działają naraz – razem z ce
 
 | Warunek | Wartość | Skutek |
 | --- | --- | --- |
-| Krąg | `Meta.circle >= 5` (`CircleDef.one_active_pact = true` od Kręgu V) | poniżej – ekranu nie ma, działają **wszystkie** wyryte Pakty |
-| Wyryte Pakty | `carved_pacts.size() >= 1` (perki z `branch == pact` w `Meta.perks_owned`) | przy 0 – ekran **pomijany**, `Meta.active_pact = &""` |
-| Moment | po `MainMenu` (`NEW GAME` albo pierwsze wejście w nowy Krąg), **przed** `ScreenCharacterSelect` | raz na start gry na tym Kręgu |
+| Krąg | Krąg następnego życia (`GameAPI.next_circle()` = `Meta.circle_unlocked`; runner `--circle` → `forced_circle`) z `circles.json one_active_pact = true` (dziedziczone od Kręgu V; brak pola → `scar_tree.one_active_pact_from_circle`) | poniżej – ekranu nie ma, działają **wszystkie** wyryte Pakty |
+| Wyryte Pakty | `ScarTreeSystem.carved_pacts().size() >= 2` (perki z `branch == pact` w `Meta.perks_owned`, kolejność `scar_tree.pact_order`) | przy 0 – ekran **pomijany**, żaden Pakt; przy 1 – **pomijany**, ten Pakt działa sam (D13c) |
+| Wybór na Kręgu | `Meta.pact_circle == Krąg` (ustawia `pact_choose`) i wybrany Pakt nadal wyryty | inaczej ekran przy następnym `next_life` (`ScarTreeSystem.pact_choice_needed`) |
+| Moment | `next_life` (BEGIN LIFE / start gry; od M12 po `MainMenu`), **przed** `ScreenCharacterSelect`; `begin_life` stoi (`why pact_choice`), dopóki wybór czeka | raz na grę na tym Kręgu |
 | `CONTINUE` (D29) | wznowienie zapisanego życia | ekranu **nie ma** – `active_pact` jest w zapisie |
 | Między życiami | `ScreenLifeSummary → ScreenScarTree → BEGIN LIFE` | ekranu **nie ma** – wybór trwa (D13: „na samym początku gry”, nie co życie) |
-| Reset Drzewa Blizn / Pakt już niewyryty | `Meta.active_pact` wskazuje perk, którego nie ma w `perks_owned` | `active_pact = &""`; ekran pojawi się **ponownie przy następnym starcie gry**, jeśli gracz ma ≥ 2 Pakty; przy 1 Pakcie włącza się on sam (D13c) |
-| Nowy Krąg (po `NEW CIRCLE UNLOCKED`) | `Meta.circle += 1` | `active_pact` zerowany; na Kręgu V+ ekran przy następnym starcie |
+| Reset Drzewa Blizn / Pakt już niewyryty | `reset_tree` | `active_pact = &""`, `pact_circle = 0`; ekran pojawi się **ponownie przy następnym `next_life`**, jeśli gracz ma ≥ 2 Pakty; przy 1 Pakcie włącza się on sam (D13c) |
+| Nowy Krąg (po `NEW CIRCLE UNLOCKED`) | `Meta.circle_unlocked += 1` | `pact_circle` ≠ Krąg → na Kręgu V+ ekran przy następnym starcie (poprzedni wybór zaznaczony – `active_pact` zostaje do nowego wyboru) |
 
 Decyzja robocza (kustosz, 29.10): wybór **przy każdym starcie gry na Kręgu V+, nie co życie** – zgodnie z literą D13. Wariant „przy każdym życiu” odłożony (sekcja 8); Analityk mierzy, czy gracze chcieliby zmieniać Pakt częściej (sekcja 7).
 
@@ -76,7 +78,8 @@ Ekran jest **poza życiem**: piasek nie istnieje, Lata z czasu nie płyną, nie 
 - **Wybór Paktu a wybór postaci:** niezależne; postać nie zmienia listy Paktów.
 - **Zapis w trakcie ekranu:** nie ma zapisu – ekran jest przed życiem; wyjście z gry = jak Esc.
 - **Krąg V odblokowany, ale gracz wraca na niższy Krąg** (wybór Kręgu – M12, po MVP): `one_active_pact` czytane z `CircleDef` aktualnego Kręgu, więc poniżej V ekranu nie ma i działają wszystkie.
-- **Reset drzewa między życiami na Kręgu V:** `active_pact` zerowany od razu (`perki/01` §5); do końca tej gry gracz gra bez Paktu, chyba że zacznie nową grę (wtedy ekran) – ROBOCZE; alternatywa: ekran po resecie przy następnym `BEGIN LIFE` (sekcja 8).
+- **Reset drzewa między życiami na Kręgu V:** `active_pact` i `pact_circle` zerowane od razu (`perki/01` §5); ekran wraca przy następnym `BEGIN LIFE` (`next_life`), gdy gracz znów ma ≥ 2 Pakty (kamień M11 §7 p. 7, test `test_screen_returns_after_tree_reset`; dawny wariant „do końca gry bez Paktu” – nieaktualny). Przy 1 wyrytym działa on sam.
+- **Wyrycie drugiego Paktu na Kręgu V (przy 1 działającym samym):** `pact_circle` nie był ustawiony (auto ≠ wybór) → ekran przy następnym `next_life`.
 - **Krew ograniczona:** ramki `scab` bez `blood`; pieczęć bez kropel.
 - **„Ogranicz ruch”:** karta nie unosi się, zmienia tylko ramkę; demon nie wsuwa się, stoi.
 
@@ -112,12 +115,12 @@ Teksty na ekranie (EN, klucze `tr()`):
 | Meta | `Meta.active_pact: StringName` (`&""` = brak Paktu; zapisywane w `user://meta.cfg` i w zapisie życia) |
 | Dane Kręgów | `data/circles/circle_5.tres` … `circle_7.tres`: `one_active_pact = true` (dziedziczone) |
 | Dane Paktów | `data/perks/pact_of_hours.tres`, `pact_of_flesh.tres`, `pact_of_the_flock.tres` (`branch = pact`, `effects`, `price_effects`, `icon`, `requires` ×3) – bez zmian; karta czyta `name_key`, `desc_key`, `price_key`, `requires` → ikony gałęzi |
-| GameAPI | `decide({id: "pact_choose", pact: <StringName> | null})` (`null` = `NO PACT`); odmowy: `not_circle_5` (ekranu nie powinno być), `not_carved` (Pakt niewyryty), `wrong_state` |
-| `available_actions()` w stanie `pact_choice` | `pact_choose` per wyryty Pakt + `pact_choose null`; bot czyta `cost` = cena Paktu w opisie efektów |
-| Sygnały | `pact_choice_shown(carved: Array[StringName])`, `pact_chosen(id: StringName)` (`&""` przy `NO PACT`), `pact_choice_cancelled` (Esc) |
-| Systemy | `ScarTreeSystem.active_pacts()` (zwraca `[active_pact]` / `[]` na Kręgu V+), `PerkSystem.apply` (filtruje `effects` i `price_effects` Paktów przez `active_pacts()`), `ScreenRouter` (wstawia stan między menu a wyborem postaci) |
+| GameAPI | `decide({id: "pact_choose", params: {pact: "<id>" | ""}})` (`""` albo `null` = `NO PACT`); niewyryty Pakt nie jest na liście (`not_available`); bez oczekującego wyboru – `{pact: ""}` z `why no_pact_choice`. Wejście: `decide({id: "next_life"})` → `between_screen = pact_choice` (M11 – kod) |
+| `available_actions()` | gdy `pact_choice_needed`: `pact_choose` per wyryty Pakt (kolejność kart) + `{pact: ""}`; `preview {perk, effects, price_effects, name_key, circle}` – bot czyta efekty i cenę z `preview` |
+| Sygnały | `screen_opened {id: pact_choice}` (wejście – zamiast `pact_choice_shown`; `carved` w `snapshot.start_flow.carved_pacts`), `pact_chosen {pact, circle, carved, auto}` (`""` przy `NO PACT`), `screen_closed {id: pact_choice}`; `pact_choice_cancelled` (Esc → menu) – M12 (menu) |
+| Systemy | `ScarTreeSystem.one_pact_rule(circle)`, `carved_pacts()`, `pact_choice_needed(circle)`, `active_pacts(circle)` (poniżej V – wszystkie; od V – `[active_pact]` gdy wyryty, jedyny wyryty bez wyboru – sam (D13c), inaczej `[]`); `EffectSystem.apply_life_start` (filtruje `effects` i `price_effects` Paktów przez `active_pacts()`); `main.gd` (router) pokazuje ekran na `screen_opened {id: pact_choice}` |
 | Demon | `DemonSystem.say(&"pact_choice_first")` raz na grę; kwestie per Pakt `demon.pact_say.<id>` i `demon.pact_say.none` (`DemonLineDef`, `kind: tutorial`/`run_comment`, bez `once_per_game` dla kwestii per Pakt) |
-| Dziennik (`events.jsonl`) | `pact_choice_shown`, `pact_chosen` z `circle`, `carved`, `chosen` |
+| Dziennik (`events.jsonl`) | `screen_opened {id: pact_choice}`, `pact_chosen {pact, circle, carved, auto}`, `life_started.pacts` (Pakty działające w życiu) |
 
 Pseudokod wejścia:
 
@@ -180,7 +183,7 @@ Boty: parametr `pact_policy` (`fixed:<id>` / `none` / `best_for_style`), macierz
 ## 8. Poza MVP / odrzucone
 
 - Wybór Paktu **co życie** (zamiast raz na grę na Kręgu) – odłożone; wraca, jeśli `pact_regret` > 40 % (sekcja 7).
-- Pominięcie ekranu przy 1 wyrytym Pakcie (auto-aktywacja) – odłożone do danych Analityka.
+- ~~Pominięcie ekranu przy 1 wyrytym Pakcie – odłożone~~ – zdecydowane: D13c (pomijany, auto-aktywacja).
 - Zmiana aktywnego Paktu w trakcie gry (np. z Drzewa Blizn między życiami) – poza MVP; na Kręgu V wybór jest na całą grę (D13b).
 - Pas `FREE SPACE · TBD` na ekranie Wyboru postaci jako miejsce wyboru Paktu – **odrzucone** (D13).
 - Przycisk `NONE` i `CONTINUE` z pierwszego szkicu – zastąpione `NO PACT` / `SEAL THE PACT`.
@@ -198,7 +201,7 @@ Boty: parametr `pact_policy` (`fixed:<id>` / `none` / `best_for_style`), macierz
 | Osobny ekran na samym początku gry, przed wyborem postaci (nie pas na ekranie postaci) | D13 |
 | `ScreenPactChoice` zaprojektowany i w paczce (mechaniki/16, grafika/03 §19, grafika/02 `PactCard`, slownik, M11, makieta) | D13b |
 | Wybór na całą grę na Kręgu, nie co życie (interpretacja D13 – ROBOCZE kustosza) | D13, D13b |
-| Przy 1 wyrytym Pakcie ekran też się pokazuje (ROBOCZE) | D13b |
+| Przy 1 wyrytym Pakcie ekran pomijany, Pakt działa sam | D13c |
 | `NO PACT` = bez Paktu i bez ceny | D13b |
 | `CONTINUE` nie pokazuje ekranu | D29 |
 | Pakty: trzy gałęzie, cena działa zawsze (poniżej V) | B1–B6, Perki §4 |
@@ -214,3 +217,11 @@ Boty: parametr `pact_policy` (`fixed:<id>` / `none` / `best_for_style`), macierz
 - Układ i komponenty: `../grafika/03_ekrany.md` §19, `../grafika/02_komponenty.md` #31a (`PactCard`); makieta `../grafika/makiety_html/ScreenPactChoice.html`; zrzut `../grafika/assets/Ekrany_zrzuty/ScreenPactChoice.png`.
 - Kamień: `../kamienie_milowe/M11_postacie.md` (zakres, scena, testy, kryteria akceptacji).
 - Słownik: `../SLOWNIK.md` §7 (`ScreenPactChoice`, `active_pact`, `pact_choose`, `pact_chosen`).
+
+## 11. Testy (M11, `tests/unit/test_pact_choice.gd`)
+
+- [x] Krąg IV z 2 Paktami – ekranu nie ma, działają wszystkie; Krąg V z 0 – pomijany; z 1 – pomijany, Pakt działa sam (cena Pact of Flesh ×1,1)
+- [x] Tylko wyryte na liście (kolejność kart) + `NO PACT`; `begin_life` stoi (`pact_choice`); `next_life` → ekran Paktu → (> 1 postać) wybór postaci
+- [x] Wybór trwa przez 3 życia i restart (Meta round-trip); `pact_chosen` z payloadem
+- [x] `NO PACT` (`null`/`""`) – ani efekt, ani cena żadnego Paktu; aktywny – tylko jego efekt i cena
+- [x] Reset drzewa → ekran wraca; nowy Krąg → wybór od nowa; niewyryty Pakt – `not_available`; `--circle=5` (`forced_circle`)

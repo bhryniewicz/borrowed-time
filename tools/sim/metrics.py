@@ -3266,6 +3266,222 @@ LIFE_METRICS = {
 LIFE_METRICS.update(M10_METRICS)
 
 
+# ---------------------------------------------------------------- M11: postacie, wybór Paktu
+# Zdarzenia (API.md §3.z): life_started.character / character_effects / start_machine / pacts,
+# character_unlocked {character, life, mode, goals, unlocked}, character_selected {character, source, locked},
+# pact_chosen {pact, circle, carved, auto}, helper_added.origin = character, machine_cycle_started.manual_mult/placed_by.
+
+def _started(life_events):
+    for ev in life_events:
+        if ev.get("e") == "life_started":
+            return ev.get("p", {})
+    return {}
+
+
+def character_onehot(life_events, life_summary):
+    """{postać: 1} z `life_started.character` – kontrola, że runner zagrał tą postacią."""
+    c = _started(life_events).get("character") or life_summary.get("character")
+    return None if not c else {str(c): 1.0}
+
+
+def start_machine_onehot(life_events, life_summary):
+    """{Maszyna startowa: 1} z `life_started.start_machine` (H2: Skazaniec/Hazardzista/Zegarmistrz key_chest,
+    Rzeźnik sand_cage, Pokutnik glass_walk)."""
+    m = _started(life_events).get("start_machine")
+    return None if not m else {str(m): 1.0}
+
+
+def character_effects_n(life_events, life_summary):
+    """Liczba efektów postaci nałożonych na starcie (`life_started.character_effects`; Skazaniec 0, reszta 2)."""
+    return float(len(_started(life_events).get("character_effects") or []))
+
+
+def pacts_active(life_events, life_summary):
+    """{Pakt: 1} aktywnych w tym życiu (`life_started.pacts`); brak = {} (NO PACT / brak wyrytych)."""
+    return {str(x): 1.0 for x in (_started(life_events).get("pacts") or [])}
+
+
+def pacts_active_n(life_events, life_summary):
+    return float(len(_started(life_events).get("pacts") or []))
+
+
+def _cycles(life_events):
+    return [ev.get("p", {}) for ev in life_events if ev.get("e") == "machine_cycle_started"]
+
+
+def manual_mult(life_events, life_summary):
+    """Średnie `manual_action_time_mult` na cyklach uruchomionych przez gracza (`placed_by = player`);
+    po P-073 (D83) wszyscy 1,0 (stat zostaje jako dźwignia; przed P-073 Zegarmistrz 1,2). None – brak cykli gracza."""
+    v = [float(p.get("manual_mult", 1.0)) for p in _cycles(life_events) if p.get("placed_by") == "player"]
+    return round(sum(v) / len(v), 4) if v else None
+
+
+def manual_cycle_share(life_events, life_summary):
+    """Udział cykli uruchomionych przez gracza (reszta: pomocnik, kryształ) – na ile minus Zegarmistrza w ogóle działa."""
+    c = _cycles(life_events)
+    return round(sum(1 for p in c if p.get("placed_by") == "player") / len(c), 4) if c else None
+
+
+def manual_extra_work_s(life_events, life_summary):
+    """Σ sekund pracy Maszyn dołożonych przez `manual_mult` (work_s × (1 − 1/mult) na cyklach gracza) – koszt minusa
+    Zegarmistrza w czasie Maszyn (nie piasku)."""
+    tot = 0.0
+    for p in _cycles(life_events):
+        m = float(p.get("manual_mult", 1.0) or 1.0)
+        if p.get("placed_by") == "player" and m > 0:
+            tot += float(p.get("work_s", 0.0) or 0.0) * (1.0 - 1.0 / m)
+    return round(tot, 2)
+
+
+def character_helpers_n(life_events, life_summary):
+    """Pomocnicy dodani przez postać (`helper_added.origin = character`; Zegarmistrz: 1 Kat na 0:00)."""
+    return float(sum(1 for ev in life_events
+                     if ev.get("e") == "helper_added" and ev.get("p", {}).get("origin") == "character"))
+
+
+def family_built_n(life_events, life_summary):
+    """{rodzina: n} zbudowanych sztuk (`machine_built.family`, bez startowej `free`) – `butcher_penance_use`
+    (czy minus Rzeźnika zmienia budowę Pokuty)."""
+    out = {}
+    for ev in life_events:
+        if ev.get("e") != "machine_built":
+            continue
+        p = ev.get("p", {})
+        if p.get("free"):
+            continue
+        f = str(p.get("family", "?"))
+        out[f] = out.get(f, 0.0) + 1.0
+    return out
+
+
+def unlocks_in_life(life_events, life_summary):
+    """Liczba `character_unlocked` po tym życiu (dwa naraz → dwie plansze)."""
+    return float(sum(1 for ev in life_events if ev.get("e") == "character_unlocked"))
+
+
+def _first_s(life_events, pred):
+    t0 = _tick_s(life_events)
+    for ev in life_events:
+        if pred(ev):
+            return round(int(ev.get("t", 0)) * t0, 2)
+    return None
+
+
+def first_blood_s(life_events, life_summary):
+    """Sekunda pierwszej zarobionej Krwi (`currency_changed {currency: blood, delta > 0}`); None = 0 Krwi w życiu
+    (Pokutnik po Q-211 – Szklana Ścieżka daje same Dusze)."""
+    return _first_s(life_events, lambda ev: ev.get("e") == "currency_changed"
+                    and ev.get("p", {}).get("currency") == "blood" and float(ev.get("p", {}).get("delta", 0) or 0) > 0)
+
+
+def first_souls_s(life_events, life_summary):
+    """Sekunda pierwszych zarobionych Dusz (Rzeźnik po Q-211 – Klatka z Piaskiem daje samą Krew)."""
+    return _first_s(life_events, lambda ev: ev.get("e") == "currency_changed"
+                    and ev.get("p", {}).get("currency") == "souls" and float(ev.get("p", {}).get("delta", 0) or 0) > 0)
+
+
+def first_schematic_buy_s(life_events, life_summary):
+    """Sekunda pierwszego kupionego schematu (`schematic_bought {source: buy}`; startowy `source: start` nie liczy)."""
+    return _first_s(life_events, lambda ev: ev.get("e") == "schematic_bought" and ev.get("p", {}).get("source") == "buy")
+
+
+def first_schematic_buy_id(life_events, life_summary):
+    """{id schematu: 1} – pierwszy kupiony schemat (`source: buy`)."""
+    for ev in life_events:
+        if ev.get("e") == "schematic_bought" and ev.get("p", {}).get("source") == "buy":
+            return {str(ev["p"].get("schematic", "?")): 1.0}
+    return {}
+
+
+def blood_zero_life(life_events, life_summary):
+    """1 = życie bez ani jednej Krwi (udział żyć = średnia)."""
+    return 0.0 if first_blood_s(life_events, life_summary) is not None else 1.0
+
+
+def _exec_upkeeps(life_events):
+    return [ev.get("p", {}) for ev in life_events
+            if ev.get("e") == "helper_upkeep" and ev.get("p", {}).get("class") == "executioner"]
+
+
+def exec_upkeep_amount(life_events, life_summary):
+    """Średnia kwota jednego utrzymania Kata (`helper_upkeep.amount`, class executioner); Zegarmistrz po P-073 = 15
+    (5 × `characters.clockmaker_upkeep_mult` 3,0), reszta 5. None – brak Kata w życiu."""
+    v = [float(p.get("amount", 0) or 0) for p in _exec_upkeeps(life_events)]
+    return round(sum(v) / len(v), 3) if v else None
+
+
+def exec_upkeep_n(life_events, life_summary):
+    """Liczba naliczeń utrzymania Kata (co `helpers.upkeep_every_s`)."""
+    return float(len(_exec_upkeeps(life_events)))
+
+
+def exec_upkeep_blood(life_events, life_summary):
+    """Σ Krwi zapłaconej za Kata (`paid: true`) – koszt minusa Zegarmistrza w walucie."""
+    return float(sum(round(float(p.get("amount", 0) or 0)) for p in _exec_upkeeps(life_events) if p.get("paid")))
+
+
+def exec_unpaid_n(life_events, life_summary):
+    """Naliczenia utrzymania Kata bez Krwi (`paid: false` → Kat stoi `UNPAID`)."""
+    return float(sum(1 for p in _exec_upkeeps(life_events) if not p.get("paid")))
+
+
+def exec_unpaid_share(life_events, life_summary):
+    """Udział naliczeń Kata bez zapłaty; None – brak Kata."""
+    u = _exec_upkeeps(life_events)
+    return round(sum(1 for p in u if not p.get("paid")) / len(u), 4) if u else None
+
+
+def key_chest_buy_currency(life_events, life_summary):
+    """Krew + Dusze pobrane przy `buy_schematic key_chest` (P-072: 0). None – Skrzynia nie była kupowana
+    (startowa `source: start` nie liczy)."""
+    last_action = None
+    for i, ev in enumerate(life_events):
+        e = ev.get("e")
+        if e == "action":
+            last_action = i
+        elif e == "schematic_bought":
+            p = ev.get("p", {})
+            if p.get("schematic") == "key_chest" and p.get("source") == "buy":
+                lo = last_action if last_action is not None else i
+                tot = 0.0
+                for ev2 in life_events[lo:i]:
+                    p2 = ev2.get("p", {})
+                    if ev2.get("e") == "currency_changed" and p2.get("source") == "schematic" \
+                            and p2.get("currency") in ("blood", "souls"):
+                        tot += abs(float(p2.get("delta", 0) or 0))
+                return tot
+    return None
+
+
+M11_METRICS = {
+    "exec_upkeep_amount": exec_upkeep_amount,
+    "exec_upkeep_n": exec_upkeep_n,
+    "exec_upkeep_blood": exec_upkeep_blood,
+    "exec_unpaid_n": exec_unpaid_n,
+    "exec_unpaid_share": exec_unpaid_share,
+    "key_chest_buy_currency": key_chest_buy_currency,
+    "first_blood_s": first_blood_s,
+    "first_souls_s": first_souls_s,
+    "first_schematic_buy_s": first_schematic_buy_s,
+    "first_schematic_buy_id": first_schematic_buy_id,
+    "blood_zero_life": blood_zero_life,
+    "character_onehot": character_onehot,
+    "start_machine": start_machine_onehot,
+    "character_effects_n": character_effects_n,
+    "pacts_active": pacts_active,
+    "pacts_active_n": pacts_active_n,
+    "manual_mult": manual_mult,
+    "manual_cycle_share": manual_cycle_share,
+    "manual_extra_work_s": manual_extra_work_s,
+    "character_helpers_n": character_helpers_n,
+    "family_built_n": family_built_n,
+    "unlocks_in_life": unlocks_in_life,
+    "clockmaker_helper_share": _summary_num("automation_share"),  # 12_postacie §7 (alarm > 0,90 u Zegarmistrza)
+    "life_length_by_character": life_length_s,  # alias z kamienia §11.7 (grupa = postać)
+}
+LIFE_METRICS.update(M11_METRICS)
+
+
 # ---------------------------------------------------------------- metryki na sesję
 # sygnatura: f(events, summary, run_info) -> float | None
 # run_info: {"exit_code": int, "lives_requested": int}
@@ -3395,6 +3611,43 @@ def best_years_final(events: List[dict], summary: dict, run_info: dict) -> Optio
     return float(m.get("best_years", 0)) if m and "best_years" in m else None
 
 
+def unlock_life_index(events: List[dict], summary: dict, run_info: dict):
+    """M11: {postać: numer życia, po którym padło odblokowanie} z `character_unlocked.life` (numer życia konta –
+    od świeżego konta = numer życia kampanii). Brak klucza = nie odblokowana w sesji (agregat: n = liczba sesji z
+    odblokowaniem)."""
+    out = {}
+    for ev in events:
+        if ev.get("e") == "character_unlocked":
+            p = ev.get("p", {})
+            c = str(p.get("character", "?"))
+            if c not in out:
+                out[c] = float(p.get("life", ev.get("life", 0)))
+    return out
+
+
+def character_pick_share(events: List[dict], summary: dict, run_info: dict):
+    """M11: {postać: udział startów} z `character_selected` (headless: jedna postać na sesję; M13 – optymalizator)."""
+    picks = [str(ev.get("p", {}).get("character", "?")) for ev in events if ev.get("e") == "character_selected"]
+    return {c: round(picks.count(c) / len(picks), 4) for c in set(picks)} if picks else {}
+
+
+def pact_pick_share(events: List[dict], summary: dict, run_info: dict):
+    """M11: {Pakt | none: udział wyborów} z `pact_chosen` (Krąg V+; `auto` = jedyny wyryty, D13c)."""
+    picks = [str(ev.get("p", {}).get("pact", "") or "none") for ev in events if ev.get("e") == "pact_chosen"]
+    return {c: round(picks.count(c) / len(picks), 4) for c in set(picks)} if picks else {}
+
+
+def pact_choices_n(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """M11: liczba `pact_chosen` w sesji (wybór obowiązuje całą grę na Kręgu – ma być ≤ 1 na Krąg)."""
+    return float(sum(1 for ev in events if ev.get("e") == "pact_chosen"))
+
+
+def unlocked_final_n(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """M11: postacie odblokowane na koniec sesji (`meta.characters_unlocked`)."""
+    m = summary.get("meta") or {}
+    return float(len(m.get("characters_unlocked", []))) if m else None
+
+
 SESSION_METRICS = {
     "lives_ok": lives_ok,
     "lives_without_purchase": lives_without_purchase,
@@ -3414,7 +3667,13 @@ SESSION_METRICS = {
     "lives_to_first_scene": lives_to_first_scene,
     "circle_final": circle_final,
     "best_years_final": best_years_final,
-}  # type: Dict[str, Callable[[List[dict], dict, dict], Optional[float]]]
+    # M11 (słownikowe → kolumny `nazwa.klucz`)
+    "unlock_life_index": unlock_life_index,
+    "character_pick_share": character_pick_share,
+    "pact_pick_share": pact_pick_share,
+    "pact_choices_n": pact_choices_n,
+    "unlocked_final_n": unlocked_final_n,
+}  # type: Dict[str, Callable[[List[dict], dict, dict], object]]
 
 
 def known(name: str) -> bool:

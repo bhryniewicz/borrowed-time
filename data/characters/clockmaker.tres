@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clockmaker"
+order = 5
+name_key = "CHAR_CLOCKMAKER_NAME"
+motto_key = "CHAR_CLOCKMAKER_MOTTO"
+style_key = "CHAR_CLOCKMAKER_STYLE"
+locked_hint_key = "CHAR_CLOCKMAKER_LOCKED_HINT"
+boon_key = "CHAR_CLOCKMAKER_BOON"
+bane_key = "CHAR_CLOCKMAKER_BANE"
+boon_args = {}
+bane_args = {"mult": ["@bane.0.value", "mult"], "blood": ["helpers.executioner_upkeep_blood*@bane.0.value", "int"], "every": ["helpers.upkeep_every_s", "mmss"]}
+start_machine = &"key_chest"
+boon = Array[Dictionary]([{"type": "start_with_helper", "class": "executioner"}])
+bane = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_upkeep_mult_executioner", "op": "mult", "value": "characters.clockmaker_upkeep_mult"}])
+unlock = {"mode": "any", "goals": [{"kind": "best_years", "target": "characters.unlock.clockmaker_best_years"}, {"kind": "lives_played", "target": "characters.unlock.clockmaker_lives"}]}
+portrait_id = &"char_clockmaker"
+silhouette_id = &"char_clockmaker_locked"
+background_id = &"bg_char_clockmaker"
+thumb_id = &"thumb_char_clockmaker"
+boon_icon = &"icon_boon_clockmaker"
+bane_icon = &"icon_bane_clockmaker"
+note = "H2, D22, D22b · plus: Kat przy Skrzyni Kluczy od startu (start_with_helper), minus (P-073 A, D83): utrzymanie Kata × characters.clockmaker_upkeep_mult (helper_upkeep_mult_executioner; 5 → 15 Krwi co 30 s) · odblokowanie (P-074 A, any) characters.unlock.clockmaker_best_years (w jednym życiu) LUB clockmaker_lives (rozegrane życia) · styl: automatyzacja · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

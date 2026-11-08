@@ -532,9 +532,11 @@
     "death_lines": 5
   },
   "scar_tree": {
-    "_note": "M3 · B3 (cena +1 za wyryty perk, reset darmowy z pełnym zwrotem), L5 (od Kręgu V jeden aktywny Pakt – Meta.active_pact, ekran M11). ROBOCZE: price_step_per_perk 1",
+    "_note": "M3 · B3 (cena +1 za wyryty perk, reset darmowy z pełnym zwrotem), L5 (od Kręgu V jeden aktywny Pakt – Meta.active_pact, ekran ScreenPactChoice M11, D13–D13c). pact_order – kolejność kart na ScreenPactChoice (mechaniki/16 §2.2); pact_choice_min_carved 2 – ekran wyboru dopiero od 2 wyrytych, przy 1 Pakt działa sam (D13c). ROBOCZE: price_step_per_perk 1",
     "price_step_per_perk": 1,
-    "one_active_pact_from_circle": 5
+    "one_active_pact_from_circle": 5,
+    "pact_order": ["pact_of_hours", "pact_of_flesh", "pact_of_the_flock"],
+    "pact_choice_min_carved": 2
   },
   "upgrade_tree": {
     "_note": "M10 · U1, D3 (29.10), perki/02 §2.1–2.4 · ceny w sekundach piasku, płatne od razu, reset po śmierci (U1). Cena pierścienia k = round(cost_base × cost_growth^k / cost_round) × cost_round (10, 15, 25, 40, 65, 105, 170); NOTABLE notable_cost, KEYSTONE keystone_cost; ceny NIE drożeją z zakupem (prices_grow false), premie nie rosną z czasem (grow_with_time false). cost_7 / cost_4 – podgląd wzoru dla tabeli D3 (DB.validate pilnuje zgodności, gdy brak --override). price_mode: formula (cena ze wzoru – --override=upgrade_tree.cost_growth=1.4 działa na sweep Analityka) | node (MachineNodeDef.cost_sand_s z tabeli). keystone_requires: any_lane_end (v2: dowolny koniec toru) | all_lane_ends (A/B Analityka). geometry/gear_size – czyta tools/data/gen_upgrade_nodes.py (pozycje 960×700, ×3 na ekranie). ROBOCZE (D3: struktura zatwierdzona, liczby robocze – kalibracja Analityka po M10, D149)",
@@ -559,7 +561,26 @@
     "geometry": {"hub": [480, 350], "h_offset": 110, "h_step": 48, "h_lane": 56, "v_offset": 90, "v_step": 56, "v_lane": 64},
     "gear_size": {"hub": 48, "normal": 24, "notable": 32, "keystone": 48}
   },
-  "characters": {},
+  "characters": {
+    "_note": "M11 · H2–H4, D22, D22b · mechaniki/12 §2.1–2.2. Liczby plusów/minusów (efekty w data/characters/*.tres to ścieżki tutaj – --override działa) i progi odblokowania. ROBOCZE: Rzeźnik/Pokutnik ×0,85/×1,15 tylko budowa sztuk Maszyn (nie schematy); Hazardzista +5 pkt szansy Ocalonego (pkt, nie mnożnik), tempo ×1,05 (przyspiesza – kierunek bezpieczny D151); Zegarmistrz: utrzymanie jego Kata × clockmaker_upkeep_mult 3,0 (stat helper_upkeep_mult_executioner; 5 → 15 Krwi co 30 s – P-073 A, D83); nawróceni = zrekrutowani Ocaleni (helper_recruited, z Różańcem; najem nie liczy); 25 Lat = w jednym życiu (Meta.best_years = years_peak). Odblokowania any (P-074 A, D83): Pokutnik penitent_recruited LUB penitent_lives, Zegarmistrz clockmaker_best_years LUB clockmaker_lives (rozegrane życia łącznie, jak Hazardzista). balance_target_pct – cel H4 (Analityk)",
+    "butcher_verdict_cost": 0.85,
+    "butcher_penance_cost": 1.15,
+    "penitent_penance_cost": 0.85,
+    "penitent_verdict_cost": 1.15,
+    "gambler_survivor_pts": 5,
+    "gambler_sand_rate": 1.05,
+    "clockmaker_upkeep_mult": 3.0,
+    "unlock": {
+      "butcher_lives": 2,
+      "penitent_recruited": 5,
+      "penitent_lives": 6,
+      "gambler_lives": 4,
+      "gambler_best_life_s": 480,
+      "clockmaker_best_years": 25,
+      "clockmaker_lives": 12
+    },
+    "balance_target_pct": 0.1
+  },
   "tutorial": {
     "_note": "M1 · mechaniki/14 §10 · ROBOCZE (M1 §6). Opóźnienia kwestii per flaga: data/tutorial.json → delay_s",
     "speech_ttl_s": 5

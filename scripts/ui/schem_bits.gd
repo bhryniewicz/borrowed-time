@@ -27,9 +27,9 @@ static func state_color(st: String) -> Color:
 	return Pal.FLESH_DARK
 
 
-## Maszyna startowa (z danych) – węzeł bez pieczęci, podpis `STARTING`.
+## Maszyna startowa postaci (pole `start` węzła ze snapshotu – Q-211) – węzeł bez pieczęci, podpis `STARTING`.
 static func is_start(n: Dictionary) -> bool:
-	return str(n.get("machine", "")) == str(DB.balance.get_value("machines.start_machine", ""))
+	return bool(n.get("start", false))
 
 
 ## Nieznana Maszyna (AC M5: po śmierci drzewko puste poza startową): cel albo zamknięty tier II+ bez `known` –

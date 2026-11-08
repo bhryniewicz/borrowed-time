@@ -28,6 +28,8 @@ const ORIGIN_RECRUIT: StringName = &"recruit"
 const ORIGIN_HIRE: StringName = &"hire"
 const ORIGIN_PERK: StringName = &"perk"
 const ORIGIN_CARRY: StringName = &"carry"
+## M11 (D22, D22b): pomocnik z plusa postaci (Zegarmistrz – Kat przy Maszynie startowej od 0:00).
+const ORIGIN_CHARACTER: StringName = &"character"
 const PLACED_BY_HELPER: StringName = &"helper"
 const CLASSES: Array[StringName] = [&"executioner", &"confessor"]
 const CLASS_CHOICE: StringName = &"choice"
@@ -179,6 +181,8 @@ func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: 
 ## Start zycia (Run.start_floor, po Maszynie startowej): Pact of the Flock (efekty start_with_helper – klasa
 ## wybrana w Meta.perk_choices albo wg rodziny Maszyny startowej, przy niej), potem One Stays (Meta.carried_helper,
 ## bez Maszyny – mechaniki/06 §3; zuzywany).
+## M11: efekt postaci (zrodlo character:<id>, nakladany przed perkami – pierwszy na liscie) daje pomocnika
+## origin character, przypisanego do Maszyny startowej (pierwsza instancja), gdy pasuje rodzina (D22b).
 func start_life() -> void:
 	for e: Dictionary in effects.start_helpers:
 		if not can_add():
@@ -186,8 +190,11 @@ func start_life() -> void:
 		var cls := _start_class(StringName(str(e.get("class", ""))), StringName(str(e.get("perk", ""))))
 		if def_of(cls) == null:
 			continue
-		var h := add(cls, ORIGIN_PERK)
-		try_auto_assign(h, -1)
+		var from_character := str(e.get("source", "")).begins_with(CharacterSystem.SOURCE_PREFIX)
+		var h := add(cls, ORIGIN_CHARACTER if from_character else ORIGIN_PERK)
+		var start_m := Run.machines.instances[0].id if from_character and Run.machines != null \
+			and not Run.machines.instances.is_empty() else -1
+		try_auto_assign(h, start_m)
 	var carried := Meta.carried_helper
 	Meta.carried_helper = &""
 	if carried != &"" and effects.has_flag(&"helper_carryover") and can_add() and def_of(carried) != null:

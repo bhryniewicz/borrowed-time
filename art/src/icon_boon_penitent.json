@@ -1,0 +1,42 @@
+{
+ "id": "icon_boon_penitent",
+ "out": "assets/sprites/characters/icon_boon_penitent.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): bicz pokutny z różańcem – Pokuta tańsza · ROBOCZE",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "...VVV..................",
+   "..VFffV..VV.............",
+   "..VFffV.VBbVVV..........",
+   "..VFffV.VbbVBbV.........",
+   "..VFffV..VVVbbVVV.......",
+   "..VFffV.....VVVBbV......",
+   "..VFffV.......VbbV......",
+   "..VFffV........VVVV.....",
+   "..VFffV.........VBbV....",
+   "..VDDDV.........VbbV....",
+   "...VVFVV.........VVV....",
+   "....VFFFVV.......VBbV...",
+   ".....VFbFFVV.....VbbV...",
+   ".....VFVbVFFVV...VVV....",
+   ".....VFVVbVVFFVVVBbV....",
+   "......VFVbV.VVFFVbbV....",
+   "......VFVVbV..VVbVV.....",
+   "......VFV.VbV.VbbbV.....",
+   ".......VFV.VbV.VbV......",
+   ".......VFV..V..VbV......",
+   "........V.......V.......",
+   "........................"
+  ]
+ ]
+}

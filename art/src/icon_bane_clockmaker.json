@@ -1,0 +1,43 @@
+{
+ "id": "icon_bane_clockmaker",
+ "out": "assets/sprites/characters/icon_bane_clockmaker.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): kaptur Kata nad trzema kroplami krwi – utrzymanie Kata ×3 · ROBOCZE",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "r": "blood",
+  "b": "bone-shade",
+  "A": "panel",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   "...........VV...........",
+   "..........VaAV..........",
+   ".........VaaAAV.........",
+   ".........VaaAAV.........",
+   "........VaaaAAAV........",
+   ".......VaaaaAAAV........",
+   ".......VaaRVVRAAV.......",
+   "......VaaaVVVVAAAV......",
+   "......VaaaaaAAAAAV......",
+   ".....VaaaaaaAAAAAAV.....",
+   "....VaaaaaaaAAAAAAAV....",
+   ".....VVVVVVVVVVVVVV.....",
+   "....V......V......V.....",
+   "...VrV....VrV....VrV....",
+   "...VrV....VrV....VrV....",
+   "..VrrrV..VrrrV..VrrrV...",
+   ".VrrrrrVVrrrrrVVrrrrrV..",
+   ".VrbrrDVVrbrrDVVrbrrDV..",
+   ".VrrrrDVVrrrrDVVrrrrDV..",
+   ".VrrrrDVVrrrrDVVrrrrDV..",
+   "..VDDDV..VDDDV..VDDDV...",
+   "...VVV....VVV....VVV....",
+   "........................"
+  ]
+ ]
+}

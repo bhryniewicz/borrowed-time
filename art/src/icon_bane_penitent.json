@@ -1,0 +1,45 @@
+{
+ "id": "icon_bane_penitent",
+ "out": "assets/sprites/characters/icon_bane_penitent.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): tasak przekreślony scab – Wyroki droższe · ROBOCZE",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "..VV................VV..",
+   ".VDDV..............VDDV.",
+   "..VDDV............VDDV..",
+   "...VDDV..........VDDV...",
+   "....VDDV........VDDV....",
+   "....VVDDVVVVVVVVDDV.....",
+   "...VBBBDDBBBBBBDDV......",
+   "...VaaaaDDaaaaDDVVVVVV..",
+   "...VaavaaDDaaDDAFFFFFFV.",
+   "...VaaaaaaDDDDaAffffffV.",
+   "...VaaaaaaaDDaaADDDDDDV.",
+   "...VaaaaaaDDDDaAVVVVVV..",
+   "...VaaaaaDDaaDDAV.......",
+   "...VaaaaDDaaaaDDV.......",
+   "...VbbbDDbbbbbbDDV......",
+   "....VVDDVVVVVVVVDDV.....",
+   "....VDDV........VDDV....",
+   "...VDDV..........VDDV...",
+   "..VDDV............VDDV..",
+   ".VDDV..............VDDV.",
+   "..VV................VV..",
+   "........................"
+  ]
+ ]
+}

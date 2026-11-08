@@ -1,0 +1,43 @@
+{
+ "id": "theme_9p_pact_card_hover",
+ "out": "assets/theme/9p_pact_card_hover.png",
+ "note": "PactCard najechana (.card:hover): ramka blood 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKKKKKK........",
+   "KKKKKKKKKKKKKKKKKKKK........",
+   "KKKKrrrrrrrrrrrrKKKK........",
+   "KKKKrrrrrrrrrrrrKKKK........",
+   "KKKKrrrrrrrrrrrrKKKK........",
+   "KKKKrrrvvvvvvrrrKKKK........",
+   "KKKKrrrvvvvvvrrrKKKKKKKKKKKK",
+   "KKKKrrrvvvvvvrrrKKKKKKKKKKKK",
+   "KKKKrrrvvvvvvrrrKKKKKKKKKKKK",
+   "KKKKrrrvvvvvvrrrKKKKKKKKKKKK",
+   "KKKKrrrvvvvvvrrrKKKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKKKK",
+   "KKKKrrrrrrrrrrrrKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

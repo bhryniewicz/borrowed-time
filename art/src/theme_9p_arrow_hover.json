@@ -1,0 +1,39 @@
+{
+ "id": "theme_9p_arrow_hover",
+ "out": "assets/theme/9p_arrow_hover.png",
+ "note": "SelectArrow – najechanie: ramka blood 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKK......",
+   "KKKKrrrrrrrrrrKKKK......",
+   "KKKKrrrrrrrrrrKKKK......",
+   "KKKKrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrVVVVrrrKKKKKKKKKK",
+   "KKKKrrrVVVVrrrKKKKKKKKKK",
+   "KKKKrrrVVVVrrrKKKKKKKKKK",
+   "KKKKrrrVVVVrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrKKKKKKKKKK",
+   "KKKKrrrrrrrrrrKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

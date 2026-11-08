@@ -1,0 +1,25 @@
+# M11 · Q-212 · regresja P-072 na prawdziwych danych (D83: `key_chest.tres` cost.currency 0 – bez nadpisań w pamięci).
+# `adapt` = bot z Skrzynią Kluczy na początku `build_list` i `schematics.buy` (jak m11-adapt3 `adapt-free`); pary:
+# postać (adapt) vs Skazaniec (baza), seedy 1–8 i 9–16 (scratchpad pairs). Zwykłe boty Skrzyni nie dokupują – m11_macierz.
+nazwa: m11-adapt4-hazardzista
+hipoteza: "Na danych po D83 (schemat Skrzyni Kluczy 0 waluty) Rzeźnik i Pokutnik (bot, który ją dokupi) mieszczą się w ±10% Skazańca"
+kryterium: "|Δ par (adapt vs Skazaniec baza)| ≤ 0,10 średnio po stylach, seedy 1–8 i 9–16; key_chest_buy_currency = 0"
+typ: ab
+warianty:
+  - {_etykieta: zycie1-baza}
+  - {_etykieta: zycie1-adapt, bot.build_list: ["key_chest"], bot.schematics_patch: {buy: ["key_chest", "blood_jar", "coil_of_fate", "clock_collar"]}}
+  - {_etykieta: d7-baza, _meta: konto-srednie, hourglass.start_sand: 400}
+  - {_etykieta: d7-adapt, _meta: konto-srednie, hourglass.start_sand: 400, bot.build_list: ["key_chest"], bot.schematics_patch: {buy: ["key_chest", "blood_jar", "coil_of_fate", "clock_collar"]}}
+postacie: [condemned, butcher, penitent]
+boty: [hazardzista]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, key_chest_buy_currency, first_blood_s, first_souls_s, blood_zero_life, first_schematic_buy_id, machines_built_by_def, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

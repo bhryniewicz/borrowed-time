@@ -1,0 +1,43 @@
+{
+ "id": "pact_seal_pact_of_the_flock",
+ "out": "assets/sprites/ui/pact_seal_pact_of_the_flock.png",
+ "note": "M11 · pieczęć Paktu Trzody – kaptur z aureolą grace (łaska: pomocnicy), 24×24 ×3 (PactCard 72×72) · ROBOCZE",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "r": "blood",
+  "B": "bone",
+  "G": "grace",
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...........K............",
+   ".........KKDK...........",
+   "........KDDDDK...KK.....",
+   "...KKKKKDDDDDDKKKDDK....",
+   "..KDDDDDDDDrrDDDDDDK....",
+   "..KDDDDDDrrrrrrDDDDDK...",
+   "...KDDDrrrrrrrrrrDDDK...",
+   "...KDDrrrGGGGGGrrrDDDK..",
+   "..KDDDrrGrrrrrrGrrDDDDK.",
+   ".KDDDDrrrrBBBBrrrrDDDDDK",
+   "KDDDDDrrrrBVVBrrrrDDDDK.",
+   "KDDDDDrrrrBBBBrrrrDDDDK.",
+   ".KDDDDrrraaaaaarrrDDDK..",
+   "..KDDDrrraaaaaarrrDDDK..",
+   "...KDDrrraaaaaarrrDDDDK.",
+   "...KDDrrraaaaaarrrDDDDK.",
+   "..KDDDrrrrrrrrrrrrDDDDDK",
+   "..KDDDDrrrrrrrrrrDDDDKK.",
+   "...KKDDDDrrrrrrDDDDKK...",
+   ".....KKDDDDrrDDDDDK.....",
+   ".......KDDDDKKDDDDK.....",
+   ".......KDDDK..KKDK......",
+   "........KDK.....K.......",
+   ".........K.............."
+  ]
+ ]
+}

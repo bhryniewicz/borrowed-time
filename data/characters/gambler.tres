@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gambler"
+order = 4
+name_key = "CHAR_GAMBLER_NAME"
+motto_key = "CHAR_GAMBLER_MOTTO"
+style_key = "CHAR_GAMBLER_STYLE"
+locked_hint_key = "CHAR_GAMBLER_LOCKED_HINT"
+boon_key = "CHAR_GAMBLER_BOON"
+bane_key = "CHAR_GAMBLER_BANE"
+boon_args = {"pts": ["@boon.0.value", "int"]}
+bane_args = {"pct": ["@bane.0.value", "over_pct"]}
+start_machine = &"key_chest"
+boon = Array[Dictionary]([{"type": "stat_mod", "stat": "survivor_chance_add", "op": "add", "value": "characters.gambler_survivor_pts"}])
+bane = Array[Dictionary]([{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": "characters.gambler_sand_rate"}])
+unlock = {"mode": "any", "goals": [{"kind": "lives_played", "target": "characters.unlock.gambler_lives"}, {"kind": "best_life_s", "target": "characters.unlock.gambler_best_life_s"}]}
+portrait_id = &"char_gambler"
+silhouette_id = &"char_gambler_locked"
+background_id = &"bg_char_gambler"
+thumb_id = &"thumb_char_gambler"
+boon_icon = &"icon_boon_gambler"
+bane_icon = &"icon_bane_gambler"
+note = "H2, H3 · plus: +characters.gambler_survivor_pts pkt szansy Ocalonego (pkt, nie mnożnik; cap 0,90 bez zmian), minus: Klepsydra ×characters.gambler_sand_rate (przyspiesza – D151 bezpieczne) · odblokowanie characters.unlock.gambler_lives LUB gambler_best_life_s (any) · styl: hazard/Próby · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

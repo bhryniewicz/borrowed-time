@@ -84,7 +84,8 @@ func dispose() -> void:
 	_connections.clear()
 
 
-## Start zycia (Run.start_floor, przed budowa Maszyny startowej): kupiona tylko Maszyna startowa (S1);
+## Start zycia (Run.start_floor, przed budowa Maszyny startowej): kupiona tylko Maszyna startowa postaci (S1;
+## M11 §7 p. 3, Q-211: CharacterSystem.start_machine(Run.character), brak – machines.start_machine);
 ## Remembered Drawing (efekt schematic_goal_met) – cel tier II rodziny spelniony; Torn Corner (stat
 ## schematic_goal_tier2_progress_add) – licznik rodziny z Meta.last_life_top_family; pierwsza oferta za offer_first_s.
 func start_life() -> void:
@@ -99,7 +100,7 @@ func start_life() -> void:
 	picked = []
 	rerolls = 0
 	_reset_progress()
-	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
+	var start_id := start_machine_id()
 	if def_of(start_id) != null:
 		_grant(start_id, SOURCE_START, {}, [])
 	for g: Dictionary in effects.schematic_goals:
@@ -117,12 +118,18 @@ func start_life() -> void:
 	next_offer_tick = DB.balance.s_to_ticks(float(DB.balance.get_value("schematics.offer_first_s", 0.0)))
 
 
-## Rodzina wybrana dla perka z wyborem (Meta.perk_choices); brak wyboru = rodzina Maszyny startowej (M5 §7 ROBOCZE).
+## Maszyna (i schemat) startowa biezacej postaci (Run.character; Q-211).
+static func start_machine_id() -> StringName:
+	return CharacterSystem.start_machine(Run.character)
+
+
+## Rodzina wybrana dla perka z wyborem (Meta.perk_choices); brak wyboru = rodzina Maszyny startowej postaci
+## (M5 §7 ROBOCZE; M11 Q-211).
 static func perk_family_choice(perk: StringName) -> StringName:
 	var c := StringName(str(Meta.perk_choices.get(String(perk), "")))
 	if FAMILIES.has(c):
 		return c
-	var start := DB.machine(StringName(str(DB.balance.get_value("machines.start_machine", "")))) as MachineDef
+	var start := DB.machine(start_machine_id()) as MachineDef
 	return start.family if start != null else FAMILIES[0]
 
 
@@ -590,6 +597,7 @@ func node_json(d: SchematicDef) -> Dictionary:
 		"state": String(state(d.id)), "legendary": d.legendary,
 		"known": d.machine_id != &"" and Meta.machines_known.has(d.machine_id),
 		"offered": String(goal_override.get(d.id, "")) == String(SOURCE_OFFER),
+		"start": String(bought_source.get(d.id, "")) == String(SOURCE_START),
 		"goal": goal_info(d), "price": price(d.id), "can_buy": bool(can["ok"]), "why": String(can["why"]),
 		"built": built, "requires": d.requires.map(func(r: StringName) -> String: return String(r)),
 		"requires_any": d.requires_any, "pos": [d.pos.x, d.pos.y], "silhouette_id": String(d.silhouette_id),

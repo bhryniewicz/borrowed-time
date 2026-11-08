@@ -1,0 +1,42 @@
+{
+ "id": "icon_bane_gambler",
+ "out": "assets/sprites/characters/icon_bane_gambler.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): klepsydra z szybkim strumieniem – piasek szybciej · ROBOCZE",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   ".....VVVVVVVVVVVVVV.....",
+   "....VFFFFFFFFFFFFFFV....",
+   "....VffffffffffffffV....",
+   ".....VaFFFFFFFFFFAV.....",
+   "......VaFFFFFFFFAV......",
+   ".......VaFFFFFFAV...VVV.",
+   "........VaFFFFAV...VbbbV",
+   "........VaAbbAAV....VVV.",
+   ".........VabbAV.........",
+   "..........VbbV.......VVV",
+   "..........VbbV......Vbbb",
+   "..........VbbV.......VVV",
+   "..........VbbV..........",
+   ".........VabbAV.....VVV.",
+   "........VaFbbFAV...VbbbV",
+   "........VaFFFFAV....VVV.",
+   ".......VaFFFFFFAV.......",
+   "......VaFFFFFFFFAV......",
+   ".....VaFFFFFFFFFFAV.....",
+   "....VffffffffffffffV....",
+   "....VffffffffffffffV....",
+   ".....VVVVVVVVVVVVVV.....",
+   "........................"
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "theme_9p_plinth",
+ "out": "assets/theme/9p_plinth.png",
+ "note": "Podest postaci (.bt-chp__plinth): panel, blik ash-light 4, ink 4, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKKKKKK......",
+   "KKKKaaaaaaaaaaaaKKKK......",
+   "KKKKaaaaaaaaaaaaKKKK......",
+   "KKKKaaaaaaaaaaaaKKKKKKKKKK",
+   "KKKKaaaaaaaaaaaaKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAAAAAKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

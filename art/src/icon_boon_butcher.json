@@ -1,0 +1,45 @@
+{
+ "id": "icon_boon_butcher",
+ "out": "assets/sprites/characters/icon_boon_butcher.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): tasak – Wyroki tańsze · ROBOCZE",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "....VVVVVVVVVVVV........",
+   "...VBBBBBBBBBBBBV.......",
+   "...VaaaaaaaaaaaAVVVVVV..",
+   "...VaavaaaaaaaaAFFFFFFV.",
+   "...VaaaaaaaaaaaAffffffV.",
+   "...VaaaaaaaaaaaADDDDDDV.",
+   "...VaaaaaaaaaaaAVVVVVV..",
+   "...VaaaaaaaaaaaAV.......",
+   "...VaaaaaaaaaaaAV.......",
+   "...VbbbbbbbbbbbbV.......",
+   "....VVVVVVVVVVVV........",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ ]
+}

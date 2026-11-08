@@ -185,6 +185,15 @@
       "note": "H2 · Pokutnik 0.85 / Rzeźnik 1.15 · ROBOCZE jw."
     },
     {
+      "id": "manual_action_time_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "M11 · D22 · od P-073 A (D83) nieużywany przez postacie (minus Zegarmistrza = helper_upkeep_mult_executioner) – zostaje jako dźwignia · czyta MachineSystem: czas pracy cyklu × ten stat, gdy ofiare polozyl gracz (placed_by player; pomocnik, krysztal – bez zmian). Polozenie jest logicznie natychmiastowe (machines.place_walk_s tylko UI), wiec 'reczne wejscie' = reczne pociagniecie (H2) · ROBOCZE"
+    },
+    {
       "id": "build_cost_mult_trial",
       "default": 1.0,
       "min": 0.7,
@@ -764,7 +773,7 @@
       "max": 3.0,
       "kind": "mult",
       "owner": "helper",
-      "note": "M9 · P-059 A (D83) · mnożnik utrzymania Kata (Krew co helpers.upkeep_every_s: helpers.executioner_upkeep_blood × mult, roundi) – Kajdany Głuchy Kat ×2 (przeróbka – Projektant); czyta HelperSystem.upkeep_amount (też snapshot helpers[].upkeep.amount) · ROBOCZE"
+      "note": "M9 · P-059 A (D83) · mnożnik utrzymania Kata (Krew co helpers.upkeep_every_s: helpers.executioner_upkeep_blood × mult, roundi) – Kajdany Głuchy Kat ×2 (przeróbka – Projektant), minus Zegarmistrza × characters.clockmaker_upkeep_mult 3,0 (P-073 A; razem z Kajdanami clamp do max 3,0); czyta HelperSystem.upkeep_amount (też snapshot helpers[].upkeep.amount) · ROBOCZE"
     },
     {
       "id": "helper_upkeep_mult_confessor",

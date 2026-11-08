@@ -1,0 +1,42 @@
+{
+ "id": "pact_seal_pact_of_hours_reduced",
+ "out": "assets/sprites/ui/pact_seal_pact_of_hours_reduced.png",
+ "note": "M11 · pieczęć Paktu Godzin – klepsydra – krew ograniczona (scab bez blood), 24×24 ×3 · ROBOCZE",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...........K............",
+   ".........KKDK...........",
+   "........KDDDDK...KK.....",
+   "...KKKKKDDDDDDKKKDDK....",
+   "..KDDDDDDDDVVDDDDDDK....",
+   "..KDDDDDDVVDDVVDDDDDK...",
+   "...KDDDVVDDDDDDVVDDDK...",
+   "...KDDVDDBBBBBBDDVDDDK..",
+   "..KDDDVDDDFFFFDDDVDDDDK.",
+   ".KDDDDVDDDFFFFDDDVDDDDDK",
+   "KDDDDDVDDDDffDDDDVDDDDK.",
+   "KDDDDDVDDDDffDDDDVDDDDK.",
+   ".KDDDDVDDDFFFFDDDVDDDK..",
+   "..KDDDVDDDFFFFDDDVDDDK..",
+   "...KDDVDDBBBBBBDDVDDDDK.",
+   "...KDDVDDDDDDDDDDVDDDDK.",
+   "..KDDDVDDDDDDDDDDVDDDDDK",
+   "..KDDDDVVDDDDDDVVDDDDKK.",
+   "...KKDDDDVVDDVVDDDDKK...",
+   ".....KKDDDDVVDDDDDK.....",
+   ".......KDDDDKKDDDDK.....",
+   ".......KDDDK..KKDK......",
+   "........KDK.....K.......",
+   ".........K.............."
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "icon_bane_clockmaker_reduced",
+ "out": "assets/sprites/characters/icon_bane_clockmaker_reduced.png",
+ "note": "M11 · ikona minusa 24×24 ×2 – krew ograniczona: kaptur Kata nad trzema żetonami flesh-dark (bez krwi) · ROBOCZE",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "........................",
+   "...........VV...........",
+   "..........VaAV..........",
+   ".........VaaAAV.........",
+   ".........VaaAAV.........",
+   "........VaaaAAAV........",
+   ".......VaaaaAAAV........",
+   ".......VaaRVVRAAV.......",
+   "......VaaaVVVVAAAV......",
+   "......VaaaaaAAAAAV......",
+   ".....VaaaaaaAAAAAAV.....",
+   "....VaaaaaaaAAAAAAAV....",
+   ".....VVVVVVVVVVVVVV.....",
+   "........................",
+   "........................",
+   "...VVV....VVV....VVV....",
+   "..VFFFV..VFFFV..VFFFV...",
+   ".VFFfffVVFFfffVVFFfffV..",
+   ".VffvffVVffvffVVffvffV..",
+   ".VfffffVVfffffVVfffffV..",
+   "..VDDDV..VDDDV..VDDDV...",
+   "...VVV....VVV....VVV....",
+   "........................",
+   "........................"
+  ]
+ ]
+}

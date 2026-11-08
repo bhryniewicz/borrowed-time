@@ -39,6 +39,7 @@ func _play(lives: int, base_seed: int) -> Array:
 	GameAPI.max_ticks = 24000
 	var out: Array = []
 	for i in lives:
+		bot.between_step()
 		var r := GameAPI.decide({"id": "begin_life", "params": {"seed": base_seed + i}})
 		assert_true(r["ok"], "begin_life miedzy zyciami")
 		var step := DB.balance.s_to_ticks(1.0)
@@ -48,6 +49,7 @@ func _play(lives: int, base_seed: int) -> Array:
 				bot.years_step()
 				bot.step()
 		var s := GameAPI.last_summary.duplicate(true)
+		bot.between_step()
 		s["perks_bought"] = bot.on_life_settled(s)
 		out.append(s)
 	return out
@@ -102,11 +104,12 @@ func test_determinism_three_lives() -> void:
 	EventBus.disable_log()
 	assert_eq(JSON.stringify(a), JSON.stringify(b))
 	assert_eq(JSON.stringify(Meta.to_dict()), meta_a)
-	# Pierwsza linia (akcja begin_life) ma naglowek t/sand/life poprzedniego zycia (innego w a i b) – poza porownaniem.
-	var la := FileAccess.get_file_as_string(LOG_A).split("\n", true, 1)
-	var lb := FileAccess.get_file_as_string(LOG_B).split("\n", true, 1)
-	assert_gt(la[1].length(), 0)
-	assert_eq(la[1], lb[1], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
+	# Dwie pierwsze linie (akcja begin_life, M11 character_selected) maja naglowek t/sand/life poprzedniego zycia
+	# (innego w a i b) – poza porownaniem.
+	var la := FileAccess.get_file_as_string(LOG_A).split("\n", true, 2)
+	var lb := FileAccess.get_file_as_string(LOG_B).split("\n", true, 2)
+	assert_gt(la[2].length(), 0)
+	assert_eq(la[2], lb[2], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
 	var lines := EventLog.read(LOG_A)
 	assert_eq(EventLog.count(lines, "life_settled"), 3)
 	assert_eq(EventLog.count(lines, "perk_carved"), Meta.perks_owned.size())

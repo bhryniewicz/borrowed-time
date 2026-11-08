@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import time
@@ -278,10 +279,13 @@ def build_runs(sc, mode, meta_dir=None):
                     "variant": label, "overrides": dict(dict(sc.get("nadpisania_stale") or {}), **ov),
                     "character": char, "bot": bot,
                     # M9 (Q-175): `krag` 0 (domyślnie) = Krąg z Meta.circle_unlocked (po wygranej – następny); n > 0 – jawny
-                    "seed": seed, "rep": rep, "lives": lives, "circle": int(sc.get("krag", 0)),
+                    "seed": seed, "rep": rep, "lives": lives, "circle": int(ov.get("_krag", sc.get("krag", 0))),  # M11: `_krag` w wariancie
                     "meta_label": m_label, "meta_path": m_path,
                     "max_ticks": sc.get("max_ticks"),
                     "allow_debug": bool(sc.get("pozwol_debug", False)),
+                    # M11: `pozwol_zablokowane` → --allow-locked (domyślnie: tak, gdy postać ≠ condemned – macierz postać × bot;
+                    # kampania odblokowań gra Skazańcem bez flagi, więc zablokowana postać = kod 2)
+                    "allow_locked": bool(sc.get("pozwol_zablokowane", char != "condemned")),
                     # M4: parametry botów strategii dla całego scenariusza (BT_BOT_PARAMS), bez wpływu na etykietę –
                     # np. `parametry_bota: {economy: {}}` = bot bez Lady (regresje M2–M3 izolują swoje systemy)
                     "bot_params": dict(sc.get("parametry_bota") or {}),
@@ -304,6 +308,8 @@ def run_one(r, godot, ev_dir):
            "--character=%s" % r["character"], "--circle=%d" % r["circle"]]
     if r.get("allow_debug"):
         cmd.append("--allow-debug")
+    if r.get("allow_locked"):
+        cmd.append("--allow-locked")
     if r.get("max_ticks"):
         cmd.append("--max-ticks=%d" % int(r["max_ticks"]))
     bot_params = dict(r.get("bot_params") or {})
@@ -366,7 +372,7 @@ def analyse(results, wanted, seed_alarm=True, by_life=False, known_rejects=None)
         srow["wall_s"] = round(res["wall_s"], 3)
         srow["events"] = len(events)
         for name, fn in metrics.SESSION_METRICS.items():
-            srow[name] = fn(events, res["summary"], info)
+            srow.update(metrics.expand(name, fn(events, res["summary"], info)))  # M11: słownikowe → `nazwa.klucz`
         sess_rows.append(srow)
         tag = run_tag(res)
         if res["exit_code"] != 0:
@@ -462,8 +468,9 @@ def analyse(results, wanted, seed_alarm=True, by_life=False, known_rejects=None)
         if by_life:
             g += " | sesja"
         aggs.setdefault(g, {})
-        for name in metrics.SESSION_METRICS:
-            aggs[g].setdefault(name, []).append(srow[name])
+        for col, v in srow.items():
+            if col.split(".", 1)[0] in metrics.SESSION_METRICS:
+                aggs[g].setdefault(col, []).append(v)
     agg_out = {g: {m: metrics.aggregate(v) for m, v in ms.items()} for g, ms in aggs.items()}
     return life_rows, sess_rows, alarms, notes, checks, agg_out
 
@@ -500,6 +507,53 @@ def _fit(xs, ys):
     return a, b, r2
 
 
+def character_deltas(sc, life_rows):
+    """M11 (H4): `delta_postaci: {metryka: life_length_s, odniesienie: condemned, prog: 0.10, zycie: n|null,
+    alarm: false}` – dla każdej grupy wariant × bot (× numer życia): mediana metryki postaci / odniesienia − 1 oraz
+    mediana ilorazów par (ten sam seed i życie – szum seedów ±30–60% się znosi). Poza progiem → uwaga „H4”
+    (z `alarm: true` – alarm). Wynik: wynik.json → `delta_postaci`."""
+    cfg = sc.get("delta_postaci")
+    if not cfg:
+        return {}, [], []
+    m = cfg.get("metryka", "life_length_s")
+    ref = cfg.get("odniesienie", "condemned")
+    thr = float(cfg.get("prog", 0.10))
+    life_f = cfg.get("zycie")
+    cells = {}
+    for r in life_rows:
+        if life_f is not None and int(r.get("life", 0)) != int(life_f):
+            continue
+        v = r.get(m)
+        if v is None:
+            continue
+        g = (r["variant"], r["bot"])
+        cells.setdefault(g, {}).setdefault(r["character"], {})[(r["seed"], int(r.get("life", 0)))] = float(v)
+    out, alarms, notes = {}, [], []
+    for (var, bot), chars in sorted(cells.items()):
+        base = chars.get(ref)
+        if not base:
+            continue
+        bmed = statistics.median(base.values())
+        row = {}
+        for c, vals in sorted(chars.items()):
+            pairs = [vals[k] / base[k] for k in vals if k in base and base[k] > 0]
+            med = statistics.median(vals.values())
+            pr = statistics.median(pairs) - 1.0 if pairs else None
+            d = {"median": round(med, 1), "ref_median": round(bmed, 1), "n": len(vals),
+                 "delta_median_pct": round(med / bmed - 1.0, 4) if bmed else None,
+                 "delta_pairs_pct": round(pr, 4) if pr is not None else None,
+                 "pairs_q1": round(statistics.quantiles(pairs, n=4, method="inclusive")[0] - 1.0, 4) if len(pairs) > 1 else None,
+                 "pairs_q3": round(statistics.quantiles(pairs, n=4, method="inclusive")[2] - 1.0, 4) if len(pairs) > 1 else None}
+            row[c] = d
+            if c != ref and pr is not None and abs(pr) > thr:
+                msg = "H4 %s | %s | %s: %s par %+.1f%% (mediany %s vs %s s, n %d) poza ±%d%%" % (
+                    var, bot, c, m, 100 * pr, metrics.fmt_num(round(med)), metrics.fmt_num(round(bmed)), len(pairs),
+                    round(100 * thr))
+                (alarms if cfg.get("alarm") else notes).append(msg)
+        out["%s | %s" % (var, bot)] = row
+    return out, alarms, notes
+
+
 def scenario_checks(sc, life_rows):
     """Kontrole ze scenariusza (sim/KATALOG.md): `kontrole` (zakres metryki na każde życie → alarm),
     `liniowosc` (metryka vs wartość nadpisania → alarm), `cele` (D7 – tylko uwaga)."""
@@ -507,6 +561,9 @@ def scenario_checks(sc, life_rows):
     def match(r, k):
         bots = k.get("bot")
         if bots is not None and r["bot"] not in (bots if isinstance(bots, list) else [bots]):
+            return False
+        chars = k.get("postac")  # M11: kontrola tylko dla postaci (id albo lista)
+        if chars is not None and r["character"] not in (chars if isinstance(chars, list) else [chars]):
             return False
         life = k.get("zycie")  # M3: kontrola tylko na danym numerze życia (int albo lista)
         if life is not None and int(r.get("life", 0)) not in (life if isinstance(life, list) else [life]):
@@ -747,12 +804,15 @@ def main(argv=None):
     rows_out = []
     if sc.get("wiersze"):
         for r in life_rows:
-            row = {k: r.get(k) for k in ("variant", "bot", "seed", "life")}
+            row = {k: r.get(k) for k in ("variant", "character", "bot", "seed", "life")}  # M11: + postać
             for m in sc["wiersze"]:
                 for col, v in r.items():
                     if col == m or col.startswith(m + "."):
                         row[col] = v
             rows_out.append(row)
+    deltas, d_alarms, d_notes = character_deltas(sc, life_rows)
+    alarms += d_alarms
+    notes += d_notes
     for r in life_rows:
         r.pop("_ov", None)
     if data_hashes() != hashes_before:
@@ -767,7 +827,7 @@ def main(argv=None):
              "dirty": fp["dirty"], "przebiegi": len(runs), "procesy": jobs,
              "czas_s": round(elapsed, 2), "seedy": sorted({r["seed"] for r in runs}),
              "wall_s_sesja": metrics.aggregate([r["wall_s"] for r in sess_rows]),  # wydajność bez sesje.csv
-             "agregaty": aggs, "sumy": sums, "wiersze": rows_out, "kontrole": checks, "kontrole_scenariusza": sc_info,
+             "agregaty": aggs, "sumy": sums, "wiersze": rows_out, "delta_postaci": deltas, "kontrole": checks, "kontrole_scenariusza": sc_info,
              "alarmy": alarms, "uwagi": notes,
              "werdykt": "PRZECHODZI" if not alarms else "ALARM"}
     with open(os.path.join(out_dir, "wynik.json"), "w", encoding="utf-8") as fh:
@@ -845,6 +905,17 @@ def render_summary(sc, w, wanted, prev_name, prev):
             "- Różne seedy → różne dzienniki (surowo): %d grup, duplikatów %d" % (k["seed_groups"], k["seed_raw_duplicates"]),
             "- Różne seedy → różny przebieg (bez pól `seed`): duplikatów %d" % k["seed_content_duplicates"]]
     out += ["- " + x for x in w.get("kontrole_scenariusza", [])]
+    if w.get("delta_postaci"):
+        cfg = sc.get("delta_postaci") or {}
+        out += ["", "## H4 – postać vs %s (%s, mediana par tego samego seeda; ±%d%%)" % (
+            cfg.get("odniesienie", "condemned"), cfg.get("metryka", "life_length_s"), round(100 * float(cfg.get("prog", 0.1)))), "",
+                "| wariant · bot | postać | mediana | odniesienie | Δ median | Δ par [Q1–Q3] | n |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        pct = lambda x: "–" if x is None else ("%+.1f%%" % (100 * x)).replace(".", ",")  # noqa: E731
+        for g, row in sorted(w["delta_postaci"].items()):
+            for c, d in sorted(row.items()):
+                out.append("| %s | %s | %s | %s | %s | %s [%s – %s] | %d |" % (
+                    g, c, metrics.fmt_num(d["median"]), metrics.fmt_num(d["ref_median"]), pct(d["delta_median_pct"]),
+                    pct(d["delta_pairs_pct"]), pct(d["pairs_q1"]), pct(d["pairs_q3"]), d["n"]))
     out += ["", "## Alarmy", ""]
     out += ["- " + x for x in w["alarmy"]] or ["- brak"]
     if w["uwagi"]:

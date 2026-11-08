@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_box_ink_void2",
+ "out": "assets/theme/9p_box_ink_void2.png",
+ "note": "Pasek postępu warunku (.bt-chgoal__meter): void-2, ink 3 (wypełnienie flesh – scena) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKvvKKK",
+   "KKKvvKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

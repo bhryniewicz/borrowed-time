@@ -1,0 +1,29 @@
+# M11 · Q-203 p. 2 · macierz 5 postaci × 5 botów (kamień §11.7: krwawy, duszny, pół na pół, hazardzista, automation)
+# × 8 seedów; życie 1 (konto nowe) i „życie D7” (konto-srednie + start 400 s, jak m10). `--allow-locked` (postać ≠
+# condemned). H4: Δ życia vs Skazaniec ±10% – mediana ilorazów par (ten sam seed). Bez Paktów (konto bez wyrytych).
+# Po D83 (P-072 Skrzynia 0 waluty, P-073 Zegarmistrz: utrzymanie Kata ×3 = 15 Krwi/30 s) – koszt minusa z `helper_upkeep`
+# Kata: exec_upkeep_amount/blood, exec_unpaid_n/share, unpaid_s; manual_mult = 1,0 u wszystkich.
+nazwa: m11-macierz
+hipoteza: "Każda postać mieści się w ±10% długości życia Skazańca u tego samego bota; każda ma styl, w którym jest najlepsza, żadna najlepsza we wszystkich"
+kryterium: "|delta_pairs_pct| ≤ 0,10 dla 4 postaci × 5 botów × 2 konta; per bot najlepsza postać różna; 0 odrzuceń"
+typ: macierz
+warianty:
+  - {_etykieta: zycie1}
+  - {_etykieta: d7, _meta: konto-srednie, hourglass.start_sand: 400}
+postacie: [condemned, butcher, penitent, gambler, clockmaker]
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, first_blood_s, first_souls_s, blood_zero_life, first_schematic_buy_s, first_schematic_buy_id, start_machine, character_effects_n, manual_mult, key_chest_buy_currency,
+          exec_upkeep_amount, exec_upkeep_n, exec_upkeep_blood, exec_unpaid_n, exec_unpaid_share, unpaid_s, upkeep_blood,
+          character_helpers_n, clockmaker_helper_share, family_built_n, machines_built_by_def, survivors_total, blood_total, souls_total,
+          upgrade_sand_spent_s, years_peak, scars_per_life, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s]
+delta_postaci: {metryka: life_length_s, odniesienie: condemned, prog: 0.10}
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

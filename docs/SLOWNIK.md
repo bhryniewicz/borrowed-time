@@ -260,7 +260,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 `envelope_bought(kind)`, `card_revealed(card)`, `card_played(card, target)`, `hand_full_discard(card)`, `fine_print_shown`, `fine_print_signed|refused`,
 `years_changed(years, peak)`, `unrest_changed(stage)`, `shackle_offered(cards[])`, `shackle_chosen(id)`, `demon_scene`, `game_won`,
 `scar_found(amount, source)`, `perk_carved(id)`, `scar_tree_reset`, `node_installed(id)`,
-`character_unlocked(id)`, `pact_chosen(id)`, `tutorial_shown(flag, key)`, `demon_speech(kind, key, args, ttl_s)`, `demon_speech_ended(kind, key, reason)` (zastępują `demon_said`).
+`character_unlocked`, `character_selected`, `pact_chosen` (payloady i pola: §22), `tutorial_shown(flag, key)`, `demon_speech(kind, key, args, ttl_s)`, `demon_speech_ended(kind, key, reason)` (zastępują `demon_said`).
 
 ## 10. GameAPI (interfejs decyzji – to samo dla gracza, pomocników i botów)
 
@@ -274,7 +274,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 `schematic_buy(id)`, `offer_pick(id)`, `offer_reroll()`,
 `envelope_buy(kind)`, `card_reveal(i)`, `card_pick(i)`, `envelope_take()`, `envelope_reroll()`, `fine_print_sign()`, `fine_print_refuse()`, `hand_play(card_id)`, `hand_discard(card_id)`,
 `shackle_choose(id)`, `last_chance()`,
-`node_install(node_id)`, `perk_carve(id)`, `scar_tree_reset()`, `pact_choose(id|null)` (Krąg V+, `null` = `NO PACT` – D13b), `character_select(id)`, `begin_life()`, `open_screen(name)`, `close_screen()`.
+`node_install(node_id)`, `perk_carve(id)`, `scar_tree_reset()`, `pact_choose {pact}` (`""` = `NO PACT` – D13b), `next_life`, `begin_life {character}`, `continue_unlock`, `play_as {character}` (M11, §22; dawne `character_select(id)` nie istnieje), `open_screen(name)`, `close_screen()`.
 
 ### 10.2 Aliasy typów efektów (Q-030; kanon = `data/effects_catalog.json`, mapa `perki/00` §5.1)
 
@@ -342,6 +342,8 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | `data/machine_tree/` (perki), źródło efektu `upgrade:` (kamień M10 §2, Q-187), stat `rings_add` (kamień M10) | `data/upgrade_nodes/` (D36), źródło `node:<id>`, `rings_start` (Q-190) |
 | Okup maks. −30%, 6 stopni Okupu (D145 pierwotne) | maks. −40%, 8 stopni (D151) |
 | „Lichwa (karta)” (`mechaniki/10`, SLOWNIK) | Zdzierstwo / PRICE GOUGE (karta `usury`); Lichwa / USURY zostaje tylko Kajdanami (Q-186) |
+| `key_box`, `glass_path` (kamień M11 §6), stat `start_helper` (kamień M11 §5), minus Zegarmistrza „ręczne akcje 20% wolniej” / `clockmaker_manual_action` | `key_chest`, `glass_walk`; efekt `start_with_helper {class}`; minus = `helper_upkeep_mult_executioner` ×3 (`characters.clockmaker_upkeep_mult`, D158) |
+| `character_select(id)` jako akcja `GameAPI` (§10 przed M11), `ScreenPactChoice` „tylko przy ≥ 2 Paktach” jako warunek pominięcia 0 Paktów (kamień M11 §2) | `begin_life {character}` / `play_as {character}`; ekran Paktu pomijany przy 0 i 1 wyrytym Pakcie (D13c) |
 
 ## 12. Kanon nazw statów (rozjazdy ujednolicone 29.10)
 
@@ -576,3 +578,25 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Boty / metryki M10 | `BotBase.DEFAULT_UPGRADES`, `upgrade_policy` (`nodes`, `branches`, `reserve_s`, `spend_pct`); w toku Q-199: `rings_gate`, `path_whole`; metryki `upgrade_*`, `dragnet_waves_n`, `kill_cap_final`, `lever7_bought`, `sand_net_rate_{60,180}s_active`, `ring_max_used`, `chute_full_n` | `sim/KATALOG.md` „Drzewko Maszyny” |
 | Dźwignie `--override` | `upgrade_tree.cost_base`, `cost_growth`, `keystone_requires`, `notable_cost`, `keystone_cost`, `price_mode`, `upgrade_nodes/<id>.value`, `chute.dragnet_wave_mult`, `counter.ransom_prices` | |
 | ROBOCZE M10 (D156) | `price_mult_all` nie podnosi cen węzłów; status węzłów `ready` | |
+
+## 22. Pojęcia i identyfikatory z M11 (kanon = kod + `mechaniki/API.md` §2.6, §3.z, §4.9 + `mechaniki/12_postacie.md`, `16_wybor_paktu.md`, `perki/postacie.md`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Postacie (PL / EN / id) | Skazaniec / THE CONDEMNED `condemned`; Rzeźnik / THE BUTCHER `butcher`; Pokutnik / THE PENITENT `penitent`; Hazardzista / THE GAMBLER `gambler`; Zegarmistrz / THE CLOCKMAKER `clockmaker` | `CharacterDef` (`data/characters/*.tres`, `_validate()`: niestartowa = dokładnie 1 `boon` i 1 `bane`), `CharacterSystem` (`RefCounted`, bez stanu); efekty ze źródłem `character:<id>`; liczby w `balance.json → characters.*` |
+| Maszyny startowe | Skazaniec, Hazardzista, Zegarmistrz `key_chest`; Rzeźnik `sand_cage`; Pokutnik `glass_walk` | schemat startowy = Maszyna postaci (D162); `CharacterSystem.start_machine(id)`, `SchematicSystem.start_machine_id()` |
+| Plusy / minusy (BOON / BANE) | Rzeźnik: Maszyny Wyroku −15% kosztu budowy / Pokuty +15%; Pokutnik: Pokuta −15% / Wyrok +15% (budowa sztuk, nie schematy); Hazardzista: plus `survivor_chance_add` (+pkt szansy na Ocalonego) / minus `sand_rate_mult` 1,05 (piasek szybciej); Zegarmistrz: Kat na start (`start_with_helper`) / `helper_upkeep_mult_executioner` ×3 (D158) | `balance.json → characters` (`butcher_verdict_cost`, `penitent_penance_cost`, `penitent_verdict_cost`, `clockmaker_upkeep_mult`, …); dokładne liczby: `perki/postacie.md` |
+| Stat | `helper_upkeep_mult_executioner` (owner `helper`, max 3,0 – razem z Kajdanami „Głuchy Kat” clamp 3); `manual_action_time_mult` (0,5–2,0, **nieużywany**, zawsze 1,0 – dźwignia po D158) | `stats.json`; stary minus ×1,2 wycofany |
+| Pomocnik z postaci | `HelperSystem.ORIGIN_CHARACTER` (`origin: character`) | Kat Zegarmistrza; `helper_added.origin = character` |
+| Odblokowanie | `unlock {mode: any|all, goals[]}`; rodzaje celów `lives_played`, `recruited_total`, `best_life_s`, `best_years`; `characters.unlock.*` (m.in. `penitent_lives` 6, `clockmaker_lives` 12) | `ANY ONE OF` przy `any` z 2 celami; „nawróceni” = `helper_recruited` (D161 c) |
+| Meta | `Meta.characters_unlocked`, `Meta.last_character`, `Meta.pact_circle`, `Meta.character_goals {recruited_total, lives_by_character}`, `Meta.best_life_s`, `Meta.active_pact` | Meta schemat 5 → 6 (migracja) |
+| Akcje `GameAPI` | `next_life` (BEGIN LIFE z przepływem: Pakt / wybór postaci / od razu życie), `begin_life {character}`, `continue_unlock`, `play_as {character}`, `pact_choose {pact}` (`""` = `NO PACT`) | stany `GameAPI.between_screen` ∈ `character_unlock`, `life_summary`, `scar_tree`, `pact_choice`, `character_select`; wybór postaci/Paktu tylko przez `decide` |
+| Zdarzenia | `character_unlocked {character, life, mode, goals, unlocked}`, `character_selected {character, source, locked}`, `pact_chosen {pact, circle, carved, auto}`; `life_started.character` / `.character_effects` / `.start_machine` / `.pacts`; `summary.character` | `machine_cycle_started.manual_mult` (zawsze 1,0) |
+| Snapshot | `snapshot.start_flow {selected, carved_pacts, circle, unlocks_pending}`, `snapshot.characters[]` (teksty, `boon_args`, `goals`, `mode`, `new`, `unlocked`, `order`, `portrait_id`, `silhouette_id`, `background_id`, `thumb_id`, `boon_icon`, `bane_icon`), `snapshot.run.schematics.nodes[].start` | `API.md` §4.9, §4.1 |
+| Ekrany | `character_select` (`ScreenCharacterSelect`), `character_unlock` (`ScreenCharacterUnlock`), `pact_choice` (`ScreenPactChoice`); komponenty `BoonCard` (BOON / BANE), `UnlockGoalRow`, `PactCard` | `scenes/screens/character_select/`, `character_unlock/`, `pact_choice/`; przepływ `FLOW_SCREENS` w `main.gd` |
+| Assety | `char_<id>`, `char_<id>_reduced`, `char_<id>_locked`, `bg_char_<id>`, `thumb_char_<id>(_locked)` (40×40 ×1), `icon_boon_<id>`, `icon_bane_<id>` (+ `icon_bane_clockmaker_reduced`), `pact_seal_<id>`, `icon_pact_seal_mark` | szkice: `sketch: true`, status `placeholder` (Q-207 – harness nie zna `sketch`) |
+| Animacje | `char_<id>_unlock_enter[_reduced]` ×5 (7 kl. · 12 fps, hit 6), `pact_seal_<id>_stamp[_reduced]` ×3 (6 kl. · 12 fps, hit 2) | hook `PactCard.play_stamp()`; `UiAssets.blood_variant` |
+| Teksty | `CHAR_<ID>_NAME/MOTTO/STYLE/BOON/BANE/LOCKED_HINT`, `PACT_SAY_PACT_OF_HOURS/_OF_FLESH/_OF_THE_FLOCK`, `PACT_SAY_NONE`, `UI_ANY_ONE_OF`, `GOAL_LIVES_FMT`, `FIRST_CHARACTER_SELECT` (tekst w pasku, bez demona), `PERK_PACT_*_GIVES/_PRICE` (Q-206 otwarte) | liczby w tekstach tylko przez `boon_args` / `bane_args` (F9) |
+| Boty / metryki M11 | runner `--character=<id> --allow-locked`, `--circle=n`; `params.pact` (`none`/`first`/`<id>`); `BotBase.between_step()`; `use_start_machine` w `bot_strategy.gd`; metryki `unlock_life_index`, `character_pick_share`, `clockmaker_helper_share`, `blood_zero_life`, `first_schematic_buy` | `params.character_patch` → M13 (Q-213, D165) |
+| Dźwignie `--override` | `characters.*` (`butcher_verdict_cost`, `penitent_penance_cost`, `penitent_verdict_cost`, `clockmaker_upkeep_mult`, `unlock.*`), `schematics.cost.tier1.currency` | |
+| ROBOCZE M11 | D157…D165 (Skrzynia 0, minus ×3, `any` 6/12, D161 b–j) | `balans/LOG.md` |

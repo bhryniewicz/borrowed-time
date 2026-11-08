@@ -1,0 +1,42 @@
+{
+ "id": "pact_seal_pact_of_hours",
+ "out": "assets/sprites/ui/pact_seal_pact_of_hours.png",
+ "note": "M11 · pieczęć Paktu Godzin – klepsydra, 24×24 ×3 (PactCard 72×72) · ROBOCZE",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "B": "bone",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "...........K............",
+   ".........KKDK...........",
+   "........KDDDDK...KK.....",
+   "...KKKKKDDDDDDKKKDDK....",
+   "..KDDDDDDDDrrDDDDDDK....",
+   "..KDDDDDDrrrrrrDDDDDK...",
+   "...KDDDrrrrrrrrrrDDDK...",
+   "...KDDrrrBBBBBBrrrDDDK..",
+   "..KDDDrrrrFFFFrrrrDDDDK.",
+   ".KDDDDrrrrFFFFrrrrDDDDDK",
+   "KDDDDDrrrrrffrrrrrDDDDK.",
+   "KDDDDDrrrrrffrrrrrDDDDK.",
+   ".KDDDDrrrrFFFFrrrrDDDK..",
+   "..KDDDrrrrFFFFrrrrDDDK..",
+   "...KDDrrrBBBBBBrrrDDDDK.",
+   "...KDDrrrrrrrrrrrrDDDDK.",
+   "..KDDDrrrrrrrrrrrrDDDDDK",
+   "..KDDDDrrrrrrrrrrDDDDKK.",
+   "...KKDDDDrrrrrrDDDDKK...",
+   ".....KKDDDDrrDDDDDK.....",
+   ".......KDDDDKKDDDDK.....",
+   ".......KDDDK..KKDK......",
+   "........KDK.....K.......",
+   ".........K.............."
+  ]
+ ]
+}

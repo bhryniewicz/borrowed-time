@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_box_scab",
+ "out": "assets/theme/9p_box_scab.png",
+ "note": "Znak minusa (.bt-chmod--bane .sg): scab, ink 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKDDKKK",
+   "KKKDDKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_box_ink_void",
+ "out": "assets/theme/9p_box_ink_void.png",
+ "note": "Plakietka gałęzi na karcie Paktu (.c-br): void, ink 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKVVKKK",
+   "KKKVVKKK",
+   "KKKKKKKK",
+   "KKKKKKKK",
+   "KKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "theme_9p_banner",
+ "out": "assets/theme/9p_banner.png",
+ "note": "UnlockBanner (.bt-chbanner): bone, ink 4, cień 8 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK........",
+   "KKKKKKKKKKKK........",
+   "KKKKKKKKKKKK........",
+   "KKKKKKKKKKKK........",
+   "KKKKBBBBKKKK........",
+   "KKKKBBBBKKKK........",
+   "KKKKBBBBKKKK........",
+   "KKKKBBBBKKKK........",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK",
+   "........KKKKKKKKKKKK"
+  ]
+ ]
+}

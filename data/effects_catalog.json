@@ -295,7 +295,7 @@
       "status": "implemented",
       "owner": "helper",
       "milestone": "M6",
-      "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd"
+      "note": "M6: Pact of the Flock (class choice – Meta.perk_choices[perk] przez choose_perk_option, inaczej helpers.flock_class_by_family wg Maszyny startowej · ROBOCZE), Zegarmistrz (M11 – class executioner, źródło character:clockmaker → origin character, przypisany do Maszyny startowej, D22b). Alias z kamienia M11: start_helper (jedna nazwa – start_with_helper; stat start_helper nie powstał, bo klasa to nie liczba). HelperSystem.start_life po Maszynie startowej, auto-assign · test_helper_system.gd, test_character_system.gd"
     },
     {
       "id": "schematic_goal_met",

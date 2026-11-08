@@ -413,6 +413,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m8())
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m10())
+	out.append_array(_validate_m11())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -1210,3 +1211,60 @@ func _upgrade_overridden() -> bool:
 		if str(path).begins_with("upgrade_tree."):
 			return true
 	return false
+
+
+## M11: postacie – dokladnie jedna startowa (= Meta.DEFAULT_CHARACTER), unikalne order, Maszyna startowa istnieje,
+## efekty z katalogu (staty znane, nie flagi/twarde limity), sciezki balance.json w efektach i celach istnieja,
+## klucze tekstow w strings.csv.
+func _validate_m11() -> Array[String]:
+	var out: Array[String] = []
+	var chars: Dictionary = defs.get(&"characters", {})
+	if chars.is_empty():
+		return out
+	var keys := _string_keys()
+	var catalog := {}
+	for e: Variant in effects:
+		if e is Dictionary:
+			catalog[str(e.get("id", ""))] = str(e.get("status", ""))
+	var stat_kinds := {}
+	for e: Variant in stats:
+		if e is Dictionary:
+			stat_kinds[str(e.get("id", ""))] = str(e.get("kind", ""))
+	var starters: Array[String] = []
+	var orders := {}
+	for id: StringName in chars:
+		var d := chars[id] as CharacterDef
+		var where := "characters/%s" % id
+		if d == null:
+			out.append("%s: nie jest CharacterDef" % where)
+			continue
+		if d.is_starter():
+			starters.append(String(id))
+		if orders.has(d.order):
+			out.append("%s: order %d jak %s" % [where, d.order, orders[d.order]])
+		orders[d.order] = String(id)
+		if d.start_machine != &"" and machine(d.start_machine) == null:
+			out.append("%s: start_machine '%s' – brak w data/machines/" % [where, d.start_machine])
+		for e in d.effects():
+			for msg in _validate_effect(e, catalog, stat_kinds):
+				out.append("%s: %s" % [where, msg])
+			for t in _effect_types(e):
+				if catalog.get(t, "") != "implemented":
+					out.append("%s: efekt '%s' nie jest implemented" % [where, t])
+			for k: String in EffectSystem.NUMERIC_KEYS:
+				var v: Variant = e.get(k, null)
+				if (v is String or v is StringName) and not balance.has_value(str(v)):
+					out.append("%s: brak %s w balance.json" % [where, v])
+		for g in d.goals():
+			var t2: Variant = g.get("target", null)
+			if (t2 is String or t2 is StringName) and not balance.has_value(str(t2)):
+				out.append("%s: cel – brak %s w balance.json" % [where, t2])
+		for field: StringName in [&"name_key", &"motto_key", &"style_key", &"locked_hint_key", &"boon_key", &"bane_key"]:
+			var key := str(d.get(field))
+			if key != "" and not keys.has(key):
+				out.append("%s: klucz '%s' nie istnieje w strings.csv" % [where, key])
+	if starters != [String(Meta.DEFAULT_CHARACTER)]:
+		out.append("characters: postac startowa (unlock {}) ma byc dokladnie '%s' (jest %s)" % [
+			Meta.DEFAULT_CHARACTER, starters])
+	return out
+

@@ -158,3 +158,25 @@ func test_v3_to_v4_adds_carried_helper() -> void:
 	var once := Meta.to_dict()
 	Meta.load_from_dict(once)
 	assert_eq(Meta.to_dict(), once, "round-trip z carried_helper")
+
+
+## M11: zapis schematu 5 (M9/M10) bez pol postaci – wczytuje sie jako Skazaniec, schemat 6 po zapisie.
+func test_v5_save_without_characters_loads_as_condemned() -> void:
+	var v5 := {"schema": 5, "scars": 33, "lives_played": 12, "perks_owned": ["pact_of_hours"],
+		"perks_paid": {"pact_of_hours": 30}, "active_pact": "pact_of_hours", "best_life_s": 410.0, "wins": 0,
+		"best_years": 21.0, "circle_unlocked": 5}
+	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "meta": v5, "rng": {}}))
+	f.close()
+	assert_true(Save.load_meta())
+	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])
+	assert_eq(Meta.last_character, &"condemned")
+	assert_eq(Meta.character_goals, {})
+	assert_eq(Meta.pact_circle, 0)
+	assert_eq(Meta.active_pact, &"pact_of_hours")
+	assert_almost_eq(Meta.best_years, 21.0, 0.001)
+	assert_true(Save.save_meta())
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_PATH))
+	assert_eq(int(d["meta"]["schema"]), 6)
+	assert_eq(d["meta"]["last_character"], "condemned")
+	assert_eq(int(d["meta"]["pact_circle"]), 0)

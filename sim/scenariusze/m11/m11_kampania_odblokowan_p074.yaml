@@ -1,0 +1,29 @@
+# P-074 · weryfikacja na seedach 11000–13000 (pomiar dzisiejszych progów: m11-kampania-odblokowan, 8000–10000):
+# Pokutnik ANY 5 rekrutacji / 6 żyć, Zegarmistrz ANY 25 Lat / 12 żyć (DB.override_def characters/<id>.unlock).
+# M11 · Q-203 p. 5 · kampania odblokowań od świeżego konta: Skazaniec (bez --allow-locked – zablokowana postać = kod 2),
+# 25 żyć, 5 botów, seedy kampanii co 1000 (seed życia = seed + numer życia). Kiedy pada każda postać:
+# Rzeźnik po 2 życiach, Hazardzista 4 życia LUB 8:00, Pokutnik 5 rekrutacji łącznie, Zegarmistrz 25 Lat w jednym życiu.
+# Alarmy (12_postacie §7): Pokutnik > 12 żyć, Zegarmistrz nigdy w 25 życiach. Polityka drzewka = ścieżka D145 (jak m10-kampania-dane-4).
+nazwa: m11-kampania-odblokowan-p074
+hipoteza: "Każda postać odblokowuje się w 25 życiach u każdego stylu; Pokutnik ≤ 12. życia, Zegarmistrz < 25"
+kryterium: "unlock_life_index.<postać> obecny we wszystkich sesjach; penitent ≤ 12; clockmaker ≤ 25"
+typ: kampania
+warianty:
+  - {_etykieta: odblokowania}
+  - {_etykieta: p074, "characters/penitent.unlock": {mode: any, goals: [{kind: recruited_total, target: 5}, {kind: lives_played, target: 6}]},
+     "characters/clockmaker.unlock": {mode: any, goals: [{kind: best_years, target: 25}, {kind: lives_played, target: 12}]}}
+postacie: [condemned]
+pozwol_zablokowane: false
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [11000, 12000, 13000]
+zycia_na_sesje: 25
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0} }
+metryki: [life_length_s, years_peak, recruits, unlocks_in_life, unlock_life_index, unlocked_final_n, lives_ok, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

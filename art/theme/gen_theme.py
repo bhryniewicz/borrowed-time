@@ -271,6 +271,47 @@ NINE = {
                   "Suma Haków KILLS GIVE +n% / +1 TROPHY (.rm-sum, .rm-drop): void, ink 3, blood 2, cień 3"),
     "bang": (boxed(8, 8, [("ink", 3)], "alarm", False), (3, 3, 3, 3), (0, 0),
              "Wykrzyknik specjalnego Trofeum (.rm-bang): alarm, ink 3, tekst void"),
+    # M11 – Postacie i wybór Paktu (bundle.css .bt-ch*, makiety ScreenCharacterSelect/Unlock/PactChoice)
+    "char_win": (boxed(28, 28, INK4 + [("panel", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
+                 "Okno postaci 1260×884 / panel planszy (.cs-win, .cu-panel): void-2, ink 4, panel 4, ink 4, cień 8"),
+    "char_side": (boxed(20, 20, INK4 + [("panel", 4)], "void-2", 8), (8, 8, 16, 16), (8, 8),
+                  "CharacterSidePanel 520×884 (.bt-chside): void-2, ink 4, panel 4, cień 8"),
+    "chip_scab": (boxed(10, 10, [("ink", 3), ("scab", 2)], "void", False), (5, 5, 5, 5), (0, 0),
+                  "Żeton górnego paska (.cs-chip, .pc-chip): void, ink 3, scab 2"),
+    "chip_panel": (boxed(10, 10, [("ink", 3), ("panel", 2)], "void", False), (5, 5, 5, 5), (0, 0),
+                   "Tag postaci / warunek / żeton neutralny (.bt-chtag, .bt-chgoal, .pc-chip.neutral): void, ink 3, panel 2"),
+    "slot_dark": (boxed(10, 10, [("ink", 3), ("panel", 2)], "void-2", False), (5, 5, 5, 5), (0, 0),
+                  "Pole ikony plusa/minusa, kwadrat warunku, miniatura (.bt-chmod__ic, .bt-chgoal__box, .bt-chthumb)"),
+    "thumb_on": (boxed(12, 12, [("ink", 3), ("blood", 3)], "panel", False), (6, 6, 6, 6), (0, 0),
+                 "Wybrana miniatura (.bt-chthumb--on): panel, ink 3, blood 3"),
+    "count": (boxed(12, 12, [("ink", 3), ("panel", 2)], "void", 4), (5, 5, 9, 9), (4, 4),
+              "Licznik CHARACTER n / 5 (.cs-count): void, ink 3, panel 2, cień 4"),
+    "badge_bone": (boxed(8, 8, [("ink", 3)], "bone", 4), (3, 3, 7, 7), (4, 4),
+                   "Plakietka NEW (.cs-new): bone, ink 3, cień 4"),
+    "box_bone": (boxed(8, 8, [("ink", 3)], "bone", False), (3, 3, 3, 3), (0, 0),
+                 "Kwadrat spełnionego warunku, znak plusa (.bt-chgoal__box--ok, .bt-chmod--boon .sg): bone, ink 3"),
+    "box_scab": (boxed(8, 8, [("ink", 3)], "scab", False), (3, 3, 3, 3), (0, 0),
+                 "Znak minusa (.bt-chmod--bane .sg): scab, ink 3"),
+    "box_ink_void2": (boxed(8, 8, [("ink", 3)], "void-2", False), (3, 3, 3, 3), (0, 0),
+                      "Pasek postępu warunku (.bt-chgoal__meter): void-2, ink 3 (wypełnienie flesh – scena)"),
+    "box_ink_void": (boxed(8, 8, [("ink", 3)], "void", False), (3, 3, 3, 3), (0, 0),
+                     "Plakietka gałęzi na karcie Paktu (.c-br): void, ink 3"),
+    "arrow": (boxed(18, 18, INK4 + [("panel", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
+              "SelectArrow 84×140 (.bt-charrow): void, ink 4, panel 3, cień 6"),
+    "arrow_hover": (boxed(18, 18, INK4 + [("blood", 3)], "void", True), (7, 7, 13, 13), (SH, SH),
+                    "SelectArrow – najechanie: ramka blood 3"),
+    "banner": (boxed(12, 12, INK4, "bone", 8), (4, 4, 12, 12), (8, 8),
+               "UnlockBanner (.bt-chbanner): bone, ink 4, cień 8"),
+    "plinth": (boxed(20, 20, INK4, "panel", True, ("ash-light", 4)), (4, 8, 10, 10), (SH, SH),
+               "Podest postaci (.bt-chp__plinth): panel, blik ash-light 4, ink 4, cień 6"),
+    "pact_card": (boxed(20, 20, INK4 + [("panel", 3)], "void-2", 8), (7, 7, 15, 15), (8, 8),
+                  "PactCard 480×600 (.card): void-2, ink 4, panel 3, cień 8"),
+    "pact_card_hover": (boxed(20, 20, INK4 + [("blood", 3)], "void-2", 8), (7, 7, 15, 15), (8, 8),
+                        "PactCard najechana (.card:hover): ramka blood 3"),
+    "pact_card_sel": (boxed(24, 24, INK4 + [("alarm", 3), ("scab", 3)], "void-2", 8), (10, 10, 18, 18), (8, 8),
+                      "PactCard wybrana (.card.sel): alarm 3 + scab 3 (kropkowana obwódka alarm – scena)"),
+    "keycap": (boxed(8, 8, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
+               "Klawisz podpowiedzi (.pc-keys kbd): void-2, ink 2"),
     "stripes_pause": (stripes(), (0, 0, 0, 0), (0, 0), "wzór pauzy 45° – TextureRect Tile"),
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
@@ -478,6 +519,30 @@ def write_theme() -> None:
     sbt("sb_trophy_card_on", "trophy_card_on", (15, 10, 15, 12))
     sbt("sb_sum_blood", "sum_blood", (17, 8, 17, 8))
     sbt("sb_bang", "bang", (5, 0, 5, 0))
+    # M11 – Postacie, wybór Paktu
+    sbt("sb_char_win", "char_win", (12, 12, 12, 12))
+    sbt("sb_char_side", "char_side", (8, 8, 8, 8))
+    sbt("sb_chip_scab", "chip_scab", (14, 6, 14, 6))
+    sbt("sb_chip_panel", "chip_panel", (10, 4, 10, 4))
+    sbt("sb_slot_dark", "slot_dark", (5, 5, 5, 5))
+    sbt("sb_thumb_on", "thumb_on", (3, 3, 3, 3))
+    sbt("sb_count", "count", (12, 6, 12, 6))
+    sbt("sb_badge_bone", "badge_bone", (12, 6, 12, 6))
+    sbt("sb_box_bone", "box_bone", (0, 0, 0, 0))
+    sbt("sb_box_scab", "box_scab", (0, 0, 0, 0))
+    sbt("sb_box_ink_void2", "box_ink_void2", (3, 3, 3, 3))
+    sbt("sb_box_ink_void", "box_ink_void", (10, 4, 10, 4))
+    sbt("sb_arrow", "arrow", (4, 4, 4, 4))
+    sbt("sb_arrow_hover", "arrow_hover", (4, 4, 4, 4))
+    sbt("sb_banner", "banner", (22, 12, 22, 12))
+    sbt("sb_plinth", "plinth", (0, 0, 0, 0))
+    sbt("sb_pact_card", "pact_card", (0, 0, 0, 0))
+    sbt("sb_pact_card_hover", "pact_card_hover", (0, 0, 0, 0))
+    sbt("sb_pact_card_sel", "pact_card_sel", (0, 0, 0, 0))
+    sbt("sb_pact_price", "score_scab", (16, 12, 16, 12))
+    sbt("sb_char_mod", "section_inset", (14, 12, 14, 12))
+    sbt("sb_goal_row", "chip_panel", (14, 14, 14, 14))
+    sbt("sb_keycap", "keycap", (6, 0, 6, 0))
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="ink", bw=4)
     sbflat("sb_empty")
@@ -661,6 +726,30 @@ def write_theme() -> None:
         'PanelTrophyCardOn/styles/panel = SubResource("sb_trophy_card_on")',
         'PanelSumBlood/base_type = &"PanelContainer"', 'PanelSumBlood/styles/panel = SubResource("sb_sum_blood")',
         'PanelBang/base_type = &"PanelContainer"', 'PanelBang/styles/panel = SubResource("sb_bang")',
+        # M11 – Postacie, wybór Paktu
+        'PanelCharWin/base_type = &"PanelContainer"', 'PanelCharWin/styles/panel = SubResource("sb_char_win")',
+        'PanelCharSide/base_type = &"PanelContainer"', 'PanelCharSide/styles/panel = SubResource("sb_char_side")',
+        'PanelChipScab/base_type = &"PanelContainer"', 'PanelChipScab/styles/panel = SubResource("sb_chip_scab")',
+        'PanelChipPanel/base_type = &"PanelContainer"', 'PanelChipPanel/styles/panel = SubResource("sb_chip_panel")',
+        'PanelSlotDark/base_type = &"PanelContainer"', 'PanelSlotDark/styles/panel = SubResource("sb_slot_dark")',
+        'PanelThumbOn/base_type = &"PanelContainer"', 'PanelThumbOn/styles/panel = SubResource("sb_thumb_on")',
+        'PanelCount/base_type = &"PanelContainer"', 'PanelCount/styles/panel = SubResource("sb_count")',
+        'PanelBadgeBone/base_type = &"PanelContainer"', 'PanelBadgeBone/styles/panel = SubResource("sb_badge_bone")',
+        'PanelBoxBone/base_type = &"PanelContainer"', 'PanelBoxBone/styles/panel = SubResource("sb_box_bone")',
+        'PanelBoxScab/base_type = &"PanelContainer"', 'PanelBoxScab/styles/panel = SubResource("sb_box_scab")',
+        'PanelMeterBox/base_type = &"PanelContainer"', 'PanelMeterBox/styles/panel = SubResource("sb_box_ink_void2")',
+        'PanelBranchTag/base_type = &"PanelContainer"', 'PanelBranchTag/styles/panel = SubResource("sb_box_ink_void")',
+        'PanelArrow/base_type = &"PanelContainer"', 'PanelArrow/styles/panel = SubResource("sb_arrow")',
+        'PanelArrowHover/base_type = &"PanelContainer"', 'PanelArrowHover/styles/panel = SubResource("sb_arrow_hover")',
+        'PanelBanner/base_type = &"PanelContainer"', 'PanelBanner/styles/panel = SubResource("sb_banner")',
+        'PanelPlinth/base_type = &"PanelContainer"', 'PanelPlinth/styles/panel = SubResource("sb_plinth")',
+        'PanelPactCard/base_type = &"PanelContainer"', 'PanelPactCard/styles/panel = SubResource("sb_pact_card")',
+        'PanelPactCardHover/base_type = &"PanelContainer"', 'PanelPactCardHover/styles/panel = SubResource("sb_pact_card_hover")',
+        'PanelPactCardSel/base_type = &"PanelContainer"', 'PanelPactCardSel/styles/panel = SubResource("sb_pact_card_sel")',
+        'PanelPactPrice/base_type = &"PanelContainer"', 'PanelPactPrice/styles/panel = SubResource("sb_pact_price")',
+        'PanelCharMod/base_type = &"PanelContainer"', 'PanelCharMod/styles/panel = SubResource("sb_char_mod")',
+        'PanelGoalRow/base_type = &"PanelContainer"', 'PanelGoalRow/styles/panel = SubResource("sb_goal_row")',
+        'PanelKeycap/base_type = &"PanelContainer"', 'PanelKeycap/styles/panel = SubResource("sb_keycap")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',

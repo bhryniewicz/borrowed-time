@@ -1,0 +1,24 @@
+# M11 · Q-203 p. 2 · bot dostosowany do postaci: Rzeźnik/Pokutnik nie mają darmowej Skrzyni Kluczy (H2), więc bot
+# dokłada key_chest NA POCZĄTEK `build_list` (08.11 v2: na końcu listy Pokutnik stał na Klatce bez schematu – 15 Krwi) (gracz, który zauważy brak Próby, kupi Skrzynię za 0:20). Porównanie par: postać
+# (wariant adapt) vs Skazaniec z bazowym profilem (wariant baza) – skrypt par w scratchpadzie (wiersze).
+nazwa: m11-adapt-krwawy
+hipoteza: "Z dokupioną Skrzynią Kluczy Rzeźnik i Pokutnik wracają do ±10% Skazańca"
+kryterium: "|Δ par (adapt vs Skazaniec baza)| ≤ 0,10"
+typ: ab
+warianty:
+  - {_etykieta: zycie1-baza}
+  - {_etykieta: zycie1-adapt, bot.build_list: ['key_chest', 'sand_cage']}
+  - {_etykieta: d7-baza, _meta: konto-srednie, hourglass.start_sand: 400}
+  - {_etykieta: d7-adapt, _meta: konto-srednie, hourglass.start_sand: 400, bot.build_list: ['key_chest', 'sand_cage']}
+postacie: [condemned, butcher, penitent]
+boty: [krwawy]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, machines_built_by_def, actions_rejected]
+wiersze: [life_length_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

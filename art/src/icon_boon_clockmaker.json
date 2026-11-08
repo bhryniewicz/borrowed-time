@@ -1,0 +1,44 @@
+{
+ "id": "icon_boon_clockmaker",
+ "out": "assets/sprites/characters/icon_boon_clockmaker.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): kaptur Kata nad Skrzynią Kluczy – Kat na start · ROBOCZE",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "a": "ash-light",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "A": "panel",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "...........VV...........",
+   "..........VaAV..........",
+   ".........VaaAV..........",
+   ".........VaaAAV.........",
+   "........VaaaAAAV........",
+   "........VVVVVVVV........",
+   ".......VaVRVVRVAV.......",
+   "......VaaVVVVVVAV.......",
+   "......VaaaaaAAAAAV......",
+   ".....VaaaaaaAAAAAAV.....",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "..VFFFFFFFFFFFFFFFFFFV..",
+   "..VffffffffffffffffffV..",
+   "..VffffffffffffffffffV..",
+   "..VDDDDDDDDbbDDDDDDDDV..",
+   "..VffffffffbbffffffffV..",
+   "..VffffffffVbffffffffV..",
+   "..VffffffffffffffffffV..",
+   "..VffffffffffffffffffV..",
+   "...VVVVVVVVVVVVVVVVVV...",
+   "........................",
+   "........................"
+  ]
+ ]
+}

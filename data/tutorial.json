@@ -618,6 +618,30 @@
       "match": {
         "kind": "keystone"
       }
+    },
+    {
+      "flag": "FIRST_CHARACTER_SELECT",
+      "key": "TUT_FIRST_CHARACTER_SELECT",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M11",
+      "target": "character_select",
+      "match": {
+        "id": "character_select"
+      },
+      "note": "M11 §10 · demona na ekranie wyboru nie ma – tekst w górnym pasku bez awatara (ROBOCZE)"
+    },
+    {
+      "flag": "pact_choice_first",
+      "key": "TUT_PACT_CHOICE_FIRST",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M11",
+      "target": "pact_choice",
+      "match": {
+        "id": "pact_choice"
+      },
+      "note": "mechaniki/16 §6 · Krąg V, raz na grę; demon na dolnym pasku ScreenPactChoice"
     }
   ]
 }

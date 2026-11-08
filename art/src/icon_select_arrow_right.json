@@ -1,0 +1,25 @@
+{
+ "id": "icon_select_arrow_right",
+ "out": "assets/sprites/ui/icon_select_arrow_right.png",
+ "note": "M11 · SelectArrow – grot w prawo 9×12 ×4",
+ "legend": {
+  ".": null,
+  "B": "bone"
+ },
+ "frames": [
+  [
+   "BB.......",
+   "BB.......",
+   "BBBB.....",
+   "BBBB.....",
+   "BBBBBB...",
+   "BBBBBB...",
+   "BBBBBB...",
+   "BBBBBB...",
+   "BBBB.....",
+   "BBBB.....",
+   "BB.......",
+   "BB......."
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_chip_scab",
+ "out": "assets/theme/9p_chip_scab.png",
+ "note": "Żeton górnego paska (.cs-chip, .pc-chip): void, ink 3, scab 2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKDDDDKKK",
+   "KKKDDDDKKK",
+   "KKKDDDDKKK",
+   "KKKDDDDKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

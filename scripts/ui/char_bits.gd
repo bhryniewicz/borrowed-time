@@ -1,0 +1,173 @@
+# Klocki ekranów M11 (wybór postaci, plansza odblokowania, wybór Paktu – spec docs/grafika/ekrany/character_select.md,
+# character_unlock.md, pact_choice.md): żetony górnego paska, klawisze podpowiedzi, kropka rodziny, dither ×3, tekst
+# celu odblokowania, nazwa z auto-zmniejszeniem. Tylko formatowanie danych ze snapshotu (`characters[]`, API §4.9) –
+# nic nie liczy (postęp = current / target z systemu).
+class_name CharBits
+extends RefCounted
+
+## Klucze tekstów celów (kind z CharacterSystem.progress) – teksty Mechanika (Q-202).
+const GOAL_KEYS := {
+	"lives_played": "GOAL_LIVES_FMT", "recruited_total": "GOAL_RECRUITED_FMT",
+	"best_life_s": "GOAL_SURVIVE_FMT", "best_years": "GOAL_YEARS_FMT",
+}
+
+
+## Postacie ze snapshotu w kolejności `order`.
+static func characters(snap: Dictionary) -> Array:
+	var out: Array = (snap.get("characters", []) as Array).duplicate()
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 0)) < int(b.get("order", 0)))
+	return out
+
+
+static func find(chars: Array, id: String) -> int:
+	for i in chars.size():
+		if str((chars[i] as Dictionary).get("id", "")) == id:
+			return i
+	return 0
+
+
+static func tr_key(key: String, args: Dictionary = {}) -> String:
+	if key == "":
+		return ""
+	var t := TranslationServer.translate(key)
+	return t.format(args) if not args.is_empty() else t
+
+
+## Wartość celu do tekstu: czas `m:ss`, reszta liczba całkowita.
+static func goal_value(kind: String, v: float) -> String:
+	if kind == "best_life_s":
+		var s := int(floor(v))
+		return "%d:%02d" % [s / 60, s % 60]
+	return str(int(floor(v)))
+
+
+## {kind_text, label, done, progress} wiersza `UnlockGoalRow`.
+static func goal_view(g: Dictionary) -> Dictionary:
+	var kind := str(g.get("kind", ""))
+	var cur := float(g.get("current", 0.0))
+	var target := float(g.get("target", 0.0))
+	var done := bool(g.get("met", false))
+	var key := str(GOAL_KEYS.get(kind, ""))
+	var label := tr_key(key, {"current": goal_value(kind, minf(cur, target)), "target": goal_value(kind, target)}) \
+		if key != "" else kind.to_upper()
+	return {
+		"kind_text": TranslationServer.translate("UI_AFTER_LIVES" if kind == "lives_played" else "UI_REQUIREMENT"),
+		"label": label, "done": done, "progress": clampf(cur / target, 0.0, 1.0) if target > 0.0 else 1.0,
+	}
+
+
+## Liczba rzymska Kręgu (zapis numeru – nie reguła).
+static func roman(n: int) -> String:
+	var vals := [10, 9, 5, 4, 1]
+	var syms := ["X", "IX", "V", "IV", "I"]
+	var out := ""
+	for i in vals.size():
+		while n >= vals[i]:
+			out += syms[i]
+			n -= vals[i]
+	return out
+
+
+## Żeton górnego paska (`.cs-chip` / `.pc-chip`): ikona + tekst Silkscreen 24; `scab` = ramka scab, inaczej panel.
+static func chip(text: String, icon_id: StringName = &"", icon_scale := 2, scab := true) -> PanelContainer:
+	var p := UiBits.panel(&"PanelChipScab" if scab else &"PanelChipPanel")
+	p.custom_minimum_size = Vector2(0, 48)
+	var row := UiBits.hbox(10)
+	if icon_id != &"":
+		row.add_child(UiBits.icon(icon_id, icon_scale))
+	row.add_child(UiBits.label(text, &"LabelTitle", Pal.BONE if scab else Pal.BONE_SHADE))
+	p.add_child(row)
+	return p
+
+
+## Podpowiedzi klawiszy: [[klawisze…], podpis] → rząd z klawiszami `PanelKeycap`.
+static func key_hints(items: Array, keycap_color := Pal.BONE_SHADE, text_color := Pal.FLESH_DARK) -> HBoxContainer:
+	var row := UiBits.hbox(18)
+	for it: Array in items:
+		var grp := UiBits.hbox(6)
+		for k: String in it[0]:
+			var kc := UiBits.panel(&"PanelKeycap")
+			kc.custom_minimum_size = Vector2(28, 28)
+			var l := UiBits.label(k, &"LabelLabel", keycap_color)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			kc.add_child(l)
+			grp.add_child(kc)
+		grp.add_child(UiBits.label(str(it[1]), &"LabelLabel", text_color))
+		row.add_child(grp)
+	return row
+
+
+## Kropka rodziny / gałęzi 12×12 z obrysem ink 2 (`.bt-famdot`, `.c-br i`).
+static func dot(color: Color, size := 12) -> Control:
+	var outer := ColorRect.new()
+	outer.color = Pal.INK
+	outer.custom_minimum_size = Vector2(size, size)
+	outer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outer.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var inner := ColorRect.new()
+	inner.color = color
+	inner.position = Vector2(2, 2)
+	inner.size = Vector2(size - 4, size - 4)
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outer.add_child(inner)
+	return outer
+
+
+## Dither przyciemniający (co drugi piksel gry `void`, ×3) na prostokącie – bez przezroczystości (zasada 3).
+static func dither(rect: Rect2) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = UiAssets.texture(&"theme_9p_checker")
+	t.stretch_mode = TextureRect.STRETCH_TILE
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.position = rect.position
+	t.size = rect.size / 3.0
+	t.scale = Vector2(3, 3)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+## Etykieta Silkscreen w rozmiarze `size` (wyjątki ekranów 40 / 96); gdy tekst nie mieści się w `max_w`, rozmiar
+## spada do `fallback` (PL: „ZEGARMISTRZ” w 96 px).
+static func big_label(text: String, size: int, color: Color, max_w := 0.0, fallback := 0) -> Label:
+	var l := UiBits.label(text, &"LabelPlaque", color)
+	var s := size
+	if max_w > 0.0 and fallback > 0:
+		var f := l.get_theme_font(&"font")
+		if f != null and f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > max_w:
+			s = fallback
+	l.add_theme_font_size_override(&"font_size", s)
+	l.uppercase = true
+	return l
+
+
+## Twardy cień tekstu (np. nazwa z cieniem `scab` 4 px).
+static func text_shadow(l: Label, color: Color, off: int) -> void:
+	l.add_theme_color_override(&"font_shadow_color", color)
+	l.add_theme_constant_override(&"shadow_offset_x", off)
+	l.add_theme_constant_override(&"shadow_offset_y", off)
+	l.add_theme_constant_override(&"shadow_outline_size", 0)
+
+
+## Akcja z available_actions o danym id i parametrze (np. begin_life {character}); {} gdy brak.
+static func action(id: StringName, key: String, value: String) -> Dictionary:
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == id and str((a.get("params", {}) as Dictionary).get(key, "")) == value:
+			return a
+	return {}
+
+
+## Kotwica kontenera o rozmiarze z treści: `anchor` (0 / 0.5 / 1 w osi) + przesunięcie; rośnie od kotwicy
+## (prawy/dolny brzeg – w lewo/w górę, środek – w obie strony).
+static func pin(c: Control, anchor: Vector2, offset: Vector2) -> void:
+	c.anchor_left = anchor.x
+	c.anchor_right = anchor.x
+	c.anchor_top = anchor.y
+	c.anchor_bottom = anchor.y
+	c.offset_left = offset.x
+	c.offset_right = offset.x
+	c.offset_top = offset.y
+	c.offset_bottom = offset.y
+	c.grow_horizontal = Control.GROW_DIRECTION_BEGIN if anchor.x >= 1.0 else (
+		Control.GROW_DIRECTION_BOTH if anchor.x > 0.0 else Control.GROW_DIRECTION_END)
+	c.grow_vertical = Control.GROW_DIRECTION_BEGIN if anchor.y >= 1.0 else (
+		Control.GROW_DIRECTION_BOTH if anchor.y > 0.0 else Control.GROW_DIRECTION_END)

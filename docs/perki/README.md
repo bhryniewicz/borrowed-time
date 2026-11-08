@@ -14,6 +14,7 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md`. Zasady i checklista:
 | `pomocnicy.md` | M6: perki Pomocników i Pact of the Flock (`implemented`), teksty pomocników i kwestii `TUT_FIRST_*`, tabela Alembiku i format tooltipu, Szczególni w Chórze (`CHOIR_SPECIAL_*`), One Stays 16 Blizn (P-037 A, było 38) |
 | `trofea_i_zsyp.md` | M7: 7 rodzajów Trofeów (teksty spalenia z `desc_args`), Haki vs Piec – hipoteza H-M7-1 dla Analityka, 5 Szczególnych (Trofeum / Chór), Tłum i Sito, przegląd perków Zsypu (Longer Queue, Open Door – nowe opisy), kwestie `TUT_FIRST_*` M7, P-042 (wariant latowy) |
 | `koperty_i_karty.md` | M8: 5 Kopert i 74 Karty Losu (D107 – kubełki Koperta × rzadkość × dobre/złe, 25 wariantów na istniejących typach, Lak D109), teksty `CARD_*`/`ENV_*` bez cyfr, ikony i żetony do narysowania, hipotezy dla Analityka |
+| `postacie.md` | M11: 5 postaci (motto, styl, plus/minus z liczbami z `balance.json → characters`, odblokowanie), teksty `CHAR_*`, ikony `icon_boon_*`/`icon_bane_*`, uzasadnienie H4 ±10%, kwestie demona `PACT_SAY_*` na `ScreenPactChoice` |
 
 ## Proces: najpierw `planned`, potem dane
 

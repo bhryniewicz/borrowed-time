@@ -1,0 +1,41 @@
+{
+ "id": "pact_seal_pact_of_flesh_reduced",
+ "out": "assets/sprites/ui/pact_seal_pact_of_flesh_reduced.png",
+ "note": "M11 · pieczęć Paktu Ciała – maska – krew ograniczona (scab bez blood), 24×24 ×3 · ROBOCZE",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "b": "bone-shade",
+  "K": "ink",
+  "D": "scab",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "...........K............",
+   ".........KKDK...........",
+   "........KDDDDK...KK.....",
+   "...KKKKKDDDDDDKKKDDK....",
+   "..KDDDDDDDDVVDDDDDDK....",
+   "..KDDDDDDVVDDVVDDDDDK...",
+   "...KDDDVVDDDDDDVVDDDK...",
+   "...KDDVDDBBBBBBDDVDDDK..",
+   "..KDDDVDBBBBBBBBDVDDDDK.",
+   ".KDDDDVDBBBBBBBBDVDDDDDK",
+   "KDDDDDVDBBVBBVBBDVDDDDK.",
+   "KDDDDDVDBBVBBVBBDVDDDDK.",
+   ".KDDDDVDBBBBBBBBDVDDDK..",
+   "..KDDDVDBBBVVBBBDVDDDK..",
+   "...KDDVDBBBBBBBBDVDDDDK.",
+   "...KDDVDDbbbbbbDDVDDDDK.",
+   "..KDDDVDDDDDDDDDDVDDDDDK",
+   "..KDDDDVVDDDDDDVVDDDDKK.",
+   "...KKDDDDVVDDVVDDDDKK...",
+   ".....KKDDDDVVDDDDDK.....",
+   ".......KDDDDKKDDDDK.....",
+   ".......KDDDK..KKDK......",
+   "........KDK.....K.......",
+   ".........K.............."
+  ]
+ ]
+}

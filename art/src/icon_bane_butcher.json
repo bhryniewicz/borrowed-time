@@ -1,0 +1,42 @@
+{
+ "id": "icon_bane_butcher",
+ "out": "assets/sprites/characters/icon_bane_butcher.png",
+ "note": "M11 · ikona karty plusa/minusa 24×24 ×2 (Q-205): waga z Duszą – Pokuta droższa · ROBOCZE",
+ "legend": {
+  ".": null,
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "A": "panel",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "........................",
+   "........................",
+   "...........VV...........",
+   "..........VbaV..........",
+   "..........VbaV..........",
+   "...VVV....VbaV..........",
+   "..VbbbVVVVVbaV..........",
+   "..VaaabbbbVbaV..........",
+   "...VfVaaaabbbbVVVV......",
+   "...VffVVVVaaaabbbbVVV...",
+   "..VfVfV...VbaVaaaabbbV..",
+   "..VfVVfV..VbaVVVVVaaaV..",
+   ".VfVVVfVV.VbaV...VbbbV..",
+   "VffffffffVVbaV..VbBbbbV.",
+   "VffffffffVVbaV..VbbbbbV.",
+   ".VVVVVVVV.VbaV..VbbbbbV.",
+   "..........VbaV.VVfbbbfVV",
+   "..........VbaVVfffffffff",
+   "........VVVbaVVfffffffff",
+   ".......VaaaaaaaaVVVVVVVV",
+   ".......VAAAAAAAAV.......",
+   "........VVVVVVVV........",
+   "........................",
+   "........................"
+  ]
+ ]
+}

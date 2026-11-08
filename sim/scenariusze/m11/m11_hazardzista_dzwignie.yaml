@@ -1,0 +1,26 @@
+# M11 · Q-203 p. 2 · dźwignie Hazardzisty (postacie.md §3): plus characters.gambler_survivor_pts 5 → 10, minus characters.gambler_sand_rate 1,05 → 1,03 (dalej > 1 – kierunek bezpieczny D151). Jedna zmiana naraz.
+nazwa: m11-hazardzista-dzwignie
+hipoteza: "Hazardzista nie jest najlepszy w żadnym stylu (minus ×1,05 przeważa +5 pkt); mocniejszy plus albo słabszy minus daje mu styl (hazardzista ≥ Skazaniec) bez wyjścia poza ±10%"
+kryterium: "hazardzista: delta_pairs_pct ≥ 0; |delta| ≤ 0,10 u 5 botów × 2 konta"
+typ: ab
+warianty:
+  - {_etykieta: zycie1-baza}
+  - {_etykieta: zycie1-pts10, characters.gambler_survivor_pts: 10}
+  - {_etykieta: zycie1-rate1.03, characters.gambler_sand_rate: 1.03}
+  - {_etykieta: d7-baza, _meta: konto-srednie, hourglass.start_sand: 400}
+  - {_etykieta: d7-pts10, _meta: konto-srednie, hourglass.start_sand: 400, characters.gambler_survivor_pts: 10}
+  - {_etykieta: d7-rate1.03, _meta: konto-srednie, hourglass.start_sand: 400, characters.gambler_sand_rate: 1.03}
+postacie: [condemned, gambler]
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8]
+zycia_na_sesje: 1
+metryki: [life_length_s, start_machine, machines_built_by_def, family_built_n, manual_mult, manual_cycle_share, manual_extra_work_s, character_helpers_n, clockmaker_helper_share, survivors_total, blood_total, souls_total, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s]
+delta_postaci: {metryka: life_length_s, odniesienie: condemned, prog: 0.10}
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

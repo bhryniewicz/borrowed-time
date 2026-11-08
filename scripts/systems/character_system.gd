@@ -1,0 +1,220 @@
+# Postacie (M11 – H1–H4, D22, D22b): definicje z data/characters/, plus/minus przez EffectSystem (zrodlo
+# character:<id>, nakladane PRZED perkami i Paktami), Maszyna startowa, postep celow i odblokowania.
+# Stan wylacznie w Meta (characters_unlocked, character_goals, last_character, lives_played, best_life_s,
+# best_years) – system nie ma wlasnego stanu ani ticku (jak ScarTreeSystem). Odblokowanie TYLKO na rozliczeniu
+# zycia (settle – GameAPI._settle przed life_settled; cel spelniony w trakcie zycia niczego nie odblokowuje).
+# Zadnego `if character == ...` – postac rozni sie wylacznie danymi. Specyfikacja: mechaniki/12, API.md.
+class_name CharacterSystem
+extends RefCounted
+
+const SOURCE_PREFIX := "character:"
+const WHY_LOCKED: StringName = &"locked"
+const WHY_UNKNOWN: StringName = &"unknown_character"
+const MODE_ANY := "any"
+## Klucze Meta.character_goals: zrekrutowani Ocaleni lacznie (Pokutnik) i zycia per postac (plakietka NEW, metryki).
+const KEY_RECRUITED := "recruited_total"
+const KEY_LIVES_BY := "lives_by_character"
+const GOAL_LIVES := "lives_played"
+const GOAL_RECRUITED := "recruited_total"
+const GOAL_BEST_LIFE := "best_life_s"
+const GOAL_BEST_YEARS := "best_years"
+
+
+static func def_of(id: StringName) -> CharacterDef:
+	return DB.get_def(&"characters", id) as CharacterDef
+
+
+## Definicje po `order` (potem id) – kolejnosc ekranu wyboru i miniatur.
+static func all_defs() -> Array[CharacterDef]:
+	var out: Array[CharacterDef] = []
+	for r: Resource in DB.all(&"characters"):
+		if r is CharacterDef:
+			out.append(r as CharacterDef)
+	out.sort_custom(func(a: CharacterDef, b: CharacterDef) -> bool:
+		return a.order < b.order or (a.order == b.order and String(a.id) < String(b.id)))
+	return out
+
+
+## Odblokowana: w Meta.characters_unlocked albo startowa (unlock {}).
+static func is_unlocked(id: StringName) -> bool:
+	var def := def_of(id)
+	if def == null:
+		return false
+	return def.is_starter() or Meta.characters_unlocked.has(id)
+
+
+## {ok, why}: unknown_character / locked (allow_locked – symulacja --allow-locked).
+static func can_play(id: StringName, allow_locked: bool = false) -> Dictionary:
+	if def_of(id) == null:
+		return {"ok": false, "why": WHY_UNKNOWN}
+	if not allow_locked and not is_unlocked(id):
+		return {"ok": false, "why": WHY_LOCKED}
+	return {"ok": true, "why": &""}
+
+
+## Odblokowane postacie z definicja (kolejnosc ekranu).
+static func unlocked_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for d in all_defs():
+		if is_unlocked(d.id):
+			out.append(d.id)
+	return out
+
+
+## H1: ekran wyboru dopiero, gdy odblokowana jest wiecej niz jedna postac.
+static func select_needed() -> bool:
+	return unlocked_ids().size() > 1
+
+
+## Postac dla begin_life bez parametru: ostatnio wybrana (gdy grywalna), inaczej Skazaniec.
+static func default_character() -> StringName:
+	return Meta.last_character if is_unlocked(Meta.last_character) else Meta.DEFAULT_CHARACTER
+
+
+## Nakłada plus i minus postaci (efekty z katalogu, zrodlo character:<id>). Wolane w GameAPI.start_life po
+## EffectSystem.reset (Run.start), PRZED apply_life_start (perki, Pakty). Zwraca typy nalozonych efektow.
+static func apply(effects: EffectSystem, id: StringName) -> Array[String]:
+	var out: Array[String] = []
+	var def := def_of(id)
+	if def == null or effects == null:
+		return out
+	var source := StringName(SOURCE_PREFIX + String(id))
+	for e in def.effects():
+		if effects.apply_effect(e, source):
+			out.append(str(e.get("type", "")))
+	return out
+
+
+## Maszyna startowa postaci; brak definicji/Maszyny -> balance machines.start_machine (Skazaniec, H2).
+static func start_machine(id: StringName) -> StringName:
+	var def := def_of(id)
+	if def != null and def.start_machine != &"" and DB.machine(def.start_machine) != null:
+		return def.start_machine
+	return StringName(str(DB.balance.get_value("machines.start_machine", "")))
+
+
+## Cel warunku: liczba albo sciezka balance.json (characters.unlock.*).
+static func goal_target(g: Dictionary) -> float:
+	return DB.balance.resolve_num(g.get("target", 0), 0.0)
+
+
+## Biezacy stan licznika (Meta – postep laczny, nie przepada).
+static func goal_current(kind: String) -> float:
+	match kind:
+		GOAL_LIVES:
+			return float(Meta.lives_played)
+		GOAL_RECRUITED:
+			return float(Meta.character_goals.get(KEY_RECRUITED, 0))
+		GOAL_BEST_LIFE:
+			return Meta.best_life_s
+		GOAL_BEST_YEARS:
+			return Meta.best_years
+	return 0.0
+
+
+## Postep warunkow: [{kind, current, target, met}] (UI: UnlockGoalRow, plansza GOALS MET; boty, Analityk).
+static func progress(id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var def := def_of(id)
+	if def == null:
+		return out
+	for g in def.goals():
+		var kind := str(g.get("kind", ""))
+		var cur := goal_current(kind)
+		var target := goal_target(g)
+		out.append({"kind": kind, "current": cur, "target": target, "met": cur + ResolveSystem.EPS >= target})
+	return out
+
+
+## Warunki spelnione wg mode (any – ktorykolwiek, all – wszystkie). Startowa – zawsze.
+static func goals_met(id: StringName) -> bool:
+	var def := def_of(id)
+	if def == null:
+		return false
+	if def.is_starter():
+		return true
+	var rows := progress(id)
+	if rows.is_empty():
+		return false
+	var any := def.mode() == MODE_ANY
+	for r in rows:
+		if any and bool(r["met"]):
+			return true
+		if not any and not bool(r["met"]):
+			return false
+	return not any
+
+
+## Nowe odblokowania (kolejnosc ekranu): dopisuje do Meta.characters_unlocked, emituje character_unlocked.
+## Wolane TYLKO z settle (H3: na life_settled).
+static func check_unlocks() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for d in all_defs():
+		if d.is_starter() or Meta.characters_unlocked.has(d.id) or not goals_met(d.id):
+			continue
+		Meta.characters_unlocked.append(d.id)
+		out.append(d.id)
+		var goals: Array = []
+		for r in progress(d.id):
+			goals.append(r.duplicate())
+		EventBus.emit(&"character_unlocked", {
+			"character": String(d.id), "life": Meta.lives_played, "mode": d.mode(), "goals": goals,
+			"unlocked": Meta.characters_unlocked.size(),
+		})
+	return out
+
+
+## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s, best_years juz nowe):
+## licznik rekrutacji (summary.recruits – HelperSystem; najem nie liczy sie), zycia postaci, potem odblokowania.
+## Uzupelnia summary o unlocks i character_goals.
+static func settle(summary: Dictionary) -> Array[StringName]:
+	var goals := Meta.character_goals
+	goals[KEY_RECRUITED] = int(goals.get(KEY_RECRUITED, 0)) + int(summary.get("recruits", 0))
+	var by: Dictionary = goals.get(KEY_LIVES_BY, {}) if goals.get(KEY_LIVES_BY, {}) is Dictionary else {}
+	var ch := str(summary.get("character", String(Meta.DEFAULT_CHARACTER)))
+	by[ch] = int(by.get(ch, 0)) + 1
+	goals[KEY_LIVES_BY] = by
+	var unlocks := check_unlocks()
+	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
+	summary["character_goals"] = goals.duplicate(true)
+	return unlocks
+
+
+## Zycia rozegrane postacia (Meta.character_goals.lives_by_character).
+static func lives_as(id: StringName) -> int:
+	var by: Variant = Meta.character_goals.get(KEY_LIVES_BY, {})
+	return int((by as Dictionary).get(String(id), 0)) if by is Dictionary else 0
+
+
+static func _effects_json(list: Array[Dictionary]) -> Array:
+	var out: Array = []
+	for e in list:
+		out.append(EffectSystem.resolve_numbers(e))
+	return out
+
+
+## Dane postaci dla UI i botow (typy JSON): teksty, Maszyna startowa, plus/minus (liczby rozwiazane), warunki
+## z postepem, unlocked, new (odblokowana, jeszcze nie grana – plakietka NEW), art.
+static func character_json(def: CharacterDef) -> Dictionary:
+	var unlocked := is_unlocked(def.id)
+	return {
+		"id": String(def.id), "order": def.order, "unlocked": unlocked,
+		"new": unlocked and not def.is_starter() and lives_as(def.id) == 0, "lives": lives_as(def.id),
+		"starter": def.is_starter(), "name_key": def.name_key, "motto_key": def.motto_key, "style_key": def.style_key,
+		"locked_hint_key": def.locked_hint_key, "boon_key": def.boon_key, "bane_key": def.bane_key,
+		"boon_args": TextFmt.args(def.boon_args, def), "bane_args": TextFmt.args(def.bane_args, def),
+		"start_machine": String(start_machine(def.id)), "boon": _effects_json(def.boon), "bane": _effects_json(def.bane),
+		"mode": def.mode() if not def.is_starter() else "", "goals": progress(def.id),
+		"met": goals_met(def.id),
+		"portrait_id": String(def.portrait_id), "silhouette_id": String(def.silhouette_id),
+		"background_id": String(def.background_id), "thumb_id": String(def.thumb_id),
+		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
+	}
+
+
+## Wszystkie postacie (snapshot.characters).
+static func to_json() -> Array:
+	var out: Array = []
+	for d in all_defs():
+		out.append(character_json(d))
+	return out

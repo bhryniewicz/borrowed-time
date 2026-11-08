@@ -336,6 +336,14 @@ signal cycle_doubled(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal rings_changed(payload: Dictionary)
 
+# M11 – postacie, wybor Paktu (API.md §3.z)
+@warning_ignore("unused_signal")
+signal character_unlocked(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal character_selected(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal pact_chosen(payload: Dictionary)
+
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
 

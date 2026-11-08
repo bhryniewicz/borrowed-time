@@ -64,12 +64,16 @@ func test_pact_price_applied() -> void:
 
 
 func test_pact_inactive_from_circle_5() -> void:
+	# M11 D13c: jedyny wyryty Pakt na Kregu V wlacza sie sam (bez ekranu wyboru).
 	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 180.0, 0.0001, "Krag V bez aktywnego Paktu – ani efekt, ani cena")
+	assert_almost_eq(Hourglass.sand_s(), 120.0, 0.0001, "Krag V, 1 Pakt – dziala sam (D13c)")
 	GameAPI.end_life(&"test")
-	Meta.active_pact = &"pact_of_hours"
+	# NO PACT wybrany na tym Kregu (pact_choose "") – ani efekt, ani cena.
+	Meta.active_pact = &""
+	Meta.pact_circle = 5
 	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 120.0, 0.0001)
+	assert_almost_eq(Hourglass.sand_s(), 180.0, 0.0001, "Krag V, NO PACT – ani efekt, ani cena")
+	Meta.pact_circle = 0
 
 
 func test_event_hook_machine_built_adds_sand() -> void:

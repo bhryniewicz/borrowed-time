@@ -1,0 +1,29 @@
+# M11 · Q-203 p. 2 · P-072 (po Q-211): bot dostosowany do postaci – Skrzynia Kluczy (Próba, obie waluty) na początku
+# `build_list` i `schematics.buy`. `adapt` – schemat Skrzyni w cenie z danych (tier I, po połowie obu walut: Pokutnik
+# bez Krwi, Rzeźnik bez Dusz – nie kupią); `adapt-free` – propozycja P-072 A: schemat Skrzyni Kluczy za 0
+# (`schematics/key_chest.cost` w pamięci; Skazaniec/Hazardzista/Zegarmistrz mają go na starcie – bez zmian).
+# Pary: postać (wariant) vs Skazaniec w `baza` (pairs.py w scratchpadzie). Seedy 1–8 = pomiar, 9–16 = weryfikacja.
+nazwa: m11-adapt3-duszny
+hipoteza: "Z darmowym schematem Skrzyni Kluczy Rzeźnik i Pokutnik (bot, który ją dokupi) mieszczą się w ±10% Skazańca"
+kryterium: "|Δ par (adapt-free vs Skazaniec baza)| ≤ 0,10 na seedach 1–8 i 9–16"
+typ: ab
+warianty:
+  - {_etykieta: zycie1-baza}
+  - {_etykieta: zycie1-adapt, bot.build_list: ["key_chest", "glass_walk"], bot.schematics_patch: {buy: ["key_chest", "glass_walk", "needle_chair", "breath_chamber"]}}
+  - {_etykieta: zycie1-adapt-free, bot.build_list: ["key_chest", "glass_walk"], bot.schematics_patch: {buy: ["key_chest", "glass_walk", "needle_chair", "breath_chamber"]}, schematics/key_chest.cost: {currency: 0, other_pct: 0, sand_s: 0, scrap: 0, crystals: 0}}
+  - {_etykieta: d7-baza, _meta: konto-srednie, hourglass.start_sand: 400}
+  - {_etykieta: d7-adapt, _meta: konto-srednie, hourglass.start_sand: 400, bot.build_list: ["key_chest", "glass_walk"], bot.schematics_patch: {buy: ["key_chest", "glass_walk", "needle_chair", "breath_chamber"]}}
+  - {_etykieta: d7-adapt-free, _meta: konto-srednie, hourglass.start_sand: 400, bot.build_list: ["key_chest", "glass_walk"], bot.schematics_patch: {buy: ["key_chest", "glass_walk", "needle_chair", "breath_chamber"]}, schematics/key_chest.cost: {currency: 0, other_pct: 0, sand_s: 0, scrap: 0, crystals: 0}}
+postacie: [condemned, butcher, penitent]
+boty: [duszny]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+zycia_na_sesje: 1
+metryki: [life_length_s, first_blood_s, first_souls_s, blood_zero_life, first_schematic_buy_id, machines_built_by_def, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

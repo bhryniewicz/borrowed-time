@@ -3,6 +3,8 @@
 # Kontrakt akcji, zdarzen i snapshotu: docs/mechaniki/API.md.
 # Stany (M3): in_life (Run.is_alive) / between_lives (po rozliczeniu albo przed pierwszym zyciem). Miedzy zyciami
 # ekrany life_summary → (scar_tree) i akcje buy_perk, reset_tree, open/close_scar_tree, begin_life.
+# M11 (postacie, Pakt od Kregu V): po rozliczeniu [character_unlock × n] (continue_unlock / play_as) →
+# life_summary → (scar_tree) → next_life → [pact_choice] (pact_choose) → [character_select] → begin_life {character}.
 extends Node
 
 const REASON_NOT_AVAILABLE: StringName = &"not_available"
@@ -68,6 +70,14 @@ const WHY_NO_ALARM: StringName = &"no_alarm"
 ## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
 const KIND_UPGRADE: StringName = &"upgrade"
 const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
+## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci / Paktu.
+const SCREEN_CHARACTER_UNLOCK: StringName = &"character_unlock"
+const SCREEN_CHARACTER_SELECT: StringName = &"character_select"
+const SCREEN_PACT_CHOICE: StringName = &"pact_choice"
+const WHY_PACT_CHOICE: StringName = &"pact_choice"
+const WHY_NO_PACT_CHOICE: StringName = &"no_pact_choice"
+const WHY_SCREEN: StringName = &"wrong_screen"
+const FLOW_CELLAR: StringName = &"cellar"
 ## Krag III+ (drafting_no_pause): Stol kreslarski bez pauzy (C2).
 const SCREEN_DRAFTING_PAUSE_FIELD := "drafting_no_pause"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
@@ -79,8 +89,15 @@ var max_ticks: int = 0
 var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
-## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu).
+## Ekran miedzy zyciami: life_summary / scar_tree / "" (przed pierwszym zyciem albo w zyciu);
+## M11: character_unlock (kolejka pending_unlocks), pact_choice, character_select.
 var between_screen: StringName = &""
+## M11: postacie odblokowane w ostatnim rozliczeniu, ktorych plansze jeszcze czekaja (pierwsza = biezaca).
+var pending_unlocks: Array[StringName] = []
+## M11: true = begin_life {character} przyjmuje tez zablokowane postacie (symulacja --allow-locked).
+var allow_locked: bool = false
+## M11: > 0 = Krag kolejnych zyc ustalony z gory (runner --circle) – wybor Paktu liczony dla niego.
+var forced_circle: int = 0
 ## Ekrany z pauza otwarte przez _open_screen (pop_pause tylko dla nich – Krag III: Stol bez pauzy).
 var _paused_screens: Array[StringName] = []
 ## in_life / game_won (M9: koniec gry na ekranie, zycie jeszcze trwa) / between_lives (tylko odczyt).
@@ -110,15 +127,22 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	Hourglass.reset()
 	_paused_screens = []
 	var circle := int(opts.get("circle", 0))
+	var character := StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
+	if CharacterSystem.def_of(character) == null and not DB.all(&"characters").is_empty():
+		push_error("GameAPI.start_life: nieznana postac '%s' – Skazaniec" % character)
+		character = Meta.DEFAULT_CHARACTER
 	Run.start({
 		"seed": life_seed,
 		"life_index": Meta.lives_played + 1,
-		"character": opts.get("character", Meta.DEFAULT_CHARACTER),
+		"character": character,
 		"circle": circle if circle > 0 else Meta.circle_unlocked,
 		"demon_carry": carry,
 	})
 	last_summary = {}
 	between_screen = &""
+	pending_unlocks = []
+	# M11: kolejnosc efektow startu – postac (character:<id>) → perki → Pakty (12 §2.6, 16 §2.3).
+	var char_effects := CharacterSystem.apply(Run.effects, Run.character)
 	var perks: Array = []
 	for p in Run.effects.apply_life_start():
 		perks.append(String(p))
@@ -131,6 +155,9 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"tick_seconds": DB.balance.tick_seconds,
 		"start_sand_s": Hourglass.sand_s(),
 		"perks": perks,
+		"character_effects": char_effects,
+		"start_machine": String(CharacterSystem.start_machine(Run.character)),
+		"pacts": ScarTreeSystem.active_pacts(Run.circle).map(func(x: StringName) -> String: return String(x)),
 	})
 	Hourglass.announce()
 	Run.start_floor()
@@ -223,7 +250,12 @@ func available_actions() -> Array[Dictionary]:
 ## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
 ## wylaczone – tooltip). Akcje Drzewa nie wymagaja otwartego ekranu (boty go nie otwieraja).
 func _between_actions(out: Array[Dictionary]) -> void:
-	out.append(_action(&"begin_life", KIND_META, {}, {}, true, &"", "ACTION_BEGIN_LIFE"))
+	# M11: plansza odblokowania – tylko continue_unlock / play_as (kamien §7 p. 9).
+	_prune_unlocks()
+	if between_screen == SCREEN_CHARACTER_UNLOCK and not pending_unlocks.is_empty():
+		_unlock_actions(out)
+		return
+	_start_actions(out)
 	var tree_open := between_screen == SCREEN_SCAR_TREE
 	out.append(_action(&"open_scar_tree", KIND_SCREEN, {}, {}, not tree_open, WHY_SCREEN_OPEN if tree_open else &"",
 		"ACTION_OPEN_SCAR_TREE"))
@@ -242,6 +274,83 @@ func _between_actions(out: Array[Dictionary]) -> void:
 			bool(can["ok"]), can["why"], "ACTION_BUY_PERK")
 		a["preview"] = ScarTreeSystem.node_json(def)
 		out.append(a)
+
+
+## M11: kolejka plansz tylko z postaci nadal odblokowanych w Meta (Meta wczytana/wyzerowana po rozliczeniu –
+## np. --meta, testy); pusta przy ekranie planszy -> podsumowanie.
+func _prune_unlocks() -> void:
+	pending_unlocks = pending_unlocks.filter(func(c: StringName) -> bool: return Meta.characters_unlocked.has(c))
+	if between_screen == SCREEN_CHARACTER_UNLOCK and pending_unlocks.is_empty():
+		between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() else &""
+
+
+## M11: plansza odblokowania – continue_unlock i play_as {character} dla biezacej (pierwszej w kolejce).
+func _unlock_actions(out: Array[Dictionary]) -> void:
+	var cur := pending_unlocks[0]
+	var c := _action(&"continue_unlock", KIND_META, {}, {}, true, &"", "ACTION_CONTINUE_UNLOCK")
+	c["preview"] = {"character": String(cur), "left": pending_unlocks.size()}
+	out.append(c)
+	var p := _action(&"play_as", KIND_META, {"character": String(cur)}, {}, true, &"", "ACTION_PLAY_AS")
+	var d := CharacterSystem.def_of(cur)
+	p["preview"] = CharacterSystem.character_json(d) if d != null else {}
+	out.append(p)
+
+
+## M11: start zycia – next_life (BEGIN LIFE: ekran Paktu / wyboru postaci albo od razu zycie), pact_choose per
+## wyryty Pakt + NO PACT (pact ""), begin_life per postac (zablokowane – why locked; --allow-locked) i begin_life {}
+## (ostatnia postac). Przy oczekujacym wyborze Paktu begin_life stoi (why pact_choice).
+func _start_actions(out: Array[Dictionary]) -> void:
+	var circle := next_circle()
+	var pact_needed := ScarTreeSystem.pact_choice_needed(circle)
+	var nl := _action(&"next_life", KIND_META, {}, {}, true, &"", "ACTION_NEXT_LIFE")
+	nl["preview"] = start_flow_json()
+	out.append(nl)
+	if pact_needed:
+		for pid in ScarTreeSystem.carved_pacts():
+			var a := _action(&"pact_choose", KIND_META, {"pact": String(pid)}, {}, true, &"", "ACTION_PACT_CHOOSE")
+			var pd := ScarTreeSystem.def_of(pid)
+			a["preview"] = {"perk": String(pid), "effects": pd.effects.duplicate(true) if pd != null else [],
+				"price_effects": pd.price_effects.duplicate(true) if pd != null else [],
+				"name_key": pd.name_key if pd != null else "", "circle": circle}
+			out.append(a)
+	var none := _action(&"pact_choose", KIND_META, {"pact": ""}, {}, pact_needed,
+		&"" if pact_needed else WHY_NO_PACT_CHOICE, "ACTION_PACT_CHOOSE")
+	none["preview"] = {"perk": "", "circle": circle}
+	out.append(none)
+	var why_pact: StringName = WHY_PACT_CHOICE if pact_needed else &""
+	for d in CharacterSystem.all_defs():
+		var can := CharacterSystem.can_play(d.id, allow_locked)
+		var why: StringName = why_pact if bool(can["ok"]) else can["why"]
+		var b := _action(&"begin_life", KIND_META, {"character": String(d.id)}, {}, why == &"", why,
+			"ACTION_BEGIN_LIFE")
+		b["preview"] = {"character": String(d.id), "start_machine": String(CharacterSystem.start_machine(d.id)),
+			"unlocked": CharacterSystem.is_unlocked(d.id)}
+		out.append(b)
+	var g := _action(&"begin_life", KIND_META, {}, {}, not pact_needed, why_pact, "ACTION_BEGIN_LIFE")
+	g["preview"] = {"character": String(CharacterSystem.default_character())}
+	out.append(g)
+
+
+## Krag nastepnego zycia (begin_life bez circle = Meta.circle_unlocked – D133; runner --circle – forced_circle).
+func next_circle() -> int:
+	return forced_circle if forced_circle > 0 else maxi(1, Meta.circle_unlocked)
+
+
+## M11: przeplyw startu (UI routera, boty): {next: pact_choice | character_select | cellar, pact_choice,
+## character_select, selected, circle, carved_pacts, active_pacts, active_pact, unlocks_pending}.
+func start_flow_json() -> Dictionary:
+	var circle := next_circle()
+	var pact := ScarTreeSystem.pact_choice_needed(circle)
+	var sel := CharacterSystem.select_needed()
+	var nxt := SCREEN_PACT_CHOICE if pact else (SCREEN_CHARACTER_SELECT if sel else FLOW_CELLAR)
+	return {
+		"next": String(nxt), "pact_choice": pact, "character_select": sel,
+		"selected": String(CharacterSystem.default_character()), "circle": circle,
+		"carved_pacts": ScarTreeSystem.carved_pacts().map(func(x: StringName) -> String: return String(x)),
+		"active_pacts": ScarTreeSystem.active_pacts(circle).map(func(x: StringName) -> String: return String(x)),
+		"active_pact": String(Meta.active_pact),
+		"unlocks_pending": pending_unlocks.map(func(x: StringName) -> String: return String(x)),
+	}
 
 
 ## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna), place_victim (kazda
@@ -450,6 +559,9 @@ static func perk_options(def: PerkDef) -> Array[String]:
 func decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
+	if id == &"pact_choose" and params.has("pact") and params["pact"] == null:
+		params = params.duplicate()
+		params["pact"] = ""
 	var listed := _find_listed(id, params)
 	if listed.is_empty() or not bool(listed.get("enabled", false)):
 		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() else "unlisted"
@@ -482,11 +594,20 @@ func decide(action: Dictionary) -> Dictionary:
 			EventBus.emit(&"scars_changed", {"delta": n, "scars": Meta.scars, "source": "debug"})
 			result = {"scars": Meta.scars}
 		&"begin_life":
-			var opts := {}
-			for key: String in ["seed", "character", "circle"]:
-				if params.has(key):
-					opts[key] = params[key]
-			result = start_life(opts)
+			result = _begin_life(params)
+		&"next_life":
+			result = _next_life(params)
+		&"continue_unlock":
+			result = _pop_unlock()
+		&"play_as":
+			var who := StringName(str(listed["params"]["character"]))
+			Meta.last_character = who
+			Save.save_meta()
+			EventBus.emit(&"character_selected", {"character": String(who), "source": "play_as", "locked": false})
+			result = _pop_unlock()
+			result["character"] = String(who)
+		&"pact_choose":
+			result = _pact_choose(StringName(str(listed["params"]["pact"])))
 		&"open_scar_tree":
 			between_screen = SCREEN_SCAR_TREE
 			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SCAR_TREE), "machine": ""})
@@ -994,6 +1115,77 @@ func _upgrade_actions(out: Array[Dictionary]) -> void:
 		out.append(a)
 
 
+## M11: begin_life – postac z params (inaczej ostatnia grywalna), walidacja odblokowania (allow_locked – sim),
+## Meta.last_character (tylko odblokowana), character_selected, start_life. {ok: false, why} = odmowa.
+func _begin_life(params: Dictionary) -> Dictionary:
+	var who := StringName(str(params["character"])) if params.has("character") \
+		else CharacterSystem.default_character()
+	var can := CharacterSystem.can_play(who, allow_locked)
+	if not bool(can["ok"]):
+		return {"ok": false, "why_disabled": String(can["why"])}
+	var unlocked := CharacterSystem.is_unlocked(who)
+	if unlocked:
+		Meta.last_character = who
+	EventBus.emit(&"character_selected", {"character": String(who), "source": "begin_life", "locked": not unlocked})
+	var opts := {"character": who}
+	for key: String in ["seed", "circle"]:
+		if params.has(key):
+			opts[key] = params[key]
+	return start_life(opts)
+
+
+## M11: BEGIN LIFE – ekran Paktu (Krag V+, >= 2 wyryte, brak wyboru), potem wybor postaci (> 1 odblokowana),
+## inaczej od razu zycie ostatnia postacia (params seed/circle przechodza). Ekrany: screen_opened {id}.
+func _next_life(params: Dictionary) -> Dictionary:
+	var flow := start_flow_json()
+	if bool(flow["pact_choice"]):
+		return _open_between(SCREEN_PACT_CHOICE, &"pact_choice_first")
+	if bool(flow["character_select"]):
+		return _open_between(SCREEN_CHARACTER_SELECT, &"FIRST_CHARACTER_SELECT")
+	return _begin_life(params)
+
+
+## Ekran miedzy zyciami (pact_choice / character_select) -> screen_opened; kwestia samouczka raz na gre.
+func _open_between(id: StringName, tutorial_flag: StringName) -> Dictionary:
+	between_screen = id
+	EventBus.emit(&"screen_opened", {"id": String(id), "machine": ""})
+	return {"screen": String(id), "tutorial_key": TutorialSystem.trigger_meta(tutorial_flag),
+		"selected": String(CharacterSystem.default_character())}
+
+
+## M11 (D13, D13b): wybor Paktu na cala gre na Kregu – Meta.active_pact (&"" = NO PACT: zadne efekty i ceny),
+## Meta.pact_circle, zapis, pact_chosen. Z ekranu Paktu dalej: wybor postaci (> 1 odblokowana) albo bez ekranu.
+func _pact_choose(pact: StringName) -> Dictionary:
+	var circle := next_circle()
+	Meta.active_pact = pact
+	Meta.pact_circle = circle
+	Save.save_meta()
+	EventBus.emit(&"pact_chosen", {
+		"pact": String(pact), "circle": circle, "auto": false,
+		"carved": ScarTreeSystem.carved_pacts().map(func(x: StringName) -> String: return String(x)),
+	})
+	var res := {"pact": String(pact), "circle": circle, "screen": ""}
+	if between_screen == SCREEN_PACT_CHOICE:
+		EventBus.emit(&"screen_closed", {"id": String(SCREEN_PACT_CHOICE)})
+		between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() else &""
+		if CharacterSystem.select_needed():
+			res.merge(_open_between(SCREEN_CHARACTER_SELECT, &"FIRST_CHARACTER_SELECT"), true)
+	return res
+
+
+## M11: zamyka biezaca plansze odblokowania (screen_closed); nastepna w kolejce -> screen_opened, inaczej
+## podsumowanie zycia.
+func _pop_unlock() -> Dictionary:
+	var cur: StringName = pending_unlocks.pop_front()
+	EventBus.emit(&"screen_closed", {"id": String(SCREEN_CHARACTER_UNLOCK), "character": String(cur)})
+	if not pending_unlocks.is_empty():
+		EventBus.emit(&"screen_opened", {"id": String(SCREEN_CHARACTER_UNLOCK), "machine": "",
+			"character": String(pending_unlocks[0])})
+		return {"screen": String(SCREEN_CHARACTER_UNLOCK), "next": String(pending_unlocks[0])}
+	between_screen = SCREEN_LIFE_SUMMARY
+	return {"screen": String(SCREEN_LIFE_SUMMARY), "next": ""}
+
+
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
 
@@ -1010,6 +1202,7 @@ func snapshot() -> Dictionary:
 		"overlay": String(overlay()),
 		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(Run.circle),
 		"circle_rules": _circle_rules_json(),
+		"characters": CharacterSystem.to_json(), "start_flow": start_flow_json(),
 		"actions": _actions_json(),
 	}
 
@@ -1065,9 +1258,11 @@ func _settle() -> Dictionary:
 		summary = Run.life.settle(summary)
 	else:
 		Meta.lives_played += 1
+	# M11: cele postaci i odblokowania – wylacznie tutaj (H3: na life_settled); plansze przed podsumowaniem.
+	pending_unlocks = CharacterSystem.settle(summary)
 	Save.save_meta()
 	last_summary = summary
-	between_screen = SCREEN_LIFE_SUMMARY
+	between_screen = SCREEN_CHARACTER_UNLOCK if not pending_unlocks.is_empty() else SCREEN_LIFE_SUMMARY
 	EventBus.emit(&"life_settled", summary.duplicate(true))
 	EventBus.flush()
 	return summary
@@ -1139,6 +1334,9 @@ func _find_listed(id: StringName, params: Dictionary) -> Dictionary:
 		if a["id"] != id:
 			continue
 		var listed_params: Dictionary = a["params"]
+		# M11: begin_life {} (ostatnia postac) nie przyjmuje jawnej postaci – ta idzie tylko do wpisu tej postaci.
+		if id == &"begin_life" and params.has("character") and not listed_params.has("character"):
+			continue
 		var same := true
 		for key: Variant in listed_params:
 			if not params.has(key) or params[key] != listed_params[key]:

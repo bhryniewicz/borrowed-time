@@ -161,6 +161,16 @@ func _route_for(weight: String, st: Dictionary) -> Array:
 				out.append_array(["verdict", "penance"])
 		else:
 			out.append(String(fam))
+	# M11 (Q-203): darmowa Maszyna startowa postaci (Rzeźnik – Klatka, Pokutnik – Ścieżka) jako ostatnia rodzina trasy,
+	# gdy jej rodziny nie ma w trasie – bot nie zostawia darmowej Maszyny pustej. Skazaniec: start = Próba, która jest
+	# w każdej niepustej trasie profili → bez zmian. Pusta trasa (bot celowo nie kładzie) – bez zmian.
+	# `use_start_machine: false` w profilu – stare zachowanie (macierz „bot sztywny”).
+	if not out.is_empty() and bool(params.get("use_start_machine", true)):
+		for m: Variant in st.get("machines", []):
+			if m is Dictionary and bool(m.get("free", false)):
+				var f := String(m.get("family", ""))
+				if f != "" and not out.has(f):
+					out.append(f)
 	return out
 
 

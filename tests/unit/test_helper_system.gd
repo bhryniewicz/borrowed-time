@@ -212,6 +212,7 @@ func test_one_stays_carries() -> void:
 	GameAPI.start_life({"seed": 64})
 	_recruit("executioner")
 	var s := GameAPI.end_life(&"test")
+	preload("res://tests/fixtures/flow.gd").skip_unlocks()
 	assert_true(bool(s["carry_choice_needed"]))
 	assert_eq(s["carry_options"], ["executioner"])
 	assert_eq(Meta.carried_helper, &"executioner", "domyslnie najstarszy pomocnik")

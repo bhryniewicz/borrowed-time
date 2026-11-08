@@ -15,6 +15,7 @@ var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
 	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
+	"allow_locked": false,
 }
 
 
@@ -26,6 +27,9 @@ func run(args: PackedStringArray) -> int:
 	Save.enabled = false
 	GameAPI.sim_mode = true
 	GameAPI.max_ticks = int(_opts["max_ticks"])
+	# M11: --allow-locked – begin_life przyjmuje tez zablokowane postacie (macierz postac × bot).
+	GameAPI.allow_locked = bool(_opts["allow_locked"])
+	GameAPI.forced_circle = maxi(0, int(_opts["circle"]))
 	# Nadpisania tylko w pamieci (wym. 7): najpierw plik, potem --override, potem --override-def.
 	# Klucz z "/" ("machines/sand_cage.work_time_s") = definicja .tres (DB.override_def), inaczej balance (Q-019a).
 	if _opts["overrides_file"] != "":
@@ -84,6 +88,8 @@ func run(args: PackedStringArray) -> int:
 		"clamped": clamped,
 		"def_overrides": DB.def_overrides(),
 		"allow_debug": bool(_opts["allow_debug"]),
+		"allow_locked": bool(_opts["allow_locked"]),
+		"character": String(_opts["character"]),
 		"max_ticks": int(_opts["max_ticks"]),
 		"ticks_total": ticks_total,
 		"lives": lives,
@@ -110,6 +116,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 		var params := {"seed": base_seed + i, "character": _opts["character"]}
 		if int(_opts["circle"]) > 0:
 			params["circle"] = _opts["circle"]
+		# M11: wybor Paktu na Kregu V+ (pact_choose wg polityki bota) przed begin_life.
+		bot.between_step()
 		var started := GameAPI.decide({"id": "begin_life", "params": params})
 		if not bool(started.get("ok", false)):
 			printerr("headless_runner: begin_life odrzucone: %s" % started)
@@ -135,6 +143,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 			if Run.is_alive:
 				bot.upgrade_step()
 		var summary := GameAPI.last_summary.duplicate(true)
+		# M11: plansze odblokowania postaci (continue_unlock) przed zakupami na Drzewie Blizn.
+		bot.between_step()
 		summary["perks_bought"] = bot.on_life_settled(GameAPI.last_summary.duplicate(true))
 		summary["scars_left"] = Meta.scars
 		lives.append(summary)
@@ -157,6 +167,8 @@ func _parse_args(args: PackedStringArray) -> String:
 				_opts["verbose"] = true
 			"--allow-debug":
 				_opts["allow_debug"] = true
+			"--allow-locked":
+				_opts["allow_locked"] = true
 			"--seed", "--lives", "--bot-seed", "--circle", "--max-ticks":
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]

@@ -2,7 +2,7 @@
 # Tło `life_summary_bg` ×3 + HourglassRain; karta 1424×880 (`PanelCardSummary`): `LIFE n · ENDED` (+ `NEW BEST`),
 # `THE SAND RAN OUT` 64 `alarm`, czas `TIME SURVIVED m:ss`; lewa kolumna demon ×10 i kwestia (`summary.demon_key`),
 # środek „Where the scars came from” = gotowe wiersze `summary.scar_rows` + suma, prawa `+n` i saldo `SCARS a > b`
-# + 4 kafelki; stopka `SCAR TREE · n TO SPEND` (open_scar_tree) i `BEGIN LIFE n` (begin_life).
+# + 4 kafelki; stopka `SCAR TREE · n TO SPEND` (open_scar_tree) i `BEGIN LIFE n` (next_life – M11: Pakt/postać).
 # Dane tylko z payloadu `life_settled` (= GameAPI.last_summary) i Meta – nic nie liczy.
 # M7: na wejściu warstwa ParchmentBurn (Stół kreślarski płonie – `schematics_parchment_burn`), potem karta.
 class_name LifeSummaryScreen
@@ -349,7 +349,7 @@ func _foot() -> Control:
 	go.focus_mode = Control.FOCUS_NONE
 	go.custom_minimum_size = Vector2(0, 76)
 	go.text = tr("UI_BEGIN_LIFE_FMT").format({"n": Meta.lives_played + 1})
-	go.pressed.connect(func() -> void: GameAPI.decide({"id": "begin_life"}))
+	go.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))  # M11 (Q-202): Pakt / wybór postaci
 	row.add_child(go)
 	v.add_child(row)
 	return v

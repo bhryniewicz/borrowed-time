@@ -1,0 +1,24 @@
+{
+ "id": "theme_9p_slot_dark",
+ "out": "assets/theme/9p_slot_dark.png",
+ "note": "Pole ikony plusa/minusa, kwadrat warunku, miniatura (.bt-chmod__ic, .bt-chgoal__box, .bt-chthumb) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKAAAAKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

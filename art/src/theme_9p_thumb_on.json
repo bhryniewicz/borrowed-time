@@ -1,0 +1,26 @@
+{
+ "id": "theme_9p_thumb_on",
+ "out": "assets/theme/9p_thumb_on.png",
+ "note": "Wybrana miniatura (.bt-chthumb--on): panel, ink 3, blood 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "r": "blood",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKrrrrrrKKK",
+   "KKKrrrrrrKKK",
+   "KKKrrrrrrKKK",
+   "KKKrrrrrrKKK",
+   "KKKrrrrrrKKK",
+   "KKKrrrrrrKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK",
+   "KKKKKKKKKKKK"
+  ]
+ ]
+}

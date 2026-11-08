@@ -298,7 +298,9 @@ func idle_machines() -> Array[MachineInst]:
 ## Czas pracy w tickach: work_time_s × ofiara.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>
 ## × krysztal cycle_mult (M4: Kwarc w Wyroku 0.6). Szal (boost) nie zmienia liczby ticków – przyspiesza ich uplyw.
 ## v = null → Seria: max work_time_mult ofiar w Maszynie (M5).
-func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null) -> int:
+## M11 (D22): manual = ofiare polozyl gracz -> × manual_action_time_mult (od P-073 A zadna postac go nie zmienia –
+## stat i kod zostaja jako dzwignia; reczne pociagniecie, bo polozenie jest logicznie natychmiastowe).
+func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null, manual: bool = false) -> int:
 	var def := DB.machine(m.def_id) as MachineDef
 	var vm := 1.0
 	if v != null:
@@ -309,6 +311,8 @@ func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null) -> int:
 			vm = maxf(vm, x.work_time_mult)
 	var s := def.work_time_s * vm * effects.stat(&"machine_cycle_mult") \
 		* effects.stat(StringName("machine_cycle_mult_%s" % m.family)) * crystal_value(m, &"cycle_mult", 1.0)
+	if manual:
+		s *= effects.stat(&"manual_action_time_mult")
 	return maxi(1, DB.balance.s_to_ticks(s))
 
 
@@ -414,7 +418,7 @@ func _start_cycle(m: MachineInst) -> void:
 	var waited := m.series_wait_total_ticks - m.series_wait_left_ticks if m.state == OCCUPIED else 0
 	m.work_acc = 0.0
 	_set_state(m, OCCUPIED)
-	m.work_total_ticks = work_ticks(m)
+	m.work_total_ticks = work_ticks(m, null, m.placed_by == PLACED_BY_PLAYER)
 	m.work_left_ticks = m.work_total_ticks
 	m.series_wait_left_ticks = 0
 	_set_state(m, ACTIVE)
@@ -426,6 +430,7 @@ func _start_cycle(m: MachineInst) -> void:
 		"work_s": DB.balance.ticks_to_s(m.work_total_ticks), "placed_by": String(m.placed_by),
 		"series_size": m.series_size, "filled": ids.size(), "full": ids.size() >= m.series_size,
 		"waited_s": DB.balance.ticks_to_s(maxi(0, waited)),
+		"manual_mult": effects.stat(&"manual_action_time_mult") if m.placed_by == PLACED_BY_PLAYER else 1.0,
 	})
 
 

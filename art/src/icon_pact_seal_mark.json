@@ -1,0 +1,23 @@
+{
+ "id": "icon_pact_seal_mark",
+ "out": "assets/sprites/ui/icon_pact_seal_mark.png",
+ "note": "M11 · znak przycisku SEAL THE PACT 8×8 ×3",
+ "legend": {
+  ".": null,
+  "R": "alarm",
+  "B": "bone",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "........",
+   ".DDDDDD.",
+   ".DRRRRD.",
+   ".DRBBRD.",
+   ".DRBBRD.",
+   ".DRRRRD.",
+   ".DDDDDD.",
+   "........"
+  ]
+ ]
+}
