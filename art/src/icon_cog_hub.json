@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_hub",
+ "out": "assets/sprites/upgrade_tree/icon_cog_hub.png",
+ "note": "M10: ikona premii hub 16×16 – brak w machine-hd-icons.png (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...V.VFFFFV.V...",
+   "..VFVFbbbbFVFV..",
+   ".VFFFbVVVVbFFFV.",
+   "..VFbVVVVVVbFV..",
+   ".VFbVVBbbBVVbFV.",
+   "VFbV.VVBBVV.VbFV",
+   "VFbV..VbFV..VbFV",
+   "FFbV...VV...VbFF",
+   "FFbV..VbFV..VbFF",
+   "VFbV.VbFFbV.VbFV",
+   "VFbVVbFFFFbVVbFV",
+   ".VFbVVVVVVVVbFV.",
+   "..VFbV....VbFV..",
+   ".VFFFbVVVVbFFFV.",
+   "..VFVFffffFVFV..",
+   "...V.VFFFFV.V..."
+  ]
+ ]
+}

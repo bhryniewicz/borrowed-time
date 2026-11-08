@@ -94,8 +94,9 @@ func test_ransom_cap_15_with_quiet_sand() -> void:
 	assert_almost_eq(Hourglass.rate(), 0.85 * 0.96, 0.0001, "Okup −15% i Cichy Piasek −4% osobno")
 
 
-## Q-180 / P-059 A / P-063 B: ransom_cap to stat z zakresem (min 0, max 0.30) – Kajdany obnizaja (Okup max 5%),
-## perki/wezly podnosza; twarde limity (min = max, np. trial_survive_cap) dalej odrzucane przez walidator.
+## Q-180 / P-059 A / P-063 B / P-069 A: ransom_cap to stat z zakresem (min 0, max ze stats.json – 0.40) –
+## Kajdany obnizaja (Okup max 5%), perki/wezly podnosza; twarde limity (min = max, np. trial_survive_cap)
+## dalej odrzucane przez walidator.
 func test_ransom_cap_modifiable_by_effects() -> void:
 	Run.souls = 1000
 	Run.effects.add_mod(&"ransom_cap", &"mult", 0.34, &"shackle:cold_choir")
@@ -105,7 +106,12 @@ func test_ransom_cap_modifiable_by_effects() -> void:
 	assert_almost_eq(Run.counter.ransom_pct(), _b("counter.ransom_step"), 0.0001)
 	Run.effects.remove_source(&"shackle:cold_choir")
 	Run.effects.add_mod(&"ransom_cap", &"add", 1.0, &"node:test")
-	assert_almost_eq(Run.effects.stat(&"ransom_cap"), 0.3, 0.0001, "max ze stats.json")
+	var max_cap := 0.0
+	for e: Dictionary in DB.stats:
+		if str(e.get("id", "")) == "ransom_cap":
+			max_cap = float(e["max"])
+	assert_almost_eq(Run.effects.stat(&"ransom_cap"), max_cap, 0.0001, "max ze stats.json")
+	assert_almost_eq(max_cap, 0.4, 0.0001, "P-069 A: Okup maks. −40%")
 	var cat := {"stat_mod": "implemented"}
 	var kinds := {"ransom_cap": "add", "trial_survive_cap": "add"}
 	assert_true(DB._validate_effect({"type": "stat_mod", "stat": "ransom_cap", "op": "mult", "value": 0.33},
@@ -281,3 +287,22 @@ func test_counter_bought_event_payload() -> void:
 	assert_eq(int(p["price"]), 40)
 	assert_eq(int(p["uses"]), 1)
 	assert_eq(p["section"], "blood")
+
+
+func _ransom_cap_arg() -> String:
+	for row: Dictionary in Run.counter.to_json()["items"]:
+		if row["id"] == "ransom":
+			return str(row["desc_args"]["cap"])
+	return ""
+
+
+## Q-196: opis Okupu „max −{cap}%” z biezacego statu ransom_cap (stat:ransom_cap), nie z bazy balance.json.
+func test_ransom_desc_cap_from_live_stat() -> void:
+	TranslationServer.set_locale("en")
+	assert_eq(_ransom_cap_arg(), TextFmt.fmt(_b("counter.ransom_cap"), "pct"), "baza 15")
+	Run.effects.add_mod(&"ransom_cap", &"add", 0.25, &"node:test")
+	assert_eq(_ransom_cap_arg(), "40", "po wezle – max −40%")
+	Run.effects.remove_source(&"node:test")
+	Run.effects.add_mod(&"ransom_cap", &"mult", 0.34, &"shackle:cold_choir")
+	assert_eq(_ransom_cap_arg(), TextFmt.fmt(Run.effects.stat(&"ransom_cap"), "pct"), "Zimny Chor obniza opis")
+	assert_eq(TextFmt.value("stat:no_such_stat"), null, "nieznany stat = null (walidator)")

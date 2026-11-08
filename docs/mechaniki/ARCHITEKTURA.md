@@ -85,3 +85,7 @@ Ekran Budowy (M2) **nie** jest w `PAUSING_SCREENS`: pauzę `build` robi akcja `G
 ## 8. Okno (D27)
 
 1920×1080, `stretch/mode = canvas_items`, `aspect = expand` (pełny ekran bez pasów i bez obcinania), filtr Nearest, snap 2D do pikseli. Skala całkowita jako opcja: `Settings.set_value(&"scale_mode", &"integer")` → `root.content_scale_stretch = INTEGER`. F11 (`toggle_fullscreen`) → `Settings.fullscreen`.
+
+## M10 – drzewko Maszyny
+
+`Run.upgrades: UpgradeTreeSystem` – tworzony w `Run.start`, **poza** `Run.systems` (nie tickuje, jak `Run.hand`); `start_life()` wołane w `Run.start_floor()` przed Stołem kreślarskim (reset U1 → `upgrade_tree_reset`). Zakup (`GameAPI.decide(buy_upgrade)`) nakłada efekty `upgrade_stat_mod` ze źródłem `node:<id>` w `Run.effects`; systemy czytają staty na żywo (`03_maszyny.md` §12). Definicje `data/upgrade_nodes/*.tres` generuje `tools/data/gen_upgrade_nodes.py` (D39) z `docs/perki/02_drzewko_maszyny.md`; `python3 tools/data/gen_upgrade_nodes.py --check` = brak diffu (test GUT `test_generated_data_matches_table`).

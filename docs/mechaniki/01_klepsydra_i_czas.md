@@ -123,7 +123,7 @@ Kolejność Borrowed Minute → Ostatnia Szansa: najpierw darmowa minuta (perk),
 | Pozycja | Waluta | Efekt | Cena | Wzrost | Limit |
 | --- | --- | --- | --- | --- | --- |
 | **Upust** (`bleed_out`) | Krew | +0:15 natychmiast | 10% posiadanej Krwi, min 25 | +5 pp za każdy zakup w życiu (10, 15, 20…%) | brak; po 10 zakupach 55% |
-| **Okup** (`ransom`) | Dusze | piasek 5% wolniej do końca życia | 25 / 50 / 100 Dusz | wg tabeli | max 3 zakupy = −15%; Cichy Piasek ma własny limit −4% (D8c) |
+| **Okup** (`ransom`) | Dusze | piasek 5% wolniej do końca życia | 25 / 50 / 100 Dusz | wg tabeli | bazowo max 3 zakupy = −15%; `ransom_cap` modyfikowalny, od M10 maks. −40% i 8 stopni (200 / 400 / 800 / 1 200 / 1 600 Dusz – D150, D151); Cichy Piasek ma własny limit −4% (D8c) |
 
 Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze zaokrąglana w górę do wielokrotności 5.
 
@@ -138,7 +138,7 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 - **Zatrzymana Klepsydra (karta) vs pauza:** to nie pauza, tylko `Hourglass.stop_for_ticks(n)` (45 s; kolejne karty się sumują) – piasek stoi, Maszyny, fale i efekty na czas idą dalej (`Run.life_time_ticks` płynie), **Lata z czasu stoją** (D54; `Hourglass.years_flowing()` → M9). Licznik zatrzymania stoi w prawdziwej pauzie. Zdarzenia `sand_stopped`, `sand_resumed`.
 - **Pośpiech + Zatrzymana Klepsydra:** piasek stoi (zatrzymanie sprawdzane przed tempem); licznik Pośpiechu płynie.
 - **Limit +15 s/min a Seria 3 w Wielkim Kołowrocie:** 3 s naraz; licznik okna rośnie szybciej – krwawy run z Tłumem 4 uderza w limit po 15 zabójstwach na minutę.
-- **Okup przy pełnym limicie:** pozycja wyszarzona `MAX −15%`. Cichy Piasek ma osobny limit (2 Łaski = −4%, D8c), więc dalej może wypaść w Popielatej, dopóki nie ma 2 sztuk.
+- **Okup przy pełnym limicie:** pozycja wyszarzona `MAX −15%` (bieżący `ransom_cap`, np. `MAX −40%` po ŁAŃCUCHU OKUPU). Cichy Piasek ma osobny limit (2 Łaski = −4%, D8c), więc dalej może wypaść w Popielatej, dopóki nie ma 2 sztuk.
 - **Ostatnia Szansa bez 12 lat:** przycisk widoczny, nieaktywny, tooltip `NEED 12 YEARS`. Po Scenie Demona dalej dostępna.
 - **Krótszy Lont (Kajdany):** alarm od 60 s, Ostatnia Szansa daje 30 s zamiast 60.
 - **Hazardzista (postać):** `sand_rate_mult` 1,05 – stały, liczy się poza grupą Okupu.

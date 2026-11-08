@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_dragnet",
+ "out": "assets/sprites/upgrade_tree/icon_cog_dragnet.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVV",
+   "VBbbbbbbbbbbbbfV",
+   "VVVVVVVVVVVVVVVV",
+   ".VbVbVbVbVbVbVb.",
+   "..VbV.VbV.VbV...",
+   ".VbVbVbVbVbVbV..",
+   ".VV.VbV.VbV.VV..",
+   "..VbVbVbVbVbV...",
+   "...VV.VbV.VV....",
+   "...VbVbVbVbV....",
+   "....VV.VbVV.....",
+   ".....VbVbV......",
+   "......VFV.......",
+   ".....VFfV.......",
+   "......VV........",
+   "................"
+  ]
+ ]
+}

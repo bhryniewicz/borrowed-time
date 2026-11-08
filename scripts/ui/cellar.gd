@@ -20,6 +20,8 @@
 # gry jak oferta schematu), Scena Demona (`demon_scene` – pole przygaszone, HUD odsłonięty; TopLayer), koniec gry
 # (`game_end` – pełny ekran z payloadem `game_won`); toasty `SEAL HOLDS`, `+1 YEAR · BLOODY HOUR` (taśma
 # `years_bloody_hour`), `<KAJDANY> · BROKEN`, `LAST CHANCE · +1:00`.
+# M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer jak Stół kreślarski, pauza w akcji
+# `open_upgrade_tree`), klawisz `M` (otwiera / zamyka przez GameAPI), toast `×2!` nad Maszyną (`cycle_doubled`).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -38,6 +40,7 @@ const ROOM_SCREENS := {
 const SCHEM_SCREENS := {
 	"drafting": "res://scenes/screens/schematics/drafting_screen.tscn",
 	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
+	"upgrade_tree": "res://scenes/screens/upgrade_tree/upgrade_tree.tscn",  # M10
 }
 const OFFER_BUTTON_AT := Vector2(1050, -4)  # dolny pasek (makieta v4 wariant D: .cl-fpo left 1078, top 942)
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
@@ -136,6 +139,9 @@ func _ready() -> void:
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
 	EventBus.trial_resolved.connect(_on_trial_resolved)
 	EventBus.trophy_added.connect(_on_trophy_added)
+	EventBus.cycle_doubled.connect(func(p: Dictionary) -> void:  # M10: DOUBLE – łup ofiary ×2
+		_toast(int(p.get("machine", -1)), tr("UI_DOUBLE_TOAST"),
+			&"icon_blood" if int(p.get("blood", 0)) > 0 else &"icon_soul"))
 	EventBus.trophy_auto_burnt.connect(func(p: Dictionary) -> void:
 		_tray_full_msg = tr("UI_TRAY_FULL_MSG").format({"name": TrophyBits.name_of({"kind": str(p.get("kind", ""))}),
 			"effect": _burn_text(p)}))
@@ -536,7 +542,7 @@ func _open_room_screen(sid: String) -> void:
 	if not _rooms.is_empty() and sid != "scrapyard":
 		(_rooms.back()["node"] as CanvasItem).visible = false
 	var parent := _room_layer
-	if sid == "drafting":
+	if sid == "drafting" or sid == "upgrade_tree":
 		parent = _top_layer
 	elif sid == "offer":
 		parent = _build_layer
@@ -637,6 +643,18 @@ func _on_life_started(_p: Dictionary) -> void:
 	_toasts.clear()
 
 
+## M10: `M` – THE MACHINE: otwarte drzewko na szczycie → `close_screen`, inaczej `open_upgrade_tree` (gdy akcja
+## dostępna – inny ekran na wierzchu blokuje).
+func _toggle_machine() -> void:
+	if not _rooms.is_empty() and str(_rooms.back()["id"]) == "upgrade_tree":
+		GameAPI.decide({"id": "close_screen"})
+		return
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"open_upgrade_tree" and bool(a.get("enabled", false)):
+			GameAPI.decide({"id": "open_upgrade_tree"})
+			return
+
+
 # --- anulowanie ---------------------------------------------------------------------------------------------------
 
 func _gui_input(e: InputEvent) -> void:
@@ -648,6 +666,11 @@ func _gui_input(e: InputEvent) -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and (e as InputEventKey).pressed and not (e as InputEventKey).echo \
+			and (e as InputEventKey).keycode == KEY_M:
+		_toggle_machine()
+		get_viewport().set_input_as_handled()
+		return
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		_cancel()

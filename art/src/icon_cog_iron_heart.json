@@ -1,0 +1,35 @@
+{
+ "id": "icon_cog_iron_heart",
+ "out": "assets/sprites/upgrade_tree/icon_cog_iron_heart.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "....VV....VV....",
+   "...VabV..VabV...",
+   "...VAaV..VAaV...",
+   "..VVrrVVVVrrVV..",
+   ".VrrrBrrrrrrrrV.",
+   ".VrBrrrrrrrrrrV.",
+   "VrrBrrBrrrrBrrDV",
+   "VrrrrVBVrrVBVrDV",
+   "VrrrrrrrrrrrrrDV",
+   ".VrrrrrrrrrrrDV.",
+   ".VDVBVrrrrVBVDV.",
+   "..VDrrrrrrrrDV..",
+   "...VDDrrrrDDV...",
+   "....VVDrrDVV....",
+   "......VDDV......",
+   ".......VV......."
+  ]
+ ]
+}

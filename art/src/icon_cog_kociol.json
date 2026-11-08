@@ -1,0 +1,37 @@
+{
+ "id": "icon_cog_kociol",
+ "out": "assets/sprites/upgrade_tree/icon_cog_kociol.png",
+ "note": "M10: ikona premii kociol 16×16 – brak w machine-hd-icons.png (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "F": "flesh",
+  "R": "alarm",
+  "r": "blood",
+  "D": "scab",
+  "G": "grace",
+  "g": "grace-dark"
+ },
+ "frames": [
+  [
+   ".....VgVVgV.....",
+   "......VgGV......",
+   ".....VGgV.......",
+   "..VVVVVVVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VAaaaaaaaaaaAV.",
+   ".VAAGGGGGGGGAAV.",
+   ".VAaggggggggaAV.",
+   ".VAaAAAAAAAAaAV.",
+   ".VAaAAAAAAAAaAV.",
+   "..VAaAAAAAAaAV..",
+   "...VAAAAAAAAV...",
+   "...VAVFFFFVAV...",
+   "..VAAVrRRrVAAV..",
+   "...VVVDDDDVVV...",
+   "......VVVV......"
+  ]
+ ]
+}

@@ -154,3 +154,28 @@ Profile M8 (2026-11-05): **krwawy** Czerwona ×2 → Szara ×2, Talia → Czerwo
 | `seal_first: bool` | przy Pieczęci na etapie 2 Kajdan – najpierw `seal_pick` |
 
 Profile M9 (2026-11-07, `sim/boty/*.json` → `years`): **krwawy** Ostatnia Szansa, Danina ×2, Pieczęć od etapu 3, rezerwa 12 (= `DEFAULT_YEARS.bloody`); **duszny** Ostatnia Szansa, Pieczęć od 3, rezerwa 12 (= `DEFAULT_YEARS.soulful`); **pol-na-pol** jak krwawy, Danina ×3; **proba**, **automation** Ostatnia Szansa, Pieczęć od 3; **hazardzista** tylko Ostatnia Szansa (rezerwa 0); **ostrozny** Pieczęć od etapu 1, Ostatnia Szansa. Wszyscy: `prefer_tags` domyślne (ogólne Kajdany najpierw – oferta zawsze ma 1 kartę ogólną, więc bot nigdy nie bierze karty w swój styl; koszt kart: `m9/m9_kajdany_koszt`). Regresje m2–m8 grają z `parametry_bota: {…, years: {}}` i `nadpisania_stale: {circles.1.threshold: 100000}` – izolacja od polityki Lat i Kajdan/Sceny (wpływ mierzą `regresja/m9_lata` i `m9/*`). **chciwy** (Q-179, `chciwy.json`): trasa/Lada/Koperty/perki krwawego, `years` = Ostatnia Szansa, Danina ×1,5, Pieczęć od etapu 1, rezerwa 0, reroll oferty ≤ 3, Klucz na rok, Zerwanie `heavy_sand`.
+
+
+## Drzewko Maszyny od M10 (`upgrades`)
+
+`BotBase.upgrade_step()` (Mechanik, Q-192) – runner woła go po `trophy_step()`: najwyżej `max_per_step` zakupów `buy_upgrade` na krok, bez otwierania ekranu (akcje `kind: upgrade` w `available_actions`, stan `poor` = `enabled: false`). Budżet kroku = (piasek − `reserve_s`) × `spend_pct`; wybór: najpierw `nodes` (pierwszy z listy dostępny w budżecie), potem `branches` (w gałęzi najtańszy dostępny, remis – mniejsze id); brak `branches` = wszystkie. Polityka = pole `upgrades` profilu, a gdy go brak – `DEFAULT_UPGRADES` (bloody, soulful, automation); pusta (`{}`) = bez zębatek. Bot losowy kupuje losowo (kind `upgrade` w puli akcji) – izolacja: `upgrade_tree.cost_base: 1000000` (zębatki poza zasięgiem, także dla losowego).
+
+| Klucz | Znaczenie (parametr M13 §5 `upgrade_policy`) |
+| --- | --- |
+| `nodes: [id]` | ścieżka po kolei – pierwszy dostępny w budżecie (np. do węzłów D145: `hook_rg_0…2 → hook_rc_3`, `spring_bc_0…6`) |
+| `branches: [drive\|spring\|hook\|floor]` | kolejność gałęzi po wyczerpaniu `nodes`; w gałęzi najtańszy dostępny |
+| `reserve_s` | piasek nietykalny (budżet = nadwyżka) |
+| `spend_pct` | 0–1, jaka część nadwyżki idzie w jednym kroku |
+| `max_per_step` | zakupów na krok (domyślnie 1) |
+
+Profile M10 (2026-11-07, `sim/boty/*.json` → `upgrades`, ROBOCZE): **krwawy** SPRING → DRIVE, **duszny** HOOK → FLOOR, **automation** DRIVE (= `DEFAULT_UPGRADES`, rezerwa 120 s, 50%); **pol-na-pol** DRIVE → SPRING → HOOK; **proba** SPRING → DRIVE; **hazardzista** DRIVE (DOUBLE) → SPRING; **chciwy** prosto po torze BUILD k 0–6 (do 07.11 kończył na RACHUNKU RZEŹNIKA `spring_kc_6`; od P-068 A to `spring_bc_6` BUILD −5 s – oba limity D145 są w `hook_rc_3`), rezerwa 60 s, 100% nadwyżki; **ostrozny** HOOK → DRIVE, rezerwa 240 s, 30%. Regresje m2–m9 grają z `parametry_bota: {…, upgrades: {}}` i `nadpisania_stale: {…, upgrade_tree.cost_base: 1000000}` – izolacja od drzewka (wpływ mierzą `regresja/m10_drzewko` i `m10/*`).
+
+
+### Bramki drzewka (P-070 A, D83 08.11 – zamówione Q-199, jeszcze nie w kodzie)
+
+| Klucz `upgrades` | Działanie | Profile |
+| --- | --- | --- |
+| `rings_gate: {chute_full_n: 1, crowd_level: 1}` | RINGS (`rings_start`, `hook_rg_*`) dopiero po 1. `chute_full` w życiu albo przy Tłumie ≥ 1 (Q-198: pierścienie 5–6 stoją puste przy podaży 10 ofiar/min) | duszny, pol-na-pol, ostrozny (gałąź HOOK) |
+| `path_whole: true` | lista `nodes` kupowana dopiero, gdy budżet ≥ suma ścieżki (D145: 90 s), potem naraz; węzły `nodes` zwolnione z `rings_gate` | ścieżka D145 w scenariuszach `m10/*` |
+
+Do wdrożenia `path_whole` emulowane w scenariuszach cenami w pamięci: `upgrade_tree.price_mode: node`, `upgrade_nodes/hook_rg_0.cost_sand_s` 90, `hook_rg_1/2`, `hook_rc_3` 0 (`m10/m10_kampania_dane_3`). Metryki kontroli: `ring_max_used` (najwyższy `victim_arrived.ring`), `chute_full_n`.

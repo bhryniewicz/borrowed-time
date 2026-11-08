@@ -14803,6 +14803,805 @@
       ],
       "status": "placeholder",
       "source": "art/anim/demon_avatar/demon_avatar_angry_talk.json"
+    },
+    {
+      "id": "icon_cog_bellows",
+      "file": "assets/sprites/upgrade_tree/icon_cog_bellows.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_bellows.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_oilcan",
+      "file": "assets/sprites/upgrade_tree/icon_cog_oilcan.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_oilcan.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_crank",
+      "file": "assets/sprites/upgrade_tree/icon_cog_crank.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_crank.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_flywheel",
+      "file": "assets/sprites/upgrade_tree/icon_cog_flywheel.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_flywheel.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_iron_heart",
+      "file": "assets/sprites/upgrade_tree/icon_cog_iron_heart.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_iron_heart.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_lever",
+      "file": "assets/sprites/upgrade_tree/icon_cog_lever.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_lever.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_keenedge",
+      "file": "assets/sprites/upgrade_tree/icon_cog_keenedge.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_keenedge.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_weight",
+      "file": "assets/sprites/upgrade_tree/icon_cog_weight.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_weight.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_coil",
+      "file": "assets/sprites/upgrade_tree/icon_cog_coil.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_coil.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_iron_jaws",
+      "file": "assets/sprites/upgrade_tree/icon_cog_iron_jaws.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_iron_jaws.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_chain",
+      "file": "assets/sprites/upgrade_tree/icon_cog_chain.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_chain.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_meathook",
+      "file": "assets/sprites/upgrade_tree/icon_cog_meathook.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_meathook.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_lurelamp",
+      "file": "assets/sprites/upgrade_tree/icon_cog_lurelamp.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_lurelamp.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_dragnet",
+      "file": "assets/sprites/upgrade_tree/icon_cog_dragnet.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_dragnet.json",
+      "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS"
+    },
+    {
+      "id": "icon_cog_aureola",
+      "file": "assets/sprites/upgrade_tree/icon_cog_aureola.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_aureola.json",
+      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "icon_cog_aureola_moneta",
+      "file": "assets/sprites/upgrade_tree/icon_cog_aureola_moneta.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_aureola_moneta.json",
+      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "icon_cog_kociol",
+      "file": "assets/sprites/upgrade_tree/icon_cog_kociol.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_kociol.json",
+      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "icon_cog_crucible",
+      "file": "assets/sprites/upgrade_tree/icon_cog_crucible.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_crucible.json",
+      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "icon_cog_hub",
+      "file": "assets/sprites/upgrade_tree/icon_cog_hub.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_hub.json",
+      "note": "M10: nowa ikona premii (brak w arkuszu v2) – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "cog_gear_normal_installed",
+      "file": "assets/sprites/upgrade_tree/cog_gear_normal_installed.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_normal_installed.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_normal_available",
+      "file": "assets/sprites/upgrade_tree/cog_gear_normal_available.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_normal_available.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_normal_locked",
+      "file": "assets/sprites/upgrade_tree/cog_gear_normal_locked.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_normal_locked.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_plate_normal",
+      "file": "assets/sprites/upgrade_tree/cog_plate_normal.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_normal.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_plate_normal_locked",
+      "file": "assets/sprites/upgrade_tree/cog_plate_normal_locked.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_normal_locked.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_gear_notable_installed",
+      "file": "assets/sprites/upgrade_tree/cog_gear_notable_installed.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_notable_installed.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_notable_available",
+      "file": "assets/sprites/upgrade_tree/cog_gear_notable_available.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_notable_available.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_notable_locked",
+      "file": "assets/sprites/upgrade_tree/cog_gear_notable_locked.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_notable_locked.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_plate_notable",
+      "file": "assets/sprites/upgrade_tree/cog_plate_notable.png",
+      "size": [
+        30,
+        30
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_notable.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_plate_notable_locked",
+      "file": "assets/sprites/upgrade_tree/cog_plate_notable_locked.png",
+      "size": [
+        30,
+        30
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_notable_locked.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_gear_keystone_installed",
+      "file": "assets/sprites/upgrade_tree/cog_gear_keystone_installed.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_keystone_installed.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_keystone_available",
+      "file": "assets/sprites/upgrade_tree/cog_gear_keystone_available.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_keystone_available.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_gear_keystone_locked",
+      "file": "assets/sprites/upgrade_tree/cog_gear_keystone_locked.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_gear_keystone_locked.json",
+      "note": "M10: zębatka za płytką GearNode (statyczna klatka 0; obrót – taśma Animatora cog_spin_*)"
+    },
+    {
+      "id": "cog_plate_keystone",
+      "file": "assets/sprites/upgrade_tree/cog_plate_keystone.png",
+      "size": [
+        34,
+        34
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_keystone.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_plate_keystone_locked",
+      "file": "assets/sprites/upgrade_tree/cog_plate_keystone_locked.png",
+      "size": [
+        34,
+        34
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_plate_keystone_locked.json",
+      "note": "M10: płytka węzła; pas ramki rangi przezroczysty – kolor rangi maluje GearNode"
+    },
+    {
+      "id": "cog_hub",
+      "file": "assets/sprites/upgrade_tree/cog_hub.png",
+      "size": [
+        60,
+        60
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/cog_hub.json",
+      "note": "M10: napęd drzewka (klepsydra w zębatce); obrót – taśma Animatora cog_hub_spin"
+    },
+    {
+      "id": "cog_gear_normal_spin",
+      "file": "assets/anim/cog/cog_gear_normal_spin.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_normal_spin.json",
+      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_normal_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_normal_spin"
+      ]
+    },
+    {
+      "id": "cog_gear_normal_spin_rev",
+      "file": "assets/anim/cog/cog_gear_normal_spin_rev.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_normal_spin_rev.json",
+      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_normal_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_normal_spin_rev"
+      ]
+    },
+    {
+      "id": "cog_gear_notable_spin",
+      "file": "assets/anim/cog/cog_gear_notable_spin.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_notable_spin.json",
+      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_notable_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_notable_spin"
+      ]
+    },
+    {
+      "id": "cog_gear_notable_spin_rev",
+      "file": "assets/anim/cog/cog_gear_notable_spin_rev.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_notable_spin_rev.json",
+      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_notable_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_notable_spin_rev"
+      ]
+    },
+    {
+      "id": "cog_gear_keystone_spin",
+      "file": "assets/anim/cog/cog_gear_keystone_spin.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_keystone_spin.json",
+      "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_keystone_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_keystone_spin"
+      ]
+    },
+    {
+      "id": "cog_gear_keystone_spin_rev",
+      "file": "assets/anim/cog/cog_gear_keystone_spin_rev.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 3,
+      "frames": 4,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_gear_keystone_spin_rev.json",
+      "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_keystone_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "gear_keystone_spin_rev"
+      ]
+    },
+    {
+      "id": "cog_hub_spin",
+      "file": "assets/anim/cog/cog_hub_spin.png",
+      "size": [
+        60,
+        60
+      ],
+      "scale": 3,
+      "frames": 8,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_hub_spin.json",
+      "note": "M10 Q-191: obrót napędu (gdy kupiono ≥ 1 zębatkę) – wieniec i tarcza z klepsydrą 1:1 z cog_hub, 16 zębów i 8 szprych rysowane co ćwierć zęba, 8 kl. · 6 fps, pętla. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0",
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "hub_spin"
+      ]
+    },
+    {
+      "id": "cog_install_flash",
+      "file": "assets/anim/cog/cog_install_flash.png",
+      "size": [
+        32,
+        32
+      ],
+      "scale": 3,
+      "frames": 3,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_install_flash.json",
+      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode normal, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "install_flash"
+      ]
+    },
+    {
+      "id": "icon_cog_tally",
+      "file": "assets/sprites/upgrade_tree/icon_cog_tally.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_tally.json",
+      "note": "M10 (Q-194, D145): ikona KILL CAP – BUTCHER'S TALLY – art/upgrade_tree/gen_m10.py; od P-068 A (Q-197) nieużywana przez żaden węzeł (spring_kc_6 → spring_bc_6 z icon_cog_lever) – ZAPAS, nie usuwać"
+    },
+    {
+      "id": "icon_cog_ransom",
+      "file": "assets/sprites/upgrade_tree/icon_cog_ransom.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/src/icon_cog_ransom.json",
+      "note": "M10 (Q-194, D145): ikona RANSOM CAP – RANSOM CHAIN – art/upgrade_tree/gen_m10.py; DO NARYSOWANIA docelowo"
+    },
+    {
+      "id": "cog_install_flash_keystone",
+      "file": "assets/anim/cog/cog_install_flash_keystone.png",
+      "category": "Animacje",
+      "size": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "install_flash_keystone"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_install_flash_keystone.json",
+      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode keystone, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
+      "scale": 3
+    },
+    {
+      "id": "cog_install_flash_notable",
+      "file": "assets/anim/cog/cog_install_flash_notable.png",
+      "category": "Animacje",
+      "size": [
+        40,
+        40
+      ],
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        2,
+        2
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/cog/cog.tres",
+      "animations": [
+        "install_flash_notable"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/cog/cog_install_flash_notable.json",
+      "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode notable, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku",
+      "scale": 3
     }
   ]
 }

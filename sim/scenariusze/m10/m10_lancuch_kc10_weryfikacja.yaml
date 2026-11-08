@@ -1,0 +1,26 @@
+# M10 · P-070 p. 3 – weryfikacja na innych seedach (7–12) kandydata z m10-lancuch-strojenie: `extra` limitu zabójstw w hook_rc_3
+# +15 → +10 (C3 15 → 25 s/min; Okup 40% bez zmian). Pary bez / lancuch (dane) / kc10, życie D7 (konto-srednie + start 400).
+nazwa: m10-lancuch-kc10-weryfikacja
+hipoteza: "Przy +10 skok ŁAŃCUCHA ≤ 1,8 u chciwego i krwawego, krwawy ≥ ×1,3; duszny bez zmian"
+kryterium: "mediana par kc10 / bez ≤ 1,8 (chciwy, krwawy); krwawy ≥ 1,3"
+typ: ab
+warianty:
+  - {_etykieta: bez, upgrade_tree.cost_base: 1000000}
+  - {_etykieta: lancuch}
+  - {_etykieta: kc10, "upgrade_nodes/hook_rc_3.extra": [{stat: kill_bonus_cap_s_per_min, op: add, value: 10.0}]}
+postacie: [condemned]
+boty: [krwawy, chciwy]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [7, 8, 9, 10, 11, 12]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400}
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, years_gained, won, kill_cap_final, ransom_stages, kill_sand_s, sand_net_rate_180s_active, actions_rejected]
+wiersze: [life_length_s, years_gained]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: []

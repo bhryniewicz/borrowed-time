@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drive_notable"
+branch = &"drive"
+lane = 1
+ring = 3
+kind = &"notable"
+rank = 4
+code = &"sp"
+cost_sand_s = 120
+stat = &"machine_cycle_mult"
+op = &"mult"
+value = 0.92
+shown = -8.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"drive_sp_2", &"drive_sp_4"])
+name_key = "NODE_DRIVE_NOTABLE_NAME"
+icon_id = &"icon_cog_flywheel"
+pos = Vector2(734, 350)
+gear_size = 32
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: FLYWHEEL · PL: KOŁO ZAMACHOWE · ROBOCZE"

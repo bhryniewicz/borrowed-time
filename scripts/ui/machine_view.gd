@@ -297,6 +297,18 @@ func set_target(preview: Dictionary) -> void:
 		if not bool(preview.get("nothing", false)) and preview.has(cur):
 			loot.add_child(UiBits.currency_icon(cur))
 			loot.add_child(UiBits.label("+%d" % int(preview[cur]), &"LabelDark"))
+	var dbl := float(preview.get("double_chance", 0.0))  # M10: DOUBLE (F9) – `×2 3%`
+	if dbl > 0.0 and not bool(preview.get("nothing", false)):
+		loot.add_child(UiBits.label(tr("UI_CHANCE_DOUBLE_FMT").format({"p": TextFmt.fmt(dbl * 100.0, "num")}),
+			&"LabelDark", Pal.SCAB))
+	var tro := float(preview.get("trophy_chance", 0.0))  # M10: TROPHY % – ikona Trofeum + procent
+	if tro > 0.0 and fam != "penance":
+		loot.add_child(UiBits.icon(&"icon_trophy", 1))
+		loot.add_child(UiBits.label("%s%%" % TextFmt.fmt(tro * 100.0, "num"), &"LabelDark"))
+	var sur := float(preview.get("survivor_chance", 0.0))  # M10: SURVIVOR % (Pokuta/Próba)
+	if sur > 0.0 and fam == "penance":
+		loot.add_child(UiBits.label(tr("UI_CHANCE_SURVIVOR_FMT").format({"p": TextFmt.fmt(sur * 100.0, "num")}),
+			&"LabelDark"))
 	if bool(preview.get("sin_match", false)):
 		var key := "UI_SIN_MATCH_TRIAL" if fam == "trial" else "UI_SIN_MATCH_LOOT"
 		sin_l = UiBits.label(tr(key), &"LabelDark", Pal.ALARM)  # system: .bt-tag--match color alarm (D83)

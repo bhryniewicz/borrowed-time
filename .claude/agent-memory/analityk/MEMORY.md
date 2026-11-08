@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M9 końcowa po D83 2026-11-07 (m0–m9, punkt m9-lata), P-064/P-065/Q-185 otwarte, P-063 B po M10, pułapki
+- [Stan silnika](stan-po-pivocie.md) — regresja M10 końcowa 2026-11-08 (punkt m10-drzewko, bramki Q-199), P-067/P-070 otwarte, seedy kampanii co 1000, pułapki czekania i scratchpada

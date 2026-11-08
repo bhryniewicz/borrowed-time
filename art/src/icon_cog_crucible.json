@@ -1,0 +1,36 @@
+{
+ "id": "icon_cog_crucible",
+ "out": "assets/sprites/upgrade_tree/icon_cog_crucible.png",
+ "note": "M10: ikona premii crucible 16×16 – brak w machine-hd-icons.png (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "A": "panel",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "......VVV.......",
+   ".....VBbFV......",
+   "....VBbbFfV.....",
+   "...VBbbFFffV....",
+   "....VbFFffV.....",
+   "..VVVVFfVVVVVV..",
+   ".VaaaaaaaaaaaaV.",
+   ".VaAAAAAAAAAAAV.",
+   "..VaFFFFFFFFAV..",
+   "..VaAAAAAAAAAV..",
+   "...VaAAAAAAAV...",
+   "...VaAAAAAAAV...",
+   "....VaAAAAAV....",
+   "....VVAAAAVV....",
+   "...VDDDDDDDDV...",
+   "....VVVVVVVV...."
+  ]
+ ]
+}

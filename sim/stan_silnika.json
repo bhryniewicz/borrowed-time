@@ -1,5 +1,5 @@
 {
-  "milestone": "M9",
+  "milestone": "M10",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -97,6 +97,7 @@
     "choir_max_members",
     "choir_souls_share",
     "choir_special_income",
+    "chute_full_n",
     "chute_full_s",
     "chute_full_share",
     "circle",
@@ -119,6 +120,15 @@
     "demon_comment_gap_min_s",
     "demon_comments_n",
     "demon_offers_n",
+    "double_chance_avg",
+    "double_expected",
+    "double_loot",
+    "double_loot_share",
+    "double_n",
+    "double_rate",
+    "dragnet_share",
+    "dragnet_victims_n",
+    "dragnet_waves_n",
     "effect_triggers",
     "env_bad_n",
     "env_blood",
@@ -142,6 +152,7 @@
     "fine_print_seals",
     "fine_print_sign_rate",
     "first_purchase_life",
+    "first_upgrade_at_s",
     "free_envelopes",
     "gamble_death",
     "gamble_sand_share",
@@ -180,13 +191,20 @@
     "jar_trials",
     "key_target_share",
     "keys_used",
+    "keystones_reached",
     "kill_bonus_capped",
     "kill_bonus_capped_by_source",
     "kill_bonus_capped_s_by_source",
     "kill_bonus_s",
+    "kill_cap_final",
+    "kill_cap_hit_share",
+    "kill_capped_kill_n",
+    "kill_capped_n",
+    "kill_sand_s",
     "kills",
     "last_chance_armed_n",
     "last_chance_used",
+    "lever7_bought",
     "life_after_first_shackle_s",
     "life_after_scene_s",
     "life_length_s",
@@ -201,6 +219,7 @@
     "lives_without_purchase",
     "loot_by_def",
     "loot_by_family",
+    "loot_outcomes_n",
     "loot_per_min",
     "loot_total",
     "m8_events_n",
@@ -233,8 +252,11 @@
     "power_jump",
     "profile_shares",
     "quartz_sand_s",
+    "ransom_chain_at_s",
+    "ransom_chain_bought",
     "ransom_level_at_death",
     "ransom_saved_s",
+    "ransom_stages",
     "rare_victims",
     "rare_victims_total",
     "recruit_first_s",
@@ -243,6 +265,8 @@
     "reroll_bad_avoided",
     "rerolls_n",
     "rescues_per_life",
+    "ring_max_used",
+    "rings_added_n",
     "rosary_used",
     "rule_outcomes",
     "sacrifice_sand_s",
@@ -250,10 +274,14 @@
     "sand_added_by_source",
     "sand_bought_s",
     "sand_changed_per_s",
+    "sand_net_rate_180s_active",
     "sand_net_rate_180s_flow",
     "sand_net_rate_60s",
+    "sand_net_rate_60s_active",
     "sand_net_rate_60s_flow",
+    "sand_rate_min",
     "sand_removed_by_source",
+    "sand_spent_on_upgrades_s",
     "scars_bonus",
     "scars_found",
     "scars_left",
@@ -338,6 +366,7 @@
     "time_bought_s",
     "time_bought_share",
     "time_to_win_s",
+    "totals_at_death",
     "tray_overflow_share",
     "trial_count",
     "trial_n_confessor",
@@ -376,6 +405,21 @@
     "tutorial_repeats",
     "unpaid_s",
     "unrest_stage_dist",
+    "upgrade_by_branch",
+    "upgrade_first_at_s",
+    "upgrade_first_node",
+    "upgrade_keystones",
+    "upgrade_nodes",
+    "upgrade_notables",
+    "upgrade_reset_ok",
+    "upgrade_sand_per_min",
+    "upgrade_sand_share",
+    "upgrade_sand_spent_s",
+    "upgrade_share_by_branch",
+    "upgrade_share_by_node",
+    "upgrade_totals",
+    "upgrades_bought",
+    "upgrades_bought_per_life",
     "upkeep_blood",
     "upkeep_paid_blood",
     "upkeep_sand_s",
@@ -387,7 +431,10 @@
     "victims_per_min_by_crowd",
     "victims_processed",
     "victims_rolled",
+    "wave_max_n",
+    "wave_victims_n",
     "waves_fallen",
+    "waves_n",
     "weight_count",
     "win_at_s",
     "win_life_s",
@@ -431,25 +478,19 @@
     "sim/scenariusze/regresja/m6_ocaleni.yaml",
     "sim/scenariusze/regresja/m7_trofea.yaml",
     "sim/scenariusze/regresja/m8_koperty.yaml",
-    "sim/scenariusze/regresja/m9_lata.yaml"
+    "sim/scenariusze/regresja/m9_lata.yaml",
+    "sim/scenariusze/regresja/m10_drzewko.yaml"
   ],
   "last_regression": {
-    "date": "2026-11-07",
-    "commit": "41f1e30 + niezacommitowany M9 po D83 (P-058 A, P-059 A, P-060 A, P-062 A, P-063 B; Q-179, Q-180, Q-184)",
+    "date": "2026-11-08",
+    "commit": "332f442 + niezacommitowany M10 (zamknięty: D150–D156; Q-199 bramki botów)",
     "result": [
-      "sim/wyniki/2026-11-07-2-m0-pusty/",
-      "sim/wyniki/2026-11-07-2-m1-klepsydra/",
-      "sim/wyniki/2026-11-07-2-m2-posadzka/",
-      "sim/wyniki/2026-11-07-2-m3-blizny/",
-      "sim/wyniki/2026-11-07-2-m3-profile-pozne/",
-      "sim/wyniki/2026-11-07-2-m4-lada/",
-      "sim/wyniki/2026-11-07-2-m5-schematy/",
-      "sim/wyniki/2026-11-07-2-m6-ocaleni/",
-      "sim/wyniki/2026-11-07-3-m7-trofea/",
-      "sim/wyniki/2026-11-07-2-m8-koperty/",
-      "sim/wyniki/2026-11-07-2-m9-lata/"
+      "sim/wyniki/2026-11-08-m10-drzewko/",
+      "sim/wyniki/2026-11-08-m8-koperty/",
+      "sim/wyniki/2026-11-08-m9-lata/",
+      "(m0–m7: punkt 2026-11-07 – izolacja od drzewka, dane ich systemów bez zmian)"
     ],
-    "verdict": "PRZECHODZI (m0–m9, 0 odrzuceń także chciwy; determinizm m9 96 par). m7: pula Naznaczonych przestawiona na regułę 1% + 0,25 pp (3–6%; zmierzone 4,33–4,36%, rachunek 4,5%) – pierwszy przebieg z progiem 6,5–12% alarmował zgodnie z P-058. m8 krwawy D7 710 → 601 s (4 seedy, jeden seed z Krwią 3 045) – w progu 450–900, na seedach 11–16 krwawy +7%."
+    "verdict": "PRZECHODZI. m10: 205/216 wartości = poprzedni punkt; zmiana tylko u botów z rings_gate (duszny d7 300 → 242 s, pol-na-pol 441 → 373, ostrozny 741 → 751, duszny życie 1 149 → 144 – nadwyżka idzie na inne węzły HOOK/FLOOR, P-067); 0 odrzuceń, reset 216/216, determinizm, DOUBLE −0,39 pp, okno 180 s < 0 216/216. m8 224/224 i m9 216/216 identyczne."
   },
   "baseline": {
     "m0-pusty": {
@@ -1846,6 +1887,298 @@
           343
         ]
       }
+    },
+    "m10-drzewko": {
+      "note": "punkt m10-drzewko końcowy M10 (2026-11-08): sim/wyniki/2026-11-08-m10-drzewko; bramki Q-199 w profilach (rings_gate: duszny, pol-na-pol, ostrozny)",
+      "life1_bez_s": {
+        "krwawy": 236,
+        "duszny": 205,
+        "pol-na-pol": 273,
+        "automation": 212,
+        "proba": 312,
+        "hazardzista": 313,
+        "chciwy": 236,
+        "ostrozny": 301,
+        "losowy": 142
+      },
+      "life1_drzewko_s": {
+        "krwawy": 193,
+        "duszny": 149,
+        "pol-na-pol": 214,
+        "automation": 172,
+        "proba": 280,
+        "hazardzista": 248,
+        "chciwy": 81,
+        "ostrozny": 301,
+        "losowy": 47
+      },
+      "d7_bez_s": {
+        "krwawy": 816,
+        "duszny": 605,
+        "pol-na-pol": 789,
+        "automation": 661,
+        "proba": 876,
+        "hazardzista": 516,
+        "chciwy": 911,
+        "ostrozny": 1110,
+        "losowy": 344
+      },
+      "d7_drzewko_s": {
+        "krwawy": 425,
+        "duszny": 242,
+        "pol-na-pol": 373,
+        "automation": 381,
+        "proba": 565,
+        "hazardzista": 342,
+        "chciwy": 202,
+        "ostrozny": 751,
+        "losowy": 117
+      },
+      "double_pp": -0.38,
+      "dead_nodes_d7": 28,
+      "keystones_d7": 0,
+      "d145": {
+        "lancuch_d7_delta_pct": {
+          "krwawy": 20,
+          "automation": 9,
+          "pol-na-pol": 3,
+          "duszny": -12,
+          "chciwy": -6
+        },
+        "rachunek_bought": 0,
+        "p068_d7_delta_pct": {
+          "krwawy": 45,
+          "chciwy": 74,
+          "automation": 18,
+          "duszny": 5.5,
+          "pol-na-pol": 5.5
+        },
+        "net_drain_s_per_s": {
+          "rate1.0": -0.165,
+          "rate0.96": -0.138,
+          "rate0.90": -0.098,
+          "rate0.80": -0.032
+        }
+      },
+      "kampania_nowe_L1_5_10_15_40": {
+        "profil": {
+          "krwawy": [
+            192,
+            248,
+            232,
+            264,
+            392
+          ],
+          "duszny": [
+            136,
+            155,
+            153,
+            172,
+            235
+          ],
+          "pol-na-pol": [
+            196,
+            246,
+            306,
+            305,
+            368
+          ]
+        },
+        "lancuch": {
+          "krwawy": [
+            227,
+            284,
+            297,
+            328,
+            660
+          ],
+          "duszny": [
+            170,
+            169,
+            166,
+            197,
+            323
+          ],
+          "pol-na-pol": [
+            250,
+            261,
+            313,
+            312,
+            528
+          ]
+        },
+        "p068": {
+          "krwawy": [
+            227,
+            284,
+            297,
+            597,
+            1188
+          ],
+          "duszny": [
+            170,
+            169,
+            166,
+            197,
+            305
+          ],
+          "pol-na-pol": [
+            250,
+            261,
+            313,
+            312,
+            552
+          ]
+        },
+        "wins": "0/27"
+      },
+      "kampania_p069_krwawy": {
+        "wins": "3/3",
+        "lives_to_win": [
+          17,
+          20,
+          21
+        ],
+        "win_life_s": [
+          2282,
+          2282,
+          2822
+        ],
+        "campaign_h": [
+          4.6,
+          4.9
+        ],
+        "L1_5_10": [
+          316,
+          370,
+          741
+        ],
+        "proxy": "hourglass.rate 0.857 ≈ Okup −40%"
+      },
+      "d145_po_d83": {
+        "lancuch_vs_bez_ratio_d7": {
+          "krwawy": 1.69,
+          "chciwy": 2.25,
+          "pol-na-pol": 1.06,
+          "duszny": 0.91
+        },
+        "stres_180s_active_max": {
+          "dane": [
+            -0.052,
+            -0.07
+          ],
+          "cichy0.96": [
+            -0.032,
+            -0.047
+          ],
+          "zapas0.90": [
+            0.011,
+            -0.03
+          ]
+        },
+        "kampania_dane_2_seedy_8000_10000": {
+          "krwawy_L1_5_10_15_20_40": [
+            269,
+            218,
+            222,
+            447,
+            1762,
+            1073
+          ],
+          "duszny": [
+            180,
+            167,
+            175,
+            170,
+            273,
+            242
+          ],
+          "pol-na-pol": [
+            214,
+            210,
+            292,
+            304,
+            432,
+            374
+          ],
+          "krwawy_lives_to_win": [
+            18,
+            17,
+            null
+          ],
+          "krwawy_win_life_s": [
+            2274,
+            2613
+          ],
+          "krwawy_time_to_win_h": 2.1
+        },
+        "rings_early": {
+          "krwawy_L5_L10_lancuch": [
+            218,
+            222
+          ],
+          "krwawy_L5_L10_bez_drzewka": [
+            331,
+            559
+          ]
+        },
+        "bramka_210_kampania": {
+          "krwawy_L1_5_10_15_20_40": [
+            337,
+            331,
+            559,
+            810,
+            1053,
+            1072
+          ],
+          "duszny": [
+            217,
+            218,
+            258,
+            290,
+            329,
+            250
+          ],
+          "pol-na-pol": [
+            272,
+            288,
+            339,
+            389,
+            410,
+            374
+          ],
+          "krwawy_lives_to_win": [
+            19,
+            31,
+            null
+          ],
+          "krwawy_h_to_win": [
+            3.47,
+            6.64
+          ],
+          "chain_from_life": [
+            13,
+            13,
+            15
+          ]
+        },
+        "kc10_vs_bez_d7": {
+          "seedy_1_6": {
+            "krwawy": 1.35,
+            "chciwy": 1.79
+          },
+          "seedy_7_12": {
+            "krwawy": 1.55,
+            "chciwy": 1.31
+          },
+          "lancuch_seedy_7_12": {
+            "krwawy": 2.14,
+            "chciwy": 2.15
+          },
+          "kampania_wygrane": 0
+        },
+        "path_whole_kampania_dane_4": "= emulacja 3b: krwawy 120/120 żyć identycznych, duszny 115/120, pol-na-pol 120/120; krwawy 2/3 wygranych (ltw 19/31)"
+      }
     }
   },
   "elements": {
@@ -1946,22 +2279,31 @@
     "seal_break_last_chance": "aktywne (M9; bot chciwy czeka – Q-179)",
     "demon_scene_win": "aktywne (M9: m9_scena, szybkie-lata; kampanie 0 wygranych w 40 życiach)",
     "circles": "aktywne (M9: Krąg II po wygranej, Próg 125 – threshold_matches_circle)",
-    "campaign_to_win": "aktywne (M9: m9_kampania_nowe/pozne – P-063)"
+    "campaign_to_win": "aktywne (M10: m10_kampania_nowe/pozne/p069 – 0/27 wygranych z drzewkiem, P-069)",
+    "upgrade_tree": "aktywne M10 (zakup, reset, A/B – regresja/m10_drzewko)",
+    "upgrade_tree_ev": "aktywne M10 – czerwone (drzewko skraca życie D7 o 32–75%, P-067)",
+    "upgrade_nodes_dead": "aktywne M10 – czerwone (28/70 martwych, 0 KEYSTONE)",
+    "upgrade_prices": "aktywne M10 (sweep cost_growth 1,4/1,6/1,8 – nie dźwignia)",
+    "double": "aktywne M10 (± 1 pp ✓)",
+    "dragnet": "aktywne M10 – czerwone (nieosiągalny; za 10 s ≤ +3%)",
+    "rings": "aktywne M10",
+    "d145_nodes": "aktywne M10 – RACHUNEK martwy, ŁAŃCUCH +20% krwawy (P-068)",
+    "d145_net_drain": "aktywne M10 – zielone (−0,138 s/s przy 0,96)"
   },
-  "commit": "41f1e30",
+  "commit": "332f442",
   "dirty": true,
   "data_hashes": {
     "data/alembic_table.json": "7adef3bfea66",
-    "data/balance.json": "44db5714d6da",
+    "data/balance.json": "e97936c25cdb",
     "data/choir_specials.json": "d44b7cea6e92",
     "data/chute_upgrades.json": "44bf67ef7821",
     "data/circles.json": "8bc25bef9824",
-    "data/counter_items.json": "06b9a1714e72",
+    "data/counter_items.json": "63704b2b3e82",
     "data/crystals/garnet.tres": "02c513a88bdc",
     "data/crystals/onyx.tres": "fadb41860737",
     "data/crystals/opal.tres": "2cdb53ef50d0",
     "data/crystals/quartz.tres": "c1e81f08741c",
-    "data/effects_catalog.json": "61f94a2dd740",
+    "data/effects_catalog.json": "10a37010b996",
     "data/envelopes/ash.tres": "5f9350caada9",
     "data/envelopes/black.tres": "d7caad3502e9",
     "data/envelopes/fine_print.tres": "41f7d9ee3449",
@@ -2138,9 +2480,80 @@
     "data/sins/pride.tres": "aa923677f264",
     "data/sins/sloth.tres": "25e1d66b224c",
     "data/sins/wrath.tres": "b7e5ce0ff316",
-    "data/stats.json": "4e83c6ed35ab",
+    "data/stats.json": "84de4a171410",
     "data/trophies.json": "5bca494d84cb",
-    "data/tutorial.json": "3de1d9830c80",
+    "data/tutorial.json": "7fa264ce6c30",
+    "data/upgrade_nodes/drive_dc_0.tres": "707f2732ca19",
+    "data/upgrade_nodes/drive_dc_1.tres": "38f08b86486e",
+    "data/upgrade_nodes/drive_dc_2.tres": "5c61ed345c43",
+    "data/upgrade_nodes/drive_dc_3.tres": "4ccd7518f0bd",
+    "data/upgrade_nodes/drive_dc_4.tres": "abe7656beaf4",
+    "data/upgrade_nodes/drive_dc_5.tres": "6ad0bfc25f38",
+    "data/upgrade_nodes/drive_dc_6.tres": "3c6bb51c12d3",
+    "data/upgrade_nodes/drive_hs_0.tres": "bcd9855b0a4f",
+    "data/upgrade_nodes/drive_hs_1.tres": "f04acd430c47",
+    "data/upgrade_nodes/drive_hs_2.tres": "06f5bde13e25",
+    "data/upgrade_nodes/drive_hs_3.tres": "d743ede68941",
+    "data/upgrade_nodes/drive_hs_4.tres": "4a8378959a88",
+    "data/upgrade_nodes/drive_hs_5.tres": "6ace1b1916f8",
+    "data/upgrade_nodes/drive_hs_6.tres": "ab0eacefe98c",
+    "data/upgrade_nodes/drive_keystone.tres": "1c2f400c4d77",
+    "data/upgrade_nodes/drive_notable.tres": "f6b0a7c00cbf",
+    "data/upgrade_nodes/drive_sp_0.tres": "fc7656ade6a8",
+    "data/upgrade_nodes/drive_sp_1.tres": "61a891eabad7",
+    "data/upgrade_nodes/drive_sp_2.tres": "9f5cb11cfe21",
+    "data/upgrade_nodes/drive_sp_4.tres": "15e469a7094e",
+    "data/upgrade_nodes/drive_sp_5.tres": "d2ca4e30f70e",
+    "data/upgrade_nodes/drive_sp_6.tres": "0709daca14f0",
+    "data/upgrade_nodes/floor_at_0.tres": "056a53d5b8c8",
+    "data/upgrade_nodes/floor_at_1.tres": "e24292db49b6",
+    "data/upgrade_nodes/floor_at_2.tres": "167fad0fe0be",
+    "data/upgrade_nodes/floor_at_3.tres": "49ac8ffa78be",
+    "data/upgrade_nodes/floor_keystone.tres": "c5f40534b434",
+    "data/upgrade_nodes/floor_sv_0.tres": "854489cc577c",
+    "data/upgrade_nodes/floor_sv_1.tres": "dc8331acb916",
+    "data/upgrade_nodes/floor_sv_2.tres": "ac145a486a1d",
+    "data/upgrade_nodes/floor_sv_3.tres": "fe3396170818",
+    "data/upgrade_nodes/floor_tr_0.tres": "46d1baa8875e",
+    "data/upgrade_nodes/floor_tr_1.tres": "7442017c1fad",
+    "data/upgrade_nodes/floor_tr_2.tres": "dd696f087fb8",
+    "data/upgrade_nodes/floor_tr_3.tres": "ef239caa00cc",
+    "data/upgrade_nodes/hook_keystone.tres": "04937280f62b",
+    "data/upgrade_nodes/hook_rc_3.tres": "529384302ce9",
+    "data/upgrade_nodes/hook_rg_0.tres": "5ac3e5c2b472",
+    "data/upgrade_nodes/hook_rg_1.tres": "58833e38cf7f",
+    "data/upgrade_nodes/hook_rg_2.tres": "7b1c45758a35",
+    "data/upgrade_nodes/hook_so_0.tres": "0549bfbc1a8d",
+    "data/upgrade_nodes/hook_so_1.tres": "5092736992c7",
+    "data/upgrade_nodes/hook_so_2.tres": "315c985b70c2",
+    "data/upgrade_nodes/hook_so_3.tres": "29c1d25fabbc",
+    "data/upgrade_nodes/hook_wv_0.tres": "7d295b9940e8",
+    "data/upgrade_nodes/hook_wv_1.tres": "b0e04e6279c7",
+    "data/upgrade_nodes/hook_wv_2.tres": "77a344625d75",
+    "data/upgrade_nodes/hook_wv_3.tres": "915518e6130a",
+    "data/upgrade_nodes/hub.tres": "1377f2df21a2",
+    "data/upgrade_nodes/spring_bc_0.tres": "a7225eb673a7",
+    "data/upgrade_nodes/spring_bc_1.tres": "643bd961c080",
+    "data/upgrade_nodes/spring_bc_2.tres": "f01bb5cd7c71",
+    "data/upgrade_nodes/spring_bc_3.tres": "48ba9006b8c8",
+    "data/upgrade_nodes/spring_bc_4.tres": "72f1d6598878",
+    "data/upgrade_nodes/spring_bc_5.tres": "f7cfcc380ab4",
+    "data/upgrade_nodes/spring_bc_6.tres": "14586366c4ef",
+    "data/upgrade_nodes/spring_bl_0.tres": "b89ccf573050",
+    "data/upgrade_nodes/spring_bl_1.tres": "f4499c029685",
+    "data/upgrade_nodes/spring_bl_2.tres": "9681036b5430",
+    "data/upgrade_nodes/spring_bl_4.tres": "74e1f7350b5b",
+    "data/upgrade_nodes/spring_bl_5.tres": "9d9321527a9c",
+    "data/upgrade_nodes/spring_bl_6.tres": "65bda4358e03",
+    "data/upgrade_nodes/spring_keystone.tres": "b0fb4ef88010",
+    "data/upgrade_nodes/spring_notable.tres": "900d23021552",
+    "data/upgrade_nodes/spring_tt_0.tres": "b20c5be666d7",
+    "data/upgrade_nodes/spring_tt_1.tres": "55604b05f5c6",
+    "data/upgrade_nodes/spring_tt_2.tres": "c9c523f9167e",
+    "data/upgrade_nodes/spring_tt_3.tres": "f2e19274ff44",
+    "data/upgrade_nodes/spring_tt_4.tres": "89096ce521d0",
+    "data/upgrade_nodes/spring_tt_5.tres": "27af7cf48973",
+    "data/upgrade_nodes/spring_tt_6.tres": "f6fe4da2dcdc",
     "data/victims/contrite.tres": "2256e9ac7abd",
     "data/victims/hardened.tres": "58997aab0f52",
     "data/victims/heavy.tres": "d8f0937e6976",
@@ -2224,7 +2637,9 @@
     "continue_end",
     "use_last_chance",
     "debug_add_years",
-    "debug_set_circle"
+    "debug_set_circle",
+    "open_upgrade_tree",
+    "buy_upgrade"
   ],
   "events_known": [
     "life_started",
@@ -2374,9 +2789,13 @@
     "last_chance_armed",
     "last_chance_used",
     "schematic_offer_rerolled",
-    "circle_changed"
+    "circle_changed",
+    "upgrade_installed",
+    "upgrade_tree_reset",
+    "cycle_doubled",
+    "rings_changed"
   ],
-  "updated": "2026-11-07",
+  "updated": "2026-11-08",
   "bot_profiles": {
     "losowy": "random",
     "bezczynny": "idle",
@@ -2394,10 +2813,12 @@
     "hazardzista": "gambler (sim/boty/hazardzista.json, scripts/sim/bots/bot_gambler.gd) – M8",
     "envelopes": "pole `envelopes` w profilu (buy/free/fine_print_max_seals/play_hand/reroll/black_reserve_s) + Analityk: reroll `before`, `envelopes_patch` (bot_strategy.gd); izolacja `parametry_bota: {envelopes: {}}`",
     "years": "pole `years` w profilu (last_chance, tribute_mult, seal_from_stage, years_reserve, break_tags, prefer_tags, seal_first) albo DEFAULT_YEARS (bloody, soulful); `parametry_bota: {years: {}}` = tylko domykanie nakładek (M9)",
-    "chciwy": "greedy (sim/boty/chciwy.json – trasa krwawego, polityka Lat: Pieczęć od etapu 1, reroll ≤ 3, Klucz na rok, Zerwanie heavy_sand, rezerwa 0)"
+    "chciwy": "greedy (sim/boty/chciwy.json – trasa krwawego, polityka Lat: Pieczęć od etapu 1, reroll ≤ 3, Klucz na rok, Zerwanie heavy_sand, rezerwa 0)",
+    "upgrades": "M10: params.upgrades w każdym profilu (BotBase.upgrade_step: nodes → branches, reserve_s, spend_pct, max_per_step; brak = DEFAULT_UPGRADES bloody/soulful/automation); `branches: [none]` = tylko ścieżka `nodes`; bot losowy kupuje losowo (izolacja: upgrade_tree.cost_base 1 000 000)"
   },
   "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis",
   "scenario_keys_m7": "nadpisania_stale (nadpisania poza etykietą wariantu), odrzucenia_znane {bot: {max, q}}",
   "scenario_keys_m8": "sumy [metryka] (Σ kolumn na grupę w wynik.json), wiersze [metryka] (wartości per życie – pary A/B bez dane.csv), pule grupuj: wszystko",
-  "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)"
+  "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)",
+  "scenario_keys_m10": "max_ticks (od M10 kampanie 96 000 = 80 min – M9 cięło na 20:00); nadpisania definicji węzłów `upgrade_nodes/<id>.<pole>` (value, stat, op, extra – lista słowników); `bot.upgrades`, `bot.economy_patch` w wariancie; od 2026-11-08: kampanie na seedach rozstawionych o ≥ 1000 (seed życia = seed + nr życia – 4000/4001/4002 to przesunięte kopie); metryki sand_net_rate_{60,180}s_active (okno w czasie bez pauz), dragnet_waves_n/dragnet_share/dragnet_victims_n (wave_fell.dragnet), kill_cap_final (extra_totals), lever7_bought (spring_bc_6; tally_* usunięte)"
 }

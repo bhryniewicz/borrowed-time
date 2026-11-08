@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook_rc_3"
+branch = &"hook"
+lane = 0
+ring = 3
+kind = &"normal"
+rank = 4
+code = &"rc"
+cost_sand_s = 40
+stat = &"ransom_cap"
+op = &"add"
+value = 0.25
+shown = 25.0
+unit = "%"
+extra = Array[Dictionary]([{
+"op": "add",
+"shown": 15.0,
+"stat": "kill_bonus_cap_s_per_min",
+"unit": "s",
+"value": 15.0
+}])
+neighbors = Array[StringName]([&"hook_keystone", &"hook_rg_2"])
+name_key = "NODE_HOOK_RC_3_NAME"
+icon_id = &"icon_cog_ransom"
+pos = Vector2(416, 92)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: RANSOM CHAIN · PL: ŁAŃCUCH OKUPU · D145 + P-068 A + P-069 A (D83): limit Okupu 15% → 40%, extra limit piasku za zabójstwa 15 → 30 s/min; zastępuje węzeł „0” RINGS (HELPER SPEED +4%) · ROBOCZE"

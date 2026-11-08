@@ -42,7 +42,8 @@ const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
 ## Ekrany zycia z pauza (akcja open_* robi push_pause, close_screen – pop_pause). Zaplecze i pomieszczenia: bez pauzy.
 ## M5: + drafting (Krag I–II; Krag III – M9), offer.
-const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter", &"drafting", &"offer"]
+## M10: + upgrade_tree (THE MACHINE – pauza upgrade_tree, mechaniki/01 §2.2).
+const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter", &"drafting", &"offer", &"upgrade_tree"]
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
@@ -64,6 +65,9 @@ const WHY_HAND_OPEN: StringName = &"hand_open"
 const KIND_YEARS: StringName = &"years"
 const STATE_GAME_WON: StringName = &"game_won"
 const WHY_NO_ALARM: StringName = &"no_alarm"
+## M10: drzewko Maszyny (kind upgrade – widza je boty; zakup bez otwartego ekranu).
+const KIND_UPGRADE: StringName = &"upgrade"
+const SCREEN_UPGRADE_TREE: StringName = &"upgrade_tree"
 ## Krag III+ (drafting_no_pause): Stol kreslarski bez pauzy (C2).
 const SCREEN_DRAFTING_PAUSE_FIELD := "drafting_no_pause"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
@@ -210,6 +214,7 @@ func available_actions() -> Array[Dictionary]:
 		_m7_actions(out)
 		_m8_actions(out)
 		_m9_actions(out)
+		_upgrade_actions(out)
 	if not alive:
 		_between_actions(out)
 	return out
@@ -657,6 +662,10 @@ func decide(action: Dictionary) -> Dictionary:
 			Meta.circle_unlocked = int(listed["params"]["circle"])
 			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
 			result = {"circle_unlocked": Meta.circle_unlocked}
+		&"open_upgrade_tree":
+			result = _open_screen(SCREEN_UPGRADE_TREE, str(params.get("machine", "")))
+		&"buy_upgrade":
+			result = Run.upgrades.buy(StringName(str(listed["params"]["node"])))
 		&"carry_helper":
 			Meta.carried_helper = StringName(str(listed["params"]["class"]))
 			last_summary["carried"] = String(Meta.carried_helper)
@@ -688,7 +697,7 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 		var ca := sv.can_alembic(s)
 		var b := _action(&"survivor_alembic", KIND_SURVIVOR, {"survivor": s.id}, {}, bool(ca["ok"]), ca["why"],
 			"ACTION_SURVIVOR_ALEMBIC")
-		b["preview"] = {"survivor": sj, "where": where, "table": DB.alembic_weights(s.kind),
+		b["preview"] = {"survivor": sj, "where": where, "table": sv.alembic_weights(s.kind),
 			"time_s": DB.balance.ticks_to_s(sv.alembic_ticks())}
 		out.append(b)
 		for cls in HelperSystem.CLASSES:
@@ -962,6 +971,29 @@ func _m9_actions(out: Array[Dictionary]) -> void:
 	out.append(a)
 
 
+## M10: drzewko Maszyny – open_upgrade_tree (ekran z pauza upgrade_tree; close_screen wspolne) i buy_upgrade per
+## wezel w stanie available (enabled) albo poor (why no_sand); zainstalowane i zablokowane nie sa na liscie.
+## Zakup nie wymaga otwartego ekranu (boty kupuja bez ekranu – kamien §7 p. 6).
+func _upgrade_actions(out: Array[Dictionary]) -> void:
+	var open := Run.screen() != &""
+	out.append(_action(&"open_upgrade_tree", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
+		"ACTION_OPEN_UPGRADE_TREE"))
+	var up := Run.upgrades
+	if up == null:
+		return
+	for d in UpgradeTreeSystem.all_defs():
+		if d.is_hub():
+			continue
+		var st := up.state(d.id)
+		if st != UpgradeTreeSystem.STATE_AVAILABLE and st != UpgradeTreeSystem.STATE_POOR:
+			continue
+		var can := up.can_buy(d.id)
+		var a := _action(&"buy_upgrade", KIND_UPGRADE, {"node": String(d.id)}, {"sand_s": UpgradeTreeSystem.price(d.id)},
+			bool(can["ok"]), can["why"], "ACTION_BUY_UPGRADE")
+		a["preview"] = up.node_json(d)
+		out.append(a)
+
+
 func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 	return Run.machines.place_from_ring(Run.machines.get_inst(machine_id), victim_id, MachineSystem.PLACED_BY_PLAYER)
 
@@ -1026,6 +1058,8 @@ func _settle() -> Dictionary:
 		Run.envelopes.settle(summary)
 	if Run.hand != null:
 		Run.hand.settle(summary)
+	if Run.upgrades != null:
+		Run.upgrades.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook_wv_2"
+branch = &"hook"
+lane = 1
+ring = 2
+kind = &"normal"
+rank = 3
+code = &"wv"
+cost_sand_s = 25
+stat = &"wave_interval_mult"
+op = &"mult"
+value = 0.95
+shown = -5.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"hook_rg_2", &"hook_so_2", &"hook_wv_1", &"hook_wv_3"])
+name_key = "NODE_HOOK_WV_2_NAME"
+icon_id = &"icon_cog_lurelamp"
+pos = Vector2(480, 148)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: LURE LAMP III · PL: LAMPA-WABIK III · ROBOCZE"

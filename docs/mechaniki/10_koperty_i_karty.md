@@ -147,7 +147,7 @@ Skróty: Sz Szara · Cz Czerwona · Po Popielata · Ca Czarna · DD Drobny Druk.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 37 | Sypki Piasek | LOOSE SAND | curse | 1 | −0:10 | Sz, DD | I |
 | 38 | Zacięcie | JAMMED | curse | 2 | losowa pracująca Maszyna stoi 0:20 | Sz, Cz, DD | I |
-| 39 | Lichwa | USURY | curse | 3 | następna Koperta +50% ceny | Sz, DD | I |
+| 39 | Zdzierstwo (d. Lichwa – Q-186; id `usury`) | PRICE GOUGE | curse | 3 | następna Koperta +50% ceny | Sz, DD | I |
 | 40 | Pośpiech | HASTE | curse | 3 | Klepsydra 2× szybciej, 0:15 | Cz, Po (klauzula), DD | I |
 | 41 | Zatwardziałość | HARDENED HEARTS | curse | 3 | następne 3 Próby −20 pkt | Cz, Po (klauzula) | I |
 | 42 | Zgaszona Świeca | SNUFFED CANDLE | curse | 4 | **jeden zwykły Ocalony ucieka z Chóru** (dawniej z Celi); brak członków → zamienia się w Sypki Piasek (ROBOCZE) | Cz, Po (klauzula), DD | I |
@@ -208,7 +208,7 @@ Pakt **najpierw daje**, potem zabiera; koszt zawsze krótki albo jednorazowy. Za
 - **Rozbiórka a Maszyna w `active`:** rozbiórka po zakończeniu cyklu (łup wpada), potem znika (ROBOCZE).
 - **Kruchy Kryształ bez kryształów do końca życia:** żeton wisi do końca; nic nie pęka.
 - **Zgaszona Świeca przy pustym Chórze:** → Sypki Piasek (ROBOCZE).
-- **Lichwa (karta) + Talia (darmowa):** darmowa zostaje darmowa; Lichwa czeka na następną płatną.
+- **Zdzierstwo (karta `usury`) + Talia (darmowa):** darmowa zostaje darmowa; Zdzierstwo czeka na następną płatną.
 - **Ciepły Chór (WARM CHOIR) przy max 7:** → 8 (Łaska przekracza max; ROBOCZE: tak, „darmowe miejsce”).
 - **Dwie Strony Monety a Cewka Losu (stałe wyniki):** Cewka ignoruje Pakt dla dwóch stałych ofiar; trzecia 50% – Pakt zużywa się na każdą ofiarę osobno (3 ofiary = 3 Próby).
 - **Ostatnia Próba a Naznaczony:** śmierć → +4 lata, Trofeum wg szansy (nie „bez Trofeum” – tylko bez Ocalonego).
@@ -331,7 +331,7 @@ System `EnvelopeSystem` (`scripts/systems/envelope_system.gd`, tick po `counter`
 
 ## 10. Testy (M8)
 
-- [x] ceny 25/30/40/50/60, 60/75/95/120/150, 120/180/270/400/600, Czarna +0:30; Cheap Envelopes, Flock, Lichwa (tylko następna płatna) – `test_envelope_system.gd`
+- [x] ceny 25/30/40/50/60, 60/75/95/120/150, 120/180/270/400/600, Czarna +0:30; Cheap Envelopes, Flock, Zdzierstwo (tylko następna płatna) – `test_envelope_system.gd`
 - [x] darmowa z Talii (Szara/Czerwona, FREE), liczba kart, max 1 zła w Czerwonej, bez duplikatów, wykluczenie poprzedniej Koperty (D107)
 - [x] Łaska max 2, Cichy Piasek przy capie nie wypada, Popielata wybór + 2 płoną, klauzula ×2 + kara, Wax Seal, Czarna wymaga > 2:05
 - [x] Drobny Druk 5:00/15:00/25:00, schemat ma pierwszeństwo, SIGN obie / REFUSE żadna, REROLL raz (`reroll_context`), TAKE wg timing, Lak (D109), E2 – zakryta karta bez zawartości w snapshot, bramka akcji sesji, pełna Ręka

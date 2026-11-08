@@ -1,0 +1,34 @@
+{
+ "id": "icon_cog_bellows",
+ "out": "assets/sprites/upgrade_tree/icon_cog_bellows.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   ".VVV............",
+   ".VFfVVV.........",
+   ".VFFFFfVVV......",
+   "..VFFFFFffVV....",
+   "..VfVDVDVDVbVVV.",
+   "...VfDVDVDbVBbbV",
+   "...VfVDVDVDVbVVV",
+   "..VFFFFFffVV....",
+   ".VFFFFfVVV......",
+   ".VFfVVV.........",
+   ".VVV............",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ ]
+}

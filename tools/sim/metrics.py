@@ -268,6 +268,51 @@ def sand_net_rate_60s(life_events: List[dict], life_summary: dict, skip=RESCUE_S
     return None if best is None else round(best, 3)
 
 
+def sand_net_rate_active(life_events: List[dict], life_summary: dict, window_s=180.0, skip=None) -> Optional[float]:
+    """M10 (Q-197 b): jak `sand_net_rate_*_flow`, ale okno liczone w czasie gry BEZ pauz (pauzy wycięte z osi czasu,
+    nie odrzucają okna). Przy częstych pauzach (Kajdany, ekrany) okno 180 s bez pauzy często nie istnieje (`flow` = None),
+    a to nie znaczy, że życie jest skończone. ≥ 0 = 180 s czasu biegnącej Klepsydry bez straty piasku."""
+    if skip is None:
+        skip = RESCUE_SOURCES + PURCHASE_SOURCES
+    ts = _tick_s(life_events)
+    w = int(round(window_s / ts))
+    pauses = _intervals(life_events, "pause_changed", "", flag="paused")
+    k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
+    samples, rescued = [], 0
+    for ev in life_events[k0:]:
+        src = str(ev.get("p", {}).get("source", ""))
+        if ev.get("e") == "sand_added" and (src in skip or any(k.endswith(":") and src.startswith(k) for k in skip)):
+            rescued += int(round(float(ev["p"].get("amount_s", 0.0)) / ts))
+        if "sand" in ev:
+            t = int(ev.get("t", 0))
+            paused = sum(max(0, min(b, t) - a) for a, b in pauses if a < t)
+            samples.append((t - paused, int(ev.get("sand", 0)) - rescued))
+    if not samples:
+        return None
+    best, j = None, 0
+    for i, (a0, s0) in enumerate(samples):
+        while j < len(samples) and samples[j][0] < a0 + w:
+            j += 1
+        if j >= len(samples):
+            break
+        a1, s1 = samples[j]
+        if a1 - a0 > w + int(round(1.0 / ts)):
+            continue
+        rate = (s1 - s0) / float(a1 - a0)
+        best = rate if best is None else max(best, rate)
+    return None if best is None else round(best, 3)
+
+
+def sand_net_rate_180s_active(life_events, life_summary):
+    """Najwyższa zmiana piasku w oknie 180 s czasu bez pauz (s/s) – alarm nieskończonego życia (Q-197 b)."""
+    return sand_net_rate_active(life_events, life_summary, 180.0)
+
+
+def sand_net_rate_60s_active(life_events, life_summary):
+    """Jak `sand_net_rate_180s_active`, okno 60 s."""
+    return sand_net_rate_active(life_events, life_summary, 60.0)
+
+
 # ---------------------------------------------------------------- M2: Posadzka, Maszyny, Zsyp
 # Zdarzenia: API.md §3 (machine_*, victim_*, trial_resolved, wave_fell, chute_full/drained, streak_changed,
 # currency_changed, survivor_appeared). Summary życia (life_settled): kills, spared, blood_total, souls_total,
@@ -2532,6 +2577,324 @@ def _years_src_per_min(*srcs):
     return f
 
 
+# ---------------------------------------------------------------- M10: drzewko Maszyny (mechaniki/03 §12.4, kamień §11.7)
+# Zdarzenia: upgrade_installed {id, cost, stat, value, total, kind, branch, lane, ring, spent_s, sand_s, life_time_s},
+# upgrade_tree_reset, cycle_doubled {chance, blood, souls}, rings_changed; summary: upgrades_bought, upgrade_sand_spent_s,
+# upgrades_installed, upgrade_totals, upgrade_keystones, upgrade_by_branch, upgrade_first_at_s.
+# Lista id węzłów = nazwy plików data/upgrade_nodes/*.tres (tylko lista kolumn 0/1 – bez treści węzłów, bez modelu zasad).
+
+import os as _os
+_NODE_IDS = None
+D145_NODES = ("hook_rc_3",)  # P-068 A (D83): oba limity D145 w ŁAŃCUCHU OKUPU; dawny spring_kc_6 = spring_bc_6 (BUILD −5 s)
+
+
+def _node_ids():
+    global _NODE_IDS
+    if _NODE_IDS is None:
+        d = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                          "data", "upgrade_nodes")
+        _NODE_IDS = sorted(n[:-5] for n in _os.listdir(d) if n.endswith(".tres") and n != "hub.tres") \
+            if _os.path.isdir(d) else []
+    return _NODE_IDS
+
+
+def _installed(life_events, life_summary):
+    p = _settled(life_events) or {}
+    v = p.get("upgrades_installed", life_summary.get("upgrades_installed"))
+    if isinstance(v, list):
+        return [str(x) for x in v]
+    return [str(e.get("id")) for e in _evs(life_events, "upgrade_installed")]
+
+
+def upgrade_nodes(life_events, life_summary):
+    """0/1 per węzeł (70 kolumn `upgrade_nodes.<id>`): kupiony w tym życiu. Średnia = udział żyć (martwy < 2%)."""
+    got = set(_installed(life_events, life_summary))
+    return {n: (1.0 if n in got else 0.0) for n in _node_ids()}
+
+
+def upgrade_first_node(life_events, life_summary):
+    """0/1 per węzeł: pierwszy zakup życia (obowiązkowy > 90% pierwszych zakupów). None – nic nie kupił."""
+    ins = _installed(life_events, life_summary)
+    if not ins:
+        return None
+    return {n: (1.0 if n == ins[0] else 0.0) for n in _node_ids()}
+
+
+def upgrade_branch_share(life_events, life_summary):
+    """Udział gałęzi w zakupach życia (`upgrade_by_branch` / upgrades_bought)."""
+    d = _summary_dict("upgrade_by_branch")(life_events, life_summary) or {}
+    tot = sum(d.values())
+    if not tot:
+        return None
+    return {b: round(d.get(b, 0.0) / tot, 3) for b in ("drive", "spring", "hook", "floor")}
+
+
+def upgrade_first_at_s(life_events, life_summary):
+    """Sekunda życia pierwszego zakupu (summary; −1 = nic → None)."""
+    v = _summary_num("upgrade_first_at_s")(life_events, life_summary)
+    return None if v is None or v < 0 else v
+
+
+def upgrade_keystones_n(life_events, life_summary):
+    """Keystone'y kupione w życiu (`upgrade_keystones` – lista albo liczba)."""
+    p = _settled(life_events) or {}
+    v = p.get("upgrade_keystones", life_summary.get("upgrade_keystones"))
+    if isinstance(v, list):
+        return float(len(v))
+    if isinstance(v, (int, float)):
+        return float(v)
+    return float(sum(1 for e in _evs(life_events, "upgrade_installed") if e.get("kind") == "keystone"))
+
+
+def upgrade_notables_n(life_events, life_summary):
+    """NOTABLE kupione w życiu (`upgrade_installed.kind = notable`)."""
+    return float(sum(1 for e in _evs(life_events, "upgrade_installed") if e.get("kind") == "notable"))
+
+
+def _life_sand_total_s(life_events, life_summary):
+    ts = _tick_s(life_events)
+    start = next((float(ev.get("sand", 0)) * ts for ev in life_events if ev.get("e") == "life_started"), 0.0)
+    if start <= 0:  # piasek startowy z pierwszej próbki po starcie
+        start = next((float(ev.get("sand", 0)) * ts for ev in life_events if "sand" in ev and ev.get("sand")), 0.0)
+    return start + _by_source(life_events, "sand_added").get("total", 0.0)
+
+
+def upgrade_sand_share(life_events, life_summary):
+    """Piasek wydany na drzewko / cały piasek życia (start + Σ sand_added). Alarm > 0,50 = drzewko zjada życie."""
+    sp = _summary_num("upgrade_sand_spent_s")(life_events, life_summary)
+    tot = _life_sand_total_s(life_events, life_summary)
+    return None if sp is None or not tot else round(sp / tot, 3)
+
+
+def upgrade_sand_per_min(life_events, life_summary):
+    """Piasek na drzewko na minutę życia."""
+    return _per_min(_summary_num("upgrade_sand_spent_s")(life_events, life_summary), life_events, life_summary)
+
+
+def _node_at(nid):
+    def f(life_events, life_summary):
+        for e in _evs(life_events, "upgrade_installed"):
+            if e.get("id") == nid:
+                return float(e.get("life_time_s", 0.0))
+        return None
+    f.__doc__ = "Sekunda życia zakupu węzła `%s` (None – nie kupiony)." % nid
+    return f
+
+
+def _node_has(nid):
+    def f(life_events, life_summary):
+        return 1.0 if nid in _installed(life_events, life_summary) else 0.0
+    f.__doc__ = "1 = węzeł `%s` kupiony w życiu." % nid
+    return f
+
+
+def double_n(life_events, life_summary):
+    """Liczba podwojeń łupu (`cycle_doubled`)."""
+    return _count(life_events, "cycle_doubled")
+
+
+def _loot_outcomes(life_events):
+    return [p for p in _outcomes(life_events)
+            if float(p.get("blood", 0) or 0) > 0 or float(p.get("souls", 0) or 0) > 0]
+
+
+def double_rate(life_events, life_summary):
+    """cycle_doubled / ofiary z łupem (Krew lub Dusze > 0) – porównać z `double_chance_avg` (± 1 pp)."""
+    n = len(_loot_outcomes(life_events))
+    return round(double_n(life_events, life_summary) / n, 4) if n else None
+
+
+def double_chance_avg(life_events, life_summary):
+    """Średnia szansa DOUBLE w chwili ofiar z łupem: stat z ostatniego `upgrade_installed` (stat double_cycle_chance_pct)
+    przed ofiarą – przybliżenie z dziennika (rzut w ResolveSystem)."""
+    chance, out, n = 0.0, 0.0, 0
+    for ev in life_events:
+        e, p = ev.get("e"), ev.get("p", {})
+        if e == "upgrade_installed" and p.get("stat") == "double_cycle_chance_pct":
+            chance = float(p.get("stat_value", chance) or 0)
+        elif e in ("victim_died", "victim_spared") and (float(p.get("blood", 0) or 0) > 0 or float(p.get("souls", 0) or 0) > 0):
+            out += chance
+            n += 1
+    return round(out / n, 4) if n else None
+
+
+def loot_outcomes_n(life_events, life_summary):
+    """Ofiary z łupem (Krew lub Dusze > 0) – mianownik DOUBLE w pulach."""
+    return float(len(_loot_outcomes(life_events)))
+
+
+def double_expected(life_events, life_summary):
+    """Σ szansy DOUBLE po ofiarach z łupem (oczekiwana liczba podwojeń; pula: double_n / double_expected ≈ 1)."""
+    a = double_chance_avg(life_events, life_summary)
+    return None if a is None else round(a * loot_outcomes_n(life_events, life_summary), 3)
+
+
+def upgrade_reset_ok(life_events, life_summary):
+    """1 = życie zaczęło się od `upgrade_tree_reset {installed: 1}` (sam napęd, U1) i pierwszy zakup ma installed 1."""
+    r = _evs(life_events, "upgrade_tree_reset")
+    if not r or int(r[0].get("installed", 0)) != 1:
+        return 0.0
+    ins = _evs(life_events, "upgrade_installed")
+    return 1.0 if not ins or int(ins[0].get("installed", 0)) == 1 else 0.0
+
+
+def double_loot(life_events, life_summary):
+    """Łup z podwojeń (Σ `cycle_doubled.blood + souls` – dopłata)."""
+    return float(sum(float(p.get("blood", 0) or 0) + float(p.get("souls", 0) or 0) for p in _evs(life_events, "cycle_doubled")))
+
+
+def double_loot_share(life_events, life_summary):
+    """Dopłata DOUBLE / (Krew + Dusze zarobione)."""
+    b = (_summary_num("blood_total")(life_events, life_summary) or 0) + (_summary_num("souls_total")(life_events, life_summary) or 0)
+    return round(double_loot(life_events, life_summary) / b, 4) if b else None
+
+
+def rings_added_n(life_events, life_summary):
+    """Zmiany liczby pierścieni ze statu (`rings_changed`, source stat)."""
+    return _count(life_events, "rings_changed")
+
+
+def waves_n(life_events, life_summary):
+    """Fale Zsypu w życiu (bez startowej)."""
+    return _count(life_events, "wave_fell", lambda p: not p.get("start", False))
+
+
+def wave_victims_n(life_events, life_summary):
+    """Ofiary z fal Zsypu (Σ `wave_fell.n`)."""
+    return float(sum(int(p.get("n", 0) or 0) for p in _evs(life_events, "wave_fell")))
+
+
+def dragnet_waves_n(life_events, life_summary):
+    """Fale powiększone DRAGNET (`wave_fell.dragnet` = true; Q-196 c) – wprost z dziennika."""
+    return _count(life_events, "wave_fell", lambda p: bool(p.get("dragnet", False)))
+
+
+def dragnet_share(life_events, life_summary):
+    """Udział fal DRAGNET wśród fal Zsypu (bez startowej); z KEYSTONE HOOK oczekiwane 1/`wave_size_every_nth`."""
+    n = waves_n(life_events, life_summary)
+    return round(dragnet_waves_n(life_events, life_summary) / n, 4) if n else None
+
+
+def dragnet_victims_n(life_events, life_summary):
+    """Ofiary z fal DRAGNET (Σ `wave_fell.n` przy `dragnet` = true)."""
+    return float(sum(int(p.get("n", 0) or 0) for p in _evs(life_events, "wave_fell") if p.get("dragnet", False)))
+
+
+def kill_cap_final(life_events, life_summary):
+    """Limit piasku za zabójstwa (s/min) po ostatnim zakupie z `extra_totals` (P-068 A: ŁAŃCUCH OKUPU 15 → 30); brak = baza."""
+    v = None
+    for p in _evs(life_events, "upgrade_installed"):
+        for x in (p.get("extra_totals") or []):
+            if x.get("stat") == "kill_bonus_cap_s_per_min":
+                v = float(x.get("stat_value", 0) or 0)
+    return v
+
+
+def ring_max_used(life_events, life_summary):
+    """Najwyższy indeks pierścienia, przy którym stanęła ofiara (`victim_arrived.ring`, od 0) – czy RINGS ma sens (Q-198)."""
+    v = [int(p.get("ring", -1)) for p in _evs(life_events, "victim_arrived") if p.get("ring") is not None]
+    return float(max(v)) if v else None
+
+
+def chute_full_n(life_events, life_summary):
+    """Ile razy rynna była pełna (`chute_full`) – sygnał, że pierścienie są wąskim gardłem (Q-198)."""
+    return _count(life_events, "chute_full")
+
+
+def wave_max_n(life_events, life_summary):
+    """Największa fala w życiu (DRAGNET: ×2 co 5. falę)."""
+    v = [int(p.get("n", 0) or 0) for p in _evs(life_events, "wave_fell") if not p.get("start", False)]
+    return float(max(v)) if v else None
+
+
+def kill_capped_n(life_events, life_summary):
+    """Zabójstwa ucięte limitem C3 (`kill_bonus_capped`) – > 0 = gracz zabija szybciej niż limit (TALLY ma sens)."""
+    return _count(life_events, "kill_bonus_capped")
+
+
+def kill_capped_kill_n(life_events, life_summary):
+    """Jak `kill_capped_n`, tylko źródło `kill` (bez Pieca/Kwarcu)."""
+    return _count(life_events, "kill_bonus_capped", lambda p: p.get("source") == "kill")
+
+
+def kill_cap_hit_share(life_events, life_summary):
+    """Udział minut życia z co najmniej jednym ucięciem C3 (`kill_bonus_capped`)."""
+    ts = _tick_s(life_events)
+    mins = {int(int(ev.get("t", 0)) * ts // 60) for ev in life_events if ev.get("e") == "kill_bonus_capped"}
+    lt = life_time_s(life_events, life_summary)
+    return round(len(mins) / max(1.0, lt / 60.0), 3) if lt else None
+
+
+def kill_sand_s(life_events, life_summary):
+    """Piasek ze zabójstw (`sand_added.source = kill`) – C3."""
+    return _by_source(life_events, "sand_added").get("kill", 0.0)
+
+
+def ransom_stages(life_events, life_summary):
+    """Stopnie Okupu kupione w życiu (`counter_bought.item = ransom`); od M10 6 stopni, od P-069 A (D83) 8 stopni: limit 0,15 → 3, 0,40 → 8."""
+    return float(sum(1 for p in _evs(life_events, "counter_bought") if p.get("item") == "ransom"))
+
+
+def sand_rate_min(life_events, life_summary):
+    """Najniższe tempo piasku w życiu (`sand_rate_changed.rate`) – Okup do −40% (P-069 A) + Slow Grains + Cichy Piasek."""
+    v = [float(ev.get("p", {}).get("rate", 1.0)) for ev in life_events if ev.get("e") == "sand_rate_changed"]
+    return round(min(v), 4) if v else None
+
+
+def upgrade_totals_at_death(life_events, life_summary):
+    """`upgrade_totals` (suma premii z drzewka na koniec życia, 13 statów + D145)."""
+    return _summary_dict("upgrade_totals")(life_events, life_summary)
+
+
+M10_METRICS = {
+    "upgrades_bought": _summary_num("upgrades_bought"),
+    "upgrades_bought_per_life": _summary_num("upgrades_bought"),  # alias z kamienia §11.7
+    "upgrade_sand_spent_s": _summary_num("upgrade_sand_spent_s"),
+    "sand_spent_on_upgrades_s": _summary_num("upgrade_sand_spent_s"),  # alias z kamienia
+    "upgrade_sand_share": upgrade_sand_share,
+    "upgrade_sand_per_min": upgrade_sand_per_min,
+    "upgrade_first_at_s": upgrade_first_at_s,
+    "first_upgrade_at_s": upgrade_first_at_s,  # alias z kamienia
+    "upgrade_keystones": upgrade_keystones_n,
+    "keystones_reached": upgrade_keystones_n,  # alias z kamienia
+    "upgrade_notables": upgrade_notables_n,
+    "upgrade_by_branch": _summary_dict("upgrade_by_branch"),
+    "upgrade_share_by_branch": upgrade_branch_share,
+    "upgrade_nodes": upgrade_nodes,
+    "upgrade_share_by_node": upgrade_nodes,  # alias z kamienia (średnia = udział żyć)
+    "upgrade_first_node": upgrade_first_node,
+    "upgrade_totals": upgrade_totals_at_death,
+    "totals_at_death": upgrade_totals_at_death,  # alias z kamienia
+    "lever7_bought": _node_has("spring_bc_6"),  # dawny RACHUNEK RZEŹNIKA (spring_kc_6) – od P-068 A zwykły BUILD −5 s
+    "ransom_chain_bought": _node_has("hook_rc_3"),
+    "ransom_chain_at_s": _node_at("hook_rc_3"),
+    "double_n": double_n,
+    "double_rate": double_rate,
+    "double_chance_avg": double_chance_avg,
+    "double_loot": double_loot,
+    "loot_outcomes_n": loot_outcomes_n,
+    "double_expected": double_expected,
+    "upgrade_reset_ok": upgrade_reset_ok,
+    "double_loot_share": double_loot_share,
+    "rings_added_n": rings_added_n,
+    "waves_n": waves_n,
+    "wave_victims_n": wave_victims_n,
+    "wave_max_n": wave_max_n,
+    "dragnet_waves_n": dragnet_waves_n,
+    "dragnet_share": dragnet_share,
+    "dragnet_victims_n": dragnet_victims_n,
+    "kill_cap_final": kill_cap_final,
+    "ring_max_used": ring_max_used,
+    "chute_full_n": chute_full_n,
+    "kill_capped_n": kill_capped_n,
+    "kill_capped_kill_n": kill_capped_kill_n,
+    "kill_cap_hit_share": kill_cap_hit_share,
+    "kill_sand_s": kill_sand_s,
+    "ransom_stages": ransom_stages,
+    "sand_rate_min": sand_rate_min,
+}
+
+
 LIFE_METRICS = {
     "life_length_ticks": life_length_ticks,
     "life_length_s": life_length_s,
@@ -2551,6 +2914,8 @@ LIFE_METRICS = {
     "sand_removed_by_source": sand_removed_by_source,
     "sand_net_rate_60s": sand_net_rate_60s,
     "sand_net_rate_180s_flow": sand_net_rate_180s_flow,
+    "sand_net_rate_180s_active": sand_net_rate_180s_active,
+    "sand_net_rate_60s_active": sand_net_rate_60s_active,
     # M2
     "kills": _summary_num("kills"),
     "spared": _summary_num("spared"),
@@ -2898,6 +3263,7 @@ LIFE_METRICS = {
     "profile_shares": _summary_dict("profile_shares"),
     "m9_events_n": m9_events_n,
 }  # type: Dict[str, Callable[[List[dict], dict], object]]
+LIFE_METRICS.update(M10_METRICS)
 
 
 # ---------------------------------------------------------------- metryki na sesję

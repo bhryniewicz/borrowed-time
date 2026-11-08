@@ -1,0 +1,49 @@
+{
+ "id": "cog_gear_normal_installed",
+ "out": "assets/sprites/upgrade_tree/cog_gear_normal_installed.png",
+ "note": "M10: zębatka 32×32 za płytką węzła normal – installed (placeholder; obrót = taśmy Animatora _spin/_spin_rev)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "............VVVV................",
+   "...........VBBBBV...VVV.........",
+   "...........VBBBBV..VbbbV........",
+   "......VV...VBBBBVVVVbbbbV.......",
+   ".....VBBV.VVBbbbbbbVbbbFV.......",
+   "....VBBBVVbbbFFFFFFbbbbFV.......",
+   "...VBBBBBbFFFFFFFFFFFFFV........",
+   "...VBBBBbFFFffffffffFFFFV.VVV...",
+   "....VVBbFFffFFFFFFFFffFFFVFFFV..",
+   ".....VbFFffFFFFFFFFFFffFFFFFffV.",
+   "....VbFFffFFFFFFFFFFFFffffffffV.",
+   ".VVVVbFFfFFFFFFFFFFFFFFfffffffV.",
+   "VBBBBbFfFFFFFFFFFFFFFFFFfffVVV..",
+   "VBBBbFFfFFFFFFFFFFFFFFFfffffV...",
+   "VBBBbFFfFFFFFFFFFFFFfFfFffffV...",
+   "VBBBbFFfFFFFFFFFFfFfFfFfffffVVV.",
+   ".VVVbFFfFFFFFFFFfFfFfFfFfffffffV",
+   "...VbFFfFFFFFFFfFfFfFfFffffffffV",
+   "...VbFFfFFFFFFFFfFfFfFfFfffffffV",
+   "..VVVbFfFFFFFFFfFfFfFfFffffffffV",
+   ".VbbbbFFfFFFFFfFfFfFfFfffffVVVV.",
+   ".VbbbbFFffFFFFFfFfFfFffffffV....",
+   ".VbbbbFFFffFFFfFfFfFffffffV.....",
+   "..VbFFVFFFffFfFfFfFfffffffVV....",
+   "...VVV.VFFffffffffffffffffffV...",
+   "........VFffffffffffffffffffV...",
+   ".......VFFffffffffffffVVfffV....",
+   ".......VFFffVfffffffVV.VffV.....",
+   ".......VFfffVVVVffffV...VV......",
+   "........VfffV..VffffV...........",
+   ".........VVV...VffffV...........",
+   "................VVVV............"
+  ]
+ ]
+}

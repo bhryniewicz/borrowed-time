@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drive_sp_6"
+branch = &"drive"
+lane = 1
+ring = 6
+kind = &"normal"
+rank = 4
+code = &"sp"
+cost_sand_s = 170
+stat = &"machine_cycle_mult"
+op = &"mult"
+value = 0.95
+shown = -5.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"drive_dc_6", &"drive_hs_6", &"drive_keystone", &"drive_sp_5"])
+name_key = "NODE_DRIVE_SP_6_NAME"
+icon_id = &"icon_cog_oilcan"
+pos = Vector2(878, 350)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: OIL CAN VI · PL: OLIWIARKA VI · ROBOCZE"

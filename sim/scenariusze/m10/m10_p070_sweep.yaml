@@ -1,0 +1,29 @@
+# M10 · P-070 (Q-197 b, D149): kampania na danych (m10-kampania-dane) chybia D7 we wczesnej krzywej (życie 5 / 10 = 284 / 297 s
+# krwawego, 169 / 166 dusznego) i dochodzi do wygranej tylko u krwawego po 24–34 życiach. Szybki sweep jednej liczby naraz,
+# 15 żyć, ścieżka D145 + Okup (jak `lancuch`), seedy rozstawione (5000 / 6000 / 7000 – seed życia = seed + numer życia, więc
+# 4000–4002 to przesunięte kopie jednej sekwencji). Kandydaci: Okup tańszy w środku (stopnie 4–8 z 4 350 → 1 225 Dusz),
+# Blizny ×1,5 za minutę (D6), oba osobno.
+nazwa: m10-p070-sweep
+hipoteza: "Tańszy Okup w stopniach 4–8 wydłuża życie 10–15 (bliżej 600–900 s) bez zmiany życia 1; Blizny ×1,5 nie (wąskim gardłem jest odpływ)"
+kryterium: "life_length_s życie 1 ∈ [180, 240], życie 5 ∈ [360, 480], życie 10 ∈ [600, 900] – mediana bliżej celu niż `dane`"
+typ: sweep
+warianty:
+  - {_etykieta: dane}
+  - {_etykieta: okup-tanszy, counter.ransom_prices: [25, 50, 75, 100, 150, 200, 300, 400]}
+  - {_etykieta: blizny-1.5, life.scars_per_minute: 1.5}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [5000, 6000, 7000]
+zycia_na_sesje: 15
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, scars_per_life, years_gained, won, ransom_stages, kill_sand_s, sand_rate_min, perks_after, souls_total,
+          sand_net_rate_180s_active, actions_rejected, wins_n, lives_to_first_scene, power_jump, lives_ok]
+wiersze: [life_length_s, ransom_stages]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

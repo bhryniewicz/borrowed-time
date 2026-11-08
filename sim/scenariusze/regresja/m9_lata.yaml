@@ -7,6 +7,9 @@ nazwa: m9-lata
 hipoteza: "Lata, Kajdany, Scena i wygrana działają w pętli bota: 0 odrzuceń, L2 (żadne źródło poza czasem > 10% Progu naraz), etapy raz na życie, po wygranej Krąg II z Progiem 125"
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
+# M10: izolacja od drzewka Maszyny (punkt m9-lata co do sekundy) – boty strategii bez zębatek, losowy: zębatki poza zasięgiem
+nadpisania_stale: {upgrade_tree.cost_base: 1000000}
+parametry_bota: { upgrades: {} }
 warianty:
   - {_etykieta: pozne}
   - {_etykieta: zycie-d7, _meta: konto-srednie, hourglass.start_sand: 400}

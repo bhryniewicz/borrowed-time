@@ -1,0 +1,34 @@
+# M10 · kamień §11.7 / mechaniki/03 §12.4: DOUBLE (tor DRIVE `dc`, 1–3 pkt; A/B wartości ×2 = 2–6 pkt) i DRAGNET (KEYSTONE HOOK, co 5.
+# fala ×2) – czyste ścieżki (branches none), ceny z danych. Częstość DOUBLE vs szansa: pula per bot na 12 niezależnych seedach.
+nazwa: m10-double-dragnet
+hipoteza: "DOUBLE: częstość = szansa ± 1 pp; tor dc zwraca się (Δ życia ≥ 0) dopiero przy wartościach ×2; DRAGNET (ścieżka 400 s) skraca życie"
+kryterium: "pula DOUBLE ± 1 pp; Δ life_length_s vs bez (pary seedów)"
+typ: ab
+warianty:
+  - {_etykieta: bez, upgrade_tree.cost_base: 1000000}
+  - {_etykieta: double, bot.upgrades: {nodes: [drive_dc_0, drive_dc_1, drive_dc_2, drive_dc_3, drive_dc_4, drive_dc_5, drive_dc_6], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: double-x2, "upgrade_nodes/drive_dc_0.value": 0.02, "upgrade_nodes/drive_dc_1.value": 0.02, "upgrade_nodes/drive_dc_2.value": 0.02,
+     "upgrade_nodes/drive_dc_3.value": 0.04, "upgrade_nodes/drive_dc_4.value": 0.04, "upgrade_nodes/drive_dc_5.value": 0.04, "upgrade_nodes/drive_dc_6.value": 0.06,
+     bot.upgrades: {nodes: [drive_dc_0, drive_dc_1, drive_dc_2, drive_dc_3, drive_dc_4, drive_dc_5, drive_dc_6], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: fale, bot.upgrades: {nodes: [hook_wv_0, hook_wv_1, hook_wv_2, hook_wv_3], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: dragnet, bot.upgrades: {nodes: [hook_wv_0, hook_wv_1, hook_wv_2, hook_wv_3, hook_keystone], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+postacie: [condemned]
+boty: [krwawy, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400}
+metryki: [life_length_s, upgrade_sand_spent_s, upgrade_keystones, double_n, double_rate, double_chance_avg, double_expected, loot_outcomes_n,
+          double_loot, double_loot_share, waves_n, wave_victims_n, wave_max_n, blood_total, souls_total, years_gained, actions_rejected]
+wiersze: [life_length_s, years_gained, upgrade_sand_spent_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+pule:
+  - {nazwa: "DOUBLE: CZĘSTOŚĆ ≠ SZANSA (± 1 pp)", licznik: double_n, odjemna: double_expected, mianownik: loot_outcomes_n,
+     wariant: double, zakres: [-0.01, 0.01], min_mianownik: 200}
+  - {nazwa: "DOUBLE ×2: CZĘSTOŚĆ ≠ SZANSA (± 1 pp)", licznik: double_n, odjemna: double_expected, mianownik: loot_outcomes_n,
+     wariant: double-x2, zakres: [-0.01, 0.01], min_mianownik: 200}
+cele: []

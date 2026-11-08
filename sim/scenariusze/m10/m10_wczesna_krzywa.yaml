@@ -1,0 +1,27 @@
+# M10 · Q-197 b / P-070: wczesna krzywa D7 (życie 5 / 10) w m10-kampania-dane-2 nie reaguje na Okup tańszy ani Blizny ×1,5
+# (życie 5 / 10 krwawego 218 / 222 s co do sekundy). Hipoteza: winna jest ścieżka D145 kupiona od życia 1 (90 s z 180 s
+# startu, a Okup > 3 stopnie jest poza budżetem Dusz) – A/B: ścieżka vs zębatki poza zasięgiem, Okup w obu, seedy jak kampania-dane-2.
+nazwa: m10-wczesna-krzywa
+hipoteza: "Bez drzewka życie 5 / 10 wraca do poziomu M9 (≈ 320–500 s); z drzewkiem od życia 1 jest ≈ 220 s"
+kryterium: "life_length_s życie 5 / 10 bez > lancuch o ≥ 30%"
+typ: ab
+warianty:
+  - {_etykieta: lancuch}
+  - {_etykieta: bez-drzewka, upgrade_tree.cost_base: 1000000}
+  - {_etykieta: cost-base-5, upgrade_tree.cost_base: 5}
+  - {_etykieta: same-rings, bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: lancuch-bez-okupu-4plus, counter.ransom_prices: [25, 50, 100, 100000, 100000, 100000, 100000, 100000]}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 12
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, upgrade_sand_spent_s, rings_added_n, souls_total, blood_total, scars_per_life, years_gained, ransom_stages, kill_sand_s, perks_after, actions_rejected, lives_ok]
+wiersze: [life_length_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

@@ -5,6 +5,8 @@
 # M4: zakładki CRYSTALS (CrystalsTab), ROOMS (RoomsTab), DEMON (DemonTab) otwarte; żetony EffectChip i plakietki
 # kar pod klepsydrą (EffectChips); otwarcie Lady → DEMON, Zaplecza → ROOMS.
 # M8: zakładka ENVELOPES (EnvelopesTab – sklep Kopert, `FREE ×n`, następny Drobny Druk).
+# M10: przycisk `THE MACHINE · M` (zębatka napędu + napis) na całą szerokość pod siatką zasobów – ROBOCZE miejsce
+# (kamień M10 §2: „pod klepsydrą”, propozycja Grafika) → `GameAPI.decide(open_upgrade_tree)`.
 # UI tylko czyta stan i słucha EventBus – nic nie liczy, nic nie zapisuje.
 extends PanelContainer
 
@@ -28,6 +30,10 @@ var tab := &"machines"
 var _lists: Dictionary = {}  # zakładka → węzeł listy
 
 var _tab_buttons: Dictionary = {}
+var _machine_pulse: Panel  # M10: puls przycisku THE MACHINE do pierwszego otwarcia
+var _pulse_t := 0.0
+const MACHINE_TUT_FLAG := "FIRST_UPGRADE_TREE"
+const MACHINE_PULSE_S := 0.5  # ROBOCZE – półokres pulsu
 var _rooms_badge: PanelContainer  # M6: `!n` na zakładce ROOMS – Ocaleni na Progu czekają na decyzję
 
 @onready var _blood_icon: TextureRect = %BloodIcon
@@ -66,6 +72,7 @@ func _ready() -> void:
 	_swatch.add_theme_stylebox_override(&"panel", sw)
 	_build_tabs()
 	_build_lists()
+	_build_machine_button()
 	var chips := EffectChips.new()
 	$VBox/HourglassHud.add_sibling(chips)
 	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
@@ -80,6 +87,51 @@ func _ready() -> void:
 			EventBus.trophy_hung, EventBus.trophy_burnt, EventBus.hook_bought]:  # M7: kafel Trofeów/Haków
 		s.connect(_on_any)
 	refresh()
+
+
+## M10: THE MACHINE – wiersz pod siatką zasobów (ButtonSecondary 44 px, ikona napędu ×2 + `THE MACHINE · M` 16).
+func _build_machine_button() -> void:
+	var b := Button.new()
+	b.name = "MachineButton"
+	b.theme_type_variation = &"ButtonSecondary"
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 44)
+	var row := UiBits.hbox(4)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.add_child(UiBits.icon(&"icon_cog_hub", 2))
+	var l := UiBits.label(tr("UI_UT_HUD_TIP"), &"LabelLabel")
+	l.name = "Label"
+	row.add_child(l)
+	b.add_child(row)
+	b.pressed.connect(func() -> void: GameAPI.decide({"id": "open_upgrade_tree"}))
+	$VBox/Currency/VBox.add_child(b)
+	# Kamień M10 §10: do pierwszego otwarcia (flaga samouczka `FIRST_UPGRADE_TREE` w Meta) ramka 3 px `bone` miga
+	# co MACHINE_PULSE_S; „Ogranicz ruch” – ramka stała. Ramka jak fokus Theme (bez przezroczystości).
+	_machine_pulse = Panel.new()
+	_machine_pulse.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_machine_pulse.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var fr := StyleBoxFlat.new()
+	fr.draw_center = false
+	fr.border_color = Pal.BONE
+	fr.set_border_width_all(3)
+	fr.anti_aliasing = false
+	_machine_pulse.add_theme_stylebox_override(&"panel", fr)
+	_machine_pulse.visible = false
+	b.add_child(_machine_pulse)
+
+
+func _process(delta: float) -> void:
+	if _machine_pulse == null:
+		return
+	var waiting := Run.is_alive and not bool(Meta.tutorial_flags.get(MACHINE_TUT_FLAG, false))
+	if not waiting:
+		_machine_pulse.visible = false
+		return
+	if Settings.reduce_motion:
+		_machine_pulse.visible = true
+		return
+	_pulse_t = fmod(_pulse_t + delta, MACHINE_PULSE_S * 2.0)
+	_machine_pulse.visible = _pulse_t < MACHINE_PULSE_S
 
 
 func _notification(what: int) -> void:

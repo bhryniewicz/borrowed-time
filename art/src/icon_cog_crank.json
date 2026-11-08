@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_crank",
+ "out": "assets/sprites/upgrade_tree/icon_cog_crank.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   "...........VV...",
+   "..........VFFV..",
+   "..........VFfV..",
+   "..........VFfV..",
+   "..........VFfV..",
+   "..........VffV..",
+   "...VVV....VVVV..",
+   "..VbBbVVVVVbV...",
+   ".VbVVbBBBBBBbV..",
+   ".VBVVbbbbbbbfV..",
+   ".VbbbfVVVVVVV...",
+   "..VfffV.........",
+   "...VVV..........",
+   "................",
+   "................"
+  ]
+ ]
+}

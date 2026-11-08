@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_aureola_moneta",
+ "out": "assets/sprites/upgrade_tree/icon_cog_aureola_moneta.png",
+ "note": "M10: ikona premii aureola_moneta 16×16 – brak w machine-hd-icons.png (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "...VVVVVVVVVV...",
+   "..VBBBBBBBBBBV..",
+   ".VBbVVVVVVVVbBV.",
+   "..VbbbbbbbbbbV..",
+   "...VVVVVVVVVV...",
+   "....VbbbbbbV....",
+   "...VbBBBBBBbV...",
+   "..VbBBbbbbBBbV..",
+   "..VbBbFFFFbBbV..",
+   "..VbBbFbbFbBbV..",
+   "..VbBbFFFFbBbV..",
+   "..VbBBbbbbBBfV..",
+   "...VbBBBBBBfV...",
+   "....VffffffV....",
+   ".....VVVVVV.....",
+   "................"
+  ]
+ ]
+}

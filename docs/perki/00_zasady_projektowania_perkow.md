@@ -206,7 +206,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | Stat | Typ | Domyślnie | Zakres | Kto czyta | Źródła zmian |
 | --- | --- | --- | --- | --- | --- |
 | `envelope_price_blood_mult` | float | 1.0 | 0.7–1.5 | `EnvelopeShop` | Cheap Envelopes 0.9, Pact of the Flock 1.25 |
-| `envelope_next_price_mult` | float | 1.0 | 1–2 | `EnvelopeShop` | Lichwa (karta) 1.5 na następną |
+| `envelope_next_price_mult` | float | 1.0 | 1–2 | `EnvelopeShop` | Zdzierstwo (karta `usury`, PRICE GOUGE – Q-186) 1.5 na następną |
 | `envelope_bad_add` | int | 0 | 0–1 | `EnvelopeSystem` | Kajdany „Fałszywe Koperty” +1 |
 | `envelope_reroll_uses` | int | 0 | 0–1 | `EnvelopeSystem` | Free Reroll 1 |
 | `black_first_safe` | bool | false | – | `EnvelopeSystem` | Wax Seal |

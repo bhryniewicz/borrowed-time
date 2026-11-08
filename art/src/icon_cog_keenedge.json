@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_keenedge",
+ "out": "assets/sprites/upgrade_tree/icon_cog_keenedge.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "..............VV",
+   ".............VBV",
+   "............VBbV",
+   "...........VBbV.",
+   "..........VBbV..",
+   ".........VBbV...",
+   "........VBbV....",
+   ".......VBbV.....",
+   "..VV..VBbV......",
+   "..VfVVBbV.......",
+   "...VfVbV........",
+   "...VFfV.........",
+   "..VFfVfV........",
+   ".VFfV.VV........",
+   "VFfV............",
+   "VVV............."
+  ]
+ ]
+}

@@ -8,8 +8,8 @@ typ: regresja
 # M9 (2026-11-07): izolacja od Lat – `years: {}` (bot bez Ostatniej Szansy/Daniny/Pieczęci; nakładki domyka) i Próg 100000
 # (Kajdany i Scena nieosiągalne; lata z czasu i Naznaczonych dalej płyną → Blizny 1,0/min + 0,5/rok, D69). Bez izolacji
 # (`…-m9-bez-izolacji`): Ostatnia Szansa +60 s krwawego/dusznego (m2: 189–194 → 261–264 s, okno 60 s > 0), Kajdany w życiu D7.
-nadpisania_stale: {circles.1.threshold: 100000}
-parametry_bota: { years: {} }
+nadpisania_stale: {circles.1.threshold: 100000, upgrade_tree.cost_base: 1000000}   # M10: izolacja od drzewka Maszyny (także bot losowy – zębatki poza zasięgiem; strategii: upgrades {})
+parametry_bota: { years: {}, upgrades: {} }
 warianty:
   - {_etykieta: baza}
   - {_etykieta: zycie-d7, hourglass.start_sand: 400}

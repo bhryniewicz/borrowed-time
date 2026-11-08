@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_tt_0"
+branch = &"spring"
+lane = 2
+ring = 0
+kind = &"normal"
+rank = 1
+code = &"tt"
+cost_sand_s = 10
+stat = &"machine_cycle_mult_trial"
+op = &"mult"
+value = 0.98
+shown = -2.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"hub", &"spring_bl_0", &"spring_tt_1"])
+name_key = "NODE_SPRING_TT_0_NAME"
+icon_id = &"icon_cog_weight"
+pos = Vector2(370, 406)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: WEIGHT I · PL: ODWAŻNIK I · ROBOCZE"

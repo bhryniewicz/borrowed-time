@@ -10,6 +10,7 @@
 # Alembik: kotly alembic_cauldrons_start + kupione (alembic_cauldron_costs); saczenie alembic_time_s × stat
 # alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
 # czeka na alembic_collect: souls_x3 → Dusze × alembic_souls_mult wyceny z chwili ocalenia, inaczej +1 krysztal.
+# M10: CRUCIBLE (stat crystal_find_mult) przesuwa tabele (alembic_weights), ALEMBIC TIME – alembic_time_mult.
 # Smierc: karty, Prog i kotly przepadaja (nowe zycie = nowy system).
 # Specyfikacja: docs/mechaniki/06_ocaleni_chor_alembik.md, API.md §2.1/§3/§4.1. Instancja: Run.survivors.
 class_name SurvivorSystem
@@ -544,10 +545,30 @@ func _put_alembic(s: SurvivorInst, index: int) -> void:
 	})
 
 
+## Tabela Alembiku rodzaju po statach (M10 CRUCIBLE): stopnie = crystal_find_mult − 1; kazdy przesuwa
+## survivors.crystal_find_shift_pts pkt wagi z souls_x3 po rowno na survivors.crystal_find_targets (obecne w tabeli).
+## Tabela bez souls_x3 (Szczegolni, Niewinni) – bez zmian. Kolejnosc kluczy zostaje (determinizm pick_weighted).
+func alembic_weights(kind: StringName) -> Dictionary:
+	var w := DB.alembic_weights(kind)
+	var steps := (effects.stat(&"crystal_find_mult") if effects != null else 1.0) - 1.0
+	if steps <= 0.0 or not w.has(String(DB.ALEMBIC_SOULS)):
+		return w
+	var targets: Array = (DB.balance.get_value("survivors.crystal_find_targets", []) as Array).filter(
+		func(t: Variant) -> bool: return w.has(str(t)))
+	if targets.is_empty():
+		return w
+	var key := String(DB.ALEMBIC_SOULS)
+	var moved := minf(float(w[key]), steps * float(DB.balance.get_value("survivors.crystal_find_shift_pts", 0.0)))
+	w[key] = float(w[key]) - moved
+	for t: Variant in targets:
+		w[str(t)] = float(w[str(t)]) + moved / targets.size()
+	return w
+
+
 ## Koniec saczenia: wynik z tabeli rodzaju (strumien alembic) – kociol READY czeka na odbior.
 func _alembic_finish(index: int) -> void:
 	var c := cauldrons[index]
-	var w := DB.alembic_weights(c.survivor.kind)
+	var w := alembic_weights(c.survivor.kind)
 	var result: Variant = Rng.pick_weighted(STREAM, w.keys(), w.values())
 	c.result = StringName(str(result)) if result != null else DB.ALEMBIC_SOULS
 	c.ready = true
@@ -676,7 +697,7 @@ func alembic_json() -> Dictionary:
 		cs.append(d)
 	var tables := {}
 	for k in DB.ALEMBIC_KINDS:
-		tables[String(k)] = DB.alembic_weights(k)
+		tables[String(k)] = alembic_weights(k)
 	return {
 		"cauldrons": cs, "count": cauldrons.size(), "max": cauldrons_max(), "next_cost": next_cauldron_cost(),
 		"time_s": DB.balance.ticks_to_s(alembic_ticks()),

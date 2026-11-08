@@ -1,0 +1,34 @@
+{
+ "id": "icon_cog_tally",
+ "out": "assets/sprites/upgrade_tree/icon_cog_tally.png",
+ "note": "M10: ikona premii tally 16×16 – brak w machine-hd-icons.png (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "F": "flesh",
+  "f": "flesh-dark",
+  "r": "blood",
+  "D": "scab"
+ },
+ "frames": [
+  [
+   "................",
+   "..VVVVVVVVVVVV..",
+   ".VffffffffffffV.",
+   ".VfFFFFFFFFFFDV.",
+   ".VfFBFBFBFBFFDV.",
+   ".VfFBFBFBFBFFDV.",
+   ".VfFBFBFBFBFFDV.",
+   ".VfFBFBFBFBFFDV.",
+   ".VfFBBBBBBBFFDV.",
+   ".VfFBFBFBFBFFDV.",
+   ".VfFFFFFFFFFFDV.",
+   ".VDDDDDDDDDDDDV.",
+   "..VVVVVVVVVrVV..",
+   "..........VrV...",
+   ".........VrrV...",
+   "..........VV...."
+  ]
+ ]
+}

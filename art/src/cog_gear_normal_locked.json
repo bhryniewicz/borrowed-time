@@ -1,0 +1,47 @@
+{
+ "id": "cog_gear_normal_locked",
+ "out": "assets/sprites/upgrade_tree/cog_gear_normal_locked.png",
+ "note": "M10: zębatka 32×32 za płytką węzła normal – locked (placeholder; obrót = taśmy Animatora _spin/_spin_rev)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "............VVVV................",
+   "...........VAAAAV...VVV.........",
+   "...........VAAAAV..VAAAV........",
+   "......VV...VAAAAVVVVAAAAV.......",
+   ".....VAAV.VVAAAAAAAVAAAAV.......",
+   "....VAAAVVAAAAAAAAAAAAAAV.......",
+   "...VAAAAAAAAAAAAAAAAAAAV........",
+   "...VAAAAAAAAVVVVVVVVAAAAV.VVV...",
+   "....VVAAAAVVAAAAAAAAVVAAAVAAAV..",
+   ".....VAAAVVAAAAAAAAAAVVAAAAAvvV.",
+   "....VAAAVVAAAAAAAAAAAAVVvvvvvvV.",
+   ".VVVVAAAVAAAAAAAAAAAAAAVvvvvvvV.",
+   "VAAAAAAVAAAAAAAAAAAAAAAAVvvVVV..",
+   "VAAAAAAVAAAAAAAAAAAAAAAvVvvvV...",
+   "VAAAAAAVAAAAAAAAAAAAvAvAVvvvV...",
+   "VAAAAAAVAAAAAAAAAvAvAvAvVvvvVVV.",
+   ".VVVAAAVAAAAAAAAvAvAvAvAVvvvvvvV",
+   "...VAAAVAAAAAAAvAvAvAvAvVvvvvvvV",
+   "...VAAAVAAAAAAAAvAvAvAvAVvvvvvvV",
+   "..VVVAAVAAAAAAAvAvAvAvAvVvvvvvvV",
+   ".VAAAAAAVAAAAAvAvAvAvAvVvvvVVVV.",
+   ".VAAAAAAVVAAAAAvAvAvAvVVvvvV....",
+   ".VAAAAAAAVVAAAvAvAvAvVVvvvV.....",
+   "..VAAAVAAAVVAvAvAvAvVVvvvvVV....",
+   "...VVV.VAAvvVVVVVVVVvvvvvvvvV...",
+   "........VAvvvvvvvvvvvvvvvvvvV...",
+   ".......VAAvvvvvvvvvvvvVVvvvV....",
+   ".......VAAvvVvvvvvvvVV.VvvV.....",
+   ".......VAvvvVVVVvvvvV...VV......",
+   "........VvvvV..VvvvvV...........",
+   ".........VVV...VvvvvV...........",
+   "................VVVV............"
+  ]
+ ]
+}

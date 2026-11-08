@@ -1,0 +1,30 @@
+# M10 · Q-197 b / P-070: kampania konto nowe → 40 żyć NA DANYCH (P-068 A + P-069 A) na NIEZALEŻNYCH seedach 8000 / 9000 / 10000
+# (seed życia = seed + numer życia, więc 4000–4002 z m10-kampania-dane to przesunięte kopie jednej sekwencji – lives_to_win
+# 25 / 24 / 34 to w praktyce 1–2 próby). Ścieżka D145 + Okup (`lancuch`). Warianty P-070 z m10-p070-sweep (15 żyć, seedy
+# 5000–7000): okup-tanszy (stopnie 4–8: 4 350 → 1 225 Dusz), blizny-1.5 (`life.scars_per_minute` 1,0 → 1,5) – weryfikacja.
+nazwa: m10-kampania-dane-2
+hipoteza: "Krwawy wygrywa Krąg I w 15–25 życiu, udane życie 40–50 min; czas kampanii 6–10 h; duszny i pol-na-pol nie wygrywają"
+kryterium: "lives_to_win ∈ [15, 25], win_life_s ∈ [2400, 3000], campaign_time_to_win_s ∈ [21600, 36000]; życie 1/5/10 w D7"
+typ: kampania
+warianty:
+  - {_etykieta: dane}
+  - {_etykieta: okup-tanszy, counter.ransom_prices: [25, 50, 75, 100, 150, 200, 300, 400]}
+  - {_etykieta: blizny-1.5, life.scars_per_minute: 1.5}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 40
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, scars_per_life, years_gained, years_peak, scene_reached, won, ransom_stages, kill_sand_s, sand_rate_min,
+          sand_net_rate_180s_active, perks_after, actions_rejected, lives_to_win, session_won, wins_n, win_life_s, campaign_time_to_win_s,
+          lives_to_first_scene, perks_final, lives_without_purchase, power_jump, lives_ok]
+wiersze: [life_length_s, years_gained, won, scars_per_life]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+  - {nazwa: "ŻYCIE UCIĘTE NA 80 MIN", metryka: life_length_s, zakres: [0, 4790]}
+cele: [life_length_s]

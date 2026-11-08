@@ -591,6 +591,33 @@
       "event": "last_chance_used",
       "delay_s": 1,
       "milestone": "M9"
+    },
+    {
+      "flag": "FIRST_UPGRADE_TREE",
+      "key": "TUT_FIRST_UPGRADE_TREE",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "M10",
+      "match": {
+        "id": "upgrade_tree"
+      }
+    },
+    {
+      "flag": "FIRST_UPGRADE_INSTALLED",
+      "key": "TUT_FIRST_UPGRADE_INSTALLED",
+      "event": "upgrade_installed",
+      "delay_s": 0,
+      "milestone": "M10"
+    },
+    {
+      "flag": "FIRST_KEYSTONE",
+      "key": "TUT_FIRST_KEYSTONE",
+      "event": "upgrade_installed",
+      "delay_s": 0,
+      "milestone": "M10",
+      "match": {
+        "kind": "keystone"
+      }
     }
   ]
 }

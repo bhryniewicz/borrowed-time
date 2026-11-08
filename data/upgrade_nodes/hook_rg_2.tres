@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook_rg_2"
+branch = &"hook"
+lane = 0
+ring = 2
+kind = &"normal"
+rank = 3
+code = &"rg"
+cost_sand_s = 25
+stat = &"rings_start"
+op = &"add"
+value = 1.0
+shown = 1.0
+unit = "count"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"hook_rc_3", &"hook_rg_1", &"hook_wv_2"])
+name_key = "NODE_HOOK_RG_2_NAME"
+icon_id = &"icon_cog_chain"
+pos = Vector2(416, 148)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: CHAIN II · PL: ŁAŃCUCH II · ROBOCZE"

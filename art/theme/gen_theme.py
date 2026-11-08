@@ -327,10 +327,13 @@ def write_fonts() -> None:
         "[resource]\n"
         "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
         'base_font = ExtResource("1_base")\n', encoding="utf-8")
+    # hd-body: cyfry z Silkscreen (BTBodyDigits.ttf – art/fonts/gen_body_digits.py, F9), reszta Pixelify Sans
     (ROOT / "assets/fonts/pixelify.tres").write_text(
-        '[gd_resource type="FontVariation" load_steps=2 format=3]\n\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="1_base"]\n\n'
+        '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
+        '[ext_resource type="FontFile" path="res://assets/fonts/BTBodyDigits.ttf" id="1_base"]\n'
+        '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
         "[resource]\n"
+        "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
         'base_font = ExtResource("1_base")\n', encoding="utf-8")
 
 

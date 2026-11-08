@@ -1,0 +1,32 @@
+{
+ "id": "icon_cog_chain",
+ "out": "assets/sprites/upgrade_tree/icon_cog_chain.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "................",
+   ".VVVV...........",
+   "VbBBbV..........",
+   "VBVVbV..........",
+   "VbVVfV..........",
+   "VbfffVV.........",
+   ".VVVVbVV........",
+   ".....VbfV.......",
+   "......VbVVVV....",
+   ".......VbBBbV...",
+   ".......VBVVbV...",
+   ".......VbVVfV...",
+   ".......VbfffVV..",
+   "........VVVVbV..",
+   "............VfV.",
+   ".............VV."
+  ]
+ ]
+}

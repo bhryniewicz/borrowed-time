@@ -1,0 +1,29 @@
+# M10 · D3b / kamień §11.7: sweep `upgrade_tree.cost_growth` 1,4 / 1,6 / 1,8 (ceny pierścieni 10…75 / 10…170 / 10…340 s) i A/B
+# `keystone_requires` any_lane_end vs all_lane_ends – polityka z profili (gałęzie, najtańszy dostępny). „Życie D7” (konto-srednie +
+# start 400), pary seedów 1–6. Alarmy: drzewko skraca życie (Δ < 0 vs bez), węzeł < 2% (martwy), > 90% pierwszych zakupów.
+nazwa: m10-cost-growth
+hipoteza: "Tańsze drzewko (1,4) mniej skraca życie, ale żadna krzywa cen nie daje Δ życia ≥ 0 przy polityce z profili"
+kryterium: "Δ life_length_s vs bez (pary seedów); keystones_reached; udział węzłów"
+typ: sweep
+warianty:
+  - {_etykieta: bez, upgrade_tree.cost_base: 1000000}
+  - {_etykieta: "g1.4", upgrade_tree.cost_growth: 1.4}
+  - {_etykieta: "g1.6"}
+  - {_etykieta: "g1.8", upgrade_tree.cost_growth: 1.8}
+  - {_etykieta: "g1.6-all-ends", upgrade_tree.keystone_requires: all_lane_ends}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400}
+metryki: [life_length_s, upgrades_bought, upgrade_sand_spent_s, upgrade_sand_share, upgrade_keystones, upgrade_notables, upgrade_share_by_branch,
+          upgrade_nodes, upgrade_first_node, years_gained, actions_rejected]
+sumy: [upgrade_nodes, upgrade_first_node]
+wiersze: [life_length_s, upgrade_sand_spent_s, years_gained]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

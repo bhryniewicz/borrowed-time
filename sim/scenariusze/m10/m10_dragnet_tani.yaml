@@ -1,0 +1,24 @@
+# M10 · DRAGNET (KEYSTONE HOOK: co 5. fala ×2): w m10-double-dragnet KEYSTONE (300 s) nieosiągalny przy rezerwie 120 s – mierzymy sam
+# efekt: cena KEYSTONE 10 s (upgrade_tree.keystone_cost – tylko pomiar wartości, nie propozycja), ścieżka WAVES 0–3 → KEYSTONE.
+nazwa: m10-dragnet-tani
+hipoteza: "DRAGNET wart ≥ +5% życia albo lat w porównaniu z samym torem WAVES (inaczej martwy niezależnie od ceny)"
+kryterium: "Δ life_length_s, years_gained, wave_victims_n vs fale (pary seedów)"
+typ: ab
+warianty:
+  - {_etykieta: fale, bot.upgrades: {nodes: [hook_wv_0, hook_wv_1, hook_wv_2, hook_wv_3], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: dragnet-10s, upgrade_tree.keystone_cost: 10,
+     bot.upgrades: {nodes: [hook_wv_0, hook_wv_1, hook_wv_2, hook_wv_3, hook_keystone], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400}
+metryki: [life_length_s, upgrade_keystones, waves_n, wave_victims_n, wave_max_n, chute_full_share, blood_total, souls_total, years_gained, actions_rejected]
+wiersze: [life_length_s, years_gained, wave_victims_n]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

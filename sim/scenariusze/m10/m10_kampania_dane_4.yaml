@@ -1,0 +1,31 @@
+# M10 · Q-198 → P-070 A (D83, 08.11): kampania konto nowe → 40 żyć na danych, ścieżka D145 kupowana DOPIERO, gdy stać na całe 90 s
+# (+ rezerwa 120 s, 50% nadwyżki → piasek ≥ 300 s). Do czasu kodu bramki w BotBase (Q-199) bramka EMULOWANA cenami w pamięci:
+# `price_mode node`, hook_rg_0 = 90 s, hook_rg_1/2 i hook_rc_3 = 0 s (ta sama suma 90 s, zakup naraz – identyczny skutek dla
+# gry; inne węzły bot nie kupuje, `branches: [none]`). Seedy niezależne 8000/9000/10000 (jak m10-kampania-dane-2 – pary).
+# Runda 1 (2026-11-08-m10-kampania-dane-3, spend_pct 0,5 → bramka przy piasku ≥ 300 s): ŁAŃCUCH 0 razy w 40 życiach × 9 sesji.
+# Runda 2: spend_pct 1,0 → bramka „90 s + rezerwa 120 s” = piasek ≥ 210 s (start 180 + Sand Reserve 30); kc10 – kandydat P-070 p. 3.
+# Runda 3 (2026-11-08, Q-199 wdrożony): prawdziwa bramka `path_whole: true` w BotBase zamiast emulacji cenami – ma dać ≈ wynik 3b.
+nazwa: m10-kampania-dane-4
+hipoteza: "Bez RINGS kupionego za wcześnie wczesna krzywa wraca (życie 5/10 krwawego ≈ 330/560 s), krwawy dalej wygrywa w 15–25 życiu"
+kryterium: "życie 5/10 > m10-kampania-dane-2 o ≥ 30%; lives_to_win ∈ [15, 25]; win_life_s ∈ [2400, 3000]"
+typ: kampania
+warianty:
+  - {_etykieta: path-whole}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: nowe }
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 40
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0} }
+metryki: [life_length_s, scars_per_life, years_gained, scene_reached, won, upgrades_bought, ransom_chain_bought, ransom_chain_at_s, ransom_stages,
+          kill_sand_s, ring_max_used, chute_full_n, sand_net_rate_180s_active, perks_after, actions_rejected, lives_to_win, session_won, wins_n,
+          win_life_s, campaign_time_to_win_s, lives_to_first_scene, perks_final, lives_without_purchase, power_jump, lives_ok]
+wiersze: [life_length_s, years_gained, won, ransom_chain_bought]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+  - {nazwa: "ŻYCIE UCIĘTE NA 80 MIN", metryka: life_length_s, zakres: [0, 4790]}
+cele: [life_length_s]

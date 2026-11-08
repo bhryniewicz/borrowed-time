@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_flywheel",
+ "out": "assets/sprites/upgrade_tree/icon_cog_flywheel.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "F": "flesh",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   ".....VVVVVV.....",
+   "...VVbBBBBbVV...",
+   "..VbBVVVVVVbfV..",
+   ".VbVV..VV..VVfV.",
+   ".VBV...VV...VfV.",
+   "VbV....VV....VfV",
+   "VBV....VV....VfV",
+   "VBVVVVVFFVVVVVfV",
+   "VbVVVVVFFVVVVVfV",
+   "VbV....VV....VfV",
+   "VbV....VV....VfV",
+   ".VbV...VV...VfV.",
+   ".VbVV..VV..VVfV.",
+   "..VfbVVVVVVffV..",
+   "...VVffffffVV...",
+   ".....VVVVVV....."
+  ]
+ ]
+}

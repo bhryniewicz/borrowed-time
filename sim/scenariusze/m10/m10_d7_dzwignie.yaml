@@ -1,0 +1,30 @@
+# M10 · P-063 B / D145 / D149: czy po P-068 (ŁAŃCUCH OKUPU podnosi Okup do 30% i limit zabójstw do 30 s/min) dźwignia spoza
+# drzewka dowozi życie D7 do 40–50 min. Baza każdego wariantu: P-068 w danych (nadpisanie), ścieżka D145 + Okup u każdego bota.
+# Jedna zmiana naraz: Upust drożeje wolniej (+20 → +10 pp), Upust daje +0:30 zamiast +0:15, piasek startowy +60 s (D7: 400 → 460).
+nazwa: m10-d7-dzwignie
+hipoteza: "Upust +10 pp/zakup (Krew krwawego: 13–37 tys. niewydanej) wydłuża życie D7 krwawego ≥ +20% bez nieskończonego życia; duszny bez zmian (nie kupuje Upustu)"
+kryterium: "Δ life_length_s vs p068 (pary seedów); sand_net_rate_60s_flow < 0; życia ≥ 2400 s"
+typ: ab
+warianty:
+  - {_etykieta: p068}
+  - {_etykieta: upust-10pp, counter.discount_step_pp: 0.1}
+  - {_etykieta: upust-30s, counter.discount_sand_s: 30}
+  - {_etykieta: start-460, hourglass.start_sand: 460}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, chciwy]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400, "upgrade_nodes/hook_rc_3.extra": [{stat: kill_bonus_cap_s_per_min, op: add, value: 15.0}]}
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, years_gained, won, scene_reached, counter_uses_by_item, sand_net_rate_60s_flow, sand_net_rate_180s_flow, kill_sand_s,
+          blood_total, blood_unspent_share, scars_per_life, actions_rejected]
+wiersze: [life_length_s, years_gained, won]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s BEZ STRATY PIASKU)", metryka: sand_net_rate_180s_flow, zakres: [-5, -0.001], wymagana: false}
+  - {nazwa: "ŻYCIE UCIĘTE NA 80 MIN", metryka: life_length_s, zakres: [0, 4790]}
+cele: []

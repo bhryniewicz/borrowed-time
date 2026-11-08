@@ -1,0 +1,40 @@
+{
+ "id": "cog_plate_normal",
+ "out": "assets/sprites/upgrade_tree/cog_plate_normal.png",
+ "note": "M10: płytka węzła normal; pas ramki rangi przezroczysty – kolor rangi maluje GearNode (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVVVVVVVVVV",
+   "VfA..................fAV",
+   "VAV..................AVV",
+   "V..VVVVVVVVVVVVVVVVVV..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VvvvvvvvvvvvvvvvvA..V",
+   "V..VAAAAAAAAAAAAAAAAA..V",
+   "VfA..................fAV",
+   "VAV..................AVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVV"
+  ]
+ ]
+}

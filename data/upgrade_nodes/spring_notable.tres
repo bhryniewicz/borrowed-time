@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_notable"
+branch = &"spring"
+lane = 1
+ring = 3
+kind = &"notable"
+rank = 4
+code = &"bl"
+cost_sand_s = 120
+stat = &"blood_mult"
+op = &"mult"
+value = 1.1
+shown = 10.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"spring_bl_2", &"spring_bl_4"])
+name_key = "NODE_SPRING_NOTABLE_NAME"
+icon_id = &"icon_cog_coil"
+pos = Vector2(226, 350)
+gear_size = 32
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: COIL · PL: SPRĘŻYNA · ROBOCZE"

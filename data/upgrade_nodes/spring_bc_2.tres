@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_bc_2"
+branch = &"spring"
+lane = 0
+ring = 2
+kind = &"normal"
+rank = 2
+code = &"bc"
+cost_sand_s = 25
+stat = &"build_cost_sand_add_s"
+op = &"add"
+value = -3.0
+shown = -3.0
+unit = "s"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"spring_bc_1", &"spring_bc_3", &"spring_bl_2"])
+name_key = "NODE_SPRING_BC_2_NAME"
+icon_id = &"icon_cog_lever"
+pos = Vector2(274, 294)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: LEVER III · PL: DŹWIGNIA III · ROBOCZE"

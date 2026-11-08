@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"floor_tr_2"
+branch = &"floor"
+lane = 0
+ring = 2
+kind = &"normal"
+rank = 3
+code = &"tr"
+cost_sand_s = 25
+stat = &"trophy_chance_add"
+op = &"add"
+value = 3.0
+shown = 3.0
+unit = "pts"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"floor_sv_2", &"floor_tr_1", &"floor_tr_3"])
+name_key = "NODE_FLOOR_TR_2_NAME"
+icon_id = &"icon_cog_meathook"
+pos = Vector2(416, 552)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: MEAT HOOK III · PL: HAK RZEŹNICKI III · ROBOCZE"

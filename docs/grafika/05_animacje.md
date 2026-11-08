@@ -119,7 +119,20 @@ Kolejność odsłonięcia w grze (FateCard, M8 faza B): [pieczęć] → [wahanie
 | `node_next` | 48×24 | 2 | 2 | węzeł dostępny: ramka miga `bone` |
 | `hub` | 480×40 | 12 | 4 | napęd z klepsydrą; kręci się, gdy kupiony ≥ 1 węzeł |
 
-Rury kupione: ziarna piasku `flesh`/`bone` płyną od napędu (shader `sand_pipe`, krok 1 px grafiki co 1/8 s). Kręci się tylko to, za co zapłacono. Instalacja węzła: zębatka rusza, rura napełnia się piaskiem w ok. 0,5 s (DO ZROBIENIA klatki napełniania albo shader z parametrem `fill 0–1` skokowo co 1/8).
+### 8.1 W grze – M10 (`assets/anim/cog/cog.tres`, Animator; podłączone w `GearNode` i `upgrade_tree_screen.gd` – Grafik, Q-195)
+
+| Animacja | Kadr | Klatki | fps | Uwagi |
+| --- | --- | --- | --- | --- |
+| `cog_gear_normal_spin` / `_spin_rev` | 32×32 | 4 | 6 | zębatka kupionego węzła, pętla; `_rev` = klatki 0·3·2·1 (pierścień nieparzysty – sąsiednie zębatki w przeciwne strony) |
+| `cog_gear_notable_spin` / `_spin_rev` | 40×40 | 4 | 6 | j.w., NOTABLE |
+| `cog_gear_keystone_spin` / `_spin_rev` | 48×48 | 4 | 6 | j.w., KEYSTONE |
+| `cog_hub_spin` | 60×60 | 8 | 6 | napęd; kręci się, gdy kupiono ≥ 1 zębatkę |
+| `cog_install_flash` | 32×32 | 3 | 12 (tiki 1·2·2, hit 0) | błysk płytki przy montażu – zwykły węzeł |
+| `cog_install_flash_notable` / `_keystone` | 40×40 / 48×48 | 3 | 12 | j.w. wg rodzaju węzła (kadr = kadr `GearNode`) |
+
+Liczby: `art/anim/_gen_m10.py`, sekcja systemu „Ruch drzewka Maszyny”. Skala jak świat drzewka (×3, ×2 przy oddaleniu). Metal – bez krwi, bez `_reduced`.
+
+Rury kupione: ziarna piasku `flesh`/`bone` (cień `flesh-dark`) płyną od napędu – shader `shaders/sand_flow.gdshader`, krok 1 px rysunku co 1/8 s (8 kroków/s). Kręci się tylko to, za co zapłacono. **Montaż (Q-195, przyczyna → skutek):** `upgrade_installed` → rura od rodzica wypełnia się piaskiem w **5 krokach × 1/8 s = 0,625 s** (`FILL_S`, uniform `progress` skokowo; przy trasie z zagięciem odcinki po kolei), zębatka stoi na klatce 0 taśmy `_spin`; gdy piasek dojdzie do węzła – błysk `cog_install_flash*` wg rodzaju i start obrotu. „Ogranicz ruch”: od razu stan końcowy (rura pełna, wzór i zębatki na klatce 0, bez błysku).
 
 ## 9. Zaplecze
 

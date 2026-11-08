@@ -126,7 +126,7 @@ Dla kompletu: nic z Koperty nie trwa do końca życia; przekleństwo nie zabija 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 37 | Sypki Piasek | LOOSE SAND | 1 | −0:10 | raz | `instant sand −10 floor 5` | Sz, DD |
 | 38 | Zacięcie | JAMMED | 2 | Losowa pracująca Maszyna stoi | 0:20 | `timed flag machine_jammed{random_active}` | Sz, Cz, DD |
-| 39 | Lichwa (karta) | USURY | 3 | Następna Koperta +50% ceny | 1 zakup | `charges 1 envelope_next_price_mult 1.5` | Sz, DD |
+| 39 | Zdzierstwo (karta `usury`; d. Lichwa – Q-186) | PRICE GOUGE | 3 | Następna Koperta +50% ceny | 1 zakup | `charges 1 envelope_next_price_mult 1.5` | Sz, DD |
 | 40 | Pośpiech | HASTE | 3 | Klepsydra 2× szybciej | 0:15 | `timed sand_rate_mult ×2` | Cz, Po (klauzula), DD |
 | 41 | Zatwardziałość | HARDENED HEARTS | 3 | Następne 3 Próby −20 pkt | 3× | `charges 3 trial_survive_add −20` | Cz, Po (klauzula) |
 | 42 | Zgaszona Świeca | SNUFFED CANDLE | 4 | Jeden zwykły Ocalony **ucieka z Chóru** (d. z Celi) | raz | `trigger choir_remove_random` | Cz, Po (klauzula), DD |

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"floor_at_2"
+branch = &"floor"
+lane = 2
+ring = 2
+kind = &"normal"
+rank = 3
+code = &"at"
+cost_sand_s = 25
+stat = &"alembic_time_mult"
+op = &"mult"
+value = 0.9
+shown = -10.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"floor_at_1", &"floor_at_3", &"floor_sv_2"])
+name_key = "NODE_FLOOR_AT_2_NAME"
+icon_id = &"icon_cog_kociol"
+pos = Vector2(544, 552)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: CAULDRON III · PL: KOCIOŁ III · ROBOCZE"

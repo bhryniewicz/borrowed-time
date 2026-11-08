@@ -1,0 +1,32 @@
+# 2026-11-07 (Q-197 b): spring_kc_6 → spring_bc_6 (P-068 A, BUILD −5 s) – wynik sprzed zmiany mierzył RACHUNEK RZEŹNIKA; metryki tally_* → lever7_bought, kill_cap_final.
+# M10 · runda 2 polityk (m10-polityki-d7): w rundzie 1 ścieżka `nodes` bez `branches` = potem wszystkie gałęzie (bot kupował
+# dalej najtańsze zębatki, ~300 s) – tu `branches: [none]` zatrzymuje zakupy po ścieżce. Czyste węzły D145:
+# ŁAŃCUCH OKUPU (90 s) + Okup u każdego bota, RACHUNEK RZEŹNIKA (430 s), oba; porównanie z Okupem bez drzewka.
+nazwa: m10-polityki-d7-2
+hipoteza: "Same węzły D145 (bez reszty drzewka) wydłużają życie D7: Okup 30% ≥ +10% u bota z Duszami, RACHUNEK ≥ +10% u krwawego"
+kryterium: "Δ life_length_s vs okup-bez-drzewka (pary seedów) > +10%"
+typ: ab
+warianty:
+  - {_etykieta: bez, upgrade_tree.cost_base: 1000000}
+  - {_etykieta: okup-bez-drzewka, upgrade_tree.cost_base: 1000000, bot.economy_patch: {ransom: true}}
+  - {_etykieta: lancuch, bot.economy_patch: {ransom: true},
+     bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: rachunek, bot.economy_patch: {ransom: true},
+     bot.upgrades: {nodes: [spring_bc_0, spring_bc_1, spring_bc_2, spring_bc_3, spring_bc_4, spring_bc_5, spring_bc_6], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+  - {_etykieta: oba, bot.economy_patch: {ransom: true},
+     bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3, spring_bc_0, spring_bc_1, spring_bc_2, spring_bc_3, spring_bc_4, spring_bc_5, spring_bc_6], branches: [none], reserve_s: 120, spend_pct: 0.5}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation, chciwy]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+nadpisania_stale: {hourglass.start_sand: 400}
+metryki: [life_length_s, upgrades_bought, upgrade_sand_spent_s, ransom_chain_bought, ransom_chain_at_s, lever7_bought, kill_cap_final, ransom_stages,
+          sand_rate_min, kill_sand_s, kill_capped_kill_n, years_gained, scene_reached, won, blood_total, souls_total, scars_per_life,
+          sand_net_rate_180s_flow, actions_rejected]
+wiersze: [life_length_s, years_gained, upgrade_sand_spent_s, ransom_stages, kill_sand_s, kill_cap_final]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_bl_2"
+branch = &"spring"
+lane = 1
+ring = 2
+kind = &"normal"
+rank = 2
+code = &"bl"
+cost_sand_s = 25
+stat = &"blood_mult"
+op = &"mult"
+value = 1.03
+shown = 3.0
+unit = "%"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"spring_bc_2", &"spring_bl_1", &"spring_notable", &"spring_tt_2"])
+name_key = "NODE_SPRING_BL_2_NAME"
+icon_id = &"icon_cog_keenedge"
+pos = Vector2(274, 350)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: KEEN EDGE III · PL: OSTRZE III · ROBOCZE"

@@ -1,0 +1,144 @@
+# Klocki drzewka Maszyny (M10; spec docs/grafika/ekrany/upgrade_tree.md): teksty węzła (nazwa, premia, wartość
+# z jednostką), kolory rang, ikony – wyłącznie z definicji węzła (`MachineNodeDef.to_json()` / `preview` akcji
+# `buy_upgrade`) i pól `shown`/`unit`/`total` systemu. UI nie liczy premii (F9): `shown` i `total.shown_*` są z danych.
+# Teksty Projektanta (`NODE_*`, `STAT_*`) mogą jeszcze nie istnieć – wtedy kod premii wielkimi literami.
+class_name CogBits
+extends RefCounted
+
+const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V"]
+## Rozmiar kadru zębatki (px rysunku) i płytki wg `kind`.
+const CANVAS := {"normal": 32, "notable": 40, "keystone": 48, "hub": 60}
+const PLATE := {"normal": 24, "notable": 30, "keystone": 34}
+const BRANCHES: Array[String] = ["drive", "spring", "hook", "floor"]
+
+
+static func kind_of(n: Dictionary) -> String:
+	var k := str(n.get("kind", "normal"))
+	return k if CANVAS.has(k) else "normal"
+
+
+static func canvas_of(n: Dictionary) -> int:
+	return int(CANVAS[kind_of(n)])
+
+
+static func is_hub(n: Dictionary) -> bool:
+	return str(n.get("kind", "")) == "hub"
+
+
+## Ranga I–V → kolor ramki płytki (README systemu: `ash-light`, `flesh-dark`, `flesh`, `blood`, `alarm`).
+static func rank_color(rank: int) -> Color:
+	return [Pal.ASH_LIGHT, Pal.ASH_LIGHT, Pal.FLESH_DARK, Pal.FLESH, Pal.BLOOD, Pal.ALARM][clampi(rank, 0, 5)]
+
+
+## Ramka zablokowanej płytki: `panel`, dla rangi IV–V `scab` (README SchemNode).
+static func locked_frame(rank: int) -> Color:
+	return Pal.SCAB if rank >= 4 else Pal.PANEL
+
+
+static func _tr_or(key: String, fallback: String) -> String:
+	var t := TranslationServer.translate(key)
+	return fallback if t == key or t == "" else t
+
+
+## Nazwa premii toru: `STAT_<CODE>_NAME` (Projektant), bez tekstu – kod wielkimi literami.
+static func stat_name(n: Dictionary) -> String:
+	var code := str(n.get("code", ""))
+	return _tr_or("STAT_%s_NAME" % code.to_upper(), code.to_upper())
+
+
+## Opis premii: `STAT_<CODE>_DESC` z `{v}` = `shown` węzła (Projektant, Q-194); bez tekstu – pusty.
+## Krótka nazwa premii do kolumny TOTALS (`UI_UT_SHORT_<KOD>` – etykieta ekranu ≤ 10 znaków); brak – pełna.
+static func short_name(n: Dictionary) -> String:
+	var code := str(n.get("code", ""))
+	return _tr_or("UI_UT_SHORT_%s" % code.to_upper(), stat_name(n))
+
+
+## Krótka nazwa statu z `extra` węzła (drugi mod, np. limit zabójstw ŁAŃCUCHA OKUPU): `UI_UT_SHORT_STAT_<STAT>`
+## (etykieta ekranu ≤ 10 znaków); brak – id statu wielkimi literami.
+static func extra_short_name(stat: String) -> String:
+	return _tr_or("UI_UT_SHORT_STAT_%s" % stat.to_upper(), stat.to_upper())
+
+
+## Opis węzła: własny `NODE_<ID>_DESC` (gdy jest – np. węzeł z `extra`), inaczej `STAT_<KOD>_DESC`.
+## Spec (perki/02 §4.4): `{v}` = `shown`, `{x<i>}` = `extra[i].shown` – liczby z danych (TextFmt), bez reguł.
+static func stat_desc(n: Dictionary) -> String:
+	var spec := {"v": ["@shown", "num"]}
+	var node_key := "NODE_%s_DESC" % str(n.get("id", "")).to_upper()
+	if str(n.get("id", "")) != "" and TranslationServer.translate(node_key) != node_key:
+		var extra: Array = n.get("extra", [])
+		for i in extra.size():
+			spec["x%d" % i] = ["@extra.%d.shown" % i, "num"]
+		return TextFmt.desc(node_key, spec, n)
+	var key := "STAT_%s_DESC" % str(n.get("code", "")).to_upper()
+	if TranslationServer.translate(key) == key:
+		return ""
+	return TextFmt.desc(key, spec, n)
+
+
+## Nazwa węzła: `NODE_*_NAME`; zwykłe węzły bez własnej nazwy – nazwa premii.
+static func name_of(n: Dictionary) -> String:
+	if is_hub(n):
+		return _tr_or(str(n.get("name_key", "")), TranslationServer.translate("UI_UT_HUB"))
+	return _tr_or(str(n.get("name_key", "")), stat_name(n))
+
+
+## Czy węzeł ma własną nazwę do podpisu na drzewku (NOTABLE, KEYSTONE).
+static func has_title(n: Dictionary) -> bool:
+	return kind_of(n) in ["notable", "keystone"]
+
+
+static func branch_name(b: String) -> String:
+	return TranslationServer.translate("UI_UT_BRANCH_%s" % b.to_upper()) if b != "" else ""
+
+
+static func _signed(v: float) -> String:
+	return ("+" if v > 0.0 else "") + TextFmt.fmt(v, "num")
+
+
+## Wartość w jednostkach tabeli: `+3%`, `-2 S`, `+1`, `1/5 ×2` (krótko, plakietka) / `EVERY 5TH WAVE ×2`.
+static func value_text(shown: float, unit: String, short := true) -> String:
+	match unit:
+		"%", "pts":
+			return _signed(shown) + "%"
+		"s":
+			return _signed(shown) + " S"
+		"count":
+			return _signed(shown)
+		"step":
+			return TranslationServer.translate("UI_UT_STEP_FMT").format({"n": TextFmt.fmt(shown, "num")}) \
+				if not short else _signed(shown)
+		"nth":
+			return TranslationServer.translate("UI_UT_NTH_SHORT_FMT" if short else "UI_UT_NTH_FMT").format(
+				{"n": TextFmt.fmt(shown, "num")})
+	return "" if is_zero_approx(shown) else TextFmt.fmt(shown, "num")
+
+
+static func node_value(n: Dictionary, short := true) -> String:
+	return value_text(float(n.get("shown", 0.0)), str(n.get("unit", "")), short)
+
+
+## Przelicznik wkładu statu (jak `totals()`) na jednostki tabeli – z definicji węzła (shown / delta), bez reguł.
+static func shown_scale(n: Dictionary) -> float:
+	var v := float(n.get("value", 0.0))
+	var delta := v - 1.0 if str(n.get("op", "")) == "mult" else v
+	return float(n.get("shown", 0.0)) / delta if not is_zero_approx(delta) else 1.0
+
+
+static func icon_id(n: Dictionary) -> StringName:
+	return StringName(str(n.get("icon_id", "icon_cog_hub")))
+
+
+static func price_text(sand_s: float) -> String:
+	return TextFmt.fmt(sand_s, "mmss")
+
+
+## Plakietka pod węzłem: tło `void-2`, krawędź 2 px `ink`, Silkscreen 16.
+static func plaque(text: String, color: Color, icon: StringName = &"") -> PanelContainer:
+	var p := SchemBits.box(Pal.VOID_2, 2, Vector4(6, 1, 6, 1))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r := UiBits.hbox(6)
+	if icon != &"":
+		r.add_child(UiBits.icon(icon, 2))
+	r.add_child(UiBits.label(text, &"LabelLabel", color))
+	p.add_child(r)
+	return p

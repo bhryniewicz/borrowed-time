@@ -97,7 +97,8 @@ func run(args: PackedStringArray) -> int:
 ## (M9: nakladka Lat – Kajdany, Scena, koniec gry; Ostatnia Szansa, Danina, Pieczec) + bot.step()
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
-## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum/Sito) →
+## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum/Sito)
+## + bot.upgrade_step() (M10: drzewko Maszyny – buy_upgrade wg upgrade_policy) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
 ## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
 func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
@@ -131,6 +132,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 				bot.helper_step()
 			if Run.is_alive:
 				bot.trophy_step()
+			if Run.is_alive:
+				bot.upgrade_step()
 		var summary := GameAPI.last_summary.duplicate(true)
 		summary["perks_bought"] = bot.on_life_settled(GameAPI.last_summary.duplicate(true))
 		summary["scars_left"] = Meta.scars

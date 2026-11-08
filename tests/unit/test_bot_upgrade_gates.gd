@@ -1,0 +1,144 @@
+extends GutTest
+# Q-199 (P-070 A, D83): bramki polityki drzewka w BotBase – rings_gate (tor RINGS po 1. chute_full albo Tlumie)
+# i path_whole (lista `nodes` dopiero, gdy budzet pokrywa cala brakujaca sciezke, potem naraz). Bez nowych kluczy
+# zachowanie jak przed bramkami. Bot dziala tylko przez available_actions()/decide() (wym. 4).
+
+const PATH := ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"]
+
+func before_each() -> void:
+	EventBus.disable_log()
+	GameAPI.max_ticks = 0
+	Meta.reset()
+	GameAPI.start_life({"seed": 199})
+	Run.tutorial.skip_all()
+
+
+func after_each() -> void:
+	GameAPI.end_life(&"test")
+	DB.reset_overrides()
+	Meta.reset()
+
+
+## Akcja buy_upgrade w ksztalcie z GameAPI (statyczne testy pick_upgrade).
+func _buy(node: String, cost: float, stat: String, branch: String = "hook") -> Dictionary:
+	return {"id": &"buy_upgrade", "params": {"node": node}, "cost": {"sand_s": cost},
+		"preview": {"branch": branch, "stat": stat}}
+
+
+func _buys() -> Array[Dictionary]:
+	var out: Array[Dictionary] = [_buy("hook_rg_0", 10.0, "rings_start"), _buy("hook_wv_0", 10.0, "wave_size_add"),
+		_buy("floor_x_0", 5.0, "rings_start", "floor")]
+	return out
+
+
+func _sand() -> float:
+	return DB.balance.ticks_to_s(Run.sand_ticks)
+
+
+func _path_price() -> float:
+	var sum := 0.0
+	for id: String in PATH:
+		sum += float(UpgradeTreeSystem.price(StringName(id)))
+	return sum
+
+
+func test_rings_gate_open_rules() -> void:
+	assert_true(BotBase.rings_gate_open({}, 0, 0), "bez bramki zawsze otwarte")
+	var pol := {"rings_gate": {"chute_full_n": 1, "crowd_level": 1}}
+	assert_false(BotBase.rings_gate_open(pol, 0, 0))
+	assert_true(BotBase.rings_gate_open(pol, 1, 0), "po 1. chute_full")
+	assert_true(BotBase.rings_gate_open(pol, 0, 1), "przy Tlumie 1 (OR)")
+	assert_false(BotBase.rings_gate_open({"rings_gate": {"chute_full_n": 2}}, 1, 5), "brak klucza nie otwiera")
+
+
+func test_pick_without_ctx_unchanged() -> void:
+	var pol := {"branches": ["hook", "floor"]}
+	var a := BotBase.pick_upgrade(_buys(), pol, 100.0)
+	assert_eq(String(a["params"]["node"]), "hook_rg_0", "najtanszy w hook, remis – mniejsze id")
+
+
+func test_pick_skips_rings_when_gate_closed() -> void:
+	var pol := {"branches": ["floor", "hook"]}
+	var a := BotBase.pick_upgrade(_buys(), pol, 100.0, {"rings_open": false})
+	assert_eq(String(a["params"]["node"]), "hook_wv_0", "RINGS (takze w floor) pominiete")
+	a = BotBase.pick_upgrade(_buys(), pol, 100.0, {"rings_open": true})
+	assert_eq(String(a["params"]["node"]), "floor_x_0")
+
+
+func test_listed_nodes_exempt_from_rings_gate() -> void:
+	var pol := {"nodes": ["hook_rg_0"], "branches": ["floor"]}
+	var a := BotBase.pick_upgrade(_buys(), pol, 100.0, {"rings_open": false, "path_open": true})
+	assert_eq(String(a["params"]["node"]), "hook_rg_0")
+
+
+func test_path_closed_excludes_listed_everywhere() -> void:
+	var pol := {"nodes": ["hook_rg_0"], "branches": ["hook"]}
+	var a := BotBase.pick_upgrade(_buys(), pol, 100.0, {"path_open": false})
+	assert_eq(String(a["params"]["node"]), "hook_wv_0", "wezel listy nie wchodzi tez przez branches")
+
+
+func test_path_cost_counts_missing_only() -> void:
+	var ups := {"nodes": [{"id": "hook_rg_0", "state": "installed", "price": 10},
+		{"id": "hook_rg_1", "state": "available", "price": 15}, {"id": "hook_rg_2", "state": "locked", "price": 25},
+		{"id": "hook_rc_3", "state": "locked", "price": 40}]}
+	var pol := {"nodes": PATH}
+	assert_almost_eq(BotBase.path_cost(pol, ups), 80.0, 0.001)
+	assert_false(BotBase.path_whole_open(pol, ups, 79.0))
+	assert_true(BotBase.path_whole_open(pol, ups, 80.0))
+
+
+func test_path_whole_waits_then_buys_all_at_once() -> void:
+	var total := _path_price()
+	# rezerwa tak, by budzet (piasek − rezerwa) byl o 5 s mniejszy niz cala sciezka
+	var pol := {"nodes": PATH, "branches": ["none"], "path_whole": true, "reserve_s": _sand() - total + 5.0,
+		"spend_pct": 1.0}
+	var b := _PolicyBot.new(pol)
+	b.cache_reads = false
+	assert_gt(_sand() - float(pol["reserve_s"]), float(UpgradeTreeSystem.price(&"hook_rg_0")), "pierwszy wezel w budzecie")
+	assert_eq(b.upgrade_step(), 0, "budzet < cala sciezka – nic")
+	assert_eq(int(Run.upgrades.to_json()["count"]), 0)
+	Hourglass.add_sand(DB.balance.s_to_ticks(10.0), &"debug")
+	assert_eq(b.upgrade_step(), PATH.size(), "cala sciezka w jednym kroku")
+	for id: String in PATH:
+		assert_true(Run.upgrades.installed.has(StringName(id)), id)
+
+
+func test_path_without_gate_buys_piecewise() -> void:
+	var reserve := _sand() - float(UpgradeTreeSystem.price(&"hook_rg_0")) - 1.0
+	var b := _PolicyBot.new({"nodes": PATH, "reserve_s": reserve, "spend_pct": 1.0})
+	b.cache_reads = false
+	assert_eq(b.upgrade_step(), 1, "bez path_whole – jak dawniej, wezel po wezle")
+
+
+func test_rings_gate_opens_after_chute_full_in_life() -> void:
+	var pol := {"branches": ["hook"], "rings_gate": {"chute_full_n": 1}, "reserve_s": 0.0, "spend_pct": 1.0}
+	var b := _PolicyBot.new(pol)
+	b.cache_reads = false
+	Hourglass.add_sand(DB.balance.s_to_ticks(500.0), &"debug")
+	b.upgrade_step()
+	var bought: Array = Run.upgrades.installed.filter(func(n: StringName) -> bool:
+		return String(n).begins_with("hook_rg"))
+	assert_eq(bought.size(), 0, "przed chute_full bez RINGS")
+	EventBus.emit(&"chute_full", {"gutter": 1, "rings": 4})
+	assert_eq(b.chute_full_count(), 1)
+	GameAPI.end_life(&"test")
+	GameAPI.start_life({"seed": 200})
+	Run.tutorial.skip_all()
+	assert_eq(b.chute_full_count(), 0, "licznik per zycie")
+	EventBus.emit(&"chute_full", {"gutter": 1, "rings": 4})
+	Hourglass.add_sand(DB.balance.s_to_ticks(500.0), &"debug")
+	var ok := false
+	for i in 4:
+		b.upgrade_step()
+		if Run.upgrades.installed.has(&"hook_rg_0"):
+			ok = true
+			break
+	assert_true(ok, "po chute_full RINGS dostepne")
+
+
+class _PolicyBot extends BotBase:
+	var params: Dictionary = {}
+
+	func _init(pol: Dictionary) -> void:
+		super(0)
+		params = {"upgrades": pol}

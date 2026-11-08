@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_bc_6"
+branch = &"spring"
+lane = 0
+ring = 6
+kind = &"normal"
+rank = 4
+code = &"bc"
+cost_sand_s = 170
+stat = &"build_cost_sand_add_s"
+op = &"add"
+value = -5.0
+shown = -5.0
+unit = "s"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"spring_bc_5", &"spring_bl_6", &"spring_keystone"])
+name_key = "NODE_SPRING_BC_6_NAME"
+icon_id = &"icon_cog_lever"
+pos = Vector2(82, 294)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: LEVER VII · PL: DŹWIGNIA VII · P-068 A (D83): powrót do BUILD −5 s (dawny RACHUNEK RZEŹNIKA – limit zabójstw przeniesiony do hook_rc_3 jako extra) · ROBOCZE"

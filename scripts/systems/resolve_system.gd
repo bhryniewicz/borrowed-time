@@ -28,13 +28,19 @@
 # liczba (pomocnik, krysztaly, Laski, Kwarc, Onyks nie dzialaja – mechaniki/10 §2.9); card_loot_mult (stat_ctx z
 # kontekstem {currency, family}) mnozy lup; po kazdej ofierze zuzycie ladunkow: trial (tylko rzut – role stale Cewki
 # nie zuzywaja), loot (ofiara z lupem > 0 w swojej walucie) – EffectSystem.consume.
-# Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, 08 §2.7. Instancja: Run.resolve.
+# M10 (drzewko Maszyny): DOUBLE – po lupie kazdej ofiary rzut Rng "upgrade" z szansa double_cycle_chance_pct ->
+# lup ofiary ×2 (cycle_doubled; preview.double_chance).
+# Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, §11, 08 §2.7.
+# Instancja: Run.resolve.
 class_name ResolveSystem
 extends RefCounted
 
 const TRIALS: StringName = &"trials"
 const LOOT: StringName = &"loot"
 const CRYSTALS: StringName = &"crystals"
+## M10: strumien DOUBLE (drzewko Maszyny) i zrodlo doplaty.
+const UPGRADE: StringName = &"upgrade"
+const SOURCE_DOUBLE: StringName = &"double"
 ## Tolerancja zaokraglen (stala techniczna).
 const EPS := 0.000001
 const PCT := 100.0
@@ -139,7 +145,10 @@ func verdict_closed(def: MachineDef, trial: bool) -> bool:
 func preview(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictionary:
 	var def := DB.machine(m.def_id) as MachineDef
 	var match_sin := sin_match(def, v)
-	var out := {"sin_match": match_sin, "family": String(def.family), "crystal": String(m.crystal)}
+	var out := {"sin_match": match_sin, "family": String(def.family), "crystal": String(m.crystal),
+		"double_chance": effects.stat(&"double_cycle_chance_pct"),
+		"trophy_chance": trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" else 0.0,
+		"survivor_chance": survivor_chance(m, def) if def.family != &"verdict" else 0.0}
 	match def.family:
 		&"verdict":
 			out["blood"] = 0 if verdict_closed(def, false) else _blood(m, def, v, 1.0, match_sin)
@@ -226,10 +235,36 @@ func _resolve_one(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem
 		&"trial":
 			o = _trial(m, def, v, match_sin, idx, n, extra)
 	_ctx = {}
+	_double(m, def, v, o)
 	var cur := "blood" if int(o.get("blood", 0)) > 0 else ("souls" if int(o.get("souls", 0)) > 0 else "")
 	if cur != "":
 		effects.consume(EffectSystem.ON_LOOT, {"currency": cur, "family": String(def.family)})
 	return o
+
+
+## M10 DOUBLE: rzut na strumieniu upgrade z szansa double_cycle_chance_pct (0 = bez rzutu – strumien stoi).
+func roll_double() -> bool:
+	var p := effects.stat(&"double_cycle_chance_pct")
+	return p > 0.0 and Rng.roll(UPGRADE, p)
+
+
+## M10 DOUBLE: lup ofiary (Krew/Dusze > 0) ×2 – doplata Run.earn zrodlem double, o.doubled -> cycle_doubled.
+func _double(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, o: Dictionary) -> void:
+	var blood := int(o.get("blood", 0))
+	var souls := int(o.get("souls", 0))
+	if (blood <= 0 and souls <= 0) or not roll_double():
+		return
+	o["doubled"] = true
+	if blood > 0:
+		Run.earn(&"blood", blood, SOURCE_DOUBLE, m.id)
+		o["blood"] = blood + blood
+	if souls > 0:
+		Run.earn(&"souls", souls, SOURCE_DOUBLE, m.id)
+		o["souls"] = souls + souls
+	EventBus.emit(&"cycle_doubled", {
+		"machine": m.id, "def": String(def.id), "family": String(def.family), "victim": v.id, "blood": blood,
+		"souls": souls, "chance": effects.stat(&"double_cycle_chance_pct"),
+	})
 
 
 ## Proba (M2) + Cewka Losu (role) i Sloj Krwi (trzy wyniki) – M5. Jeden rzut strumienia trials (role stale – bez rzutu).
@@ -320,8 +355,7 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		if trophy_kind != &"":
 			trophy = true
 		else:
-			var chance := minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")
-				+ (_helper_trophy_pts(m) if trial else 0.0)) / PCT, effects.stat(&"trophy_chance_cap"))
+			var chance := trophy_chance(m, def, trial)
 			if chance > 0.0:
 				trophy = Rng.roll(LOOT, chance)
 			if trophy:
@@ -351,6 +385,25 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 		if trophies != null:
 			trophies.add(trophy_kind, v, m.id)
 	return o
+
+
+## Szansa Trofeum zwyklego (0–1) przy zabojstwie: (def.trophy_chance + trophy_chance_add + Kat w Probie) / 100,
+## max trophy_chance_cap. Jedno zrodlo dla rzutu i UI (F9; M10 drzewko TROPHY %).
+func trophy_chance(m: MachineSystem.MachineInst, def: MachineDef, trial: bool) -> float:
+	return minf((float(def.trophy_chance) + effects.stat(&"trophy_chance_add")
+		+ (_helper_trophy_pts(m) if trial else 0.0)) / PCT, effects.stat(&"trophy_chance_cap"))
+
+
+## Szansa Ocalonego (0–1) przy przezyciu zwyklej ofiary: (baza + survivor_chance_add + Opal pkt) / 100 ×
+## survivor_chance_mult × Opal mult, max survivor_chance_cap. Jedno zrodlo dla rzutu i UI (F9; M10 SURVIVOR %).
+func survivor_chance(m: MachineSystem.MachineInst, def: MachineDef) -> float:
+	# M3 (Q-047): survivor_chance_mult (Pact of the Flock ×1.5, Opal ×2) na sumie punktow, potem twardy cap.
+	# M4: Opal – Pokuta +pkt (survivor_points), Proba ×mult (survivor_mult); cap bez zmian (F9).
+	var base_pts := float(DB.balance.get_value("resolve.breath_survivor_pts", 0.0)) \
+		if def.special_rule == RULE_BREATH else float(def.survivor_chance)
+	return minf((base_pts + effects.stat(&"survivor_chance_add")
+		+ _crystal(m, &"survivor_points")) / PCT * effects.stat(&"survivor_chance_mult")
+		* _crystal(m, &"survivor_mult", 1.0), effects.stat(&"survivor_chance_cap"))
 
 
 ## Rodzaj Trofeum bez rzutu: Szczegolny -> jego specjalne (zawsze); Naznaczony w Wyroku tier >= marked_min_tier ->
@@ -400,13 +453,7 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	var survivor := false
 	if not nothing:
 		Run.earn(&"souls", souls, &"machine", m.id)
-		# M3 (Q-047): survivor_chance_mult (Pact of the Flock ×1.5, Opal ×2) na sumie punktow, potem twardy cap.
-		# M4: Opal – Pokuta +pkt (survivor_points), Proba ×mult (survivor_mult); cap bez zmian (F9).
-		var base_pts := float(DB.balance.get_value("resolve.breath_survivor_pts", 0.0)) \
-			if def.special_rule == RULE_BREATH else float(def.survivor_chance)
-		var chance := minf((base_pts + effects.stat(&"survivor_chance_add")
-			+ _crystal(m, &"survivor_points")) / PCT * effects.stat(&"survivor_chance_mult")
-			* _crystal(m, &"survivor_mult", 1.0), effects.stat(&"survivor_chance_cap"))
+		var chance := survivor_chance(m, def)
 		if v.is_rare:
 			survivor = true
 		elif chance > 0.0:

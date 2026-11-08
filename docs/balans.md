@@ -13,7 +13,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 1. **Krew = „teraz”, Dusze = „później”.** Krew przychodzi szybciej (ok. 2,0/s z Maszyny tier I vs 1,6/s Dusz), snowballuje Passą, kupuje efekty natychmiastowe i czas (Upust, drożejący). Dusze rosną liniowo (Chór, Pokuta), kupują rzeczy trwałe (Okup, pomocnicy, Sito, Alembik).
 2. **Każdy run potrzebuje obu walut**, ale krwawy run ma móc wygrać *prawie* samą Krwią, a duszny *prawie* samymi Duszami. Mechanizm: druga waluta = ok. **20%** ceny Maszyn tier II–III; Próba płaci po połowie; Złomowisko 60 Krwi + 15 Dusz; Warsztat tylko klucz (zniżka −15% piasku na budowę – D14b). Jedyna część to Złom (D14, D14c – kryształy osobno); tier I kosztuje tylko piasek.
-3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa (także piasek z perków za zabójstwo, D70) dają max 0:15/min (do tego samego limitu liczą się też Piec, Zegar i Kwarc w Pokucie – D100–D102), Okup max −15%, Zegarmistrz w Chórze +0:05/min.
+3. **Czas jest wspólnym podatkiem.** Każdy zakup zabiera piasek. Dochód piasku nigdy nie może przekroczyć odpływu (1 s/s): zabójstwa (także piasek z perków za zabójstwo, D70) dają max 0:15/min (do tego samego limitu liczą się też Piec, Zegar i Kwarc w Pokucie – D100–D102), Okup max −15% (od M10 do −40% przez ŁAŃCUCH OKUPU – D150, D151), Zegarmistrz w Chórze +0:05/min.
 
 **Cel symulacji (Maszyny v3, Analityk):** żaden styl (krwawy / duszny / 50/50 / hazardowy) nie wygrywa w ponad **60%** symulacji; krwawy run wygrywa krótkie, ostre życia, duszny dłuższe; oba dochodzą do Progu Lat w podobnym czasie (35–45 min) [R].
 
@@ -35,11 +35,11 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 | Źródło | Ile | Limit | Skąd |
 | --- | --- | --- | --- |
-| Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą); od M9 limit modyfikowalny (Kajdany w dół, węzły M10 do 0:30 – D145, D148) | Krew i Dusze 2.3 [K] |
+| Zabójstwo | +1 s | max 0:15 na minutę (łącznie z Passą); od M9 limit modyfikowalny (Kajdany w dół, węzły M10 do 0:30 – ŁAŃCUCH OKUPU +0:15, D145, D148, D150) | Krew i Dusze 2.3 [K] |
 | Spalone Trofeum | +0:10 (`trophies.burn_sand_s`; było +0:20 – D101, ROBOCZE) | w limicie zabójstw C3 (`trophies.burn_kill_capped` true); taca max 4; piąte spala się samo; UI pokazuje piasek po limicie (`· CAP`) | Kolejka v3 [K], D101 |
 | Specjalne Trofeum Zegarmistrza | +0:15 (`trophies.special.clock_sand_s`; było +0:30 – D101, ROBOCZE) | w limicie zabójstw C3; 1 na zabitego Zegarmistrza | Kolejka v3 [K], D101 |
 | Upust (Lada, Krew) | +0:15 | cena 10% posiadanej Krwi (min 25), każdy kolejny +20 pp (10, 30, 50…%; D78, ROBOCZE – było +5 pp) | Krew i Dusze 4.2 [K] |
-| Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (3 zakupy: 25, 50, 100 Dusz); od M9 `ransom_cap` modyfikowalny 0–−30% (Zimny Chór 5%, węzły M10 w górę – D145, D148) | [K] |
+| Okup (Lada, Dusze) | piasek 5% wolniej do końca życia | max −15% (bazowo 3 stopnie: 25, 50, 100 Dusz); od M9 `ransom_cap` modyfikowalny; **od M10 maks. −40% i 8 stopni** (25 / 50 / 100 / 200 / 400 / 800 / 1 200 / 1 600 Dusz, ROBOCZE – D151; Zimny Chór 5%, ŁAŃCUCH OKUPU +25 pp – D150). Odpływ netto przy obu limitach 0,10 s/s, najgorszy stały 0,047 s/s – zapas ok. 5% tempa (D151) | [K] |
 | Cichy Piasek (Łaska) | −2% tempa | własny limit −4% (2 Łaski), niezależny od Okupu (D8c) | Koperty [R] |
 | Zegarmistrz w Chórze | +0:05 co minutę | 1 miejsce Szczególnego | Kolejka v3 [K] |
 | Odkupienie (Łaska) | +0:03 za każdego Ocalonego | max 2 Łaski | Koperty [R] |
@@ -173,7 +173,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Dział | Pozycja | Waluta | Cena | Efekt |
 | --- | --- | --- | --- | --- |
 | Czas | Upust | Krew | 10% posiadanej (min 25), +20 pp za każdy (D78, ROBOCZE) | +0:15 |
-| Czas | Okup | Dusze | 25 / 50 / 100 | piasek −5% (max −15%) |
+| Czas | Okup | Dusze | 25 / 50 / 100 (dalej 200 / 400 / 800 / 1 200 / 1 600 po podniesieniu limitu, D151) | piasek −5% (max −15%; do −40%, D151) |
 | Lata | Danina | Krew | 20% posiadanej (min 150), +10 pp, max 5/życie | +2 lata |
 | Lata | Ostatnia Szansa | Lata | 12 | raz na życie, wracasz z 1:00 |
 | Lata | Pieczęć | Lata | 5 (D24) | blokuje najbliższe Kajdany; przy progu z 2 Kajdanami – jedne z dwóch, gracz wybiera które |

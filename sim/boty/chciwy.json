@@ -159,5 +159,23 @@
       "heavy_sand"
     ]
   },
-  "years_note": "M9 · polityka Lat chciwego (BotBase.years_step, Q-179): klucze w tools/sim/bots.md; różnice vs DEFAULT_YEARS.greedy: Danina ×1,5 (zamiast 2), break_ids [heavy_sand]. ROBOCZE."
+  "years_note": "M9 · polityka Lat chciwego (BotBase.years_step, Q-179): klucze w tools/sim/bots.md; różnice vs DEFAULT_YEARS.greedy: Danina ×1,5 (zamiast 2), break_ids [heavy_sand]. ROBOCZE.",
+  "upgrades": {
+    "nodes": [
+      "spring_bc_0",
+      "spring_bc_1",
+      "spring_bc_2",
+      "spring_bc_3",
+      "spring_bc_4",
+      "spring_bc_5",
+      "spring_bc_6"
+    ],
+    "branches": [
+      "spring",
+      "drive"
+    ],
+    "reserve_s": 60,
+    "spend_pct": 1.0
+  },
+  "upgrades_note": "M10 · prosto po RACHUNEK RZEŹNIKA (BUILD k 0–5 → spring_bc_6, 430 s), potem SPRING → DRIVE; rezerwa 60 s, wydaje 100% nadwyżki. Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13."
 }

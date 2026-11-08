@@ -101,5 +101,14 @@
     "last_chance": true,
     "years_reserve": 0
   },
-  "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, tribute_mult = Danina gdy Krew ≥ cena × mult, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags = Zerwanie Kajdan tych tagów, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk, strojenie M13."
+  "years_note": "M9 · polityka Lat (BotBase.years_step – klucze w tools/sim/bots.md): last_chance = Ostatnia Szansa przy alarmie, tribute_mult = Danina gdy Krew ≥ cena × mult, seal_from_stage = Pieczęć przed etapem ≥ n, years_reserve = lat zostaje po Pieczęci/Zerwaniu, break_tags = Zerwanie Kajdan tych tagów, prefer_tags = kolejność tagów przy wyborze Kajdan (brak = DEFAULT_PREFER_TAGS: economy, time, automation, spare, gamble, kill). krwawy/duszny = DEFAULT_YEARS. ROBOCZE – Analityk, strojenie M13.",
+  "upgrades": {
+    "branches": [
+      "drive",
+      "spring"
+    ],
+    "reserve_s": 120,
+    "spend_pct": 0.5
+  },
+  "upgrades_note": "M10 · DRIVE (DOUBLE – łup ×2) → SPRING (TRIAL TIME). Klucze: BotBase.upgrade_step (nodes, branches, reserve_s, spend_pct, max_per_step) – tools/sim/bots.md. ROBOCZE – Analityk, strojenie M13."
 }

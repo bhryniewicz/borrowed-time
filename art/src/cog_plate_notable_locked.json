@@ -1,0 +1,45 @@
+{
+ "id": "cog_plate_notable_locked",
+ "out": "assets/sprites/upgrade_tree/cog_plate_notable_locked.png",
+ "note": "M10: płytka węzła notable; pas ramki rangi przezroczysty – kolor rangi maluje GearNode (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VAA........................AAV",
+   "VAV........................AVV",
+   "V..VVVVVVVVVVVVVVVVVVVVVVVV..V",
+   "V..VVVVvvvVVVvvvVVVvvvVVVvA..V",
+   "V..VVVvvvVVVvvvVVVvvvVVVvvA..V",
+   "V..VVvvvVVVvvvVVVvvvVVVvvvA..V",
+   "V..VvvvVVVvvvVVVvvvVVVvvvVA..V",
+   "V..VvvVVVvvvVVVvvvVVVvvvVVA..V",
+   "V..VvVVVvvvVVVvvvVVVvvvVVVA..V",
+   "V..VVVVvvvVVVvvvVVVvvvVVVvA..V",
+   "V..VVVvvvVVVvvvVVVvvvVVVvvA..V",
+   "V..VVvvvVVVvvvVVVvvvVVVvvvA..V",
+   "V..VvvvVVVvvvVVVvvvVVVvvvVA..V",
+   "V..VvvVVVvvvVVVvvvVVVvvvVVA..V",
+   "V..VvVVVvvvVVVvvvVVVvvvVVVA..V",
+   "V..VVVVvvvVVVvvvVVVvvvVVVvA..V",
+   "V..VVVvvvVVVvvvVVVvvvVVVvvA..V",
+   "V..VVvvvVVVvvvVVVvvvVVVvvvA..V",
+   "V..VvvvVVVvvvVVVvvvVVVvvvVA..V",
+   "V..VvvVVVvvvVVVvvvVVVvvvVVA..V",
+   "V..VvVVVvvvVVVvvvVVVvvvVVVA..V",
+   "V..VVVVvvvVVVvvvVVVvvvVVVvA..V",
+   "V..VVVvvvVVVvvvVVVvvvVVVvvA..V",
+   "V..VVvvvVVVvvvVVVvvvVVVvvvA..V",
+   "V..VvvvVVVvvvVVVvvvVVVvvvVA..V",
+   "V..VAAAAAAAAAAAAAAAAAAAAAAA..V",
+   "VAA........................AAV",
+   "VAV........................AVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ]
+ ]
+}

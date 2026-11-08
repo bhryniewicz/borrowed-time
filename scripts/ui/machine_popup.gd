@@ -57,6 +57,9 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 		col.add_child(jar)
 	elif m.has("p_survive"):
 		col.add_child(UiBits.label(tr("UI_TRIAL_FMT").format({"p": roundi(float(m["p_survive"]) * 100.0)})))
+	var odds := chances_text(m)  # M10: szanse po premiach drzewka (F9)
+	if odds != "":
+		col.add_child(UiBits.label(odds, &"LabelLabel", Pal.BONE_SHADE))
 	if int(m.get("helper_pts", 0)) != 0:  # M6 (D16, D91): pomocnik przy Maszynie – `TRIAL +10 · CONFESSOR`
 		col.add_child(UiBits.label(tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % int(m["helper_pts"]),
 			"name": SurvivorBits.class_name_text(StringName(str(m.get("helper_class", ""))))}), &"LabelLabel",
@@ -154,6 +157,18 @@ func place_near(machine_rect: Rect2, bounds: Rect2) -> void:
 		x = machine_rect.position.x - GAP - size.x
 	var y := clampf(machine_rect.position.y - GAP, bounds.position.y, bounds.end.y - size.y)
 	position = Vector2(roundf(x), roundf(y))
+
+
+## M10: `TROPHY 5% · SURVIVOR 12% · ×2 3%` – `trophy_chance`, `survivor_chance`, `double_chance` (0–1) ze snapshotu
+## Maszyny / preview `place_victim`; zero pomijane (np. Pokuta bez Trofeum, Wyrok bez Ocalenia, brak DOUBLE).
+static func chances_text(m: Dictionary) -> String:
+	var parts: Array[String] = []
+	for pair: Array in [["trophy_chance", "UI_CHANCE_TROPHY_FMT"], ["survivor_chance", "UI_CHANCE_SURVIVOR_FMT"],
+			["double_chance", "UI_CHANCE_DOUBLE_FMT"]]:
+		var v := float(m.get(pair[0], 0.0))
+		if v > 0.0:
+			parts.append(TranslationServer.translate(pair[1]).format({"p": TextFmt.fmt(v * 100.0, "num")}))
+	return " · ".join(parts)
 
 
 static func _num(s: float) -> String:

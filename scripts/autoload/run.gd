@@ -6,7 +6,8 @@
 #   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
 #   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
 #   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
-#   -> schematics -> demon -> tutorial -> life. HandSystem (M8) nie tickuje (Run.hand).
+#   -> schematics -> demon -> tutorial -> life. HandSystem (M8) i UpgradeTreeSystem (M10) nie tickuja (Run.hand,
+#   Run.upgrades).
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
 #   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
@@ -79,6 +80,8 @@ var trophies: TrophySystem = null
 ## M8: Koperty i Karty Losu, Reka.
 var envelopes: EnvelopeSystem = null
 var hand: HandSystem = null
+## M10: drzewko Maszyny (na to zycie, za piasek; nie tickuje – poza systems).
+var upgrades: UpgradeTreeSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -134,6 +137,7 @@ func start(opts: Dictionary = {}) -> void:
 	schematics = SchematicSystem.new(effects, demon)
 	envelopes = EnvelopeSystem.new(effects, demon)
 	hand = HandSystem.new(effects)
+	upgrades = UpgradeTreeSystem.new(effects)
 	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, envelopes,
 		schematics, demon, tutorial, life]
 	is_alive = true
@@ -146,6 +150,7 @@ func start_floor() -> void:
 	slots_total = int(effects.stat(&"slots_start"))
 	slots_used = 0
 	floor_sys.reset()
+	upgrades.start_life()
 	schematics.start_life()
 	var start_id := StringName(str(DB.balance.get_value("machines.start_machine", "")))
 	if start_id != &"" and DB.machine(start_id) != null:
@@ -365,6 +370,7 @@ func snapshot() -> Dictionary:
 		"trophies": trophies.to_json() if trophies != null else {},
 		"envelopes": envelopes.to_json() if envelopes != null else {},
 		"hand": hand.to_json() if hand != null else {},
+		"upgrades": upgrades.to_json() if upgrades != null else {},
 		"demon": demon.state_json() if demon != null else {},
 	}
 	d.merge(Hourglass.snapshot())

@@ -228,7 +228,7 @@
           "list"
         ],
         "cap": [
-          "counter.ransom_cap",
+          "stat:ransom_cap",
           "pct"
         ]
       }

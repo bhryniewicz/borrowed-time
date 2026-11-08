@@ -230,7 +230,7 @@ EnvelopeDef     id, source(shop|demon_offer), price{blood,souls,sand}, price_gro
 FateCardDef     id, name_en, kind, rarity, timing, effects[EffectDef], duration_s?, charges?, pool_tags[], is_bad, art, clause_ok
 EffectDef       type(add|mult|flag|once_per_life|trigger|set), stat (z rejestru), value, duration_s?, charges?, condition?, status(implemented|planned)
 PerkDef         id, branch, tier, base_cost, requires[], requires_any(int), effects[EffectDef], pact_price?: EffectDef, icon, pos{angle,radius,offset}
-MachineNodeDef  id, branch(drive|spring|hook|floor), lane, ring_k, rank(1–5), kind(normal|notable|keystone), cost_sand, requires[], effects[]
+MachineNodeDef  id, branch(drive|spring|hook|floor), lane, ring (k), rank(1–5), kind(hub|normal|notable|keystone), cost_sand_s, neighbors[], stat/op/value (+ extra[] dla kilku statów naraz – D150), code, shown/unit, gear_size, pos  (w kodzie M10; nazwy z M0 `ring_k`/`requires[]`/`effects[]` nieaktualne)
 CharacterDef    id, start_machine, modifiers[EffectDef], unlock{mode, lives?, goal?}, background, portrait, silhouette
 ShackleDef      id, tag, final: bool, effects[EffectDef], text_key
 Balance         start_sand, sand_rate, alarm_threshold, slots_start(4), rings_start(4), wave_size(2), wave_interval_s(15),
@@ -338,6 +338,10 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Lata trwałe między życiami | reset co życie |
 | `tear_envelope` (akcja z prośby Q-151), `envelope_blood_cost_mult`, `envelope_reroll_per_life` (kamień M8), „48 kart” | brak akcji – sesja startuje rozerwana (`envelope_torn` przy zakupie), `envelope_price_blood_mult`, `envelope_reroll_uses` (D111), ok. 70 kart (74 w danych – D107) |
 | „Mechanizm” i „Gniazdo” w tekstach kart (kamień M8 §2) | „Złom”, `+1 SLOT` (D111) |
+| `spring_kc_6`, BUTCHER'S TALLY / RACHUNEK RZEŹNIKA, `icon_cog_tally` jako ikona węzła (P-068 A) | `spring_bc_6` LEVER VII / DŹWIGNIA VII (BUILD −5 s); limit zabójstw podnosi `hook_rc_3` (`extra`) – D150; `icon_cog_tally` = zapas |
+| `data/machine_tree/` (perki), źródło efektu `upgrade:` (kamień M10 §2, Q-187), stat `rings_add` (kamień M10) | `data/upgrade_nodes/` (D36), źródło `node:<id>`, `rings_start` (Q-190) |
+| Okup maks. −30%, 6 stopni Okupu (D145 pierwotne) | maks. −40%, 8 stopni (D151) |
+| „Lichwa (karta)” (`mechaniki/10`, SLOWNIK) | Zdzierstwo / PRICE GOUGE (karta `usury`); Lichwa / USURY zostaje tylko Kajdanami (Q-186) |
 
 ## 12. Kanon nazw statów (rozjazdy ujednolicone 29.10)
 
@@ -549,4 +553,26 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Teksty | `SHACKLE_<ID>_NAME/_DESC`, `SHACKLE_SAY_1..4`, `DEMON_SCENE_1..3`, `DEMON_END_1..2`, `CIRCLE_1..7_RULE`, `TUT_FIRST_UNREST/_SHACKLE_PICKED/_SEAL/_BREAK/_TRIBUTE/_BLOOD_HOUR/_LAST_CHANCE` | `desc_args` (TextFmt) – liczby z danych |
 | Boty / metryki M9 | bot `chciwy` (EN `greedy`, `scripts/sim/bots/bot_greedy.gd`, `sim/boty/chciwy.json`), `BotBase.years_step()` / `years_policy()` (`last_chance`, `tribute_mult`, `seal_from_stage`, `break_tags`, `break_ids`, `years_reserve`, `prefer_tags`, `seal_first`, `reroll_offer_max`, `key_year`), 50 metryk M9, regresja `regresja/m9_lata.yaml`, punkt `m9-lata` | `tools/sim/bots.md`, `sim/KATALOG.md` |
 | Dźwignie `--override` | `years.time_rates`, `years.style_min_share`, `years.blood_hour_*`, `years.chapel_years_each`, `circles.<n>.<pole>` (`final_shackles` 0 = Scena bez Ostatnich), `shackles.<id>.*`, `profile.weights.<klucz>.w`, `victims.marked_*`, `life.scars_per_minute/_year` | |
-| Kolizja nazw (otwarta) | Kajdany USURY / LICHWA (`usury`) i zła karta M8 `usury` (`CARD_USURY`) | Q-186: przemianować kartę |
+| Kolizja nazw (**rozstrzygnięta**, Q-186) | Kajdany USURY / LICHWA (`usury`, źródło `shackle:usury`) i karta M8 `usury` (źródło `card:usury`, klucze `CARD_USURY_*`) | id zostają; nazwa karty na ekranie PRICE GOUGE / ZDZIERSTWO |
+
+## 21. Pojęcia i identyfikatory z M10 (kanon = kod + `mechaniki/API.md` §2.5, §3.y, §4.8 + `perki/02`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Drzewko Maszyny | `UpgradeTreeSystem` (`Run.upgrades`), `MachineNodeDef`, `data/upgrade_nodes/*.tres` (71: 70 + `hub`), generator `tools/data/gen_upgrade_nodes.py` (`--check`, `--print-table`) | tabela węzłów (format A) w `perki/02` §4.3; reset co życie (U1); ekran `ScreenUpgradeTree` (`scenes/screens/upgrade_tree/`, `GearNode`, `NodeCard`), przycisk `THE MACHINE · M` |
+| Hub | `hub` — EN THE DRIVE, PL NAPĘD (`NODE_HUB_NAME`) | zawsze `installed` |
+| Id węzła | `<gałąź>_<kod>_<k>` (np. `drive_sp_3`), `<gałąź>_notable`, `<gałąź>_keystone`; gałęzie `drive`, `spring`, `hook`, `floor` | kind `hub / normal / notable / keystone`; stany `installed / available / poor / locked` |
+| Kody torów (`def.code`, `STAT_<KOD>_NAME/_DESC`) | `hs` HELPER SPEED, `sp` SPEED, `dc` DOUBLE, `bc` BUILD, `bl` BLOOD, `tt` TRIAL TIME, `rg` RINGS, `wv` WAVES, `so` SOULS, `tr` TROPHY, `sv` SURVIVOR, `at` ALEMBIC TIME, `cf` CRYSTAL FIND, `dragnet`; **`kc` KILL CAP** (limit zabójstw C3, stat `kill_bonus_cap_s_per_min`; tylko jako `extra` ŁAŃCUCHA), **`rc` RANSOM CAP** (limit Okupu C6, stat `ransom_cap`) | D145, D150 |
+| Węzły D145 | `hook_rc_3` RANSOM CHAIN / ŁAŃCUCH OKUPU (`ransom_cap` +0,25, `extra` `kill_bonus_cap_s_per_min` +15, 40 s), `spring_bc_6` LEVER VII / DŹWIGNIA VII (BUILD −5 s) | D150; opis `NODE_HOOK_RC_3_DESC` (`{v}`, `{x0}`) |
+| `extra` / `extra_totals` | `MachineNodeDef.extra [{stat, op, value}]`; `total_preview.extra_totals`, `upgrade_installed.extra_totals` | drugi wiersz TOTAL w NodeCard (`UI_UT_SHORT_*`) |
+| `stat:<id>` w `TextFmt` | argument opisu = bieżąca wartość statu (np. `COUNTER_RANSOM_DESC` `{cap}` = `stat:ransom_cap`) | Q-196 |
+| Źródło efektu | `node:<id>` (nie `upgrade:`) | typ `upgrade_stat_mod` → `stat_mod` |
+| Akcje / zdarzenia M10 | `open_upgrade_tree`, `buy_upgrade {node}` (kind `upgrade`), `close_screen`; `upgrade_installed`, `upgrade_tree_reset`, `cycle_doubled`, `rings_changed`; `wave_fell` + `dragnet: bool`, `wave: int` | źródło waluty `double`; strumień `Rng` `upgrade` (DOUBLE); pauza `upgrade_tree` |
+| Staty M10 | `double_cycle_chance_pct`, `build_cost_sand_add_s`, `machine_cycle_mult_trial`, `alembic_time_mult`, `crystal_find_mult`, `wave_size_every_nth`, `rings_start`; `machine_cycle_mult` min 0,25; `ransom_cap` max 0,40 (D151) | `stats.json` |
+| Efekty M10 | `upgrade_stat_mod`, `cycle_double` | `effects_catalog.json` |
+| Teksty | `NODE_<ID>_NAME` ×71, `STAT_<KOD>_NAME/_DESC`, `UI_UT_SHORT_*`, `ACTION_OPEN_UPGRADE_TREE`, `ACTION_BUY_UPGRADE` (INSTALL), `TUT_FIRST_UPGRADE_TREE/_INSTALLED/_KEYSTONE` | |
+| Ikony i taśmy | `icon_cog_<ikona toru>` (21 + `icon_cog_tally` zapas), `cog_gear_{normal,notable,keystone}_spin[_rev]`, `cog_hub_spin`, `cog_install_flash[_notable/_keystone]`; rura `sand_flow.gdshader`, `mono_locked.gdshader` | placeholdery do końca MVP (D155) |
+| Czcionka cyfr | `BTBodyDigits.ttf` (cyfry Silkscreen w `hd-body`) | D154 |
+| Boty / metryki M10 | `BotBase.DEFAULT_UPGRADES`, `upgrade_policy` (`nodes`, `branches`, `reserve_s`, `spend_pct`); w toku Q-199: `rings_gate`, `path_whole`; metryki `upgrade_*`, `dragnet_waves_n`, `kill_cap_final`, `lever7_bought`, `sand_net_rate_{60,180}s_active`, `ring_max_used`, `chute_full_n` | `sim/KATALOG.md` „Drzewko Maszyny” |
+| Dźwignie `--override` | `upgrade_tree.cost_base`, `cost_growth`, `keystone_requires`, `notable_cost`, `keystone_cost`, `price_mode`, `upgrade_nodes/<id>.value`, `chute.dragnet_wave_mult`, `counter.ransom_prices` | |
+| ROBOCZE M10 (D156) | `price_mult_all` nie podnosi cen węzłów; status węzłów `ready` | |

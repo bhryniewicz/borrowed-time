@@ -149,11 +149,13 @@ func tick(_ticks: int = 1) -> void:
 
 # --- budowa ----------------------------------------------------------------------------------------------------
 
-## Koszt budowy sztuki (D15) po statach: piasek × build_sand_mult × build_cost_mult_<rodzina>; waluty × rodzina
-## (zaokraglone do 5); Zlom bez zmian. {sand_s, blood, souls, scrap, crystal_any}.
+## Koszt budowy sztuki (D15) po statach: piasek × build_sand_mult × build_cost_mult_<rodzina> + build_cost_sand_add_s
+## (M10 drzewko BUILD, ujemny; min 0); waluty × rodzina (zaokraglone do 5); Zlom bez zmian.
+## {sand_s, blood, souls, scrap, crystal_any}.
 func build_cost(def: MachineDef) -> Dictionary:
 	var fam := effects.stat(StringName("build_cost_mult_%s" % def.family))
-	var out := {"sand_s": def.cost_sand_s * effects.stat(&"build_sand_mult") * fam}
+	var out := {"sand_s": maxf(0.0, def.cost_sand_s * effects.stat(&"build_sand_mult") * fam
+		+ effects.stat(&"build_cost_sand_add_s"))}
 	var pm := effects.stat(&"price_mult_all")
 	if def.cost_blood > 0:
 		out["blood"] = ResolveSystem.round_currency(def.cost_blood * fam * pm)
@@ -440,6 +442,11 @@ func to_json() -> Array:
 				d["p_backfire"] = resolver.jar_backfire_p(d["p_survive"])
 				d["p_die"] = ResolveSystem.die_p(d["p_survive"], d["p_backfire"])
 		if def != null:
+			# M10 (F9): szanse Trofeum / Ocalonego / DOUBLE po statach – popup Maszyny nie liczy sam.
+			d["trophy_chance"] = resolver.trophy_chance(m, def, def.family == &"trial") if def.family != &"penance" \
+				else 0.0
+			d["survivor_chance"] = resolver.survivor_chance(m, def) if def.family != &"verdict" else 0.0
+			d["double_chance"] = effects.stat(&"double_cycle_chance_pct")
 			d["slot_size"] = def.slot_size
 			d["rule"] = String(def.special_rule)
 			d["sin"] = String(def.sin_id)

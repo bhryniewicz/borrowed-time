@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"floor_sv_2"
+branch = &"floor"
+lane = 1
+ring = 2
+kind = &"normal"
+rank = 3
+code = &"sv"
+cost_sand_s = 25
+stat = &"survivor_chance_add"
+op = &"add"
+value = 3.0
+shown = 3.0
+unit = "pts"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"floor_at_2", &"floor_sv_1", &"floor_sv_3", &"floor_tr_2"])
+name_key = "NODE_FLOOR_SV_2_NAME"
+icon_id = &"icon_cog_aureola"
+pos = Vector2(480, 552)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: HALO III · PL: AUREOLA III · ROBOCZE"

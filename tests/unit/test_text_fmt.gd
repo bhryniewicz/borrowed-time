@@ -60,7 +60,9 @@ func test_literal_digit_detection() -> void:
 
 func test_no_hardcoded_digits_in_m5_m6_scope() -> void:
 	# Q-158: perki i krysztaly tez na {x} + desc_args (Q-154 d) – bez filtra.
-	assert_eq(DB.desc_warnings(), [] as Array[String],
+	# M10: zbiorcze ostrzezenie o brakujacych tekstach NODE_* (Projektant) nie dotyczy cyfr w tekstach.
+	assert_eq(DB.desc_warnings().filter(func(w: String) -> bool: return not w.begins_with("UWAGA: upgrade_nodes:")),
+			[] as Array[String],
 			"Lada, Kaplica, Maszyny, perki, krysztaly, samouczek, Szczegolni Choru, pomocnicy – liczby z danych (Q-095, Q-125)")
 
 

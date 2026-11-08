@@ -134,13 +134,60 @@ const DEFAULT_YEARS := {
 const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble", "kill"]
 
 
+## M10: polityka drzewka Maszyny (upgrade_step) – `params.upgrades` profilu bota strategii (Analityk), a gdy go brak –
+## DEFAULT_UPGRADES[bot_name]. Pusta = bot nie kupuje zebatek. Kupuje bez ekranu (buy_upgrade przez decide), najwyzej
+## max_per_step wezlow na krok (domyslnie 1). Budzet kroku = (piasek − reserve_s) × spend_pct; wybor: najpierw
+## `nodes` (lista id po kolei – pierwszy dostepny w budzecie), potem `branches` (kolejnosc galezi; w galezi najtanszy
+## dostepny, remis – mniejsze id); brak `branches` = wszystkie galezie. Klucze: reserve_s, spend_pct (0–1), branches
+## [drive|spring|hook|floor], nodes [id], max_per_step. Liczby ROBOCZE (kamien M10 §7 p. 6: krwawy SPRING/DRIVE,
+## duszny HOOK/FLOOR, automation DRIVE).
+## Bramki (Q-199, P-070 A, D83 – opcjonalne; bez nich zachowanie jak wyzej):
+## rings_gate: {chute_full_n, crowd_level} – wezly statu rings_start (tor RINGS) dopiero, gdy w tym zyciu bylo
+##   >= chute_full_n zdarzen chute_full ALBO snapshot().chute.crowd_level >= crowd_level (brak klucza = ten warunek
+##   nie otwiera); wezly z `nodes` zwolnione z bramki.
+## path_whole: true – wezly z `nodes` dopiero, gdy budzet kroku >= suma cen niezainstalowanych wezlow listy; wtedy
+##   sciezka "otwarta" do konca zycia (bez ponownej bramki) i w tym kroku kupowana naraz (limit kroku >= dlugosc
+##   listy). Do otwarcia wezly listy nie sa kupowane takze z `branches`.
+## Stat toru RINGS (rings_gate, Q-199).
+const STAT_RINGS := &"rings_start"
+const DEFAULT_UPGRADES := {
+	"bloody": {"branches": ["spring", "drive"], "reserve_s": 120, "spend_pct": 0.5},
+	"soulful": {"branches": ["hook", "floor"], "reserve_s": 120, "spend_pct": 0.5},
+	"automation": {"branches": ["drive"], "reserve_s": 120, "spend_pct": 0.5},
+}
+
+
 ## M5: Maszyny rozebrane w tym zyciu, zeby zrobic miejsce (nie odbudowywane z `build`); klucz zycia = seed.
 var _room_made: Dictionary = {}
 var _room_life: int = -1
+## Q-199: licznik chute_full w biezacym zyciu (klucz [seed, life]) i otwarta sciezka path_whole (klucz zycia).
+var _chute_full_n: int = 0
+var _chute_full_key: Array = []
+var _path_open_key: Array = []
 
 
 func _init(bot_seed: int = 0) -> void:
 	rng.seed = bot_seed
+	_listen_chute_full()
+
+
+## Bot widzi zdarzenia (jak dziennik) – chute_full liczone per zycie dla rings_gate (Q-199).
+func _listen_chute_full() -> void:
+	if not EventBus.chute_full.is_connected(_on_chute_full):
+		EventBus.chute_full.connect(_on_chute_full)
+
+
+func _on_chute_full(_payload: Dictionary) -> void:
+	var key := [Run.run_seed, Run.life_index]
+	if key != _chute_full_key:
+		_chute_full_key = key
+		_chute_full_n = 0
+	_chute_full_n += 1
+
+
+## Liczba chute_full w biezacym zyciu (0, gdy ostatnie bylo w innym zyciu).
+func chute_full_count() -> int:
+	return _chute_full_n if _chute_full_key == [Run.run_seed, Run.life_index] else 0
 
 
 ## Jeden krok decyzji (runner wola go co sekunde gry). Nadpisz w podklasie.
@@ -578,6 +625,111 @@ func _reroll_offer(offer_pref: Array) -> void:
 			return
 		if not bool(decide(rr).get("ok", false)):
 			return
+
+
+## M10: jeden krok drzewka Maszyny (runner wola po trophy_step) – tylko akcje buy_upgrade (wym. 4).
+## Zwraca liczbe kupionych wezlow.
+func upgrade_step() -> int:
+	var pol := upgrade_policy()
+	if pol.is_empty():
+		return 0
+	_listen_chute_full()
+	var st := state()
+	var life_key := [int(st.get("seed", -1)), int(st.get("life", -1))]
+	var ctx := {"rings_open": rings_gate_open(pol, chute_full_count(),
+		int(st.get("chute", {}).get("crowd_level", 0)))}
+	var steps := maxi(1, int(pol.get("max_per_step", 1)))
+	if bool(pol.get("path_whole", false)):
+		if _path_open_key != life_key and path_whole_open(pol, st.get("upgrades", {}), _budget(pol, st)):
+			_path_open_key = life_key
+			steps = maxi(steps, (pol.get("nodes", []) as Array).size())
+		ctx["path_open"] = _path_open_key == life_key
+	var n := 0
+	for i in steps:
+		var a := pick_upgrade(legal_of(&"buy_upgrade"), pol, _budget(pol, state()), ctx)
+		if a.is_empty() or not bool(decide(a).get("ok", false)):
+			break
+		n += 1
+	return n
+
+
+static func _budget(pol: Dictionary, st: Dictionary) -> float:
+	return (float(st.get("sand_s", 0.0)) - float(pol.get("reserve_s", 0.0))) \
+		* clampf(float(pol.get("spend_pct", 1.0)), 0.0, 1.0)
+
+
+## Q-199 (1): bramka toru RINGS – true, gdy polityka jej nie ma albo spelniony jeden z warunkow (OR).
+static func rings_gate_open(pol: Dictionary, chute_full_n: int, crowd_level: int) -> bool:
+	var g: Variant = pol.get("rings_gate", null)
+	if not g is Dictionary:
+		return true
+	var gate := g as Dictionary
+	if gate.has("chute_full_n") and chute_full_n >= int(gate["chute_full_n"]):
+		return true
+	return gate.has("crowd_level") and crowd_level >= int(gate["crowd_level"])
+
+
+## Q-199 (2): suma cen niezainstalowanych wezlow listy `nodes` (upgrades = snapshot().upgrades: nodes [{id, state,
+## price}]); wezel spoza drzewka liczy sie 0.
+static func path_cost(pol: Dictionary, upgrades: Dictionary) -> float:
+	var by_id := {}
+	for nd: Variant in upgrades.get("nodes", []):
+		by_id[String((nd as Dictionary).get("id", ""))] = nd
+	var sum := 0.0
+	for id: Variant in pol.get("nodes", []):
+		var nd: Dictionary = by_id.get(String(id), {})
+		if not nd.is_empty() and String(nd.get("state", "")) != String(UpgradeTreeSystem.STATE_INSTALLED):
+			sum += float(nd.get("price", 0))
+	return sum
+
+
+## Q-199 (2): bramka path_whole – true, gdy budzet kroku pokrywa cala brakujaca sciezke.
+static func path_whole_open(pol: Dictionary, upgrades: Dictionary, budget: float) -> bool:
+	return budget >= path_cost(pol, upgrades)
+
+
+## Wybor zebatki wg polityki (statyczny – testy): nodes, potem branches (najtanszy, remis – mniejsze id).
+## ctx (Q-199): rings_open (false = bez wezlow rings_start spoza `nodes`), path_open (false = bez wezlow `nodes`);
+## brak klucza = otwarte (zachowanie sprzed bramek).
+static func pick_upgrade(buys: Array[Dictionary], pol: Dictionary, budget: float, ctx: Dictionary = {}) -> Dictionary:
+	if budget <= 0.0 or buys.is_empty():
+		return {}
+	var listed: Array = (pol.get("nodes", []) as Array).map(func(x: Variant) -> String: return String(x))
+	var rings_open := bool(ctx.get("rings_open", true))
+	var path_open := bool(ctx.get("path_open", true))
+	var fits := buys.filter(func(a: Dictionary) -> bool:
+		if float(a["cost"].get("sand_s", 0.0)) > budget:
+			return false
+		var id := String(a["params"]["node"])
+		if listed.has(id):
+			return path_open
+		return rings_open or str(a.get("preview", {}).get("stat", "")) != String(STAT_RINGS))
+	for id: String in listed:
+		for a: Dictionary in fits:
+			if String(a["params"]["node"]) == id:
+				return a
+	var branches: Array = pol.get("branches", [])
+	if branches.is_empty():
+		branches = [""]
+	for br: Variant in branches:
+		var best: Dictionary = {}
+		for a: Dictionary in fits:
+			if String(br) != "" and str(a.get("preview", {}).get("branch", "")) != String(br):
+				continue
+			if best.is_empty() or float(a["cost"]["sand_s"]) < float(best["cost"]["sand_s"]) \
+					or (is_equal_approx(float(a["cost"]["sand_s"]), float(best["cost"]["sand_s"]))
+						and String(a["params"]["node"]) < String(best["params"]["node"])):
+				best = a
+		if not best.is_empty():
+			return best
+	return {}
+
+
+func upgrade_policy() -> Dictionary:
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("upgrades", null) is Dictionary:
+		return (p as Dictionary)["upgrades"]
+	return DEFAULT_UPGRADES.get(String(bot_name), {})
 
 
 func years_policy() -> Dictionary:

@@ -17,6 +17,8 @@
 # resolve_numbers() przed wykonaniem (--override dziala).
 # M9 (Kajdany, Lada za Lata): periodic (co every_s czasu zycia efekt – Zlodziej Lat, Zardzewiale Tryby), once_per_life
 # (event_hook z limitem uses), seal_shackle / break_shackle / last_chance_arm (YearsSystem) – _apply_m9.
+# M10 (drzewko Maszyny): upgrade_stat_mod (zrodlo node:<id>), cycle_double – _apply_m10; source_total(prefix, stat)
+# = wklad zrodel w stat (TOTAL w panelu drzewka).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
@@ -33,6 +35,8 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 ## Typy M9 (Lata, Kajdany) – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
 	&"last_chance_arm"]
+## Typy M10 (drzewko Maszyny) – _apply_m10.
+const M10_TYPES: Array[StringName] = [&"upgrade_stat_mod", &"cycle_double"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
 	"count", "every_s", "uses"]
@@ -364,6 +368,23 @@ func remove_all(source_prefix: String) -> int:
 	return _remove_where(func(m: Dictionary) -> bool: return String(m["source"]).begins_with(source_prefix))
 
 
+## M10: wklad zrodel z prefiksem w stat (TOTAL w drzewku Maszyny – UI nie liczy sam): Σ (value − 1) dla mult,
+## Σ value dla add; set – ostatnia wartosc (zastepuje sume). Bez kontekstu where i bez clampu (surowy wklad).
+func source_total(prefix: String, stat_id: StringName) -> float:
+	var total := 0.0
+	for m in layer.mods:
+		if m["stat"] != stat_id or not String(m["source"]).begins_with(prefix):
+			continue
+		match m["op"]:
+			&"mult", &"layer":
+				total += float(m["value"]) - 1.0
+			&"set":
+				total = float(m["value"])
+			_:
+				total += float(m["value"])
+	return total
+
+
 ## Flaga z flag_set (bez wpisu – baza z rejestru statow).
 func has_flag(flag: StringName) -> bool:
 	if flags.has(flag):
@@ -474,9 +495,18 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu, Kajdany).
-	if M9_TYPES.has(type):
+	if M9_TYPES.has(type) or M10_TYPES.has(type):
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
+
+
+## Typy M10 (drzewko Maszyny): upgrade_stat_mod (wezel – zrodlo node:<id>, stat_mod bez czasu i ladunkow),
+## cycle_double (+value do double_cycle_chance_pct).
+func _apply_m10(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if type == &"cycle_double":
+		return add_mod(&"double_cycle_chance_pct", &"add", float(effect.get("value", 0.0)), source)
+	return add_mod(StringName(str(effect.get("stat", ""))), StringName(str(effect.get("op", "add"))),
+		float(effect.get("value", 0.0)), source)
 
 
 ## Typy M8 (Karty Losu). false = efekt nie zadzialal (brak celu) – EnvelopeSystem/HandSystem stosuje wtedy
@@ -558,6 +588,8 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 
 ## Typy M9 (Lata, Kajdany): periodic, once_per_life, seal_shackle, break_shackle {shackle}, last_chance_arm.
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if M10_TYPES.has(type):
+		return _apply_m10(type, effect, source)
 	match type:
 		&"periodic":
 			var inner: Variant = effect.get("effect", {})

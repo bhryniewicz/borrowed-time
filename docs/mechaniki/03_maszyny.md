@@ -1,6 +1,6 @@
 # 03 · Maszyny
 
-**Stan na:** 02.11.2026 · **Kamień:** M2, M4, M5 (zaimplementowane: tier I, budowa, cykl, rozbiórka – M2; kryształy – M4; 12 Maszyn, tier II–III, Seria, Grzech, reguły szczególne – M5) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
+**Stan na:** 07.11.2026 · **Kamień:** M2, M4, M5, M10 (zaimplementowane: tier I, budowa, cykl, rozbiórka – M2; kryształy – M4; 12 Maszyn, tier II–III, Seria, Grzech, reguły szczególne – M5; drzewko Maszyny – M10, §12) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
 **Źródła:** Maszyny v3 (24–27.10) §1–§9; Krew i Dusze v3 2.2, 4.1; Kolejka v3 §1, §3; Schematy §4; Piwnica v4 §4; Postacie §2; Koperty v2 (Rozbiórka, Zacięcie).
 **Liczby robocze**, `data/machines/*.tres`.
 
@@ -270,3 +270,64 @@ Decyzja gracza: **którą Maszynę zbudować za piasek** (Krew teraz / Dusze pó
 ### 10.3 Testy
 
 `tests/unit/test_floor_system.gd` (kształty 1/2/4, 15 miejsc, px), `test_machine_system.gd` (koszt piasku i Złomu, `no_slots`/`no_scrap`/`no_sand`, Maszyna startowa za darmo, cykl 120 + 20 ticków, kolejność stanów, pauza, zwrot 2 → 1 / 3 → 1 / tier I → 0, `busy`, `machine_idle_long` po 15 s + `pull`, Niewinny 5 s × 1,5 = 150 ticków, `machine_cycle_mult`, `open_build`/`close_screen` z pauzą), `test_resolve_system.gd` (Próba na `trials`, clamp 5–95, cap nie do ruszenia), `tests/stats/test_trial_odds.gd` (10 000 rzutów dla p ∈ {5, 30, 50, 70, 95} – ±1 pp od `preview.p_survive`).
+
+## 12. Drzewko Maszyny – implementacja M10 (dopisuje Mechanik)
+
+Kanon: U1, U2, D3 (29.10), D39, D145, D148, D149. Treść węzłów: `../perki/02_drzewko_maszyny.md` (Projektant perków – źródło generatora); tu reguły dla kodu. Kontrakt: `API.md` §2.5, §3 (M10), §4.8.
+
+Decyzja gracza: **czy wydać kawałek życia (piasek) teraz na premię do końca tego życia** i której gałęzi (Krew – SPRING/DRIVE, Dusze – HOOK/FLOOR). Zakup jest decyzją na ekranie z pauzą (`upgrade_tree`); bot kupuje bez ekranu tą samą akcją.
+
+### 12.1 Reguły dla kodu
+
+1. **Dane.** `MachineNodeDef` (`scripts/resources/machine_node_def.gd`), `data/upgrade_nodes/*.tres` = 70 węzłów + `hub`, **generowane** `tools/data/gen_upgrade_nodes.py` z tabeli `perki/02` (D39; ręczna edycja `.tres` = błąd przy następnej regeneracji). Id: `<gałąź>_<kod toru>_<k>` (`drive_sp_3`), `<gałąź>_notable`, `<gałąź>_keystone`, `hub`. `lane` 0–2 (keystone/hub −1), `ring` = k (keystone = długość gałęzi), `kind` `hub|normal|notable|keystone`, `rank` 1–5, `stat`/`op`/`value` (jednostki statu: mult 0,98 = −2%; `shown`/`unit` – liczba z tabeli dla UI), `extra` (dodatkowe mody), `neighbors`, `pos` (rysunek 960×700), `gear_size`, `icon_id`, `name_key` (`NODE_<ID>_NAME`).
+2. **Start życia** (`Run.start_floor` → `UpgradeTreeSystem.start_life`): `installed = [hub]`, mody `node:` zdjęte → `upgrade_tree_reset {installed: 1, nodes: 70}`. Nic nie przechodzi do następnego życia (U1); perki Drzewa Blizn nie zmieniają cen ani dostępności (MVP).
+3. **Stan węzła** (`state(id)`): `installed` ∋ id → `installed`; żaden sąsiad nie jest zainstalowany → `locked`; inaczej `available`, gdy **piasek > cena** (ROBOCZE – zakup nie może zabić; budowa Maszyny dopuszcza „=”), w przeciwnym razie `poor`. Keystone: `upgrade_tree.keystone_requires` `any_lane_end` (v2, domyślnie) | `all_lane_ends` (A/B).
+4. **Rury** (generator, nie tabela): wzdłuż toru k ↔ k+1; poprzecznie tor ↔ tor ± 1 przy k ∈ {0, 2, 4, 6} (`cross_every` 2); hub ↔ k = 0 wszystkich 12 torów; keystone ↔ k = len − 1 trzech torów. Sąsiedztwo obustronne (`DB.validate`).
+5. **Cena** (`price(id)`, s piasku): `upgrade_tree.price_mode` `formula` (domyślnie) – `round(cost_base × cost_growth^k / cost_round) × cost_round` = 10, 15, 25, 40, 65, 105, 170; NOTABLE `notable_cost` 120; KEYSTONE `keystone_cost` 300 (D3, ROBOCZE). `node` – `MachineNodeDef.cost_sand_s`. Ceny nie drożeją z zakupem, premie nie rosną z czasem. `--override=upgrade_tree.cost_growth=1.4` zmienia ceny bez regeneracji (sweep Analityka). `price_mult_all` (Demon Pamięta, Lichwa) **nie** dotyczy drzewka (piasek-opłata – D111; `perki/02` §6 mówi inaczej → KOLEJKA).
+6. **Zakup** (`buy_upgrade {node}` → `buy`): `Hourglass.remove_sand(cena, &"upgrade")` → `installed.append` → każdy mod przez `EffectSystem.apply_effect({type: upgrade_stat_mod, stat, op, value}, node:<id>)` → `ChuteSystem.sync_rings()` (RINGS od razu) → `upgrade_installed`. Bez ticku i bez losowania; zakup możliwy przy otwartym i zamkniętym ekranie.
+7. **Premie w systemach** (czytane na żywo przez `EffectSystem.stat`):
+   | Tor | Stat | Gdzie działa |
+   | --- | --- | --- |
+   | SPEED `sp`, IRON HEART, FLYWHEEL | `machine_cycle_mult` (min 0,25 – `perki/02` §2.3, ROBOCZE) | `MachineSystem.work_ticks` – od następnego cyklu |
+   | HELPER SPEED `hs` (+ węzły „0” RINGS) | `helper_speed_mult` | `HelperSystem.speed_mult` – od następnego przyprowadzenia |
+   | DOUBLE `dc` | `double_cycle_chance_pct` | `ResolveSystem._double`: po łupie każdej ofiary z łupem > 0 rzut `Rng` **`upgrade`** → łup ofiary ×2 (dopłata `Run.earn` źródłem `double`) → `cycle_doubled`; szansa 0 = bez rzutu |
+   | BUILD `bc` | `build_cost_sand_add_s` (−30…0) | `MachineSystem.build_cost`: piasek = max(0, `cost_sand_s` × mnożniki + stat) |
+   | BLOOD `bl`, COIL, IRON JAWS / SOULS `so` | `blood_mult` / `souls_mult` | `ResolveSystem._blood/_souls` |
+   | TRIAL TIME `tt` | `machine_cycle_mult_trial` | `work_ticks` tylko rodziny `trial` |
+   | RINGS `rg` | `rings_start` (kamień: `rings_add` – ten sam stat) | `ChuteSystem.rings_count` + `sync_rings()` po zakupie (`rings_changed`) |
+   | WAVES `wv` | `wave_interval_mult` | `ChuteSystem.interval_s` – od następnej fali |
+   | DRAGNET (KEYSTONE HOOK) | `wave_size_every_nth` (op `set` 5) | `ChuteSystem.spawn_wave`: fala nr n z `n % 5 == 0` × `chute.dragnet_wave_mult` (2) |
+   | TROPHY % `tr` / SURVIVOR % `sv` | `trophy_chance_add` / `survivor_chance_add` (pkt) | `ResolveSystem.trophy_chance/survivor_chance` (te same liczby w `preview` i `machines[]` – F9) |
+   | ALEMBIC TIME `at` | `alembic_time_mult` | `SurvivorSystem.alembic_ticks` – przy włożeniu do kotła |
+   | CRUCIBLE (KEYSTONE FLOOR) | `crystal_find_mult` (baza 1, add +1 = stopień) | `SurvivorSystem.alembic_weights`: każdy stopień przesuwa `survivors.crystal_find_shift_pts` (10) pkt z `souls_x3` po równo na `crystal_find_targets` (Kwarc, Granat); tylko tabela ze `souls_x3` (zwykli) |
+8. **D145.** Węzły mogą nieść `kill_bonus_cap_s_per_min` (0–30) i `ransom_cap` (0–0,40; P-069 A, D83 – było 0–0,30) – to nie twarde limity (D148); węzeł może nieść oba naraz (`extra`, P-068 A: ŁAŃCUCH OKUPU). `Hourglass.add_kill_sand` czyta limit przy każdym zabójstwie, `CounterSystem` przelicza Okup na `effect_added` (Q-185), a `counter.ransom_prices` ma **8 stopni** (25/50/100/200/400/800/1 200/1 600 Dusz – ROBOCZE; 8 × `ransom_step` 0,05 = 0,40), żeby limit 40% dało się kupić (test: liczba stopni = max `ransom_cap` / `ransom_step`). Przy maksimum obu: tempo 0,60 s/s − dochód 30 s / 60 s = **0,10 s/s odpływu netto** (test; było 0,20 przy −30%). Uwaga: `sand_rate_mult` (min 0,5) i `quiet_sand_pct` mogą zejść niżej – do pomiaru Analityka (P-069: stres `hourglass.rate`).
+
+### 12.2 Brzegi
+
+- Pauza: ekran `upgrade_tree` pauzuje piasek, Maszyny i fale; zakup w pauzie odejmuje piasek od razu (`sand_removed {source: upgrade}`).
+- Piasek = cena → `poor` (`no_sand`) – zakup nie doprowadza do 0:00.
+- Pełne pierścienie: RINGS dokłada wolny pierścień i od razu zsuwa ofiarę z rynny (`victim_arrived`).
+- Ten sam tick: `buy_upgrade` działa natychmiast (decyzja), skutki w systemach od następnego odczytu statu.
+- Koniec życia: `life_settled` ma pola `upgrade*` (stan w chwili śmierci); następne życie – `upgrade_tree_reset`.
+- `--override` skrajne: `cost_growth`, `keystone_requires`, `price_mode`; `DB.override_def("upgrade_nodes/<id>", "value", …)` zmienia premię w pamięci.
+- Brak plików w `data/upgrade_nodes/` → drzewko puste (tylko akcja `open_upgrade_tree`), gra działa.
+
+### 12.3 Samouczek
+
+`FIRST_UPGRADE_TREE` (`screen_opened {id: upgrade_tree}`), `FIRST_UPGRADE_INSTALLED` (`upgrade_installed`), `FIRST_KEYSTONE` (`upgrade_installed {kind: keystone}`) – `data/tutorial.json`, teksty `TUT_*`. Pulsowanie przycisku THE MACHINE do pierwszego otwarcia – UI (flaga `FIRST_UPGRADE_TREE`).
+
+### 12.4 Co sprawdza Analityk (z dziennika)
+
+| Metryka | Z czego | Alarm |
+| --- | --- | --- |
+| `upgrades_bought_per_life`, `sand_spent_on_upgrades_s` | `life_settled.upgrades_bought`, `upgrade_sand_spent_s`; `upgrade_installed.spent_s` | wydatek > 50% piasku życia |
+| `upgrade_share_by_node` / `_by_branch` | `upgrade_installed.id`, `branch`; `life_settled.upgrade_by_branch` | węzeł < 2% (martwy), > 90% pierwszych zakupów (obowiązkowy) |
+| `first_upgrade_at_s` | `life_settled.upgrade_first_at_s`, `upgrade_installed.life_time_s` | – |
+| `keystones_reached` | `upgrade_installed {kind: keystone}`, `life_settled.upgrade_keystones` | 0% po 20 życiach = za drogi |
+| `totals_at_death` | `life_settled.upgrade_totals` | SPEED poniżej min 0,25 po złożeniu |
+| `double_rate` | `cycle_doubled` / ofiary z łupem | ≠ `double_chance` ± 1 pp |
+| `life_length_with_vs_without` | `upgrade_policy` {} vs domyślna (A/B) | drzewko skraca życie albo > 1,8× |
+
+### 12.5 Testy
+
+`tests/unit/test_upgrade_tree_system.gd` (hub, 70 + hub, ceny 10…170 / 120 / 300 i suma 4480, sąsiad odblokowuje, rury poprzeczne tylko k parzyste, keystone any/all, zakup przez `decide` + zdarzenie, sumy i `TOTAL`, reset po śmierci, podwójny zakup, `poor`, pauza ekranu + samouczek, perki Blizn bez wpływu, `path_from_hub`/`flow`, RINGS od razu, generator `--check` bez diffu, **D145**: limity na żywo i odpływ netto ≥ 0,2 s/s), `test_upgrade_stats.gd` (każda premia z AC 3), `tests/stats/test_cycle_double.gd` (10 000 rzutów przy 10% → 10 ± 0,6 pp; 3%), `tests/sim/test_m10_life.gd` (bot kupuje i resetuje, `pick_upgrade`, determinizm JSONL).

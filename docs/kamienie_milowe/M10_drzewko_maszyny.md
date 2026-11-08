@@ -68,6 +68,8 @@ Z `Drzewko_Maszyny_HD.md` §3.2 po zamianie statystyk (D3; wartości ROBOCZE –
 
 Rangi: 7-węzłowe `[I,I,II,II,III,III,IV]`, 4-węzłowe `[I,II,III,IV]`; NOTABLE IV; KEYSTONE V. Ceny wykładnicze §2 (10…170; 120; 300). Sąsiedztwo: wzdłuż toru k↔k+1; poprzecznie lane↔lane±1 przy k ∈ {0,2,4,6}; keystone ↔ końce 3 torów; hub ↔ k=0 wszystkich torów. Razem 70 + hub.
 
+**Korekta po D145/D150/D151 (08.11.2026):** węzły dźwigni limitów: `hook_rc_3` (HOOK tor 0 RINGS, k = 3, ranga IV) = RANSOM CHAIN / ŁAŃCUCH OKUPU – `ransom_cap` +0,25 (maks. 0,40) **i** `extra` `kill_bonus_cap_s_per_min` +15 (15 → 30 s/min); w tabeli powyżej k = 3 toru RINGS (wiersz „0”) to nie HELPER SPEED, tylko ten węzeł. BUILD k = 6 (`spring_bc_6`, DŹWIGNIA VII) jest zwykłym węzłem BUILD −5 s (RACHUNEK RZEŹNIKA `spring_kc_6` wypadł). Źródło prawdy: `perki/02` §2.5/§4.3.
+
 ## 7. Logika krok po kroku
 
 1. **Start życia:** `UpgradeTreeSystem.reset()` → `installed = [&"hub"]`; `EffectSystem.remove_all(&"upgrade:")` (reset sam przez `EffectSystem.reset()` na start).

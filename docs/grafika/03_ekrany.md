@@ -125,7 +125,7 @@ Zgodne z Z5.
 
 ![Maszyna – ekran](assets/Ekrany_zrzuty/maszyna_ekran_drzewka_hd_1920_1080_v2.webp)
 
-Makieta: `ScreenUpgradeTree.html` (stub 830 B pokazujący render `assets/Machine/machine-hd-screen.png`); klikalna `ScreenUpgradeTree-HD.html` nie została wgrana. Scena: `scenes/machine/machine_tree.tscn`. Pauza decyzyjna.
+Makieta: `ScreenUpgradeTree.html` (render `assets/Machine/machine-hd-screen.png` + zrzut z gry M10); klikalna `ScreenUpgradeTree-HD.html` nie została wgrana. Scena: `scenes/screens/upgrade_tree/upgrade_tree.tscn` (spec `ekrany/upgrade_tree.md`). Pauza decyzyjna (`upgrade_tree`).
 
 | Strefa | Treść |
 | --- | --- |
@@ -137,6 +137,8 @@ Makieta: `ScreenUpgradeTree.html` (stub 830 B pokazujący render `assets/Machine
 ![Arkusz 13 premii](assets/Ekrany_zrzuty/arkusz_13_premii_z_ikonami_i_stany_zebatki.webp)
 
 Komponenty: `GearSpin`, `SchemNode`, `PausedBadge`, `Button`, `Tag`. **Treść węzłów zatwierdzona 29.10 (D3), render nieaktualny:** `QUEUE`/`QUEUE SPD` → RINGS / WAVES; `BLOOD CAP` → CRYSTAL FIND; `STAINS`/`PICKUP`/`TO SAND` → TROPHY % / SURVIVOR % / ALEMBIC TIME; `COOLDOWN` → HELPER SPEED; ceny wykładnicze (10…170, NOTABLE 120, KEYSTONE 300 – liczby robocze); plakietka `PENDULUM II` to stara nazwa Maszyny (seria A). Dane w `perki/02`. Wygląd (metal, rury, zębatki, 4 gałęzie DRIVE/SPRING/HOOK/FLOOR, minimapa) obowiązuje; nowe ikony statów (aureola, kocioł, tygiel) DO NARYSOWANIA.
+
+**W grze (M10, 07.11.2026):** ekran na prawdziwym stanie (`run.upgrades`, `buy_upgrade`), zrzut `assets/Ekrany_zrzuty/maszyna_w_grze_m10_1920_1080.png`. `GearNode` (zębatka + płytka z ramką rangi + ikona 16×16; zablokowane monochrom shaderem `mono_locked`), `NodeCard`, rury z piaskiem (`sand_flow.gdshader`), minimapa, ×2/×3/CENTER, klawiatura; przycisk `THE MACHINE · M` pod siatką zasobów prawego panelu Piwnicy (ROBOCZE miejsce). Bez demona i `PENDULUM II` w pasku (W2, stara Maszyna); nazwa premii `bone` zamiast `alarm` (zasada 8). Szczegóły i rozjazdy: `ekrany/upgrade_tree.md`.
 
 ## 9. Otwieranie Koperty + Drobny Druk — HD (28.10.2026)
 

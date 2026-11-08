@@ -8,6 +8,8 @@
 # interwal = (stat wave_interval_s + (interval_s Tlumu − baza) + (interval_s Sita − baza)) × wave_interval_mult
 # (ROBOCZE, kamien M7 §7.6; nowy interwal od nastepnej fali), wycena × value_mult obu (VictimSystem). Zakup ->
 # nowy pierscien od razu (drain), przeliczenie wyceny czekajacych (plakietka = wyplata, F9), chute_upgraded.
+# M10 (drzewko Maszyny): RINGS (stat rings_start) od razu – sync_rings() po zakupie wezla; DRAGNET – co n-ta fala
+# (stat wave_size_every_nth) × chute.dragnet_wave_mult.
 # Specyfikacja: docs/mechaniki/05_ofiary_i_zsyp.md §2.1–2.3, §11. Instancja: Run.chute.
 class_name ChuteSystem
 extends RefCounted
@@ -152,11 +154,38 @@ func upgrade(path: StringName) -> Dictionary:
 	return p
 
 
-## Fala: wave_size ofiar do rynny, potem drain(). Licznik od nowa.
+## Fala: wave_size ofiar do rynny (M10 DRAGNET: co n-ta fala × chute.dragnet_wave_mult), potem drain(). Licznik od nowa.
 func spawn_wave() -> void:
 	waves += 1
-	_fall(wave_size(), false)
+	_fall(wave_size_for(waves), false, is_dragnet_wave(waves))
 	wave_left_ticks = interval_ticks()
+
+
+## M10: rozmiar fali nr n (od 1): wave_size(), a gdy stat wave_size_every_nth = k > 0 i n % k == 0 –
+## × chute.dragnet_wave_mult (DRAGNET: co 5. fala podwojna – ROBOCZE).
+func wave_size_for(n: int) -> int:
+	return roundi(wave_size() * (dragnet_mult() if is_dragnet_wave(n) else 1.0))
+
+
+func is_dragnet_wave(n: int) -> bool:
+	var every := int(effects.stat(&"wave_size_every_nth"))
+	return every > 0 and n > 0 and n % every == 0
+
+
+func dragnet_mult() -> float:
+	return float(DB.balance.get_value("chute.dragnet_wave_mult", 1.0))
+
+
+## M10: pierscienie wg biezacych statow (drzewko RINGS – od razu, kamien §14): dokłada wolne pierscienie i zsuwa
+## ofiary z rynny. Mniej pierscieni niz jest – nic (ofiar nie zdejmujemy).
+func sync_rings() -> void:
+	var want := rings_count()
+	if rings.size() >= want:
+		return
+	while rings.size() < want:
+		rings.append(null)
+	EventBus.emit(&"rings_changed", {"rings": rings.size(), "source": "stat"})
+	drain()
 
 
 ## Zdejmuje ofiare z pierscienia (null = nie ma jej przy pierscieniu) i zsuwa nastepna z rynny.
@@ -250,7 +279,8 @@ func shuffle_rings(source: StringName) -> bool:
 	var ids: Array = []
 	for v: VictimSystem.VictimInst in fresh:
 		ids.append(v.id)
-	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": false, "rings_free": free_rings()})
+	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": false, "rings_free": free_rings(),
+		"dragnet": false, "wave": waves})
 	EventBus.emit(&"rings_shuffled", {"returned": back.map(func(x: VictimSystem.VictimInst) -> int: return x.id),
 		"fell": ids, "source": String(source)})
 	drain()
@@ -280,6 +310,7 @@ func to_json() -> Dictionary:
 		"rings": r, "gutter": g, "gutter_count": gutter.size(), "full": is_full(),
 		"wave_left_s": next_wave_s(), "wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
 		"wave_size": wave_size(), "waves": waves, "progress_mult": victims.progress_mult(),
+		"dragnet_every": int(effects.stat(&"wave_size_every_nth")), "next_wave_size": wave_size_for(waves + 1),
 		"crowd_level": crowd_level, "sieve_level": sieve_level, "crowd_max": DB.chute_max_level(&"crowd"),
 		"sieve_max": DB.chute_max_level(&"sieve"), "crowd_next": next_level(&"crowd"),
 		"sieve_next": next_level(&"sieve"), "value_mult": victims.chute_value_mult(),
@@ -291,7 +322,8 @@ func to_json() -> Dictionary:
 	}
 
 
-func _fall(n: int, start: bool) -> void:
+## dragnet (Q-196): fala powiekszona przez DRAGNET (co n-ta fala × chute.dragnet_wave_mult) – pole w wave_fell.
+func _fall(n: int, start: bool, dragnet: bool = false) -> void:
 	var cap := int(DB.balance.get_value("chute.gutter_cap", 0))
 	var ids: Array = []
 	for i in n:
@@ -300,7 +332,8 @@ func _fall(n: int, start: bool) -> void:
 		var v := _next_victim()
 		gutter.append(v)
 		ids.append(v.id)
-	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": start, "rings_free": free_rings()})
+	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": start, "rings_free": free_rings(),
+		"dragnet": dragnet, "wave": waves})
 	drain()
 
 

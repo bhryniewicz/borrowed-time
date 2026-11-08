@@ -181,14 +181,27 @@ Kryształy (Kwarc, Granat) i pomocnicy do najmu używają sprite'ów z bundla �
 
 Łącznie 58. Krew (haki, taca) `blood`/`scab`; wariant bez kropel – DO NARYSOWANIA.
 
-## Machine (3) — rendery drzewka Maszyny HD v2
+## Machine (3) — rendery drzewka Maszyny HD v2 (+ assety w grze M10)
 | Plik | Wymiary | Co |
 | --- | --- | --- |
 | `assets/Machine/machine-hd-screen.png` | 1920×1080 | render ekranu (= zrzut) |
 | `assets/Machine/machine-hd-tree.png` | 2040×1480 | całe drzewko ×2 (70 zębatek, DRIVE/SPRING/HOOK/FLOOR) |
 | `assets/Machine/machine-hd-icons.png` | 1600×1320 | arkusz 13 premii z ikonami 16×16 (×6) i stany zębatki: installed, available, locked, selected, key, key locked |
 
-To rendery referencyjne, nie assety do gry: ikony 16×16 trzeba wyciąć do osobnego arkusza (DO ZROBIENIA), płytki/rury jako NinePatch/tekstury (DO NARYSOWANIA). Treść węzłów zatwierdzona (D3) – rendery pokazują stare staty, do odświeżenia wg `perki/02`.
+To rendery referencyjne. Treść węzłów zatwierdzona (D3) – rendery pokazują stare staty, do odświeżenia wg `perki/02`.
+
+**W grze (M10, 07.11.2026) – `assets/sprites/upgrade_tree/`, kategoria `Drzewka`, status `placeholder`:**
+
+| id | Rozmiar × skala | Co | Źródło |
+| --- | --- | --- | --- |
+| `icon_cog_<slug>` ×14 (bellows, oilcan, crank, flywheel, iron_heart, lever, keenedge, weight, coil, iron_jaws, chain, meathook, lurelamp, dragnet) | 16×16 ×3 (drzewko), ×4 karta, ×1 sumy | ikony premii wycięte 1:1 z `machine-hd-icons.png` (komórka 6×6 → 1 px, najbliższy token) | `art/upgrade_tree/extract_icons.py` → `art/src/` |
+| `icon_cog_aureola`, `_aureola_moneta`, `_kociol`, `_crucible`, `_hub`, `_tally`, `_ransom` | 16×16 ×3 | nowe ikony (SURVIVOR %, SOULS, ALEMBIC TIME, CRUCIBLE, napęd, KILL CAP, RANSOM CAP) – **DO NARYSOWANIA docelowo** | `art/upgrade_tree/gen_m10.py` |
+| `cog_gear_{normal,notable,keystone}_{installed,available,locked}` | 32 / 40 / 48 ×3 | zębatka za płytką węzła (klatka statyczna) | `gen_m10.py` |
+| `cog_plate_{normal,notable,keystone}[_locked]` | 24 / 30 / 34 ×3 | nitowana płytka z okienkiem 16×16; pas ramki rangi przezroczysty (kolor maluje `GearNode`), zablokowana w paski 45° | `gen_m10.py` |
+| `cog_hub` | 60×60 ×3 | napęd – zębatka `flesh` ze szprychami i klepsydrą | `gen_m10.py` |
+| `cog_gear_*_spin`, `_spin_rev`, `cog_hub_spin`, `cog_install_flash` | – | **`missing` – miejsca dla Animatora** (obrót, błysk instalacji) | – |
+
+Rury i siatka – rysowane w scenie (`PipeLayer._draw`, tokeny), piasek – `shaders/sand_flow.gdshader`, zablokowane ikony – `shaders/mono_locked.gdshader` (bez PNG).
 
 ## Animations (76) — pary GIF (podgląd) + taśma PNG (skala 1)
 

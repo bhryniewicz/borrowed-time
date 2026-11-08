@@ -326,6 +326,15 @@ signal last_chance_used(payload: Dictionary)
 signal schematic_offer_rerolled(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal circle_changed(payload: Dictionary)
+# M10 – drzewko Maszyny (API.md §3.y)
+@warning_ignore("unused_signal")
+signal upgrade_installed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal upgrade_tree_reset(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal cycle_doubled(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal rings_changed(payload: Dictionary)
 
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256

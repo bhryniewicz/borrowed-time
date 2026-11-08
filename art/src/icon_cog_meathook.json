@@ -1,0 +1,32 @@
+{
+ "id": "icon_cog_meathook",
+ "out": "assets/sprites/upgrade_tree/icon_cog_meathook.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "......VVVV......",
+   ".....VbVVbV.....",
+   ".....VBV.VbV....",
+   "......VVVVV.....",
+   ".......VbV......",
+   ".......VBV......",
+   ".......VbV......",
+   ".......VbV......",
+   ".......VbV..V...",
+   ".......VbV.VbV..",
+   "..VV...VbV.VBV..",
+   ".VbV...VbV.VbV..",
+   ".VBbV.VbfV.VV...",
+   "..VBbVbfV.......",
+   "...VbbfV........",
+   "....VVV........."
+  ]
+ ]
+}

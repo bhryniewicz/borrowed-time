@@ -1,0 +1,33 @@
+{
+ "id": "icon_cog_lever",
+ "out": "assets/sprites/upgrade_tree/icon_cog_lever.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "...........VVV..",
+   "..........VrrrV.",
+   "..........VrBrV.",
+   "..........VrrrV.",
+   ".........VbVVV..",
+   "........VbV.....",
+   ".......VbV......",
+   "......VbV.......",
+   ".....VbV........",
+   "....VVVV........",
+   "...VabbaV.......",
+   "..VabVVbaV......",
+   "..VabVVbaV......",
+   "VVVVVVVVVVVVVVV.",
+   "VbBBBBBBBBBBBbV.",
+   "VVVVVVVVVVVVVVV."
+  ]
+ ]
+}

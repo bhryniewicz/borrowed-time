@@ -1,0 +1,49 @@
+{
+ "id": "cog_plate_keystone_locked",
+ "out": "assets/sprites/upgrade_tree/cog_plate_keystone_locked.png",
+ "note": "M10: płytka węzła keystone; pas ramki rangi przezroczysty – kolor rangi maluje GearNode (placeholder)",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "v": "void-2",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VAA............................AAV",
+   "VAV............................AVV",
+   "V..VVVVVVVVVVVVVVVVVVVVVVVVVVVV..V",
+   "V..V..........................V..V",
+   "V..V..........................V..V",
+   "V..V..VVVVVVVVVVVVVVVVVVVVVV..V..V",
+   "V..V..VVVVvvvVVVvvvVVVvvvVVA..V..V",
+   "V..V..VVVvvvVVVvvvVVVvvvVVVA..V..V",
+   "V..V..VVvvvVVVvvvVVVvvvVVVvA..V..V",
+   "V..V..VvvvVVVvvvVVVvvvVVVvvA..V..V",
+   "V..V..VvvVVVvvvVVVvvvVVVvvvA..V..V",
+   "V..V..VvVVVvvvVVVvvvVVVvvvVA..V..V",
+   "V..V..VVVVvvvVVVvvvVVVvvvVVA..V..V",
+   "V..V..VVVvvvVVVvvvVVVvvvVVVA..V..V",
+   "V..V..VVvvvVVVvvvVVVvvvVVVvA..V..V",
+   "V..V..VvvvVVVvvvVVVvvvVVVvvA..V..V",
+   "V..V..VvvVVVvvvVVVvvvVVVvvvA..V..V",
+   "V..V..VvVVVvvvVVVvvvVVVvvvVA..V..V",
+   "V..V..VVVVvvvVVVvvvVVVvvvVVA..V..V",
+   "V..V..VVVvvvVVVvvvVVVvvvVVVA..V..V",
+   "V..V..VVvvvVVVvvvVVVvvvVVVvA..V..V",
+   "V..V..VvvvVVVvvvVVVvvvVVVvvA..V..V",
+   "V..V..VvvVVVvvvVVVvvvVVVvvvA..V..V",
+   "V..V..VvVVVvvvVVVvvvVVVvvvVA..V..V",
+   "V..V..VVVVvvvVVVvvvVVVvvvVVA..V..V",
+   "V..V..VVVvvvVVVvvvVVVvvvVVVA..V..V",
+   "V..V..VAAAAAAAAAAAAAAAAAAAAA..V..V",
+   "V..V..........................V..V",
+   "V..V..........................V..V",
+   "V..VVVVVVVVVVVVVVVVVVVVVVVVVVVV..V",
+   "VAA............................AAV",
+   "VAV............................AVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ]
+ ]
+}

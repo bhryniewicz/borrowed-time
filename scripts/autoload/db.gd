@@ -4,9 +4,9 @@
 extends Node
 
 const DATA_DIR := "res://data"
-## Ostatni kamien z logika w kodzie (M9). Pozycje danych z milestone > tego sa NOT YET, nawet gdy typ efektu jest
+## Ostatni kamien z logika w kodzie (M10). Pozycje danych z milestone > tego sa NOT YET, nawet gdy typ efektu jest
 ## juz implemented (M8: Danina i Klucz +1 YEAR czekaly na M9).
-const MILESTONE := 9
+const MILESTONE := 10
 ## Q-176: techniczne – ulamek -> procent w argumentach tekstow, dokladnosc liczb do tekstu.
 const PCT := 100.0
 const NUM_SNAP := 0.01
@@ -412,6 +412,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m7())
 	out.append_array(_validate_m8())
 	out.append_array(_validate_m9())
+	out.append_array(_validate_m10())
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -765,6 +766,16 @@ func desc_warnings() -> Array[String]:
 			if TextFmt.has_literal_digits(str(t)):
 				out.append("UWAGA: %s: %s ma liczbe wpisana na sztywno – uzyj {nazwa} + desc_args (Q-095)" % [h[0], key])
 				break
+	# M10: nazwy wezlow drzewka Maszyny (NODE_*_NAME – teksty pisze Projektant; wezly generowane) – jedno zbiorcze.
+	var keys := _string_keys()
+	var no_text: Array[String] = []
+	for r: Resource in all(&"upgrade_nodes"):
+		var nk := str(r.get(&"name_key"))
+		if nk != "" and not keys.has(nk):
+			no_text.append(nk)
+	if not no_text.is_empty():
+		out.append("UWAGA: upgrade_nodes: %d kluczy NODE_* bez wiersza w strings.csv (np. %s) – teksty pisze Projektant" % [
+			no_text.size(), no_text[0]])
 	return out
 
 
@@ -1125,3 +1136,77 @@ func _validate_m7() -> Array[String]:
 			if vd == null or bool(vd.get(&"is_rare")):
 				out.append("balance.json %s: '%s' nie jest zwyklym Ciezarem" % [g, id])
 	return out
+
+
+## M10: drzewko Maszyny (data/upgrade_nodes – generowane, D39): jeden hub, sasiedzi istnieja i sa obustronni, kazdy
+## wezel osiagalny z huba, mody na staty z rejestru (nie flagi, nie twarde limity), op add|mult|set; nazwy w
+## strings.csv – desc_warnings (teksty NODE_* pisze Projektant); cena = wzor przy price_mode formula (blad –
+## regeneracja);
+## upgrade_tree.cost_7 / cost_4 = wzor (bez --override).
+func _validate_m10() -> Array[String]:
+	var out: Array[String] = []
+	var nodes: Dictionary = defs.get(&"upgrade_nodes", {})
+	if nodes.is_empty():
+		return out
+	var stat_kinds := {}
+	for e: Variant in stats:
+		if e is Dictionary:
+			stat_kinds[str(e.get("id", ""))] = str(e.get("kind", ""))
+	var hubs := 0
+	var formula := str(balance.get_value("upgrade_tree.price_mode", "formula")) != UpgradeTreeSystem.MODE_NODE
+	for id: StringName in nodes:
+		var d := nodes[id] as MachineNodeDef
+		if d == null:
+			out.append("upgrade_nodes/%s: nie jest MachineNodeDef" % id)
+			continue
+		var where := "upgrade_nodes/%s" % id
+		if d.is_hub():
+			hubs += 1
+		for n in d.neighbors:
+			var nd := nodes.get(n, null) as MachineNodeDef
+			if nd == null:
+				out.append("%s: sasiad '%s' nie istnieje" % [where, n])
+			elif not nd.neighbors.has(id):
+				out.append("%s: sasiad '%s' nie ma go w neighbors (rury obustronne)" % [where, n])
+		for m in d.mods():
+			var st := str(m["stat"])
+			if not stat_kinds.has(st):
+				out.append("%s: nieznany stat '%s' (stats.json)" % [where, st])
+			elif stat_kinds[st] == "flag" or is_hard_cap(StringName(st)):
+				out.append("%s: stat '%s' to flaga albo twardy limit" % [where, st])
+		if formula and not d.is_hub() and d.cost_sand_s != UpgradeTreeSystem.price(id) \
+				and not _upgrade_overridden():
+			out.append("%s: cost_sand_s %d != wzor %d (uruchom tools/data/gen_upgrade_nodes.py)" % [
+				where, d.cost_sand_s, UpgradeTreeSystem.price(id)])
+	if hubs != 1:
+		out.append("upgrade_nodes: %d hubow (ma byc 1)" % hubs)
+	elif nodes.has(UpgradeTreeSystem.HUB):
+		var seen := {UpgradeTreeSystem.HUB: true}
+		var queue: Array[StringName] = [UpgradeTreeSystem.HUB]
+		while not queue.is_empty():
+			var cur: StringName = queue.pop_front()
+			for n2 in (nodes[cur] as MachineNodeDef).neighbors:
+				if nodes.has(n2) and not seen.has(n2):
+					seen[n2] = true
+					queue.append(n2)
+		for id2: StringName in nodes:
+			if not seen.has(id2):
+				out.append("upgrade_nodes/%s: nieosiagalny z huba" % id2)
+	else:
+		out.append("upgrade_nodes: brak wezla 'hub'")
+	if not _upgrade_overridden():
+		for key: String in ["cost_7", "cost_4"]:
+			var lst: Variant = balance.get_value("upgrade_tree.%s" % key, [])
+			if lst is Array:
+				for k in (lst as Array).size():
+					if int(lst[k]) != UpgradeTreeSystem.ring_price(k):
+						out.append("balance.json upgrade_tree.%s[%d] = %s != wzor %d" % [key, k, lst[k],
+							UpgradeTreeSystem.ring_price(k)])
+	return out
+
+
+func _upgrade_overridden() -> bool:
+	for path: Variant in balance.overrides:
+		if str(path).begins_with("upgrade_tree."):
+			return true
+	return false

@@ -1,0 +1,34 @@
+{
+ "id": "icon_cog_iron_jaws",
+ "out": "assets/sprites/upgrade_tree/icon_cog_iron_jaws.png",
+ "note": "M10: wycięte 1:1 z machine-hd-icons.png (system designu, Machine) – placeholder",
+ "legend": {
+  ".": null,
+  "V": "void",
+  "a": "ash-light",
+  "B": "bone",
+  "b": "bone-shade",
+  "f": "flesh-dark",
+  "r": "blood"
+ },
+ "frames": [
+  [
+   "V.V.V.V..V.V.V.V",
+   "VBVBVBV..VBVBVBV",
+   "VbbbbbV..VbbbbbV",
+   ".VbbbbV..VbbbbV.",
+   "..VbbbV..VbbbV..",
+   "...VbbbVVbbbV...",
+   "....VfbbbbfV....",
+   "....VVfrrfVV....",
+   "...VbbVrrVbbV...",
+   "..VbbbbVVbbbbV..",
+   ".VbbbbbVVbbbbbV.",
+   "VbbbbbV..VbbbbbV",
+   "VBVBVBV..VBVBVBV",
+   "V.V.V.V..V.V.V.V",
+   "......VaaV......",
+   ".....VVVVVV....."
+  ]
+ ]
+}

@@ -42,7 +42,7 @@ Jedno życie na starcie trwa ok. 3 minuty, dziesiąte ok. 10–15 minut, a udane
 
 | | Krew | Dusze | Czas |
 | --- | --- | --- | --- |
-| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70; od M9 limit modyfikowalny – Kajdany w dół, węzły drzewka Maszyny w górę do 0:30, D145), Trofea, Upust, Okup, karty, Kaplica |
+| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70; od M9 limit modyfikowalny – Kajdany w dół, węzły drzewka Maszyny w górę do 0:30, D145/D150; Okup do −40%, D151), Trofea, Upust, Okup, karty, Kaplica |
 | Charakter | wybuch teraz, snowball Passą (+5% za zabójstwo w 4 s, max +100%) | procent składany, liniowo (Chór +5 Dusz/20 s za Ocalonego) | wspólna stawka |
 | Na co | Koperty, boosty, Upust, Danina, Tłum, Haki, Kat do wynajęcia, Maszyny Wyroku | Okup, Łaska, Sito, Chór, Alembik, Spowiednik, Maszyny Pokuty | każdy zakup |
 | Ofiary | Zatwardziały (tylko Krew), Ciężki | Skruszony (tylko Dusze), Lekki | Zegarmistrz, Naznaczeni |

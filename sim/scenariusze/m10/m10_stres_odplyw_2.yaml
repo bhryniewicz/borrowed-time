@@ -1,0 +1,34 @@
+# M10 · Q-197 b / perki/02 §2.5: odpływ netto przy OBU limitach D145 po P-068 A + P-069 A (dane): ŁAŃCUCH OKUPU (Okup do −40%,
+# zabójstwa do 30 s/min) + Okup 8 stopni u krwawego i chciwego, Slow Grains ×0,95 z profilu konto-srednie, Cichy Piasek −4%
+# jako `hourglass.rate` 0,96 (rachunek Projektanta: 0,95 × 0,96 × 0,60 = 0,547 − 0,50 = 0,047 s/s). Wariant `pelne-od-startu`:
+# oba limity od sekundy 0 (rate 0,96 × 0,60 = 0,576, C3 30 s/min, bez drzewka i Okupu) – górna granica dochodu w tempie.
+# Alarm: okno 180 s czasu biegnącej Klepsydry ≥ 0 albo życie ucięte na 80 min.
+nazwa: m10-stres-odplyw-2
+hipoteza: "Przy obu limitach + Slow Grains + Cichy Piasek odpływ netto < 0 w każdym oknie 180 s i każde życie kończy się przed 80:00"
+kryterium: "sand_net_rate_180s_active < 0, life_length_s < 4790"
+typ: stres
+warianty:
+  - {_etykieta: "dane"}
+  - {_etykieta: "cichy0.96", hourglass.rate: 0.96}
+  - {_etykieta: "zapas0.90", hourglass.rate: 0.9}
+  - {_etykieta: "pelne-od-startu", hourglass.rate: 0.576, hourglass.kill_bonus_cap_s_per_min: 30, upgrade_tree.cost_base: 1000000,
+     bot.economy_patch: {ransom: false}}
+postacie: [condemned]
+boty: [krwawy, chciwy]
+meta: { profil: konto-srednie }
+krag: 0
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 1
+max_ticks: 96000
+nadpisania_stale: {hourglass.start_sand: 400}
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], reserve_s: 120, spend_pct: 0.5} }
+metryki: [life_length_s, sand_net_rate_60s_flow, sand_net_rate_180s_flow, sand_net_rate_60s_active, sand_net_rate_180s_active, sand_rate_min,
+          kill_sand_s, kill_capped_kill_n, kill_cap_final, ransom_stages, ransom_chain_bought, years_gained, won, actions_rejected]
+wiersze: [life_length_s, sand_net_rate_180s_active, sand_rate_min]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (180 s CZASU BEZ PAUZ)", metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+  - {nazwa: "NIESKOŃCZONE ŻYCIE (60 s BEZ STRATY PIASKU)", metryka: sand_net_rate_60s_flow, zakres: [-5, -0.001], wymagana: false}
+  - {nazwa: "ŻYCIE UCIĘTE NA 80 MIN", metryka: life_length_s, zakres: [0, 4790]}
+cele: []
