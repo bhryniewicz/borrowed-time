@@ -1,0 +1,38 @@
+{
+ "id": "theme_9p_slider_track",
+ "out": "assets/theme/9p_slider_track.png",
+ "note": "Tor HSlider: ink 3, środek void (wys. 24) (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKVVVVKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK",
+   "KKKKKKKKKK"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_popup_hover",
+ "out": "assets/theme/9p_popup_hover.png",
+ "note": "Wiersz PopupMenu pod kursorem: panel z ramką bone 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "A": "panel"
+ },
+ "frames": [
+  [
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBBAABBB",
+   "BBBAABBB",
+   "BBBBBBBB",
+   "BBBBBBBB",
+   "BBBBBBBB"
+  ]
+ ]
+}

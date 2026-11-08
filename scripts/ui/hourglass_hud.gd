@@ -41,6 +41,7 @@ var _whole := 0  # pełne lata przy ostatnim `years_changed` – świeca tylko p
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "hourglass")
 	_glass_anim.target = _glass
 	add_child(_glass_anim)
 	_years_row = UiBits.hbox(6)

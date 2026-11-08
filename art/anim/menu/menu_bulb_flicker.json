@@ -1,0 +1,43 @@
+{
+ "id": "menu_bulb_flicker",
+ "character": "menu",
+ "animation": "bulb_flicker",
+ "out": "assets/anim/menu/menu_bulb_flicker.png",
+ "fps": 8,
+ "loop": true,
+ "durations": [
+  40,
+  1,
+  1
+ ],
+ "gore": "none",
+ "preview_scale": 10,
+ "frames": [
+  [
+   "KKKKKK",
+   "KBBBBK",
+   "KBBBBK",
+   "KBBBBK",
+   "KBBBBK",
+   "KKKKKK"
+  ],
+  [
+   "KKKKKK",
+   "KbbbbK",
+   "KbBBbK",
+   "KbBBbK",
+   "KbbbbK",
+   "KKKKKK"
+  ],
+  [
+   "KKKKKK",
+   "KaaaaK",
+   "KabbaK",
+   "KabbaK",
+   "KaaaaK",
+   "KKKKKK"
+  ]
+ ],
+ "title": "Menu · żarówka migocze",
+ "note": "Klatka 0 = bulb_on, 5 s świecenia, potem 2 tiki przygaszenia (bone-shade → ash-light). Poświata bulb-glow w scenie, nie w klatce. Ogranicz ruch = klatka 0."
+}

@@ -1,0 +1,610 @@
+{
+  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula.",
+  "buses": [
+    "Master",
+    "Music",
+    "SFX",
+    "Voice"
+  ],
+  "sounds": {
+    "tick": {
+      "file": "res://assets/sfx/tick.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "alarm_enter": {
+      "file": "res://assets/sfx/alarm_enter.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "alarm_loop": {
+      "file": "res://assets/sfx/alarm_loop.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "sand_out": {
+      "file": "res://assets/sfx/sand_out.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_acid_vat_work": {
+      "file": "res://assets/sfx/machine_acid_vat_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_blood_jar_work": {
+      "file": "res://assets/sfx/machine_blood_jar_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_breath_chamber_work": {
+      "file": "res://assets/sfx/machine_breath_chamber_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_cage_of_shame_work": {
+      "file": "res://assets/sfx/machine_cage_of_shame_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_clock_collar_work": {
+      "file": "res://assets/sfx/machine_clock_collar_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_coil_of_fate_work": {
+      "file": "res://assets/sfx/machine_coil_of_fate_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_glass_walk_work": {
+      "file": "res://assets/sfx/machine_glass_walk_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_great_wheel_work": {
+      "file": "res://assets/sfx/machine_great_wheel_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_iron_maiden_work": {
+      "file": "res://assets/sfx/machine_iron_maiden_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_key_chest_work": {
+      "file": "res://assets/sfx/machine_key_chest_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_needle_chair_work": {
+      "file": "res://assets/sfx/machine_needle_chair_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_sand_cage_work": {
+      "file": "res://assets/sfx/machine_sand_cage_work.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_hit_kill": {
+      "file": "res://assets/sfx/machine_hit_kill.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "machine_hit_spare": {
+      "file": "res://assets/sfx/machine_hit_spare.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "backfire": {
+      "file": "res://assets/sfx/backfire.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "victim_fall": {
+      "file": "res://assets/sfx/victim_fall.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "victim_rare_fall": {
+      "file": "res://assets/sfx/victim_rare_fall.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "victim_marked": {
+      "file": "res://assets/sfx/victim_marked.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "loot_blood": {
+      "file": "res://assets/sfx/loot_blood.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "loot_souls": {
+      "file": "res://assets/sfx/loot_souls.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "streak_up": {
+      "file": "res://assets/sfx/streak_up.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "build": {
+      "file": "res://assets/sfx/build.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "dismantle": {
+      "file": "res://assets/sfx/dismantle.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "schematic_buy": {
+      "file": "res://assets/sfx/schematic_buy.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "offer_show": {
+      "file": "res://assets/sfx/offer_show.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "envelope_buy": {
+      "file": "res://assets/sfx/envelope_buy.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "envelope_tear": {
+      "file": "res://assets/sfx/envelope_tear.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_flip": {
+      "file": "res://assets/sfx/card_flip.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_r4": {
+      "file": "res://assets/sfx/card_r4.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_r5": {
+      "file": "res://assets/sfx/card_r5.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_r6": {
+      "file": "res://assets/sfx/card_r6.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_r7": {
+      "file": "res://assets/sfx/card_r7.wav",
+      "bus": "SFX",
+      "volume_db": -1,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_bad": {
+      "file": "res://assets/sfx/card_bad.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "card_burn": {
+      "file": "res://assets/sfx/card_burn.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "hand_play": {
+      "file": "res://assets/sfx/hand_play.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "counter_buy": {
+      "file": "res://assets/sfx/counter_buy.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "crystal_insert": {
+      "file": "res://assets/sfx/crystal_insert.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "trophy_drop": {
+      "file": "res://assets/sfx/trophy_drop.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "trophy_burn": {
+      "file": "res://assets/sfx/trophy_burn.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "hook_hang": {
+      "file": "res://assets/sfx/hook_hang.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "choir_income": {
+      "file": "res://assets/sfx/choir_income.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.03,
+      "status": "placeholder"
+    },
+    "alembic_ready": {
+      "file": "res://assets/sfx/alembic_ready.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "helper_recruit": {
+      "file": "res://assets/sfx/helper_recruit.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "years_up": {
+      "file": "res://assets/sfx/years_up.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "unrest": {
+      "file": "res://assets/sfx/unrest.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "shackle_pick": {
+      "file": "res://assets/sfx/shackle_pick.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "demon_scene": {
+      "file": "res://assets/sfx/demon_scene.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "game_won": {
+      "file": "res://assets/sfx/game_won.wav",
+      "bus": "SFX",
+      "volume_db": -1,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "scar_carve": {
+      "file": "res://assets/sfx/scar_carve.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "tree_reset": {
+      "file": "res://assets/sfx/tree_reset.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.05,
+      "status": "placeholder"
+    },
+    "ui_click": {
+      "file": "res://assets/sfx/ui_click.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder"
+    },
+    "ui_hover": {
+      "file": "res://assets/sfx/ui_hover.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.03,
+      "status": "placeholder"
+    },
+    "ui_back": {
+      "file": "res://assets/sfx/ui_back.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder"
+    },
+    "demon_blip_low": {
+      "file": "res://assets/sfx/demon_blip_low.wav",
+      "bus": "Voice",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "demon_blip_mid": {
+      "file": "res://assets/sfx/demon_blip_mid.wav",
+      "bus": "Voice",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "demon_blip_high": {
+      "file": "res://assets/sfx/demon_blip_high.wav",
+      "bus": "Voice",
+      "volume_db": -8,
+      "pitch_var": 0.0,
+      "status": "placeholder"
+    }
+  },
+  "music": {
+    "menu_loop": {
+      "file": "res://assets/music/menu_loop.ogg",
+      "volume_db": -8,
+      "status": "placeholder"
+    },
+    "cellar_loop": {
+      "file": "res://assets/music/cellar_loop.ogg",
+      "volume_db": -8,
+      "status": "placeholder"
+    },
+    "backroom_loop": {
+      "file": "res://assets/music/backroom_loop.ogg",
+      "volume_db": -8,
+      "status": "placeholder"
+    },
+    "summary_loop": {
+      "file": "res://assets/music/summary_loop.ogg",
+      "volume_db": -8,
+      "status": "placeholder"
+    }
+  },
+  "screen_music": {
+    "content_warning": "menu_loop",
+    "intro": "menu_loop",
+    "main_menu": "menu_loop",
+    "credits": "menu_loop",
+    "cellar": "cellar_loop",
+    "backroom": "backroom_loop",
+    "counter": "backroom_loop",
+    "hooks": "backroom_loop",
+    "chapel": "backroom_loop",
+    "choir": "backroom_loop",
+    "alembic": "backroom_loop",
+    "life_summary": "summary_loop",
+    "scar_tree": "summary_loop",
+    "character_unlock": "summary_loop",
+    "character_select": "summary_loop",
+    "pact_choice": "summary_loop"
+  },
+  "triggers": {
+    "alarm_started": "alarm_enter",
+    "sand_out": "sand_out",
+    "machine_cycle_started": {
+      "template": "machine_{def}_work"
+    },
+    "victim_died": "machine_hit_kill",
+    "victim_spared": "machine_hit_spare",
+    "machine_backfired": "backfire",
+    "victim_arrived": [
+      {
+        "sound": "victim_marked",
+        "where": {
+          "marked": true
+        }
+      },
+      {
+        "sound": "victim_rare_fall",
+        "where": {
+          "rare": true
+        }
+      },
+      {
+        "sound": "victim_fall",
+        "where": {
+          "rare": false,
+          "marked": false
+        }
+      }
+    ],
+    "currency_changed": [
+      {
+        "sound": "loot_blood",
+        "where": {
+          "currency": "blood",
+          "source": "machine"
+        }
+      },
+      {
+        "sound": "loot_souls",
+        "where": {
+          "currency": "souls",
+          "source": "machine"
+        }
+      }
+    ],
+    "streak_changed": {
+      "sound": "streak_up",
+      "where": {
+        "reason": "kill"
+      }
+    },
+    "machine_built": {
+      "sound": "build",
+      "where": {
+        "free": false
+      }
+    },
+    "machine_dismantled": "dismantle",
+    "schematic_bought": {
+      "sound": "schematic_buy",
+      "where": {
+        "source": "buy"
+      }
+    },
+    "demon_offer_shown": "offer_show",
+    "envelope_bought": "envelope_buy",
+    "envelope_torn": "envelope_tear",
+    "card_revealed": [
+      {
+        "sound": "card_bad",
+        "where": {
+          "is_bad": true
+        }
+      },
+      {
+        "by": "rarity",
+        "map": {
+          "4": "card_r4",
+          "5": "card_r5",
+          "6": "card_r6",
+          "7": "card_r7"
+        },
+        "default": "card_flip",
+        "where": {
+          "is_bad": false
+        }
+      }
+    ],
+    "card_burned": "card_burn",
+    "card_played": "hand_play",
+    "counter_bought": "counter_buy",
+    "crystal_inserted": "crystal_insert",
+    "trophy_added": "trophy_drop",
+    "trophy_burnt": "trophy_burn",
+    "trophy_hung": "hook_hang",
+    "choir_income": "choir_income",
+    "alembic_ready": "alembic_ready",
+    "helper_recruited": "helper_recruit",
+    "years_changed": "years_up",
+    "unrest_stage": "unrest",
+    "shackle_picked": "shackle_pick",
+    "demon_scene_started": "demon_scene",
+    "game_won": "game_won",
+    "perk_carved": "scar_carve",
+    "tree_reset": "tree_reset"
+  },
+  "ui_sounds": [
+    "ui_click",
+    "ui_hover",
+    "ui_back",
+    "demon_blip_low",
+    "demon_blip_mid",
+    "demon_blip_high",
+    "tick",
+    "alarm_loop"
+  ],
+  "loop_triggers": {
+    "alarm_loop": {
+      "start": [
+        "alarm_started"
+      ],
+      "stop": [
+        "alarm_ended",
+        "life_ended",
+        "run_suspended",
+        "menu_opened"
+      ],
+      "recheck": [
+        "pause_changed",
+        "menu_closed",
+        "life_started",
+        "run_loaded"
+      ],
+      "while": "alarm",
+      "stop_on_pause": true,
+      "note": "Q-226 · D83 · petla alarmu: osobny odtwarzacz poza pula; stoi w pauzie (jak tykanie), wraca po pauzie, gdy alarm trwa"
+    }
+  }
+}

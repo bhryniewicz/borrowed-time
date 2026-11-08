@@ -9,5 +9,5 @@ script = ExtResource("1_tag")
 [node name="Label" type="Label" parent="."]
 layout_mode = 2
 theme_type_variation = &"LabelLabel"
-text = "TAG"
+text = ""
 uppercase = true

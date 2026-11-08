@@ -24,6 +24,10 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a == "--blood=reduced":
 			Settings.blood_mode = &"reduced"
+	# M12: bez ostrzeżenia i intro (świeży HOME), bez zapisu ustawień
+	Settings.persist = false
+	Settings.content_warning_seen = true
+	Settings.intro_seen = true
 	Save.enabled = false
 	Meta.reset()
 	Meta.tutorial_flags = {}
@@ -62,6 +66,13 @@ func _setup_meta() -> void:
 
 func _after() -> void:
 	await _wait(0.3)
+	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do wyboru postaci / Paktu
+	if not _state.begins_with("unlock"):
+		for a: Dictionary in GameAPI.available_actions():
+			if a["id"] == &"next_life" and a.get("enabled", true):
+				GameAPI.decide({"id": "next_life"})
+				await _wait(0.3)
+				break
 	match _state:
 		"unlock", "unlock_two":
 			for a: Dictionary in GameAPI.available_actions():

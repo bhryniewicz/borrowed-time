@@ -235,6 +235,7 @@ func _build_tabs() -> void:
 		b.add_child(c)
 		_tabs_row.add_child(b)
 		_tab_buttons[t[0]] = b
+		TutorialHint.tag(b, "tab_%s" % String(t[0]))
 
 
 func _tab_key(id: StringName) -> String:

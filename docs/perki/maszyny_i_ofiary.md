@@ -58,7 +58,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | `trophy_chance_cap` (stały 0.9, propozycja) | złożenie TROPHY % + Kat + tier III | M6/M10 |
 | `rare_chance_add`, `marked_chance_pct` | Sito, O6 | M7 |
 | `backroom_upgrade_price_mult`, `room_scrapyard_built_at_start`, `room_chapel_open_at_start` | Master's Workshop, Chapel Key | M4–M7 |
-| `manual_action_time_mult`, `start_helper` | Zegarmistrz (postać) | M6/M11 |
+| `manual_action_time_mult` (nieużywany, 1,0 – D158), `start_with_helper` | Zegarmistrz (postać; minus = `helper_upkeep_mult_executioner` ×3, D158) | M6/M11 |
 
 Rozjazdy zakresów (do decyzji Mechanika/Analityka, Q-047): `machine_cycle_mult` min **0.5** w rejestrze vs „min 0.25” w `perki/02` §5 (SPEED −43% + Kwarc + Szał); `rings_start` max **8** – RINGS +2 + Longer Queue + baza 4 = 7, mieści się; `slots_start` max 15 w rejestrze vs 1–12 w `perki/00` §4.2 (rejestr wygrywa).
 

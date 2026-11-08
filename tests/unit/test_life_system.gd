@@ -229,7 +229,7 @@ func test_flavor_stream_does_not_touch_game_state() -> void:
 		Rng.randi_range(&"flavor", 1, 5)
 	GameAPI.advance(200)
 	var b := Run.snapshot()
-	for k in ["life", "speech"]:  # numer zycia i dymki przeniesione z poprzedniego testu – poza porownaniem
+	for k in ["life", "speech", "tutorial"]:  # numer zycia i dymki przeniesione z poprzedniego testu – poza porownaniem
 		a.erase(k)
 		b.erase(k)
 	assert_eq(JSON.stringify(a), JSON.stringify(b))

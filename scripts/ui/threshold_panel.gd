@@ -25,6 +25,7 @@ var _key := ""
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "threshold")
 	theme_type_variation = &"PanelDark"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	custom_minimum_size = Vector2(width, 0)

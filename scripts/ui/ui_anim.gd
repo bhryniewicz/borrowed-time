@@ -1,6 +1,7 @@
 # Animacja pixel art w kontrolce UI (TextureRect) z SpriteFrames Animatora – bez AnimatedSprite2D, żeby scena
 # HUD zostawała w kontenerach. Tylko podmiana klatek (AtlasTexture z taśmy), czas w tikach: klatka trwa
-# duration / fps sekund. `reduce_motion` → klatka 0 (pętle stoją, D: 05_animacje.md §1 p.7).
+# duration / fps sekund. `reduce_motion` → pętle na klatce 0, akcje jednorazowe od razu na ostatniej klatce
+# z `finished` (05_animacje.md §1 p.7, audyt M12).
 # `paused = true` zatrzymuje na bieżącej klatce (pauza piasku). Id animacji = id wpisu w data/assets.json.
 # Rozmiar i skalę ustawia wcześniej UiAssets.set_sprite() spritem bazowym (klatka 0 ma ten sam kadr).
 class_name UiAnim
@@ -10,6 +11,8 @@ signal finished
 
 var target: TextureRect = null
 var paused := false
+## M12: hit-stop wizualny (ScreenFX, grupa `hit_stop`) ustawia 0 na ok. 0,08 s; logika gry idzie dalej.
+var speed_scale := 1.0
 
 var _frames: SpriteFrames = null
 var _anim := &""
@@ -21,6 +24,7 @@ var _done := false
 
 func _init(p_target: TextureRect = null) -> void:
 	target = p_target
+	add_to_group(&"hit_stop")
 
 
 ## Gra animację o id z data/assets.json (od klatki 0, gdy to inna animacja). Brak taśmy → false (zostaje sprite).
@@ -97,6 +101,14 @@ func _process(delta: float) -> void:
 	if _frames == null or target == null:
 		return
 	if Settings.reduce_motion:
+		# Pętle stoją na klatce 0; akcja jednorazowa – od razu stan końcowy i `finished` (audyt M12, 05_animacje §1).
+		if not _frames.get_animation_loop(_anim):
+			if not _done:
+				_frame = _frames.get_frame_count(_anim) - 1
+				_done = true
+				_show()
+				finished.emit()
+			return
 		if _frame != 0:
 			_frame = 0
 			_t = 0.0
@@ -108,7 +120,7 @@ func _process(delta: float) -> void:
 	var fps := _frames.get_animation_speed(_anim)
 	if n <= 1 or fps <= 0.0:
 		return
-	_t += delta
+	_t += delta * speed_scale
 	var step := _frames.get_frame_duration(_anim, _frame) / fps
 	while _t >= step:
 		_t -= step

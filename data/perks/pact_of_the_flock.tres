@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"pact_of_the_flock"
 name_key = "PERK_PACT_OF_THE_FLOCK_NAME"
-desc_key = "PERK_PACT_OF_THE_FLOCK_DESC"
+desc_key = "PERK_PACT_OF_THE_FLOCK_GIVES"
 desc_args = {"m": ["@effects.1.value", "mult"], "price": ["@price_effects.0.value", "over_pct"], "rings": ["@price_effects.1.value*-1", "int"]}
 branch = &"pact"
 tier = 0

@@ -143,7 +143,7 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 - **Pact of the Flock + One Stays:** 2 pomocników na start, oba miejsca zajęte.
 - **Pomocnik a Niepokój demona:** brak kar za liczbę pomocników (W3; Koncept v2 „demon się nudzi” – nieaktualne).
 - **Spowiednik a alarm:** utrzymanie 5 s pobierane dalej – może dobić gracza; świadome (gracz może `DISMISS`).
-- **Zegarmistrz (postać) „ręczne akcje 20% wolniej”:** nie dotyczy Maszyn z pomocnikiem. Zegarmistrz startuje z Katem przy Maszynie startowej (D22; Maszyna startowa = Skrzynia Kluczy – ROBOCZE, patrz PYTANIA D22); ten Kat zajmuje 1 z 2 miejsc pomocników i ma normalne utrzymanie.
+- **Zegarmistrz (postać):** minus = utrzymanie jego Kata ×3 (`helper_upkeep_mult_executioner` = `characters.clockmaker_upkeep_mult` 3,0 – **15 Krwi co 0:30**, D158); dawny minus „ręczne akcje 20% wolniej” wycofany (D158, D160 – stat `manual_action_time_mult` zostaje 1,0, dźwignia). Zegarmistrz startuje z Katem przy Maszynie startowej (D22; Maszyna startowa = Skrzynia Kluczy – ROBOCZE, patrz PYTANIA D22); ten Kat zajmuje 1 z 2 miejsc pomocników (utrzymanie ×3 – D158).
 - **Hazardzista w Chórze +5** dotyczy też Prób obsługiwanych przez pomocnika.
 
 ---

@@ -1,5 +1,5 @@
 {
-  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s.",
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s. M12 (kolejka z priorytetem, mechaniki/14 §10.2): priority = kolejność w kolejce samouczka (wyższy pierwszy; ≥ balance tutorial.immediate_priority – od razu do kolejki demona: alarm, śmierć, Niepokój), screen = gdzie kwestia może wyjść (any / cellar / id ekranu decyzji), hint_target = id elementu UI do podświetlenia (tutorial_hint; mapowanie id → węzeł robi UI), skippable = klik zamyka dymek, once_per = game (T1). Priorytety 20/15/10 i hint_target ROBOCZE (M12 §5).",
   "_schema": {
     "flag": "string",
     "key": "string",
@@ -8,7 +8,12 @@
     "milestone": "M?",
     "match": null,
     "target": null,
-    "args": null
+    "args": null,
+    "priority": "int",
+    "screen": "any|cellar|<screen id>",
+    "hint_target": "string",
+    "skippable": "bool",
+    "once_per": "game"
   },
   "entries": [
     {
@@ -16,14 +21,24 @@
       "key": "TUT_FIRST_SAND",
       "event": "life_started",
       "delay_s": 1,
-      "milestone": "M1"
+      "milestone": "M1",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hourglass",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_ALARM",
       "key": "TUT_FIRST_ALARM",
       "event": "alarm_started",
       "delay_s": 0,
-      "milestone": "M1"
+      "milestone": "M1",
+      "priority": 20,
+      "screen": "any",
+      "hint_target": "hourglass",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_DEATH",
@@ -33,21 +48,36 @@
       "milestone": "M1",
       "match": {
         "reason": "sand_out"
-      }
+      },
+      "priority": 20,
+      "screen": "any",
+      "hint_target": "",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_WAVE",
       "key": "TUT_FIRST_WAVE",
       "event": "victim_arrived",
       "delay_s": 2,
-      "milestone": "M2"
+      "milestone": "M2",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "chute",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_PLACE",
       "key": "TUT_FIRST_PLACE",
       "event": "machine_cycle_started",
       "delay_s": 0,
-      "milestone": "M2"
+      "milestone": "M2",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "machine",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_LOOT",
@@ -57,7 +87,12 @@
       "milestone": "M2",
       "match": {
         "source": "machine"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "currency",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BUILD",
@@ -67,14 +102,24 @@
       "milestone": "M2",
       "match": {
         "free": "false"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "slots",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_TRIAL_RESULT",
       "key": "TUT_FIRST_TRIAL_RESULT",
       "event": "trial_resolved",
       "delay_s": 0,
-      "milestone": "M2"
+      "milestone": "M2",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "machine",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_STREAK",
@@ -84,14 +129,24 @@
       "milestone": "M2",
       "match": {
         "level": "3"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "streak",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FULL_FLOOR",
       "key": "TUT_FULL_FLOOR",
       "event": "chute_full",
       "delay_s": 0,
-      "milestone": "M2"
+      "milestone": "M2",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "chute",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SUMMARY",
@@ -99,7 +154,12 @@
       "event": "life_settled",
       "delay_s": 0,
       "milestone": "M3",
-      "target": "life_summary"
+      "target": "life_summary",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "scar_tree_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SCAR_TREE",
@@ -110,7 +170,12 @@
       "target": "scar_tree",
       "match": {
         "id": "scar_tree"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "perk_root",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_PERK",
@@ -118,14 +183,24 @@
       "event": "perk_carved",
       "delay_s": 0,
       "milestone": "M3",
-      "target": "scar_tree"
+      "target": "scar_tree",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SCAR_FOUND",
       "key": "TUT_FIRST_SCAR_FOUND",
       "event": "scar_found",
       "delay_s": 0,
-      "milestone": "M3"
+      "milestone": "M3",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "scars",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_COUNTER",
@@ -135,7 +210,12 @@
       "milestone": "M4",
       "match": {
         "id": "counter"
-      }
+      },
+      "priority": 15,
+      "screen": "counter",
+      "hint_target": "counter_item",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BACKROOM",
@@ -145,21 +225,36 @@
       "milestone": "M4",
       "match": {
         "id": "backroom"
-      }
+      },
+      "priority": 15,
+      "screen": "backroom",
+      "hint_target": "room_map",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_CRYSTAL",
       "key": "TUT_FIRST_CRYSTAL",
       "event": "crystal_gained",
       "delay_s": 1,
-      "milestone": "M4"
+      "milestone": "M4",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "tab_crystals",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_KEY",
       "key": "TUT_FIRST_KEY",
       "event": "key_gained",
       "delay_s": 0,
-      "milestone": "M4"
+      "milestone": "M4",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "keys",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_WORKSHOP",
@@ -169,7 +264,12 @@
       "milestone": "M4",
       "match": {
         "room": "workshop"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "room_workshop",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_CHAPEL",
@@ -179,21 +279,36 @@
       "milestone": "M4",
       "match": {
         "id": "chapel"
-      }
+      },
+      "priority": 15,
+      "screen": "chapel",
+      "hint_target": "chapel_altar",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SACRIFICE",
       "key": "TUT_FIRST_SACRIFICE",
       "event": "body_part_sacrificed",
       "delay_s": 0,
-      "milestone": "M4"
+      "milestone": "M4",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_RESTOCK",
       "key": "TUT_FIRST_RESTOCK",
       "event": "counter_restocked",
       "delay_s": 0,
-      "milestone": "M4"
+      "milestone": "M4",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "counter_item",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_DRAFTING",
@@ -203,7 +318,12 @@
       "milestone": "M5",
       "match": {
         "id": "drafting"
-      }
+      },
+      "priority": 15,
+      "screen": "drafting",
+      "hint_target": "schematic_row",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_GOAL_MET",
@@ -213,7 +333,12 @@
       "milestone": "M5",
       "match": {
         "source": "progress"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "drafting_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SCHEMATIC_BOUGHT",
@@ -223,7 +348,12 @@
       "milestone": "M5",
       "match": {
         "source": "buy"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "build_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_OFFER",
@@ -235,8 +365,17 @@
         "ttl": [
           "schematics.offer_ttl_s",
           "int"
+        ],
+        "n": [
+          "schematics.offer_count",
+          "int"
         ]
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "offer_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SERIES",
@@ -246,7 +385,12 @@
       "milestone": "M5",
       "match": {
         "series": true
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "machine_start",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SIN_MATCH",
@@ -256,7 +400,12 @@
       "milestone": "M5",
       "match": {
         "sin_match": true
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "sin_match",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_TIER3",
@@ -266,21 +415,36 @@
       "milestone": "M5",
       "match": {
         "tier": 3
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "drafting_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BACKFIRE",
       "key": "TUT_FIRST_BACKFIRE",
       "event": "machine_backfired",
       "delay_s": 0,
-      "milestone": "M5"
+      "milestone": "M5",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "machine",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SURVIVOR",
       "key": "TUT_FIRST_SURVIVOR",
       "event": "survivor_appeared",
       "delay_s": 0,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "survivor_card",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_AUTO_CHOIR",
@@ -290,35 +454,60 @@
       "milestone": "M6",
       "match": {
         "to": "choir"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "choir",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_CHOIR",
       "key": "TUT_FIRST_CHOIR",
       "event": "choir_joined",
       "delay_s": 1,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "choir",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_ALEMBIC",
       "key": "TUT_FIRST_ALEMBIC",
       "event": "alembic_started",
       "delay_s": 1,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "alembic",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_ALEMBIC_READY",
       "key": "TUT_FIRST_ALEMBIC_READY",
       "event": "alembic_ready",
       "delay_s": 0,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "tab_rooms",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_RECRUIT",
       "key": "TUT_FIRST_RECRUIT",
       "event": "helper_recruited",
       "delay_s": 1,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "tab_helpers",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_HELPER_WAITING",
@@ -328,7 +517,12 @@
       "milestone": "M6",
       "match": {
         "reason": "no_match"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "helper_card",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_UNPAID",
@@ -338,35 +532,60 @@
       "milestone": "M6",
       "match": {
         "reason": "unpaid"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "helper_card",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_THRESHOLD",
       "key": "TUT_FIRST_THRESHOLD",
       "event": "survivor_to_threshold",
       "delay_s": 0,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "threshold",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_HIRE",
       "key": "TUT_FIRST_HIRE",
       "event": "helper_hired",
       "delay_s": 1,
-      "milestone": "M6"
+      "milestone": "M6",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "helper_card",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_TROPHY",
       "key": "TUT_FIRST_TROPHY",
       "event": "trophy_added",
       "delay_s": 1,
-      "milestone": "M7"
+      "milestone": "M7",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "trophy_tray",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_TRAY_FULL",
       "key": "TUT_FIRST_TRAY_FULL",
       "event": "trophy_auto_burnt",
       "delay_s": 0,
-      "milestone": "M7"
+      "milestone": "M7",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "trophy_tray",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SPECIAL_VICTIM",
@@ -376,7 +595,12 @@
       "milestone": "M7",
       "match": {
         "rare_kind": "special"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "victim",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_INNOCENT",
@@ -386,7 +610,12 @@
       "milestone": "M7",
       "match": {
         "rare_kind": "innocent"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "victim",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_MARKED",
@@ -396,7 +625,12 @@
       "milestone": "M7",
       "match": {
         "marked": true
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "victim",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SPECIAL_TROPHY",
@@ -406,14 +640,24 @@
       "milestone": "M7",
       "match": {
         "special": true
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "trophy_tray",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_HOOK",
       "key": "TUT_FIRST_HOOK",
       "event": "trophy_hung",
       "delay_s": 0,
-      "milestone": "M7"
+      "milestone": "M7",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hooks",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_CROWD",
@@ -423,7 +667,12 @@
       "milestone": "M7",
       "match": {
         "path": "crowd"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "chute_mounts",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SIEVE",
@@ -433,21 +682,36 @@
       "milestone": "M7",
       "match": {
         "path": "sieve"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "chute_mounts",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_YEARS",
       "key": "TUT_FIRST_YEARS",
       "event": "years_changed",
       "delay_s": 1,
-      "milestone": "M7"
+      "milestone": "M7",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "years",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_ENVELOPE_OPEN",
       "key": "TUT_FIRST_ENVELOPE_OPEN",
       "event": "envelope_torn",
       "delay_s": 0,
-      "milestone": "M8"
+      "milestone": "M8",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "envelope_table",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BAD_CARD",
@@ -457,21 +721,36 @@
       "milestone": "M8",
       "match": {
         "is_bad": true
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "effect_chips",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_HAND_CARD",
       "key": "TUT_FIRST_HAND_CARD",
       "event": "card_to_hand",
       "delay_s": 0,
-      "milestone": "M8"
+      "milestone": "M8",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hand_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_PLAY_CARD",
       "key": "TUT_FIRST_PLAY_CARD",
       "event": "card_played",
       "delay_s": 0,
-      "milestone": "M8"
+      "milestone": "M8",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hand_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_ASH",
@@ -481,7 +760,12 @@
       "milestone": "M8",
       "match": {
         "envelope": "ash"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "envelope_table",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BLACK",
@@ -491,21 +775,36 @@
       "milestone": "M8",
       "match": {
         "envelope": "black"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "envelope_table",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_FINE_PRINT",
       "key": "TUT_FIRST_FINE_PRINT",
       "event": "fine_print_offered",
       "delay_s": 0,
-      "milestone": "M8"
+      "milestone": "M8",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "fine_print_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_HAND_FULL",
       "key": "TUT_FIRST_HAND_FULL",
       "event": "hand_full",
       "delay_s": 0,
-      "milestone": "M8"
+      "milestone": "M8",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hand_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_KEY_CARD",
@@ -515,7 +814,12 @@
       "milestone": "M8",
       "match": {
         "kind": "key"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "keys",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BLESSING",
@@ -525,7 +829,12 @@
       "milestone": "M8",
       "match": {
         "timing": "life"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "effect_chips",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_RARITY_7",
@@ -535,7 +844,12 @@
       "milestone": "M8",
       "match": {
         "rarity": 7
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "envelope_table",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_UNREST",
@@ -545,28 +859,48 @@
       "milestone": "M9",
       "match": {
         "stage": "1"
-      }
+      },
+      "priority": 20,
+      "screen": "any",
+      "hint_target": "years",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SHACKLE_PICKED",
       "key": "TUT_FIRST_SHACKLE_PICKED",
       "event": "shackle_picked",
       "delay_s": 0,
-      "milestone": "M9"
+      "milestone": "M9",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "shackles",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_SEAL",
       "key": "TUT_FIRST_SEAL",
       "event": "seal_armed",
       "delay_s": 0,
-      "milestone": "M9"
+      "milestone": "M9",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "seal_icon",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BREAK",
       "key": "TUT_FIRST_BREAK",
       "event": "shackle_broken",
       "delay_s": 0,
-      "milestone": "M9"
+      "milestone": "M9",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "shackles",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_TRIBUTE",
@@ -576,21 +910,36 @@
       "milestone": "M9",
       "match": {
         "item": "tribute"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "counter_item",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_BLOOD_HOUR",
       "key": "TUT_FIRST_BLOOD_HOUR",
       "event": "bloody_hour",
       "delay_s": 1,
-      "milestone": "M9"
+      "milestone": "M9",
+      "priority": 20,
+      "screen": "any",
+      "hint_target": "hourglass",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_LAST_CHANCE",
       "key": "TUT_FIRST_LAST_CHANCE",
       "event": "last_chance_used",
       "delay_s": 1,
-      "milestone": "M9"
+      "milestone": "M9",
+      "priority": 20,
+      "screen": "any",
+      "hint_target": "last_chance_button",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_UPGRADE_TREE",
@@ -600,14 +949,24 @@
       "milestone": "M10",
       "match": {
         "id": "upgrade_tree"
-      }
+      },
+      "priority": 15,
+      "screen": "upgrade_tree",
+      "hint_target": "upgrade_hub",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_UPGRADE_INSTALLED",
       "key": "TUT_FIRST_UPGRADE_INSTALLED",
       "event": "upgrade_installed",
       "delay_s": 0,
-      "milestone": "M10"
+      "milestone": "M10",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "upgrade_hub",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_KEYSTONE",
@@ -617,7 +976,12 @@
       "milestone": "M10",
       "match": {
         "kind": "keystone"
-      }
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "upgrade_hub",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "FIRST_CHARACTER_SELECT",
@@ -629,7 +993,12 @@
       "match": {
         "id": "character_select"
       },
-      "note": "M11 §10 · demona na ekranie wyboru nie ma – tekst w górnym pasku bez awatara (ROBOCZE)"
+      "note": "M11 §10 · demona na ekranie wyboru nie ma – tekst w górnym pasku bez awatara (ROBOCZE)",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "character_arrows",
+      "skippable": true,
+      "once_per": "game"
     },
     {
       "flag": "pact_choice_first",
@@ -641,7 +1010,12 @@
       "match": {
         "id": "pact_choice"
       },
-      "note": "mechaniki/16 §6 · Krąg V, raz na grę; demon na dolnym pasku ScreenPactChoice"
+      "note": "mechaniki/16 §6 · Krąg V, raz na grę; demon na dolnym pasku ScreenPactChoice",
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "pact_cards",
+      "skippable": true,
+      "once_per": "game"
     }
   ]
 }

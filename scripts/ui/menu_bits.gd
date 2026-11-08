@@ -1,0 +1,143 @@
+# Klocki ekranów menu M12 (menu główne, pauza, ustawienia, intro, ostrzeżenie, credits – 03_ekrany §16 w HD,
+# spec docs/grafika/ekrany/menu.md). Przyciski = akcje z GameAPI.available_actions() (enabled / why_disabled);
+# UI niczego nie liczy, ustawienia zmienia Settings.set_value (wyjątek z kamienia M12 §2). Dźwięki UI – AudioHub
+# (id z data/audio.json; brak pliku = cisza). Kolory tylko Pal / Theme.
+class_name MenuBits
+extends RefCounted
+
+## Szerokość przycisku menu głównego (03_ekrany §16: 468×64 w HD).
+const BUTTON_W := 468
+const BUTTON_H := 64
+
+
+## Akcja o id (pierwsza pasująca; z `params` – dokładnie te parametry). {} gdy brak na liście.
+static func find(id: StringName, params: Dictionary = {}) -> Dictionary:
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] != id:
+			continue
+		if params.is_empty() or (a.get("params", {}) as Dictionary) == params:
+			return a
+	return {}
+
+
+static func all_of(id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == id:
+			out.append(a)
+	return out
+
+
+## Tekst powodu blokady (`WHY_*` z CSV).
+static func why_text(a: Dictionary) -> String:
+	var why := str(a.get("why_disabled", ""))
+	return TranslationServer.translate("WHY_%s" % why.to_upper()) if why != "" else ""
+
+
+## Przycisk menu (Silkscreen 24, 468×64). `variation` ButtonPrimary / ButtonMenu / ButtonWarn.
+static func button(text: String, variation: StringName = &"ButtonMenu", w := BUTTON_W) -> Button:
+	var b := Button.new()
+	b.theme_type_variation = variation
+	b.text = text
+	b.custom_minimum_size = Vector2(w, BUTTON_H)
+	b.focus_mode = Control.FOCUS_ALL
+	b.mouse_entered.connect(func() -> void:
+		if not b.disabled:
+			AudioHub.play("ui_hover"))
+	return b
+
+
+## Przycisk akcji: tekst z `label_key` akcji (albo `key`), disabled + tooltip `WHY_*` wg listy. Brak akcji → ukryty.
+static func action_button(id: StringName, key := "", variation: StringName = &"ButtonMenu", params: Dictionary = {},
+		w := BUTTON_W) -> Button:
+	var a := find(id, params)
+	var b := button(TranslationServer.translate(key if key != "" else str(a.get("label_key", id))), variation, w)
+	sync(b, a)
+	b.pressed.connect(func() -> void:
+		AudioHub.play("ui_click")
+		var act := find(id, params)
+		if not act.is_empty() and bool(act.get("enabled", false)):
+			GameAPI.decide({"id": id, "params": act.get("params", {})}))
+	return b
+
+
+## Odświeża stan przycisku z akcji (enabled / why_disabled).
+static func sync(b: Button, a: Dictionary) -> void:
+	b.visible = not a.is_empty()
+	b.disabled = a.is_empty() or not bool(a.get("enabled", false))
+	b.tooltip_text = why_text(a)
+
+
+## Szachownica 1 px gry `void` (×3) pod nakładką – dither zamiast przezroczystości (03_ekrany §16).
+static func checker(parent: Control) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = UiAssets.texture(&"theme_9p_checker")
+	t.stretch_mode = TextureRect.STRETCH_TILE
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	t.mouse_filter = Control.MOUSE_FILTER_STOP
+	parent.add_child(t)
+	return t
+
+
+## Pełnoekranowe tło `void` (menu główne, intro, ostrzeżenie – zasłania Piwnicę pod spodem).
+static func backdrop(parent: Control, color: Color = Pal.VOID) -> ColorRect:
+	var r := ColorRect.new()
+	r.color = color
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	parent.add_child(r)
+	return r
+
+
+## Okno menu (PanelMenuWindow) o szerokości `w`, wyśrodkowane; zwraca kolumnę treści.
+static func window(parent: Control, w: int, sep := 20) -> VBoxContainer:
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(center)
+	var win := UiBits.panel(&"PanelMenuWindow")
+	win.name = "Window"
+	win.custom_minimum_size = Vector2(w, 0)
+	center.add_child(win)
+	var col := UiBits.vbox(sep)
+	win.add_child(col)
+	return col
+
+
+## Tytuł okna Silkscreen 32 (`alarm` tylko przy utracie postępu) + kreska `blood` 4 px pod spodem.
+static func title(text: String, alarm := false) -> VBoxContainer:
+	var box := UiBits.vbox(8)
+	var l := UiBits.label(text, &"LabelPlaque", Pal.ALARM if alarm else Pal.BONE)
+	l.uppercase = true
+	box.add_child(l)
+	var bar := ColorRect.new()
+	bar.color = Pal.BLOOD
+	bar.custom_minimum_size = Vector2(0, 4)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(bar)
+	return box
+
+
+## Akapit Pixelify 22 z zawijaniem (PL dłuższe o 20–30%).
+static func body(text: String, color: Color = Pal.BONE_SHADE) -> Label:
+	var l := UiBits.label(text, &"LabelBody", color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(1, 0)
+	return l
+
+
+## Czas `m:ss` z sekund (zapis życia – podgląd CONTINUE; liczba z Save.run_info, UI tylko formatuje).
+static func mmss(s: float) -> String:
+	var t := int(ceil(maxf(0.0, s)))
+	return "%d:%02d" % [t / 60, t % 60]
+
+
+## Blip demona przy pisaniu (AudioHub `demon_blip_low|mid|high`): co drugi widoczny znak, wysokość z kodu litery.
+static func blip(text: String, idx: int) -> void:
+	if idx < 0 or idx >= text.length() or idx % 2 == 1:
+		return
+	var ch := text.unicode_at(idx)
+	if ch == 32:
+		return
+	AudioHub.play(["demon_blip_low", "demon_blip_mid", "demon_blip_high"][ch % 3])

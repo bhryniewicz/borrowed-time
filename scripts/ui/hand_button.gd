@@ -12,6 +12,7 @@ var _label: Label
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "hand_button")
 	position = AT
 	custom_minimum_size = Vector2(176, 68)
 	var row := UiBits.hbox(8)

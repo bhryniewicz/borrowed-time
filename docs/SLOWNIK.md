@@ -344,6 +344,8 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | „Lichwa (karta)” (`mechaniki/10`, SLOWNIK) | Zdzierstwo / PRICE GOUGE (karta `usury`); Lichwa / USURY zostaje tylko Kajdanami (Q-186) |
 | `key_box`, `glass_path` (kamień M11 §6), stat `start_helper` (kamień M11 §5), minus Zegarmistrza „ręczne akcje 20% wolniej” / `clockmaker_manual_action` | `key_chest`, `glass_walk`; efekt `start_with_helper {class}`; minus = `helper_upkeep_mult_executioner` ×3 (`characters.clockmaker_upkeep_mult`, D158) |
 | `character_select(id)` jako akcja `GameAPI` (§10 przed M11), `ScreenPactChoice` „tylko przy ≥ 2 Paktach” jako warunek pominięcia 0 Paktów (kamień M11 §2) | `begin_life {character}` / `play_as {character}`; ekran Paktu pomijany przy 0 i 1 wyrytym Pakcie (D13c) |
+| `scripts/autoload/audio.gd`, `data/audio/audio_map.tres`, `tools/audio/` (generator dźwięku), dźwięki starego konceptu (`trap_*`, `gunshot`, `dice_roll`, `drum_*`, `wheel_tick`, `gamble.ogg`, `tension.ogg`) | `AudioHub` (`scripts/main/audio.gd`, węzeł `Main/Audio`), `data/audio.json`, `art/audio/gen_sfx.py` (D166, D167) |
+| `TutorialStepDef`, `tut.*`, `tutorial_step_*` (szkic `mechaniki/14` §2.3/§5), `scripts/ui/screen_fx.gd` (kamień M12 §5), `[{text_key, image}]` w `intro.json` | `data/tutorial.json` + `tutorial_*` (§23), `scripts/main/screen_fx.gd` (`ScreenFX`), `{slides: [{id, text_key, art_id, reduced}]}` (D169) |
 
 ## 12. Kanon nazw statów (rozjazdy ujednolicone 29.10)
 
@@ -600,3 +602,24 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Boty / metryki M11 | runner `--character=<id> --allow-locked`, `--circle=n`; `params.pact` (`none`/`first`/`<id>`); `BotBase.between_step()`; `use_start_machine` w `bot_strategy.gd`; metryki `unlock_life_index`, `character_pick_share`, `clockmaker_helper_share`, `blood_zero_life`, `first_schematic_buy` | `params.character_patch` → M13 (Q-213, D165) |
 | Dźwignie `--override` | `characters.*` (`butcher_verdict_cost`, `penitent_penance_cost`, `penitent_verdict_cost`, `clockmaker_upkeep_mult`, `unlock.*`), `schematics.cost.tier1.currency` | |
 | ROBOCZE M11 | D157…D165 (Skrzynia 0, minus ×3, `any` 6/12, D161 b–j) | `balans/LOG.md` |
+
+## 23. Pojęcia i identyfikatory z M12 (kanon = kod + `mechaniki/API.md` §2.7, §3.m12, §4.10 + `mechaniki/ustawienia_i_zapis.md`, `14_samouczki.md` §10, `grafika/dzwiek.md`, `grafika/ekrany/menu.md`)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Stan menu | `GameAPI` stan `&"menu"` (`snapshot().menu`, pauza `menu` przez `Hourglass.push_pause`) | `open_menu` w życiu, `main_menu` zapisuje i wraca do menu głównego |
+| Akcje menu (`kind: menu`) | `open_menu`, `resume`, `main_menu` (`why_disabled decision_open`), `quit`, `continue_run` (`preview` nagłówek zapisu), `select_circle {circle}`, `skip_tutorial`, `reset_tutorial` | pomijane przez `BotBase.legal()`; teksty `ACTION_*`, `WHY_NO_RUN`, `WHY_RUN_IN_PROGRESS`, `WHY_DECISION_OPEN`, `WHY_TUTORIAL_OFF`; `next_life` = BEGIN (przy zapisanym życiu okno ABANDON) |
+| Zdarzenia samouczka | `tutorial_shown {life, seen, priority, skippable}`, `tutorial_hint {flag, target, ttl_s}`, `tutorial_queued`, `tutorial_dropped {reason}`, `tutorial_reset` | priorytety 20/15/10, kolejka `tutorial.queue_max` 3 / `queue_ttl_s` 30; `snapshot.run.tutorial`; cele podświetleń w grupach `hint_<id>`; `TutorialHint` (Overlay `main.tscn`), `hint_pulse` w kodzie (D171) |
+| Zdarzenia zapisu i menu | `run_saved`, `run_loaded`, `run_cleared {abandoned}`, `run_suspended`, `menu_opened`, `menu_closed`, `circle_selected {circle, unlocked}`, `quit_requested`, `screen_changed` (emituje `ScreenRouter`), `settings_changed {key, value}` | po `run_loaded` NIE pada `life_started`; Piwnica odświeża się ze `snapshot()` |
+| Zapis życia w toku | `user://run.json` (obok `user://save.json`), klasa `SaveCodec`, `Save.run_to_dict()`, `Save.has_run()`, `Save.clear_run()`, `Save.run_path`, `GameAPI.suspend()` / `resume_from_save(d)` | D29; `balance.json → save` (`autosave_every_s` 60, `resume_greeting`); testy izolowane od `user://` (`tests/run.gd`, `test_user_isolation`) |
+| Klucze `Settings` M12 | `tutorial_skip`, `content_warning_seen`, `intro_seen`, `window_size` (`1280x720`/`1600x900`/`1920x1080`), `vsync`, `volume_voice`, `circle` | wcześniej: `blood_mode`, `reduce_motion`, `screen_shake`, `locale`, `fullscreen`, `scale_mode`, `volume_master/music/sfx`; zmiana tylko przez `Settings.set_value` |
+| Klasy M12 | `SaveCodec` (kodek zapisu), `GameMenu` (logika menu/pauzy), `AudioHub` (węzeł `Main/Audio`), `ScreenFX` (węzeł `Main/ScreenFX`; wstrząs ≤ 2 px, hit-stop wizualny), `MenuBits`, `TutorialHint`, `CreditsScreen` | `AudioHub`/`ScreenFX` to węzły, nie autoloady (D167); `ScreenFX.instance.target`, grupa `hit_stop` |
+| Ekrany menu | `content_warning`, `intro`, `main_menu`, `pause_menu`, `settings`, `credits` (`scenes/screens/menu/*.tscn`, `main.gd → MENU_SCREENS`) | brak sceny = krok pomijany; ustawienia GAME / VIDEO / AUDIO / CONTROLS |
+| Dźwięk | `data/audio.json` (60 id: `tick`, `alarm_enter`, `alarm_loop`, `machine_<id>_work` ×12, `card_r4`–`card_r7`, `demon_blip_low/mid/high`, `ui_click/hover/back`…; `loop_triggers`), `assets/sfx/<id>.wav`, pętle `assets/music/{menu,cellar,backroom,summary}_loop.ogg`, szyny `Master/Music/SFX/Voice` | status `placeholder` → `ok` po odsłuchu autora; `balance.json → audio` (`pool_size` 16, `throttle_ms` 50); `AudioHub.play_sound(id)`, `play_music(id)`, `music_for(screen)`; tylko prezentacja, logika gry tego nie czyta |
+| Intro | `data/intro.json` → `DB.intro`, `INTRO_PACT/_HOURGLASS/_CELLAR/_YEARS/_SCARS`, `intro_*` (+ `intro_cellar_reduced`) | D169; `intro_seen`; NEXT / SKIP |
+| Credits | `data/credits.json` (**nie istnieje**, Q-236), `CreditsScreen` | fonty dopisuje skrypt (licencje OFL `assets/fonts/OFL_*.txt`) |
+| Font PL | **BT Silkscreen PL** (`assets/fonts/BTSilkscreenPL.ttf`, generator `art/fonts/gen_silkscreen_pl.py`) | D170; wygląd niedokończony (Q-230) |
+| Animacje menu | `menu_bulb_flicker` (6 żarówek razem), `menu_hourglass_idle` | `assets/anim/menu/menu.tres`; D171 |
+| Dane M12 w `balance.json` | `tutorial.queue_max`, `queue_ttl_s`, `immediate_priority`, `blip_chars_per_s` 33; `save.*`; `audio.*`; `ui.shake_max_px` 2, `shake_frames` 6, `fx_triggers` | ROBOCZE (D172) |
+| Boty / metryki M12 | `tutorial_flags_seen` (tools/sim/metrics.py); `tutorial_lost_share` proponowana (Q-225); bot `nowicjusz` **niewykonany** (Q-134, D174 → M13) | `sim/KATALOG.md` bez zmian w M12 |
+| ROBOCZE M12 | D166…D172 | tabela w `STAN.md` |

@@ -6,7 +6,7 @@
 
 | Zasób | Baza | Ustawienia |
 | --- | --- | --- |
-| `assets/fonts/silkscreen.tres` (`FontVariation`, `font_display`) | `Silkscreen-Regular.ttf` | `fallbacks = [PixelifySans-Variable.ttf]` (polskie znaki) |
+| `assets/fonts/silkscreen.tres` + `silkscreen_16/24/32/64.tres` (`FontVariation`, `font_display`) | `BTSilkscreenPL.ttf` („BT Silkscreen PL” = Silkscreen-Regular + glify PL, `art/fonts/gen_silkscreen_pl.py`, Q-004) | `fallbacks = [PixelifySans-Variable.ttf]` (tylko znaki spoza Silkscreen) |
 | `assets/fonts/pixelify.tres` (`FontVariation`, `font_body`) | `BTBodyDigits.ttf` (cyfry 0–9 z Silkscreen, `art/fonts/gen_body_digits.py`) | `fallbacks = [PixelifySans-Variable.ttf]` (wszystkie inne znaki, instancja 400) |
 
 Import `.ttf`: `antialiasing = 0`, `hinting = 0`, `subpixel_positioning = 0`, `allow_system_fallback = false`, `generate_mipmaps = false`. `oversampling` zostaje 0 (auto) – przy `canvas_items` glify rasteryzują się w rozdzielczości okna (ostre na 1440p/4K, bez AA). Projekt: `gui/theme/default_font_antialiasing/hinting/subpixel = 0`.
@@ -30,13 +30,22 @@ WIELKIE LITERY: `Label.uppercase = true` w każdym Labelu Silkscreen (Theme tego
 
 Zrzut `tests/scenes/cellar_font_probe.tscn` (1920×1080): Pixelify 22 renderuje się w 3 kolorach (tło, `ink` niewidoczny, `bone-shade`) – bez AA, kreski równej grubości, cyfry 0–9 czytelne, „2” nie zlewa się z „8”. 22 = 2 × natywne 11 px, więc siatka pikseli fontu jest regularna. **Decyzja: zostaje 22** (zgodnie z tokenami); 24 nie jest wielokrotnością natywnego rozmiaru i dałoby nierówne piksele. Brak pytania do autora.
 
-## Polskie znaki w Silkscreen (Q-004 – obserwacje, bez zmiany Theme)
+## Polskie znaki w Silkscreen – „BT Silkscreen PL” (Q-004 zamknięte, 08.11.2026)
+
+Decyzja Reżysera (D83, wariant A z `audyt_M12.md` §3): własne glify PL w kopii Silkscreen. Font `assets/fonts/BTSilkscreenPL.ttf`, rodzina **„BT Silkscreen PL”** (PostScript `BTSilkscreenPL-Regular`), generator `art/fonts/gen_silkscreen_pl.py` (fontTools; TTF w repo), licencja `assets/fonts/OFL_BTSilkscreenPL.txt`.
+
+- **Licencja:** Silkscreen (Jason Kottke, SIL OFL 1.1) **nie ma Reserved Font Name** (w `OFL_Silkscreen.txt` jest tylko linia Copyright). Wersja zmodyfikowana i tak pod inną nazwą rodziny, z notą o zmianach i pełnym tekstem OFL. Credits: linia w `scripts/ui/credits_screen.gd` (dopisywana zawsze, jak Silkscreen i Pixelify).
+- **Glify:** pełny Silkscreen-Regular + Ą Ć Ę Ł Ń Ś Ź Ż (U+0104…U+017C), małe ą ć ę ł ń ś ź ż = te same obrysy (w Silkscreen małe litery to wersaliki; etykiety i tak `uppercase = true`). Ó/ó – oryginalne Silkscreen. Siatka fontu: 1 px = 125 j., wersalik 5 px (wiersze 0–4), przerwa w wierszu 5, akcent ostry w wierszach 6–7 – **ten sam kształt i wysokość co w Ó/É** (Ć, Ś, Ź jak Ó; Ń nad środkiem N), kropka Ż = 1 px w wierszu 6 nad środkiem, ogonek Ą/Ę = haczyk 2 px w wierszach −1…−2 pod prawą nogą/belką (jak ogon Ç), Ł = ukośna kreska 2 px przez trzon (kol. 0 i 2). Szerokości (advance) bez zmian względem liter bazowych.
+- **Wpięcie:** `silkscreen*.tres` mają `base_font = BTSilkscreenPL.ttf`, `fallbacks = [PixelifySans]` zostaje (znaki spoza Silkscreen). Pisze to `art/theme/gen_theme.py → write_fonts`; Theme, warianty i interlinia (`SILK_TIGHT`) bez zmian. `Silkscreen-Regular.ttf` zostaje w repo jako źródło generatora. `hd-body` (Pixelify + cyfry `BTBodyDigits.ttf`) bez zmian – PL w tekście ciągłym idzie z Pixelify jak dotąd.
+- **Wynik (zrzuty PL przed/po: menu, ustawienia, Piwnica, Lada, wybór postaci):** `WRÓĆ`, `WYJDŹ`, `DŹWIĘK`, `GŁOŚNOŚĆ`, `RZEŹNIK`, `PŁATNE KRWIĄ` – jedna siatka i jedna wysokość akcentów w słowie; ogonki nie zderzają się z ramkami (linia `hd-label`/`hd-title` mieści wiersze −1…−2). Podgląd glifów ×8: `art/previews/bt_silkscreen_pl_x8.png`.
+
+### Obserwacje z M0 (przed zmianą)
 
 Z tego samego zrzutu („ŻĄDŁO · ZAŻÓŁĆ GĘŚLĄ JAŹŃ” w `hd-plaque` 32 i „ŻĄDŁO ŁĄKA” w `hd-label` 16):
 - Fallback działa – żaden znak nie znika; Ż Ą Ę Ś Ź Ń Ł idą z Pixelify (węższe i niższe niż Silkscreen – mieszane glify widać w jednym słowie).
 - Ó i Ć mają własne glify Silkscreen z akcentem wysoko nad wersalikiem – w tablicy stanu (32) akcent wychodzi ponad górną ramkę tablicy (nachodzi na `scab`).
 - Kropka nad Ż przy 16 px jest widoczna (2×2 px).
-- Do propozycji w M2 (Q-004): (a) własne glify PL w stylu Silkscreen (FontFile z dorysowanymi znakami), albo (b) Pixelify dla etykiet PL; plus +4 px górnego marginesu tablicy przy PL. EN (ekran gry) nie jest dotknięty.
+- Do propozycji w M2 (Q-004): (a) własne glify PL w stylu Silkscreen (FontFile z dorysowanymi znakami), albo (b) Pixelify dla etykiet PL; plus +4 px górnego marginesu tablicy przy PL. EN (ekran gry) nie jest dotknięty. → wybrany wariant (a), wyżej.
 
 ## Interlinia jak w systemie (M1, 31.10.2026)
 

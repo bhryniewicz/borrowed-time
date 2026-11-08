@@ -1,15 +1,15 @@
-# Korzen gry z ekranem: router ekranow, staly krok, F11. Otwiera Piwnice i zaczyna zycie (M0: bez menu).
-# M1: po life_settled od razu nowe zycie (ekran konca zycia – M3); debug F1 +60 s, F2 −60 s, F3 pauza, F4 koniec
-# zycia – tylko build debug, wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug).
-# M3: F6 = koniec zycia z rozliczeniem (jak F4), F7 = +50 Blizn (debug.scars_step). M4: F8 = +1 klucz, F9 = +1 kazdy
-# krysztal. Po life_settled ekran
-# podsumowania (life_summary) → SCAR TREE (open/close_scar_tree → screen_opened/closed) → BEGIN LIFE (begin_life →
-# life_started zdejmuje ekrany do Piwnicy). Bez automatycznego restartu (Q-060, zmiana Grafika za zgoda Rezysera).
-# M11: przeplyw postaci i Paktu wg GameAPI.between_screen (logika decyduje, router tylko pokazuje):
-# start gry / BEGIN LIFE → next_life → [pact_choice] → [character_select] → begin_life {character};
-# po life_settled [character_unlock × n] (screen_opened/closed) → life_summary. Swieze konto: od razu Skazaniec.
-# Brak sceny ekranu – krok pomijany przez te same akcje (continue_unlock / begin_life ostatnia postacia)
-# z ostrzezeniem; ekran Paktu bez zaslepki (scena M11 Grafika).
+# Korzen gry z ekranem: router ekranow, staly krok, F11, Audio, ScreenFX, przeplyw startu i menu (M12).
+# M1–M11: po life_settled ekran podsumowania (life_summary) → SCAR TREE → BEGIN LIFE (przeplyw postaci i Paktu wg
+# GameAPI.between_screen – logika decyduje, router tylko pokazuje). Debug F1–F4, F6–F9 – tylko build debug
+# (OS.is_debug_build()), wylacznie przez GameAPI.decide (te same akcje co boty z --allow-debug); w release akcji
+# debug nie ma na liscie GameAPI.available_actions().
+# M12 – start gry (kamien §7 p. 1): ostrzezenie o tresciach (Settings.content_warning_seen) → intro
+# (Settings.intro_seen) → menu glowne (GameAPI.enter_main_menu). Ekrany ustawiaja flage przez Settings.set_value –
+# main.gd slucha settings_changed i idzie dalej. Brak sceny menu (przed Grafikiem) = jak M11: od razu zycie.
+# Menu pauzy: Esc w zyciu → GameAPI.decide(open_menu) → menu_opened {kind: pause} → ekran pause_menu; RESUME
+# (resume) → menu_closed → zdjety. MAIN MENU → zapis + suspend → menu_opened {kind: main}. QUIT → quit_requested →
+# get_tree().quit(). CONTINUE (continue_run) → run_loaded → Piwnica. Ekrany UI otwieraja ekrany pomocnicze
+# (settings, credits) przez grupe "main": get_tree().call_group(&"main", &"show_screen", &"settings").
 extends Node
 
 ## M11: sceny ekranow przeplywu (Grafik) – id = GameAPI.SCREEN_*.
@@ -18,32 +18,131 @@ const FLOW_SCREENS := {
 	&"character_select": "res://scenes/screens/character_select/character_select.tscn",
 	&"pact_choice": "res://scenes/screens/pact_choice/pact_choice.tscn",
 }
+## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
+const MENU_SCREENS := {
+	&"content_warning": "res://scenes/screens/menu/content_warning.tscn",
+	&"intro": "res://scenes/screens/menu/intro.tscn",
+	&"main_menu": "res://scenes/screens/menu/main_menu.tscn",
+	&"pause_menu": "res://scenes/screens/menu/pause_menu.tscn",
+	&"settings": "res://scenes/screens/menu/settings.tscn",
+	&"credits": "res://scenes/screens/menu/credits.tscn",
+}
+## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
+const ESC_LOCKED: Array[StringName] = [&"content_warning", &"intro", &"main_menu", &"pause_menu"]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
 	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F8: &"debug_add_key", KEY_F9: &"debug_add_crystals",
 }
+const GROUP_MAIN := &"main"
 
 @onready var router: ScreenRouter = $ScreenRouter
 
+var audio: AudioHub = null
+var fx: ScreenFX = null
+
 
 func _ready() -> void:
+	add_to_group(GROUP_MAIN)
+	audio = AudioHub.new()
+	audio.name = "Audio"
+	add_child(audio)
+	fx = ScreenFX.new()
+	fx.name = "ScreenFX"
+	add_child(fx)
 	router.register(&"life_summary", "res://scenes/screens/life_summary/life_summary.tscn")
 	router.register(&"scar_tree", "res://scenes/screens/scar_tree/scar_tree.tscn")
 	for id: StringName in FLOW_SCREENS:
 		router.register(id, FLOW_SCREENS[id])
+	for id2: StringName in MENU_SCREENS:
+		router.register(id2, MENU_SCREENS[id2])
+	router.esc_locked = ESC_LOCKED
 	router.show(&"cellar")
 	EventBus.life_settled.connect(_on_life_settled)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
-	EventBus.life_started.connect(func(_p: Dictionary) -> void:
-		while router.back():
-			pass)
+	EventBus.life_started.connect(func(_p: Dictionary) -> void: router.back_to_base())
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: router.back_to_base())
+	EventBus.menu_opened.connect(_on_menu_opened)
+	EventBus.menu_closed.connect(_on_menu_closed)
+	EventBus.settings_changed.connect(_on_settings_changed)
+	EventBus.quit_requested.connect(func(_p: Dictionary) -> void: get_tree().quit())
 	if not Run.is_alive:
-		var life_seed := Rng.random_seed()
-		if Settings.debug_log:
-			EventBus.enable_log("user://logs/%d.jsonl" % life_seed)
-		# M11: swieze konto (1 postac, Krag < V) – next_life startuje od razu Skazancem z tym seedem.
-		GameAPI.decide({"id": "next_life", "params": {"seed": life_seed}})
+		_start_flow()
+
+
+## Ekran pomocniczy z UI (settings, credits…): get_tree().call_group(&"main", &"show_screen", id).
+func show_screen(id: StringName, args: Dictionary = {}) -> void:
+	router.show(id, args)
+
+
+func close_screen() -> void:
+	router.back()
+
+
+## Start gry: ostrzezenie (raz) → intro (raz) → menu glowne; brak sceny menu – od razu zycie (jak M11).
+func _start_flow() -> void:
+	if not Settings.content_warning_seen and _has_scene(&"content_warning"):
+		router.show(&"content_warning")
+		return
+	if not Settings.intro_seen and _has_scene(&"intro"):
+		router.show(&"intro")
+		return
+	if _has_scene(&"main_menu"):
+		GameAPI.enter_main_menu()
+		return
+	_start_life_now()
+
+
+func _start_life_now() -> void:
+	var life_seed := Rng.random_seed()
+	if Settings.debug_log:
+		EventBus.enable_log("user://logs/%d.jsonl" % life_seed)
+	# M11: swieze konto (1 postac, Krag < V) – next_life startuje od razu Skazancem z tym seedem.
+	GameAPI.decide({"id": "next_life", "params": {"seed": life_seed}})
+
+
+func _has_scene(id: StringName) -> bool:
+	return MENU_SCREENS.has(id) and ResourceLoader.exists(String(MENU_SCREENS[id]))
+
+
+## Q-228: flaga przeplywu startu ustawiona na true (content_warning_seen / intro_seen) albo &"" – inne klucze
+## i wartosci nie-bool (blood_mode "reduced", locale, window_size, glosnosci float) nic nie robia; bool("reduced")
+## to blad skryptu, dlatego sprawdzenie typu przed odczytem.
+static func start_flow_flag(p: Dictionary) -> StringName:
+	var key := StringName(str(p.get("key", "")))
+	if key != &"content_warning_seen" and key != &"intro_seen":
+		return &""
+	var value: Variant = p.get("value", false)
+	return key if value is bool and value else &""
+
+
+func _on_settings_changed(p: Dictionary) -> void:
+	var key := start_flow_flag(p)
+	if key == &"":
+		return
+	if key == &"content_warning_seen" and router.current() == &"content_warning":
+		router.back()
+		_start_flow()
+	elif key == &"intro_seen" and router.current() == &"intro":
+		router.back()
+		_start_flow()
+
+
+func _on_menu_opened(p: Dictionary) -> void:
+	var kind := StringName(str(p.get("kind", "")))
+	if kind == GameAPI.MENU_MAIN:
+		router.back_to_base()
+		router.show(&"main_menu")
+	elif kind == GameAPI.MENU_PAUSE:
+		router.show(&"pause_menu")
+
+
+func _on_menu_closed(p: Dictionary) -> void:
+	if StringName(str(p.get("kind", ""))) == GameAPI.MENU_PAUSE:
+		while router.current() != &"pause_menu" and router.depth() > 1 and router.current() in MENU_SCREENS:
+			router.back()
+		if router.current() == &"pause_menu":
+			router.back()
 
 
 func _on_life_settled(summary: Dictionary) -> void:
@@ -87,7 +186,6 @@ func _show_flow(id: StringName, args: Dictionary) -> void:
 			GameAPI.decide.call_deferred({"id": "continue_unlock"})
 		GameAPI.SCREEN_CHARACTER_SELECT:
 			GameAPI.decide.call_deferred({"id": "begin_life", "params": {"character": args2["selected"]}})
-		# M11: zaślepka wyboru Paktu zdjęta – ScreenPactChoice istnieje (Grafik), gracz wybiera sam.
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -100,6 +198,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"toggle_fullscreen"):
 		Settings.set_value(&"fullscreen", not Settings.fullscreen)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"ui_cancel"):
+		# Esc na ekranie bazowym w zyciu = menu pauzy; w menu pauzy = RESUME (router tego ekranu nie zdejmuje).
+		var act := &"resume" if GameAPI.menu_open else &"open_menu"
+		if Run.is_alive and _listed_enabled(act):
+			GameAPI.decide({"id": act})
+			get_viewport().set_input_as_handled()
+
+
+func _listed_enabled(id: StringName) -> bool:
+	for a in GameAPI.available_actions():
+		if a["id"] == id:
+			return bool(a["enabled"])
+	return false
 
 
 ## Akcja debug z listy (params z available_actions(), np. krok piasku z balance.json → debug.sand_step_s).

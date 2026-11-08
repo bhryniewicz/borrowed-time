@@ -20,6 +20,7 @@ var _pulse_on := false
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "last_chance_button")
 	_sub.add_theme_color_override(&"font_color", Pal.BONE_SHADE)
 	EventBus.alarm_started.connect(_on_any)
 	EventBus.alarm_ended.connect(_on_any)

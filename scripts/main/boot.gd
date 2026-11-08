@@ -1,5 +1,5 @@
 # Start gry: ustawienia, zapis Meta, potem main.tscn. Tryb --sim nie przechodzi przez boot
-# (scripts/sim/headless_runner.gd). Menu glowne i ostrzezenie o tresciach – M12.
+# (scripts/sim/headless_runner.gd). M12: ostrzezenie o tresciach, intro i menu glowne – scripts/main/main.gd.
 extends Node
 
 const MAIN_SCENE := "res://scenes/main/main.tscn"

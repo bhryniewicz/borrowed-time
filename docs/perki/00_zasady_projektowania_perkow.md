@@ -118,8 +118,8 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `build_cost_mult_verdict` / `_penance` / `_trial` | float | 1.0 | 0.7–1.3 | `BuildSystem` | Rzeźnik 0.85/1.15, Pokutnik 1.15/0.85 |
 | `build_sand_mult` (kanon nazwy; dawne `build_cost_sand_mult` = to samo pole) | float | 1.0 | 0.6–1.5 | `BuildSystem` | **Warsztat otwarty ×0.85 (D14b)**, Palec ×1.25 (składają się mnożąco), drzewko BUILD (−s przez `build_cost_sand_add_s`) |
 | `build_cost_sand_add_s` | float | 0 | −30–0 | `BuildSystem` | drzewko BUILD |
-| `manual_action_time_mult` | float | 1.0 | 0.8–1.5 | `MachineSystem` | Zegarmistrz ×1.2 (ręczne akcje 20% wolniej, D22, D22b) |
-| `start_helper` | enum | none | none/executioner/confessor | `HelperSystem` | Zegarmistrz `executioner` przy Maszynie startowej Skrzynia Kluczy (D22, D22b) |
+| `manual_action_time_mult` | float | 1.0 | 0.8–1.5 | `MachineSystem` | **nieużywany** – dźwignia zawsze 1,0 (D158, D160); dawny minus Zegarmistrza „ręczne akcje 20% wolniej” wycofany, minus = `helper_upkeep_mult_executioner` ×3 (`characters.clockmaker_upkeep_mult`, Q-215) |
+| `start_helper` | enum | none | none/executioner/confessor | `HelperSystem` | Zegarmistrz `executioner` przy Maszynie startowej Skrzynia Kluczy (D22, D22b) – stat nie powstał, plus Zegarmistrza to efekt `start_with_helper {class: executioner}` (`perki/03`) |
 | `crystal_find_mult` | float | 1.0 | 1.0–1.5 | `AlembicSystem` | drzewko CRYSTAL FIND (D3, liczby robocze) |
 
 ### 4.3 Schematy i Zaplecze

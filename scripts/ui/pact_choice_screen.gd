@@ -90,22 +90,13 @@ func _pact_views() -> Array:
 	return out
 
 
-## Efekt i cena osobno. Klucz `<PAKT>_PRICE` (jak w PerkTooltip), gdy jest; inaczej opis Paktu dzielony na
-## „; price: …” / „; cena: …” – TODO(Q-206): osobne klucze `PERK_PACT_*_GIVES` / `_PRICE` u Projektanta.
+## Efekt i cena osobno (Q-206/Q-219): opis Paktu `PERK_PACT_*_GIVES` (desc_key) i cena `PERK_PACT_*_PRICE`
+## – oba przez te same `desc_args` snapshotu (F9).
 func _gives_price(n: Dictionary) -> Array:
-	var desc := CharBits.tr_key(str(n.get("desc_key", "")), n.get("desc_args", {}))
+	var args: Dictionary = n.get("desc_args", {})
+	var desc := CharBits.tr_key(str(n.get("desc_key", "")), args)
 	var pk := str(n.get("name_key", "")).replace("_NAME", "_PRICE")
-	if tr(pk) != pk:
-		return [desc, CharBits.tr_key(pk, n.get("desc_args", {}))]
-	var cut := desc.rfind("; ")
-	if cut < 0:
-		return [desc, ""]
-	var price := desc.substr(cut + 2)
-	var colon := price.find(": ")
-	if colon >= 0 and colon < 12:
-		price = price.substr(colon + 2)
-	price = price.substr(0, 1).to_upper() + price.substr(1)
-	return [desc.substr(0, cut) + ".", price]
+	return [desc, CharBits.tr_key(pk, args) if tr(pk) != pk else ""]
 
 
 ## Tło 640×360 (×3): void, ziarno void-2 (szachownica co 2 px gry w polu 3×3), tarcza 60 kresek wall-seam

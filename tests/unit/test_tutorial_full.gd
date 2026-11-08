@@ -1,0 +1,207 @@
+extends GutTest
+# M12 §12: TutorialSystem pelny – klucze i teksty, kolejka z priorytetem, oferta ma pierwszenstwo (W2),
+# TUTORIAL OFF (bez pokazania i bez zapisu flag), RESET TUTORIAL, raz na gre, hint_target, limit i ttl kolejki.
+
+const Recorder := preload("res://tests/fixtures/event_recorder.gd")
+
+var rec: Recorder
+
+
+func before_each() -> void:
+	EventBus.disable_log()
+	GameAPI.max_ticks = 0
+	Meta.reset()
+	Settings.reset()
+	if Run.demon != null:
+		Run.demon.clear()
+	rec = Recorder.new(["tutorial_shown", "tutorial_hint", "tutorial_queued", "tutorial_dropped", "tutorial_reset"])
+
+
+func after_each() -> void:
+	rec.stop()
+	GameAPI.menu_open = false
+	if Run.is_alive:
+		GameAPI.end_life(&"test")
+	if Run.demon != null:
+		Run.demon.clear()
+	DB.reload()
+	Meta.reset()
+	Settings.reset()
+
+
+func _entry(flag: String) -> Dictionary:
+	for e: Dictionary in DB.tutorial:
+		if str(e["flag"]) == flag:
+			return e
+	return {}
+
+
+func _shown() -> Array:
+	return rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
+
+
+## Zycie bez samouczka startowego (FIRST_SAND itd. widziane), demon cichy.
+func _quiet_life() -> void:
+	GameAPI.start_life({"seed": 1})
+	for f: String in ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
+		Meta.tutorial_flags[f] = true
+	Run.tutorial.pending.clear()
+	Run.demon.clear()
+	rec.clear()
+
+
+func test_all_flags_have_keys_and_strings() -> void:
+	var keys := {}
+	var f := FileAccess.open("res://locale/strings.csv", FileAccess.READ)
+	f.get_csv_line()
+	while not f.eof_reached():
+		var row := f.get_csv_line()
+		if row.size() >= 3:
+			keys[row[0]] = row
+	assert_gt(DB.tutorial.size(), 70, "~72 kwestie (kamien M12 §2)")
+	for e: Dictionary in DB.tutorial:
+		var k := str(e["key"])
+		assert_true(keys.has(k), "klucz %s w strings.csv" % k)
+		if keys.has(k):
+			assert_ne(str(keys[k][1]).strip_edges(), "", "%s EN" % k)
+			assert_ne(str(keys[k][2]).strip_edges(), "", "%s PL" % k)
+		assert_true(e.has("priority") and e.has("screen") and e.has("hint_target") and e.has("skippable"),
+			"pola M12: %s" % e["flag"])
+		assert_eq(str(e.get("once_per", "")), "game", "T1: raz na gre")
+	var errs := DB.validate().filter(func(m: String) -> bool: return m.begins_with("tutorial.json"))
+	assert_eq(errs, [])
+
+
+func test_priority_queue() -> void:
+	_quiet_life()
+	_entry("FIRST_KEY")["priority"] = 5
+	_entry("FIRST_RESTOCK")["priority"] = 12
+	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 1.0, {"n": 1})
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"counter_restocked", {})
+	assert_eq(rec.count("tutorial_shown"), 0, "demon mowi – kwestie czekaja")
+	assert_eq(rec.count("tutorial_queued"), 2)
+	GameAPI.advance(DB.balance.s_to_ticks(1.0) + 2)
+	assert_eq(_shown(), ["FIRST_RESTOCK"], "wyzszy priorytet pierwszy")
+	Run.demon.dismiss()
+	GameAPI.advance(2)
+	assert_eq(_shown(), ["FIRST_RESTOCK", "FIRST_KEY"])
+	assert_true(Meta.tutorial_flags["FIRST_KEY"], "flaga przy pokazaniu")
+
+
+func test_offer_blocks_tutorial() -> void:
+	_quiet_life()
+	Run.demon.say(DemonSystem.KIND_OFFER, "TUT_FIRST_OFFER", 1.0, {}, {"type": "schematic"})
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	GameAPI.advance(5)
+	assert_eq(rec.count("tutorial_shown"), 0, "oferta ma pierwszenstwo (W2)")
+	assert_false(bool(Meta.tutorial_flags.get("FIRST_KEY", false)), "flaga nie ustawiona przed pokazaniem")
+	Run.demon.withdraw_offers()
+	GameAPI.advance(2)
+	assert_eq(_shown(), ["FIRST_KEY"])
+
+
+func test_immediate_priority_goes_straight_to_demon() -> void:
+	_quiet_life()
+	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 3.0, {"n": 1})
+	EventBus.emit(&"alarm_started", {"sand_s": 29.0, "threshold_s": 30.0})
+	assert_eq(_shown(), ["FIRST_ALARM"], "alarm (priorytet 20) bez czekania")
+
+
+func test_skip_setting_hides_without_saving() -> void:
+	Settings.tutorial_skip = true
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(DB.balance.s_to_ticks(200.0))
+	assert_eq(rec.count("tutorial_shown"), 0)
+	assert_eq(Meta.tutorial_flags, {}, "TUTORIAL OFF: flagi nie zapisane")
+	assert_eq(TutorialSystem.trigger_meta(&"FIRST_SUMMARY"), "", "ekrany miedzy zyciami tez milcza")
+
+
+func test_skip_tutorial_action() -> void:
+	GameAPI.start_life({"seed": 1})
+	GameAPI.decide({"id": "open_menu"})
+	assert_true(bool(GameAPI.decide({"id": "skip_tutorial"})["ok"]))
+	assert_true(Settings.tutorial_skip)
+	var a: Array = GameAPI.available_actions().filter(func(x: Dictionary) -> bool: return x["id"] == &"skip_tutorial")
+	assert_false(bool(a[0]["enabled"]))
+	assert_eq(a[0]["why_disabled"], GameAPI.WHY_TUTORIAL_OFF)
+	GameAPI.decide({"id": "resume"})
+
+
+func test_reset_clears() -> void:
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(DB.balance.s_to_ticks(2.0))
+	assert_true(TutorialSystem.seen_count() > 0)
+	Settings.tutorial_skip = true
+	GameAPI.decide({"id": "open_menu"})
+	assert_true(bool(GameAPI.decide({"id": "reset_tutorial"})["ok"]))
+	assert_eq(Meta.tutorial_flags, {})
+	assert_false(Settings.tutorial_skip, "RESET TUTORIAL wlacza samouczek")
+	assert_eq(rec.count("tutorial_reset"), 1)
+	GameAPI.decide({"id": "resume"})
+
+
+func test_once_per_game_across_lives() -> void:
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(DB.balance.s_to_ticks(30.0))
+	var first := rec.count("tutorial_shown")
+	assert_gt(first, 0)
+	GameAPI.end_life(&"test")
+	Run.demon.clear()
+	rec.clear()
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(DB.balance.s_to_ticks(30.0))
+	assert_eq(rec.count("tutorial_shown"), 0, "drugie zycie nie powtarza kwestii")
+
+
+func test_hint_target_event() -> void:
+	GameAPI.start_life({"seed": 1})
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
+	var hints := rec.of("tutorial_hint")
+	assert_eq(hints.size(), 1)
+	assert_eq(hints[0]["flag"], "FIRST_SAND")
+	assert_eq(hints[0]["target"], str(_entry("FIRST_SAND")["hint_target"]))
+	assert_eq(float(hints[0]["ttl_s"]), float(DB.balance.get_value("tutorial.hint_pulse_s", 0.0)))
+	assert_eq(rec.of("tutorial_shown")[0]["hint_target"], hints[0]["target"])
+
+
+func test_queue_cap_and_ttl() -> void:
+	_quiet_life()
+	Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_LIFE_RESTART", 200.0, {"n": 1})
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	EventBus.emit(&"counter_restocked", {})
+	EventBus.emit(&"trophy_hung", {})
+	EventBus.emit(&"hand_full", {})
+	var cap := int(DB.balance.get_value("tutorial.queue_max", 0))
+	assert_eq(Run.tutorial.pending.size(), cap, "max %d oczekujacych" % cap)
+	assert_eq(rec.of("tutorial_dropped")[0]["reason"], "queue_full")
+	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("tutorial.queue_ttl_s", 0.0)) + 1.0))
+	assert_eq(Run.tutorial.pending.size(), 0, "po ttl kolejki przepadaja")
+	assert_eq(rec.of("tutorial_dropped").back()["reason"], "expired")
+	assert_eq(rec.count("tutorial_shown"), 0)
+	assert_false(bool(Meta.tutorial_flags.get("FIRST_KEY", false)), "przepadla kwestia – bez flagi")
+
+
+func test_screen_entry_waits_for_its_screen() -> void:
+	_quiet_life()
+	Meta.tutorial_flags["FIRST_COUNTER"] = true
+	var e := _entry("FIRST_KEY")
+	e["screen"] = "counter"
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	GameAPI.advance(3)
+	assert_eq(rec.count("tutorial_shown"), 0, "kwestia ekranu Lady czeka na Lade")
+	GameAPI.decide({"id": "open_counter"})
+	GameAPI.advance(2)
+	assert_has(_shown(), "FIRST_KEY")
+	GameAPI.decide({"id": "close_screen"})
+
+
+func test_menu_pause_holds_tutorial() -> void:
+	_quiet_life()
+	GameAPI.decide({"id": "open_menu"})
+	EventBus.emit(&"key_gained", {"count": 1, "keys": 1, "source": "test"})
+	GameAPI.advance(5)
+	assert_eq(rec.count("tutorial_shown"), 0, "menu pauzy – samouczek czeka")
+	GameAPI.decide({"id": "resume"})
+	GameAPI.advance(2)
+	assert_eq(_shown(), ["FIRST_KEY"])

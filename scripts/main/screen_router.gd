@@ -1,6 +1,8 @@
 # Ekrany jako dzieci CanvasLayer/Screens w main.tscn. show(id) instancjuje ekran z rejestru, back() wraca o poziom
 # (Esc). Ekrany z PAUSING_SCREENS wolaja Hourglass.push_pause(id) przy otwarciu i pop_pause przy zamknieciu.
 # instances_created – licznik instancji (test headless: zycie bez zadnej sceny).
+# M12: kazda zmiana ekranu na szczycie -> EventBus screen_changed {id, from, depth} (muzyka per ekran – Audio,
+# Analityk/samouczek). Esc (ui_cancel): back(); na ekranie bazowym zdarzenie idzie dalej (main.gd – menu pauzy).
 class_name ScreenRouter
 extends Node
 
@@ -12,6 +14,8 @@ static var instances_created: int = 0
 
 ## Rodzic ekranow (CanvasLayer/Screens).
 @export var screens_parent: Node = null
+## M12: ekrany, ktorych Esc nie zdejmuje (menu pauzy/glowne, ostrzezenie, intro – obsluga w main.gd).
+var esc_locked: Array[StringName] = []
 
 ## id ekranu -> sciezka sceny.
 var registry: Dictionary = {
@@ -50,8 +54,10 @@ func show(id: StringName, args: Dictionary = {}) -> Node:
 	if node.has_method(&"setup"):
 		node.call(&"setup", args)
 	var parent := screens_parent if screens_parent != null else self
+	var prev := current()
 	parent.add_child(node)
 	_stack.append({"id": id, "node": node})
+	_emit_changed(prev)
 	if PAUSING_SCREENS.has(id):
 		Hourglass.push_pause(id)
 	return node
@@ -66,9 +72,24 @@ func back() -> bool:
 	if PAUSING_SCREENS.has(id):
 		Hourglass.pop_pause(id)
 	(top["node"] as Node).queue_free()
+	_emit_changed(id)
 	return true
 
 
+## Zdejmuje wszystkie ekrany do bazowego (Piwnica). Zwraca liczbe zdjetych.
+func back_to_base() -> int:
+	var n := 0
+	while back():
+		n += 1
+	return n
+
+
+func _emit_changed(prev: StringName) -> void:
+	EventBus.emit(&"screen_changed", {"id": String(current()), "from": String(prev), "depth": _stack.size()})
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if esc_locked.has(current()):
+		return
 	if event.is_action_pressed(&"ui_cancel") and back():
 		get_viewport().set_input_as_handled()

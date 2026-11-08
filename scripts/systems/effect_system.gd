@@ -97,6 +97,16 @@ func runs_in_pause() -> bool:
 	return false
 
 
+## M12 (zapis zycia): po odtworzeniu stanu (SaveCodec) podlacza hooki do EventBus – podlaczenia nie sa zapisywane.
+func after_load() -> void:
+	for h in hooks:
+		var event := StringName(str(h["event"]))
+		if not _handlers.has(event) and EventBus.has_signal(event):
+			var c := _on_event.bind(event)
+			_handlers[event] = c
+			EventBus.connect(event, c)
+
+
 func dispose() -> void:
 	hooks.clear()
 	for event: StringName in _handlers.keys():

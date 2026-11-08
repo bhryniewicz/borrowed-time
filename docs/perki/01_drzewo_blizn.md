@@ -120,6 +120,8 @@ Uwagi: Clockwork Heart liczy też Maszynę startową? **Nie** – tylko `machine
 | **Pact of Flesh** | Kreślarz + Ofiary + Pomocnicy (`cheaper_ink`, `open_door`, `third_hand`) | Każde zabójstwo daje też **+5 Dusz**, każde ocalenie **+5 Krwi** (D20, wielokrotności 5); fale 20% szybciej | Piasek sypie się 10% szybciej | 60 | `trigger victim_killed → instant souls +5`; `trigger victim_spared → instant blood +5`; `mult wave_interval_mult 0.8`; cena: `mult sand_rate_mult 1.10` | `pact_of_flesh` | `icon_perk_pact_of_flesh` |
 | **Pact of the Flock** | Pomocnicy + Hazard + Klepsydra (`third_hand`, `wax_seal`, `deep_reserve`) | Każde życie zaczyna się z pomocnikiem (Kat albo Spowiednik, wybór przed życiem); szansa na Ocalonego ×1,5 | Koperty za Krew +25%; 1 pierścień mniej | 60 | `set start_helper_class`; `mult survivor_chance_mult 1.5`; cena: `mult envelope_price_blood_mult 1.25`, `add rings_start −1` | `pact_of_the_flock` | `icon_perk_pact_of_the_flock` |
 
+Teksty (M12, Q-206): efekt i cena Paktu to osobne klucze – `PERK_PACT_<ID>_GIVES` (`desc_key`) i `PERK_PACT_<ID>_PRICE` (te same `desc_args`); `_DESC` nie istnieje. `PactCard` i `PerkTooltip` pokazują cenę w osobnej ramce `PRICE`.
+
 Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh – przemapowane na `wave_interval_mult 0.8` (25% więcej fal na minutę = odstęp ×0.8). Pact of Hours: pauza 15 s **nie** zatrzymuje Maszyn ani Chóru (tylko klepsydra, jak Zatrzymana Klepsydra), nie liczy się do Lat z czasu (Lata 3.1: pauza zatrzymuje też lata). Pact of the Flock + One Stays = 2 pomocnicy na start (jeśli `helper_slots_start` ≥ 2). Pact of the Flock z Longer Queue = 4 pierścienie netto. Ceny Paktów są **stałe** (`base_cost` 60), ale dopłata +1 za wyryty perk obowiązuje.
 
 ---

@@ -10,6 +10,8 @@ class_name StatLayer
 extends RefCounted
 
 const OPS: Array[StringName] = [&"add", &"mult", &"layer", &"set"]
+## M12 (zapis zycia, SaveCodec): rejestr statow odtwarza Run.start – nie trafia do zapisu.
+const SAVE_SKIP: Array[StringName] = [&"defs"]
 
 ## id statu -> wpis rejestru {id, default, min, max, kind, owner, balance?}
 var defs: Dictionary = {}

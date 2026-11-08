@@ -1,0 +1,22 @@
+{
+ "id": "theme_9p_option_arrow",
+ "out": "assets/theme/9p_option_arrow.png",
+ "note": "Strzałka OptionButton 14×8 bone (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void"
+ },
+ "frames": [
+  [
+   "VVVVVVVVVVVVVV",
+   ".VBBBBBBBBBBV.",
+   "..VBBBBBBBBV..",
+   "...VBBBBBBV...",
+   "....VBBBBV....",
+   ".....VBBV.....",
+   "......VV......",
+   ".............."
+  ]
+ ]
+}

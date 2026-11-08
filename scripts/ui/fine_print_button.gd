@@ -19,6 +19,7 @@ var _time: Label
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "fine_print_button")
 	position = AT
 	add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID, 4, Vector4(12, 8, 12, 8), Pal.SCAB))
 	var row := UiBits.hbox(12)

@@ -15,6 +15,8 @@ const SOURCE_CURSE: StringName = &"curse"
 ## Zrodlo bazowego dodatku za zabojstwo (C3).
 const SOURCE_KILL: StringName = &"kill"
 const CURSE_SOURCES: Array[StringName] = [SOURCE_CURSE]
+## M12 (zapis zycia, SaveCodec): piasek zyje w Run.sand_ticks.
+const SAVE_SKIP: Array[StringName] = [&"sand_ticks"]
 
 var _pauses: Dictionary = {}  # StringName -> int (licznik per powod)
 var _rate_mults: Dictionary = {}  # StringName -> float

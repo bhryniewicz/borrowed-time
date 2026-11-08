@@ -232,7 +232,9 @@ Makieta: `ScreenSchematics.html` (system v141, przerobiona na kanon S1–S7, D4,
 
 Makieta: `ScreenBuildTrap.html` (3,5 KB; `NEST 4 · CHOOSE SCHEMATIC`, lista `SchematicRow`, podgląd na siatce, `REQUIRED PARTS`, koszt, `MISSING 1 PART`). Brak zrzutu. **Treść nieaktualna** (Gniazda na ekranie, wytrzymałość `6 USES`, części chain/spring/clockwork, Ruletka). Zostaje jako wzór okna z pauzą: tło paski 45°, `PausedBadge`, okno `void-2` z ramką 4 `ink`, wewnętrzną 2 `panel` i cieniem 6 px, pasek tytułu `panel` z `×` `alarm`. W grze budowa = klik w `MachineListItem`.
 
-## 16. Menu główne, Ustawienia, Intro, Pauza, Dymek samouczka — render 640×360, DO HD
+## 16. Menu główne, Ustawienia, Intro, Pauza, Dymek samouczka — HD w grze (M12)
+
+**W grze (M12, 08.11.2026):** `scenes/screens/menu/{content_warning,intro,main_menu,pause_menu,settings,credits}.tscn` (spec [`ekrany/menu.md`](ekrany/menu.md)), podświetlenie celu samouczka `TutorialHint` (`main.tscn/Overlay`), Theme: `OptionButton`, `PopupMenu`, `HSlider`, `CheckBox`, `PanelMenuWindow`. Wymiary HD: menu główne – przyciski 468×64, prawa część od x 960 (tło `menu_cellar` ×3); ustawienia 960 px z zakładkami GAME / VIDEO / AUDIO / CONTROLS (+ skala całkowita D27); pauza 600 px; ostrzeżenie 1320 px z podglądem krwi; intro – ilustracja 1680×600 (`intro_*` ×3). Tabela niżej opisuje stary render 640×360 – zostaje jako źródło układu.
 
 | Ekran | Zrzut | Układ (w 640×360 → mnożyć ×3 jako punkt wyjścia) | Uwagi HD |
 | --- | --- | --- | --- |

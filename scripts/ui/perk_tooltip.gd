@@ -35,12 +35,15 @@ func show_node(node: Dictionary, scars: int, branch_of: Dictionary) -> void:
 	var body := UiBits.vbox(12)
 	bd.add_child(body)
 	col.add_child(bd)
-	body.add_child(_section(tr("UI_TIP_EFFECT"), _wrap(tr(_key(node, "desc_key", "UI_ROOT_DESC")), Pal.BONE)))
+	# Q-218: opis i cena przez `desc_args` węzła (ScarTreeSystem.node_json → TextFmt.args) – bez surowych `{s}`.
+	var dargs: Dictionary = node.get("desc_args", {})
+	body.add_child(_section(tr("UI_TIP_EFFECT"),
+		_wrap(CharBits.tr_key(_key(node, "desc_key", "UI_ROOT_DESC"), dargs), Pal.BONE)))
 	if branch == &"pact":
 		var price_key := str(node.get("name_key", "")).replace("_NAME", "_PRICE")
 		if tr(price_key) != price_key:
 			var pr := UiBits.panel(&"PanelPriceScab")
-			pr.add_child(_section(tr("UI_TIP_PRICE"), _wrap(tr(price_key), Pal.BONE), Pal.ALARM))
+			pr.add_child(_section(tr("UI_TIP_PRICE"), _wrap(CharBits.tr_key(price_key, dargs), Pal.BONE), Pal.ALARM))
 			body.add_child(pr)
 		body.add_child(_upper(tr("UI_TIP_PACT_NOTE"), Pal.BONE_SHADE, TEXT_W - 40))
 	if bool(node.get("waiting", false)):

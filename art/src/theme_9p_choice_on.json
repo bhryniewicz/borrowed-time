@@ -1,0 +1,35 @@
+{
+ "id": "theme_9p_choice_on",
+ "out": "assets/theme/9p_choice_on.png",
+ "note": "Wybrana karta krwi: ink 4, bone 3, void-2 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "K": "ink",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBvvvvvvBBBKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKBBBBBBBBBBBBKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

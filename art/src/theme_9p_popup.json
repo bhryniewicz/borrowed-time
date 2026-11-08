@@ -1,0 +1,37 @@
+{
+ "id": "theme_9p_popup",
+ "out": "assets/theme/9p_popup.png",
+ "note": "PopupMenu OptionButton: ink 4, ramka panel 3, void-2, cień 6 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "K": "ink",
+  "A": "panel",
+  "v": "void-2"
+ },
+ "frames": [
+  [
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKKKKKKKKKKKKK......",
+   "KKKKAAAAAAAAKKKK......",
+   "KKKKAAAAAAAAKKKK......",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAvvAAAKKKKKKKKKK",
+   "KKKKAAAvvAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKAAAAAAAAKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "KKKKKKKKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK",
+   "......KKKKKKKKKKKKKKKK"
+  ]
+ ]
+}

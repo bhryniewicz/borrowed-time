@@ -3,6 +3,8 @@
 # Tekst literka po literce (1 znak / 30 ms), awatar wsuwa się od dołu w 3 klatkach (pozycje skokowe).
 # reduce_motion: pełny tekst od razu, bez wsuwania. Klik w dymek/awatar → GameAPI.decide(dismiss_speech).
 # UI nie zmienia kolejki dymków – robi to DemonSystem po akcji.
+# M12: blip co drugi znak (`demon_blip_low|mid|high`, MenuBits.blip); kwestie samouczka idą tym samym dymkiem,
+# podświetlenie celu – TutorialHint (main.tscn/Overlay).
 # Awatar `demon_avatar_talk` (2 kl., 4 fps, UiAnim) gra tylko, gdy dymek pisze; potem klatka 0 (= portret).
 extends Control
 
@@ -60,6 +62,7 @@ func _process(delta: float) -> void:
 		_chars_t += delta
 		while _chars_t >= CHAR_S and _line.visible_characters >= 0:
 			_chars_t -= CHAR_S
+			MenuBits.blip(_line.text, _line.visible_characters)  # M12: blipy demona (AudioHub, szyna Voice)
 			_line.visible_characters += 1
 			if _line.visible_characters >= _line.get_total_character_count():
 				_line.visible_characters = -1

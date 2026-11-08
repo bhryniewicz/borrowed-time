@@ -185,8 +185,9 @@ func test_open_close_scar_tree() -> void:
 	assert_eq(r["result"]["tutorial_key"], "TUT_FIRST_SCAR_TREE")
 	assert_eq(GameAPI.between_screen, &"scar_tree")
 	assert_eq(rec.of("screen_opened")[0]["id"], "scar_tree")
-	assert_eq(rec.of("tutorial_shown")[-1], {"flag": "FIRST_SCAR_TREE", "key": "TUT_FIRST_SCAR_TREE",
-		"target": "scar_tree"})
+	var shown: Dictionary = rec.of("tutorial_shown")[-1]
+	for k: String in ["flag", "key", "target"]:
+		assert_eq(shown[k], {"flag": "FIRST_SCAR_TREE", "key": "TUT_FIRST_SCAR_TREE", "target": "scar_tree"}[k])
 	assert_false(_listed("open_scar_tree")["enabled"])
 	assert_true(GameAPI.decide({"id": "close_scar_tree"})["ok"])
 	assert_eq(GameAPI.between_screen, &"life_summary")

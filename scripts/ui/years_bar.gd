@@ -36,6 +36,7 @@ var _row: HFlowContainer
 
 
 func _init() -> void:
+	TutorialHint.tag(self, "years")
 	add_to_group(&"years_bar")  # Scena Demona: start komety piasku przy liczniku Lat
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override(&"separation", 8)

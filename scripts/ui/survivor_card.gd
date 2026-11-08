@@ -50,6 +50,7 @@ var expanded := true:
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "survivor_card")
 	custom_minimum_size = Vector2(WIDTH, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var col := UiBits.vbox(6)

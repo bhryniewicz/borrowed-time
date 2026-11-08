@@ -55,7 +55,7 @@ Pomocnicza intuicja: 6 kolorów bazowych (`void`, `panel`, `bone`, `flesh`, `ala
 
 Rodziny (hostowane w systemie, w grze pliki TTF):
 
-- **`display` = Silkscreen** – nagłówki, etykiety, liczby, ceny, przyciski, nazwy. **Zawsze WIELKIMI LITERAMI.** Brak polskich znaków → fallback Pixelify Sans (patrz `01_…` §5).
+- **`display` = Silkscreen** – nagłówki, etykiety, liczby, ceny, przyciski, nazwy. **Zawsze WIELKIMI LITERAMI.** Polskie znaki: w grze własne glify „BT Silkscreen PL” (Q-004, `typografia.md`); fallback Pixelify Sans dla reszty (patrz `01_…` §5).
 - **`body` = Pixelify Sans** – opisy, kwestie demona, akapity; zdania normalnie.
 - Bez pogrubień (poza tym, co daje sam krój), bez wygładzania, bez kerningu ułamkowego. Tylko rozmiary ze stylów.
 

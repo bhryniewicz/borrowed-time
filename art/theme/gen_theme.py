@@ -316,6 +316,63 @@ NINE = {
     "checker": (checker(), (0, 0, 0, 0), (0, 0), "szachownica pod nakładkami – Tile"),
 }
 
+# ---------------------------------------------------------------- M12: kontrolki ustawień
+def check_icon(on: bool) -> list:
+    """CheckBox 28×28 (makieta Ustawień: kwadrat ink 3 + ramka flesh-dark 2, środek void; zaznaczony – środek bone
+    i schodkowy „ptaszek” void 3 px)."""
+    g = boxed(28, 28, [("ink", 3), ("flesh-dark" if not on else "bone", 2)], "void" if not on else "bone", False)
+    if on:
+        # ptaszek schodkami (łuki/ukosy tylko schodkami – bez AA)
+        pts = [(7, 13), (8, 14), (9, 15), (10, 16), (11, 17), (12, 18), (13, 17), (14, 16), (15, 15), (16, 14),
+               (17, 13), (18, 12), (19, 11), (20, 10)]
+        for x, y in pts:
+            for dy in range(3):
+                g[y + dy - 1][x] = "void"
+    return g
+
+
+def grabber(hot: bool) -> list:
+    """Uchwyt suwaka 16×32: ink 3, środek bone; hover/fokus – dodatkowa ramka scab 2."""
+    return boxed(16, 32, [("ink", 3)] + ([("scab", 2)] if hot else []), "bone", False)
+
+
+def arrow_down() -> list:
+    """Strzałka OptionButton 14×8 bone z obrysem void (schodki)."""
+    g = [[None] * 14 for _ in range(8)]
+    for y in range(8):
+        for x in range(14):
+            if y <= x <= 13 - y:
+                g[y][x] = "void" if (y == 0 or x in (y, 13 - y)) else "bone"
+    g[7] = [None] * 14
+    g[6][6] = g[6][7] = "void"
+    return g
+
+
+NINE.update({
+    "check_box": (check_icon(False), (0, 0, 0, 0), (0, 0), "CheckBox wyłączony 28×28 (Ustawienia M12)"),
+    "check_box_on": (check_icon(True), (0, 0, 0, 0), (0, 0), "CheckBox włączony 28×28: bone + ptaszek void"),
+    "slider_grabber": (grabber(False), (0, 0, 0, 0), (0, 0), "Uchwyt HSlider 16×32: ink 3, bone"),
+    "slider_grabber_hot": (grabber(True), (0, 0, 0, 0), (0, 0), "Uchwyt HSlider (hover/fokus): ink 3, scab 2, bone"),
+    "slider_track": (boxed(10, 24, [("ink", 3)], "void", False), (3, 3, 3, 3), (0, 0),
+                     "Tor HSlider: ink 3, środek void (wys. 24)"),
+    "slider_fill": (fill(4, 24, "bone-shade", top=("ink", 3), bottom=("ink", 3)), (0, 3, 0, 3), (0, 0),
+                    "Wypełnienie HSlider: bone-shade (celowo nie piasek), krawędzie ink 3"),
+    "option_arrow": (arrow_down(), (0, 0, 0, 0), (0, 0), "Strzałka OptionButton 14×8 bone"),
+    "popup": (boxed(16, 16, INK4 + [("panel", 3)], "void-2", 6), (7, 7, 13, 13), (6, 6),
+              "PopupMenu OptionButton: ink 4, ramka panel 3, void-2, cień 6"),
+    "popup_hover": (boxed(8, 8, [("bone", 3)], "panel", False), (3, 3, 3, 3), (0, 0),
+                    "Wiersz PopupMenu pod kursorem: panel z ramką bone 3"),
+    "menu_window": (boxed(28, 28, INK4 + [("panel", 4), ("ink", 4)], "void-2", 8), (12, 12, 20, 20), (8, 8),
+                    "Okno menu (pauza, ustawienia, ostrzeżenie): ink 4, panel 4, ink 4, void-2, cień 8"),
+    "menu_alarm": (boxed(20, 20, INK4 + [("alarm", 4)], "void", False), (8, 8, 8, 8), (0, 0),
+                   "Znak „18” ostrzeżenia: ink 4, alarm 4, środek void"),
+    "choice": (boxed(20, 20, INK4 + [("panel", 3)], "void", False), (7, 7, 7, 7), (0, 0),
+               "Karta wyboru krwi (ostrzeżenie): ink 4, panel 3, void"),
+    "choice_on": (boxed(20, 20, INK4 + [("bone", 3)], "void-2", False), (7, 7, 7, 7), (0, 0),
+                  "Wybrana karta krwi: ink 4, bone 3, void-2"),
+})
+
+
 LETTERS = json.loads((ROOT / "art/palette.json").read_text(encoding="utf-8"))["letters"]
 TOK2L = {v: k for k, v in LETTERS.items()}
 
@@ -351,10 +408,12 @@ SILK_TIGHT = {16: (-2, -2), 24: (-3, -3), 32: (-5, -5), 64: (-10, -10)}
 
 
 def write_fonts() -> None:
+    # Silkscreen: baza BTSilkscreenPL.ttf = Silkscreen + glify PL (Q-004, D83 – art/fonts/gen_silkscreen_pl.py),
+    # fallback Pixelify Sans tylko dla znaków spoza Silkscreen
     for size, (top, bottom) in SILK_TIGHT.items():
         (ROOT / f"assets/fonts/silkscreen_{size}.tres").write_text(
             '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
-            '[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_base"]\n'
+            '[ext_resource type="FontFile" path="res://assets/fonts/BTSilkscreenPL.ttf" id="1_base"]\n'
             '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
             "[resource]\n"
             "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
@@ -363,7 +422,7 @@ def write_fonts() -> None:
             f"spacing_bottom = {bottom}\n", encoding="utf-8")
     (ROOT / "assets/fonts/silkscreen.tres").write_text(
         '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="1_base"]\n'
+        '[ext_resource type="FontFile" path="res://assets/fonts/BTSilkscreenPL.ttf" id="1_base"]\n'
         '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
         "[resource]\n"
         "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
@@ -544,21 +603,32 @@ def write_theme() -> None:
     sbt("sb_goal_row", "chip_panel", (14, 14, 14, 14))
     sbt("sb_keycap", "keycap", (6, 0, 6, 0))
     sbflat("sb_focus", border="bone", bw=3)
-    sbflat("sb_field", bg="void-2", border="ink", bw=4)
+    sbflat("sb_field", bg="void-2", border="void", bw=4)
     sbflat("sb_empty")
+    # M12 – menu, ustawienia, intro, pauza, ostrzeżenie
+    sbt("sb_slider_track", "slider_track", (0, 12, 0, 12))  # wys. widżetu = content top+bottom (24)
+    sbt("sb_slider_fill", "slider_fill", (0, 12, 0, 12))
+    sbt("sb_popup", "popup", (8, 8, 8, 8))
+    sbt("sb_popup_hover", "popup_hover", (12, 4, 12, 4))
+    sbt("sb_menu_window", "menu_window", (40, 32, 40, 32))
+    sbt("sb_menu_alarm", "menu_alarm", (14, 6, 14, 6))
+    sbt("sb_choice", "choice", (22, 18, 22, 18))
+    sbt("sb_choice_on", "choice_on", (22, 18, 22, 18))
+    sbt("sb_opt", "button_secondary", (16, 10, 16, 10))
+    sbt("sb_opt_hover", "button_secondary_hover", (16, 10, 16, 10))
 
     props = [
         "default_font = ExtResource(\"f_silk\")",
         "default_font_size = 16",
         # Label (domyślny = hd-label)
         f"Label/colors/font_color = {col('bone')}",
-        f"Label/colors/font_shadow_color = {col('ink')}",
+        # Domyślny Label bez cienia (offset 0) – bez koloru cienia (uwaga Recenzenta M12)
         "Label/constants/shadow_offset_x = 0", "Label/constants/shadow_offset_y = 0",
         "Label/font_sizes/font_size = 16",
         'Label/fonts/font = ExtResource("f_s16")',
         # Style hd-*
         'LabelTimer/base_type = &"Label"', f"LabelTimer/colors/font_color = {col('bone')}",
-        f"LabelTimer/colors/font_shadow_color = {col('ink')}",
+        f"LabelTimer/colors/font_shadow_color = {col('void')}",
         "LabelTimer/constants/shadow_offset_x = 4", "LabelTimer/constants/shadow_offset_y = 4",
         "LabelTimer/font_sizes/font_size = 64", 'LabelTimer/fonts/font = ExtResource("f_s64")',
         'LabelPlaque/base_type = &"Label"', f"LabelPlaque/colors/font_color = {col('bone')}",
@@ -752,6 +822,60 @@ def write_theme() -> None:
         'PanelKeycap/base_type = &"PanelContainer"', 'PanelKeycap/styles/panel = SubResource("sb_keycap")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
+        # M12 – OptionButton, PopupMenu, HSlider, CheckBox, okna menu
+        f"OptionButton/colors/font_color = {col('bone')}", f"OptionButton/colors/font_hover_color = {col('bone')}",
+        f"OptionButton/colors/font_pressed_color = {col('bone')}", f"OptionButton/colors/font_focus_color = {col('bone')}",
+        f"OptionButton/colors/font_disabled_color = {col('flesh-dark')}",
+        "OptionButton/constants/arrow_margin = 16", "OptionButton/constants/h_separation = 12",
+        "OptionButton/font_sizes/font_size = 24", 'OptionButton/fonts/font = ExtResource("f_s24")',
+        'OptionButton/icons/arrow = ExtResource("t_option_arrow")',
+        'OptionButton/styles/normal = SubResource("sb_opt")', 'OptionButton/styles/hover = SubResource("sb_opt_hover")',
+        'OptionButton/styles/pressed = SubResource("sb_opt_hover")',
+        'OptionButton/styles/hover_pressed = SubResource("sb_opt_hover")',
+        'OptionButton/styles/disabled = SubResource("sb_btn_disabled")',
+        'OptionButton/styles/focus = SubResource("sb_focus")',
+        f"PopupMenu/colors/font_color = {col('bone-shade')}", f"PopupMenu/colors/font_hover_color = {col('bone')}",
+        f"PopupMenu/colors/font_disabled_color = {col('flesh-dark')}",
+        f"PopupMenu/colors/font_separator_color = {col('flesh')}",
+        "PopupMenu/constants/v_separation = 12", "PopupMenu/constants/item_start_padding = 12",
+        "PopupMenu/constants/item_end_padding = 12",
+        "PopupMenu/font_sizes/font_size = 24", 'PopupMenu/fonts/font = ExtResource("f_s24")',
+        'PopupMenu/styles/panel = SubResource("sb_popup")', 'PopupMenu/styles/hover = SubResource("sb_popup_hover")',
+        'PopupMenu/icons/radio_checked = ExtResource("t_check_box_on")',
+        'PopupMenu/icons/radio_unchecked = ExtResource("t_check_box")',
+        'PopupMenu/icons/checked = ExtResource("t_check_box_on")',
+        'PopupMenu/icons/unchecked = ExtResource("t_check_box")',
+        "HSlider/constants/center_grabber = 0", "HSlider/constants/grabber_offset = 0",
+        'HSlider/icons/grabber = ExtResource("t_slider_grabber")',
+        'HSlider/icons/grabber_highlight = ExtResource("t_slider_grabber_hot")',
+        'HSlider/icons/grabber_disabled = ExtResource("t_slider_grabber")',
+        'HSlider/styles/slider = SubResource("sb_slider_track")',
+        'HSlider/styles/grabber_area = SubResource("sb_slider_fill")',
+        'HSlider/styles/grabber_area_highlight = SubResource("sb_slider_fill")',
+        'HSlider/styles/focus = SubResource("sb_focus")',
+        f"CheckBox/colors/font_color = {col('bone')}", f"CheckBox/colors/font_hover_color = {col('bone')}",
+        f"CheckBox/colors/font_pressed_color = {col('bone')}", f"CheckBox/colors/font_focus_color = {col('bone')}",
+        f"CheckBox/colors/font_hover_pressed_color = {col('bone')}",
+        f"CheckBox/colors/font_disabled_color = {col('flesh-dark')}",
+        "CheckBox/constants/h_separation = 16",
+        "CheckBox/font_sizes/font_size = 24", 'CheckBox/fonts/font = ExtResource("f_s24")',
+        'CheckBox/icons/checked = ExtResource("t_check_box_on")',
+        'CheckBox/icons/unchecked = ExtResource("t_check_box")',
+        'CheckBox/icons/checked_disabled = ExtResource("t_check_box_on")',
+        'CheckBox/icons/unchecked_disabled = ExtResource("t_check_box")',
+        'CheckBox/styles/normal = SubResource("sb_empty")', 'CheckBox/styles/hover = SubResource("sb_empty")',
+        'CheckBox/styles/pressed = SubResource("sb_empty")', 'CheckBox/styles/hover_pressed = SubResource("sb_empty")',
+        'CheckBox/styles/disabled = SubResource("sb_empty")', 'CheckBox/styles/focus = SubResource("sb_focus")',
+        'PanelMenuWindow/base_type = &"PanelContainer"', 'PanelMenuWindow/styles/panel = SubResource("sb_menu_window")',
+        'PanelMenuAlarm/base_type = &"PanelContainer"', 'PanelMenuAlarm/styles/panel = SubResource("sb_menu_alarm")',
+        'PanelChoice/base_type = &"PanelContainer"', 'PanelChoice/styles/panel = SubResource("sb_choice")',
+        'PanelChoiceOn/base_type = &"PanelContainer"', 'PanelChoiceOn/styles/panel = SubResource("sb_choice_on")',
+        'ButtonMenu/base_type = &"Button"', "ButtonMenu/font_sizes/font_size = 24",
+        'ButtonMenu/fonts/font = ExtResource("f_s24")',
+        'ButtonMenu/styles/normal = SubResource("sb_btn2")', 'ButtonMenu/styles/hover = SubResource("sb_btn2_hover")',
+        'ButtonMenu/styles/pressed = SubResource("sb_btn_pressed")',
+        'ButtonMenu/styles/hover_pressed = SubResource("sb_btn_pressed")',
+        'ButtonMenu/styles/disabled = SubResource("sb_btn_disabled")', 'ButtonMenu/styles/focus = SubResource("sb_focus")',
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',
     ]
     n = len(ext) + len(subs) + 1

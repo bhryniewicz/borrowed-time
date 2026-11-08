@@ -13,6 +13,7 @@ var _sig := ""
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "effect_chips")
 	theme_type_variation = &"PanelSectionVoid"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flow = HFlowContainer.new()

@@ -200,6 +200,10 @@ func test_poor_state() -> void:
 
 
 func test_open_upgrade_tree_pauses() -> void:
+	# M12: kwestie startu zycia juz widziane – kolejka samouczka nie zaslania kwestii drzewka.
+	for f: String in ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_PLACE"]:
+		Meta.tutorial_flags[f] = true
+	Run.tutorial.pending.clear()
 	var r := GameAPI.decide({"id": "open_upgrade_tree", "params": {}})
 	assert_true(bool(r["ok"]))
 	assert_true(Hourglass.is_paused_by(&"upgrade_tree"))
@@ -210,6 +214,8 @@ func test_open_upgrade_tree_pauses() -> void:
 	assert_true(bool(_buy("drive_sp_0")["ok"]), "zakup przy otwartym ekranie")
 	assert_true(bool(GameAPI.decide({"id": "close_screen", "params": {}})["ok"]))
 	assert_false(Hourglass.is_paused())
+	# M12: kwestie samouczka w kolejce z priorytetem – druga czeka, az demon skonczy pierwsza.
+	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("tutorial.speech_ttl_s", 0.0)) + 1.0))
 	assert_true(rec.call(&"of", "tutorial_shown").any(func(p: Dictionary) -> bool:
 		return p["flag"] == "FIRST_UPGRADE_TREE"))
 	assert_true(rec.call(&"of", "tutorial_shown").any(func(p: Dictionary) -> bool:

@@ -158,6 +158,8 @@ func _ready() -> void:
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
 	EventBus.life_started.connect(_on_life_started)
+	EventBus.run_loaded.connect(_on_life_started)  # M12 CONTINUE: systemy są nowe – czyścimy nakładki jak przy starcie
+	_bind_screen_fx()
 	EventBus.game_won.connect(func(p: Dictionary) -> void: _game_won = p)
 	EventBus.stage_sealed.connect(func(_p: Dictionary) -> void: _years_toast(tr("UI_SEAL_HOLDS"), &"counter_seal"))
 	EventBus.bloody_hour.connect(func(_p: Dictionary) -> void:
@@ -315,7 +317,9 @@ func _on_cycle_finished(p: Dictionary) -> void:
 			_floor.add_stain(mid, int(o.get("victim", -1)))
 	if died:
 		_floor.add_splash(mid)
-		if not Settings.reduce_motion and Settings.screen_shake:
+		# M12: wstrząs i hit-stop robi ScreenFX (main.gd, ui.fx_triggers); własny wstrząs świata tylko bez niego
+		# (sceny testowe bez main.tscn).
+		if ScreenFX.instance == null and not Settings.reduce_motion and Settings.screen_shake:
 			_shake_t = float(DB.balance.get_value("ui.hit_stop_s", 0.0))
 
 
@@ -628,6 +632,17 @@ func _close_build() -> void:
 	if _build != null:
 		_build.queue_free()
 		_build = null
+
+
+## M12: cel wstrząsu ScreenFX = CanvasLayer z ekranami (całe piksele, max 2 px; off przy reduce_motion / shake off).
+func _bind_screen_fx() -> void:
+	if ScreenFX.instance == null:
+		return
+	var n: Node = get_parent()
+	while n != null and not (n is CanvasLayer):
+		n = n.get_parent()
+	if n != null:
+		ScreenFX.instance.target = n
 
 
 func _on_life_started(_p: Dictionary) -> void:

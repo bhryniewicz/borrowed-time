@@ -16,6 +16,9 @@ var allow_debug: bool = false
 ## true = legal() zwraca tez akcje kind "screen" (open_build / close_screen – pauza). Domyslnie bot ich nie widzi
 ## (M2 §7: w headless build_machine jest dostepne bez ekranu Budowy).
 var allow_screens: bool = false
+## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
+## skip/reset_tutorial). Domyslnie bot ich nie widzi – symulacja nie wchodzi do menu (test zapisu wola je wprost).
+var allow_menu: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
 var perk_priority: Array = []
@@ -202,7 +205,7 @@ func step() -> void:
 func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
-			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN))
+			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU))
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa (API.md §2).

@@ -1,6 +1,6 @@
 # Architektura kodu gry
 
-**Stan na:** 02.11.2026 · **Kamień:** M0–M3 (zaimplementowane: M0, M1, M2, M3 – logika) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
+**Stan na:** 08.11.2026 · **Kamień:** M0–M12 (zaimplementowane: M0–M12 – logika; M12 – §M12 na końcu) · **Kanon:** `../DECYZJE.md` F2, F3, F11, F12, D27, D33, D45, D50, D51
 **Źródło:** `../kamienie_milowe/00_przeglad.md` §3–5 (ten plik to stan kodu, przegląd to plan). Kontrakty: `API.md`; symulacja: `symulacja.md`.
 
 ---
@@ -91,3 +91,26 @@ Ekran Budowy (M2) **nie** jest w `PAUSING_SCREENS`: pauzę `build` robi akcja `G
 **M11 – postacie:** `CharacterSystem` statyczny (jak `ScarTreeSystem`, stan w `Meta`, bez ticku). Kolejność startu życia (`GameAPI.start_life`): `Run.start` (nowy `EffectSystem`) → `CharacterSystem.apply(effects, character)` (źródło `character:<id>`) → `EffectSystem.apply_life_start()` (perki → Pakty + ceny wg `ScarTreeSystem.active_pacts`) → `LifeSystem.on_life_start` (piasek) → `life_started` → `Run.start_floor()` (Maszyna startowa z `CharacterSystem.start_machine`, `HelperSystem.start_life` – pomocnik postaci pierwszy) → `after_life_started`. Rozliczenie: `LifeSystem.settle` → `CharacterSystem.settle` (odblokowania) → `Save` → `life_settled`. Przepływ między życiami – `GameAPI.between_screen` (`character_unlock` → `life_summary` → `scar_tree` → `next_life` → `pact_choice` → `character_select`), router w `scripts/main/main.gd` tylko pokazuje ekrany (`screen_opened/closed`).
 
 `Run.upgrades: UpgradeTreeSystem` – tworzony w `Run.start`, **poza** `Run.systems` (nie tickuje, jak `Run.hand`); `start_life()` wołane w `Run.start_floor()` przed Stołem kreślarskim (reset U1 → `upgrade_tree_reset`). Zakup (`GameAPI.decide(buy_upgrade)`) nakłada efekty `upgrade_stat_mod` ze źródłem `node:<id>` w `Run.effects`; systemy czytają staty na żywo (`03_maszyny.md` §12). Definicje `data/upgrade_nodes/*.tres` generuje `tools/data/gen_upgrade_nodes.py` (D39) z `docs/perki/02_drzewko_maszyny.md`; `python3 tools/data/gen_upgrade_nodes.py --check` = brak diffu (test GUT `test_generated_data_matches_table`).
+
+## M12 – menu, zapis życia w toku, dźwięk, efekty ekranu
+
+**Nowe pliki:** `scripts/systems/save_codec.gd` (`SaveCodec` – generyczny koder pól obiektów), `scripts/systems/game_menu.gd` (`GameMenu` – logika akcji menu i zapisu, statyczny, wydzielony z `GameAPI` – limit 1500 linii), `scripts/main/audio.gd` (`AudioHub`), `scripts/main/screen_fx.gd` (`ScreenFX`); dane `data/audio.json` (`DB.audio`), `data/intro.json` (`DB.intro`, Projektant – Q-217). Opis zasad: `ustawienia_i_zapis.md`.
+
+**Audio i ScreenFX nie są autoloadami** (dodanie autoloadu = zmiana `project.godot`, domena Reżysera za zgodą autora). `main.gd` tworzy w `_ready()` dzieci `Main/Audio` (`AudioHub`) i `Main/ScreenFX`; dostęp statyczny (`AudioHub.play(id)`, `ScreenFX.shake_now(px)`), brak instancji (testy scen, headless) = nic się nie dzieje. Oba tylko słuchają `EventBus` i czytają stan; własne `RandomNumberGenerator` (kosmetyka) poza strumieniami `Rng`; `Engine.time_scale` nigdy. Jeśli autor zgodzi się na autoload `Audio` – przeniesienie bez zmiany API (Q-221).
+
+```
+Main (main.gd, grupa "main")
+├─ GameLoop, ScreenRouter (+ screen_changed, esc_locked, back_to_base)
+├─ Screens / Overlay / Debug (CanvasLayer)
+├─ Audio (AudioHub – pula 16 AudioStreamPlayer, Music, MusicOld; szyny Master/Music/SFX/Voice tworzone w ensure_buses)
+└─ ScreenFX (shake całymi pikselami na target; hit-stop = speed_scale 0 w grupie "hit_stop")
+```
+
+**Przepływ:** `boot.tscn` (Settings, Meta) → `main.tscn` → `content_warning` (raz) → `intro` (raz) → `main_menu` (`GameAPI.enter_main_menu()`; stan `menu`) → `next_life`/`begin_life` albo `continue_run` → Piwnica. Esc w życiu → `open_menu` (pauza `menu`) → `pause_menu`; `main_menu` → zapis + `suspend()`. Brak scen menu (przed Grafikiem) = przepływ M11 (od razu życie).
+
+**Zapis życia w toku:** `Run.tick()` kończy się `Save.on_tick()` (licznik autosave poza pauzą; zapis `call_deferred` w `Save` – I/O poza tickiem i poza systemami). `Save.run_to_dict()` koduje pola `Run`, `Hourglass`, `GameAPI._paused_screens` i każdego systemu (`Save.run_roots()` = pola `Run` z obiektem `RefCounted`). Odtworzenie (`Save.apply_run_dict`): `EventBus.mute()` → `Rng.set_seed` → `Hourglass.reset()` → `Run.start()` (świeże systemy i ich podłączenia z `_init`) → nałożenie pól → `after_load()` (`EffectSystem` podłącza hooki) → `Rng.restore` → `unmute()`. Kolejność podłączeń do `EventBus` jest taka jak w ciągłym przebiegu (najpierw `_init` systemów, potem hooki efektów), więc dziennik po wczytaniu jest identyczny. Nowe pole systemu zapisuje się samo; pole odtwarzane z danych – stała `SAVE_SKIP`; podłączenia (`Callable`) pomijane automatycznie.
+
+**Stany `GameAPI.state`:** `in_life`, `game_won`, `between_lives`, **`menu`** (menu główne `main_menu_open` albo pauzy `menu_open`) – w menu `available_actions()` zwraca tylko akcje menu (`GameMenu`).
+
+**Release:** akcje `debug_*` tylko w buildzie debug albo z `--sim`; F1–F9 w `main.gd` za `OS.is_debug_build()`.
+

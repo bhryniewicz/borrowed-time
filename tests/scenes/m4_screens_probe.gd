@@ -3,7 +3,7 @@
 # scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=counter|counter_sel|counter_frenzy|counter_years|backroom|backroom_open|key|chapel|
-#   chapel_reduced|crystal|tab_crystals|tab_rooms|chips
+#   chapel_reduced|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica) [--locale=pl]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -15,6 +15,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--state="):
 			_state = a.get_slice("=", 1)
+		elif a.begins_with("--locale="):
+			TranslationServer.set_locale(a.get_slice("=", 1))
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.blood_mode = &"reduced" if _state == "chapel_reduced" else &"full"

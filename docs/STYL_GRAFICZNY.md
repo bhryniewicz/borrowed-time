@@ -40,7 +40,7 @@ Paleta w grze: `scripts/autoload/pal.gd` generowany z `grafika/tokens.json` prze
 
 ## 3. Typografia
 
-- **Silkscreen** (`display`): nagłówki, etykiety, liczby, ceny, przyciski – **zawsze WIELKIE LITERY**; brak polskich znaków → fallback Pixelify Sans.
+- **Silkscreen** (`display`): nagłówki, etykiety, liczby, ceny, przyciski – **zawsze WIELKIE LITERY**; polskie znaki z własnych glifów „BT Silkscreen PL” (kopia Silkscreen na OFL z dorysowanymi Ą Ć Ę Ł Ń Ś Ź Ż – Q-004, `grafika/typografia.md`); fallback Pixelify Sans tylko dla znaków spoza fontu.
 - **Pixelify Sans** (`body`): opisy, kwestie demona, akapity.
 - Style HD: `hd-timer` 64 px (timer; `bone`, w alarmie `alarm`, cień 4 px `ink`), `hd-plaque` 32 (tablica), `hd-title` 24 (nazwy Maszyn, nagłówki, liczniki), `hd-label` 16 (rodzina/tier, ceny, `PULL!`; najmniejszy Silkscreen), `hd-body` 22/28 (Pixelify). Bez pogrubień, bez wygładzania.
 - Teksty na ekranie po angielsku, liczby cyframi, `×` przy mnożnikach, `·` separator, czas `m:ss`, ikona klepsydry przy każdej cenie w piasku.

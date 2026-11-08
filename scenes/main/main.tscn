@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/main/game_loop.gd" id="2_loop"]
 [ext_resource type="Script" path="res://scripts/main/screen_router.gd" id="3_router"]
 [ext_resource type="Script" path="res://scripts/main/debug_overlay.gd" id="4_debug"]
+[ext_resource type="Script" path="res://scripts/ui/tutorial_hint.gd" id="5_hint"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -20,6 +21,16 @@ screens_parent = NodePath("../Screens")
 [node name="Overlay" type="CanvasLayer" parent="."]
 layer = 10
 
+[node name="TutorialHint" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_hint")
+
 [node name="Debug" type="CanvasLayer" parent="."]
 layer = 100
 
@@ -33,5 +44,4 @@ offset_right = 600.0
 offset_bottom = -8.0
 grow_vertical = 0
 mouse_filter = 2
-text = "tick: 0"
 script = ExtResource("4_debug")

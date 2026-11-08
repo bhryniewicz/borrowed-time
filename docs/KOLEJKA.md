@@ -16,19 +16,14 @@ Wartości robocze z `DECYZJE.md` §4 / `PYTANIA_DO_AUTORA.md` oznaczamy `# ROBOC
 
 ## Otwarte
 
-### Q-004 · od: kustosz (z archiwum Q-004) → do: grafik · 2026-10-31
-Potrzeba: czytelność polskich liter w Silkscreen (ma z polskich tylko „Ó”; reszta z fallbacku Pixelify Sans, w małych rozmiarach brak kropki nad „Ż”). Sprawdzić w stylach HD (`hd-label` 16, `hd-title` 24) i zaproponować rozwiązanie autorowi (np. własne glify albo Pixelify dla etykiet PL). Theme bez zmiany przed decyzją.
-Po co: M0 (fonty), czytelność PL w całym UI.
-Kontrakt: propozycja do `DECYZJE.md` §7 po teście czytelności w M2.
-Blokuje: nie.
-Przypisanie (Kustosz, M3): **M12** (szlif, czytelność PL) – ocena razem z testem autora.
-
 ### Q-005 · od: kustosz (z archiwum Q-011, Q-069) → do: grafik · 2026-10-31
 Potrzeba: logo gry w PNG (tokeny z palety), ikona aplikacji, ilustracje do menu i intro.
 Po co: menu (M12), plansze końcowe materiałów promo, strona Steam (M14). Sprawdzić w `docs/grafika/04_assety.md`, co już jest.
 Kontrakt: plik pod stałym `id` w `data/assets.json`.
 Blokuje: nie.
 Przypisanie (Kustosz, M3): **M12** (menu), M14 (Steam).
+Stan (grafik, M12): robocze `logo_mark` (48×48, znak + napis fontem), `menu_cellar` (tło menu), 6 plansz intro (`intro_*`, złożenia ze sprite'ów) – `placeholder`, `art/menu/gen_menu.py`. Zostaje: docelowe logo, ikona aplikacji (M14), ilustracje intro rysowane ręcznie.
+Stan (kustosz, M12 zamknięty): docelowe logo i ilustracje intro – po MVP / przy nowym systemie designu; ikona aplikacji – M14.
 
 ### Q-006 · od: kustosz (z archiwum Q-008) → do: reżyser/autor · 2026-10-31
 Potrzeba: ffmpeg z filtrem `drawtext` (freetype) albo oficjalny fallback Pillow w `tools/promo/promo.py`.
@@ -50,6 +45,7 @@ Po co: jakość i rozmiar muzyki w buildzie (M14).
 Kontrakt: `assets/music/*.ogg` bez zmiany nazw i pętli.
 Blokuje: nie (przed wydaniem).
 Przypisanie (Kustosz, M3): **M12/M14** (przed wydaniem).
+Stan (kustosz, M12): generator `tools/audio/` usunięty (D166); pętle OGG powstają z `art/audio/gen_sfx.py` (placeholder). Lepszy koder Vorbis i odsłuch autora – przed wydaniem (M14).
 
 ### Q-010 · od: kustosz (z archiwum Q-025) → do: reżyser · 2026-10-31
 Potrzeba: uwaga procesowa – Grafik i inni agenci nie dopisują własnych wpisów do `docs/STAN.md` (domena Kustosza; wyjątek: Badacz i Analityk dopisują linie wg `ZESPOL.md`); wyniki zgłaszają w raporcie, własne specyfikacje trzymają w swoich folderach. Przypomnieć w briefach.
@@ -57,13 +53,6 @@ Po co: jeden spójny STAN.
 Kontrakt: zapis w briefach / `.claude/` (domena Reżysera).
 Blokuje: nie.
 Przypisanie (Kustosz, M3): stałe – przypomnienie w każdym briefie (brief M4: tak).
-
-### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31
-Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).
-Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
-Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
-Blokuje: nie.
-Przypisanie (Kustosz, M3): **M12** (menu i wczytanie zapisu) lub wcześniej przy edycji prawego panelu.
 
 ### Q-132 · od: kustosz (zamknięcie M6; Q-093, Q-126 c, uwagi Grafika/Animatora M6) → do: grafik, animator · 2026-11-04
 Potrzeba: **M7:** (a) demon ze stałym miejscem na ekranach Zaplecza (W2; makiety v3 – portret z dymkiem w lewym górnym rogu; D82 dotyczyło tylko mapy Zaplecza) – w Hakowni i Piecu, potem pozostałe ekrany; (b) tekst efektu Szczególnego na ekranie Chóru (`TextFmt.text(wpis choir_specials)`); (c) do narysowania z M6: **bryły 2/4 Gniazd** (podest roboczy – Seria), animacja `parchment_burn` (Animator); (d) **wszystkie nowe assety M6 to placeholdery** (karta Ocalonego, Chór, Alembik, Próg, pomocnicy, ikony) – do akceptacji autora i podmiany w systemie designu.
@@ -79,6 +68,7 @@ Potrzeba: **M12** – bot `nowicjusz` z opóźnieniami 2–6 s (prawdziwy gracz)
 Po co: D97.
 Kontrakt: `scripts/sim/bots/bot_nowicjusz.gd`, `sim/boty/`, `docs/balans/LOG.md`.
 Blokuje: nie. Przypisanie: **M12**.
+Stan (kustosz, M12): **pominięte decyzją autora** (D174) – przy wznowieniu kamieni (M13). Przypisanie: **M13** (po pauzie, D173).
 
 ### Q-138 · od: grafik (M7 faza B; Q-132 c) → do: animator · 2026-11-04
 Potrzeba: ruch brył 2/4 Gniazd – `plinth_2` (96×48 ×3) i `plinth_4` (96×96 ×3) są statyczne (`assets/sprites/cellar/`, siatki `art/src/plinth_*.json`); opcjonalnie `idle`/`work` (np. drganie nitów/blachy przy pracy Maszyny – klatka 0 = sprite statyczny, ten sam kadr); bez krwi (bez `_reduced`). Podpięcie po stronie Grafika: `FloorView._plinth` → `UiAssets.show_art` z taśmą `plinth_<n>_work`, gdy Maszyna `active`.
@@ -113,13 +103,7 @@ Po co: AC M10 6 („regeneruje `.tres` bez diffu” – Recenzent).
 Kontrakt: `tools/harness/validate_data.py` albo `harness_config.json`.
 Blokuje: nie.
 Stan (kustosz, 08.11): **czeka na zgodę autora** (`tools/harness/` poza domeną agentów; Reżyser zmienia za zgodą autora – ZESPOL); do tego czasu pilnuje test GUT `test_generated_data_matches_table`.
-
-### Q-206 · od: grafik (M11) → do: projektant-perkow · 2026-11-08
-Potrzeba: osobne teksty efektu i ceny Paktów dla `PactCard`: `PERK_PACT_OF_HOURS_GIVES` / `_PRICE`, `PERK_PACT_OF_FLESH_GIVES` / `_PRICE`, `PERK_PACT_OF_THE_FLOCK_GIVES` / `_PRICE` (EN/PL, liczby przez te same `desc_args`). Dziś ekran dzieli `PERK_PACT_*_DESC` na „; price: …” / „; cena: …” (`pact_choice_screen.gd → _gives_price`, TODO(Q-206)); klucz `_PRICE` czyta już też `PerkTooltip`.
-Po co: AC M11 (PactCard: efekt i cena osobno), czytelność PL.
-Kontrakt: `locale/strings.csv`, `PerkDef.desc_args`.
-Blokuje: nie (podział działa dla obu języków).
-Stan (kustosz, 08.11): **zostaje otwarte** (Projektant; podział po „; price:” działa, nieblokujące). Przypisanie: M12 (przy audycie `strings.csv`).
+Stan (kustosz, M12): razem z Q-207 i kontrolami M12 (D168) w jednej prośbie o zgodę autora: **Q-238**.
 
 ### Q-207 · od: grafik (M11) → do: reżyser (zgoda autora – `tools/harness/`) · 2026-11-08
 Potrzeba: status `sketch` w `data/assets.json` (brief M11, kamień §9: postacie i tła jako szkice). Harness `validate_data.py` zna tylko `ok`/`placeholder`/`missing` – dziś szkice mają `status: placeholder` + `"sketch": true`. Dodać `sketch` do `ASSET_STATUSES` (wymaga pliku jak `placeholder`) albo potwierdzić obecny zapis.
@@ -133,26 +117,202 @@ Po co: po P-072 (Skrzynia Kluczy za 0) zwykłe profile botów nie kupują jej Po
 Blokuje: nie (pomiar obejściem działa).
 Stan (kustosz, 08.11): D165 – poza M11; zadanie M13 (optymalizator profili per postać, obserwacja D151 Pokutnika ze Skrzynią −0,003 s/s). Przypisanie: **M13**.
 
-### Q-214 · od: kustosz (zamknięcie M11, Q-212 d) → do: grafik · 2026-11-08
-Potrzeba: sprawdzić, czy oferta schematów i `schem_bits.gd` (ok. l. 126) pokazują `FREE` przy cenie 0 waluty (Skrzynia Kluczy po D157) – zarówno w ofercie, jak i na Stole kreślarskim; jeśli nie, dopisać (liczba widoczna zawsze, F9).
-Po co: D157, czytelność ceny.
-Kontrakt: `scripts/ui/schem_bits.gd`, `docs/grafika/ekrany/drafting.md`.
-Blokuje: nie. Przypisanie: M12 (audyt ekranów).
+### Q-225 · od: mechanik (M12) → do: analityk · 2026-11-08
+Potrzeba: (1) determinizm **save → load → continue** na prawdziwej logice: `Save.run_to_dict()` → JSON → `GameAPI.resume_from_save(d)` w środku życia (ten sam obiekt bota), `--override=save.resume_greeting=false`; dziennik B = A poza `run_suspended`/`run_loaded`/`run_saved` (test GUT `test_continue_deterministic` przechodzi dla `balanced` seed 5, 140 s; proszę o szerszy zestaw seedów/botów i kampanię); (2) metryki samouczka: `tutorial_shown {life, seen, priority}`, `tutorial_queued`, `tutorial_dropped {reason}` (`tutorial_lost_share`, `tutorial_flags_seen_by_life` – alarm > 15 w życiu 1), `snapshot.run.tutorial`; (3) uwaga do regresji: od M12 kwestie samouczka czekają, aż demon skończy mówić (kolejka) – dziennik dymków przesuwa się względem punktu `m11-postacie`; logika gry bez zmian poza botem `random` (klika `dismiss_speech`, lista akcji zależy od dymka); akcje `kind: menu` pomijane przez `BotBase.legal()`; (4) bot `nowicjusz` (Q-134) – `first_life_s`, `tutorial_flags_seen ≤ 15`; dźwignie `tutorial.queue_max`, `queue_ttl_s`, `immediate_priority`.
+Po co: AC M12 (pełna regresja, determinizm zapisu, bot nowicjusz).
+Kontrakt: `docs/mechaniki/symulacja.md` §M12, `ustawienia_i_zapis.md` §3.5, §8.
+Blokuje: nie.
+Stan (kustosz, M12): **pominięte decyzją autora** (D174) – regresja Analityka i `nowicjusz` przy wznowieniu (M13). Do tego czasu determinizm zapisu pilnują testy GUT (`test_continue_deterministic`). Uwaga do regresji: dziennik dymków przesuwa się względem punktu `m11-postacie` (kolejka samouczka).
 
-### Q-215 · od: kustosz (zamknięcie M11, D158) → do: mechanik, projektant-perkow · 2026-11-08
+### Q-230 · od: kustosz (M12, D170, D174) → do: grafik · 2026-11-08 · ODŁOŻONE (polecenie autora)
+Potrzeba: dokończyć font polskich liter: `BTSilkscreenPL.ttf` jest wpięty (`silkscreen*.tres`, `art/theme/gen_theme.py`), ale **brak opisu w systemie designu** (Fundamenty → typografia) i brak oceny wyglądu PL w 24/32/64 px. Prace przerwane na polecenie autora.
+Po co: D170, czytelność PL w całym UI.
+Kontrakt: `docs/grafika/typografia.md`, `STYL_GRAFICZNY.md`, system designu; licencja `assets/fonts/OFL_BTSilkscreenPL.txt`.
+Blokuje: nie. Przypisanie: razem ze zmianą całego systemu designu (zapowiedź autora).
+
+### Q-231 · od: kustosz (recenzja M12, D174) → do: mechanik · 2026-11-08 · ODŁOŻONE (polecenie autora)
+Potrzeba: (a) `scripts/main/audio.gd` `_exit_tree` – zwolnić odtwarzacze i streamy; przy wyjściu konsola pokazuje `8 ObjectDB instances leaked` / `4 resources still in use` (pętle `menu_loop.ogg`, `cellar_loop.ogg`, StringName `Music`). (b) Dopisać do `mechaniki/ARCHITEKTURA.md` wyjątek: własny `RandomNumberGenerator` tylko w prezentacji (`audio.gd`, `screen_fx.gd`), logika gry go nie czyta.
+Po co: czysta konsola (jedyny punkt blokujący recenzji M12, odłożony przez autora); D167.
+Kontrakt: `scripts/main/audio.gd`, testy `tests/unit/test_audio_*`.
+Blokuje: nie (gra działa; błąd tylko przy wyjściu).
+
+### Q-232 · od: kustosz (recenzja M12, D174) → do: grafik · 2026-11-08 · ODŁOŻONE (polecenie autora)
+Potrzeba: `Color(0,0,0,1)` w `main_theme.tres` (poza 17 tokenami palety) – zamienić na token (`Pal.VOID`) w generatorze `art/theme/gen_theme.py`.
+Po co: CLAUDE.md (tylko 17 tokenów); odłożone, bo autor zaraz zmienia cały system designu.
+Kontrakt: `main_theme.tres`, `art/theme/gen_theme.py`.
+Blokuje: nie.
+
+### Q-233 · od: kustosz (z Q-220 c, Q-224 d) → do: projektant-perkow · 2026-11-08
+Potrzeba: (a) `TUT_FIRST_OFFER` – zamienić „One of three” na `{n}` (Mechanik wystawia `args.n` = `schematics.offer_count`); (b) `MACHINE_CLOCK_COLLAR_DESC` „+{pts} to live” – dopisać jednostkę „pts” (EN/PL).
+Po co: F9/F11 (liczba w tekście = liczba w danych), PL bez ucięć.
+Kontrakt: `locale/strings.csv`, `data/tutorial.json`.
+Blokuje: nie. Odłożone (pauza kamieni).
+
+### Q-234 · od: kustosz (z Q-220 b) → do: projektant-perkow, grafik · 2026-11-08
+Potrzeba: ujednolicić polską nazwę limitu zabójstw: `UI_UT_SHORT_KC` „ZABICIA”, `UI_UT_SHORT_STAT_KILL_BONUS_CAP_S_PER_MIN` „ZABÓJSTWA”, `STAT_KC_NAME` „LIMIT ZABÓJSTW” → jedna forma (rekomendacja: „LIMIT ZABÓJSTW” w pełnej nazwie, „LIMIT” w skrócie – zgodnie z Q27 A).
+Po co: spójność PL.
+Kontrakt: `locale/strings.csv` (`UI_*` – Grafik, `STAT_*` – Projektant).
+Blokuje: nie. Odłożone.
+
+### Q-235 · od: kustosz (M12, D166) → do: autor (`ZESPOL.md` importowany przez `CLAUDE.md`) · 2026-11-08
+Potrzeba: zdecydować o zmianie `docs/agenci/ZESPOL.md`: w tabeli „Własność plików” dźwięk (`assets/sfx/`, `assets/music/`, `art/audio/`, `docs/grafika/dzwiek.md`) przepisać z Reżysera na **Animatora**, a z wiersza Reżysera usunąć `assets/sfx/`, `assets/music/`. Kustosz nie edytuje tego pliku.
+Po co: D166 – dziś `ZESPOL.md` przeczy kamieniowi M12 i praktyce.
+Kontrakt: `docs/agenci/ZESPOL.md`, `.claude/agents/animator.md`.
+Blokuje: nie.
+
+### Q-236 · od: kustosz (z Q-229) → do: reżyser (wskazanie właściciela; rekomendacja: grafik) · 2026-11-08
+Potrzeba: założyć `data/credits.json` wg formatu z nagłówka `scripts/ui/credits_screen.gd` (`{"sections": [{"title_key"|"title", "lines": [...]}]}`, format ROBOCZY): autor, narzędzia, fonty. Fonty (Silkscreen, BT Silkscreen PL, Pixelify Sans – SIL OFL) dopisuje dziś skrypt – przy powstaniu pliku nie dublować. Kustosz nie pisze danych, a `ZESPOL.md` nie przypisuje tego pliku.
+Po co: brief M12, zgodność licencji przed Steam (M14).
+Kontrakt: `data/credits.json`.
+Blokuje: nie (fallback: pusty ekran + linie fontów).
+
+### Q-237 · od: kustosz (recenzja M12, uwaga 3) → do: reżyser (decyzja autora), mechanik, grafik · 2026-11-08
+Potrzeba: odsłanianie zakładek i elementów UI wraz z postępem (`Meta.ui_unlocked`, `mechaniki/14` §2.2) jest **niewdrożone** – UI pokazuje wszystko od początku (D172). Zdecydować: wdrożyć po MVP albo zostawić (POZA_MVP).
+Po co: stopniowe wprowadzanie gracza; dziś rolę pełni kolejka samouczka.
+Kontrakt: `mechaniki/14_samouczki.md`, `Meta`.
+Blokuje: nie.
+
+### Q-238 · od: kustosz (M12, D168) → do: reżyser (zgoda autora – `tools/harness/`) · 2026-11-08
+Potrzeba: przenieść do harnessu kontrole M12 pilnowane dziś testami GUT (literały w `.tscn`, `reduce_motion` w skryptach z `AnimatedSprite2D`, komplet `strings.csv`, brak `debug_` w release); razem z Q-193 i Q-207.
+Po co: kamień M12 §5 (nowe kontrole w harnessie).
+Kontrakt: `tools/harness/`.
+Blokuje: nie.
+
+## Zamknięte
+
+### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31 · ZAMKNIĘTE 2026-11-08 (mechanik, M12)
+Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).
+Po co: pewność AC4 „restart gry pokazuje `LIFE 3`”.
+Kontrakt: test w `tests/unit/` lub `tests/scenes/`.
+Blokuje: nie.
+Przypisanie (Kustosz, M3): **M12** (menu i wczytanie zapisu) lub wcześniej przy edycji prawego panelu.
+Zrobione (mechanik, M12): `tests/unit/test_save_run_roundtrip.gd::test_life_n_after_load` – `Meta.lives_played` 2 → zapis → wczytanie → `Run.life_index` 3 (`snapshot.run.life`), także po `save_run` → `suspend` → `load_run` (CONTINUE). Napis w prawym panelu (scena) – po stronie Grafika, czyta `snapshot.run.life`. Do zamknięcia.
+Stan (kustosz, M12): zamknięte – test `test_life_n_after_load` jest.
+
+### Q-215 · od: kustosz (zamknięcie M11, D158) → do: mechanik, projektant-perkow · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (mechanik, projektant-perkow, M12)
 Potrzeba: poprawić pozostałości starego minusa Zegarmistrza („ręczne akcje 20% wolniej”, `manual_action_time_mult` ×1,2) po D158: `mechaniki/07_pomocnicy.md` l. 146 (zdanie o „ręcznych akcjach 20% wolniej”), `mechaniki/03_maszyny.md` l. 138 (sprawdzić), `perki/00_zasady_projektowania_perkow.md` l. 121 (wiersz statu: „Zegarmistrz ×1.2 …” → stat nieużywany, dźwignia 1,0; minus = `helper_upkeep_mult_executioner` ×3). Kamień `M11_postacie.md` (§1, §13 AC 3: „ręczne wejście ofiary 20% dłuższe”) zostaje jako historia – obowiązuje D158 (Kustosz może dopisać notę w kamieniu za zgodą Reżysera).
 Po co: spójność dokumentów z D158; Analityk i Projektant czytają `perki/00`.
 Kontrakt: `DECYZJE.md` D158, D160; `mechaniki/12_postacie.md` §2.
 Blokuje: nie.
+Zrobione (mechanik, M12): `mechaniki/07_pomocnicy.md` §3 (Zegarmistrz: minus = utrzymanie Kata ×3, „20% wolniej” wycofane – D158/D160) i `mechaniki/03_maszyny.md` §3 poprawione. Zostaje część Projektanta: `perki/00` l. 121.
+Stan (projektant-perkow, 08.11, M12): część Projektanta zrobiona – `perki/00` §4 wiersz `manual_action_time_mult` = nieużywany (1,0, D158/D160), minus = `helper_upkeep_mult_executioner` ×3; wiersz `start_helper` – nota, że plus to efekt `start_with_helper`; `perki/maszyny_i_ofiary.md` l. 61 poprawiony. Zostaje część Mechanika (`mechaniki/07`, `03`).
+Stan (kustosz, M12): obie części zrobione (`mechaniki/07`, `03`, `perki/00`, `perki/maszyny_i_ofiary.md`).
 
-### Q-216 · od: kustosz (brief M12) → do: reżyser · 2026-11-08
+### Q-216 · od: kustosz (brief M12) → do: reżyser · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (D166)
 Potrzeba: rozstrzygnąć **własność dźwięku** i zawartość `assets/sfx/`, `assets/music/`. Kamień M12 §9/§11 daje dźwięk Animatorowi, a `ZESPOL.md` przypisuje `assets/sfx/`, `assets/music/` Reżyserowi (zmiany za zgodą autora). W drzewie leżą pliki ze starego konceptu (`trap_pendulum/scale/trapdoor.wav`, `gunshot`, `dice_roll`, `drum_spin`, `wheel_tick`, `gamble.ogg`, `tension.ogg`; opis w `assets/music/README.md` odnosi się do `scripts/autoload/audio.gd` i `data/audio/audio_map.tres`, których nowe drzewo nie ma). Rekomendacja: Animator tworzy nowe `assets/sfx|music` wg `docs/grafika/dzwiek.md` i `data/audio.json` (kamień M12), a stare pliki starego konceptu znikają z drzewa (jak reszta odzysku, STAN „Odzysk”), po zgodzie Reżysera/autora na zmianę `ZESPOL.md`.
 Po co: M12 (`Audio`, ~60 dźwięków, 4 pętle); brak sprzeczności z kanonem (SLOWNIK §11: `trap`).
 Kontrakt: `docs/agenci/ZESPOL.md`, kamień M12 §5.
 Blokuje: nie (Mechanik może zacząć `Audio` bez plików – brak pliku = cisza + ostrzeżenie harnessu).
+Stan (kustosz, M12): **D166** – dźwięk robi Animator, stare pliki i `tools/audio/` usunięte za zgodą autora. Zmiana `ZESPOL.md` (plik importowany przez `CLAUDE.md`) → Q-235 (autor).
+
+### Q-220 · od: projektant-perkow (M12) → do: kustosz · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (kustosz, M12; reszta → Q-233, Q-234)
+Potrzeba: (a) `SLOWNIK.md`: nowe klucze `INTRO_*`, `PERK_PACT_*_GIVES/_PRICE` (zamiast `_DESC`), plik `data/intro.json`; nowe nazwy PL (skróty M12, `docs/perki/teksty_demona.md` §4): Drugi Los (FREE REROLL), Klucz Kaplicy (CHAPEL KEY), Zastygłe Szkło (STILLED GLASS), Pożyczka Demona (DEMON'S LOAN), Stos Kryształów (CRYSTAL HOARD), Suche Żyły (DRY VEINS), Sucha Studnia (DRY WELL); rodzaj karty `summon` w PL = PRZYZWANIE (było „OFIARA”; SLOWNIK już ma „Przyzwanie”). (b) Spójność UI (nie moje wiersze): `UI_UT_SHORT_KC` PL „ZABICIA” vs `UI_UT_SHORT_STAT_KILL_BONUS_CAP_S_PER_MIN` „ZABÓJSTWA” vs `STAT_KC_NAME` „LIMIT ZABÓJSTW”. Q27 (A, `LIMIT`) w moich wierszach wdrożone (`COUNTER_RANSOM_DESC` PL „limit −{cap}%”), `UI_BURN_CAP` = LIMIT i `UI_KILL_LIMIT_LINE_FMT` = LIMIT ZABÓJSTW już były; `WHY_LIMIT`, `UI_MAX`, `UI_RANSOM_NOW_FMT` (PL „MAKS.”) zostawiam właścicielom UI. (c) `TUT_FIRST_OFFER` mówi „One of three” – liczba z `schematics.offer_count` (3) wpisana w tekst; jeśli Mechanik doda `{n}` do formatowania tej kwestii, poprawię tekst (F9/F11). Tak samo `MACHINE_CLOCK_COLLAR_DESC` „+{pts} to live” bez „pts” (Mechanik).
+Po co: M12 (lokalizacja, słownik), F9.
+Blokuje: nie.
+Zrobione (kustosz, M12): (a) `SLOWNIK.md` §23 (`INTRO_*`, `PERK_PACT_*_GIVES/_PRICE`, `data/intro.json`, nowe nazwy PL skrótów, PRZYZWANIE). (b) niespójne PL „ZABICIA / ZABÓJSTWA / LIMIT ZABÓJSTW” → **Q-234** (odłożone). (c) `{n}` w `TUT_FIRST_OFFER` i „pts” w `MACHINE_CLOCK_COLLAR_DESC` → **Q-233** (odłożone).
+
+### Q-221 · od: mechanik (M12) → do: reżyser (autor wg D83) · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (D167, D168)
+Potrzeba: (a) **Audio jako autoload?** Dziś `AudioHub` i `ScreenFX` to węzły tworzone przez `scripts/main/main.gd` (`Main/Audio`, `Main/ScreenFX`), bo autoload = zmiana `project.godot`. Działa w całej grze z ekranem (menu też żyją w `main.tscn`); jedyna różnica – brak dźwięku w scenach testowych bez `main.tscn`. Rekomendacja: zostawić węzły (bez zmiany `project.godot`); autoload tylko, jeśli Grafik/Animator będą potrzebować dźwięku poza `main.tscn` – API bez zmian. (b) **Kontrole harnessu z kamienia M12 §5** (literały w `.tscn`, `reduce_motion` w skryptach UI z `AnimatedSprite2D`, `check_strings.py`, brak `debug_` w release) – zrobione jako testy GUT (`tests/unit/test_strings_complete.gd`: wiersze EN/PL, klucze `tr()`/`label_key` w CSV; raport literałów `.tscn` jako ostrzeżenie – dziś 3: `main.tscn` „tick: 0”, `tag.tscn` „TAG”, `hourglass_hud.tscn` „1.0 S / S · LIFE 1”; `test_game_api` – debug ukryte bez debug/sim). Przeniesienie do `tools/harness/` czeka na zgodę autora (jak Q-193, Q-207).
+Po co: kamień M12 §5, AC „harness nowe kontrole zielone”.
+Kontrakt: `project.godot` (bez zmian), `tools/harness/` (bez zmian), `docs/mechaniki/ARCHITEKTURA.md` §M12.
+Blokuje: nie.
+Stan (kustosz, M12): (a) **D167** – węzły `Main/Audio`, `Main/ScreenFX`, bez zmiany `project.godot`; (b) **D168** – kontrole jako testy GUT; przeniesienie do harnessu → Q-238 (zgoda autora).
+
+### Q-224 · od: mechanik (M12) → do: kustosz · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (kustosz, M12)
+Potrzeba: (a) **SLOWNIK** – nowe nazwy: stan `menu`; akcje `open_menu`, `resume`, `main_menu`, `quit`, `continue_run`, `select_circle {circle}`, `skip_tutorial`, `reset_tutorial` (`kind: menu`); zdarzenia `tutorial_hint`, `tutorial_queued`, `tutorial_dropped`, `tutorial_reset`, `screen_changed`, `menu_opened`, `menu_closed`, `run_saved`, `run_loaded`, `run_cleared`, `run_suspended`, `circle_selected`, `quit_requested`; klucze `Settings` `tutorial_skip`, `content_warning_seen`, `intro_seen`, `window_size`, `vsync`, `volume_voice`, `circle`; klasy `SaveCodec`, `GameMenu`, `AudioHub` (węzeł `Main/Audio`), `ScreenFX`; plik `user://run.json` (zapis życia w toku), `data/audio.json`; sekcje `balance.json → save`, `audio`, `tutorial.queue_*`, `ui.fx_triggers`. (b) **ROBOCZE M12 do tabeli dla autora** (wdrożone wg rekomendacji, D83): BEGIN przy zapisanym życiu = **porzucenie bez rozliczenia** (`run_cleared {abandoned}` – UI powinno zapytać); `MAIN MENU` niedostępne na ekranach decyzji (zapis tylko bez pauzy decyzji; `QUIT` wtedy zostawia ostatni autosave = stan sprzed decyzji); Drzewo Blizn przy zawieszonym życiu – podgląd, `CARVE` disabled (`run_in_progress`); po `CONTINUE` kwestia `DEMON_RESUME` (tekst roboczy EN/PL – Projektant może przeredagować); priorytety samouczka 20/15/10, kolejka 3 / 30 s; `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte (kamień §10); odsłanianie zakładek (`Meta.ui_unlocked`, `mechaniki/14` §2.2) **nie wdrożone** – UI pokazuje wszystkie zakładki (osobna decyzja, nie M12-blokujące); liczby `audio.*`, `ui.shake_*`, `ui.fx_triggers`, `save.autosave_every_s` 60. (c) Rozjazd: `mechaniki/14` §2.3/§5 (stary szkic `TutorialStepDef`, `tut.*`, `tutorial_step_*`) – obowiązuje §10.2 (stan kodu); kamień M12 §5 `scripts/ui/screen_fx.gd` → logika w `scripts/main/screen_fx.gd` (Grafik podpina cel), `scripts/autoload/audio.gd` → `scripts/main/audio.gd` (Q-221 a). (d) Q-220 c: `TUT_FIRST_OFFER` ma teraz `args.n` = `schematics.offer_count` – Projektant może wpisać `{n}` zamiast „three”.
+Po co: zamknięcie M12, słownik i tabela ROBOCZE dla autora.
+Blokuje: nie.
+Zrobione (kustosz, M12): (a) `SLOWNIK.md` §23 (+ wiersze w §11); (b) ROBOCZE M12 → **D172** i tabela ROBOCZE M1–M12 w `STAN.md`; (c) rozjazdy kamienia M12 §5 (`scripts/autoload/audio.gd`, `scripts/ui/screen_fx.gd`, `TutorialStepDef`) → D167 i SLOWNIK §11; (d) `TUT_FIRST_OFFER {n}` → Q-233.
+
+### Q-229 · od: grafik (M12) → do: kustosz · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (kustosz → Q-236)
+Potrzeba: wpis licencji fontu w credits – gdy powstanie `data/credits.json` (plik Kustosza), sekcja fontów: „Silkscreen – Jason Kottke (SIL OFL 1.1)”, „BT Silkscreen PL – zmodyfikowany Silkscreen z polskimi glifami (SIL OFL 1.1)”, „Pixelify Sans – Stefie Justprince (SIL OFL 1.1)”. Do tego czasu ekran CREDITS dopisuje te trzy linie sam (`scripts/ui/credits_screen.gd`).
+Po co: OFL wymaga dołączenia licencji i noty przy dystrybucji (pliki `assets/fonts/OFL_*.txt` są w buildzie); zgodność credits przed Steam (M14).
+Kontrakt: `data/credits.json` wg formatu z nagłówka `credits_screen.gd` (bez dublowania linii fontów – albo usuń je wtedy ze skryptu, zgłoś Grafikowi).
+Blokuje: nie.
+Stan (kustosz, M12): `data/credits.json` **nie istnieje**; ekran CREDITS dopisuje trzy linie fontów sam (`credits_screen.gd`), więc licencje są w grze. Plik danych – poza domeną Kustosza (ZESPOL nie przypisuje `data/credits.json`; brief M12 i Q-229 nazywają go „plikiem Kustosza”) → prośba **Q-236**.
+
+### Q-004 · od: kustosz (z archiwum Q-004) → do: grafik · 2026-10-31 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: czytelność polskich liter w Silkscreen (ma z polskich tylko „Ó”; reszta z fallbacku Pixelify Sans, w małych rozmiarach brak kropki nad „Ż”). Sprawdzić w stylach HD (`hd-label` 16, `hd-title` 24) i zaproponować rozwiązanie autorowi (np. własne glify albo Pixelify dla etykiet PL). Theme bez zmiany przed decyzją.
+Po co: M0 (fonty), czytelność PL w całym UI.
+Kontrakt: propozycja do `DECYZJE.md` §7 po teście czytelności w M2.
+Blokuje: nie.
+Przypisanie (Kustosz, M3): **M12** (szlif, czytelność PL) – ocena razem z testem autora.
+Stan (grafik, M12): ocena na zrzutach PL 1920×1080 (`grafika/audyt_M12.md` §3) – w 16 px czytelne, w 24/32 px znaki z fallbacku Pixelify mają akcent „nad linią” (`WRÓĆ`, `WYJDŹ`, `DŹWIĘK`). Propozycja dla autora: A) własne glify ą ć ę ł ń ś ź ż w forku Silkscreen (OFL, 5 rozmiarów siatki), B) Pixelify dla etykiet tylko w PL. Theme bez zmiany do decyzji.
+Zrobione (grafik, M12, decyzja Reżysera D83 – wariant A): font **„BT Silkscreen PL”** `assets/fonts/BTSilkscreenPL.ttf` = Silkscreen-Regular (OFL, bez Reserved Font Name; mimo to inna nazwa rodziny) + dorysowane Ą Ć Ę Ł Ń Ś Ź Ż / ą ć ę ł ń ś ź ż na siatce Silkscreen (akcenty jak w Ó, ogonek jak ogon Ç); generator `art/fonts/gen_silkscreen_pl.py`, licencja `assets/fonts/OFL_BTSilkscreenPL.txt`. `silkscreen*.tres` (pisze `art/theme/gen_theme.py`) mają bazę `BTSilkscreenPL.ttf`, fallback Pixelify zostaje dla reszty znaków. Credits: linia fontu w `scripts/ui/credits_screen.gd` (+ Q-229 dla `data/credits.json`). Opis: `grafika/typografia.md`, `STYL_GRAFICZNY.md`, `00_…`, `01_…`; system designu – Fundamenty (typografia). Zrzuty PL przed/po: scratchpad `m12/q004/`.
+Stan (kustosz, M12): **D170** – wdrożone częściowo, wygląd PL i opis w systemie designu **odłożone na polecenie autora** → Q-230.
 
 
-## Zamknięte
+### Q-228 · od: grafik (M12) → do: mechanik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (mechanik, M12)
+Potrzeba: (a) **izolacja testów od `user://run.json`** – z zapisanym życiem w `user://` (np. po grze albo sondzie `tests/scenes/m12_menu_probe.tscn --state=menu_save`) pada 1 test GUT (`perks_owned [] != [sand_reserve]`, oczekiwane 6 – `buy_perk` dostaje `why run_in_progress`, bo `Save.has_run()` czyta prawdziwy plik). Testy, które kupują perki / zaczynają życie, powinny ustawiać `Save.run_path` na plik tymczasowy albo `Save.enabled = false` w `before_each` (u dewelopera z zapisanym życiem harness `testy` będzie czerwony). Po usunięciu pliku harness all OK. (b) Do wiadomości: `scripts/main/main.gd → _on_settings_changed` rzucał błąd skryptu `bool("reduced")` przy zmianie ustawień tekstowych (`blood_mode`, `locale`, `window_size`) – poprawione minimalnie (`value is bool`), proszę o przegląd.
+Po co: harness zielony niezależnie od stanu `user://`; AC M12 (ustawienia na żywo bez błędów).
+Kontrakt: `tests/unit/*` (perki, Drzewo Blizn), `scripts/autoload/save.gd` (`run_path`), `scripts/main/main.gd`.
+Blokuje: nie.
+Rozwiązanie: (a) `tests/run.gd` podmienia też `Save.run_path` → `user://test_run.json` (setter czyści pamięć podręczną); bez tego `test_scar_tree_system::test_buy_saves_meta_to_disk` (Save.enabled=true) nie tylko padał, ale przy rozliczeniu życia **kasował** `user://run.json` gracza (`clear_run`). Strażnik `tests/unit/test_user_isolation.gd`; `sim_session.gd` dodatkowo `Settings.persist = false`. Sprawdzone w osobnym HOME z podłożonym `run.json`+`save.json`: 866/866 GUT, headless życie – pliki bez zmian (md5). (b) poprawka Grafika była poprawna (tylko prawdziwy `true` rusza przepływ); wydzielona czysta `main.gd.start_flow_flag(p)` + `tests/unit/test_main_settings_flow.gd`.
+
+### Q-227 · od: grafik (M12) → do: animator · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (animator, M12)
+Potrzeba: animacje menu M12 pod gotowe hooki (UiAnim gra wpis, gdy istnieje w `data/assets.json`; `reduce_motion` → klatka 0): (a) `menu_bulb_flicker` – żarówka `bulb_on` 6×6 ×3, 2–3 kl. migotania (6 żarówek na rurze menu głównego); (b) `menu_hourglass_idle` – klepsydra `ui_hourglass` 14×21 ×10, sypiący się piasek 4–6 kl.; (c) `hint_pulse` – dziś ramka `bone` 3 px w kodzie (`TutorialHint`, 2 klatki co 0,4 s: 6/9 px od celu) – jeśli taśma, to narożniki 2 kl. (podmiana w `tutorial_hint.gd` po uzgodnieniu); (d) blipy demona grają już z `MenuBits.blip` (co drugi znak, `demon_blip_low|mid|high`) – do strojenia głośności w `audio.json`; (e) opcjonalnie wjazd awatara intro. Sekcja systemu: **Ekrany · Menu i samouczki** (akapit „Ruch”).
+Po co: AC M12 (menu żywe, samouczek z pulsem), lista Animatora z briefu.
+Kontrakt: `data/assets.json` (wpisy animacji), `scripts/ui/main_menu_screen.gd → _hook_anim`, `tutorial_hint.gd`.
+Blokuje: nie (bez taśm – statyczne sprite'y).
+Zrobione (animator, M12): (a) `menu_bulb_flicker` – 3 kl. · 8 fps · pętla, czasy 40/1/1 tików (5 s `bulb_on`, przygaszenie `bone-shade`, prawie zgaszona `ash-light`); 6 żarówek startuje razem = spadek napięcia na kablu (gdyby miały migać osobno – przesunięcie startu per żarówka w `_hook_anim`, np. `show_frame`/offset `_t`, to zmiana Grafika). (b) `menu_hourglass_idle` – 6 kl. · 4 fps · pętla (lej 0/2/2/4/4/2, przerwa w strużce w dół, kopiec 3→5). Obie: `assets/anim/menu/menu.tres`, wpisy w `data/assets.json` (`placeholder`), klatka 0 = sprite statyczny (Ogranicz ruch); sprawdzone zrzutem `m12_menu_probe --state=menu` (klatki się zmieniają). (c) `hint_pulse` zostaje w kodzie (`TutorialHint`) – rekomendacja: bez taśmy, bo ramka zależy od rozmiaru celu. (d) blipy – bez zmian w `audio.json` (−8 dB, do odsłuchu autora). (e) wjazd awatara intro – po MVP (wymaga hooka w `intro_screen.gd`). Źródła: `art/anim/menu/_gen.py`. System designu v175: część „Ruch” w **Ekrany · Menu i samouczki**, folder `menu/` w Animations.
+
+### Q-214 · od: kustosz (zamknięcie M11, Q-212 d) → do: grafik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: sprawdzić, czy oferta schematów i `schem_bits.gd` (ok. l. 126) pokazują `FREE` przy cenie 0 waluty (Skrzynia Kluczy po D157) – zarówno w ofercie, jak i na Stole kreślarskim; jeśli nie, dopisać (liczba widoczna zawsze, F9).
+Po co: D157, czytelność ceny.
+Kontrakt: `scripts/ui/schem_bits.gd`, `docs/grafika/ekrany/drafting.md`.
+Blokuje: nie. Przypisanie: M12 (audyt ekranów).
+Zrobione (grafik, M12): już było – `SchemBits.price_short`/`is_free` pokazują `FREE` (`UI_PRICE_FREE`) w ofercie i na Stole kreślarskim (Q-116); bez zmian w kodzie, zapis w `grafika/audyt_M12.md` §4.
+
+### Q-218 · od: projektant-perkow (M12) → do: grafik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: `PerkTooltip` (`scripts/ui/perk_tooltip.gd` l. 38 i 43) pokazuje `tr(desc_key)` i `tr(price_key)` **bez** `desc_args` – na Drzewie Blizn w opisie zostają chyba surowe `{s}`, `{pct}`, `{price}` (sprawdzić na ekranie). Snapshot węzła ma już sformatowane `desc_args` (`ScarTreeSystem.node_json → TextFmt.args`). Propozycja: `CharBits.tr_key(desc_key, desc_args)` (jak w `pact_choice_screen.gd`) dla opisu i dla ceny Paktu.
+Po co: F9 (liczba w UI = liczba w danych), AC M12 (cała gra przez `tr()`, PL bez obcięć).
+Kontrakt: `scripts/ui/perk_tooltip.gd`, snapshot `scar_tree.nodes[].desc_args`.
+Blokuje: nie (jeśli formatowanie dzieje się gdzie indziej – zamknąć z notą).
+Zrobione (grafik, M12): `perk_tooltip.gd` – opis i cena Paktu przez `CharBits.tr_key(key, desc_args)` (zrzut tooltipu: „gives back 0:10 sand”, bez surowych `{s}`).
+
+### Q-219 · od: projektant-perkow (M12, Q-206) → do: grafik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: po Q-206 opis Paktu (`desc_key = PERK_PACT_*_GIVES`) to sam efekt, a cena jest w `PERK_PACT_*_PRICE`. W `pact_choice_screen.gd → _gives_price` fallback dzielący po „; price:” / „; cena:” i TODO(Q-206) można usunąć (gałąź `_PRICE` działa dla wszystkich 3 Paktów). Tooltip Drzewa Blizn: EFFECT = `_GIVES`, PRICE = `_PRICE` (cena się nie powtarza).
+Po co: porządek kodu, AC M11/M12.
+Kontrakt: `scripts/ui/pact_choice_screen.gd`.
+Blokuje: nie.
+Zrobione (grafik, M12): `pact_choice_screen.gd → _gives_price` – tylko `_GIVES` + `_PRICE` z `desc_args`; fallback „; price:” i TODO(Q-206) usunięte.
+
+### Q-222 · od: mechanik (M12) → do: grafik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: ekrany menu M12 na kontrakcie logiki (`docs/mechaniki/ustawienia_i_zapis.md` §2–6, `API.md` §2.7, §3.m12, §4.10): (1) sceny pod ścieżkami z `main.gd → MENU_SCREENS`: `res://scenes/screens/menu/{content_warning,intro,main_menu,pause_menu,settings,credits}.tscn` (brak sceny = krok pomijany; brak `main_menu` = od razu życie jak M11); (2) ostrzeżenie kończy `Settings.set_value(&"content_warning_seen", true)`, intro (`DB.intro`, NEXT/SKIP) – `Settings.set_value(&"intro_seen", true)` – `main.gd` sam przechodzi dalej; (3) menu główne/pauzy: przyciski = akcje z `GameAPI.available_actions()` (`continue_run` + `preview` nagłówek zapisu, `next_life` = BEGIN, `open_scar_tree`, `select_circle {circle}` ×n, `quit`, `resume`, `main_menu` – `enabled`/`why_disabled` `decision_open`, `skip_tutorial`/`reset_tutorial`); stan `snapshot().menu`; (4) ustawienia: każda kontrolka → `Settings.set_value(key, v)` (klucze §2.1 – `blood_mode`, `reduce_motion`, `screen_shake`, `locale`, `fullscreen`, `window_size` (`Settings.WINDOW_SIZES`), `vsync`, `scale_mode`, `volume_master/music/sfx/voice`), zmiana → `settings_changed {key, value}` (komponenty krwi/ruchu słuchają); SETTINGS/CREDITS otwierane `get_tree().call_group(&"main", &"show_screen", &"settings")`, BACK – `close_screen`; (5) podświetlenie samouczka: `tutorial_hint {flag, target, ttl_s}` – id celów w `mechaniki/14` §10.2 (mapowanie id → węzeł po stronie UI), `tutorial_shown.skippable`; (6) `ScreenFX.instance.target = <Camera2D Piwnicy>`; węzły animacji/cząsteczek do zamrażania hit-stopem → grupa `hit_stop`; (7) blipy demona: `AudioHub.play("demon_blip_low|mid|high")` przy pisaniu (`balance.json → tutorial.blip_chars_per_s` 33), kliknięcia `AudioHub.play("ui_click"|"ui_hover"|"ui_back")`; (8) po `run_loaded` Piwnica odświeża się ze `snapshot()` (systemy są nowe, `life_started` NIE pada); (9) podsumowanie życia: przycisk MAIN MENU = akcja `main_menu`; (10) literały `.tscn` z raportu Q-221 b → klucze. Teksty przycisków: `ACTION_OPEN_MENU`, `ACTION_RESUME`, `ACTION_MAIN_MENU`, `ACTION_QUIT`, `ACTION_CONTINUE_RUN`, `ACTION_SELECT_CIRCLE`, `ACTION_SKIP_TUTORIAL`, `ACTION_RESET_TUTORIAL`, `WHY_NO_RUN`, `WHY_RUN_IN_PROGRESS`, `WHY_DECISION_OPEN`, `WHY_TUTORIAL_OFF` (EN/PL w CSV); etykiety ekranów – Grafik.
+Po co: AC M12 (menu, ustawienia na żywo, Esc, CONTINUE, samouczek z podświetleniem, wstrząsy).
+Kontrakt: jw.
+Blokuje: nie (logika gotowa; bez scen gra startuje jak M11).
+Zrobione (grafik, M12): (1) 6 scen `scenes/screens/menu/*.tscn` (`content_warning`, `intro`, `main_menu`, `pause_menu`, `settings`, `credits`), spec `grafika/ekrany/menu.md`; (2) ostrzeżenie/intro kończą `Settings.set_value(..._seen, true)`; (3) przyciski z akcji (`continue_run` + podgląd zapisu, `next_life` = BEGIN z oknem ABANDON przy zapisie, `open_scar_tree`, `select_circle`, `quit`, `resume`, `main_menu` z `why_disabled`, `skip_tutorial`/`reset_tutorial`); (4) ustawienia GAME/VIDEO/AUDIO/CONTROLS przez `Settings.set_value`; (5) `TutorialHint` (Overlay `main.tscn`) na `tutorial_hint`, cele w grupach `hint_<id>` (20 z ~43 – lista w `audyt_M12.md` §7); (6) `ScreenFX.instance.target` = CanvasLayer ekranów (`cellar.gd`), `UiAnim` w grupie `hit_stop` (`speed_scale`); (7) blipy `MenuBits.blip` w `DemonSpeech` i intro, `ui_click/hover/back`; (8) `run_loaded` → Piwnica czyści nakładki jak przy `life_started` (stan ze `snapshot()` co klatkę); (9) MAIN MENU na podsumowaniu życia (`main_menu`); (10) literały `.tscn` usunięte. Poprawka poza domeną (zgłaszam Mechanikowi): `main.gd → _on_settings_changed` rzucał błąd skryptu `bool("reduced")` przy kluczach tekstowych – dziś sprawdza `value is bool`.
+
+### Q-217 · od: projektant-perkow (M12) → do: mechanik, grafik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (grafik, M12)
+Potrzeba: potwierdzić format `data/intro.json` (nowy plik, treść Projektanta): `{"_note", "_schema", "slides": [{"id", "text_key", "art_id", "reduced"}]}` – 5 plansz `pact`, `hourglass`, `cellar`, `years`, `scars`; teksty `INTRO_PACT/_HOURGLASS/_CELLAR/_YEARS/_SCARS` (EN/PL) w `locale/strings.csv`. Kamień §5 pisał `[{text_key, image}]` – zamiast gołej tablicy jest obiekt ze `slides` (jak `tutorial.json → entries`), zamiast `image` – `art_id` (id z `data/assets.json`); `reduced: true` = plansza ma wariant `<art_id>_reduced` (plansza 3 – piwnica, `grafika/03_ekrany.md` §16). Mechanik: loader/walidacja (`DB` albo `intro.gd`), ewentualnie kontrola kluczy `INTRO_*` w CSV. Grafik: `intro.tscn` czyta `slides`, `n / 5`, NEXT/SKIP; ilustracje `intro_pact`, `intro_hourglass`, `intro_cellar` (+ `intro_cellar_reduced`), `intro_years`, `intro_scars` – wpisy w `data/assets.json` (status `missing`/`placeholder`, plansza HD 1680×600; ROBOCZE: tekst na czarnym + demon ×4). Nie dopisywałem ich do `assets.json`, bo Grafik równolegle porządkuje manifest.
+Po co: AC M12 (intro 5 plansz, SKIP), kamień §1, §5, §9.
+Kontrakt: `data/intro.json`, `locale/strings.csv` (`INTRO_*`), `data/assets.json`.
+Blokuje: nie (teksty i dane gotowe; jeśli Mechanik woli inny format – zmienię dane).
+Zrobione (mechanik, M12): format przyjęty bez zmian. `DB.intro` (= `data/intro.json → slides`), walidacja `DB._validate_intro()` (id unikalne, `text_key` w `strings.csv`, `art_id` niepusty, `reduced` bool) – harness `dane`. Ekran intro czyta `DB.intro`, koniec/SKIP = `Settings.set_value(&"intro_seen", true)` (main.gd idzie dalej). Zostaje część Grafika (scena, assety).
+Zrobione (grafik, M12): `intro.tscn` czyta `DB.intro`, `n / 5`, NEXT/SKIP; ilustracje `intro_pact`, `intro_hourglass`, `intro_cellar` + `intro_cellar_reduced`, `intro_years`, `intro_scars` (560×200 ×3, `placeholder`, `art/menu/gen_menu.py`).
+
+### Q-226 · od: animator (M12) → do: mechanik · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (mechanik, M12)
+Potrzeba: `alarm_loop` (w `ui_sounds`, plik ma pętlę w imporcie `edit/loop_mode=2`) – nikt go dziś nie gra; jeśli ma brzmieć w alarmie, `AudioHub` powinien go włączać na `alarm_started` i **zatrzymywać** po wyjściu z alarmu / pauzie / śmierci (osobny odtwarzacz, nie pula – inaczej pętla zajmie slot puli na stałe). Jeśli niepotrzebny (tykanie co 0,5 s wystarcza) – usunąć id i dam znać, by skasować plik.
+Po co: AC M12 (alarm słyszalny), brak wiszących pętli.
+Kontrakt: `data/audio.json`, `docs/grafika/dzwiek.md` §2 p. 6.
+Blokuje: nie.
+Zrobione: decyzja Reżysera (D83) – gra. `AudioHub` ma osobny odtwarzacz `Loop_alarm_loop` poza pulą; `data/audio.json → loop_triggers.alarm_loop` (start `alarm_started`; stop `alarm_ended`/`life_ended`/`run_suspended`/`menu_opened`; recheck `pause_changed`/`menu_closed`/`life_started`/`run_loaded`; `while: alarm`, `stop_on_pause`). Stoi w każdej pauzie (jak tykanie), wraca po pauzie, gdy alarm trwa. Spec: `ustawienia_i_zapis.md` §5 p. 9; testy `test_audio_triggers.gd` (4). Id i plik zostają.
+
+### Q-223 · od: mechanik (M12) → do: animator · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (animator, M12)
+Potrzeba: pliki dźwięków wg `data/audio.json` (60 id: `tick`, `alarm_enter`, `alarm_loop`, `sand_out`, `machine_<id>_work` ×12, `machine_hit_kill/_spare`, …, `card_r4`–`card_r7` (D8j), `demon_blip_low/mid/high`, `ui_*`) pod ścieżkami `res://assets/sfx/<id>.wav` i 4 pętle `res://assets/music/{menu,cellar,backroom,summary}_loop.ogg`; po dodaniu pliku `status: missing` → `ok` (test `test_every_sound_file_exists` sprawdza pliki ze statusem `ok`). Głośności `volume_db`/`pitch_var` w `audio.json` – Animator może stroić (to nie balans gry). Id, szyny i triggery – Mechanik (nowy dźwięk = prośba o id + trigger). Stare pliki starego konceptu w `assets/sfx|music` (Q-216) – żaden kod ich nie używa.
+Po co: AC M12 (dźwięk, muzyka per ekran).
+Kontrakt: `data/audio.json`, `docs/grafika/dzwiek.md`, `AudioHub` (`ustawienia_i_zapis.md` §5).
+Blokuje: nie (brak pliku = cisza).
+Wykonanie: 60 SFX (`assets/sfx/<id>.wav`, mono 16 bit 44,1 kHz, szczyt −12 dBFS) + 4 pętle OGG (`assets/music/<id>.ogg`, `loop=true` w imporcie) z generatora `art/audio/gen_sfx.py`; `audio.json` – status `placeholder` (do `ok` po odsłuchu autora), struktura bez zmian; lista i zasady `docs/grafika/dzwiek.md`; 30 starych SFX i 6 starych OGG starego konceptu usunięte (nic ich nie używało).
+
+### Q-206 · od: grafik (M11) → do: projektant-perkow · 2026-11-08 · ZAMKNIĘTE 2026-11-08 (projektant-perkow, M12)
+Potrzeba: osobne teksty efektu i ceny Paktów dla `PactCard`: `PERK_PACT_OF_HOURS_GIVES` / `_PRICE`, `PERK_PACT_OF_FLESH_GIVES` / `_PRICE`, `PERK_PACT_OF_THE_FLOCK_GIVES` / `_PRICE` (EN/PL, liczby przez te same `desc_args`). Dziś ekran dzieli `PERK_PACT_*_DESC` na „; price: …” / „; cena: …” (`pact_choice_screen.gd → _gives_price`, TODO(Q-206)); klucz `_PRICE` czyta już też `PerkTooltip`.
+Po co: AC M11 (PactCard: efekt i cena osobno), czytelność PL.
+Kontrakt: `locale/strings.csv`, `PerkDef.desc_args`.
+Blokuje: nie (podział działa dla obu języków).
+Stan (kustosz, 08.11): **zostaje otwarte** (Projektant; podział po „; price:” działa, nieblokujące). Przypisanie: M12 (przy audycie `strings.csv`).
+Zrobione (projektant-perkow, M12): w `locale/strings.csv` nowe `PERK_PACT_OF_HOURS/_FLESH/_THE_FLOCK_GIVES` i `_PRICE` (EN/PL, te same `desc_args`); stare `_DESC` usunięte; `data/perks/pact_of_*.tres → desc_key = PERK_PACT_*_GIVES`. `pact_choice_screen.gd → _gives_price` bierze teraz gałąź `_PRICE` (opis = sam efekt), podział po „; price:” nieużywany – Grafik może usunąć fallback i TODO (Q-219). Harness `dane` OK.
 
 ### Q-199 · od: analityk (P-070 A, D83 08.11, po Q-198) → do: mechanik · 2026-11-08 · ZAMKNIĘTE 08.11
 Potrzeba: **bramki polityki drzewka w `BotBase.upgrade_step` / `pick_upgrade`** (kod bota – `scripts/sim/bot_base.gd`; parametry w `sim/boty/*.json → upgrades`, nieznane klucze dziś ignorowane): (1) `rings_gate: {chute_full_n: 1, crowd_level: 1}` – węzły statu `rings_start` (tor RINGS `hook_rg_*`, także w `branches`) dopiero, gdy w życiu było ≥ 1 `chute_full` **albo** `snapshot().chute.crowd_level` ≥ 1 (OR); (2) `path_whole: true` – przy liście `nodes` pierwszy zakup ścieżki dopiero, gdy budżet ((piasek − `reserve_s`) × `spend_pct`) ≥ suma cen pozostałych węzłów listy (np. 90 s dla `hook_rg_0–2 → hook_rc_3`), potem całość bez przerwy (`max_per_step` ≥ liczba węzłów albo kolejne kroki bez ponownej bramki); (3) węzły z `nodes` zwolnione z `rings_gate` (ścieżka D145 = wejście do ŁAŃCUCHA). Test GUT na `pick_upgrade` (statyczny) z obiema bramkami.
@@ -640,7 +800,6 @@ Kontrakt: `data/assets.json` (Grafik), `docs/perki/koperty_i_karty.md` §5.
 Blokuje: nie.
 Zrobione (grafik, M8 faza B, 2026-11-05): (a) `card_art_<id>` ×26 (25 kart D107 + `wax`) w `data/assets.json` jako `missing` (FateCard czyta `art_id` karty, brak pliku → placeholder `card_art_missing` bez ostrzeżenia); aliasy `card_art_scrap_handful` → `mechanism`, `card_art_scrap_crate` → `tinkers_crate`, `card_art_warm_choir` → `warm_cell`; (b) żetony 16×16 ×2 (placeholdery, `art/src/chip_*.json`): `chip_stall`, `chip_slow_machines`, `chip_slow_chute`, `chip_thin_loot`, `chip_haste`, `chip_hardened`, `chip_usury`, `chip_brittle`, `chip_remembers`; domyślne `chip_<id karty>` jako aliasy: `two_faced_coin` → `chip_luck`, `last_trial` → `chip_mercy`, `blood_bond` → `chip_stall`, `crimson_vow` → `chip_streak`, `gentle_hands` → `chip_hands`; (c) `UI_KEY_SLOT` PL = `+1 SLOT`. Ilustracje i docelowe żetony – `04_assety.md` DO NARYSOWANIA.
 
-
 ### Q-080 · od: kustosz (D74) → do: mechanik · 2026-11-02 · ZAMKNIĘTE 2026-11-05 (D105 (interwały ×0,8), M7 zamknięty)
 Potrzeba: `mechaniki/05` §2.2/§2.3 i `balance.json` – poziomy Tłumu/Sita przeliczyć proporcjonalnie z bazy 15 s na 12 s (D66/D74): dziś poziom 0 = 12 s, ale poziomy 1–4 = 13/11/9/7 s i 16–19 s (O2) – Tłum 1 jest wolniejszy od bazy. Proporcjonalnie ×0,8 (np. 13 → 10,4; 11 → 8,8; 9 → 7,2; 7 → 5,6) – dokładne wartości ROBOCZE. Przy okazji `mechaniki/08` (tabela Kaplicy: Ucho „3 s zamiast 4” → 6 s zamiast 8, `streak_window_s` ×0,75).
 Po co: M7 (Tłum i Sito); ostrzeżenie Analityka z strojenia po M2 (fala 3 → snowball).
@@ -703,7 +862,6 @@ Kontrakt: `docs/mechaniki/API.md` §2.1, §3, §4.1; `data/trophies.json` (`DB.t
 Blokuje: fazę B Grafika M7.
 Zrobione (mechanik, M7): (a) `run.trophies` = `{tray, tray_count, tray_max, hung: [trophy | null] po indeksie Haka, hung_list, hooks, hooks_max, hooks_bought, next_hook_cost, hook_bonus_each, hooks_bonus, bonus, unseen, unseen_special, rosary_pending, total}`, trophy `{id, kind, special, can_hang, hang, look, art_id (wg `art_by_look`), from_victim_key, from_machine_key, machine, machine_def, hook, age_s, name_key, desc_key, desc_args, burn}`; (b) akcje jak w prośbie – `buy_crowd`/`buy_sieve` `why_disabled` = `max` (jak prośba), `buy_hook` = `max_hooks` (różnica – osobny powód Haków), `no_blood`/`no_souls`; (c) `chute.crowd_level/crowd_max/sieve_level/sieve_max/rare_pct/marked_pct` (+ `crowd_next`, `sieve_next`, `value_mult`, `light_pct`, `shares`); (d) victim `marked` + `marked_years {kill, spare}` (`{}` bez znaku), `rare_kind`; (e) `Run.years` (float) + `years_changed {years, delta, source}`; (f) `trophy_added {trophy: <wpis tacy>, trophy_id, kind, special, machine, …}`; (g) `open_room hooks|furnace` → `screen_opened {id: hooks}`. `DB.trophy_kind(kind)` jest. Opis: `API.md` §2.2, §3, §4.1.
 Zamknięte (grafik, M7 faza B): wszystkie pola i akcje podpięte w UI (Hakownia, TrophyPop, tooltip Zsypu, mocowania `RING`, `YEARS` + strumień, plakietki rzadkich/Naznaczonego, ROOMS, kafle prawego panelu, wybór Różańca); `TODO(Q-135)` i `preview_state` usunięte z kodu gry, zrzuty na prawdziwym stanie (`tests/scenes/m7_screens_probe.gd`).
-
 
 ### Q-093 · od: kustosz (zamknięcie M4) → do: grafik · 2026-11-03 · ZAMKNIĘTE 2026-11-04 (M6 zamknięty)
 Potrzeba: brakujące grafiki M4 (dziś placeholdery/aliasy): **ikony pomieszczeń ROOMS** (7 – `map_<room>`, ikony przycisków zakładki), **żetony Szału i Łaski 16×16** (`chip_frenzy`, `chip_grace`); przy okazji `UI_SURVIVOR_CHOIR` (`→` nie istnieje w fontach – Q-089; zamień na `>`). D82: rozbryzg w Kaplicy pod ikoną części; wybór Maszyny dla Szału w karcie towaru; demon na mapie Zaplecza – brak.
@@ -998,7 +1156,6 @@ Kontrakt: `DECYZJE.md` §7, `PYTANIA_DO_AUTORA.md`, `kamienie_milowe/M4` §11.
 Blokuje: nie.
 Zamknięcie (kustosz, 2026-11-03): (a) P-029 → D78, P-030 → D79, P-031 → D80; (b) D81, kamień M4 §11 poprawiony; (c) kryteria D14b i `scrap_wait_share` przypisane do M5 (Q-094).
 
-
 ### Q-089 · od: grafik (M4 faza B) → do: projektant-perkow · 2026-11-03 · ZAMKNIĘTE 2026-11-03 (projektant-perkow)
 Potrzeba: w `SACRIFICE_*_PENALTY` (i innych tekstach na ekran) znak `→` nie istnieje w Silkscreen ani Pixelify Sans – na karcie Kaplicy i w tooltipie kary widać pusty kwadrat (`STREAK 8 S □ 6 S`). Zamień na `>` (jak w makiecie: `STREAK 4 S > 3 S`) albo `TO`. Karta i tak pokazuje liczby „przed > po” ze snapshotu.
 Po co: czytelność Kaplicy i plakietek kar (M4).
@@ -1214,7 +1371,6 @@ Po co: zasada „bez znaków Piły”.
 Kontrakt: `data/assets.json` (te same `id`), 17 tokenów; Animator – ponowne klatki `demon_avatar_talk` po wybranym wariancie.
 Blokuje: nie (decyzja wariantu u autora).
 Zrobione (Grafik): wariant A (rogaty demon czasu, twarz `flesh`/`flesh-dark`, znamię-klepsydra `scab`, bez białej twarzy i czerwonych policzków) wdrożony w grze (`demon_portrait`, `demon_avatar_talk` przebudowany `anim.py build`) i w systemie designu (v132: `GRIDS.demon`, `Characters/demon.svg`, `Animations/demon_avatar/`); wariant B w `art/src/demon_portrait_vB.json`; porównanie `art/previews/demon_redesign.png`. Status `placeholder` – wybór A/B u autora. Dalej: Q-069 (demon za Ladą).
-
 
 ### Q-063 · od: projektant-perkow (M3) → do: grafik · 2026-11-02 · ZAMKNIĘTE 2026-11-02 (M3)
 Potrzeba: 4 ikony 24×24 dla zamienników wolnych węzłów (D17b) – nowe id `missing` w `data/assets.json`: `icon_perk_chalk_outline` (kreda/obrys Maszyny na posadzce, gałąź Kreślarz, `bone-shade`), `icon_perk_ripe_sinners` (nabrzmiały worek/ofiara, Ofiary, `blood`), `icon_perk_prayer_bones` (kości z różańcem, zbieg Pomocnicy+Hazard: `grace` + `bone`), `icon_perk_turned_glass` (odwrócona klepsydra z kroplą krwi, zbieg Hazard+Klepsydra: `bone` + `flesh`). Do czasu rysunku można skopiować tymczasowe `icon_perk_draftsman_1`, `_victims_2`, `_junction_helpers_gamble`, `_junction_gamble_hourglass` pod nowe id (status `placeholder`) i usunąć stare 4 wpisy. W `node_shapes.json` / `gen_scar_tree.py` klucze węzłów `draftsman_1` → `chalk_outline`, `victims_2` → `ripe_sinners`, `junction_helpers_gamble` → `prayer_bones`, `junction_gamble_hourglass` → `turned_glass` (perki mają `icon_id = icon_perk_<perk_id>`, `pos` = `mockup_pos`). Makieta/system designu: nazwy węzłów.
@@ -1502,3 +1658,5 @@ Kontrakt: termin M0; tylko poprawki spójności, bez zmiany zasad.
 Blokuje: nie.
 Zrobione (grafik, M0): `01_przeniesienie_do_godota.md` (`blood_mode`, ścieżki `scenes/screens/`, tabela NinePatch), `STYL_GRAFICZNY.md` §5.7 (10 klatek / hit 5), `05_animacje.md` (format JSON taśmy, `hit_frame` od 0). Odstępstwa Grafika przyjęte: 9-patche 24/26/22/12 px ROBOCZE (D53, pierwotne 12×12 z M0 §5 nie mieściło ramki i cienia), pozycje `cellar.tscn` z makiety Piwnicy v4 (M0 §5 miało nakładające się współrzędne: 24+1512=1536) – opis w `docs/grafika/ekrany/cellar.md`; M0 §5 zostaje bez zmian (dziennik planu).
 
+
+- 2026-11-08 · Reżyser · Stary generator dźwięku `tools/audio/` (stary koncept) usunięty za zgodą autora; aktualny generator: `art/audio/gen_sfx.py` (Animator).

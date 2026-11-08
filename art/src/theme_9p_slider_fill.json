@@ -1,0 +1,38 @@
+{
+ "id": "theme_9p_slider_fill",
+ "out": "assets/theme/9p_slider_fill.png",
+ "note": "Wypełnienie HSlider: bone-shade (celowo nie piasek), krawędzie ink 3 (ROBOCZE, D53)",
+ "legend": {
+  ".": null,
+  "b": "bone-shade",
+  "K": "ink"
+ },
+ "frames": [
+  [
+   "KKKK",
+   "KKKK",
+   "KKKK",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "bbbb",
+   "KKKK",
+   "KKKK",
+   "KKKK"
+  ]
+ ]
+}

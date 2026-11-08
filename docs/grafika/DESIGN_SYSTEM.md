@@ -14,7 +14,7 @@ Do systemu trafiają grafiki, komponenty i makiety – **ustalenia mechaniczne n
 
 ## Kategorie systemu (stan indeksu 29.10.2026)
 
-Grupy podglądów / assetów w `project/design-system.json`: `Resources`, `Characters`, `Backgrounds`, `Gore`, `Cards`, `Rooms`, `Counter`, `Backroom`, `Machine`, `Years` (od v161, M9: ikony Kajdan, Niepokoju, Kręgu, zrzuty ekranów M9), `Animations`. Fundamenty (tokeny, typografia, krawędzie, cienie) żyją w `project/tokens.json`; komponenty i ekrany w `components/`.
+Grupy podglądów / assetów w `project/design-system.json`: `Resources`, `Characters`, `Backgrounds`, `Gore`, `Cards`, `Rooms`, `Counter`, `Backroom`, `Machine`, `Years` (od v161, M9: ikony Kajdan, Niepokoju, Kręgu, zrzuty ekranów M9), `Menu` (M12: logo robocze, tło menu, plansze intro, zrzuty ekranów menu), `Animations`. Fundamenty (tokeny, typografia, krawędzie, cienie) żyją w `project/tokens.json`; komponenty i ekrany w `components/`.
 
 ## Mapa: gra → system designu
 
@@ -31,7 +31,7 @@ Pole `category` w `data/assets.json` przyjmuje wartości z pierwszej kolumny; `t
 | Lada | `assets/sprites/counter/` | `Counter` | `ScreenDemonCounter` |
 | Koperty i karty | `assets/sprites/cards/` (atlasy + `atlas.json`, żetony `chip_*`), `art/cards/`, `shaders/demonic_holo.gdshader` | `Cards` | `FateCard`, `HandSlot`, `Envelope`, `EnvelopeRow`, `EffectChip` |
 | Drzewka | ikony perków i premii (`assets/sprites/scar_tree/`, generator `art/scar_tree/`) | `Machine` (rendery) | `ScreenScarTree`, `ScreenUpgradeTree`, `ScreenSchematics` |
-| Ekrany | `scenes/cellar/`, `scenes/screens/`, `scenes/main/` | zrzuty | `components/Screen<Nazwa>/preview.html` |
+| Ekrany | `scenes/cellar/`, `scenes/screens/`, `scenes/main/`, `assets/sprites/menu/` (M12, `art/menu/gen_menu.py`) | zrzuty, `Menu` | `components/Screen<Nazwa>/preview.html`, sekcje `01-*-Ekrany-*.md` |
 | Interfejs – Lata i Kajdany (M9) | `assets/sprites/ui/shackles/`, `art/shackles/gen_m9.py` | `Years` | `YearsBar`, `ShackleCard`, ikony Kajdan |
 | Animacje (Animator) | `art/anim/`, `assets/anim/` | `Animations` | sekcje tematyczne (D42) |
 
@@ -53,6 +53,7 @@ Poza synchronizacją: `tests/scenes/`, `scenes/game/` (sceny testowe), `data/ass
 | Wybór Kajdan, Lata w HUD, Scena Demona, koniec gry, dział Lat na Ladzie | `views/ScreenShackles.html`, `views/ScreenDemonScene.html`, `views/ScreenGameEnd.html` (v161 faza A; **v163 – zrzuty z gry na prawdziwym stanie**, `Years/screens/m9b-*`), komponenty `ShackleCard`, `YearsBar`, `LastChanceButton` (ARMED) | HD, zaprojektowane w M9 (D83) | **tak (M9 faza B)** – `scenes/screens/shackles/shackle_pick.tscn`, `demon_scene/`, `game_end/`, `scenes/ui/hud/years_bar.tscn`; router `cellar.gd`; specyfikacje `ekrany/shackles.md`, `demon_scene.md`, `game_end.md`, `counter.md` §M9 |
 | Drzewko Maszyny (THE MACHINE) | `views/ScreenUpgradeTree.html` (v164: render v2 + zrzuty z gry `Machine/screens/m10-*`), sekcja **Ekrany · Perki w grze** (akapit „W grze (M10)”), komponenty `GearNode`, `NodeCard` (Drzewka) | HD v2 render, w grze M10 | **tak (M10)** – `scenes/screens/upgrade_tree/upgrade_tree.tscn`, `gear_node.tscn`, `node_card.tscn`, `shaders/sand_flow.gdshader`, `mono_locked.gdshader`; przycisk `THE MACHINE · M` w `right_panel.gd`; spec `ekrany/upgrade_tree.md` |
 | Wybór postaci, plansza odblokowania, wybór Paktu | `views/ScreenCharacterSelect.html`, `views/ScreenCharacterUnlock.html`, `views/ScreenPactChoice.html`; sekcje **Ekrany · Postacie** i **Ekrany · Wybór Paktu** (akapit „W grze (M11)”, zrzuty `Characters/screens/m11-*`); komponenty Postacie (`CharacterSidePanel`, `CharacterMod`, `UnlockGoal`, `UnlockBanner`, `SelectArrow`, `CharacterThumbs`) | HD koncept, w grze M11 (szkice postaci) | **tak (M11)** – `scenes/screens/character_select/`, `character_unlock/`, `pact_choice/`, `scenes/ui/components/boon_card.tscn`, `unlock_goal_row.tscn`, `pact_card.tscn`; specyfikacje `ekrany/character_select.md`, `character_unlock.md`, `pact_choice.md` |
+| Menu główne, ustawienia, intro, pauza, ostrzeżenie, credits, podświetlenie samouczka | sekcja **Ekrany · Menu i samouczki** (`01-7-Ekrany-Menu.md`, HD od M12: zrzuty z gry `Menu/screens/m12-*`, grafiki `Menu/` – logo robocze, tło menu, 6 plansz intro) | HD w grze M12 (placeholdery) | **tak (M12)** – `scenes/screens/menu/*.tscn`, `scripts/ui/{main_menu,pause_menu,settings,content_warning,intro,credits}_screen.gd`, `menu_bits.gd`, `tutorial_hint.gd` (Overlay w `main.tscn`); spec `ekrany/menu.md`; audyt `audyt_M12.md` |
 | Pozostałe ekrany | `makiety_html/Screen*.html` | wg `03_ekrany.md` | nie |
 
 ## Rozjazdy gra → system (D56) – M1, 31.10.2026
@@ -182,3 +183,7 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-08 | M11: pact_seal_<id>_stamp_reduced x3; v172 (10 plików) | animator |
 | 2026-11-08 | bez zmian w systemie: wpisy animacji Animatora w manifeście (M11 unlock_enter/_reduced – synchronizuje Animator w sekcji Postacie) (1 plików) | grafik |
 | 2026-11-08 | M11 Q-212: icon_bane_clockmaker (kaptur Kata nad 3 kroplami) + _reduced (żetony); Characters + README CharacterMod; v173 (5 plików) | grafik |
+| 2026-11-08 | M12: system v174 – sekcja Ekrany · Menu i samouczki w HD (ostrzeżenie, intro, menu główne + ABANDON, ustawienia z OptionButton/HSlider/CheckBox, pauza, podświetlenie samouczka; 14 zrzutów z gry EN/PL, krew pełna/ograniczona); nowa grupa Menu (logo robocze, tło menu, 6 plansz intro); Theme M12; literały .tscn usunięte bez zmiany wyglądu (45 plików) | grafik |
+| 2026-11-08 | M12: menu/ (menu_bulb_flicker, menu_hourglass_idle) w Animations + część Ruch w Ekrany · Menu; grupa Sound (README z dzwiek.md, 24 próbki WebM); v175 (5 plików) | animator |
+| 2026-11-08 | Fundamenty: font BT Silkscreen PL (Silkscreen + glify PL, Q-004) – tokens.json type (hd-label-pl, fonts/BTSilkscreenPL.ttf + OFL), silkscreen*.tres; manifest: wpisy menu_* (Animator) (v176) (7 plików) | grafik |
+| 2026-11-08 | bez zmian w systemie: cień Label/LabelTimer i ramka PanelField ink→void (uwaga Recenzenta M12), różnica niewidoczna w artefakcie (1 plików) | grafik |

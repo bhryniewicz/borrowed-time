@@ -5,6 +5,10 @@
 # ekrany life_summary → (scar_tree) i akcje buy_perk, reset_tree, open/close_scar_tree, begin_life.
 # M11 (postacie, Pakt od Kregu V): po rozliczeniu [character_unlock × n] (continue_unlock / play_as) →
 # life_summary → (scar_tree) → next_life → [pact_choice] (pact_choose) → [character_select] → begin_life {character}.
+# M12: stan menu (STATE_MENU): menu glowne (main_menu_open – start gry, po MAIN MENU) i menu pauzy (menu_open,
+# pauza &"menu"); w menu tylko akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
+# skip_tutorial, reset_tutorial) + start zycia / Drzewo Blizn z menu glownego. Zycie w toku: suspend() (zapis,
+# systemy zdjete bez rozliczenia), resume_from_save(d) (CONTINUE). Akcje debug tylko w buildzie debug / symulacji.
 extends Node
 
 const REASON_NOT_AVAILABLE: StringName = &"not_available"
@@ -80,6 +84,17 @@ const WHY_SCREEN: StringName = &"wrong_screen"
 const FLOW_CELLAR: StringName = &"cellar"
 ## Krag III+ (drafting_no_pause): Stol kreslarski bez pauzy (C2).
 const SCREEN_DRAFTING_PAUSE_FIELD := "drafting_no_pause"
+## M12 – menu, zapis zycia (ustawienia_i_zapis.md §4).
+const KIND_MENU: StringName = &"menu"
+const STATE_MENU: StringName = &"menu"
+const MENU_PAUSE: StringName = &"pause"
+const MENU_MAIN: StringName = &"main"
+const PAUSE_MENU: StringName = &"menu"
+const WHY_NO_RUN: StringName = &"no_run"
+const WHY_RUN_SUSPENDED: StringName = &"run_in_progress"
+const WHY_TUTORIAL_OFF: StringName = &"tutorial_off"
+const WHY_DECISION_OPEN: StringName = &"decision_open"
+const WHY_LOCKED_CIRCLE: StringName = &"circle_locked"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
 
@@ -100,9 +115,17 @@ var allow_locked: bool = false
 var forced_circle: int = 0
 ## Ekrany z pauza otwarte przez _open_screen (pop_pause tylko dla nich – Krag III: Stol bez pauzy).
 var _paused_screens: Array[StringName] = []
-## in_life / game_won (M9: koniec gry na ekranie, zycie jeszcze trwa) / between_lives (tylko odczyt).
+## M12: menu pauzy otwarte (Esc w zyciu; pauza &"menu").
+var menu_open: bool = false
+## M12: menu glowne (start gry, po MAIN MENU). Ustawia scripts/main/main.gd (enter_main_menu) i akcja main_menu.
+var main_menu_open: bool = false
+## M12: Drzewo Blizn otwarte z menu glownego (close_scar_tree wraca do menu).
+var _tree_from_menu: bool = false
+## in_life / game_won (M9: koniec gry na ekranie, zycie jeszcze trwa) / between_lives / menu (M12) – tylko odczyt.
 var state: StringName:
 	get:
+		if menu_open or main_menu_open:
+			return STATE_MENU
 		if Run.is_alive and Run.years_sys != null and Run.years_sys.won:
 			return STATE_GAME_WON
 		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
@@ -114,6 +137,12 @@ var state: StringName:
 func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
 		end_life(&"restarted")
+	# M12: nowe zycie przy zapisanym zyciu w toku = porzucenie zapisu (bez rozliczenia – ROBOCZE, KOLEJKA).
+	if Save.has_run():
+		Save.clear_run(&"abandoned")
+	menu_open = false
+	main_menu_open = false
+	_tree_from_menu = false
 	# Dymki demona przechodza na nowe zycie tylko po prawdziwej smierci (np. TUT_FIRST_DEATH przed „Again. Life n.”).
 	# Q-034b: biezacy dymek konczy sie w starym zyciu zdarzeniem demon_speech_ended {reason: carried}, a w nowym
 	# wraca demon_speech z carried: true (metryki dymkow licza tylko carried == false).
@@ -135,7 +164,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"seed": life_seed,
 		"life_index": Meta.lives_played + 1,
 		"character": character,
-		"circle": circle if circle > 0 else Meta.circle_unlocked,
+		"circle": circle if circle > 0 else default_circle(),
 		"demon_carry": carry,
 	})
 	last_summary = {}
@@ -162,6 +191,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	Hourglass.announce()
 	Run.start_floor()
 	Run.life.after_life_started()
+	Save.reset_autosave()
 	return {"ok": true, "life": Run.life_index, "seed": life_seed}
 
 
@@ -169,8 +199,11 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 func end_life(reason: StringName = &"sand_out") -> Dictionary:
 	if not Run.is_alive:
 		return {}
+	if menu_open:
+		GameMenu.close_pause(true)
 	Run.is_alive = false
 	Run.end_reason = reason
+	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
 		"life": Run.life_index, "reason": String(reason), "ticks": Run.tick_count,
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
@@ -200,6 +233,13 @@ func available_actions() -> Array[Dictionary]:
 	var alive := Run.is_alive
 	var why: StringName = &"" if alive else WHY_NO_LIFE
 	var out: Array[Dictionary] = []
+	# M12: menu (glowne / pauzy) – tylko akcje menu.
+	if main_menu_open:
+		GameMenu.main_actions(out)
+		return out
+	if menu_open and alive:
+		GameMenu.pause_actions(out)
+		return out
 	out.append(_action(&"noop", KIND_WAIT, {}, {}, alive, why, "ACTION_NOOP"))
 	var has_speech := alive and Run.demon != null and not Run.demon.current.is_empty()
 	out.append(_action(&"dismiss_speech", KIND_UI, {}, {}, has_speech,
@@ -207,26 +247,31 @@ func available_actions() -> Array[Dictionary]:
 	var debug := OS.is_debug_build() or sim_mode
 	var dbg_ok := alive and debug
 	var dbg_why: StringName = &"" if dbg_ok else (why if not alive else WHY_DEBUG_ONLY)
-	var step: float = float(DB.balance.get_value("debug.sand_step_s", 0.0))
-	out.append(_action(&"debug_add_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_SAND"))
-	out.append(_action(&"debug_remove_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_REMOVE_SAND"))
-	out.append(_action(&"debug_pause", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_PAUSE"))
-	out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
-	out.append(_action(&"debug_add_scars", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.scars_step", 0))}, {},
-		debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
-	out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
-	out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
-	out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
-	out.append(_action(&"debug_add_years", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.years_step", 0))}, {},
-		dbg_ok, dbg_why, "ACTION_DEBUG_ADD_YEARS"))
-	for c in range(1, DB.circle_count() + 1):
-		var cur := Meta.circle_unlocked == c
-		out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
-			(WHY_CHOSEN if cur else &"") if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_SET_CIRCLE"))
+	# M12: w buildzie release (bez --sim) akcji debug nie ma na liscie (AC: release bez debug_*).
+	if debug:
+		var step: float = float(DB.balance.get_value("debug.sand_step_s", 0.0))
+		out.append(_action(&"debug_add_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_SAND"))
+		out.append(_action(&"debug_remove_sand", KIND_DEBUG, {"s": step}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_REMOVE_SAND"))
+		out.append(_action(&"debug_pause", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_PAUSE"))
+		out.append(_action(&"debug_end_life", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_END_LIFE"))
+		out.append(_action(&"debug_add_scars", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.scars_step", 0))}, {},
+			debug, &"" if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_ADD_SCARS"))
+		out.append(_action(&"debug_add_key", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_KEY"))
+		out.append(_action(&"debug_add_crystals", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_ADD_CRYSTALS"))
+		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
+		out.append(_action(&"debug_add_years", KIND_DEBUG, {"n": int(DB.balance.get_value("debug.years_step", 0))}, {},
+			dbg_ok, dbg_why, "ACTION_DEBUG_ADD_YEARS"))
+		for c in range(1, DB.circle_count() + 1):
+			var cur := Meta.circle_unlocked == c
+			out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
+				(WHY_CHOSEN if cur else &"") if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_SET_CIRCLE"))
+	if alive:
+		out.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 	# M9: nakladka Lat (wybor Kajdan / Scena / koniec gry) – blokuje wszystkie inne akcje (kamien §7 p. 10).
 	if alive and Run.years_sys != null and Run.years_sys.overlay() != &"":
 		var only: Array[Dictionary] = []
 		_overlay_actions(only)
+		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
 	if alive and Run.envelopes != null and Run.envelopes.busy():
 		# M8: stol Koperty (pauza envelope) – tylko akcje sesji (kamien M8 §7 p. 11).
@@ -244,6 +289,7 @@ func available_actions() -> Array[Dictionary]:
 		_upgrade_actions(out)
 	if not alive:
 		_between_actions(out)
+		GameMenu.common_actions(out, true)
 	return out
 
 
@@ -262,8 +308,10 @@ func _between_actions(out: Array[Dictionary]) -> void:
 	out.append(_action(&"close_scar_tree", KIND_SCREEN, {}, {}, tree_open, &"" if tree_open else WHY_NO_SCREEN,
 		"ACTION_CLOSE_SCAR_TREE"))
 	var has_perks := not Meta.perks_owned.is_empty()
-	var reset := _action(&"reset_tree", KIND_META, {}, {}, has_perks, &"" if has_perks else WHY_NO_PERKS,
-		"ACTION_RESET_TREE")
+	# M12: zycie w toku zawieszone (zapis) – Drzewo tylko do podgladu (CARVE disabled jak w zyciu, kamien §2).
+	var suspended := Save.has_run()
+	var reset := _action(&"reset_tree", KIND_META, {}, {}, has_perks and not suspended,
+		WHY_RUN_SUSPENDED if suspended else (&"" if has_perks else WHY_NO_PERKS), "ACTION_RESET_TREE")
 	reset["preview"] = {"count": Meta.perks_owned.size(), "refund": ScarTreeSystem.refund_total()}
 	out.append(reset)
 	_perk_option_actions(out)
@@ -271,7 +319,8 @@ func _between_actions(out: Array[Dictionary]) -> void:
 	for def in ScarTreeSystem.all_defs():
 		var can := ScarTreeSystem.can_buy(def.id)
 		var a := _action(&"buy_perk", KIND_META, {"perk": String(def.id)}, {"scars": ScarTreeSystem.price(def.id)},
-			bool(can["ok"]), can["why"], "ACTION_BUY_PERK")
+			bool(can["ok"]) and not suspended, WHY_RUN_SUSPENDED if suspended and bool(can["ok"]) else can["why"],
+			"ACTION_BUY_PERK")
 		a["preview"] = ScarTreeSystem.node_json(def)
 		out.append(a)
 
@@ -331,9 +380,17 @@ func _start_actions(out: Array[Dictionary]) -> void:
 	out.append(g)
 
 
+## Krag zycia bez jawnego circle: wybor z menu (Settings.circle, D133) w granicach odblokowanych, inaczej
+## najwyzszy odblokowany. Symulacja: Settings.circle = 0 – jak przed M12.
+func default_circle() -> int:
+	var top := maxi(1, Meta.circle_unlocked)
+	return Settings.circle if Settings.circle >= 1 and Settings.circle <= top else top
+
+
 ## Krag nastepnego zycia (begin_life bez circle = Meta.circle_unlocked – D133; runner --circle – forced_circle).
 func next_circle() -> int:
-	return forced_circle if forced_circle > 0 else maxi(1, Meta.circle_unlocked)
+	# M12 (D133): Krag wybrany w menu (Settings.circle, select_circle); 0 albo powyzej odblokowanego = najwyzszy.
+	return forced_circle if forced_circle > 0 else default_circle()
 
 
 ## M11: przeplyw startu (UI routera, boty): {next: pact_choice | character_select | cellar, pact_choice,
@@ -594,8 +651,10 @@ func decide(action: Dictionary) -> Dictionary:
 			EventBus.emit(&"scars_changed", {"delta": n, "scars": Meta.scars, "source": "debug"})
 			result = {"scars": Meta.scars}
 		&"begin_life":
+			main_menu_open = false
 			result = _begin_life(params)
 		&"next_life":
+			main_menu_open = false
 			result = _next_life(params)
 		&"continue_unlock":
 			result = _pop_unlock()
@@ -609,14 +668,20 @@ func decide(action: Dictionary) -> Dictionary:
 		&"pact_choose":
 			result = _pact_choose(StringName(str(listed["params"]["pact"])))
 		&"open_scar_tree":
+			_tree_from_menu = main_menu_open
+			main_menu_open = false
 			between_screen = SCREEN_SCAR_TREE
 			EventBus.emit(&"screen_opened", {"id": String(SCREEN_SCAR_TREE), "machine": ""})
 			result = {"screen": String(SCREEN_SCAR_TREE),
 				"tutorial_key": TutorialSystem.trigger_meta(&"FIRST_SCAR_TREE")}
 		&"close_scar_tree":
-			between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() else &""
+			between_screen = SCREEN_LIFE_SUMMARY if not last_summary.is_empty() and not _tree_from_menu else &""
 			EventBus.emit(&"screen_closed", {"id": String(SCREEN_SCAR_TREE)})
 			result = {"screen": String(between_screen)}
+			if _tree_from_menu:
+				_tree_from_menu = false
+				GameMenu.enter_main(&"scar_tree")
+				result["menu"] = String(MENU_MAIN)
 		&"buy_perk":
 			var perk := StringName(str(listed["params"]["perk"]))
 			var price := ScarTreeSystem.buy(perk)
@@ -787,6 +852,12 @@ func decide(action: Dictionary) -> Dictionary:
 			result = _open_screen(SCREEN_UPGRADE_TREE, str(params.get("machine", "")))
 		&"buy_upgrade":
 			result = Run.upgrades.buy(StringName(str(listed["params"]["node"])))
+		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"select_circle", &"skip_tutorial", \
+				&"reset_tutorial":
+			var m := GameMenu.decide(id, listed)
+			if m.has("ok"):
+				return m
+			result = m["result"]
 		&"carry_helper":
 			Meta.carried_helper = StringName(str(listed["params"]["class"]))
 			last_summary["carried"] = String(Meta.carried_helper)
@@ -1191,6 +1262,38 @@ func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 
 
 ## M9: biezaca nakladka Lat (shackles / demon_scene / game_end / "") – UI i boty.
+# --- M12: menu, zapis zycia w toku (logika: GameMenu – scripts/systems/game_menu.gd) ---------------------------
+
+## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno) – GameMenu.save_block().
+func run_save_block() -> StringName:
+	return GameMenu.save_block()
+
+
+## Ekrany z pauza otwarte przez _open_screen (zapis zycia).
+func paused_screens() -> Array:
+	return _paused_screens.map(func(x: StringName) -> String: return String(x))
+
+
+## Menu glowne na starcie gry (scripts/main/main.gd) – bez zycia.
+func enter_main_menu() -> void:
+	GameMenu.enter_main(&"boot")
+
+
+## Zawiesza zycie w toku bez rozliczenia (MAIN MENU) – GameMenu.suspend().
+func suspend() -> Dictionary:
+	return GameMenu.suspend()
+
+
+## CONTINUE: odtwarza zycie ze slownika Save.run_to_dict() – GameMenu.resume_from_save().
+func resume_from_save(d: Dictionary) -> Dictionary:
+	return GameMenu.resume_from_save(d)
+
+
+## snapshot.menu – GameMenu.to_json().
+func menu_json() -> Dictionary:
+	return GameMenu.to_json()
+
+
 func overlay() -> StringName:
 	return Run.years_sys.overlay() if Run.is_alive and Run.years_sys != null else &""
 
@@ -1203,6 +1306,7 @@ func snapshot() -> Dictionary:
 		"summary": last_summary.duplicate(true), "scar_tree": ScarTreeSystem.to_json(Run.circle),
 		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": start_flow_json(),
+		"menu": menu_json(),
 		"actions": _actions_json(),
 	}
 

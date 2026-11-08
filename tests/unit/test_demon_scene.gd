@@ -34,7 +34,9 @@ func after_each() -> void:
 
 func test_only_continue_action() -> void:
 	ys.add_years(100.0, &"test")
-	var ids: Array = GameAPI.available_actions().map(func(a: Dictionary) -> String: return String(a["id"]))
+	# M12: open_menu (kind menu – Esc) jest zawsze; poza nim tylko continue_scene.
+	var ids: Array = GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["kind"] != GameAPI.KIND_MENU).map(func(a: Dictionary) -> String: return String(a["id"]))
 	assert_eq(ids, ["continue_scene"])
 	assert_eq(GameAPI.decide({"id": "noop"})["reason"], "not_available")
 

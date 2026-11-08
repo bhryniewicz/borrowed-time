@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"pact_of_flesh"
 name_key = "PERK_PACT_OF_FLESH_NAME"
-desc_key = "PERK_PACT_OF_FLESH_DESC"
+desc_key = "PERK_PACT_OF_FLESH_GIVES"
 desc_args = {"souls": ["@effects.0.effect.value", "int"], "blood": ["@effects.1.effect.value", "int"], "pct": ["@effects.2.value", "inv_pct"], "price": ["@price_effects.0.value", "over_pct"]}
 branch = &"pact"
 tier = 0

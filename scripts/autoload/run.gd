@@ -12,6 +12,8 @@
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false; Demon i Tutorial tickuja dalej
 #   (dymki znikaja, samouczek nie czeka). tick_count plynie zawsze, life_time_ticks tylko poza pauza.
 # Zmiany stanu tylko przez GameAPI i systemy. Specyfikacja: docs/mechaniki/API.md §Run.
+# M12 (D29): zapis zycia w toku – Save.run_to_dict() koduje pola Run, Hourglass i kazdego systemu (SaveCodec);
+#   Save.on_tick() na koncu ticku liczy autosave.
 extends Node
 
 var tick_count: int = 0
@@ -310,6 +312,9 @@ func tick() -> void:
 		sys.call(&"tick", 1)
 	if EventBus.verbose and tick_count % DB.balance.ticks_per_second() == 0:
 		EventBus.emit(&"tick_1s", {"t": tick_count})
+	# M12: autosave zycia w toku (D29) – Save liczy czas gry poza pauza, zapis poza tickiem; w symulacji wylaczony.
+	if is_alive:
+		Save.on_tick()
 
 
 func seconds() -> float:
@@ -372,6 +377,7 @@ func snapshot() -> Dictionary:
 		"hand": hand.to_json() if hand != null else {},
 		"upgrades": upgrades.to_json() if upgrades != null else {},
 		"demon": demon.state_json() if demon != null else {},
+		"tutorial": tutorial.to_json() if tutorial != null else {},
 	}
 	d.merge(Hourglass.snapshot())
 	return d

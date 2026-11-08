@@ -33,7 +33,9 @@ func after_each() -> void:
 
 
 func _ids() -> Array:
-	return GameAPI.available_actions().map(func(a: Dictionary) -> String: return String(a["id"]))
+	# M12: bez akcji menu (open_menu – Esc dostepne zawsze w zyciu).
+	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["kind"] != GameAPI.KIND_MENU).map(func(a: Dictionary) -> String: return String(a["id"]))
 
 
 func _profile(w: Dictionary) -> void:

@@ -39,6 +39,7 @@ func play_lock() -> void:
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "shackles")
 	tooltip_text = ShackleBits.tooltip(data, break_price)
 
 

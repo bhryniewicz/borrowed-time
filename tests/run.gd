@@ -1,5 +1,7 @@
 # Uruchamia wszystkie testy GUT headless: godot --headless -s tests/run.gd  (kod wyjscia = wynik testow).
 # Zapis gracza i ustawienia sa wylaczone na czas testow (Save.enabled = false, Settings.persist = false).
+# Q-228: wszystkie sciezki user:// gracza (save.json, run.json, settings.cfg) podmienione na testowe – testy, ktore
+# wlaczaja Save.enabled, nie czytaja ani nie kasuja prawdziwego zapisu (test_user_isolation.gd pilnuje).
 extends SceneTree
 
 ## tests/scenes (M3, Q-054): tylko pliki test_*.gd (Grafik + Mechanik); *_probe.gd to sceny do zrzutow.
@@ -15,6 +17,7 @@ func _main() -> void:
 	var save := root.get_node(^"/root/Save")
 	save.set(&"enabled", false)
 	save.set(&"path", "user://test_save.json")
+	save.set(&"run_path", "user://test_run.json")  # setter czysci pamiec podreczna read_run()
 	var settings := root.get_node(^"/root/Settings")
 	settings.set(&"persist", false)
 	settings.set(&"path", "user://test_settings.cfg")

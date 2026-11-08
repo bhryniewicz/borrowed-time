@@ -343,7 +343,14 @@ func _foot() -> Control:
 	tb.add_child(_spend)
 	_tree_btn.add_child(tb)
 	_tree_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "open_scar_tree"}))
+	TutorialHint.tag(_tree_btn, "scar_tree_button")
 	row.add_child(_tree_btn)
+	# M12 (Q-222 p. 9): MAIN MENU = akcja `main_menu` (między życiami zawsze dostępna; brak sceny menu – ukryty).
+	var mm := MenuBits.action_button(&"main_menu", "ACTION_MAIN_MENU", &"ButtonSecondary", {}, 0)
+	mm.focus_mode = Control.FOCUS_NONE
+	mm.custom_minimum_size = Vector2(0, 76)
+	mm.visible = mm.visible and ResourceLoader.exists("res://scenes/screens/menu/main_menu.tscn")
+	row.add_child(mm)
 	var go := Button.new()
 	go.theme_type_variation = &"ButtonPrimary"
 	go.focus_mode = Control.FOCUS_NONE

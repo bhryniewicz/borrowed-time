@@ -582,8 +582,30 @@
     "balance_target_pct": 0.1
   },
   "tutorial": {
-    "_note": "M1 · mechaniki/14 §10 · ROBOCZE (M1 §6). Opóźnienia kwestii per flaga: data/tutorial.json → delay_s",
-    "speech_ttl_s": 5
+    "_note": "M1 · mechaniki/14 §10 · ROBOCZE (M1 §6). Opóźnienia kwestii per flaga: data/tutorial.json → delay_s · M12 (mechaniki/14 §10.2): kolejka z priorytetem – queue_max 3 oczekujące (nadmiar: najsłabsza przepada bez flagi, kamień M12 §14), queue_ttl_s 30 (mechaniki/14 §2.1), default_priority 10, immediate_priority 20 (alarm, śmierć, Niepokój – od razu do kolejki demona), hint_pulse_s 10 (podświetlenie hint_target, mechaniki/14 §1), blip_chars_per_s 33 (pisanie dymka – tylko UI, kamień M12 §6) · ROBOCZE",
+    "speech_ttl_s": 5,
+    "queue_max": 3,
+    "queue_ttl_s": 30,
+    "default_priority": 10,
+    "immediate_priority": 20,
+    "hint_pulse_s": 10,
+    "blip_chars_per_s": 33
+  },
+  "save": {
+    "_note": "M12 · D29 · mechaniki/ustawienia_i_zapis.md §3: autosave_every_s 60 (czas gry poza pauzą; zapis tylko bez pauzy decyzji – inaczej zostaje poprzedni), resume_greeting true (po CONTINUE demon mówi resume_line_key; Analityk: false = kontynuacja bez dymka, dziennik jak ciągły przebieg) · ROBOCZE",
+    "autosave_every_s": 60,
+    "resume_greeting": true,
+    "resume_line_key": "DEMON_RESUME"
+  },
+  "audio": {
+    "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5: tylko odtwarzanie (logika gry tego nie czyta) – pool_size 16 odtwarzaczy SFX, throttle_ms 50 (ten sam dźwięk najwyżej co 50 ms), crossfade_steps 4 i crossfade_s 1 (muzyka przechodzi skokami głośności w 4 krokach, bez krzywych), tick_s 1 / alarm_tick_s 0.5 (tykanie poza alarmem / w alarmie), pitch_var 0.05 (domyślna wariacja wysokości ±5%, własny RNG audio poza strumieniami gry) · ROBOCZE",
+    "pool_size": 16,
+    "throttle_ms": 50,
+    "crossfade_steps": 4,
+    "crossfade_s": 1.0,
+    "tick_s": 1.0,
+    "alarm_tick_s": 0.5,
+    "pitch_var": 0.05
   },
   "demon": {
     "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: speech_ttl_s 5 (dialog 4–6 s), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE",
@@ -605,7 +627,15 @@
     "stain_spread_px": [
       36,
       12
-    ]
+    ],
+    "_note_m12": "M12 (ScreenFX, kamień §2): shake_max_px 2 (wstrząs całymi pikselami, nigdy więcej), shake_frames 6 (klatek wstrząsu), fx_triggers – zdarzenie → {shake_px, hit_stop, min_rarity?} (victim_died, machine_backfired, card_revealed od rzadkości 6); hit-stop = hit_stop_s tylko na warstwie wizualnej (Engine.time_scale zakazany) · ROBOCZE",
+    "shake_max_px": 2,
+    "shake_frames": 6,
+    "fx_triggers": {
+      "victim_died": {"shake_px": 1, "hit_stop": true},
+      "machine_backfired": {"shake_px": 2, "hit_stop": true},
+      "card_revealed": {"shake_px": 1, "hit_stop": false, "min_rarity": 6}
+    }
   },
   "debug": {
     "_note": "Akcje debug_* (F1/F2, F7 +50 Blizn; M9: F10 +25 lat – debug_add_years, Shift+F10 Krąg – debug_set_circle). Nie balans – tylko narzędzie.",

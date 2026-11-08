@@ -135,7 +135,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 - **Gniazda poniżej użycia** (np. Dłoń z Kaplicy to pomocnicy, nie Gniazda; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
 - **Naznaczony w Wyroku tier I:** +4 lata, **bez** Klepsydry Naznaczonego (tylko tier II+).
 - **Maszyna startowa:** zawsze stoi na miejscu [0] siatki; jej schemat jest odblokowany (można budować kolejne sztuki za koszt budowy).
-- **Zegarmistrz (postać):** nie ma osobnej „Maszyny Samoczynnej” – wszystkie Maszyny serii B są samoczynne, ale ktoś musi przy nich stać (D22). Zegarmistrz startuje z Maszyną startową **i Katem przy niej**; minus: ręczne akcje 20% wolniej. Maszyna startowa = Skrzynia Kluczy (ROBOCZE, patrz PYTANIA D22). Szczegóły `12`.
+- **Zegarmistrz (postać):** nie ma osobnej „Maszyny Samoczynnej” – wszystkie Maszyny serii B są samoczynne, ale ktoś musi przy nich stać (D22). Zegarmistrz startuje z Maszyną startową **i Katem przy niej**; minus: utrzymanie Kata ×3 (D158 – dawne „ręczne akcje 20% wolniej” wycofane, D160). Maszyna startowa = Skrzynia Kluczy (ROBOCZE, patrz PYTANIA D22). Szczegóły `12`.
 
 ---
 

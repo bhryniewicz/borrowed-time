@@ -1,6 +1,6 @@
 # 14 · Samouczki – głos demona
 
-**Stan na:** 31.10.2026 (nagłówek M0) · **Kamień:** M1 (stub), M12 (pełny) · status: szkic · **Kanon:** `../DECYZJE.md` T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
+**Stan na:** 08.11.2026 · **Kamień:** M1 (stub), M12 (pełny – zaimplementowane: logika M12, §10.2) · status: zaimplementowana · **Kanon:** `../DECYZJE.md` T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
 **Źródła:** Piwnica v4 §5; Koncept v2 §2, §10; Plan implementacji M9 („samouczek w głosie demona”); Postacie §1; Perki §2; Analityk dec. 12; pozostałe pliki `mechaniki/` (sekcje „Samouczek” – ten plik je zbiera i porządkuje).
 **Teksty EN = na ekranie (`locale/strings.csv`, klucze `TUT_*` – konwencja M0 §5; dawne `tut.*`), PL = tłumaczenie. Wszystkie kwestie robocze, do redakcji; imię i głos demona robocze zostają – D11 („THE DEMON”).**
 
@@ -280,3 +280,102 @@ Reguły dla kodu:
 | `FULL_FLOOR` | `TUT_FULL_FLOOR` – „They'll wait. They have nowhere else to go.” | `chute_full` | M2 |
 
 Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`LifeSystem.after_life_started()`, od 2. życia, `args {n}`).
+
+### 10.2 M12 – kolejka z priorytetem, podświetlenie, TUTORIAL OFF / RESET (reguły dla kodu)
+
+Stan M12: `TutorialSystem` pełny (`scripts/systems/tutorial_system.gd`), dane `data/tutorial.json` (73 wpisów; kamień chciał ~72 – nowe `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte zgodnie z kamieniem §10, bo demon nie mówi w menu). Wpis: `{flag, key, event, delay_s, match?, target?, args?, priority, screen, hint_target, skippable, once_per}`.
+
+1. **Zgłoszenie:** zdarzenie `event` z pasującym `match`, flaga niewidziana, `Settings.tutorial_skip == false`, kwestii nie ma jeszcze w kolejce. `delay_s = 0` i (priorytet ≥ `tutorial.immediate_priority` 20 **albo** można pokazać teraz) → `trigger()` od razu. Inaczej wpis `{flag, at_tick = tick + delay, priority, seq}` w `pending` → `tutorial_queued {flag, priority, delay_s, queued}`.
+2. **Można pokazać teraz:** demon nie mówi i nie ma kolejki (`DemonSystem.current` i `queue` puste – oferta ma pierwszeństwo, W2; max 1 dymek), menu pauzy zamknięte (`Hourglass.is_paused_by(&"menu") == false`), ekran zgodny z `screen`: `any` – zawsze; `cellar` – Piwnica bez ekranu i nakładki; `<id>` – ten ekran decyzji (`Run.screen()` albo nakładka Lat). Wpisy `screen_opened {id}` mają `screen = id` (kwestia na tym ekranie).
+3. **`tick()` (także w pauzie – T2):** przeterminowane (czekają od dojrzenia dłużej niż `tutorial.queue_ttl_s` 30 s) → `tutorial_dropped {reason: expired}` (flaga **nie** ustawiona – kwestia wróci przy następnym zdarzeniu). Gdy można pokazać – jedna kwestia na tick: najwyższy `priority`, przy równym – najwcześniej zgłoszona.
+4. **Limit:** najwyżej `tutorial.queue_max` (3) w kolejce; nadmiar – przepada najsłabsza (najniższy priorytet, przy równym najstarsza) → `tutorial_dropped {reason: queue_full}`.
+5. **Pokazanie (`trigger`)**: flaga `Meta.tutorial_flags[flag] = true` **przy pokazaniu** (nie przy zgłoszeniu), `DemonSystem.say(tutorial, key, tutorial.speech_ttl_s, args)`, `tutorial_shown {flag, key, args, priority, hint_target, skippable, life, seen}`; gdy `hint_target != ""` – `tutorial_hint {flag, target, ttl_s = tutorial.hint_pulse_s}` (UI podświetla element ramką `bone` 2 klatki do kliknięcia albo 10 s; „ogranicz ruch” – ramka statyczna).
+6. **TUTORIAL OFF** (`Settings.tutorial_skip`, akcja `skip_tutorial`): nic nie jest zgłaszane ani pokazywane, flagi **nie** są zapisywane, kolejka czyszczona (`tutorial_dropped {reason: skipped}`), bieżący dymek samouczka zamknięty; `trigger_meta` (ekrany między życiami) zwraca `""`. `skip_all()` (ustawia wszystkie flagi) zostaje tylko dla profili symulacji/testów.
+7. **RESET TUTORIAL** (akcja `reset_tutorial`): `Meta.tutorial_flags = {}`, `tutorial_skip = false`, `Save.save_meta()`, `tutorial_reset {cleared}`.
+8. `TutorialSystem.is_first_life()` = `Meta.lives_played == 0`; `seen_count()`; `run.tutorial` w snapshot: `{pending: [{flag, priority, wait_s}], shown_in_life, seen, skip, first_life}`.
+9. Kolejka samouczka jest częścią zapisu życia w toku (`SaveCodec` – pola `pending`, `seq`, `shown_in_life`).
+10. `skippable` (wszystkie `true`) – klik zamyka dymek (`dismiss_speech`); `once_per` – tylko `game` (T1, walidator).
+
+Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa Godzina (od razu do kolejki demona); 15 – kwestie ekranów decyzji (`screen_opened`); 10 – pozostałe. `hint_target` – id elementów UI (mapowanie id → węzeł robi Grafik): `hourglass`, `chute`, `machine`, `machine_start`, `currency`, `slots`, `streak`, `scars`, `scar_tree_button`, `perk_root`, `counter_item`, `room_map`, `room_workshop`, `chapel_altar`, `tab_crystals`, `tab_rooms`, `tab_helpers`, `keys`, `schematic_row`, `drafting_button`, `build_button`, `offer_button`, `sin_match`, `survivor_card`, `choir`, `alembic`, `helper_card`, `threshold`, `trophy_tray`, `hooks`, `victim`, `chute_mounts`, `years`, `envelope_table`, `effect_chips`, `hand_button`, `fine_print_button`, `shackles`, `seal_icon`, `last_chance_button`, `upgrade_hub`, `character_arrows`, `pact_cards`.
+
+| Flaga | Klucz | Wyzwalacz | Priorytet | Ekran | `hint_target` | Kamień |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FIRST_SAND` | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
+| `FIRST_ALARM` | `TUT_FIRST_ALARM` | alarm_started | 20 | `any` | `hourglass` | M1 |
+| `FIRST_DEATH` | `TUT_FIRST_DEATH` | life_ended {"reason": "sand_out"} | 20 | `any` | `` | M1 |
+| `FIRST_WAVE` | `TUT_FIRST_WAVE` | victim_arrived +2 s | 10 | `any` | `chute` | M2 |
+| `FIRST_PLACE` | `TUT_FIRST_PLACE` | machine_cycle_started | 10 | `any` | `machine` | M2 |
+| `FIRST_LOOT` | `TUT_FIRST_LOOT` | currency_changed {"source": "machine"} | 10 | `any` | `currency` | M2 |
+| `FIRST_BUILD` | `TUT_FIRST_BUILD` | machine_built {"free": "false"} | 10 | `any` | `slots` | M2 |
+| `FIRST_TRIAL_RESULT` | `TUT_FIRST_TRIAL_RESULT` | trial_resolved | 10 | `any` | `machine` | M2 |
+| `FIRST_STREAK` | `TUT_FIRST_STREAK` | streak_changed {"level": "3"} | 10 | `any` | `streak` | M2 |
+| `FULL_FLOOR` | `TUT_FULL_FLOOR` | chute_full | 10 | `any` | `chute` | M2 |
+| `FIRST_SUMMARY` | `TUT_FIRST_SUMMARY` | life_settled | 10 | `any` (ekran: life_summary) | `scar_tree_button` | M3 |
+| `FIRST_SCAR_TREE` | `TUT_FIRST_SCAR_TREE` | screen_opened {"id": "scar_tree"} | 10 | `any` (ekran: scar_tree) | `perk_root` | M3 |
+| `FIRST_PERK` | `TUT_FIRST_PERK` | perk_carved | 10 | `any` (ekran: scar_tree) | `` | M3 |
+| `FIRST_SCAR_FOUND` | `TUT_FIRST_SCAR_FOUND` | scar_found | 10 | `any` | `scars` | M3 |
+| `FIRST_COUNTER` | `TUT_FIRST_COUNTER` | screen_opened {"id": "counter"} | 15 | `counter` | `counter_item` | M4 |
+| `FIRST_BACKROOM` | `TUT_FIRST_BACKROOM` | screen_opened {"id": "backroom"} | 15 | `backroom` | `room_map` | M4 |
+| `FIRST_CRYSTAL` | `TUT_FIRST_CRYSTAL` | crystal_gained +1 s | 10 | `any` | `tab_crystals` | M4 |
+| `FIRST_KEY` | `TUT_FIRST_KEY` | key_gained | 10 | `any` | `keys` | M4 |
+| `FIRST_WORKSHOP` | `TUT_FIRST_WORKSHOP` | room_opened {"room": "workshop"} | 10 | `any` | `room_workshop` | M4 |
+| `FIRST_CHAPEL` | `TUT_FIRST_CHAPEL` | screen_opened {"id": "chapel"} | 15 | `chapel` | `chapel_altar` | M4 |
+| `FIRST_SACRIFICE` | `TUT_FIRST_SACRIFICE` | body_part_sacrificed | 10 | `any` | `` | M4 |
+| `FIRST_RESTOCK` | `TUT_FIRST_RESTOCK` | counter_restocked | 10 | `any` | `counter_item` | M4 |
+| `FIRST_DRAFTING` | `TUT_FIRST_DRAFTING` | screen_opened {"id": "drafting"} | 15 | `drafting` | `schematic_row` | M5 |
+| `FIRST_GOAL_MET` | `TUT_FIRST_GOAL_MET` | schematic_goal_met {"source": "progress"} | 10 | `any` | `drafting_button` | M5 |
+| `FIRST_SCHEMATIC_BOUGHT` | `TUT_FIRST_SCHEMATIC_BOUGHT` | schematic_bought {"source": "buy"} | 10 | `any` | `build_button` | M5 |
+| `FIRST_OFFER` | `TUT_FIRST_OFFER` | schematic_offer_shown | 10 | `any` | `offer_button` | M5 |
+| `FIRST_SERIES` | `TUT_FIRST_SERIES` | machine_built {"series": true} | 10 | `any` | `machine_start` | M5 |
+| `FIRST_SIN_MATCH` | `TUT_FIRST_SIN_MATCH` | victim_placed {"sin_match": true} | 10 | `any` | `sin_match` | M5 |
+| `FIRST_TIER3` | `TUT_FIRST_TIER3` | schematic_bought {"tier": 3} | 10 | `any` | `drafting_button` | M5 |
+| `FIRST_BACKFIRE` | `TUT_FIRST_BACKFIRE` | machine_backfired | 10 | `any` | `machine` | M5 |
+| `FIRST_SURVIVOR` | `TUT_FIRST_SURVIVOR` | survivor_appeared | 10 | `any` | `survivor_card` | M6 |
+| `FIRST_AUTO_CHOIR` | `TUT_FIRST_AUTO_CHOIR` | survivor_auto_routed {"to": "choir"} | 10 | `any` | `choir` | M6 |
+| `FIRST_CHOIR` | `TUT_FIRST_CHOIR` | choir_joined +1 s | 10 | `any` | `choir` | M6 |
+| `FIRST_ALEMBIC` | `TUT_FIRST_ALEMBIC` | alembic_started +1 s | 10 | `any` | `alembic` | M6 |
+| `FIRST_ALEMBIC_READY` | `TUT_FIRST_ALEMBIC_READY` | alembic_ready | 10 | `any` | `tab_rooms` | M6 |
+| `FIRST_RECRUIT` | `TUT_FIRST_RECRUIT` | helper_recruited +1 s | 10 | `any` | `tab_helpers` | M6 |
+| `FIRST_HELPER_WAITING` | `TUT_FIRST_HELPER_WAITING` | helper_waiting {"reason": "no_match"} +10 s | 10 | `any` | `helper_card` | M6 |
+| `FIRST_UNPAID` | `TUT_FIRST_UNPAID` | helper_waiting {"reason": "unpaid"} | 10 | `any` | `helper_card` | M6 |
+| `FIRST_THRESHOLD` | `TUT_FIRST_THRESHOLD` | survivor_to_threshold | 10 | `any` | `threshold` | M6 |
+| `FIRST_HIRE` | `TUT_FIRST_HIRE` | helper_hired +1 s | 10 | `any` | `helper_card` | M6 |
+| `FIRST_TROPHY` | `TUT_FIRST_TROPHY` | trophy_added +1 s | 10 | `any` | `trophy_tray` | M7 |
+| `FIRST_TRAY_FULL` | `TUT_FIRST_TRAY_FULL` | trophy_auto_burnt | 10 | `any` | `trophy_tray` | M7 |
+| `FIRST_SPECIAL_VICTIM` | `TUT_FIRST_SPECIAL_VICTIM` | victim_arrived {"rare_kind": "special"} +1 s | 10 | `any` | `victim` | M7 |
+| `FIRST_INNOCENT` | `TUT_FIRST_INNOCENT` | victim_arrived {"rare_kind": "innocent"} +1 s | 10 | `any` | `victim` | M7 |
+| `FIRST_MARKED` | `TUT_FIRST_MARKED` | victim_arrived {"marked": true} +1 s | 10 | `any` | `victim` | M7 |
+| `FIRST_SPECIAL_TROPHY` | `TUT_FIRST_SPECIAL_TROPHY` | trophy_added {"special": true} +1 s | 10 | `any` | `trophy_tray` | M7 |
+| `FIRST_HOOK` | `TUT_FIRST_HOOK` | trophy_hung | 10 | `any` | `hooks` | M7 |
+| `FIRST_CROWD` | `TUT_FIRST_CROWD` | chute_upgraded {"path": "crowd"} | 10 | `any` | `chute_mounts` | M7 |
+| `FIRST_SIEVE` | `TUT_FIRST_SIEVE` | chute_upgraded {"path": "sieve"} | 10 | `any` | `chute_mounts` | M7 |
+| `FIRST_YEARS` | `TUT_FIRST_YEARS` | years_changed +1 s | 10 | `any` | `years` | M7 |
+| `FIRST_ENVELOPE_OPEN` | `TUT_FIRST_ENVELOPE_OPEN` | envelope_torn | 10 | `any` | `envelope_table` | M8 |
+| `FIRST_BAD_CARD` | `TUT_FIRST_BAD_CARD` | card_revealed {"is_bad": true} +1 s | 10 | `any` | `effect_chips` | M8 |
+| `FIRST_HAND_CARD` | `TUT_FIRST_HAND_CARD` | card_to_hand | 10 | `any` | `hand_button` | M8 |
+| `FIRST_PLAY_CARD` | `TUT_FIRST_PLAY_CARD` | card_played | 10 | `any` | `hand_button` | M8 |
+| `FIRST_ASH` | `TUT_FIRST_ASH` | envelope_torn {"envelope": "ash"} +1 s | 10 | `any` | `envelope_table` | M8 |
+| `FIRST_BLACK` | `TUT_FIRST_BLACK` | envelope_torn {"envelope": "black"} +1 s | 10 | `any` | `envelope_table` | M8 |
+| `FIRST_FINE_PRINT` | `TUT_FIRST_FINE_PRINT` | fine_print_offered | 10 | `any` | `fine_print_button` | M8 |
+| `FIRST_HAND_FULL` | `TUT_FIRST_HAND_FULL` | hand_full | 10 | `any` | `hand_button` | M8 |
+| `FIRST_KEY_CARD` | `TUT_FIRST_KEY_CARD` | card_applied {"kind": "key"} +1 s | 10 | `any` | `keys` | M8 |
+| `FIRST_BLESSING` | `TUT_FIRST_BLESSING` | card_applied {"timing": "life"} +1 s | 10 | `any` | `effect_chips` | M8 |
+| `FIRST_RARITY_7` | `TUT_FIRST_RARITY_7` | card_revealed {"rarity": 7} +1 s | 10 | `any` | `envelope_table` | M8 |
+| `FIRST_UNREST` | `TUT_FIRST_UNREST` | unrest_stage {"stage": "1"} | 20 | `any` | `years` | M9 |
+| `FIRST_SHACKLE_PICKED` | `TUT_FIRST_SHACKLE_PICKED` | shackle_picked | 10 | `any` | `shackles` | M9 |
+| `FIRST_SEAL` | `TUT_FIRST_SEAL` | seal_armed | 10 | `any` | `seal_icon` | M9 |
+| `FIRST_BREAK` | `TUT_FIRST_BREAK` | shackle_broken | 10 | `any` | `shackles` | M9 |
+| `FIRST_TRIBUTE` | `TUT_FIRST_TRIBUTE` | counter_bought {"item": "tribute"} | 10 | `any` | `counter_item` | M9 |
+| `FIRST_BLOOD_HOUR` | `TUT_FIRST_BLOOD_HOUR` | bloody_hour +1 s | 20 | `any` | `hourglass` | M9 |
+| `FIRST_LAST_CHANCE` | `TUT_FIRST_LAST_CHANCE` | last_chance_used +1 s | 20 | `any` | `last_chance_button` | M9 |
+| `FIRST_UPGRADE_TREE` | `TUT_FIRST_UPGRADE_TREE` | screen_opened {"id": "upgrade_tree"} | 15 | `upgrade_tree` | `upgrade_hub` | M10 |
+| `FIRST_UPGRADE_INSTALLED` | `TUT_FIRST_UPGRADE_INSTALLED` | upgrade_installed | 10 | `any` | `upgrade_hub` | M10 |
+| `FIRST_KEYSTONE` | `TUT_FIRST_KEYSTONE` | upgrade_installed {"kind": "keystone"} | 10 | `any` | `upgrade_hub` | M10 |
+| `FIRST_CHARACTER_SELECT` | `TUT_FIRST_CHARACTER_SELECT` | screen_opened {"id": "character_select"} | 10 | `any` (ekran: character_select) | `character_arrows` | M11 |
+| `pact_choice_first` | `TUT_PACT_CHOICE_FIRST` | screen_opened {"id": "pact_choice"} | 10 | `any` (ekran: pact_choice) | `pact_cards` | M11 |
+
+Rozjazd z §2.3 i §5 (stary szkic: `TutorialStepDef` `.tres`, klucze `tut.*`, `Meta.ui_unlocked`, sygnały `tutorial_step_*`, `highlight_started`): obowiązuje stan kodu z tej sekcji – lista w `data/tutorial.json` (M1, Q-108), klucze `TUT_*`, zdarzenia `tutorial_shown`/`tutorial_queued`/`tutorial_dropped`/`tutorial_hint`/`tutorial_reset`. Odsłanianie zakładek (`ui_unlocked`, §2.2) – **nie wdrożone w logice** (UI pokazuje wszystkie zakładki; ROBOCZE, KOLEJKA Q-224 b).
+
+### 10.3 Testy M12
+
+- [x] `tests/unit/test_tutorial_full.gd`: klucze i teksty EN/PL wszystkich flag, kolejka z priorytetem, oferta blokuje samouczek, priorytet natychmiastowy (alarm), TUTORIAL OFF bez zapisu flag, akcja `skip_tutorial`, `reset_tutorial`, raz na grę między życiami, `tutorial_hint`, limit i ttl kolejki, kwestia ekranu czeka na swój ekran, menu pauzy wstrzymuje samouczek.

@@ -28,6 +28,10 @@ const CIRCLES_PATH := "res://data/circles.json"
 const ALEMBIC_SOULS: StringName = &"souls_x3"
 const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
 const STRINGS_PATH := "res://locale/strings.csv"
+## M12: mapa dzwiekow (Audio – scripts/main/audio.gd); logika gry jej nie czyta.
+const AUDIO_PATH := "res://data/audio.json"
+## M12: plansze intro (Q-217 – format Projektanta: {slides: [{id, text_key, art_id, reduced}]}).
+const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
 	&"machines", &"crystals", &"parts", &"sins", &"victims", &"helpers", &"rooms", &"characters",
@@ -43,6 +47,10 @@ var stats: Array = []
 var effects: Array = []
 ## Wpisy z data/tutorial.json -> "entries" (TutorialSystem).
 var tutorial: Array = []
+## M12: data/audio.json (sounds, music, screen_music, triggers, buses) – tylko Audio/UI.
+var audio: Dictionary = {}
+## M12: plansze intro (data/intro.json -> slides) – czyta ekran intro (Grafik).
+var intro: Array = []
 ## M4: pozycje Lady (data/counter_items.json -> "items", CounterSystem) i Pokoj Ofiary (data/sacrifices.json ->
 ## "parts", BackroomSystem).
 var counter_items: Array = []
@@ -69,6 +77,8 @@ func reload() -> void:
 	stats = _load_list(STATS_PATH, "stats")
 	effects = _load_list(EFFECTS_PATH, "effects")
 	tutorial = _load_list(TUTORIAL_PATH, "entries")
+	audio = _load_whole(AUDIO_PATH)
+	intro = _load_list(INTRO_PATH, "slides")
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	sacrifices = _load_list(SACRIFICES_PATH, "parts")
 	choir_specials = _load_list(CHOIR_SPECIALS_PATH, "specials")
@@ -404,6 +414,8 @@ func validate() -> Array[String]:
 			out.append("balance.json: " + msg)
 	out.append_array(_validate_stats())
 	out.append_array(_validate_tutorial())
+	out.append_array(_validate_audio())
+	out.append_array(_validate_intro())
 	out.append_array(_validate_m2())
 	out.append_array(_validate_perks())
 	out.append_array(_validate_m4())
@@ -458,6 +470,15 @@ func _validate_tutorial() -> Array[String]:
 			out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
 		if not EventBus.has_signal(StringName(str(e.get("event", "")))):
 			out.append("tutorial.json '%s': zdarzenie '%s' bez sygnalu w EventBus" % [flag, e.get("event")])
+		# M12: pola kolejki z priorytetem (mechaniki/14 §10.2).
+		if e.has("priority") and typeof(e["priority"]) != TYPE_INT and typeof(e["priority"]) != TYPE_FLOAT:
+			out.append("tutorial.json '%s': priority nie jest liczba" % flag)
+		if str(e.get("once_per", "game")) != "game":
+			out.append("tutorial.json '%s': once_per = '%s' – tylko game (T1)" % [flag, e.get("once_per")])
+		if e.has("skippable") and typeof(e["skippable"]) != TYPE_BOOL:
+			out.append("tutorial.json '%s': skippable nie jest bool" % flag)
+		if e.has("hint_target") and typeof(e["hint_target"]) != TYPE_STRING:
+			out.append("tutorial.json '%s': hint_target nie jest tekstem" % flag)
 	return out
 
 
@@ -955,6 +976,108 @@ func _apply_one_override(path: String, field: String, value: Variant) -> bool:
 		push_error("DB.override_def: %s: %s" % [path, err])
 		return false
 	return true
+
+
+## Caly obiekt JSON z pliku ({} = brak / nie obiekt).
+func _load_whole(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not parsed is Dictionary:
+		push_error("DB: %s nie jest obiektem JSON" % path)
+		return {}
+	return parsed
+
+
+## M12: data/audio.json – kazdy trigger ma sygnal i wskazuje istniejacy dzwiek (szablon {pole} – wszystkie
+## warianty z danych Maszyn), szyna dzwieku na liscie buses, muzyka ekranow istnieje. Brak pliku dzwieku nie
+## jest bledem (status missing – cisza, Animator).
+func _validate_audio() -> Array[String]:
+	var out: Array[String] = []
+	if audio.is_empty():
+		return out
+	var sounds: Dictionary = audio.get("sounds", {})
+	var music: Dictionary = audio.get("music", {})
+	var buses: Array = audio.get("buses", [])
+	for id: Variant in sounds:
+		var snd: Variant = sounds[id]
+		if not snd is Dictionary or str((snd as Dictionary).get("file", "")) == "":
+			out.append("audio.json: dzwiek '%s' bez pliku" % id)
+			continue
+		if not buses.has(str((snd as Dictionary).get("bus", ""))):
+			out.append("audio.json: dzwiek '%s' – szyna '%s' spoza buses" % [id, (snd as Dictionary).get("bus")])
+	for scr: Variant in audio.get("screen_music", {}):
+		if not music.has(str(audio["screen_music"][scr])):
+			out.append("audio.json: screen_music '%s' -> nieznana petla '%s'" % [scr, audio["screen_music"][scr]])
+	var triggers: Dictionary = audio.get("triggers", {})
+	for ev: Variant in triggers:
+		if not EventBus.has_signal(StringName(str(ev))):
+			out.append("audio.json: trigger '%s' bez sygnalu w EventBus" % ev)
+		for sid in audio_trigger_sounds(triggers[ev]):
+			if not sounds.has(sid):
+				out.append("audio.json: trigger '%s' -> nieznany dzwiek '%s'" % [ev, sid])
+	# Q-226: petle – id w sounds, zdarzenia z sygnalem, warunek while ze znanej listy (AudioHub.LOOP_CONDITIONS).
+	var loops: Dictionary = audio.get("loop_triggers", {})
+	for lid: Variant in loops:
+		if not sounds.has(str(lid)):
+			out.append("audio.json: loop_triggers '%s' -> nieznany dzwiek" % lid)
+		if not loops[lid] is Dictionary:
+			out.append("audio.json: loop_triggers '%s' nie jest obiektem" % lid)
+			continue
+		var spec: Dictionary = loops[lid]
+		for kind: String in ["start", "stop", "recheck"]:
+			for ev2: Variant in spec.get(kind, []):
+				if not EventBus.has_signal(StringName(str(ev2))):
+					out.append("audio.json: loop_triggers '%s'.%s '%s' bez sygnalu" % [lid, kind, ev2])
+		if not ["", "alarm"].has(str(spec.get("while", ""))):
+			out.append("audio.json: loop_triggers '%s' – nieznany warunek while '%s'" % [lid, spec.get("while")])
+	return out
+
+
+## M12 (Q-217): data/intro.json – id unikalne, text_key w strings.csv, art_id niepusty, reduced bool.
+func _validate_intro() -> Array[String]:
+	var out: Array[String] = []
+	var keys := _string_keys()
+	var ids := {}
+	for s: Variant in intro:
+		if not s is Dictionary:
+			out.append("intro.json: plansza nie jest obiektem")
+			continue
+		var d: Dictionary = s
+		var id := str(d.get("id", ""))
+		if id == "" or ids.has(id):
+			out.append("intro.json: pusty albo zdublowany id '%s'" % id)
+		ids[id] = true
+		if not keys.has(str(d.get("text_key", ""))):
+			out.append("intro.json '%s': klucz '%s' nie istnieje w strings.csv" % [id, d.get("text_key")])
+		if str(d.get("art_id", "")) == "":
+			out.append("intro.json '%s': brak art_id" % id)
+		if d.has("reduced") and typeof(d["reduced"]) != TYPE_BOOL:
+			out.append("intro.json '%s': reduced nie jest bool" % id)
+	return out
+
+
+## Wszystkie id dzwiekow, ktore moze dac spec triggera (szablon machine_{def}_work – dla kazdej Maszyny).
+func audio_trigger_sounds(spec: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if spec is String:
+		out.append(spec)
+	elif spec is Array:
+		for x: Variant in spec:
+			out.append_array(audio_trigger_sounds(x))
+	elif spec is Dictionary:
+		var d: Dictionary = spec
+		if d.has("sound"):
+			out.append(str(d["sound"]))
+		if d.has("default"):
+			out.append(str(d["default"]))
+		if d.get("map", null) is Dictionary:
+			for k: Variant in d["map"]:
+				out.append(str(d["map"][k]))
+		if d.has("template"):
+			for m: Resource in all(&"machines"):
+				out.append(str(d["template"]).format({"def": String(m.get(&"id"))}))
+	return out
 
 
 func _load_list(path: String, key: String) -> Array:

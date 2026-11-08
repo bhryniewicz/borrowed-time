@@ -344,6 +344,34 @@ signal character_selected(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal pact_chosen(payload: Dictionary)
 
+# M12 – samouczek, menu, zapis zycia w toku (API.md §3.m12)
+@warning_ignore("unused_signal")
+signal tutorial_hint(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal tutorial_queued(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal tutorial_dropped(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal tutorial_reset(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal screen_changed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal menu_opened(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal menu_closed(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal run_saved(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal run_loaded(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal run_cleared(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal run_suspended(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal circle_selected(payload: Dictionary)
+@warning_ignore("unused_signal")
+signal quit_requested(payload: Dictionary)
+
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
 
@@ -357,6 +385,8 @@ var _log_file: FileAccess = null
 var _log_path: String = ""
 var _buffer: PackedStringArray = PackedStringArray()
 var _warned_unknown: Dictionary = {}
+## M12: > 0 = emit() nic nie robi (odtwarzanie zapisu zycia – Save/GameAPI.resume_from_save; stan sie nie zmienia).
+var _muted: int = 0
 
 
 func _notification(what: int) -> void:
@@ -366,6 +396,8 @@ func _notification(what: int) -> void:
 
 ## Emituje sygnal o nazwie `name` (brak sygnalu = jedno ostrzezenie, bez crasha) i dopisuje linie do dziennika.
 func emit(name: StringName, payload: Dictionary = {}) -> void:
+	if _muted > 0:
+		return
 	emitted += 1
 	if has_signal(name):
 		emit_signal(name, payload)
@@ -374,6 +406,19 @@ func emit(name: StringName, payload: Dictionary = {}) -> void:
 		push_warning("EventBus: zdarzenie '%s' bez sygnalu – dopisz do event_bus.gd i API.md" % name)
 	if _log_file != null:
 		_log(name, payload)
+
+
+## M12: wycisza emit() na czas odtwarzania stanu (licznik – pary mute/unmute).
+func mute() -> void:
+	_muted += 1
+
+
+func unmute() -> void:
+	_muted = maxi(0, _muted - 1)
+
+
+func is_muted() -> bool:
+	return _muted > 0
 
 
 func is_logging() -> bool:

@@ -95,12 +95,12 @@ Cienie twarde: `StyleBoxFlat.shadow_size = 6`, `shadow_offset = (6, 6)`, `shadow
 
 | Plik | Rola | `FontFile` ustawienia |
 | --- | --- | --- |
-| `assets/fonts/Silkscreen-Regular.ttf` | `display` | `antialiasing = None`, `hinting = None`, `subpixel_positioning = Disabled`, `fixed_size = 0`, `oversampling = 1`, `fallbacks = [PixelifySans]` |
+| `assets/fonts/BTSilkscreenPL.ttf` (Silkscreen-Regular + glify PL) | `display` | `antialiasing = None`, `hinting = None`, `subpixel_positioning = Disabled`, `fixed_size = 0`, `oversampling = 1`, `fallbacks = [PixelifySans]` |
 | `assets/fonts/PixelifySans-Regular.ttf` (albo Variable z osią 400) | `body` | jw. |
 
 Rozmiary natywne (jedyne dozwolone): Silkscreen **16, 24, 32, 64** (wyjątki ekranów: 40, 96); Pixelify Sans **22** (linia 28; wyjątek 28 na planszy odblokowania). Silkscreen jest ostry w wielokrotnościach 8, Pixelify w wielokrotnościach 11. Żadnych 18, 20, 14.
 
-Polskie znaki: Silkscreen ich nie ma → `fallbacks` na Pixelify Sans (mieszane glify w jednym słowie są dopuszczalne tylko w PL; teksty EN są czyste). Odstęp między znakami Silkscreen domyślny (+1 px); nie używamy wariantu „tight”. `Label.uppercase = true` dla każdego Labela w Silkscreen (zasada WIELKIE LITERY w kodzie, nie w stringach).
+Polskie znaki: Silkscreen ma tylko Ó → baza `BTSilkscreenPL.ttf` („BT Silkscreen PL”: Silkscreen + dorysowane Ą Ć Ę Ł Ń Ś Ź Ż, `art/fonts/gen_silkscreen_pl.py`, Q-004 – `typografia.md`); `fallbacks` na Pixelify Sans zostają dla znaków spoza fontu. Odstęp między znakami Silkscreen domyślny (+1 px); nie używamy wariantu „tight”. `Label.uppercase = true` dla każdego Labela w Silkscreen (zasada WIELKIE LITERY w kodzie, nie w stringach).
 
 Efekt maszyny do pisania (dymek demona, intro): `Label.visible_characters` +1 co 1 tik (30 ms); „Ogranicz ruch” = pełny tekst od razu.
 

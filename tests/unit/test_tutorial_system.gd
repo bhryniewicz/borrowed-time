@@ -100,16 +100,17 @@ func test_death_line_carried_to_next_life() -> void:
 
 
 ## Q-108: TUT_FIRST_OFFER bierze {ttl} z schematics.offer_ttl_s (TextFmt), --override zmienia tekst.
+## M12 (Q-220 c): + {n} = schematics.offer_count.
 func test_first_offer_ttl_from_balance() -> void:
 	GameAPI.start_life({"seed": 1})
 	DB.balance.override("schematics.offer_ttl_s", 25)
 	Run.demon.clear()
 	assert_true(Run.tutorial.trigger(&"FIRST_OFFER"))
 	var shown: Dictionary = rec.of("tutorial_shown").back()
-	assert_eq(shown["args"], {"ttl": "25"})
+	assert_eq(shown["args"], {"ttl": "25", "n": str(int(DB.balance.get_value("schematics.offer_count", 0)))})
 	var said: Dictionary = Run.demon.current if not Run.demon.current.is_empty() else Run.demon.queue.back()
 	assert_eq(said["key"], "TUT_FIRST_OFFER")
-	assert_eq(said["args"], {"ttl": "25"})
+	assert_eq(said["args"], {"ttl": "25", "n": str(int(DB.balance.get_value("schematics.offer_count", 0)))})
 	assert_false(tr("TUT_FIRST_OFFER").format(said["args"]).contains("{"), "brak {x} po podstawieniu")
 
 

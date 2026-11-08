@@ -1,0 +1,181 @@
+extends GutTest
+# M12 §12: Audio (szkielet) – kazdy trigger wskazuje istniejacy dzwiek, pliki (ok) istnieja, brak pliku = cisza,
+# throttling, glosnosci z Settings, audio nie rusza strumieni Rng gry.
+
+var hub: AudioHub
+
+
+func before_each() -> void:
+	Settings.reset()
+	hub = AudioHub.new()
+	add_child_autofree(hub)
+
+
+func after_each() -> void:
+	Settings.reset()
+	Settings.apply()
+
+
+func test_every_trigger_maps_existing_sound() -> void:
+	assert_false(DB.audio.is_empty(), "data/audio.json wczytany")
+	var errs := DB.validate().filter(func(m: String) -> bool: return m.begins_with("audio.json"))
+	assert_eq(errs, [])
+	var sounds: Dictionary = DB.audio["sounds"]
+	assert_gt(sounds.size(), 55, "~60 dzwiekow (kamien M12 §2)")
+	assert_eq((DB.audio["music"] as Dictionary).size(), 4, "4 petle")
+	for m: Resource in DB.all(&"machines"):
+		assert_true(sounds.has("machine_%s_work" % m.get(&"id")), "dzwiek pracy %s" % m.get(&"id"))
+	for r in ["card_r4", "card_r5", "card_r6", "card_r7"]:
+		assert_true(sounds.has(r), "D8j: osobne dzwieki rzadkosci")
+
+
+func test_every_sound_file_exists() -> void:
+	var missing := 0
+	for id: String in DB.audio["sounds"]:
+		var s: Dictionary = DB.audio["sounds"][id]
+		if str(s.get("status", "")) == "missing":
+			missing += 1
+			continue
+		assert_true(ResourceLoader.exists(str(s["file"])), "%s: %s" % [id, s["file"]])
+	for id2: String in DB.audio["music"]:
+		var m: Dictionary = DB.audio["music"][id2]
+		if str(m.get("status", "")) != "missing":
+			assert_true(ResourceLoader.exists(str(m["file"])), "%s: %s" % [id2, m["file"]])
+	assert_true(missing <= (DB.audio["sounds"] as Dictionary).size())
+	gut.p("audio.json: %d dzwiekow czeka na pliki (status missing – Animator, Q-216)" % missing)
+
+
+func test_resolve_mapping() -> void:
+	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 6, "is_bad": false}), ["card_r6"])
+	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 2, "is_bad": false}), ["card_flip"])
+	assert_eq(AudioHub.resolve(&"card_revealed", {"rarity": 5, "is_bad": true}), ["card_bad"])
+	assert_eq(AudioHub.resolve(&"machine_cycle_started", {"def": "sand_cage"}), ["machine_sand_cage_work"])
+	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": true}), ["victim_marked"])
+	assert_eq(AudioHub.resolve(&"victim_arrived", {"rare": false, "marked": false}), ["victim_fall"])
+	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "machine"}), ["loot_blood"])
+	assert_eq(AudioHub.resolve(&"currency_changed", {"currency": "blood", "source": "build"}), [])
+	assert_eq(AudioHub.resolve(&"life_started", {}), [], "brak triggera = nic")
+
+
+func test_missing_file_is_silent() -> void:
+	(DB.audio["sounds"] as Dictionary)["zz_missing"] = {"file": "res://assets/sfx/zz_nope.wav", "bus": "SFX"}
+	assert_false(hub.play_sound("zz_missing"))
+	assert_false(hub.play_sound("unknown_id"))
+	assert_eq(hub.silent, 2)
+	assert_eq(hub.played, 0)
+	DB.reload()
+
+
+func test_throttle_same_id() -> void:
+	var path := "res://__test_stream.wav"
+	(DB.audio["sounds"] as Dictionary)["zz_test"] = {"file": path, "bus": "SFX", "volume_db": 0, "pitch_var": 0.05}
+	hub.set(&"_streams", {path: AudioStreamWAV.new()})
+	assert_true(hub.play_sound("zz_test"))
+	assert_false(hub.play_sound("zz_test"), "drugi raz w < throttle_ms")
+	assert_eq(hub.throttled, 1)
+	DB.reload()
+
+
+func test_volume_from_settings() -> void:
+	Settings.set_value(&"volume_music", 0.25)
+	var idx := AudioServer.get_bus_index(&"Music")
+	assert_gt(idx, 0)
+	assert_almost_eq(AudioServer.get_bus_volume_db(idx), linear_to_db(0.25), 0.01)
+	Settings.set_value(&"volume_voice", 0.5)
+	assert_almost_eq(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Voice")), linear_to_db(0.5), 0.01)
+
+
+func test_no_rng_stream_used() -> void:
+	Rng.set_seed(77)
+	var before := JSON.stringify(Rng.state())
+	var path := "res://__test_stream.wav"
+	(DB.audio["sounds"] as Dictionary)["card_r6"]["file"] = path
+	hub.set(&"_streams", {path: AudioStreamWAV.new()})
+	for i in 50:
+		EventBus.emit(&"card_revealed", {"rarity": 6, "is_bad": false})
+		hub.set(&"_last_ms", {})
+	hub.play_music("cellar_loop")
+	assert_gt(hub.played, 0)
+	assert_eq(JSON.stringify(Rng.state()), before, "audio ma wlasny RNG – strumienie gry bez zmian")
+	DB.reload()
+
+
+func test_screen_music() -> void:
+	EventBus.emit(&"screen_changed", {"id": "main_menu", "from": "", "depth": 1})
+	assert_eq(hub.music_id, "menu_loop")
+	EventBus.emit(&"screen_changed", {"id": "settings", "from": "main_menu", "depth": 2})
+	assert_eq(hub.music_id, "menu_loop", "ekran bez wpisu – muzyka bez zmian")
+	EventBus.emit(&"screen_changed", {"id": "cellar", "from": "main_menu", "depth": 1})
+	assert_eq(hub.music_id, "cellar_loop")
+
+
+# --- Q-226: petla alarmu (osobny odtwarzacz poza pula) ------------------------------------------------------
+
+func _loop_hub() -> AudioHub:
+	var path := "res://__test_alarm_loop.wav"
+	(DB.audio["sounds"] as Dictionary)["alarm_loop"]["file"] = path
+	hub.set(&"_streams", {path: AudioStreamWAV.new()})
+	return hub
+
+
+func _enter_alarm() -> void:
+	var threshold := float(DB.balance.get_value("hourglass.alarm_threshold_s", 30.0))
+	var over := Run.sand_ticks - DB.balance.s_to_ticks(threshold - 1.0)
+	Hourglass.remove_sand(over, &"test")
+
+
+func test_alarm_loop_starts_and_stops_with_alarm() -> void:
+	GameAPI.start_life({"seed": 3})
+	var h := _loop_hub()
+	var pool_before: int = (h.get(&"_pool") as Array).size()
+	assert_false(h.is_loop_playing("alarm_loop"))
+	_enter_alarm()
+	assert_true(Hourglass.alarm)
+	assert_true(h.is_loop_playing("alarm_loop"), "alarm_started -> petla gra")
+	assert_eq((h.get(&"_pool") as Array).size(), pool_before, "petla poza pula SFX")
+	Hourglass.add_sand(DB.balance.s_to_ticks(10.0), &"test")
+	assert_false(Hourglass.alarm)
+	assert_false(h.is_loop_playing("alarm_loop"), "alarm_ended -> cisza")
+	GameAPI.end_life(&"test")
+	DB.reload()
+
+
+func test_alarm_loop_stops_in_pause_and_resumes() -> void:
+	GameAPI.start_life({"seed": 3})
+	var h := _loop_hub()
+	_enter_alarm()
+	assert_true(h.is_loop_playing("alarm_loop"))
+	Hourglass.push_pause(&"menu")
+	assert_false(h.is_loop_playing("alarm_loop"), "pauza -> cisza (jak tykanie)")
+	Hourglass.pop_pause(&"menu")
+	assert_true(h.is_loop_playing("alarm_loop"), "koniec pauzy, alarm trwa -> petla wraca")
+	EventBus.emit(&"menu_opened", {"kind": "main", "source": "test"})
+	assert_false(h.is_loop_playing("alarm_loop"), "menu -> cisza")
+	GameAPI.end_life(&"test")
+	DB.reload()
+
+
+func test_alarm_loop_not_started_while_paused() -> void:
+	GameAPI.start_life({"seed": 3})
+	var h := _loop_hub()
+	Hourglass.push_pause(&"build")
+	_enter_alarm()
+	assert_true(Hourglass.alarm)
+	assert_false(h.is_loop_playing("alarm_loop"), "alarm w pauzie decyzji – petla czeka")
+	Hourglass.pop_pause(&"build")
+	assert_true(h.is_loop_playing("alarm_loop"))
+	GameAPI.end_life(&"test")
+	DB.reload()
+
+
+func test_alarm_loop_stops_on_death() -> void:
+	GameAPI.start_life({"seed": 3})
+	var h := _loop_hub()
+	_enter_alarm()
+	assert_true(h.is_loop_playing("alarm_loop"))
+	GameAPI.end_life(&"sand_out")
+	assert_false(Run.is_alive)
+	assert_false(h.is_loop_playing("alarm_loop"), "life_ended -> cisza")
+	EventBus.emit(&"pause_changed", {"paused": false, "reason": "test", "reasons": []})
+	assert_false(h.is_loop_playing("alarm_loop"), "bez zycia recheck nie wlacza petli")
+	DB.reload()

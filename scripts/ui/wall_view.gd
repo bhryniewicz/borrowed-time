@@ -57,6 +57,7 @@ func _ready() -> void:
 	add_child(_wall)
 	_chute = UiAssets.sprite(&"cellar_chute")
 	_chute.position = CHUTE_POS
+	TutorialHint.tag(_chute, "chute")
 	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chute.gui_input.connect(_on_chute_input)
 	add_child(_chute)
@@ -256,8 +257,14 @@ func _build_rings(n: int, crowd_level := 0) -> void:
 		if locked:
 			var p := UiBits.panel(&"PanelRingLock")
 			var row := UiBits.hbox(4)
-			row.add_child(UiBits.label(tr("UI_RING"), &"LabelLabel", Pal.FLESH_DARK))
 			var k := i - n
+			# Audyt M12 (PL): „PIERŚCIEŃ” + cena nie mieści się w 140 px mocowania – wtedy sama cena (nazwa w tooltipie).
+			var rl := UiBits.label(tr("UI_RING"), &"LabelLabel", Pal.FLESH_DARK)
+			var fnt := rl.get_theme_font(&"font")
+			if fnt == null or fnt.get_string_size(rl.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= 60.0:
+				row.add_child(rl)
+			else:
+				rl.free()
 			if crowd_level + k < prices.size():
 				row.add_child(UiBits.currency_icon("blood"))
 				row.add_child(UiBits.label(str(int(prices[crowd_level + k])), &"LabelLabel", Pal.FLESH_DARK))

@@ -13,7 +13,7 @@
       "file": "assets/fonts/silkscreen.tres",
       "category": "Fundamenty",
       "status": "ok",
-      "source": "assets/fonts/Silkscreen-Regular.ttf (fallback PixelifySans)"
+      "source": "assets/fonts/BTSilkscreenPL.ttf (Silkscreen + glify PL, art/fonts/gen_silkscreen_pl.py; fallback PixelifySans)"
     },
     {
       "id": "font_body",
@@ -17013,6 +17013,340 @@
       ],
       "status": "placeholder",
       "source": "art/anim/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.json"
+    },
+    {
+      "id": "theme_9p_check_box",
+      "file": "assets/theme/9p_check_box.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_check_box.json"
+    },
+    {
+      "id": "theme_9p_check_box_on",
+      "file": "assets/theme/9p_check_box_on.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_check_box_on.json"
+    },
+    {
+      "id": "theme_9p_slider_grabber",
+      "file": "assets/theme/9p_slider_grabber.png",
+      "size": [
+        16,
+        32
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_slider_grabber.json"
+    },
+    {
+      "id": "theme_9p_slider_grabber_hot",
+      "file": "assets/theme/9p_slider_grabber_hot.png",
+      "size": [
+        16,
+        32
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_slider_grabber_hot.json"
+    },
+    {
+      "id": "theme_9p_slider_track",
+      "file": "assets/theme/9p_slider_track.png",
+      "size": [
+        10,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_slider_track.json"
+    },
+    {
+      "id": "theme_9p_slider_fill",
+      "file": "assets/theme/9p_slider_fill.png",
+      "size": [
+        4,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_slider_fill.json"
+    },
+    {
+      "id": "theme_9p_option_arrow",
+      "file": "assets/theme/9p_option_arrow.png",
+      "size": [
+        14,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_option_arrow.json"
+    },
+    {
+      "id": "theme_9p_popup",
+      "file": "assets/theme/9p_popup.png",
+      "size": [
+        22,
+        22
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_popup.json"
+    },
+    {
+      "id": "theme_9p_popup_hover",
+      "file": "assets/theme/9p_popup_hover.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_popup_hover.json"
+    },
+    {
+      "id": "theme_9p_menu_window",
+      "file": "assets/theme/9p_menu_window.png",
+      "size": [
+        36,
+        36
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_menu_window.json"
+    },
+    {
+      "id": "theme_9p_menu_alarm",
+      "file": "assets/theme/9p_menu_alarm.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_menu_alarm.json"
+    },
+    {
+      "id": "theme_9p_choice",
+      "file": "assets/theme/9p_choice.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_choice.json"
+    },
+    {
+      "id": "theme_9p_choice_on",
+      "file": "assets/theme/9p_choice_on.png",
+      "size": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/src/theme_9p_choice_on.json"
+    },
+    {
+      "id": "intro_pact",
+      "file": "assets/sprites/menu/intro_pact.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 1/5 – cyrograf: demon za ladą, pergamin z podpisem (tusz scab), pieczęć, pióro"
+    },
+    {
+      "id": "intro_hourglass",
+      "file": "assets/sprites/menu/intro_hourglass.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 2/5 – klepsydra gry ×8 między łańcuchami, portret demona"
+    },
+    {
+      "id": "intro_cellar",
+      "file": "assets/sprites/menu/intro_cellar.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 3/5 – piwnica: Zsyp, trzy ofiary, Łoże, plamy krwi"
+    },
+    {
+      "id": "intro_cellar_reduced",
+      "file": "assets/sprites/menu/intro_cellar_reduced.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 3/5, krew ograniczona (F4): Zsyp i Łoże _reduced, bez plam"
+    },
+    {
+      "id": "intro_years",
+      "file": "assets/sprites/menu/intro_years.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 4/5 – lata (ikona Lat ×4) i demon za ladą"
+    },
+    {
+      "id": "intro_scars",
+      "file": "assets/sprites/menu/intro_scars.png",
+      "size": [
+        560,
+        200
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-217, Q-005) – złożenie z istniejących sprite'ów; docelowa ilustracja po MVP. Intro 5/5 – sylwetka zmarłego, pusta klepsydra alarm, Blizny"
+    },
+    {
+      "id": "logo_mark",
+      "file": "assets/sprites/menu/logo_mark.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 4,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-005) – znak logo: klepsydra gry ×2 na skrzyżowanych łańcuchach; napis BORROWED TIME robi UI fontem (LabelTimer); docelowe logo i ikona aplikacji – M14"
+    },
+    {
+      "id": "menu_cellar",
+      "file": "assets/sprites/menu/menu_cellar.png",
+      "size": [
+        384,
+        360
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/menu/gen_menu.py",
+      "note": "ROBOCZE (Q-005) – tło prawej części menu głównego: ściana, posadzka, łańcuchy, rura z mocowaniami żarówek; demon, klepsydra, żarówki i plamy to osobne węzły sceny"
+    },
+    {
+      "id": "menu_bulb_flicker",
+      "file": "assets/anim/menu/menu_bulb_flicker.png",
+      "category": "Animacje",
+      "size": [
+        6,
+        6
+      ],
+      "frames": 3,
+      "fps": 8,
+      "loop": true,
+      "durations": [
+        40,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/menu/menu.tres",
+      "animations": [
+        "bulb_flicker"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/menu/menu_bulb_flicker.json"
+    },
+    {
+      "id": "menu_hourglass_idle",
+      "file": "assets/anim/menu/menu_hourglass_idle.png",
+      "category": "Animacje",
+      "size": [
+        14,
+        21
+      ],
+      "frames": 6,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/menu/menu.tres",
+      "animations": [
+        "hourglass_idle"
+      ],
+      "status": "placeholder",
+      "source": "art/anim/menu/menu_hourglass_idle.json"
     }
   ]
 }

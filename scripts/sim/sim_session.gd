@@ -24,7 +24,8 @@ func run(args: PackedStringArray) -> int:
 	if err != "":
 		printerr("headless_runner: " + err)
 		return EXIT_BAD_ARGS
-	Save.enabled = false
+	Save.enabled = false  # Q-228: read_run() = {} – zapisane zycie gracza (user://run.json) nie wplywa na symulacje
+	Settings.persist = false  # Q-228: symulacja nie zapisuje user://settings.cfg (i go nie wczytuje – boot.gd)
 	GameAPI.sim_mode = true
 	GameAPI.max_ticks = int(_opts["max_ticks"])
 	# M11: --allow-locked – begin_life przyjmuje tez zablokowane postacie (macierz postac × bot).
