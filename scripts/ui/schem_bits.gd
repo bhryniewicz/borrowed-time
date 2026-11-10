@@ -1,6 +1,8 @@
 # Klocki Stołu kreślarskiego i oferty schematu (M5; makieta ScreenSchematics v141, system designu – D56): węzeł
 # pergaminu (ramka stanu 58×58 + rysunek tuszem / sylwetka / kłódka / pieczęć) w skali ×3, płaskie panele
 # z krawędzią `ink` (CSS `.sx-*`), teksty stanu węzła. Dane tylko z `snapshot.run.schematics.nodes[]` – nic nie liczy.
+# v3 (G6): grafiki Stołu, oferty, Warsztatu i Lady to ilustracje tuszem – wpis manifestu `scale` 1 + `display_scale`
+# + `filter: linear`; rozmiar na ekranie i filtr liczy `art()` (niżej), UI pikselowe zostaje Nearest.
 class_name SchemBits
 extends RefCounted
 
@@ -63,8 +65,49 @@ static func node_art(n: Dictionary, selected := false, scale := S) -> Control:
 	return c
 
 
+## E1 (Stół 1:1 ze wzorcem v3): węzeł w dowolnym rozmiarze ekranu `px` (ramka 58×58 siatki → px). Warstwy jak
+## `node_art`; pliki v3 to siatka ×3 (ramka 174, rysunek 144, pieczęć 33), więc rozmiar = plik × px / 174.
+static func node_art_px(n: Dictionary, selected := false, px := 130.0) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.custom_minimum_size = Vector2(px, px)
+	c.size = c.custom_minimum_size
+	var k := px / float(NODE_PX * S)
+	var st := str(n.get("state", "locked"))
+	_layer_px(c, FRAME.get(st, &"schem_node_locked"), Vector2.ZERO, k)
+	var mid := str(n.get("machine", ""))
+	if st == "bought" or st == "available":
+		_layer_px(c, StringName("schem_ink_" + mid), INK_AT, k)
+	elif st == "goal" and bool(n.get("known", false)):
+		_layer_px(c, StringName(str(n.get("silhouette_id", ""))), INK_AT, k)
+	if st == "legendary_locked":
+		_layer_px(c, &"icon_lock_closed", LOCK_AT, k, Vector2(16, 16) * S)
+	if st == "bought" and not is_start(n):
+		_layer_px(c, &"schem_seal", SEAL_AT, k)
+	if st == "goal":
+		_layer_px(c, &"schem_seal_goal", SEAL_GOAL_AT, k)
+	if selected:
+		_layer_px(c, &"schem_node_selected", Vector2.ZERO, k)
+	return c
+
+
+## Warstwa węzła w skali `k` (px ekranu / px pliku ×3); `box` – stały kadr (px siatki ×3) zamiast rozmiaru pliku.
+static func _layer_px(c: Control, id: StringName, at: Vector2, k: float, box := Vector2.ZERO) -> void:
+	var r := TextureRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.texture = UiAssets.texture(id)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	UiAssets.linear(r)
+	var sz := box if box != Vector2.ZERO else Vector2(r.texture.get_size())
+	r.size = (sz * k).round()
+	r.custom_minimum_size = r.size
+	r.position = (at * S * k).round()
+	c.add_child(r)
+
+
 static func _layer(c: Control, id: StringName, at: Vector2, scale: int) -> void:
-	var r := UiAssets.sprite(id, scale)
+	var r := art(id, scale)
 	r.position = at * scale
 	c.add_child(r)
 
@@ -174,6 +217,20 @@ static func goal_lines(n: Dictionary) -> Array:
 	return out
 
 
+## E1: cel pełnym zdaniem (`Kill or spare 30 victims in verdict machines`) – [[tekst, ma, potrzeba]]; Trofea/Ocaleni
+## tier III – dotychczasowe linie `SCHEM_GOAL_LOOT_<F>_FMT`.
+static func goal_full_lines(n: Dictionary) -> Array:
+	var g: Dictionary = n.get("goal", {})
+	var fam := str(g.get("family", n.get("family", "")))
+	var out: Array = []
+	for line: Array in goal_lines(n):
+		out.append(line)
+	if int(g.get("victims_need", 0)) > 0 and not out.is_empty():
+		out[0] = [TranslationServer.translate("SCHEM_GOAL_FULL_FMT").format({"family": family_name(fam).to_lower(),
+			"max": int(g.get("victims_need", 0))}), int(g.get("victims", 0)), int(g.get("victims_need", 0))]
+	return out
+
+
 ## Tooltip węzła: nazwa · stan, cel (gdy niespełniony i niekupiony).
 static func tooltip(n: Dictionary) -> String:
 	var t := "%s · %s" % [name_of(n), status_text(n)]
@@ -243,3 +300,30 @@ static func res_box(icon_id: StringName, text: String, icon_scale := 2) -> Panel
 	row.add_child(UiBits.label(text, &"LabelTitle"))
 	p.add_child(row)
 	return p
+
+
+# --- v3 (G6) – ilustracje tuszem --------------------------------------------------------------------------------
+# Rozmiar na ekranie i filtr z UiAssets (display_scale / filter z data/assets.json); skala pixel artu `pixel_scale`
+# przeliczana przez UiAssets względem dawnej skali (`_old_scale` – np. rysunek tuszem ×3 na Stole, ×2 na karcie
+# oferty), `mult` – dodatkowe powiększenie.
+static func art_size(id: StringName, pixel_scale := 0, mult := 1.0) -> Vector2:
+	return (UiAssets.screen_size(id, pixel_scale) * mult).round()
+
+
+static func art(id: StringName, pixel_scale := 0, mult := 1.0) -> TextureRect:
+	var r := TextureRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_art(r, id, pixel_scale, mult)
+	return r
+
+
+static func set_art(r: TextureRect, id: StringName, pixel_scale := 0, mult := 1.0) -> void:
+	UiAssets.set_sprite(r, id, pixel_scale)
+	r.custom_minimum_size = art_size(id, pixel_scale, mult)
+	r.size = r.custom_minimum_size
+
+
+## Maszyna (sprite spoczynku) w Warsztacie i na Stole: v3 `<art_id>` (192×192, ×0,5 = 96 px) z wariantem krwi;
+## `mult` – powiększenie względem pola 96 px (pixel art: skala z manifestu × mult).
+static func machine_art(art_id: StringName, mult := 1.0) -> TextureRect:
+	return art(UiAssets.blood_variant(art_id), 0, mult)

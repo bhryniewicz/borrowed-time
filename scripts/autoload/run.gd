@@ -377,6 +377,8 @@ func snapshot() -> Dictionary:
 		"hand": hand.to_json() if hand != null else {},
 		"upgrades": upgrades.to_json() if upgrades != null else {},
 		"demon": demon.state_json() if demon != null else {},
+		"demon_phase": demon.phase() if demon != null else 1,
+		"cellar_panel": CellarPanel.to_json() if is_alive and machines != null else {},
 		"tutorial": tutorial.to_json() if tutorial != null else {},
 	}
 	d.merge(Hourglass.snapshot())

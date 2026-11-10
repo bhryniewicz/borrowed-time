@@ -16,7 +16,8 @@ const PAUSE: StringName = &"envelope"
 const FINE_PRINT: StringName = &"fine_print"
 const BLACK: StringName = &"black"
 const SOURCE_PREFIX := "card:"
-## Stany sesji otwierania.
+## Stany sesji otwierania. closed = Koperta lezy zamknieta na stole (v3, 09.11.2026) – akcja tear_envelope -> reveal.
+const ST_CLOSED: StringName = &"closed"
 const ST_REVEAL: StringName = &"reveal"
 const ST_PICK: StringName = &"pick"
 const ST_READY: StringName = &"ready"
@@ -54,6 +55,8 @@ var bought: Dictionary = {}
 ## Wszystkie otwarte (z darmowymi i Drobnym Drukiem): id -> liczba (metryki).
 var opened: Dictionary = {}
 var free_used: int = 0
+## Ostatnio kupiona Koperta (platna albo z Talii) – odczyt panelu Piwnicy v3 (CellarPanel).
+var last_bought: StringName = &""
 ## Laski wziete w zyciu: id karty -> sztuki (D8b).
 var blessings_taken: Dictionary = {}
 var reroll_used: int = 0
@@ -216,6 +219,7 @@ func buy(id: StringName, free: bool = false) -> Dictionary:
 		bought[id] = int(bought.get(id, 0)) + 1
 		effects.consume(EffectSystem.ON_ENVELOPE_BUY, {"envelope": String(id)})
 	opened[id] = int(opened.get(id, 0)) + 1
+	last_bought = id
 	var safe := false
 	if e.id == BLACK:
 		safe = black_opened == 0 and effects.has_flag(&"black_first_safe")
@@ -386,11 +390,30 @@ func _open_session(e: EnvelopeDef, free: bool, cost: Dictionary, cards: Array[Di
 		session["state"] = ST_SIGN
 		if not cards.is_empty():
 			(cards[0] as Dictionary)["revealed"] = true
+	elif bool(DB.balance.get_value("envelopes.open_sealed", false)):
+		# v3: zakupiona Koperta lezy zamknieta – karty juz wylosowane (ten sam moment co przed zmiana, Rng bez zmian),
+		# rozerwanie = akcja tear_envelope (envelope_torn dopiero wtedy). Drobny Druk startuje bez tego (oferta).
+		session["state"] = ST_CLOSED
 	Hourglass.push_pause(PAUSE)
 	EventBus.emit(&"screen_opened", {"id": String(PAUSE), "machine": ""})
+	if session["state"] == ST_CLOSED:
+		EventBus.emit(&"envelope_placed", {"envelope": String(e.id), "pick": String(e.pick),
+			"count": cards.size(), "free": free})
+		return
 	_emit_torn()
 	if e.pick == PICK_DD and not cards.is_empty():
 		_emit_revealed(0)
+
+
+func can_tear() -> bool:
+	return session.get("state", &"") == ST_CLOSED
+
+
+## CLICK TO TEAR IT OPEN: closed -> reveal, envelope_torn (karty bez zmian – wylosowane przy zakupie).
+func tear() -> Dictionary:
+	session["state"] = ST_REVEAL
+	_emit_torn()
+	return {"envelope": String(session["envelope"]), "count": (session["cards"] as Array).size()}
 
 
 func _emit_torn() -> void:
@@ -484,6 +507,8 @@ func can_reroll() -> Dictionary:
 		return _no(&"no_session")
 	if reroll_used >= int(effects.stat(&"envelope_reroll_uses")):
 		return _no(&"no_reroll")
+	if session["state"] == ST_CLOSED:
+		return _no(&"closed")
 	if not (session["state"] == ST_REVEAL or session["state"] == ST_PICK or session["state"] == ST_READY):
 		return _no(&"taken")
 	for w: Dictionary in session["cards"]:
@@ -772,8 +797,9 @@ func _card_json(w: Dictionary) -> Dictionary:
 	return out
 
 
-## Sesja stolu (Q-151): mode = pick Koperty, state = reveal|pick|ready|sign|hand_full (szczegolowy stan logiki),
-## phase = torn|hand_full (sesja startuje rozerwana – rozerwanie gra tylko animacja), picked = indeks wybranej (−1).
+## Sesja stolu (Q-151): mode = pick Koperty, state = closed|reveal|pick|ready|sign|hand_full (szczegolowy stan
+## logiki), phase = closed|torn|hand_full (closed – Koperta zamknieta, akcja tear_envelope; v3 09.11.2026),
+## picked = indeks wybranej (−1).
 func session_json() -> Dictionary:
 	if session.is_empty():
 		return {}
@@ -800,11 +826,20 @@ func session_json() -> Dictionary:
 		pend.append(pj)
 	var e := env_def(session["envelope"])
 	return {"envelope": String(session["envelope"]), "mode": String(session["pick"]), "pick": String(session["pick"]),
-		"state": String(session["state"]), "phase": "hand_full" if session["state"] == ST_HAND_FULL else "torn",
+		"state": String(session["state"]), "phase": _phase(),
 		"free": session["free"], "price": session["price"], "cards": cards, "picked": picked,
 		"reroll_left": maxi(0, int(effects.stat(&"envelope_reroll_uses")) - reroll_used),
 		"say_key": e.say_key if e != null else "", "hand_pending": {"cards": pend},
 		"rerolled": session["rerolled"], "can_reroll": bool(can_reroll()["ok"])}
+
+
+func _phase() -> String:
+	match session.get("state", &""):
+		ST_HAND_FULL:
+			return "hand_full"
+		ST_CLOSED:
+			return "closed"
+	return "torn"
 
 
 static func _revealed_copy(w: Dictionary) -> Dictionary:

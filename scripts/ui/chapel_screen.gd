@@ -1,67 +1,47 @@
-# Kaplica – Pokój Ofiary (M4 §8, Z5; makieta ScreenChapel, system designu v138 – D56; spec
-# docs/grafika/ekrany/backroom.md §Kaplica). Nakładka na pole gry, czas PŁYNIE. Tło `bg_chapel` ×3, napis działu,
-# 4 karty części ciała (snapshot `run.backroom.sacrifices[]`): ikona ×5 w ramce, nazwa, `SAND NOW` + piasek,
-# `UNTIL DEATH` + kara, liczby „przed > po” (`now` → `preview` ze snapshotu), `GIVE THE …` → `decide(sacrifice)`.
-# Oddana: tło `void`, ramka `flesh-dark`, pieczęć `GIVEN`, rozbryzg `sacrifice_splash` tylko przy pełnej krwi
-# (F4); krew ograniczona → ikony `_reduced` (opatrunek). Nic nie liczy.
+# Kaplica – Pokój Ofiary v3 (pakiet E3, D178; wzorzec `Screens/reframed/room-chapel`, `full/chapel`; spec
+# docs/grafika/ekrany/backroom.md §Kaplica). Czas PŁYNIE. Rama RoomFrameV3; z lewej `scene_chapel` (ołtarz), z prawej
+# karty 2×2 części ciała (snapshot `run.backroom.sacrifices[]`): ikona w ramce, nazwa 32, `SAND NOW` + piasek,
+# `UNTIL DEATH` + kara, żeton „przed > po” (`now` → `preview` ze snapshotu) i `GIVE THE …` → `decide(sacrifice)`.
+# Oddana: ramka `flesh-dark`, pieczęć `GIVEN`, rozbryzg `sacrifice_splash` tylko przy pełnej krwi (F4); krew
+# ograniczona → ikony `_reduced` (opatrunek). Pod spodem: zasada (raz na życie) i rząd znaczków HUD (`*_mini`,
+# oddane jasne, reszta przygaszona). Kary to `scab` (W1 §8: minus postaci). Nic nie liczy.
 class_name ChapelScreen
 extends Control
 
 signal close_requested
 
-const CARD_X := 183
-const CARD_STEP := 270
-const CARD_Y := 250
-const CARD_W := 240
-const ICON_BOX := Vector2(96, 96)
-const ICON_SCALE := 5
-const SPLASH_AT := Vector2(-16, 6)
-const SPLASH_SCALE := 4
-const HELP := Rect2(183, 700, 1050, 0)
-const NAV := [
-	[&"backroom", "UI_NAV_BACKROOM"], [&"choir", "UI_NAV_CHOIR"], [&"alembic", "UI_NAV_ALEMBIC"],
-	[&"hooks", "UI_NAV_HOOKS"], [&"chapel", "UI_NAV_CHAPEL"],
-]
+const CARDS := Rect2(648, 152, 1240, 626)
+const CARD_GAP := 16
+const ICON_BOX := Vector2(100, 100)
+const NOTE := Rect2(648, 794, 1240, 174)
 
+var _frame: RoomFrameV3
+var _ui: Control
 var _cards: Control
-var _badge: PanelContainer
+var _note: J4Box
 var _dirty := true
-var _clock := 0.0
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = RoomBits.FIELD
-	clip_contents = false  # M7: portret demona wystaje na ramę (RoomDemon, W2)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(RoomBits.backdrop(&"bg_chapel"))
-	var w := RoomBits.wall(tr("UI_THE_CHAPEL"), tr("UI_CHAPEL_SUB"))
-	w.position = Vector2(40, 156)
-	add_child(w)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame = RoomFrameV3.new()
+	_frame.title_key = "UI_THE_CHAPEL"
+	_frame.crumb_key = "UI_NAV_CHAPEL"
+	_frame.hint_key = "UI_BR_HINT_CHAPEL"
+	_frame.say_key = "UI_DEMON_SAY_CHAPEL"
+	_frame.back_pressed.connect(_back_to_cellar)
+	_frame.crumb_pressed.connect(func() -> void: close_requested.emit())
+	add_child(_frame)
+	_ui = _frame.content
+	_ui.add_child(RoomFrameV3.illustration(&"scene_chapel", "UI_BR_CHAPEL_WHO", "UI_BR_CHAPEL_CAP"))
+	_ui.add_child(RoomFrameV3.head(tr("UI_THE_CHAPEL"), UiBits.label(tr("UI_CHAPEL_SUB"), &"LabelLabel")))
 	_cards = Control.new()
 	_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_cards)
-	var help := UiBits.panel(&"PanelDark")
-	help.position = HELP.position
-	help.custom_minimum_size = Vector2(HELP.size.x, 0)
-	var hl := UiBits.label(tr("UI_CHAPEL_HELP"), &"LabelBody")
-	hl.autowrap_mode = TextServer.AUTOWRAP_WORD
-	help.add_child(hl)
-	add_child(help)
-	_badge = RoomBits.badge_run()
-	add_child(RoomDemon.new("UI_DEMON_SAY_CHAPEL"))  # Q-132 a: demon ze stałym miejscem (W2)
-	add_child(_badge)
-	var nav := UiBits.hbox(8)
-	nav.mouse_filter = Control.MOUSE_FILTER_PASS
-	for n: Array in NAV:
-		var b := RoomBits.small_button(tr(n[1]), n[0] == &"chapel")
-		var id: StringName = n[0]
-		b.pressed.connect(_on_nav.bind(id))
-		nav.add_child(b)
-	nav.add_child(UiBits.label(tr("UI_ESC"), &"LabelLabel", Pal.FLESH_DARK))
-	add_child(nav)
-	nav.reset_size()
-	nav.position = Vector2(roundf((size.x - nav.size.x) * 0.5), size.y - RoomBits.NAV_BOTTOM - nav.size.y)
+	_ui.add_child(_cards)
+	_note = RoomFrameV3.section(NOTE)
+	_ui.add_child(_note)
 	for s: Signal in [EventBus.body_part_sacrificed, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
@@ -71,19 +51,20 @@ func _notification(what: int) -> void:
 		_dirty = true
 
 
-func _process(delta: float) -> void:
-	_clock += delta
-	if _clock >= 0.25:
-		_clock = 0.0
-		RoomBits.set_badge_run(_badge)
+func _process(_delta: float) -> void:
 	if _dirty:
 		_dirty = false
 		refresh()
 
 
+func _back_to_cellar() -> void:
+	close_requested.emit()
+	if Run.screens.has(&"backroom"):
+		GameAPI.decide({"id": "close_screen"})
+
+
 func refresh() -> void:
 	UiBits.clear(_cards)
-	RoomBits.set_badge_run(_badge)
 	if not Run.is_alive:
 		return
 	var acts := {}
@@ -91,74 +72,135 @@ func refresh() -> void:
 		if a["id"] == &"sacrifice":
 			acts[str(a["params"]["part"])] = a
 	var parts: Array = (Run.snapshot().get("backroom", {}) as Dictionary).get("sacrifices", [])
-	for i in parts.size():
+	var w := (CARDS.size.x - CARD_GAP) * 0.5
+	var h := (CARDS.size.y - CARD_GAP) * 0.5
+	for i in mini(parts.size(), 4):
+		var r := Rect2(CARDS.position + Vector2((i % 2) * (w + CARD_GAP), (i / 2) * (h + CARD_GAP)), Vector2(w, h))
 		var sp: Dictionary = parts[i]
-		var card := _card(sp, acts.get(str(sp.get("part", "")), {}))
-		card.position = Vector2(CARD_X + i * CARD_STEP, CARD_Y)
-		_cards.add_child(card)
+		_card(r, sp, acts.get(str(sp.get("part", "")), {}))
+	_build_note(parts)
 
 
-func _card(sp: Dictionary, act: Dictionary) -> PanelContainer:
+func _card(r: Rect2, sp: Dictionary, act: Dictionary) -> void:
 	var given := bool(sp.get("given", false))
-	var p := UiBits.panel(&"PanelPartGiven" if given else &"PanelPart")
-	p.custom_minimum_size = Vector2(CARD_W, 0)
-	var col := UiBits.vbox(8)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var p := J4Box.make([[Pal.INK, 3], [Pal.FLESH_DARK if given else Pal.PANEL, 2]], Pal.VOID if given else Pal.VOID_2,
+		0, Vector4(14, 12, 14, 12))
+	p.position = r.position
+	p.size = r.size
+	p.custom_minimum_size = r.size
+	_cards.add_child(p)
+	var col := UiBits.vbox(12)
 	p.add_child(col)
-	var box := UiBits.panel(&"PanelIconBox")
+	var top := UiBits.hbox(18)
+	top.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var box := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 0, Vector4.ZERO)
 	box.custom_minimum_size = ICON_BOX
-	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	if given and Settings.blood_mode == &"full":  # rozbryzg pod ikoną (F4: tylko pełna krew)
 		var holder := Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var spl := UiBits.icon(&"sacrifice_splash", SPLASH_SCALE)
-		spl.position = SPLASH_AT
+		var spl := UiAssets.sprite(&"sacrifice_splash")
+		spl.position = Vector2(-16, 6)
 		holder.add_child(spl)
 		box.add_child(holder)
+	var icon := StringName(str(sp.get("icon_id", "")))
+	var pic := UiAssets.boxed(UiAssets.blood_variant(icon), ICON_BOX - Vector2(12, 12))
 	var cc := CenterContainer.new()
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var icon := StringName(str(sp.get("icon_id", "")))
-	cc.add_child(UiBits.icon(UiAssets.blood_variant(icon), ICON_SCALE))
+	cc.add_child(pic)
 	box.add_child(cc)
-	col.add_child(box)
-	col.add_child(_center(UiBits.label(tr(str(sp.get("name_key", ""))), &"LabelTitle")))
-	col.add_child(_center(UiBits.label(tr("UI_SAND_NOW"), &"LabelLabel", Pal.FLESH_DARK)))
-	col.add_child(_center(UiBits.label("+%s" % RoomBits.mmss(float(sp.get("sand_s", 0))), &"LabelPlaque",
-		Pal.FLESH_DARK if given else null)))
-	col.add_child(_center(UiBits.label(tr("UI_UNTIL_DEATH"), &"LabelLabel", Pal.FLESH_DARK)))
-	var pen_text := tr(str(sp.get("penalty_key", ""))).format(sp.get("penalty_args", {}))
-	var pen := UiBits.label(pen_text, &"LabelLabel", Pal.BONE_SHADE)
-	pen.autowrap_mode = TextServer.AUTOWRAP_WORD
-	pen.custom_minimum_size = Vector2(CARD_W - 40, 0)
-	col.add_child(_center(pen))
+	top.add_child(box)
+	var info := UiBits.vbox(4)
+	info.add_child(J4Bits.label(tr(str(sp.get("name_key", ""))), &"LabelPlaque", Pal.FLESH_DARK if given else Pal.BONE))
+	info.add_child(J4Bits.label(tr("UI_SAND_NOW"), &"LabelLabel", Pal.FLESH_DARK))
+	var sand := UiBits.hbox(10)
+	sand.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(24, 30)))
+	sand.add_child(J4Bits.label("+%s" % RoomBits.mmss(float(sp.get("sand_s", 0))), &"LabelPlaque",
+		Pal.FLESH_DARK if given else Pal.BONE))
+	info.add_child(sand)
+	top.add_child(info)
+	col.add_child(top)
+	var pen := J4Box.make([[Pal.INK, 2], [Pal.SCAB, 2]], Pal.VOID, 0, Vector4(12, 6, 12, 8))
+	var pc := UiBits.vbox(2)
+	pc.add_child(J4Bits.label(tr("UI_BR_UNTIL_DEATH"), &"LabelLabel", Pal.FLESH))
+	var pt := UiBits.label(tr(str(sp.get("penalty_key", ""))).format(sp.get("penalty_args", {})), &"LabelBody",
+		Pal.BONE_SHADE)
+	pt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pt.custom_minimum_size = Vector2(r.size.x - 70, 0)
+	pc.add_child(pt)
+	pen.add_child(pc)
+	col.add_child(pen)
+	var sp_fill := Control.new()
+	sp_fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(sp_fill)
+	var bottom := HBoxContainer.new()
+	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var st := str(sp.get("stat", ""))
-	col.add_child(_center(UiBits.label("%s > %s" % [_fmt(sp.get("now", 0), st, str(sp.get("op", ""))),
-		_fmt(sp.get("preview", 0), st, str(sp.get("op", "")))])))
+	var tag := J4Box.make([[Pal.INK, 2], [Pal.SCAB, 2]], Pal.VOID, 0, Vector4(10, 4, 10, 4))
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tag.add_child(J4Bits.label("%s > %s" % [_fmt(sp.get("now", 0), st, str(sp.get("op", ""))),
+		_fmt(sp.get("preview", 0), st, str(sp.get("op", "")))], &"LabelLabel", Pal.BONE))
+	bottom.add_child(tag)
+	var sp2 := Control.new()
+	sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sp2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom.add_child(sp2)
 	if given:
 		var stamp := UiBits.panel(&"PanelStamp")
 		stamp.add_child(UiBits.label(tr("UI_GIVEN")))
-		stamp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		col.add_child(stamp)
+		bottom.add_child(stamp)
 	else:
 		var b := RoomBits.small_button(tr("UI_GIVE_FMT").format({"part": tr(str(sp.get("name_key", "")))}), true)
-		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		b.custom_minimum_size = Vector2(0, 40)
 		var ok := bool(act.get("enabled", false))
 		b.disabled = not ok
 		if not ok:
 			b.text = tr("WHY_%s" % str(act.get("why_disabled", "unknown")).to_upper())
 		b.pressed.connect(func() -> void: GameAPI.decide({"id": "sacrifice", "params": act["params"]}))
-		col.add_child(b)
-	return p
+		bottom.add_child(b)
+	col.add_child(bottom)
 
 
-func _center(l: Control) -> Control:
-	if l is Label:
-		(l as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	return l
+## Zasada i znaczki HUD: oddane części jasne, pozostałe przygaszone (`modulate` – wyjątek alfy jak niewyryte perki).
+func _build_note(parts: Array) -> void:
+	UiBits.clear(_note)
+	var col := UiBits.vbox(12)
+	var row := UiBits.hbox(16)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.add_child(UiAssets.boxed(&"icon_sacrifice_finger_mini", Vector2(28, 28)))
+	var t := UiBits.label(tr("UI_CHAPEL_HELP"), &"LabelBody", Pal.BONE)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size = Vector2(NOTE.size.x - 90, 0)
+	row.add_child(t)
+	col.add_child(row)
+	var lab := UiBits.hbox(10)
+	lab.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var dot := J4Bits.waiting_dot()
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	lab.add_child(dot)
+	lab.add_child(J4Bits.label(tr("UI_BR_HUD_BADGE"), &"LabelLabel", Pal.BONE_SHADE))
+	col.add_child(lab)
+	var badges := UiBits.hbox(96)
+	badges.alignment = BoxContainer.ALIGNMENT_BEGIN
+	for sp: Dictionary in parts:
+		var b := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 0, Vector4(6, 6, 6, 6))
+		var mini := StringName("icon_sacrifice_%s_mini" % str(sp.get("part", "")))
+		var ic := UiAssets.boxed(mini, Vector2(32, 32))
+		if not bool(sp.get("given", false)):
+			ic.modulate = Color(1, 1, 1, 0.4)
+		b.add_child(ic)
+		b.tooltip_text = tr(str(sp.get("name_key", "")))
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		badges.add_child(b)
+	var pad := MarginContainer.new()
+	pad.add_theme_constant_override(&"margin_left", 48)
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pad.add_child(badges)
+	col.add_child(pad)
+	_note.add_child(col)
 
 
-## Wartość statu do plakietki „przed > po” (tylko zapis liczby ze snapshotu): `_s` → `8 S`, mnożnik → `×1.25`.
+## Wartość statu do żetonu „przed > po” (tylko zapis liczby ze snapshotu): `_s` → `8 S`, mnożnik → `×1.25`.
 static func _fmt(v: Variant, stat: String, op: String) -> String:
 	var f := float(v)
 	var n := str(int(f)) if is_equal_approx(f, roundf(f)) else ("%.2f" % f).rstrip("0").rstrip(".")
@@ -167,14 +209,3 @@ static func _fmt(v: Variant, stat: String, op: String) -> String:
 	if op in ["mult", "layer"]:
 		return "×%s" % n
 	return n
-
-
-func _on_nav(id: StringName) -> void:
-	if id == &"chapel":
-		return
-	close_requested.emit()  # Kaplica → Zaplecze (close_screen); dalej mapa obsłuży wybór
-	if id != &"backroom":
-		for a: Dictionary in GameAPI.available_actions():
-			if a["id"] == &"open_room" and str(a["params"].get("room", "")) == String(id) \
-					and bool(a.get("enabled", false)):
-				GameAPI.decide({"id": "open_room", "params": a["params"]})

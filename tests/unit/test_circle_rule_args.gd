@@ -3,7 +3,7 @@ extends GutTest
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
-const KEYS := ["circle", "threshold", "stage_pcts", "stage_shift_pp", "scene_pct", "shackle_choices",
+const KEYS := ["circle", "threshold", "stage_pcts", "stage_pcts_list", "stage_shift_pp", "scene_pct", "shackle_choices",
 	"marked_cut_pct", "years_price_pct", "final_shackles"]
 const FMT := ("{threshold}|{stage_shift_pp}|{scene_pct}|{shackle_choices}|{marked_cut_pct}|{years_price_pct}"
 	+ "|{final_shackles}")
@@ -48,6 +48,8 @@ func _close(ys: YearsSystem) -> void:
 func _assert_ints(d: Dictionary, what: String) -> void:
 	for k: Variant in d:
 		var v: Variant = d[k]
+		if v is String:
+			continue  # stage_pcts – tekst (E7), sprawdzany w test_stage_pcts_text
 		if v is Array:
 			for x: Variant in v:
 				assert_typeof(x, TYPE_INT, "%s.%s[] int" % [what, k])
@@ -81,7 +83,25 @@ func test_known_values() -> void:
 	assert_eq(DB.circle_rule_args(6)["marked_cut_pct"], 25)
 	assert_eq(DB.circle_rule_args(6)["years_price_pct"], 25)
 	assert_eq(DB.circle_rule_args(7)["final_shackles"], 2)
-	assert_eq(DB.circle_rule_args(2)["stage_pcts"], [20, 45, 70, 85])
+	assert_eq(DB.circle_rule_args(2)["stage_pcts_list"], [20, 45, 70, 85])
+
+
+## E7: zasada Kregu II pokazywala tablice „at [20, 45, 70, 85]%” – stage_pcts to gotowy tekst.
+func test_stage_pcts_text() -> void:
+	assert_eq(DB.circle_rule_args(1)["stage_pcts"], "25 / 50 / 75 / 90")
+	assert_eq(DB.circle_rule_args(2)["stage_pcts"], "20 / 45 / 70 / 85")
+	assert_typeof(DB.circle_rule_args(2)["stage_pcts"], TYPE_STRING)
+	for n in range(1, DB.circle_count() + 1):
+		var text: String = tr(str(DB.circle(n).get("rule_key", ""))).format(DB.circle_rule_args(n))
+		assert_false(text.contains("["), "Krag %d bez tablicy: %s" % [n, text])
+		assert_false(text.contains("{"), "Krag %d bez pustych {x}: %s" % [n, text])
+	var loc := TranslationServer.get_locale()
+	DB.balance.override("circles.2.stage_pcts", [0.2, 0.455, 0.7, 0.85])
+	TranslationServer.set_locale("en")
+	assert_eq(DB.circle_rule_args(2)["stage_pcts"], "20 / 45.5 / 70 / 85", "nadpisanie, niecalkowite z 0,01")
+	TranslationServer.set_locale("pl")
+	assert_eq(DB.circle_rule_args(2)["stage_pcts"], "20 / 45,5 / 70 / 85", "przecinek w PL (TextFmt)")
+	TranslationServer.set_locale(loc)
 
 
 func test_override_follows() -> void:

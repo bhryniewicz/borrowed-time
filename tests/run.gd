@@ -6,6 +6,8 @@ extends SceneTree
 
 ## tests/scenes (M3, Q-054): tylko pliki test_*.gd (Grafik + Mechanik); *_probe.gd to sceny do zrzutow.
 const TEST_DIRS: Array[String] = ["res://tests/unit", "res://tests/stats", "res://tests/sim", "res://tests/scenes"]
+## Pliki testow w user://test_tmp/<pid>/ – dwa procesy Godota naraz nie nadpisuja sobie zapisow i dziennikow.
+const TMP := preload("res://tests/tmp_paths.gd")
 
 
 func _initialize() -> void:
@@ -14,13 +16,14 @@ func _initialize() -> void:
 
 func _main() -> void:
 	await process_frame
+	TMP.clear()  # pozostalosci po procesie o tym samym pid
 	var save := root.get_node(^"/root/Save")
 	save.set(&"enabled", false)
-	save.set(&"path", "user://test_save.json")
-	save.set(&"run_path", "user://test_run.json")  # setter czysci pamiec podreczna read_run()
+	save.set(&"path", TMP.path("test_save.json"))
+	save.set(&"run_path", TMP.path("test_run.json"))  # setter czysci pamiec podreczna read_run()
 	var settings := root.get_node(^"/root/Settings")
 	settings.set(&"persist", false)
-	settings.set(&"path", "user://test_settings.cfg")
+	settings.set(&"path", TMP.path("test_settings.cfg"))
 	var config: Variant = load("res://addons/gut/gut_config.gd").new()
 	var opts: Dictionary = config.get(&"options")
 	opts["dirs"] = TEST_DIRS
@@ -39,3 +42,7 @@ func _main() -> void:
 	runner.call(&"set_gut_config", config)
 	root.add_child(runner)
 	runner.call(&"run_tests")
+
+
+func _finalize() -> void:
+	TMP.clear()

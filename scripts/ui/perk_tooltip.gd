@@ -1,5 +1,6 @@
-# PerkTooltip 520 px (makieta ScreenScarTree `.st-tip`, Interfejs › PerkTooltip): pasek kolorów gałęzi (1/2/3),
-# ikona ×3 w ramce, nazwa 32, rodzaj i poziom, efekt 22, cena Paktu w ramce `scab` + nota Kręgu V, wymagania
+# PerkTooltip 520 px (E8: wzorzec v3 ScreenScarTree `.tip`; wcześniej makieta `.st-tip`, Interfejs › PerkTooltip):
+# pasek kolorów gałęzi (1/2/3), ikona 70 w polu 88,
+# nazwa 32, rodzaj i poziom, efekt 22, cena Paktu w ramce `scab` + nota Kręgu V, wymagania
 # z kwadracikami, koszt `base + wyryte = cena` i saldo, pasek akcji (CLICK TO CARVE / NEED n MORE SCARS /
 # CARVED · YOURS FOREVER / REQUIRES… ), plakietka NOT YET IN GAME (perk `waiting_for_effect`).
 # Tylko wyświetla węzeł ze snapshotu (`scar_tree.nodes[]` = `buy_perk.preview`) – nic nie liczy.
@@ -8,7 +9,7 @@ extends PanelContainer
 
 const WIDTH := 520
 const TEXT_W := 472
-const ICON_SCALE := 3
+const ICON_BOX := 70
 
 
 func _ready() -> void:
@@ -43,7 +44,8 @@ func show_node(node: Dictionary, scars: int, branch_of: Dictionary) -> void:
 		var price_key := str(node.get("name_key", "")).replace("_NAME", "_PRICE")
 		if tr(price_key) != price_key:
 			var pr := UiBits.panel(&"PanelPriceScab")
-			pr.add_child(_section(tr("UI_TIP_PRICE"), _wrap(CharBits.tr_key(price_key, dargs), Pal.BONE), Pal.ALARM))
+			var pw := _wrap(CharBits.tr_key(price_key, dargs), Pal.BONE, TEXT_W - 40)
+			pr.add_child(_section(tr("UI_TIP_PRICE"), pw, Pal.ALARM))
 			body.add_child(pr)
 		body.add_child(_upper(tr("UI_TIP_PACT_NOTE"), Pal.BONE_SHADE, TEXT_W - 40))
 	if bool(node.get("waiting", false)):
@@ -61,6 +63,12 @@ func show_node(node: Dictionary, scars: int, branch_of: Dictionary) -> void:
 	if not is_root:
 		body.add_child(_cost(node, scars))
 	col.add_child(_action(node, branch, req, scars, is_root))
+	reset_size()
+	_shrink.call_deferred()  # E8: po zawinięciu tekstów – bez pustego pasa pod paskiem akcji
+
+
+func _shrink() -> void:
+	size = Vector2.ZERO
 	reset_size()
 
 
@@ -113,8 +121,9 @@ func _head(node: Dictionary, branch: StringName, is_root: bool) -> Control:
 	var row := UiBits.hbox(18)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var ib := UiBits.panel(&"PanelInsetBare")
-	ib.custom_minimum_size = Vector2(84, 84)
-	var ic := UiBits.icon(StringName(str(node.get("icon_id", "icon_perk_root"))), ICON_SCALE)
+	ib.custom_minimum_size = Vector2(88, 88)
+	# v3 (E8, wzorzec `.tip .ib`): pole 88 (krawędź 4 + wewn. 3 + margines 5) – ikona 70×70
+	var ic := CharBits.art(StringName(str(node.get("icon_id", "icon_perk_root"))), Vector2(ICON_BOX, ICON_BOX))
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ib.add_child(ic)
@@ -126,7 +135,9 @@ func _head(node: Dictionary, branch: StringName, is_root: bool) -> Control:
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.custom_minimum_size = Vector2(TEXT_W - 102, 0)
 	t.add_child(nm)
-	t.add_child(_upper(_kind(node, branch, is_root), Pal.BONE_SHADE))
+	var kd := _upper(_kind(node, branch, is_root), Pal.BONE_SHADE)
+	t.add_theme_constant_override(&"separation", 10)
+	t.add_child(kd)
 	row.add_child(t)
 	p.add_child(row)
 	return p
@@ -291,10 +302,10 @@ func _section(title: String, content: Control, title_color: Color = Pal.FLESH) -
 	return v
 
 
-func _wrap(text: String, color: Color) -> Label:
+func _wrap(text: String, color: Color, w := TEXT_W) -> Label:
 	var l := UiBits.label(text, &"LabelBody", color)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(TEXT_W - 40, 0)
+	l.custom_minimum_size = Vector2(w, 0)
 	l.add_theme_constant_override(&"line_spacing", 2)
 	return l
 

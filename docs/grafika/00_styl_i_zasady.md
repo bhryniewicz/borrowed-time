@@ -2,13 +2,19 @@
 
 > Źródło prawdy o wyglądzie: system designu (artefakt `DESBMqaefapz9UQQwYWv1K`, kopia z 28.10.2026). Źródło prawdy o mechanikach: `../DECYZJE.md`. Gdy makieta w systemie designu pokazuje mechanikę sprzeczną z `DECYZJE.md`, obowiązuje `DECYZJE.md`, a wygląd (kolory, kształty, proporcje) bierzemy z systemu designu. Ten plik jest przeznaczony dla agentów **grafik** i **animator**; zawiera wartości, które można stosować bez zaglądania do HTML.
 
-Gra: **Godot 4, Full HD 1920×1080**, pixel art. Tokeny kolorów skopiowane 1:1: [`tokens.json`](tokens.json).
+Gra: **Godot 4, Full HD 1920×1080**. Tokeny kolorów skopiowane 1:1: [`tokens.json`](tokens.json).
+
+> **Wygląd v3 – kanon (D175, 09.11.2026).** Dwa rodzaje grafiki:
+> - **Ilustracje świata v3** (Maszyny, ofiary, pomocnicy, postacie, demon, pomieszczenia, mapa Zaplecza, Lada, karty, Koperty, tła, plamy, ikony v3) – ilustracja tuszem: gładkie formy, **dowolne kolory, przezroczystość, antyaliasing**, filtr **liniowy** na węźle. W `data/assets.json`: `scale: 1`, `filter: "linear"`, `display_scale` (rozmiar na ekranie = `size × display_scale`, ułamki dozwolone). Źródło: paczka `~/Downloads/borrowed-time-v3-game` (pakiety `art/v3/manifest_*.json`, pliki `assets/sprites/v3/`). Obecne grafiki v3 w grze są zaakceptowane.
+> - **UI** (Theme, NinePatch `9p_*`, ramki, przyciski, plakietki, paski, fonty, pikselowe ikony UI bez `filter: "linear"`) – **pixel art i 17 tokenów bez zmian**; ten plik w §1, §3–§5, §7 i §10 opisuje właśnie UI.
+>
+> Zasady §5 oznaczone **(UI)** nie dotyczą ilustracji v3; pozostałe (krew osobno, ruch klatkami, zieleń = łaska, `alarm` = zagrożenie, ukryta rzadkość, bez „Piły”, zakryte twarze) obowiązują wszystkich. Kopia systemu z 28.10 w `docs/grafika/assets/` jest nieaktualna w części ilustracji.
 
 ---
 
 ## 1. Paleta – 17 tokenów
 
-Jedyny motyw: `dark` „Piwnica”. **Nic spoza tokenów.** Nowy kolor = decyzja autora, nie grafika. Paleta do Aseprite/Pixelorama powstaje skryptem z `tokens.json` (patrz `01_przeniesienie_do_godota.md` §2).
+Jedyny motyw: `dark` „Piwnica”. **W UI i w kolorach w kodzie (`Pal`, `.tscn`/`.tres`) nic spoza tokenów.** Nowy kolor UI = decyzja autora, nie grafika. Ilustracje v3 nie podlegają limitowi tokenów (D175); role kolorów z §2 obowiązują w nich znaczeniowo (np. zieleń = łaska). Paleta do Aseprite/Pixelorama powstaje skryptem z `tokens.json` (patrz `01_przeniesienie_do_godota.md` §2).
 
 | Token | Hex | Rola | Wolno | Nie wolno |
 | --- | --- | --- | --- | --- |
@@ -92,69 +98,89 @@ Odstępy `space-*`: **2, 4, 6, 8, 10, 12, 16, 24, 32 px**. Jednostka siatki UI =
 | `bevel-primary` | inset 0 4px `alarm` (góra), inset 0 −4px `scab` (dół), `4px 4px 0 #000` | przycisk główny na `blood` |
 | `bevel-secondary` | inset 0 4px `ash-light`, `4px 4px 0 #000` | przycisk drugorzędny na `panel` |
 
-Głębia = twardy cień w prawo-dół + wewnętrzna ramka 2 px + blik przycisku. **Nigdy** rozmyte cienie, gradienty, przezroczystości.
+Głębia = twardy cień w prawo-dół + wewnętrzna ramka 2 px + blik przycisku. **W UI nigdy** rozmyte cienie, gradienty, przezroczystości (ilustracje v3 pod UI mogą je mieć – D175).
 
 Przycisk HD: Silkscreen 24, min. wysokość 64 px, krawędź 4 px, cień 6 px; `lg` = pełna szerokość, Silkscreen 32, wysokość 88 px. Plakietka (`Tag`) HD: Silkscreen 16, krawędź 3 px; `lg` 24 px. Pasek (`Meter`) HD: 20 px (gruby 32), etykiety 16 px, krawędź 3–4 px.
 
 ## 5. Twarde zasady (lista kontrolna przed oddaniem grafiki)
 
-1. **Obrys 1 px `void`** wokół każdego sprite'a. Ofiara wewnątrz Maszyny ma własny obrys `void` (ma być czytelna na tle Maszyny).
+1. **(UI)** **Obrys 1 px `void`** wokół każdego pikselowego sprite'a (ilustracje v3: kontur tuszem). Ofiara wewnątrz Maszyny ma własny obrys `void` (ma być czytelna na tle Maszyny).
 2. **Światło z góry** (żarówki). Na Maszynach, obiektach Zaplecza, postaciach grywalnych i ikonach: **z lewej-góry** – lewa krawędź jaśniejsza, prawa w cieniu; cień pod bryłą z ditheru.
-3. **Dither zamiast przezroczystości**: cień pod Maszyną, przyciemnienie teł (co drugi piksel `void`), snop światła (`bone-shade` co drugi piksel), sektor Pomocników na Drzewie Blizn (`grace-dark`), szachownica 1 px `void` pod nakładkami menu, brzegi tła Końca życia (`scab`/`ink`). **Jedyne wyjątki:** `bulb-glow` oraz przygaszone ikony niewyrytych perków na Drzewie Blizn (otwarty 60 %, zablokowany 28 %, Pakt/szczyt 50 %; decyzja z 28.10.2026). Szyba w Maszynie bez przezroczystości – ciemne wnętrze i bliki `bone-shade`/`bone`.
-4. **Bez zaokrągleń, bez gradientów, bez antyaliasingu, bez rozmytych cieni.** Elipsy i łuki rysujemy pikselowo (schodki), nie wygładzamy.
+3. **(UI)** **Dither zamiast przezroczystości** (ilustracje v3 mają alfę – D175): cień pod Maszyną, przyciemnienie teł (co drugi piksel `void`), snop światła (`bone-shade` co drugi piksel), sektor Pomocników na Drzewie Blizn (`grace-dark`), szachownica 1 px `void` pod nakładkami menu, brzegi tła Końca życia (`scab`/`ink`). **Jedyne wyjątki:** `bulb-glow` oraz przygaszone ikony niewyrytych perków na Drzewie Blizn (otwarty 60 %, zablokowany 28 %, Pakt/szczyt 50 %; decyzja z 28.10.2026). Szyba w Maszynie bez przezroczystości – ciemne wnętrze i bliki `bone-shade`/`bone`.
+4. **(UI)** **Bez zaokrągleń, bez gradientów, bez antyaliasingu, bez rozmytych cieni.** Elipsy i łuki rysujemy pikselowo (schodki), nie wygładzamy. Ilustracje v3: gładkie formy i AA dozwolone (D175).
 5. **Krew osobno**: plamy to osobne elementy (`BloodStain`, 3 warianty), nigdy wtopione w sprite. Tryb **krew ograniczona** (`gore="off"`) ukrywa plamy, przełącza animacje na warianty `_reduced` o tym samym ruchu i czasach, ikony Kaplicy na `-reduced` (opatrunek), haki bez kropel, tło menu bez plam. **Każda krwawa animacja musi mieć wariant bez krwi.**
-6. **Ruch klatkowy**: podmiana ręcznie rysowanych klatek – bez interpolacji, bez obrotu bitmapy (zębatki kręcą się podmianą klatek; klepsydry w tle obracają się skokami 90°), bez skalowania ułamkowego (odwrócenie karty to skala X w 4 skokach), bez rozmyć. **„Ogranicz ruch”** zatrzymuje każdą animację na pierwszej klatce/stanie, tekst demona pojawia się od razu.
+6. **Ruch klatkowy**: podmiana klatek (v3: taśmy z `tools/art/anim_v3.py`, D176; `05_animacje.md`) – bez interpolacji, bez obrotu bitmapy (zębatki kręcą się podmianą klatek; klepsydry w tle obracają się skokami 90°), bez skalowania ułamkowego (odwrócenie karty to skala X w 4 skokach), bez rozmyć. **„Ogranicz ruch”** zatrzymuje każdą animację na pierwszej klatce/stanie, tekst demona pojawia się od razu.
 7. **Zieleń tylko łaska**: `grace`/`grace-dark` = łaska, życie, ocalenie, substancja/energia w Maszynach. Nigdy farba, metal, tło, litery.
 8. **`alarm` tylko zagrożenie** (lista w §1). Minus postaci, kary Kaplicy, zapłacone ceny to `scab`/`flesh`.
-9. **Skale całkowite** (§6). Żadnych 1.5×.
+9. **(UI)** **Skale całkowite** dla pikselowego UI (§6). Ilustracje v3 – `display_scale` dowolny (D175).
 10. **Rzadkości nie widać przed odsłonięciem**: wspólny rewers, Koperta nie drży ani nie świeci.
 11. **Trzy drzewka = trzy materiały**: Maszyna = metal/rury/zębatki na siatce technicznej; Schematy = pergamin i tusz; Drzewo Blizn = skóra i blizny. Nie mogą się mylić.
 12. **Nie kopiujemy znaków rozpoznawczych „Piły”** (lalka, maska świni, konkretne słynne pułapki). Bierzemy ideę próby z ceną.
 13. Twarze ofiar zawsze zakryte lub uproszczone; ofiary to ludzie w maskach i workach.
-14. Tylko tokeny palety. Materiał = 4–6 odcieni z palety (rampy w §8).
+14. **(UI)** Tylko tokeny palety. Materiał = 4–6 odcieni z palety (rampy w §8). Ilustracje v3 – kolory dowolne.
 
-## 6. Skale – co w jakiej skali
+## 6. Rozmiary na ekranie – ilustracje v3 i UI
 
-Siatka świata: **640×360 pikseli grafiki → ×3 = 1920×1080.** UI, fonty i liczby rysowane natywnie w 1920×1080 (nie skalujemy UI).
+Od D175 ilustracje świata **nie leżą na siatce 640×360 ×3** ani na skalach całkowitych. Plik v3 ma `scale: 1`, na ekranie: **`size × display_scale`** z filtrem liniowym. Rozmiary ekranowe poniżej z `art/v3/manifest_G*.json` (scalane do `data/assets.json`; przy różnicy obowiązuje manifest). UI, fonty i liczby – natywnie w 1920×1080, bez skalowania. Animacje v3 (`manifest_A*.json`, `05_animacje.md`) mają własne rozmiary klatek.
 
-| Rzecz | Rozmiar grafiki | Skala | Na ekranie |
-| --- | --- | --- | --- |
-| Ofiary v3 (`victim-*.png`) | 24×36 (20×32 + obrys) | ×3 | 72×108 przy pierścieniach |
-| Rzadcy z poświatą (`-glow-1/2`) | 36×52 (pełna postać z poświatą, nie podkład) | **×2** (makiety ScreenCellar / ScreenHooks / ScreenChoir – D56; Q1 M7) | 72×104 przy pierścieniach i w niszach; zwykły sprite 24×36 rzadkiego tylko w miniaturach |
-| Ofiara wewnątrz Maszyny | ok. 11×20 w klatce Maszyny | ×2 (z Maszyną) | – |
-| Maszyny HD seria B | 48×48 | **×2** | 96×96 na posadzce; w liście panelu ×2 w polu 100 px; ułamek tylko w małych ikonach list |
-| Kat HD | kadr 53×74 (postać 32×48) | ×2 | 106×148; `HelperStatus` w HD opisuje ×3 = 96×144 dla postaci 32×48 – w grze przyjmujemy **×2 obok Maszyny** (jak Maszyny), ×3–×5 w oknach (`ClassChoice` ×5 = 160×240) |
-| Spowiednik HD | kadr 26×64 (postać 32×48) | ×2 / ×5 | jw. |
-| Ikony pomocników | 16×16 | ×2–×3 | listy HELPERS, OUTCOMES |
-| Karty Losu i ilustracje | 120×172, ilustracja 108×72 | **×2** | 240×344 |
-| Koperta na stole | 64×44 (atlas 66×46) | ×3 | 198×138 |
-| Koperta ikona | 32×22 (atlas 34×24) | ×2 | zakładka ENVELOPES, Drobny Druk |
-| Efekty odsłonięcia | 144×196 | ×2 | 288×392 |
-| Ikony efektów kart | 16×16 | ×2 | `EffectChip` |
-| Obiekty mapy Zaplecza (`map-*.png`) | 48×48 | ×3 | 144×144 |
-| Posadzka mapy Zaplecza | 1416×960 | ×1 (już w skali ekranu) | – |
-| Tła pomieszczeń (`bg-*.png` Backroom) | 472×320 | ×3 | 1416×960 |
-| Kotły, piec, Trofea na ekranach pomieszczeń | 48×48 / ok. 10×11 | **×5** | 240×240 / ok. 50×55 |
-| Ławy Chóru (`bay-*`), drzwi | 44×60 / 36×60 | ×3 | 132×180 / 108×180 |
-| Belka, hak, gwóźdź | 302×12, 9×17, 4×4 | ×3 | – |
-| Lada, ręce, strzałka | 178×42, 14×7, 7×5 | ×3 | 534×126 |
-| Towary Lady (`item-*`) | 11–17 px | **×5** | 55–85 px |
-| Demon za ladą | 74×80 | ×3 | 222×240 |
-| Demon awatar na dolnym pasku Piwnicy | 20×20 (`demon.svg`) | ×3 + ramka `scab` | 84×84 |
-| Demon w rogu ekranu Koperty / Maszyny | 20×20 | ×6 / ×3 w ramce `scab` | 132×132 / 60×60 |
-| Postacie grywalne | 128×200 | ×3 wybór / ×4 odblokowanie / ×2 podglądy | 384×600 / 512×800 |
-| Miniatura głowy | wycinek 60×60 | 42 px | `CharacterThumbs` |
-| Tła postaci | 640×360, podłoga od y=292 | ×3 | 1920×1080 (podłoga od 876) |
-| Ikony zasobów (klepsydra 14×21, dusza 8×8, krew 8×10, blizna 10×9, lata 8×12, mała klepsydra 7×8) | – | ×2–×4 (do 32 px w licznikach, do 24 px na przycisku) | – |
-| Ikony pomieszczeń, kłódki, części ciała | 16×16 | ×2–×4 (Kaplica ×4) | – |
-| Mini ikony kar w HUD | 8×8 | ×2 na plakietce 12×10 ×3 | – |
-| Rozbryzg Kaplicy | 32×20 | ×2 | – |
-| Plamy krwi (`stain-*`) | 8×6, 9×9, 10×6 | ×3 | posadzka |
-| Ikony perków Drzewa Blizn | 24×24 (41 ikon) | ×2 na mapie, ×3 w tooltipie | – |
-| Ikony premii drzewka Maszyny | 16×16 | ×3 na drzewku, ×6 na arkuszu | – |
-| Zębatki drzewka Maszyny | 16 / 24 / 32 / 48 | ×3 na ekranie (×2 w starszych renderach) | – |
-| Węzeł Schematów | szkic 20×20 (roboczy) | ×3 | – |
-| GIF-y podglądu | Maszyny ×3, karty ×2, Kat/Spowiednik ×2, zębatki ×9/×5 | tylko podgląd w systemie | nie trafiają do gry |
+| Rzecz | Plik v3 | `display_scale` | Na ekranie | Zmiana vs pixel art |
+| --- | --- | --- | --- | --- |
+| Posadzka Piwnicy (`cellar_floor`, `_reduced`) | 1416×960 | ≈1,006 | 1425×966 | bez zmian w układzie |
+| Ściana Piwnicy (`cellar_wall`) / Zsyp (`cellar_chute`) | 1416×179 / 174×179 | ≈1,006 | 1425×180 / 175×180 | – |
+| Pierścień / mocowanie | 46×70 / 24×18 | ≈1,006 | 46×70 / 24×18 | – |
+| Ofiary (`victim_*`) | 144×216 | 0,5 | **72×108** | bez zmian |
+| Rzadcy z poświatą (`victim_*_glow_1/2`) | 144×208 | 0,5 | 72×104 | bez zmian |
+| Maszyny w Piwnicy (`v3_machine_*`, `_reduced`) | 192×192 | 0,5 | **96×96** | bez zmian |
+| Kontury Maszyn w liście panelu (`machine_*_outline`) | 200×200 | 0,5 | 100×100 | – |
+| Kat / Spowiednik w Piwnicy (`helper_*`) | 256×384 | 0,25 | **64×96** | było 106×148 (×2) |
+| Plamy krwi `stain_1/2/3` | 64×48 / 72×72 / 80×48 | 0,5 | 32×24 / 36×36 / 40×24 | było 24×18 / 27×27 / 30×18 |
+| Rozprysk (`gore_splash`) | 96×80 | 0,5 | 48×40 | – |
+| Podesty (`plinth_2/4`) | 288×144 / 288×288 | 1 | 288×144 / 288×288 | – |
+| Klepsydra HUD (`ui_hourglass`) | 112×168 | 0,625 | 70×105 | – |
+| Ikony grzechów, oznaczeń (`icon_sin_*`, `icon_marked`…) | 128×128 | 0,25 | 32×32 | – |
+| Ikony zasobów v3 (krew, dusza, blizna, Złom, Gniazdo, kryształ, Koperta, maska) | 64–192 | 0,25–0,375 | 20–48 (krew 24×30, dusza 24×24, blizna 20×18, Złom 36×28, kryształ 26×34, Koperta 48×32) | – |
+| Opaska ocalonego (`survivor_band`) / strzałka wyboru | 40×32 / 72×48 | 0,375 | 15×12 / 27×18 | – |
+| Portret demona (`v3_demon_portrait`) | 192×192 | 0,375 | 72×72 | dolny pasek: ramka `scab` wokół |
+| Karty Losu – ramki `card_frame_r1…r7` | 240×344 | 1 | **240×344** | bez zmian |
+| Ilustracje kart `card_art_*` | 216×144 | 1 | 216×144 | – |
+| Koperta na stole (`env_*`) / mała (`env_*_small`) | 132×92 / 68×48 | 1,5 / 1 | **198×138** / 68×48 | bez zmian / – |
+| Efekty odsłonięcia (animacje) | 288×392 | – | 288×392 | bez zmian |
+| `EffectChip` (`chip_*`) / ikony efektów (`icon_effect_*`) | 64×64 / 32×32 | 0,5 / 1 | 32×32 | – |
+| Posadzka mapy Zaplecza (`map_floor`), tła pomieszczeń (`bg_choir`, `bg_alembic`, `bg_hooks`…) | 1416×960 | 1 | 1416×960 | bez zmian |
+| Obiekty mapy Zaplecza (`map_*`) | 288×288 | 0,5 | **144×144** | bez zmian |
+| Drzwi / ławy Chóru (`map_door`, `bay_*`) | 216×360 / 264×360 | 0,5 | 108×180 / 132×180 | bez zmian |
+| Kotły, piec, Alembik na ekranach pomieszczeń | 480×480 | 0,5 | **240×240** | bez zmian |
+| Belka / hak / gwóźdź Hakowni | 1812×72 / 72×136 / 24×24 | 0,5 | 906×36 / 36×68 / 12×12 | – |
+| Trofea (`v3_trophy_*`, `_reduced`) | 90–110 × 100–130 | 0,5 | 45–55 × 50–65 | ok. jak ×5 |
+| Części ciała Kaplicy (`v3_sacrifice_*_32`) | 87–128 × 56–128 | 0,625 | ok. 54–80 px | – |
+| Rozbryzg Kaplicy (`sacrifice_splash`) | 231×132 | 0,5 | 116×66 | – |
+| Tło Lady (`bg_counter`) / lada (`counter_desk`) / strzałka | 1416×960 / 534×126 / 42×30 | 1 / 1 / 0,5 | 1416×960 / 534×126 / 21×15 | bez zmian |
+| Towary Lady (`counter_item_*`, `counter_*`) | 220–340 × 200–320 | 0,25 | **55–85 px** | bez zmian |
+| Kryształy i najem na Ladzie | 104×136 / 128×128 | 0,625 | 65×85 / 80×80 | – |
+| Demon za ladą (`v3_demon_counter_centre`) | 888×960 | 0,25 | 222×240 | bez zmian |
+| Demon – popiersie faza 3 / mini (`demon_veiled_*`) | 888×960 / 192×192 | 0,5 | 444×480 / 96×96 | nowe (v3) |
+| Postacie grywalne (`char_*`, `_locked`, `_reduced`) | 256×400 | 2 | **512×800** | było 384×600 na wyborze / 512×800 na odblokowaniu |
+| Tła postaci (`bg_char_*`), tło meta (`meta_backdrop`) | 1920×1080 | 1 | 1920×1080 | bez zmian |
+| Miniatury postaci (`thumb_char_*`) | 80×80 | 0,5 | 40×40 | było 42 |
+| Ikony plus/minus postaci (`icon_boon_*`, `icon_bane_*`) | 192×192 | ≈0,344 | 66×66 | – |
+| Pieczęcie Paktów / ilustracje Paktów | 192×192 / 1200×600 | 0,375 / ≈0,388 | 72×72 / 466×233 | – |
+| Snop światła odblokowania (`unlock_light_cone`) | 600×1080 | 1 | 600×1080 | – |
+| Demon w Końcu życia (`life_summary_demon`) | 760×780 | ≈0,46 | 351×360 | – |
+| Ikony perków Drzewa Blizn (`icon_perk_*`) | 104×104 | 0,52 / 0,63 / 0,75 / 0,81 / 0,92 | 54 / 66 / 78 / 84 / 96 (wg rangi węzła) | było 48 (×2) / 72 (×3) |
+| Ikony gałęzi Drzewa Blizn (`icon_branch_*`) | 104×104 | 0,5 | 52×52 | – |
+| Zębatki drzewka Maszyny (`cog_gear_normal/notable/keystone_*`), piasta (`cog_hub`) | 128 / 160 / 192 / 240 | 0,75 | 96 / 120 / 144 / 180 | – |
+| Płytki zębatek (`cog_plate_*`) | 96 / 120 / 136 | 0,75 | 72 / 90 / 102 | – |
+| Ikony premii drzewka (`icon_cog_*`) | 128×128 | 0,375 | 48×48 | było 48 (16 ×3) – bez zmian |
+| Pergamin Schematów (`schem_parchment`, `_reduced`) | 1335×969 | 1 | 1335×969 | – |
+| Węzły / szkice / sylwetki Schematów | 174×174 / 144×144 | 1 | 174×174 / 144×144 | było szkic 60×60 (×3) |
+| Karta oferty schematu (`schem_offer_card`) | 360×516 | ≈0,667 | 240×344 | – |
+| Ikony Kajdan / finałów / Niepokoju | 192 / 192 / 128 | 0,167 / 0,25 / 0,25 | 32 / 48 / 32 | – |
+| Tło końca gry (`game_end_bg`, `_reduced`) | 1416×960 | ≈1,356 | 1920×1302 (kadrowane) | – |
+| Menu: Piwnica (`menu_cellar`), demon (`menu_demon_full`), intro (`intro_*`), logo | 1152×1080 / 600×960 / 1680×600 / 192×192 | 1 | jak plik | nowe (v3) |
+| Ikona kłódki (`v3_icon_lock_closed`) | 112×128 | 0,375 | 42×48 | – |
+| **UI pikselowe** (NinePatch `9p_*`, Theme, pikselowe ikony UI bez `filter: "linear"`) | jak w `04_assety.md` | **×1–×4 całkowite** | natywnie | bez zmian (D175) |
+
+Rozmiary pixel artu sprzed D175 (×3 siatka 640×360, Maszyny/pomocnicy/karty ×2, rekwizyty ×5) – historia w gicie (`docs/grafika/00_styl_i_zasady.md` przed 09.11.2026); nie stosujemy ich do nowych ilustracji.
 
 ## 7. Wzory
 
@@ -169,7 +195,9 @@ Siatka świata: **640×360 pikseli grafiki → ×3 = 1920×1080.** UI, fonty i l
 | Cegły | ściana Piwnicy, Lady, ilustracje kart | `panel` z fugą `wall-seam` 2 px co 32/64 px grafiki (×3), zacieki `scab`, listwa i cień przy posadzce |
 | Posadzka | Piwnica, Zaplecze, dół ilustracji kart | kafle w widoku 3/4, rynny z krwią (`blood`/`scab`), dolne 10 wierszy ilustracji karty |
 
-## 8. Rampy materiałów (Maszyny seria B, Zaplecze, postacie)
+## 8. Rampy materiałów (pikselowe ikony UI; historycznie Maszyny seria B, Zaplecze, postacie)
+
+> Od D175 rampy i opis płyty 48×48 serii B dotyczą tylko pikselowych elementów UI i są wzorem kolorystyki; ilustracje v3 malujemy wg paczki v3 (dowolne kolory, role z §2).
 
 | Materiał | Rampa (cień → światło) | Blik |
 | --- | --- | --- |
@@ -187,14 +215,15 @@ Maszyna seria B: płyta kamienna 42 px szerokości w siatce 48×48, wierzch pły
 
 ## 9. Rozdzielczość: „świat” kontra „UI”
 
-- **Świat** (Piwnica: ściana, posadzka, Zsyp, ofiary, Maszyny, pomocnicy, plamy; Zaplecze: posadzka, obiekty; tła pomieszczeń i postaci; ilustracje kart; Koperty) – rysowany w pikselach grafiki i skalowany o całkowitą wielokrotność (×3 dla siatki 640×360; ×2 dla Maszyn, pomocników i kart, które mają gęstszy detal; ×5 dla dużych rekwizytów na ekranach pomieszczeń). Pozycje obiektów świata trzymamy na siatce swojej skali (Maszyna na posadzce: współrzędne podzielne przez 2 albo 3 wg obiektu), żeby piksele różnych obiektów nie rozjeżdżały się o pół piksela.
+- **Świat = ilustracje v3** (D175; Piwnica: ściana, posadzka, Zsyp, ofiary, Maszyny, pomocnicy, plamy; Zaplecze: posadzka, obiekty; tła pomieszczeń i postaci; ilustracje kart; Koperty; demon) – plik w skali 1, na ekranie `size × display_scale`, `texture_filter = LINEAR` na węźle (z `filter: "linear"` w manifeście). Ułamkowe skale dozwolone; pozycje nie muszą leżeć na siatce skali (filtr liniowy). Zasada ×3/×2/×5 i siatka 640×360 – wycofane dla ilustracji.
 - **UI** (panele, przyciski, plakietki, paski, tekst, ramki rzadkości kart jako StyleBox/NinePatch, tooltipy) – rysowane natywnie w 1920×1080, grubości krawędzi 3–4 px, cienie 4–6 px, fonty Silkscreen 16/24/32/64 i Pixelify 22. Ikony w UI to sprite'y w skali całkowitej ×2–×4.
-- Mieszanie: ikona świata w UI zawsze w całkowitej skali i wyrównana do pełnych pikseli ekranu; UI nigdy nie jest skalowane ułamkowo. Przy innej rozdzielczości (stretch `canvas_items`, aspect `expand` – pełny ekran bez pasów, D27; integer scale jako opcja w ustawieniach) cały ekran skaluje się jednolicie – patrz `01_przeniesienie_do_godota.md` §1.
+- Mieszanie: pikselowa ikona w UI zawsze w całkowitej skali i wyrównana do pełnych pikseli ekranu; UI nigdy nie jest skalowane ułamkowo. Ikona v3 (`filter: "linear"`) w UI – wg `display_scale`, z filtrem liniowym. Przy innej rozdzielczości (stretch `canvas_items`, aspect `expand` – pełny ekran bez pasów, D27; integer scale jako opcja w ustawieniach) cały ekran skaluje się jednolicie – patrz `01_przeniesienie_do_godota.md` §1.
 - Ekran ma czarną ramkę 4 px (`ink`); w alarmie ramka i żarówki ramy Piwnicy są `alarm`. Prawy panel Piwnicy 372 px, górny pasek ekranów pełnoekranowych 96 px.
 
 ## 10. Ikony – zasady wspólne
 
-- 16×16 (UI, premie Maszyny, pomieszczenia, części ciała, efekty kart), 24×24 (perki Drzewa Blizn), 8×8 (mini kary HUD). Paleta systemu, obrys 1 px `void`, światło z lewej-góry (`flesh` → blik `bone-shade`, cień `flesh-dark`).
+- **Pikselowe ikony UI:** 16×16 (UI), 8×8 (mini kary HUD). Paleta systemu, obrys 1 px `void`, światło z lewej-góry (`flesh` → blik `bone-shade`, cień `flesh-dark`).
+- **Ikony v3** (perki Drzewa Blizn, premie drzewka Maszyny, grzechy, zasoby, efekty kart, Kajdany, części ciała, plus/minus postaci) – ilustracja tuszem z `display_scale`, rozmiary ekranowe w §6. Światło z lewej-góry obowiązuje.
 - Ikona pomocnika zawsze w parze (Kat / Spowiednik), oba te same proporcje.
 - Stany ikon pokazujemy kształtem/tłem/ramką, nie tylko kolorem (daltoniści). Przykłady: zablokowany węzeł = sylwetka + paski; oddana część = pieczęć `GIVEN`; brak środków = cena `alarm` + przycisk `void-2`.
 - Każdy znak zagrożenia dubluje się tekstem lub liczbą.

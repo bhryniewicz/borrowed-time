@@ -2,10 +2,12 @@ extends GutTest
 # M11 §12 (headless): 5 postaci × bot krwawy × seed 1 – kazde zycie konczy sie (--allow-locked), argument
 # --allow-locked w runnerze, ten sam seed + postac = identyczny dziennik.
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 const SESSION := "res://scripts/sim/sim_session.gd"
-const LOG_A := "user://test_m11_a.jsonl"
-const LOG_B := "user://test_m11_b.jsonl"
+var log_a: String = TMP.path("test_m11_a.jsonl")
+var log_b: String = TMP.path("test_m11_b.jsonl")
 const MAX_S := 420.0
 
 
@@ -65,17 +67,17 @@ func test_allow_locked_arg() -> void:
 
 
 func test_determinism_m11() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	var a := _life("clockmaker", 7)
 	EventBus.disable_log()
 	Meta.reset()
 	if Run.demon != null:
 		Run.demon.clear()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	var b := _life("clockmaker", 7)
 	EventBus.disable_log()
 	assert_eq(JSON.stringify(a), JSON.stringify(b))
-	var la := FileAccess.get_file_as_string(LOG_A).split("\n", true, 2)
-	var lb := FileAccess.get_file_as_string(LOG_B).split("\n", true, 2)
+	var la := FileAccess.get_file_as_string(log_a).split("\n", true, 2)
+	var lb := FileAccess.get_file_as_string(log_b).split("\n", true, 2)
 	assert_eq(la[2], lb[2], "Zegarmistrz: ten sam seed = identyczny JSONL")
 	assert_true(la[2].contains("\"origin\":\"character\""), "Kat postaci w dzienniku (helper_added)")

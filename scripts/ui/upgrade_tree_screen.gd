@@ -11,6 +11,9 @@
 # Instalacja: rura od rodzica wypełnia się piaskiem w 5 krokach (`progress` shadera), zębatka zaczyna się kręcić
 # (taśma Animatora), błysk płytki `cog_install_flash` (Animator). „Ogranicz ruch”: rury od razu pełne, wzór stoi,
 # zębatki na klatce 0.
+# E5 (D190, wzorzec v3 `full/upgradetree`, `machine-detail/tree`): pod rurami nowe tło pola
+# `upgrade_tree_field_bg` (ilustracja v3 1364×928, kafelkowana i przesuwana razem z rysunkiem), bez prostokąta
+# `void`; siatka `wall-seam` przygaszona (GRID_A); w górnym pasku awatar demona fazy `run.demon_phase` w ramce `scab`.
 class_name UpgradeTreeScreen
 extends Control
 
@@ -31,6 +34,9 @@ const MAP_SIZE := Vector2(248, 204)
 const MAP_PAD := Vector2(8, 32)
 const TOTALS_CELL_W := 190  # dwie kolumny w ramce 398 px
 const TOTALS_VALUE_W := 52  # wartość wyrównana do prawej (`-15%`, `+15 S`)
+const FIELD_BG := &"upgrade_tree_field_bg"
+const GRID_A := 0.35  # siatka rysunku przygaszona na tle v3
+const BADGE := Vector2(72, 72)
 
 var zoom := 3
 var selected := "hub"
@@ -43,6 +49,7 @@ var _flow: Dictionary = {}
 var _up: Dictionary = {}
 var _pan := Vector2.ZERO
 var _clip: Control
+var _bg: TextureRect
 var _world: Control
 var _pipes: PipeLayer
 var _sand: Control
@@ -73,14 +80,14 @@ class PipeLayer:
 
 	func _draw() -> void:
 		var s := float(z)
-		draw_rect(Rect2(Vector2.ZERO, size), Pal.VOID)
+		var seam := Color(Pal.WALL_SEAM, GRID_A)  # E5: siatka przygaszona na tle v3 (bez prostokąta `void`)
 		var gx := 0
 		while gx * GRID <= WORLD.x:
-			draw_rect(Rect2(Vector2(gx * GRID, 0) * s, Vector2(1, WORLD.y) * s), Pal.WALL_SEAM)
+			draw_rect(Rect2(Vector2(gx * GRID, 0) * s, Vector2(1, WORLD.y) * s), seam)
 			gx += 1
 		var gy := 0
 		while gy * GRID <= WORLD.y:
-			draw_rect(Rect2(Vector2(0, gy * GRID) * s, Vector2(WORLD.x, 1) * s), Pal.WALL_SEAM)
+			draw_rect(Rect2(Vector2(0, gy * GRID) * s, Vector2(WORLD.x, 1) * s), seam)
 			gy += 1
 		var order := {"locked": 0, "open": 1, "full": 2}
 		var sorted := segs.duplicate()
@@ -89,20 +96,17 @@ class PipeLayer:
 			_casing(sg, s)
 		for sg: Dictionary in sorted:
 			_inner(sg, s)
-		for f: Array in flanges:
-			var p: Vector2 = f[0]
-			var horiz: bool = f[1]
-			var r := Rect2(p - Vector2(1, 3), Vector2(3, 7)) if horiz else Rect2(p - Vector2(3, 1), Vector2(7, 3))
-			draw_rect(Rect2(r.position * s, r.size * s), Pal.VOID)
-			draw_rect(Rect2((r.position + Vector2.ONE) * s, (r.size - Vector2(2, 2)) * s), _wall(str(f[2])))
+		# E5b (v3): bez kołnierzy przy węzłach – rury wchodzą prosto pod bolce kafla
 		for j: Array in joints:
 			var p2: Vector2 = j[0]
 			draw_rect(Rect2((p2 - Vector2(3, 3)) * s, Vector2(7, 7) * s), Pal.VOID)
 			draw_rect(Rect2((p2 - Vector2(2, 2)) * s, Vector2(5, 5) * s), _wall(str(j[1])))
 			draw_rect(Rect2(p2 * s, Vector2(1, 1) * s), Pal.FLESH_DARK)  # nit – blik żelaza
 
+	## E5b (v3): połączenie zamontowanych węzłów – „lina” w kolorze kości (ściany `bone-shade`, wnętrze – piasek
+	## w kolorach kości); pozostałe – ciemna rura żelazna `panel` bez kreskowania.
 	static func _wall(st: String) -> Color:
-		return Pal.PANEL if st == "locked" else Pal.ASH_LIGHT
+		return Pal.BONE_SHADE if st == "full" else Pal.PANEL
 
 	## Prostokąt rury wzdłuż odcinka: wiersze −2…+2 wokół osi, końce przedłużone o 2 px (zagięcia).
 	static func box(a: Vector2, b: Vector2, lo: int, hi: int, ext: int) -> Rect2:
@@ -121,13 +125,7 @@ class PipeLayer:
 	func _inner(sg: Dictionary, s: float) -> void:
 		var r := box(sg["a"], sg["b"], 0, 1, 1)
 		var st := str(sg["st"])
-		draw_rect(Rect2(r.position * s, r.size * s), Pal.VOID_2)
-		if st == "locked":  # kreskowane: co 4 px `panel`
-			var horiz := is_equal_approx((sg["a"] as Vector2).y, (sg["b"] as Vector2).y)
-			var n := int(r.size.x if horiz else r.size.y)
-			for i in range(0, n, 4):
-				var p := r.position + (Vector2(i, 0) if horiz else Vector2(0, i))
-				draw_rect(Rect2(p * s, (Vector2(1, 2) if horiz else Vector2(2, 1)) * s), Pal.PANEL)
+		draw_rect(Rect2(r.position * s, r.size * s), Pal.PANEL if st == "locked" else Pal.VOID_2)
 
 
 class MiniMap:
@@ -277,6 +275,15 @@ func _build_field() -> void:
 	_clip.mouse_filter = Control.MOUSE_FILTER_STOP
 	_clip.gui_input.connect(_on_field_input)
 	add_child(_clip)
+	# tło pola v3 (tileowalne): kafelki przesuwane razem z rysunkiem (`_apply_pan`), zawsze pokrywają całe pole
+	_bg = TextureRect.new()
+	_bg.texture = UiAssets.texture(FIELD_BG)
+	_bg.stretch_mode = TextureRect.STRETCH_TILE
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiAssets.apply_filter(_bg, FIELD_BG)
+	_bg.size = _clip.size + _tile() * 2.0
+	_clip.add_child(_bg)
 	_world = Control.new()
 	_world.mouse_filter = Control.MOUSE_FILTER_PASS
 	_clip.add_child(_world)
@@ -469,10 +476,10 @@ func _add_sand(a: Vector2, b: Vector2, child: String, idx: int, count: int) -> v
 	cr.size = r.size * zoom
 	var m := ShaderMaterial.new()
 	m.shader = SAND_FLOW
-	m.set_shader_parameter(&"col_empty", Pal.VOID_2)
-	m.set_shader_parameter(&"col_sand", Pal.FLESH)
-	m.set_shader_parameter(&"col_grain", Pal.BONE)
-	m.set_shader_parameter(&"col_dark", Pal.FLESH_DARK)
+	m.set_shader_parameter(&"col_empty", Pal.VOID_2)  # E5b: „lina” v3 – kość z ciemniejszymi ogniwami
+	m.set_shader_parameter(&"col_sand", Pal.BONE)
+	m.set_shader_parameter(&"col_grain", Pal.BONE_SHADE)
+	m.set_shader_parameter(&"col_dark", Pal.FLESH)
 	m.set_shader_parameter(&"size_px", r.size)
 	var d := (b - a).normalized()
 	m.set_shader_parameter(&"dir", Vector2(signf(d.x), 0) if horiz else Vector2(0, signf(d.y)))
@@ -566,6 +573,8 @@ func _apply_pan() -> void:
 		else (_clip.size.y - ws.y) * 0.5
 	_pan = _pan.floor()
 	_world.position = _pan
+	var t := _tile()
+	_bg.position = Vector2(fposmod(_pan.x, t.x), fposmod(_pan.y, t.y)) - t
 	_update_map()
 
 
@@ -662,15 +671,32 @@ func _on_sand_arrived(id: String) -> void:
 		return
 	var r := TextureRect.new()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var c := Vector2(UiAssets.frame_size(flash))
-	r.position = (_pos(id) - c * 0.5).floor() * zoom
+	# kadr błysku na ekranie = kadr zębatki × (klatka błysku / grafika zębatki) – v3: 158/128, pixel art: 32/32
+	var gk := kind if CogBits.PLATE.has(kind) else "normal"
+	var gear := UiAssets.texture(StringName("cog_gear_%s_installed" % gk)).get_size()
+	var box := Vector2(CogBits.CANVAS[kind], CogBits.CANVAS[kind]) * zoom * (_frame_px(flash) / gear.x)
+	r.position = (_pos(id) * zoom - box * 0.5).floor()
 	var anim := UiAnim.new(r)
 	_fx.add_child(r)
 	r.add_child(anim)
-	if not UiAssets.show_art(r, anim, flash, zoom, UiAssets.frame_size(flash)):
+	if not UiAssets.show_in(r, anim, flash, box.round()):
 		r.queue_free()
 		return
 	anim.finished.connect(r.queue_free)
+
+
+## Szerokość klatki taśmy (px) z SpriteFrames – manifest A1 może jeszcze nie być scalony (stary `size`).
+func _frame_px(id: StringName) -> float:
+	var sf := UiAssets.sprite_frames(id)
+	var a := UiAssets.anim_name(id)
+	if sf != null and sf.has_animation(a) and sf.get_frame_count(a) > 0:
+		return sf.get_frame_texture(a, 0).get_size().x
+	return float(UiAssets.frame_size(id).x)
+
+
+## Rozmiar kafla tła na ekranie (plik × display_scale).
+func _tile() -> Vector2:
+	return (UiAssets.texture(FIELD_BG).get_size() * UiAssets.display_scale(FIELD_BG)).max(Vector2.ONE)
 
 
 # --- górny pasek -----------------------------------------------------------------------------------------------
@@ -691,6 +717,11 @@ func _top_bar() -> Control:
 
 func _build_top() -> void:
 	UiBits.clear(_top)
+	var badge := SchemBits.box(Pal.SCAB, 4, Vector4(0, 0, 0, 0), Pal.INK)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var ph := J4Bits.demon_phase(Run.snapshot() if Run.is_alive else {})
+	badge.add_child(UiAssets.boxed(J4Bits.demon_mini(ph), BADGE))
+	_top.add_child(badge)
 	var t := UiBits.vbox(2)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var title := UiBits.label(tr("ACTION_OPEN_UPGRADE_TREE"), &"LabelPlaque")
@@ -704,7 +735,7 @@ func _build_top() -> void:
 	var pill := SchemBits.box(Pal.BONE, 3, Vector4(16, 8, 16, 8))
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var pr := UiBits.hbox(10)
-	pr.add_child(UiBits.icon(&"ui_hourglass_small", 2))
+	pr.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(14, 16)))
 	pr.add_child(UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
 		&"LabelDark"))
 	pill.add_child(pr)
@@ -716,7 +747,7 @@ func _build_top() -> void:
 	var cogs := SchemBits.box(Pal.VOID, 3, Vector4(14, 8, 14, 8), Pal.PANEL)
 	cogs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var cr := UiBits.hbox(12)
-	cr.add_child(UiBits.icon(&"icon_cog_hub", 2))
+	cr.add_child(UiAssets.boxed(&"icon_cog_hub", Vector2(32, 32)))
 	cr.add_child(UiBits.label(tr("UI_UT_COGS_FMT").format({"n": int(_up.get("count", 0)),
 		"total": int(_up.get("total", _order.size() - 1))}), &"LabelTitle"))
 	cogs.add_child(cr)
@@ -769,7 +800,7 @@ func _sand_box() -> Control:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(l)
 	var r := UiBits.hbox(16)
-	r.add_child(UiBits.icon(&"ui_hourglass_small", 4))
+	r.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(28, 32)))
 	r.add_child(UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTimer"))
 	col.add_child(r)
 	var m := UiBits.label(tr("UI_UT_PAUSED_LIFE_FMT").format({"life": Run.life_index}), &"LabelLabel", Pal.BONE_SHADE)
@@ -808,7 +839,7 @@ func _totals_box() -> Control:
 		cell.custom_minimum_size = Vector2(TOTALS_CELL_W, 0)
 		cell.mouse_filter = Control.MOUSE_FILTER_PASS
 		cell.tooltip_text = CogBits.stat_name(n)  # pełna nazwa; w kolumnie krótka (`UI_UT_SHORT_<KOD>`)
-		cell.add_child(UiBits.icon(CogBits.icon_id(n), 1))
+		cell.add_child(UiAssets.boxed(CogBits.icon_id(n), Vector2(16, 16)))
 		var nl := UiBits.label(CogBits.short_name(n), &"LabelLabel", Pal.BONE_SHADE)
 		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.add_child(nl)

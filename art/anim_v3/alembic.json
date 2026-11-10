@@ -1,0 +1,41 @@
+{
+ "thing": "alembic",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "alembic_ready",
+   "frames": [
+    {"split": "v3:assets/Animations/alembic/alembic_ready.png", "n": 4}
+   ],
+   "source": "assets/Animations/alembic/alembic_ready.png",
+   "gore": "full"
+  },
+  {"id": "alembic_ready_reduced",
+   "frames": [
+    {"split": "v3:assets/Animations/alembic/alembic_ready_reduced.png", "n": 4}
+   ],
+   "source": "assets/Animations/alembic/alembic_ready_reduced.png",
+   "gore": "reduced"
+  },
+  {"id": "alembic_work_anim",
+   "frames": [
+    {"split": "v3:assets/Animations/alembic/alembic_work_anim.png", "n": 6}
+   ],
+   "source": "assets/Animations/alembic/alembic_work_anim.png",
+   "gore": "full"
+  },
+  {"id": "alembic_work_anim_reduced",
+   "frames": [
+    {"split": "v3:assets/Animations/alembic/alembic_work_anim_reduced.png", "n": 6}
+   ],
+   "source": "assets/Animations/alembic/alembic_work_anim_reduced.png",
+   "gore": "reduced"
+  }
+ ],
+ "animations": [
+  {"name": "ready", "strip": "alembic_ready", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "ready_reduced", "strip": "alembic_ready_reduced", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "work_anim", "strip": "alembic_work_anim", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "work_anim_reduced", "strip": "alembic_work_anim_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

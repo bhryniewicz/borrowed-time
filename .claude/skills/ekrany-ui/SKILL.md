@@ -51,6 +51,7 @@ Wycofane – nie budować: Hazard (Bęben, Fiolki, Koło, Gra z Demonem), Zabić
 - UI nie liczy reguł (szans, kosztów, wycen, `SIN MATCH`) – wyświetla to, co dał system. Brakuje liczby/zdarzenia → prośba do Mechanika w `docs/KOLEJKA.md`, w skrypcie atrapa z `# TODO(Q-NNN)`.
 - Teksty tylko kluczami z `locale/strings.csv` (`UI_*`, `HUD_*`…; `tr("KEY") % [...]`); na ekranie EN. Etykiety ekranów dopisujesz sam.
 - Kolory tylko `Pal` / Theme; fonty tylko style `hd-*`.
+- Ilustracje świata v3 (Maszyny, postacie, pomieszczenia, karty, demon, tła; D175) bierzesz z `data/assets.json` po `id`: węzeł dostaje `texture_filter = LINEAR`, gdy wpis ma `filter: "linear"`, a rozmiar z `display_scale`. Pixel art (Nearest, 17 tokenów) tylko w UI.
 
 ## Szablon specyfikacji ekranu – `docs/grafika/ekrany/<id>.md`
 
@@ -99,4 +100,4 @@ Sceny w `scenes/ui/components/` i `scenes/ui/hud/` wg tabeli `01_…` §5 (`Hour
 
 ## Weryfikacja
 
-`godot --path . --write-movie <scratchpad>/shot.png --fixed-fps 5 --quit-after 3` → klatka 1920×1080 → Read obok zrzutu makiety z `Ekrany_zrzuty/`. Konkretny stan ekranu: scena w `tests/scenes/` ustawiająca stan (przez `GameAPI`), uruchamiana `godot --path . res://tests/scenes/<scena>.tscn --write-movie …`. Sprawdź też 2560×1440 i 3840×2160 (rama bez pasów, piksele ostre).
+`godot --path . --write-movie <scratchpad>/shot.png --fixed-fps 5 --quit-after 3` → klatka 1920×1080 → Read obok zrzutu makiety z `Ekrany_zrzuty/`. Konkretny stan ekranu: scena w `tests/scenes/` ustawiająca stan (przez `GameAPI`), uruchamiana `godot --path . res://tests/scenes/<scena>.tscn --write-movie …`. Sprawdź też 2560×1440 i 3840×2160 (rama bez pasów, piksele UI ostre, ilustracje v3 gładkie).

@@ -1,36 +1,45 @@
-# Koniec gry (M9, D11, L1; 03_ekrany §18 „w stylu Końca życia”; spec docs/grafika/ekrany/game_end.md).
-# Dwie części na jednym ekranie (pełny ekran, czas stoi – stan `game_won`):
-#   1. scenka: tło Końca życia (`game_end_bg` ×3 – robocze = `life_summary_bg`), demon zdenerwowany ×4
-#      (`demon_counter_angry`, 296×320) na środku, duży dymek z kwestią `DEMON_END_1..2` (Projektant) i `1 / 2 ·
-#      CLICK · NEXT`; po drugiej kwestii przycisk `A DEAL IS A DEAL`. Kwestie przełącza UI (prezentacja, bez reguł).
-#   2. `NEW CIRCLE UNLOCKED` (Silkscreen 64 `alarm`, cień `scab`) na karcie 1424×880 (`PanelCardSummary`):
-#      lewa kolumna – znak Kręgu ×4, `CIRCLE II` (hd-plaque), `THRESHOLD 125 YEARS` i zasada Kręgu
-#      (`CIRCLE_<n>_RULE`); środek – 4 kafle statystyk (czas życia, lata, Kajdany, życie); prawa – napisy (prosta
-#      lista); stopka `CONTINUE` → `GameAPI.decide(continue_end)` → podsumowanie życia (Blizny) → nowe życie.
-# Dane: payload zdarzenia `game_won` (API.md §3 M9) – Piwnica podaje go w `setup()` przy `screen_opened {game_end}`;
-# probe – `set_view(v)`. Nic nie liczy (zasada Kręgu: `rule_key` + `rule_args` przez TextFmt). Gdy Krąg nie był
-# nowy (`unlocked: false`) – tytuł `CIRCLE n AWAITS`. Dymek pisze się (+1 znak co 30 ms), demon zdenerwowany mówi
-# (`demon_counter_angry_talk`) tylko w czasie pisania; reduce_motion – cały tekst, bez ruchu ust.
+# Koniec gry (M9, D11, L1; E5 – v3 1:1, D189; spec docs/grafika/ekrany/game_end.md). Pełny ekran, czas stoi
+# (pauza `game_end` z systemu). Dwie plansze:
+#   1. THE CIRCLE IS CLOSED (render v3 `rendered/gameend`, `gameend-1/-2`): tło niszy z kotarą (`game_end_bg`, cover,
+#      przygaszone), po prawej cała postać demona w fazie `run.demon_phase` (`demon_veiled_full_p3`, 600×960), po lewej
+#      tytuł (hd-timer `alarm`, cień `scab`), zdanie, linia `YEARS 100 / 100 · CIRCLE I PAID`, rząd zablokowanych
+#      Ostatnich Kajdan (`final_cards`, kafel v3 z kłódką w ramce `alarm` + nazwa), przycisk `CONTINUE` (decyzja autora)
+#      (najpierw obowiązkowa plansza 2, z niej `continue_end`); na dole awatar demona + dymek z kwestiami
+#      `DEMON_END_1..2`
+#      (`1 / 2`, klik – dalej; pisanie +1 znak co 30 ms, usta `demon_avatar_angry_talk_p<n>`).
+#   2. Plansza Kręgu (render v3 `gameend-3`, `circle`): plakietka `NEW CIRCLE UNLOCKED`, znak Kręgu, `CIRCLE II`,
+#      `THRESHOLD 125 YEARS`, zasada Kręgu, 4 kafle progów Niepokoju następnego Kręgu (oko etapu, `20%`, liczba Kajdan,
+#      nazwa etapu, zdanie), dymek demona i `CONTINUE · DESCEND` (= `continue_end`).
+# Dane: `run.years_state.end` (API.md §4.7: payload `game_won` + `worn_cards`, `final_cards`, `stage_pcts_next`,
+# `stage_counts_next`…); Piwnica podaje payload `game_won` w `setup()` (rezerwa), probe – `set_view(v)`. UI nic nie
+# liczy: procenty i liczby tylko formatuje (TextFmt). reduce_motion – cały tekst, bez ruchu ust.
 class_name GameEndScreen
 extends Control
 
-const CARD := Vector2(1424, 880)
-const DEMON_SCALE := 4
-const BUBBLE_W := 1000
-const DEMON_FRAME := Vector2i(74, 81)  # kadr taśmy `demon_counter` (angry_talk)
+const BG_DIM := 0.55
+const DEMON := Vector2(600, 960)
+const DEMON_AT := Vector2(1180, 84)  # px ekranu 1920×1080 (kotwica w środku – aspect `expand`)
+const LEFT := 160
+const TILE := 112
+const AVATAR := Vector2(112, 112)
+const SPEECH_W := 820
+const SPEECH_AT := Vector2(64, 900)
+const CIRCLE_PX := 220
+const STAGE_TILE := Vector2(224, 236)
 
 var view: Dictionary = {}
 var _line_i := 0
 var _shown_line := -1
-var _demon: TextureRect
-var _demon_anim := UiAnim.new()
+var _phase := 3
+var _avatar: TextureRect
+var _avatar_anim := UiAnim.new()
 var _type_t := 0.0
 var _typing := false
 var _scene: Control
 var _circle: Control
 var _line: Label
 var _step: Label
-var _deal: Button
+var _buttons: Control
 
 
 func setup(args: Dictionary) -> void:
@@ -40,23 +49,47 @@ func setup(args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	var live_end: Dictionary = ShackleBits.years_state().get("end", {})
+	if not live_end.is_empty():
+		var phase_v: Variant = view.get("phase", null)
+		view.merge(live_end, true)
+		if phase_v != null:
+			view["phase"] = phase_v
+	_phase = ShackleBits.demon_phase(view, 3)
 	var base := ColorRect.new()
 	base.color = Pal.INK
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(base)
-	var bg := UiAssets.sprite(&"game_end_bg", 3)
-	_anchor_center(bg, -bg.size * 0.5)
+	var bg_id := UiAssets.blood_variant(&"game_end_bg")  # G8: `_reduced` bez krwi
+	var bs := UiAssets.texture(bg_id).get_size()
+	var cover := maxf(1920.0 / bs.x, 1080.0 / bs.y)
+	var bg := UiAssets.boxed(bg_id, (bs * cover).round())
+	_place(bg, Vector2(960, 540) - bg.size * 0.5)
 	add_child(bg)
-	_scene = Control.new()
-	_scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_scene.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_scene)
-	_circle = Control.new()
-	_circle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_circle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_circle)
-	add_child(_demon_anim)
+	var dim := ColorRect.new()
+	dim.color = Color(Pal.VOID, BG_DIM)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	_scene = _layer()
+	_circle = _layer()
+	add_child(_avatar_anim)
+	_build()
+
+
+func _layer() -> Control:
+	var c := Control.new()
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	return c
+
+
+func _build() -> void:
+	UiBits.clear(_scene)
+	UiBits.clear(_circle)
+	_shown_line = -1
 	_build_scene()
 	_build_circle()
 	_apply()
@@ -64,12 +97,7 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		UiBits.clear(_scene)
-		UiBits.clear(_circle)
-		_shown_line = -1
-		_build_scene()
-		_build_circle()
-		_apply()
+		_build()
 
 
 func _process(delta: float) -> void:
@@ -81,26 +109,25 @@ func _process(delta: float) -> void:
 		_talk(false)
 
 
-## Usta demona: `demon_counter_angry_talk` (74×81 ×4) w czasie pisania, potem statyczny `demon_counter_angry`.
+## Usta demona w awatarze: taśma fazy (`demon_avatar_angry_talk[_p2|_p3]`) w czasie pisania, potem miniatura v3.
 func _talk(on: bool) -> void:
-	if on and UiAssets.show_art(_demon, _demon_anim, &"demon_counter_angry_talk", DEMON_SCALE, DEMON_FRAME):
+	if _avatar == null:
 		return
-	_demon_anim.stop()
-	UiAssets.set_sprite(_demon, &"demon_counter_angry", DEMON_SCALE)
+	if on and UiAssets.show_in(_avatar, _avatar_anim, ShackleBits.demon_anim("demon_avatar_angry_talk", _phase),
+			AVATAR):
+		return
+	_avatar_anim.stop()
+	UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
 
 
-## Widok: lines [klucze kwestii], circle (wygrany), next_circle, threshold_next, rule_key, time_s, years_peak,
-## shackles (liczba), life; `phase` = `scene` / `circle` (start – scenka; probe może wejść od razu w `circle`).
+## Widok: lines [klucze], circle, next_circle, unlocked, threshold, threshold_next, years_peak, rule_key, rule_args,
+## final_cards / worn_cards, stage_pcts_next, stage_counts_next, demon_phase; `phase` = `scene` / `circle`.
 func set_view(v: Dictionary) -> void:
 	view = v
 	_line_i = 0
-	_shown_line = -1
 	if is_node_ready():
-		UiBits.clear(_scene)
-		UiBits.clear(_circle)
-		_build_scene()
-		_build_circle()
-		_apply()
+		_phase = ShackleBits.demon_phase(view, 3)
+		_build()
 
 
 func _apply() -> void:
@@ -108,6 +135,7 @@ func _apply() -> void:
 	var circle_phase := str(view.get("phase", "scene")) == "circle"
 	_scene.visible = not circle_phase
 	_circle.visible = circle_phase
+	_buttons.visible = lines.is_empty() or _line_i >= lines.size() - 1 or circle_phase
 	if lines.is_empty():
 		return
 	_line_i = clampi(int(view.get("line", _line_i)), 0, lines.size() - 1)
@@ -117,151 +145,198 @@ func _apply() -> void:
 		_type_t = 0.0
 		_typing = ShackleBits.type_step(_line, 0.0)
 		_talk(_typing)
-	_step.text = tr("UI_SCENE_STEP_FMT").format({"i": _line_i + 1, "count": lines.size()})
-	_deal.visible = _line_i >= lines.size() - 1
+	_step.text = "%d / %d" % [_line_i + 1, lines.size()]
+	_buttons.visible = _line_i >= lines.size() - 1
 
+
+# --- plansza 1: THE CIRCLE IS CLOSED ---------------------------------------------------------------------------
 
 func _build_scene() -> void:
-	var demon := UiBits.icon(&"demon_counter_angry", DEMON_SCALE)
-	_anchor_center(demon, Vector2(-floorf(demon.size.x * 0.5), -420))
+	var demon := UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_full", _phase)), DEMON)
+	_place(demon, DEMON_AT)
 	_scene.add_child(demon)
-	_demon = demon
-	_demon_anim.target = demon
-	var title := UiBits.label(tr("UI_END_TITLE"), &"LabelTimer", Pal.BONE)  # na tle `blood` – `bone`, cień `scab`
+	var col := UiBits.vbox(14)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(col, Vector2(LEFT, 250))
+	_scene.add_child(col)
+	var title := UiBits.label(tr("UI_END_CLOSED"), &"LabelTimer", Pal.ALARM)
 	title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
 	title.uppercase = true
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.anchor_left = 0.0
-	title.anchor_right = 1.0
-	title.offset_top = 48
-	_scene.add_child(title)
-	var bubble := UiBits.panel(&"PanelSpeech")
-	bubble.custom_minimum_size = Vector2(BUBBLE_W, 0)
-	_anchor_center(bubble, Vector2(-BUBBLE_W / 2, -60))
-	var col := UiBits.vbox(12)
+	col.add_child(title)
+	col.add_child(UiBits.label(tr("UI_END_CLOSED_SUB"), &"LabelBody", Pal.BONE_SHADE))
+	var meta := UiBits.label(tr("UI_END_META_FMT").format({
+		"n": TextFmt.fmt(floorf(float(view.get("years_peak", view.get("years", 0)))), "int"),
+		"max": TextFmt.fmt(view.get("threshold", 0), "num"),
+		"c": ShackleBits.roman(int(view.get("circle", 1)))}), &"LabelLabel", Pal.FLESH)
+	meta.uppercase = true
+	col.add_child(meta)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 8)
+	col.add_child(gap)
+	var row := UiBits.hbox(28)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var cards: Array = view.get("final_cards", [])
+	if cards.is_empty():
+		cards = view.get("worn_cards", [])
+	for s: Dictionary in cards:
+		row.add_child(_final_tile(s))
+	col.add_child(row)
+	var gap2 := Control.new()
+	gap2.custom_minimum_size = Vector2(0, 16)
+	col.add_child(gap2)
+	_buttons = UiBits.hbox(20)
+	_buttons.alignment = BoxContainer.ALIGNMENT_BEGIN
+	# E5b: plansza Kręgu obowiązkowa – `CONTINUE` najpierw pokazuje Krąg, `continue_end` dopiero z planszy
+	# (bez następnego Kręgu – od razu `continue_end`).
+	var to_tree := _button(tr("UI_END_CONTINUE"), &"ButtonPrimary", Vector2(420, 64))
+	to_tree.pressed.connect(_to_circle if int(view.get("next_circle", 0)) > 0 else _continue)
+	_buttons.add_child(to_tree)
+	col.add_child(_buttons)
+	_scene.add_child(_speech_row(true))
+
+
+## Kafel Ostatnich Kajdan: ilustracja v3 z kłódką w ramce `alarm` + nazwa pod spodem; podpowiedź `CANNOT BE BROKEN`.
+func _final_tile(s: Dictionary) -> Control:
+	var c := UiBits.vbox(8)
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	var box := SchemBits.box(Pal.VOID_2, 3, Vector4(4, 4, 4, 4), Pal.ALARM if bool(s.get("is_final", true)) else Pal.BLOOD)
+	box.add_child(UiAssets.boxed(ShackleBits.icon_id(s), Vector2(TILE, TILE)))
+	box.tooltip_text = ShackleBits.tooltip(s, 0)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.add_child(box)
+	var n := UiBits.label(ShackleBits.shackle_name(s), &"LabelLabel", Pal.BONE_SHADE)
+	n.uppercase = true
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD
+	n.custom_minimum_size = Vector2(TILE + 32, 0)
+	c.add_child(n)
+	return c
+
+
+## Awatar demona (ramka `PanelAvatar`) + dymek: na planszy 1 kwestie `lines` (klikalny, `1 / 2`), na planszy Kręgu
+## jedno zdanie `UI_CIRCLE_SAY`.
+func _speech_row(main: bool) -> Control:
+	var row := UiBits.hbox(16)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_place(row, SPEECH_AT)
+	var av := UiBits.panel(&"PanelAvatar")
+	var pic := UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	av.add_child(pic)
+	row.add_child(av)
+	var sp := UiBits.panel(&"PanelSpeech")
+	sp.custom_minimum_size = Vector2(SPEECH_W if main else 640, 0)
+	sp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var col := UiBits.vbox(8)
 	var who := UiBits.hbox(8)
 	var w := UiBits.label(tr("HUD_SPEECH_WHO"), &"LabelSpeechWho")
 	w.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	who.add_child(w)
-	_step = UiBits.label("", &"LabelSpeechWho")
-	who.add_child(_step)
 	col.add_child(who)
-	_line = UiBits.label("", &"LabelSpeech")
-	_line.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_line.custom_minimum_size = Vector2(BUBBLE_W - 48, 84)
-	col.add_child(_line)
-	bubble.add_child(col)
-	RoomBits.clickable(bubble, _next_line)
-	_scene.add_child(bubble)
-	_deal = Button.new()
-	_deal.theme_type_variation = &"ButtonLg"
-	_deal.focus_mode = Control.FOCUS_NONE
-	_deal.text = tr("UI_A_DEAL")
-	_deal.custom_minimum_size = Vector2(520, 88)
-	_deal.pressed.connect(_to_circle)
-	_anchor_center(_deal, Vector2(-260, 140))
-	_scene.add_child(_deal)
+	var l := UiBits.label("" if main else tr("UI_CIRCLE_SAY"), &"LabelSpeech")
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2((SPEECH_W if main else 640) - 48, 0)
+	col.add_child(l)
+	sp.add_child(col)
+	row.add_child(sp)
+	if main:
+		_avatar = pic
+		_avatar_anim.target = pic
+		_step = UiBits.label("", &"LabelSpeechWho")
+		who.add_child(_step)
+		_line = l
+		RoomBits.clickable(sp, _next_line)
+	return row
 
+
+# --- plansza 2: Krąg ---------------------------------------------------------------------------------------------
 
 func _build_circle() -> void:
-	var card := UiBits.panel(&"PanelCardSummary")
-	card.custom_minimum_size = CARD
-	card.size = CARD
-	card.mouse_filter = Control.MOUSE_FILTER_STOP
-	_anchor_center(card, Vector2(-716, -444))
-	_circle.add_child(card)
-	var col := UiBits.vbox(28)
-	card.add_child(col)
-	var n_next := int(view.get("next_circle", 0))
-	var title := UiBits.label(tr("UI_NEW_CIRCLE_UNLOCKED") if bool(view.get("unlocked", true)) else \
-		tr("UI_CIRCLE_AWAITS_FMT").format({"n": ShackleBits.roman(n_next)}), &"LabelTimer", Pal.ALARM)
-	title.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
-	title.uppercase = true
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(title)
-	var body := HBoxContainer.new()
-	body.add_theme_constant_override(&"separation", 40)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(_circle_col())
-	body.add_child(_stats_col())
-	body.add_child(_credits_col())
-	col.add_child(body)
-	var foot := UiBits.hbox(24)
-	foot.alignment = BoxContainer.ALIGNMENT_END
-	var go := Button.new()
-	go.theme_type_variation = &"ButtonLg"
-	go.focus_mode = Control.FOCUS_NONE
-	go.text = tr("UI_CONTINUE_CAPS")
-	go.custom_minimum_size = Vector2(420, 88)
-	go.pressed.connect(_continue)
-	foot.add_child(go)
-	col.add_child(foot)
-
-
-## Lewa kolumna: znak Kręgu ×4, `CIRCLE II`, Próg nowego Kręgu i zasada (liczby z danych Kręgu).
-func _circle_col() -> Control:
-	var box := SchemBits.box(Pal.VOID, 4, Vector4(24, 24, 24, 24), Pal.SCAB)
-	box.custom_minimum_size = Vector2(420, 0)
-	var c := UiBits.vbox(16)
-	var em := UiBits.icon(&"icon_circle", 4)
-	em.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	c.add_child(em)
 	var n := int(view.get("next_circle", 0))
-	var name_l := UiBits.label(tr("UI_CIRCLE_FMT").format({"n": ShackleBits.roman(n)}), &"LabelPlaque", Pal.BONE)
+	var col := UiBits.vbox(12)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.custom_minimum_size = Vector2(1200, 0)
+	_place(col, Vector2(360, 150))
+	_circle.add_child(col)
+	var tag := SchemBits.box(Pal.SCAB, 3, Vector4(12, 4, 12, 4))
+	tag.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var tl := UiBits.label(tr("UI_NEW_CIRCLE_UNLOCKED") if bool(view.get("unlocked", true)) else \
+		tr("UI_CIRCLE_AWAITS_FMT").format({"n": ShackleBits.roman(n)}), &"LabelLabel", Pal.BONE)
+	tl.uppercase = true
+	tag.add_child(tl)
+	col.add_child(tag)
+	var em := UiAssets.boxed(&"icon_circle", Vector2(CIRCLE_PX, CIRCLE_PX))
+	em.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(em)
+	var name_l := UiBits.label(tr("UI_CIRCLE_FMT").format({"n": ShackleBits.roman(n)}), &"LabelTimer", Pal.BONE)
+	name_l.add_theme_color_override(&"font_shadow_color", Pal.INK)
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	c.add_child(name_l)
-	var th := UiBits.label(tr("UI_CIRCLE_THRESHOLD_FMT").format({"n": TextFmt.fmt(view.get("threshold_next", 0),
-		"num")}), &"LabelLabel", Pal.FLESH)
-	th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	c.add_child(th)
+	col.add_child(name_l)
+	var th := UiBits.hbox(10)
+	th.alignment = BoxContainer.ALIGNMENT_CENTER
+	th.add_child(UiAssets.boxed(&"icon_years", Vector2(16, 24)))
+	var thl := UiBits.label(tr("UI_CIRCLE_THRESHOLD_FMT").format({"n": TextFmt.fmt(view.get("threshold_next", 0),
+		"num")}), &"LabelLabel", Pal.BONE_SHADE)
+	thl.uppercase = true
+	th.add_child(thl)
+	col.add_child(th)
 	var rule := UiBits.label(CardBits.tr_or(str(view.get("rule_key", "CIRCLE_%d_RULE" % n)), "",
 		ShackleBits.fmt_args(view.get("rule_args", {}))), &"LabelBody", Pal.BONE_SHADE)
 	rule.autowrap_mode = TextServer.AUTOWRAP_WORD
 	rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	rule.custom_minimum_size = Vector2(370, 0)
-	c.add_child(rule)
+	col.add_child(rule)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 12)
+	col.add_child(gap)
+	var tiles := UiBits.hbox(36)
+	tiles.alignment = BoxContainer.ALIGNMENT_CENTER
+	var pcts: Array = view.get("stage_pcts_next", [])
+	var counts: Array = view.get("stage_counts_next", [])
+	for i in pcts.size():
+		tiles.add_child(_stage_tile(i + 1, pcts[i], int(counts[i]) if i < counts.size() else 0, i == pcts.size() - 1))
+	col.add_child(tiles)
+	_circle.add_child(_speech_row(false))
+	var go := _button(tr("UI_END_DESCEND"), &"ButtonPrimary", Vector2(420, 64))
+	go.pressed.connect(_continue)
+	_place(go, Vector2(1436, 924))
+	_circle.add_child(go)
+
+
+## Kafel progu Niepokoju następnego Kręgu: oko etapu, procent Progu (TextFmt `pct`), liczba Kajdan, nazwa etapu
+## (plakietka), zdanie demona. Ostatni etap – ramka `alarm` (zagrożenie: Ostatnie Kajdany blisko).
+func _stage_tile(stage: int, pct: Variant, count: int, last: bool) -> Control:
+	var box := SchemBits.box(Pal.VOID_2, 3, Vector4(12, 14, 12, 14), Pal.ALARM if last else Pal.PANEL)
+	box.custom_minimum_size = STAGE_TILE
+	var c := UiBits.vbox(8)
+	var eye := UiAssets.boxed(ShackleBits.unrest_icon(stage), Vector2(40, 40))
+	eye.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.add_child(eye)
+	var p := UiBits.label("%s%%" % TextFmt.fmt(pct, "pct"), &"LabelPlaque", Pal.BONE)
+	p.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c.add_child(p)
+	var k := UiBits.label(tr("UI_CIRCLE_STAGE_SHACKLES_FMT" if count != 1 else "UI_CIRCLE_STAGE_SHACKLE_FMT").format(
+		{"n": count}), &"LabelLabel", Pal.FLESH)
+	k.uppercase = true
+	k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c.add_child(k)
+	var tag := SchemBits.box(Pal.VOID, 3, Vector4(8, 2, 8, 2), Pal.PANEL)
+	tag.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	tag.add_child(UiBits.label(ShackleBits.unrest_name(stage), &"LabelLabel", Pal.BONE_SHADE))
+	c.add_child(tag)
+	var fl := UiBits.label(tr("UI_UNREST_LINE_%d" % stage), &"LabelBody", Pal.BONE_SHADE)
+	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	c.add_child(fl)
 	box.add_child(c)
 	return box
 
 
-## Środek: 4 kafle – czas tego życia, zebrane lata (szczyt), noszone Kajdany, numer życia.
-func _stats_col() -> Control:
-	var g := GridContainer.new()
-	g.columns = 2
-	g.add_theme_constant_override(&"h_separation", 16)
-	g.add_theme_constant_override(&"v_separation", 16)
-	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tiles := [
-		["UI_END_STAT_TIME", Hourglass.format_seconds(int(view.get("time_s", 0))), Pal.FLESH, &"ui_hourglass_small"],
-		["UI_END_STAT_YEARS", str(int(floor(float(view.get("years_peak", 0))))), Pal.SCAB, &"icon_years"],
-		["UI_END_STAT_SHACKLES", str(int(view.get("shackles", 0))), Pal.BLOOD, &"icon_shackle_heavy_sand"],
-		["UI_END_STAT_LIFE", str(int(view.get("life", 0))), Pal.ASH_LIGHT, &"icon_scar"],
-	]
-	for t: Array in tiles:
-		var tile := SchemBits.box(Pal.VOID_2, 4, Vector4(16, 14, 16, 14), t[2])
-		tile.custom_minimum_size = Vector2(240, 150)
-		var c := UiBits.vbox(10)
-		var ic := UiBits.icon(t[3], 2)
-		ic.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		c.add_child(ic)
-		c.add_child(UiBits.label(t[1], &"LabelPlaque", Pal.BONE))
-		c.add_child(UiBits.label(tr(t[0]), &"LabelLabel", Pal.BONE_SHADE))
-		tile.add_child(c)
-		g.add_child(tile)
-	return g
-
-
-## Prawa kolumna: napisy – prosta lista (D11: robocze; zakończenia narracyjne po MVP).
-func _credits_col() -> Control:
-	var c := UiBits.vbox(14)
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	c.add_child(UiBits.label(tr("UI_END_CREDITS"), &"LabelTitle", Pal.BONE))
-	for ln in tr("UI_END_CREDITS_LINES").replace("\\n", "\n").split("\n"):
-		var l := UiBits.label(ln, &"LabelBody", Pal.FLESH)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD
-		l.custom_minimum_size = Vector2(380, 0)
-		c.add_child(l)
-	return c
+func _button(text: String, variation: StringName, sz: Vector2) -> Button:
+	var b := Button.new()
+	b.theme_type_variation = variation
+	b.focus_mode = Control.FOCUS_NONE
+	b.text = text
+	b.custom_minimum_size = sz
+	return b
 
 
 func _next_line() -> void:
@@ -287,9 +362,10 @@ func _continue() -> void:
 	GameAPI.decide({"id": "continue_end"})
 
 
-## Kotwica w środku ekranu (aspect `expand` – przy innych proporcjach treść zostaje na środku).
-static func _anchor_center(c: Control, off: Vector2) -> void:
+## Pozycja w px ekranu 1920×1080 względem środka (aspect `expand` – treść zostaje na środku przy innych proporcjach).
+static func _place(c: Control, at: Vector2) -> void:
 	var sz := c.size if c.size != Vector2.ZERO else c.custom_minimum_size
+	var off := at - Vector2(960, 540)
 	c.anchor_left = 0.5
 	c.anchor_top = 0.5
 	c.anchor_right = 0.5

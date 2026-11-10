@@ -1,0 +1,57 @@
+{
+ "thing": "hourglass_rain",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "hourglass_rain_tumble_big_far",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_big_far.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_big_far.png",
+   "gore": "none"
+  },
+  {"id": "hourglass_rain_tumble_big_mid",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_big_mid.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_big_mid.png",
+   "gore": "none"
+  },
+  {"id": "hourglass_rain_tumble_big_near",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_big_near.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_big_near.png",
+   "gore": "none"
+  },
+  {"id": "hourglass_rain_tumble_small_far",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_small_far.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_small_far.png",
+   "gore": "none"
+  },
+  {"id": "hourglass_rain_tumble_small_mid",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_small_mid.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_small_mid.png",
+   "gore": "none"
+  },
+  {"id": "hourglass_rain_tumble_small_near",
+   "frames": [
+    {"split": "v3:assets/Animations/hourglass_rain/hourglass_rain_tumble_small_near.png", "n": 4}
+   ],
+   "source": "assets/Animations/hourglass_rain/hourglass_rain_tumble_small_near.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "tumble_big_far", "strip": "hourglass_rain_tumble_big_far", "frames": [0, 1, 2, 3], "durations": [4, 4, 4, 4], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "tumble_big_mid", "strip": "hourglass_rain_tumble_big_mid", "frames": [0, 1, 2, 3], "durations": [3, 3, 3, 3], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "tumble_big_near", "strip": "hourglass_rain_tumble_big_near", "frames": [0, 1, 2, 3], "durations": [2, 2, 2, 2], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "tumble_small_far", "strip": "hourglass_rain_tumble_small_far", "frames": [0, 1, 2, 3], "durations": [4, 4, 4, 4], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "tumble_small_mid", "strip": "hourglass_rain_tumble_small_mid", "frames": [0, 1, 2, 3], "durations": [3, 3, 3, 3], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "tumble_small_near", "strip": "hourglass_rain_tumble_small_near", "frames": [0, 1, 2, 3], "durations": [2, 2, 2, 2], "fps": 12, "loop": true, "hit_frame": null}
+ ]
+}

@@ -18,7 +18,7 @@ description: Mapa dokumentów „Borrowed Time”, szablony briefu, decyzji i pr
 | `docs/mechaniki/00–16_*.md` | Mechaniki od góry do dołu (+ `API.md`, `ARCHITEKTURA.md` od M0) | Brief dla Mechanika/Projektanta |
 | `docs/perki/` | Drzewo Blizn, drzewko Maszyny, Łaski/Pakty/Kajdany | Brief dla Projektanta |
 | `docs/balans.md` | Wszystkie liczby (robocze) | Liczby w briefie |
-| `docs/STYL_GRAFICZNY.md`, `docs/grafika/` | Wygląd: 17 tokenów, komponenty, ekrany, assety, animacje, makiety | Brief dla Grafika/Animatora |
+| `docs/STYL_GRAFICZNY.md`, `docs/grafika/` | Wygląd: v3 (ilustracja tuszem, D175), 17 tokenów UI, komponenty, ekrany, assety, animacje, makiety | Brief dla Grafika/Animatora |
 | `docs/SLOWNIK.md` | PL ↔ EN ↔ id w kodzie; §11 nazwy zakazane | Nowe pojęcia |
 | `docs/POZA_MVP.md`, `docs/PYTANIA_DO_AUTORA.md` | Odłożone rzeczy, otwarte pytania | Przed zakresem kamienia |
 | `docs/STAN.md`, `docs/KOLEJKA.md` | Stan kamieni, prośby między agentami | Przed i po zadaniu |
@@ -55,7 +55,7 @@ mechanik → projektant perków → grafik → animator → recenzent → kustos
 - `data/stats.json`, `data/effects_catalog.json`, `data/assets.json`; sygnały EventBus; akcje GameAPI
 
 ## Ograniczenia
-- CLAUDE.md: 17 tokenów, `tr()` + `locale/strings.csv`, dane w `data/`, `Rng`, `push_pause`, krew pełna/ograniczona, 8 wymagań symulacji.
+- CLAUDE.md: wygląd v3 (D175) – 17 tokenów tylko w UI/kodzie, ilustracje `filter: "linear"` + `display_scale`; `tr()` + `locale/strings.csv`, dane w `data/`, `Rng`, `push_pause`, krew pełna/ograniczona, 8 wymagań symulacji.
 
 ## Otwarte pytania
 - Q: … Opcje A/B. Rekomendacja: … (→ DECYZJE §7 Propozycje)

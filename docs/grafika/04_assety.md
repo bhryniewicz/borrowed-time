@@ -2,6 +2,8 @@
 
 > Wszystkie pliki skopiowane 1:1 z systemu designu do [`assets/`](assets/) pod nazwami z systemu (skrypt `copy_assets.py`, 28.10.2026). Wymiary w **pikselach grafiki** (skala 1); „skala” = mnożnik w grze 1920×1080. SVG są pikselowymi rysunkami – w grze rasteryzujemy je do PNG w skali 1 (viewBox = rozmiar). Wszystkie grafiki są **robocze** i będą zmieniane (`DECYZJE.md` nagłówek); zasady rysowania: `00_styl_i_zasady.md`.
 
+> **v3 (D175, 09.11.2026):** katalog niżej opisuje **kopię pixel artu z 28.10** (wymiary w pikselach grafiki, skale całkowite). W grze grafiki świata podmieniono na **ilustracje v3** z paczki `~/Downloads/borrowed-time-v3-game` (`replace/replace-map.json` – podmiana 1:1 po kluczu starej grafiki, `assets/<Grupa>/` + `inventory.json`); pliki w `assets/sprites/v3/<grupa>/`, wpisy w pakietach `art/v3/manifest_G*.json` (grafiki) i `manifest_A*.json` (animacje), scalane do `data/assets.json` (`scale: 1`, `display_scale`, `filter: "linear"`, `_old_size`/`_old_scale` = dawny pixel art). Rozmiary ekranowe v3: `00_styl_i_zasady.md` §6. Pozycje **DO NARYSOWANIA** niżej są w opisie pixel artu – przy każdej najpierw sprawdzić, czy paczka v3 już ją ma (wiele placeholderów ma odpowiednik v3); nowe grafiki świata rysujemy w stylu v3, pikselowe – tylko UI.
+
 Liczby per grupa: Resources 7 · Characters 40 · Backgrounds 6 · Gore 3 · Cards 8 (+`atlas.json`) · Rooms 19 · Counter 11 · Backroom 58 · Machine 3 · Animations 76 = **231**; `_archiwum_stare_wersje` 93; `Ekrany_zrzuty` 31.
 
 ---
@@ -367,6 +369,8 @@ M9 faza B (07.11.2026): bez nowych plików grafiki – ekrany podpięte pod stan
 DO NARYSOWANIA po M9: docelowe ikony 18 Kajdan (dziś symbole-placeholdery), ilustracje kart Kajdan 108×72 (dziś ikona ×6 w oknie), własne tło końca gry (dziś `life_summary_bg`) i Sceny Demona (pełnoekranowa – P20, po MVP), kajdany na postaci (wybór postaci, M11), docelowy znak Pieczęci na kresce progu w `YearsBar` (dziś blok `scab` 9 px z kropką `bone`), ikona Kajdan w przyciskach Zerwania na Ladzie (dziś sama nazwa).
 
 ## DO NARYSOWANIA — czego brakuje względem mechanik (`DECYZJE.md`)
+
+> Stan sprzed v3 (09.11.2026). Do przeglądu względem paczki v3 – część pozycji (m.in. `_reduced` haków, ilustracje kart, postacie, tła, ikony Kajdan, logo) ma już pliki v3; wiersze aktualizujemy po scaleniu manifestów v3 w `data/assets.json`.
 
 Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif.
 

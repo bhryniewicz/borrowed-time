@@ -1,5 +1,11 @@
 # Tekstury UI po stałym `id` z data/assets.json (kontrakt: kod nie zna ścieżek plików – podmiana grafiki
 # w tym samym rozmiarze nie rusza kodu). Brak wpisu/pliku → placeholder w kolorach Pal (panel + obrys void).
+# v3 (09.11.2026, jeden mechanizm dla całej gry): wpis ilustracji v3 ma `scale` 1, `display_scale` (ułamek: rozmiar
+# pliku × display_scale = rozmiar na ekranie 1920×1080) i `filter: "linear"` (węzeł LINEAR, a gdy import pliku ma
+# mipmapy – LINEAR_WITH_MIPMAPS). Pixel art bez tych pól: skala całkowita, Nearest z projektu. Wywołanie ze skalą
+# całkowitą pixel artu (`scale_override` > 0, np. UiBits.icon(id, 2)) dla wpisu v3 przelicza skalę względem dawnej
+# skali pixel artu `_old_scale`: plik × display_scale × skala / `_old_scale` (= dawny `_old_size × skala`, proporcje
+# v3 zachowane); bez `_old_scale` – grafika dopasowana do kadru `_old_size × skala`; bez obu – rozmiar domyślny.
 class_name UiAssets
 extends RefCounted
 
@@ -7,6 +13,7 @@ const MANIFEST := "res://data/assets.json"
 
 static var _by_id: Dictionary = {}
 static var _cache: Dictionary = {}
+static var _mips: Dictionary = {}
 
 
 ## Tekstura po id; `fallback_size` – rozmiar placeholdera, gdy brak grafiki.
@@ -65,27 +72,73 @@ static func has(id: StringName) -> bool:
 
 ## Skala całkowita z manifestu (domyślnie 1).
 static func scale_of(id: StringName) -> int:
+	return maxi(1, int(entry(id).get("scale", 1)))
+
+
+## Wpis manifestu (tylko do odczytu); brak → {}.
+static func entry(id: StringName) -> Dictionary:
 	_load_manifest()
-	var entry: Dictionary = _by_id.get(String(id), {})
-	return maxi(1, int(entry.get("scale", 1)))
+	return _by_id.get(String(id), {})
+
+
+## Ilustracja v3 (`filter: "linear"`) – wygładzana; pixel art (brak pola) – Nearest z projektu.
+static func is_art(id: StringName) -> bool:
+	return String(entry(id).get("filter", "")) == "linear"
+
+
+## Ułamek rozmiaru na ekranie: `display_scale` (v3) albo skala całkowita (pixel art).
+static func display_scale(id: StringName) -> float:
+	var e := entry(id)
+	return float(e["display_scale"]) if e.has("display_scale") else float(scale_of(id))
+
+
+## Filtr węzła dla grafiki `id`: LINEAR / LINEAR_WITH_MIPMAPS (import z mipmapami) dla v3, dziedziczony (Nearest) dla
+## pixel artu.
+static func texture_filter(id: StringName) -> CanvasItem.TextureFilter:
+	if not is_art(id):
+		return CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	return CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if _has_mipmaps(String(entry(id).get("file", ""))) \
+		else CanvasItem.TEXTURE_FILTER_LINEAR
+
+
+static func apply_filter(c: CanvasItem, id: StringName) -> void:
+	c.texture_filter = texture_filter(id)
+
+
+## Filtr liniowy na węźle, gdy `on` (rozmiar ekranu ustalony w kodzie – np. klatka taśmy v3 w kadrze); inaczej
+## dziedziczony (Nearest z projektu).
+static func linear(c: CanvasItem, on := true) -> void:
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if on else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 
 
 ## Rozmiar klatki z manifestu (`size`, px grafiki) – np. kadr taśmy Animatora; brak → `fallback`.
 static func frame_size(id: StringName, fallback := Vector2i(16, 16)) -> Vector2i:
-	_load_manifest()
-	var sz: Variant = (_by_id.get(String(id), {}) as Dictionary).get("size", null)
+	var sz: Variant = entry(id).get("size", null)
 	if sz is Array and (sz as Array).size() >= 2:
 		return Vector2i(int(sz[0]), int(sz[1]))
 	return fallback
 
 
-## Rozmiar na ekranie = rozmiar grafiki × skala z manifestu.
-static func screen_size(id: StringName) -> Vector2:
-	var tex := texture(id)
-	return Vector2(tex.get_size()) * scale_of(id)
+## Rozmiar na ekranie (px 1920×1080). Pixel art: plik × skala (`scale_override` > 0 albo z manifestu). v3: plik ×
+## `display_scale`; ze `scale_override` > 0 – dawny rozmiar pixel artu × skala (reguła w nagłówku).
+static func screen_size(id: StringName, scale_override := 0) -> Vector2:
+	var ts := Vector2(texture(id).get_size())
+	var e := entry(id)
+	if not e.has("display_scale"):
+		return ts * (scale_override if scale_override > 0 else scale_of(id))
+	var base := (ts * float(e["display_scale"])).round()
+	if scale_override <= 0:
+		return base
+	if e.has("_old_scale"):
+		return (base * float(scale_override) / maxf(1.0, float(e["_old_scale"]))).round()
+	var old: Variant = e.get("_old_size", null)
+	if old is Array and (old as Array).size() >= 2 and ts.x > 0.0 and ts.y > 0.0:
+		var box := Vector2(float(old[0]), float(old[1])) * scale_override
+		return (ts * minf(box.x / ts.x, box.y / ts.y)).round()
+	return base
 
 
-## TextureRect z grafiką w skali całkowitej (z manifestu albo `scale_override` > 0), filtr Nearest z projektu.
+## TextureRect z grafiką w rozmiarze ekranu `screen_size(id, scale_override)` i filtrem z manifestu.
 static func sprite(id: StringName, scale_override := 0) -> TextureRect:
 	var r := TextureRect.new()
 	set_sprite(r, id, scale_override)
@@ -94,13 +147,41 @@ static func sprite(id: StringName, scale_override := 0) -> TextureRect:
 
 
 static func set_sprite(r: TextureRect, id: StringName, scale_override := 0) -> void:
-	var tex := texture(id)
-	var s := scale_override if scale_override > 0 else scale_of(id)
-	r.texture = tex
+	r.texture = texture(id)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_SCALE
-	r.custom_minimum_size = Vector2(tex.get_size()) * s
+	r.custom_minimum_size = screen_size(id, scale_override)
 	r.size = r.custom_minimum_size
+	apply_filter(r, id)
+
+
+## TextureRect z grafiką w stałym kadrze ekranu `box` (px) – rozmiar nie zależy od rozdzielczości pliku (pixel art
+## czy v3); `keep_aspect` – wyśrodkowana z zachowaniem proporcji, inaczej rozciągnięta na cały kadr.
+static func boxed(id: StringName, box: Vector2, keep_aspect := true) -> TextureRect:
+	var r := TextureRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fit(r, id, box, keep_aspect)
+	return r
+
+
+static func fit(r: TextureRect, id: StringName, box: Vector2, keep_aspect := true) -> void:
+	r.texture = texture(id, Vector2i(maxi(2, int(box.x / 2.0)), maxi(2, int(box.y / 2.0))))
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if keep_aspect else TextureRect.STRETCH_SCALE
+	r.custom_minimum_size = box
+	r.size = box
+	apply_filter(r, id)
+
+
+## Sprite, który dla grafiki v3 mieści się w `fit` (px ekranu, proporcje zachowane); pixel art – skala całkowita
+## `pixel_scale` (jak `sprite`).
+static func sprite_fit(id: StringName, pixel_scale: int, fit_box: Vector2) -> TextureRect:
+	var r := sprite(id, pixel_scale)
+	if is_art(id):
+		var ts := Vector2(r.texture.get_size())
+		r.custom_minimum_size = (ts * minf(fit_box.x / ts.x, fit_box.y / ts.y)).round()
+		r.size = r.custom_minimum_size
+	return r
 
 
 ## Wariant krwi (F4): `<id>_reduced`, gdy Settings.blood_mode == reduced i taki wpis jest w manifeście.
@@ -110,17 +191,48 @@ static func blood_variant(id: StringName) -> StringName:
 
 
 ## Grafika obiektu w kadrze `frame_px` × skala: taśma Animatora (wpis z `spriteframes`) przez UiAnim albo sprite
-## statyczny. Zwraca true, gdy gra animacja.
+## statyczny. Filtr z manifestu (taśma v3 – liniowo). Zwraca true, gdy gra animacja.
 static func show_art(r: TextureRect, anim: UiAnim, id: StringName, scale: int, frame_px: Vector2i) -> bool:
+	return show_in(r, anim, id, Vector2(frame_px) * scale, scale)
+
+
+## Jak show_art, w stałym kadrze ekranu `box` (px). Sprite statyczny (brak taśmy): kadr `box`, a gdy `pixel_scale` > 0 –
+## rozmiar `screen_size(id, pixel_scale)`.
+static func show_in(r: TextureRect, anim: UiAnim, id: StringName, box: Vector2, pixel_scale := 0) -> bool:
 	if sprite_frames(id) != null and anim.play(id):
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.stretch_mode = TextureRect.STRETCH_SCALE
-		r.custom_minimum_size = Vector2(frame_px) * scale
-		r.size = r.custom_minimum_size
+		r.custom_minimum_size = box
+		r.size = box
+		apply_filter(r, id)
 		return true
 	anim.stop()
-	set_sprite(r, id, scale)
+	set_sprite(r, id, pixel_scale)
+	if pixel_scale <= 0:
+		r.custom_minimum_size = box
+		r.size = box
 	return false
+
+
+## Kadr taśmy na ekranie: taśma v3 (`filter: linear`) – klatka × `v3_scale`, pixel art – klatka × `pixel_scale`.
+## Rozmiar klatki z SpriteFrames (pierwsza klatka), a gdy brak – z manifestu.
+static func anim_box(id: StringName, pixel_scale: int, v3_scale: float) -> Vector2:
+	var fs := Vector2(frame_size(id))
+	var sf := sprite_frames(id)
+	var a := anim_name(id)
+	if sf != null and sf.has_animation(a) and sf.get_frame_count(a) > 0:
+		fs = sf.get_frame_texture(a, 0).get_size()
+	return (fs * v3_scale).round() if is_art(id) else fs * pixel_scale
+
+
+## Czy import pliku generuje mipmapy (`mipmaps/generate` w `<plik>.import`) – cache po ścieżce.
+static func _has_mipmaps(file: String) -> bool:
+	if file == "":
+		return false
+	if not _mips.has(file):
+		var cfg := ConfigFile.new()
+		_mips[file] = cfg.load("res://%s.import" % file) == OK and bool(cfg.get_value("params", "mipmaps/generate", false))
+	return _mips[file]
 
 
 static func _load_manifest() -> void:

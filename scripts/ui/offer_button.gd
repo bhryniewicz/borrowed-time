@@ -19,7 +19,7 @@ func _ready() -> void:
 	var ic := CenterContainer.new()
 	ic.custom_minimum_size = Vector2(40, 0)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ic.add_child(UiBits.icon(&"schem_seal", 3))
+	ic.add_child(UiAssets.sprite(&"schem_seal", 3))
 	row.add_child(ic)
 	var col := UiBits.vbox(6)
 	col.add_child(UiBits.label(tr("UI_OFFER_BTN"), &"LabelTitle"))

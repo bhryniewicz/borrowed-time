@@ -6,8 +6,8 @@ Zapisane od razu do danych (D17b): bez zakładów (D2), bez schematów na start 
 
 | Węzeł (makieta) | id | Nazwa EN / PL | Efekt | Blizny | Ścieżka | Dlaczego |
 | --- | --- | --- | --- | --- | --- | --- |
-| `draftsman_1` | `chalk_outline` | CHALK OUTLINE / KREDOWY OBRYS | `stat_mod build_sand_mult mult 0.9` – budowa −10% piasku | 5 | obie | tani wejściowy węzeł Kreślarza, działa od M2 (czytelnik `MachineSystem`), nie dotyka schematów (S5); składa się z Warsztatem ×0.85 wg §5.3 |
-| `victims_2` | `ripe_sinners` | RIPE SINNERS / DOJRZALI GRZESZNICY | `stat_mod valuation_mult mult 1.15` – każdy Potępiony +15% (P-027; pierwotnie 1.1) | 9 | obie | kręgosłup łupu w gałęzi Ofiar, działa od M2; Richer Damned (III) dokłada maskom/workom |
+| `draftsman_1` | `chalk_outline` | CHALK OUTLINE / KREDOWY OBRYS | `stat_mod build_sand_mult mult 0.9` – budowa −10% piasku | 5 (od P-080, 09.11.2026: 10) | obie | tani wejściowy węzeł Kreślarza, działa od M2 (czytelnik `MachineSystem`), nie dotyka schematów (S5); składa się z Warsztatem ×0.85 wg §5.3 |
+| `victims_2` | `ripe_sinners` | RIPE SINNERS / DOJRZALI GRZESZNICY | `stat_mod valuation_mult mult 1.15` – każdy Potępiony +15% (P-027; pierwotnie 1.1) | 9 (od P-080, 09.11.2026: 14) | obie | kręgosłup łupu w gałęzi Ofiar, działa od M2; Richer Damned (III) dokłada maskom/workom |
 | `junction_helpers_gamble` | `prayer_bones` | PRAYER BONES / MODLITEWNE KOŚCI | `stat_mod trial_survive_add add 10` – Próby +10 pkt przeżycia | 28 | Dusze | Spowiednik + hazard bez zakładu; szansa jawna, cap 0.95 nietykalny |
 | `junction_gamble_hourglass` | `turned_glass` | TURNED GLASS / ODWRÓCONA KLEPSYDRA | `event_hook victim_died {trial: true, reason: ""} → add_sand_instant 5` (w limicie 15 s/min – P-026) | 28 | Krew | przegrana Próba daje czas; para z Prayer Bones (jedna nagradza przeżycie, druga śmierć) |
 

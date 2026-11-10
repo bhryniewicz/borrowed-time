@@ -146,8 +146,10 @@ static func victim_view(s: Dictionary, scale := VICTIM_SCALE, band := true) -> C
 	var weight := weight_of(s)
 	var def := DB.victim(weight) as VictimDef
 	var art: StringName = def.art_id if def != null and def.art_id != &"" else StringName("victim_%s" % weight)
+	art = UiAssets.base_of(art)  # v3 (G5): alias → plik wpisu bazowego
 	var holder := Control.new()
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# v3 (G5): kadr na ekranie = dawny 24×36 × scale (CellarArt: `_old_size` × skala), ilustracja liniowo
 	var spr := UiAssets.sprite(art, scale)
 	holder.add_child(spr)
 	holder.custom_minimum_size = spr.size
@@ -167,7 +169,7 @@ static func class_icon(cls: StringName, scale := 2) -> TextureRect:
 
 ## Sprite pomocnika 32×48 ×`scale`.
 static func class_sprite(cls: StringName, scale := 2) -> TextureRect:
-	return UiAssets.sprite(SPRITE.get(cls, &"helper_executioner"), scale)
+	return UiAssets.sprite(SPRITE.get(cls, &"helper_executioner"), scale)  # v3 (G5): 32×48 × scale na ekranie
 
 
 static func mmss(s: float) -> String:

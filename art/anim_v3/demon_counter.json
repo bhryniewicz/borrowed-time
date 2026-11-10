@@ -1,0 +1,166 @@
+{
+ "thing": "demon_counter",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "demon_counter_angry_talk",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_angry_talk.png", "n": 4}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_angry_talk.png",
+   "gore": "none"
+  },
+  {"id": "demon_counter_idle",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_idle.png", "n": 6}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_idle.png",
+   "gore": "none"
+  },
+  {"id": "demon_counter_look_left",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_look_left.png", "n": 4}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_look_left.png",
+   "gore": "none"
+  },
+  {"id": "demon_counter_look_right",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_look_right.png", "n": 4}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_look_right.png",
+   "gore": "none"
+  },
+  {"id": "demon_counter_pleased",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_pleased.png", "n": 4}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_pleased.png",
+   "gore": "none",
+   "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_pleased.json"
+  },
+  {"id": "demon_counter_talk",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_counter/demon_counter_talk.png", "n": 4}
+   ],
+   "source": "assets/Animations/demon_counter/demon_counter_talk.png",
+   "gore": "none"
+  },
+  {"id": "demon_counter_angry_talk_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_angry_talk_p2.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-c ↔ p2/bust-c z otwartą szczęką; kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_idle_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_idle_p2.png", "n": 6}
+   ],
+   "source": "assets/Demon/p2/bust-*: popiersie bust-c, oddech 1 px (rozciągnięcie jak v3 p1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_look_left_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_look_left_p2.png", "n": 4}
+   ],
+   "source": "assets/Demon/p2/bust-*: przenikanie bust-c → bust-l (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_look_right_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_look_right_p2.png", "n": 4}
+   ],
+   "source": "assets/Demon/p2/bust-*: przenikanie bust-c → bust-r (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_pleased_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_pleased_p2.png", "n": 4}
+   ],
+   "source": "assets/Demon/p2/bust-*: przenikanie bust-c → bust-p (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_talk_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_talk_p2.png", "n": 4}
+   ],
+   "source": "assets/Demon/p2/bust-c + otwarcie szczęki siatką (art/anim_v3/src/_gen_demon.py); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_angry_talk_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_angry_talk_p3.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-c, szeroko otwarta paszcza (siatka); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_idle_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_idle_p3.png", "n": 6}
+   ],
+   "source": "assets/Demon/p3/bust-*: popiersie bust-c, oddech 1 px (rozciągnięcie jak v3 p1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_look_left_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_look_left_p3.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-*: przenikanie bust-c → bust-l (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_look_right_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_look_right_p3.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-*: przenikanie bust-c → bust-r (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_pleased_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_pleased_p3.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-*: przenikanie bust-c → bust-p (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_counter_talk_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_counter_talk_p3.png", "n": 4}
+   ],
+   "source": "assets/Demon/p3/bust-c + otwarcie szczęki siatką (art/anim_v3/src/_gen_demon.py); kadr 237×256 jak p1",
+   "gore": "none",
+   "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+  }
+ ],
+ "animations": [
+  {"name": "angry_talk", "strip": "demon_counter_angry_talk", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "idle", "strip": "demon_counter_idle", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 2, 3, 3, 2, 4], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "look_left", "strip": "demon_counter_look_left", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "look_right", "strip": "demon_counter_look_right", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "pleased", "strip": "demon_counter_pleased", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "talk", "strip": "demon_counter_talk", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "angry_talk_p2", "strip": "demon_counter_angry_talk_p2", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "idle_p2", "strip": "demon_counter_idle_p2", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 2, 3, 3, 2, 4], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "look_left_p2", "strip": "demon_counter_look_left_p2", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "look_right_p2", "strip": "demon_counter_look_right_p2", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "pleased_p2", "strip": "demon_counter_pleased_p2", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "talk_p2", "strip": "demon_counter_talk_p2", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "angry_talk_p3", "strip": "demon_counter_angry_talk_p3", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "idle_p3", "strip": "demon_counter_idle_p3", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 2, 3, 3, 2, 4], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "look_left_p3", "strip": "demon_counter_look_left_p3", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "look_right_p3", "strip": "demon_counter_look_right_p3", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "pleased_p3", "strip": "demon_counter_pleased_p3", "frames": [0, 1, 2, 3], "durations": [4, 1, 1, 4], "fps": 4, "loop": false, "hit_frame": null},
+  {"name": "talk_p3", "strip": "demon_counter_talk_p3", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

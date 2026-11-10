@@ -4,11 +4,13 @@
 # Settings.set_value(key, v) – zapis od razu, `settings_changed` (komponenty krwi i ruchu reagują na żywo).
 # Samouczek przez akcje `skip_tutorial` / `reset_tutorial` (zmieniają stan gry – kontrakt API §2.7).
 # Klawisze (CONTROLS) tylko do odczytu – rebinding poza MVP.
+# v3 (09.11.2026, rendery Menu/screens/m12-settings-*.png): nakładka = przyciemnienie półprzezroczystym `void`
+# (menu/Piwnica widoczne pod spodem), okno 960×824, zakładki szerokie wg napisu (nie na całą szerokość).
 class_name SettingsScreen
 extends Control
 
 const WIN_W := 960
-const LABEL_W := 380
+const LABEL_W := 400
 const TABS: Array[StringName] = [&"game", &"video", &"audio", &"controls"]
 const VOLUMES: Array[StringName] = [&"volume_master", &"volume_music", &"volume_sfx", &"volume_voice"]
 const LOCALE_NAMES := {"en": "ENGLISH", "pl": "POLSKI"}
@@ -25,9 +27,9 @@ var _busy := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.checker(self)
+	MenuBits.dim(self)
 	_tab = last_tab
-	_col = MenuBits.window(self, WIN_W, 18)
+	_col = MenuBits.window(self, WIN_W, 18, 824)
 	_rebuild()
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
 		if not _busy:
@@ -53,8 +55,7 @@ func _rebuild() -> void:
 		b.toggle_mode = true
 		b.button_pressed = t == _tab
 		b.text = tr("UI_SETTINGS_TAB_%s" % String(t).to_upper())
-		b.custom_minimum_size = Vector2(0, 56)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(_tab_w(b), 56)
 		b.pressed.connect(func() -> void:
 			AudioHub.play("ui_click")
 			_tab = t
@@ -75,10 +76,17 @@ func _rebuild() -> void:
 	note.uppercase = true
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(note)
-	var back := MenuBits.button(tr("UI_BACK"), &"ButtonPrimary", 300)
+	var back := MenuBits.button(tr("UI_BACK"), &"ButtonPrimary", 220)
 	back.pressed.connect(_close)
 	foot.add_child(back)
 	_col.add_child(foot)
+
+
+## v3: zakładka szeroka wg napisu + 24 px z każdej strony (TabButton nie ma marginesów poziomych).
+func _tab_w(b: Button) -> float:
+	var f := b.get_theme_font(&"font")
+	var fs := b.get_theme_font_size(&"font_size")
+	return f.get_string_size(b.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 48.0 if f != null else 0.0
 
 
 func _close() -> void:

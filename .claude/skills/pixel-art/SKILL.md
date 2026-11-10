@@ -1,13 +1,15 @@
 ---
 name: pixel-art
-description: Rysowanie sprite'ów, ikon, kafli i plam krwi „Borrowed Time” w 17 tokenach palety Full HD – skale (świat ×3, Maszyny/pomocnicy/karty ×2, rekwizyty ×5), 14 twardych zasad, rampy materiałów, warianty _reduced, siatki art/src → PNG, podgląd i wpis w data/assets.json. Używaj przy każdej nowej lub poprawianej grafice.
+description: Rysowanie pikselowych elementów UI i ikon „Borrowed Time” w 17 tokenach palety Full HD (od D175 ilustracje świata – Maszyny, postacie, pomieszczenia, karty, demon, tła – to ilustracja tuszem v3, nie pixel art) – skale (świat ×3, Maszyny/pomocnicy/karty ×2, rekwizyty ×5), 14 twardych zasad, rampy materiałów, warianty _reduced, siatki art/src → PNG, podgląd i wpis w data/assets.json. Używaj przy każdej nowej lub poprawianej grafice UI/ikonie pikselowej.
 ---
 
 # Pixel art
 
+**Zakres (D175, 09.11.2026):** pixel art i 17 tokenów obowiązują tylko w **UI** (ikony, ramki, panele, NinePatch, elementy HUD, fonty pikselowe). Ilustracje świata (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem v3** – dowolne kolory, przezroczystość, antyaliasing, wpis w `data/assets.json` z `filter: "linear"` + `display_scale`; zasady treści (krew osobno + `_reduced`, zieleń tylko łaska, `alarm` tylko zagrożenie, bez znaków „Piły”, twarze zakryte) obowiązują także tam. Skale ×3/×2 poniżej dotyczą starego pixel artu i elementów pikselowych.
+
 Źródło prawdy: system designu (artefakt `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K`) opisany w `docs/grafika/00_styl_i_zasady.md` (paleta §1, mapowania §2, zasady §5, skale §6, wzory §7, rampy §8, ikony §10) i `04_assety.md` (istniejące assety, **DO NARYSOWANIA**). Ten skill to skrót roboczy.
 
-## Paleta – 17 tokenów (`docs/grafika/tokens.json`)
+## Paleta – 17 tokenów (`docs/grafika/tokens.json`; UI i kolory w kodzie)
 
 | Token | Litera siatki | Hex | Rola (skrót) |
 | --- | --- | --- | --- |
@@ -43,7 +45,7 @@ PNG: alfa tylko 0 albo 255, kolory tylko z tokenów (harness `grafika` sprawdza 
 
 Ofiary: skóra `flesh` z blikiem `bone-shade`, łachmany `bone-shade`, spodnie `panel`, worek `flesh-dark` zszyty `scab`, maska `bone`.
 
-## 14 twardych zasad (§5) – lista kontrolna przed oddaniem
+## 14 twardych zasad (§5) – lista kontrolna przed oddaniem (UI i ikony pikselowe)
 
 1. Obrys 1 px `void` (ofiara w Maszynie ma własny). 2. Światło z góry; Maszyny, obiekty Zaplecza, postacie i ikony z lewej-góry (lewa krawędź jaśniejsza), cień pod bryłą z ditheru. 3. Dither zamiast przezroczystości. 4. Bez zaokrągleń, gradientów, AA, rozmytych cieni – łuki schodkami. 5. Krew osobno (`BloodStain`), nigdy wtopiona w sprite; każdy krwawy element ma `_reduced`. 6. Ruch tylko klatkami (bez obrotu bitmapy, interpolacji). 7. Zieleń tylko łaska. 8. `alarm` tylko zagrożenie. 9. Tylko skale całkowite. 10. Rzadkości nie widać przed odsłonięciem. 11. Trzy drzewka = trzy materiały (metal / pergamin / skóra). 12. Bez znaków „Piły”. 13. Twarze ofiar zakryte lub uproszczone. 14. Tylko tokeny; materiał 4–6 odcieni z rampy.
 
@@ -98,4 +100,4 @@ Nowy sprite: wymiary jak istniejące z tej samej grupy (`04_assety.md`). Pełna 
 }
 ```
 
-Wartości `legend` = nazwy tokenów z `tokens.json` (litery z tabeli wyżej; `V v A a B b F f R r D` = `PALETTE` w `bundle.js` systemu, litery `G g W P K` sprawdź w bundlu przy pierwszej synchronizacji i ujednolić). Każdy wiersz tej samej długości, każda klatka tej samej liczby wierszy, klatki obok siebie w poziomie, `.` = przezroczyste.
+Siatki `art/src` służą elementom pikselowym UI (ilustracje v3 nie powstają z siatek). Wartości `legend` = nazwy tokenów z `tokens.json` (litery z tabeli wyżej; `V v A a B b F f R r D` = `PALETTE` w `bundle.js` systemu, litery `G g W P K` sprawdź w bundlu przy pierwszej synchronizacji i ujednolić). Każdy wiersz tej samej długości, każda klatka tej samej liczby wierszy, klatki obok siebie w poziomie, `.` = przezroczyste.

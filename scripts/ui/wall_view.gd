@@ -26,6 +26,14 @@ const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
 const VICTIM_FEET_Y := 342  # VY makiety
 const FREE_Y := 300  # .cl-ringfree top
 const LOCK_Y := 176  # .cl-ringlock top
+## v3 (G5): ściana = pas tła bg-cellar (×1425/1416); Zsyp = wycinek łuku z kratą (src x 36), pierścienie 1–4
+## namalowane w tle (src x 270 + 140·i), dalsze – wycinek pierścienia/uchwytu w tym samym miejscu ściany.
+const V3_K := 1425.0 / 1416.0
+const V3_CHUTE_POS := Vector2(96, 60)  # 60 + 36·K, 60
+const V3_RING_DX := 23  # środek pierścienia − lewa krawędź wycinka (src 270 − 247) ×K
+const V3_MOUNT_DX := 12
+const V3_RING_Y := 112  # 60 + 52·K
+const V3_LEGS_H := 126  # nogi w Zsypie (taśma 68×90 → ×1,4, proporcje v3)
 
 var _wall: TextureRect
 var _chute: TextureRect
@@ -56,13 +64,12 @@ func _ready() -> void:
 	_wall.position = WALL_POS
 	add_child(_wall)
 	_chute = UiAssets.sprite(&"cellar_chute")
-	_chute.position = CHUTE_POS
+	_chute.position = _chute_pos()
 	TutorialHint.tag(_chute, "chute")
 	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chute.gui_input.connect(_on_chute_input)
 	add_child(_chute)
 	_legs = UiAssets.sprite(&"cellar_chute_legs")
-	_legs.position = CHUTE_POS
 	_legs.visible = false
 	add_child(_legs)
 	_legs_anim.target = _legs
@@ -77,6 +84,7 @@ func _ready() -> void:
 func _build_wave() -> void:
 	_wave = UiBits.panel(&"PanelWave")
 	_wave.position = WAVE_POS
+	_wave.visible = false  # v3 J4: NEXT WAVE w rogu pola – J4WaveBadge (cellar.tscn); tu tylko miejsce pod przyzwania
 	_wave.custom_minimum_size = Vector2(WAVE_W, 0)
 	var col := UiBits.vbox(4)
 	var row := HBoxContainer.new()
@@ -156,6 +164,7 @@ func sync(chute: Dictionary, delta: float) -> void:
 		_legs.visible = full
 		if full:
 			_legs_anim.play(&"cellar_chute_legs_legs", &"legs")
+			_place_legs()
 
 
 func _sync_wave(chute: Dictionary, delta: float) -> void:
@@ -249,8 +258,11 @@ func _build_rings(n: int, crowd_level := 0) -> void:
 		var cx := RING_X[i]
 		var x0 := WALL_POS.x + (roundi((cx - WALL_POS.x) / SCALE) - 3) * SCALE
 		var locked := i >= n
-		var r := UiAssets.sprite(&"cellar_ring_mount" if locked else &"cellar_ring")
+		var rid := &"cellar_ring_mount" if locked else &"cellar_ring"
+		var r := UiAssets.sprite(rid)
 		r.position = Vector2(x0, RING_Y)
+		if UiAssets.is_art(rid):
+			r.position = Vector2(cx - (V3_MOUNT_DX if locked else V3_RING_DX), V3_RING_Y)
 		add_child(r)
 		move_child(r, _wall.get_index() + 1)
 		_rings.append(r)
@@ -297,6 +309,26 @@ func _apply_blood() -> void:
 	UiAssets.set_sprite(_chute, &"cellar_chute_reduced" if reduced else &"cellar_chute")
 
 
+func _chute_pos() -> Vector2:
+	return V3_CHUTE_POS if UiAssets.is_art(&"cellar_chute") else CHUTE_POS
+
+
+## Nogi w pełnym Zsypie: taśma v3 w proporcjach kadru (wysokość V3_LEGS_H, środek łuku, nad progiem); stara
+## taśma pixel art – kadr Zsypu ×3. Filtr liniowy dla klatek v3.
+func _place_legs() -> void:
+	var f0 := CellarArt.frame0(&"cellar_chute_legs_legs", &"legs")
+	if f0 == null or f0.get_width() <= 52:
+		_legs.position = CHUTE_POS
+		return
+	var fs := Vector2(f0.get_size())
+	var sz := Vector2(roundf(fs.x * V3_LEGS_H / fs.y), V3_LEGS_H)
+	_legs.custom_minimum_size = sz
+	_legs.size = sz
+	var c := _chute.position + _chute.size * Vector2(0.5, 0.0)
+	_legs.position = Vector2(roundf(c.x - sz.x * 0.5), c.y + 34)
+	UiAssets.linear(_legs)
+
+
 ## Zaznaczenie ofiary (stan UI, nie gry).
 func set_selected(victim_id: int) -> void:
 	_selected = victim_id
@@ -329,7 +361,7 @@ func _toggle_tip() -> void:
 	if _tip == null:
 		_tip = ChuteTip.new()
 		_tip.z_index = 10
-		_tip.position = Vector2(CHUTE_POS.x + 168, WAVE_POS.y)
+		_tip.position = Vector2(_chute_pos().x + 180, WAVE_POS.y)
 		add_child(_tip)
 		return
 	_tip.visible = not _tip.visible

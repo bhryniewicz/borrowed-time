@@ -372,3 +372,54 @@ func _close_until_scene() -> void:
 		if ys.overlay() != YearsSystem.OVERLAY_PICK:
 			return
 		GameAPI.decide({"id": "pick_shackle", "params": {"shackle": ys.offer["cards"][0]}})
+
+
+# v3 (autor 09.11.2026): THE CIRCLE IS CLOSED – years_state.end ma wszystko dla ekranu (bez nowych zasad).
+func test_end_block_for_circle_closed_screen() -> void:
+	assert_eq(Run.snapshot()["years_state"]["end"], {}, "przed wygrana pusto")
+	ys.add_years(100.0, &"test")
+	_close_overlay()
+	ys.add_years(10.0, &"test")
+	var end: Dictionary = Run.snapshot()["years_state"]["end"]
+	assert_eq(int(end["circle"]), 1)
+	assert_eq(int(end["next_circle"]), 2)
+	assert_true(bool(end["unlocked"]))
+	assert_eq(int(end["stage_reached"]), ys.unrest_stage, "osiagniety etap Niepokoju")
+	var nc := DB.circle(2)
+	assert_eq(end["stage_pcts_next"], (nc["stage_pcts"] as Array).map(func(p: Variant) -> float: return float(p)),
+		"progi Niepokoju nastepnego Kregu z danych (Krag II: 20/45/70/85%)")
+	assert_eq((end["finals"] as Array).size(), ys.finals.size())
+	for fc: Dictionary in end["final_cards"]:
+		assert_true(bool(fc["locked"]), "Ostatnie Kajdany zablokowane")
+	assert_eq((end["worn_cards"] as Array).size(), ys.shackles.size())
+	assert_eq(_ids(), ["continue_end"], "CONTINUE · DESCEND (plansza Kregu, D196) = continue_end")
+	GameAPI.decide({"id": "continue_end"})
+
+
+# D196 / API.md §4.7: continue_end tylko w nakladce game_end (po wygranej) – wczesniej not_available.
+func test_continue_end_only_after_win() -> void:
+	assert_false(_ids().has("continue_end"))
+	assert_eq(GameAPI.decide({"id": "continue_end"})["reason"], "not_available", "przed wygrana")
+	ys.add_years(100.0, &"test")
+	_close_overlay()
+	ys.add_years(10.0, &"test")
+	assert_eq(GameAPI.state, GameAPI.STATE_GAME_WON)
+	assert_true(bool(GameAPI.decide({"id": "continue_end"})["ok"]))
+
+
+# API.md §4.7: plansza Kregu zawsze ma Krag do pokazania – na ostatnim Kregu next_circle = ostatni, unlocked false.
+func test_end_on_last_circle_keeps_next_circle() -> void:
+	var last := DB.circle_count()
+	GameAPI.end_life(&"test")
+	Meta.circle_unlocked = last
+	GameAPI.start_life({"seed": 91, "circle": last})
+	Run.tutorial.skip_all()
+	Run.demon.clear()
+	ys = Run.years_sys
+	ys.add_years(ys.threshold, &"test")
+	_close_overlay()
+	ys.add_years(ys.threshold, &"test")
+	var end: Dictionary = Run.snapshot()["years_state"]["end"]
+	assert_false(end.is_empty(), "wygrana na ostatnim Kregu")
+	assert_eq(int(end["next_circle"]), last)
+	assert_false(bool(end["unlocked"]))

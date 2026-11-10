@@ -1,0 +1,99 @@
+{
+ "thing": "cog",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "cog_gear_keystone_spin",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_keystone_spin.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_keystone_spin.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_keystone_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_gear_keystone_spin_rev",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_keystone_spin_rev.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_keystone_spin_rev.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_keystone_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_gear_normal_spin",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_normal_spin.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_normal_spin.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_normal_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_gear_normal_spin_rev",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_normal_spin_rev.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_normal_spin_rev.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_normal_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_gear_notable_spin",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_notable_spin.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_notable_spin.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót kupionej zębatki – korpus 1:1 z cog_gear_notable_installed, zęby rysowane co ćwierć zęba (bez obrotu bitmapy), 4 kl. · 6 fps, pętla; GearNode przez UiAnim (pierścień parzysty). Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_gear_notable_spin_rev",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_gear_notable_spin_rev.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_gear_notable_spin_rev.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót wstecz (dir = -1) – te same klatki 0·3·2·1 co cog_gear_notable_spin; pierścień nieparzysty. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_hub_spin",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_hub_spin.png", "n": 8}
+   ],
+   "source": "assets/Animations/cog/cog_hub_spin.png",
+   "gore": "none",
+   "note": "M10 Q-191: obrót napędu (gdy kupiono ≥ 1 zębatkę) – wieniec i tarcza z klepsydrą 1:1 z cog_hub, 16 zębów i 8 szprych rysowane co ćwierć zęba, 8 kl. · 6 fps, pętla. Metal bez krwi – gore none, bez _reduced. reduce_motion → kl. 0"
+  },
+  {"id": "cog_install_flash",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_install_flash.png", "n": 4}
+   ],
+   "source": "assets/Animations/cog/cog_install_flash.png",
+   "gore": "none",
+   "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode normal, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku"
+  },
+  {"id": "cog_install_flash_keystone",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_install_flash_keystone.png", "n": 4}
+   ],
+   "source": "assets/Animations/cog/cog_install_flash_keystone.png",
+   "gore": "none",
+   "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode keystone, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku"
+  },
+  {"id": "cog_install_flash_notable",
+   "frames": [
+    {"split": "v3:assets/Animations/cog/cog_install_flash_notable.png", "n": 4}
+   ],
+   "source": "assets/Animations/cog/cog_install_flash_notable.png",
+   "gore": "none",
+   "note": "M10 Q-191: błysk płytki przy upgrade_installed, kadr = kadr GearNode notable, 3 kl. · 12 fps, tiki 1·2·2, hit 0, bez pętli. Metal bez krwi – gore none, bez _reduced. reduce_motion → bez błysku"
+  }
+ ],
+ "animations": [
+  {"name": "gear_keystone_spin", "strip": "cog_gear_keystone_spin", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_keystone_spin_rev", "strip": "cog_gear_keystone_spin_rev", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_normal_spin", "strip": "cog_gear_normal_spin", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_normal_spin_rev", "strip": "cog_gear_normal_spin_rev", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_notable_spin", "strip": "cog_gear_notable_spin", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_notable_spin_rev", "strip": "cog_gear_notable_spin_rev", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "hub_spin", "strip": "cog_hub_spin", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "install_flash", "strip": "cog_install_flash", "frames": [0, 1, 2, 3], "durations": [1, 1, 2, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "install_flash_keystone", "strip": "cog_install_flash_keystone", "frames": [0, 1, 2, 3], "durations": [1, 1, 2, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "install_flash_notable", "strip": "cog_install_flash_notable", "frames": [0, 1, 2, 3], "durations": [1, 1, 2, 2], "fps": 12, "loop": false, "hit_frame": 1}
+ ]
+}

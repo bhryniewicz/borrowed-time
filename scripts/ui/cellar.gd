@@ -22,6 +22,11 @@
 # `years_bloody_hour`), `<KAJDANY> · BROKEN`, `LAST CHANCE · +1:00`.
 # M10: drzewko Maszyny (`upgrade_tree` – pełny ekran na TopLayer jak Stół kreślarski, pauza w akcji
 # `open_upgrade_tree`), klawisz `M` (otwiera / zamyka przez GameAPI), toast `×2!` nad Maszyną (`cycle_doubled`).
+# v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
+# świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola, drzwi
+# BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
+# demon z dymkiem (klik = Lada), przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
+# pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -42,7 +47,9 @@ const SCHEM_SCREENS := {
 	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
 	"upgrade_tree": "res://scenes/screens/upgrade_tree/upgrade_tree.tscn",  # M10
 }
-const OFFER_BUTTON_AT := Vector2(1050, -4)  # dolny pasek (makieta v4 wariant D: .cl-fpo left 1078, top 942)
+## v3 J4: tło świata 1425 px (cellar_floor × display_scale) rozciągnięte na szerokość wnętrza ramy 1520 px
+const WORLD_K := 1520.0 / 1425.0
+const WORLD_BG_AT := Vector2(60, 60)  # FLOOR_POS / WALL_POS – lewy górny róg tła w układzie świata
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
 const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
 ## M9: nakładki Lat – id ekranu → scena
@@ -51,9 +58,14 @@ const YEARS_SCREENS := {
 	"demon_scene": "res://scenes/screens/demon_scene/demon_scene.tscn",
 	"game_end": "res://scenes/screens/game_end/game_end.tscn",
 }
-const YEARS_TOAST_Y := 112  # pod tablicą stanu (PlayField), wyśrodkowany na polu
+const YEARS_TOAST_Y := 80  # pod tablicą stanu J4 (PlayField), wyśrodkowany na polu
 const YEARS_TOAST_S := 3.0
-const PLAYED_TOAST_AT := Vector2(44, 884)  # nad przyciskiem HAND (PlayField)
+const PLAYED_TOAST_AT := Vector2(24, 888)  # nad wachlarzem Ręki (PlayField)
+## LAST CHANCE nad ramą Zaplecza (RoomFrameV3 jest `top_level` i przykrywa pole): prawy dolny róg pola treści ramy
+const LAST_CHANCE_IN_ROOM := Vector2(1444, 886)
+const OFFER_SLOT_AT := Vector2(1240, 984)  # przyciski ofert na dolnym pasie Piwnicy
+const OFFER_SLOT_IN_ROOM := Vector2(1588, 800)  # nad ramą Zaplecza, nad LAST CHANCE
+const YEARS_TOAST_ROOM_Y := 96  # toast Lat nad ramą Zaplecza (pod jej górnym paskiem)
 const POPUP := preload("res://scenes/ui/components/machine_popup.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -91,15 +103,21 @@ var _top_layer: Control  # M5: Stół kreślarski nad prawym panelem
 var _helper_popup: HelperPopup = null  # M6
 var _tray_full_msg := ""  # M7: auto-spalenie (przed `trophy_added` tego samego Trofeum) – dymek przy plakietce
 var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
-var _hand_btn: HandButton  # M8
-var _hand_win: HandWindow
+@onready var _hand_fan: J4HandFan = %HandFan  # M8 → v3 J4
+@onready var _hand_win: J4HandOverlay = %HandOverlay
+@onready var _demon_bar: J4DemonBar = %DemonBar
+@onready var _door: J4BackroomDoor = %BackroomDoor
+@onready var _wave: J4WaveBadge = %WaveBadge
 var _hand_sig := ""
+var _room_frame_shown := false
 var _envelope: Control = null
 var _years_screens: Dictionary = {}  # M9: id → węzeł nakładki Lat
 var _game_won: Dictionary = {}  # payload `game_won` dla ekranu końca gry
 
 
 func _ready() -> void:
+	_world.scale = Vector2(WORLD_K, WORLD_K)
+	_world.position = -WORLD_BG_AT * WORLD_K
 	_world_pos = _world.position
 	_top_layer = Control.new()
 	_top_layer.name = "TopLayer"
@@ -110,19 +128,16 @@ func _ready() -> void:
 	_rosary = RosaryPanel.new()
 	_play.add_child(_rosary)
 	var ob := OfferButton.new()
-	ob.position = OFFER_BUTTON_AT
-	$PlayField/BottomBar.add_child(ob)
+	%OfferSlot.add_child(ob)
+	ob.position = Vector2.ZERO
 	var fp := FinePrintButton.new()
 	fp.live = true
-	$PlayField/BottomBar.add_child(fp)
-	_hand_btn = HandButton.new()
-	$PlayField/BottomBar.add_child(_hand_btn)
-	_hand_btn.pressed.connect(func() -> void:
+	%OfferSlot.add_child(fp)
+	fp.position = Vector2.ZERO
+	_hand_fan.pressed.connect(func() -> void:
 		var open := bool((SurvivorBits.state().get("hand", {}) as Dictionary).get("open", false))
 		GameAPI.decide({"id": "close_hand" if open else "open_hand"}))
-	_hand_win = HandWindow.new()
 	_hand_win.visible = false
-	_play.add_child(_hand_win)
 	_hand_win.closed.connect(func() -> void: GameAPI.decide({"id": "close_hand"}))
 	EventBus.card_played.connect(_on_card_played)
 	EventBus.machine_backfired.connect(func(p: Dictionary) -> void:
@@ -182,7 +197,11 @@ func _process(delta: float) -> void:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
+		_wave.sync(snap, delta)
+		_demon_bar.sync(snap, delta)
+		_door.sync(snap, delta)
 		_sync_hand(snap.get("hand", {}))
+		_sync_room_frame()
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:
 			_cancel()
 	if _targets_dirty and _selected >= 0:
@@ -348,7 +367,7 @@ func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
 			slot = maxi(slot, int(t["slot"]) + 1)
 	var p := UiBits.panel(&"PanelPull")
 	var row := UiBits.hbox(4)
-	row.add_child(UiBits.icon(icon_id, 2))
+	row.add_child(UiAssets.sprite(icon_id, 2))  # v3 (G7 Kajdany): rozmiar jak dawny pixel art ×2
 	row.add_child(UiBits.label(text, &"LabelDark"))
 	p.add_child(row)
 	_overlay.add_child(p)
@@ -409,7 +428,8 @@ func _on_scar_found(p: Dictionary) -> void:
 
 # --- M8: Ręka ------------------------------------------------------------------------------------------------------
 
-## `HAND n/m` i okno Ręki ze snapshotu `run.hand` (`open` ustawiają akcje `open_hand`/`close_hand`/`play_card`).
+## Wachlarz `HAND n` i nakładka YOUR HAND ze snapshotu `run.hand` (`open` ustawiają akcje `open_hand`/`close_hand`/
+## `play_card`); przy otwartej Ręce wachlarz znika (karta z X w nakładce).
 func _sync_hand(h: Dictionary) -> void:
 	var sig := JSON.stringify(h) + TranslationServer.get_locale() + String(Settings.blood_mode) \
 		+ str(Settings.reduce_motion)
@@ -417,11 +437,45 @@ func _sync_hand(h: Dictionary) -> void:
 		return
 	_hand_sig = sig
 	var cards: Array = h.get("cards", [])
-	_hand_btn.show_count(cards.size(), int(h.get("slots", 2)))
+	_hand_fan.show_count(cards.size())
 	var open := bool(h.get("open", false)) and _envelope == null
 	if open:
 		_hand_win.show_hand(h)
 	_hand_win.visible = open
+	_hand_fan.visible = not open
+
+
+## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
+## pasek demona Piwnicy wyciszony i schowany (jeden dymek, jedne blipy), Ręka zamknięta (jej nakładka byłaby pod ramą),
+## LAST CHANCE i przyciski ofert wyniesione nad ramę (`top_level`, prawy dolny róg pola treści ramy); toasty Lat
+## też nad ramą (`_years_toast`). Oferta schematu i stół Koperty są na TopLayer – rama wtedy sama się chowa.
+func _sync_room_frame() -> void:
+	var shown := false
+	for r: Dictionary in _rooms:
+		var f: Variant = r.get("frame", null)
+		if f != null and is_instance_valid(f) and (f as CanvasItem).is_visible_in_tree():
+			shown = true
+			break
+	if shown == _room_frame_shown:
+		return
+	_room_frame_shown = shown
+	_demon_bar.muted = shown
+	_demon_bar.visible = not shown
+	var slot := %OfferSlot as Control
+	slot.top_level = shown
+	slot.position = OFFER_SLOT_IN_ROOM if shown else OFFER_SLOT_AT
+	var lc := $PlayField/LastChance as Control
+	lc.top_level = shown
+	if shown:
+		lc.position = LAST_CHANCE_IN_ROOM
+		if _hand_win.visible:
+			GameAPI.decide({"id": "close_hand"})
+	else:
+		lc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		lc.offset_left = -490.0
+		lc.offset_top = -130.0
+		lc.offset_right = -50.0
+		lc.offset_bottom = -44.0
 
 
 ## Toast `NAME · PLAYED` nad przyciskiem Ręki (`card_played`; nazwa z klucza karty).
@@ -549,9 +603,10 @@ func _open_room_screen(sid: String) -> void:
 	if sid == "drafting" or sid == "upgrade_tree":
 		parent = _top_layer
 	elif sid == "offer":
-		parent = _build_layer
+		parent = _top_layer  # v3 (D188): oferta pełnoekranowa – nad ramą Zaplecza (rama chowa się przy TopLayer)
 	parent.add_child(node)
-	_rooms.append({"id": sid, "node": node})
+	var frames := node.find_children("*", "RoomFrameV3", true, false)
+	_rooms.append({"id": sid, "node": node, "frame": frames[0] if not frames.is_empty() else null})
 
 
 ## M9: nakładka Lat na TopLayer (nad Ladą i innymi nakładkami). Wybór Kajdan – w ramie pola gry (współrzędne
@@ -587,7 +642,7 @@ func _close_years_screen(sid: String) -> void:
 func _years_toast(text: String, icon_id: StringName, anim := &"") -> void:
 	var pnl := UiBits.panel(&"PanelPull")
 	var row := UiBits.hbox(8)
-	var ic := UiBits.icon(icon_id, 2)
+	var ic := UiAssets.sprite(icon_id, 2)  # v3: rozmiar jak dawny pixel art ×2
 	var hold := Control.new()
 	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hold.custom_minimum_size = ic.custom_minimum_size
@@ -598,6 +653,9 @@ func _years_toast(text: String, icon_id: StringName, anim := &"") -> void:
 	_overlay.add_child(pnl)
 	pnl.reset_size()
 	pnl.position = Vector2(roundf((_play.size.x - pnl.size.x) * 0.5), YEARS_TOAST_Y)
+	if _room_frame_shown:  # E3: nad ramą Zaplecza, środek ekranu
+		pnl.top_level = true
+		pnl.position = Vector2(roundf((get_viewport_rect().size.x - pnl.size.x) * 0.5), YEARS_TOAST_ROOM_Y)
 	if anim != &"":
 		var a := ShackleBits.oneshot(hold, anim, Vector2.ZERO, 2, func() -> void: ic.visible = true)
 		if a != null:

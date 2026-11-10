@@ -1,0 +1,17 @@
+{
+ "thing": "char_clockmaker",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "char_clockmaker_unlock_enter",
+   "frames": [
+    {"split": "v3:assets/Animations/char_clockmaker/char_clockmaker_unlock_enter.png", "n": 7}
+   ],
+   "source": "assets/Animations/char_clockmaker/char_clockmaker_unlock_enter.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "unlock_enter", "strip": "char_clockmaker_unlock_enter", "frames": [0, 1, 2, 3, 4, 5, 6], "durations": [3, 2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 6}
+ ]
+}

@@ -10,6 +10,8 @@ const GOAL_KEYS := {
 	"lives_played": "GOAL_LIVES_FMT", "recruited_total": "GOAL_RECRUITED_FMT",
 	"best_life_s": "GOAL_SURVIVE_FMT", "best_years": "GOAL_YEARS_FMT",
 }
+## Krycie welonu `void` nad tłem ilustracji v3 (ekrany postaci) – ROBOCZE, wygląd
+const DIM := 0.62
 
 
 ## Postacie ze snapshotu w kolejności `order`.
@@ -113,17 +115,41 @@ static func dot(color: Color, size := 12) -> Control:
 	return outer
 
 
-## Dither przyciemniający (co drugi piksel gry `void`, ×3) na prostokącie – bez przezroczystości (zasada 3).
-static func dither(rect: Rect2) -> TextureRect:
-	var t := TextureRect.new()
-	t.texture = UiAssets.texture(&"theme_9p_checker")
-	t.stretch_mode = TextureRect.STRETCH_TILE
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+## Przyciemnienie tła ilustracji (v3, 09.11.2026 – zamiast ditheru ×3: warstwa `void` z alfą, jak ciemny welon
+## na zrzutach v3). `amount` = krycie 0..1.
+static func dither(rect: Rect2, amount := DIM) -> ColorRect:
+	var t := ColorRect.new()
+	t.color = Color(Pal.VOID, amount)
 	t.position = rect.position
-	t.size = rect.size / 3.0
-	t.scale = Vector2(3, 3)
+	t.size = rect.size
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
+
+
+## Grafika w ramce `box` (v3, G3). Ilustracja v3 (manifest `filter: linear` – UiAssets): dopasowana z zachowaniem
+## proporcji (większa od ramki albo `fit` przy teksturze ≥ ½ ramki), filtr z manifestu (z mipmapami, gdy import je
+## ma). Stary pixel art (np. `_reduced` bez wersji v3): największa całkowita skala mieszcząca się w ramce, Nearest.
+## Pozycję (np. środek dołu) ustawia wołający.
+static func art(id: StringName, box: Vector2, fit := false) -> TextureRect:
+	var r := TextureRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_art(r, id, box, fit)
+	return r
+
+
+static func set_art(r: TextureRect, id: StringName, box: Vector2, fit := false) -> void:
+	var tex := UiAssets.texture(id, Vector2i(box / 2.0))
+	var ts := Vector2(tex.get_size())
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	var k := minf(box.x / ts.x, box.y / ts.y)
+	var sz := ts * float(maxi(1, floori(k)))
+	if (UiAssets.is_art(id) and fit and ts.y * 2.0 >= box.y) or k < 1.0:
+		sz = (ts * k).round()
+	r.texture_filter = UiAssets.texture_filter(id) if UiAssets.is_art(id) else CanvasItem.TEXTURE_FILTER_NEAREST
+	r.custom_minimum_size = sz
+	r.size = sz
 
 
 ## Etykieta Silkscreen w rozmiarze `size` (wyjątki ekranów 40 / 96); gdy tekst nie mieści się w `max_w`, rozmiar
@@ -171,3 +197,112 @@ static func pin(c: Control, anchor: Vector2, offset: Vector2) -> void:
 		Control.GROW_DIRECTION_BOTH if anchor.x > 0.0 else Control.GROW_DIRECTION_END)
 	c.grow_vertical = Control.GROW_DIRECTION_BEGIN if anchor.y >= 1.0 else (
 		Control.GROW_DIRECTION_BOTH if anchor.y > 0.0 else Control.GROW_DIRECTION_END)
+
+
+# --- E4 (v3 1:1, 09.11.2026): klocki wspólne wyboru postaci, planszy odblokowania i Końca życia ---
+
+## Prostokąt z twardą ramką (płaski chrome UI v3): tło `bg`, krawędź `border` `w` px; marginesy treści `pad`.
+static func box(bg: Color, border: Color, w := 3, pad := 0) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.anti_aliasing = false
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(w)
+	sb.set_content_margin_all(pad)
+	p.add_theme_stylebox_override(&"panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+## Nagłówek sekcji `■ STARTS WITH ────` (kwadracik `color`, etykieta 16, linia `panel` do końca wiersza).
+static func section(text: String, color := Pal.BLOOD) -> HBoxContainer:
+	var row := UiBits.hbox(12)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(dot(color, 10))
+	var l := UiBits.label(text, &"LabelLabel", Pal.BONE_SHADE)
+	l.uppercase = true
+	row.add_child(l)
+	var line := ColorRect.new()
+	line.color = Pal.PANEL
+	line.custom_minimum_size = Vector2(0, 2)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(line)
+	return row
+
+
+## Krótka nazwa postaci do miniatury rostera (`THE BUTCHER` → `BUTCHER`; przedrostek z `UI_THE_PREFIX`, PL pusty).
+static func short_name(c: Dictionary) -> String:
+	var n := TranslationServer.translate(str(c.get("name_key", "")))
+	var pre := TranslationServer.translate("UI_THE_PREFIX")
+	if pre != "UI_THE_PREFIX" and pre != "" and n.begins_with(pre):
+		return n.substr(pre.length())
+	return n
+
+
+## Miniatura rostera v3 (`size` ~110 px): popiersie z `thumb_id` (zablokowana – `_locked` + kłódka), pasek podpisu
+## u dołu (nazwa / `???`), ramka `alarm` przy zaznaczeniu, plakietka `NEW`. Klik → `on_click`.
+static func roster_thumb(c: Dictionary, size: Vector2, sel: bool, on_click: Callable) -> Control:
+	var unlocked := bool(c.get("unlocked", false))
+	var root := Control.new()
+	root.custom_minimum_size = size
+	root.size = size
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var bg := box(Pal.VOID_2, Pal.ALARM if sel else Pal.PANEL, 4 if sel else 3)
+	bg.size = size
+	root.add_child(bg)
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.position = Vector2(4, 4)
+	clip.size = size - Vector2(8, 8)
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(clip)
+	var tid := str(c.get("thumb_id", ""))
+	var pic := art(StringName(tid if unlocked else tid + "_locked"), clip.size, true)
+	if not unlocked:
+		pic.modulate = Color(1, 1, 1, 0.55)  # sylwetka przygaszona (ilustracja v3 – alfa dozwolona)
+	pic.position = Vector2(roundf((clip.size.x - pic.size.x) / 2), clip.size.y - pic.size.y)
+	clip.add_child(pic)
+	var strip := ColorRect.new()
+	strip.color = Color(Pal.VOID, 0.86)
+	strip.position = Vector2(0, clip.size.y - 26)
+	strip.size = Vector2(clip.size.x, 26)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(strip)
+	var nm := UiBits.label(short_name(c) if unlocked else "???", &"LabelLabel", Pal.BONE if sel else Pal.BONE_SHADE)
+	nm.uppercase = true
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nm.clip_text = true
+	nm.position = strip.position
+	nm.size = strip.size
+	clip.add_child(nm)
+	if not unlocked and UiAssets.has(&"icon_lock_closed"):
+		var lk := UiAssets.boxed(&"icon_lock_closed", Vector2(22, 22))
+		lk.position = Vector2(size.x - 32, 8)
+		root.add_child(lk)
+	if unlocked and bool(c.get("new", false)):
+		var nb := UiBits.panel(&"PanelBadgeBone")
+		nb.add_child(UiBits.label(TranslationServer.translate("UI_NEW"), &"LabelDark"))
+		root.add_child(nb)
+		nb.reset_size()
+		nb.position = Vector2(size.x - 8 - nb.size.x, 10)
+	root.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			on_click.call())
+	return root
+
+
+## Ikona Maszyny startowej (`icon_machine_<id>`, v3 192×192) w polu `box`; brak wpisu → `art_id` Maszyny.
+static func machine_icon(mdef: Resource, box_size: Vector2) -> TextureRect:
+	if mdef == null:
+		return art(&"icon_machine_sand_cage", box_size, true)
+	var id := StringName("icon_machine_%s" % str(mdef.get("id")))
+	if not UiAssets.has(id):
+		id = StringName(str(mdef.get("art_id")))
+	return art(id, box_size, true)

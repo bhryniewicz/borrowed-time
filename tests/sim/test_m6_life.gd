@@ -2,8 +2,10 @@ extends GutTest
 # M6 headless (§12): bot z pomocnikami gra „sam” (automation_share > 50% po 2 pomocnikach), determinizm dziennika
 # z Ocalonymi, Alembikiem i pomocnikami.
 
-const LOG_A := "user://test_m6_a.jsonl"
-const LOG_B := "user://test_m6_b.jsonl"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var log_a: String = TMP.path("test_m6_a.jsonl")
+var log_b: String = TMP.path("test_m6_b.jsonl")
 
 
 func before_each() -> void:
@@ -56,10 +58,10 @@ func _logged(path: String) -> String:
 
 
 func test_determinism_m6() -> void:
-	var a := _logged(LOG_A)
+	var a := _logged(log_a)
 	Meta.reset()
 	DB.reset_overrides()
-	var b := _logged(LOG_B)
+	var b := _logged(log_b)
 	assert_gt(a.length(), 1000)
 	assert_eq(a, b, "ten sam seed → identyczny JSONL (pomocnicy, Ocaleni)")
 	assert_true(a.contains("helper_fetching"))

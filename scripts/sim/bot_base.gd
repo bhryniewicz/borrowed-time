@@ -836,6 +836,9 @@ func _session_step(pol: Dictionary) -> bool:
 				seals = maxi(seals, int((c as Dictionary).get("seals", 0)))
 			var ok := not pol.is_empty() and seals <= int(pol.get("fine_print_max_seals", 0))
 			_try(_first(legal_of(&"sign_fine_print" if ok else &"refuse_fine_print")))
+		"closed":
+			# v3: Koperta zamknieta – bot rozrywa od razu (karty wylosowane przy zakupie – wynik symulacji bez zmian).
+			_try(_first(legal_of(&"tear_envelope")))
 		"hand_full":
 			var opts := legal_of(&"discard_for_hand")
 			_try(opts[opts.size() - 1] if not opts.is_empty() else {})

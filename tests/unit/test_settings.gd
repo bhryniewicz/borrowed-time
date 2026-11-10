@@ -2,8 +2,10 @@ extends GutTest
 # M12 §12: Settings – nowe klucze, zastosowanie na zywo (settings_changed), zapis settings.cfg, jezyk, okno,
 # wybor Kregu (D133) w granicach Meta.circle_unlocked.
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
-const TEST_CFG := "user://test_settings_m12.cfg"
+var test_cfg: String = TMP.path("test_settings_m12.cfg")
 
 var rec: Recorder
 var _old_path: String
@@ -13,7 +15,7 @@ var _old_persist: bool
 func before_each() -> void:
 	_old_path = Settings.path
 	_old_persist = Settings.persist
-	Settings.path = TEST_CFG
+	Settings.path = test_cfg
 	Settings.persist = false
 	Settings.reset()
 	Meta.reset()
@@ -22,8 +24,8 @@ func before_each() -> void:
 
 func after_each() -> void:
 	rec.stop()
-	if FileAccess.file_exists(TEST_CFG):
-		DirAccess.remove_absolute(TEST_CFG)
+	if FileAccess.file_exists(test_cfg):
+		DirAccess.remove_absolute(test_cfg)
 	Settings.reset()
 	Settings.apply()
 	Settings.path = _old_path
@@ -94,7 +96,7 @@ func test_persist_immediately() -> void:
 	Settings.set_value(&"tutorial_skip", true)
 	Settings.set_value(&"intro_seen", true)
 	Settings.set_value(&"circle", 2)
-	assert_true(FileAccess.file_exists(TEST_CFG), "zapis od razu")
+	assert_true(FileAccess.file_exists(test_cfg), "zapis od razu")
 	Settings.reset()
 	assert_true(Settings.load_settings())
 	assert_true(Settings.tutorial_skip)

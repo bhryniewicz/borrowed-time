@@ -56,7 +56,7 @@ func _ready() -> void:
 	_tag = UiBits.panel(&"PanelTagSin")
 	_tag.resized.connect(_layout)
 	add_child(_tag)
-	_arrow = UiBits.icon(&"icon_select_arrow", SCALE)
+	_arrow = UiAssets.sprite(&"icon_select_arrow", SCALE)
 	_arrow.visible = selected
 	add_child(_arrow)
 	_layout()
@@ -76,20 +76,44 @@ func set_victim(v: Dictionary) -> void:
 func play_fall() -> void:
 	if _rare or Settings.reduce_motion or not _anim.play(_anim_id(&"fall"), &"fall"):
 		_play_idle()
+	else:
+		_fit(true)
 
 
 func play_walk() -> void:
 	if _rare or not _anim.play(_anim_id(&"walk"), &"walk"):
 		_play_idle()
+	else:
+		_fit(true)
 
 
 func _play_idle() -> void:
 	if _rare:
 		if not _anim.play(_anim_id(&"glow"), &"glow"):
-			UiAssets.set_sprite(_sprite, _art)
+			_sprite.texture = UiAssets.texture(_art)
+			_fit(false)
+		else:
+			_fit(true)
 		return
 	if not _anim.play(_anim_id(&"idle"), &"idle"):
-		UiAssets.set_sprite(_sprite, _art, SCALE)
+		_sprite.texture = UiAssets.texture(_art)
+		_fit(false)
+	else:
+		_fit(true)
+
+
+## v3 (G5): stopy w (0,0), wysokość postaci = postać ze sprite'a statycznego (plik × display_scale; pixel art ×3,
+## rzadcy ×2); klatki taśmy (kadr 170×256 / 177×256 zamiast 144×216) dopasowane obrysem klatki 0 idle/glow.
+func _fit(framed: bool) -> void:
+	var fh := CellarArt.figure_h(_art, 0 if _rare else SCALE)
+	var ref_id := _anim_id(&"glow" if _rare else &"idle")
+	var ref: Texture2D = CellarArt.frame0(ref_id) if framed else null
+	var key := String(ref_id)
+	if ref == null:
+		ref = UiAssets.texture(_art)
+		key = String(_art)
+	CellarArt.place_figure(_sprite, ref, key, fh)
+	_layout()
 
 
 func _anim_id(anim: StringName) -> StringName:
@@ -109,15 +133,14 @@ func _build() -> void:
 	var rare := def != null and def.glow and UiAssets.has(glow_art)
 	if rare:
 		art = glow_art
+	else:
+		art = UiAssets.base_of(art)  # v3 (G5): alias (contrite → light) bierze plik v3 wpisu bazowego
 	if art != _art:
 		_art = art
 		_rare = rare
 		_base = UiAssets.base_of(StringName(String(art).trim_suffix("_glow_1")))
-		if _rare:
-			UiAssets.set_sprite(_sprite, _art)  # skala z manifestu (×2)
-		else:
-			UiAssets.set_sprite(_sprite, _art, SCALE)
-		_sprite.position = Vector2(-_sprite.size.x * 0.5, -_sprite.size.y)
+		_sprite.texture = UiAssets.texture(_art)
+		_fit(false)
 		if not _anim.is_playing(&"fall") and not _anim.is_playing(&"walk"):
 			_play_idle()
 	var key := "%s|%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
@@ -149,7 +172,12 @@ func _build_val(def: VictimDef) -> void:
 	_val.theme_type_variation = variation
 	var row := UiBits.hbox(4)
 	if bool(victim.get("marked", false)):
-		var badge := UiBits.icon(&"icon_marked", 2)
+		var badge := UiAssets.sprite(&"icon_marked", 2)
+		var bf := CellarArt.frame0(&"marked_hourglass_badge")
+		if bf != null and bf.get_height() > 16:  # v3: kadr 138×208 – proporcje taśmy przy wysokości 32 px
+			badge.custom_minimum_size = Vector2(roundf(32.0 * bf.get_width() / bf.get_height()), 32)
+			badge.size = badge.custom_minimum_size
+			UiAssets.linear(badge)
 		var anim := UiAnim.new(badge)
 		badge.add_child(anim)
 		anim.play(&"marked_hourglass_badge", &"hourglass_badge")
@@ -172,14 +200,14 @@ func _build_tag(weight: StringName, def: VictimDef) -> void:
 	if def != null and def.special_id != &"":  # M7: znak zawodu Szczególnego przed grzechem (D17 – grzech zostaje)
 		var sicon := StringName("icon_special_%s" % def.special_id)
 		if UiAssets.has(sicon):
-			row.add_child(UiBits.icon(sicon, 2))
+			row.add_child(UiAssets.sprite(sicon, 2))
 	var wicon := StringName("icon_weight_%s" % weight)
 	if UiAssets.has(wicon):
-		row.add_child(UiBits.icon(wicon, 2))
+		row.add_child(UiAssets.sprite(wicon, 2))
 	var sin := StringName(str(victim.get("sin", "")))
 	var sd := DB.sin_def(sin) as SinDef
 	if sd != null and sd.icon_id != &"":
-		row.add_child(UiBits.icon(sd.icon_id, 2))
+		row.add_child(UiAssets.sprite(sd.icon_id, 2))
 	# Tag „w grze”: pod ofiarą w kolejce 3 litery, gdy pełna nazwa się nie mieści (README Tag)
 	var name := tr(sd.name_key if sd != null else "SIN_%s" % String(sin).to_upper())
 	row.add_child(UiBits.label(name.substr(0, 3)))
@@ -189,7 +217,7 @@ func _build_tag(weight: StringName, def: VictimDef) -> void:
 func _layout() -> void:
 	if _sprite == null or _val == null or _tag == null or _arrow == null:
 		return
-	var top := -_sprite.size.y
+	var top := -CellarArt.figure_h(_art, 0 if _rare else SCALE) if _art != &"" else -_sprite.size.y
 	_val.position = Vector2(roundf(-_val.size.x * 0.5), top - VAL_GAP - _val.size.y)
 	_tag.position = Vector2(roundf(-_tag.size.x * 0.5), TAG_GAP)
 	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), _val.position.y - ARROW_GAP - _arrow.size.y)

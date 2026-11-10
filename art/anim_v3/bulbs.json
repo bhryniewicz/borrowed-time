@@ -1,0 +1,25 @@
+{
+ "thing": "bulbs",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "bulbs_alarm_blink",
+   "frames": [
+    {"split": "v3:assets/Animations/bulbs/bulbs_alarm_blink.png", "n": 4}
+   ],
+   "source": "assets/Animations/bulbs/bulbs_alarm_blink.png",
+   "gore": "none"
+  },
+  {"id": "bulbs_on",
+   "frames": [
+    {"split": "v3:assets/Animations/bulbs/bulbs_on.png", "n": 2}
+   ],
+   "source": "assets/Animations/bulbs/bulbs_on.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "alarm_blink", "strip": "bulbs_alarm_blink", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "on", "strip": "bulbs_on", "frames": [0, 1], "durations": [1, 1], "fps": 8, "loop": true, "hit_frame": null}
+ ]
+}

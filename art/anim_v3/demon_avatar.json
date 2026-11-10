@@ -1,0 +1,61 @@
+{
+ "thing": "demon_avatar",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "demon_avatar_angry_talk",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_avatar/demon_avatar_angry_talk.png", "n": 2}
+   ],
+   "source": "assets/Animations/demon_avatar/demon_avatar_angry_talk.png",
+   "gore": "none"
+  },
+  {"id": "demon_avatar_talk",
+   "frames": [
+    {"split": "v3:assets/Animations/demon_avatar/demon_avatar_talk.png", "n": 2}
+   ],
+   "source": "assets/Animations/demon_avatar/demon_avatar_talk.png",
+   "gore": "none"
+  },
+  {"id": "demon_avatar_angry_talk_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_avatar_angry_talk_p2.png", "n": 2}
+   ],
+   "source": "assets/Demon/p2/mini-angry.png ↔ p3/mini-angry.png (192 w kadrze 199 jak p1)",
+   "gore": "none",
+   "note": "awatar demona w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_avatar_talk_p2",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_avatar_talk_p2.png", "n": 2}
+   ],
+   "source": "assets/Demon/p2/mini-speaking.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
+   "gore": "none",
+   "note": "awatar demona w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_avatar_angry_talk_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_avatar_angry_talk_p3.png", "n": 2}
+   ],
+   "source": "assets/Demon/p3/mini-angry.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
+   "gore": "none",
+   "note": "awatar demona w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
+  },
+  {"id": "demon_avatar_talk_p3",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_avatar_talk_p3.png", "n": 2}
+   ],
+   "source": "assets/Demon/p3/mini-speaking.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
+   "gore": "none",
+   "note": "awatar demona w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
+  }
+ ],
+ "animations": [
+  {"name": "angry_talk", "strip": "demon_avatar_angry_talk", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "talk", "strip": "demon_avatar_talk", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "angry_talk_p2", "strip": "demon_avatar_angry_talk_p2", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "talk_p2", "strip": "demon_avatar_talk_p2", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "angry_talk_p3", "strip": "demon_avatar_angry_talk_p3", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "talk_p3", "strip": "demon_avatar_talk_p3", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

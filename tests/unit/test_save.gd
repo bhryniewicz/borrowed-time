@@ -1,6 +1,8 @@
 extends GutTest
 
-const TEST_PATH := "user://test_save_unit.json"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var test_path: String = TMP.path("test_save_unit.json")
 
 var _old_path: String
 var _old_enabled: bool
@@ -9,7 +11,7 @@ var _old_enabled: bool
 func before_each() -> void:
 	_old_path = Save.path
 	_old_enabled = Save.enabled
-	Save.path = TEST_PATH
+	Save.path = test_path
 	Save.enabled = true
 	Save.delete_save()
 	Meta.reset()
@@ -28,7 +30,7 @@ func test_save_then_load_meta() -> void:
 	Meta.lives_played = 4
 	assert_true(Save.save_meta())
 	assert_true(Save.has_save())
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_PATH))
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["version"]), Save.FORMAT_VERSION)
 	assert_true(d.has("meta") and d.has("rng") and d.has("settings_hash"))
 	Meta.reset()
@@ -42,7 +44,7 @@ func test_migration_from_v0_stub() -> void:
 	var migrated := Save.migrate(v0, 0)
 	assert_eq(int(migrated["version"]), 1)
 	assert_eq(migrated["meta"]["scars"], 9)
-	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(test_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(v0))
 	f.close()
 	assert_true(Save.load_meta())

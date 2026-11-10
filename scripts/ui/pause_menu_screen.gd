@@ -3,6 +3,8 @@
 # 1 px `void` (dither), okno PanelMenuWindow: `PAUSED`, `THE SAND STANDS · m:ss`, RESUME (primary), SETTINGS,
 # MAIN MENU (zapisuje życie – disabled z `why_disabled` przy otwartej decyzji, ROBOCZE kamienia), QUIT (gdy zapis
 # zablokowany – dopisek, że zostaje ostatni autosave). Esc = RESUME (main.gd). Nic nie liczy: stan z menu_json().
+# v3 (09.11.2026, render Menu/screens/m12-pause.png): Piwnica pod spodem przyciemniona półprzezroczystym `void`
+# (zamiast szachownicy 1 px), okno 600×824, `THE SAND STANDS · m:ss` LabelTitle 24.
 class_name PauseMenuScreen
 extends Control
 
@@ -12,8 +14,8 @@ var _col: VBoxContainer
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.checker(self)
-	_col = MenuBits.window(self, 600, 16)
+	MenuBits.dim(self)
+	_col = MenuBits.window(self, 600, 16, 824)
 	_rebuild()
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 
@@ -31,7 +33,7 @@ func _rebuild() -> void:
 	var t := MenuBits.title(tr("UI_PAUSE_TITLE"))
 	_col.add_child(t)
 	var sub := UiBits.label(tr("UI_PAUSE_SAND").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelLabel", Pal.FLESH)
+		&"LabelTitle", Pal.BONE_SHADE)
 	sub.uppercase = true
 	_col.add_child(sub)
 	var gap := Control.new()

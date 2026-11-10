@@ -1,6 +1,8 @@
 extends GutTest
 
-const FILE_PATH := "user://test_meta_profile.json"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var file_path: String = TMP.path("test_meta_profile.json")
 
 
 func after_each() -> void:
@@ -46,11 +48,11 @@ func test_load_from_file_arg() -> void:
 	Meta.reset()
 	Meta.scars = 77
 	Meta.lives_played = 5
-	var f := FileAccess.open(FILE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(file_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(Meta.to_dict()))
 	f.close()
 	Meta.reset()
-	assert_true(Meta.load_from_file(FILE_PATH))
+	assert_true(Meta.load_from_file(file_path))
 	assert_eq(Meta.scars, 77)
 	assert_eq(Meta.lives_played, 5)
-	DirAccess.remove_absolute(FILE_PATH)
+	DirAccess.remove_absolute(file_path)

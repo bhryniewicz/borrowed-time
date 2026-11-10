@@ -74,7 +74,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 14 | `alarm` | `alarm_entered` (pierwszy) | *Hear that? Last grains. The counter is open, if you have something to sell.* / Słyszysz? Ostatnie ziarna. Lada jest otwarta, jeśli masz co sprzedać. | odsłoń `DEMON` (jeśli ≥ 25 Krwi), podświetl | 1 |
 | 15 | `death` | `life_ended` (pierwsza) | *And that's that. Don't worry – you'll be back. They always come back.* / I po wszystkim. Nie martw się – wrócisz. Zawsze wracają. | – (przejście do podsumowania) | 1 |
 | 16 | `scars` | `ScreenLifeSummary` (pierwszy) – dymek na ekranie | *Scars. The only thing you keep. Spend them on the tree – they don't wash off.* / Blizny. Jedyne, co zachowasz. Wydaj na drzewie – nie zmywają się. | `SCAR TREE · N to spend` | 1 |
-| 17 | `scar_tree` | `ScreenScarTree` (pierwszy) – dymek | *Carve where it hurts least. Or most. The first cut is always the glass.* / Rzeźb tam, gdzie boli najmniej. Albo najbardziej. Pierwsze cięcie to zawsze klepsydra. | węzeł Sand Reserve (4 Blizny) | 1 |
+| 17 | `scar_tree` | `ScreenScarTree` (pierwszy) – dymek | *Carve where it hurts least. Or most. The first cut is always the glass.* / Rzeźb tam, gdzie boli najmniej. Albo najbardziej. Pierwsze cięcie to zawsze klepsydra. | węzeł Sand Reserve (8 Blizn – P-080 A) | 1 |
 | 18 | `nothing` | `loot_nothing` | *That one had nothing for this machine. Read the tag next time.* / Ten nie miał nic dla tej Maszyny. Następnym razem czytaj plakietkę. | plakietka ofiary jednej waluty | 1–2 |
 | 19 | `single_currency` | `victim_arrived` ofiara `contrite`/`hardened` (pierwsza) | *Crossed-out soul. Nothing to save there – only blood. Pick the right machine.* / Przekreślona dusza. Nie ma czego ratować – tylko krew. Wybierz dobrą Maszynę. | plakietka | 1–2 |
 | 20 | `streak` | `streak_changed` ≥ 3 | *Keep them coming. Hesitate and the streak dies with them.* / Nie przerywaj. Zawahasz się – Passa umrze razem z nimi. | pasek Passy | 2 |
@@ -143,7 +143,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 2:00–2:30 | gracz ma 2 Maszyny, ok. 8 ofiar przetworzonych; Krew ~60 | 13 `sin_match` jeśli trafi (brak tagu Grzech w tier I – więc nie), 18/19 jeśli trafi |
 | 2:30 | alarm (< 30 s) – gracz może kupić Upust za 25 Krwi? ROBOCZE: Lada odsłania się w alarmie, Upust +0:15 raz | 14 `alarm` |
 | ~3:10 | śmierć | 15 `death` |
-| podsumowanie | Blizny ok. 8–12 (3 min × 1 + lata 3 × 0,5 + premie „first kill”, „first build”) – wystarcza na Sand Reserve (4) | 16 `scars`, 17 `scar_tree` |
+| podsumowanie | Blizny ok. 8–12 (3 min × 1 + lata 3 × 0,5 + premie „first kill”, „first build”) – wystarcza na Sand Reserve (8 – P-080 A, D191; było 4) | 16 `scars`, 17 `scar_tree` |
 
 Cel: gracz rozumie pętlę i kupuje pierwszy perk. Życie 2 (ok. 4–5 min): Trofeum/Ocalony, Zaplecze, Lada, Ręka, Passa. Życie 3 (6–8 min): pomocnik, kryształ, oferta, Drobny Druk, Rzeźnik odblokowany → ekran wyboru.
 

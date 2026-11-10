@@ -36,7 +36,7 @@ func _ready() -> void:
 	add_child(col)
 	var hd := UiBits.hbox(12)
 	hd.alignment = BoxContainer.ALIGNMENT_BEGIN
-	hd.add_child(UiBits.icon(&"icon_key", 3))
+	hd.add_child(UiAssets.sprite(&"icon_key", 3))
 	_title = UiBits.label("", &"LabelTitle")
 	hd.add_child(_title)
 	col.add_child(hd)
@@ -112,7 +112,7 @@ func _option(a: Dictionary, target: String) -> Button:
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var ic: Array = ICONS.get(target, [&"icon_key", 2])
-	var icon := UiBits.icon(ic[0], ic[1] if big else 2)
+	var icon := UiAssets.sprite(UiAssets.base_of(ic[0]), ic[1] if big else 2)  # v3 (G5)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(icon)
 	var l := UiBits.label(_text(target), &"LabelLabel", null if ok else Pal.FLESH_DARK)

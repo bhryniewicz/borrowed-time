@@ -2,8 +2,10 @@ extends GutTest
 # M4 §12 (headless): bot krwawy kupuje Upust przez available_actions (zycie > 180 s), bot duszny – Okup;
 # determinizm M4 (Lada, Zaplecze, krysztaly w dzienniku – ten sam seed = identyczny JSONL).
 
-const LOG_A := "user://test_m4_a.jsonl"
-const LOG_B := "user://test_m4_b.jsonl"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var log_a: String = TMP.path("test_m4_a.jsonl")
+var log_b: String = TMP.path("test_m4_b.jsonl")
 const BLOODY := "res://scripts/sim/bots/bot_bloody.gd"
 const SOULFUL := "res://scripts/sim/bots/bot_soulful.gd"
 
@@ -54,17 +56,17 @@ func test_soulful_bot_buys_ransom() -> void:
 
 
 func test_determinism_m4() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	_play(BLOODY, 3)
 	EventBus.disable_log()
 	Meta.reset()
 	if Run.demon != null:
 		Run.demon.clear()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	_play(BLOODY, 3)
 	EventBus.disable_log()
-	var a := FileAccess.get_file_as_string(LOG_A)
+	var a := FileAccess.get_file_as_string(log_a)
 	assert_gt(a.length(), 0)
-	assert_eq(a, FileAccess.get_file_as_string(LOG_B), "ten sam seed + bot = identyczny JSONL")
-	var lines := EventLog.read(LOG_A)
+	assert_eq(a, FileAccess.get_file_as_string(log_b), "ten sam seed + bot = identyczny JSONL")
+	var lines := EventLog.read(log_a)
 	assert_gt(EventLog.count(lines, "counter_bought"), 0)

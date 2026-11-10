@@ -12,27 +12,40 @@
 # pisany dymek – cały tekst. Klik w dymek / przycisk → `GameAPI.decide(continue_scene)` – krok liczy system
 # (`demon_scene_step`), UI pokazuje widok `run.years_state.scene`. Czas stoi (pauza `demon_scene` z systemu).
 # reduce_motion: bez komety (SandFx ukryty), bez pisania i ruchu ust – od razu stan końcowy kroku.
+# v3 (G7): demon = Zawoalowany w fazie 3 (`demon_veiled_bust_p3`, popiersie 444×480, filtr liniowy), usta – taśma
+# `demon_counter_angry_talk` (A2, fazy 3/2) w tym samym kadrze; dymek, plakietka Lat i przycisk przesunięte niżej
+# (popiersie wyższe niż stary demon 296×320); pole przygaszone `void` 82% (ShackleBits.dither); kometa v3 118×138.
+# E5 (render v3 `rendered/demonscene-1..4`, D183/D190): przygaszone pole zamiast pasków, bez plakietki u góry;
+# popiersie w fazie `run.demon_phase` (`demon_veiled_bust_p<n>`, 800×864 do dolnej krawędzi, usta
+# `demon_counter_angry_talk[_p2|_p3]`), u dołu awatar fazy + dymek (`THE DEMON` · krok); plakietka `100 > 90` przy
+# liczniku Lat w HUD; krok 3 – po prawej `THE GAME GOES ON`, `LAST SHACKLES · WORN UNTIL THE CIRCLE ENDS`, karta
+# Ostatnich Kajdan i `CONTINUE`.
 class_name DemonSceneScreen
 extends Control
 
 const FIELD := Rect2(12, 12, 1512, 1056)  # pole gry Piwnicy (PlayField) – prawy panel HUD zostaje odsłonięty
-const CX := 768  # środek pola gry
-const DEMON_SCALE := 4
-const DEMON_TOP := 132
-const DEMON_FRAME := Vector2i(74, 81)  # kadr taśmy `demon_counter` (talk)
-const BUBBLE_W := 920
-const PLAQUE := Rect2(462, 16, 620, 76)  # na miejscu tablicy stanu Piwnicy (cellar.md) – zakrywa ją w całości
-const MOUTH := Vector2(764, 324)  # paszcza demona ×4 (Q-172)
-const COMET_SCALE := 4
+const DEMON_BOX := Vector2(800, 864)  # popiersie v3 888×960 ×0.9 (taśma 237×256 w tym samym kadrze)
+const DEMON_AT := Vector2(220, 216)
+const AVATAR := Vector2(112, 112)
+const SPEECH_AT := Vector2(300, 924)
+const BUBBLE_W := 814
+const YEARS_RIGHT := Vector2(1520, 300)  # plakietka `100 > 90`: prawy górny róg przy prawej krawędzi pola (HUD Lat)
+const FINAL_AT := Vector2(1150, 236)  # karta Ostatnich Kajdan (krok 3)
+const HEAD := Rect2(760, 96, 760, 0)  # `THE GAME GOES ON` – wyrównany do prawej krawędzi pola
+const GO_AT := Vector2(1150, 652)
+const MOUTH := Vector2(620, 513)  # paszcza popiersia v3 w kadrze 800×864 (Q-172)
+const COMET_BOX := Vector2(118, 138)  # klatka v3 59×69 ×2 (stara 32×16 ×4 – lekcja etapu 1: rozmiar w px ekranu)
 const COMET_SNAP := 4.0  # pozycja komety skokami po 4 px
 const COMET_FALLBACK := Vector2(1600, 240)  # brak YearsBar (probe bez HUD) – okolice licznika Lat
 
 ## Widok ze stanu gry (Piwnica) – false: widok podany przez `set_view` (probe).
 var live := false
 var view: Dictionary = {}
-var _plaque: Label
 var _demon: TextureRect
 var _demon_anim := UiAnim.new()
+var _avatar: TextureRect
+var _phase := 3
+var _head: Control
 var _bubble: PanelContainer
 var _line: Label
 var _step: Label
@@ -59,23 +72,22 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ShackleBits.dither(FIELD))
-	var pl := UiBits.panel(&"PanelPlaque")
-	pl.position = PLAQUE.position
-	pl.custom_minimum_size = PLAQUE.size
-	_plaque = UiBits.label("", &"LabelPlaque", Pal.BONE)
-	_plaque.uppercase = true
-	_plaque.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pl.add_child(_plaque)
-	add_child(pl)
-	_demon = UiBits.icon(&"demon_counter_centre", DEMON_SCALE)
-	_demon.position = Vector2(CX - floorf(_demon.size.x * 0.5), DEMON_TOP)
+	_phase = ShackleBits.demon_phase(view, 3)
+	_demon = UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), DEMON_BOX)
+	_demon.position = DEMON_AT
 	add_child(_demon)
 	_demon_anim.target = _demon
 	add_child(_demon_anim)
+	var row := UiBits.hbox(16)
+	row.position = SPEECH_AT
+	var av := UiBits.panel(&"PanelAvatar")
+	_avatar = UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	av.add_child(_avatar)
+	row.add_child(av)
 	_bubble = UiBits.panel(&"PanelSpeech")
 	_bubble.custom_minimum_size = Vector2(BUBBLE_W, 0)
-	_bubble.position = Vector2(CX - BUBBLE_W / 2, 484)
-	var bcol := UiBits.vbox(12)
+	_bubble.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bcol := UiBits.vbox(8)
 	var who := UiBits.hbox(8)
 	who.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var w := UiBits.label(tr("HUD_SPEECH_WHO"), &"LabelSpeechWho")
@@ -86,11 +98,26 @@ func _ready() -> void:
 	bcol.add_child(who)
 	_line = UiBits.label("", &"LabelSpeech")
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_line.custom_minimum_size = Vector2(BUBBLE_W - 48, 84)
+	_line.custom_minimum_size = Vector2(BUBBLE_W - 48, 0)
 	bcol.add_child(_line)
 	_bubble.add_child(bcol)
 	RoomBits.clickable(_bubble, _on_bubble)
-	add_child(_bubble)
+	row.add_child(_bubble)
+	add_child(row)
+	_head = UiBits.vbox(8)
+	_head.position = HEAD.position
+	_head.custom_minimum_size = HEAD.size
+	_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ht := UiBits.label(tr("UI_SCENE_CONTINUE"), &"LabelTimer", Pal.BONE)
+	ht.uppercase = true
+	ht.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	ht.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_head.add_child(ht)
+	var hs := UiBits.label(tr("UI_SCENE_LAST_SUB"), &"LabelLabel", Pal.BONE_SHADE)
+	hs.uppercase = true
+	hs.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_head.add_child(hs)
+	add_child(_head)
 	_years_box = SchemBits.box(Pal.SCAB, 4, Vector4(24, 12, 24, 12), Pal.INK)
 	_years = UiBits.label("", &"LabelPlaque", Pal.BONE)
 	_years_box.add_child(_years)
@@ -102,9 +129,9 @@ func _ready() -> void:
 	_go = Button.new()
 	_go.theme_type_variation = &"ButtonPrimary"
 	_go.focus_mode = Control.FOCUS_NONE
-	_go.custom_minimum_size = Vector2(420, 64)
+	_go.custom_minimum_size = Vector2(240, 64)
 	_go.pressed.connect(_next)
-	_go.position = Vector2(CX - 210, 780)
+	_go.position = GO_AT
 	add_child(_go)
 	# „kometa” piasku `years_sand_to_demon` (Animator) – od licznika Lat w HUD do demona
 	_fx = Control.new()
@@ -114,8 +141,9 @@ func _ready() -> void:
 	_comet = TextureRect.new()
 	_comet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_comet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_comet.stretch_mode = TextureRect.STRETCH_SCALE
-	_comet.size = Vector2(UiAssets.frame_size(&"years_sand_to_demon", Vector2i(32, 16))) * COMET_SCALE
+	_comet.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_comet.size = COMET_BOX
+	_comet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_fx.add_child(_comet)
 	_comet_anim.target = _comet
 	_comet_anim.finished.connect(_on_comet_done)
@@ -179,7 +207,11 @@ func _apply() -> void:
 	var steps := int(view.get("steps", 3))
 	var fresh := step != _shown_step
 	_shown_step = step
-	_plaque.text = tr("UI_SCENE_TITLE_FMT").format({"n": TextFmt.fmt(view.get("threshold", 0), "num")})
+	var ph := ShackleBits.demon_phase(view, 3)
+	if ph != _phase:
+		_phase = ph
+		UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+		_talk(false)
 	_step.text = tr("UI_SCENE_STEP_FMT").format({"i": step, "count": steps})
 	_line.text = CardBits.tr_or(str(view.get("line_key", "")), "", ShackleBits.fmt_args(view.get("line_args", {})))
 	if fresh:
@@ -188,18 +220,19 @@ func _apply() -> void:
 		_talk(_typing)
 		if step == 2:
 			_start_comet()
-	_years_box.visible = step >= 2
+	_years_box.visible = step >= 2 and step < steps  # krok 3 (v3): karta Ostatnich zamiast plakietki – Lata w HUD
 	_apply_years()
 	UiBits.clear(_final)
 	var finals: Array = view.get("finals", [view["final"]] if view.has("final") else [])
 	if step >= steps:
 		for i in finals.size():
 			var card := ShackleCard.new(finals[i] as Dictionary)
-			card.position = Vector2(CX + 200 + i * 264, DEMON_TOP)
+			card.position = FINAL_AT + Vector2(i * 264, 0)
 			card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_final.add_child(card)
 	_go.visible = step >= steps
-	_go.text = tr("UI_SCENE_CONTINUE")
+	_head.visible = step >= steps
+	_go.text = tr("UI_CONTINUE_CAPS")
 	_place_years()
 
 
@@ -231,17 +264,17 @@ func _on_comet_done() -> void:
 	_apply_years()
 
 
-## Usta demona: `demon_counter_talk` (74×81 ×4) w czasie pisania, potem statyczny `demon_counter_centre`.
+## Usta demona: `demon_counter_angry_talk` w kadrze popiersia w czasie pisania, potem statyczne popiersie v3.
 func _talk(on: bool) -> void:
-	if on and UiAssets.show_art(_demon, _demon_anim, &"demon_counter_talk", DEMON_SCALE, DEMON_FRAME):
+	if on and UiAssets.show_in(_demon, _demon_anim, ShackleBits.demon_anim("demon_counter_angry_talk", _phase),
+			DEMON_BOX):
 		return
 	_demon_anim.stop()
-	UiAssets.set_sprite(_demon, &"demon_counter_centre", DEMON_SCALE)
+	UiAssets.fit(_demon, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), DEMON_BOX)
 
 
 func _place_years() -> void:
-	var last := int(view.get("step", 1)) >= int(view.get("steps", 3))
-	_years_box.position = Vector2(CX - floorf(_years_box.size.x * 0.5), 664 if last else 700)
+	_years_box.position = Vector2(YEARS_RIGHT.x - _years_box.size.x, YEARS_RIGHT.y)
 
 
 ## Klik w dymek: pisze się – cały tekst; inaczej następny krok (ostatni krok – tylko przycisk).

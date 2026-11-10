@@ -3,12 +3,16 @@
 Użycie: python3 tools/harness/harness.py [all|dane|grafika|gd|testy|sym|selftest] [-q]
   all      – wszystko (domyślnie)
   dane     – data/**/*.json, stats/effects_catalog/balance/assets, locale/strings.csv, .tres + DB.validate()
-  grafika  – 17 tokenów (docs/grafika/tokens.json), art/palette.json, scripts/autoload/pal.gd, piksele PNG
+  grafika  – 17 tokenów (docs/grafika/tokens.json), art/palette.json, scripts/autoload/pal.gd, piksele PNG/WebP
+             UI pixel art; ilustracje v3 (harness_config.json „v3”: assets/sprites/v3/**, assets/anim/**,
+             filter linear / source "v3:" w data/assets.json) – tylko czy się otwierają;
+             opcjonalnie tools/art/anim_v3.py check, gdy istnieje
   gd       – gdlint (gdtoolkit, tools/harness/gdlintrc) + zakazane wywołania + literały balansu (ostrzeżenia)
   testy    – GUT: godot --headless --path . -s tests/run.gd
   sym      – headless życie: scripts/sim/headless_runner.gd -- --sim --seed=1 --lives=1 --bot=random
   selftest – test regresyjny harnessu (tools/harness/test_harness.py, katalog tymczasowy, < 1 s): czy gd/grafika/dane
-             nadal wykrywają randi() w systemie, zapis Run w UI, kolor spoza palety, zły JSON (Q-021)
+             nadal wykrywają randi() w systemie, zapis Run w UI, kolor spoza palety, zły JSON (Q-021),
+             ilustracja v3 przepuszczona przy UI pixel art nadal pilnowanym
   -q       – bez linii [info]
 Kod wyjścia 1, gdy którakolwiek część ma błędy; 2 przy złym argumencie.
 """

@@ -68,13 +68,13 @@ Przypisz każdy zmieniony plik do właściciela (`docs/agenci/ZESPOL.md`). Zmian
   `grep -rnE "[^a-zA-Z_][0-9]+\.[0-9]+|[^a-zA-Z_0-9\[][2-9][0-9]*[^0-9.]" scripts/systems scripts/autoload`
   (przejrzyj ręcznie; indeksy, 0/1, stałe techniczne OK).
 - Teksty dla gracza tylko przez klucze/`tr()` (`locale/strings.csv`, `key,en,pl`).
-- Kolory: w `.gd` tylko `Pal.*`; w `.tscn`/`.tres` tylko wartości z 17 tokenów (`docs/grafika/tokens.json`):
+- Kolory: w `.gd` tylko `Pal.*`; w `.tscn`/`.tres` UI tylko wartości z 17 tokenów (`docs/grafika/tokens.json`); ilustracje v3 (PNG z `filter: "linear"`) nie podlegają limitowi (D175):
   `grep -rhoE "Color\([0-9., ]+\)" scenes assets/theme | sort -u`
 - Nowy system lub efekt ma test w `tests/`; losowe rozkłady – test statystyczny 10 000 rzutów.
 
 ## 9. Grafika i treści
 
-- 1920×1080, skale całkowite (świat ×3, Maszyny/pomocnicy/karty ×2), Nearest, bez AA, gradientów, zaokrągleń, przezroczystości (poza `bulb-glow`, przygaszonymi ikonami perków).
+- 1920×1080. **UI** (D175): 17 tokenów, skale całkowite, Nearest, bez AA, gradientów, zaokrągleń, przezroczystości (poza `bulb-glow`, przygaszonymi ikonami perków). **Ilustracje v3** (świat: Maszyny, postacie, pomieszczenia, karty, demon, tła): wpis w `data/assets.json` z `filter: "linear"` + `display_scale`, węzeł z `texture_filter = LINEAR` wg manifestu, dowolne kolory/przezroczystość/AA dozwolone; krwawe elementy mają `_reduced`.
 - Każdy krwawy element ma `_reduced`, plamy jako `BloodStain`; `Settings.blood_mode`. Animacje i shake respektują `Settings.reduce_motion` (pierwsza klatka).
 - Brak znaków rozpoznawczych „Piły”, prawdziwych marek i osób. Ceny i szanse decyzji widoczne liczbami (wyjątek: zawartość Kopert, E2).
 

@@ -3,10 +3,12 @@ extends GutTest
 # (ten sam dziennik zdarzen dla seedu z save/load w srodku), czyszczenie po smierci, brak zapisu w pauzie decyzji,
 # migracja (wersja/nieaktualny zapis), menu glowne → CONTINUE, LIFE n po wczytaniu (Q-036).
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const BotBalanced := preload("res://scripts/sim/bots/bot_balanced.gd")
-const RUN_PATH := "user://test_run_roundtrip.json"
-const META_PATH := "user://test_save_roundtrip.json"
-const DIR := "user://test_save_roundtrip"
+var _run_path: String = TMP.path("test_run_roundtrip.json")
+var meta_path: String = TMP.path("test_save_roundtrip.json")
+var dir: String = TMP.path("test_save_roundtrip")
 
 var _old: Dictionary = {}
 
@@ -18,10 +20,10 @@ func before_each() -> void:
 	Settings.reset()
 	_old = {"enabled": Save.enabled, "path": Save.path, "run_path": Save.run_path}
 	Save.enabled = false
-	Save.path = META_PATH
-	Save.run_path = RUN_PATH
+	Save.path = meta_path
+	Save.run_path = _run_path
 	DB.balance.override("save.resume_greeting", false)
-	DirAccess.make_dir_recursive_absolute(DIR)
+	DirAccess.make_dir_recursive_absolute(dir)
 
 
 func after_each() -> void:
@@ -84,8 +86,8 @@ func test_all_systems_to_from_dict_identity() -> void:
 
 
 func test_continue_deterministic() -> void:
-	var a_path := DIR + "/a.jsonl"
-	var b_path := DIR + "/b.jsonl"
+	var a_path := dir + "/a.jsonl"
+	var b_path := dir + "/b.jsonl"
 	# A: 140 s ciagle (zycie jeszcze trwa).
 	_fresh()
 	EventBus.enable_log(a_path)
@@ -147,8 +149,8 @@ func _lines(path: String) -> Array[String]:
 ## Test determinizmu z ScreenFX wlaczonymi (M12 AC): wezel FX w drzewie, wstrzasy on – dziennik bez zmian,
 ## Engine.time_scale = 1.
 func test_fx_do_not_change_logic() -> void:
-	var p1 := DIR + "/fx_off.jsonl"
-	var p2 := DIR + "/fx_on.jsonl"
+	var p1 := dir + "/fx_off.jsonl"
+	var p2 := dir + "/fx_on.jsonl"
 	Settings.screen_shake = false
 	_fresh()
 	EventBus.enable_log(p1)
@@ -176,7 +178,7 @@ func test_clear_on_death() -> void:
 	assert_true(Save.has_run())
 	GameAPI.end_life(&"sand_out")
 	assert_false(Save.has_run(), "smierc kasuje zapis zycia")
-	assert_false(FileAccess.file_exists(RUN_PATH))
+	assert_false(FileAccess.file_exists(_run_path))
 
 
 func test_no_save_in_decision_pause() -> void:

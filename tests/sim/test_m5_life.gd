@@ -2,8 +2,10 @@ extends GutTest
 # M5 headless (§12): bot krwawy na koncie srednim dochodzi do tier II, bot buduje tier III majac srodki
 # (make_room), oferta deterministyczna, ten sam seed = ten sam dziennik.
 
-const LOG_A := "user://test_m5_a.jsonl"
-const LOG_B := "user://test_m5_b.jsonl"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var log_a: String = TMP.path("test_m5_a.jsonl")
+var log_b: String = TMP.path("test_m5_b.jsonl")
 const BLOODY := preload("res://scripts/sim/bots/bot_bloody.gd")
 
 
@@ -22,6 +24,8 @@ func after_each() -> void:
 
 
 func _play(bot: BotBase, seed: int, max_s: float) -> void:
+	if Run.demon != null:
+		Run.demon.clear()  # dymki demona z poprzedniego testu nie przechodza do przebiegu A/B
 	GameAPI.max_ticks = DB.balance.s_to_ticks(max_s)
 	GameAPI.start_life({"seed": seed})
 	var step := DB.balance.s_to_ticks(1.0)
@@ -69,14 +73,16 @@ func test_bot_builds_tier3_with_resources() -> void:
 
 func test_offer_deterministic_jsonl() -> void:
 	_medium_account()
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	_play(BLOODY.new(7), 7, 330.0)
 	EventBus.disable_log()
 	Meta.reset()
 	_medium_account()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	_play(BLOODY.new(7), 7, 330.0)
 	EventBus.disable_log()
-	var a := FileAccess.get_file_as_string(LOG_A)
-	assert_eq(a, FileAccess.get_file_as_string(LOG_B))
+	var a := FileAccess.get_file_as_string(log_a)
+	var b := FileAccess.get_file_as_string(log_b)
+	TMP.remove([log_a, log_b])
+	assert_eq(a, b)
 	assert_true(a.contains("schematic_offer_shown"), "oferta o 5:00")

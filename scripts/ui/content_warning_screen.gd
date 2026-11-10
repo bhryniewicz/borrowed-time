@@ -4,6 +4,9 @@
 # plamy tylko na karcie FULL). CONTINUE wyłączone do wyboru; wybór → Settings.set_value(blood_mode) od razu,
 # CONTINUE → Settings.set_value(content_warning_seen, true) – main.gd idzie dalej. Ekran sam nie pokazuje krwi poza
 # podglądem karty FULL (świadomy wybór gracza).
+# v3 (09.11.2026, render Menu/screens/m12-warning.png): okno 1320×824, „18” LabelTimer w ramce `alarm`, tytuł
+# „WARNING · PEGI 18” w jednym wierszu, podgląd na kartach = plansza intro v3 `intro_cellar` / `intro_cellar_reduced`
+# (filtr liniowy) zamiast sprite'ów pixel art.
 class_name ContentWarningScreen
 extends Control
 
@@ -30,22 +33,20 @@ func _notification(what: int) -> void:
 
 
 func _build() -> void:
-	var col := MenuBits.window(self, WIN_W, 24)
-	var head := UiBits.hbox(24)
+	var col := MenuBits.window(self, WIN_W, 24, 824)
+	var head := UiBits.hbox(28)
 	head.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var badge := UiBits.panel(&"PanelMenuAlarm")
-	badge.custom_minimum_size = Vector2(96, 96)
-	var n := UiBits.label("18", &"LabelPlaque", Pal.ALARM)
+	badge.custom_minimum_size = Vector2(120, 96)
+	var n := UiBits.label("18", &"LabelTimer", Pal.ALARM)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	badge.add_child(n)
 	head.add_child(badge)
-	var tc := UiBits.vbox(8)
-	tc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var t := UiBits.label(tr("UI_WARN_TITLE"), &"LabelPlaque", Pal.BONE)
+	var t := UiBits.label("%s · PEGI 18" % tr("UI_WARN_TITLE"), &"LabelPlaque", Pal.BONE)
 	t.uppercase = true
-	tc.add_child(t)
-	tc.add_child(UiBits.label("PEGI 18", &"LabelTitle", Pal.FLESH))
-	head.add_child(tc)
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(t)
 	col.add_child(head)
 	col.add_child(MenuBits.body(tr("UI_WARN_BODY")))
 	var q := UiBits.label(tr("UI_WARN_CHOOSE"), &"LabelTitle", Pal.BONE)
@@ -60,7 +61,7 @@ func _build() -> void:
 	note.uppercase = true
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(note)
-	_continue = MenuBits.button(tr("UI_CONTINUE_CAPS"), &"ButtonPrimary", 320)
+	_continue = MenuBits.button(tr("UI_CONTINUE_CAPS"), &"ButtonPrimary", 240)
 	_continue.disabled = not _chosen
 	_continue.tooltip_text = "" if _chosen else tr("UI_WARN_PICK_FIRST")
 	_continue.pressed.connect(func() -> void:
@@ -80,6 +81,7 @@ func _card(mode: StringName, title_key: String, desc_key: String) -> PanelContai
 	p.add_child(c)
 	var t := UiBits.label(tr(title_key), &"LabelTitle", Pal.BONE)
 	t.uppercase = true
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
 	c.add_child(MenuBits.body(tr(desc_key)))
 	c.add_child(_preview(mode))
@@ -91,27 +93,13 @@ func _card(mode: StringName, title_key: String, desc_key: String) -> PanelContai
 	return p
 
 
-## Podgląd 528×180: posadzka `void-2`, Łoże ×2 i ofiara ×3; FULL – plamy `stain_*` ×3, REDUCED – `_reduced`, bez plam.
+## Podgląd v3: plansza intro „piwnica” (1680×600) zmniejszona do szerokości karty, wys. 196; FULL – `intro_cellar`
+## (plamy krwi), REDUCED – `intro_cellar_reduced` (bez krwi). Filtr liniowy (MenuBits.art).
 func _preview(mode: StringName) -> Control:
-	var box := UiBits.panel(&"PanelSlotDark")
-	box.custom_minimum_size = Vector2(0, 186)
-	var art := Control.new()
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.clip_contents = true
-	box.add_child(art)
-	var red := mode == &"reduced"
-	var m := UiAssets.sprite(&"machine_rack_reduced" if red else &"machine_rack", 2)
-	m.position = Vector2(210, 30)
-	art.add_child(m)
-	var v := UiAssets.sprite(&"victim_light", 3)
-	v.position = Vector2(60, 66)
-	art.add_child(v)
-	if not red:
-		for s: Array in [[&"stain_2", Vector2(330, 132)], [&"stain_1", Vector2(180, 150)], [&"stain_3", Vector2(400, 150)]]:
-			var st := UiAssets.sprite(s[0], 3)
-			st.position = s[1]
-			art.add_child(st)
-	return box
+	var art := MenuBits.art(&"intro_cellar_reduced" if mode == &"reduced" else &"intro_cellar", Vector2(0, 196))
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return art
 
 
 func _pick(mode: StringName) -> void:

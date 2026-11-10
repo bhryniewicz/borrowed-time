@@ -1,6 +1,6 @@
 # 01 · Przeniesienie systemu designu do Godota 4 (Full HD)
 
-> Zastępuje stary `docs/STYL_GRAFICZNY.md` z paczki startowej 23.10.2026. **Nieaktualne i zabronione:** rozdzielczość bazowa 640×360, stretch `viewport` + `integer`, zasada „dziel przez 2”, fonty 8/11 px, `fate_card.tscn` 64×96, komponenty `TrapCard`/`Nest`/`BetOption`/`StakeStepper`/`OddsTable`/`DemonOffer`/`AutomationPanel`, ekran `kill_or_spare.tscn`. Obowiązuje: **1920×1080 natywnie, świat ×3 / ×2 / ×5, wartości tokenów 1:1 w pikselach ekranu.**
+> Zastępuje stary `docs/STYL_GRAFICZNY.md` z paczki startowej 23.10.2026. **Nieaktualne i zabronione:** rozdzielczość bazowa 640×360, stretch `viewport` + `integer`, zasada „dziel przez 2”, fonty 8/11 px, `fate_card.tscn` 64×96, komponenty `TrapCard`/`Nest`/`BetOption`/`StakeStepper`/`OddsTable`/`DemonOffer`/`AutomationPanel`, ekran `kill_or_spare.tscn`. Obowiązuje: **1920×1080 natywnie, wartości tokenów 1:1 w pikselach ekranu** (UI). Od **D175 (09.11.2026)** świat to ilustracje v3: plik w skali 1, na ekranie `size × display_scale`, filtr liniowy na węźle – zasada „świat ×3 / ×2 / ×5” wycofana dla ilustracji (zostaje dla pikselowych ikon UI w skalach całkowitych).
 
 Gra w GDScript, tylko 2D. HTML/React systemu designu **nie trafia do gry** – odtwarzamy każdy komponent jako scenę. Makiety HTML leżą w [`makiety_html/`](makiety_html/) wyłącznie jako referencja wyglądu.
 
@@ -15,7 +15,7 @@ Gra w GDScript, tylko 2D. HTML/React systemu designu **nie trafia do gry** – o
 | `display/window/stretch/mode` | **`canvas_items`** | UI i tekst skalują się razem ze sceną bez rozmycia tekstur Nearest; przy 4K ×2 całkowite |
 | `display/window/stretch/aspect` | **`expand`** (D27) | pełny ekran **bez obcinania i bez czarnych pasów**; przy proporcjach innych niż 16:9 scena dostaje dodatkowe pole (tło/rama rozciąga się, UI kotwiczone do krawędzi). Test obowiązkowy na 1440p i 4K (M0) |
 | `display/window/stretch/scale_mode` | `fractional` (domyślnie; priorytet D27: pełny ekran > idealne całkowite skale); **opcja „skala całkowita” w Ustawieniach → `integer`** (wtedy pasy dopuszczalne, bo gracz sam wybrał) | – |
-| `rendering/textures/canvas_textures/default_texture_filter` | **Nearest** (0) | żadnego rozmycia pikseli |
+| `rendering/textures/canvas_textures/default_texture_filter` | **Nearest** (0) – domyślnie, dla UI | UI pikselowe bez rozmycia; ilustracje v3 nadpisują filtr na swoim węźle (`texture_filter = LINEAR`, niżej) |
 | `rendering/2d/snap/snap_2d_transforms_to_pixel` | `true` | sprite'y na pełnych pikselach |
 | `rendering/2d/snap/snap_2d_vertices_to_pixel` | `true` | jw. |
 | `rendering/anti_aliasing/quality/msaa_2d` | wyłączone | – |
@@ -23,11 +23,14 @@ Gra w GDScript, tylko 2D. HTML/React systemu designu **nie trafia do gry** – o
 | `gui/theme/default_font_antialiasing` | `None` | fonty pikselowe |
 | `gui/theme/default_font_hinting` | `None` | – |
 | `gui/theme/default_font_subpixel_positioning` | `Disabled` | – |
-| Import PNG (preset domyślny) | `compress/mode = Lossless`, `mipmaps = false`, `filter = Nearest` (dziedziczy), `fix_alpha_border = false` | pixel art bez artefaktów |
-| Import SVG (Resources, Rooms, Gore, pomocnicy) | **nie importować SVG w locie** – zrasteryzować do PNG w skali 1 (narzędzie `tools/svg_to_png.py`, `rsvg-convert` bez AA: `--background-color none`, potem posteryzacja do palety) | SVG w Godocie rasteryzuje z AA; chcemy twarde piksele |
+| Import PNG (preset domyślny) | `compress/mode = Lossless`, `mipmaps = false`, `filter = Nearest` (dziedziczy), `fix_alpha_border = false` | pixel art UI bez artefaktów |
+| Import PNG ilustracji v3 (`assets/sprites/v3/`, taśmy v3) | `compress/mode = Lossless`; mipmapy **dopuszczalne** (przy mocnym pomniejszeniu, np. `display_scale` 0,25); `fix_alpha_border = true` dopuszczalne (miękka alfa) | D175: filtr liniowy, przezroczystość i AA są częścią ilustracji |
+| Import SVG (pikselowe ikony UI; ilustracje v3 przychodzą jako PNG/WebP z paczki) | **nie importować SVG w locie** – zrasteryzować do PNG w skali 1 (narzędzie `tools/svg_to_png.py`, `rsvg-convert` bez AA: `--background-color none`, potem posteryzacja do palety) | SVG w Godocie rasteryzuje z AA; chcemy twarde piksele |
 | Import GIF | nie importować (tylko podgląd); w grze taśmy PNG | – |
 
-Pixel-perfect świata: węzły świata (`Node2D`) ustawiamy na współrzędnych całkowitych; obiekt w skali ×3 na pozycjach podzielnych przez 3 (Maszyny ×2 – przez 2). Kamera nie przesuwa się ułamkowo (Piwnica nie ma kamery; mapa Blizn i drzewko Maszyny przesuwają `Node2D` o całkowite px).
+**Ilustracje v3 (D175):** wpis w `data/assets.json` ma `scale: 1`, `display_scale` (ułamek dozwolony) i `filter: "linear"`. Węzeł (`TextureRect`/`Sprite2D`/`AnimatedSprite2D`) dostaje `texture_filter = TEXTURE_FILTER_LINEAR`, rozmiar = `size × display_scale` (`TextureRect`: `expand_mode = IGNORE_SIZE`, `stretch_mode = KEEP_ASPECT_CENTERED`; `Sprite2D`: `scale = display_scale`). Robi to jeden mechanizm `UiAssets` (pakiet U, 09.11.2026): `screen_size`/`sprite`/`set_sprite` (rozmiar = plik × `display_scale`), `fit`/`boxed` (stały kadr ekranu), `show_art`/`show_in` (taśmy), `apply_filter`/`texture_filter` (`linear` → LINEAR, a gdy import pliku ma mipmapy – LINEAR_WITH_MIPMAPS). Wywołanie ze skalą całkowitą pixel artu (np. `UiBits.icon(id, 2)`) dla wpisu v3 daje dawny rozmiar: plik × `display_scale` × skala / `_old_scale`; bez `_old_scale` (inne proporcje niż dawny sprite) – dopasowanie do kadru `_old_size × skala`. Duplikaty `v3_<id>` i nakładki `art/v3/manifest_*.json` usunięte z kodu (manifesty scalone z `data/assets.json`); `CellarArt` zostaje tylko do geometrii postaci (obrys alfa, stopy). Pozycje ilustracji nie muszą być podzielne przez skalę; postacie i obiekty stojące wyrównane do środka dołu (jak w paczce v3).
+
+Pixel-perfect UI: węzły UI i pikselowych ikon na współrzędnych całkowitych, ikony w skali całkowitej. Kamera nie przesuwa się ułamkowo (Piwnica nie ma kamery; mapa Blizn i drzewko Maszyny przesuwają `Node2D` o całkowite px).
 
 ## 2. Paleta: `tokens.json` → `Pal.gd`
 
@@ -110,15 +113,15 @@ Każdy komponent = scena w `scenes/ui/components/` (chyba że podano inaczej), p
 
 | Komponent | Scena / węzeł | Uwagi HD |
 | --- | --- | --- |
-| `Sprite` | `TextureRect` (UI) / `Sprite2D` (świat), `texture_filter = Nearest`, `stretch_mode = Keep`, skala całkowita | tekstury z `assets/sprites/<grupa>/`; ikony SVG zrasteryzowane |
+| `Sprite` | `TextureRect` (UI) / `Sprite2D` (świat). Pikselowe UI: `texture_filter = Nearest`, `stretch_mode = Keep`, skala całkowita. **Ilustracja v3:** `texture_filter = Linear`, rozmiar `size × display_scale` (§1) | tekstury po `id` z `data/assets.json` (v3: `assets/sprites/v3/<grupa>/`) |
 | `Panel` | Theme (§3) + `panel.tscn` z `@export frame` | – |
 | `Button` | Theme `Button`, `ButtonSecondary`, `ButtonLg`; `cost_button.tscn` (Label + ikona 24 px + cena) | – |
 | `Tag` | `tag.tscn` | 8 wariantów |
 | `Meter` | `meter.tscn` (`ProgressBar` + 2 Labele 16) | `odds` = 2 `ColorRect` |
-| `HourglassHud` | `hud/hourglass_hud.tscn`: klepsydra 14×21 ×4 (56×84) z `ColorRect` piasku, Label 64, tempo 16, życie 16 | alarm → wszystko `alarm` + sygnał do ramy ekranu |
-| `ResourceCounter` | `hud/resource_counter.tscn` (ikona ≤ 32 px + Label 24, wys. 52) | siatka 3 kolumn w HUD |
+| `HourglassHud` | **od J4 (v3, 09.11.2026): `scripts/ui/j4/hourglass_niche.gd`** (nisza klepsydry prawego panelu; stara `hud/hourglass_hud.tscn` usunięta 10.11). Dawniej: klepsydra (v3 `ui_hourglass` 112×168 ×0,625 = 70×105, linear; dawniej 14×21 ×4) z `ColorRect` piasku, Label 64, tempo 16, życie 16 | alarm → wszystko `alarm` + sygnał do ramy ekranu |
+| `ResourceCounter` | **od J4: `scripts/ui/j4/resource_row.gd`** (stara `resource_counter.tscn` usunięta 10.11). Dawniej: `hud/resource_counter.tscn` (ikona ≤ 32 px + Label 24, wys. 52) | siatka 3 kolumn w HUD |
 | `PausedBadge` | `hud/paused_badge.tscn` | `TIME PAUSED · m:ss`, u góry na środku, y=24 |
-| `DemonSpeech` | `hud/demon_speech.tscn`: `PanelContainer` bg `bone`, ogon 12 px (`Polygon2D`), imię 16 `blood`, tekst Pixelify 22 `void`; szerokość ≤ 700 na dolnym pasku | typewriter |
+| `DemonSpeech` | **od J4: `scripts/ui/j4f/demon_bar_j4.gd`** (dolny pasek; stara `hud/demon_speech.tscn` usunięta 10.11). Dawniej: `PanelContainer` bg `bone`, ogon 12 px (`Polygon2D`), imię 16 `blood`, tekst Pixelify 22 `void`; szerokość ≤ 700 na dolnym pasku | typewriter |
 | `MoodMeter` | **nie buduj paska** – w MVP nastrój to tylko napis na tablicy (`hd-plaque`) wg `DECYZJE.md` W3; scena `hud/mood_plaque.tscn` = Label 32 | do przeróbki |
 | `ResourceTile` | `panel/resource_tile.tscn` | `permanent` → `Permanent` panel, nazwa `alarm` |
 | `ShopTabs` | `panel/shop_tabs.tscn` (`TabBar` z 6 ikonami: MACHINES · CRYSTALS · HELPERS · ENVELOPES · ROOMS · DEMON) | kropka `blood` 8 px przy `ROOMS`, gdy coś czeka |
@@ -126,8 +129,8 @@ Każdy komponent = scena w `scenes/ui/components/` (chyba że podano inaczej), p
 | `MachineListItem` | `panel/machine_list_item.tscn`: ikona Maszyny ×2 w polu 100 px, ramka w kolorze rodziny, plus `blood` 24 px w rogu, nazwa 24, rodzina/tier 16, kwadraciki Gniazd 12 px, koszt 16, licznik `×n` | lista pogrupowana nagłówkami rodzin (kwadracik 16 px + nazwa + liczba); panel 372 px |
 | `UpkeepRow` | `panel/upkeep_row.tscn` | liczby wg kanonu: Kat 5 Krwi / 30 s, Spowiednik piasek (`DECYZJE.md` P6) |
 | `SurvivorRow` | `panel/survivor_row.tscn` **bez paska nawrócenia** – sprite ofiary, licznik, grzech, przycisk `RECRUIT · 0:15` | kanon P4: rekrutacja natychmiastowa |
-| `RoomsPanel` | `panel/rooms_tab.tscn` (wiersze pomieszczeń), `rooms/chapel_card.tscn` (karta części), `hud/penalty_badge.tscn` (36×30 `scab` + ikona 8×8 ×2) | HD: wiersz 408×120, karta 318×786 |
-| `MachineSprite` | `world/machine.tscn`: `AnimatedSprite2D` ×2, `SpriteFrames` z `assets/anim/machines/<kod>.tres` (`idle` 1 kl., `work` n kl.), `centered = false`, `offset` tak, by (24, 45) grafiki = pozycja węzła | §6 |
+| `RoomsPanel` | **od J4: karty kategorii `scripts/ui/j4/category_list.gd` + drzwi `j4f/backroom_door_j4.gd`** (stara zakładka `rooms_tab.gd` usunięta 10.11). Dawniej: `panel/rooms_tab.tscn` (wiersze pomieszczeń), `rooms/chapel_card.tscn` (karta części), `hud/penalty_badge.tscn` (36×30 `scab` + ikona 8×8 ×2) | HD: wiersz 408×120, karta 318×786 |
+| `MachineSprite` | `world/machine.tscn`: `AnimatedSprite2D`, `SpriteFrames` z `assets/anim/machines/<kod>.tres` (`idle` 1 kl., `work` n kl.); v3: klatka 192×192, na ekranie 96×96 (×0,5), filtr liniowy, zaczepienie = środek dolnej krawędzi | §6; dawniej płyta 48×48 ×2 z punktem (24, 45) |
 | `MachineCard` | `machine/machine_card.tscn` | ramka/pasek = `Pal.FAMILY` |
 | `MachinePanel` | `machine/machine_panel.tscn` (otwierany obok Maszyny) | przycisk `DISMANTLE` drugorzędny; przy krysztale `CRYSTAL DESTROYED` `alarm`; zwrot 50 % części |
 | `BloodStain` | `world/blood_stain.tscn`: `Sprite2D` ×3, 3 tekstury, `visible = Settings.blood_mode == &"full"` | losowany wariant, warstwa nad posadzką pod Maszynami |
@@ -135,10 +138,10 @@ Każdy komponent = scena w `scenes/ui/components/` (chyba że podano inaczej), p
 | `PartRequirement` | `items/part_requirement.tscn` | brak → obrys `blood`, licznik `alarm` |
 | `CrystalTile` | `items/crystal_tile.tscn` | 3 linie efektu, `family` podświetla jedną |
 | `CharacterCard` | `chars/character_card.tscn` | demon → `Permanent` + nazwa `alarm` |
-| `Damned` | `world/victim.tscn`: `Sprite2D` ×3 (`victim-*.png`), plakietka wyceny nad głową (`Tag`), poświata = drugi `AnimatedSprite2D` `glow` 2 kl./s dla rzadkich | w Piwnicy stoi przy pierścieniu; warianty `light/medium/heavy` + 6 rzadkich |
-| `HelperStatus` | `world/helper.tscn`: `AnimatedSprite2D` ×2 (`idle`/`execute`/`spare`), stopy w jednym punkcie; stan `idle` (przestój) = sylwetka `panel` (shader `silhouette.gdshader`, `modulate` nie wystarczy – kontur `void`) + `Tag neutral` `NO BLOOD`/`NO SAND`/`WAITING` | pracujący Spowiednik: kreska `grace` 2 px pod nazwą |
-| `ClassChoice` | `popups/class_choice.tscn` 1140 px, 2 karty, sprite ×5, `SUGGESTED` (Spowiednik → ramka `grace`), tło kreskowane | po `RECRUIT` przy Maszynie / w Chórze |
-| `CharacterPortrait` | `chars/character_portrait.tscn`: `TextureRect` ×3/×4 na podeście `panel`; `locked` → tekstura `char-*-locked.png` | – |
+| `Damned` | `world/victim.tscn`: `Sprite2D` (v3 `victim_*` 144×216 ×0,5 = 72×108, linear; dawniej 24×36 ×3), plakietka wyceny nad głową (`Tag`), poświata = drugi `AnimatedSprite2D` `glow` 2 kl./s dla rzadkich | w Piwnicy stoi przy pierścieniu; warianty `light/medium/heavy` + 6 rzadkich |
+| `HelperStatus` | `world/helper.tscn`: `AnimatedSprite2D` (`idle`/`execute`/`spare`; v3: postać w Piwnicy 64×96, statyczna 256×384 ×0,25, taśmy 170×256, linear; dawniej ×2), stopy w jednym punkcie; stan `idle` (przestój) = sylwetka `panel` (shader `silhouette.gdshader`, `modulate` nie wystarczy – kontur `void`) + `Tag neutral` `NO BLOOD`/`NO SAND`/`WAITING` | pracujący Spowiednik: kreska `grace` 2 px pod nazwą |
+| `ClassChoice` | `popups/class_choice.tscn` 1140 px, 2 karty, sprite (v3 wg `display_scale`; dawniej ×5), `SUGGESTED` (Spowiednik → ramka `grace`), tło kreskowane | po `RECRUIT` przy Maszynie / w Chórze |
+| `CharacterPortrait` | `chars/character_portrait.tscn`: `TextureRect` (v3 `char_*` 256×400 ×2 = 512×800, linear; dawniej ×3/×4) na podeście `panel`; `locked` → tekstura `char-*-locked.png` | – |
 | `CharacterMod` | `chars/character_mod.tscn` | znacznik `bone` + / `scab` − / `void` = |
 | `CharacterSidePanel` | `screens/character_select/side_panel.tscn` 520×884 | 2 warianty |
 | `CharacterThumbs` | `screens/character_select/thumbs.tscn` (`AtlasTexture` 60×60 z portretu, 42 px) | wybrana: bg `panel`, ramka `blood` |
@@ -146,16 +149,16 @@ Każdy komponent = scena w `scenes/ui/components/` (chyba że podano inaczej), p
 | `UnlockGoal` | `chars/unlock_goal.tscn` | pasek `flesh` na `void-2`; `done` = kwadrat `bone` |
 | `UnlockBanner` | `screens/character_unlock/unlock_banner.tscn` | `bone` na `ink`, cień 8, Silkscreen 32, krzyżyki `blood` |
 | `LastChanceButton` | `hud/last_chance_button.tscn` 440×86 | puls `alarm`↔`blood` co 0,25 s (Timer, nie Tween); cena **12 Lat** (kanon L3), nie Blizny |
-| `Envelope` | `cards/envelope.tscn`: `AnimatedSprite2D` z `AtlasTexture` na `envelopes.png` (`lg` 66×46 ×3, `sm` 34×24 ×2), `open` = `envelopes_open.png` 8 kl. 10 kl./s (płótno 66×90), `black` idle = `env_black_idle` 4 kl. 4 kl./s | – |
-| `FateCard` | `cards/fate_card.tscn` 240×344: warstwy `AtlasTexture` ×2 (ramka → ilustracja → pęknięcia), Labele natywne (rodzaj 16, tytuł 24/16, efekt Pixelify 22/26, pipsy 7×16 px), `reveal` = `AnimatedSprite2D` 288×392 z `cards_fx.png`, odwrócenie = `scale.x` w 4 skokach (1 → 0,5 → 0 → 0,5 → 1) co 0,04 s | holo rz. 7: shader §7 |
+| `Envelope` | `cards/envelope.tscn`: v3 – osobne tekstury `env_<kolor>` 132×92 ×1,5 (= 198×138) i `env_<kolor>_small` 68×48 ×1, filtr liniowy; `open` = taśma v3 `env_*_open` (klatka 132×180, 8 kl.), Czarna idle = `env_black_idle` 4 kl. | dawniej atlas `envelopes.png` (`lg` 66×46 ×3, `sm` 34×24 ×2) |
+| `FateCard` | `cards/fate_card.tscn` 240×344: warstwy v3 (ramka `card_frame_r*` 240×344 ×1 → ilustracja `card_art_*` 216×144 ×1 → pęknięcia), filtr liniowy (dawniej `AtlasTexture` ×2), Labele natywne (rodzaj 16, tytuł 24/16, efekt Pixelify 22/26, pipsy 7×16 px), `reveal` = `AnimatedSprite2D` 288×392 z `cards_fx.png`, odwrócenie = `scale.x` w 4 skokach (1 → 0,5 → 0 → 0,5 → 1) co 0,04 s | holo rz. 7: shader §7 |
 | `HandSlot` | `cards/hand_slot.tscn` 240×344 | `locked` = paski 45° + `+1 SLOT · SCAR TREE PERK`; 2 sloty, max 3 (Deeper Pockets, D18) |
 | `EnvelopeRow` | `panel/envelope_row.tscn` | cena pionowo na plakietce `blood`; `short` → `void-2` + `alarm` |
 | `FinePrintOffer` | `hud/offer_button.tscn` – w Piwnicy v4 to **przycisk oferty na dolnym pasku** obok dymka (ikona `fine_print` ×2, `FINE PRINT`, pasek `flesh` 0:20); ta sama scena obsługuje ofertę schematu (`SCHEMATIC · PICK 1 OF 3`) | kanon W2 |
-| `EffectChip` | `hud/effect_chip.tscn` (ikona 16 ×2, nazwa 16, licznik) | dobre: ramka `bone-shade`, licznik `flesh`; złe: `alarm`; pod klepsydrą w kolumnie |
+| `EffectChip` | `hud/effect_chip.tscn` (ikona v3 `chip_*` 64×64 ×0,5 = 32×32, linear; dawniej 16 ×2, nazwa 16, licznik) | dobre: ramka `bone-shade`, licznik `flesh`; złe: `alarm`; pod klepsydrą w kolumnie |
 | `CardCatalog` | **nie buduj** jako ekranu gry – to narzędzie dokumentacji; w grze dane 48 kart w `data/cards/*.tres` + scena debugowa `debug/card_catalog.tscn` | – |
 | `GearSpin` | `machine/gear.tscn`: `AnimatedSprite2D` z taśm `assets/anim/machine/gear_<n>_<tone>.png` | obrót = klatki, `dir = -1` → klatki wstecz |
 | `SchemNode` | `machine/schem_node.tscn` (płytka NinePatch + `gear.tscn` + okienko ikony 16 ×3 + Label 16 + plakietka ceny) | ranga = kolor ramki płytki; `next` miga ramką `bone` 2 kl./s |
-| `PerkNode` | `scars/scar_node.tscn` – **w HD to nie kafelek 60×56**, lecz węzeł Drzewa Blizn (koło/ośmiokąt/romb/Pakt) z ikoną 24×24 ×2; stany wg `03_ekrany.md` | stary kafelek wycofany |
+| `PerkNode` | `scars/scar_node.tscn` – **w HD to nie kafelek 60×56**, lecz węzeł Drzewa Blizn (koło/ośmiokąt/romb/Pakt) z ikoną v3 `icon_perk_*` 104×104 (54–96 px wg rangi, linear; dawniej 24×24 ×2); stany wg `03_ekrany.md` | stary kafelek wycofany |
 | `PerkBranch` | **wycofane jako kolumna** – Drzewo Blizn jest promieniste; dane gałęzi w `data/scars/branches.tres`, rysuje je `scars/scar_tree.tscn` | – |
 | `Cover` | – (okładka systemu) | brak odpowiednika |
 
@@ -186,6 +189,8 @@ Wycofane całkowicie (bez scen): `BetOption`, `StakeStepper`, `OddsTable`, `Demo
 Układ wspólny ekranów: `Control` 1920×1080, `rama` = 4 `ColorRect` `ink` (alarm → `alarm`), prawy panel `MarginContainer` x=1548 szerokość 372; górny pasek ekranów pełnych 96 px.
 
 ## 7. Animacje: taśmy → `SpriteFrames`
+
+> **v3 (D175/D176, 09.11.2026):** taśmy są ilustracjami v3 (filtr liniowy, przezroczystość), budowane przez `tools/art/anim_v3.py` z opisów `art/anim_v3/*.json`; rozmiary klatek i liczby klatek – `art/v3/manifest_A*.json` i `05_animacje.md`. Tabela niżej to **stan pixel artu sprzed 09.11** (pliki, kadry 48×48/53×74 itd.) – zostaje jako opis nazw animacji, fps i `hit_frame`, które v3 zachowuje; kadry i nazwy plików są nieaktualne. Stare `tools/art/anim.py` – archiwum.
 
 Taśmy PNG (klatki w poziomie, skala 1) leżą w `assets/anim/<rzecz>/<id>.png`. Dla każdej rzeczy jeden `SpriteFrames` `.tres` z animacjami nazwanymi jak w systemie. Konwencja czasu: **tik = 1/fps animacji**; `SpriteFrames` ma `speed = fps`, a `duration` klatki = liczba tików (zwykle 1; dłuższe przytrzymania w egzekucji 2–4).
 
@@ -255,7 +260,8 @@ Narzędzie `tools/strips_to_spriteframes.py` czyta tabelę z `05_animacje.md` (s
 
 ```
 assets/
-  sprites/{resources,characters,victims,backgrounds,gore,rooms,counter,backroom,machine}/   PNG skala 1 (SVG zrasteryzowane)
+  sprites/{resources,characters,victims,backgrounds,gore,rooms,counter,backroom,machine}/   PNG skala 1 (pixel art sprzed D175 / UI)
+  sprites/v3/<grupa>/  ilustracje v3 (D175): scale 1 + display_scale, filter linear – wpisy w data/assets.json (pakiety art/v3/manifest_*.json scalone 09.11)
   cards/hd/            cards_art.png, cards_art_anim.png, cards_frames.png, cards_frame_holo.png, cards_fx.png, envelopes.png, envelopes_open.png, effect_icons.png, atlas.json
   anim/{executioner,confessor,machines,machine,cards}/   taśmy PNG + .tres
   ui/9p_*.png
@@ -266,4 +272,4 @@ shaders/
 art/palette.json, art/src/*.json (źródła siatek, opcjonalnie)
 ```
 
-Źródłem wszystkich plików jest ten folder dokumentacji: [`assets/`](assets/) (kopia 1:1 z systemu designu, nazwy jak w systemie). `tools/import_design_assets.py` kopiuje je do projektu i rasteryzuje SVG.
+Źródłem ilustracji v3 jest paczka `~/Downloads/borrowed-time-v3-game` (`replace/` – podmiana 1:1 po kluczu starej grafiki, `assets/<Grupa>/`; D175). Źródłem pikselowego UI i plików sprzed 09.11 był ten folder dokumentacji: [`assets/`](assets/) (kopia 1:1 z systemu designu z 28.10, nazwy jak w systemie). `tools/import_design_assets.py` kopiuje je do projektu i rasteryzuje SVG.

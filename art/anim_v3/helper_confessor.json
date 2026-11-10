@@ -1,0 +1,33 @@
+{
+ "thing": "helper_confessor",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "helper_confessor_idle",
+   "frames": [
+    {"split": "v3:assets/Animations/confessor_hd/confessor_hd_idle.png", "n": 6}
+   ],
+   "source": "assets/Animations/confessor_hd/confessor_hd_idle.png",
+   "gore": "none"
+  },
+  {"id": "helper_confessor_spare",
+   "frames": [
+    {"split": "v3:assets/Animations/confessor_hd/confessor_hd_spare.png", "n": 6}
+   ],
+   "source": "assets/Animations/confessor_hd/confessor_hd_spare.png",
+   "gore": "none"
+  },
+  {"id": "helper_confessor_walk",
+   "frames": [
+    {"split": "v3:assets/Animations/helper_confessor/helper_confessor_walk.png", "n": 2}
+   ],
+   "source": "assets/Animations/helper_confessor/helper_confessor_walk.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "idle", "strip": "helper_confessor_idle", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 2, 3, 2, 2, 2], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "spare", "strip": "helper_confessor_spare", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 3, 3, 4, 3, 3], "fps": 12, "loop": false, "hit_frame": 3},
+  {"name": "walk", "strip": "helper_confessor_walk", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

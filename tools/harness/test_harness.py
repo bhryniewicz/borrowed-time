@@ -1,4 +1,5 @@
-"""Test regresyjny harnessu (Q-021): czy części `gd`, `grafika`, `dane` nadal wykrywają złamania zasad.
+"""Test regresyjny harnessu (Q-021): czy części `gd`, `grafika`, `dane` nadal wykrywają złamania zasad
+(i czy `grafika` przepuszcza ilustracje v3, a dalej pilnuje UI pixel art).
 
 Każdy przypadek buduje minimalny projekt w katalogu tymczasowym, uruchamia prawdziwy skrypt harnessu
 z HARNESS_ROOT=<tmp> (common.py) i sprawdza konkretny komunikat – repo zostaje nietknięte.
@@ -94,6 +95,26 @@ def case_art(root: Path) -> str:
     return ""
 
 
+def case_art_v3(root: Path) -> str:
+    """Wygląd v3: ilustracje (assets/sprites/v3/**, wpis z filter linear / source "v3:") bez 17 tokenów i alfy."""
+    for p in ("docs/grafika/tokens.json", "art/palette.json", "scripts/autoload/pal.gd"):
+        _copy(root, p)
+    _png(root / "assets/sprites/v3/ilustracja.png", OFF_PALETTE)
+    _png(root / "assets/sprites/x/nakladka.png", OFF_PALETTE)
+    _png(root / "assets/sprites/ui/ramka.png", OFF_PALETTE)
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    (root / "data/assets.json").write_text(
+        '{"assets": [{"id": "n", "file": "assets/sprites/x/nakladka.png", "source": "v3: test"}]}\n',
+        encoding="utf-8")
+    code, out = _run("check_art.py", root, [])
+    errs = _errors(out)
+    if any("ilustracja.png" in e or "nakladka.png" in e for e in errs):
+        return f"ilustracja v3 nie powinna mieć błędów palety: {errs}"
+    if code == 0 or not any("assets/sprites/ui/ramka.png" in e and "spoza 17 tokenów" in e for e in errs):
+        return f"oczekiwano błędu palety w ui/ramka.png (pixel art), wynik (kod {code}): {errs}"
+    return ""
+
+
 def case_data(root: Path) -> str:
     (root / "data").mkdir(parents=True, exist_ok=True)
     (root / "data/ok.json").write_text('{"a": 1}\n', encoding="utf-8")
@@ -111,6 +132,7 @@ def run() -> Report:
     rep = Report("selftest")
     cases = [(d, (lambda r, p=p, b=b, e=e: case_gd(r, p, b, e))) for d, p, b, e in GD_CASES]
     cases += [("PNG z kolorem spoza palety → grafika błąd", case_art),
+              ("ilustracja v3 spoza palety → OK, UI pixel art dalej błąd", case_art_v3),
               ("zły JSON w data/ → dane błąd", case_data)]
     for desc, fn in cases:
         with tempfile.TemporaryDirectory(prefix="bt_harness_") as tmp:

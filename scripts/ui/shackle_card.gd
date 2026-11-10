@@ -1,5 +1,7 @@
-# ShackleCard (M9, L4; wzór Karty Losu, kamień §8: „ramka `blood`”): karta Kajdan 240×344 = `shackle_card_frame`
-# 120×172 ×2. Okno ilustracji 216×144 (12, 12): ikona Kajdan ×4 (Ostatnie 24×24 ×4). Pod oknem: nazwa (hd-label
+# ShackleCard (M9, L4; wzór Karty Losu, kamień §8: „ramka `blood`”): karta Kajdan 240×344 – v3: płaska karta
+# (`void-2`, krawędź 4 px `blood`, Ostatnie `alarm`, twardy cień 6 px `ink`; zamiast bitmapy `shackle_card_frame`).
+# Okno ilustracji 216×144 (12, 12): kafel v3 Kajdan 144×144 na środku (`icon_shackle_<id>` / `icon_final_<id>`,
+# filtr liniowy). Pod oknem: nazwa (hd-label
 # `bone`, wielkie), plakietka tagu (krawędź w kolorze tagu) + `YOUR STYLE` / `ANY STYLE`, efekt liczbami
 # (Pixelify 22 `bone-shade`, F9 – demon nie kłamie w liczbach), stopka `BREAK · 12 YEARS` (Ostatnie: `CANNOT BE
 # BROKEN`), plakietka `YOUR STYLE` / `ANY STYLE` u góry okna ilustracji.
@@ -13,7 +15,8 @@ const ART_AT := Vector2(12, 12)
 const ART := Vector2(216, 144)
 const TEXT_AT := Vector2(16, 168)
 const TEXT_W := 208
-const ART_ICON_SCALE := 6  # ikona 16×16 ×6 = 96 px w oknie ilustracji (Ostatnie 24×24 ×4 = 96)
+const BORDER := 4
+const SHADOW := 6
 
 var data: Dictionary = {}
 var break_price := 0
@@ -27,7 +30,6 @@ var _seal: Control
 func _init(d: Dictionary = {}, price := 0) -> void:
 	data = d
 	break_price = price
-	texture = UiAssets.texture(&"shackle_card_frame", Vector2i(120, 172))
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode = TextureRect.STRETCH_SCALE
 	custom_minimum_size = CARD
@@ -68,8 +70,10 @@ func _build() -> void:
 		remove_child(c)
 		c.queue_free()
 	var final := bool(data.get("is_final", false))
-	var ic := UiAssets.sprite(ShackleBits.icon_id(data), ShackleBits.CARD_ICON_SCALE if final else ART_ICON_SCALE)
-	ic.position = Vector2(floorf(ART_AT.x + (ART.x - ic.size.x) * 0.5), ART_AT.y + (12 if final else 20))
+	_frame(Pal.ALARM if final else Pal.BLOOD)
+	var px := float(ShackleBits.CARD_PX)
+	var ic := UiAssets.boxed(ShackleBits.icon_id(data), Vector2(px, px))
+	ic.position = Vector2(floorf(ART_AT.x + (ART.x - px) * 0.5), ART_AT.y)
 	add_child(ic)
 	var t := UiBits.vbox(10)
 	t.position = TEXT_AT
@@ -127,6 +131,25 @@ func _build() -> void:
 
 
 ## Stopka: `BREAK · 12 YEARS` (Zerwanie na Ladzie), Ostatnie – `CANNOT BE BROKEN`; bez ceny – `UNTIL DEATH`.
+## Karta v3: cień `ink` (osobny prostokąt – StyleBoxFlat rozmywa cień), tło `void-2` z krawędzią w kolorze `c`.
+func _frame(c: Color) -> void:
+	var sh := ColorRect.new()
+	sh.color = Pal.INK
+	sh.position = Vector2(SHADOW, SHADOW)
+	sh.size = CARD
+	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sh)
+	var p := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Pal.VOID_2
+	sb.set_border_width_all(BORDER)
+	sb.border_color = c
+	p.add_theme_stylebox_override(&"panel", sb)
+	p.size = CARD
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(p)
+
+
 func foot_text() -> String:
 	if bool(data.get("is_final", false)):
 		return tr("UI_SHACKLE_UNBREAKABLE")

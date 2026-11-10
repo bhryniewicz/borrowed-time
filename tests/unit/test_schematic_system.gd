@@ -368,3 +368,19 @@ func test_snapshot_schematics() -> void:
 	assert_eq(s["offer"], {})
 	assert_almost_eq(float(s["next_offer_s"]), _b("schematics.offer_first_s"), 0.06)
 	assert_eq(JSON.parse_string(JSON.stringify(s)), JSON.parse_string(JSON.stringify(s)), "typy JSON")
+
+
+# v3: oferta pelnoekranowa z paskiem czasu – left_s i ttl_s w snapshot.
+func test_offer_snapshot_has_ttl() -> void:
+	Run.tutorial.skip_all()
+	Run.demon.clear()
+	_sch().make_offer()
+	assert_true(_sch().has_offer())
+	var o: Dictionary = Run.snapshot()["schematics"]["offer"]
+	var ttl := float(DB.balance.get_value("schematics.offer_ttl_s", 0.0))
+	assert_eq(float(o["ttl_s"]), ttl)
+	assert_almost_eq(float(o["left_s"]), ttl, 0.06)
+	GameAPI.advance(DB.balance.s_to_ticks(5.0))
+	o = Run.snapshot()["schematics"]["offer"]
+	assert_almost_eq(float(o["left_s"]), ttl - 5.0, 0.06, "pasek maleje, ttl stale")
+	assert_eq(float(o["ttl_s"]), ttl)

@@ -1,0 +1,28 @@
+# Uwaga autora 09.11.2026: „wyrównanie balansów – przynajmniej po M5”. Przegląd systemów M1–M6 (Klepsydra, Maszyny, Zsyp,
+# Krew/Dusze, Lada, Schematy/Złom, Chór/pomocnicy) w PEŁNEJ grze (bez izolacji – tak gra autor), życie 1–3.
+# Dominacja (styl/rodzina > 60%, wybór > 80%), martwe (< 5%), zastoje (waluta leży, Maszyny stoją), nieskończone życie.
+nazwa: przeglad-m5
+hipoteza: "Systemy do M5 nie mają dominującego stylu ani rodziny, martwych Maszyn i zastojów w życiach 1–3"
+kryterium: "max_style_share ≤ 0,60 (życie), family_share ≤ 0,60 u botów mieszanych, idle_share ≤ 0,50, waluta niewydana ≤ 0,50, okno 180 s < 0"
+typ: macierz
+nadpisania_stale: {envelopes.open_sealed: false}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, proba, automation, hazardzista, ostrozny]
+meta: { profil: [nowe, konto-srednie] }
+krag: 0
+tryb: szybki
+seedy: [31000, 32000, 33000, 34000, 35000, 36000]
+zycia_na_sesje: 3
+grupuj_po_zyciu: true
+max_ticks: 96000
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0} }
+metryki: [life_length_s, blood_share, loot_per_min, family_share, machines_built_by_def, idle_share, chute_full_share, victim_wait_s_mean,
+          wrong_currency_share, streak_max, streak_cap_share, kill_bonus_capped, time_bought_share, blood_unspent_share, souls_unspent_share,
+          counter_spend_by_item, tier2_bought, tier3_bought, tier2_first_at_s, tier2_before_720_no_offer, scrap_wait_share,
+          crystal_to_schematic_ratio, crystals_unused_share, offer_pick_rate, schematics_bought_by_id, survivor_choice_share, choir_souls_share,
+          helpers_max, automation_share, upkeep_blood, sand_net_rate_180s_active, years_peak, scars_per_life, actions_rejected]
+wiersze: [life_length_s, blood_share, idle_share, blood_unspent_share, souls_unspent_share, time_bought_share, tier2_bought, scrap_wait_share]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: NIESKOŃCZONE ŻYCIE (180 s BEZ PAUZ), metryka: sand_net_rate_180s_active, zakres: [-5, -0.001], wymagana: false}
+cele: [life_length_s]

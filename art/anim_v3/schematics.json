@@ -1,0 +1,33 @@
+{
+ "thing": "schematics",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "schematics_ink_blot",
+   "frames": [
+    {"split": "v3:assets/Animations/schematics/schematics_ink_blot.png", "n": 6}
+   ],
+   "source": "assets/Animations/schematics/schematics_ink_blot.png",
+   "gore": "none"
+  },
+  {"id": "schematics_parchment_burn",
+   "frames": [
+    {"split": "v3:assets/Animations/schematics/schematics_parchment_burn.png", "n": 8}
+   ],
+   "source": "assets/Animations/schematics/schematics_parchment_burn.png",
+   "gore": "none"
+  },
+  {"id": "schematics_seal_stamp",
+   "frames": [
+    {"split": "v3:assets/Animations/schematics/schematics_seal_stamp.png", "n": 3}
+   ],
+   "source": "assets/Animations/schematics/schematics_seal_stamp.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "ink_blot", "strip": "schematics_ink_blot", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 2], "fps": 12, "loop": false, "hit_frame": null},
+  {"name": "parchment_burn", "strip": "schematics_parchment_burn", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [2, 1, 1, 1, 1, 1, 1, 4], "fps": 8, "loop": false, "hit_frame": 7},
+  {"name": "seal_stamp", "strip": "schematics_seal_stamp", "frames": [0, 1, 2], "durations": [1, 2, 4], "fps": 12, "loop": false, "hit_frame": 2}
+ ]
+}

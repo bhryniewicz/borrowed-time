@@ -5,7 +5,12 @@
 # odsłonięcia). Oferta Drobnego Druku – `EnvelopeSystem.make_fine_print_offer()` zamiast czekania 5:00.
 # Użycie: godot --path . res://tests/scenes/m8_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 40 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
-# Stany: red (stół po rozerwaniu, karty zakryte), reveal (REVEAL ALL: rz. 4, 7 holo, zła rz. 6), ash (Popielata –
+# v3 (E2, D179): kupiona Koperta leży zamknięta (`envelopes.open_sealed` = true) – stany z kartami najpierw wołają
+# `tear_envelope`; `closed` – zamknięta Koperta „CLICK TO TEAR IT OPEN”.
+# catalog – wszystkie Karty Losu (26 nowych ilustracji E2b w ramce `bone`).
+# Stany: closed (Czerwona zamknięta), closed_black (Czarna zamknięta – taśma oka), keys (SPACE / ESC – wynik na
+# stdout `PROBE_KEYS`), red (stół po rozerwaniu, karty
+# zakryte), reveal (REVEAL ALL: rz. 4, 7 holo, zła rz. 6), ash (Popielata –
 # wybór, dwie spalone, klauzula), black (Czarna – 1 karta rz. 7), fine (Drobny Druk – dobra odkryta, zła z
 # pieczęciami), signed (po SIGN – pieczęcie pękają, zła odsłonięta), hand_full (pełna Ręka – wybór do spalenia),
 # cards (siatka FateCard rz. 1–7 / złe / rewersy), cellar (Ręka otwarta, FINE PRINT, ENVELOPES, żetony z ładunkami
@@ -13,6 +18,10 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
+const NEW_26: Array[String] = ["alms", "bled_dry", "blood_drops", "blood_tide", "censer_smoke", "choked_censers",
+	"clogged_chute", "cracked_glass", "crimson_vow", "crystal_hoard", "damp_wicks", "dry_chute", "gentle_hands",
+	"held_breath", "leaking_glass", "locked_blades", "nicked_blade", "pale_sinners", "rust", "seized_gears",
+	"shaking_hands", "soul_tide", "steady_candles", "stolen_evening", "stray_soul", "wax"]
 
 var _state := "red"
 
@@ -51,10 +60,29 @@ func _setup() -> void:
 	match _state:
 		"cards":
 			_cards()
+		"catalog":
+			_catalog()
 		"cellar":
 			await _cellar()
 		"cellar_fx":
 			await _cellar_fx()
+		"closed":
+			_buy("red", ["hot_streak", "the_key", "torn_down"], {}, false)
+		"closed_black":
+			_buy("black", ["stolen_evening"], {}, false)
+		"keys":  # klawisze ekranu: SPACE rozrywa, SPACE odsłania wszystko, ESC – menu pauzy (bez porzucenia sesji)
+			_buy("red", ["hot_streak", "the_key", "torn_down"], {}, false)
+			await _wait(0.6)
+			_key(KEY_SPACE)
+			await _wait(0.6)
+			print("PROBE_KEYS after space 1: ", Run.envelopes.session.get("state", ""))
+			_key(KEY_SPACE)
+			await _wait(2.4)
+			print("PROBE_KEYS after space 2: ", Run.envelopes.session.get("state", ""))
+			_key(KEY_ESCAPE)
+			await _wait(0.4)
+			print("PROBE_KEYS after esc: menu_open=", GameAPI.menu_open, " session=",
+				Run.envelopes.session.get("state", ""))
 		"red":
 			_buy("red", ["hot_streak", "the_key", "torn_down"])
 		"reveal":
@@ -91,8 +119,9 @@ func _setup() -> void:
 	_check_braces()
 
 
-## Zakup (akcja gracza) i podmiana wylosowanych kart sesji na wybrane – przed odsłonięciem.
-func _buy(env: String, ids: Array, clauses := {}) -> void:
+## Zakup (akcja gracza) i podmiana wylosowanych kart sesji na wybrane – przed odsłonięciem; `tear` – potem
+## rozerwanie (`tear_envelope`, stan `closed` → `reveal`; karty wylosowane już przy zakupie).
+func _buy(env: String, ids: Array, clauses := {}, tear := true) -> void:
 	_d("buy_envelope", {"envelope": env})
 	var es := Run.envelopes
 	var cards: Array = es.session.get("cards", [])
@@ -101,6 +130,8 @@ func _buy(env: String, ids: Array, clauses := {}) -> void:
 		if clauses.has(i):
 			w["clause"] = StringName(clauses[i])
 		cards[i] = w
+	if tear and str(es.session.get("state", "")) == "closed":
+		_d("tear_envelope")
 
 
 func _force_offer(ids: Array, seals: int) -> void:
@@ -135,9 +166,9 @@ func _cellar() -> void:
 	Run.envelopes.make_fine_print_offer()
 	await _wait(0.3)
 	_d("open_hand")
-	var panel := _find(get_tree().root, "RightPanel")
+	var panel := _find(get_tree().root, "SidePanel")  # v3 J4: lista ENVELOPES w prawym panelu
 	if panel != null:
-		panel.call(&"select_tab", &"envelopes")
+		panel.call(&"open_category", &"envelopes")
 
 
 ## Piwnica bez okna Ręki: zatrzymana Maszyna (`STALLED`), przyzwanie w kolejce Zsypu (`SUMMONED`), żetony.
@@ -155,9 +186,9 @@ func _cellar_fx() -> void:
 	_d("reveal_all")
 	_d("take_envelope")
 	_d("play_card", {"index": 0})
-	var panel := _find(get_tree().root, "RightPanel")
+	var panel := _find(get_tree().root, "SidePanel")  # v3 J4: lista ENVELOPES w prawym panelu
 	if panel != null:
-		panel.call(&"select_tab", &"envelopes")
+		panel.call(&"open_category", &"envelopes")
 
 
 ## Siatka FateCard: rz. 1–7, złe 1–6 (ramki), rewers, 1–3 pieczęcie, wybrana, spalona, karta bez ilustracji (D107).
@@ -180,6 +211,38 @@ func _cards() -> void:
 	_card_at(layer, Vector2(24 + 4 * 270, 740), _json("tithe")).set_state(true, false)
 	_card_at(layer, Vector2(24 + 5 * 270, 740), _json("garnet")).set_state(false, true)
 	_card_at(layer, Vector2(24 + 6 * 270, 740), _json("crimson_vow"))
+
+
+## Katalog: wszystkie Karty Losu odkryte, ×0,48 (siatka 15 kolumn) – najpierw 26 ilustracji E2b (ramka `bone`),
+## potem reszta. Z `--blood=reduced` – warianty `_reduced` ilustracji.
+func _catalog() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	var bg := ColorRect.new()
+	bg.color = Pal.VOID_2
+	bg.size = Vector2(1920, 1080)
+	layer.add_child(bg)
+	var ids: Array[String] = NEW_26.duplicate()
+	var rest: Array[String] = []
+	for d: Resource in DB.all(&"fate_cards"):
+		var id := str(d.get(&"id"))
+		if not ids.has(id):
+			rest.append(id)
+	rest.sort()
+	ids.append_array(rest)
+	var k := 0.48
+	for i in ids.size():
+		var at := Vector2(12 + (i % 15) * 127, 8 + (i / 15) * 176)
+		if i < NEW_26.size():
+			var mark := ColorRect.new()
+			mark.color = Pal.BONE
+			mark.position = at - Vector2(3, 3)
+			mark.size = CardBits.CARD * k + Vector2(6, 6)
+			layer.add_child(mark)
+		var fc := _card_at(layer, at, _json(ids[i]))
+		fc.scale = Vector2(k, k)
+	print("PROBE_CATALOG %d cards" % ids.size())
 
 
 ## Karta odkryta jak w snapshocie (FateCardDef.to_json + id, revealed).
@@ -225,6 +288,17 @@ func _scan(node: Node, bad: Array[String], n: Array) -> void:
 		print("PROBE_TOOLTIP %s" % (node as FateCard).tooltip_text.replace("\n", " | "))
 	for c in node.get_children():
 		_scan(c, bad, n)
+
+
+func _key(code: Key) -> void:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = true
+	Input.parse_input_event(e)
+	var u := e.duplicate() as InputEventKey
+	u.pressed = false
+	Input.parse_input_event(u)
 
 
 func _wait(s: float) -> void:

@@ -61,7 +61,7 @@ func refresh() -> void:
 func _level_row(icon: StringName, text: String, right: Control) -> HBoxContainer:
 	var row := UiBits.hbox(8)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_child(UiBits.icon(icon, 2))
+	row.add_child(UiAssets.sprite(icon, 2))  # v3 (G5): ikony Ciężaru/Naznaczonego v3 w 32 px
 	var l := UiBits.label(text)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(l)

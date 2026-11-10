@@ -174,13 +174,27 @@ func hand_over() -> Array:
 	return out
 
 
-## M8 (Q-151): {offer: {type, left_s, ttl_s} | {}, mood, comments} – snapshot run.demon.
+## v3 (autor 09.11.2026): faza demona (wyglad 1–3) wg etapu Niepokoju – demon.phase_by_stage[etap 0–4];
+## Prog osiagniety (Scena nalezna/trwa/za nami albo wygrana) -> demon.phase_threshold. Tylko odczyt dla UI.
+func phase() -> int:
+	var ys := Run.years_sys
+	var stage := ys.unrest_stage if ys != null else 0
+	var table: Array = DB.balance.get_value("demon.phase_by_stage", [])
+	var out := 1
+	if not table.is_empty():
+		out = int(table[clampi(stage, 0, table.size() - 1)])
+	if ys != null and (ys.scene_state > 0 or ys.won):
+		out = maxi(out, int(DB.balance.get_value("demon.phase_threshold", out)))
+	return out
+
+
+## M8 (Q-151): {offer: {type, left_s, ttl_s} | {}, mood, comments, phase} – snapshot run.demon.
 func state_json() -> Dictionary:
 	var offer := {}
 	if not current.is_empty() and current["kind"] == KIND_OFFER:
 		offer = {"type": String(offer_type(current)), "left_s": DB.balance.ticks_to_s(int(current["left_ticks"])),
 			"ttl_s": DB.balance.ticks_to_s(int(current["ttl_ticks"]))}
-	return {"offer": offer, "mood": String(mood()), "comments": comments}
+	return {"offer": offer, "mood": String(mood()), "comments": comments, "phase": phase()}
 
 
 ## Biezacy dymek w typach JSON (snapshot, UI).

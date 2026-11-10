@@ -1,36 +1,71 @@
-# Ekran Drzewa Blizn (M3 §8, makieta ScreenScarTree v2 – system designu D56; 03_ekrany §13, ekrany/scar_tree.md).
-# Mapa świata 720×700 ×3 = 2160×2100 do przeciągania (mysz, strzałki, C, klik w minimapę); tło `scar_tree_bg`,
-# rany `ScarLine` w jednym obrazie odświeżanym przy zmianie stanu (ryzyko M3 §14), kształty węzłów z atlasu
-# `scar_tree_node_shapes` (wiersz = węzeł, kolumna = stan), ikony ×2 przygaszone (jedyny wyjątek alfy), pigułki ceny,
-# nazwy Paktów. Tooltip PerkTooltip, okno resetu KEEP / RESET ALL. Wyrycie: Animator `scar_tree_carve` (10 skoków
-# ScarLine.progress + ostrze na końcu rany), na hit `carve_flash_<kształt><r>`; reset: `seam_burst` (`_reduced`).
+# Ekran Drzewa Blizn – v3 1:1 (pakiet E8, 09.11.2026; wzorzec ScreenScarTree v3 z systemu designu, flow 10 /
+# full/scartree; wcześniej M3 §8, D56, 03_ekrany §13, ekrany/scar_tree.md).
+# Świat 720×700 ×3 = 2160×2100 px do przeciągania (mysz, strzałki, C, klik w minimapę), korzeń na ekranie (961, 724)
+# jak na wzorcu. Warstwy świata: tło skóry v3 `scar_tree_bg` (emblematy gałęzi, ciemny pierścień), pierścienie
+# przerywane i podziałka, rany (wyryta: obrys `ink` 20, szwy ink 32×7 + kolor gałęzi 27×3 co 28 px, `scab` 12,
+# `blood` 6, blik `alarm` 2 – krew ograniczona: rdzeń `scab`, bez bliku; otwarta: ink 7 + `flesh-dark` 3 + szwy 14;
+# zablokowana: kreska `panel` 6/12), lekko falujące jak filtr `#ink` wzorca. Węzły rysowane gładko (kształt
+# koło / ośmiokąt / romb, cień 8 px, pierścień stanu, wewnętrzny pierścień koloru gałęzi, blik `alarm` z lewej-góry),
+# ikona v3 przycięta shaderem `node_mask` i przygaszona jak filtry dimO/dimL/dimP wzorca. Nad światem winieta
+# ekranu, potem pigułki ceny i nazwy Paktów. Tooltip PerkTooltip, okno resetu KEEP / RESET ALL.
+# Wyrycie (G3: taśmy v3 to animacje kafla, nie ostrza – grane na węźle): rana rośnie w krokach klatek
+# `scar_tree_carve`, a jasna ikona węzła odsłania się alfą tych klatek; potem błysk `carve_flash_<kształt><r>`
+# (rozbielenie ikony w rytmie taśmy). Reset: `seam_burst` (`_reduced`) na kaflu korzenia + zalanie krwią ikon
+# perków, które były wyryte (krew ograniczona: `flesh-dark`). „Ogranicz ruch” – od razu stan końcowy.
 # Stan tylko ze snapshotu `scar_tree` i akcji (`buy_perk`, `reset_tree`, `close_scar_tree`) – UI nic nie liczy.
 class_name ScarTreeScreen
 extends Control
 
+## Płótno rysowane przez ekran (rany, węzły, minimapa) – `_draw` woła `paint(self)`.
+class Painter:
+	extends Control
+	var paint: Callable
+
+	func _init(fn: Callable) -> void:
+		paint = fn
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		paint.call(self)
+
+
 const K := 3
 const WORLD := Vector2i(720, 700)
 const CENTER := Vector2(360, 350)
-const VIEW := Rect2(4, 4, 1912, 1072)
+const VIEW := Rect2(0, 0, 1920, 1080)
 const TOP_H := 104
 const PAN_STEP := 72
 const DRAG_PX := 6.0
 const EDGE_MARGIN := 90.0
 const PAN_TOP := 194.0
-const HOME_Y := 720.0
-const CELL := 56
-const CELL_C := 27
+const HOME := Vector2(961, 724)  # korzeń na ekranie (wzorzec v3)
 const SHAPES_META := "res://assets/sprites/scar_tree/node_shapes.json"
-const STATE_COL := {&"owned": 0, &"open": 1, &"poor": 2, &"locked": 3}
-const OPACITY := {&"owned": 1.0, &"open": 0.6, &"poor": 0.6, &"locked": 0.28}
-const OPACITY_PACT_LOCKED := 0.5
 const BRANCH_ORDER: Array[StringName] = [&"hourglass", &"machines", &"draftsman", &"victims", &"helpers", &"gamble"]
 const BEND_LINEAR := 0.18
 const BEND_JUNCTION := 0.16
 const BEND_PACT := 0.2
-const BURST_EVERY := 24  # co ile punktów rany pęka szew przy resecie
 const TIP_W := 520
 const MINI_DIV := 3
+const NODE_MASK := preload("res://shaders/node_mask.gdshader")
+const MASK_SHAPE := {"disc": 0, "oct": 1, "diamond": 2}
+## Wzorzec v3 (px ekranu): promień zewnętrzny węzła wg rodzaju (koło – promień, ośmiokąt – apotema, romb – pół
+## przekątnej); pierścień stanu R−4, pierścień gałęzi R−9, czarny R−13, ikona przycięta do R−14.
+const R_KIND := {"minor": 43.0, "root": 49.0, "notable": 49.0, "junction": 58.0, "pact": 64.0, "capstone": 55.0}
+const ICON_K := {"disc": 2.32, "oct": 2.32, "diamond": 2.6}  # bok kafla ikony / promień przycięcia (slice)
+const SHADOW := Vector2(8, 8)
+## Przygaszenie ikon (filtry SVG wzorca): [nasycenie, mnożnik RGB].
+const DIM_OPEN := [1.0, Vector3(0.62, 0.58, 0.6)]
+const DIM_LOCKED := [0.1, Vector3(0.4, 0.4, 0.45)]
+const DIM_PACT := [0.5, Vector3(0.5, 0.4, 0.42)]
+## Krzywe efektów na węźle (wartość na klatkę taśmy Animatora): błysk po wyryciu i zalanie przy resecie.
+const FLASH_VALS := [0.0, 0.8, 0.45, 0.0]
+const BURST_VALS := [0.3, 0.65, 0.9, 0.2]
+const WOBBLE := 1.5  # falowanie ran (filtr `#ink` wzorca, skala 6 → ±3 px)
+## Winieta ekranu (`.vig` wzorca): elipsa 70 % × 72 % w (50 %, 58 %), od 45 % do krycia .72.
+const VIG_R := Vector2(1344, 778)
+const VIG_C := Vector2(960, 626)
+const VIG_ALPHA := 0.72
+const VIG_FROM := 0.45
 
 var _meta: Dictionary = {}
 var _tree: Dictionary = {}
@@ -42,31 +77,26 @@ var _home := Vector2.ZERO
 var _hover := ""
 var _drag: Dictionary = {}
 var _moved := false
-var _anim: Dictionary = {}  # {id, frame, t, sf}
-var _bursts: Array[Dictionary] = []
+var _anim: Dictionary = {}  # wyrycie: {id, frame, t, sf, anim}
+var _seq: Dictionary = {}  # efekt na ikonach: {param, ids, t, durs, vals}
 
 var _view: Control
 var _world: Control
-var _lines_img: Image
-var _lines_tex: ImageTexture
-var _lines_rect: TextureRect
-var _node_rects: Dictionary = {}
-var _icons: Dictionary = {}
-var _labels: Control
-var _glow: TextureRect
-var _brackets: Control
-var _flash: TextureRect
-var _flash_anim: UiAnim
-var _blade: TextureRect
-var _fx: Control
+var _deco: Painter
+var _ink: Painter
+var _base: Painter
+var _icons_layer: Control
+var _tops: Painter
+var _over: Control
+var _icons: Dictionary = {}  # id → TextureRect
+var _carve_icon: TextureRect
+var _burst: TextureRect
+var _frame_cache: Dictionary = {}  # klatki taśm jako osobne tekstury
 var _tip: PerkTooltip
 var _count: Label
 var _scars: Label
 var _reset_btn: Button
-var _mini_img: Image
-var _mini_tex: ImageTexture
-var _mini_rect: TextureRect
-var _mini_view: Panel
+var _mini: Painter
 var _modal: Control
 var _speech: Control
 
@@ -91,13 +121,13 @@ func _ready() -> void:
 	_tip = PerkTooltip.new()
 	_tip.visible = false
 	add_child(_tip)
-	_home = _snap(Vector2(VIEW.size.x / 2.0 - CENTER.x * K, HOME_Y - CENTER.y * K))
+	_home = HOME - CENTER * K
 	_set_pan(_home)
 	EventBus.perk_carved.connect(_on_perk_carved)
 	EventBus.tree_reset.connect(_on_tree_reset)
 	EventBus.scars_changed.connect(func(_p: Dictionary) -> void: refresh())
 	EventBus.tutorial_shown.connect(_on_tutorial)
-	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _render_lines())
+	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _redraw())
 	refresh()
 
 
@@ -131,9 +161,9 @@ func refresh() -> void:
 			"branch": StringName(str(n.get("branch", ""))), "state": &"owned" if st == "carved" else StringName(st),
 			"data": n}
 	_build_lines()
-	_render_lines()
 	_sync_nodes()
 	_sync_top()
+	_redraw()
 	if _hover != "":
 		_show_tip(_hover)
 
@@ -184,7 +214,12 @@ func _shown_state(id: String) -> StringName:
 	return _nodes[id]["state"]
 
 
-# --- rany ----------------------------------------------------------------------------------------------------------
+## Promień zewnętrzny węzła w px ekranu (wzorzec v3).
+func _rad(n: Dictionary) -> float:
+	return float(R_KIND.get(str(n["kind"]), 43.0))
+
+
+# --- rany (geometria) ------------------------------------------------------------------------------------------------
 
 func _build_lines() -> void:
 	_lines.clear()
@@ -222,8 +257,8 @@ func _build_lines() -> void:
 					bend = BEND_JUNCTION if d > 0.0 else -BEND_JUNCTION
 				elif br == &"pact":
 					bend = -BEND_PACT if d > 30.0 else (BEND_PACT if d < -30.0 else 0.0)
-			var pts := ScarLine.trim(ScarLine.bez(a["pos"], b["pos"], bend), a["r"] + 2, b["r"] + 2)
-			_add_line(pts, _edge_state(rid, id), col, id)
+			# v3: rana od środka do środka (węzły ją przykrywają), jak na wzorcu
+			_add_line(ScarLine.bez(a["pos"], b["pos"], bend), _edge_state(rid, id), col, id)
 	_build_arcs(pacts, cap)
 
 
@@ -252,12 +287,10 @@ func _build_arcs(pacts: Array[String], cap: String) -> void:
 			if absf(span) > 90.0:
 				continue
 			var rad: float = (_nodes[pid]["pos"] - CENTER).length()
-			var pts := ScarLine.trim(ScarLine.arc(CENTER, rad, a0, a0 + span), _nodes[pid]["r"] + 6,
-				_nodes[cap]["r"] + 6)
 			var sb: StringName = _nodes[cap]["state"]
 			var st := ScarLine.OWNED if _owned(pid) and sb == &"owned" else (
 				ScarLine.OPEN if _owned(pid) else ScarLine.LOCKED)
-			_add_line(pts, st, Pal.ALARM, cap)
+			_add_line(ScarLine.arc(CENTER, rad, a0, a0 + span), st, Pal.ALARM, cap)
 	var sorted := pacts.duplicate()
 	sorted.sort_custom(func(x: String, y: String) -> bool:
 		return wrapf(_angle(_nodes[x]["pos"]), 0.0, 360.0) < wrapf(_angle(_nodes[y]["pos"]), 0.0, 360.0))
@@ -271,10 +304,9 @@ func _build_arcs(pacts: Array[String], cap: String) -> void:
 		if cap != "" and wrapf(cap_a - a0, 0.0, 360.0) < span:
 			continue
 		var rad: float = ((_nodes[x]["pos"] - CENTER).length() + (_nodes[y]["pos"] - CENTER).length()) * 0.5
-		var pts := ScarLine.trim(ScarLine.arc(CENTER, rad, a0, a0 + span), _nodes[x]["r"] + 6, _nodes[y]["r"] + 6)
 		var st := ScarLine.OWNED if _owned(x) and _owned(y) else (
 			ScarLine.OPEN if _owned(x) or _owned(y) else ScarLine.LOCKED)
-		_add_line(pts, st, Pal.ALARM, "")
+		_add_line(ScarLine.arc(CENTER, rad, a0, a0 + span), st, Pal.ALARM, "")
 
 
 func _add_line(pts: PackedVector2Array, st: StringName, col: Color, dst: String) -> void:
@@ -282,25 +314,349 @@ func _add_line(pts: PackedVector2Array, st: StringName, col: Color, dst: String)
 	_line_dst.append(dst)
 
 
-func _render_lines() -> void:
-	if _lines_img == null:
-		return
-	_lines_img.fill(Color(0, 0, 0, 0))
+func _redraw() -> void:
+	for p: Painter in [_deco, _ink, _base, _tops, _mini]:
+		if p != null:
+			p.queue_redraw()
+
+
+# --- rysowanie: tło, rany ------------------------------------------------------------------------------------------
+
+## Pierścienie przerywane wokół korzenia (`seam` 3, 14/22), dwa pełne obręcze i podziałka co 6° (co 30° grubsza).
+func _paint_deco(ci: CanvasItem) -> void:
+	var c := CENTER * K
+	for r: float in [198.0, 330.0, 462.0, 528.0, 594.0]:
+		_dash_poly(ci, _circle(c, r, 360), Pal.WALL_SEAM, 3.0, 14.0, 22.0, 0.0)
+	for r: float in [894.0, 912.0]:
+		ci.draw_arc(c, r, 0.0, TAU, 360, Pal.WALL_SEAM, 3.0, true)
+	for k in 60:
+		var a := deg_to_rad(k * 6.0)
+		var dir := Vector2(cos(a), sin(a))
+		if k % 5 == 0:
+			ci.draw_line(c + dir * 918.0, c + dir * 939.0, Pal.PANEL, 5.0, true)
+		else:
+			ci.draw_line(c + dir * 913.0, c + dir * 922.0, Pal.WALL_SEAM, 3.0, true)
+
+
+## Rany: poświata najechanego węzła, zablokowane, otwarte, wyryte (kolejność warstw wzorca).
+func _paint_ink(ci: CanvasItem) -> void:
+	if _hover != "" and _nodes.has(_hover):
+		var n: Dictionary = _nodes[_hover]
+		var p: Vector2 = n["pos"] * K
+		ci.draw_circle(p, _rad(n) + 23.0, Color(Pal.BONE, 0.07), true, -1.0, true)
+		ci.draw_circle(p, _rad(n) + 8.0, Color(Pal.BONE, 0.05), true, -1.0, true)
 	var reduced := Settings.blood_mode != &"full"
 	var anim_id := str(_anim.get("id", ""))
 	for lv: StringName in [ScarLine.LOCKED, ScarLine.OPEN, ScarLine.OWNED]:
 		for i in _lines.size():
 			var l := _lines[i]
-			if anim_id != "" and _line_dst[i] == anim_id and l.state == ScarLine.OWNED:
-				if lv == ScarLine.OPEN:
-					ScarLine.stroke(_lines_img, l.points, ScarLine.OPEN, l.color, reduced)
-				elif lv == ScarLine.OWNED:
-					l.paint(_lines_img, reduced)
-				continue
-			if l.state == lv:
-				l.paint(_lines_img, reduced)
-	_lines_tex.update(_lines_img)
-	_render_mini()
+			var carving := anim_id != "" and _line_dst[i] == anim_id and l.state == ScarLine.OWNED
+			if carving and lv == ScarLine.OPEN:
+				_stroke(ci, _screen_pts(l.points), ScarLine.OPEN, l.color, reduced)
+			elif carving and lv == ScarLine.OWNED:
+				_stroke(ci, _screen_pts(l.visible_points()), ScarLine.OWNED, l.color, reduced)
+			elif not carving and l.state == lv:
+				_stroke(ci, _screen_pts(l.visible_points()), lv, l.color, reduced)
+
+
+## Punkty świata → px ekranu świata z lekkim falowaniem (deterministycznie z położenia).
+static func _screen_pts(p: PackedVector2Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	out.resize(p.size())
+	for i in p.size():
+		var q := p[i] * K
+		out[i] = q + Vector2(sin(q.y * 0.031 + 1.7) + sin(q.x * 0.017 + q.y * 0.011),
+			sin(q.x * 0.029 + 0.6) + sin((q.x - q.y) * 0.013)) * WOBBLE
+	return out
+
+
+static func _stroke(ci: CanvasItem, p: PackedVector2Array, st: StringName, col: Color, reduced: bool) -> void:
+	if p.size() < 2:
+		return
+	if st == ScarLine.OWNED:
+		_round_line(ci, p, Pal.INK, 20.0)
+		_bars(ci, p, Pal.INK, 32.0, 7.0, 28.0, 14.0)
+		_bars(ci, p, col, 27.0, 3.0, 28.0, 14.0)
+		_round_line(ci, p, Pal.SCAB, 12.0)
+		if not reduced:
+			_round_line(ci, p, Pal.BLOOD, 6.0)
+			var hi := PackedVector2Array()
+			for q in p:
+				hi.append(q - Vector2(0, 2))
+			_dash_poly(ci, hi, Pal.ALARM, 2.0, 7.0, 19.0, 0.0)
+	elif st == ScarLine.OPEN:
+		_round_line(ci, p, Pal.INK, 7.0)
+		ci.draw_polyline(p, Pal.FLESH_DARK, 3.0, true)
+		_bars(ci, p, Pal.FLESH_DARK, 14.0, 3.0, 27.0, 1.5)
+	else:
+		_dash_poly(ci, p, Pal.PANEL, 3.0, 6.0, 12.0, 0.0)
+
+
+static func _round_line(ci: CanvasItem, p: PackedVector2Array, col: Color, w: float) -> void:
+	ci.draw_polyline(p, col, w, true)
+	ci.draw_circle(p[0], w * 0.5, col, true, -1.0, true)
+	ci.draw_circle(p[p.size() - 1], w * 0.5, col, true, -1.0, true)
+
+
+## Szwy: poprzeczne kreski długości `across`, grubości `thick`, co `period` px od `first` (dasharray wzorca).
+static func _bars(ci: CanvasItem, p: PackedVector2Array, col: Color, across: float, thick: float, period: float,
+		first: float) -> void:
+	var cum := _cumulative(p)
+	var total: float = cum[cum.size() - 1]
+	var s := first
+	while s < total:
+		var at := _at(p, cum, s)
+		var d: Vector2 = at[1]
+		var nrm := Vector2(-d.y, d.x) * across * 0.5
+		ci.draw_line(at[0] - nrm, at[0] + nrm, col, thick, true)
+		s += period
+
+
+static func _dash_poly(ci: CanvasItem, p: PackedVector2Array, col: Color, w: float, on: float, off: float,
+		start: float) -> void:
+	if p.size() < 2:
+		return
+	var cum := _cumulative(p)
+	var total: float = cum[cum.size() - 1]
+	var s := start
+	while s < total:
+		var e := minf(s + on, total)
+		var seg := PackedVector2Array()
+		seg.append(_at(p, cum, s)[0])
+		for i in p.size():
+			if cum[i] > s and cum[i] < e:
+				seg.append(p[i])
+		seg.append(_at(p, cum, e)[0])
+		ci.draw_polyline(seg, col, w, true)
+		s += on + off
+
+
+static func _cumulative(p: PackedVector2Array) -> PackedFloat32Array:
+	var cum := PackedFloat32Array()
+	cum.resize(p.size())
+	var acc := 0.0
+	for i in p.size():
+		if i > 0:
+			acc += p[i].distance_to(p[i - 1])
+		cum[i] = acc
+	return cum
+
+
+## Punkt i kierunek (jednostkowy) na łamanej w odległości `s` od początku.
+static func _at(p: PackedVector2Array, cum: PackedFloat32Array, s: float) -> Array:
+	var i := 1
+	while i < p.size() - 1 and cum[i] < s:
+		i += 1
+	var seg := cum[i] - cum[i - 1]
+	var t := 0.0 if seg <= 0.0001 else clampf((s - cum[i - 1]) / seg, 0.0, 1.0)
+	var d := (p[i] - p[i - 1])
+	return [p[i - 1].lerp(p[i], t), d / maxf(d.length(), 0.0001)]
+
+
+static func _circle(c: Vector2, r: float, n: int) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in n + 1:
+		var a := TAU * i / n
+		out.append(c + Vector2(cos(a), sin(a)) * r)
+	return out
+
+
+# --- rysowanie: węzły ------------------------------------------------------------------------------------------------
+
+## Obrys kształtu (zamknięty, gęsty – od kąta 45° zgodnie ze wskazówkami): koło – promień `r`; ośmiokąt z płaskim
+## bokiem u góry – apotema `r`; romb – pół przekątnej `r`.
+static func _ring(shape: String, c: Vector2, r: float, n := 192) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in n + 1:
+		var a := PI * 0.25 + TAU * i / n
+		var rr := r
+		if shape == "oct":
+			var step := PI * 0.25
+			rr = r / cos(a - roundf(a / step) * step)
+		elif shape == "diamond":
+			var step2 := PI * 0.5
+			var off := PI * 0.25
+			rr = (r * 0.70710678) / cos(a - off - roundf((a - off) / step2) * step2)
+		out.append(c + Vector2(cos(a), sin(a)) * rr)
+	return out
+
+
+static func _fill(ci: CanvasItem, shape: String, c: Vector2, r: float, col: Color) -> void:
+	var p := _ring(shape, c, r)
+	var poly := p.slice(0, p.size() - 1)
+	ci.draw_colored_polygon(poly, col)
+	ci.draw_polyline(p, col, 1.0, true)  # wygładzona krawędź
+
+
+## Podstawy węzłów: kolce i obwódka Paktów, cień, obrys `ink`, pierścień stanu, pierścień gałęzi, czarne wnętrze.
+func _paint_base(ci: CanvasItem) -> void:
+	for id: String in _nodes:
+		var n: Dictionary = _nodes[id]
+		var st := _shown_state(id)
+		var c: Vector2 = n["pos"] * K
+		var r := _rad(n)
+		var sh := str(n["mshape"])
+		var kind := str(n["kind"])
+		var big := kind == "pact" or kind == "capstone"
+		if big:
+			var spike := r * (1.32 if kind == "pact" else 1.27)
+			for k in 8:
+				var a := deg_to_rad(22.5 + 45.0 * k)
+				var d := Vector2(cos(a), sin(a))
+				ci.draw_line(c + d * r * 0.98, c + d * spike, Pal.INK, 7.0, true)
+				ci.draw_line(c + d * r * 0.98, c + d * spike, Pal.BLOOD if st == &"owned" else Pal.SCAB, 3.0, true)
+			var ring := _ring(sh, c, r + 8.0, 96)
+			if st == &"owned":
+				ci.draw_polyline(ring, Pal.BLOOD, 3.0, true)
+			else:
+				_dash_poly(ci, ring, Pal.WALL_SEAM, 3.0, 3.0, 4.0, 0.0)
+		_fill(ci, sh, c + SHADOW, r, Pal.INK)
+		_fill(ci, sh, c, r, Pal.INK)
+		var ring_col: Color = Pal.PANEL
+		match st:
+			&"owned":
+				ring_col = Pal.BLOOD
+			&"open":
+				ring_col = Pal.BONE
+			&"poor":
+				ring_col = Pal.FLESH_DARK
+		if big and st == &"locked":
+			ring_col = Pal.SCAB
+		_fill(ci, sh, c, r - 4.0, ring_col)
+		if st == &"owned":
+			if kind == "junction":
+				_junction_halves(ci, n, c, r - 9.0)
+			elif kind == "root":
+				_fill(ci, sh, c, r - 9.0, Pal.BLOOD)
+			elif big:
+				_fill(ci, sh, c, r - 9.0, Pal.SCAB)
+			else:
+				_fill(ci, sh, c, r - 9.0, Pal.BRANCH.get(n["branch"], Pal.BLOOD))
+		_fill(ci, sh, c, r - 13.0, Pal.INK)
+
+
+## Wewnętrzny pierścień zbiegu: lewa połowa – kolor pierwszej ścieżki, prawa – drugiej (wzorzec: CLOCKWORK HEART).
+func _junction_halves(ci: CanvasItem, n: Dictionary, c: Vector2, r: float) -> void:
+	var cols: Array[Color] = []
+	for q: Dictionary in (n["data"] as Dictionary).get("requires", []):
+		var pid := str(q.get("perk", ""))
+		if _nodes.has(pid):
+			cols.append(Pal.BRANCH.get(_nodes[pid]["branch"], Pal.BLOOD))
+	if cols.is_empty():
+		cols.append(Pal.BLOOD)
+	var top := c + Vector2(0, -r)
+	var bot := c + Vector2(0, r)
+	ci.draw_colored_polygon(PackedVector2Array([top, c + Vector2(-r, 0), bot]), cols[0])
+	ci.draw_colored_polygon(PackedVector2Array([top, c + Vector2(r, 0), bot]), cols[cols.size() - 1])
+
+
+## Nad ikonami: czarny obrys ikony, przerywany pierścień gałęzi (otwarty / za drogi), blik `alarm` z lewej-góry
+## (wyryty), narożniki najechanego węzła.
+func _paint_tops(ci: CanvasItem) -> void:
+	for id: String in _nodes:
+		var n: Dictionary = _nodes[id]
+		var st := _shown_state(id)
+		var c: Vector2 = n["pos"] * K
+		var r := _rad(n)
+		var sh := str(n["mshape"])
+		ci.draw_polyline(_ring(sh, c, r - 14.0), Pal.INK, 3.0, true)
+		if st == &"open" or st == &"poor":
+			var dc: Color = Pal.BRANCH.get(n["branch"], Pal.ALARM)
+			if st == &"poor":
+				dc = Pal.SCAB
+			_dash_poly(ci, _ring(sh, c, r - 9.0), dc, 3.0, 3.0, 6.0, 0.0)
+		elif st == &"owned":
+			_highlight(ci, sh, c, r, 1.57 if sh == "diamond" else 1.46)
+	if _hover != "" and _nodes.has(_hover):
+		var hn: Dictionary = _nodes[_hover]
+		var hc: Vector2 = hn["pos"] * K
+		var e := _rad(hn) + 11.0
+		for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			var corner := hc + q * e
+			var arm := PackedVector2Array([corner - Vector2(q.x * 15.0, 0), corner, corner - Vector2(0, q.y * 15.0)])
+			ci.draw_polyline(arm, Pal.INK, 8.0)
+			ci.draw_polyline(arm, Pal.BONE, 4.0)
+
+
+## Blik `alarm` 3 px na pierścieniu R−5,5 – tylko w trójkącie lewego-górnego rogu (przyprostokątne `leg`·R).
+static func _highlight(ci: CanvasItem, shape: String, c: Vector2, r: float, leg: float) -> void:
+	var o := c - Vector2(r, r)
+	var run := PackedVector2Array()
+	for q in _ring(shape, c, r - 5.5):
+		if (q.x - o.x) + (q.y - o.y) <= leg * r:
+			run.append(q)
+		elif run.size() > 1:
+			ci.draw_polyline(run, Pal.ALARM, 3.0, true)
+			run = PackedVector2Array()
+		else:
+			run.clear()
+	if run.size() > 1:
+		ci.draw_polyline(run, Pal.ALARM, 3.0, true)
+
+
+## Ikony v3 przycięte do kształtu i przygaszone wg stanu; pigułki ceny; nazwy Paktów (nad winietą).
+func _sync_nodes() -> void:
+	UiBits.clear(_icons_layer)
+	UiBits.clear(_over)
+	_icons.clear()
+	for id: String in _nodes:
+		var n: Dictionary = _nodes[id]
+		var st := _shown_state(id)
+		var c: Vector2 = n["pos"] * K
+		var r := _rad(n)
+		var big := str(n["kind"]) == "pact" or str(n["kind"]) == "capstone"
+		var ic := _node_icon(StringName(str((n["data"] as Dictionary).get("icon_id", "icon_perk_root"))), n)
+		var dim: Array = []
+		if st == &"open" or st == &"poor":
+			dim = DIM_OPEN
+		elif st == &"locked":
+			dim = DIM_PACT if big else DIM_LOCKED
+		if not dim.is_empty():
+			var mat := ic.material as ShaderMaterial
+			mat.set_shader_parameter(&"sat", dim[0])
+			mat.set_shader_parameter(&"mul", dim[1])
+		_icons_layer.add_child(ic)
+		_icons[id] = ic
+		_apply_seq(id)
+		var below := c.y + r + 11.0
+		if st == &"open" or st == &"poor":
+			var pill := UiBits.panel(&"PanelPillPoor" if st == &"poor" else &"PanelPill")
+			var row := UiBits.hbox(6)
+			row.add_child(UiAssets.boxed(&"icon_scar", Vector2(22, 22)))
+			row.add_child(UiBits.label(str(int((n["data"] as Dictionary).get("price", 0))), &"LabelLabel",
+				Pal.ALARM if st == &"poor" else Pal.BONE))
+			pill.add_child(row)
+			_over.add_child(pill)
+			pill.reset_size()
+			pill.position = Vector2(roundf(c.x - pill.size.x * 0.5), roundf(below))
+			below += pill.size.y + 8.0
+		if big:
+			var goal := UiBits.panel(&"PanelGoalOn" if st == &"owned" else &"PanelGoal")
+			var gl := UiBits.label(tr(str((n["data"] as Dictionary).get("name_key", ""))), &"LabelLabel",
+				Pal.BONE if st == &"owned" else Pal.FLESH)
+			gl.uppercase = true
+			goal.add_child(gl)
+			_over.add_child(goal)
+			goal.reset_size()
+			var gy := c.y - r - 26.0 - goal.size.y if str(n["kind"]) == "capstone" else maxf(below, c.y + r + 26.0)
+			goal.position = Vector2(roundf(c.x - goal.size.x * 0.5), roundf(gy))
+
+
+## Ikona-kafel v3 (slice): bok `ICON_K` × promień przycięcia R−14, maska kształtu `node_mask`, filtr liniowy.
+func _node_icon(id: StringName, n: Dictionary) -> TextureRect:
+	var clip := _rad(n) - 14.0
+	var sh := str(n["mshape"])
+	var side := float(ICON_K.get(sh, 2.32)) * clip
+	var ic := UiAssets.boxed(id, Vector2(side, side), false)
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if UiAssets.is_art(id) \
+		else CanvasItem.TEXTURE_FILTER_LINEAR
+	ic.position = n["pos"] * K - Vector2(side, side) * 0.5
+	var mat := ShaderMaterial.new()
+	mat.shader = NODE_MASK
+	mat.set_shader_parameter(&"shape", MASK_SHAPE.get(sh, 0))
+	mat.set_shader_parameter(&"radius", clip / side)
+	ic.material = mat
+	return ic
 
 
 # --- widok świata ----------------------------------------------------------------------------------------------------
@@ -314,102 +670,60 @@ func _build_view() -> void:
 	_view.gui_input.connect(_on_view_input)
 	_view.mouse_exited.connect(func() -> void: _set_hover(""))
 	add_child(_view)
-	_world = Control.new()
+	_world = _layer()
 	_world.size = Vector2(WORLD * K)
-	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.add_child(_world)
-	var bg := UiAssets.sprite(&"scar_tree_bg", K)
-	_world.add_child(bg)
-	_glow = TextureRect.new()
-	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_glow.visible = false
-	_world.add_child(_glow)
-	_lines_img = Image.create(WORLD.x, WORLD.y, false, Image.FORMAT_RGBA8)
-	_lines_tex = ImageTexture.create_from_image(_lines_img)
-	_lines_rect = _tex_rect(_lines_tex, Vector2.ZERO, Vector2(WORLD * K))
-	_world.add_child(_lines_rect)
-	var nodes_layer := _layer()
-	_world.add_child(nodes_layer)
-	_node_rects["_layer"] = nodes_layer
-	_brackets = _layer()
-	_world.add_child(_brackets)
-	_flash = _tex_rect(null, Vector2.ZERO, Vector2(CELL, CELL) * K)
-	_flash.visible = false
-	_world.add_child(_flash)
-	_flash_anim = UiAnim.new(_flash)
-	_flash_anim.finished.connect(func() -> void: _flash.visible = false)
-	add_child(_flash_anim)
-	_blade = _tex_rect(null, Vector2.ZERO, Vector2.ZERO)
-	_blade.visible = false
-	_world.add_child(_blade)
-	_fx = _layer()
-	_world.add_child(_fx)
-	_labels = _layer()
-	_world.add_child(_labels)
+	_world.add_child(UiAssets.boxed(&"scar_tree_bg", Vector2(WORLD * K), false))
+	_deco = Painter.new(_paint_deco)
+	_ink = Painter.new(_paint_ink)
+	_base = Painter.new(_paint_base)
+	_tops = Painter.new(_paint_tops)
+	_icons_layer = _layer()
+	for c: Control in [_deco, _ink, _base, _icons_layer, _tops]:
+		c.size = Vector2(WORLD * K)
+		_world.add_child(c)
+	_carve_icon = TextureRect.new()
+	_carve_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_carve_icon.visible = false
+	_world.add_child(_carve_icon)
+	_burst = TextureRect.new()
+	_burst.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_burst.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_burst.stretch_mode = TextureRect.STRETCH_SCALE
+	_burst.visible = false
+	_world.add_child(_burst)
+	_view.add_child(_vignette())
+	_over = _layer()
+	_view.add_child(_over)
+
+
+## Winieta ekranu (stała względem okna, nad węzłami – jak `.vig` wzorca).
+func _vignette() -> TextureRect:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([VIG_FROM, 1.0])
+	g.colors = PackedColorArray([Color(Pal.INK, 0.0), Color(Pal.INK, VIG_ALPHA)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	gt.width = 512
+	gt.height = 512
+	var r := TextureRect.new()
+	r.texture = gt
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	r.position = VIG_C - VIG_R - VIEW.position
+	r.size = VIG_R * 2.0
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
 
 
 func _layer() -> Control:
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
-
-
-func _tex_rect(tex: Texture2D, pos: Vector2, sz: Vector2) -> TextureRect:
-	var r := TextureRect.new()
-	r.texture = tex
-	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.stretch_mode = TextureRect.STRETCH_SCALE
-	r.position = pos
-	r.size = sz
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
-
-
-## Kształty, ikony, pigułki ceny i nazwy Paktów wg stanu (makieta: ikona 52 px, alfa 100/60/28/50 %).
-func _sync_nodes() -> void:
-	var layer: Control = _node_rects["_layer"]
-	UiBits.clear(layer)
-	UiBits.clear(_labels)
-	_icons.clear()
-	var atlas := UiAssets.texture(&"scar_tree_node_shapes")
-	for id: String in _nodes:
-		var n: Dictionary = _nodes[id]
-		var st := _shown_state(id)
-		var at := AtlasTexture.new()
-		at.atlas = atlas
-		at.region = Rect2(int(STATE_COL[st]) * CELL, int(n["row"]) * CELL, CELL, CELL)
-		var p: Vector2 = n["pos"]
-		layer.add_child(_tex_rect(at, (p - Vector2(CELL_C, CELL_C)) * K, Vector2(CELL, CELL) * K))
-		var ic := UiAssets.sprite(StringName(str((n["data"] as Dictionary).get("icon_id", "icon_perk_root"))), 2)
-		ic.position = p * K - ic.size * 0.5
-		var a: float = OPACITY[st]
-		if (n["kind"] == "pact" or n["kind"] == "capstone") and st == &"locked":
-			a = OPACITY_PACT_LOCKED
-		ic.modulate.a = a  # jedyny wyjątek przezroczystości: przygaszone ikony niewyrytych perków
-		_labels.add_child(ic)
-		_icons[id] = ic
-		var r: int = n["r"]
-		if st == &"open" or st == &"poor":
-			var pill := UiBits.panel(&"PanelPillPoor" if st == &"poor" else &"PanelPill")
-			var row := UiBits.hbox(6)
-			row.add_child(UiBits.icon(&"icon_scar", 2))
-			row.add_child(UiBits.label(str(int((n["data"] as Dictionary).get("price", 0))), &"LabelLabel",
-				Pal.ALARM if st == &"poor" else Pal.BONE))
-			pill.add_child(row)
-			_labels.add_child(pill)
-			pill.reset_size()
-			pill.position = Vector2(roundf(p.x * K - pill.size.x * 0.5), (p.y + r + 4) * K)
-		if n["kind"] == "pact" or n["kind"] == "capstone":
-			var goal := UiBits.panel(&"PanelGoalOn" if st == &"owned" else &"PanelGoal")
-			var gl := UiBits.label(tr(str((n["data"] as Dictionary).get("name_key", ""))), &"LabelLabel",
-				Pal.BONE if st == &"owned" else Pal.FLESH)
-			gl.uppercase = true
-			goal.add_child(gl)
-			_labels.add_child(goal)
-			goal.reset_size()
-			var gy := (p.y - r - 10) * K - 28 if n["kind"] == "capstone" else (
-				p.y + r + (14 if st == &"open" or st == &"poor" else 8)) * K
-			goal.position = Vector2(roundf(p.x * K - goal.size.x * 0.5), gy)
 
 
 # --- górny pasek, podpowiedzi, minimapa ----------------------------------------------------------------------------
@@ -423,17 +737,20 @@ func _build_top() -> void:
 	var row := UiBits.hbox(24)
 	bar.add_child(row)
 	var back := _button(tr("UI_MENU_BACK"), &"ButtonSecondary")
+	back.custom_minimum_size = Vector2(0, 60)
 	back.pressed.connect(_close)
 	row.add_child(back)
-	var ttl := UiBits.vbox(2)
+	var ttl := UiBits.vbox(8)
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ttl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var h1 := UiBits.label(tr("UI_SCAR_TREE"), &"LabelPlaque")
 	h1.uppercase = true
+	CharBits.text_shadow(h1, Pal.INK, 4)
 	ttl.add_child(h1)
 	ttl.add_child(UiBits.label(tr("UI_SCAR_TREE_SUB"), &"LabelBody", Pal.FLESH))
 	row.add_child(ttl)
-	var cnt := UiBits.vbox(0)
-	var ck := UiBits.label(tr("UI_PERKS"), &"LabelMuted")
+	var cnt := UiBits.vbox(8)
+	var ck := UiBits.label(tr("UI_PERKS"), &"LabelLabel", Pal.FLESH)
 	ck.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ck.uppercase = true
 	cnt.add_child(ck)
@@ -443,8 +760,8 @@ func _build_top() -> void:
 	row.add_child(cnt)
 	var sc := UiBits.panel(&"PanelScoreScabSm")
 	var sr := UiBits.hbox(14)
-	sr.add_child(UiBits.icon(&"icon_scar", 4))
-	var sv := UiBits.vbox(0)
+	sr.add_child(UiAssets.boxed(&"icon_scar", Vector2(44, 44)))
+	var sv := UiBits.vbox(6)
 	var sk := UiBits.label(tr("HUD_SCARS"), &"LabelAlarm")
 	sk.uppercase = true
 	sv.add_child(sk)
@@ -454,6 +771,7 @@ func _build_top() -> void:
 	sc.add_child(sr)
 	row.add_child(sc)
 	_reset_btn = _button(tr("UI_RESET_TREE"), &"ButtonWarn")
+	_reset_btn.custom_minimum_size = Vector2(0, 60)
 	_reset_btn.pressed.connect(_open_modal)
 	row.add_child(_reset_btn)
 	for c: Control in [back, cnt, sc, _reset_btn]:
@@ -476,30 +794,36 @@ func _sync_top() -> void:
 	_reset_btn.disabled = reset.is_empty() or not bool(reset.get("enabled", false))
 
 
+## Podpowiedzi (`.hint` wzorca): `void-2`, krawędź 3 `ink`, wewn. 2 `panel`, cień 4; klawisz `bone-shade`/`void`.
 func _build_hints() -> void:
 	var row := UiBits.hbox(10)
 	add_child(row)
 	for pair: Array in [["UI_HINT_DRAG", "UI_HINT_MOVE"], ["UI_HINT_CLICK", "UI_HINT_CARVE"],
 			["UI_HINT_C", "UI_HINT_CENTER"]]:
+		var outer := PanelContainer.new()
+		outer.add_theme_stylebox_override(&"panel", _flat(Pal.PANEL, Pal.INK, 3, Vector4(2, 2, 2, 2), 4))
 		var p := PanelContainer.new()
-		p.add_theme_stylebox_override(&"panel", _flat(Pal.VOID, Pal.INK, 3, Vector4(10, 6, 10, 6)))
-		var h := UiBits.hbox(6)
+		p.add_theme_stylebox_override(&"panel", _flat(Pal.VOID_2, Pal.VOID_2, 0, Vector4(10, 8, 12, 8)))
+		outer.add_child(p)
+		var h := UiBits.hbox(8)
 		var kp := PanelContainer.new()
-		kp.add_theme_stylebox_override(&"panel", _flat(Pal.PANEL, Pal.PANEL, 0, Vector4(6, 0, 6, 0)))
-		var kl := UiBits.label(tr(pair[0]), &"LabelLabel", Pal.BONE)
+		kp.add_theme_stylebox_override(&"panel", _flat(Pal.BONE_SHADE, Pal.INK, 2, Vector4(6, 2, 6, 2)))
+		var kl := UiBits.label(tr(pair[0]), &"LabelLabel", Pal.VOID)
 		kl.uppercase = true
+		kl.add_theme_color_override(&"font_shadow_color", Color(Pal.INK, 0.0))
 		kp.add_child(kl)
 		h.add_child(kp)
 		var tl := UiBits.label(tr(pair[1]), &"LabelLabel", Pal.BONE_SHADE)
 		tl.uppercase = true
 		h.add_child(tl)
 		p.add_child(h)
-		row.add_child(p)
+		row.add_child(outer)
 	row.reset_size()
 	row.position = Vector2(VIEW.position.x + 24, VIEW.end.y - 24 - row.size.y)
 
 
-static func _flat(bg: Color, border: Color, bw: int, pad: Vector4) -> StyleBoxFlat:
+## StyleBoxFlat z twardą ramką; `shadow` > 0 – twardy cień `ink` przesunięty o `shadow` px.
+static func _flat(bg: Color, border: Color, bw: int, pad: Vector4, shadow := 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.anti_aliasing = false
 	sb.bg_color = bg
@@ -509,6 +833,10 @@ static func _flat(bg: Color, border: Color, bw: int, pad: Vector4) -> StyleBoxFl
 	sb.content_margin_top = pad.y
 	sb.content_margin_right = pad.z
 	sb.content_margin_bottom = pad.w
+	if shadow > 0:
+		sb.shadow_color = Pal.INK
+		sb.shadow_size = 1
+		sb.shadow_offset = Vector2(shadow, shadow)
 	return sb
 
 
@@ -519,45 +847,33 @@ func _build_minimap() -> void:
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override(&"panel", _flat(Pal.INK, Pal.INK, 0, Vector4(3, 3, 3, 3)))
 	box.add_child(frame)
-	var holder := Control.new()
-	var ms := Vector2i(WORLD.x / MINI_DIV, WORLD.y / MINI_DIV)
-	holder.custom_minimum_size = Vector2(ms)
-	holder.clip_contents = true
-	holder.mouse_filter = Control.MOUSE_FILTER_STOP
-	holder.gui_input.connect(_on_mini_input)
-	frame.add_child(holder)
-	_mini_img = Image.create(ms.x, ms.y, false, Image.FORMAT_RGBA8)
-	_mini_tex = ImageTexture.create_from_image(_mini_img)
-	_mini_rect = _tex_rect(_mini_tex, Vector2.ZERO, Vector2(ms))
-	holder.add_child(_mini_rect)
-	_mini_view = Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.draw_center = false
-	sb.border_color = Pal.BONE
-	sb.set_border_width_all(2)
-	sb.anti_aliasing = false
-	_mini_view.add_theme_stylebox_override(&"panel", sb)
-	_mini_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(_mini_view)
+	var ms := Vector2(WORLD.x / float(MINI_DIV), WORLD.y / float(MINI_DIV)).floor()
+	_mini = Painter.new(_paint_mini)
+	_mini.custom_minimum_size = ms
+	_mini.clip_contents = true
+	_mini.mouse_filter = Control.MOUSE_FILTER_STOP
+	_mini.gui_input.connect(_on_mini_input)
+	frame.add_child(_mini)
 	box.reset_size()
 	box.position = VIEW.end - Vector2(24, 24) - box.size
 
 
-func _render_mini() -> void:
-	if _mini_img == null:
-		return
-	_mini_img.fill(Pal.VOID)
-	var w := _mini_img.get_width()
-	var h := _mini_img.get_height()
-	for l in _lines:
-		var c: Color = Pal.BLOOD if l.state == ScarLine.OWNED else (
-			Pal.FLESH_DARK if l.state == ScarLine.OPEN else Pal.PANEL)
-		var k := 0
-		while k < l.points.size():
-			var q := Vector2i(floori(l.points[k].x / MINI_DIV + 0.5), floori(l.points[k].y / MINI_DIV + 0.5))
-			if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h:
-				_mini_img.set_pixelv(q, c)
-			k += 3
+## Minimapa (wzorzec): okrąg `seam`, rany (wyryta `blood` 2, otwarta `flesh-dark`, zablokowana `panel`), węzły 5×5
+## (7×7 korzeń, Pakty, szczyt) w kolorze gałęzi / `bone` / `panel`, ramka widoku `bone` 2.
+func _paint_mini(ci: CanvasItem) -> void:
+	var sz: Vector2 = (ci as Control).size
+	ci.draw_rect(Rect2(Vector2.ZERO, sz), Pal.VOID)
+	ci.draw_arc(CENTER / MINI_DIV, 301.0 / MINI_DIV, 0.0, TAU, 96, Pal.WALL_SEAM, 1.0, true)
+	for lv: StringName in [ScarLine.LOCKED, ScarLine.OPEN, ScarLine.OWNED]:
+		for l in _lines:
+			if l.state != lv or l.points.size() < 2:
+				continue
+			var pts := PackedVector2Array()
+			for k in range(0, l.points.size(), 3):
+				pts.append(l.points[k] / MINI_DIV)
+			pts.append(l.points[l.points.size() - 1] / MINI_DIV)
+			var c: Color = Pal.BLOOD if lv == ScarLine.OWNED else (Pal.FLESH_DARK if lv == ScarLine.OPEN else Pal.PANEL)
+			ci.draw_polyline(pts, c, 2.0 if lv == ScarLine.OWNED else 1.1, true)
 	for id: String in _nodes:
 		var n: Dictionary = _nodes[id]
 		var st: StringName = n["state"]
@@ -565,19 +881,14 @@ func _render_mini() -> void:
 			Pal.BONE if st == &"open" else (Pal.FLESH_DARK if st == &"poor" else Pal.PANEL))
 		if st == &"owned" and n["branch"] == &"root":
 			c = Pal.BLOOD
-		var rr := 3 if n["kind"] in ["pact", "capstone", "root"] else 2
-		var cp := Vector2i(floori(n["pos"].x / MINI_DIV + 0.5), floori(n["pos"].y / MINI_DIV + 0.5))
-		_mini_img.fill_rect(Rect2i(cp - Vector2i(rr, rr), Vector2i(rr * 2 + 1, rr * 2 + 1)), Pal.INK)
-		_mini_img.fill_rect(Rect2i(cp - Vector2i(rr - 1, rr - 1), Vector2i(rr * 2 - 1, rr * 2 - 1)), c)
-	_mini_tex.update(_mini_img)
-
-
-func _sync_mini_view() -> void:
-	if _mini_view == null:
-		return
+		var s := 7.0 if n["kind"] in ["pact", "capstone", "root"] else 5.0
+		var rc := Rect2((n["pos"] as Vector2) / MINI_DIV - Vector2(s, s) * 0.5, Vector2(s, s))
+		ci.draw_rect(rc, c)
+		ci.draw_rect(rc, Pal.INK, false, 1.0)
 	var div := float(K * MINI_DIV)
-	_mini_view.position = Vector2(maxf(0.0, -_pan.x / div), maxf(0.0, (TOP_H - _pan.y) / div))
-	_mini_view.size = Vector2(minf(WORLD.x / float(MINI_DIV), VIEW.size.x / div), (VIEW.size.y - TOP_H) / div)
+	var vp := Vector2(maxf(0.0, -_pan.x / div), maxf(0.0, (TOP_H - _pan.y) / div))
+	var vs := Vector2(minf(sz.x, VIEW.size.x / div), (VIEW.size.y - TOP_H) / div)
+	ci.draw_rect(Rect2(vp, vs), Pal.BONE, false, 2.0)
 
 
 func _on_mini_input(e: InputEvent) -> void:
@@ -589,15 +900,14 @@ func _on_mini_input(e: InputEvent) -> void:
 
 # --- przesuwanie, najechanie, klik -----------------------------------------------------------------------------------
 
-static func _snap(v: Vector2) -> Vector2:
-	return Vector2(roundf(v.x / K) * K, roundf(v.y / K) * K)
-
-
 func _set_pan(p: Vector2) -> void:
 	var lo := VIEW.size - Vector2(WORLD * K) - Vector2(EDGE_MARGIN, EDGE_MARGIN)
-	_pan = _snap(Vector2(clampf(p.x, lo.x, EDGE_MARGIN), clampf(p.y, lo.y, PAN_TOP)))
+	_pan = Vector2(clampf(p.x, lo.x, EDGE_MARGIN), clampf(p.y, lo.y, PAN_TOP)).round()
 	_world.position = _pan
-	_sync_mini_view()
+	if _over != null:
+		_over.position = _pan
+	if _mini != null:
+		_mini.queue_redraw()
 	if _hover != "":
 		_show_tip(_hover)
 
@@ -631,13 +941,13 @@ func _on_view_input(e: InputEvent) -> void:
 
 
 func _node_at(view_pos: Vector2) -> String:
-	var w := (view_pos - _pan) / K
 	if view_pos.y < TOP_H:
 		return ""
+	var w := view_pos - _pan
 	for id: String in _nodes:
 		var n: Dictionary = _nodes[id]
-		var half := float(n["r"]) + 3.0
-		var d: Vector2 = (w - n["pos"]).abs()
+		var half := _rad(n) + 3.0
+		var d: Vector2 = (w - (n["pos"] as Vector2) * K).abs()
 		if d.x <= half and d.y <= half:
 			return id
 	return ""
@@ -647,43 +957,15 @@ func _set_hover(id: String) -> void:
 	if id == _hover:
 		return
 	_hover = id
-	UiBits.clear(_brackets)
+	_ink.queue_redraw()
+	_tops.queue_redraw()
 	if id == "":
-		_glow.visible = false
 		_tip.visible = false
 		return
-	var n: Dictionary = _nodes[id]
-	var p: Vector2 = n["pos"]
-	var r: int = n["r"] + (10 if n["kind"] == "pact" else 5)
-	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
-		for i in 5:
-			_bracket_px(p + Vector2(q.x * r - q.x * i, q.y * r))
-			_bracket_px(p + Vector2(q.x * r, q.y * r - q.y * i))
-	var gr: int = n["r"] + 5 + 5
-	var img := Image.create(gr * 2 + 1, gr * 2 + 1, false, Image.FORMAT_RGBA8)
-	for y in range(-gr, gr + 1):
-		for x in range(-gr, gr + 1):
-			if x * x + y * y <= gr * gr:
-				img.set_pixel(x + gr, y + gr, Pal.BULB_GLOW)
-	_glow.texture = ImageTexture.create_from_image(img)
-	_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_glow.stretch_mode = TextureRect.STRETCH_SCALE
-	_glow.position = (p - Vector2(gr, gr)) * K
-	_glow.size = Vector2(gr * 2 + 1, gr * 2 + 1) * K
-	_glow.visible = true
 	_show_tip(id)
 
 
-func _bracket_px(w: Vector2) -> void:
-	var c := ColorRect.new()
-	c.color = Pal.BONE
-	c.position = Vector2(roundf(w.x), roundf(w.y)) * K
-	c.size = Vector2(K, K)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_brackets.add_child(c)
-
-
-## Tooltip przy węźle (makieta Tip: po prawej, a gdy brak miejsca – po lewej; zawsze w ekranie).
+## Tooltip przy węźle (wzorzec: po prawej, a gdy brak miejsca – po lewej; zawsze w ekranie).
 func _show_tip(id: String) -> void:
 	if not _nodes.has(id) or not _drag.is_empty() and _moved:
 		return
@@ -693,12 +975,12 @@ func _show_tip(id: String) -> void:
 		branch_of[k] = _nodes[k]["branch"]
 	_tip.show_node(n["data"], int(_tree.get("scars", 0)), branch_of)
 	_tip.visible = true
-	var s: Vector2 = n["pos"] * K + _pan
-	var rr := float(n["r"]) * K + 30.0
+	var s: Vector2 = (n["pos"] as Vector2) * K + _pan
+	var rr := _rad(n) + 23.0
 	var left := s.x + rr
 	if left + TIP_W > VIEW.size.x - 12:
 		left = s.x - rr - TIP_W
-	var top := clampf(s.y - 110.0, TOP_H + 12.0, maxf(TOP_H + 12.0, VIEW.size.y - 12.0 - _tip.size.y))
+	var top := clampf(s.y - 110.0, TOP_H + 54.0, maxf(TOP_H + 54.0, VIEW.size.y - 12.0 - _tip.size.y))
 	_tip.position = VIEW.position + Vector2(roundf(left), roundf(top))
 
 
@@ -774,120 +1056,193 @@ func _close() -> void:
 	GameAPI.decide({"id": "close_scar_tree"})
 
 
-# --- wyrycie, reset ------------------------------------------------------------------------------------------------
+# --- wyrycie, reset (taśmy v3 na węźle) ----------------------------------------------------------------------------
 
 func _on_perk_carved(p: Dictionary) -> void:
 	var id := str(p.get("perk", ""))
 	_anim = {}
+	_seq = {}
+	_carve_icon.visible = false
 	refresh()
 	if Settings.reduce_motion or not _nodes.has(id):
 		return
 	var sf := UiAssets.sprite_frames(&"scar_tree_carve")
-	if sf == null or not sf.has_animation(&"carve"):
+	var an := UiAssets.anim_name(&"scar_tree_carve")
+	if an == &"":
+		an = &"carve"
+	if sf == null or not sf.has_animation(an):
 		_start_flash(id)
 		return
-	_anim = {"id": id, "frame": 0, "t": 0.0, "sf": sf}
+	_anim = {"id": id, "frame": 0, "t": 0.0, "sf": sf, "anim": an}
 	_sync_nodes()
+	# jasna ikona wyrytego węzła nad przygaszoną – odsłaniana alfą klatek `carve`
+	var src: TextureRect = _icons[id]
+	_carve_icon.texture = src.texture
+	_carve_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_carve_icon.stretch_mode = TextureRect.STRETCH_SCALE
+	_carve_icon.texture_filter = src.texture_filter
+	_carve_icon.position = src.position
+	_carve_icon.size = src.size
+	var mat := (src.material as ShaderMaterial).duplicate() as ShaderMaterial
+	mat.set_shader_parameter(&"sat", 1.0)
+	mat.set_shader_parameter(&"mul", Vector3.ONE)
+	mat.set_shader_parameter(&"use_wipe", true)
+	_carve_icon.material = mat
+	_carve_icon.visible = true
 	_carve_step()
 
 
-## Klatka i animacji `carve` = ScarLine.progress (i+1)/10 (Q-057); ostrze na końcu rany.
+## Klatka i taśmy `carve`: długość rany (i+1)/n (Q-057) i maska odsłaniania ikony = alfa klatki.
 func _carve_step() -> void:
 	var sf: SpriteFrames = _anim["sf"]
+	var an: StringName = _anim["anim"]
 	var i: int = _anim["frame"]
-	var n := sf.get_frame_count(&"carve")
-	var tip := Vector2.ZERO
-	var has_tip := false
+	var n := sf.get_frame_count(an)
 	for k in _lines.size():
 		if _line_dst[k] == str(_anim["id"]) and _lines[k].state == ScarLine.OWNED:
 			_lines[k].progress = float(i + 1) / n
-			var vp := _lines[k].visible_points()
-			if not has_tip and not vp.is_empty():
-				tip = vp[vp.size() - 1]
-				has_tip = true
-	_render_lines()
-	var tex := sf.get_frame_texture(&"carve", i)
-	_blade.texture = tex
-	_blade.size = tex.get_size() * K
-	_blade.position = (tip - (tex.get_size() / 2.0).floor()) * K
-	_blade.visible = has_tip
+	var tex := sf.get_frame_texture(an, i)
+	var mat := _carve_icon.material as ShaderMaterial
+	if tex is AtlasTexture:
+		var at := tex as AtlasTexture
+		var full := Vector2(at.atlas.get_size())
+		mat.set_shader_parameter(&"wipe_tex", at.atlas)
+		mat.set_shader_parameter(&"wipe_rect", Vector4(at.region.position.x / full.x, at.region.position.y / full.y,
+			at.region.size.x / full.x, at.region.size.y / full.y))
+	else:
+		mat.set_shader_parameter(&"wipe_tex", tex)
+		mat.set_shader_parameter(&"wipe_rect", Vector4(0, 0, 1, 1))
+	_ink.queue_redraw()
+	_mini.queue_redraw()
 
 
 func _process(delta: float) -> void:
-	_tick_bursts()
+	_tick_seq(delta)
 	if _anim.is_empty():
 		return
 	var sf: SpriteFrames = _anim["sf"]
+	var an: StringName = _anim["anim"]
 	_anim["t"] = float(_anim["t"]) + delta
-	var step := sf.get_frame_duration(&"carve", _anim["frame"]) / sf.get_animation_speed(&"carve")
+	var step := sf.get_frame_duration(an, _anim["frame"]) / sf.get_animation_speed(an)
 	if float(_anim["t"]) < step:
 		return
 	_anim["t"] = float(_anim["t"]) - step
-	if int(_anim["frame"]) + 1 >= sf.get_frame_count(&"carve"):
+	if int(_anim["frame"]) + 1 >= sf.get_frame_count(an):
 		var id := str(_anim["id"])
 		_anim = {}
-		_blade.visible = false
+		_carve_icon.visible = false
 		for l in _lines:
 			l.progress = 1.0
-		_render_lines()
 		_sync_nodes()
+		_redraw()
 		_start_flash(id)
 		return
 	_anim["frame"] = int(_anim["frame"]) + 1
 	_carve_step()
 
 
-## Błysk węzła po wyryciu: `scar_tree_carve_flash_<kształt><r>` na komórce atlasu (Q-057).
+## Błysk węzła po wyryciu: rytm taśmy `scar_tree_carve_flash_<kształt><r>` (Q-057), rozbielenie ikony do `bone`.
 func _start_flash(id: String) -> void:
 	if Settings.reduce_motion or not _nodes.has(id):
 		return
 	var n: Dictionary = _nodes[id]
 	var fid := StringName("scar_tree_carve_flash_%s%d" % [n["mshape"], n["r"]])
-	_flash.position = (n["pos"] - Vector2(CELL_C, CELL_C)) * K
-	_flash.size = Vector2(CELL, CELL) * K
-	_flash.visible = _flash_anim.play(fid)
+	_start_seq(fid, &"flash", [id], FLASH_VALS, Pal.BONE)
 
 
+## Efekt na ikonach `ids` w rytmie klatek taśmy `anim_id` (wartości `vals` na klatkę; brak taśmy – 0,1 s/klatkę).
+func _start_seq(anim_id: StringName, param: StringName, ids: Array, vals: Array, col: Color) -> void:
+	var durs: Array[float] = []
+	var sf := UiAssets.sprite_frames(anim_id)
+	var an := UiAssets.anim_name(anim_id)
+	if sf != null and sf.has_animation(an):
+		for i in sf.get_frame_count(an):
+			durs.append(sf.get_frame_duration(an, i) / maxf(sf.get_animation_speed(an), 0.001))
+	if durs.is_empty():
+		for i in vals.size():
+			durs.append(0.1)
+	_seq = {"param": param, "ids": ids, "t": 0.0, "durs": durs, "vals": vals, "col": col, "v": 0.0,
+		"sf": sf, "an": an}
+	for id: String in ids:
+		if _icons.has(id):
+			_apply_seq(id)
+	_tick_seq(0.0)
+
+
+## Bieżąca wartość efektu na ikonie `id` (także po przebudowie ikon – `scars_changed` po wyryciu/resecie).
+func _apply_seq(id: String) -> void:
+	if _seq.is_empty() or not (_seq["ids"] as Array).has(id) or not _icons.has(id):
+		return
+	var mat := (_icons[id] as TextureRect).material as ShaderMaterial
+	var col: Color = _seq["col"]
+	mat.set_shader_parameter(StringName(String(_seq["param"]) + "_color"), Vector3(col.r, col.g, col.b))
+	mat.set_shader_parameter(_seq["param"], _seq["v"])
+
+
+func _tick_seq(delta: float) -> void:
+	if _seq.is_empty():
+		return
+	_seq["t"] = float(_seq["t"]) + delta
+	var durs: Array = _seq["durs"]
+	var vals: Array = _seq["vals"]
+	var t: float = _seq["t"]
+	var i := 0
+	while i < durs.size() and t >= float(durs[i]):
+		t -= float(durs[i])
+		i += 1
+	var v := 0.0 if i >= durs.size() else float(vals[mini(i * vals.size() / maxi(durs.size(), 1), vals.size() - 1)])
+	_seq["v"] = v
+	for id: String in _seq["ids"]:
+		_apply_seq(id)
+	if _burst.visible:
+		_burst_frame(_seq["sf"], _seq["an"], mini(i, durs.size() - 1))
+	if i >= durs.size():
+		_seq = {}
+		_burst.visible = false
+
+
+## Klatka `i` taśmy na kaflu korzenia jako osobna tekstura (wycinek taśmy – UV 0..1 dla maski kształtu).
+func _burst_frame(sf: SpriteFrames, an: StringName, i: int) -> void:
+	if sf == null or not sf.has_animation(an):
+		_burst.visible = false
+		return
+	var key := "%s:%d" % [an, i]
+	if not _frame_cache.has(key):
+		var tex := sf.get_frame_texture(an, i)
+		if tex is AtlasTexture:
+			var at := tex as AtlasTexture
+			var img := at.atlas.get_image()
+			if img != null:
+				_frame_cache[key] = ImageTexture.create_from_image(img.get_region(Rect2i(at.region)))
+		if not _frame_cache.has(key):
+			_frame_cache[key] = tex
+	_burst.texture = _frame_cache[key]
+
+
+## Reset: `seam_burst` (`_reduced`) na kaflu korzenia, zalanie ikon perków, które były wyryte.
 func _on_tree_reset(_p: Dictionary) -> void:
-	var points: Array[Vector2] = []
-	for l in _lines:
-		if l.state != ScarLine.OWNED:
-			continue
-		var k := BURST_EVERY / 2
-		while k < l.points.size():
-			points.append(l.points[k])
-			k += BURST_EVERY
+	var was: Array = []
+	for id: String in _nodes:
+		if id != "root" and _nodes[id]["state"] == &"owned":
+			was.append(id)
 	_anim = {}
-	_blade.visible = false
+	_seq = {}
+	_carve_icon.visible = false
 	refresh()
 	if Settings.reduce_motion:
 		return
-	var id := &"scar_tree_seam_burst" if Settings.blood_mode == &"full" else &"scar_tree_seam_burst_reduced"
-	for w in points:
-		var r := _tex_rect(null, Vector2.ZERO, Vector2.ZERO)
-		var a := UiAnim.new(r)
-		if not a.play(id):
-			a.free()
-			r.free()
-			return
-		var tex := r.texture
-		r.size = tex.get_size() * K
-		r.position = (w - (tex.get_size() / 2.0).floor()).round() * K
-		_fx.add_child(r)
-		add_child(a)
-		_bursts.append({"rect": r, "anim": a, "done": false})
-		a.finished.connect(func() -> void:
-			for b in _bursts:
-				if b["anim"] == a:
-					b["done"] = true)
-
-
-func _tick_bursts() -> void:
-	for b in _bursts.duplicate():
-		if bool(b["done"]):
-			(b["rect"] as Node).queue_free()
-			(b["anim"] as Node).queue_free()
-			_bursts.erase(b)
+	var full := Settings.blood_mode == &"full"
+	var bid := &"scar_tree_seam_burst" if full else &"scar_tree_seam_burst_reduced"
+	if _icons.has("root"):
+		var src: TextureRect = _icons["root"]
+		_burst.position = src.position
+		_burst.size = src.size
+		_burst.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_burst.material = (src.material as ShaderMaterial).duplicate()
+		_burst.visible = true
+	_start_seq(bid, &"tint", was, BURST_VALS, Pal.BLOOD if full else Pal.FLESH_DARK)
+	if _seq.is_empty() or _seq["sf"] == null:
+		_burst.visible = false
 
 
 func _open_modal() -> void:
@@ -899,14 +1254,7 @@ func _open_modal() -> void:
 	_modal = Control.new()
 	_modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_modal.mouse_filter = Control.MOUSE_FILTER_STOP
-	var ck := TextureRect.new()
-	ck.texture = UiAssets.texture(&"theme_9p_checker")
-	ck.stretch_mode = TextureRect.STRETCH_TILE
-	ck.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ck.size = (size / K).ceil()
-	ck.scale = Vector2(K, K)
-	ck.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_modal.add_child(ck)
+	_modal.add_child(CharBits.dither(Rect2(Vector2.ZERO, size)))  # v3: ciemny welon zamiast szachownicy
 	var box := UiBits.panel(&"PanelModalScab")
 	box.custom_minimum_size = Vector2(720, 0)
 	var col := UiBits.vbox(18)

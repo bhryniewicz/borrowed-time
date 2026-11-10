@@ -3,6 +3,9 @@
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
 # (UI_CREDITS_EMPTY). Fonty: Silkscreen, BT Silkscreen PL (Silkscreen + glify PL, Q-004) i Pixelify Sans (SIL OFL)
 # dopisane zawsze (licencje w assets/fonts).
+# v3 (09.11.2026) – brak renderu v3 dla credits; propozycja Grafika w stylu okien m12 (do oceny autora): nakładka
+# na przyciemnionym menu (półprzezroczysty `void`), okno 960×824 jak Ustawienia, w nagłówku logo v3 `logo_mark`
+# 96×96 obok tytułu z kreską `blood`, nazwy sekcji LabelTitle `bone`, wiersze Pixelify `bone-shade`.
 class_name CreditsScreen
 extends Control
 
@@ -12,7 +15,7 @@ const PATH := "res://data/credits.json"
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.checker(self)
+	MenuBits.dim(self)
 	_build()
 
 
@@ -20,7 +23,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
 		for c in get_children():
 			c.queue_free()
-		MenuBits.checker.call_deferred(self)
+		MenuBits.dim.call_deferred(self)
 		_build.call_deferred()
 
 
@@ -43,10 +46,17 @@ static func _text(v: Variant, key_field: String, text_field: String) -> String:
 
 
 func _build() -> void:
-	var col := MenuBits.window(self, 960, 18)
-	col.add_child(MenuBits.title(tr("UI_CREDITS_TITLE")))
+	var col := MenuBits.window(self, 960, 18, 824)
+	var head := UiBits.hbox(24)
+	head.alignment = BoxContainer.ALIGNMENT_BEGIN
+	head.add_child(MenuBits.art(&"logo_mark", Vector2(96, 96)))
+	var tt := MenuBits.title(tr("UI_CREDITS_TITLE"))
+	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(tt)
+	col.add_child(head)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(880, 560)
+	scroll.custom_minimum_size = Vector2(864, 520)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var list := UiBits.vbox(12)
 	list.custom_minimum_size = Vector2(860, 0)
@@ -73,7 +83,7 @@ func _build() -> void:
 		list.add_child(MenuBits.body(f))
 	var foot := UiBits.hbox(18)
 	foot.alignment = BoxContainer.ALIGNMENT_END
-	var back := MenuBits.button(tr("UI_BACK"), &"ButtonPrimary", 300)
+	var back := MenuBits.button(tr("UI_BACK"), &"ButtonPrimary", 220)
 	back.pressed.connect(func() -> void:
 		AudioHub.play("ui_back")
 		get_tree().call_group(&"main", &"close_screen"))

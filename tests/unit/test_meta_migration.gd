@@ -1,7 +1,9 @@
 extends GutTest
 ## M3 §12: Meta schemat 2 (perki) – migracja 1 → 2, round-trip, plik z nowszego schematu nie jest nadpisywany.
 
-const TEST_PATH := "user://test_meta_migration.json"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var test_path: String = TMP.path("test_meta_migration.json")
 
 var _old_path: String
 var _old_enabled: bool
@@ -10,7 +12,7 @@ var _old_enabled: bool
 func before_each() -> void:
 	_old_path = Save.path
 	_old_enabled = Save.enabled
-	Save.path = TEST_PATH
+	Save.path = test_path
 	Save.enabled = true
 	Save.delete_save()
 	Meta.reset()
@@ -49,14 +51,14 @@ func test_v1_to_v2_adds_perks() -> void:
 
 
 func test_v1_save_file_loads() -> void:
-	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(test_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"version": 1, "meta": _v1(), "rng": {}}))
 	f.close()
 	assert_true(Save.load_meta())
 	assert_eq(Meta.lives_played, 4)
 	assert_eq(Meta.perks_paid, {"sand_reserve": 4, "fifth_slot": 0})
 	assert_true(Save.save_meta())
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_PATH))
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), Meta.SCHEMA_VERSION, "zapis po wczytaniu – nowy schemat")
 
 
@@ -83,7 +85,7 @@ func test_roundtrip_v2() -> void:
 func test_newer_schema_is_read_only() -> void:
 	var meta := _v1()
 	meta["schema"] = Meta.SCHEMA_VERSION + 1
-	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(test_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"version": 1, "meta": meta}))
 	f.close()
 	Meta.scars = 3
@@ -165,7 +167,7 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	var v5 := {"schema": 5, "scars": 33, "lives_played": 12, "perks_owned": ["pact_of_hours"],
 		"perks_paid": {"pact_of_hours": 30}, "active_pact": "pact_of_hours", "best_life_s": 410.0, "wins": 0,
 		"best_years": 21.0, "circle_unlocked": 5}
-	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(test_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"version": 1, "meta": v5, "rng": {}}))
 	f.close()
 	assert_true(Save.load_meta())
@@ -176,7 +178,7 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 	assert_eq(Meta.active_pact, &"pact_of_hours")
 	assert_almost_eq(Meta.best_years, 21.0, 0.001)
 	assert_true(Save.save_meta())
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_PATH))
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(test_path))
 	assert_eq(int(d["meta"]["schema"]), 6)
 	assert_eq(d["meta"]["last_character"], "condemned")
 	assert_eq(int(d["meta"]["pact_circle"]), 0)

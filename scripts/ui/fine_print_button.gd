@@ -23,7 +23,7 @@ func _ready() -> void:
 	position = AT
 	add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID, 4, Vector4(12, 8, 12, 8), Pal.SCAB))
 	var row := UiBits.hbox(12)
-	row.add_child(UiBits.icon(&"env_fine_print_small", 2))
+	row.add_child(CardBits.sprite(&"env_fine_print_small", CardBits.ENV_SMALL))  # v3: 68×48, liniowo
 	var col := UiBits.vbox(6)
 	var t := UiBits.label(tr("UI_FINE_PRINT"), &"LabelTitle")
 	t.uppercase = true

@@ -1,5 +1,5 @@
 {
-  "milestone": "M11",
+  "milestone": "M12 + v3 (Q-249, D194: pełna regresja m0–m12 + v3, 2026-11-10)",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -40,6 +40,8 @@
     "hazardzista",
     "idle",
     "krwawy",
+    "novice",
+    "nowicjusz",
     "ostrozny",
     "pol-na-pol",
     "proba",
@@ -127,6 +129,8 @@
     "demon_comment_gap_min_s",
     "demon_comments_n",
     "demon_offers_n",
+    "demon_phase_max",
+    "demon_phase_time_s",
     "double_chance_avg",
     "double_expected",
     "double_loot",
@@ -146,12 +150,19 @@
     "env_scrap",
     "env_souls",
     "env_years",
+    "envelope_closed_n",
     "envelope_spent",
+    "envelope_tear_delay_s",
     "envelopes_bought_by_kind",
     "envelopes_bought_n",
     "envelopes_by_kind",
     "envelopes_free_n",
     "events_total",
+    "exec_unpaid_n",
+    "exec_unpaid_share",
+    "exec_upkeep_amount",
+    "exec_upkeep_blood",
+    "exec_upkeep_n",
     "executioner_bonus_blood",
     "family_built_n",
     "family_share",
@@ -160,6 +171,7 @@
     "fine_print_seals",
     "fine_print_sign_rate",
     "first_blood_s",
+    "first_life_s",
     "first_purchase_life",
     "first_schematic_buy_id",
     "first_schematic_buy_s",
@@ -168,6 +180,7 @@
     "free_envelopes",
     "gamble_death",
     "gamble_sand_share",
+    "game_end_settled_ok",
     "goal_met_share",
     "hand_added_n",
     "hand_burnt_n",
@@ -201,6 +214,7 @@
     "innocent_spared",
     "jar_backfires",
     "jar_trials",
+    "key_chest_buy_currency",
     "key_target_share",
     "keys_used",
     "keystones_reached",
@@ -219,6 +233,7 @@
     "lever7_bought",
     "life_after_first_shackle_s",
     "life_after_scene_s",
+    "life_bought_machine_envelope",
     "life_length_by_character",
     "life_length_s",
     "life_length_ticks",
@@ -422,8 +437,14 @@
     "trophy_sand_requested_s",
     "trophy_sand_s",
     "trophy_special_scars",
+    "tutorial_drop_reasons",
+    "tutorial_dropped_n",
     "tutorial_flags_seen",
+    "tutorial_lost_share",
+    "tutorial_never_shown_n",
+    "tutorial_queued_n",
     "tutorial_repeats",
+    "tutorial_shown_n",
     "unlock_life_index",
     "unlocked_final_n",
     "unlocks_in_life",
@@ -504,27 +525,31 @@
     "sim/scenariusze/regresja/m8_koperty.yaml",
     "sim/scenariusze/regresja/m9_lata.yaml",
     "sim/scenariusze/regresja/m10_drzewko.yaml",
-    "sim/scenariusze/regresja/m11_postacie.yaml"
+    "sim/scenariusze/regresja/m11_postacie.yaml",
+    "sim/scenariusze/regresja/m12_samouczek.yaml",
+    "sim/scenariusze/regresja/v3_koniec_gry.yaml"
   ],
   "last_regression": {
-    "date": "2026-11-08",
-    "commit": "f22f7cf + niezacommitowany M11 (gałąź m11-postacie, po D83: P-072/P-073/P-074 w danych, Q-212)",
+    "date": "2026-11-10",
+    "commit": "a16ba97 + niezacommitowane v3/M12 (D191 ceny perków I/II, D192 Szał 120, open_sealed true; hash scripts+data 0176a43509e0 stały od 14:50 do końca – zapis balance.json 14:50 bez zmiany wartości, m5 powtórzone: identyczne)",
     "result": [
-      "sim/wyniki/2026-11-08-2-m0-pusty/",
+      "sim/wyniki/2026-11-09-2-m0-pusty/",
       "…-2-m1-klepsydra/",
       "…-2-m2-posadzka/",
       "…-2-m3-blizny/",
       "…-2-m3-profile-pozne/",
       "…-2-m4-lada/",
-      "…-2-m5-schematy/",
-      "…-2-m6-ocaleni/",
-      "…-2-m7-trofea/",
-      "…-3-m8-koperty/",
-      "…-3-m9-lata/",
-      "…-3-m10-drzewko/",
-      "…-4-m11-postacie/"
+      "sim/wyniki/2026-11-10-2-m5-schematy/",
+      "…-m6-ocaleni/",
+      "…-m7-trofea/",
+      "…-m8-koperty/",
+      "…-m9-lata/",
+      "…-m10-drzewko/",
+      "…-m11-postacie/",
+      "…-m12-samouczek/",
+      "…-v3-koniec-gry/"
     ],
-    "verdict": "PRZECHODZI. m0–m10 = punkt M11 co do mediany (life_length_s, Krew, Dusze, Blizny, Lata: 1 434/1 434; jedyna różnica events_total +4 na odblokowanie z P-074 w życiach ≥ 6/12 – character_unlocked) – Skazaniec ma Skrzynię na starcie, cena schematu go nie dotyczy; m11: 27/27 kontroli (stara ×1,2 → manual_mult = 1 u wszystkich; nowe: Kat Zegarmistrza 15 Krwi, reszta 5, Skrzynia za 0), determinizm 180 par, 0 odrzuceń; zmiana median tylko Zegarmistrz (wszyscy) i Rzeźnik/Pokutnik u losowego (kupuje darmową Skrzynię)."
+    "verdict": "PRZECHODZI (m0–m12 + v3: kod 0, determinizm, 0 odrzuceń, wszystkie kontrole). Różnice vs punkty M11/M12-v3 wyjaśnione: pierwsze życia – zmieniają się tylko krwawy/chciwy (D192 Szał 120) i losowy (akcje M12/v3 na liście); drugie i dalsze życia – zakupy perków po D191. m9 i q249-blizny-dane z alarmem ‘PLIKI data/ ZMIENIŁY SIĘ’ – zapis balance.json 14:50 bez zmiany wartości (diff semantyczny vs HEAD = te same 5 pól; m5 przed/po identyczne)."
   },
   "baseline": {
     "m0-pusty": {
@@ -2294,6 +2319,151 @@
         ],
         "unpaid_share_max_median": 0.018
       }
+    },
+    "2026-11-09-blizny-tempo": {
+      "scenario": "sim/scenariusze/m13/blizny_tempo.yaml",
+      "seeds": "21000–26000",
+      "note": "kampania 10 żyć konto nowe: Blizny ż1 7,5–9; 10 min gry 2,5–3 perki; ż10 4–8 perków, Σ 52–110 Blizn; drzewo w życiu 104–266"
+    },
+    "2026-11-09-przeglad-m5": {
+      "scenario": "sim/scenariusze/m13/przeglad_m5.yaml",
+      "seeds": "31000–36000",
+      "note": "konto średnie krwawy 761–976 s vs duszny 301–306 s; tier III 0/252; waluta niewydana 50–90%"
+    },
+    "m12-samouczek": {
+      "date": "2026-11-10",
+      "first_life_s_novice": [
+        159.4,
+        246.9
+      ],
+      "first_life_s_novice_median": 200.5,
+      "tutorial_shown_life1_median": {
+        "nowicjusz": 21,
+        "pol-na-pol": 19.5,
+        "krwawy": 25,
+        "losowy": 12
+      },
+      "tutorial_shown_life1_range": [
+        13,
+        28
+      ],
+      "tutorial_lost_share_life1": [
+        0.31,
+        0.45
+      ],
+      "tutorial_flags_by_life3": {
+        "nowicjusz": 27.5,
+        "pol-na-pol": 26,
+        "krwawy": 31
+      },
+      "tutorial_never_shown_n": [
+        40,
+        47
+      ],
+      "machine_and_envelope_life1": 1.0,
+      "scars_life1_novice": [
+        5,
+        11
+      ],
+      "tutorial_repeats": 0,
+      "actions_rejected": 0
+    },
+    "m12-nowicjusz-pomocnicy": {
+      "date": "2026-11-10",
+      "pair_ratio_novice": {
+        "kat": 1.18,
+        "spow": 0.88
+      },
+      "pair_ratio_balanced": {
+        "kat": 1.05,
+        "spow": 0.88
+      },
+      "life_brak_s": {
+        "nowicjusz": 397.8,
+        "pol-na-pol": 352.8
+      },
+      "proposal": "P-082"
+    },
+    "m12-samouczek-kolejka": {
+      "date": "2026-11-10",
+      "queue_max": {
+        "1": [
+          17.5,
+          19
+        ],
+        "2": [
+          19,
+          21
+        ],
+        "3": [
+          19.5,
+          21
+        ],
+        "5": [
+          21,
+          22
+        ]
+      },
+      "note": "tutorial_shown_n życie 1 (pol-na-pol, nowicjusz) – queue_max nie jest dźwignią; do ż3 25,5–27,5 flag niezależnie"
+    },
+    "v3-koniec-gry": {
+      "date": "2026-11-10",
+      "wins": 17,
+      "game_end_settled_ok": 1.0,
+      "phase3_when_scene": 1.0,
+      "demon_phase_time_share_szybkie_lata": {
+        "1": "0,42–0,51",
+        "2": "0,38–0,49",
+        "3": "0–0,19"
+      },
+      "envelope_tear_delay_s": 0
+    },
+    "q249-blizny-dane": {
+      "date": "2026-11-10",
+      "perks_after_10min": [
+        1,
+        2
+      ],
+      "perks_after_life5": [
+        2,
+        4
+      ],
+      "perks_after_life10": {
+        "automation": 6,
+        "duszny": 5,
+        "krwawy": 7,
+        "pol-na-pol": 7,
+        "hazardzista": 3
+      },
+      "max_lives_without_purchase": {
+        "hazardzista": 4,
+        "inne": "1–2"
+      },
+      "equals": "blizny-weryfikacja ceny-I2-II15 (P-080 w pamięci) poza krwawym (D192)"
+    },
+    "q249-przeglad": {
+      "date": "2026-11-10",
+      "konto_srednie_life_s": {
+        "krwawy": [
+          665,
+          746
+        ],
+        "duszny": [
+          302,
+          306
+        ],
+        "pol-na-pol": [
+          402,
+          454
+        ],
+        "ostrozny": [
+          511,
+          600
+        ]
+      },
+      "krwawy_vs_duszny": "×2,2–2,4 (było ×2,5–3,2)",
+      "tier3_bought": "0/252",
+      "konto_nowe_life1": "= przeglad-m5 (open_sealed false) co do setnej"
     }
   },
   "elements": {
@@ -2410,13 +2580,23 @@
     "pact_choice": "aktywne (regresja/m11_postacie pakt-none/pakt-first, pact_pick_share)",
     "clockmaker_bane": "aktywne – martwy (m11/m11_zegarmistrz_ab)",
     "character_currency": "aktywne (first_blood_s, blood_zero_life)",
-    "character_d151": "aktywne (m11/m11_stres_odplyw)"
+    "character_d151": "aktywne (m11/m11_stres_odplyw)",
+    "novice_bot": "aktywne (M12, Q-134)",
+    "first_life_novice": "aktywne – zielone (200 s)",
+    "tutorial_density": "aktywne – żółte (ż1 19,5–25 > 15; do ż3 26–31 < 35; Q-251)",
+    "save_resume_determinism": "nie do zmierzenia (Q-250; GUT test_continue_deterministic)",
+    "envelope_closed_v3": "aktywne – zielone (tear 0 ticków, open_sealed true = false)",
+    "demon_phase_v3": "aktywne (demon_phase_max/time_s z unrest_stage + Próg)",
+    "game_end_continue_d196": "aktywne – zielone (17/17 wygranych przez continue_end)",
+    "helpers_novice_d97": "aktywne – żółte (Spowiednik ×0,88 → P-082)",
+    "scenario_checks_session": "aktywne (kontrole na metrykach sesji – sim_run.py, Q-249)"
   },
-  "commit": "f22f7cf",
+  "commit": "a16ba97",
   "dirty": true,
   "data_hashes": {
     "data/alembic_table.json": "7adef3bfea66",
-    "data/balance.json": "85d1bc62f2e5",
+    "data/audio.json": "b77d5ed3d03d",
+    "data/balance.json": "6fb5739ca1e8",
     "data/characters/butcher.tres": "0c7bace66f50",
     "data/characters/clockmaker.tres": "e99b0d95efae",
     "data/characters/condemned.tres": "049fb35c81a8",
@@ -2512,6 +2692,7 @@
     "data/fate_cards/year_reclaimed.tres": "7963bbc7cab4",
     "data/helpers/confessor.tres": "a2200610d6e3",
     "data/helpers/executioner.tres": "85af26da24d3",
+    "data/intro.json": "55e4d89505cf",
     "data/machines/acid_vat.tres": "c047c1913e48",
     "data/machines/blood_jar.tres": "5b6caf78d008",
     "data/machines/breath_chamber.tres": "e7c4b34b94bc",
@@ -2527,36 +2708,36 @@
     "data/parts/scrap.tres": "8e76aa5d0647",
     "data/perks/borrowed_minute.tres": "f0290d0e9eac",
     "data/perks/careful_hands.tres": "a5904b965c7b",
-    "data/perks/chalk_outline.tres": "6f38dde6c9a0",
+    "data/perks/chalk_outline.tres": "9dd492ca5b03",
     "data/perks/chapel_key.tres": "263a23609f28",
-    "data/perks/cheap_envelopes.tres": "f9da4c569d76",
+    "data/perks/cheap_envelopes.tres": "4f963d159b0f",
     "data/perks/cheaper_ink.tres": "aed0097b4e84",
     "data/perks/clockwork_heart.tres": "10be891d93c7",
     "data/perks/deep_reserve.tres": "fd53fba00c25",
-    "data/perks/deeper_pockets.tres": "49527bae13e0",
-    "data/perks/fifth_slot.tres": "a5b5dfc31d05",
+    "data/perks/deeper_pockets.tres": "38a105aa21fd",
+    "data/perks/fifth_slot.tres": "ae9a432bb6df",
     "data/perks/free_reroll.tres": "5ad069803d40",
-    "data/perks/longer_queue.tres": "c2999638a0fb",
+    "data/perks/longer_queue.tres": "d96703661ebd",
     "data/perks/masters_workshop.tres": "22ec55850d3e",
     "data/perks/mercy_ledger.tres": "996c127e8fc8",
     "data/perks/one_more_chance.tres": "0351f17afee0",
     "data/perks/one_stays.tres": "765f9777a263",
     "data/perks/open_door.tres": "f5b230becaed",
-    "data/perks/pact_of_flesh.tres": "dd31a6c657e4",
-    "data/perks/pact_of_hours.tres": "b0210168eec6",
-    "data/perks/pact_of_the_flock.tres": "6e644e4830ff",
+    "data/perks/pact_of_flesh.tres": "e3702cb2770e",
+    "data/perks/pact_of_hours.tres": "8e0b38035cad",
+    "data/perks/pact_of_the_flock.tres": "1c07df7a6420",
     "data/perks/prayer_bones.tres": "68ca307d26f0",
     "data/perks/quartz_seed.tres": "d5cab157c2ae",
-    "data/perks/quick_recruit.tres": "de9c51d6ba37",
+    "data/perks/quick_recruit.tres": "cb7750c52393",
     "data/perks/remembered_drawing.tres": "b5f73cc64aed",
     "data/perks/richer_damned.tres": "314ec6579dc2",
-    "data/perks/ripe_sinners.tres": "089fb7138e44",
-    "data/perks/sand_reserve.tres": "73f64aac63ee",
-    "data/perks/scrap_stash.tres": "aa9a73b3ee59",
-    "data/perks/slow_grains.tres": "1c8543d50dbf",
-    "data/perks/steady_hand.tres": "06eddc454922",
+    "data/perks/ripe_sinners.tres": "23fdac858907",
+    "data/perks/sand_reserve.tres": "09d2a07112c4",
+    "data/perks/scrap_stash.tres": "4d4357814910",
+    "data/perks/slow_grains.tres": "d159641fa091",
+    "data/perks/steady_hand.tres": "4427495fe0c1",
     "data/perks/third_hand.tres": "1ec4a92242c5",
-    "data/perks/torn_corner.tres": "9d974dd726bf",
+    "data/perks/torn_corner.tres": "f2cc79f7fdf3",
     "data/perks/turned_glass.tres": "92879f8a0dba",
     "data/perks/wax_seal.tres": "0d13dfb8b4b6",
     "data/rooms/alembic.tres": "be7755ae6df0",
@@ -2609,7 +2790,7 @@
     "data/sins/wrath.tres": "b7e5ce0ff316",
     "data/stats.json": "86aff086a0c9",
     "data/trophies.json": "5bca494d84cb",
-    "data/tutorial.json": "833f8003938f",
+    "data/tutorial.json": "6b1acbfa0069",
     "data/upgrade_nodes/drive_dc_0.tres": "707f2732ca19",
     "data/upgrade_nodes/drive_dc_1.tres": "38f08b86486e",
     "data/upgrade_nodes/drive_dc_2.tres": "5c61ed345c43",
@@ -2748,6 +2929,7 @@
     "buy_sieve",
     "rosary_pick",
     "buy_envelope",
+    "tear_envelope",
     "reveal_card",
     "reveal_all",
     "pick_card",
@@ -2770,7 +2952,15 @@
     "next_life",
     "continue_unlock",
     "play_as",
-    "pact_choose"
+    "pact_choose",
+    "open_menu",
+    "resume",
+    "main_menu",
+    "quit",
+    "continue_run",
+    "select_circle",
+    "skip_tutorial",
+    "reset_tutorial"
   ],
   "events_known": [
     "life_started",
@@ -2882,6 +3072,7 @@
     "marked_resolved",
     "chute_upgraded",
     "envelope_bought",
+    "envelope_placed",
     "envelope_torn",
     "card_revealed",
     "card_picked",
@@ -2927,9 +3118,22 @@
     "rings_changed",
     "character_unlocked",
     "character_selected",
-    "pact_chosen"
+    "pact_chosen",
+    "tutorial_hint",
+    "tutorial_queued",
+    "tutorial_dropped",
+    "tutorial_reset",
+    "screen_changed",
+    "menu_opened",
+    "menu_closed",
+    "run_saved",
+    "run_loaded",
+    "run_cleared",
+    "run_suspended",
+    "circle_selected",
+    "quit_requested"
   ],
-  "updated": "2026-11-08",
+  "updated": "2026-11-10",
   "bot_profiles": {
     "losowy": "random",
     "bezczynny": "idle",
@@ -2948,12 +3152,14 @@
     "envelopes": "pole `envelopes` w profilu (buy/free/fine_print_max_seals/play_hand/reroll/black_reserve_s) + Analityk: reroll `before`, `envelopes_patch` (bot_strategy.gd); izolacja `parametry_bota: {envelopes: {}}`",
     "years": "pole `years` w profilu (last_chance, tribute_mult, seal_from_stage, years_reserve, break_tags, prefer_tags, seal_first) albo DEFAULT_YEARS (bloody, soulful); `parametry_bota: {years: {}}` = tylko domykanie nakładek (M9)",
     "chciwy": "greedy (sim/boty/chciwy.json – trasa krwawego, polityka Lat: Pieczęć od etapu 1, reroll ≤ 3, Klucz na rok, Zerwanie heavy_sand, rezerwa 0)",
-    "upgrades": "M10: params.upgrades w każdym profilu (BotBase.upgrade_step: nodes → branches, reserve_s, spend_pct, max_per_step; brak = DEFAULT_UPGRADES bloody/soulful/automation); `branches: [none]` = tylko ścieżka `nodes`; bot losowy kupuje losowo (izolacja: upgrade_tree.cost_base 1 000 000)"
+    "upgrades": "M10: params.upgrades w każdym profilu (BotBase.upgrade_step: nodes → branches, reserve_s, spend_pct, max_per_step; brak = DEFAULT_UPGRADES bloody/soulful/automation); `branches: [none]` = tylko ścieżka `nodes`; bot losowy kupuje losowo (izolacja: upgrade_tree.cost_base 1 000 000)",
+    "nowicjusz": "novice (scripts/sim/bots/bot_novice.gd – Analityk; sim/boty/nowicjusz.json = pol-na-pol + novice {delay_min_s 2, delay_max_s 6, error_rate 0,1}; Q-134, Q-225)"
   },
   "results_policy": "do końca MVP (autor 2026-11-02): w sim/wyniki tylko podsumowanie.md, wynik.json, scenariusz.yaml; --zachowaj-dzienniki = pełny zapis",
   "scenario_keys_m7": "nadpisania_stale (nadpisania poza etykietą wariantu), odrzucenia_znane {bot: {max, q}}",
   "scenario_keys_m8": "sumy [metryka] (Σ kolumn na grupę w wynik.json), wiersze [metryka] (wartości per życie – pary A/B bez dane.csv), pule grupuj: wszystko",
   "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)",
   "scenario_keys_m10": "max_ticks (od M10 kampanie 96 000 = 80 min – M9 cięło na 20:00); nadpisania definicji węzłów `upgrade_nodes/<id>.<pole>` (value, stat, op, extra – lista słowników); `bot.upgrades`, `bot.economy_patch` w wariancie; od 2026-11-08: kampanie na seedach rozstawionych o ≥ 1000 (seed życia = seed + nr życia – 4000/4001/4002 to przesunięte kopie); metryki sand_net_rate_{60,180}s_active (okno w czasie bez pauz), dragnet_waves_n/dragnet_share/dragnet_victims_n (wave_fell.dragnet), kill_cap_final (extra_totals), lever7_bought (spring_bc_6; tally_* usunięte)",
-  "scenario_keys_m11": "pozwol_zablokowane (domyślnie: postać ≠ condemned → --allow-locked); `_krag: n` w wariancie (Krąg na wariant – ekran Paktu); `bot.pact: none|first|<id>`; delta_postaci {metryka, odniesienie, prog, zycie, alarm} → wynik.json delta_postaci (H4, pary seedów); kontrola `postac:`; wiersze z kolumną character; metryki sesji słownikowe (unlock_life_index.<id>, pact_pick_share.<id>); nadpisania `characters.*`, `characters/<id>.{start_machine,bane,unlock}`, `schematics/<id>.cost`; bot_strategy use_start_machine (domyślnie true)"
+  "scenario_keys_m11": "pozwol_zablokowane (domyślnie: postać ≠ condemned → --allow-locked); `_krag: n` w wariancie (Krąg na wariant – ekran Paktu); `bot.pact: none|first|<id>`; delta_postaci {metryka, odniesienie, prog, zycie, alarm} → wynik.json delta_postaci (H4, pary seedów); kontrola `postac:`; wiersze z kolumną character; metryki sesji słownikowe (unlock_life_index.<id>, pact_pick_share.<id>); nadpisania `characters.*`, `characters/<id>.{start_machine,bane,unlock}`, `schematics/<id>.cost`; bot_strategy use_start_machine (domyślnie true)",
+  "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)"
 }

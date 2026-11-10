@@ -1,6 +1,8 @@
 extends GutTest
 ## M3 §12: ScarTreeSystem – cena, wymagania, zakup, reset, Pakty, akcje GameAPI miedzy zyciami.
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -77,7 +79,7 @@ func test_buy_deducts_and_saves_paid() -> void:
 
 func test_buy_saves_meta_to_disk() -> void:
 	var old_path := Save.path
-	Save.path = "user://test_scar_tree_save.json"
+	Save.path = TMP.path("test_scar_tree_save.json")
 	Save.enabled = true
 	Meta.scars = 10
 	_buy("sand_reserve")

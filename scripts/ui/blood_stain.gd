@@ -25,7 +25,12 @@ func setup(victim_id: int, center: Vector2) -> void:
 	texture = tex
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode = TextureRect.STRETCH_SCALE
-	size = Vector2(tex.get_size()) * s
+	# v3 (G5): plama v3 64×48… × display_scale (CellarArt), obrót o 90° zamienia boki; filtr liniowy
+	var sz := UiAssets.screen_size(id)
+	size = Vector2(sz.y, sz.x) if quarter % 2 == 1 else sz
+	UiAssets.linear(self, UiAssets.is_art(id))
+	if UiAssets.is_art(id):
+		s = 1
 	position = (center - size * 0.5).floor()
 	position = Vector2(position.x - fposmod(position.x, s), position.y - fposmod(position.y, s))
 

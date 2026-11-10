@@ -1,0 +1,73 @@
+{
+ "thing": "machine",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "machine_gear_16_ash",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/gear_16_ash.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/gear_16_ash.png",
+   "gore": "none"
+  },
+  {"id": "machine_gear_16_flesh",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/gear_16_flesh.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/gear_16_flesh.png",
+   "gore": "none"
+  },
+  {"id": "machine_gear_24_ash",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/gear_24_ash.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/gear_24_ash.png",
+   "gore": "none"
+  },
+  {"id": "machine_gear_32_panel",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/gear_32_panel.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/gear_32_panel.png",
+   "gore": "none"
+  },
+  {"id": "machine_gear_48_panel",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/gear_48_panel.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/gear_48_panel.png",
+   "gore": "none"
+  },
+  {"id": "machine_hub",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/hub.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/hub.png",
+   "gore": "none"
+  },
+  {"id": "machine_node_next",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/node_next.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/node_next.png",
+   "gore": "none"
+  },
+  {"id": "machine_node_owned",
+   "frames": [
+    {"split": "v3:assets/Animations/machine/node_owned.png", "n": 8}
+   ],
+   "source": "assets/Animations/machine/node_owned.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "gear_16_flesh", "strip": "machine_gear_16_flesh", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_16_ash", "strip": "machine_gear_16_ash", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_24_ash", "strip": "machine_gear_24_ash", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "gear_32_panel", "strip": "machine_gear_32_panel", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "gear_48_panel", "strip": "machine_gear_48_panel", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "hub", "strip": "machine_hub", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [3, 3, 3, 3, 3, 3, 3, 3], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "node_owned", "strip": "machine_node_owned", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": null},
+  {"name": "node_next", "strip": "machine_node_next", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null}
+ ]
+}

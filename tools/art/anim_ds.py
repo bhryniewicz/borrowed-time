@@ -1,15 +1,16 @@
-"""Animacje → sekcja „Animacje” systemu designu „Borrowed Time”.
+"""Animacje v3 → wpisy animacji w sekcjach systemu designu „Borrowed Time”.
 
-Z animacji (art/anim/<rzecz>/<id>.json) robi wpis do sekcji: animowany podgląd GIF, tabelę
-(pliki, klatki, fps, czas, pętla, uderzenie, krew, Godot) i taśmę klatek z numerami i tikami
-(klatka uderzenia w ramce alarm) – tak jak wpisy, które już są w systemie. Obrazy idą do
-markdownu jako data: URI, bo sekcje systemu pokazują tylko takie obrazy.
+Z animacji opisanej w art/anim_v3/<rzecz>.json (taśma assets/anim/<rzecz>/…, zbudowana przez
+tools/art/anim_v3.py build) robi wpis do sekcji: animowany podgląd GIF, tabelę (pliki, klatki, fps, czas,
+pętla, uderzenie, krew, Godot) i taśmę klatek z numerami i tikami (klatka uderzenia w ramce alarm).
+Obrazy idą do markdownu jako data: URI, bo sekcje systemu pokazują tylko takie obrazy.
+Ilustracje v3 są pomniejszane do podglądu (LANCZOS), małe kadry powiększane całkowicie.
 
-Użycie:
-  python3 tools/art/anim_ds.py files art/anim/<rzecz>/<id>.json ...
-      → art/previews/<id>_ds.gif (podgląd do systemu: pętla, przy akcji pauza 0,9 s na końcu)
-        i art/previews/<id>_ds_strip.png (taśma z numerami); do wgrania jako zasoby
-  python3 tools/art/anim_ds.py apply <plik sekcji.md> art/anim/<rzecz>/<id>.json ... \
+Użycie (<anim> = <rzecz>:<animacja>, np. machine_rack:work; samo <rzecz> = wszystkie jej animacje):
+  python3 -I tools/art/anim_ds.py files <anim> ...
+      → art/previews/<id>_ds.gif (pętla, przy akcji pauza 0,9 s na końcu) i art/previews/<id>_ds_strip.png
+        (taśma z numerami); <id> = <rzecz>_<animacja>; do wgrania jako zasoby grupy Animations
+  python3 -I tools/art/anim_ds.py apply <plik sekcji.md> <anim> ... \
         [--part "Maszyna Wyroku"] [--title "Execute"] [--note "Opis ruchu w jednym zdaniu."] [--group "Kat"]
       <plik sekcji.md> = kopia dowolnej sekcji systemu designu (np. <dir>/project/02-Pulapki.md,
         03-Pomocnicy.md, 04-Koperty-i-karty.md, 01-6-Ekrany-Perki-w-grze.md)
@@ -17,118 +18,48 @@ Użycie:
         --part „tekst” → na końcu części, której nagłówek (## lub ###) zawiera ten tekst (brak → błąd);
         bez --part → w części „## … `<rzecz>/`”, a gdy jej nie ma – zakłada „## <group> · `<rzecz>/`”
         przed „## Dodawanie animacji” albo na końcu pliku
-
-<rzecz> = pole "character" w JSON-ie (executioner, machine, …) = folder w grupie zasobów Animations.
 """
 from __future__ import annotations
 
 import base64
 import io
-import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import anim  # noqa: E402  (ten sam katalog: paleta, walidacja, klatki)
+import anim_v3 as T  # noqa: E402  (ten sam katalog: opisy, taśmy, podglądy)
 
-ROOT = anim.ROOT
+ROOT = T.ROOT
 SECTION_LIMIT = 180_000  # bajtów; sekcja systemu ma limit ok. 200 KB
-
-# Cyfry 3×5 do numerów klatek na taśmie (pixel font, bez wygładzania).
-GLYPHS = {
-    "0": ["###", "#.#", "#.#", "#.#", "###"], "1": [".#.", "##.", ".#.", ".#.", "###"],
-    "2": ["###", "..#", "###", "#..", "###"], "3": ["###", "..#", ".##", "..#", "###"],
-    "4": ["#.#", "#.#", "###", "..#", "..#"], "5": ["###", "#..", "###", "..#", "###"],
-    "6": ["###", "#..", "###", "#.#", "###"], "7": ["###", "..#", ".#.", ".#.", ".#."],
-    "8": ["###", "#.#", "###", "#.#", "###"], "9": ["###", "#.#", "###", "..#", "###"],
-    "·": ["...", "...", ".#.", "...", "..."], "×": ["...", "#.#", ".#.", "#.#", "..."], " ": ["...", "...", "...", "...", "..."],
-}
+DS_TARGET = 120  # px – dłuższy bok klatki w podglądzie systemu (limit rozmiaru sekcji)
 
 
-def load(path: str) -> tuple[dict, Path]:
-    p = Path(path)
-    p = p if p.is_absolute() else ROOT / p
-    src = json.loads(p.read_text(encoding="utf-8"))
-    errs = anim.validate(src, anim.palette())
-    if errs:
-        raise SystemExit(f"{p}: błędy:\n  " + "\n  ".join(errs))
-    return src, p
-
-
-def rgb(h: str) -> tuple[int, int, int]:
-    h = h.lstrip("#")
-    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
-
-
-def scale_for(w: int, h: int) -> int:
-    return max(2, min(6, 150 // max(w, h)))
+def load(arg: str) -> list[dict]:
+    thing, _, name = arg.partition(":")
+    spec = T.load(thing)
+    out = []
+    for a in spec["animations"]:
+        if name and a["name"] != name:
+            continue
+        st = next(s for s in spec["strips"] if s["id"] == a["strip"])
+        out.append({"id": f"{thing}_{a['name']}", "character": thing, "animation": a["name"],
+                    "images": T.anim_frames(spec, a), "fps": a["fps"], "loop": a["loop"],
+                    "durations": a["durations"], "hit_frame": a.get("hit_frame"),
+                    "gore": st.get("gore"), "out": f"assets/anim/{thing}/{a['strip']}.png",
+                    "title": a.get("title"), "note": a.get("note")})
+    if not out:
+        raise SystemExit(f"{arg}: brak animacji {name!r} w art/anim_v3/{thing}.json")
+    return out
 
 
 def gif_bytes(src: dict) -> bytes:
-    from PIL import Image
-    pal = anim.palette()
-    frames = [anim.frame_img(f, pal) for f in src["frames"]]
-    w, h = frames[0].size
-    k = scale_for(w, h)
-    pad = 4 * k
-    bg = pal["A"][:3]
-    dur = src.get("durations") or [1] * len(frames)
-    ms = [max(20, round(1000 * d / src["fps"])) for d in dur]
-    if not src.get("loop"):
-        ms[-1] += 900  # akcja: chwila przytrzymania przed powtórką podglądu
-    out = []
-    for f in frames:
-        c = Image.new("RGBA", (w * k + 2 * pad, h * k + 2 * pad), bg + (255,))
-        c.alpha_composite(f.resize((w * k, h * k), Image.NEAREST), (pad, pad))
-        out.append(c.convert("RGB").quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
-    buf = io.BytesIO()
-    out[0].save(buf, "GIF", save_all=True, append_images=out[1:], duration=ms, loop=0, disposal=1)
-    return buf.getvalue()
-
-
-def text(img, x: int, y: int, s: str, color, k: int = 2) -> None:
-    px = img.load()
-    for ch in s:
-        g = GLYPHS.get(ch, GLYPHS[" "])
-        for gy, row in enumerate(g):
-            for gx, c in enumerate(row):
-                if c == "#":
-                    for dy in range(k):
-                        for dx in range(k):
-                            tx, ty = x + gx * k + dx, y + gy * k + dy
-                            if 0 <= tx < img.width and 0 <= ty < img.height:  # poza obrazem → pomiń
-                                px[tx, ty] = color
-        x += 4 * k
+    return T.gif_bytes(src["images"], src["durations"], src["fps"], src["loop"], target=DS_TARGET, colors=96)
 
 
 def strip_bytes(src: dict) -> bytes:
-    """Taśma jak AnimationStrip w systemie: komórki void-2 z ramką, numer · ×tiki, uderzenie w ramce alarm."""
-    from PIL import Image, ImageDraw
-    pal = anim.palette()
-    frames = [anim.frame_img(f, pal) for f in src["frames"]]
-    w, h = frames[0].size
-    k = 3 if max(w, h) <= 32 else 2
-    dur = src.get("durations") or [1] * len(frames)
-    hit = src.get("hit_frame")
-    labels = [f"{i + 1} · ×{dur[i]:g}" for i in range(len(frames))]
-    # komórka co najmniej tak szeroka jak najdłuższa etykieta (wąskie kadry: etykiety nie nachodzą)
-    cw, ch = max(w * k + 12, max(len(t) * 8 - 2 for t in labels) + 8), h * k + 12 + 14
-    gap, edge = 6, 8
-    img = Image.new("RGB", (edge * 2 + len(frames) * cw + (len(frames) - 1) * gap, edge * 2 + ch), pal["V"][:3])
-    d = ImageDraw.Draw(img)
-    for i, f in enumerate(frames):
-        x0 = edge + i * (cw + gap)
-        d.rectangle([x0, edge, x0 + cw - 1, edge + ch - 1], fill=pal["V"][:3], outline=(0, 0, 0), width=2)
-        ring = pal["R"][:3] if i == hit else pal["A"][:3]
-        d.rectangle([x0 + 2, edge + 2, x0 + cw - 3, edge + ch - 3], outline=ring, width=2)
-        big = f.resize((w * k, h * k), Image.NEAREST)
-        img.paste(big, (x0 + (cw - w * k) // 2, edge + 6), big)
-        label = labels[i]
-        tw = len(label) * 8 - 2
-        text(img, x0 + (cw - tw) // 2, edge + ch - 15, label, pal["R"][:3] if i == hit else pal["F"][:3])
+    img = T.sheet_image(src["images"], src["durations"], src.get("hit_frame"), target=DS_TARGET)
     buf = io.BytesIO()
-    img.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True)
+    img.quantize(colors=128, method=T.Image.Quantize.MEDIANCUT, dither=T.Image.Dither.NONE).save(buf, "PNG", optimize=True)
     return buf.getvalue()
 
 
@@ -142,8 +73,8 @@ def secs(t: float) -> str:
 
 def entry(src: dict, title: str, note: str) -> str:
     rz, fid = src.get("character", "misc"), src["id"]
-    n = len(src["frames"])
-    w, h = len(src["frames"][0][0]), len(src["frames"][0])
+    n = len(src["images"])
+    w, h = src["images"][0].size
     dur = src.get("durations") or [1] * n
     ticks = sum(dur)
     hit = src.get("hit_frame")
@@ -234,10 +165,10 @@ def main() -> int:
 
     title, note, group, part = opt("--title"), opt("--note"), opt("--group"), opt("--part")
     if len(a) >= 2 and a[0] == "files":
-        files([load(p)[0] for p in a[1:]])
+        files([s for p in a[1:] for s in load(p)])
         return 0
     if len(a) >= 3 and a[0] == "apply":
-        apply(Path(a[1]), [load(p)[0] for p in a[2:]], title, note, group, part)
+        apply(Path(a[1]), [s for p in a[2:] for s in load(p)], title, note, group, part)
         return 0
     print(__doc__)
     return 2

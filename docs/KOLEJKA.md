@@ -136,7 +136,7 @@ Po co: czysta konsola (jedyny punkt blokujący recenzji M12, odłożony przez au
 Kontrakt: `scripts/main/audio.gd`, testy `tests/unit/test_audio_*`.
 Blokuje: nie (gra działa; błąd tylko przy wyjściu).
 
-### Q-232 · od: kustosz (recenzja M12, D174) → do: grafik · 2026-11-08 · ODŁOŻONE (polecenie autora)
+### Q-232 · od: kustosz (recenzja M12, D174) → do: grafik · 2026-11-08 · ODŁOŻONE (polecenie autora) · dotyczy tylko UI po D175 (09.11.2026)
 Potrzeba: `Color(0,0,0,1)` w `main_theme.tres` (poza 17 tokenami palety) – zamienić na token (`Pal.VOID`) w generatorze `art/theme/gen_theme.py`.
 Po co: CLAUDE.md (tylko 17 tokenów); odłożone, bo autor zaraz zmienia cały system designu.
 Kontrakt: `main_theme.tres`, `art/theme/gen_theme.py`.
@@ -178,7 +178,86 @@ Po co: kamień M12 §5 (nowe kontrole w harnessie).
 Kontrakt: `tools/harness/`.
 Blokuje: nie.
 
+### Q-239 · od: kustosz (uwagi autora z gry 09.11) → do: analityk · 2026-11-09
+Potrzeba: zmierzyć tempo zdobywania Blizn („10 min gry → dużo drzewka”) i wyrównać balans przynajmniej po M5 (P-077).
+Po co: uwaga autora z gry. Kontrakt: raport w `docs/balans/`, propozycje w `DECYZJE.md` §7. Blokuje: nie.
+
+### Q-241 · od: kustosz (D179, D180, D182, D183, D190) → do: grafik, animator · 2026-11-09
+Potrzeba: wdrożenie D177–D190: 26 ilustracji kart v3; ekran rostera i odblokowania; Koniec życia pełnoekranowy + animacja śmierci demona (paszcza, zielone światło); fazy demona wg Niepokoju (ok. 6 taśm ust); przejścia v3 (szybkie); BUILD A MACHINE; oferta schematu pełnoekranowa; Koniec gry (THE CIRCLE IS CLOSED); przygaszenie zamiast pasków na Kajdanach; nowe tło drzewka Maszyny; poprawa grafik postaci.
+Kontrakt: `data/assets.json`, `_reduced` dla krwi. Blokuje: nie.
+
+### Q-242 · od: kustosz (uwagi autora 09.11) → do: grafik, animator · 2026-11-09
+Potrzeba: podnieść jakość grafiki, płynniejsze animacje (więcej klatek/fps), zmienić demona na Ladzie, nowy koncept Alembiku, poprawić prawy panel Piwnicy – **po odpowiedziach autora** (J4, demon Lady, koncept Alembiku – otwarte; P-078, P-079).
+Blokuje: tak (czeka na autora).
+
+### Q-244 · od: mechanik (v3, D179) → do: reżyser (`project.godot`) · 2026-11-09
+Potrzeba: akcje wejścia ekranu Koperty v3 (`SPACE TEAR IT OPEN · R REROLL · ESC BACK TO THE CELLAR`) w `[input]`: `envelope_tear` = Space (`physical_keycode` 32), `envelope_reroll` = R (`physical_keycode` 82); Esc – istniejące `ui_cancel` / `pause_menu` (4194305), bez nowej akcji. Wpisy w formacie jak `toggle_fullscreen` (`"deadzone": 0.2`, `InputEventKey` z `physical_keycode`).
+Po co: UI mapuje klawisze na istniejące akcje `GameAPI` (`tear_envelope` → `reveal_all` → `take_envelope`; `reroll_envelope`) – logika tego nie potrzebuje, tylko Grafik (alternatywa: `event.physical_keycode == KEY_SPACE` w `_unhandled_input` ekranu, bez zmiany `project.godot`).
+Kontrakt: `project.godot` (Reżyser), `API.md` §2.3 „Klawisze ekranu Koperty”.
+Blokuje: nie.
+
+### Q-245 (b) · od: mechanik (v3) → do: kustosz → autor · 2026-11-09
+Potrzeba: Piwnica J4 – `HELPERS · TALK 0:15` i `DEMON · UPKEEP 0:40` nie mają odpowiednika w grze (podstawione: najbliższe UPKEEP pomocnika i najbliższe zdarzenie demona w `run.cellar_panel`). Rekomendacja: przyjąć i zmienić napisy w makiecie. Część (a) → Q-245a (zamknięte).
+Blokuje: nie. Czeka na autora (Piwnica J4).
+
+### Q-248 · od: analityk (P-077 „wyrównanie po M5”, Q-113, D85) → do: mechanik, kustosz → autor (M13) · 2026-11-09
+Potrzeba: decyzja o zasadzie dla Maszyn tier III (i płatnego tier II) – jedna liczba tego nie domyka. Pomiar [sim] (pełna gra, konto średnie, 4 boty × 6 seedów 31000–36000, `sim/wyniki/2026-11-09-przeglad-m5*/`): **tier III 0/252 żyć** (cel 60 ofiar spełniony u krwawego w 83–100% żyć ok. 7:00, u próby 50–83%); tier II kupowany prawie wyłącznie z darmowej oferty 5:00. Zapas piasku krwawego po spełnieniu celu: mediana 37 s, maks. 83 s (seed 31000) – cena 3:00 jest nieosiągalna. Dźwignie: `schematics.cost.tier3.sand_s` 180 → 90 – wynik identyczny co do setnej; → 60 – tier III u krwawego 1/6 żyć i życie −12% (958 → 847 s); `tier2.sand_s` 75 → 30 – krwawy −32%, próba +37% (szum 6 seedów, brak kierunku). Tier II/III to dziś „pułapka czasu” (D85) – zakup skraca życie.
+Po co: martwy element (< 5%) w Stole; autor prosi o wyrównanie balansu do M5.
+Stan: autor 09.11.2026 (D193): „pomyślimy później” – zostaje otwarte do M13.
+Kontrakt: propozycja zasady (np. piasek w cenie tier III → waluta/Złom; zwrot czasu z ofiar tier III; tier III bez piasku za kryształy) – Kustosz do `PYTANIA_DO_AUTORA.md`, pomiar Analityka w M13 (`m13/przeglad_m5_stol_piasek` jako szablon).
+Blokuje: nie.
+
+### Q-250 · od: analityk (Q-249, Q-225 p. 1) → do: mechanik · 2026-11-10
+Potrzeba: flaga runnera do pomiaru determinizmu **save → load → continue** na prawdziwej logice: `--resume-at-s=<s>` (lista dozwolona, np. `--resume-at-s=60,140`) – w danej sekundzie życia `Save.run_to_dict()` → JSON (tekst) → `GameAPI.resume_from_save(d)` z tym samym obiektem bota, dalej jak zwykle; w summary pole `resumed: [{at_s, ok}]`, w dzienniku `run_saved`/`run_loaded` jak w grze (Analityk porównuje dziennik z przebiegiem bez flagi z pominięciem `run_suspended`/`run_loaded`/`run_saved`).
+Po co: Q-225 p. 1 („szerszy zestaw seedów/botów i kampania”) – dziś determinizm zapisu pilnuje tylko `test_continue_deterministic` (balanced, seed 5, 140 s); w `sim/KATALOG.md` element ma status `nie do zmierzenia`. Z flagą: `regresja/m12_samouczek` dostaje wariant z zapisem w 60 s i 140 s × 4 boty × 6 seedów × 3 życia (≈ 2 min).
+Kontrakt: `scripts/sim/sim_session.gd` (`_parse_args`, `_play_lives`), `docs/mechaniki/symulacja.md` §M12, `ustawienia_i_zapis.md` §3.5. Bez zmian w logice gry.
+Blokuje: nie.
+
+### Q-251 · od: analityk (Q-249, Q-225 p. 2) → do: mechanik, kustosz → autor · 2026-11-10
+Potrzeba: rozstrzygnąć cel gęstości samouczka i – jeśli zostaje „≤ 15 kwestii w życiu 1” (Q-225) – rozłożyć kwestie życia 1 w `data/tutorial.json` (`delay_s` / warunek „od życia 2” dla wybranych flag). Pomiar [sim] (`sim/wyniki/2026-11-10-m12-samouczek/`, `…-m12-samouczek-kolejka/`, konto nowe, 6 seedów × 3 życia): **życie 1 = 19,5–25 kwestii** (min–max 13–28; nowicjusz 21) przy życiu ~200 s – demon mówi ~50% życia 1 (5 s/kwestia); 31–45% kolejki przepada (`queue_full`); nowicjusz seed 1 – 8 kwestii w pierwszych 36 s (m.in. `FIRST_UPGRADE_INSTALLED` w 0:16, `FIRST_SCHEMATIC_BOUGHT` w 0:26, `FIRST_HOOK`/`FIRST_TROPHY` wyrzucone w 0:08–0:13). Równocześnie **do końca życia 3 tylko 26–31 z 73 flag** (mechaniki/14 §7 chce 35–60; 40–47 niepokazanych – Lata/Kajdany/tier III/drzewo nie pojawiają się w 3 krótkich życiach). Dźwignia `tutorial.queue_max` 1/2/3/5 **nie działa**: życie 1 = 17,5–22, do życia 3 = 25,5–27,5 (zmienia się tylko udział przepadłych 0,22–0,59).
+Po co: Q-225 (alarm > 15 w życiu 1) i mechaniki/14 §7 (35–60 do życia 3) to dziś dwa sprzeczne progi; czytelności i odczucia „demon gada za dużo” symulacja nie mierzy – decyzja autora po playteście.
+Kontrakt: `data/tutorial.json` (`delay_s`, ewentualnie nowe pole `from_life`), `docs/mechaniki/14_samouczki.md` §7; pomiar po zmianie: `regresja/m12_samouczek` (pasma w scenariuszu do przestawienia).
+Blokuje: nie.
+
 ## Zamknięte
+
+### Q-240 · od: kustosz (D179, Q-151) → do: mechanik · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
+Potrzeba: akcja/stan zamkniętej Koperty („CLICK TO TEAR IT OPEN”) w `GameAPI` – rozerwanie osobnym krokiem (Q-151).
+Po co: D179. Kontrakt: `docs/mechaniki/API.md`, SLOWNIK. Blokuje: nie (Grafik może użyć istniejącej akcji otwarcia do czasu).
+Zrobione (mechanik, 2026-11-09): stan sesji `closed` (`phase: closed`), akcja `tear_envelope` (jedyna w stanie `closed`; potem `reveal`), zdarzenie `envelope_placed {envelope, pick, count, free}` przy zakupie, `envelope_torn` przy rozerwaniu; karty losowane przy zakupie jak w M8 (ten sam seed = te same karty; symulacje bez zmian); `balance.json → envelopes.open_sealed` (true; false = przebieg M8); REROLL dopiero po rozerwaniu (why `closed`); Drobny Druk bez stanu `closed`; `BotBase` rozrywa od razu; `ACTION_TEAR_ENVELOPE` w `strings.csv`. `API.md` §2.3, §3, §4.6; `mechaniki/10` §2.13 p. 5. Nazwy do SLOWNIK – Q-246.
+
+### Q-243 · od: animator (A4) → do: grafik, mechanik · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
+Potrzeba: podpięcie taśm A4 (pakiet `art/v3/manifest_A4.json`, `placeholder` do akceptacji autora).
+- **Grafik – węzeł przejścia w routerze:** `CanvasLayer` nad ekranami, `AnimatedSprite2D` (`sprite_frames` = `res://assets/anim/transition/transition.tres`, `centered = false`, `scale = (3, 3)`, `texture_filter = LINEAR`); `play(&"sand"|&"ink"|&"veil"|&"hourglass")`; na `frame_changed` przy `frame == sprite_frames.get_meta("hit_frame")[anim]` podmiana ekranu pod nakładką; `animation_finished` → ukryj. Czasy 450/400/450/700 ms; welon 300 ms (Ręka, oferta demona) = `speed_scale = 1.5`. `Settings.reduce_motion` → natychmiastowa podmiana bez nakładki. Przypisanie wg README v3: sand – BUILD/Warsztat/szczegół Maszyny/Pomocnicy, ink – Schematy/Drzewo Blizn, hourglass – Lada Demona, veil – Koperty/Zaplecze (+ Ręka/oferta 300 ms).
+- **Grafik – Koniec życia:** `res://assets/anim/demon_death/demon_death.tres`, animacja `beam` (13 kl., 12 fps, 1,5 s, `hit_frame` 9 = błysk; tu dźwięk/wstrząs), `scale = (2, 2)` na pełny ekran, LINEAR; stan końcowy (ciemna zieleń) → wejście ekranu Końca życia. reduce_motion: ostatnia klatka + natychmiastowy hit.
+- **Grafik – fazy demona:** nazwa animacji = bazowa + sufiks (`""` dla p1, `_p2`, `_p3`) w `demon_counter.tres` i `demon_avatar.tres` (np. `talk_p3`, `angry_talk_p2`, `idle_p3`).
+- **Mechanik:** odczyt `demon_phase` (1/2/3 z etapu Niepokoju: 1→1, 2–3→2, 4/Próg→3) – decyzja autora 09.11.
+Blokuje: nie.
+Zrobione (mechanik, 2026-11-09, część Mechanika): `run.demon_phase` (= `run.demon.phase`), mapowanie w `balance.json → demon.phase_by_stage` [1, 1, 2, 2, 3] (indeks = etap 0–4) i `demon.phase_threshold` 3 (Scena należna/trwa/za nami, wygrana); test `tests/unit/test_v3_reads.gd`; `API.md` §4.11. Grafik: mapowanie w `shackle_bits` (D183) można zastąpić odczytem pola.
+Zrobione (grafik, v3): `scripts/ui/transition_layer.gd` (przejścia sand/ink/veil/hourglass, `hit_frame`, `reduce_motion`); fazy demona wg `run.demon_phase`; animacja śmierci demona.
+
+### Q-245a · od: mechanik (v3) → do: kustosz → autor · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (D201)
+ESC „BACK TO THE CELLAR” na zamkniętej Kopercie: rozstrzygnięte D201 (ESC = menu pauzy, BACK dopiero po TAKE); logika i test `test_esc_on_envelope_is_pause_menu` gotowe, `API.md` §2.3. Napis `ESC MENU` w podpowiedzi – Grafik.
+
+### Q-246 · od: mechanik (v3) → do: kustosz (SLOWNIK), grafik, analityk · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
+Potrzeba: (1) **Kustosz – SLOWNIK:** akcja `tear_envelope` (rozerwij Kopertę), zdarzenie `envelope_placed` (Koperta położona zamknięta), stan sesji `closed`, pola `demon_phase` (faza demona 1–3), `cellar_panel` (linie stanu panelu Piwnicy), klasa `CellarPanel`, klucz `ACTION_TEAR_ENVELOPE`. (2) **Grafik – nowe odczyty (bez nowych zasad):** `run.envelopes.session.state/phase = closed` + akcja `tear_envelope`; `run.demon_phase`; `run.schematics.offer.ttl_s` (pasek = `left_s / ttl_s`); `run.years_state.end` (THE CIRCLE IS CLOSED: `stage_reached`, `stage_pcts_next`, `worn_cards`, `final_cards` z `locked`, przycisk = `continue_end`); `menu.circles` (wybór Kręgu: klik = `select_circle`, START = `next_life`); `run.cellar_panel` (BUILD/SCHEMATICS/HELPERS/DEMON/ENVELOPES/PERK TREE, `BACKROOM n`, `NEXT WAVE`) – `API.md` §4.11. Podgląd Drzewa Blizn w życiu: `snapshot.scar_tree` bez akcji i bez pauzy (zakupy tylko między życiami). (3) **Analityk:** nowe zdarzenie `envelope_placed`; `envelope_torn` teraz w chwili `tear_envelope` (boty rozrywają w tym samym kroku – metryki z `envelope_torn.cards` bez zmian; regresja seed 1 / seed 3 identyczna); dźwignia `--override=envelopes.open_sealed=false`.
+Blokuje: nie.
+Potwierdzenie (analityk, 2026-11-09): kampania 5 botów × 6 seedów × 10 żyć – `open_sealed` false = true (bot `tear_envelope`) = przebieg sprzed zmian **300/300 żyć identycznych** (`sim/wyniki/2026-11-09-blizny-weryfikacja/`); regresja m0–m6 + m8 przy `open_sealed` true: boty strategii = punkt M11 co do mediany (różni się tylko bot losowy – nowe akcje M12/v3 na liście – i `events_total`/`tutorial_flags_seen`). Część (3) zamknięta.
+
+### Q-247 · od: analityk (P-077, P-080, P-081) → do: projektant-perkow, mechanik, kustosz · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
+Potrzeba (dopiero po decyzji autora o P-080/P-081): (1) **Projektant perków:** `data/perks/*.tres → base_cost` poziomu I 4/5 → 8/10 (sand_reserve, longer_queue, cheap_envelopes → 8; chalk_outline, fifth_slot, quick_recruit → 10), poziomu II 8/9 → 12/14 (slow_grains → 12; deeper_pockets, ripe_sinners, scrap_stash, steady_hand, torn_corner → 14); `docs/perki/01_drzewo_blizn.md` (tabela cen, suma 750 → 806). (2) **Mechanik:** `data/balance.json → counter.frenzy_cost` 40 → 120, `mechaniki/08` §2.5. (3) **Kustosz:** cel tempa `perki/01` §9 / `balans.md` §6 – „po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6” (≥ 7 wraca po krzywej D7, M13).
+Po co: uwaga autora 09.11 „Blizny lecą za szybko” – 10 min gry = 2,5–3 perki dziś, 1–1,5 po zmianie (Σ Blizn bez zmian); krwawy konto średnie ×2,5–3,2 dusznego (Szał 120: −19%). Dowód: `sim/wyniki/2026-11-09-blizny-weryfikacja/`, `…-przeglad-m5-szal/`.
+Kontrakt: tylko liczby w danych; po wdrożeniu Analityk puszcza `regresja/m3_blizny`, `m4_lada` i `m13/blizny_weryfikacja` (bez nadpisań = wariant `ceny-I2-II15`). Testy GUT z cenami perków (jeśli są) – Mechanik.
+Blokuje: nie.
+Decyzja autora 09.11.2026: P-080 → D191, P-081 → D192 (przyjęte) – **do wdrożenia teraz** (części 1–3). Cel tempa (część 3) zgłoszony do `balans.md` §6 / `perki/01` §9.
+Stan (mechanik, 2026-11-10): część (1) w danych potwierdzona (12 `base_cost` = 8/8/8/10/10/10/12/14×5), część (2) wdrożona – `counter.frenzy_cost` 120, nota `counter._note` i `mechaniki/08` §2.5 → D192 (zamiast ROBOCZE; cena rosnąca – M13); testy GUT czytają cenę z `balance.json` (bez stałych 40). Część Mechanika zamknięta.
+Zrobione (kustosz, 2026-11-10): cel tempa w `balans.md` (Tempo drzewa) i `perki/01` §9 (D191); regresja Analityka w Q-249. Całość zamknięta.
+
+### Q-249 · od: kustosz (D194) → do: analityk · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
+Potrzeba: pełna regresja i rozszerzenie silnika symulacji do stanu M12 + v3 (nowe akcje `tear_envelope`, `continue_end`, `demon_phase`; bot `nowicjusz` Q-134/Q-225; pomiar odniesienia; `sim/KATALOG.md`, `stan_silnika.json`). Po wdrożeniu D191/D192 – `regresja/m3_blizny`, `m4_lada`, `m13/blizny_weryfikacja`.
+Po co: autor 09.11: „Analityk ma dużo do nadrobienia, jesteśmy dużo dalej”.
+Blokuje: nie.
+Zrobione (analityk, 2026-11-10): regresja m0–m12 + v3 PRZECHODZI (`sim/wyniki/2026-11-09-2-m0…m4`, `2026-11-10-*`); D191 = P-080 co do mediany (`…-q249-blizny-dane`); silnik: bot `nowicjusz`, metryki M12/v3, kontrole sesji, `regresja/m12_samouczek` (pasma), `regresja/v3_koniec_gry`; `sim/KATALOG.md`, `sim/stan_silnika.json`, `docs/balans/LOG.md`. Nowe: P-082, Q-250, Q-251. Do przeniesienia do „Zamknięte”.
 
 ### Q-036 · od: recenzent (M1, uwaga 4) → do: mechanik · 2026-10-31 · ZAMKNIĘTE 2026-11-08 (mechanik, M12)
 Potrzeba: opcjonalny test GUT napisu `LIFE n` po wczytaniu zapisu (`Meta.lives_played` → `life_index` w prawym panelu; AC4 sprawdzone dziś pośrednio przez `test_save`).

@@ -3482,6 +3482,161 @@ M11_METRICS = {
 LIFE_METRICS.update(M11_METRICS)
 
 
+# ---------------------------------------------------------------- M12: samouczek (kolejka), pierwsze życie
+# Zdarzenia (API.md, mechaniki/14 §10.2, symulacja.md §M12): tutorial_queued {flag, priority}, tutorial_shown
+# {flag, life, seen, priority}, tutorial_dropped {flag, reason}, tutorial_hint. Bot `nowicjusz` (Q-134, Q-225).
+
+def _count_m12(life_events, name):
+    return sum(1 for ev in life_events if ev.get("e") == name)
+
+
+def tutorial_shown_n(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M12: kwestie samouczka pokazane w tym życiu (`tutorial_shown`) – alarm > 15 w życiu 1 (Q-225)."""
+    return float(_count_m12(life_events, "tutorial_shown"))
+
+
+def tutorial_queued_n(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M12: kwestie, które trafiły do kolejki (`tutorial_queued`)."""
+    return float(_count_m12(life_events, "tutorial_queued"))
+
+
+def tutorial_dropped_n(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M12: kwestie wyrzucone z kolejki (`tutorial_dropped` – ttl, przepełnienie, koniec życia)."""
+    return float(_count_m12(life_events, "tutorial_dropped"))
+
+
+def tutorial_lost_share(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M12: udział kwestii z kolejki, które przepadły (dropped / queued); None bez kolejki."""
+    q = _count_m12(life_events, "tutorial_queued")
+    return _count_m12(life_events, "tutorial_dropped") / q if q else None
+
+
+def tutorial_drop_reasons(life_events: List[dict], life_summary: dict) -> Optional[dict]:
+    """M12: powody `tutorial_dropped.reason` (liczby)."""
+    out = {}  # type: Dict[str, float]
+    for ev in life_events:
+        if ev.get("e") == "tutorial_dropped":
+            r = str(ev.get("p", {}).get("reason", "?"))
+            out[r] = out.get(r, 0.0) + 1.0
+    return out
+
+
+M12_METRICS = {
+    "tutorial_shown_n": tutorial_shown_n,
+    "tutorial_queued_n": tutorial_queued_n,
+    "tutorial_dropped_n": tutorial_dropped_n,
+    "tutorial_lost_share": tutorial_lost_share,
+    "tutorial_drop_reasons": tutorial_drop_reasons,
+}
+LIFE_METRICS.update(M12_METRICS)
+
+
+# ---------------------------------------------------------------- v3 (Q-249, D194): zamknięta Koperta, faza demona, CONTINUE
+# Zdarzenia: envelope_placed {envelope, pick, count, free} (stan closed) → tear_envelope → envelope_torn (API §2.3, §3);
+# faza demona = snapshot `run.demon_phase` bez zdarzenia – liczona z `unrest_stage.stage` (+ Próg: demon_scene_started,
+# game_won) przez tablicę `demon.phase_by_stage` / `phase_threshold` czytaną z data/balance.json (tylko odczyt danych);
+# koniec gry: game_won → continue_end → life_settled reason game_won (D196: plansza Kręgu przed CONTINUE).
+
+_DEMON_PHASE = None
+
+
+def _demon_phase_table():
+    global _DEMON_PHASE
+    if _DEMON_PHASE is None:
+        path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                             "data", "balance.json")
+        try:
+            d = json.load(open(path, encoding="utf-8")).get("demon", {})
+            _DEMON_PHASE = ([int(x) for x in d.get("phase_by_stage", [1, 1, 2, 2, 3])], int(d.get("phase_threshold", 3)))
+        except (OSError, ValueError):
+            _DEMON_PHASE = ([1, 1, 2, 2, 3], 3)
+    return _DEMON_PHASE
+
+
+def envelope_closed_n(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """v3: Koperty położone zamknięte (`envelope_placed`) – przy `open_sealed` true = liczba kupionych Kopert."""
+    return float(sum(1 for ev in life_events if ev.get("e") == "envelope_placed"))
+
+
+def envelope_tear_delay_s(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """v3: średni czas `envelope_placed` → `envelope_torn` (s, ticki × tick_seconds; gra stoi – pauza `envelope`).
+    None bez zamkniętych Kopert. Boty rozrywają od razu (~1 krok), nowicjusz po opóźnieniu tury."""
+    ts, out, open_t = _tick_s(life_events), [], None
+    for ev in life_events:
+        if ev.get("e") == "envelope_placed":
+            open_t = int(ev.get("t", 0))
+        elif ev.get("e") == "envelope_torn" and open_t is not None:
+            out.append((int(ev.get("t", 0)) - open_t) * ts)
+            open_t = None
+    return round(sum(out) / len(out), 2) if out else None
+
+
+def _phase_marks(life_events):
+    table, thr = _demon_phase_table()
+    marks = [(0.0, table[0] if table else 1)]
+    for ev in life_events:
+        e = ev.get("e")
+        if e == "unrest_stage":
+            st = int(ev.get("p", {}).get("stage", 0))
+            if 0 <= st < len(table):
+                marks.append((float(ev.get("p", {}).get("life_time_s", 0) or 0), table[st]))
+        elif e in ("demon_scene_started", "game_won"):
+            p = ev.get("p", {})
+            marks.append((float(p.get("life_time_s", p.get("time_s", 0)) or 0), thr))
+    return marks
+
+
+def demon_phase_max(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """v3: najwyższa faza demona The Veiled One (1–3) w życiu (`run.demon_phase` – z etapów Niepokoju i Progu)."""
+    return float(max(ph for _, ph in _phase_marks(life_events)))
+
+
+def demon_phase_time_s(life_events: List[dict], life_summary: dict) -> Optional[dict]:
+    """v3: sekundy życia (bez pauz, `life_time_s`) w każdej fazie demona – czy gracz w ogóle widzi fazę 2/3."""
+    end = life_length_s(life_events, life_summary)
+    if end is None:
+        return None
+    marks = sorted(_phase_marks(life_events), key=lambda m: m[0])
+    out = {}  # type: Dict[str, float]
+    cur = marks[0][1]
+    last = 0.0
+    for t, ph in marks[1:] + [(float(end), None)]:
+        t = min(max(t, last), float(end))
+        out[str(cur)] = round(out.get(str(cur), 0.0) + (t - last), 1)
+        last = t
+        if ph is not None:
+            cur = max(cur, ph)
+    return out
+
+
+def game_end_settled_ok(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """v3 / D196: po `game_won` życie kończy się przez CONTINUE (`continue_end`) z reason game_won – 1/0;
+    None = życie bez wygranej."""
+    if not any(ev.get("e") == "game_won" for ev in life_events):
+        return None
+    cont = any(ev.get("e") == "action" and ev.get("p", {}).get("id") == "continue_end" and ev.get("p", {}).get("ok", True)
+               for ev in life_events)
+    return 1.0 if cont and str(life_summary.get("reason", "")) == "game_won" else 0.0
+
+
+def life_bought_machine_envelope(life_events: List[dict], life_summary: dict) -> Optional[float]:
+    """M12 (mechaniki/14 §7 `life1_actions`): 1, gdy w życiu jest udane `build_machine` i udane `buy_envelope`."""
+    ids = {ev.get("p", {}).get("id") for ev in life_events
+           if ev.get("e") == "action" and ev.get("p", {}).get("ok", True)}
+    return 1.0 if "build_machine" in ids and "buy_envelope" in ids else 0.0
+
+
+V3_METRICS = {
+    "envelope_closed_n": envelope_closed_n,
+    "envelope_tear_delay_s": envelope_tear_delay_s,
+    "demon_phase_max": demon_phase_max,
+    "demon_phase_time_s": demon_phase_time_s,
+    "game_end_settled_ok": game_end_settled_ok,
+    "life_bought_machine_envelope": life_bought_machine_envelope,
+}
+LIFE_METRICS.update(V3_METRICS)
+
+
 # ---------------------------------------------------------------- metryki na sesję
 # sygnatura: f(events, summary, run_info) -> float | None
 # run_info: {"exit_code": int, "lives_requested": int}
@@ -3642,6 +3797,49 @@ def pact_choices_n(events: List[dict], summary: dict, run_info: dict) -> Optiona
     return float(sum(1 for ev in events if ev.get("e") == "pact_chosen"))
 
 
+def first_life_s(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """M12: długość pierwszego życia sesji w s (`lives[0].seconds`) – nowicjusz na nowym koncie: cel 150–240."""
+    ls = _lives(summary)
+    if not ls:
+        return None
+    v = ls[0].get("seconds")
+    if v is None and ls[0].get("ticks") is not None:
+        v = float(ls[0]["ticks"]) * 0.05
+    return float(v) if v is not None else None
+
+
+_TUT_FLAGS = None
+
+
+def _tutorial_flags():
+    """Lista flag z data/tutorial.json (tylko id – liczenie, bez zasad)."""
+    global _TUT_FLAGS
+    if _TUT_FLAGS is None:
+        path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                             "data", "tutorial.json")
+        try:
+            _TUT_FLAGS = sorted({str(e.get("flag")) for e in json.load(open(path, encoding="utf-8")).get("entries", [])
+                                 if isinstance(e, dict) and e.get("flag")})
+        except (OSError, ValueError):
+            _TUT_FLAGS = []
+    return _TUT_FLAGS
+
+
+def tutorial_never_shown_n(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
+    """M12 (mechaniki/14 §7 `step_never_shown`): flagi samouczka z data/tutorial.json niepokazane w całej sesji."""
+    flags = _tutorial_flags()
+    if not flags:
+        return None
+    seen = {str(ev.get("p", {}).get("flag")) for ev in events if ev.get("e") == "tutorial_shown"}
+    return float(sum(1 for f in flags if f not in seen))
+
+
+def tutorial_never_shown(events: List[dict], summary: dict, run_info: dict) -> Optional[dict]:
+    """M12: które flagi nie padły w sesji (1 = niepokazana) – `sumy` po sesjach = martwe warunki."""
+    seen = {str(ev.get("p", {}).get("flag")) for ev in events if ev.get("e") == "tutorial_shown"}
+    return {f: (0.0 if f in seen else 1.0) for f in _tutorial_flags()}
+
+
 def unlocked_final_n(events: List[dict], summary: dict, run_info: dict) -> Optional[float]:
     """M11: postacie odblokowane na koniec sesji (`meta.characters_unlocked`)."""
     m = summary.get("meta") or {}
@@ -3673,6 +3871,10 @@ SESSION_METRICS = {
     "pact_pick_share": pact_pick_share,
     "pact_choices_n": pact_choices_n,
     "unlocked_final_n": unlocked_final_n,
+    # M12
+    "first_life_s": first_life_s,
+    "tutorial_never_shown_n": tutorial_never_shown_n,
+    # `tutorial_never_shown` (słownik 73 flag) poza rejestrem – rozdmuchuje wynik.json; do kampanii 25 żyć (M13) wołać ręcznie
 }  # type: Dict[str, Callable[[List[dict], dict, dict], object]]
 
 

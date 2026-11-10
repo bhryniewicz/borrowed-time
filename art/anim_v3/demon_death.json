@@ -1,0 +1,18 @@
+{
+ "thing": "demon_death",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "demon_death_beam",
+   "frames": [
+    {"split": "art/anim_v3/src/demon_death_beam.png", "n": 13}
+   ],
+   "source": "assets/Demon/p2/bust-c (zamknięty uśmiech) → p3/bust-c, otwarcie szczęki siatką + zielone światło z gardzieli (grace) do pełnego ekranu; generator art/anim_v3/src/_gen_demon_death.py",
+   "display_scale": 2,
+   "gore": "none",
+   "note": "Koniec życia: demon (faza 3) otwiera paszczę, zielone światło leci na gracza; kadr 960×540 × display_scale 2 = pełny ekran; hit = błysk (klatka 9); stan końcowy = ciemna zieleń z winietą"}
+ ],
+ "animations": [
+  {"name": "beam", "strip": "demon_death_beam", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "durations": [3, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 3], "fps": 12, "loop": false, "hit_frame": 9}
+ ]
+}

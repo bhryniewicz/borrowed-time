@@ -53,8 +53,9 @@ func _chip(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelChipBad" if str(c.get("kind", "")) == "bad" else &"PanelChipGood")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var row := UiBits.hbox(8)
-	# ikona 16×16 ×2 = 32 px – jak `.bt-chip` systemu designu i makieta ScreenCellar (gap 8)
-	row.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 2))
+	# ikona 32 px na ekranie (pixel art 16×16 ×2 albo żeton v3 64×64 liniowo – CardBits.fit)
+	# (dawniej: ikona 16×16 ×2 = 32 px – jak `.bt-chip` systemu designu i makieta ScreenCellar (gap 8))
+	row.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
 	var text := tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	if int(c.get("machine", -1)) >= 0:
 		text += " #%d" % int(c["machine"])
@@ -81,6 +82,6 @@ func _chip(c: Dictionary) -> Control:
 func _penalty(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelPenalty")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	p.add_child(UiBits.icon(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), 2))
+	p.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
 	p.tooltip_text = tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	return p

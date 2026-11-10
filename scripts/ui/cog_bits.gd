@@ -9,6 +9,8 @@ const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V"]
 ## Rozmiar kadru zębatki (px rysunku) i płytki wg `kind`.
 const CANVAS := {"normal": 32, "notable": 40, "keystone": 48, "hub": 60}
 const PLATE := {"normal": 24, "notable": 30, "keystone": 34}
+## v3: kadr ikony premii na płytce (px rysunku) – malowany kafel 128×128 wypełnia płytkę bez nitowanej ramki.
+const ICON_IN := {"normal": 20, "notable": 26, "keystone": 30}
 const BRANCHES: Array[String] = ["drive", "spring", "hook", "floor"]
 
 
@@ -132,13 +134,14 @@ static func price_text(sand_s: float) -> String:
 	return TextFmt.fmt(sand_s, "mmss")
 
 
-## Plakietka pod węzłem: tło `void-2`, krawędź 2 px `ink`, Silkscreen 16.
-static func plaque(text: String, color: Color, icon: StringName = &"") -> PanelContainer:
-	var p := SchemBits.box(Pal.VOID_2, 2, Vector4(6, 1, 6, 1))
+## Plakietka pod węzłem: tło `void-2`, krawędź 3 px `panel` (v3), Silkscreen 16.
+## Ikona w kadrze `icon_px` (px ekranu; domyślnie klepsydra 7×8 ×2) – rozmiar nie zależy od rozdzielczości grafiki.
+static func plaque(text: String, color: Color, icon: StringName = &"", icon_px := Vector2(14, 16)) -> PanelContainer:
+	var p := SchemBits.box(Pal.VOID_2, 3, Vector4(10, 3, 10, 3), Pal.PANEL)  # E5b: ramka v3 `panel` 3 px
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var r := UiBits.hbox(6)
 	if icon != &"":
-		r.add_child(UiBits.icon(icon, 2))
+		r.add_child(UiAssets.boxed(icon, icon_px))
 	r.add_child(UiBits.label(text, &"LabelLabel", color))
 	p.add_child(r)
 	return p

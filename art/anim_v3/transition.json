@@ -1,0 +1,17 @@
+{
+ "thing": "transition",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "transition_sand", "frames": [{"split": "art/anim_v3/src/transition_sand.png", "n": 9}], "source": "piaskowa kurtyna (prototyp assets/Transitions/sand.mp4, 700 → 450 ms): piasek ze strugami zasypuje od dołu, spływa i odsłania od góry; generator art/anim_v3/src/_gen_transitions.py", "display_scale": 3, "gore": "none", "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 450 ms przy 20 fps"},
+  {"id": "transition_ink", "frames": [{"split": "art/anim_v3/src/transition_ink.png", "n": 8}], "source": "rozlany tusz (assets/Transitions/ink.mp4, 560 → 400 ms): kleks z czerwoną obwódką od prawej, wsiąka od środka; generator art/anim_v3/src/_gen_transitions.py", "display_scale": 3, "gore": "none", "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 400 ms przy 20 fps"},
+  {"id": "transition_veil", "frames": [{"split": "art/anim_v3/src/transition_veil.png", "n": 9}], "source": "welon demona (assets/Transitions/veil.mp4, 620 → 450 ms; 300 ms = speed_scale 1.5): czerwono-czarny welon z sylwetką w koronie cierni od lewej; generator art/anim_v3/src/_gen_transitions.py", "display_scale": 3, "gore": "none", "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 450 ms przy 20 fps"},
+  {"id": "transition_hourglass", "frames": [{"split": "art/anim_v3/src/transition_hourglass.png", "n": 14}], "source": "obrót klepsydry (assets/Transitions/hourglass.mp4, 1200 → 700 ms; klepsydra assets/Sprites/hourglass.png): ciemność, klepsydra rośnie i obraca się o 180°, otwór w środku odsłania ekran; generator art/anim_v3/src/_gen_transitions.py", "display_scale": 3, "gore": "none", "note": "nakładka pełnoekranowa 640×360 × 3 = 1920×1080; hit_frame = ekran zakryty (podmiana ekranu); 700 ms przy 20 fps"}
+ ],
+ "animations": [
+  {"name": "sand", "strip": "transition_sand", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 20, "loop": false, "hit_frame": 3},
+  {"name": "ink", "strip": "transition_ink", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 20, "loop": false, "hit_frame": 3},
+  {"name": "veil", "strip": "transition_veil", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 20, "loop": false, "hit_frame": 3},
+  {"name": "hourglass", "strip": "transition_hourglass", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 20, "loop": false, "hit_frame": 8}
+ ]
+}

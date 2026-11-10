@@ -1,0 +1,17 @@
+{
+ "thing": "cellar_chute_legs",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "cellar_chute_legs_legs",
+   "frames": [
+    {"split": "v3:assets/Animations/cellar_chute_legs/cellar_chute_legs_legs.png", "n": 4}
+   ],
+   "source": "assets/Animations/cellar_chute_legs/cellar_chute_legs_legs.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "legs", "strip": "cellar_chute_legs_legs", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

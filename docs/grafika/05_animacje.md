@@ -1,17 +1,19 @@
 # 05 · Animacje
 
-> Wszystkie animacje gry: istniejące (z plikami w [`assets/Animations/`](assets/Animations/), `assets/Cards/hd/`, `assets/Backroom/`, `assets/Characters/`), opisane w makietach (do odtworzenia w Godocie) i brakujące. Zasady wspólne w §1, format taśm i `.tres` w §12, lista DO ZROBIENIA w §13. Liczby klatek i fps zweryfikowane z GIF-ów (czas klatki GIF: 160 ms ≈ 6 kl./s, 200 ms = 5, 120 ms ≈ 8, 250 ms = 4, 140 ms ≈ 7, 330 ms = 3).
+> Wszystkie animacje gry: istniejące (z plikami w [`assets/Animations/`](assets/Animations/), `assets/Cards/hd/`, `assets/Backroom/`, `assets/Characters/`), opisane w makietach (do odtworzenia w Godocie) i brakujące. Zasady wspólne w §1, format taśm i `.tres` w §12, lista DO ZROBIENIA w §13.
+
+> **v3 (D175/D176, 09.11.2026):** animacje świata to **ilustracje v3** (tusz, filtr liniowy, przezroczystość, AA; bez limitu 17 tokenów), budowane przez `tools/art/anim_v3.py` z opisów `art/anim_v3/*.json` (§12). Nazwy animacji, fps, `durations`, `hit_frame`, pary `_reduced` i zasady „Ogranicz ruch” z tego pliku obowiązują dalej. **Kadry, rozmiary pikselowe i skale ×2/×3 w §2–§11 i §13 to stan pixel artu sprzed 09.11** – aktualne rozmiary klatek: `art/v3/manifest_A*.json` (np. Maszyny 192×192 → 96×96 na ekranie, pomocnicy i ofiary 170×256, karty 240×344, efekty odsłonięcia 288×392). Podglądy v3: `~/Downloads/v3-zrzuty/05_animacje/`. Lista DO ZROBIENIA (§13) do przeglądu przez Animatora pod kątem v3. Liczby klatek i fps zweryfikowane z GIF-ów (czas klatki GIF: 160 ms ≈ 6 kl./s, 200 ms = 5, 120 ms ≈ 8, 250 ms = 4, 140 ms ≈ 7, 330 ms = 3).
 
 ## 1. Zasady
 
-1. **Ruch = podmiana ręcznie rysowanych klatek.** Bez interpolacji, bez obrotu bitmapy, bez skalowania ułamkowego, bez rozmyć, bez tweenów pozycji sprite'ów świata (dopuszczalne tweeny UI o całkowitych krokach px: wsunięcie panelu w 3 skokach).
+1. **Ruch = podmiana klatek** (v3: klatki z paczki v3, D176). Bez interpolacji, bez obrotu bitmapy, bez rozmyć ruchu, bez tweenów pozycji sprite'ów świata (dopuszczalne tweeny UI o całkowitych krokach px: wsunięcie panelu w 3 skokach). Skala ekranowa ilustracji v3 wg `display_scale` (ułamki dozwolone, filtr liniowy); w pikselowym UI – tylko całkowite.
 2. **Jeden kadr na postać** dla wszystkich jej animacji; stopy (albo dół płyty) zawsze w tym samym miejscu – postać nie skacze przy przejściu `idle → akcja → idle`.
 3. **Spoczynek** pętlowy 6 klatek · 6 kl./s · ruch 1 px (oddech). Maszyny w spoczynku **nie ruszają się wcale** (1 klatka).
 4. **Akcja** 12 kl./s, bez pętli: przygotowanie dłużej, uderzenie 1 klatka ze smugą `bone-shade`, przytrzymanie, powrót. `hit_frame` = klatka zdarzenia (śmierć / ocalenie) → hit-stop ok. 0,08 s i wstrząs ≤ 1 px ekranu.
 5. **Krew** tylko w wariancie pełnym; `_reduced` ma te same klatki, czasy i `hit_frame`.
 6. **Zieleń** tylko łaska i substancje (promień Spowiednika, kwas, gaz, prąd).
 7. **„Ogranicz ruch”** (`Settings.reduce_motion`): pętle stoją na klatce 0, akcje skaczą do ostatniej klatki i od razu emitują `hit`, tła stoją, typewriter wyłączony, holo stoi, puls wyłączony.
-8. Podglądy GIF w systemie designu mają tło `panel` i powiększenie (Maszyny ×3, karty ×2, pomocnicy ×2, zębatki ×5–×9) – nie trafiają do gry.
+8. Podglądy GIF (system designu, `anim_v3.py preview`) – tylko do oglądania, nie trafiają do gry.
 9. Czas w `SpriteFrames` liczymy w **tikach** (tik = 1/fps animacji); `duration` klatki = liczba tików.
 
 ## 2. Kat (`executioner_hd/`), kadr 53×74, w grze ×2
@@ -269,56 +271,36 @@ Generator `art/anim/_gen_m9.py`; system designu v162, sekcja **Ekrany · Lata, K
 
 „Ogranicz ruch”: zatrzask, świeca, oko i toast Krwawej Godziny pominięte (od razu statyczna ikona końcowa); kometa ukryta (`SandFx`), plakietka od razu `YEARS 100 > 90`; dymki od razu pełnym tekstem, demon na klatce statycznej (bez ust); puls `LAST CHANCE` wyłączony.
 
-## 12. Format taśm i `.tres`
+## 12. Format taśm i `.tres` – pipeline v3 (D176, 09.11.2026)
 
-Pipeline (M0): `tools/art/anim.py` – źródło JSON w literach 17 tokenów → taśma PNG → `SpriteFrames` `.tres`. Paleta czytana z `docs/grafika/tokens.json` (`bulb-glow` nie wchodzi do klatek).
+Pipeline: **`tools/art/anim_v3.py`** – opis rzeczy w `art/anim_v3/<rzecz>.json` (dane, nie kod) → taśmy PNG `assets/anim/<rzecz>/<id>.png` (+ `.png.import`) → jeden `SpriteFrames` `assets/anim/<rzecz>/<rzecz>.tres`. Klatki pochodzą z paczki v3 (`~/Downloads/borrowed-time-v3-game`, ścieżki `v3:<rel>`; zmienna `BT_V3_ROOT`) albo z `art/anim_v3/src/`. To ilustracje v3: filtr liniowy, przezroczystość, AA; **paleta 17 tokenów nie jest sprawdzana** (D175). Stary pipeline pixel artu (`tools/art/anim.py`, źródła w literach tokenów `art/anim/*.json`) – **archiwum** (`tools/archiwum/anim_pixel.py`); jego opis jest w historii gita tego pliku.
 
-### 12.1 Źródło `art/anim/<rzecz>/<id>.json`
+Szczegóły formatu (segmenty klatek, `remap`, `deblood`, `crop`/`resize`) – docstring `anim_v3.py` i skill `animacja-pixel` (aktualizuje Animator). Tu tylko zasady ogólne.
 
-`id` = `<rzecz>_<animacja>`; `<rzecz>` = pole `character` = folder w `assets/anim/` i w grupie Animations systemu designu.
+### 12.1 Opis rzeczy `art/anim_v3/<rzecz>.json`
 
-```json
-{
-  "id": "machine_gear_16_flesh", "character": "machine", "animation": "gear_16_flesh",
-  "out": "assets/anim/machine/machine_gear_16_flesh.png",
-  "fps": 6, "loop": true,
-  "durations": [1, 1, 1, 1],
-  "hit_frame": null,
-  "gore": "none",
-  "split": null,
-  "title": "Zębatka 16 flesh", "note": "…",
-  "frames": [["................", "......VVVV......", "…"], ["klatka 1"], ["klatka 2"], ["klatka 3"]]
-}
-```
-
-| Pole | Znaczenie |
-| --- | --- |
-| `fps` | tik = 1/fps; w Godocie `speed` animacji |
-| `durations` | **tiki** na klatkę (liczby całkowite ≥ 1; domyślnie 1); w Godocie `duration` klatki. Przytrzymanie = więcej tików, nie kopia klatki |
-| `loop` | pętla (spoczynek, praca); akcje `false` |
-| `hit_frame` | klatka zdarzenia (śmierć/ocalenie), **liczona od 0** (D40) = indeks klatki w taśmie. Tabele w §2–§11 liczą od 1: „hit 5” → `4` |
-| `gore` | `full` (ma krew – wymaga źródła `<animacja>_reduced` z tymi samymi klatkami, kadrem, fps, `durations` i `hit_frame`), `reduced`, `none` |
-| `split` | jedna taśma → kilka animacji Godota, zakresy włącznie, np. Maszyny `{"idle": [0, 0], "work": [1, 8]}`; `_reduced` Maszyn: `{"work_reduced": [1, 8]}` |
-| `frames` | klatki: wiersze liter `V v A w p a B b F f R r D G g K` (§ skill `animacja-pixel` §3), `.` = przezroczyste; jeden kadr na rzecz |
+- `thing` = folder w `assets/anim/` = nazwa `.tres`; `filter_clip` (AtlasTexture nie łapie sąsiedniej klatki przy filtrze liniowym).
+- `strips` – taśmy rzeczy: `id` (= plik PNG), `frames` (segmenty: podział taśmy v3, pojedyncze klatki, spoczynek bez krwi z mapy kolorów, `_reduced` przemalowaniem czerwieni), opcjonalnie `display_scale`, `gore` (`full`/`reduced`), `source`.
+- `animations` – animacje `SpriteFrames` w kolejności: `name`, `strip`, `frames` (indeksy klatek taśmy), `durations` (**tiki**, tik = 1/fps), `fps`, `loop`, `hit_frame` (**od 0, indeks w animacji**, D40).
+- Krew: każda animacja `gore: full` ma parę `<anim>_reduced` o tych samych klatkach, czasach i `hit_frame` (F4).
 
 ### 12.2 Wyniki
 
-- **Taśma** `out`: PNG RGBA, skala 1, klatki w poziomie bez odstępów, alfa tylko 0/255, kolory tylko z 17 tokenów.
-- **`assets/anim/<rzecz>/<rzecz>.tres`** (`SpriteFrames`, jeden na rzecz, wszystkie jej animacje): nazwa animacji = `animation` (albo klucze `split`), `speed` = `fps`, `duration` = tiki, `loop`, klatki jako `AtlasTexture` `Rect2(i*w, 0, w, h)`. **`metadata/hit_frame`** = `{"<animacja>": indeks}` – indeks klatki w animacji Godota (przy `split` przeliczony względem pierwszej klatki zakresu). Skrypt rzeczy czyta `sprite_frames.get_meta("hit_frame", {})` i na `frame_changed` emituje zdarzenie.
-- **Podglądy** `art/previews/<id>.gif` (tło `panel`, powiększenie: zębatki ×6, Maszyny ×3, pomocnicy i karty ×2; akcje i taśmy ze spoczynkiem startują od klatki 0 przez 0,5 s) i `<id>_sheet.png` (wszystkie klatki, `hit_frame` w czerwonej ramce). GIF nie jest źródłem i nie trafia do gry.
-- **`data/assets.json`**: `build` dopisuje/aktualizuje wpis o tym `id` (`category: "Animacje"`, `size`, `frames`, `fps`, `loop`, `durations`, `hit_frame`, `gore`, `spriteframes`, `animations`, `status`, `source`) – tylko gdy plik istnieje; `status: "ok"` (akceptacja autora) nie jest nadpisywany.
+- **Taśma**: PNG RGBA, skala 1, klatki w poziomie bez odstępów; alfa dowolna (v3); import z `fix_alpha_border`.
+- **`<rzecz>.tres`**: nazwy animacji z opisu, `speed` = `fps`, `duration` = tiki, `loop`, klatki jako `AtlasTexture` z `filter_clip`; **`metadata/hit_frame`** = `{"<animacja>": indeks}` – skrypt rzeczy czyta `sprite_frames.get_meta("hit_frame", {})` i emituje zdarzenie na `frame_changed`.
+- Węzeł w grze: `texture_filter = LINEAR`; rozmiar na ekranie = klatka × `display_scale` (wpis animacji w `data/assets.json`, pakiety `art/v3/manifest_A*.json`).
+- **Podglądy** `art/previews/<rzecz>_<anim>_sheet.png` + `.gif` (`preview`) – tylko do oglądania, nie trafiają do gry.
 
-### 12.3 Polecenia
+### 12.3 Polecenia (zawsze `python3 -I`)
 
 ```
-python3 tools/art/anim.py import <taśma.png> --frame W H --id <rzecz>_<anim> --fps N [--no-loop] [--durations 2,2,1] [--hit-frame N] [--gore full|reduced|none] [--split idle:0-0,work:1-8]
-python3 tools/art/anim.py build art/anim/<rzecz>/<id>.json…   # taśma + .tres rzeczy + podglądy + wpis w assets.json
-python3 tools/art/anim.py tres <rzecz>                        # sam .tres
-python3 tools/art/anim.py probe <rzecz>… [--scale 3]          # scenes/game/anim_probe.tscn (tylko sprawdzenie pipeline'u)
-python3 tools/art/anim.py check                               # źródła, pary _reduced, PNG w assets/anim/ w palecie, taśmy = źródła
+python3 -I tools/art/anim_v3.py build [rzecz…] [--force]   # taśmy + .png.import + .tres (zapis tylko przy zmianie)
+python3 -I tools/art/anim_v3.py check [rzecz…] [--deep]    # opis ↔ .tres ↔ taśma ↔ manifest, pary _reduced
+python3 -I tools/art/anim_v3.py preview <rzecz> [anim…]    # podglądy w art/previews/
+python3 -I tools/art/anim_v3.py manifest <rzecz>…          # wpisy animacji do manifestu (JSON na stdout)
 ```
 
-Taśmy z systemu designu (`Animations/<folder>/*.png`) wchodzą przez `import` i od tej chwili źródłem jest JSON. Źródła wieloplikowe (`alembic-work-n.png`) – sklejone w taśmę przed `import`.
+Wpisy animacji w `data/assets.json` należą do Animatora (`category: "Animacje"`).
 
 ### 12.4 Gra
 

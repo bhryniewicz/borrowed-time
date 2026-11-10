@@ -84,7 +84,7 @@ func _setup() -> void:
 		_spawn(penance, &"innocent")
 	await _frames(3)
 	var cellar := _find(get_tree().root, "Cellar")
-	var rp := _find(get_tree().root, "RightPanel")
+	var rp := _find(get_tree().root, "SidePanel")
 	match _state:
 		"choice":
 			var fl := _find(get_tree().root, "Floor")
@@ -107,7 +107,7 @@ func _setup() -> void:
 					b.call(&"open_threshold")
 		"helpers":
 			if rp != null:
-				rp.call(&"select_tab", &"helpers")
+				rp.call(&"open_category", &"helpers")
 				var tab := _find(rp, "HelpersTab")
 				if tab != null:
 					tab.set(&"selected", 1)
@@ -120,7 +120,7 @@ func _setup() -> void:
 			_select_trial_victim(cellar)
 	await _frames(1)
 	if rp != null:
-		rp.call(&"refresh")
+		rp.call(&"refresh_status")
 
 
 ## Ocalony na karcie przy Maszynie – ta sama funkcja systemu co po ocaleniu (ResolveSystem → on_survivor).

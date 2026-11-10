@@ -149,6 +149,8 @@ Ten plik **jest** opisem ekranu. Odnośniki do makiety: `ScreenCellarChute.html`
 
 Ekrany **wycofane** (W4): Hazard (Bęben, Trzy Fiolki, Koło Demona, Gra z Demonem), Zabić czy ocalić (`ScreenKillOrSpare`, `BetOption`, `StakeStepper`).
 
+**v3 (autor 09.11.2026) – odczyty dla Piwnicy J4, bez nowych zasad** (`API.md` §4.11): faza demona `run.demon_phase` 1–3 z etapu Niepokoju (`balance.json → demon.phase_by_stage` [1, 1, 2, 2, 3]; Próg osiągnięty → `demon.phase_threshold` 3); `run.cellar_panel` – linie stanu kart BUILD / SCHEMATICS / HELPERS / DEMON / ENVELOPES / PERK TREE, drzwi `BACKROOM n`, `NEXT WAVE`. Makieta pokazuje `TALK` (pomocnicy) i `UPKEEP` (demon) – w mechanice ich nie ma; najbliższe odpowiedniki: utrzymanie pomocnika (`helpers.next.kind: upkeep`) i najbliższe zdarzenie demona (`demon.next.kind`: Drobny Druk / oferta schematu / odnowienie Lady). Schody LEVEL 2 i 3 oferty demona – otwarte pytania autora, nie wdrożone.
+
 ---
 
 ## 5. Dane i kod

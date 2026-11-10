@@ -1,0 +1,33 @@
+# Dźwignie tempa Blizn (jedna na wariant, te same seedy co blizny-tempo): premie co życie 0, minuta 0,5, ceny perków I–II ×2.
+# Uwaga autora 09.11.2026: „Blizny lecą za szybko – pograłem 10 minut i mam w ch… tego drzewka”.
+# Kampania od świeżego konta (Skazaniec), 10 żyć, pełna gra (Koperty, Lata, Kajdany, drzewko wg ścieżki D145 jak
+# m11-kampania-odblokowan-p074), 6 botów, seedy co 1000 (seed życia = seed + numer życia).
+# envelopes.open_sealed false: Mechanik równolegle dodaje tear_envelope (v3) – bot jeszcze nie zna akcji; false = przebieg
+# M8 (karty losowane przy zakupie, Rng bez zmian – wynik ma być ten sam).
+# Cele (perki/01 §9, D72): po 5 życiach ≥ 3 perki, po 10 ≥ 7; drzewo (1311 Blizn z dopłatą +1) w 15–17 dobrych życiach
+# (80–90 Blizn) ≈ życie 22–25; ≤ 2 życia bez zakupu (D7).
+nazwa: blizny-dzwignie
+hipoteza: "Jedna dźwignia spowalnia wczesne tempo (≤ 2 perki po 10 min, 3–4 po 5 życiach) i nie psuje późnego (Σ Blizn ż10 ≥ 90% obecnego)"
+kryterium: "perks_after ż5 3–4, ż10 ≥ 6 (perki/01 §9: ≥ 3 / ≥ 7), > 2 życia bez zakupu 0"
+typ: kampania
+nadpisania_stale: {envelopes.open_sealed: false}
+warianty:
+  - {_etykieta: bez-premii, life.first_bonuses: [{id: first_survivor, scars: 0, label_key: SCARS_BONUS_FIRST_SURVIVOR, when: {survivors: [1, null]}}, {id: no_wrong_currency, scars: 0, label_key: SCARS_BONUS_NO_WRONG_CURRENCY, when: {wrong_currency: [null, 0], victims_processed: [1, null]}}, {id: three_machines, scars: 0, label_key: SCARS_BONUS_THREE_MACHINES, when: {machines_built: [3, null]}}]}
+  - {_etykieta: min-0.5, life.scars_per_minute: 0.5}
+  - {_etykieta: ceny-I-II-x2, "perks/sand_reserve.base_cost": 8, "perks/longer_queue.base_cost": 8, "perks/cheap_envelopes.base_cost": 8, "perks/chalk_outline.base_cost": 10, "perks/fifth_slot.base_cost": 10, "perks/quick_recruit.base_cost": 10, "perks/slow_grains.base_cost": 16, "perks/deeper_pockets.base_cost": 18, "perks/ripe_sinners.base_cost": 18, "perks/scrap_stash.base_cost": 18, "perks/steady_hand.base_cost": 18, "perks/torn_corner.base_cost": 18}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [21000, 22000, 23000, 24000, 25000, 26000]
+zycia_na_sesje: 10
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0} }
+metryki: [life_length_s, pause_total_s, scars_per_life, scars_time, scars_years, scars_bonus, scars_found, years_at_death, years_peak,
+          perks_owned_start, perks_bought_per_life, perks_after, scars_left, lives_without_purchase, perks_final, actions_rejected, lives_ok]
+wiersze: [life_length_s, pause_total_s, scars_per_life, scars_time, scars_years, scars_bonus, scars_found, years_at_death, perks_after, scars_left]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

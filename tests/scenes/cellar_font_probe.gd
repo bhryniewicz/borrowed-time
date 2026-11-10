@@ -8,14 +8,16 @@ const PROBE := "ŻĄDŁO · ZAŻÓŁĆ GĘŚLĄ JAŹŃ"
 
 func _ready() -> void:
 	var cellar: Node = $Cellar
-	(cellar.get_node("%PlaqueLabel") as Label).text = PROBE
-	(cellar.get_node("%SandHeader") as Label).text = "ŻĄDŁO"
+	(cellar.get_node("PlayField/Plaque/Plaque/Row/Text") as Label).text = PROBE  # v3 J4: tablica PlaqueJ4
+	var box := VBoxContainer.new()
+	box.position = Vector2(1580, 330)  # na prawym panelu J4 (zasoby)
+	cellar.add_child(box)
 	var body := Label.new()
 	body.theme_type_variation = &"LabelBody"
 	body.text = "Zażółć gęślą jaźń 0123"
-	(cellar.get_node("RightPanel/VBox") as VBoxContainer).add_child(body)
+	box.add_child(body)
 	var lbl := Label.new()
 	lbl.theme_type_variation = &"LabelLabel"
 	lbl.uppercase = true
 	lbl.text = "hd-label 16: żądło łąka"
-	(cellar.get_node("RightPanel/VBox") as VBoxContainer).add_child(lbl)
+	box.add_child(lbl)

@@ -803,6 +803,8 @@ func decide(action: Dictionary) -> Dictionary:
 		&"buy_envelope":
 			var bp2: Dictionary = listed["params"]
 			result = Run.envelopes.buy(StringName(str(bp2["envelope"])), bool(bp2.get("free", false)))
+		&"tear_envelope":
+			result = Run.envelopes.tear()
 		&"reveal_card":
 			result = Run.envelopes.reveal(int(listed["params"]["index"]))
 		&"reveal_all":
@@ -1048,7 +1050,8 @@ func _m8_actions(out: Array[Dictionary]) -> void:
 		"ACTION_CLOSE_HAND"))
 
 
-## M8: stol Koperty – reveal_card per zakryta karta, reveal_all, pick_card (Popielata), reroll_envelope (perk),
+## M8: stol Koperty – tear_envelope (stan closed, v3), reveal_card per zakryta karta, reveal_all,
+## pick_card (Popielata), reroll_envelope (perk),
 ## take_envelope, discard_for_hand per karta rzedu (pelna Reka), sign/refuse (Drobny Druk).
 func _session_actions(out: Array[Dictionary]) -> void:
 	var env := Run.envelopes
@@ -1057,6 +1060,10 @@ func _session_actions(out: Array[Dictionary]) -> void:
 	if st == EnvelopeSystem.ST_SIGN:
 		out.append(_action(&"sign_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_SIGN_FINE_PRINT"))
 		out.append(_action(&"refuse_fine_print", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_REFUSE_FINE_PRINT"))
+		return
+	if st == EnvelopeSystem.ST_CLOSED:
+		# v3: Koperta zamknieta na stole – tylko CLICK TO TEAR IT OPEN (reroll/TAKE dopiero po rozerwaniu).
+		out.append(_action(&"tear_envelope", KIND_ENVELOPE, {}, {}, true, &"", "ACTION_TEAR_ENVELOPE"))
 		return
 	if st == EnvelopeSystem.ST_HAND_FULL:
 		for i in env.discard_options():

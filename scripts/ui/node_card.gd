@@ -44,7 +44,7 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 	if n.is_empty():
 		return
 	var st := str(n.get("state", "locked"))
-	var box := SchemBits.box(Pal.VOID_2, 3, Vector4(16, 14, 16, 16), Pal.PANEL)
+	var box := SchemBits.box(Pal.VOID_2, 4, Vector4(18, 14, 18, 16), Pal.BLOOD)  # E5b: ramka karty v3 `blood`
 	var col := UiBits.vbox(12)
 	box.add_child(col)
 	add_child(box)
@@ -69,7 +69,7 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 	# podgląd ×4 na siatce + nazwa, wartość, stan
 	var row := UiBits.hbox(20)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var frame := SchemBits.box(Pal.VOID, 3, Vector4(6, 6, 6, 6), Pal.PANEL)
+	var frame := SchemBits.box(Pal.VOID, 3, Vector4(6, 6, 6, 6), Pal.BONE if st != "locked" else Pal.PANEL)
 	var g := GearNode.new()
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cpx := CogBits.canvas_of(n)
@@ -156,7 +156,7 @@ func _price_row(n: Dictionary, st: String, sand_s: float) -> Control:
 	var col := UiBits.vbox(4)
 	var r := UiBits.hbox(10)
 	r.add_child(_grow(UiBits.label(tr("UI_UT_PAID"), &"LabelLabel", Pal.BONE_SHADE)))
-	r.add_child(UiBits.icon(&"ui_hourglass_small", 3))
+	r.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(21, 24)))
 	var price := float(n.get("price", n.get("cost_sand_s", 0)))
 	r.add_child(UiBits.label(CogBits.price_text(price), &"LabelPlaque", Pal.ALARM if st == "poor" else Pal.BONE))
 	col.add_child(r)

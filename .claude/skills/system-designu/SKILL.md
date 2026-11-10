@@ -30,7 +30,7 @@ Nazwy kategorii podglądów i grup assetów **odczytaj z indeksu systemu** (`des
 
 | Kategoria | Co obejmuje | Grupa assetów | Ścieżki w grze |
 | --- | --- | --- | --- |
-| Fundamenty | 17 tokenów, typografia `hd-*`, odstępy, krawędzie, cienie, bevel, wzory | – | `art/palette.json`, `assets/theme/`, `assets/fonts/` |
+| Fundamenty | 17 tokenów (UI i kolory w kodzie; ilustracje v3 poza limitem, D175), typografia `hd-*`, odstępy, krawędzie, cienie, bevel, wzory | – | `art/palette.json`, `assets/theme/`, `assets/fonts/` |
 | Zasoby | ikony piasku, Krwi, Dusz, Blizn, Lat, Złomu, kryształów, Gniazd, Klucza | `Resources` | `assets/sprites/resources/` |
 | Maszyny | 12 Maszyn serii B, `MachineSprite`/`MachineCard`/`MachinePanel`/`MachineListItem`, kryształy i części na Maszynie, plamy | `Machine`, `Gore` | `assets/sprites/machines/`, `gore/` |
 | Postacie | demon, ofiary v3 i rzadcy, Kat, Spowiednik, postacie grywalne, tła postaci | `Characters`, `Backgrounds` | `assets/sprites/victims/`, `helpers/`, `characters/`, `backgrounds/` |
@@ -40,7 +40,7 @@ Nazwy kategorii podglądów i grup assetów **odczytaj z indeksu systemu** (`des
 | Interfejs | `Panel`, `Button`, `Tag`, `Meter`, HUD, panel boczny, NinePatch, ikony UI, shadery | – | `assets/theme/`, `assets/sprites/ui/`, `scenes/ui/`, `shaders/` |
 | Ekrany | makiety `Screen*` (Piwnica v4, Lada, Zaplecze, Koperta, Koniec życia, Pakt, Menu…) | zrzuty | `scenes/cellar/`, `scenes/screens/`, `scenes/main/` |
 | Drzewka | Drzewo Blizn (skóra), drzewko Maszyny (metal, zębatki), Schematy (pergamin) – węzły, ikony 24×24 / 16×16 | `Machine` (rendery) | ikony perków i premii |
-| Animacje | **Animator** (grupa `Animations`) – nie ruszasz | `Animations` | `assets/anim/`, `art/anim/` |
+| Animacje | **Animator** (grupa `Animations`) – nie ruszasz | `Animations` | `assets/anim/`, `art/anim_v3/` (stare `art/archiwum/anim_pixel/` – archiwum) |
 
 Kategorię w `data/assets.json` (`category`) ustawiaj tak samo jak w tej mapie – `ds_sync.py` grupuje według niej zmiany.
 
@@ -108,6 +108,6 @@ Na prośbę „przeczytaj komentarze z systemu designu”: `ArtifactComments` `r
 
 ## Zgodność z grą – kontrola
 
-- `art/palette.json` = `docs/grafika/tokens.json` = `project/tokens.json` systemu (17 tokenów, te same nazwy i wartości).
+- `art/palette.json` = `docs/grafika/tokens.json` = `project/tokens.json` systemu (17 tokenów, te same nazwy i wartości) – paleta UI; ilustracje v3 (D175) nie są z nią porównywane.
 - Każdy wpis `data/assets.json` ze statusem `ok` lub `placeholder` ma odpowiednik w systemie (asset w grupie kategorii albo przykład w podglądzie). Brak → dopisz albo zgłoś w raporcie.
 - `docs/grafika/04_assety.md` i `03_ekrany.md` odzwierciedlają stan systemu po Twojej zmianie.

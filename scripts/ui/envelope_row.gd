@@ -25,7 +25,7 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(0, 76)
 	var r := UiBits.hbox(14)
 	r.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_icon = UiAssets.sprite(&"env_grey_small", 2)
+	_icon = CardBits.sprite(&"env_grey_small", CardBits.ENV_SMALL)
 	_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.add_child(_icon)
 	var col := UiBits.vbox(6)
@@ -62,7 +62,7 @@ func set_row(d: Dictionary) -> void:
 
 func _apply() -> void:
 	var id := str(row.get("id", "grey"))
-	UiAssets.set_sprite(_icon, StringName("env_%s_small" % id), 2)
+	CardBits.fit(_icon, StringName("env_%s_small" % id), CardBits.ENV_SMALL)  # v3: 68×48 ×1, liniowo
 	_name.text = CardBits.env_name(id)
 	_sub.text = CardBits.row_line(str(row.get("mode", "all")), int(row.get("cards", 3)))
 	var enabled := bool(row.get("enabled", true))

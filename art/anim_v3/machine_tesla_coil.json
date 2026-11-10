@@ -1,0 +1,39 @@
+{
+ "thing": "machine_tesla_coil",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "machine_tesla_coil_idle_pulse",
+   "frames": [
+    {"split": "v3:assets/Animations/machine_tesla_coil/machine_tesla_coil_idle_pulse.png", "n": 4}
+   ],
+   "source": "assets/Animations/machine_tesla_coil/machine_tesla_coil_idle_pulse.png",
+   "gore": "none"
+  },
+  {"id": "machine_tesla_coil_work",
+   "frames": [
+    {"image": "v3:assets/Animations/machines_hd_b/teslaCoilHd_idle.png"},
+    {"split": "v3:assets/Animations/machine_tesla_coil/machine_tesla_coil_work.png", "n": 6, "tween": "crossfade", "steps": 1, "wrap": true}
+   ],
+   "source": "assets/Animations/machines_hd_b/teslaCoilHd_idle.png + assets/Animations/machine_tesla_coil/machine_tesla_coil_work.png",
+   "gore": "full",
+   "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
+  },
+  {"id": "machine_tesla_coil_work_reduced",
+   "frames": [
+    {"remap": {"image": "v3:assets/Animations/machines_hd_b/teslaCoilHd_idle.png", "work": "v3:assets/Animations/machine_tesla_coil/machine_tesla_coil_work.png", "reduced": "v3:assets/Animations/machine_tesla_coil/machine_tesla_coil_work_reduced.png", "n": 6}},
+    {"split": "v3:assets/Animations/machine_tesla_coil/machine_tesla_coil_work_reduced.png", "n": 6, "tween": "crossfade", "steps": 1, "wrap": true}
+   ],
+   "source": "assets/Animations/machine_tesla_coil/machine_tesla_coil_work_reduced.png (+ spoczynek teslaCoilHd_idle przemapowany kolorami work→work_reduced)",
+   "gore": "reduced",
+   "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
+  }
+ ],
+ "animations": [
+  {"name": "idle_pulse", "strip": "machine_tesla_coil_idle_pulse", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "idle", "strip": "machine_tesla_coil_work", "frames": [0], "durations": [1], "fps": 8, "loop": false, "hit_frame": null},
+  {"name": "work", "strip": "machine_tesla_coil_work", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 16, "loop": true, "hit_frame": 6, "base": {"fps": 8, "durations": [1, 1, 1, 1, 1, 1], "hit_frame": 3}},
+  {"name": "idle_reduced", "strip": "machine_tesla_coil_work_reduced", "frames": [0], "durations": [1], "fps": 8, "loop": false, "hit_frame": null},
+  {"name": "work_reduced", "strip": "machine_tesla_coil_work_reduced", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 16, "loop": true, "hit_frame": 6, "base": {"fps": 8, "durations": [1, 1, 1, 1, 1, 1], "hit_frame": 3}}
+ ]
+}

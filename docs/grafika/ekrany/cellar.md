@@ -12,7 +12,7 @@ Skrypty: `scripts/ui/cellar.gd` (korzeń: zaznaczenie, przeciąganie, dymek Masz
 | Tło | `Background` (`ColorRect` `void`) | cały ekran | pełne |
 | Lewa strefa | `PlayField` (`Control`) | (12, 12), 1512×1056 | pełne; prawa −396, dół −12 |
 | Rama | `PlayField/Frame` (`Panel`, `PanelFrame` / `PanelFrameAlarm`) | cała `PlayField`; ink 4 (alarm: `alarm` 4), blik `ash-light` 4 u góry, **pas `void-2` 4 u dołu**, `panel`, cień 6 | pełne |
-| Rury, złączki, żarówki | `PlayField/FrameDeco` (`cellar_frame.gd`) | rury 10 px (`PipeH`/`PipeV`): góra (36, 36) dł. 1454, dół y 1026, lewa x 36 wys. 1000, prawa x 1480 (dół i prawa w większości pod polem); złączki 22×22: (30, 30), (1474, 30), (30, 1020), (1474, 1020), (30, 518), (1474, 518); żarówki 18×18 (środki): góra y 46 co 120 od x 46 (bez tych pod tablicą), dół y 1036 co 120, lewa x 46 co 125 od y 171 (bez y ≈ 546 przy złączce), prawa x 1492 co 125; poświata `bulb-glow` 34×34 + 54×54 | pełne; przy szerszym oknie rury się wydłużają, żarówki dochodzą co 120 / 125 |
+| Rury, złączki, żarówki | `PlayField/FrameDeco` (`cellar_frame.gd` – **usunięty 10.11.2026**, rama J4: `j4f/field_frame_j4.gd`, bez rur i świec) | rury 10 px (`PipeH`/`PipeV`): góra (36, 36) dł. 1454, dół y 1026, lewa x 36 wys. 1000, prawa x 1480 (dół i prawa w większości pod polem); złączki 22×22: (30, 30), (1474, 30), (30, 1020), (1474, 1020), (30, 518), (1474, 518); żarówki 18×18 (środki): góra y 46 co 120 od x 46 (bez tych pod tablicą), dół y 1036 co 120, lewa x 46 co 125 od y 171 (bez y ≈ 546 przy złączce), prawa x 1492 co 125; poświata `bulb-glow` 34×34 + 54×54 | pełne; przy szerszym oknie rury się wydłużają, żarówki dochodzą co 120 / 125 |
 | Pole gry | `PlayField/Field` (`Panel`, `PanelField`) | (72, 72)…(1496, 1040) | pełne |
 | Tablica stanu | `PlayField/Plaque` (`plaque.tscn`) | **(462, 16), 620×76** (abs. x 462…1082) | góra-środek (offset −306 / +314 od środka `PlayField`) |
 | `PausedBadge` | `PlayField/PausedBadge` (`paused_badge.tscn`) | pod tablicą, góra y 102, środek x ≈ 784 (środek pola) | góra-środek |
@@ -103,3 +103,13 @@ Typewriter dymka +1 znak / 30 ms (pierwszy klik dopisuje, drugi zamyka); wsunię
 - **Nakładki Lat** (router `cellar.gd`, `screen_opened {id}`): `shackle_pick` (okno w ramie pola, TopLayer – nad Ladą), `demon_scene` (TopLayer, pole przygaszone, HUD odsłonięty), `game_end` (TopLayer, pełny ekran, payload `game_won`). Esc nic nie zamyka.
 - **Toasty Lat** pod tablicą stanu (y 112, środek pola, 3 s, `PanelPull`): `SEAL HOLDS · NO SHACKLE` (`stage_sealed`), `+1 YEAR · BLOODY HOUR` (`bloody_hour`, taśma `years_bloody_hour`), `<KAJDANY> · BROKEN` (`shackle_broken`), `LAST CHANCE · +1:00` (`last_chance_used`).
 - Debug (build debug, `scripts/ui/debug_keys.gd`): F10 `debug_add_years` (+25), Shift+F10 `debug_set_circle` (kolejny Krąg).
+
+## v3 (09.11.2026, pakiet G5 – wygląd tuszem w obecnym układzie v4)
+
+- **Tło:** `cellar_floor` = `bg-cellar` v3 (1416×960 → 1425×966 w (60,60) pola), `cellar_wall` = pas 0–178 tego tła nad posadzką i idącymi ofiarami. Pierścienie 1–4 namalowane w tle (x 330/470/610/750 pola – pokrywają się z `RING_X`), 5–8: wycinek pierścienia / uchwytu. Zsyp = łuk z kratą z tła (`cellar_chute`, x 96, y 60, 175×180; klikalny), nogi w pełnym Zsypie – taśma v3 68×90 → 95×126 w łuku. Warianty `_reduced` tła wygenerowane (czerwień → szarość) – do akceptacji.
+- **Postacie:** ofiary i pomocnicy stopami w punkcie węzła; wysokość postaci z obrysu alfa (CellarArt.place_figure): ofiary v3 ×0,5 (ok. 80 px), pomocnicy 92 px (sprite 256×384 i taśmy 170×256 w tej samej wysokości).
+- **Maszyny:** płyta 96×96 (klatki v3 192 ×0,5, filtr liniowy), obrys celu `machine_<k>_outline` (wygenerowany z klatki 0, bone 2 px), puls 238 → 119×119 wyśrodkowany.
+- **Plamy / rozbryzg / podest:** `stain_1..3` v3 ×0,5, `gore_splash` kadr 119×99 ×1, `plinth_2/4` v3 ×1.
+- **HUD:** klepsydra 70×105 (v3 + taśma 138×208 liniowo), ikony panelu i zakładek `v3_<id>` (rozmiar jak dawny pixel art × skala), awatar demona `v3_demon_portrait` 72×72, świece ramy 24×36 (proporcje taśmy `bulbs_*` v3).
+- Filtr liniowy tylko na węzłach ilustracji (CellarArt / BackroomArt.linear); UI pikselowe (ramy, fonty, panele) bez zmian. Manifest: `art/v3/manifest_G5.json` (do scalenia).
+- Układ J4 (6 kart kategorii, nisza klepsydry, Ręka-wachlarz, oferta demona, drzwi/schody na polu) – **nie wdrożony**, pytania do autora w raporcie G5.

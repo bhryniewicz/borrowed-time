@@ -38,11 +38,15 @@ func _ids() -> Array:
 	return GameAPI.available_actions().map(func(a: Dictionary) -> String: return String(a["id"]))
 
 
-func _buy(id: String, free: bool = false) -> Dictionary:
+## Zakup + rozerwanie (v3: Koperta lezy zamknieta – tear_envelope); tear = false zostawia stan closed.
+func _buy(id: String, free: bool = false, tear: bool = true) -> Dictionary:
 	var p := {"envelope": id}
 	if free:
 		p["free"] = true
-	return GameAPI.decide({"id": "buy_envelope", "params": p})
+	var r := GameAPI.decide({"id": "buy_envelope", "params": p})
+	if tear and bool(r.get("ok", false)) and str(env.session.get("state", "")) == "closed":
+		assert_true(bool(GameAPI.decide({"id": "tear_envelope"})["ok"]), "tear_envelope")
+	return r
 
 
 func _finish() -> void:
@@ -51,6 +55,8 @@ func _finish() -> void:
 		if st == "":
 			return
 		match st:
+			"closed":
+				GameAPI.decide({"id": "tear_envelope"})
 			"reveal":
 				GameAPI.decide({"id": "reveal_all"})
 			"pick":
@@ -373,3 +379,80 @@ func test_hand_full_discard_on_take() -> void:
 	assert_eq(Run.hand.cards.map(func(w: Dictionary) -> String: return String(w["card"])),
 		["call_the_innocent", "call_the_wicked"])
 	assert_false(Hourglass.is_paused())
+
+
+# --- v3 (autor 09.11.2026): zamknieta Koperta, akcja tear_envelope ---------------------------------------------
+
+func test_closed_envelope_then_tear() -> void:
+	rec = Recorder.new(["envelope_placed", "envelope_torn", "screen_opened"])
+	assert_true(bool(_buy("red", false, false)["ok"]))
+	assert_eq(str(env.session["state"]), "closed", "po zakupie Koperta zamknieta")
+	assert_true(Hourglass.is_paused_by(&"envelope"), "pauza jak dotad")
+	var sess: Dictionary = Run.snapshot()["envelopes"]["session"]
+	assert_eq(sess["phase"], "closed")
+	assert_eq((sess["cards"] as Array).size(), 3)
+	for c: Dictionary in sess["cards"]:
+		assert_false(bool(c["revealed"]), "E2: zakryte")
+	assert_eq(rec.count("envelope_placed"), 1)
+	assert_eq(rec.count("envelope_torn"), 0, "torn dopiero przy rozerwaniu")
+	var ids := _ids()
+	assert_true(ids.has("tear_envelope"))
+	assert_false(ids.has("reveal_all") or ids.has("take_envelope") or ids.has("reroll_envelope"), "tylko tear")
+	assert_eq(GameAPI.decide({"id": "reveal_all"})["reason"], "not_available")
+	var drawn: Array = env.session["cards"].map(func(w: Dictionary) -> String: return String(w["card"]))
+	assert_true(bool(GameAPI.decide({"id": "tear_envelope"})["ok"]))
+	assert_eq(str(env.session["state"]), "reveal")
+	assert_eq(Run.snapshot()["envelopes"]["session"]["phase"], "torn")
+	var torn: Dictionary = rec.of("envelope_torn")[0]
+	assert_eq((torn["cards"] as Array).map(func(c: Dictionary) -> String: return str(c["card"])), drawn,
+		"karty wylosowane przy zakupie – rozerwanie nic nie losuje")
+	assert_false(_ids().has("tear_envelope"))
+	assert_eq(GameAPI.decide({"id": "tear_envelope"})["reason"], "not_available", "drugi raz nie")
+	_finish()
+	assert_false(Hourglass.is_paused())
+
+
+# D201: ESC na stole Koperty = menu pauzy (open_menu na liscie takze w stanie closed); BACK (close_screen) dopiero
+# po zabraniu kart – sesji nie da sie porzucic.
+func test_esc_on_envelope_is_pause_menu() -> void:
+	_buy("red", false, false)
+	assert_eq(str(env.session["state"]), "closed")
+	var ids := _ids()
+	assert_true(ids.has("open_menu"), "ESC = menu pauzy (D201)")
+	assert_false(ids.has("close_screen"), "BACK dopiero po TAKE (D201)")
+	assert_eq(GameAPI.decide({"id": "close_screen"})["reason"], "not_available")
+	GameAPI.decide({"id": "tear_envelope"})
+	assert_true(_ids().has("open_menu"), "menu pauzy takze po rozerwaniu")
+	_finish()
+	assert_false(Hourglass.is_paused())
+
+
+func test_tear_does_not_change_draw_vs_open_unsealed() -> void:
+	# Ten sam seed: przebieg z closed + tear = te same karty co stary przebieg M8 (open_sealed false).
+	var cards_a := _draw_after_seed(true)
+	var cards_b := _draw_after_seed(false)
+	assert_eq(cards_a, cards_b, "losowanie w tym samym momencie (zakup)")
+
+
+func _draw_after_seed(sealed: bool) -> Array:
+	GameAPI.end_life(&"test")
+	DB.balance.override("envelopes.open_sealed", sealed)
+	GameAPI.start_life({"seed": 23})
+	Run.tutorial.skip_all()
+	env = Run.envelopes
+	Run.blood = 5000
+	Hourglass.add_sand(DB.balance.s_to_ticks(600.0), &"debug")
+	rec = Recorder.new(["envelope_torn"]) if rec == null else rec
+	rec.clear()
+	_buy("red")
+	var out: Array = (rec.of("envelope_torn")[0]["cards"] as Array).map(func(c: Dictionary) -> String:
+		return str(c["card"]))
+	_finish()
+	return out
+
+
+func test_fine_print_has_no_closed_state() -> void:
+	env.make_fine_print_offer()
+	GameAPI.decide({"id": "open_offer"})
+	assert_eq(str(env.session["state"]), "sign", "Drobny Druk bez stanu closed")
+	GameAPI.decide({"id": "refuse_fine_print"})

@@ -5,6 +5,7 @@ class_name ScarPop
 extends Control
 
 const SCALE := 3
+const POP_BOX := Vector2(44, 40)
 
 var amount := 1
 var _t := 0.0
@@ -16,7 +17,12 @@ func _ready() -> void:
 	var ic := UiAssets.sprite(&"icon_scar", SCALE)
 	var a := UiAnim.new(ic)
 	if a.play(&"scar_tree_scar_pop"):
-		ic.size = ic.texture.get_size() * SCALE
+		var ts := ic.texture.get_size()
+		if UiAssets.is_art(&"scar_tree_scar_pop"):  # v3 (A2): klatka 99×89 → rozmiar ekranowy, filtr liniowy
+			ic.size = (ts * minf(POP_BOX.x / ts.x, POP_BOX.y / ts.y)).round()
+			ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		else:
+			ic.size = ts * SCALE
 		ic.custom_minimum_size = ic.size
 	row.add_child(ic)
 	row.add_child(a)

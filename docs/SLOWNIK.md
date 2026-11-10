@@ -336,7 +336,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Demon stały portret / klik = Lada | zakładka DEMON, dolny pasek |
 | Ostatnia Szansa za Blizny | za 12 lat |
 | Lata trwałe między życiami | reset co życie |
-| `tear_envelope` (akcja z prośby Q-151), `envelope_blood_cost_mult`, `envelope_reroll_per_life` (kamień M8), „48 kart” | brak akcji – sesja startuje rozerwana (`envelope_torn` przy zakupie), `envelope_price_blood_mult`, `envelope_reroll_uses` (D111), ok. 70 kart (74 w danych – D107) |
+| ~~`tear_envelope` jako przestarzała~~ – od v3 (D179) **obowiązuje** (patrz §24); przestarzałe pozostają: `envelope_blood_cost_mult`, `envelope_reroll_per_life` (kamień M8), „48 kart” | (v3: zakup → `envelope_placed`, `tear_envelope` → `envelope_torn`), `envelope_price_blood_mult`, `envelope_reroll_uses` (D111), ok. 70 kart (74 w danych – D107) |
 | „Mechanizm” i „Gniazdo” w tekstach kart (kamień M8 §2) | „Złom”, `+1 SLOT` (D111) |
 | `spring_kc_6`, BUTCHER'S TALLY / RACHUNEK RZEŹNIKA, `icon_cog_tally` jako ikona węzła (P-068 A) | `spring_bc_6` LEVER VII / DŹWIGNIA VII (BUILD −5 s); limit zabójstw podnosi `hook_rc_3` (`extra`) – D150; `icon_cog_tally` = zapas |
 | `data/machine_tree/` (perki), źródło efektu `upgrade:` (kamień M10 §2, Q-187), stat `rings_add` (kamień M10) | `data/upgrade_nodes/` (D36), źródło `node:<id>`, `rings_start` (Q-190) |
@@ -623,3 +623,17 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Dane M12 w `balance.json` | `tutorial.queue_max`, `queue_ttl_s`, `immediate_priority`, `blip_chars_per_s` 33; `save.*`; `audio.*`; `ui.shake_max_px` 2, `shake_frames` 6, `fx_triggers` | ROBOCZE (D172) |
 | Boty / metryki M12 | `tutorial_flags_seen` (tools/sim/metrics.py); `tutorial_lost_share` proponowana (Q-225); bot `nowicjusz` **niewykonany** (Q-134, D174 → M13) | `sim/KATALOG.md` bez zmian w M12 |
 | ROBOCZE M12 | D166…D172 | tabela w `STAN.md` |
+
+## 24. Pojęcia i identyfikatory z wdrożenia v3 (kanon = kod + `mechaniki/API.md` §2.3, §2.4, §4.6, §4.7, §4.11)
+
+| Pojęcie | Identyfikator | Uwagi |
+| --- | --- | --- |
+| Rozerwij Kopertę | akcja `tear_envelope`, klucz `ACTION_TEAR_ENVELOPE`, stan sesji `closed` (`phase: closed`) | D179, Q-240; potem `reveal`; `balance.json → envelopes.open_sealed` (false = przebieg M8) |
+| Koperta położona | zdarzenie `envelope_placed {envelope, pick, count, free}` | przy zakupie; `envelope_torn` przy `tear_envelope` |
+| Faza demona | `run.demon_phase` (1–3), `balance.json → demon.phase_by_stage`, `demon.phase_threshold` | z etapu Niepokoju; taśmy `_p2`, `_p3` |
+| Panel Piwnicy | `run.cellar_panel` (BUILD/SCHEMATICS/HELPERS/DEMON/ENVELOPES/PERK TREE, `BACKROOM n`, `NEXT WAVE`), klasa `CellarPanel` | Piwnica J4 |
+| Koniec gry v3 | `run.years_state.end` (`stage_reached`, `stage_pcts_next`, `worn_cards`, `final_cards`), akcja `continue_end`; ekran THE CIRCLE IS CLOSED | D196: planszę Kręgu pilnuje UI (`API.md` §4.7) |
+| Wybór Kręgu | `menu.circles`, akcja `select_circle`, START = `next_life` | |
+| Przejścia v3 | `TransitionLayer` (`scripts/ui/transition_layer.gd`), animacje `sand`/`ink`/`veil`/`hourglass`, `hit_frame` | Animator A4 |
+| Oferta schematu | `run.schematics.offer.ttl_s` | pasek = `left_s / ttl_s` |
+| Grafika v3 | manifest `data/assets.json` (`filter: "linear"`, `display_scale`), `UiAssets`, generatory `art/v3/gen_*.py`, `tools/art/anim_v3.py` | D175, D176 |

@@ -179,7 +179,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | Lata | Pieczęć | Lata | 5 (D24) | blokuje najbliższe Kajdany; przy progu z 2 Kajdanami – jedne z dwóch, gracz wybiera które |
 | Lata | Zerwanie Kajdan | Lata | 12 | zdejmuje jedne Kajdany |
 | Kryształy | Kwarc / Granat | Krew / Dusze | 75 / 150 (oferta 2 szt., odnawia się co 5 min) | +1 kryształ |
-| Boost | Szał | Krew | 40 | Maszyna +50% szybciej 0:30 |
+| Boost | Szał | Krew | 120 (P-081 A, 09.11; było 40) | Maszyna +50% szybciej 0:30 |
 | Boost | Łaska | Dusze | 40 | Próby +20 pkt 0:30 |
 | Najem | Kat / Spowiednik | Krew / Dusze | 100, ×1,5 | pomocnik |
 
@@ -251,9 +251,9 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 | --- | --- | --- |
 | Wzór Blizn za życie | **do M9: minuty × 2,0 + premie** (`life.scars_per_minute` 2,0 – D69, ROBOCZE; Lat jeszcze nie ma); **od M9: minuty × 1 + lata × 0,5 + premie** (pierwszy Ocalony, pierwsze Trofeum…) – wzór dobrany przez Analityka po M3 (D6), w M9 pomiar od nowa; Blizny w trakcie życia bardzo rzadko (czasem Trofeum, czasem Alembik) | Lata dec. 10, Perki §2, D6 |
 | Dobre życie | ok. 80–90 Blizn | Perki §4 |
-| Tempo drzewa | całe drzewo w 15–17 dobrych życiach ≈ życie 22–25 kampanii (D72); po 10 życiach ≥ 7 perków (zmierzone: 7–8) | `perki/01` §9 |
-| Suma cen bazowych | 772 (24 perki 342 + 6 zbiegów 170 + 3 Pakty 180 + szczyt 80); po D2/D17 4 węzły czekają na zamienniki (ceny tych węzłów ROBOCZE) | Perki, D2, D17 |
-| Dopłata | +1 za każdy wyryty perk → łącznie ok. 1333 | Perki |
+| Tempo drzewa | całe drzewo w 15–17 dobrych życiach ≈ życie 22–25 kampanii (D72); **po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6** (P-080 A, D191, 09.11; zastępuje „≥ 7 po 10 życiach” – ≥ 7 wraca po krzywej D7, M13) | `perki/01` §9, D191 |
+| Suma cen bazowych | **806** po P-080 (poziom I 4/5 → 8/10, II 8/9 → 12/14; gałęzie 376 + 6 zbiegów 170 + 3 Pakty 180 + szczyt 80; było 750, przed P-037 772) | Perki §9 (`perki/01`), D2, D17, D191 |
+| Dopłata | +1 za każdy wyryty perk (561) → łącznie **1367** (było 1311) | Perki, D191 |
 | Całe drzewo | ok. 15–17 dobrych żyć | Perki |
 | Reset | darmowy, pełny zwrot | [K] |
 

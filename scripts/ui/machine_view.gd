@@ -31,6 +31,7 @@ const LOOT_RISE := 3  # skok w górę całymi pikselami
 const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−1 px grafiki
 const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
 const CRYSTAL_TOP := 34
+const V3_PLATE_PX := 192.0  # bryła Maszyny HD v3 w pliku (192×192 → płyta 96×96)
 
 var machine_id := -1
 var machine: Dictionary = {}
@@ -147,10 +148,17 @@ func setup(m: Dictionary) -> void:
 	var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
 	art = def.art_id if def != null else &""
 	tooltip_text = tr(def.name_key) if def != null else ""
-	UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)
+	UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)  # v3 (G5): obrys 200×200 → 100×100
 	_outline.position = OUTLINE_OFF
 	UiAssets.set_sprite(_pulse, StringName("%s_outline" % art), SCALE)  # kadr 50×50 jak klatka taśmy idle_pulse
 	_pulse.position = OUTLINE_OFF
+	# v3 (A1/G5): kadr idle_pulse 238×238 przy bryle 192×192 – ×0,5 (119×119), wyśrodkowany na płycie 96×96
+	var pf := CellarArt.frame0(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	if pf != null and pf.get_width() > 64:
+		_pulse.custom_minimum_size = (Vector2(pf.get_size()) * SIZE.x / V3_PLATE_PX).round()
+		_pulse.size = _pulse.custom_minimum_size
+		_pulse.position = ((SIZE - _pulse.size) * 0.5).round()
+		UiAssets.linear(_pulse)
 	sync(m)
 
 
@@ -228,7 +236,9 @@ func show_backfire(removed_s: float) -> void:
 		return
 	var anim := &"backfire" if Settings.blood_mode == &"full" else &"backfire_reduced"
 	if _anim.play(StringName("%s_%s" % [art, anim]), anim):
-		_back_t = float(_anim.frame_count()) / 4.0
+		# czas pokazu taśmy w UI (suma duration klatek / fps z SpriteFrames; dawniej klatki / 4 fps – przy 8 kl. v3
+		# 2,0 s zamiast 0,8 s). Logika gry nie czeka na ten czas.
+		_back_t = CellarArt.anim_seconds(StringName("%s_%s" % [art, anim]), anim)
 
 
 ## Kryształ w gnieździe: sprite `crystal_<id>_32` (×2) + błysk `crystal_glint_<id>`; brak → ukryty.
@@ -246,6 +256,7 @@ func _sync_crystal(id: String) -> void:
 	_crystal.position = Vector2(SIZE.x - CRYSTAL_RIGHT - _crystal.size.x, CRYSTAL_TOP)
 	UiAssets.show_art(_crystal, _crystal_anim, StringName("crystal_glint_%s" % id), SCALE,
 		Vector2i(_crystal.size / SCALE))
+	UiAssets.apply_filter(_crystal, StringName("crystal_glint_%s" % id))  # v3: klatki liniowo
 
 
 ## Podświetlenie celu dla zaznaczonej ofiary; `preview` = pole `preview` akcji place_victim (puste = brak celu).
@@ -406,9 +417,12 @@ func _apply_visual(force: bool) -> void:
 		return
 	_mode = mode
 	UiAssets.set_sprite(_sprite, StringName("%s_reduced" % art) if reduced else art, SCALE)
+	_sprite.custom_minimum_size = SIZE  # v3 (G5): płyta zawsze 96×96 na ekranie (klatki v3 192×192 ×0,5)
+	_sprite.size = SIZE
 	_sprite.position = Vector2.ZERO
 	if not _anim.play(StringName("%s_work" % art), anim):
 		_anim.stop()
+	UiAssets.apply_filter(_sprite, StringName("%s_work" % art))
 
 
 func _bubble(text: String) -> PanelContainer:

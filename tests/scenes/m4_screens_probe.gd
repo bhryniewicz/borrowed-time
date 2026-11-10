@@ -73,9 +73,9 @@ func _setup() -> void:
 			_decide(&"use_key", {"target": "chapel"})
 			_decide(&"sacrifice", {"part": "ear"})
 			await _frames(2)
-			var rp := _find(get_tree().root, "RightPanel")
+			var rp := _find(get_tree().root, "SidePanel")  # v3 J4: kryształy w liście BUILD, pomieszczenia – drzwi
 			if rp != null and _state != "chips":
-				rp.call(&"select_tab", &"crystals" if _state == "tab_crystals" else &"rooms")
+				rp.call(&"open_category", &"build")
 
 
 ## Akcja z available_actions o tym id i pasujących params (debug: params z listy).

@@ -1,0 +1,17 @@
+{
+ "thing": "choir",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "choir_sing",
+   "frames": [
+    {"split": "v3:assets/Animations/choir/choir_sing.png", "n": 2}
+   ],
+   "source": "assets/Animations/choir/choir_sing.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "sing", "strip": "choir_sing", "frames": [0, 1], "durations": [1, 1], "fps": 2, "loop": true, "hit_frame": null}
+ ]
+}

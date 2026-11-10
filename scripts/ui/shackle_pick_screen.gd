@@ -14,16 +14,26 @@
 class_name ShacklePickScreen
 extends Control
 
-const WIN := Rect2(232, 176, 1080, 0)  # w polu gry (pod tablicą); wysokość z treści
-const BADGE := preload("res://scenes/ui/hud/paused_badge.tscn")
-const BADGE_OFFSET := Vector2(16, 90)  # jak `PausedBadge` w Piwnicy (środek-góra pola)
+# E5 (09.11.2026, render v3 `rendered/shackles-1/-2`, D183/D190): bez pasków pauzy i bez `PausedBadge` – Piwnica
+# przygaszona (`void` 82%); po lewej popiersie demona w fazie `run.demon_phase` (`demon_veiled_bust_p<n>`, 666×720
+# do dolnej krawędzi), usta `demon_counter_angry_talk[_p2|_p3]` w tym samym kadrze w czasie pisania; dymek w lewym
+# górnym rogu (`THE DEMON` + `TYPING`); po prawej nagłówek `CHOOSE YOUR SHACKLES`, linia stanu (oko Niepokoju, etap,
+# lata, który wybór), zdanie demona i 3 karty z `BREAK · 12 YEARS` i przyciskami (ceny zostają – F9, D190).
+# Współrzędne w ramie pola gry (Piwnica wkłada nakładkę do PlayField 1512×1056).
+const CX := 1090  # środek kolumny kart (render v3: karty na prawo od demona)
+const HEAD := Rect2(680, 36, 820, 0)
+const CARDS_Y := 210
+const BUST := Vector2(666, 720)  # popiersie v3 888×960 ×0.75, do dolnej krawędzi pola
+const BUST_AT := Vector2(-12, 336)
+const SPEECH := Rect2(32, 32, 600, 0)
 
 ## Widok ze stanu gry (Piwnica) – false: widok podany przez `set_view` (probe).
 var live := false
 var view: Dictionary = {}
 var _title: Label
-var _avatar: TextureRect
-var _avatar_anim := UiAnim.new()
+var _bust: TextureRect
+var _bust_anim := UiAnim.new()
+var _phase := 0
 var _type_t := 0.0
 var _typing := false
 var _sig := ""
@@ -31,6 +41,8 @@ var _sub: Label
 var _eye: TextureRect
 var _cards: HBoxContainer
 var _say: Label
+var _typing_l: Label
+var _speech: PanelContainer
 
 
 func setup(args: Dictionary) -> void:
@@ -41,58 +53,63 @@ func setup(args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var stripes := TextureRect.new()
-	stripes.texture = UiAssets.texture(&"theme_9p_stripes_pause")
-	stripes.stretch_mode = TextureRect.STRETCH_TILE
-	stripes.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	stripes.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	stripes.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(stripes)
-	var badge := BADGE.instantiate() as Control  # `TIME PAUSED · m:ss` nad paskami (nakładka leży nad Piwnicą)
-	badge.anchor_left = 0.5
-	badge.anchor_right = 0.5
-	badge.offset_left = BADGE_OFFSET.x
-	badge.offset_right = BADGE_OFFSET.x
-	badge.offset_top = BADGE_OFFSET.y
-	badge.offset_bottom = BADGE_OFFSET.y
-	badge.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	add_child(badge)
-	var win := UiBits.panel(&"PanelOffer")
-	win.position = WIN.position
-	win.custom_minimum_size = WIN.size
-	win.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(win)
-	var col := UiBits.vbox(20)
-	win.add_child(col)
-	var hd := UiBits.hbox(16)
-	hd.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_eye = UiBits.icon(&"icon_unrest_1", 4)
-	hd.add_child(_eye)
-	var tcol := UiBits.vbox(8)
-	tcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title = UiBits.label("", &"LabelTitle", Pal.BONE)
-	tcol.add_child(_title)
-	_sub = UiBits.label("", &"LabelLabel", Pal.FLESH)
-	tcol.add_child(_sub)
-	hd.add_child(tcol)
-	col.add_child(hd)
-	_cards = UiBits.hbox(40)
-	col.add_child(_cards)
-	var demon := UiBits.hbox(16)
-	demon.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var av := UiBits.panel(&"PanelAvatar")
-	_avatar = UiBits.icon(&"demon_portrait_angry", 3)
-	av.add_child(_avatar)
-	_avatar_anim.target = _avatar
-	add_child(_avatar_anim)
-	demon.add_child(av)
-	var sp := UiBits.panel(&"PanelSpeech")
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var dim := ShackleBits.dither(Rect2(Vector2.ZERO, Vector2(1920, 1080)))
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	_bust = UiAssets.boxed(&"demon_veiled_bust_p1", BUST)
+	_bust.position = BUST_AT
+	add_child(_bust)
+	_bust_anim.target = _bust
+	add_child(_bust_anim)
+	_speech = UiBits.panel(&"PanelSpeech")
+	_speech.position = SPEECH.position
+	_speech.custom_minimum_size = SPEECH.size
+	var sc := UiBits.vbox(8)
+	var who := UiBits.hbox(8)
+	var w := UiBits.label(tr("HUD_SPEECH_WHO"), &"LabelSpeechWho")
+	w.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	who.add_child(w)
+	_typing_l = UiBits.label(tr("UI_SPEECH_TYPING"), &"LabelSpeechWho")
+	who.add_child(_typing_l)
+	sc.add_child(who)
 	_say = UiBits.label("", &"LabelSpeech")
 	_say.autowrap_mode = TextServer.AUTOWRAP_WORD
-	sp.add_child(_say)
-	demon.add_child(sp)
-	col.add_child(demon)
+	_say.custom_minimum_size = Vector2(SPEECH.size.x - 48, 0)
+	sc.add_child(_say)
+	_speech.add_child(sc)
+	add_child(_speech)
+	var col := UiBits.vbox(10)
+	col.position = HEAD.position
+	col.custom_minimum_size = HEAD.size
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(col)
+	var head := UiBits.label(tr("UI_SHACKLE_PICK_HEAD"), &"LabelPlaque", Pal.BONE)
+	head.uppercase = true
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	col.add_child(head)
+	var line := UiBits.hbox(10)
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	_eye = UiAssets.boxed(&"icon_unrest_1", Vector2(32, 32))
+	line.add_child(_eye)
+	_title = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
+	_title.uppercase = true
+	line.add_child(_title)
+	col.add_child(line)
+	_sub = UiBits.label("", &"LabelLabel", Pal.FLESH)
+	_sub.uppercase = true
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(_sub)
+	var fl := UiBits.label(tr("UI_SHACKLE_PICK_FLAVOR"), &"LabelBody", Pal.BONE_SHADE)
+	fl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(fl)
+	_cards = UiBits.hbox(40)
+	_cards.mouse_filter = Control.MOUSE_FILTER_PASS
+	_cards.position = Vector2(CX, CARDS_Y)
+	_cards.resized.connect(func() -> void: _cards.position.x = CX - floorf(_cards.size.x * 0.5))
+	add_child(_cards)
 	if live:
 		for sg: Signal in [EventBus.shackle_offer, EventBus.shackle_picked, EventBus.stage_sealed]:
 			sg.connect(func(_p: Dictionary) -> void: _refresh_live())
@@ -101,14 +118,22 @@ func _ready() -> void:
 		_apply()
 
 
+## Popiersie w fazie demona (statyczne) albo usta w czasie pisania – taśma fazy w tym samym kadrze.
+func _talk(on: bool) -> void:
+	if on and UiAssets.show_in(_bust, _bust_anim, ShackleBits.demon_anim("demon_counter_angry_talk", _phase), BUST):
+		return
+	_bust_anim.stop()
+	UiAssets.fit(_bust, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), BUST)
+
+
 func _process(delta: float) -> void:
 	if not _typing:
 		return
 	_type_t += delta
 	_typing = ShackleBits.type_step(_say, _type_t)
 	if not _typing:
-		_avatar_anim.stop()
-		UiAssets.set_sprite(_avatar, &"demon_portrait_angry", 3)
+		_talk(false)
+		_typing_l.visible = false
 
 
 ## Stan gry → widok (nakładka trwa, dopóki jest oferta; ostatni wybór zamyka ją przez `screen_closed`).
@@ -136,7 +161,11 @@ func set_view(v: Dictionary) -> void:
 func _apply() -> void:
 	var offer: Dictionary = view.get("offer", {})
 	var stage := int(offer.get("stage", view.get("stage", 1)))
-	UiAssets.set_sprite(_eye, ShackleBits.unrest_icon(stage))
+	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage), Vector2(32, 32))
+	var ph := ShackleBits.demon_phase(view, 1)
+	if ph != _phase:
+		_phase = ph
+		_talk(_typing)
 	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage),
 		"n": int(floor(float(view.get("years", 0.0)))), "max": int(view.get("threshold", 0))})
 	var seal := bool(offer.get("seal_pick", false))
@@ -144,13 +173,13 @@ func _apply() -> void:
 		"i": int(offer.get("pick_index", 1)), "count": int(offer.get("pick_count", 1))})
 	_sub.add_theme_color_override(&"font_color", Pal.BONE_SHADE if seal else Pal.FLESH)
 	var say := CardBits.tr_or(str(view.get("say_key", "")), "")
-	(_say.get_parent() as Control).visible = say != ""
+	_speech.visible = say != ""
 	if say != _say.text:  # nowa kwestia – pisanie od początku, demon mówi
 		_say.text = say
 		_type_t = 0.0
 		_typing = ShackleBits.type_step(_say, 0.0)
-		if _typing:
-			UiAssets.show_art(_avatar, _avatar_anim, &"demon_avatar_angry_talk", 3, Vector2i(20, 20))
+		_talk(_typing)
+		_typing_l.visible = _typing
 	var sig := JSON.stringify(offer) + str(view.get("break_price", 0)) + TranslationServer.get_locale()
 	if sig == _sig:
 		return

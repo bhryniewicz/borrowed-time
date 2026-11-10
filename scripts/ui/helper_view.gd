@@ -5,8 +5,8 @@
 # zasada 8). Klik → `pressed(helper_id)` (Piwnica otwiera HelperPopup). Dane: wpis `run.helpers.list[]`. Nic nie
 # liczy – czasy animacji z SpriteFrames Animatora, czasy pracy i drogi z payloadów zdarzeń.
 # Q-123 (Animator):
-# - kadr taśm większy niż sprite: Kat 53×74 (sprite w (0, 26)), Spowiednik 26×64 (sprite w (−3, 16)) – TextureRect
-#   animacji ma rozmiar kadru ×2 i jest przesunięty tak, że stopy stoją w tym samym pikselu co sprite statyczny;
+# - v3 (G5): kadr taśm 170×256, sprite statyczny 256×384 – oba skalowane do wysokości postaci FIG_H, stopy w tym
+#   samym punkcie (CellarArt.place_figure, filtr liniowy);
 # - `execute` (Kat, Wyrok) / `spare` (Spowiednik, Pokuta): start po `machine_cycle_started` z opóźnieniem
 #   `max(0, work_s − czas do uderzenia)` – topór/promień spada w klatce wyniku Maszyny; Próba (wynik nieznany): na
 #   `machine_cycle_finished` Kat przy `died`, Spowiednik przy `spared` – od `hit_frame`; drugi wynik → `idle`;
@@ -22,8 +22,10 @@ const SCALE := 2
 const SIZE := Vector2(64, 96)
 const SPRITE_PX := Vector2i(32, 48)
 const PLAQUE_GAP := 6
-## Położenie sprite'a 32×48 w kadrze taśm (px grafiki) – `05_animacje.md` §2 / system designu `03-Pomocnicy`.
-const FRAME_AT := {&"helper_executioner": Vector2i(0, 26), &"helper_confessor": Vector2i(-3, 16)}
+## v3 (G5): wysokość postaci na ekranie (px) – sprite statyczny v3 256×384 i taśmy 170×256 mają różną skalę
+## rysunku, więc obie skalujemy do tej samej wysokości postaci (obrys alfa klatki 0 `idle`), stopy w środku dołu
+## kontrolki. Zastępuje stałe kadry pixel artu (FRAME_AT 53×74 / 26×64 i rozmiar = kadr × 2 – w v3 3× za duzi).
+const FIG_H := 92.0
 ## Akcja klasy przy Maszynie i wynik Próby, na którym ją gra.
 const ACTION := {&"executioner": &"execute", &"confessor": &"spare"}
 const TRIAL_OUTCOME := {&"executioner": "died", &"confessor": "spared"}
@@ -118,28 +120,23 @@ func _idle() -> void:
 		_frame_mode(true)
 	else:
 		_anim.stop()
-		UiAssets.set_sprite(_sprite, _base(), SCALE)
+		_sprite.texture = UiAssets.texture(_base())
 		_frame_mode(false)
 
 
-## Ustawia rozmiar i pozycję TextureRect: kadr taśmy ×2 przesunięty o położenie sprite'a w kadrze (stopy w tym samym
-## pikselu), albo sprite statyczny 32×48 ×2 u dołu kontrolki. `flip_h` – lustrzane położenie sprite'a w kadrze.
+## Ustawia rozmiar i pozycję TextureRect tak, żeby stopy postaci stały w środku dolnej krawędzi kontrolki (+ droga)
+## i postać miała FIG_H px: klatki taśmy – obrys klatki 0 `idle` (wspólny dla wszystkich animacji klasy, bez
+## skakania między idle/execute/walk), sprite statyczny – własny obrys. `flip_h` – lustro względem stóp.
 func _frame_mode(framed: bool) -> void:
 	_framed = framed
-	var base := Vector2(roundf((SIZE.x - SPRITE_PX.x * SCALE) * 0.5), SIZE.y - SPRITE_PX.y * SCALE)
-	if not framed:
-		_sprite.flip_h = _flip
-		_sprite.position = base + _walk_off
-		return
-	var fpx := UiAssets.frame_size(StringName("%s_idle" % _base()), SPRITE_PX)
-	var at: Vector2i = FRAME_AT.get(_base(), Vector2i.ZERO)
-	var ox := (fpx.x - at.x - SPRITE_PX.x) if _flip else at.x
-	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_sprite.stretch_mode = TextureRect.STRETCH_SCALE
-	_sprite.custom_minimum_size = Vector2(fpx) * SCALE
-	_sprite.size = _sprite.custom_minimum_size
-	_sprite.flip_h = _flip
-	_sprite.position = base - Vector2(ox, at.y) * SCALE + _walk_off
+	var feet := Vector2(SIZE.x * 0.5, SIZE.y) + _walk_off
+	var idle_id := StringName("%s_idle" % _base())
+	var ref: Texture2D = CellarArt.frame0(idle_id) if framed else UiAssets.texture(_base())
+	if ref == null:
+		ref = UiAssets.texture(_base())
+	var key := String(idle_id) if framed else String(_base())
+	CellarArt.place_figure(_sprite, ref, key, FIG_H, _flip)
+	_sprite.position += feet
 
 
 ## Akcja przy Maszynie (`execute` / `spare`) – raz, potem `idle`; krew ograniczona → `<anim>_reduced`.
@@ -250,5 +247,5 @@ func feet() -> Vector2:
 func _layout() -> void:
 	if _plaque == null:
 		return
-	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - SPRITE_PX.y * SCALE - PLAQUE_GAP
+	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - FIG_H - PLAQUE_GAP
 		- _plaque.size.y)

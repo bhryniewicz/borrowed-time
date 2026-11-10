@@ -44,7 +44,11 @@ func setup(action: Dictionary, built: int) -> void:
 	var cc := CenterContainer.new()
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if def != null:
-		cc.add_child(UiBits.icon(def.icon_id if UiAssets.has(def.icon_id) else def.art_id, 2))
+		# v3: bryła `machine_<k>` (G6) w kadrze 96×96, inaczej ikona/bryła pixel art ×2
+		var mid := def.art_id
+		if not UiAssets.is_art(mid):
+			mid = def.icon_id if UiAssets.has(def.icon_id) else def.art_id
+		cc.add_child(UiAssets.sprite(mid, 2))
 	art.add_child(cc)
 	row.add_child(art)
 	var col := UiBits.vbox(4)

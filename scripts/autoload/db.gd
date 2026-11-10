@@ -239,7 +239,10 @@ func circle_rule_args(n: int) -> Dictionary:
 	return {
 		"circle": int(c.get("id", n)),
 		"threshold": whole_num(float(c.get("threshold", 0.0))),
-		"stage_pcts": stage_pct_list,
+		# E7: gotowy tekst do {stage_pcts} w CIRCLE_<n>_RULE (TextFmt "list": "20 / 45 / 70 / 85", przecinek w PL –
+		# UI nic nie liczy); liczby dla botow – stage_pcts_list.
+		"stage_pcts": TextFmt.fmt(stage_pct_list, "list"),
+		"stage_pcts_list": stage_pct_list,
 		"stage_shift_pp": whole_num((base_first - first) * PCT),
 		"scene_pct": whole_num(float(c.get("scene_pct", 0.0)) * PCT),
 		"shackle_choices": int(c.get("shackle_choices", 0)),

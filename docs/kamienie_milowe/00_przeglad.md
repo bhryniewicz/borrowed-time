@@ -30,7 +30,7 @@ Własność plików (uzupełnienie do `../agenci/ZESPOL.md` pod nową architektu
 | `scripts/autoload/`, `scripts/systems/`, `scripts/resources/`, `scripts/sim/` (runner, `bot_base.gd`), `scenes/game/`, `tests/`, `data/balance.json`, `data/stats.json`, `data/effects_catalog.json`, `data/machines/`, `data/crystals/`, `data/parts/`, `data/sins/`, `data/victims/`, `data/helpers/`, `data/rooms/`, `docs/mechaniki/`, klasa `CharacterDef` | mechanik |
 | `data/perks/`, `data/fate_cards/`, `data/envelopes/`, `data/upgrade_nodes/`, `data/shackles/`, `data/pacts/`, `data/characters/` (liczby boon/bane), `data/schematics/` (treść celów i ceny), nowe id `missing` w `data/assets.json`, wiersze `PERK_*`, `CARD_*`, `ENV_*`, `NODE_*`, `SHACKLE_*`, `PACT_*`, `SCHEM_*` w `locale/strings.csv`, `docs/perki/` | projektant perków |
 | `assets/`, `art/`, `scenes/ui/`, `scenes/cellar/`, `scenes/screens/`, `scripts/ui/`, `shaders/`, `assets/theme/`, `data/assets.json` (właściciel; Projektant dopisuje tylko nowe id `missing`, Animator wpisy animacji), `docs/grafika/`, system designu | grafik |
-| `assets/anim/`, `art/anim/`, pliki `SpriteFrames` `*.tres` w `assets/anim/`, sekcja Animacje systemu designu | animator |
+| `assets/anim/`, `art/anim_v3/`, pliki `SpriteFrames` `*.tres` w `assets/anim/`, sekcja Animacje systemu designu | animator |
 | `docs/STAN.md`, `docs/KOLEJKA.md`, `docs/DECYZJE.md`, `docs/SLOWNIK.md`, `docs/briefy/` | kustosz |
 | `tools/sim/`, `sim/`, `docs/balans/`, `scripts/sim/bots/bot_*.gd` | analityk |
 | `tools/data/gen_upgrade_nodes.py` (tworzy; Projektant uruchamia) | reżyser |
@@ -102,7 +102,7 @@ scripts/
 shaders/       demonic_holo.gdshader, sand_flow.gdshader, dither_dim.gdshader
 locale/        strings.csv (key, en, pl)
 tests/         unit/, stats/ (10 000 rzutów), sim/ (headless), fixtures/, run.gd
-tools/         harness/ (harness.py, gd_lint, palette check), art/ (grid_to_png, anim.py, ds_sync.py), sim/ (runner, boty, raport – analityk), sync_palette.py
+tools/         harness/ (harness.py, gd_lint, palette check), art/ (grid_to_png, anim_v3.py – D176, ds_sync.py), archiwum/ (anim_pixel.py – stary pixel art), sim/ (runner, boty, raport – analityk), sync_palette.py
 sim/           scenariusze/ (regresja/), profile_meta/, wyniki/, KATALOG.md, stan_silnika.json
 docs/          STAN.md KOLEJKA.md DECYZJE.md SLOWNIK.md mechaniki/ perki/ grafika/ balans/ briefy/
 ```
@@ -221,7 +221,7 @@ Tryb headless: `godot --headless --path . -s scripts/sim/headless_runner.gd -- -
 - Sygnały zamiast odwołań w górę; `EventBus.emit()` zamiast własnych sygnałów globalnych.
 - Efekty (perki, karty, kryształy, Kajdany, postacie, Pokój Ofiary) to **wpisy z `effects_catalog.json`** wykonywane przez `EffectSystem` na statach z `stats.json`. Nowy efekt = najpierw wpis `planned` (projektant perków może już go użyć), potem kod + test → `implemented`.
 - Krew: każdy krwawy element ma wariant `_reduced`; `BloodStain` osobny węzeł; `Settings.blood_mode` sprawdzany przez komponent, nie przez system.
-- Kolory tylko `Pal.*`; bez gradientów, zaokrągleń, antyaliasingu, przezroczystości (wyjątki: `bulb-glow`, przygaszone ikony perków). Skale całkowite: świat ×3, Maszyny HD ×2, pomocnicy ×2, karty ×2.
+- UI: kolory tylko `Pal.*`; bez gradientów, zaokrągleń, antyaliasingu, przezroczystości (wyjątki: `bulb-glow`, przygaszone ikony perków); skale całkowite, Nearest. Ilustracje świata v3 (D175): wpis w `data/assets.json` z `filter: "linear"` + `display_scale`, przezroczystość i AA dozwolone; krew z `_reduced`.
 - Przed większą zmianą plan plików i akceptacja; w kamieniu lista plików jest już w pliku kamienia, więc agent ją tylko potwierdza.
 
 ---

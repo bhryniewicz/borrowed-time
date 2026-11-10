@@ -1,6 +1,8 @@
 extends GutTest
 
-const LOG_PATH := "user://test_event_bus.jsonl"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var log_path: String = TMP.path("test_event_bus.jsonl")
 
 var _got: Array = []
 
@@ -28,11 +30,11 @@ func test_emit_calls_signal() -> void:
 
 
 func test_log_writes_jsonl() -> void:
-	assert_true(EventBus.enable_log(LOG_PATH))
+	assert_true(EventBus.enable_log(log_path))
 	EventBus.emit(&"action", {"id": "a"})
 	EventBus.emit(&"action", {"id": "b"})
 	EventBus.disable_log()
-	var lines := EventLog.read(LOG_PATH)
+	var lines := EventLog.read(log_path)
 	assert_eq(lines.size(), 2)
 	for key in ["t", "sand", "life", "seed", "e", "p"]:
 		assert_true(lines[0].has(key), "linia ma pole %s" % key)
@@ -41,10 +43,10 @@ func test_log_writes_jsonl() -> void:
 
 
 func test_unknown_signal_warns_not_crashes() -> void:
-	assert_true(EventBus.enable_log(LOG_PATH))
+	assert_true(EventBus.enable_log(log_path))
 	EventBus.emit(&"no_such_event_for_test", {"x": 1})
 	EventBus.disable_log()
-	var lines := EventLog.read(LOG_PATH)
+	var lines := EventLog.read(log_path)
 	assert_eq(EventLog.count(lines, "no_such_event_for_test"), 1, "zdarzenie bez sygnalu trafia do dziennika")
 
 

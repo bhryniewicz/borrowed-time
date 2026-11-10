@@ -120,7 +120,7 @@ Kolejność plansz: **przed** podsumowaniem (AC kamienia M11 §13, kamień §7 p
 - **Zegarmistrz: rzadcy:** Kat ich nie bierze; gracz kładzie ręcznie (od P-073 bez mnożnika czasu).
 - **Zegarmistrz: kolejny Kat (najem/rekrutacja):** też × `clockmaker_upkeep_mult` (stat per klasa); Spowiednik bez zmian.
 - **One Stays (perk) a zmiana postaci:** pomocnik przechodzi niezależnie od postaci.
-- **Odblokowanie w życiu, w którym gracz wygrał grę:** jak zawsze – koniec gry (`continue_end` → rozliczenie) → plansze → `ScreenLifeSummary` (M11: jedna kolejność dla wszystkich żyć; `NEW CIRCLE UNLOCKED` – na podsumowaniu, D133).
+- **Odblokowanie w życiu, w którym gracz wygrał grę:** jak zawsze – koniec gry (`continue_end` → rozliczenie) → plansze → `ScreenLifeSummary` (M11: jedna kolejność dla wszystkich żyć; od v3 `NEW CIRCLE UNLOCKED` = plansza Kręgu na ekranie Końca gry przed `continue_end`, D189/D196 – `API.md` §4.7).
 - **Restart życia (`restarted`):** też rozliczany – liczy się do celów i może odblokować.
 - **Meta wczytana po rozliczeniu (`--meta`, testy):** kolejka plansz przycinana do postaci w `characters_unlocked`.
 - **Zegarmistrz 25 Lat a Scena Demona:** `years_peak` liczy przed cięciem.

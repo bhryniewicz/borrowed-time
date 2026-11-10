@@ -11,6 +11,8 @@ signal done
 
 const AT := Vector2(291, 102)  # lewy górny róg pergaminu (Stół: 30,102 – tu bez panelu bocznego, na środku)
 const SCALE := 3
+## v3 (A2/G6): kadr taśmy w px ekranu = pergamin 445×323 ×3 (klatka v3 256×186 – nie liczyć z rozmiaru klatki).
+const BURN_BOX := Vector2i(1335, 969)
 const HOLD_S := 0.8
 const TITLE_Y := 36
 
@@ -37,12 +39,13 @@ func _ready() -> void:
 	table.offset_right = 960
 	table.offset_bottom = 540
 	add_child(table)
-	var parch := UiAssets.sprite(UiAssets.blood_variant(&"schem_parchment"), SCALE)
+	var parch := SchemBits.art(UiAssets.blood_variant(&"schem_parchment"), SCALE)
 	parch.position = AT
 	table.add_child(parch)
 	var fx := TextureRect.new()
 	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fx.position = AT
+	fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	table.add_child(fx)
 	_anim = UiAnim.new(fx)
 	fx.add_child(_anim)
@@ -52,7 +55,7 @@ func _ready() -> void:
 	title.size = Vector2(1920, 48)
 	table.add_child(title)
 	var id := &"schematics_parchment_burn"
-	if not UiAssets.show_art(fx, _anim, id, SCALE, UiAssets.frame_size(id)):
+	if not UiAssets.show_art(fx, _anim, id, 1, BURN_BOX):
 		fx.visible = false
 		_hold = HOLD_S
 		return

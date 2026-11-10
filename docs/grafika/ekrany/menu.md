@@ -33,7 +33,7 @@ Plansze z `DB.intro` (`data/intro.json`, 5 × `{id, text_key, art_id, reduced}`)
 
 | Strefa | Zawartość |
 | --- | --- |
-| Lewa kolumna x 120, od y 96 | znak `logo_mark` ×3 (144×144) + `BORROWED TIME` LabelTimer 64 `bone` z kreską `blood` 6 px; podtytuł `UI_MENU_TAGLINE` Pixelify 22 `flesh`; przyciski 468×64 (odstęp 16): `CONTINUE` (`continue_run`; primary, gdy jest zapis, pod nim `LIFE n · POSTAĆ · CIRCLE r · m:ss` 16 `bone-shade` z `menu.run`), `BEGIN` (`next_life`; primary bez zapisu), `SCAR TREE` (`open_scar_tree`), `CIRCLE` + zakładki I…n (`select_circle`, tylko gdy `circles_unlocked > 1`; wybrany = TabButton wciśnięty) + zasada Kręgu (Pixelify 22 z `circle_rules`), `SETTINGS`, `CREDITS` (`show_screen`), `QUIT` (`quit`); stopka `PEGI 18 · WORKING BUILD` 16 `flesh` (y 1016) |
+| Lewa kolumna x 120, od y 96 | znak `logo_mark` ×3 (144×144) + `BORROWED TIME` LabelTimer 64 `bone` z kreską `blood` 6 px; podtytuł `UI_MENU_TAGLINE` Pixelify 22 `flesh`; przyciski 468×64 (odstęp 16): `CONTINUE` (`continue_run`; primary, gdy jest zapis, pod nim `LIFE n · POSTAĆ · CIRCLE r · m:ss` 16 `bone-shade` z `menu.run`), `BEGIN` (`next_life`; primary bez zapisu), `SCAR TREE` (`open_scar_tree`), (zakładki CIRCLE usunięte – D177, okno wyboru Kręgu niżej), `SETTINGS`, `CREDITS` (`show_screen`), `QUIT` (`quit`); stopka `PEGI 18 · WORKING BUILD` 16 `flesh` (y 1016) |
 | Prawa część x 960… | tło `menu_cellar` ×3 (ściana, posadzka od y 792, łańcuchy, rura z mocowaniami), 6 żarówek `bulb_on` ×3 z `bulb-glow`, demon za ladą `demon_counter_centre` ×3, klepsydra `ui_hourglass` ×10, plamy `stain_*` ×3 (tylko krew pełna – reakcja na `settings_changed`). Przy `aspect=expand` część prawa rośnie w prawo. |
 | Okno ABANDON | BEGIN przy zapisanym życiu (porzucenie bez rozliczenia, ROBOCZE Q-224 b): szachownica + `PanelMenuWindow` 720, tytuł `alarm` (utrata postępu), `KEEP IT` (fokus) / `ABANDON` (`ButtonWarn`) |
 
@@ -78,3 +78,18 @@ domyślny · z zapisem (CONTINUE primary) · bez zapisu (CONTINUE wyłączone, `
 
 - API: brak (Q-222 zrealizowane). Krąg: zasady z `snapshot().circle_rules`.
 - Grafika docelowa (po MVP, `04_assety.md`): logo i ikona aplikacji (Q-005, M14), 5 ilustracji intro HD rysowanych ręcznie, tło menu; animacje Animatora (`menu_bulb_flicker`, `menu_hourglass_idle`, `hint_pulse`).
+
+## Wybór Kręgu (E7, D177, 09.11.2026)
+
+- `BEGIN` przy `menu.circles_unlocked > 1` otwiera okno `CHOOSE YOUR CIRCLE` (PanelMenuWindow 1080×824, ramka `panel` 4 px, przyciemnienie `void` 0,72); przy 1 Kręgu `BEGIN` startuje od razu (jak dotąd).
+- Rząd 3 kafli 240×300 (odstęp 24) z `menu.circles` [{circle, unlocked, chosen, threshold, stage_pcts, rule_key, rule_args}]: medalion v3 `icon_circle` 168×168 (liniowo), `CIRCLE n` LabelTitle 24, `THRESHOLD n YEARS` LabelLabel 16. Wybrany – ramka `blood` 4 px; odblokowany – `panel` (hover `ash-light`); zablokowany – tło `void`, ramka `void-2`, medalion alfa 0,35 + kłódka `icon_lock_closed` 56×64 na środku, `LOCKED` `flesh-dark`, bez kliku.
+- Strzałki `<` `>` (56×64) przewijają okno o 1, gdy Kręgów w danych jest > 3; na start wybrany Krąg na środku.
+- Klik kafla = `select_circle {circle}` (zdarzenie `circle_selected` → odświeżenie okna).
+- Pod rzędem (F9): `CIRCLE n · THRESHOLD n YEARS` 24 `bone`, zasada (Pixelify 22, `rule_key` + `rule_args`), `SHACKLES AT 25 · 50 · 75 · 90% OF THE THRESHOLD` 16 `flesh` (stage_pcts × 100 – tylko formatowanie).
+- `BACK` (Esc) zamyka okno; `DESCEND` (ButtonPrimary 360) = start: przy zapisanym życiu najpierw ABANDON, potem `next_life` bez `circle`.
+- Klucze: `UI_MENU_CIRCLE_TITLE`, `UI_MENU_CIRCLE_START`, `UI_MENU_CIRCLE_LOCKED`, `UI_MENU_CIRCLE_STAGES_FMT` (`art/v3/strings_E7.csv`).
+- Zrzut: `~/Downloads/v3-zrzuty/13_ekrany_1do1/menu_kregi_porownanie.png`; sonda e7 usunięta 10.11.2026 (sprzątanie po v3) – zrzuty menu: `tests/scenes/m12_menu_probe.tscn`.
+
+## Przejścia ekranów (E7, D185)
+
+`scenes/ui/transition_layer.tscn` (`TransitionLayer`, CanvasLayer 50, dziecko `ScreenRouter` w `main.tscn`) słucha `screen_opened/closed` i gra taśmę Animatora `assets/anim/transition/transition.tres` przykrytą do okna (640×360 × skala okna, LINEAR): `sand` – build, upgrade_tree; `ink` – drafting, scar_tree; `hourglass` – counter; `veil` – envelope, backroom i pomieszczenia; `veil` ×1,5 – hand, offer. Stary ekran (zrzut ostatniej klatki) trzyma się pod taśmą do `hit_frame`, potem widać nowy. Blokada myszy najwyżej przez czas taśmy (+50 ms); w trakcie przejścia kolejne zdarzenia bez nowej taśmy; `reduce_motion` i headless – bez nakładki; pauza piasku bez zmian. GIF-y przed/po: `13_ekrany_1do1/przejscia/`.

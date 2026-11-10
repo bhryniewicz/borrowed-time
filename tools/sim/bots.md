@@ -16,7 +16,7 @@ Kod: `scripts/sim/bot_random.gd` i `bot_base.gd` – Mechanik; boty strategii `s
 | `hazardzista` | `gambler` | wszystko do Próby (jak `proba`), Stół: Słój Krwi → Cewka Losu; Czarna Koperta zawsze, gdy piasek ≥ cena + `black_reserve_s` (60 s), potem Czerwona/Szara za Krew ×1,5; podpisuje każdy Drobny Druk (≤ 3 pieczęci); REROLL po złej karcie; gałąź Hazardu najpierw w `perk_priority` | `envelopes` (= `envelope_policy`), `black_reserve_s` (= `black_threshold_s`), `fine_print_max_seals` (= `sign_if_seals_le`) | M8 | **działa** (M8 2026-11-05: `scripts/sim/bots/bot_gambler.gd`, profil `hazardzista.json`) |
 | `chciwy` | `greedy` | trasa i ekonomia krwawego; wydaje Lata: Pieczęć przed każdym etapem, reroll oferty Stołu (≤ 3/życie), Klucz na +1 rok, Ostatnia Szansa, Zerwanie Ciężkiego Piasku, rezerwa 0 | `years` (`seal_from_stage` = `seal_at_pct`, `prefer_tags` = `shackle_pref`, `tribute_mult` = `tribute_when`, `reroll_offer_max`, `key_year`, `break_ids`) | M9 | **działa** (M9 2026-11-07: `scripts/sim/bots/bot_greedy.gd` – Mechanik, Q-179; profil `chciwy.json`) |
 | `ostrozny` | `cautious` | kupuje tylko to, co bezpiecznie wydłuża życie: trasa pol-na-pol, na Ladzie tylko Upust i Okup (bez kryształów, Złomowiska, Szału) | `economy` (`sim/boty/ostrozny.json`), `reserve_sand_s` | M4 (M9–M13: Pieczęć, Ostatnia Szansa) | działa (M4) |
-| `nowicjusz` | `novice` | sensownie, ale z opóźnieniem i błędami | `delay_s` 2–6 s, `error_rate` | M12 | czeka |
+| `nowicjusz` | `novice` | sensownie (trasa i polityki pol-na-pol), ale z opóźnieniem i błędami | `novice.delay_min_s` 2, `delay_max_s` 6, `error_rate` 0,1 | M12 | działa (2026-11-09, Q-249) |
 | `optymalizator` | `optimizer` | wszystkie `bot_param` zestrojone (`tuner.py`) – górna granica | pełny zestaw | M13 | czeka |
 
 Wspólne parametry (`bot_param`, M13 §5): `reserve_sand_s`, `family_pref`, `build_when`, `crystal_to_schematic_pref`, `survivor_policy`, `hang_vs_burn`, `crowd_vs_sieve`, `envelope_policy`, `black_threshold_s`, `sign_if_seals_le`, `upgrade_policy`, `shackle_pref`, `seal_at_pct`, `tribute_when`, `perk_priority[]`, `delay_s`, `error_rate`.
@@ -190,3 +190,25 @@ Do wdrożenia `path_whole` emulowane w scenariuszach cenami w pamięci: `upgrade
 - Metryki po P-073: `exec_upkeep_amount` (Zegarmistrz 15, reszta 5), `exec_upkeep_n`, `exec_upkeep_blood`, `exec_unpaid_n`, `exec_unpaid_share` (z `helper_upkeep` Kata); `key_chest_buy_currency` (Krew + Dusze przy kupnie schematu Skrzyni; P-072 = 0). `manual_mult` = 1,0 u wszystkich (stat zostaje jako dźwignia).
 - Metryki M11 (`metrics.py`): na życie `character_onehot`, `start_machine`, `character_effects_n`, `character_helpers_n`, `manual_mult`, `manual_cycle_share`, `manual_extra_work_s`, `clockmaker_helper_share`, `family_built_n`, `pacts_active(_n)`, `unlocks_in_life`; na sesję (słownikowe → `nazwa.klucz`) `unlock_life_index`, `character_pick_share`, `pact_pick_share`, `pact_choices_n`, `unlocked_final_n`. H4: klucz scenariusza `delta_postaci: {metryka, odniesienie, prog, zycie, alarm}` → `wynik.json → delta_postaci` (mediana ilorazów par tego samego seeda vs Skazaniec) + tabela w `podsumowanie.md`.
 
+## Nowicjusz od M12 (`novice`, Q-134, Q-225 – 2026-11-09)
+
+`scripts/sim/bots/bot_novice.gd` (Analityk) + `sim/boty/nowicjusz.json` (= `pol-na-pol.json` + klucz `novice`).
+
+| Klucz | Teraz | Co robi |
+| --- | --- | --- |
+| `novice.delay_min_s`, `delay_max_s` | 2 / 6 | po każdej „turze” (wszystkie kroki: kładzenie ofiar, Lada, Stół, Ocaleni, Trofea, Koperty, drzewko) bot czeka losowo 2–6 kroków pętli (1 krok = 1 s). Liczone krokami, nie czasem życia – w pauzie (Koperta, oferta) też mija, więc bot nie utyka |
+| `novice.error_rate` | 0,1 | szansa na turę, że jedna ofiara trafi na losową legalną Maszynę (zła trasa / zła waluta) |
+
+Nakładki Lat (Kajdany, Scena, koniec gry) – bez opóźnienia (gra stoi). Między życiami – zakupy perków jak pol-na-pol. Kalibracja z dziennikami autora – faza 3 (`kalibracja.json`). Metryki: `first_life_s` (sesja), `tutorial_shown_n`, `tutorial_queued_n`, `tutorial_dropped_n`, `tutorial_lost_share`, `tutorial_drop_reasons`. Scenariusz: `regresja/m12_samouczek`.
+
+Pomiar 2026-11-10 (Q-249): `regresja/m12_samouczek` – pierwsze życie 200 s (159–247), 0 odrzuceń, zła waluta 0–4%; `m12/m12_nowicjusz_pomocnicy` – nowicjusz żyje dłużej niż pol-na-pol bez pomocnika (398 vs 353 s, konto średnie, start 400): opóźnienia hamują zakupy za piasek. Zamkniętą Kopertę rozrywa w turze zakupu (0 ticków – sesja Koperty kończy się w jednym `envelope_step`); czasu człowieka na ekranach (pauza) bot nie odtwarza – pauza nie kosztuje piasku, ale kolejka samouczka liczy czas także w pauzie (mechaniki/14 §6), więc liczba przepadłych kwestii u człowieka może być większa.
+
+## v3 (Q-249 – 2026-11-10): nowe akcje i odczyty
+
+| Akcja / pole | Jak używają boty | Metryka |
+| --- | --- | --- |
+| `tear_envelope` (stan sesji `closed`, `envelopes.open_sealed` true) | `BotBase._session_step` (Mechanik): `closed` → rozerwij od razu; karty wylosowane przy zakupie – wynik = M8 | `envelope_closed_n`, `envelope_tear_delay_s` |
+| `continue_end` (nakładka `game_end`, D196 – plansza Kręgu przed CONTINUE) | `BotBase.years_step`: `game_won` → `continue_end` (od M9) | `game_end_settled_ok` (1 = wygrana zakończona `continue_end` z reason `game_won`) |
+| `run.demon_phase` (snapshot, bez zdarzenia) | boty nie czytają (wygląd) | `demon_phase_max`, `demon_phase_time_s` – z `unrest_stage` + Progu przez `demon.phase_by_stage` (`data/balance.json`, tylko odczyt) |
+
+Metryki M12 (sesja): `first_life_s`, `tutorial_never_shown_n` (flagi z `data/tutorial.json`); życie: `life_bought_machine_envelope` (mechaniki/14 §7 `life1_actions`). `sim_run.py`: `kontrole` na metrykach sesji (`metrics.SESSION_METRICS`) liczą się per sesja („n/N sesji OK”).

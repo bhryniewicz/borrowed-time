@@ -8,17 +8,23 @@
 # Kajdan w karcie (`buy_counter {item: break_shackle, shackle}` – akcja per Kajdany; Ostatnie nie do zerwania).
 # Pauzę robi akcja (`open_counter` → push_pause(counter), `close_screen` → pop) – ekran tylko czyta
 # `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
+# v3 (G6): tło, lada, strzałka i towary – ilustracje tuszem (SchemBits.art, filtr liniowy, ten sam rozmiar na ekranie);
+# demon – taśmy v3 Animatora (Zawoalowany z dłońmi na blacie), więc osobne `counter_hands` nie są rysowane.
+# E6 (D186: obecny układ, grafiki dużo bardziej szczegółowe): demon większy (kadr 400×432 = popiersie 888×960 ×0,45)
+# w fazie z `run.demon_phase` (J4Bits.demon_phase; taśmy `<anim>_p2` / `_p3` z tego samego SpriteFrames), towary
+# ×~0,45 (manifest E6), kryształy z taśmą `crystal_glint_<k>` (Animator; reduce_motion – klatka 0), pomocnicy HD.
 class_name CounterScreen
 extends Control
 
 signal close_requested
 
 const CX := 708  # oś demona i lady (makieta: 708)
-const DEMON_TOP := 330
-const DEMON_FRAME := Vector2i(74, 81)
+const DEMON_BOTTOM := 584  # dół kadru demona (za blatem lady – DESK_Y + zakładka)
+const DEMON_BOX := Vector2i(400, 432)  # E6: popiersie 888×960 ×0,45 (klatka taśmy 237×256 ×1,69)
+## Kryształ na półce → taśma połysku Animatora (klatka 0 = sprite statyczny `counter_<k>`).
+const GLINT := {&"counter_quartz": &"crystal_glint_quartz", &"counter_garnet": &"crystal_glint_garnet"}
 const DESK_Y := 556
-const HANDS_Y := 548
-const BUBBLE_AT := Vector2(708, 300)  # dół-środek dymka
+const BUBBLE_AT := Vector2(708, 148)  # dół-środek dymka (E6: nad kapturem większego demona)
 const BUBBLE_W := 380
 const OFFER := Vector2(438, 700)
 const OFFER_W := 540
@@ -32,7 +38,8 @@ const SHELF := {
 	&"garnet": Vector2(1060, 516),
 	&"seal": Vector2(510, 570), &"break_shackle": Vector2(600, 570), &"last_chance": Vector2(906, 570),
 }
-const WALLS := [["UI_PAID_IN_BLOOD", Vector2(42, 196)], ["UI_PAID_IN_SOULS", Vector2(994, 196)]]
+## E6: napisy działów wyżej (większe towary na półkach)
+const WALLS := [["UI_PAID_IN_BLOOD", Vector2(42, 142)], ["UI_PAID_IN_SOULS", Vector2(994, 142)]]
 const YEARS_WALL := Vector2(592, 630)
 ## efekt pozycji → kategoria w nagłówku karty
 const CATS := {
@@ -63,30 +70,30 @@ func _ready() -> void:
 	size = RoomBits.FIELD
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(RoomBits.backdrop(&"bg_counter"))
+	var bg := SchemBits.art(UiAssets.blood_variant(&"bg_counter"))  # G8: `_reduced` bez krwi
+	bg.position = Vector2.ZERO
+	add_child(bg)
 	for w: Array in WALLS:
 		var p := RoomBits.wall(tr(w[0]))
 		p.position = w[1]
 		add_child(p)
 	_demon = TextureRect.new()
 	_demon.mouse_filter = Control.MOUSE_FILTER_STOP
+	_demon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(_demon)
 	_demon_anim.target = _demon
 	add_child(_demon_anim)
 	RoomBits.clickable(_demon, func() -> void: _select(&""))
-	var desk := UiAssets.sprite(&"counter_desk")
+	var desk := SchemBits.art(&"counter_desk")
 	desk.position = Vector2(CX - desk.size.x * 0.5, DESK_Y)
 	add_child(desk)
-	var hands := UiAssets.sprite(&"counter_hands")
-	hands.position = Vector2(CX - hands.size.x * 0.5, HANDS_Y)
-	add_child(hands)
 	var yw := RoomBits.wall(tr("UI_PAID_IN_YEARS"))
 	yw.position = YEARS_WALL
 	add_child(yw)
 	_items_layer = Control.new()
 	_items_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_items_layer)
-	_arrow = UiAssets.sprite(&"counter_arrow")
+	_arrow = SchemBits.art(&"counter_arrow")
 	_arrow.visible = false
 	add_child(_arrow)
 	_bubble = UiBits.panel(&"PanelSpeech")
@@ -160,12 +167,20 @@ func refresh() -> void:
 		_add_item(it, SHELF[id])
 	_build_offer()
 	_show_say()
+	if _pleased_t <= 0.0:  # faza demona mogła się zmienić (lata) – ta sama taśma nie restartuje
+		_set_demon(_look())
 
 
 func _add_item(it: Dictionary, base: Vector2) -> void:
 	var id := StringName(str(it["id"]))
 	var on := id == selected
-	var spr := UiAssets.sprite(StringName(str(it.get("icon_id", ""))))
+	var icon := StringName(str(it.get("icon_id", "")))
+	var spr := SchemBits.art(icon)
+	if GLINT.has(icon) and UiAssets.sprite_frames(GLINT[icon]) != null:
+		var ga := UiAnim.new()
+		ga.target = spr
+		spr.add_child(ga)
+		UiAssets.show_in(spr, ga, GLINT[icon], spr.size)
 	spr.position = Vector2(roundf(base.x - spr.size.x * 0.5), base.y - spr.size.y - (LIFT if on else 0))
 	spr.tooltip_text = tr(str(it.get("name_key", "")))
 	RoomBits.clickable(spr, func() -> void: _select(&"" if selected == id else id))
@@ -228,11 +243,22 @@ func _look() -> StringName:
 	return &"idle"
 
 
+## Demon w fazie `run.demon_phase` (1–3): taśma `demon_counter_<anim>`, animacja `<anim>_p<n>` dla faz 2–3.
 func _set_demon(anim: StringName) -> void:
 	var id := StringName("demon_counter_%s" % anim)
-	if not UiAssets.show_art(_demon, _demon_anim, id, 3, DEMON_FRAME):
-		UiAssets.set_sprite(_demon, &"demon_counter_centre", 3)
-	_demon.position = Vector2(CX - _demon.size.x * 0.5, DEMON_TOP)
+	var phase := J4Bits.demon_phase(Run.snapshot()) if Run.is_alive else 1
+	var name := anim if phase <= 1 else StringName("%s_p%d" % [anim, phase])
+	var box := Vector2(DEMON_BOX)
+	if UiAssets.sprite_frames(id) != null and _demon_anim.play(id, name):
+		_demon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_demon.stretch_mode = TextureRect.STRETCH_SCALE
+		_demon.custom_minimum_size = box
+		_demon.size = box
+		_demon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	else:
+		_demon_anim.stop()
+		UiAssets.fit(_demon, &"demon_counter_centre", box)
+	_demon.position = Vector2(CX - _demon.size.x * 0.5, DEMON_BOTTOM - _demon.size.y)
 
 
 func _on_bought(_p: Dictionary) -> void:

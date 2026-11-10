@@ -5,13 +5,24 @@
 # 45°, ramka `panel`/`scab`, ikona monochrom w tokenach żelaza – shader `mono_locked`, bez przezroczystości),
 # selected (narożniki `bone`). Ramkę rangi maluje ten węzeł pod płytką (pas ramki w PNG jest pusty).
 # Napęd (`kind: hub`) – sprite `cog_hub` (obrót: `cog_hub_spin`, gdy kupiono ≥ 1 zębatkę).
+# v3 (G7): zębatki, płytki, napęd i ikony premii to ilustracje v3 (×4 / ikony ×8 względem rysunku) – rozmiar na
+# ekranie liczony z kadru rysunku (`CogBits.CANVAS`/`PLATE`) × `px_scale` (px ekranu), filtr liniowy na węźle;
+# ikona v3 (malowany kafel) wypełnia płytkę bez ramki (`CogBits.ICON_IN`); zablokowana – shader `mono_locked` w trybie
+# ciągłym (szarość w tokenach żelaza zamiast 3 progów – malowana ikona nie posteryzuje się).
 # Dane: słownik definicji (`MachineNodeDef.to_json()` / `preview` akcji) + `state`. Nic tu nie liczy reguł.
+# E5b (wzorzec v3 `full/upgradetree`, `machine-detail/tree`): węzeł to kwadratowy kafel bez zębatki – rysowany
+# płasko: obrys `ink`, ramka (zamontowana / dostępna `bone`, zablokowana `panel`; NOTABLE/KEYSTONE – kolor rangi),
+# ikona v3 w środku, u zamontowanej czerwony pasek `blood` u dołu ikony, po 2 „bolce” na każdym boku (`bone-shade` /
+# `panel`). Zębatka i taśma obrotu zostają w węźle (Q-195: błysk montażu), ale są ukryte. Napęd: zębatka v3
+# przemalowana na kość (shader `bone_recolor`, klepsydra na tarczy bez zmian).
 class_name GearNode
 extends Control
 
 signal picked(id: String)
 
 const MONO := preload("res://shaders/mono_locked.gdshader")
+const BONE_HUB := preload("res://shaders/bone_recolor.gdshader")
+const STUD := 2  # bolec 2×2 px rysunku
 
 var node: Dictionary = {}
 var state := "locked"
@@ -24,7 +35,7 @@ var reverse := false
 
 var _gear: TextureRect
 var _anim: UiAnim
-var _frame: ColorRect
+var _frame: Control
 var _plate: TextureRect
 var _icon: TextureRect
 var _over: Control
@@ -37,8 +48,9 @@ func _init() -> void:
 	add_child(_gear)
 	_anim = UiAnim.new(_gear)
 	add_child(_anim)
-	_frame = ColorRect.new()
+	_frame = Control.new()
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame.draw.connect(_draw_tile)
 	add_child(_frame)
 	_plate = TextureRect.new()
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -82,6 +94,15 @@ func _build() -> void:
 		_plate.visible = false
 		_icon.visible = false
 		_play_gear(&"cog_hub", &"cog_hub_spin", int((node.get("installed_count", 0))) > 0)
+		var hm := ShaderMaterial.new()
+		hm.shader = BONE_HUB
+		hm.set_shader_parameter(&"col_line", Pal.INK)
+		hm.set_shader_parameter(&"col_dark", Pal.FLESH_DARK)
+		hm.set_shader_parameter(&"col_mid", Pal.BONE_SHADE)
+		hm.set_shader_parameter(&"col_light", Pal.BONE)
+		hm.set_shader_parameter(&"box_size", size)
+		_gear.material = hm
+		_gear.visible = true
 		_over.queue_redraw()
 		return
 	var tone := "installed" if state == "installed" else ("locked" if state == "locked" else "available")
@@ -89,17 +110,16 @@ func _build() -> void:
 	_play_gear(StringName("cog_gear_%s_%s" % [kind, tone]), spin, state == "installed")
 	var p := int(CogBits.PLATE[kind])
 	var off := Vector2((c - p) / 2.0, (c - p) / 2.0).floor() * px_scale
-	var rank := int(node.get("rank", 1))
+	_gear.material = null
+	_gear.visible = false  # v3: kafel bez zębatki (taśma obrotu trwa niewidoczna – montaż Q-195 bez zmian)
 	_frame.visible = true
-	_frame.position = off
-	_frame.size = Vector2(p, p) * px_scale
-	_frame.color = CogBits.locked_frame(rank) if state == "locked" else CogBits.rank_color(rank)
-	_plate.visible = true
-	UiAssets.set_sprite(_plate, StringName("cog_plate_%s%s" % [kind, "_locked" if state == "locked" else ""]),
-		px_scale)
-	_plate.position = off
+	_frame.position = Vector2.ZERO
+	_frame.size = size
+	_frame.queue_redraw()
+	_plate.visible = false
 	_icon.visible = true
-	UiAssets.set_sprite(_icon, CogBits.icon_id(node), px_scale)
+	var ic := float(CogBits.ICON_IN[kind])
+	UiAssets.fit(_icon, CogBits.icon_id(node), Vector2(ic, ic) * px_scale)
 	_icon.position = (Vector2(c, c) * px_scale - _icon.size) * 0.5
 	_icon.position = (_icon.position / px_scale).floor() * px_scale
 	if state == "locked":
@@ -108,6 +128,7 @@ func _build() -> void:
 		m.set_shader_parameter(&"col_dark", Pal.VOID)
 		m.set_shader_parameter(&"col_mid", Pal.PANEL)
 		m.set_shader_parameter(&"col_light", Pal.ASH_LIGHT)
+		m.set_shader_parameter(&"soft", _icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR)
 		_icon.material = m
 	else:
 		_icon.material = null
@@ -123,22 +144,48 @@ func _play_gear(static_id: StringName, spin_id: StringName, turning: bool) -> vo
 		_gear.stretch_mode = TextureRect.STRETCH_SCALE
 		_gear.custom_minimum_size = Vector2(c, c) * px_scale
 		_gear.size = _gear.custom_minimum_size
+		UiAssets.apply_filter(_gear, spin_id)
 		_anim.paused = hold
 		return
 	_anim.stop()
-	UiAssets.set_sprite(_gear, static_id, px_scale)
+	UiAssets.fit(_gear, static_id, Vector2(c, c) * px_scale)
 
 
-## Obwódka `bone` płytki dostępnej (1 px rysunku), narożniki wyboru `bone` (3 px rysunku, 1 px grubości).
+## Kolor ramki kafla: NOTABLE/KEYSTONE – ranga (zablokowany: `panel`/`scab`), zwykły – stan (v3: `bone` / `panel`).
+func tile_color() -> Color:
+	var rank := int(node.get("rank", 1))
+	if state == "locked":
+		return CogBits.locked_frame(rank) if CogBits.kind_of(node) != "normal" else Pal.PANEL
+	return CogBits.rank_color(rank) if CogBits.kind_of(node) != "normal" else Pal.BONE
+
+
+## Kafel pod ikoną (px rysunku × skala): bolce 2×2 (po 2 na bok, na ¼ i ¾ boku), obrys 1 px `ink`, ramka 1 px.
+func _draw_tile() -> void:
+	if CogBits.is_hub(node):
+		return
+	var s := float(px_scale)
+	var c := float(canvas_px())
+	var p := float(CogBits.PLATE[CogBits.kind_of(node)])
+	var o := floorf((c - p) / 2.0)
+	var stud := Pal.PANEL if state == "locked" else Pal.BONE_SHADE
+	for f: float in [0.25, 0.75]:
+		var a := floorf(o + p * f) - 1.0
+		for r: Rect2 in [Rect2(a, o - STUD, STUD, STUD), Rect2(a, o + p, STUD, STUD), Rect2(o - STUD, a, STUD, STUD),
+				Rect2(o + p, a, STUD, STUD)]:
+			_frame.draw_rect(Rect2(r.position * s, r.size * s), stud)
+	_frame.draw_rect(Rect2(Vector2(o, o) * s, Vector2(p, p) * s), Pal.INK)
+	_frame.draw_rect(Rect2(Vector2(o + 1, o + 1) * s, Vector2(p - 2, p - 2) * s), tile_color())
+	_frame.draw_rect(Rect2(Vector2(o + 2, o + 2) * s, Vector2(p - 4, p - 4) * s), Pal.VOID)
+
+
+## Pasek `blood` u dołu ikony zamontowanej (v3), narożniki wyboru `bone` (3 px rysunku, 1 px grubości).
 func _draw_over() -> void:
 	var s := float(px_scale)
 	var c := float(canvas_px())
-	if state in ["available", "poor"] and not CogBits.is_hub(node):
+	if state == "installed" and not CogBits.is_hub(node):
 		var p := float(CogBits.PLATE[CogBits.kind_of(node)])
 		var o := floorf((c - p) / 2.0)
-		var r := Rect2(Vector2(o, o) * s, Vector2(p, p) * s)
-		for e: Rect2 in _ring(r, s):
-			_over.draw_rect(e, Pal.BONE)
+		_over.draw_rect(Rect2(Vector2(o + 3, o + p - 4) * s, Vector2(p - 6, 1) * s), Pal.BLOOD)
 	if selected:
 		var r2 := Rect2(Vector2.ZERO, Vector2(c, c) * s)
 		var arm := 6.0 * s

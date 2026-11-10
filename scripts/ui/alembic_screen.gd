@@ -1,46 +1,36 @@
-# Alembik – THE ALEMBIC (M6 §2, §8; makieta ScreenAlembic v3, system designu – D56; spec
-# docs/grafika/ekrany/alembic.md). Nakładka na pole gry 1416×960, czas PŁYNIE. Tło `bg_alembic` ×3, nagłówek
-# `THE ALEMBIC · SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT 3:00` (`PanelTagGrace`), kotły 48×48 ×5 wg
-# `run.alembic.cauldrons[]`: `working` (kto w środku, pasek `MeterThin`, `1:30 LEFT`), `empty` (`EMPTY KETTLE · DROP A
-# SURVIVOR IN`), `ready` (wynik unosi się nad kotłem ×4 – kryształ albo Dusze, `COLLECT` → `alembic_collect`),
-# następny do kupienia (`alembic_locked` + `KETTLE 2 · 150` → `alembic_buy_cauldron`), dalsze `LOCKED`. Panel
-# `WHAT COMES OUT` (tabela szans z `run.alembic.tables` – liczby z danych, F9), `YOUR CRYSTALS` (zapas
-# `run.crystals`), Próg (ThresholdPanel), pasek przejść. Taśma pracy kotła – Animator (`alembic_work_anim`);
-# „Ogranicz ruch” → sprite statyczny / klatka 0. Nic nie liczy.
+# Alembik – THE ALEMBIC v3 (pakiet E3, D178; wzorzec `Screens/reframed/room-alembic`, `Screens/full/alembic`;
+# spec docs/grafika/ekrany/alembic.md). Czas PŁYNIE. Rama RoomFrameV3; z lewej `alembic_scene_demon` (Zawoalowany
+# pilnuje kotłów), z prawej: karty kotłów wg `run.alembic.cauldrons[]` (`working` – kto, `1:35 LEFT`, pasek;
+# `empty` – `EMPTY KETTLE · DROP A SURVIVOR IN`; `ready` – wynik nad kotłem i `COLLECT` → `alembic_collect`; następny
+# do kupienia – `3RD KETTLE`, cena, `UNLOCK` → `alembic_buy_cauldron`), Próg (karta → wybór, `POUR HIM IN` =
+# `survivor_alembic` – kocioł wybiera system: pierwszy wolny; `LEAVE` – odznaczenie), `WHAT COMES OUT` (tabela szans
+# z `run.alembic.tables`, F9) i `YOUR CRYSTALS` (`run.crystals`). Taśmy kotła – Animator; „Ogranicz ruch” → klatka 0.
+# Uwaga autora: Alembik dostanie „zupełnie inny koncept wyglądu” – tu tylko wzorzec v3, bez inwestycji ponad niego.
 class_name AlembicScreen
 extends Control
 
 signal close_requested
 
-const SCALE := 5
-const FRAME_PX := Vector2i(48, 48)
-const KETTLE := Vector2(240, 240)
-const KETTLE_X := 80
-const KETTLE_STEP := 300
-const KETTLE_Y := 290
-const PLAQUE_GAP := 8
+const KETTLES := Rect2(648, 148, 1240, 292)
+const KETTLE := Vector2(200, 180)
+const THR := Rect2(648, 458, 718, 424)
+const TABLE := Rect2(1382, 458, 506, 424)
+const STOCK := Rect2(648, 898, 1240, 70)
+const CARD_W := 336.0
 const RESULT_SCALE := 4
-const RESULT_Y := 4  # wynik unosi się nad kopułą kotła (px od góry kadru kotła)
-const RESULT_X := 30  # w lewo od środka – nad kopułą, nie nad odbieralnikiem
-const TABLE_AT := Vector2(1020, 160)
-const CRYSTALS_AT := Vector2(1020, 650)
-const SIDE_W := 370
-const THRESHOLD_AT := Vector2(40, 650)
-const THRESHOLD_W := 950.0
 const CRYSTALS: Array[String] = ["quartz", "garnet", "onyx", "opal"]
 const KINDS: Array[String] = ["common", "special", "innocent"]
-const NAV := [
-	[&"backroom", "UI_NAV_BACKROOM"], [&"choir", "UI_NAV_CHOIR"], [&"alembic", "UI_NAV_ALEMBIC"],
-	[&"hooks", "UI_NAV_HOOKS"], [&"chapel", "UI_NAV_CHAPEL"],
-]
 
-var _wall_sub: Label
+var _frame: RoomFrameV3
+var _ui: Control
+var _sub: Label
 var _kettles: Control
-var _table: VBoxContainer
-var _stock: VBoxContainer
-var _threshold: ThresholdPanel
-var _badge: PanelContainer
+var _thr: J4Box
+var _table: J4Box
+var _stock: J4Box
+var _sel := -1
 var _key := ""
+var _thr_key := ""
 var _clock := 0.0
 var _bars: Dictionary = {}  # indeks kotła → [ProgressBar, Label LEFT]
 
@@ -48,50 +38,35 @@ var _bars: Dictionary = {}  # indeks kotła → [ProgressBar, Label LEFT]
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = RoomBits.FIELD
-	clip_contents = false  # M7: portret demona wystaje na ramę (RoomDemon, W2)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(RoomBits.backdrop(&"bg_alembic"))
-	var w := UiBits.panel(&"PanelTagGrace")
-	var wr := UiBits.hbox(14)
-	wr.alignment = BoxContainer.ALIGNMENT_BEGIN
-	wr.add_child(UiBits.label(tr("UI_THE_ALEMBIC"), &"LabelTitle"))
-	_wall_sub = UiBits.label("", &"LabelMuted")
-	_wall_sub.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	wr.add_child(_wall_sub)
-	w.add_child(wr)
-	w.position = Vector2(40, 156)
-	add_child(w)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame = RoomFrameV3.new()
+	_frame.title_key = "UI_THE_ALEMBIC"
+	_frame.crumb_key = "UI_NAV_ALEMBIC"
+	_frame.hint_key = "UI_BR_HINT_ALEMBIC"
+	_frame.say_key = "UI_DEMON_SAY_ALEMBIC"
+	_frame.back_pressed.connect(_back_to_cellar)
+	_frame.crumb_pressed.connect(func() -> void: close_requested.emit())
+	add_child(_frame)
+	_ui = _frame.content
+	_ui.add_child(RoomFrameV3.illustration(&"alembic_scene_demon", "UI_BR_ALEMBIC_WHO", "UI_BR_ALEMBIC_CAP"))
+	_sub = UiBits.label("", &"LabelLabel")
+	_ui.add_child(RoomFrameV3.head(tr("UI_THE_ALEMBIC"), _sub))
 	_kettles = Control.new()
 	_kettles.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_kettles)
-	_table = _side(TABLE_AT)
-	_stock = _side(CRYSTALS_AT)
-	_threshold = ThresholdPanel.new()
-	_threshold.sub_key = "UI_THRESHOLD_SUB_ALEMBIC"
-	_threshold.width = THRESHOLD_W
-	_threshold.max_cards = 2  # panel YOUR CRYSTALS po prawej (x 1020)
-	_threshold.position = THRESHOLD_AT
-	add_child(_threshold)
-	_badge = RoomBits.badge_run()
-	add_child(RoomDemon.new("UI_DEMON_SAY_ALEMBIC"))  # Q-132 a: demon ze stałym miejscem (W2)
-	add_child(_badge)
-	M6Nav.build(self, &"alembic", NAV, func() -> void: close_requested.emit())
+	_ui.add_child(_kettles)
+	_thr = RoomFrameV3.section(THR)
+	_ui.add_child(_thr)
+	_table = RoomFrameV3.section(TABLE)
+	_ui.add_child(_table)
+	_stock = RoomFrameV3.section(STOCK)
+	_ui.add_child(_stock)
 	refresh()
-
-
-func _side(at: Vector2) -> VBoxContainer:
-	var p := UiBits.panel(&"PanelContainer")
-	p.position = at
-	p.custom_minimum_size = Vector2(SIDE_W, 0)
-	var col := UiBits.vbox(8)
-	p.add_child(col)
-	add_child(p)
-	return col
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_key = ""
+		_thr_key = ""
 
 
 func _process(delta: float) -> void:
@@ -101,20 +76,24 @@ func _process(delta: float) -> void:
 		refresh()
 
 
+func _back_to_cellar() -> void:
+	close_requested.emit()
+	if Run.screens.has(&"backroom"):
+		GameAPI.decide({"id": "close_screen"})
+
+
 func refresh() -> void:
-	RoomBits.set_badge_run(_badge)
 	var al := SurvivorBits.alembic()
 	var acts := SurvivorBits.actions()
-	_wall_sub.text = tr("UI_ALEMBIC_SUB_FMT").format({"t": RoomBits.mmss(float(al.get("time_s", 0.0)))})
-	_threshold.refresh()
+	_sub.text = tr("UI_ALEMBIC_SUB_FMT").format({"t": RoomBits.mmss(float(al.get("time_s", 0.0)))})
+	_build_threshold(acts)
 	var buy := SurvivorBits.find(acts, ["alembic_buy_cauldron"])
 	var collects: Array = []
 	for a: Dictionary in acts:
 		if a.get("id") == &"alembic_collect":
 			collects.append(a)
 	var stock: Dictionary = SurvivorBits.state().get("crystals", {})
-	# klucz bez liczników czasu (`left_s`, `progress`) – taśma kotła nie startuje od nowa co 1/4 s; pasek i `LEFT`
-	# odświeża _tick_bars()
+	# klucz bez liczników czasu – taśma kotła nie startuje od nowa co 1/4 s; pasek i `LEFT` odświeża _tick_bars()
 	var shape: Array = []
 	for c: Variant in al.get("cauldrons", []):
 		if c is Dictionary:
@@ -134,130 +113,132 @@ func refresh() -> void:
 	_build_stock(stock)
 
 
-## Pasek i `1:30 LEFT` pracujących kotłów bez przebudowy.
 func _tick_bars(al: Dictionary) -> void:
 	var list: Array = al.get("cauldrons", [])
 	for i: int in _bars:
 		if i < list.size() and list[i] is Dictionary:
 			var c := list[i] as Dictionary
 			(_bars[i][0] as ProgressBar).value = clampf(float(c.get("progress", 0.0)), 0.0, 1.0)
-			(_bars[i][1] as Label).text = tr("UI_LEFT_FMT").format({"t": RoomBits.mmss(float(c.get("left_s", 0.0)))})
+			(_bars[i][1] as Label).text = tr("UI_BR_LEFT_FMT").format({"t": RoomBits.mmss(float(c.get("left_s", 0.0)))})
 
+
+# --- kotły ----------------------------------------------------------------------------------------------------------
 
 func _build_kettles(al: Dictionary, buy: Dictionary, acts: Array) -> void:
 	UiBits.clear(_kettles)
 	_bars.clear()
 	var list: Array = al.get("cauldrons", [])
-	var total := int(al.get("max", list.size() + (0 if buy.is_empty() else 1)))
+	var total := mini(int(al.get("max", list.size() + (0 if buy.is_empty() else 1))), 4)
+	var n := maxi(3, total)
+	var w := floorf((KETTLES.size.x - 16.0 * (n - 1)) / n)
 	for i in total:
-		var pos := Vector2(KETTLE_X + i * KETTLE_STEP, KETTLE_Y)
-		if i < list.size():
-			_kettle(pos, i, list[i], acts)
+		var r := Rect2(KETTLES.position.x + i * (w + 16), KETTLES.position.y, w, KETTLES.size.y)
+		if i < list.size() and list[i] is Dictionary:
+			_kettle(r, i, list[i], acts)
 		elif i == list.size() and not buy.is_empty():
-			_locked(pos, _buy_button(buy, i + 1))
+			_locked(r, i + 1, buy)
 		else:
-			_locked(pos, _plaque_col([UiBits.label(tr("UI_LOCKED"), &"LabelLabel", Pal.FLESH_DARK)]))
+			_locked(r, i + 1, {})
 
 
-func _kettle(pos: Vector2, idx: int, c: Dictionary, acts: Array) -> void:
+func _card(r: Rect2, accent: Color) -> VBoxContainer:
+	var b := J4Box.make([[Pal.INK, 3], [accent, 3]], Pal.VOID_2, 0, Vector4(10, 8, 10, 10))
+	b.position = r.position
+	b.size = r.size
+	b.custom_minimum_size = r.size
+	var col := UiBits.vbox(6)
+	col.alignment = BoxContainer.ALIGNMENT_BEGIN
+	b.add_child(col)
+	_kettles.add_child(b)
+	return col
+
+
+func _kettle(r: Rect2, idx: int, c: Dictionary, acts: Array) -> void:
 	var st := str(c.get("state", "idle"))
+	var col := _card(r, Pal.BLOOD if st == "working" else (Pal.GRACE_DARK if st == "ready" else Pal.PANEL))
+	var hold := Control.new()
+	hold.custom_minimum_size = KETTLE
+	hold.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var art := TextureRect.new()
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.position = pos
 	var anim := UiAnim.new()
 	anim.target = art
 	art.add_child(anim)
-	# Q-123: taśmy Animatora – praca `alembic_work_anim` (4 fps), gotowy `alembic_ready` (2 fps); krew ograniczona →
-	# `_reduced` (UiAssets.blood_variant); „Ogranicz ruch” → klatka 0 (UiAnim). Brak taśmy → sprite statyczny.
+	# Q-123: taśmy Animatora – praca `alembic_work_anim`, gotowy `alembic_ready` (`_reduced` przy krwi ograniczonej)
 	if st == "working":
-		if not UiAssets.show_art(art, anim, UiAssets.blood_variant(&"alembic_work_anim"), SCALE, FRAME_PX):
-			UiAssets.set_sprite(art, &"alembic_work", SCALE)
+		if not UiAssets.show_in(art, anim, UiAssets.blood_variant(&"alembic_work_anim"), KETTLE):
+			UiAssets.fit(art, &"alembic_work", KETTLE)
 	elif st == "ready":
-		if not UiAssets.show_art(art, anim, UiAssets.blood_variant(&"alembic_ready"), SCALE, FRAME_PX):
-			UiAssets.set_sprite(art, &"alembic_idle", SCALE)
+		if not UiAssets.show_in(art, anim, UiAssets.blood_variant(&"alembic_ready"), KETTLE):
+			UiAssets.fit(art, &"alembic_idle", KETTLE)
 	else:
-		UiAssets.set_sprite(art, &"alembic_idle", SCALE)
-	_kettles.add_child(art)
+		UiAssets.fit(art, &"alembic_idle", KETTLE)
+	hold.add_child(art)
+	col.add_child(hold)
 	var surv: Dictionary = c.get("survivor", {}) if c.get("survivor") is Dictionary else {}
-	var rows: Array[Control] = []
 	match st:
 		"working":
-			rows.append(UiBits.label(_who(surv), &"LabelLabel"))
+			col.add_child(_c(J4Bits.label(_who(surv), &"LabelLabel", Pal.BONE)))
+			var left := _c(J4Bits.label("", &"LabelLabel", Pal.BONE_SHADE))
+			col.add_child(left)
 			var bar := ProgressBar.new()
-			bar.theme_type_variation = &"MeterThin"
+			bar.theme_type_variation = &"MeterBlood"
 			bar.show_percentage = false
 			bar.max_value = 1.0
-			bar.value = clampf(float(c.get("progress", 0.0)), 0.0, 1.0)
-			bar.custom_minimum_size = Vector2(180, 12)
+			bar.custom_minimum_size = Vector2(r.size.x - 40, 14)
+			bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			rows.append(bar)
-			var left := UiBits.label(tr("UI_LEFT_FMT").format({"t": RoomBits.mmss(float(c.get("left_s", 0.0)))}),
-				&"LabelLabel", Pal.BONE_SHADE)
-			rows.append(left)
+			col.add_child(bar)
 			_bars[idx] = [bar, left]
+			_tick_bars(SurvivorBits.alembic())
 		"ready":
-			var res := str(c.get("result", ""))
-			var icon := _result_icon(res)
-			icon.position = pos + Vector2(roundf((KETTLE.x - icon.size.x) * 0.5) - RESULT_X, RESULT_Y)
-			_kettles.add_child(icon)
-			rows.append(UiBits.label("%s · %s" % [tr("UI_READY"), _result_text(c)], &"LabelLabel"))
-			var col := SurvivorBits.find(acts, ["alembic_collect"], {"cauldron": idx})
+			var icon := _result_icon(str(c.get("result", "")))
+			icon.position = Vector2(roundf((KETTLE.x - icon.size.x) * 0.5) - 30, 0)
+			hold.add_child(icon)
+			col.add_child(_c(J4Bits.label("%s · %s" % [tr("UI_READY"), SurvivorBits.result_text(str(c.get("result",
+				"")))], &"LabelLabel", Pal.BONE)))
+			var a := SurvivorBits.find(acts, ["alembic_collect"], {"cauldron": idx})
 			var b := RoomBits.small_button(tr("UI_COLLECT"), true)
-			b.disabled = not bool(col.get("enabled", false))
-			b.pressed.connect(func() -> void: SurvivorBits.decide(col))
-			rows.append(b)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			b.disabled = not bool(a.get("enabled", false))
+			b.pressed.connect(func() -> void: SurvivorBits.decide(a))
+			col.add_child(b)
 		_:
-			rows.append(UiBits.label(tr("UI_EMPTY_KETTLE"), &"LabelLabel", Pal.BONE_SHADE))
-			rows.append(UiBits.label(tr("UI_DROP_SURVIVOR"), &"LabelLabel", Pal.FLESH_DARK))
-	_place_plaque(pos, _plaque_col(rows))
+			col.add_child(_c(J4Bits.label(tr("UI_EMPTY_KETTLE"), &"LabelLabel", Pal.BONE)))
+			col.add_child(_c(J4Bits.label(tr("UI_DROP_SURVIVOR"), &"LabelLabel", Pal.FLESH_DARK)))
 
 
-func _locked(pos: Vector2, plaque: Control) -> void:
-	var art := UiAssets.sprite(&"alembic_locked", SCALE)
-	art.position = pos
-	_kettles.add_child(art)
-	_place_plaque(pos, plaque)
-
-
-func _place_plaque(pos: Vector2, p: Control) -> void:
-	_kettles.add_child(p)
-	p.reset_size()
-	p.position = Vector2(roundf(pos.x + (KETTLE.x - p.size.x) * 0.5), pos.y + KETTLE.y + PLAQUE_GAP)
-
-
-func _plaque_col(rows: Array) -> PanelContainer:
-	var p := UiBits.panel(&"PanelMapLabel")
-	var col := UiBits.vbox(4)
-	for r: Control in rows:
-		r.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		if r is Label:
-			(r as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		col.add_child(r)
-	p.add_child(col)
-	return p
-
-
-## `KETTLE 2 · 150` (ikona Dusz) – akcja `alembic_buy_cauldron`; brak Dusz → cena `alarm`, przycisk void-2.
-func _buy_button(a: Dictionary, n: int) -> Control:
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	var ok := bool(a.get("enabled", false))
+## Następny kocioł do kupienia (`3RD KETTLE`, cena w Duszach, `UNLOCK`) albo dalszy – `LOCKED`.
+func _locked(r: Rect2, n: int, buy: Dictionary) -> void:
+	var col := _card(r, Pal.PANEL)
+	var art := UiAssets.boxed(&"alembic_locked", KETTLE)
+	art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	art.modulate = Color(1, 1, 1, 0.45)  # przygaszony zarys (ilustracja v3 – D175)
+	col.add_child(art)
+	col.add_child(_c(J4Bits.label(tr("UI_BR_NTH_KETTLE_FMT").format({"n": n}), &"LabelLabel",
+		Pal.BONE if not buy.is_empty() else Pal.FLESH_DARK)))
+	if buy.is_empty():
+		col.add_child(_c(J4Bits.label(tr("UI_LOCKED"), &"LabelLabel", Pal.FLESH_DARK)))
+		return
+	var ok := bool(buy.get("enabled", false))
+	var poor := not ok and str(buy.get("why_disabled", "")) == "no_souls"
+	var price := RoomBits.price_row("souls", int((buy.get("cost", {}) as Dictionary).get("souls", 0)), &"LabelLabel",
+		poor)
+	price.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(price)
+	var b := RoomBits.small_button(tr("UI_BR_UNLOCK"))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.disabled = not ok
-	var row := UiBits.hbox(6)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.add_child(UiBits.label(tr("UI_KETTLE_FMT").format({"n": n}), &"LabelLabel", null if ok else Pal.FLESH_DARK))
-	var poor := not ok and str(a.get("why_disabled", "")) == "no_souls"
-	row.add_child(RoomBits.price_row("souls", int((a.get("cost", {}) as Dictionary).get("souls", 0)), &"LabelLabel",
-		poor))
-	b.add_child(row)
-	var fit := func() -> void: b.custom_minimum_size = row.get_combined_minimum_size() + Vector2(24, 16)
-	row.minimum_size_changed.connect(fit)
-	fit.call()
 	if not ok:
-		b.tooltip_text = SurvivorBits.why(a)
-	b.pressed.connect(func() -> void: SurvivorBits.decide(a))
-	return b
+		b.tooltip_text = SurvivorBits.why(buy)
+	b.pressed.connect(func() -> void: SurvivorBits.decide(buy))
+	col.add_child(b)
+
+
+func _c(l: Label) -> Label:
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
 
 
 func _who(s: Dictionary) -> String:
@@ -274,30 +255,91 @@ func _result_icon(res: String) -> TextureRect:
 	return UiBits.icon(&"icon_soul", RESULT_SCALE)
 
 
-func _result_text(c: Dictionary) -> String:
-	return SurvivorBits.result_text(str(c.get("result", "")))
+# --- Próg -----------------------------------------------------------------------------------------------------------
+
+## Próg: 2 karty; klik → wybór, `POUR HIM IN` = `survivor_alembic` (pierwszy wolny kocioł), `LEAVE` = odznaczenie.
+func _build_threshold(acts: Array) -> void:
+	var list := RoomFrameV3.threshold_sorted()
+	if _sel >= 0 and list.filter(func(s: Variant) -> bool: return int((s as Dictionary).get("id", -1)) == _sel) \
+			.is_empty():
+		_sel = -1
+	var pour := SurvivorBits.survivor_action(acts, _sel, "alembic") if _sel >= 0 else {}
+	var k := "%s|%d|%s|%s" % [JSON.stringify(list), _sel, JSON.stringify(pour), TranslationServer.get_locale()]
+	if k == _thr_key:
+		return
+	_thr_key = k
+	UiBits.clear(_thr)
+	var col := UiBits.vbox(16)
+	var head := HBoxContainer.new()
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := J4Bits.label(tr("UI_THRESHOLD"), &"LabelTitle", Pal.BONE)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(t)
+	head.add_child(J4Bits.label(tr("UI_BR_THR_SUB_FMT").format({"n": list.size()}), &"LabelLabel", Pal.FLESH_DARK))
+	col.add_child(head)
+	var cards := UiBits.hbox(14)
+	cards.alignment = BoxContainer.ALIGNMENT_BEGIN
+	if list.is_empty():
+		cards.add_child(UiBits.label(tr("UI_THRESHOLD_EMPTY"), &"LabelBody", Pal.FLESH_DARK))
+	for i in mini(list.size(), 2):
+		var s: Dictionary = list[i]
+		var sid := int(s.get("id", -1))
+		var c := RoomFrameV3.threshold_card(s, sid == _sel, CARD_W)
+		RoomBits.clickable(c, func() -> void:
+			_sel = -1 if _sel == sid else sid
+			_thr_key = ""
+			refresh())
+		cards.add_child(c)
+	col.add_child(cards)
+	var btns := UiBits.hbox(16)
+	btns.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var p := Button.new()
+	p.theme_type_variation = &"Button"
+	p.text = tr("UI_BR_POUR")
+	p.focus_mode = Control.FOCUS_NONE
+	p.disabled = not bool(pour.get("enabled", false))
+	if _sel >= 0 and p.disabled:
+		p.tooltip_text = SurvivorBits.why(pour)
+	p.pressed.connect(func() -> void:
+		SurvivorBits.decide(pour)
+		_sel = -1
+		_thr_key = "")
+	btns.add_child(p)
+	var lv := Button.new()
+	lv.theme_type_variation = &"ButtonSecondary"
+	lv.text = tr("UI_BR_LEAVE")
+	lv.focus_mode = Control.FOCUS_NONE
+	lv.disabled = _sel < 0
+	lv.pressed.connect(func() -> void:
+		_sel = -1
+		_thr_key = "")
+	btns.add_child(lv)
+	col.add_child(btns)
+	_thr.add_child(col)
 
 
-## WHAT COMES OUT: rodzaj → pozycje tabeli (ikona + %), kolejność z danych.
+# --- WHAT COMES OUT, YOUR CRYSTALS ----------------------------------------------------------------------------------
+
+## Rodzaj → pozycje tabeli (ikona + %), kolejność z danych; wagi 0 pomijane (Q-126).
 func _build_table(table: Dictionary) -> void:
 	UiBits.clear(_table)
-	_table.add_child(UiBits.label(tr("UI_WHAT_COMES_OUT"), &"LabelTitle"))
-	_table.add_child(UiBits.label(tr("UI_WHO_DECIDES"), &"LabelLabel", Pal.BONE_SHADE))
+	var col := UiBits.vbox(12)
+	col.add_child(J4Bits.label(tr("UI_WHAT_COMES_OUT"), &"LabelTitle", Pal.BONE))
 	for kind: String in KINDS:
 		if not table.has(kind):
 			continue
-		var box := UiBits.panel(&"PanelInset")
-		var col := UiBits.vbox(6)
-		col.add_child(UiBits.label(tr("UI_KIND_%s" % kind.to_upper()), &"LabelLabel"))
+		var box := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 0, Vector4(12, 8, 12, 8))
+		var c := UiBits.vbox(8)
+		c.add_child(J4Bits.label(tr("UI_KIND_%s" % kind.to_upper()), &"LabelLabel", Pal.BONE_SHADE))
 		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override(&"h_separation", 14)
+		flow.add_theme_constant_override(&"h_separation", 16)
 		flow.add_theme_constant_override(&"v_separation", 6)
 		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var t: Dictionary = table[kind]
 		for res: String in t:
 			if roundi(float(t[res])) <= 0:
-				continue  # Q-126: wagi 0 pomijane
-			var cell := UiBits.hbox(4)
+				continue
+			var cell := UiBits.hbox(6)
 			var ic := StringName("icon_crystal_%s" % res) if res in CRYSTALS else &"icon_soul"
 			cell.add_child(UiBits.icon(ic, 2))
 			cell.add_child(UiBits.label("%d%%" % roundi(float(t[res]))))
@@ -305,35 +347,44 @@ func _build_table(table: Dictionary) -> void:
 				"pct": roundi(float(t[res]))})
 			cell.mouse_filter = Control.MOUSE_FILTER_PASS
 			flow.add_child(cell)
-		col.add_child(flow)
-		box.add_child(col)
-		_table.add_child(box)
-	var note := UiBits.label(tr("UI_ALEMBIC_NOTE"), &"LabelBody")
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	note.custom_minimum_size = Vector2(SIDE_W - 32, 0)
-	_table.add_child(note)
+		c.add_child(flow)
+		box.add_child(c)
+		col.add_child(box)
+	var note := J4Bits.label(tr("UI_ALEMBIC_NOTE"), &"LabelLabel", Pal.FLESH_DARK)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size = Vector2(TABLE.size.x - 40, 0)
+	col.add_child(note)
+	_table.add_child(col)
 
 
 func _build_stock(stock: Dictionary) -> void:
 	UiBits.clear(_stock)
-	_stock.add_child(UiBits.label(tr("UI_YOUR_CRYSTALS"), &"LabelTitle"))
-	var row := UiBits.hbox(16)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 30)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := J4Bits.label(tr("UI_YOUR_CRYSTALS"), &"LabelTitle", Pal.BONE)
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(t)
 	for c: String in CRYSTALS:
-		var cell := UiBits.hbox(4)
-		cell.add_child(UiBits.icon(StringName("icon_crystal_%s" % c), 3))
+		var cell := UiBits.hbox(10)
+		cell.add_child(UiBits.icon(StringName("icon_crystal_%s" % c), 2))
 		cell.add_child(UiBits.label(str(int(stock.get(c, 0))), &"LabelTitle"))
 		row.add_child(cell)
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(sp)
+	var note := UiBits.label(tr("UI_ALEMBIC_CRYSTALS_NOTE"), &"LabelBody", Pal.BONE_SHADE)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size = Vector2(320, 0)
+	row.add_child(note)
 	_stock.add_child(row)
-	var note := UiBits.label(tr("UI_ALEMBIC_CRYSTALS_NOTE"), &"LabelBody")
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	note.custom_minimum_size = Vector2(SIDE_W - 32, 0)
-	_stock.add_child(note)
 
 
 func has_popup() -> bool:
-	return _threshold.has_choice()
+	return _sel >= 0
 
 
 func close_popup() -> void:
-	_threshold._close_choice()
+	_sel = -1
+	_thr_key = ""

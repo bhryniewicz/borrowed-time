@@ -226,7 +226,7 @@
     }
   },
   "counter": {
-    "_note": "M4 · mechaniki/08 §2.5 · C6, Z6, M8, D24, D8c. Formuły cen w data/counter_items.json (ścieżki do tej sekcji – --override działa). ROBOCZE (Krew i Dusze 4.2): Upust 10% Krwi min 25 +20 pp/zakup (P-029, autor 2026-11-03), +0:15; Okup 25/50/100 Dusz, −5% tempa, cap −15% (stat ransom_cap); Danina 20% min 150 +10 pp, max 5, +2 lata (M9); Szał 40 Krwi ×1,5 przez 30 s; Łaska 40 Dusz +20 pkt przez 30 s (stała cena – Loaded Help poza MVP); Kwarc 75 Krwi, Granat 150 Dusz, oferta 2+2 co 300 s czasu życia (stoi w pauzie); najem 100 ×1,5^n (M6); Pieczęć 5 lat (D24), Zerwanie 12, Ostatnia Szansa 12 (M9) · M10 (D145): ransom_prices 6 stopni (25/50/100/200/400/800 – ROBOCZE), żeby węzły drzewka podnoszące ransom_cap do 0,30 dało się wykorzystać; przy bazie 0,15 limit dalej po 3 zakupach · P-069 A (D83, 07.11): 8 stopni (… 800/1200/1600 – ROBOCZE) = max ransom_cap 0,40 / ransom_step 0,05",
+    "_note": "M4 · mechaniki/08 §2.5 · C6, Z6, M8, D24, D8c. Formuły cen w data/counter_items.json (ścieżki do tej sekcji – --override działa). ROBOCZE (Krew i Dusze 4.2): Upust 10% Krwi min 25 +20 pp/zakup (P-029, autor 2026-11-03), +0:15; Okup 25/50/100 Dusz, −5% tempa, cap −15% (stat ransom_cap); Danina 20% min 150 +10 pp, max 5, +2 lata (M9); Szał 120 Krwi ×1,5 przez 30 s (D192, autor 09.11: 40 → 120 zatwierdzone; cena rosnąca z zakupami – do decyzji w M13); Łaska 40 Dusz +20 pkt przez 30 s (stała cena – Loaded Help poza MVP); Kwarc 75 Krwi, Granat 150 Dusz, oferta 2+2 co 300 s czasu życia (stoi w pauzie); najem 100 ×1,5^n (M6); Pieczęć 5 lat (D24), Zerwanie 12, Ostatnia Szansa 12 (M9) · M10 (D145): ransom_prices 6 stopni (25/50/100/200/400/800 – ROBOCZE), żeby węzły drzewka podnoszące ransom_cap do 0,30 dało się wykorzystać; przy bazie 0,15 limit dalej po 3 zakupach · P-069 A (D83, 07.11): 8 stopni (… 800/1200/1600 – ROBOCZE) = max ransom_cap 0,40 / ransom_step 0,05",
     "restock_s": 300,
     "offer_quartz": 2,
     "offer_garnet": 2,
@@ -251,7 +251,7 @@
     "tribute_step_pp": 0.1,
     "tribute_max": 5,
     "tribute_years": 2,
-    "frenzy_cost": 40,
+    "frenzy_cost": 120,
     "frenzy_mult": 1.5,
     "frenzy_s": 30,
     "grace_cost": 40,
@@ -334,7 +334,7 @@
     }
   },
   "envelopes": {
-    "_note": "M8 · mechaniki/10 · E1–E7, D8a–k, D18, D106–D111. Definicje Kopert (ceny, wagi rzadkości, liczba kart) – data/envelopes/*.tres (EnvelopeDef), karty – data/fate_cards/*.tres (FateCardDef). Drobny Druk: 5:00 i co 10:00 czasu życia (D8g, stoi w pauzie), ttl 0:20; oferta schematu w tej samej minucie ma pierwszeństwo – DD czeka fine_print_conflict_delay_s (Koperty v2: +0:30), a gdy oferta schematu trwa – czeka na jej koniec (druga oferta z pełnym ttl, kamień §2 ROBOCZE). Pieczęcie złej karty DD: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9; w M8 etap 0), reszta po równo 1/2 (kamień §7 p. 2 ROBOCZE). blessing_max_per_life 2 (D8b); clause_mult 2 = klauzula Popielatej podwaja efekt (Koperty §4); free_envelope_choices – Talia (D111: wybór Szara/Czerwona, cena FREE – D89); darmowa nie liczy się do wzrostu ceny (free_counts_for_growth, ROBOCZE). sand_margin_s 5: zakup wymaga piasku > czas w cenie + 5 s (mechaniki/10 §3 ROBOCZE – Koperta nie zabija). no_duplicates_in_envelope (ROBOCZE), recent_exclusion (D107: karty z poprzedniej Koperty tego rodzaju wykluczone, gdy pula na to pozwala). price_growth: kolejna cena = poprzednia × price_growth_mult zaokrąglona do price_round (połówki do parzystej – Szara 25/30/40/50/60, Czerwona 60/75/95/120/150, Popielata 120/180/270/400/600), modyfikatory (Cheap Envelopes, Flock, Lichwa, price_mult_all) na bieżącej cenie, zaokr. do price_round (połówki w górę) · ROBOCZE",
+    "_note": "M8 · mechaniki/10 · E1–E7, D8a–k, D18, D106–D111. Definicje Kopert (ceny, wagi rzadkości, liczba kart) – data/envelopes/*.tres (EnvelopeDef), karty – data/fate_cards/*.tres (FateCardDef). Drobny Druk: 5:00 i co 10:00 czasu życia (D8g, stoi w pauzie), ttl 0:20; oferta schematu w tej samej minucie ma pierwszeństwo – DD czeka fine_print_conflict_delay_s (Koperty v2: +0:30), a gdy oferta schematu trwa – czeka na jej koniec (druga oferta z pełnym ttl, kamień §2 ROBOCZE). Pieczęcie złej karty DD: p3 = seals3_base + seals3_unrest_pp/100 × etap Niepokoju (M9; w M8 etap 0), reszta po równo 1/2 (kamień §7 p. 2 ROBOCZE). blessing_max_per_life 2 (D8b); clause_mult 2 = klauzula Popielatej podwaja efekt (Koperty §4); free_envelope_choices – Talia (D111: wybór Szara/Czerwona, cena FREE – D89); darmowa nie liczy się do wzrostu ceny (free_counts_for_growth, ROBOCZE). sand_margin_s 5: zakup wymaga piasku > czas w cenie + 5 s (mechaniki/10 §3 ROBOCZE – Koperta nie zabija). no_duplicates_in_envelope (ROBOCZE), recent_exclusion (D107: karty z poprzedniej Koperty tego rodzaju wykluczone, gdy pula na to pozwala). price_growth: kolejna cena = poprzednia × price_growth_mult zaokrąglona do price_round (połówki do parzystej – Szara 25/30/40/50/60, Czerwona 60/75/95/120/150, Popielata 120/180/270/400/600), modyfikatory (Cheap Envelopes, Flock, Lichwa, price_mult_all) na bieżącej cenie, zaokr. do price_round (połówki w górę) · ROBOCZE. open_sealed (v3, autor 09.11.2026): kupiona Koperta leży zamknięta (session.state closed) – CLICK TO TEAR IT OPEN = akcja tear_envelope; karty losowane przy zakupie (Rng bez zmian); false = przebieg M8 (sesja od razu rozerwana); Drobny Druk bez stanu closed.",
     "fine_print_first_s": 300,
     "fine_print_every_s": 600,
     "fine_print_ttl_s": 20,
@@ -351,7 +351,8 @@
     "free_counts_for_growth": false,
     "sand_margin_s": 5,
     "no_duplicates_in_envelope": true,
-    "recent_exclusion": true
+    "recent_exclusion": true,
+    "open_sealed": true
   },
   "cards": {
     "_note": "M8 · mechaniki/10 §2.9–2.10, kamień M8 §5 · liczby kart (karty .tres mogą wskazać ścieżkę cards.<klucz> zamiast liczby – EnvelopeSystem rozwiązuje ją przy zagraniu, więc --override działa). Wszystko ROBOCZE. coin_p 0.5 (szansa ułamkiem; trial_fixed_chance), hardened_pts −20 (pkt), loan_take_s −150 (Pożyczka: po loan_after_s demon zabiera, floor curse_floor_s), wicked_mult 1.5 (wycena Wezwanego Ciężkiego). Klucze od drops_blood do bled_s – 25 wariantów D107 (docs/perki/koperty_i_karty.md §3; Q-158, D83): każda liczba karty to ścieżka cards.* (wprost tylko 0/1 techniczne – test_card_numbers_in_balance.gd); leak_s, shaking_pts ujemne (kara). Kary (loose_s, hunger_s, lost_years, loan_take_s) ujemne – wartość efektu wprost (add_sand_instant/add_years < 0 = strata, floor curse_floor_s).",
@@ -608,13 +609,15 @@
     "pitch_var": 0.05
   },
   "demon": {
-    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: speech_ttl_s 5 (dialog 4–6 s), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE",
+    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: speech_ttl_s 5 (dialog 4–6 s), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE · v3 (autor 09.11.2026): faza demona (wygląd The Veiled One 1–3) = phase_by_stage[etap Niepokoju 0–4] (spokój i etap 1 → 1, etapy 2–3 → 2, etap 4 → 3); Próg osiągnięty (Scena należna/trwa/za nami, wygrana) → phase_threshold 3 – snapshot demon_phase, run.demon.phase (tylko odczyt).",
     "speech_ttl_s": 5,
     "offer_priority": true,
     "comment_every_s": 180,
     "comment_check_s": 30,
     "comment_chance": 0.3,
-    "comment_lines": 3
+    "comment_lines": 3,
+    "phase_by_stage": [1, 1, 2, 2, 3],
+    "phase_threshold": 3
   },
   "ui": {
     "_note": "Q-035 · liczby wyłącznie wizualne czytane przez UI (Grafik/Animator) – logika ich nie używa. ROBOCZE: hourglass_shake_s 0.5 (M1 §5), hit_shake_px 1, hit_stop_s 0.08 (M2 §9), loot_pop_s 1 (M2 §5) · Q-049 (M3): falling_label_s 1 (pasek fali FALLING +n), walk_step_s 0.25 (skok ofiary idącej do Maszyny, 4 kl./s), stain_spread_px [36, 12] (rozrzut plamy wokół podstawy Maszyny)",

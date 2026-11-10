@@ -1,11 +1,13 @@
 extends GutTest
 ## M3 §12: trzy zycia headless z rozliczeniem Blizn, zakupami bota miedzy zyciami, --meta z perkami, determinizm.
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
 const BLOODY := "res://scripts/sim/bots/bot_bloody.gd"
-const LOG_A := "user://test_three_lives_a.jsonl"
-const LOG_B := "user://test_three_lives_b.jsonl"
-const META_FILE := "user://test_konto_srednie.json"
+var log_a: String = TMP.path("test_three_lives_a.jsonl")
+var log_b: String = TMP.path("test_three_lives_b.jsonl")
+var meta_file: String = TMP.path("test_konto_srednie.json")
 ## Kolejnosc zakupow jak profil `krwawy` z kamienia (Klepsydra → Maszyny → Ofiary).
 const PRIORITY := ["sand_reserve", "fifth_slot", "longer_queue", "slow_grains", "borrowed_minute", "deep_reserve"]
 
@@ -78,38 +80,38 @@ func test_meta_input_with_perks() -> void:
 	Meta.perks_paid = {"sand_reserve": 4, "slow_grains": 9, "borrowed_minute": 18, "deep_reserve": 27}
 	Meta.lives_played = 10
 	Meta.scars = 12
-	var f := FileAccess.open(META_FILE, FileAccess.WRITE)
+	var f := FileAccess.open(meta_file, FileAccess.WRITE)
 	f.store_string(JSON.stringify(Meta.to_dict()))
 	f.close()
 	Meta.reset()
-	assert_true(Meta.load_from_file(META_FILE))
+	assert_true(Meta.load_from_file(meta_file))
 	GameAPI.decide({"id": "begin_life", "params": {"seed": 3}})
 	var snap := GameAPI.snapshot()
 	assert_almost_eq(float(snap["run"]["sand_s"]), 270.0, 0.001, "180 + 30 + 60 (--meta konto-srednie)")
 	assert_almost_eq(float(snap["run"]["rate"]), 0.95, 0.0001)
 	assert_eq(snap["run"]["rescues_left"], 1)
 	assert_eq(snap["run"]["life"], 11)
-	DirAccess.remove_absolute(META_FILE)
+	DirAccess.remove_absolute(meta_file)
 
 
 func test_determinism_three_lives() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	var a := _play(3, 21)
 	EventBus.disable_log()
 	var meta_a := JSON.stringify(Meta.to_dict())
 	GameAPI.between_screen = &""
 	Meta.reset()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	var b := _play(3, 21)
 	EventBus.disable_log()
 	assert_eq(JSON.stringify(a), JSON.stringify(b))
 	assert_eq(JSON.stringify(Meta.to_dict()), meta_a)
 	# Dwie pierwsze linie (akcja begin_life, M11 character_selected) maja naglowek t/sand/life poprzedniego zycia
 	# (innego w a i b) – poza porownaniem.
-	var la := FileAccess.get_file_as_string(LOG_A).split("\n", true, 2)
-	var lb := FileAccess.get_file_as_string(LOG_B).split("\n", true, 2)
+	var la := FileAccess.get_file_as_string(log_a).split("\n", true, 2)
+	var lb := FileAccess.get_file_as_string(log_b).split("\n", true, 2)
 	assert_gt(la[2].length(), 0)
 	assert_eq(la[2], lb[2], "ten sam seed + ten sam bot = identyczny JSONL 3 zyc")
-	var lines := EventLog.read(LOG_A)
+	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "life_settled"), 3)
 	assert_eq(EventLog.count(lines, "perk_carved"), Meta.perks_owned.size())

@@ -187,3 +187,8 @@ Decyzja autora 31.10: system designu jest źródłem prawdy o wyglądzie; liczby
 | 2026-11-08 | M12: menu/ (menu_bulb_flicker, menu_hourglass_idle) w Animations + część Ruch w Ekrany · Menu; grupa Sound (README z dzwiek.md, 24 próbki WebM); v175 (5 plików) | animator |
 | 2026-11-08 | Fundamenty: font BT Silkscreen PL (Silkscreen + glify PL, Q-004) – tokens.json type (hd-label-pl, fonts/BTSilkscreenPL.ttf + OFL), silkscreen*.tres; manifest: wpisy menu_* (Animator) (v176) (7 plików) | grafik |
 | 2026-11-08 | bez zmian w systemie: cień Label/LabelTimer i ramka PanelField ink→void (uwaga Recenzenta M12), różnica niewidoczna w artefakcie (1 plików) | grafik |
+| 2026-11-09 | bez zmian w systemie: J4-P etap A – wycinki z grupy UI systemu (karty kategorii, nisza klepsydry) i sceny panelu J4 zgodne z ekranem Piwnica v3 J4 (2 plików) | grafik |
+| 2026-11-09 | bez zmian w systemie: J4-P etap A – wycinki z grupy UI systemu (karty kategorii, nisza klepsydry) i sceny panelu J4 zgodne z ekranem Piwnica v3 J4 (17 plików) | grafik |
+| 2026-11-09 | A5: przenikanie work/work_reduced 12 Maszyn (placeholder płynności, wariant B) – bez publikacji do systemu designu: system trzyma oryginalne klatki v3, przenikanie to pochodna w grze; docelowe klatki pośrednie zamawia grafik w systemie (613 plików) | animator |
+| 2026-11-09 | bez zmian w systemie: 26 ilustracji Kart Losu E2b (+4 _reduced) pochodzą z systemu designu (grupa CardArt, paczka borrowed-time-v3-cards) (1 plików) | grafik |
+| 2026-11-10 | bez zmian w systemie: sprzątanie po v3 – usunięte stary pixel art bez odwołań (332 PNG + atlas kart M8) i martwy stary HUD (8 scen); system trzyma wersje v3 (340 plików) | grafik |

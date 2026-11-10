@@ -37,7 +37,8 @@ static func common_actions(out: Array[Dictionary], between: bool) -> void:
 		var chosen := n == cur
 		var a := GameAPI._action(&"select_circle", GameAPI.KIND_MENU, {"circle": n}, {}, not chosen,
 			GameAPI.WHY_CHOSEN if chosen else &"", "ACTION_SELECT_CIRCLE")
-		a["preview"] = {"circle": n, "rule_key": str(DB.circle(n).get("rule_key", ""))}
+		a["preview"] = {"circle": n, "rule_key": str(DB.circle(n).get("rule_key", "")),
+			"rule_args": DB.circle_rule_args(n)}
 		out.append(a)
 	if between:
 		out.append(GameAPI._action(&"main_menu", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_MAIN_MENU"))
@@ -224,5 +225,18 @@ static func to_json() -> Dictionary:
 		"open": open, "can_save": block == &"", "why_no_save": String(block), "has_run": Save.has_run(),
 		"run": Save.run_info(), "circle": GameAPI.next_circle(), "circle_setting": Settings.circle,
 		"circles_unlocked": Meta.circle_unlocked, "tutorial_skip": Settings.tutorial_skip,
-		"first_life": TutorialSystem.is_first_life(),
+		"first_life": TutorialSystem.is_first_life(), "circles": circles_json(),
 	}
+
+
+## v3 (wybor Kregu w menu): wszystkie Kregi z danych – {circle, unlocked, chosen, threshold, stage_pcts (ulamki),
+## rule_key, rule_args}. Zablokowane tylko do pokazania (select_circle jest tylko dla odblokowanych).
+static func circles_json() -> Array:
+	var out: Array = []
+	var cur := GameAPI.next_circle()
+	for n in range(1, DB.circle_count() + 1):
+		var c := DB.circle(n)
+		out.append({"circle": n, "unlocked": n <= maxi(1, Meta.circle_unlocked), "chosen": n == cur,
+			"threshold": float(c.get("threshold", 0.0)), "stage_pcts": (c.get("stage_pcts", []) as Array).duplicate(),
+			"rule_key": str(c.get("rule_key", "")), "rule_args": DB.circle_rule_args(n)})
+	return out

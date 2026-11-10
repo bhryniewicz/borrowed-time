@@ -44,7 +44,7 @@ func test_floor_reduced_tiles_and_fx() -> void:
 	add_child_autofree(f)
 	Settings.set_value(&"blood_mode", &"reduced")
 	var tiles := f.get_child(0) as TextureRect
-	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_reduced"), "kafle bez krwi")
+	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_reduced"), "kafle bez krwi")  # v3 (G5): nakładka
 	assert_false((f.get_node(^"Fx") as Control).visible, "rozbryzgi ukryte")
 	assert_true((f.get_node(^"Decals") as Control).visible, "warstwa plam zostaje – plamy chowają się same")
 	Settings.set_value(&"blood_mode", &"full")
@@ -82,12 +82,21 @@ func _sprite_of(hv: HelperView) -> TextureRect:
 
 
 func test_helper_frame_feet_stay() -> void:
+	# v3 (G5): kadr taśmy skalowany do wysokości postaci FIG_H (proporcje kadru bez zgniatania), stopy postaci
+	# (dół obrysu alfa klatki 0) w środku dolnej krawędzi kontrolki
 	for cls: String in ["executioner", "confessor"]:
 		var hv := _helper(cls)
 		var r := _sprite_of(hv)
-		var fpx := UiAssets.frame_size(StringName("helper_%s_idle" % cls), Vector2i(32, 48))
-		assert_eq(r.size, Vector2(fpx) * HelperView.SCALE, "%s: kadr ×2, nie zgnieciony do 64×96" % cls)
-		assert_eq(r.position.y + r.size.y, HelperView.SIZE.y, "%s: dół kadru = dół sprite'a (stopy)" % cls)
+		var f0 := CellarArt.frame0(StringName("helper_%s_idle" % cls))
+		if f0 == null:
+			pending("brak taśmy helper_%s_idle" % cls)
+			continue
+		var fs := Vector2(f0.get_size())
+		assert_almost_eq(r.size.x / r.size.y, fs.x / fs.y, 0.02, "%s: proporcje kadru zachowane" % cls)
+		var box := CellarArt.bbox(f0, "helper_%s_idle" % cls)
+		var k := r.size.y / fs.y
+		assert_almost_eq(box.size.y * k, HelperView.FIG_H, 1.5, "%s: wysokość postaci FIG_H" % cls)
+		assert_almost_eq(r.position.y + box.end.y * k, HelperView.SIZE.y, 1.5, "%s: stopy na dole kontrolki" % cls)
 
 
 func test_helper_hit_time_from_frames() -> void:

@@ -155,7 +155,7 @@ func test_eye_halves_ransom() -> void:
 
 
 func test_frenzy_requires_machine() -> void:
-	Run.blood = 100
+	Run.blood = 400
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
 	assert_eq(Run.counter.can_buy(&"frenzy")["why"], CounterSystem.WHY_NO_TARGET)
 	assert_false(bool(_buy("frenzy")["ok"]), "bez Maszyny nie ma akcji")
@@ -163,7 +163,7 @@ func test_frenzy_requires_machine() -> void:
 	assert_true(bool(a["enabled"]))
 	rec = Recorder.new(["boost_started", "boost_ended"])
 	assert_true(bool(_buy("frenzy", {"machine": m.id})["ok"]))
-	assert_eq(Run.blood, 100 - int(_b("counter.frenzy_cost")))
+	assert_eq(Run.blood, 400 - int(_b("counter.frenzy_cost")))
 	assert_almost_eq(Run.effects.machine_speed(m.id), _b("counter.frenzy_mult"), 0.0001)
 	assert_eq(int(rec.call(&"of", "boost_started")[0]["machine"]), m.id)
 	var chips: Array = Run.snapshot()["chips"]

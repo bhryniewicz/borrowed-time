@@ -80,6 +80,44 @@ static func checker(parent: Control) -> TextureRect:
 	return t
 
 
+## v3 (09.11.2026): przyciemnienie pod nakładką menu – półprzezroczysty `void` (system v3: „przyciemnienie ekranu
+## pod nakładką to półprzezroczysty void”; zastępuje szachownicę 1 px w ustawieniach, pauzie, credits i ABANDON).
+const DIM_ALPHA := 0.72
+
+
+static func dim(parent: Control) -> ColorRect:
+	var r := ColorRect.new()
+	r.name = "Dim"
+	r.color = Color(Pal.VOID, DIM_ALPHA)
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	parent.add_child(r)
+	return r
+
+
+## v3: ilustracja po id z data/assets.json w rozmiarze ekranowym `display` (px 1920×1080, proporcje zachowane;
+## Vector2.ZERO = rozmiar pliku). Filtr z manifestu (UiAssets: ilustracje v3 liniowo, UI zostaje Nearest).
+static func art(id: StringName, display := Vector2.ZERO) -> TextureRect:
+	var sz := display if display != Vector2.ZERO else Vector2(UiAssets.texture(id, Vector2i(64, 64)).get_size())
+	return UiAssets.boxed(id, sz)
+
+
+## v3: ramka okna w kolorze `c` (ABANDON – `blood`; tło `void-2`, krawędź 4; StyleBoxFlat rozmywa cień – bez cienia).
+static func window_frame(col: VBoxContainer, c: Color) -> void:
+	var win := col.get_parent() as PanelContainer
+	if win == null:
+		return
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Pal.VOID_2
+	sb.set_border_width_all(4)
+	sb.border_color = c
+	sb.content_margin_left = 48
+	sb.content_margin_right = 48
+	sb.content_margin_top = 44
+	sb.content_margin_bottom = 44
+	win.add_theme_stylebox_override(&"panel", sb)
+
+
 ## Pełnoekranowe tło `void` (menu główne, intro, ostrzeżenie – zasłania Piwnicę pod spodem).
 static func backdrop(parent: Control, color: Color = Pal.VOID) -> ColorRect:
 	var r := ColorRect.new()
@@ -91,14 +129,15 @@ static func backdrop(parent: Control, color: Color = Pal.VOID) -> ColorRect:
 
 
 ## Okno menu (PanelMenuWindow) o szerokości `w`, wyśrodkowane; zwraca kolumnę treści.
-static func window(parent: Control, w: int, sep := 20) -> VBoxContainer:
+## v3: okna menu mają stałą wysokość 824 px (y 128…952 na 1920×1080, rendery m12-*); `h` = 0 – wg treści.
+static func window(parent: Control, w: int, sep := 20, h := 0) -> VBoxContainer:
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(center)
 	var win := UiBits.panel(&"PanelMenuWindow")
 	win.name = "Window"
-	win.custom_minimum_size = Vector2(w, 0)
+	win.custom_minimum_size = Vector2(w, h)
 	center.add_child(win)
 	var col := UiBits.vbox(sep)
 	win.add_child(col)

@@ -1,0 +1,63 @@
+{
+ "thing": "map",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "map_alembic_work",
+   "frames": [
+    {"images": ["v3:assets/Backroom/map-alembic-0.png", "v3:assets/Backroom/map-alembic-1.png", "v3:assets/Backroom/map-alembic-2.png", "v3:assets/Backroom/map-alembic-3.png", "v3:assets/Backroom/map-alembic-4.png", "v3:assets/Backroom/map-alembic-5.png"]}
+   ],
+   "source": "assets/Backroom/map-alembic-0.png, map-alembic-1.png, map-alembic-2.png, map-alembic-3.png, map-alembic-4.png, map-alembic-5.png",
+   "display_scale": 0.5,
+   "gore": "none"
+  },
+  {"id": "map_chapel_candles",
+   "frames": [
+    {"images": ["v3:assets/Backroom/map-chapel-open-0.png", "v3:assets/Backroom/map-chapel-open-1.png"]}
+   ],
+   "source": "assets/Backroom/map-chapel-open-0.png, map-chapel-open-1.png",
+   "display_scale": 0.5,
+   "gore": "none"
+  },
+  {"id": "map_chapel_unlock",
+   "frames": [
+    {"split": "v3:assets/Animations/map/map_chapel_unlock.png", "n": 6, "crop": [24, 24, 231, 231], "resize": [288, 288]}
+   ],
+   "source": "assets/Animations/map/map_chapel_unlock.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
+   "display_scale": 0.5,
+   "gore": "none"
+  },
+  {"id": "map_furnace_burn",
+   "frames": [
+    {"images": ["v3:assets/Backroom/map-furnace-0.png", "v3:assets/Backroom/map-furnace-1.png", "v3:assets/Backroom/map-furnace-2.png", "v3:assets/Backroom/map-furnace-3.png"]}
+   ],
+   "source": "assets/Backroom/map-furnace-0.png, map-furnace-1.png, map-furnace-2.png, map-furnace-3.png",
+   "display_scale": 0.5,
+   "gore": "none"
+  },
+  {"id": "map_scrapyard_work",
+   "frames": [
+    {"split": "v3:assets/Animations/map/map_scrapyard_work.png", "n": 4, "crop": [24, 24, 231, 231], "resize": [288, 288]}
+   ],
+   "source": "assets/Animations/map/map_scrapyard_work.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
+   "display_scale": 0.5,
+   "gore": "none"
+  },
+  {"id": "map_workshop_unlock",
+   "frames": [
+    {"split": "v3:assets/Animations/map/map_workshop_unlock.png", "n": 6, "crop": [24, 24, 231, 231], "resize": [288, 288]}
+   ],
+   "source": "assets/Animations/map/map_workshop_unlock.png (klatki 256, wycinek (24, 24, 231, 231) → 288×288 = kompozycja statyk map-* z G1)",
+   "display_scale": 0.5,
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "alembic_work", "strip": "map_alembic_work", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "chapel_candles", "strip": "map_chapel_candles", "frames": [0, 1], "durations": [1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "chapel_unlock", "strip": "map_chapel_unlock", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 1, 1, 1, 1, 2], "fps": 6, "loop": false, "hit_frame": 5},
+  {"name": "furnace_burn", "strip": "map_furnace_burn", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "scrapyard_work", "strip": "map_scrapyard_work", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "workshop_unlock", "strip": "map_workshop_unlock", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 1, 1, 1, 1, 2], "fps": 6, "loop": false, "hit_frame": 5}
+ ]
+}

@@ -121,7 +121,7 @@ Wycena **wszystkich** ofiar ×1,25 co 5 minut `life_time_s` (bez pauz), równo d
 | Upust | 10% posiadanej (min 25), +5 pp | – | – | – | `01` |
 | Okup | – | 25 / 50 / 100 | – | – | `01` |
 | Danina | 20% posiadanej (min 150), +10 pp, max 5× | – | – | +2 lata | `11` |
-| Szał / Łaska (boost 0:30) | 40 | 40 | – | – | `08` |
+| Szał / Łaska (boost 0:30) | 120 (P-081 A) | 40 | – | – | `08` |
 | Kwarc / Granat (Lada) | 75 | 150 | – | oferta 2 szt./5 min | `04` |
 | Najem Kata / Spowiednika | 100 ×1,5 | 100 ×1,5 | – | – | `07` |
 | Rekrutacja | – | – | 0:15 | Ocalony | `07` |

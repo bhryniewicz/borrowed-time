@@ -1,0 +1,41 @@
+{
+ "thing": "helper_executioner",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "helper_executioner_execute",
+   "frames": [
+    {"split": "v3:assets/Animations/executioner_hd/executioner_hd_execute.png", "n": 6}
+   ],
+   "source": "assets/Animations/executioner_hd/executioner_hd_execute.png",
+   "gore": "full"
+  },
+  {"id": "helper_executioner_execute_reduced",
+   "frames": [
+    {"split": "v3:assets/Animations/executioner_hd/executioner_hd_execute_reduced.png", "n": 6}
+   ],
+   "source": "assets/Animations/executioner_hd/executioner_hd_execute_reduced.png",
+   "gore": "reduced"
+  },
+  {"id": "helper_executioner_idle",
+   "frames": [
+    {"split": "v3:assets/Animations/executioner_hd/executioner_hd_idle.png", "n": 6}
+   ],
+   "source": "assets/Animations/executioner_hd/executioner_hd_idle.png",
+   "gore": "none"
+  },
+  {"id": "helper_executioner_walk",
+   "frames": [
+    {"split": "v3:assets/Animations/helper_executioner/helper_executioner_walk.png", "n": 2}
+   ],
+   "source": "assets/Animations/helper_executioner/helper_executioner_walk.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "execute", "strip": "helper_executioner_execute", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 3, 2, 3, 2, 6], "fps": 12, "loop": false, "hit_frame": 5},
+  {"name": "execute_reduced", "strip": "helper_executioner_execute_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 3, 2, 3, 2, 6], "fps": 12, "loop": false, "hit_frame": 5},
+  {"name": "idle", "strip": "helper_executioner_idle", "frames": [0, 1, 2, 3, 4, 5], "durations": [3, 2, 3, 2, 1, 2], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "walk", "strip": "helper_executioner_walk", "frames": [0, 1], "durations": [1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

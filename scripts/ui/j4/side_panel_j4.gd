@@ -1,0 +1,395 @@
+# SidePanelJ4 (Piwnica J4 – prawy panel, pakiet J4-P, 09.11.2026; autor: „cały boczny panel i layout dookoła Piwnicy
+# jest do zmiany”, D175). Wzorzec 1:1: ~/Downloads/borrowed-time-v3-game/assets/Screens/cellar-j4/{cellar,build,
+# helpers,alarm,paused}.webp, elementy assets/UI/ (side-panel, hourglass-time*, category-card-*), system designu
+# (Ekrany – Piwnica v3 J4; Panel boczny: SidePanel, CategoryCard, ResourceTile).
+#
+# Panel 372 px (ekran x 1548…1920, pełna wysokość); pole gry kończy się na x 1532, między nimi ciemny pas 16 px (rama
+# pola – pakiet J4-F). Rama panelu: ink 4, panel 4, ink 2, flesh-dark 3, ink 2, wnętrze void-2, nity ash-light w rogach
+# i w połowie boków. Od góry: nisza z klepsydrą + tabliczka czasu (HourglassNiche, x 62 y 28), separator z rombem
+# (y 319), zasoby (ResourceRowJ4: Krew | Waga | Dusze, Gniazda, Złom), separator (y 427), siatka 2×3 kart kategorii
+# (CategoryCard 156×196 w x 24 / 192, y 444 / 652 / 860): BUILD, SCHEMATICS, HELPERS, DEMON, ENVELOPES, PERK TREE.
+# Klik w kartę → lista kategorii (CategoryListJ4: `‹ BACK` + tytuł + dotychczasowa zawartość zakładek); SCHEMATICS
+# otwiera Stół kreślarski (`open_drafting`), PERK TREE w życiu – drzewko Maszyny (`open_upgrade_tree`, 70 zębatek,
+# dawny THE MACHINE · M; linia `n / 70 COGS`), między życiami – Drzewo Blizn (`open_scar_tree`).
+# Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, Lata, efekty, Trofea) – w podpowiedziach niszy
+# i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
+# GameAPI.decide – nic nie liczy, nic nie zapisuje.
+class_name SidePanelJ4
+extends Control
+
+const W := 372
+const NICHE_AT := Vector2(62, 28)
+const SEP_Y: Array[int] = [319, 427]
+const RES_AT := Vector2(24, 330)
+const GRID_AT := Vector2(24, 444)
+const GRID_STEP := Vector2(168, 208)
+const STATUS_EVERY_S := 0.5  # odświeżanie linii stanu (liczniki m:ss)
+const MACHINE_TUT_FLAG := "FIRST_UPGRADE_TREE"
+
+## [id, klucz nazwy, id ilustracji (assets.json)] – kolejność wzorca (2 kolumny × 3 rzędy)
+const CATS := [
+	[&"build", "HUD_J4_CAT_BUILD", &"j4_cat_build"],
+	[&"schematics", "HUD_J4_CAT_SCHEMATICS", &"j4_cat_schematics"],
+	[&"helpers", "TAB_HELPERS", &"j4_cat_helpers"],
+	[&"demon", "TAB_DEMON", &"j4_cat_demon"],
+	[&"envelopes", "TAB_ENVELOPES", &"j4_cat_envelopes"],
+	[&"perk_tree", "HUD_J4_CAT_PERK_TREE", &"j4_cat_perk_tree"],
+]
+## kategorie z listą (pozostałe: akcja albo podgląd)
+const LIST_TITLE := {&"build": "HUD_J4_CAT_BUILD", &"helpers": "TAB_HELPERS", &"demon": "TAB_DEMON",
+	&"envelopes": "TAB_ENVELOPES"}
+## BUILD – [rodzina, podpis, opis, ilustracja Maszyny v3] (wzorzec flow-02: Iron Maiden, Clock Collar, Glass Path)
+const FAMILIES := [
+	[&"verdict", "HUD_J4_FAM_VERDICT_SUB", "HUD_J4_FAM_VERDICT_DESC", &"machine_iron_maiden"],
+	[&"trial", "UI_BRANCH_GAMBLE", "HUD_J4_FAM_TRIAL_DESC", &"machine_clock_collar"],
+	[&"penance", "HUD_J4_FAM_PENANCE_SUB", "HUD_J4_FAM_PENANCE_DESC", &"machine_glass_path"],
+]
+## ekran (screen_opened) → kategoria otwierana w panelu (Lada → DEMON)
+const SCREEN_CAT := {"counter": &"demon"}
+
+## Otwarta kategoria (&"" = siatka kart).
+var category: StringName = &""
+
+var _niche: HourglassNiche
+var _res: ResourceRowJ4
+var _grid: Control
+var _cards: Dictionary = {}
+var _list: CategoryListJ4
+var _stash: Control  # nieużywane w tej chwili listy (ukryte)
+var _lists: Dictionary = {}  # kategoria → [Control]
+var _status_t := 0.0
+var _family_rows: Dictionary = {}
+var _family_sel: StringName = &"verdict"
+
+
+func _init() -> void:
+	custom_minimum_size = Vector2(W, 0)
+	mouse_filter = Control.MOUSE_FILTER_STOP  # panel nie przepuszcza kliknięć na pole
+
+
+func _ready() -> void:
+	_niche = HourglassNiche.new()
+	_niche.name = "HourglassNiche"
+	_niche.position = NICHE_AT
+	add_child(_niche)
+	_res = ResourceRowJ4.new()
+	_res.name = "Resources"
+	_res.position = RES_AT
+	add_child(_res)
+	_grid = Control.new()
+	_grid.name = "Cards"
+	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_grid.position = GRID_AT
+	add_child(_grid)
+	for i in CATS.size():
+		var c: Array = CATS[i]
+		var card := CategoryCard.new()
+		_grid.add_child(card)
+		card.setup(c[0], c[1], c[2])
+		@warning_ignore("integer_division")
+		card.position = Vector2((i % 2) * GRID_STEP.x, (i / 2) * GRID_STEP.y)
+		card.pressed.connect(_on_card)
+		_cards[c[0]] = card
+		TutorialHint.tag(card, "cat_%s" % String(c[0]))
+	_stash = Control.new()
+	_stash.name = "Stash"
+	_stash.visible = false
+	add_child(_stash)
+	_list = CategoryListJ4.new()
+	_list.name = "List"
+	_list.position = GRID_AT
+	_list.visible = false
+	_list.back_pressed.connect(func() -> void: open_category(&""))
+	add_child(_list)
+	resized.connect(_fit)
+	_fit()
+	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
+		var c: Variant = SCREEN_CAT.get(str(p.get("id", "")), null)
+		if c != null:
+			open_category(c))
+	EventBus.life_started.connect(func(_p: Dictionary) -> void: open_category(&""))
+	refresh_status()
+
+
+func _fit() -> void:
+	_list.size = Vector2(CategoryListJ4.W, maxf(0.0, size.y - GRID_AT.y - 20))
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	_status_t -= delta
+	if _status_t <= 0.0:
+		_status_t = STATUS_EVERY_S
+		refresh_status()
+
+
+## Otwiera listę kategorii albo wraca do siatki (&"").
+func open_category(id: StringName) -> void:
+	if id != &"" and not LIST_TITLE.has(id):
+		return
+	category = id
+	_grid.visible = id == &""
+	_list.visible = id != &""
+	if id != &"":
+		_list.show_list(LIST_TITLE[id], _list_nodes(id), _stash)
+
+
+func _on_card(id: StringName) -> void:
+	match id:
+		&"schematics":
+			_decide(&"open_drafting")
+		&"perk_tree":
+			# w życiu: drzewko Maszyny (70 zębatek – dawny THE MACHINE · M); między życiami: Drzewo Blizn
+			if _enabled(&"open_upgrade_tree"):
+				_decide(&"open_upgrade_tree")
+			else:
+				_decide(&"open_scar_tree")
+		_:
+			open_category(id)
+
+
+func _enabled(action: StringName) -> bool:
+	return bool(_action(action).get("enabled", false))
+
+
+## Akcja z available_actions (tylko gdy dostępna) – UI nie zgaduje parametrów.
+func _decide(action: StringName) -> void:
+	var a := _action(action)
+	if not a.is_empty() and bool(a.get("enabled", false)):
+		GameAPI.decide({"id": action, "params": a.get("params", {})})
+
+
+func _action(action: StringName) -> Dictionary:
+	for a: Dictionary in GameAPI.available_actions():
+		if StringName(str(a.get("id", ""))) == action:
+			return a
+	return {}
+
+
+## Węzły listy kategorii – dotychczasowe zakładki prawego panelu, tworzone raz.
+func _list_nodes(id: StringName) -> Array[Control]:
+	if not _lists.has(id):
+		var nodes: Array[Control] = []
+		match id:
+			&"build":
+				nodes.append(_families())
+				nodes.append(_machine_button())
+				nodes.append(CrystalsTab.new())
+			&"helpers":
+				nodes.append(HelpersTab.new())
+			&"demon":
+				nodes.append(DemonTab.new())
+			&"envelopes":
+				nodes.append(EnvelopesTab.new())
+		for n: Control in nodes:
+			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_lists[id] = nodes
+	var out: Array[Control] = []
+	out.assign(_lists[id])
+	return out
+
+
+## BUILD: trzy wiersze rodzin (wzorzec flow-02); klik → Warsztat (`open_build`) z podglądem pierwszej Maszyny rodziny.
+func _families() -> Control:
+	var box := UiBits.vbox(8)
+	box.name = "Families"
+	for f: Array in FAMILIES:
+		var row := FamilyRowJ4.new()
+		box.add_child(row)
+		row.pressed.connect(_on_family)
+		_family_rows[f[0]] = row
+	_refresh_families()
+	return box
+
+
+func _refresh_families() -> void:
+	if _family_rows.is_empty():
+		return
+	var built := {}
+	for m: Dictionary in (Run.snapshot().get("machines", []) if Run.is_alive else []):
+		built[str(m.get("family", ""))] = int(built.get(str(m.get("family", "")), 0)) + 1
+	for f: Array in FAMILIES:
+		(_family_rows[f[0]] as FamilyRowJ4).setup(f[0], tr("UI_FAMILY_%s" % String(f[0]).to_upper()), tr(f[1]),
+			tr(f[2]), f[3], int(built.get(String(f[0]), 0)))
+		(_family_rows[f[0]] as FamilyRowJ4).selected = f[0] == _family_sel
+
+
+func _on_family(fam: StringName) -> void:
+	_family_sel = fam
+	_refresh_families()
+	var params := {}
+	for a: Dictionary in GameAPI.available_actions():
+		if str(a.get("id", "")) != "build_machine":
+			continue
+		if str((a.get("preview", {}) as Dictionary).get("family", "")) == String(fam):
+			params = {"machine": str((a.get("params", {}) as Dictionary).get("machine", ""))}
+			if bool(a.get("enabled", false)):
+				break
+	var o := _action(&"open_build")
+	if not o.is_empty() and bool(o.get("enabled", false)):
+		GameAPI.decide({"id": "open_build", "params": params})
+
+
+## THE MACHINE (drzewko Maszyny, M10) – w liście BUILD (w J4 nie ma go na panelu): ButtonSecondary 44 px.
+func _machine_button() -> Control:
+	var b := Button.new()
+	b.name = "MachineButton"
+	b.theme_type_variation = &"ButtonSecondary"
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 44)
+	var row := UiBits.hbox(4)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.add_child(UiAssets.sprite(&"icon_cog_hub", 2))
+	row.add_child(UiBits.label(tr("UI_UT_HUD_TIP"), &"LabelLabel"))
+	b.add_child(row)
+	b.pressed.connect(func() -> void: GameAPI.decide({"id": "open_upgrade_tree"}))
+	return b
+
+
+## Linie stanu, znaczniki i podpowiedzi kart – gotowe pola `run.cellar_panel` (API.md §4.11, CellarPanel); UI nic nie
+## liczy, tylko dobiera napis do pola `kind`.
+func refresh_status() -> void:
+	if _cards.is_empty():
+		return
+	var snap := Run.snapshot() if Run.is_alive else {}
+	var cp: Dictionary = snap.get("cellar_panel", {})
+	_status_build(cp.get("build", {}))
+	_status_schematics(cp.get("schematics", {}))
+	_status_helpers(cp.get("helpers", {}))
+	_status_demon(cp.get("demon", {}))
+	_status_envelopes(cp.get("envelopes", {}))
+	_status_perk_tree(cp.get("scar_tree", {}))
+	if category == &"build":
+		_refresh_families()
+
+
+func _card(id: StringName) -> CategoryCard:
+	return _cards[id] as CategoryCard
+
+
+static func _t(s: Variant) -> String:
+	return Hourglass.format_seconds(ceili(float(s)))
+
+
+## BUILD: wolne miejsca; znacznik = jest Maszyna do zbudowania (`alert`).
+func _status_build(b: Dictionary) -> void:
+	var c := _card(&"build")
+	c.set_status(tr("HUD_J4_FREE_FMT").format({"n": int(b.get("slots_free", 0))}) if not b.is_empty() else "", false)
+	c.marked = bool(b.get("alert", false))
+	c.tooltip_text = "%s · %s" % [tr("HUD_J4_CAT_BUILD"), tr("HUD_LIST_SLOTS").format(
+		{"used": int(b.get("slots_used", 0)), "total": int(b.get("slots_total", 0))})]
+
+
+## SCHEMATICS: `NEW · <Maszyna>` (ostatni schemat, który spełnił cel); bez nowych – pusta linia.
+func _status_schematics(sc: Dictionary) -> void:
+	var c := _card(&"schematics")
+	var latest: Dictionary = sc.get("latest", {})
+	var t := ""
+	if int(sc.get("new_count", 0)) > 0 and not latest.is_empty():
+		t = tr("HUD_J4_NEW_FMT").format({"name": tr(str(latest.get("name_key", "")))})
+	c.set_status(t, t != "")
+	c.marked = bool(sc.get("alert", false))
+	c.tooltip_text = tr("HUD_J4_CAT_SCHEMATICS") + (" · " + t if t != "" else "")
+
+
+## HELPERS: najbliższe utrzymanie `UPKEEP m:ss` (w mechanice nie ma rozmowy – makieta `TALK` nieaktualna);
+## bez pomocników – `HIRED 0`.
+func _status_helpers(h: Dictionary) -> void:
+	var c := _card(&"helpers")
+	var nx: Dictionary = h.get("next", {})
+	if str(nx.get("kind", "")) == "upkeep":
+		c.set_status(tr("HUD_J4_UPKEEP_FMT").format({"t": _t(nx.get("left_s", 0.0))}), true)
+	else:
+		c.set_status(tr("HUD_J4_HELPERS_FMT").format({"n": int(h.get("count", 0))}) if not h.is_empty() else "", false)
+	c.marked = bool(h.get("alert", false))
+	c.tooltip_text = "%s · %s" % [tr("TAB_HELPERS"), HelpersTab.header()] if Run.is_alive else tr("TAB_HELPERS")
+
+
+## DEMON: oferta otwarta → `OFFER m:ss`; inaczej najbliższe zdarzenie demona wg `kind`.
+const DEMON_NEXT_KEYS := {"fine_print": "HUD_J4_FINE_PRINT_FMT", "schematic_offer": "HUD_J4_OFFER_FMT",
+	"counter_restock": "UI_RESTOCK_FMT"}
+
+
+func _status_demon(d: Dictionary) -> void:
+	var c := _card(&"demon")
+	var offer: Dictionary = d.get("offer", {})
+	var nx: Dictionary = d.get("next", {})
+	if bool(d.get("offer_open", false)):
+		c.set_status(tr("HUD_J4_OFFER_FMT").format({"t": _t(offer.get("left_s", 0.0))}), true)
+		c.marked = true
+	elif DEMON_NEXT_KEYS.has(str(nx.get("kind", ""))):
+		c.set_status(tr(DEMON_NEXT_KEYS[str(nx["kind"])]).format({"t": _t(nx.get("left_s", 0.0))}), false)
+		c.marked = false
+	else:
+		c.set_status("", false)
+		c.marked = false
+	c.tooltip_text = "%s · %s" % [tr("TAB_DEMON"), tr("UI_TIME_STOPS")]
+
+
+## ENVELOPES: `RED · NO. 2` (Koperta i numer otwarcia/zakupu); darmowe → `FREE ×n`.
+func _status_envelopes(e: Dictionary) -> void:
+	var c := _card(&"envelopes")
+	var env := str(e.get("envelope", ""))
+	if int(e.get("free", 0)) > 0:
+		c.set_status(tr("UI_FREE_FMT").format({"n": int(e.get("free", 0))}), true)
+	elif env != "":
+		c.set_status(tr("HUD_J4_ENV_FMT").format({"name": tr("ENV_%s_SHORT" % env.to_upper()),
+			"n": int(e.get("n", 0))}), bool(e.get("open", false)))
+	else:
+		c.set_status("", false)
+	c.marked = bool(e.get("alert", false))
+	c.tooltip_text = "%s · %s" % [tr("TAB_ENVELOPES"), tr("UI_ENV_CLICK_BUY")]
+
+
+## PERK TREE: w życiu – drzewko Maszyny (`n COGS`, w podpowiedzi `n / 70`; `run.upgrades`; klik =
+## `open_upgrade_tree`, klawisz M); między życiami – Drzewo Blizn (`n SCARS`, `open_scar_tree`).
+func _status_perk_tree(t: Dictionary) -> void:
+	var c := _card(&"perk_tree")
+	var scars := int(t.get("scars", Meta.scars))
+	var up: Dictionary = (Run.snapshot().get("upgrades", {}) if Run.is_alive else {})
+	var tree := _enabled(&"open_upgrade_tree")
+	if Run.is_alive and not up.is_empty():
+		c.set_name_key("ACTION_OPEN_UPGRADE_TREE")
+		c.set_status(tr("UI_UT_COGS_N_FMT").format({"n": int(up.get("count", 0))}), false, &"icon_cog_hub")
+		c.tooltip_text = "%s · %s" % [tr("UI_UT_HUD_TIP"), tr("UI_UT_COGS_FMT").format(
+			{"n": int(up.get("count", 0)), "total": int(up.get("total", 0))})]
+	else:
+		c.set_name_key("HUD_J4_CAT_PERK_TREE")
+		c.set_status(tr("HUD_J4_SCARS_FMT").format({"n": scars}), false, &"icon_scar")
+		c.tooltip_text = "%s · %s" % [tr("HUD_J4_CAT_PERK_TREE"), tr("UI_SCARS_FMT").format({"n": scars})]
+	c.clickable = tree or _enabled(&"open_scar_tree")
+	c.marked = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		refresh_status()
+
+
+func _draw() -> void:
+	var r := Rect2(Vector2.ZERO, Vector2(W, size.y))
+	draw_rect(r, Pal.INK)
+	draw_rect(r.grow(-4), Pal.PANEL)
+	draw_rect(r.grow(-8), Pal.INK)
+	draw_rect(r.grow(-10), Pal.FLESH_DARK)
+	draw_rect(r.grow(-13), Pal.INK)
+	draw_rect(r.grow(-15), Pal.VOID_2)
+	# nity: rogi i połowa boków (na ramce flesh-dark)
+	var mid := roundf(size.y / 2.0) - 4
+	for p: Vector2 in [Vector2(10, 10), Vector2(W - 18, 10), Vector2(10, size.y - 18), Vector2(W - 18, size.y - 18),
+			Vector2(10, mid), Vector2(W - 18, mid)]:
+		draw_rect(Rect2(p, Vector2(8, 8)), Pal.INK)
+		draw_rect(Rect2(p + Vector2(2, 2), Vector2(4, 4)), Pal.ASH_LIGHT)
+	for y: int in SEP_Y:
+		_separator(float(y))
+
+
+## Separator: linia panel 2 px od x 24 do 348 z rombem w środku (x 186).
+func _separator(y: float) -> void:
+	var cx := W / 2.0
+	draw_rect(Rect2(24, y, cx - 12 - 24, 2), Pal.PANEL)
+	draw_rect(Rect2(cx + 12, y, W - 24 - cx - 12, 2), Pal.PANEL)
+	for k in 6:  # romb 12×12 schodkami (ink obrys + flesh-dark)
+		var hw := float(k if k < 3 else 5 - k) * 2.0 + 2.0
+		draw_rect(Rect2(cx - hw - 1, y - 5 + k * 2, hw * 2 + 2, 2), Pal.INK)
+		draw_rect(Rect2(cx - hw + 1, y - 5 + k * 2, hw * 2 - 2, 2), Pal.FLESH_DARK)

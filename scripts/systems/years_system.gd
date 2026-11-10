@@ -87,6 +87,8 @@ var seals_used: int = 0
 var scene_state: int = 0
 var scene: Dictionary = {}
 var won: bool = false
+## v3: stan konca gry dla UI (= payload game_won; {} przed wygrana) – years_state.end.
+var end_info: Dictionary = {}
 var last_chance_stock: int = 0
 var last_chance_used: int = 0
 var blood_hour_hold: int = 0
@@ -685,14 +687,25 @@ func _win() -> void:
 	var lines: Array = []
 	for i in END_LINES:
 		lines.append("DEMON_END_%d" % (i + 1))
-	EventBus.emit(&"game_won", {
+	var next_pcts: Array = []
+	for p: Variant in nc.get("stage_pcts", []):
+		next_pcts.append(float(p))
+	end_info = {
 		"circle": Run.circle, "next_circle": next, "unlocked": Meta.circle_unlocked > before,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "life": Run.life_index, "years": Run.years,
 		"peak": Run.years_peak, "years_peak": Run.years_peak, "wins": Meta.wins, "threshold": threshold,
 		"threshold_next": float(nc.get("threshold", 0.0)), "rule_key": str(nc.get("rule_key", "")),
 		"rule_args": DB.circle_rule_args(next), "lines": lines,
 		"shackles": shackles.size() + finals.size(),
-	})
+		# v3 (THE CIRCLE IS CLOSED + plansza Kregu): odczyty dla UI – bez nowych zasad.
+		"stage_reached": unrest_stage,
+		"stage_label": String(STAGE_LABELS[mini(unrest_stage, STAGE_LABELS.size() - 1)]),
+		"stage_pcts_next": next_pcts, "stage_counts_next": (nc.get("stage_counts", []) as Array).duplicate(),
+		"worn": shackles.map(func(x: StringName) -> String: return String(x)),
+		"finals": finals.map(func(x: StringName) -> String: return String(x)),
+		"circles_total": max_circle,
+	}
+	EventBus.emit(&"game_won", end_info.duplicate(true))
 
 
 ## continue_end: zdejmuje pauze konca gry (GameAPI konczy zycie powodem game_won).
@@ -823,6 +836,7 @@ func to_json() -> Dictionary:
 		"say_key": "SHACKLE_SAY_%d" % int(offer["stage"]) if not offer.is_empty() else "",
 		"scene": _scene_json(),
 		"scene_done": scene_state == SCENE_DONE, "scene_cut": scene_cut(), "won": won,
+		"end": _end_json(),
 		"time_rate": time_rate(DB.balance.ticks_to_s(Run.life_time_ticks)), "flowing": Hourglass.years_flowing(),
 		"last_chance": {"stock": last_chance_stock, "used": last_chance_used, "armed": last_chance_stock > 0,
 			"sand_s": Run.effects.stat(&"last_chance_sand_s") if Run.effects != null else 0.0,
@@ -835,6 +849,25 @@ func to_json() -> Dictionary:
 		"by_source": by_source.duplicate(), "years_price_mult": float(circle.get("years_price_mult", 1.0)),
 		"rule_key": str(circle.get("rule_key", "")), "rule_args": DB.circle_rule_args(Run.circle),
 	}
+
+
+## Koniec gry (v3 THE CIRCLE IS CLOSED): payload game_won + karty noszonych Kajdan (worn_cards) i Ostatnich
+## (final_cards, locked: true – Ostatnich nie da sie zerwac). {} przed wygrana.
+func _end_json() -> Dictionary:
+	if end_info.is_empty():
+		return {}
+	var out := end_info.duplicate(true)
+	var wc: Array = []
+	for id: Variant in end_info.get("worn", []):
+		wc.append(_worn_json(StringName(str(id))))
+	var fc: Array = []
+	for id2: Variant in end_info.get("finals", []):
+		var j := _worn_json(StringName(str(id2)))
+		j["locked"] = true
+		fc.append(j)
+	out["worn_cards"] = wc
+	out["final_cards"] = fc
+	return out
 
 
 func _worn_json(id: StringName) -> Dictionary:

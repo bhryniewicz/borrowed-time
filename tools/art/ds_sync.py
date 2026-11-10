@@ -6,7 +6,7 @@ Wykrywa też zmiany zrobione poza Claude (np. eksport z Aseprite).
 
 Dwa zakresy:
   domyślny (grafik)        – wszystko poza animacjami
-  --scope anim (animator)  – tylko art/anim/ i assets/anim/
+  --scope anim (animator)  – tylko art/anim_v3/ (opisy animacji v3) i assets/anim/
 
 Użycie:
   python3 tools/art/ds_sync.py status [--scope anim]                 # co zmieniło się od ostatniej synchronizacji
@@ -32,7 +32,7 @@ REGISTER = ROOT / "docs/grafika/DESIGN_SYSTEM.md"
 WATCH = [
     "art/palette.json",
     "art/src/**/*.json",
-    "art/anim/**/*.json",
+    "art/anim_v3/**/*",
     "art/aseprite/**/*",
     "assets/**/*.png", "assets/**/*.svg", "assets/**/*.aseprite", "assets/**/*.gif",
     "assets/**/*.ttf", "assets/**/*.otf", "assets/**/*.woff2", "assets/**/*.tres",
@@ -44,6 +44,7 @@ IGNORE = ["art/previews/**", "**/*.import", ".godot/**", "**/.gitkeep", "**/*.ui
 
 PATH_CATEGORY = [  # kolejność ma znaczenie; nazwy = kategorie systemu designu (docs/grafika/DESIGN_SYSTEM.md)
     ("/anim/", "Animacje"),
+    ("art/anim_v3/", "Animacje"),
     ("art/palette.json", "Fundamenty"),
     ("assets/palette/", "Fundamenty"),
     ("assets/theme/main_theme", "Fundamenty"),
@@ -109,7 +110,7 @@ def matches(path: str, patterns: list[str]) -> bool:
 
 
 def in_scope(path: str, scope: str) -> bool:
-    is_anim = path.startswith("art/anim/") or path.startswith("assets/anim/")
+    is_anim = path.startswith(("art/anim/", "art/anim_v3/", "assets/anim/"))  # art/anim/ – stare wpisy migawki
     return is_anim if scope == "anim" else not is_anim
 
 

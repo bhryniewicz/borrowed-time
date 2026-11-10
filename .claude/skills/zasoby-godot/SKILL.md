@@ -9,7 +9,7 @@ description: Zasoby graficzne „Borrowed Time” w Godocie 4 Full HD – ustawi
 
 ## Ustawienia projektu (M0; zmiana = Reżyser za zgodą autora)
 
-1920×1080, `stretch/mode="canvas_items"`, `aspect="expand"` (pełny ekran bez obcinania i pasów, D27; test 1440p/4K), `scale_mode` domyślnie `fractional`, opcja „skala całkowita” w Ustawieniach → `integer`. Filtr Nearest, `snap_2d_transforms_to_pixel` i `snap_2d_vertices_to_pixel` = true, MSAA 2D wyłączone, `gui/theme/custom = res://assets/theme/main_theme.tres`, fonty bez AA/hintingu/subpikseli.
+1920×1080, `stretch/mode="canvas_items"`, `aspect="expand"` (pełny ekran bez obcinania i pasów, D27; test 1440p/4K), `scale_mode` domyślnie `fractional`, opcja „skala całkowita” w Ustawieniach → `integer`. Filtr domyślnie Nearest (UI; ilustracje v3 – `LINEAR` na węźle wg manifestu, D175), `snap_2d_transforms_to_pixel` i `snap_2d_vertices_to_pixel` = true, MSAA 2D wyłączone, `gui/theme/custom = res://assets/theme/main_theme.tres`, fonty bez AA/hintingu/subpikseli.
 
 ## Struktura (Twoja część)
 
@@ -44,8 +44,9 @@ shaders/              holo, sand_pipe, checker, dither_dim, silhouette
 
 ## Import
 
-- PNG: Lossless, bez mipmap, Nearest (dziedziczone), `fix_alpha_border = false`. W węzłach nie ustawiaj filtra Linear. Po dodaniu plików: `godot --headless --import`.
-- SVG z systemu (Resources, Rooms, Gore, pomocnicy): **nie importuj w locie** – zrasteryzuj do PNG w skali 1 bez AA (`rsvg-convert`, potem posteryzacja do palety), w razie braku narzędzia → prośba do Reżysera.
+- PNG UI (pixel art): Lossless, bez mipmap, Nearest (dziedziczone), `fix_alpha_border = false`; w węzłach UI nie ustawiaj filtra Linear.
+- PNG ilustracji v3 (D175): Lossless, `fix_alpha_border = true`, mipmapy dopuszczalne; filtr z manifestu – wpis z `filter: "linear"` → węzeł `texture_filter = LINEAR`, rozmiar na ekranie z `display_scale`. Bez posteryzacji do palety. Po dodaniu plików: `godot --headless --import`.
+- SVG z systemu (ikony UI): **nie importuj w locie** – zrasteryzuj do PNG w skali 1 bez AA (`rsvg-convert`, potem posteryzacja do palety), w razie braku narzędzia → prośba do Reżysera.
 - GIF: tylko podgląd w systemie, w grze taśmy PNG.
 - Źródło assetów: `docs/grafika/assets/` (nazwy jak w systemie). Nigdy `_archiwum_stare_wersje/`.
 
@@ -87,7 +88,7 @@ Taśmy PNG w `assets/anim/<rzecz>/<id>.png` → `SpriteFrames` `.tres`; `speed =
 
 ## Lista kontrolna po dodaniu grafiki
 
-- [ ] Plik w dobrym folderze, nazwa = id (lub nazwa z systemu), tylko tokeny palety, alfa 0/255.
+- [ ] Plik w dobrym folderze, nazwa = id (lub nazwa z systemu); UI: tylko tokeny palety, alfa 0/255; ilustracja v3: `filter: "linear"` + `display_scale` w manifeście.
 - [ ] Wpis w `data/assets.json` (rozmiar, skala, klatki, kategoria, status).
 - [ ] `python3 tools/harness/harness.py grafika` – OK.
 - [ ] Ostra w 1920×1080, skala całkowita, pozycja na siatce skali (zrzut `--write-movie` obejrzany).

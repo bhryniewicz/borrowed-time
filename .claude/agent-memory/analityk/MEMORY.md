@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja M11 po D83 2026-11-08 (punkt m11-postacie), Q-213 (bot per postać) otwarte, seedy kampanii co 1000, pułapki: kod w trakcie przebiegów, boty × postacie
+- [Stan silnika](stan-po-pivocie.md) — regresja m0–m12+v3 PRZECHODZI 2026-11-10 (Q-249), P-082/Q-250/Q-251/Q-248 otwarte, seedy kampanii co 1000, pułapki (uśpienie Maca, zapis data/)

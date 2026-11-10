@@ -1,0 +1,379 @@
+{
+ "thing": "card",
+ "filter_clip": true,
+ "sub_order": "strips",
+ "strips": [
+  {"id": "card_art_atonement_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-atonement-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-atonement-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_blood_bond_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-blood_bond-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-blood_bond-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_borrowed_hour_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-borrowed_hour-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-borrowed_hour-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_brittle_crystal_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-brittle_crystal-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-brittle_crystal-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_decade_returned_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-decade_returned-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-decade_returned-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_demon_remembers_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-demon_remembers-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-demon_remembers-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_demons_hunger_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-demons_hunger-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-demons_hunger-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_demons_loan_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-demons_loan-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-demons_loan-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_last_trial_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-last_trial-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-last_trial-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_lost_year_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-lost_year-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-lost_year-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_onyx_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-onyx-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-onyx-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_opal_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-opal-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-opal-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_stilled_glass_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-stilled_glass-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-stilled_glass-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_the_key_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-the_key-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-the_key-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_torn_down_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-torn_down-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-torn_down-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_art_year_reclaimed_loop",
+   "frames": [
+    {"split": "v3:assets/CardArt/fate/fate-year_reclaimed-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-year_reclaimed-strip.png",
+   "gore": "none"
+  },
+  {"id": "card_burn",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-burn.png", "n": 10}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-burn.png",
+   "gore": "none"
+  },
+  {"id": "card_flip",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_flip.png", "n": 6}
+   ],
+   "source": "assets/Animations/card/card_flip.png",
+   "gore": "none"
+  },
+  {"id": "card_hesitate",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_hesitate.png", "n": 6, "pad": [15, 15]}
+   ],
+   "source": "assets/Animations/card/card_hesitate.png (margines 15/15 px = kadr efektu)",
+   "gore": "none"
+  },
+  {"id": "card_hesitate_r7",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_hesitate_r7.png", "n": 6, "pad": [15, 15]}
+   ],
+   "source": "assets/Animations/card/card_hesitate_r7.png (margines 15/15 px = kadr efektu)",
+   "gore": "none"
+  },
+  {"id": "card_reveal_bad",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_bad.png", "n": 8}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-reveal_bad.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r1",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_reveal_r1.png", "n": 4}
+   ],
+   "source": "assets/Animations/card/card_reveal_r1.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r2",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_reveal_r2.png", "n": 4}
+   ],
+   "source": "assets/Animations/card/card_reveal_r2.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r3",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_reveal_r3.png", "n": 4}
+   ],
+   "source": "assets/Animations/card/card_reveal_r3.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r4",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_r4.png", "n": 4}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-reveal_r4.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r5",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_r5.png", "n": 8}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-reveal_r5.png",
+   "gore": "full"
+  },
+  {"id": "card_reveal_r5_reduced",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_reveal_r5_reduced.png", "n": 8, "resize": [288, 392]}
+   ],
+   "source": "assets/Animations/card/card_reveal_r5_reduced.png (powiększone do 288×392)",
+   "gore": "reduced"
+  },
+  {"id": "card_reveal_r6",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_r6.png", "n": 10}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-reveal_r6.png",
+   "gore": "none"
+  },
+  {"id": "card_reveal_r7",
+   "frames": [
+    {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_r7.png", "n": 12}
+   ],
+   "source": "assets/CardArt/envelopes-fx/fx-reveal_r7.png",
+   "gore": "none"
+  },
+  {"id": "card_seal_break_1",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_seal_break_1.png", "n": 6}
+   ],
+   "source": "assets/Animations/card/card_seal_break_1.png",
+   "gore": "none"
+  },
+  {"id": "card_seal_break_2",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_seal_break_2.png", "n": 6}
+   ],
+   "source": "assets/Animations/card/card_seal_break_2.png",
+   "gore": "none"
+  },
+  {"id": "card_seal_break_3",
+   "frames": [
+    {"split": "v3:assets/Animations/card/card_seal_break_3.png", "n": 6}
+   ],
+   "source": "assets/Animations/card/card_seal_break_3.png",
+   "gore": "none"
+  },
+  {"id": "card_frame_holo_loop",
+   "frames": [
+    {"split": "v3:assets/Cards/hd/cards_frame_holo.png", "n": 8}
+   ],
+   "source": "assets/Cards/hd/cards_frame_holo.png",
+   "display_scale": 1,
+   "gore": "none",
+   "note": "ramka rz. 7 (nie zła): klatka 0 = statyka card_frame_r7 (240×344); kadr ekranowy jak ramka (CardBits.CARD)"
+  },
+  {"id": "card_art_crimson_vow_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-crimson_vow-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-crimson_vow-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "full"
+  },
+  {"id": "card_art_crimson_vow_loop_reduced",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-crimson_vow_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-crimson_vow_reduced.png"}
+   ],
+   "source": "assets/CardArt/fate/fate-crimson_vow-strip.png + fate-crimson_vow.png → fate-crimson_vow_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
+   "gore": "reduced"
+  },
+  {"id": "card_art_gentle_hands_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-gentle_hands-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-gentle_hands-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_held_breath_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-held_breath-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-held_breath-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_blood_tide_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-blood_tide-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-blood_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "full"
+  },
+  {"id": "card_art_blood_tide_loop_reduced",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-blood_tide_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-blood_tide_reduced.png"}
+   ],
+   "source": "assets/CardArt/fate/fate-blood_tide-strip.png + fate-blood_tide.png → fate-blood_tide_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
+   "gore": "reduced"
+  },
+  {"id": "card_art_soul_tide_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-soul_tide-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-soul_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_stolen_evening_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-stolen_evening-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-stolen_evening-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_crystal_hoard_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-crystal_hoard-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-crystal_hoard-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_cracked_glass_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-cracked_glass-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-cracked_glass-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_seized_gears_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-seized_gears-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-seized_gears-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "none"
+  },
+  {"id": "card_art_bled_dry_loop",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-bled_dry-strip.png", "n": 8}
+   ],
+   "source": "assets/CardArt/fate/fate-bled_dry-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
+   "gore": "full"
+  },
+  {"id": "card_art_bled_dry_loop_reduced",
+   "frames": [
+    {"split": "art/anim_v3/src/card_fate/fate-bled_dry_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-bled_dry_reduced.png"}
+   ],
+   "source": "assets/CardArt/fate/fate-bled_dry-strip.png + fate-bled_dry.png → fate-bled_dry_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
+   "gore": "reduced"
+  }
+ ],
+ "animations": [
+  {"name": "frame_holo_loop", "strip": "card_frame_holo_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_atonement_loop", "strip": "card_art_atonement_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_blood_bond_loop", "strip": "card_art_blood_bond_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_borrowed_hour_loop", "strip": "card_art_borrowed_hour_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_brittle_crystal_loop", "strip": "card_art_brittle_crystal_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_decade_returned_loop", "strip": "card_art_decade_returned_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_demon_remembers_loop", "strip": "card_art_demon_remembers_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_demons_hunger_loop", "strip": "card_art_demons_hunger_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_demons_loan_loop", "strip": "card_art_demons_loan_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_last_trial_loop", "strip": "card_art_last_trial_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_lost_year_loop", "strip": "card_art_lost_year_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_onyx_loop", "strip": "card_art_onyx_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_opal_loop", "strip": "card_art_opal_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_stilled_glass_loop", "strip": "card_art_stilled_glass_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_the_key_loop", "strip": "card_art_the_key_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_torn_down_loop", "strip": "card_art_torn_down_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_year_reclaimed_loop", "strip": "card_art_year_reclaimed_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "burn", "strip": "card_burn", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 9},
+  {"name": "flip", "strip": "card_flip", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 25, "loop": false, "hit_frame": 3},
+  {"name": "hesitate", "strip": "card_hesitate", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": null},
+  {"name": "hesitate_r7", "strip": "card_hesitate_r7", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": null},
+  {"name": "reveal_bad", "strip": "card_reveal_bad", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r1", "strip": "card_reveal_r1", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r2", "strip": "card_reveal_r2", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r3", "strip": "card_reveal_r3", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r4", "strip": "card_reveal_r4", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r5", "strip": "card_reveal_r5", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r5_reduced", "strip": "card_reveal_r5_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r6", "strip": "card_reveal_r6", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "reveal_r7", "strip": "card_reveal_r7", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "durations": [1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2], "fps": 12, "loop": false, "hit_frame": 1},
+  {"name": "seal_break_1", "strip": "card_seal_break_1", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "seal_break_2", "strip": "card_seal_break_2", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "seal_break_3", "strip": "card_seal_break_3", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "art_crimson_vow_loop", "strip": "card_art_crimson_vow_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_crimson_vow_loop_reduced", "strip": "card_art_crimson_vow_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_gentle_hands_loop", "strip": "card_art_gentle_hands_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_held_breath_loop", "strip": "card_art_held_breath_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_blood_tide_loop", "strip": "card_art_blood_tide_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_blood_tide_loop_reduced", "strip": "card_art_blood_tide_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_soul_tide_loop", "strip": "card_art_soul_tide_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_stolen_evening_loop", "strip": "card_art_stolen_evening_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_crystal_hoard_loop", "strip": "card_art_crystal_hoard_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_cracked_glass_loop", "strip": "card_art_cracked_glass_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_seized_gears_loop", "strip": "card_art_seized_gears_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_bled_dry_loop", "strip": "card_art_bled_dry_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "art_bled_dry_loop_reduced", "strip": "card_art_bled_dry_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null}
+ ]
+}

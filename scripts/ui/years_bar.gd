@@ -68,7 +68,7 @@ func _init() -> void:
 	add_child(_meter)
 	var stage_row := UiBits.hbox(8)
 	stage_row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_stage_icon = UiBits.icon(&"icon_unrest_0", 2)
+	_stage_icon = UiAssets.sprite(&"icon_unrest_0", 2)  # v3 (G7): `icon_unrest_n` 32 px
 	_stage_hold = _holder(_stage_icon)
 	stage_row.add_child(_stage_hold)
 	_stage_label = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
@@ -99,7 +99,7 @@ func _apply() -> void:
 	_label.text = tr("UI_YEARS_THRESHOLD_FMT").format({"n": years, "max": threshold}) if threshold > 0 \
 			else tr("UI_YEARS_FMT").format({"n": years})
 	var stage := int(view.get("stage", 0))
-	UiAssets.set_sprite(_stage_icon, ShackleBits.unrest_icon(stage))
+	UiAssets.set_sprite(_stage_icon, ShackleBits.unrest_icon(stage), 2)
 	_stage_label.text = ShackleBits.unrest_name(stage)
 	# etap ≥ 3 (Gniew, Furia) – etykieta `bone` (16 px – `alarm` dopiero od 24 px); zagrożenie niesie oko `alarm`
 	_stage_label.add_theme_color_override(&"font_color", Pal.BONE if stage >= 3 else Pal.BONE_SHADE)

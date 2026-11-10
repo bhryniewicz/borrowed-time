@@ -1,0 +1,25 @@
+{
+ "thing": "trophy",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "trophy_pop",
+   "frames": [
+    {"split": "v3:assets/Animations/trophy/trophy_pop.png", "n": 5}
+   ],
+   "source": "assets/Animations/trophy/trophy_pop.png",
+   "gore": "none"
+  },
+  {"id": "trophy_pop_special",
+   "frames": [
+    {"split": "v3:assets/Animations/trophy/trophy_pop_special.png", "n": 5}
+   ],
+   "source": "assets/Animations/trophy/trophy_pop_special.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "pop", "strip": "trophy_pop", "frames": [0, 1, 2, 3, 4], "durations": [2, 2, 2, 2, 3], "fps": 12, "loop": false, "hit_frame": null},
+  {"name": "pop_special", "strip": "trophy_pop_special", "frames": [0, 1, 2, 3, 4], "durations": [2, 2, 2, 2, 3], "fps": 12, "loop": false, "hit_frame": null}
+ ]
+}

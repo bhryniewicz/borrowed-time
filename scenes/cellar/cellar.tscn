@@ -1,14 +1,20 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
-[ext_resource type="Script" path="res://scripts/ui/cellar_frame.gd" id="2_frame"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/plaque.tscn" id="3_plaque"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/right_panel.tscn" id="4_panel"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/demon_speech.tscn" id="5_speech"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/plaque_j4.tscn" id="3_plaque"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/last_chance_button.tscn" id="6_lc"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/paused_badge.tscn" id="7_badge"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/floor.tscn" id="8_floor"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/field_frame_j4.tscn" id="10_frame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/stairs_level2_j4.tscn" id="11_stairs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/backroom_door_j4.tscn" id="12_door"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/paused_field_j4.tscn" id="14_paused"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/bottom_strip_j4.tscn" id="15_strip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/demon_bar_j4.tscn" id="16_demon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_fan_j4.tscn" id="17_fan"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_overlay_j4.tscn" id="18_hand"]
 
 [node name="Cellar" type="Control"]
 layout_mode = 3
@@ -35,50 +41,26 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -396.0
-offset_bottom = -12.0
+offset_right = -388.0
+offset_bottom = -112.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="Frame" type="Panel" parent="PlayField"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"PanelFrame"
-
-[node name="FrameDeco" type="Control" parent="PlayField" node_paths=PackedStringArray("frame_panel", "plaque")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("2_frame")
-frame_panel = NodePath("../Frame")
-plaque = NodePath("../Plaque")
-
-[node name="Field" type="Panel" parent="PlayField"]
+[node name="Field" type="Control" parent="PlayField"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 60.0
-offset_top = 60.0
-offset_right = -28.0
-offset_bottom = -28.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -4.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_type_variation = &"PanelField"
 
 [node name="FieldClip" type="Control" parent="PlayField"]
 clip_contents = true
@@ -86,10 +68,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = 64.0
-offset_right = -32.0
-offset_bottom = -32.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -4.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -118,6 +100,17 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
+[node name="StairsLevel2" parent="PlayField" instance=ExtResource("11_stairs")]
+layout_mode = 0
+
+[node name="BackroomDoor" parent="PlayField" instance=ExtResource("12_door")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="WaveBadge" parent="PlayField" instance=ExtResource("13_wave")]
+unique_name_in_owner = true
+layout_mode = 0
+
 [node name="Overlay" type="Control" parent="PlayField"]
 unique_name_in_owner = true
 layout_mode = 3
@@ -134,26 +127,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BottomBar" type="Control" parent="PlayField"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 28.0
-offset_top = -108.0
-offset_right = -28.0
-offset_bottom = -28.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="RoomLayer" type="Control" parent="PlayField"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 4.0
+offset_right = 1476.0
+offset_bottom = 964.0
 mouse_filter = 2
-
-[node name="DemonSpeech" parent="PlayField/BottomBar" instance=ExtResource("5_speech")]
-layout_mode = 0
-offset_left = 240.0
-offset_top = 2.0
-offset_right = 1044.0
-offset_bottom = 86.0
 
 [node name="LastChance" parent="PlayField" instance=ExtResource("6_lc")]
 layout_mode = 1
@@ -163,53 +145,52 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -490.0
-offset_top = -216.0
+offset_top = -130.0
 offset_right = -50.0
-offset_bottom = -130.0
+offset_bottom = -44.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="RoomLayer" type="Control" parent="PlayField"]
+[node name="FieldFrame" parent="PlayField" instance=ExtResource("10_frame")]
+layout_mode = 0
+offset_right = 1532.0
+offset_bottom = 968.0
+
+[node name="Plaque" parent="PlayField" instance=ExtResource("3_plaque")]
+layout_mode = 0
+
+[node name="PausedField" parent="PlayField" instance=ExtResource("14_paused")]
+layout_mode = 0
+
+[node name="BottomStrip" parent="." instance=ExtResource("15_strip")]
+layout_mode = 0
+offset_top = 968.0
+offset_right = 1532.0
+offset_bottom = 1080.0
+
+[node name="DemonBar" parent="." instance=ExtResource("16_demon")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="OfferSlot" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 64.0
-offset_top = 64.0
-offset_right = 1480.0
-offset_bottom = 1024.0
+offset_left = 1240.0
+offset_top = 984.0
+offset_right = 1240.0
+offset_bottom = 984.0
 mouse_filter = 2
 
-[node name="PausedBadge" parent="PlayField" instance=ExtResource("7_badge")]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 16.0
-offset_top = 90.0
-offset_right = 16.0
-offset_bottom = 90.0
-grow_horizontal = 2
+[node name="HandFan" parent="." instance=ExtResource("17_fan")]
+unique_name_in_owner = true
+layout_mode = 0
 
-[node name="Plaque" parent="PlayField" instance=ExtResource("3_plaque")]
+[node name="SidePanel" parent="." instance=ExtResource("4_panel")]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -306.0
-offset_top = 4.0
-offset_right = 314.0
-offset_bottom = 80.0
-grow_horizontal = 2
 
-[node name="RightPanel" parent="." instance=ExtResource("4_panel")]
+[node name="HandOverlay" parent="." instance=ExtResource("18_hand")]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -384.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 0
-grow_vertical = 2

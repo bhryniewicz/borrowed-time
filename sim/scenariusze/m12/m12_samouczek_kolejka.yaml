@@ -1,0 +1,24 @@
+# M12 · Q-225 (dźwignie samouczka): gęstość kwestii w życiu 1 vs tempo odsłaniania do życia 3.
+# Punkt 2026-11-10 (regresja/m12_samouczek): życie 1 = 19–25 kwestii (cel Q-225 ≤ 15), 31–45% kolejki przepada,
+# do końca życia 3 tylko 26–33 z 73 flag (mechaniki/14 §7: 35–60). Sweep długości kolejki i jej ttl – czy jedna liczba
+# przesuwa kwestie z życia 1 na 2–3 bez gubienia ich (wyrzucone wracają do puli – mechaniki/14 §6).
+nazwa: m12-samouczek-kolejka
+hipoteza: "Krótsza kolejka (queue_max 1–2) zmniejsza kwestie w życiu 1 do ≤ 15 bez obniżenia flag do życia 3"
+kryterium: "tutorial_shown_n(ż1) ≤ 15 i tutorial_flags_seen (3 życia) ≥ punkt (26–33)"
+typ: sweep
+nadpisania:
+  tutorial.queue_max: [1, 2, 3, 5]
+postacie: [condemned]
+boty: [nowicjusz, pol-na-pol]
+meta: { profil: nowe }
+krag: 1
+tryb: szybki
+seedy: [1, 2, 3, 4, 5, 6]
+zycia_na_sesje: 3
+metryki: [life_length_s, tutorial_shown_n, tutorial_queued_n, tutorial_dropped_n, tutorial_lost_share, tutorial_drop_reasons,
+          tutorial_flags_seen, tutorial_repeats, tutorial_never_shown_n, scars_per_life, actions_rejected]
+wiersze: [life_length_s, tutorial_shown_n, tutorial_dropped_n]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: SAMOUCZEK POWTARZA FLAGI (sesja), metryka: tutorial_repeats, zakres: [0, 0]}
+cele: [life_length_s]

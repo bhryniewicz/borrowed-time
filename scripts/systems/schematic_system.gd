@@ -369,7 +369,7 @@ func make_offer() -> Dictionary:
 	var ids: Array[String] = []
 	for c in cards:
 		ids.append(String(c))
-	offer = {"ids": ids, "until_tick": Run.life_time_ticks + DB.balance.s_to_ticks(ttl_s)}
+	offer = {"ids": ids, "until_tick": Run.life_time_ticks + DB.balance.s_to_ticks(ttl_s), "ttl_s": ttl_s}
 	offers_shown += 1
 	var lines := maxi(1, int(DB.balance.get_value("schematics.offer_say_lines", 1)))
 	var key := "OFFER_SAY_%d" % (1 + (offers_shown - 1) % lines)
@@ -616,8 +616,10 @@ func to_json() -> Dictionary:
 	return {
 		"nodes": nodes, "progress": _progress_json(), "bought": bought.map(func(b: StringName) -> String:
 			return String(b)),
-		"offer": {"ids": (offer["ids"] as Array).duplicate(), "left_s": offer_left_s(), "cards": offer_cards()}
-			if has_offer() else {},
+		# v3 (oferta pelnoekranowa z paskiem czasu): ttl_s = czas calkowity oferty (pasek = left_s / ttl_s).
+		"offer": {"ids": (offer["ids"] as Array).duplicate(), "left_s": offer_left_s(),
+			"ttl_s": float(offer.get("ttl_s", DB.balance.get_value("schematics.offer_ttl_s", 0.0))),
+			"cards": offer_cards()} if has_offer() else {},
 		"next_offer_s": DB.balance.ticks_to_s(maxi(0, next_offer_tick - Run.life_time_ticks)) if next_offer_tick > 0
 			else -1.0,
 		"offers_shown": offers_shown, "offers_picked": offers_picked, "rerolls": rerolls, "reroll_price": reroll_price(),

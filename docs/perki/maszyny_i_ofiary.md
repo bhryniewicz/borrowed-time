@@ -10,11 +10,11 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 
 | Pozycja | Warstwa | Efekt w danych | Uwaga |
 | --- | --- | --- | --- |
-| Fifth Slot | Drzewo Blizn, machines I (5) | `stat_mod slots_start add 1` | 5 Gniazd; Klucz `+1 SLOT` (M8) osobno |
-| Scrap Stash | machines II (9) | `stat_mod scrap_start add 6` | zamiast typu `add_scrap_start` (Q-029) – stat wystarcza; typ niepotrzebny |
+| Fifth Slot | Drzewo Blizn, machines I (10; było 5 – P-080) | `stat_mod slots_start add 1` | 5 Gniazd; Klucz `+1 SLOT` (M8) osobno |
+| Scrap Stash | machines II (14; było 9 – P-080) | `stat_mod scrap_start add 6` | zamiast typu `add_scrap_start` (Q-029) – stat wystarcza; typ niepotrzebny |
 | Careful Hands | machines IV (24) | `stat_mod salvage_return_pct add 0.25` | 0.5 → 0.75; zaokr. w dół (2 → 1, 3 → 2); `set` niepotrzebny |
-| Longer Queue | victims I (4) | `stat_mod rings_start add 1` | nie zmienia ceny pierścieni Tłumu (D28) |
-| Ripe Sinners | victims II (9) | `stat_mod valuation_mult mult 1.15` | P-027 (było 1.1 – zaokr. do 5 zjadało premię); wszystkie ofiary |
+| Longer Queue | victims I (8; było 4 – P-080) | `stat_mod rings_start add 1` | nie zmienia ceny pierścieni Tłumu (D28) |
+| Ripe Sinners | victims II (14; było 9 – P-080) | `stat_mod valuation_mult mult 1.15` | P-027 (było 1.1 – zaokr. do 5 zjadało premię); wszystkie ofiary |
 | Richer Damned | victims III (16) | `stat_mod valuation_mult_masked mult 1.2` | tylko `look` mask/sack (O7); zakres 1.0–1.5 |
 | Open Door | victims IV (24) | `stat_mod wave_interval_mult mult 0.85` | 12 s → 10,2 s (D66) |
 | Mercy Ledger | zbieg Ofiary + Pomocnicy (28) | `stat_mod survivor_chance_add add 10` | pkt; cap 0.90 nietknięty; Ocalony z Pokuty dopiero tier II+ (M6) |

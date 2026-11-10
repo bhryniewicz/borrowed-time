@@ -1,4 +1,6 @@
-# Komponent: Ręka – przycisk i okno (`scenes/ui/hud/hand_button.tscn`, `hand_window.tscn`, `scenes/ui/components/hand_slot.tscn`)
+# Komponent: Ręka – przycisk i okno (od J4: `scripts/ui/j4f/hand_fan_j4.gd`, `hand_overlay_j4.gd` + `FateCard`)
+
+> 10.11.2026: stare sceny `hud/hand_button.tscn`, `hud/hand_window.tscn`, `components/hand_slot.tscn` (i ich skrypty) usunięte – zastąpione wachlarzem Ręki J4 (v3). Opis niżej to historia faz M8.
 Źródło: 03_ekrany §1 (dolny pasek, okno Ręki), zrzut `piwnica_otwarta_reka_klik_w_karte_zagranie.webp`; DECYZJE E4, E5, D8i, D18, D111 (3); kamień M8 §5.
 Piasek: **płynie** (okno Ręki nie pauzuje).
 Stan: **faza B (05.11.2026)** – podpięte w Piwnicy na prawdziwym stanie (`cellar.gd`); zrzuty `art/previews/m8_faza_b/m8b_cellar*.png` (`tests/scenes/m8_screens_probe --state=cellar|cellar_fx`).

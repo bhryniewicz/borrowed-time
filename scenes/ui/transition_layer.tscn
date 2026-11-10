@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/transition_layer.gd" id="1_tl"]
+[ext_resource type="SpriteFrames" path="res://assets/anim/transition/transition.tres" id="2_sf"]
+
+[node name="Transition" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_tl")
+
+[node name="Block" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Freeze" type="TextureRect" parent="Block"]
+visible = false
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 2
+sprite_frames = ExtResource("2_sf")
+animation = &"sand"
+centered = false
+scale = Vector2(3, 3)

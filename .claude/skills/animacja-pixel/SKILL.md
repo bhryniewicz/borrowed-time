@@ -1,93 +1,79 @@
 ---
 name: animacja-pixel
-description: "Proces tworzenia animacji pixel art do „Borrowed Time” (Full HD, paleta 17 tokenów) i utrzymywania animacji w systemie designu (grupa zasobów Animations + opisy w sekcjach) – zasady ruchu (spoczynek, praca Maszyn, akcja z hit_frame, zębatki), format źródeł art/anim/<rzecz>/<id>.json, taśmy PNG, GIF-y i SpriteFrames narzędziem tools/art/anim.py, warianty _reduced, „Ogranicz ruch”, wpisy w data/assets.json, publikacja do systemu designu (tools/art/anim_ds.py, nigdy jako komponent). Używaj przy każdej nowej lub zmienionej animacji Maszyny, postaci, karty, Koperty albo efektu."
+description: "Proces animacji „Borrowed Time” w wersji v3 (taśmy z ilustracji paczki v3, filtr liniowy, Full HD) i utrzymywania animacji w systemie designu (grupa zasobów Animations + opisy w sekcjach) – zasady ruchu (spoczynek, praca Maszyn, akcja z hit_frame, obroty), opisy art/anim_v3/<rzecz>.json, taśmy PNG, podglądy i SpriteFrames narzędziem tools/art/anim_v3.py, warianty _reduced (pary v3 albo przemalowanie), „Ogranicz ruch”, wpisy w manifeście, publikacja do systemu designu (tools/art/anim_ds.py, nigdy jako komponent). Używaj przy każdej nowej lub zmienionej animacji Maszyny, postaci, karty, Koperty albo efektu."
 ---
 
-# Animacja pixel art
+# Animacja v3
 
-Kanon: `docs/grafika/05_animacje.md` (katalog, format, DO ZROBIENIA), `docs/grafika/01_przeniesienie_do_godota.md` §7–§9, `docs/STYL_GRAFICZNY.md` §1, §2, §5. Przy sprzeczności liczb wygrywa taśma z systemu designu; rozjazd zgłoś Kustoszowi w `docs/KOLEJKA.md`.
+Kanon: `docs/grafika/05_animacje.md` (katalog, DO ZROBIENIA), `docs/grafika/01_przeniesienie_do_godota.md` §7–§9, `docs/STYL_GRAFICZNY.md` §5. Od 09.11.2026 animacje w grze to **taśmy z paczki v3** (`/Users/bartoszhryniewicz/Downloads/borrowed-time-v3-game`, zmienna `BT_V3_ROOT`) – ilustracje, nie pixel art w 17 tokenach. Stare narzędzie i siatki liter: `tools/archiwum/anim_pixel.py`, `art/archiwum/anim_pixel/` – **nie uruchamiać**. Przy sprzeczności liczb wygrywa paczka v3 / system designu; rozjazd zgłoś Kustoszowi w `docs/KOLEJKA.md`.
 
 ## 1. Zasady ruchu
 
-1. **Poza bazowa najpierw.** Klatka 0 = spoczynek / stan bazowy ze sprite'a z systemu designu; akcja kończy się powrotem do niej. Klatka 0 musi czytać się sama – „Ogranicz ruch” na niej staje.
-2. **Jeden kadr na rzecz**, stopy (dół płyty) w tym samym pikselu. Większy zamach → większy kadr dla wszystkich animacji tej rzeczy.
-3. **Spoczynek postaci:** 6 kl. · 6 fps · pętla, oddech 1 px (dół stoi), mrugnięcie najwyżej raz.
-4. **Maszyny (seria B, 48×48):** spoczynek = 1 klatka, nieruchomo (pusta Maszyna). Praca = ofiara w środku, pętla 6–12 kl. · 4–8 fps. Taśma `<kod>Hd_strip.png`: klatka 0 = spoczynek, 1…n = praca. Wynik (zgon/wyjście/los) – osobne krótkie sekwencje 4–6 kl. · 8 fps.
-5. **Akcja** (egzekucja, ocalenie): 12 fps, bez pętli. Przygotowanie (dłużej) → cięcie 1 klatka ze smugą `bone-shade` → **`hit_frame`** → przytrzymanie 2–4 tiki → powrót. Czasy w `durations` (tiki), nie przez kopiowanie klatek.
-6. **Zębatki i obroty:** tylko klatkami, ząb przesuwa się o **ćwierć zęba na klatkę**; `dir = -1` = kolejność wsteczna. Obroty dużych rzeczy skokami 90° (4 klatki na obrót).
-7. **Czytelność w skali 1:** obrys 1 px `void` (ofiara w Maszynie ma własny), krawędzie przy osiach, bez interpolacji, obrotu bitmapy, rozmyć, półprzezroczystości. Dither zamiast alfy.
-8. **Krew:** rozprysk (`alarm`/`blood`) tylko w klatce uderzenia i przytrzymania; plamy na podłodze to `BloodStain`, nie taśma. Każda krwawa animacja ma `<animacja>_reduced` (Maszyny `work_reduced`) – ten sam ruch, czasy i `hit_frame`.
-9. **Zieleń** (`grace`, `grace-dark`) tylko łaska i substancje (promień Spowiednika, kwas, gaz, prąd, kroplówka). `alarm` tylko zagrożenie i błysk.
-10. **Efekty silnika, nie pikseli:** hit-stop ~0,08 s i wstrząs ≤ 1 px robi gra na `hit`. Nie kopiuj znaków „Piły”.
+1. **Klatka 0 = stan bazowy** i musi czytać się sama – „Ogranicz ruch” na niej staje (pętle: klatka 0; akcje: stan końcowy + natychmiastowy `hit`). Akcja kończy się powrotem do niej.
+2. **Jeden kadr na rzecz** = kadr klatki v3; stopy / dół płyty w tym samym pikselu. Nie skalujesz klatek pojedynczo – przycięcie i skala (`crop`, `resize`) są wspólne dla całej taśmy.
+3. **Maszyny:** taśma `<rzecz>_work` = klatka 0 spoczynek (`machines_hd_b/<kod>Hd_idle.png`) + praca v3; animacje `idle` = `[0]`, `work` = `[1…n]` (pętla 4–8 fps), osobno `idle_pulse`. W manifeście `durations`/`hit_frame` liczone w taśmie (spoczynek = 1 tik, hit + 1).
+4. **Akcja** (egzekucja, ocalenie, odsłonięcie): 12 fps, bez pętli; przygotowanie → uderzenie (**`hit_frame`**) → przytrzymanie → powrót. Czasy w `durations` (tiki), nigdy przez kopiowanie klatek.
+5. **Obroty i pętle** tylko podmianą klatek v3; `_rev` / `dir = -1` = klatki wstecz. Bez tweenów, obrotu ani skalowania sprite'a w scenie.
+6. **Hit-stop i wstrząs** (~0,08 s, ≤ 1 px) robi gra na `hit` – nie rysujesz drgań.
+7. **Krew:** każda taśma z krwią (`gore: full`) ma `<animacja>_reduced` z **tymi samymi klatkami, czasami, fps, pętlą i `hit_frame`** i tym samym kadrem. Źródło: para v3 (`*_reduced.png`); brak pary → przemalowanie (`deblood`, reguła G8: czerwień → brąz-szarość, `mode` `lift` na postaciach, `luma` na ciemnych tłach, `protect` dla oczu/światła); spoczynek Maszyny → `remap` (mapa kolorów pary work → work_reduced). Plamy to `BloodStain`, nie taśma.
+8. Nie kopiuj znaków „Piły”.
 
-## 2. Skale i kadry (rysujesz w skali 1)
+## 2. Wygląd v3 w Godocie
 
-| Rzecz | Kadr | W grze | Folder `assets/anim/` | Kopia z systemu |
-| --- | --- | --- | --- | --- |
-| Maszyny HD (12) | 48×48, zaczep (24, 45) | ×2 | `machines/` | `Animations/machines_hd_b/` |
-| Kat HD (sprite 32×48) | 53×74, stopy (26, 73) | ×2 | `executioner/` | `executioner_hd/` |
-| Spowiednik HD (32×48) | 26×64, stopy (13, 63) | ×2 | `confessor/` | `confessor_hd/` |
-| Karty / efekty kart | 120×172 / 144×196, ilustracja 108×72 | ×2 | `cards/` | `cards_hd/`, atlasy `Cards/hd/` |
-| Koperty | 66×46 / 66×90 | ×3 | `cards/` | `cards_hd/` |
-| Świat (ofiary, Zsyp, Zaplecze) | 24×36, 36×52, 48×48 | ×3 | `<rzecz>/` | `Characters/`, `Backroom/` |
-| Zębatki, węzły, napęd | 16/24/32/48, 24, 40 | ×3 | `machine/` | `machine/` |
+- **Skala 1 + `display_scale`** (plik × `display_scale` = rozmiar na ekranie), **filtr liniowy** na węźle (`texture_filter = LINEAR`), nie Nearest. Integer scale i siatka ×2/×3 nie dotyczą ilustracji.
+- **Przezroczystość i miękkie krawędzie dozwolone** (alfa z v3). PNG z `process/fix_alpha_border=true` (build to ustawia), `AtlasTexture.filter_clip = true` (filtr liniowy nie łapie sąsiedniej klatki).
+- **Kolory spoza 17 tokenów są dozwolone w ilustracjach v3** – `anim_v3.py` nie sprawdza palety. Tokeny nadal obowiązują UI (Theme, panele, tekst) i podglądy.
 
-Liczby klatek, fps i `hit_frame` każdej istniejącej animacji: `05_animacje.md` §2–§11. Istniejące taśmy są **robocze** – importujesz je jako punkt startu, potem poprawiasz klatki.
+## 3. Folder i nazwy
 
-## 3. Litery palety (17 tokenów)
+`<rzecz>` = folder `assets/anim/<rzecz>/` = plik `assets/anim/<rzecz>/<rzecz>.tres` = opis `art/anim_v3/<rzecz>.json`. Taśma `assets/anim/<rzecz>/<id>.png`, `id` = `<rzecz>_<animacja>` (Maszyny: `_work` niesie `idle` i `work`). Nazwy animacji w `.tres`: `idle`, `work`, `work_reduced`, `execute`, `execute_reduced`, `spare`, `glint_*`, `open`…; kolejność animacji w opisie = kolejność w `SpriteFrames`. Klatki spoza paczki v3 (poprawione ręcznie) kładziesz w `art/anim_v3/src/`.
 
-`V` void, `v` void-2, `A` panel, `w` wall-seam, `p` pause-stripe, `a` ash-light, `B` bone, `b` bone-shade, `F` flesh, `f` flesh-dark, `R` alarm, `r` blood, `D` scab, `G` grace, `g` grace-dark, `K` ink, `.` przezroczyste. `bulb-glow` (półprzezroczysty) nie wchodzi do klatek. Litery krwi: `R`, `r`, `D`. Źródło mapowania: `art/palette.json` → `letters` (generuje grafik z `docs/grafika/tokens.json`); nie wpisuj hexów ręcznie.
-
-## 4. Format źródła
-
-`art/anim/<rzecz>/<id>.json`, id `<rzecz>_<animacja>` (np. `executioner_execute`, `machines_sandCage_work`). `<rzecz>` = pole `character` = folder w `assets/anim/` i w grupie Animations.
+## 4. Format opisu `art/anim_v3/<rzecz>.json`
 
 ```json
 {
-  "id": "executioner_execute", "character": "executioner", "animation": "execute",
-  "out": "assets/anim/executioner/executioner_execute.png",
-  "fps": 12, "loop": false,
-  "durations": [2, 2, 1, 1, 1, 1, 2, 2, 1, 1],
-  "hit_frame": 4,
-  "gore": "full",
-  "frames": [["...53 znaki...", "..."], ["klatka 2"]],
-  "title": "Execute",
-  "note": "1–2 przysiad, 3–4 wzniesienie, 5 cięcie, 6 uderzenie, 7–8 przytrzymanie, 9–10 powrót."
+ "thing": "machine_rack", "filter_clip": true, "sub_order": "anims",
+ "strips": [
+  {"id": "machine_rack_work",
+   "frames": [
+    {"image": "v3:assets/Animations/machines_hd_b/rackHd_idle.png"},
+    {"split": "v3:assets/Animations/machine_rack/machine_rack_work.png", "n": 6}
+   ],
+   "source": "assets/Animations/machines_hd_b/rackHd_idle.png + …", "gore": "full", "display_scale": 1}
+ ],
+ "animations": [
+  {"name": "idle", "strip": "machine_rack_work", "frames": [0], "durations": [1], "fps": 6, "loop": false, "hit_frame": null},
+  {"name": "work", "strip": "machine_rack_work", "frames": [1, 2, 3, 4, 5, 6], "durations": [1, 1, 1, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": 3}
+ ]
 }
 ```
 
-`hit_frame` w JSON-ie i `data/assets.json` liczony **od 0** (= indeks klatki w Godocie); tabele w `05_animacje.md` liczą od 1, więc „hit 5” → `4`. Klatki ręcznie albo skryptem `art/anim/<rzecz>/_gen.py` (pozy z części sprite'a; poprawka = zmiana liczby i ponowne uruchomienie).
+- Ścieżka `v3:<rel>` = paczka v3; inne – względem repo (`art/anim_v3/src/…`).
+- **Segmenty** (`frames` taśmy, sklejane po kolei): `split` (taśma v3 → `n` klatek; `crop_w` = lewa część klatki, reszta musi być pusta), `image` / `images`, `remap` (`{"image", "work", "reduced", "n"}`), `deblood` (`{"deblood": <segment>, "mode", "protect", "feather"}`). Do każdego: `crop` [x0,y0,x1,y1] → `resize` [w,h] (LANCZOS) → `pad` [px,py]; `same_as` = klatka 0 musi równać się plikowi.
+- `strips` w kolejności `ExtResource` 1…n; `sub_order` `anims` (domyślnie) albo `strips` (numeracja `AtlasTexture`, tylko dla małych diffów).
+- `hit_frame` **od 0, w animacji** (nie w taśmie); `gore`: `full` / `reduced` / `none`; `source` trafia do manifestu jako `"v3: …"`; `display_scale`, `note` – opcjonalnie.
 
-## 5. Narzędzia
+## 5. Narzędzia (zawsze `python3 -I`)
 
 ```
-python3 tools/art/anim.py build art/anim/<rzecz>/<id>.json   # taśma PNG + art/previews/<id>.gif + <id>_sheet.png
-python3 tools/art/anim.py tres <rzecz>                        # assets/anim/<rzecz>/<rzecz>.tres (SpriteFrames, wszystkie animacje)
-python3 tools/art/anim.py check                               # walidacja źródeł (paleta, klatki, krew w _reduced)
-python3 tools/art/anim_ds.py files <json>...                  # art/previews/<id>_ds.gif + <id>_ds_strip.png dla systemu
-python3 tools/art/anim_ds.py apply <plik sekcji.md> <json>... [--part "<nagłówek>"] [--group "Kat"]   # wpis animacji w sekcji
+python3 -I tools/art/anim_v3.py build [rzecz…]        # taśmy (zapis tylko przy zmianie pikseli) + .png.import + <rzecz>.tres
+python3 -I tools/art/anim_v3.py check [rzecz…] [--deep] # opis ↔ .tres ↔ taśma ↔ manifest, pary _reduced; --deep = piksele vs v3
+python3 -I tools/art/anim_v3.py preview <rzecz> [anim…] # art/previews/<rzecz>_<anim>_sheet.png + .gif
+python3 -I tools/art/anim_v3.py manifest <rzecz>…       # wpisy {"update": {id: …}} do manifestu
+python3 -I tools/art/anim_ds.py files <rzecz>[:<anim>]…  # art/previews/<id>_ds.gif + <id>_ds_strip.png dla systemu
+python3 -I tools/art/anim_ds.py apply <sekcja.md> <rzecz>:<anim>… [--part "<nagłówek>"] [--group "Kat"]
 ```
 
-**Zawsze obejrzyj** `art/previews/<id>_sheet.png` narzędziem Read (klatka uderzenia w czerwonej ramce) i popraw, aż sylwetka czyta się w każdej klatce, narzędzie jest widoczne, ruch ma przygotowanie i powrót, a kadr niczego nie ucina. GIF jest dla autora.
+Proces: klatki v3 → opis JSON → `build` → **obejrzyj** `preview` (`_sheet.png` narzędziem Read; klatka uderzenia w czerwonej ramce) → `_reduced` → `check` zielone → `manifest` → wpisy. Nowa animacja: GIF i arkusz autorowi, `status: "ok"` dopiero po akceptacji. Nowy `.png` bez `.import`: uruchom Godota (`godot --headless --path . --quit-after 120`), potem ponownie `build` (ustawi `fix_alpha_border`).
 
-### Do zmiany w narzędziach w M0 (zmiany w `tools/` robi Reżyser za zgodą autora – zgłoś w `docs/KOLEJKA.md`)
-
-1. **Paleta 17 tokenów:** `anim.py` `DEFAULT` ma 11 liter – dodać `w p G g K` (litery z §3); `art/palette.json` ma mieć `letters` dla wszystkich 16 kolorów nieprzezroczystych; `check` odrzuca `bulb-glow` i kolory spoza tokenów.
-2. **Import taśm PNG → JSON:** `anim.py import <strip.png> --frame W H --id … --fps …` (PNG z systemu → litery), bo istniejące animacje są taśmami, nie siatkami.
-3. **Taśmy Maszyn:** jedna taśma → dwie animacje `idle` (klatka 0) i `work` (1…n) – pole np. `"split": {"idle": [0, 0], "work": [1, n]}` w `tres`.
-4. **Metadane:** `tres` dopisuje `hit_frame` do meta animacji; `build` dopisuje/aktualizuje wpis w **`data/assets.json`** zamiast `art/manifest.json` (także w `ds_sync.py`: lista skanowanych plików i kategorie).
-5. **Podglądy:** GIF na tle `panel`, skala wg rzeczy (Maszyny ×3, postacie i karty ×2, zębatki ×5–×9), start od spoczynku 0,5 s.
-6. ~~**`anim_ds.py apply`:** parametr pliku sekcji i nagłówka części~~ – zrobione (Q-020): pierwszy argument = dowolny plik sekcji, `--part "<tekst nagłówka>"` = część (`##`/`###`), na której końcu dopisuje wpis.
-
-Sprawdzenie pipeline'u (M0): taśmy `docs/grafika/assets/Animations/machine/*.png` → `art/anim/machine/*.json` (import) → `assets/anim/machine/machine.tres` (8 animacji: `gear_16_flesh`, `gear_16_ash`, `gear_24_ash`, `gear_32_panel`, `gear_48_panel`, `node_owned`, `node_next`, `hub`; fps z `05_animacje.md` §8) → `scenes/game/anim_probe.tscn` ×3; format opisany w `docs/grafika/animacje.md`.
+**Manifest:** wpisy animacji (`category: "Animacje"`, `scale: 1`, `display_scale`, `filter: "linear"`, `frames`, `fps`, `loop`, `durations`, `hit_frame`, `gore`, `spriteframes`, `animations`, `status`, `source: "v3: …"`). Do scalenia przez Reżysera: pakiet `art/v3/manifest_<pakiet>.json` (`update`/`add`); `check` czyta `data/assets.json` nadpisany pakietami `art/v3/manifest_*.json`.
 
 ## 6. Godot
 
-- `assets/anim/<rzecz>/<rzecz>.tres` → `AnimatedSprite2D.sprite_frames`; `speed` = fps, `duration` = tiki, klatki jako `AtlasTexture` `Rect2(i*w, 0, w, h)`; nazwy animacji = pole `animation` (`idle`, `work`, `work_reduced`, `execute`, `execute_reduced`, `spare`, `spin`, `open`…).
-- Krew: `play(anim if Settings.gore_full else anim + "_reduced")` – wariant istnieje zawsze, gdy animacja ma krew.
-- „Ogranicz ruch” (`Settings.reduce_motion`): pętle `stop()` + `frame = 0`; akcje → stan końcowy i natychmiastowy `hit`; hit-stop i wstrząs wyłączone.
-- `hit_frame`: `frame_changed` → zdarzenie gry. Sygnał i reakcję pisze mechanik – brakujący zamawiasz w `docs/KOLEJKA.md`.
-- Wpis w **`data/assets.json`** (plik grafika, wpisy animacji Twoje): `{"id": "<id>", "file": "assets/anim/<rzecz>/<id>.png", "category": "Animacje", "size": [w, h], "frames": n, "fps": …, "loop": …, "hit_frame": …, "gore": "full|reduced", "status": "placeholder", "source": "art/anim/<rzecz>/<id>.json"}`. Po akceptacji autora `status: "ok"`.
+- `AnimatedSprite2D.sprite_frames` = `<rzecz>.tres`; `speed` = fps, `duration` = tiki; `texture_filter` liniowy.
+- Krew: `play(anim if Settings.gore_full else anim + "_reduced")`.
+- „Ogranicz ruch” (`Settings.reduce_motion`): pętle `stop()` + `frame = 0`; akcje → stan końcowy i natychmiastowy `hit`.
+- `hit_frame` w `metadata/hit_frame` (`{animacja: klatka}`); `frame_changed` → zdarzenie gry. Sygnał pisze mechanik – brakujący zamawiasz w `docs/KOLEJKA.md`.
 
 ## 7. System designu – animacje
 
@@ -96,23 +82,23 @@ Link: https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K (rejestr `docs/grafika/D
 | Część systemu | Co | Kto |
 | --- | --- | --- |
 | Components | wszystko **statycznie** (klatka 0) | grafik |
-| grupa zasobów **Animations** (`project/assets/Animations/<folder>/`) | para na animację: GIF podglądu (tło `panel`, powiększony) + taśma PNG skala 1; README z jednym zdaniem na folder | **Ty** |
-| opisy animacji w sekcjach: **Maszyny** (`02-Pulapki.md` – plik ma starą nazwę, sekcja nazywa się „Maszyny”), **Pomocnicy** (`03-Pomocnicy.md`), **Koperty i karty** (`04-Koperty-i-karty.md`), **Ekrany · Perki w grze** (zębatki) | tabela i taśma klatek przy danej rzeczy | **Ty** – tylko części o ruchu; reszta sekcji należy do grafika |
+| grupa zasobów **Animations** (`project/assets/Animations/<folder>/`) | para na animację: GIF podglądu (tło `panel`) + taśma PNG; README z jednym zdaniem na folder | **Ty** |
+| opisy animacji w sekcjach: **Maszyny** (`02-Pulapki.md`), **Pomocnicy** (`03-Pomocnicy.md`), **Koperty i karty** (`04-Koperty-i-karty.md`), **Ekrany · Perki w grze** (zębatki) | tabela i taśma klatek przy danej rzeczy | **Ty** – tylko części o ruchu |
 
-Osobnej sekcji `Animacje.md` obecnie nie ma (stan 31.10). Animacji nigdy nie dodajesz jako komponentu i nie zmieniasz komponentów, `bundle.js`, `index.d.ts` ani ekranów. Ruchomy podgląd komponentu → prośba do grafika.
+Animacji nigdy nie dodajesz jako komponentu i nie zmieniasz komponentów, `bundle.js`, `index.d.ts` ani ekranów. Mechanika nie trafia do systemu.
 
 ### Synchronizacja – po każdej nowej lub zmienionej animacji, w tej samej sesji
 
-1. `python3 tools/art/ds_sync.py status --scope anim`.
-2. `python3 tools/art/anim_ds.py files art/anim/<rzecz>/<id>.json …` → `art/previews/<id>_ds.gif` + taśma `assets/anim/<rzecz>/<id>.png`. **Obejrzyj** `art/previews/<id>_ds_strip.png`.
-3. Odczyt plików jednym wywołaniem (`paths`): `project/design-system.json`, sekcja, której dotyczy zmiana, `project/assets/Animations/README.md`; kopia sekcji do scratchpadu `<dir>/project/<sekcja>.md`. **Przed publikacją jeden odczyt całego artefaktu (`action: "read"` tylko z `url`, bez `path`/`paths`)** – bez niego publikacja zostanie odrzucona.
-4. `anim_ds.py apply <dir>/project/<sekcja>.md <json>… --part "<nagłówek rzeczy>"` (np. `02-Pulapki.md --part "Wyrok"`, `03-Pomocnicy.md --part "Kat"`) – podmienia istniejący wpis animacji w całym pliku albo dopisuje go na końcu części, której nagłówek `##`/`###` zawiera ten tekst (brak nagłówka → błąd, nic nie zapisuje). Bez `--part` – część „## … `<rzecz>/`” albo nowa przed „## Dodawanie animacji”/na końcu pliku. Ostrzeżenie o rozmiarze (> 180 KB) → przenieś część do nowej sekcji `<sekcja>-<rzecz>.md` z jednym zdaniem odsyłającym.
-5. Zasoby: `Artifact` `publish` z `url`, `asset: true`, `file_paths` (GIF + PNG). W indeksie `assetGroups.Animations.files` dopisz/podmień rekordy `<folder>/<id>.gif` i `<folder>/<id>.png` (`name` = klucz, `blob` = id z wyniku, `size`, `type`) i klucze parami w `order`. Nowy folder → jedno zdanie w README grupy. Starych blobów nie usuwasz.
-6. Jedna publikacja: `root` = `<dir>`, `files` = zmienione sekcje (+ README), `file_path` = indeks odczytany ponownie tuż przed publikacją, zmienione tylko rekordy Animations i `lastChange` = `{"by": "Barti", "at": <teraz>, "via": "Claude Code · animator", "note": "…"}`.
-7. `python3 tools/art/ds_sync.py snapshot --scope anim --note "<co>"` i aktualizacja `docs/grafika/05_animacje.md` przez prośbę do grafika (plik jego) – nowe liczby klatek/fps.
+1. `python3 tools/art/ds_sync.py status --scope anim` (zakres: `art/anim_v3/`, `assets/anim/`).
+2. `anim_ds.py files <rzecz>:<anim> …` → **obejrzyj** `art/previews/<id>_ds_strip.png`.
+3. Odczyt plików jednym wywołaniem (`paths`): `project/design-system.json`, sekcja, `project/assets/Animations/README.md`; kopia sekcji do scratchpadu. **Przed publikacją jeden odczyt całego artefaktu (`action: "read"` tylko z `url`).**
+4. `anim_ds.py apply <dir>/project/<sekcja>.md <rzecz>:<anim>… --part "<nagłówek rzeczy>"` – podmienia wpis albo dopisuje na końcu części; > 180 KB → przenieś część do `<sekcja>-<rzecz>.md` z jednym zdaniem odsyłającym.
+5. Zasoby: `Artifact` `publish` z `url`, `asset: true`, `file_paths` (GIF + PNG); w indeksie `assetGroups.Animations.files` rekordy `<folder>/<id>.gif` i `.png` (`name`, `blob`, `size`, `type`) parami w `order`. Starych blobów nie usuwasz.
+6. Jedna publikacja: `root` = `<dir>`, `files` = zmienione sekcje (+ README), `file_path` = indeks odczytany tuż przed publikacją, `lastChange` = `{"by": "Barti", "at": <teraz>, "via": "Claude Code · animator", "note": "…"}`.
+7. `python3 tools/art/ds_sync.py snapshot --scope anim --note "<co>"`; nowe liczby klatek/fps w `05_animacje.md` – prośba do grafika.
 
-Odrzucenie, bo ktoś zapisał w międzyczasie → ponowny odczyt, ponowne `apply` na świeżej kopii, jedna publikacja; drugie odrzucenie → zgłoś autorowi. Bez prośby autora niczego nie usuwasz.
+Odrzucenie publikacji → ponowny odczyt, `apply` na świeżej kopii, jedna publikacja; drugie odrzucenie → autor. Bez prośby autora niczego nie usuwasz.
 
 ## 8. Raport
 
-Tabela: animacja, kadr, klatki, fps, pętla, `hit_frame`, warianty krwi, pliki. Pod tabelą: ścieżki podglądów (`art/previews/…_sheet.png`, `.gif`), wpisy w `data/assets.json`, zmiany w systemie designu (zasoby `Animations/<folder>/`, wpisy w sekcjach), prośby do kolejki (sygnał dla mechanika, sprite dla grafika, zmiany narzędzi dla Reżysera), pytania o styl ruchu do autora.
+Tabela: animacja, kadr, klatki, fps, pętla, `hit_frame`, warianty krwi, pliki. Pod tabelą: podglądy (`art/previews/…_sheet.png`, `.gif`), wynik `check`, wpisy manifestu, zmiany w systemie designu, prośby do kolejki (sygnał – mechanik, klatki/sprite – grafik, narzędzia – Reżyser), pytania o ruch do autora.

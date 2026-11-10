@@ -9,6 +9,19 @@ const ART_AT := Vector2(12, 36)  # okno ilustracji ramki 6,18 ×2
 const ART := Vector2(216, 144)
 const ART_PX := Vector2i(108, 72)
 const ENVELOPES: Array[StringName] = [&"grey", &"red", &"ash", &"black"]  # sklep (Drobny Druk tylko od demona)
+const ENV_SMALL := Vector2(68, 48)  # ikona Koperty (EnvelopeRow, FINE PRINT) – stara 34×24 ×2 / v3 68×48 ×1
+const ENV_LG := Vector2(198, 138)  # Koperta na stole – stara 66×46 ×3 / v3 132×92 (×1,5, filtr liniowy)
+const CHIP := Vector2(32, 32)  # żeton EffectChip – stary 16×16 ×2 / v3 64×64 (z 128, Lanczos)
+
+
+## Grafika Kopert i kart w STAŁYM rozmiarze ekranu `screen` (px 1920×1080), niezależnie od rozdzielczości pliku
+## (pixel art ×2/×3 czy ilustracja v3); filtr z manifestu (UiAssets).
+static func fit(r: TextureRect, id: StringName, screen: Vector2) -> void:
+	UiAssets.fit(r, id, screen, false)
+
+
+static func sprite(id: StringName, screen: Vector2) -> TextureRect:
+	return UiAssets.boxed(id, screen, false)
 
 
 ## Tłumaczenie z rezerwą: brak klucza → `fallback` (nie pokazujemy surowego klucza).
@@ -133,6 +146,16 @@ static func row_line(mode: String, n: int) -> String:
 		"blind":
 			return TranslationServer.translate("UI_ENV_ROW_ONE")
 	return TranslationServer.translate("UI_ENV_ROW_CARDS_FMT").format({"n": n})
+
+
+## Nazwa rzadkości 1–7 (`UI_RARITY_<n>` – D179, podpis pod odkrytą kartą i legenda; nazwy ROBOCZE).
+static func rarity_name(r: int) -> String:
+	return tr_or("UI_RARITY_%d" % clampi(r, 1, 7), str(r))
+
+
+## Podpis rzadkości odkrytej karty: `3 RARE` (liczba + nazwa).
+static func rarity_caption(r: int) -> String:
+	return TranslationServer.translate("UI_RARITY_CAPTION_FMT").format({"n": clampi(r, 1, 7), "name": rarity_name(r)})
 
 
 static func mmss(s: float) -> String:

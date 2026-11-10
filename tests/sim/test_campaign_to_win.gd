@@ -3,6 +3,8 @@ extends GutTest
 # dochodzi do Sceny Demona i drugiego Progu (wygrana) w jednym zyciu; Krag II odblokowany i automatycznie w nastepnym;
 # determinizm (ten sam seed -> identyczny JSONL). Kajdany z fixture (format data/shackles/).
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 const LATE := "res://sim/profile_meta/konto-pozne.json"
@@ -70,11 +72,11 @@ func test_late_account_reaches_scene_and_wins() -> void:
 
 func test_determinism_m9() -> void:
 	_late()
-	_life(9, "user://m9_a.jsonl", 120.0)
+	_life(9, TMP.path("m9_a.jsonl"), 120.0)
 	_late()
-	_life(9, "user://m9_b.jsonl", 120.0)
-	var a := FileAccess.get_file_as_string("user://m9_a.jsonl")
-	var b := FileAccess.get_file_as_string("user://m9_b.jsonl")
+	_life(9, TMP.path("m9_b.jsonl"), 120.0)
+	var a := FileAccess.get_file_as_string(TMP.path("m9_a.jsonl"))
+	var b := FileAccess.get_file_as_string(TMP.path("m9_b.jsonl"))
 	var ia := a.find("\"e\":\"life_started\"")
 	var ib := b.find("\"e\":\"life_started\"")
 	a = a.substr(a.rfind("\n", ia) + 1)

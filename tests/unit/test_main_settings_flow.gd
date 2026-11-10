@@ -3,6 +3,8 @@ extends GutTest
 # intro_seen) ustawione na true. Ustawienia tekstowe / liczbowe (blood_mode "reduced", locale, window_size,
 # glosnosci) nie moga rzucac bledu bool("reduced") ani ruszac przeplywu.
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const MainScript := preload("res://scripts/main/main.gd")
 
@@ -13,7 +15,7 @@ var _old_persist: bool
 func before_each() -> void:
 	_old_path = Settings.path
 	_old_persist = Settings.persist
-	Settings.path = "user://test_settings_flow.cfg"
+	Settings.path = TMP.path("test_settings_flow.cfg")
 	Settings.persist = false
 	Settings.reset()
 

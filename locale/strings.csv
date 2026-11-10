@@ -386,7 +386,7 @@ TUT_FIRST_COUNTER,Everything has a price. Mine are honest.,Wszystko ma cenę. Mo
 TUT_FIRST_BACKROOM,"The back rooms. Time doesn't stop here, so don't dawdle.","Zaplecze. Czas tu nie staje, więc nie zwlekaj."
 TUT_FIRST_CRYSTAL,Put it in a machine. It'll know what to do.,"Włóż go do Maszyny. Będzie wiedział, co robić."
 TUT_FIRST_KEY,A key. It opens a door back there – or makes room for one more machine. Your choice.,Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.
-TUT_FIRST_WORKSHOP,"The workshop. Every machine you build and every schematic you buy from now on costs less sand.","Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku."
+TUT_FIRST_WORKSHOP,The workshop. Every machine you build and every schematic you buy from now on costs less sand.,"Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku."
 TUT_FIRST_CHAPEL,The chapel. Give a piece of yourself for time. The piece doesn't grow back.,Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.
 TUT_FIRST_SACRIFICE,That won't grow back.,To nie odrośnie.
 TUT_FIRST_RESTOCK,Fresh stones on the counter. Take your pick.,Świeże kamienie na ladzie. Wybieraj.
@@ -799,7 +799,7 @@ UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
 UI_MARKED_YEARS_FMT,MARKED · KILL: +{kill} YEARS · SPARE: +{spare} YEARS,NAZNACZONY · ZABÓJSTWO: +{kill} LAT · OCALENIE: +{spare} LAT
 UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT W PRÓBIE
 UI_ROSARY_TITLE,THE ROSARY · FREE HELPER,RÓŻANIEC · DARMOWY POMOCNIK
-UI_ROSARY_HELP,"Pick a Choir singer and a trade. They leave the Choir and work for free.","Wybierz śpiewaka z Chóru i fach. Odejdzie z Chóru i będzie pracować za darmo."
+UI_ROSARY_HELP,Pick a Choir singer and a trade. They leave the Choir and work for free.,Wybierz śpiewaka z Chóru i fach. Odejdzie z Chóru i będzie pracować za darmo.
 UI_SCHEM_BURN,THE SCHEMATICS BURN,SCHEMATY PŁONĄ
 UI_ENV_TEAR,TEAR IT OPEN,ROZERWIJ
 UI_ENV_TEAR_HINT,CLICK TO TEAR IT OPEN,"KLIKNIJ, BY ROZERWAĆ"
@@ -862,6 +862,7 @@ UI_MACHINE_STALLED_FMT,STALLED {t},STOI {t}
 UI_MACHINE_DOOMED,DOOMED,DO ROZBIÓRKI
 UI_SUMMONED_FMT,SUMMONED · {w},PRZYZWANY · {w}
 ACTION_BUY_ENVELOPE,BUY,KUP
+ACTION_TEAR_ENVELOPE,TEAR IT OPEN,ROZERWIJ
 ACTION_REVEAL_CARD,REVEAL,ODSŁOŃ
 ACTION_REVEAL_ALL,REVEAL ALL,ODSŁOŃ WSZYSTKIE
 ACTION_PICK_CARD,PICK,WYBIERZ
@@ -1087,7 +1088,7 @@ CARD_SEIZED_GEARS_DESC,All Machines stop for {s}.,Wszystkie Maszyny stoją {s}.
 CARD_BLED_DRY_NAME,BLED DRY,WYKRWAWIENIE
 CARD_BLED_DRY_DESC,Machines give {pct}% less Blood and Souls for {s}.,Maszyny dają {pct}% mniej Krwi i Dusz przez {s}.
 UI_YEARS_THRESHOLD_FMT,YEARS {n} / {max},LATA {n} / {max}
-UI_YEARS_STAGE_TIP_FMT,"{pct}% · {n} YEARS · {count} SHACKLES","{pct}% · {n} LAT · KAJDANY: {count}"
+UI_YEARS_STAGE_TIP_FMT,{pct}% · {n} YEARS · {count} SHACKLES,{pct}% · {n} LAT · KAJDANY: {count}
 UI_UNREST_CALM,CALM,SPOKÓJ
 UI_UNREST_WATCHFUL,WATCHFUL,CZUJNOŚĆ
 UI_UNREST_UNEASY,UNEASY,NIEPOKÓJ
@@ -1127,7 +1128,7 @@ UI_END_STAT_YEARS,YEARS GATHERED,ZEBRANE LATA
 UI_END_STAT_SHACKLES,SHACKLES WORN,NOSZONE KAJDANY
 UI_END_STAT_LIFE,LIFE,ŻYCIE
 UI_END_CREDITS,CREDITS,NAPISY
-UI_END_CREDITS_LINES,"BORROWED TIME · MADE IN GODOT 4\nFONTS · SILKSCREEN · PIXELIFY SANS (OFL)\nTHE DEMON · STILL WAITING","BORROWED TIME · ZROBIONE W GODOT 4\nFONTY · SILKSCREEN · PIXELIFY SANS (OFL)\nDEMON · WCIĄŻ CZEKA"
+UI_END_CREDITS_LINES,BORROWED TIME · MADE IN GODOT 4\nFONTS · SILKSCREEN · PIXELIFY SANS (OFL)\nTHE DEMON · STILL WAITING,BORROWED TIME · ZROBIONE W GODOT 4\nFONTY · SILKSCREEN · PIXELIFY SANS (OFL)\nDEMON · WCIĄŻ CZEKA
 UI_CONTINUE_CAPS,CONTINUE,DALEJ
 UI_ARMED,ARMED,UZBROJONA
 UI_LAST_CHANCE_BUY_FMT,{n} YEARS · ONCE A LIFE,{n} LAT · RAZ NA ŻYCIE
@@ -1208,7 +1209,7 @@ SHACKLE_DEAF_SINNERS_DESC,No Trial survives with a chance above {v}%.,Żadna Pr�
 SHACKLE_DEMON_FOLDS_NAME,THE DEMON FOLDS,DEMON NIE GRA
 SHACKLE_DEMON_FOLDS_DESC,"No more Envelopes, Fine Print included.","Koniec Kopert, Drobnego Druku też."
 SHACKLE_MUTINY_NAME,MUTINY,BUNT
-SHACKLE_MUTINY_DESC,"Helpers revolt: every {s} each Executioner takes {k} Blood and each Confessor {c} of sand.","Pomocnicy się buntują: co {s} każdy Kat bierze {k} Krwi, a każdy Spowiednik {c} piasku."
+SHACKLE_MUTINY_DESC,Helpers revolt: every {s} each Executioner takes {k} Blood and each Confessor {c} of sand.,"Pomocnicy się buntują: co {s} każdy Kat bierze {k} Krwi, a każdy Spowiednik {c} piasku."
 SHACKLE_DRY_WELL_NAME,DRY WELL,SUCHA STUDNIA
 SHACKLE_DRY_WELL_DESC,No new Marked appear; years already flowing keep coming.,Nowi Naznaczeni się nie pojawiają; trwające raty lat biegną dalej.
 SHACKLE_SAY_1,Already this far? Let me slow you down. Pick a chain.,Już tak daleko? Muszę cię spowolnić. Wybierz łańcuch.
@@ -1414,13 +1415,13 @@ CHAR_CLOCKMAKER_NAME,THE CLOCKMAKER,ZEGARMISTRZ
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
 CHAR_CLOCKMAKER_BOON,Every life starts with an Executioner at the Key Chest.,Każde życie zaczyna się z Katem przy Skrzyni Kluczy.
-CHAR_CLOCKMAKER_BANE,"Your Executioner's upkeep is {mult}: {blood} Blood every {every}.","Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}."
+CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Blood every {every}.,Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}.
 CHAR_CLOCKMAKER_LOCKED_HINT,Someone who wins back many years in a single life – or dies many times over.,"Ktoś, kto w jednym życiu odzyska wiele lat – albo umrze wiele razy."
 GOAL_LIVES_FMT,AFTER LIVES {current} / {target},PO ŻYCIACH {current} / {target}
 GOAL_RECRUITED_FMT,RECRUIT SURVIVORS {current} / {target},ZWERBUJ OCALONYCH {current} / {target}
 GOAL_SURVIVE_FMT,SURVIVE {target} · {current} / {target},PRZETRWAJ {target} · {current} / {target}
 GOAL_YEARS_FMT,REGAIN {target} YEARS · {current} / {target},ODZYSKAJ {target} LAT · {current} / {target}
-TUT_FIRST_CHARACTER_SELECT,Oh. You've made friends. Pick one. They all end the same.,"Och. Masz przyjaciół. Wybierz jednego. Wszyscy kończą tak samo."
+TUT_FIRST_CHARACTER_SELECT,Oh. You've made friends. Pick one. They all end the same.,Och. Masz przyjaciół. Wybierz jednego. Wszyscy kończą tak samo.
 TUT_PACT_CHOICE_FIRST,"The fifth circle, and you still think you can bargain. Pick one promise. Only one holds.","Piąty Krąg, a ty wciąż myślisz, że możesz się targować. Wybierz jedną obietnicę. Tylko jedna się trzyma."
 PACT_SAY_PACT_OF_HOURS,"Time, cheaper. Every life starts a little shorter. Fair, no?","Czas, taniej. Każde życie zaczyna się trochę krócej. Uczciwie, prawda?"
 PACT_SAY_PACT_OF_FLESH,Every body pays twice. And your sand runs faster. You won't notice. At first.,Każde ciało płaci dwa razy. A twój piasek sypie się szybciej. Nie zauważysz. Na początku.
@@ -1488,7 +1489,7 @@ ACTION_CONTINUE_RUN,CONTINUE,KONTYNUUJ
 ACTION_SELECT_CIRCLE,CIRCLE,KRĄG
 ACTION_SKIP_TUTORIAL,TUTORIAL OFF,SAMOUCZEK WYŁ.
 ACTION_RESET_TUTORIAL,RESET TUTORIAL,RESETUJ SAMOUCZEK
-DEMON_RESUME,"Back already? The sand waited. I didn't.","Już wracasz? Piasek czekał. Ja nie."
+DEMON_RESUME,Back already? The sand waited. I didn't.,Już wracasz? Piasek czekał. Ja nie.
 WHY_NO_RUN,NO SAVED LIFE,BRAK ZAPISANEGO ŻYCIA
 WHY_RUN_IN_PROGRESS,LIFE IN PROGRESS,ŻYCIE W TOKU
 WHY_DECISION_OPEN,FINISH THE DECISION FIRST,NAJPIERW DOKOŃCZ DECYZJĘ
@@ -1566,3 +1567,202 @@ UI_CREDITS_TITLE,CREDITS,TWÓRCY
 UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jeszcze powstaje.
 UI_CREDITS_FONTS,FONTS,FONTY
 UI_KEY_CONFIRM,Confirm,Potwierdź
+HUD_J4_CAT_BUILD,BUILD,BUDOWA
+HUD_J4_CAT_SCHEMATICS,SCHEMATICS,SCHEMATY
+HUD_J4_CAT_PERK_TREE,PERK TREE,DRZEWO BLIZN
+HUD_J4_FREE_FMT,{n} FREE,WOLNE {n}
+HUD_J4_NEW_FMT,NEW · {name},NOWY · {name}
+HUD_J4_BOUGHT_FMT,{n}/{max} OWNED,{n}/{max} MASZ
+HUD_J4_TALK_FMT,TALK {t},ROZMOWA {t}
+HUD_J4_ASSIGN,ASSIGN,PRZYDZIEL
+HUD_J4_HIRED_FMT,HIRED {n}/{max},NAJĘCI {n}/{max}
+HUD_J4_OFFER_FMT,OFFER {t},OFERTA {t}
+HUD_J4_SIGN_FMT,SIGN {t},PODPIS {t}
+HUD_J4_SALE_FMT,{n} ON SALE,{n} W SKLEPIE
+HUD_J4_SCARS_FMT,{n} SCARS,BLIZNY {n}
+HUD_J4_TREE_BETWEEN,The Scar Tree opens between lives.,Drzewo Blizn otwiera się między życiami.
+HUD_J4_FAM_VERDICT_SUB,KILLS > BLOOD,ZABÓJSTWA > KREW
+HUD_J4_FAM_PENANCE_SUB,SPARE > SOULS,OCALENIE > DUSZE
+HUD_J4_FAM_VERDICT_DESC,Death pays Blood.,Śmierć płaci Krwią.
+HUD_J4_FAM_TRIAL_DESC,Walk out or bleed.,Wyjdź albo krwaw.
+HUD_J4_FAM_PENANCE_DESC,Mercy pays Souls.,Litość płaci Duszami.
+UI_J4_HAND_FAN_FMT,HAND {n},RĘKA {n}
+UI_J4_HAND_TITLE,YOUR HAND,TWOJA RĘKA
+UI_J4_HAND_SUB_FMT,{n} / {m} · PICK ONE TO PLAY · TIME KEEPS RUNNING,{n} / {m} · WYBIERZ JEDNĄ · CZAS PŁYNIE
+UI_J4_HAND_PLAY,PLAY,ZAGRAJ
+UI_J4_HAND_NONE,NO CARDS · ENVELOPES FILL YOUR HAND,BRAK KART · RĘKĘ NAPEŁNIAJĄ KOPERTY
+UI_J4_HAND_CLOSE,CLOSE THE HAND,ZAMKNIJ RĘKĘ
+HUD_J4_SPEECH_HINT,CLICK HIM · COUNTER,KLIKNIJ GO · LADA
+HUD_J4_DEMON_TIP,THE DEMON'S COUNTER,LADA DEMONA
+UI_J4_BACKROOM,BACKROOM,ZAPLECZE
+UI_J4_BACKROOM_FMT,BACKROOM {n},ZAPLECZE {n}
+UI_J4_LEVEL2,LEVEL 2,POZIOM 2
+UI_J4_LEVEL2_YEAR,YEAR 20,ROK 20
+UI_J4_LEVEL2_TIP,LEVEL 2 · COMING LATER,POZIOM 2 · WKRÓTCE
+HUD_J4_PAUSED,PAUSED,PAUZA
+HUD_J4_UPKEEP_FMT,UPKEEP {t},UTRZYMANIE {t}
+HUD_J4_HELPERS_FMT,HIRED {n},NAJĘCI {n}
+HUD_J4_FINE_PRINT_FMT,DEAL {t},UMOWA {t}
+HUD_J4_ENV_FMT,{name} · NO. {n},{name} · NR {n}
+UI_SCHEM_SCHEMATIC,SCHEMATIC,SCHEMAT
+UI_SCHEM_BUILDS_ARROW,BUILDS >,BUDUJE >
+SCHEM_GOAL_FULL_FMT,Kill or spare {max} victims in {family} machines,Zabij lub ocal {max} ofiar w Maszynach: {family}
+UI_OFFER_SUB_V3,PICK ONE · TIER II IS YOURS AT ONCE · TIER III SKIPS THE GOAL. YOU PAY LATER,WEŹ JEDEN · POZIOM II OD RAZU TWÓJ · POZIOM III BEZ CELU. PŁACISZ PÓŹNIEJ
+UI_OFFER_LEFT,OFFER LEFT,OFERTA
+UI_OFFER_TAKE,CLICK TO TAKE,KLIKNIJ I WEŹ
+UI_OFFER_BURN,OR LET IT BURN WHEN THE SAND RUNS OUT,ALBO NIECH SPŁONIE Z KOŃCEM PIASKU
+UI_OFFER_PAY_LATER_FMT,PAY LATER · {sand},PŁACISZ PÓŹNIEJ · {sand}
+UI_OFFER_FREE_V3,FREE,ZA DARMO
+UI_OFFER_YOURS_NOW,YOURS NOW,OD RAZU TWÓJ
+UI_RARITY_1,COMMON,POSPOLITA
+UI_RARITY_2,UNCOMMON,NIEPOSPOLITA
+UI_RARITY_3,RARE,RZADKA
+UI_RARITY_4,EPIC,EPICKA
+UI_RARITY_5,MYTHIC,MITYCZNA
+UI_RARITY_6,INFERNAL,PIEKIELNA
+UI_RARITY_7,DEMONIC,DEMONICZNA
+UI_RARITY_CAPTION_FMT,{n} {name},{n} {name}
+UI_RARITY_LEGEND,RARITY,RZADKOŚĆ
+UI_RARITY_LEGEND_BAD,BAD · CRACKED FRAME,ZŁA · PĘKNIĘTA RAMKA
+UI_RARITY_LEGEND_HIDDEN,HIDDEN UNTIL A CARD TURNS,UKRYTA DO ODWRÓCENIA KARTY
+UI_ENV_CLICK_TEAR,CLICK TO TEAR IT OPEN,"KLIKNIJ, BY ROZERWAĆ"
+UI_ENV_INSIDE_FMT,{n} CARDS INSIDE · FACE DOWN,KART W ŚRODKU: {n} · ZAKRYTE
+UI_ENV_INSIDE_ONE,1 CARD INSIDE · FACE DOWN,1 KARTA W ŚRODKU · ZAKRYTA
+UI_ENV_LEFT_NAME_FMT,{name} ENVELOPE,KOPERTA {name}
+UI_ENV_LEFT_CLOSED_FMT,INSIDE · {n} CARDS FACE DOWN,W ŚRODKU · ZAKRYTE KARTY: {n}
+UI_ENV_LEFT_CLOSED_ONE,INSIDE · 1 CARD FACE DOWN,W ŚRODKU · 1 ZAKRYTA KARTA
+UI_ENV_LEFT_TORN_FMT,TORN OPEN · {n} CARDS OUT,ROZERWANA · WYJĘTE KARTY: {n}
+UI_ENV_LEFT_TORN_ONE,TORN OPEN · 1 CARD OUT,ROZERWANA · 1 KARTA WYJĘTA
+UI_ENV_LEFT_PICK_FMT,TORN OPEN · PICK 1 OF {n},ROZERWANA · WYBIERZ 1 Z {n}
+UI_ENV_LEFT_HAND,TAKEN · HAND IS FULL,WZIĘTA · RĘKA PEŁNA
+UI_ENV_SLOTS_FMT,{used}/{total} SLOTS,GNIAZDA {used}/{total}
+UI_ENV_PAUSED_FMT,PAUSED {time},STOI {time}
+UI_ENV_BACK_LOCKED,TAKE THE CARDS FIRST,NAJPIERW WEŹ KARTY
+UI_ENV_KEY_SPACE,SPACE,SPACJA
+UI_ENV_KEY_R,R,R
+UI_ENV_KEY_ESC,ESC,ESC
+UI_ENV_KEY_REROLL,REROLL,LOSUJ PONOWNIE
+UI_ENV_KEY_MENU,MENU,MENU
+UI_UNLOCKED_LOCKED_FMT,{n} OF {max} UNLOCKED · {l} LOCKED,ODBLOKOWANE {n} Z {max} · ZABLOKOWANE {l}
+UI_YEARS_OF_FMT,{n} / {max},{n} / {max}
+UI_ROSTER,ROSTER,POSTACIE
+UI_ROSTER_UNLOCKED_FMT,{n} / {max} UNLOCKED,{n} / {max} ODBLOKOWANE
+UI_ROSTER_HINT,Locked ones stay hidden until you meet their condition.,"Zablokowane pozostają ukryte, dopóki nie spełnisz warunku."
+UI_THE_PREFIX,THE ,THE 
+UI_CONDITION_MET,CONDITION MET,WARUNEK SPEŁNIONY
+UI_GOAL_LIVES_SHORT,PLAY {target} LIVES,ROZEGRAJ {target} ŻYĆ
+UI_GOAL_RECRUITED_SHORT,RECRUIT {target} SURVIVORS,ZWERBUJ {target} OCALONYCH
+UI_GOAL_SURVIVE_SHORT,SURVIVE {target},PRZETRWAJ {target}
+UI_GOAL_YEARS_SHORT,REGAIN {target} YEARS,ODZYSKAJ {target} LAT
+UI_UNLOCKED_WORD,UNLOCKED,ODBLOKOWANE
+UI_PACT_N_FMT,PACT {n} / {max},PAKT {n} / {max}
+UI_PACTS_CARVED,PACTS CARVED,WYRYTE PAKTY
+UI_SOURCES_FMT,{n} SOURCES,ŹRÓDŁA: {n}
+UI_DEMON_COUNTER,THE DEMON · COUNTER,DEMON · LADA
+UI_SPEECH_TYPING,TYPING,PISZE
+UI_SHACKLE_PICK_HEAD,CHOOSE YOUR SHACKLES,WYBIERZ KAJDANY
+UI_SHACKLE_PICK_FLAVOR,The demon tightens the chain. Wear it until the circle ends.,Demon zaciska łańcuch. Noś go do końca Kręgu.
+UI_SCENE_LAST_SUB,LAST SHACKLES · WORN UNTIL THE CIRCLE ENDS,OSTATNIE KAJDANY · DO KOŃCA KRĘGU
+UI_END_CLOSED,THE CIRCLE IS CLOSED,KRĄG SIĘ ZAMKNĄŁ
+UI_END_CLOSED_SUB,Your years are spent. The demon collects.,Twoje lata się skończyły. Demon odbiera dług.
+UI_END_META_FMT,YEARS {n} / {max} · CIRCLE {c} PAID,LATA {n} / {max} · KRĄG {c} SPŁACONY
+UI_END_TO_SCAR_TREE,TO THE SCAR TREE,DO DRZEWA BLIZN
+UI_END_NEXT_CIRCLE_FMT,CIRCLE {n} ›,KRĄG {n} ›
+UI_END_DESCEND,CONTINUE · DESCEND,DALEJ · W DÓŁ
+UI_CIRCLE_SAY,"Deeper, then. The sand is heavier here.","Głębiej, więc. Piasek jest tu cięższy."
+UI_CIRCLE_STAGE_SHACKLE_FMT,{n} SHACKLE,{n} KAJDANY
+UI_CIRCLE_STAGE_SHACKLES_FMT,{n} SHACKLES,{n} KAJDANY
+UI_UNREST_LINE_1,He looks up.,Podnosi wzrok.
+UI_UNREST_LINE_2,He leans in.,Pochyla się.
+UI_UNREST_LINE_3,He bares the maw.,Obnaża paszczę.
+UI_UNREST_LINE_4,He stops waiting.,Przestaje czekać.
+UI_BUILD_CRUMB_FMT,CELLAR › BUILD A MACHINE › {fam},PIWNICA › ZBUDUJ MASZYNĘ › {fam}
+UI_BUILD_SUB,MACHINES ARE BUILT HERE,TU POWSTAJĄ MASZYNY
+UI_BUILD_SLOTS_FMT,{used}/{total} SLOTS,{used}/{total} GNIAZD
+UI_BUILD_SLOTS_WORD,SLOTS,GNIAZDA
+UI_BUILD_FAM_SUB_VERDICT,KILLS -> BLOOD,ZABIJA -> KREW
+UI_BUILD_FAM_SUB_TRIAL,GAMBLE,ZAKŁAD
+UI_BUILD_FAM_SUB_PENANCE,SPARE -> SOULS,OSZCZĘDZA -> DUSZE
+UI_BUILD_FAM_LINE_VERDICT,Death pays Blood.,Śmierć płaci Krwią.
+UI_BUILD_FAM_LINE_TRIAL,Walk out or bleed.,Wyjdź albo krwaw.
+UI_BUILD_FAM_LINE_PENANCE,Mercy pays Souls.,Litość płaci Duszami.
+UI_BUILD_FAM_STATS_FMT,{have}/{total} SCHEMATICS · {built} BUILT,{have}/{total} SCHEMATÓW · ZBUDOWANE {built}
+UI_BUILD_OWNED_FMT,OWNED ×{n},MASZ ×{n}
+UI_BUILD_NEEDS_SLOTS_FMT,NEEDS {n} SLOTS,POTRZEBA {n} GNIAZD
+UI_BUILD_SOCKETS_FMT,CRYSTAL SOCKETS · {n},GNIAZDA KRYSZTAŁU · {n}
+UI_BUILD_SOCKET_HINT,Set a crystal on the floor once it stands. Dismantling breaks it.,Kryształ osadzisz na posadzce po budowie. Rozbiórka go niszczy.
+UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
+UI_NO_SCHEMATIC_SHORT,LOCKED,ZAMKNIĘTE
+UI_SMITH_WHO,THE SMITH,KOWAL
+UI_SMITH_SAY_VERDICT,Give me iron and a reason. The maiden will close on her own.,Daj mi żelazo i powód. Dziewica zamknie się sama.
+UI_SMITH_SAY_TRIAL,The collar ticks whether they pray or not. I only oil it.,Obroża tyka czy się modlą czy nie. Ja ją tylko oliwię.
+UI_SMITH_SAY_PENANCE,Mercy is heavy work. Somebody has to build the chair.,Litość to ciężka robota. Ktoś musi zbić to krzesło.
+UI_SMITH_SAY_LOCKED,No drawing no hammer. Bring me the schematic first.,Bez rysunku nie ma młota. Najpierw przynieś schemat.
+UI_SMITH_SAY_NO_SLOTS,The floor is full. Tear something down or buy more room.,Posadzka pełna. Rozbierz coś albo kup miejsce.
+UI_SMITH_SAY_NO_SCRAP,I forge from scrap not from wishes. Bring more.,Kuję ze złomu nie z życzeń. Przynieś więcej.
+UI_SMITH_SAY_POOR,The demon wants his price before I lift a finger.,Demon chce swojej ceny zanim ruszę palcem.
+UI_MD_CYCLE,CYCLE,CYKL
+UI_MD_LAST_LOOT,LAST LOOT,OSTATNI ŁUP
+UI_MD_SOCKETS,CRYSTAL SOCKETS,GNIAZDA KRYSZTAŁU
+UI_MD_SOCKET_SET_FMT,{n} / {total} SET,OSADZONE {n} / {total}
+UI_MD_SOCKET_N,SOCKET 1,GNIAZDO 1
+UI_MD_SOCKET_EMPTY,SOCKET 1 · EMPTY,GNIAZDO 1 · PUSTE
+UI_MD_CHOOSE_CRYSTAL,CHOOSE A CRYSTAL,WYBIERZ KRYSZTAŁ
+UI_MD_SET,SET,OSADŹ
+UI_MD_NO_CRYSTALS,No crystals in the pouch.,Brak kryształów w sakwie.
+UI_MD_LOST_ON_DISMANTLE,SET CRYSTALS STAY · LOST ON DISMANTLE,OSADZONE ZOSTAJĄ · GINĄ PRZY ROZBIÓRCE
+UI_MD_SECONDS_FMT,{s} S,{s} S
+UI_MD_CYCLES,CYCLES,CYKLE
+UI_END_CONTINUE,CONTINUE,DALEJ
+UI_BR_THE_BACKROOM,THE BACKROOM,ZAPLECZE
+UI_BR_BACK_CELLAR,BACK TO THE CELLAR,WRÓĆ DO PIWNICY
+UI_BR_SLOTS,SLOTS,GNIAZDA
+UI_BR_CRUMB_FMT,BACKROOM › {room},ZAPLECZE › {room}
+UI_BR_HINT_MAP,CLICK A ROOM TO ENTER,KLIKNIJ POMIESZCZENIE
+UI_BR_HINT_CHOIR,"CLICK A GUEST, THEN A SEAT","KLIKNIJ GOŚCIA, POTEM MIEJSCE"
+UI_BR_HINT_ALEMBIC,"CLICK A GUEST, THEN POUR HIM IN","KLIKNIJ GOŚCIA, POTEM WLEJ GO"
+UI_BR_HINT_HOOKS,"CLICK A TROPHY, THEN A HOOK OR THE FIRE","KLIKNIJ TROFEUM, POTEM HAK ALBO OGIEŃ"
+UI_BR_HINT_CHAPEL,EACH PART ONCE PER LIFE,KAŻDA CZĘŚĆ RAZ NA ŻYCIE
+UI_BR_ROOM,ROOM,POMIESZCZENIE
+UI_BR_ENTER,ENTER,WEJDŹ
+UI_BR_DECIDE,DECIDE,DECYDUJ
+UI_BR_SPECIAL,! SPECIAL,! SZCZEGÓLNE
+UI_BR_HELPERS_FMT,HELPERS {n} / {max},POMOCNICY {n} / {max}
+UI_BR_TROPHIES_FMT,{n} / {max} TROPHIES,TROFEA {n} / {max}
+UI_BR_TRAY_DESC,What the dead leave behind waits here. Hang it or burn it in the Hooks.,"Tu czeka, co zostało po zmarłych. Powieś albo spal w Hakowni."
+UI_BR_KETTLE_FMT,KETTLE {n},KOCIOŁ {n}
+UI_BR_CHOIR_WHO,THE ORGANIST,ORGANISTA
+UI_BR_CHOIR_CAP,"He keeps them singing. When a voice cracks, he finds a new one.","Pilnuje, żeby śpiewali. Gdy głos pęknie, znajduje nowy."
+UI_BR_ALEMBIC_WHO,THE VEILED ONE,ZAWOALOWANY
+UI_BR_ALEMBIC_CAP,"He watches the kettles himself. What goes in is his; what comes out, he lends you.","Sam pilnuje kotłów. Co wchodzi, jest jego; co wychodzi, tylko ci pożycza."
+UI_BR_HOOKS_WHO,THE HOOKS & FURNACE,HAKOWNIA I PIEC
+UI_BR_HOOKS_CAP,"What the dead leave behind hangs here, or feeds the fire for a little more sand.","Co zostało po zmarłych, wisi tutaj albo karmi ogień za trochę piasku."
+UI_BR_CHAPEL_WHO,THE ALTAR,OŁTARZ
+UI_BR_CHAPEL_CAP,"Cut once, paid at once. The cleaver stays, the bill stays until you die.","Jedno cięcie, zapłata od ręki. Tasak zostaje, rachunek zostaje do śmierci."
+UI_BR_SINGING,SINGING,ŚPIEWA
+UI_BR_FREE_SEAT,FREE SEAT,WOLNE MIEJSCE
+UI_BR_DOOR,DOOR,DRZWI
+UI_BR_RARE_NOTE,RARE ONES NEVER JOIN BY THEMSELVES,RZADCY NIGDY NIE DOŁĄCZAJĄ SAMI
+UI_BR_CHOIR_HELP,"Click a singer to recruit him. Click someone at the threshold, then a free seat.","Kliknij śpiewającego, by go zwerbować. Kliknij kogoś na Progu, potem wolne miejsce."
+UI_BR_VOICES,VOICES,GŁOSY
+UI_BR_SOULS,SOULS,DUSZE
+UI_BR_HELPERS_RECRUITED,HELPERS RECRUITED,ZWERBOWANI POMOCNICY
+UI_BR_THR_SUB_FMT,"{n} WAITING · CLICK, THEN A KETTLE","CZEKA {n} · KLIKNIJ, POTEM KOCIOŁ"
+UI_BR_POUR,POUR HIM IN,WLEJ GO
+UI_BR_LEAVE,LEAVE,ZOSTAW
+UI_BR_LEFT_FMT,{t} LEFT,ZOSTAŁO {t}
+UI_BR_NTH_KETTLE_FMT,KETTLE {n},KOCIOŁ {n}
+UI_BR_UNLOCK,UNLOCK,ODBLOKUJ
+UI_BR_RACK,THE RACK,STOJAK
+UI_BR_RACK_SUB_FMT,HOOKS {n}/{h} · MAX {max},HAKI {n}/{h} · MAX {max}
+UI_BR_LIT,LIT,PALI SIĘ
+UI_BR_COLD,COLD,ZIMNY
+UI_BR_HUD_BADGE,HUD BADGE,ZNACZEK W HUD
+UI_BR_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
+UI_BR_FURNACE_SIGN_FMT,BURNS +{t},SPALA +{t}
+UI_DROP_TROPHY,DROP A TROPHY,WRZUĆ TROFEUM
+UI_BR_HOOKS_TITLE,THE HOOKS & FURNACE,HAKOWNIA I PIEC
+UI_MENU_CIRCLE_TITLE,CHOOSE YOUR CIRCLE,WYBIERZ KRĄG
+UI_MENU_CIRCLE_START,DESCEND,ZEJDŹ
+UI_MENU_CIRCLE_LOCKED,LOCKED,ZABLOKOWANY
+UI_MENU_CIRCLE_STAGES_FMT,SHACKLES AT {pcts}% OF THE THRESHOLD,KAJDANY PRZY {pcts}% PROGU

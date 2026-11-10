@@ -2,13 +2,17 @@
 
 > Każdy ekran: układ (strefy w px ekranu 1920×1080), stan, makieta w [`makiety_html/`](makiety_html/), zrzut w [`assets/Ekrany_zrzuty/`](assets/Ekrany_zrzuty/), komponenty, scena Godota i **uwagi o tym, co w makiecie jest nieaktualne względem `../DECYZJE.md`**. Stan: **HD v4 / v3** = gotowa makieta HD, **koncept** = układ HD do dopracowania, **do przeróbki** = render 640×360, **wycofany**.
 
-Wspólne dla wszystkich ekranów: 1920×1080, czarna rama 4 px `ink` (w alarmie `alarm`); pixel art świata ×3; Silkscreen 16/24/32/64, Pixelify 22; ekran zatrzymujący piasek ma `PausedBadge` u góry na środku; prawy panel 372 px (klepsydra, zasoby, listy) na ekranach gry; **demon nie stoi na stałe** – w Piwnicy tylko na dolnym pasku przy dialogu/ofercie; na Ladzie i ekranach Zaplecza ma stałe miejsce; ekrany postaci i Drzewo Blizn bez demona; Koniec życia – demon w karcie. Szanse i ceny zawsze liczbami. „Ogranicz ruch” zatrzymuje animacje.
+Wspólne dla wszystkich ekranów: 1920×1080, czarna rama 4 px `ink` (w alarmie `alarm`); **świat = ilustracje v3** (D175: filtr liniowy, rozmiar `size × display_scale` – `00_styl_i_zasady.md` §6), **UI pikselowe** w 17 tokenach; Silkscreen 16/24/32/64, Pixelify 22; ekran zatrzymujący piasek ma `PausedBadge` u góry na środku; prawy panel 372 px (klepsydra, zasoby, listy) na ekranach gry; **demon nie stoi na stałe** – w Piwnicy tylko na dolnym pasku przy dialogu/ofercie; na Ladzie i ekranach Zaplecza ma stałe miejsce; ekrany postaci i Drzewo Blizn bez demona; Koniec życia – demon w karcie. Szanse i ceny zawsze liczbami. „Ogranicz ruch” zatrzymuje animacje.
 
 Makiety `ScreenCellar / DemonCounter / Backroom / Choir / Alembic / Hooks / Chapel.html` to **jeden skrypt** (ok. 457 KB, zawiera wszystkie PNG Zaplecza jako base64) z różnym trybem startowym – z każdego klika się do pozostałych.
+
+> **v3 (09.11.2026, D175).** Na wszystkich ekranach w grze grafiki świata podmieniono na ilustracje v3; **układ (strefy, px, przepływ) bez zmian** – wartości niżej obowiązują. Wzorce v3 z systemu designu leżą w paczce `~/Downloads/borrowed-time-v3-game/assets/Screens/` (dalej `V3/`; opis w `V3/README.md`: `full/` – pełne ekrany v3, `cellar-j4/` i `flow/` – nowy układ Piwnicy J4 i przepływ, `shop/`, `machine-detail/`, `rendered/`, `rooms/`, `reframed/`). Zrzuty gry po podmianie: `~/Downloads/v3-zrzuty/` (przed podmianą: `v3-zrzuty/przed/`). **Propozycje układu v3** (Piwnica J4, Warsztat zamiast okna budowy, szczegół Maszyny, panel kategorii, wachlarz Ręki, oferta demona, przejścia) **czekają na decyzję autora** – nie są kanonem i nie wolno ich wdrażać bez decyzji w `DECYZJE.md`. Rozmiary px wpisane niżej jako „×3/×5” to dawny pixel art; rozmiar ekranowy v3 podano w nawiasie, gdy się zmienił.
 
 ---
 
 ## 1. Piwnica (ekran główny) — HD v4 (28.10.2026)
+
+> **v3 (09.11):** grafiki podmienione (`cellar_wall`, `cellar_floor`, `cellar_chute`, ofiary, Maszyny, pomocnicy, plamy – G5), układ v4 bez zmian; zrzut gry `v3-zrzuty/00_piwnica/full.png`, wzorzec `V3/full/cellar.webp` (Piwnica przed J4). Propozycje układu v3 (Piwnica J4: `V3/cellar-j4/*.webp`, `V3/flow/01…15`) – czekają na decyzję autora.
 
 ![Piwnica v4](assets/Ekrany_zrzuty/piwnica_hd_1920_1080_v4_zsyp_i_demon_na_dolnym_pasku.webp)
 
@@ -19,7 +23,7 @@ Makieta: `makiety_html/ScreenCellar.html` (system v121). Scena: `scenes/cellar/c
 | Rama | (12, 12) 1512×1056: 4 px `ink`, blik `ash-light` 4 u góry, pas `void-2` 4 u dołu, cień 6; rury 10 px `flesh-dark` na **4 bokach** (dolna i prawa w większości pod polem), złączki 22×22 w rogach i w połowie wysokości, żarówki 18×18 `bone` z `bulb-glow` co 120 (góra, dół) / 125 px (boki) | w alarmie rama i żarówki `alarm`, żarówki migają 2 kl./s (`ogranicz ruch` – stale `alarm`) |
 | Tablica stanu | x 462…1082, y 16…92 (620×76), Silkscreen 32, `+` `blood` po bokach | `HUNGRY · BLOOD ×1.2` / `LAST GRAINS`; jedyne stałe „miejsce demona” |
 | Pole gry | x 72…1496, y 72…1040 (wewnątrz ramy, krawędź ink 4) | ściana + posadzka |
-| Ściana z Zsypem | górne **180 px** pola | cegły `panel`/`wall-seam` ×3, listwa i cień przy posadzce, zacieki `scab`; **Zsyp** na lewym końcu: żelazny okap z nitami, ciemny otwór, zjeżdżalnia z listew, blacha na posadzce ze śladem krwi; nad nim pasek fali `NEXT WAVE 0:06` (`flesh`), `FALLING +n` gdy fala spada; pełny Zsyp = nogi czekającej ofiary w rynnie |
+| Ściana z Zsypem | górne **180 px** pola | cegły `panel`/`wall-seam` (v3: ilustracja `cellar_wall` 1425×180), listwa i cień przy posadzce, zacieki `scab`; **Zsyp** na lewym końcu: żelazny okap z nitami, ciemny otwór, zjeżdżalnia z listew, blacha na posadzce ze śladem krwi; nad nim pasek fali `NEXT WAVE 0:06` (`flesh`), `FALLING +n` gdy fala spada; pełny Zsyp = nogi czekającej ofiary w rynnie |
 | Pierścienie | w ścianie, **4 na start, co 140 px** | pod każdym jedna ofiara 72×108; wolny: napis `FREE`; dalej puste mocowania z ceną następnego poziomu Tłumu `RING 40 / 80 / 160 / 320` (Krew; pierścień = poziom Tłumu, D28 – makieta poprawiona 31.10, Q-002) |
 | Ofiary | przy pierścieniach, nie chodzą | plakietka wyceny nad głową (Krew / Dusze); Niewinny ramka `bone`, Szczególny `flesh` + poświata, z karty `alarm` (`20 · WICKED`) |
 | Posadzka | od y ≈ 184 do dolnego paska − 80 | kafle 3/4, rynny z krwią; Maszyny 96×96 na siatce **kolumny co 160, rzędy co 180**, pierwszy rząd pod ofiarami, max 15; nad Maszyną: dymek `PULL!`, pasek cyklu `flesh`, łup z ikoną, `+1 TROPHY · CLOCK`; pomocnik obok; kryształ na Maszynie; plamy krwi; wolny pas ok. 80 px nad dolnym paskiem |
@@ -36,6 +40,8 @@ Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścien
 
 ## 2. Lada Demona — HD v3
 
+> **v3 (09.11):** grafiki podmienione (`bg_counter`, `counter_desk`, towary, `v3_demon_counter_centre` – G6), układ bez zmian; wzorzec `V3/full/counter.webp` (układ z kolumną HUD), `V3/rooms/room-counter.webp`; zrzut gry `v3-zrzuty/06_warsztat_lada_schematy/m5_counter.png`. Propozycje układu v3 (`V3/flow/07-demons-counter.webp`) – czekają na decyzję autora.
+
 ![Lada Demona](assets/Ekrany_zrzuty/lada_demona_hd_1920_1080_v3.webp)
 
 Makieta: `ScreenDemonCounter.html`. Scena: `scenes/screens/counter/counter_screen.tscn` (nakładka na pole gry Piwnicy, czas stoi) – **w grze od M4** (spec `ekrany/counter.md`). Otwiera zakładka `DEMON` (i klik w awatar, gdy jest); `BACK TO THE CELLAR` / Esc.
@@ -43,19 +49,21 @@ Makieta: `ScreenDemonCounter.html`. Scena: `scenes/screens/counter/counter_scree
 | Strefa | Treść |
 | --- | --- |
 | Pauza | `TIME PAUSED` u góry; w panelu `SAND · PAUSED`; tablica `THE DEMON'S COUNTER` |
-| Tło | `bg-counter.png` 472×320 ×3 = 1416×960 (cegły, kotara `blood`/`scab`) w polu gry |
-| Demon | na środku za ladą, 74×80 ×3 = 222×240, 4 klatki (`left/centre/right/pleased`); nad nim dymek `THE DEMON` |
-| Lada | `counter.png` 178×42 ×3 = 534×126, ręce 14×7 ×3, strzałka 7×5 ×3 nad wybranym towarem |
+| Tło | `bg-counter.png` 472×320 ×3 = 1416×960 (v3 `bg_counter` 1416×960 ×1; cegły, kotara) w polu gry |
+| Demon | na środku za ladą, 222×240 (v3 `v3_demon_counter_centre` 888×960 ×0,25; dawniej 74×80 ×3), 4 klatki (`left/centre/right/pleased`); nad nim dymek `THE DEMON` |
+| Lada | lada 534×126 (v3 `counter_desk` ×1; dawniej 178×42 ×3), ręce, strzałka 21×15 (v3 ×0,5) nad wybranym towarem |
 | Lewa ściana `PAID IN BLOOD` | Upust `BLOODLET` (fiolka), Furia `FURY` (kielich), `HIRE AN EXECUTIONER` 100 Krwi (×1,5), Danina `TRIBUTE`, Kwarc 75 |
 | Prawa ściana `PAID IN SOULS` | Okup `RANSOM`, Łaska `GRACE`, `HIRE A CONFESSOR` 100 Dusz (×1,5), Granat 150 |
 | Lada `PAID IN YEARS` | Pieczęć `SEAL` **5** (D24; makieta poprawiona 31.10, Q-002), `BREAK SHACKLES` 12, `LAST CHANCE` 12 – plakietki z ikoną postaci |
-| Towary | `item-*.png` ×5 (55–85 px) + plakietka z ceną i ikoną waluty pod każdym; brak środków: cena `alarm`, przycisk `void-2` |
+| Towary | towary 55–85 px (v3 `counter_item_*` ×0,25; dawniej `item-*.png` ×5) + plakietka z ceną i ikoną waluty pod każdym; brak środków: cena `alarm`, przycisk `void-2` |
 | Pod ladą | przycisk `BUY` z ceną po kliku; notka „Click anything around the demon…”, uwaga: Onyks i Opal tylko z Alembiku |
 | Prawy panel, zakładka DEMON | skrót cen (`BLOODLET +0:15 · 95`, `RANSOM −5% SAND · 100`, `SEAL 5 YEARS`), `BACK TO THE CELLAR` |
 
 Komponenty: `PausedBadge`, `DemonSpeech`, `Button`, `Tag`, `CrystalTile`, `ShopItem`, `HourglassHud`. Zgodne z Z6; ceny robocze. Dodać Daninę wg Z7. `WAGER YEARS` (Ruletka o lata) **nie wchodzi** – poza MVP (D9, `POZA_MVP.md` P2).
 
 ## 3. Zaplecze (mapa) — HD v3
+
+> **v3 (09.11):** grafiki podmienione (`map_floor`, `map_*` – G1), układ bez zmian; wzorzec `V3/backroom/backroom.webp` (panorama), `V3/full/backroom.webp`; zrzut gry `v3-zrzuty/01_zaplecze/backroom.png`. Propozycje układu v3 (`V3/flow/11-backroom.webp`) – czekają na decyzję autora.
 
 ![Zaplecze](assets/Ekrany_zrzuty/zaplecze_mapa_pomieszczen_hd_1920_1080_v3.webp)
 
@@ -65,8 +73,8 @@ Makieta: `ScreenBackroom.html`. Scena: `scenes/screens/backroom/backroom_screen.
 | --- | --- |
 | Posadzka | `map-floor.png` 1416×960 (w skali ekranu) w polu gry |
 | Próg `THE THRESHOLD` | lewy górny róg: rzadcy Ocaleni z plakietką w Duszach |
-| Taca `TRAY n / 4` | stół `map-tray.png` 48×48 ×3; Trofea ×3 |
-| Obiekty 144×144 | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · −15% SAND` – D14b + P-036: Warsztat nie produkuje, obniża piasek budowy Maszyn i schematów do końca życia; żeton `WORKSHOP −15% SAND`, liczba z `balance.json` (Q-116); bez licznika produkcji), `CHAPEL · LOCKED · KEY` (`map-chapel` → `map-chapel-open-0/1`), drzwi 36×60 ×3 na ścianie |
+| Taca `TRAY n / 4` | stół 144×144 (v3 `map_tray` 288×288 ×0,5; dawniej 48×48 ×3); Trofea v3 wg `display_scale` |
+| Obiekty 144×144 (v3 288×288 ×0,5) | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · −15% SAND` – D14b + P-036: Warsztat nie produkuje, obniża piasek budowy Maszyn i schematów do końca życia; żeton `WORKSHOP −15% SAND`, liczba z `balance.json` (Q-116); bez licznika produkcji), `CHAPEL · LOCKED · KEY` (`map-chapel` → `map-chapel-open-0/1`), drzwi 108×180 (v3 `map_door` 216×360 ×0,5; dawniej 36×60 ×3) na ścianie |
 | Licznik kluczy | `KEYS n` u góry; **klikalny** (D1): klik `KEYS n` albo kłódki → okno `KeyChoicePopup` (`Panel` 720×360 na środku pola): tytuł `USE A KEY · KEYS n`, 2–3 duże przyciski w rzędzie `OPEN · WORKSHOP` / `OPEN · CHAPEL` (tylko zamknięte) / `+1 SLOT`, pod nimi mniejszy `+1 YEAR` (`ButtonSecondary`) i `CANCEL`; wybrana opcja obrys `bone`; klucz zużywa się po potwierdzeniu; czas płynie |
 | Pasek przejść | dół: `◂ BACKROOM · THE CHOIR · THE ALEMBIC · HOOKS & FURNACE` |
 | Prawy panel ROOMS | `2 AT THE THRESHOLD · DECIDE`, `TRAY 4 / 4 · ! SPECIAL`, `CHOIR …`, `ALEMBIC …`, `HOOKS …`, `KEYS 1 · HELPERS 0 / 2`; czerwony wykrzyknik = czeka decyzja |
@@ -75,11 +83,13 @@ Komponenty: `RoomsPanel`, `Tag`, `Button`, `Damned`, `DemonSpeech`, `KeyChoicePo
 
 ## 4. Chór — HD v3
 
+> **v3 (09.11):** grafiki podmienione (`bg_choir`, `bay_*` – G1), układ bez zmian; wzorzec `V3/full/choir.webp` (też `V3/rooms/room-choir.webp`, `V3/reframed/room-choir.webp`); zrzut gry `v3-zrzuty/01_zaplecze/choir.png`. Propozycje układu v3 (`reframed/`) – czekają na decyzję autora.
+
 ![Chór](assets/Ekrany_zrzuty/chor_hd_1920_1080_v3.webp)
 
 Makieta: `ScreenChoir.html`. Scena: `scenes/screens/choir/choir_screen.tscn` – **w grze od M6** (spec `ekrany/choir.md`: Chór, karta Ocalonego, pomocnik, Próg, HELPERS). Tło `bg-choir.png` ×3. Nagłówek `SOULS ONLY · EACH SURVIVOR +5 SOULS / 20S` (ramka `grace`).
 
-- Dwie ławy `bay-*.png` 44×60 ×3: górna z miejscami (`EMPTY`, `+1 PLACE · 60`), dolna `LOCKED` w paskach 45°; śpiewający = zwykłe ofiary ×3; nuta nad ławą.
+- Dwie ławy 132×180 (v3 `bay_*` 264×360 ×0,5; dawniej 44×60 ×3): górna z miejscami (`EMPTY`, `+1 PLACE · 60`), dolna `LOCKED` w paskach 45°; śpiewający = zwykłe ofiary 72×108; nuta nad ławą.
 - Miejsce Szczególnego `SPECIAL 1 / 1` (ramka `blood`) po prawej; karta po kliku: nazwa, `SPECIAL · IN THE CHOIR`, efekt, „nie da się rekrutować”.
 - Panel `THE CHOIR SINGS` (prawy dół): `2 / 3 VOICES`, `SOULS +10 / 20S`, `HELPERS RECRUITED 0`. Klik śpiewającego → `ClassChoice` (0:15).
 - Próg (lewy dół): karty `INNOCENT · 60 S · SPARED IN A TRIAL · FROM BLOOD JAR`.
@@ -88,40 +98,48 @@ Komponenty: `Tag grace`, `Button`, `ClassChoice`, `Damned`, `DemonSpeech`. Zgodn
 
 ## 5. Alembik — HD v3
 
+> **v3 (09.11):** grafiki podmienione (`bg_alembic`, kotły 480×480 ×0,5 = 240×240 – G1), układ bez zmian; wzorzec `V3/full/alembic.webp`; zrzut gry `v3-zrzuty/01_zaplecze/alembic.png`. Propozycje układu v3 (`V3/reframed/room-alembic.webp`) – czekają na decyzję autora.
+
 ![Alembik](assets/Ekrany_zrzuty/alembik_hd_1920_1080_v3.webp)
 
 Makieta: `ScreenAlembic.html`. Scena: `scenes/screens/alembic/alembic_screen.tscn` – **w grze od M6** (spec `ekrany/alembic.md`). Tło `bg-alembic.png` ×3. Nagłówek `SOULS ONLY · A SURVIVOR BECOMES A CRYSTAL · ABOUT 3:00`.
 
-- Trzy kotły `alembic-*.png` 48×48 **×5** = 240×240: pracujący (6 klatek) z plakietką `SMITH · SPECIAL` i paskiem `flesh`; pusty `EMPTY KETTLE · DROP A SURVIVOR IN`; trzeci `3RD KETTLE · 300` (`alembic-locked`).
+- Trzy kotły 240×240 (v3 `alembic_*` 480×480 ×0,5; dawniej 48×48 ×5): pracujący (6 klatek) z plakietką `SMITH · SPECIAL` i paskiem `flesh`; pusty `EMPTY KETTLE · DROP A SURVIVOR IN`; trzeci `3RD KETTLE · 300` (`alembic-locked`).
 - Panel `WHAT COMES OUT` (prawa góra): `SURVIVOR 45% · 30% · 17% · 7% · 1%`, `SPECIAL 60% · 30% · 10%`, `INNOCENT ONYX 70% · OPAL 30%` – zgodne z P3 (drugi kocioł 150 Dusz).
 - Panel `YOUR CRYSTALS` (`CrystalTile`), Próg `2 WAITING · CLICK, THEN AN EMPTY KETTLE`.
 - Zieleń tylko w kotle (opary).
 
 ## 6. Hakownia i Piec — HD v3
 
+> **v3 (09.11):** grafiki podmienione (`bg_hooks`, belka, haki, piec, Trofea – G1), układ bez zmian; wzorzec `V3/full/hooks.webp`; zrzuty gry `v3-zrzuty/01_zaplecze/hooks.png`, `hooks_red.png` (krew ograniczona). Propozycje układu v3 (`V3/reframed/room-hooks.webp`) – czekają na decyzję autora.
+
 ![Hakownia](assets/Ekrany_zrzuty/hakownia_i_piec_hd_1920_1080_v3.webp)
 
 Makieta: `ScreenHooks.html`. Scena: `scenes/screens/hooks/hooks_screen.tscn` (M7 faza A; spec [`ekrany/hooks.md`](ekrany/hooks.md)). Tło `bg-hooks.png` ×3. Nagłówek `BLOOD ONLY · EACH TROPHY ON A HOOK: +5% BLOOD FROM KILLS`.
 
-- Belka `beam.png` 302×12 ×3 = 906×36 z hakami 9×17 ×3; pod hakiem `TOOTH +5%` / `FREE HOOK` / `+1 HOOK · 50` / `NO HOOK`; pasek `HOOKS 1 / 2 · Max 5 hooks (+25%)`.
-- Piec `furnace-*.png` 48×48 ×5 po prawej: `THE FURNACE · BURN A TROPHY · +0:20`.
-- Taca `THE TRAY · 4 / 4` (dół): karty Trofeów (ikona ×5, nazwa, skąd, `BURN +0:20 · HANG +5%`); specjalne: wykrzyknik i ramka `alarm`, `MARKED GLASS · ONLY BURNS · +2 YEARS`; `WHEN FULL, THE OLDEST BURNS BY ITSELF`.
+- Belka 906×36 (v3 `hooks_beam` 1812×72 ×0,5; dawniej 302×12 ×3) z hakami 36×68 (v3 ×0,5; dawniej 9×17 ×3); pod hakiem `TOOTH +5%` / `FREE HOOK` / `+1 HOOK · 50` / `NO HOOK`; pasek `HOOKS 1 / 2 · Max 5 hooks (+25%)`.
+- Piec 240×240 (v3 `furnace_*` 480×480 ×0,5; dawniej 48×48 ×5) po prawej: `THE FURNACE · BURN A TROPHY · +0:20`.
+- Taca `THE TRAY · 4 / 4` (dół): karty Trofeów (ikona v3 ok. 50×55, nazwa, skąd, `BURN +0:20 · HANG +5%`); specjalne: wykrzyknik i ramka `alarm`, `MARKED GLASS · ONLY BURNS · +2 YEARS`; `WHEN FULL, THE OLDEST BURNS BY ITSELF`.
 - Panel `BURN OR HANG?`.
 
 Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Szczególnych: Zegar z systemu, Młot / Sakiewka / Talia / Różaniec – placeholdery M7 (`trophy_hammer/purse/deck/rosary`). Demon w lewym górnym rogu ramy z dymkiem – stałe miejsce na ekranach Zaplecza (W2, Q-132 a; w grze także Chór, Alembik, Kaplica; bez przycisku `COUNTER` – W2: demon nie jest skrótem do Lady).
 
 ## 7. Kaplica (Pokój Ofiary) — HD v3
 
+> **v3 (09.11):** grafiki podmienione (tło, części ciała `v3_sacrifice_*`, rozbryzg – G1), układ bez zmian; wzorzec `V3/full/chapel.webp`; zrzuty gry `v3-zrzuty/01_zaplecze/chapel.png`, `chapel_red.png`. Propozycje układu v3 (`V3/reframed/room-chapel.webp`) – czekają na decyzję autora.
+
 ![Kaplica](assets/Ekrany_zrzuty/kaplica_hd_1920_1080_v3.webp)
 
 Makieta: `ScreenChapel.html`. Scena: `scenes/screens/chapel/chapel_screen.tscn` – **w grze od M4** (spec `ekrany/backroom.md` §Kaplica). Tło `bg-chapel.png` ×3 (witraż `blood`, świece). Nagłówek `SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH`.
 
-- 4 karty obok siebie (ikony `sacrifice-*.svg` ×4): `FINGER +0:36` (budowa ×1,25), `EAR +0:45` (Passa spada po 3 s), `EYE +1:03` (piasek z Dusz −25 %), `HAND +1:30` (pomocnicy 2 → 1). Układ: ikona w ramce, nazwa 24, `SAND NOW` duża liczba `bone`, `UNTIL DEATH` opis `bone-shade`, przycisk `GIVE THE …` (`blood`).
+- 4 karty obok siebie (ikony v3 `v3_sacrifice_*_32` ×0,625, ok. 54–80 px; dawniej `sacrifice-*.svg` ×4): `FINGER +0:36` (budowa ×1,25), `EAR +0:45` (Passa spada po 3 s), `EYE +1:03` (piasek z Dusz −25 %), `HAND +1:30` (pomocnicy 2 → 1). Układ: ikona w ramce, nazwa 24, `SAND NOW` duża liczba `bone`, `UNTIL DEATH` opis `bone-shade`, przycisk `GIVE THE …` (`blood`).
 - Oddana: tło `void`, ramka `flesh-dark`, pieczęć `GIVEN`. Kara w HUD jako plakietka z mini ikoną. Krew ograniczona: `-reduced`. Kary = `scab`, nie `alarm`.
 
 Zgodne z Z5. 
 
 ## 8. Perki w grze (Maszyna, drzewko 70 zębatek) — HD v2, rendery
+
+> **v3 (09.11):** grafiki podmienione (zębatki, płytki, piasta, ikony premii `icon_cog_*` – G7), układ bez zmian; wzorzec `V3/full/upgradetree.webp`; zrzut gry `v3-zrzuty/07_lata_drzewko/tree.png`. Propozycje układu v3 (`V3/machine-detail/tree.webp`, `V3/flow/04-machine-detail.webp`) – czekają na decyzję autora.
 
 ![Maszyna – ekran](assets/Ekrany_zrzuty/maszyna_ekran_drzewka_hd_1920_1080_v2.webp)
 
@@ -141,6 +159,8 @@ Komponenty: `GearSpin`, `SchemNode`, `PausedBadge`, `Button`, `Tag`. **Treść w
 **W grze (M10, 07.11.2026):** ekran na prawdziwym stanie (`run.upgrades`, `buy_upgrade`), zrzut `assets/Ekrany_zrzuty/maszyna_w_grze_m10_1920_1080.png`. `GearNode` (zębatka + płytka z ramką rangi + ikona 16×16; zablokowane monochrom shaderem `mono_locked`), `NodeCard`, rury z piaskiem (`sand_flow.gdshader`), minimapa, ×2/×3/CENTER, klawiatura; przycisk `THE MACHINE · M` pod siatką zasobów prawego panelu Piwnicy (ROBOCZE miejsce). Bez demona i `PENDULUM II` w pasku (W2, stara Maszyna); nazwa premii `bone` zamiast `alarm` (zasada 8). Szczegóły i rozjazdy: `ekrany/upgrade_tree.md`.
 
 ## 9. Otwieranie Koperty + Drobny Druk — HD (28.10.2026)
+
+> **v3 (09.11):** grafiki podmienione (Koperty `env_*`, ramki i ilustracje kart, `EffectChip` – G2), układ bez zmian; wzorce `V3/full/envelope-closed.webp`, `envelope-cards.webp`, `envelope-pick.webp`, `envelope-hand.webp`; zrzuty gry `v3-zrzuty/02_koperty/v3_*.png`. Propozycje układu v3 (`V3/flow/08-envelopes.webp`, `09-envelope-cards.webp`, wachlarz Ręki `V3/flow/12-hand-open.webp`) – czekają na decyzję autora.
 
 ![Koperta – Czerwona](assets/Ekrany_zrzuty/otwieranie_koperty_czerwona_po_odslonieciu_hd_1920_1080.webp)
 
@@ -163,15 +183,17 @@ Popielata: wybór 1 z 3 (obrys `bone` 4 px, `PICKED`), karta z klauzulą ma pase
 
 ## 10. Wybór postaci — HD koncept
 
+> **v3 (09.11):** grafiki podmienione (postacie 512×800, tła 1920×1080, miniatury, ikony plus/minus – G3/G8), układ bez zmian; wzorzec `V3/full/charselect.webp`; zrzuty gry `v3-zrzuty/03_postacie/after_select.png`, `after_select_reduced.png`. Propozycje układu v3 – czekają na decyzję autora.
+
 ![Wybór postaci](assets/Ekrany_zrzuty/wybor_postaci_hd_1920_1080.webp)
 
 Makieta: `ScreenCharacterSelect.html`. Scena: `scenes/characters/character_select.tscn`. Bez demona.
 
 | Strefa | Treść |
 | --- | --- |
-| Tło | tło wybranej postaci ×3, przyciemnione ditherem `void`; zablokowana `bg-locked` |
+| Tło | tło wybranej postaci (v3 `bg_char_*` 1920×1080 ×1; dawniej 640×360 ×3), przyciemnione ditherem `void`; zablokowana `bg-locked` |
 | Górny pasek | `CHOOSE YOUR CHARACTER`; po prawej numer życia, Blizny, Lata |
-| Okno postaci **1260×884** | wycinek tła 1228×628, `CharacterPortrait` ×3 na podeście, `CHARACTER n / m`, plakietka `NEW`, `SelectArrow` po bokach; bez pasa pod postacią (dawny `FREE SPACE · TBD` **usunięty** – wybór Paktu to `ScreenPactChoice`, §19, D13/D13b; okno można skrócić do ok. 1260×800 albo zostawić pustą przestrzeń pod podestem) |
+| Okno postaci **1260×884** | wycinek tła 1228×628, `CharacterPortrait` (v3 512×800; dawniej ×3) na podeście, `CHARACTER n / m`, plakietka `NEW`, `SelectArrow` po bokach; bez pasa pod postacią (dawny `FREE SPACE · TBD` **usunięty** – wybór Paktu to `ScreenPactChoice`, §19, D13/D13b; okno można skrócić do ok. 1260×800 albo zostawić pustą przestrzeń pod podestem) |
 | Prawy panel **520×884** | `CharacterSidePanel`: odblokowana (nazwa 40 + cień `scab`, motto, tagi, plus/minus, `BEGIN`) / zablokowana (`???`, `UnlockGoal`, `UNLOCK · ANY ONE OF`, `LOCKED`) |
 | Pod oknem | `CharacterThumbs` (42 px), podpowiedzi klawiszy Q/E/Enter |
 
@@ -181,13 +203,17 @@ Kanon: H1 – pierwszy start bez tego ekranu; H2 – Maszyny startowe wg serii B
 
 ## 11. Odblokowanie postaci — HD koncept
 
+> **v3 (09.11):** grafiki podmienione (postać, snop `unlock_light_cone` – G3), układ bez zmian; wzorzec `V3/full/charunlock.webp`; zrzut gry `v3-zrzuty/03_postacie/after_unlock.png`. Propozycje układu v3 – czekają na decyzję autora.
+
 ![Plansza odblokowania](assets/Ekrany_zrzuty/plansza_odblokowania_hd_1920_1080.png)
 
-Makieta: `ScreenCharacterUnlock.html`. Scena: `scenes/characters/character_unlock.tscn`. Tło postaci odbite w poziomie + dither; snop światła `bone-shade` z ditheru; `CharacterPortrait` ×4 po lewej wjeżdża z ciemności (sylwetka → kolor, 7 klatek); okno po prawej: `UnlockBanner`, nazwa 96, motto 28, `UnlockGoal done`, tagi, plus/minus, 2 przyciski. „Styl i rozmieszczenie jeszcze się zmienią.” Pokazywana na `life_settled` przed Między życiami (H3).
+Makieta: `ScreenCharacterUnlock.html`. Scena: `scenes/characters/character_unlock.tscn`. Tło postaci odbite w poziomie + dither; snop światła `bone-shade` z ditheru; `CharacterPortrait` (v3 512×800; dawniej ×4) po lewej wjeżdża z ciemności (sylwetka → kolor, 7 klatek); okno po prawej: `UnlockBanner`, nazwa 96, motto 28, `UnlockGoal done`, tagi, plus/minus, 2 przyciski. „Styl i rozmieszczenie jeszcze się zmienią.” Pokazywana na `life_settled` przed Między życiami (H3).
 
 **W grze (M11, 08.11.2026):** `scenes/screens/character_unlock/character_unlock.tscn` (spec `ekrany/character_unlock.md`) – przed podsumowaniem, kolejka plansz; `GOALS MET` zamiast `CONDITION MET`; wjazd postaci = hook Animatora `char_<id>_unlock_enter` (bez taśmy / `reduce_motion` – od razu).
 
 ## 12. Koniec życia — HD koncept
+
+> **v3 (09.11):** grafiki podmienione (`life_summary_demon`, tło meta – G3), układ bez zmian; wzorzec `V3/full/lifesummary.webp`; zrzut gry `v3-zrzuty/03_postacie/after_summary.png`. Propozycje układu v3 – czekają na decyzję autora.
 
 ![Koniec życia](assets/Ekrany_zrzuty/koniec_zycia_hd_1920_1080.webp)
 
@@ -196,6 +222,8 @@ Makieta: `ScreenLifeSummary.html`. Scena: `scenes/screens/life_summary/life_summ
 Grafiki w grze (M3 faza A): `life_summary_bg` 640×360 ×3, `hourglass_rain_{big,small}_{far,mid,near}` (klatka 0; obroty – Animator, Q-055), 9-patche `9p_card_summary`, `9p_score_scab`, `9p_section_inset`; demon = `demon_portrait` 20×20 (×9–×10), ikona Blizny `icon_scar`.
 
 ## 13. Drzewo Blizn — HD koncept v2 (28.10.2026, żywa makieta)
+
+> **v3 (09.11):** grafiki podmienione (ikony perków `icon_perk_*` 54–96 px, ikony gałęzi – G3), układ bez zmian; wzorzec `V3/full/scartree.webp`; zrzut gry `v3-zrzuty/03_postacie/after_tree.png`. Propozycje układu v3 (`V3/flow/10-perk-tree.webp`) – czekają na decyzję autora.
 
 ![Drzewo Blizn](assets/Ekrany_zrzuty/drzewo_blizn_hd_1920_1080.webp)
 
@@ -215,6 +243,8 @@ Grafiki w grze (M3 faza A, generator `art/scar_tree/gen_scar_tree.py` z kodu mak
 
 ## 14. Schematy (Stół kreślarski) — HD, kanon M5 (03.11.2026)
 
+> **v3 (09.11):** grafiki podmienione (pergamin, węzły, szkice tuszem, karta oferty – G6), układ bez zmian; wzorce `V3/full/schematics-v3.webp`, `V3/full/schemoffer.webp`; zrzuty gry `v3-zrzuty/06_warsztat_lada_schematy/m5_drafting.png`, `m5_offer.png`. Propozycje układu v3 (`V3/flow/05-schematics.webp`) – czekają na decyzję autora.
+
 ![Schematy](assets/Ekrany_zrzuty/schematy_hd_1920_1080_m5.webp)
 
 Makieta: `ScreenSchematics.html` (system v141, przerobiona na kanon S1–S7, D4, D5b, D15; stary zrzut `schematy_hd_1920_1080.webp` – seria A, nieaktualny). Scena: `scenes/screens/schematics/` (M5 faza B). Pergamin na siatce 640×360 ×3 (`schem_parchment` od 10,34); tekst i panel natywnie. Tło stołu = paski pauzy jak w Piwnicy (D57).
@@ -227,12 +257,16 @@ Makieta: `ScreenSchematics.html` (system v141, przerobiona na kanon S1–S7, D4,
 
 ## 15. Budowa (makieta pomocnicza → `ScreenBuildMachine`, M2)
 
+> **v3 (09.11):** grafiki podmienione, układ bez zmian; wzorce `V3/full/buildmachine.webp`, `buildtrap.webp` (wcześniejsze okna budowy); zrzut gry `v3-zrzuty/06_warsztat_lada_schematy/m5_build.png`. Propozycja układu v3 – **Warsztat** w trzech rodzinach (`V3/shop/shop-verdict.webp`, `shop-trial.webp`, `shop-penance.webp`, `V3/flow/03-build-verdict.webp`) – czeka na decyzję autora.
+
 **M2 (02.11.2026):** ekran Budowy Maszyn jest w grze (`scenes/screens/build/build_screen.tscn`, spec `ekrany/build.md`), wzorcowa makieta HD w systemie `views/ScreenBuildMachine.html` (v127). Otwiera go `open_build` (zakładka MACHINES), pauza z akcji (Q-043); tło pasków jak w Piwnicy (D57).
 
 
 Makieta: `ScreenBuildTrap.html` (3,5 KB; `NEST 4 · CHOOSE SCHEMATIC`, lista `SchematicRow`, podgląd na siatce, `REQUIRED PARTS`, koszt, `MISSING 1 PART`). Brak zrzutu. **Treść nieaktualna** (Gniazda na ekranie, wytrzymałość `6 USES`, części chain/spring/clockwork, Ruletka). Zostaje jako wzór okna z pauzą: tło paski 45°, `PausedBadge`, okno `void-2` z ramką 4 `ink`, wewnętrzną 2 `panel` i cieniem 6 px, pasek tytułu `panel` z `×` `alarm`. W grze budowa = klik w `MachineListItem`.
 
 ## 16. Menu główne, Ustawienia, Intro, Pauza, Dymek samouczka — HD w grze (M12)
+
+> **v3 (09.11):** grafiki podmienione (`menu_cellar`, `menu_demon_full`, `intro_*`, logo – G4/G8), układ bez zmian; `V3/` nie ma zrzutów tych ekranów (grafiki w `~/Downloads/borrowed-time-v3-game/assets/Menu/`); zrzuty gry `v3-zrzuty/04_menu/menu.png`, `settings_game.png`, `intro3.png`, `pause.png`, `warning.png`. Propozycje układu v3 – czekają na decyzję autora.
 
 **W grze (M12, 08.11.2026):** `scenes/screens/menu/{content_warning,intro,main_menu,pause_menu,settings,credits}.tscn` (spec [`ekrany/menu.md`](ekrany/menu.md)), podświetlenie celu samouczka `TutorialHint` (`main.tscn/Overlay`), Theme: `OptionButton`, `PopupMenu`, `HSlider`, `CheckBox`, `PanelMenuWindow`. Wymiary HD: menu główne – przyciski 468×64, prawa część od x 960 (tło `menu_cellar` ×3); ustawienia 960 px z zakładkami GAME / VIDEO / AUDIO / CONTROLS (+ skala całkowita D27); pauza 600 px; ostrzeżenie 1320 px z podglądem krwi; intro – ilustracja 1680×600 (`intro_*` ×3). Tabela niżej opisuje stary render 640×360 – zostaje jako źródło układu.
 
@@ -262,6 +296,8 @@ Zasady nakładek menu (zostają w HD): szachownica 1 px `void` pod spodem; okno 
 
 ## 18. Scena Demona i oferta schematu — brak makiet
 
+> **v3 (09.11):** grafiki podmienione (popiersie demona `demon_veiled_*`, `game_end_bg`, ikony Kajdan i finałów – G7), układ bez zmian; wzorce `V3/rendered/shackles*.webp`, `demonscene*.webp`, `gameend*.webp`, `circle.webp`, oferta schematu `V3/full/schemoffer.webp`; zrzuty gry `v3-zrzuty/07_lata_drzewko/pick.png`, `scene1.png`, `end.png`, `circle.png`. Propozycje układu v3 – czekają na decyzję autora.
+
 **M9 faza A (07.11.2026):** trzy ekrany zaprojektowane od razu w Godocie (D83 – bez pętli z autorem, akceptacja przy teście zbiorczym), wzorcowe zrzuty w systemie designu (`views/ScreenShackles.html`, `ScreenDemonScene.html`, `ScreenGameEnd.html`) i w `art/previews/m9_faza_a/`; specyfikacje [`ekrany/shackles.md`](ekrany/shackles.md) (Wybór Kajdan, `YearsBar`, `ShackleCard`, `ShackleIcon`, `LastChanceButton` `ARMED`), [`ekrany/demon_scene.md`](ekrany/demon_scene.md), [`ekrany/game_end.md`](ekrany/game_end.md). Wybór Kajdan = okno jak oferta schematu (3 karty 240×344, ramka `blood`); Scena = Piwnica przygaszona ditherem, demon ×4, duży dymek, `YEARS 100 > 90`, karta Ostatnich; koniec gry = tło Końca życia, demon zdenerwowany ×4, potem karta `NEW CIRCLE UNLOCKED`. **M9 faza B (07.11.2026):** ekrany podpięte pod `run.years_state` / `game_won` i akcje `GameAPI` (router `cellar.gd`), animacje Q-171 podłączone, dział Lat na Ladzie (`ekrany/counter.md` §M9); zrzuty `art/previews/m9_faza_b/`. Poniższe punkty – stan sprzed M9.
 
 - **Scena Demona** (pierwsze dojście do Progu lat, L1): pełnoekranowa, demon, −10 % lat, Ostatnie Kajdany bez wyboru, czas stoi. DO ZAPROJEKTOWANIA w stylu Końca życia (tło `blood`?) – decyzja autora.
@@ -269,6 +305,8 @@ Zasady nakładek menu (zostają w HD): szachownica 1 px `void` pod spodem; okno 
 - **Koniec gry** (`ScreenGameEnd`, D11): krótka scenka – demon zdenerwowany, 2 kwestie – potem ekran `NEW CIRCLE UNLOCKED` → menu. DO ZAPROJEKTOWANIA w stylu Końca życia.
 
 ## 19. Wybór Paktu (`ScreenPactChoice`) — HD koncept (D13, D13b)
+
+> **v3 (09.11):** grafiki podmienione (pieczęcie i ilustracje Paktów – G3/G8), układ bez zmian; wzorzec `V3/full/pact.webp`; zrzut gry `v3-zrzuty/03_postacie/after_pact_flesh.png`. Propozycje układu v3 – czekają na decyzję autora.
 
 Makieta: `makiety_html/ScreenPactChoice.html` (**gotowa 29.10**, samodzielny HTML bez bundla – klik/← →/N/Enter działają). Zrzuty: `assets/Ekrany_zrzuty/ScreenPactChoice.png` (wybrany Pact of Flesh) i `ScreenPactChoice_nopact.png` (stan bez Paktu).
 

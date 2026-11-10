@@ -2,6 +2,8 @@ extends GutTest
 # M10 §12 (headless): bot z upgrade_policy kupuje zebatki bez ekranu (buy_upgrade przez decide), drzewko resetuje sie
 # na nowe zycie; ten sam seed -> identyczny dziennik (zakupy i DOUBLE na strumieniu upgrade).
 
+const TMP := preload("res://tests/tmp_paths.gd")
+
 const BotBloody := preload("res://scripts/sim/bots/bot_bloody.gd")
 
 
@@ -63,8 +65,8 @@ func test_pick_upgrade_policy() -> void:
 
 
 func test_determinism_m10() -> void:
-	var a := _logged(41, "user://m10_a.jsonl")
-	var b := _logged(41, "user://m10_b.jsonl")
+	var a := _logged(41, TMP.path("m10_a.jsonl"))
+	var b := _logged(41, TMP.path("m10_b.jsonl"))
 	assert_gt(a.length(), 0)
 	assert_true(a.contains("upgrade_installed"), "zakupy w dzienniku")
 	assert_eq(a.hash(), b.hash(), "ten sam seed -> ten sam JSONL")

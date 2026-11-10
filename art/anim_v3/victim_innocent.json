@@ -1,0 +1,41 @@
+{
+ "thing": "victim_innocent",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "victim_innocent_fall",
+   "frames": [
+    {"split": "v3:assets/Animations/victim_innocent/victim_innocent_fall.png", "n": 6}
+   ],
+   "source": "assets/Animations/victim_innocent/victim_innocent_fall.png",
+   "gore": "none"
+  },
+  {"id": "victim_innocent_glow",
+   "frames": [
+    {"split": "v3:assets/Animations/victim_innocent/victim_innocent_glow.png", "n": 2}
+   ],
+   "source": "assets/Animations/victim_innocent/victim_innocent_glow.png",
+   "gore": "none"
+  },
+  {"id": "victim_innocent_idle",
+   "frames": [
+    {"split": "v3:assets/Animations/victim_innocent/victim_innocent_idle.png", "n": 4, "crop_w": 170}
+   ],
+   "source": "assets/Animations/victim_innocent/victim_innocent_idle.png",
+   "gore": "none"
+  },
+  {"id": "victim_innocent_walk",
+   "frames": [
+    {"split": "v3:assets/Animations/victim_innocent/victim_innocent_walk.png", "n": 4, "crop_w": 170}
+   ],
+   "source": "assets/Animations/victim_innocent/victim_innocent_walk.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "fall", "strip": "victim_innocent_fall", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": null},
+  {"name": "glow", "strip": "victim_innocent_glow", "frames": [0, 1], "durations": [1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "idle", "strip": "victim_innocent_idle", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null},
+  {"name": "walk", "strip": "victim_innocent_walk", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null}
+ ]
+}

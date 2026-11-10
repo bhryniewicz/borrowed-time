@@ -1,0 +1,26 @@
+# Q-249 (D194) · weryfikacja P-080 (D191) i P-081 (D192) na prawdziwych danych: ceny perków I/II w data/perks/*.tres,
+# Szał 120 w balance.json, open_sealed true (bot rozrywa Kopertę – tear_envelope). Bez nadpisań. Ten sam układ co
+# m13/blizny_weryfikacja (5 botów, konto nowe, 10 żyć, seedy 21000–26000, ścieżka D145) – porównanie z wariantami
+# `teraz` (przed P-080) i `ceny-I2-II15` (P-080 w pamięci) z sim/wyniki/2026-11-09-blizny-weryfikacja/.
+nazwa: q249-blizny-dane
+hipoteza: "Po D191 (P-080 w danych) 10 min gry = 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6; ≤ 2 życia bez zakupu; Σ Blizn = wariant ceny-I2-II15 z blizny-weryfikacja"
+kryterium: "perks_after ż5 ≥ 2–3, ż10 ≥ 5–6, lives_without_purchase ≤ 2; dane = ceny-I2-II15 (pamięć) co do mediany"
+typ: kampania
+warianty:
+  - {_etykieta: dane}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, hazardzista, automation]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [21000, 22000, 23000, 24000, 25000, 26000]
+zycia_na_sesje: 10
+max_ticks: 96000
+grupuj_po_zyciu: true
+parametry_bota: { economy_patch: {ransom: true}, upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0} }
+metryki: [life_length_s, pause_total_s, scars_per_life, scars_time, scars_years, scars_bonus, scars_found, years_at_death, years_peak,
+          perks_owned_start, perks_bought_per_life, perks_after, scars_left, lives_without_purchase, perks_final, actions_rejected, lives_ok]
+wiersze: [life_length_s, pause_total_s, scars_per_life, scars_time, scars_years, scars_bonus, scars_found, years_at_death, perks_after, scars_left]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

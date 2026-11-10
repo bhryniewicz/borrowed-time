@@ -4,11 +4,14 @@
 # `text_key` pisanym literka po literce (blipy demona przez AudioHub), `n / 5`, SKIP / NEXT. Enter/klik: najpierw
 # dopisuje tekst, potem następna plansza; Esc = SKIP. Koniec/SKIP → Settings.set_value(intro_seen, true) – main.gd
 # idzie dalej. reduce_motion: tekst od razu.
+# v3 (09.11.2026, render Menu/screens/m12-intro3.png): plansze v3 1680×600 w skali 1 (filtr liniowy) w ramce `ink`
+# 4 px na (120, 80); licznik `n / 5` pod planszą z prawej; awatar = miniatura Zawoalowanego `menu_demon_mini`
+# (v3 Demon/p1/mini-speaking); dymek 1536 px na y 772; SKIP jako płaski napis, NEXT mały przycisk z prawej.
 class_name IntroScreen
 extends Control
 
-const ART_POS := Vector2(120, 72)
-const ART_SCALE := 3
+const ART_POS := Vector2(120, 80)
+const ART_PX := Vector2(1680, 600)
 
 var _slides: Array = []
 var _i := 0
@@ -47,29 +50,29 @@ func _build() -> void:
 	var border := ColorRect.new()
 	border.color = Pal.INK
 	border.position = ART_POS - Vector2(4, 4)
-	border.size = Vector2(560 * ART_SCALE + 8, 200 * ART_SCALE + 8)
+	border.size = ART_PX + Vector2(8, 8)
 	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(border)
-	_art = TextureRect.new()
+	_art = MenuBits.art(&"intro_pact", ART_PX)
+	_art.stretch_mode = TextureRect.STRETCH_SCALE
 	_art.position = ART_POS
-	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_art)
 	_count = UiBits.label("", &"LabelTitle", Pal.FLESH)
-	_count.position = Vector2(1680, 24)
+	_count.position = Vector2(ART_POS.x + ART_PX.x - 120, ART_POS.y + ART_PX.y + 20)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_count.custom_minimum_size = Vector2(120, 0)
 	add_child(_count)
 	var av := UiBits.panel(&"PanelAvatar")
-	av.position = Vector2(120, 716)
+	av.position = Vector2(120, 760)
 	av.custom_minimum_size = Vector2(120, 120)
-	var face := UiAssets.sprite(&"demon_portrait", 4)
-	var cc := CenterContainer.new()
-	cc.add_child(face)
-	av.add_child(cc)
+	av.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var face := MenuBits.art(&"menu_demon_mini", Vector2(108, 108))
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	av.add_child(face)
 	add_child(av)
 	var bubble := UiBits.panel(&"PanelSpeech")
-	bubble.position = Vector2(272, 716)
-	bubble.custom_minimum_size = Vector2(1528, 188)
+	bubble.position = Vector2(264, 772)
+	bubble.custom_minimum_size = Vector2(1536, 96)
 	bubble.mouse_filter = Control.MOUSE_FILTER_STOP
 	bubble.gui_input.connect(func(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton
@@ -81,17 +84,19 @@ func _build() -> void:
 	bc.add_child(_who)
 	_line = UiBits.label("", &"LabelSpeech")
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.custom_minimum_size = Vector2(1480, 0)
+	_line.custom_minimum_size = Vector2(1488, 0)
 	_line.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	bc.add_child(_line)
 	bubble.add_child(bc)
 	add_child(bubble)
-	_skip = MenuBits.button("", &"ButtonMenu", 300)
+	_skip = MenuBits.button("", &"ButtonMenu", 160)
+	_skip.flat = true
+	_skip.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_skip.position = Vector2(120, 960)
 	_skip.pressed.connect(_finish)
 	add_child(_skip)
-	_next = MenuBits.button("", &"ButtonPrimary", 300)
-	_next.position = Vector2(1500, 960)
+	_next = MenuBits.button("", &"ButtonPrimary", 180)
+	_next.position = Vector2(1800 - 180, 960)
 	_next.pressed.connect(_advance)
 	add_child(_next)
 	_relabel()
@@ -130,7 +135,7 @@ func _show_art() -> void:
 	var id := StringName(str(s.get("art_id", "")))
 	if bool(s.get("reduced", false)) and Settings.blood_mode == &"reduced" and UiAssets.has(StringName("%s_reduced" % id)):
 		id = StringName("%s_reduced" % id)
-	UiAssets.set_sprite(_art, id, ART_SCALE)
+	_art.texture = UiAssets.texture(id, Vector2i(ART_PX))
 
 
 func _process(delta: float) -> void:

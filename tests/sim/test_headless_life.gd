@@ -1,7 +1,9 @@
 extends GutTest
 
-const LOG_A := "user://test_life_a.jsonl"
-const LOG_B := "user://test_life_b.jsonl"
+const TMP := preload("res://tests/tmp_paths.gd")
+
+var log_a: String = TMP.path("test_life_a.jsonl")
+var log_b: String = TMP.path("test_life_b.jsonl")
 
 
 func before_each() -> void:
@@ -53,18 +55,18 @@ func test_life_runs_without_scenes() -> void:
 
 
 func test_determinism_same_seed() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	_play_life(7, 7)
 	EventBus.disable_log()
 	_reset_between_lives()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	_play_life(7, 7)
 	EventBus.disable_log()
-	var a := FileAccess.get_file_as_string(LOG_A)
-	var b := FileAccess.get_file_as_string(LOG_B)
+	var a := FileAccess.get_file_as_string(log_a)
+	var b := FileAccess.get_file_as_string(log_b)
 	assert_gt(a.length(), 0)
 	assert_eq(a, b, "ten sam seed + ten sam bot = identyczny JSONL")
-	var lines := EventLog.read(LOG_A)
+	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "life_started"), 1)
 	assert_eq(EventLog.count(lines, "life_ended"), 1)
 	assert_eq(EventLog.count(lines, "life_settled"), 1)
@@ -94,19 +96,19 @@ func test_max_ticks_guard() -> void:
 
 
 func test_tick_1s_only_verbose() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	EventBus.verbose = true
 	GameAPI.start_life({"seed": 2})
 	GameAPI.advance(DB.balance.s_to_ticks(3.0))
 	GameAPI.end_life(&"test")
 	EventBus.verbose = false
 	EventBus.disable_log()
-	assert_eq(EventLog.count(EventLog.read(LOG_A), "tick_1s"), 3)
+	assert_eq(EventLog.count(EventLog.read(log_a), "tick_1s"), 3)
 
 
 ## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz 180 s) – czysta Klepsydra.
 func test_idle_bot_dies_at_start_sand() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	GameAPI.max_ticks = 0
 	var bot := BotBase.new(5)
 	GameAPI.start_life({"seed": 5})
@@ -119,7 +121,7 @@ func test_idle_bot_dies_at_start_sand() -> void:
 	var summary := GameAPI.last_summary
 	assert_eq(summary["reason"], "sand_out")
 	assert_between(float(summary["seconds"]), 179.0, 181.0)
-	var lines := EventLog.read(LOG_A)
+	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "alarm_started"), 1)
 	assert_eq(EventLog.count(lines, "sand_out"), 1)
 	var flow: Array = lines.filter(func(l: Dictionary) -> bool:
@@ -131,10 +133,10 @@ func test_idle_bot_dies_at_start_sand() -> void:
 
 
 func test_random_bot_no_debug_or_screen_actions() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	_play_life(5, 5)
 	EventBus.disable_log()
-	var lines := EventLog.read(LOG_A)
+	var lines := EventLog.read(log_a)
 	assert_gt(EventLog.count(lines, "action"), 0)
 	for l in lines:
 		if l["e"] == "action":
@@ -174,16 +176,16 @@ func test_bloody_bot_life() -> void:
 
 
 func test_determinism_with_machines() -> void:
-	EventBus.enable_log(LOG_A)
+	EventBus.enable_log(log_a)
 	_play_life(9, 4)
 	EventBus.disable_log()
 	_reset_between_lives()
-	EventBus.enable_log(LOG_B)
+	EventBus.enable_log(log_b)
 	_play_life(9, 4)
 	EventBus.disable_log()
-	var a := FileAccess.get_file_as_string(LOG_A)
-	assert_eq(a, FileAccess.get_file_as_string(LOG_B))
-	var lines := EventLog.read(LOG_A)
+	var a := FileAccess.get_file_as_string(log_a)
+	assert_eq(a, FileAccess.get_file_as_string(log_b))
+	var lines := EventLog.read(log_a)
 	assert_gt(EventLog.count(lines, "victim_arrived"), 2)
 	assert_gt(EventLog.count(lines, "machine_cycle_finished"), 0, "bot losowy uruchamia Maszyny")
 

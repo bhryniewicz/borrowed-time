@@ -29,9 +29,9 @@ Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar
 
 | # | Decyzja | Źródło |
 | --- | --- | --- |
-| F1 | Inkrementalna gra 2D w pixel arcie o demonie czasu. Gracz w piwnicy demona buduje **Maszyny**, wprowadza do nich **Potępionych** i decyduje: zabić czy ocalić, żeby wydłużyć własne życie odmierzane **Klepsydrą**. | Koncept v2 §1 |
+| F1 | Inkrementalna gra 2D (ilustracja tuszem v3, pikselowe UI) o demonie czasu. Gracz w piwnicy demona buduje **Maszyny**, wprowadza do nich **Potępionych** i decyduje: zabić czy ocalić, żeby wydłużyć własne życie odmierzane **Klepsydrą**. | Koncept v2 §1; zmienione D175, 09.11.2026 |
 | F2 | Silnik: **Godot 4** (standard, nie .NET), **GDScript**, tylko 2D. Żadnego HTML/CSS/JS w grze. System designu (artefakt) to referencja wyglądu, nie kod. | CLAUDE.md (23.10) |
-| F3 | **Rozdzielczość Full HD 1920×1080**, pixel art rysowany od razu w tej rozdzielczości; świat w skali ×3 (siatka 640×360 → 1920×1080), Maszyny HD 48×48 ×2, pomocnicy 32×48 ×2, karty ×2. **640×360 nigdzie nie obowiązuje** (zastępuje ustawienia z paczki startowej 23.10). | Maszyny v3 §2, system designu README |
+| F3 | **Rozdzielczość Full HD 1920×1080.** Świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to ilustracja tuszem v3 (filtr liniowy, `display_scale` w `data/assets.json`); **pixel art i 17 tokenów tylko w UI**. Siatka 640×360 ×3 i „dziel przez 2” nie obowiązują. | Maszyny v3 §2, system designu README; zmienione D175, 09.11.2026 |
 | F4 | Klimat **gore**, PEGI 18 / ESRB M, Steam „Frequent Violence or Gore”. **Suwak krwi** (pełna / ograniczona): każdy krwawy element ma wariant `_reduced`, plamy (`BloodStain`) są osobnymi elementami i da się je ukryć. | Koncept v2 §1 |
 | F5 | **Klepsydra = czas i waluta** (wariant C): piasek spada stale (1 s/s na start), płaci się nim za budowę i zakupy, odzyskuje z ofiar. Pauza decyzyjna na ekranach decyzji. Alarm poniżej 30 s. 0 piasku = koniec życia. | Koncept v2 §2 |
 | F6 | **Blizny** – waluta meta za przetrwane życie, wydawana tylko między życiami na Drzewie Blizn. | Koncept v2 §3, Perki |
@@ -562,6 +562,46 @@ Zapis wg D83 („zatwierdzona rekomendacja Reżysera, zgoda autora z góry”) d
 
 Cytat: polecenia autora z 08.11.2026 przekazane przez Reżysera (pauza kamieni po M12; pominięcia: regresja Analityka i bot `nowicjusz`, wygląd polskich liter, błąd konsoli przy wyjściu, `Color(0,0,0,1)`; zapowiedź zmiany całego systemu designu); „Autor z góry przyjmuje rekomendacje Reżysera (D83)” dla D166–D172.
 
+### 2.32 Decyzje autora z 09.11.2026 (wdrożenie grafik v3; gałąź `v3-grafika`)
+
+Paczka grafik: `~/Downloads/borrowed-time-v3-game` (README tam). Autor odpowiada na pytania po kolei; D175–D176 zatwierdzone wcześniej tego dnia, D177–D190 to odpowiedzi autora na pytania o wdrożenie v3 (kontekst pytań: raporty etapu 2). **Otwarte (nie decyzje):** układ J4 Piwnicy (10 pytań), górny/dolny pasek ekranów Zaplecza, co dokładnie zmienić w demonie na Ladzie i w koncepcie Alembiku.
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D175 | **Wygląd v3 jest kanonem** | Świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem w stylu v3**: gładkie formy, przezroczystość, filtr liniowy na węźle (`filter: "linear"` + `display_scale` w `data/assets.json`). **Pixel art i 17 tokenów zostają tylko w UI** (fonty pikselowe, płaskie ramki, kolory w kodzie przez `Pal`). Obecne grafiki v3 w grze są akceptowane. `CLAUDE.md` zmieniony przez autora (09.11). Harness `grafika` dostosowywany równolegle. | Zastępuje F1/F3 i zasady pixel artu (×3/×2, Nearest, bez przezroczystości i antyaliasingu, 17 tokenów) **dla ilustracji**; w UI bez zmian. Dokumenty wyglądu (`STYL_GRAFICZNY.md`, `grafika/*`) do aktualizacji przez Grafika; stary system designu – nieaktualny w części ilustracji |
+| D176 | **Narzędzie animacji v3** | Stare `tools/art/anim.py` i źródła `art/anim/*.json` (pixel art) → **archiwum**; nowe `tools/art/anim_v3.py` + opisy `art/anim_v3/*.json` odpowiadają obecnym animacjom v3 (powstaje równolegle). | Animator pracuje na `anim_v3`; `ZESPOL.md`/agenci wymagają aktualizacji (własność: Reżyser/autor) |
+| D177 | **Menu i wybór Kręgu** | Menu: zostaje `BEGIN` przy zapisanym życiu. Wybór Kręgu: pokazane 3 Kręgi, klik wybiera jeden, potem przycisk startu gry. Tagline v3 – później. | Zastępuje zakładki wyboru Kręgu; tagline „Borrowed time is paid in blood.” NIE wchodzi teraz; `BEGIN` zgodne z D172 (1) |
+| D178 | **Zaplecze i pomieszczenia v3** | Zaplecze jako panorama krypty v3 (szyldy, okno opisu + ENTER) – tak. Pomieszczenia (Chór, Alembik, Hakownia, Kaplica) w układzie v3 „ilustracja z lewej + panele z prawej” – tak, ekran po ekranie. | Przebudowa `backroom_screen.gd` i ekranów pomieszczeń (Grafik, bez Mechanika); POUR HIM IN sprawdzić względem akcji `survivor_*`. Górny/dolny pasek Zaplecza – otwarte |
+| D179 | **Koperty: układ v3** | Układ v3 (górny pasek, demon w kotarze, TIME PAUSED, legenda rzadkości) – tak. Zamknięta Koperta „CLICK TO TEAR IT OPEN” – tak („żeby było więcej zabawy”, Q-151: akcja/stan dla Mechanika). Podpis rzadkości pod odkrytą kartą – tak. Tło ekranu Koperty: zostają paski pauzy. 26 kart bez ilustracji v3 – dorysować dokładnie w stylu reszty. | Mechanik: akcja/stan zamkniętej Koperty (Q-151); Grafik: 26 ilustracji kart, klucze `strings.csv` dla podpisów rzadkości |
+| D180 | **Wybór postaci v3** | Wybór postaci wg v3 (roster z podpisami, `ROSTER x/5`, `STARTS WITH`) – tak; potem postacie do dopracowania (wyglądają słabo). | Grafik: ekran rostera; osobne zadanie: poprawa grafik postaci |
+| D181 | **Odblokowanie postaci i Pakt** | Odblokowanie postaci wg v3 – tak. Większe karty Paktu – tak. | Okno odblokowania (pasek celu, rząd NOW AVAILABLE), karta Paktu większa (wg G3: 590×700, ilustracja 250 px – wartości robocze) |
+| D182 | **Koniec życia pełnoekranowy** | Koniec życia pełnoekranowy ze sceną demona – tak, plus nowa animacja śmierci: demon otwiera paszczę i leci na gracza zielone światło. | Grafik: przebudowa ekranu; Animator: nowa animacja śmierci demona |
+| D183 | **Fazy demona wg Niepokoju** | Fazy demona od razu, wg etapu Niepokoju (1 → faza 1, 2–3 → faza 2, 4 i Próg → faza 3), bez Mechanika. | Mapowanie w `shackle_bits` (Grafik); Animator: ok. 6 taśm ust |
+| D184 | **Spojrzenia demona, idle_reduced** | Spojrzenia demona `loop=false` – na razie tak. `idle_reduced` Maszyn (generowane) – na razie OK. | Oba ustalenia „na razie”; do przeglądu przy szlifie grafik |
+| D185 | **Przejścia v3** | Przejścia v3 (piasek, tusz, klepsydra, welon) – tak; muszą być naprawdę szybkie (najwyżej upraszczamy). | Węzeł przejść w routerze; krótki czas ważniejszy niż efekt; `reduce_motion` bez zmian |
+| D186 | **Warsztat i Lada** | Warsztat (Budowa) wg v3 bez wyboru kryształu przy budowie, nazwa „BUILD A MACHINE” (rekomendacja). Lada: obecny układ, ale grafiki dużo bardziej szczegółowe. | Przebudowa `build_screen` (Grafik); co zmienić w demonie na Ladzie – otwarte |
+| D187 | **Szczegół Maszyny: tylko grafiki** | Szczegół Maszyny: tylko podmiana grafik. Propozycje nowej mechaniki (tier IV, wytrzymałość…) NIEPOTRZEBNE – odrzucone. | Wytrzymałość i tier IV pozostają poza grą (zgodnie z §3 „Brak wytrzymałości”) |
+| D188 | **Stół kreślarski, oferta schematu, tło Lady** | Stół kreślarski: zostaje „???” (reguła M5). Oferta schematu pełnoekranowa z paskiem czasu – tak. `bg_counter_reduced` – zrobić (zrobione). | Grafik: oferta pełnoekranowa; wariant `_reduced` tła Lady gotowy |
+| D189 | **Koniec gry v3 – teraz** | Koniec gry wg v3 (THE CIRCLE IS CLOSED, plansza Kręgu z 4 progami Niepokoju) – teraz. | Zastępuje rekomendację „po MVP”; Grafik, dane z `YearsSystem` tylko do odczytu |
+| D190 | **Pauza przy Kajdanach, wybór Kajdan, tło drzewka** | Pauza: przygaszenie zamiast pasków na Kajdanach/Scenie Demona – przyjąć. Wybór Kajdan: zostają przyciski z cenami. Tło drzewka Maszyny – zrobić nowe. | Paski pauzy zostają tam, gdzie D179 (Koperty); wybór Kajdan bez zmian (F9); Grafik: nowe tło drzewka (+ `_reduced`, gdy krew) |
+| D191 | **P-080 przyjęte: ceny Blizn poziom I ×2, II ×1,5 + cel tempa** | Autor (09.11.2026, przekazane przez Reżysera): P-080 przyjęte. `data/perks/*.tres → base_cost`: poziom I 4/5 → **8/10** (sand_reserve, longer_queue, cheap_envelopes → 8; chalk_outline, fifth_slot, quick_recruit → 10), poziom II 8/9 → **12/14** (slow_grains → 12; deeper_pockets, ripe_sinners, scrap_stash, steady_hand, torn_corner → 14); poziom III+ bez zmian. Nowy cel tempa `perki/01` §9: **po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6** (≥ 7 wraca po krzywej D7, M13). | Wdraża Projektant perków (dane + `docs/perki/01_drzewo_blizn.md`, suma cen 750 → 806); Kustosz: `balans.md` §6 nie jest jego plikiem – cel tempa zgłoszony w Q-247; Analityk po wdrożeniu: `regresja/m3_blizny`, `m4_lada`, `m13/blizny_weryfikacja`. Zastępuje cel „≥ 3 perki po 5 życiach” |
+| D192 | **P-081 przyjęte: Szał 40 → 120 Krwi** | Autor (09.11.2026): P-081 przyjęte – `data/balance.json → counter.frenzy_cost` 40 → **120**. Cena rosnąca z zakupami (opcja B) – **do decyzji w M13**. | Wdraża Mechanik (+ `mechaniki/08` §2.5); pomiar: krwawy konto średnie −19% długości życia |
+| D193 | **Tier III Maszyn (Q-248): „pomyślimy później”** | Autor (09.11.2026): „pomyślimy później”. **Nie decyzja o zasadzie** – Q-248 zostaje otwarte (martwy element tier III 0/252 żyć), wraca w M13. | Bez zmian w grze i danych |
+| D194 | **Regresja i silnik Analityka do M12 + v3** | Autor (09.11.2026): „Analityk ma dużo do nadrobienia, jesteśmy dużo dalej” → pełna regresja i rozszerzenie silnika symulacji do stanu **M12 + v3** (w tym pominięcia z D174 a: bot `nowicjusz`, Q-134, Q-225). | Zadanie w `KOLEJKA.md` (Q-249) dla Analityka; nie wznawia M13 |
+| D195 | **Karta panelu Piwnicy: nazwy** | Autor (09.11.2026): karta prawego panelu w życiu to **„THE MACHINE”** (drzewko Maszyny), między życiami **„PERK TREE”** (Drzewo Blizn). | Grafik/Mechanik: `run.cellar_panel` (API §4.11); SLOWNIK bez nowych id |
+| D196 | **Koniec gry: CONTINUE i plansza Kręgu** | Autor (09.11.2026): na ekranie Końca gry przycisk **„CONTINUE”**; **plansza Kręgu jest obowiązkowa przed `continue_end`**. | Uściśla D189; `continue_end` dostępne dopiero po planszy |
+| D197 | **Dymek demona widoczny zawsze** | Autor (09.11.2026): dymek demona widoczny zawsze; **ostatnia kwestia przygaszona** (`SPEECH_STAYS` potwierdzone). | Zamyka „do potwierdzenia” ze STAN (Piwnica J4) |
+| D198 | **26 kart z systemu designu wdrożone** | Autor (09.11.2026): 26 ilustracji kart z systemu designu wdrożone (zamyka brak z D179). | Grafik: wpisy w `data/assets.json` |
+| D199 | **Płynność Maszyn: przenikanie 12–16 fps** | Autor (09.11.2026): płynność Maszyn – przenikanie (crossfade) **12–16 fps**, **placeholder**; docelowo klatki pośrednie z systemu designu. | Animator A5 (`tween: crossfade`); wariant B przyjęty |
+| D200 | **Animacja śmierci zaakceptowana** | Autor (09.11.2026): animacja śmierci demona (`demon_death_beam`) zaakceptowana. | Zamyka część D182; synchronizacja z systemem designu |
+| D201 | **ESC na ekranie Koperty** | Wdrożone wg rekomendacji Reżysera, autor nie zaprzeczył (09.11.2026): ESC na ekranie Koperty = menu pauzy; BACK dopiero po zabraniu kart. | Oznaczenie „wdrożone wg rekomendacji” (jak D83) |
+
+Cytat: „Wygląd v3 jest kanonem … Pixel art i 17 tokenów zostają tylko w UI” oraz „stare anim.py … → archiwum; nowe anim_v3.py” (09.11.2026, przekazane przez Reżysera).
+
+Cytat D191–D201: decyzje autora z 09.11.2026 przekazane przez Reżysera (D193: „pomyślimy później”; D194: „Analityk ma dużo do nadrobienia, jesteśmy dużo dalej”); D201 wdrożone wg rekomendacji, bez zaprzeczenia autora.
+
+Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, przekazane przez Reżysera (m.in. „żeby było więcej zabawy” – D179; „muszą być naprawdę szybkie” – D185; „propozycje nowej mechaniki NIEPOTRZEBNE” – D187). Uwagi autora z gry (Blizny za szybko – P-077, rozstrzygnięte D191/D192, prawy panel Piwnicy, grafika, płynność animacji, demon na Ladzie, Alembik) to **nie decyzje** – zob. P-077…P-079 i `KOLEJKA.md`.
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -665,6 +705,11 @@ Cytat: polecenia autora z 08.11.2026 przekazane przez Reżysera (pauza kamieni p
 | Format `intro.json` | Kamień M12 §5: `[{text_key, image}]` | D169: `{slides: [{id, text_key, art_id, reduced}]}` | **D169** |
 | Font polskich liter | Silkscreen + fallback Pixelify (STYL) | D170: baza `BT Silkscreen PL` (A), wygląd niedokończony i odłożony | **D170** |
 | Kolejność kamieni po M12 | Plan: M13 Balans i symulator, M14 Steam | D173: pauza kamieni po M12, M13 wstrzymany decyzją autora | **D173** |
+| Wygląd ilustracji świata | F1/F3, `STYL_GRAFICZNY.md`, `grafika/00`: pixel art ×3/×2 w 17 tokenach, Nearest, bez przezroczystości i antyaliasingu | D175: ilustracja tuszem v3, filtr liniowy, przezroczystość dozwolona; pixel art i 17 tokenów tylko w UI | **D175** |
+| Narzędzie animacji | `tools/art/anim.py`, `art/anim/*.json` (pixel art) | D176: `tools/art/anim_v3.py`, `art/anim_v3/*.json`; stare → archiwum | **D176** |
+| Wybór Kręgu w menu | Zakładki (F9, rekomendacja G4) | D177: 3 Kręgi, klik wybiera, osobny przycisk startu | **D177** |
+| Koniec gry (plansza Kręgu) | Rekomendacja G7: po MVP | D189: wg v3 teraz | **D189** |
+| Szczegół Maszyny v3 | Pomysły tier IV, wytrzymałość, naprawa (paczka v3) | D187: tylko podmiana grafik, mechanika odrzucona | **D187** |
 
 ---
 
@@ -716,6 +761,9 @@ Cytat: polecenia autora z 08.11.2026 przekazane przez Reżysera (pauza kamieni p
 | 2026-11-08 | Sekcja 2.29 (D150–D156: zamknięcie M10 – P-068 A, P-069 A, P-070 A zatwierdzone wg D83, P-067 odroczona do M13 (kierunek B), cyfry Silkscreen w `hd-body`, akceptacja stylu M10, ROBOCZE M10); zmiany D145 (węzły, Okup −40%, 8 stopni), D149 (strojenie → M13); 5 wierszy w §3; statusy P-067…P-070 w §7; nowa P-071. | Kustosz (na polecenie Reżysera) |
 | 2026-11-08 | Sekcja 2.30 (D157–D165: zamknięcie M11 – P-072 A, P-073 A (zmiana D22 „minus”), P-074 A (zmiana H3), Q-204 a–j, Q-211, styl M11, Q-213 → M13 zatwierdzone wg D83); 4 wiersze w §3; statusy P-072…P-074 w §7; nowa P-075. | Kustosz (na polecenie Reżysera) |
 | 2026-11-08 | Sekcja 2.31 (D166–D174: zamknięcie M12 – Q-216 dźwięk = Animator, Q-221 węzły zamiast autoloadu i kontrole w GUT, Q-217 format intro, Q-004 A wdrożone częściowo, Q-227, ROBOCZE Q-224 b; polecenia autora: pauza kamieni po M12, pominięcia regresji/`nowicjusza`/PL liter/wycieku audio/koloru Theme); 6 wierszy w §3; P-075, P-076 zostają otwarte. | Kustosz (na polecenie Reżysera) |
+| 2026-11-09 | Sekcja 2.32 (D175–D176: wygląd v3 kanonem – pixel art tylko w UI; narzędzie animacji `anim_v3`); 2 wiersze w §3. | Kustosz (na polecenie autora) |
+| 2026-11-09 | Sekcja 2.32 rozszerzona o D177–D190 (odpowiedzi autora o wdrożenie v3); 3 wiersze w §3; P-077…P-079 (uwagi z gry). | Kustosz (na polecenie Reżysera) |
+| 2026-11-09 | Sekcja 2.32: D191–D201 (P-080 i P-081 przyjęte; Q-248 „pomyślimy później”; regresja Analityka do M12+v3; nazwy kart panelu, CONTINUE, dymek, 26 kart, płynność Maszyn, animacja śmierci, ESC Koperty); P-080/P-081 → zatwierdzone. | Kustosz (na polecenie Reżysera) |
 
 ---
 
@@ -1006,3 +1054,36 @@ Opcje: A) 3 warianty po stylu (wyżej) B) jedno zakończenie D11 dla wszystkich,
 Rekomendacja: A – po MVP (D11: zakończenia narracyjne poza M12); koszt: ok. 9 wierszy CSV + 3 ilustracje + wybór klucza w `YearsSystem` (dziś `DEMON_END_%d`); styl i tak liczy `RunProfile`. C później, gdy postacie będą miały głos.
 Dotyczy: D11, `mechaniki/11` (Scena Demona, finał), `years_system.gd` (klucze `DEMON_END_*`), `locale/strings.csv`, `docs/perki/teksty_demona.md` §5, POZA_MVP (zakończenia narracyjne).
 Status: otwarta
+
+### P-077 · 2026-11-09 · autor (uwaga z gry, przekazana przez reżysera) · Blizny lecą za szybko; wyrównanie balansu po M5
+Propozycja: po 10 min gry odblokowuje się dużo Drzewa Blizn – zbadać tempo Blizn i wyrównać balans przynajmniej po M5. Opcje: A) Analityk mierzy tempo Blizn/odblokowań i proponuje korekty cen/zysków B) odłożyć do M13 (rekomendacja: A, to uwaga autora, nie decyzja). Dotyczy: `docs/balans.md`, Drzewo Blizn, M13. Status: otwarta
+### P-078 · 2026-11-09 · autor (uwagi z gry) · Jakość grafiki i animacji
+Propozycja: grafika ogólnie do podniesienia; animacje płynniejsze (więcej klatek/fps); demon w sklepie (Lada) do zmiany; Alembik – zupełnie inny koncept wyglądu. Szczegóły (co w demonie, jaki koncept Alembiku) – **otwarte pytania do autora**. Dotyczy: Grafik, Animator, D186. Status: otwarta
+### P-079 · 2026-11-09 · autor (uwaga z gry) · Prawy panel Piwnicy „fest do poprawy”
+Propozycja: przebudować prawy panel Piwnicy; wiąże się z układem J4 (10 pytań otwartych). Dotyczy: Piwnica, Grafik. Status: otwarta (czeka na odpowiedzi J4)
+
+### P-080 · 2026-11-09 · analityk (P-077, uwaga autora 09.11) · Tempo Blizn: za szybki jest początek drzewa (tanie perki I–II), nie przelicznik – ceny poziomu I ×2, II ×1,5
+Pomiar [sim] (`sim/wyniki/2026-11-09-blizny-tempo/`, powtórka w `…-blizny-weryfikacja/` `teraz` – 300/300 żyć identycznych; kampania od świeżego konta, Skazaniec, 10 żyć, 5 botów stylu + losowy, seedy 21000–26000, pełna gra, commit a16ba97 + zmiany v3): **życie 1** 3,2–4,5 min → **7,5–9 Blizn** (2,0–2,3 Blizny/min; czas 2,5–4 + Lata 1,5–3 + premie 2–4); **po 10 min gry** (1,5–2 życia) **16–20 Blizn = 2,5–3 perki** z 34; po 5 życiach 31–54 Blizn / 3–6 perków; po 10 życiach 52–110 Blizn / 4–8 perków (4–8% ceny drzewa 1311 z dopłatą +1). Zapis autora (`user://save.json`, 09.11 10:53): 1 życie 5:47, 10 Lat, **12 Blizn**, 0 perków – zgodny z botami (+40% od krwawego). Wniosek: cel `perki/01` §9 „≥ 3 perki po 5 życiach” jest osiągany już po **2 życiach / 10 min** (cel to dolna granica, stąd odczucie „za szybko”), a **koniec drzewa jest 4–10× za wolny** (ekstrapolacja: całe drzewo w życiu 104–266 vs 22–25) – bo życia botów są poniżej D7 (życie 10: 1,4–8,5 min vs 10–15). [papier] Na krzywej D7 obecny wzór daje Σ ≈ 1254 Blizn do życia 25 → przelicznik jest dobry dla końca; problemem jest 12 perków I–II po 4–9 Blizn (Σ 80) przy dochodzie 8–17 Blizn/życie.
+Dźwignie (jedna na wariant, te same seedy, `…-blizny-dzwignie/`): (a) premie co życie 0 → Σ ż10 −18…−44%, 10 min: 2 perki; (b) `life.scars_per_minute` 1,0 → 0,5 → Σ ż10 −22…−25%, **> 2 życia bez zakupu u automation i dusznego (3) – alarm D7**; (c) ceny I–II ×2 → 10 min 1–1,5 perku, Σ Blizn bez zmian (tier II 16–18 > tier III 16 – cennik niemonotoniczny, odrzucone na rzecz d).
+Propozycja (d, zweryfikowana `…-blizny-weryfikacja/` `ceny-I2-II15`): `data/perks/*.tres → base_cost` – **poziom I ×2**: sand_reserve, longer_queue, cheap_envelopes 4 → **8**; chalk_outline, fifth_slot, quick_recruit 5 → **10**; **poziom II ×1,5**: slow_grains 8 → **12**; deeper_pockets, ripe_sinners, scrap_stash, steady_hand, torn_corner 9 → **14**; poziom III+ bez zmian (16…). Wynik: po 10 min **1–1,5 perku** (było 2,5–3), po życiu 1: 0,5–1 (było 1–1,5), po 5 życiach 2–4 (3–6), po 10 życiach 3–7 (4–8); **Blizny zarobione bez zmian** (Σ ż10 50–110), drzewo +56 (1311 → 1367, +4%), > 2 życia bez zakupu: maks. 2 (jak dziś; hazardzista 4 – było 5); 0 odrzuceń. Cel `perki/01` §9 do korekty: „po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6” (≥ 7 po 10 życiach wraca, gdy krzywa życia dojdzie do D7 – M13).
+Opcje: A) ceny I ×2 / II ×1,5 (wyżej) B) premie tylko przy pierwszym razie na koncie (zmiana zasady, Mechanik) – mniej Blizn także w późnych życiach C) zostaje, czekamy na krzywą D7 (M13). Czego symulacja nie pokazuje: czy 1 perk po pierwszym życiu jest „wystarczająco nagradzający”, czas ekranów człowieka (boty mają 0 s pauzy – przyjęto +45 s/życie).
+Rekomendacja: A (koszty przed efektami; nie rusza końca drzewa).
+Dotyczy: D6, D72, `data/perks/` (Projektant perków), `docs/perki/01_drzewo_blizn.md` §9, `docs/balans.md` §6; P-077
+Status: zatwierdzona (→ D191)
+
+### P-081 · 2026-11-09 · analityk (P-077 „wyrównanie po M5”, D7) · Szał za stałe 40 Krwi – krwawy na koncie średnim żyje 3,2× dłużej niż duszny
+Pomiar [sim] (`sim/wyniki/2026-11-09-przeglad-m5/`, pełna gra, Skazaniec, 7 botów × konto nowe/średnie × 6 seedów 31000–36000 × 3 życia): konto nowe – krwawy 250–320 s vs duszny 190–224 s (×1,3–1,4, w normie D78); **konto średnie – krwawy 761–976 s vs duszny 301–306 s (×2,5–3,2)**, pol-na-pol 402–454, ostrożny 527–600. Krwawy wydaje na Szał 1780–2900 Krwi/życie (ok. 45–70 zakupów – obie Maszyny stale ×1,5), Passa na ×2,0 przez 42–58% życia (snowball > 0,30), okno 180 s maks. −0,06 s/s (blisko nieskończonego życia). Szał kosztuje stałe 40 Krwi przy łupie 750–1150/min; inne pozycje Lady rosną (Upust %, Okup stopnie).
+Weryfikacja (`…-przeglad-m5-szal/`, sweep `counter.frenzy_cost` 40/80/120, krwawy, te same seedy): 80 → życie średniego konta 791–899 s (−6%); **120 → 665–781 s (−19%)**, Passa ×2,0 11–48% życia, konto nowe bez zmian (250/313/320 s), 0 alarmów. Krwawy wydaje na Szał jeszcze więcej (2340–5040 Krwi) – Krew nie ma innego ujścia; Szał nie jest jedynym źródłem przewagi (Okup 1175–2175 Dusz, Danina) → sama cena **nie domyka** celu ≤ 1,5× dusznego.
+Propozycja: `data/balance.json → counter.frenzy_cost` 40 → **120** (krok w dobrą stronę, bez wpływu na wczesne życia); docelowo cena Szału rosnąca z zakupami jak Upust (zmiana zasady – Mechanik) i ujście Dusz w czas dla dusznego (Q-113, D95) – pomiar w M13.
+Opcje: A) 120 B) zasada „+X% za każdy Szał w życiu” (Mechanik, osobny pomiar) C) zostaje do M13.
+Rekomendacja: A teraz, B do decyzji w M13.
+Dotyczy: D7, D78, `mechaniki/08` §2.5, `data/balance.json → counter`
+Status: zatwierdzona (→ D192; opcja B – do decyzji w M13)
+
+### P-082 · 2026-11-10 · analityk (Q-134, D97 / P-041, Q-249) · Spowiednik skraca życie o 12% także u gracza z opóźnieniami – czekanie pomocnika (P-041 B) tego nie naprawi
+Pomiar [sim] (`sim/wyniki/2026-11-10-m12-nowicjusz-pomocnicy/`, Skazaniec, konto średnie, start 400 s = „życie D7”, bez najmu – sama rekrutacja Ocalonych, 10 par seedów 1–10): bot `nowicjusz` (2–6 s między turami, 10% błędnych położeń) – iloraz par życie(pomocnik)/życie(brak): **Kat ×1,18** (IQR 0,97–1,39), **Spowiednik ×0,88** (IQR 0,81–1,03; 5/10 par < 0,90); gracz zawsze obecny (pol-na-pol) na tych samych seedach: Kat ×1,05, Spowiednik ×0,88. Mediany: brak 398 s, Kat 481 s, Spowiednik 381 s (nowicjusz). Spowiednik czeka 14% czasu, Kat 24%; 0 odrzuceń.
+Wniosek: warunek D97 („opcja B tylko, gdy pomocnik nadal skraca życie > 10%”) jest spełniony **tylko dla Spowiednika** i na granicy (−12%, szum 10 par ±15 pp). Strata nie zależy od uwagi gracza (nowicjusz = pol-na-pol co do setnej), więc „pomocnik czeka X s” (P-041 B) jej nie usunie – przyczyną jest wartość Pokuty (Dusze bez czasu, D80), a nie kolizja z graczem. Kat u gracza z opóźnieniami wydłuża życie (+18%).
+Opcje: A) bez zmian; Spowiednik wraca razem z ujściem Dusz w czas dla stylu dusznego (Q-113, D95) w M13 B) P-041 B mimo wszystko (Mechanik: pomocnik nie bierze ofiary przez X s po położeniu ręcznym) – przewidywany wynik ±0 C) Spowiednik +X pkt Próby / Pokuty (liczba – osobny sweep w M13).
+Rekomendacja: A.
+Dotyczy: D97, D80, D95, `mechaniki/07` §2.4, Q-113, Q-134
+Status: propozycja

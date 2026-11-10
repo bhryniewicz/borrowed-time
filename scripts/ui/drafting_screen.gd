@@ -1,27 +1,31 @@
-# Stół kreślarski (M5; makieta ScreenSchematics v141 – system designu D56; spec docs/grafika/ekrany/drafting.md).
-# Pełny ekran 1920×1080 nad Piwnicą: tło w paski pauzy, pergamin `schem_parchment` ×3 od (30,102), trzy kolumny
-# rodzin (Wyrok 84, Próba 231, Pokuta 378 – siatka 640×360; tier II ±32), rzędy 292/216/140/76, linie tuszu
-# szyną pod podpisem wyższego węzła (Bresenham ×3), węzły `SchemBits.node_art`, górny pasek 96 px, panel 548 px.
-# Dane: `snapshot.run.schematics.nodes[]` + akcje `buy_schematic` (cena, `why_disabled`, `crystals_auto`).
-# BUY → `decide(buy_schematic {schematic, crystals?})`; BACK / Esc → `close_screen` (pauzę zdejmuje akcja).
+# Stół kreślarski (M5; spec docs/grafika/ekrany/drafting.md). E1 (etap 3, 09.11.2026): układ 1:1 ze wzorcem v3
+# `Screens/flow/05-schematics` – górny pasek (‹ BACK TO THE CELLAR, tytuł + podtytuł, tabliczka TIME PAUSED, pod nią
+# MACHINES n / 12, kafle Krew / Dusze / Złom / 4 kryształy), pergamin `schem_parchment` w ciemnej ramie z nitami
+# (x 20…1476, y 116…1060), trzy kolumny rodzin (Wyrok 272, Próba 748, Pokuta 1225; tier II ±100), węzły 130 px
+# w rzędach 277/436/673/896, podpisy na podkładkach, linie tuszu szyną nad niższym węzłem; prawy panel (x 1492…1884):
+# SCHEMATIC + BUILDS ›, nazwa, linia rodziny, tagi, opis, SCHEMATIC COST z wyborem kryształu, GOAL, notka, BUY.
+# Nieznane Maszyny – `???` (D188). Dane: `snapshot.run.schematics.nodes[]` + akcje `buy_schematic` (cena,
+# `why_disabled`, `crystals_auto`). BUY → `decide(buy_schematic {schematic, crystals?})`; BACK / Esc → `close_screen`.
 # Zakup: plama tuszu + pieczęć (taśmy Animatora `schematics_*`); „Ogranicz ruch” → od razu stan końcowy.
 class_name DraftingScreen
 extends Control
 
 signal close_requested
 
-const S := 3
-const PARCH_AT := Vector2(10, 34)  # siatka 640×360
-const COL_X := {"verdict": 84, "trial": 231, "penance": 378}
-const ROW_Y := {1: 292, 2: 216, 3: 140, 4: 76}
+const FRAME := Rect2(20, 116, 1456, 944)  # ciemna rama pergaminu
+const PARCH := Rect2(42, 132, 1412, 912)  # pergamin (ilustracja v3 rozciągnięta w ramie)
+const RIVETS: Array[Vector2] = [Vector2(56, 147), Vector2(1437, 147), Vector2(56, 1021), Vector2(1437, 1021)]
+const COL_X := {"verdict": 272, "trial": 748, "penance": 1225}
+const ROW_Y := {1: 896, 2: 673, 3: 436, 4: 277}  # środki węzłów (px ekranu)
 const FAM_ORDER: Array[String] = ["verdict", "trial", "penance"]
-const FAM_Y := 38
-const TIER_DX := 32
-const LABEL_W := 216
-const RAIL_DY := 47  # szyna linii pod podpisem wyższego węzła
-const TOP_H := 96
-const SIDE := Rect2(1368, 96, 548, 984)
-const MINI := 66  # karta podglądu (px grafiki) ×3
+const FAM_Y := 189
+const TIER_DX := 100
+const NODE := 130.0
+const LABEL_GAP := 26  # od dolnej krawędzi węzła do podpisu (miejsce na pieczęć)
+const RAIL_UP := 25  # szyna linii nad górną krawędzią niższego węzła
+const SIDE := Rect2(1492, 116, 392, 944)
+const SIDE_W := 392 - 2 * 3 - 2 * 12  # szerokość treści panelu
+const SIDE_NODE := 116.0
 const CRYSTALS: Array[String] = ["quartz", "garnet", "onyx", "opal"]
 const CUR_KEYS := {"verdict": "UI_DRAFT_CUR_VERDICT", "trial": "UI_DRAFT_CUR_TRIAL",
 	"penance": "UI_DRAFT_CUR_PENANCE"}
@@ -31,18 +35,18 @@ var selected := ""
 var _world: Control
 var _edges: SchemEdges
 var _labels: Control
-var _top: HBoxContainer
+var _top: Control
 var _side: VBoxContainer
 var _fx: Control
 var _nodes: Dictionary = {}  # id → node (snapshot)
-var _centers: Dictionary = {}  # id → Vector2i (siatka)
+var _centers: Dictionary = {}  # id → Vector2 (px ekranu)
 var _cry_sel: Array[String] = []
 var _sig := ""
 
 
 class SchemEdges:
 	extends Control
-	## [[punkty siatki], styl] – styl: bought / next / leg / locked
+	## [[punkty px ekranu], styl] – styl: bought / next / leg / locked; tylko odcinki poziome i pionowe.
 	var paths: Array = []
 
 	func _draw() -> void:
@@ -52,46 +56,51 @@ class SchemEdges:
 		for p: Array in sorted:
 			var pts: Array = p[0]
 			var st: String = p[1]
-			var k := 0
+			var w := 4.0 if st == "bought" else 3.0
+			var c := Pal.VOID
+			var dash := Vector2(0, 0)  # [kreska, przerwa]; 0 = ciągła
+			match st:
+				"next":
+					dash = Vector2(12, 6)
+				"leg":
+					dash = Vector2(9, 6)
+					c = Pal.BLOOD
+				"locked":
+					dash = Vector2(6, 6)
+					c = Pal.FLESH_DARK
 			for i in pts.size() - 1:
-				for q: Vector2i in _line(pts[i], pts[i + 1]):
-					var on := true
-					var c := Pal.VOID
-					match st:
-						"next":
-							on = k % 5 < 3
-						"leg":
-							on = k % 4 < 2
-							c = Pal.SCAB
-						"locked":
-							on = k % 3 == 0
-							c = Pal.FLESH_DARK
-					k += 1
-					if on:
-						draw_rect(Rect2(Vector2(q) * S, Vector2(S, S)), c)
-						if st == "bought":
-							draw_rect(Rect2(Vector2(q + Vector2i(1, 0)) * S, Vector2(S, S)), c)
+				_seg(pts[i], pts[i + 1], w, c, dash)
 
-	static func _line(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
-		var out: Array[Vector2i] = []
-		var dx := absi(b.x - a.x)
-		var sx := 1 if a.x < b.x else -1
-		var dy := -absi(b.y - a.y)
-		var sy := 1 if a.y < b.y else -1
-		var e := dx + dy
-		var p := a
-		while true:
-			out.append(p)
-			if p == b:
+	func _seg(a: Vector2, b: Vector2, w: float, c: Color, dash: Vector2) -> void:
+		var d := b - a
+		var length := d.length()
+		if length <= 0.0:
+			return
+		var dir := d / length
+		var t := 0.0
+		while t < length:
+			var e := length if dash.x <= 0.0 else minf(length, t + dash.x)
+			var p0 := a + dir * t
+			var p1 := a + dir * e
+			var r := Rect2(p0.min(p1) - Vector2(w, w) / 2.0, (p1 - p0).abs() + Vector2(w, w))
+			draw_rect(Rect2(r.position.round(), r.size.round()), c)
+			if dash.x <= 0.0:
 				break
-			var e2 := 2 * e
-			if e2 >= dy:
-				e += dy
-				p.x += sx
-			if e2 <= dx:
-				e += dx
-				p.y += sy
-		return out
+			t = e + dash.y
+
+
+class Rivets:
+	extends Control
+	## Nity ramki pergaminu (ilustracja – gładkie koła): łeb `bone-shade`, obwódka `void`, nacięcie.
+	var at: Array[Vector2] = []
+
+	func _draw() -> void:
+		for p: Vector2 in at:
+			draw_rect(Rect2(p - Vector2(15, 15), Vector2(30, 30)), Pal.VOID)
+			draw_circle(p, 11.0, Pal.VOID, true, -1.0, true)
+			draw_circle(p, 9.0, Pal.BONE_SHADE, true, -1.0, true)
+			draw_circle(p + Vector2(-2, -2), 4.0, Pal.BONE, true, -1.0, true)
+			draw_line(p - Vector2(6, 0), p + Vector2(6, 0), Pal.VOID, 3.0, true)
 
 
 func setup(args: Dictionary) -> void:
@@ -101,20 +110,34 @@ func setup(args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var stripes := TextureRect.new()
-	stripes.texture = UiAssets.texture(&"theme_9p_stripes_pause")
-	stripes.stretch_mode = TextureRect.STRETCH_TILE
-	stripes.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	stripes.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	stripes.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(stripes)
+	var bg := ColorRect.new()
+	bg.color = Pal.INK
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
 	_world = Control.new()
 	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_world.size = Vector2(1920, 1080)
 	add_child(_world)
-	var parch := UiAssets.sprite(UiAssets.blood_variant(&"schem_parchment"), S)
-	parch.position = PARCH_AT * S
+	var frame := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2], [Pal.VOID, 3]], Pal.VOID_2, 6, Vector4.ZERO)
+	frame.position = FRAME.position
+	frame.size = FRAME.size
+	frame.custom_minimum_size = FRAME.size
+	_world.add_child(frame)
+	var parch := TextureRect.new()
+	parch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parch.texture = UiAssets.texture(UiAssets.blood_variant(&"schem_parchment"))
+	parch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	parch.stretch_mode = TextureRect.STRETCH_SCALE
+	UiAssets.linear(parch)
+	parch.position = PARCH.position
+	parch.size = PARCH.size
 	_world.add_child(parch)
+	var riv := Rivets.new()
+	riv.at = RIVETS
+	riv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	riv.size = Vector2(1920, 1080)
+	_world.add_child(riv)
 	_edges = SchemEdges.new()
 	_edges.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_edges.size = Vector2(1920, 1080)
@@ -127,16 +150,17 @@ func _ready() -> void:
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx.size = Vector2(1920, 1080)
 	add_child(_fx)
-	add_child(_top_bar())
-	var side := PanelContainer.new()
+	_top = Control.new()
+	_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top.size = Vector2(1920, 112)
+	add_child(_top)
+	var side := J4Box.make([[Pal.INK, 3]], Pal.VOID_2, 0, Vector4(12, 18, 12, 16))
 	side.position = SIDE.position
 	side.size = SIDE.size
+	side.custom_minimum_size = SIDE.size
 	side.clip_contents = true
 	side.mouse_filter = Control.MOUSE_FILTER_STOP
-	var sb := SchemBits.flat(Pal.VOID_2, 0, Vector4(28, 20, 28, 24))
-	sb.border_width_left = 4
-	side.add_theme_stylebox_override(&"panel", sb)
-	_side = UiBits.vbox(12)
+	_side = UiBits.vbox(6)
 	side.add_child(_side)
 	add_child(side)
 	for s: Signal in [EventBus.schematic_bought, EventBus.currency_changed, EventBus.crystal_spent,
@@ -179,7 +203,7 @@ func refresh() -> void:
 	_build_side(snap)
 
 
-## Środki węzłów w siatce 640×360: kolumna rodziny, tier II ±32 wg `pos.x` względem tier I tej rodziny.
+## Środki węzłów (px ekranu): kolumna rodziny, tier II ±100 wg `pos.x` względem tier I tej rodziny.
 func _layout() -> void:
 	_centers.clear()
 	var center_x := {}
@@ -193,7 +217,7 @@ func _layout() -> void:
 		var dx := 0
 		if t == 2:
 			dx = signi(int(float((n.get("pos", [0, 0]) as Array)[0]) - float(center_x.get(fam, 0.0)))) * TIER_DX
-		_centers[id] = Vector2i(int(COL_X.get(fam, 0)) + dx, int(ROW_Y[t]))
+		_centers[id] = Vector2(int(COL_X.get(fam, 0)) + dx, int(ROW_Y[t]))
 
 
 func _first_pick() -> String:
@@ -218,25 +242,24 @@ func _build_world() -> void:
 	_edges.paths = paths
 	_edges.queue_redraw()
 	UiBits.clear(_labels)
-	for fam in FAM_ORDER:
-		_labels.add_child(_fam_head(fam))
 	for id: String in _nodes:
 		var n: Dictionary = _nodes[id]
-		var c: Vector2i = _centers[id]
-		var art := SchemBits.node_art(n, id == selected)
-		art.position = Vector2(c.x - SchemBits.NODE_PX / 2, c.y - SchemBits.NODE_PX / 2) * S
+		var c: Vector2 = _centers[id]
+		var art := SchemBits.node_art_px(n, id == selected, NODE)
+		art.position = c - Vector2(NODE, NODE) / 2.0
 		_labels.add_child(art)
 		RoomBits.clickable(art, _select.bind(id))
 		art.tooltip_text = SchemBits.tooltip(n)
 		if SchemBits.unknown(n) and str(n.get("state", "")) == "goal":
-			var q := UiBits.label("???", &"LabelPlaque", Pal.FLESH_DARK)
-			q.add_theme_font_size_override(&"font_size", 40)
+			var q := UiBits.label("? ? ?", &"LabelTitle", Pal.SCAB)
 			q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			q.size = Vector2(162, 40)
-			q.position = Vector2(c.x * S - 81, (c.y - 7) * S)
+			q.size = Vector2(NODE, 40)
+			q.position = c - Vector2(NODE / 2.0, 20)
 			_labels.add_child(q)
 		if not bool(n.get("legendary", false)):
 			_labels.add_child(_node_label(n, c))
+	for fam in FAM_ORDER:
+		_fam_head(fam)
 
 
 func _edge_state(a: Dictionary, b: Dictionary) -> String:
@@ -248,14 +271,18 @@ func _edge_state(a: Dictionary, b: Dictionary) -> String:
 	return "next" if ab else "locked"
 
 
-func _route(a: Vector2i, b: Vector2i) -> Array:
-	if a.x == b.x:
-		return [a, b]
-	var my := mini(a.y, b.y) + RAIL_DY
-	return [a, Vector2i(a.x, my), Vector2i(b.x, my), b]
+## Szyna nad górną krawędzią niższego węzła (linia schodzi spod podpisu wyższego).
+func _route(a: Vector2, b: Vector2) -> Array:
+	var lo := a if a.y > b.y else b
+	var hi := b if lo == a else a
+	var my := lo.y - NODE / 2.0 - RAIL_UP
+	if is_equal_approx(a.x, b.x):
+		return [hi + Vector2(0, NODE / 2.0), lo - Vector2(0, NODE / 2.0)]
+	return [hi, Vector2(hi.x, my), Vector2(lo.x, my), lo - Vector2(0, NODE / 2.0)]
 
 
-func _fam_head(fam: String) -> Control:
+## `■ VERDICT · 2 / 4 · BLOOD` – wyśrodkowany nad kolumną (szerokość z treści – bez ucinania).
+func _fam_head(fam: String) -> void:
 	var row := UiBits.hbox(10)
 	row.add_child(SchemBits.fam_dot(fam, 16, 3))
 	var n := 0
@@ -265,27 +292,40 @@ func _fam_head(fam: String) -> Control:
 			total += 1
 			if str(x.get("state", "")) == "bought":
 				n += 1
-	row.add_child(UiBits.label("%s · %d / %d · " % [SchemBits.family_name(fam), n, total], &"LabelTitle", Pal.VOID))
-	row.add_child(UiBits.label(tr(CUR_KEYS[fam]), &"LabelTitle", Pal.FLESH_DARK))
-	row.size = Vector2(420, 24)
-	row.position = Vector2(int(COL_X[fam]) * S - 210, FAM_Y * S)
-	return row
+	row.add_child(UiBits.label("%s · %d / %d" % [SchemBits.family_name(fam), n, total], &"LabelTitle", Pal.VOID))
+	var cur := UiBits.label("· " + tr(CUR_KEYS[fam]), &"LabelLabel", Pal.FLESH_DARK)
+	cur.uppercase = true
+	row.add_child(cur)
+	_labels.add_child(row)
+	row.reset_size()
+	var sz := row.get_combined_minimum_size()
+	row.size = sz
+	row.position = Vector2(roundf(int(COL_X[fam]) - sz.x / 2.0), roundf(FAM_Y - sz.y / 2.0))
 
 
 ## Podpis: nazwa 16 `void` na podkładce `bone-shade` + stan w kolorze stanu.
-func _node_label(n: Dictionary, c: Vector2i) -> Control:
+func _node_label(n: Dictionary, c: Vector2) -> Control:
 	var col := UiBits.vbox(4)
-	col.size = Vector2(LABEL_W, 0)
+	var w := 240.0
+	col.size = Vector2(w, 0)
 	var st := str(n.get("state", ""))
-	col.position = Vector2(c.x * S - LABEL_W / 2, (c.y + 27 + (5 if st == "goal" else 3)) * S)
-	for pair: Array in [[SchemBits.name_of(n), Pal.VOID], [SchemBits.status_text(n), SchemBits.state_color(st)]]:
-		var p := SchemBits.box(Pal.BONE_SHADE, 0, Vector4(4, 2, 4, 2))
+	col.position = Vector2(c.x - w / 2.0, c.y + NODE / 2.0 + LABEL_GAP - 12)
+	for pair: Array in [[SchemBits.name_of(n), Pal.VOID], [SchemBits.status_text(n), _state_col(st)]]:
+		var p := SchemBits.box(Pal.BONE_SHADE, 0, Vector4(6, 2, 6, 2))
 		p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		var l := UiBits.label(str(pair[0]), &"LabelLabel", pair[1])
 		l.uppercase = true
 		p.add_child(l)
 		col.add_child(p)
 	return col
+
+
+## Kolor podpisu stanu (wzorzec v3: BOUGHT/BUY/cel `blood`-czerwone, LOCKED `flesh-dark`).
+func _state_col(st: String) -> Color:
+	match st:
+		"bought", "goal", "available":
+			return Pal.BLOOD
+	return Pal.FLESH_DARK
 
 
 func _select(id: String) -> void:
@@ -298,35 +338,38 @@ func _select(id: String) -> void:
 
 # --- górny pasek ------------------------------------------------------------------------------------------------
 
-func _top_bar() -> Control:
-	var bar := PanelContainer.new()
-	bar.size = Vector2(1920, TOP_H)
-	bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	var sb := SchemBits.flat(Pal.VOID, 0, Vector4(32, 8, 32, 8))
-	sb.border_width_bottom = 4
-	bar.add_theme_stylebox_override(&"panel", sb)
-	_top = UiBits.hbox(24)
-	_top.alignment = BoxContainer.ALIGNMENT_BEGIN
-	bar.add_child(_top)
-	return bar
-
-
 func _build_top(snap: Dictionary) -> void:
 	UiBits.clear(_top)
-	var t := UiBits.vbox(4)
-	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var back := Button.new()
+	back.theme_type_variation = &"ButtonSecondary"
+	back.focus_mode = Control.FOCUS_NONE
+	back.position = Vector2(36, 28)
+	back.custom_minimum_size = Vector2(358, 56)
+	back.size = back.custom_minimum_size
+	back.pressed.connect(func() -> void: close_requested.emit())
+	var br := UiBits.hbox(18)
+	br.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	br.add_child(UiBits.label("<", &"LabelTitle", Pal.ALARM))
+	var bl := UiBits.label(tr("UI_BACK_TO_CELLAR"), &"LabelTitle", Pal.BONE)
+	bl.uppercase = true
+	br.add_child(bl)
+	back.add_child(br)
+	_top.add_child(back)
 	var title := UiBits.label(tr("UI_DRAFT_TITLE"), &"LabelPlaque")
-	title.add_theme_font_size_override(&"font_size", 40)
 	title.uppercase = true
-	t.add_child(title)
-	t.add_child(UiBits.label(tr("UI_DRAFT_SUB"), &"LabelBody", Pal.FLESH))
-	_top.add_child(t)
-	var pill := SchemBits.box(Pal.BONE, 3, Vector4(14, 6, 14, 6))
-	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	title.position = Vector2(433, 24)
+	_top.add_child(title)
+	var sub := UiBits.label(tr("UI_DRAFT_SUB"), &"LabelBody", Pal.BONE_SHADE)
+	sub.position = Vector2(433, 62)
+	_top.add_child(sub)
+	var pill := J4Box.make([[Pal.INK, 3]], Pal.VOID_2, 0, Vector4(10, 3, 12, 3))
+	pill.position = Vector2(843, 25)
 	var pr := UiBits.hbox(10)
-	pr.add_child(UiBits.icon(&"ui_hourglass_small", 1))
-	pr.add_child(UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelDark"))
+	pr.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(20, 24)))
+	var pl := UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
+		&"LabelLabel", Pal.BONE)
+	pl.uppercase = true
+	pr.add_child(pl)
 	pill.add_child(pr)
 	_top.add_child(pill)
 	var owned := 0
@@ -336,32 +379,45 @@ func _build_top(snap: Dictionary) -> void:
 			total += 1
 			if str(n.get("state", "")) == "bought":
 				owned += 1
-	_top.add_child(UiBits.label(tr("UI_DRAFT_MACHINES_FMT").format({"n": owned, "total": total}), &"LabelTitle",
-		Pal.BONE_SHADE))
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_top.add_child(sp)
-	var res := UiBits.hbox(12)
-	res.add_child(SchemBits.res_box(&"icon_blood", str(int(snap.get("blood", 0)))))
-	res.add_child(SchemBits.res_box(&"icon_soul", str(int(snap.get("souls", 0)))))
-	res.add_child(SchemBits.res_box(&"icon_scrap", str(int(snap.get("scrap", 0)))))
-	var cry := SchemBits.box(Pal.VOID_2, 3, Vector4(14, 6, 14, 6))
-	var cr := UiBits.hbox(10)
+	var mr := UiBits.hbox(12)
+	mr.position = Vector2(856, 77)
+	var ib := J4Box.make([[Pal.VOID, 2]], Pal.PANEL, 0, Vector4(3, 1, 3, 1))
+	ib.add_child(UiBits.label("I", &"LabelLabel", Pal.BONE_SHADE))
+	mr.add_child(ib)
+	var ml := UiBits.label(tr("UI_DRAFT_MACHINES_FMT").format({"n": owned, "total": total}), &"LabelLabel", Pal.BONE)
+	ml.uppercase = true
+	mr.add_child(ml)
+	_top.add_child(mr)
+	var res := UiBits.hbox(22)
+	res.add_child(_res_tile(&"icon_blood", Vector2(30, 36), str(int(snap.get("blood", 0)))))
+	res.add_child(_res_tile(&"icon_soul", Vector2(34, 34), str(int(snap.get("souls", 0)))))
+	res.add_child(_res_tile(&"icon_scrap", Vector2(38, 30), str(int(snap.get("scrap", 0)))))
+	var cry := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID_2, 0, Vector4(14, 6, 14, 6))
+	cry.custom_minimum_size = Vector2(0, 58)
+	var cr := UiBits.hbox(16)
 	var stock: Dictionary = snap.get("crystals", {})
 	for k in CRYSTALS:
 		var have := int(stock.get(k, 0))
-		cr.add_child(UiBits.icon(StringName("icon_crystal_" + k), 2))
-		cr.add_child(UiBits.label(str(have), &"LabelTitle", Pal.BONE if have > 0 else Pal.FLESH_DARK))
+		var g := UiBits.hbox(6)
+		g.add_child(UiAssets.boxed(StringName("icon_crystal_" + k), Vector2(26, 32)))
+		g.add_child(UiBits.label(str(have), &"LabelTitle", Pal.BONE if have > 0 else Pal.FLESH_DARK))
+		cr.add_child(g)
 	cry.add_child(cr)
 	res.add_child(cry)
-	var back := Button.new()
-	back.theme_type_variation = &"ButtonSecondary"
-	back.text = tr("UI_BACK")
-	back.focus_mode = Control.FOCUS_NONE
-	back.pressed.connect(func() -> void: close_requested.emit())
-	res.add_child(back)
 	_top.add_child(res)
+	res.reset_size()
+	var rs := res.get_combined_minimum_size()
+	res.position = Vector2(1884 - rs.x, 28)
+
+
+func _res_tile(icon_id: StringName, box: Vector2, text: String) -> Control:
+	var p := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID_2, 0, Vector4(12, 6, 16, 6))
+	p.custom_minimum_size = Vector2(0, 58)
+	var row := UiBits.hbox(12)
+	row.add_child(UiAssets.boxed(icon_id, box))
+	row.add_child(UiBits.label(text, &"LabelPlaque"))
+	p.add_child(row)
+	return p
 
 
 # --- panel boczny -----------------------------------------------------------------------------------------------
@@ -380,26 +436,25 @@ func _build_side(snap: Dictionary) -> void:
 	var n: Dictionary = _nodes[selected]
 	var st := str(n.get("state", ""))
 	var unk := SchemBits.unknown(n)
-	var head := UiBits.hbox(20)
-	head.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var mini := SchemBits.box(Pal.BONE_SHADE, 3, Vector4(9, 6, 9, 9), Pal.VOID)
-	mini.add_child(SchemBits.node_art(n))
-	head.add_child(mini)
-	var name_l := UiBits.label(SchemBits.name_of(n), &"LabelTitle")
-	name_l.uppercase = true
-	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name_l)
+	var head := UiBits.hbox(48)
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	var sc := UiBits.vbox(8)
+	sc.add_child(SchemBits.node_art_px(n, false, SIDE_NODE))
+	sc.add_child(_caption(tr("UI_SCHEM_SCHEMATIC")))
+	head.add_child(sc)
 	if not unk and st != "locked" and not bool(n.get("legendary", false)):
 		var mdef := DB.machine(StringName(str(n.get("machine", "")))) as MachineDef
 		if mdef != null:
-			var b := UiBits.vbox(6)
-			b.add_child(UiBits.icon(mdef.art_id, 2))
-			var bl := UiBits.label(tr("UI_SCHEM_BUILDS"), &"LabelMuted")
-			bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			b.add_child(bl)
+			var b := UiBits.vbox(8)
+			b.add_child(UiAssets.boxed(UiAssets.blood_variant(mdef.art_id), Vector2(140, SIDE_NODE)))
+			b.add_child(_caption(tr("UI_SCHEM_BUILDS_ARROW")))
 			head.add_child(b)
 	_side.add_child(head)
+	var name_l := UiBits.label(SchemBits.name_of(n), &"LabelPlaque")
+	name_l.uppercase = true
+	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	name_l.custom_minimum_size = Vector2(SIDE_W, 0)
+	_side.add_child(name_l)
 	if bool(n.get("legendary", false)):
 		_side.add_child(UiBits.label("%s · %s" % [SchemBits.family_name(str(n["family"])), tr("UI_SCHEM_LEGENDARY")],
 			&"LabelLabel", Pal.BONE_SHADE))
@@ -407,22 +462,24 @@ func _build_side(snap: Dictionary) -> void:
 		_side.add_child(_spacer())
 		_side.add_child(_btn(tr("UI_SCHEM_NOT_THIS_LIFE"), false))
 		return
-	var line := UiBits.hbox(8)
+	var line := UiBits.hbox(10)
 	line.alignment = BoxContainer.ALIGNMENT_BEGIN
 	line.add_child(SchemBits.fam_dot(str(n.get("family", ""))))
-	line.add_child(UiBits.label(SchemBits.line_text(n), &"LabelLabel", Pal.BONE_SHADE))
+	var lt := UiBits.label(SchemBits.line_text(n), &"LabelLabel", Pal.BONE_SHADE)
+	lt.uppercase = true
+	line.add_child(lt)
 	_side.add_child(line)
 	if not unk:
 		var tags := HFlowContainer.new()
 		tags.add_theme_constant_override(&"h_separation", 8)
+		tags.add_theme_constant_override(&"v_separation", 8)
 		tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if int(n.get("series_size", 1)) > 1:
-			tags.add_child(_tag(tr("UI_SCHEM_SERIES_FMT").format({"n": int(n["series_size"])}), Pal.PANEL))
+			tags.add_child(_tag(tr("UI_SCHEM_SERIES_FMT").format({"n": int(n["series_size"])})))
 		if str(n.get("sin", "")) != "":
-			tags.add_child(_tag(tr("UI_SCHEM_SIN_FMT").format({"sin": tr("SIN_" + str(n["sin"]).to_upper())}),
-				Pal.SCAB))
+			tags.add_child(_tag(tr("UI_SCHEM_SIN_FMT").format({"sin": tr("SIN_" + str(n["sin"]).to_upper())})))
 		if int(n.get("tier", 1)) > 1:
-			tags.add_child(_tag(tr("UI_SCHEM_CRYSTAL_SLOT"), Pal.PANEL))
+			tags.add_child(_tag(tr("UI_SCHEM_CRYSTAL_SLOT"), &"icon_crystal_quartz"))
 		if tags.get_child_count() > 0:
 			_side.add_child(tags)
 	_side.add_child(_wrap(UiBits.label(tr("UI_SCHEM_UNKNOWN_DESC") if unk else SchemBits.desc_text(n), &"LabelBody")))
@@ -431,21 +488,37 @@ func _build_side(snap: Dictionary) -> void:
 	var g: Dictionary = n.get("goal", {})
 	if st != "bought" and int(g.get("victims_need", 0)) > 0:
 		_side.add_child(_goal_box(n, g))
-	_side.add_child(_wrap(UiBits.label(tr("UI_SCHEM_NOTE"), &"LabelBody", Pal.FLESH)))
+	var note := _wrap(UiBits.label(tr("UI_SCHEM_NOTE"), &"LabelBody", Pal.FLESH_DARK))
+	_side.add_child(note)
 	_side.add_child(_spacer())
 	_side.add_child(_button_for(n, act))
+	if _side.get_combined_minimum_size().y > SIDE.size.y - 40:  # tier III z dwoma celami – notka ustępuje BUY
+		note.visible = false
 
 
-func _tag(text: String, bg: Color) -> PanelContainer:
-	var p := SchemBits.box(bg, 3, Vector4(8, 2, 8, 2))
-	p.add_child(UiBits.label(text))
+func _caption(text: String) -> Label:
+	var l := UiBits.label(text, &"LabelMuted")
+	l.uppercase = true
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+## Tag `SERIES 2` / `◆ CRYSTAL SLOT`: tło `void`, krawędź `ink` + wewnętrzna `panel`.
+func _tag(text: String, icon_id: StringName = &"") -> Control:
+	var p := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 1]], Pal.VOID, 0, Vector4(8, 4, 10, 4))
+	var r := UiBits.hbox(8)
+	if icon_id != &"":
+		r.add_child(UiAssets.boxed(icon_id, Vector2(18, 22)))
+	var l := UiBits.label(text, &"LabelLabel", Pal.BONE)
+	l.uppercase = true
+	r.add_child(l)
+	p.add_child(r)
 	return p
 
 
-## Zawijany tekst panelu; `inset` – w ramce `.sx-box` (węższy o krawędzie i marginesy ramki).
-func _wrap(l: Label, inset := false) -> Label:
+func _wrap(l: Label) -> Label:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.custom_minimum_size = Vector2(SIDE.size.x - 56 - (38 if inset else 0), 0)
+	l.custom_minimum_size = Vector2(SIDE_W, 0)
 	return l
 
 
@@ -457,15 +530,18 @@ func _spacer() -> Control:
 
 
 func _row(icon_id: StringName, text: String, value: String, miss: bool) -> Control:
-	var r := UiBits.hbox(12)
+	var r := UiBits.hbox(3)
 	r.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var ic := CenterContainer.new()
-	ic.custom_minimum_size = Vector2(36, 0)
+	ic.custom_minimum_size = Vector2(26, 26)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ic.add_child(UiBits.icon(icon_id, 2))
+	ic.add_child(UiAssets.boxed(icon_id, Vector2(22, 24)))
 	r.add_child(ic)
-	var l := UiBits.label(text, &"LabelBody")
+	var l := UiBits.label(text, &"LabelBody", Pal.BONE_SHADE)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.custom_minimum_size = Vector2(40, 0)
+	l.tooltip_text = text
 	r.add_child(l)
 	r.add_child(UiBits.label(value, &"LabelTitle", Pal.ALARM if miss else Pal.BONE))
 	return r
@@ -474,11 +550,13 @@ func _row(icon_id: StringName, text: String, value: String, miss: bool) -> Contr
 ## Koszt schematu (liczby z `price` węzła – F9); brak środków `alarm`; kryształy do wyboru z zapasu ogólnego.
 func _cost_box(n: Dictionary, act: Dictionary, snap: Dictionary) -> Control:
 	var paid := str(n.get("state", "")) == "bought"
-	var box := SchemBits.box(Pal.VOID, 3)
-	var col := UiBits.vbox(6)
-	col.add_child(UiBits.label(tr("UI_SCHEM_PAID" if paid else "UI_SCHEM_COST"), &"LabelMuted"))
+	var box := J4Box.make([[Pal.INK, 3]], Pal.VOID, 0, Vector4(6, 8, 4, 10))
+	var col := UiBits.vbox(2)
+	var hd := UiBits.label(tr("UI_SCHEM_PAID" if paid else "UI_SCHEM_COST"), &"LabelMuted")
+	hd.uppercase = true
+	col.add_child(hd)
 	var pr: Dictionary = n.get("price", {})
-	if paid and str(n.get("offered", false)) == "true" and int(n.get("tier", 1)) == 2:
+	if paid and bool(n.get("offered", false)) and int(n.get("tier", 1)) == 2:
 		col.add_child(UiBits.label(tr("UI_OFFER_FREE"), &"LabelTitle"))
 	elif SchemBits.is_free(pr):
 		col.add_child(UiBits.label(tr("UI_PRICE_FREE"), &"LabelTitle"))
@@ -494,7 +572,7 @@ func _cost_box(n: Dictionary, act: Dictionary, snap: Dictionary) -> Control:
 	if int(pr.get("scrap", 0)) > 0:
 		var have := int(snap.get("scrap", 0))
 		col.add_child(_row(&"icon_scrap", tr("UI_SCHEM_ROW_SCRAP"),
-			"%d / %d" % [have, int(pr["scrap"])] if not paid else str(int(pr["scrap"])),
+			"%d/%d" % [have, int(pr["scrap"])] if not paid else str(int(pr["scrap"])),
 			not paid and have < int(pr["scrap"])))
 	var need := int(pr.get("crystals", 0))
 	if need > 0:
@@ -503,34 +581,41 @@ func _cost_box(n: Dictionary, act: Dictionary, snap: Dictionary) -> Control:
 		for k in CRYSTALS:
 			have_c += int(stock.get(k, 0))
 		col.add_child(_row(&"icon_crystal_quartz", tr("UI_SCHEM_ROW_CRYSTAL"),
-			"%d / %d" % [have_c, need] if not paid else str(need), not paid and have_c < need))
+			"%d/%d" % [have_c, need] if not paid else str(need), not paid and have_c < need))
 		if not paid:
 			col.add_child(_crystal_pick(stock, need, act))
 	box.add_child(col)
 	return box
 
 
-## `SPEND WHICH CRYSTAL?` – kafle zapasu; klik dodaje/zdejmuje sztukę. Bez wyboru podświetlony automat
-## (`preview.crystals_auto`).
+## Rząd 4 kafli kryształów (zapas ogólny); wybrany – czerwona ramka. Klik dodaje/zdejmuje sztukę; bez wyboru
+## podświetlony automat (`preview.crystals_auto`).
 func _crystal_pick(stock: Dictionary, need: int, act: Dictionary) -> Control:
 	var row := UiBits.hbox(8)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var shown: Array = _cry_sel if not _cry_sel.is_empty() else \
 		((act.get("preview", {}) as Dictionary).get("crystals_auto", []) as Array)
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 6)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var wrap := UiBits.vbox(0)
+	wrap.add_child(top)
 	for k in CRYSTALS:
 		var have := int(stock.get(k, 0))
 		var n_sel := shown.count(k)
-		var p := SchemBits.box(Pal.VOID_2, 3, Vector4(6, 2, 6, 2), Pal.BONE if n_sel > 0 else Pal.INK)
-		var r := UiBits.hbox(4)
-		r.add_child(UiBits.icon(StringName("icon_crystal_" + k), 2))
-		r.add_child(UiBits.label(str(have) if n_sel == 0 else "%d/%d" % [n_sel, have], &"LabelLabel",
+		var p := J4Box.make([[Pal.BLOOD if n_sel > 0 else Pal.INK, 3]], Pal.VOID_2, 0, Vector4(6, 4, 6, 4))
+		p.custom_minimum_size = Vector2(70, 40)
+		var r := UiBits.hbox(10)
+		r.add_child(UiAssets.boxed(StringName("icon_crystal_" + k), Vector2(20, 26)))
+		r.add_child(UiBits.label(str(have) if n_sel <= 1 else "%d/%d" % [n_sel, have], &"LabelLabel",
 			Pal.BONE if have > 0 else Pal.FLESH_DARK))
 		p.add_child(r)
 		if have > 0:
 			RoomBits.clickable(p, _toggle_crystal.bind(k, have, need))
 		p.tooltip_text = tr("UI_SCHEM_CRYSTAL_PICK")
 		row.add_child(p)
-	return row
+	wrap.add_child(row)
+	return wrap
 
 
 func _toggle_crystal(k: String, have: int, need: int) -> void:
@@ -541,21 +626,53 @@ func _toggle_crystal(k: String, have: int, need: int) -> void:
 	_sig = ""
 
 
+## GOAL: pełne zdanie celu + pasek; spełniony – rama i pasek `grace` (wzorzec v3), niespełniony – `panel` / `flesh`.
 func _goal_box(n: Dictionary, g: Dictionary) -> Control:
-	var box := SchemBits.box(Pal.VOID, 3)
-	var col := UiBits.vbox(8)
 	var met := bool(g.get("met", false))
-	col.add_child(UiBits.label(tr("UI_SCHEM_GOAL_MET" if met else "UI_SCHEM_GOAL"), &"LabelMuted",
-		Pal.BONE if met else null))
+	var box := J4Box.make([[Pal.INK, 3], [Pal.GRACE if met else Pal.PANEL, 3]], Pal.VOID, 0, Vector4(14, 10, 14, 12))
+	var col := UiBits.vbox(8)
+	var hd := UiBits.hbox(8)
+	var hl := UiBits.label(tr("UI_SCHEM_GOAL"), &"LabelMuted")
+	hl.uppercase = true
+	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hd.add_child(hl)
+	hd.add_child(UiAssets.boxed(&"schem_seal_goal", Vector2(22, 22)))
+	col.add_child(hd)
 	var ov := str(g.get("override", ""))
+	var w := SIDE_W - 2 * (6 + 14)
 	if ov != "":
-		col.add_child(_wrap(UiBits.label(tr("UI_SCHEM_GOAL_WAIVED"), &"LabelBody", Pal.BONE), true))
+		var l := UiBits.label(tr("UI_SCHEM_GOAL_WAIVED"), &"LabelBody", Pal.BONE)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(w, 0)
+		col.add_child(l)
 	else:
-		for line: Array in SchemBits.goal_lines(n):
-			col.add_child(_wrap(UiBits.label(str(line[0]), &"LabelBody", Pal.BONE), true))
-			col.add_child(SchemBits.goal_bar(int(line[1]), int(line[2])))
+		for line: Array in SchemBits.goal_full_lines(n):
+			var l := UiBits.label(str(line[0]), &"LabelBody", Pal.BONE)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD
+			l.custom_minimum_size = Vector2(w, 0)
+			col.add_child(l)
+			col.add_child(_goal_bar(int(line[1]), int(line[2]), met))
 	box.add_child(col)
 	return box
+
+
+func _goal_bar(have: int, need: int, met: bool) -> HBoxContainer:
+	var row := UiBits.hbox(16)
+	var bar := J4Box.make([[Pal.INK, 3]], Pal.VOID_2, 0, Vector4(2, 2, 2, 2))
+	bar.custom_minimum_size = Vector2(0, 18)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var holder := Control.new()
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fill := ColorRect.new()
+	fill.color = Pal.GRACE if met else Pal.FLESH
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fill.anchor_bottom = 1.0
+	fill.anchor_right = clampf(float(have) / maxf(1.0, float(need)), 0.0, 1.0)
+	holder.add_child(fill)
+	bar.add_child(holder)
+	row.add_child(bar)
+	row.add_child(UiBits.label("%d / %d" % [have, need], &"LabelTitle"))
+	return row
 
 
 func _btn(text: String, primary: bool) -> Button:
@@ -564,6 +681,7 @@ func _btn(text: String, primary: bool) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.text = text
 	b.disabled = not primary
+	b.clip_text = true
 	return b
 
 
@@ -580,6 +698,14 @@ func _button_for(n: Dictionary, act: Dictionary) -> Button:
 	var ok := bool(act.get("enabled", false))
 	var b := _btn(tr("UI_SCHEM_BUY_FMT").format({"sand": SchemBits.price_short(n.get("price", {}))}) if ok
 		else _why(act, n), ok)
+	if ok and SchemBits.has_sand(n.get("price", {})):  # ikona klepsydry tuż przy napisie (wzorzec v3)
+		var row := UiBits.hbox(14)
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(30, 36)))
+		row.add_child(UiBits.label(b.text, &"LabelPlaque", Pal.BONE))
+		b.text = ""
+		b.custom_minimum_size = Vector2(0, 64)
+		b.add_child(row)
 	b.pressed.connect(_on_buy)
 	return b
 
@@ -610,20 +736,23 @@ func _on_bought(p: Dictionary) -> void:
 	var id := str(p.get("schematic", ""))
 	if Settings.reduce_motion or not _centers.has(id) or str(p.get("source", "")) == "start":
 		return
-	var c: Vector2i = _centers[id]
-	var o := Vector2(c.x - SchemBits.NODE_PX / 2, c.y - SchemBits.NODE_PX / 2)
-	_play_once(&"schematics_ink_blot", (o + Vector2(36, 6)) * S, Vector2i(13, 9))
-	_play_once(&"schematics_seal_stamp", (o + SchemBits.SEAL_AT + Vector2(-1, -5)) * S, Vector2i(13, 16))
+	var c: Vector2 = _centers[id]
+	var o := c - Vector2(NODE, NODE) / 2.0
+	var k := NODE / float(SchemBits.NODE_PX * SchemBits.S)
+	_play_once(&"schematics_ink_blot", o + Vector2(108, 18) * k, (Vector2(48, 33) * k).round())
+	_play_once(&"schematics_seal_stamp", o + (SchemBits.SEAL_AT * SchemBits.S - Vector2(3, 3)) * k,
+		(Vector2(40, 40) * k).round())
 
 
-func _play_once(id: StringName, at: Vector2, frame_px: Vector2i) -> void:
+func _play_once(id: StringName, at: Vector2, box: Vector2) -> void:
 	var r := TextureRect.new()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.position = at
+	r.position = at.round()
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var anim := UiAnim.new(r)
 	_fx.add_child(r)
 	r.add_child(anim)
-	if not UiAssets.show_art(r, anim, id, S, frame_px):
+	if not UiAssets.show_in(r, anim, id, box):
 		r.queue_free()
 		return
 	anim.finished.connect(r.queue_free)

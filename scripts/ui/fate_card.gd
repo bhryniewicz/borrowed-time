@@ -1,3 +1,5 @@
+# v3 (09.11.2026): ramki, rewersy i ilustracje rysowane w stałym rozmiarze ekranu (CardBits.fit) – pixel art albo
+# ilustracja v3 (filtr z manifestu – UiAssets); ramka v3 rz. 7 – pętla holo `card_frame_holo_loop` (Animator, A3).
 # FateCard (system designu `FateCard`, kamień M8 §5; spec docs/grafika/ekrany/envelope.md): Karta Losu 240×344
 # (120×172 ×2). Rewers wspólny (`card_back`, z 1–3 pieczęciami `card_back_seal<n>` – Drobny Druk, D106: bez
 # rodzaju klątwy) – rzadkości nie widać przed odsłonięciem (zasada 10). Awers: ilustracja `art_id` karty
@@ -47,6 +49,7 @@ var _over: Control  # wybór / spalenie
 var _cover: TextureRect  # obrót, pieczęcie, spalenie (kadr karty 120×172 ×2)
 var _fx: TextureRect  # wahanie i efekt rzadkości (kadr 144×196 ×2)
 var _art_anim := UiAnim.new()
+var _frame_anim := UiAnim.new()  # v3: holo ramki rz. 7 (`reduce_motion` → klatka 0 – UiAnim)
 var _cover_anim := UiAnim.new()
 var _fx_anim := UiAnim.new()
 var _steps: Array[Dictionary] = []
@@ -67,7 +70,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_back = UiAssets.sprite(&"card_back", 2)
+	_back = CardBits.sprite(&"card_back", CardBits.CARD)
 	add_child(_back)
 	_art = TextureRect.new()
 	_art.position = CardBits.ART_AT
@@ -75,8 +78,10 @@ func _ready() -> void:
 	add_child(_art)
 	_art_anim.target = _art
 	add_child(_art_anim)
-	_frame = UiAssets.sprite(&"card_frame_r1", 2)
+	_frame = CardBits.sprite(&"card_frame_r1", CardBits.CARD)
 	add_child(_frame)
+	_frame_anim.target = _frame
+	add_child(_frame_anim)
 	_kind = _label(Rect2(12, 6, 216, 26), &"LabelLabel")
 	_name = _label(Rect2(12, 184, 216, 28), &"LabelLabel")
 	_desc = _label(Rect2(16, 220, 208, 112), &"LabelBody")
@@ -187,6 +192,7 @@ func burn() -> void:
 		return
 	_burning = true
 	_cover.visible = true
+	_match_filter(_cover, &"card_burn")
 	_cover_anim.play(&"card_burn")
 
 
@@ -202,6 +208,7 @@ func _next() -> void:
 			_next()
 			return
 		_cover.visible = true
+		_match_filter(_cover, id)
 		if bool(_step.get("flip", false)):
 			for n: CanvasItem in [_back, _art, _frame, _kind, _name, _desc, _clause]:
 				n.visible = false
@@ -212,6 +219,7 @@ func _next() -> void:
 			_next()
 			return
 		_fx.visible = true
+		_match_filter(_fx, fx)
 		_fx_anim.play(fx)
 		_start_shake(SHAKE_HESITATE)
 	elif _step.has("face"):
@@ -273,6 +281,11 @@ func _process(delta: float) -> void:
 			position.x = _base_x + _shake.pop_front()
 
 
+## Filtr warstwy taśmy z manifestu: v3 – liniowo, pixel art ×2 – Nearest z projektu.
+func _match_filter(layer: TextureRect, id: StringName) -> void:
+	UiAssets.apply_filter(layer, id)
+
+
 func _start_shake(seq: Array[int]) -> void:
 	if Settings.reduce_motion:
 		return
@@ -295,6 +308,7 @@ func _after_reveal() -> void:
 	var fx := UiAssets.blood_variant(&"card_reveal_bad" if bad else StringName("card_reveal_r%d" % r))
 	if UiAssets.sprite_frames(fx) != null:
 		_fx.visible = true
+		_match_filter(_fx, fx)
 		_fx_anim.play(fx)
 	if bad:
 		_start_shake(SHAKE_BAD)
@@ -312,16 +326,20 @@ func _apply() -> void:
 	_clause.visible = false
 	if not up:
 		var seals := clampi(int(card.get("seals", 0)), 0, 3)
-		UiAssets.set_sprite(_back, StringName("card_back_seal%d" % seals) if seals > 0 else &"card_back", 2)
+		CardBits.fit(_back, StringName("card_back_seal%d" % seals) if seals > 0 else &"card_back", CardBits.CARD)
 		_art_anim.stop()
 		_apply_over()
 		return
 	var r := clampi(int(card.get("rarity", 1)), 1, 7)
 	var bad := bool(card.get("is_bad", false))
 	var fid := StringName("card_frame_bad_r%d" % mini(r, 6)) if bad else StringName("card_frame_r%d" % r)
-	UiAssets.set_sprite(_frame, fid, 2)
+	_frame_anim.stop()
+	CardBits.fit(_frame, fid, CardBits.CARD)
 	_frame.material = null
-	if r == 7 and not bad:
+	# rz. 7: ramka v3 – pętla holo `card_frame_holo_loop` (klatka 0 = statyka r7); pixel art – holo w paletach (shader)
+	if r == 7 and not bad and UiAssets.is_art(fid):
+		UiAssets.show_in(_frame, _frame_anim, &"card_frame_holo_loop", CardBits.CARD)
+	elif r == 7 and not bad:
 		var m := ShaderMaterial.new()
 		m.shader = HOLO
 		m.set_shader_parameter(&"c_bone", Pal.BONE)
@@ -329,19 +347,31 @@ func _apply() -> void:
 		m.set_shader_parameter(&"c_blood", Pal.BLOOD)
 		m.set_shader_parameter(&"frozen", Settings.reduce_motion)
 		_frame.material = m
-	var art_id := CardBits.art_id(card)
-	var loop_id := StringName("%s_loop" % art_id)
-	if not Settings.reduce_motion and UiAssets.sprite_frames(loop_id) != null:
-		UiAssets.show_art(_art, _art_anim, loop_id, 2, CardBits.ART_PX)
+	# F4: wariant `_reduced` ilustracji (krew ograniczona); pętla – `<id>_loop` albo jej `_reduced`. Gdy ilustracja ma
+	# wariant bez krwi, a taśma nie – zostaje statyczna ilustracja `_reduced` (bez krwi na ekranie).
+	var base := CardBits.art_id(card)
+	var art_id := UiAssets.blood_variant(base)
+	var loop_id := UiAssets.blood_variant(StringName("%s_loop" % base))
+	if art_id != base and loop_id == StringName("%s_loop" % base):
+		loop_id = &""
+	# v3: pętla pixel art (kadr 108×72) nie gra na ilustracji v3 – do czasu taśm v3 Animatora (`fate-<id>-strip`)
+	# zostaje statyczna ilustracja v3. Pixel art / v3 rozpoznaje manifest (`filter`).
+	var v3_art := UiAssets.has_file(art_id) and UiAssets.is_art(art_id)
+	var pixel_loop := not UiAssets.is_art(loop_id)
+	if not Settings.reduce_motion and loop_id != &"" and UiAssets.sprite_frames(loop_id) != null \
+			and not (v3_art and pixel_loop):
+		# kadr na ekranie zawsze 216×144: pixel art 108×72 ×2 (Nearest) albo taśma v3 (liniowo) – filtr z manifestu
+		UiAssets.show_in(_art, _art_anim, loop_id, CardBits.ART)
 	else:
 		_art_anim.stop()
 		if UiAssets.has_file(art_id):
-			UiAssets.set_sprite(_art, art_id, 2)
+			CardBits.fit(_art, art_id, CardBits.ART)
 		else:
 			_art.texture = UiAssets.missing(&"card_art_missing", CardBits.ART_PX)  # karta D107 bez ilustracji
 			_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			_art.stretch_mode = TextureRect.STRETCH_SCALE
 			_art.size = CardBits.ART
+			_art.texture_filter = CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	_kind.text = CardBits.kind_line(card)
 	_kind.add_theme_color_override(&"font_color", Pal.ALARM if bad else Pal.BONE_SHADE)
 	_name.text = CardBits.card_name(card)

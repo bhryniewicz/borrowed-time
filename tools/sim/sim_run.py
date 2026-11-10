@@ -554,10 +554,12 @@ def character_deltas(sc, life_rows):
     return out, alarms, notes
 
 
-def scenario_checks(sc, life_rows):
-    """Kontrole ze scenariusza (sim/KATALOG.md): `kontrole` (zakres metryki na każde życie → alarm),
-    `liniowosc` (metryka vs wartość nadpisania → alarm), `cele` (D7 – tylko uwaga)."""
+def scenario_checks(sc, life_rows, sess_rows=None):
+    """Kontrole ze scenariusza (sim/KATALOG.md): `kontrole` (zakres metryki na każde życie → alarm; metryka sesji
+    z `metrics.SESSION_METRICS` → na każdą sesję, M12/Q-249), `liniowosc` (metryka vs wartość nadpisania → alarm),
+    `cele` (D7 – tylko uwaga)."""
     alarms, notes, info = [], [], []
+    sess_rows = [dict(r, life="sesja") for r in (sess_rows or []) if not r.get("rep")]
     def match(r, k):
         bots = k.get("bot")
         if bots is not None and r["bot"] not in (bots if isinstance(bots, list) else [bots]):
@@ -577,7 +579,8 @@ def scenario_checks(sc, life_rows):
     for k in sc.get("kontrole") or []:
         m, lo, hi = k["metryka"], k["zakres"][0], k["zakres"][1]
         bad, n, none = [], 0, 0
-        for r in life_rows:
+        rows = sess_rows if m.split(".", 1)[0] in metrics.SESSION_METRICS and k.get("zycie") is None else life_rows
+        for r in rows:
             if m not in r or not match(r, k):
                 continue
             v = r[m]
@@ -592,10 +595,10 @@ def scenario_checks(sc, life_rows):
         if n == 0 and none == 0:
             alarms.append("KONTROLA %s: brak metryki w danych" % m)
             continue
-        info.append("%s%s%s%s ∈ [%s, %s]: %d/%d żyć OK" % (m, (" (%s)" % k["bot"]) if k.get("bot") else "",
+        info.append("%s%s%s%s ∈ [%s, %s]: %d/%d " % (m, (" (%s)" % k["bot"]) if k.get("bot") else "",
                                                     (" [%s]" % k["wariant_zawiera"]) if k.get("wariant_zawiera") else "",
                                                     (" życie %s" % k["zycie"]) if k.get("zycie") is not None else "", lo, hi,
-                                                    n + none - len(bad), n + none))
+                                                    n + none - len(bad), n + none) + ("sesji OK" if rows is sess_rows else "żyć OK"))
         for r, v in bad[:5]:
             alarms.append("%s: %s = %s poza [%s, %s] (%s, seed %s, życie %s)%s" % (
                 k.get("nazwa", "KONTROLA"), m, "brak" if v is None else metrics.fmt_num(v), lo, hi,
@@ -785,7 +788,7 @@ def main(argv=None):
     life_rows, sess_rows, alarms, notes, checks, aggs = analyse(
         results, wanted, seed_alarm=bool(sc.get("seed_zmienia_gre", True)),
         by_life=bool(sc.get("grupuj_po_zyciu", False)), known_rejects=sc.get("odrzucenia_znane"))
-    sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows)
+    sc_alarms, sc_notes, sc_info = scenario_checks(sc, life_rows, sess_rows)
     alarms += sc_alarms
     notes += sc_notes
     wanted = expand_wanted(wanted, aggs)

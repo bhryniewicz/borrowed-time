@@ -1,0 +1,153 @@
+{
+ "thing": "shackle_lock",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "shackle_lock_blind_confessor",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_blind_confessor.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_blind_confessor.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_cold_choir",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_cold_choir.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_cold_choir.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_crooked_die",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_crooked_die.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_crooked_die.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_deaf_executioner",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_deaf_executioner.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_deaf_executioner.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_dry_veins",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_dry_veins.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_dry_veins.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_dull_blades",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_dull_blades.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_dull_blades.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_cracked_glass",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_cracked_glass.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_cracked_glass.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_deaf_sinners",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_deaf_sinners.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_deaf_sinners.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_dry_spring",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_dry_spring.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_dry_spring.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_house_closed",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_house_closed.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_house_closed.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_mutiny",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_mutiny.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_mutiny.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_final_slaughterhouse_shut",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_final_slaughterhouse_shut.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_final_slaughterhouse_shut.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_forged_envelopes",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_forged_envelopes.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_forged_envelopes.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_heavy_sand",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_heavy_sand.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_heavy_sand.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_rusted_gears",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_rusted_gears.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_rusted_gears.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_short_fuse",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_short_fuse.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_short_fuse.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_usury",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_usury.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_usury.png",
+   "gore": "none"
+  },
+  {"id": "shackle_lock_year_thief",
+   "frames": [
+    {"split": "v3:assets/Animations/shackle_lock/shackle_lock_year_thief.png", "n": 6}
+   ],
+   "source": "assets/Animations/shackle_lock/shackle_lock_year_thief.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "blind_confessor", "strip": "shackle_lock_blind_confessor", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "cold_choir", "strip": "shackle_lock_cold_choir", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "crooked_die", "strip": "shackle_lock_crooked_die", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "deaf_executioner", "strip": "shackle_lock_deaf_executioner", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "dry_veins", "strip": "shackle_lock_dry_veins", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "dull_blades", "strip": "shackle_lock_dull_blades", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_cracked_glass", "strip": "shackle_lock_final_cracked_glass", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_deaf_sinners", "strip": "shackle_lock_final_deaf_sinners", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_dry_spring", "strip": "shackle_lock_final_dry_spring", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_house_closed", "strip": "shackle_lock_final_house_closed", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_mutiny", "strip": "shackle_lock_final_mutiny", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "final_slaughterhouse_shut", "strip": "shackle_lock_final_slaughterhouse_shut", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "forged_envelopes", "strip": "shackle_lock_forged_envelopes", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "heavy_sand", "strip": "shackle_lock_heavy_sand", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "rusted_gears", "strip": "shackle_lock_rusted_gears", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "short_fuse", "strip": "shackle_lock_short_fuse", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "usury", "strip": "shackle_lock_usury", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "year_thief", "strip": "shackle_lock_year_thief", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 4], "fps": 12, "loop": false, "hit_frame": 2}
+ ]
+}

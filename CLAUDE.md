@@ -5,14 +5,14 @@ Ten plik czyta Claude Code na starcie każdej sesji. Szczegóły są w `docs/` (
 > **Twarde zasady:**
 > - Gra powstaje wyłącznie w **Godocie 4** (standard, nie .NET) w **GDScript**, tylko **2D**. Sceny `.tscn`, skrypty `.gd`, zasoby `.tres`, shadery `.gdshader`, dane `.tres` + `.json` w `data/`. **Żadnego HTML, CSS ani JavaScriptu w grze.** Makiety HTML w `docs/grafika/makiety_html/` to tylko referencja wyglądu.
 > - **`docs/DECYZJE.md` jest kanonem.** Gdy cokolwiek (kod, stary dokument, makieta) mówi inaczej – obowiązuje `DECYZJE.md`. Otwarte kwestie: wartość robocza + `# ROBOCZE` + wpis w `docs/KOLEJKA.md`. Rzeczy z `docs/POZA_MVP.md` nie implementujemy bez decyzji autora.
-> - **Full HD 1920×1080**, pixel art rysowany w tej rozdzielczości (świat ×3 na siatce 640×360, Maszyny/pomocnicy/karty ×2, UI natywnie). **640×360 i „dziel przez 2” nie obowiązują.**
-> - **Tylko 17 tokenów palety** z `docs/grafika/tokens.json` (`Pal.*`, generowany `tools/sync_palette.py` – nie wpisuj kolorów ręcznie). Bez gradientów, zaokrągleń, antyaliasingu i przezroczystości (wyjątki: `bulb-glow`, przygaszone ikony niewyrytych perków). Obrys 1 px `void` `#1b1a1d`.
+> - **Full HD 1920×1080. Wygląd v3 (decyzja autora 09.11.2026):** świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem** z paczki v3 / systemu designu – gładkie formy, przezroczystość, filtr **liniowy** na węźle (`filter: "linear"`, `display_scale` w `data/assets.json`). **Pixel art zostaje tylko w UI** (fonty pikselowe, płaskie ramki, Nearest). Obecne grafiki v3 w grze są akceptowane jako kanon. **640×360 i „dziel przez 2” nie obowiązują.**
+> - **UI i kolory w kodzie: tylko 17 tokenów palety** z `docs/grafika/tokens.json` (`Pal.*`, generowany `tools/sync_palette.py` – nie wpisuj kolorów ręcznie); w UI bez gradientów i zaokrągleń, obrys 1 px `void` `#1b1a1d`. Ilustracje v3 (pliki z `filter: "linear"`) nie podlegają limitowi 17 tokenów ani zakazowi przezroczystości/antyaliasingu.
 > - **Wszystkie grafiki, assety i liczby są robocze.** Kod bierze teksturę z `data/assets.json` po `id`, liczbę z `DB.balance` – podmiana grafiki lub balansu nie rusza kodu.
 > - Przed większą zmianą wypisz plan plików i poczekaj na akceptację; małe poprawki rób od razu. Kamień milowy ma listę plików w swoim pliku – wystarczy ją potwierdzić.
 
 ## O grze
 
-Inkrementalna gra 2D w pixel arcie, klimat **gore** (PEGI 18), na Steam (najpierw Windows). Gracz żyje na **Klepsydrze**: piasek (= czas = waluta) ciągle spada, stoi przy decyzjach. Przez **Zsyp** spadają falami **Potępieni** i stają przy **pierścieniach**; gracz kładzie ich na **Maszynach** (Wyrok → **Krew**, Pokuta → **Dusze**, Próba → los 50/50 ×2). Krew kupuje „teraz” (Koperty, boosty, czas), Dusze „później” (Chór, pomocnicy, Okup). **Ocaleni** idą do Chóru, Alembiku albo zostają pomocnikami (**Kat** / **Spowiednik**). **Trofea** wiszą na Hakach albo płoną w Piecu. Schematy z drzewka na Stole kreślarskim. **Lata** zbierane w życiu – demon zakłada **Kajdany** przy 25/50/75/90% Progu, przy 100% Scena Demona, drugie 100% kończy grę. Po śmierci **Blizny** kupują perki na **Drzewie Blizn**; kolejne życia innymi postaciami. Pełna wersja: `docs/KONCEPT.md`.
+Inkrementalna gra 2D (ilustracja tuszem v3, UI pikselowe), klimat **gore** (PEGI 18), na Steam (najpierw Windows). Gracz żyje na **Klepsydrze**: piasek (= czas = waluta) ciągle spada, stoi przy decyzjach. Przez **Zsyp** spadają falami **Potępieni** i stają przy **pierścieniach**; gracz kładzie ich na **Maszynach** (Wyrok → **Krew**, Pokuta → **Dusze**, Próba → los 50/50 ×2). Krew kupuje „teraz” (Koperty, boosty, czas), Dusze „później” (Chór, pomocnicy, Okup). **Ocaleni** idą do Chóru, Alembiku albo zostają pomocnikami (**Kat** / **Spowiednik**). **Trofea** wiszą na Hakach albo płoną w Piecu. Schematy z drzewka na Stole kreślarskim. **Lata** zbierane w życiu – demon zakłada **Kajdany** przy 25/50/75/90% Progu, przy 100% Scena Demona, drugie 100% kończy grę. Po śmierci **Blizny** kupują perki na **Drzewie Blizn**; kolejne życia innymi postaciami. Pełna wersja: `docs/KONCEPT.md`.
 
 ## Dokumenty (kolejność ważności)
 
@@ -37,7 +37,7 @@ Gdy zapadnie decyzja projektowa – Kustosz zapisuje ją w `docs/DECYZJE.md` i a
 ## Ustawienia projektu
 
 - Okno **1920×1080**, `stretch/mode="canvas_items"`, `aspect="expand"` (pełny ekran bez obcinania i bez pasów, D27); integer scale jako opcja w ustawieniach.
-- Filtr tekstur **Nearest**, snap 2D do pikseli, fonty bez antyaliasingu, PNG bez mipmap.
+- Filtr tekstur domyślnie **Nearest** (UI pikselowe), fonty bez antyaliasingu; ilustracje v3 – `texture_filter = LINEAR` na węźle (z manifestu), dopuszczalne mipmapy. Animacje v3 buduje `tools/art/anim_v3.py`; stary `anim.py` (pixel art) w archiwum.
 - Fonty: **Silkscreen** (nagłówki/etykiety/liczby, WIELKIE LITERY) + **Pixelify Sans** (tekst). Silkscreen nie ma polskich znaków → fallback na Pixelify Sans. Style HD: `hd-timer` 64, `hd-plaque` 32, `hd-title` 24, `hd-label` 16, `hd-body` 22/28.
 
 ## Architektura i konwencje kodu (szczegóły: `docs/kamienie_milowe/00_przeglad.md` §3–5)

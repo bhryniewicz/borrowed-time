@@ -214,7 +214,7 @@ func _plinth(idx: Array, cells: Array) -> Control:
 		var p := Vector2(float((cells[k] as Dictionary).get("x", 0)), float((cells[k] as Dictionary).get("y", 0)))
 		lo = lo.min(p)
 		hi = hi.max(p + _cell)
-	var spr := UiAssets.sprite(&"plinth_4" if idx.size() >= 4 else &"plinth_2", SCALE)
+	var spr := UiAssets.sprite(&"plinth_4" if idx.size() >= 4 else &"plinth_2", SCALE)  # v3: 288×144 / 288×288 ×1
 	spr.position = UiBits.snap(Vector2((lo.x + hi.x - spr.size.x) * 0.5, hi.y - spr.size.y), SCALE)
 	_plinth_layer.add_child(spr)
 	return spr
@@ -299,6 +299,11 @@ func add_splash(machine_id: int) -> void:
 	if v == null or Settings.blood_mode != &"full" or Settings.reduce_motion:
 		return
 	var r := UiAssets.sprite(&"gore_splash")
+	var f0 := CellarArt.frame0(&"gore_splash_splash", &"splash")
+	if f0 != null and f0.get_width() > 32:  # v3 (G5): kadr taśmy 119×99 ×1 (plama w kadrze ok. 38×32 = dawne 12×10 ×3)
+		r.custom_minimum_size = Vector2(f0.get_size())
+		r.size = r.custom_minimum_size
+		UiAssets.linear(r)
 	r.position = UiBits.snap(v.position + MachineView.SIZE * 0.5 - r.size * 0.5, SCALE)
 	_fx.add_child(r)
 	var a := UiAnim.new(r)

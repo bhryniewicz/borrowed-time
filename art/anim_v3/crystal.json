@@ -1,0 +1,41 @@
+{
+ "thing": "crystal",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "crystal_glint_garnet",
+   "frames": [
+    {"split": "v3:assets/Animations/crystal/crystal_glint_garnet.png", "n": 4}
+   ],
+   "source": "assets/Animations/crystal/crystal_glint_garnet.png",
+   "gore": "none"
+  },
+  {"id": "crystal_glint_onyx",
+   "frames": [
+    {"split": "v3:assets/Animations/crystal/crystal_glint_onyx.png", "n": 4}
+   ],
+   "source": "assets/Animations/crystal/crystal_glint_onyx.png",
+   "gore": "none"
+  },
+  {"id": "crystal_glint_opal",
+   "frames": [
+    {"split": "v3:assets/Animations/crystal/crystal_glint_opal.png", "n": 4}
+   ],
+   "source": "assets/Animations/crystal/crystal_glint_opal.png",
+   "gore": "none"
+  },
+  {"id": "crystal_glint_quartz",
+   "frames": [
+    {"split": "v3:assets/Animations/crystal/crystal_glint_quartz.png", "n": 4}
+   ],
+   "source": "assets/Animations/crystal/crystal_glint_quartz.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "glint_garnet", "strip": "crystal_glint_garnet", "frames": [0, 1, 2, 3], "durations": [9, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "glint_onyx", "strip": "crystal_glint_onyx", "frames": [0, 1, 2, 3], "durations": [9, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "glint_opal", "strip": "crystal_glint_opal", "frames": [0, 1, 2, 3], "durations": [9, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null},
+  {"name": "glint_quartz", "strip": "crystal_glint_quartz", "frames": [0, 1, 2, 3], "durations": [9, 1, 1, 1], "fps": 6, "loop": true, "hit_frame": null}
+ ]
+}

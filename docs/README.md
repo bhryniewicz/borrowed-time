@@ -27,7 +27,7 @@ docs/
 ├── KONCEPT.md                 ← cała gra w 15 minut (aktualny Koncept po wszystkich decyzjach)
 ├── balans.md                  ← Krew / Dusze / 50/50, wszystkie liczby i ceny w tabelach, szanse, alarmy Analityka
 ├── SLOWNIK.md                 ← PL ↔ EN ↔ id w kodzie, klasy Resource, pola, sygnały EventBus, akcje GameAPI, nazwy zakazane
-├── STYL_GRAFICZNY.md          ← ściąga z systemu designu: paleta 17 tokenów, typografia, zasady sprite'ów, skale
+├── STYL_GRAFICZNY.md          ← ściąga z systemu designu: paleta 17 tokenów (UI), typografia, zasady; ilustracje v3 wg D175
 ├── mechaniki/                 ← każda mechanika osobno, od góry do dołu (zasady, brzegi, ekran, dane, samouczek, co mierzy Analityk)
 │   ├── 00_przeglad_petla_gry.md
 │   ├── 01_klepsydra_i_czas.md
@@ -116,8 +116,8 @@ Inkrementalna gra 2D w pixel arcie Full HD (Godot 4, Steam, PEGI 18, suwak krwi)
 | kustosz | kontekst, `STAN`, `DECYZJE`, `KOLEJKA`, `SLOWNIK`, briefy, spójność dokumentów | kod, dane, grafika, decyzje za autora | `docs/` |
 | mechanik | specyfikacje, GDScript, testy, rejestr statów, katalog efektów, `API.md`, `balance.json`, gotowość do symulacji | perki, wygląd | `scripts/` (bez `ui/`), `scenes/game/`, `tests/`, `data/stats.json`, `data/effects_catalog.json`, `data/balance.json` |
 | projektant perków | perki, karty, Łaski, Pakty, węzły drzewka Maszyny, modyfikatory postaci, Kajdany – jako dane + teksty EN/PL | kod, zasady | `data/perks/`, `data/fate_cards/`, `data/pacts/`, `data/shackles/`, `data/machine_nodes/`, `docs/perki/` |
-| grafik | pixel art, UI, Theme, ekrany, system designu, `assets.json` | logika | `art/`, `assets/`, `scenes/ui/`, `scripts/ui/`, `themes/`, `shaders/`, `data/assets.json`, `docs/grafika/` |
-| animator | klatki, taśmy PNG, `SpriteFrames .tres`, sekcja Animacje w systemie designu | statyczne sprite’y (grafik) | `assets/anim/`, `art/anim/` |
+| grafik | ilustracje v3 (D175), UI pikselowe, Theme, ekrany, system designu, `assets.json` | logika | `art/`, `assets/`, `scenes/ui/`, `scripts/ui/`, `themes/`, `shaders/`, `data/assets.json`, `docs/grafika/` |
+| animator | klatki, taśmy PNG, `SpriteFrames .tres`, sekcja Animacje w systemie designu | statyczne sprite’y (grafik) | `assets/anim/`, `art/anim_v3/`, `tools/art/anim_v3.py` (z Reżyserem) |
 | recenzent | harness, granice domen, kontrakty, składnia Godota 4, brak liczb w kodzie, zgodność z systemem designu | edycje | – |
 | analityk | symulacje całej gry na logice Godota bez ekranu, scenariusze, boty, regresja, raporty, rozwój silnika z każdym elementem | zmiany danych/kodu | `tools/sim/`, `sim/`, `docs/balans/` |
 | badacz | research gier (roguelike + incremental + hazard) | – | `docs/research/` |

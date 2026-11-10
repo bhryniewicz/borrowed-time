@@ -39,9 +39,18 @@ func _ready() -> void:
 			add_child(r)
 			add_child(a)
 			var sc := int(l[4]) * K
+			var old_h := r.texture.get_size().y * sc  # wysokość na ekranie jak w pixel arcie (siatka ×3/×6)
 			if a.play(l[5]):
 				a.show_frame(floori(_rnd() * 4.0))
-			r.size = r.texture.get_size() * sc
+			# v3 (A1/G5): klatki 115×172 / 64×96 (zamiast 18×18) – proporcje kadru taśmy przy dawnej wysokości
+			# ekranowej, filtr liniowy; stara taśma pixel art – rozmiar klatki × skala jak dawniej
+			var f0 := CellarArt.frame0(l[5])
+			if f0 != null and f0.get_width() > 18:
+				r.custom_minimum_size = Vector2(roundf(old_h * 1.6 * f0.get_width() / f0.get_height()), roundf(old_h * 1.6))
+				r.size = r.custom_minimum_size
+				UiAssets.linear(r)
+			else:
+				r.size = r.texture.get_size() * sc
 			var p := {"node": r, "anim": a, "sp": float(l[2]), "sw": float(l[3]), "x": _rnd() * GRID.x,
 				"y": _rnd() * GRID.y, "ph": _rnd() * TAU}
 			_parts.append(p)

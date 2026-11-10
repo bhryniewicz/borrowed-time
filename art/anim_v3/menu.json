@@ -1,0 +1,27 @@
+{
+ "thing": "menu",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "menu_bulb_flicker",
+   "frames": [
+    {"split": "v3:assets/Animations/menu/menu_bulb_flicker.png", "n": 4}
+   ],
+   "source": "assets/Animations/menu/menu_bulb_flicker.png",
+   "gore": "none"
+  },
+  {"id": "menu_hourglass_idle",
+   "frames": [
+    {"split": "v3:assets/Animations/menu/menu_hourglass_idle.png", "n": 6, "crop": [13, 20, 125, 188], "same_as": "v3:assets/Sprites/hourglass.png"}
+   ],
+   "source": "assets/Animations/menu/menu_hourglass_idle.png (kadr 138×208 przycięty do 112×168 od (13, 20) – klatka 0 = assets/Sprites/hourglass.png = statyka menu_hourglass)",
+   "display_scale": 1.6071,
+   "gore": "none",
+   "note": "menu: ten sam prostokąt co statyka `menu_hourglass` (HOURGLASS_RECT 180×270), filtr liniowy; v3 ma tylko błysk szkła, piasek stoi"
+  }
+ ],
+ "animations": [
+  {"name": "bulb_flicker", "strip": "menu_bulb_flicker", "frames": [0, 1, 2, 3], "durations": [40, 1, 1, 2], "fps": 8, "loop": true, "hit_frame": null},
+  {"name": "hourglass_idle", "strip": "menu_hourglass_idle", "frames": [0, 1, 2, 3, 4, 5], "durations": [8, 1, 1, 1, 1, 1], "fps": 4, "loop": true, "hit_frame": null}
+ ]
+}

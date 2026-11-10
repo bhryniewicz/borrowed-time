@@ -1,11 +1,16 @@
 ---
 name: stan-po-pivocie
-description: Stan silnika Analityka – regresja M11 po D83 (2026-11-08, m0–m11, punkt m11-postacie), Q-213 otwarte, pułapki seedów kampanii, edycji kodu w trakcie przebiegów, botów przy postaciach
+description: Stan silnika Analityka – regresja m0–m12 + v3 PRZECHODZI (2026-11-10, Q-249), P-082/Q-250/Q-251 otwarte, D191=P-080 zweryfikowane; pułapki seedów, kodu w trakcie przebiegów, uśpienia Maca, limit procesów
 metadata:
   type: project
 ---
 
 Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w archiwum – nie porównywać.
+
+- **2026-11-10 (Q-249, D194): regresja m0–m12 + v3 PRZECHODZI** (hash scripts+data 0176a43509e0). Pierwsze życia = punkty poza krwawym/chciwym (D192) i losowym; dalsze życia inne przez D191. D191 w danych = P-080 w pamięci (10 min 1–2 perki, ż10 5–7; hazardzista 3 i 4 życia bez zakupu). Konto średnie krwawy/duszny ×2,2–2,4; tier III 0/252. Nowe: `regresja/m12_samouczek` (pasma, kontrole sesji), `regresja/v3_koniec_gry`, `m12/m12_nowicjusz_pomocnicy` (Spowiednik ×0,88 → P-082), `m12/m12_samouczek_kolejka` (queue_max nie działa → Q-251), Q-250 (runner `--resume-at-s`). `sim_run.py`: kontrole metryk sesji. Regresja całość ≈ 2 h przy 10 procesach (m9 ~55 min, m11 ~19, m10 ~18, m5 ~6–14).
+- Pułapki 10.11: Mac usypia się (lid) – przebiegi stoją ~30 min (sprawdź `pmset -g log`); wiszący GUT innego agenta (`tests/run.gd` 3 dni, 100% CPU) – zgłosić, nie zabijać; zapis `balance.json` przez innych bez zmiany wartości → alarm „PLIKI data/ ZMIENIŁY SIĘ” – diff semantyczny vs HEAD + powtórka krótkiego scenariusza; `envelope_tear_delay_s` = 0 ticków u każdego bota (sesja w jednym kroku); skrypt w scratchpadzie nie może się nazywać jak moduł stdlib (`grp.py`); słownikowe metryki sesji (73 flagi) rozdmuchują wynik.json – poza rejestrem.
+- **2026-11-09 (P-077, uwaga autora „Blizny za szybko”)**: regresja m0–m6 + m8 po v3 PRZECHODZI (boty strategii = punkt M11; różni się tylko losowy – nowe akcje na liście). `open_sealed` true = false 300/300 żyć. Wniosek: za szybki jest *początek* (10 min = 2,5–3 perki), koniec drzewa 4–10× za wolny (krzywa życia < D7) → P-080 ceny perków I ×2 / II ×1,5 (nie przelicznik). P-081 Szał 40 → 120 (−19% krwawego na koncie średnim, nie domyka ×2,5–3,2). Q-248: tier III martwy 0/252 – piasek w cenie nie jest dźwignią (zapas krwawego ~37 s). Scenariusze `sim/scenariusze/m13/blizny_*`, `przeglad_m5*`; analiza kumulatywna = `wiersze` + skrypt (pisać od nowa). Zapis autora czytelny w `~/Library/Application Support/Godot/app_userdata/Borrowed Time/save.json` (tylko odczyt). Boty mają 0 s pauzy – czas człowieka szacować (+45 s/życie).
+- **Koordynator 09.11: maks. 4 równoległe procesy** (`--jobs 4`); kolejne przebiegi łańcuchem w tle (skrypt w scratchpadzie czeka na znacznik `*_q080.txt`).
 
 - **Ostatnia regresja: 2026-11-08, M11 po D83** (P-072/P-073/P-074 w danych, Q-212 zamknięte przez Analityka): m0–m10 = punkt M11 co do mediany (Skazaniec ma Skrzynię na starcie; `events_total` +4 na odblokowanie P-074), `regresja/m11_postacie` 27 kontroli → punkt `m11-postacie`. H4 (śr. po stylach, życie 1 / D7): Zegarmistrz +2/+5 ✓, Rzeźnik +6/−2, Hazardzista −5/−7, Pokutnik −18/−26 u zwykłych profili (NIE kupują darmowej Skrzyni), −6/−3 i −7/−9 z botem `adapt4` ✓ → Q-213 (`character_patch`). Odblokowania: Pokutnik 3/6, Zegarmistrz 12 u 5/5. D151: najbliżej Pokutnik ze Skrzynią −0,003 s/s.
 - Poprzednia M11 (przed D83): Pokutnik −18/−26, Zegarmistrz +12/+10, minus ×1,2 martwy; D151 Zegarmistrz −0,003.
@@ -21,4 +26,4 @@ Kanon `docs/DECYZJE.md`; stary koncept (Ruletka, zakłady, `balance_sim.py`) w a
 - STAN.md: agenci nie dopisują (Q-010) – linię podaję Reżyserowi w raporcie.
 
 **Why:** kamień nie jest zamknięty bez regresji Analityka; silnik rośnie z każdym kamieniem.
-**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; po Q-213 powtórzyć `m11/m11_macierz` z `character_patch` (Pokutnik ze Skrzynią w zwykłej macierzy); M12: bot nowicjusz (Q-134). Regresja m0–m11 ≈ 60 min przy 12 procesach (m9/m10/m11 najdłuższe).
+**How to apply:** na start `python3 tools/sim/sim_run.py --stan`; po Q-213 powtórzyć `m11/m11_macierz` z `character_patch`; po Q-250 dodać wariant zapisu do `m12_samouczek`; po Q-251 przestawić pasma samouczka. Regresja m0–m11 ≈ 60 min przy 12 procesach (m9/m10/m11 najdłuższe).

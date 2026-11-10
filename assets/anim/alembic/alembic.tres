@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=21 format=3]
+[gd_resource type="SpriteFrames" load_steps=25 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/alembic/alembic_ready.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/anim/alembic/alembic_ready_reduced.png" id="2"]
@@ -7,67 +7,103 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1")
-region = Rect2(0, 0, 48, 48)
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("1")
-region = Rect2(48, 0, 48, 48)
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
-atlas = ExtResource("2")
-region = Rect2(0, 0, 48, 48)
+atlas = ExtResource("1")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4"]
-atlas = ExtResource("2")
-region = Rect2(48, 0, 48, 48)
+atlas = ExtResource("1")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5"]
-atlas = ExtResource("3")
-region = Rect2(0, 0, 48, 48)
+atlas = ExtResource("2")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6"]
-atlas = ExtResource("3")
-region = Rect2(48, 0, 48, 48)
+atlas = ExtResource("2")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7"]
-atlas = ExtResource("3")
-region = Rect2(96, 0, 48, 48)
+atlas = ExtResource("2")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8"]
-atlas = ExtResource("3")
-region = Rect2(144, 0, 48, 48)
+atlas = ExtResource("2")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_9"]
 atlas = ExtResource("3")
-region = Rect2(192, 0, 48, 48)
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_10"]
 atlas = ExtResource("3")
-region = Rect2(240, 0, 48, 48)
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_11"]
-atlas = ExtResource("4")
-region = Rect2(0, 0, 48, 48)
+atlas = ExtResource("3")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_12"]
-atlas = ExtResource("4")
-region = Rect2(48, 0, 48, 48)
+atlas = ExtResource("3")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13"]
-atlas = ExtResource("4")
-region = Rect2(96, 0, 48, 48)
+atlas = ExtResource("3")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_14"]
-atlas = ExtResource("4")
-region = Rect2(144, 0, 48, 48)
+atlas = ExtResource("3")
+region = Rect2(1280, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_15"]
 atlas = ExtResource("4")
-region = Rect2(192, 0, 48, 48)
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_16"]
 atlas = ExtResource("4")
-region = Rect2(240, 0, 48, 48)
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17"]
+atlas = ExtResource("4")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18"]
+atlas = ExtResource("4")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_19"]
+atlas = ExtResource("4")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
+atlas = ExtResource("4")
+region = Rect2(1280, 0, 256, 256)
+filter_clip = true
 
 [resource]
 animations = [{
@@ -77,12 +113,7 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2")
-}],
-"loop": true,
-"name": &"ready",
-"speed": 2.0
 }, {
-"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3")
 }, {
@@ -90,7 +121,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_4")
 }],
 "loop": true,
-"name": &"ready_reduced",
+"name": &"ready",
 "speed": 2.0
 }, {
 "frames": [{
@@ -105,18 +136,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8")
+}],
+"loop": true,
+"name": &"ready_reduced",
+"speed": 2.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_9")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_10")
-}],
-"loop": true,
-"name": &"work_anim",
-"speed": 4.0
 }, {
-"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_11")
 }, {
@@ -128,12 +159,29 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_14")
+}],
+"loop": true,
+"name": &"work_anim",
+"speed": 4.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_15")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20")
 }],
 "loop": true,
 "name": &"work_anim_reduced",

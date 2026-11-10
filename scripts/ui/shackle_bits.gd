@@ -16,10 +16,19 @@ const UNREST_KEYS: Array[String] = ["UI_UNREST_CALM", "UI_UNREST_WATCHFUL", "UI_
 	"UI_UNREST_WRATHFUL", "UI_UNREST_FURIOUS"]
 const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 const ICON_SCALE := 2  # ikony 16×16 (Ostatnie 24×24) ×2 w HUD
-const CARD_ICON_SCALE := 4  # na karcie i w Scenie ×4
 const TYPE_S := 0.03  # typewriter demona: +1 znak co 30 ms (juice – ekrany-ui)
-
-
+## Stare kadry taśm M9 (px pixel artu; prefiks id → kadr) – v3 (A2) nie ma `_old_size`. Dłuższy prefiks pierwszy.
+const OLD_PX := {
+	"shackle_lock_final_": Vector2i(28, 28), "shackle_lock_": Vector2i(20, 20), "unrest_to_": Vector2i(16, 16),
+	"years_bloody_hour": Vector2i(14, 18), "years_tick": Vector2i(16, 24),
+}
+## Rozmiary v3 na ekranie (px): ikona Kajdan w HUD / Ostatnich, kafel na karcie, oko Niepokoju w nagłówku.
+const HUD_PX := 32
+const HUD_FINAL_PX := 48
+const CARD_PX := 144
+const EYE_PX := 64
+## Przyciemnienie pod nakładkami Lat (v3: przygaszona Piwnica zamiast pasków 45° – ilustracja v3 dopuszcza alfę).
+const DIM_A := 0.82  # `void` z alfą
 static func tag_color(tag: String) -> Color:
 	return TAG_COLOR.get(StringName(tag), Pal.ASH_LIGHT)
 
@@ -74,23 +83,22 @@ static func tooltip(s: Dictionary, break_price: int) -> String:
 	return "\n".join(lines)
 
 
-## Tło pola nakładki ditherem `void` 50% (theme_9p_checker ×3 – siatka świata), bez przezroczystości (F4 §5.3).
-static func dither(rect: Rect2) -> TextureRect:
-	var t := TextureRect.new()
-	t.texture = UiAssets.texture(&"theme_9p_checker")
-	t.stretch_mode = TextureRect.STRETCH_TILE
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+## Tło pola nakładki: v3 – przygaszenie `void` (DIM_A) zamiast ditheru 50% (dawniej theme_9p_checker ×3).
+static func dither(rect: Rect2) -> ColorRect:
+	var t := ColorRect.new()
+	t.color = Color(Pal.VOID, DIM_A)
 	t.position = rect.position
-	t.size = rect.size / 3.0
-	t.scale = Vector2(3, 3)
+	t.size = rect.size
 	t.mouse_filter = Control.MOUSE_FILTER_STOP
 	return t
 
 
-## Animacja jednorazowa (taśma Animatora, id z data/assets.json) nad ikoną: TextureRect kadr × `scale` w `at`
+## Animacja jednorazowa (taśma Animatora, id z data/assets.json) nad ikoną: TextureRect w kadrze ekranu w `at`
 ## rodzica (rodzic bez układu); po ostatniej klatce znika i woła `done`. reduce_motion albo brak taśmy → od razu
-## `done` (stan końcowy) i null.
-static func oneshot(parent: Node, id: StringName, at: Vector2, scale: int, done := Callable()) -> TextureRect:
+## `done` (stan końcowy) i null. Kadr na ekranie: `box` (px ekranu) albo stary kadr pixel artu (`OLD_PX`) × `scale` –
+## taśmy v3 są 4–12× większe, więc rozmiar nie zależy od rozdzielczości taśmy (lekcja etapu 1).
+static func oneshot(parent: Node, id: StringName, at: Vector2, scale: int, done := Callable(),
+		box := Vector2.ZERO) -> TextureRect:
 	if Settings.reduce_motion or UiAssets.sprite_frames(id) == null:
 		if done.is_valid():
 			done.call()
@@ -98,9 +106,9 @@ static func oneshot(parent: Node, id: StringName, at: Vector2, scale: int, done 
 	var r := TextureRect.new()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	r.position = at
-	r.size = Vector2(UiAssets.frame_size(id)) * scale
+	r.size = box if box != Vector2.ZERO else Vector2(old_px(id)) * scale
 	var a := UiAnim.new(r)
 	r.add_child(a)
 	parent.add_child(r)
@@ -109,11 +117,20 @@ static func oneshot(parent: Node, id: StringName, at: Vector2, scale: int, done 
 		if done.is_valid():
 			done.call()
 		return null
+	UiAssets.apply_filter(r, id)
 	a.finished.connect(func() -> void:
 		r.queue_free()
 		if done.is_valid():
 			done.call())
 	return r
+
+
+## Stary kadr taśmy (px pixel artu) – rozmiar na ekranie = stary kadr × skala, niezależnie od taśmy v3.
+static func old_px(id: StringName) -> Vector2i:
+	for k: String in OLD_PX:
+		if String(id).begins_with(k):
+			return OLD_PX[k]
+	return UiAssets.frame_size(id)
 
 
 ## Klucz zatrzasku `shackle_lock_<klucz>` z id ikony: `icon_shackle_heavy_sand` → `heavy_sand`,
@@ -152,6 +169,29 @@ static func find(state: Dictionary, id: String) -> Dictionary:
 		if str(c.get("id", "")) == id:
 			return c
 	return {"id": id, "is_final": true}
+
+
+## Faza demona 1–3 (E5, D183): pole `run.demon_phase` ze stanu (mapowanie z etapu Niepokoju robi DemonSystem – UI
+## nic nie liczy). Widok probe może podać `demon_phase`; bez życia – `fallback`.
+static func demon_phase(view: Dictionary = {}, fallback := 3) -> int:
+	if view.has("demon_phase"):
+		return clampi(int(view["demon_phase"]), 1, 3)
+	return J4Bits.demon_phase(Run.snapshot()) if Run.is_alive else fallback
+
+
+## Grafika demona w fazie: `<base>_p<n>` (popiersie, cała postać, miniatura); brak wpisu – najbliższa niższa faza.
+static func demon_art(base: String, phase: int) -> StringName:
+	for p in range(clampi(phase, 1, 3), 0, -1):
+		var id := StringName("%s_p%d" % [base, p])
+		if UiAssets.has(id):
+			return id
+	return StringName(base + "_p3")
+
+
+## Taśma Animatora w fazie: faza 1 – id bazowe (`demon_counter_angry_talk`), 2–3 – sufiks `_p2` / `_p3` (A4).
+static func demon_anim(base: String, phase: int) -> StringName:
+	var id := StringName("%s_p%d" % [base, phase])
+	return id if phase > 1 and UiAssets.has(id) else StringName(base)
 
 
 ## Pisanie dymku (+1 znak co `TYPE_S`, F: juice): zwraca true, gdy jeszcze pisze. reduce_motion – od razu cały.

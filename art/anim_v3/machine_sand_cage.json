@@ -1,0 +1,39 @@
+{
+ "thing": "machine_sand_cage",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "machine_sand_cage_idle_pulse",
+   "frames": [
+    {"split": "v3:assets/Animations/machine_sand_cage/machine_sand_cage_idle_pulse.png", "n": 4}
+   ],
+   "source": "assets/Animations/machine_sand_cage/machine_sand_cage_idle_pulse.png",
+   "gore": "none"
+  },
+  {"id": "machine_sand_cage_work",
+   "frames": [
+    {"image": "v3:assets/Animations/machines_hd_b/sandCageHd_idle.png"},
+    {"split": "v3:assets/Animations/machine_sand_cage/machine_sand_cage_work.png", "n": 8, "tween": "crossfade", "steps": 2, "wrap": true}
+   ],
+   "source": "assets/Animations/machines_hd_b/sandCageHd_idle.png + assets/Animations/machine_sand_cage/machine_sand_cage_work.png",
+   "gore": "full",
+   "note": "work: przenikanie 2 kl. pośr. (5→15 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
+  },
+  {"id": "machine_sand_cage_work_reduced",
+   "frames": [
+    {"remap": {"image": "v3:assets/Animations/machines_hd_b/sandCageHd_idle.png", "work": "v3:assets/Animations/machine_sand_cage/machine_sand_cage_work.png", "reduced": "v3:assets/Animations/machine_sand_cage/machine_sand_cage_work_reduced.png", "n": 8}},
+    {"split": "v3:assets/Animations/machine_sand_cage/machine_sand_cage_work_reduced.png", "n": 8, "tween": "crossfade", "steps": 2, "wrap": true}
+   ],
+   "source": "assets/Animations/machine_sand_cage/machine_sand_cage_work_reduced.png (+ spoczynek sandCageHd_idle przemapowany kolorami work→work_reduced)",
+   "gore": "reduced",
+   "note": "work: przenikanie 2 kl. pośr. (5→15 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
+  }
+ ],
+ "animations": [
+  {"name": "idle_pulse", "strip": "machine_sand_cage_idle_pulse", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
+  {"name": "idle", "strip": "machine_sand_cage_work", "frames": [0], "durations": [1], "fps": 5, "loop": false, "hit_frame": null},
+  {"name": "work", "strip": "machine_sand_cage_work", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 15, "loop": true, "hit_frame": 21, "base": {"fps": 5, "durations": [1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 7}},
+  {"name": "idle_reduced", "strip": "machine_sand_cage_work_reduced", "frames": [0], "durations": [1], "fps": 5, "loop": false, "hit_frame": null},
+  {"name": "work_reduced", "strip": "machine_sand_cage_work_reduced", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 15, "loop": true, "hit_frame": 21, "base": {"fps": 5, "durations": [1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 7}}
+ ]
+}

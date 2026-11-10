@@ -1,0 +1,33 @@
+{
+ "thing": "years",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "years_bloody_hour",
+   "frames": [
+    {"split": "v3:assets/Animations/years/years_bloody_hour.png", "n": 4}
+   ],
+   "source": "assets/Animations/years/years_bloody_hour.png",
+   "gore": "none"
+  },
+  {"id": "years_sand_to_demon",
+   "frames": [
+    {"split": "v3:assets/Animations/years/years_sand_to_demon.png", "n": 4}
+   ],
+   "source": "assets/Animations/years/years_sand_to_demon.png",
+   "gore": "none"
+  },
+  {"id": "years_tick",
+   "frames": [
+    {"split": "v3:assets/Animations/years/years_tick.png", "n": 4}
+   ],
+   "source": "assets/Animations/years/years_tick.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "bloody_hour", "strip": "years_bloody_hour", "frames": [0, 1, 2, 3], "durations": [3, 1, 3, 4], "fps": 12, "loop": false, "hit_frame": 2},
+  {"name": "sand_to_demon", "strip": "years_sand_to_demon", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 3},
+  {"name": "tick", "strip": "years_tick", "frames": [0, 1, 2, 3], "durations": [1, 2, 3, 4], "fps": 12, "loop": false, "hit_frame": 2}
+ ]
+}

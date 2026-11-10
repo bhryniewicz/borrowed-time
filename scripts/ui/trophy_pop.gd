@@ -8,6 +8,10 @@ extends Control
 
 const ICON_SCALE := 3
 const SPARK_SCALE := 3
+## v3 (G1): ikona Trofeum v3 mieszczona w kadrze dawnej ikony ×3, iskry v3 (A2) w skali ilustracji (2/3 – ok. 75 px
+## jak dawne 25×25 ×3); filtr liniowy na grafikach v3 (UiAssets).
+const ICON_FIT := Vector2(36, 39)
+const SPARK_V3_SCALE := 0.66
 
 ## Instancja Trofeum (wpis `run.trophies.tray[]` albo payload `trophy_added`).
 var trophy: Dictionary = {}
@@ -31,7 +35,7 @@ func _build() -> void:
 	var special := TrophyBits.is_special(trophy)
 	_panel = UiBits.panel(&"PanelTrophyCardRare" if special else &"PanelSumBlood")
 	var row := UiBits.hbox(8)
-	var icon := UiAssets.sprite(TrophyBits.art(trophy), ICON_SCALE)
+	var icon := UiAssets.sprite_fit(TrophyBits.art(trophy), ICON_SCALE, ICON_FIT)
 	row.add_child(icon)
 	row.add_child(UiBits.label(tr("UI_TROPHY_DROP")))
 	if not trophy.is_empty():
@@ -63,11 +67,11 @@ func _spark(icon: TextureRect, special: bool) -> void:
 	var anim := UiAnim.new(fx)
 	fx.add_child(anim)
 	add_child(fx)
-	if not UiAssets.show_art(fx, anim, id, SPARK_SCALE, UiAssets.frame_size(id)):
+	if not UiAssets.show_in(fx, anim, id, UiAssets.anim_box(id, SPARK_SCALE, SPARK_V3_SCALE)):
 		fx.queue_free()
 		return
 	var c := icon.global_position - global_position + icon.size * 0.5
-	fx.position = UiBits.snap(c - fx.size * 0.5, SPARK_SCALE)
+	fx.position = (c - fx.size * 0.5).round()
 	anim.finished.connect(fx.queue_free)
 
 

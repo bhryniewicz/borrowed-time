@@ -1,6 +1,7 @@
 # Okno pomieszczenia bez własnej makiety (M4: Złomowisko – `open_room {room: scrapyard}`; brief M4: „stub”).
 # Karta na środku mapy Zaplecza (wzór .rm-modal): obiekt ×3 (taśma pracy), nazwa, opis, produkcja ze snapshotu
 # (`produce.amount`, `every_s`, `next_s`), `BACK` / Esc → `close_screen`. Czas płynie. Nic nie liczy.
+# E3: okno na środku ekranu (nad pełnoekranową panoramą Zaplecza).
 class_name RoomStubScreen
 extends Control
 
@@ -39,7 +40,8 @@ func _ready() -> void:
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.add_child(_anim)
 	_anim.target = _art
-	UiAssets.show_art(_art, _anim, StringName(str(r.get("art_work", r.get("art_idle", "")))), 3, OBJ)
+	var art_id := StringName(str(r.get("art_work", r.get("art_idle", ""))))
+	UiAssets.show_in(_art, _anim, UiAssets.blood_variant(art_id), Vector2(OBJ * 3))  # v3 (G1): kadr jak dawne ×3
 	top.add_child(_art)
 	var tx := UiBits.vbox(8)
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -57,7 +59,9 @@ func _ready() -> void:
 	col.add_child(b)
 	_refresh()
 	_panel.reset_size()
-	_panel.position = ((size - _panel.size) * 0.5).round()
+	# E3: Zaplecze v3 rysuje się na całym ekranie (RoomFrameV3, top_level) – okno też w układzie ekranu, nad nim
+	_panel.top_level = true
+	_panel.position = ((RoomFrameV3.SCREEN - _panel.size) * 0.5).round()
 
 
 func _process(delta: float) -> void:

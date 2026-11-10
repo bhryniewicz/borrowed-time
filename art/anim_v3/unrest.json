@@ -1,0 +1,41 @@
+{
+ "thing": "unrest",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "unrest_to_1",
+   "frames": [
+    {"split": "v3:assets/Animations/unrest/unrest_to_1.png", "n": 5}
+   ],
+   "source": "assets/Animations/unrest/unrest_to_1.png",
+   "gore": "none"
+  },
+  {"id": "unrest_to_2",
+   "frames": [
+    {"split": "v3:assets/Animations/unrest/unrest_to_2.png", "n": 5}
+   ],
+   "source": "assets/Animations/unrest/unrest_to_2.png",
+   "gore": "none"
+  },
+  {"id": "unrest_to_3",
+   "frames": [
+    {"split": "v3:assets/Animations/unrest/unrest_to_3.png", "n": 5}
+   ],
+   "source": "assets/Animations/unrest/unrest_to_3.png",
+   "gore": "none"
+  },
+  {"id": "unrest_to_4",
+   "frames": [
+    {"split": "v3:assets/Animations/unrest/unrest_to_4.png", "n": 5}
+   ],
+   "source": "assets/Animations/unrest/unrest_to_4.png",
+   "gore": "none"
+  }
+ ],
+ "animations": [
+  {"name": "to_1", "strip": "unrest_to_1", "frames": [0, 1, 2, 3, 4], "durations": [3, 1, 1, 1, 3], "fps": 8, "loop": false, "hit_frame": 4},
+  {"name": "to_2", "strip": "unrest_to_2", "frames": [0, 1, 2, 3, 4], "durations": [3, 1, 1, 1, 3], "fps": 8, "loop": false, "hit_frame": 4},
+  {"name": "to_3", "strip": "unrest_to_3", "frames": [0, 1, 2, 3, 4], "durations": [3, 1, 1, 1, 3], "fps": 8, "loop": false, "hit_frame": 4},
+  {"name": "to_4", "strip": "unrest_to_4", "frames": [0, 1, 2, 3, 4], "durations": [3, 1, 1, 1, 3], "fps": 8, "loop": false, "hit_frame": 4}
+ ]
+}
