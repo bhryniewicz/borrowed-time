@@ -829,7 +829,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/mini-neutral.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/mini-neutral.png",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -2493,8 +2493,10 @@
         "talk"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_avatar/demon_avatar_talk.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_avatar/demon_avatar_talk.png (v7)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "awatar Zawoalowanego v7 w dymku, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "machine_key_box_idle_pulse",
@@ -5672,7 +5674,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/bust-c.png",
+      "source": "v7 (10.11.2026): assets/Characters/demon-counter-centre.png",
       "note": "demon za Ladą, popiersie fazy 1 (400×432 na Ladzie – D186)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5693,7 +5695,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/demon-counter-left.png",
+      "source": "v7 (10.11.2026): assets/Characters/demon-counter-left.png",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5713,7 +5715,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/demon-counter-right.png",
+      "source": "v7 (10.11.2026): assets/Characters/demon-counter-right.png",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5729,12 +5731,12 @@
         237,
         256
       ],
-      "scale": 3,
+      "scale": 1,
       "frames": 4,
       "category": "Animacje",
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_pleased.png",
-      "note": "demon za Ladą wariant B (D73), 74×80 ×3 = 222×240; źródło siatki art/src/demon_counter_pleased.json",
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_pleased.png (v7, faza 1)",
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py",
       "fps": 4,
       "loop": false,
       "durations": [
@@ -6785,15 +6787,15 @@
         256
       ],
       "frames": 6,
-      "fps": 4,
+      "fps": 5,
       "loop": true,
       "durations": [
-        3,
-        2,
-        3,
-        3,
-        2,
-        4
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
       ],
       "hit_frame": null,
       "gore": "none",
@@ -6802,8 +6804,10 @@
         "idle"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_idle.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_idle.png (v7, faza 1)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_look_left",
@@ -6829,8 +6833,10 @@
         "look_left"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_look_left.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_look_left.png (v7, faza 1)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_look_right",
@@ -6856,8 +6862,10 @@
         "look_right"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_look_right.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_look_right.png (v7, faza 1)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "crystal_quartz_32",
@@ -17987,7 +17995,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/game/demon-counter-angry.png",
+      "source": "v7 (10.11.2026): assets/Characters/game/demon-counter-angry.png (= Demon/p3/bust-c)",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -17997,18 +18005,52 @@
       ]
     },
     {
-      "id": "demon_portrait_angry",
-      "file": "assets/sprites/characters/demon_portrait_angry.png",
+      "id": "demon_counter_angry_reduced",
+      "file": "assets/sprites/v3/reduced/demon_counter_angry_reduced.png",
       "size": [
-        20,
-        20
+        888,
+        960
       ],
-      "scale": 3,
+      "scale": 1,
+      "display_scale": 0.45,
+      "filter": "linear",
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/src/demon_portrait_angry.json",
-      "note": "Awatar demona zdenerwowanego 20×20 (dolny pasek, koniec gry) (M9)"
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_counter_angry → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
+    },
+    {
+      "id": "demon_portrait_angry",
+      "file": "assets/sprites/v3/demon/demon_portrait_angry.png",
+      "size": [
+        192,
+        192
+      ],
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): assets/Characters/game/demon-portrait-angry.png (= Demon/p3/mini-angry)",
+      "note": "gniew w dymku, faza 3 (v7); kadr 60×60 jak dawny 20×20 ×3",
+      "scale": 1,
+      "display_scale": 0.3125,
+      "filter": "linear"
+    },
+    {
+      "id": "demon_portrait_angry_reduced",
+      "file": "assets/sprites/v3/reduced/demon_portrait_angry_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.3125,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_portrait_angry → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "game_end_bg",
@@ -18787,13 +18829,13 @@
         256
       ],
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -18802,8 +18844,10 @@
         "talk"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_talk.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p1/bust-c, czarna pustka; podskok 1 px (dy 16, 15, 16, 15) – decyzja autora 10.11 (Q-252c)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_angry_talk",
@@ -18814,13 +18858,13 @@
         256
       ],
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -18829,8 +18873,10 @@
         "angry_talk"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_counter/demon_counter_angry_talk.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p1/bust-c, czarna pustka; gniew: podskok 3 px (dy 16, 13, 16, 13) – decyzja autora 10.11 (Q-252c)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_avatar_angry_talk",
@@ -18854,8 +18900,10 @@
         "angry_talk"
       ],
       "status": "ok",
-      "source": "v3: assets/Animations/demon_avatar/demon_avatar_angry_talk.png",
-      "filter": "linear"
+      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_avatar/demon_avatar_angry_talk.png (v7)",
+      "filter": "linear",
+      "scale": 1,
+      "note": "awatar Zawoalowanego v7 w dymku, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "icon_cog_bellows",
@@ -22159,7 +22207,7 @@
       ],
       "scale": 1,
       "status": "ok",
-      "source": "v3: assets/Scenes/scene-counter-demon-p3.webp",
+      "source": "v7 (10.11.2026): złożone art/v3/gen_demon_v7.py – v6 Scenes/scene-counter.webp (Lada bez demona) + Demon/p3/bust-c ×0,43 (oś 380, blat y 561)",
       "id": "life_summary_demon",
       "frames": 1,
       "category": "Ekrany",
@@ -22177,7 +22225,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: assets/Scenes/scene-counter-demon-p3.webp (rozmyte, przyciemnione – tło Końca życia i Paktu, G3)",
+      "source": "v7 (10.11.2026): life_summary_demon (Lada + p3) cover 1920, blur 16, ×0,31 – tło Końca życia i Paktu (G3)",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -22192,7 +22240,7 @@
       "scale": 1,
       "frames": 1,
       "status": "ok",
-      "source": "v3: assets/Demon/p1/full.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/full.png",
       "note": "v3 Zawoalowany faza 1, cała postać – menu główne 500×800 na (1250, 200)",
       "filter": "linear"
     },
@@ -22207,7 +22255,7 @@
       "scale": 1,
       "frames": 1,
       "status": "ok",
-      "source": "v3: assets/Demon/p1/mini-speaking.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/mini-speaking.png",
       "note": "v3 miniatura dialogu demona (mówi) – awatar intro 108×108",
       "filter": "linear"
     },
@@ -22237,7 +22285,7 @@
       "filter": "linear",
       "frames": 1,
       "status": "ok",
-      "source": "v3: assets/Demon/p3/bust-c.webp",
+      "source": "v7 (10.11.2026): assets/Characters/game/demon-counter-angry.png (= Demon/p3/bust-c)",
       "note": "Zawoalowany faza 3, popiersie na wprost – Scena Demona i koniec gry (444×480); usta: taśma demon_counter_angry_talk",
       "id": "demon_veiled_bust_p3",
       "category": "Postacie"
@@ -22253,26 +22301,42 @@
       "filter": "linear",
       "frames": 1,
       "status": "ok",
-      "source": "v3: assets/Demon/p2/mini-angry.png",
+      "source": "v7 (10.11.2026): assets/Demon/p2/mini-angry.png",
       "note": "Zawoalowany faza 2, miniatura dialogu – portret Wyboru Kajdan (96 px)",
       "id": "demon_veiled_mini_angry_p2",
       "category": "Postacie"
     },
     {
-      "id": "demon_veiled_bust_p3_reduced",
+      "id": "demon_veiled_mini_angry_p2_reduced",
+      "file": "assets/sprites/v3/reduced/demon_veiled_mini_angry_p2_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
       "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_veiled_mini_angry_p2 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
+    },
+    {
+      "id": "demon_veiled_bust_p3_reduced",
       "file": "assets/sprites/v3/reduced/demon_veiled_bust_p3_reduced.png",
       "size": [
         888,
         960
       ],
       "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Demon/p3/bust-c.webp → G8 deblood (lift)",
+      "display_scale": 0.5,
       "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); tylko krew korony cierniowej (krople i strużki); oczy, poświata paszczy, iskry, lamówka i cyrograf bez zmian. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.5
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_veiled_bust_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "pact_art_pact_of_hours_reduced",
@@ -22414,8 +22478,8 @@
       "filter": "linear",
       "frames": 1,
       "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: assets/UI/category-card-demon.png (wnętrze ilustracji, art/v3/gen_j4p.py)",
+      "status": "ok",
+      "source": "v7 (10.11.2026): ramka v6 UI/category-card-demon.png (wnętrze ilustracji) + Demon/p1/badge.png 196×196 (art/v3/gen_demon_v7.py)",
       "note": "Ilustracja karty kategorii J4 (2× → 138 px szer. na ekranie); chrome, nazwa, linia stanu i znacznik rysuje CategoryCard. placeholder = wycinek z makiety, do akceptacji autora"
     },
     {
@@ -22591,7 +22655,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/mini-neutral.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/mini-neutral.png",
       "note": "awatar demona na dolnym pasku, faza 1 (D183), neutral; 192 → 84 px"
     },
     {
@@ -22607,7 +22671,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/mini-speaking.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/mini-speaking.png",
       "note": "awatar demona na dolnym pasku, faza 1 (D183), speaking; 192 → 84 px"
     },
     {
@@ -22623,8 +22687,24 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p2/mini-neutral.png",
+      "source": "v7 (10.11.2026): assets/Demon/p2/mini-neutral.png",
       "note": "awatar demona na dolnym pasku, faza 2 (D183), neutral; 192 → 84 px"
+    },
+    {
+      "id": "j4f_demon_mini_neutral_p2_reduced",
+      "file": "assets/sprites/v3/reduced/j4f_demon_mini_neutral_p2_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.4375,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): j4f_demon_mini_neutral_p2 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "j4f_demon_mini_speaking_p2",
@@ -22639,8 +22719,24 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p2/mini-speaking.png",
+      "source": "v7 (10.11.2026): assets/Demon/p2/mini-speaking.png",
       "note": "awatar demona na dolnym pasku, faza 2 (D183), speaking; 192 → 84 px"
+    },
+    {
+      "id": "j4f_demon_mini_speaking_p2_reduced",
+      "file": "assets/sprites/v3/reduced/j4f_demon_mini_speaking_p2_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.4375,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): j4f_demon_mini_speaking_p2 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "j4f_demon_mini_neutral_p3",
@@ -22655,8 +22751,24 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/mini-neutral.png",
+      "source": "v7 (10.11.2026): assets/Demon/p3/mini-neutral.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), neutral; 192 → 84 px"
+    },
+    {
+      "id": "j4f_demon_mini_neutral_p3_reduced",
+      "file": "assets/sprites/v3/reduced/j4f_demon_mini_neutral_p3_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.4375,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): j4f_demon_mini_neutral_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "j4f_demon_mini_speaking_p3",
@@ -22671,8 +22783,24 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/mini-speaking.png",
+      "source": "v7 (10.11.2026): assets/Demon/p3/mini-speaking.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), speaking; 192 → 84 px"
+    },
+    {
+      "id": "j4f_demon_mini_speaking_p3_reduced",
+      "file": "assets/sprites/v3/reduced/j4f_demon_mini_speaking_p3_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.4375,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): j4f_demon_mini_speaking_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_full_p2",
@@ -22685,10 +22813,26 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p2/full.png",
+      "source": "v7 (10.11.2026): assets/Demon/p2/full.png",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
+    },
+    {
+      "id": "demon_full_p2_reduced",
+      "file": "assets/sprites/v3/reduced/demon_full_p2_reduced.png",
+      "size": [
+        600,
+        960
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_full_p2 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_full_p3",
@@ -22701,10 +22845,26 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/full.png",
+      "source": "v7 (10.11.2026): assets/Demon/p3/full.png",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zawoalowany faza 3, cała postać – oferta schematu (E1)"
+    },
+    {
+      "id": "demon_full_p3_reduced",
+      "file": "assets/sprites/v3/reduced/demon_full_p3_reduced.png",
+      "size": [
+        600,
+        960
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_full_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_counter_angry_talk_p2",
@@ -22717,23 +22877,52 @@
       "scale": 1,
       "filter": "linear",
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "angry_talk_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-c ↔ p2/bust-c z otwartą szczęką; kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_angry_talk_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_angry_talk_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 4,
+      "fps": 50,
+      "loop": true,
+      "durations": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "angry_talk_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_idle_p2",
@@ -22746,25 +22935,56 @@
       "scale": 1,
       "filter": "linear",
       "frames": 6,
-      "fps": 4,
+      "fps": 5,
       "loop": true,
       "durations": [
-        3,
-        2,
-        3,
-        3,
-        2,
-        4
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "idle_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-*: popiersie bust-c, oddech 1 px (rozciągnięcie jak v3 p1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_idle_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_idle_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "idle_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_look_left_p2",
@@ -22786,14 +23006,43 @@
         4
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "look_left_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-*: przenikanie bust-c → bust-l (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_look_left_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_look_left_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 4,
+      "fps": 4,
+      "loop": false,
+      "durations": [
+        4,
+        1,
+        1,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "look_left_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_look_right_p2",
@@ -22815,14 +23064,43 @@
         4
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "look_right_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-*: przenikanie bust-c → bust-r (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_look_right_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_look_right_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 4,
+      "fps": 4,
+      "loop": false,
+      "durations": [
+        4,
+        1,
+        1,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "look_right_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_pleased_p2",
@@ -22844,14 +23122,43 @@
         4
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "pleased_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-*: przenikanie bust-c → bust-p (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_pleased_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_pleased_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 4,
+      "fps": 4,
+      "loop": false,
+      "durations": [
+        4,
+        1,
+        1,
+        4
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "pleased_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_talk_p2",
@@ -22864,23 +23171,52 @@
       "scale": 1,
       "filter": "linear",
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
       "animations": [
         "talk_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/bust-c + otwarcie szczęki siatką (art/anim_v3/src/_gen_demon.py); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 2 (Niepokój 2–3); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_counter_talk_p2_reduced",
+      "file": "assets/anim/demon_counter/demon_counter_talk_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        237,
+        256
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 4,
+      "fps": 50,
+      "loop": true,
+      "durations": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
+      "animations": [
+        "talk_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
+      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_angry_talk_p3",
@@ -22893,13 +23229,13 @@
       "scale": 1,
       "filter": "linear",
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -22907,9 +23243,9 @@
       "animations": [
         "angry_talk_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-c, szeroko otwarta paszcza (siatka); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_idle_p3",
@@ -22922,15 +23258,15 @@
       "scale": 1,
       "filter": "linear",
       "frames": 6,
-      "fps": 4,
+      "fps": 5,
       "loop": true,
       "durations": [
-        3,
-        2,
-        3,
-        3,
-        2,
-        4
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
       ],
       "hit_frame": null,
       "gore": "none",
@@ -22938,9 +23274,9 @@
       "animations": [
         "idle_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-*: popiersie bust-c, oddech 1 px (rozciągnięcie jak v3 p1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_look_left_p3",
@@ -22967,9 +23303,9 @@
       "animations": [
         "look_left_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-*: przenikanie bust-c → bust-l (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_look_right_p3",
@@ -22996,9 +23332,9 @@
       "animations": [
         "look_right_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-*: przenikanie bust-c → bust-r (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_pleased_p3",
@@ -23025,9 +23361,9 @@
       "animations": [
         "pleased_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-*: przenikanie bust-c → bust-p (0, 1/3, 2/3, 1); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_counter_talk_p3",
@@ -23040,13 +23376,13 @@
       "scale": 1,
       "filter": "linear",
       "frames": 4,
-      "fps": 4,
+      "fps": 50,
       "loop": true,
       "durations": [
-        1,
-        1,
-        1,
-        1
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -23054,9 +23390,9 @@
       "animations": [
         "talk_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/bust-c + otwarcie szczęki siatką (art/anim_v3/src/_gen_demon.py); kadr 237×256 jak p1",
-      "note": "demon za Ladą, faza 3 (Niepokój 4/Próg); generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256",
+      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_avatar_angry_talk_p2",
@@ -23076,14 +23412,41 @@
         1
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
       "animations": [
         "angry_talk_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/mini-angry.png ↔ p3/mini-angry.png (192 w kadrze 199 jak p1)",
-      "note": "awatar demona w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-angry ↔ p3/mini-angry (192 w kadrze 199)",
+      "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_avatar_angry_talk_p2_reduced",
+      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        199,
+        199
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
+      "animations": [
+        "angry_talk_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-angry ↔ p3/mini-angry (192 w kadrze 199); bez krwi: deblood paszczy (G8, luma; czerwone tło miniatury chronione)",
+      "note": "awatar Zawoalowanego v7, faza 2, krew ograniczona"
     },
     {
       "id": "demon_avatar_talk_p2",
@@ -23103,14 +23466,41 @@
         1
       ],
       "hit_frame": null,
-      "gore": "none",
+      "gore": "full",
       "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
       "animations": [
         "talk_p2"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p2/mini-speaking.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
-      "note": "awatar demona w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1)",
+      "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
+    },
+    {
+      "id": "demon_avatar_talk_p2_reduced",
+      "file": "assets/anim/demon_avatar/demon_avatar_talk_p2_reduced.png",
+      "category": "Animacje",
+      "size": [
+        199,
+        199
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "durations": [
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "reduced",
+      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
+      "animations": [
+        "talk_p2_reduced"
+      ],
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1); bez krwi: deblood paszczy (G8, luma; czerwone tło miniatury chronione)",
+      "note": "awatar Zawoalowanego v7, faza 2, krew ograniczona"
     },
     {
       "id": "demon_avatar_angry_talk_p3",
@@ -23135,9 +23525,9 @@
       "animations": [
         "angry_talk_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/mini-angry.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
-      "note": "awatar demona w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/mini-angry ↔ mini-neutral (192 w kadrze 199)",
+      "note": "awatar Zawoalowanego v7 w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_avatar_talk_p3",
@@ -23162,9 +23552,9 @@
       "animations": [
         "talk_p3"
       ],
-      "status": "placeholder",
-      "source": "v3: assets/Demon/p3/mini-speaking.png ↔ mini-neutral.png (192 w kadrze 199 jak p1)",
-      "note": "awatar demona w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
+      "status": "ok",
+      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1)",
+      "note": "awatar Zawoalowanego v7 w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_death_beam",
@@ -23362,7 +23752,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/bust-c.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/bust-c.png",
       "note": "Zawoalowany faza 1 (Niepokój 0–1), popiersie – Wybór Kajdan (demon wg run.demon_phase)"
     },
     {
@@ -23378,8 +23768,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/bust-c.png → E5 deblood (lift)",
-      "note": "Krew ograniczona (F4): krew korony cierniowej przemalowana jak G8"
+      "source": "v7 (10.11.2026): demon_veiled_bust_p1 (faza 1 bez krwi – kopia)",
+      "note": "Krew ograniczona (F4): faza 1 bez krwi"
     },
     {
       "id": "demon_veiled_bust_p2",
@@ -23394,7 +23784,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p2/bust-c.webp",
+      "source": "v7 (10.11.2026): assets/Demon/p2/bust-c.webp",
       "note": "Zawoalowany faza 2 (Niepokój 2–3), popiersie – Wybór Kajdan"
     },
     {
@@ -23410,8 +23800,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p2/bust-c.webp → E5 deblood (lift)",
-      "note": "Krew ograniczona (F4): krew korony cierniowej przemalowana jak G8"
+      "source": "v7 (10.11.2026): demon_veiled_bust_p2 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_veiled_full_p3",
@@ -23426,7 +23816,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/full.png",
+      "source": "v7 (10.11.2026): assets/Demon/p3/full.png",
       "note": "Zawoalowany faza 3, cała postać – koniec gry THE CIRCLE IS CLOSED (prawa strona, 600×960)"
     },
     {
@@ -23442,8 +23832,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/full.png → E5 deblood (lift)",
-      "note": "Krew ograniczona (F4): krew korony i plamy przemalowane jak G8"
+      "source": "v7 (10.11.2026): demon_veiled_full_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_veiled_mini_angry_p1",
@@ -23458,7 +23848,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p1/mini-angry.png",
+      "source": "v7 (10.11.2026): assets/Demon/p1/mini-angry.png",
       "note": "Zawoalowany faza 1, miniatura dialogu (awatar w dymku)"
     },
     {
@@ -23474,8 +23864,24 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Demon/p3/mini-angry.png",
+      "source": "v7 (10.11.2026): assets/Demon/p3/mini-angry.png",
       "note": "Zawoalowany faza 3, miniatura dialogu – Scena Demona, koniec gry, plansza Kręgu"
+    },
+    {
+      "id": "demon_veiled_mini_angry_p3_reduced",
+      "file": "assets/sprites/v3/reduced/demon_veiled_mini_angry_p3_reduced.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v7 (10.11.2026): demon_veiled_mini_angry_p3 → deblood G8 (luma) w owalu paszczy",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "upgrade_tree_field_bg",
@@ -23922,7 +24328,7 @@
       "filter": "linear",
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: assets/Scenes/workshop-scene.webp",
+      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
       "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny verdict)"
     },
     {
@@ -23938,7 +24344,7 @@
       "filter": "linear",
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: assets/Scenes/workshop-scene-trial.webp",
+      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene-trial.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
       "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny trial)"
     },
     {
@@ -23954,7 +24360,7 @@
       "filter": "linear",
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: assets/Scenes/workshop-scene-penance.webp",
+      "source": "v7 (10.11.2026): v6 Scenes/workshop-scene-penance.webp, demon v6 zakryty cieniem + Demon/p1/full ×1,35 (art/v3/gen_demon_v7.py)",
       "note": "Warsztat (BUILD A MACHINE): kuźnia z Kowalem, lewy panel 776×898 (kadr; wariant rodziny penance)"
     },
     {
@@ -24098,7 +24504,7 @@
       "frames": 1,
       "category": "Zaplecze",
       "status": "ok",
-      "source": "v3: assets/Scenes/alembic-scene-demon.webp",
+      "source": "v7 (10.11.2026): złożone art/v3/gen_demon_v7.py – v6 Scenes/alembic-scene-empty.webp + Demon/p1/full ×1,40 (oś 300)",
       "note": "Alembik z Zawoalowanym – ilustracja lewego panelu (cover); koncept Alembiku do zmiany wg autora"
     },
     {

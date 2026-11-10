@@ -31,7 +31,7 @@ Konwencje kodu: pliki i funkcje `snake_case`, klasy i węzły `PascalCase`, iden
 | Lata | Years | `years`, `years_peak`, `years_threshold` | Waluta/licznik końca gry. |
 | Próg | Threshold | `years_threshold` | 100 na Kręgu I. |
 | Krąg | Circle | `circle` (1–7) | Poziom trudności. |
-| Demon | THE DEMON | `DemonSystem`, `demon_mood` | Gospodarz. |
+| Demon | THE DEMON (wygląd v7: „Zawoalowany”, The Veiled One, D202) | `DemonSystem`, `demon_mood`; grafiki `demon_veiled_*` | Gospodarz; fazy 1–3 = `demon_phase`. |
 | Nastrój demona | HUNGRY / INTRIGUED | `demon_mood` (float −1…1) | Z profilu runu; tylko napis i komentarz. |
 | Piwnica | Cellar | `ScreenCellar`, `scenes/main/cellar.tscn` | Ekran główny. |
 | Zaplecze | ROOMS | `ScreenBackroom` | Mapa pomieszczeń. |
@@ -412,7 +412,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Staty M3 (dodane) | `recruit_cost_mult`, `helper_speed_mult`, `helper_slots_start`, `envelope_price_blood_mult`, `envelope_reroll_uses`, `hand_slots`, `schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`, `backroom_upgrade_price_mult`, `last_chance_uses`, `survivor_chance_mult`, `scrap_start`, `valuation_mult`, `valuation_mult_masked`, `streak_window_s` | rozjazdy kamienia M3 §6 → rejestr (`slots_total`→`slots_start`, `rings_bonus`→`rings_start`, `loot_mult_masked`→`valuation_mult_masked`, `machine_speed_mult`→`machine_cycle_mult`, `add_scrap_start`→`scrap_start`, `envelope_blood_cost_mult`→`envelope_price_blood_mult`, `helper_slots`→`helper_slots_start`, `last_chance_per_life`→`last_chance_uses`, `schematic_cost_mult`→`schematic_cost_currency_mult`, `room_build_cost_mult`→`backroom_upgrade_price_mult`); `counter_grace_cost_mult` i `trial_extra_loot_pts` nie powstały |
 | Flagi (`flag_set`) | `black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover` | nazwy `first_black_safe` itd. z kamienia – nieaktualne |
 | Pole `PerkDef` (nazwy z `perki/00` §6.1) | `pos` (nie `tree_pos`), `icon_id` (nie `icon`), `note` (nie `design_note`), statusy `implemented`/`waiting_for_effect`/`placeholder` (nie `draft`/`ready`/`retired`) | kod wygrywa |
-| Demon (wygląd) | wariant B (kozi demon, rogi żelazne, piasek z oczodołów) | `demon_portrait`, `demon_avatar_talk`, demon za Ladą; D73 |
+| Demon (wygląd) | ~~wariant B (kozi demon)~~ zastąpiony demonem v7 „Zawoalowany” (D202–D203) | `demon_portrait`, `demon_avatar_talk`, demon za Ladą; D73 |
 
 ## 15. Pojęcia i identyfikatory z M4 (kanon = kod + `mechaniki/API.md`)
 

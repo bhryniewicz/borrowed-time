@@ -9,9 +9,11 @@ static func demon_phase(snap: Dictionary) -> int:
 	return clampi(int(snap.get("demon_phase", 1)), 1, 3)
 
 
-## Id grafiki awatara: taśma Animatora `demon_avatar_talk_p<n>` (gdy jest), inaczej miniatura fazy v3.
+## Id grafiki awatara: miniatura fazy v7 (`j4f_demon_mini_<nastrój>_p<n>`); krew ograniczona – `_reduced`
+## (krwawe dziąsła fazy 2–3, F4), gdy jest.
 static func demon_mini(phase: int, speaking := false) -> StringName:
-	return StringName("j4f_demon_mini_%s_p%d" % ["speaking" if speaking else "neutral", clampi(phase, 1, 3)])
+	return UiAssets.blood_variant(StringName("j4f_demon_mini_%s_p%d" % ["speaking" if speaking else "neutral",
+		clampi(phase, 1, 3)]))
 
 
 static func label(text: String, variation: StringName = &"LabelLabel", color: Variant = null) -> Label:

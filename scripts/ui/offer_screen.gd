@@ -161,7 +161,7 @@ func refresh() -> void:
 	var ph := J4Bits.demon_phase(snap)
 	var did := &"menu_demon_full" if ph == 1 or not UiAssets.has(StringName("demon_full_p%d" % ph)) \
 		else StringName("demon_full_p%d" % ph)
-	_demon.texture = UiAssets.texture(did)
+	_demon.texture = UiAssets.texture(UiAssets.blood_variant(did))  # F4: dziąsła p2/p3 bez krwi
 	_demon.size = (Vector2(_demon.texture.get_size()) * DEMON_K).round()
 	if say_changed:
 		_line.text = tr(_say)

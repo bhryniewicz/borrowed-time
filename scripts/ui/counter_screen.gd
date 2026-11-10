@@ -247,7 +247,7 @@ func _look() -> StringName:
 func _set_demon(anim: StringName) -> void:
 	var id := StringName("demon_counter_%s" % anim)
 	var phase := J4Bits.demon_phase(Run.snapshot()) if Run.is_alive else 1
-	var name := anim if phase <= 1 else StringName("%s_p%d" % [anim, phase])
+	var name := UiAssets.blood_anim(id, anim if phase <= 1 else StringName("%s_p%d" % [anim, phase]))  # F4 (Q-252)
 	var box := Vector2(DEMON_BOX)
 	if UiAssets.sprite_frames(id) != null and _demon_anim.play(id, name):
 		_demon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

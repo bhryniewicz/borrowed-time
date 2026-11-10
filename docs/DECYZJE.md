@@ -595,8 +595,12 @@ Paczka grafik: `~/Downloads/borrowed-time-v3-game` (README tam). Autor odpowiada
 | D199 | **Płynność Maszyn: przenikanie 12–16 fps** | Autor (09.11.2026): płynność Maszyn – przenikanie (crossfade) **12–16 fps**, **placeholder**; docelowo klatki pośrednie z systemu designu. | Animator A5 (`tween: crossfade`); wariant B przyjęty |
 | D200 | **Animacja śmierci zaakceptowana** | Autor (09.11.2026): animacja śmierci demona (`demon_death_beam`) zaakceptowana. | Zamyka część D182; synchronizacja z systemem designu |
 | D201 | **ESC na ekranie Koperty** | Wdrożone wg rekomendacji Reżysera, autor nie zaprzeczył (09.11.2026): ESC na ekranie Koperty = menu pauzy; BACK dopiero po zabraniu kart. | Oznaczenie „wdrożone wg rekomendacji” (jak D83) |
+| D202 | **Demon v7 „Zawoalowany” (The Veiled One) zastępuje v6** | Autor (10.11.2026, gałąź `v3-demon-v7`): demon v7 zastępuje demona v6 **we wszystkich miejscach gry** – popiersia Lady, miniatury dolnego paska, menu, podsumowanie życia, Scena Demona, koniec gry, Koperty, kompozyty scen. Źródło: paczka `~/Downloads/borrowed-time-v3-demon` (`README-DEMON-v7.md`). | Grafik/Animator: wpisy demona w `data/assets.json`, taśmy `demon_counter_*`/`demon_avatar_*` (`anim_v3`); układ ekranów bez zmian (te same płótna); zastępuje wygląd demona v6 (§3) |
+| D203 | **Fazy demona v7 (1–3)** | Autor (10.11.2026): **faza 1 (domyślna)** – pod kapturem zawsze czarna pustka, bez oczu i iskier, we wszystkich nastrojach **i także przy mówieniu i gniewie** (Q-252c: „ma być z fazy 1”; taśmy `talk`/`angry_talk` fazy 1 = pustka z podskokiem); **faza 2** – paszcza z zębami i krwawymi dziąsłami (warianty `_reduced`); **faza 3** – paszcza z zielonym światłem z gardła. Fazę wybiera `run.demon_phase` (z `balance.json → demon.phase_by_stage`, wcześniejsza decyzja z 09.11). | Uściśla D202; `UiAssets.blood_anim` / `blood_variant` w ekranach demona; `05_animacje.md` §11.4 |
 
 Cytat: „Wygląd v3 jest kanonem … Pixel art i 17 tokenów zostają tylko w UI” oraz „stare anim.py … → archiwum; nowe anim_v3.py” (09.11.2026, przekazane przez Reżysera).
+
+Cytat D202–D203: decyzje autora z 10.11.2026 przekazane przez Reżysera (D203 o fazie 1: „ma być z fazy 1”). Wartości domyślne dobrane przez Reżysera przy wdrożeniu (look/pleased 4 fps, faza 3 bez `_reduced` w taśmach, `demon_death_beam` v7 `placeholder`, czyste rendery v7) to **ROBOCZE, nie decyzje** – PYTANIA Q38, KOLEJKA Q-253.
 
 Cytat D191–D201: decyzje autora z 09.11.2026 przekazane przez Reżysera (D193: „pomyślimy później”; D194: „Analityk ma dużo do nadrobienia, jesteśmy dużo dalej”); D201 wdrożone wg rekomendacji, bez zaprzeczenia autora.
 
@@ -710,6 +714,7 @@ Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, pr
 | Wybór Kręgu w menu | Zakładki (F9, rekomendacja G4) | D177: 3 Kręgi, klik wybiera, osobny przycisk startu | **D177** |
 | Koniec gry (plansza Kręgu) | Rekomendacja G7: po MVP | D189: wg v3 teraz | **D189** |
 | Szczegół Maszyny v3 | Pomysły tier IV, wytrzymałość, naprawa (paczka v3) | D187: tylko podmiana grafik, mechanika odrzucona | **D187** |
+| Wygląd demona | v6 / wariant B (kozi demon, D73) i taśmy z kadrem 74×81 | D202–D203: demon v7 „Zawoalowany”, fazy 1–3, pustka pod kapturem w fazie 1 także przy mówieniu | **D202–D203** |
 
 ---
 
@@ -764,6 +769,7 @@ Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, pr
 | 2026-11-09 | Sekcja 2.32 (D175–D176: wygląd v3 kanonem – pixel art tylko w UI; narzędzie animacji `anim_v3`); 2 wiersze w §3. | Kustosz (na polecenie autora) |
 | 2026-11-09 | Sekcja 2.32 rozszerzona o D177–D190 (odpowiedzi autora o wdrożenie v3); 3 wiersze w §3; P-077…P-079 (uwagi z gry). | Kustosz (na polecenie Reżysera) |
 | 2026-11-09 | Sekcja 2.32: D191–D201 (P-080 i P-081 przyjęte; Q-248 „pomyślimy później”; regresja Analityka do M12+v3; nazwy kart panelu, CONTINUE, dymek, 26 kart, płynność Maszyn, animacja śmierci, ESC Koperty); P-080/P-081 → zatwierdzone. | Kustosz (na polecenie Reżysera) |
+| 2026-11-10 | Sekcja 2.32: D202–D203 (demon v7 „Zawoalowany” zastępuje v6; fazy 1–3, pustka także przy mówieniu); 1 wiersz w §3. | Kustosz (na polecenie Reżysera) |
 
 ---
 

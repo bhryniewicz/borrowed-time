@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Śmierć na Końcu życia (A4, 09.11.2026): demon faza 3 otwiera paszczę, z gardzieli leci na gracza
-zielone światło (grace) aż do pełnego ekranu.
+"""Śmierć na Końcu życia (A4 09.11.2026, ruch zaakceptowany D200; demon v7 „Zawoalowany” 10.11.2026):
+demon faza 3 otwiera paszczę, z gardzieli leci na gracza zielone światło (grace) aż do pełnego ekranu.
 
-Uruchom: python3 art/anim_v3/src/_gen_demon_death.py  → art/anim_v3/src/demon_death_beam.png
+Uruchom: python3 -I art/anim_v3/src/_gen_demon_death.py  → art/anim_v3/src/demon_death_beam.png
 Kadr 960×540 (display_scale 2 = pełny ekran 1920×1080), 13 klatek, 12 fps, hit = klatka 9 (błysk).
-Źródło: assets/Demon/p2/bust-c (zamknięty uśmiech – v3 nie ma zamkniętej paszczy p3) → przenikanie → p3/bust-c,
-szczęka siatką (_gen_demon.jaw) do +80;
+Źródło (paczka v7, _gen_demon.V7): p1/bust-c (czarna pustka pod kapturem – v7 nie ma zamkniętej paszczy)
+→ przenikanie → p3/bust-c, dolna szczęka siatką (jaw) do +80;
 popiersie „rzuca się” na gracza (skala klatkami, gardziel jedzie do środka kadru).
 Kolory światła: grace #9ad37f, grace-dark #4f8a4c, rdzeń bone #f3d8d8 zmieszany z grace; tło void #1b1a1d.
-Bez krwi poza koroną cierni popiersia (jak demon_counter) → gore none.
+Faza 3 bez krwi (zielone światło, jak demon_counter_*_p3) → gore none.
 """
 from __future__ import annotations
 
@@ -16,22 +16,61 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import _gen_demon as g  # noqa: E402
+import _gen_demon as g  # noqa: E402  (ustawia też ścieżkę Pillow przy python3 -I)
+from PIL import Image, ImageChops, ImageDraw, ImageFilter  # noqa: E402
 
 W, H = 960, 540
 GRACE = (154, 211, 127)
 GRACE_D = (79, 138, 76)
 CORE = (226, 244, 205)  # bone + grace
 VOID = (27, 26, 29)
-THROAT = (445, 490)  # gardziel w popiersiu 888×960
+THROAT = (443, 315)  # gardziel (zielone światło) w popiersiu v7 p3 888×960
 BASE_H = 500  # wysokość popiersia w kadrze przy skali 1
+
+# dolna szczęka paszczy v7 p3 w popiersiu 888×960: zęby górne ~y 175, środek gardzieli ~315, zęby dolne ~490
+JAW3 = dict(cx=443, lip=330, chin=490, bottom=620, rx=125)
+
+
+def smooth(t: float) -> float:
+    t = min(max(t, 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def warp(im: Image.Image, field, step: int = 6) -> Image.Image:
+    """Siatka: piksel wyjścia (x, y) bierze piksel źródła (x - dx, y - dy); field(x, y) -> (dx, dy)."""
+    Wd, Hd = im.size
+    mesh = []
+    for y0 in range(0, Hd, step):
+        for x0 in range(0, Wd, step):
+            x1, y1 = min(x0 + step, Wd), min(y0 + step, Hd)
+            q = []
+            for (x, y) in ((x0, y0), (x0, y1), (x1, y1), (x1, y0)):
+                dx, dy = field(x, y)
+                q += [x - dx, y - dy]
+            mesh.append(((x0, y0, x1, y1), q))
+    return im.transform(im.size, Image.MESH, mesh, Image.BICUBIC)
+
+
+def jaw_img(amount: float) -> Image.Image:
+    """p3/bust-c z dolną szczęką opuszczoną o amount px (poniżej lip, płynnie do 0 na bottom; poziomo miękko w rx)."""
+    cx, lip, chin, bottom, rx = (JAW3[k] for k in ("cx", "lip", "chin", "bottom", "rx"))
+
+    def f(x, y):
+        wx = 1 - smooth((abs(x - cx) - rx * 0.55) / (rx * 0.45))
+        if y <= lip:
+            gg = 0.0
+        elif y <= chin:
+            gg = smooth((y - lip) / max(1.0, (chin - lip) * 0.35))
+        else:
+            gg = 1 - smooth((y - chin) / max(1.0, bottom - chin))
+        return 0.0, amount * wx * gg
+    return warp(g.bust(3, "c"), f)
+
 
 # klatka: (szczęka, skala, krycie tła, promień światła, krycie światła, promienie, tryb)
 PLAN = [
-    ("p2", 1.00, 0.78, 0, 0.0, 0, "demon"),
+    ("p1", 1.00, 0.78, 0, 0.0, 0, "demon"),
     ("mix", 1.03, 0.82, 25, 0.45, 0, "demon"),
     (10, 1.07, 0.86, 55, 0.70, 0, "demon"),
     (40, 1.13, 0.90, 90, 0.80, 0, "demon"),
@@ -92,12 +131,12 @@ def demon_frame(jaw, s, bg_a, r, ga, nrays, idx) -> Image.Image:
     f = Image.new("RGBA", (W, H), VOID + (int(255 * bg_a),))
     # czerwonawa winieta za demonem
     f.alpha_composite(radial(420, (70, 18, 22), 0.55 * bg_a, (W // 2, H - 60), hard=0.1))
-    if jaw == "p2":  # v3 nie ma zamkniętej paszczy fazy 3 – zamknięta = uśmiech fazy 2
-        b = g.bust(2, "c")
+    if jaw == "p1":  # v7: zamknięta = czarna pustka pod kapturem fazy 1
+        b = g.bust(1, "c")
     elif jaw == "mix":
-        b = Image.blend(g.bust(2, "c"), g.jaw(3, "c", -30), 0.5)
+        b = Image.blend(g.bust(1, "c"), g.bust(3, "c"), 0.5)
     else:
-        b = g.jaw(3, "c", jaw) if jaw else g.bust(3, "c")
+        b = jaw_img(jaw) if jaw else g.bust(3, "c")
     k = BASE_H / 960 * s
     bw, bh = int(888 * k), int(960 * k)
     b = b.resize((bw, bh), Image.LANCZOS)
@@ -132,7 +171,7 @@ def flat(color, vign=0.0, demon_ghost=0.0) -> Image.Image:
         b = g.bust(3, "c").resize((int(888 * 0.95), int(960 * 0.95)), Image.LANCZOS)
         sil = Image.new("RGBA", b.size, GRACE_D + (0,))
         sil.putalpha(b.getchannel("A").point(lambda v: int(v * demon_ghost)))
-        f.alpha_composite(sil, (int(W / 2 - 445 * 0.95), int(H / 2 - 490 * 0.95)))
+        f.alpha_composite(sil, (int(W / 2 - THROAT[0] * 0.95), int(H / 2 - THROAT[1] * 0.95)))
     if vign:
         m = Image.radial_gradient("L").resize((int(W * 1.3), int(W * 1.3)), Image.BILINEAR)
         m = m.point(lambda v: int(255 * vign * max(0.0, (v / 128.0 - 0.45) / 0.55) ** 1.5) if v < 181 else int(255 * vign))

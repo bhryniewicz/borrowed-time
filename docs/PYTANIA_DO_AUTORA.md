@@ -22,6 +22,7 @@
 | Q35 | **Spowiednik ×0,88 (P-082).** Spowiednik skraca życie o ok. 12% także u gracza z opóźnieniami; „czekanie pomocnika” (P-041 B) tego nie naprawi. | A) bez zmian; Spowiednik wraca razem z ujściem Dusz w czas dla dusznego (Q-113, D95) w M13 B) P-041 B mimo wszystko | A (rek. Analityka: A) | M13 |
 | Q36 | **238 siatek `art/src/*.json` po usuniętych PNG** (sprzątanie v3, 332 PNG usuniętych) – źródła pixel artu bez wyjścia. | A) przenieść do archiwum `art/archiwum/` (rek.) B) usunąć | A – do decyzji, nic nie ruszamy | przed commitem v3 |
 | Q37 | **Publikacja 609 plików v3 w systemie designu** (artefakt) po commicie. | A) opublikować po commicie (rek.) B) bez zmian (system designu zostaje na obecnej wersji) | A po zgodzie autora | po commicie v3 |
+| Q38 | **Demon v7 – wartości domyślne Reżysera do potwierdzenia (ROBOCZE, 10.11).** (a) `look_*`/`pleased` zostają na 4 fps (nie 160 ms z GIF v7); (b) faza 3 bez `_reduced` w taśmach (blade dziąsła), statyczne p3 mają `_reduced`; (c) `demon_death_beam` v7 zostaje `placeholder` do obejrzenia (D200 dotyczyło wersji v6); (d) sceny Warsztatu złożone z zakryciem demona v6 – zamawiamy czyste rendery v7 (Q-253). | A) zatwierdzić (a)–(d) (rek.) B) zmiany punktowe | A robocze; wygląd `placeholder` | po obejrzeniu zrzutów `~/Downloads/v3-zrzuty/demon-v7/` |
 
 ## Robocze liczby, które stroi Analityk (nie wymagają decyzji autora)
 

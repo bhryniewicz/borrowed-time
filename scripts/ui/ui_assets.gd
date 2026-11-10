@@ -190,6 +190,15 @@ static func blood_variant(id: StringName) -> StringName:
 	return r if Settings.blood_mode == &"reduced" and has(r) else id
 
 
+## Nazwa animacji w SpriteFrames taśmy `id` wg trybu krwi: `<anim>_reduced`, gdy jest i krew ograniczona (F4, Q-252).
+static func blood_anim(id: StringName, anim: StringName) -> StringName:
+	if Settings.blood_mode != &"reduced":
+		return anim
+	var sf := sprite_frames(id)
+	var r := StringName("%s_reduced" % anim)
+	return r if sf != null and sf.has_animation(r) else anim
+
+
 ## Grafika obiektu w kadrze `frame_px` × skala: taśma Animatora (wpis z `spriteframes`) przez UiAnim albo sprite
 ## statyczny. Filtr z manifestu (taśma v3 – liniowo). Zwraca true, gdy gra animacja.
 static func show_art(r: TextureRect, anim: UiAnim, id: StringName, scale: int, frame_px: Vector2i) -> bool:

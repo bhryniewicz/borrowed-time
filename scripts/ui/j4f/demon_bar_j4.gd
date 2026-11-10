@@ -203,7 +203,7 @@ func _draw_tail() -> void:
 
 
 func _animate_talk(typing: bool, delta: float) -> void:
-	var anim := &"talk" if _phase <= 1 else StringName("talk_p%d" % _phase)
+	var anim := UiAssets.blood_anim(TALK_TAPE, &"talk" if _phase <= 1 else StringName("talk_p%d" % _phase))  # F4
 	var sf := UiAssets.sprite_frames(TALK_TAPE)
 	if sf != null and sf.has_animation(anim) and not Settings.reduce_motion:  # taśma Animatora – tylko przy pisaniu
 		if typing:

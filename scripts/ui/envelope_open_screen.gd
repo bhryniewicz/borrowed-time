@@ -479,7 +479,7 @@ func _apply_demon(talking := false) -> void:
 	at.region = Rect2(DEMON_CROP.position * k, DEMON_CROP.size * k)
 	_demon_bg.texture = at
 	UiAssets.linear(_demon_bg)
-	var id := &"demon_counter_talk" if talking else &"demon_counter_idle"
+	var id := UiAssets.blood_variant(&"demon_counter_talk" if talking else &"demon_counter_idle")  # F4 (Q-252)
 	if not UiAssets.show_in(_demon, _demon_anim, id, DEMON_FIG):
 		UiAssets.fit(_demon, &"demon_counter_centre", DEMON_FIG)
 	_demon.position = Vector2(roundi((DEMON_BOX.size.x - DEMON_FIG.x) * 0.5), 16)

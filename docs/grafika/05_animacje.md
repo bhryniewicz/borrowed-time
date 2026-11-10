@@ -271,6 +271,19 @@ Generator `art/anim/_gen_m9.py`; system designu v162, sekcja **Ekrany · Lata, K
 
 „Ogranicz ruch”: zatrzask, świeca, oko i toast Krwawej Godziny pominięte (od razu statyczna ikona końcowa); kometa ukryta (`SandFx`), plakietka od razu `YEARS 100 > 90`; dymki od razu pełnym tekstem, demon na klatce statycznej (bez ust); puls `LAST CHANCE` wyłączony.
 
+### 11.4 Demon v7 „Zawoalowany” – czasy i tryb krwi (10.11.2026, Q-252)
+
+Obowiązuje zamiast czasów demona z tabel wyżej (stare kadry 74×81 / 20×20 ×3 – nieaktualne; v7: kadr 237×256 za Ladą, 199×199 awatar, filtr liniowy).
+
+| Taśma (`id`) | Animacje w `.tres` | Klatki · fps | Czas | Fazy | `_reduced` |
+| --- | --- | --- | --- | --- | --- |
+| `demon_counter_idle` | `idle`, `idle_p2`, `idle_p3` | 6 · 5 | 200 ms / klatka | 1–3 | `idle_p2_reduced` |
+| `demon_counter_look_left` / `_look_right` / `_pleased` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 4 · 4 (tiki 4, 1, 1, 4) | bez zmian | 1–3 | `<anim>_p2_reduced` |
+| `demon_counter_talk` / `_angry_talk` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 4 · 50 × 7 tików | 140 ms / klatka | 1–3 | `talk_reduced` (taśma fazy 1 pokazuje paszczę fazy 2), `<anim>_p2_reduced` |
+| `demon_avatar_talk` / `_angry_talk` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 2 · 4 | 250 ms / klatka | 1–3 | `<anim>_p2_reduced` |
+
+Wybór w grze: nazwa animacji = bazowa + sufiks fazy (`""`, `_p2`, `_p3`), przy `Settings.blood_mode == reduced` dodatkowo `_reduced`, gdy taka animacja jest (`UiAssets.blood_anim(id, anim)`; ścieżki przez id – `UiAssets.blood_variant(id)`, np. `ShackleBits.demon_anim`). Faza 3 nie ma `_reduced` w taśmach (zielone światło, bez krwi na dziąsłach w ruchu); statyczne popiersia i miniatury faz 2–3 mają `_reduced` (Grafik, `art/v3/gen_demon_v7.py`).
+
 ## 12. Format taśm i `.tres` – pipeline v3 (D176, 09.11.2026)
 
 Pipeline: **`tools/art/anim_v3.py`** – opis rzeczy w `art/anim_v3/<rzecz>.json` (dane, nie kod) → taśmy PNG `assets/anim/<rzecz>/<id>.png` (+ `.png.import`) → jeden `SpriteFrames` `assets/anim/<rzecz>/<rzecz>.tres`. Klatki pochodzą z paczki v3 (`~/Downloads/borrowed-time-v3-game`, ścieżki `v3:<rel>`; zmienna `BT_V3_ROOT`) albo z `art/anim_v3/src/`. To ilustracje v3: filtr liniowy, przezroczystość, AA; **paleta 17 tokenów nie jest sprawdzana** (D175). Stary pipeline pixel artu (`tools/art/anim.py`, źródła w literach tokenów `art/anim/*.json`) – **archiwum** (`tools/archiwum/anim_pixel.py`); jego opis jest w historii gita tego pliku.

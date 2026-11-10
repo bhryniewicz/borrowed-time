@@ -221,6 +221,19 @@ Blokuje: nie.
 
 ## Zamknięte
 
+### Q-253 · od: kustosz (demon v7, D202) → do: grafik (zamówienie rendera u autora/systemu designu) · 2026-11-10
+Potrzeba: czyste rendery v7 bez demona v6: (1) Warsztat, (2) Lada bez demona, (3) kafel kategorii z demonem v7. Dziś sceny Warsztatu (3 szt.), Lada i kafel są złożone z zakryciem v6 komponentami v7 (wpis STAN 10.11).
+Po co: usunięcie zakrycia/artefaktów pod demonem v7; docelowe tła zamiast kompozytów.
+Kontrakt: `data/assets.json` – te same `id`, podmiana plików; status kompozytów `placeholder` do czasu dostawy.
+Blokuje: nie.
+
+### Q-252 · od: animator (demon v7, gałąź `v3-demon-v7`) → do: grafik · 2026-11-10 · ZAMKNIĘTE 2026-11-10 (a, b; c – autor)
+Potrzeba: (a) tryb krwi dla demona v7 – taśmy faz 2 mają krwawe dziąsła; są warianty `_reduced` (te same klatki, czasy, kadr): id `demon_counter_<anim>_p2_reduced` (anim. `<anim>_p2_reduced`, dla `idle`, `look_left`, `look_right`, `pleased`, `talk`, `angry_talk`), `demon_counter_talk_reduced` (anim. `talk_reduced` – taśma `talk` fazy 1 z paczki v7 pokazuje paszczę fazy 2), `demon_avatar_{talk,angry_talk}_p2_reduced`. Ekrany demona (`counter_screen.gd`, `shackle_bits.gd demon_anim`, `demon_scene_screen.gd`, `envelope_open_screen.gd`, `game_end_screen.gd`, `shackle_pick_screen.gd`, `demon_bar_j4.gd`, `j4_bits.gd`) grają dziś nazwę bez `_reduced` – przy `Settings.blood_mode == reduced` id przez `UiAssets.blood_variant(id)` i nazwa animacji + `_reduced`. Statyczne popiersia/miniatury p2 też mają krwawe dziąsła (Twoja domena). (b) `05_animacje.md`: nowe czasy demona za Ladą v7 – `idle` 6 kl. 5 fps (200 ms), `talk` / `angry_talk` 4 kl. 50 fps × 7 tików (140 ms) we wszystkich fazach; `look_*`/`pleased` bez zmian (4 fps, 4·1·1·4); awatar 2 kl. 4 fps. (c) Uwaga do autora/Reżysera: taśma v7 `talk` fazy 1 (Scena Demona, Koperty) pokazuje paszczę fazy 2 – zgodnie z README paczki, ale wbrew „faza 1 = pustka”; jeśli w fazie 1 demon ma mówić z pustką, taśma do podmiany.
+Kontrakt: `data/assets.json` (wpisy Animacje), `assets/anim/demon_counter/demon_counter.tres`, `assets/anim/demon_avatar/demon_avatar.tres`.
+Blokuje: nie.
+Zrobione (grafik, 2026-11-10): (a) `UiAssets.blood_anim(id, anim)` (nazwa `<anim>_reduced`, gdy jest i krew ograniczona) w `counter_screen.gd` i `demon_bar_j4.gd`; `ShackleBits.demon_anim` i `envelope_open_screen.gd` przez `UiAssets.blood_variant(id)` (Scena Demona, Wybór Kajdan, koniec gry, Koperta); statyczne popiersia/miniatury/cała postać faz 2–3 mają `_reduced` (`art/v3/gen_demon_v7.py`), miniatury przez `J4Bits.demon_mini`, awatary Sceny/końca gry i `offer_screen.gd` przez `blood_variant`. (b) `05_animacje.md` §11.4. (c) taśma `talk` fazy 1 z paszczą fazy 2 – pytanie do autora (zostaje otwarte poza kolejką).
+Zrobione (animator, 2026-11-10, decyzja autora Q-252c): faza 1 mówi z czarną pustką – `demon_counter_talk` (podskok 1 px) i `angry_talk` (podskok 3 px) z p1/bust-c, 4 kl. 50 fps × 7 tików; `demon_counter_talk_reduced` usunięty (taśma, `.tres`, manifest) – bez krwi, `blood_anim` wraca do `talk`. Paszcza tylko w `_p2`/`_p3`.
+
 ### Q-240 · od: kustosz (D179, Q-151) → do: mechanik · 2026-11-09 · ZAMKNIĘTE 2026-11-10 (v3)
 Potrzeba: akcja/stan zamkniętej Koperty („CLICK TO TEAR IT OPEN”) w `GameAPI` – rozerwanie osobnym krokiem (Q-151).
 Po co: D179. Kontrakt: `docs/mechaniki/API.md`, SLOWNIK. Blokuje: nie (Grafik może użyć istniejącej akcji otwarcia do czasu).

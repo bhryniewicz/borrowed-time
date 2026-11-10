@@ -81,7 +81,7 @@ func _ready() -> void:
 	var row := UiBits.hbox(16)
 	row.position = SPEECH_AT
 	var av := UiBits.panel(&"PanelAvatar")
-	_avatar = UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	_avatar = UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
 	av.add_child(_avatar)
 	row.add_child(av)
 	_bubble = UiBits.panel(&"PanelSpeech")
@@ -210,7 +210,7 @@ func _apply() -> void:
 	var ph := ShackleBits.demon_phase(view, 3)
 	if ph != _phase:
 		_phase = ph
-		UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+		UiAssets.fit(_avatar, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
 		_talk(false)
 	_step.text = tr("UI_SCENE_STEP_FMT").format({"i": step, "count": steps})
 	_line.text = CardBits.tr_or(str(view.get("line_key", "")), "", ShackleBits.fmt_args(view.get("line_args", {})))

@@ -117,7 +117,7 @@ func _talk(on: bool) -> void:
 			AVATAR):
 		return
 	_avatar_anim.stop()
-	UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	UiAssets.fit(_avatar, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
 
 
 ## Widok: lines [klucze], circle, next_circle, unlocked, threshold, threshold_next, years_peak, rule_key, rule_args,
@@ -220,7 +220,7 @@ func _speech_row(main: bool) -> Control:
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_place(row, SPEECH_AT)
 	var av := UiBits.panel(&"PanelAvatar")
-	var pic := UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	var pic := UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
 	av.add_child(pic)
 	row.add_child(av)
 	var sp := UiBits.panel(&"PanelSpeech")
