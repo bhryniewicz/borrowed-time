@@ -22215,6 +22215,22 @@
       "display_scale": 0.4615
     },
     {
+      "id": "life_summary_demon_reduced",
+      "file": "assets/sprites/v3/reduced/life_summary_demon_reduced.png",
+      "size": [
+        760,
+        780
+      ],
+      "scale": 1,
+      "display_scale": 0.4615,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v7 (10.11.2026): jak life_summary_demon, popiersie p3 → deblood G8 (luma) w owalu paszczy (art/v3/gen_demon_v7.py)",
+      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone (life_summary_screen.gd – blood_variant)"
+    },
+    {
       "id": "meta_backdrop",
       "file": "assets/sprites/v3/meta/meta_backdrop.png",
       "size": [

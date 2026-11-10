@@ -279,10 +279,10 @@ Obowiązuje zamiast czasów demona z tabel wyżej (stare kadry 74×81 / 20×20 �
 | --- | --- | --- | --- | --- | --- |
 | `demon_counter_idle` | `idle`, `idle_p2`, `idle_p3` | 6 · 5 | 200 ms / klatka | 1–3 | `idle_p2_reduced` |
 | `demon_counter_look_left` / `_look_right` / `_pleased` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 4 · 4 (tiki 4, 1, 1, 4) | bez zmian | 1–3 | `<anim>_p2_reduced` |
-| `demon_counter_talk` / `_angry_talk` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 4 · 50 × 7 tików | 140 ms / klatka | 1–3 | `talk_reduced` (taśma fazy 1 pokazuje paszczę fazy 2), `<anim>_p2_reduced` |
+| `demon_counter_talk` / `_angry_talk` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 4 · 50 × 7 tików | 140 ms / klatka | 1–3 | `<anim>_p2_reduced` |
 | `demon_avatar_talk` / `_angry_talk` | `<anim>`, `<anim>_p2`, `<anim>_p3` | 2 · 4 | 250 ms / klatka | 1–3 | `<anim>_p2_reduced` |
 
-Wybór w grze: nazwa animacji = bazowa + sufiks fazy (`""`, `_p2`, `_p3`), przy `Settings.blood_mode == reduced` dodatkowo `_reduced`, gdy taka animacja jest (`UiAssets.blood_anim(id, anim)`; ścieżki przez id – `UiAssets.blood_variant(id)`, np. `ShackleBits.demon_anim`). Faza 3 nie ma `_reduced` w taśmach (zielone światło, bez krwi na dziąsłach w ruchu); statyczne popiersia i miniatury faz 2–3 mają `_reduced` (Grafik, `art/v3/gen_demon_v7.py`).
+Wybór w grze: nazwa animacji = bazowa + sufiks fazy (`""`, `_p2`, `_p3`), przy `Settings.blood_mode == reduced` dodatkowo `_reduced`, gdy taka animacja jest (`UiAssets.blood_anim(id, anim)`; ścieżki przez id – `UiAssets.blood_variant(id)`, np. `ShackleBits.demon_anim`). Faza 1 (D203): `talk`/`angry_talk` = czarna pustka pod kapturem z podskokiem, bez paszczy i bez `_reduced`. Faza 3 nie ma `_reduced` w taśmach (zielone światło, bez krwi na dziąsłach w ruchu); statyczne popiersia i miniatury faz 2–3 mają `_reduced` (Grafik, `art/v3/gen_demon_v7.py`).
 
 ## 12. Format taśm i `.tres` – pipeline v3 (D176, 09.11.2026)
 

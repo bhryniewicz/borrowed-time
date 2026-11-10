@@ -2,7 +2,9 @@
 # ograniczonej – w prawdziwej grze (main.tscn). Faza: etap Niepokoju ustawiony tylko w tej scenie (fixture jak
 # Run.earn w innych probe; mapowanie etap → faza robi DemonSystem z balance.json → demon.phase_by_stage).
 # Użycie: godot --path . res://tests/scenes/demon_v7_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 10 -- --state=<stan> [--phase=1|2|3] [--blood=reduced] [--motion=reduced]
+#   --quit-after 10 -- --state=<stan> [--phase=1|2|3] [--blood=reduced] [--motion=reduced] [--hint[=close]]
+# --hint: po otwarciu stanu podpowiedź samouczka na klepsydrę Piwnicy (cel przykryty nakładką → bez ramki);
+#   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
 # Stany: cellar_say (dolny pasek z dymkiem), counter (Lada), backroom (Zaplecze), alembic, build (Warsztat),
 #   offer (oferta schematu – cała postać), scene (Scena Demona, krok 1, widok z fazą), summary (Koniec życia).
 extends Node
@@ -12,6 +14,7 @@ const SCENE := preload("res://scenes/screens/demon_scene/demon_scene.tscn")
 
 var _state := "cellar_say"
 var _phase := 1
+var _hint := ""
 
 
 func _ready() -> void:
@@ -20,6 +23,8 @@ func _ready() -> void:
 			_state = a.get_slice("=", 1)
 		elif a.begins_with("--phase="):
 			_phase = clampi(int(a.get_slice("=", 1)), 1, 3)
+		elif a.begins_with("--hint"):
+			_hint = a.get_slice("=", 1) if a.contains("=") else "on"
 		elif a == "--blood=reduced":
 			Settings.blood_mode = &"reduced"
 		elif a == "--motion=reduced":
@@ -72,6 +77,12 @@ func _setup() -> void:
 		"summary":
 			Meta.tutorial_flags = {"FIRST_SCAR_TREE": true, "FIRST_PERK": true}
 			GameAPI.advance(DB.balance.s_to_ticks(400.0))
+	if _hint != "":
+		await _wait(0.5)
+		EventBus.emit(&"tutorial_hint", {"flag": "PROBE", "target": "hourglass", "ttl_s": 30.0})
+		if _hint == "close":
+			await _wait(0.4)
+			_d("close_screen")
 
 
 ## Etap Niepokoju dający fazę (balance.json → demon.phase_by_stage) – pierwszy pasujący indeks.

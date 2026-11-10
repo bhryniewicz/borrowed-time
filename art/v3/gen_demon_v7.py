@@ -127,11 +127,14 @@ def place(base: Image.Image, spr: Image.Image, scale: float, cx: float, bottom: 
     return Image.alpha_composite(out, layer)
 
 
-def scene_counter(phase: int) -> Image.Image:
-    """Lada v6 bez demona (760×780) + popiersie v7; v6: demon y 170–559, oś x 380, blat y 560."""
+def scene_counter(phase: int, reduced: bool = False) -> Image.Image:
+    """Lada v6 bez demona (760×780) + popiersie v7; v6: demon y 170–559, oś x 380, blat y 560.
+    reduced – popiersie z przygaszonymi dziąsłami (F4, jak `demon_veiled_bust_p<n>_reduced`)."""
     base = rgba(os.path.join(V6, "Scenes/scene-counter.webp"))
     bust = rgba(src({1: "Demon/p1/bust-c.png", 2: "Demon/p2/bust-c.webp",
                      3: "Characters/game/demon-counter-angry.png"}[phase]))
+    if reduced and phase > 1:
+        bust = reduce_mouth(bust, MOUTH_BUST)
     return place(base, bust, 0.43, 380, 561)
 
 
@@ -153,6 +156,7 @@ def main() -> None:
     # Koniec życia: Lada v6 bez demona + popiersie p3 (jak dotąd faza 3).
     ls = scene_counter(3).convert("RGB")
     save(ls, os.path.join(A, "meta/life_summary_demon.png"))
+    save(scene_counter(3, True).convert("RGB"), os.path.join(A, "reduced/life_summary_demon_reduced.png"))
     # Tło meta (Koniec życia, Pakt): ta sama scena, cover 1920, środek, blur 16, ×0,31 (parametry dopasowane do G3).
     big = ls.resize((1920, round(780 * 1920 / 760)), Image.LANCZOS)
     oy = (big.height - 1080) // 2

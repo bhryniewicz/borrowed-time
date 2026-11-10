@@ -26,13 +26,18 @@ Stan: aktualne, placeholdery. Brakuje: ikona Złomu jako plik (jest tylko siatka
 
 ## Characters (40)
 
-### Demon
-| Plik | Wymiary | Skala | Do czego |
+### Demon – v7 „Zawoalowany” (D202–D203, 10.11.2026)
+Ilustracja v3 (filtr liniowy, `display_scale` w `data/assets.json`; generator `art/v3/gen_demon_v7.py`, źródło paczka `~/Downloads/borrowed-time-v3-demon/assets/Demon/p1–p3`). Kaptur z cierniową koroną, łańcuch z klepsydrą na piersi, pancerne rękawice ze szponami, pergamin z lakową pieczęcią. **Faza 1** (domyślna) – pod kapturem zawsze czarna pustka, także przy mówieniu i gniewie; **faza 2** – paszcza z zębami i krwawymi dziąsłami (warianty `_reduced`: dziąsła przygaszone, deblood G8 w owalu paszczy); **faza 3** – paszcza z zielonym światłem z gardła. Fazę wybiera `run.demon_phase`. Dawny wariant B (kozi demon 20×20 / 74×80, D73) i v6 – nieaktualne.
+
+| Plik (paczka v7) | Wymiary | W grze (`id`) | Do czego |
 | --- | --- | --- | --- |
-| `assets/Characters/demon.svg` | 20×20 | ×3 awatar 84×84 na dolnym pasku (z ramką `scab`), ×6 w rogu Koperty (132), ×2 w dymku samouczka | portret, **wariant B (wybór autora 02.11.2026; recenzja M3 uwaga 1 – bez znaków „Piły”)**: kozi demon – długa twarz `flesh-dark`/`scab`, proste żelazne rogi `ash-light`/`panel`, puste oczodoły `void` z sypiącym się piaskiem `bone-shade`, kły `bone`, bródka, płaszcz `void-2` z zapinką; źródło `art/src/demon_portrait.json`. **Zaakceptowany (`ok`)** |
-| `assets/Characters/demon-counter-centre.png` ![](assets/Characters/demon-counter-centre.png) | 74×80 | ×3 = 222×240 | Lada: patrzy na wprost. Wariant B jak portret (żelazne rogi z pierścieniami, kozie uszy, twarz `flesh-dark`/`scab`, puste oczodoły ze strugami piasku `bone-shade`, bródka, płaszcz `void-2` z zapinką; 02.11.2026, zaakceptowany); left/right – rysy i piasek przesunięte w stronę towaru; źródło `art/counter/gen_demon_counter.py` → `art/src/demon_counter_*.json` |
-| `assets/Characters/demon-counter-left.png` / `-right.png` | 74×80 | ×3 | patrzy w stronę klikniętego towaru |
-| `assets/Characters/demon-counter-pleased.png` | 74×80 | ×3 | „zadowolony” po zakupie (ok. 1,5 s): zmrużone oczodoły, szeroki uśmiech z kłami, więcej piasku |
+| `p1–p3/bust-c/l/r/p` | 888×960 (dół = linia lady) | `demon_counter_centre/left/right/angry`, `demon_veiled_bust_p1–p3` (+ `_reduced`) | Lada (×0,45 = 400×432), Scena Demona, wybór Kajdan |
+| `p1–p3/full.png` | 600×960 | `menu_demon_full` (p1), `demon_full_p2/p3`, `demon_veiled_full_p3` (+ `_reduced`) | menu, oferta schematu, koniec gry |
+| `p1–p3/mini-<nastrój>.png` | 192×192 | `demon_portrait`, `menu_demon_mini`, `demon_portrait_angry` (p3), `j4f_demon_mini_*_p1–p3`, `demon_veiled_mini_angry_p1–p3` (+ `_reduced` p2–p3) | awatar dolnego paska, dymki, Pakt, intro |
+| `p1/badge.png` | 192×192 | w `j4_cat_demon` | karta kategorii DEMON |
+| złożone | – | `life_summary_demon` (Lada + p3), `meta_backdrop`, `alembic_scene_demon` (p1), `workshop_scene_*` (p1) | sceny z demonem złożone z komponentów v7 na pustych tłach v3 |
+
+Taśmy (`demon_counter_*`, `demon_avatar_*`, `demon_death_beam`) – Animator, `05_animacje.md` §11.4.
 
 ### Pomocnicy
 | Plik | Wymiary | Skala | Do czego |
@@ -279,7 +284,7 @@ Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280
 | `icon_scar`, `icon_slot`, `icon_scrap`, `icon_victim_mask` | `assets/sprites/ui/` | 10×9, 14×11, 18×14, 16×18 | ×2 | `GRIDS.*` (siatka zasobów `.cl-res`) |
 | `icon_trophy` | `assets/sprites/ui/` | 7×9 | ×3 | `TOOTH` w makiecie `ScreenCellar` |
 | `icon_crystal_garnet`, `icon_helper`, `icon_envelope_red`, `icon_key`, `icon_pact` | `assets/sprites/ui/` | 13×17, 16×16, 24×16, 16×16, 16×16 | ×2 (`icon_slot` w zakładce ×3) | `GRIDS.crystalGarnet / executionerIcon / envelopeRed / cardIconKey / cardIconPact` (zakładki `TABS`) |
-| `demon_portrait` | `assets/sprites/characters/` | 20×20 | ×3 | `GRIDS.demon` (awatar 84×84 na dolnym pasku, ×10 na Końcu życia) – wariant B, `ok` |
+| `demon_portrait` | `assets/sprites/v3/cellar/` | 192×192 | `display_scale` 0,375 | v7 p1 mini-neutral (D202; dawniej `GRIDS.demon` wariant B 20×20 – nieaktualne) |
 | `bulb_on`, `bulb_alarm_0`, `bulb_alarm_1` | `assets/sprites/ui/` | 6×6 | ×3 | `.cl-bulb` (18×18, krawędź `ink`); alarm: zapalona `alarm` / zgaszona `scab` |
 | `frame_joint` | `assets/sprites/ui/` | 22×22 | ×1 | `.cl-joint` |
 | `speech_tail` | `assets/sprites/ui/` | 16×20 | ×1 | `.cl-speech:before` (wariant D) |
@@ -320,7 +325,7 @@ Generator: `python3 art/backroom/gen_m4_sprites.py` (siatki z `art/backroom/syst
 | `icon_lock_closed/open`, `icon_room_workshop/chapel` | `assets/sprites/rooms/` | 16×16 | ×2 | `GRIDS.lock*`, `room*` |
 | `icon_sacrifice_<finger/ear/eye/hand>` (+ `_reduced`, `_mini` 8×8), `sacrifice_splash` 32×20 | `assets/sprites/rooms/` | 16×16 | ×4 / mini ×2 | `GRIDS.sacrifice*` |
 | `counter_desk`, `counter_hands`, `counter_arrow`, `counter_item_<bloodlet/fury/tribute/ransom/grace/seal/shackles/lastchance>` | `assets/sprites/counter/` | jak w systemie | ×3 / towary ×5 | `Counter/*.png` |
-| `demon_counter_centre/left/right/pleased` | `assets/sprites/characters/` | 74×80 | ×3 | `Characters/demon-counter-*.png` (wariant B, D73) |
+| `demon_counter_centre/left/right` | `assets/sprites/v3/workshop/counter/`, `v3/e6/` | 888×960 | `display_scale` 0,45 | v7 p1 popiersia (D202; dawny wariant B 74×80, D73 – nieaktualny; `pleased` tylko jako taśma) |
 | `bg_counter/chapel/choir/alembic/hooks` | `assets/sprites/backgrounds/` | 472×320 | ×3 | `Backroom/bg-*.png` |
 | `map_floor` (1416×960 ×1), `map_choir_0..5`, `map_hooks_0..2`, `map_alembic`, `map_furnace`, `map_tray`, `map_scrapyard`, `map_workshop`, `map_chapel`, `map_chapel_open`, `map_door` | `assets/sprites/backroom/` | 48×48 (drzwi 36×60) | ×3 | `Backroom/map-*.png` (alembik, piec, świece – klatka 0) |
 | **`map_scrapyard_built`**, **`map_workshop_open`** | `assets/sprites/backroom/` | 48×48 | ×3 | **własne**, przemalowane z obiektów systemu; system v137 (`Backroom/map-scrapyard-built.png`, `map-workshop-open.png`) |
@@ -360,8 +365,8 @@ Podesty `plinth_2` (96×48) / `plinth_4` (96×96) ×3 (`assets/sprites/cellar/`,
 | `icon_unrest_0..4` | jw. | 16×16 | ×2 / ×4 | oko demona – Spokój … Furia (`alarm` tylko w Furii) |
 | `icon_circle` | jw. | 24×24 | ×4 | znak Kręgu (lej schodkami; numer pisze UI) |
 | `shackle_card_frame` | `assets/sprites/cards/` | 120×172 | ×2 | karta Kajdan – ramka `blood`/`scab`, okno ilustracji 108×72 (6,6), ogniwa w rogach |
-| `demon_counter_angry` | `assets/sprites/characters/` | 74×80 | ×4 | demon zdenerwowany (D11) z `demon_counter_centre` |
-| `demon_portrait_angry` | jw. | 20×20 | ×3 | awatar zdenerwowanego demona |
+| `demon_counter_angry` | `assets/sprites/v3/e6/` | 888×960 | `display_scale` 0,45 | demon zdenerwowany – v7 p3 (D202–D203) |
+| `demon_portrait_angry` | `assets/sprites/v3/demon/` | 192×192 | `display_scale` 0,3125 | awatar zdenerwowanego demona – v7 p3 (+ `_reduced`) |
 | `game_end_bg` | alias `life_summary_bg` | 640×360 | ×3 | tło końca gry (robocze) |
 
 M9 faza B (07.11.2026): bez nowych plików grafiki – ekrany podpięte pod stan; animacje Animatora (Q-171) podłączone w scenach (05_animacje §11.3). Ikony Ostatnich zostają pod starymi id (`icon_final_cracked_glass` = Pęknięta Klepsydra `cracked_hourglass`, `icon_final_house_closed` = Demon nie gra `demon_folds`, `icon_final_dry_spring` = Wyschnięte Źródło `dry_well`) – `ShackleDef.icon` wskazuje id, więc zmiana nazwy nie rusza grafiki.
@@ -403,7 +408,7 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 | B | Ikony 16×16 premii drzewka Maszyny jako osobny arkusz; płytki i rury jako tekstury | – | U2 |
 | B | **Drzewo Blizn – reset** (szwy pękają) i ostrze prowadzące wyrycie | – | B3 |
 | B | **Scena Demona** (ekran) i **wybór Kajdan 1 z 3** (okno) | 1920×1080 | L1, L4 |
-| B | **Demon docelowy** – portret, 4 klatki za ladą, awatar; obecne robocze zostają w MVP | 20×20, 74×80 | D11 (po MVP) |
+| ~~B~~ | ~~**Demon docelowy**~~ – zrobione: demon v7 „Zawoalowany” (D202–D203, 10.11.2026) | 888×960, 600×960, 192×192 | D11 |
 | A | **Ikony nowych statów drzewka Maszyny**: aureola (SURVIVOR %), kocioł (ALEMBIC TIME), tygiel (CRYSTAL FIND), aureola-moneta (SOULS), kaptur (HELPER SPEED) | 16×16 | D3 |
 | A | ~~Ikona perka Deeper Pockets~~ **zrobiona M3** (`icon_perk_deeper_pockets`, zaakceptowana – `ok`); ~~4 ikony zamienników~~ **zrobione M3 faza B (Q-063)**: `icon_perk_chalk_outline`, `icon_perk_ripe_sinners`, `icon_perk_prayer_bones`, `icon_perk_turned_glass` (prymitywy `ICON24`, `placeholder` do akceptacji autora) | 24×24 | D17, D17b, D18 |
 | B | **Postacie grywalne docelowe** („o wiele dokładniejsze”) + tła | 128×200, 640×360 | Postacie |

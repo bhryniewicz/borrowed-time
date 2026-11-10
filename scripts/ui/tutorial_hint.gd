@@ -4,6 +4,8 @@
 # „hint_pulse”; Animator może podmienić na taśmę). reduce_motion → ramka statyczna. Znika po `ttl_s`, po kliknięciu
 # w cel albo przy następnej podpowiedzi. Mapowanie id → węzeł: elementy UI zapisują się do grupy `hint_<id>`
 # (TutorialHint.tag). Brak węzła (ekran zamknięty / element jeszcze bez tagu) = nic się nie dzieje.
+# Cel przykryty otwartą nakładką/ekranem (np. podpowiedź `screen: any` z celem w Piwnicy, gdy otwarty Warsztat) –
+# ramka się nie rysuje; podpowiedź czeka do zamknięcia nakładki (`screen_closed`) i wtedy pokazuje się z resztą ttl.
 class_name TutorialHint
 extends Control
 
@@ -16,6 +18,7 @@ var _left := 0.0
 var _t := 0.0
 var _frame := 0
 var _bars: Array[ColorRect] = []
+var _pending: Dictionary = {}  # podpowiedź odłożona, bo cel był przykryty nakładką
 
 
 ## Zapisuje węzeł jako cel podpowiedzi o id z tutorial.json (`hint_target`).
@@ -34,22 +37,35 @@ func _ready() -> void:
 		_bars.append(r)
 	visible = false
 	EventBus.tutorial_hint.connect(_on_hint)
-	EventBus.life_started.connect(func(_p: Dictionary) -> void: _clear())
+	EventBus.life_started.connect(func(_p: Dictionary) -> void:
+		_pending = {}
+		_clear())
 	# Menu (pauza/główne) i każda zmiana ekranu routera zasłaniają cel – podświetlenie znika.
 	EventBus.menu_opened.connect(func(_p: Dictionary) -> void: _clear())
 	EventBus.screen_changed.connect(func(_p: Dictionary) -> void: _clear())
+	# Nakładki pola gry (Lada, Warsztat, Zaplecze…): otwarta – ramka nad przykrytym celem znika (podpowiedź czeka);
+	# zamknięta – odłożona podpowiedź wraca.
+	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: _recheck.call_deferred())
+	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _retry_pending.call_deferred())
 
 
 func _on_hint(p: Dictionary) -> void:
 	_clear()
+	_pending = {}
 	var id := str(p.get("target", ""))
 	if id == "" or GameAPI.state == GameAPI.STATE_MENU:
 		return
+	var covered: Node = null
 	for n: Node in get_tree().get_nodes_in_group(StringName("hint_" + id)):
 		if n is CanvasItem and (n as CanvasItem).is_visible_in_tree():
+			if _is_covered(n):
+				covered = n
+				continue
 			_target = n
 			break
 	if _target == null:
+		if covered != null:  # cel jest, ale pod nakładką – odłóż do jej zamknięcia
+			_pending = p.duplicate()
 		return
 	_left = float(p.get("ttl_s", 10.0))
 	_t = 0.0
@@ -58,6 +74,65 @@ func _on_hint(p: Dictionary) -> void:
 		(_target as Control).gui_input.connect(_on_target_input)
 	visible = true
 	_place()
+
+
+## Cel przykryty otwartym ekranem-nakładką: widoczny korzeń sceny z `scenes/screens/`, który nie jest przodkiem celu,
+## a jego rysowany obszar (`_drawn_rect`) obejmuje środek celu. Tylko odczyt drzewa węzłów – nic nie liczy.
+func _is_covered(n: Node) -> bool:
+	if Run.screen() == &"" and GameAPI.overlay() == &"":
+		return false
+	var c := _rect_of(n).get_center()
+	for root: Control in _screen_roots(get_tree().root, []):
+		if root.is_ancestor_of(n) or not root.is_visible_in_tree():
+			continue
+		if _drawn_rect(root).has_point(c):
+			return true
+	return false
+
+
+## Obszar rysowany przez ekran: jego prostokąt i bezpośrednich dzieci, także z własnej CanvasLayer (np. Budowa ma
+## korzeń 1532×968 pola gry, a treść pełnoekranową na warstwie 2).
+static func _drawn_rect(root: Control) -> Rect2:
+	var r := root.get_global_rect()
+	var kids: Array[Node] = root.get_children()
+	for ch: Node in root.get_children():
+		if ch is CanvasLayer and (ch as CanvasLayer).visible:  # ekran na własnej warstwie (Budowa: layer 2)
+			kids.append_array(ch.get_children())
+	for ch: Node in kids:
+		if ch is Control and (ch as Control).visible:
+			var cr := (ch as Control).get_global_rect()
+			if cr.has_area():
+				r = r.merge(cr)
+	return r
+
+
+static func _screen_roots(n: Node, out: Array) -> Array:
+	for ch: Node in n.get_children():
+		if ch is Control and ch.scene_file_path.begins_with("res://scenes/screens/"):
+			out.append(ch)
+		else:
+			_screen_roots(ch, out)
+	return out
+
+
+func _recheck() -> void:
+	if _target == null or not is_instance_valid(_target) or not _is_covered(_target):
+		return
+	_pending = {"target": _target_id(), "ttl_s": _left, "flag": ""}
+	_clear()
+
+
+func _retry_pending() -> void:
+	if _pending.is_empty():
+		return
+	_on_hint(_pending.duplicate())
+
+
+func _target_id() -> String:
+	for g: StringName in _target.get_groups():
+		if String(g).begins_with("hint_"):
+			return String(g).substr(5)
+	return ""
 
 
 func _on_target_input(e: InputEvent) -> void:
