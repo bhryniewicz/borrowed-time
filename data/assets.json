@@ -3083,17 +3083,17 @@
       "id": "icon_perk_root",
       "file": "assets/sprites/scar_tree/icons/icon_perk_root.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_root.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-root.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3103,17 +3103,17 @@
       "id": "icon_perk_sand_reserve",
       "file": "assets/sprites/scar_tree/icons/icon_perk_sand_reserve.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3123,17 +3123,17 @@
       "id": "icon_perk_slow_grains",
       "file": "assets/sprites/scar_tree/icons/icon_perk_slow_grains.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3143,17 +3143,17 @@
       "id": "icon_perk_borrowed_minute",
       "file": "assets/sprites/scar_tree/icons/icon_perk_borrowed_minute.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3163,17 +3163,17 @@
       "id": "icon_perk_deep_reserve",
       "file": "assets/sprites/scar_tree/icons/icon_perk_deep_reserve.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3183,17 +3183,17 @@
       "id": "icon_perk_fifth_slot",
       "file": "assets/sprites/scar_tree/icons/icon_perk_fifth_slot.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3203,17 +3203,17 @@
       "id": "icon_perk_scrap_stash",
       "file": "assets/sprites/scar_tree/icons/icon_perk_scrap_stash.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3223,17 +3223,17 @@
       "id": "icon_perk_quartz_seed",
       "file": "assets/sprites/scar_tree/icons/icon_perk_quartz_seed.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3243,17 +3243,17 @@
       "id": "icon_perk_careful_hands",
       "file": "assets/sprites/scar_tree/icons/icon_perk_careful_hands.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3263,17 +3263,17 @@
       "id": "icon_perk_torn_corner",
       "file": "assets/sprites/scar_tree/icons/icon_perk_torn_corner.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3283,17 +3283,17 @@
       "id": "icon_perk_remembered_drawing",
       "file": "assets/sprites/scar_tree/icons/icon_perk_remembered_drawing.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3303,17 +3303,17 @@
       "id": "icon_perk_cheaper_ink",
       "file": "assets/sprites/scar_tree/icons/icon_perk_cheaper_ink.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3323,17 +3323,17 @@
       "id": "icon_perk_longer_queue",
       "file": "assets/sprites/scar_tree/icons/icon_perk_longer_queue.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3343,17 +3343,17 @@
       "id": "icon_perk_richer_damned",
       "file": "assets/sprites/scar_tree/icons/icon_perk_richer_damned.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3363,17 +3363,17 @@
       "id": "icon_perk_open_door",
       "file": "assets/sprites/scar_tree/icons/icon_perk_open_door.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3383,17 +3383,17 @@
       "id": "icon_perk_quick_recruit",
       "file": "assets/sprites/scar_tree/icons/icon_perk_quick_recruit.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3403,17 +3403,17 @@
       "id": "icon_perk_steady_hand",
       "file": "assets/sprites/scar_tree/icons/icon_perk_steady_hand.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3423,17 +3423,17 @@
       "id": "icon_perk_one_stays",
       "file": "assets/sprites/scar_tree/icons/icon_perk_one_stays.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3443,17 +3443,17 @@
       "id": "icon_perk_third_hand",
       "file": "assets/sprites/scar_tree/icons/icon_perk_third_hand.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3463,17 +3463,17 @@
       "id": "icon_perk_cheap_envelopes",
       "file": "assets/sprites/scar_tree/icons/icon_perk_cheap_envelopes.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3483,17 +3483,17 @@
       "id": "icon_perk_deeper_pockets",
       "file": "assets/sprites/scar_tree/icons/icon_perk_deeper_pockets.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3503,17 +3503,17 @@
       "id": "icon_perk_free_reroll",
       "file": "assets/sprites/scar_tree/icons/icon_perk_free_reroll.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3523,17 +3523,17 @@
       "id": "icon_perk_wax_seal",
       "file": "assets/sprites/scar_tree/icons/icon_perk_wax_seal.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3543,17 +3543,17 @@
       "id": "icon_perk_clockwork_heart",
       "file": "assets/sprites/scar_tree/icons/icon_perk_clockwork_heart.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jHM.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jHM.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3563,17 +3563,17 @@
       "id": "icon_perk_masters_workshop",
       "file": "assets/sprites/scar_tree/icons/icon_perk_masters_workshop.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jMD.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jMD.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3583,17 +3583,17 @@
       "id": "icon_perk_chapel_key",
       "file": "assets/sprites/scar_tree/icons/icon_perk_chapel_key.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jDV.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jDV.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3603,17 +3603,17 @@
       "id": "icon_perk_mercy_ledger",
       "file": "assets/sprites/scar_tree/icons/icon_perk_mercy_ledger.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jVE.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jVE.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3623,17 +3623,17 @@
       "id": "icon_perk_pact_of_hours",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_hours.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pH.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pH.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3643,17 +3643,17 @@
       "id": "icon_perk_pact_of_flesh",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_flesh.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pF.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pF.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3663,17 +3663,17 @@
       "id": "icon_perk_pact_of_the_flock",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_the_flock.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pG.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pG.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3683,17 +3683,17 @@
       "id": "icon_perk_one_more_chance",
       "file": "assets/sprites/scar_tree/icons/icon_perk_one_more_chance.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_lc.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-lc.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.75,
+      "display_scale": 0.6094,
       "_old_size": [
         26,
         26
@@ -4586,17 +4586,17 @@
       "id": "icon_perk_chalk_outline",
       "file": "assets/sprites/scar_tree/icons/icon_perk_chalk_outline.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_d1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d1.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -4606,17 +4606,17 @@
       "id": "icon_perk_ripe_sinners",
       "file": "assets/sprites/scar_tree/icons/icon_perk_ripe_sinners.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_v2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v2.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -4626,17 +4626,17 @@
       "id": "icon_perk_prayer_bones",
       "file": "assets/sprites/scar_tree/icons/icon_perk_prayer_bones.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_jEG.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jEG.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -4646,17 +4646,17 @@
       "id": "icon_perk_turned_glass",
       "file": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_jGH.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jGH.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
