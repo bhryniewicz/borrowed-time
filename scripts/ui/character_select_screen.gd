@@ -1,42 +1,53 @@
-# Wybór postaci (ScreenCharacterSelect, 03_ekrany §10; spec docs/grafika/ekrany/character_select.md; H1–H4, D13,
-# D22b). E4 (v3 1:1, D180, 09.11.2026) wg wzorca `Screens/full/charselect` / `Characters/screens/m11-select`:
-# tytuł 64 u góry z lewej + żeton `n OF 5 UNLOCKED · k LOCKED`; żetony LIFE / SCARS / YEARS `best / Próg` z prawej;
-# okno 1232×762 (wycinek tła postaci, postać v3 na podeście, `CHARACTER n / 5`, `NEW`, strzałki Q / E); roster
-# miniatur 112×110 z podpisami pod oknem + panel `ROSTER x / 5 UNLOCKED`; prawy panel 582×674: `CHARACTER`, nazwa 48,
-# motto, tagi, BoonCard ×2 (pasek akcentu), `STARTS WITH` z ikoną Maszyny startowej (snapshot `start_machine`) i stylem;
-# pod nim ramka `STARTS LIFE n` + `BEGIN`. Pas `FREE SPACE · TBD` z wzorca pominięty (D13 – Pakt osobno).
-# Sterowanie: ← → / Q E w kółko, klik w miniaturę, Enter = BEGIN. UI tylko czyta snapshot i woła
-# `begin_life {character}` (enabled / why_disabled z available_actions).
+# Wybór postaci v6 (ScreenCharacterSelect / ScreenCharacterSelectLocked, decyzja autora 14.11.2026; spec
+# docs/grafika/ekrany/character_select.md; H1–H4, D13, D22b). Tło postaci na cały ekran z winietą (shader
+# char_select_dim), tytuł 48 na ścianie, postać v4d 448×700 na (421, 196), gładkie chevrony `blood` (hover `alarm`),
+# pasek miniatur głów 112×112 pod postacią, prawy panel 630×1080 przy prawej krawędzi: imię 56, opis, kafle
+# BOON / BANE (ikona Maszyny 94 w polu 112) i STARTS WITH, przycisk `BEGIN LIFE <rzymska>` przy dole.
+# Zablokowana: czarna sylwetka, `???`, zagadka (`locked_hint_key`), warunki z paskami, przycisk LOCKED.
+# Sterowanie: klik w chevron / miniaturę; klawiatura (← → / Q E, Enter, Esc) działa, ale nie jest pokazana.
+# UI tylko czyta snapshot (`characters[]`, `meta`) i woła `begin_life {character}` (enabled z available_actions).
 class_name CharacterSelectScreen
 extends Control
 
-const TITLE_POS := Vector2(36, 22)
-const COUNT_POS := Vector2(34, 104)
-const WIN := Rect2(34, 154, 1232, 762)
-const SIDE := Rect2(1304, 154, 582, 674)
-const BEGIN_BOX := Rect2(1304, 850, 582, 136)
-const ROSTER_Y := 946
-const THUMB := Vector2(112, 112)
-const THUMB_STEP := 132
-const ROSTER_PANEL := Rect2(724, 948, 542, 110)
-## v3 (G3): postać 256×400 w kadrze 448×700 (×1,75, filtr liniowy).
-const PORTRAIT_BOX := Vector2(448, 700)
-const PLINTH_Y := 676  # w oknie
-const BG_DIM := 0.78
+const TITLE_POS := Vector2(56, 48)
+const HERO := Rect2(421, 196, 448, 700)
+const HERO_SHADOW := 10
+const CHEV_SIZE := Vector2(56, 112)
+const CHEV_Y := 470
+const CHEV_X := [300, 934]
+const CHEV_W := 14.0
+const FIELD_W := 1290
+const ROSTER_Y := 924
+const TILE := 112
+const ROSTER_GAP := 22
+const SIDE := Rect2(1290, 0, 630, 1080)
+const SIDE_PAD := Vector2(48, 56)  # boki i dół 48, góra 56 (od wewnętrznej krawędzi lewej ramki 4 px)
+const SIDE_W := 530  # 630 − 4 − 2×48
+const BTN_H := 84
+const ICON_CELL := 112
+const ICON_ART := 94
+const NAME_SIZES := [56, 48, 40, 32]
+## Ikony kafli BOON / BANE (wygląd, makieta v6): plus/minus ceny budowy rodziny → idle Maszyny HD tej rodziny.
+## Brak w tabeli – własne ikony z danych (`boon_icon` / `bane_icon`: Hazardzista, minus Zegarmistrza).
+const MOD_ICONS := {
+	"penitent": {"boon": &"icon_machine_glass_walk", "bane": &"icon_machine_sand_cage"},
+	"butcher": {"boon": &"icon_machine_sand_cage", "bane": &"icon_machine_glass_walk"},
+	"clockmaker": {"boon": &"icon_executioner"},  # plus = Kat na start (D22b); minus – ikona z danych
+}
+const DIM_SHADER := preload("res://shaders/char_select_dim.gdshader")
 
 var args: Dictionary = {}
 var _chars: Array = []
 var _sel := 0
 var _snap: Dictionary = {}
 var _bg: TextureRect
-var _win_bg: TextureRect
-var _portrait: TextureRect
-var _plinth: PanelContainer
-var _count: Label
-var _new: PanelContainer
-var _side: PanelContainer
-var _begin_box: PanelContainer
-var _thumbs: Control
+var _hero: Control
+var _hero_art: TextureRect
+var _hero_sh: TextureRect
+var _roster: Control
+var _side: Control
+var _body: VBoxContainer
+var _btn_box: Control
 var _tut: Label
 
 
@@ -51,206 +62,157 @@ func _ready() -> void:
 	_chars = CharBits.characters(_snap)
 	var flow: Dictionary = _snap.get("start_flow", {})
 	_sel = CharBits.find(_chars, str(args.get("selected", flow.get("selected", ""))))
-	var back := ColorRect.new()
-	back.color = Pal.VOID
-	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(back)
-	_bg = _bg_rect()
-	_bg.position = Vector2.ZERO
+	add_child(_rect(Rect2(0, 0, 1920, 1080), Pal.INK))
+	_bg = TextureRect.new()
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.stretch_mode = TextureRect.STRETCH_SCALE
+	_bg.size = Vector2(1920, 1080)
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bg)
-	add_child(CharBits.dither(Rect2(0, 0, 1920, 1080), BG_DIM))
-	_build_top()
-	_build_window()
-	_side = UiBits.panel(&"PanelCharSide")
-	_side.position = SIDE.position
-	_side.size = SIDE.size
-	_side.custom_minimum_size = SIDE.size
-	_side.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_side)
-	TutorialHint.tag(_side, "character_info")  # samouczek modalny (D240)
-	_begin_box = UiBits.panel(&"PanelScoreScab")
-	_begin_box.position = BEGIN_BOX.position
-	_begin_box.size = BEGIN_BOX.size
-	_begin_box.custom_minimum_size = BEGIN_BOX.size
-	add_child(_begin_box)
-	TutorialHint.tag(_begin_box, "character_begin")  # samouczek modalny (D240)
-	_build_dock()
+	var dim := _rect(Rect2(0, 0, 1920, 1080), Pal.INK)
+	var mat := ShaderMaterial.new()
+	mat.shader = DIM_SHADER
+	mat.set_shader_parameter(&"ink", Pal.INK)
+	dim.material = mat
+	add_child(dim)
+	_build_hero()
+	var title := UiBits.label(tr("UI_CHOOSE_CHARACTER"), &"LabelPlaque", Pal.BONE)
+	title.add_theme_font_size_override(&"font_size", 48)
+	title.uppercase = true
+	CharBits.text_shadow(title, Pal.INK, 5)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	title.position = TITLE_POS
+	add_child(title)
+	# kwestia samouczka FIRST_CHARACTER_SELECT (demona tu nie ma) – wiersz pod tytułem, nad postacią
+	_tut = UiBits.label("", &"LabelBody", Pal.BONE_SHADE)
+	CharBits.text_shadow(_tut, Pal.INK, 2)
+	_tut.position = Vector2(TITLE_POS.x, 120)
+	_tut.size = Vector2(FIELD_W - 2 * TITLE_POS.x, 30)
+	_tut.clip_text = true
+	_tut.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	add_child(_tut)
+	for i in 2:
+		add_child(_chevron(i == 0))
+	_roster = Control.new()
+	_roster.position = Vector2(0, ROSTER_Y)
+	_roster.size = Vector2(FIELD_W, 1080 - ROSTER_Y)
+	_roster.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ScreenFit.mark(_roster, &"center", &"end")
+	add_child(_roster)
+	TutorialHint.tag(_roster, "character_thumbs")  # samouczek modalny (D240)
+	_build_side()
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply())
 	_apply()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
-func _bg_rect() -> TextureRect:
+func _rect(r: Rect2, c: Color) -> ColorRect:
+	var cr := ColorRect.new()
+	cr.color = c
+	cr.position = r.position
+	cr.size = r.size
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return cr
+
+
+func _build_hero() -> void:
+	_hero = Control.new()
+	_hero.position = HERO.position
+	_hero.size = HERO.size
+	_hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hero)
+	TutorialHint.tag(_hero, "character_portrait")  # samouczek modalny (D240)
+	_hero_sh = _hero_rect()
+	_hero_sh.position = Vector2(0, HERO_SHADOW)
+	_hero.add_child(_hero_sh)
+	_hero_art = _hero_rect()
+	_hero.add_child(_hero_art)
+
+
+func _hero_rect() -> TextureRect:
 	var t := TextureRect.new()
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # tło v3 1920×1080 (ilustracja)
-	t.size = Vector2(1920, 1080)
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.size = HERO.size
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
 
 
-func _unlocked_count() -> int:
-	var n := 0
-	for c: Dictionary in _chars:
-		if bool(c.get("unlocked", false)):
-			n += 1
-	return n
-
-
-func _build_top() -> void:
-	var title := UiBits.label(tr("UI_CHOOSE_CHARACTER"), &"LabelTimer", Pal.BONE)
-	title.uppercase = true
-	CharBits.text_shadow(title, Pal.INK, 4)
-	title.position = TITLE_POS
-	add_child(title)
-	var n := _unlocked_count()
-	var cnt := UiBits.panel(&"PanelChipPanel")
-	cnt.custom_minimum_size = Vector2(0, 36)
-	cnt.add_child(UiBits.label(tr("UI_UNLOCKED_LOCKED_FMT").format({"n": n, "max": _chars.size(),
-		"l": _chars.size() - n}), &"LabelLabel", Pal.BONE_SHADE))
-	cnt.position = COUNT_POS
-	add_child(cnt)
-	# kwestia samouczka FIRST_CHARACTER_SELECT (demona tu nie ma) – wiersz obok żetonu
-	_tut = UiBits.label("", &"LabelBody", Pal.BONE_SHADE)
-	_tut.position = Vector2(400, 104)
-	_tut.size = Vector2(860, 36)
-	_tut.clip_text = true
-	_tut.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	add_child(_tut)
-	var meta: Dictionary = _snap.get("meta", {})
-	var flow: Dictionary = _snap.get("start_flow", {})
-	var row := UiBits.hbox(20)
-	row.add_child(_chip(tr("UI_LIFE_FMT").format({"n": int(meta.get("lives_played", 0)) + 1}),
-		&"ui_hourglass_small", false))
-	row.add_child(_chip(str(int(meta.get("scars", 0))), &"icon_scar", true))
-	var thr := int(DB.circle(int(flow.get("circle", 1))).get("threshold", 0))
-	var best := int(floor(float(meta.get("best_years", 0))))
-	row.add_child(_chip(tr("UI_YEARS_OF_FMT").format({"n": best, "max": thr}) if thr > 0
-		else tr("UI_BEST_YEARS_FMT").format({"n": best}), &"icon_years", false))
-	add_child(row)
-	CharBits.pin(row, Vector2(1, 0), Vector2(-34, 26))
-
-
-## Żeton górnego paska wzorca: 52 px, ikona ~32 px, tekst Silkscreen 32; `scab` = ramka scab (Blizny).
-func _chip(text: String, icon_id: StringName, scab: bool) -> PanelContainer:
-	var p := UiBits.panel(&"PanelChipScab" if scab else &"PanelChipPanel")
-	p.custom_minimum_size = Vector2(0, 52)
-	var r := UiBits.hbox(14)
-	r.add_child(UiAssets.boxed(icon_id, Vector2(30, 34)))
-	r.add_child(UiBits.label(text, &"LabelPlaque", Pal.BONE))
-	p.add_child(r)
-	return p
-
-
-func _build_window() -> void:
-	var win := UiBits.panel(&"PanelCharWin")
-	win.position = WIN.position
-	win.size = WIN.size
-	win.custom_minimum_size = WIN.size
-	add_child(win)
-	var scene := Control.new()
-	scene.position = WIN.position + Vector2(4, 4)
-	scene.size = WIN.size - Vector2(8, 8)
-	scene.clip_contents = true
-	scene.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(scene)
-	_win_bg = _bg_rect()
-	_win_bg.position = Vector2(-(1920 - scene.size.x) / 2.0, -(1080 - scene.size.y) / 2.0).round()
-	scene.add_child(_win_bg)
-	_plinth = UiBits.panel(&"PanelPlinth")
-	_plinth.size = Vector2(320, 22)
-	_plinth.custom_minimum_size = _plinth.size
-	_plinth.position = Vector2(roundf((scene.size.x - 320) / 2), PLINTH_Y)
-	scene.add_child(_plinth)
-	_portrait = CharBits.art(&"char_condemned", PORTRAIT_BOX, true)
-	scene.add_child(_portrait)
-	TutorialHint.tag(_portrait, "character_portrait")  # samouczek modalny (D240)
-	var cnt := UiBits.panel(&"PanelCount")
-	cnt.position = Vector2(24, 22)
-	_count = UiBits.label("", &"LabelLabel", Pal.BONE)
-	cnt.add_child(_count)
-	scene.add_child(cnt)
-	_new = UiBits.panel(&"PanelBadgeBone")
-	_new.add_child(UiBits.label(tr("UI_NEW"), &"LabelDark"))
-	scene.add_child(_new)
-	scene.add_child(_arrow(true, Vector2(24, 300)))
-	scene.add_child(_arrow(false, Vector2(scene.size.x - 24 - 80, 300)))
-
-
-func _arrow(left: bool, pos: Vector2) -> Control:
-	var a := UiBits.panel(&"PanelArrow")
-	a.position = pos
-	a.size = Vector2(80, 142)
-	a.custom_minimum_size = a.size
-	a.mouse_filter = Control.MOUSE_FILTER_STOP
-	a.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	TutorialHint.tag(a, "character_arrows")  # samouczek modalny (D240)
-	TutorialHint.tag(a, "character_arrow_left" if left else "character_arrow_right")
-	var col := UiBits.vbox(14)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	var ic := UiBits.icon(&"icon_select_arrow_left" if left else &"icon_select_arrow_right", 4)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(ic)
-	var kc := UiBits.panel(&"PanelKeycap")
-	kc.custom_minimum_size = Vector2(28, 28)
-	kc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var k := UiBits.label("Q" if left else "E", &"LabelLabel", Pal.BONE_SHADE)
-	k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	kc.add_child(k)
-	col.add_child(kc)
-	a.add_child(col)
-	a.mouse_entered.connect(func() -> void: a.theme_type_variation = &"PanelArrowHover")
-	a.mouse_exited.connect(func() -> void: a.theme_type_variation = &"PanelArrow")
-	a.gui_input.connect(func(e: InputEvent) -> void:
+## Gładki chevron 56×112 (Line2D z antyaliasem, linia 14, narożnik ostry, końce kwadratowe) z twardym cieniem 5 px.
+func _chevron(left: bool) -> Control:
+	var c := Control.new()
+	c.position = Vector2(CHEV_X[0 if left else 1], CHEV_Y)
+	c.size = CHEV_SIZE
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	TutorialHint.tag(c, "character_arrows")  # samouczek modalny (D240)
+	TutorialHint.tag(c, "character_arrow_left" if left else "character_arrow_right")
+	var pts := PackedVector2Array([Vector2(44, 10), Vector2(14, 56), Vector2(44, 102)]) if left \
+		else PackedVector2Array([Vector2(12, 10), Vector2(42, 56), Vector2(12, 102)])
+	var lines: Array[Line2D] = []
+	for sh: bool in [true, false]:
+		var l := Line2D.new()
+		l.points = pts
+		l.width = CHEV_W
+		l.joint_mode = Line2D.LINE_JOINT_SHARP
+		l.begin_cap_mode = Line2D.LINE_CAP_BOX
+		l.end_cap_mode = Line2D.LINE_CAP_BOX
+		l.antialiased = true
+		l.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		l.default_color = Pal.INK if sh else Pal.BLOOD
+		l.position = Vector2(5, 5) if sh else Vector2.ZERO
+		c.add_child(l)
+		lines.append(l)
+	var main_line := lines[1]
+	c.mouse_entered.connect(func() -> void: main_line.default_color = Pal.ALARM)
+	c.mouse_exited.connect(func() -> void: main_line.default_color = Pal.BLOOD)
+	c.gui_input.connect(func(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton
 		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			_step(-1 if left else 1))
-	return a
+	return c
 
 
-func _build_dock() -> void:
-	_thumbs = Control.new()
-	_thumbs.position = Vector2(WIN.position.x, ROSTER_Y)
-	_thumbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_thumbs)
-	TutorialHint.tag(_thumbs, "character_thumbs")  # samouczek modalny (D240)
-	var rp := UiBits.panel(&"PanelCharSide")
-	rp.position = ROSTER_PANEL.position
-	rp.size = ROSTER_PANEL.size
-	rp.custom_minimum_size = ROSTER_PANEL.size
-	add_child(rp)
-	var m := MarginContainer.new()
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for k: String in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 16)
-	m.add_theme_constant_override(&"margin_top", 6)
-	rp.add_child(m)
-	var col := UiBits.vbox(2)
-	m.add_child(col)
-	var head := UiBits.hbox(0)
-	var t := UiBits.label(tr("UI_ROSTER"), &"LabelTitle", Pal.BONE)
-	t.uppercase = true
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
-	head.add_child(UiBits.label(tr("UI_ROSTER_UNLOCKED_FMT").format({"n": _unlocked_count(),
-		"max": _chars.size()}), &"LabelLabel", Pal.FLESH))
-	col.add_child(head)
-	var hint := UiBits.label(tr("UI_ROSTER_HINT"), &"LabelBody", Pal.BONE_SHADE)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
-	hint.custom_minimum_size = Vector2(ROSTER_PANEL.size.x - 40, 0)
-	hint.add_theme_constant_override(&"line_spacing", -6)
-	col.add_child(hint)
-	var keys := CharBits.key_hints([[["<", ">"], tr("UI_KEY_CHOOSE")], [[tr("UI_KEY_ENTER")], tr("UI_KEY_BEGIN")]],
-		Pal.BONE_SHADE, Pal.BONE_SHADE)
-	add_child(keys)
-	CharBits.pin(keys, Vector2(1, 0), Vector2(-34, 1018))
+func _build_side() -> void:
+	_side = Control.new()
+	_side.position = SIDE.position
+	_side.size = SIDE.size
+	_side.mouse_filter = Control.MOUSE_FILTER_STOP
+	ScreenFit.mark(_side, &"end", &"stretch")
+	add_child(_side)
+	TutorialHint.tag(_side, "character_info")  # samouczek modalny (D240)
+	var shadow := _rect(Rect2(-8, 0, 8, SIDE.size.y), Color(Pal.INK, 0.35))
+	var bg := _rect(Rect2(Vector2.ZERO, SIDE.size), Color(Pal.VOID_2, 0.97))
+	var edge := _rect(Rect2(0, 0, 4, SIDE.size.y), Pal.INK)
+	var line := _rect(Rect2(4, 0, 3, SIDE.size.y), Pal.PANEL)
+	for r: ColorRect in [shadow, bg, edge, line]:
+		_side.add_child(r)
+		r.anchor_bottom = 1.0
+		r.offset_bottom = 0
+	bg.anchor_right = 1.0
+	bg.offset_right = 0
+	_body = UiBits.vbox(0)
+	_body.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_body.position = Vector2(4 + SIDE_PAD.x, SIDE_PAD.y)
+	_body.custom_minimum_size = Vector2(SIDE_W, 0)
+	_body.size = Vector2(SIDE_W, 0)
+	_side.add_child(_body)
+	_btn_box = Control.new()
+	_btn_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_btn_box.anchor_top = 1.0
+	_btn_box.anchor_bottom = 1.0
+	_btn_box.offset_left = 4 + SIDE_PAD.x
+	_btn_box.offset_right = 4 + SIDE_PAD.x + SIDE_W
+	_btn_box.offset_top = -SIDE_PAD.x - BTN_H
+	_btn_box.offset_bottom = -SIDE_PAD.x
+	_side.add_child(_btn_box)
+	TutorialHint.tag(_btn_box, "character_begin")  # samouczek modalny (D240)
 
 
 func _on_tutorial(p: Dictionary) -> void:
-	if str(p.get("flag", "")) == "FIRST_CHARACTER_SELECT":
+	# D240: kwestia modalna idzie przez okno samouczka – bez dubla w wierszu pod tytułem
+	if str(p.get("flag", "")) == "FIRST_CHARACTER_SELECT" and not bool(p.get("modal", false)):
 		_tut.text = tr(str(p.get("key", "")))
 
 
@@ -269,164 +231,406 @@ func _apply() -> void:
 	var c := _cur()
 	var unlocked := bool(c.get("unlocked", false))
 	var bg_id := UiAssets.blood_variant(StringName(str(c.get("background_id", "")))) if unlocked else &"bg_char_locked"
-	var tex := UiAssets.texture(bg_id, Vector2i(1920, 1080))
-	_bg.texture = tex
-	_win_bg.texture = tex
-	# v3 1920×1080 – liniowo; stary `_reduced` 640×360 (×3) – Nearest
-	var f := CanvasItem.TEXTURE_FILTER_LINEAR if tex.get_width() >= 1920 else CanvasItem.TEXTURE_FILTER_NEAREST
-	_bg.texture_filter = f
-	_win_bg.texture_filter = f
+	_bg.texture = UiAssets.texture(bg_id, Vector2i(1920, 1080))
+	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var pid := UiAssets.blood_variant(StringName(str(c.get("portrait_id", "")))) if unlocked \
 		else StringName(str(c.get("silhouette_id", "")))
-	CharBits.set_art(_portrait, pid, PORTRAIT_BOX, true)
-	_portrait.position = Vector2(roundf((_win_bg.get_parent() as Control).size.x / 2 - _portrait.size.x / 2),
-		_plinth.position.y + 20 - _portrait.size.y)
-	_count.text = tr("UI_CHARACTER_FMT").format({"n": _sel + 1, "max": _chars.size()})
-	_new.visible = unlocked and bool(c.get("new", false))
-	_new.reset_size()
-	_new.position = Vector2((_win_bg.get_parent() as Control).size.x - 24 - _new.size.x, 22)
-	_build_side(c)
-	_build_begin(c, unlocked)
-	_build_thumbs()
+	var tex := UiAssets.texture(pid, Vector2i(256, 400))
+	for t: TextureRect in [_hero_sh, _hero_art]:
+		t.texture = tex
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	# cień `drop-shadow(0 10px 0 rgba(0,0,0,.6))`; zablokowana – czarna sylwetka (jasność 0), krycie 0,94
+	_hero_sh.modulate = Color(Pal.INK, 0.6)
+	_hero_art.modulate = Color.WHITE if unlocked else Pal.INK
+	_hero.modulate = Color.WHITE if unlocked else Color(Color.WHITE, 0.94)
+	_build_roster()
+	_build_body(c, unlocked)
+	_build_button(c, unlocked)
 
 
-func _build_side(c: Dictionary) -> void:
-	UiBits.clear(_side)
+# --- pasek miniatur ---
+
+func _build_roster() -> void:
+	UiBits.clear(_roster)
+	var n := _chars.size()
+	var x0 := roundf((FIELD_W - (n * TILE + (n - 1) * ROSTER_GAP)) / 2.0)
+	for i in n:
+		var idx := i
+		var item := _roster_item(_chars[i], i == _sel, func() -> void:
+			_sel = idx
+			_apply())
+		item.position = Vector2(x0 + i * (TILE + ROSTER_GAP), 0)
+		_roster.add_child(item)
+
+
+## Kafel 112×112: tło `void` (zablokowana `panel`), ramka 2 `panel` (wybrana `alarm`), cień 4 `ink`, głowa 108×108;
+## zablokowana – czarna sylwetka głowy + kłódka 22×22; podpis 16 pod kaflem (odstęp 10).
+func _roster_item(c: Dictionary, sel: bool, on_click: Callable) -> Control:
 	var unlocked := bool(c.get("unlocked", false))
-	var m := MarginContainer.new()
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for k: String in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 20)
-	m.add_theme_constant_override(&"margin_top", 22)
-	_side.add_child(m)
-	var body := UiBits.vbox(14)
-	m.add_child(body)
+	var root := Control.new()
+	root.size = Vector2(TILE, TILE)
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	root.add_child(_rect(Rect2(4, 4, TILE, TILE), Pal.INK))
+	root.add_child(_rect(Rect2(0, 0, TILE, TILE), Pal.ALARM if sel else Pal.PANEL))
+	root.add_child(_rect(Rect2(2, 2, TILE - 4, TILE - 4), Pal.VOID if unlocked else Pal.PANEL))
+	var head := "head_%s" % str(c.get("portrait_id", ""))
+	var hid := UiAssets.blood_variant(StringName(head)) if unlocked else StringName(head + "_locked")
+	var pic := TextureRect.new()
+	pic.texture = UiAssets.texture(hid, Vector2i(108, 108))
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	pic.position = Vector2(2, 2)
+	pic.size = Vector2(TILE - 4, TILE - 4)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not unlocked:
+		pic.modulate = Pal.INK  # jasność 0 (sylwetka czarna niezależnie od pliku)
+	root.add_child(pic)
+	if not unlocked and UiAssets.has(&"icon_lock_closed"):
+		var lk := UiAssets.boxed(&"icon_lock_closed", Vector2(22, 22))
+		lk.position = Vector2(TILE - 2 - 4 - 22, 2 + 4)
+		root.add_child(lk)
+	var cap_col := Pal.BONE if sel else (Pal.BONE_SHADE if unlocked else Pal.FLESH_DARK)
+	var cap := UiBits.label(CharBits.short_name(c) if unlocked else "???", &"LabelLabel", cap_col)
+	cap.uppercase = true
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	cap.position = Vector2(-30, TILE + 10)
+	cap.size = Vector2(TILE + 60, 20)
+	root.add_child(cap)
+	root.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			on_click.call())
+	return root
+
+
+# --- prawy panel ---
+
+func _build_body(c: Dictionary, unlocked: bool) -> void:
+	UiBits.clear(_body)
+	_body.add_child(_name(tr(str(c.get("name_key", ""))) if unlocked else "???"))
+	_body.add_child(_gap(22))
 	if unlocked:
-		body.add_child(UiBits.label(tr("UI_CHARACTER"), &"LabelLabel", Pal.FLESH))
-		var nm := CharBits.big_label(tr(str(c.get("name_key", ""))), 48, Pal.BONE, 530.0, 32)
-		CharBits.text_shadow(nm, Pal.SCAB, 4)
-		body.add_child(nm)
-		body.add_child(_wrap(tr(str(c.get("motto_key", ""))), Pal.BONE_SHADE))
-		var tags := HFlowContainer.new()
-		tags.add_theme_constant_override(&"h_separation", 10)
-		tags.add_theme_constant_override(&"v_separation", 8)
-		tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var mdef := DB.machine(StringName(str(c.get("start_machine", ""))))
-		var fam := StringName(str(mdef.get("family"))) if mdef != null else &"trial"
-		tags.add_child(_tag(tr(str(c.get("style_key", ""))), CharBits.dot(Pal.FAMILY_FRAME.get(fam, Pal.FLESH), 10)))
-		if mdef != null:
-			tags.add_child(_tag(tr(str(mdef.get("name_key"))), CharBits.machine_icon(mdef, Vector2(22, 22))))
-		body.add_child(tags)
-		body.add_child(BoonCard.make("boon", StringName(str(c.get("boon_icon", ""))),
-			CharBits.tr_key(str(c.get("boon_key", "")), c.get("boon_args", {})), true))
-		body.add_child(BoonCard.make("bane", StringName(str(c.get("bane_icon", ""))),
-			CharBits.tr_key(str(c.get("bane_key", "")), c.get("bane_args", {})), true))
-		body.add_child(CharBits.section(tr("UI_STARTS_WITH")))
-		body.add_child(_start_machine(mdef, fam, tr(str(c.get("style_key", "")))))
+		_body.add_child(_wrap(_desc(c), Pal.BONE_SHADE))
+		_body.add_child(_gap(34))
+		var cid := str(c.get("id", ""))
+		var icons: Dictionary = MOD_ICONS.get(cid, {})
+		for kind: String in ["boon", "bane"]:
+			var kargs: Dictionary = c.get(kind + "_args", {})
+			var text := CharBits.tr_key(str(c.get(kind + "_key", "")), kargs)
+			var title_key := "CHAR_%s_%s_TITLE" % [cid.to_upper(), kind.to_upper()]
+			var desc_key := "CHAR_%s_%s_DESC" % [cid.to_upper(), kind.to_upper()]
+			var title := CharBits.tr_key(title_key, kargs) if _has_key(title_key) else ""
+			if _has_key(desc_key):
+				text = tr(desc_key)
+			var icon: StringName = icons.get(kind, StringName(str(c.get(kind + "_icon", ""))))
+			_body.add_child(_mod_tile(kind, icon, title, text))
+			if kind == "boon":
+				_body.add_child(_gap(18))
+		_body.add_child(_gap(22))
+		_body.add_child(_section(tr("UI_STARTS_WITH")))
+		_body.add_child(_start_tile(DB.machine(StringName(str(c.get("start_machine", ""))))))
 	else:
-		body.add_child(UiBits.label(tr("UI_LOCKED_CHARACTER"), &"LabelLabel", Pal.FLESH))
-		body.add_child(CharBits.big_label("???", 48, Pal.BONE))
 		var hint := str(c.get("locked_hint_key", ""))
-		body.add_child(_wrap(tr(hint) if hint != "" else tr("UI_LOCKED_DESC"), Pal.BONE_SHADE))
+		_body.add_child(_wrap(tr(hint) if hint != "" else tr("UI_LOCKED_DESC"), Pal.BONE_SHADE))
+		_body.add_child(_gap(28))
 		var goals: Array = c.get("goals", [])
-		var any := str(c.get("mode", "")) == "any" and goals.size() >= 2
-		body.add_child(CharBits.section(tr("UI_ANY_ONE_OF") if any else tr("UI_UNLOCK")))
-		for g: Dictionary in goals:
-			body.add_child(UnlockGoalRow.make(CharBits.goal_view(g)))
+		var head := "UI_UNLOCK"
+		if goals.size() >= 2:
+			head = "UI_ANY_ONE_OF" if str(c.get("mode", "")) == "any" else "UI_ALL_OF"
+		_body.add_child(_section(tr(head)))
+		for i in goals.size():
+			if i > 0:
+				_body.add_child(_gap(12))
+			_body.add_child(_goal_tile(goals[i]))
 
 
-## `STARTS WITH`: pole 96×96 z ikoną Maszyny startowej, nazwa 24 i `STYLE · ■ <styl>`.
-func _start_machine(mdef: Resource, fam: StringName, style: String) -> Control:
-	var row := UiBits.hbox(18)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var cell := UiBits.panel(&"PanelSlotDark")
-	cell.custom_minimum_size = Vector2(96, 96)
-	var ic := CharBits.machine_icon(mdef, Vector2(84, 84))
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cell.add_child(ic)
-	row.add_child(cell)
-	var col := UiBits.vbox(6)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	if mdef != null:
-		var n := UiBits.label(tr(str(mdef.get("name_key"))), &"LabelTitle", Pal.BONE)
-		n.uppercase = true
-		col.add_child(n)
-	var st := UiBits.hbox(8)
-	st.alignment = BoxContainer.ALIGNMENT_BEGIN
-	st.add_child(UiBits.label(tr("UI_STYLE") + " ·", &"LabelLabel", Pal.FLESH_DARK))
-	st.add_child(CharBits.dot(Pal.FAMILY_FRAME.get(fam, Pal.FLESH), 10))
-	var sl := UiBits.label(style, &"LabelLabel", Pal.FLESH)
-	sl.uppercase = true
-	st.add_child(sl)
-	col.add_child(st)
-	row.add_child(col)
-	return row
+func _has_key(key: String) -> bool:
+	return TranslationServer.translate(key) != key
 
 
-func _tag(text: String, lead: Control = null) -> PanelContainer:
-	var p := UiBits.panel(&"PanelChipPanel")
-	p.custom_minimum_size = Vector2(0, 36)
-	var r := UiBits.hbox(8)
-	if lead != null:
-		r.add_child(lead)
-	var l := UiBits.label(text, &"LabelLabel", Pal.BONE)
-	l.uppercase = true
-	r.add_child(l)
-	p.add_child(r)
-	return p
+## Dłuższy opis `CHAR_<ID>_DESC` (2–3 zdania); brak klucza → motto.
+func _desc(c: Dictionary) -> String:
+	var key := "CHAR_%s_DESC" % str(c.get("id", "")).to_upper()
+	return tr(key) if _has_key(key) else tr(str(c.get("motto_key", "")))
 
 
-func _wrap(t: String, c: Color) -> Label:
+func _gap(h: int) -> Control:
+	var g := Control.new()
+	g.custom_minimum_size = Vector2(0, h)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return g
+
+
+## Imię Silkscreen 56 (dłuższe – mniejszy rozmiar, by zmieściło się w 530), podwójny cień: 5 `scab` + 9 `ink`.
+func _name(text: String) -> Control:
+	var probe := UiBits.label(text, &"LabelPlaque", Pal.BONE)
+	add_child(probe)
+	var f := probe.get_theme_font(&"font")
+	var size: int = NAME_SIZES[-1]
+	for s: int in NAME_SIZES:
+		if f == null or f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, s).x <= SIDE_W - 9:
+			size = s
+			break
+	probe.queue_free()
+	var box := Control.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.custom_minimum_size = Vector2(SIDE_W, size)  # CSS line-height 1; cienie wystają pod spód
+	for layer: Array in [[Pal.INK, 9], [Pal.SCAB, 5], [Pal.BONE, 0]]:
+		var l := UiBits.label(text, &"LabelPlaque", layer[0])
+		l.add_theme_font_size_override(&"font_size", size)
+		l.uppercase = true
+		l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		l.position = Vector2(layer[1], layer[1])
+		box.add_child(l)
+	return box
+
+
+func _wrap(t: String, c: Color, w := SIDE_W) -> Label:
 	var l := UiBits.label(t, &"LabelBody", c)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.custom_minimum_size = Vector2(530, 0)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	l.add_theme_constant_override(&"line_spacing", 2)  # Pixelify 22 / linia 30
+	l.custom_minimum_size = Vector2(w, 0)
 	return l
 
 
-## Ramka `scab` pod panelem: `STARTS LIFE n` / krótka nazwa i przycisk BEGIN / LOCKED (stan z available_actions).
-func _build_begin(c: Dictionary, unlocked: bool) -> void:
-	UiBits.clear(_begin_box)
-	var m := MarginContainer.new()
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for k: String in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 8)
-	_begin_box.add_child(m)
-	var col := UiBits.vbox(12)
-	m.add_child(col)
-	var head := UiBits.hbox(0)
-	var meta: Dictionary = _snap.get("meta", {})
-	var cap := UiBits.label(tr("UI_STARTS_LIFE_FMT").format({"n": int(meta.get("lives_played", 0)) + 1}) if unlocked
-		else tr("UI_MEET_CONDITION"), &"LabelLabel", Pal.BONE_SHADE)
-	cap.uppercase = true
-	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(cap)
-	var who := UiBits.label(CharBits.short_name(c) if unlocked else "???", &"LabelLabel", Pal.FLESH)
-	who.uppercase = true
-	head.add_child(who)
-	col.add_child(head)
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonPrimary" if unlocked else &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 68)
-	b.text = tr("UI_BEGIN") if unlocked else tr("UI_LOCKED")
+## Kafel `.tile`: tło `void`, ramka 3 `ink`, wewnętrzna linia 2 `panel`; `stripe` – pasek 4 px z lewej (plus/minus).
+func _tile(stripe: Variant = null) -> PanelContainer:
+	var outer := PanelContainer.new()
+	outer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var so := StyleBoxFlat.new()
+	so.anti_aliasing = false
+	so.bg_color = Pal.PANEL
+	so.border_color = Pal.INK
+	so.set_border_width_all(3)
+	so.set_content_margin_all(5)
+	var inner := PanelContainer.new()
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var si := StyleBoxFlat.new()
+	si.anti_aliasing = false
+	si.bg_color = Pal.VOID
+	si.content_margin_top = 12
+	si.content_margin_bottom = 12
+	si.content_margin_left = 14
+	si.content_margin_right = 14
+	if stripe is Color:
+		so.content_margin_left = 3
+		si.border_color = stripe
+		si.border_width_left = 4
+		si.content_margin_left = 16
+	outer.add_theme_stylebox_override(&"panel", so)
+	inner.add_theme_stylebox_override(&"panel", si)
+	outer.add_child(inner)
+	return outer
+
+
+func _tile_inner(t: PanelContainer) -> PanelContainer:
+	return t.get_child(0) as PanelContainer
+
+
+## Pole ikony 112: tło `void-2`, ramka 3 `ink`, obrys 2 `panel`, ilustracja 94 (inset 6); znaczek ± 32×32 w rogu.
+func _icon_cell(icon: StringName, sign: String = "") -> Control:
+	var cell := Control.new()
+	cell.custom_minimum_size = Vector2(ICON_CELL, ICON_CELL)
+	cell.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.add_child(_rect(Rect2(0, 0, ICON_CELL, ICON_CELL), Pal.INK))
+	cell.add_child(_rect(Rect2(3, 3, ICON_CELL - 6, ICON_CELL - 6), Pal.PANEL))
+	cell.add_child(_rect(Rect2(5, 5, ICON_CELL - 10, ICON_CELL - 10), Pal.VOID_2))
+	if icon != &"" and UiAssets.has(icon):
+		var art := TextureRect.new()
+		var id := UiAssets.blood_variant(icon)
+		art.texture = UiAssets.texture(id, Vector2i(ICON_ART, ICON_ART))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.texture_filter = UiAssets.texture_filter(id) if UiAssets.is_art(id) else CanvasItem.TEXTURE_FILTER_NEAREST
+		art.position = Vector2(9, 9)
+		art.size = Vector2(ICON_ART, ICON_ART)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(art)
+	if sign != "":
+		var boon := sign == "+"
+		var p := Vector2(ICON_CELL - 3 + 12 - 32, ICON_CELL - 3 + 12 - 32)
+		cell.add_child(_rect(Rect2(p + Vector2(3, 3), Vector2(32, 32)), Pal.INK))
+		cell.add_child(_rect(Rect2(p, Vector2(32, 32)), Pal.INK))
+		cell.add_child(_rect(Rect2(p + Vector2(3, 3), Vector2(26, 26)), Pal.BONE if boon else Pal.BLOOD))
+		var l := UiBits.label(sign, &"LabelTitle", Pal.VOID if boon else Pal.BONE)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.position = p
+		l.size = Vector2(32, 32)
+		cell.add_child(l)
+	return cell
+
+
+## Kafel plusa / minusa: pasek `grace` / `alarm`, ikona 112 ze znaczkiem, `BOON`/`BANE` 16, tytuł 24, zdanie 22.
+## Bez efektu (Skazaniec): `NONE` w `flesh-dark`, bez ikony.
+func _mod_tile(kind: String, icon: StringName, title: String, text: String) -> Control:
+	var boon := kind == "boon"
+	var t := _tile(Pal.GRACE if boon else Pal.ALARM)
+	var row := UiBits.hbox(18)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_tile_inner(t).add_child(row)
+	var none := text == "" and title == ""
+	if not none:
+		row.add_child(_icon_cell(icon, "+" if boon else "-"))
+	var col := UiBits.vbox(0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.add_child(col)
+	col.add_child(UiBits.label(tr("UI_BOON" if boon else "UI_BANE"), &"LabelLabel", Pal.FLESH_DARK))
+	if none:
+		col.add_child(_gap(8))
+		var nl := UiBits.label(tr("UI_NONE"), &"LabelTitle", Pal.FLESH_DARK)
+		nl.uppercase = true
+		col.add_child(nl)
+		return t
+	_text_col(col, title, text)
+	return t
+
+
+func _text_col(col: VBoxContainer, title: String, text: String) -> void:
+	var w := SIDE_W - 3 - 16 - 14 - 5 - ICON_CELL - 18
+	if title != "":
+		col.add_child(_gap(8))
+		var tl := UiBits.label(title, &"LabelTitle", Pal.BONE)
+		tl.uppercase = true
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tl.custom_minimum_size = Vector2(w, 0)
+		col.add_child(tl)
+	if text != "":
+		col.add_child(_gap(8))
+		var bl := _wrap(text, Pal.BONE_SHADE, w)
+		bl.add_theme_constant_override(&"line_spacing", 0)
+		col.add_child(bl)
+
+
+## `■ STARTS WITH ────` – kwadracik `blood` 10 (obrys `ink` 2), etykieta 16 `bone-shade`, linia 3 `panel`.
+func _section(text: String) -> Control:
+	var col := UiBits.vbox(0)
+	col.add_child(_gap(12))
+	var row := UiBits.hbox(10)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(CharBits.dot(Pal.BLOOD, 10))
+	var l := UiBits.label(text, &"LabelLabel", Pal.BONE_SHADE)
+	l.uppercase = true
+	row.add_child(l)
+	var line := ColorRect.new()
+	line.color = Pal.PANEL
+	line.custom_minimum_size = Vector2(0, 3)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(line)
+	col.add_child(row)
+	col.add_child(_gap(12))
+	return col
+
+
+## `STARTS WITH`: kafel bez paska i znaczka – ikona Maszyny startowej, nazwa 24, zdanie z rodziną Maszyny.
+func _start_tile(mdef: Resource) -> Control:
+	var t := _tile()
+	var row := UiBits.hbox(18)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_tile_inner(t).add_child(row)
+	var icon := &""
+	if mdef != null:
+		icon = StringName("icon_machine_%s" % str(mdef.get("id")))
+		if not UiAssets.has(icon):
+			icon = StringName(str(mdef.get("art_id")))
+	row.add_child(_icon_cell(icon))
+	var col := UiBits.vbox(0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	if mdef != null:
+		var fam := tr("UI_FAMILY_%s" % str(mdef.get("family")).to_upper()).capitalize()
+		_text_col(col, tr(str(mdef.get("name_key"))), tr("UI_STARTS_WITH_DESC_FMT").format({"family": fam}))
+	return t
+
+
+## Warunek odblokowania: nazwa 24 + postęp po prawej (`flesh`), pasek 12 (wypełnienie `flesh`, tło `ink`, obrys
+## `panel`). Liczby z systemu (current / target, met) – UI nic nie liczy poza proporcją paska.
+func _goal_tile(g: Dictionary) -> Control:
+	var t := _tile()
+	var col := UiBits.vbox(0)
+	_tile_inner(t).add_child(col)
+	var kind := str(g.get("kind", ""))
+	var cur := float(g.get("current", 0.0))
+	var target := float(g.get("target", 0.0))
+	var row := UiBits.hbox(12)
+	var key: String = {"lives_played": "UI_GOAL_LIVES_NAME", "recruited_total": "UI_GOAL_RECRUITED_NAME",
+		"best_life_s": "UI_GOAL_SURVIVE_NAME", "best_years": "UI_GOAL_YEARS_NAME"}.get(kind, "")
+	var name_l := UiBits.label(tr(key).format({"target": CharBits.goal_value(kind, target)}) if key != ""
+		else kind.to_upper(), &"LabelTitle", Pal.BONE)
+	name_l.uppercase = true
+	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(name_l)
+	var shown := minf(cur, target) if target > 0.0 else cur
+	var val := CharBits.goal_value(kind, shown) if kind == "best_life_s" \
+		else "%s / %s" % [CharBits.goal_value(kind, shown), CharBits.goal_value(kind, target)]
+	var vl := UiBits.label(val, &"LabelTitle", Pal.FLESH)
+	vl.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(vl)
+	col.add_child(row)
+	col.add_child(_gap(12))
+	var bar := Control.new()
+	bar.custom_minimum_size = Vector2(0, 16)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(bar)
+	var prog := 1.0 if bool(g.get("met", false)) else (clampf(cur / target, 0.0, 1.0) if target > 0.0 else 0.0)
+	var outline := _rect(Rect2(), Pal.PANEL)
+	var inside := _rect(Rect2(), Pal.INK)
+	var fill := _rect(Rect2(), Pal.FLESH)
+	for r: ColorRect in [outline, inside, fill]:
+		bar.add_child(r)
+	bar.resized.connect(func() -> void:
+		outline.size = bar.size
+		inside.position = Vector2(2, 2)
+		inside.size = bar.size - Vector2(4, 4)
+		fill.position = Vector2(4, 4)
+		fill.size = Vector2(roundf((bar.size.x - 8) * prog), bar.size.y - 8))
+	return t
+
+
+## Przycisk 530×84 przy dole panelu: `BEGIN LIFE <rzymska>` (tło `blood`, blik `alarm` 4 u góry, cień `scab` 4
+## u dołu, ramka 4 `ink`, cień 6 `ink`) albo `LOCKED` (tło `panel`, tekst `flesh-dark`, wyłączony).
+func _build_button(c: Dictionary, unlocked: bool) -> void:
+	UiBits.clear(_btn_box)
 	var a := CharBits.action(&"begin_life", "character", str(c.get("id", "")))
-	b.disabled = not bool(a.get("enabled", false))
-	if b.disabled and a.has("why_disabled"):
+	var on := unlocked and bool(a.get("enabled", false))
+	var sz := Vector2(SIDE_W, BTN_H)
+	_btn_box.add_child(_rect(Rect2(Vector2(6, 6), sz), Pal.INK))
+	_btn_box.add_child(_rect(Rect2(Vector2.ZERO, sz), Pal.INK))
+	_btn_box.add_child(_rect(Rect2(4, 4, sz.x - 8, sz.y - 8), Pal.BLOOD if on else Pal.PANEL))
+	_btn_box.add_child(_rect(Rect2(4, 4, sz.x - 8, 4), Pal.ALARM if on else Pal.ASH_LIGHT))
+	_btn_box.add_child(_rect(Rect2(4, sz.y - 8, sz.x - 8, 4), Pal.SCAB if on else Pal.VOID_2))
+	var meta: Dictionary = _snap.get("meta", {})
+	var text := tr("UI_BEGIN_LIFE_FMT").format({"n": CharBits.to_roman(int(meta.get("lives_played", 0)) + 1)}) \
+		if unlocked else tr("UI_LOCKED")
+	var l := UiBits.label(text, &"LabelPlaque", Pal.BONE if on else Pal.FLESH_DARK)
+	l.uppercase = true
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.position = Vector2.ZERO
+	l.size = sz
+	_btn_box.add_child(l)
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	for st: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.position = Vector2.ZERO
+	b.size = sz
+	b.disabled = not on
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
+	if not on and a.has("why_disabled"):
 		b.tooltip_text = tr("WHY_%s" % str(a.get("why_disabled", "")).to_upper())
 	b.pressed.connect(_begin)
-	col.add_child(b)
-
-
-func _build_thumbs() -> void:
-	UiBits.clear(_thumbs)
-	for i in _chars.size():
-		var idx := i
-		var t := CharBits.roster_thumb(_chars[i], THUMB, i == _sel, func() -> void:
-			_sel = idx
-			_apply())
-		t.position = Vector2(i * THUMB_STEP, 0)
-		_thumbs.add_child(t)
+	_btn_box.add_child(b)
 
 
 func _begin() -> void:

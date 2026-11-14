@@ -1514,16 +1514,11 @@ PACT_SAY_PACT_OF_THE_FLOCK,"Help from the first grain. Envelopes cost more, and 
 PACT_SAY_NONE,"No promise, no price. Brave. Or cheap.","Bez obietnicy, bez ceny. Odważnie. Albo tanio."
 UI_CHOOSE_CHARACTER,CHOOSE YOUR CHARACTER,WYBIERZ POSTAĆ
 UI_CHARACTER_FMT,CHARACTER {n} / {max},POSTAĆ {n} / {max}
-UI_CHARACTER,CHARACTER,POSTAĆ
-UI_LOCKED_CHARACTER,LOCKED CHARACTER,POSTAĆ ZABLOKOWANA
 UI_NEW,NEW,NOWA
-UI_BEGIN,BEGIN,ZACZNIJ
 UI_UNLOCK,UNLOCK,ODBLOKOWANIE
 UI_ANY_ONE_OF,UNLOCK · ANY ONE OF,ODBLOKOWANIE · KTÓRYKOLWIEK
 UI_AFTER_LIVES,AFTER LIVES,PO ŻYCIACH
 UI_REQUIREMENT,REQUIREMENT,WYMÓG
-UI_STARTS_LIFE_FMT,STARTS LIFE {n},ZACZYNA ŻYCIE {n}
-UI_MEET_CONDITION,MEET THE CONDITION TO PLAY,"SPEŁNIJ WARUNEK, BY GRAĆ"
 UI_LOCKED_DESC,Who this is stays hidden until you meet the condition below.,"Kto to jest, zostaje ukryte, dopóki nie spełnisz warunku poniżej."
 UI_BOON,BOON,PLUS
 UI_BANE,BANE,MINUS
@@ -1533,10 +1528,8 @@ UI_BANE_NONE_DESC,No strings attached. Yet.,Bez haczyków. Na razie.
 UI_STARTS_WITH,STARTS WITH,ZACZYNA Z
 UI_STYLE,STYLE,STYL
 UI_LIFE_FMT,LIFE {n},ŻYCIE {n}
-UI_BEST_YEARS_FMT,BEST {n} YEARS,REKORD {n} LAT
 UI_SCARS_FMT,SCARS {n},BLIZNY {n}
 UI_KEY_CHOOSE,CHOOSE,WYBÓR
-UI_KEY_BEGIN,BEGIN,START
 UI_KEY_ENTER,ENTER,ENTER
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
 UI_GOALS_MET,GOALS MET,CELE SPEŁNIONE
@@ -1731,11 +1724,6 @@ UI_ENV_KEY_R,R,R
 UI_ENV_KEY_ESC,ESC,ESC
 UI_ENV_KEY_REROLL,REROLL,LOSUJ PONOWNIE
 UI_ENV_KEY_MENU,MENU,MENU
-UI_UNLOCKED_LOCKED_FMT,{n} OF {max} UNLOCKED · {l} LOCKED,ODBLOKOWANE {n} Z {max} · ZABLOKOWANE {l}
-UI_YEARS_OF_FMT,{n} / {max},{n} / {max}
-UI_ROSTER,ROSTER,POSTACIE
-UI_ROSTER_UNLOCKED_FMT,{n} / {max} UNLOCKED,{n} / {max} ODBLOKOWANE
-UI_ROSTER_HINT,Locked ones stay hidden until you meet their condition.,"Zablokowane pozostają ukryte, dopóki nie spełnisz warunku."
 UI_THE_PREFIX,THE ,THE 
 UI_CONDITION_MET,CONDITION MET,WARUNEK SPEŁNIONY
 UI_GOAL_LIVES_SHORT,PLAY {target} LIVES,ROZEGRAJ {target} ŻYĆ
@@ -1864,6 +1852,17 @@ UI_TRIBUTE_WHO,THE DEMON · TRIBUTE,DEMON · DANINA
 UI_TRIBUTE_IN_FMT,TRIBUTE IN {t},DANINA ZA {t}
 UI_TRIBUTE_PAY_FMT,PAY · {n},ZAPŁAĆ · {n}
 UI_TRIBUTE_YEARS_FMT,+{n} YEARS,+{n} LAT
+CHAR_PENITENT_DESC,"Bleeds for others. Builds for souls. Every soul he walks out of the cellar is a prayer the demon will never collect, and he pays for each one in his own blood.","Krwawi za innych. Buduje dla dusz. Każda dusza, którą wyprowadzi z piwnicy, to modlitwa, której demon nigdy nie zbierze – a za każdą płaci własną krwią."
+CHAR_PENITENT_BOON_TITLE,Penance -{pct}% cost,Pokuta -{pct}% kosztu
+CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
+CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
+CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
+UI_ALL_OF,UNLOCK · ALL OF,ODBLOKOWANIE · WSZYSTKIE
+UI_STARTS_WITH_DESC_FMT,A {family} machine already stands in the cellar.,Maszyna z rodziny {family} już stoi w piwnicy.
+UI_GOAL_LIVES_NAME,PLAY {target} LIVES,ROZEGRAJ ŻYCIA: {target}
+UI_GOAL_RECRUITED_NAME,RECRUIT {target} SURVIVORS,ZWERBUJ OCALONYCH: {target}
+UI_GOAL_SURVIVE_NAME,SURVIVE {target} IN ONE LIFE,PRZETRWAJ {target} W JEDNYM ŻYCIU
+UI_GOAL_YEARS_NAME,REGAIN {target} YEARS IN ONE LIFE,ODZYSKAJ LATA W JEDNYM ŻYCIU: {target}
 TUT_FIRST_TRIBUTE_1,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.
 TUT_FIRST_TRIBUTE_2,"Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek.","Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek."
 TUT_FIRST_CHARACTER_UNLOCK_1,"Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem.","Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem."
