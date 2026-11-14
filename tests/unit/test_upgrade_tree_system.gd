@@ -203,18 +203,18 @@ func test_poor_state() -> void:
 	assert_eq(Run.upgrades.installed.size(), 1)
 
 
-func test_open_upgrade_tree_pauses() -> void:
+func test_open_upgrade_tree_does_not_pause() -> void:
 	# M12: kwestie startu zycia juz widziane – kolejka samouczka nie zaslania kwestii drzewka.
 	for f: String in ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_PLACE"]:
 		Meta.tutorial_flags[f] = true
 	Run.tutorial.pending.clear()
 	var r := GameAPI.decide({"id": "open_upgrade_tree", "params": {}})
 	assert_true(bool(r["ok"]))
-	assert_true(Hourglass.is_paused_by(&"upgrade_tree"))
+	assert_false(Hourglass.is_paused(), "D237: drzewko nie pauzuje")
 	assert_eq(Run.screen(), &"upgrade_tree")
 	var s := Run.sand_ticks
 	GameAPI.advance(40)
-	assert_eq(Run.sand_ticks, s, "piasek stoi")
+	assert_eq(Run.sand_ticks, s - 40, "piasek leci")
 	assert_true(bool(_buy("drive_sp_0")["ok"]), "zakup przy otwartym ekranie")
 	assert_true(bool(GameAPI.decide({"id": "close_screen", "params": {}})["ok"]))
 	assert_false(Hourglass.is_paused())

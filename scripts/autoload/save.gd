@@ -170,8 +170,7 @@ func run_to_dict() -> Dictionary:
 	for name: Variant in roots:
 		systems[name] = codec.encode_fields(roots[name])
 	var state := {
-		"run": codec.encode_fields(Run), "hourglass": hg,
-		"game_api": {"paused_screens": GameAPI.paused_screens()}, "systems": systems,
+		"run": codec.encode_fields(Run), "hourglass": hg, "systems": systems,
 	}
 	for e in codec.errors:
 		push_warning("Save.run_to_dict: " + e)
@@ -202,6 +201,8 @@ func apply_run_dict(d: Dictionary) -> String:
 	var codec := SaveCodec.new(roots)
 	codec.decode_fields(Run, st.get("run", {}))
 	codec.decode_fields(Hourglass, st.get("hourglass", {}))
+	# D237: zapisy sprzed 14.11 moga miec pauzy ekranow (build, counter...) – nikt ich juz nie zdejmie.
+	Hourglass.drop_unknown_pauses()
 	var systems: Dictionary = st.get("systems", {})
 	for name: Variant in systems:
 		if roots.has(str(name)):

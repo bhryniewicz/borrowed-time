@@ -455,14 +455,15 @@ def write_theme() -> None:
         subs.append("\n".join(lines))
         return sid
 
-    def sbflat(sid, bg=None, border=None, bw=0, content=(0, 0, 0, 0)):
+    def sbflat(sid, bg=None, border=None, bw=0, content=(0, 0, 0, 0), widths=None):
+        # widths = (left, top, right, bottom) – krawędź tylko z wybranych stron (domyślnie bw z każdej)
         lines = [f'[sub_resource type="StyleBoxFlat" id="{sid}"]']
         for k, v in zip(("left", "top", "right", "bottom"), content):
             lines.append(f"content_margin_{k} = {float(v)}")
         lines.append(f"bg_color = {col(bg)}" if bg else "draw_center = false")
         if border:
-            for k in ("left", "top", "right", "bottom"):
-                lines.append(f"border_width_{k} = {bw}")
+            for k, w in zip(("left", "top", "right", "bottom"), widths or (bw, bw, bw, bw)):
+                lines.append(f"border_width_{k} = {w}")
             lines.append(f"border_color = {col(border)}")
         lines.append("anti_aliasing = false")
         subs.append("\n".join(lines))
@@ -596,6 +597,10 @@ def write_theme() -> None:
     sbflat("sb_focus", border="bone", bw=3)
     sbflat("sb_field", bg="void-2", border="void", bw=4)
     sbflat("sb_empty")
+    # D239 (14.11): pasek cyklu Maszyny 64×3 – tor `panel` / wypełnienie `flesh`, 1 px cienia `void` u dołu,
+    # bez ramki 9-patch (ta wymuszała min. 6 px, a ProgressBar rósł do wysokości fontu)
+    sbflat("sb_cycle_bg", bg="panel", border="void", widths=(0, 0, 0, 1))
+    sbflat("sb_cycle_fill", bg="flesh", border="void", widths=(0, 0, 0, 1))
     # M12 – menu, ustawienia, intro, pauza, ostrzeżenie
     sbt("sb_slider_track", "slider_track", (0, 12, 0, 12))  # wys. widżetu = content top+bottom (24)
     sbt("sb_slider_fill", "slider_fill", (0, 12, 0, 12))
@@ -704,8 +709,8 @@ def write_theme() -> None:
         # M2: pasek fali (.cl-wave .bar) i pasek cyklu Maszyny (.cl-cyc)
         'MeterWave/base_type = &"ProgressBar"', 'MeterWave/styles/background = SubResource("sb_meter_dark")',
         'MeterWave/styles/fill = SubResource("sb_fill_sand")',
-        'MeterCycle/base_type = &"ProgressBar"', 'MeterCycle/styles/background = SubResource("sb_meter_bg")',
-        'MeterCycle/styles/fill = SubResource("sb_fill_sand")',
+        'MeterCycle/base_type = &"ProgressBar"', 'MeterCycle/styles/background = SubResource("sb_cycle_bg")',
+        'MeterCycle/styles/fill = SubResource("sb_cycle_fill")',
         # M2: plakietki i panele Piwnicy
         'PanelPull/base_type = &"PanelContainer"', 'PanelPull/styles/panel = SubResource("sb_pull")',
         'PanelWave/base_type = &"PanelContainer"', 'PanelWave/styles/panel = SubResource("sb_wave")',

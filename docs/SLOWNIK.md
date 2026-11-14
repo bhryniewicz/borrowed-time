@@ -35,7 +35,7 @@ Konwencje kodu: pliki i funkcje `snake_case`, klasy i węzły `PascalCase`, iden
 | Nastrój demona | HUNGRY / INTRIGUED | `demon_mood` (float −1…1) | Z profilu runu; tylko napis i komentarz. |
 | Piwnica | Cellar | `ScreenCellar`, `scenes/main/cellar.tscn` | Ekran główny. |
 | Zaplecze | ROOMS | `ScreenBackroom` | Mapa pomieszczeń. |
-| Lada Demona | DEMON (counter) | `ScreenDemonCounter` | Sklep demona, pauza. |
+| Lada Demona | DEMON (counter) | `ScreenDemonCounter` | Sklep demona, bez pauzy (D237). |
 
 ## 2. Maszyny, części, kryształy
 
@@ -142,7 +142,7 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | PL | EN | W kodzie | Uwagi |
 | --- | --- | --- | --- |
 | Schemat | Schematic | `schematic`, `SchematicDef`, `SchematicSystem` | |
-| Stół kreślarski | DRAFTING TABLE | `ScreenSchematics` | pauza |
+| Stół kreślarski | DRAFTING TABLE | `ScreenSchematics` | bez pauzy (D237) |
 | Cel schematu | goal | `goal {kind, target, progress}`; `family_victims` 30 (tier II) / 60 + `extra` 1 (tier III) | tylko w życiu; liczby D5b (weryfikacja w balansie) |
 | Oferta demona | DEMON'S OFFER | `demon_offer`, `offer_at_s` (300, co 600) | 3 schematy |
 | Stany węzła schematu (M5) | – | `SchematicSystem.STATE_*`: `bought` / `available` / `goal` (cel niespełniony) / `locked` / `legendary_locked` (`???`) / `unknown` (sylwetka) | inne niż stany węzła Drzewa Blizn (`carved`/`open`/`poor`/`locked`) |
@@ -293,7 +293,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | seed życia | `Run.run_seed` (w `snapshot()`: `seed`) | `seed` zasłaniałoby funkcję globalną GDScript |
 | zapis ustawień | `Settings.load_settings()` / `save_settings()` | `load` zasłaniałoby wbudowane |
 | pętla gry (węzeł) | `GameLoop` (`scripts/main/game_loop.gd`) | stały krok `TICK` z `time.tick_seconds` |
-| router ekranów | `ScreenRouter` (`scripts/main/screen_router.gd`) | `register/show/back`, `PAUSING_SCREENS` |
+| router ekranów | `ScreenRouter` (`scripts/main/screen_router.gd`) | `register/show/back` (bez `PAUSING_SCREENS` od D237) |
 | runner headless | `headless_runner.gd` + `SimSession` (`sim_session.gd`) | autoloady niewidoczne przy kompilacji skryptu `-s`, stąd podział |
 | bot | `BotBase` (`legal()`, filtruje `kind == debug`), `BotRandom` | `bot_base.gd` Mechanik, `bot_*.gd` strategii – Analityk (D50) |
 | dziennik zdarzeń | `EventLog` (`event_log.gd`), `EventBus.enable_log(path)` | JSONL, klucze sortowane |
@@ -389,7 +389,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Waga / nastrój | `RunProfile`, `scales_changed {scales, prev, mood, blood_share}`, `DemonSystem.mood()` | `bloody`/`soulful`/`even`; `HUNGRY`/`INTRIGUED`/`neutral`; próg `profile.scales_threshold` |
 | Zła waluta | `⊘`, `wrong_currency`, `why_disabled` `WHY_*` | Zatwardziały w Pokucie / Skruszony w Wyroku: `+0` z przekreśloną ikoną, zabójstwo/oszczędzenie nadal się liczy |
 | Waluty (zdarzenie) | `currency_changed {currency, delta, total, source, machine?}` | każdy przychód `Run.earn` i wydatek `Run.spend` |
-| Ekrany | `screen_opened {id, machine}`, `screen_closed`, akcje `open_build`, `close_screen`, `build_machine`, `dismantle` | pauza Budowy przez akcję (`push_pause(&"build")`), nie przez `PAUSING_SCREENS` |
+| Ekrany | `screen_opened {id, machine}`, `screen_closed`, akcje `open_build`, `close_screen`, `build_machine`, `dismantle` | bez pauzy piasku (D237; dawne `PAUSING_SCREENS` usunięte) |
 | Bezczynność | `machine_idle_long {machine, def, idle_s}`, `IdlePulse`, `machines.idle_pulse_after_s` 15 | puls Maszyny; napis `PULL!` (moment – Q18) |
 | Próba (zdarzenie) | `trial_resolved {…, p_survive, survived, sin_match}`, strumień `Rng` `trials` | wynik = jeden rzut; łup z `loot` |
 | Strumienie Rng M2 | `trials`, `loot`, `victims` | nie mieszać (test determinizmu) |
@@ -426,7 +426,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 
 | Pojęcie | Identyfikator | Uwagi |
 | --- | --- | --- |
-| Lada Demona (ekran) | `ScreenDemonCounter`, `counter_screen`, akcja `open_counter`, `CounterSystem`, `data/counter_items.json` | pauza w logice: `GameAPI.PAUSING_SCREENS = [build, counter]` + `push_pause`; **poza** `ScreenRouter.PAUSING_SCREENS` (brak podwójnej pauzy) |
+| Lada Demona (ekran) | `ScreenDemonCounter`, `counter_screen`, akcja `open_counter`, `CounterSystem`, `data/counter_items.json` | bez pauzy piasku (D237; `GameAPI.PAUSING_SCREENS` i `ScreenRouter.PAUSING_SCREENS` usunięte) |
 | Pozycje Lady (id) | `discount` (Upust / DISCOUNT), `tribute` (Danina), `frenzy` (Szał / FRENZY), `quartz`, `hire_executioner`, `ransom` (Okup / RANSOM), `grace` (Łaska / GRACE), `garnet`, `hire_confessor`, `seal`, `break_shackle`, `last_chance` | sekcje `time`, `years`, `crystals`, `boost`, `hire`; `seal`/`break_shackle`/`last_chance` i najem = `NOT YET` (M6/M9) |
 | Upust | `discount`, `counter.discount_step_pp` 0,20 (D78, ROBOCZE), `counter.discount_sand_s` 15 | cena = % posiadanej Krwi (min 25), drożeje o krok za zakup |
 | Okup | `ransom`, `ransom_level`, `counter.ransom_prices` [25, 50, 100], stat `ransom_cap` | −5%/poziom piasku, twardo max −15% (C6); Oko Kaplicy = połowa efektu |

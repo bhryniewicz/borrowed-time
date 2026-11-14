@@ -4,8 +4,8 @@
     "tick_seconds": 0.05
   },
   "hourglass": {
-    "_note": "M1 · mechaniki/01. kill_capped_events: piasek z efektów add_sand_instant w hookach na tych zdarzeniach liczy się do kill_bonus_cap_s_per_min (P-026, decyzja autora 2026-11-02). Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 180 (C4), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
-    "start_sand": 180,
+    "_note": "M1 · mechaniki/01. kill_capped_events: piasek z efektów add_sand_instant w hookach na tych zdarzeniach liczy się do kill_bonus_cap_s_per_min (P-026, decyzja autora 2026-11-02). Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 600 (D238 14.11.2026, zastępuje C4 180 · ROBOCZE), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
+    "start_sand": 600,
     "rate": 1.0,
     "alarm_threshold_s": 30,
     "alarm_hysteresis_s": 1,

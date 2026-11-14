@@ -63,9 +63,11 @@ func _button(at: Vector2, pressed: bool) -> void:
 	screen._on_view_input(e)
 
 
-func _motion(at: Vector2) -> void:
+## Ruch myszy jak w grze: przy wciśniętym LPM `button_mask` ma lewy przycisk (strażnik: ruch bez LPM = koniec gestu).
+func _motion(at: Vector2, held := true) -> void:
 	var e := InputEventMouseMotion.new()
 	e.position = at
+	e.button_mask = MOUSE_BUTTON_MASK_LEFT if held else 0
 	screen._on_view_input(e)
 
 
@@ -125,6 +127,18 @@ func test_small_jitter_keeps_hold() -> void:
 	_motion(at + Vector2(4, 3))  # drgnięcie ręki < DRAG_PX
 	screen.tick_ui(0.61)
 	assert_eq(_buys(), 1, "drobne drgnięcie myszy nie anuluje przytrzymania")
+
+
+func test_motion_without_button_ends_drag() -> void:
+	var id := _open_node()
+	var at := _pos(id)
+	_button(at, true)
+	_motion(at + Vector2(40, 0), false)  # zwolnienie LPM nie dotarło do pola
+	var pan: Vector2 = screen._pan
+	_motion(at + Vector2(120, 0), false)
+	assert_eq(screen._pan, pan, "bez wciśniętego LPM mapa nie jedzie za kursorem")
+	screen.tick_ui(1.0)
+	assert_eq(_buys(), 0, "ruch bez LPM kończy też przytrzymanie")
 
 
 func test_too_few_scars_shakes_and_blinks() -> void:

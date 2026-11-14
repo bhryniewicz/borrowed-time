@@ -1,6 +1,7 @@
 # Koperty i Karty Losu (M8; E1–E7, D8a–k, D106–D111): zakup (cena z wzrostem i modyfikatorami), losowanie kart
 # (kubelki Koperta × rzadkosc × dobra/zla, wykluczenie kart poprzedniej Koperty tego rodzaju – D107, bez duplikatow),
-# sesja otwierania (pauza envelope): odslanianie, Popielata 1 z 3 z klauzulami, Czarna w ciemno (Wax Seal),
+# sesja otwierania (ekran envelope, bez pauzy, D237):
+# odslanianie, Popielata 1 z 3 z klauzulami, Czarna w ciemno (Wax Seal),
 # REROLL (Free Reroll, D110 reroll_context), TAKE (instant / Reka / Laska; tarcza Lak – D109; fallback_card),
 # pelna Reka – wybor do spalenia; Drobny Druk: oferta demona 5:00 i co 10:00 czasu zycia, 0:20, SIGN / REFUSE.
 # Losowanie wylacznie strumieniem Rng envelopes. Zawartosc i szanse NIE trafiaja do snapshotu przed odslonieciem
@@ -12,7 +13,8 @@ class_name EnvelopeSystem
 extends RefCounted
 
 const STREAM: StringName = &"envelopes"
-const PAUSE: StringName = &"envelope"
+## Ekran sesji Koperty (screen_opened/closed) – bez pauzy piasku (D237).
+const SCREEN: StringName = &"envelope"
 const FINE_PRINT: StringName = &"fine_print"
 const BLACK: StringName = &"black"
 const SOURCE_PREFIX := "card:"
@@ -394,8 +396,7 @@ func _open_session(e: EnvelopeDef, free: bool, cost: Dictionary, cards: Array[Di
 		# v3: zakupiona Koperta lezy zamknieta – karty juz wylosowane (ten sam moment co przed zmiana, Rng bez zmian),
 		# rozerwanie = akcja tear_envelope (envelope_torn dopiero wtedy). Drobny Druk startuje bez tego (oferta).
 		session["state"] = ST_CLOSED
-	Hourglass.push_pause(PAUSE)
-	EventBus.emit(&"screen_opened", {"id": String(PAUSE), "machine": ""})
+	EventBus.emit(&"screen_opened", {"id": String(SCREEN), "machine": ""})
 	if session["state"] == ST_CLOSED:
 		EventBus.emit(&"envelope_placed", {"envelope": String(e.id), "pick": String(e.pick),
 			"count": cards.size(), "free": free})
@@ -653,8 +654,7 @@ func _close(reason: StringName) -> void:
 	recent[env] = ids
 	session = {}
 	pending_hand.clear()
-	Hourglass.pop_pause(PAUSE)
-	EventBus.emit(&"screen_closed", {"id": String(PAUSE)})
+	EventBus.emit(&"screen_closed", {"id": String(SCREEN)})
 	EventBus.emit(&"envelope_closed", {"envelope": String(env), "reason": String(reason)})
 
 

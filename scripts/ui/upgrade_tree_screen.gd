@@ -65,6 +65,8 @@ var _dirty := true
 var _drag_from := Vector2.INF
 var _drag_pan := Vector2.ZERO
 var _dragged := false
+var _sig := ""  # D237: stan węzłów z ostatniej przebudowy (płynący piasek przebudowuje tylko przy zmianie)
+var _time_ls: Array[Label] = []  # liczniki piasku (górny pasek, panel)
 var _fill: Dictionary = {}  # id węzła → czas od instalacji (s)
 var _sand_rects: Array = []  # [ColorRect, id dziecka, indeks segmentu, liczba segmentów]
 var _gears: Dictionary = {}  # id → GearNode
@@ -182,9 +184,10 @@ func _ready() -> void:
 	_build_field()
 	add_child(_top_bar())
 	_build_side()
-	for s: Signal in [EventBus.upgrade_installed, EventBus.upgrade_tree_reset, EventBus.sand_changed,
+	for s: Signal in [EventBus.upgrade_installed, EventBus.upgrade_tree_reset,
 			EventBus.settings_changed, EventBus.life_started]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
+	EventBus.sand_changed.connect(_on_sand)
 	EventBus.upgrade_installed.connect(_on_installed)
 	_center_on(_pos(selected))
 	refresh()
@@ -194,6 +197,28 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_dirty = true
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		_end_drag()
+
+
+## D237: piasek płynie (`flow` 4×/s) – licznik `m:ss` bez przebudowy; plansza tylko gdy zmienił się stan węzłów.
+func _on_sand(p: Dictionary) -> void:
+	if str(p.get("reason", "")) != "flow" or _nodes_sig() != _sig:
+		_dirty = true
+	var t := Hourglass.format_mmss(Run.sand_ticks)
+	for l: Label in _time_ls:
+		if is_instance_valid(l):
+			l.text = t
+
+
+## Stan węzłów + dostępność `buy_upgrade` (np. `poor`, gdy piasek spadł poniżej ceny) – tylko odczyt.
+func _nodes_sig() -> String:
+	var up: Dictionary = (Run.snapshot() if Run.is_alive else {}).get("upgrades", {})
+	var acts := PackedStringArray()
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"buy_upgrade":
+			acts.append("%s:%s:%s" % [a["params"].get("node", ""), a.get("enabled", false), a.get("why_disabled", "")])
+	return JSON.stringify(up.get("nodes", [])) + "|".join(acts)
 
 
 func _process(delta: float) -> void:
@@ -220,6 +245,8 @@ func refresh() -> void:
 		_states[str(n["id"])] = str(n.get("state", "locked"))
 		_prices[str(n["id"])] = float(n.get("price", 0))
 	_flow = _up.get("flow", {})
+	_sig = _nodes_sig()
+	_time_ls.clear()
 	if not _defs.has(selected):
 		selected = "hub"
 	_build_world()
@@ -519,6 +546,11 @@ func _on_field_input(e: InputEvent) -> void:
 		elif mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			_set_zoom(3 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 2, mb.position)
 	elif e is InputEventMouseMotion and _drag_from != Vector2.INF:
+		# Puszczenie LPM nad zębatką (GearNode zjada zwolnienie) nie dociera do pola – bez wciśniętego LPM
+		# przeciąganie się kończy, plansza nie jedzie za kursorem.
+		if ((e as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+			_end_drag()
+			return
 		var mp := (e as InputEventMouseMotion).position
 		if not _dragged and mp.distance_to(_drag_from) >= 8.0:
 			_dragged = true
@@ -527,9 +559,15 @@ func _on_field_input(e: InputEvent) -> void:
 			_apply_pan()
 
 
+func _end_drag() -> void:
+	_drag_from = Vector2.INF
+	_dragged = false
+
+
 func _on_picked(id: String) -> void:
-	if _dragged:
-		_dragged = false
+	var was_drag := _dragged
+	_end_drag()  # `picked` = puszczenie LPM na zębatce – koniec gestu
+	if was_drag:
 		return
 	_select(id)
 
@@ -737,8 +775,9 @@ func _build_top() -> void:
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var pr := UiBits.hbox(10)
 	pr.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(14, 16)))
-	pr.add_child(UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelDark"))
+	var tl := UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelDark")  # D237: bez `TIME PAUSED`
+	_time_ls.append(tl)
+	pr.add_child(tl)
 	pill.add_child(pr)
 	_top.add_child(pill)
 	var sp := Control.new()
@@ -793,7 +832,7 @@ func _build_panel() -> void:
 	_side.add_child(back)
 
 
-## `SAND LEFT` + timer 64 + `PAUSED · LIFE n` (piasek stoi – pauza `upgrade_tree`).
+## `SAND LEFT` + timer 64 + `LIFE n` (D237: piasek płynie – timer odświeża `_on_sand`).
 func _sand_box() -> Control:
 	var box := SchemBits.box(Pal.PANEL, 3, Vector4(20, 8, 20, 10))
 	var col := UiBits.vbox(2)
@@ -802,9 +841,11 @@ func _sand_box() -> Control:
 	col.add_child(l)
 	var r := UiBits.hbox(16)
 	r.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(28, 32)))
-	r.add_child(UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTimer"))
+	var tl := UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTimer")
+	_time_ls.append(tl)
+	r.add_child(tl)
 	col.add_child(r)
-	var m := UiBits.label(tr("UI_UT_PAUSED_LIFE_FMT").format({"life": Run.life_index}), &"LabelLabel", Pal.BONE_SHADE)
+	var m := UiBits.label(tr("UI_LIFE_FMT").format({"n": Run.life_index}), &"LabelLabel", Pal.BONE_SHADE)
 	m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(m)
 	box.add_child(col)

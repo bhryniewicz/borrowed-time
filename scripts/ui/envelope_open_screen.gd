@@ -504,10 +504,7 @@ func _top(snap: Dictionary) -> void:
 	var p := SchemBits.box(Pal.VOID, 3, Vector4(14, 6, 14, 6), Pal.BONE)
 	var r := UiBits.hbox(10)
 	r.add_child(UiBits.icon(&"ui_hourglass_small", 2))
-	var l := UiBits.label(tr("UI_ENV_PAUSED_FMT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelTitle")
-	l.uppercase = true
-	r.add_child(l)
+	r.add_child(UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTitle"))  # D237: bez `PAUSED`
 	p.add_child(r)
 	_res.add_child(p)
 

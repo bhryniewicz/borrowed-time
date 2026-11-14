@@ -41,6 +41,7 @@ var _fx: Control
 var _nodes: Dictionary = {}  # id → node (snapshot)
 var _centers: Dictionary = {}  # id → Vector2 (px ekranu)
 var _cry_sel: Array[String] = []
+var _time_l: Label  # D237: licznik piasku w górnym pasku (bez `TIME PAUSED`)
 var _sig := ""
 
 
@@ -164,8 +165,12 @@ func _ready() -> void:
 	side.add_child(_side)
 	add_child(side)
 	for s: Signal in [EventBus.schematic_bought, EventBus.currency_changed, EventBus.crystal_spent,
-			EventBus.schematic_goal_met, EventBus.sand_changed, EventBus.settings_changed]:
+			EventBus.schematic_goal_met, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: _sig = "")
+	# D237: płynący piasek (`flow`, 4×/s) nie przebudowuje ekranu – stan Schematów i tak porównuje `_sig`
+	EventBus.sand_changed.connect(func(p: Dictionary) -> void:
+		if str(p.get("reason", "")) != "flow":
+			_sig = "")
 	EventBus.schematic_bought.connect(_on_bought)
 	refresh()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
@@ -173,6 +178,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	refresh()
+	if is_instance_valid(_time_l):  # D237: piasek płynie – sam licznik, bez przebudowy ekranu
+		var t := Hourglass.format_mmss(Run.sand_ticks)
+		if _time_l.text != t:
+			_time_l.text = t
 
 
 func _notification(what: int) -> void:
@@ -188,7 +197,7 @@ func refresh() -> void:
 	var snap := _snap()
 	var sc: Dictionary = snap.get("schematics", {})
 	var sig := JSON.stringify(sc) + selected + str(_cry_sel) + str(snap.get("blood", 0)) + str(snap.get("souls", 0)) \
-		+ str(snap.get("scrap", 0)) + JSON.stringify(snap.get("crystals", {})) + str(Run.sand_ticks) \
+		+ str(snap.get("scrap", 0)) + JSON.stringify(snap.get("crystals", {})) \
 		+ String(Settings.blood_mode) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
@@ -367,10 +376,8 @@ func _build_top(snap: Dictionary) -> void:
 	pill.position = Vector2(843, 25)
 	var pr := UiBits.hbox(10)
 	pr.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(20, 24)))
-	var pl := UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelLabel", Pal.BONE)
-	pl.uppercase = true
-	pr.add_child(pl)
+	_time_l = UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelLabel", Pal.BONE)
+	pr.add_child(_time_l)
 	pill.add_child(pr)
 	_top.add_child(pill)
 	var owned := 0

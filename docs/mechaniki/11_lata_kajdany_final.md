@@ -301,7 +301,7 @@ Samouczek **nie zapowiada** Sceny Demona (ma zaskoczyć).
 | Danina, Krwawa Godzina | Z7 |
 | Profil runu = Waga = nastrój | K3, W3 |
 | Pauza przy wyborze Kajdan i Scenie | C1 |
-| Krąg III: Stół bez pauzy | C2 |
+| Krąg III: Stół bez pauzy – bez efektu od D237 (nowa reguła: Q54) | C2 → D237 |
 | Ostatnia Szansa w alarmie | C5 |
 | Blizny za lata i czas (wzór: Analityk po M3) | B4, D6 |
 | Ruletka o lata poza MVP | D9 |

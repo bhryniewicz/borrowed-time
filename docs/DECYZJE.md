@@ -657,6 +657,14 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | D235 | **System designu wstrzymany do odwołania** | Bez publikacji do artefaktu, bez `ds_sync.py snapshot` i synchronizacji na starcie sesji; hooki Stop oraz `initialPrompt` Grafika i Animatora usunięte. Artefakt (`DESBMqaefapz9UQQwYWv1K`) wolno tylko czytać wybiórczo (`path`/`paths` do konkretnej makiety lub README). Zmiany wyglądu opisuje się w `docs/grafika/`. | Zawiesza „system designu = źródło prawdy o wyglądzie” (D56) do odwołania: do tego czasu rozstrzyga `docs/grafika/` + `STYL_GRAFICZNY.md`; zasada „pełny odczyt przed publikacją” nie obowiązuje. |
 | D236 | **Zasady oszczędzania tokenów** | Świeży agent na każdą falę (wznowienie tylko do krótkiej poprawki); czytanie dużych plików fragmentami (grep po D/Q/nagłówku); zamknięte wpisy w archiwach (`DECYZJE_HISTORIA.md`, `KOLEJKA_ARCHIWUM.md`, `STAN_ARCHIWUM.md`); harness częściowy w trakcie fali, pełny raz na koniec (Reżyser); modele: Sonnet dla Kustosza, Projektanta perków, Recenzenta, Promotora, Opus dla Mechanika, Grafika, Animatora, Analityk – Opus tylko na wyraźne polecenie; raporty krótkie (wynik, pliki, nazwy dla innych, otwarte sprawy). | Zmienia sposób pracy agentów (nie mechanikę gry); dotyczy `.claude/agents/`, `ZESPOL.md`, `orkiestracja`. |
 
+### 2.35 Decyzje autora z 14.11.2026 (poprawki po teście; gałąź `z-poprawki-14-11`)
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D237 | **Czas leci zawsze** | Autor (14.11.2026): ekrany decyzji (Budowa, Lada/counter, Stół kreślarski/drafting, offer, drzewko Maszyny/THE MACHINE, sesja Koperty) **nie pauzują piasku**. Pauza zostaje tylko: menu (Esc), `tutorial_modal`, `shackles`, `demon_scene`, `game_end`, `debug`. Uzasadnienie: bez tego rozgrywka mało dynamiczna, gracz przemyśli wszystko na pauzie. | Zastępuje listę pauz z `mechaniki/01` §2.2 i regułę C2 (Krąg III „Stół bez pauzy” – teraz bez efektu; pole `drafting_no_pause` w `data/circles.json`, tekst `CIRCLE_3_RULE`). Kod: usunięte `GameAPI.PAUSING_SCREENS`/`screen_pauses`/`_paused_screens`, `Hourglass.PAUSE_REASONS` skrócone, `Hourglass.drop_unknown_pauses()` przy wczytaniu, `EnvelopeSystem.SCREEN`. Uściśla D213, D221. Analityk: Q-288. |
+| D238 | **Start piasku 600 s (10:00)** (ROBOCZE) | Autor (14.11.2026): start życia **600 s (10:00)** piasku; liczba robocza. | Zastępuje C4 (180 s / 3:00). Stat `start_sand` ma max 900 (ROBOCZE, decyzja Mechanika – do potwierdzenia: Q53). `KONCEPT.md` poprawiony. |
+| D239 | **Pasek cyklu nad Maszyną 64×3** | Autor (14.11.2026): pasek cyklu nad Maszyną **64×3 px** (2 px `flesh` + 1 px `void`); dotąd efektywnie ok. 20 px przez błąd minimalnej wysokości `ProgressBar`. | Zastępuje Z12 (64×6). Grafik: `docs/grafika/ekrany/cellar.md`. |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -786,6 +794,9 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | Źródła Lat | D120–D149: Lata płyną z czasu (1 → 1,5 → 2 na minutę) | D227: z upływu czasu nie; +2 za spłaconą Daninę | **D227** |
 | Kolejność przycisków menu głównego | D211: `CONTINUE`, `NEW LIFE`, `SETTINGS`, `QUIT` (bez Drzewa Blizn) | D233: `CONTINUE`, `NEW LIFE`, `SCAR TREE`, `SETTINGS`, `QUIT` | **D233** |
 | Źródło prawdy o wyglądzie | D56: system designu (artefakt) rozstrzyga wygląd | D235: system designu wstrzymany do odwołania (bez publikacji i sync); wygląd opisuje `docs/grafika/` + `STYL_GRAFICZNY.md` | **D235** (do odwołania) |
+| Pauza przy ekranach decyzji | `mechaniki/01` §2.2: Budowa, Lada, Stół, oferta, drzewko, sesja Koperty pauzują piasek; C2: Stół bez pauzy dopiero w Kręgu III | D237: czas leci zawsze; pauza tylko menu, tutorial_modal, shackles, demon_scene, game_end, debug | **D237** |
+| Start piasku | C4: 180 s (3:00) | D238: 600 s (10:00), ROBOCZE | **D238** |
+| Pasek cyklu nad Maszyną | Z12: 64×6 | D239: 64×3 | **D239** |
 
 ---
 

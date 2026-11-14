@@ -68,10 +68,10 @@ func test_series_wait_stops_in_pause() -> void:
 	var m := Run.machines.build(&"acid_vat", true)
 	Run.machines.place_victim(m, _v())
 	var left := m.series_wait_left_ticks
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(_wait_ticks() * 2)
 	assert_eq(m.series_wait_left_ticks, left)
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"debug")
 
 
 func test_series_work_time_max_mult() -> void:

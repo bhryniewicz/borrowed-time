@@ -249,6 +249,17 @@ Po co: martwe pliki po Z06.
 Kontrakt: `art/v3/gen_j4f.py`, ewentualnie wpis w `data/assets.json`.
 Blokuje: nie.
 
+### Q-288 · od: kustosz (D237, D238) → do: analityk · 2026-11-14
+Potrzeba: regresja i przestrojenie po „czas leci zawsze” i starcie 600 s: `pause_total_s` liczy tylko menu/Lata/debug; bot bezczynny żyje 600 s; scenariusze z `start_sand` 400/600 i odniesienia 180 s w `tools/sim/bots.md` do przeliczenia; ttl oferty i Drobny Druk lecą przy otwartym ekranie.
+Po co: pomiary sprzed D237/D238 nie opisują obecnej gry.
+Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
+Blokuje: nie (przy M13 lub na polecenie autora).
+
+### Q-289 · od: kustosz (D237) → do: grafik/mechanik (kto ma klucz samouczka) · 2026-11-14
+Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Wszystko staje, gdy ty staniesz”) jest niejednoznaczny po D237 (drzewko nie pauzuje piasku); do przeformułowania (`locale/strings.csv`, `mechaniki/14` §7). Sprawdzić też inne teksty „pauza/stoi” przy ekranach decyzji.
+Po co: tekst sugeruje pauzę, której już nie ma.
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

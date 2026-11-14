@@ -1,13 +1,13 @@
 # Budowa Maszyny – Warsztat v3 (E6, D186; wzorce Screens/shop/shop-verdict|trial|penance, flow/03-build-verdict).
 # Pełny ekran 1920×1080 na własnej warstwie (CanvasLayer 2 – nad prawym panelem Piwnicy, pod podpowiedziami samouczka):
-# górny pasek (`BACK TO THE CELLAR`, okruszki, Krew / Dusze / Złom / Gniazda, `TIME PAUSED · m:ss`), lewy panel ze
+# górny pasek (`BACK TO THE CELLAR`, okruszki, Krew / Dusze / Złom / Gniazda, piasek `m:ss` – D237), lewy panel ze
 # sceną kuźni wg rodziny (`workshop_scene_<rodzina>`) z tytułem `BUILD A MACHINE` (nazwa zostaje – D186) i dymkiem
 # Kowala (portret `smith_face`, kwestie ROBOCZE), zakładki rodzin VERDICT / TRIAL / PENANCE (miniatura, `×n`
 # zbudowanych), linia rodziny (`n/m SCHEMATICS · n BUILT`), 4 karty Maszyn rodziny (romby gniazd kryształu, koszt
 # liczbami – F9; bez schematu: `NO SCHEMATIC`), panel szczegółu (ilustracja HD, opis z `preview.desc_args`, gniazda,
 # koszt, `BUILD`). Bez wyboru kryształu przy budowie (D186) – kryształ osadza się na Maszynie (popup).
 # Dane: akcje `build_machine` z available_actions (cost, enabled, why_disabled, preview), definicje z DB (karty bez
-# schematu), `run.machines` (liczniki). Pauzę robi akcja (`open_build` → push_pause(build), `close_screen` → pop) –
+# schematu), `run.machines` (liczniki). D237: ekran nie pauzuje piasku – licznik `m:ss` odświeżany w `_process`;
 # ekran tylko pokazuje i woła decide. Nic nie liczy.
 class_name BuildScreen
 extends Control
@@ -40,6 +40,7 @@ var _list: VBoxContainer
 var _detail: PanelContainer
 var _smith_text: Label
 var _slots_tag: Label
+var _time_l: Label  # D237: piasek płynie – licznik `m:ss` w górnym pasku
 var _built: Dictionary = {}
 var _acts: Dictionary = {}  # machine id → akcja build_machine
 
@@ -158,6 +159,13 @@ func refresh() -> void:
 	_smith_text.text = _smith_line()
 
 
+func _process(_delta: float) -> void:
+	if is_instance_valid(_time_l):
+		var t := Hourglass.format_mmss(Run.sand_ticks)
+		if _time_l.text != t:
+			_time_l.text = t
+
+
 func _fam_has_action(f: StringName) -> bool:
 	for id: StringName in _acts:
 		var d := DB.machine(id) as MachineDef
@@ -213,8 +221,8 @@ func _fill_top() -> void:
 	var pill := SchemBits.box(Pal.VOID, 3, Vector4(14, 6, 14, 6), Pal.BONE)
 	var pr := UiBits.hbox(10)
 	pr.add_child(UiBits.icon(&"ui_hourglass_small", 2))
-	pr.add_child(UiBits.label(tr("HUD_TIME_PAUSED_AT").format({"time": Hourglass.format_mmss(Run.sand_ticks)}),
-		&"LabelTitle"))
+	_time_l = UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTitle")
+	pr.add_child(_time_l)
 	pill.add_child(pr)
 	_top.add_child(pill)
 

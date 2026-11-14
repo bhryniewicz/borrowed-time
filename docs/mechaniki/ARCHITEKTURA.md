@@ -80,7 +80,7 @@ Main (Node, main.gd)          – otwiera Piwnicę, startuje życie (M0: bez men
    └─ DebugLabel              – „tick · seed · fps”, tylko build debug
 ```
 
-Ekran Budowy (M2) **nie** jest w `PAUSING_SCREENS`: pauzę `build` robi akcja `GameAPI.decide(open_build)` / `close_screen` (to samo dla gracza i bota), UI tylko pokazuje scenę po `screen_opened`. Ekrany z pauzą (`ScreenRouter.PAUSING_SCREENS`, M0 pusta lista) wołają `Hourglass.push_pause(id)` przy otwarciu i `pop_pause(id)` przy zamknięciu. `ScreenRouter.instances_created` liczy instancje ekranów (test headless: 0).
+D237 (14.11.2026, czas leci zawsze): ekrany decyzji (Budowa, Lada, Stół, oferta, drzewko Maszyny, Koperta) **nie** pauzują – `GameAPI.decide(open_*)` / `close_screen` zmieniają tylko stos `Run.screens` i emitują `screen_opened`/`screen_closed`; `ScreenRouter` nie ma listy `PAUSING_SCREENS`. Pauzę robią tylko menu (`GameMenu`), nakładki Lat (`YearsSystem`), modal samouczka i debug. `ScreenRouter.instances_created` liczy instancje ekranów (test headless: 0).
 
 ## 8. Okno (D27)
 

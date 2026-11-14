@@ -18,7 +18,7 @@ const WHY_NO_SPEECH: StringName = &"no_speech"
 const KIND_DEBUG: StringName = &"debug"
 const KIND_WAIT: StringName = &"wait"
 const KIND_UI: StringName = &"ui"
-## Akcje otwierajace/zamykajace ekrany decyzji (pauza). BotBase.legal() pomija je domyslnie (M2 §7: boty w
+## Akcje otwierajace/zamykajace ekrany decyzji (bez pauzy od D237). BotBase.legal() pomija je domyslnie (M2 §7: boty w
 ## headless nie otwieraja ekranu Budowy – build_machine jest dostepne bezposrednio).
 const KIND_SCREEN: StringName = &"screen"
 const KIND_BUILD: StringName = &"build"
@@ -33,23 +33,21 @@ const SCREEN_LIFE_SUMMARY: StringName = &"life_summary"
 const SCREEN_SCAR_TREE: StringName = &"scar_tree"
 const KIND_META: StringName = &"meta"
 const WHY_NO_PERKS: StringName = &"no_perks"
-## M4: Lada (pauza counter), Zaplecze (czas plynie), krysztaly. Akcje kind counter/crystal/backroom widza boty.
+## M4: Lada, Zaplecze (czas plynie – D237), krysztaly. Akcje kind counter/crystal/backroom widza boty.
 const KIND_COUNTER: StringName = &"counter"
 const KIND_CRYSTAL: StringName = &"crystal"
 const KIND_BACKROOM: StringName = &"backroom"
 const SCREEN_COUNTER: StringName = &"counter"
 const SCREEN_BACKROOM: StringName = &"backroom"
-## M5: Stol kreslarski i oferta schematu (pauzy drafting / offer – mechaniki/01 §2.2). Akcje kind schematic widza boty.
+## M5: Stol kreslarski i oferta schematu (bez pauzy – D237). Akcje kind schematic widza boty.
 const KIND_SCHEMATIC: StringName = &"schematic"
 const SCREEN_DRAFTING: StringName = &"drafting"
 const SCREEN_OFFER: StringName = &"offer"
 const WHY_NOT_YET: StringName = &"not_yet"
 const WHY_NO_CHOICE: StringName = &"no_choice"
 const WHY_CHOSEN: StringName = &"chosen"
-## Ekrany zycia z pauza (akcja open_* robi push_pause, close_screen – pop_pause). Zaplecze i pomieszczenia: bez pauzy.
-## M5: + drafting (Krag I–II; Krag III – M9), offer.
-## M10: + upgrade_tree (THE MACHINE – pauza upgrade_tree, mechaniki/01 §2.2).
-const PAUSING_SCREENS: Array[StringName] = [&"build", &"counter", &"drafting", &"offer", &"upgrade_tree"]
+## D237 (14.11.2026): czas leci zawsze – ekrany zycia (build, counter, drafting, offer, upgrade_tree, backroom,
+## pomieszczenia) NIE pauzuja piasku. Pauza tylko: menu, tutorial_modal, shackles, demon_scene, game_end, debug.
 const WHY_NO_BACKROOM: StringName = &"no_backroom"
 const WHY_NO_ROOM_SCREEN: StringName = &"no_room_screen"
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
@@ -84,8 +82,6 @@ const WHY_PACT_CHOICE: StringName = &"pact_choice"
 const WHY_NO_PACT_CHOICE: StringName = &"no_pact_choice"
 const WHY_SCREEN: StringName = &"wrong_screen"
 const FLOW_CELLAR: StringName = &"cellar"
-## Krag III+ (drafting_no_pause): Stol kreslarski bez pauzy (C2).
-const SCREEN_DRAFTING_PAUSE_FIELD := "drafting_no_pause"
 ## M12 – menu, zapis zycia (ustawienia_i_zapis.md §4).
 const KIND_MENU: StringName = &"menu"
 const STATE_MENU: StringName = &"menu"
@@ -115,8 +111,6 @@ var pending_unlocks: Array[StringName] = []
 var allow_locked: bool = false
 ## M11: > 0 = Krag kolejnych zyc ustalony z gory (runner --circle) – wybor Paktu liczony dla niego.
 var forced_circle: int = 0
-## Ekrany z pauza otwarte przez _open_screen (pop_pause tylko dla nich – Krag III: Stol bez pauzy).
-var _paused_screens: Array[StringName] = []
 ## M12: menu pauzy otwarte (Esc w zyciu; pauza &"menu").
 var menu_open: bool = false
 ## M12: menu glowne (start gry, po MAIN MENU). Ustawia scripts/main/main.gd (enter_main_menu) i akcja main_menu.
@@ -156,7 +150,6 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	var life_seed: int = int(opts["seed"]) if opts.has("seed") else Rng.random_seed()
 	Rng.set_seed(life_seed)
 	Hourglass.reset()
-	_paused_screens = []
 	var circle := int(opts.get("circle", 0))
 	var character := StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	if CharacterSystem.def_of(character) == null and not DB.all(&"characters").is_empty():
@@ -276,7 +269,7 @@ func available_actions() -> Array[Dictionary]:
 		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
 	if alive and Run.envelopes != null and Run.envelopes.busy():
-		# M8: stol Koperty (pauza envelope) – tylko akcje sesji (kamien M8 §7 p. 11).
+		# M8: stol Koperty – tylko akcje sesji (kamien M8 §7 p. 11); od D237 piasek leci w trakcie sesji.
 		_session_actions(out)
 		return out
 	if alive and Run.tribute != null:
@@ -556,8 +549,8 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			out.append(ai)
 
 
-## M5: Stol kreslarski (open_drafting – ekran z pauza; buy_schematic per wezel, takze zamkniete – tooltip/why),
-## oferta demona (open_offer – ekran z pauza; pick_offer per karta, decline_offer, reroll_offer – NOT YET do M9).
+## M5: Stol kreslarski (open_drafting – ekran bez pauzy, D237; buy_schematic per wezel, takze zamkniete – tooltip/why),
+## oferta demona (open_offer – bez pauzy, D237; pick_offer per karta, decline_offer, reroll_offer – NOT YET do M9).
 ## buy_schematic i pick_offer nie wymagaja otwartego ekranu (boty go nie otwieraja).
 func _schematic_actions(out: Array[Dictionary]) -> void:
 	var sch := Run.schematics
@@ -730,9 +723,6 @@ func decide(action: Dictionary) -> Dictionary:
 				else StringName(str(listed["params"]["room"])), "")
 		&"close_screen":
 			var top: StringName = Run.screens.pop_back()
-			if _paused_screens.has(top):
-				_paused_screens.erase(top)
-				Hourglass.pop_pause(top)
 			EventBus.emit(&"screen_closed", {"id": String(top)})
 			result = {"screen": String(top)}
 		&"buy_counter":
@@ -1117,30 +1107,18 @@ func _carry_actions(out: Array[Dictionary]) -> void:
 			WHY_CHOSEN if chosen else &"", "ACTION_CARRY_HELPER"))
 
 
-## Po wyborze/odmowie oferty: zamyka ekran oferty, gdy jest na wierzchu (pop_pause offer).
+## Po wyborze/odmowie oferty: zamyka ekran oferty, gdy jest na wierzchu.
 func _close_offer_screen() -> void:
 	if Run.screen() == SCREEN_OFFER:
 		Run.screens.pop_back()
-		_paused_screens.erase(SCREEN_OFFER)
-		Hourglass.pop_pause(SCREEN_OFFER)
 		EventBus.emit(&"screen_closed", {"id": String(SCREEN_OFFER)})
 
 
-## Otwiera ekran zycia (stos Run.screens): pauza tylko dla PAUSING_SCREENS (build, counter) -> screen_opened.
+## Otwiera ekran zycia (stos Run.screens) bez pauzy (D237) -> screen_opened.
 func _open_screen(id: StringName, focus: String) -> Dictionary:
 	Run.screens.append(id)
-	if screen_pauses(id):
-		_paused_screens.append(id)
-		Hourglass.push_pause(id)
 	EventBus.emit(&"screen_opened", {"id": String(id), "machine": focus})
 	return {"screen": String(id)}
-
-
-## Czy ekran pauzuje: PAUSING_SCREENS, poza Stolem na Kregu z drafting_no_pause (Krag III+ – C2, L5).
-func screen_pauses(id: StringName) -> bool:
-	if not PAUSING_SCREENS.has(id):
-		return false
-	return not (id == SCREEN_DRAFTING and bool(Run.circle_def().get(SCREEN_DRAFTING_PAUSE_FIELD, false)))
 
 
 ## M9: nakladka Lat – wybor Kajdan (pick_shackle per karta; seal_pick per karta, gdy Pieczec na etapie z 2 Kajdanami),
@@ -1187,7 +1165,7 @@ func _m9_actions(out: Array[Dictionary]) -> void:
 	out.append(a)
 
 
-## M10: drzewko Maszyny – open_upgrade_tree (ekran z pauza upgrade_tree; close_screen wspolne) i buy_upgrade per
+## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
 ## wezel w stanie available (enabled) albo poor (why no_sand); zainstalowane i zablokowane nie sa na liscie.
 ## Zakup nie wymaga otwartego ekranu (boty kupuja bez ekranu – kamien §7 p. 6).
 func _upgrade_actions(out: Array[Dictionary]) -> void:
@@ -1291,11 +1269,6 @@ func _place_victim(victim_id: int, machine_id: int) -> Dictionary:
 ## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno) – GameMenu.save_block().
 func run_save_block() -> StringName:
 	return GameMenu.save_block()
-
-
-## Ekrany z pauza otwarte przez _open_screen (zapis zycia).
-func paused_screens() -> Array:
-	return _paused_screens.map(func(x: StringName) -> String: return String(x))
 
 
 ## Menu glowne na starcie gry (scripts/main/main.gd) – bez zycia.
