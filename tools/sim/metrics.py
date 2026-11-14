@@ -793,6 +793,18 @@ def souls_unspent_share(life_events, life_summary):
     return round(1.0 - sp / s, 3)
 
 
+def blood_end(life_events, life_summary):
+    """Krew niewydana przy śmierci (zarobiona − wydana: Lada + Zaplecze + budowy) – ujście Krwi (feedback 14.11)."""
+    b = _summary_num("blood_total")(life_events, life_summary)
+    return None if b is None else round(b - blood_spent(life_events, life_summary), 1)
+
+
+def blood_end_per_min(life_events, life_summary):
+    e = blood_end(life_events, life_summary)
+    lt = life_time_s(life_events, life_summary)
+    return None if e is None or not lt else round(e / (lt / 60.0), 1)
+
+
 def scrapyard_built_at_s(life_events, life_summary):
     """Sekunda życia, gdy stanęło Złomowisko (summary; −1 / brak = nie zbudowane → None)."""
     v = life_summary.get("scrapyard_built_at_s")
@@ -2244,7 +2256,7 @@ def blessings_by_id(life_events, life_summary):
 _YEARS_GROUPS = (
     ("time", lambda s: s == "time"),
     ("marked", lambda s: s.startswith("marked") or s == "trophy:marked_hourglass"),
-    ("tribute", lambda s: s == "counter:tribute"),
+    ("tribute", lambda s: s in ("tribute", "counter:tribute")),
     ("blood_hour", lambda s: s == "blood_hour"),
     ("cards", lambda s: s.startswith("card:")),
     ("chapel", lambda s: s == "chapel"),
@@ -2489,8 +2501,92 @@ def bloody_hour_n(life_events, life_summary):
 
 
 def tribute_n(life_events, life_summary):
-    """Daniny (`years_changed.source == counter:tribute`)."""
-    return _count(life_events, "years_changed", lambda p: str(p.get("source", "")) == "counter:tribute")
+    """Spłacone Daniny (Z24: `tribute_paid`; dawniej `years_changed.source == counter:tribute`)."""
+    n = _count(life_events, "tribute_paid")
+    return n if n else _count(life_events, "years_changed", lambda p: str(p.get("source", "")) == "counter:tribute")
+
+
+# ---------------------------------------------------------------- Z24: Danina (mechaniki/17 §7)
+def tribute_demanded_n(life_events, life_summary):
+    return _count(life_events, "tribute_demanded")
+
+
+def tribute_missed_n(life_events, life_summary):
+    return _count(life_events, "tribute_missed")
+
+
+def tribute_paid_share(life_events, life_summary):
+    """`tribute_paid` / `tribute_demanded` (alarm < 0,5). None – żadnego żądania."""
+    d = _count(life_events, "tribute_demanded")
+    return round(_count(life_events, "tribute_paid") / d, 3) if d else None
+
+
+def tribute_quote_vs_income(life_events, life_summary):
+    """Mediana `tribute_demanded.blood` / (`income_per_s` × 60) – kwota jako część dochodu na minutę (alarm > 0,6).
+    Pomija żądania przy zerowym dochodzie."""
+    xs = sorted(float(p.get("blood", 0)) / (float(p["income_per_s"]) * 60.0)
+                for p in _evs(life_events, "tribute_demanded") if float(p.get("income_per_s", 0) or 0) > 0)
+    return round(xs[len(xs) // 2], 3) if xs else None
+
+
+def tribute_min_quote_share(life_events, life_summary):
+    """Udział żądań z kwotą na minimum (`blood` = tribute.min_blood) – Danina „próg” zamiast % dochodu."""
+    evs = _evs(life_events, "tribute_demanded")
+    if not evs:
+        return None
+    mn = min(float(p.get("blood", 0)) for p in evs)
+    return round(sum(1 for p in evs if float(p.get("blood", 0)) <= 25) / len(evs), 3)
+
+
+def tribute_blood_currency_share(life_events, life_summary):
+    """Udział spłat Krwią (F8 – alarm, gdy jedna waluta > 0,8)."""
+    evs = _evs(life_events, "tribute_paid")
+    return round(sum(1 for p in evs if p.get("currency") == "blood") / len(evs), 3) if evs else None
+
+
+def tribute_paid_eq_blood(life_events, life_summary):
+    """Σ zapłaconej Daniny w ekw. Krwi (Dusze / 0,6)."""
+    t = 0.0
+    for p in _evs(life_events, "tribute_paid"):
+        a = float(p.get("amount", 0) or 0)
+        t += a if p.get("currency") == "blood" else a / 0.6
+    return round(t, 1)
+
+
+def tribute_income_share(life_events, life_summary):
+    """Zapłacona Danina (ekw. Krwi) / dochód życia (Krew + Dusze/0,6) – ile dochodu zjada Danina."""
+    b, s = _summary_num("blood_total")(life_events, life_summary), _summary_num("souls_total")(life_events, life_summary)
+    if b is None or s is None or b + s / 0.6 <= 0:
+        return None
+    return round(tribute_paid_eq_blood(life_events, life_summary) / (b + s / 0.6), 3)
+
+
+def tribute_sand_lost_s(life_events, life_summary):
+    return round(sum(float(p.get("sand_lost", 0) or 0) for p in _evs(life_events, "tribute_missed")), 1)
+
+
+def tribute_sand_lost_share(life_events, life_summary):
+    """Piasek zabrany za brak spłaty / długość życia (alarm > 0,1)."""
+    lt = life_time_s(life_events, life_summary)
+    return round(tribute_sand_lost_s(life_events, life_summary) / lt, 3) if lt else None
+
+
+def tribute_years(life_events, life_summary):
+    return round(sum(float(p.get("delta", 0) or 0) for p in _evs(life_events, "years_changed")
+                     if p.get("source") == "tribute" and float(p.get("delta", 0) or 0) > 0), 1)
+
+
+def tribute_years_share(life_events, life_summary):
+    """Lata z Daniny / wszystkie zdobyte Lata (D227: Danina = główne źródło)."""
+    g = years_gained(life_events, life_summary)
+    return round(tribute_years(life_events, life_summary) / g, 3) if g else None
+
+
+def tribute_first_demand_s(life_events, life_summary):
+    for ev in life_events:
+        if ev.get("e") == "tribute_demanded":
+            return round(float(ev.get("t", 0)) * _tick_s(life_events), 1)
+    return None
 
 
 def final_shackle_dist(life_events, life_summary):
@@ -2989,6 +3085,8 @@ LIFE_METRICS = {
     "blood_spent": blood_spent,
     "blood_time_share": blood_time_share,
     "blood_unspent_share": blood_unspent_share,
+    "blood_end": blood_end,
+    "blood_end_per_min": blood_end_per_min,
     "souls_unspent_share": souls_unspent_share,
     "scrapyard_built_at_s": scrapyard_built_at_s,
     "scrap_produced": scrap_produced,
@@ -3258,6 +3356,19 @@ LIFE_METRICS = {
     "blood_hours": bloody_hour_n,
     "tribute_n": tribute_n,
     "tribute_total": tribute_n,
+    "tribute_demanded_n": tribute_demanded_n,
+    "tribute_missed_n": tribute_missed_n,
+    "tribute_paid_share": tribute_paid_share,
+    "tribute_quote_vs_income": tribute_quote_vs_income,
+    "tribute_min_quote_share": tribute_min_quote_share,
+    "tribute_blood_currency_share": tribute_blood_currency_share,
+    "tribute_paid_eq_blood": tribute_paid_eq_blood,
+    "tribute_income_share": tribute_income_share,
+    "tribute_sand_lost_s": tribute_sand_lost_s,
+    "tribute_sand_lost_share": tribute_sand_lost_share,
+    "tribute_years": tribute_years,
+    "tribute_years_share": tribute_years_share,
+    "tribute_first_demand_s": tribute_first_demand_s,
     "final_shackle_dist": final_shackle_dist,
     "scene_top_tag": scene_top_tag,
     "profile_shares": _summary_dict("profile_shares"),

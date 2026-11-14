@@ -1,0 +1,21 @@
+# Weryfikacja propozycji: podłoga tempa piasku 0,5 → 0,7 (stats.json sand_rate_mult.min) przy capie zabójstw 30 s/min.
+# Emulacja podłogi = hourglass.rate (bot nie kupuje Upustu) – najgorszy przypadek, ten sam zestaw seedów co zfb_nieskonczone.
+nazwa: zfb-nieskonczone-weryf
+hipoteza: "Przy podłodze 0,7 i capie 30 życie nie wychodzi poza 2× mediany bazy, saldo netto ≤ −0,15 s/s"
+kryterium: "max(life_length_s) ≤ 1000 s; sand_net_rate_180s_active (max) ≤ −0,15"
+typ: ab
+warianty:
+  - {_etykieta: rate07-cap30, hourglass.rate: 0.7, hourglass.kill_bonus_cap_s_per_min: 30}
+  - {_etykieta: rate06-cap30, hourglass.rate: 0.6, hourglass.kill_bonus_cap_s_per_min: 30}
+postacie: [condemned]
+boty: [krwawy, automation, pol-na-pol, chciwy]
+meta: { profil: [konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, sand_net_rate_180s_active, kill_bonus_s, kill_bonus_capped, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

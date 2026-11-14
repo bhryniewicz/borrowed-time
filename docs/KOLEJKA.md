@@ -284,6 +284,18 @@ Po co: wszystkie liczby ROBOCZE; Analityk strojenie po wdrożeniu Q-290.
 Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
 Blokuje: nie (po Q-290).
 
+### Q-294 · od: analityk (pomiar serii feedback 14.11) → do: mechanik · 2026-11-14
+Potrzeba: boty strategii (`scripts/sim/bot_base.gd` `economy()`, `bot_strategy.gd`) kupują nowe pozycje Lady: `floor_slot` (+1 SLOT), `bloodletting` (Upust Krwi), `press` (Prasa), `temper` (Hartowanie, per Maszyna). Klucze `sim/boty/<profil>.json → economy`: `floor_slot: bool|max`, `bloodletting: bool|max`, `press_when_blood_over: n`, `temper: bool`; domyślnie wyłączone (punkty odniesienia bez zmian). Bot musi też zajmować dodatkowe miejsca (dziś buduje 1–3 Maszyn przy 4 miejscach, więc +1 SLOT nic nie zmienia – sweep `floor.slots_start` 4/5/6/8 dał identyczne życia co do sekundy).
+Po co: Q-293 pkt 2, 3, 6: „czy Krew ma ujście”, „nieskończone życie przez Upust”, „kurs Prasy”, „TEMPER + Upust” – bez zakupu przez bota to `nie do zmierzenia` (zmierzone tylko: Krew niewydana przy śmierci rośnie ×1,4 – 430 / 1775 / 4905 Krwi na koncie nowym / średnim / późnym).
+Kontrakt: tylko akcje z `available_actions()` (`buy_counter {item: …}`); wynik `sim/wyniki/2026-11-14-feedback/`.
+Blokuje: pomiary Q-293 pkt 2, 3, 6.
+
+### Q-295 · od: analityk (pomiar serii feedback 14.11) → do: mechanik · 2026-11-14
+Potrzeba: (a) metryki/zdarzenia dla `+1 SLOT` i Upustu w dzienniku – `counter_bought {item}` wystarcza, ale `floor_slot_added`, `machine_tempered` i `trial_death_souls` nie mają metryk w `tools/sim/metrics.py` (dopiszę po Q-294); (b) numer Q-290 wystąpił dwa razy (kustosz: perki specjalne; analityk: rezerwa bota na Daninę, niezacommitowane na main) – jedno przenumerować; (c) boty `balanced`/`novice` płacą Daninę w 0–25% na koncie późnym (kwota 30 s dochodu rośnie z Krwią ×1,4, a `can_blood`/`can_souls` fałsz przy żądaniu) – polityka „rezerwa na Daninę” (opis w Q-290 analityka) jest teraz bardziej potrzebna, bo zapowiedź 30 s nic nie zmienia dla bota.
+Po co: Q-285, Q-293 pkt 9.
+Kontrakt: jak Q-294.
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

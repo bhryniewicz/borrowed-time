@@ -1,0 +1,23 @@
+# Seria „feedback 14.11” (D240–D246, Q-293): regresja botów + saldo Krwi + Kajdany 6 etapów + Danina 30 s.
+# Ten sam scenariusz na starym kodzie (617d25f) i nowym (ee0937c) – A/B kodu.
+nazwa: zfb-zycie
+hipoteza: "Boty nie utykają (0 odrzuconych akcji); życie nie krótsze niż przed zmianami > 15%; pierwsze Kajdany (20% Progu) przychodzą w życiu, nie po 25 min"
+kryterium: "actions_rejected = 0; life_length_s nowy/stary 0,85–1,3; stage_first_s['1'] w życiu na koncie średnim i późnym"
+typ: macierz
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, chciwy, proba, hazardzista, automation, ostrozny, nowicjusz]
+meta: { profil: [nowe, konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, scars_per_life, years_gained, years_at_death, stage_reached, stage_first_s, scene_reached, won,
+          blood_per_min, souls_per_min, blood_total, souls_total, blood_end, blood_end_per_min, blood_unspent_share,
+          blood_spent, machines_built, tier2_built, tier3_built, helpers_max, helpers_count_avg, upgrade_sand_spent_s,
+          sand_added_by_source, sand_removed_by_source, sand_net_rate_180s_active, kill_bonus_s,
+          tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_first_demand_s, tribute_years,
+          shackles_picked_n, actions_rejected, events_total]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]
