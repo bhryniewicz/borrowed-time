@@ -214,35 +214,35 @@
     "workshop_schematic_sand_mult": 0.85,
     "key_slot_max_spots": 15,
     "sacrifice": {
-      "_note": "D249 (autor 14.11.2026) · Lombard Ciała (pawnshop, kind start – otwarta od startu, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s|value|count=…, Q-090). Każda sztuka raz na życie, kary sumują się (źródło sacrifice:<part>:<n>). ROBOCZE: palec ×4 +30 s, piasek budowy ×1.1 każdy (op layer – mnożąco z Warsztatem i między sobą); ucho ×2 +45 s, okno Passy −20% każde; oko ×2 +60 s, Okup −25% każde; dłoń ×2 +90 s, tempo pomocników (helper_machine_speed_mult) −15% każda; noga ×2 +120 s, czas cyklu Maszyn (machine_cycle_mult) +10% każda; głowa ×1 +600 s (zamyka resztę do końca życia; jako ostatnia = śmierć body_gone, bez piasku). Pierwsza część w życiu: piasek × stat sacrifice_first_sand_mult (Chapel Key +50% – Projektant).",
+      "_note": "D249 (autor 14.11.2026) · Lombard Ciała (pawnshop, kind start – otwarta od startu, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s|value|count=…, Q-090). Każda sztuka raz na życie, kary sumują się (źródło sacrifice:<part>:<n>). ROBOCZE – AUTOR 15.11.2026: każda część JEDNA sztuka (6 razem z Głową), piasek ×0,5: palec +15 s, ucho +22 s, oko +30 s, dłoń +45 s, noga +60 s, głowa +300 s; kary bez zmian. Wcześniej 14.11: palec ×4 +30 s, piasek budowy ×1.1 każdy (op layer – mnożąco z Warsztatem i między sobą); ucho ×2 +45 s, okno Passy −20% każde; oko ×2 +60 s, Okup −25% każde; dłoń ×2 +90 s, tempo pomocników (helper_machine_speed_mult) −15% każda; noga ×2 +120 s, czas cyklu Maszyn (machine_cycle_mult) +10% każda; głowa ×1 +600 s (zamyka resztę do końca życia; jako ostatnia = śmierć body_gone, bez piasku). Pierwsza część w życiu: piasek × stat sacrifice_first_sand_mult (Chapel Key +50% – Projektant).",
       "finger": {
-        "count": 4,
-        "sand_s": 30,
+        "count": 1,
+        "sand_s": 15,
         "value": 1.1
       },
       "ear": {
-        "count": 2,
-        "sand_s": 45,
+        "count": 1,
+        "sand_s": 22,
         "value": 0.8
       },
       "eye": {
-        "count": 2,
-        "sand_s": 60,
+        "count": 1,
+        "sand_s": 30,
         "value": 0.75
       },
       "hand": {
-        "count": 2,
-        "sand_s": 90,
+        "count": 1,
+        "sand_s": 45,
         "value": 0.85
       },
       "leg": {
-        "count": 2,
-        "sand_s": 120,
+        "count": 1,
+        "sand_s": 60,
         "value": 1.1
       },
       "head": {
         "count": 1,
-        "sand_s": 600
+        "sand_s": 300
       }
     }
   },

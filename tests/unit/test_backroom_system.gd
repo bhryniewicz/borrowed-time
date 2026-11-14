@@ -32,6 +32,19 @@ func _b(path: String) -> float:
 	return float(DB.balance.get_value(path, 0.0))
 
 
+## Piasek / liczba sztuk / kara części z balance.json (D249 – liczby robocze).
+func _sand(part: String) -> float:
+	return _b("backroom.sacrifice.%s.sand_s" % part)
+
+
+func _cnt(part: String) -> int:
+	return int(_b("backroom.sacrifice.%s.count" % part))
+
+
+func _val(part: String) -> float:
+	return _b("backroom.sacrifice.%s.value" % part)
+
+
 func _start_with(perks: Array) -> void:
 	Meta.perks_owned.assign(perks)
 	GameAPI.start_life({"seed": 42})
@@ -214,30 +227,40 @@ func test_workshop_stacks_with_finger() -> void:
 
 
 func test_part_counts_and_actions() -> void:
-	var expect := {"finger": 4, "ear": 2, "eye": 2, "hand": 2, "leg": 2, "head": 1}
-	for part: String in expect:
-		assert_eq(BackroomSystem.part_count(StringName(part)), int(expect[part]), part)
+	DB.balance.override("backroom.sacrifice.finger.count", 3)
+	for part: String in ["finger", "ear", "eye", "hand", "leg", "head"]:
+		assert_eq(BackroomSystem.part_count(StringName(part)), _cnt(part), part)
 		var a := _sac_action(part)
 		assert_true(bool(a["enabled"]), "%s od startu" % part)
-		assert_eq(int(a["preview"]["left"]), int(expect[part]))
-	for i in 4:
+		assert_eq(int(a["preview"]["left"]), _cnt(part))
+	for i in 3:
 		assert_true(bool(_give("finger")["ok"]), "palec %d" % (i + 1))
 	assert_true(_sac_action("finger").is_empty(), "brak sztuk – akcja znika")
 	var r := _give("finger")
 	assert_false(bool(r["ok"]))
 	assert_eq(Run.backroom.can_sacrifice(&"finger")["why"], BackroomSystem.WHY_ALREADY)
 	var row := _row("finger")
-	assert_eq([int(row["count"]), int(row["given"]), int(row["left"]), str(row["locked_why"])], [4, 4, 0, "already"])
+	assert_eq([int(row["count"]), int(row["given"]), int(row["left"]), str(row["locked_why"])], [3, 3, 0, "already"])
 	assert_true(bool(_give("ear")["ok"]))
-	assert_eq(int(_sac_action("ear")["preview"]["left"]), 1, "dowolna kolejność, ucho zostaje")
+	assert_eq(int(_row("ear")["left"]), _cnt("ear") - 1, "dowolna kolejność")
+
+
+func test_default_one_piece_each_d249() -> void:
+	# Autor 15.11.2026: każda część jednorazowa – 6 sztuk razem (z Głową).
+	var total := 0
+	for sp: Variant in DB.sacrifices:
+		total += BackroomSystem.part_count(StringName(str((sp as Dictionary)["part"])))
+	assert_eq(total, 6)
 
 
 func test_sacrifice_effects() -> void:
 	rec = Recorder.new(["body_part_sacrificed", "sand_added", "years_changed"])
 	var expect := {
-		"finger": ["build_sand_mult", 1.0, 1.1, 30.0], "ear": ["streak_window_s", 8.0, 6.4, 45.0],
-		"eye": ["souls_to_sand_mult", 1.0, 0.75, 60.0], "hand": ["helper_machine_speed_mult", 1.0, 0.85, 90.0],
-		"leg": ["machine_cycle_mult", 1.0, 1.1, 120.0],
+		"finger": ["build_sand_mult", 1.0, _val("finger"), _sand("finger")],
+		"ear": ["streak_window_s", 8.0, 8.0 * _val("ear"), _sand("ear")],
+		"eye": ["souls_to_sand_mult", 1.0, _val("eye"), _sand("eye")],
+		"hand": ["helper_machine_speed_mult", 1.0, _val("hand"), _sand("hand")],
+		"leg": ["machine_cycle_mult", 1.0, _val("leg"), _sand("leg")],
 	}
 	var first := true
 	for part: String in expect:
@@ -252,7 +275,7 @@ func test_sacrifice_effects() -> void:
 		assert_almost_eq(float(p["after"]), float(e[2]), 0.0001)
 		assert_eq([int(p["index"]), bool(p["head"]), bool(p["fatal"]), bool(p["first"])], [1, false, false, first])
 		first = false
-	assert_almost_eq(Run.streak.window_ticks() * DB.balance.tick_seconds, 6.4, 0.001, "Ucho: Passa −20%")
+	assert_almost_eq(Run.streak.window_ticks() * DB.balance.tick_seconds, 8.0 * _val("ear"), 0.001, "Ucho: Passa")
 	var bad: Array = Run.effects.active_chips().filter(func(c: Dictionary) -> bool: return c["kind"] == "bad")
 	assert_eq(bad.size(), 5, "5 plakietek kar w HUD")
 	assert_eq(str(rec.call(&"of", "sand_added")[0]["source"]), "sacrifice", "nie zabójstwo – poza limitem C3")
@@ -260,14 +283,13 @@ func test_sacrifice_effects() -> void:
 
 
 func test_penalties_stack_per_piece() -> void:
+	DB.balance.override("backroom.sacrifice.finger.count", 4)
+	DB.balance.override("backroom.sacrifice.ear.count", 2)
 	_give_all_but_head()
-	assert_almost_eq(Run.effects.stat(&"build_sand_mult"), pow(1.1, 4), 0.0001, "4 palce – mnożąco (layer)")
-	assert_almost_eq(Run.effects.stat(&"streak_window_s"), 8.0 * 0.6, 0.0001, "2 uszy −40%")
-	assert_almost_eq(Run.effects.stat(&"souls_to_sand_mult"), 0.5, 0.0001, "2 oczy")
-	assert_almost_eq(Run.effects.stat(&"helper_machine_speed_mult"), 0.7, 0.0001, "2 dłonie")
-	assert_almost_eq(Run.effects.stat(&"machine_cycle_mult"), 1.2, 0.0001, "2 nogi")
+	assert_almost_eq(Run.effects.stat(&"build_sand_mult"), pow(_val("finger"), 4), 0.0001, "4 palce – mnożąco (layer)")
+	assert_almost_eq(Run.effects.stat(&"streak_window_s"), 8.0 * (1.0 - 2.0 * (1.0 - _val("ear"))), 0.0001, "2 uszy – addytywnie (mult)")
 	assert_eq(Run.effects.remove_source(&"sacrifice:finger:2"), 1, "osobne źródło na sztukę")
-	assert_eq(Run.backroom.sacrificed.size(), 12)
+	assert_eq(Run.backroom.sacrificed.size(), 4 + 2 + 3)
 
 
 func test_eye_weakens_ransom() -> void:
@@ -279,14 +301,14 @@ func test_eye_weakens_ransom() -> void:
 
 func test_first_sale_bonus_stat() -> void:
 	Run.effects.add_mod(&"sacrifice_first_sand_mult", &"mult", 1.5, &"perk:test")
-	assert_almost_eq(float(_sac_action("finger")["preview"]["sand_s"]), 45.0, 0.0001, "podgląd +50%")
-	assert_almost_eq(float(_row("ear")["sand_s"]), 67.5, 0.0001, "snapshot +50%")
+	assert_almost_eq(float(_sac_action("finger")["preview"]["sand_s"]), _sand("finger") * 1.5, 0.0001, "podgląd +50%")
+	assert_almost_eq(float(_row("ear")["sand_s"]), _sand("ear") * 1.5, 0.0001, "snapshot +50%")
 	var s0 := Run.sand_ticks
 	_give("finger")
-	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(45.0), "pierwsza część ×1.5")
+	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_sand("finger") * 1.5), "pierwsza część ×1.5")
 	s0 = Run.sand_ticks
-	_give("finger")
-	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(30.0), "druga już bez premii")
+	_give("ear")
+	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_sand("ear")), "druga już bez premii")
 
 
 func test_head_early_locks_rest() -> void:
@@ -295,7 +317,7 @@ func test_head_early_locks_rest() -> void:
 	var s0 := Run.sand_ticks
 	assert_true(bool(_give("head")["ok"]))
 	assert_true(Run.is_alive, "głowa nie ostatnia – postać żyje")
-	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(600.0), "+10:00")
+	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(_sand("head")), "Głowa")
 	assert_true(Run.backroom.head_given)
 	assert_eq(Run.backroom.can_sacrifice(&"ear")["why"], BackroomSystem.WHY_HEAD_GONE)
 	assert_eq(_sac_action("ear")["why_disabled"], BackroomSystem.WHY_HEAD_GONE)
@@ -312,7 +334,7 @@ func test_head_only_flag() -> void:
 	_give_all_but_head()
 	assert_true(Run.backroom.head_only)
 	assert_eq(rec.call(&"count", "head_only_reached"), 1)
-	assert_eq(int(rec.call(&"of", "head_only_reached")[0]["parts_given"]), 12)
+	assert_eq(int(rec.call(&"of", "head_only_reached")[0]["parts_given"]), 5, "D249: 5 części poza Głową")
 	assert_eq(int(Meta.totals["head_only"]), 1, "trwały znacznik w Meta")
 	assert_true(bool(Run.backroom.to_json()["head_only"]))
 	assert_true(bool(_sac_action("head")["preview"]["fatal"]), "podgląd: głowa = śmierć")
@@ -351,13 +373,13 @@ func test_sacrifice_override_in_memory() -> void:
 	# Q-090: liczby Rzezni z balance.json (backroom.sacrifice.<part>) – nadpisanie w pamieci rusza piasek, kare i sztuki.
 	DB.balance.override("backroom.sacrifice.eye.sand_s", 100)
 	DB.balance.override("backroom.sacrifice.eye.value", 0.25)
-	DB.balance.override("backroom.sacrifice.eye.count", 1)
+	DB.balance.override("backroom.sacrifice.eye.count", 2)
 	assert_almost_eq(float(_sac_action("eye")["preview"]["sand_s"]), 100.0, 0.0001, "podgląd akcji z nadpisania")
 	var s0 := Run.sand_ticks
 	assert_true(bool(_give("eye")["ok"]))
 	assert_eq(Run.sand_ticks - s0, DB.balance.s_to_ticks(100.0))
 	assert_almost_eq(Run.effects.stat(&"souls_to_sand_mult"), 0.25, 0.0001)
-	assert_true(_sac_action("eye").is_empty(), "count 1 z nadpisania")
+	assert_eq(int(_sac_action("eye")["preview"]["left"]), 1, "count 2 z nadpisania")
 
 
 func test_all_open_hides_room_options() -> void:
