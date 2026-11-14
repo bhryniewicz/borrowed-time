@@ -15,7 +15,8 @@ const SCHEMA_VERSION := 6
 ## quick_conversion -> quick_recruit: decyzja autora 2026-11-02 (D32 – bez "Conversion"), Q-074.
 const PERK_ALIASES := {"quick_conversion": "quick_recruit"}
 const DEFAULT_CHARACTER: StringName = &"condemned"
-const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won"]
+## head_only (D247): zycia, w ktorych zostala sama Glowa (Rzeznia; nagroda poza MVP – P29).
+const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won", "head_only"]
 
 var scars: int = 0
 var lives_played: int = 0

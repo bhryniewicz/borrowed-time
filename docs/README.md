@@ -53,7 +53,7 @@ docs/
 │   ├── 00_zasady_projektowania_perkow.md   (rejestr statów, katalog efektów, checklista)
 │   ├── 01_drzewo_blizn.md                  (34 perki na zawsze, za Blizny)
 │   ├── 02_drzewko_maszyny.md               (70 zębatek na to życie, za piasek – zatwierdzone D3, liczby robocze)
-│   └── 03_laski_pakty_i_modyfikatory.md    (Łaski, Pakty, Kajdany, postacie, kary z Kaplicy)
+│   └── 03_laski_pakty_i_modyfikatory.md    (Łaski, Pakty, Kajdany, postacie, kary z Lombardu Ciała)
 ├── grafika/                   ← wyciąg z systemu designu + wszystkie grafiki
 │   ├── README.md
 │   ├── 00_styl_i_zasady.md

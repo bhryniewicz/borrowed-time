@@ -19,6 +19,9 @@ var allow_screens: bool = false
 ## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
 ## skip/reset_tutorial). Domyslnie bot ich nie widzi – symulacja nie wchodzi do menu (test zapisu wola je wprost).
 var allow_menu: bool = false
+## D247: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
+## (zamyka reszte czesci albo – jako ostatnia – konczy zycie body_gone); strategia, ktora tego chce, ustawia true.
+var allow_head: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
 var perk_priority: Array = []
@@ -41,11 +44,11 @@ const DEFAULT_ECONOMY := {
 	"bloody": {
 		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2, "frenzy_min_blood": 150,
 		"crystals": ["quartz"], "crystals_for_slots": true, "insert": ["quartz", "garnet", "onyx", "opal"],
-		"keys": ["workshop", "slot", "chapel"],
+		"keys": ["workshop", "slot"],
 	},
 	"soulful": {
 		"scrapyard": true, "ransom": true, "grace_min_souls": 120, "crystals": ["garnet"], "crystals_for_slots": true,
-		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot", "chapel"],
+		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot"],
 	},
 }
 
@@ -207,7 +210,8 @@ func step() -> void:
 func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
-			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU))
+			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
+			and (allow_head or a["id"] != &"sacrifice" or not bool((a.get("preview", {}) as Dictionary).get("head", false))))
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa (API.md §2).

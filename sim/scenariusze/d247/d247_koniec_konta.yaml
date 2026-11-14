@@ -1,0 +1,19 @@
+# D247 · cały Lombard (12 części, +750 s) jako „ostatnia szansa” (piasek < 60 s) na koncie nowym / średnim / późnym; Głowa osobno (d247_glowa).
+nazwa: d247-koniec-konta
+hipoteza: "Cały Lombard na końcu życia daje ≤ 1,8× życia na koncie nowym (kluczowym dla D7: życie 1 = 3–4 min) i późnym"
+kryterium: "life_length_s(wszystkie-koniec)/life_length_s(nie) ≤ 1,8 na każdym koncie (D7 skok mocy)"
+typ: ab
+warianty:
+  - {_etykieta: nie}
+  - {_etykieta: wszystkie-koniec, bot.economy_patch: {sacrifice: [leg, hand, eye, ear, finger], sacrifice_below_sand_s: 60}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [nowe, konto-pozne] }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, scars_per_life, years_at_death, machines_built, sacrifices_used, sacrifice_sand_s, sacrifice_first_at_s, tribute_demanded_n, tribute_missed_n, tribute_sand_lost_s, actions_rejected]
+wiersze: [life_length_s, scars_per_life, years_at_death, sacrifice_first_at_s]
+cele: [life_length_s]

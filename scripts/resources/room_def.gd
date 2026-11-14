@@ -4,8 +4,8 @@
 class_name RoomDef
 extends Resource
 
-## start – otwarte od startu (Chor, Alembik, Hakownia, Piec); build – BUILD za waluty (Zlomowisko);
-## key – za kluczem albo perkiem (Warsztat, Kaplica).
+## start – otwarte od startu (Chor, Alembik, Hakownia, Piec, Rzeznia – D247); build – BUILD za waluty (Zlomowisko);
+## key – za kluczem albo perkiem (Warsztat).
 const KINDS: Array[StringName] = [&"start", &"build", &"key"]
 
 @export var id: StringName = &""
@@ -27,7 +27,7 @@ const KINDS: Array[StringName] = [&"start", &"build", &"key"]
 @export var art_idle: StringName = &""
 @export var art_locked: StringName = &""
 @export var art_work: StringName = &""
-## Ekran pomieszczenia (open_room) i kamien, od ktorego dziala (M4: chapel, scrapyard; M6/M7: stub NOT YET).
+## Ekran pomieszczenia (open_room) i kamien, od ktorego dziala (M4: pawnshop, scrapyard; M6/M7: stub NOT YET).
 ## Pusty screen_id = bez ekranu (Warsztat – tylko plakietka, D14b).
 @export var screen_id: StringName = &""
 @export var screen_milestone: String = "M4"

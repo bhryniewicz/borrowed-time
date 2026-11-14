@@ -139,7 +139,7 @@ Dla kompletu: nic z Koperty nie trwa do końca życia; przekleństwo nie zabija 
 
 ---
 
-## 7. Modyfikatory postaci (H2) i kary z Kaplicy (Z5)
+## 7. Modyfikatory postaci (H2) i kary z Lombardu Ciała (D247, dawniej Kaplica Z5)
 
 ### 7.1 Postacie – `CharacterDef.boon[]` / `bane[]` (po 1 efekcie, źródło `character:<id>`), całe życie od startu, nie stackują (jedna postać)
 
@@ -155,7 +155,10 @@ Pełny opis (teksty, motto, odblokowanie, uzasadnienie H4, ikony): `postacie.md`
 
 Uwaga do Zegarmistrza (D22): Maszyny serii B są samoczynne, ale musi przy nich stać osoba (gracz albo pomocnik) – stąd plus „startuje z Katem”. Kat obsługuje Wyrok/Próbę, więc Maszyna startowa = Skrzynia Kluczy, nie Szklana Ścieżka – potwierdzone przez autora (D22b: Skrzynia Kluczy + Kat na start). `auto_loot_penalty_pct` / `pull_time_mult` / „Samoczynne” – nieaktualne. Balans H4: ±10% czasu życia względem Skazańca. Perki postaci – odrzucone (B6); modyfikator **nie** zmienia zasad Kopert ani drzewek.
 
-### 7.2 Kary z Kaplicy (Pokój Ofiary) – raz na życie każda, do końca życia, nie stackują
+### 7.2 Kary z Lombardu Ciała (dawniej Kaplica) – każda część raz na życie, kary do końca życia
+
+> **D247 (14.11.2026):** Kaplica zastąpiona **Lombardem Ciała** (`pawnshop`, od startu, bez Klucza). Zestaw: Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1; bez Lat za części. Poniższe liczby i kary to stan M4 – aktualne w `DECYZJE.md` D247 i `data/sacrifices.json`.
+Poniższa tabela = stan M4 (4 części). Dodane w D247: Ucho ×2, Oko ×2, Dłoń ×2 (pomocnicy −15%), Noga ×2 (Maszyny −10%), Głowa ×1; kara Palca składana op `layer` (4 palce ≈ +46%, mnoży się z Warsztatem; ROBOCZE).
 
 Dane: `data/sacrifices.json` (M4, wartości ROBOCZE), teksty `SACRIFICE_<PART>_NAME/PENALTY`.
 
@@ -166,7 +169,7 @@ Dane: `data/sacrifices.json` (M4, wartości ROBOCZE), teksty `SACRIFICE_<PART>_N
 | Oko | EYE | +1:03 | Dusze dają mniej piasku ×0,5 `# ROBOCZE` – w M4 Okup −2,5% na stopień zamiast −5% (także kupiony wcześniej) | `souls_to_sand_mult` ×0.5 | żeton „RANSOM −5% → −2.5%” |
 | Dłoń | HAND | +1:30 | Jedno miejsce pomocnika mniej (pomocnik z zajętego miejsca odchodzi – gracz wybiera który; czytelnik M6) | `helper_slots_start` add −1 | żeton „HELPER SLOTS −1” |
 
-Krew ograniczona: ikony z opatrunkiem (`_reduced`). Chapel Key (Drzewo Blizn) otwiera Kaplicę od startu; bez niego klucz z karty `KEY`. Lata z Kaplicy (Lata 3.6, 2–3 za część) – **nie w MVP** jako osobna opcja; piasek wg tabeli.
+Krew ograniczona: ikony z opatrunkiem (`_reduced`). Lombard Ciała jest otwarty od startu (D247); Chapel Key = Lombardowy Kwit (pierwsza część +50% piasku). Lat za części nie ma (D247 zastępuje D121).
 
 ---
 
@@ -179,7 +182,7 @@ Krew ograniczona: ikony z opatrunkiem (`_reduced`). Chapel Key (Drzewo Blizn) ot
 | `pact` (karta) | `alarm` w fazie kary, `bone` w fazie zysku | ikona + licznik (`−2:30 IN 2:59`, `3×`, `0:45`) | pierwszy w rzędzie (najpilniejszy) | końca kary |
 | `curse` (Przekleństwo na czas) | `alarm` | ikona + licznik | pierwszy w rzędzie | końca licznika |
 | `shackle` (Kajdany) | `blood`; Ostatnie `alarm` większe | ikona | **osobny rząd** pod `LATA` | końca życia / Zerwania |
-| `sacrifice` (Kaplica) | `scab` | mini-ikona części | obok Kajdan | końca życia |
+| `sacrifice` (Lombard Ciała) | `scab` | mini-ikona części | obok Kajdan | końca życia |
 | `pact_tree` (aktywny Pakt Blizn od Kręgu V) | `alarm` cienka | ikona Paktu | początek rzędu Kajdan | zawsze |
 | Haki, Okup, Chór, postęp życia, drzewko Maszyny | brak żetonu | widoczne w tooltipie tempa / kafli walut (`+10% HOOKS`, `−10% RANSOM`, `×1.25 · 10:00`) | prawy panel | – |
 

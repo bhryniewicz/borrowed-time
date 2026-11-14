@@ -28,6 +28,8 @@ const KEY_DEMAND := "DEMON_TRIBUTE_DEMAND"
 const KEY_PAID := "DEMON_TRIBUTE_PAID"
 const KEY_MISSED := "DEMON_TRIBUTE_MISSED"
 const SAVE_SKIP: Array[StringName] = [&"demon"]
+## Seria braków, od której działa miss_streak_mult („druga z rzędu”, D246) – reguła, nie liczba balansu.
+const STREAK_FROM: int = 2
 
 var demon: DemonSystem
 var state: StringName = &"idle"
@@ -235,7 +237,7 @@ func miss_penalty_s(streak: int = miss_streak) -> float:
 	var b := DB.balance
 	var s := float(b.get_value("tribute.miss_base_s", 0.0)) + float(b.get_value("tribute.miss_step_s", 0.0)) \
 		* maxi(0, demanded - 1)
-	if streak >= 2:
+	if streak >= STREAK_FROM:
 		s *= float(b.get_value("tribute.miss_streak_mult", 1.0))
 	return minf(s, float(b.get_value("tribute.miss_max_s", s)))
 

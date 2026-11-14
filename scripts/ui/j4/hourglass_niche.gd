@@ -82,8 +82,9 @@ func _tip() -> String:
 	lines.append(tr("UI_YEARS_FMT").format({"n": int(float(snap.get("years", 0.0)))}))
 	if Hourglass.is_paused():
 		lines.append(tr("HUD_SAND_PAUSED"))
-	for c: Dictionary in snap.get("chips", []):
-		var t := tr(str(c.get("label_key", ""))).format(c.get("args", {}))
+	for c: Dictionary in EffectChips.group_penalties(snap.get("chips", [])):
+		var t := EffectChips.penalty_tip(c) if EffectChips.is_penalty(c) else \
+			tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 		var rem := float(c.get("remaining_s", 0.0))
 		lines.append("%s %s" % [t, Hourglass.format_seconds(ceili(rem))] if rem > 0.0 else t)
 	return "\n".join(lines)

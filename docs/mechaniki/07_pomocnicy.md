@@ -33,7 +33,7 @@ Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Recruit −20%; C
 | --- | --- |
 | Start | **2** (`helper_slots` 2) |
 | Third Hand (perk IV) | +1 → 3 |
-| Dłoń (Kaplica) | −1 do końca życia |
+| Dłoń (Lombard Ciała, D247) | miejsc nie zabiera – tempo pracy pomocników −15% za dłoń (`helper_machine_speed_mult`) |
 | Limit dotyczy | wszystkich pomocników niezależnie od źródła |
 | Zwolnienie | klik pomocnika → `DISMISS` (bez zwrotu; ROBOCZE) |
 

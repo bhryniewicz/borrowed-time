@@ -1,7 +1,8 @@
 # EffectChip + PenaltyBadge w prawym panelu pod klepsydrą (M4; system designu: .bt-chip / .bt-chip--bad, kary
-# Kaplicy jako plakietki `scab`). Snapshot `run.chips` (EffectSystem.active_chips): żetony czasowe (Szał – z numerem
-# Maszyny, Łaska) `NAME m:ss`, trwałe dobre (Warsztat `−15% SAND`), trwałe złe = kary części ciała – mała plakietka
-# z ikoną i tooltipem (nazwa kary). Krew ograniczona → ikony `_reduced`. Pusty → ukryty. Nic nie liczy.
+# części ciała jako plakietki `scab`). Snapshot `run.chips` (EffectSystem.active_chips): żetony czasowe (Szał – z
+# numerem Maszyny, Łaska) `NAME m:ss`, trwałe dobre (Warsztat `−15% SAND`), trwałe złe = kary części ciała – mała
+# plakietka z ikoną, `×n` i tooltipem (kary zgrupowane po rodzaju części – D247). Krew ograniczona → ikony
+# `_reduced`. Pusty → ukryty. Nic nie liczy.
 class_name EffectChips
 extends PanelContainer
 
@@ -45,8 +46,34 @@ func render(chips: Array) -> void:
 	_sig = sig
 	UiBits.clear(_flow)
 	visible = not chips.is_empty()
+	for c: Dictionary in group_penalties(chips):
+		_flow.add_child(_penalty(c) if is_penalty(c) else _chip(c))
+
+
+## Trwała kara (kind bad, do końca życia) – PenaltyBadge, nie żeton czasowy.
+static func is_penalty(c: Dictionary) -> bool:
+	return bool(c.get("permanent", false)) and str(c.get("kind", "")) == "bad"
+
+
+## D247: kary części ciała – jedna sztuka = jeden żeton w snapshocie; w HUD jeden żeton na rodzaj (`id` żetonu) z
+## licznikiem `n` (pierwsze wystąpienie zostaje na swoim miejscu). Pozostałe żetony bez zmian. Tylko grupuje listę.
+static func group_penalties(chips: Array) -> Array:
+	var out: Array = []
+	var at := {}
 	for c: Dictionary in chips:
-		_flow.add_child(_penalty(c) if bool(c.get("permanent", false)) and str(c.get("kind", "")) == "bad" else _chip(c))
+		var key := str(c.get("id", ""))
+		if is_penalty(c) and key != "":
+			if at.has(key):
+				var g: Dictionary = out[at[key]]
+				g["n"] = int(g["n"]) + 1
+				continue
+			var g2 := c.duplicate()
+			g2["n"] = 1
+			at[key] = out.size()
+			out.append(g2)
+		else:
+			out.append(c)
+	return out
 
 
 func _chip(c: Dictionary) -> Control:
@@ -82,6 +109,18 @@ func _chip(c: Dictionary) -> Control:
 func _penalty(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelPenalty")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	p.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
-	p.tooltip_text = tr(str(c.get("label_key", ""))).format(c.get("args", {}))
+	var row := UiBits.hbox(6)
+	row.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
+	var n := int(c.get("n", 1))
+	if n > 1:
+		row.add_child(UiBits.label("×%d" % n, &"LabelLabel", Pal.BONE))
+	p.add_child(row)
+	p.tooltip_text = penalty_tip(c)
 	return p
+
+
+## Podpowiedź kary: tekst kary (`label_key` + args) i `×n` przy kilku sztukach tej samej części.
+static func penalty_tip(c: Dictionary) -> String:
+	var t := TranslationServer.translate(str(c.get("label_key", ""))).format(c.get("args", {}))
+	var n := int(c.get("n", 1))
+	return "%s ×%d" % [t, n] if n > 1 else t

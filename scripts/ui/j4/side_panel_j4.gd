@@ -28,6 +28,7 @@ extends Control
 
 const W := 356
 const NICHE_AT := Vector2(51, 22)
+const PENALTY_AT := Vector2(278, 26)  # D247: plakietki kar (PenaltyStack) między niszą a prawą krawędzią
 const RES_AT := Vector2(18, 308)
 const GRID_AT := Vector2(18, 416)
 const EDGE := 4  # `ink` przy prawej krawędzi ekranu
@@ -101,6 +102,9 @@ func _ready() -> void:
 	_niche.name = "HourglassNiche"
 	_niche.position = NICHE_AT
 	add_child(_niche)
+	var pen := PenaltyStack.new()  # D247: kary części ciała – kolumna w wolnym polu z prawej strony niszy
+	pen.position = PENALTY_AT
+	add_child(pen)
 	_res = ResourceRowJ4.new()
 	_res.name = "Resources"
 	_res.position = RES_AT

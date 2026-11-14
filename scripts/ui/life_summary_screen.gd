@@ -112,7 +112,8 @@ func _head(page: Control) -> void:
 		kr.add_child(nb)
 	page.add_child(kick)
 	var reason := str(summary.get("reason", "sand_out"))
-	var title_key: String = {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID"}.get(reason, "UI_LIFE_CUT_SHORT")
+	var title_key: String = {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID",
+		"body_gone": "UI_BODY_GONE"}.get(reason, "UI_LIFE_CUT_SHORT")
 	var title := UiBits.label(tr(title_key), &"LabelTimer", Pal.ALARM)
 	title.uppercase = true
 	CharBits.text_shadow(title, Pal.SCAB, 6)

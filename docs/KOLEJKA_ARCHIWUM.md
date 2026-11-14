@@ -1735,3 +1735,16 @@ Zrobione (grafik, M0): `01_przeniesienie_do_godota.md` (`blood_mode`, ścieżki 
 
 
 - 2026-11-08 · Reżyser · Stary generator dźwięku `tools/audio/` (stary koncept) usunięty za zgodą autora; aktualny generator: `art/audio/gen_sfx.py` (Animator).
+
+### Q-294 · od: mechanik (D247) → do: kustosz · 2026-11-14
+Potrzeba: hasła w `SLOWNIK.md`: Lombard Ciała / PAWNSHOP / `room.pawnshop` (pomieszczenie Zaplecza od startu, zastępuje Kaplicę `chapel`), Noga / LEG / `leg`, Głowa / HEAD / `head`, znacznik „sama Głowa” `head_only` (zdarzenie `head_only_reached`, `Meta.totals.head_only`), powód końca życia `body_gone`, stat `sacrifice_first_sand_mult`, odmowa `head_gone`. Kaplica / `chapel` / `OPEN · CHAPEL` / `room_chapel_open_at_start` → do sekcji „zastąpione”.
+Po co: D247 wdrożone w kodzie (gałąź `z-czesci-ciala`).
+Uwaga – kolizje nazw do decyzji autora (nazwa „do potwierdzenia” w D247): (1) „Lombard Ciała” stoi w `SLOWNIK.md` w tabeli nazw zakazanych (stary koncept: „Ołtarz, Lombard Ciała, Cele…”); (2) postać Rzeźnik / THE BUTCHER `butcher` i karta `butchers_hook`; (3) Ostatnie Kajdany „Zamknięta Lombard Ciała / SLAUGHTERHOUSE SHUT”. Id w kodzie `pawnshop` – zmiana nazwy wyświetlanej = tylko `ROOM_PAWNSHOP_*` w `strings.csv`.
+Blokuje: nie.
+Zrobione (kustosz, 14.11): hasła w `SLOWNIK.md`; nazwa Lombard Ciała potwierdzona w D247 (kolizje: „Rzeźnia” odrzucona). Numer zmieniony z Q-290 (kolizja z gałęzią `z-poprawki`).
+
+### Q-295 · od: mechanik (D247) → do: projektant-perków · 2026-11-14
+Potrzeba: (a) przeróbka `data/perks/chapel_key.tres`: zamiast `flag_set room_chapel_open_at_start` → `{"type": "stat_mod", "stat": "sacrifice_first_sand_mult", "op": "mult", "value": 1.5}` (+50% piasku za pierwszą sprzedaną część w życiu), nowa nazwa/teksty `PERK_CHAPEL_KEY_*`; po przeróbce stat `room_chapel_open_at_start` (MARTWY) do usunięcia przez mechanika; (b) teksty `SACRIFICE_*_NAME/PENALTY` (wiersze robocze dopisane: `SACRIFICE_LEG_*`, `SACRIFICE_HEAD_*`, kary z `{v}` – formaty `over_pct`/`inv_pct` z `desc_args`), `DEMON_BODY_GONE` (roboczy), `ROOM_PAWNSHOP_NAME/DESC`, `TUT_FIRST_PAWNSHOP`.
+Po co: D247 (uściślenie 4).
+Blokuje: nie (perk działa jako martwa flaga – nic nie robi).
+Zrobione (projektant-perków): `chapel_key` = Lombardowy Kwit, teksty `SACRIFICE_*`, `DEMON_BODY_GONE`, `ROOM_PAWNSHOP_*`, `TUT_FIRST_PAWNSHOP`. Numer zmieniony z Q-291.

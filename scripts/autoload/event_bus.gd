@@ -137,6 +137,9 @@ signal key_gained(payload: Dictionary)
 signal key_used(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal body_part_sacrificed(payload: Dictionary)
+## D247: oddane wszystkie czesci poza Glowa (Rzeznia) – znacznik easter egga (Meta.totals.head_only).
+@warning_ignore("unused_signal")
+signal head_only_reached(payload: Dictionary)
 
 # M5 – Stol kreslarski, oferta schematu, reguly szczegolne Maszyn (API.md §3)
 @warning_ignore("unused_signal")

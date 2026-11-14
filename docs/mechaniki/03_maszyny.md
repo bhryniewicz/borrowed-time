@@ -87,7 +87,7 @@ Budowa (`ScreenBuildMachine`): bez pauzy (D237 – czas leci zawsze), lista Masz
 - Rozmiar: tier I = 1; tier II bez Serii = 1; tier II Seria = 2; tier III = 4.
 - HUD: `SLOTS 5 / 8` w siatce zasobów.
 - **Klucz → +1 Gniazdo (D1):** przy użyciu Klucza gracz może wybrać `+1 SLOT` zamiast otwarcia pomieszczenia (`08` §2.3). Każdy taki Klucz to `slots_total += 1` do końca życia (źródło `key`). Klucz **może przekroczyć** limit Gniazd wynikający z perków (Fifth Slot, Drzewko Maszyny) – jedyną twardą granicą pozostaje **15 miejsc siatki** (2.6); przy 15 zajętych miejscach opcja `+1 SLOT` jest wyszarzona (`FLOOR FULL`). Reset do bazy przy następnym życiu.
-- **Warsztat (D14b):** po otwarciu kluczem `build_sand_mult` 0.85 – koszt budowy **w piasku** −15% do końca życia (waluty i Złom bez zmian); składa się mnożąco z Palcem z Kaplicy (×1,25).
+- **Warsztat (D14b):** po otwarciu kluczem `build_sand_mult` 0.85 – koszt budowy **w piasku** −15% do końca życia (waluty i Złom bez zmian); składa się mnożąco z Palcami z Lombardu Ciała (×1,1 za palec, D247). Noga z Lombardu Ciała: `machine_cycle_mult` ×1,1 za nogę (cykl dłuższy).
 
 ### 2.6 Siatka posadzki (M1, W1)
 
@@ -134,7 +134,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 - **Maszyna zajęta a śmierć ofiary z karty (Krwawy Weksel: Pokuta stoi 0:45):** Pokuta w `active` kończy bieżący cykl, potem stoi; nowe ofiary nie wchodzą (`BLOCKED 0:32`).
 - **Zacięcie (karta):** losowa Maszyna w `active` – timer stoi 20 s; jeśli żadna nie pracuje, losowa `idle` blokowana 20 s.
 - **Rozbiórka Maszyny z pomocnikiem:** pomocnik wraca do puli `HELPERS` bez Maszyny (`UNASSIGNED`), klik Maszyny → `ASSIGN`.
-- **Gniazda poniżej użycia** (np. Dłoń z Kaplicy to pomocnicy, nie Gniazda; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
+- **Gniazda poniżej użycia** (np. Dłoń z Lombardu Ciała spowalnia pomocników, nie zabiera Gniazd – D247; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
 - **Naznaczony w Wyroku tier I:** +4 lata, **bez** Klepsydry Naznaczonego (tylko tier II+).
 - **Maszyna startowa:** zawsze stoi na miejscu [0] siatki; jej schemat jest odblokowany (można budować kolejne sztuki za koszt budowy).
 - **Zegarmistrz (postać):** nie ma osobnej „Maszyny Samoczynnej” – wszystkie Maszyny serii B są samoczynne, ale ktoś musi przy nich stać (D22). Zegarmistrz startuje z Maszyną startową **i Katem przy niej**; minus: utrzymanie Kata ×3 (D158 – dawne „ręczne akcje 20% wolniej” wycofane, D160). Maszyna startowa = Skrzynia Kluczy (ROBOCZE, patrz PYTANIA D22). Szczegóły `12`.

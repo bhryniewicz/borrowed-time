@@ -1,0 +1,24 @@
+# D247 · Lombard jako „ostatnia szansa”: bot sprzedaje, gdy piasek < 60 s (realna taktyka gracza – kary działają tylko na resztę życia).
+# Wartość każdego rodzaju części osobno (konto średnie) – ile życia daje 1 s piasku z części na końcu życia.
+nazwa: d247-koniec
+hipoteza: "Sprzedaż części na końcu życia daje pojedynczej części ≤ 1,8× życia; cały zestaw (750 s) – skok > 1,8× (dominacja), bo kary działają tylko na resztę życia"
+kryterium: "life_length_s(część)/life_length_s(nie) ≤ 1,8 (D7); scars_per_life ≤ 1,8×"
+typ: ab
+warianty:
+  - {_etykieta: nie}
+  - {_etykieta: koniec-palce,  bot.economy_patch: {sacrifice: [finger], sacrifice_below_sand_s: 60}}
+  - {_etykieta: koniec-uszy,   bot.economy_patch: {sacrifice: [ear], sacrifice_below_sand_s: 60}}
+  - {_etykieta: koniec-oczy,   bot.economy_patch: {sacrifice: [eye], sacrifice_below_sand_s: 60}}
+  - {_etykieta: koniec-dlonie, bot.economy_patch: {sacrifice: [hand], sacrifice_below_sand_s: 60}}
+  - {_etykieta: koniec-nogi,   bot.economy_patch: {sacrifice: [leg], sacrifice_below_sand_s: 60}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, scars_per_life, years_at_death, machines_built, sacrifices_used, sacrifice_sand_s, sacrifice_first_at_s, tribute_demanded_n, tribute_missed_n, tribute_sand_lost_s, actions_rejected]
+wiersze: [life_length_s, scars_per_life, years_at_death, sacrifice_first_at_s]
+cele: [life_length_s]

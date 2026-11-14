@@ -3161,5 +3161,122 @@
   "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)",
   "scenario_keys_m10": "max_ticks (od M10 kampanie 96 000 = 80 min – M9 cięło na 20:00); nadpisania definicji węzłów `upgrade_nodes/<id>.<pole>` (value, stat, op, extra – lista słowników); `bot.upgrades`, `bot.economy_patch` w wariancie; od 2026-11-08: kampanie na seedach rozstawionych o ≥ 1000 (seed życia = seed + nr życia – 4000/4001/4002 to przesunięte kopie); metryki sand_net_rate_{60,180}s_active (okno w czasie bez pauz), dragnet_waves_n/dragnet_share/dragnet_victims_n (wave_fell.dragnet), kill_cap_final (extra_totals), lever7_bought (spring_bc_6; tally_* usunięte)",
   "scenario_keys_m11": "pozwol_zablokowane (domyślnie: postać ≠ condemned → --allow-locked); `_krag: n` w wariancie (Krąg na wariant – ekran Paktu); `bot.pact: none|first|<id>`; delta_postaci {metryka, odniesienie, prog, zycie, alarm} → wynik.json delta_postaci (H4, pary seedów); kontrola `postac:`; wiersze z kolumną character; metryki sesji słownikowe (unlock_life_index.<id>, pact_pick_share.<id>); nadpisania `characters.*`, `characters/<id>.{start_machine,bane,unlock}`, `schematics/<id>.cost`; bot_strategy use_start_machine (domyślnie true)",
-  "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)"
+  "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)",
+  "d247_lombard": {
+    "date": "2026-11-14",
+    "commit": "4a5e29e + niezacommitowane D247 (gałąź z-czesci-ciala)",
+    "note": "Punkt odniesienia po D246/D247 (Q-297). Reszta pliku (data_hashes, actions_known, events_known) nie przepisana – patrz `sim_run.py --stan` (35 plików data/ zmienionych od a16ba97); pełne przeliczenie po merge do main.",
+    "metrics_added": [
+      "body_part_share",
+      "body_part_sand_by_part",
+      "body_parts_sold_n",
+      "sacrifice_first_at_s",
+      "sacrifice_sand_share",
+      "head_given",
+      "head_given_at_s",
+      "head_only_rate",
+      "body_gone_rate",
+      "tribute_demanded_n",
+      "tribute_missed_n",
+      "tribute_paid_n",
+      "tribute_sand_lost_s",
+      "tribute_sand_lost_by_n",
+      "tribute_requested_by_n",
+      "tribute_sand_lost_share",
+      "tribute_death_by_miss"
+    ],
+    "metrics_removed": [
+      "grupa lat `chapel` w years_gain_by_group (Lata za części usunięte w D247)"
+    ],
+    "scenarios": [
+      "sim/scenariusze/d247/d247_regresja.yaml",
+      "d247_czesci",
+      "d247_koniec",
+      "d247_koniec_konta",
+      "d247_kary",
+      "d247_glowa",
+      "d247_glowa2",
+      "d247_danina_kara",
+      "d247_danina_pozno",
+      "d247_weryfikacja",
+      "d247_weryfikacja_c0"
+    ],
+    "scenarios_archived": [
+      "sim/scenariusze/archiwum/m4_kaplica_krysztaly.yaml",
+      "sim/scenariusze/archiwum/m6_kaplica.yaml"
+    ],
+    "result": "sim/wyniki/2026-11-14-d247-lombard/",
+    "regression": "d247_regresja (krwawy/duszny/pol-na-pol × nowe/konto-srednie × 5 seedów): przed (4a5e29e) = po – mediany identyczne; losowy: życie 195 → 343 s (srednie), 115 → 165 s (nowe) – sprzedaje części od startu",
+    "baseline": {
+      "life_length_s_nie_konto_srednie": {
+        "krwawy": 370.3,
+        "duszny": 288.7,
+        "pol-na-pol": 300.4,
+        "losowy_przed": 195.0,
+        "losowy_po": 342.8
+      },
+      "life_length_s_nie_konto_nowe": {
+        "krwawy": 211.5,
+        "duszny": 201.2,
+        "pol-na-pol": 209.7,
+        "losowy_przed": 115.0,
+        "losowy_po": 165.0
+      },
+      "lombard_wszystkie_koniec_mnoznik_zycia": {
+        "nowe": [
+          4.96,
+          4.19,
+          3.88
+        ],
+        "srednie": [
+          3.25,
+          3.82,
+          3.78
+        ],
+        "pozne": [
+          3.44,
+          4.7,
+          3.86
+        ]
+      },
+      "kary_lombardu_koszt_zycia_pct": 4,
+      "glowa_60_mnoznik_zycia": {
+        "nowe": [
+          1.49,
+          2.47,
+          1.42
+        ],
+        "srednie": [
+          1.43,
+          1.98,
+          1.49
+        ]
+      },
+      "danina_zadana_kara_s": [
+        20,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120
+      ],
+      "danina_nie_placi_udzial_zycia_nowa_vs_stara": [
+        0.53,
+        0.31
+      ]
+    },
+    "elements": {
+      "lombard_czesci": "aktywne (czerwone – P-095)",
+      "lombard_glowa": "aktywne (żółte → czerwone – P-095)",
+      "danina_kara_d246": "aktywne (zielone)",
+      "kaplica": "nieaktualne (usunięta w D247; scenariusze w archiwum/)"
+    },
+    "open": [
+      "P-095 (skala sand_s ×0,2)",
+      "Q-301 (polityka `sacrifice_after_s` – czas gry w bocie)"
+    ]
+  }
 }

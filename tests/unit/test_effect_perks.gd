@@ -152,7 +152,7 @@ func test_stop_sand_timed_is_not_pause() -> void:
 func test_flag_set_and_remove() -> void:
 	_start(["wax_seal"])
 	assert_true(Run.effects.has_flag(&"black_first_safe"))
-	assert_false(Run.effects.has_flag(&"room_chapel_open_at_start"))
+	assert_false(Run.effects.has_flag(&"helper_carryover"))
 	assert_eq(Run.effects.remove_source(&"perk:wax_seal"), 1)
 	assert_false(Run.effects.has_flag(&"black_first_safe"))
 	assert_false(Run.effects.set_flag(&"start_sand", true, &"test:x"), "stat liczbowy to nie flaga")

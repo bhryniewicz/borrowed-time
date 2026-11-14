@@ -692,7 +692,7 @@ def bonus_by_id(life_events, life_summary):
     return out
 
 
-# ---------------------------------------------------------------- M4: Lada, Zaplecze, kryształy, Kaplica
+# ---------------------------------------------------------------- M4: Lada, Zaplecze, kryształy, Lombard Ciała (D247)
 # Zdarzenia: API.md §3 (counter_bought, sand_rate_changed, room_built/produced/opened, key_used, crystal_*,
 # body_part_sacrificed, effect_added); summary życia §4.5 (counter_spent, counter_uses, ransom_level, sand_bought_s,
 # scrapyard_built_at_s, keys_used, sacrificed, crystals_unused, crystals_inserted, rooms_open).
@@ -722,7 +722,7 @@ def counter_uses_by_item(life_events, life_summary):
 
 
 def ransom_saved_s(life_events, life_summary):
-    """Piasek zaoszczędzony spowolnieniem (Okup; Oko z Kaplicy osłabia): ∫ (tempo startowe − tempo) dt po
+    """Piasek zaoszczędzony spowolnieniem (Okup; Oko z Lombardu osłabia): ∫ (tempo startowe − tempo) dt po
     `sand_rate_changed`. Tempo startowe = pierwsze `sand_rate_changed` po `life_started` (perki tempa wliczone)."""
     ts = _tick_s(life_events)
     k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
@@ -743,12 +743,12 @@ def ransom_saved_s(life_events, life_summary):
 
 
 def sacrifice_sand_s(life_events, life_summary):
-    """Piasek z Kaplicy (Σ `sand_added.source = sacrifice`)."""
+    """Piasek z Lombardu Ciała (Σ `sand_added.source = sacrifice`; Głowa jako ostatnia – fatal – piasku nie daje)."""
     return _by_source(life_events, "sand_added").get("sacrifice", 0.0)
 
 
 def time_bought_s(life_events, life_summary):
-    """Czas kupiony w życiu: Upust (`sand_bought_s`) + Okup (`ransom_saved_s`) + Kaplica + Kwarc w Pokucie."""
+    """Czas kupiony w życiu: Upust (`sand_bought_s`) + Okup (`ransom_saved_s`) + Lombard Ciała + Kwarc w Pokucie."""
     add = _by_source(life_events, "sand_added")
     return round(float(life_summary.get("sand_bought_s", 0) or 0) + ransom_saved_s(life_events, life_summary)
                  + add.get("sacrifice", 0.0) + add.get("crystal:quartz", 0.0), 2)
@@ -835,10 +835,124 @@ def crystals_unused_share(life_events, life_summary):
 
 
 def sacrifices_used(life_events, life_summary):
-    """Części ciała oddane w Kaplicy (`sacrificed`)."""
+    """Części ciała oddane w Lombardzie Ciała (`sacrificed`, sztuki; z Głową)."""
     v = life_summary.get("sacrificed")
     return float(len(v)) if isinstance(v, list) else None
 
+
+# ---------------------------------------------------------------- D247: Lombard Ciała (sacrifice) i Danina (D246)
+# Zdarzenia: `body_part_sacrificed {part, index, left, head, fatal, first, sand_s, life_time_s}`, `head_only_reached`,
+# `life_ended {reason: body_gone}`, `tribute_demanded/paid/missed {n, sand_lost, sand_requested_s, streak}`.
+# Rozkład dzienny (m:ss) zostaje w `sacrifice_at_s`; agregaty: mediana/IQR + średnia (0/1 = udział).
+
+BODY_PARTS = ("finger", "ear", "eye", "hand", "leg", "head")
+
+
+def body_part_share(life_events, life_summary):
+    """Udział rodzajów części w sprzedanych sztukach (`body_part_sacrificed.part`; Σ = 1; brak sprzedaży → {})."""
+    c = {}
+    for p in _evs(life_events, "body_part_sacrificed"):
+        k = str(p.get("part", "?"))
+        c[k] = c.get(k, 0.0) + 1.0
+    n = sum(c.values())
+    return {k: round(v / n, 3) for k, v in c.items()} if n else {}
+
+
+def body_part_sand_by_part(life_events, life_summary):
+    """Piasek z Lombardu wg części (Σ `body_part_sacrificed.sand_s`; fatal = 0)."""
+    out = {}
+    for p in _evs(life_events, "body_part_sacrificed"):
+        k = str(p.get("part", "?"))
+        out[k] = out.get(k, 0.0) + float(p.get("sand_s", 0) or 0)
+    return {k: round(v, 1) for k, v in out.items()}
+
+
+def body_parts_sold_n(life_events, life_summary):
+    return _count(life_events, "body_part_sacrificed")
+
+
+def sacrifice_first_at_s(life_events, life_summary):
+    """Czas życia (s) pierwszej sprzedanej części; None – nic nie sprzedano."""
+    for p in _evs(life_events, "body_part_sacrificed"):
+        return round(float(p.get("life_time_s", 0) or 0), 1)
+    return None
+
+
+def sacrifice_sand_share(life_events, life_summary):
+    """Piasek z Lombardu / długość życia – ile życia „z części ciała”."""
+    lt = life_time_s(life_events, life_summary)
+    return round(sacrifice_sand_s(life_events, life_summary) / lt, 3) if lt else None
+
+
+def head_given(life_events, life_summary):
+    """1, gdy w życiu oddano Głowę (też fatal); 0 inaczej. Średnia = odsetek żyć z Głową."""
+    return 1.0 if any(p.get("head") for p in _evs(life_events, "body_part_sacrificed")) else 0.0
+
+
+def head_given_at_s(life_events, life_summary):
+    for p in _evs(life_events, "body_part_sacrificed"):
+        if p.get("head"):
+            return round(float(p.get("life_time_s", 0) or 0), 1)
+    return None
+
+
+def head_only_rate(life_events, life_summary):
+    """1, gdy w życiu padło `head_only_reached` (12 części oddane, została sama Głowa); średnia = odsetek żyć."""
+    return 1.0 if _count(life_events, "head_only_reached") else 0.0
+
+
+def body_gone_rate(life_events, life_summary):
+    """1, gdy życie skończyło się `life_ended.reason = body_gone` (Głowa jako ostatnia); średnia = odsetek żyć."""
+    return 1.0 if any(str(p.get("reason", "")) == "body_gone" for p in _evs(life_events, "life_ended")) else 0.0
+
+
+def tribute_demanded_n(life_events, life_summary):
+    return _count(life_events, "tribute_demanded")
+
+
+def tribute_missed_n(life_events, life_summary):
+    return _count(life_events, "tribute_missed")
+
+
+def tribute_paid_n(life_events, life_summary):
+    return _count(life_events, "tribute_paid")
+
+
+def tribute_sand_lost_s(life_events, life_summary):
+    """Piasek zabrany za niezapłacone Daniny (Σ `tribute_missed.sand_lost`)."""
+    return round(sum(float(p.get("sand_lost", 0) or 0) for p in _evs(life_events, "tribute_missed")), 1)
+
+
+def tribute_sand_lost_by_n(life_events, life_summary):
+    """Piasek zabrany wg numeru Daniny (`tribute_missed.n` → sand_lost; klucz `n01`…); tylko numery z brakiem."""
+    out = {}
+    for p in _evs(life_events, "tribute_missed"):
+        k = "n%02d" % int(p.get("n", 0) or 0)
+        out[k] = out.get(k, 0.0) + float(p.get("sand_lost", 0) or 0)
+    return {k: round(v, 1) for k, v in out.items()}
+
+
+def tribute_requested_by_n(life_events, life_summary):
+    """Kara żądana (przed progiem 0:05) wg numeru Daniny (`sand_requested_s`) – kształt D246 bez wpływu śmierci."""
+    out = {}
+    for p in _evs(life_events, "tribute_missed"):
+        k = "n%02d" % int(p.get("n", 0) or 0)
+        out[k] = float(p.get("sand_requested_s", 0) or 0)
+    return out
+
+
+def tribute_sand_lost_share(life_events, life_summary):
+    """Piasek stracony za Daniny / długość życia."""
+    lt = life_time_s(life_events, life_summary)
+    return round(tribute_sand_lost_s(life_events, life_summary) / lt, 3) if lt else None
+
+
+def tribute_death_by_miss(life_events, life_summary):
+    """1, gdy życie skończyło się najwyżej 20 s po ostatnim niezapłaconym żądaniu z faktyczną karą (Danina dobiła życie)."""
+    ms = [ev for ev in life_events if ev.get("e") == "tribute_missed" and float(ev.get("p", {}).get("sand_lost", 0) or 0) > 0]
+    if not ms:
+        return 0.0
+    return 1.0 if (_end_tick(life_events) - int(ms[-1].get("t", 0))) * _tick_s(life_events) <= 20 else 0.0
 
 def keys_used_n(life_events, life_summary):
     v = life_summary.get("keys_used")
@@ -846,7 +960,7 @@ def keys_used_n(life_events, life_summary):
 
 
 def key_target_share(life_events, life_summary):
-    """Udział celów Klucza (`key_used.target`: workshop / chapel / slot / year) – alarm: jedno > 0,80 albo
+    """Udział celów Klucza (`key_used.target`: workshop / slot / year; Kaplica usunięta w D247) – alarm: jedno > 0,80 albo
     `year` > 0,10 (na puli, M4 §11)."""
     out = {}
     tg = [str(p.get("target", "?")) for p in _evs(life_events, "key_used")]
@@ -2238,17 +2352,16 @@ def blessings_by_id(life_events, life_summary):
 
 # ---------------------------------------------------------------- M9: Lata, Niepokój, Kajdany, Scena, wygrana
 # Zdarzenia API.md §3.x M9, summary §4.7. Źródła lat (`years_changed.source`): time, marked_kill, marked_spare,
-# counter:tribute, blood_hour, chapel, key, card:<id>, trophy:marked_hourglass, shackle:year_thief (−),
+# counter:tribute, tribute (Z24), blood_hour, key, card:<id>, trophy:marked_hourglass, shackle:year_thief (−),
 # demon_scene (−), wydatki (counter:seal/break_shackle/last_chance, reroll_offer – w summary jako `spent`).
 
 _YEARS_GROUPS = (
     ("time", lambda s: s == "time"),
     ("marked", lambda s: s.startswith("marked") or s == "trophy:marked_hourglass"),
-    ("tribute", lambda s: s == "counter:tribute"),
+    ("tribute", lambda s: s in ("tribute", "counter:tribute")),
     ("blood_hour", lambda s: s == "blood_hour"),
     ("cards", lambda s: s.startswith("card:")),
-    ("chapel", lambda s: s == "chapel"),
-    ("key", lambda s: s == "key"),
+        ("key", lambda s: s == "key"),
 )
 
 
@@ -2279,7 +2392,7 @@ def years_gained(life_events, life_summary):
 
 def years_gain_by_group(life_events, life_summary):
     """Lata zdobyte w grupach: time / marked (zabicie, ocalenie, Klepsydra) / tribute / blood_hour / cards /
-    chapel / key / other – docelowy podział (mechaniki/11 §2: krwawy czas ~40, Naznaczeni ~30, Danina+KG ~20, hazard ~10)."""
+    key / other – docelowy podział (mechaniki/11 §2: krwawy czas ~40, Naznaczeni ~30, Danina+KG ~20, hazard ~10)."""
     d = _years_gain_by_source(life_events, life_summary)
     if d is None:
         return None
@@ -3256,6 +3369,23 @@ LIFE_METRICS = {
     "last_chance_used": last_chance_used_n,
     "bloody_hour_n": bloody_hour_n,
     "blood_hours": bloody_hour_n,
+    "body_part_share": body_part_share,
+    "body_part_sand_by_part": body_part_sand_by_part,
+    "body_parts_sold_n": body_parts_sold_n,
+    "sacrifice_first_at_s": sacrifice_first_at_s,
+    "sacrifice_sand_share": sacrifice_sand_share,
+    "head_given": head_given,
+    "head_given_at_s": head_given_at_s,
+    "head_only_rate": head_only_rate,
+    "body_gone_rate": body_gone_rate,
+    "tribute_demanded_n": tribute_demanded_n,
+    "tribute_missed_n": tribute_missed_n,
+    "tribute_paid_n": tribute_paid_n,
+    "tribute_sand_lost_s": tribute_sand_lost_s,
+    "tribute_sand_lost_by_n": tribute_sand_lost_by_n,
+    "tribute_requested_by_n": tribute_requested_by_n,
+    "tribute_sand_lost_share": tribute_sand_lost_share,
+    "tribute_death_by_miss": tribute_death_by_miss,
     "tribute_n": tribute_n,
     "tribute_total": tribute_n,
     "final_shackle_dist": final_shackle_dist,

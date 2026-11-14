@@ -4,7 +4,7 @@
 # Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m5_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=drafting|drafting_t3|drafting_fresh|offer|offer_button|build|build_t3|series|jar|
-#   counter|chapel|chips|tab [--locale=pl] [--character=<id>]
+#   counter|pawnshop|chips|tab [--locale=pl] [--character=<id>]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -103,12 +103,10 @@ func _setup() -> void:
 			var c := _find(get_tree().root, "CounterScreen")
 			if c != null:
 				c.call(&"_select", &"discount")
-		"chapel":
-			_decide(&"debug_add_key")
-			_decide(&"use_key", {"target": "chapel"})
+		"pawnshop":
 			_decide(&"open_backroom")
+			_decide(&"open_room", {"room": "pawnshop"})  # D247: Lombard Ciała od startu
 			_decide(&"sacrifice", {"part": "finger"})
-			_decide(&"open_room", {"room": "chapel"})
 		"chips", "tab":
 			_decide(&"debug_buy_schematics")
 			_decide(&"dismantle", {"machine": _first_machine()})
@@ -118,8 +116,6 @@ func _setup() -> void:
 				if r is Dictionary:
 					_decide(&"place_victim", {"victim": (r as Dictionary)["id"], "machine": _first_machine()})
 			GameAPI.advance(DB.balance.s_to_ticks(15.0))
-			_decide(&"debug_add_key")
-			_decide(&"use_key", {"target": "chapel"})
 			_decide(&"sacrifice", {"part": "ear"})
 			await _frames(2)
 

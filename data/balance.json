@@ -207,22 +207,35 @@
     "workshop_schematic_sand_mult": 0.85,
     "key_slot_max_spots": 15,
     "sacrifice": {
-      "_note": "Kaplica (Z5, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s=… / .value=…, Q-090). ROBOCZE: piasek 36/45/63/90 s; kary: palec piasek budowy ×1.25 (layer), ucho okno Passy ×0.75, oko Okup ×0.5, ręka −1 pomocnik",
+      "_note": "D247 (autor 14.11.2026) · Lombard Ciała (pawnshop, kind start – otwarta od startu, mechaniki/08 §2.4) – liczby dla data/sacrifices.json (ścieżki; --override=backroom.sacrifice.<part>.sand_s|value|count=…, Q-090). Każda sztuka raz na życie, kary sumują się (źródło sacrifice:<part>:<n>). ROBOCZE: palec ×4 +30 s, piasek budowy ×1.1 każdy (op layer – mnożąco z Warsztatem i między sobą); ucho ×2 +45 s, okno Passy −20% każde; oko ×2 +60 s, Okup −25% każde; dłoń ×2 +90 s, tempo pomocników (helper_machine_speed_mult) −15% każda; noga ×2 +120 s, czas cyklu Maszyn (machine_cycle_mult) +10% każda; głowa ×1 +600 s (zamyka resztę do końca życia; jako ostatnia = śmierć body_gone, bez piasku). Pierwsza część w życiu: piasek × stat sacrifice_first_sand_mult (Chapel Key +50% – Projektant).",
       "finger": {
-        "sand_s": 36,
-        "value": 1.25
+        "count": 4,
+        "sand_s": 30,
+        "value": 1.1
       },
       "ear": {
+        "count": 2,
         "sand_s": 45,
-        "value": 0.75
+        "value": 0.8
       },
       "eye": {
-        "sand_s": 63,
-        "value": 0.5
+        "count": 2,
+        "sand_s": 60,
+        "value": 0.75
       },
       "hand": {
+        "count": 2,
         "sand_s": 90,
-        "value": -1
+        "value": 0.85
+      },
+      "leg": {
+        "count": 2,
+        "sand_s": 120,
+        "value": 1.1
+      },
+      "head": {
+        "count": 1,
+        "sand_s": 600
       }
     }
   },
@@ -440,7 +453,7 @@
     "bled_s": 45
   },
   "years": {
-    "_note": "M9 · mechaniki/11 · L1–L6, Z7, D24, D25, D54, Q-166 (D83). Lata z czasu: time_rates [[od_s, lat/min]] wg czasu życia bez pauz (1 / 1,5 / 2 – L2), × stat years_time_mult; stoją w pauzie i przy Zatrzymanej Klepsydrze (D54, Hourglass.years_flowing). Progi, Scena, liczba kart – data/circles.json (Krąg). Oferta Kajdan: style_tags ≥ style_min_share (10% – L4) najwyżej 2 karty, general_tags 1 karta; brak kart w tagu → pula ogólna (Q-166 p. 6). final_default – Ostatnie Kajdany bez tagu (Pęknięta Klepsydra). Krwawa Godzina (Z7): Passa na max nieprzerwanie blood_hour_hold_s → +blood_hour_years, raz na blood_hour_cooldown_s. Kaplica: +chapel_years_each za część (Q-166 p. 2 · ROBOCZE, kamień §2). Lata z Naznaczonych – victims.marked_* (P-045, sweep Analityka). source_cap_pct – próg alarmu L2 (żadne źródło poza czasem > 10% Progu naraz) – tylko pole years_changed.over_cap (metryka), bez obcinania. Wszystko ROBOCZE.",
+    "_note": "M9 · mechaniki/11 · L1–L6, Z7, D24, D25, D54, Q-166 (D83). Lata z czasu: time_rates [[od_s, lat/min]] wg czasu życia bez pauz (1 / 1,5 / 2 – L2), × stat years_time_mult; stoją w pauzie i przy Zatrzymanej Klepsydrze (D54, Hourglass.years_flowing). Progi, Scena, liczba kart – data/circles.json (Krąg). Oferta Kajdan: style_tags ≥ style_min_share (10% – L4) najwyżej 2 karty, general_tags 1 karta; brak kart w tagu → pula ogólna (Q-166 p. 6). final_default – Ostatnie Kajdany bez tagu (Pęknięta Klepsydra). Krwawa Godzina (Z7): Passa na max nieprzerwanie blood_hour_hold_s → +blood_hour_years, raz na blood_hour_cooldown_s. Części ciała nie dają Lat (D247 – dawne chapel_years_each usunięte). Lata z Naznaczonych – victims.marked_* (P-045, sweep Analityka). source_cap_pct – próg alarmu L2 (żadne źródło poza czasem > 10% Progu naraz) – tylko pole years_changed.over_cap (metryka), bez obcinania. Wszystko ROBOCZE.",
     "_note_d227": "D227 (autor 14.11.2026): Lata z samego upływu czasu znikają – time_rates [[0, 0]] (mechanizm zostaje jako dźwignia; dawniej [[0, 1.0], [600, 1.5], [1200, 2.0]] lat/min); w zamian +2 lata za spłaconą Daninę (tribute.paid_years)",
     "time_rates": [[0, 0.0]],
     "style_tags": ["kill", "spare", "gamble", "automation"],
@@ -451,7 +464,6 @@
     "blood_hour_years": 1,
     "blood_hour_hold_s": 30,
     "blood_hour_cooldown_s": 180,
-    "chapel_years_each": 2,
     "source_cap_pct": 0.1,
     "time_source": "time"
   },

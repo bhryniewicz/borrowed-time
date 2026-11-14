@@ -272,17 +272,17 @@
       "once_per": "game"
     },
     {
-      "flag": "FIRST_CHAPEL",
-      "key": "TUT_FIRST_CHAPEL",
+      "flag": "FIRST_PAWNSHOP",
+      "key": "TUT_FIRST_PAWNSHOP",
       "event": "screen_opened",
       "delay_s": 0,
       "milestone": "M4",
       "match": {
-        "id": "chapel"
+        "id": "pawnshop"
       },
       "priority": 15,
-      "screen": "chapel",
-      "hint_target": "chapel_altar",
+      "screen": "pawnshop",
+      "hint_target": "pawnshop_block",
       "skippable": true,
       "once_per": "game"
     },

@@ -382,6 +382,8 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 
 | P | Rzecz | Rozmiar / skala | Dlaczego |
 | --- | --- | --- | --- |
+| B | **Lombard Ciała** (D247): obiekt mapy `map_pawnshop` / `_work` (dziś Kaplica), fragment panoramy `backroom_panorama` w miejscu Kaplicy (dziś deski + kłódka – Lombard jest od startu), ilustracja pomieszczenia (dziś `scene_chapel` z krzyżem) | 288×288 ×0,5; panorama 1880×900; 596×856 (v3, linear) | D247 |
+| B | **Części ciała Lombardu**: `sacrifice_leg_32` + `_reduced` (dziś Dłoń), `sacrifice_head_32` + `_reduced` (dziś maska Trofeum; twarz zakryta – zasada 13); `icon_sacrifice_leg_mini` / `_head_mini` 8×8 – placeholdery z siatek | jak `sacrifice_*_32` (v3, ×0,625); 8×8 ×2 | D247 |
 | A | **Piwnica v4 – nowa górna ściana** (`cellar_wall_v4`, dziś wycinek tła makiety – placeholder): niższa, ciemna cegła, bez jasnej listwy, pierścienie na łańcuchach, jedyne (zielono-czerwone) światło nad Zsypem; para `_reduced` | 1548×184 (v3, linear) | plan 13.11 §4, Z05, D222 |
 | A | **Światło nad Zsypem** (`cellar_chute_light` – dziś wygenerowana poświata) | ok. 260×200 (v3) | Z05 |
 | A | **Drzwi Zaplecza zamknięte** (`cellar_door_closed` – dziś skrzydło z `door.png` rozciągnięte) + ewentualnie klatka pośrednia uchylania | 216×360 → 104×172 | Z14 |

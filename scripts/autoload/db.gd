@@ -51,8 +51,8 @@ var tutorial: Array = []
 var audio: Dictionary = {}
 ## M12: plansze intro (data/intro.json -> slides) – czyta ekran intro (Grafik).
 var intro: Array = []
-## M4: pozycje Lady (data/counter_items.json -> "items", CounterSystem) i Pokoj Ofiary (data/sacrifices.json ->
-## "parts", BackroomSystem).
+## M4: pozycje Lady (data/counter_items.json -> "items", CounterSystem) i Rzeznia – czesci ciala
+## (D247, data/sacrifices.json -> "parts", BackroomSystem).
 var counter_items: Array = []
 var sacrifices: Array = []
 ## M6: rodzaj Ocalonego -> {wynik: waga %} (data/alembic_table.json -> "tables"); efekty Szczegolnych w Chorze.
@@ -289,7 +289,7 @@ func counter_item(id: StringName) -> Dictionary:
 	return {}
 
 
-## Czesc ciala Kaplicy po id ({} = brak).
+## Czesc ciala Rzezni po id ({} = brak).
 func sacrifice(part: StringName) -> Dictionary:
 	for e: Variant in sacrifices:
 		if e is Dictionary and StringName(str(e.get("part", ""))) == part:
@@ -653,9 +653,12 @@ func _validate_m4() -> Array[String]:
 			continue
 		var where2 := "sacrifices.json '%s'" % sp.get("part", "")
 		var st := str((sp.get("effect", {}) as Dictionary).get("stat", ""))
-		if not stat_ids.has(st):
+		var head := bool(sp.get("head", false))
+		if not stat_ids.has(st) and not (head and st == ""):
 			out.append("%s: nieznany stat '%s'" % [where2, st])
-		for num: Variant in [sp.get("sand_s", 0), (sp.get("effect", {}) as Dictionary).get("value", 0)]:
+		if head and not (sp.get("effect", {}) as Dictionary).is_empty():
+			out.append("%s: glowa (head: true) bez efektu kary (D247)" % where2)
+		for num: Variant in [sp.get("sand_s", 0), sp.get("count", 1), (sp.get("effect", {}) as Dictionary).get("value", 0)]:
 			if (num is String or num is StringName) and not balance.has_value(String(num)):
 				out.append("%s: sciezka '%s' nie istnieje w balance.json" % [where2, num])
 		for field: String in ["name_key", "penalty_key"]:

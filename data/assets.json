@@ -5447,6 +5447,34 @@
       "note": "GRIDS.sacrificeHandMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
     },
     {
+      "id": "icon_sacrifice_leg_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_leg_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_leg_mini.json",
+      "note": "D247 Noga (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
+    },
+    {
+      "id": "icon_sacrifice_head_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_head_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_head_mini.json",
+      "note": "D247 Głowa (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
+    },
+    {
       "id": "sacrifice_splash",
       "file": "assets/sprites/v3/backroom/sacrifice-splash.png",
       "size": [
@@ -6265,6 +6293,57 @@
         48
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "map_pawnshop",
+      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel-open-0.png",
+      "note": "D247 Lombard Ciała na mapie Zaplecza (otwarty od startu) – TYMCZASOWO obiekt Kaplicy (do narysowania: lada lombardu)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel_open"
+    },
+    {
+      "id": "map_pawnshop_locked",
+      "file": "assets/sprites/v3/backroom/map-chapel.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel.png",
+      "note": "D247: stan zamknięty (Lombard jest od startu – tylko dla kompletu art_locked) – TYMCZASOWO Kaplica",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel"
+    },
+    {
+      "id": "map_pawnshop_work",
+      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel-open-0.png",
+      "note": "D247: stan otwarty/pracujący (art_work) – TYMCZASOWO Kaplica otwarta",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel_open"
     },
     {
       "id": "map_door",
@@ -7517,6 +7596,74 @@
         16,
         16
       ]
+    },
+    {
+      "id": "sacrifice_leg_32",
+      "file": "assets/sprites/v3/backroom/sacrifice-hand.png",
+      "size": [
+        112,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Rooms/sacrifice-hand.svg",
+      "alias_of": "sacrifice_hand_32",
+      "note": "D247 Lombard Ciała: Noga – TYMCZASOWO grafika Dłoni (do narysowania: noga v3); chip.icon_id z data/sacrifices.json",
+      "display_scale": 0.625,
+      "filter": "linear"
+    },
+    {
+      "id": "sacrifice_leg_32_reduced",
+      "file": "assets/sprites/v3/backroom/sacrifice-hand-reduced.png",
+      "size": [
+        112,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Rooms/sacrifice-hand-reduced.svg",
+      "alias_of": "sacrifice_hand_32_reduced",
+      "note": "D247: Noga – krew ograniczona (TYMCZASOWO Dłoń z opatrunkiem)",
+      "display_scale": 0.625,
+      "filter": "linear"
+    },
+    {
+      "id": "sacrifice_head_32",
+      "file": "assets/sprites/v3/backroom/trophy-mask.png",
+      "size": [
+        110,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/trophy-mask.png",
+      "note": "D247 Lombard Ciała: Głowa – TYMCZASOWO maska Trofeum (twarz zakryta, zasada 13; do narysowania: głowa v3)",
+      "display_scale": 0.625,
+      "filter": "linear",
+      "alias_of": "trophy_mask"
+    },
+    {
+      "id": "sacrifice_head_32_reduced",
+      "file": "assets/sprites/v3/backroom/trophy-mask-reduced.png",
+      "size": [
+        110,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/trophy-mask-reduced.png",
+      "note": "D247: Głowa – krew ograniczona (TYMCZASOWO maska Trofeum bez krwi)",
+      "display_scale": 0.625,
+      "filter": "linear",
+      "alias_of": "trophy_mask_reduced"
     },
     {
       "id": "part_scrap_32",

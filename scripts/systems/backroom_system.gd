@@ -1,7 +1,8 @@
 # Zaplecze (M4, Z3–Z5, D1, D14b): pomieszczenia z data/rooms/*.tres, stany locked / open / buildable / built,
 # BUILD Zlomowiska, produkcja (Zlomowisko: amount Zlomu co every_s czasu zycia bez pauz), Klucz z wyborem celu
-# (pomieszczenie / +1 Gniazdo / +1 rok – M9), Kaplica (data/sacrifices.json – raz na zycie, piasek + kara do konca
-# zycia). Otwarcie pomieszczenia naklada on_open_effects (Warsztat: build_sand_mult ×0.85 – D14b) ze zrodlem
+# (pomieszczenie / +1 Gniazdo / +1 rok – M9), Rzeznia (D247, data/sacrifices.json – czesci ciala: kazda sztuka raz
+# na zycie, piasek + kara do konca zycia sumowana per sztuka; Glowa zamyka reszte albo – jako ostatnia – konczy zycie
+# powodem body_gone). Otwarcie pomieszczenia naklada on_open_effects (Warsztat: build_sand_mult ×0.85 – D14b) ze zrodlem
 # room:<id>. Czas na Zapleczu plynie (bez pauzy). Specyfikacja: docs/mechaniki/08_trofea_haki_zaplecze_lada.md §2.2–2.4.
 # Instancja: Run.backroom.
 class_name BackroomSystem
@@ -18,7 +19,7 @@ const KIND_KEY: StringName = &"key"
 const TARGET_SLOT: StringName = &"slot"
 const TARGET_YEAR: StringName = &"year"
 ## Perki otwierajace pomieszczenia od startu (flagi z rejestru statow, M3).
-const START_FLAGS := {&"chapel": &"room_chapel_open_at_start", &"scrapyard": &"room_scrapyard_built_at_start"}
+const START_FLAGS := {&"scrapyard": &"room_scrapyard_built_at_start"}
 const WHY_UNKNOWN: StringName = &"unknown"
 const WHY_NOT_BUILDABLE: StringName = &"not_buildable"
 const WHY_BUILT: StringName = &"built"
@@ -28,9 +29,17 @@ const WHY_NO_KEY: StringName = &"no_key"
 const WHY_NOT_LOCKED: StringName = &"not_locked"
 const WHY_FLOOR_FULL: StringName = &"floor_full"
 const WHY_NOT_YET: StringName = &"not_yet"
+## Wszystkie sztuki tej czesci juz oddane.
 const WHY_ALREADY: StringName = &"already"
-const WHY_CHAPEL_CLOSED: StringName = &"chapel_closed"
-const CHAPEL: StringName = &"chapel"
+## Rzeznia zamknieta (tylko przy nadpisaniu danych – od D247 kind start).
+const WHY_ROOM_CLOSED: StringName = &"room_closed"
+## Glowa oddana – pozostale czesci zamkniete do konca zycia (D247).
+const WHY_HEAD_GONE: StringName = &"head_gone"
+const PAWNSHOP: StringName = &"pawnshop"
+## Powod konca zycia po oddaniu Glowy jako ostatniej czesci (D247).
+const DEATH_BODY_GONE: StringName = &"body_gone"
+## Licznik trwaly w Meta.totals – zycia, w ktorych zostala sama Glowa (D247, nagroda poza MVP – P29).
+const TOTAL_HEAD_ONLY := "head_only"
 
 var effects: EffectSystem
 var floor_sys: FloorSystem
@@ -39,8 +48,11 @@ var rooms: Dictionary = {}
 ## id -> czas zycia (ticki) zbudowania/otwarcia; produkcja: id -> ticki do nastepnej dostawy.
 var opened_at: Dictionary = {}
 var produce_left: Dictionary = {}
-## Oddane czesci ciala w kolejnosci (raz na zycie): [{part, before, after, stat}].
+## Oddane sztuki czesci ciala w kolejnosci: [{part, index, sand_s, before, after, stat, head}].
 var sacrificed: Array[Dictionary] = []
+## D247: Glowa oddana (reszta zamknieta) / zostala sama Glowa (wszystkie inne sztuki oddane) w tym zyciu.
+var head_given: bool = false
+var head_only: bool = false
 ## Uzyte klucze w zyciu: [target] (metryka key_target_share).
 var keys_used: Array[String] = []
 ## Gniazda dodane Kluczem w zyciu (reset przy starcie – D1 p. 4).
@@ -61,12 +73,14 @@ func dispose() -> void:
 
 
 ## Start zycia (Run.start_floor, po perkach): start -> open; build -> buildable albo built (Master's Workshop:
-## flaga room_scrapyard_built_at_start / efekt room_prebuilt); key -> locked albo open (Chapel Key / room_open_start).
+## flaga room_scrapyard_built_at_start / efekt room_prebuilt); key -> locked albo open (efekt room_open_start).
 func start_life() -> void:
 	rooms = {}
 	opened_at = {}
 	produce_left = {}
 	sacrificed = []
+	head_given = false
+	head_only = false
 	keys_used = []
 	key_slots = 0
 	for res: Resource in DB.all(&"rooms"):
@@ -215,55 +229,145 @@ func use_key(target: StringName) -> Dictionary:
 	return result
 
 
-# --- Kaplica ---------------------------------------------------------------------------------------------------
+# --- Rzeznia (D247) --------------------------------------------------------------------------------------------
 
-## {ok, why}: unknown, chapel_closed, already.
+## {ok, why}: unknown, room_closed, head_gone (Glowa oddana – reszta zamknieta), already (wszystkie sztuki oddane).
 func can_sacrifice(part: StringName) -> Dictionary:
 	if DB.sacrifice(part).is_empty():
 		return _no(WHY_UNKNOWN)
-	if not is_open(CHAPEL):
-		return _no(WHY_CHAPEL_CLOSED)
-	if is_sacrificed(part):
+	if not is_open(PAWNSHOP):
+		return _no(WHY_ROOM_CLOSED)
+	if head_given:
+		return _no(WHY_HEAD_GONE)
+	if parts_left(part) <= 0:
 		return _no(WHY_ALREADY)
 	return {"ok": true, "why": &""}
 
 
+## Oddana co najmniej jedna sztuka.
 func is_sacrificed(part: StringName) -> bool:
-	return sacrificed.any(func(s: Dictionary) -> bool: return s["part"] == String(part))
+	return given_count(part) > 0
 
 
-## Oddaje czesc ciala: piasek teraz (zrodlo sacrifice – nie zabojstwo, poza limitem C3), kara do konca zycia (zrodlo
-## sacrifice:<part>, zeton kind bad) -> body_part_sacrificed {part, sand_s, stat, op, value, before, after}.
+## Sztuk czesci na zycie (sacrifices.json count – sciezka balance.json, --override dziala).
+static func part_count(part: StringName) -> int:
+	var sp := DB.sacrifice(part)
+	if sp.is_empty():
+		return 0
+	return maxi(0, roundi(DB.balance.resolve_num(sp.get("count", 1))))
+
+
+func given_count(part: StringName) -> int:
+	var n := 0
+	for s: Dictionary in sacrificed:
+		if s["part"] == String(part):
+			n += 1
+	return n
+
+
+func parts_left(part: StringName) -> int:
+	return maxi(0, part_count(part) - given_count(part))
+
+
+static func is_head(part: StringName) -> bool:
+	return bool(DB.sacrifice(part).get("head", false))
+
+
+## Sztuki pozostale poza Glowa (0 = zostala sama Glowa albo cialo oddane).
+func others_left() -> int:
+	var n := 0
+	for sp: Variant in DB.sacrifices:
+		var p := StringName(str((sp as Dictionary).get("part", "")))
+		if not is_head(p):
+			n += parts_left(p)
+	return n
+
+
+## Glowa jako ostatnia czesc = smierc body_gone (bez piasku).
+func is_fatal(part: StringName) -> bool:
+	return is_head(part) and others_left() == 0
+
+
+## Piasek za nastepna sztuke (s): sand_s × sacrifice_first_sand_mult przy pierwszej czesci w zyciu; 0 przy smierci.
+func sand_for(part: StringName) -> float:
+	if is_fatal(part):
+		return 0.0
+	var base := DB.balance.resolve_num(DB.sacrifice(part).get("sand_s", 0))
+	if sacrificed.is_empty():
+		base *= effects.stat(&"sacrifice_first_sand_mult")
+	return base
+
+
+## Oddaje jedna sztuke (sprawdz can_sacrifice wczesniej): piasek teraz (zrodlo sacrifice – nie zabojstwo, poza
+## limitem C3), kara do konca zycia (zrodlo sacrifice:<part>:<n>, kary sumuja sie; zeton kind bad), bez Lat (D247)
+## -> body_part_sacrificed {part, index, left, count, head, fatal, first, sand_s, stat, op, value, before, after}.
+## Ostatnia sztuka poza Glowa -> head_only_reached + Meta.totals.head_only. Glowa jako ostatnia -> kwestia demona
+## DEMON_BODY_GONE i GameAPI.end_life(body_gone).
 func sacrifice(part: StringName) -> Dictionary:
 	var sp := DB.sacrifice(part)
+	var head := is_head(part)
+	var fatal := is_fatal(part)
+	var first := sacrificed.is_empty()
+	var sand_s := sand_for(part)
+	var index := given_count(part) + 1
 	var effect := _sacrifice_effect(sp)
-	if sp.has("chip"):
+	if sp.has("chip") and not effect.is_empty():
 		effect["chip"] = (sp["chip"] as Dictionary).duplicate(true)
 	var stat_id := StringName(str(effect.get("stat", "")))
-	var before := effects.stat(stat_id)
-	var sand_s := DB.balance.resolve_num(sp.get("sand_s", 0))
-	Hourglass.add_sand(DB.balance.s_to_ticks(sand_s), &"sacrifice")
-	effects.apply_effect(effect, StringName("sacrifice:%s" % part))
-	var after := effects.stat(stat_id)
-	var row := {"part": String(part), "stat": String(stat_id), "before": before, "after": after}
-	sacrificed.append(row)
+	var has_stat := stat_id != &"" and effects.layer.has_stat(stat_id)
+	var before := effects.stat(stat_id) if has_stat else 0.0
+	if sand_s > 0.0:
+		Hourglass.add_sand(DB.balance.s_to_ticks(sand_s), &"sacrifice")
+	if effect.has("type"):
+		effects.apply_effect(effect, StringName("sacrifice:%s:%d" % [part, index]))
+	var after := effects.stat(stat_id) if has_stat else 0.0
+	sacrificed.append({"part": String(part), "index": index, "sand_s": sand_s, "stat": String(stat_id),
+		"before": before, "after": after, "head": head})
+	if head:
+		head_given = true
 	if Run.counter != null:
 		Run.counter.refresh_ransom()
-	var years := float(DB.balance.get_value("years.chapel_years_each", 0.0))
 	var payload := {
-		"part": String(part), "sand_s": sand_s, "stat": String(stat_id), "op": str(effect.get("op", "")),
+		"part": String(part), "index": index, "left": parts_left(part), "count": part_count(part), "head": head,
+		"fatal": fatal, "first": first, "sand_s": sand_s, "stat": String(stat_id), "op": str(effect.get("op", "")),
 		"value": float(effect.get("value", 0.0)), "before": before, "after": after,
-		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "years": years,
+		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 	}
 	EventBus.emit(&"body_part_sacrificed", payload)
-	# M9 (Q-166 p. 2, L2 – ROBOCZE): kazda czesc ciala dodatkowo +years.chapel_years_each lat (zrodlo chapel).
-	if years > 0.0 and Run.years_sys != null:
-		Run.years_sys.add_years(years, &"chapel")
+	if not head and not head_only and others_left() == 0 and parts_left(_head_part()) > 0:
+		head_only = true
+		Meta.totals[TOTAL_HEAD_ONLY] = int(Meta.totals.get(TOTAL_HEAD_ONLY, 0)) + 1
+		EventBus.emit(&"head_only_reached", {
+			"parts_given": sacrificed.size(), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
+			"total": int(Meta.totals[TOTAL_HEAD_ONLY]),
+		})
+		if Run.demon != null:
+			Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_HEAD_ONLY")
+	if fatal:
+		if Run.demon != null:
+			Run.demon.say(DemonSystem.KIND_DIALOG, "DEMON_BODY_GONE")
+		GameAPI.end_life(DEATH_BODY_GONE)
 	return payload
 
 
-## Efekt kary Kaplicy z rozwiazana liczba: effect.value moze byc sciezka w balance.json
-## (backroom.sacrifice.<part>.value, --override dziala – Q-090).
+## Laczny piasek z czesci ciala w zyciu (s) – podsumowanie.
+func sacrifice_sand_s() -> float:
+	var total := 0.0
+	for s: Dictionary in sacrificed:
+		total += float(s["sand_s"])
+	return total
+
+
+func _head_part() -> StringName:
+	for sp: Variant in DB.sacrifices:
+		var p := StringName(str((sp as Dictionary).get("part", "")))
+		if is_head(p):
+			return p
+	return &""
+
+
+## Efekt kary z rozwiazana liczba: effect.value moze byc sciezka w balance.json
+## (backroom.sacrifice.<part>.value, --override dziala – Q-090). Glowa: {} (bez kary).
 func _sacrifice_effect(sp: Dictionary) -> Dictionary:
 	var effect: Dictionary = (sp.get("effect", {}) as Dictionary).duplicate(true)
 	if effect.has("value"):
@@ -302,11 +406,15 @@ func to_json() -> Dictionary:
 		var part := StringName(str((sp as Dictionary).get("part", "")))
 		var eff := _sacrifice_effect(sp)
 		var st := StringName(str(eff.get("stat", "")))
+		var has_stat := st != &"" and effects.layer.has_stat(st)
+		var cs := can_sacrifice(part)
 		parts.append({
-			"part": String(part), "sand_s": DB.balance.resolve_num(sp.get("sand_s", 0)), "stat": String(st),
-			"op": str(eff.get("op", "")), "value": eff.get("value", 0), "now": effects.stat(st),
-			"preview": _preview_after(eff), "given": is_sacrificed(part), "name_key": str(sp.get("name_key", "")),
-			"penalty_key": str(sp.get("penalty_key", "")),
+			"part": String(part), "count": part_count(part), "given": given_count(part), "left": parts_left(part),
+			"head": is_head(part), "fatal": is_fatal(part), "sand_s": sand_for(part),
+			"sand_base_s": DB.balance.resolve_num(sp.get("sand_s", 0)), "stat": String(st),
+			"op": str(eff.get("op", "")), "value": eff.get("value", 0), "now": effects.stat(st) if has_stat else 0.0,
+			"preview": _preview_after(eff), "locked_why": "" if bool(cs["ok"]) else String(cs["why"]),
+			"name_key": str(sp.get("name_key", "")), "penalty_key": str(sp.get("penalty_key", "")),
 			"penalty_args": TextFmt.args(sp.get("desc_args", {}), sp) if sp.get("desc_args", null) is Dictionary else {},
 			"icon_id": str((sp.get("chip", {}) as Dictionary).get("icon_id", "")),
 		})
@@ -314,10 +422,11 @@ func to_json() -> Dictionary:
 		"rooms": list, "keys": Run.keys, "all_open": all_open(), "key_targets": key_targets().map(
 			func(t: StringName) -> String: return String(t)), "key_slots": key_slots, "keys_used": keys_used.duplicate(),
 		"sacrifices": parts, "sacrificed": sacrificed.duplicate(true), "slot_max": _max_spots(),
+		"head_given": head_given, "head_only": head_only, "first_sand_mult": effects.stat(&"sacrifice_first_sand_mult"),
 	}
 
 
-## Wartosc statu po oddaniu czesci (karta Kaplicy „przed → po” – F9): przelicza na kopii warstwy.
+## Wartosc statu po oddaniu nastepnej sztuki (karta Rzezni „przed → po” – F9): przelicza na kopii warstwy.
 func _preview_after(eff: Dictionary) -> float:
 	var st := StringName(str(eff.get("stat", "")))
 	if not effects.layer.has_stat(st):

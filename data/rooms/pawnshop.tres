@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/room_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pawnshop"
+name_key = "ROOM_PAWNSHOP_NAME"
+desc_key = "ROOM_PAWNSHOP_DESC"
+kind = &"start"
+map_pos = Vector2(406, 229)
+art_idle = &"map_pawnshop"
+art_locked = &"map_pawnshop_locked"
+art_work = &"map_pawnshop_work"
+screen_id = &"pawnshop"
+screen_milestone = "M4"
+note = "Lombard Ciała · D247 (zastępuje Kaplicę Z5) · sprzedaż części ciała (data/sacrifices.json) · otwarta od startu · art map_pawnshop* (placeholder – grafika Kaplicy) · nazwa robocza"

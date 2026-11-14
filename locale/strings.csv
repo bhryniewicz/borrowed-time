@@ -214,8 +214,8 @@ PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
 PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} sand.,Każda zbudowana Maszyna oddaje {s} piasku.
 PERK_MASTERS_WORKSHOP_NAME,MASTER'S WORKSHOP,WARSZTAT MISTRZA
 PERK_MASTERS_WORKSHOP_DESC,"The Scrapyard stands built from the start, and Backroom upgrades cost {pct}% less.","Złomowisko stoi zbudowane od startu, a ulepszenia Zaplecza kosztują {pct}% mniej."
-PERK_CHAPEL_KEY_NAME,CHAPEL KEY,KLUCZ KAPLICY
-PERK_CHAPEL_KEY_DESC,"The Chapel stands open from the start of every life, no key spent.","Kaplica jest otwarta od startu każdego życia, bez zużycia klucza."
+PERK_CHAPEL_KEY_NAME,PAWN TICKET,LOMBARDOWY KWIT
+PERK_CHAPEL_KEY_DESC,"The first part you sell each life fetches +{n}% sand.","Pierwsza część, którą sprzedasz w życiu, daje +{n}% piasku."
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
 PERK_MERCY_LEDGER_DESC,+{pts} pts chance for a Survivor.,+{pts} pkt szansy na Ocalonego.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
@@ -320,7 +320,7 @@ WHY_NO_KEY,NO KEY,BRAK KLUCZA
 WHY_NOT_LOCKED,ALREADY OPEN,JUŻ OTWARTE
 WHY_FLOOR_FULL,FLOOR FULL,POSADZKA PEŁNA
 WHY_ALREADY,GIVEN,ODDANE
-WHY_CHAPEL_CLOSED,CHAPEL LOCKED,KAPLICA ZAMKNIĘTA
+WHY_HEAD_GONE,HEAD SOLD,GŁOWA SPRZEDANA
 WHY_BUILT,BUILT,ZBUDOWANE
 WHY_NOT_BUILDABLE,CAN'T BUILD,NIE DO ZBUDOWANIA
 WHY_NO_SLOT,NO CRYSTAL SLOT,BRAK SLOTU
@@ -376,22 +376,28 @@ ROOM_SCRAPYARD_NAME,SCRAPYARD,ZŁOMOWISKO
 ROOM_SCRAPYARD_DESC,+5 scrap every minute.,+5 Złomu co minutę.
 ROOM_WORKSHOP_NAME,WORKSHOP,WARSZTAT
 ROOM_WORKSHOP_DESC,Every machine you build and every schematic you buy costs 15% less sand until you die.,Każda budowana Maszyna i każdy kupiony schemat kosztuje 15% mniej piasku do końca życia.
-ROOM_CHAPEL_NAME,CHAPEL,KAPLICA
-ROOM_CHAPEL_DESC,Give a piece of yourself for time.,Oddaj kawałek siebie za czas.
+ROOM_PAWNSHOP_NAME,FLESH PAWNSHOP,LOMBARD CIAŁA
+ROOM_PAWNSHOP_DESC,"Sell yourself piece by piece for time. Nothing grows back.","Sprzedawaj siebie kawałek po kawałku za czas. Nic nie odrasta."
 SACRIFICE_FINGER_NAME,FINGER,PALEC
-SACRIFICE_FINGER_PENALTY,BUILD SAND {v},PIASEK BUDOWY {v}
+SACRIFICE_FINGER_PENALTY,BUILDING COSTS +{v}% SAND,BUDOWA DROŻSZA O {v}% PIASKU
 SACRIFICE_EAR_NAME,EAR,UCHO
-SACRIFICE_EAR_PENALTY,STREAK {a} S > {b} S,PASSA {a} S > {b} S
+SACRIFICE_EAR_PENALTY,STREAK WINDOW -{v}%: DEAF TO THE CLOCK,OKNO PASSY -{v}%: GŁUCHY NA ZEGAR
 SACRIFICE_EYE_NAME,EYE,OKO
-SACRIFICE_EYE_PENALTY,RANSOM -{a}% > -{b}%,OKUP -{a}% > -{b}%
+SACRIFICE_EYE_PENALTY,RANSOM -{v}%: HALF BLIND TO PRICES,OKUP -{v}%: ŚLEPY NA CENY
 SACRIFICE_HAND_NAME,HAND,DŁOŃ
-SACRIFICE_HAND_PENALTY,HELPER SLOTS {v},MIEJSCA POMOCNIKÓW {v}
+SACRIFICE_HAND_PENALTY,HELPERS -{v}% SPEED: SHAKY HANDS,POMOCNICY -{v}% TEMPA: DRŻĄCE RĘCE
+SACRIFICE_LEG_NAME,LEG,NOGA
+SACRIFICE_LEG_PENALTY,MACHINES {v}% SLOWER: NO ONE TO KICK THEM,MASZYNY WOLNIEJ O {v}%: NIE MA CZYM ICH KOPNĄĆ
+SACRIFICE_HEAD_NAME,HEAD,GŁOWA
+SACRIFICE_HEAD_PENALTY,NOTHING ELSE TO SELL. SELL THIS LAST AND YOU DIE.,NIC WIĘCEJ NIE SPRZEDASZ. SPRZEDASZ JĄ OSTATNIĄ – UMIERASZ.
+DEMON_BODY_GONE,"Every last piece, sold. Nothing left to haggle with.","Wszystko do ostatniego kawałka sprzedane. Nie ma już czym się targować."
+DEMON_HEAD_ONLY,"Just a head now. Still thinking? Admirable.","Sama głowa. Jeszcze myślisz? Godne podziwu."
 TUT_FIRST_COUNTER,Everything has a price. Mine are honest.,Wszystko ma cenę. Moje są uczciwe.
 TUT_FIRST_BACKROOM,"The back rooms. Time doesn't stop here, so don't dawdle.","Zaplecze. Czas tu nie staje, więc nie zwlekaj."
 TUT_FIRST_CRYSTAL,Put it in a machine. It'll know what to do.,"Włóż go do Maszyny. Będzie wiedział, co robić."
 TUT_FIRST_KEY,A key. It opens a door back there – or makes room for one more machine. Your choice.,Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.
 TUT_FIRST_WORKSHOP,The workshop. Every machine you build and every schematic you buy from now on costs less sand.,"Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku."
-TUT_FIRST_CHAPEL,The chapel. Give a piece of yourself for time. The piece doesn't grow back.,Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.
+TUT_FIRST_PAWNSHOP,"The pawnshop. Sell a piece of yourself for time. It doesn't grow back.","Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie."
 TUT_FIRST_SACRIFICE,That won't grow back.,To nie odrośnie.
 TUT_FIRST_RESTOCK,Fresh stones on the counter. Take your pick.,Świeże kamienie na ladzie. Wybieraj.
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
@@ -470,7 +476,6 @@ UI_OWNED_FMT,{n} OWNED,MASZ {n}
 UI_KEYS_FMT,KEYS {n},KLUCZE {n}
 UI_LOCKED_KEY,LOCKED · KEY,ZAMKNIĘTE · KLUCZ
 UI_OPEN,OPEN,OTWARTE
-UI_SACRIFICE_ROOM,SACRIFICE ROOM,POKÓJ OFIARY
 UI_PRODUCE_FMT,+{n} · {t},+{n} · {t}
 UI_PRODUCE_EVERY_FMT,+{n} SCRAP EVERY {every} · NEXT {t},+{n} ZŁOMU CO {every} · NASTĘPNY {t}
 UI_TRAY,TRAY,TACA
@@ -479,16 +484,27 @@ UI_NAV_BACKROOM,< BACKROOM,< ZAPLECZE
 UI_NAV_CHOIR,THE CHOIR,CHÓR
 UI_NAV_ALEMBIC,THE ALEMBIC,ALEMBIK
 UI_NAV_HOOKS,HOOKS & FURNACE,HAKOWNIA I PIEC
-UI_NAV_CHAPEL,CHAPEL,KAPLICA
 UI_USE_KEY,USE A KEY,UŻYJ KLUCZA
-UI_THE_CHAPEL,THE CHAPEL,KAPLICA
-UI_CHAPEL_SUB,"SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH","POKÓJ OFIARY · PIASEK TERAZ, KARA DO ŚMIERCI"
-UI_CHAPEL_HELP,Each part can be given once per life. The penalty shows in the HUD as a small badge.,Każdą część można oddać raz na życie. Kara wisi w HUD jako mała plakietka.
 UI_SAND_NOW,SAND NOW,PIASEK TERAZ
+UI_NAV_PAWNSHOP,PAWNSHOP,LOMBARD
+UI_PAWNSHOP_SUB,SAND NOW · A PENALTY UNTIL DEATH,PIASEK TERAZ · KARA DO ŚMIERCI
+UI_PAWNSHOP_HINT,EACH PIECE ONCE PER LIFE,KAŻDA SZTUKA RAZ NA ŻYCIE
+UI_PAWNSHOP_SAY,"Every piece has a price. I pay in time.","Każdy kawałek ma swoją cenę. Płacę czasem."
+UI_PAWNSHOP_WHO,THE BLOCK,PIENIEK
+UI_PAWNSHOP_CAP,"Cut once, paid at once. The cleaver stays, the bill stays until you die.","Jedno cięcie, zapłata od ręki. Tasak zostaje, rachunek zostaje do śmierci."
+UI_PAWNSHOP_LEFT_FMT,{n} / {max} LEFT,ZOSTAŁO {n} / {max}
+UI_PAWNSHOP_SELL,SELL,SPRZEDAJ
+UI_PAWNSHOP_SELL_FATAL,SELL · DIE,SPRZEDAJ · ŚMIERĆ
+UI_PAWNSHOP_FATAL,LAST PIECE · SELLING IT KILLS YOU,OSTATNIA CZĘŚĆ · SPRZEDAŻ = ŚMIERĆ
+UI_PAWNSHOP_HEAD_LOCKS,LOCKS EVERY OTHER PIECE,ZAMYKA WSZYSTKIE INNE CZĘŚCI
+UI_PAWNSHOP_SOLD,SOLD,SPRZEDANE
+UI_PAWNSHOP_SOLD_FMT,SOLD {n} / {max},SPRZEDANE {n} / {max}
+UI_PAWNSHOP_FIRST_FMT,FIRST ×{m},PIERWSZA ×{m}
+UI_PAWNSHOP_HELP,"Any order. Each piece sells once per life and its penalty stays until death. Sell the head early and the rest is locked; sell it last and you die.","Dowolna kolejność. Każda sztuka raz na życie, kara zostaje do śmierci. Głowa sprzedana wcześniej zamyka resztę; sprzedana jako ostatnia – umierasz."
+UI_PAWNSHOP_MAP_LINE,SELL FOR SAND,SPRZEDAJ ZA PIASEK
+UI_BODY_GONE,SOLD TO THE BONE,SPRZEDANY DO KOŚCI
 UI_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
 UI_GIVEN,GIVEN,ODDANE
-UI_GIVE_FMT,GIVE THE {part},ODDAJ: {part}
-UI_GIVEN_FMT,{n} / {max} GIVEN,ODDANE {n} / {max}
 UI_DEMON_NOTE,"Time, crystals and boosts. The sand keeps falling at the counter.","Czas, kryształy i dopalacze. Przy Ladzie piasek dalej spada."
 UI_TIME_STOPS,THE SAND KEEPS FALLING,PIASEK DALEJ SPADA
 MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
@@ -797,7 +813,6 @@ UI_MAX,MAX,MAKS.
 UI_DEMON_SAY_HOOKS,"Hang what they left behind, or burn it for time.","Powieś, co po nich zostało, albo spal to za czas."
 UI_DEMON_SAY_CHOIR,Let them sing for me. Their voices pay in Souls.,Niech śpiewają dla mnie. Ich głosy płacą Duszami.
 UI_DEMON_SAY_ALEMBIC,"Pour a man in, pour a stone out. Do not ask how.","Wlej człowieka, wylej kamień. Nie pytaj jak."
-UI_DEMON_SAY_CHAPEL,A finger for a little time. A bargain.,Palec za odrobinę czasu. Okazja.
 UI_MARKED_STREAM_FMT,+{n} IN {t} ({i}/{max}),+{n} ZA {t} ({i}/{max})
 UI_MARKED_YEARS_FMT,MARKED · KILL: +{kill} YEARS · SPARE: +{spare} YEARS,NAZNACZONY · ZABÓJSTWO: +{kill} LAT · OCALENIE: +{spare} LAT
 UI_VICTIM_PTS_FMT,SPECIAL DAMNED: {pts} PTS IN THE TRIAL,SZCZEGÓLNY: {pts} PKT W PRÓBIE
@@ -1726,7 +1741,6 @@ UI_BR_HINT_MAP,CLICK A ROOM TO ENTER,KLIKNIJ POMIESZCZENIE
 UI_BR_HINT_CHOIR,"CLICK A GUEST, THEN A SEAT","KLIKNIJ GOŚCIA, POTEM MIEJSCE"
 UI_BR_HINT_ALEMBIC,"CLICK A GUEST, THEN POUR HIM IN","KLIKNIJ GOŚCIA, POTEM WLEJ GO"
 UI_BR_HINT_HOOKS,"CLICK A TROPHY, THEN A HOOK OR THE FIRE","KLIKNIJ TROFEUM, POTEM HAK ALBO OGIEŃ"
-UI_BR_HINT_CHAPEL,EACH PART ONCE PER LIFE,KAŻDA CZĘŚĆ RAZ NA ŻYCIE
 UI_BR_ROOM,ROOM,POMIESZCZENIE
 UI_BR_ENTER,ENTER,WEJDŹ
 UI_BR_DECIDE,DECIDE,DECYDUJ
@@ -1741,8 +1755,6 @@ UI_BR_ALEMBIC_WHO,THE VEILED ONE,ZAWOALOWANY
 UI_BR_ALEMBIC_CAP,"He watches the kettles himself. What goes in is his; what comes out, he lends you.","Sam pilnuje kotłów. Co wchodzi, jest jego; co wychodzi, tylko ci pożycza."
 UI_BR_HOOKS_WHO,THE HOOKS & FURNACE,HAKOWNIA I PIEC
 UI_BR_HOOKS_CAP,"What the dead leave behind hangs here, or feeds the fire for a little more sand.","Co zostało po zmarłych, wisi tutaj albo karmi ogień za trochę piasku."
-UI_BR_CHAPEL_WHO,THE ALTAR,OŁTARZ
-UI_BR_CHAPEL_CAP,"Cut once, paid at once. The cleaver stays, the bill stays until you die.","Jedno cięcie, zapłata od ręki. Tasak zostaje, rachunek zostaje do śmierci."
 UI_BR_SINGING,SINGING,ŚPIEWA
 UI_BR_FREE_SEAT,FREE SEAT,WOLNE MIEJSCE
 UI_BR_DOOR,DOOR,DRZWI

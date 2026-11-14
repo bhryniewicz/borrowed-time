@@ -17,7 +17,7 @@ const ANIM_BY_SCREEN := {
 	"build": &"sand", "upgrade_tree": &"sand",
 	"drafting": &"ink", "scar_tree": &"ink",
 	"counter": &"hourglass",
-	"envelope": &"veil", "backroom": &"veil", "chapel": &"veil", "choir": &"veil", "alembic": &"veil",
+	"envelope": &"veil", "backroom": &"veil", "pawnshop": &"veil", "choir": &"veil", "alembic": &"veil",
 	"hooks": &"veil", "scrapyard": &"veil",
 	"hand": &"veil", "offer": &"veil",
 }

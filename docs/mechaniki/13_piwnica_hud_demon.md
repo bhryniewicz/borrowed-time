@@ -40,7 +40,7 @@ Piwnica (`ScreenCellar`) to ekran, na którym gracz spędza całe życie; czas p
 | 1 | Klepsydra | sprite 64 px, timer `2:47` (styl `Timer`), tempo `1.0 S/S`, `LIFE 3`; alarm: `hourglass_alarm`, ramka `alarm`; `+1` za zabójstwo | `HourglassHud` |
 | 2 | Lata | `YEARS 47 / 100`, pasek z kreskami 25/50/75/90 (przekreślone zaliczone), ikona Pieczęci | `YearsMeter` |
 | 3 | Pasek `KILLS` | licznik zabójstw w życiu + Passa (`STREAK ×1.45`, 20 kresek) | `KillsBar`, `StreakMeter` |
-| 4 | Żetony efektów | boony/klątwy z licznikami, Pakty (`DEMON'S LOAN −2:30 IN 2:59`), Łaski (stałe), Kajdany (ikony 24×24 ×2, Ostatnie 48), plakietki kar Kaplicy, `MARKED +1 IN 0:22`, `FRENZY 0:21` | `EffectToken`, `ShackleIcon`, `ChapelBadge` |
+| 4 | Żetony efektów | boony/klątwy z licznikami, Pakty (`DEMON'S LOAN −2:30 IN 2:59`), Łaski (stałe), Kajdany (ikony 24×24 ×2, Ostatnie 48), plakietki kar Lombardu Ciała (żeton na sztukę, D247), `MARKED +1 IN 0:22`, `FRENZY 0:21` | `EffectToken`, `ShackleIcon`, `ChapelBadge` |
 | 5 | Krew | kafel: ikona kropli, liczba; pod spodem Passa | `ResourceTile blood` |
 | 6 | Dusze | kafel: płomyk `grace`, liczba; pod spodem `CHOIR 4 · +20 / 20s` z licznikiem | `ResourceTile souls` |
 | 7 | Zasoby 3×2 | `SCRAP 12`, `CRYSTALS 2`, `SLOTS 5/8`, `HELPERS 1/2`, `HOOKS 1/2 · TRAY 2/4`, `KEYS 0` (bez Mechanizmu – D14; Krew, Dusze i Lata mają własne kafle 2/5/6; ROBOCZE układ). **`KEYS n` jest klikalny** przy n ≥ 1: klik → okno wyboru Klucza `KeyChoicePopup` (D1) z 2–3 opcjami: `OPEN · WORKSHOP` / `OPEN · CHAPEL` (tylko zamknięte), `+1 SLOT` (zawsze; `FLOOR FULL` gdy 15 miejsc zajętych), poniżej mniejszy `+1 YEAR`; `CANCEL`/Esc bez zużycia; czas płynie. Kafel `SLOTS` po Kluczu `+1 SLOT` pokazuje np. `SLOTS 5/9 (+1 KEY)` w tooltipie; po otwarciu Warsztatu obok `SLOTS` mały żeton `−15% SAND` (D14b) | `ResourceCounter` ×6, `KeyChoicePopup` |
@@ -126,7 +126,7 @@ Czego demon nie robi: nie wisi jako portret, **nie jest skrótem do Lady** (zak�
 - Tylko paleta tokenów (`void`, `void-2`, `panel`, `wall-seam`, `ash-light`, `bone`, `bone-shade`, `flesh`, `flesh-dark`, `blood`, `scab`, `alarm`, `grace`, `grace-dark`, `ink`, `bulb-glow`, `pause-stripe`), bez przezroczystości (wyjątek: ikony Drzewa Blizn), światło z góry-lewej, obrys 1 px `void`.
 - Fonty: Silkscreen (nagłówki, timer) z fallbackiem Pixelify Sans; teksty EN przez `tr()`.
 - Animacje: 12 fps, hit-stop 0,08 s, wstrząs max 1–2 px; „ogranicz ruch” zmienia tylko stany.
-- Krew ograniczona: warianty `_reduced`, `BloodStain` ukryte, ikony Kaplicy z opatrunkiem.
+- Krew ograniczona: warianty `_reduced`, `BloodStain` ukryte, ikony Lombardu Ciała z opatrunkiem.
 
 ---
 

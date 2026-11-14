@@ -260,6 +260,21 @@ Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Ws
 Po co: tekst sugeruje pauzę, której już nie ma.
 Blokuje: nie.
 
+### Q-296 · od: mechanik (D247) → do: grafik · 2026-11-14
+Potrzeba (stan 14.11: ekran, mapa, popup i ikony zrobione przez Grafika; **zostaje grafika „DO NARYSOWANIA”**):
+(1) panorama Zaplecza z Lombardem Ciała; (2) ilustracja Lombardu zamiast Kaplicy (`map_pawnshop*`, dziś tymczasowo `map_chapel*`); (3) Noga i Głowa v3 (`sacrifice_leg_32`, `sacrifice_head_32` + ilustracje). Pierwotny zakres prośby (wszystko poza tym już wykonane): ekran `pawnshop` (zamiast `chapel_screen`), mapa Zaplecza bez Kaplicy za kluczem, `KeyChoicePopup` bez `OPEN · CHAPEL`, art `map_pawnshop*` (pomieszczenie używa tymczasowo `map_chapel*` w `data/rooms/pawnshop.tres`), ikony `sacrifice_leg_32`, `sacrifice_head_32`, tytuł podsumowania dla `reason: body_gone`, `hint_target` samouczka `pawnshop_block`, `screen_music.pawnshop` (dopisane w `data/audio.json`). Kontrakt: `docs/mechaniki/API.md` (akcja `sacrifice`, `snapshot.run.backroom.sacrifices[]`, `body_part_sacrificed`, `head_only_reached`), `08` §2.4 i §4.
+Blokuje: nie (logika działa headless).
+
+### Q-297 · od: mechanik (D247) → do: analityk · 2026-11-14
+Potrzeba: metryki Lombardu Ciała: `body_part_share`, `sacrifice_sand_s`, `head_only_rate`, `body_gone_rate`; `tools/sim/metrics.py:2250` liczy jeszcze `key_used target == chapel` (cel już nie istnieje). Polityka botów: `economy.sacrifice` + nowy klucz `sacrifice_head: true` (domyślnie bot nie oddaje Głowy – `BotBase.allow_head`); bot losowy sprzedaje teraz części od startu (Lombard Ciała bez Klucza). Liczby ROBOCZE: `backroom.sacrifice.<part>.{count, sand_s, value}` – dźwignie `--override`.
+Zrobione (Analityk, 14.11): metryki `body_part_share`, `body_part_sand_by_part`, `sacrifice_sand_s`, `sacrifice_first_at_s`, `head_given(_at_s)`, `head_only_rate`, `body_gone_rate`, `tribute_*` (w tym `tribute_sand_lost_by_n`) w `tools/sim/metrics.py`; grupa lat `chapel` usunięta; `sim/boty/*.json` bez `chapel`; scenariusze Kaplicy w `sim/scenariusze/archiwum/`, nowe `sim/scenariusze/d247/`; wynik `sim/wyniki/2026-11-14-d247-lombard/`, propozycja P-095.
+Blokuje: nie.
+
+### Q-301 · od: analityk (D247) → do: mechanik · 2026-11-14
+Potrzeba: klucz polityki `economy.sacrifice_after_s` (bot sprzedaje z listy `sacrifice` dopiero po tylu sekundach życia, dodatkowo do `sacrifice_below_sand_s`) w `scripts/sim/bots/bot_strategy.gd` – dziś Głowę w minucie ~2 / ~10 da się tylko emulować progiem piasku (bot zamienia piasek w węzły, więc „< 450 s” = sekunda 12, a nie minuta 2). Opcjonalnie: dwa progi (`sacrifice_head_below_sand_s`), by sprzedać części na początku, a Głowę w kryzysie.
+Po co: pomiar Głowy w ustalonej minucie (D247 pkt Głowa).
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.
