@@ -20394,9 +20394,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-condemned.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Skazaniec 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20415,9 +20414,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-condemned-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Skazaniec) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20490,6 +20488,38 @@
       ]
     },
     {
+      "id": "head_char_condemned",
+      "file": "assets/sprites/characters/head_char_condemned.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_condemned_locked",
+      "file": "assets/sprites/characters/head_char_condemned_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_butcher",
       "file": "assets/sprites/characters/char_butcher.png",
       "size": [
@@ -20500,9 +20530,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-butcher.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Rzeźnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20521,9 +20550,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-butcher-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Rzeźnik) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20596,6 +20624,38 @@
       ]
     },
     {
+      "id": "head_char_butcher",
+      "file": "assets/sprites/characters/head_char_butcher.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_butcher_locked",
+      "file": "assets/sprites/characters/head_char_butcher_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_penitent",
       "file": "assets/sprites/characters/char_penitent.png",
       "size": [
@@ -20606,9 +20666,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-penitent.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Pokutnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20627,9 +20686,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-penitent-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Pokutnik) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20702,6 +20760,54 @@
       ]
     },
     {
+      "id": "head_char_penitent",
+      "file": "assets/sprites/characters/head_char_penitent.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_penitent_locked",
+      "file": "assets/sprites/characters/head_char_penitent_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_penitent_reduced",
+      "file": "assets/sprites/characters/head_char_penitent_reduced.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: head_char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4): miniatura głowy Pokutnika bez krwawych łez.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_gambler",
       "file": "assets/sprites/characters/char_gambler.png",
       "size": [
@@ -20712,9 +20818,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-gambler.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Hazardzista 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20733,9 +20838,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-gambler-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Hazardzista) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20808,6 +20912,38 @@
       ]
     },
     {
+      "id": "head_char_gambler",
+      "file": "assets/sprites/characters/head_char_gambler.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_gambler_locked",
+      "file": "assets/sprites/characters/head_char_gambler_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_clockmaker",
       "file": "assets/sprites/characters/char_clockmaker.png",
       "size": [
@@ -20818,9 +20954,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-clockmaker.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Zegarmistrz 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20839,9 +20974,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-clockmaker-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Zegarmistrz) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20914,6 +21048,38 @@
       ]
     },
     {
+      "id": "head_char_clockmaker",
+      "file": "assets/sprites/characters/head_char_clockmaker.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_clockmaker_locked",
+      "file": "assets/sprites/characters/head_char_clockmaker_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_condemned_reduced",
       "file": "assets/sprites/v3/reduced/char_condemned_reduced.png",
       "size": [
@@ -20924,8 +21090,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-condemned.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_condemned.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20944,8 +21110,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-butcher.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_butcher.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20964,8 +21130,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-penitent.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
