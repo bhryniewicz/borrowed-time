@@ -275,6 +275,11 @@ Potrzeba: klucz polityki `economy.sacrifice_after_s` (bot sprzedaje z listy `sac
 Po co: pomiar Głowy w ustalonej minucie (D247 pkt Głowa).
 Blokuje: nie.
 
+### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
+
+Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

@@ -12,9 +12,13 @@ const CLASSES: Array[StringName] = [&"executioner", &"confessor"]
 const SPRITE := {&"executioner": &"helper_executioner", &"confessor": &"helper_confessor"}
 const ICON := {&"executioner": &"icon_executioner_32", &"confessor": &"icon_confessor_32"}
 const NAME_KEY := {&"executioner": "HELPER_EXECUTIONER_NAME", &"confessor": "HELPER_CONFESSOR_NAME"}
-## Opaska na lewym ramieniu ofiary 24×36 (px grafiki); Ciężki/Zatwardziały – szerszy tors.
-const BAND_AT := Vector2i(6, 12)
-const BAND_AT_WIDE := Vector2i(4, 13)
+## Ofiary v4 (14.11): lewy górny róg opaski na ramieniu – px pliku sprite'a 144×216 (sylwetki v4, każda inna).
+const BAND_AT := {
+	&"victim_light": Vector2i(44, 93), &"victim_medium": Vector2i(26, 90), &"victim_heavy": Vector2i(23, 88),
+	&"victim_innocent": Vector2i(40, 93), &"victim_clockmaker": Vector2i(37, 86), &"victim_smith": Vector2i(27, 90),
+	&"victim_usurer": Vector2i(38, 88), &"victim_gambler": Vector2i(38, 83), &"victim_priest": Vector2i(38, 89),
+}
+const BAND_AT_DEFAULT := Vector2i(34, 90)
 const VICTIM_SCALE := 3
 
 static func state() -> Dictionary:
@@ -141,7 +145,8 @@ static func is_rare(s: Dictionary) -> bool:
 	return bool(s.get("rare", str(s.get("kind", "common")) != "common"))
 
 
-## Ofiara 24×36 ×`scale` z opaską Ocalonego (`survivor_band`); węzeł o rozmiarze sprite'a, (0,0) = lewy górny róg.
+## Ofiara (sprite v4, kadr dawnego 24×36 ×`scale`) z opaską Ocalonego (`survivor_band`); węzeł o rozmiarze
+## sprite'a, (0,0) = lewy górny róg. Ocalony = ten sam sprite ofiary + opaska (bez osobnych `surv.*`).
 static func victim_view(s: Dictionary, scale := VICTIM_SCALE, band := true) -> Control:
 	var weight := weight_of(s)
 	var def := DB.victim(weight) as VictimDef
@@ -156,8 +161,9 @@ static func victim_view(s: Dictionary, scale := VICTIM_SCALE, band := true) -> C
 	holder.size = spr.size
 	if band:
 		var b := UiAssets.sprite(&"survivor_band", scale)
-		var at := BAND_AT_WIDE if weight in [&"heavy", &"hardened"] else BAND_AT
-		b.position = Vector2(at) * scale
+		var at: Vector2i = BAND_AT.get(art, BAND_AT_DEFAULT)
+		var k := spr.size.x / maxf(1.0, float(spr.texture.get_width()))
+		b.position = (Vector2(at) * k).round()
 		holder.add_child(b)
 	return holder
 
