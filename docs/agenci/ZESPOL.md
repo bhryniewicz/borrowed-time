@@ -53,7 +53,7 @@ Agent zmienia tylko pliki ze swojej domeny. Potrzebuje zmiany gdzie indziej → 
 ```
 [Badacz, opcjonalnie] → Kustosz (brief z pliku kamienia) → Mechanik (kod, kontrakty, API, testy, headless)
   → Projektant perków (dane zawartości; gdy brak pracy – zadanie kontrolne)
-  → Grafik (sceny, UI, grafiki, assets.json, system designu) → Animator (taśmy, SpriteFrames, _reduced)
+  → Grafik (sceny, UI, grafiki, assets.json; system designu – pauza D235) → Animator (taśmy, SpriteFrames, _reduced)
   → Recenzent (harness + AC + 8 wymagań) → Kustosz (STAN, KOLEJKA, SLOWNIK, DECYZJE)
   → Analityk (regresja + rozszerzenie silnika; obowiązkowo) → Reżyser (commit na gałęzi kamienia)
   → [Promotor po M2, M5, M8, M12]
@@ -62,6 +62,15 @@ Agent zmienia tylko pliki ze swojej domeny. Potrzebuje zmiany gdzie indziej → 
 W każdym kamieniu biorą udział wszyscy agenci z ciągu (tabela „kamień → kto co robi” w `docs/kamienie_milowe/00_przeglad.md` §2). Kroki niezależne mogą iść równolegle (Grafik rysuje placeholder, gdy Mechanik pisze system). Testy z autorem: po **M2, M5, M8**.
 
 Uwaga: subagent dostaje narzędzie Artifact (system designu) tylko wtedy, gdy definicja agenta była wczytana w sesji. Po zmianie pliku agenta w `.claude/agents/` trzeba uruchomić nową sesję. Przy publikacji do artefaktu obowiązuje pełny odczyt artefaktu (bez `paths`).
+
+## Oszczędzanie tokenów i pauza systemu designu (decyzja autora 14.11.2026, D235–D236)
+
+- **System designu wstrzymany do odwołania (D235):** nikt nie publikuje do artefaktu, nie robi `ds_sync.py snapshot` i nie synchronizuje na starcie sesji (hooki Stop i `initialPrompt` Grafika i Animatora usunięte). Artefakt wolno tylko czytać wybiórczo (`path`/`paths` do konkretnej makiety lub README). Zmiany wyglądu opisuje się w `docs/grafika/`. Zasada „pełny odczyt przed publikacją” nie ma zastosowania, dopóki pauza trwa.
+- **Świeży agent na każdą falę (D236):** Reżyser nie wznawia długo działających agentów do nowych zadań; nowe zadanie = nowy agent z pełnym briefem (ścieżki, nazwy z API, wyniki poprzedników). Wznowienie tylko do krótkiej poprawki w tej samej fali.
+- **Czytanie fragmentami:** z `DECYZJE.md`, `KOLEJKA.md`, `STAN.md`, `API.md` agenci czytają tylko potrzebne fragmenty (grep po D/Q/nagłówku). Zamknięte wpisy trafiają do archiwów: `docs/KOLEJKA_ARCHIWUM.md`, `docs/DECYZJE_HISTORIA.md`.
+- **Harness:** w trakcie pracy tylko części, których agent dotyka; pełny `harness.py all` raz na koniec fali (Reżyser).
+- **Modele:** Kustosz, Projektant perków, Recenzent, Promotor – Sonnet; Mechanik, Grafik, Animator – Opus; Analityk – Opus tylko na wyraźne polecenie.
+- **Raporty krótkie:** wynik, pliki, nazwy dla innych agentów, otwarte sprawy – bez powtarzania briefu.
 
 ## Harness
 
