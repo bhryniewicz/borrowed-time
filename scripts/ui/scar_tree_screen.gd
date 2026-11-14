@@ -67,8 +67,8 @@ const NODE_MASK := preload("res://shaders/node_mask.gdshader")
 ## Z19: promień zewnętrzny okrągłego węzła wg rodzaju (px ekranu), ramka RING_W, ikona ICON_FRAC średnicy.
 const R_KIND := {"minor": 42.0, "root": 50.0, "notable": 48.0, "junction": 50.0, "pact": 58.0, "capstone": 54.0}
 const RING_W := 3.0
-const ICON_FRAC := 0.8
-const ICON_K := 2.32  # bok kafla ikony / promień przycięcia (slice v3)
+const ICON_FRAC := 0.86
+const ICON_K := 1.7  # bok kafla ikony / promień przycięcia (v4 15.11: rysunek ~66 % średnicy węzła, bez ucinania)
 const SHADOW := Vector2(6, 6)
 ## Przygaszenie ikon [nasycenie, mnożnik RGB]: dostępny – lekko, niedostępny – do 40 % (plan §3).
 const DIM_OPEN := [0.9, Vector3(0.8, 0.78, 0.8)]
