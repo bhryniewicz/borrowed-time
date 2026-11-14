@@ -1,6 +1,6 @@
 # Zaplecze (M4, Z3–Z5, D1, D14b): pomieszczenia z data/rooms/*.tres, stany locked / open / buildable / built,
 # BUILD Zlomowiska, produkcja (Zlomowisko: amount Zlomu co every_s czasu zycia bez pauz), Klucz z wyborem celu
-# (pomieszczenie / +1 Gniazdo / +1 rok – M9), Rzeznia (D247, data/sacrifices.json – czesci ciala: kazda sztuka raz
+# (pomieszczenie / +1 Gniazdo / +1 rok – M9), Rzeznia (D249, data/sacrifices.json – czesci ciala: kazda sztuka raz
 # na zycie, piasek + kara do konca zycia sumowana per sztuka; Glowa zamyka reszte albo – jako ostatnia – konczy zycie
 # powodem body_gone). Otwarcie pomieszczenia naklada on_open_effects (Warsztat: build_sand_mult ×0.85 – D14b) ze zrodlem
 # room:<id>. Czas na Zapleczu plynie (bez pauzy). Specyfikacja: docs/mechaniki/08_trofea_haki_zaplecze_lada.md §2.2–2.4.
@@ -31,14 +31,14 @@ const WHY_FLOOR_FULL: StringName = &"floor_full"
 const WHY_NOT_YET: StringName = &"not_yet"
 ## Wszystkie sztuki tej czesci juz oddane.
 const WHY_ALREADY: StringName = &"already"
-## Rzeznia zamknieta (tylko przy nadpisaniu danych – od D247 kind start).
+## Rzeznia zamknieta (tylko przy nadpisaniu danych – od D249 kind start).
 const WHY_ROOM_CLOSED: StringName = &"room_closed"
-## Glowa oddana – pozostale czesci zamkniete do konca zycia (D247).
+## Glowa oddana – pozostale czesci zamkniete do konca zycia (D249).
 const WHY_HEAD_GONE: StringName = &"head_gone"
 const PAWNSHOP: StringName = &"pawnshop"
-## Powod konca zycia po oddaniu Glowy jako ostatniej czesci (D247).
+## Powod konca zycia po oddaniu Glowy jako ostatniej czesci (D249).
 const DEATH_BODY_GONE: StringName = &"body_gone"
-## Licznik trwaly w Meta.totals – zycia, w ktorych zostala sama Glowa (D247, nagroda poza MVP – P29).
+## Licznik trwaly w Meta.totals – zycia, w ktorych zostala sama Glowa (D249, nagroda poza MVP – P29).
 const TOTAL_HEAD_ONLY := "head_only"
 
 var effects: EffectSystem
@@ -50,13 +50,15 @@ var opened_at: Dictionary = {}
 var produce_left: Dictionary = {}
 ## Oddane sztuki czesci ciala w kolejnosci: [{part, index, sand_s, before, after, stat, head}].
 var sacrificed: Array[Dictionary] = []
-## D247: Glowa oddana (reszta zamknieta) / zostala sama Glowa (wszystkie inne sztuki oddane) w tym zyciu.
+## D249: Glowa oddana (reszta zamknieta) / zostala sama Glowa (wszystkie inne sztuki oddane) w tym zyciu.
 var head_given: bool = false
 var head_only: bool = false
 ## Uzyte klucze w zyciu: [target] (metryka key_target_share).
 var keys_used: Array[String] = []
 ## Gniazda dodane Kluczem w zyciu (reset przy starcie – D1 p. 4).
 var key_slots: int = 0
+## Feedback 14.11.2026 (C): miejsca kupione na Ladzie (+1 SLOT) w zyciu.
+var bought_slots: int = 0
 
 
 func _init(effect_system: EffectSystem, floor_system: FloorSystem) -> void:
@@ -83,6 +85,7 @@ func start_life() -> void:
 	head_only = false
 	keys_used = []
 	key_slots = 0
+	bought_slots = 0
 	for res: Resource in DB.all(&"rooms"):
 		var def := res as RoomDef
 		if def == null:
@@ -229,7 +232,7 @@ func use_key(target: StringName) -> Dictionary:
 	return result
 
 
-# --- Rzeznia (D247) --------------------------------------------------------------------------------------------
+# --- Rzeznia (D249) --------------------------------------------------------------------------------------------
 
 ## {ok, why}: unknown, room_closed, head_gone (Glowa oddana – reszta zamknieta), already (wszystkie sztuki oddane).
 func can_sacrifice(part: StringName) -> Dictionary:
@@ -299,7 +302,7 @@ func sand_for(part: StringName) -> float:
 
 
 ## Oddaje jedna sztuke (sprawdz can_sacrifice wczesniej): piasek teraz (zrodlo sacrifice – nie zabojstwo, poza
-## limitem C3), kara do konca zycia (zrodlo sacrifice:<part>:<n>, kary sumuja sie; zeton kind bad), bez Lat (D247)
+## limitem C3), kara do konca zycia (zrodlo sacrifice:<part>:<n>, kary sumuja sie; zeton kind bad), bez Lat (D249)
 ## -> body_part_sacrificed {part, index, left, count, head, fatal, first, sand_s, stat, op, value, before, after}.
 ## Ostatnia sztuka poza Glowa -> head_only_reached + Meta.totals.head_only. Glowa jako ostatnia -> kwestia demona
 ## DEMON_BODY_GONE i GameAPI.end_life(body_gone).
@@ -421,7 +424,7 @@ func to_json() -> Dictionary:
 	return {
 		"rooms": list, "keys": Run.keys, "all_open": all_open(), "key_targets": key_targets().map(
 			func(t: StringName) -> String: return String(t)), "key_slots": key_slots, "keys_used": keys_used.duplicate(),
-		"sacrifices": parts, "sacrificed": sacrificed.duplicate(true), "slot_max": _max_spots(),
+		"bought_slots": bought_slots, "sacrifices": parts, "sacrificed": sacrificed.duplicate(true), "slot_max": _max_spots(),
 		"head_given": head_given, "head_only": head_only, "first_sand_mult": effects.stat(&"sacrifice_first_sand_mult"),
 	}
 
@@ -486,6 +489,23 @@ func _every_ticks(def: RoomDef) -> int:
 ## +1 SLOT do liczby miejsc posadzki (D1): min(backroom.key_slot_max_spots, miejsca siatki).
 func _max_spots() -> int:
 	return mini(int(DB.balance.get_value("backroom.key_slot_max_spots", 0)), floor_sys.size())
+
+
+## Limit miejsc posadzki (Klucz + Lada „+1 SLOT” lacznie – feedback 14.11.2026).
+func max_spots() -> int:
+	return _max_spots()
+
+
+## Feedback 14.11.2026 (C): +1 miejsce na Maszyne z Lady (efekt add_floor_slot) – ten sam limit co Klucz.
+## false = posadzka pelna -> nic. floor_slot_added {slots_total, source, bought}.
+func add_floor_slot(source: StringName) -> bool:
+	if Run.slots_total >= _max_spots():
+		return false
+	Run.slots_total += 1
+	bought_slots += 1
+	EventBus.emit(&"floor_slot_added", {"slots_total": Run.slots_total, "source": String(source),
+		"bought": bought_slots, "max": _max_spots(), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
+	return true
 
 
 static func _no(why: StringName) -> Dictionary:

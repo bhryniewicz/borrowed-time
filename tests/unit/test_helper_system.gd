@@ -29,6 +29,12 @@ func _b(path: String) -> Variant:
 	return DB.balance.get_value(path, null)
 
 
+## Dawny limit miejsc M6 (feedback 14.11.2026: domyslnie bez limitu – test_feedback_14_11).
+func _legacy_slots() -> void:
+	DB.balance.override("helpers.slots_block", true)
+	DB.balance.override("helpers.require_free_machine", false)
+
+
 func _sand_cage() -> MachineSystem.MachineInst:
 	return Run.machines.build(&"sand_cage", true)
 
@@ -48,6 +54,7 @@ func test_slots_2_plus_third_hand_minus_hand() -> void:
 
 
 func test_hand_blocks_only_new() -> void:
+	_legacy_slots()
 	_recruit("confessor")
 	_recruit("executioner")
 	Run.effects.add_mod(&"helper_slots_start", &"add", -1, &"sacrifice:hand")
@@ -72,6 +79,7 @@ func test_recruit_no_sand() -> void:
 
 
 func test_hire_growth_1_5_shared() -> void:
+	_legacy_slots()
 	Run.blood = 10000
 	Run.souls = 10000
 	Run.effects.add_mod(&"helper_slots_start", &"add", 2, &"perk:test")
@@ -85,6 +93,7 @@ func test_hire_growth_1_5_shared() -> void:
 
 
 func test_hire_needs_slot() -> void:
+	_legacy_slots()
 	Run.blood = 10000
 	_recruit("confessor")
 	_recruit("executioner")
@@ -183,6 +192,7 @@ func test_confessor_upkeep_sand() -> void:
 
 
 func test_dismiss_frees_slot() -> void:
+	_legacy_slots()
 	var h := _recruit("confessor")
 	_recruit("executioner")
 	assert_false(Run.helpers.can_add())
@@ -266,28 +276,53 @@ func test_actions_disabled_not_available() -> void:
 	assert_eq(r2["reason"], "not_available")
 
 
-## Recenzja M6 (uwaga 2): wyryty Quick Recruit przez Meta → start zycia → rekrutacja kosztuje
-## helpers.recruit_cost_s × wartosc efektu perka (dane: 15 × 0.8 = 0:12), ten sam koszt w akcji i w piasku.
+## D240 (perki specjalne): Quick Recruit = FIRST HIRE FREE – stat hire_free_first +N z danych perka. Pierwsza
+## rekrutacja w zyciu za 0:00 (koszt w akcji = koszt w kodzie, F9), kolejna – pelna cena helpers.recruit_cost_s.
 func test_quick_recruit_perk_cost_from_data() -> void:
 	GameAPI.end_life(&"test")
 	Meta.perks_owned.assign([&"quick_recruit"])
 	GameAPI.start_life({"seed": 64})
 	var perk: PerkDef = DB.perk(&"quick_recruit")
-	var mult := 1.0
+	var n := 0
 	for e: Dictionary in perk.effects:
-		if String(e.get("stat", "")) == "recruit_cost_mult":
-			mult *= float(e["value"])
-	assert_lt(mult, 1.0, "perk obniza koszt")
-	var want := float(_b("helpers.recruit_cost_s")) * mult
-	assert_almost_eq(Run.helpers.recruit_cost_s(), want, 0.001, "Quick Recruit 0:12 z danych")
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
-	var act := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
-		return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s.id)
-	assert_false(act.is_empty())
-	assert_almost_eq(float(act[0]["cost"].get("sand_s", -1.0)), want, 0.001, "koszt w akcji = koszt w kodzie (F9)")
-	var sand := Run.sand_ticks
-	assert_true(bool(GameAPI.decide({"id": "survivor_recruit", "params": act[0]["params"]})["ok"]))
-	assert_eq(Run.sand_ticks, sand - DB.balance.s_to_ticks(want))
+		if String(e.get("stat", "")) == "hire_free_first":
+			n += int(e["value"])
+	assert_gt(n, 0, "perk daje darmowe najmy")
+	assert_eq(Run.helpers.free_hires_left(), n)
+	assert_almost_eq(Run.helpers.recruit_cost_s(), 0.0, 0.001, "pierwsza rekrutacja za 0")
+	var full := float(_b("helpers.recruit_cost_s")) * Run.effects.stat(&"recruit_cost_mult")
+	for k in n:
+		var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
+		var act := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+			return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s.id)
+		assert_false(act.is_empty())
+		assert_almost_eq(float(act[0]["cost"].get("sand_s", -1.0)), 0.0, 0.001, "koszt w akcji = koszt w kodzie (F9)")
+		var sand := Run.sand_ticks
+		assert_true(bool(GameAPI.decide({"id": "survivor_recruit", "params": act[0]["params"]})["ok"]))
+		assert_eq(Run.sand_ticks, sand, "darmowa rekrutacja nie zabiera piasku")
+	assert_almost_eq(Run.helpers.recruit_cost_s(), full, 0.001, "po darmowych – pelna cena z danych")
+	var s2 := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
+	var act2 := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s2.id)
+	if not act2.is_empty():
+		assert_almost_eq(float(act2[0]["cost"].get("sand_s", -1.0)), full, 0.001, "pelna cena w akcji")
+	assert_eq(Run.helpers.free_hires_left(), 0)
+
+
+## D240: Third Hand – start_with_helper z jawna klasa confessor (nie choice) → Spowiednik na start zycia,
+## niezaleznie od rodziny Maszyny startowej i Meta.perk_choices.
+func test_third_hand_starts_with_confessor() -> void:
+	GameAPI.end_life(&"test")
+	var perk: PerkDef = DB.perk(&"third_hand")
+	assert_eq(str(perk.effects[0].get("class", "")), "confessor")
+	Meta.perks_owned.assign([&"third_hand"])
+	Meta.perk_choices = {"third_hand": "executioner"}
+	GameAPI.start_life({"seed": 65})
+	var classes: Array = []
+	for h in Run.helpers.list:
+		classes.append(String(h.def_id))
+	assert_eq(classes, ["confessor"], "jawna klasa wygrywa z perk_choices")
+	assert_true(GameAPI.perk_options(perk).is_empty(), "jawna klasa – bez wyboru klasy")
 
 
 ## D224 (Q50): helper_machine_speed_mult – Maszyna z aktywnym pomocnikiem pracuje szybciej (work_acc, jak Szal);

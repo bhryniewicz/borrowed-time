@@ -1,7 +1,7 @@
-# D247 · regresja standardowych botów przed (4a5e29e: Kaplica za Kluczem, D246 w kodzie) vs po (Lombard Ciała od startu).
+# D249 · regresja standardowych botów przed (4a5e29e: Kaplica za Kluczem, D248 w kodzie) vs po (Lombard Ciała od startu).
 # Boty krwawy/duszny/pol-na-pol nie mają polityki sprzedaży (jak dotąd); losowy sprzedaje części losowo, Głowy nie (allow_head false).
 nazwa: d247-regresja
-hipoteza: "Standardowe boty (bez polityki sprzedaży) po D247 mają życie i Blizny w ±5% punktu odniesienia; losowy zyskuje piasek z Lombardu bez Klucza"
+hipoteza: "Standardowe boty (bez polityki sprzedaży) po D249 mają życie i Blizny w ±5% punktu odniesienia; losowy zyskuje piasek z Lombardu bez Klucza"
 kryterium: "|Δ mediany life_length_s| ≤ 5% u krwawego/dusznego/pol-na-pol; losowy: sacrifice_sand_s > 0 i życie ≤ 1,8× punktu odniesienia"
 typ: regresja
 postacie: [condemned]

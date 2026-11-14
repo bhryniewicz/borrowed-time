@@ -97,7 +97,7 @@ Stos pauz: wiele powodów naraz jest dozwolonych; piasek rusza, gdy stos jest pu
 
 | Zasób | W kodzie | Skąd | Na co | Po śmierci |
 | --- | --- | --- | --- | --- |
-| Piasek (czas) | `sand` (float, s) | start 3:00; +1 s/zabójstwo (max 0:15/min); Upust; spalone Trofea +0:10 (w limicie C3, D101); Okup (wolniej); karty; Zegarmistrz w Chórze; Lombard Ciała (części ciała, D247); Ostatnia Szansa; Kwarc w Pokucie +3 s/ofiara | budowa Maszyn, schematy, Koperty (Czarna: sam piasek), rekrutacja 0:15, utrzymanie Spowiednika, Drzewko Maszyny | znika |
+| Piasek (czas) | `sand` (float, s) | start 3:00; +1 s/zabójstwo (max 0:15/min); Upust; spalone Trofea +0:10 (w limicie C3, D101); Okup (wolniej); karty; Zegarmistrz w Chórze; Lombard Ciała (części ciała, D249); Ostatnia Szansa; Kwarc w Pokucie +3 s/ofiara | budowa Maszyn, schematy, Koperty (Czarna: sam piasek), rekrutacja 0:15, utrzymanie Spowiednika, Drzewko Maszyny | znika |
 | Krew | `blood` (int, wielokrotności 5) | Wyrok, przegrana Próba (×2), karty, Sakiewka, Lichwiarz? (nie – Lichwiarz daje Dusze) | Maszyny Wyroku/Próby, Tłum, Haki, Koperty Szara/Czerwona, Upust, Danina, Szał, Kwarc, najem Kata, Złomowisko (część), utrzymanie Kata | znika |
 | Dusze | `souls` (int, wielokrotności 5) | Pokuta, wygrana Próba (×2), Chór (+5/20 s na Ocalonego), Alembik ×3, Lichwiarz, karty | Maszyny Pokuty/Próby, Sito, miejsca Chóru, kotły, Popielata, Okup, Łaska, Granat, najem Spowiednika, Złomowisko (część) | znikają |
 | Złom (jedyna część, D14, D14c) | `scrap` | start 0 (perk Scrap Stash 6); Złomowisko 5/min; rozbiórka 50%; karty; Kowal; Młot (Warsztat **nie** produkuje – daje −15% piasku na budowę, D14b) | Maszyny tier II–III (tier I tylko piasek), schematy | znika |

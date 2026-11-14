@@ -24,9 +24,9 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | Kajdany Wyschnięte Żyły | Kajdany (M9) | `stat_mod blood_mult_verdict mult 0.75` | |
 | Kajdany Tępe Ostrza | Kajdany (M9) | `stat_mod machine_cycle_mult_verdict mult 1.3` | |
 | Żałobny Welon | Łaska (M8) | `stat_mod souls_mult_penance mult 1.1` | |
-| Ucho (Lombard Ciała) | kara Lombardu (dawniej Kaplicy; D247) (M4, `data/sacrifices.json`) | `stat_mod streak_window_s mult 0.75` | 8 → 6 s (D74) |
+| Ucho (Lombard Ciała) | kara Lombardu (dawniej Kaplicy; D249) (M4, `data/sacrifices.json`) | `stat_mod streak_window_s mult 0.75` | 8 → 6 s (D74) |
 | Rzeźnik / Pokutnik (postać) | modyfikator (M11, dane Mechanika) | `stat_mod build_cost_mult_verdict mult 0.85` / `_penance 1.15` i odwrotnie | |
-| Warsztat / Palec | pokój / kara Lombardu Ciała (D247) | `stat_mod build_sand_mult mult 0.85` / `layer 1.25` (razem ×1,0625) | nie dotyczy zębatek |
+| Warsztat / Palec | pokój / kara Lombardu Ciała (D249) | `stat_mod build_sand_mult mult 0.85` / `layer 1.25` (razem ×1,0625) | nie dotyczy zębatek |
 | Zębatki SPEED, BLOOD, SOULS, TROPHY %, SURVIVOR %, WAVES, COOLDOWN | drzewko Maszyny (M10) | `stat_mod machine_cycle_mult[_trial]`, `blood_mult`, `souls_mult`, `trophy_chance_add`, `survivor_chance_add`, `wave_interval_mult`, `machine_cooldown_s` | liczby z `perki/02` §3 (ROBOCZE) |
 
 ## Brak typu efektu (stat jest albo niepotrzebny)
@@ -43,7 +43,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | Gorąca Passa / Krzepnięcie | `streak_freeze_timed` / `streak_reset` (P) | ✓ planned | M8 |
 | Zacięcie | `machine_stall_timed` (P) | ✓ planned | M8 |
 | Wezwij Ciężkiego / Niewinnego, Przetasuj Kolejkę | `summon_next_victim`, `shuffle_rings` (P; D220: przetasowanie na pierścieniach – stare ofiary znikają, na każdy pierścień nowa) | ✓ implemented | M8 |
-| Master's Workshop (flaga); Chapel Key od D247 to `stat_mod sacrifice_first_sand_mult` | `flag_set` | Q-029 | M3 (flaga) / M4–M7 (pokoje) |
+| Master's Workshop (flaga); Chapel Key od D249 to `stat_mod sacrifice_first_sand_mult` | `flag_set` | Q-029 | M3 (flaga) / M4–M7 (pokoje) |
 
 ## Brak statu (zamówić przy kamieniu właściciela – Q-047)
 
@@ -57,7 +57,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | `wave_size_every_nth` | NOTABLE DRAGNET | M10 |
 | `trophy_chance_cap` (stały 0.9, propozycja) | złożenie TROPHY % + Kat + tier III | M6/M10 |
 | `rare_chance_add`, `marked_chance_pct` | Sito, O6 | M7 |
-| `backroom_upgrade_price_mult`, `room_scrapyard_built_at_start`, `room_chapel_open_at_start` (martwa po D247) | Master's Workshop, Chapel Key | M4–M7 |
+| `backroom_upgrade_price_mult`, `room_scrapyard_built_at_start`, `room_chapel_open_at_start` (martwa po D249) | Master's Workshop, Chapel Key | M4–M7 |
 | `manual_action_time_mult` (nieużywany, 1,0 – D158), `start_with_helper` | Zegarmistrz (postać; minus = `helper_upkeep_mult_executioner` ×3, D158) | M6/M11 |
 
 Rozjazdy zakresów (do decyzji Mechanika/Analityka, Q-047): `machine_cycle_mult` min **0.5** w rejestrze vs „min 0.25” w `perki/02` §5 (SPEED −43% + Kwarc + Szał); `rings_start` max **8** – RINGS +2 + Longer Queue + baza 4 = 7, mieści się; `slots_start` max 15 w rejestrze vs 1–12 w `perki/00` §4.2 (rejestr wygrywa).

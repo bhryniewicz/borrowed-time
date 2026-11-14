@@ -16,6 +16,9 @@
 #   Save.on_tick() na koncu ticku liczy autosave.
 extends Node
 
+## Z10: zrodlo piasku za Krew (sand_added.source).
+const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
+
 var tick_count: int = 0
 ## Piasek w tickach – zmienia tylko Hourglass (add_sand/remove_sand/tick).
 var sand_ticks: int = 0
@@ -44,6 +47,8 @@ var spared: int = 0
 ## Lup zarobiony w zyciu (Waga, metryki) – tylko przychody, bez wydatkow.
 var blood_total_earned: int = 0
 var souls_total_earned: int = 0
+## Z10 (feedback 14.11.2026): Krew zebrana od ostatniej zamiany na piasek (stat blood_to_sand_s).
+var blood_sand_acc: int = 0
 ## Chor: czlonkowie na miejscach zwyklych (M6 – SurvivorSystem) i Trofea czekajace na tace (M7).
 var choir_count: int = 0
 ## Trofea z zabojstw w tym zyciu (M2 licznik; M7: taca i Haki – Run.trophies).
@@ -105,6 +110,7 @@ func start(opts: Dictionary = {}) -> void:
 	kills = 0
 	spared = 0
 	blood_total_earned = 0
+	blood_sand_acc = 0
 	souls_total_earned = 0
 	choir_count = 0
 	trophies_pending = 0
@@ -177,6 +183,7 @@ func earn(currency: StringName, amount: int, source: StringName, machine: int = 
 		&"blood":
 			blood += amount
 			blood_total_earned += amount
+			_blood_to_sand(amount)
 		&"souls":
 			souls += amount
 			souls_total_earned += amount
@@ -188,6 +195,19 @@ func earn(currency: StringName, amount: int, source: StringName, machine: int = 
 	_emit_currency(currency, amount, source, machine)
 	if profile != null and currency != &"scrap":
 		profile.refresh()
+
+
+## Z10: co hourglass.blood_to_sand_block zdobytej Krwi +blood_to_sand_s piasku (limit zabojstw – add_kill_sand).
+## Przy statcie 0 nic nie liczy (zakup w trakcie zycia zaczyna od zera).
+func _blood_to_sand(amount: int) -> void:
+	var s := effects.stat(&"blood_to_sand_s") if effects != null else 0.0
+	var block := int(DB.balance.get_value("hourglass.blood_to_sand_block", 0))
+	if s <= 0.0 or block <= 0:
+		return
+	blood_sand_acc += amount
+	while blood_sand_acc >= block:
+		blood_sand_acc -= block
+		Hourglass.add_kill_sand(s, SOURCE_BLOOD_TO_SAND)
 
 
 ## Wydatek (sprawdz stan wczesniej). false = za malo (nic nie pobrane). M9: years – YearsSystem.spend_years.

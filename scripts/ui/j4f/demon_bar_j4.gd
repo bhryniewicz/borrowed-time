@@ -22,6 +22,9 @@
 # brak waluty – `can_*` false → przycisk wyłączony) i pasek odliczania `alarm` (`left_s / total_s`, ramka `ink`).
 # Dymek stoi przez całe okno Daniny, nawet gdy kwestia już zgasła (tekst zapasowy `DEMON_TRIBUTE_DEMAND`). Ta sama
 # klasa w ramie Zaplecza (RoomFrameV3) – przyciski działają nad każdym panelem, który nie pauzuje (D228).
+# D246 (feedback 14.11): licznik Daniny stoi stale na polu (J4TributeBadge), więc zapowiedź (`announced`) nie trzyma
+# już dymka na siłę – dymek zapowiedzi żyje tyle, co kwestia demona (nagłówek `TRIBUTE IN m:ss`, gdy widoczny);
+# na siłę stoi tylko żądanie (`demanded` – przyciski PAY).
 class_name J4DemonBar
 extends Control
 
@@ -121,8 +124,8 @@ func _ready() -> void:
 	add_child(_tail)
 	EventBus.demon_speech.connect(_on_speech)
 	EventBus.demon_speech_ended.connect(func(_p: Dictionary) -> void:
-		if _tr_state == "announced" or _tr_state == "demanded":
-			return  # Z24: dymek Daniny stoi przez całe okno (stan z run.tribute)
+		if _tr_state == "demanded":
+			return  # Z24: dymek żądania Daniny stoi przez całe okno (stan z run.tribute)
 		if SPEECH_STAYS and not v4:
 			_set_dim(true)
 		else:
@@ -177,9 +180,10 @@ func _pay_tribute(cur: String) -> void:
 ## Z24: stan Daniny ze snapshotu `run.tribute` – nagłówek, licznik, przyciski, pasek; dymek stoi przez całe okno.
 func _sync_tribute(t: Dictionary) -> void:
 	var st := str(t.get("state", "idle"))
-	var active := st == "announced" or st == "demanded"
+	var forced := st == "demanded"
+	var active := forced or (st == "announced" and _bubble.visible and not _dim)  # D246: zapowiedź – tylko z kwestią
 	if active:
-		if not _bubble.visible or _dim:
+		if forced and (not _bubble.visible or _dim):
 			if _line.text == "" or not _bubble.visible:
 				_line.text = tr("DEMON_TRIBUTE_DEMAND").format({"blood": int(t.get("blood", 0)),
 					"souls": int(t.get("souls", 0))}) if st == "demanded" else tr("DEMON_TRIBUTE_SOON").format(
@@ -214,7 +218,8 @@ func _sync_tribute(t: Dictionary) -> void:
 			if not is_equal_approx(f, _bar_frac):
 				_bar_frac = f
 				_bar.queue_redraw()
-	elif _tr_state != "idle" and _tr_state != "":  # koniec okna – zwykły nagłówek, bez przycisków
+	elif _tr_state != "idle" and _tr_state != "" and (_tribute.visible or _who.text != tr("HUD_SPEECH_WHO")):
+		# koniec okna (albo zapowiedź bez dymka) – zwykły nagłówek, bez przycisków
 		_who.text = tr("HUD_SPEECH_WHO")
 		_hint.text = tr("HUD_J4_SPEECH_HINT")
 		_hint.visible = not v4
@@ -229,7 +234,7 @@ func _sync_tribute(t: Dictionary) -> void:
 func sync(snap: Dictionary, _delta: float) -> void:
 	var t: Dictionary = snap.get("tribute", {})
 	_sync_tribute(t)
-	var tribute_on := str(t.get("state", "idle")) != "idle"
+	var tribute_on := str(t.get("state", "idle")) == "demanded"
 	if v4 and _bubble.visible and not tribute_on and (snap.get("speech", {}) as Dictionary).is_empty():
 		_set_shown(false)  # Z11: dymek i ikona tylko, gdy demon mówi
 	var ph := J4Bits.demon_phase(snap)

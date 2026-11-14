@@ -105,7 +105,7 @@ func _setup() -> void:
 				c.call(&"_select", &"discount")
 		"pawnshop":
 			_decide(&"open_backroom")
-			_decide(&"open_room", {"room": "pawnshop"})  # D247: Lombard Ciała od startu
+			_decide(&"open_room", {"room": "pawnshop"})  # D249: Lombard Ciała od startu
 			_decide(&"sacrifice", {"part": "finger"})
 		"chips", "tab":
 			_decide(&"debug_buy_schematics")

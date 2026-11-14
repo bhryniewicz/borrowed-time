@@ -382,7 +382,7 @@
       "status": "implemented",
       "owner": "backroom",
       "milestone": "M4",
-      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Od D247 jedyne pomieszczenie kind key to Warsztat (Kaplica usunięta). Test: test_backroom_system.gd"
+      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Od D249 jedyne pomieszczenie kind key to Warsztat (Kaplica usunięta). Test: test_backroom_system.gd"
     },
     {
       "id": "timed_stat_mod",
@@ -930,6 +930,26 @@
       "owner": "resolve",
       "milestone": "M10",
       "note": "M10 · DOUBLE: +value do statu double_cycle_chance_pct (0–0.15, ułamek). ResolveSystem po łupie każdej ofiary (łup > 0): Rng.roll(upgrade, szansa) → łup ofiary ×2 (dopłata Run.earn źródłem double) → cycle_doubled {machine, def, victim, family, blood, souls, chance}; UI „×2!”. Węzły drzewka używają upgrade_stat_mod na tym samym stacie (to samo działanie). Test: tests/unit/test_upgrade_stats.gd, tests/stats/test_cycle_double.gd (10 000 rzutów)"
+    },
+    {
+      "id": "add_floor_slot",
+      "kind": "instant",
+      "params": [],
+      "status": "implemented",
+      "owner": "backroom",
+      "milestone": "Z-feedback",
+      "note": "decyzja autora 14.11.2026 (feedback) (pkt C): +1 miejsce posadzki (Lada +1 SLOT) – BackroomSystem.add_floor_slot, limit backroom.key_slot_max_spots wspólny z Kluczem; false przy pełnej → floor_slot_added"
+    },
+    {
+      "id": "machine_temper",
+      "kind": "instant",
+      "params": [
+        "machine"
+      ],
+      "status": "implemented",
+      "owner": "machine",
+      "milestone": "Z-feedback",
+      "note": "decyzja autora 14.11.2026 (feedback) (Z14 HARTOWANIE): +1 poziom wskazanej Maszyny – tempo × (1 + machines.temper_speed_step × poziom); Lada podaje params.machine → machine_tempered"
     }
   ]
 }

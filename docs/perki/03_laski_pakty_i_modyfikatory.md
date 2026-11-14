@@ -139,7 +139,7 @@ Dla kompletu: nic z Koperty nie trwa do końca życia; przekleństwo nie zabija 
 
 ---
 
-## 7. Modyfikatory postaci (H2) i kary z Lombardu Ciała (D247, dawniej Kaplica Z5)
+## 7. Modyfikatory postaci (H2) i kary z Lombardu Ciała (D249, dawniej Kaplica Z5)
 
 ### 7.1 Postacie – `CharacterDef.boon[]` / `bane[]` (po 1 efekcie, źródło `character:<id>`), całe życie od startu, nie stackują (jedna postać)
 
@@ -157,8 +157,8 @@ Uwaga do Zegarmistrza (D22): Maszyny serii B są samoczynne, ale musi przy nich 
 
 ### 7.2 Kary z Lombardu Ciała (dawniej Kaplica) – każda część raz na życie, kary do końca życia
 
-> **D247 (14.11.2026):** Kaplica zastąpiona **Lombardem Ciała** (`pawnshop`, od startu, bez Klucza). Zestaw: Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1; bez Lat za części. Poniższe liczby i kary to stan M4 – aktualne w `DECYZJE.md` D247 i `data/sacrifices.json`.
-Poniższa tabela = stan M4 (4 części). Dodane w D247: Ucho ×2, Oko ×2, Dłoń ×2 (pomocnicy −15%), Noga ×2 (Maszyny −10%), Głowa ×1; kara Palca składana op `layer` (4 palce ≈ +46%, mnoży się z Warsztatem; ROBOCZE).
+> **D249 (14.11.2026):** Kaplica zastąpiona **Lombardem Ciała** (`pawnshop`, od startu, bez Klucza). Zestaw: Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1; bez Lat za części. Poniższe liczby i kary to stan M4 – aktualne w `DECYZJE.md` D249 i `data/sacrifices.json`.
+Poniższa tabela = stan M4 (4 części). Dodane w D249: Ucho ×2, Oko ×2, Dłoń ×2 (pomocnicy −15%), Noga ×2 (Maszyny −10%), Głowa ×1; kara Palca składana op `layer` (4 palce ≈ +46%, mnoży się z Warsztatem; ROBOCZE).
 
 Dane: `data/sacrifices.json` (M4, wartości ROBOCZE), teksty `SACRIFICE_<PART>_NAME/PENALTY`.
 
@@ -169,7 +169,7 @@ Dane: `data/sacrifices.json` (M4, wartości ROBOCZE), teksty `SACRIFICE_<PART>_N
 | Oko | EYE | +1:03 | Dusze dają mniej piasku ×0,5 `# ROBOCZE` – w M4 Okup −2,5% na stopień zamiast −5% (także kupiony wcześniej) | `souls_to_sand_mult` ×0.5 | żeton „RANSOM −5% → −2.5%” |
 | Dłoń | HAND | +1:30 | Jedno miejsce pomocnika mniej (pomocnik z zajętego miejsca odchodzi – gracz wybiera który; czytelnik M6) | `helper_slots_start` add −1 | żeton „HELPER SLOTS −1” |
 
-Krew ograniczona: ikony z opatrunkiem (`_reduced`). Lombard Ciała jest otwarty od startu (D247); Chapel Key = Lombardowy Kwit (pierwsza część +50% piasku). Lat za części nie ma (D247 zastępuje D121).
+Krew ograniczona: ikony z opatrunkiem (`_reduced`). Lombard Ciała jest otwarty od startu (D249); Chapel Key = Lombardowy Kwit (pierwsza część +50% piasku). Lat za części nie ma (D249 zastępuje D121).
 
 ---
 

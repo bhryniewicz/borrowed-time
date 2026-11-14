@@ -1,5 +1,5 @@
 # KeyChoicePopup (D1; 03_ekrany §3, nowy komponent M4): okno 720×360 na środku pola Zaplecza – tytuł
-# `USE A KEY · KEYS n`, rząd dużych opcji `OPEN · WORKSHOP` (tylko zamknięte; D247) / `+1 SLOT`, pod nimi
+# `USE A KEY · KEYS n`, rząd dużych opcji `OPEN · WORKSHOP` (tylko zamknięte; D249) / `+1 SLOT`, pod nimi
 # mniejszy `+1 YEAR`, `CANCEL` i `USE A KEY`. Opcje = akcje `use_key {target}` z available_actions (`enabled` /
 # `why_disabled` – wyszarzona z powodem). Wybrana opcja: obrys `bone`; klucz zużywa się dopiero po potwierdzeniu
 # (`decide(use_key)`); `CANCEL` nie woła decide. Czas płynie (Zaplecze). Nic nie liczy.

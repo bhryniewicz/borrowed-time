@@ -95,7 +95,7 @@ const WHY_DECISION_OPEN: StringName = &"decision_open"
 const WHY_LOCKED_CIRCLE: StringName = &"circle_locked"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
-## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku i oddanie calego ciala (D247).
+## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku i oddanie calego ciala (D249).
 const DEATH_REASONS: Array[StringName] = [&"sand_out", &"body_gone"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
@@ -498,7 +498,7 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 		var ck := Run.backroom.can_use_key(t)
 		out.append(_action(&"use_key", KIND_BACKROOM, {"target": String(t)}, {"keys": 1}, bool(ck["ok"]), ck["why"],
 			"ACTION_USE_KEY"))
-	# D247 (Rzeznia): jedna akcja na rodzaj czesci, poki zostaly sztuki; po Glowie reszta why head_gone.
+	# D249 (Rzeznia): jedna akcja na rodzaj czesci, poki zostaly sztuki; po Glowie reszta why head_gone.
 	for sp: Variant in DB.sacrifices:
 		var part := StringName(str((sp as Dictionary).get("part", "")))
 		var left := Run.backroom.parts_left(part)
@@ -520,8 +520,10 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 				and not Run.machines.instances.is_empty():
 			for m in Run.machines.instances:
 				var cm := Run.counter.can_buy(item, {"machine": m.id})
-				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id}, cost,
-					bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
+				# Feedback 14.11.2026: cena zalezna od Maszyny (HARTOWANIE – machine_level).
+				var mp := Run.counter.price(item, {"machine": m.id})
+				out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item), "machine": m.id},
+					{cur: mp} if mp >= 0 else {}, bool(cm["ok"]), cm["why"], "ACTION_BUY_COUNTER"))
 			continue
 		# M9: Zerwanie Kajdan – akcja per noszone (zwykle) Kajdany; bez Kajdan – jedna akcja z why.
 		if StringName(str((it as Dictionary).get("target", ""))) == CounterSystem.TARGET_SHACKLE \
@@ -900,7 +902,9 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 	var sv := Run.survivors
 	var hs := Run.helpers
 	var rcost := {"sand_s": hs.recruit_cost_s()}
-	var can_rec := hs.can_recruit()
+	var can_rec := {}
+	for cls0 in HelperSystem.CLASSES:
+		can_rec[cls0] = hs.can_recruit(cls0)
 	for s in sv.pending_all():
 		var sj := s.to_json()
 		var where := String(s.state)
@@ -920,8 +924,8 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 		out.append(b)
 		for cls in HelperSystem.CLASSES:
 			var why: StringName = &"" if s.can_recruit() else SurvivorSystem.WHY_CANT_RECRUIT
-			if why == &"" and not bool(can_rec["ok"]):
-				why = can_rec["why"]
+			if why == &"" and not bool(can_rec[cls]["ok"]):
+				why = can_rec[cls]["why"]
 			var r := _action(&"survivor_recruit", KIND_SURVIVOR, {"survivor": s.id, "class": String(cls)}, rcost,
 				why == &"", why, "ACTION_SURVIVOR_RECRUIT")
 			r["preview"] = _recruit_preview(cls)
@@ -931,7 +935,7 @@ func _survivor_actions(out: Array[Dictionary]) -> void:
 	for m in sv.choir:
 		for cls in HelperSystem.CLASSES:
 			var r2 := _action(&"choir_recruit", KIND_SURVIVOR, {"member": m.id, "class": String(cls)}, rcost,
-				bool(can_rec["ok"]), can_rec["why"], "ACTION_CHOIR_RECRUIT")
+				bool(can_rec[cls]["ok"]), can_rec[cls]["why"], "ACTION_CHOIR_RECRUIT")
 			r2["preview"] = _recruit_preview(cls)
 			out.append(r2)
 	var seat := sv.next_seat_cost()
@@ -1015,10 +1019,10 @@ func _m7_actions(out: Array[Dictionary]) -> void:
 	d["preview"] = {"next": tsys.hooks() + 1, "max": tsys.hooks_max()}
 	out.append(d)
 	if tsys.rosary_pending > 0:
-		var cr := tsys.can_rosary_pick()
 		for m in tsys.rosary_members():
 			var ms := m as SurvivorSystem.SurvivorInst
 			for cls in HelperSystem.CLASSES:
+				var cr := tsys.can_rosary_pick(cls)
 				var r := _action(&"rosary_pick", KIND_TROPHY, {"member": ms.id, "class": String(cls)}, {},
 					bool(cr["ok"]), cr["why"], "ACTION_ROSARY_PICK")
 				r["preview"] = _recruit_preview(cls)

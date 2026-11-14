@@ -4,7 +4,7 @@
 class_name RoomDef
 extends Resource
 
-## start – otwarte od startu (Chor, Alembik, Hakownia, Piec, Rzeznia – D247); build – BUILD za waluty (Zlomowisko);
+## start – otwarte od startu (Chor, Alembik, Hakownia, Piec, Rzeznia – D249); build – BUILD za waluty (Zlomowisko);
 ## key – za kluczem albo perkiem (Warsztat).
 const KINDS: Array[StringName] = [&"start", &"build", &"key"]
 

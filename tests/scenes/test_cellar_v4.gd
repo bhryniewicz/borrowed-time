@@ -71,6 +71,27 @@ func test_small_currencies_tooltip_is_name_only() -> void:
 	assert_eq(tips, [tr("HUD_YEARS"), tr("HUD_SCARS"), tr("HUD_SLOTS_NAME"), tr("HUD_SCRAP")])
 
 
+func test_years_strip_ticks_from_state() -> void:
+	var st := YearsStripJ4.new()
+	st.size = Vector2(300, YearsStripJ4.H)
+	add_child_autofree(st)
+	var stages: Array = []
+	for i in 6:  # feedback 14.11: kreski z `stages[]` stanu – liczba i położenie nie z kodu
+		stages.append({"stage": i + 1, "pct": 0.1 * (i + 1), "years": 10 * (i + 1), "count": 1, "done": i < 2})
+	st.set_view({"years": 25.0, "threshold": 100, "stages": stages})
+	var bones := 0
+	var scabs := 0
+	for c: Node in st.get_children():
+		var r := c as ColorRect
+		if r.size.y == YearsStripJ4.H - 2:
+			bones += int(r.color == Pal.BONE)
+			scabs += int(r.color == Pal.SCAB)
+	assert_eq([bones, scabs], [4, 2], "6 kresek: 2 zaliczone (`scab`), 4 przed graczem (`bone`)")
+	assert_true(st.visible)
+	st.set_view({"years": 0.0, "threshold": 0})
+	assert_false(st.visible, "bez Progu – pasek ukryty")
+
+
 # --- fala 3: Z08-UI, Z11-UI, Z12 -----------------------------------------------------------------------------------
 
 func test_machine_bar_is_low_and_board_has_no_hint() -> void:
@@ -122,8 +143,8 @@ func test_tribute_buttons_only_when_demanded() -> void:
 	assert_false(slot.visible, "idle – bez przycisków")
 	b.sync({"tribute": {"state": "announced", "next_s": 7.0}}, 0.0)
 	assert_false(slot.visible, "zapowiedź – bez przycisków")
-	assert_true(b.find_child("TributeSlot", true, false).get_parent().get_parent().is_visible_in_tree(),
-		"dymek widoczny przy zapowiedzi")
+	assert_false(b.find_child("TributeSlot", true, false).get_parent().get_parent().is_visible_in_tree(),
+		"D246: zapowiedź bez kwestii nie trzyma dymka (licznik Daniny stoi na polu)")
 	b.sync({"tribute": {"state": "demanded", "blood": 60, "souls": 35, "can_blood": true, "can_souls": false,
 		"left_s": 10.0, "total_s": 15.0, "deadline_s": 10.0}}, 0.0)
 	assert_true(slot.visible, "żądanie – PAY · N ×2")
@@ -134,6 +155,35 @@ func test_tribute_buttons_only_when_demanded() -> void:
 	assert_string_contains(pb.text, "60")
 	b.sync({"tribute": {"state": "idle"}}, 0.0)
 	assert_false(slot.visible, "koniec okna – przyciski znikają")
+
+
+## D246: licznik Daniny stale na polu – czas do żądania, pasek cyklu, zapowiedź i żądanie innym napisem.
+func test_tribute_badge_always_counts_down() -> void:
+	var host := Control.new()
+	host.size = Vector2(1532, 1080)
+	add_child_autofree(host)
+	var t := J4TributeBadge.new()
+	host.add_child(t)
+	var base := {"enabled": true, "next_in_s": 72.0, "cycle_s": 90.0, "progress": 0.2, "announce_s": 30.0,
+		"announced": false, "demanded": false, "left_s": 72.0, "total_s": 90.0}
+	t.sync({"tribute": base}, 0.0)
+	assert_true(t.visible, "licznik widoczny także poza zapowiedzią")
+	var labels := t.find_children("*", "Label", true, false)
+	var texts := labels.map(func(l: Label) -> String: return l.text)
+	assert_has(texts, "1:12", "czas do Daniny m:ss")
+	assert_has(texts, tr("UI_TRIBUTE_BADGE"))
+	var ann := base.duplicate()
+	ann.merge({"announced": true, "next_in_s": 20.0}, true)
+	t.sync({"tribute": ann}, 0.0)
+	texts = labels.map(func(l: Label) -> String: return l.text)
+	assert_has(texts, tr("UI_TRIBUTE_BADGE_SOON"), "zapowiedź – inny napis (nie tylko kolor)")
+	var dem := base.duplicate()
+	dem.merge({"demanded": true, "next_in_s": 0.0, "deadline_s": 9.0, "left_s": 9.0, "total_s": 15.0}, true)
+	t.sync({"tribute": dem}, 0.0)
+	texts = labels.map(func(l: Label) -> String: return l.text)
+	assert_has(texts, "0:09", "żądanie – czas do końca okna")
+	t.sync({"tribute": {"enabled": false}}, 0.0)
+	assert_false(t.visible, "Danina wyłączona – bez licznika")
 
 
 func test_tribute_click_calls_pay_tribute() -> void:

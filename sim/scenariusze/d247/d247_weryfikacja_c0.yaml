@@ -1,4 +1,4 @@
-# D247 · weryfikacja skali 0,2× (nadpisania backroom.sacrifice.<część>.sand_s w pamięci); jedna zmiana naraz: skala sand_s.
+# D249 · weryfikacja skali 0,2× (nadpisania backroom.sacrifice.<część>.sand_s w pamięci); jedna zmiana naraz: skala sand_s.
 nazwa: d247-weryfikacja-c0
 hipoteza: 'Skala 0,2× (C0: palec 5, ucho 10, oko 10, dłoń 20, noga 25 = 150 s razem; Głowa 120 s) sprowadza skok życia i Blizn przy sprzedaży na końcu życia do ≤ 1,8× na koncie nowym i średnim'
 kryterium: life_length_s(C0)/life_length_s(nie) ≤ 1,8 i scars_per_life ≤ 1,8× u krwawego, dusznego i pol-na-pol, konto nowe i średnie

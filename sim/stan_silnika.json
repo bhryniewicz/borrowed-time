@@ -3164,8 +3164,8 @@
   "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)",
   "d247_lombard": {
     "date": "2026-11-14",
-    "commit": "4a5e29e + niezacommitowane D247 (gałąź z-czesci-ciala)",
-    "note": "Punkt odniesienia po D246/D247 (Q-297). Reszta pliku (data_hashes, actions_known, events_known) nie przepisana – patrz `sim_run.py --stan` (35 plików data/ zmienionych od a16ba97); pełne przeliczenie po merge do main.",
+    "commit": "4a5e29e + niezacommitowane D249 (gałąź z-czesci-ciala)",
+    "note": "Punkt odniesienia po D248/D249 (Q-297). Reszta pliku (data_hashes, actions_known, events_known) nie przepisana – patrz `sim_run.py --stan` (35 plików data/ zmienionych od a16ba97); pełne przeliczenie po merge do main.",
     "metrics_added": [
       "body_part_share",
       "body_part_sand_by_part",
@@ -3186,7 +3186,7 @@
       "tribute_death_by_miss"
     ],
     "metrics_removed": [
-      "grupa lat `chapel` w years_gain_by_group (Lata za części usunięte w D247)"
+      "grupa lat `chapel` w years_gain_by_group (Lata za części usunięte w D249)"
     ],
     "scenarios": [
       "sim/scenariusze/d247/d247_regresja.yaml",
@@ -3269,10 +3269,10 @@
       ]
     },
     "elements": {
-      "lombard_czesci": "aktywne (czerwone – P-095)",
+      "lombard_czesci": "aktywne (czerwone – P-096)",
       "lombard_glowa": "aktywne (żółte → czerwone – P-095)",
       "danina_kara_d246": "aktywne (zielone)",
-      "kaplica": "nieaktualne (usunięta w D247; scenariusze w archiwum/)"
+      "kaplica": "nieaktualne (usunięta w D249; scenariusze w archiwum/)"
     },
     "open": [
       "P-095 (skala sand_s ×0,2)",

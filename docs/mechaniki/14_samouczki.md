@@ -105,7 +105,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 45 | `last_chance` | `alarm_entered` z `years ≥ 12` (pierwszy) | *Twelve years for one more minute. Fair? Nothing here is.* / Dwanaście lat za jedną minutę. Uczciwie? Tu nic nie jest. | `LAST CHANCE` | 3+ |
 | 46 | `key` | `key_gained` (pierwszy) | *A key. It opens a door back there – or makes room for one more machine. Your choice.* / Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór. (D1) | `KEYS 1`, kłódki | 3+ |
 | 46a | `workshop` | `room_unlocked(workshop)` | *The workshop. Every machine you build and every schematic you buy from now on costs less sand.* / Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku. (D14b, P-036) | plakietka `−15% SAND` | 3+ |
-| 47 | `pawnshop` | `screen_opened(pawnshop)` (D247) | *The pawnshop. Sell a piece of yourself for time. It doesn't grow back.* / Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie. | ołtarz | 3+ |
+| 47 | `pawnshop` | `screen_opened(pawnshop)` (D249) | *The pawnshop. Sell a piece of yourself for time. It doesn't grow back.* / Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie. | ołtarz | 3+ |
 | 48 | `tray_full` | `tray_overflow` (pierwszy) | *Tray's full. The oldest went into the fire. Tidy up or I will.* / Taca pełna. Najstarsze poszło w ogień. Sprzątaj albo ja to zrobię. | `TRAY 4/4` | 3+ |
 | 49 | `special_trophy` | `trophy_dropped` specjalne (pierwsze) | *Now that's a keepsake. Burn it and see what the man was worth.* / To dopiero pamiątka. Spal i zobacz, ile był wart. | `+1 TROPHY !` | 3+ |
 | 50 | `series` | `machine_built` z tagiem Seria (pierwsza) | *This one feeds on crowds. Fill it, or press START and waste the room.* / Ta karmi się tłumem. Napełnij ją albo wciśnij START i zmarnuj miejsce. | `START` | 3+ |
@@ -319,7 +319,7 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_CRYSTAL` | `TUT_FIRST_CRYSTAL` | crystal_gained +1 s | 10 | `any` | `tab_crystals` | M4 |
 | `FIRST_KEY` | `TUT_FIRST_KEY` | key_gained | 10 | `any` | `keys` | M4 |
 | `FIRST_WORKSHOP` | `TUT_FIRST_WORKSHOP` | room_opened {"room": "workshop"} | 10 | `any` | `room_workshop` | M4 |
-| `FIRST_PAWNSHOP` | `TUT_FIRST_PAWNSHOP` | screen_opened {"id": "pawnshop"} | 15 | `pawnshop` | `pawnshop_block` | M4 / D247 |
+| `FIRST_PAWNSHOP` | `TUT_FIRST_PAWNSHOP` | screen_opened {"id": "pawnshop"} | 15 | `pawnshop` | `pawnshop_block` | M4 / D249 |
 | `FIRST_SACRIFICE` | `TUT_FIRST_SACRIFICE` | body_part_sacrificed | 10 | `any` | `` | M4 |
 | `FIRST_RESTOCK` | `TUT_FIRST_RESTOCK` | counter_restocked | 10 | `any` | `counter_item` | M4 |
 | `FIRST_DRAFTING` | `TUT_FIRST_DRAFTING` | screen_opened {"id": "drafting"} | 15 | `drafting` | `schematic_row` | M5 |

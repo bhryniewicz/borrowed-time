@@ -1,4 +1,4 @@
-# D247 · Lombard jako „ostatnia szansa”: bot sprzedaje, gdy piasek < 60 s (realna taktyka gracza – kary działają tylko na resztę życia).
+# D249 · Lombard jako „ostatnia szansa”: bot sprzedaje, gdy piasek < 60 s (realna taktyka gracza – kary działają tylko na resztę życia).
 # Wartość każdego rodzaju części osobno (konto średnie) – ile życia daje 1 s piasku z części na końcu życia.
 nazwa: d247-koniec
 hipoteza: "Sprzedaż części na końcu życia daje pojedynczej części ≤ 1,8× życia; cały zestaw (750 s) – skok > 1,8× (dominacja), bo kary działają tylko na resztę życia"

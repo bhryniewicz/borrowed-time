@@ -17,11 +17,26 @@ op = &"mult"
 value = 0.85
 shown = -15.0
 unit = "%"
-extra = Array[Dictionary]([])
+extra = Array[Dictionary]([{
+"op": "mult",
+"shown": 50.0,
+"stat": "helper_upkeep_mult_executioner",
+"unit": "%",
+"value": 1.5
+}, {
+"op": "mult",
+"shown": 50.0,
+"stat": "helper_upkeep_mult_confessor",
+"unit": "%",
+"value": 1.5
+}])
 neighbors = Array[StringName]([&"drive_dc_6", &"drive_hs_6", &"drive_sp_6"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([])
 name_key = "NODE_DRIVE_KEYSTONE_NAME"
 icon_id = &"icon_cog_iron_heart"
 pos = Vector2(926, 350)
 gear_size = 48
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: IRON HEART · PL: ŻELAZNE SERCE · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: IRON HEART · PL: ŻELAZNE SERCE · D240 · cykle −15%, utrzymanie pomocników ×1,5 · ROBOCZE"

@@ -1,7 +1,7 @@
-# M4 · Zaplecze: Złomowisko (sweep 40/60/90 Krwi), Klucz (debug_add_key = Karta KEY do M8) → Warsztat ×0,85 vs ×0,75 vs +1 SLOT (D14b vs D1), Lombard Ciała (D247: 4 części, bez Klucza). Boty budują do 4 Maszyn tier I, polityka `czas`, bez kryształów tier I.
+# M4 · Zaplecze: Złomowisko (sweep 40/60/90 Krwi), Klucz (debug_add_key = Karta KEY do M8) → Warsztat ×0,85 vs ×0,75 vs +1 SLOT (D14b vs D1), Lombard Ciała (D249: 4 części, bez Klucza). Boty budują do 4 Maszyn tier I, polityka `czas`, bez kryształów tier I.
 nazwa: m4-zaplecze
 hipoteza: 'Zaplecze M4: Złomowisko bez ujścia Złomu kosztuje życie (60 Krwi + 15 Dusz mniej na Upust); Warsztat oszczędza < 0:30 przy 4 budowach
-  tier I (D14b – mierzalne od M5); Lombard Ciała (D247) = paczka piasku z karami, bez Klucza (skok > 1,8×?)'
+  tier I (D14b – mierzalne od M5); Lombard Ciała (D249) = paczka piasku z karami, bez Klucza (skok > 1,8×?)'
 kryterium: 'Lombard: life_length_s(lombard)/life_length_s(bez) ≤ 1,8 (D7 skok mocy); Warsztat: workshop_sand_saved_s ≥ 30 w życiach > 8 min (D14b);
   klucz: żaden cel > 80% u zestrojonego bota (M13)'
 typ: ab

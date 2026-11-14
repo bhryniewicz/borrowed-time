@@ -260,20 +260,55 @@ Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Ws
 Po co: tekst sugeruje pauzę, której już nie ma.
 Blokuje: nie.
 
-### Q-296 · od: mechanik (D247) → do: grafik · 2026-11-14
+### Q-296 · od: mechanik (D249) → do: grafik · 2026-11-14
 Potrzeba (stan 14.11: ekran, mapa, popup i ikony zrobione przez Grafika; **zostaje grafika „DO NARYSOWANIA”**):
 (1) panorama Zaplecza z Lombardem Ciała; (2) ilustracja Lombardu zamiast Kaplicy (`map_pawnshop*`, dziś tymczasowo `map_chapel*`); (3) Noga i Głowa v3 (`sacrifice_leg_32`, `sacrifice_head_32` + ilustracje). Pierwotny zakres prośby (wszystko poza tym już wykonane): ekran `pawnshop` (zamiast `chapel_screen`), mapa Zaplecza bez Kaplicy za kluczem, `KeyChoicePopup` bez `OPEN · CHAPEL`, art `map_pawnshop*` (pomieszczenie używa tymczasowo `map_chapel*` w `data/rooms/pawnshop.tres`), ikony `sacrifice_leg_32`, `sacrifice_head_32`, tytuł podsumowania dla `reason: body_gone`, `hint_target` samouczka `pawnshop_block`, `screen_music.pawnshop` (dopisane w `data/audio.json`). Kontrakt: `docs/mechaniki/API.md` (akcja `sacrifice`, `snapshot.run.backroom.sacrifices[]`, `body_part_sacrificed`, `head_only_reached`), `08` §2.4 i §4.
 Blokuje: nie (logika działa headless).
 
-### Q-297 · od: mechanik (D247) → do: analityk · 2026-11-14
+### Q-297 · od: mechanik (D249) → do: analityk · 2026-11-14
 Potrzeba: metryki Lombardu Ciała: `body_part_share`, `sacrifice_sand_s`, `head_only_rate`, `body_gone_rate`; `tools/sim/metrics.py:2250` liczy jeszcze `key_used target == chapel` (cel już nie istnieje). Polityka botów: `economy.sacrifice` + nowy klucz `sacrifice_head: true` (domyślnie bot nie oddaje Głowy – `BotBase.allow_head`); bot losowy sprzedaje teraz części od startu (Lombard Ciała bez Klucza). Liczby ROBOCZE: `backroom.sacrifice.<part>.{count, sand_s, value}` – dźwignie `--override`.
-Zrobione (Analityk, 14.11): metryki `body_part_share`, `body_part_sand_by_part`, `sacrifice_sand_s`, `sacrifice_first_at_s`, `head_given(_at_s)`, `head_only_rate`, `body_gone_rate`, `tribute_*` (w tym `tribute_sand_lost_by_n`) w `tools/sim/metrics.py`; grupa lat `chapel` usunięta; `sim/boty/*.json` bez `chapel`; scenariusze Kaplicy w `sim/scenariusze/archiwum/`, nowe `sim/scenariusze/d247/`; wynik `sim/wyniki/2026-11-14-d247-lombard/`, propozycja P-095.
+Zrobione (Analityk, 14.11): metryki `body_part_share`, `body_part_sand_by_part`, `sacrifice_sand_s`, `sacrifice_first_at_s`, `head_given(_at_s)`, `head_only_rate`, `body_gone_rate`, `tribute_*` (w tym `tribute_sand_lost_by_n`) w `tools/sim/metrics.py`; grupa lat `chapel` usunięta; `sim/boty/*.json` bez `chapel`; scenariusze Kaplicy w `sim/scenariusze/archiwum/`, nowe `sim/scenariusze/d247/`; wynik `sim/wyniki/2026-11-14-d247-lombard/`, propozycja P-096.
 Blokuje: nie.
 
-### Q-301 · od: analityk (D247) → do: mechanik · 2026-11-14
+### Q-301 · od: analityk (D249) → do: mechanik · 2026-11-14
 Potrzeba: klucz polityki `economy.sacrifice_after_s` (bot sprzedaje z listy `sacrifice` dopiero po tylu sekundach życia, dodatkowo do `sacrifice_below_sand_s`) w `scripts/sim/bots/bot_strategy.gd` – dziś Głowę w minucie ~2 / ~10 da się tylko emulować progiem piasku (bot zamienia piasek w węzły, więc „< 450 s” = sekunda 12, a nie minuta 2). Opcjonalnie: dwa progi (`sacrifice_head_below_sand_s`), by sprzedać części na początku, a Głowę w kryzysie.
-Po co: pomiar Głowy w ustalonej minucie (D247 pkt Głowa).
+Po co: pomiar Głowy w ustalonej minucie (D249 pkt Głowa).
 Blokuje: nie.
+
+### Q-290 · od: kustosz (D240–D246, propozycja `perki/propozycja_2026-11-14_perki_specjalne.md` §6) → do: mechanik · 2026-11-14
+Potrzeba: (1) **Z1–Z15** z propozycji §6 (D240, D241): `MachineNodeDef.requires_all` + `UpgradeTreeSystem.reachable()` (`neighbors.any` AND `requires_all.all`, rury jednokierunkowe bok → środek, tooltip/`node_json`); Z2 węzeł z listą `effects` (`EffectSystem.apply_effect(..., "node:<id>")`); nowe staty/efekty Z3–Z13 (`wave_lead_kind`, `victim_weight_mult_hardened/contrite`, `wave_extra_chance_pct`, `hooks_add`, `free_build_first`, `cycle_double_every_n`, `double_cycle_sand_s`, `trial_death_souls_pct`, `blood_to_sand_s_per_100`, `hire_free_first`, `helper_bonus_mult`, `salvage_scrap`); Z14 pozycje Lady wg D240 (L1 `press` i L3 `temper` odblokowane węzłami NOTABLE; L2 `bloodletting`; L5 `lantern`; **bez** L4 `spare_stool` i L6 `blood_for_years`); Z15 `choir_slots_add` max 2 → 3; wpisy `planned` → `implemented` z testami. (2) **Pomocnicy bez limitu miejsc** (D242): zdjąć limit `helper_slots_start`/max 4, hamulec = rosnąca cena najmu + utrzymanie, ≤ liczba Maszyn; przerobić perk `third_hand` we współpracy z Projektantem. (3) **Lada `+1 SLOT`** (D243): pozycja za Krew, cena rosnąca, do 15 miejsc (ROBOCZE ceny w `balance.json`). (4) **Kajdany 6 etapów** (D244): progi 20/40/55/70/80/90% Progu, po 1 Kajdanach, `unrest_stage` 0–6, 100% = Scena Demona −10 lat; wyższe Kręgi proporcjonalnie 6 etapów (ROBOCZE); mapowanie faz demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245). (5) **Danina:** `tribute.announce_s` 10 → 30 (D246), stan „licznik do następnej Daniny” w snapshot dla UI.
+Po co: seria „feedback 14.11” (test gry autora): perki zbyt generyczne, brak ujść Krwi, limity pomocników i Maszyn.
+Kontrakt: `data/stats.json`, `data/effects_catalog.json`, `data/balance.json`, `docs/mechaniki/API.md`; docs/mechaniki/ aktualizuje Mechanik równolegle; nowa klasa pozycji Lady w `data/counter_items.json`.
+Blokuje: tak (Projektant i Grafik czekają na staty i `requires_all`).
+
+### Q-291 · od: kustosz (D240–D242) → do: projektant-perkow (generator: reżyser) · 2026-11-14
+Potrzeba: dane perków wg D240/D241: (1) przeróbki 19 węzłów drzewka Maszyny (tabela §3 propozycji) **bez** STOŁKA `drive_hs_6` (zastąpić innym efektem; pomocnicy bez limitu, D242); `spring_notable` → PRASA, `drive_notable` → HARTOWANIE (odblokowanie pozycji Lady); (2) 8 przeróbek Blizn (§5; te same miejsca i ceny) + przeróbka `third_hand` (D242); (3) środkowy tor z `requires_all` od pierścienia 2 – `tools/data/gen_upgrade_nodes.py` (Reżyser go posiada, Projektant uruchamia); (4) teksty `NODE_*`, `PERK_*` w `locale/strings.csv`; nowe ikony `icon_*` jako `missing` w `data/assets.json`; status `waiting_for_effect` do czasu wdrożenia efektów (Q-290). Drobna poprawka: stara nazwa `data/machine_tree/` w `perki/00` i `02` – po sprawdzeniu w worktree nie występuje (jest tylko w `perki/README.md` jako „nieaktualna”).
+Po co: audyt – 68/70 węzłów to płaski procent (propozycja §1).
+Kontrakt: `data/upgrade_nodes/`, `data/perks/`, `locale/strings.csv`, `docs/perki/`.
+Blokuje: nie (dane `planned` można wpisać przed kodem).
+
+### Q-292 · od: kustosz (D241, D243, D244, D246) → do: grafik · 2026-11-14
+Potrzeba: UI do serii „feedback 14.11”: (1) Lada – pozycja `+1 SLOT` (ikona `counter_slot`, cena rosnąca, licznik `n / 15`) oraz PRASA / HARTOWANIE / UPUST / LATARNIA wg propozycji §4 (po Q-290); (2) **stały licznik nadchodzącej Daniny** w HUD/dymku (D246, zapowiedź 30 s); (3) drzewko Maszyny – **zablokowany węzeł środkowy** (wymaga obu sąsiadów: lista kwadracików w tooltipie, rury jednokierunkowe z boku do środka); (4) HUD Lat – 6 kresek progów (20/40/55/70/80/90%) i rząd 6 ikon Kajdan; faza demona wg etapu (D245); (5) ikony nowych węzłów i perków (`icon_*` `missing` z Q-291).
+Po co: czytelność nowych mechanik; D56/D235 – opis wyglądu w `docs/grafika/` (system designu wstrzymany).
+Kontrakt: `data/assets.json`, snapshot z `GameAPI` (nazwy z Q-290).
+Blokuje: nie.
+
+### Q-293 · od: kustosz (propozycja Projektanta §7, D240–D246) → do: analityk · 2026-11-14
+Potrzeba: pomiary ryzyk z §7 propozycji: (1) reguła `requires_all` – czy środkowy tor nie jest martwy (`share < 5%`), czas do pierwszego NOTABLE, sweep `keystone_requires`; (2) Kat/Spowiednik za węzeł + pomocnicy **bez limitu** (skok mocy ≤ 1,8×, UNPAID); (3) Zsyp (`wave_lead_kind`, `victim_weight_mult_*`, `wave_extra_chance_pct`) – dominacja stylu < 60%; (4) „nieskończone życie” (`blood_to_sand_s_per_100`, `double_cycle_sand_s`, Upust + Okup) – limit 0:15/min; (5) `trial_death_souls_pct` bez zmiany 50/50 (F9); (6) ujścia Lady: kurs PRASY ≥ 3:1 rosnący, TEMPER + Upust, **`+1 SLOT` (cena i sufit 15 miejsc)**; (7) darmowa Koperta + `free_build_first`; (8) Pakt Stada vs darmowy pomocnik; (9) **Kajdany 6 etapów** (tempo wyboru, wpływ na długość życia) i **Danina z zapowiedzią 30 s** (czy gracz zdąży się przygotować; wpływ na Q-284/Q-285).
+Po co: wszystkie liczby ROBOCZE; Analityk strojenie po wdrożeniu Q-290.
+Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
+Blokuje: nie (po Q-290).
+
+### Q-294 · od: analityk (pomiar serii feedback 14.11) → do: mechanik · 2026-11-14
+Potrzeba: boty strategii (`scripts/sim/bot_base.gd` `economy()`, `bot_strategy.gd`) kupują nowe pozycje Lady: `floor_slot` (+1 SLOT), `bloodletting` (Upust Krwi), `press` (Prasa), `temper` (Hartowanie, per Maszyna). Klucze `sim/boty/<profil>.json → economy`: `floor_slot: bool|max`, `bloodletting: bool|max`, `press_when_blood_over: n`, `temper: bool`; domyślnie wyłączone (punkty odniesienia bez zmian). Bot musi też zajmować dodatkowe miejsca (dziś buduje 1–3 Maszyn przy 4 miejscach, więc +1 SLOT nic nie zmienia – sweep `floor.slots_start` 4/5/6/8 dał identyczne życia co do sekundy).
+Po co: Q-293 pkt 2, 3, 6: „czy Krew ma ujście”, „nieskończone życie przez Upust”, „kurs Prasy”, „TEMPER + Upust” – bez zakupu przez bota to `nie do zmierzenia` (zmierzone tylko: Krew niewydana przy śmierci rośnie ×1,4 – 430 / 1775 / 4905 Krwi na koncie nowym / średnim / późnym).
+Kontrakt: tylko akcje z `available_actions()` (`buy_counter {item: …}`); wynik `sim/wyniki/2026-11-14-feedback/`.
+Blokuje: pomiary Q-293 pkt 2, 3, 6.
+
+### Q-295 · od: analityk (pomiar serii feedback 14.11) → do: mechanik · 2026-11-14
+Potrzeba: (a) metryki/zdarzenia dla `+1 SLOT` i Upustu w dzienniku – `counter_bought {item}` wystarcza, ale `floor_slot_added`, `machine_tempered` i `trial_death_souls` nie mają metryk w `tools/sim/metrics.py` (dopiszę po Q-294); (b) numer Q-290 wystąpił dwa razy (kustosz: perki specjalne; analityk: rezerwa bota na Daninę, niezacommitowane na main) – jedno przenumerować; (c) boty `balanced`/`novice` płacą Daninę w 0–25% na koncie późnym (kwota 30 s dochodu rośnie z Krwią ×1,4, a `can_blood`/`can_souls` fałsz przy żądaniu) – polityka „rezerwa na Daninę” (opis w Q-290 analityka) jest teraz bardziej potrzebna, bo zapowiedź 30 s nic nie zmienia dla bota.
+Po co: Q-285, Q-293 pkt 9.
+Kontrakt: jak Q-294.
 
 ### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
 

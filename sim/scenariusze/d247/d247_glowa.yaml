@@ -1,4 +1,4 @@
-# D247 · Głowa (+10:00): bot oddaje Głowę (`sacrifice_head: true`) gdy piasek < próg. Próg 9999 = od razu (min 0), 450/240/120/60 –
+# D249 · Głowa (+10:00): bot oddaje Głowę (`sacrifice_head: true`) gdy piasek < próg. Próg 9999 = od razu (min 0), 450/240/120/60 –
 # gdy w zapasie zostało tyle sekund (faktyczny czas = `head_given_at_s`). Zamyka resztę części do końca życia.
 nazwa: d247-glowa
 hipoteza: "+10:00 za Głowę wcześnie nie łamie balansu: życie z Głową oddaną w minucie 0–2 ≤ 1,8× życia bez; Blizny ≤ 1,8×"

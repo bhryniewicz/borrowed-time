@@ -1,7 +1,7 @@
 {
  "id": "icon_sacrifice_leg_mini",
  "out": "assets/sprites/rooms/icon_sacrifice_leg_mini.png",
- "note": "Noga (8×8): PenaltyBadge w HUD i Lombardzie Ciała, bez krwi (oba tryby) (D247, placeholder)",
+ "note": "Noga (8×8): PenaltyBadge w HUD i Lombardzie Ciała, bez krwi (oba tryby) (D249, placeholder)",
  "legend": {
   ".": null,
   "B": "bone",

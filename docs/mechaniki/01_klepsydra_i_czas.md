@@ -9,7 +9,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spada stale w tempie `sand_rate` = 1 s/s (modyfikowane Okupem, Łaskami, Kajdanami, Pośpiechem, postacią). Gracz płaci piaskiem za budowę, schematy, Czarną Kopertę i rekrutację, a odzyskuje go z zabójstw (+1 s, z limitem), z Trofeów, z Lady (Upust), z Lombardu Ciała (części ciała, D247) i z kart. Piasek **stoi** tylko w menu (Esc), na modalu samouczka, na nakładkach Lat (Kajdany, Scena Demona, koniec gry) i w debugu – zawsze przez stos pauz `Hourglass.push_pause(reason)`. **Czas leci zawsze** na ekranach decyzji: Budowa, Lada, Stół kreślarski, oferta schematu, drzewko Maszyny, stół Koperty (D237, 14.11.2026). Poniżej 30 s włącza się **alarm**; przy 0 piasku życie się kończy – chyba że gracz ma perk Borrowed Minute albo kupi **Ostatnią Szansę** za 12 lat (raz na życie). Zabójstwa nigdy nie dają więcej czasu, niż ucieka: najwyżej spowalniają upływ o ¼.
+Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spada stale w tempie `sand_rate` = 1 s/s (modyfikowane Okupem, Łaskami, Kajdanami, Pośpiechem, postacią). Gracz płaci piaskiem za budowę, schematy, Czarną Kopertę i rekrutację, a odzyskuje go z zabójstw (+1 s, z limitem), z Trofeów, z Lady (Upust), z Lombardu Ciała (części ciała, D249) i z kart. Piasek **stoi** tylko w menu (Esc), na modalu samouczka, na nakładkach Lat (Kajdany, Scena Demona, koniec gry) i w debugu – zawsze przez stos pauz `Hourglass.push_pause(reason)`. **Czas leci zawsze** na ekranach decyzji: Budowa, Lada, Stół kreślarski, oferta schematu, drzewko Maszyny, stół Koperty (D237, 14.11.2026). Poniżej 30 s włącza się **alarm**; przy 0 piasku życie się kończy – chyba że gracz ma perk Borrowed Minute albo kupi **Ostatnią Szansę** za 12 lat (raz na życie). Zabójstwa nigdy nie dają więcej czasu, niż ucieka: najwyżej spowalniają upływ o ¼.
 
 ---
 
@@ -55,7 +55,7 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 | Zegarmistrz w Chórze | +5 s co 60 s | jedno miejsce Szczególnego | `06` |
 | Kwarc w Pokucie | +3 s za ofiarę, w limicie C3 zabójstw (P-051 A) | tylko ta Maszyna | `04` |
 | Odkupienie (Łaska) | +3 s za Ocalonego | max 2 sztuki | `10` |
-| Lombard Ciała (D247) – Palec ×4 / Ucho ×2 / Oko ×2 / Dłoń ×2 / Noga ×2 / Głowa | +30 / +45 / +60 / +90 / +120 / +600 s za sztukę (pierwsza część × `sacrifice_first_sand_mult`) | każda sztuka raz na życie, kary sumują się do końca życia; Głowa jako ostatnia = śmierć `body_gone` | `08` |
+| Lombard Ciała (D249) – Palec ×4 / Ucho ×2 / Oko ×2 / Dłoń ×2 / Noga ×2 / Głowa | +30 / +45 / +60 / +90 / +120 / +600 s za sztukę (pierwsza część × `sacrifice_first_sand_mult`) | każda sztuka raz na życie, kary sumują się do końca życia; Głowa jako ostatnia = śmierć `body_gone` | `08` |
 | Karty: Ziarenka / Garść / Pożyczona Godzina | +10 / +30 / +180 s | – | `10` |
 | Zatrzymana Klepsydra | piasek stoi 45 s (Maszyny pracują) | – | `10` |
 | Pożyczka u Demona (Pakt) | +120 s teraz, −150 s po 3:00 | spłata nie zabija (floor 5 s) | `10` |
@@ -80,7 +80,7 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 | Onyks w Wyroku – odbicie 5% | −10 s | `04` |
 | Karty złe: Sypki Piasek / Głód Demona | −10 / −60 s | floor 5 s |
 | Pośpiech | tempo ×2 przez 15 s | – |
-| Oko z Lombardu Ciała (D247) | Okup −25% siły za oko (2 oczy ×0,5; ROBOCZE) | `08` |
+| Oko z Lombardu Ciała (D249) | Okup −25% siły za oko (2 oczy ×0,5; ROBOCZE) | `08` |
 
 ### 2.5 +1 s za zabójstwo – algorytm
 
@@ -143,7 +143,7 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 - **Ostatnia Szansa bez 12 lat:** przycisk widoczny, nieaktywny, tooltip `NEED 12 YEARS`. Po Scenie Demona dalej dostępna.
 - **Krótszy Lont (Kajdany):** alarm od 60 s, Ostatnia Szansa daje 30 s zamiast 60.
 - **Hazardzista (postać):** `sand_rate_mult` 1,05 – stały, liczy się poza grupą Okupu.
-- **Oko z Lombardu Ciała (D247):** `souls_to_sand_mult` ×0,75 za oko (Okup, Odkupienie, Zegarmistrz; ROBOCZE).
+- **Oko z Lombardu Ciała (D249):** `souls_to_sand_mult` ×0,75 za oko (Okup, Odkupienie, Zegarmistrz; ROBOCZE).
 - **Pauza podczas pracy Maszyny:** timer Maszyny stoi; animacja zamrożona na klatce.
 - **Śmierć z otwartą Ręką:** Ręka to nie pauza – zamyka się, idzie `life_ended`.
 - **Kajdany „Złodziej Lat” a pauza:** licznik 2 min stoi w pauzie jak wszystkie timery.
@@ -229,7 +229,7 @@ Stan po M1 (kanon kodu: `API.md`). Dawne nazwy z tego pliku (`sand_drain_per_sec
 - Dłuższe/krótsze pauzy decyzyjne jako ulepszenie – poza MVP.
 - `decision_pause_s` z auto-wymuszeniem domyślnego wyboru – zaimplementowane w `Hourglass`, ale wyłączone w MVP.
 - Czas leci przy Stole kreślarskim – Krąg III (C2).
-- Części ciała za lata – nie (D247: Lombard Ciała daje tylko piasek).
+- Części ciała za lata – nie (D249: Lombard Ciała daje tylko piasek).
 
 ---
 

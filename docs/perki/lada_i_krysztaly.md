@@ -25,7 +25,7 @@ Od 14.11 (D207/D220) w Ladzie są też kucie pierścieni, Tłum i Sito (pozycje 
 
 ## 2. Lombard Ciała, dawniej Kaplica (`data/sacrifices.json`)
 
-> **D247 (14.11.2026):** Kaplica zastąpiona **Lombardem Ciała** (`pawnshop`, od startu, bez Klucza). Zestaw: Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1; bez Lat za części. Poniższe liczby i kary to stan M4 – aktualne w `DECYZJE.md` D247 i `data/sacrifices.json`.
+> **D249 (14.11.2026):** Kaplica zastąpiona **Lombardem Ciała** (`pawnshop`, od startu, bez Klucza). Zestaw: Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1; bez Lat za części. Poniższe liczby i kary to stan M4 – aktualne w `DECYZJE.md` D249 i `data/sacrifices.json`.
 
 | part | EN / PL | Piasek | Kara (żeton) | Efekt |
 | --- | --- | --- | --- | --- |
@@ -47,4 +47,4 @@ Klucze: `CRYSTAL_<ID>_NAME`, `CRYSTAL_<ID>_<VERDICT|PENANCE|TRIAL>_DESC`. Opisy 
 
 ## 4. Perki Drzewa Blizn działające od M4
 
-Quartz Seed (`add_crystal_start`), Master's Workshop (`room_scrapyard_built_at_start` + `backroom_upgrade_price_mult` ×0,7), Chapel Key (od D247: `sacrifice_first_sand_mult` ×1,5 – Lombardowy Kwit) – `status = implemented` (Q-085). Szczegóły: `01_drzewo_blizn.md` §8.
+Quartz Seed (`add_crystal_start`), Master's Workshop (`room_scrapyard_built_at_start` + `backroom_upgrade_price_mult` ×0,7), Chapel Key (od D249: `sacrifice_first_sand_mult` ×1,5 – Lombardowy Kwit) – `status = implemented` (Q-085). Szczegóły: `01_drzewo_blizn.md` §8.

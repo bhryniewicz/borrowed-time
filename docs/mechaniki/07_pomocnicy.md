@@ -29,12 +29,16 @@ Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Recruit −20%; C
 
 ### 2.2 Miejsca pomocników
 
+**Od feedbacku autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): pomocnicy bez limitu miejsc.** Hamulcem jest cena najmu (`counter.hire_cost` × `counter.hire_growth`^n, licznik wspólny) i utrzymanie; pomocnik stoi przy Maszynie, więc w praktyce ≤ liczba Maszyn.
+
 | | Wartość |
 | --- | --- |
-| Start | **2** (`helper_slots` 2) |
-| Third Hand (perk IV) | +1 → 3 |
-| Dłoń (Lombard Ciała, D247) | miejsc nie zabiera – tempo pracy pomocników −15% za dłoń (`helper_machine_speed_mult`) |
-| Limit dotyczy | wszystkich pomocników niezależnie od źródła |
+| Limit miejsc | brak (`helpers.slots_block` false); stat `helper_slots_start` (2, Third Hand +1) zostaje w rejestrze, blokuje tylko przy `slots_block` true (dźwignia A/B; Projektant przerobi Third Hand) |
+| Warunek najmu / rekrutacji | wolna Maszyna rodziny klasy: wolnych pasujących Maszyn (bez pomocnika) **więcej** niż nieprzypisanych pomocników tej klasy (`helpers.require_free_machine` true) – inaczej akcja `enabled: false`, `why_disabled: no_free_machine` (`WHY_NO_FREE_MACHINE` „NO FREE MACHINE”). Dotyczy `buy_counter hire_*`, `survivor_recruit`, `choir_recruit`, `rosary_pick` |
+| Bez warunku | Pakt Stada, postać (Zegarmistrz), One Stays, węzeł drzewka z efektem `hire_helper` (Z2) – pomocnik czeka nieprzypisany (`unassigned`), gdy nie ma Maszyny |
+| Wybór (ROBOCZE) | blokada z czytelnym powodem zamiast „pomocnik czeka” – gracz nie płaci za pomocnika, który nie ma gdzie stanąć; stan `unassigned` zostaje dla rozbiórki i źródeł bez wyboru |
+| Pierwszy najem za 0 | stat `hire_free_first` (Z11): pierwsze N najmów/rekrutacji w życiu kosztuje 0 (Lada: cena 0, `counter_bought.free_hire`; rekrutacja: `cost.sand_s` 0) |
+| Dłoń (Lombard Ciała, D249) | miejsc nie zabiera – tempo pracy pomocników −15% za dłoń (`helper_machine_speed_mult`) |
 | Zwolnienie | klik pomocnika → `DISMISS` (bez zwrotu; ROBOCZE) |
 
 ### 2.3 Co bierze pomocnik (P6)
@@ -90,6 +94,8 @@ co tick (po SurvivorSystem), dla każdego pomocnika h przy Maszynie m:
 | Tag profilu | każde pobranie liczy się do `automation` w profilu runu (Lata 5.4) – ROBOCZE: profil `automation` = udział ofiar położonych przez pomocników |
 
 ### 2.7 Premie – podsumowanie w liczbach
+
+Z12 (feedback 14.11.2026): stat `helper_bonus_mult` (1,0–1,7) mnoży **dodatnie** premie pomocnika – Kat: premia Krwi (+15%) i pkt Trofeum w Próbie, Spowiednik: +pkt Próby; kara Kata w Próbie (−10 pkt) bez zmian; capy szans (0,95 / 0,90) bez zmian (F9).
 
 | Sytuacja | Kat | Spowiednik |
 | --- | --- | --- |

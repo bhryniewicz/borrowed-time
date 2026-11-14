@@ -12,16 +12,22 @@ kind = &"normal"
 rank = 3
 code = &"hs"
 cost_sand_s = 105
-stat = &"helper_machine_speed_mult"
-op = &"mult"
-value = 1.05
-shown = 5.0
-unit = "%"
+stat = &""
+op = &"add"
+value = 0.0
+shown = 0.0
+unit = ""
 extra = Array[Dictionary]([])
 neighbors = Array[StringName]([&"drive_hs_4", &"drive_hs_6"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([{
+"class": "confessor",
+"type": "hire_helper"
+}])
 name_key = "NODE_DRIVE_HS_5_NAME"
 icon_id = &"icon_cog_bellows"
 pos = Vector2(830, 294)
 gear_size = 24
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: BELLOWS VI · PL: MIECH VI · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: SMALL BELL · PL: DZWONEK · D240 · Spowiednik od razu · ROBOCZE"

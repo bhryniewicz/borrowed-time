@@ -16,6 +16,8 @@
 # top −8; na planszy bez statystyk (dymek celu
 # z szansą i łupem nie jest już pokazywany – te liczby są w panelu szczegółów `MachineDetailPanel`, `odds_line`);
 # zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
+# Feedback 14.11 (Z14 L3, Q-292): Hartowanie – znacznik w lewym dolnym rogu płyty: po jednym rombie `bone` (obrys
+# `ink`) na poziom `machines[].temper`; podpowiedź `TEMPERED · LEVEL n` (pełne liczby w panelu szczegółów).
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -37,9 +39,13 @@ const OUTLINE_OFF := Vector2(-2, -2)  # obrys 50×50 ×2 przesunięty o −1,−
 const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
 const CRYSTAL_TOP := 34
 const V3_PLATE_PX := 192.0  # bryła Maszyny HD v3 w pliku (192×192 → płyta 96×96)
+const TEMPER_AT := Vector2(4, 80)  # lewy dolny róg płyty 96×96
+const TEMPER_PIP := 8  # romb 8×8 px ekranu (schodki 2 px), odstęp 2
 
 var machine_id := -1
 var machine: Dictionary = {}
+var _temper: Control
+var _temper_n := 0
 var art := &""
 var highlighted := false
 ## Z12: Maszyna zaznaczona (klik Maszyny, potem klik ofiary) – obrys.
@@ -145,6 +151,12 @@ func _ready() -> void:
 	_curse.resized.connect(func() -> void:
 		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
 	add_child(_curse)
+	_temper = Control.new()
+	_temper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_temper.position = TEMPER_AT
+	_temper.visible = false
+	_temper.draw.connect(_draw_temper)
+	add_child(_temper)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
 
 
@@ -184,7 +196,32 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
 	_sync_curse(m)
+	_sync_temper(int(m.get("temper", 0)))
 	_apply_visual(false)
+
+
+## Hartowanie (Z14 L3): romby poziomu w rogu płyty; podpowiedź Maszyny z poziomem.
+func _sync_temper(n: int) -> void:
+	if n == _temper_n:
+		return
+	_temper_n = n
+	_temper.visible = n > 0
+	_temper.size = Vector2(n * (TEMPER_PIP + 2), TEMPER_PIP)
+	_temper.queue_redraw()
+	var def := DB.machine(StringName(str(machine.get("def", "")))) as MachineDef
+	var base := tr(def.name_key) if def != null else ""
+	tooltip_text = base if n <= 0 else "%s · %s" % [base, tr("UI_TEMPER_TIP_FMT").format({"n": n})]
+
+
+func _draw_temper() -> void:
+	for i in _temper_n:
+		var o := Vector2(i * (TEMPER_PIP + 2), 0)
+		# romb schodkami: obrys `ink`, wnętrze `bone`
+		_temper.draw_rect(Rect2(o + Vector2(2, 0), Vector2(4, 8)), Pal.INK)
+		_temper.draw_rect(Rect2(o + Vector2(0, 2), Vector2(8, 4)), Pal.INK)
+		_temper.draw_rect(Rect2(o + Vector2(2, 2), Vector2(4, 4)), Pal.BONE)
+		_temper.draw_rect(Rect2(o + Vector2(3, 1), Vector2(2, 6)), Pal.BONE)
+		_temper.draw_rect(Rect2(o + Vector2(1, 3), Vector2(6, 2)), Pal.BONE)
 
 
 ## M8: `DOOMED` (Rozbiórka czeka na koniec cyklu) albo `STALLED m:ss` (postój z karty) – ze snapshotu.

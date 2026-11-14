@@ -1,4 +1,4 @@
-# D246 · kara Daniny w późnej grze (numery 6–13): bez drzewka (`upgrades` z rezerwą 100 000 s – bot nie zamienia piasku na węzły) +
+# D248 · kara Daniny w późnej grze (numery 6–13): bez drzewka (`upgrades` z rezerwą 100 000 s – bot nie zamienia piasku na węzły) +
 # Głowa od razu (+600 s) → życie ≈ 15–25 min, Daniny n = 1…13. „placi” (domyślnie), „nie-placi” nową i starą karą (D225: 20, potem 40 stałe).
 # Bez drzewka bot jest słaby – to nie jest „realna” gra, tylko sposób, by zobaczyć numery Danin, do których normalne życie botów nie dożywa.
 nazwa: d247-danina-pozno

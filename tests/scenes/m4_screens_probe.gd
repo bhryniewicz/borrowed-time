@@ -1,4 +1,4 @@
-# Zrzuty kontrolne M4 (Grafik): Lada, Zaplecze, okno Klucza, Lombard (D247), kryształ w Maszynie, zakładki i
+# Zrzuty kontrolne M4 (Grafik): Lada, Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie, zakładki i
 # żetony – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, debug F8/F9, decide); waluty na start
 # tylko w tej scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
@@ -58,7 +58,7 @@ func _setup() -> void:
 			GameAPI.advance(DB.balance.s_to_ticks(12.0))
 			_decide(&"open_backroom")
 			if _state != "backroom_open":
-				_decide(&"open_room", {"room": "pawnshop"})  # D247: Lombard Ciała otwarty od startu
+				_decide(&"open_room", {"room": "pawnshop"})  # D249: Lombard Ciała otwarty od startu
 				_decide(&"sacrifice", {"part": "finger"})
 				_decide(&"sacrifice", {"part": "finger"})
 				_decide(&"sacrifice", {"part": "eye"})

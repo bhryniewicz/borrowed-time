@@ -20,4 +20,4 @@ pos = Vector2(448, 502)
 shape = &"diamond"
 status = &"implemented"
 effect_milestone = ""
-note = "perki/01 §3 · zbieg Kreślarz+Ofiary (D19) · D247 (14.11.2026): Kaplica -> Lombard Ciała, perk = pierwsza sprzedana część +50% piasku (id zostaje chapel_key, nazwa Pawn Ticket) · implemented · ROBOCZE"
+note = "perki/01 §3 · zbieg Kreślarz+Ofiary (D19) · D249 (14.11.2026): Kaplica -> Lombard Ciała, perk = pierwsza sprzedana część +50% piasku (id zostaje chapel_key, nazwa Pawn Ticket) · implemented · ROBOCZE"

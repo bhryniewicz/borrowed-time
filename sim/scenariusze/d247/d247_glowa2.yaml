@@ -1,4 +1,4 @@
-# D247 · Głowa jako jedyne źródło czasu (bez drzewka: `upgrades` z rezerwą 100 000 s – bot nie zamienia piasku na węzły) i kombinacje
+# D249 · Głowa jako jedyne źródło czasu (bez drzewka: `upgrades` z rezerwą 100 000 s – bot nie zamienia piasku na węzły) i kombinacje
 # „część(i) + Głowa” przy piasku < 60 s: [finger, head] (4 palce, potem Głowa przy resztach), [leg, head], pełny zestaw + Głowa jako ostatnia
 # (fatal: body_gone, head_only). Konto średnie.
 nazwa: d247-glowa2

@@ -1,0 +1,23 @@
+# Kajdany 6 etapów (20/40/55/70/80/90% Progu; stare 4 etapy 25/50/75/90): kiedy przychodzą w minutach życia?
+# W zwykłych życiach (3–7 min) Lat jest za mało (≈ 1,5–2/min) – wariant `dlugie` = hourglass.rate 0,5 (życie ×2) na koncie późnym,
+# górna granica „długiego życia” po wielu perkach. Ten sam scenariusz puszczony na starym kodzie (617d25f) = punkt odniesienia.
+nazwa: zfb-kajdany
+hipoteza: "Pierwsze Kajdany (20% Progu) przychodzą w 8–15 min życia, ostatni etap przed Sceną nie później niż 45 min; odstępy między etapami 3–10 min"
+kryterium: "stage_first_s (minuty) per etap; scene_at_s; shackles_picked_n"
+typ: macierz
+warianty:
+  - {_etykieta: zwykle}
+  - {_etykieta: dlugie, hourglass.rate: 0.5}
+postacie: [condemned]
+boty: [krwawy, automation, ostrozny, nowicjusz, proba]
+meta: { profil: [konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, years_gained, years_gained_per_min, years_at_death, stage_reached, stage_first_s, scene_reached, scene_at_s,
+          won, shackles_picked_n, tribute_n, tribute_missed_n, tribute_years, tribute_years_share, years_gain_share, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

@@ -41,3 +41,10 @@ Brak (Q-086 zamknięte). Kwestie demona `COUNTER_*_SAY` – Projektant; teksty `
 - Na ladzie (`PAID IN YEARS`): Pieczęć `seal` (510, 570), Zerwanie `break_shackle` (600, 570), Ostatnia Szansa `last_chance` (906, 570) – aktywne od M9; cena w latach na plakietce `scab` z ikoną Lat. Danina (`tribute`) stoi na półce Krwi (płacona Krwią, daje +2 lata).
 - Zerwanie: karta wybranego towaru pokazuje przyciski noszonych Kajdan (`small_button`, nazwa; podpowiedź – efekt liczbami) – wybór = stan UI, `BUY` → `buy_counter {item: break_shackle, shackle}`; bez wyboru przycisk `PICK THE SHACKLES TO BREAK`; Ostatnie Kajdany nie mają akcji (nie do zerwania); bez Kajdan – `NO SHACKLES` (`why: no_shackle`).
 - Odświeżanie po `years_changed`, `shackle_picked/broken`, `seal_armed`, `stage_sealed`, `last_chance_armed`.
+
+## Feedback 14.11 – nowe pozycje (D243, Z14, Q-292)
+- Półki: `+1 SLOT` (`floor_slot`) na drugiej półce Krwi (360, 516); „na posadzce” pod półkami Krwi (dół 692): Upust Krwi `bloodletting` (90), Prasa `press` (194), Hartowanie `temper` (290) – rząd przesunięty w lewo, żeby kowadło nie wchodziło na świece (feedback 14.11). Towary – placeholdery v3 `counter_floor_slot`, `counter_bloodletting` (+ `_reduced`), `counter_press`, `counter_temper` (`display_scale` 0,4).
+- `requires_unlock` (Prasa, Hartowanie) przed odblokowaniem (`why: locked`): sylwetka towaru (`modulate` `ash-light`), plakietka `LOCKED` (jak MAX / SOLD OUT), w karcie `UNLOCKED BY A COG OF THE MACHINE TREE`, przycisk `LOCKED`.
+- Hartowanie: wybór Maszyny w karcie jak Szał, przy przycisku poziom `· TEMPER n`; cena w karcie = `cost` akcji wybranej Maszyny (`price.mode machine_level`); koniec listy cen → `MAX` (`why: limit`).
+- `+1 SLOT`: linia stanu `FLOOR SLOTS n / max` (`slots_total` ze snapshotu, `max` z `desc_args`); `why: floor_full` → plakietka `FLOOR FULL`.
+- Najem pomocnika: `why: no_free_machine` → przycisk `NO FREE MACHINE` (D242).

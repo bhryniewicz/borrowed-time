@@ -5,6 +5,7 @@ extends GutTest
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 var rec: Recorder = null
 var ys: YearsSystem
@@ -15,6 +16,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	Fx.install()
+	LegacyBalance.four_stages()  # Pieczec przy 2 Kajdanach (Krag I sprzed feedbacku 14.11)
 	_start({})
 
 
@@ -239,6 +241,6 @@ func test_body_parts_give_no_years() -> void:
 	var part := StringName(str((DB.sacrifices[0] as Dictionary)["part"]))
 	var y0 := Run.years
 	Run.backroom.sacrifice(part)
-	assert_eq(Run.years, y0, "D247: części ciała bez Lat (dawniej Kaplica +2)")
+	assert_eq(Run.years, y0, "D249: części ciała bez Lat (dawniej Kaplica +2)")
 	assert_false(ys.by_source.has("chapel"))
 	assert_false(DB.balance.has_value("years.chapel_years_each"))

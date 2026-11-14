@@ -133,6 +133,19 @@ func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	return v
 
 
+## Z3 (feedback 14.11.2026): skazaniec fali z wymuszonym Ciezarem (wave_lead_*) – wyglad i Naznaczenie jak zwykly
+## (strumien victims), bez summoned.
+func roll_victim_as(weight_id: StringName, source: StringName = SOURCE_CHUTE) -> VictimInst:
+	var looks: Array = DB.balance.get_value("victims.looks", [])
+	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
+	var v := make_victim(weight_id, StringName(str(look)) if look != null else &"plain", source)
+	rolled_total += 1
+	if v.is_rare:
+		rare_total[String(v.rare_kind())] = int(rare_total.get(String(v.rare_kind()), 0)) + 1
+	roll_marked(v)
+	return v
+
+
 ## Naznaczony (O6, L2): strumien marked, tylko zwykli (rzadcy – victims.marked_rare, ROBOCZE: nie); trafienie
 ## zeruje pity, pudlo +1. Rzadki nie rzuca i nie rusza pity.
 func roll_marked(v: VictimInst) -> void:
@@ -221,9 +234,34 @@ func share_table() -> Dictionary:
 	for d2: Resource in commons:
 		pool[StringName(str(d2.get(&"id")))] = float(d2.get(&"weight_share")) / common_sum
 	_shift_light(pool)
+	_weight_mults(pool)
 	for id4: StringName in pool:
 		out[id4] = float(pool[id4]) * (1.0 - rare)
 	return out
+
+
+## Z4 (feedback 14.11.2026): staty victim_weight_mult_<id> (hardened, contrite) mnoza udzial Ciezaru w puli
+## zwyklych, potem normalizacja do 1 (rzadcy bez zmian). Bez statu albo ×1 – pula bez zmian.
+func _weight_mults(pool: Dictionary) -> void:
+	if effects == null:
+		return
+	var changed := false
+	for id: Variant in pool.keys():
+		var st := StringName("victim_weight_mult_%s" % id)
+		if effects.has_stat(st):
+			var m := effects.stat(st)
+			if not is_equal_approx(m, 1.0):
+				pool[id] = float(pool[id]) * m
+				changed = true
+	if not changed:
+		return
+	var sum := 0.0
+	for id2: Variant in pool:
+		sum += float(pool[id2])
+	if sum <= 0.0:
+		return
+	for id3: Variant in pool.keys():
+		pool[id3] = float(pool[id3]) / sum
 
 
 ## Sito: light_group +delta proporcjonalnie, heavy_group −delta po rowno (min 0; reszta proporcjonalnie do

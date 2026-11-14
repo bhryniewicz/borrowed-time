@@ -164,8 +164,8 @@ TUT_FIRST_PERK,There. Now a part of me lives in you.,No proszę. Teraz cząstka 
 TUT_FIRST_SCAR_FOUND,Feel that? A scar. Keep it – you'll spend it later.,Czujesz? Blizna. Zachowaj ją – wydasz później.
 PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
 PERK_SAND_RESERVE_DESC,Every life starts with +{s} sand.,Każde życie zaczyna się z +{s} piasku.
-PERK_SLOW_GRAINS_NAME,SLOW GRAINS,LENIWE ZIARNA
-PERK_SLOW_GRAINS_DESC,Sand falls {pct}% slower.,Piasek sypie się {pct}% wolniej.
+PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
+PERK_SLOW_GRAINS_DESC,Every {n} Blood earned adds {s} s of sand (counts toward the kill limit).,Każde {n} zdobytej Krwi dokłada {s} s piasku (wlicza się do limitu zabójstw).
 PERK_BORROWED_MINUTE_NAME,BORROWED MINUTE,POŻYCZONA MINUTA
 PERK_BORROWED_MINUTE_DESC,"Once per life, when the sand runs out, you get {s} more.","Raz na życie, gdy piasek się skończy, dostajesz jeszcze {s}."
 PERK_DEEP_RESERVE_NAME,DEEP RESERVE,GŁĘBOKI ZAPAS
@@ -176,10 +176,10 @@ PERK_SCRAP_STASH_NAME,SCRAP STASH,SKRYTKA ZŁOMU
 PERK_SCRAP_STASH_DESC,Every life starts with {n} Scrap.,Każde życie zaczyna się z {n} Złomu.
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
 PERK_QUARTZ_SEED_DESC,"Every life starts with {n} Quartz, for Machines only, never for schematics.","Każde życie zaczyna się z Kwarcem ({n}), tylko do Maszyn, nigdy do schematów."
-PERK_CAREFUL_HANDS_NAME,CAREFUL HANDS,OSTROŻNE DŁONIE
-PERK_CAREFUL_HANDS_DESC,Dismantling returns +{add}% of the Scrap (base {base}%).,Rozbiórka zwraca +{add}% Złomu (bazowo {base}%).
-PERK_CHALK_OUTLINE_NAME,CHALK OUTLINE,KREDOWY OBRYS
-PERK_CHALK_OUTLINE_DESC,Building a Machine costs {pct}% less sand.,Budowa Maszyny kosztuje {pct}% mniej piasku.
+PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
+PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Scrap.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Złomu.
+PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
+PERK_CHALK_OUTLINE_DESC,The first Machine you build each life costs no sand.,Pierwsza Maszyna zbudowana w życiu nie kosztuje piasku.
 PERK_TORN_CORNER_NAME,TORN CORNER,ODDARTY RÓG
 PERK_TORN_CORNER_DESC,The tier II goal of your longest-played family from last life starts at {n}/{goal}.,"Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna od {n}/{goal}."
 PERK_REMEMBERED_DRAWING_NAME,REMEMBERED DRAWING,ZAPAMIĘTANY RYSUNEK
@@ -188,22 +188,22 @@ PERK_CHEAPER_INK_NAME,CHEAPER INK,TAŃSZY ATRAMENT
 PERK_CHEAPER_INK_DESC,Schematics cost {pct}% less Blood and Souls.,Schematy kosztują {pct}% mniej Krwi i Dusz.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
 PERK_LONGER_QUEUE_DESC,"The wall has +{n} ring, on top of the Crowd.","Ściana ma +{n} pierścień, ponad Tłum."
-PERK_RIPE_SINNERS_NAME,RIPE SINNERS,DOJRZALI GRZESZNICY
-PERK_RIPE_SINNERS_DESC,Every Damned is worth {pct}% more Blood and Souls.,Każdy Potępiony jest wart {pct}% więcej Krwi i Dusz.
+PERK_RIPE_SINNERS_NAME,RED CROWD,CZERWONY TŁUM
+PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Blood only).,Pierwszy Potępiony każdej fali jest Zatwardziały (tylko Krew).
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce lub w worku dają {pct}% więcej łupu.
-PERK_OPEN_DOOR_NAME,OPEN DOOR,OTWARTE DRZWI
-PERK_OPEN_DOOR_DESC,"Waves fall {pct}% faster, with the Crowd and the Sieve too.","Fale spadają {pct}% szybciej, także z Tłumem i Sitem."
-PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
-PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs {pct}% less sand.,Rekrutacja Ocalonego kosztuje {pct}% mniej piasku.
-PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
-PERK_STEADY_HAND_DESC,Machines worked by the Executioner or the Confessor run {pct}% faster.,Maszyny obsługiwane przez Kata lub Spowiednika pracują {pct}% szybciej.
+PERK_OPEN_DOOR_NAME,PALE CROWD,BLADY TŁUM
+PERK_OPEN_DOOR_DESC,"Waves fall {pct}% faster, and Contrite Damned (Souls only) fall twice as often.","Fale spadają {pct}% szybciej, a Skruszeni (tylko Dusze) spadają dwa razy częściej."
+PERK_QUICK_RECRUIT_NAME,FIRST HIRE FREE,PIERWSZY NAJEM GRATIS
+PERK_QUICK_RECRUIT_DESC,The first helper you hire each life costs nothing.,Pierwszy pomocnik zatrudniony w życiu nic nie kosztuje.
+PERK_STEADY_HAND_NAME,HEAVY HAND,CIĘŻKA RĘKA
+PERK_STEADY_HAND_DESC,"Helper class bonuses (Executioner Blood, Confessor Trial points) are {pct}% stronger.","Premie klasowe pomocników (Krew Kata, punkty Próby Spowiednika) są {pct}% silniejsze."
 PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
 PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next life.,Jeden wybrany pomocnik przechodzi z tobą do następnego życia.
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
-PERK_THIRD_HAND_DESC,+{n} helper place.,+{n} miejsce pomocnika.
-PERK_CHEAP_ENVELOPES_NAME,CHEAP ENVELOPES,TANIE KOPERTY
-PERK_CHEAP_ENVELOPES_DESC,Grey and Red Envelopes cost {pct}% less Blood.,Szara i Czerwona Koperta kosztują {pct}% mniej Krwi.
+PERK_THIRD_HAND_DESC,Every life starts with a Confessor at work.,Każde życie zaczyna się ze Spowiednikiem przy pracy.
+PERK_CHEAP_ENVELOPES_NAME,RED FIRST,CZERWONA NA POCZĄTEK
+PERK_CHEAP_ENVELOPES_DESC,"The first Envelope each life is free (the price shows free, the contents stay hidden).","Pierwsza Koperta w życiu jest za darmo (cena pokazuje „za darmo”, zawartość zostaje ukryta)."
 PERK_DEEPER_POCKETS_NAME,DEEPER POCKETS,GŁĘBSZE KIESZENIE
 PERK_DEEPER_POCKETS_DESC,+{n} Hand slot.,+{n} slot Ręki.
 PERK_FREE_REROLL_NAME,FREE REROLL,DRUGI LOS
@@ -430,6 +430,18 @@ COUNTER_GARNET_SAY,Red suits you.,Do twarzy ci w czerwieni.
 COUNTER_HIRE_CONFESSOR_NAME,CONFESSOR FOR HIRE,SPOWIEDNIK DO WYNAJĘCIA
 COUNTER_HIRE_CONFESSOR_DESC,"A helper who spares for you. {cost} souls, each next one {mult}.","Pomocnik, który ocala za ciebie. {cost} Dusz, każdy kolejny {mult}."
 COUNTER_HIRE_CONFESSOR_SAY,He listens. Somebody should.,Słucha. Ktoś powinien.
+COUNTER_FLOOR_SLOT_NAME,+1 SLOT,+1 MIEJSCE
+COUNTER_FLOOR_SLOT_DESC,"One more spot for a machine on the floor. {cost} blood, each next one {mult}; up to {max} spots.","Jeszcze jedno miejsce na Maszynę na posadzce. {cost} Krwi, każde kolejne {mult}; do {max} miejsc."
+COUNTER_FLOOR_SLOT_SAY,Room for more. There is always room for more.,Miejsce na więcej. Zawsze jest miejsce na więcej.
+COUNTER_BLOODLETTING_NAME,BLOODLETTING,PUSZCZANIE KRWI
+COUNTER_BLOODLETTING_DESC,"Sand falls {pct}% slower until you die. {cost} blood, each next {mult}; up to {max} times.","Piasek spada o {pct}% wolniej do śmierci. {cost} Krwi, każde kolejne {mult}; do {max} razy."
+COUNTER_BLOODLETTING_SAY,A little blood buys a little time.,Trochę krwi kupuje trochę czasu.
+COUNTER_PRESS_NAME,BLOOD PRESS,PRASA KRWI
+COUNTER_PRESS_DESC,"Press blood into {souls} souls. {cost} blood, each next {mult}.","Wyciśnij z krwi {souls} Dusz. {cost} Krwi, każda kolejna {mult}."
+COUNTER_PRESS_SAY,Squeeze harder. Something always comes out.,Ściśnij mocniej. Zawsze coś wycieknie.
+COUNTER_TEMPER_NAME,TEMPER,HARTOWANIE
+COUNTER_TEMPER_DESC,"One machine works {pct}% faster per level. Levels cost {prices} blood.","Jedna Maszyna pracuje o {pct}% szybciej na poziom. Poziomy kosztują {prices} Krwi."
+COUNTER_TEMPER_SAY,Fire and blood. The iron remembers.,Ogień i krew. Żelazo pamięta.
 COUNTER_SEAL_NAME,THE SEAL,PIECZĘĆ
 COUNTER_SEAL_DESC,"Blocks the next shackles; if two come at once, you pick one.","Blokuje najbliższe Kajdany; gdy przyjdą dwie pary naraz, wybierasz jedną."
 COUNTER_SEAL_SAY,"A promise. Mine, for once.",Obietnica. Tym razem moja.
@@ -635,6 +647,7 @@ WHY_SPECIAL_SEAT_FULL,SPECIAL PLACE TAKEN,MIEJSCE SZCZEGÓLNEGO ZAJĘTE
 WHY_NO_CAULDRON,NO FREE KETTLE,BRAK WOLNEGO KOTŁA
 WHY_CANT_RECRUIT,SPECIALS CAN'T BE RECRUITED,SZCZEGÓLNYCH NIE DA SIĘ ZWERBOWAĆ
 WHY_HELPERS_FULL,NO FREE SLOT,BRAK WOLNEGO MIEJSCA
+WHY_NO_FREE_MACHINE,NO FREE MACHINE,BRAK WOLNEJ MASZYNY
 WHY_MAX_SEATS,NO MORE PLACES,WIĘCEJ MIEJSC NIE MA
 WHY_MAX_CAULDRONS,NO MORE KETTLES,WIĘCEJ KOTŁÓW NIE MA
 WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
@@ -1110,6 +1123,8 @@ UI_YEARS_STAGE_TIP_FMT,{pct}% · {n} YEARS · {count} SHACKLES,{pct}% · {n} LAT
 UI_UNREST_CALM,CALM,SPOKÓJ
 UI_UNREST_WATCHFUL,WATCHFUL,CZUJNOŚĆ
 UI_UNREST_UNEASY,UNEASY,NIEPOKÓJ
+UI_UNREST_TENSE,TENSE,NAPIĘCIE
+UI_UNREST_ANGRY,ANGRY,ZŁOŚĆ
 UI_UNREST_WRATHFUL,WRATHFUL,GNIEW
 UI_UNREST_FURIOUS,FURIOUS,FURIA
 UI_SHACKLE_TAG_KILL,KILL,ZABIJANIE
@@ -1233,6 +1248,8 @@ SHACKLE_SAY_1,Already this far? Let me slow you down. Pick a chain.,Już tak dal
 SHACKLE_SAY_2,You keep climbing. I keep forging. Choose.,Ty się wspinasz. Ja kuję. Wybieraj.
 SHACKLE_SAY_3,Now I am angry. More iron for you.,Teraz jestem zły. Więcej żelaza.
 SHACKLE_SAY_4,So close. So heavy. Wear these to the end.,Tak blisko. Tak ciężko. Noś je do końca.
+SHACKLE_SAY_5,Heavier now. You asked for it.,Teraz ciężej. Sam się prosiłeś.
+SHACKLE_SAY_6,The last of my patience. The last of your freedom.,Resztka mojej cierpliwości. Resztka twojej wolności.
 DEMON_SCENE_1,All {threshold} of them. Did you really think I'd give them all back?,"Wszystkie {threshold}. Naprawdę myślałeś, że oddam ci wszystkie?"
 DEMON_SCENE_2,I'll keep {cut}. For my trouble.,{cut} zostawię sobie. Za fatygę.
 DEMON_SCENE_3,And so you remember whose years these are…,"A żebyś pamiętał, czyje to lata…"
@@ -1243,18 +1260,25 @@ NODE_DRIVE_DC_0_NAME,CRANK I,KORBA I
 NODE_DRIVE_DC_1_NAME,CRANK II,KORBA II
 NODE_DRIVE_DC_2_NAME,CRANK III,KORBA III
 NODE_DRIVE_DC_3_NAME,CRANK IV,KORBA IV
-NODE_DRIVE_DC_4_NAME,CRANK V,KORBA V
+NODE_DRIVE_DC_4_NAME,RUNAWAY WHEEL,ZERWANE KOŁO
+NODE_DRIVE_DC_4_DESC,Every {v}th cycle of every Machine runs twice.,Co {v}. cykl każdej Maszyny wykonuje się dwa razy.
 NODE_DRIVE_DC_5_NAME,CRANK VI,KORBA VI
-NODE_DRIVE_DC_6_NAME,CRANK VII,KORBA VII
+NODE_DRIVE_DC_6_NAME,STOLEN HOUR,UKRADZIONA GODZINA
+NODE_DRIVE_DC_6_DESC,Every doubled cycle adds {v} s of sand (counts toward the kill limit).,Każdy podwójny cykl dokłada {v} s piasku (wlicza się do limitu zabójstw).
 NODE_DRIVE_HS_0_NAME,BELLOWS I,MIECH I
 NODE_DRIVE_HS_1_NAME,BELLOWS II,MIECH II
 NODE_DRIVE_HS_2_NAME,BELLOWS III,MIECH III
 NODE_DRIVE_HS_3_NAME,BELLOWS IV,MIECH IV
-NODE_DRIVE_HS_4_NAME,BELLOWS V,MIECH V
-NODE_DRIVE_HS_5_NAME,BELLOWS VI,MIECH VI
-NODE_DRIVE_HS_6_NAME,BELLOWS VII,MIECH VII
+NODE_DRIVE_HS_4_NAME,APPRENTICE,UCZEŃ
+NODE_DRIVE_HS_4_DESC,Hires an Executioner who works at once (upkeep as at the Counter).,"Zatrudnia Kata, który od razu pracuje (utrzymanie jak z Lady)."
+NODE_DRIVE_HS_5_NAME,SMALL BELL,DZWONEK
+NODE_DRIVE_HS_5_DESC,Hires a Confessor who works at once (upkeep as at the Counter).,"Zatrudnia Spowiednika, który od razu pracuje (utrzymanie jak z Lady)."
+NODE_DRIVE_HS_6_NAME,BLOODY APRON,ZAKRWAWIONY FARTUCH
+NODE_DRIVE_HS_6_DESC,Helper class bonuses are +{v}% stronger.,Premie klasowe pomocników są o {v}% silniejsze.
 NODE_DRIVE_KEYSTONE_NAME,IRON HEART,ŻELAZNE SERCE
-NODE_DRIVE_NOTABLE_NAME,FLYWHEEL,KOŁO ZAMACHOWE
+NODE_DRIVE_KEYSTONE_DESC,"Machine cycle time {v}%, but helper upkeep +{x0}%.","Czas cyklu Maszyny {v}%, ale utrzymanie pomocników +{x0}%."
+NODE_DRIVE_NOTABLE_NAME,TEMPERING ANVIL,KOWADŁO
+NODE_DRIVE_NOTABLE_DESC,Unlocks TEMPERING at the Counter (Blood for a faster Machine) and cycle time {v}%.,Odblokowuje HARTOWANIE w Ladzie (Krew za szybszą Maszynę) i czas cyklu {v}%.
 NODE_DRIVE_SP_0_NAME,OIL CAN I,OLIWIARKA I
 NODE_DRIVE_SP_1_NAME,OIL CAN II,OLIWIARKA II
 NODE_DRIVE_SP_2_NAME,OIL CAN III,OLIWIARKA III
@@ -1263,7 +1287,8 @@ NODE_DRIVE_SP_5_NAME,OIL CAN V,OLIWIARKA V
 NODE_DRIVE_SP_6_NAME,OIL CAN VI,OLIWIARKA VI
 NODE_FLOOR_AT_0_NAME,CAULDRON I,KOCIOŁ I
 NODE_FLOOR_AT_1_NAME,CAULDRON II,KOCIOŁ II
-NODE_FLOOR_AT_2_NAME,CAULDRON III,KOCIOŁ III
+NODE_FLOOR_AT_2_NAME,EXTRA PEW,DODATKOWA ŁAWA
+NODE_FLOOR_AT_2_DESC,+{v} place in the Choir.,+{v} miejsce w Chórze.
 NODE_FLOOR_AT_3_NAME,CAULDRON IV,KOCIOŁ IV
 NODE_FLOOR_KEYSTONE_NAME,CRUCIBLE,TYGIEL
 NODE_FLOOR_SV_0_NAME,HALO I,AUREOLA I
@@ -1273,42 +1298,55 @@ NODE_FLOOR_SV_3_NAME,HALO IV,AUREOLA IV
 NODE_FLOOR_TR_0_NAME,MEAT HOOK I,HAK RZEŹNICKI I
 NODE_FLOOR_TR_1_NAME,MEAT HOOK II,HAK RZEŹNICKI II
 NODE_FLOOR_TR_2_NAME,MEAT HOOK III,HAK RZEŹNICKI III
-NODE_FLOOR_TR_3_NAME,MEAT HOOK IV,HAK RZEŹNICKI IV
+NODE_FLOOR_TR_3_NAME,HOOK RACK,WIESZAK
+NODE_FLOOR_TR_3_DESC,The Trophy tray holds {v} more.,Taca Trofeów mieści o {v} więcej.
 NODE_HOOK_KEYSTONE_NAME,DRAGNET,NIEWÓD
 NODE_HOOK_RC_3_NAME,RANSOM CHAIN,ŁAŃCUCH OKUPU
 NODE_HOOK_RC_3_DESC,"Ransom can slow the sand +{v}% more, and kills can pay +{x0} s more sand per minute.","Okup może spowolnić piasek o +{v}% więcej, a zabójstwa mogą dać +{x0} s więcej piasku na minutę."
 NODE_HOOK_RG_0_NAME,GOLD CHAIN I,ZŁOTY ŁAŃCUCH I
-NODE_HOOK_RG_1_NAME,SMALL BELLOWS,MAŁY MIECH
-NODE_HOOK_RG_2_NAME,GOLD CHAIN II,ZŁOTY ŁAŃCUCH II
+NODE_HOOK_RG_1_NAME,HANGMAN'S CLOCK,ZEGAR WISIELCA
+NODE_HOOK_RG_1_DESC,Every 2:00 the Chute drops one extra ordinary Damned.,Co 2:00 Zsyp zrzuca jednego dodatkowego zwykłego Potępionego.
+NODE_HOOK_RG_2_NAME,SPARE HOOK,DODATKOWY HAK
+NODE_HOOK_RG_2_DESC,+{v} Hook for Trophies.,+{v} Hak na Trofea.
 NODE_HOOK_SO_0_NAME,SOUL COIN I,MONETA DUSZ I
 NODE_HOOK_SO_1_NAME,SOUL COIN II,MONETA DUSZ II
 NODE_HOOK_SO_2_NAME,SOUL COIN III,MONETA DUSZ III
-NODE_HOOK_SO_3_NAME,SOUL COIN IV,MONETA DUSZ IV
+NODE_HOOK_SO_3_NAME,PALE LAMP,BLADA LAMPA
+NODE_HOOK_SO_3_DESC,Contrite Damned (Souls only) fall twice as often.,Skruszeni (tylko Dusze) spadają dwa razy częściej.
 NODE_HOOK_WV_0_NAME,LURE LAMP I,LAMPA-WABIK I
 NODE_HOOK_WV_1_NAME,LURE LAMP II,LAMPA-WABIK II
-NODE_HOOK_WV_2_NAME,LURE LAMP III,LAMPA-WABIK III
-NODE_HOOK_WV_3_NAME,LURE LAMP IV,LAMPA-WABIK IV
+NODE_HOOK_WV_2_NAME,WIDE LAMP,SZEROKA LAMPA
+NODE_HOOK_WV_2_DESC,Every wave has a {v}% chance of one extra Damned.,Każda fala ma {v}% szansy na jednego dodatkowego Potępionego.
+NODE_HOOK_WV_3_NAME,RED LAMP,CZERWONA LAMPA
+NODE_HOOK_WV_3_DESC,Hardened Damned (Blood only) fall twice as often.,Zatwardziali (tylko Krew) spadają dwa razy częściej.
 NODE_SPRING_BC_0_NAME,LEVER I,DŹWIGNIA I
 NODE_SPRING_BC_1_NAME,LEVER II,DŹWIGNIA II
 NODE_SPRING_BC_2_NAME,LEVER III,DŹWIGNIA III
 NODE_SPRING_BC_3_NAME,LEVER IV,DŹWIGNIA IV
-NODE_SPRING_BC_4_NAME,LEVER V,DŹWIGNIA V
+NODE_SPRING_BC_4_NAME,NEW SEAT,NOWE STANOWISKO
+NODE_SPRING_BC_4_DESC,+{v} Machine place on the floor.,+{v} miejsce na Maszynę na posadzce.
 NODE_SPRING_BC_5_NAME,LEVER VI,DŹWIGNIA VI
-NODE_SPRING_BC_6_NAME,LEVER VII,DŹWIGNIA VII
+NODE_SPRING_BC_6_NAME,FIRST CAST,PIERWSZY ODLEW
+NODE_SPRING_BC_6_DESC,The first Machine you build each life costs no sand.,Pierwsza Maszyna zbudowana w życiu nie kosztuje piasku.
 NODE_SPRING_BL_0_NAME,KEEN EDGE I,OSTRZE I
 NODE_SPRING_BL_1_NAME,KEEN EDGE II,OSTRZE II
 NODE_SPRING_BL_2_NAME,KEEN EDGE III,OSTRZE III
-NODE_SPRING_BL_4_NAME,KEEN EDGE IV,OSTRZE IV
-NODE_SPRING_BL_5_NAME,KEEN EDGE V,OSTRZE V
+NODE_SPRING_BL_4_NAME,BLOOD TITHE WAVE,KRWAWA DZIESIĘCINA
+NODE_SPRING_BL_4_DESC,The first Damned of every wave is Hardened (Blood only).,Pierwszy Potępiony każdej fali jest Zatwardziały (tylko Krew).
+NODE_SPRING_BL_5_NAME,REFUND VEIN,ŻYŁA ZWROTU
+NODE_SPRING_BL_5_DESC,Dismantling a Machine returns {v}% of the Blood and Souls it cost.,Rozbiórka Maszyny zwraca {v}% zapłaconej Krwi i Dusz.
 NODE_SPRING_BL_6_NAME,KEEN EDGE VI,OSTRZE VI
 NODE_SPRING_KEYSTONE_NAME,IRON JAWS,ŻELAZNE SZCZĘKI
-NODE_SPRING_NOTABLE_NAME,COIL,SPRĘŻYNA
+NODE_SPRING_KEYSTONE_DESC,"Blood +{v}%, but Souls {x0}% for the rest of the life.","Krew +{v}%, ale Dusze {x0}% do końca życia."
+NODE_SPRING_NOTABLE_NAME,BLOOD PRESS,PRASA KRWI
+NODE_SPRING_NOTABLE_DESC,Unlocks the PRESS at the Counter (Blood into Souls) and gives +{v}% Blood.,Odblokowuje PRASĘ w Ladzie (Krew na Dusze) i daje +{v}% Krwi.
 NODE_SPRING_TT_0_NAME,WEIGHT I,ODWAŻNIK I
 NODE_SPRING_TT_1_NAME,WEIGHT II,ODWAŻNIK II
 NODE_SPRING_TT_2_NAME,WEIGHT III,ODWAŻNIK III
 NODE_SPRING_TT_3_NAME,WEIGHT IV,ODWAŻNIK IV
 NODE_SPRING_TT_4_NAME,WEIGHT V,ODWAŻNIK V
-NODE_SPRING_TT_5_NAME,WEIGHT VI,ODWAŻNIK VI
+NODE_SPRING_TT_5_NAME,DEAD WEIGHT,MARTWY CIĘŻAR
+NODE_SPRING_TT_5_DESC,A victim who dies in a Trial still pays {v}% of its Souls.,"Ofiara, która zginie w Próbie, i tak daje {v}% swoich Dusz."
 NODE_SPRING_TT_6_NAME,WEIGHT VII,ODWAŻNIK VII
 STAT_HS_NAME,HELPER SPEED,TEMPO Z POMOCNIKIEM
 STAT_HS_DESC,Machines worked by a helper run +{v}% faster.,Maszyny obsługiwane przez pomocnika pracują +{v}% szybciej.
@@ -1695,6 +1733,8 @@ UI_UNREST_LINE_1,He looks up.,Podnosi wzrok.
 UI_UNREST_LINE_2,He leans in.,Pochyla się.
 UI_UNREST_LINE_3,He bares the maw.,Obnaża paszczę.
 UI_UNREST_LINE_4,He stops waiting.,Przestaje czekać.
+UI_UNREST_LINE_5,He grips the glass.,Ściska szkło.
+UI_UNREST_LINE_6,He is already here.,Już tu jest.
 UI_BUILD_CRUMB_FMT,CELLAR › BUILD A MACHINE › {fam},PIWNICA › ZBUDUJ MASZYNĘ › {fam}
 UI_BUILD_SUB,MACHINES ARE BUILT HERE,TU POWSTAJĄ MASZYNY
 UI_BUILD_SLOTS_FMT,{used}/{total} SLOTS,{used}/{total} GNIAZD
@@ -1792,3 +1832,14 @@ UI_TRIBUTE_WHO,THE DEMON · TRIBUTE,DEMON · DANINA
 UI_TRIBUTE_IN_FMT,TRIBUTE IN {t},DANINA ZA {t}
 UI_TRIBUTE_PAY_FMT,PAY · {n},ZAPŁAĆ · {n}
 UI_TRIBUTE_YEARS_FMT,+{n} YEARS,+{n} LAT
+UI_CAT_FLOOR,FLOOR,POSADZKA
+UI_CAT_SOULS,SOULS,DUSZE
+UI_COUNTER_LOCKED_HINT,UNLOCKED BY A COG OF THE MACHINE TREE,ODBLOKOWUJE ZĘBATKA DRZEWKA MASZYNY
+UI_TEMPER_LEVEL_FMT,TEMPER {n},HART {n}
+UI_TEMPER_TIP_FMT,TEMPERED · LEVEL {n},HARTOWANA · POZIOM {n}
+UI_TRIBUTE_BADGE,TRIBUTE IN,DANINA ZA
+UI_TRIBUTE_BADGE_SOON,TRIBUTE SOON,DANINA ZARAZ
+UI_TRIBUTE_BADGE_DUE,PAY NOW,PŁAĆ TERAZ
+UI_TRIBUTE_BADGE_TIP_FMT,"The demon comes for his tribute every {every}. Keep blood or souls ready, or he takes sand.","Demon przychodzi po daninę co {every}. Miej gotową Krew albo Dusze, inaczej weźmie piasek."
+UI_UT_STATE_LOCKED_REQ,LOCKED · NEEDS BOTH SIDE COGS,ZABLOKOWANA · POTRZEBA OBU BOCZNYCH
+UI_FLOOR_SLOTS_FMT,FLOOR SLOTS {n} / {max},MIEJSCA NA POSADZCE {n} / {max}

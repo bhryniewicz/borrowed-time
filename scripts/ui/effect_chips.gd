@@ -1,7 +1,7 @@
 # EffectChip + PenaltyBadge w prawym panelu pod klepsydrą (M4; system designu: .bt-chip / .bt-chip--bad, kary
 # części ciała jako plakietki `scab`). Snapshot `run.chips` (EffectSystem.active_chips): żetony czasowe (Szał – z
 # numerem Maszyny, Łaska) `NAME m:ss`, trwałe dobre (Warsztat `−15% SAND`), trwałe złe = kary części ciała – mała
-# plakietka z ikoną, `×n` i tooltipem (kary zgrupowane po rodzaju części – D247). Krew ograniczona → ikony
+# plakietka z ikoną, `×n` i tooltipem (kary zgrupowane po rodzaju części – D249). Krew ograniczona → ikony
 # `_reduced`. Pusty → ukryty. Nic nie liczy.
 class_name EffectChips
 extends PanelContainer
@@ -55,7 +55,7 @@ static func is_penalty(c: Dictionary) -> bool:
 	return bool(c.get("permanent", false)) and str(c.get("kind", "")) == "bad"
 
 
-## D247: kary części ciała – jedna sztuka = jeden żeton w snapshocie; w HUD jeden żeton na rodzaj (`id` żetonu) z
+## D249: kary części ciała – jedna sztuka = jeden żeton w snapshocie; w HUD jeden żeton na rodzaj (`id` żetonu) z
 ## licznikiem `n` (pierwsze wystąpienie zostaje na swoim miejscu). Pozostałe żetony bez zmian. Tylko grupuje listę.
 static func group_penalties(chips: Array) -> Array:
 	var out: Array = []

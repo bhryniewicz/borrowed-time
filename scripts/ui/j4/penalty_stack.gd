@@ -1,4 +1,4 @@
-# PenaltyStack – kary części ciała w prawym panelu Piwnicy v4 (D247): kolumna plakietek przy niszy klepsydry (wolne
+# PenaltyStack – kary części ciała w prawym panelu Piwnicy v4 (D249): kolumna plakietek przy niszy klepsydry (wolne
 # pole z prawej strony niszy). Jedna plakietka na rodzaj części (żetony `run.chips` zgrupowane po `id` –
 # EffectChips.group_penalties): ramka `ink` 2 + `scab` 2 (minus postaci – zasada 8), ikona `icon_<id>_mini` 8×8 ×2
 # (bez krwi – oba tryby; brak – ikona żetonu) i `×n`; podpowiedź = tekst kary. Pusta – ukryta. Nic nie liczy.

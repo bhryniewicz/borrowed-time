@@ -137,7 +137,7 @@ signal key_gained(payload: Dictionary)
 signal key_used(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal body_part_sacrificed(payload: Dictionary)
-## D247: oddane wszystkie czesci poza Glowa (Rzeznia) – znacznik easter egga (Meta.totals.head_only).
+## D249: oddane wszystkie czesci poza Glowa (Rzeznia) – znacznik easter egga (Meta.totals.head_only).
 @warning_ignore("unused_signal")
 signal head_only_reached(payload: Dictionary)
 
@@ -349,6 +349,15 @@ signal upgrade_installed(payload: Dictionary)
 signal upgrade_tree_reset(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal cycle_doubled(payload: Dictionary)
+## Feedback 14.11.2026: +1 miejsce posadzki z Lady {slots_total, source, bought, max, life_time_s}.
+@warning_ignore("unused_signal")
+signal floor_slot_added(payload: Dictionary)
+## Feedback 14.11.2026: HARTOWANIE Maszyny {machine, def, family, level, speed, source}.
+@warning_ignore("unused_signal")
+signal machine_tempered(payload: Dictionary)
+## Feedback 14.11.2026 (Z9): Dusze za smierc w Probie {machine, def, victim, souls, pct, value_souls}.
+@warning_ignore("unused_signal")
+signal trial_death_souls(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal rings_changed(payload: Dictionary)
 

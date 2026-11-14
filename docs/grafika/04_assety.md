@@ -386,13 +386,16 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 
 | P | Rzecz | Rozmiar / skala | Dlaczego |
 | --- | --- | --- | --- |
-| B | **Lombard Ciała** (D247): obiekt mapy `map_pawnshop` / `_work` (dziś Kaplica), fragment panoramy `backroom_panorama` w miejscu Kaplicy (dziś deski + kłódka – Lombard jest od startu), ilustracja pomieszczenia (dziś `scene_chapel` z krzyżem) | 288×288 ×0,5; panorama 1880×900; 596×856 (v3, linear) | D247 |
-| B | **Części ciała Lombardu**: `sacrifice_leg_32` + `_reduced` (dziś Dłoń), `sacrifice_head_32` + `_reduced` (dziś maska Trofeum; twarz zakryta – zasada 13); `icon_sacrifice_leg_mini` / `_head_mini` 8×8 – placeholdery z siatek | jak `sacrifice_*_32` (v3, ×0,625); 8×8 ×2 | D247 |
+| B | **Lombard Ciała** (D249): obiekt mapy `map_pawnshop` / `_work` (dziś Kaplica), fragment panoramy `backroom_panorama` w miejscu Kaplicy (dziś deski + kłódka – Lombard jest od startu), ilustracja pomieszczenia (dziś `scene_chapel` z krzyżem) | 288×288 ×0,5; panorama 1880×900; 596×856 (v3, linear) | D249 |
+| B | **Części ciała Lombardu**: `sacrifice_leg_32` + `_reduced` (dziś Dłoń), `sacrifice_head_32` + `_reduced` (dziś maska Trofeum; twarz zakryta – zasada 13); `icon_sacrifice_leg_mini` / `_head_mini` 8×8 – placeholdery z siatek | jak `sacrifice_*_32` (v3, ×0,625); 8×8 ×2 | D249 |
 | A | **Piwnica v4 – nowa górna ściana** (`cellar_wall_v4`, dziś wycinek tła makiety – placeholder): niższa, ciemna cegła, bez jasnej listwy, pierścienie na łańcuchach, jedyne (zielono-czerwone) światło nad Zsypem; para `_reduced` | 1548×184 (v3, linear) | plan 13.11 §4, Z05, D222 |
 | A | **Światło nad Zsypem** (`cellar_chute_light` – dziś wygenerowana poświata) | ok. 260×200 (v3) | Z05 |
 | A | **Drzwi Zaplecza zamknięte** (`cellar_door_closed` – dziś skrzydło z `door.png` rozciągnięte) + ewentualnie klatka pośrednia uchylania | 216×360 → 104×172 | Z14 |
 | A | **Drewniany słup 32 px i łańcuch** (`cellar_beam_v4`, `cellar_beam_chain` – dziś płasko w tokenach wg CSS makiety) | 32×1080, 24×500 (v3) | Z22 |
 | A | **Wycinki**: ofiara na łańcuchu/pierścieniu w ścianie v4, iskry wbicia pierścienia (Z08 – Lada) | ×1 (v3) | Z08 |
+| A | **Towary Lady (feedback 14.11):** `counter_floor_slot` (+1 SLOT), `counter_bloodletting` (+ `_reduced` bez krwi), `counter_press` (Prasa – płomyk Dusz), `counter_temper` (kowadło) – dziś placeholdery z `art/v3/gen_feedback_14_11.py` | 240×280, ×0,4 (v3) | D243, Z14 |
+| A | **Licznik Daniny** `icon_tribute` (kielich v3 z dawnej pozycji Lady – `ok`) + `icon_tribute_reduced` (generowany, bez krwi – placeholder) | 220×260, ×0,15 (v3) | D246 |
+| A | **Oczy Niepokoju 6 etapów:** `icon_unrest_3` (tense), `icon_unrest_4` (angry) – dziś stare oczy wrathful/furious; `icon_unrest_5` (wrathful), `icon_unrest_6` (furious) – kopie; + taśmy `unrest_to_3..6` (Animator) | 128×128, ×0,25 (v3) | D244 |
 | A | **Towary Lady: Wykuj pierścień, Sito** (`counter_crowd`, `counter_sieve` – dziś ikony Tłumu/Sita 64 px) | skala towarów E6 (v3) | Z08 |
 | A | **Taśma iskier wbicia pierścienia** `cellar_ring_forge_sparks` (Animator; dziś `RingForgeFx` kodem) | ok. 96×96, 6 kl. | Z08 |
 | A | ~~Ikony ulepszeń Zsypu: Tłum i Sito~~ (M7: `icon_crowd`, `icon_sieve` 16×16 ×2 – placeholdery; plakietki `RING n` = ceny Tłumu na ścianie) | ×2–×3 | O2 |

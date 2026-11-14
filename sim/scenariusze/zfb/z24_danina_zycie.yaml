@@ -1,0 +1,31 @@
+# Z24 Danina (D214, D225, D227, D228) w prawdziwym kodzie – pierwszy pomiar po wdrożeniu (Analityk 14.11).
+# Oś: konto (nowe / średnie / późne) × bot (9 stylów) × polityka Daniny: placi (domyślnie – waluta, której ma więcej),
+# nie-placi (polityka Lat bez spłaty; seal/last_chance jak u krwawego), bez-daniny (tribute.enabled false = gra sprzed Z24).
+nazwa: z24-danina-zycie
+hipoteza: "Danina wg C (30 s dochodu, bez wzrostu) jest wyborem, nie pułapką: spłacone ≥ 50%, kwota ≤ 0,6 dochodu/min, piasek stracony ≤ 10% życia, jedna waluta ≤ 80% (F8), Lata z Daniny = dzisiejsze tempo sprzed D227 (×0,95–1,2)"
+kryterium: "mechaniki/17 §7 – 5 alarmów; życie placi ≥ nie-placi; bez-daniny vs placi – koszt Daniny w długości życia"
+typ: macierz
+warianty:
+  - {_etykieta: placi}
+  - {_etykieta: nie-placi, bot.years: {last_chance: true, seal_from_stage: 3, years_reserve: 12, tribute: false}}
+  - {_etykieta: bez-daniny, tribute.enabled: false}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, chciwy, hazardzista, automation, ostrozny, proba, nowicjusz]
+meta: { profil: [nowe, konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, years_gained, years_at_death, years_gain_share, stage_reached, scars_per_life, blood_per_min, souls_per_min,
+          blood_spent, machines_built, tier2_built, envelopes_bought_n, perks_owned_start,
+          tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_quote_vs_income, tribute_min_quote_share,
+          tribute_blood_currency_share, tribute_paid_eq_blood, tribute_income_share, tribute_sand_lost_s, tribute_sand_lost_share,
+          tribute_years, tribute_years_share, tribute_first_demand_s, actions_rejected, events_total]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+  - {nazwa: "17 §7: PIASEK STRACONY > 10% ŻYCIA (płaci)", metryka: tribute_sand_lost_share, wariant: placi, zakres: [0, 0.1], wymagana: false}
+  - {nazwa: "17 §7: KWOTA > 0,6 DOCHODU/MIN", metryka: tribute_quote_vs_income, zakres: [0, 0.6], wymagana: false}
+  - {nazwa: "BEZ DANINY: ŻĄDANIE", metryka: tribute_demanded_n, wariant: bez-daniny, zakres: [0, 0]}
+  - {nazwa: "NIE PŁACI: SPŁATA", metryka: tribute_n, wariant: nie-placi, zakres: [0, 0]}
+cele: [life_length_s]

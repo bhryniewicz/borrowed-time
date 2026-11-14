@@ -219,7 +219,7 @@ func _build(st: Dictionary) -> void:
 ## Dodatki Analityka do polityki `economy` (BotBase.economy_step robi reszte): `debug_keys: n` – n Kluczy na start
 ## zycia (akcja debug_add_key, tylko z --allow-debug; zastepuje Karte KEY do M8), uzyte od razu wg `keys` (przed
 ## pierwsza budowa – Warsztat liczy sie od startu), `sacrifice: [part]` + `sacrifice_below_sand_s` – Rzeznia
-## (D247, od startu) w kolejnosci listy, gdy piasek < prog (po jednej sztuce na krok; czesc z kilkoma sztukami
+## (D249, od startu) w kolejnosci listy, gdy piasek < prog (po jednej sztuce na krok; czesc z kilkoma sztukami
 ## wraca, poki zostaly). Glowa tylko z `sacrifice_head: true` (BotBase.allow_head) – domyslnie bot jej nie oddaje.
 func _start_keys() -> void:
 	var eco := economy()

@@ -11,9 +11,11 @@ const TAG_COLOR := {
 	&"kill": Pal.BLOOD, &"spare": Pal.BONE_SHADE, &"gamble": Pal.BONE, &"automation": Pal.ASH_LIGHT,
 	&"time": Pal.FLESH, &"economy": Pal.FLESH_DARK, &"default": Pal.ALARM,
 }
-## etap Niepokoju (0–4, `unrest_stage`) → klucz etykiety (SLOWNIK `demon_unrest`)
-const UNREST_KEYS: Array[String] = ["UI_UNREST_CALM", "UI_UNREST_WATCHFUL", "UI_UNREST_UNEASY",
-	"UI_UNREST_WRATHFUL", "UI_UNREST_FURIOUS"]
+## etykieta Niepokoju → klucz (SLOWNIK `demon_unrest`). D244: 6 etapów Kręgu I (0–6: calm … furious); przy innej
+## liczbie etapów etykietę wybiera YearsSystem (`label_key` w `run.years_state` i `stages[]`) – UI jej nie liczy.
+## Indeks klucza = numer ikony `icon_unrest_<n>` (0 calm … 6 furious).
+const UNREST_KEYS: Array[String] = ["UI_UNREST_CALM", "UI_UNREST_WATCHFUL", "UI_UNREST_UNEASY", "UI_UNREST_TENSE",
+	"UI_UNREST_ANGRY", "UI_UNREST_WRATHFUL", "UI_UNREST_FURIOUS"]
 const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 const ICON_SCALE := 2  # ikony 16×16 (Ostatnie 24×24) ×2 w HUD
 const TYPE_S := 0.03  # typewriter demona: +1 znak co 30 ms (juice – ekrany-ui)
@@ -37,12 +39,39 @@ static func tag_name(tag: String) -> String:
 	return CardBits.tr_or("UI_SHACKLE_TAG_%s" % tag.to_upper(), tag.to_upper())
 
 
-static func unrest_name(stage: int) -> String:
-	return TranslationServer.translate(UNREST_KEYS[clampi(stage, 0, 4)])
+## Nazwa etapu: `key` ze stanu (`label_key`), bez niego – klucz po numerze etapu (6 etapów, D244).
+static func unrest_name(stage: int, key := "") -> String:
+	return TranslationServer.translate(key if key != "" else UNREST_KEYS[_unrest_index(stage, key)])
 
 
-static func unrest_icon(stage: int) -> StringName:
-	return StringName("icon_unrest_%d" % clampi(stage, 0, 4))
+## Oko Niepokoju `icon_unrest_<n>`: n = indeks etykiety (`label_key`), nie numer etapu – przy Kręgu z inną liczbą
+## etapów oko pasuje do nazwy. Brak wpisu w manifeście → najbliższe niższe oko.
+static func unrest_icon(stage: int, key := "") -> StringName:
+	for i in range(_unrest_index(stage, key), -1, -1):
+		var id := StringName("icon_unrest_%d" % i)
+		if UiAssets.has(id):
+			return id
+	return &"icon_unrest_0"
+
+
+static func _unrest_index(stage: int, key: String) -> int:
+	var i := UNREST_KEYS.find(key)
+	return i if i >= 0 else clampi(stage, 0, UNREST_KEYS.size() - 1)
+
+
+## Klucz etykiety etapu ze stanu Lat: bieżący (`label_key`) albo z listy `stages[]` (`{stage, label_key}`); brak – "".
+static func stage_key(view: Dictionary, stage: int) -> String:
+	if int(view.get("stage", -1)) == stage and str(view.get("label_key", "")) != "":
+		return str(view["label_key"])
+	for s: Variant in view.get("stages", []):
+		if s is Dictionary and int((s as Dictionary).get("stage", -1)) == stage:
+			return str((s as Dictionary).get("label_key", ""))
+	return ""
+
+
+## Etap „gniewny” (Gniew, Furia – dwie ostatnie etykiety): oko i napis mocniejsze. Wg etykiety, nie numeru etapu.
+static func unrest_hot(stage: int, key := "") -> bool:
+	return _unrest_index(stage, key) >= UNREST_KEYS.size() - 2
 
 
 ## Nazwa Kajdan: `name_key` ze stanu (ShackleDef), rezerwa `SHACKLE_<ID>_NAME`, potem id wielkimi literami.

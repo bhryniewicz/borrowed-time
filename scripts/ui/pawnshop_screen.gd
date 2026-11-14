@@ -1,4 +1,4 @@
-# Lombard Ciała (`pawnshop`, D247 – zastąpił Kaplicę / Pokój Ofiary; spec docs/grafika/ekrany/pawnshop.md). Czas
+# Lombard Ciała (`pawnshop`, D249 – zastąpił Kaplicę / Pokój Ofiary; spec docs/grafika/ekrany/pawnshop.md). Czas
 # PŁYNIE (D237). Rama RoomFrameV3; z lewej ilustracja (tymczasowo `scene_chapel` – ołtarz z tasakiem), z prawej siatka
 # 3×2 kart rodzajów części (snapshot `run.backroom.sacrifices[]`): ikona w ramce, nazwa 32, `+M:SS` piasku (z mnożnikiem
 # pierwszej sprzedaży, gdy > 1), `n / m LEFT` + kwadraty sztuk, kara `UNTIL DEATH` (penalty_key), żeton „przed > po”

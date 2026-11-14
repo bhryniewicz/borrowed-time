@@ -1,4 +1,4 @@
-# Klocki ekranów-nakładek pola gry M4 (Lada, Zaplecze, Lombard – D247, Złomowisko) wg CSS
+# Klocki ekranów-nakładek pola gry M4 (Lada, Zaplecze, Lombard – D249, Złomowisko) wg CSS
 # ScreenDemonCounter / ScreenBackroom / ScreenChapel (system designu v138): napis działu na ścianie (.rm-wall),
 # plakietka obiektu mapy
 # (.rm-lbl), cena pod towarem (.rm-ptag), `THE SAND STILL FALLS · n WAITING` (.ov-badge--run), pasek przejść

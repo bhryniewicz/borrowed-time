@@ -14,6 +14,8 @@ Zrodla tresci (docs/perki/02, wlasciciel: Projektant perkow) – dwa formaty, pi
                  stat, value (wartosc – liczba „po ludzku”, np. -2 dla −2%), unit (jedn.: % | pts | s | count | step | nth)
        opcjonalne: code (kod), rank (ranga), cost (cena – puste = wzor z balance.json), op (add | mult | set –
                  puste = z unit i rodzaju statu), icon (ikona), extra (kolejne mody: `stat value unit; …`),
+                 effects (efekty – Z2: lista JSON efektow z data/effects_catalog.json, np.
+                 `[{"type": "counter_item_unlock", "item": "press"}]`; wezel moze miec same efekty, stat pusty),
                  status (placeholder | draft | ready), name_en, name_pl, note (uwagi)
      Liczby moga miec znak „−” (U+2212) albo „-”, przecinek dziesietny dozwolony. Komorki w `…` sa odpakowane.
   B) Tabele torow (stan po D3): §2.2 – tabela z kolumnami „Kod”, „Gałąź / tor”, „Wartości k = 0 …”, „Stat”,
@@ -22,7 +24,10 @@ Zrodla tresci (docs/perki/02, wlasciciel: Projektant perkow) – dwa formaty, pi
      „`stat = n`” – op set).
 
 Zawsze z kodu (nie z tabeli): sasiedzi (wzdluz toru k<->k+1, poprzecznie co upgrade_tree.cross_every pierscieni od 0,
-hub <-> k=0, keystone <-> konce torow), pozycje (upgrade_tree.geometry, rysunek 960×700), gear_size, domyslne rangi
+hub <-> k=0, keystone <-> konce torow), kierunek rur i warunki (Z1, decyzja autora 14.11.2026 feedback – gdy
+upgrade_tree.join_both_sides: rury poprzeczne jednokierunkowe bok -> srodek i koniec toru -> keystone (one_way_to);
+wezel toru srodkowego (lane 1) na pierscieniu poprzecznym >= cross_every wymaga poprzednika w torze i wezlow tego
+pierscienia z obu torow bocznych (requires_all); pierscienie 0..cross_every-1 srodka bez zmian), pozycje (upgrade_tree.geometry, rysunek 960×700), gear_size, domyslne rangi
 i ceny (upgrade_tree.* w data/balance.json; NOTABLE na upgrade_tree.notable_ring toru 1 w galeziach 7-pierscieniowych).
 Przeliczenie wartosci: unit % -> mult 1 + v/100 (stat kind mult) albo add v/100 (stat kind add); pts -> add v/100 dla
 statow *_pct, inaczej add v; s / count / step -> add v; nth -> set v.
@@ -226,11 +231,13 @@ def nodes_from_node_table(cols: List[str], rows: List[List[str]], cfg: dict, kin
             shown = num(cell["value"]) if stat else 0.0
             op, value = convert(stat, shown, unit, kinds, cell.get("op", "")) if stat else ("add", 0.0)
             extra = parse_extra(cell.get("extra", ""), kinds)
+            effects = parse_effects(cell.get("effects", ""))
         except (KeyError, ValueError, GenError) as e:
             raise GenError("wiersz '%s': %s" % (nid, e)) from e
         node = base_node(nid, branch, lane, ring, kind, cfg)
         node.update({"code": cell.get("code", "") or kind, "stat": stat, "op": op, "value": value, "shown": shown,
-                     "unit": unit, "extra": extra, "status": cell.get("status", "") or ("draft" if stat else "placeholder"),
+                     "unit": unit, "extra": extra, "effects": effects,
+                     "status": cell.get("status", "") or ("draft" if stat or effects else "placeholder"),
                      "name_en": cell.get("name_en", ""), "name_pl": cell.get("name_pl", ""), "src": "tabela węzłów"})
         if cell.get("rank", ""):
             node["rank"] = int(cell["rank"])
@@ -242,6 +249,22 @@ def nodes_from_node_table(cols: List[str], rows: List[List[str]], cfg: dict, kin
             node["note_extra"] = cell["note"]
         out.append(node)
     return out
+
+
+def parse_effects(text: str) -> List[dict]:
+    """Z2: komorka `effects` – lista JSON slownikow z polem type (pusta = brak)."""
+    t = text.strip()
+    if t in ("", "–", "-"):
+        return []
+    try:
+        val = json.loads(t)
+    except json.JSONDecodeError as e:
+        raise GenError("effects – niepoprawny JSON: %s" % e) from e
+    if isinstance(val, dict):
+        val = [val]
+    if not isinstance(val, list) or not all(isinstance(x, dict) and x.get("type") for x in val):
+        raise GenError("effects – oczekiwana lista slownikow z polem type")
+    return val
 
 
 def parse_extra(text: str, kinds: Dict[str, str]) -> List[dict]:
@@ -411,10 +434,14 @@ def link(nodes: List[dict], cfg: dict) -> None:
     by_pos = {}
     for n in nodes:
         n["neighbors"] = set()
+        n["one_way_to"] = set()
+        n["requires_all"] = []
         if n["kind"] != "keystone":
             by_pos[(n["branch"], n["lane"], n["ring"])] = n
     hub = next(n for n in nodes if n["kind"] == "hub")
     every = int(cfg["cross_every"])
+    both = bool(cfg.get("join_both_sides", False))
+    mid = int(cfg.get("join_lane", 1))
 
     def connect(a: dict, b: dict) -> None:
         a["neighbors"].add(b["id"])
@@ -431,6 +458,23 @@ def link(nodes: List[dict], cfg: dict) -> None:
         side = by_pos.get((branch, lane + 1, ring))
         if side and every > 0 and ring % every == 0:
             connect(n, side)
+            if both:
+                # Z1: rura poprzeczna jednokierunkowa bok -> srodek (ze srodka nie wchodzi sie w tor boczny).
+                if lane == mid:
+                    side["one_way_to"].add(n["id"])
+                elif lane + 1 == mid:
+                    n["one_way_to"].add(side["id"])
+    if both and every > 0:
+        for (branch, lane, ring), n in by_pos.items():
+            if branch == "" or lane != mid or ring < every or ring % every != 0:
+                continue
+            req = []
+            for key in ((branch, mid, ring - 1), (branch, mid - 1, ring), (branch, mid + 1, ring)):
+                other = by_pos.get(key)
+                if other is None:
+                    raise GenError("%s: brak wezla %s do requires_all" % (n["id"], key))
+                req.append(other["id"])
+            n["requires_all"] = req
     for n in nodes:
         if n["kind"] == "keystone":
             end = cfg["branch_len"][n["branch"]] - 1
@@ -439,6 +483,9 @@ def link(nodes: List[dict], cfg: dict) -> None:
                 if tail is None:
                     raise GenError("%s: brak konca toru %d (k=%d)" % (n["id"], lane, end))
                 connect(n, tail)
+                if both:
+                    # Z1: z keystone nie wraca sie w tory (koniec toru -> keystone).
+                    tail["one_way_to"].add(n["id"])
 
 
 def build_nodes(text: str) -> List[dict]:
@@ -455,7 +502,7 @@ def build_nodes(text: str) -> List[dict]:
     if dup:
         raise GenError("zdublowane id: %s" % dup)
     hub = {"id": "hub", "branch": "", "lane": -1, "ring": -1, "kind": "hub", "rank": 0, "cost": 0, "code": "",
-           "stat": "", "op": "add", "value": 0.0, "shown": 0.0, "unit": "", "extra": [], "status": "ready",
+           "stat": "", "op": "add", "value": 0.0, "shown": 0.0, "unit": "", "extra": [], "effects": [], "status": "ready",
            "icon": "icon_cog_hub", "name_en": "THE DRIVE", "name_pl": "", "src": "hub"}
     nodes.append(hub)
     for n in nodes:
@@ -473,6 +520,21 @@ def fnum(v: float) -> str:
 
 def gstr(s: str) -> str:
     return '"%s"' % s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def gval(v) -> str:
+    """Wartosc Variant w skladni .tres (Z2: efekty z zagniezdzeniem)."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        return fnum(v)
+    if isinstance(v, dict):
+        return "{\n" + ",\n".join("%s: %s" % (gstr(str(k)), gval(v[k])) for k in sorted(v)) + "\n}"
+    if isinstance(v, list):
+        return "[" + ", ".join(gval(x) for x in v) + "]"
+    return gstr(str(v))
 
 
 def gdict(d: dict) -> str:
@@ -493,6 +555,9 @@ def tres(n: dict) -> str:
         note += " · %s" % n["note_extra"]
     extra = "Array[Dictionary]([%s])" % ", ".join(gdict(e) for e in n["extra"])
     neigh = "Array[StringName]([%s])" % ", ".join('&"%s"' % x for x in sorted(n["neighbors"]))
+    one_way = "Array[StringName]([%s])" % ", ".join('&"%s"' % x for x in sorted(n.get("one_way_to", ())))
+    req = "Array[StringName]([%s])" % ", ".join('&"%s"' % x for x in n.get("requires_all", []))
+    effects = "Array[Dictionary]([%s])" % ", ".join(gval(e) for e in n.get("effects", []))
     lines = [
         '[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]',
         "",
@@ -515,6 +580,9 @@ def tres(n: dict) -> str:
         "unit = %s" % gstr(n["unit"]),
         "extra = %s" % extra,
         "neighbors = %s" % neigh,
+        "one_way_to = %s" % one_way,
+        "requires_all = %s" % req,
+        "effects = %s" % effects,
         "name_key = %s" % gstr("NODE_%s_NAME" % n["id"].upper()),
         'icon_id = &"%s"' % n["icon"],
         "pos = Vector2(%d, %d)" % n["pos"],
@@ -553,7 +621,7 @@ def diff_dir(nodes: List[dict], out_dir: Path) -> List[str]:
 
 def print_table(nodes: List[dict]) -> None:
     cols = ["id", "branch", "lane", "ring", "kind", "rank", "code", "stat", "value", "unit", "cost", "icon", "extra",
-            "status", "name_en", "name_pl", "note"]
+            "effects", "status", "name_en", "name_pl", "note"]
     print("| " + " | ".join(cols) + " |")
     print("| " + " | ".join("---" for _ in cols) + " |")
     for n in nodes:
@@ -563,6 +631,7 @@ def print_table(nodes: List[dict]) -> None:
         extra = "; ".join("%s %s %s" % (e["stat"], fnum(e["shown"]), e["unit"]) for e in n["extra"])
         row = [n["id"], n["branch"], str(n["lane"]), str(n["ring"]), n["kind"], str(n["rank"]), n["code"],
                "`%s`" % n["stat"], shown, n["unit"], str(n["cost"]), n["icon"].replace("icon_cog_", ""), extra,
+               json.dumps(n.get("effects", []), ensure_ascii=False) if n.get("effects") else "",
                n["status"], n.get("name_en", ""), n.get("name_pl", ""), ""]
         print("| " + " | ".join(row) + " |")
 

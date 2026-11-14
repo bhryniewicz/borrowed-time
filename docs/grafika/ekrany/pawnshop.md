@@ -1,6 +1,6 @@
 # Ekran: Lombard Ciała (`scenes/screens/pawnshop/pawnshop_screen.tscn`)
 
-Źródło: DECYZJE D247 (zastępuje Kaplicę / Pokój Ofiary Z5), D237 (czas płynie), `mechaniki/08_trofea_haki_zaplecze_lada.md` §2.4, `mechaniki/API.md` (`run.backroom.sacrifices[]`, akcja `sacrifice`, zdarzenia `body_part_sacrificed`, `head_only_reached`, powód śmierci `body_gone`). Brak makiety – układ jak dawna Kaplica v3 (rama `RoomFrameV3`), siatka kart 3×2. Zrzut: `~/Downloads/v3-zrzuty/pawnshop.png` (sonda `tests/scenes/m4_screens_probe.tscn -- --state=pawnshop|pawnshop_reduced|pawnshop_last|pawnshop_head`).
+Źródło: DECYZJE D249 (zastępuje Kaplicę / Pokój Ofiary Z5), D237 (czas płynie), `mechaniki/08_trofea_haki_zaplecze_lada.md` §2.4, `mechaniki/API.md` (`run.backroom.sacrifices[]`, akcja `sacrifice`, zdarzenia `body_part_sacrificed`, `head_only_reached`, powód śmierci `body_gone`). Brak makiety – układ jak dawna Kaplica v3 (rama `RoomFrameV3`), siatka kart 3×2. Zrzut: `~/Downloads/v3-zrzuty/pawnshop.png` (sonda `tests/scenes/m4_screens_probe.tscn -- --state=pawnshop|pawnshop_reduced|pawnshop_last|pawnshop_head`).
 Piasek: **płynie** (otwarcie `open_room {room: pawnshop}` z mapy Zaplecza, stos `[backroom, pawnshop]`; bez pauzy).
 
 ## Układ (px ekranu 1920×1080)
@@ -42,7 +42,7 @@ Piasek: **płynie** (otwarcie `open_room {room: pawnshop}` z mapy Zaplecza, stos
 
 ## Koniec życia
 
-`reason: body_gone` → tytuł podsumowania `SOLD TO THE BONE` (`UI_BODY_GONE`), reszta jak zwykła śmierć (D247 uściślenie 2).
+`reason: body_gone` → tytuł podsumowania `SOLD TO THE BONE` (`UI_BODY_GONE`), reszta jak zwykła śmierć (D249 uściślenie 2).
 
 ## Brakująca grafika (placeholdery)
 

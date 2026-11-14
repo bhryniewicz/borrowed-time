@@ -108,7 +108,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Noga z Lombardu Ciała ×1.1 każda (D247), Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
+      "note": "M11 · M2 · mnożnik CZASU pracy (<1 = szybciej) · drzewko SPEED, Pact of Hours ×0.85, Noga z Lombardu Ciała ×1.1 każda (D249), Naoliwione Tryby ×0.8 (M2: machine_speed_mult – nazwa z perki/00 §4.2) · M10: min 0.5 → 0.25 (perki/02 §2.3: tor SPEED −43% z NOTABLE i KEYSTONE + Kwarc + Szał – cykl nie krótszy niż 1/4) · ROBOCZE"
     },
     {
       "id": "machine_cycle_mult_verdict",
@@ -155,7 +155,7 @@
       "kind": "add",
       "owner": "machine",
       "balance": "machines.dismantle_refund",
-      "note": "M5 (50%, w dół) · M2 · Careful Hands 0.75 (M2: dismantle_refund – nazwa z perki/00 §4.2)"
+      "note": "M5 (50%, w dół) · M2 · Careful Hands 0.75 (M2: dismantle_refund – nazwa z perki/00 §4.2) · Z13: dotyczy TYLKO Złomu (floor(cost_scrap × pct)); Krew/Dusze – salvage_currency_pct, stały Złom – salvage_scrap"
     },
     {
       "id": "build_sand_mult",
@@ -164,7 +164,7 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "machine",
-      "note": "D14b · SLOWNIK §12 · M4: czyta MachineSystem.build_cost · Warsztat ×0.85 (mult, room:workshop – balance backroom.workshop_build_sand_mult), Palec z Lombardu Ciała ×1.1 każdy (D247; wcześniej Kaplica ×1.25) – tylko piasek budowy, decyzja autora 2026-11-03 (op layer – składa się mnożąco z Warsztatem: 0.85 × 1.1 = 0.935, M4 §6 · ROBOCZE)"
+      "note": "D14b · SLOWNIK §12 · M4: czyta MachineSystem.build_cost · Warsztat ×0.85 (mult, room:workshop – balance backroom.workshop_build_sand_mult), Palec z Lombardu Ciała ×1.1 każdy (D249; wcześniej Kaplica ×1.25) – tylko piasek budowy, decyzja autora 2026-11-03 (op layer – składa się mnożąco z Warsztatem: 0.85 × 1.1 = 0.935, M4 §6 · ROBOCZE)"
     },
     {
       "id": "build_cost_mult_verdict",
@@ -362,7 +362,7 @@
       "kind": "add",
       "owner": "streak",
       "balance": "streak.window_s",
-      "note": "K2 · D61 · M2 · 8 s (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), robocze do M13 · Ucho z Lombardu Ciała (D247) = mult 0.8 każde (2 uszy → 4,8 s) · zakres 2–10 pod sweep"
+      "note": "K2 · D61 · M2 · 8 s (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), robocze do M13 · Ucho z Lombardu Ciała (D249) = mult 0.8 każde (2 uszy → 4,8 s) · zakres 2–10 pod sweep"
     },
     {
       "id": "survivor_chance_mult",
@@ -453,7 +453,7 @@
       "max": 2.0,
       "kind": "mult",
       "owner": "machine",
-      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · Dłoń z Lombardu Ciała ×0.85 każda (D247) · zastępuje helper_speed_mult w zawartości: Steady Hand, HELPER SPEED (drive_hs_0…6, hook_rg_1) – liczby przepisuje Projektant · ROBOCZE"
+      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · Dłoń z Lombardu Ciała ×0.85 każda (D249) · zastępuje helper_speed_mult w zawartości: Steady Hand, HELPER SPEED (drive_hs_0…6, hook_rg_1) – liczby przepisuje Projektant · ROBOCZE"
     },
     {
       "id": "helper_slots_start",
@@ -462,7 +462,7 @@
       "max": 4,
       "kind": "add",
       "owner": "helper",
-      "note": "perki/00 §4.6 · P5 · M6: czyta HelperSystem.slots() (limit wszystkich pomocników niezależnie od źródła; mniej miejsc niż pomocników – nikt nie znika, blokuje tylko nowych – ROBOCZE) · Third Hand +1 · (Dłoń z Lombardu Ciała od D247 nie zabiera miejsc – helper_machine_speed_mult) · SLOWNIK/brief: „helper_slots” = ten stat · ROBOCZE",
+      "note": "perki/00 §4.6 · P5 · M6: czyta HelperSystem.slots() (limit wszystkich pomocników niezależnie od źródła; mniej miejsc niż pomocników – nikt nie znika, blokuje tylko nowych – ROBOCZE) · Third Hand +1 · Dłoń z Kaplicy −1 · SLOWNIK/brief: „helper_slots” = ten stat · ROBOCZE · decyzja autora 14.11.2026 (feedback) (pkt B): BEZ znaczenia blokującego – pomocnicy bez limitu miejsc (helpers.slots_block false); stat zostaje w rejestrze, blokuje tylko przy slots_block true (Projektant przerobi Third Hand)",
       "balance": "helpers.slots_start"
     },
     {
@@ -586,10 +586,10 @@
       "id": "choir_slots_add",
       "default": 0,
       "min": 0,
-      "max": 2,
+      "max": 3,
       "kind": "add",
       "owner": "survivor",
-      "note": "mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max"
+      "note": "mechaniki/06 §2.3 · M6: miejsca Chóru = choir_slots_start + kupione + choir_slots_add (Ciepły Chór / WARM CHOIR +1, max 2 – M8; nie podnosi ceny kolejnych) · max miejsc z kupna survivors.choir_slots_max · Z15 (decyzja autora 14.11.2026 (feedback)): max 2 → 3 · ROBOCZE"
     },
     {
       "id": "choir_income_mult",
@@ -607,7 +607,7 @@
       "max": 1.0,
       "kind": "mult",
       "owner": "counter",
-      "note": "D247 · M4 · Oko z Lombardu Ciała ×0.75 każde (2 oczy ×0.5): Okup daje mniej spowolnienia (−3,75% zamiast −5% na stopień; działa też na Okup kupiony wcześniej) · ROBOCZE (Odkupienie M8, Zegarmistrz w Chórze M6)"
+      "note": "D249 · M4 · Oko z Lombardu Ciała ×0.75 każde (2 oczy ×0.5): Okup daje mniej spowolnienia (−3,75% zamiast −5% na stopień; działa też na Okup kupiony wcześniej) · ROBOCZE (Odkupienie M8, Zegarmistrz w Chórze M6)"
     },
     {
       "id": "sacrifice_first_sand_mult",
@@ -616,7 +616,7 @@
       "max": 3.0,
       "kind": "mult",
       "owner": "backroom",
-      "note": "D247 · mnożnik piasku za PIERWSZĄ sprzedaną część ciała w życiu (Lombard Ciała; BackroomSystem.sand_for – też podgląd akcji sacrifice i snapshot) · Chapel Key → stat_mod mult 1.5 (+50%, przeróbka perka – Projektant) · ROBOCZE"
+      "note": "D249 · mnożnik piasku za PIERWSZĄ sprzedaną część ciała w życiu (Lombard Ciała; BackroomSystem.sand_for – też podgląd akcji sacrifice i snapshot) · Chapel Key → stat_mod mult 1.5 (+50%, przeróbka perka – Projektant) · ROBOCZE"
     },
     {
       "id": "quiet_sand_pct",
@@ -791,6 +791,141 @@
       "kind": "flag",
       "owner": "victim",
       "note": "M9 · Ostatnie Kajdany Wyschnięte Źródło (flag_set): Naznaczeni przestają się pojawiać (bez rzutu, pity stoi); trwające raty lat biegną dalej · ROBOCZE"
+    },
+    {
+      "id": "wave_lead_hardened",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "kind": "add",
+      "owner": "chute",
+      "note": "Z3 (decyzja autora 14.11.2026 (feedback)): pierwszych N skazańców każdej fali (nie startowej) to Zatwardziali (Krew-only); przed wave_lead_contrite · ROBOCZE"
+    },
+    {
+      "id": "wave_lead_contrite",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "kind": "add",
+      "owner": "chute",
+      "note": "Z3 (decyzja autora 14.11.2026 (feedback)): pierwszych N skazańców fali (po wave_lead_hardened) to Skruszeni (Dusze-only) · ROBOCZE"
+    },
+    {
+      "id": "victim_weight_mult_hardened",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3,
+      "kind": "mult",
+      "owner": "victim",
+      "note": "Z4 (decyzja autora 14.11.2026 (feedback)): mnożnik udziału Zatwardziałych w puli zwykłych (VictimSystem.share_table, normalizacja do 1; rzadcy bez zmian) · ROBOCZE"
+    },
+    {
+      "id": "victim_weight_mult_contrite",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3,
+      "kind": "mult",
+      "owner": "victim",
+      "note": "Z4 (decyzja autora 14.11.2026 (feedback)): mnożnik udziału Skruszonych w puli zwykłych · ROBOCZE"
+    },
+    {
+      "id": "wave_extra_chance_pct",
+      "default": 0,
+      "min": 0,
+      "max": 0.5,
+      "kind": "add",
+      "owner": "chute",
+      "note": "Z5 (decyzja autora 14.11.2026 (feedback)): szansa 0–1 na +1 skazańca w fali (Rng strumień chute; bez rzutu przy 0) · ROBOCZE"
+    },
+    {
+      "id": "hooks_add",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "kind": "add",
+      "owner": "trophy",
+      "note": "Z6 (decyzja autora 14.11.2026 (feedback)): dodatkowe Haki na Trofea (trophies.hooks_start + hooks_add + kupione, w limicie trophies.hooks_max) · ROBOCZE"
+    },
+    {
+      "id": "free_build_first",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "kind": "add",
+      "owner": "machine",
+      "note": "Z7 (decyzja autora 14.11.2026 (feedback)): pierwsze N budów w życiu bez piasku (waluty i Złom płatne; Maszyna startowa się nie liczy; nie schemat – S5) · ROBOCZE"
+    },
+    {
+      "id": "cycle_double_every_n",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "Z8 (decyzja autora 14.11.2026 (feedback)): co n-ty cykl każdej Maszyny podwójny bez rzutu (0 = wył.; zawartość używa op set) · ROBOCZE"
+    },
+    {
+      "id": "double_cycle_sand_s",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "Z8 (decyzja autora 14.11.2026 (feedback)): +s piasku za każdy podwójny łup (cycle_doubled) – Hourglass.add_kill_sand, limit zabójstw · ROBOCZE"
+    },
+    {
+      "id": "trial_death_souls_pct",
+      "default": 0,
+      "min": 0,
+      "max": 0.5,
+      "kind": "add",
+      "owner": "resolve",
+      "note": "Z9 (decyzja autora 14.11.2026 (feedback)): śmierć w Próbie daje ten ułamek wyceny Dusz ofiary (premia łupu – szansa 50/50 bez zmian, F9) · ROBOCZE"
+    },
+    {
+      "id": "blood_to_sand_s",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "kind": "add",
+      "owner": "hourglass",
+      "note": "Z10 (decyzja autora 14.11.2026 (feedback)): s piasku za każde hourglass.blood_to_sand_block (100) zdobytej Krwi – Hourglass.add_kill_sand (limit zabójstw 0:15/min); w propozycji blood_to_sand_s_per_100 · ROBOCZE"
+    },
+    {
+      "id": "hire_free_first",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "add",
+      "owner": "helper",
+      "note": "Z11 (decyzja autora 14.11.2026 (feedback)): pierwsze N najmów pomocnika w życiu (Lada hire_* albo rekrutacja Ocalonego) za 0 · ROBOCZE"
+    },
+    {
+      "id": "helper_bonus_mult",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 1.7,
+      "kind": "mult",
+      "owner": "resolve",
+      "note": "Z12 (decyzja autora 14.11.2026 (feedback)): mnoży dodatnie premie pomocnika (Kat: premia Krwi i pkt Trofeum, Spowiednik: pkt Próby); kara Kata w Próbie bez zmian; capy szans bez zmian (F9) · ROBOCZE"
+    },
+    {
+      "id": "salvage_scrap",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "kind": "add",
+      "owner": "machine",
+      "note": "Z13 (decyzja autora 14.11.2026 (feedback)): stały Złom za rozbiórkę Maszyny przez gracza (do zwrotu salvage_return_pct) · ROBOCZE"
+    },
+    {
+      "id": "salvage_currency_pct",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "kind": "add",
+      "owner": "machine",
+      "note": "Z13 (decyzja autora 14.11.2026 (feedback)): zwrot zapłaconej Krwi i Dusz z budowy przy rozbiórce przez gracza (floor(zapłacone × pct)) · ROBOCZE"
     }
   ]
 }

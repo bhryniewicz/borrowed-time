@@ -150,7 +150,7 @@ func test_eyes_weaken_ransom() -> void:
 	Run.souls = 25
 	_buy("ransom")
 	Run.backroom.sacrifice(&"eye")
-	assert_almost_eq(Hourglass.rate(), 1.0 - 0.05 * 0.75, 0.0001, "Oko: Okup −25% (D247, ROBOCZE)")
+	assert_almost_eq(Hourglass.rate(), 1.0 - 0.05 * 0.75, 0.0001, "Oko: Okup −25% (D249, ROBOCZE)")
 	Run.backroom.sacrifice(&"eye")
 	assert_almost_eq(Hourglass.rate(), 1.0 - 0.025, 0.0001, "2 oczy: −2,5% zamiast −5%")
 

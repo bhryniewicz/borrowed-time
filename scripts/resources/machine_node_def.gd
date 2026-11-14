@@ -40,8 +40,19 @@ const LANES := 3
 @export var unit: String = ""
 ## Dodatkowe mody (wezel z kilkoma statami, D145 wariant B): [{stat, op, value, shown?, unit?}].
 @export var extra: Array[Dictionary] = []
-## Sasiedzi po rurach (wzdluz toru, poprzecznie co drugi pierscien, hub ↔ k=0, keystone ↔ konce torow).
+## Sasiedzi po rurach (wzdluz toru, poprzecznie co drugi pierscien, hub ↔ k=0, keystone ↔ konce torow). Lista
+## symetryczna (rysunek rur, nawigacja klawiatura); kierunek – one_way_to, warunki – requires_all.
 @export var neighbors: Array[StringName] = []
+## Z1 (decyzja autora 14.11.2026 feedback): rury jednokierunkowe – sasiedzi, do ktorych piasek plynie TYLKO z tego
+## wezla (wejscie do tego wezla od nich zablokowane): bok -> srodek na pierscieniach poprzecznych, koniec toru ->
+## keystone. Podzbior neighbors.
+@export var one_way_to: Array[StringName] = []
+## Z1: wezel otwiera sie dopiero, gdy WSZYSTKIE z listy sa zainstalowane (oprocz rury z neighbors) – tor srodkowy
+## na pierscieniach poprzecznych 2, 4, 6: poprzednik w torze + wezly tego pierscienia z obu torow bocznych.
+@export var requires_all: Array[StringName] = []
+## Z2: dowolne efekty z data/effects_catalog.json wykonywane przy zakupie (EffectSystem.apply_effect, zrodlo
+## node:<id>) – obok modow stat/extra, np. [{"type": "counter_item_unlock", "item": "press"}].
+@export var effects: Array[Dictionary] = []
 @export var name_key: String = ""
 ## Ikona 16×16 w data/assets.json (Grafik).
 @export var icon_id: StringName = &""
@@ -77,6 +88,9 @@ func to_json() -> Dictionary:
 		"id": String(id), "branch": String(branch), "lane": lane, "ring": ring, "kind": String(kind), "rank": rank,
 		"code": String(code), "stat": String(stat), "op": String(op), "value": value, "shown": shown, "unit": unit,
 		"extra": extra.duplicate(true), "neighbors": neighbors.map(func(n: StringName) -> String: return String(n)),
+		"one_way_to": one_way_to.map(func(n: StringName) -> String: return String(n)),
+		"requires_all": requires_all.map(func(n: StringName) -> String: return String(n)),
+		"effects": effects.duplicate(true),
 		"name_key": name_key, "icon_id": String(icon_id), "pos": [pos.x, pos.y], "gear_size": gear_size,
 		"status": String(status), "cost_sand_s": cost_sand_s,
 	}
@@ -111,11 +125,19 @@ func _validate() -> PackedStringArray:
 		out.append("brak sasiadow")
 	if neighbors.has(id):
 		out.append("wezel sasiaduje sam ze soba")
+	for n in one_way_to:
+		if not neighbors.has(n):
+			out.append("one_way_to '%s' spoza neighbors" % n)
+	if requires_all.has(id):
+		out.append("wezel wymaga sam siebie (requires_all)")
+	for e in effects:
+		if str(e.get("type", "")) == "":
+			out.append("efekt bez type")
 	for m in mods():
 		if not OPS.has(StringName(str(m["op"]))):
 			out.append("op '%s' spoza %s" % [m["op"], OPS])
-	if status != &"placeholder" and stat == &"":
-		out.append("wezel %s bez statu (status placeholder albo stat)" % status)
+	if status != &"placeholder" and stat == &"" and effects.is_empty():
+		out.append("wezel %s bez statu i efektow (status placeholder albo stat/effects)" % status)
 	if name_key == "":
 		out.append("brak name_key")
 	return out

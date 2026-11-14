@@ -1,4 +1,4 @@
-# D246 · kara Daniny: nowa (20 + 5×(n−1)) ×2 od drugiej z rzędu, max 120 vs stara D225 (20, potem 40 stałe: miss_step_s 0, miss_max_s 40).
+# D248 · kara Daniny: nowa (20 + 5×(n−1)) ×2 od drugiej z rzędu, max 120 vs stara D225 (20, potem 40 stałe: miss_step_s 0, miss_max_s 40).
 # Bot „placi” (domyślnie) i „nie-placi” (years.tribute false). „Dlugie” = Głowa od razu (+600 s) – żeby dożyć numerów 6–12.
 nazwa: d247-danina-kara
 hipoteza: "Nowa kara realnie boli w późnej grze: nie-placi traci ≥ 100 s na Daninę dla n ≥ 5, a bot płacący żyje ≥ 1,3× dłużej niż nie-płacący (stara: ≤ 1,3×)"

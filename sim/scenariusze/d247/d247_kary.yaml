@@ -1,4 +1,4 @@
-# D247 · ile kosztują kary części: „wszystkie na końcu” (sand_s 750 s, jak w d247_czesci) z karami wyzerowanymi (value 1.0 = bez efektu).
+# D249 · ile kosztują kary części: „wszystkie na końcu” (sand_s 750 s, jak w d247_czesci) z karami wyzerowanymi (value 1.0 = bez efektu).
 # Porównanie parami (te same seedy, konto średnie) z wariantem „wszystkie-ostatnia-szansa” z d247_czesci.
 nazwa: d247-kary
 hipoteza: "Kary części (palec ×1,1 budowy, ucho ×0,8 Passy, oko ×0,75 Okupu, dłoń ×0,85 pomocników, noga ×1,1 cyklu) kosztują < 15% życia bota – nie równoważą +750 s"

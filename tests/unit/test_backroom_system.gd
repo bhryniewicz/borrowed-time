@@ -1,6 +1,6 @@
 extends GutTest
 # Zaplecze (M4 §12): Zlomowisko (BUILD, produkcja), perk Master's Workshop, Klucz z wyborem (D1),
-# Warsztat −15% piasku budowy (D14b) i Palec (mnozaco), Rzeznia (D247: sztuki czesci, kary sumowane, Glowa,
+# Warsztat −15% piasku budowy (D14b) i Palec (mnozaco), Rzeznia (D249: sztuki czesci, kary sumowane, Glowa,
 # head_only, smierc body_gone, +50% pierwszej czesci ze statu sacrifice_first_sand_mult).
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
@@ -53,8 +53,8 @@ func test_start_states() -> void:
 		assert_eq(Run.backroom.state(r), BackroomSystem.OPEN, r)
 	assert_eq(Run.backroom.state(&"scrapyard"), BackroomSystem.BUILDABLE)
 	assert_eq(Run.backroom.state(&"workshop"), BackroomSystem.LOCKED)
-	assert_eq(Run.backroom.state(&"pawnshop"), BackroomSystem.OPEN, "Lombard Ciała od startu (D247)")
-	assert_eq(DB.room(&"chapel"), null, "Kaplica usunięta (D247)")
+	assert_eq(Run.backroom.state(&"pawnshop"), BackroomSystem.OPEN, "Lombard Ciała od startu (D249)")
+	assert_eq(DB.room(&"chapel"), null, "Kaplica usunięta (D249)")
 	assert_eq(Run.scrap, 0, "życie 1: 0 Złomu (D14)")
 
 
@@ -100,7 +100,7 @@ func test_room_prebuilt_effect_type() -> void:
 
 func test_use_key_opens_until_life_end() -> void:
 	assert_eq(_key_action("workshop")["why_disabled"], BackroomSystem.WHY_NO_KEY)
-	assert_true(_key_action("chapel").is_empty(), "D247: Klucz nie otwiera Kaplicy")
+	assert_true(_key_action("chapel").is_empty(), "D249: Klucz nie otwiera Kaplicy")
 	Run.add_keys(1, &"test")
 	rec = Recorder.new(["key_used", "room_opened", "tutorial_shown"])
 	assert_true(bool(_key("workshop")["ok"]))
@@ -256,7 +256,7 @@ func test_sacrifice_effects() -> void:
 	var bad: Array = Run.effects.active_chips().filter(func(c: Dictionary) -> bool: return c["kind"] == "bad")
 	assert_eq(bad.size(), 5, "5 plakietek kar w HUD")
 	assert_eq(str(rec.call(&"of", "sand_added")[0]["source"]), "sacrifice", "nie zabójstwo – poza limitem C3")
-	assert_eq(Run.years, 0.0, "D247: bez Lat za części")
+	assert_eq(Run.years, 0.0, "D249: bez Lat za części")
 
 
 func test_penalties_stack_per_piece() -> void:
