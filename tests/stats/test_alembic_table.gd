@@ -24,7 +24,7 @@ func test_alembic_table_10000() -> void:
 	for kind: StringName in [&"common", &"special", &"innocent"]:
 		var weights := DB.alembic_weights(kind)
 		var counts := {}
-		var s := sv.on_survivor(m, Run.victims.make_victim(&"medium", &"greed", &"plain"))
+		var s := sv.on_survivor(m, Run.victims.make_victim(&"medium", &"plain"))
 		sv.cards.erase(s)
 		s.kind = kind
 		for i in N:

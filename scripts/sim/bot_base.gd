@@ -122,7 +122,7 @@ const DEFAULT_ENVELOPES := {
 ## DEFAULT_YEARS[bot_name]. ZAWSZE (takze przy pustej polityce) bot domyka nakladke Lat, bo pauzuje gre: wybor Kajdan
 ## (pick_shackle – karta z tagiem najwczesniej na liscie prefer_tags, remis – pierwsza; domyslnie DEFAULT_PREFER_TAGS),
 ## seal_pick (gdy wymagany albo seal_first: true), continue_scene, continue_end. Klucze: last_chance (true = przycisk
-## przy alarmie, gdy stac), tribute_mult (Danina, gdy Krew >= cena × mult), seal_from_stage (Pieczec, gdy najblizszy
+## przy alarmie, gdy stac), seal_from_stage (Pieczec, gdy najblizszy
 ## niezaliczony etap >= n, 1–4), break_tags: [tag] (Zerwanie noszonych Kajdan tych tagow, gdy stac),
 ## years_reserve (tyle lat zostaje po wydatku na Pieczec/Zerwanie/reroll).
 ## Q-179 (M9): break_ids: [shackle] (Zerwanie po id, przed break_tags), reroll_offer_max: n (reroll oferty demona
@@ -131,9 +131,9 @@ const DEFAULT_ENVELOPES := {
 ## (use_key {target: year} – Klucz na +1 rok, gdy zaden cel z economy.keys nie jest dostepny).
 ## greedy (chciwy – kamien M9 §7 p. 10): wydaje lata na Pieczecie i reroll ofert, nic nie odklada (ROBOCZE).
 const DEFAULT_YEARS := {
-	"bloody": {"last_chance": true, "tribute_mult": 2, "seal_from_stage": 3, "years_reserve": 12},
+	"bloody": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
 	"soulful": {"last_chance": true, "seal_from_stage": 3, "years_reserve": 12},
-	"greedy": {"last_chance": true, "tribute_mult": 2, "seal_from_stage": 1, "years_reserve": 0,
+	"greedy": {"last_chance": true, "seal_from_stage": 1, "years_reserve": 0,
 		"reroll_offer_max": 3, "key_year": true},
 }
 ## Kolejnosc tagow przy wyborze Kajdan, gdy polityka nie podaje prefer_tags (ROBOCZE – ogolne bola najmniej).
@@ -149,7 +149,8 @@ const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble"
 ## duszny HOOK/FLOOR, automation DRIVE).
 ## Bramki (Q-199, P-070 A, D83 – opcjonalne; bez nich zachowanie jak wyzej):
 ## rings_gate: {chute_full_n, crowd_level} – wezly statu rings_start (tor RINGS) dopiero, gdy w tym zyciu bylo
-##   >= chute_full_n zdarzen chute_full ALBO snapshot().chute.crowd_level >= crowd_level (brak klucza = ten warunek
+##   >= chute_full_n zdarzen wave_lost (D204 – dawniej chute_full; klucz polityki bez zmian) ALBO
+##   snapshot().chute.crowd_level >= crowd_level (brak klucza = ten warunek
 ##   nie otwiera); wezly z `nodes` zwolnione z bramki.
 ## path_whole: true – wezly z `nodes` dopiero, gdy budzet kroku >= suma cen niezainstalowanych wezlow listy; wtedy
 ##   sciezka "otwarta" do konca zycia (bez ponownej bramki) i w tym kroku kupowana naraz (limit kroku >= dlugosc
@@ -177,10 +178,11 @@ func _init(bot_seed: int = 0) -> void:
 	_listen_chute_full()
 
 
-## Bot widzi zdarzenia (jak dziennik) – chute_full liczone per zycie dla rings_gate (Q-199).
+## Bot widzi zdarzenia (jak dziennik) – pelne pierscienie liczone per zycie dla rings_gate (Q-199). D204: rynny i
+## chute_full nie ma – liczy sie wave_lost (nadwyzka fali przepadla).
 func _listen_chute_full() -> void:
-	if not EventBus.chute_full.is_connected(_on_chute_full):
-		EventBus.chute_full.connect(_on_chute_full)
+	if not EventBus.wave_lost.is_connected(_on_chute_full):
+		EventBus.wave_lost.connect(_on_chute_full)
 
 
 func _on_chute_full(_payload: Dictionary) -> void:
@@ -191,7 +193,7 @@ func _on_chute_full(_payload: Dictionary) -> void:
 	_chute_full_n += 1
 
 
-## Liczba chute_full w biezacym zyciu (0, gdy ostatnie bylo w innym zyciu).
+## Liczba wave_lost (dawniej chute_full) w biezacym zyciu (0, gdy ostatnie bylo w innym zyciu).
 func chute_full_count() -> int:
 	return _chute_full_n if _chute_full_key == [Run.run_seed, Run.life_index] else 0
 
@@ -541,12 +543,13 @@ func trophy_step() -> void:
 		_try(_first(legal_of(&"trophy_burn").filter(func(a: Dictionary) -> bool:
 			return int(a["params"]["trophy"]) == tid)))
 	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
-	for pair: Array in [["crowd_mult", &"buy_crowd", "blood"], ["sieve_mult", &"buy_sieve", "souls"]]:
+	# Z08 (D220): Tlum i Sito tylko w Ladzie – buy_counter {item: crowd|sieve} (klucze polityki bez zmian).
+	for pair: Array in [["crowd_mult", "crowd", "blood"], ["sieve_mult", "sieve", "souls"]]:
 		if not pol.has(pair[0]):
 			continue
-		if pair[1] == &"buy_crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
+		if pair[1] == "crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
 			continue
-		var a := _first(legal_of(pair[1]))
+		var a := _counter_action(pair[1])
 		if not a.is_empty() and float(state().get(pair[2], 0)) \
 				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
 			decide(a)
@@ -595,6 +598,22 @@ func envelope_step() -> void:
 				return
 
 
+## Z24 (D225, D227): Danina – placi, gdy stac, waluta, ktorej ma wiecej (remis: Krew). Polityka Lat
+## {tribute: false} wylacza (bot nie placi, kara piaskiem). Tylko akcje pay_tribute z listy (wym. 4).
+func tribute_step() -> bool:
+	var best := {}
+	var best_have := -1
+	for a in legal_of(&"pay_tribute"):
+		var cur := String(a["params"]["currency"])
+		var have := int(state().get(cur, 0))
+		if have > best_have:
+			best = a
+			best_have = have
+	if best.is_empty():
+		return false
+	return bool(decide(best).get("ok", false))
+
+
 ## M9: jeden krok Lat (runner wola go PIERWSZY po advance – nakladka Lat pauzuje gre i blokuje inne akcje):
 ## domkniecie nakladek (Kajdany, Scena, koniec gry), potem Ostatnia Szansa, Danina, Pieczec, Zerwanie wg polityki.
 func years_step() -> void:
@@ -602,16 +621,14 @@ func years_step() -> void:
 	for guard in 16:
 		if not Run.is_alive or not _overlay_step(pol):
 			break
+	if Run.is_alive and bool(pol.get("tribute", true)):
+		tribute_step()
 	if not Run.is_alive or pol.is_empty():
 		return
 	var ys: Dictionary = state().get("years_state", {})
 	if bool(pol.get("last_chance", false)):
 		_try(_first(legal_of(&"use_last_chance")))
-	if pol.has("tribute_mult"):
-		var a := _counter_action("tribute")
-		if not a.is_empty() and float(state().get("blood", 0)) >= float(a["cost"].get("blood", 0)) \
-				* float(pol["tribute_mult"]):
-			decide(a)
+	# D223: pozycja Lady Danina (tribute) usunieta – klucz tribute_mult ignorowany (Danina cykliczna – Z24).
 	var reserve := float(pol.get("years_reserve", 0.0))
 	if pol.has("seal_from_stage") and not bool(ys.get("seal_armed", false)):
 		var next := int(ys.get("stage", 0)) + 1

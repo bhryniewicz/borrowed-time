@@ -55,7 +55,7 @@ func test_marked_rate_and_drought() -> void:
 	var since := 0
 	var longest := 0
 	for i in N:
-		var v := Run.victims.make_victim(&"medium", &"greed", &"plain")
+		var v := Run.victims.make_victim(&"medium", &"plain")
 		Run.victims.roll_marked(v)
 		if v.marked:
 			hits += 1

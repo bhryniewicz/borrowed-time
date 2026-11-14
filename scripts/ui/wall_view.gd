@@ -1,9 +1,13 @@
 # Ściana Piwnicy z Zsypem i pierścieniami (makieta ScreenCellar, wariant D: `drawWall`, `drawChute`, `.cl-wave`,
 # `.cl-ringfree`, `.cl-ringlock`). Układ w px pola gry = współrzędne makiety względem wnętrza ramy (PlayField).
-# Ofiary (`Damned`) stoją stopami w (x pierścienia, VICTIM_FEET_Y). Pełna rynna → nogi w Zsypie (taśma `legs`).
+# Ofiary (`Damned`) stoją stopami w (x pierścienia, VICTIM_FEET_Y). (Z07: bez rynny – nóg w Zsypie nie ma.)
 # Tryb krwi ograniczonej: ściana i Zsyp `_reduced` (bez zacieków i krwi na blasze). Dane: snapshot `chute`.
-# M7: klik Zsypu → ChuteTip (fala, Tłum, Sito z zakupem `buy_sieve`, RARE, MARKED); pierwsze wolne mocowanie
-# `RING 40` = następny poziom Tłumu (D28) – klik → `buy_crowd` (cena z akcji; brak Krwi → cena `alarm`).
+# Piwnica v4 (Z05, D222): pas ściany = górne 184 wiersze tła v4 (`cellar_wall_v4`, w świecie od FloorView.bg_origin),
+# nad Zsypem jedyne światło (`cellar_chute_light`, mieszanie addytywne – placeholder do ilustracji v3). Rynny nie ma
+# (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`; timer fali i licznik `−N` rysuje J4WaveBadge nad Zsypem
+# (`chute_center_global`).
+# M7: klik Zsypu → ChuteTip (fala, Tłum, Sito, RARE, MARKED). Z08 (D220): puste mocowania bez cen `RING n` –
+# kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`) pod paskiem
 # fali; przyzwana ofiara (`summoned`) ma plakietkę wartości z krawędzią `alarm` (Damned).
 class_name WallView
@@ -25,7 +29,6 @@ const RING_X: Array[int] = [330, 470, 610, 750, 890, 1030, 1170, 1310]
 const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
 const VICTIM_FEET_Y := 342  # VY makiety
 const FREE_Y := 300  # .cl-ringfree top
-const LOCK_Y := 176  # .cl-ringlock top
 ## v3 (G5): ściana = pas tła bg-cellar (×1425/1416); Zsyp = wycinek łuku z kratą (src x 36), pierścienie 1–4
 ## namalowane w tle (src x 270 + 140·i), dalsze – wycinek pierścienia/uchwytu w tym samym miejscu ściany.
 const V3_K := 1425.0 / 1416.0
@@ -33,12 +36,10 @@ const V3_CHUTE_POS := Vector2(96, 60)  # 60 + 36·K, 60
 const V3_RING_DX := 23  # środek pierścienia − lewa krawędź wycinka (src 270 − 247) ×K
 const V3_MOUNT_DX := 12
 const V3_RING_Y := 112  # 60 + 52·K
-const V3_LEGS_H := 126  # nogi w Zsypie (taśma 68×90 → ×1,4, proporcje v3)
 
 var _wall: TextureRect
 var _chute: TextureRect
-var _legs: TextureRect
-var _legs_anim := UiAnim.new()
+var _light: TextureRect
 var _wave: PanelContainer
 var _wave_label: Label
 var _wave_time: Label
@@ -46,22 +47,22 @@ var _wave_bar: Meter
 var _summon: PanelContainer  # M8
 var _summon_l: Label
 var _rings: Array[TextureRect] = []
-var _locks: Array[PanelContainer] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
 var _falling_t := 0.0
 var _falling_n := 0
 var _selected := -1
+var _eligible: Dictionary = {}  # Z12: victim id → true (cele zaznaczonej Maszyny)
 var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
-var _crowd_key := ""
+var _forged := -1  # Z08: pierścień z `ring_forged` czekający na przebudowę (efekt po _build_rings)
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wall = UiAssets.sprite(&"cellar_wall")
-	_wall.position = WALL_POS
+	_wall = UiAssets.sprite(&"cellar_wall_v4")
+	_wall.position = FloorView.bg_origin()
 	add_child(_wall)
 	_chute = UiAssets.sprite(&"cellar_chute")
 	_chute.position = _chute_pos()
@@ -69,14 +70,16 @@ func _ready() -> void:
 	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chute.gui_input.connect(_on_chute_input)
 	add_child(_chute)
-	_legs = UiAssets.sprite(&"cellar_chute_legs")
-	_legs.visible = false
-	add_child(_legs)
-	_legs_anim.target = _legs
-	add_child(_legs_anim)
+	_light = UiAssets.sprite(&"cellar_chute_light")
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_light.material = add
+	_light.position = (_chute.position + Vector2(_chute.size.x * 0.5 - _light.size.x * 0.5, -40)).round()
+	add_child(_light)
 	_build_wave()
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
 	EventBus.wave_fell.connect(_on_wave_fell)
+	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 	_apply_blood()
 
@@ -124,7 +127,7 @@ func _reset() -> void:
 func sync(chute: Dictionary, delta: float) -> void:
 	var rings: Array = chute.get("rings", [])
 	if rings.size() != _ring_count:
-		_build_rings(rings.size(), int(chute.get("crowd_level", 0)))
+		_build_rings(rings.size())
 	var seen := {}
 	for i in rings.size():
 		var v: Variant = rings[i]
@@ -145,26 +148,17 @@ func sync(chute: Dictionary, delta: float) -> void:
 		else:
 			d.set_victim(v)
 		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
-		d.selected = vid == _selected
+		d.selected = vid == _selected or _eligible.has(vid)
 	for vid: int in _victims.keys():
 		if not seen.has(vid):
 			(_victims[vid] as Node).queue_free()
 			_victims.erase(vid)
 	_sync_wave(chute, delta)
 	_crowd_t -= delta
-	if _crowd_t <= 0.0:  # stan zakupu Tłumu i tooltip – odczyt co 1/4 s (available_actions)
+	if _crowd_t <= 0.0:  # tooltip Zsypu – odświeżanie co 1/4 s
 		_crowd_t = 0.25
-		_sync_crowd()
 		if _tip != null and _tip.visible:
 			_tip.refresh()  # MARKED n% rośnie z pity, Sito/fala po zakupach
-		if _tip != null and _tip.visible:
-			_tip.refresh()
-	var full := int(chute.get("gutter_count", 0)) > 0
-	if full != _legs.visible:
-		_legs.visible = full
-		if full:
-			_legs_anim.play(&"cellar_chute_legs_legs", &"legs")
-			_place_legs()
 
 
 func _sync_wave(chute: Dictionary, delta: float) -> void:
@@ -177,12 +171,8 @@ func _sync_wave(chute: Dictionary, delta: float) -> void:
 		_wave_time.text = "+%d" % _falling_n
 		_wave_bar.value = 1.0
 		return
-	if int(chute.get("gutter_count", 0)) > 0:
-		_wave_label.text = tr("UI_CHUTE_FULL")
-		_wave_time.text = "+%d" % int(chute.get("gutter_count", 0))
-	else:
-		_wave_label.text = tr("UI_NEXT_WAVE")
-		_wave_time.text = Hourglass.format_seconds(ceili(left))
+	_wave_label.text = tr("UI_NEXT_WAVE")
+	_wave_time.text = Hourglass.format_seconds(ceili(left))
 	_wave_bar.value = 1.0 - left / interval if interval > 0.0 else 0.0
 	_chute.tooltip_text = tr("UI_CHUTE_TIP").format({"n": int(chute.get("wave_size", 0)),
 		"t": Hourglass.format_seconds(roundi(interval))})
@@ -203,57 +193,15 @@ func _sync_summons(summons: Array) -> void:
 	_summon.position = Vector2(WAVE_POS.x, _wave.position.y + _wave.size.y + 4)
 
 
-## Pierwsze wolne mocowanie = zakup Tłumu (`buy_crowd`): cena z akcji, jasny napis gdy stać, `alarm` gdy brak Krwi.
-func _sync_crowd() -> void:
-	if _locks.is_empty():
-		return
-	var a := SurvivorBits.find(GameAPI.available_actions(), ["buy_crowd"])
-	var key := JSON.stringify(a)
-	if key == _crowd_key:
-		return
-	_crowd_key = key
-	var p := _locks[0]
-	if a.is_empty():
-		return
-	var ok := bool(a.get("enabled", false))
-	var row := p.get_child(0) as HBoxContainer
-	var price := int((a.get("cost", {}) as Dictionary).get("blood", 0))
-	for c in row.get_children():
-		if c is Label:
-			(c as Label).add_theme_color_override(&"font_color", Pal.BONE if ok else Pal.FLESH_DARK)
-	if price > 0 and row.get_child_count() >= 3:
-		var pl := row.get_child(2) as Label
-		pl.text = str(price)
-		if not ok and str(a.get("why_disabled", "")) == "no_blood":
-			pl.add_theme_color_override(&"font_color", Pal.ALARM)
-	p.tooltip_text = tr("ACTION_BUY_CROWD") if ok else SurvivorBits.why(a)
-	p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if ok else Control.CURSOR_ARROW
-
-
-func _on_lock_input(e: InputEvent, k: int) -> void:
-	if k != 0 or not (e is InputEventMouseButton and (e as InputEventMouseButton).pressed
-			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT):
-		return
-	SurvivorBits.decide(SurvivorBits.find(GameAPI.available_actions(), ["buy_crowd"]))
-	_crowd_key = ""
-	accept_event()
-
-
-func _build_rings(n: int, crowd_level := 0) -> void:
+func _build_rings(n: int) -> void:
 	for r in _rings:
 		r.queue_free()
-	for l in _locks:
-		l.queue_free()
 	for f in _free:
 		f.queue_free()
 	_rings.clear()
-	_locks.clear()
 	_free.clear()
 	_ring_count = n
-	_crowd_key = ""
-	# ceny mocowań = kolejne poziomy Tłumu (D28) z balance.json → chute.ring_prices (Q-048), od bieżącego poziomu;
-	# pierwsze mocowanie dostaje cenę z akcji `buy_crowd` (_sync_crowd)
-	var prices: Array = DB.balance.get_value("chute.ring_prices", [])
+	# Z08/D220 (makieta v4): kucie pierścieni tylko w Ladzie – puste mocowania bez cen `RING n`
 	for i in RING_X.size():
 		var cx := RING_X[i]
 		var x0 := WALL_POS.x + (roundi((cx - WALL_POS.x) / SCALE) - 3) * SCALE
@@ -266,34 +214,19 @@ func _build_rings(n: int, crowd_level := 0) -> void:
 		add_child(r)
 		move_child(r, _wall.get_index() + 1)
 		_rings.append(r)
-		if locked:
-			var p := UiBits.panel(&"PanelRingLock")
-			var row := UiBits.hbox(4)
-			var k := i - n
-			# Audyt M12 (PL): „PIERŚCIEŃ” + cena nie mieści się w 140 px mocowania – wtedy sama cena (nazwa w tooltipie).
-			var rl := UiBits.label(tr("UI_RING"), &"LabelLabel", Pal.FLESH_DARK)
-			var fnt := rl.get_theme_font(&"font")
-			if fnt == null or fnt.get_string_size(rl.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= 60.0:
-				row.add_child(rl)
-			else:
-				rl.free()
-			if crowd_level + k < prices.size():
-				row.add_child(UiBits.currency_icon("blood"))
-				row.add_child(UiBits.label(str(int(prices[crowd_level + k])), &"LabelLabel", Pal.FLESH_DARK))
-			p.add_child(row)
-			p.mouse_filter = Control.MOUSE_FILTER_STOP
-			p.tooltip_text = tr("UI_RING_LATER")
-			p.gui_input.connect(_on_lock_input.bind(k))
-			p.resized.connect(func() -> void: p.position = Vector2(roundf(cx - p.size.x * 0.5), LOCK_Y))
-			add_child(p)
-			_locks.append(p)
-		else:
+		if not locked:
 			var f := UiBits.label(tr("UI_FREE"), &"LabelLabel", Pal.FLESH)
 			f.add_theme_constant_override(&"shadow_offset_x", 2)
 			f.add_theme_constant_override(&"shadow_offset_y", 2)
 			f.resized.connect(func() -> void: f.position = Vector2(roundf(cx - f.size.x * 0.5), FREE_Y))
 			add_child(f)
 			_free.append(f)
+	if _forged >= 0 and _forged < mini(n, _rings.size()):
+		var ring := _rings[_forged]
+		var fx := RingForgeFx.new()
+		add_child(fx)
+		fx.start(ring.position + ring.size * 0.5, ring)
+	_forged = -1
 
 
 func _on_wave_fell(p: Dictionary) -> void:
@@ -305,35 +238,32 @@ func _on_wave_fell(p: Dictionary) -> void:
 
 func _apply_blood() -> void:
 	var reduced := Settings.blood_mode != &"full"
-	UiAssets.set_sprite(_wall, &"cellar_wall_reduced" if reduced else &"cellar_wall")
+	UiAssets.set_sprite(_wall, &"cellar_wall_v4_reduced" if reduced else &"cellar_wall_v4")
 	UiAssets.set_sprite(_chute, &"cellar_chute_reduced" if reduced else &"cellar_chute")
+
+
+## Środek górnej krawędzi Zsypu w układzie globalnym (timer fali i `−N` nad Zsypem – J4WaveBadge).
+func chute_center_global() -> Vector2:
+	return _chute.get_global_transform() * Vector2(_chute.size.x * 0.5, 0.0)
 
 
 func _chute_pos() -> Vector2:
 	return V3_CHUTE_POS if UiAssets.is_art(&"cellar_chute") else CHUTE_POS
 
 
-## Nogi w pełnym Zsypie: taśma v3 w proporcjach kadru (wysokość V3_LEGS_H, środek łuku, nad progiem); stara
-## taśma pixel art – kadr Zsypu ×3. Filtr liniowy dla klatek v3.
-func _place_legs() -> void:
-	var f0 := CellarArt.frame0(&"cellar_chute_legs_legs", &"legs")
-	if f0 == null or f0.get_width() <= 52:
-		_legs.position = CHUTE_POS
-		return
-	var fs := Vector2(f0.get_size())
-	var sz := Vector2(roundf(fs.x * V3_LEGS_H / fs.y), V3_LEGS_H)
-	_legs.custom_minimum_size = sz
-	_legs.size = sz
-	var c := _chute.position + _chute.size * Vector2(0.5, 0.0)
-	_legs.position = Vector2(roundf(c.x - sz.x * 0.5), c.y + 34)
-	UiAssets.linear(_legs)
-
-
 ## Zaznaczenie ofiary (stan UI, nie gry).
 func set_selected(victim_id: int) -> void:
 	_selected = victim_id
+	_eligible = {}
 	for vid: int in _victims:
 		(_victims[vid] as Damned).selected = vid == victim_id
+
+
+## Z12: ofiary, które można włożyć do zaznaczonej Maszyny – strzałka nad nimi (stan UI). Pusty słownik = żadna.
+func set_eligible(ids: Dictionary) -> void:
+	_eligible = ids
+	for vid: int in _victims:
+		(_victims[vid] as Damned).selected = vid == _selected or ids.has(vid)
 
 
 ## Punkt stóp ofiary przy pierścieniu (start drogi do Maszyny) albo Vector2.INF.

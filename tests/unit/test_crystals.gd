@@ -43,7 +43,7 @@ func _machine(def_id: StringName, crystal: StringName = &"") -> MachineSystem.Ma
 
 
 func _victim(weight: StringName = &"medium") -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(weight, &"greed", &"plain")
+	return Run.victims.make_victim(weight, &"plain")
 
 
 func _resolve(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Dictionary:
@@ -114,15 +114,15 @@ func test_garnet_trial_other_currency_25() -> void:
 	var souls0 := Run.souls
 	var blood0 := Run.blood
 	# Śmierć: Krew + 25% wyceny Dusz (Niewinny 60 → 15).
-	var died := Run.resolve._kill(m, DB.machine(&"key_chest"), v, 1.15, false, true)
+	var died := Run.resolve._kill(m, DB.machine(&"key_chest"), v, 1.15, true)
 	assert_eq(int(died["crystal_souls"]), ResolveSystem.round_currency(60 * _b("crystals.garnet_trial_other")))
 	assert_eq(Run.souls - souls0, int(died["crystal_souls"]))
-	var spared := Run.resolve._spare(m, DB.machine(&"key_chest"), v, 1.15, false, true)
+	var spared := Run.resolve._spare(m, DB.machine(&"key_chest"), v, 1.15, true)
 	assert_eq(int(spared["crystal_blood"]), 15)
 	assert_eq(Run.blood - blood0, int(died["blood"]) + 15)
 	# Ofiara jednej waluty: Zatwardziały ginie → 25% z 0 Dusz = 0.
 	var hard := _victim(&"hardened")
-	var d2 := Run.resolve._kill(m, DB.machine(&"key_chest"), hard, 1.15, false, true)
+	var d2 := Run.resolve._kill(m, DB.machine(&"key_chest"), hard, 1.15, true)
 	assert_eq(int(d2["crystal_souls"]), 0)
 
 
@@ -195,7 +195,7 @@ func test_opal_trial_survivor_x2() -> void:
 	var hits := 0
 	var n := 4000
 	for i in n:
-		var o := Run.resolve._spare(m, DB.machine(&"key_chest"), _victim(), 1.15, false, true)
+		var o := Run.resolve._spare(m, DB.machine(&"key_chest"), _victim(), 1.15, true)
 		if bool(o["survivor"]):
 			hits += 1
 	assert_almost_eq(hits / float(n), 0.3 * _b("crystals.opal_trial_survivor_mult") * 1.0, 0.03)
@@ -207,7 +207,7 @@ func test_opal_penance_survivor_points() -> void:
 	var hits := 0
 	var n := 4000
 	for i in n:
-		var o := Run.resolve._spare(m, DB.machine(&"glass_walk"), _victim(), 1.0, false, false)
+		var o := Run.resolve._spare(m, DB.machine(&"glass_walk"), _victim(), 1.0, false)
 		if bool(o["survivor"]):
 			hits += 1
 	assert_almost_eq(hits / float(n), _b("crystals.opal_penance_survivor") / 100.0, 0.02, "Pokuta tier I 0 + 15 pkt")

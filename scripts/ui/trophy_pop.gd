@@ -1,6 +1,6 @@
 # TrophyPop – `+1 TROPHY` nad Maszyną (M7; makieta ScreenCellar/ScreenHooks `.rm-drop`): plakietka void z ramką
 # `blood` (specjalne: ramka `alarm` i `!` – `.rm-drop.sp`), ikona Trofeum ×3, napis `+1 TROPHY` i nazwa (`flesh`).
-# Klik → Hakownia (`open_backroom`, potem `open_room {room: hooks}` – akcje z available_actions). Iskry Animatora
+# Bez kliku (Z14: Zaplecze tylko przez drzwi albo `Tab`). Iskry Animatora
 # `trophy_pop` / `trophy_pop_special` (25×25 ×3, raz) środkiem na ikonie Trofeum; „Ogranicz ruch” – bez iskier
 # (stan końcowy). Piwnica stawia plakietkę nad Maszyną na `trophy_added` i zdejmuje po czasie. Nic nie liczy.
 class_name TrophyPop
@@ -42,7 +42,7 @@ func _build() -> void:
 		row.add_child(UiBits.label(TrophyBits.name_of(trophy), &"LabelLabel", Pal.FLESH))
 	_panel.add_child(row)
 	add_child(_panel)
-	RoomBits.clickable(_panel, _open_hooks)
+	# Z14: na Zaplecze wchodzi się tylko przez drzwi albo `Tab` – plakietka nie otwiera Hakowni
 	_panel.reset_size()
 	size = _panel.size
 	if special:
@@ -73,12 +73,3 @@ func _spark(icon: TextureRect, special: bool) -> void:
 	var c := icon.global_position - global_position + icon.size * 0.5
 	fx.position = (c - fx.size * 0.5).round()
 	anim.finished.connect(fx.queue_free)
-
-
-func _open_hooks() -> void:
-	var acts := GameAPI.available_actions()
-	var a := SurvivorBits.find(acts, ["open_backroom"])
-	if bool(a.get("enabled", false)):
-		GameAPI.decide({"id": "open_backroom"})
-		acts = GameAPI.available_actions()
-	SurvivorBits.decide(SurvivorBits.find(acts, ["open_room"], {"room": "hooks"}))

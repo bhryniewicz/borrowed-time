@@ -216,11 +216,11 @@
       "id": "wave_size",
       "default": 2,
       "min": 1,
-      "max": 4,
+      "max": 7,
       "kind": "add",
       "owner": "chute",
       "balance": "chute.wave_size",
-      "note": "O1 · M2 · Tłum (M7)"
+      "note": "O1 · M2 · Tłum (M7) · Z25 (D226, Q-278): max 4 → 7 (baza 2 + węzły; Tłum i +1 co 25 lat do +3 dodawane poza statem w ChuteSystem.wave_size)"
     },
     {
       "id": "wave_interval_s",
@@ -260,16 +260,6 @@
       "owner": "victim",
       "balance": "victims.valuation_mult_masked",
       "note": "perki/00 §4.4 · M2 · Richer Damned 1.2 (look mask/sack) (M2: loot_mult_masked)"
-    },
-    {
-      "id": "sin_match_bonus_pct",
-      "default": 0.5,
-      "min": 0.25,
-      "max": 1,
-      "kind": "add",
-      "owner": "resolve",
-      "balance": "resolve.sin_match_loot",
-      "note": "M10 · M2 · tag Grzech w Wyroku/Pokucie"
     },
     {
       "id": "blood_mult",
@@ -454,7 +444,16 @@
       "max": 1.5,
       "kind": "mult",
       "owner": "helper",
-      "note": "perki/00 §4.6 · M6: czyta HelperSystem (czas przyprowadzenia = helpers.fetch_s / mult; ROBOCZE: tylko fetch, nie cykl Maszyny) · Steady Hand ×1.1 (1,8 s), Kajdany Głuchy Kat/Ślepy Spowiednik ×0.7 (M9) · M10: drzewko HELPER SPEED (DRIVE tor 0 +3…+6%, HOOK węzły „0” RINGS +3/+4% – ROBOCZE)"
+      "note": "MARTWY dla zawartości (D224, Q50: helpers.fetch_s 0 – pomocnik stoi przy Maszynie) · dźwignia techniczna: działa tylko przy fetch_s > 0 z --override (czas przyprowadzenia = fetch_s / mult) · perki/węzły/Kajdany używają helper_machine_speed_mult"
+    },
+    {
+      "id": "helper_machine_speed_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "kind": "mult",
+      "owner": "machine",
+      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · zastępuje helper_speed_mult w zawartości: Steady Hand, HELPER SPEED (drive_hs_0…6, hook_rg_1) – liczby przepisuje Projektant · ROBOCZE"
     },
     {
       "id": "helper_slots_start",
@@ -747,24 +746,6 @@
       "kind": "mult",
       "owner": "years",
       "note": "M9 · mechaniki/11 §2.2 · mnożnik lat z czasu (years.time_rates × mult) – dźwignia sweepów; dziś nic go nie zmienia · ROBOCZE"
-    },
-    {
-      "id": "helper_speed_mult_executioner",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "helper",
-      "note": "M9 · Kajdany Głuchy Kat ×0.7 (Q-166 p. 6: 2 wpisy) · czas przyprowadzenia Kata = fetch_s / (helper_speed_mult × ten mnożnik) · ROBOCZE"
-    },
-    {
-      "id": "helper_speed_mult_confessor",
-      "default": 1.0,
-      "min": 0.5,
-      "max": 1.5,
-      "kind": "mult",
-      "owner": "helper",
-      "note": "M9 · Kajdany Ślepy Spowiednik ×0.7 · jw. dla Spowiednika · ROBOCZE"
     },
     {
       "id": "helper_upkeep_mult_executioner",

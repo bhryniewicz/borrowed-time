@@ -286,7 +286,7 @@ Decyzja gracza: „Gracz wybiera, **na który perk wydać Blizny** (albo czy osz
 
 ### 10.4 Drzewo Blizn (`ScarTreeSystem`, akcje w stanie `between_lives`)
 
-1. Cena: `price = base_cost + |perks_owned| × scar_tree.price_step_per_perk`.
+1. Cena: `price = round((base_cost + n × scar_tree.price_step_per_perk) × scar_tree.price_growth^n)`, n = |perks_owned| (Z25, D226 – 14.11.2026; growth 1,03 ROBOCZE; wcześniej bez mnożnika, B3). D6 („drzewo w 15–17 dobrych życiach”) przestaje obowiązywać – ok. 30 dobrych żyć.
 2. Odblokowanie: `requires_any = 0` → wszystkie z `requires`; `> 0` → co najmniej tyle (Druga Szansa: 2 z 3 Paktów). Gałąź liniowa (II wymaga I…), zbieg wymaga III obu sąsiednich gałęzi, Pakt – IV trzech (dane Projektanta).
 3. `buy_perk {perk}` dostępne, gdy: definicja istnieje, nie `placeholder`, nie wyryty, odblokowany, `scars ≥ price` (powody w tej kolejności: `unknown`, `placeholder`, `owned`, `locked`, `no_scars`). `waiting_for_effect` **nie blokuje** (ROBOCZE: widoczny z `NOT YET IN GAME`).
 4. Zakup: `scars −= price`, `perks_owned.append`, `perks_paid[id] = price`, zapis, `scars_changed`, `perk_carved`; pierwszy w grze → `tutorial_shown {FIRST_PERK, target: scar_tree}`.

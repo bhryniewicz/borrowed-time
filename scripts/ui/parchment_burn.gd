@@ -14,10 +14,12 @@ const SCALE := 3
 ## v3 (A2/G6): kadr taśmy w px ekranu = pergamin 445×323 ×3 (klatka v3 256×186 – nie liczyć z rozmiaru klatki).
 const BURN_BOX := Vector2i(1335, 969)
 const HOLD_S := 0.8
+const MAX_S := 8.0  # bezpiecznik: kurtyna (STOP) nigdy nie zostaje nad ekranem dłużej (taśma bez `finished`)
 const TITLE_Y := 36
 
 var _anim: UiAnim
 var _hold := -1.0
+var _age := 0.0
 
 
 func _ready() -> void:
@@ -68,6 +70,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_age += delta
+	if _age >= MAX_S:
+		_finish()
+		return
 	if _hold < 0.0:
 		return
 	_hold -= delta
@@ -84,5 +90,6 @@ func _gui_input(e: InputEvent) -> void:
 func _finish() -> void:
 	if is_queued_for_deletion():
 		return
+	mouse_filter = Control.MOUSE_FILTER_IGNORE  # nie łapie już kliknięć (np. SCAR TREE pod spodem)
 	done.emit()
 	queue_free()

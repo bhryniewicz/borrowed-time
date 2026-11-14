@@ -1,6 +1,8 @@
 extends GutTest
 ## M3 §12: ScarTreeSystem – cena, wymagania, zakup, reset, Pakty, akcje GameAPI miedzy zyciami.
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const TMP := preload("res://tests/tmp_paths.gd")
 
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
@@ -11,6 +13,7 @@ var rec: Recorder
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	Meta.reset()

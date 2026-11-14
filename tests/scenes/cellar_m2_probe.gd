@@ -20,6 +20,7 @@ func _ready() -> void:
 			_overrides["floor.origin_px"] = [int(xy[0]), int(xy[1])]
 	Save.enabled = false
 	Meta.tutorial_flags = {}
+	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.blood_mode = &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()

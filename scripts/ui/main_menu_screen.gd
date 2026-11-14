@@ -1,30 +1,39 @@
-# Menu główne HD (M12; 03_ekrany §16 w HD, spec docs/grafika/ekrany/menu.md). v3 (09.11.2026, render
-# Menu/screens/m12-menu.png): lewa kolumna – logo v3 144×144 + „BORROWED / TIME” (LabelTimer 64 w dwóch wierszach),
-# kreska `blood` 468 px pod nagłówkiem, podtytuł, przyciski z akcji GameAPI (stan `menu`): CONTINUE
-# (`continue_run`, podgląd zapisu pod spodem),
-# BEGIN (`next_life`; przy zapisanym życiu – okno ABANDON, bo to porzucenie bez rozliczenia – ROBOCZE Q-224 b),
-# SCAR TREE (`open_scar_tree`),
-# SETTINGS / CREDITS (ekrany pomocnicze przez grupę `main`), QUIT (`quit`). Prawa część (x 960…1920): ilustracja
-# v3 `menu_cellar` 1152×1080 (wyśrodkowana, przycięta), Zawoalowany `menu_demon_full` i klepsydra `menu_hourglass`
-# – filtr liniowy. Krew jest w ilustracji (rynny, zacieki) – krew ograniczona: `menu_cellar_reduced` (G8).
-# Animator: `menu_hourglass_idle` – taśma v3 klepsydry (A3, błysk szkła); `menu_bulb_flicker` odpięty (v3 nie ma
-# żarówek w menu). Tło bez krwi: `menu_cellar_reduced` (G8).
-# E7 (D177, 09.11.2026): wybór Kręgu zamiast zakładek – BEGIN przy > 1 odblokowanym Kręgu otwiera okno
-# CHOOSE YOUR CIRCLE: 3 medaliony v3 (`icon_circle`, liniowo) z `menu.circles` [{circle, unlocked, chosen,
-# threshold, stage_pcts, rule_key, rule_args}], zablokowane przygaszone z kłódką (`icon_lock_closed`), strzałki
-# przy > 3 Kręgach; klik = `select_circle {circle}`, pod rzędem zasada wybranego Kręgu, Próg i kreski Kajdan
-# (F9); DESCEND = start (`next_life` bez circle; przy zapisanym życiu najpierw ABANDON).
+# Ekran startowy (Z16, D211; plan przeglądu §2, spec docs/grafika/ekrany/menu.md §3). Na ekranie tylko tytuł
+# i przyciski-tabliczki (PlaqueButton, Z15) na środku, jeden pod drugim:
+#   CONTINUE (`continue_run`; tylko gdy jest zapis – dwie linie: CONTINUE + `LIFE 7 · Watchmaker · 12:40 · 34 YEARS`
+#            z nagłówka zapisu w `preview` akcji, bez portretu i bez słowa „sand”),
+#   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – okno ABANDON, przy > 1 Kręgu – wybór
+#            Kręgu, E7/D177 – bez zmian),
+#   SCAR TREE (`open_scar_tree`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
+#   (`show_screen settings`), QUIT (`quit`).
+# Tytuł „BORROWED TIME” na łuku wypukłym do góry (pół elipsy, litery obrócone wzdłuż łuku), Silkscreen Bold 96
+# (rodzina nagłówków systemu; blackletter – pytanie do autora Q51), „oddycha” jasnością ±5 % (BREATH_S);
+# w środku łuku puste miejsce na logo (`LogoSlot`, Z23). Tło: MenuBackdrop (rozmyta Piwnica, fad `blood`,
+# opadające klepsydry w 3 warstwach, poświata Dusz). Usunięte (D211): PEGI, numer buildu (jest na dole Ustawień),
+# CREDITS (zakładka Ustawień + napisy końcowe), podtytuł, ilustracja z demonem.
+# „Ogranicz ruch”: tytuł nie oddycha, tło stoi, tabliczki bez kropli i przesunięć.
 class_name MainMenuScreen
 extends Control
 
-const LEFT_X := 120
-const TOP_Y := 120
-const ART_X := 960
-## v3 render m12-menu: rozmiary ilustracji na ekranie (px 1920×1080) i pozycje względem x 960.
-const LOGO_PX := Vector2(144, 144)
-const CELLAR_PX := Vector2(1152, 1080)
-const DEMON_RECT := Rect2(290, 200, 500, 800)
-const HOURGLASS_RECT := Rect2(655, 575, 180, 270)
+## Łuk tytułu (px ekranu 1920×1080): środek elipsy, promień pionowy, zapas promienia poziomego względem połowy
+## szerokości napisu (> 1 – końce łuku nie stają pionowo).
+const TITLE_TEXT := "BORROWED TIME"
+const TITLE_FONT := preload("res://assets/fonts/Silkscreen-Bold.ttf")
+const TITLE_SIZE := 96
+const ARC_CENTER := Vector2(960, 372)
+const ARC_RY := 250.0
+const ARC_RX_K := 1.14
+const TITLE_SHADOW := 6
+const TITLE_OUTLINE := 4
+const LOGO_SLOT := Vector2(176, 176)
+const BREATH_S := 4.0
+const BREATH_AMP := 0.05
+## Kolumna tabliczek (środek ekranu).
+const BTN_W := 560
+const BTN_H := 80
+const BTN_CONT_H := 112
+const BTN_GAP := 18
+const BTN_TOP := 440
 
 ## E7: wybór Kręgu – kafel medalionu (px ekranu), medalion, liczba widocznych Kręgów (D177).
 const CIRCLE_TILE := Vector2(240, 300)
@@ -33,27 +42,35 @@ const CIRCLE_LOCK_PX := Vector2(56, 64)
 const CIRCLES_SHOWN := 3
 const CIRCLE_LOCKED_ALPHA := 0.35
 
-var _left: VBoxContainer
+var _title: Control
+var _buttons: VBoxContainer
 var _confirm: Control = null
 var _circles: Control = null
 var _circles_col: VBoxContainer = null
 var _circles_first := 0  # indeks pierwszego widocznego Kręgu w menu.circles
+var _breath_t := 0.0
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	MenuBits.backdrop(self)
-	_build_art()
-	_left = UiBits.vbox(0)
-	_left.position = Vector2(LEFT_X, TOP_Y)
-	_left.mouse_filter = Control.MOUSE_FILTER_PASS
-	add_child(_left)
+	var bd := MenuBackdrop.new()
+	bd.name = "Backdrop"
+	add_child(bd)
+	_build_title()
+	_buttons = UiBits.vbox(BTN_GAP)
+	_buttons.name = "Buttons"
+	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_buttons.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_buttons.position = Vector2(960 - BTN_W / 2.0, BTN_TOP)
+	_buttons.size = Vector2(BTN_W, 1080 - BTN_TOP - 48)
+	add_child(_buttons)
 	_rebuild()
 	for s: Signal in [EventBus.run_cleared, EventBus.circle_selected, EventBus.tutorial_reset, EventBus.run_saved]:
 		s.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 	EventBus.circle_selected.connect(func(_p: Dictionary) -> void: _fill_circles.call_deferred())
 	EventBus.settings_changed.connect(_on_settings)
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _notification(what: int) -> void:
@@ -63,90 +80,153 @@ func _notification(what: int) -> void:
 
 
 func _on_settings(p: Dictionary) -> void:
-	if str(p.get("key", "")) in ["circle", "tutorial_skip"]:
+	if str(p.get("key", "")) in ["circle", "tutorial_skip", "reduce_motion"]:
 		_rebuild.call_deferred()
 
 
-# --- lewa kolumna ---------------------------------------------------------------------------------------------
+func _process(delta: float) -> void:
+	if _title == null:
+		return
+	if Settings.reduce_motion:
+		_title.modulate = Color.WHITE
+		return
+	_breath_t = fmod(_breath_t + delta, BREATH_S)
+	var v := 1.0 + BREATH_AMP * sin(TAU * _breath_t / BREATH_S)
+	_title.modulate = Color(v, v, v, 1.0)
+
+
+# --- tytuł na łuku ----------------------------------------------------------------------------------------------
+
+## Litery jako osobne Label na górnej połowie elipsy: pozycja x proporcjonalna do szerokości napisu, y z elipsy,
+## obrót = nachylenie stycznej (napis „nad bramą”). Grubość: obrys w kolorze liter (TITLE_OUTLINE) + twardy cień
+## `scab` z obrysem `ink`. Kolor liter `bone` (tytuł nie jest zagrożeniem).
+func _build_title() -> void:
+	_title = Control.new()
+	_title.name = "Title"
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title.size = Vector2(1920, 420)
+	add_child(_title)
+	var widths: Array[float] = []
+	var total := 0.0
+	for ch in TITLE_TEXT:
+		var w := TITLE_FONT.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
+		widths.append(w)
+		total += w
+	var rx := total * 0.5 * ARC_RX_K
+	var x := ARC_CENTER.x - total * 0.5
+	var lh := TITLE_FONT.get_height(TITLE_SIZE)
+	for i in TITLE_TEXT.length():
+		var ch := TITLE_TEXT[i]
+		var cx := x + widths[i] * 0.5
+		x += widths[i]
+		if ch == " ":
+			continue
+		var dx := cx - ARC_CENTER.x
+		var q := clampf(dx / rx, -0.999, 0.999)
+		var root := sqrt(1.0 - q * q)
+		var y := ARC_CENTER.y - ARC_RY * root
+		var slope := ARC_RY * q / (rx * root)  # dy/dx górnej połowy elipsy (y w dół ekranu)
+		var l := Label.new()
+		l.text = ch
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_theme_font_override(&"font", TITLE_FONT)
+		l.add_theme_font_size_override(&"font_size", TITLE_SIZE)
+		l.add_theme_color_override(&"font_color", Pal.BONE)
+		l.add_theme_color_override(&"font_outline_color", Pal.BONE)
+		l.add_theme_constant_override(&"outline_size", TITLE_OUTLINE)
+		l.add_theme_color_override(&"font_shadow_color", Pal.SCAB)
+		l.add_theme_constant_override(&"shadow_offset_x", TITLE_SHADOW)
+		l.add_theme_constant_override(&"shadow_offset_y", TITLE_SHADOW)
+		l.add_theme_constant_override(&"shadow_outline_size", TITLE_OUTLINE)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.size = Vector2(widths[i] + TITLE_OUTLINE * 2, lh)
+		l.pivot_offset = l.size * 0.5
+		l.position = (Vector2(cx, y) - l.size * 0.5).round()
+		l.rotation = atan(slope)
+		_title.add_child(l)
+	var slot := Control.new()
+	slot.name = "LogoSlot"  # Z23: logo w środku łuku – na razie puste (Q42)
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.size = LOGO_SLOT
+	slot.position = (Vector2(ARC_CENTER.x, ARC_CENTER.y - ARC_RY + lh * 0.5 + 24.0 + LOGO_SLOT.y * 0.5)
+		- LOGO_SLOT * 0.5).round()
+	_title.add_child(slot)
+
+
+# --- tabliczki -----------------------------------------------------------------------------------------------------
 
 func _rebuild() -> void:
 	if not is_inside_tree():
 		return
-	UiBits.clear(_left)
-	var menu: Dictionary = GameAPI.menu_json()
-	var head := UiBits.hbox(32)
-	head.alignment = BoxContainer.ALIGNMENT_BEGIN
-	head.add_child(MenuBits.art(&"logo_mark", LOGO_PX))
-	var t := UiBits.label("BORROWED\nTIME", &"LabelTimer", Pal.BONE)
-	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(t)
-	_left.add_child(head)
-	_gap(_left, 18)
-	var bar := ColorRect.new()
-	bar.color = Pal.BLOOD
-	bar.custom_minimum_size = Vector2(MenuBits.BUTTON_W, 6)
-	bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_left.add_child(bar)
-	_gap(_left, 22)
-	var sub := UiBits.label(tr("UI_MENU_TAGLINE"), &"LabelBody", Pal.FLESH)
-	_left.add_child(sub)
-	_gap(_left, 28)
-	var buttons := UiBits.vbox(12)
-	buttons.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_left.add_child(buttons)
-	var has_run := bool(menu.get("has_run", false))
-	var cont := MenuBits.action_button(&"continue_run", "UI_MENU_CONTINUE",
-		&"ButtonPrimary" if has_run else &"ButtonMenu")
-	buttons.add_child(cont)
+	UiBits.clear(_buttons)
+	var cont_a := MenuBits.find(&"continue_run")
+	var has_run := not cont_a.is_empty() and bool(cont_a.get("enabled", false))
 	if has_run:
-		var info := UiBits.label(_run_line(menu.get("run", {})), &"LabelLabel", Pal.BONE_SHADE)
-		info.uppercase = true
-		buttons.add_child(info)
-	var begin := MenuBits.button(tr("UI_MENU_BEGIN"), &"ButtonMenu" if has_run else &"ButtonPrimary")
-	MenuBits.sync(begin, MenuBits.find(&"next_life"))
+		var cont := PlaqueButton.make(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_CONT_H), true,
+			save_line(cont_a.get("preview", {})), &"LabelPlaque")
+		cont.name = "Continue"
+		cont.pressed.connect(func() -> void:
+			var a := MenuBits.find(&"continue_run")
+			if not a.is_empty() and bool(a.get("enabled", false)):
+				GameAPI.decide({"id": "continue_run", "params": a.get("params", {})}))
+		_buttons.add_child(cont)
+	var begin := PlaqueButton.make(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run, "", &"LabelPlaque")
+	begin.name = "NewLife"
+	var nl := MenuBits.find(&"next_life")
+	begin.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
+	begin.tooltip_text = MenuBits.why_text(nl)
 	begin.pressed.connect(_on_begin)
-	buttons.add_child(begin)
-	buttons.add_child(MenuBits.action_button(&"open_scar_tree", "UI_MENU_SCAR_TREE"))
-	var st := MenuBits.button(tr("UI_MENU_SETTINGS"))
-	st.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
-		get_tree().call_group(&"main", &"show_screen", &"settings"))
-	buttons.add_child(st)
-	var cr := MenuBits.button(tr("UI_MENU_CREDITS"))
-	cr.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
-		get_tree().call_group(&"main", &"show_screen", &"credits"))
-	buttons.add_child(cr)
-	buttons.add_child(MenuBits.action_button(&"quit", "UI_MENU_QUIT"))
-	_gap(_left, 56)
-	var foot := UiBits.label(tr("UI_MENU_FOOTER"), &"LabelLabel", Pal.FLESH)
-	foot.uppercase = true
-	foot.name = "Footer"
-	_left.add_child(foot)
-	(cont if has_run else begin).grab_focus.call_deferred()
+	_buttons.add_child(begin)
+	# runda 2 (decyzja autora 14.11, zmienia Z16/D211): wraca wejście na Drzewo Blizn – `open_scar_tree`; przy
+	# zapisanym życiu Drzewo działa w podglądzie (`LIFE IN PROGRESS` w tooltipie), `< MENU` wraca tutaj.
+	var tree_a := MenuBits.find(&"open_scar_tree")
+	var tree_b := PlaqueButton.make(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	tree_b.name = "ScarTree"
+	tree_b.visible = not tree_a.is_empty()
+	tree_b.disabled = tree_a.is_empty() or not bool(tree_a.get("enabled", false))
+	tree_b.tooltip_text = MenuBits.why_text(tree_a)
+	tree_b.pressed.connect(func() -> void:
+		var a := MenuBits.find(&"open_scar_tree")
+		if not a.is_empty() and bool(a.get("enabled", false)):
+			GameAPI.decide({"id": "open_scar_tree", "params": a.get("params", {})}))
+	_buttons.add_child(tree_b)
+	var st := PlaqueButton.make(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	st.name = "Settings"
+	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
+	_buttons.add_child(st)
+	var q := PlaqueButton.make(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	q.name = "Quit"
+	q.pressed.connect(func() -> void:
+		var a := MenuBits.find(&"quit")
+		if not a.is_empty() and bool(a.get("enabled", false)):
+			GameAPI.decide({"id": "quit", "params": a.get("params", {})}))
+	_buttons.add_child(q)
+	(_buttons.get_child(0) as Control).grab_focus.call_deferred()
 
 
-func _gap(box: Container, h: int) -> void:
-	var g := Control.new()
-	g.custom_minimum_size = Vector2(0, h)
-	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(g)
-
-
-## `LIFE 15 · THE CONDEMNED · CIRCLE II · 3:20` – z nagłówka zapisu (Save.run_info).
-func _run_line(info: Dictionary) -> String:
-	var parts: Array[String] = [tr("UI_LIFE_FMT").format({"n": int(info.get("life", 0))})]
+## Druga linia CONTINUE z nagłówka zapisu (Save.run_info przez `preview` akcji `continue_run`):
+## `LIFE 7 · Watchmaker · 12:40 · 34 YEARS` – życie, postać, czas (m:ss, bez słowa „sand”), Lata. UI tylko formatuje.
+static func save_line(info: Dictionary) -> String:
+	if info.is_empty():
+		return ""
+	var parts: Array[String] = [TranslationServer.translate("UI_LIFE_FMT").format({"n": int(info.get("life", 0))})]
 	var cd := CharacterSystem.def_of(StringName(str(info.get("character", ""))))
 	if cd != null:
-		parts.append(tr(cd.name_key))
-	parts.append(tr("UI_CIRCLE_FMT").format({"n": CharBits.roman(int(info.get("circle", 1)))}))
+		parts.append(TranslationServer.translate(cd.name_key))
 	parts.append(MenuBits.mmss(float(info.get("sand_s", 0.0))))
+	var years: Variant = MenuBits.save_years(info)
+	if years != null:
+		parts.append(TranslationServer.translate("UI_MENU_SAVE_YEARS_FMT").format({"n": int(floorf(float(years)))}))
 	return " · ".join(parts)
 
 
+## Opis zapisanego życia w oknie ABANDON (ta sama linia co pod CONTINUE).
+func _run_line() -> String:
+	return save_line(MenuBits.find(&"continue_run").get("preview", {}))
+
+
 func _on_begin() -> void:
-	AudioHub.play("ui_click")
 	if int(GameAPI.menu_json().get("circles_unlocked", 1)) > 1:
 		_show_circles()
 		return
@@ -167,22 +247,21 @@ func _begin() -> void:
 		GameAPI.decide({"id": "next_life", "params": a.get("params", {})})
 
 
-## Okno potwierdzenia: BEGIN przy zapisanym życiu = porzucenie bez rozliczenia (ROBOCZE, Q-224 b).
+## Okno potwierdzenia: NEW LIFE przy zapisanym życiu = porzucenie bez rozliczenia (ROBOCZE, Q-224 b).
 func _show_confirm() -> void:
 	_confirm = Control.new()
 	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_confirm)
 	MenuBits.dim(_confirm)
-	var col := MenuBits.window(_confirm, 760, 28, 824)
+	var col := MenuBits.window(_confirm, 760, 28, 0)
 	MenuBits.window_frame(col, Pal.BLOOD)
 	col.add_child(MenuBits.title(tr("UI_MENU_ABANDON_TITLE"), true))
-	col.add_child(MenuBits.body(tr("UI_MENU_ABANDON_BODY").format(
-		{"life": _run_line(GameAPI.menu_json().get("run", {}))})))
+	col.add_child(MenuBits.body(tr("UI_MENU_ABANDON_BODY").format({"life": _run_line()})))
 	var row := UiBits.hbox(24)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var keep := MenuBits.button(tr("UI_MENU_ABANDON_KEEP"), &"ButtonPrimary", 220)
+	var keep := PlaqueButton.make(tr("UI_MENU_ABANDON_KEEP"), Vector2(280, 72), true)
 	keep.pressed.connect(_close_confirm)
-	var go := MenuBits.button(tr("UI_MENU_ABANDON_GO"), &"ButtonWarn", 260)
+	var go := PlaqueButton.make(tr("UI_MENU_ABANDON_GO"), Vector2(280, 72))
 	go.pressed.connect(func() -> void:
 		_close_confirm()
 		_begin())
@@ -271,12 +350,13 @@ func _fill_circles() -> void:
 	_circles_col.add_child(spacer)
 	var btns := UiBits.hbox(24)
 	btns.alignment = BoxContainer.ALIGNMENT_CENTER
-	var back := MenuBits.button(tr("UI_BACK"), &"ButtonMenu", 260)
+	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(260, 72))
 	back.pressed.connect(_close_circles)
-	var go := MenuBits.button(tr("UI_MENU_CIRCLE_START"), &"ButtonPrimary", 360)
-	MenuBits.sync(go, MenuBits.find(&"next_life"))
+	var go := PlaqueButton.make(tr("UI_MENU_CIRCLE_START"), Vector2(360, 72), true)
+	var nl := MenuBits.find(&"next_life")
+	go.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
+	go.tooltip_text = MenuBits.why_text(nl)
 	go.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
 		_close_circles(false)
 		_start())
 	btns.add_child(back)
@@ -398,41 +478,3 @@ func _circle_rule(c: Dictionary) -> VBoxContainer:
 static func _num(v: Variant) -> String:
 	var f := float(v)
 	return str(int(roundf(f))) if is_equal_approx(f, roundf(f)) else str(snappedf(f, 0.1))
-
-
-# --- prawa część: ilustracja piwnicy v3 -------------------------------------------------------------------------
-
-func _build_art() -> void:
-	var art := Control.new()
-	art.name = "Art"
-	art.clip_contents = true
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.anchor_left = 0.0
-	art.anchor_right = 1.0
-	art.anchor_bottom = 1.0
-	art.offset_left = ART_X
-	add_child(art)
-	var fill := ColorRect.new()
-	fill.color = Pal.VOID
-	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.add_child(fill)
-	var bg := MenuBits.art(UiAssets.blood_variant(&"menu_cellar"), CELLAR_PX)  # G8: `_reduced` bez krwi
-	bg.name = "Cellar"
-	bg.position = Vector2((1920 - ART_X - CELLAR_PX.x) / 2.0, 0)
-	art.add_child(bg)
-	var demon := MenuBits.art(&"menu_demon_full", DEMON_RECT.size)
-	demon.name = "Demon"
-	demon.position = DEMON_RECT.position
-	art.add_child(demon)
-	var hg := MenuBits.art(&"menu_hourglass", HOURGLASS_RECT.size)
-	hg.name = "Hourglass"
-	hg.position = HOURGLASS_RECT.position
-	art.add_child(hg)
-	# A3: taśma v3 `menu_hourglass_idle` (kadr 112×168 = statyka, klatka 0 = `menu_hourglass`); reduce_motion → kl. 0
-	if UiAssets.sprite_frames(&"menu_hourglass_idle") != null:
-		var hg_anim := UiAnim.new(hg)
-		hg.add_child(hg_anim)
-		UiAssets.show_in(hg, hg_anim, &"menu_hourglass_idle", HOURGLASS_RECT.size)
-		hg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

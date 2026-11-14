@@ -11,6 +11,7 @@ class_name FloorView
 extends Control
 
 signal machine_pressed(machine_id: int)
+signal machine_double_pressed(machine_id: int)  # Z12: panel szczegółów
 signal helper_pressed(helper_id: int)
 
 const HINT_GAP := 4  # min. odstęp między dymkami celów (px ekranu)
@@ -24,6 +25,9 @@ const CARD_GAP := 40  # karta: dolna krawędź 40 px nad płytą Maszyny (nad pa
 const M6_EVERY_S := 0.25
 const FETCH_BELOW_RING := 48  # pomocnik staje pod ofiarą przy pierścieniu (pod plakietką Ciężaru), px ekranu
 const FLOOR_POS := Vector2(60, 60)
+## Piwnica v4 (Z05, D222): tło całego pola 1548×1080 (`cellar_floor_v4`) – dawne `cellar_floor` leży w nim w (66, 4)
+## px pliku, więc lewy górny róg tła v4 w świecie = FLOOR_POS − V4_OFF × display_scale (współrzędne świata bez zmian).
+const V4_OFF := Vector2(66, 4)
 const SCALE := 3
 
 var _tiles: TextureRect
@@ -48,8 +52,8 @@ var _expanded := -1  # karta Ocalonego rozwinięta (jedna naraz); jedyna karta �
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tiles = UiAssets.sprite(&"cellar_floor")
-	_tiles.position = FLOOR_POS
+	_tiles = UiAssets.sprite(&"cellar_floor_v4")
+	_tiles.position = bg_origin()
 	add_child(_tiles)
 	_plinth_layer = _layer(&"Plinths")
 	_decals = _layer(&"Decals")
@@ -97,6 +101,7 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 			_machines.add_child(v)
 			v.setup(m)
 			v.pressed.connect(func(mid: int) -> void: machine_pressed.emit(mid))
+			v.double_pressed.connect(func(mid: int) -> void: machine_double_pressed.emit(mid))
 			_views[id] = v
 		else:
 			v.sync(m)
@@ -233,6 +238,12 @@ func machine_at(global_pos: Vector2) -> int:
 	return -1
 
 
+## Z12: zaznaczona Maszyna (klik Maszyny, potem ofiary) – obrys; -1 = żadna.
+func set_selected_machine(machine_id: int) -> void:
+	for id: int in _views:
+		(_views[id] as MachineView).selected = id == machine_id
+
+
 ## Podświetlenia celów: machine id → preview akcji place_victim (pusty słownik = brak).
 func set_targets(targets: Dictionary) -> void:
 	for id: int in _views:
@@ -343,6 +354,11 @@ func _tick_walks(delta: float) -> void:
 			_walks.erase(w)
 
 
+## Lewy górny róg tła v4 w układzie świata (cellar.gd dopasowuje skalę świata do pola gry).
+static func bg_origin() -> Vector2:
+	return (FLOOR_POS - V4_OFF * UiAssets.display_scale(&"cellar_floor_v4")).round()
+
+
 func _apply_blood() -> void:
-	UiAssets.set_sprite(_tiles, &"cellar_floor" if Settings.blood_mode == &"full" else &"cellar_floor_reduced")
+	UiAssets.set_sprite(_tiles, &"cellar_floor_v4" if Settings.blood_mode == &"full" else &"cellar_floor_v4_reduced")
 	_fx.visible = Settings.blood_mode == &"full"

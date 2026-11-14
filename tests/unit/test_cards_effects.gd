@@ -270,7 +270,7 @@ func test_summon_wicked_next_victim() -> void:
 	assert_eq(rec.count("victim_summoned"), 1)
 	Run.chute.spawn_wave()
 	var found := false
-	for v: VictimSystem.VictimInst in Run.chute.rings + Run.chute.gutter:
+	for v: VictimSystem.VictimInst in Run.chute.rings:
 		if v != null and v.summoned:
 			found = true
 			assert_eq(v.weight_id, &"heavy")
@@ -286,6 +286,8 @@ func test_shuffle_rings_new_wave() -> void:
 	for id: int in after:
 		assert_false(before.has(id), "na pierścieniach nowa fala")
 	assert_eq(rec.count("rings_shuffled"), 1)
+	assert_eq(after.size(), Run.chute.rings.size(), "nowa fala na wszystkie pierscienie")
+	assert_false("gutter" in Run.chute, "D204: zwroceni nie czekaja w rynnie")
 
 
 func test_hot_streak_and_clotting() -> void:

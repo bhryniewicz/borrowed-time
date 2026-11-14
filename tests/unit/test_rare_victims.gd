@@ -28,7 +28,7 @@ func after_each() -> void:
 
 
 func _v(weight: StringName) -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(weight, &"greed", &"plain")
+	return Run.victims.make_victim(weight, &"plain")
 
 
 func test_special_valuation_30_30() -> void:
@@ -106,7 +106,6 @@ func test_helpers_skip_rare() -> void:
 	Run.helpers.assign(h, m.id, false)
 	for k in Run.chute.rings.size():
 		Run.chute.rings[k] = null
-	Run.chute.gutter.clear()
 	Run.chute.rings[0] = _v(&"special_smith")
 	Run.chute.rings[1] = _v(&"innocent")
 	assert_null(Run.helpers.pick_victim(h, m), "pomocnik nie bierze rzadkich (O5)")

@@ -3,12 +3,15 @@ extends GutTest
 # poprzeczne co 2 pierscienie, keystone po koncu toru), zakup za piasek przez GameAPI, sumy, reset po smierci,
 # perki Drzewa Blizn bez wplywu, pauza ekranu, samouczek, generator bez diffu, D145 (limity C3 i Okupu na zywo).
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -157,7 +160,8 @@ func test_totals_sum() -> void:
 	_buy("drive_hs_0")
 	var t: Dictionary = Run.upgrades.totals()
 	assert_almost_eq(float(t["machine_cycle_mult"]), -0.04, 0.0001)
-	assert_almost_eq(float(t["helper_speed_mult"]), 0.03, 0.0001)
+	var hs := String(UpgradeTreeSystem.def_of(&"drive_hs_0").get(&"stat"))
+	assert_almost_eq(float(t[hs]), 0.03, 0.0001, "HELPER SPEED +3% (stat z danych wezla)")
 	assert_eq(GameAPI.snapshot()["run"]["upgrades"]["totals"], t)
 	var a := _action("drive_sp_2")
 	assert_eq(a["preview"]["total"], pv, "preview akcji = total_preview")
@@ -255,11 +259,14 @@ func test_path_from_hub() -> void:
 	assert_eq(Run.upgrades.path_from_hub(&"nope"), [] as Array[StringName])
 
 
-func test_rings_node_adds_ring_live() -> void:
+## D220 (Q-268): wezel hook_rg_0 (GOLD CHAIN) nie dodaje pierscienia – rare_pct_add.
+func test_gold_chain_node_no_ring() -> void:
 	var before := Run.chute.rings.size()
+	var r0 := Run.victims.rare_share()
 	assert_true(bool(_buy("hook_rg_0")["ok"]))
-	assert_eq(Run.chute.rings.size(), before + 1, "RINGS – pierscien od razu")
-	assert_eq(rec.call(&"count", "rings_changed"), 1)
+	assert_eq(Run.chute.rings.size(), before, "Maszyny nie dodaja pierscieni (D207/D220)")
+	assert_eq(rec.call(&"count", "rings_changed"), 0)
+	assert_gt(Run.victims.rare_share(), r0)
 
 
 func test_generated_data_matches_table() -> void:

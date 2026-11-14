@@ -16,7 +16,7 @@ const SCREEN := Vector2(1920, 1080)
 const TOP := Rect2(12, 12, 1896, 60)
 const FIELD := Rect2(12, 84, 1896, 896)
 const STRIP_Y := 984
-const DEMON_OFFSET := Vector2(190, 14)  # J4DemonBar: awatar (418, 976) → (608, 990) w pasie 984…1080
+const DEMON_CENTER_X := 960.0  # D212 (recenzja 13.11): J4DemonBar v4 – ikona + dymek na środku dołu ekranu
 const CRUMB_AT := Vector2(30, 1006)
 const HINT_RIGHT := 1894
 const CHIP_H := 42
@@ -62,18 +62,30 @@ func _ready() -> void:
 	var field := J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 0, Vector4.ZERO)
 	field.position = FIELD.position
 	field.size = FIELD.size
+	ScreenFit.mark(field, &"stretch", &"stretch")  # Z01: ramka pola rośnie z ekranem
 	add_child(field)
 	content = Control.new()
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.size = SCREEN
+	ScreenFit.mark(content, &"center", &"center")  # Z01: treść pomieszczenia (1896×896) na środku pola
 	add_child(content)
 	_build_bottom()
+	_fit.call_deferred()
+	get_viewport().size_changed.connect(_fit)
 	for p: Node in _ancestors():
 		var t := p.get_node_or_null(^"TopLayer")
 		if t != null:
 			_top_layer = t
 			break
 	refresh()
+
+
+## Z01: rama na cały ekran (aspect=expand) – górny pasek u góry, dolny pas, demon, okruszek i podpowiedź przy dole.
+func _fit() -> void:
+	if not is_inside_tree():
+		return
+	size = ScreenFit.screen(self)
+	ScreenFit.apply(self, ScreenFit.extra(self))
 
 
 func _ancestors() -> Array[Node]:
@@ -189,28 +201,25 @@ func _build_bottom() -> void:
 	bottom_left = UiBits.hbox(20)
 	bottom_left.position = CRUMB_AT
 	bottom_left.mouse_filter = Control.MOUSE_FILTER_PASS
+	ScreenFit.mark(bottom_left, &"start", &"end")
 	add_child(bottom_left)
 	if crumb_key != "":
 		var c := chip_icon(&"icon_key", tr("UI_BR_CRUMB_FMT").format({"room": tr(crumb_key)}))
 		J4Bits.clickable(c, func() -> void: crumb_pressed.emit())
 		bottom_left.add_child(c)
 	_demon = DEMON.instantiate() as J4DemonBar
-	_demon.position = DEMON_OFFSET
+	_demon.v4 = true  # D212: dymek z małą ikoną tylko, gdy demon mówi; bez popiersia i `CLICK HIM · COUNTER`
+	_demon.v4_center_x = DEMON_CENTER_X
+	_demon.position = Vector2.ZERO
+	ScreenFit.mark(_demon, &"start", &"end")
 	add_child(_demon)
-	if say_key != "":
-		_say_room_line.call_deferred()
+	# D212: demon nie mówi stale w pomieszczeniu – dymek tylko przy prawdziwej kwestii (`say_key` zostaje nieużywany)
 	if hint_key != "":
 		var h := J4Bits.label(tr(hint_key), &"LabelLabel", Pal.FLESH_DARK)
 		add_child(h)
 		h.reset_size()
 		h.position = Vector2(HINT_RIGHT - h.size.x, 1022)
-
-
-## Stała kwestia pomieszczenia w dymku J4 (W2: demon ma tu stałe miejsce), o ile demon nie mówi właśnie czegoś innego.
-func _say_room_line() -> void:
-	var cur: Dictionary = Run.demon.current_json() if Run.is_alive and Run.demon != null else {}
-	if cur.is_empty() and _demon != null:
-		_demon.call(&"_on_speech", {"key": say_key})
+		ScreenFit.mark(h, &"end", &"end")
 
 
 ## Żeton dolnego pasa: ikona + tekst 16 (`KEYS 1`, `HELPERS 0 / 2`, okruszek).
@@ -335,9 +344,6 @@ static func threshold_card(s: Dictionary, selected: bool, w: float) -> J4Box:
 	var kind_l := String(TranslationServer.translate("UI_KIND_%s" % kind.to_upper()))
 	if kind_l != SurvivorBits.kind_text(s):
 		parts.append(kind_l)
-	var sin := str(s.get("sin", ""))
-	if sin != "":
-		parts.append(String(TranslationServer.translate("SIN_%s" % sin.to_upper())))
 	var line := " · ".join(parts)
 	col.add_child(J4Bits.label(line, &"LabelLabel", Pal.BONE_SHADE))
 	var val := UiBits.hbox(6)

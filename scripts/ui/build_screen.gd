@@ -63,13 +63,9 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	full.add_child(bg)
-	_root = Control.new()  # treść 1920×1080 na środku (aspect expand → dodatkowe pole wypełnia tło)
+	_root = Control.new()  # treść 1920×1080; Z01: na cały ekran – ScreenFit rozkłada nadwyżkę (aspect expand)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.set_anchors_preset(Control.PRESET_CENTER)
-	_root.offset_left = -SCREEN.x * 0.5
-	_root.offset_top = -SCREEN.y * 0.5
-	_root.offset_right = SCREEN.x * 0.5
-	_root.offset_bottom = SCREEN.y * 0.5
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	full.add_child(_root)
 	_root.add_child(_top_bar())
 	_root.add_child(_left_panel())
@@ -98,6 +94,7 @@ func _ready() -> void:
 	EventBus.machine_dismantled.connect(_on_any)
 	EventBus.settings_changed.connect(_on_any)
 	refresh()
+	ScreenFit.attach(_root)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _on_any(_p: Dictionary) -> void:
@@ -416,9 +413,10 @@ func _card(d: MachineDef) -> Control:
 	var head := UiBits.hbox(8)
 	head.alignment = BoxContainer.ALIGNMENT_BEGIN
 	head.add_child(_tier_tag(d))
-	if d.sin_id != &"":
+	if d.loot_bonus_pct > 0.0:  # Z09 (D218): stała premia Maszyny (0–1) zamiast grzechu
 		var s := SchemBits.box(Pal.VOID, 2, Vector4(8, 2, 8, 2), Pal.BONE_SHADE)
-		s.add_child(UiBits.label(tr("SIN_" + String(d.sin_id).to_upper()), &"LabelLabel"))
+		var pct := roundi(d.loot_bonus_pct * 100.0)
+		s.add_child(UiBits.label(tr("UI_LOOT_BONUS_FMT").format({"n": pct}), &"LabelLabel"))
 		head.add_child(s)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL

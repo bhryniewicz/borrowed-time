@@ -1,11 +1,14 @@
 extends GutTest
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: Recorder
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

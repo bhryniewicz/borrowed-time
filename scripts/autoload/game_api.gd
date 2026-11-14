@@ -59,6 +59,8 @@ const KIND_HELPER: StringName = &"helper"
 ## M7: Trofea, Haki, Rozaniec (kind trophy) i Tlum/Sito (kind chute) – widza je boty.
 const KIND_TROPHY: StringName = &"trophy"
 const KIND_CHUTE: StringName = &"chute"
+## Z24: Danina (pay_tribute).
+const KIND_TRIBUTE: StringName = &"tribute"
 ## M8: Koperty (kind envelope – zakup i sesja otwierania), Reka (kind hand), okno Reki (kind ui).
 const KIND_ENVELOPE: StringName = &"envelope"
 const KIND_HAND: StringName = &"hand"
@@ -277,6 +279,8 @@ func available_actions() -> Array[Dictionary]:
 		# M8: stol Koperty (pauza envelope) – tylko akcje sesji (kamien M8 §7 p. 11).
 		_session_actions(out)
 		return out
+	if alive and Run.tribute != null:
+		_tribute_actions(out)
 	if alive and Run.machines != null:
 		_floor_actions(out)
 		_m4_actions(out)
@@ -291,6 +295,20 @@ func available_actions() -> Array[Dictionary]:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
 	return out
+
+
+## Z24 (D225, D228): pay_tribute {currency: blood|souls} – tylko w oknie decyzji Daniny (stan demanded);
+## cost = kwota zadania; why no_currency. Poza oknem akcji nie ma na liscie.
+func _tribute_actions(out: Array[Dictionary]) -> void:
+	if Run.tribute.state != TributeSystem.DEMANDED:
+		return
+	for cur: StringName in TributeSystem.CURRENCIES:
+		var c := Run.tribute.can_pay(cur)
+		var a := _action(&"pay_tribute", KIND_TRIBUTE, {"currency": String(cur)}, {String(cur): Run.tribute.price(cur)},
+			bool(c["ok"]), c["why"], "ACTION_PAY_TRIBUTE")
+		a["preview"] = {"years": float(DB.balance.get_value("tribute.paid_years", 0.0)),
+			"deadline_s": DB.balance.ticks_to_s(maxi(0, Run.tribute.left_ticks))}
+		out.append(a)
 
 
 ## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
@@ -431,7 +449,7 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 				built += 1
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
 			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": md.crystal_slots,
-			"rule": String(md.special_rule), "sin": String(md.sin_id), "built": built,
+			"rule": String(md.special_rule), "loot_bonus_pct": md.loot_bonus_pct, "built": built,
 			"desc_args": TextFmt.args(md.desc_args, md)}
 		out.append(a)
 	for m in Run.machines.instances:
@@ -512,8 +530,15 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 					bool(csh["ok"]), csh["why"], "ACTION_BUY_COUNTER"))
 			continue
 		var c := Run.counter.can_buy(item)
-		out.append(_action(&"buy_counter", KIND_COUNTER, {"item": String(item)}, cost, bool(c["ok"]), c["why"],
-			"ACTION_BUY_COUNTER"))
+		var ca := _action(&"buy_counter", KIND_COUNTER, {"item": String(item)}, cost, bool(c["ok"]), c["why"],
+			"ACTION_BUY_COUNTER")
+		var eff: Dictionary = (it as Dictionary).get("effect", {})
+		if str(eff.get("type", "")) == "chute_upgrade":
+			# Z08: podglad poziomu Zsypu (Tlum: +pierscien, fala, interwal, wycena; Sito: wycena, rzadcy, Lekcy).
+			var path := StringName(str(eff.get("path", "")))
+			ca["preview"] = {"path": String(path), "level": Run.chute.level_of(path),
+				"max": DB.chute_max_level(path), "next": Run.chute.next_level(path)}
+		out.append(ca)
 	var stock: Array[StringName] = []
 	for res2: Resource in DB.all(&"crystals"):
 		if Run.crystal_count(res2.get(&"id")) > 0:
@@ -631,6 +656,8 @@ func decide(action: Dictionary) -> Dictionary:
 			pass
 		&"dismiss_speech":
 			result = {"dismissed": Run.demon.dismiss()}
+		&"pay_tribute":
+			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])))
 		&"debug_add_sand":
 			Hourglass.add_sand(DB.balance.s_to_ticks(float(listed["params"]["s"])), &"debug")
 			result = {"sand_s": Hourglass.sand_s()}
@@ -796,8 +823,6 @@ func decide(action: Dictionary) -> Dictionary:
 			result = Run.trophies.unhang_burn(int(listed["params"]["trophy"]))
 		&"buy_hook":
 			result = Run.trophies.buy_hook()
-		&"buy_crowd", &"buy_sieve":
-			result = Run.chute.upgrade(&"crowd" if id == &"buy_crowd" else &"sieve")
 		&"rosary_pick":
 			result = Run.trophies.rosary_pick(int(listed["params"]["member"]), StringName(str(listed["params"]["class"])))
 		&"buy_envelope":
@@ -933,8 +958,7 @@ func _recruit_preview(cls: StringName) -> Dictionary:
 	var single := bool(DB.balance.get_value("helpers.auto_assign_single", false)) and free.size() == 1
 	var def := HelperSystem.def_of(cls)
 	return {"auto_machine": free[0] if single else -1,
-		"families": def.families.map(func(f: StringName) -> String: return String(f)),
-		"weights": def.weights.map(func(w: StringName) -> String: return String(w))}
+		"families": def.families.map(func(f: StringName) -> String: return String(f))}
 
 
 ## M6: pomocnicy – helper_assign (kazda para pomocnik × Maszyna), helper_unassign, helper_dismiss.
@@ -960,7 +984,8 @@ func _burn_sand_preview(kind: StringName, unhung: bool) -> Dictionary:
 
 
 ## M7: Trofea (trophy_hang / trophy_burn per Trofeum na tacy, trophy_unhang_burn per powieszone, buy_hook),
-## Rozaniec (rosary_pick per czlonek Choru × klasa – tylko gdy czeka wybor), Zsyp (buy_crowd, buy_sieve).
+## Rozaniec (rosary_pick per czlonek Choru × klasa – tylko gdy czeka wybor). Z08 (D220): Tlum/Sito/kucie
+## pierscieni – tylko Lada (buy_counter crowd/sieve); buy_crowd/buy_sieve usuniete.
 ## Bez otwartego ekranu (Hakownia nie pauzuje; boty go nie otwieraja).
 func _m7_actions(out: Array[Dictionary]) -> void:
 	var tsys := Run.trophies
@@ -1000,14 +1025,6 @@ func _m7_actions(out: Array[Dictionary]) -> void:
 				r["preview"] = _recruit_preview(cls)
 				(r["preview"] as Dictionary)["survivor"] = ms.to_json()
 				out.append(r)
-	for path: StringName in DB.CHUTE_PATHS:
-		var nx := Run.chute.next_level(path)
-		var cu := Run.chute.can_upgrade(path)
-		var cost := {str(nx.get("currency", "")): int(nx.get("cost", 0))} if not nx.is_empty() else {}
-		var e := _action(StringName("buy_%s" % path), KIND_CHUTE, {}, cost, bool(cu["ok"]), cu["why"],
-			"ACTION_BUY_%s" % String(path).to_upper())
-		e["preview"] = {"level": Run.chute.level_of(path), "max": DB.chute_max_level(path), "next": nx}
-		out.append(e)
 
 
 ## M8: Koperty w zakladce (buy_envelope per Koperta sklepu; darmowa z Talii – params free: true, cost {} = FREE –
@@ -1364,6 +1381,8 @@ func _settle() -> Dictionary:
 		Run.hand.settle(summary)
 	if Run.upgrades != null:
 		Run.upgrades.settle(summary)
+	if Run.tribute != null:
+		Run.tribute.settle(summary)
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

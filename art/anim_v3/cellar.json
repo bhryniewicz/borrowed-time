@@ -1,0 +1,11 @@
+{
+ "thing": "cellar",
+ "filter_clip": true,
+ "sub_order": "anims",
+ "strips": [
+  {"id": "cellar_ring_forge_sparks", "frames": [{"split": "art/anim_v3/src/cellar_ring_forge_sparks.png", "n": 6}], "source": "iskry wbicia wykutego pierścienia w ścianę (Z08, D207, Q-282): biały błysk, smugi iskier z obwódką tuszu stygną kość → żar → ciało, pył kamienny; generator art/anim_v3/src/_gen_ring_forge.py", "display_scale": 1, "gore": "none", "note": "kadr 96×96, środek (48,48) = punkt wbicia; 300 ms przy 20 fps; gra RingForgeFx (ring_forged); „Ogranicz ruch” – efekt pominięty, klatka 0 = błysk"}
+ ],
+ "animations": [
+  {"name": "sparks", "strip": "cellar_ring_forge_sparks", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 20, "loop": false, "hit_frame": 0}
+ ]
+}

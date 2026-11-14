@@ -81,12 +81,12 @@ static func set_badge_run(p: PanelContainer) -> void:
 	p.position = Vector2(FIELD.x - BADGE_RIGHT - p.size.x, BADGE_TOP)
 
 
-## Liczba Potępionych czekających przy pierścieniach i w rynnie (snapshot `chute`) – tylko licznik do napisu.
+## Liczba Potępionych czekających przy pierścieniach (snapshot `chute`; rynny nie ma – D204) – licznik do napisu.
 static func waiting() -> int:
 	if not Run.is_alive:
 		return 0
 	var ch: Dictionary = Run.snapshot().get("chute", {})
-	var n := int(ch.get("gutter_count", 0))
+	var n := 0
 	for r: Variant in ch.get("rings", []):
 		if r != null:
 			n += 1

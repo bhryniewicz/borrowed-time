@@ -14,14 +14,26 @@
 # Liczby usunięte z panelu (KILLS, STREAK, CHOIR, numer życia, tempo, Lata, efekty, Trofea) – w podpowiedziach niszy
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
+#
+# Piwnica v4 (Z22, D222; makieta ScreenCellar-v4 `.side`): panel 356 px (ekran x 1564…1920) to ta sama ceglana
+# ściana co pole (`cellar_side_wall_v4` – wycinek tła v4 przyciemniony; `_reduced` przy krwi ograniczonej), od pola
+# oddziela go tylko słup 32 px z łańcuchem (J4Beam w cellar.tscn) – bez ramki w ramce i separatorów; z prawej `ink` 4.
+# Od góry: nisza + tabliczka czasu (x 51, y 22), Krew i Dusze duże + rząd małych walut z podpowiedzią-nazwą
+# (ResourceRowJ4, x 18, y 308), siatka 6 kart kategorii bez zmian (x 18, y 416, krok 168 × 208).
+# Z24 (Danina): spłata → `+2 YEARS` wylatuje nad plakietką Lat, brak spłaty → `−0:20` (`alarm`) przy tabliczce czasu
+# (liczby z payloadów `tribute_paid.years` / `tribute_missed.sand_lost`); `+2 YEARS` pod rzędem małych walut, `−0:20`
+# nad prawym rogiem tabliczki; unoszą się skokami po 2 px co 0,2 s, „Ogranicz ruch” – stoją w miejscu.
 class_name SidePanelJ4
 extends Control
 
-const W := 372
-const NICHE_AT := Vector2(62, 28)
-const SEP_Y: Array[int] = [319, 427]
-const RES_AT := Vector2(24, 330)
-const GRID_AT := Vector2(24, 444)
+const W := 356
+const NICHE_AT := Vector2(51, 22)
+const RES_AT := Vector2(18, 308)
+const GRID_AT := Vector2(18, 416)
+const EDGE := 4  # `ink` przy prawej krawędzi ekranu
+const POP_S := 1.4
+const POP_STEP_S := 0.2
+const POP_RISE := 2
 const GRID_STEP := Vector2(168, 208)
 const STATUS_EVERY_S := 0.5  # odświeżanie linii stanu (liczniki m:ss)
 const MACHINE_TUT_FLAG := "FIRST_UPGRADE_TREE"
@@ -50,6 +62,8 @@ const SCREEN_CAT := {"counter": &"demon"}
 ## Otwarta kategoria (&"" = siatka kart).
 var category: StringName = &""
 
+var _wall: TextureRect
+var _pops: Array[Dictionary] = []  # Z24: {node, t, y}
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
 var _grid: Control
@@ -68,6 +82,21 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	_wall = TextureRect.new()
+	_wall.name = "Wall"
+	_wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_wall)
+	var edge := ColorRect.new()
+	edge.color = Pal.INK
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edge.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	edge.offset_left = -EDGE
+	add_child(edge)
+	_apply_blood()
+	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
 	_niche = HourglassNiche.new()
 	_niche.name = "HourglassNiche"
 	_niche.position = NICHE_AT
@@ -108,6 +137,13 @@ func _ready() -> void:
 		if c != null:
 			open_category(c))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: open_category(&""))
+	EventBus.tribute_paid.connect(func(p: Dictionary) -> void:
+		var at := _res.years_anchor() - global_position
+		_pop(tr("UI_TRIBUTE_YEARS_FMT").format({"n": TextFmt.fmt(p.get("years", 0), "num")}), Pal.BONE, at))
+	EventBus.tribute_missed.connect(func(p: Dictionary) -> void:
+		# nad prawym górnym rogiem tabliczki czasu (obok klepsydry) – nie zasłania cyfr
+		var at := _niche.position + Vector2(HourglassNiche.BOX.end.x - 34, HourglassNiche.BOX.position.y - 6)
+		_pop("−" + Hourglass.format_seconds(roundi(float(p.get("sand_lost", 0.0)))), Pal.ALARM, at))
 	refresh_status()
 
 
@@ -116,7 +152,33 @@ func _fit() -> void:
 	queue_redraw()
 
 
+## Z24: napis nad punktem `at` (układ panelu), cień `ink` 3.
+func _pop(text: String, col: Color, at: Vector2) -> void:
+	var l := UiBits.label(text, &"LabelTitle", col)
+	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	l.add_theme_constant_override(&"shadow_offset_x", 3)
+	l.add_theme_constant_override(&"shadow_offset_y", 3)
+	l.z_index = 5
+	add_child(l)
+	l.reset_size()
+	l.position = (at - Vector2(l.size.x * 0.5, l.size.y)).round()
+	_pops.append({"node": l, "t": 0.0, "step": 0.0, "y": l.position.y})
+
+
+func _tick_pops(delta: float) -> void:
+	for p in _pops.duplicate():
+		p["t"] = float(p["t"]) + delta
+		var n := p["node"] as Label
+		if float(p["t"]) >= POP_S:
+			n.queue_free()
+			_pops.erase(p)
+			continue
+		if not Settings.reduce_motion:
+			n.position.y = float(p["y"]) - floorf(float(p["t"]) / POP_STEP_S) * POP_RISE
+
+
 func _process(delta: float) -> void:
+	_tick_pops(delta)
 	_status_t -= delta
 	if _status_t <= 0.0:
 		_status_t = STATUS_EVERY_S
@@ -366,30 +428,8 @@ func _notification(what: int) -> void:
 		refresh_status()
 
 
-func _draw() -> void:
-	var r := Rect2(Vector2.ZERO, Vector2(W, size.y))
-	draw_rect(r, Pal.INK)
-	draw_rect(r.grow(-4), Pal.PANEL)
-	draw_rect(r.grow(-8), Pal.INK)
-	draw_rect(r.grow(-10), Pal.FLESH_DARK)
-	draw_rect(r.grow(-13), Pal.INK)
-	draw_rect(r.grow(-15), Pal.VOID_2)
-	# nity: rogi i połowa boków (na ramce flesh-dark)
-	var mid := roundf(size.y / 2.0) - 4
-	for p: Vector2 in [Vector2(10, 10), Vector2(W - 18, 10), Vector2(10, size.y - 18), Vector2(W - 18, size.y - 18),
-			Vector2(10, mid), Vector2(W - 18, mid)]:
-		draw_rect(Rect2(p, Vector2(8, 8)), Pal.INK)
-		draw_rect(Rect2(p + Vector2(2, 2), Vector2(4, 4)), Pal.ASH_LIGHT)
-	for y: int in SEP_Y:
-		_separator(float(y))
-
-
-## Separator: linia panel 2 px od x 24 do 348 z rombem w środku (x 186).
-func _separator(y: float) -> void:
-	var cx := W / 2.0
-	draw_rect(Rect2(24, y, cx - 12 - 24, 2), Pal.PANEL)
-	draw_rect(Rect2(cx + 12, y, W - 24 - cx - 12, 2), Pal.PANEL)
-	for k in 6:  # romb 12×12 schodkami (ink obrys + flesh-dark)
-		var hw := float(k if k < 3 else 5 - k) * 2.0 + 2.0
-		draw_rect(Rect2(cx - hw - 1, y - 5 + k * 2, hw * 2 + 2, 2), Pal.INK)
-		draw_rect(Rect2(cx - hw + 1, y - 5 + k * 2, hw * 2 - 2, 2), Pal.FLESH_DARK)
+## Tło-ściana wg trybu krwi (F4).
+func _apply_blood() -> void:
+	var id := &"cellar_side_wall_v4" if Settings.blood_mode == &"full" else &"cellar_side_wall_v4_reduced"
+	_wall.texture = UiAssets.texture(id)
+	UiAssets.apply_filter(_wall, id)

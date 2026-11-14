@@ -36,7 +36,7 @@ Pakt **najpierw daje, potem zabiera**; koszt zawsze krótki albo jednorazowy (E2
 | 32 | Krwawy Weksel | BLOOD BOND | 5 | Cz, Ca | +120 Krwi od razu | Przez 0:45 wszystkie Maszyny Pokuty stoją (`idle` zablokowane, ofiary nie wchodzą) | `instant blood +120`; `timed 45 s flag penance_locked` | `+120` przy kaflu Krwi; `EffectChip` ramka `alarm` `0:45`, kłódka; Maszyny Pokuty przygaszone z kłódką |
 | 33 | Pożyczka u Demona | DEMON'S LOAN | 5 | Ca | +2:00 piasku teraz | Po 3:00 demon zabiera 2:30 (nie zabija: zostaje 0:05) | `instant sand +120`; `delayed 180 s → instant sand −150 floor 5` | `+2:00` przy klepsydrze; `EffectChip` `alarm` `DEMON'S LOAN −2:30 IN 2:59` (Piwnica v4); licznik stoi w pauzie |
 
-Pożyczka u Demona **zostaje** (D8f) – mieści się w „złe tylko na chwilę”, bo kara jest jednorazowa. Dwie Strony Monety w Próbie z Grzechem (+20 pkt) – klauzula „dokładnie 50%” nadpisuje też tag Grzech; +50% łupu z Grzechu **działa** (to łup, nie szansa).
+Pożyczka u Demona **zostaje** (D8f) – mieści się w „złe tylko na chwilę”, bo kara jest jednorazowa. Dwie Strony Monety – klauzula „dokładnie 50%” nadpisuje wszystkie premie punktowe Próby (tag Grzech usunięty – D218).
 
 ---
 
@@ -61,9 +61,9 @@ Zasady (E6, Z6): ikona z licznikiem pod klepsydrą; **ta sama karta odświeża**
 | # | PL | EN | Rz. | Skąd | Efekt | Czas / N | Stat | Stack z innymi | HUD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 15 | Naoliwione Tryby | OILED GEARS | 2 | Sz | Wszystkie Maszyny 20% szybciej | 0:20 | `machine_cycle_mult` ×0.8 | + Ostrzałka (−25% Wyroki) + Szał (−50% jedna) + drzewko SPEED; `min` 0.25 | `EffectChip` `bone`, oliwiarka, `0:20` |
-| 16 | Pełna Garść | FULL HANDS | 2 | Sz | Następne 5 łupów +25% | 5× `loot_gained` | `blood_mult` i `souls_mult` ×1.25 | + Passa, Haki, Kat, Granat, Grzech | `EffectChip`, dłoń, `5×` |
+| 16 | Pełna Garść | FULL HANDS | 2 | Sz | Następne 5 łupów +25% | 5× `loot_gained` | `blood_mult` i `souls_mult` ×1.25 | + Passa, Haki, Kat, Granat, premia Maszyny | `EffectChip`, dłoń, `5×` |
 | 17 | Łut Szczęścia | STROKE OF LUCK | 3 | Sz, DD | Następna Próba +20 pkt | 1× `trial_resolved` | `trial_survive_add` +20 | + Spowiednik, Kwarc, Łaska Prób, Łaska (Lada); cap 95%. **Zapis „nie łączy się z zakładem” wykreślony** (M3) | `EffectChip`, kość, `1×`; plakietka Próby pokazuje nową szansę |
-| 18 | Rzeźnicki Hak | BUTCHER'S HOOK | 3 | Cz, DD | Następne 5 zabójstw w Wyrokach +50% Krwi | 5× `victim_killed{family=verdict}` | `blood_mult_verdict` ×1.5 | + Passa, Grzech, Haki, Kat | `EffectChip`, hak, `5×` |
+| 18 | Rzeźnicki Hak | BUTCHER'S HOOK | 3 | Cz, DD | Następne 5 zabójstw w Wyrokach +50% Krwi | 5× `victim_killed{family=verdict}` | `blood_mult_verdict` ×1.5 | + Passa, premia Maszyny, Haki, Kat | `EffectChip`, hak, `5×` |
 | 19 | Ostrzałka | WHETSTONE | 3 | Cz | Wyroki 25% szybciej | 0:30 | `machine_cycle_mult_verdict` ×0.75 | jw. SPEED | `EffectChip`, osełka, `0:30` |
 | 20 | Gorąca Passa | HOT STREAK | 4 | Cz | Passa nie wygasa | 0:30 | `streak_frozen` true | Passa rośnie dalej do +100% | `EffectChip`, płomień, `0:30`; pasek Passy przy Krwi świeci `alarm` |
 | – | **Szał** (Lada) | FRENZY | – | 40 Krwi | Wybrana Maszyna 50% szybciej | 0:30 | `machine_cycle_mult` ×0.5 (jedna Maszyna, `target`) | + reszta SPEED | `EffectChip` z miniaturą Maszyny `0:30`; Maszyna ma iskry |
@@ -192,9 +192,9 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 | Stat | Źródła (wszystkie warstwy) | Składanie | Limit |
 | --- | --- | --- | --- |
 | `sand_rate_mult` | Slow Grains ×0.95; Okup (3× −5%) do 15%; Cichy Piasek (−2%/−4%) do własnych 4% (D8c); Hazardzista ×1.05; Pact of Flesh ×1.10; Ciężki Piasek ×1.2; Pęknięta Klepsydra ×1.5; Pośpiech ×2 (0:15); Zatrzymana Klepsydra / Pact of Hours = `stop_sand_timed` (poza statem) | suma odchyleń; zatrzymanie nadrzędne | min 0.5, max 2.0 |
-| `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Grzech +20; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 (`set trial_survive_floor` – górny limit) |
-| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; Grzech +50%; Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25% (`blood_mult_verdict`); Zamknięta Rzeźnia = flaga `verdict_disabled` (0 Krwi i 0 lat z Wyroków, poza statem) | suma odchyleń; flaga nadrzędna | – |
+| `trial_survive_add` | Spowiednik +10 / Kat −10 (jego Maszyna; D16); Kwarc +10; Łaska Prób +5/+10; Hazardzista w Chórze +5; Łaska (Lada) +20 (0:30); Łut Szczęścia +20 (1×); Szczególny −15; Zatwardziałość −20 (3×); Dwie Strony Monety / Ostatnia Próba = `set` (Kajdany „Twarde Serca” −10 usunięte – D31) | suma pkt, potem `set`, potem cap | 0.95; Głusi Grzesznicy max 0.40 (`set trial_survive_floor` – górny limit) |
+| `blood_mult` (+ `_verdict`) | drzewko BLOOD do +43%; Haki +5% ×≤5; Kat +15%; Passa do +100%; Granat +50%; premia Żelaznej Panny +7% (D218, zamiast Grzechu +50%); Pełna Garść +25% (5×); Rzeźnicki Hak +50% (5×); Wyschnięte Żyły −25% (`blood_mult_verdict`); Zamknięta Rzeźnia = flaga `verdict_disabled` (0 Krwi i 0 lat z Wyroków, poza statem) | suma odchyleń; flaga nadrzędna | – |
 | `recruit_cost_mult` | Quick Recruit 0.8; Szczerość 0.8/0.6; Kapłan 0 | suma odchyleń; 0 jako warstwa | min 0 |
 | `helper_slots_start` | 2; Third Hand +1; Dłoń −1; Pact of the Flock (zajmuje 1 od startu); One Stays (zajmuje 1) | suma | 1–4 |
-| `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; Tłum +1 ×4; drzewko RINGS +2 | suma | 2–9 (ściana) |
+| `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; kucie / Tłum w Ladzie +1 ×4 (D220; drzewko RINGS +2 usunięte – tor RARE %) | suma | 2–9 (ściana) |
 | `price_mult_all` (d. `all_prices_mult`) | Lichwa (Kajdany) 1.25; Demon Pamięta 1.25 (1:00); ceny w latach go nie biorą – Krąg VI ma osobny `years_price_mult` 1.25 | suma odchyleń | 0.5–2.0 |

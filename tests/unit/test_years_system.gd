@@ -4,6 +4,8 @@ extends GutTest
 # Scena (−10% Progu, Ostatnie wg top tagu, raz), wygrana po Scenie, Krwawa Godzina (30 s / 180 s), Zlodziej Lat (nie
 # ponizej 0, peak bez zmian), strumienie przepadaja przy smierci, nakladka blokuje inne akcje.
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 
@@ -12,6 +14,7 @@ var ys: YearsSystem
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

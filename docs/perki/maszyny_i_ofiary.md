@@ -42,7 +42,7 @@ Nazwy statów wg `perki/00` §4 (kod M2). Tabela perków w `kamienie_milowe/M3` 
 | Łut Szczęścia / Zatwardziałość | `next_trial_points` (P) | ✓ planned | M8 |
 | Gorąca Passa / Krzepnięcie | `streak_freeze_timed` / `streak_reset` (P) | ✓ planned | M8 |
 | Zacięcie | `machine_stall_timed` (P) | ✓ planned | M8 |
-| Wezwij Ciężkiego / Niewinnego, Przetasuj Kolejkę | `summon_next_victim`, `shuffle_rings` (P) | ✓ planned | M8 |
+| Wezwij Ciężkiego / Niewinnego, Przetasuj Kolejkę | `summon_next_victim`, `shuffle_rings` (P; D220: przetasowanie na pierścieniach – stare ofiary znikają, na każdy pierścień nowa) | ✓ implemented | M8 |
 | Chapel Key, Master's Workshop (flaga) | `flag_set` | Q-029 | M3 (flaga) / M4–M7 (pokoje) |
 
 ## Brak statu (zamówić przy kamieniu właściciela – Q-047)

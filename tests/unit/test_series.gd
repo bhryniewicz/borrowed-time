@@ -25,7 +25,7 @@ func after_each() -> void:
 
 
 func _v(weight: StringName = &"medium") -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(weight, &"greed", &"plain")
+	return Run.victims.make_victim(weight, &"plain")
 
 
 func _wait_ticks() -> int:

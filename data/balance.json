@@ -43,17 +43,20 @@
     "place_walk_s": 1.0,
     "dismantle_refund": 0.5,
     "start_machine": "key_chest",
-    "series_wait_s": 12
+    "series_wait_s": 12,
+    "_note_z25": "Z25 (D226, autor 14.11.2026): kolejna Maszyna tego samego tieru × same_tier_growth^n (n = stojące Maszyny tego tieru; piasek, waluta i Złom – Złom zaokr. do 1) · ROBOCZE: liczone stojące (rozbiórka obniża cenę następnej)",
+    "same_tier_growth": 1.3
   },
   "chute": {
-    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. ROBOCZE: pasek fali stoi, gdy rynna niepusta (wave_timer_stops_when_full; KOLEJKA), gutter_cap 99 (bez limitu w praktyce) · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled) · M7: poziomy Tłumu i Sita w data/chute_upgrades.json (Q-080: interwały ×0,8 z bazy 15 s na 12 s – ROBOCZE); ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). --override=chute_upgrades.<crowd|sieve>.<poziom>.<pole>=… · M10: dragnet_wave_mult 2 – co n-ta fala (stat wave_size_every_nth, DRAGNET 5) ma rozmiar × mnożnik (ROBOCZE, perki/02 §2.3)",
+    "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. D204 (Z07): fale bez kumulacji – nadwyżka bez wolnego pierścienia przepada od razu (licznik −N, zdarzenie wave_lost), pasek fali nie stoi; rynna (gutter_cap, wave_timer_stops_when_full) usunięta · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled) · M7: poziomy Tłumu i Sita w data/chute_upgrades.json (Q-080: interwały ×0,8 z bazy 15 s na 12 s – ROBOCZE); ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). --override=chute_upgrades.<crowd|sieve>.<poziom>.<pole>=… · M10: dragnet_wave_mult 2 – co n-ta fala (stat wave_size_every_nth, DRAGNET 5) ma rozmiar × mnożnik (ROBOCZE, perki/02 §2.3)",
     "start_count": 2,
     "wave_size": 2,
     "wave_interval_s": 12,
     "rings": 4,
-    "gutter_cap": 99,
-    "wave_timer_stops_when_full": true,
     "dragnet_wave_mult": 2,
+    "_note_z25": "Z25 (D226): +1 ofiara w fali co years_wave_every 25 lat (Run.years_peak), max years_wave_max +3 – poza statem wave_size (jak Tłum) · ROBOCZE",
+    "years_wave_every": 25,
+    "years_wave_max": 3,
     "ring_prices": [
       40,
       80,
@@ -104,10 +107,8 @@
     "marked_penance_spare": true
   },
   "resolve": {
-    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 (Grzech +50% / +20 pkt), F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Haki, Kat, Grzech, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
+    "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 Grzech (+50% / +20 pkt) usunięty – Z09 (D206, D218): zamiast niego stała premia Maszyny MachineDef.loot_bonus_pct (Żelazna Panna, Krzesło Igieł 0.07) i trial_base_survive Obroży 43 (było 40 + 20 pkt przy 1/7) – ROBOCZE, F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Haki, Kat, premia Maszyny, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
     "trial_mult": 1.15,
-    "sin_match_loot": 0.5,
-    "sin_match_trial_pts": 20,
     "trial_survive_min": 0.05,
     "trial_survive_cap": 0.95,
     "round_to": 5,
@@ -150,10 +151,10 @@
     "crystal_find_targets": ["quartz", "garnet"]
   },
   "helpers": {
-    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch 2 s / helper_speed_mult, utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem: counter.hire_cost × counter.hire_growth^n (Lada). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), hire_counter_shared true (wspólny licznik najmu obu klas), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
+    "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem: counter.hire_cost × counter.hire_growth^n (Lada). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), hire_counter_shared true (wspólny licznik najmu obu klas), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
     "slots_start": 2,
     "recruit_cost_s": 15,
-    "fetch_s": 2,
+    "fetch_s": 0,
     "upkeep_every_s": 30,
     "executioner_upkeep_blood": 5,
     "confessor_upkeep_sand_s": 3,
@@ -246,11 +247,6 @@
     "discount_min": 25,
     "discount_step_pp": 0.2,
     "discount_sand_s": 15,
-    "tribute_pct": 0.2,
-    "tribute_min": 150,
-    "tribute_step_pp": 0.1,
-    "tribute_max": 5,
-    "tribute_years": 2,
     "frenzy_cost": 120,
     "frenzy_mult": 1.5,
     "frenzy_s": 30,
@@ -445,7 +441,8 @@
   },
   "years": {
     "_note": "M9 · mechaniki/11 · L1–L6, Z7, D24, D25, D54, Q-166 (D83). Lata z czasu: time_rates [[od_s, lat/min]] wg czasu życia bez pauz (1 / 1,5 / 2 – L2), × stat years_time_mult; stoją w pauzie i przy Zatrzymanej Klepsydrze (D54, Hourglass.years_flowing). Progi, Scena, liczba kart – data/circles.json (Krąg). Oferta Kajdan: style_tags ≥ style_min_share (10% – L4) najwyżej 2 karty, general_tags 1 karta; brak kart w tagu → pula ogólna (Q-166 p. 6). final_default – Ostatnie Kajdany bez tagu (Pęknięta Klepsydra). Krwawa Godzina (Z7): Passa na max nieprzerwanie blood_hour_hold_s → +blood_hour_years, raz na blood_hour_cooldown_s. Kaplica: +chapel_years_each za część (Q-166 p. 2 · ROBOCZE, kamień §2). Lata z Naznaczonych – victims.marked_* (P-045, sweep Analityka). source_cap_pct – próg alarmu L2 (żadne źródło poza czasem > 10% Progu naraz) – tylko pole years_changed.over_cap (metryka), bez obcinania. Wszystko ROBOCZE.",
-    "time_rates": [[0, 1.0], [600, 1.5], [1200, 2.0]],
+    "_note_d227": "D227 (autor 14.11.2026): Lata z samego upływu czasu znikają – time_rates [[0, 0]] (mechanizm zostaje jako dźwignia; dawniej [[0, 1.0], [600, 1.5], [1200, 2.0]] lat/min); w zamian +2 lata za spłaconą Daninę (tribute.paid_years)",
+    "time_rates": [[0, 0.0]],
     "style_tags": ["kill", "spare", "gamble", "automation"],
     "general_tags": ["time", "economy"],
     "style_min_share": 0.1,
@@ -534,7 +531,9 @@
   },
   "scar_tree": {
     "_note": "M3 · B3 (cena +1 za wyryty perk, reset darmowy z pełnym zwrotem), L5 (od Kręgu V jeden aktywny Pakt – Meta.active_pact, ekran ScreenPactChoice M11, D13–D13c). pact_order – kolejność kart na ScreenPactChoice (mechaniki/16 §2.2); pact_choice_min_carved 2 – ekran wyboru dopiero od 2 wyrytych, przy 1 Pakt działa sam (D13c). ROBOCZE: price_step_per_perk 1",
+    "_note_z25": "Z25 (D226, autor 14.11.2026): cena perka = round((base_cost + n × price_step_per_perk) × price_growth^n), n = wyryte perki; price_growth 1.03 (całe drzewo ≈ 2 725 Blizn, ok. 30 dobrych żyć – D6 przestaje obowiązywać) · ROBOCZE do M13",
     "price_step_per_perk": 1,
+    "price_growth": 1.03,
     "one_active_pact_from_circle": 5,
     "pact_order": ["pact_of_hours", "pact_of_flesh", "pact_of_the_flock"],
     "pact_choice_min_carved": 2
@@ -584,7 +583,8 @@
   },
   "tutorial": {
     "_note": "M1 · mechaniki/14 §10 · ROBOCZE (M1 §6). Opóźnienia kwestii per flaga: data/tutorial.json → delay_s · M12 (mechaniki/14 §10.2): kolejka z priorytetem – queue_max 3 oczekujące (nadmiar: najsłabsza przepada bez flagi, kamień M12 §14), queue_ttl_s 30 (mechaniki/14 §2.1), default_priority 10, immediate_priority 20 (alarm, śmierć, Niepokój – od razu do kolejki demona), hint_pulse_s 10 (podświetlenie hint_target, mechaniki/14 §1), blip_chars_per_s 33 (pisanie dymka – tylko UI, kamień M12 §6) · ROBOCZE",
-    "speech_ttl_s": 5,
+    "_note_z11": "Z11 (D212): speech_ttl_s 4 (było 5) = czas dymka samouczka PO dopisaniu tekstu; DemonSystem dodaje czas pisania (tekst EN / ui.demon_type_cps) · ROBOCZE",
+    "speech_ttl_s": 4,
     "queue_max": 3,
     "queue_ttl_s": 30,
     "default_priority": 10,
@@ -608,9 +608,33 @@
     "alarm_tick_s": 0.5,
     "pitch_var": 0.05
   },
+  "tribute": {
+    "_note": "Z24 Danina (D214, D225, D227, D228 – liczby zatwierdzone przez autora 14.11.2026, robocze do M13): co every_s 90 s, −every_step_s 5 s co every_step_years 10 lat, min every_min_s 60; zapowiedź announce_s 10 s przed żądaniem, decide_s 15 s na decyzję, gra nie stoi (zegar Daniny = zegar piasku, stoi w pauzie); kwota = income_s 30 s dochodu (Krew + Dusze / souls_ratio 0,6; średnia z income_window_s 60 s, na starcie z czasu, który minął), bez wzrostu za kolejną, min_blood 25 / min_souls 15; Dusze = souls_ratio × Krew; spłata +paid_years 2 lata, mood_paid +1; brak spłaty −miss_sand_s[seria−1] piasku (20, druga i kolejne z rzędu 40), mood_missed −1. ROBOCZE (Mechanik, nie z decyzji): miss_floor_s 5 – kara nie zbija piasku poniżej 0:05 (jak curse_floor_s, D83); nastrój demona = licznik mood (statu nastroju w grze nie ma); enabled – wyłącznik do testów i sweepów",
+    "enabled": true,
+    "every_s": 90,
+    "every_step_s": 5,
+    "every_step_years": 10,
+    "every_min_s": 60,
+    "announce_s": 10,
+    "decide_s": 15,
+    "income_s": 30,
+    "income_window_s": 60,
+    "souls_ratio": 0.6,
+    "min_blood": 25,
+    "min_souls": 15,
+    "paid_years": 2,
+    "miss_sand_s": [20, 40],
+    "miss_floor_s": 5,
+    "mood_paid": 1,
+    "mood_missed": -1
+  },
   "demon": {
-    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: speech_ttl_s 5 (dialog 4–6 s), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE · v3 (autor 09.11.2026): faza demona (wygląd The Veiled One 1–3) = phase_by_stage[etap Niepokoju 0–4] (spokój i etap 1 → 1, etapy 2–3 → 2, etap 4 → 3); Próg osiągnięty (Scena należna/trwa/za nami, wygrana) → phase_threshold 3 – snapshot demon_phase, run.demon.phase (tylko odczyt).",
-    "speech_ttl_s": 5,
+    "_note": "M1 · mechaniki/13 §2.4 (W2) · ROBOCZE: (Z11: speech_ttl_s → ui.demon_hold_s + pisanie), offer_priority true (W2 – decyzja) · M8: komentarze do runu (kamień §7 p. 9): sprawdzane co comment_check_s czasu życia, szansa comment_chance (strumień flavor), najwyżej co comment_every_s, nigdy przy ofercie/dymku; klucze DEMON_RUN_<BLOODY|SOULFUL|EVEN>_<1..comment_lines> wg RunProfile.scales_state() · ROBOCZE · v3 (autor 09.11.2026): faza demona (wygląd The Veiled One 1–3) = phase_by_stage[etap Niepokoju 0–4] (spokój i etap 1 → 1, etapy 2–3 → 2, etap 4 → 3); Próg osiągnięty (Scena należna/trwa/za nami, wygrana) → phase_threshold 3 – snapshot demon_phase, run.demon.phase (tylko odczyt).",
+    "_note_z11": "Z11 (D212, Q-260): demon mówi przy zdarzeniach (KIND event, cause: zone – nowa strefa Wagi, rare – rzadka ofiara, last_minute – piasek spada poniżej last_minute_s, fate_card – karta Losu zadziałała); każda przyczyna najwyżej co event_cooldown_s; poza nimi kwestie rodzajów gap_kinds najwyżej raz na speech_gap_s (czekają w kolejce; samouczek i oferty poza limitem – dźwignia: dopisać \"tutorial\" do gap_kinds). Czas dymka = pisanie (tekst EN / ui.demon_type_cps) + ui.demon_hold_s; speech_ttl_s usunięte · ROBOCZE",
+    "speech_gap_s": 45,
+    "gap_kinds": ["dialog", "comment"],
+    "event_cooldown_s": 20,
+    "last_minute_s": 60,
     "offer_priority": true,
     "comment_every_s": 180,
     "comment_check_s": 30,
@@ -638,7 +662,12 @@
       "victim_died": {"shake_px": 1, "hit_stop": true},
       "machine_backfired": {"shake_px": 2, "hit_stop": true},
       "card_revealed": {"shake_px": 1, "hit_stop": false, "min_rarity": 6}
-    }
+    },
+    "_note_z11": "Z11 (D212, Q-260): demon_type_cps 35 (tekst dymka litera po literze 30–40 zn./s; klik kończy), demon_hold_s 4 (dymek znika 4 s po dopisaniu) – WYJĄTEK od zasady sekcji: te dwie liczby czyta też DemonSystem (czas dymka = pisanie tekstu EN + hold), żeby kolejka demona i UI miały ten sam czas · ROBOCZE",
+    "demon_type_cps": 35,
+    "demon_hold_s": 4,
+    "_note_z04": "Z04 (D209, Q-270): perk_hold_s 0.6 – przytrzymanie kupuje perk w Drzewie Blizn (krótki klik nic nie kupuje); czyta scripts/ui/scar_tree_screen.gd, logika nie · ROBOCZE",
+    "perk_hold_s": 0.6
   },
   "debug": {
     "_note": "Akcje debug_* (F1/F2, F7 +50 Blizn; M9: F10 +25 lat – debug_add_years, Shift+F10 Krąg – debug_set_circle). Nie balans – tylko narzędzie.",
@@ -653,7 +682,7 @@
     "max_level": 20
   },
   "profile": {
-    "_note": "M2 · K3, W3 (Waga tylko widok: krwawy ≥65% Krwi, duszny ≥65% Dusz) · M9 (mechaniki/11 §2.5, kamień §5, Q-166 p. 10): profil runu = suma wag zdarzeń per tag (6 tagów; udział = waga tagu / suma wszystkich). weights: klucz zdarzenia → {tag, w}; kill_victim (Wyrok + Próba-śmierć), spare_victim (Pokuta + Próba-przeżycie), trial (każda Próba), helper_placed (ofiara położona przez pomocnika), hire (najem z Lady), black_envelope / envelope (inne Koperty), fine_print_signed, discount (Upust), ransom (Okup), tribute (Danina → kill – ROBOCZE kamień §7.6), schematic, machine (zakup, nie darmowa), hook. ROBOCZE",
+    "_note": "M2 · K3, W3 (Waga tylko widok: krwawy ≥65% Krwi, duszny ≥65% Dusz) · M9 (mechaniki/11 §2.5, kamień §5, Q-166 p. 10): profil runu = suma wag zdarzeń per tag (6 tagów; udział = waga tagu / suma wszystkich). weights: klucz zdarzenia → {tag, w}; kill_victim (Wyrok + Próba-śmierć), spare_victim (Pokuta + Próba-przeżycie), trial (każda Próba), helper_placed (ofiara położona przez pomocnika), hire (najem z Lady), black_envelope / envelope (inne Koperty), fine_print_signed, discount (Upust), ransom (Okup), schematic, machine (zakup, nie darmowa), hook. ROBOCZE",
     "scales_threshold": 0.65,
     "weights": {
       "kill_victim": {"tag": "kill", "w": 1},
@@ -666,7 +695,6 @@
       "fine_print_signed": {"tag": "gamble", "w": 1},
       "discount": {"tag": "time", "w": 1},
       "ransom": {"tag": "time", "w": 1},
-      "tribute": {"tag": "kill", "w": 1},
       "schematic": {"tag": "economy", "w": 1},
       "machine": {"tag": "economy", "w": 1},
       "hook": {"tag": "economy", "w": 1}

@@ -189,7 +189,7 @@
       "status": "implemented",
       "owner": "chute",
       "milestone": "M8",
-      "note": "M8 · Wezwij Ciężkiego (heavy, wycena ×1.5) / Niewinnego (innocent): kolejka przyzwań FIFO w ChuteSystem – następna ofiara z Zsypu ma ten Ciężar (grzech i wygląd losowane, strumień victims), victim_summoned; ofiara ma summoned: true (plakietka alarm) · test_cards_effects.gd"
+      "note": "M8 · Wezwij Ciężkiego (heavy, wycena ×1.5) / Niewinnego (innocent): kolejka przyzwań FIFO w ChuteSystem – następna ofiara z Zsypu ma ten Ciężar (wygląd losowany, strumień victims; grzechy usunięte – Z09/D218), victim_summoned; ofiara ma summoned: true (plakietka alarm) · test_cards_effects.gd"
     },
     {
       "id": "shuffle_rings",
@@ -198,7 +198,7 @@
       "status": "implemented",
       "owner": "chute",
       "milestone": "M8",
-      "note": "M8 · Przetasuj Kolejkę: ofiary z pierścieni wracają na KONIEC rynny (kamień §11.1 ROBOCZE), od razu spada nowa fala w liczbie pierścieni i wchodzi na pierścienie pierwsza → rings_shuffled · test_cards_effects.gd"
+      "note": "M8 · Przetasuj Kolejkę: ofiary z pierścieni wracają do Zsypu, od razu spada nowa fala w liczbie pierścieni → rings_shuffled · D204 (Z07): rynny nie ma – zwrócone ofiary znikają (wcześniej: koniec rynny, kamień §11.1); D220 (Q49 odpowiedziane): karta przetasowuje pierścienie – obecny efekt zgodny · test_cards_effects.gd"
     },
     {
       "id": "add_blood",
@@ -422,6 +422,17 @@
       "owner": "counter",
       "milestone": "M4",
       "note": "Okup: +1 stopień spowolnienia piasku (counter.ransom_step × souls_to_sand_mult na stopień, łącznie ≤ stat ransom_cap; Hourglass.push_rate_mult(&\"ransom\")). Cichy Piasek osobno (quiet_sand_pct, D8c). Test: test_counter_system.gd"
+    },
+    {
+      "id": "chute_upgrade",
+      "kind": "instant",
+      "params": [
+        "path"
+      ],
+      "status": "implemented",
+      "owner": "chute",
+      "milestone": "Z08",
+      "note": "Z08 (D207, D220): pozycje Lady crowd (kucie pierścienia = poziom Tłumu) i sieve – ChuteSystem.apply_level(path) bez zapłaty (CounterSystem płaci; cena price.mode chute_level = koszt następnego poziomu z data/chute_upgrades.json, max = limit); nowy pierścień → ring_forged {index, rings, source}; chute_upgraded. false = max. Test: test_chute_upgrades.gd"
     },
     {
       "id": "counter_item_unlock",

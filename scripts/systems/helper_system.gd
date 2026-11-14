@@ -4,10 +4,12 @@
 # Miejsca: stat helper_slots_start (Third Hand +1, Dlon −1 – mniej miejsc niz pomocnikow blokuje tylko nowych).
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
-# Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni:
-# nie rzadka, Ciezar z HelperDef.weights, nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina;
-# kolejnosc: dopasowany grzech → wycena w walucie Maszyny → najstarsza (arrived_tick). Brak → waiting (no_match).
-# Jest → fetching helpers.fetch_s / stat helper_speed_mult (ofiara zostaje przy pierscieniu – gracz ma
+# Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
+# Z03): DOWOLNA zwykla – nie rzadka, nie zarezerwowana przez innego pomocnika, waluta zgodna z rodzina (bez wyboru
+# „najlepszej”: najstarsza – arrived_tick, potem nizszy pierscien). Brak → waiting (no_match).
+# helpers.fetch_s = 0 (D224, Q50 – pomocnik stoi przy Maszynie): ofiara wchodzi w tym samym ticku, w ktorym
+# Maszyna zaczela przyjmowac (helper_fetching {fetch_s: 0} + victim_placed) – bez przestoju. fetch_s > 0
+# (--override): fetching fetch_s / stat helper_speed_mult (ofiara zostaje przy pierscieniu – gracz ma
 # pierwszenstwo), potem MachineSystem.place_from_ring(.., &"helper") – TA SAMA sciezka co gracz.
 # Utrzymanie co upkeep_every_s czasu zycia od pojawienia sie (stoi w pauzie): Kat Krew (brak → UNPAID do
 # nastepnego udanego pobrania; praca i premie stoja – helpers.unpaid_blocks_work), Spowiednik piasek (zawsze).
@@ -358,24 +360,31 @@ func _work(h: HelperInst) -> void:
 	if v == null:
 		_set_state(h, WAITING, REASON_NO_MATCH)
 		return
-	var def := def_of(h.def_id)
 	h.fetch_victim = v.id
-	h.fetch_total_ticks = maxi(1, DB.balance.s_to_ticks(def.num(&"fetch_s") / maxf(0.01, speed_mult(h.def_id))))
+	h.fetch_total_ticks = fetch_ticks(h.def_id)
 	h.fetch_left_ticks = h.fetch_total_ticks
-	_set_state(h, FETCHING, &"")
 	EventBus.emit(&"helper_fetching", {
 		"helper": h.id, "class": String(h.def_id), "machine": m.id, "victim": v.id, "ring": Run.chute.ring_of(v.id),
 		"fetch_s": DB.balance.ticks_to_s(h.fetch_total_ticks),
 	})
+	if h.fetch_total_ticks <= 0:
+		# D205 / D224: pomocnik stoi przy Maszynie – ofiara wchodzi od razu, Maszyna rusza w tym ticku.
+		_arrive(h, m)
+		return
+	_set_state(h, FETCHING, &"")
 
 
-## Tempo przyprowadzenia: helper_speed_mult × helper_speed_mult_<klasa> (M9: Gluchy Kat / Slepy Spowiednik ×0.7).
-func speed_mult(cls: StringName) -> float:
-	var v := effects.stat(&"helper_speed_mult")
-	var per := StringName("helper_speed_mult_%s" % cls)
-	if effects.has_stat(per):
-		v *= effects.stat(per)
-	return v
+## Czas przyprowadzenia w tickach: helpers.fetch_s / helper_speed_mult (0 = od razu – D205, D224).
+func fetch_ticks(cls: StringName) -> int:
+	var def := def_of(cls)
+	var s := def.num(&"fetch_s") / maxf(0.01, speed_mult(cls)) if def != null else 0.0
+	return maxi(0, DB.balance.s_to_ticks(s)) if s > 0.0 else 0
+
+
+## Tempo przyprowadzenia (tylko przy fetch_s > 0 z --override): stat helper_speed_mult – dzwignia techniczna,
+## zawartosc jej nie uzywa (D224: szybkosc pomocnika = helper_machine_speed_mult, MachineSystem.speed).
+func speed_mult(_cls: StringName) -> float:
+	return effects.stat(&"helper_speed_mult")
 
 
 ## Maszyna przyjmuje ofiare: idle albo occupied z wolnym miejscem Serii.
@@ -383,36 +392,24 @@ static func accepts(m: MachineSystem.MachineInst) -> bool:
 	return (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED) and m.victims.size() < m.series_size
 
 
-## Wybor ofiary (mechaniki/07 §2.4): pasujaca, nie rzadka, nie zarezerwowana, waluta zgodna z rodzina; grzech →
-## wycena w walucie Maszyny → najstarsza. null = brak.
+## Wybor ofiary (mechaniki/07 §2.4, D205): dowolna zwykla – nie rzadka, nie zarezerwowana przez innego pomocnika,
+## waluta zgodna z rodzina Maszyny (Wyrok nie bierze ofiar tylko-Dusze, Pokuta tylko-Krew). Bez wyboru najlepszej:
+## najstarsza (arrived_tick), przy remisie nizszy pierscien. null = brak.
 func pick_victim(h: HelperInst, m: MachineSystem.MachineInst) -> VictimSystem.VictimInst:
-	var def := def_of(h.def_id)
-	var mdef := DB.machine(m.def_id) as MachineDef
 	var reserved := {}
 	for o in list:
 		if o != h and o.state == FETCHING:
 			reserved[o.fetch_victim] = true
 	var best: VictimSystem.VictimInst = null
-	var best_key: Array = []
 	for x: Variant in Run.chute.waiting():
 		var v := x as VictimSystem.VictimInst
-		if v.is_rare or not def.weights.has(v.weight_id) or reserved.has(v.id):
+		if v.is_rare or reserved.has(v.id):
 			continue
 		if (m.family == &"verdict" and v.only == &"souls") or (m.family == &"penance" and v.only == &"blood"):
 			continue
-		var value := v.blood if m.family == &"verdict" else (v.souls if m.family == &"penance" else v.blood + v.souls)
-		var key := [1 if ResolveSystem.sin_match(mdef, v) else 0, value, -v.arrived_tick]
-		if best == null or _better(key, best_key):
+		if best == null or v.arrived_tick < best.arrived_tick:
 			best = v
-			best_key = key
 	return best
-
-
-static func _better(a: Array, b: Array) -> bool:
-	for i in a.size():
-		if a[i] != b[i]:
-			return a[i] > b[i]
-	return false
 
 
 ## Koniec drogi: ofiara nadal przy pierscieniu i Maszyna przyjmuje → ta sama sciezka co gracz (by: helper).
@@ -541,7 +538,6 @@ func helper_json(h: HelperInst) -> Dictionary:
 		"trial_pts": def.trial_pts(), "blood_bonus_pct": maxf(0.0, def.num(&"loot_mult_blood", 1.0) - 1.0),
 		"trophy_pts": def.num(&"trophy_pts"), "families": def.families.map(func(f: StringName) -> String:
 			return String(f)),
-		"weights": def.weights.map(func(w: StringName) -> String: return String(w)),
 		"name_key": def.name_key, "icon_id": String(def.icon_id), "art_id": String(def.art_id),
 	}
 

@@ -38,6 +38,7 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(func(p: Dictionary) -> void:
 		if str(p.get("key", "")) == "blood_mode":
 			_show_art())
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _notification(what: int) -> void:

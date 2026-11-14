@@ -4,6 +4,8 @@
 
 > **M10 (07.11.2026, Projektant perków):** źródłem generatora `tools/data/gen_upgrade_nodes.py` jest **tabela węzłów §4.3 (format A, jeden wiersz na węzeł)** – ma pierwszeństwo przed tabelami torów §2.2–§2.3 (format B, zostają jako opis). Węzeł D145 (§2.5, po P-068 A / P-069 A – D83): `hook_rc_3` RANSOM CHAIN niesie **oba limity** – Okup +25% (−15% → −40%) i `extra` limit piasku za zabójstwa +15 s/min (15 → 30); dawny `spring_kc_6` BUTCHER'S TALLY wrócił do toru BUILD jako `spring_bc_6` LEVER VII (−5 s). Zestawienie liczb dla autora – §2.6. Wszystkie liczby ROBOCZE (kalibracja Analityka po M10, D149).
 
+> **Przegląd 13.11 (14.11.2026, Projektant perków, D207/D220, Z08):** Maszyny nie dodają pierścieni – kucie pierścieni, Tłum i Sito tylko w Ladzie Demona. Tor HOOK / 0 (dawniej RINGS, `rings_start` +1 na k = 0 i k = 2) dostaje **inny efekt o podobnej wartości: RARE %** (`rare_pct_add` +2 / +3 pkt – więcej rzadkich Potępionych: Szczególnych i Niewinnych, obie waluty; nazwy GOLD CHAIN I / II, kod `rr`, ikona `chain` bez zmiany, id `hook_rg_0` / `hook_rg_2` bez zmiany). Wartość: +2 pierścienie (4 → 6) ≈ +15–20% podaży przy pełnych pierścieniach, +5 pkt rzadkich (5% → 10%) ≈ +15–20% średniej wyceny fali (rzadki ≈ 4–5× zwykłego) – ROBOCZE, symulacja czeka (D217). Wycena (`valuation_mult`) odrzucona: +5% znika w zaokrągleniu do 5 przy zwykłych ofiarach (P-027). `hook_rc_3` RANSOM CHAIN **nie dodaje pierścienia** (limity Okupu i zabójstw) – bez zmian. Grzechy (D206/D218): żaden węzeł nie używał `sin_match_bonus_pct` – bez zmian.
+
 > **P-067 → M13 (opcja B: premie oddające czas).** Ujemny EV drzewka za piasek (68 z 70 węzłów skraca życie – Analityk, Q-192) zostaje w M10 bez zmian; w M13 rozważamy premie, które oddają czas (decyzja autora, D83).
 
 ---
@@ -52,13 +54,13 @@ Premie rosną **tylko z odległością od napędu** (k), nigdy z czasem życia (
 
 | Kod | Nazwa EN | Opis | Jedn. | Ikona | Gałąź / tor | Wartości k = 0 … | Stat (rejestr `00_…` §4) | Skąd |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `hs` | HELPER SPEED | pomocnicy przyprowadzają ofiary szybciej | +% | bellows | DRIVE / 0 | +3, +3, +4, +4, +5, +5, +6 | `helper_speed_mult` | zamiast COOLDOWN (baza 1 s – nieodczuwalne) |
+| `hs` | HELPER SPEED | Maszyna obsługiwana przez pomocnika pracuje szybciej (D224, 14.11; do 14.11: pomocnicy przyprowadzają ofiary szybciej) | +% | bellows | DRIVE / 0 | +3, +3, +4, +4, +5, +5, +6 | `helper_machine_speed_mult` (do 14.11: `helper_speed_mult`) | zamiast COOLDOWN (baza 1 s – nieodczuwalne); D224: `fetch_s` 0, te same % jako tempo Maszyny z pomocnikiem `# ROBOCZE` |
 | `sp` | SPEED | czas pracy Maszyny | −% | oilcan | DRIVE / 1 | −2, −2, −3, −3, −4, −4, −5 | `machine_cycle_mult` | v2 |
 | `dc` | DOUBLE | szansa, że cykl liczy się podwójnie | +pkt | crank | DRIVE / 2 | +1, +1, +1, +2, +2, +2, +3 | `double_cycle_chance_pct` (jedna ofiara, łup ×2) | v2 |
 | `bc` | BUILD | piasek za budowę Maszyny | −s | lever | SPRING / 0 | −2, −2, −3, −3, −4, −4, −5 | `build_cost_sand_add_s` | v2 (k = 6 od P-068 A znów BUILD −5 s) |
 | `bl` | BLOOD | Krew za zabójstwo | +% | keenedge | SPRING / 1 | +2, +3, +3, +4, +4, +5, +6 | `blood_mult` | v2 |
 | `tt` | TRIAL TIME | czas pracy tylko Prób | −% | weight | SPRING / 2 | −2, −2, −3, −3, −4, −4, −5 | `machine_cycle_mult_trial` | zamiast STRUGGLE (dublował SPEED) |
-| `rg` | RINGS | pierścienie w ścianie | +szt. | chain | HOOK / 0 | +1, 0, +1 (węzeł „0” k = 1 = HELPER SPEED +3 `# ROBOCZE`; k = 3: RANSOM CHAIN, §2.5) | `rings_start` | zamiast QUEUE; k = 3 → D145 |
+| `rr` | RARE % (do 14.11: `rg` RINGS) | szansa, że Potępiony spadnie jako rzadki (Szczególny / Niewinny) | +pkt | chain | HOOK / 0 | +2, 0, +3 (węzeł „0” k = 1 = HELPER SPEED +3 `# ROBOCZE`; k = 3: RANSOM CHAIN, §2.5) | `rare_pct_add` | zamiast QUEUE → RINGS (`rings_start` +1, +1) → **D220 (14.11): Maszyny nie dodają pierścieni**, pierścienie kuje się tylko w Ladzie; id węzłów `hook_rg_0/2` bez zmiany; k = 3 → D145 |
 | `wv` | WAVES | odstęp fal krótszy | −% | lurelamp | HOOK / 1 | −3, −4, −5, −6 | `wave_interval_mult` | zamiast QUEUE SPD |
 | `so` | SOULS | Dusze za ofiarę | +% | aureola-moneta | HOOK / 2 | +2, +3, +4, +5 | `souls_mult` | v2 |
 | `tr` | TROPHY % | szansa na Trofeum | +pkt | meathook | FLOOR / 0 | +2, +2, +3, +3 | `trophy_chance_add` | zamiast STAINS |
@@ -120,7 +122,7 @@ Suma toru = wszystkie węzły toru razem (odchylenia mnożników dodawane, wzór
 
 | Gałąź | Tor | Wartości k = 0 → końca | Suma na koniec toru | Cena toru |
 | --- | --- | --- | --- | --- |
-| DRIVE | 0 HELPER SPEED | +3, +3, +4, +4, +5, +5, +6 % | **+30%** szybciej pomocnicy | 430 s |
+| DRIVE | 0 HELPER SPEED | +3, +3, +4, +4, +5, +5, +6 % | **+30%** tempa Maszyn z pomocnikiem (D224) | 430 s |
 | DRIVE | 1 SPEED (FLYWHEEL k = 3) | −2, −2, −3, **−8**, −4, −4, −5 % | **−28%** czasu cyklu | 510 s |
 | DRIVE | 2 DOUBLE | +1, +1, +1, +2, +2, +2, +3 pkt | **+12 pkt** szansy ×2 | 430 s |
 | DRIVE | KEYSTONE IRON HEART | SPEED −15% | tor SPEED razem **−43%** (cykl ×0,57, min 0,25) | 300 s |
@@ -128,7 +130,7 @@ Suma toru = wszystkie węzły toru razem (odchylenia mnożników dodawane, wzór
 | SPRING | 1 BLOOD (COIL k = 3) | +2, +3, +3, **+10**, +4, +5, +6 % | **+33%** Krwi | 510 s |
 | SPRING | 2 TRIAL TIME | −2, −2, −3, −3, −4, −4, −5 % | **−23%** czasu Prób | 430 s |
 | SPRING | KEYSTONE IRON JAWS | BLOOD +20% | tor BLOOD razem **+53%** | 300 s |
-| HOOK | 0 RINGS → RANSOM (k = 3) | +1 pierścień, HELPER SPEED +3%, +1 pierścień, **RANSOM CAP +25% · KILL CAP +15 s/min** | **+2 pierścienie** (4 → 6), +3% pomocnicy, limit Okupu **40%**, limit zabójstw **30 s/min** | 90 s |
+| HOOK | 0 RARE % → RANSOM (k = 3) | +2 pkt rzadkich, HELPER SPEED +3%, +3 pkt rzadkich, **RANSOM CAP +25% · KILL CAP +15 s/min** | **+5 pkt rzadkich** (5% → 10%; D220 – było +2 pierścienie), +3% tempa Maszyn z pomocnikiem, limit Okupu **40%**, limit zabójstw **30 s/min** | 90 s |
 | HOOK | 1 WAVES | −3, −4, −5, −6 % | **−18%** odstępu fal | 90 s |
 | HOOK | 2 SOULS | +2, +3, +4, +5 % | **+14%** Dusz | 90 s |
 | HOOK | KEYSTONE DRAGNET | co 5. fala ×2 | – | 300 s |
@@ -137,7 +139,7 @@ Suma toru = wszystkie węzły toru razem (odchylenia mnożników dodawane, wzór
 | FLOOR | 2 ALEMBIC TIME | −5, −5, −10, −10 % | **−30%** czasu kotła | 90 s |
 | FLOOR | KEYSTONE CRUCIBLE | CRYSTAL FIND +1 stopień | – | 300 s |
 
-Razem: DRIVE 1670 s, SPRING 1670 s, HOOK 570 s, FLOOR 570 s – **4480 s (ok. 75 min piasku)**. Sumy mieszczą się w zakresach rejestru (`helper_speed_mult` ≤ 1,5 razem z HOOK +3% = 1,33; `double_cycle_chance_pct` ≤ 0,15; `build_cost_sand_add_s` ≥ −30; `machine_cycle_mult_trial` ≥ 0,5; `wave_interval_mult` ≥ 0,5; `alembic_time_mult` ≥ 0,5; `rings_start` ≤ 8; `blood_mult`/`souls_mult` ≤ 2,0; TROPHY/SURVIVOR ≤ 30 pkt).
+Razem: DRIVE 1670 s, SPRING 1670 s, HOOK 570 s, FLOOR 570 s – **4480 s (ok. 75 min piasku)**. Sumy mieszczą się w zakresach rejestru (`helper_machine_speed_mult` ≤ 2,0 razem z HOOK +3% i Steady Hand +10% = 1,43; `double_cycle_chance_pct` ≤ 0,15; `build_cost_sand_add_s` ≥ −30; `machine_cycle_mult_trial` ≥ 0,5; `wave_interval_mult` ≥ 0,5; `alembic_time_mult` ≥ 0,5; `rare_pct_add` ≤ 15 (+5 z drzewka, Sito liczy się osobno); `blood_mult`/`souls_mult` ≤ 2,0; TROPHY/SURVIVOR ≤ 30 pkt).
 
 ---
 
@@ -194,13 +196,13 @@ Kolumny wg docstringu `tools/data/gen_upgrade_nodes.py`. `cost` puste = wzór z 
 
 | id | branch | lane | ring | kind | rank | code | stat | value | unit | cost | icon | extra | status | name_en | name_pl | note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drive_hs_0 | drive | 0 | 0 | normal | 1 | hs | `helper_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS I | MIECH I | ROBOCZE |
-| drive_hs_1 | drive | 0 | 1 | normal | 1 | hs | `helper_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS II | MIECH II | ROBOCZE |
-| drive_hs_2 | drive | 0 | 2 | normal | 2 | hs | `helper_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS III | MIECH III | ROBOCZE |
-| drive_hs_3 | drive | 0 | 3 | normal | 2 | hs | `helper_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS IV | MIECH IV | ROBOCZE |
-| drive_hs_4 | drive | 0 | 4 | normal | 3 | hs | `helper_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS V | MIECH V | ROBOCZE |
-| drive_hs_5 | drive | 0 | 5 | normal | 3 | hs | `helper_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS VI | MIECH VI | ROBOCZE |
-| drive_hs_6 | drive | 0 | 6 | normal | 4 | hs | `helper_speed_mult` | 6 | % |  | bellows |  | ready | BELLOWS VII | MIECH VII | ROBOCZE |
+| drive_hs_0 | drive | 0 | 0 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS I | MIECH I | ROBOCZE |
+| drive_hs_1 | drive | 0 | 1 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS II | MIECH II | ROBOCZE |
+| drive_hs_2 | drive | 0 | 2 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS III | MIECH III | ROBOCZE |
+| drive_hs_3 | drive | 0 | 3 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS IV | MIECH IV | ROBOCZE |
+| drive_hs_4 | drive | 0 | 4 | normal | 3 | hs | `helper_machine_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS V | MIECH V | ROBOCZE |
+| drive_hs_5 | drive | 0 | 5 | normal | 3 | hs | `helper_machine_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS VI | MIECH VI | ROBOCZE |
+| drive_hs_6 | drive | 0 | 6 | normal | 4 | hs | `helper_machine_speed_mult` | 6 | % |  | bellows |  | ready | BELLOWS VII | MIECH VII | ROBOCZE |
 | drive_sp_0 | drive | 1 | 0 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  | ready | OIL CAN I | OLIWIARKA I | ROBOCZE |
 | drive_sp_1 | drive | 1 | 1 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  | ready | OIL CAN II | OLIWIARKA II | ROBOCZE |
 | drive_sp_2 | drive | 1 | 2 | normal | 2 | sp | `machine_cycle_mult` | -3 | % |  | oilcan |  | ready | OIL CAN III | OLIWIARKA III | ROBOCZE |
@@ -238,9 +240,9 @@ Kolumny wg docstringu `tools/data/gen_upgrade_nodes.py`. `cost` puste = wzór z 
 | spring_tt_5 | spring | 2 | 5 | normal | 3 | tt | `machine_cycle_mult_trial` | -4 | % |  | weight |  | ready | WEIGHT VI | ODWAŻNIK VI | ROBOCZE |
 | spring_tt_6 | spring | 2 | 6 | normal | 4 | tt | `machine_cycle_mult_trial` | -5 | % |  | weight |  | ready | WEIGHT VII | ODWAŻNIK VII | ROBOCZE |
 | spring_keystone | spring | -1 | 7 | keystone | 5 | bl | `blood_mult` | 20 | % |  | iron_jaws |  | ready | IRON JAWS | ŻELAZNE SZCZĘKI | ROBOCZE |
-| hook_rg_0 | hook | 0 | 0 | normal | 1 | rg | `rings_start` | 1 | count |  | chain |  | ready | CHAIN I | ŁAŃCUCH I | ROBOCZE |
-| hook_rg_1 | hook | 0 | 1 | normal | 2 | hs | `helper_speed_mult` | 3 | % |  | bellows |  | ready | SMALL BELLOWS | MAŁY MIECH | węzeł „0” toru RINGS = HELPER SPEED (ROBOCZE, perki/02 §5.1) |
-| hook_rg_2 | hook | 0 | 2 | normal | 3 | rg | `rings_start` | 1 | count |  | chain |  | ready | CHAIN II | ŁAŃCUCH II | ROBOCZE |
+| hook_rg_0 | hook | 0 | 0 | normal | 1 | rr | `rare_pct_add` | 2 | pts |  | chain |  | ready | GOLD CHAIN I | ZŁOTY ŁAŃCUCH I | D220 (Z08): zamiast +1 pierścienia (Maszyny nie dodają pierścieni) – +2 pkt rzadkich (5% → 7%) · id bez zmiany · ROBOCZE |
+| hook_rg_1 | hook | 0 | 1 | normal | 2 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | SMALL BELLOWS | MAŁY MIECH | węzeł „0” toru RINGS = HELPER SPEED (ROBOCZE, perki/02 §5.1; D224: Maszyna z pomocnikiem +3% tempa) |
+| hook_rg_2 | hook | 0 | 2 | normal | 3 | rr | `rare_pct_add` | 3 | pts |  | chain |  | ready | GOLD CHAIN II | ZŁOTY ŁAŃCUCH II | D220 (Z08): zamiast +1 pierścienia – +3 pkt rzadkich · id bez zmiany · ROBOCZE |
 | hook_rc_3 | hook | 0 | 3 | normal | 4 | rc | `ransom_cap` | 25 | % |  | ransom | kill_bonus_cap_s_per_min 15 s | ready | RANSOM CHAIN | ŁAŃCUCH OKUPU | D145 + P-068 A + P-069 A (D83): limit Okupu 15% → 40%, extra limit piasku za zabójstwa 15 → 30 s/min; zastępuje węzeł „0” RINGS (HELPER SPEED +4%) · ROBOCZE |
 | hook_wv_0 | hook | 1 | 0 | normal | 1 | wv | `wave_interval_mult` | -3 | % |  | lurelamp |  | ready | LURE LAMP I | LAMPA-WABIK I | ROBOCZE |
 | hook_wv_1 | hook | 1 | 1 | normal | 2 | wv | `wave_interval_mult` | -4 | % |  | lurelamp |  | ready | LURE LAMP II | LAMPA-WABIK II | ROBOCZE |
@@ -283,11 +285,11 @@ Stan kanonu, który unieważnił część v2: Zsyp zamiast kolejki (O1–O2), Kr
 
 | Było | Jest | Stat | Uwaga |
 | --- | --- | --- | --- |
-| QUEUE +1 ×4 | **RINGS** | `rings_start` (kamień: `rings_add`) | Z Longer Queue i Tłumem IV: 4+1+4+2 = 11 pierścieni – ściana ma miejsce na ok. 9 (pytanie do grafika); dlatego tor RINGS **+1, 0, +1** (razem +2), węzeł „0” k = 1 = HELPER SPEED `# ROBOCZE`; k = 3 od M10 = RANSOM CHAIN (D145, P-068 A, P-069 A – §2.5) |
+| QUEUE +1 ×4 | **RINGS** | `rings_start` (kamień: `rings_add`) | Z Longer Queue i Tłumem IV: 4+1+4+2 = 11 pierścieni – ściana ma miejsce na ok. 9 (pytanie do grafika); dlatego tor RINGS **+1, 0, +1** (razem +2), węzeł „0” k = 1 = HELPER SPEED `# ROBOCZE`; k = 3 od M10 = RANSOM CHAIN (D145, P-068 A, P-069 A – §2.5); **od 14.11 (D220) tor = RARE % (`rare_pct_add` +2, 0, +3) – pierścienie tylko z Lady** |
 | QUEUE SPD | **WAVES** | `wave_interval_mult` | mnoży się z Tłum/Sito; razem z Open Door i Pact of Flesh ≥ 7,5 s |
 | DRAGNET QUEUE +3 | **DRAGNET** – co 5. fala podwójna | `wave_size_every_nth` `# ROBOCZE` | zostaje w klimacie „sieć” |
 | STRUGGLE | **TRIAL TIME** | `machine_cycle_mult_trial` | Próby mają najdłuższe cykle; nie dubluje SPEED całkowicie |
-| COOLDOWN | **HELPER SPEED** | `helper_speed_mult` | baza cooldownu 1 s (M11) → −5% = 0,05 s, nieodczuwalne; HELPER SPEED wymieniony w D3 |
+| COOLDOWN | **HELPER SPEED** | `helper_machine_speed_mult` (do 14.11 `helper_speed_mult` – D224) | baza cooldownu 1 s (M11) → −5% = 0,05 s, nieodczuwalne; HELPER SPEED wymieniony w D3 |
 | STAINS / PICKUP / TO SAND | **TROPHY % / SURVIVOR % / ALEMBIC TIME** (FLOOR → „zbiory”) | `trophy_chance_add`, `survivor_chance_add`, `alembic_time_mult` | to, co zostaje po ofierze |
 | BLOOD CAP (CISTERN) | **CRYSTAL FIND** (CRUCIBLE) | `crystal_find_mult` `# ROBOCZE` | Alembik: 10 pkt z Dusze×3 na Kwarc/Granat |
 
@@ -302,7 +304,7 @@ Stan kanonu, który unieważnił część v2: Zsyp zamiast kolejki (O1–O2), Kr
 ### 5.3 Co zostało robocze (do Analityka / projektanta perków)
 
 - Wszystkie wartości premii per k i ceny (mnożnik 1,6, NOTABLE 120, KEYSTONE 300) – kalibracja w M13.
-- Węzły „0” toru RINGS jako HELPER SPEED; `wave_size_every_nth` (DRAGNET); `crystal_find_mult` (CRUCIBLE) – definicje efektów do dopisania w katalogu `00_…` §5 przez mechanika.
+- Węzeł „0” toru HOOK / 0 (RARE %, dawniej RINGS) jako HELPER SPEED; wartości RARE % +2 / +3 pkt (D220); `wave_size_every_nth` (DRAGNET); `crystal_find_mult` (CRUCIBLE) – definicje efektów do dopisania w katalogu `00_…` §5 przez mechanika.
 - Ikony nowych statów (aureola, kocioł, tygiel, aureola-moneta) – grafik.
 
 ## 6. Reset po śmierci i interakcje
@@ -320,6 +322,6 @@ Stan kanonu, który unieważnił część v2: Zsyp zamiast kolejki (O1–O2), Kr
 
 - **Zwrot z węzła**: dla bota „kup, gdy piasek > 2:00 i zwrot < 3 min” każdy węzeł k=0 zwraca się w ≤ 3 min życia, keystone w ≤ 8 min; węzeł, który nigdy się nie zwraca, to błąd wartości albo ceny.
 - **Udział wydatków**: piasek wydany na drzewko w udanym życiu 20–35% całego wydanego piasku (reszta: budowa, Koperty, rekrutacja, Czarna). Powyżej 50% → drzewko wypiera Maszyny.
-- **Złożenia**: SPEED −43% + Kwarc + Szał nie schodzi poniżej `min` 0.25; RINGS po złożeniu ≤ 9; WAVES ≥ 7,5 s; TROPHY % + Kat + tier III Próby (60%) ≤ `trophy_chance_cap` (propozycja 0.9). Ceny wykładnicze: keystone (300 s) kupowany w < 10% żyć bota = OK, w 0% po 20 życiach = za drogi.
+- **Złożenia**: SPEED −43% + Kwarc + Szał nie schodzi poniżej `min` 0.25; RARE % (drzewko +5 pkt + Sito + Kajdany) ≤ `rare_pct_add` max 15; WAVES ≥ 7,5 s; TROPHY % + Kat + tier III Próby (60%) ≤ `trophy_chance_cap` (propozycja 0.9). Ceny wykładnicze: keystone (300 s) kupowany w < 10% żyć bota = OK, w 0% po 20 życiach = za drogi.
 - **Żaden tor nie jest martwy**: każdy z 13 statów kupowany przez ≥ 1 z 3 botów stylu (krwawy / duszny / 50/50) w ≥ 30% żyć.
 - Węzły `draft` są symulowane normalnie; dopóki jakiś węzeł ma `status = placeholder`, symulator go pomija i loguje `WARN tree_placeholder`.

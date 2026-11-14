@@ -66,16 +66,9 @@ func _ready() -> void:
 	var veil := CharBits.dither(Rect2(0, 0, 1920, 1080), BG_DIM)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(veil)
-	var page := Control.new()  # kadr 1920×1080 na środku (aspect `expand`)
+	var page := Control.new()  # kadr 1920×1080; Z01: na cały ekran – nagłówek u góry, pasek akcji przy dole
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	page.anchor_left = 0.5
-	page.anchor_right = 0.5
-	page.anchor_top = 0.5
-	page.anchor_bottom = 0.5
-	page.offset_left = -960
-	page.offset_top = -540
-	page.offset_right = 960
-	page.offset_bottom = 540
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(page)
 	_head(page)
 	_demon(page)
@@ -86,6 +79,7 @@ func _ready() -> void:
 	EventBus.screen_closed.connect(func(_p: Dictionary) -> void: _sync_spend())
 	_sync_spend()
 	_intro()
+	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 ## D182: animacja śmierci → płonący Stół (M7) → ekran. reduce_motion / wygrana / brak taśmy – bez animacji śmierci.
@@ -464,6 +458,8 @@ class DemonDeath:
 	var _hit := false
 	var _shake := -1
 	var _hold := -1.0
+	var _age := 0.0
+	const MAX_S := 8.0
 
 	func _ready() -> void:
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -492,6 +488,10 @@ class DemonDeath:
 		_anim.finished.connect(func() -> void: _hold = LifeSummaryScreen.DEATH_HOLD_S)
 
 	func _process(delta: float) -> void:
+		_age += delta
+		if _age >= MAX_S:  # bezpiecznik: kurtyna (STOP) nie zostaje nad ekranem, gdy taśma nie da `finished`
+			_finish()
+			return
 		if not _hit and _anim.frame() >= _anim.hit_frame() and _anim.frame_count() > 0:
 			_hit = true
 			if AudioHub.instance != null:
@@ -518,5 +518,6 @@ class DemonDeath:
 	func _finish() -> void:
 		if is_queued_for_deletion():
 			return
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		done.emit()
 		queue_free()

@@ -1,0 +1,65 @@
+1. ekran startowy
+
+napewno wszystkie przyciski na srodek, nie z boku, inny styl grafinczy przyciskow - odeszlismy od takiego minimalizmu wiec muszą być lepsze przyciski, które będa bardziej odpowiednie graficznie do naszego calego  stylu - maja miec animacje na hover i na klikniecie
+w tle moze by czerowne tło latajace klepsydry coś dodatkowo z zielonym światłem lub piwnica jakos z czerownym fadem na sobie 
+
+sam font nazyw gry ma byc na sordku i zakrecony tzn polowa elipsy i bedzie inna czcinka graficznie 
+Zamiast begin -> new life
+przycisk continue -> w środku siebie bedzie mial wpisane jaka postac minuta itd
+
+Wymyślimy jakies logo ktore bedzie obok tytulu ale pozniej 
+cala reszta do usunaiecia z glowengo ekranu, mozna usunac wiadomosc o pegi i o buildzie
+
+creditsy - nie wiadomo do konca czy powinny byc jako zakldaka zobaczymy
+ustawienia do poprawy na nowy styl graficzny tak jak cala gra
+dzwiek - musimy zmienic z takeigo krakujacego pxielartowego dziwku ala na zwykly, dodatkowo moze byc troche mniej jezeli chodzi o kwestie konczenia sie rozgrywki i tikajacego zegara
+
+2. Drzewko perków globalne
+   
+zamiast przerywanych linii pomiedzy perkami powinny byc takie czerwone baddz srebrne jest jeszcze nie odblkowalismy - tak jakby korytarze z krwia, bedzie to lepiej wygladac, trzeba bedzie dorobic animacje ajk to leci od jednego do drugiego perka. 
+
+nie mozna kliknac narazie w drzewie perkow, aby zdobyc nowy. dodatkowo okienko w ktorym jest caly perk trzeba troche zmienic. klikniecie na perk go kupuje, nie musi byc pod perkiem na drzewie napsiane iel kosztuje to blizn tylko w tooltipie tylko 
+Obrazki w srodku perka poiwnny byc bardziej widoczne - bordery dookola nie musza byc tak grube, i mozga byc w borderze taka okółkowana, moze byc tak ze zeby zdobyc perka trzeba przytrzymac na perku, potem wszsytkei obramowania czcerowne, pakty moga byc na zielino
+
+backlgrund caly tego drzewa moze sie jakos ruszac tam z tlyu zanim tylko samo zwykle tło
+
+mapke mozna usuanc zmieniamy layout aby cala plansza byla na ekranie, czyl iwszystkie rzeczy, ktore sa nad blizny , przycisk do menu, resetowanie drzewka , reszte z layoutu rzeczy mozna usuanc czyli - teksty na gorze ekranu, pomoce (przyciski) do usuniec rowniez ilsoc perkow
+
+3. główny ekran - cellar
+
+to co mamy na glwonym ekrania jako level 2 20 years jest to do usuniecia. nad wejsciem nowych ofair to powinien byc poprsotu timer bez napisu 'next wave' ma byc wysrodkowany tam, na czerwono czas tam.  wavy nie powinny byc dodawna do siebie tzn jezlei z wave nie wejda wszystkie z kolejki sa one usuwane, a nie czekaja na wejscie do kolejki, powinno byc to ciezej dostępne 
+
+jest problem z layoutem, lewa strona powinna byc na calosc wysokosci. a nie dochodzi do konca ekarnu to jest raz,  na tym ekrnaie moze byc i dailog demona i przycisk do kart, zamiast tego szarego paska na dole, bedzie to ok 
+górna sciana powinna byc zmieniona zle wyglada do zmiany
+
+
+te layouty lewy i prawy powinny byc jakos polaczone, prawy panel musi troche inaczej wygladac bo nie pasuje zbytnio do calosci gry jezlei chodzi o backogrund i ramke i polaczneie obu razem ze soba
+
+gorna tekst na srodku np hungry blood  czy last grains - moze to narazie byc wyrzucone, badź jeszcze mniejsza czcionka
+
+same dialogi demona - nie musza byc caly czas, nie musi zaslaniaj w layoucie ekranu ,tylko raz na jakis czas jak mowi tylko niech sie pojawi. dodatkwo jak sie pjawi niech teksty leca powoli - niech sie nie pojawia cały od razu - tam jest napisa 'click him counter' - do usuniecia
+
+karty - gdy nie mamy nawet zadnej maja byc 3 rewwrsy tak jak jest zwykle tylk obedzie napisane hand 0 tak jak jest teraz, kiedy nie mamy kart w rece zadnych nie powinnismy moc otworzyc reki tylko powinny sie one potrzastac tam na dole nic wiecej
+
+ofiary - maja tylko wyswieltac krew i dusze nic wiecej. bo reszta jest toalnie niepotrzbena i nie mamy weidziec nic wiecej na reszte jest poprstu jakas szansa, jezeli chodzi o wykuowanie miejsc to musimy to jakos usprawnic bo a aktualnym stanie pozniej ofair bedzie za malo w stosunku do ilosci masyn ktore mozemy potencjalnie miec
+
+sama ikona dusz - musi byc polaczneim bialego i zielonego i cos ala dusza bo aktualnie fatalnie to wyglada
+dodatkowo to co dostajemy powinno byc bardziej widoczne i jezeli mamy specjalna postac moze byc taka sama ramka wokół tego jak u reszty - tylko wokol samej ofiary ta czerwona sie nie zmienia bo to jest wazne.
+Trzeba dodać z powrotem animacje, bo doslownie żadna nie działa - ofiar , pomocnikow, pulapke kiedy dzialaja
+
+tutaj musimy sie zastanowic jak zorbimy layoout wsytskich ofiar co przychodza bo ten jest troch sredni + musimy zmienic gdzie kuoujemy ringi  bo tutaj w cellarze nie wyglada to spojnie z cala gra
+ 
+ sam kat z wygladu wydaje mi sie ze jest do zmiany bo nie pasuje juz teraz zbytnio do tego jak wyglada reszta gry. 
+ Działanie automatyzacji - czasem pomocnicy sie zacinaja i nie dzialaja - najlepiej zeby bral te ofiary nie musi dobierac najlepszych z, ale powinien nie brac rzadkich i to tyle.
+
+Maszyny - paski działania nad powinny byc nieco nizsze bo są za grube, samo klikniecie na pulapke musi robic cos innego. jedno klikniecie i potem na ofaire daje ja do pulapki, jezeli klikniemy 2 razy to mozemy wejsc w jej szczegoly. to bedzie zuplenie nowy view, mzoemy tam rozmontowac pulapke albo zamontowac kryształ. i reszta statystyk ktore pokazujemy teraz tutaj
+
+w cellarze wejscie do backroomsow powinno byc gdzie indziej zeby  albo jakis nowy przycisk tu trzeba przemyslec
+
+Prawy panel 
+
+tooltipy po najechaniu na inne waluty niz krew i dusze
+
+
+
+Calkowity layout gry do zmiany - z jakeigo powodu jest uceity dol przez co jest sporo problemow w calej grze 

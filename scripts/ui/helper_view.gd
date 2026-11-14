@@ -5,8 +5,8 @@
 # zasada 8). Klik → `pressed(helper_id)` (Piwnica otwiera HelperPopup). Dane: wpis `run.helpers.list[]`. Nic nie
 # liczy – czasy animacji z SpriteFrames Animatora, czasy pracy i drogi z payloadów zdarzeń.
 # Q-123 (Animator):
-# - v3 (G5): kadr taśm 170×256, sprite statyczny 256×384 – oba skalowane do wysokości postaci FIG_H, stopy w tym
-#   samym punkcie (CellarArt.place_figure, filtr liniowy);
+# - v3 (G5): kadr taśm 170×256 (Kat Z21: 288×328), sprite statyczny 256×384 – oba skalowane do wysokości postaci
+#   FIG_H, stopy w tym samym punkcie (CellarArt.place_figure, filtr liniowy);
 # - `execute` (Kat, Wyrok) / `spare` (Spowiednik, Pokuta): start po `machine_cycle_started` z opóźnieniem
 #   `max(0, work_s − czas do uderzenia)` – topór/promień spada w klatce wyniku Maszyny; Próba (wynik nieznany): na
 #   `machine_cycle_finished` Kat przy `died`, Spowiednik przy `spared` – od `hit_frame`; drugi wynik → `idle`;
@@ -25,7 +25,9 @@ const PLAQUE_GAP := 6
 ## v3 (G5): wysokość postaci na ekranie (px) – sprite statyczny v3 256×384 i taśmy 170×256 mają różną skalę
 ## rysunku, więc obie skalujemy do tej samej wysokości postaci (obrys alfa klatki 0 `idle`), stopy w środku dołu
 ## kontrolki. Zastępuje stałe kadry pixel artu (FRAME_AT 53×74 / 26×64 i rozmiar = kadr × 2 – w v3 3× za duzi).
-const FIG_H := 92.0
+## Z21 (recenzja 13.11): wysokość per klasa – Kat 104 (ok. 20% wyższy od ofiar, Ciężki 87 px), Spowiednik 92.
+const FIG_H_BY_CLASS := {&"executioner": 104.0, &"confessor": 92.0}
+const FIG_H := 104.0  # zapas dla nieznanej klasy
 ## Akcja klasy przy Maszynie i wynik Próby, na którym ją gra.
 const ACTION := {&"executioner": &"execute", &"confessor": &"spare"}
 const TRIAL_OUTCOME := {&"executioner": "died", &"confessor": "spared"}
@@ -67,10 +69,12 @@ func _ready() -> void:
 	add_child(_plaque)
 	EventBus.machine_cycle_started.connect(_on_cycle_started)
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
-	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
+	EventBus.settings_changed.connect(func(p: Dictionary) -> void:
 		if Settings.reduce_motion:
 			_end_walk()
-			_idle())
+			_idle()
+		elif str(p.get("key", "")) == "blood_mode" and not _one_shot:
+			_idle())  # Z21: pętla idle/walk w wariancie krwi
 	if not helper.is_empty():
 		sync(helper)
 
@@ -114,9 +118,10 @@ func _base() -> StringName:
 
 func _idle() -> void:
 	_one_shot = false
-	if _walk.is_empty() and _anim.play(StringName("%s_idle" % _base())):
+	# Z21: Kat z zakrwawionym ostrzem – `idle`/`walk` też mają `_reduced` (blood_variant: brak wpisu → bazowy).
+	if _walk.is_empty() and _anim.play(UiAssets.blood_variant(StringName("%s_idle" % _base()))):
 		_frame_mode(true)
-	elif not _walk.is_empty() and _anim.play(StringName("%s_walk" % _base())):
+	elif not _walk.is_empty() and _anim.play(UiAssets.blood_variant(StringName("%s_walk" % _base()))):
 		_frame_mode(true)
 	else:
 		_anim.stop()
@@ -135,7 +140,7 @@ func _frame_mode(framed: bool) -> void:
 	if ref == null:
 		ref = UiAssets.texture(_base())
 	var key := String(idle_id) if framed else String(_base())
-	CellarArt.place_figure(_sprite, ref, key, FIG_H, _flip)
+	CellarArt.place_figure(_sprite, ref, key, fig_h(), _flip)
 	_sprite.position += feet
 
 
@@ -244,8 +249,13 @@ func feet() -> Vector2:
 	return position + Vector2(SIZE.x * 0.5, SIZE.y)
 
 
+## Wysokość postaci tej klasy na ekranie (px).
+func fig_h() -> float:
+	return float(FIG_H_BY_CLASS.get(_cls, FIG_H))
+
+
 func _layout() -> void:
 	if _plaque == null:
 		return
-	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - FIG_H - PLAQUE_GAP
+	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - fig_h() - PLAQUE_GAP
 		- _plaque.size.y)

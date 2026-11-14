@@ -159,6 +159,7 @@ func _ready() -> void:
 		_dirty = true)
 	EventBus.envelope_torn.connect(func(_p: Dictionary) -> void:
 		_dirty = true)
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 # ------------------------------------------------------------------------------------------------ budowa

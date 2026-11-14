@@ -30,7 +30,7 @@ Blizna ze spalenia specjalnego Trofeum (D6b, 50%, także przy auto-spaleniu) –
 
 | | HANG (Hak) | BURN (Piec) |
 | --- | --- | --- |
-| Co daje | +5% Krwi z każdego zabójstwa **do końca życia** (`hook_bonus_each`, addytywnie z Passą, Katem, Grzechem, Granatem, Kołowrotem) | +0:10 piasku **teraz** (Zegar +0:15), ale w limicie zabójstw C3 (D101) |
+| Co daje | +5% Krwi z każdego zabójstwa **do końca życia** (`hook_bonus_each`, addytywnie z Passą, Katem, premią Maszyny, Granatem, Kołowrotem) | +0:10 piasku **teraz** (Zegar +0:15), ale w limicie zabójstw C3 (D101) |
 | Warunek | wolny Hak (start 2, dokupienie 50/100/150 Krwi do 5) | zawsze |
 | Waluta | Krew (ścieżka krwawa) | czas (obie ścieżki) |
 

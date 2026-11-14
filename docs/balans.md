@@ -95,7 +95,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 
 | Więcej | Ile | Skąd |
 | --- | --- | --- |
-| Grzech pasuje (tag Grzech) | +50% łupu albo +20 pkt szansy | Maszyny v3 [K] |
+| ~~Grzech pasuje~~ (usunięty – Z09, D218) | zamiast: Żelazna Panna i Krzesło Igieł stała premia +7% (`MachineDef.loot_bonus_pct` 0,07 = 0,5 × 1/7), Obroża z Zegarem baza 43% (40 + 20/7) | D218 [R] |
 | Premie Maszyn | Żelazna Panna +60% Krwi, Kwasowa Kadź Krew ×2 (Seria 2), Wielki Kołowrót passa +20% bez przerwy, Krzesło Igieł +60% Dusz | Maszyny v3 [R] |
 | Granat | +50% (Wyrok/Pokuta); w Próbie druga waluta też | [K] |
 | Onyks (Wyrok) | 15%: łup ×3, 5%: odbicie −10 s (nie zabija – próg 0:05, D83) | [R] |
@@ -136,6 +136,7 @@ Krew ok. 25% szybsza na starcie, bo Dusze mają Chór i Okup później. **Analit
 | Zakup | Piasek | Waluta rodziny | Druga waluta | Części | Kryształ |
 | --- | --- | --- | --- | --- | --- |
 | Maszyna tier I (budowa) | Wyrok 0:15 / Pokuta 0:20 / Próba 0:20 | – | – | – (tier I bez części, D14) | – |
+| **Kolejna Maszyna tego samego tieru** (Z25) | × 1,3 za każdą stojącą Maszynę tego tieru (`machines.same_tier_growth`; piasek, waluty, Złom) | | | | D226 [K, liczba R] |
 | Maszyna tier II, 1 Gniazdo | – | 75 | 15 | 3 Złom (liczba ROBOCZE) | – |
 | Maszyna tier II, 2 Gniazda (Seria) | – | 125 | 25 | 6 Złom (liczba ROBOCZE) | – |
 | Maszyna tier III (4 Gniazda) | – | 250 | 50 | 10 Złom (liczba ROBOCZE) | – |
@@ -155,18 +156,24 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | --- | --- | --- |
 | Tłum 1–4 (Krew) | 40 / 80 / 160 / 320 | Kolejka v3 |
 | Sito 1–4 (Dusze) | 50 / 100 / 200 / 400 | Kolejka v3 |
-| Pierścień (na ścianie) | = poziom Tłumu: 40 / 80 / 160 / 320 Krwi (D28; makieta Piwnicy v4 z `RING 60/120` do poprawki) | Kolejka v3, D28 |
+| Pierścień (kucie w Ladzie – Z08, D207, D220) | = poziom Tłumu: 40 / 80 / 160 / 320 Krwi (D28) – **bez zmian po Z07** (ROBOCZE). Uwaga po D204: pierścień jest teraz wart więcej (nadwyżka fali przepada zamiast czekać), ale zakup wymaga wejścia do Lady (pauza); dźwignia do Z26/Z25 – `chute.ring_prices` + `chute_upgrades.json crowd[].cost` (DB.validate pilnuje zgodności) | Kolejka v3, D28, D220 [R] |
 | Chór: miejsca 4–7 | 50 / 100 / 150 / 200 Dusz | Kolejka v3 |
 | Alembik: 2. i 3. kocioł | 150 / 300 Dusz | Kolejka v3 |
 | Haki 3–5 | 50 / 100 / 150 Krwi | Kolejka v3 |
-| Premia Haka | +5% Krwi z zabójstwa na Hak (`trophies.hook_bonus`), model premii addytywny (Passa + Haki + Kat + Grzech + Granat + Kołowrót w jednej sumie – `resolve.bonus_model`); „zdejmij i spal” bez mnożnika (`trophies.unhang_burn_mult` 1,0) | D102 |
+| Premia Haka | +5% Krwi z zabójstwa na Hak (`trophies.hook_bonus`), model premii addytywny (Passa + Haki + Kat + premia Maszyny + Granat + Kołowrót w jednej sumie – `resolve.bonus_model`); „zdejmij i spal” bez mnożnika (`trophies.unhang_burn_mult` 1,0) | D102 |
 | Złomowisko | 60 Krwi + 15 Dusz → 5 Złomu / min | Kolejka v3, Krew i Dusze |
 | Warsztat | klucz → koszt budowy Maszyn **w piasku −15%** do końca życia (`build_sand_mult` 0.85; waluty i Złom bez zmian; nic nie produkuje) **oraz w piasku schematów tier II/III** (`schematic_sand_mult` 0.85, `backroom.workshop_schematic_sand_mult`; P-036, D88) | Kolejka v3, D14b, D88 |
 | Kaplica | klucz | Kolejka v3 |
 | Klucz (karta `KEY`, Czarna) | przy użyciu: otwórz Warsztat/Kaplicę **albo** +1 Gniazdo do końca życia (ponad limit perków, max 15 miejsc); +1 rok tylko gdy gracz nie chce żadnego | D1 |
 | Rekrutacja | 0:15 piasku (+ Ocalony przestaje dawać Dusze) | Kolejka v3 |
 | Najem Kata / Spowiednika | 100 Krwi / 100 Dusz, kolejny ×1,5 (150, 225…) | Kolejka v3 |
+| Fala z latami (Z25) | +1 ofiara co 25 lat (`Run.years_peak`), max +3 (`chute.years_wave_every`, `years_wave_max`; stat `wave_size.max` 7) | D226 [K, liczby R] |
+| Danina (Z24) | 30 s dochodu (Krew + Dusze / 0,6; średnia z 60 s), min 25 Krwi / 15 Dusz, Dusze = 0,6 × Krew; brak spłaty −0:20, druga z rzędu −0:40 (nie poniżej 0:05 – ROBOCZE) | D225 [K, liczby R] – `mechaniki/17_danina.md` |
 | Miejsca pomocników | start 2 (`HELPERS 2/2`), perk Third Hand +1, Dłoń z Kaplicy −1 | Kolejka v3, Perki |
+| Czas przyprowadzenia ofiary przez pomocnika | `helpers.fetch_s` **0** (pomocnik stoi przy Maszynie, ofiara wchodzi od razu po końcu pracy – D205; było 2 s, Steady Hand 1,8 s) | D205, D224 [K] |
+| Szybkość pomocnika | stat `helper_machine_speed_mult` – Maszyna z aktywnym pomocnikiem pracuje × mult (Steady Hand, HELPER SPEED – liczby Projektant) | D224 [R] |
+| Dymek demona | pisanie 35 zn./s (`ui.demon_type_cps`), znika 4 s po dopisaniu (`ui.demon_hold_s`); poza zdarzeniami (strefa Wagi, rzadka ofiara, ostatnia minuta, karta Losu) najwyżej co 45 s (`demon.speech_gap_s`); przyczyna zdarzenia najwyżej co 20 s (`demon.event_cooldown_s`); ostatnia minuta = 60 s (`demon.last_minute_s`) | D212 [R] |
+| Nadwyżka fali | przepada od razu (szary `−N`), pasek fali nie stoi; rynna (`chute.gutter_cap`, `wave_timer_stops_when_full`) usunięta | D204 [K] |
 
 ### 4.3 Lada Demona
 
@@ -174,7 +181,7 @@ Postacie: Rzeźnik Wyroki −15% / Pokuta +15%; Pokutnik odwrotnie. Perk Cheaper
 | --- | --- | --- | --- | --- |
 | Czas | Upust | Krew | 10% posiadanej (min 25), +20 pp za każdy (D78, ROBOCZE) | +0:15 |
 | Czas | Okup | Dusze | 25 / 50 / 100 (dalej 200 / 400 / 800 / 1 200 / 1 600 po podniesieniu limitu, D151) | piasek −5% (max −15%; do −40%, D151) |
-| Lata | Danina | Krew | 20% posiadanej (min 150), +10 pp, max 5/życie | +2 lata |
+| ~~Lata~~ | ~~Danina~~ (pozycja Lady usunięta – D223; cykliczna Danina – Z24/Z26) | | | |
 | Lata | Ostatnia Szansa | Lata | 12 | raz na życie, wracasz z 1:00 |
 | Lata | Pieczęć | Lata | 5 (D24) | blokuje najbliższe Kajdany; przy progu z 2 Kajdanami – jedne z dwóch, gracz wybiera które |
 | Lata | Zerwanie Kajdan | Lata | 12 | zdejmuje jedne Kajdany |
@@ -203,12 +210,13 @@ Rzadkości: Szara 1:60/2:30/3:9/4:1; Czerwona 1:20/2:35/3:30/4:12/5:3; Popielata
 
 | Źródło | Ile | Ograniczenie |
 | --- | --- | --- |
-| Czas | 1 / min (0–10), 1,5 / min (10–20), 2 / min (20+) | pauza zatrzymuje lata |
+| ~~Czas~~ | **0 – D227 (14.11.2026)**: Lata z upływu czasu znikają (`years.time_rates` [[0, 0]]; było 1 / 1,5 / 2 na min) | – |
+| **Danina** (Z24) | **+2 za spłaconą** (`tribute.paid_years`; co 90 s, −5 s / 10 lat, min 60 s) | pomiar Z26: Lata ×0,95–1,02 dzisiejszych (krwawy, pół-na-pół), ×1,2 (duszny) – D225, D227 [K, liczby R] |
 | Naznaczony zabity (Wyrok, Próba-śmierć) | +1 od razu (P-058 H; było +4) | 1% szansy/ofiara + 0,25 pp za suszę (`victims.marked_base_pct` 1, `marked_pity_pp` 0.25 – P-058 H; wcześniej 2% + 1 pp ≈ 9%, przed D100 6%) – ok. 4,5% zwykłych ofiar |
 | Naznaczony ocalony (Próba) i w Pokucie (P-062 A) | +1 co 30 s × 3 (=3; P-064 A; P-058 H dało 2, wcześniej 6; Pokuta wcześniej 0) | przepada przy śmierci |
 | Klepsydra Naznaczonego (Trofeum, Wyrok II+) | 0 (P-058 H; było +2) | nie da się powiesić |
 | Zegarmistrz (wariant latowy) | zabity: lata od razu; ocalony: +0,25/min | max 1 na życie, po 10. minucie |
-| Danina | +2 | % Krwi, max 5/życie |
+| ~~Danina z Lady~~ | – | usunięta (D223); Lata z cyklicznej Daniny – Z24/Z26 |
 | Krwawa Godzina | +1 | Passa na max przez 30 s, raz na 3 min |
 | Karty | Odzyskany Rok +2, Zwrócona Dekada +10, Utracony Rok −3 | tylko Czarna |
 | Pokój Ofiary | 2–3 za część | – |
@@ -253,8 +261,8 @@ Kręgi: Próg 100 / 125 / 150 / 175 / 200 / 225 / 250 (zasady w `mechaniki/11_la
 | Dobre życie | ok. 80–90 Blizn | Perki §4 |
 | Tempo drzewa | całe drzewo w 15–17 dobrych życiach ≈ życie 22–25 kampanii (D72); **po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6** (P-080 A, D191, 09.11; zastępuje „≥ 7 po 10 życiach” – ≥ 7 wraca po krzywej D7, M13) | `perki/01` §9, D191 |
 | Suma cen bazowych | **806** po P-080 (poziom I 4/5 → 8/10, II 8/9 → 12/14; gałęzie 376 + 6 zbiegów 170 + 3 Pakty 180 + szczyt 80; było 750, przed P-037 772) | Perki §9 (`perki/01`), D2, D17, D191 |
-| Dopłata | +1 za każdy wyryty perk (561) → łącznie **1367** (było 1311) | Perki, D191 |
-| Całe drzewo | ok. 15–17 dobrych żyć | Perki |
+| Dopłata | **Z25 (D226): cena = round((base + n) × 1,03^n)**, n = wyryte perki (`scar_tree.price_step_per_perk` 1, `price_growth` 1,03) → całe drzewo ≈ **2 725** Blizn (było 1367: +1 za perk) | D226 [K, liczby R] |
+| Całe drzewo | **ok. 30 dobrych żyć** (D226 – D6 „15–17” przestaje obowiązywać) | D226 |
 | Reset | darmowy, pełny zwrot | [K] |
 
 ---

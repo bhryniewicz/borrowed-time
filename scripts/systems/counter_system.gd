@@ -17,6 +17,8 @@ const MODE_PERCENT: StringName = &"percent_of_blood"
 const MODE_LIST: StringName = &"list"
 const MODE_FIXED: StringName = &"fixed"
 const MODE_GROWTH: StringName = &"growth"
+## Z08 (D220): cena = koszt nastepnego poziomu sciezki Zsypu (data/chute_upgrades.json; -1 = max -> limit).
+const MODE_CHUTE_LEVEL: StringName = &"chute_level"
 ## Powody why_disabled (kolejnosc sprawdzania jak tu).
 const WHY_UNKNOWN: StringName = &"unknown"
 const WHY_NOT_YET: StringName = &"not_yet"
@@ -137,6 +139,11 @@ func _base_price(id: StringName) -> int:
 			return roundi(b.resolve_num(p.get("value")))
 		MODE_GROWTH:
 			return ResolveSystem.round_currency(b.resolve_num(p.get("base")) * pow(b.resolve_num(p.get("mult"), 1.0), n))
+		MODE_CHUTE_LEVEL:
+			if Run.chute == null:
+				return -1
+			var nx := Run.chute.next_level(StringName(str(p.get("path", ""))))
+			return int(nx.get("cost", 0)) if not nx.is_empty() else -1
 	push_error("CounterSystem.price: nieznany price.mode '%s' (%s)" % [p.get("mode", ""), id])
 	return -1
 

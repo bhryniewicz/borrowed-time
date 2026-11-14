@@ -50,6 +50,9 @@ func test_gambler_bot_buys_and_closes_table() -> void:
 
 
 func test_determinism_m8() -> void:
+	# Rozgrzewka: dymki przeniesione (carried) z poprzedniego zycia trafiaja po life_started – a i b musza dziedziczyc
+	# po takim samym zyciu (Z07/Z09 zmienily przebieg, pierwsze zycie konczylo sie inna kolejka kwestii).
+	_life(8, TMP.path("m8_warm.jsonl"))
 	_life(8, TMP.path("m8_a.jsonl"))
 	_life(8, TMP.path("m8_b.jsonl"))
 	# Od life_started (wczesniejsze linie to dymki przeniesione z poprzedniego zycia – carried).

@@ -1,5 +1,7 @@
 extends GutTest
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const TMP := preload("res://tests/tmp_paths.gd")
 
 var log_a: String = TMP.path("test_life_a.jsonl")
@@ -7,6 +9,7 @@ var log_b: String = TMP.path("test_life_b.jsonl")
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	if Run.demon != null:
 		Run.demon.clear()

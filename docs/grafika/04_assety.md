@@ -42,7 +42,7 @@ Taśmy (`demon_counter_*`, `demon_avatar_*`, `demon_death_beam`) – Animator, `
 ### Pomocnicy
 | Plik | Wymiary | Skala | Do czego |
 | --- | --- | --- | --- |
-| `assets/Characters/executioner-hd.svg` | 32×48 | ×2 przy Maszynie, ×5 w `ClassChoice` | Kat: kaptur `void-2`/`panel`, oczy `alarm`, nagi tors, fartuch, topór. Klatka spoczynku; animacje w `Animations/executioner_hd/` |
+| `assets/Characters/executioner-hd.svg` | 32×48 | ×2 przy Maszynie, ×5 w `ClassChoice` | Kat: kaptur `void-2`/`panel`, oczy `alarm`, nagi tors, fartuch, topór. Klatka spoczynku; animacje w `Animations/executioner_hd/` **Z21 (14.11):** w grze nowy Kat v3 – sylwetka ofiar +20%, kaptur z płótna worka Ciężkiego, fartuch skórzany, jedyny akcent krew na ostrzu, pary `_reduced` ze stalowym ostrzem (`art/v3/gen_kat_v3.py` → `helper_executioner_v4.png`, `icon_helper_v4.png`, pozy dla Animatora `art/v3/src/kat/`; status `placeholder` do akceptacji) |
 | `assets/Characters/confessor-hd.svg` | 32×48 | jw. | Spowiednik: spiczasty kaptur, blada twarz, księga czarno-czerwona, ognik `grace` |
 | `assets/Characters/executioner-icon.svg` | 16×16 | ×2–×3 | ikona do list HELPERS / OUTCOMES (para) |
 | `assets/Characters/confessor-icon.svg` | 16×16 | jw. | jw. |
@@ -281,6 +281,7 @@ Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280
 | `ui_hourglass`, `ui_hourglass_alarm` | `assets/sprites/ui/` | 14×21 | ×5 | `GRIDS.hourglass` / `hourglassAlarm` (prawy panel `.cl-hg`) |
 | `ui_hourglass_small` | `assets/sprites/ui/` | 7×8 | ×3 | `GRIDS.hourglassSmall` (`PausedBadge`) |
 | `icon_blood`, `icon_soul` | `assets/sprites/ui/` | 8×10, 8×8 | ×3 | `GRIDS.blood` / `soul` |
+| `icon_soul` (Z20, 14.11.2026) | `assets/sprites/v3/cellar/icon_soul.png` | 64×64 v3 (liniowo) | `display_scale` 0,375 → 24 px (wycena), 32 (panel), 24–48 (tooltipy) | **nowy wygląd Dusz**: biały płomyk-łza (`bone`, cień `bone-shade`, obrys `ink`) z zielonym rdzeniem (`grace` / `grace-dark`) i ogonkiem na czubku; Krew zostaje kroplą. Generator `art/v3/gen_soul_icon.py`; `icon_soul_none` (`assets/sprites/v3/resources/soulNone.png`) – szary płomyk przekreślony. Stary pierścień Dusz zastąpiony (te same pliki i id) |
 | `icon_scar`, `icon_slot`, `icon_scrap`, `icon_victim_mask` | `assets/sprites/ui/` | 10×9, 14×11, 18×14, 16×18 | ×2 | `GRIDS.*` (siatka zasobów `.cl-res`) |
 | `icon_trophy` | `assets/sprites/ui/` | 7×9 | ×3 | `TOOTH` w makiecie `ScreenCellar` |
 | `icon_crystal_garnet`, `icon_helper`, `icon_envelope_red`, `icon_key`, `icon_pact` | `assets/sprites/ui/` | 13×17, 16×16, 24×16, 16×16, 16×16 | ×2 (`icon_slot` w zakładce ×3) | `GRIDS.crystalGarnet / executionerIcon / envelopeRed / cardIconKey / cardIconPact` (zakładki `TABS`) |
@@ -381,6 +382,13 @@ Priorytet A = potrzebne do MVP Piwnicy; B = Zaplecze/między życiami; C = szlif
 
 | P | Rzecz | Rozmiar / skala | Dlaczego |
 | --- | --- | --- | --- |
+| A | **Piwnica v4 – nowa górna ściana** (`cellar_wall_v4`, dziś wycinek tła makiety – placeholder): niższa, ciemna cegła, bez jasnej listwy, pierścienie na łańcuchach, jedyne (zielono-czerwone) światło nad Zsypem; para `_reduced` | 1548×184 (v3, linear) | plan 13.11 §4, Z05, D222 |
+| A | **Światło nad Zsypem** (`cellar_chute_light` – dziś wygenerowana poświata) | ok. 260×200 (v3) | Z05 |
+| A | **Drzwi Zaplecza zamknięte** (`cellar_door_closed` – dziś skrzydło z `door.png` rozciągnięte) + ewentualnie klatka pośrednia uchylania | 216×360 → 104×172 | Z14 |
+| A | **Drewniany słup 32 px i łańcuch** (`cellar_beam_v4`, `cellar_beam_chain` – dziś płasko w tokenach wg CSS makiety) | 32×1080, 24×500 (v3) | Z22 |
+| A | **Wycinki**: ofiara na łańcuchu/pierścieniu w ścianie v4, iskry wbicia pierścienia (Z08 – Lada) | ×1 (v3) | Z08 |
+| A | **Towary Lady: Wykuj pierścień, Sito** (`counter_crowd`, `counter_sieve` – dziś ikony Tłumu/Sita 64 px) | skala towarów E6 (v3) | Z08 |
+| A | **Taśma iskier wbicia pierścienia** `cellar_ring_forge_sparks` (Animator; dziś `RingForgeFx` kodem) | ok. 96×96, 6 kl. | Z08 |
 | A | ~~Ikony ulepszeń Zsypu: Tłum i Sito~~ (M7: `icon_crowd`, `icon_sieve` 16×16 ×2 – placeholdery; plakietki `RING n` = ceny Tłumu na ścianie) | ×2–×3 | O2 |
 | A | **Naznaczony** – ~~znacznik klepsydry~~ (M7: `icon_marked` 16×16 ×2 przy wycenie); zostaje wariant sprite'a z klepsydrą w ręku (opcjonalnie) | ×3 | O6 |
 | A | ~~Klepsydra Naznaczonego jako Trofeum~~ (`trophy_glass` z systemu; `+2 YEARS` = tekst UI) | 10×11 ×5 | O6 |

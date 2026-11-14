@@ -59,7 +59,6 @@ class SurvivorInst:
 	var id: int = 0
 	var victim: int = 0
 	var weight: StringName = &""
-	var sin: StringName = &""
 	var look: StringName = &"plain"
 	var kind: StringName = &"common"
 	var special: StringName = &""
@@ -82,7 +81,7 @@ class SurvivorInst:
 
 	func to_json() -> Dictionary:
 		return {
-			"id": id, "victim": victim, "weight": String(weight), "sin": String(sin), "look": String(look),
+			"id": id, "victim": victim, "weight": String(weight), "look": String(look),
 			"kind": String(kind), "special": String(special), "rare": rare(), "souls_value": souls_value,
 			"machine": machine, "def": String(def_id), "state": String(state),
 			"left_s": DB.balance.ticks_to_s(maxi(0, decide_left_ticks)) if state == &"card" else 0.0,
@@ -179,7 +178,6 @@ func on_survivor(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Su
 	next_id += 1
 	s.victim = v.id
 	s.weight = v.weight_id
-	s.sin = v.sin_id
 	s.look = v.look
 	s.special = v.special_id
 	s.kind = KIND_SPECIAL if v.special_id != &"" else (KIND_INNOCENT if v.is_rare else KIND_COMMON)
@@ -195,7 +193,7 @@ func on_survivor(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Su
 	cards.append(s)
 	EventBus.emit(&"survivor_appeared", {
 		"survivor": s.id, "machine": s.machine, "def": String(s.def_id), "victim": v.id,
-		"weight": String(v.weight_id), "sin": String(v.sin_id), "look": String(v.look), "kind": String(s.kind),
+		"weight": String(v.weight_id), "look": String(v.look), "kind": String(s.kind),
 		"special": String(s.special), "souls_value": s.souls_value, "rare": s.rare(),
 		"decide_s": DB.balance.ticks_to_s(s.decide_total_ticks), "to": String(AT_CARD),
 		"choir_count": Run.choir_count, "choir_slots": seats(),

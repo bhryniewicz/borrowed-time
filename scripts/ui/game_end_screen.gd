@@ -9,7 +9,8 @@
 #      (`1 / 2`, klik – dalej; pisanie +1 znak co 30 ms, usta `demon_avatar_angry_talk_p<n>`).
 #   2. Plansza Kręgu (render v3 `gameend-3`, `circle`): plakietka `NEW CIRCLE UNLOCKED`, znak Kręgu, `CIRCLE II`,
 #      `THRESHOLD 125 YEARS`, zasada Kręgu, 4 kafle progów Niepokoju następnego Kręgu (oko etapu, `20%`, liczba Kajdan,
-#      nazwa etapu, zdanie), dymek demona i `CONTINUE · DESCEND` (= `continue_end`).
+#      nazwa etapu, zdanie), dymek demona i `CONTINUE · DESCEND` → napisy końcowe (CreditsRoll, Z17/D211) →
+#      `continue_end`.
 # Dane: `run.years_state.end` (API.md §4.7: payload `game_won` + `worn_cards`, `final_cards`, `stage_pcts_next`,
 # `stage_counts_next`…); Piwnica podaje payload `game_won` w `setup()` (rezerwa), probe – `set_view(v)`. UI nic nie
 # liczy: procenty i liczby tylko formatuje (TextFmt). reduce_motion – cały tekst, bez ruchu ust.
@@ -40,6 +41,7 @@ var _circle: Control
 var _line: Label
 var _step: Label
 var _buttons: Control
+var _roll: CreditsRoll = null
 
 
 func setup(args: Dictionary) -> void:
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_circle = _layer()
 	add_child(_avatar_anim)
 	_build()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _layer() -> Control:
@@ -358,8 +361,15 @@ func _to_circle() -> void:
 	_apply()
 
 
+## Z17 (D211): CONTINUE · DESCEND po planszy Kręgu najpierw puszcza napisy końcowe (CreditsRoll); ich koniec albo
+## CONTINUE = `continue_end`.
 func _continue() -> void:
-	GameAPI.decide({"id": "continue_end"})
+	if _roll != null:
+		return
+	_roll = CreditsRoll.new()
+	_roll.name = "CreditsRoll"
+	_roll.finished.connect(func() -> void: GameAPI.decide({"id": "continue_end"}))
+	add_child(_roll)
 
 
 ## Pozycja w px ekranu 1920×1080 względem środka (aspect `expand` – treść zostaje na środku przy innych proporcjach).

@@ -1,6 +1,6 @@
 # Q-052 (3), uwaga 4 recenzji M2: część wizualna testu krwi ograniczonej i „Ogranicz ruch” w komponentach UI.
 # - BloodStain: widoczna tylko przy blood_mode == full, zmiana działa natychmiast (settings_changed),
-# - FloorView: krew ograniczona → kafle `cellar_floor_reduced`, warstwa rozbryzgów `Fx` ukryta; add_splash nic nie
+# - FloorView: krew ograniczona → kafle `cellar_floor_v4_reduced`, warstwa rozbryzgów `Fx` ukryta; add_splash nic nie
 #   tworzy przy reduced albo reduce_motion,
 # - UiAnim: przy reduce_motion pętla stoi na klatce 0.
 # Uruchomienie (do czasu dopisania katalogu do tests/run.gd – Q-055):
@@ -44,11 +44,11 @@ func test_floor_reduced_tiles_and_fx() -> void:
 	add_child_autofree(f)
 	Settings.set_value(&"blood_mode", &"reduced")
 	var tiles := f.get_child(0) as TextureRect
-	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_reduced"), "kafle bez krwi")  # v3 (G5): nakładka
+	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4_reduced"), "kafle bez krwi")  # v3 (G5): nakładka
 	assert_false((f.get_node(^"Fx") as Control).visible, "rozbryzgi ukryte")
 	assert_true((f.get_node(^"Decals") as Control).visible, "warstwa plam zostaje – plamy chowają się same")
 	Settings.set_value(&"blood_mode", &"full")
-	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor"))
+	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4"))
 	assert_true((f.get_node(^"Fx") as Control).visible)
 
 
@@ -95,7 +95,8 @@ func test_helper_frame_feet_stay() -> void:
 		assert_almost_eq(r.size.x / r.size.y, fs.x / fs.y, 0.02, "%s: proporcje kadru zachowane" % cls)
 		var box := CellarArt.bbox(f0, "helper_%s_idle" % cls)
 		var k := r.size.y / fs.y
-		assert_almost_eq(box.size.y * k, HelperView.FIG_H, 1.5, "%s: wysokość postaci FIG_H" % cls)
+		var want := float(HelperView.FIG_H_BY_CLASS.get(StringName(cls), HelperView.FIG_H))
+		assert_almost_eq(box.size.y * k, want, 1.5, "%s: wysokość postaci (Kat 104, Spowiednik 92)" % cls)
 		assert_almost_eq(r.position.y + box.end.y * k, HelperView.SIZE.y, 1.5, "%s: stopy na dole kontrolki" % cls)
 
 

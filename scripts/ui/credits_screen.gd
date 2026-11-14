@@ -1,11 +1,13 @@
-# Credits HD (M12, spec docs/grafika/ekrany/menu.md). Otwierane z menu głównego (`show_screen credits`), Esc / BACK
-# zamyka. Czyta data/credits.json, gdy istnieje (plik Kustosza; format ROBOCZY, tolerancyjny):
+# Credits HD (M12, spec docs/grafika/ekrany/menu.md). Z17 (D211): w menu głównym nie ma już przycisku CREDITS –
+# lista żyje w zakładce CREDITS Ustawień i w napisach końcowych (CreditsRoll); ekran zostaje dla `show_screen credits`
+# (wspólna lista: `fill`). Esc / BACK zamyka. Czyta data/credits.json, gdy istnieje (plik Kustosza; format ROBOCZY,
+# tolerancyjny):
 # {"sections": [{"title_key"|"title", "lines": ["tekst" | {"text_key"|"text"}]}]}. Brak pliku – pusty fallback
 # (UI_CREDITS_EMPTY). Fonty: Silkscreen, BT Silkscreen PL (Silkscreen + glify PL, Q-004) i Pixelify Sans (SIL OFL)
 # dopisane zawsze (licencje w assets/fonts).
 # v3 (09.11.2026) – brak renderu v3 dla credits; propozycja Grafika w stylu okien m12 (do oceny autora): nakładka
-# na przyciemnionym menu (półprzezroczysty `void`), okno 960×824 jak Ustawienia, w nagłówku logo v3 `logo_mark`
-# 96×96 obok tytułu z kreską `blood`, nazwy sekcji LabelTitle `bone`, wiersze Pixelify `bone-shade`.
+# na przyciemnionym menu (półprzezroczysty `void`), okno 960×824 jak Ustawienia, tytuł z kreską `blood` (Z16: bez
+# obecnego `logo_mark` – logo powstaje w Z23), nazwy sekcji LabelTitle `bone`, wiersze Pixelify `bone-shade`.
 class_name CreditsScreen
 extends Control
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	MenuBits.dim(self)
 	_build()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _notification(what: int) -> void:
@@ -49,7 +52,6 @@ func _build() -> void:
 	var col := MenuBits.window(self, 960, 18, 824)
 	var head := UiBits.hbox(24)
 	head.alignment = BoxContainer.ALIGNMENT_BEGIN
-	head.add_child(MenuBits.art(&"logo_mark", Vector2(96, 96)))
 	var tt := MenuBits.title(tr("UI_CREDITS_TITLE"))
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -62,31 +64,47 @@ func _build() -> void:
 	list.custom_minimum_size = Vector2(860, 0)
 	scroll.add_child(list)
 	col.add_child(scroll)
-	var sections := load_sections()
-	if sections.is_empty():
-		list.add_child(MenuBits.body(tr("UI_CREDITS_EMPTY"), Pal.FLESH))
-	for s: Variant in sections:
-		var title := _text(s, "title_key", "title")
-		if title != "":
-			var t := UiBits.label(title, &"LabelTitle", Pal.BONE)
-			t.uppercase = true
-			list.add_child(t)
-		var lines: Array = (s as Dictionary).get("lines", []) if s is Dictionary else []
-		for ln: Variant in lines:
-			list.add_child(MenuBits.body(_text(ln, "text_key", "text")))
-	var fonts := UiBits.label(tr("UI_CREDITS_FONTS"), &"LabelTitle", Pal.BONE)
-	fonts.uppercase = true
-	list.add_child(fonts)
-	for f: String in ["Silkscreen – Jason Kottke (SIL OFL 1.1)",
-			"BT Silkscreen PL – Silkscreen + Polish glyphs (SIL OFL 1.1)",
-			"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)"]:
-		list.add_child(MenuBits.body(f))
+	fill(list)
 	var foot := UiBits.hbox(18)
 	foot.alignment = BoxContainer.ALIGNMENT_END
-	var back := MenuBits.button(tr("UI_BACK"), &"ButtonPrimary", 220)
+	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 72), true)
 	back.pressed.connect(func() -> void:
 		AudioHub.play("ui_back")
 		get_tree().call_group(&"main", &"close_screen"))
 	foot.add_child(back)
 	col.add_child(foot)
 	back.grab_focus.call_deferred()
+
+
+## Lista twórców do kontenera (Z17: zakładka CREDITS w Ustawieniach, napisy końcowe CreditsRoll i ten ekran):
+## sekcje z data/credits.json (tytuł LabelTitle `bone`, wiersze Pixelify `bone-shade`) + stała sekcja FONTS.
+## `center` – wyśrodkowane (napisy końcowe).
+static func fill(list: VBoxContainer, center := false) -> void:
+	var align := HORIZONTAL_ALIGNMENT_CENTER if center else HORIZONTAL_ALIGNMENT_LEFT
+	var sections := load_sections()
+	if sections.is_empty():
+		var e := MenuBits.body(TranslationServer.translate("UI_CREDITS_EMPTY"), Pal.FLESH)
+		e.horizontal_alignment = align
+		list.add_child(e)
+	for s: Variant in sections:
+		var title := _text(s, "title_key", "title")
+		if title != "":
+			var t := UiBits.label(title, &"LabelTitle", Pal.BONE)
+			t.uppercase = true
+			t.horizontal_alignment = align
+			list.add_child(t)
+		var lines: Array = (s as Dictionary).get("lines", []) if s is Dictionary else []
+		for ln: Variant in lines:
+			var b := MenuBits.body(_text(ln, "text_key", "text"))
+			b.horizontal_alignment = align
+			list.add_child(b)
+	var fonts := UiBits.label(TranslationServer.translate("UI_CREDITS_FONTS"), &"LabelTitle", Pal.BONE)
+	fonts.uppercase = true
+	fonts.horizontal_alignment = align
+	list.add_child(fonts)
+	for f: String in ["Silkscreen – Jason Kottke (SIL OFL 1.1)",
+			"BT Silkscreen PL – Silkscreen + Polish glyphs (SIL OFL 1.1)",
+			"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)"]:
+		var fl := MenuBits.body(f)
+		fl.horizontal_alignment = align
+		list.add_child(fl)

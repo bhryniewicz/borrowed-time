@@ -1,6 +1,6 @@
-# Tooltip Zsypu z zakupami (M7 §8; brak makiety – styl PanelTooltip jak `.cl-tip` systemu): `THE CHUTE`, fala
-# `2 EVERY 0:12`, `NEXT WAVE 0:06`, Tłum `CROWD 1 / 4` (zakup na ścianie – mocowanie `RING 80`), Sito
-# `SIEVE 0 / 4` z przyciskiem `SIEVE · 50` (Dusze, akcja `buy_sieve`), `RARE 5%`, Naznaczeni `MARKED 9%`
+# Tooltip Zsypu (M7 §8; brak makiety – styl PanelTooltip jak `.cl-tip` systemu): `THE CHUTE`, fala
+# `2 EVERY 0:12`, Tłum `CROWD 1 / 4` i Sito `SIEVE 0 / 4` – tylko poziomy (Z08, D220: kucie i Sito kupuje się
+# w Ladzie – `buy_counter {item: crowd|sieve}`), `RARE 5%`, Naznaczeni `MARKED 9%`
 # (klepsydra; szansa dla następnej zwykłej ofiary – rośnie z pity). Dane: snapshot `chute` (M7); brak pola → wiersz
 # ukryty. Nic nie liczy.
 class_name ChuteTip
@@ -28,9 +28,7 @@ func _notification(what: int) -> void:
 
 func refresh() -> void:
 	var ch: Dictionary = Run.snapshot().get("chute", {}) if Run.is_alive else {}
-	var acts: Array = SurvivorBits.actions()
-	var sieve := SurvivorBits.find(acts, ["buy_sieve"])
-	var key := "%s|%s|%s" % [JSON.stringify(ch), JSON.stringify(sieve), TranslationServer.get_locale()]
+	var key := "%s|%s" % [JSON.stringify(ch), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
@@ -49,7 +47,7 @@ func refresh() -> void:
 			"max": int(ch.get("crowd_max", 0))}), null))
 	if ch.has("sieve_level"):
 		_col.add_child(_level_row(&"icon_sieve", tr("UI_SIEVE_LEVEL_FMT").format({"n": int(ch["sieve_level"]),
-			"max": int(ch.get("sieve_max", 0))}), _sieve_button(sieve) if not sieve.is_empty() else null))
+			"max": int(ch.get("sieve_max", 0))}), null))
 	if ch.has("rare_pct"):
 		_col.add_child(_level_row(&"icon_weight_innocent", tr("UI_RARE_FMT").format(
 			{"p": TextFmt.fmt(ch["rare_pct"], "num")}), null))
@@ -68,28 +66,3 @@ func _level_row(icon: StringName, text: String, right: Control) -> HBoxContainer
 	if right != null:
 		row.add_child(right)
 	return row
-
-
-## `SIEVE · 50` (ikona Dusz): `buy_sieve`; brak Dusz → cena `alarm` + przycisk void-2; MAX → napis.
-func _sieve_button(a: Dictionary) -> Control:
-	var cost: Dictionary = a.get("cost", {})
-	if cost.is_empty() and str(a.get("why_disabled", "")) == "max":
-		return UiBits.label(tr("UI_MAX"), &"LabelLabel", Pal.FLESH_DARK)
-	var b := RoomBits.small_button("")
-	var ok := bool(a.get("enabled", false))
-	b.disabled = not ok
-	var row := UiBits.hbox(6)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.add_child(UiBits.label(tr("ACTION_BUY_SIEVE"), &"LabelLabel", null if ok else Pal.FLESH_DARK))
-	row.add_child(RoomBits.price_row("souls", int(cost.get("souls", 0)), &"LabelLabel",
-		not ok and str(a.get("why_disabled", "")) == "no_souls"))
-	b.add_child(row)
-	var fit := func() -> void: b.custom_minimum_size = row.get_combined_minimum_size() + Vector2(24, 16)
-	row.minimum_size_changed.connect(fit)
-	fit.call()
-	if not ok:
-		b.tooltip_text = SurvivorBits.why(a)
-	b.pressed.connect(func() -> void:
-		SurvivorBits.decide(a)
-		_key = "")
-	return b

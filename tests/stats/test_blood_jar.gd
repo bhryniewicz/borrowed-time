@@ -20,10 +20,10 @@ func after_each() -> void:
 
 func test_blood_jar_40_45_15() -> void:
 	var m := Run.machines.build(&"blood_jar", true)
-	var pv := Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var pv := Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"plain"))
 	var counts := {"survived": 0, "died": 0, "backfire": 0}
 	for i in N:
-		m.victims.append(Run.victims.make_victim(&"medium", &"greed", &"plain"))
+		m.victims.append(Run.victims.make_victim(&"medium", &"plain"))
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
 		var k := "survived" if o["outcome"] == "spared" else ("backfire" if bool(o.get("backfire", false)) else "died")

@@ -11,23 +11,30 @@ const SECTION := "settings"
 const BLOOD_MODES: Array[StringName] = [&"full", &"reduced"]
 ## D27: domyslnie pelny ekran bez pasow (fractional); integer = opcja.
 const SCALE_MODES: Array[StringName] = [&"fractional", &"integer"]
-## Rozmiary okna (VIDEO → Window size, kamien M12 §2). Pierwszy = najmniejszy.
-const WINDOW_SIZES: Array[String] = ["1280x720", "1600x900", "1920x1080"]
+## Rozmiary okna (VIDEO → Window size, kamien M12 §2; Z01: + 1280x800, 2560x1440). Pierwszy = najmniejszy.
+## Rozmiar wiekszy niz uzyteczny obszar ekranu jest przycinany przy stosowaniu (fit_window_rect).
+const WINDOW_SIZES: Array[String] = ["1280x720", "1280x800", "1600x900", "1920x1080", "2560x1440"]
+## Domyslny rozmiar okna (i wartosc dla klucza spoza listy).
+const DEFAULT_WINDOW_SIZE := "1920x1080"
 const LOCALES: Array[String] = ["en", "pl"]
 ## Szyny audio (Audio, AudioServer) dla kluczy volume_*.
 const VOLUME_BUSES := {
 	&"volume_master": &"Master", &"volume_music": &"Music", &"volume_sfx": &"SFX", &"volume_voice": &"Voice",
+	&"volume_clock": &"Clock",
 }
 ## Klucze dozwolone w set_value (= nazwy pol).
 const KEYS: Array[StringName] = [
 	&"blood_mode", &"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
-	&"volume_voice", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
+	&"volume_voice", &"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
 	&"tutorial_skip", &"content_warning_seen", &"intro_seen", &"circle",
 ]
 
 var path: String = PATH
 ## false = set_value nie zapisuje pliku (testy, symulacja).
 var persist: bool = true
+## Q-266: proces uruchomiony z testow / sond (tests/…) albo symulacji (--sim) – nigdy nie zapisuje prawdziwego pliku
+## gracza (user://settings.cfg), nawet gdy test wlaczy persist (sonda z reduce_motion = true wylaczyla graczowi ruch).
+var test_process: bool = false
 
 var blood_mode: StringName = &"full"
 var reduce_motion: bool = false
@@ -37,11 +44,13 @@ var volume_music: float = 1.0
 var volume_sfx: float = 1.0
 ## M12: blipy demona (szyna Voice).
 var volume_voice: float = 1.0
+## Z18 (D211): tykanie zegara (szyna Clock) – suwak „Zegar” w Ustawieniach (AUDIO).
+var volume_clock: float = 1.0
 var locale: String = "en"
 var fullscreen: bool = false
 var scale_mode: StringName = &"fractional"
 ## M12: rozmiar okna w trybie okienkowym (WINDOW_SIZES).
-var window_size: String = "1920x1080"
+var window_size: String = DEFAULT_WINDOW_SIZE
 var vsync: bool = true
 ## Dziennik zdarzen do user://logs/<seed>.jsonl w grze z ekranem (M0 §7.7).
 var debug_log: bool = false
@@ -52,6 +61,25 @@ var content_warning_seen: bool = false
 var intro_seen: bool = false
 ## M12 (D133): Krag kolejnych zyc wybrany w menu; 0 = najwyzszy odblokowany (Meta.circle_unlocked).
 var circle: int = 0
+
+
+func _init() -> void:
+	var args := OS.get_cmdline_args()
+	args.append_array(OS.get_cmdline_user_args())
+	test_process = is_test_args(args)
+	if test_process:
+		persist = false
+
+
+## Q-266: argumenty procesu z testu/sondy: skrypt albo scena z tests/ (res://tests/…, tests/scenes/…, tests/run.gd),
+## --sim (headless_runner) albo --no-persist.
+static func is_test_args(args: PackedStringArray) -> bool:
+	for a: String in args:
+		var x := a.replace("\\", "/")
+		if x.begins_with("res://tests/") or x.begins_with("tests/") or x.contains("/tests/scenes/") \
+				or x.ends_with("tests/run.gd") or x == "--sim" or x == "--no-persist":
+			return true
+	return false
 
 
 func to_dict() -> Dictionary:
@@ -74,6 +102,8 @@ func load_settings() -> bool:
 
 
 func save_settings() -> bool:
+	if test_process and path == PATH:
+		return false  # Q-266: test/sonda nie nadpisuje pliku gracza
 	var cfg := ConfigFile.new()
 	var d := to_dict()
 	for key: String in d:
@@ -89,10 +119,11 @@ func reset() -> void:
 	volume_music = 1.0
 	volume_sfx = 1.0
 	volume_voice = 1.0
+	volume_clock = 1.0
 	locale = "en"
 	fullscreen = false
 	scale_mode = &"fractional"
-	window_size = WINDOW_SIZES[WINDOW_SIZES.size() - 1]
+	window_size = DEFAULT_WINDOW_SIZE
 	vsync = true
 	debug_log = false
 	tutorial_skip = false
@@ -161,8 +192,38 @@ func apply_video(resize: bool = true) -> void:
 		)
 	if not fullscreen and resize:
 		var size := window_size_px()
-		if size != Vector2i.ZERO and DisplayServer.window_get_size() != size:
-			DisplayServer.window_set_size(size)
+		if size == Vector2i.ZERO:
+			return
+		# Z01: okno nie moze byc wyzsze/szersze niz uzyteczny obszar ekranu (Mac: belka menu i Dock) – inaczej
+		# dol gry jest uciety. Belka tytulowa okna (dekoracje) liczona osobno.
+		var screen := DisplayServer.window_get_current_screen()
+		var usable := DisplayServer.screen_get_usable_rect(screen)
+		var deco := DisplayServer.window_get_size_with_decorations() - DisplayServer.window_get_size()
+		var fit := fit_window_rect(size, usable, deco)
+		if DisplayServer.window_get_size() != fit.size:
+			DisplayServer.window_set_size(fit.size)
+		DisplayServer.window_set_position(fit.position)
+
+
+## Z01 (czysta funkcja, test bez okna): prostokat okna (pozycja obszaru klienta + rozmiar) dla zadanego rozmiaru
+## `want` w uzytecznym obszarze ekranu `usable` (bez belki systemu i Docka), z dekoracjami okna `deco`
+## (szer./wys. ramki i belki tytulowej). Gdy okno z dekoracjami sie nie miesci – zmniejsza je z zachowaniem
+## proporcji zadanego rozmiaru (dla rozmiarow 16:9 = 16:9). Wynik wysrodkowany w `usable`.
+static func fit_window_rect(want: Vector2i, usable: Rect2i, deco: Vector2i = Vector2i.ZERO) -> Rect2i:
+	if want.x <= 0 or want.y <= 0 or usable.size.x <= 0 or usable.size.y <= 0:
+		return Rect2i(usable.position, want)
+	var d := Vector2i(maxi(deco.x, 0), maxi(deco.y, 0))
+	var room := Vector2i(maxi(usable.size.x - d.x, 1), maxi(usable.size.y - d.y, 1))
+	var size := want
+	if want.x > room.x or want.y > room.y:
+		var k := minf(float(room.x) / want.x, float(room.y) / want.y)
+		size = Vector2i(mini(floori(want.x * k), room.x), mini(floori(want.y * k), room.y))
+	var outer := size + d
+	var pos := usable.position + (usable.size - outer) / 2
+	# obszar klienta zaczyna sie pod belka tytulowa (dekoracje: zakladamy belke u gory, ramki boczne rowno)
+	@warning_ignore("integer_division")
+	pos += Vector2i(d.x / 2, d.y - d.x / 2)
+	return Rect2i(pos, size)
 
 
 func _assign(key: StringName, value: Variant) -> void:
@@ -180,7 +241,7 @@ func _assign(key: StringName, value: Variant) -> void:
 			locale = l if LOCALES.has(l) else LOCALES[0]
 		&"window_size":
 			var w := str(value)
-			window_size = w if WINDOW_SIZES.has(w) else WINDOW_SIZES[WINDOW_SIZES.size() - 1]
+			window_size = w if WINDOW_SIZES.has(w) else DEFAULT_WINDOW_SIZE
 		&"circle":
 			circle = maxi(0, int(value))
 		_:

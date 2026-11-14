@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja m0–m12+v3 PRZECHODZI 2026-11-10 (Q-249), P-082/Q-250/Q-251/Q-248 otwarte, seedy kampanii co 1000, pułapki (uśpienie Maca, zapis data/)
+- [Stan silnika](stan-po-pivocie.md) — Z26 14.11 (P-090–092, zamrożona kopia gry), regresja m0–m12+v3 PRZECHODZI 10.11 (Q-249), P-082/Q-250/251/248 otwarte, pułapki

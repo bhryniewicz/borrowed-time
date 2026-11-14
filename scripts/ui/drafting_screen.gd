@@ -168,6 +168,7 @@ func _ready() -> void:
 		s.connect(func(_p: Dictionary) -> void: _sig = "")
 	EventBus.schematic_bought.connect(_on_bought)
 	refresh()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _process(_delta: float) -> void:
@@ -476,8 +477,9 @@ func _build_side(snap: Dictionary) -> void:
 		tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if int(n.get("series_size", 1)) > 1:
 			tags.add_child(_tag(tr("UI_SCHEM_SERIES_FMT").format({"n": int(n["series_size"])})))
-		if str(n.get("sin", "")) != "":
-			tags.add_child(_tag(tr("UI_SCHEM_SIN_FMT").format({"sin": tr("SIN_" + str(n["sin"]).to_upper())})))
+		var bonus := roundi(float(n.get("loot_bonus_pct", 0.0)) * 100.0)  # Z09 (D218): premia Maszyny zamiast grzechu
+		if bonus > 0:
+			tags.add_child(_tag(tr("UI_LOOT_BONUS_FMT").format({"n": bonus})))
 		if int(n.get("tier", 1)) > 1:
 			tags.add_child(_tag(tr("UI_SCHEM_CRYSTAL_SLOT"), &"icon_crystal_quartz"))
 		if tags.get_child_count() > 0:

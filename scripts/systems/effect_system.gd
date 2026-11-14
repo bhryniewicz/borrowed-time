@@ -663,7 +663,8 @@ func _apply_m7(type: StringName, effect: Dictionary, source: StringName) -> bool
 
 ## Typy M4 (krysztaly, Zaplecze, Lada, zetony), M5 (schematic_goal_met) i M6 (pomocnicy) – wydzielone z apply_effect.
 func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool:
-	if type == &"hire_helper" or type == &"start_with_helper" or M7_TYPES.has(type) or M8_TYPES.has(type):
+	if type == &"hire_helper" or type == &"start_with_helper" or type == &"chute_upgrade" or M7_TYPES.has(type) \
+			or M8_TYPES.has(type):
 		return _apply_m6(type, effect, source)
 	match type:
 		&"add_crystal", &"add_crystal_start":
@@ -701,6 +702,15 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 	return false
 
 
+## Z08 (D207, D220): Tlum / Sito / kucie pierscieni tylko z Lady – CounterSystem juz zaplacil. false = max.
+func _chute_upgrade(effect: Dictionary, source: StringName) -> bool:
+	var path := StringName(str(effect.get("path", "")))
+	if Run.chute == null or Run.chute.next_level(path).is_empty():
+		return false
+	Run.chute.apply_level(path, source)
+	return true
+
+
 ## Typy M6 (pomocnicy): hire_helper – najem z Lady (CounterSystem dopisuje price/currency/machine do efektu),
 ## start_with_helper – pomocnik na start (HelperSystem.start_life czyta start_helpers).
 func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool:
@@ -708,6 +718,8 @@ func _apply_m6(type: StringName, effect: Dictionary, source: StringName) -> bool
 		return _apply_m7(type, effect, source)
 	if M8_TYPES.has(type):
 		return _apply_m8(type, effect, source)
+	if type == &"chute_upgrade":
+		return _chute_upgrade(effect, source)
 	if type == &"hire_helper":
 		return Run.helpers != null and Run.helpers.hire(StringName(str(effect.get("class", ""))),
 			int(effect.get("price", 0)), StringName(str(effect.get("currency", ""))), int(effect.get("machine", -1)))

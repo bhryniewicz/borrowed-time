@@ -3,6 +3,8 @@ extends GutTest
 # Ostatnie nie do zerwania i nie do zapieczetowania, Zerwanie zdejmuje zrodlo shackle:<id>, typy periodic i
 # once_per_life (effects_catalog implemented).
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
 
@@ -12,6 +14,7 @@ var fx: EffectSystem
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

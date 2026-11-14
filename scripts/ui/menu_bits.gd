@@ -172,6 +172,12 @@ static func mmss(s: float) -> String:
 	return "%d:%02d" % [t / 60, t % 60]
 
 
+## Lata zapisanego życia (Z16, druga linia CONTINUE) z nagłówka zapisu (`years` w Save.run_info, Q-273).
+## null = zapis sprzed Q-273 (bez pola) – linia bez Lat.
+static func save_years(info: Dictionary) -> Variant:
+	return float(info["years"]) if info.has("years") else null
+
+
 ## Blip demona przy pisaniu (AudioHub `demon_blip_low|mid|high`): co drugi widoczny znak, wysokość z kodu litery.
 static func blip(text: String, idx: int) -> void:
 	if idx < 0 or idx >= text.length() or idx % 2 == 1:

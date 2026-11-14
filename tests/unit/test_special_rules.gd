@@ -29,8 +29,8 @@ func _b(path: String) -> float:
 	return float(DB.balance.get_value(path, 0.0))
 
 
-func _v(sin: StringName = &"greed", weight: StringName = &"medium") -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(weight, sin, &"plain")
+func _v(weight: StringName = &"medium") -> VictimSystem.VictimInst:
+	return Run.victims.make_victim(weight, &"plain")
 
 
 func _run(m: MachineSystem.MachineInst, n: int) -> void:
@@ -163,21 +163,26 @@ func test_breath_chamber_survivor_pts() -> void:
 	assert_gt(rec.call(&"count", "survivor_appeared"), 5, "regula czyta resolve.breath_survivor_pts")
 
 
-func test_sin_match_iron_maiden_pride() -> void:
-	var m := Run.machines.build(&"iron_maiden", true)
-	var v := _v(&"pride")
-	var pv := Run.resolve.preview(m, v)
-	assert_true(pv["sin_match"])
-	var def := DB.machine(&"iron_maiden") as MachineDef
-	assert_eq(int(pv["blood"]), ResolveSystem.round_currency(v.blood * def.loot_mult
-		* (1.0 + Run.effects.stat(&"sin_match_bonus_pct"))))
-	assert_false(Run.resolve.preview(m, _v(&"greed"))["sin_match"])
+## Z09 (D218): Zelazna Panna i Krzeslo Igiel – stala premia +7% do sumy premii (srednia dawnego SIN MATCH), dla
+## kazdej ofiary; bez pola sin_match.
+func test_iron_maiden_flat_bonus() -> void:
+	for id: StringName in [&"iron_maiden", &"needle_chair"]:
+		var m := Run.machines.build(id, true)
+		var def := DB.machine(id) as MachineDef
+		assert_almost_eq(def.loot_bonus_pct, 0.5 / 7.0, 0.005, "%s: 0,5 × 1/7" % id)
+		var v := _v(&"heavy")
+		var pv := Run.resolve.preview(m, v)
+		assert_false(pv.has("sin_match"))
+		var cur := "blood" if def.family == &"verdict" else "souls"
+		var base := v.blood if cur == "blood" else v.souls
+		var mult := Run.effects.stat(&"blood_mult_verdict") if cur == "blood" else Run.effects.stat(&"souls_mult_penance")
+		assert_eq(int(pv[cur]), ResolveSystem.round_currency(base * def.loot_mult * (1.0 + def.loot_bonus_pct) * mult))
 
 
-func test_sin_match_clock_collar_sloth_20pts() -> void:
+func test_clock_collar_base_43() -> void:
 	var m := Run.machines.build(&"clock_collar", true)
-	var pv := Run.resolve.preview(m, _v(&"sloth"))
-	assert_almost_eq(float(pv["p_survive"]), (40.0 + _b("resolve.sin_match_trial_pts")) / 100.0, 0.0001)
+	var pv := Run.resolve.preview(m, _v())
+	assert_almost_eq(float(pv["p_survive"]), 0.43, 0.0001, "40 + 20/7 ≈ 43 (Z09/D218)")
 
 
 func test_tier1_no_crystal_slot_release() -> void:

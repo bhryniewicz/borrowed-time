@@ -84,6 +84,8 @@ var envelopes: EnvelopeSystem = null
 var hand: HandSystem = null
 ## M10: drzewko Maszyny (na to zycie, za piasek; nie tickuje – poza systems).
 var upgrades: UpgradeTreeSystem = null
+## Z24 (D225): Danina demona (demon_tribute).
+var tribute: TributeSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -140,8 +142,9 @@ func start(opts: Dictionary = {}) -> void:
 	envelopes = EnvelopeSystem.new(effects, demon)
 	hand = HandSystem.new(effects)
 	upgrades = UpgradeTreeSystem.new(effects)
+	tribute = TributeSystem.new(demon)
 	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, envelopes,
-		schematics, demon, tutorial, life]
+		schematics, tribute, demon, tutorial, life]
 	is_alive = true
 
 
@@ -161,6 +164,7 @@ func start_floor() -> void:
 	helpers.start_life()
 	backroom.start_life()
 	counter.start_life()
+	tribute.start_life()
 	envelopes.start_life()
 	chute.start_life()
 
@@ -378,6 +382,7 @@ func snapshot() -> Dictionary:
 		"upgrades": upgrades.to_json() if upgrades != null else {},
 		"demon": demon.state_json() if demon != null else {},
 		"demon_phase": demon.phase() if demon != null else 1,
+		"tribute": tribute.to_json() if tribute != null else {},
 		"cellar_panel": CellarPanel.to_json() if is_alive and machines != null else {},
 		"tutorial": tutorial.to_json() if tutorial != null else {},
 	}

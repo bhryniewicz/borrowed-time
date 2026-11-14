@@ -8,10 +8,14 @@ const PROBE := "ŻĄDŁO · ZAŻÓŁĆ GĘŚLĄ JAŹŃ"
 
 func _ready() -> void:
 	var cellar: Node = $Cellar
-	(cellar.get_node("PlayField/Plaque/Plaque/Row/Text") as Label).text = PROBE  # v3 J4: tablica PlaqueJ4
 	var box := VBoxContainer.new()
 	box.position = Vector2(1580, 330)  # na prawym panelu J4 (zasoby)
 	cellar.add_child(box)
+	var head := Label.new()  # Z06: tablicy stanu nie ma na planszy – nagłówek Silkscreen 32 tutaj
+	head.theme_type_variation = &"LabelPlaque"
+	head.uppercase = true
+	head.text = PROBE
+	box.add_child(head)
 	var body := Label.new()
 	body.theme_type_variation = &"LabelBody"
 	body.text = "Zażółć gęślą jaźń 0123"

@@ -77,6 +77,7 @@ func _ready() -> void:
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply())
 	_apply()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _bg_rect() -> TextureRect:

@@ -28,7 +28,7 @@ Piwnica (`ScreenCellar`) to ekran, na którym gracz spędza całe życie; czas p
 
 ### 2.2 Ściana, Zsyp, pierścienie, posadzka – skrót (pełne w `05`, `03`)
 
-- Zsyp klikalny (tooltip: fala, Tłum/Sito, rzadcy, Naznaczeni, mnożnik wyceny). `NEXT WAVE 0:06` → `FALLING +2` → `CHUTE FULL · 3 WAITING`.
+- Zsyp klikalny (tooltip: fala, Tłum/Sito, rzadcy, Naznaczeni, mnożnik wyceny). czerwony timer fali (D216: bez `NEXT WAVE`) → `FALLING +2`; przy pełnych pierścieniach nadwyżka przepada – szary licznik `−N` nad Zsypem (`run.chute.lost`, zdarzenie `wave_lost` – D204, Z07; `CHUTE FULL · 3 WAITING` usunięte).
 - Ofiara: sprite 40×64 (zwykły) / 64×96 (rzadki); plakietka nad głową; klik = tooltip + wybór; rzadcy z poświatą `alarm`.
 - Maszyna 96×96; nad nią pasek cyklu, łup, `PULL!`, `START`, `BLOCKED 0:20`, `+1 TROPHY`; karta Ocalonego obok; pomocnik obok; kryształ na bryle. Ruch tylko przy pracy.
 - Plamy krwi zostają; tryb bez krwi ukrywa (`BloodStain` osobne elementy, F4).
@@ -63,6 +63,13 @@ Zawartość zakładek:
 Ukrywanie zakładek do pierwszego użycia – `14_samouczki.md` §2.
 
 ### 2.4 Dolny pasek i demon (W2)
+
+> **Z11 (D212, 14.11.2026) – reguły dla kodu (zastępują stały dymek, awatar na pasku i `CLICK HIM`):**
+> 1. Dymek na środku dołu + mała ikona demona **tylko gdy `run.speech` niepusty**; poza dymkiem nic.
+> 2. Kwestie przy zdarzeniach (`DemonSystem.say_event(cause, key)`, `kind: event`): `zone` – nowa strefa Wagi (`scales_changed`, `scales ≠ prev` → `DEMON_ZONE_<BLOODY|SOULFUL|EVEN>`), `rare` – rzadka ofiara przy pierścieniu (`victim_arrived.rare` → `DEMON_RARE_<INNOCENT|SPECIAL>`), `last_minute` – piasek przechodzi poniżej `demon.last_minute_s` 60 (`DEMON_LAST_MINUTE`), `fate_card` – karta Losu zadziałała (`card_applied.ok` → `DEMON_CARD_<GOOD|BAD>`). Każda przyczyna najwyżej co `demon.event_cooldown_s` 20 (ROBOCZE).
+> 3. Poza zdarzeniami kwestie rodzajów `demon.gap_kinds` (`dialog`, `comment`) najwyżej raz na `demon.speech_gap_s` 45 s (czas życia; czekają w kolejce). Samouczek i oferty – bez limitu (dźwignia: dopisać `tutorial` do `gap_kinds`; gęstość samouczka – Q-251). ROBOCZE.
+> 4. Czas dymka = pisanie (`DemonSystem.type_s`: długość tekstu EN z podstawieniami / `ui.demon_type_cps` 35 zn./s) + `ui.demon_hold_s` 4 s (samouczek: + `tutorial.speech_ttl_s` 4). UI pisze tekst litera po literze w tym samym tempie; klik kończy pisanie (UI) albo zamyka (`dismiss_speech`). Zdarzenie `demon_speech` ma `cause`, `type_s`.
+> 5. W logice nie ma licznika kliknięć demona ani `CLICK HIM`. Danina (Z24) używa tego samego dymka – rodzaj `tribute` (`17_danina.md`).
 
 | Element | Zasada |
 | --- | --- |
@@ -159,11 +166,11 @@ Ekrany **wycofane** (W4): Hazard (Bęben, Trzy Fiolki, Koło Demona, Gra z Demon
 | --- | --- |
 | Scena | `scenes/main/cellar.tscn` (`ScreenCellar`): `CellarFrame`, `Wall`, `Floor`, `BottomBar`, `SidePanel`; nakładki jako `CanvasLayer` z `Hourglass.push_pause` |
 | UI czyta | `GameState`, `MetaState`, `Stats.get_value`, słucha `EventBus`; **emituje intencje** przez `GameAPI.decide` (F11) |
-| Demon (M1, kod) | `DemonSystem` (`Run.demon`): `say(kind, key, ttl_s := -1 → demon.speech_ttl_s, args := {}, action := {})` – `kind` ∈ `tutorial`, `dialog`, `offer`; `dismiss()`, `current`, `queue`, `current_json()`, `mood()` (M1: `neutral`), `carry_over()`, `clear()`; oferta wypiera dialog (wraca na początek kolejki), dwóch ofert naraz nie ma; dialog odlicza ttl także w pauzie, oferta nie; zdarzenia `demon_speech {kind, key, args, ttl_s, queued}`, `demon_speech_ended {kind, key, reason: expired/dismissed/preempted}`; akcja `dismiss_speech`. Plan dalej: `offer(kind, duration_s)`; dane `data/demon/lines.tres` (`DemonLineDef`: `id`, `text_key`, `kind`: `tutorial/shackle/alarm/death/run_comment/offer/scene`, `once_per_game`, `once_per_life`, `cooldown_s`) |
+| Demon (M1, kod) | `DemonSystem` (`Run.demon`): `say(kind, key, ttl_s := -1 → ui.demon_hold_s, args := {}, action := {}, cause := "")` (+ czas pisania – Z11) – `kind` ∈ `tutorial`, `dialog`, `offer`, `comment`, `event` (Z11: `say_event(cause, key)`); `dismiss()`, `current`, `queue`, `current_json()`, `mood()` (M1: `neutral`), `carry_over()`, `clear()`; oferta wypiera dialog (wraca na początek kolejki), dwóch ofert naraz nie ma; dialog odlicza ttl także w pauzie, oferta nie; zdarzenia `demon_speech {kind, key, args, ttl_s, queued}`, `demon_speech_ended {kind, key, reason: expired/dismissed/preempted}`; akcja `dismiss_speech`. Plan dalej: `offer(kind, duration_s)`; dane `data/demon/lines.tres` (`DemonLineDef`: `id`, `text_key`, `kind`: `tutorial/shackle/alarm/death/run_comment/offer/scene`, `once_per_game`, `once_per_life`, `cooldown_s`) |
 | Sygnały | `demon_said(line_id)`, `demon_speech_closed(line_id)`, `demon_offer_shown(kind, ends_t)`, `demon_offer_hidden(kind, reason)`, `tab_changed(tab)`, `tab_unlocked(tab)`, `toast(text_key, args)`, `victim_selected(uid)`, `selection_cancelled`, `mood_changed(mood)`, `status_board_changed(text_key)` |
 | Theme | `assets/theme/main_theme.tres`: `Panel` (`void-2`, border `ink`, wewn. `panel`), `PanelPermanent` (`scab`), `Button`, `ButtonSecondary`, `DangerButton` (`alarm`), `Meter` (`sand`/`blood`/`grace`/`years`), `ShopTabs`, `Label` (`Caption`, `Heading`, `Timer`, `Speech`) |
 | Ustawienia | `Settings.blood_mode` (`full`/`reduced`), `reduce_motion`, `volume`, `locale`, `skip_tutorial` → `user://settings.cfg` |
-| Balans UI | `data/balance.json`: `speech_ttl_s` 5, `offer_window_s` 20, `run_comment_cd_s` 180, `toast_ttl_s` 3, `idle_pulse_s` 15 |
+| Balans UI | `data/balance.json`: `ui.demon_hold_s` 4 + `ui.demon_type_cps` 35 (Z11; było `speech_ttl_s` 5), `demon.speech_gap_s` 45, `demon.event_cooldown_s` 20, `demon.last_minute_s` 60, `offer_window_s` 20, `run_comment_cd_s` 180, `toast_ttl_s` 3, `idle_pulse_s` 15 |
 
 ---
 

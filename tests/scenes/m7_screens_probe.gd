@@ -22,6 +22,7 @@ func _ready() -> void:
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a == "--motion=reduced":
+			Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 			Settings.reduce_motion = true
 	Save.enabled = false
 	Meta.tutorial_flags = {}
@@ -74,7 +75,7 @@ func _setup() -> void:
 			var cellar := _find(get_tree().root, "Cellar")
 			cellar.call(&"_select", _ring_id(0))
 		"trial5":  # recenzja M7: Tłum (5 pierścieni), 5 Prób obok siebie, Szczególni – dymki nie mogą się nakładać
-			_decide(&"buy_crowd")
+			_decide(&"buy_counter", {"item": "crowd"})
 			var sp := [&"special_smith", &"special_clockmaker", &"special_priest", &"special_smith", &"innocent"]
 			for i in sp.size():
 				_ring(i, sp[i], &"wrath")
@@ -105,7 +106,7 @@ func _setup() -> void:
 
 ## Ofiary rzadkie i Naznaczony przy pierścieniach, Trofea z zabójstw (TrophyPop), Tłum 1 (mocowanie `RING`), lata.
 func _cellar_samples(m0: int) -> void:
-	_decide(&"buy_crowd")
+	_decide(&"buy_counter", {"item": "crowd"})
 	var rare := [[&"innocent", &"pride"], [&"special_clockmaker", &"greed"], [&"special_smith", &"wrath"],
 		[&"special_priest", &"pride"]]
 	for i in rare.size():
@@ -120,17 +121,18 @@ func _cellar_samples(m0: int) -> void:
 
 ## Trofeum z zabójstwa – ta sama funkcja systemu co ResolveSystem (`trophies.add`), emituje `trophy_added`.
 func _trophy(kind: StringName, weight: StringName, look: StringName, machine: int, special := &"") -> int:
-	var v := Run.victims.make_victim(weight, &"greed", look)
+	var v := Run.victims.make_victim(weight, look)
 	v.special_id = special
 	var t := Run.trophies.add(kind, v, machine)
 	return t.id if t != null else -1
 
 
 ## Ofiara przy pierścieniu i (jak po fali z Zsypu).
-func _ring(i: int, weight: StringName, sin: StringName) -> VictimSystem.VictimInst:
+## _sin: dawny grzech (Z09 – usuniety), argument ignorowany.
+func _ring(i: int, weight: StringName, _sin: StringName = &"") -> VictimSystem.VictimInst:
 	if i >= Run.chute.rings.size():
 		return null
-	var v := Run.victims.make_victim(weight, sin, &"plain")
+	var v := Run.victims.make_victim(weight, &"plain")
 	Run.chute.rings[i] = v
 	return v
 
@@ -142,7 +144,7 @@ func _ring_id(i: int) -> int:
 
 ## Ocalony na karcie przy Maszynie (SurvivorSystem.on_survivor – jak po ocaleniu w Maszynie).
 func _spawn(machine: int, weight: StringName) -> SurvivorSystem.SurvivorInst:
-	var v := Run.victims.make_victim(weight, &"greed", &"plain")
+	var v := Run.victims.make_victim(weight, &"plain")
 	return Run.survivors.on_survivor(Run.machines.get_inst(machine), v)
 
 

@@ -4,7 +4,8 @@
 # audio – Audio tylko slucha EventBus i czyta stan (Hourglass.alarm, Run.is_alive) do tykania.
 # Zasady: pula balance.audio.pool_size odtwarzaczy SFX, ten sam dzwiek najwyzej co audio.throttle_ms, wlasny
 # RandomNumberGenerator (wariacja wysokosci) – nie rusza strumieni Rng gry; brakujacy plik = cisza bez bledu;
-# glosnosci = szyny Master/Music/SFX/Voice (Settings.apply_audio). Muzyka: przejscie skokami glosnosci w
+# glosnosci = szyny Master/Music/SFX/Voice/Clock (Settings.apply_audio;
+# Clock – tykanie, Z18). Muzyka: przejscie skokami glosnosci w
 # audio.crossfade_steps krokach (bez krzywych). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
 class_name AudioHub
 extends Node
@@ -317,7 +318,8 @@ func _on_screen_changed(p: Dictionary) -> void:
 func _process(delta: float) -> void:
 	_step_fade(delta)
 	# Tykanie (czyta stan, nie zmienia go): co audio.tick_s, w alarmie co audio.alarm_tick_s; stoi w pauzie.
-	if not Run.is_alive or Hourglass.is_paused():
+	# Z18 (D211): tylko w ostatnich `clock.tick_last_s` sekundach piasku (audio.json), szyna Clock (suwak „Zegar”).
+	if not Run.is_alive or Hourglass.is_paused() or not clock_audible():
 		_tick_acc = 0.0
 		return
 	_tick_acc += delta
@@ -325,6 +327,12 @@ func _process(delta: float) -> void:
 	if every > 0.0 and _tick_acc >= every:
 		_tick_acc = 0.0
 		play_sound("tick")
+
+
+## Z18: zegar tyka tylko, gdy piasku zostało ≤ `clock.tick_last_s` (audio.json; brak klucza = zawsze, jak w M12).
+static func clock_audible() -> bool:
+	var last := float((DB.audio.get("clock", {}) as Dictionary).get("tick_last_s", -1.0))
+	return last < 0.0 or Hourglass.sand_s() <= last
 
 
 func _step_fade(delta: float) -> void:

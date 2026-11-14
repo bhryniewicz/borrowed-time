@@ -77,6 +77,42 @@ func test_window_size_apply() -> void:
 	assert_eq(Settings.window_size_px(), Vector2i(1920, 1080), "spoza listy = 1920×1080")
 	Settings.set_value(&"vsync", false)
 	assert_false(Settings.vsync)
+	for w: String in ["1280x800", "2560x1440"]:
+		assert_true(Settings.WINDOW_SIZES.has(w), "Z01: rozmiar %s na liscie" % w)
+
+
+## Z01: przyciecie okna do uzytecznego obszaru ekranu (czysta funkcja, bez okna).
+func test_fit_window_rect_fits_usable_area() -> void:
+	# Mac 1440x900: belka menu 25 px u gory, Dock 70 px na dole; belka tytulowa okna 28 px
+	var usable := Rect2i(0, 25, 1440, 805)
+	var r := Settings.fit_window_rect(Vector2i(1920, 1080), usable, Vector2i(0, 28))
+	assert_lte(r.size.y + 28, usable.size.y, "okno z belka miesci sie w pionie")
+	assert_lte(r.size.x, usable.size.x)
+	assert_almost_eq(float(r.size.x) / r.size.y, 16.0 / 9.0, 0.01, "16:9 zachowane")
+	assert_eq(r.size, Vector2i(1381, 777))
+	assert_gte(r.position.y - 28, usable.position.y, "belka tytulowa ponizej belki systemu")
+	assert_lte(r.position.y + r.size.y, usable.end.y, "dol okna nad Dockiem")
+	assert_almost_eq(float(r.position.x + r.size.x / 2.0), 720.0, 1.0, "wysrodkowane w poziomie")
+
+
+func test_fit_window_rect_keeps_small_size() -> void:
+	var usable := Rect2i(0, 0, 2560, 1400)
+	var r := Settings.fit_window_rect(Vector2i(1280, 720), usable, Vector2i.ZERO)
+	assert_eq(r.size, Vector2i(1280, 720), "mniejsze niz ekran – bez zmian")
+	assert_eq(r.position, Vector2i(640, 340), "wysrodkowane")
+
+
+func test_fit_window_rect_unreachable_size_clipped() -> void:
+	# 2560x1440 na ekranie 1512x982 (MacBook 14", Dock ukryty, belka 33)
+	var usable := Rect2i(0, 33, 1512, 949)
+	var r := Settings.fit_window_rect(Vector2i(2560, 1440), usable, Vector2i(0, 28))
+	assert_lte(r.size.y + 28, usable.size.y)
+	assert_lte(r.size.x, usable.size.x)
+	assert_almost_eq(float(r.size.x) / r.size.y, 16.0 / 9.0, 0.01)
+	# 16:10 zostaje 16:10
+	var r2 := Settings.fit_window_rect(Vector2i(1280, 800), Rect2i(0, 0, 1024, 700), Vector2i.ZERO)
+	assert_almost_eq(float(r2.size.x) / r2.size.y, 1.6, 0.01, "proporcje zadanego rozmiaru")
+	assert_lte(r2.size.y, 700)
 
 
 func test_volumes_clamped_and_on_bus() -> void:
@@ -122,3 +158,19 @@ func test_circle_select_bounds() -> void:
 	GameAPI.end_life(&"test")
 	Meta.circle_unlocked = 1
 	assert_eq(GameAPI.next_circle(), 1, "wybor powyzej odblokowanego = najwyzszy")
+
+
+## Q-266: proces z testu/sondy albo --sim nie zapisuje prawdziwego pliku gracza (nawet przy persist = true).
+func test_test_process_never_writes_player_file() -> void:
+	assert_true(Settings.is_test_args(PackedStringArray(["--path", ".", "res://tests/scenes/m7_screens_probe.tscn"])))
+	assert_true(Settings.is_test_args(PackedStringArray(["--path", ".", "tests/scenes/cellar_state_probe.tscn"])))
+	assert_true(Settings.is_test_args(PackedStringArray(["-s", "tests/run.gd"])))
+	assert_true(Settings.is_test_args(PackedStringArray(["--", "--sim", "--seed=1"])))
+	assert_true(Settings.is_test_args(PackedStringArray(["C:\\game\\tests\\scenes\\x_probe.tscn"])))
+	assert_false(Settings.is_test_args(PackedStringArray(["--path", ".", "res://scenes/main/main.tscn"])))
+	assert_false(Settings.is_test_args(PackedStringArray([])))
+	assert_true(Settings.test_process, "ten proces (GUT) jest testowy")
+	var old_path := Settings.path
+	Settings.path = Settings.PATH
+	assert_false(Settings.save_settings(), "plik gracza nie jest nadpisywany z testu")
+	Settings.path = old_path

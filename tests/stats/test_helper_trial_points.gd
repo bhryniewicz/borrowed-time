@@ -27,10 +27,10 @@ func _odds(cls: StringName) -> Array:
 		Run.helpers.dismiss(h)
 	var h2 := Run.helpers.add(cls, HelperSystem.ORIGIN_HIRE)
 	Run.helpers.assign(h2, m.id, false)
-	var shown := float(Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"greed", &"plain"))["p_survive"])
+	var shown := float(Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"plain"))["p_survive"])
 	var survived := 0
 	for i in N:
-		m.victims.append(Run.victims.make_victim(&"medium", &"greed", &"plain"))
+		m.victims.append(Run.victims.make_victim(&"medium", &"plain"))
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
 		if o["outcome"] == "spared":

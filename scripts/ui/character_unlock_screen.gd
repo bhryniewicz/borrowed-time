@@ -63,6 +63,7 @@ func _ready() -> void:
 	_build_chips()
 	_build_panel()
 	play_enter()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _bg_rect(tex: Texture2D) -> TextureRect:

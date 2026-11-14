@@ -81,7 +81,7 @@ func test_priority_queue() -> void:
 	EventBus.emit(&"counter_restocked", {})
 	assert_eq(rec.count("tutorial_shown"), 0, "demon mowi – kwestie czekaja")
 	assert_eq(rec.count("tutorial_queued"), 2)
-	GameAPI.advance(DB.balance.s_to_ticks(1.0) + 2)
+	GameAPI.advance(DB.balance.s_to_ticks(1.0 + DemonSystem.type_s("DEMON_LIFE_RESTART", {"n": 1})) + 2)
 	assert_eq(_shown(), ["FIRST_RESTOCK"], "wyzszy priorytet pierwszy")
 	Run.demon.dismiss()
 	GameAPI.advance(2)

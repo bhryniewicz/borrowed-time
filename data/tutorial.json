@@ -63,7 +63,7 @@
       "milestone": "M2",
       "priority": 10,
       "screen": "any",
-      "hint_target": "chute",
+      "hint_target": "machine",
       "skippable": true,
       "once_per": "game"
     },
@@ -139,7 +139,7 @@
     {
       "flag": "FULL_FLOOR",
       "key": "TUT_FULL_FLOOR",
-      "event": "chute_full",
+      "event": "wave_lost",
       "delay_s": 0,
       "milestone": "M2",
       "priority": 10,
@@ -389,21 +389,6 @@
       "priority": 10,
       "screen": "any",
       "hint_target": "machine_start",
-      "skippable": true,
-      "once_per": "game"
-    },
-    {
-      "flag": "FIRST_SIN_MATCH",
-      "key": "TUT_FIRST_SIN_MATCH",
-      "event": "victim_placed",
-      "delay_s": 0,
-      "milestone": "M5",
-      "match": {
-        "sin_match": true
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "sin_match",
       "skippable": true,
       "once_per": "game"
     },
@@ -899,21 +884,6 @@
       "priority": 10,
       "screen": "any",
       "hint_target": "shackles",
-      "skippable": true,
-      "once_per": "game"
-    },
-    {
-      "flag": "FIRST_TRIBUTE",
-      "key": "TUT_FIRST_TRIBUTE",
-      "event": "counter_bought",
-      "delay_s": 0,
-      "milestone": "M9",
-      "match": {
-        "item": "tribute"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "counter_item",
       "skippable": true,
       "once_per": "game"
     },

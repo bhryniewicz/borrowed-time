@@ -5,7 +5,8 @@ extends Resource
 
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
 const SLOT_SIZES: Array[int] = [1, 2, 4]
-const TAGS: Array[StringName] = [&"series", &"sin"]
+## Z09 (D206, D218): tag sin usuniety razem z grzechami.
+const TAGS: Array[StringName] = [&"series"]
 ## Reguly szczegolne (M5, mechaniki/03 §2.9): parametry w balance.json → resolve.*.
 const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_survivor", &"coil_fixed", &"jar_backfire"]
 
@@ -34,12 +35,13 @@ const RULES: Array[StringName] = [&"wheel_streak", &"cage_slow", &"breath_surviv
 ## Przerwa po cyklu; < 0 = stat machine_cooldown_s (balance machines.cooldown_s, M11: 1 s).
 @export var cooldown_s: float = -1.0
 @export_range(0, 1) var crystal_slots: int = 0
-## Tagi M10: series, sin (tier I – brak).
+## Tagi M10: series (tier I – brak).
 @export var tags: Array[StringName] = []
 ## Seria (M5): ile ofiar naraz (2–3); start cyklu, gdy komplet albo po machines.series_wait_s od pierwszej.
 @export_range(1, 3) var series_size: int = 1
-## Grzech dla tagu sin (pusty = brak).
-@export var sin_id: StringName = &""
+## Z09 (D218): stala premia do sumy premii lupu (Krew i Dusze; mechaniki/02 §2.3) – zastepuje Grzech: srednia
+## wartosc dawnego SIN MATCH (resolve.sin_match_loot 0.5 × szansa trafienia 1/7) ≈ 0.07. ROBOCZE.
+@export_range(0.0, 1.0) var loot_bonus_pct: float = 0.0
 ## Proba: bazowa szansa przezycia w punktach procentowych (0–100). ROBOCZE: tier I 50 (balans.md §7).
 @export_range(0, 100) var trial_base_survive: int = 0
 ## Szansa na Trofeum przy smierci (pkt). K1: Proba tier I 30; Wyrok tier I 0.
@@ -75,11 +77,9 @@ func _validate() -> PackedStringArray:
 		out.append("tier I nie kosztuje Zlomu (D14)")
 	for t in tags:
 		if not TAGS.has(t):
-			out.append("nieznany tag '%s' (M10: series, sin)" % t)
+			out.append("nieznany tag '%s' (M10: series)" % t)
 	if has_tag(&"series") and slot_size < 2:
 		out.append("tag series wymaga slot_size >= 2 (mechaniki/03 §5)")
-	if has_tag(&"sin") and sin_id == &"":
-		out.append("tag sin bez grzechu")
 	if has_tag(&"series") != (series_size > 1):
 		out.append("tag series wymaga series_size >= 2 (i odwrotnie)")
 	if series_size > slot_size:

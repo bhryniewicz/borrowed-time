@@ -28,7 +28,7 @@ func _b(path: String) -> Variant:
 
 
 func _put(weight: StringName = &"medium") -> SurvivorSystem.SurvivorInst:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"plain"))
 	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_ALEMBIC)
 	return s
 

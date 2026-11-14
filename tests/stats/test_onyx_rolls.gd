@@ -35,7 +35,7 @@ func test_onyx_verdict_rolls() -> void:
 	var back := 0
 	for i in N:
 		Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
-		var o := Run.resolve._kill(m, def, Run.victims.make_victim(&"medium", &"greed", &"plain"), 1.0, false, false)
+		var o := Run.resolve._kill(m, def, Run.victims.make_victim(&"medium", &"plain"), 1.0, false)
 		if bool(o["onyx_x3"]):
 			x3 += 1
 		if float(o["backfire_s"]) > 0.0:
