@@ -46,6 +46,7 @@ func test_delay_counts_in_pause() -> void:
 
 
 func test_flag_once_per_game() -> void:
+	DB.balance.override("hourglass.start_sand", 180)  # bezczynne zycie 3:00 (sekwencja kwestii sprzed D238)
 	GameAPI.start_life({"seed": 1})
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_false(Run.is_alive)
@@ -88,6 +89,7 @@ func test_skip_all() -> void:
 
 
 func test_death_line_carried_to_next_life() -> void:
+	DB.balance.override("hourglass.start_sand", 180)  # smierc w 200 s (sprzed D238)
 	GameAPI.start_life({"seed": 1})
 	Run.tutorial.trigger(&"INTRO")
 	Run.demon.dismiss()

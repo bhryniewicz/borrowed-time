@@ -60,10 +60,10 @@ func test_reset_frozen_in_pause() -> void:
 	var st := Run.streak
 	st.on_kill()
 	st.on_kill()
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(_window_s() * 2.0))
 	assert_eq(st.level, 1, "pauza nie wygasza Passy")
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"debug")
 
 
 func test_max_20() -> void:

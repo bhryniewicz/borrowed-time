@@ -21,7 +21,7 @@ func after_each() -> void:
 
 
 func test_stat_base_from_json() -> void:
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 180.0, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 600.0, 0.0001, "D238")
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.0, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"alarm_threshold_s"), 30.0, 0.0001)
 	assert_almost_eq(Run.effects.stat(&"kill_bonus_cap_s_per_min"), 15.0, 0.0001)
@@ -35,7 +35,8 @@ func test_stat_base_follows_balance_override() -> void:
 
 
 func test_mult_and_add_order() -> void:
-	# (180 + 30 + 60) × (1 + (0.9 − 1) + (1.2 − 1)) = 270 × 1.1 = 297
+	# (180 + 30 + 60) × (1 + (0.9 − 1) + (1.2 − 1)) = 270 × 1.1 = 297 (baza 180 przypieta – przyklad sprzed D238)
+	DB.balance.override("hourglass.start_sand", 180)
 	var fx := Run.effects
 	fx.add_mod(&"start_sand", &"add", 30.0, &"perk:sand_reserve")
 	fx.add_mod(&"start_sand", &"add", 60.0, &"perk:deep_reserve")
@@ -43,7 +44,9 @@ func test_mult_and_add_order() -> void:
 	fx.add_mod(&"start_sand", &"mult", 1.2, &"card:test")
 	assert_almost_eq(fx.stat(&"start_sand"), 297.0, 0.0001)
 	fx.add_mod(&"start_sand", &"layer", 2.0, &"test:layer")
-	assert_almost_eq(fx.stat(&"start_sand"), 594.0 if 594.0 <= 600.0 else 600.0, 0.0001)
+	assert_almost_eq(fx.stat(&"start_sand"), 594.0, 0.0001, "ponizej max 900")
+	fx.add_mod(&"start_sand", &"layer", 2.0, &"test:layer2")
+	assert_almost_eq(fx.stat(&"start_sand"), 900.0, 0.0001, "clamp do max (stats.json)")
 
 
 func test_formula_example_from_perki_00() -> void:
@@ -68,9 +71,9 @@ func test_remove_source() -> void:
 	Run.effects.add_mod(&"alarm_threshold_s", &"add", 30.0, &"perk:sand_reserve")
 	Run.effects.add_mod(&"start_sand", &"add", 60.0, &"card:x")
 	assert_eq(Run.effects.remove_source(&"perk:sand_reserve"), 2)
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 240.0, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 660.0, 0.0001)
 	assert_eq(Run.effects.remove_all("card:"), 1)
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 180.0, 0.0001)
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 600.0, 0.0001)
 	assert_eq(rec.count("effect_removed"), 3)
 
 
@@ -95,10 +98,10 @@ func test_timed_mod_expires_on_tick() -> void:
 
 func test_timed_mod_frozen_in_pause() -> void:
 	Run.effects.add_mod(&"sand_rate_mult", &"mult", 0.8, &"card:test", 20)
-	Hourglass.push_pause(&"envelope")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(200)
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 0.8, 0.0001, "E6: efekt na czas stoi w pauzie")
-	Hourglass.pop_pause(&"envelope")
+	Hourglass.pop_pause(&"debug")
 	GameAPI.advance(20)
 	assert_almost_eq(Run.effects.stat(&"sand_rate_mult"), 1.0, 0.0001)
 

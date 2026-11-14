@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=257 format=3]
+[gd_resource type="Theme" load_steps=259 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -1594,6 +1594,32 @@ content_margin_bottom = 0.0
 draw_center = false
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="sb_cycle_bg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.207843, 0.203922, 0.254902, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 1
+border_color = Color(0.105882, 0.101961, 0.113725, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="sb_cycle_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.694118, 0.545098, 0.545098, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 1
+border_color = Color(0.105882, 0.101961, 0.113725, 1)
+anti_aliasing = false
+
 [sub_resource type="StyleBoxTexture" id="sb_slider_track"]
 content_margin_left = 0.0
 content_margin_top = 12.0
@@ -1862,8 +1888,8 @@ MeterWave/base_type = &"ProgressBar"
 MeterWave/styles/background = SubResource("sb_meter_dark")
 MeterWave/styles/fill = SubResource("sb_fill_sand")
 MeterCycle/base_type = &"ProgressBar"
-MeterCycle/styles/background = SubResource("sb_meter_bg")
-MeterCycle/styles/fill = SubResource("sb_fill_sand")
+MeterCycle/styles/background = SubResource("sb_cycle_bg")
+MeterCycle/styles/fill = SubResource("sb_cycle_fill")
 PanelPull/base_type = &"PanelContainer"
 PanelPull/styles/panel = SubResource("sb_pull")
 PanelWave/base_type = &"PanelContainer"

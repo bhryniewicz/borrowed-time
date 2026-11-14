@@ -86,7 +86,7 @@ Bez czasu kreślenia.
 | Kiedy | `life_time_s` = **5:00**, potem co **10:00** (15:00, 25:00…) |
 | HUD | dolny pasek: awatar demona + dymek + przycisk `A DRAWING FOR YOU` z paskiem czasu **0:20** (jak Drobny Druk, W2) |
 | Niekliknięta | po 0:20 przepada do następnej |
-| Ekran | `ScreenDemonOffer` (pauza `offer`): 3 schematy na stole |
+| Ekran | `ScreenDemonOffer` (bez pauzy – D237, ttl leci): 3 schematy na stole |
 | Dobór | 3 schematy **z różnych rodzin**, tylko **do tier III włącznie**, tylko takie, które da się kupić od razu (poprzednik `owned`), tylko nie-`owned`; **cel pominięty** |
 | Gdy rodzina nie ma kandydata | mniej niż 3 karty (2 lub 1); gdy zero – oferta nie pojawia się (licznik idzie dalej) |
 | Wybór | 1 z 3 → węzeł przechodzi w `offered` (cel spełniony na stałe w tym życiu); płatność: schemat **tier II z oferty darmowy** (węzeł od razu `owned`), **tier III płatny** normalnie (D4) – płatny gracz może kupić później ze Stołu |
@@ -116,7 +116,7 @@ Przy życiu 20 min gracz widzi 2 oferty; przy 10 – jedną.
 
 ### 2.8 Pauza (C1, C2)
 
-Krąg I–II: `Hourglass.push_pause(&"drafting")`. Krąg III+: bez pauzy; każda sekunda przy Stole to koszt.
+Od D237 (14.11.2026) bez pauzy na każdym Kręgu – każda sekunda przy Stole to koszt (wcześniej: pauza `drafting` na Kręgu I–II, C2). Pole `circles.json → drafting_no_pause` bez efektu.
 
 ---
 
@@ -132,7 +132,7 @@ Krąg I–II: `Hourglass.push_pause(&"drafting")`. Krąg III+: bez pauzy; każda
 - **Reroll oferty bez lat:** nieaktywny.
 - **Demon Pamięta +25% przy zakupie schematu:** waluty ×1,25; piasek i Złom bez zmian (ROBOCZE).
 - **Rozbiórka ostatniej sztuki:** schemat zostaje `owned`.
-- **Stół na Kręgu III z otwartą ofertą:** oferta ma własną pauzę `offer` zawsze.
+- **Stół z otwartą ofertą:** od D237 ani Stół, ani oferta nie pauzują – ttl oferty leci.
 - **Dwie oferty naraz:** niemożliwe (kolejka).
 - **Drzewko Maszyny (`ScreenUpgradeTree`, U1):** osobny ekran; nie ma związku ze schematami.
 

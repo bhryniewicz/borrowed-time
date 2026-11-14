@@ -24,7 +24,7 @@
 
 ### 2.2 Pętla jednego życia (kroki)
 
-1. **Start życia:** postać (H1), Maszyna startowa stoi na posadzce, piasek `start_sand` = 3:00 (C4) + perki Klepsydry, 4 Gniazda (M4), 4 pierścienie, 2 Haki, 3 miejsca Chóru, 1 kocioł Alembiku, 2 miejsca pomocników, Ręka 2 sloty, Lata = 0, drzewko schematów zresetowane (tylko Maszyna startowa).
+1. **Start życia:** postać (H1), Maszyna startowa stoi na posadzce, piasek `start_sand` = 10:00 (D238, wcześniej 3:00 – C4) + perki Klepsydry, 4 Gniazda (M4), 4 pierścienie, 2 Haki, 3 miejsca Chóru, 1 kocioł Alembiku, 2 miejsca pomocników, Ręka 2 sloty, Lata = 0, drzewko schematów zresetowane (tylko Maszyna startowa).
 2. **Fala:** 2 ofiary na start, potem 2 co 15 s (O1). Ofiary stają przy pierścieniach z wyceną nad głową.
 3. **Decyzja gracza:** klik ofiary → klik Maszyny (O8). Maszyna pracuje `work_time` s (M11), wypłaca łup automatycznie (K6).
 4. **Łup:** Krew / Dusze do liczników; dodatkowy łup: **Trofeum** (`+1 TROPHY` → taca w Hakowni) albo **Ocalony** (karta przy Maszynie: CHÓR / ALEMBIK / REKRUTUJ).
@@ -76,21 +76,17 @@ flowchart TD
 
 ### 2.4 Co płynie, a co stoi
 
-Piasek zatrzymuje się **wyłącznie** przez `Hourglass.push_pause(reason)` / `pop_pause(reason)` (C1). Lata z czasu stoją razem z piaskiem (Lata 3.1). Liczniki efektów na czas (karty, boosty z Lady) stoją w pauzie (E6).
+Piasek zatrzymuje się **wyłącznie** przez `Hourglass.push_pause(reason)` / `pop_pause(reason)` (C1; od D237 tylko menu, samouczek, nakładki Lat i debug). Lata z czasu stoją razem z piaskiem (Lata 3.1). Liczniki efektów na czas (karty, boosty z Lady) stoją w pauzie (E6).
 
 | Ekran / stan | Piasek | Lata z czasu | Timery Maszyn i fal | Powód pauzy (`reason`) |
 | --- | --- | --- | --- | --- |
 | Piwnica (`ScreenCellar`) | **płynie** | płyną | działają | – |
 | Zaplecze (`ScreenBackroom` i pomieszczenia) | **płynie** | płyną | działają | – |
-| Budowa Maszyny (`ScreenBuildMachine`) | stoi | stoją | stoją | `build` |
-| Stół kreślarski (`ScreenSchematics`), Krąg I–II | stoi | stoją | stoją | `drafting` |
-| Stół kreślarski, Krąg III+ | **płynie** (C2) | płyną | działają | – |
-| Otwieranie Koperty (`ScreenEnvelopeOpen`) | stoi | stoją | stoją | `envelope` |
-| Lada Demona (`ScreenDemonCounter`) | stoi | stoją | stoją | `counter` |
+| Budowa Maszyny, Stół kreślarski (każdy Krąg), Otwieranie Koperty, Lada Demona, Oferta schematu, Drzewko Maszyny | **płynie** (D237, 14.11.2026 – czas leci zawsze) | płyną | działają | – |
 | Wybór Kajdan (`ScreenShackleChoice`) | stoi | stoją | stoją | `shackles` |
-| Oferta schematu (`ScreenDemonOffer`) | stoi | stoją | stoją | `offer` |
 | Scena Demona (`ScreenDemonScene`) | stoi | stoją | stoją | `demon_scene` |
-| Drzewko Maszyny (`ScreenUpgradeTree`) | stoi | stoją | stoją | `upgrade_tree` |
+| Koniec gry (plansza Kręgu) | stoi | stoją | stoją | `game_end` |
+| Modal samouczka | stoi | stoją | stoją | `tutorial_modal` |
 | Menu pauzy | stoi | stoją | stoją | `menu` |
 | Wybór Paktu (`ScreenPactChoice`, Krąg V+), wybór postaci, Drzewo Blizn, podsumowanie | poza życiem – piasek nie istnieje | – | – | – |
 | Karta Ocalonego przy Maszynie, Ręka otwarta, tooltipy, dymek demona | **płynie** | płyną | działają | – |
@@ -193,7 +189,7 @@ Esc: z pomieszczenia na mapę Zaplecza, z mapy do Piwnicy, z nakładki do Piwnic
 | Akcje (M3) | `begin_life`, `buy_perk {perk}`, `reset_tree`, `open_scar_tree`, `close_scar_tree`, `debug_add_scars` | `API.md` §2 – tylko między życiami (poza debug) |
 | Zdarzenia (M3) | `perk_carved`, `tree_reset`, `scars_changed`, `scar_found`, `borrowed_minute_used`, `effect_triggered`; `life_started.perks`, `life_settled` (summary §4.5 `API.md`) | |
 | `balance.json` (M3) | `life {scars_per_minute 2.0 (P-025, decyzja autora 2026-11-02 – do M9; w M9 wraca 1.0 + Lata × 0,5), scars_per_year 0.5, first_bonuses [...], scar_sources [], death_lines 5}`, `scar_tree {price_step_per_perk 1, one_active_pact_from_circle 5}` | wszystko ROBOCZE (D6 – Analityk po M3) |
-| Balans | `data/balance.json`: `start_sand` 180, `sand_rate` 1.0, `alarm_threshold_s` 30, `start_slots` 4, `start_rings` 4, `start_hooks` 2, `start_choir_slots` 3, `start_cauldrons` 1, `start_helper_slots` 2, `hand_slots` 2, `years_threshold` 100 | wszystkie nadpisywalne przez `DB.balance.override` / `--override` |
+| Balans | `data/balance.json`: `start_sand` 600 (D238), `sand_rate` 1.0, `alarm_threshold_s` 30, `start_slots` 4, `start_rings` 4, `start_hooks` 2, `start_choir_slots` 3, `start_cauldrons` 1, `start_helper_slots` 2, `hand_slots` 2, `years_threshold` 100 | wszystkie nadpisywalne przez `DB.balance.override` / `--override` |
 
 ---
 

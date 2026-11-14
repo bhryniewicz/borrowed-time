@@ -4,8 +4,8 @@
     "tick_seconds": 0.05
   },
   "hourglass": {
-    "_note": "M1 · mechaniki/01. kill_capped_events: piasek z efektów add_sand_instant w hookach na tych zdarzeniach liczy się do kill_bonus_cap_s_per_min (P-026, decyzja autora 2026-11-02). Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 180 (C4), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
-    "start_sand": 180,
+    "_note": "M1 · mechaniki/01. kill_capped_events: piasek z efektów add_sand_instant w hookach na tych zdarzeniach liczy się do kill_bonus_cap_s_per_min (P-026, decyzja autora 2026-11-02). Decyzje: alarm_threshold_s 30 (C5), kill_bonus_cap_s_per_min 15 (C3), start_sand 600 (D238 14.11.2026, zastępuje C4 180 · ROBOCZE), curse_floor_s 5 (E2), last_chance_sand_s 60 (L3). ROBOCZE: rate 1.0 (F5), alarm_hysteresis_s 1, kill_bonus_window_s 60, tick_display_hz 4 (M1 §5)",
+    "start_sand": 600,
     "rate": 1.0,
     "alarm_threshold_s": 30,
     "alarm_hysteresis_s": 1,
@@ -651,6 +651,16 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie), victim_glow_fps 2 (puls poświaty rzadkich)",
+    "victim_fall_s": 0.35,
+    "victim_squash_y": 0.92,
+    "victim_squash_s": 0.12,
+    "victim_breath_y": 0.015,
+    "victim_breath_s": 2.4,
+    "victim_walk_s": 0.4,
+    "victim_sway_deg": 2,
+    "victim_fade_s": 0.2,
+    "victim_glow_fps": 2,
     "stain_spread_px": [
       36,
       12

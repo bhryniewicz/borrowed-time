@@ -47,7 +47,11 @@ Taśmy (`demon_counter_*`, `demon_avatar_*`, `demon_death_beam`) – Animator, `
 | `assets/Characters/executioner-icon.svg` | 16×16 | ×2–×3 | ikona do list HELPERS / OUTCOMES (para) |
 | `assets/Characters/confessor-icon.svg` | 16×16 | jw. | jw. |
 
-### Ofiary v3 (28.10.2026) — 24×36 (20×32 + obrys), w Piwnicy ×3
+### Ofiary v4 (14.11.2026) — zastępują v3 i wszystkie taśmy ofiar
+
+Paczka autora `character-selection/borrowed-time-ofiary-v4/` (instrukcja `INSTRUKCJA_DLA_LLM.md`). W grze: `assets/sprites/v3/cellar/victim_<typ>.png` (9 × 144×216) i `victim_<rzadki>_glow_1/2.png` (12 × 144×216 – **sama poświata `alarm`, bez postaci**, ten sam kadr co sprite, rysowana POD sprite'em). Kolory tylko z palety (ubrania szarości, skóra `flesh`/`bone`, czerwienie `scab`/`blood`/`alarm`, bez zieleni), filtr liniowy, bez mipmap, jedna skala (stopy 4 px nad dołem – proporcje między ofiarami zachowane). Na ekranie: kadr dawnego 24×36 × skala (Piwnica ok. 72×108). Brak osobnych portretów i `-small` – wszystko z jednego sprite'a; Ocalony = ten sam sprite + `survivor_band` (pozycja opaski per sylwetka: `SurvivorBits.BAND_AT`). Taśmy `victim_*_fall/idle/walk/glow` i `cellar_chute_legs` **usunięte** – ruch tweenami (05_animacje §ofiary v4).
+
+### Ofiary v3 (28.10.2026) — zastąpione przez v4 (tabela historyczna)
 ![lekki](assets/Characters/victim-light.png) ![średni](assets/Characters/victim-medium.png) ![ciężki](assets/Characters/victim-heavy.png) ![niewinny](assets/Characters/victim-innocent.png) ![zegarmistrz](assets/Characters/victim-clockmaker.png) ![kowal](assets/Characters/victim-smith.png) ![lichwiarz](assets/Characters/victim-usurer.png) ![hazardzista](assets/Characters/victim-gambler.png) ![kapłan](assets/Characters/victim-priest.png)
 
 | Plik | Wymiary | Ciężar / rola | Znak |

@@ -1,4 +1,5 @@
 # Ekran: Otwieranie Koperty + Drobny Druk (`scenes/screens/envelope/envelope_open_screen.tscn`)
+> **D237 (14.11.2026):** stół Kopert nie pauzuje piasku – plakietka zasobów `m:ss` bez `PAUSED`; `PausedBadge` widoczny tylko przy faktycznej pauzie (menu Esc). Tło z pasków pauzy (D179) zostaje do decyzji autora (paski = znak pauzy).
 Źródło: 03_ekrany §9, makieta `makiety_html/ScreenEnvelopeOpen.html` (HD 28.10), zrzuty `otwieranie_koperty_*`, `drobny_druk_oferta_demona`; DECYZJE E1–E7, D8, D18, D106 (zawartość ukryta cały czas), D108 (choreografia), D109 (Lak), D110, D111; kamień M8 §5, §7–9; `mechaniki/10_koperty_i_karty.md`.
 Piasek: **stoi** – pauzę `&"envelope"` robi akcja `buy_envelope` / `open_offer` (UI pokazuje `PausedBadge` i paski).
 Stan: **faza B (05.11.2026)** – podpięty prawdziwy stan (`run.envelopes.session`, `shop`, `run.hand`, `available_actions`); ekran otwiera/zamyka Piwnica na `screen_opened/closed {id: envelope}` (warstwa TopLayer). Zrzuty `art/previews/m8_faza_b/` (probe `tests/scenes/m8_screens_probe` – akcje GameAPI, podmiana wylosowanych kart tylko w probe).

@@ -50,10 +50,10 @@ func test_different_ids_add_not_multiply() -> void:
 
 func test_timer_frozen_in_pause() -> void:
 	_timed(&"counter:grace", 20, 30)
-	Hourglass.push_pause(&"counter")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
 	assert_almost_eq(float(Run.effects.active_chips()[0]["remaining_s"]), 30.0, 0.001, "Lada = pauza")
-	Hourglass.pop_pause(&"counter")
+	Hourglass.pop_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(10.0))
 	assert_almost_eq(float(Run.effects.active_chips()[0]["remaining_s"]), 20.0, 0.001)
 

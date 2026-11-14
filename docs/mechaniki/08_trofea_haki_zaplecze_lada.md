@@ -91,7 +91,7 @@ Każda część **raz na życie**; karta pokazuje piasek i karę w liczbach „p
 
 ### 2.5 Lada Demona (Z6, Z7, C6, L3)
 
-Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lata. Klik przedmiotu → demon mówi, karta z ceną, `BUY`. Wszystkie ceny liczbami przed zakupem (F9).
+Bez pauzy (D237 – czas leci zawsze; wcześniej pauza `counter`). Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lata. Klik przedmiotu → demon mówi, karta z ceną, `BUY`. Wszystkie ceny liczbami przed zakupem (F9).
 
 | Dział | Pozycja | EN | Waluta | Efekt | Cena | Limit / wzrost |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 7. Ekrany: `open_backroom` (bez pauzy), `open_room {room}` tylko z mapy (szczyt stosu `backroom`): Kaplica i Złomowisko (M4), Chór/Alembik/Hakownia/Piec → `not_yet` (UI: `room_stub`), Warsztat – bez ekranu (`no_room_screen`).
 
 **Lada (`CounterSystem`, `Run.counter`).**
-8. `open_counter` → `Hourglass.push_pause(&"counter")`; `close_screen` zdejmuje. Zakupy (`buy_counter`) nie wymagają otwartej Lady (boty), UI woła je z ekranu Lady.
+8. `open_counter` → ekran na stosie `Run.screens` bez pauzy (D237); `close_screen` zdejmuje. Zakupy (`buy_counter`) nie wymagają otwartej Lady (boty), UI woła je z ekranu Lady.
 9. Pozycje i formuły: `data/counter_items.json` (liczby = ścieżki w `balance.json → counter`). Upust: `max(25, do 5(Krew × (0.10 + 0.20 × zakupy)))` (D78, `counter.discount_step_pp`) → `+0:15` (`sand_added {source: counter:discount}`, poza limitem zabójstw). Okup: ceny `counter.ransom_prices` `[25, 50, 100, 200, 400, 800, 1200, 1600]` (M10: 6 stopni, P-069 A: 8 – ROBOCZE), każdy stopień −5% tempa, łącznie ≤ stat `ransom_cap` (baza 0.15; od M9 zakres 0–0.30, od P-069 A 0–0.40 – Kajdany obniżają, węzły drzewka podnoszą; liczba stopni = max / `ransom_step`); tempo = `1 − min(0.05 × n, 0.15) × souls_to_sand_mult` (`Hourglass.push_rate_mult(&"ransom")`, podmiana); Cichy Piasek (M8) osobno: `rate × (1 − quiet_sand_pct)`, max 0.04 (D8c). Szał: 120 Krwi (D192, 09.11 – zatwierdzone, było 40; cena rosnąca z zakupami – M13), akcja per Maszyna (`machine`), `machine_boost_timed` ×1,5 tempa pracy przez 30 s (licznik stoi w pauzie; ta sama Maszyna odświeża, różne – osobno). Łaska: 40 Dusz (stała – Loaded Help poza MVP), `timed_stat_mod trial_survive_add +20` przez 30 s (źródło `counter:grace`, odświeża). Kwarc 75 Krwi / Granat 150 Dusz z oferty 2+2, odnowienie co 300 s czasu życia.
 10. Pozycja z efektem `planned` (najem Kata/Spowiednika, Pieczęć, Zerwanie, Ostatnia Szansa) = `not_yet` – widoczna z ceną liczbą, niekupowalna. Kolejność odmów: `not_yet` → `locked` → `limit` → `sold_out` → `no_target` → `no_currency`.
 11. Wszystko zerowane na start życia (zakupy, oferta, Okup, licznik odnowienia).

@@ -74,7 +74,7 @@ func test_small_currencies_tooltip_is_name_only() -> void:
 # --- fala 3: Z08-UI, Z11-UI, Z12 -----------------------------------------------------------------------------------
 
 func test_machine_bar_is_low_and_board_has_no_hint() -> void:
-	assert_eq(MachineView.BAR, Vector2(64, 6), "Z12: pasek pracy 6 px")
+	assert_eq(MachineView.BAR, Vector2(64, 3), "D239: pasek pracy 3 px")
 	var line := MachineView.odds_line({"family": "trial", "p_survive": 0.5, "blood": 10}, {})
 	add_child_autofree(line)
 	assert_gt(line.get_child_count(), 0, "szanse i łup – do panelu szczegółów")

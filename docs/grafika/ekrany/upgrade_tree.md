@@ -1,4 +1,5 @@
 # Ekran: THE MACHINE – drzewko Maszyny (`scenes/screens/upgrade_tree/upgrade_tree.tscn`)
+> **D237 (14.11.2026):** drzewko nie pauzuje piasku – pigułka górnego paska `m:ss` (bez `TIME PAUSED`), w panelu `SAND LEFT` + timer + `LIFE n` (było `PAUSED · LIFE n`); `sand_changed` `flow` odświeża tylko liczniki, planszę – gdy zmieni się stan węzłów lub dostępność `buy_upgrade`. Przesuwanie planszy kończy się też bez zwolnienia LPM nad polem (ruch myszy bez wciśniętego LPM, `picked` zębatki, ukrycie ekranu).
 Źródło: kamień M10 §2, §5, §8–9; system designu – sekcja **Ekrany · Perki w grze** (render `Machine/machine-hd-screen.png`, `machine-hd-tree.png`, `machine-hd-icons.png`, stub `views/ScreenUpgradeTree.html`), README „Trzy drzewka – trzy materiały”, `SchemNode`, `GearSpin`; `03_ekrany.md` §8; DECYZJE U1, U2, D3, D132, D145; `perki/02_drzewko_maszyny.md`; `mechaniki/API.md` §2.5, §3 (M10), §4.8; KOLEJKA Q-191, Q-194, Q-196, Q-197.
 Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `close_screen` zdejmuje. Piwnica pokazuje scenę po `screen_opened {id: upgrade_tree}` na warstwie `TopLayer` (jak Stół kreślarski), zamyka po `screen_closed`.
 

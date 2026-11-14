@@ -35,7 +35,7 @@ func _set_sand_s(s: float) -> void:
 
 
 func test_start_sand_from_stat() -> void:
-	assert_eq(Hourglass.sand_ticks, 180 * tps)
+	assert_eq(Hourglass.sand_ticks, 600 * tps, "D238: start 10:00")
 	assert_eq(Run.sand_ticks, Hourglass.sand_ticks)
 	assert_almost_eq(Hourglass.rate(), 1.0, 0.000001)
 
@@ -44,7 +44,7 @@ func test_sand_decreases_one_per_second() -> void:
 	var s := Hourglass.sand_ticks
 	GameAPI.advance(tps)
 	assert_eq(Hourglass.sand_ticks, s - tps)
-	assert_almost_eq(Hourglass.sand_s(), 179.0, 0.0001)
+	assert_almost_eq(Hourglass.sand_s(), 599.0, 0.0001)
 	assert_eq(Run.life_time_ticks, tps)
 
 
@@ -74,9 +74,9 @@ func test_fractional_rate_accumulates() -> void:
 
 
 func test_pause_stack_two_reasons() -> void:
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"shackles")
 	Hourglass.push_pause(&"debug")
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"shackles")
 	assert_true(Hourglass.is_paused(), "pop jednego powodu nie odpauzowuje")
 	Hourglass.pop_pause(&"debug")
 	assert_false(Hourglass.is_paused())
@@ -94,12 +94,12 @@ func test_pause_same_reason_counts() -> void:
 
 func test_pause_stops_sand() -> void:
 	var s := Hourglass.sand_ticks
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"menu")
 	GameAPI.advance(100)
 	assert_eq(Hourglass.sand_ticks, s)
 	assert_eq(Run.life_time_ticks, 0)
 	assert_eq(Run.tick_count, 100, "licznik ticku plynie zawsze")
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"menu")
 	GameAPI.advance(20)
 	assert_eq(Hourglass.sand_ticks, s - 20)
 
@@ -120,10 +120,10 @@ func test_stop_for_ticks_not_pause() -> void:
 
 func test_stop_counter_frozen_in_pause() -> void:
 	Hourglass.stop_for_ticks(10)
-	Hourglass.push_pause(&"envelope")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(50)
 	assert_eq(Hourglass.stopped_ticks(), 10)
-	Hourglass.pop_pause(&"envelope")
+	Hourglass.pop_pause(&"debug")
 
 
 func test_alarm_threshold_and_hysteresis() -> void:
@@ -140,7 +140,7 @@ func test_alarm_threshold_and_hysteresis() -> void:
 
 
 func test_alarm_once_per_life_without_actions() -> void:
-	GameAPI.advance(200 * tps)
+	GameAPI.advance(int(Hourglass.sand_s() + 20.0) * tps)
 	assert_false(Run.is_alive)
 	assert_eq(rec.count("alarm_started"), 1)
 	assert_eq(rec.count("alarm_ended"), 0)
@@ -224,10 +224,10 @@ func test_kill_cap_left_and_preview() -> void:
 func test_kill_bonus_window_ignores_pause() -> void:
 	for i in 15:
 		Hourglass.kill_bonus()
-	Hourglass.push_pause(&"counter")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(120 * tps)
 	assert_eq(Hourglass.kill_bonus(), 0.0, "okno liczy czas zycia bez pauz")
-	Hourglass.pop_pause(&"counter")
+	Hourglass.pop_pause(&"debug")
 
 
 func test_curse_floor_5s() -> void:
@@ -249,7 +249,7 @@ func test_add_sand_logged_with_source() -> void:
 	assert_eq(p["source"], "trophy_burn")
 	assert_almost_eq(float(p["amount_s"]), 20.0, 0.0001)
 	assert_eq(int(p["ticks"]), 20 * tps)
-	assert_almost_eq(float(p["sand_s"]), 200.0, 0.0001)
+	assert_almost_eq(float(p["sand_s"]), Run.effects.stat(&"start_sand") + 20.0, 0.0001)
 	assert_eq(rec.of("sand_changed").back()["reason"], "trophy_burn")
 
 

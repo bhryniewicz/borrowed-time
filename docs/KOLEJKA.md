@@ -249,6 +249,21 @@ Po co: martwe pliki po Z06.
 Kontrakt: `art/v3/gen_j4f.py`, ewentualnie wpis w `data/assets.json`.
 Blokuje: nie.
 
+### Q-288 · od: kustosz (D237, D238) → do: analityk · 2026-11-14
+Potrzeba: regresja i przestrojenie po „czas leci zawsze” i starcie 600 s: `pause_total_s` liczy tylko menu/Lata/debug; bot bezczynny żyje 600 s; scenariusze z `start_sand` 400/600 i odniesienia 180 s w `tools/sim/bots.md` do przeliczenia; ttl oferty i Drobny Druk lecą przy otwartym ekranie.
+Po co: pomiary sprzed D237/D238 nie opisują obecnej gry.
+Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
+Blokuje: nie (przy M13 lub na polecenie autora).
+
+### Q-289 · od: kustosz (D237) → do: grafik/mechanik (kto ma klucz samouczka) · 2026-11-14
+Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Wszystko staje, gdy ty staniesz”) jest niejednoznaczny po D237 (drzewko nie pauzuje piasku); do przeformułowania (`locale/strings.csv`, `mechaniki/14` §7). Sprawdzić też inne teksty „pauza/stoi” przy ekranach decyzji.
+Po co: tekst sugeruje pauzę, której już nie ma.
+Blokuje: nie.
+
+### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
+
+Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
+
 ### Q-291 · od: mechanik (samouczek modalny, fala 1) → do: analityk · 2026-11-14
 Potrzeba: runner ma nowy argument `--tutorial=skip|modal|legacy`, **domyślnie `skip`** (wszystkie flagi samouczka ustawione przed pierwszym życiem) – dzienniki bez `tutorial_*` i bez dymków `TUT_*`, więc porównanie z wcześniejszymi przebiegami: `--tutorial=legacy` (stare zachowanie). Do zmierzenia (`--tutorial=modal`): liczba okien w życiu 1–3, czas okien (tick `tutorial_closed` − `tutorial_shown`, w życiu stoją w pauzie – nie skracają życia), czy kolejka okien nie rośnie bez końca (`tutorial_queued {modal: true}` bez `tutorial_shown`). `BotBase.tutorial_step()` zamyka okna; `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`.
 Po co: D240 – okna zatrzymują grę; metryka „nowicjusza”.

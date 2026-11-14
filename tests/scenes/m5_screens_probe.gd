@@ -75,7 +75,8 @@ func _setup() -> void:
 			await _frames(2)
 			var b := _find(get_tree().root, "BuildScreen")
 			if b != null:
-				b.call(&"_on_row", &"great_wheel" if _state == "build_t3" else &"acid_vat")
+				b.set(&"focus", &"great_wheel" if _state == "build_t3" else &"acid_vat")  # v3: wybór karty = `focus`
+				b.call(&"refresh")
 		"series", "jar":
 			_decide(&"debug_buy_schematics")
 			_decide(&"dismantle", {"machine": _first_machine()})

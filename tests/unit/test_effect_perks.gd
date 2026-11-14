@@ -40,15 +40,15 @@ func _start(perks: Array, circle: int = 1) -> void:
 
 func test_apply_perks_on_start() -> void:
 	_start(["sand_reserve"])
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 210.0, 0.0001)
-	assert_almost_eq(Hourglass.sand_s(), 210.0, 0.0001, "Sand Reserve daje 3:30")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 630.0, 0.0001)
+	assert_almost_eq(Hourglass.sand_s(), 630.0, 0.0001, "Sand Reserve daje 10:30 (D238)")
 	assert_eq(rec.of("life_started")[0]["perks"], ["sand_reserve"])
 	assert_eq(rec.of("effect_added")[0]["source"], "perk:sand_reserve")
 
 
 func test_sand_reserve_and_deep_reserve_stack() -> void:
 	_start(["sand_reserve", "deep_reserve"])
-	assert_almost_eq(Hourglass.sand_s(), 270.0, 0.0001, "180 + 30 + 60 = 4:30")
+	assert_almost_eq(Hourglass.sand_s(), 690.0, 0.0001, "600 + 30 + 60 = 11:30 (D238)")
 
 
 func test_fifth_slot_and_longer_queue() -> void:
@@ -59,7 +59,7 @@ func test_fifth_slot_and_longer_queue() -> void:
 
 func test_pact_price_applied() -> void:
 	_start(["pact_of_hours"])
-	assert_almost_eq(Hourglass.sand_s(), 120.0, 0.0001, "cena Paktu: −1:00 na start")
+	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "cena Paktu: −1:00 na start")
 	assert_almost_eq(Run.effects.stat(&"machine_cycle_mult"), 0.85, 0.0001)
 	var sources: Array = rec.of("effect_added").map(func(p: Dictionary) -> String: return p["source"])
 	assert_true(sources.has("pact:pact_of_hours"), "cena ze zrodlem pact:<id>")
@@ -69,13 +69,13 @@ func test_pact_price_applied() -> void:
 func test_pact_inactive_from_circle_5() -> void:
 	# M11 D13c: jedyny wyryty Pakt na Kregu V wlacza sie sam (bez ekranu wyboru).
 	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 120.0, 0.0001, "Krag V, 1 Pakt – dziala sam (D13c)")
+	assert_almost_eq(Hourglass.sand_s(), 540.0, 0.0001, "Krag V, 1 Pakt – dziala sam (D13c)")
 	GameAPI.end_life(&"test")
 	# NO PACT wybrany na tym Kregu (pact_choose "") – ani efekt, ani cena.
 	Meta.active_pact = &""
 	Meta.pact_circle = 5
 	_start(["pact_of_hours"], 5)
-	assert_almost_eq(Hourglass.sand_s(), 180.0, 0.0001, "Krag V, NO PACT – ani efekt, ani cena")
+	assert_almost_eq(Hourglass.sand_s(), 600.0, 0.0001, "Krag V, NO PACT – ani efekt, ani cena")
 	Meta.pact_circle = 0
 
 
@@ -170,7 +170,7 @@ func test_unknown_effect_warns_not_crashes() -> void:
 
 func test_unknown_perk_id_skipped() -> void:
 	_start(["no_such_perk", "sand_reserve"])
-	assert_almost_eq(Hourglass.sand_s(), 210.0, 0.0001)
+	assert_almost_eq(Hourglass.sand_s(), 630.0, 0.0001)
 	assert_eq(rec.of("life_started")[0]["perks"], ["sand_reserve"])
 
 
@@ -180,7 +180,7 @@ func test_remove_all_on_reset() -> void:
 	assert_eq(fx.remove_all("perk:"), 4, "mod + hook + ratunek + flaga")
 	assert_eq(fx.hooks.size(), 0)
 	assert_eq(fx.rescues.size(), 0)
-	assert_almost_eq(fx.stat(&"start_sand"), 180.0, 0.0001)
+	assert_almost_eq(fx.stat(&"start_sand"), 600.0, 0.0001)
 
 
 func test_survivor_chance_mult_read_by_resolve() -> void:
@@ -271,11 +271,11 @@ func test_override_def_effects_applies_on_life_start() -> void:
 	var v: Variant = JSON.parse_string('[{"type": "stat_mod", "stat": "start_sand", "op": "add", "value": 90}]')
 	assert_eq(DB.try_override_def("perks/sand_reserve", "effects", v), "")
 	_start(["sand_reserve"])
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 270.0, 0.0001, "efekty z nadpisania (JSON)")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 690.0, 0.0001, "efekty z nadpisania (JSON)")
 	GameAPI.end_life(&"test")
 	assert_eq(DB.try_override_def("perks/sand_reserve", "effects.0.value", 45.0), "")
 	_start(["sand_reserve"])
-	assert_almost_eq(Run.effects.stat(&"start_sand"), 225.0, 0.0001, "sciezka do wartosci efektu")
+	assert_almost_eq(Run.effects.stat(&"start_sand"), 645.0, 0.0001, "sciezka do wartosci efektu")
 	DB.reset_overrides()
 
 

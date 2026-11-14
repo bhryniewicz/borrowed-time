@@ -40,7 +40,7 @@ var _fx: Control
 var _views: Dictionary = {}  # machine id → MachineView
 var _plinths: Dictionary = {}  # machine id → podest bryły 2/4 Gniazd (M5)
 var _cell: Vector2 = Vector2.ZERO
-var _walks: Array[Dictionary] = []  # {node, from, to, t, total}
+var _walks: Array[Damned] = []  # ofiary w drodze do Maszyny (same znikają po tweenie)
 ## M6: warstwa kart Ocalonych (nad ścianą; ustawia Piwnica), pomocnicy na posadzce
 var card_layer: Control = null
 var _helpers: Control
@@ -76,7 +76,8 @@ func _layer(n: StringName) -> Control:
 
 func _reset() -> void:
 	for w in _walks:
-		(w["node"] as Node).queue_free()
+		if is_instance_valid(w):
+			w.queue_free()
 	for layer in [_plinth_layer, _decals, _machines, _helpers, _fx]:
 		UiBits.clear(layer)
 	for c: Node in _cards.values():
@@ -117,7 +118,6 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 			(_plinths[id] as Node).queue_free()
 			_plinths.erase(id)
 	_stagger_hints()
-	_tick_walks(delta)
 	_m6_t += delta
 	if _m6_t >= M6_EVERY_S:
 		_m6_t = 0.0
@@ -324,34 +324,22 @@ func add_splash(machine_id: int) -> void:
 		r.queue_free()
 
 
-## Ofiara idzie od pierścienia do Maszyny (`machines.place_walk_s`), skokowo co `ui.walk_step_s` (Q-049), potem znika.
+## Ofiara idzie od pierścienia do Maszyny: ofiary v4 bez taśm – tween `ui.victim_walk_s` z kołysaniem, potem
+## fade (Damned.play_walk). Ogranicz ruch – bez drogi.
 func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 	var v := view(machine_id)
-	var total := float(DB.balance.get_value("machines.place_walk_s", 0.0))
-	if v == null or from == Vector2.INF or total <= 0.0 or Settings.reduce_motion:
+	if v == null or from == Vector2.INF or Settings.reduce_motion:
 		return
 	var d := DAMNED.instantiate() as Damned
 	d.show_plaques = false
 	d.set_victim(victim)
 	(walk_layer if walk_layer != null else _fx).add_child(d)
 	d.position = from
-	d.play_walk()
-	_walks.append({"node": d, "from": from, "to": v.base_point() - Vector2(0, MachineView.SIZE.y * 0.25),
-		"t": 0.0, "total": total})
-
-
-func _tick_walks(delta: float) -> void:
-	for w in _walks.duplicate():
-		w["t"] = float(w["t"]) + delta
-		var total := float(w["total"])
-		var step_s := maxf(0.01, float(DB.balance.get_value("ui.walk_step_s", 0.25)))
-		var steps := maxi(1, floori(total / step_s))
-		var k := mini(steps, floori(float(w["t"]) / step_s))
-		var p: Vector2 = (w["from"] as Vector2).lerp(w["to"], float(k) / steps)
-		(w["node"] as Control).position = UiBits.snap(p, SCALE)
-		if float(w["t"]) >= total:
-			(w["node"] as Node).queue_free()
-			_walks.erase(w)
+	d.play_walk(v.base_point() - Vector2(0, MachineView.SIZE.y * 0.25))
+	for i in range(_walks.size() - 1, -1, -1):
+		if not is_instance_valid(_walks[i]):
+			_walks.remove_at(i)
+	_walks.append(d)
 
 
 ## Lewy górny róg tła v4 w układzie świata (cellar.gd dopasowuje skalę świata do pola gry).

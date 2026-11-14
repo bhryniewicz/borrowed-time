@@ -122,7 +122,7 @@ Akcje `noop`, `end_life` (debug); zdarzenia `life_started`, `life_ended`, `life_
 
 ## 6. Co jest w M1
 
-Akcje: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_remove_sand`, `debug_pause`, `debug_end_life` (`debug` – bot ich nie widzi). Bot losowy nie ma czym skrócić ani wydłużyć życia: **każde życie trwa dokładnie `start_sand`** (3600 ticków = 180 s, `reason: sand_out`), `alarm_started` raz na życie, `sand_changed` z `reason: flow` co 0,25 s (720 na życie). Zdarzenia M1 i payloady: `API.md` §3. Dźwignie do sweepów: `--override=hourglass.start_sand=…` (stat `start_sand`, min 60), `hourglass.rate`, `hourglass.alarm_threshold_s`, `hourglass.tick_display_hz`.
+Akcje: `noop` (`kind: wait`), `dismiss_speech` (`ui`), `debug_add_sand`, `debug_remove_sand`, `debug_pause`, `debug_end_life` (`debug` – bot ich nie widzi). Bot losowy nie ma czym skrócić ani wydłużyć życia: **każde życie trwa dokładnie `start_sand`** (od D238: 12 000 ticków = 600 s, wcześniej 3600 = 180 s; `reason: sand_out`), `alarm_started` raz na życie, `sand_changed` z `reason: flow` co 0,25 s (2400 na życie). Zdarzenia M1 i payloady: `API.md` §3. Dźwignie do sweepów: `--override=hourglass.start_sand=…` (stat `start_sand`, min 60), `hourglass.rate`, `hourglass.alarm_threshold_s`, `hourglass.tick_display_hz`.
 
 ## 7. Co jest w M2
 

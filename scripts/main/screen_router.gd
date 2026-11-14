@@ -1,5 +1,5 @@
 # Ekrany jako dzieci CanvasLayer/Screens w main.tscn. show(id) instancjuje ekran z rejestru, back() wraca o poziom
-# (Esc). Ekrany z PAUSING_SCREENS wolaja Hourglass.push_pause(id) przy otwarciu i pop_pause przy zamknieciu.
+# (Esc). Router nie pauzuje piasku (D237: czas leci zawsze; pauzy menu/nakladek robi logika).
 # instances_created – licznik instancji (test headless: zycie bez zadnej sceny).
 # M12: kazda zmiana ekranu na szczycie -> EventBus screen_changed {id, from, depth} (muzyka per ekran – Audio,
 # Analityk/samouczek). Esc (ui_cancel): back(); na ekranie bazowym zdarzenie idzie dalej (main.gd – menu pauzy).
@@ -7,9 +7,6 @@
 # screen_opened/closed samo, API routera bez zmian, pauza piasku bez zmian.
 class_name ScreenRouter
 extends Node
-
-## Ekrany z pauza piasku (powody z mechaniki/01 §2.2). M0: zaden.
-const PAUSING_SCREENS: Array[StringName] = []
 
 ## Liczba zinstancjonowanych ekranow w procesie (wszystkie routery).
 static var instances_created: int = 0
@@ -60,8 +57,6 @@ func show(id: StringName, args: Dictionary = {}) -> Node:
 	parent.add_child(node)
 	_stack.append({"id": id, "node": node})
 	_emit_changed(prev)
-	if PAUSING_SCREENS.has(id):
-		Hourglass.push_pause(id)
 	return node
 
 
@@ -71,8 +66,6 @@ func back() -> bool:
 		return false
 	var top: Dictionary = _stack.pop_back()
 	var id: StringName = top["id"]
-	if PAUSING_SCREENS.has(id):
-		Hourglass.pop_pause(id)
 	(top["node"] as Node).queue_free()
 	_emit_changed(id)
 	return true

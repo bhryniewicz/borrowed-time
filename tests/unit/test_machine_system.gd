@@ -51,7 +51,7 @@ func test_free_start_machine() -> void:
 	assert_eq(m.cells, [0] as Array[int])
 	assert_eq(Run.slots_used, 1)
 	assert_eq(Run.slots_total, 4)
-	assert_almost_eq(Hourglass.sand_s(), 180.0, 0.001, "Maszyna startowa nic nie kosztuje")
+	assert_almost_eq(Hourglass.sand_s(), Run.effects.stat(&"start_sand"), 0.001, "Maszyna startowa nic nie kosztuje")
 
 
 func test_build_costs_sand_and_scrap() -> void:
@@ -94,9 +94,10 @@ func test_build_action_cost_in_list() -> void:
 	var a := _find_action(&"build_machine", {"machine": "glass_walk"})
 	assert_almost_eq(float(a["cost"]["sand_s"]), 20.0, 0.001)
 	assert_false(a["cost"].has("scrap"), "tier I bez Zlomu (D14)")
+	var s0 := Hourglass.sand_s()
 	var r := GameAPI.decide({"id": "build_machine", "params": {"machine": "glass_walk"}})
 	assert_true(r["ok"])
-	assert_almost_eq(Hourglass.sand_s(), 160.0, 0.001)
+	assert_almost_eq(Hourglass.sand_s(), s0 - 20.0, 0.001)
 
 
 func test_fresh_account_life1_zero_scrap_two_tier1_builds_sand_only() -> void:
@@ -157,11 +158,11 @@ func test_cycle_frozen_in_pause() -> void:
 	Run.machines.place_victim(m, _medium())
 	GameAPI.advance(10)
 	var left := m.work_left_ticks
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(200)
 	assert_eq(m.work_left_ticks, left)
 	assert_eq(m.state, MachineSystem.ACTIVE)
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"debug")
 	GameAPI.advance(1)
 	assert_eq(m.work_left_ticks, left - 1)
 
@@ -223,14 +224,14 @@ func test_cycle_mult_stat() -> void:
 	assert_eq(m.work_total_ticks, 50)
 
 
-func test_open_build_pauses_and_close_resumes() -> void:
+func test_open_build_does_not_pause() -> void:
 	var r := GameAPI.decide({"id": "open_build", "params": {"machine": "sand_cage"}})
 	assert_true(r["ok"])
-	assert_true(Hourglass.is_paused_by(&"build"))
+	assert_false(Hourglass.is_paused(), "D237: Budowa nie pauzuje")
 	assert_eq(Run.screen(), &"build")
 	var s := Run.sand_ticks
 	GameAPI.advance(100)
-	assert_eq(Run.sand_ticks, s, "TIME PAUSED")
+	assert_eq(Run.sand_ticks, s - 100, "piasek leci przy otwartej Budowie")
 	assert_false(_find_action(&"open_build", {})["enabled"])
 	assert_true(GameAPI.decide({"id": "build_machine", "params": {"machine": "sand_cage"}})["ok"])
 	assert_true(GameAPI.decide({"id": "close_screen"})["ok"])

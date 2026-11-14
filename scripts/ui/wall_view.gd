@@ -149,7 +149,8 @@ func sync(chute: Dictionary, delta: float) -> void:
 			d.pressed.connect(func(id: int) -> void: victim_pressed.emit(id))
 			d.released.connect(func(id: int, gp: Vector2) -> void: victim_released.emit(id, gp))
 			add_child(d)
-			d.play_fall()
+			d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
+			d.play_fall(_chute_mouth())  # ofiary v4: spadek tweenem z otworu Zsypu
 			_victims[vid] = d
 		else:
 			d.set_victim(v)
@@ -273,6 +274,11 @@ func _apply_blood() -> void:
 
 
 ## Środek górnej krawędzi Zsypu w układzie globalnym (timer fali i `−N` nad Zsypem – J4WaveBadge).
+## Otwór Zsypu (stopy ofiary na starcie spadku) w układzie ściany.
+func _chute_mouth() -> Vector2:
+	return (_chute.position + _chute.size * Vector2(0.5, 0.75)).round()
+
+
 func chute_center_global() -> Vector2:
 	return _chute.get_global_transform() * Vector2(_chute.size.x * 0.5, 0.0)
 

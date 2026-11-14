@@ -505,8 +505,8 @@ UI_UNTIL_DEATH,UNTIL DEATH,DO ŚMIERCI
 UI_GIVEN,GIVEN,ODDANE
 UI_GIVE_FMT,GIVE THE {part},ODDAJ: {part}
 UI_GIVEN_FMT,{n} / {max} GIVEN,ODDANE {n} / {max}
-UI_DEMON_NOTE,"Time, crystals and boosts. Time stops at the counter.","Czas, kryształy i dopalacze. Przy Ladzie czas stoi."
-UI_TIME_STOPS,TIME STOPS THERE,TAM CZAS STOI
+UI_DEMON_NOTE,"Time, crystals and boosts. The sand keeps falling at the counter.","Czas, kryształy i dopalacze. Przy Ladzie piasek dalej spada."
+UI_TIME_STOPS,THE SAND KEEPS FALLING,PIASEK DALEJ SPADA
 MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
 MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}, +{bonus}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}, +{bonus}% łupu."
 MACHINE_ACID_VAT_NAME,ACID VAT,KWASOWA KADŹ
@@ -601,7 +601,7 @@ UI_OFFER_BTN_SUB,CLICK TO SEE,KLIKNIJ I ZOBACZ
 UI_OFFER_TITLE,SCHEMATIC OFFER,OFERTA SCHEMATU
 UI_OFFER_SUB,PICK ONE · OR NONE,WEŹ JEDEN · ALBO ŻADEN
 UI_OFFER_LEFT_FMT,OFFER LEFT · {t},OFERTA · {t}
-UI_OFFER_NOTE,"Time stands still while you look. Tier II is yours at once; tier III skips the goal, you still pay at the table.","Czas stoi, gdy patrzysz. Poziom II od razu twój; poziom III bez celu, płacisz przy Stole."
+UI_OFFER_NOTE,"The sand keeps falling while you look. Tier II is yours at once; tier III skips the goal, you still pay at the table.","Piasek spada, gdy patrzysz. Poziom II od razu twój; poziom III bez celu, płacisz przy Stole."
 UI_OFFER_FREE,FREE · YOURS NOW,GRATIS · TWÓJ
 UI_OFFER_FREE_SUB,NO GOAL · NO PRICE,BEZ CELU · BEZ CENY
 UI_OFFER_NO_GOAL,NO GOAL · PAY LATER,BEZ CELU · PŁACISZ PÓŹNIEJ
@@ -1357,7 +1357,6 @@ UI_UT_SUB,Bonuses for this life – bigger the further from the drive.,Premie na
 UI_UT_COGS_FMT,{n} / {total} COGS,{n} / {total} ZĘBATEK
 UI_UT_COGS_N_FMT,{n} COGS,{n} ZĘBATEK
 UI_UT_HUD_TIP,THE MACHINE · M,MASZYNA · M
-UI_UT_PAUSED_LIFE_FMT,PAUSED · LIFE {life},CZAS STOI · ŻYCIE {life}
 UI_UT_BRANCH_DRIVE,DRIVE,NAPĘD
 UI_UT_BRANCH_SPRING,SPRING,SPRĘŻYNA
 UI_UT_BRANCH_HOOK,HOOK,HAK
@@ -1726,7 +1725,6 @@ UI_ENV_LEFT_TORN_ONE,TORN OPEN · 1 CARD OUT,ROZERWANA · 1 KARTA WYJĘTA
 UI_ENV_LEFT_PICK_FMT,TORN OPEN · PICK 1 OF {n},ROZERWANA · WYBIERZ 1 Z {n}
 UI_ENV_LEFT_HAND,TAKEN · HAND IS FULL,WZIĘTA · RĘKA PEŁNA
 UI_ENV_SLOTS_FMT,{used}/{total} SLOTS,GNIAZDA {used}/{total}
-UI_ENV_PAUSED_FMT,PAUSED {time},STOI {time}
 UI_ENV_BACK_LOCKED,TAKE THE CARDS FIRST,NAJPIERW WEŹ KARTY
 UI_ENV_KEY_SPACE,SPACE,SPACJA
 UI_ENV_KEY_R,R,R

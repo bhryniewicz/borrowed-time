@@ -13,13 +13,13 @@
   "stats": [
     {
       "id": "start_sand",
-      "default": 180,
+      "default": 600,
       "min": 60,
-      "max": 600,
+      "max": 900,
       "kind": "add",
       "owner": "hourglass",
       "balance": "hourglass.start_sand",
-      "note": "C4 · M1 · mechaniki/01 §2.1 · perki: Sand Reserve +30, Deep Reserve +60, Pact of Hours −60"
+      "note": "D238 (zastępuje C4 180) · max 900 ROBOCZE (było 600 – inaczej perki Klepsydry ścięte przy bazie 600) · M1 · mechaniki/01 §2.1 · perki: Sand Reserve +30, Deep Reserve +60, Pact of Hours −60"
     },
     {
       "id": "sand_rate_mult",

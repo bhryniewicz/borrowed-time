@@ -272,7 +272,7 @@ func test_fine_print_sign_both_refuse_none() -> void:
 func test_open_offer_opens_fine_print_table() -> void:
 	env.make_fine_print_offer()
 	assert_true(bool(GameAPI.decide({"id": "open_offer"})["ok"]))
-	assert_true(Hourglass.is_paused_by(&"envelope"))
+	assert_false(Hourglass.is_paused(), "D237: stol Drobnego Druku nie pauzuje")
 	assert_eq(str(env.session["state"]), "sign")
 	assert_eq(_ids().filter(func(x: String) -> bool: return x == "sign_fine_print").size(), 1)
 	GameAPI.decide({"id": "refuse_fine_print"})
@@ -343,7 +343,7 @@ func test_wax_shield_bad_card() -> void:
 
 func test_session_hides_contents_and_gates_actions() -> void:
 	_buy("grey")
-	assert_true(Hourglass.is_paused_by(&"envelope"), "stół = pauza")
+	assert_false(Hourglass.is_paused(), "D237: stół bez pauzy")
 	var sess: Dictionary = Run.snapshot()["envelopes"]["session"]
 	for c: Dictionary in sess["cards"]:
 		assert_eq(c.keys().filter(func(k: String) -> bool: return k != "index"), ["revealed", "seals"],
@@ -369,7 +369,6 @@ func test_hand_full_discard_on_take() -> void:
 	rec = Recorder.new(["hand_full", "card_burned"])
 	env.session = {"n": 1, "envelope": &"red", "free": true, "price": {}, "pick": &"all", "safe": false,
 		"rerolled": false, "state": &"ready", "cards": [Fx.entry(&"call_the_wicked", 803)]}
-	Hourglass.push_pause(&"envelope")
 	GameAPI.decide({"id": "take_envelope"})
 	assert_eq(rec.count("hand_full"), 1)
 	assert_eq(env.discard_options(), 3, "2 z Ręki + nowa")
@@ -387,7 +386,7 @@ func test_closed_envelope_then_tear() -> void:
 	rec = Recorder.new(["envelope_placed", "envelope_torn", "screen_opened"])
 	assert_true(bool(_buy("red", false, false)["ok"]))
 	assert_eq(str(env.session["state"]), "closed", "po zakupie Koperta zamknieta")
-	assert_true(Hourglass.is_paused_by(&"envelope"), "pauza jak dotad")
+	assert_false(Hourglass.is_paused(), "D237: zamknieta Koperta bez pauzy")
 	var sess: Dictionary = Run.snapshot()["envelopes"]["session"]
 	assert_eq(sess["phase"], "closed")
 	assert_eq((sess["cards"] as Array).size(), 3)

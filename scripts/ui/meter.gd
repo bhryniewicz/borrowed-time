@@ -15,6 +15,12 @@ const VARIANTS := {
 		theme_type_variation = VARIANTS.get(v, &"MeterSand")
 
 
+# D239: `show_percentage` wyłączone już w konstruktorze – inaczej minimalna wysokość ProgressBara liczona
+# z fontu (ok. 20 px) zostaje w `size` paska ustawionego przed wejściem do drzewa (pasek cyklu Maszyny).
+func _init() -> void:
+	show_percentage = false
+
+
 func _ready() -> void:
 	theme_type_variation = VARIANTS.get(kind, &"MeterSand")
 	show_percentage = false

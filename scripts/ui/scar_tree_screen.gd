@@ -848,6 +848,11 @@ func _on_view_input(e: InputEvent) -> void:
 			_moved = false
 	elif e is InputEventMouseMotion:
 		var mm := e as InputEventMouseMotion
+		if not _drag.is_empty() and (mm.button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+			# zwolnienie LPM poza polem (nie dotarło tutaj) – koniec gestu, mapa nie jedzie za kursorem
+			_cancel_hold()
+			_drag = {}
+			_moved = false
 		if not _drag.is_empty():
 			var d: Vector2 = mm.position - _drag["at"]
 			if not _moved and d.length() > DRAG_PX:
