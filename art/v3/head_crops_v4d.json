@@ -1,0 +1,32 @@
+{
+ "condemned": {
+  "crop_x": 116.5,
+  "crop_y": 30,
+  "crop_size": 80,
+  "out": 108
+ },
+ "butcher": {
+  "crop_x": 72.0,
+  "crop_y": 18,
+  "crop_size": 84,
+  "out": 108
+ },
+ "penitent": {
+  "crop_x": 86.5,
+  "crop_y": 9,
+  "crop_size": 82,
+  "out": 108
+ },
+ "gambler": {
+  "crop_x": 95.0,
+  "crop_y": 11,
+  "crop_size": 98,
+  "out": 108
+ },
+ "clockmaker": {
+  "crop_x": 93.5,
+  "crop_y": 11,
+  "crop_size": 90,
+  "out": 108
+ }
+}

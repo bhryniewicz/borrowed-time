@@ -186,6 +186,8 @@ Popielata: wybór 1 z 3 (obrys `bone` 4 px, `PICKED`), karta z klauzulą ma pase
 
 ![Wybór postaci](assets/Ekrany_zrzuty/wybor_postaci_hd_1920_1080.webp)
 
+**W grze v6 (14.11.2026):** układ wg paczki `borrowed-time-postacie-v6` – tło na cały ekran, panel 630×1080 przy prawej krawędzi, miniatury głów, `BEGIN LIFE <rzymska>`; spec `ekrany/character_select.md` (obowiązuje zamiast tabeli niżej).
+
 Makieta: `ScreenCharacterSelect.html`. Scena: `scenes/characters/character_select.tscn`. Bez demona.
 
 | Strefa | Treść |

@@ -3083,17 +3083,17 @@
       "id": "icon_perk_root",
       "file": "assets/sprites/scar_tree/icons/icon_perk_root.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_root.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-root.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3103,17 +3103,17 @@
       "id": "icon_perk_sand_reserve",
       "file": "assets/sprites/scar_tree/icons/icon_perk_sand_reserve.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3123,17 +3123,17 @@
       "id": "icon_perk_slow_grains",
       "file": "assets/sprites/scar_tree/icons/icon_perk_slow_grains.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3143,17 +3143,17 @@
       "id": "icon_perk_borrowed_minute",
       "file": "assets/sprites/scar_tree/icons/icon_perk_borrowed_minute.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3163,17 +3163,17 @@
       "id": "icon_perk_deep_reserve",
       "file": "assets/sprites/scar_tree/icons/icon_perk_deep_reserve.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_h4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-h4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3183,17 +3183,17 @@
       "id": "icon_perk_fifth_slot",
       "file": "assets/sprites/scar_tree/icons/icon_perk_fifth_slot.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3203,17 +3203,17 @@
       "id": "icon_perk_scrap_stash",
       "file": "assets/sprites/scar_tree/icons/icon_perk_scrap_stash.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3223,17 +3223,17 @@
       "id": "icon_perk_quartz_seed",
       "file": "assets/sprites/scar_tree/icons/icon_perk_quartz_seed.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3243,17 +3243,17 @@
       "id": "icon_perk_careful_hands",
       "file": "assets/sprites/scar_tree/icons/icon_perk_careful_hands.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_m4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-m4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3263,17 +3263,17 @@
       "id": "icon_perk_torn_corner",
       "file": "assets/sprites/scar_tree/icons/icon_perk_torn_corner.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3283,17 +3283,17 @@
       "id": "icon_perk_remembered_drawing",
       "file": "assets/sprites/scar_tree/icons/icon_perk_remembered_drawing.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3303,17 +3303,17 @@
       "id": "icon_perk_cheaper_ink",
       "file": "assets/sprites/scar_tree/icons/icon_perk_cheaper_ink.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_d4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3323,17 +3323,17 @@
       "id": "icon_perk_longer_queue",
       "file": "assets/sprites/scar_tree/icons/icon_perk_longer_queue.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3343,17 +3343,17 @@
       "id": "icon_perk_richer_damned",
       "file": "assets/sprites/scar_tree/icons/icon_perk_richer_damned.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3363,17 +3363,17 @@
       "id": "icon_perk_open_door",
       "file": "assets/sprites/scar_tree/icons/icon_perk_open_door.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_v4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3383,17 +3383,17 @@
       "id": "icon_perk_quick_recruit",
       "file": "assets/sprites/scar_tree/icons/icon_perk_quick_recruit.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3403,17 +3403,17 @@
       "id": "icon_perk_steady_hand",
       "file": "assets/sprites/scar_tree/icons/icon_perk_steady_hand.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3423,17 +3423,17 @@
       "id": "icon_perk_one_stays",
       "file": "assets/sprites/scar_tree/icons/icon_perk_one_stays.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3443,17 +3443,17 @@
       "id": "icon_perk_third_hand",
       "file": "assets/sprites/scar_tree/icons/icon_perk_third_hand.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_e4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-e4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3463,17 +3463,17 @@
       "id": "icon_perk_cheap_envelopes",
       "file": "assets/sprites/scar_tree/icons/icon_perk_cheap_envelopes.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g1.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3483,17 +3483,17 @@
       "id": "icon_perk_deeper_pockets",
       "file": "assets/sprites/scar_tree/icons/icon_perk_deeper_pockets.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g2.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3503,17 +3503,17 @@
       "id": "icon_perk_free_reroll",
       "file": "assets/sprites/scar_tree/icons/icon_perk_free_reroll.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g3.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g3.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.6346,
+      "display_scale": 0.5156,
       "_old_size": [
         26,
         26
@@ -3523,17 +3523,17 @@
       "id": "icon_perk_wax_seal",
       "file": "assets/sprites/scar_tree/icons/icon_perk_wax_seal.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_g4.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-g4.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -3543,17 +3543,17 @@
       "id": "icon_perk_clockwork_heart",
       "file": "assets/sprites/scar_tree/icons/icon_perk_clockwork_heart.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jHM.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jHM.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3563,17 +3563,17 @@
       "id": "icon_perk_masters_workshop",
       "file": "assets/sprites/scar_tree/icons/icon_perk_masters_workshop.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jMD.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jMD.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3583,17 +3583,17 @@
       "id": "icon_perk_chapel_key",
       "file": "assets/sprites/scar_tree/icons/icon_perk_chapel_key.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jDV.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jDV.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3603,17 +3603,17 @@
       "id": "icon_perk_mercy_ledger",
       "file": "assets/sprites/scar_tree/icons/icon_perk_mercy_ledger.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_jVE.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jVE.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -3623,17 +3623,17 @@
       "id": "icon_perk_pact_of_hours",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_hours.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pH.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pH.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3643,17 +3643,17 @@
       "id": "icon_perk_pact_of_flesh",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_flesh.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pF.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pF.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3663,17 +3663,17 @@
       "id": "icon_perk_pact_of_the_flock",
       "file": "assets/sprites/scar_tree/icons/icon_perk_pact_of_the_flock.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_pG.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-pG.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.9231,
+      "display_scale": 0.75,
       "_old_size": [
         26,
         26
@@ -3683,17 +3683,17 @@
       "id": "icon_perk_one_more_chance",
       "file": "assets/sprites/scar_tree/icons/icon_perk_one_more_chance.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: replace/scar_lc.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-lc.png (15.11)",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
-      "display_scale": 0.75,
+      "display_scale": 0.6094,
       "_old_size": [
         26,
         26
@@ -4586,17 +4586,17 @@
       "id": "icon_perk_chalk_outline",
       "file": "assets/sprites/scar_tree/icons/icon_perk_chalk_outline.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_d1.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-d1.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -4606,17 +4606,17 @@
       "id": "icon_perk_ripe_sinners",
       "file": "assets/sprites/scar_tree/icons/icon_perk_ripe_sinners.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_v2.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-v2.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.5192,
+      "display_scale": 0.4219,
       "_old_size": [
         26,
         26
@@ -4626,17 +4626,17 @@
       "id": "icon_perk_prayer_bones",
       "file": "assets/sprites/scar_tree/icons/icon_perk_prayer_bones.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_jEG.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jEG.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -4646,17 +4646,17 @@
       "id": "icon_perk_turned_glass",
       "file": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
       "size": [
-        104,
-        104
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v3: replace/scar_jGH.png",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jGH.png (15.11)",
       "filter": "linear",
-      "display_scale": 0.8077,
+      "display_scale": 0.6563,
       "_old_size": [
         26,
         26
@@ -20101,9 +20101,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-condemned.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Skazaniec 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20122,9 +20121,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-condemned-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Skazaniec) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20197,6 +20195,38 @@
       ]
     },
     {
+      "id": "head_char_condemned",
+      "file": "assets/sprites/characters/head_char_condemned.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_condemned_locked",
+      "file": "assets/sprites/characters/head_char_condemned_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_butcher",
       "file": "assets/sprites/characters/char_butcher.png",
       "size": [
@@ -20207,9 +20237,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-butcher.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Rzeźnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20228,9 +20257,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-butcher-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Rzeźnik) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20303,6 +20331,38 @@
       ]
     },
     {
+      "id": "head_char_butcher",
+      "file": "assets/sprites/characters/head_char_butcher.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_butcher_locked",
+      "file": "assets/sprites/characters/head_char_butcher_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_penitent",
       "file": "assets/sprites/characters/char_penitent.png",
       "size": [
@@ -20313,9 +20373,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-penitent.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Pokutnik 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20334,9 +20393,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-penitent-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Pokutnik) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20409,6 +20467,54 @@
       ]
     },
     {
+      "id": "head_char_penitent",
+      "file": "assets/sprites/characters/head_char_penitent.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_penitent_locked",
+      "file": "assets/sprites/characters/head_char_penitent_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_penitent_reduced",
+      "file": "assets/sprites/characters/head_char_penitent_reduced.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: head_char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4): miniatura głowy Pokutnika bez krwawych łez.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_gambler",
       "file": "assets/sprites/characters/char_gambler.png",
       "size": [
@@ -20419,9 +20525,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-gambler.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Hazardzista 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20440,9 +20545,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-gambler-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Hazardzista) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20515,6 +20619,38 @@
       ]
     },
     {
+      "id": "head_char_gambler",
+      "file": "assets/sprites/characters/head_char_gambler.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_gambler_locked",
+      "file": "assets/sprites/characters/head_char_gambler_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_clockmaker",
       "file": "assets/sprites/characters/char_clockmaker.png",
       "size": [
@@ -20525,9 +20661,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-clockmaker.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; postać grywalna Zegarmistrz 128×200: ×3 na wyborze (384×600), ×4 na planszy odblokowania",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker.png (art/v3/gen_chars_v4d.py)",
+      "note": "Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20546,9 +20681,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/char-clockmaker-locked.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; sylwetka zablokowanej postaci (Zegarmistrz) – void, krawędź panel",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker-locked.png",
+      "note": "Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20621,6 +20755,38 @@
       ]
     },
     {
+      "id": "head_char_clockmaker",
+      "file": "assets/sprites/characters/head_char_clockmaker.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "head_char_clockmaker_locked",
+      "file": "assets/sprites/characters/head_char_clockmaker_locked.png",
+      "size": [
+        108,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "note": "Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "char_condemned_reduced",
       "file": "assets/sprites/v3/reduced/char_condemned_reduced.png",
       "size": [
@@ -20631,8 +20797,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-condemned.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_condemned.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20651,8 +20817,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-butcher.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_butcher.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [
@@ -20671,8 +20837,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: replace/char-penitent.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz)",
+      "source": "v4d: char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
+      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
       "filter": "linear",
       "display_scale": 2.0,
       "_old_size": [

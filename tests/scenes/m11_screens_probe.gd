@@ -2,8 +2,8 @@
 # (main.tscn) + Meta ustawiona przed startem (jak testy GUT M11) + akcje GameAPI (`next_life`, `debug_end_life`).
 # Użycie: godot --path . res://tests/scenes/m11_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 12 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
-# Stany: select (3 odblokowane, zaznaczony Rzeźnik – NEW), select_penitent, select_gambler (zablokowany, ANY ONE OF),
-#   select_clockmaker (zablokowany, 1 cel), select_clockmaker_open
+# Stany: select (3 odblokowane, zaznaczony Rzeźnik), select_penitent (wzorzec v6 odblokowanej), select_gambler
+#   (zablokowany, ANY ONE OF – wzorzec v6 zablokowanej), select_clockmaker (zablokowany, 1 cel), select_clockmaker_open
 #   (odblokowany – plus/minus, Q-212), select_first (Skazaniec), unlock (po 2. życiu – THE BUTCHER),
 #   unlock_two (dwie plansze naraz – pierwsza), pact (Krąg V, 3 wyryte – nic nie wybrane), pact_flesh (wybrany
 #   Pakt Ciała), pact_none (NO PACT), pact_two (2 wyryte – karty na środku).

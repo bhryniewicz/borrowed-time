@@ -58,16 +58,21 @@ static func goal_view(g: Dictionary) -> Dictionary:
 	}
 
 
-## Liczba rzymska Kręgu (zapis numeru – nie reguła).
-static func roman(n: int) -> String:
-	var vals := [10, 9, 5, 4, 1]
-	var syms := ["X", "IX", "V", "IV", "I"]
+## Liczba rzymska (zapis numeru – nie reguła): Krąg, `BEGIN LIFE <n>` na wyborze postaci v6. n < 1 → "".
+static func to_roman(n: int) -> String:
+	var vals := [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+	var syms := ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
 	var out := ""
 	for i in vals.size():
 		while n >= vals[i]:
 			out += syms[i]
 			n -= vals[i]
 	return out
+
+
+## Liczba rzymska Kręgu (alias `to_roman`).
+static func roman(n: int) -> String:
+	return to_roman(n)
 
 
 ## Żeton górnego paska (`.cs-chip` / `.pc-chip`): ikona + tekst Silkscreen 24; `scab` = ramka scab, inaczej panel.
