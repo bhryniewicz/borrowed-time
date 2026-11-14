@@ -1,13 +1,11 @@
 # Tag (system designu, Fundamenty): plakietka Silkscreen 16, krawędź 3 px. Warianty wg README komponentu:
-# plain, sin, match, neutral, flow, bored, angry, grace. Kolory tylko z Pal.
+# plain, neutral, flow, bored, angry, grace (Z09/D218: warianty `sin` i `match` usunięte). Kolory tylko z Pal.
 class_name Tag
 extends PanelContainer
 
 ## wariant → [tło, krawędź, tekst]
 const VARIANTS := {
 	&"plain": [Pal.PANEL, Pal.INK, Pal.BONE],
-	&"sin": [Pal.BLOOD, Pal.ALARM, Pal.BONE],
-	&"match": [Pal.VOID, Pal.BLOOD, Pal.ALARM],
 	&"neutral": [Pal.VOID_2, Pal.ASH_LIGHT, Pal.BONE],
 	&"flow": [Pal.VOID_2, Pal.FLESH, Pal.FLESH],
 	&"bored": [Pal.VOID_2, Pal.FLESH, Pal.BONE_SHADE],

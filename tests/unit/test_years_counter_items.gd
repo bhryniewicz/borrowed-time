@@ -56,18 +56,10 @@ func _action(id: StringName, params: Dictionary = {}) -> Dictionary:
 	return {}
 
 
-func test_tribute_formula_max5() -> void:
-	Run.blood = 1000
-	assert_true(bool(_buy("tribute")["ok"]), "Danina aktywna od M9")
-	assert_eq(Run.blood, 800, "20% z 1000 = 200")
-	assert_eq(Run.years, 2.0, "+2 lata")
-	Run.blood = 500
-	assert_eq(Run.counter.price(&"tribute"), 150, "30% z 500 = 150 (min 150)")
-	Run.blood = 100000
-	for i in 4:
-		assert_true(bool(_buy("tribute")["ok"]))
-	assert_eq(Run.years, 10.0)
-	assert_eq(_action(&"buy_counter", {"item": "tribute"})["why_disabled"], CounterSystem.WHY_LIMIT, "max 5")
+## D223: pozycja Lady Danina (tribute) usunieta – jedna Danina = cykliczne zadanie demona (Z24).
+func test_tribute_item_removed() -> void:
+	assert_true(DB.counter_item(&"tribute").is_empty())
+	assert_true(_action(&"buy_counter", {"item": "tribute"}).is_empty(), "brak akcji")
 
 
 func test_seal_5() -> void:

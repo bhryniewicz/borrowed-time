@@ -21,6 +21,7 @@ func _ready() -> void:
 		elif a.begins_with("--locale="):
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a == "--motion=reduced":
+			Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 			Settings.reduce_motion = true
 	Save.enabled = false
 	Meta.tutorial_flags = {}

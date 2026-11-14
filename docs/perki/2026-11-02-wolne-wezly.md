@@ -18,7 +18,7 @@ Zapisane od razu do danych (D17b): bez zakładów (D2), bez schematów na start 
 | Pierwszy schemat −20% waluty | Kreślarz I | dubluje Cheaper Ink (IV) |
 | Cel tier II +5 dla wszystkich rodzin | Kreślarz I | dubluje Torn Corner (II); czytelnik dopiero M5 |
 | `build_cost_sand_add_s` −5 s | Kreślarz I | zarezerwowany dla drzewka BUILD (M10), dubel |
-| `sin_match_bonus_pct` +0.25 (duch Sin Revealed) | Ofiary II | do M10 żadna Maszyna nie ma tagu Grzech – martwy przez 7 kamieni |
+| `sin_match_bonus_pct` +0.25 (duch Sin Revealed) | Ofiary II | do M10 żadna Maszyna nie ma tagu Grzech – martwy przez 7 kamieni (14.11: stat i grzechy usunięte z gry – D206/D218) |
 | `trophy_chance_add` +10 pkt | Ofiary II | Trofea bez użycia do M6/M7 (Haki, Piec) |
 | `kill_bonus_s` +1 s | Ofiary II | gałąź Klepsydry, nie Ofiar; tylko Krew |
 | `wave_size` +1 | Ofiary II | +50% podaży – skok mocy > 1,8× |

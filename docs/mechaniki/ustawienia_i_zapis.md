@@ -26,12 +26,14 @@ Gracz może w każdej chwili życia nacisnąć Esc: piasek staje (pauza `menu`),
 | `locale` | `en` / `pl` | `en` | `TranslationServer` | nieznany = `en` (F13) |
 | `fullscreen` | bool | false | okno | F11 |
 | `scale_mode` | `fractional` / `integer` | `fractional` | okno (D27) | integer = pasy |
-| `window_size` | `1280x720` / `1600x900` / `1920x1080` | `1920x1080` | okno (tylko w oknie) | spoza listy = 1920×1080 |
+| `window_size` | `1280x720` / `1280x800` / `1600x900` / `1920x1080` / `2560x1440` (Z01) | `1920x1080` (`DEFAULT_WINDOW_SIZE`) | okno (tylko w oknie) | spoza listy = 1920×1080; **Z01:** okno (z belką tytułową) przycinane do `DisplayServer.screen_get_usable_rect()` (bez belki systemu i Docka) z zachowaniem proporcji wybranego rozmiaru i wyśrodkowane – `Settings.fit_window_rect(want, usable, deco)` (czysta funkcja, `test_settings.gd`); rozmiar większy niż ekran = przycięty; pełny ekran bez zmian |
 | `vsync` | bool | true | okno | |
 | `tutorial_skip` | bool | false | `TutorialSystem` | TUTORIAL OFF – kwestie nie padają **i flagi się nie zapisują** (kamień §5) |
 | `content_warning_seen`, `intro_seen` | bool | false | `scripts/main/main.gd` | raz na instalację |
 | `circle` | int ≥ 0 | 0 | `GameAPI.default_circle()` | D133: Krąg kolejnych żyć; 0 albo > `Meta.circle_unlocked` = najwyższy odblokowany |
 | `debug_log` | bool | false | `main.gd` | dziennik JSONL w grze z ekranem |
+
+**Q-266 (14.11.2026):** proces testowy (`Settings.is_test_args(args)` – skrypt/scena z `tests/`, `tests/run.gd`, `--sim`, `--no-persist`) ma `Settings.test_process = true` i `persist = false`; `save_settings()` nie zapisuje wtedy pliku gracza `user://settings.cfg` (sondy z `reduce_motion` nie wyłączają graczowi ruchu).
 
 ### 2.2 Reguły dla kodu
 

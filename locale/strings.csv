@@ -8,6 +8,11 @@ ACTION_DEBUG_ADD_SAND,+60 S (DEBUG),+60 S (DEBUG)
 ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
 ACTION_DISMISS_SPEECH,DISMISS,ZAMKNIJ
+ACTION_PAY_TRIBUTE,PAY,ZAPŁAĆ
+DEMON_TRIBUTE_SOON,Tribute in {s} seconds. Have it ready.,Danina za {s} sekund. Miej ją gotową.
+DEMON_TRIBUTE_DEMAND,Pay up. {blood} Blood or {souls} Souls.,Płać. {blood} Krwi albo {souls} Dusz.
+DEMON_TRIBUTE_PAID,Good. Your years grow. So does my patience.,Dobrze. Twoje lata rosną. Moja cierpliwość też.
+DEMON_TRIBUTE_MISSED,No tribute? Then I take sand.,Bez daniny? To biorę piasek.
 TUT_FIRST_SAND,"Every grain is yours. Spend them well, or don't – they fall either way.",Każde ziarno jest twoje. Wydaj je dobrze albo nie – i tak spadną.
 TUT_FIRST_ALARM,Hear that? That's the last of you.,"Słyszysz? To ostatnie, co z ciebie zostało."
 TUT_FIRST_DEATH,The sand ran out. It always does.,Piasek się skończył. Zawsze się kończy.
@@ -50,13 +55,6 @@ MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
 MACHINE_SAND_CAGE_DESC,"Sand from the demon's glass buries them: always death, Blood {loot}.","Piasek z klepsydry demona ich zasypuje: zawsze śmierć, Krew {loot}."
 MACHINE_GLASS_WALK_NAME,GLASS PATH,SZKLANA ŚCIEŻKA
 MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: always live, Souls {loot}.","Idą po szkle i dzwonią przy każdym kroku: zawsze przeżywają, Dusze {loot}."
-SIN_GREED,GREED,CHCIWOŚĆ
-SIN_WRATH,WRATH,GNIEW
-SIN_SLOTH,SLOTH,LENISTWO
-SIN_PRIDE,PRIDE,PYCHA
-SIN_ENVY,ENVY,ZAZDROŚĆ
-SIN_GLUTTONY,GLUTTONY,OBŻARSTWO
-SIN_LUST,LUST,ROZPUSTA
 WEIGHT_CONTRITE,CONTRITE,SKRUSZONY
 WEIGHT_LIGHT,LIGHT,LEKKI
 WEIGHT_MEDIUM,MEDIUM,ŚREDNI
@@ -81,13 +79,13 @@ HUD_SCALES_BLOODY,BLOODY {pct}%,KRWAWY {pct}%
 HUD_SCALES_SOULFUL,SOULFUL {pct}%,DUSZNY {pct}%
 HUD_PLAQUE_HUNGRY,HUNGRY · BLOOD,GŁODNY · KREW
 HUD_PLAQUE_INTRIGUED,INTRIGUED · SOULS,ZACIEKAWIONY · DUSZE
-TUT_FIRST_WAVE,"Fresh ones. Pick one, then pick where it goes.","Świeżutcy. Wybierz jednego, potem wybierz, dokąd idzie."
+TUT_FIRST_WAVE,"Fresh ones. Click a machine, then click who goes in.","Świeżutcy. Kliknij Maszynę, potem kliknij, kto do niej wejdzie."
 TUT_FIRST_PLACE,Now the machine does the rest. You just watch.,Teraz Maszyna zrobi resztę. Ty tylko patrz.
 TUT_FIRST_LOOT,Blood buys now. Souls buy later. You'll need both.,Krew kupuje teraz. Dusze kupują później. Będziesz potrzebować obu.
 TUT_FIRST_BUILD,"More machines, more mouths. Mind your sand.","Więcej Maszyn, więcej gąb. Pilnuj piasku."
 TUT_FIRST_TRIAL_RESULT,You saw the odds. I never lie in numbers.,Widziałeś szansę. W liczbach nigdy nie kłamię.
 TUT_FIRST_STREAK,Keep them coming. Blood likes a rhythm.,Dawaj następnych. Krew lubi rytm.
-TUT_FULL_FLOOR,They'll wait. They have nowhere else to go.,Poczekają. Nie mają dokąd pójść.
+TUT_FULL_FLOOR,"No free ring, no mercy. They're gone.","Nie ma wolnego pierścienia, nie ma litości. Przepadli."
 UI_BUILD,BUILD,ZBUDUJ
 UI_BUILD_TITLE,BUILD A MACHINE,ZBUDUJ MASZYNĘ
 UI_BUILD_HINT,Pick a machine. It goes to the first free place on the floor.,Wybierz Maszynę. Stanie na pierwszym wolnym miejscu posadzki.
@@ -98,14 +96,11 @@ UI_COST,COST,KOSZT
 UI_DISMANTLE_FMT,DISMANTLE · +{n} SCRAP,ROZBIERZ · +{n} ZŁOMU
 UI_NEXT_WAVE,NEXT WAVE,FALA ZA
 UI_FALLING,FALLING,SPADAJĄ
-UI_CHUTE_FULL,CHUTE FULL,ZSYP PEŁNY
-UI_CHUTE_TIP,"The chute: {n} every {t}. When the rings are taken, they wait in the gutter.","Zsyp: {n} co {t}. Gdy pierścienie są zajęte, czekają w rynnie."
+UI_CHUTE_TIP,"The chute: {n} every {t}. No free ring – the Damned are lost.","Zsyp: {n} co {t}. Bez wolnego pierścienia Potępieni przepadają."
 UI_FREE,FREE,WOLNY
 UI_PULL,PULL!,CIĄGNIJ!
 UI_RING,RING,PIERŚCIEŃ
 UI_RING_LATER,RING · LATER,PIERŚCIEŃ · PÓŹNIEJ
-UI_SIN_MATCH_LOOT,SIN MATCH +50%,GRZECH PASUJE +50%
-UI_SIN_MATCH_TRIAL,SIN MATCH +20,GRZECH PASUJE +20
 UI_NOTHING_HERE,NOTHING HERE,NIC TU
 UI_TRIAL_ODDS_FMT,{p}% LIVE,{p}% PRZEŻYJE
 UI_TRIAL_FMT,TRIAL {p}%,PRÓBA {p}%
@@ -149,6 +144,14 @@ SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
 SCARS_BONUS_FIRST_SURVIVOR,First survivor,Pierwszy Ocalony
 SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
 SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
+DEMON_ZONE_BLOODY,Red to the elbows. Now we talk.,Czerwono po łokcie. Teraz pogadamy.
+DEMON_ZONE_SOULFUL,So much mercy. It smells like a chapel in here.,Tyle litości. Śmierdzi tu kaplicą.
+DEMON_ZONE_EVEN,"Half butcher, half saint. Pick one.","Pół rzeźnik, pół święty. Wybierz."
+DEMON_RARE_INNOCENT,An innocent. Handle with care. Or don't.,Niewinny. Ostrożnie z nim. Albo nie.
+DEMON_RARE_SPECIAL,Someone with a trade. Don't waste him.,Ktoś z fachem. Nie zmarnuj go.
+DEMON_LAST_MINUTE,Hear that? The last grains.,Słyszysz? Ostatnie ziarenka.
+DEMON_CARD_GOOD,Lucky. Don't get used to it.,Fart. Nie przyzwyczajaj się.
+DEMON_CARD_BAD,"My deck, my rules. You just hold the cards.","Moja talia, moje zasady. Ty tylko trzymasz karty."
 DEMON_BORROWED_MINUTE,One more minute. I'll want it back.,Jeszcze minuta. Będę chciał ją z powrotem.
 DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał dłużej.
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
@@ -194,7 +197,7 @@ PERK_OPEN_DOOR_DESC,"Waves fall {pct}% faster, with the Crowd and the Sieve too.
 PERK_QUICK_RECRUIT_NAME,QUICK RECRUIT,SZYBKA REKRUTACJA
 PERK_QUICK_RECRUIT_DESC,Recruiting a Survivor costs {pct}% less sand.,Rekrutacja Ocalonego kosztuje {pct}% mniej piasku.
 PERK_STEADY_HAND_NAME,STEADY HAND,PEWNA RĘKA
-PERK_STEADY_HAND_DESC,The Executioner and the Confessor fetch victims {pct}% faster.,Kat i Spowiednik przyprowadzają ofiary {pct}% szybciej.
+PERK_STEADY_HAND_DESC,Machines worked by the Executioner or the Confessor run {pct}% faster.,Maszyny obsługiwane przez Kata lub Spowiednika pracują {pct}% szybciej.
 PERK_ONE_STAYS_NAME,ONE STAYS,JEDEN ZOSTAJE
 PERK_ONE_STAYS_DESC,One helper of your choice follows you into the next life.,Jeden wybrany pomocnik przechodzi z tobą do następnego życia.
 PERK_THIRD_HAND_NAME,THIRD HAND,TRZECIA RĘKA
@@ -235,8 +238,6 @@ UI_BEGIN_LIFE_FMT,BEGIN LIFE {n},ZACZNIJ ŻYCIE {n}
 UI_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
 UI_SCAR_TREE_SUB,Perks stay with you in every game. Reset any time and rebuild.,Perki zostają z tobą w każdej grze. Resetuj kiedy chcesz i buduj od nowa.
 UI_MENU_BACK,< MENU,< MENU
-UI_PERKS,PERKS,PERKI
-UI_PERKS_FMT,{n} / {max},{n} / {max}
 UI_RESET_TREE,RESET TREE,RESETUJ DRZEWO
 UI_HINT_DRAG,DRAG,PRZECIĄGNIJ
 UI_HINT_MOVE,MOVE,RUCH
@@ -259,9 +260,12 @@ UI_TIP_REQ_PATHS_FMT,ENDS OF {n} PATHS · {have} / {n},KOŃCE {n} ŚCIEŻEK · {
 UI_TIP_REQ_BOTH_FMT,BOTH PATHS · {have} / {n},OBIE ŚCIEŻKI · {have} / {n}
 UI_TIP_COST,COST,KOSZT
 UI_TIP_PAID,PAID,ZAPŁACONO
-UI_TIP_COST_FMT,{base} BASE + {carved} CARVED · YOU HAVE {scars},{base} BAZA + {carved} WYRYTE · MASZ {scars}
+UI_TIP_COST_FMT,{base} BASE · {carved} CARVED · YOU HAVE {scars},{base} BAZA · {carved} WYRYTE · MASZ {scars}
+UI_TIP_HAVE_FMT,YOU HAVE {scars},MASZ {scars}
 UI_TIP_BACK_ON_RESET,BACK ON RESET,WRACA PRZY RESECIE
 UI_CLICK_TO_CARVE,CLICK TO CARVE,KLIKNIJ · WYRYJ
+UI_HOLD_TO_CARVE,HOLD TO CARVE,PRZYTRZYMAJ · WYRYJ
+UI_TIP_FIRST_FMT,REQUIRES: {perk},NAJPIERW: {perk}
 UI_CARVED_FOREVER,CARVED · YOURS FOREVER,WYRYTY · NA ZAWSZE
 UI_NEED_MORE_FMT,NEED {n} MORE SCARS,BRAKUJE {n} BLIZN
 UI_LOCK_ANY_FMT,CARVE ANY {n} PACTS FIRST,NAJPIERW DOWOLNE {n} PAKTY
@@ -393,9 +397,12 @@ TUT_FIRST_RESTOCK,Fresh stones on the counter. Take your pick.,Świeże kamienie
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
-COUNTER_TRIBUTE_NAME,TRIBUTE,DANINA
-COUNTER_TRIBUTE_DESC,"+{years} years for {pct}% of your blood (at least {min}); each next one +{step}%, {max} per life.","+{years} lata za {pct}% twojej Krwi (min. {min}); każda kolejna +{step}%, {max} na życie."
-COUNTER_TRIBUTE_SAY,Blood for years. Generous of me.,Krew za lata. Hojne z mojej strony.
+COUNTER_CROWD_NAME,FORGE A RING,WYKUJ PIERŚCIEŃ
+COUNTER_CROWD_DESC,"Crowd: one more ring in the wall and faster waves, but every sinner is worth less.","Tłum: jeden pierścień więcej w ścianie i szybsze fale, ale każdy grzesznik jest wart mniej."
+COUNTER_CROWD_SAY,"More rings, more meat. Cheaper meat.","Więcej pierścieni, więcej mięsa. Tańszego."
+COUNTER_SIEVE_NAME,SIEVE,SITO
+COUNTER_SIEVE_DESC,"Sift the Chute: sinners are worth more and rare ones fall more often, but waves come slower.","Przesiej Zsyp: grzesznicy są warci więcej, a rzadcy spadają częściej, ale fale przychodzą wolniej."
+COUNTER_SIEVE_SAY,Only the choice cuts. Worth the wait.,Tylko najlepsze kąski. Warto poczekać.
 COUNTER_FRENZY_NAME,FRENZY,SZAŁ
 COUNTER_FRENZY_DESC,One machine works {boost}% faster for {s}.,Jedna Maszyna pracuje {boost}% szybciej przez {s}.
 COUNTER_FRENZY_SAY,Faster. Faster!,Szybciej. Szybciej!
@@ -485,14 +492,14 @@ UI_GIVEN_FMT,{n} / {max} GIVEN,ODDANE {n} / {max}
 UI_DEMON_NOTE,"Time, crystals and boosts. Time stops at the counter.","Czas, kryształy i dopalacze. Przy Ladzie czas stoi."
 UI_TIME_STOPS,TIME STOPS THERE,TAM CZAS STOI
 MACHINE_IRON_MAIDEN_NAME,IRON MAIDEN,ŻELAZNA PANNA
-MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}. Pride fits perfectly: +{sin}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}. Pycha pasuje idealnie: +{sin}% łupu."
+MACHINE_IRON_MAIDEN_DESC,"Spikes close from both sides: always death, Blood {loot}, +{bonus}% loot.","Kolce zamykają się z obu stron: zawsze śmierć, Krew {loot}, +{bonus}% łupu."
 MACHINE_ACID_VAT_NAME,ACID VAT,KWASOWA KADŹ
 MACHINE_ACID_VAT_DESC,"Takes {n} at once and waits at most {wait} for company. Always death, Blood {loot} each.","Bierze {n} naraz i czeka na towarzystwo najwyżej {wait}. Zawsze śmierć, Krew {loot} za każdą."
 MACHINE_GREAT_WHEEL_NAME,GREAT WHEEL,WIELKI KOŁOWRÓT
 MACHINE_GREAT_WHEEL_DESC,"Breaks {n} on one turn: always death, Blood {loot}.","Łamie {n} na jednym obrocie: zawsze śmierć, Krew {loot}."
 MACHINE_GREAT_WHEEL_RULE,Each next kill in one turn adds another +{step}% Blood on top of the last.,Każde kolejne zabójstwo w jednym obrocie dokłada kolejne +{step}% Krwi do poprzedniego.
 MACHINE_NEEDLE_CHAIR_NAME,NEEDLE CHAIR,KRZESŁO IGIEŁ
-MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Souls {loot}. Lust fits perfectly: +{sin}% loot.","Każda igła to spowiedź: zawsze przeżywają, Dusze {loot}. Żądza pasuje idealnie: +{sin}% łupu."
+MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Souls {loot}, +{bonus}% loot.","Każda igła to spowiedź: zawsze przeżywają, Dusze {loot}, +{bonus}% łupu."
 MACHINE_CAGE_OF_SHAME_NAME,CAGE OF SHAME,KLATKA WSTYDU
 MACHINE_CAGE_OF_SHAME_DESC,"Shames {n} at once: always live, Souls {loot}.","Zawstydza {n} naraz: zawsze przeżywają, Dusze {loot}."
 MACHINE_CAGE_OF_SHAME_RULE,After each turn the sand falls {slow}% slower for {s}.,Po każdym cyklu piasek sypie się {slow}% wolniej przez {s}.
@@ -500,7 +507,7 @@ MACHINE_BREATH_CHAMBER_NAME,BREATH CHAMBER,KOMORA ODDECHU
 MACHINE_BREATH_CHAMBER_DESC,"Holds {n} breaths at once: always live, Souls {loot}.","Wstrzymuje {n} oddechy naraz: zawsze przeżywają, Dusze {loot}."
 MACHINE_BREATH_CHAMBER_RULE,Each one spared: {pts}% chance to stay as a Survivor.,"Każdy ocalony: {pts}% szansy, że zostanie Ocalonym."
 MACHINE_CLOCK_COLLAR_NAME,CLOCK COLLAR,OBROŻA Z ZEGAREM
-MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}. Sloth fits: +{pts} to live.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}. Lenistwo pasuje: +{pts} do przeżycia."
+MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
 MACHINE_BLOOD_JAR_NAME,BLOOD JAR,SŁÓJ KRWI
 MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
 MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of sand.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} piasku."
@@ -530,7 +537,6 @@ TUT_FIRST_GOAL_MET,Enough practice. Go and buy it.,Dość ćwiczeń. Idź i kup.
 TUT_FIRST_SCHEMATIC_BOUGHT,"A drawing isn't a machine. Build it, and pay again.",Rysunek to nie Maszyna. Zbuduj ją i zapłać jeszcze raz.
 TUT_FIRST_OFFER,I'll save you the trouble. One of three. {ttl} seconds.,Oszczędzę ci kłopotu. Jeden z trzech. {ttl} sekund.
 TUT_FIRST_SERIES,They go in together. Don't keep them waiting too long.,Wchodzą razem. Nie każ im długo czekać.
-TUT_FIRST_SIN_MATCH,That one fits. See the red? That's extra.,Ten pasuje. Widzisz czerwień? To ekstra.
 TUT_FIRST_TIER3,The big one. Feed it well.,Ta duża. Karm ją dobrze.
 TUT_FIRST_BACKFIRE,The jar bites back sometimes. I did say.,Słój czasem odgryza. Mówiłem.
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
@@ -553,7 +559,6 @@ UI_SCHEM_BUILDS,BUILDS,BUDUJE
 UI_SCHEM_LEGENDARY,LEGENDARY,LEGENDARNY
 UI_SCHEM_LEGENDARY_DESC,A drawing the demon keeps to himself. Not in this life.,"Rysunek, który demon trzyma dla siebie. Nie w tym życiu."
 UI_SCHEM_SERIES_FMT,SERIES {n},SERIA {n}
-UI_SCHEM_SIN_FMT,SIN · {sin},GRZECH · {sin}
 UI_SCHEM_CRYSTAL_SLOT,CRYSTAL SLOT,SLOT KRYSZTAŁU
 UI_SCHEM_UNKNOWN_DESC,Unknown machine. Reach the goal to see the drawing.,"Nieznana Maszyna. Spełnij cel, żeby zobaczyć rysunek."
 UI_SCHEM_COST,SCHEMATIC COST,CENA SCHEMATU
@@ -623,9 +628,9 @@ WHY_MACHINE_TAKEN,MACHINE TAKEN,MASZYNA ZAJĘTA
 WHY_SAME_MACHINE,ALREADY HERE,JUŻ TU STOI
 WHY_UNASSIGNED,NOT ON A MACHINE,NIE STOI PRZY MASZYNIE
 HELPER_EXECUTIONER_NAME,EXECUTIONER,KAT
-HELPER_EXECUTIONER_DESC,"Drags heavy sinners to Verdicts and Trials: more Blood, worse odds, paid in Blood.","Wlecze ciężkich grzeszników do Wyroków i Prób: więcej Krwi, gorsze szanse, płacisz Krwią."
+HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Blood, worse odds, paid in Blood.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej Krwi, gorsze szanse, płacisz Krwią."
 HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
-HELPER_CONFESSOR_DESC,"Leads light sinners to Penance and Trials: better odds, paid in sand.","Prowadzi lekkich grzeszników do Pokut i Prób: lepsze szanse, płacisz piaskiem."
+HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in sand.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz piaskiem."
 TUT_FIRST_SURVIVOR,"This one lived. Choir, cauldron, or put him to work. The clock on his card is ticking.","Ten przeżył. Chór, kocioł albo do roboty. Zegar na jego karcie już tyka."
 TUT_FIRST_AUTO_CHOIR,Too slow. He wandered off to the choir. They always do.,Za wolno. Sam powlókł się do Chóru. Zawsze tak robią.
 TUT_FIRST_CHOIR,Hear them? They sing for souls. Not for you.,Słyszysz? Śpiewają za Dusze. Nie dla ciebie.
@@ -741,8 +746,6 @@ ACTION_TROPHY_HANG,HANG,POWIEŚ
 ACTION_TROPHY_BURN,BURN,SPAL
 ACTION_TROPHY_UNHANG_BURN,TAKE DOWN & BURN,ZDEJMIJ I SPAL
 ACTION_BUY_HOOK,+1 HOOK,+1 HAK
-ACTION_BUY_CROWD,CROWD,TŁUM
-ACTION_BUY_SIEVE,SIEVE,SITO
 ACTION_ROSARY_PICK,FREE HELPER,DARMOWY POMOCNIK
 HUD_YEARS,YEARS,LATA
 UI_MARKED_FMT,MARKED {p}%,NAZNACZENI {p}%
@@ -990,7 +993,7 @@ CARD_MOURNING_VEIL_DESC,Penance gives +{pct}% Souls.,Pokuta daje +{pct}% Dusz.
 CARD_ATONEMENT_NAME,ATONEMENT,ODKUPIENIE
 CARD_ATONEMENT_DESC,Each Survivor: +{s} sand.,Każdy Ocalony: +{s} piasku.
 CARD_SHUFFLE_THE_LINE_NAME,SHUFFLE THE LINE,PRZETASUJ KOLEJKĘ
-CARD_SHUFFLE_THE_LINE_DESC,The rings go back up the Chute; a new wave falls.,Potępieni wracają do Zsypu; spada nowa fala.
+CARD_SHUFFLE_THE_LINE_DESC,The Damned on the rings are dragged off; a fresh one drops onto every ring.,Potępieni z pierścieni znikają; na każdy pierścień spada nowy.
 CARD_CALL_THE_WICKED_NAME,CALL THE WICKED,WEZWIJ CIĘŻKIEGO
 CARD_CALL_THE_WICKED_DESC,"The next Damned from the Chute is Heavy, worth {m}.","Następny Potępiony: Ciężki, wart {m}."
 CARD_CALL_THE_INNOCENT_NAME,CALL THE INNOCENT,WEZWIJ NIEWINNEGO
@@ -1170,7 +1173,6 @@ TUT_FIRST_UNREST,Every mark on your years bar costs you a chain. Pick one; it st
 TUT_FIRST_SHACKLE_PICKED,Wear it well. Only Break the Shackle at my Counter takes it off.,Noś je z godnością. Zdejmie je tylko Zerwanie Kajdan na mojej Ladzie.
 TUT_FIRST_SEAL,"Sealed. The next time I reach for you, my hand will slip. Once.","Zapieczętowane. Następnym razem, gdy po ciebie sięgnę, ręka mi się omsknie. Raz."
 TUT_FIRST_BREAK,Snap. Your years paid for it. I'll forge another.,Trzask. Zapłaciłeś latami. Wykuję nowe.
-TUT_FIRST_TRIBUTE,Blood for years. A fair trade. For me. The next one costs more.,Krew za lata. Uczciwa wymiana. Dla mnie. Następna kosztuje więcej.
 TUT_FIRST_BLOOD_HOUR,"Look at you, bleeding them in rhythm. Have a year.","Proszę, wykrwawiasz ich do rytmu. Masz rok."
 TUT_FIRST_LAST_CHANCE,Desperate. I like desperate. Your sand is back; your years are mine.,Desperacja. Lubię desperację. Piasek wrócił; lata są moje.
 TUT_FIRST_UPGRADE_TREE,"The Machine. Sand in, gears out. It all stops when you do.","Maszyna. Piasek wchodzi, zębatki wychodzą. Wszystko staje, gdy ty staniesz."
@@ -1260,9 +1262,9 @@ NODE_FLOOR_TR_3_NAME,MEAT HOOK IV,HAK RZEŹNICKI IV
 NODE_HOOK_KEYSTONE_NAME,DRAGNET,NIEWÓD
 NODE_HOOK_RC_3_NAME,RANSOM CHAIN,ŁAŃCUCH OKUPU
 NODE_HOOK_RC_3_DESC,"Ransom can slow the sand +{v}% more, and kills can pay +{x0} s more sand per minute.","Okup może spowolnić piasek o +{v}% więcej, a zabójstwa mogą dać +{x0} s więcej piasku na minutę."
-NODE_HOOK_RG_0_NAME,CHAIN I,ŁAŃCUCH I
+NODE_HOOK_RG_0_NAME,GOLD CHAIN I,ZŁOTY ŁAŃCUCH I
 NODE_HOOK_RG_1_NAME,SMALL BELLOWS,MAŁY MIECH
-NODE_HOOK_RG_2_NAME,CHAIN II,ŁAŃCUCH II
+NODE_HOOK_RG_2_NAME,GOLD CHAIN II,ZŁOTY ŁAŃCUCH II
 NODE_HOOK_SO_0_NAME,SOUL COIN I,MONETA DUSZ I
 NODE_HOOK_SO_1_NAME,SOUL COIN II,MONETA DUSZ II
 NODE_HOOK_SO_2_NAME,SOUL COIN III,MONETA DUSZ III
@@ -1293,8 +1295,8 @@ NODE_SPRING_TT_3_NAME,WEIGHT IV,ODWAŻNIK IV
 NODE_SPRING_TT_4_NAME,WEIGHT V,ODWAŻNIK V
 NODE_SPRING_TT_5_NAME,WEIGHT VI,ODWAŻNIK VI
 NODE_SPRING_TT_6_NAME,WEIGHT VII,ODWAŻNIK VII
-STAT_HS_NAME,HELPER SPEED,TEMPO POMOCNIKÓW
-STAT_HS_DESC,Helpers bring victims +{v}% faster.,Pomocnicy przyprowadzają ofiary +{v}% szybciej.
+STAT_HS_NAME,HELPER SPEED,TEMPO Z POMOCNIKIEM
+STAT_HS_DESC,Machines worked by a helper run +{v}% faster.,Maszyny obsługiwane przez pomocnika pracują +{v}% szybciej.
 STAT_SP_NAME,SPEED,SZYBKOŚĆ
 STAT_SP_DESC,Machine cycle time {v}%.,Czas cyklu Maszyny {v}%.
 STAT_DC_NAME,DOUBLE,PODWÓJNIE
@@ -1305,8 +1307,8 @@ STAT_BL_NAME,BLOOD,KREW
 STAT_BL_DESC,+{v}% Blood per kill.,+{v}% Krwi za zabójstwo.
 STAT_TT_NAME,TRIAL TIME,CZAS PRÓB
 STAT_TT_DESC,Trial cycle time {v}% (Trials only).,Czas cyklu Próby {v}% (tylko Próby).
-STAT_RG_NAME,RINGS,PIERŚCIENIE
-STAT_RG_DESC,+{v} ring in the wall – right away.,+{v} pierścień w ścianie – od razu.
+STAT_RR_NAME,RARE %,RZADCY %
+STAT_RR_DESC,+{v} pts chance a Damned falls as a rare one.,"+{v} pkt szansy, że Potępiony spadnie jako rzadki."
 STAT_WV_NAME,WAVES,FALE
 STAT_WV_DESC,Time between waves {v}%.,Odstęp między falami {v}%.
 STAT_SO_NAME,SOULS,DUSZE
@@ -1502,6 +1504,8 @@ UI_MENU_CIRCLE,CIRCLE,KRĄG
 UI_MENU_SETTINGS,SETTINGS,USTAWIENIA
 UI_MENU_CREDITS,CREDITS,TWÓRCY
 UI_MENU_QUIT,QUIT,WYJDŹ
+UI_MENU_NEW_LIFE,NEW LIFE,NOWE ŻYCIE
+UI_MENU_SAVE_YEARS_FMT,{n} YEARS,LATA {n}
 UI_MENU_FOOTER,PEGI 18 · WORKING BUILD,PEGI 18 · WERSJA ROBOCZA
 UI_MENU_ABANDON_TITLE,ABANDON YOUR LIFE?,PORZUCIĆ ŻYCIE?
 UI_MENU_ABANDON_BODY,"Your saved life ({life}) will be lost. It ends without a reckoning: no scars, no years.",Zapisane życie ({life}) przepadnie. Skończy się bez rozliczenia: bez blizn i bez lat.
@@ -1519,6 +1523,10 @@ UI_SETTINGS_TAB_GAME,GAME,GRA
 UI_SETTINGS_TAB_VIDEO,VIDEO,OBRAZ
 UI_SETTINGS_TAB_AUDIO,AUDIO,DŹWIĘK
 UI_SETTINGS_TAB_CONTROLS,CONTROLS,STEROWANIE
+UI_SETTINGS_TAB_CREDITS,CREDITS,TWÓRCY
+UI_SETTINGS_BUILD_FMT,BUILD {v},WERSJA {v}
+UI_SETTINGS_BUILD_DEV,WORKING BUILD,WERSJA ROBOCZA
+UI_CREDITS_ROLL_END,THE CIRCLE TURNS AGAIN,KRĄG OBRACA SIĘ ZNOWU
 UI_SETTINGS_SAVED_NOTE,SAVED INSTANTLY,ZAPISUJE SIĘ OD RAZU
 UI_ON,ON,WŁ.
 UI_OFF,OFF,WYŁ.
@@ -1541,6 +1549,7 @@ UI_SETTINGS_INTEGER_SCALE_HINT,"Pixel-perfect: whole multiples only, with black 
 UI_SETTINGS_VOLUME_MASTER,MASTER,GŁOŚNOŚĆ
 UI_SETTINGS_VOLUME_MUSIC,MUSIC,MUZYKA
 UI_SETTINGS_VOLUME_SFX,EFFECTS,EFEKTY
+UI_SETTINGS_VOLUME_CLOCK,CLOCK,ZEGAR
 UI_SETTINGS_VOLUME_VOICE,DEMON'S VOICE,GŁOS DEMONA
 UI_KEY_ESC,"Menu, close a window","Menu, zamknięcie okna"
 UI_KEY_F11,Fullscreen,Pełny ekran
@@ -1596,9 +1605,6 @@ HUD_J4_SPEECH_HINT,CLICK HIM · COUNTER,KLIKNIJ GO · LADA
 HUD_J4_DEMON_TIP,THE DEMON'S COUNTER,LADA DEMONA
 UI_J4_BACKROOM,BACKROOM,ZAPLECZE
 UI_J4_BACKROOM_FMT,BACKROOM {n},ZAPLECZE {n}
-UI_J4_LEVEL2,LEVEL 2,POZIOM 2
-UI_J4_LEVEL2_YEAR,YEAR 20,ROK 20
-UI_J4_LEVEL2_TIP,LEVEL 2 · COMING LATER,POZIOM 2 · WKRÓTCE
 HUD_J4_PAUSED,PAUSED,PAUZA
 HUD_J4_UPKEEP_FMT,UPKEEP {t},UTRZYMANIE {t}
 HUD_J4_HELPERS_FMT,HIRED {n},NAJĘCI {n}
@@ -1766,3 +1772,13 @@ UI_MENU_CIRCLE_TITLE,CHOOSE YOUR CIRCLE,WYBIERZ KRĄG
 UI_MENU_CIRCLE_START,DESCEND,ZEJDŹ
 UI_MENU_CIRCLE_LOCKED,LOCKED,ZABLOKOWANY
 UI_MENU_CIRCLE_STAGES_FMT,SHACKLES AT {pcts}% OF THE THRESHOLD,KAJDANY PRZY {pcts}% PROGU
+UI_LOOT_BONUS_FMT,+{n}% LOOT,+{n}% ŁUPU
+HUD_SLOTS_NAME,SLOTS,GNIAZDA
+UI_WAVE_LOST_TIP,LOST IN THE LAST WAVE – NO FREE RING,STRACENI W OSTATNIEJ FALI – BRAK WOLNEGO PIERŚCIENIA
+UI_OPEN_BACKROOM_TAB,BACKROOM · TAB,ZAPLECZE · TAB
+UI_CAT_CHUTE,CHUTE,ZSYP
+UI_MD_PANEL_TITLE,MACHINE,MASZYNA
+UI_TRIBUTE_WHO,THE DEMON · TRIBUTE,DEMON · DANINA
+UI_TRIBUTE_IN_FMT,TRIBUTE IN {t},DANINA ZA {t}
+UI_TRIBUTE_PAY_FMT,PAY · {n},ZAPŁAĆ · {n}
+UI_TRIBUTE_YEARS_FMT,+{n} YEARS,+{n} LAT

@@ -34,7 +34,7 @@ const AUDIO_PATH := "res://data/audio.json"
 const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
-	&"machines", &"crystals", &"parts", &"sins", &"victims", &"helpers", &"rooms", &"characters",
+	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"rooms", &"characters",
 	&"schematics", &"envelopes", &"fate_cards", &"perks", &"upgrade_nodes", &"shackles", &"pacts",
 ]
 
@@ -143,10 +143,6 @@ func machine(id: StringName) -> Resource:
 
 func victim(id: StringName) -> Resource:
 	return get_def(&"victims", id)
-
-
-func sin_def(id: StringName) -> Resource:
-	return get_def(&"sins", id)
 
 
 func perk(id: StringName) -> Resource:
@@ -505,7 +501,7 @@ func _validate_m2() -> Array[String]:
 		var rare_base := float(balance.get_value("victims.rare_pct_base", 0.0)) / 100.0 if balance != null else 0.0
 		if rare > 0.0 and not balance.overrides.has("victims.rare_pct_base") and absf(rare - rare_base) > 0.0001:
 			out.append("victims: suma weight_share rzadkich %s != victims.rare_pct_base / 100 = %s (O5)" % [rare, rare_base])
-	for category: StringName in [&"machines", &"victims", &"sins"]:
+	for category: StringName in [&"machines", &"victims"]:
 		for res: Resource in all(category):
 			for field: StringName in [&"name_key", &"desc_key", &"rule_key"]:
 				if not field in res:

@@ -27,7 +27,7 @@ func _b(path: String) -> Variant:
 
 
 func _join(weight: StringName = &"medium") -> SurvivorSystem.SurvivorInst:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(weight, &"plain"))
 	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_CHOIR)
 	return s
 
@@ -101,7 +101,7 @@ func test_recruit_from_choir_costs_sand_and_slot() -> void:
 func test_special_seat_separate() -> void:
 	for i in Run.survivors.seats():
 		_join()
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	s.kind = SurvivorSystem.KIND_SPECIAL
 	s.special = &"gambler"
 	assert_true(bool(Run.survivors.can_choir(s)["ok"]), "miejsce Szczegolnego osobno od pelnych law")
@@ -110,13 +110,13 @@ func test_special_seat_separate() -> void:
 	assert_eq(Run.survivors.special_member, s)
 	assert_eq(Run.effects.stat(&"trial_survive_add"), before + 5.0, "Hazardzista +5 pkt (dane M7)")
 	assert_eq(_pay_once(), Run.survivors.seats() * int(_b("survivors.choir_income")), "Szczegolny nie daje Dusz")
-	var s2 := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s2 := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	s2.kind = SurvivorSystem.KIND_SPECIAL
 	assert_eq(Run.survivors.can_choir(s2)["why"], SurvivorSystem.WHY_SPECIAL_FULL)
 
 
 func test_special_periodic_effect() -> void:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	s.kind = SurvivorSystem.KIND_SPECIAL
 	s.special = &"smith"
 	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_CHOIR)

@@ -53,7 +53,7 @@ Konwencje kodu: pliki i funkcje `snake_case`, klasy i węzły `PascalCase`, iden
 | Czas pracy | cycle | `cycle_time_s` | |
 | Stany | – | `MachineState` ∈ {`idle`, `occupied`, `active`, `cooldown`} | |
 | Tag Seria | SERIES n | `tag.series`, `series_size` (2–3) | |
-| Tag Grzech | SIN MATCH | `tag.sin`, `sin` | +50% / +20 pkt |
+| ~~Tag Grzech~~ | ~~SIN MATCH~~ | ~~`tag.sin`, `sin`~~ | **USUNIĘTE z gry (D206, 13.11.2026)** – nazwa w §11; kod i dane do usunięcia w Z09 |
 | Rozbiórka | TEAR DOWN | `dismantle_machine` | 50% części, kryształ zniszczony |
 | Złom | Scrap | `part.scrap` | jedyna część (D14, D14c – kryształy osobno); tier I bez części; liczby Złomu w kosztach ROBOCZE |
 | Kryształ | Crystal | `crystal`, `CrystalDef` | 4 rodzaje |
@@ -93,13 +93,14 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Sito (ścieżka Dusz) | SIEVE | `chute.sieve_level` (0–4) | |
 | Wycena | – | `valuation {blood, souls}` | nad głową |
 | Ciężar grzechu | weight | `weight` ∈ {`contrite`, `light`, `medium`, `heavy`, `hardened`, `innocent`} | Skruszony / Lekki / Średni / Ciężki / Zatwardziały / Niewinny |
-| Grzech | sin | `sin` ∈ {`greed`, `wrath`, `sloth`, `pride`, `envy`, `gluttony`, `lust`} | Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta |
+| Grzech | sin | `sin` ∈ {`greed`, `wrath`, `sloth`, `pride`, `envy`, `gluttony`, `lust`} | Chciwość, Gniew, Lenistwo, Pycha, Zazdrość, Obżarstwo, Rozpusta. **D218 (Q39, 14.11): grzechy usuwane całkowicie (dane, `SIN MATCH`); Ciężar zostaje wewnętrznie, bez nazwy na ekranie** |
 | Wygląd | – | `look` ∈ {`plain`, `mask`, `sack`} | twarz / maska / worek |
 | Rzadki | rare | `rare: bool` | poświata, automat nie bierze |
 | Niewinny | Innocent | `weight.innocent` / `special.innocent` | |
 | Szczególny Potępiony | Special | `special` ∈ {`clockmaker`, `smith`, `usurer`, `gambler`, `priest`} | Zegarmistrz, Kowal, Lichwiarz, Hazardzista, Kapłan |
 | Naznaczony | Marked | `marked: bool` | niesie lata |
 | Przyzwanie | CALL THE … | `summon` (karta) | na Zsyp |
+| Straceni (licznik `−N`) | LOST `−N` | ROBOCZE: `chute.lost` (licznik fali), zdarzenie `wave_lost` | D204: ofiary bez wolnego pierścienia przepadają od razu; szary licznik nad Zsypem; nazwy potwierdza Mechanik w `API.md` |
 
 ## 4. Ocaleni, pomocnicy, Zaplecze
 
@@ -180,7 +181,7 @@ Id kart: `card.<snake_case_en>` wg `mechaniki/10_koperty_i_karty.md` (np. `card.
 | Pieczęć | SEAL | `years.seal` | 5 lat (D24); przy 2 Kajdanach blokuje jedne z dwóch (wybór gracza) |
 | Zerwanie Kajdan | BREAK SHACKLES | `years.break_shackle` | 12 lat |
 | Ostatnia Szansa | LAST CHANCE | `last_chance_uses` (1, perk 2), `use_last_chance`, stan `ARMED` | 12 lat; uzbrojenie, działa przy 0:00 (D122) |
-| Danina | TRIBUTE | `counter.tribute` | +2 lata za Krew |
+| Danina (pozycja Lady) | TRIBUTE | `counter.tribute` | +2 lata za Krew, `not_yet`. **USUNIĘTA (D223, 14.11.2026): jedna mechanika – patrz §25; `counter.tribute` i `counter_tribute` do usunięcia z danych i kodu** |
 | Krwawa Godzina | BLOODY HOUR | `bloody_hour` (D130; nie `blood_hour`) | +1 rok |
 
 ## 7. Perki, drzewka, postacie
@@ -306,6 +307,13 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 
 | Stare | Zamiast |
 | --- | --- |
+| **`SIN MATCH`**, `UI_SIN_MATCH_LOOT/_TRIAL`, `sin_match`, `sin_match_bonus_pct`, `resolve.sin_match_*`, tag grzechu na Maszynie (`tag.sin`) (D206, 13.11.2026) | usunięte z gry (kod, dane, napisy, grafika komponentów – Z09); nie wprowadzać zamienników |
+| Rynna jako bufor nadwyżki: `gutter`, `chute_backlog`, `CHUTE FULL · n WAITING`, `wave_timer_stops_when_full`, „czekanie w rynnie” (D204) | nadwyżka fali przepada, licznik `−N` (Z07); `rings_shuffled`/Przetasuj Kolejkę – P-089 |
+| `NEXT WAVE` jako napis i panel z paskiem, tabliczka strefy `+ HUNGRY · BLOOD +`, schody `LEVEL 2 · YEAR 20`, `CLICK HIM · COUNTER` + licznik, stały portret demona w Piwnicy (D212, D216) | sam czerwony timer nad Zsypem; dymek demona tylko gdy mówi; v4 Piwnicy |
+| Zakup pierścienia `RING n` na ścianie Piwnicy; węzeł RINGS drzewka Maszyny jako źródło pierścieni (D207) | kucie pierścieni w Ladzie Demona; Maszyny nie dodają pierścieni (wykonanie: P-089, Q47, Q49) |
+| `BEGIN` w menu głównym, PEGI i numer buildu na ekranie startowym, przycisk `CREDITS` w menu (D211) | `NEW LIFE` / `CONTINUE`; build w Ustawieniach; Credits jako zakładka Ustawień |
+| `PERKS n / 34`, minimapa i legenda Drzewa Blizn, cena pod perkiem, „klik = kup” (D209) | cena w tooltipie, przytrzymanie 0,6 s |
+| „Klik ofiary, potem klik Maszyny” (kolejność ręcznego położenia) (D208) | klik Maszyny, potem klik ofiary; podwójny klik = widok szczegółów |
 | `marked_glass` (kamień M7), `sift` (Sito), `hook_blood_add` (08 §5), `TrophyDef` | `marked_hourglass`, `sieve`, `hook_bonus_each`, dane w `data/trophies.json` (bez klasy `Resource`) |
 | `trap`, `TrapDef`, `TrapSystem`, `trap_slot`, `nest`, Gniazdo jako miejsce na ekranie | `machine`, `MachineDef`, `MachineSystem`, `slot` jako licznik, `floor_spot` |
 | `durability`, `base_durability`, Mechanik (pomocnik naprawiający) | usunięte |
@@ -495,7 +503,7 @@ Id Trofeów, Hak, taca – w §4. Poniżej reszta; rozjazdy nazw z kamienia M7 r
 | Strumienie `Rng` | `marked` (osobny – nie przesuwa `victims`) | |
 | Klasy / sceny UI | `HooksScreen` (Hakownia + Piec), `TrophyPop` (iskry `+1 TROPHY` przy Maszynie), `ChuteTip` (tooltip Zsypu `CROWD n/4 · SIEVE n/4`, `RARE`, `MARKED`), `RosaryPanel` (wybór członka Chóru po spaleniu Różańca), `ParchmentBurn` (nakładka przed `ScreenLifeSummary`), `RoomDemon` (demon na ekranach Zaplecza, W2); taśmy `furnace_burn`, `furnace_flare`, `trophy_pop` (+`_special`), `hooks_sway_<8>` (+4 `_reduced`), `victim_<rzadki>_glow`, `marked_hourglass_badge`, `schematics_parchment_burn` | Grafik/Animator; wszystkie nowe grafiki = placeholdery (Q-146) |
 | Teksty UI (M7) | `UI_BURN_CAP` (CAP / LIMIT), `UI_KILL_LIMIT_LINE_FMT`, `UI_TRAY_FMT`, `UI_TRAY_FULL_MSG`, `UI_TRAY_TITLE_FMT`, `UI_TRAY_SPECIAL`, `UI_HOOKS_*`, `UI_YEARS_FMT`, `UI_CROWD_LEVEL_FMT`, `UI_SIEVE_LEVEL_FMT`, `UI_ROSARY_*`, `TROPHY_<KIND>_NAME/EFFECT`, `TUT_FIRST_*` (`FIRST_TROPHY`, `FIRST_HOOK`, `FIRST_TRAY_FULL`, `FIRST_CROWD`, `FIRST_SPECIAL_VICTIM`, `FIRST_YEARS`) | `strings.csv` |
-| Odczyty UI / napisy (kod ekranu) | `TRAY 3/4 !` (ROOMS), `BURN +0:10 · CAP`, `KILL LIMIT n LEFT`, `MARKED n%`, `RING n` (mocowania), `SIN MATCH` w `Pal.ALARM` | F9: liczba na ekranie = liczba w kodzie |
+| Odczyty UI / napisy (kod ekranu) | `TRAY 3/4 !` (ROOMS), `BURN +0:10 · CAP`, `KILL LIMIT n LEFT`, `MARKED n%`, `RING n` (mocowania), `SIN MATCH` w `Pal.ALARM` **(oba usuwane: D207, D206)** | F9: liczba na ekranie = liczba w kodzie |
 | Metryki / boty M7 | `trophy_hung` vs `trophy_burnt {auto}`, `hooks_bonus_pct`, `rare_kind`, `marked_resolved.outcome`, `years_by_source`; `BotBase.trophy_step`, `params.trophies {hang, hook_mult, crowd_mult, crowd_min_helpers, sieve_mult, rosary_class}`, `DEFAULT_TROPHIES`; regresja `m7_trofea`, punkt `m7-trofea-final` | `sim/KATALOG.md`; wyniki tylko podsumowania (D76) |
 
 ## 19. Pojęcia i identyfikatory z M8 (kanon = kod + `mechaniki/API.md` §2.3, §3 „M8”, §4.6)
@@ -637,3 +645,17 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Przejścia v3 | `TransitionLayer` (`scripts/ui/transition_layer.gd`), animacje `sand`/`ink`/`veil`/`hourglass`, `hit_frame` | Animator A4 |
 | Oferta schematu | `run.schematics.offer.ttl_s` | pasek = `left_s / ttl_s` |
 | Grafika v3 | manifest `data/assets.json` (`filter: "linear"`, `display_scale`), `UiAssets`, generatory `art/v3/gen_*.py`, `tools/art/anim_v3.py` | D175, D176 |
+
+## 25. Pojęcia z przeglądu 13.11.2026 (kanon = `docs/DECYZJE.md` D204–D217; id w kodzie ROBOCZE do potwierdzenia przez wykonawcę w `mechaniki/API.md`)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| **Danina** (żądanie demona) | TRIBUTE | ROBOCZE: `demon_tribute` (pozycja Lady `counter.tribute` usunięta – D223; wykonawca może zmienić na `tribute`) | D214: cyklicznie demon żąda Krwi albo Dusz; zapowiedź `TRIBUTE IN 0:10`, przyciski `PAY · n` (Krew / Dusze), pasek odliczania `alarm`; spłata → Lata + nastrój w górę, brak → utrata piasku + nastrój w dół; liczby zatwierdzone przez autora, nadal ROBOCZE (D225): co 90 s (−5 s/10 lat, min 60 s), 10 s zapowiedzi + 15 s decyzji, kwota 30 s dochodu (min 25 Krwi / 15 Dusz), Dusze 0,6×, spłata +2 lata, brak −0:20 / −0:40 |
+| Straceni | LOST `−N` | `chute.lost`, `wave_lost` (ROBOCZE) | zob. §3 |
+| Kucie pierścienia | FORGE A RING (ROBOCZE napis) | ROBOCZE: `forge_ring` (akcja Lady), efekt `ring_forged` w Piwnicy (iskry) | D207; zastępuje `RING n` na ścianie |
+| Widok szczegółów Maszyny | MACHINE DETAIL | ROBOCZE: `machine_detail` (ekran/panel), akcja otwarcia po podwójnym kliku | D208; zastępuje `MachinePopup` (D187); układ – Q40 |
+| Przytrzymanie (zakup perka) | HOLD TO ENGRAVE (ROBOCZE) | ROBOCZE: `hold_ms` 600 w `balance.json`; akcja `buy_perk` bez zmian | D209; krótki klik nic nie kupuje |
+| Korytarz krwi | BLOOD CORRIDOR | ROBOCZE: `scar_corridor` (UI, `ScarLine` do zastąpienia) | D210; czerwony (odblokowany) / srebrny (nie) |
+| Tabliczka (przycisk) | IRON PLAQUE BUTTON | ROBOCZE: komponent `PlaqueButton` (nie mylić z `Plaque` / `PlaqueJ4` – tablica nad polem) | Z15; stany zwykły / najechany / wciśnięty / nieaktywny |
+| `NEW LIFE`, `CONTINUE`, `SCAR TREE` (D233: przycisk wejścia na Drzewo Blizn z menu; tekst wyśrodkowany w tabliczce – D234) | NEW LIFE, CONTINUE, SCAR TREE | akcje menu: `begin_life` / `continue` (bez zmian), napisy `MENU_NEW_LIFE`, `MENU_CONTINUE` (ROBOCZE) | D211; stan zapisu w drugiej linii: `LIFE n · <postać> · m:ss · n YEARS` |
+| Zegar (suwak) | CLOCK | ROBOCZE: `Settings.volume_clock` | Z18; tykanie tylko w ostatnich 30 s piasku |

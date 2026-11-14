@@ -34,7 +34,15 @@ static func price(id: StringName) -> int:
 	var def := def_of(id)
 	if def == null:
 		return 0
-	return def.base_cost + Meta.perks_owned.size() * int(DB.balance.get_value("scar_tree.price_step_per_perk", 1))
+	return price_for(def.base_cost, Meta.perks_owned.size())
+
+
+## Z25 (D226): cena = round((base_cost + n × price_step_per_perk) × price_growth^n), n = wyryte perki
+## (scar_tree.price_step_per_perk 1, price_growth 1.03 – ROBOCZE; zaokraglenie do 1).
+static func price_for(base_cost: int, n: int) -> int:
+	var b := DB.balance
+	return roundi((base_cost + n * float(b.get_value("scar_tree.price_step_per_perk", 1))) \
+		* pow(float(b.get_value("scar_tree.price_growth", 1.0)), n))
 
 
 static func is_owned(id: StringName) -> bool:

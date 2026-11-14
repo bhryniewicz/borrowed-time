@@ -34,16 +34,19 @@ func _node_effect(stat: String, op: String, value: float, node: String) -> void:
 
 
 func _cycle(m: MachineSystem.MachineInst, weight: StringName) -> Dictionary:
-	m.victims.append(Run.victims.make_victim(weight, &"greed", &"plain"))
+	m.victims.append(Run.victims.make_victim(weight, &"plain"))
 	var out: Array = Run.resolve.resolve(m)
 	m.victims.clear()
 	return out[0]
 
 
-func test_helper_speed_mult() -> void:
+## HELPER SPEED: wezel podnosi swoj stat o value (D224: Projektant przepina na helper_machine_speed_mult).
+func test_helper_speed_node() -> void:
+	var d := UpgradeTreeSystem.def_of(&"drive_hs_0")
+	var stat := StringName(str(d.get(&"stat")))
+	var before := Run.effects.stat(stat)
 	_buy("drive_hs_0")
-	assert_almost_eq(Run.helpers.speed_mult(&"executioner"), 1.03, 0.0001, "HELPER SPEED +3%")
-	assert_almost_eq(Run.helpers.speed_mult(&"confessor"), 1.03, 0.0001)
+	assert_gt(Run.effects.stat(stat), before, "HELPER SPEED podnosi %s" % stat)
 
 
 func test_cycle_double_x2() -> void:
@@ -68,7 +71,7 @@ func test_cycle_double_x2() -> void:
 	assert_eq(gained, int(ev["blood"]) * 2, "łup ×2 trafia do Krwi")
 	assert_eq(ev["family"], "verdict")
 	assert_true(rec.call(&"of", "currency_changed").any(func(p: Dictionary) -> bool: return p["source"] == "double"))
-	assert_almost_eq(float(Run.resolve.preview(m, Run.victims.make_victim(&"heavy", &"greed", &"plain"))["double_chance"]),
+	assert_almost_eq(float(Run.resolve.preview(m, Run.victims.make_victim(&"heavy", &"plain"))["double_chance"]),
 		0.15, 0.0001, "preview pokazuje szanse (F9)")
 
 
@@ -143,8 +146,9 @@ func test_dragnet_every_5th_wave() -> void:
 	for i in 5:
 		Run.chute.spawn_wave()
 	var falls: Array = rec.call(&"of", "wave_fell")
-	assert_eq(int(falls[3]["n"]), ws)
-	assert_eq(int(falls[4]["n"]), roundi(ws * mult))
+	# D204: n = ofiary, ktore spadly na pierscienie, lost = przepadle – razem rozmiar fali
+	assert_eq(int(falls[3]["n"]) + int(falls[3]["lost"]), ws)
+	assert_eq(int(falls[4]["n"]) + int(falls[4]["lost"]), roundi(ws * mult))
 	# Q-196: DRAGNET wprost w wave_fell (dragnet: bool, wave: numer fali).
 	assert_false(bool(falls[3]["dragnet"]), "fala 4 zwykla")
 	assert_true(bool(falls[4]["dragnet"]), "fala 5 DRAGNET")
@@ -152,11 +156,13 @@ func test_dragnet_every_5th_wave() -> void:
 	assert_eq(int(Run.chute.to_json()["dragnet_every"]), 5)
 
 
-func test_rings_add_adds_ring_live() -> void:
+## D220 (Q-268): GOLD CHAIN (hook_rg_0) zamiast +1 pierscienia – rare_pct_add, od razu; pierscienie bez zmian.
+func test_gold_chain_rare_pct_live() -> void:
 	var n := Run.chute.rings.size()
+	var r0 := Run.victims.rare_share()
 	_buy("hook_rg_0")
-	assert_eq(Run.chute.rings.size(), n + 1)
-	assert_eq(Run.chute.rings_count(), n + 1)
+	assert_gt(Run.victims.rare_share(), r0, "wiecej rzadkich")
+	assert_eq(Run.chute.rings.size(), n, "Maszyny nie dodaja pierscieni (D207/D220)")
 
 
 func test_waves_shorten_interval() -> void:
@@ -183,7 +189,7 @@ func test_blood_and_souls_mult_loot() -> void:
 func test_survivor_and_trophy_chance_shown() -> void:
 	var vm := Run.machines.build(&"sand_cage", true)
 	var pm := Run.machines.build(&"glass_walk", true)
-	var v := Run.victims.make_victim(&"heavy", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"heavy", &"plain")
 	var t0 := float(Run.resolve.preview(vm, v)["trophy_chance"])
 	var s0 := float(Run.resolve.preview(pm, v)["survivor_chance"])
 	_buy("floor_tr_0")

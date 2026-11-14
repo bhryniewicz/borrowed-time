@@ -21,6 +21,7 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 	Save.enabled = false
 	Meta.tutorial_flags = {}
+	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
@@ -125,7 +126,7 @@ func _setup() -> void:
 
 ## Ocalony na karcie przy Maszynie – ta sama funkcja systemu co po ocaleniu (ResolveSystem → on_survivor).
 func _spawn(machine: int, weight: StringName, special := &"") -> SurvivorSystem.SurvivorInst:
-	var v := Run.victims.make_victim(weight, &"greed", weight)
+	var v := Run.victims.make_victim(weight, weight)
 	v.special_id = special
 	return Run.survivors.on_survivor(Run.machines.get_inst(machine), v)
 

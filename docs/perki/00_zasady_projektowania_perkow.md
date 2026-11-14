@@ -146,7 +146,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 
 | Stat | Typ | Domyślnie | Zakres | Kto czyta | Źródła zmian |
 | --- | --- | --- | --- | --- | --- |
-| `rings_start` | int | 4 | 2–8 | `ChuteSystem` | Longer Queue +1, Pact of the Flock −1, drzewko RINGS |
+| `rings_start` | int | 4 | 2–8 | `ChuteSystem` | Longer Queue +1, Pact of the Flock −1 (drzewko Maszyny nie dodaje pierścieni – D220; pierścienie kuje się w Ladzie) |
 | `wave_size` | int | 2 | 1–4 | `ChuteSystem` | Tłum |
 | `wave_interval_s` | float | 15 | 5–30 | `ChuteSystem` | O1 |
 | `wave_interval_mult` | float | 1.0 | 0.5–1.5 | `ChuteSystem` | Open Door ×0.85, Pact of Flesh ×0.8, Tłum/Sito (mnożą się), drzewko WAVES |
@@ -155,7 +155,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `rare_chance_add` | float | 0 | 0–0.1 | `ChuteSystem` | Sito |
 | `marked_chance_pct` | float | 0.06 | 0–0.15 | `ChuteSystem` | O6, Krąg VI ×0.75 |
 | `heavy_weight_add` / `light_weight_add` | float | 0 | 0–0.1 | `ChuteSystem` | poza MVP (Heavy Hearts, Penitent Queue) |
-| `sin_match_bonus_pct` | float | 0.5 | 0.25–1 | `LootSystem` | M10 |
+| ~~`sin_match_bonus_pct`~~ | – | – | – | – | **usunięty (D206/D218, 14.11)** – grzechy wycofane z gry; żaden perk ani węzeł go nie używał |
 
 ### 4.5 Krew, Dusze, Passa, Próby
 
@@ -169,7 +169,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `streak_window_s` | float | 8.0 | 2–10 | `StreakSystem` | Ucho ×0,75 → 6 s (D74) |
 | `streak_step_pct` / `streak_max_pct` | float | 0.05 / 1.0 | – | `StreakSystem` | K2 |
 | `streak_frozen` | bool (timed) | false | – | `StreakSystem` | Gorąca Passa (0:30) |
-| `trial_survive_add` | float (pkt) | 0 | −30–+30 | `TrialSystem` | Spowiednik +10, Kat −10 (jego Maszyna; D16), Kwarc +10, Łaska Prób +5, Hazardzista w Chórze +5, Łaska (Lada) +20 (0:30), Łut Szczęścia +20 (1 Próba), Zatwardziałość −20 (3 Próby), tag Grzech +20 (Kajdany „Twarde Serca” −10 usunięte – D31) |
+| `trial_survive_add` | float (pkt) | 0 | −30–+30 | `TrialSystem` | Spowiednik +10, Kat −10 (jego Maszyna; D16), Kwarc +10, Łaska Prób +5, Hazardzista w Chórze +5, Łaska (Lada) +20 (0:30), Łut Szczęścia +20 (1 Próba), Zatwardziałość −20 (3 Próby) (tag Grzech +20 usunięty – D218; Kajdany „Twarde Serca” −10 usunięte – D31) |
 | `trial_survive_cap` | float | 0.95 | stałe | `TrialSystem` | nigdy nie zmieniany perkiem |
 | `trial_survive_floor` | float | 1.0 | 0.3–1.0 | `TrialSystem` | Ostatnie Kajdany „Głusi Grzesznicy” 0.40 |
 | `trial_fixed_chance` | float | −1 (brak) | 0–1 | `TrialSystem` | Dwie Strony Monety 0.5 (3 Próby) |
@@ -193,8 +193,9 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `recruit_cost_mult` | float | 1.0 | 0–1.5 | `HelperSystem` | Quick Recruit 0.8, Szczerość 0.8, Kapłan w Chórze 0 |
 | `survivor_auto_choir_delay_s` | float | 15 | 5–30 | `SurvivorSystem` | P1 |
 | `helper_slots_start` | int | 2 | 1–4 | `HelperSystem` | Third Hand +1, Dłoń −1 |
-| `helper_speed_mult` | float | 1.0 | 0.5–1.5 | `HelperSystem` | Steady Hand 1.1, drzewko HELPER SPEED |
-| `helper_speed_mult_executioner` / `_confessor` | float | 1.0 | 0.5–1.5 | `HelperSystem` | Kajdany „Głuchy Kat / Ślepy Spowiednik” 0.7 |
+| `helper_speed_mult` | float | 1.0 | 0.5–1.5 | `HelperSystem` | dźwignia techniczna (tylko `fetch_s` > 0 z `--override`) – zawartość jej nie używa (D224) |
+| `helper_machine_speed_mult` | float | 1.0 | 0.5–2.0 | `MachineSystem.speed` | D224: tempo Maszyny z aktywnym pomocnikiem – Steady Hand 1.1, drzewko HELPER SPEED (+30%), `hook_rg_1` +3% |
+| ~~`helper_speed_mult_executioner` / `_confessor`~~ | – | – | – | – | usunięte (D224); Kajdany Głuchy Kat / Ślepy Spowiednik od P-059 A = utrzymanie ×2 (`helper_upkeep_mult_<klasa>`) |
 | `helper_upkeep_blood_per_30s` | float | 5 | 0–10 | `HelperSystem` | P6 |
 | `hire_cost_mult` | float | 1.0 | 0.7–1.5 | `DemonCounter` | – |
 | `helper_carryover` | bool | false | – | `Meta` → `HelperSystem` | One Stays |
@@ -240,7 +241,7 @@ Kolumna „Typ” to **semantyka** (jak projektant myśli o efekcie). W danych (
 | `delayed` | `delay_s`, `effect` | po czasie (Pożyczka u Demona) | `delayed` (– M8; kamień M8 ma tylko `pact:demons_loan`) | `{"type":"delayed","delay_s":180,"effect":{"type":"add_sand_instant","value":-150}}` |
 | `set` | `stat`, `value` | nadpisanie (Dwie Strony Monety, Ostatnie Kajdany) | `set` (– M8/M9; kamień M8: `pact:two_faced_coin`) | `{"type":"set","stat":"trial_fixed_chance","value":0.5}` + `charges` |
 
-Zdarzenia (czas przeszły, `EventBus`; nazwy M1 wg `mechaniki/API.md`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight,sin}`, `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `trophy_gained`, `trophy_hung`, `trophy_burnt`, `helper_recruited`, `helper_hired`, `sand_out` (d. `sand_reached_zero`), `alarm_started` / `alarm_ended` (d. `alarm_entered`), `sand_added`, `sand_removed`, `effect_added` / `effect_removed`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
+Zdarzenia (czas przeszły, `EventBus`; nazwy M1 wg `mechaniki/API.md`): `life_started`, `life_settled`, `wave_dropped`, `victim_placed`, `victim_killed{family,tier,weight}` (pole `sin` usunięte – D218), `victim_spared`, `survivor_created`, `survivor_decided{choice}`, `machine_built`, `machine_salvaged`, `schematic_bought`, `envelope_opened{kind}`, `card_played`, `trophy_gained`, `trophy_hung`, `trophy_burnt`, `helper_recruited`, `helper_hired`, `sand_out` (d. `sand_reached_zero`), `alarm_started` / `alarm_ended` (d. `alarm_entered`), `sand_added`, `sand_removed`, `effect_added` / `effect_removed`, `anxiety_stage{n}`, `scar_found{amount,source}`, `body_part_given{part}`.
 
 ### 5.2 Zasady składania
 
@@ -257,10 +258,10 @@ value(stat) = (base + Σ add) × (1 + Σ pct_bonus) × Π layer_mult
 
 - `base` – z `data/stats.json` (lub `CharacterDef`, jeśli nadpisuje).
 - `Σ add` – wszystkie efekty `add` (perki, Łaski, drzewko, Kajdany, kary).
-- `Σ pct_bonus` – wszystkie efekty `mult` zamienione na odchylenie od 1 (×0.95 → −0.05, ×1.2 → +0.2) **dodane do siebie** (E6: „mnożniki się dodają”). Dotyczy to też Haków (+0.05 każdy), Kata (+0.15), Passy (+0.05 × stopień), Granatu (+0.5), dopasowania grzechu (+0.5).
+- `Σ pct_bonus` – wszystkie efekty `mult` zamienione na odchylenie od 1 (×0.95 → −0.05, ×1.2 → +0.2) **dodane do siebie** (E6: „mnożniki się dodają”). Dotyczy to też Haków (+0.05 każdy), Kata (+0.15), Passy (+0.05 × stopień), Granatu (+0.5), stałej premii Maszyny (`loot_bonus_pct`, np. Żelazna Panna +0.07 – D218, zamiast dopasowania grzechu +0.5).
 - `Π layer_mult` – tylko mnożniki **warstwowe**, wymienione z nazwy: Próba ×2 (`trial_loot_mult`), postęp życia ×1.25 co 5 min, Tłum × Sito (O2: „mnożniki się mnożą”), Niewinny/Szczególny czas pracy ×1.5/×2.
 - Wynik przycinany do `min`/`max` statu z rejestru; `*_cap` są poza wzorem i obowiązują zawsze.
-- Przykład Krwi: Ciężki (15) w Wyroku tier II z Grzechem, 2 Haki, Kat, Passa 4 stopnie, 7. minuta: `15 × (1 + 0.5 + 0.10 + 0.15 + 0.20) × 1.25 = 36.6 → 35` (zaokrąglenie do 5 w dół, F8).
+- Przykład Krwi (po D218 – bez Grzechu): Ciężki (15) w Żelaznej Pannie (premia +0.07), 2 Haki, Kat, Passa 4 stopnie, 7. minuta: `15 × (1 + 0.07 + 0.10 + 0.15 + 0.20) × 1.25 = 28.5` → zaokrąglenie do 5 wg `resolve.round_to` / `round_mode` (przed D218: `15 × (1 + 0.5 + …) = 36.6 → 35`). Łup Maszyny (`loot_mult` ×1.6) w przykładzie pominięty jak wcześniej.
 
 ---
 
@@ -304,6 +305,6 @@ Pola: `id`, `name_key` (EN na karcie), `kind` (`time|parts|crystal|currency|boon
 ## 7. Co sprawdza Analityk przy każdej partii zawartości
 
 - Każdy stat w danych istnieje w `stats.json`, mieści się w zakresie, a `*_cap` nie jest nigdzie zmieniany.
-- Suma wszystkich źródeł `trial_survive_add` w najkorzystniejszym buildzie (Spowiednik 10 + Kwarc 10 + Łaska Prób 2×5 + Hazardzista 5 + Łaska 20 + Grzech 20 = +75 pkt na bazie 60% tier III) uderza w `cap` 0.95 – OK, bo cap jest twardy; zgłosić, jeśli build osiąga cap **bez** wzmocnień na czas.
+- Suma wszystkich źródeł `trial_survive_add` w najkorzystniejszym buildzie (Spowiednik 10 + Kwarc 10 + Łaska Prób 2×5 + Hazardzista 5 + Łaska 20 = +55 pkt (Grzech +20 usunięty – D218) na bazie 60% tier III) uderza w `cap` 0.95 – OK, bo cap jest twardy; zgłosić, jeśli build osiąga cap **bez** wzmocnień na czas.
 - `wave_interval_mult` po złożeniu (Open Door × Pact of Flesh × Tłum IV) nie schodzi poniżej 0.5 (fala co 7,5 s) – inaczej posadzka się zapycha bez kary (O1), co jest nieszkodliwe, ale bezużyteczne.
 - Żaden pojedynczy perk poziomu 1 > +60% długości życia; żaden styl > 60% wygranych symulacji (D7).

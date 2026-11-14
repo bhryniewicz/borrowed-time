@@ -1,6 +1,6 @@
 # 08 · Trofea, Haki, Zaplecze i Lada Demona
 
-**Stan na:** 04.11.2026 (P-050 A, P-051 A, P-052 B) · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (zaimplementowane: Trofea, Haki, Piec, specjalne Trofea, Klepsydra, ekran Hakowni – §2.7) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
+**Stan na:** 14.11.2026 (Z08 – D207, D220: Tłum/kucie pierścieni i Sito w Ladzie; D223: pozycja Danina usunięta) / 04.11.2026 (P-050 A, P-051 A, P-052 B) · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (zaimplementowane: Trofea, Haki, Piec, specjalne Trofea, Klepsydra, ekran Hakowni – §2.7) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
 **Źródła:** Kolejka ofiar v3 §7–§9; Krew i Dusze v3 2.3, 2.6, 4.2–4.3; Lata v3 4.1, 3.6; Maszyny v3 §4–§5; Koperty v2 (Lichwa, Demon Pamięta); Perki §4 (Chapel Key, Master's Workshop); Piwnica v4 §5, §7.
 **Liczby robocze** – `data/balance.json → backroom`, `counter`; `data/rooms/*.tres`, `data/counter_items.json` (formuły cen), `data/sacrifices.json` (Kaplica); staty `build_sand_mult`, `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `backroom_upgrade_price_mult`.
 
@@ -8,7 +8,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:10 piasku **w limicie zabójstw C3** – 15 s / 60 s dzielone z zabójstwami; P-050 A + P-052 B, D83, ROBOCZE; wcześniej +0:20 w limicie, a przed nim P-044 B +0:05 bez limitu). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) i Kaplica (Pokój Ofiary: 4 części ciała). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, Danina, Szał, Kwarc, Kat), za Dusze (Okup, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
+Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:10 piasku **w limicie zabójstw C3** – 15 s / 60 s dzielone z zabójstwami; P-050 A + P-052 B, D83, ROBOCZE; wcześniej +0:20 w limicie, a przed nim P-044 B +0:05 bez limitu). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) i Kaplica (Pokój Ofiary: 4 części ciała). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, kucie pierścienia = Tłum, Szał, Kwarc, Kat), za Dusze (Okup, Sito, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
 
 ---
 
@@ -96,7 +96,8 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 | Dział | Pozycja | EN | Waluta | Efekt | Cena | Limit / wzrost |
 | --- | --- | --- | --- | --- | --- | --- |
 | Krew | Upust | BLEED OUT | Krew | +0:15 | 10% posiadanej (min 25) | +20 pp za zakup (D78; było +5 pp) |
-| Krew | Danina | TRIBUTE | Krew | +2 lata | 20% posiadanej (min 150) | +10 pp za zakup, max 5/życie |
+| Krew | Kucie pierścienia (Tłum) | FORGE A RING (`crowd`) | Krew | następny poziom Tłumu: +1 pierścień (`ring_forged` – wbicie w ścianę z iskrami), fala, interwał, wycena (`data/chute_upgrades.json`) | 40 / 80 / 160 / 320 (= `chute.ring_prices`, D28) | 4 poziomy; po max `limit` (Z08, D207, D220 – ROBOCZE: kucie = poziom Tłumu, jak dotychczasowy `RING n`) |
+| ~~Krew~~ | ~~Danina~~ | ~~TRIBUTE~~ | | **usunięta (D223)** – jedna Danina = cykliczne żądanie demona (Z24) | | |
 | Krew | Szał | FRENZY | Krew | wybrana Maszyna 50% szybciej przez 0:30 | 120 (D192, 09.11; było 40) | ta sama Maszyna: odświeża; różne Maszyny: osobno |
 | Krew | Kwarc | QUARTZ | Krew | +1 Kwarc | 75 | oferta 2 szt. (Kwarc/Granat), odnawia się co 5:00 |
 | Krew | Kat do wynajęcia | EXECUTIONER FOR HIRE | Krew | pomocnik | 100 | ×1,5 za każdy najem |
@@ -104,6 +105,7 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 | Dusze | Łaska | GRACE | Dusze | Próby +20 pkt przeżycia przez 0:30 | 40 | odświeża |
 | Dusze | Granat | GARNET | Dusze | +1 Granat | 150 | jw. oferta |
 | Dusze | Spowiednik do wynajęcia | CONFESSOR FOR HIRE | Dusze | pomocnik | 100 | ×1,5 |
+| Dusze | Sito | SIEVE (`sieve`) | Dusze | następny poziom Sita: wycena, rzadcy, Lekcy, interwał | 50 / 100 / 200 / 400 | 4 poziomy (Z08, D220) |
 | Lata | Pieczęć | THE SEAL | Lata | blokuje najbliższe Kajdany (próg mija bez kary); przy progu z 2 Kajdanami blokuje **jedne z dwóch** – gracz wybiera które (D24) | 5 (D24) | nie działa na Ostatnie Kajdany; jedna aktywna naraz |
 | Lata | Zerwanie Kajdan | BREAK THE SHACKLE | Lata | zdejmuje jedne wybrane aktywne Kajdany | 12 | nie Ostatnie |
 | Lata | Ostatnia Szansa | LAST CHANCE | Lata | przy 0:00 wracasz z 1:00 | 12 | raz na życie (perk: 2); dostępna też w alarmie z panelu |
@@ -127,7 +129,7 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 **Lada (`CounterSystem`, `Run.counter`).**
 8. `open_counter` → `Hourglass.push_pause(&"counter")`; `close_screen` zdejmuje. Zakupy (`buy_counter`) nie wymagają otwartej Lady (boty), UI woła je z ekranu Lady.
 9. Pozycje i formuły: `data/counter_items.json` (liczby = ścieżki w `balance.json → counter`). Upust: `max(25, do 5(Krew × (0.10 + 0.20 × zakupy)))` (D78, `counter.discount_step_pp`) → `+0:15` (`sand_added {source: counter:discount}`, poza limitem zabójstw). Okup: ceny `counter.ransom_prices` `[25, 50, 100, 200, 400, 800, 1200, 1600]` (M10: 6 stopni, P-069 A: 8 – ROBOCZE), każdy stopień −5% tempa, łącznie ≤ stat `ransom_cap` (baza 0.15; od M9 zakres 0–0.30, od P-069 A 0–0.40 – Kajdany obniżają, węzły drzewka podnoszą; liczba stopni = max / `ransom_step`); tempo = `1 − min(0.05 × n, 0.15) × souls_to_sand_mult` (`Hourglass.push_rate_mult(&"ransom")`, podmiana); Cichy Piasek (M8) osobno: `rate × (1 − quiet_sand_pct)`, max 0.04 (D8c). Szał: 120 Krwi (D192, 09.11 – zatwierdzone, było 40; cena rosnąca z zakupami – M13), akcja per Maszyna (`machine`), `machine_boost_timed` ×1,5 tempa pracy przez 30 s (licznik stoi w pauzie; ta sama Maszyna odświeża, różne – osobno). Łaska: 40 Dusz (stała – Loaded Help poza MVP), `timed_stat_mod trial_survive_add +20` przez 30 s (źródło `counter:grace`, odświeża). Kwarc 75 Krwi / Granat 150 Dusz z oferty 2+2, odnowienie co 300 s czasu życia.
-10. Pozycja z efektem `planned` (Danina, najem Kata/Spowiednika, Pieczęć, Zerwanie, Ostatnia Szansa) = `not_yet` – widoczna z ceną liczbą, niekupowalna. Kolejność odmów: `not_yet` → `locked` → `limit` → `sold_out` → `no_target` → `no_currency`.
+10. Pozycja z efektem `planned` (najem Kata/Spowiednika, Pieczęć, Zerwanie, Ostatnia Szansa) = `not_yet` – widoczna z ceną liczbą, niekupowalna. Kolejność odmów: `not_yet` → `locked` → `limit` → `sold_out` → `no_target` → `no_currency`.
 11. Wszystko zerowane na start życia (zakupy, oferta, Okup, licznik odnowienia).
 
 ### 2.7 Reguły dla kodu (M7 – `TrophySystem`, `Run.trophies`)
@@ -157,8 +159,8 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 - **+5% a Niewinny/Szczególny zabity:** liczy się normalnie.
 - **Pieczęć kupiona, a próg daje 2 Kajdany (75%):** Pieczęć blokuje **jedne z dwóch** – na ekranie Kajdan gracz wybiera, które Kajdany zdjąć Pieczęcią, drugie przyjmuje normalnie (D24).
 - **Zerwanie Kajdan przy 0 aktywnych:** nieaktywne.
-- **Danina przy 150 Krwi (min):** 20% = 30 → min 150 → cena 150 (cała Krew). Wymaga ≥ 150.
-- **Upust/Danina a Demon Pamięta:** procent ×1,25.
+- **Upust a Demon Pamięta:** procent ×1,25.
+- **Tłum/Sito w Ladzie (Z08):** Lada pauzuje – zakup pierścienia już nie w biegu przy Zsypie; cena = koszt następnego poziomu (`price.mode` `chute_level`), max poziom = `limit`; Lichwa / Demon Pamięta mnożą też te ceny (`price_mult_all`). Nowy pierścień pusty do następnej fali (D204).
 - **Oferta kryształów a kupienie obu:** puste do odnowienia (`NEW IN 3:12`).
 - **Lada w alarmie:** dostępna (pauza), Ostatnia Szansa widoczna na ladzie i w panelu – ten sam zakup.
 - **Kaplica otwarta perkiem + karta KEY:** w oknie wyboru `OPEN · WORKSHOP`, `+1 SLOT`, `+1 YEAR`; drugi KEY (wszystko otwarte) → `+1 SLOT` albo `+1 YEAR` (D1).
@@ -213,7 +215,6 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | Pierwszy klucz | `tutorial_seen.key` | „A key. It opens a door back there – or makes room for one more machine. Your choice.” / „Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.” |
 | Pierwszy otwarty Warsztat | `tutorial_seen.workshop` | „The workshop. Every machine you build and every schematic you buy from now on costs less sand.” / „Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku.” (P-036) |
 | Pierwsza Kaplica | `tutorial_seen.chapel` | „The chapel. Give a piece of yourself for time. The piece doesn't grow back.” / „Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.” |
-| Pierwsza Danina | `tutorial_seen.tribute` | „Blood for years. Generous of me. The next one costs more.” / „Krew za lata. Hojne z mojej strony. Następna kosztuje więcej.” |
 
 ---
 
@@ -230,7 +231,6 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | `workshop_sand_saved_s` – piasek zaoszczędzony przez Warsztat do śmierci (budowy + `schematic_bought.sand_saved_s` – D88) | **< 0:15** w życiach > 8 min (Warsztat nie wart klucza); D88: obniżone z 0:30 (na kodzie 18–25,5 s/życie, ROBOCZE); ponowny pomiar po M6–M8 (Q-113) |
 | `chapel_give_share`, `chapel_death_delay_s` | Kaplica używana w > 80% żyć (za tania) / nigdy |
 | `counter_item_buy_share[id]` | pozycja < 2% zakupów (martwa) |
-| `tribute_years_share` | Danina > 25% lat w krwawym runie (L2: ≤ 10% Progu naraz, ale suma 5×2 = 10 lat OK) |
 | `price_ui_vs_code` | różnica (F9) |
 
 ---
@@ -263,7 +263,7 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | Jeden Klucz z wyborem: pomieszczenie / +1 Gniazdo / (+1 rok gdy gracz nie chce żadnego); `use_key(target)` | D1 |
 | Kaplica: 4 części | Z5 |
 | Lada: działy, boosty na czas | Z6 |
-| Danina, Krwawa Godzina | Z7 |
+| Krwawa Godzina (Danina z Lady usunięta – D223) | Z7, D223 |
 | Czas na Ladzie: Upust, Okup | C6 |
 | Kryształy na Ladzie | M8 |
 | Chór, Alembik od startu | P2, P3 |

@@ -127,6 +127,16 @@ Liczba kart komponentów w systemie: 49 z README + `Cover` = **50**.
 - `FateCardId` – 48 id (lista w `04_assety.md` §Cards).
 - `MachineFamily = verdict | penance | trial`, `CrystalName = quartz | garnet | onyx | opal`, `CharacterId = condemned | butcher | penitent | gambler | clockmaker`, `EnvelopeType = grey | red | ash | black | fine_print`.
 
+## Menu i Ustawienia (Z15–Z17, D211, 14.11.2026)
+
+| Komponent | Scena / skrypt | Opis | Użycie |
+| --- | --- | --- | --- |
+| `PlaqueButton` | `scenes/ui/components/plaque_button.tscn`, `scripts/ui/plaque_button.gd` | Przycisk-tabliczka (wspólny dla całej gry): żelazne lico `panel` z blikiem `ash-light` (góra, lewa) i dołem `void-2`, krawędź 4 `ink`, twardy cień 6 `ink`, nity 10×10 w rogach, woskowa pieczęć `blood`/`scab` (koło schodkami, r 22) z zaciekiem po lewej. Stany: zwykły; najechany/fokus – +2 px w górę, nity `bone` z poświatą `bulb-glow`, z pieczęci kapie kropla wosku (pętla 1,4 s); wciśnięty – −2 px (w dół), błysk ramki `bone` 0,12 s, dźwięk `ui_lock` (do Z18 – `ui_click`); nieaktywny – lico `void-2`, tekst `flesh-dark`, pieczęć `scab`; wybrany (`toggle_mode`) – wciśnięty na stałe z obwódką `blood`. `primary` – obwódka `blood` 3 px, tekst `bone`. `sub` – druga linia hd-label 16. **Napis i druga linia wyśrodkowane w całej szerokości tabliczki** (runda 2, 14.11) – pieczęć jest ozdobą na lewej krawędzi, nie elementem układu; długi napis poszerza tabliczkę symetrycznie (`needed_width()`: tekst + 2 × (40 + 22 + 8) px). `seal = false` – bez pieczęci (zakładki). `text_style` `LabelPlaque` (32) / `LabelTitle` (24). „Ogranicz ruch” – bez kropli i przesunięć. `preview_state` (`hover`/`pressed`) – podgląd bez myszy. | MEN (start, ABANDON, Krąg), Ustawienia, napisy końcowe; docelowo Drzewo Blizn i Lada (D211) |
+| `ChainSlider` | `scripts/ui/chain_slider.gd` (HSlider) | Suwak jako łańcuch: ogniwa 26×18 z otworem na przemian z ogniwami bokiem, napięte `ash-light` (blik `bone-shade`) po lewej od ciężarka, luźne `panel` po prawej (opadają 2 px); żelazny ciężarek 44×33 (trapez schodkami) na haku; najechanie/fokus – krawędź ciężarka `bone`. | Ustawienia – AUDIO |
+| `LeverToggle` | `scripts/ui/lever_toggle.gd` (Button, toggle) | Przełącznik jako dźwignia: płytka 96×30 z prorezem, drążek schodkami (7 × 5 px) – w lewo OFF (gałka `panel`), w prawo ON (gałka `blood`, blik `flesh`), napis ON/OFF obok; najechanie – krawędź płytki `bone`. | Ustawienia – VIDEO |
+| `MenuBackdrop` | `scripts/ui/menu_backdrop.gd` + `shaders/menu_backdrop.gdshader` | Tło ekranu startowego: rozmyta, przyciemniona Piwnica v3, czerwony fad od dołu, klepsydry w 3 warstwach paralaksy, poświata Dusz nad Zsypem co 4 s (spec `ekrany/menu.md` §3). | MEN |
+| `CreditsRoll` | `scripts/ui/credits_roll.gd` | Napisy końcowe po `NEW CIRCLE UNLOCKED` (spec `ekrany/menu.md` §6). | koniec gry |
+
 ## Szczegóły budowy wybranych komponentów (do odtworzenia piksel w piksel)
 
 ### `FateCard` – warstwy (piksele grafiki, w grze ×2)

@@ -1,8 +1,10 @@
 # PerkTooltip 520 px (E8: wzorzec v3 ScreenScarTree `.tip`; wcześniej makieta `.st-tip`, Interfejs › PerkTooltip):
 # pasek kolorów gałęzi (1/2/3), ikona 70 w polu 88,
 # nazwa 32, rodzaj i poziom, efekt 22, cena Paktu w ramce `scab` + nota Kręgu V, wymagania
-# z kwadracikami, koszt `base + wyryte = cena` i saldo, pasek akcji (CLICK TO CARVE / NEED n MORE SCARS /
-# CARVED · YOURS FOREVER / REQUIRES… ), plakietka NOT YET IN GAME (perk `waiting_for_effect`).
+# (tylko gdy czegoś brakuje) ze znacznikami, cena i saldo, pasek akcji (HOLD TO CARVE / NEED n MORE SCARS /
+# CARVED · YOURS FOREVER / REQUIRES: <perk> / LIFE IN PROGRESS), plakietka NOT YET IN GAME (perk `waiting_for_effect`).
+# Z04 (D209): cena perka jest tylko tutaj (pod węzłem już jej nie ma); `why_ui` = `why_disabled` akcji `buy_perk`
+# podany przez ekran.
 # Tylko wyświetla węzeł ze snapshotu (`scar_tree.nodes[]` = `buy_perk.preview`) – nic nie liczy.
 class_name PerkTooltip
 extends PanelContainer
@@ -58,13 +60,24 @@ func show_node(node: Dictionary, scars: int, branch_of: Dictionary) -> void:
 	if opt != null:
 		body.add_child(opt)
 	var req: Array = node.get("requires", [])
-	if not req.is_empty():
+	# Z19: wymagania tylko, gdy czegoś brakuje (wcześniej `REQUIRES · 1 / 1` przy dostępnym perku).
+	if not req.is_empty() and not _requires_met(node, req):
 		body.add_child(_requires(node, branch, req))
 	if not is_root:
 		body.add_child(_cost(node, scars))
 	col.add_child(_action(node, branch, req, scars, is_root))
+	_ignore_mouse(self)
 	reset_size()
 	_shrink.call_deferred()  # E8: po zawinięciu tekstów – bez pustego pasa pod paskiem akcji
+
+
+## Z04: tooltip leży nad mapą i bywa nad innymi węzłami – żaden jego węzeł nie może łapać myszy (panele domyślnie
+## STOP zjadały najechanie/klik węzła pod tooltipem).
+static func _ignore_mouse(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_ignore_mouse(c)
 
 
 func _shrink() -> void:
@@ -163,6 +176,16 @@ static func _roman(t: int) -> String:
 	return ["I", "II", "III", "IV"][clampi(t, 1, 4) - 1]
 
 
+## Spełnione wymagania wg snapshotu (`carved` przy wymaganiu; `requires_any` – co najmniej tyle).
+static func _requires_met(node: Dictionary, req: Array) -> bool:
+	var have := 0
+	for r: Dictionary in req:
+		if bool(r.get("carved", false)):
+			have += 1
+	var need := int(node.get("requires_any", 0))
+	return have >= (need if need > 0 else req.size())
+
+
 func _requires(node: Dictionary, branch: StringName, req: Array) -> Control:
 	var have := 0
 	for r: Dictionary in req:
@@ -184,15 +207,33 @@ func _requires(node: Dictionary, branch: StringName, req: Array) -> Control:
 		var on := bool(r.get("carved", false))
 		var row := UiBits.hbox(10)
 		row.alignment = BoxContainer.ALIGNMENT_BEGIN
-		var ck := Panel.new()
-		ck.theme_type_variation = &"PanelCheckOn" if on else &"PanelCheck"
-		ck.custom_minimum_size = Vector2(20, 20)
-		ck.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(ck)
+		row.add_child(_mark(on))
 		var pid := str(r.get("perk", ""))
 		row.add_child(_upper(tr("PERK_%s_NAME" % pid.to_upper()), Pal.BONE if on else Pal.FLESH))
 		v.add_child(row)
 	return v
+
+
+## Z19: znacznik wymagania – kwadrat 20×20 `ink`; wyryte – wypełniony `blood` z blikiem `bone-shade`, brakujące –
+## pusty `void-2` z obwódką `flesh-dark` (wcześniej tekstura PanelCheckOn czytała się jak pusty kwadracik).
+func _mark(on: bool) -> Control:
+	var box := _rect(Pal.INK, Vector2(20, 20))
+	var inner := _rect(Pal.BLOOD if on else Pal.FLESH_DARK, Vector2(14, 14))
+	inner.position = Vector2(3, 3)
+	inner.size = Vector2(14, 14)
+	box.add_child(inner)
+	if not on:
+		var hole := _rect(Pal.VOID_2, Vector2(10, 10))
+		hole.position = Vector2(5, 5)
+		hole.size = Vector2(10, 10)
+		box.add_child(hole)
+	else:
+		var hi := _rect(Pal.BONE_SHADE, Vector2(4, 4))
+		hi.position = Vector2(5, 5)
+		hi.size = Vector2(4, 4)
+		box.add_child(hi)
+	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return box
 
 
 func _cost(node: Dictionary, scars: int) -> Control:
@@ -205,8 +246,9 @@ func _cost(node: Dictionary, scars: int) -> Control:
 	var m := UiBits.vbox(2)
 	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m.add_child(_upper(tr("UI_TIP_PAID") if carved else tr("UI_TIP_COST"), Pal.FLESH))
-	var sub := tr("UI_TIP_BACK_ON_RESET") if carved else tr("UI_TIP_COST_FMT").format(
-		{"base": int(node.get("base_cost", 0)), "carved": int(node.get("carved_count", 0)), "scars": scars})
+	# Z19: cena tylko z danych (`price` = ScarTreeSystem.price przez snapshot) – bez rozpisywania wzoru
+	# (Mechanik zmienia wzór na (base + n) × 1,03^n; UI nic nie liczy).
+	var sub := tr("UI_TIP_BACK_ON_RESET") if carved else tr("UI_TIP_HAVE_FMT").format({"scars": scars})
 	m.add_child(_upper(sub, Pal.FLESH, TEXT_W - 160))
 	row.add_child(m)
 	var val := UiBits.hbox(12)
@@ -231,8 +273,10 @@ func _action(node: Dictionary, branch: StringName, req: Array, scars: int, is_ro
 	elif st == "carved":
 		text = tr("UI_CARVED_FOREVER")
 		kind = "own"
+	elif str(node.get("why_ui", "")) == "run_in_progress":
+		text = tr("WHY_RUN_IN_PROGRESS")
 	elif st == "open":
-		text = tr("UI_CLICK_TO_CARVE")
+		text = tr("UI_HOLD_TO_CARVE")
 		kind = "go"
 	elif st == "poor":
 		text = tr("UI_NEED_MORE_FMT").format({"n": int(node.get("price", 0)) - scars})
@@ -246,10 +290,16 @@ func _action(node: Dictionary, branch: StringName, req: Array, scars: int, is_ro
 		elif branch == &"pact":
 			var left := req.size() - have
 			text = tr("UI_LOCK_PACT_ONE") if left == 1 else tr("UI_LOCK_PACT_FMT").format({"n": left})
-		elif branch == &"junction":
-			text = tr("UI_LOCK_JUNCTION")
 		else:
-			text = tr("UI_LOCK_PERK")
+			# Z04 (D209): „Najpierw: <perk>” – brakujące wymagania z nazwy (EN `REQUIRES: <perk>`).
+			var miss: Array[String] = []
+			for r: Dictionary in req:
+				if not bool(r.get("carved", false)):
+					miss.append(tr("PERK_%s_NAME" % str(r.get("perk", "")).to_upper()))
+			if miss.is_empty():
+				text = tr("UI_LOCK_JUNCTION") if branch == &"junction" else tr("UI_LOCK_PERK")
+			else:
+				text = tr("UI_TIP_FIRST_FMT").format({"perk": ", ".join(miss)})
 	var v := UiBits.vbox(0)
 	v.add_child(_rect(Pal.INK, Vector2(0, 4)))
 	if kind == "go":

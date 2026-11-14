@@ -1,48 +1,97 @@
-# ResourceRowJ4 (Piwnica J4, prawy panel – pakiet J4-P, 09.11.2026): zasoby między separatorami z rombem.
-# Wzorzec: assets/UI/resources-blood-scales-souls.png i zrzut Screens/cellar-j4/cellar.webp (x 1572…1896, y 330…420).
-# Wiersz 1 (środek y 22): ikona Krwi, liczba Krwi (Silkscreen 32), pasek Wagi (102×14: ramka panel 2, ink 2, udział Krwi
-# blood od lewej, reszta ash-light, znacznik 50/50 bone), liczba Dusz, ikona Dusz. Wiersz 2 (środek y 66): Gniazda
-# `used/total` i Złom (Silkscreen 24). Liczby usunięte z panelu J4 (Passa, Chór, strefa Wagi, Trofea, Szczególni) są
-# w podpowiedziach po najechaniu (F9). UI tylko czyta (Run, snapshot) – nic nie liczy.
+# ResourceRowJ4 – waluty prawego panelu Piwnicy v4 (Z22, D222; makieta ScreenCellar-v4 `.eco`, `.mini`, `.tip`).
+# Wiersz 1 (36 px): Krew i Dusze duże – ikona 36 + liczba Silkscreen 32 `bone` z cieniem `ink` 3 (Krew od lewej,
+# Dusze do prawej). Wiersz 2 (36 px, 16 px niżej): jeden rząd małych walut wyśrodkowany – Lata, Blizny, Gniazda
+# (`used/total`), Złom: plakietka `void` z obrysem `ink` 3 i cieniem 3, ikona 22 + liczba Silkscreen 16
+# `bone-shade`; najechanie – liczba `bone` i ramka wewnętrzna `flesh-dark` 2, podpowiedź z SAMĄ nazwą waluty
+# (HUD_YEARS / HUD_SCARS / HUD_SLOTS_NAME / HUD_SCRAP; Piasek – tabliczka czasu w HourglassNiche). Pasek Wagi z J4
+# usunięty (makieta v4) – strefa Wagi, Passa i Chór zostają w podpowiedziach Krwi i Dusz (F9).
+# `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09). UI tylko czyta (Run, Meta,
+# snapshot) – nic nie liczy.
 class_name ResourceRowJ4
 extends Control
 
-const W := 324
-const H := 90
-const BAR := Rect2(110, 13, 102, 18)
+const W := 320
+const BIG_H := 36
+const MINI_Y := 52
+const MINI_H := 36
+const H := MINI_Y + MINI_H
+const BIG_ICON := 36
+const MINI_ICON := 22
+const PAD_X := 6
+const REFRESH_S := 0.5
+## [klucz, id ikony, klucz nazwy w podpowiedzi]
+const MINI := [
+	[&"years", &"icon_years", "HUD_YEARS"],
+	[&"scars", &"icon_scar", "HUD_SCARS"],
+	[&"slots", &"icon_slot", "HUD_SLOTS_NAME"],
+	[&"scrap", &"icon_scrap", "HUD_SCRAP"],
+]
 
 var _blood_icon: TextureRect
 var _blood: Label
 var _souls: Label
 var _souls_icon: TextureRect
-var _bar: Control
-var _slots: Label
-var _slots_icon: TextureRect
-var _scrap: Label
-var _scrap_icon: TextureRect
-var _share := 0.5
+var _mini_row: HBoxContainer
+var _mini: Dictionary = {}  # klucz → {box: J4Box, label: Label}
 var _dirty := true
+var _t := 0.0
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(W, H)
 	size = custom_minimum_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_blood_icon = _hot(UiAssets.sprite(&"icon_blood"))
-	_blood = _hot(UiBits.label("0", &"LabelPlaque", Pal.BONE))
-	_souls = _hot(UiBits.label("0", &"LabelPlaque", Pal.BONE))
+	_blood_icon = _hot(UiAssets.boxed(&"icon_blood", Vector2(BIG_ICON, BIG_ICON)))
+	_blood = _hot(_big_label())
+	_souls = _hot(_big_label())
 	_souls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_souls_icon = _hot(UiAssets.sprite(&"icon_soul"))
-	_bar = Control.new()
-	_bar.mouse_filter = Control.MOUSE_FILTER_STOP
-	_bar.position = BAR.position
-	_bar.size = BAR.size
-	_bar.draw.connect(_draw_bar)
-	add_child(_bar)
-	_slots_icon = _hot(UiAssets.sprite(&"icon_slot"))
-	_slots = _hot(UiBits.label("0/0", &"LabelTitle", Pal.BONE))
-	_scrap_icon = _hot(UiAssets.sprite(&"icon_scrap"))
-	_scrap = _hot(UiBits.label("0", &"LabelTitle", Pal.BONE))
+	_souls_icon = _hot(UiAssets.boxed(&"icon_soul", Vector2(BIG_ICON, BIG_ICON)))
+	_mini_row = HBoxContainer.new()
+	_mini_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mini_row.add_theme_constant_override(&"separation", 10)
+	_mini_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_mini_row.position = Vector2(0, MINI_Y)
+	_mini_row.size = Vector2(W, MINI_H)
+	add_child(_mini_row)
+	for m: Array in MINI:
+		_mini[m[0]] = _make_mini(m[1], m[2])
+
+
+func _big_label() -> Label:
+	var l := UiBits.label("0", &"LabelPlaque", Pal.BONE)
+	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
+	l.add_theme_constant_override(&"shadow_offset_x", 3)
+	l.add_theme_constant_override(&"shadow_offset_y", 3)
+	return l
+
+
+func _make_mini(icon: StringName, name_key: String) -> Dictionary:
+	var box := J4Box.make([[Pal.INK, 3]], Pal.VOID, 3, Vector4(PAD_X, 0, 10, 0))
+	box.custom_minimum_size = Vector2(0, MINI_H)
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.tooltip_text = tr(name_key)
+	box.set_meta(&"name_key", name_key)
+	var row := UiBits.hbox(6)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var ic := UiAssets.boxed(icon, Vector2(MINI_ICON, MINI_ICON))
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var l := UiBits.label("0", &"LabelLabel", Pal.BONE_SHADE)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	box.add_child(row)
+	box.mouse_entered.connect(_hover.bind(box, l, true))
+	box.mouse_exited.connect(_hover.bind(box, l, false))
+	_mini_row.add_child(box)
+	return {"box": box, "label": l}
+
+
+## Najechanie: liczba `bone`, ramka wewnętrzna `flesh-dark` 2 (makieta `.m.hov`).
+static func _hover(box: J4Box, l: Label, on: bool) -> void:
+	box.rings = [[Pal.INK, 3], [Pal.FLESH_DARK, 2]] if on else [[Pal.INK, 3]]
+	box.pad = Vector4(PAD_X - 2, 0, 8, 0) if on else Vector4(PAD_X, 0, 10, 0)
+	box.restyle()
+	l.add_theme_color_override(&"font_color", Pal.BONE if on else Pal.BONE_SHADE)
 
 
 func _hot(c: Control) -> Control:
@@ -54,93 +103,98 @@ func _hot(c: Control) -> Control:
 func _ready() -> void:
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.streak_changed,
 			EventBus.scales_changed, EventBus.machine_built, EventBus.machine_dismantled, EventBus.choir_joined,
-			EventBus.choir_left, EventBus.choir_seat_bought, EventBus.trophy_hung, EventBus.trophy_burnt]:
+			EventBus.choir_left, EventBus.choir_seat_bought, EventBus.trophy_hung, EventBus.trophy_burnt,
+			EventBus.years_changed, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		for k: StringName in _mini:
+			var b: J4Box = _mini[k]["box"]
+			b.tooltip_text = tr(str(b.get_meta(&"name_key")))
 		_dirty = true
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_t -= delta
+	if _t <= 0.0:  # Lata płyną strumieniami – odświeżenie co REFRESH_S także bez zdarzenia
+		_t = REFRESH_S
+		_dirty = true
 	if _dirty and is_visible_in_tree():
 		_dirty = false
 		refresh()
+
+
+## Środek liczby Krwi / Dusz (globalnie) – cel wylatującego łupu.
+func blood_anchor() -> Vector2:
+	return _blood_icon.get_global_rect().get_center()
+
+
+## Z24: punkt pod plakietką Lat (globalnie; dół napisu) – `+2 YEARS` po spłacie Daniny.
+func years_anchor() -> Vector2:
+	var r := (_mini[&"years"]["box"] as Control).get_global_rect()
+	return Vector2(r.get_center().x + 24, r.end.y + 34)
+
+
+func souls_anchor() -> Vector2:
+	return _souls_icon.get_global_rect().get_center()
 
 
 func refresh() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
 	_blood.text = str(Run.blood)
 	_souls.text = str(Run.souls)
-	_slots.text = "%d/%d" % [Run.slots_used, Run.slots_total]
-	_scrap.text = str(Run.scrap)
+	var cp: Dictionary = snap.get("cellar_panel", {})
+	var st: Dictionary = cp.get("scar_tree", {})
+	_set_mini(&"years", str(int(float(snap.get("years", 0.0)))))
+	_set_mini(&"scars", str(int(st.get("scars", Meta.scars))))
+	_set_mini(&"slots", "%d/%d" % [Run.slots_used, Run.slots_total])
+	_set_mini(&"scrap", str(Run.scrap))
 	_place()
-	# Passa → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
+	# Passa i strefa Wagi → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})
 	var bt := "%s %d" % [tr("HUD_BLOOD"), Run.blood]
 	if int(streak.get("level", 0)) > 0:
 		bt += "\n" + tr("HUD_STREAK_FMT").format({"m": "%.2f" % float(streak.get("mult", 1.0))})
 		bt += " · %s" % Hourglass.format_seconds(ceili(float(streak.get("left_s", 0.0))))
+	var prof: Dictionary = snap.get("profile", {})
+	var share := clampf(float(prof.get("blood_share", 0.5)), 0.0, 1.0)
+	var zone := str(prof.get("scales", "even"))
+	var zt := tr("HUD_SCALES_EVEN")
+	if zone == "bloody":
+		zt = tr("HUD_SCALES_BLOODY").format({"pct": roundi(share * 100.0)})
+	elif zone == "soulful":
+		zt = tr("HUD_SCALES_SOULFUL").format({"pct": roundi((1.0 - share) * 100.0)})
+	bt += "\n%s · %s" % [tr("HUD_SCALES"), zt]
 	_blood.tooltip_text = bt
 	_blood_icon.tooltip_text = bt
 	# Chór → podpowiedź Dusz (M6 `choir`)
 	var ch: Dictionary = snap.get("choir", {})
-	var st := "%s %d\n%s · %s" % [tr("HUD_SOULS"), Run.souls,
+	var sot := "%s %d\n%s · %s" % [tr("HUD_SOULS"), Run.souls,
 		tr("HUD_CHOIR_SEATS_FMT").format({"n": int(ch.get("count", ch.get("choir_count", 0))),
 			"seats": int(ch.get("seats", ch.get("choir_slots", 0))), "sp": int(ch.get("special_seats", 0))}),
 		tr("HUD_CHOIR_FMT").format({"n": int(ch.get("income", 0)), "s": int(ch.get("every_s", 0))})]
-	_souls.tooltip_text = st
-	_souls_icon.tooltip_text = st
-	# Waga → pasek + strefa w podpowiedzi
-	var prof: Dictionary = snap.get("profile", {})
-	_share = clampf(float(prof.get("blood_share", 0.5)), 0.0, 1.0)
-	var zone := str(prof.get("scales", "even"))
-	var zt := tr("HUD_SCALES_EVEN")
-	if zone == "bloody":
-		zt = tr("HUD_SCALES_BLOODY").format({"pct": roundi(_share * 100.0)})
-	elif zone == "soulful":
-		zt = tr("HUD_SCALES_SOULFUL").format({"pct": roundi((1.0 - _share) * 100.0)})
-	_bar.tooltip_text = "%s · %s" % [tr("HUD_SCALES"), zt]
-	_bar.queue_redraw()
-	# Gniazda + Trofea na Hakach i Szczególni (zasoby usunięte z panelu J4)
-	var tro: Dictionary = snap.get("trophies", {})
-	var sp_in := 0 if (ch.get("special_member", {}) as Dictionary).is_empty() else 1
-	var slt := "%s %d/%d\n%s %d/%d\n%s %d/%d" % [tr("HUD_SLOTS"), Run.slots_used, Run.slots_total,
-		tr("HUD_TROPHIES"), (tro.get("hung_list", []) as Array).size(), int(tro.get("hooks", 0)),
-		tr("HUD_SPECIAL"), sp_in, int(ch.get("special_seats", 0))]
-	_slots.tooltip_text = slt
-	_slots_icon.tooltip_text = slt
-	_scrap.tooltip_text = "%s %d" % [tr("HUD_SCRAP"), Run.scrap]
-	_scrap_icon.tooltip_text = _scrap.tooltip_text
+	_souls.tooltip_text = sot
+	_souls_icon.tooltip_text = sot
 
 
-## Rozmieszczenie wg wzorca (px względem x 1572 ekranu): Krew od 4, Dusze do 324; wiersz 2 wyśrodkowany.
+func _set_mini(key: StringName, text: String) -> void:
+	var l: Label = _mini[key]["label"]
+	if l.text != text:
+		l.text = text
+
+
+## Krew od lewej (PAD_X), Dusze do prawej; środki wiersza na y BIG_H / 2.
 func _place() -> void:
-	for l: Label in [_blood, _souls, _slots, _scrap]:
-		l.reset_size()
-	_at(_blood_icon, 4, 22)
-	_at(_blood, 32, 22)
-	_at(_souls_icon, W - _souls_icon.size.x, 22)
-	_at(_souls, W - _souls_icon.size.x - 10 - _souls.size.x, 22)
-	_at(_slots_icon, 64, 66)
-	_at(_slots, 64 + _slots_icon.size.x + 12, 66)
-	_at(_scrap_icon, 211, 66)
-	_at(_scrap, 211 + _scrap_icon.size.x + 12, 66)
+	_blood.reset_size()
+	_souls.reset_size()
+	var cy := BIG_H / 2.0
+	_at(_blood_icon, PAD_X, cy)
+	_at(_blood, PAD_X + BIG_ICON + 10, cy)
+	_at(_souls_icon, W - PAD_X - BIG_ICON, cy)
+	_at(_souls, W - PAD_X - BIG_ICON - 10 - _souls.size.x, cy)
 
 
 func _at(c: Control, x: float, cy: float) -> void:
 	c.position = Vector2(roundf(x), roundf(cy - c.size.y / 2.0))
-
-
-func _draw_bar() -> void:
-	var r := Rect2(Vector2.ZERO, BAR.size)
-	_bar.draw_rect(r, Pal.PANEL)
-	_bar.draw_rect(r.grow(-2), Pal.INK)
-	var inner := r.grow(-4)
-	_bar.draw_rect(inner, Pal.ASH_LIGHT)
-	_bar.draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * _share), inner.size.y)), Pal.BLOOD)
-	_bar.draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * _share), 2)), Pal.ALARM)
-	var mx := roundf(r.size.x / 2.0) - 1
-	_bar.draw_rect(Rect2(mx - 1, 0, 4, r.size.y), Pal.INK)
-	_bar.draw_rect(Rect2(mx, 1, 2, r.size.y - 2), Pal.BONE)

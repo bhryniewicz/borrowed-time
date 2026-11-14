@@ -102,8 +102,6 @@ func _place_one(st: Dictionary) -> bool:
 				continue
 		var value := float(pv.get("blood", 0)) + float(pv.get("souls", 0))
 		var score := float(route.size() - idx) * 1000.0 + value
-		if bool(pv.get("sin_match", false)):
-			score += float(params.get("sin_match_bonus", 0.0))
 		if score > best_score:
 			best_score = score
 			best = a
@@ -366,12 +364,13 @@ func trophy_step() -> void:
 	if pol.has("unhang_below_sand_s") and float(state().get("sand_s", 0.0)) < float(pol["unhang_below_sand_s"]):
 		_try(_first(legal_of(&"trophy_unhang_burn")))
 	var helpers := int((state().get("helpers", {}) as Dictionary).get("count", 0))
-	for pair: Array in [["crowd_mult", &"buy_crowd", "blood"], ["sieve_mult", &"buy_sieve", "souls"]]:
+	# Z08 (D220): Tlum i Sito tylko w Ladzie – buy_counter {item: crowd|sieve} (Mechanik, za zgoda Rezysera 14.11).
+	for pair: Array in [["crowd_mult", "crowd", "blood"], ["sieve_mult", "sieve", "souls"]]:
 		if not pol.has(pair[0]):
 			continue
-		if pair[1] == &"buy_crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
+		if pair[1] == "crowd" and helpers < int(pol.get("crowd_min_helpers", 0)):
 			continue
-		var a := _first(legal_of(pair[1]))
+		var a := _counter_action(pair[1])
 		if not a.is_empty() and float(state().get(pair[2], 0)) \
 				>= float((a["cost"] as Dictionary).get(pair[2], 0)) * float(pol[pair[0]]):
 			decide(a)

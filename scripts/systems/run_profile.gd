@@ -197,7 +197,7 @@ func _on_counter(p: Dictionary) -> void:
 	var item := str(p.get("item", ""))
 	if item.begins_with(HIRE_PREFIX):
 		record(&"hire")
-	elif item in ["discount", "ransom", "tribute"]:
+	elif item in ["discount", "ransom"]:
 		record(StringName(item))
 
 

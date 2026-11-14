@@ -124,7 +124,7 @@ func tick(_ticks: int = 1) -> void:
 			continue
 		match m.state:
 			ACTIVE:
-				m.work_acc += effects.machine_speed(m.id)
+				m.work_acc += speed(m)
 				var step := floori(m.work_acc + ResolveSystem.EPS)
 				m.work_acc -= step
 				m.work_left_ticks -= step
@@ -152,20 +152,32 @@ func tick(_ticks: int = 1) -> void:
 ## Koszt budowy sztuki (D15) po statach: piasek × build_sand_mult × build_cost_mult_<rodzina> + build_cost_sand_add_s
 ## (M10 drzewko BUILD, ujemny; min 0); waluty × rodzina (zaokraglone do 5); Zlom bez zmian.
 ## {sand_s, blood, souls, scrap, crystal_any}.
+## Z25 (D226): × machines.same_tier_growth^n – n = Maszyny tego samego tieru na posadzce (piasek, waluty, Zlom).
 func build_cost(def: MachineDef) -> Dictionary:
 	var fam := effects.stat(StringName("build_cost_mult_%s" % def.family))
-	var out := {"sand_s": maxf(0.0, def.cost_sand_s * effects.stat(&"build_sand_mult") * fam
+	var tm := same_tier_mult(def.tier)
+	var out := {"sand_s": maxf(0.0, def.cost_sand_s * effects.stat(&"build_sand_mult") * fam * tm
 		+ effects.stat(&"build_cost_sand_add_s"))}
 	var pm := effects.stat(&"price_mult_all")
 	if def.cost_blood > 0:
-		out["blood"] = ResolveSystem.round_currency(def.cost_blood * fam * pm)
+		out["blood"] = ResolveSystem.round_currency(def.cost_blood * fam * pm * tm)
 	if def.cost_souls > 0:
-		out["souls"] = ResolveSystem.round_currency(def.cost_souls * fam * pm)
+		out["souls"] = ResolveSystem.round_currency(def.cost_souls * fam * pm * tm)
 	if def.cost_scrap > 0:
-		out["scrap"] = def.cost_scrap
+		out["scrap"] = roundi(def.cost_scrap * tm)
 	if def.cost_crystal_any > 0:
 		out["crystal_any"] = def.cost_crystal_any
 	return out
+
+
+## Z25 (D226): mnoznik ceny kolejnej Maszyny tieru = machines.same_tier_growth ^ (Maszyny tego tieru na posadzce)
+## – ROBOCZE: liczone stojace (rozbiorka obniza nastepna cene).
+func same_tier_mult(tier: int) -> float:
+	var n := 0
+	for m in instances:
+		if m.tier == tier:
+			n += 1
+	return pow(float(DB.balance.get_value("machines.same_tier_growth", 1.0)), n)
 
 
 ## {ok: bool, why: StringName} – kolejnosc powodow: locked, no_slots, no_place, no_scrap, no_blood, no_souls, no_sand.
@@ -316,6 +328,16 @@ func work_ticks(m: MachineInst, v: VictimSystem.VictimInst = null, manual: bool 
 	return maxi(1, DB.balance.s_to_ticks(s))
 
 
+## Tempo pracy w ticku: boosty Maszyny (Szal, karty – EffectSystem.machine_speed) × stat helper_machine_speed_mult,
+## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID). D224 (Q50): zamiast
+## tempa przyprowadzenia (fetch_s 0) – perk Steady Hand, wezly HELPER SPEED. Liczy sie w work_acc (jak Szal).
+func speed(m: MachineInst) -> float:
+	var v := effects.machine_speed(m.id)
+	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
+		v *= effects.stat(&"helper_machine_speed_mult")
+	return v
+
+
 # --- krysztaly (M4) --------------------------------------------------------------------------------------------
 
 ## Wartosc efektu krysztalu w Maszynie (rodzina Maszyny) albo default (brak krysztalu/efektu).
@@ -388,9 +410,9 @@ func place_from_ring(m: MachineInst, victim_id: int, by: StringName = PLACED_BY_
 	placed_total += 1
 	EventBus.emit(&"victim_placed", {
 		"victim": v.id, "machine": m.id, "def": String(m.def_id), "family": String(def.family), "ring": ring,
-		"weight": String(v.weight_id), "sin": String(v.sin_id), "blood": v.blood, "souls": v.souls,
+		"weight": String(v.weight_id), "blood": v.blood, "souls": v.souls,
 		"waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - v.arrived_tick),
-		"sin_match": ResolveSystem.sin_match(def, v), "placed_by": String(by), "by": String(by), "helper": helper,
+		"placed_by": String(by), "by": String(by), "helper": helper,
 	})
 	place_victim(m, v, by)
 	return {"victim": v.id, "machine": m.id, "work_s": DB.balance.ticks_to_s(m.work_total_ticks)}
@@ -454,9 +476,9 @@ func to_json() -> Array:
 			d["double_chance"] = effects.stat(&"double_cycle_chance_pct")
 			d["slot_size"] = def.slot_size
 			d["rule"] = String(def.special_rule)
-			d["sin"] = String(def.sin_id)
+			d["loot_bonus_pct"] = def.loot_bonus_pct
 		d["crystal_slots"] = crystal_slots(m)
-		d["speed"] = effects.machine_speed(m.id)
+		d["speed"] = speed(m)
 		d["stalled_s"] = stalled_s(m)
 		var h: HelperSystem.HelperInst = Run.helpers.for_machine(m.id) if Run.helpers != null else null
 		d["helper"] = h.id if h != null else -1

@@ -16,4 +16,4 @@ pool_tags = Array[StringName]([&"grey"])
 effects = Array[Dictionary]([{"type": "shuffle_rings"}])
 clause_ok = false
 art_id = &"card_art_shuffle_the_line"
-note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · liczby: balance.json cards.*"
+note = "ROBOCZE · mechaniki/10 §2.9–2.10 (katalog 48) · D220 (14.11): przetasowanie na pierścieniach – ofiary z pierścieni znikają (bez rynny, D204), na każdy pierścień spada nowa (efekt shuffle_rings bez zmiany typu) · liczby: balance.json cards.*"

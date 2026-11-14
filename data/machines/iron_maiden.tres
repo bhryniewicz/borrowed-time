@@ -9,7 +9,7 @@ name_key = "MACHINE_IRON_MAIDEN_NAME"
 desc_key = "MACHINE_IRON_MAIDEN_DESC"
 desc_args = {
 "loot": ["@loot_mult", "mult"],
-"sin": ["resolve.sin_match_loot", "pct"]
+"bonus": ["@loot_bonus_pct", "pct"]
 }
 family = &"verdict"
 tier = 2
@@ -20,13 +20,12 @@ cost_souls = 15
 cost_scrap = 3
 work_time_s = 10.0
 crystal_slots = 1
-tags = Array[StringName]([&"sin"])
 series_size = 1
-sin_id = &"pride"
 trial_base_survive = 0
 trophy_chance = 5
 survivor_chance = 0
 loot_mult = 1.6
+loot_bonus_pct = 0.07
 art_id = &"machine_iron_maiden"
 icon_id = &"icon_machine_iron_maiden"
-note = "Żelazna Panna · Grzech: Pycha (+50% łupu) · łup ×1.6 · koszt 0:30 / 75 Krwi / 15 Dusz / 3 Złomu, cykl 10 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"
+note = "Żelazna Panna · łup ×1.6 + stała premia +7% do sumy premii (Z09/D218: zamiast Grzechu Pycha +50% przy szansie 1/7 ≈ +7,1% – ROBOCZE) · koszt 0:30 / 75 Krwi / 15 Dusz / 3 Złomu, cykl 10 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

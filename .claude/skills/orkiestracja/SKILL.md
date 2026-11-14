@@ -41,11 +41,13 @@ Mała poprawka w jednym pliku jednej domeny → od razu właściwy agent, bez br
 ```
 mechanik (kod, kontrakty: balance.json, stats.json, effects_catalog.json, API.md; testy; headless)
   → projektant-perkow (dane zawartości na kontraktach; gdy brak pracy – zadanie kontrolne z tabeli §2)
-  → grafik (sceny, UI na API, grafiki/placeholdery, assets.json, system designu)
+  → grafik (sceny, UI na API, grafiki/placeholdery, assets.json; system designu wstrzymany – D235)
   → animator (taśmy, SpriteFrames, _reduced)
 ```
 
 Równolegle tylko kroki niezależne (grafik robi placeholdery, gdy mechanik pisze system). Nigdy projektant i mechanik równolegle nad tym samym kontraktem.
+
+**Oszczędzanie tokenów (D236):** nowe zadanie = nowy agent (nie wznawiaj długich agentów, wznowienie tylko do krótkiej poprawki w tej samej fali); pełny `harness.py all` uruchamiasz sam raz na koniec fali; system designu wstrzymany (D235) – nie zlecaj publikacji ani `ds_sync snapshot`.
 
 Każde wywołanie agenta zawiera:
 1. ścieżkę briefu i pliku kamienia (agent nie zna tej rozmowy),

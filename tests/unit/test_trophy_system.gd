@@ -29,7 +29,7 @@ func _b(path: String) -> Variant:
 
 
 func _add(kind: StringName = &"common") -> TrophySystem.TrophyInst:
-	return Run.trophies.add(kind, Run.victims.make_victim(&"heavy", &"greed", &"plain"), -1)
+	return Run.trophies.add(kind, Run.victims.make_victim(&"heavy", &"plain"), -1)
 
 
 func _act(id: String, params: Dictionary = {}) -> Dictionary:
@@ -86,14 +86,15 @@ func test_hang_needs_free_hook() -> void:
 
 
 func test_hang_bonus_5pct_each() -> void:
+	DB.override_def("machines/iron_maiden", "loot_bonus_pct", 0.0)  # Z09: sama premia Hakow (bez stalej premii)
 	var m := Run.machines.build(&"iron_maiden", true)
 	var base := Run.resolve._blood(m, DB.machine(m.def_id) as MachineDef,
-		Run.victims.make_victim(&"hardened", &"greed", &"plain"), 1.0, false)
+		Run.victims.make_victim(&"hardened", &"plain"), 1.0)
 	for i in 2:
 		Run.trophies.hang(_add().id)
 	assert_almost_eq(Run.trophies.hooks_bonus(), 2 * float(_b("trophies.hook_bonus")), 0.0001)
-	var v := Run.victims.make_victim(&"hardened", &"greed", &"plain")
-	var with_hooks := Run.resolve._blood(m, DB.machine(m.def_id) as MachineDef, v, 1.0, false)
+	var v := Run.victims.make_victim(&"hardened", &"plain")
+	var with_hooks := Run.resolve._blood(m, DB.machine(m.def_id) as MachineDef, v, 1.0)
 	# 20 × 1.6 = 32 → 30; × 1.10 = 35.2 → 35
 	assert_eq(base, ResolveSystem.round_currency(20 * 1.6))
 	assert_eq(with_hooks, ResolveSystem.round_currency(20 * 1.6 * (1.0 + 2 * float(_b("trophies.hook_bonus")))))
@@ -324,7 +325,7 @@ func test_rosary_fallback() -> void:
 
 
 func test_rosary_pick_free_helper() -> void:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	Run.survivors.decide(s.id, SurvivorSystem.CHOICE_CHOIR)
 	Run.trophies.burn(_add(&"rosary").id)
 	assert_eq(Run.trophies.rosary_pending, 1)

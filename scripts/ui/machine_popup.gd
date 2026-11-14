@@ -6,11 +6,16 @@
 # kryształy z zapasu, `SET` = akcja `insert_crystal`), `DISMANTLE · +n SCRAP` (akcja `dismantle`, zablokowana →
 # `WHY_*`). Tier IV, wytrzymałość, naprawa i przenoszenie z wzorca – odrzucone (D187), nie pokazujemy.
 # Esc / klik poza dymkiem zamyka (Piwnica). Nic nie liczy.
+# Z12 (D208, D221): ta sama karta jako PANEL SZCZEGÓŁÓW (`panel_mode`) – podwójny klik Maszyny, wysuwany na środku
+# nad Piwnicą – środek pola w obu osiach
+# (3 skoki z góry co 0,05 s; „Ogranicz ruch” – od razu), bez pauzy, z `CLOSE` w nagłówku; statystyki
+# Maszyn są tylko tutaj (nie na planszy). Piwnica odświeża treść, gdy zmienią się dane Maszyny.
 class_name MachinePopup
 extends PanelContainer
 
 signal dismantle_requested(machine_id: int)
 signal insert_requested(machine_id: int, crystal: String)
+signal close_requested
 
 const WIDTH := 520
 const INNER := WIDTH - 40
@@ -20,7 +25,16 @@ const ART := Vector2(144, 144)
 const GEM := Vector2(40, 52)
 const GEM_SM := Vector2(28, 37)  # kamień w wierszu wyboru (kompaktowo – do 4 kryształów w polu)
 
+const SLIDE: Array[int] = [-160, -60, 0]  # Z12: wysuwanie z góry skokami
+const SLIDE_S := 0.05
+
 var machine_id := -1
+## Z12: panel szczegółów (środek nad Piwnicą, wysuwany, przycisk CLOSE) zamiast dymka obok Maszyny.
+var panel_mode := false
+var _slide_i := -1
+var _slide_t := 0.0
+var _rest_y := 0.0
+var _bounds := Rect2()
 
 
 func _ready() -> void:
@@ -39,6 +53,8 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 	var fam_col: Color = Pal.FAMILY_FRAME.get(StringName(fam), Pal.PANEL)
 	var col := UiBits.vbox(12)
 	add_child(col)
+	if panel_mode:
+		col.add_child(_panel_head())
 	# plakietki: rodzina + tier, efekt rodziny, Seria, grzech
 	var tags := HFlowContainer.new()
 	tags.add_theme_constant_override(&"h_separation", 8)
@@ -50,9 +66,9 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 	tags.add_child(_chip(tr("UI_BUILD_FAM_SUB_%s" % fam.to_upper()), Pal.PANEL))
 	if int(m.get("series_size", 1)) > 1:
 		tags.add_child(_chip(tr("UI_SCHEM_SERIES_FMT").format({"n": int(m["series_size"])}), Pal.PANEL))
-	if str(m.get("sin", "")) != "":
-		var sin := tr("UI_SCHEM_SIN_FMT").format({"sin": tr("SIN_" + str(m["sin"]).to_upper())})
-		tags.add_child(_chip(sin, Pal.BONE_SHADE))
+	var bonus := roundi(float(m.get("loot_bonus_pct", 0.0)) * 100.0)  # Z09 (D218): premia Maszyny (0–1) zamiast grzechu
+	if bonus > 0:
+		tags.add_child(_chip(tr("UI_LOOT_BONUS_FMT").format({"n": bonus}), Pal.BONE_SHADE))
 	col.add_child(tags)
 	col.add_child(_stage(def, m))
 	var name_l := UiBits.label(tr(def.name_key) if def != null else "", &"LabelPlaque")
@@ -268,6 +284,55 @@ func _wrap(l: Label, w := INNER) -> Label:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.custom_minimum_size = Vector2(w, 0)
 	return l
+
+
+## Z12: nagłówek panelu – `MACHINE` (Silkscreen 24) i `CLOSE` (ButtonSecondary 16).
+func _panel_head() -> Control:
+	var row := UiBits.hbox(8)
+	var t := UiBits.label(tr("UI_MD_PANEL_TITLE"), &"LabelTitle", Pal.FLESH)
+	t.uppercase = true
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(t)
+	var b := RoomBits.small_button(tr("UI_CLOSE"))
+	b.pressed.connect(func() -> void: close_requested.emit())
+	row.add_child(b)
+	return row
+
+
+## Z12 (D221, recenzja 13.11): panel na środku pola gry w obu osiach (środek `bounds`); po każdej zmianie rozmiaru
+## (przebudowa treści) wraca na środek; wysuwa się z góry skokami.
+func place_center(bounds: Rect2) -> void:
+	_bounds = bounds
+	if not resized.is_connected(_recenter):
+		resized.connect(_recenter)
+	_recenter()
+	if not Settings.reduce_motion:
+		_slide_i = 0
+		_slide_t = 0.0
+		position.y = _rest_y + SLIDE[0]
+
+
+func _recenter() -> void:
+	if _bounds.size == Vector2.ZERO:
+		return
+	reset_size()
+	var c := _bounds.get_center()
+	_rest_y = roundf(clampf(c.y - size.y * 0.5, _bounds.position.y, maxf(_bounds.position.y, _bounds.end.y - size.y)))
+	position = Vector2(roundf(c.x - size.x * 0.5), _rest_y if _slide_i < 0 else position.y)
+
+
+func _process(delta: float) -> void:
+	if _slide_i < 0:
+		return
+	_slide_t += delta
+	if _slide_t < SLIDE_S:
+		return
+	_slide_t = 0.0
+	_slide_i += 1
+	if _slide_i >= SLIDE.size():
+		_slide_i = -1
+		return
+	position.y = _rest_y + SLIDE[_slide_i]
 
 
 ## Ustawia dymek obok Maszyny (prawa strona, a gdy brak miejsca – lewa), w granicach pola.

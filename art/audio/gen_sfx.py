@@ -8,6 +8,10 @@ Czysty Python 3.9 (biblioteka standardowa, bez numpy). Deterministyczny: seed = 
 SFX: assets/sfx/<id>.wav (mono, 16 bit, 44,1 kHz). Muzyka: assets/music/<id>.ogg (ffmpeg, Vorbis; brak ffmpeg = WAV).
 Szczyt kazdego pliku: PEAK_DB (−12 dBFS), bez clippingu. Glosnosc w grze stroi data/audio.json → volume_db.
 Lista dzwiekow, triggery i zasady: docs/grafika/dzwiek.md. Wszystko ROBOCZE.
+Z18 (D211, 14.11.2026): dzwieki „czyste” – bez bitcrusha i redukcji probkowania (crush() = bez zmian sygnalu),
+fale prostokatna i piloksztaltna pasmowo ograniczone (suma kilku harmonicznych zamiast ostrych skokow – bez
+„8-bitowego” brzeczenia), trzaski wygladzone (okno + dolnoprzepustowy), dluzsze wejscie/wyjscie obwiedni;
+nowy `ui_lock` (zamek tabliczki), krotsze i lzejsze dzwieki konca rozgrywki, czysty `tick` (zegar w ostatnich 30 s).
 """
 import math
 import os
@@ -60,9 +64,19 @@ def osc(d, f0, f1=None, wave_="sine", curve="exp", vib=0.0, vib_hz=0.0, duty=0.5
         if wave_ == "sine":
             v = math.sin(TAU * p)
         elif wave_ == "square":
-            v = 1.0 if p < duty else -1.0
+            # Z18: prostokat pasmowo ograniczony (harmoniczne nieparzyste do 9.) – bez ostrych skokow
+            v = 0.0
+            for h in (1, 3, 5, 7, 9):
+                if f * h < SR * 0.4:
+                    v += math.sin(TAU * p * h) / h
+            v *= 1.15
         elif wave_ == "saw":
-            v = 2.0 * p - 1.0
+            # Z18: pila pasmowo ograniczona (6 harmonicznych, lagodnie wygaszane)
+            v = 0.0
+            for h in range(1, 7):
+                if f * h < SR * 0.4:
+                    v += math.sin(TAU * p * h) / h * (1.0 - h / 8.0)
+            v *= 0.75
         else:  # triangle
             v = 4.0 * abs(p - 0.5) - 1.0
         out[i] = v
@@ -74,18 +88,18 @@ def noise(d, rng):
 
 
 def crackle(d, rng, rate, length=0.002):
-    """Rzadkie trzaski (ogien, prad, piasek): impulsy szumu."""
+    """Ziarna (ogien, prad, piasek). Z18: miekkie – okno Hanna (min. 4 ms) i dolnoprzepustowy 2,5 kHz, bez trzaskow."""
     out = silence(d)
     n = len(out)
-    m = n_of(length)
+    m = max(n_of(length), n_of(0.004))
     i = 0
     while i < n:
         i += int(rng.expovariate(rate) * SR) + 1
         a = rng.uniform(0.3, 1.0)
         for j in range(m):
             if i + j < n:
-                out[i + j] += a * rng.uniform(-1, 1) * (1 - j / m)
-    return out
+                out[i + j] += a * rng.uniform(-1, 1) * (0.5 - 0.5 * math.cos(TAU * j / m))
+    return lp(out, 2500)
 
 
 def env(sig, a=0.002, d=0.0, s=1.0, r=0.05):
@@ -106,7 +120,7 @@ def env(sig, a=0.002, d=0.0, s=1.0, r=0.05):
     return out
 
 
-def decay(sig, tau, a=0.001):
+def decay(sig, tau, a=0.002):
     na = n_of(a)
     return [v * (min(1.0, i / na) * math.exp(-i / (tau * SR))) for i, v in enumerate(sig)]
 
@@ -178,15 +192,8 @@ def echo(sig, delay, fb, taps=4, tail=True):
 
 
 def crush(sig, hold=2, bits=8):
-    """Lekki „pikselowy” bitcrush: przytrzymanie probek i kwantyzacja."""
-    q = 2 ** (bits - 1)
-    out = [0.0] * len(sig)
-    v = 0.0
-    for i, x in enumerate(sig):
-        if i % hold == 0:
-            v = round(x * q) / q
-        out[i] = v
-    return out
+    """Z18 (D211): bez bitcrusha – dawny „pikselowy” efekt usuniety; zostaje tylko lagodny dolnoprzepustowy."""
+    return lp(sig, 6000)
 
 
 def mix(*parts):
@@ -203,7 +210,7 @@ def mix(*parts):
     return out
 
 
-def finish(sig, peak_db=PEAK_DB, fade_in=0.002, fade_out=0.01):
+def finish(sig, peak_db=PEAK_DB, fade_in=0.004, fade_out=0.025):
     # bez DC, krotkie wejscie/wyjscie (bez trzaskow), szczyt = peak_db
     mean = sum(sig) / len(sig)
     sig = [v - mean for v in sig]
@@ -297,27 +304,31 @@ def hz(semi, base=220.0):
 # ---------------------------------------------------------------- SFX
 
 def sfx_tick(r):
-    return mix((click(r, 0.02, 2600, 3.0), 0), (decay(osc(0.03, 1800), 0.004), 0, 0.5))
+    # Z18: czysty „tik” zegara – krotki drewniany stuk (filtrowany szum) + cichy ton 1,6 kHz, bez trzasku
+    knock = decay(bp(noise(0.03, r), 1800, 2.5), 0.006, a=0.0015)
+    tone = decay(osc(0.06, 1600), 0.012, a=0.002)
+    return lp(mix((knock, 0), (tone, 0, 0.35)), 5000)
 
 
 def sfx_alarm_enter(r):
-    a = env(osc(0.18, hz(7, 440), wave_="square", duty=0.3), r=0.03)
-    b = env(osc(0.30, hz(1, 440), hz(0, 440), wave_="square", duty=0.3), r=0.12)
-    return crush(lp(mix((a, 0), (b, 0.2), (thud(0.3, 90, 45, r), 0.2, 0.6)), 3500), hold=3)
+    # Z18: dwa miekkie dzwony zamiast prostokata
+    a = bell(0.5, hz(7, 440), bright=0.5)
+    b = bell(0.7, hz(1, 440), bright=0.4)
+    return mix((a, 0), (b, 0.18, 0.8), (thud(0.3, 90, 45, r, 0.1), 0.18, 0.4))
 
 
 def sfx_alarm_loop(r):
     # 1,0 s: dwa impulsy, calkowita liczba okresow (szew bez trzasku)
     d = 1.0
-    base = osc(d, 110, wave_="square", duty=0.25)
+    base = osc(d, 110, wave_="triangle")  # Z18: lagodny puls zamiast prostokata
     pul = [v * math.sin(TAU * 2 * i / (d * SR)) ** 2 for i, v in enumerate(base)]
     return _lp_circ(pul, 1200)
 
 
 def sfx_sand_out(r):
-    fall = env(lp(noise(1.2, r), 900), a=0.05, r=0.9)
-    tone = env(osc(1.6, hz(0, 220), hz(-12, 220), "triangle", curve="exp"), a=0.05, r=0.8)
-    return echo(mix((fall, 0, 0.5), (tone, 0), (thud(0.6, 70, 30, r), 1.3, 1.2)), 0.18, 0.35)
+    # Z18: krocej i mniej warstw (koniec zycia) – opadajacy ton i jedno gluche uderzenie, bez echa
+    tone = env(osc(0.9, hz(0, 220), hz(-12, 220), "triangle", curve="exp"), a=0.03, r=0.5)
+    return mix((tone, 0), (thud(0.5, 70, 30, r, 0.1), 0.7, 0.9))
 
 
 def sfx_machine_acid_vat_work(r):
@@ -361,15 +372,15 @@ def sfx_machine_clock_collar_work(r):
 
 def sfx_machine_coil_of_fate_work(r):
     buzz = osc(1.2, 100, wave_="square", duty=0.4, vib=0.02, vib_hz=13)
-    buzz = env(lp(buzz, 2500), a=0.02, r=0.3)
-    return mix((buzz, 0, 0.45), (hp(crackle(1.2, r, 40, 0.003), 1500), 0, 0.9))
+    buzz = env(lp(buzz, 1200), a=0.04, r=0.3)
+    return mix((buzz, 0, 0.5), (bp(crackle(1.2, r, 25, 0.004), 1800, 1.5), 0, 0.5))
 
 
 def sfx_machine_glass_walk_work(r):
     parts = []
     for k in range(4):
         t = k * 0.3
-        parts.append((decay(hp(noise(0.1, r), 2500), 0.03), t, 0.8))
+        parts.append((decay(lp(bp(noise(0.1, r), 3500, 1.2), 6500), 0.03, a=0.003), t, 0.8))
         for _ in range(3):
             parts.append((decay(osc(0.15, r.uniform(3000, 6000)), 0.03), t + r.uniform(0, 0.08), 0.3))
     return mix(*parts)
@@ -402,12 +413,12 @@ def sfx_machine_needle_chair_work(r):
     whirr = env(osc(1.2, 180, 220, "saw"), a=0.05, r=0.3)
     parts = [(lp(whirr, 900), 0, 0.3)]
     for k in range(6):
-        parts.append((decay(osc(0.05, 2800, 1800, "square"), 0.008), 0.1 + k * 0.17, 0.5))
+        parts.append((decay(osc(0.05, 2200, 1600, "sine"), 0.01, a=0.002), 0.1 + k * 0.17, 0.4))
     return mix(*parts)
 
 
 def sfx_machine_sand_cage_work(r):
-    grains = crackle(1.5, r, 600, 0.001)
+    grains = crackle(1.5, r, 300, 0.004)
     return mix((env(bp(grains, 3000, 0.8), a=0.2, r=0.5), 0), (env(lp(noise(1.5, r), 600), a=0.3, r=0.5), 0, 0.4))
 
 
@@ -449,7 +460,7 @@ def sfx_loot_souls(r):
 
 
 def sfx_streak_up(r):
-    return crush(notes([hz(0, 440), hz(5, 440)], "square", 0.06, 0.07), hold=3)
+    return notes([hz(0, 440), hz(5, 440)], "sine", 0.08, 0.07)
 
 
 def sfx_build(r):
@@ -477,9 +488,12 @@ def sfx_envelope_buy(r):
 
 
 def sfx_envelope_tear(r):
-    t = env(bp(noise(0.4, r), 2000, 1.0, fc1=6000), a=0.01, r=0.15)
-    t = [v * (0.3 + 0.7 * (r.random() > 0.3)) for v in t]
-    return lp(t, 7000)
+    t = env(bp(noise(0.4, r), 2000, 1.0, fc1=5000), a=0.01, r=0.15)
+    # Z18: szarpniecia papieru co ok. 12 ms z gladkim przejsciem (dawniej losowe bramkowanie probek = trzask)
+    seg = n_of(0.012)
+    lv = [0.3 + 0.7 * (r.random() > 0.3) for _ in range(len(t) // seg + 2)]
+    g = [lv[i // seg] + (lv[i // seg + 1] - lv[i // seg]) * (i % seg) / seg for i in range(len(t))]
+    return lp([v * k for v, k in zip(t, g)], 6000)
 
 
 def sfx_card_flip(r):
@@ -505,7 +519,7 @@ def sfx_card_r6(r):
 
 
 def sfx_card_r7(r):
-    shimmer = env(hp(crackle(1.6, r, 120, 0.004), 4000), a=0.3, r=0.8)
+    shimmer = env(bp(crackle(1.6, r, 60, 0.006), 2400, 1.2), a=0.3, r=0.8)
     return mix((_rarity(r, 7, 440), 0), (bell(2.0, hz(-12, 440)), 0.05, 0.6), (shimmer, 0.2, 0.5),
                (thud(0.4, 80, 40, r, 0.1), 0.05, 0.5))
 
@@ -574,15 +588,14 @@ def sfx_shackle_pick(r):
 
 
 def sfx_demon_scene(r):
-    rum = env(lp(noise(2.6, r), 120), a=0.8, r=1.0)
-    ch = [osc(2.6, hz(s, 41.2), wave_="saw", vib=0.003, vib_hz=3 + k) for k, s in enumerate((0, 6, 13))]
-    pad = env(lp(mix(*[(c, 0) for c in ch]), 500), a=1.2, r=1.0)
-    return mix((rum, 0, 0.8), (pad, 0), (bell(1.5, 55, bright=0.5), 1.6, 0.6))
+    # Z18: krocej (1,6 s) i bez dronu akordu – niski pomruk i jeden dzwon
+    rum = env(lp(noise(1.6, r), 120), a=0.4, r=0.8)
+    return mix((rum, 0, 0.8), (bell(1.4, 55, bright=0.4), 0.3, 0.7))
 
 
 def sfx_game_won(r):
-    chord = mix(*[(bell(2.4, hz(s, 220), bright=0.6), k * 0.12) for k, s in enumerate((0, 7, 12, 16))])
-    return echo(chord, 0.22, 0.35, 3)
+    # Z18: dwa dzwony zamiast czterech z echem
+    return mix((bell(1.6, hz(0, 220), bright=0.5), 0), (bell(1.6, hz(7, 220), bright=0.5), 0.14, 0.8))
 
 
 def sfx_scar_carve(r):
@@ -596,20 +609,30 @@ def sfx_tree_reset(r):
 
 
 def sfx_ui_click(r):
-    return crush(decay(osc(0.04, 1200, 800, "square", duty=0.5), 0.01), hold=2)
+    # Z18: czysty klik – krotki ton z miekkim atakiem + odrobina filtrowanego szumu
+    return mix((decay(osc(0.05, 1100, 900), 0.012, a=0.002), 0), (decay(bp(noise(0.02, r), 2500, 2.0), 0.004), 0, 0.3))
 
 
 def sfx_ui_hover(r):
-    return decay(osc(0.03, 1800, wave_="triangle"), 0.008)
+    return decay(osc(0.04, 1500, wave_="sine"), 0.01, a=0.003)
 
 
 def sfx_ui_back(r):
-    return crush(mix((decay(osc(0.05, 900, 600, "square"), 0.012), 0), (decay(osc(0.04, 600, 400, "square"), 0.01), 0.04)), hold=2)
+    return mix((decay(osc(0.06, 900, 700), 0.014, a=0.002), 0), (decay(osc(0.05, 650, 520), 0.012, a=0.002), 0.045))
+
+
+def sfx_ui_lock(r):
+    # Z15/Z18: zamek tabliczki – metaliczny zatrzask (dwa krotkie stuki) i niski „klak” zasuwy
+    latch = mix((decay(bp(noise(0.03, r), 3200, 3.0), 0.005, a=0.001), 0),
+                (decay(bp(noise(0.03, r), 2200, 3.0), 0.006, a=0.001), 0.035, 0.8))
+    body = metal(0.18, 620, r, tau=0.05)
+    return lp(mix((latch, 0), (body, 0.03, 0.35), (thud(0.12, 140, 70, r, 0.0), 0.03, 0.5)), 7000)
 
 
 def _blip(r, f):
-    s = osc(0.07, f, f * 0.94, "square", duty=0.35)
-    return crush(env(formant(s, r.choice("aou"), q=3.0), a=0.004, r=0.03), hold=3)
+    # Z18: glos demona – lagodna samogloska (trojkat przez formant), bez prostokata i bitcrusha
+    s = osc(0.08, f, f * 0.94, "triangle")
+    return env(formant(s, r.choice("aou"), q=3.0), a=0.008, r=0.04)
 
 
 def sfx_demon_blip_low(r):
@@ -744,7 +767,7 @@ def build_sfx(id_, fn):
     r = random.Random(zlib.crc32(id_.encode()))
     raw = fn(r)
     loop = id_.endswith("_loop")
-    sig = finish(raw, fade_in=0.0 if loop else 0.002, fade_out=0.0 if loop else 0.01) if not loop else \
+    sig = finish(raw) if not loop else \
         [v * (10 ** (PEAK_DB / 20.0) / (max(abs(x) for x in raw) or 1.0)) for v in raw]
     path = os.path.join(SFX_DIR, id_ + ".wav")
     write_wav(path, sig)

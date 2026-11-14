@@ -3,6 +3,8 @@ extends GutTest
 # (ten sam dziennik zdarzen dla seedu z save/load w srodku), czyszczenie po smierci, brak zapisu w pauzie decyzji,
 # migracja (wersja/nieaktualny zapis), menu glowne → CONTINUE, LIFE n po wczytaniu (Q-036).
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const TMP := preload("res://tests/tmp_paths.gd")
 
 const BotBalanced := preload("res://scripts/sim/bots/bot_balanced.gd")
@@ -14,6 +16,7 @@ var _old: Dictionary = {}
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -277,3 +280,80 @@ func test_autosave_after_interval() -> void:
 	await get_tree().process_frame
 	assert_true(Save.has_run(), "autosave po 1 s gry")
 	assert_eq(int(Save.read_run()["life"]), Run.life_index)
+
+
+## Q-273 (Z16): naglowek zapisu ma Lata – run_info().years (druga linia CONTINUE); stary zapis bez pola – brak klucza.
+func test_run_info_years() -> void:
+	Save.enabled = true
+	GameAPI.start_life({"seed": 5})
+	Run.years = 7.5
+	var d := Save.run_to_dict()
+	assert_almost_eq(float(d["years"]), 7.5, 0.0001)
+	assert_true(Save.save_run(&"test"))
+	assert_almost_eq(float(Save.run_info()["years"]), 7.5, 0.0001, "run_info().years")
+	Save.clear_run(&"test")
+	Save.enabled = false
+
+
+## Recenzja 13.11 (uwaga 12): Danina w toku – bez LegacyBalance (wszystkie dzwignie Z24/Z25/D227 aktywne).
+## Do stanu demanded (okno decyzji) gracz bez decyzji; Krew na zaplate z gory.
+func _to_tribute_demand() -> void:
+	GameAPI.start_life({"seed": 6})
+	Run.tutorial.skip_all()
+	Run.earn(&"blood", 500, &"test")
+	var guard := 0
+	while Run.is_alive and Run.tribute.state != TributeSystem.DEMANDED and guard < DB.balance.s_to_ticks(200.0):
+		GameAPI.advance(1)
+		guard += 1
+	GameAPI.advance(DB.balance.s_to_ticks(3.0))
+
+
+func test_tribute_demanded_roundtrip_identity() -> void:
+	DB.reset_overrides()
+	DB.balance.override("save.resume_greeting", false)
+	assert_true(bool(DB.balance.get_value("tribute.enabled", false)), "Danina wlaczona (bez LegacyBalance)")
+	_to_tribute_demand()
+	assert_eq(Run.tribute.state, TributeSystem.DEMANDED)
+	var snap_before := JSON.stringify(Run.snapshot())
+	var d1 := Save.run_to_dict()
+	var r := GameAPI.resume_from_save(_json_roundtrip(d1))
+	assert_true(bool(r["ok"]), str(r))
+	assert_eq(hash(_state_text(Save.run_to_dict())), hash(_state_text(d1)), "stan Daniny po round-tripie")
+	assert_eq(JSON.stringify(Run.snapshot()), snap_before, "snapshot (run.tribute) identyczny")
+	assert_eq(Run.tribute.state, TributeSystem.DEMANDED)
+	assert_true(bool(GameAPI.decide({"id": "pay_tribute", "params": {"currency": "blood"}})["ok"]),
+		"zaplata po wczytaniu")
+
+
+func test_tribute_continue_deterministic() -> void:
+	DB.reset_overrides()
+	DB.balance.override("save.resume_greeting", false)
+	var a_path := dir + "/ta.jsonl"
+	var b_path := dir + "/tb.jsonl"
+	var tail := DB.balance.s_to_ticks(40.0)
+	# A: do okna Daniny, zaplata, 40 s dalej (kolejna Danina juz bez zaplaty) – bez przerwy.
+	_fresh()
+	EventBus.enable_log(a_path)
+	_to_tribute_demand()
+	GameAPI.decide({"id": "pay_tribute", "params": {"currency": "blood"}})
+	GameAPI.advance(tail)
+	var a_snap := JSON.stringify(Run.snapshot())
+	EventBus.disable_log()
+	if Run.is_alive:
+		GameAPI.end_life(&"test")
+	# B: to samo, ale zapis -> wczytanie w stanie demanded.
+	_fresh()
+	EventBus.enable_log(b_path)
+	_to_tribute_demand()
+	assert_eq(Run.tribute.state, TributeSystem.DEMANDED)
+	assert_true(bool(GameAPI.resume_from_save(_json_roundtrip(Save.run_to_dict()))["ok"]))
+	GameAPI.decide({"id": "pay_tribute", "params": {"currency": "blood"}})
+	GameAPI.advance(tail)
+	var b_snap := JSON.stringify(Run.snapshot())
+	EventBus.disable_log()
+	assert_eq(b_snap, a_snap, "stan po Daninie identyczny")
+	var la := _lines(a_path)
+	var lb := _lines(b_path)
+	assert_eq(lb, la, "dziennik identyczny (bez zdarzen zapisu)")
+	var paid := la.filter(func(l: String) -> bool: return l.contains("\"e\":\"tribute_paid\""))
+	assert_eq(paid.size(), 1)

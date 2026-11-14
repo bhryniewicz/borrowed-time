@@ -27,6 +27,13 @@
 # BACKROOM i zamknięte schody LEVEL 2 na polu, `PAUSED` na polu zamiast pasków; dolny pas (0,968): wachlarz Ręki,
 # demon z dymkiem (klik = Lada), przyciski ofert (OfferSlot); prawy panel SidePanelJ4 (1548…1920); Ręka otwarta =
 # pełnoekranowa nakładka YOUR HAND nad panelem. Stary panel, rury, okno Ręki i dolny pasek v4 odpięte.
+# Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
+# do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
+# `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
+# (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px; Ręka zawsze 3 rewersy – pusta
+# tylko się trzęsie; demon: ikona + dymek na środku dołu tylko przy kwestii (J4DemonBar.v4); Zaplecze tylko przez
+# drzwi w prawej ścianie albo `Tab` (akcja InputMap `toggle_backroom`, Q-281); łup
+# zabitej ofiary wylatuje do liczników Krwi/Dusz panelu (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
 
@@ -47,9 +54,10 @@ const SCHEM_SCREENS := {
 	"offer": "res://scenes/screens/schematics/offer_screen.tscn",
 	"upgrade_tree": "res://scenes/screens/upgrade_tree/upgrade_tree.tscn",  # M10
 }
-## v3 J4: tło świata 1425 px (cellar_floor × display_scale) rozciągnięte na szerokość wnętrza ramy 1520 px
-const WORLD_K := 1520.0 / 1425.0
-const WORLD_BG_AT := Vector2(60, 60)  # FLOOR_POS / WALL_POS – lewy górny róg tła w układzie świata
+## v4 (Z05): tło świata = `cellar_floor_v4` 1548×1080 px pliku (× display_scale w układzie świata), lewy górny róg
+## tła w ekranie (0,0) jak w makiecie – FieldClip leży w (FIELD_IN, FIELD_IN) pola, stąd przesunięcie.
+const WORLD_BG := Vector2(1548, 1080)
+const FIELD_IN := 4.0
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
 const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
 ## M9: nakładki Lat – id ekranu → scena
@@ -60,7 +68,11 @@ const YEARS_SCREENS := {
 }
 const YEARS_TOAST_Y := 80  # pod tablicą stanu J4 (PlayField), wyśrodkowany na polu
 const YEARS_TOAST_S := 3.0
-const PLAYED_TOAST_AT := Vector2(24, 888)  # nad wachlarzem Ręki (PlayField)
+const PLAYED_TOAST_AT := Vector2(24, 860)  # nad wachlarzem Ręki (PlayField; v4: tarcza od y 912)
+const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
+## Z09: łup zabitej ofiary wylatuje do licznika w panelu – kroki całymi pikselami (ruch klatkami, bez interpolacji)
+const FLY_STEPS := 8
+const FLY_STEP_S := 0.05
 ## LAST CHANCE nad ramą Zaplecza (RoomFrameV3 jest `top_level` i przykrywa pole): prawy dolny róg pola treści ramy
 const LAST_CHANCE_IN_ROOM := Vector2(1444, 886)
 const OFFER_SLOT_AT := Vector2(1240, 984)  # przyciski ofert na dolnym pasie Piwnicy
@@ -88,6 +100,10 @@ const TROPHY_POP_Y := 24
 @onready var _room_layer: Control = %RoomLayer
 
 var _selected := -1
+var _sel_machine := -1  # Z12: zaznaczona Maszyna (klik Maszyny → klik ofiary)
+var _detail_id := -1  # Z12: Maszyna w panelu szczegółów
+var _detail_t := 0.0
+var _detail_sig := ""
 var _press_victim := -1
 var _press_pos := Vector2.ZERO
 var _dragging := false
@@ -113,12 +129,13 @@ var _room_frame_shown := false
 var _envelope: Control = null
 var _years_screens: Dictionary = {}  # M9: id → węzeł nakładki Lat
 var _game_won: Dictionary = {}  # payload `game_won` dla ekranu końca gry
+var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
 func _ready() -> void:
-	_world.scale = Vector2(WORLD_K, WORLD_K)
-	_world.position = -WORLD_BG_AT * WORLD_K
-	_world_pos = _world.position
+	_fit_world()
+	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
+	($PlayField/FieldClip as Control).resized.connect(_fit_world)
 	_top_layer = Control.new()
 	_top_layer.name = "TopLayer"
 	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -135,7 +152,11 @@ func _ready() -> void:
 	%OfferSlot.add_child(fp)
 	fp.position = Vector2.ZERO
 	_hand_fan.pressed.connect(func() -> void:
-		var open := bool((SurvivorBits.state().get("hand", {}) as Dictionary).get("open", false))
+		var h: Dictionary = SurvivorBits.state().get("hand", {})
+		var open := bool(h.get("open", false))
+		if not open and (h.get("cards", []) as Array).is_empty():
+			_hand_fan.shake()  # Z10: pustej Ręki nie da się otworzyć – tylko potrząśnięcie
+			return
 		GameAPI.decide({"id": "close_hand" if open else "open_hand"}))
 	_hand_win.visible = false
 	_hand_win.closed.connect(func() -> void: GameAPI.decide({"id": "close_hand"}))
@@ -150,6 +171,7 @@ func _ready() -> void:
 	_wall.victim_pressed.connect(_on_victim_pressed)
 	_wall.victim_released.connect(_on_victim_released)
 	_floor.machine_pressed.connect(_on_machine_pressed)
+	_floor.machine_double_pressed.connect(_open_detail)
 	EventBus.victim_placed.connect(_on_victim_placed)
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
 	EventBus.trial_resolved.connect(_on_trial_resolved)
@@ -192,11 +214,23 @@ func _ready() -> void:
 		s.connect(func(_p: Dictionary) -> void: _targets_dirty = true)
 
 
+## Z01/Z05: skala świata = pokrycie całego pola (z ramą) tłem v4 (WORLD_BG × display_scale w układzie świata);
+## w 1920×1080 ≈ 0,994 (makieta v4 1:1); wyższy ekran (16:10) – skala z wysokości, prawy brzeg tła przycina FieldClip.
+func _fit_world() -> void:
+	var clip := ($PlayField/FieldClip as Control).size
+	var bg := WORLD_BG * UiAssets.display_scale(&"cellar_floor_v4")
+	var k := maxf((clip.x + FIELD_IN) / bg.x, (clip.y + 2.0 * FIELD_IN) / bg.y)
+	_world.scale = Vector2(k, k)
+	_world.position = (-Vector2(FIELD_IN, FIELD_IN) - FloorView.bg_origin() * k).round()
+	_world_pos = _world.position
+
+
 func _process(delta: float) -> void:
 	if Run.is_alive:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
+		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
 		_door.sync(snap, delta)
@@ -210,11 +244,18 @@ func _process(delta: float) -> void:
 	_tick_drag()
 	_tick_shake(delta)
 	_tick_toasts(delta)
+	_tick_flies(delta)
+	_tick_detail(delta)
 
 
 # --- zaznaczenie i położenie ofiary ------------------------------------------------------------------------------
 
 func _on_victim_pressed(victim_id: int) -> void:
+	if _sel_machine >= 0:  # Z12 (D208): Maszyna zaznaczona → klik ofiary ją wkłada
+		var mid := _sel_machine
+		_cancel()
+		_place(victim_id, mid)
+		return
 	_close_popup()
 	_press_victim = victim_id
 	_press_pos = get_global_mouse_position()
@@ -268,6 +309,9 @@ func _with_victim_pts(preview: Dictionary) -> Dictionary:
 
 func _cancel() -> void:
 	_selected = -1
+	_sel_machine = -1
+	_floor.set_selected_machine(-1)
+	_wall.set_eligible({})
 	_press_victim = -1
 	_dragging = false
 	_free_ghost()
@@ -279,17 +323,49 @@ func _place(victim_id: int, machine_id: int) -> void:
 	var r := GameAPI.decide({"id": "place_victim", "params": {"victim": victim_id, "machine": machine_id}})
 	_cancel()
 	if not bool(r.get("ok", false)):
-		_on_machine_pressed(machine_id)  # nie można (zajęta) → dymek Maszyny z powodem
+		_toast(machine_id, SurvivorBits.why({"why_disabled": str(r.get("reason", ""))}), &"icon_blood_none")
 
 
+## Z12 (D208): klik Maszyny zaznacza ją (obrys) i pokazuje strzałki nad ofiarami, które do niej pasują (akcje
+## `place_victim` z available_actions); potem klik ofiary = `place_victim`. Ponowny klik – odznacza. Gdy wcześniej
+## zaznaczono ofiarę (stara kolejność / przeciąganie) – wkłada ją od razu. Szczegóły – podwójny klik (_open_detail).
 func _on_machine_pressed(machine_id: int) -> void:
+	_close_popup()
 	if _selected >= 0:
 		var v := _floor.view(machine_id)
 		if v != null and v.highlighted:
 			_place(_selected, machine_id)
 			return
 		_cancel()
+	if _sel_machine == machine_id:
+		_cancel()
+		return
+	_cancel()
+	_sel_machine = machine_id
+	_floor.set_selected_machine(machine_id)
+	var ids := {}
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"place_victim" and bool(a.get("enabled", false)) \
+				and int(a["params"].get("machine", -1)) == machine_id:
+			ids[int(a["params"]["victim"])] = true
+	_wall.set_eligible(ids)
+
+
+## Z12 (D221): podwójny klik Maszyny – panel szczegółów wysuwany na środku nad Piwnicą, bez pauzy (piasek leci):
+## statystyki (cykl, tempo, cykle, łup, szanse, premia), gniazda kryształu (`insert_crystal`), `DISMANTLE` (zwrot
+## jak dotąd). Wysuwa się skokami z góry (MachinePopup.slide_in; „Ogranicz ruch” – od razu). Esc / klik obok zamyka.
+func _open_detail(machine_id: int) -> void:
+	_cancel()
 	_open_popup(machine_id)
+	if _popup == null:
+		return
+	_detail_id = machine_id
+	_detail_t = 0.0
+	_detail_sig = ""
+	_popup.panel_mode = true
+	_popup.close_requested.connect(_close_popup)
+	_popup.setup(_floor.view(machine_id).machine, _action_for(&"dismantle", machine_id), _inserts_for(machine_id))
+	_popup.place_center.call_deferred(Rect2(%Field.position, %Field.size))
 
 
 func _tick_drag() -> void:
@@ -334,6 +410,7 @@ func _on_cycle_finished(p: Dictionary) -> void:
 		if str(o.get("outcome", "")) == "died":
 			died = true
 			_floor.add_stain(mid, int(o.get("victim", -1)))
+	_fly_loot(v, outcomes)
 	if died:
 		_floor.add_splash(mid)
 		# M12: wstrząs i hit-stop robi ScreenFX (main.gd, ui.fx_triggers); własny wstrząs świata tylko bez niego
@@ -376,6 +453,56 @@ func _toast(machine_id: int, text: String, icon_id: StringName) -> void:
 	p.position = Vector2(roundf(top.x + (MachineView.SIZE.x - p.size.x) * 0.5), top.y + TOAST_Y + slot * TOAST_STEP)
 	_toasts.append({"node": p, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)), "machine": machine_id,
 		"slot": slot})
+
+
+## Z09: łup cyklu (`outcomes[].blood/.souls` + kryształ) wylatuje znad Maszyny do licznika Krwi/Dusz w panelu.
+## „Ogranicz ruch” – bez lotu (liczniki i tak się zmieniają). Wartości z payloadu – nic tu nie liczymy.
+func _fly_loot(v: MachineView, outcomes: Array) -> void:
+	if Settings.reduce_motion:
+		return
+	var res := %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
+	if res == null or not res.is_visible_in_tree():
+		return
+	var inv := _overlay.get_global_transform().affine_inverse()
+	var from := inv * (v.global_position + Vector2(MachineView.SIZE.x * 0.5, 0))
+	var sums := {"blood": 0, "souls": 0}
+	for o: Dictionary in outcomes:  # wypłacone (`blood` / `souls`) + kryształ (`crystal_blood` / `crystal_souls`)
+		for cur: String in sums:
+			sums[cur] = int(sums[cur]) + int(o.get(cur, 0)) + int(o.get("crystal_" + cur, 0))
+	var k := 0
+	for cur: String in sums:
+		if int(sums[cur]) <= 0:
+			continue
+		var row := UiBits.hbox(4)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(24, 24)))
+		var l := UiBits.label("+%d" % int(sums[cur]), &"LabelTitle", Pal.BONE)
+		l.add_theme_color_override(&"font_shadow_color", Pal.INK)
+		l.add_theme_constant_override(&"shadow_offset_x", 2)
+		l.add_theme_constant_override(&"shadow_offset_y", 2)
+		row.add_child(l)
+		_overlay.add_child(row)
+		row.reset_size()
+		var a := from + Vector2(-row.size.x * 0.5, -40 - k * 30)
+		var to := inv * (res.blood_anchor() if cur == "blood" else res.souls_anchor())
+		row.position = a.round()
+		_flies.append({"node": row, "from": a, "to": to - row.size * 0.5, "i": 0, "t": 0.0})
+		k += 1
+
+
+func _tick_flies(delta: float) -> void:
+	for f in _flies.duplicate():
+		f["t"] = float(f["t"]) + delta
+		if float(f["t"]) < FLY_STEP_S:
+			continue
+		f["t"] = 0.0
+		f["i"] = int(f["i"]) + 1
+		var n := f["node"] as Control
+		if int(f["i"]) >= FLY_STEPS:
+			n.queue_free()
+			_flies.erase(f)
+			continue
+		n.position = (f["from"] as Vector2).lerp(f["to"], float(f["i"]) / FLY_STEPS).round()
 
 
 func _tick_toasts(delta: float) -> void:
@@ -432,7 +559,7 @@ func _on_scar_found(p: Dictionary) -> void:
 ## `play_card`); przy otwartej Ręce wachlarz znika (karta z X w nakładce).
 func _sync_hand(h: Dictionary) -> void:
 	var sig := JSON.stringify(h) + TranslationServer.get_locale() + String(Settings.blood_mode) \
-		+ str(Settings.reduce_motion)
+		+ str(Settings.reduce_motion) + str(_rooms.size())
 	if sig == _hand_sig:
 		return
 	_hand_sig = sig
@@ -442,7 +569,7 @@ func _sync_hand(h: Dictionary) -> void:
 	if open:
 		_hand_win.show_hand(h)
 	_hand_win.visible = open
-	_hand_fan.visible = not open
+	_hand_fan.visible = not open and _rooms.is_empty()  # v4: nakładka pola sięga dołu – Ręka pod nią schowana
 
 
 ## E3: rama Zaplecza (RoomFrameV3, `top_level`) ma własny dolny pas z demonem i przykrywa Piwnicę. Gdy widoczna:
@@ -456,6 +583,11 @@ func _sync_room_frame() -> void:
 		if f != null and is_instance_valid(f) and (f as CanvasItem).is_visible_in_tree():
 			shown = true
 			break
+	# v4 (Z05): pole do dołu ekranu – nakładka pola (Lada, Chór…) ma własnego demona; dymek Piwnicy pod nią schowany
+	var rooms := not _rooms.is_empty()
+	if not shown and _demon_bar.visible == rooms:
+		_demon_bar.visible = not rooms
+		_demon_bar.muted = rooms
 	if shown == _room_frame_shown:
 		return
 	_room_frame_shown = shown
@@ -463,19 +595,20 @@ func _sync_room_frame() -> void:
 	_demon_bar.visible = not shown
 	var slot := %OfferSlot as Control
 	slot.top_level = shown
-	slot.position = OFFER_SLOT_IN_ROOM if shown else OFFER_SLOT_AT
+	var ex := Vector2(0, ScreenFit.extra(self).y)  # Z01: rama Zaplecza (top_level) ma dolny pas przy dole ekranu
+	slot.position = OFFER_SLOT_IN_ROOM + ex if shown else OFFER_SLOT_AT
 	var lc := $PlayField/LastChance as Control
 	lc.top_level = shown
 	if shown:
-		lc.position = LAST_CHANCE_IN_ROOM
+		lc.position = LAST_CHANCE_IN_ROOM + ex
 		if _hand_win.visible:
 			GameAPI.decide({"id": "close_hand"})
 	else:
 		lc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 		lc.offset_left = -490.0
-		lc.offset_top = -130.0
+		lc.offset_top = -230.0
 		lc.offset_right = -50.0
-		lc.offset_bottom = -44.0
+		lc.offset_bottom = -144.0
 
 
 ## Toast `NAME · PLAYED` nad przyciskiem Ręki (`card_played`; nazwa z klucza karty).
@@ -484,7 +617,7 @@ func _on_card_played(p: Dictionary) -> void:
 	pnl.add_child(UiBits.label(tr("UI_PLAYED_FMT").format({"name": CardBits.card_name({"id": str(p.get("card", ""))})}),
 		&"LabelDark"))
 	_overlay.add_child(pnl)
-	pnl.position = PLAYED_TOAST_AT
+	pnl.position = PLAYED_TOAST_AT + Vector2(0, _play.size.y - PLAY_H)  # Z01: nad wachlarzem Ręki przy dole pola
 	_toasts.append({"node": pnl, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0)) * 2.0, "machine": -1, "slot": 0})
 
 
@@ -508,13 +641,58 @@ func _open_popup(machine_id: int) -> void:
 	_popup.dismantle_requested.connect(_on_dismantle)
 	_popup.insert_requested.connect(func(mid: int, c: String) -> void:
 		GameAPI.decide({"id": "insert_crystal", "params": {"machine": mid, "crystal": c}})
-		_close_popup())
+		if _detail_id >= 0:  # Z12: panel szczegółów zostaje – odświeżenie gniazda
+			_detail_sig = ""
+			_detail_t = 1.0
+		else:
+			_close_popup())
 	var inv := _overlay.get_global_transform().affine_inverse()
 	var r := Rect2(inv * v.global_position, MachineView.SIZE)
 	_popup.place_near.call_deferred(r, Rect2(%Field.position, %Field.size))
 
 
+## Z12: panel szczegółów odświeża liczby co 0,5 s (cykle, ostatni łup, szanse); Maszyna rozebrana – zamyka.
+func _tick_detail(delta: float) -> void:
+	if _popup == null or _detail_id < 0:
+		return
+	_detail_t += delta
+	if _detail_t < 0.5:
+		return
+	_detail_t = 0.0
+	var v := _floor.view(_detail_id)
+	if v == null:
+		_close_popup()
+		return
+	var m: Dictionary = v.machine.duplicate()
+	for k: String in ["progress", "work_left_ticks", "cooldown_left_ticks", "idle_ticks", "series_wait_left_s",
+			"stalled_s", "idle_long", "pull"]:
+		m.erase(k)
+	var dis := _action_for(&"dismantle", _detail_id)
+	var ins := _inserts_for(_detail_id)
+	var sig := JSON.stringify([m, dis.get("enabled", false), ins.size(), TranslationServer.get_locale()])
+	if sig == _detail_sig:
+		return
+	_detail_sig = sig
+	_popup.setup(v.machine, dis, ins)
+
+
+func _action_for(id: StringName, machine_id: int) -> Dictionary:
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == id and int(a["params"].get("machine", -1)) == machine_id:
+			return a
+	return {}
+
+
+func _inserts_for(machine_id: int) -> Array:
+	var out: Array = []
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"insert_crystal" and int(a["params"].get("machine", -1)) == machine_id:
+			out.append(a)
+	return out
+
+
 func _close_popup() -> void:
+	_detail_id = -1
 	if _popup != null:
 		_popup.queue_free()
 		_popup = null
@@ -714,6 +892,9 @@ func _on_life_started(_p: Dictionary) -> void:
 	for t in _toasts:
 		(t["node"] as Node).queue_free()
 	_toasts.clear()
+	for f in _flies:
+		(f["node"] as Node).queue_free()
+	_flies.clear()
 
 
 ## M10: `M` – THE MACHINE: otwarte drzewko na szczycie → `close_screen`, inaczej `open_upgrade_tree` (gdy akcja
@@ -736,6 +917,27 @@ func _gui_input(e: InputEvent) -> void:
 		if b == MOUSE_BUTTON_LEFT or b == MOUSE_BUTTON_RIGHT:
 			_cancel()
 			_close_popup()
+
+
+## Z14: `Tab` przełącza Piwnica / Zaplecze – mapa Zaplecza na szczycie stosu → `close_screen`, sama Piwnica →
+## `open_backroom` (gdy akcja dostępna). Inne ekrany (Lada, Koperta, nakładki Lat…) – bez reakcji.
+## Akcja InputMap `toggle_backroom` (Tab – Q-281). W `_input` (przed GUI): Tab to też `ui_focus_next`, więc gdy
+## fokus ma przycisk (np. PlaqueButton), GUI zjadłoby zdarzenie – obsługujemy je tutaj (recenzja 13.11).
+func _input(e: InputEvent) -> void:
+	if not e.is_action_pressed(&"toggle_backroom") or e.is_echo() or not is_visible_in_tree():
+		return
+	if not Run.is_alive or _envelope != null or not _years_screens.is_empty() or _build != null:
+		return
+	if not _rooms.is_empty():
+		if str(_rooms.back()["id"]) == "backroom":
+			GameAPI.decide({"id": "close_screen"})
+			get_viewport().set_input_as_handled()
+		return
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"open_backroom" and bool(a.get("enabled", false)):
+			GameAPI.decide({"id": "open_backroom"})
+			get_viewport().set_input_as_handled()
+			return
 
 
 func _unhandled_input(e: InputEvent) -> void:

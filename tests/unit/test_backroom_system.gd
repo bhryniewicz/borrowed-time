@@ -2,12 +2,15 @@ extends GutTest
 # Zaplecze (M4 §12): Zlomowisko (BUILD, produkcja), perki Master's Workshop / Chapel Key, Klucz z wyborem (D1),
 # Warsztat −15% piasku budowy (D14b) i Palec (mnozaco), Kaplica (raz na zycie, 4 kary).
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

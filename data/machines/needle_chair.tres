@@ -9,7 +9,7 @@ name_key = "MACHINE_NEEDLE_CHAIR_NAME"
 desc_key = "MACHINE_NEEDLE_CHAIR_DESC"
 desc_args = {
 "loot": ["@loot_mult", "mult"],
-"sin": ["resolve.sin_match_loot", "pct"]
+"bonus": ["@loot_bonus_pct", "pct"]
 }
 family = &"penance"
 tier = 2
@@ -20,13 +20,12 @@ cost_souls = 75
 cost_scrap = 3
 work_time_s = 9.0
 crystal_slots = 1
-tags = Array[StringName]([&"sin"])
 series_size = 1
-sin_id = &"lust"
 trial_base_survive = 0
 trophy_chance = 0
 survivor_chance = 5
 loot_mult = 1.6
+loot_bonus_pct = 0.07
 art_id = &"machine_needle_chair"
 icon_id = &"icon_machine_needle_chair"
-note = "Krzesło Igieł · Grzech: Żądza · łup ×1.6 · koszt 0:30 / 15 Krwi / 75 Dusz / 3 Złomu, cykl 9 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"
+note = "Krzesło Igieł · łup ×1.6 + stała premia +7% do sumy premii (Z09/D218: zamiast Grzechu Żądza +50% przy szansie 1/7 ≈ +7,1% – ROBOCZE) · koszt 0:30 / 15 Krwi / 75 Dusz / 3 Złomu, cykl 9 s · ROBOCZE (kamień M5 §6; Złom 3/6/10 – D14d, Analityk po M5)"

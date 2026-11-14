@@ -19,6 +19,7 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 	Save.enabled = false
 	Meta.tutorial_flags = {}
+	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.blood_mode = &"reduced" if _state == "chapel_reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()

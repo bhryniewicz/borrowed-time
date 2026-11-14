@@ -2,10 +2,13 @@ extends GutTest
 # M11 §12: CharacterSystem – plus/minus przez EffectSystem (zrodlo character:<id>), Maszyna startowa, kolejnosc
 # postac → perki → Pakty, walidator 1 plus + 1 minus (H2, D22, D22b).
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const EventRecorder := preload("res://tests/fixtures/event_recorder.gd")
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0
@@ -114,7 +117,7 @@ func test_manual_mult_only_for_player() -> void:
 	var base := Run.machines.work_ticks(m)
 	assert_eq(Run.machines.work_ticks(m, null, true), DB.balance.s_to_ticks(DB.balance.ticks_to_s(base) * 1.2))
 	Run.helpers.unassign(Run.helpers.list[0], &"player")
-	Run.machines.place_victim(m, Run.victims.make_victim(&"medium", &"greed", &"plain"),
+	Run.machines.place_victim(m, Run.victims.make_victim(&"medium", &"plain"),
 		MachineSystem.PLACED_BY_HELPER)
 	assert_eq(m.work_total_ticks, base, "pomocnik kladzie – czas pracy bez mnoznika")
 

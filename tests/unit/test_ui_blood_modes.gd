@@ -58,6 +58,6 @@ func test_floor_no_motion_when_reduce_motion() -> void:
 	var n := fx.get_child_count()
 	f.add_splash(_first_machine())
 	assert_eq(fx.get_child_count(), n, "Ogranicz ruch – bez rozbryzgu")
-	var victim := {"id": 1, "weight": "light", "look": "plain", "sin": "sloth", "blood": 5, "souls": 15}
+	var victim := {"id": 1, "weight": "light", "look": "plain", "blood": 5, "souls": 15}
 	f.walk(victim, Vector2(100, 100), _first_machine())
 	assert_eq(fx.get_child_count(), n, "Ogranicz ruch – ofiara nie idzie (pojawia sie od razu w Maszynie)")

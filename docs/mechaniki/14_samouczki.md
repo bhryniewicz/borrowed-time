@@ -70,7 +70,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 10 | `build` | `machine_built` (pierwsza zbudowana) | *A new toy. It takes slots – you have four. Spend them wisely.* / Nowa zabawka. Zajmuje Gniazda – masz cztery. Wydawaj mądrze. | `SLOTS 2/4` | 1 |
 | 11 | `envelope` | `tab_unlocked(envelopes)` (≥ 25 Krwi) | *Sealed. Could be scrap, could be sand, could be a little curse. Tear it open.* / Zapieczętowana. Może Złom, może piasek, może mała klątwa. Rozerwij. | odsłoń `ENVELOPES`, podświetl Szarą | 1 |
 | 12 | `first_year` | `years_changed` ≥ 1 | *A year back. Ninety-nine to go. Don't do the math – it's depressing.* / Rok z powrotem. Zostało dziewięćdziesiąt dziewięć. Nie licz – to przygnębiające. | `YEARS 1/100` | 1 |
-| 13 | `sin_match` | `loot_paid` z `sin_match` | *Pride into the Maiden. Poetic. Also fifty percent more blood.* (tekst z `{sin}`, `{machine}`) / Pycha do Panny. Poetycko. I pięćdziesiąt procent więcej krwi. | `SIN MATCH` | 1–2 |
+| 13 | ~~`sin_match`~~ | usunięte (Z09, D218 – grzechów nie ma) | – | – | – |
 | 14 | `alarm` | `alarm_entered` (pierwszy) | *Hear that? Last grains. The counter is open, if you have something to sell.* / Słyszysz? Ostatnie ziarna. Lada jest otwarta, jeśli masz co sprzedać. | odsłoń `DEMON` (jeśli ≥ 25 Krwi), podświetl | 1 |
 | 15 | `death` | `life_ended` (pierwsza) | *And that's that. Don't worry – you'll be back. They always come back.* / I po wszystkim. Nie martw się – wrócisz. Zawsze wracają. | – (przejście do podsumowania) | 1 |
 | 16 | `scars` | `ScreenLifeSummary` (pierwszy) – dymek na ekranie | *Scars. The only thing you keep. Spend them on the tree – they don't wash off.* / Blizny. Jedyne, co zachowasz. Wydaj na drzewie – nie zmywają się. | `SCAR TREE · N to spend` | 1 |
@@ -115,7 +115,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 54 | `hand_full` | `hand_full_discard` (pierwszy) | *Pockets are full. Something has to burn.* / Kieszenie pełne. Coś musi spłonąć. | rząd kart | 3+ |
 | 55 | `rare_survivor` | `survivor_spawned` kind ≠ normal (pierwszy) | *That one won't wander off to sing. Decide – or find him on the threshold.* / Ten sam nie pójdzie śpiewać. Zdecyduj – albo znajdź go na Progu. | karta `WAITING 0:30` | 3+ |
 | 56 | `choir_full` | Chór pełny przy nowym Ocalonym (pierwszy) | *No room in the choir. Buy a seat, or let the next one boil.* / Brak miejsca w Chórze. Kup miejsce albo niech następny się gotuje. | `SEATS 3/3` | 3+ |
-| 57 | `tribute` | `tribute_paid` (pierwsza) | *Blood for years. Generous of me. The next one costs more.* / Krew za lata. Hojne z mojej strony. Następna kosztuje więcej. | – | 3+ |
+| 57 | ~~`tribute`~~ | usunięte (D223 – pozycja Lady Danina skasowana; kwestia cyklicznej Daniny – Z24) | – | – | – |
 | 58 | `seal` | `seal_bought` (pierwsza) | *Sealed. The next time I reach for you, my hand will slip. Once.* / Zapieczętowane. Następnym razem, gdy po ciebie sięgnę, ręka mi się omsknie. Raz. | ikona Pieczęci | 3+ |
 | 59 | `known_silhouette` | `drafting_opened` z ≥ 1 `locked_known` (pierwszy raz) | *You remember this one. I don't give it back. Earn it again.* / Pamiętasz tę. Nie oddam jej. Zasłuż jeszcze raz. | sylwetka | 2 |
 | 60 | `crystal_cost` | tooltip węzła z kryształem w cenie (pierwszy) | *This one wants a crystal. Spend it here, or keep it for a machine. Not both.* / Ten chce kryształu. Wydaj tu albo zachowaj dla Maszyny. Nie oba. | węzeł | 3+ |
@@ -124,7 +124,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 63 | `clockmaker_auto` / `gambler_sand` | `life_started` daną postacią (pierwszy) | patrz `12` | – | wg postaci |
 | 63a | `pact_choice_first` | `ScreenPactChoice` (pierwszy raz, Krąg V+) – dymek na dolnym pasku ekranu | *Five circles down and you still think you can bargain. Pick one promise. Only one holds.* / Pięć Kręgów za tobą, a wciąż myślisz, że możesz się targować. Wybierz jedną obietnicę. Tylko jedna się trzyma. (`16`) | karty Paktów | Krąg V |
 | 64 | `upgrade_tree` | `ScreenUpgradeTree` (pierwszy) | *The machine behind the machines. Sand in, gears out. Nothing survives the night.* / Maszyna za Maszynami. Piasek do środka, zębatki na zewnątrz. Nic nie przetrwa nocy. | hub | 3+ |
-| 65 | `confessor_trial`, `hire`, `chute_full`, `counter_crystals`, `panel` | wg plików `01`–`13` | – | – | 2–3 |
+| 65 | `confessor_trial`, `hire`, `wave_lost` (dawniej `chute_full`), `counter_crystals`, `panel` | wg plików `01`–`13` | – | – | 2–3 |
 
 Łącznie ok. **70 kwestii**; każda z `once_per_game = true`.
 
@@ -140,7 +140,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 0:45 | gracz kupuje schemat Klatki z Piaskiem (15 Krwi) **albo** Szklanej Ścieżki (15 Dusz) i buduje sztukę za piasek – **tier I nie kosztuje Złomu** (D14; `first_life_free_scrap` niepotrzebne) | 10 `build`; 9 `scrap` dopiero po pierwszej Kopercie |
 | 1:00 | 1 rok | 12 `first_year` |
 | 1:30 | 25 Krwi → `ENVELOPES`, Szara | 11 `envelope`; po otwarciu 27/28 jeśli trafi |
-| 2:00–2:30 | gracz ma 2 Maszyny, ok. 8 ofiar przetworzonych; Krew ~60 | 13 `sin_match` jeśli trafi (brak tagu Grzech w tier I – więc nie), 18/19 jeśli trafi |
+| 2:00–2:30 | gracz ma 2 Maszyny, ok. 8 ofiar przetworzonych; Krew ~60 | 18/19 jeśli trafi (13 `sin_match` usunięte – Z09) |
 | 2:30 | alarm (< 30 s) – gracz może kupić Upust za 25 Krwi? ROBOCZE: Lada odsłania się w alarmie, Upust +0:15 raz | 14 `alarm` |
 | ~3:10 | śmierć | 15 `death` |
 | podsumowanie | Blizny ok. 8–12 (3 min × 1 + lata 3 × 0,5 + premie „first kill”, „first build”) – wystarcza na Sand Reserve (8 – P-080 A, D191; było 4) | 16 `scars`, 17 `scar_tree` |
@@ -271,13 +271,13 @@ Reguły dla kodu:
 | `FIRST_SAND` | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` – „Hear that? That's the last of you.” | `alarm_started` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` – „The sand ran out. It always does.” | `life_ended` z `reason = sand_out` | M1 |
-| `FIRST_WAVE` | `TUT_FIRST_WAVE` – „Fresh ones. Pick one, then pick where it goes.” | `victim_arrived` + 2 s (ROBOCZE – po `FIRST_SAND`) | M2 |
+| `FIRST_WAVE` | `TUT_FIRST_WAVE` – „Fresh ones. Click a machine, then click who goes in.” (D208) | `victim_arrived` + 2 s (ROBOCZE – po `FIRST_SAND`) | M2 |
 | `FIRST_PLACE` | `TUT_FIRST_PLACE` – „Now the machine does the rest. You just watch.” | `machine_cycle_started` | M2 |
 | `FIRST_LOOT` | `TUT_FIRST_LOOT` – „Blood buys now. Souls buy later. You'll need both.” | `currency_changed` z `source = machine` | M2 |
 | `FIRST_BUILD` | `TUT_FIRST_BUILD` – „More machines, more mouths. Mind your sand.” | `machine_built` z `free = false` | M2 |
 | `FIRST_TRIAL_RESULT` | `TUT_FIRST_TRIAL_RESULT` – „Fifty-fifty. I never lie in numbers.” | `trial_resolved` | M2 |
 | `FIRST_STREAK` | `TUT_FIRST_STREAK` – „Keep them coming. Blood likes a rhythm.” | `streak_changed` z `level = 3` | M2 |
-| `FULL_FLOOR` | `TUT_FULL_FLOOR` – „They'll wait. They have nowhere else to go.” | `chute_full` | M2 |
+| `FULL_FLOOR` | `TUT_FULL_FLOOR` – „No free ring, no mercy. They're gone.” (Z07, D204) | `wave_lost` (dawniej `chute_full`) | M2 |
 
 Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`LifeSystem.after_life_started()`, od 2. życia, `args {n}`).
 
@@ -303,13 +303,13 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_SAND` | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` | alarm_started | 20 | `any` | `hourglass` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` | life_ended {"reason": "sand_out"} | 20 | `any` | `` | M1 |
-| `FIRST_WAVE` | `TUT_FIRST_WAVE` | victim_arrived +2 s | 10 | `any` | `chute` | M2 |
+| `FIRST_WAVE` | `TUT_FIRST_WAVE` | victim_arrived +2 s | 10 | `any` | `machine` (Q-283, D208: klik Maszyny → klik ofiary; było `chute`) | M2 |
 | `FIRST_PLACE` | `TUT_FIRST_PLACE` | machine_cycle_started | 10 | `any` | `machine` | M2 |
 | `FIRST_LOOT` | `TUT_FIRST_LOOT` | currency_changed {"source": "machine"} | 10 | `any` | `currency` | M2 |
 | `FIRST_BUILD` | `TUT_FIRST_BUILD` | machine_built {"free": "false"} | 10 | `any` | `slots` | M2 |
 | `FIRST_TRIAL_RESULT` | `TUT_FIRST_TRIAL_RESULT` | trial_resolved | 10 | `any` | `machine` | M2 |
 | `FIRST_STREAK` | `TUT_FIRST_STREAK` | streak_changed {"level": "3"} | 10 | `any` | `streak` | M2 |
-| `FULL_FLOOR` | `TUT_FULL_FLOOR` | chute_full | 10 | `any` | `chute` | M2 |
+| `FULL_FLOOR` | `TUT_FULL_FLOOR` | wave_lost (Z07; było chute_full) | 10 | `any` | `chute` | M2 |
 | `FIRST_SUMMARY` | `TUT_FIRST_SUMMARY` | life_settled | 10 | `any` (ekran: life_summary) | `scar_tree_button` | M3 |
 | `FIRST_SCAR_TREE` | `TUT_FIRST_SCAR_TREE` | screen_opened {"id": "scar_tree"} | 10 | `any` (ekran: scar_tree) | `perk_root` | M3 |
 | `FIRST_PERK` | `TUT_FIRST_PERK` | perk_carved | 10 | `any` (ekran: scar_tree) | `` | M3 |
@@ -327,7 +327,6 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_SCHEMATIC_BOUGHT` | `TUT_FIRST_SCHEMATIC_BOUGHT` | schematic_bought {"source": "buy"} | 10 | `any` | `build_button` | M5 |
 | `FIRST_OFFER` | `TUT_FIRST_OFFER` | schematic_offer_shown | 10 | `any` | `offer_button` | M5 |
 | `FIRST_SERIES` | `TUT_FIRST_SERIES` | machine_built {"series": true} | 10 | `any` | `machine_start` | M5 |
-| `FIRST_SIN_MATCH` | `TUT_FIRST_SIN_MATCH` | victim_placed {"sin_match": true} | 10 | `any` | `sin_match` | M5 |
 | `FIRST_TIER3` | `TUT_FIRST_TIER3` | schematic_bought {"tier": 3} | 10 | `any` | `drafting_button` | M5 |
 | `FIRST_BACKFIRE` | `TUT_FIRST_BACKFIRE` | machine_backfired | 10 | `any` | `machine` | M5 |
 | `FIRST_SURVIVOR` | `TUT_FIRST_SURVIVOR` | survivor_appeared | 10 | `any` | `survivor_card` | M6 |
@@ -365,7 +364,6 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_SHACKLE_PICKED` | `TUT_FIRST_SHACKLE_PICKED` | shackle_picked | 10 | `any` | `shackles` | M9 |
 | `FIRST_SEAL` | `TUT_FIRST_SEAL` | seal_armed | 10 | `any` | `seal_icon` | M9 |
 | `FIRST_BREAK` | `TUT_FIRST_BREAK` | shackle_broken | 10 | `any` | `shackles` | M9 |
-| `FIRST_TRIBUTE` | `TUT_FIRST_TRIBUTE` | counter_bought {"item": "tribute"} | 10 | `any` | `counter_item` | M9 |
 | `FIRST_BLOOD_HOUR` | `TUT_FIRST_BLOOD_HOUR` | bloody_hour +1 s | 20 | `any` | `hourglass` | M9 |
 | `FIRST_LAST_CHANCE` | `TUT_FIRST_LAST_CHANCE` | last_chance_used +1 s | 20 | `any` | `last_chance_button` | M9 |
 | `FIRST_UPGRADE_TREE` | `TUT_FIRST_UPGRADE_TREE` | screen_opened {"id": "upgrade_tree"} | 15 | `upgrade_tree` | `upgrade_hub` | M10 |

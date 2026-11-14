@@ -128,7 +128,7 @@ Skróty: Sz Szara · Cz Czerwona · Po Popielata · Ca Czarna · DD Drobny Druk.
 | 24 | Łaska Prób | MERCY OF TRIALS | blessing | 4 | wszystkie Próby +5 pkt (cap 95%) | Po | L |
 | 25 | Żałobny Welon | MOURNING VEIL | blessing | 4 | Dusze z Maszyn Pokuty +10% (Próby i Chór bez zmian) | Po | L |
 | 26 | Odkupienie | ATONEMENT | blessing | 5 | każdy Ocalony +0:03 piasku | Po | L |
-| 27 | Przetasuj Kolejkę | SHUFFLE THE LINE | summon | 2 | ofiary przy pierścieniach wracają do Zsypu, od razu spada nowa fala | Sz | H |
+| 27 | Przetasuj Kolejkę | SHUFFLE THE LINE | summon | 2 | ofiary przy pierścieniach wracają do Zsypu i znikają, od razu spada nowa fala na każdy pierścień (D204/D220 – bez rynny; zwróceni nie liczą się do `−N`) | Sz | H |
 | 28 | Wezwij Ciężkiego | CALL THE WICKED | summon | 3 | następna ofiara z Zsypu: Ciężka, wycena ×1,5 | Cz | H |
 | 29 | Wezwij Niewinnego | CALL THE INNOCENT | summon | 4 | następna ofiara z Zsypu: Niewinny | Po | H |
 | 30 | Dwie Strony Monety | TWO-FACED COIN | pact | 4 | następne 3 Próby: łup ×2 (×4 łącznie z mnożnikiem Próby) ; szansa dokładnie 50% (pomocnik, kryształy, Łaski nie działają) | Cz | H |

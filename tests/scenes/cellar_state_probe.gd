@@ -16,6 +16,7 @@ func _ready() -> void:
 	Save.enabled = false
 	Meta.tutorial_flags = {}  # pierwsza kwestia demona na dolnym pasku
 	if _state == "reduced":
+		Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 		Settings.reduce_motion = true
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()

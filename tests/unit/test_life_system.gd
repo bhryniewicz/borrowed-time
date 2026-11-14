@@ -1,6 +1,8 @@
 extends GutTest
 ## M3 §12: LifeSystem – wzor Blizn, Borrowed Minute, premie, Blizny znalezione, machines_known, stan miedzy zyciami.
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const PerkTree := preload("res://tests/fixtures/perk_tree.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -9,6 +11,7 @@ var rec: Recorder
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	GameAPI.max_ticks = 0

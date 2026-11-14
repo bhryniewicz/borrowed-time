@@ -57,7 +57,9 @@ func _ready() -> void:
 	_why.visible = false
 	add_child(_why)
 	_close = UiAssets.boxed(&"j4f_hand_close_card", CLOSE)
-	_close.position = CLOSE_AT
+	# Z01: karta zamknięcia na miejscu wachlarza Ręki – przy dolnej krawędzi także na wyższym ekranie (aspect expand)
+	CharBits.pin(_close, Vector2(0, 1), CLOSE_AT - Vector2(0, 1080))
+	_close.size = CLOSE
 	_close.tooltip_text = tr("UI_J4_HAND_CLOSE")
 	J4Bits.clickable(_close, func() -> void: closed.emit())
 	add_child(_close)

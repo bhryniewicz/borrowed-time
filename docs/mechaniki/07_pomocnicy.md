@@ -1,8 +1,8 @@
 # 07 · Pomocnicy: Kat i Spowiednik
 
-**Stan na:** 04.11.2026 · **Kamień:** M6 (zaimplementowane: M6 – logika; `HelperView`, zakładka HELPERS – Grafik) · **Kanon:** `../DECYZJE.md` P4–P8, M3, O5, Z2, Z5, Z6, L4 (tag `automation`), B2 (gałąź Pomocnicy), D2, D16, D22
+**Stan na:** 14.11.2026 (Z03 – D205: pomocnik bez przestojów, dowolna zwykła ofiara; Z09 – D218: bez grzechu) · **Kamień:** M6 (zaimplementowane: M6 – logika; `HelperView`, zakładka HELPERS – Grafik) · **Kanon:** `../DECYZJE.md` P4–P8, M3, O5, Z2, Z5, Z6, L4 (tag `automation`), B2 (gałąź Pomocnicy), D2, D16, D22
 **Źródła:** Kolejka ofiar v3 §6, §9–§10; Krew i Dusze v3 2.7; Maszyny v3 §6, dec. (28.10); Lata v3 5.5–5.6; Perki §4; Koncept v2 §6 (nieaktualne fragmenty oznaczone).
-**Liczby robocze** – `data/helpers/*.tres` (pola = ścieżki), `data/balance.json → helpers`, `counter.hire_*`; staty `helper_slots_start`, `helper_speed_mult`, `recruit_cost_mult`. **Rozjazdy z kamieniem M6 (obowiązuje kamień / D91):** licznik najmu **wspólny** obu klas (§2.1 mówił „per klasa”), utrzymanie Spowiednika **3 s / 30 s** (§2.3 mówił 5 s), ±**10** pkt (D16, D91), Kat +15% Krwi także w Próbie (kamień §5; §2.7 mówił „brak”), `UNPAID` zdejmowany przy następnym udanym pobraniu (kamień §7 p. 6).
+**Liczby robocze** – `data/helpers/*.tres` (pola = ścieżki), `data/balance.json → helpers`, `counter.hire_*`; staty `helper_slots_start`, `helper_machine_speed_mult` (D224), `helper_speed_mult` (techniczny), `recruit_cost_mult`. **Rozjazdy z kamieniem M6 (obowiązuje kamień / D91):** licznik najmu **wspólny** obu klas (§2.1 mówił „per klasa”), utrzymanie Spowiednika **3 s / 30 s** (§2.3 mówił 5 s), ±**10** pkt (D16, D91), Kat +15% Krwi także w Próbie (kamień §5; §2.7 mówił „brak”), `UNPAID` zdejmowany przy następnym udanym pobraniu (kamień §7 p. 6).
 
 ---
 
@@ -41,32 +41,33 @@ Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Recruit −20%; C
 
 | Pomocnik | Maszyny | Pasujące Ciężary | Premia | Utrzymanie |
 | --- | --- | --- | --- | --- |
-| **Kat** | Wyrok, Próba | **Ciężki, Średni, Zatwardziały** (ROBOCZE: Zatwardziały to „tylko Krew” – pasuje do Wyroku; źródło mówi „Ciężcy i Średni”, dopisujemy Zatwardziałego do Wyroku/Próby jako oczywiste; Skruszony nigdy) | +15% Krwi w swojej Maszynie (Wyrok); w Próbie: +10 pkt śmierci (D16), +10 pkt na Trofeum | **5 Krwi co 30 s** |
-| **Spowiednik** | Pokuta, Próba | **Lekki, Średni, Skruszony** (ROBOCZE jw. – Skruszony do Pokuty/Próby; Zatwardziały nigdy) | +10 pkt przeżycia w Próbie (D16) | **piasek: 5 s co 30 s** (ROBOCZE – źródło: „Piasek” bez liczby) |
+| **Kat** | Wyrok, Próba | **każdy zwykły** (D205 – filtr Ciężaru usunięty; dawniej Ciężki, Średni, Zatwardziały); ofiara tylko-Dusze (Skruszony) nie do Wyroku – waluta | +15% Krwi w swojej Maszynie (Wyrok); w Próbie: +10 pkt śmierci (D16), +10 pkt na Trofeum | **5 Krwi co 30 s** |
+| **Spowiednik** | Pokuta, Próba | **każdy zwykły** (D205; dawniej Lekki, Średni, Skruszony); ofiara tylko-Krew (Zatwardziały) nie do Pokuty – waluta | +10 pkt przeżycia w Próbie (D16) | **piasek: 5 s co 30 s** (ROBOCZE – źródło: „Piasek” bez liczby) |
 
 - Pomocnik **nigdy** nie bierze: Niewinnego, Szczególnych, ofiar z karty? (ROBOCZE: ofiary z karty `CALL THE WICKED` są zwykłymi Ciężkimi → Kat bierze; `CALL THE INNOCENT` → nie).
 - Pomocnik bierze ofiary jednej waluty tylko do właściwej rodziny (Zatwardziały → Wyrok/Próba przez Kata; Skruszony → Pokuta/Próba przez Spowiednika). W Próbie Zatwardziały = hazard na wszystko albo nic – Kat **bierze** (ROBOCZE; do balansu).
 
-### 2.4 Algorytm wyboru ofiary
+### 2.4 Algorytm wyboru ofiary (D205 – Z03, 14.11.2026)
+
+Pomocnik **stoi przy swojej Maszynie**. Gdy Maszyna skończy pracę i wróci do `idle` (po `machine_cooldown_s` – przerwa Maszyny, ta sama dla gracza), pomocnik **w tym samym ticku** bierze **dowolną zwykłą** ofiarę i Maszyna rusza ponownie – bez przestoju. **Nie wybiera najlepiej pasującej** (dawny sort: grzech → wycena → najstarsza – usunięty).
 
 ```
-every tick (co 0,5 s czasu gry), dla każdego pomocnika h przy Maszynie m:
-  if m.state != idle (lub Seria niepełna i series_wait trwa): continue
-  if h.upkeep_unpaid: status = WAITING_UPKEEP; continue
+co tick (po SurvivorSystem), dla każdego pomocnika h przy Maszynie m:
+  if m nie przyjmuje (nie idle i nie Seria z wolnym miejscem): idle; continue
+  if h.unpaid: WAITING (unpaid); continue
   candidates = ofiary przy pierścieniach, które:
       - nie są rzadkie (is_rare == false)
-      - weight_class ∈ h.allowed_weights
-      - nie są zarezerwowane przez gracza (selected_victim) ani innego pomocnika
-      - dla ofiary jednej waluty: rodzina m pasuje
-  if candidates.empty(): status = WAITING; continue
-  sort by:
-      1. sin == m.sin (dopasowany grzech) – najpierw
-      2. oczekiwany łup w m malejąco (LootCalc.expected(victim, m))
-      3. arrived_t rosnąco (najstarsza)
-  pick = candidates[0]; reserve(pick, h)
-  walk ok. 2 s (Steady Hand: 1,8 s) → place_victim(pick, m)   # ta sama funkcja co gracz
-  if gracz w międzyczasie zabrał pick: cancel, szukaj ponownie
+      - nie są zarezerwowane przez innego pomocnika w drodze (tylko przy fetch_s > 0)
+      - waluta pasuje do rodziny m (Wyrok bez only: souls, Pokuta bez only: blood – inaczej dałaby nic)
+  if candidates.empty(): WAITING (no_match); continue
+  pick = najstarsza (arrived_tick ↑), remis – niższy pierścień    # nie „najlepsza”
+  fetch = helpers.fetch_s / helper_speed_mult                       # 0 (D224)
+  fetch == 0 → place_victim(pick, m) w tym ticku (helper_fetching {fetch_s: 0} + victim_placed {by: helper})
+  fetch > 0  → FETCHING; po drodze place_victim (gracz ma pierwszeństwo – ofiara zostaje przy pierścieniu)
 ```
+
+- **Q50 → D224 (decyzja autora 14.11.2026):** `helpers.fetch_s` = **0** – pomocnik stoi przy Maszynie, droga ofiary do Maszyny jest tylko animacją (`machines.place_walk_s`, jak u gracza). **Szybkość pomocnika = szybsza Maszyna:** stat `helper_machine_speed_mult` (Maszyna z aktywnym pomocnikiem – przypisanym, nie UNPAID – pracuje × mult; `MachineSystem.speed(m)` = boosty × mult, w `work_acc` jak Szał; `machines[].speed`). Steady Hand, węzły HELPER SPEED (`drive_hs_0…6`, `hook_rg_1`) – Projektant przepina na ten stat. `helper_speed_mult` zostaje tylko jako dźwignia techniczna (`fetch_s` > 0 z `--override`); `helper_speed_mult_<klasa>` usunięte (Kajdany Głuchy Kat / Ślepy Spowiednik działają od P-059 A przez utrzymanie ×2).
+- Filtr waluty zostaje (KOLEJKA Q-255: „rodzina/waluta Maszyny zostają”) – Kat przy Wyroku nie kładzie Skruszonego (`+0 ⊘`).
 
 - Dla Serii: pomocnik zbiera do pełna, po `series_wait_s` 3 s startuje z tym, co ma.
 - Ślepy Spowiednik / Głuchy Kat (Kajdany `automation`): „pracuje 30% wolniej” → czas przyprowadzenia ×1,3 i tick co 0,65 s.
@@ -109,8 +110,8 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 1. **Utrzymanie:** licznik od pojawienia się, co `HelperDef.upkeep_every_s` (`helpers.upkeep_every_s` 30): Kat `Run.spend(blood, helpers.executioner_upkeep_blood)` – brak Krwi → `unpaid = true` (do następnego **udanego** pobrania); Spowiednik `Hourglass.remove_sand(helpers.confessor_upkeep_sand_s, &"upkeep")` zawsze (może dobić). Pobierane także bez Maszyny (`unassigned`). Zdarzenie `helper_upkeep {paid, unpaid}`.
 2. **Bez Maszyny** → `unassigned`. **Maszyna zniknęła** → `helper_unassigned {reason: dismantled}`.
 3. **`unpaid` przy `helpers.unpaid_blocks_work`** → `waiting (unpaid)`, droga przerwana, **premie nie działają** (`ResolveSystem` używa `HelperSystem.active_at`).
-4. **`fetching`:** licznik `fetch_s / helper_speed_mult` (Steady Hand ×1.1 → 1,8 s); koniec: ofiara nadal przy pierścieniu i Maszyna przyjmuje (`idle` albo `occupied` z wolnym miejscem Serii) → `MachineSystem.place_from_ring(m, victim, &"helper", id)` – **ta sama funkcja co gracz** (`victim_placed {by: helper, helper}`), `profile.add(&"automation")`; inaczej `helper_fetch_failed {reason: taken|machine_busy}` → `idle` (szuka od nowa w następnym ticku).
-5. **Maszyna przyjmuje** → `pick_victim`: przy pierścieniach, `not is_rare`, `weight ∈ HelperDef.weights`, nie zarezerwowana przez innego pomocnika w drodze, waluta zgodna (Wyrok bez `only: souls`, Pokuta bez `only: blood`); sort: dopasowany grzech ↓, wycena w walucie Maszyny ↓ (Wyrok Krew, Pokuta Dusze, Próba suma), `arrived_tick` ↑. Brak → `waiting (no_match)`. Jest → `fetching`, `helper_fetching` – **ofiara zostaje przy pierścieniu** (gracz może ją zabrać – pierwszeństwo gracza).
+4. **`fetching`** (tylko przy `helpers.fetch_s` > 0 – `--override`; baza 0, D224): licznik `fetch_s / helper_speed_mult` (przy 2 s: Steady Hand ×1.1 → 1,8 s); koniec: ofiara nadal przy pierścieniu i Maszyna przyjmuje (`idle` albo `occupied` z wolnym miejscem Serii) → `MachineSystem.place_from_ring(m, victim, &"helper", id)` – **ta sama funkcja co gracz** (`victim_placed {by: helper, helper}`), `profile.add(&"automation")`; inaczej `helper_fetch_failed {reason: taken|machine_busy}` → `idle` (szuka od nowa w następnym ticku).
+5. **Maszyna przyjmuje** → `pick_victim` (D205): przy pierścieniach, `not is_rare`, nie zarezerwowana przez innego pomocnika w drodze, waluta zgodna (Wyrok bez `only: souls`, Pokuta bez `only: blood`); **bez** filtra Ciężaru (`HelperDef.weights` usunięte), grzechu i wyceny – najstarsza (`arrived_tick` ↑), remis: niższy pierścień. Brak → `waiting (no_match)`. Jest → `helper_fetching {fetch_s}`; `fetch_ticks == 0` → od razu krok 4 bez stanu `fetching` (`victim_placed` w tym samym ticku, Maszyna `active`); inaczej `fetching` – **ofiara zostaje przy pierścieniu** (pierwszeństwo gracza).
 6. **Maszyna pracuje** → `idle`.
 7. **Premie** (`ResolveSystem`, tylko `active_at`): Próba `trial_chance += sign × helpers.trial_points` (Spowiednik +, Kat −; ta sama liczba w `preview`/popupie – F9); Kat `+(executioner_blood_mult − 1)` do sumy premii Krwi w swojej Maszynie (Wyrok i Próba, także ofiary gracza – ROBOCZE); Kat w Próbie `+executioner_trophy_pts` pkt Trofeum. Pomocnik nie decyduje o Ocalonym (P7).
 8. **Rekrutacja:** `survivor_recruit` / `choir_recruit` – koszt `helpers.recruit_cost_s × recruit_cost_mult` (min 0 → FREE, D89; Kapłan w Chórze = `recruit_cost_mult ×0`), wymaga `can_add()` (`list.size() < helper_slots_start`). **Najem:** `buy_counter hire_executioner|hire_confessor` → efekt `hire_helper`; cena `counter.hire_cost × counter.hire_growth^n`, `n` = suma najmów obu klas (`uses_group: hire`, `helpers.hire_counter_shared`); bez miejsca – `helpers_full`.
@@ -123,7 +124,7 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 | --- | --- | --- |
 | `unassigned` | bez Maszyny | – |
 | `idle` | Maszyna pracuje / po położeniu | – |
-| `fetching` | droga do pierścienia i z powrotem (`fetch_s`) | animacja `walk` |
+| `fetching` | droga do pierścienia i z powrotem (tylko `fetch_s` > 0; przy 0 stan nie występuje – D205) | animacja `walk` |
 | `waiting` + `no_match` | brak pasującej ofiary | `WAITING` |
 | `waiting` + `unpaid` | Kat bez Krwi przy pobraniu | `UNPAID` |
 
@@ -135,8 +136,8 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 - **Pomocnik przy Próbie a Dwie Strony Monety:** szansa dokładnie 50% – premia ±10 nie działa na 3 Próby; Trofeum +10 pkt Kata działa.
 - **Pomocnik a Krwawy Weksel (Pokuta stoi):** Spowiednik przy Pokucie `WAITING`.
 - **Zacięcie / Zardzewiałe Tryby:** pomocnik czeka.
-- **Kat przy Kołowrocie (Seria 3, 4 Gniazda):** zbiera 3 Ciężkich/Średnich; przy Tłumie 4 nadąża (fala 4 co 7 s).
-- **Dwa pomocnicy, jedna pasująca ofiara:** bierze ten, którego Maszyna dłużej czeka (`idle_since_s`), potem indeks.
+- **Kat przy Kołowrocie (Seria 3, 4 Gniazda):** zbiera 3 dowolne zwykłe (po jednej na tick); przy Tłumie 4 nadąża (fala 4 co 7 s).
+- **Dwa pomocnicy, jedna pasująca ofiara:** bierze pierwszy na liście pomocników (kolejność dodania); drugi `WAITING` do następnej fali (D205: bez wyboru najlepszej).
 - **Pomocnik a karta Shuffle:** rezerwacje kasowane.
 - **Rekrutacja Ocalonego z karty, gdy brak Maszyny pasującej rodziny:** pomocnik `UNASSIGNED` (można zrekrutować „na zapas”).
 - **One Stays a Dłoń z poprzedniego życia:** Dłoń nie przechodzi; perk daje pomocnika zawsze (jeśli miejsca = 0 z innego powodu – niemożliwe na starcie).
@@ -152,7 +153,7 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 
 - **Posadzka:** pomocnik 32×48 ×2 = 64×96 obok swojej Maszyny; Kat w kapturze `blood`, Spowiednik w kapturze z aureolą `grace`. Nad głową: `WAITING` (bez pasującej), `WAITING · NO BLOOD` (utrzymanie), `REFUSING` (Bunt); animacja chodzenia z ofiarą (ok. 2 s).
 - **Prawy panel:** `HELPERS 1/2` w siatce zasobów; zakładka **`HELPERS`**: lista pomocników (`HelperCard`: portret, klasa, Maszyna, status, utrzymanie `−5 BLOOD / 30s`, przyciski `MOVE`, `DISMISS`), pod spodem `HIRE EXECUTIONER · 100 BLOOD` / `HIRE CONFESSOR · 100 SOULS` (skrót do Lady – otwiera Ladę z pauzą) i `+1 SLOT · SCAR TREE PERK` (zablokowane).
-- **Karta Ocalonego → `RECRUIT`:** drugi krok: dwa duże przyciski `EXECUTIONER` (ikona topora) / `CONFESSOR` (ikona różańca) z opisem w 1 linii (`Takes heavy sinners · +15% blood`), potem tryb wyboru Maszyny (jasna ramka).
+- **Karta Ocalonego → `RECRUIT`:** drugi krok: dwa duże przyciski `EXECUTIONER` (ikona topora) / `CONFESSOR` (ikona różańca) z opisem w 1 linii (np. `+15% blood` – bez Ciężarów i grzechu, D205/D218; tekst `HELPER_*_DESC` – sprawdzić), potem tryb wyboru Maszyny (jasna ramka).
 - **Klik pomocnika:** dymek: klasa, Maszyna, ostatnia ofiara, premie, `MOVE`, `DISMISS`.
 - **Lada Demona:** `EXECUTIONER FOR HIRE · 100 BLOOD` (następny `150`), `CONFESSOR FOR HIRE · 100 SOULS`.
 - Krew ograniczona: Kat bez plam na fartuchu (`_reduced`).
@@ -164,10 +165,10 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 | Element | Nazwa | Opis |
 | --- | --- | --- |
 | System | `HelperSystem` (`scripts/systems/helper_system.gd`, `Run.helpers`) | tick po `SurvivorSystem`; `slots()`, `can_add()`, `recruit_cost_s()`, `can_recruit()`, `recruit()`, `hire()`, `start_life()`, `can_assign()`, `assign()`, `unassign()`, `dismiss()`, `for_machine()`, `active_at()`, `pick_victim()`, `settle()` |
-| Klasa | `HelperDef` (`scripts/resources/helper_def.gd`; `data/helpers/executioner.tres`, `confessor.tres`) | `id`, `name_key`, `desc_key`, `families`, `weights`, `trial_points` (ścieżka) + `trial_points_sign` (±1), `loot_mult_blood`, `trophy_pts`, `upkeep_currency` (blood/sand), `upkeep_amount`, `upkeep_every_s`, `hire_item`, `fetch_s`, `icon_id`, `art_id`; `_validate()` (rodziny, Ciężary nie rzadkie, ścieżki, pozycja Lady) |
+| Klasa | `HelperDef` (`scripts/resources/helper_def.gd`; `data/helpers/executioner.tres`, `confessor.tres`) | `id`, `name_key`, `desc_key`, `families`, `trial_points` (ścieżka) (Z03: pole `weights` usunięte) + `trial_points_sign` (±1), `loot_mult_blood`, `trophy_pts`, `upkeep_currency` (blood/sand), `upkeep_amount`, `upkeep_every_s`, `hire_item`, `fetch_s`, `icon_id`, `art_id`; `_validate()` (rodziny, Ciężary nie rzadkie, ścieżki, pozycja Lady) |
 | Wspólna ścieżka | `MachineSystem.place_from_ring(m, victim, by, helper)` | gracz (`GameAPI.place_victim`) i pomocnik |
 | `balance.json` | `helpers.{slots_start, recruit_cost_s, fetch_s, upkeep_every_s, executioner_upkeep_blood, confessor_upkeep_sand_s, trial_points, executioner_blood_mult, executioner_trophy_pts, unpaid_blocks_work, hire_counter_shared, auto_assign_single, flock_class_by_family}`; `counter.hire_cost`, `counter.hire_growth` | ROBOCZE |
-| Staty | `helper_slots_start` (2, baza `helpers.slots_start`; brief „helper_slots”), `helper_speed_mult`, `recruit_cost_mult`, flaga `helper_carryover` | `stats.json` |
+| Staty | `helper_slots_start` (2, baza `helpers.slots_start`; brief „helper_slots”), `helper_machine_speed_mult` (D224 – tempo Maszyny z pomocnikiem), `helper_speed_mult` (techniczny), `recruit_cost_mult`, flaga `helper_carryover` | `stats.json` |
 | Efekty | `hire_helper`, `start_with_helper` – `implemented` (M6) | `effects_catalog.json` |
 | Meta | `carried_helper` (schemat 4) | One Stays |
 | Akcje | `helper_assign {helper, machine}`, `helper_unassign {helper}`, `helper_dismiss {helper}`, `buy_counter {item: hire_*}`, `survivor_recruit`, `choir_recruit`, `carry_helper {class}` (między życiami), `choose_perk_option {perk: pact_of_the_flock, option: klasa}` | `API.md` §2.1 |
@@ -237,7 +238,8 @@ Tick po `SurvivorSystem`; czas w tickach `Run.life_time_ticks` (stoi w pauzie). 
 
 ## 10. Testy (M6)
 
-- [x] miejsca 2 / Third Hand 3 / Dłoń −1 (nikt nie znika), koszt 0:15 × mult (Quick Recruit 0:12, Kapłan FREE), brak piasku, najem 100 → 150 → 225 (wspólny), `helpers_full`, auto-assign, tylko pasująca rodzina, jedna Maszyna = jeden pomocnik, parametr `machine`, utrzymanie Kata 5 / 30 s, UNPAID stoi i bez premii, utrzymanie Spowiednika piaskiem, dismiss, unassign, Steady Hand 1,8 s, One Stays, Pact of the Flock (klasa wg Maszyny startowej i z wyboru), `not_available` (`tests/unit/test_helper_system.gd`)
-- [x] tylko pasujące Ciężary (Kat + Zatwardziały, bez Skruszonego), nigdy rzadcy, grzech → wycena → najstarsza, WAITING, ta sama ścieżka (`by: helper`), pierwszeństwo gracza w trakcie drogi, rezerwacja przy dwóch pomocnikach, Kat +15% Krwi (`test_helper_pick.gd`)
+- [x] miejsca 2 / Third Hand 3 / Dłoń −1 (nikt nie znika), koszt 0:15 × mult (Quick Recruit 0:12, Kapłan FREE), brak piasku, najem 100 → 150 → 225 (wspólny), `helpers_full`, auto-assign, tylko pasująca rodzina, jedna Maszyna = jeden pomocnik, parametr `machine`, utrzymanie Kata 5 / 30 s, UNPAID stoi i bez premii, utrzymanie Spowiednika piaskiem, dismiss, unassign, Steady Hand 1,8 s (przy `fetch_s` 2 z `--override`; przy 0 – od razu), One Stays, Pact of the Flock (klasa wg Maszyny startowej i z wyboru), `not_available` (`tests/unit/test_helper_system.gd`)
+- [x] **Z03 (D205):** dowolny zwykły Ciężar (Kat bierze Lekkiego), bez wyboru najlepszej (najstarsza, remis – niższy pierścień), waluta zgodna z rodziną (Kat nie bierze Skruszonego do Wyroku), nigdy rzadcy, WAITING, `fetch_s` 0 → położenie w tym samym ticku, kolejna ofiara zaraz po końcu cyklu, `fetch_s` 2 (`--override`) → droga, pierwszeństwo gracza, rezerwacja; dwaj pomocnicy z `fetch_s` 0 biorą różne ofiary; Kat +15% Krwi; **10 min gry: Maszyna z pomocnikiem nie stoi `idle`, gdy przy pierścieniu jest zwykła ofiara w jej walucie (0 ticków)** (`test_helper_pick.gd`)
+- [x] **D224:** `helper_machine_speed_mult` ×1,5 – cykl Maszyny z pomocnikiem ×1/1,5, bez pomocnika i przy UNPAID bez premii, `machines[].speed` (`test_helper_system.gd::test_helper_machine_speed_mult`)
 - [x] 10 000 Prób p = 50: Spowiednik ≈ 50 + `trial_points` (60%), Kat ≈ 40%, A/B 15 → 65% (`tests/stats/test_helper_trial_points.gd`)
 - [x] headless: dwaj pomocnicy kładą > 50% ofiar; ten sam seed → identyczny JSONL (`tests/sim/test_m6_life.gd`)

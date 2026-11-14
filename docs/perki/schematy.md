@@ -13,15 +13,15 @@ Właściciel: Projektant perków. Kanon: `docs/DECYZJE.md` (S1–S7, D4, D5b, D1
 | id | EN / PL | rodzina · tier · Gn. | opis (EN, z `{…}`) | reguła |
 | --- | --- | --- | --- | --- |
 | `sand_cage` | SAND CAGE / KLATKA Z PIASKIEM | Wyrok · I · 1 | always death, Blood `{loot}` | – |
-| `iron_maiden` | IRON MAIDEN / ŻELAZNA PANNA | Wyrok · II · 1 | always death, Blood `{loot}`; Pride +`{sin}`% loot | – |
+| `iron_maiden` | IRON MAIDEN / ŻELAZNA PANNA | Wyrok · II · 1 | always death, Blood `{loot}`, +`{bonus}`% loot (D218: stała premia `loot_bonus_pct` +7% zamiast Pride +`{sin}`% – Mechanik) | – |
 | `acid_vat` | ACID VAT / KWASOWA KADŹ | Wyrok · II · 2 | `{n}` at once, waits `{wait}`, Blood `{loot}` each | – |
 | `great_wheel` | GREAT WHEEL / WIELKI KOŁOWRÓT | Wyrok · III · 4 | breaks `{n}` on one turn, Blood `{loot}` | each next kill in a turn another +`{step}`% Blood (2. +20%, 3. +40%) |
 | `glass_walk` | GLASS PATH / SZKLANA ŚCIEŻKA | Pokuta · I · 1 | always live, Souls `{loot}` | – |
-| `needle_chair` | NEEDLE CHAIR / KRZESŁO IGIEŁ | Pokuta · II · 1 | always live, Souls `{loot}`; Lust +`{sin}`% loot | – |
+| `needle_chair` | NEEDLE CHAIR / KRZESŁO IGIEŁ | Pokuta · II · 1 | always live, Souls `{loot}`, +`{bonus}`% loot (D218: zamiast Lust +`{sin}`% – Mechanik) | – |
 | `cage_of_shame` | CAGE OF SHAME / KLATKA WSTYDU | Pokuta · II · 2 | `{n}` at once, Souls `{loot}` | after each turn sand `{slow}`% slower for `{s}` |
 | `breath_chamber` | BREATH CHAMBER / KOMORA ODDECHU | Pokuta · III · 4 | `{n}` at once, Souls `{loot}` | each spared `{pts}`% to stay as a Survivor |
 | `key_chest` | KEY CHEST / SKRZYNIA KLUCZY | Próba · I · 1 | `{p}`% live (Souls `{mult}`), rest die (Blood `{mult}`) | – |
-| `clock_collar` | CLOCK COLLAR / OBROŻA Z ZEGAREM | Próba · II · 1 | `{p}`% live; Sloth +`{pts}` to live | – |
+| `clock_collar` | CLOCK COLLAR / OBROŻA Z ZEGAREM | Próba · II · 1 | `{p}`% live (D218: 43% zamiast 40% + Sloth +`{pts}` – Mechanik) | – |
 | `blood_jar` | BLOOD JAR / SŁÓJ KRWI | Próba · II · 2 | `{n}` at once, `{p}`% live | `{back}`% bites back: death for Blood, −`{s}` sand (próg 0:05, D83) |
 | `coil_of_fate` | COIL OF FATE / CEWKA LOSU | Próba · III · 4 | takes `{n}`, Souls/Blood `{mult}` | first dies, second lives, third `{p}`% (przy dwóch losuje drugi) |
 

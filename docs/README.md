@@ -19,11 +19,14 @@
 docs/
 ├── README.md                  ← ten plik: zasady, mapa, jak zacząć
 ├── STAN.md                    ← stan kamieni M0–M14, zrobione, odzysk ze starego kodu (Kustosz)
+├── STAN_ARCHIWUM.md           ← zakończone wpisy „W toku” wycięte ze STAN.md (D236; tylko do wglądu)
 ├── KOLEJKA.md                 ← prośby między agentami (Kustosz)
+├── KOLEJKA_ARCHIWUM.md        ← zamknięte prośby wycięte z KOLEJKA.md (D236; tylko do wglądu)
 ├── SETUP.md                   ← narzędzia i pierwsze uruchomienie
 ├── PYTANIA_DO_AUTORA.md       ← wszystkie otwarte decyzje w jednym miejscu, do przejścia po kolei
 ├── POZA_MVP.md                ← rzeczy świadomie odłożone (nie odrzucone); nie implementujemy ich bez decyzji autora
 ├── DECYZJE.md                 ← KANON + dziennik + Propozycje (jeden plik; §2.17 = pivot 31.10): wszystkie decyzje, rozstrzygnięcia sprzeczności, otwarte pytania, odrzucone
+├── DECYZJE_HISTORIA.md        ← dziennik zmian i rozstrzygnięte propozycje wycięte z DECYZJE.md (D236; tylko do wglądu)
 ├── KONCEPT.md                 ← cała gra w 15 minut (aktualny Koncept po wszystkich decyzjach)
 ├── balans.md                  ← Krew / Dusze / 50/50, wszystkie liczby i ceny w tabelach, szanse, alarmy Analityka
 ├── SLOWNIK.md                 ← PL ↔ EN ↔ id w kodzie, klasy Resource, pola, sygnały EventBus, akcje GameAPI, nazwy zakazane

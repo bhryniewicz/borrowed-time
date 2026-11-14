@@ -7,7 +7,7 @@ Zasady: `../mechaniki/06_ocaleni_chor_alembik.md`, `../mechaniki/07_pomocnicy.md
 | id | EN / PL | Poz. | Blizny | Efekt | Czytelnik (M6) |
 | --- | --- | --- | --- | --- | --- |
 | `quick_recruit` | QUICK RECRUIT / SZYBKA REKRUTACJA | I | 10 (było 5 – P-080) | `recruit_cost_mult ×0.8` (0:15 → 0:12) | `HelperSystem.recruit_cost_s()` |
-| `steady_hand` | STEADY HAND / PEWNA RĘKA | II | 14 (było 9 – P-080) | `helper_speed_mult ×1.1` (przyprowadzenie 2 s → ok. 1,8 s) | `HelperSystem` (fetch) |
+| `steady_hand` | STEADY HAND / PEWNA RĘKA | II | 14 (było 9 – P-080) | `helper_machine_speed_mult ×1.1` – Maszyna z pomocnikiem pracuje 10% szybciej (D224; było `helper_speed_mult`, przyprowadzenie 2 s → 1,8 s) `# ROBOCZE` | `MachineSystem.speed` |
 | `one_stays` | ONE STAYS / JEDEN ZOSTAJE | III ★ | 16 (P-037 A, było 38) | `flag helper_carryover` → `Meta.carried_helper` | `HelperSystem.start_life`, `carry_helper` |
 | `third_hand` | THIRD HAND / TRZECIA RĘKA | IV | 26 | `helper_slots_start +1` (2 → 3) | `HelperSystem.slots()` |
 | `pact_of_the_flock` | PACT OF THE FLOCK / PAKT TRZODY | Pakt | 60 | start z 1 pomocnikiem (`choice` → `choose_perk_option` `executioner`/`confessor`), `survivor_chance_mult ×1.5`; cena: `envelope_price_blood_mult ×1.25` (czytelnik M8), `rings_start −1` | `HelperSystem.start_life`, `ResolveSystem`, Zsyp |

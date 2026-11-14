@@ -1,6 +1,6 @@
 # 11 · Lata, Kajdany i finał
 
-**Stan na:** 07.11.2026 · **Kanon:** `../DECYZJE.md` D120–D149 (§2.28), F7, L1–L6, O6, Z4, Z7, K3, W3, C1, C2, C5, B4, D6, D9, D11, D13, D13b, D24, D25, D31, D54, D69, D105, Q-166 (D83 – 14 rozstrzygnięć briefu M9)
+**Stan na:** 14.11.2026 (D227 – Lata z Daniny zamiast z czasu) / 07.11.2026 · **Kanon:** `../DECYZJE.md` D120–D149 (§2.28), F7, L1–L6, O6, Z4, Z7, K3, W3, C1, C2, C5, B4, D6, D9, D11, D13, D13b, D24, D25, D31, D54, D69, D105, Q-166 (D83 – 14 rozstrzygnięć briefu M9)
 **Źródła:** Lata v3 (27.10) §1–§11; Krew i Dusze v3 §5–§6; Kolejka v3 §7–§8; Koperty v2 (karty Lat, DD a Niepokój); Perki §1, §8; Piwnica v4 §2.
 **Liczby robocze** – `data/balance.json → years`, `shackles`, `profile.weights`, `counter` (Danina, Pieczęć, Zerwanie, Ostatnia Szansa), `schematics.reroll_*`, `life.scars_per_*`; `data/circles.json` (7 Kręgów); `data/shackles/*.tres` (`ShackleDef`, 12 + 6); `data/stats.json`.
 **Kamień:** M9 (zaimplementowane: M9 · status: zaimplementowana – logika; ekrany: Grafik)
@@ -9,7 +9,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzyskuje się od zera. **Próg** (Krąg I: **100**) dojść trzeba **dwa razy w jednym życiu**: za pierwszym razem następuje **Scena Demona** (−10% lat, **Ostatnie Kajdany** bez wyboru, gra leci dalej), za drugim – **koniec gry** i odblokowanie kolejnego Kręgu. Lata płyną z czasu (1/1,5/2 na minutę), z **Naznaczonych**, z Daniny, Krwawej Godziny, kart, Klepsydry Naznaczonego i klucza; żadne źródło poza czasem nie daje naraz więcej niż ok. 10% Progu. Lata są też walutą: Ostatnia Szansa (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3+). W drodze demon się niepokoi: przy 25/50/75/90% Progu zakłada **Kajdany** – 1/1/2/2 debuffy, każdy wybierany 1 z 3 kart dobranych do **profilu runu** (tagi `kill/spare/gamble/automation/time/economy`). Progów się nie cofa. 7 Kręgów podnosi Próg do 250 i dokłada zasady.
+Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzyskuje się od zera. **Próg** (Krąg I: **100**) dojść trzeba **dwa razy w jednym życiu**: za pierwszym razem następuje **Scena Demona** (−10% lat, **Ostatnie Kajdany** bez wyboru, gra leci dalej), za drugim – **koniec gry** i odblokowanie kolejnego Kręgu. **D227 (14.11.2026): Lata nie płyną już z czasu** – główne źródło to **Danina** (+2 lata za spłaconą, `17_danina.md`); dalej z **Naznaczonych**, Krwawej Godziny, kart, Klepsydry Naznaczonego i klucza; żadne źródło poza czasem nie daje naraz więcej niż ok. 10% Progu. Lata są też walutą: Ostatnia Szansa (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3+). W drodze demon się niepokoi: przy 25/50/75/90% Progu zakłada **Kajdany** – 1/1/2/2 debuffy, każdy wybierany 1 z 3 kart dobranych do **profilu runu** (tagi `kill/spare/gamble/automation/time/economy`). Progów się nie cofa. 7 Kręgów podnosi Próg do 250 i dokłada zasady.
 
 ---
 
@@ -138,7 +138,7 @@ Na wyższych Kręgach liczby w tekście z danych (`{threshold}`, `{pct}`, `{cut}
 
 ### 2.13 Reguły dla kodu (M9)
 
-1. **Tick** (`YearsSystem`, po `effects`, przed `chute`; `runs_in_pause = true`): poza pauzą – lata z czasu `acc += time_rate(life_s) / 60 × TICK × stat years_time_mult`, gdy `Hourglass.years_flowing()` (D54), `acc ≥ 1` → `add_years(1, time)`; strumienie; Krwawa Godzina (`streak.level == streak.max_level` nieprzerwanie `blood_hour_hold_s` → +1, potem `blood_hour_cooldown_s`). Zawsze – `_maybe_open()` (zaległe nakładki).
+1. **Tick** (`YearsSystem`, po `effects`, przed `chute`; `runs_in_pause = true`): poza pauzą – lata z czasu `acc += time_rate(life_s) / 60 × TICK × stat years_time_mult` (**D227: `years.time_rates` = [[0, 0]] – wyłączone; mechanizm zostaje jako dźwignia; Lata z Daniny – `TributeSystem`, źródło `tribute`**), gdy `Hourglass.years_flowing()` (D54), `acc ≥ 1` → `add_years(1, time)`; strumienie; Krwawa Godzina (`streak.level == streak.max_level` nieprzerwanie `blood_hour_hold_s` → +1, potem `blood_hour_cooldown_s`). Zawsze – `_maybe_open()` (zaległe nakładki).
 2. **Każda zmiana lat** → `_check()`: dla każdego niezaliczonego etapu `i` z `years_peak ≥ stage_pcts[i] × threshold` → zaliczony, `unrest_stage = i + 1`, emit `unrest_stage`; Pieczęć uzbrojona: etap z 1 Kajdanami → zablokowany (`stage_sealed {mode: auto}`), z 2 → oba wybory etapu dostają opcję `seal_pick`; reszta → kolejka `pending` (po jednym wpisie na Kajdany). `peak ≥ threshold` i Sceny nie było → Scena należna.
 3. **Nakładki** (kolejność: wybór Kajdan → Scena → koniec gry; nie w trakcie stołu Koperty): pauza `shackles` / `demon_scene` / `game_end`, `screen_opened {id: shackle_pick | demon_scene | game_end}`; `available_actions` = tylko ich akcje.
 4. **Wybór**: `pick_shackle` nakłada efekty `ShackleDef.effects` (źródło `shackle:<id>`); kolejny wpis z kolejki od razu (bez zdejmowania pauzy). **Pieczęć przy 2 Kajdanach (D24, ROBOCZE)**: na pierwszej trójce gracz może wziąć kartę albo dać `seal_pick` (ta trójka bez Kajdan, druga normalnie); jeśli wziął z pierwszej – druga trójka **musi** być zapieczętowana (`pick_shackle` why `seal_required`).
@@ -243,7 +243,7 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 
 | Moment | Flaga | EN / PL |
 | --- | --- | --- |
-| Pierwszy rok z czasu (1:00 pierwszego życia) | `tutorial_seen.first_year` | „A year back. Ninety-nine to go. Don't do the math – it's depressing.” / „Rok z powrotem. Zostało dziewięćdziesiąt dziewięć. Nie licz – to przygnębiające.” |
+| Pierwszy rok z czasu (1:00 pierwszego życia) – **martwe od D227** (flaga `FIRST_YEARS` reaguje na pierwsze `years_changed` – dziś zwykle z Daniny) | `tutorial_seen.first_year` | „A year back. Ninety-nine to go. Don't do the math – it's depressing.” / „Rok z powrotem. Zostało dziewięćdziesiąt dziewięć. Nie licz – to przygnębiające.” |
 | Pierwsze Kajdany (25%) | `tutorial_seen.shackles` | „A quarter of the way. That makes me… uneasy. Pick your chain – all three fit.” / „Ćwierć drogi. To mnie… niepokoi. Wybierz łańcuch – każdy pasuje.” |
 | Pierwsza cena w latach widziana na Ladzie | `tutorial_seen.years_price` | „Yes, I take years. They're the only coin you can't earn back from a corpse.” / „Tak, biorę lata. To jedyna moneta, której nie odzyskasz z trupa.” |
 | Scena Demona | – (zawsze te same kwestie, nie samouczek) | 2.9 |

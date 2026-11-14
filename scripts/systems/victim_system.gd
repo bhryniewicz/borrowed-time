@@ -1,6 +1,7 @@
-# Ofiary (M2): losowanie Ciezaru, grzechu i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4).
+# Ofiary (M2): losowanie Ciezaru i wygladu (Rng strumien "victims"), wycena z postepem zycia (K4). Z09 (D206, D218):
+# grzechow nie ma; Ciezar zostaje wewnetrznie (wycena Krew/Dusze, wyglad, Tlum/Sito, karty) – UI pokazuje tylko wycene.
 # Wycena = round_currency(def × 1.25^floor(life_time_s / 300) × valuation_mult × [valuation_mult_masked dla mask/sack]).
-# Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Grzech) – F9.
+# Plakietka pokazuje dokladnie to, co wyplaci Maszyna przed premiami (Passa, Haki, Kat…) – F9.
 # M7: rzadcy (Niewinny + 5 Szczegolnych) i przesuniecie Ciezarow wg Sita – share_table() (jeden pick_weighted
 # strumienia victims, ta sama liczba losowan co w M2); Naznaczeni – osobny strumien "marked" (tylko zwykli; szansa
 # marked_base_pct + marked_pity_pp × ofiary bez Naznaczonego + stat marked_pct_add, reset po trafieniu);
@@ -22,7 +23,6 @@ class VictimInst:
 	extends RefCounted
 	var id: int = 0
 	var weight_id: StringName = &""
-	var sin_id: StringName = &""
 	## plain / mask / sack (O7)
 	var look: StringName = &"plain"
 	## Wycena biezaca (po postepie zycia i mnoznikach) – zaokraglona do wielokrotnosci 5.
@@ -48,7 +48,7 @@ class VictimInst:
 
 	func to_json() -> Dictionary:
 		return {
-			"id": id, "weight": String(weight_id), "sin": String(sin_id), "look": String(look),
+			"id": id, "weight": String(weight_id), "look": String(look),
 			"blood": blood, "souls": souls, "only": String(only), "rare": is_rare,
 			"special": String(special_id), "marked": marked, "source": String(source), "rare_kind": String(rare_kind()),
 			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
@@ -98,18 +98,12 @@ func tick(_ticks: int = 1) -> void:
 	pass
 
 
-## M8: ofiara przyzwana karta – Ciezar z karty, grzech i wyglad losowane (strumien victims), wycena × value_mult.
+## M8: ofiara przyzwana karta – Ciezar z karty, wyglad losowany (strumien victims), wycena × value_mult.
 ## Naznaczenie jak zwykla (rzadki – bez rzutu).
 func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
-	var sins := DB.all(&"sins")
-	var sin_w: Array = []
-	for s: Resource in sins:
-		sin_w.append(float(s.get(&"weight")))
-	var sin_def: Resource = Rng.pick_weighted(STREAM, sins, sin_w)
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
-	var v := make_victim(weight_id, StringName(str(sin_def.get(&"id"))) if sin_def != null else &"",
-		StringName(str(look)) if look != null else &"plain", SOURCE_CHUTE)
+	var v := make_victim(weight_id, StringName(str(look)) if look != null else &"plain", SOURCE_CHUTE)
 	v.summoned = true
 	v.value_mult = value_mult
 	revalue(v)
@@ -120,7 +114,7 @@ func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
 	return v
 
 
-## Nowa ofiara z fali: Ciezar wg weight_share, grzech wg wag, wyglad wg victims.look_weights (wszystko "victims").
+## Nowa ofiara z fali: Ciezar wg weight_share, wyglad wg victims.look_weights (oba "victims").
 func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var defs := DB.all(&"victims")
 	var table := share_table()
@@ -128,15 +122,9 @@ func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
 	for d: Resource in defs:
 		weights.append(float(table.get(StringName(str(d.get(&"id"))), 0.0)))
 	var def: Resource = Rng.pick_weighted(STREAM, defs, weights)
-	var sins := DB.all(&"sins")
-	var sin_w: Array = []
-	for s: Resource in sins:
-		sin_w.append(float(s.get(&"weight")))
-	var sin_def: Resource = Rng.pick_weighted(STREAM, sins, sin_w)
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
 	var v := make_victim(StringName(str(def.get(&"id"))) if def != null else &"",
-		StringName(str(sin_def.get(&"id"))) if sin_def != null else &"",
 		StringName(str(look)) if look != null else &"plain", source)
 	rolled_total += 1
 	if v.is_rare:
@@ -265,14 +253,11 @@ func _shift_light(pool: Dictionary) -> void:
 
 
 ## Ofiara o zadanym Ciezarze (testy, przyzwania z kart – M8). Bez losowania.
-func make_victim(
-	weight_id: StringName, sin_id: StringName, look: StringName, source: StringName = SOURCE_CHUTE
-) -> VictimInst:
+func make_victim(weight_id: StringName, look: StringName, source: StringName = SOURCE_CHUTE) -> VictimInst:
 	var v := VictimInst.new()
 	v.id = next_id
 	next_id += 1
 	v.weight_id = weight_id
-	v.sin_id = sin_id
 	v.look = look
 	v.source = source
 	v.arrived_tick = Run.life_time_ticks

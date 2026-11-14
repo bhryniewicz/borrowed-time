@@ -57,7 +57,7 @@ Tekst efektu = to, co gracz widzi (EN, liczby z danych po `TextFmt`). PL w `loca
 | `handful_of_sand` | HANDFUL OF SAND / GARŚĆ PIASKU | time | 2 | instant | Sz, Cz, DD | +0:30 sand. |  |
 | `oiled_gears` | OILED GEARS / NAOLIWIONE TRYBY | boon | 2 | instant | Sz | All Machines work 20% faster for 0:20. |  |
 | `scrap_heap` | SCRAP HEAP / KUPKA ZŁOMU | parts | 2 | instant | Sz, DD | +6 Scrap. |  |
-| `shuffle_the_line` | SHUFFLE THE LINE / PRZETASUJ KOLEJKĘ | summon | 2 | hand | Sz | The Damned at the rings go back up the Chute; a new wave falls at once. |  |
+| `shuffle_the_line` | SHUFFLE THE LINE / PRZETASUJ KOLEJKĘ | summon | 2 | hand | Sz | The Damned on the rings are dragged off; a fresh one drops onto every ring. (D220, 14.11: przetasowanie na pierścieniach; do 14.11: „…go back up the Chute; a new wave falls at once”) |  |
 | `steady_candles` | STEADY CANDLES / RÓWNE ŚWIECE | boon | 2 | instant | Sz, Cz | Penance works 25% faster for 0:20. | **NOWA** (D107): Czerwona rz. 2 (Pokuta – para do WHETSTONE) |
 | `butchers_hook` | BUTCHER'S HOOK / RZEŹNICKI HAK | boon | 3 | instant | Cz, DD | Next 5 Verdict kills: +50% Blood. |  |
 | `call_the_wicked` | CALL THE WICKED / WEZWIJ CIĘŻKIEGO | summon | 3 | hand | Cz | The next Damned from the Chute is Heavy, worth ×1.5. |  |

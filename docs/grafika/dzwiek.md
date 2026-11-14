@@ -2,6 +2,16 @@
 
 > Właściciel plików dźwięku: **Animator** (decyzja Reżysera Q-216 w ramach D83, M12). Id, szyny i triggery – **Mechanik** (`data/audio.json`, `AudioHub` w `scripts/main/audio.gd`, spec `docs/mechaniki/ustawienia_i_zapis.md` §5). Wszystkie dźwięki i głośności **ROBOCZE** (status `placeholder`).
 
+## 0. Z18 – czyste dźwięki, zegar, zamek (D211, 14.11.2026)
+
+- **Bez trzeszczenia:** generator `art/audio/gen_sfx.py` nie robi już bitcrusha ani redukcji próbkowania (`crush()` = łagodny dolnoprzepustowy 6 kHz), fale prostokątna i piłokształtna są pasmowo ograniczone (kilka harmonicznych zamiast ostrych skoków), ziarna `crackle()` mają okno Hanna (≥ 4 ms) i dolnoprzepustowy 2,5 kHz, obwiednie wchodzą ≥ 2 ms (`decay`) i każdy plik ma wejście 4 ms / wyjście 25 ms. Źródło: synteza własna (bez nagrań CC0 – Credits bez zmian).
+- **Wymienione dźwięki (wszystkie 61 SFX przegenerowane):** szczególnie przerobione – `ui_click`, `ui_back`, `ui_hover` (czyste tony zamiast prostokąta z bitcrushem), `demon_blip_low/mid/high` (trójkąt przez formant zamiast prostokąta 8-bit), `tick` (drewniany „tik” zegara), `alarm_enter` (dwa dzwony zamiast prostokąta), `alarm_loop` (łagodny puls trójkątny), `streak_up` (sinus), `machine_coil_of_fate_work`, `machine_needle_chair_work`, `machine_sand_cage_work`, `machine_glass_walk_work`, `envelope_tear` (bez losowego bramkowania próbek), `card_r7` (miękki połysk). Pozostałe – te same przepisy, ale bez ostrych fal i trzasków.
+- **Nowy `ui_lock`** (0,21 s): zatrzask z dwóch krótkich stuków i niskiego „klaku” zasuwy – gra go `PlaqueButton` przy wciśnięciu (wcześniej zastępczo `ui_click`).
+- **Mniej końca rozgrywki:** `sand_out` 1,2 s bez echa i bez szumu sypania (ton + jedno uderzenie), `demon_scene` 1,7 s (pomruk + jeden dzwon, bez akordu), `game_won` dwa dzwony zamiast czterech z echem; głośności w `audio.json` niższe (`sand_out` −6, `demon_scene` −6, `game_won` −5, `alarm_enter` −7, `alarm_loop` −14 dB).
+- **Zegar:** `tick` gra na nowej szynie **Clock** i tylko gdy piasku zostało ≤ `clock.tick_last_s` = 30 s (`data/audio.json`, ROBOCZE; `AudioHub.clock_audible()`); rytm bez zmian (`balance.audio.tick_s` 1 s, w alarmie `alarm_tick_s` 0,5 s). Suwak **CLOCK / ZEGAR** w Ustawieniach (AUDIO, `ChainSlider`) = `Settings.volume_clock` → szyna Clock.
+- Muzyka (`assets/music/`) bez zmian – nie była przegenerowana (pętle mają już łagodne filtry).
+- Test: `tests/scenes/test_audio_z18.gd` (zamek, szyna Clock, próg 30 s, suwak, brak „schodków” bitcrusha w plikach WAV).
+
 ## 1. Pliki i generator
 
 - Generator: `python3 art/audio/gen_sfx.py` (wszystko, ~1 min) · `… <id> [id…]` · `--sfx` · `--music` · `--list`. Czysty Python 3.9 (bez numpy), deterministyczny (seed = crc32 id). Poprawka dźwięku = zmiana funkcji `sfx_<id>` / `music_<id>` i ponowne uruchomienie; WAV/OGG nie edytujemy ręcznie.

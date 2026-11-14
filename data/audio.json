@@ -1,37 +1,38 @@
 {
-  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula.",
+  "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5. Mapa dźwięków dla Audio (scripts/main/audio.gd – węzeł tworzony przez main.gd, nie autoload). sounds: id → {file, bus (Master/Music/SFX/Voice), volume_db, pitch_var (±, własny RNG audio – nie strumień gry), status ok/placeholder/missing}; plik nieistniejący = cisza bez błędu. music: pętle per ekran (screen_music: id ekranu ze screen_changed → pętla; brak wpisu = muzyka bez zmian). triggers: zdarzenie EventBus → dźwięk: \"id\" | {sound, where} | {template: \"machine_{def}_work\"} | {by: pole, map: {wartość: id}, default?, where?} | [lista – grają wszystkie pasujące]. Pliki dźwięków robi Animator (Q-216, docs/grafika/dzwiek.md); id i triggery – Mechanik. Głośności ROBOCZE. loop_triggers (Q-226): id petli -> {start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia – gra, gdy warunek while spelniony i (stop_on_pause) brak pauzy, inaczej stop], while: warunek stanu (alarm = Run.is_alive i Hourglass.alarm), stop_on_pause} – kazda petla ma osobny AudioStreamPlayer poza pula. · Z18 (14.11.2026): dźwięki czyste (bez bitcrusha/8-bit, miękkie obwiednie – art/audio/gen_sfx.py), szyna Clock (tykanie, suwak „Zegar”), clock.tick_last_s – tykanie tylko w ostatnich 30 s, ui_lock – zamek tabliczki (PlaqueButton), krótsze i cichsze dźwięki końca rozgrywki.",
   "buses": [
     "Master",
     "Music",
     "SFX",
-    "Voice"
+    "Voice",
+    "Clock"
   ],
   "sounds": {
     "tick": {
       "file": "res://assets/sfx/tick.wav",
-      "bus": "SFX",
-      "volume_db": -8,
+      "bus": "Clock",
+      "volume_db": -10,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
     "alarm_enter": {
       "file": "res://assets/sfx/alarm_enter.wav",
       "bus": "SFX",
-      "volume_db": -4,
+      "volume_db": -7,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
     "alarm_loop": {
       "file": "res://assets/sfx/alarm_loop.wav",
       "bus": "SFX",
-      "volume_db": -10,
+      "volume_db": -14,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
     "sand_out": {
       "file": "res://assets/sfx/sand_out.wav",
       "bus": "SFX",
-      "volume_db": -2,
+      "volume_db": -6,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
@@ -360,14 +361,14 @@
     "demon_scene": {
       "file": "res://assets/sfx/demon_scene.wav",
       "bus": "SFX",
-      "volume_db": -2,
+      "volume_db": -6,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
     "game_won": {
       "file": "res://assets/sfx/game_won.wav",
       "bus": "SFX",
-      "volume_db": -1,
+      "volume_db": -5,
       "pitch_var": 0.05,
       "status": "placeholder"
     },
@@ -425,6 +426,13 @@
       "bus": "Voice",
       "volume_db": -8,
       "pitch_var": 0.0,
+      "status": "placeholder"
+    },
+    "ui_lock": {
+      "file": "res://assets/sfx/ui_lock.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.03,
       "status": "placeholder"
     }
   },
@@ -579,6 +587,7 @@
     "ui_click",
     "ui_hover",
     "ui_back",
+    "ui_lock",
     "demon_blip_low",
     "demon_blip_mid",
     "demon_blip_high",
@@ -606,5 +615,9 @@
       "stop_on_pause": true,
       "note": "Q-226 · D83 · petla alarmu: osobny odtwarzacz poza pula; stoi w pauzie (jak tykanie), wraca po pauzie, gdy alarm trwa"
     }
+  },
+  "clock": {
+    "_note": "Z18 (D211): tykanie zegara tylko w ostatnich tick_last_s sekundach piasku (Hourglass.sand_s() ≤ próg; poza tym cisza), szyna Clock = suwak „Zegar” w Ustawieniach (Settings.volume_clock). Rytm: audio.tick_s / alarm_tick_s w balance.json. ROBOCZE",
+    "tick_last_s": 30
   }
 }

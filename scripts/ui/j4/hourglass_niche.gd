@@ -34,6 +34,8 @@ func _init() -> void:
 	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer.position = BOX.position
 	_timer.size = BOX.size
+	# Z22: tabliczka czasu = waluta Piasek – podpowiedź z samą nazwą (nisza obok trzyma podpowiedź z tempem itd.)
+	_timer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_timer)
 
 
@@ -62,6 +64,7 @@ func refresh() -> void:
 	var col := Pal.ALARM if st == &"alarm" else (Pal.FLESH_DARK if st == &"paused" else Pal.BONE)
 	_timer.add_theme_color_override(&"font_color", col)
 	tooltip_text = _tip()
+	_timer.tooltip_text = tr("HUD_SAND")
 
 
 ## Podpowiedź: tempo i życie, limit piasku z zabójstw, Lata, pauza, aktywne efekty (snapshot `run`).

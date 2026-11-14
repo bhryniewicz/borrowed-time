@@ -69,6 +69,7 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply())
 	_set_say("PACT_SAY_NONE" if _pacts.is_empty() else "")
 	_apply()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 ## Widoki kart z danych (scar_tree.nodes = buy_perk.preview): nazwa, gałęzie wymagań, efekt i cena z liczbami.

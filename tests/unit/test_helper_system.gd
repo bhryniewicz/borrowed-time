@@ -34,7 +34,7 @@ func _sand_cage() -> MachineSystem.MachineInst:
 
 
 func _recruit(cls: String) -> HelperSystem.HelperInst:
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	GameAPI.decide({"id": "survivor_recruit", "params": {"survivor": s.id, "class": cls}})
 	return Run.helpers.list.back()
 
@@ -120,7 +120,7 @@ func test_one_helper_per_machine() -> void:
 
 func test_recruit_with_machine_param() -> void:
 	var cage := _sand_cage()
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	GameAPI.decide({"id": "survivor_recruit", "params": {"survivor": s.id, "class": "executioner", "machine": cage.id}})
 	assert_eq(Run.helpers.list[0].machine, cage.id, "wskazana Maszyna")
 
@@ -171,7 +171,9 @@ func test_unpaid_blocks() -> void:
 
 
 func test_confessor_upkeep_sand() -> void:
-	_recruit("confessor")
+	var h := _recruit("confessor")
+	if h.machine >= 0:
+		Run.helpers.unassign(h, &"player")  # bez pracy (zabojstwa w Probie dodaja piasek) – sam pomiar utrzymania
 	var sand := Run.sand_ticks
 	var every := DB.balance.s_to_ticks(float(_b("helpers.upkeep_every_s")))
 	GameAPI.advance(every)
@@ -196,14 +198,14 @@ func test_unassign() -> void:
 	assert_eq(h.state, HelperSystem.UNASSIGNED)
 
 
+## HELPER SPEED dziala na fetch_s > 0 (od D205/Q50 baza 0 – tylko --override); test na 2 s.
 func test_steady_hand_fetch() -> void:
+	DB.balance.override("helpers.fetch_s", 2)
 	Run.effects.add_mod(&"helper_speed_mult", &"mult", 1.1, &"perk:steady_hand")
-	var h := _recruit("confessor")
-	GameAPI.advance(1)
-	if h.state == HelperSystem.FETCHING:
-		assert_almost_eq(DB.balance.ticks_to_s(h.fetch_total_ticks), 1.8, 0.05, "Steady Hand: 1,8 s")
-	else:
-		assert_eq(h.reason, HelperSystem.REASON_NO_MATCH)
+	assert_almost_eq(DB.balance.ticks_to_s(Run.helpers.fetch_ticks(&"confessor")), 2.0 / 1.1, 0.05,
+		"Steady Hand: 2 s / 1,1 ≈ 1,8 s")
+	DB.balance.override("helpers.fetch_s", 0)
+	assert_eq(Run.helpers.fetch_ticks(&"confessor"), 0, "D205: fetch_s 0 – od razu, mnoznik bez znaczenia")
 
 
 func test_one_stays_carries() -> void:
@@ -278,7 +280,7 @@ func test_quick_recruit_perk_cost_from_data() -> void:
 	assert_lt(mult, 1.0, "perk obniza koszt")
 	var want := float(_b("helpers.recruit_cost_s")) * mult
 	assert_almost_eq(Run.helpers.recruit_cost_s(), want, 0.001, "Quick Recruit 0:12 z danych")
-	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var s := Run.survivors.on_survivor(Run.machines.instances[0], Run.victims.make_victim(&"medium", &"plain"))
 	var act := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
 		return a["id"] == &"survivor_recruit" and int(a["params"]["survivor"]) == s.id)
 	assert_false(act.is_empty())
@@ -286,3 +288,29 @@ func test_quick_recruit_perk_cost_from_data() -> void:
 	var sand := Run.sand_ticks
 	assert_true(bool(GameAPI.decide({"id": "survivor_recruit", "params": act[0]["params"]})["ok"]))
 	assert_eq(Run.sand_ticks, sand - DB.balance.s_to_ticks(want))
+
+
+## D224 (Q50): helper_machine_speed_mult – Maszyna z aktywnym pomocnikiem pracuje szybciej (work_acc, jak Szal);
+## bez pomocnika albo przy UNPAID – bez premii; snapshot machines[].speed.
+func test_helper_machine_speed_mult() -> void:
+	var cage := _sand_cage()
+	assert_almost_eq(Run.machines.speed(cage), 1.0, 0.0001)
+	Run.effects.add_mod(&"helper_machine_speed_mult", &"mult", 1.5, &"perk:steady_hand")
+	assert_almost_eq(Run.machines.speed(cage), 1.0, 0.0001, "bez pomocnika – bez premii")
+	var kat := Run.helpers.add(&"executioner", HelperSystem.ORIGIN_HIRE)
+	Run.helpers.assign(kat, cage.id, false)
+	assert_almost_eq(Run.machines.speed(cage), 1.5, 0.0001)
+	var snap: Array = Run.machines.to_json()
+	for d: Dictionary in snap:
+		if int(d["id"]) == cage.id:
+			assert_almost_eq(float(d["speed"]), 1.5, 0.0001, "machines[].speed")
+	cage.victims.clear()
+	Run.machines.place_victim(cage, Run.victims.make_victim(&"heavy", &"plain"), MachineSystem.PLACED_BY_PLAYER)
+	var total := cage.work_total_ticks
+	var n := 0
+	while cage.state == MachineSystem.ACTIVE and n < total * 2:
+		GameAPI.advance(1)
+		n += 1
+	assert_almost_eq(float(n), ceilf(total / 1.5), 2.0, "cykl ×1/1,5")
+	kat.unpaid = true
+	assert_almost_eq(Run.machines.speed(cage), 1.0, 0.0001, "UNPAID – premia nie dziala")

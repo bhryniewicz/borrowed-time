@@ -31,6 +31,7 @@
 | P25 | **„Build okaleczonego”** – perki nagradzające za każdą oddaną część ciała | Koncept v2 §10 | Kaplica w M4 bez perków | po M4 | Kaplica, perki |
 | P26 | **Sabotażysta** (porzucony Ocalony wraca jako sabotażysta), nastrój demona z karami/nagrodami („zbyt wielu Katów = demon się nudzi”) | Koncept v2 §6 | Pasek Nawrócenia zniesiony; nastrój tylko napis (W3) | – | – |
 | P27 | **Kontrakt na start życia** (wybór stylu z góry), Przechył kolejki losowany na start | Koncept v2 §6b, Krew i Dusze §10 | Start = wybór 1 z 3 schematów + losowe ofiary | – | Schematy |
+| P28 | **Odejście od pikselowej grafiki także w UI**: przeprojektowanie menu (a dalej całego UI) w stylu nie-pikselowym (fonty, ramki, komponenty, tabliczki) | Autor 14.11.2026 (przegląd 13.11, uwagi o menu); kierunek, **nie zmiana kanonu teraz** – D175 nadal: „pixel art zostaje tylko w UI” | Wymaga nowego systemu designu UI, zmiany zasad `STYL_GRAFICZNY.md` (17 tokenów, Nearest, fonty Silkscreen/Pixelify) i `CLAUDE.md`; duży koszt | decyzja autora przy wznowieniu (po serii Z01–Z26 / M13); wtedy Kustosz zakłada brief i zastępuje D175 w §3 | D175, D211, Z15, Z23 (logo i tytuł jako ilustracja – D231) |
 
 ## Jak coś wraca
 

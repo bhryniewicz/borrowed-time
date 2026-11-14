@@ -1,5 +1,7 @@
 # DECYZJE – kanon i dziennik projektu „Borrowed Time”
 
+> **Archiwum:** dziennik zmian (dawna sekcja 6) i rozstrzygnięte propozycje (dawna sekcja 7) – [`DECYZJE_HISTORIA.md`](DECYZJE_HISTORIA.md). Decyzje (D-numery) i kanon zostają tutaj.
+
 > **Ten plik łączy dwie rzeczy:** (1) **kanon** z paczki dokumentacji (sekcje 0–5: fundamenty, decyzje wg obszaru, co zastąpiło co, otwarte pytania, odrzucone) oraz (2) **dziennik prowadzony przez Kustosza** (sekcja 2.17 i kolejne podsekcje „Decyzje autora z <data>”, sekcja 6 – dziennik zmian, sekcja 7 – **Propozycje** agentów). Na macOS/Windows nazwy `decyzje.md` i `DECYZJE.md` kolidują, dlatego istnieje jeden plik. Do „Decyzji” trafia tylko to, co autor wyraźnie zatwierdził; pomysły agentów idą do sekcji 7.
 >
 > **Numeracja:** `D1…D31` (+ litery) to decyzje z tej paczki (29.10.2026). Oznaczenia `D-005`, `D-049`, `D-007`… to numery z **archiwalnego** dziennika starego konceptu (`archiwum/stary_koncept_2026-10/DECYZJE.md`) – nie mylić.
@@ -606,6 +608,55 @@ Cytat D191–D201: decyzje autora z 09.11.2026 przekazane przez Reżysera (D193:
 
 Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, przekazane przez Reżysera (m.in. „żeby było więcej zabawy” – D179; „muszą być naprawdę szybkie” – D185; „propozycje nowej mechaniki NIEPOTRZEBNE” – D187). Uwagi autora z gry (Blizny za szybko – P-077, rozstrzygnięte D191/D192, prawy panel Piwnicy, grafika, płynność animacji, demon na Ladzie, Alembik) to **nie decyzje** – zob. P-077…P-079 i `KOLEJKA.md`.
 
+### 2.33 Decyzje autora z 10.11 i 13.11.2026 (przegląd gry; gałąź `z-przeglad-13-11`)
+
+Źródło wszystkich wierszy: **decyzja autora, przegląd 10.11 / 13.11.2026, plan `docs/przeglad_13_11/plan/borrowed-time-plan-zmian.md`** (kanon zmian, nadpisuje starsze ustalenia; sekcje 6 i 9 planu), instrukcja `docs/przeglad_13_11/plan/INSTRUKCJA_DLA_LLM.md`, makieta `docs/przeglad_13_11/ekrany/ScreenCellar-v4.html`. Zadania wdrożeniowe: Z01–Z26 (brief `docs/briefy/2026-11-14-przeglad.md`). **Wszystkie liczby z sekcji 9 planu (Danina, skalowanie) są ROBOCZE i czekają na STOP Z26 – nie są decyzjami.** Sekcja 10 planu (analiza czasu) to wyłącznie propozycje – §7 P-084…P-088.
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D204 | **Fale bez kumulacji** (Z07) | Nadwyżka z fali, która nie znajdzie wolnego pierścienia, **przepada od razu**; nad Zsypem szary licznik straconych `−N`. Koniec czekania w rynnie. | Zastępuje „pełna posadzka = rynna, nic nie przepada” (O1, D66, Q24 „pasek stoi”). Mechanik: `ChuteSystem`, `mechaniki/05`, `balans.md`; skutki dla „Przetasuj Kolejkę”, `chute_full`/`chute_drained`, tutorial `FULL_FLOOR` – P-089 |
+| D205 | **Pomocnik bez przestojów** (Z03) | Pomocnik stoi przy swojej Maszynie; gdy ta skończy pracę, od razu bierze **dowolną zwykłą (nie rzadką) ofiarę**, Maszyna rusza ponownie. Nie wybiera najlepiej pasującej. | Zastępuje wybór „najlepiej pasującej” (grzech → wycena → najstarsza, `mechaniki/07` §2.4). Mechanik: `HelperSystem.pick_victim`; filtr zostaje tylko „nie rzadka” (+ rodzina/waluta Maszyny – do potwierdzenia, KOLEJKA) |
+| D206 | **SIN MATCH usunięty z gry; ofiara pokazuje tylko Krew i Dusze** (Z09) | `SIN MATCH` znika z ofiar, Maszyn i wyliczeń. Nad ofiarą tylko Krew i Dusze, wycena większa o ok. 50% na ciemnym tle; liczby wylatują do liczników prawego panelu; Szczególni z taką samą ramką wyceny (czerwona poświata wokół ofiary zostaje). Pozostałe cechy ofiary (Ciężar, grzech, szanse) „zostaną usunięte” – **zakres rozstrzygnięty odpowiedzią Q39 z 14.11 → D218 (Mechanik)**. | Zastępuje `SIN MATCH +50% / +20 pkt` (O4, `mechaniki/05` §2.5, `02`, `03`). Dane ofiar nie ruszane do odpowiedzi Q39 |
+| D207 | **Kucie pierścieni w Ladzie Demona** (Z08) | Kucie pierścieni przeniesione z Piwnicy do Lady Demona, obok ulepszeń Zsypu (Tłum / Sito). W Piwnicy zostaje tylko efekt: pierścień wbija się w ścianę z iskrami. **Maszyny nie dodają pierścieni.** | Zastępuje zakup `RING n` na ścianie i węzeł RINGS drzewka Maszyny (+pierścienie); do wyjaśnienia: Tłum/Sito dziś kupowane na ścianie (PYTANIA Q47, P-089) |
+| D208 | **Klik Maszyny, potem ofiary; widok szczegółów** (Z12) | Klik Maszyny zaznacza ją, klik ofiary wkłada ofiarę. **Podwójny klik na Maszynę** otwiera nowy widok szczegółów (rozmontowanie, montaż kryształu, statystyki z planszy; statystyki znikają z planszy). Niższe paski pracy. Układ widoku, działanie kryształu, zwrot przy rozmontowaniu i pauza – **nieustalone – rozstrzygnięte D221.** | Zastępuje „klik ofiary, potem klik Maszyny” (D59/`mechaniki/05` §2.8) i dymek szczegółów D187 (`MachinePopup`) |
+| D209 | **Drzewo Blizn: kupno przytrzymaniem** (Z04, Z13) | Perk kupuje się przytrzymaniem 0,6 s (okrągła ramka wypełnia się krwią); krótkie kliknięcie nic nie kupuje; puszczenie anuluje; za mało Blizn: perk się trzęsie, licznik miga. Cena **tylko w tooltipie** (+ „Najpierw: …” przy niedostępnym). Bez minimapy, tytułu i opisu, przycisków i podpowiedzi pomocy, licznika `PERKS n / 34`, legendy. Zostają: licznik Blizn, przycisk do menu, reset; przeciąganie, strzałki, `C`. | Zastępuje „klik = kup, cena pod perkiem, minimapa, licznik, legenda” (M3 §8, `perki/01`, `scar_tree.md`) |
+| D210 | **Korytarze krwi w Drzewie Blizn** (Z19) | Zamiast przerywanych linii i szwów: korytarze – czerwone z krwią (odblokowane), srebrne (nieodblokowane); po zakupie krew płynie raz ok. 0,8 s do nowo dostępnych; dostępny ma słabe czerwone tętno. Okrągłe ramki 2–3 px (perki czerwone, Pakty zielone), ikona ok. 80%, 3 stany; ruchome tło (stoi przy „ogranicz ruch”), baza `ScreenScarTree`. | Zastępuje rany/szwy (E8, D56 – wygląd Drzewa Blizn v3) |
+| D211 | **Menu: NEW LIFE / CONTINUE, Ustawienia, Credits** (Z15–Z17) | `BEGIN` → `NEW LIFE`; kolejność `CONTINUE` (tylko przy zapisie; druga linia: `LIFE 7 · Watchmaker · 12:40 · 34 YEARS`), `NEW LIFE`, `SETTINGS`, `QUIT`; bez PEGI, numeru buildu (zostaje na dole Ustawień) i przycisku Credits. Tytuł na łuku (blackletter, „oddycha”), tło: rozmyta Piwnica, czerwony fad, opadające klepsydry w 3 warstwach, zielona poświata co ok. 4 s. Wspólny komponent przycisku-tabliczki. Ustawienia z zakładkami Dźwięk/Obraz/Sterowanie/Credits; Credits także po scenie „NEW CIRCLE UNLOCKED”. Dźwięk: czyste dźwięki, mniej dźwięków końca rozgrywki, tykanie tylko w ostatnich 30 s, suwak „Zegar”. Logo przy tytule – później (Z23, z autorem). | Zastępuje `BEGIN` (D172 p. 1, D177), PEGI na ekranie startowym, przycisk Credits w menu |
+| D212 | **Demon w Piwnicy: dymek tylko gdy mówi** (Z11) | Bez popiersia i bez stałego dymka. Dymek na środku dołu ekranu z małą ikoną demona obok, **tylko gdy demon mówi** (zdarzenia: nowa strefa Wagi, rzadka ofiara, ostatnia minuta piasku, karta Losu; poza nimi najwyżej raz na ok. 45 s). Tekst litera po literze 30–40 zn./s, klik kończy tekst, dymek znika po 4 s; `CLICK HIM` i licznik znikają. | Zastępuje D197 („dymek widoczny zawsze, ostatnia kwestia przygaszona”) oraz stały awatar na dolnym pasku |
+| D213 | **Czas bez zmian: piasek leci cały czas** | Autor 13.11: „czas jest ok i leci cały czas” – zostaje zasada, że piasek leci bez przerwy (Danina i skalowanie nie zatrzymują zegara). | Zamyka część pytania z sekcji 10 planu pkt 1 (zasada „dochód ≤ odpływ”) tylko co do „czas leci”; reszta – P-084 |
+| D214 | **Danina istnieje** (Z24) | Co jakiś czas przychodzi demon i żąda odpływu **Krwi albo Dusz** (gracz wybiera, czym płaci; zapowiedź z wyprzedzeniem; spłata – Lata i lepszy nastrój demona; brak spłaty – utrata piasku i gorszy nastrój). **Liczby (rytm, kwoty, kary) z tabeli sekcji 9 planu są ROBOCZE, bez decyzji do STOP Z26.** | Nowa mechanika; opis w `mechaniki/`, słownik; **kolizja nazwy** z pozycją Lady „Danina / `counter.tribute`” – P-083 |
+| D215 | **Skalowanie późnej gry** (Z25) | Później w życiu **więcej ofiar**; **Maszyny i perki droższe później**, żeby nie dało się szybko zrobić wszystkiego. **Bez liczb** – propozycje z sekcji 9 planu (+1 ofiara/20 lat, ×1,3 za kolejną Maszynę tieru, 1,15^n w Drzewie Blizn) są ROBOCZE do STOP Z26. | Dotyka cen Maszyn (`mechaniki/03`, `balans.md`), Drzewa Blizn (D191 – ceny poziomów), fal (D204) |
+| D216 | **Założenia układu i wyglądu (sekcje 2–5 planu)** | Układ i zachowanie ekranu startowego, Drzewa Blizn, Piwnicy (pełna wysokość, Ręka po lewej z `HAND 0`, nowa górna ściana, timer nad Zsypem bez `NEXT WAVE`, brak napisu strefy i ikony `LEVEL · YEARS`, Kat, drzwi na Zaplecze + `Tab`) oraz prawego panelu (ta sama ściana, drewniany słup z łańcuchem, Krew/Dusze duże, tooltipy tylko z nazwą, nowa ikona Dusz, błąd uciętego dołu ekranu) – wg planu `docs/przeglad_13_11/plan/borrowed-time-plan-zmian.md` sekcje 2–5; makieta Piwnicy v4 (`ScreenCellar-v4`) to **propozycja 13.11** z punktami do potwierdzenia (PYTANIA Q43–Q46). | Zastępuje układ Piwnicy J4 (P-079), w szczególności: stały dolny pas i portret demona, panel `NEXT WAVE`, tabliczkę strefy, schody `LEVEL 2`; Ręka (D18, D179) zostaje po lewej. Wdraża Grafik wg Z01–Z22 |
+| D217 | **Analityk pominięty w tej serii zmian (poza Z26)** | Autor (14.11.2026, przekazane przez Reżysera): w serii zadań Z01–Z26 **krok Analityka jest pominięty** (bez regresji i rozszerzenia silnika po tych zmianach) – **z wyjątkiem Z26** (zob. D219). | Odstępstwo od „Analityk obowiązkowo po kamieniu z nową mechaniką” (`ZESPOL.md`), jak D174; dług regresji m12+v3 (Q-249/D194) nadal otwarty |
+| D218 | **Z09 zakres: grzech usunięty, Ciężar ukryty** (Q39) | Decyzja autora 14.11.2026 („Grzech out, Ciężar ukryty”): **grzechy usunięte całkowicie** – dane (`data/sins/`), `sin_id`, tag Maszyny `sin`, `SIN MATCH` (+50% łupu / +20 pkt Próby) z wyliczeń, statów (`sin_match_bonus_pct`), `balance.json` (`resolve.sin_match_*`), samouczka (`FIRST_SIN_MATCH`), tekstów. Trzy Maszyny z bonusem grzechu dostają **zwykły stały bonus o tej samej średniej wartości** (szansa trafienia dziś 1/7, ROBOCZE): Żelazna Panna i Krzesło Igieł `MachineDef.loot_bonus_pct` 0,07 (0,5 × 1/7, do sumy premii), Obroża z Zegarem `trial_base_survive` 43 (40 + 20/7). **Ciężar zostaje wewnętrznie** (wycena Krwi/Dusz, wygląd, Tłum/Sito, karty Wezwij Ciężkiego/Niewinnego), nie jest pokazywany jako cecha – nad ofiarą tylko Krew i Dusze; szanse (Ocalenie, Trofeum, Próba) liczą się jak dziś. | Uściśla D206 (zakres „cech ofiary”); zastępuje O4 (7 grzechów, dopasowanie do Maszyny) i D17 (grzech zawsze widoczny). Wdrożył Mechanik 14.11 (Z09 – logika); UI (`damned`, `machine_view`, `machine_popup`, `build_screen`, `drafting_screen`, ikony `icon_sin_*`, `theme_9p_tag_sin_match`) – Grafik |
+| D219 | **Z26 wykonuje Analityk; liczby zatwierdza autor** (Q41) | Autor (14.11.2026): Z26 (symulacja bilansu Daniny i skalowania) zlecony **wyjątkowo Analitykowi**; **liczby zatwierdza autor po jego raporcie** – do tego czasu wszystko z sekcji 9 planu `# ROBOCZE`. | Poprawia D217; Z24/Z25 czekają na zatwierdzenie; wynik → `DECYZJE.md` i `balans.md` |
+| D220 | **Wszystko do Lady: kucie pierścieni, Tłum, Sito; los RINGS i Przetasuj** (Q47, Q49 → Z08) | Autor (14.11.2026, „wszystko do Lady”): kucie pierścieni, Tłum i Sito kupuje się **tylko w Ladzie Demona**; tooltip Zsypu tylko pokazuje poziom. Węzły RINGS w drzewku Maszyny (i `hook_rc_3`, jeśli dodaje pierścień) dostają **inny efekt o podobnej wartości** (Projektant). Karta „Przetasuj Kolejkę” przepisana na pierścienie (przetasowanie czekających ofiar). | Uściśla D207; zastępuje zakup Tłumu/Sita przy Zsypie (`ChuteTip`, `buy_crowd`/`buy_sieve` na ścianie); P-089 → zatwierdzona (pkt 1, 3, 4); pkt 2 (`CHUTE FULL`, `FULL_FLOOR`) – skutek D204 |
+| D221 | **Widok szczegółów Maszyny: wysuwany panel bez pauzy** (Q40 → Z12) | Autor (14.11.2026): widok szczegółów = **wysuwany panel na środku nad Piwnicą** (baza makieta `ScreenMachineDetail`), **bez pauzy** (Piwnica widoczna → piasek leci); kryształ jak dziś w `MachinePopup`; rozmontowanie zwraca to, co dziś; statystyki: dochód, czas pracy, szanse, gniazda. | Uściśla D208; zamyka część STOP Z12; P-087 (lista ekranów z pauzą) – zgodne w tym punkcie |
+| D222 | **Makieta Piwnicy v4 1:1** (Q43–Q46 → Z05, Z06, Z11, Z22) | Autor (14.11.2026): v4 wdrażana 1:1 – Zsyp i timer jak w makiecie (lewy górny róg ściany), słup 32 px, ikona demona = `demon_avatar_talk` w rozmiarze z makiety. Nazwy małych walut `11/12` i `5` ustala Grafik ze SLOWNIK i pokazuje na zrzucie. | Zamyka punkty „do potwierdzenia” INSTRUKCJA §4.1 (poza nazwami walut – decyzja Grafika do akceptacji na zrzucie) |
+| D223 | **Jedna Danina** (Q48 → Z24) | Autor (14.11.2026): jedna mechanika – pozycja Lady `counter.tribute` **usunięta**; Danina = cykliczne żądanie demona (Z24). | Rozstrzyga P-083 (opcja C); Mechanik usuwa `counter.tribute` z `data/counter_items.json`, kodu, `mechaniki/08`; SLOWNIK |
+| D224 | **Pomocnik stoi przy Maszynie; szybkość pomocnika = szybsza Maszyna** (Q50 → Z03) | Autor (14.11.2026, przekazane przez Reżysera): `helpers.fetch_s` = **0** – ofiara wchodzi do Maszyny od razu po końcu pracy (wariant A; droga ofiary tylko animacją). Pozycje, które działały przez tempo przyprowadzenia (`helper_speed_mult`: perk Steady Hand, węzły HELPER SPEED `drive_hs_0…6`, `hook_rg_1`), dostają efekt **„Maszyna obsługiwana przez pomocnika pracuje X% szybciej”** – stat `helper_machine_speed_mult` (mnożnik tempa pracy Maszyny z aktywnym pomocnikiem, typ `stat_mod`; liczby ROBOCZE – Projektant). Kajdany Głuchy Kat / Ślepy Spowiednik działają od P-059 A przez utrzymanie ×2 – bez zmian. | Zastępuje „Steady Hand: pomocnik przyprowadza szybciej (1,8 s)” (M6, `perki/01`, `02`); `helper_speed_mult` zostaje tylko jako dźwignia techniczna (`fetch_s` > 0 z `--override`), stat per klasa `helper_speed_mult_<klasa>` usunięty |
+| D225 | **Danina – liczby zatwierdzone** (P-090, Z26 → Z24) | Autor (14.11.2026, po raporcie Analityka Z26, `sim/wyniki/2026-11-14-z26-bilans-czasu/`): rytm **co 90 s, −5 s co 10 lat, min 60 s**; zapowiedź 10 s (`TRIBUTE IN 0:10`) + **15 s na decyzję, gra nie stoi**; **kwota = 30 s bieżącego dochodu (Krew + Dusze/0,6, średnia z ostatnich 60 s), BEZ +15% za kolejną, minimum 25 Krwi / 15 Dusz**; Dusze = 0,6 × kwota Krwi; spłata **+2 lata**, nastrój demona w górę; brak spłaty **−0:20 piasku**, druga z rzędu **−0:40**, nastrój w dół. Liczby ROBOCZE (`# ROBOCZE`, `data/balance.json` → `tribute.*`), **STOP Z26 zdjęty**. | Zastępuje „45 s dochodu, każda kolejna +15%” z sekcji 9 planu (pułapka: kwota > dochód od 5. Daniny w 67–100% żyć); odblokowuje Z24; D214 uściślone |
+| D226 | **Skalowanie późnej gry – liczby zatwierdzone** (P-091, Z26 → Z25) | Autor (14.11.2026): **+1 ofiara w fali co 25 lat, maksimum +3**; kolejna Maszyna tego samego tieru **×1,3** (piasek, waluta i Złom); Drzewo Blizn: cena **`(base_cost + n) × 1,03^n`**, n = liczba wyrytych perków (zaokrąglenie do 1); drzewko Maszyny bez zmian (10 × 1,6^k). **Świadome ryzyko:** D6 („drzewo w 15–17 dobrych życiach”) przestaje obowiązywać – przy tym wzorze ok. 30 dobrych żyć (całe drzewo ≈ 2 725 Blizn, ×2,0). | Zastępuje „+1 co 20 lat”, `base_cost × 1,15^n` (martwe drzewo: ok. 32 717 Blizn) i dotychczasowe `base_cost + n × price_step_per_perk` (M3 B3); Mechanik: kod `ScarTreeSystem.price()`, `balance.json` (`scar_tree.*`, `chute.*`), `stats.json` `wave_size.max` (dziś 4) – Q-278; D215 uściślone, D191 (ceny bazowe) nadal |
+| D227 | **Lata z Daniny zamiast z upływu czasu** (P-092 pkt 3) | Autor (14.11.2026): decyzja 3 z sekcji 10 planu **przyjęta** – **Lata z samego upływu czasu znikają**, w zamian **+2 lata za spłaconą Daninę** (pomiar: Lata ×0,95–1,02 dzisiejszych u krwawego i pol-na-pol, ×1,2 u dusznego). | Zmienia źródła Lat (D120–D149: „1 → 1,5 → 2 na minutę”); `mechaniki/11`, `balans.md`, `YearsSystem` – Mechanik (Q-278); zależy od Z24 (do czasu Danina Lat nie daje) |
+| D228 | **Sekcja 10 planu – rozstrzygnięcie** (P-084, P-085, P-086, P-087) | Autor (14.11.2026): (1) zasada „dochód piasku nigdy nie przekracza odpływu” **ZOSTAJE** (długość życia → M13, P-085); (2) lista ekranów z pauzą i (4) wysuwane panele częstych akcji – **nie wdrażamy teraz**; **zatwierdzony kierunek na później:** „widzisz Piwnicę – piasek leci, nie widzisz – stoi” oraz wysuwane panele częstych akcji; **wyjątek już teraz:** przyciski zapłaty Daniny dostępne nad każdym panelem, który nie pauzuje (okno 10 + 15 s). | Zgodne z D213, D221; Grafik/Mechanik w Z24 (Q-278, Q-279); P-086/P-087 – kierunek zatwierdzony, wdrożenie odłożone (M13/po MVP) |
+| D229 | **Stat tempa Maszyny z pomocnikiem; Kajdany pomocników bez zmian** (doprecyzowanie Q50, D224) | Autor (14.11.2026): Steady Hand, węzły `drive_hs_*` i `hook_rg_1` dostają efekt „Maszyna obsługiwana przez pomocnika pracuje X% szybciej” (stat `helper_machine_speed_mult`); **Kajdany Głuchy Kat / Ślepy Spowiednik zostają przy utrzymaniu ×2 (P-059 A), BEZ spowalniania Maszyny** – nowy stat ich nie dotyczy. `fetch_s` = 0 zostaje (D224). | Potwierdza D224 co do Kajdan (poprzednia wersja D229, „Kajdany wolniej”, wycofana po recenzji `docs/recenzje/przeglad_13_11.md`); Mechanik – Q-278; Projektant – Q-279 (bez liczb Kajdan) |
+| D230 | **Z21 – wygląd Kata** | Autor (14.11.2026): ostrze Kata **zakrwawione (krew, nie materiał)**; kaptur-worek zostaje; pary `_reduced` także dla animacji idle/walk. | Uściśla Z21 (plan: akcent tylko na czerwonym ostrzu); Animator/Grafik; tryb krwi ograniczonej – `_reduced` dla wszystkich stanów |
+| D231 | **Tytuł menu razem z logo** (Q51 → Z16, Z23) | Autor (14.11.2026): tytuł menu jako **ilustracja razem z logo w Z23**; do tego czasu tytuł krojem **Silkscreen Bold** (blackletter z planu odłożony). | Uściśla D211 (tytuł blackletter); Q51 zamknięte, Q42 (logo) nadal otwarte |
+| D232 | **`project.godot`: `toggle_backroom` (Tab) i wersja 0.13.0** (Q-274, Q-281) | Autor (14.11.2026) zgodził się na zmiany w `project.godot` (domena Reżysera): akcja wejścia `toggle_backroom` (klawisz `Tab`) oraz `config/version` = **0.13.0** (numer buildu w Ustawieniach). | Zamyka Q-263 (część `Tab`), Q-274, Q-281; Z14, Z17 |
+| D233 | **Menu: wraca przycisk `SCAR TREE`** (Z16) | Autor (14.11.2026): w menu głównym wraca przycisk **`SCAR TREE`** (wejście na Drzewo Blizn z menu); kolejność: `CONTINUE` (gdy zapis), `NEW LIFE`, `SCAR TREE`, `SETTINGS`, `QUIT`. | Zmienia Z16 i D211 (kolejność bez `SCAR TREE`); Grafik: `main_menu_screen.gd`, `docs/grafika/ekrany/menu.md` |
+| D234 | **Tekst w tabliczce wyśrodkowany** (Z15) | Autor (14.11.2026): tekst w przycisku-tabliczce jest **wyśrodkowany względem całej tabliczki**; pieczęć woskowa nie przesuwa tekstu. | Uściśla Z15/D211 (komponent tabliczki) |
+
+Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozostałe wiersze to treść planu zatwierdzonego przez autora (sekcje 2–6, 9), przekazana przez Reżysera; D217 – polecenie autora z 14.11 przekazane przez Reżysera; D219–D223 – odpowiedzi autora z 14.11.2026 na Q40, Q41, Q43–Q48 przekazane przez Reżysera; D225–D229 – decyzje autora z 14.11.2026 po raporcie Analityka Z26 (P-090, P-091, P-092), przekazane przez Reżysera. **D218 (Q39, Z09: „Grzech out, Ciężar ukryty”) zapisuje Mechanik** – numer zarezerwowany, nie dublować.
+
+### 2.34 Decyzje autora z 14.11.2026 (oszczędzanie tokenów)
+
+Źródło: **decyzja autora 14.11.2026**; opis operacyjny w `docs/agenci/ZESPOL.md`, sekcja „Oszczędzanie tokenów i pauza systemu designu (D235–D236)”.
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D235 | **System designu wstrzymany do odwołania** | Bez publikacji do artefaktu, bez `ds_sync.py snapshot` i synchronizacji na starcie sesji; hooki Stop oraz `initialPrompt` Grafika i Animatora usunięte. Artefakt (`DESBMqaefapz9UQQwYWv1K`) wolno tylko czytać wybiórczo (`path`/`paths` do konkretnej makiety lub README). Zmiany wyglądu opisuje się w `docs/grafika/`. | Zawiesza „system designu = źródło prawdy o wyglądzie” (D56) do odwołania: do tego czasu rozstrzyga `docs/grafika/` + `STYL_GRAFICZNY.md`; zasada „pełny odczyt przed publikacją” nie obowiązuje. |
+| D236 | **Zasady oszczędzania tokenów** | Świeży agent na każdą falę (wznowienie tylko do krótkiej poprawki); czytanie dużych plików fragmentami (grep po D/Q/nagłówku); zamknięte wpisy w archiwach (`DECYZJE_HISTORIA.md`, `KOLEJKA_ARCHIWUM.md`, `STAN_ARCHIWUM.md`); harness częściowy w trakcie fali, pełny raz na koniec (Reżyser); modele: Sonnet dla Kustosza, Projektanta perków, Recenzenta, Promotora, Opus dla Mechanika, Grafika, Animatora, Analityk – Opus tylko na wyraźne polecenie; raporty krótkie (wynik, pliki, nazwy dla innych, otwarte sprawy). | Zmienia sposób pracy agentów (nie mechanikę gry); dotyczy `.claude/agents/`, `ZESPOL.md`, `orkiestracja`. |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -715,6 +766,26 @@ Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, pr
 | Koniec gry (plansza Kręgu) | Rekomendacja G7: po MVP | D189: wg v3 teraz | **D189** |
 | Szczegół Maszyny v3 | Pomysły tier IV, wytrzymałość, naprawa (paczka v3) | D187: tylko podmiana grafik, mechanika odrzucona | **D187** |
 | Wygląd demona | v6 / wariant B (kozi demon, D73) i taśmy z kadrem 74×81 | D202–D203: demon v7 „Zawoalowany”, fazy 1–3, pustka pod kapturem w fazie 1 także przy mówieniu | **D202–D203** |
+| Nadwyżka fali | O1/D66/Q24: rynna, pełna posadzka = czekanie bez kary, pasek fali stoi | D204: nadwyżka przepada od razu, licznik `−N` nad Zsypem | **D204** |
+| Wybór ofiary przez pomocnika | `mechaniki/07` §2.4: najlepiej pasująca (grzech → wycena → najstarsza) | D205: dowolna zwykła, bez wyboru najlepszej | **D205** |
+| Dopasowanie grzechu | O4: `SIN MATCH +50% łupu / +20 pkt Próby`; D17 grzech zawsze widoczny | D206 + D218: grzechy usunięte całkowicie, 3 Maszyny ze stałą premią o tej samej średniej; Ciężar ukryty (wewnętrznie) | **D206, D218** |
+| Kucie pierścieni | `RING n` na ścianie Piwnicy (Tłum, D28), węzeł RINGS drzewka Maszyny | D207: tylko w Ladzie Demona; Maszyny nie dodają pierścieni | **D207** |
+| Gra ręczna | Klik ofiary, potem klik Maszyny (D59, `mechaniki/05` §2.8) | D208: klik Maszyny, potem klik ofiary; podwójny klik = widok szczegółów | **D208** |
+| Szczegół Maszyny | D187: dymek `MachinePopup`, tylko podmiana grafik | D208: nowy widok szczegółów (rozmontowanie, kryształ, statystyki z planszy); układ – Q40 | **D208** |
+| Zakup perka w Drzewie Blizn | Klik = kup, cena pod perkiem, minimapa, `PERKS n / 34`, legenda (M3, E8) | D209: przytrzymanie 0,6 s, cena w tooltipie, bez minimapy/licznika/legendy | **D209** |
+| Linie w Drzewie Blizn | Rany i szwy (E8, D56) | D210: korytarze krwi czerwone / srebrne | **D210** |
+| Menu główne | D172 p. 1 / D177: `BEGIN`, PEGI i numer buildu na ekranie, przycisk Credits | D211: `NEW LIFE` / `CONTINUE` ze stanem zapisu, bez PEGI i buildu, Credits w Ustawieniach | **D211** |
+| Dymek demona w Piwnicy | D197: widoczny zawsze, ostatnia kwestia przygaszona; awatar stały na dolnym pasie | D212: dymek środek dołu + mała ikona, tylko gdy demon mówi | **D212** |
+| Układ Piwnicy | J4 (09.11): pole nad szarym paskiem, panel `NEXT WAVE`, tabliczka strefy, schody `LEVEL 2`, prawy panel z ramkami | D216: v4 – pole do dołu, timer nad Zsypem, ściana ze słupem (makieta = propozycja 13.11) | **D216** |
+| Tłum, Sito, kucie pierścieni – gdzie | Zakup przy Zsypie (`ChuteTip`, `RING n`, D28, M7) | D220: tylko w Ladzie Demona; tooltip Zsypu pokazuje poziom | **D220** |
+| Węzły RINGS drzewka Maszyny, Przetasuj Kolejkę | RINGS = +pierścienie; Przetasuj = ofiary wracają do rynny (M8, M10) | D220: RINGS → inny efekt o podobnej wartości; Przetasuj = przetasowanie czekających na pierścieniach | **D220** |
+| Szczegół Maszyny (pauza, układ) | D208: układ i pauza nieustalone | D221: wysuwany panel na środku, bez pauzy | **D221** |
+| Pozycja Lady „Danina” (`counter.tribute`, +2 lata za Krew) | Lada M4 (`not_yet`) | D223: usunięta; Danina = cykliczne żądanie demona (Z24) | **D223** |
+| Liczby Daniny | Plan §9: kwota 45 s dochodu, +15% za kolejną | D225: 30 s dochodu bez +15%, min 25 Krwi / 15 Dusz | **D225** |
+| Skalowanie ofiar, Maszyn i Drzewa Blizn | Plan §9: +1 ofiara co 20 lat; `base_cost × 1,15^n`; (M3 B3) `base_cost + n` | D226: +1 co 25 lat (maks. +3); `(base_cost + n) × 1,03^n`; D6 → ok. 30 żyć | **D226** |
+| Źródła Lat | D120–D149: Lata płyną z czasu (1 → 1,5 → 2 na minutę) | D227: z upływu czasu nie; +2 za spłaconą Daninę | **D227** |
+| Kolejność przycisków menu głównego | D211: `CONTINUE`, `NEW LIFE`, `SETTINGS`, `QUIT` (bez Drzewa Blizn) | D233: `CONTINUE`, `NEW LIFE`, `SCAR TREE`, `SETTINGS`, `QUIT` | **D233** |
+| Źródło prawdy o wyglądzie | D56: system designu (artefakt) rozstrzyga wygląd | D235: system designu wstrzymany do odwołania (bez publikacji i sync); wygląd opisuje `docs/grafika/` + `STYL_GRAFICZNY.md` | **D235** (do odwołania) |
 
 ---
 
@@ -746,30 +817,7 @@ Cytat D177–D190: odpowiedzi autora z 09.11.2026 na pytania o wdrożenie v3, pr
 
 ## 6. Dziennik zmian tego pliku
 
-| Data | Zmiana | Kto |
-| --- | --- | --- |
-| 2026-10-28 | Pierwsza wersja kanonu: zebrane wszystkie decyzje z 11 dokumentów i rozmów (21–28.10.2026), rozstrzygnięte sprzeczności. | Claude (dla autora) |
-| 2026-10-29 | Sekcja 2.16: 40 decyzji autora (odpowiedzi na PYTANIA_DO_AUTORA.md). Największe: tylko Złom (bez Mechanizmu), tier I bez części, ±10 w Próbie, cele schematów 15/30, oferta tier II darmowa, Pieczęć 5 lat, Ruletka o lata i demo poza MVP, drzewko Maszyny z nowymi statami i wykładniczymi cenami, ekran wyboru Paktu. | Claude (dla autora) |
-| 2026-10-31 | Pivot: plik jest teraz kanonem i dziennikiem w jednym (nagłówek-notka); sekcja 2.17 (D32–D35: nowa paczka = kanon, kod od zera z odzyskiem, commit per kamień, JSON + `.tres`); trzy wiersze w sekcji 3; nowa sekcja 7 „Propozycje”; odwołania `decyzje.md` → `DECYZJE.md` w całym `docs/`. | Kustosz (na polecenie autora) |
-| 2026-10-31 | Sekcja 2.18 (D36–D53: autor przyjął P-001…P-018); wiersze w sekcji 3; statusy w §7 „przyjęta → Dxx”. | Kustosz (na polecenie autora) |
-| 2026-10-31 | Sekcja 2.19 (D54–D56: Q13=A, Q14=A, system designu jako źródło prawdy o wyglądzie). | Kustosz (na polecenie autora) |
-| 2026-11-02 | D57–D58 (Q15=A, Q16=A; odpowiedź autora „q13 – może tak być” odczytana przez Reżysera jako Q15/Q16); P-019, P-020 przeniesione z §7. | Kustosz (na polecenie autora) |
-| 2026-11-02 | Sekcja 2.20 (D59–D65: test #1 odłożony, Próba jedna waluta z mniejszym mnożnikiem, Passa, zaokrąglanie, Passa przy złej walucie, klik+przeciąganie). | Kustosz (na polecenie autora) |
-| 2026-11-02 | D66–D68 (strojenie M2: Próba ×1,15, Passa 8 s + fala 12 s, Złom 0; wygląd M3; demon a „Piła”); P-021…P-024 przeniesione z §7. | Kustosz (na polecenie autora) |
-| 2026-11-02 | Sekcja 2.21 (D69–D76: zamknięcie M3 – P-025…P-028 zatwierdzone i przeniesione z §7, demon wariant B, Ucho 6 s, nazwy perków, wyniki symulacji tylko podsumowania); 5 wierszy w §3; poprawka wiersza „Nawrócenie” (Quick Recruit). | Kustosz (na polecenie autora) |
-| 2026-11-03 | Sekcja 2.22 (D77–D83: zamknięcie M4 – Palec tylko piasek budowy, Upust krok 0,20, Kaplica do M6, Dusze→czas po M6, próg alarmu = D7, wygląd M4, D83 zgoda z góry na rekomendacje Reżysera); P-029…P-031 przeniesione z §7; 3 wiersze w §3. | Kustosz (na polecenie autora) |
-| 2026-11-04 | Sekcja 2.23 (D84–D91: zamknięcie M5 – P-032…P-036 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, Warsztat obejmuje schematy (zmiana D14b), `FREE` w UI, ROBOCZE Q-102/Q-110, M6 `trial_points` = D16 ±10); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
-| 2026-11-04 | Sekcja 2.24 (D93–D99: zamknięcie M6 – P-037…P-041 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7, ROBOCZE M6 (Q-119), usunięcie starych źródeł animacji); 5 wierszy w §3. | Kustosz (na polecenie Reżysera) |
-| 2026-11-05 | Sekcja 2.25 (D100–D105: zamknięcie M7 – P-043, P-044, P-046, P-048…P-052 zatwierdzone jako rekomendacje Reżysera wg D83 i przeniesione z §7; Piec +0:10 / Zegar +0:15 / Kwarc w limicie C3, zmiana Z1; P-042, P-045, P-047 odłożone do M9); sekcja 2.26 (D106–D111: przed M8 – D106 bezpośrednia decyzja autora, zawartość Kopert ukryta cały czas; ok. 70 kart, choreografia, Lak, Free Reroll, pytania 1–5 briefu M8); 10 wierszy w §3; nowe P-053, P-054. | Kustosz (na polecenie Reżysera) |
-| 2026-11-07 | Sekcja 2.27 (D112–D119: zamknięcie M8 – P-055 Czerwona 0:10 → 0:05 (zmiana E1), P-056 A, P-057 A przeniesione z §7; krzywa D7 po M9 (Q-131/Q-165), wahanie animacji tylko rzadkość 5–7 (doprecyzowanie D108), F9 klauzula i fallback, liczby kart w `balance.json`, reguła na wierszu Koperty); 5 wierszy w §3; E1 poprawione. | Kustosz (na polecenie Reżysera) |
-| 2026-11-07 | Sekcja 2.28 (D120–D149: zamknięcie M9 – Q-166 (14 punktów), styl M9, P-058…P-065 i Q-183 zatwierdzone jako rekomendacje Reżysera wg D83; zmiany O6, E1, C3/C6, L2, D31, D115); 14 wierszy w §3; statusy P-058…P-065, P-042, P-045 w §7. | Kustosz (na polecenie Reżysera) |
-| 2026-11-08 | Sekcja 2.29 (D150–D156: zamknięcie M10 – P-068 A, P-069 A, P-070 A zatwierdzone wg D83, P-067 odroczona do M13 (kierunek B), cyfry Silkscreen w `hd-body`, akceptacja stylu M10, ROBOCZE M10); zmiany D145 (węzły, Okup −40%, 8 stopni), D149 (strojenie → M13); 5 wierszy w §3; statusy P-067…P-070 w §7; nowa P-071. | Kustosz (na polecenie Reżysera) |
-| 2026-11-08 | Sekcja 2.30 (D157–D165: zamknięcie M11 – P-072 A, P-073 A (zmiana D22 „minus”), P-074 A (zmiana H3), Q-204 a–j, Q-211, styl M11, Q-213 → M13 zatwierdzone wg D83); 4 wiersze w §3; statusy P-072…P-074 w §7; nowa P-075. | Kustosz (na polecenie Reżysera) |
-| 2026-11-08 | Sekcja 2.31 (D166–D174: zamknięcie M12 – Q-216 dźwięk = Animator, Q-221 węzły zamiast autoloadu i kontrole w GUT, Q-217 format intro, Q-004 A wdrożone częściowo, Q-227, ROBOCZE Q-224 b; polecenia autora: pauza kamieni po M12, pominięcia regresji/`nowicjusza`/PL liter/wycieku audio/koloru Theme); 6 wierszy w §3; P-075, P-076 zostają otwarte. | Kustosz (na polecenie Reżysera) |
-| 2026-11-09 | Sekcja 2.32 (D175–D176: wygląd v3 kanonem – pixel art tylko w UI; narzędzie animacji `anim_v3`); 2 wiersze w §3. | Kustosz (na polecenie autora) |
-| 2026-11-09 | Sekcja 2.32 rozszerzona o D177–D190 (odpowiedzi autora o wdrożenie v3); 3 wiersze w §3; P-077…P-079 (uwagi z gry). | Kustosz (na polecenie Reżysera) |
-| 2026-11-09 | Sekcja 2.32: D191–D201 (P-080 i P-081 przyjęte; Q-248 „pomyślimy później”; regresja Analityka do M12+v3; nazwy kart panelu, CONTINUE, dymek, 26 kart, płynność Maszyn, animacja śmierci, ESC Koperty); P-080/P-081 → zatwierdzone. | Kustosz (na polecenie Reżysera) |
-| 2026-11-10 | Sekcja 2.32: D202–D203 (demon v7 „Zawoalowany” zastępuje v6; fazy 1–3, pustka także przy mówieniu); 1 wiersz w §3. | Kustosz (na polecenie Reżysera) |
+Dziennik zmian (do 14.11.2026) przeniesiony do [`DECYZJE_HISTORIA.md`](DECYZJE_HISTORIA.md) (D236). Nowe wpisy dopisuj tam.
 
 ---
 
@@ -789,128 +837,7 @@ Status: otwarta | zatwierdzona (→ D-nr) | odrzucona | zastąpiona
 
 Propozycje zebrane przy pivocie (rozjazdy w paczce) zostały przyjęte przez autora 31.10.2026 (D36–D53, sekcja 2.18); zostają tu jako zapis uzasadnień.
 
-### P-001 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Folder drzewka Maszyny
-Propozycja: `perki/00_zasady_projektowania_perkow.md` i `perki/02_drzewko_maszyny.md` mówią `data/machine_tree/`; `agenci/ZESPOL.md` i `kamienie_milowe/00_przeglad.md` – `data/upgrade_nodes/`.
-Opcje: A) `data/upgrade_nodes/` B) `data/machine_tree/` (rekomendacja: A, zgodnie z 00_przeglad; poprawić `perki/00`, `perki/02`)
-Dotyczy: perki/00, perki/02, ZESPOL, 00_przeglad, M10
-Status: przyjęta → D36 (31.10.2026)
-
-### P-002 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Kto dopisuje do `data/assets.json`
-Propozycja: Grafik jest właścicielem; `perki/00` §3 każe projektantowi dopisywać wpisy `missing`; Animator dopisuje wpisy animacji.
-Opcje: A) plik współdzielony: Grafik właściciel, Projektant tylko nowe id ze statusem `missing`, Animator wpisy animacji B) tylko Grafik (rekomendacja: A)
-Dotyczy: ZESPOL (własność plików), perki/00 §3
-Status: przyjęta → D37 (31.10.2026)
-
-### P-003 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Dane postaci: `data/characters/`
-Propozycja: ZESPOL daje `data/characters/` Mechanikowi, M11 mówi „projektant: 5 postaci jako dane”.
-Opcje: A) liczby boon/bane pisze Projektant w `data/characters/`, klasę `CharacterDef` Mechanik B) wszystko Mechanik (rekomendacja: A)
-Dotyczy: ZESPOL, M11
-Status: przyjęta → D38 (31.10.2026)
-
-### P-004 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Generator `tools/data/gen_upgrade_nodes.py`
-Propozycja: M10 przypisuje go projektantowi, ale `tools/` należy do Reżysera.
-Opcje: A) Reżyser tworzy narzędzie, Projektant je uruchamia B) Projektant dostaje wyjątek we własności (rekomendacja: A)
-Dotyczy: M10, ZESPOL
-Status: przyjęta → D39 (31.10.2026)
-
-### P-005 · 2026-10-31 · kustosz (zebrane z raportów agentów) · `hit_frame` i liczenie klatek animacji
-Propozycja: `grafika/05_animacje.md` §12 → `data/anim/<rzecz>.json`; M0 → meta `.tres`; Animator przyjął `data/assets.json` + meta `.tres`. Tabele w 05 liczą klatki od 1, `anim.py` od 0.
-Opcje: A) `assets.json` + meta `.tres`, w JSON liczenie od 0 (tabele w 05 opisać „od 1”) B) `data/anim/*.json` (rekomendacja: A)
-Dotyczy: grafika/05, M0, `tools/art/anim.py`
-Dodatkowo: M0:147 i M2:159 odwołują się do `docs/grafika/animacje.md`, a istnieje `grafika/05_animacje.md` (rekomendacja: rozszerzać `05_animacje.md`, bez nowego pliku).
-Status: przyjęta → D40 (31.10.2026)
-
-### P-006 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Akcja pomocników: 8 czy 10 klatek
-Propozycja: `STYL_GRAFICZNY.md` §5.7: 8 klatek / hit 4; taśmy i `grafika/05_animacje.md`: 10 klatek / hit 5.
-Opcje: A) taśmy (10 klatek, hit 5) B) STYL (8/4) (rekomendacja: A; poprawić STYL – to plik autora)
-Dotyczy: STYL §5.7, grafika/05, assets
-Status: przyjęta → D41 (31.10.2026)
-
-### P-007 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sekcja „Animacje” w systemie designu
-Propozycja: Sekcja nie istnieje; animacje są opisane w sekcjach tematycznych. ZESPOL i definicje agentów zakładają osobną sekcję/grupę Animations.
-Opcje: A) zostać przy sekcjach tematycznych i poprawić ZESPOL oraz definicje agentów B) założyć osobną sekcję (rekomendacja: A)
-Dotyczy: ZESPOL, `.claude/agents/animator.md`, grafik
-Status: przyjęta → D42 (31.10.2026)
-
-### P-008 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Wzór statu
-Propozycja: M1: `base × Π mult + Σ add`; `perki/00` §5.3: `(base + Σ add) × (1 + Σ pct) × Π layer`.
-Opcje: A) wzór z `perki/00` §5.3 B) wzór z M1 (rekomendacja: A; poprawić M1)
-Dotyczy: M1, perki/00 §5.3, `StatLayer`
-Status: przyjęta → D43 (31.10.2026)
-
-### P-009 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Nazwy typów efektów
-Propozycja: Kamienie: `stat_mod`, `add_sand_instant`, `event_hook`; `perki/00` §5.1: `add`, `mult`, `timed`, `trigger`.
-Opcje: A) ustala Mechanik w M0 przy zakładaniu `effects_catalog.json` (razem z Projektantem) i poprawia drugą stronę B) wybrać jeden zestaw teraz (rekomendacja: A)
-Dotyczy: M0, M5, M8, perki/00 §5.1
-Status: przyjęta → D44 (31.10.2026)
-
-### P-010 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Sygnatura `GameAPI.decide`
-Propozycja: `SLOWNIK.md` §10: `decide(action_id, args)`; M0: `decide(action: Dictionary)`.
-Opcje: A) wersja z M0, SLOWNIK do poprawy B) wersja ze SLOWNIKA (rekomendacja: A)
-Dotyczy: SLOWNIK §10, M0, CLAUDE.md
-Status: przyjęta → D45 (31.10.2026)
-
-### P-011 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Stare nazwy autoloadów w `mechaniki/00` i `01`
-Propozycja: Występują `GameState`, `MetaState`, `Stats`, `Data` – nazwy zakazane w SLOWNIK §11.
-Opcje: A) zamienić na `Run`, `Meta`, `EffectSystem`/`StatLayer`, `DB` (rekomendacja: A; plik Mechanika – prośba Q-011 w KOLEJKA)
-Dotyczy: mechaniki/00, mechaniki/01, SLOWNIK §11
-Status: przyjęta → D46 (31.10.2026)
-
-### P-012 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Pole `milestone` w `effects_catalog.json`
-Propozycja: Mechanik dodał pole do schematu, M0 go nie ma.
-Opcje: A) dodać do schematu w M0 B) pominąć (rekomendacja: A)
-Dotyczy: M0, effects_catalog
-Status: przyjęta → D47 (31.10.2026)
-
-### P-013 · 2026-10-31 · kustosz (zebrane z raportów agentów) · „Krzywy Bęben” czy „Krzywa Kość”
-Propozycja: `mechaniki/11` i M9: Krzywy Bęben; `perki/03`: Krzywa Kość (Bęben wycofany z ekranem Hazard).
-Opcje: A) Krzywa Kość wszędzie B) Krzywy Bęben (rekomendacja: A)
-Dotyczy: mechaniki/11, M9, perki/03
-Status: przyjęta → D48 (31.10.2026)
-
-### P-014 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Ruletka i zakłady w dokumentach
-Propozycja: `mechaniki/15` §7 i `agenci/Analityk – plan.md` nadal opisują Ruletkę i zakłady.
-Opcje: A) oznaczyć jako wycofane / POZA_MVP i przepisać wzmianki (plan Analityka: autor lub Reżyser; kopia w `zrodla/` zostaje) B) zostawić (rekomendacja: A)
-Dotyczy: mechaniki/15 §7, Analityk – plan.md
-Status: przyjęta → D49 (31.10.2026)
-
-### P-015 · 2026-10-31 · kustosz (zebrane z raportów agentów) · Własność `scripts/sim/`
-Propozycja: ZESPOL i `00_przeglad` §2 dają `scripts/sim/` Mechanikowi, M13 §5/§13 każe Analitykowi pisać boty w GDScript.
-Opcje: A) runner i `bot_base.gd` – Mechanik; boty strategii `bot_*.gd` – Analityk (od M2), bo to narzędzie pomiarowe, nie logika gry B) całość Mechanik (rekomendacja: A)
-Dotyczy: ZESPOL, 00_przeglad §2, M13
-Status: przyjęta → D50 (31.10.2026)
-
-### P-016 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Tryb krwi w `Settings`
-Propozycja: `grafika/01_przeniesienie_do_godota.md` używa `Settings.gore_full: bool`, a `00_przeglad`, M0 i `mechaniki/13` – `Settings.blood_mode` (full/reduced).
-Opcje: A) `blood_mode` (full/reduced) B) `gore_full` (rekomendacja: A; poprawić grafika/01)
-Dotyczy: grafika/01, 00_przeglad, M0, mechaniki/13
-Status: przyjęta → D51 (31.10.2026)
-
-### P-017 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Ścieżki scen ekranów
-Propozycja: `grafika/01` §6 podaje `scenes/counter/` itd.; `00_przeglad` §3.1 – `scenes/screens/<ekran>/`.
-Opcje: A) `scenes/screens/<ekran>/` B) osobne foldery per ekran (rekomendacja: A)
-Dotyczy: grafika/01 §6, 00_przeglad §3.1
-Status: przyjęta → D52 (31.10.2026)
-
-### P-018 · 2026-10-31 · kustosz (zebrane z raportu Grafika) · Rozmiar NinePatch
-Propozycja: M0: 12×12; `grafika/01`: 24×24 / 32×32.
-Opcje: A) ustala Grafik w M0 przy budowie Theme i poprawia drugą stronę B) 12×12 B2) 24/32 (rekomendacja: A)
-Dotyczy: M0, grafika/01, Theme
-Status: przyjęta → D53 (31.10.2026)
-
-Propozycje P-019…P-041 zostały zatwierdzone (P-019…P-031 przez autora, P-032…P-041 jako zatwierdzone rekomendacje Reżysera, D83) i przeniesione do sekcji 2 (D57–D58, D66, D69–D72, D78–D80, D84–D88, D93–D97). P-042…P-052 (M7) przeniesione do sekcji 2 (D100–D103, D105) albo odłożone do M9 (P-042, P-045, P-047 – D104; P-044 zastąpione przez P-050/P-052 → D101). P-055…P-057 (M8) przeniesione do sekcji 2 (D112–D114).
-
-### P-042 · 2026-11-04 · projektant-perkow (M7) · Wariant latowy Szczególnych (D23) – powrót w M9?
-Propozycja: D23 wyłączył wariant latowy Szczególnych (`zrodla/Lata.md` §3.3: Zegarmistrz zabity daje lata od razu, ocalony +0,25 roku/min, max 1 na życie, po 10. min). W M7 obowiązuje D23 (Szczególni nie dają lat). Ścieżka duszna ma jednak mniej źródeł lat niż krwawa (D95, P-039: Danina i Krwawa Godzina są krwawe; docelowo duszny „Chór/Ocaleni ~10” – `mechaniki/11` – dziś to tylko dłuższe życie). Wariant da się złożyć **bez nowego kodu**: drugi efekt Zegarmistrza w `data/choir_specials.json` `{"type": "add_years", "value": 1, "every_s": 240}` (= 0,25 roku/min; po 40 min ok. 10 lat = 10% Progu – na granicy L2), limit „1 na życie” daje już jedno miejsce Szczególnego w Chórze (`survivors.choir_special_seats` 1); warunek „po 10. minucie” wymagałby kodu (pomijamy). Wersja „zabity daje lata” odpada – zabicie ma już Trofeum (Zegar +0:30) i dublowałoby Naznaczonego.
-Opcje: A) zostaje D23 na stałe (Zegarmistrz w Chórze tylko +0:05/min) B) w M9: Zegarmistrz w Chórze dodatkowo +1 rok co 4:00 (dane, ROBOCZE), Analityk mierzy udział źródła (≤ 10% Progu) i różnicę krwawy/duszny do Progu C) decyzja w M9 po pomiarze Q-133 (ścieżka duszna z latami z czasu) – B tylko jeśli duszny dochodzi do Progu > 10% wolniej niż krwawy (rekomendacja: C)
-Dotyczy: D23, L2, `mechaniki/11` §2 (tabela źródeł), `mechaniki/06` (Szczególni w Chórze), `data/choir_specials.json`, `docs/perki/trofea_i_zsyp.md` §7, Q-133
-Status: zamknięta (→ D124: zostaje D23; po pomiarze P-062 wariant B za słaby) | wcześniej: odłożona do M9 (D104, opcja C – decyzja po Q-133; do tego czasu D23)
-
-### P-045 · 2026-11-04 · analityk (M7 → M9) · Lata z Naznaczonych ok. 7–20× ponad cel L2 przy Progu 100
-Propozycja: `balans.md` §5.1 zakłada ok. 30 lat z Naznaczonych na udany run (40–50 min, Próg 100). [sim] Lata/min (konto średnie, D7, Piec 20 s – `…-m7-dekompozycja-d7/`, `…-m7-naznaczeni/`): krwawy 5,6 (bez Tłumu) – 14 (Tłum 4), proba 6,1, automation 7,0, pol-na-pol 2,4–2,9, duszny 0,8–0,9 (Pokuta – lata przepadają); cel ≈ 0,6–0,75/min. Krwawy z Tłumem zbiera 100 lat w ok. 7 min; z P-043 B (2% + 1 pp) −22%. Każde zdarzenie mieści się w L2 (+4 = 4% Progu), suma – nie. Rozjazd krwawy/duszny ×7–15 (Pokuta nic nie daje – O6) to drugi problem dla D95/Q-133.
-Opcje: A) w M9 skalować lata za Naznaczonego (`victims.marked_kill_years` 4 → 1, `marked_spare_count` 6 → 2) – sweep z Progiem B) limit lat z Naznaczonych na życie (np. 30) – kod C) decyzja w M9 po pomiarze z Progiem i Kajdanami (rekomendacja: C z sweepem A w briefie M9 – dziś Lata nie mają skutku)
-Dotyczy: O6, L2, `balans.md` §5.1, `data/balance.json → victims.marked_*`, M9, P-042, Q-133
-Status: zatwierdzona (→ D140, P-058 A) | wcześniej: odłożona do M9 (D104; decyzja razem z Q-133). Pomiar po P-043 B [sim] `…-m7-d83-naznaczeni/`: krwawy D7 9,3 [8,0–10,3] lata/min (zabójstwa 80, ocalenia 27, Klepsydry 13 lat/życie) – nadal ok. ×13 ponad cel; regresja D7: krwawy 9,6, automation 5,3, proba 4,1, pol-na-pol 1,9, duszny 0,8
+Rozstrzygnięte propozycje (zatwierdzone, przyjęte, zamknięte, odrzucone) są w [`DECYZJE_HISTORIA.md`](DECYZJE_HISTORIA.md). Tu zostają tylko otwarte i odroczone.
 
 ### P-047 · 2026-11-04 · analityk (M7) · Tłum dominuje Sito; Sito nie jest ujściem Dusz w czas
 Propozycja: [sim] `…-m7-tlum-sito/`, `…-m7-tlum-sito-piec10/`, `…-m7-tlum/`, `…-m7-tlum-piec10/`, `…-m7-tlum-dzwignie/`, `…-m7-tlum-piec5/` (konto średnie D7). pol-na-pol (Piec 10 s): nic 720 / Sito 4 712 / Tłum 4 **1200** [986–1200] / oba 781 s – Tłum zawsze wygrywa (alarm „jedna ścieżka dominuje”). Duszny: Sito −9% (627 vs 687 s), Tłum 0% – Sito daje Dusze (+30%), ale Dusze nie mają ujścia w czas poza Okupem (D95). Krwawy z 2 Katami przy Tłumie 4: Zsyp pełny 30% życia (próg 25%; bez pomocników 38%), łup z Katami +73% (595 → 1028/min – pomocnicy przy Tłumie 4 się opłacają); Passa ×2,0 przez 59–77% życia (snowball). Źródło czasu Tłumu to **liczba** ofiar (limit zabójstw 15 s/min dobity, Piec, Okup), nie wycena: wycena Tłumu 0,8/0,6/0,5/0,4 – łup −37%, życie bez zmian (1184 vs 1200 s); interwały sprzed Q-080 (13/11/9/7 s) – 1200 s. Bez Pieca Tłum daje +7% (krwawy) / +14% (pol-na-pol).
@@ -930,54 +857,6 @@ Opcje: A) dodać w M8 B) po MVP, po teście Ręki (rekomendacja: B – najpierw 
 Dotyczy: E4, D18, `mechaniki/10` §Ręka
 Status: otwarta (odłożona przez Reżysera przy M8). Pomiar M8 [sim]: spalone przy pełnej Ręce 0/167 – boty grają kartę od razu (`card_play_rate` 1,0), więc częstość pełnej Ręki u człowieka nieznana (test zbiorczy)
 
-### P-058 · 2026-11-07 · analityk (M9) · Lata z Naznaczonych – wartości (rozstrzygnięcie P-045)
-Propozycja: [sim] przy prawdziwym Progu 100 krwawy w „życiu D7” zbiera 10,3 [9,4–11] lat/min, z tego Naznaczeni 8,4 [7,3–9,4] (81% lat, czas 10%) i wygrywa Krąg I w ~11 min w 1/6 (sweep) – 1/4 (regresja) żyć – alarm `lives_to_win < 8`. Zestaw **H** (dane, bez kodu): `victims.marked_kill_years` **4 → 1**, `victims.marked_trial_death_years` **4 → 1**, `victims.marked_spare_count` **6 → 2** (raty 1 rok / 30 s), `trophies.special.marked_years` **2 → 0** (Klepsydra Naznaczonego zostaje Trofeum bez lat), `victims.marked_base_pct` **2 → 1**, `victims.marked_pity_pp` **1 → 0,25** (zmiana O6/D100: ok. 3–4% zamiast 8,7% zwykłych ofiar). Wynik H (D7, 6 seedów): krwawy Naznaczeni **0,94 [0,80–1,21] roku/min**, podział lat czas 38 / Naznaczeni 33 / Danina 22 / Krwawa Godzina 8% (cel mechaniki/11: 40 / 30 / 20 / hazard 10 ✓), 0 wygranych w życiu D7, życie krwawego 658 → 817 s (mniej Kajdan); proba 0,52, automation 0,47, pol-na-pol 0,19, duszny 0,11. Sam podział wartości bez częstości (C: 1/1/2/0 przy 2% + 1 pp) daje 2,2/min (×3 celu); +1 rok to najmniejsza czytelna liczba, więc druga dźwignia to częstość.
-Opcje: A) H (rekomendacja – jedyny zestaw danych w celu ±30%; konto-pozne: krwawy 1,3 → ok. 0,9/min) B) E: 1/1/2/0 + 1% + 0,5 pp (krwawy 1,35/min, Naznaczeni 41% – częstość bliżej D100) C) limit lat z Naznaczonych na życie (np. 30, kod – Mechanik) przy dzisiejszej częstości
-Dotyczy: O6, D100, L2, P-045, `data/balance.json → victims.marked_*`, `trophies.special.marked_years`, `balans.md` §5.1/§7, `mechaniki/05` §2.7, `mechaniki/11` §2; [sim] `sim/wyniki/2026-11-07-m9-p045-naznaczeni{,-2,-pozne}/`
-Status: zatwierdzona (→ D140)
-
-### P-059 · 2026-11-07 · analityk (M9, Q-178) · Kajdany: ogólne bolą, stylowe prawie martwe
-Propozycja: [sim] koszt każdych Kajdan (`m9-kajdany-koszt`: wymuszony wybór jednej karty w ~4. roku życia D7, 6 botów × 6 seedów, pary seedów): **Ciężki Piasek −16% życia (krwawy −26%)**, Krótszy Lont −5%, Lichwa −3% (krwawy −10%), Złodziej Lat 0% życia i −9…−53% lat; stylowe w swój styl: Suche Żyły krwawy +3% życia / 0% lat (−12% Krwi), Tępe Ostrza +4% / −10% lat, Zimny Chór duszny +2%, Krzywa Kość proba −3%, Zardzewiałe Tryby 0…+11%, Głuchy Kat 0%, Ślepy Spowiednik automation **+14%**, Bunt (Ostatnie) automation **+29%** – pomocnicy kosztują bota więcej, niż dają. Waluty nie zamieniają się w czas (limit C3, D95), więc karta tnąca Krew/Dusze nie boli. Oferta ma zawsze 1 kartę ogólną – rozsądny gracz bierze kartę stylową (najtańszą), czyli „demon celuje w styl” nie działa. Weryfikacja jednej zmiany na wariant (`m9-kajdany-strojenie`): `shackles.heavy_sand.value` **1,2 → 1,1** → −9% (krwawy −13%); **Suche Żyły**: efekt `blood_mult_verdict` ×0,75 → **`kill_bonus_cap_s_per_min` ×0,5** (limit piasku za zabójstwa 15 → 7,5 s/min) → krwawy −14% życia / −23% lat, inni −2…−9%; `shackles.crooked_die.value` **0,8 → 0,6** → proba −10%. Bez skutku: Zimny Chór 0,4 (duszny +3%), Zardzewiałe Tryby 1:00 co 2:00 (±5%).
-Opcje: A) trzy zmiany zweryfikowane (Ciężki Piasek 1,1, Suche Żyły → limit C3 ×0,5, Krzywa Kość 0,6) + Projektant przerabia Zimny Chór / Zardzewiałe Tryby / Głuchego Kata / Ślepego Spowiednika na efekty w czas lub lata (np. Zimny Chór: Okup max 5% – `stats.json` `ransom_cap` min 0,15 dziś to blokuje; Spowiednik/Kat: utrzymanie ×2) B) tylko A bez przeróbek C) bez zmian (rekomendacja: A; pomiar od nowa w M13 z botem, który wybiera najtańszą kartę)
-Dotyczy: D31, L4, Q-178, `data/shackles/*.tres`, `balance.json → shackles.*`, `stats.json` (`ransom_cap` min), `perki/03` §5, KATALOG „Niepokój i Kajdany”; [sim] `sim/wyniki/2026-11-07-m9-kajdany-{koszt,strojenie,strojenie-2}/`
-Status: zatwierdzona (→ D141)
-
-### P-060 · 2026-11-07 · analityk (M9, D112) · Czerwona Koperta `bad_chance` 0,2 → 0,1
-Propozycja: [sim] po M9 („życie D7”, krwawy, seedy 11–16, pary): Czerwona dziś −6,1% życia vs bez Kopert; z `envelopes/red.bad_chance` **0,1**: **0,0%** (Blizny +8%, lata +7%) – kryterium D112 „Δ ≥ −3%” spełnione. Duszny Czerwonej nie kupuje (0%).
-Opcje: A) `data/envelopes/red.tres` `bad_chance` 0,2 → 0,1 (E1: „20% złych” → „10% złych”; zostaje różnica z Szarą w cenie i rzadkości) B) bez zmian (rekomendacja: A)
-Dotyczy: E1, D112, `data/envelopes/red.tres`, `balans.md` §4.4, `mechaniki/10` §3; [sim] `sim/wyniki/2026-11-07-m9-koperty-lata/`
-Status: zatwierdzona (→ D142)
-
-### P-061 · 2026-11-07 · analityk (M9, P-056/D113) · Czarna i Popielata po Latach
-Propozycja: [sim] (te same seedy co M8): Czarna −45% życia (krwawy −40%, duszny −58%), −60% lat, −48% Blizn – karty lat z Czarnej nie odrabiają ceny 2:00 piasku; Popielata −6% życia, −9% Blizn. Lata nie zmieniły wniosku D113: Czarna to pułapka (≈ −1,25 s życia na 1 s ceny), hazard nie kończy żyć hazardzisty (0%).
-Opcje: A) D113 C – Czarna świadomie „brave or stupid”, bez dodatniego EV, opisane w UI tylko ceną B) D113 B – wyższa wypłata (np. rzadkość 7 częściej, Lata ×2) – pomiar w strojeniu M13 C) cena 2:00 → 1:00 (M8: tańsza nie pomogła) (rekomendacja: A teraz, B do strojenia M13)
-Dotyczy: E1, D113, P-056, `data/envelopes/black.tres`, `ash.tres`; [sim] `sim/wyniki/2026-11-07-m9-koperty-lata/`
-Status: zatwierdzona (→ D143)
-
-### P-062 · 2026-11-07 · analityk (M9, Q-133 / P-047 / P-042) · Ścieżka duszna po Latach
-Propozycja: [sim] z P-058 H duszny zbiera 1,04 lat/min (89% z czasu – Naznaczony w Pokucie daje 0, O6), krwawy 2,86 (Danina 22%, Krwawa Godzina 8%) – iloraz 0,36; dziś 2,00 vs 10,3. Duszny dochodzi do Progu wyraźnie > 10% wolniej (warunek P-042 B spełniony), ale [papier] P-042 B (Zegarmistrz w Chórze +1 rok / 4:00) dodaje średnio ok. 4–5 lat na 45 min (Szczególni 0,4% ofiar → pierwszy Zegarmistrz ok. 27. minuty) – za mało. Sito (P-047 B) nie ma ujścia w czas ani w lata – bez zmian od M7. Potrzebne źródło lat dusznego ≈ +0,6–0,8 roku/min.
-Opcje: A) Naznaczony w Pokucie = raty jak ocalenie w Próbie (2 lata) – kod (O6, `resolve_system`), szac. +0,7/min dla dusznego B) Okup daje +1 rok za poziom (dane? – Mechanik) C) P-042 B (dane) + A D) bez zmian, różnica jako cecha stylu (rekomendacja: A, pomiar po kodzie; P-042 zostaje D23)
-Dotyczy: O6, D23, D95, D104, P-042, P-047, Q-133, `mechaniki/05`, `mechaniki/11` §2; [sim] `sim/wyniki/2026-11-07-m9-p045-naznaczeni-2/`
-Status: zatwierdzona (→ D144)
-
-### P-063 · 2026-11-07 · analityk (M9, Q-165/D115) · Udane życie 40–50 min jest dziś nieosiągalne
-Propozycja: [sim] kampania od świeżego konta (40 żyć × 3 boty × 3 seedy): **0/18 wygranych** (dziś i z P-058 H); życie 5 / 10 / 15 / 40 = 362 / 505 / 530 / 505 s (krwawy), 228 / 225 / 305 / 389 (duszny), 410 / 410 / 553 / 642 (pol-na-pol) – D7: 360–480 / 600–900 / – / 2400–3000. Konto późne (26 perków): 15 żyć, 0/18 wygranych, życie płaskie 4–8 min. [papier] odpływ netto ≥ 1 × (1 − Okup 0,15) − limit zabójstw 15 s/min (0,25 s/s) = **0,6 s/s**, więc życie ≈ piasek startowy / 0,6 + jednorazówki (Upust, karty, Ostatnia Szansa) = 6–13 min na każdym koncie; 45 min wymaga ok. 1 600 s kupionego piasku na życie. Wygrana istnieje dziś tylko dzięki Naznaczonym (krwawy D7 w 11 min). Blizny/życie 6–46 (cel 80–90), perki po 10 życiach 8–13 (D70 ≥ 7 ✓), po 40 życiach 14–18 z 34. Wzór Blizn nie jest wąskim gardłem – jest nim długość życia.
-Opcje: A) zostawić Próg 100, zmienić cel D7 „udane życie 40–50 min” na ok. 15–20 min i przyspieszyć lata z czasu (`years.time_rates` ok. 3 / 4,5 / 6 na min – lata ×3) B) zachować 40–50 min: późne perki/węzły podnoszą limit C3 (`kill_bonus_cap_s_per_min`) i `ransom_cap` (zmiana C3 – autor) C) Próg Kręgu I 100 → ok. 40 przy dzisiejszych latach (rekomendacja: decyzja autora przed strojeniem D115; Analityk policzy wybrany wariant kampanią – A i C to dane, B to kod i nowe węzły)
-Dotyczy: D7, D115, C3, L1, Q-165, `balance.json → years.time_rates`, `hourglass.kill_bonus_cap_s_per_min`, `counter.ransom_cap`, `data/circles.json`; [sim] `sim/wyniki/2026-11-07-m9-kampania-{nowe,pozne}/`
-Status: zatwierdzona (→ D145, opcja B; cel D7 40–50 min zostaje, dźwignie w M10)
-
-### P-064 · 2026-11-07 · analityk (M9, weryfikacja P-062 A) · 3 raty za ocalonego / Pokutę Naznaczonego
-Propozycja: [sim] po wdrożeniu P-062 A („życie D7”, 6 seedów, pary): raty z Pokuty dają dusznemu **+0,51 roku/min** (1,04 → 1,53) vs `victims.marked_penance_spare` false – poniżej celu +0,6–0,8. `victims.marked_spare_count` **2 → 3**: duszny **+0,70** ✓ (1,72 lat/min), krwawy Naznaczeni 1,00 → 1,13 roku/min (cel P-058 ≤ ok. 1,2), podział krwawego 36 / 37 / 22 / 7 (czas / Naznaczeni / Danina / KG), pol-na-pol +0,36, życie bez zmian (±1%).
-Opcje: A) `marked_spare_count` 3 (rekomendacja – jedna liczba, w celu P-062) B) zostaje 2 (duszny +0,51)
-Dotyczy: P-058, P-062, O6, `data/balance.json → victims.marked_spare_count`; [sim] `sim/wyniki/2026-11-07-m9-weryfikacja-lat{,-raty3}/`
-Status: zatwierdzona (→ D146)
-
-### P-065 · 2026-11-07 · analityk (M9, Q-184) · Bunt: utrzymanie ×3 zamiast ×2
-Propozycja: [sim] (`…-2-m9-kajdany-koszt`, wymuszony wybór, automation, 6 seedów): Bunt ×2 → życie **−5,8%**, lata −8% (cel „< 0” spełniony, ale najsłabsze z Ostatnich: Pęknięta Klepsydra −29%, Zamknięta Rzeźnia krwawy −53% lat, Wyschnięte Źródło −29% lat); `shackles.mutiny.upkeep_mult` **3** → **−14,2%** życia, −15% lat (duszny −6%, reszta 0).
-Opcje: A) ×3 (rekomendacja – Ostatnie mają boleć jak pozostałe; max statu 3,0) B) ×2
-Dotyczy: P-059 A, Q-184, `data/balance.json → shackles.mutiny.upkeep_mult`
-Status: zatwierdzona (→ D147)
-
 ### P-066 · 2026-11-07 · mechanik (M9, Q-174 c) · `trial_survive_floor` → `trial_survive_max`
 Propozycja: stat `trial_survive_floor` (Głusi Grzesznicy: Próby max 40%) działa jak **górny** limit szansy Próby – nazwa myląca. Zmiana nazwy na `trial_survive_max` (stat, `stats.json`, Kajdany, SLOWNIK §12) w osobnym kroku Mechanika.
 Opcje: A) rename w M10/M12 (rekomendacja: A, drobny koszt, F9 przy nazwach) B) zostaje (opisane w SLOWNIK jako wyjątek)
@@ -991,61 +870,12 @@ Rekomendacja: A albo B (dane: łup jest w nadmiarze – krwawy kończy życie z 
 Dotyczy: U1, U2, D3, D3b, `data/balance.json → upgrade_tree`, `data/upgrade_nodes/*.tres`, `docs/perki/02_drzewko_maszyny.md`; [sim] `sim/wyniki/2026-11-07-2-m10-drzewko/`, `…-m10-polityki-d7{,-2}/`, `…-m10-cost-growth/`, `…-m10-double-dragnet/`, `…-m10-dragnet-tani/`, `…-m10-drzewko-darmo/`
 Status: odroczona do M13 (D153; kierunek opcja B)
 
-### P-068 · 2026-11-07 · analityk (M10, D145, Q-187 c, Q-194 d) · RACHUNEK RZEŹNIKA martwy – limit zabójstw do ŁAŃCUCHA OKUPU (wariant B briefu)
-Propozycja: [sim] węzły D145 osobno („życie D7”, 6 seedów × 5 botów, czyste ścieżki, Okup u każdego bota): **ŁAŃCUCH OKUPU** (`hook_rc_3`, ścieżka 90 s) krwawy +20%, automation +9%, pol-na-pol +3%, duszny −12% (Dusze na Okup 4–6 zamiast Chóru – nie obowiązkowy); **RACHUNEK RZEŹNIKA** (`spring_kc_6`, ścieżka 430 s) **0 zakupów** w 30 życiach (rezerwa 120 s), sama ścieżka BUILD 0–5 −21…−42% – martwy; limit C3 krwawego tnie 80–110 razy na życie, więc dźwignia działa, tylko jest za drogo. `hook_rc_3` podnosi też `kill_bonus_cap_s_per_min` +15 (`extra`, jeden węzeł, 40 s): krwawy **+45%** (1 002 → 1 338 s), chciwy **+74%** (951 → 1 756 s), automation +18%, duszny i pol-na-pol +5,5%; bez nieskończonego życia (okno 60 s maks. −0,08 s/s; stres `hourglass.rate` 0,96: mediana −0,138 s/s = rachunek perki/02 §2.5, 0 żyć do 80:00). Alternatywy zmierzone: C3 w SPRING NOTABLE (120 s, ścieżka 170 s) −10…−22% (za drogo); C3 na BUILD k 2 (25 s) jak wariant B, ale duszny −10% i węzeł wczesny wbrew D145. Kampania konto nowe → 40 żyć: krwawy życie 15 / 20 / 40 = 597 / 1 176 / 1 188 s (bez P-068: 328 / 391 / 660), maks. 2 308 s; duszny i pol-na-pol bez zmian; 0/9 wygranych.
-Opcje: A) `hook_rc_3` = `ransom_cap` +0,15 + `extra` `kill_bonus_cap_s_per_min` +15 (RANSOM CHAIN podnosi oba limity; 40 s, ranga IV), `spring_kc_6` wraca do BUILD −5 s albo dostaje inną premię (Projektant) B) zostaje (RACHUNEK martwy, krwawy bez dźwigni C3) C) RACHUNEK tańszy na k 6 (`price_mode node`, ~40 s) – ścieżka 260 s nadal blokuje
-Rekomendacja: A (jedna zmiana danych, struktura D3 bez zmian; skok mocy chciwego ×1,74 – blisko progu 1,8 – obserwować).
-Dotyczy: D145, D148, U2, `data/upgrade_nodes/hook_rc_3.tres` (`extra`), `data/upgrade_nodes/spring_kc_6.tres`, `docs/perki/02_drzewko_maszyny.md` §2.5; [sim] `sim/wyniki/2026-11-07-m10-polityki-d7-2/`, `…-m10-d145-strojenie/`, `…-m10-stres-odplyw/`, `…-m10-kampania-nowe/`
-Status: zatwierdzona (→ D150)
-
-### P-069 · 2026-11-07 · analityk (M10, D145, D149, Q-165) · 40–50 min z dźwigniami D145 nieosiągalne – Okup do −40% domyka krzywą krwawego
-Propozycja: [sim] kampania konto nowe → 40 żyć (3 boty × 3 seedy 4000–4002, max 80 min/życie): z drzewkiem w danych **0/27 wygranych** w każdym wariancie (polityka z profili, czysta ścieżka D145, P-068); najlepsze życie 2 308 s (krwawy + P-068), mediana życia 30–40 krwawego 1 188 s, dusznego 290 s, pol-na-pol 391 s; konto-pozne (26 perków) 15 żyć: 4–10 min, 0/27. Dźwignie spoza drzewka zmierzone na „życiu D7” z P-068 (6 seedów): Upust +10 pp/zakup krwawy +14%, Upust +0:30 +15%, start +60 s −14…+14% (szum) – żadna nie daje 40 min. Odpływ netto przy Okupie −30% + C3 30 = −0,165 s/s (krwawy ~22 min); stałe ×0,857 (≈ Okup **−40%**: 0,60 tempa) daje 37–47 min. **Weryfikacja kampanią** (krwawy, P-068 + tempo ×0,857 jako przybliżenie Okupu −40%): **3/3 wygranych**, `lives_to_win` 17 / 20 / 21 (cel 15–25 ✓), udane życie 2 282 / 2 282 / 2 822 s (cel 2 400–3 000 – na granicy), czas kampanii do wygranej 4,6–4,9 h (cel 6–10 h – za krótko, przybliżenie działa od 1. sekundy każdego życia, a nie od 8. stopnia Okupu), życie 1 / 5 / 10 = 316 / 370 / 741 s; okno 60 s nadal < 0. Duszny i pol-na-pol tej dźwigni nie zmierzono w kampanii (duszny: 2 lata/min – do Progu potrzebuje ~55 min niezależnie od piasku).
-Opcje: A) `ransom_cap` maks. 0,30 → **0,40** (stats.json), ŁAŃCUCH OKUPU +0,25 (0,15 → 0,40), `counter.ransom_prices` 8 stopni (np. … 800 / 1 200 / 1 600) – zmiana D145 (decyzja autora); pomiar kampanią po wdrożeniu B) zostaje D145 (−30%), cel D7 „udane życie” ok. 20–25 min dla krwawego (P-063 A w wersji z Okupem) C) zostaje i czekamy na Pakty/Kręgi (M11+) – dziś nie ma czego mierzyć
-Rekomendacja: A, razem z P-068 A (bez P-068 Okup −40% sam nie wystarczy krwawemu – limit C3 tnie 80–110 razy na życie).
-Dotyczy: D7, D145, D148, D149, C6, Q-165, `data/stats.json → ransom_cap.max`, `data/upgrade_nodes/hook_rc_3.tres`, `data/balance.json → counter.ransom_prices`; [sim] `sim/wyniki/2026-11-07-m10-kampania-{nowe,pozne,p069}/`, `…-m10-d7-dzwignie/`, `…-m10-stres-odplyw/`
-Status: zatwierdzona (→ D151)
-
-### P-070 · 2026-11-08 · analityk (M10, Q-197 b, D149, po P-068 A / P-069 A) · Krzywa D7 na danych: koniec trafiony u krwawego, wczesna krzywa i godziny chybione – żadna jedna liczba tego nie domyka
-Propozycja: [sim] kampania konto nowe → 40 żyć na danych (bez nadpisań tempa), ścieżka D145 + Okup, 3 boty × seedy **8000 / 9000 / 10000** (niezależne – seed życia = seed + numer życia, więc 4000–4002 z wcześniejszych kampanii, także P-069 „3/3”, to przesunięte kopie jednej sekwencji): krwawy **wygrywa w 2/3 sesji** (`lives_to_win` 18 / 17 ✓, trzecia 0 w 40), udane życie 2 274 / 2 613 s ✓; ale czas kampanii do wygranej **2,1 h** (cel 6–10 h ✗), życie 1 / 5 / 10 = 269 / 218 / 222 s (cel 180–240 / 360–480 / 600–900 – 5 i 10 ✗); duszny i pol-na-pol 0/6 (duszny 167–281 s przez 40 żyć) – 100% wygranych to krwawy. Zmierzone dźwignie (jedna naraz; sweep 15 żyć seedy 5000–7000, weryfikacja 40 żyć 8000–10000): **Okup tańszy w stopniach 4–8** (`counter.ransom_prices` 25/50/75/100/150/200/300/400) – krwawy 3/3, `lives_to_win` 18/19/22, ale 3–4 wygrane na sesję, jedno życie do 80:00 i okno 180 s ≥ 0 (nieskończone życie), godziny 2,7 h, życie 5/10 bez zmian – **odrzucone**; **Blizny ×1,5/min** (`life.scars_per_minute` 1,0 → 1,5) – krwawy 2/3, `lives_to_win` 19/31, życie 5/10 bez zmian, dobre życie > 90 Blizn (D6 ✗) – **odrzucone**; **ceny drzewka ×0,5** (`upgrade_tree.cost_base` 10 → 5) – życie 5/10 bez zmian – **odrzucone**. Przyczyna wczesnej krzywej (A/B na tych samych seedach, `m10-wczesna-krzywa`): bot na ścieżce D145 przez pierwsze ~12 żyć kupuje tylko tor **RINGS** (`hook_rg_0–2`, +2 pierścienie za 50 s; ŁAŃCUCH poza budżetem) i to on skraca życie: krwawy życie 5 / 10 = **218 / 222 s vs 331 / 559 s bez drzewka** (Krew −55%, piasek z zabójstw −50%, lata 8 → 5), duszny −26…−32%, pol-na-pol −14…−27%; bez drzewka krzywa krwawego jest blisko D7 (life 10 = 559 s), ale życie 1 = 337 s (> 240). Godziny kampanii są krótkie, bo życia 1–15 trwają 3–5 min.
-Opcje: A) najpierw diagnoza RINGS (Q-198 – czy dodatkowy pierścień ma tak działać, czy to bot/kolejka Zsypu), potem kampania od nowa – bez zmiany liczb teraz B) ŁAŃCUCH OKUPU bez wymogu toru RINGS (sąsiad huba albo tor HOOK k 0 – zmiana struktury D145/D3, Projektant + Mechanik; liczby bez zmian) C) zostaje – cel D7 „6–10 h” i „życie 10 = 10–15 min” przy dzisiejszym drzewku nieosiągalny, wraca w M13 z P-067
-Rekomendacja: A (zmiana liczby bez diagnozy RINGS stroiłaby objaw; po Q-198 Analityk powtarza `m10/m10_kampania_dane_2`).
-Dotyczy: D7, D145, D149, D3, D6, P-067, `data/upgrade_nodes/hook_rg_*.tres`, `data/balance.json → counter.ransom_prices`, `life.scars_per_minute`, `upgrade_tree.cost_base`; [sim] `sim/wyniki/2026-11-07-m10-kampania-dane/`, `…-m10-kampania-dane-2/`, `…-m10-p070-sweep/`, `sim/wyniki/2026-11-08-{,2-,3-}m10-wczesna-krzywa/`
-Status: zatwierdzona (→ D152; uzupełnienie p. 3 opcja A)
-Uzupełnienie (analityk, 2026-11-08, po Q-198 i decyzji „opcja A” – D83): Q-198 = brak błędu (pierścienie 5–6 puste przy podaży 10 ofiar/min, strata = cena 50 s + kula śnieżna). [sim] (1) **Bramka ścieżki D145** „całe 90 s + rezerwa 120 s” (emulacja cenami w pamięci do czasu kodu – Q-199), kampania 40 żyć, seedy 8000/9000/10000: krwawy życie 1/5/10/15/20/40 = 337/331/559/810/1 053/1 072 s (było 269/218/222/447/1 762/1 073 – życie 5/10 +52% / +152%), ŁAŃCUCH od życia 13–15, **2/3 sesji wygrywa** (`lives_to_win` 19 / 31, udane życie 2 282–3 393 s, czas do 1. wygranej 3,5 / 6,6 h); duszny 0/3 (217–329 s), pol-na-pol 0/3 (272–410 s); 1 życie z oknem 180 s +0,06 (krwawy, życie 20). Przy rezerwie 120 s i 50% nadwyżki (bramka 300 s) ŁAŃCUCH nie pada w 40 życiach – 0 wygranych. (2) **Skok ŁAŃCUCHA – jedna liczba**: `hook_rc_3.extra` `kill_bonus_cap_s_per_min` **+15 → +10** (C3 15 → 25 s/min): życie D7 ŁAŃCUCH / bez, seedy 1–6: krwawy ×1,69 → ×1,35, chciwy ×2,25 → ×1,79; weryfikacja seedy 7–12: krwawy ×2,14 → **×1,55**, chciwy ×2,15 → **×1,31** (≤ 1,8 ✓, duszny bez zmian ×0,91); cena 40 → 120 s nie działa (chciwy ×2,16, krwawy ×1,43, duszny ×0,81, okno 180 s +0,01). **Ale kampania z +10 (ta sama bramka i seedy): krwawy 0/3 wygranych** w 40 życiach (życie 20–40 = 570–1 066 s). Skok > 1,8 to mechanizm „przełamania” do 40 min – przy dzisiejszych liczbach cel „skok ≤ 1,8” i „udane życie 40–50 min” się wykluczają (wartości w wielokrotnościach 5: +10 albo +15).
-Opcje (p. 3): A) `extra` zostaje +15 – skok ŁAŃCUCHA ×1,7–2,2 akceptowany jako wyjątek D7 dla węzła D145 (jedyna droga do wygranej), obserwować w M13 B) +10 – skok ✓, ale 0 wygranych (cel D145 / D7 udane życie ✗) C) +10 i nowa dźwignia czasu poza ŁAŃCUCHEM w M13 (P-067)
-Rekomendacja (p. 3): A. Bramka zakupu (Q-199) zostaje w botach niezależnie od wyniku. Pozostałe chybienia D7 – czas kampanii (3,5–6,6 h przy celu 6–10 h, ale tylko krwawy), życie 1 krwawego 337 s (> 240), duszny i pol-na-pol bez wygranych (100% wygranych = krwawy) – do M13 (D149), bez strojenia teraz.
-[sim] `sim/wyniki/2026-11-08-m10-kampania-dane-3/`, `…-m10-kampania-dane-3b/`, `…-m10-lancuch-strojenie/`, `…-m10-lancuch-kc10-weryfikacja/`
-
 ### P-071 · 2026-11-08 · reżyser (zamknięcie M10, F9) · Ekran drzewka pokazuje zajętość pierścieni (`chute_full`), żeby gracz nie kupował pustych pierścieni
 Propozycja: na ekranie THE MACHINE (panel węzła toru RINGS `hook_rg_*` i/lub pasek stanu) pokazać liczbowo zajętość pierścieni Zsypu (np. `RINGS 4 · IN USE 2.3 · FULL 0×`) albo ostrzeżenie `FEW VICTIMS FOR MORE RINGS`, gdy `chute_full` w tym życiu = 0. Powód: Q-198 – dodatkowe pierścienie 5–6 prawie nigdy nie są zajęte (podaż ok. 10 ofiar/min), a ich zakup kosztuje 50 s w pierwszych sekundach życia (krwawy życie 5/10 −34/−60%); „demon oszukuje w słowach, nigdy w liczbach” (F9) – gracz powinien widzieć, że kupuje pusty pierścień. Poza zakresem M10 (kod bota ma tę samą bramkę – Q-199).
 Opcje: A) wiersz informacyjny w panelu węzła RINGS z `snapshot().chute` (zajętość, `chute_full_n`; bez nowych mechanik) B) tylko samouczek/podpowiedź demona (`TUT_*`) C) zostaje (gracz uczy się sam; M13 sprawdza botem nowicjusz)
 Rekomendacja: A (tani, tylko odczyt stanu), decyzja przy M13/UI.
 Dotyczy: F9, D3, `scripts/ui/upgrade_tree_screen.gd`, `NodeCard`, `docs/grafika/ekrany/upgrade_tree.md`; [sim] `sim/wyniki/2026-11-08-3-m10-wczesna-krzywa/`
 Status: otwarta
-
-### P-072 · 2026-11-08 · analityk (M11, Q-203, po Q-211) · H4: Pokutnik −18…−26% od Skazańca – Szklana Ścieżka nie daje Krwi, a każdy inny schemat jej wymaga; ceny ±15% nie są dźwignią
-Pomiar [sim] (macierz 5 postaci × 5 botów × 8 seedów, życie 1 = konto nowe, „życie D7” = konto-srednie + start 400 s; H4 = mediana ilorazów par tego samego seeda vs Skazaniec): po Q-211 (schemat startowy = Maszyna postaci) **Pokutnik** życie 1 / D7: krwawy −25 / −39%, duszny +2 / −3%, pol-na-pol −17 / −31%, automation −13 / −18%, hazardzista −36 / −39% → **średnia po stylach −18% / −26%** (H4 ✗); 0 Krwi w 100% żyć u 4/5 botów (`blood_zero_life` 1,00; schemat Klatki 15 Krwi, Skrzyni Kluczy po połowie obu walut – nieosiągalne, `first_schematic_buy` – brak). **Rzeźnik** średnio +6% / −2% (H4 ✓ średnio, rozrzut −23…+32%; Wyrok daje mu Dusze w 18–40 s, kupuje schemat Ścieżki – asymetria Wyrok ↔ Pokuta). **Dekompozycja** (przed Q-211, `characters/<id>.start_machine` = `key_chest` w pamięci): Rzeźnik i Pokutnik −2…+2% u wszystkich botów → 100% odchylenia to Maszyna startowa (H2), nie ceny. **Ceny**: `characters.butcher_verdict_cost` 0,80 / 0,85 / 0,90 → średnio −2,9 / −2,1 / −2,1% (D7), +6,5 / +6,2 / +6,0% (życie 1); `penitent_penance_cost` 0,85 → 0,70 i `penitent_verdict_cost` 1,15 → 1,00 (osobno i razem) → zmiana ≤ 0,5 pp – dźwignie z `perki/postacie.md` §3 martwe.
-Propozycja (jedna liczba): `data/schematics/key_chest.tres` `cost.currency` (dziś `schematics.cost.tier1.currency` 15) → **0** – schemat Skrzyni Kluczy darmowy (Skazaniec, Hazardzista i Zegarmistrz mają go już na starcie – dla nich bez zmian; Rzeźnik i Pokutnik dokupują Skrzynię za 0:20 piasku). Weryfikacja [sim] (`m11/m11_adapt3_*`, bot dokłada Skrzynię na początek `build_list`/`schematics.buy`, pary vs Skazaniec z profilem bazowym): **Pokutnik** D7 −6,9% (seedy 1–8) / **−9,4%** (seedy 9–16), życie 1 −6,1% / −3,2% (H4 ✓; było −26 / −18%); Rzeźnik D7 +4,0 / −1,9%, życie 1 +1,1 / +5,5% ✓; bez darmowego schematu (`adapt`) Pokutnik dalej −24% (D7) – nie stać go. Okno 180 s < 0 we wszystkich życiach. Zostaje: hazardzista-Pokutnik −14…−30% (styl bez Pokuty), krwawy-Rzeźnik ±20% (szum seedów, IQR ±15 pp).
-Opcje: A) schemat Skrzyni Kluczy za 0 (wyżej; H2 bez zmian, styl postaci = Maszyna startowa + dokupiona Próba) B) H2: Pokutnik startuje ze Skrzynią Kluczy (dekompozycja ±2%), ale wtedy plus/minus ±15% jest jedynym wyróżnikiem i wart 0–3 pp – postać bez stylu C) zostaje (Pokutnik = postać trudna, −18…−26%; zgłoszone odchylenie H4) D) zasada: Pokuta daje trochę Krwi (np. Skruszony) – zmiana łupu dla wszystkich postaci, poza zakresem M11.
-Rekomendacja: A. Do M13: boty strategii nie dokupują brakującej Próby same (profil `build_list` stały) – optymalizator to zrobi; czego symulacja nie pokazuje: czy gracz Pokutnikiem zauważy, że może (i musi) kupić Skrzynię – podpowiedź demona/`STYLE` na ekranie wyboru (Grafik/Projektant).
-Dotyczy: H2, H4, S1, Q-211, `data/schematics/key_chest.tres`, `data/characters/{butcher,penitent}.tres`, `docs/perki/postacie.md` §3; [sim] `sim/wyniki/2026-11-08-4-m11-macierz/`, `…-m11-dekompozycja/`, `…-2-m11-rzeznik-sweep/`, `…-2-m11-pokutnik-dzwignie/`, `…-m11-adapt3-{krwawy,duszny,pol-na-pol,automation,hazardzista}/`
-Status: zatwierdzona (→ D157; Reżyser wg D83, wdrożone w danych i kodzie M11)
-
-### P-073 · 2026-11-08 · analityk (M11, Q-203 p. 3, Q-204 a) · Minus Zegarmistrza (×1,2 czasu cyklu gracza) jest martwy – Zegarmistrz +10…+13% od Skazańca
-Pomiar [sim] (A/B `characters.clockmaker_manual_action` 1,0 / 1,2 / 1,35 / 1,5 / 2,0, 5 botów × 8 seedów, życie 1 i D7): średnia po stylach D7 +11,5 / +9,9 / +9,7 / +9,9 / +11,4%, życie 1 +7,4 / +11,7 / +11,3 / +8,3 / +5,8% – **bez zależności od mnożnika** (Maszyny czekają na ofiary, czas pracy cyklu nie jest wąskim gardłem; `manual_extra_work_s` 18–98 s pracy Maszyn/życie, 0 s piasku). Cały efekt = plus (Kat od 0:00): automation +18…+42%, pol-na-pol +7…+19%, krwawy −2…+12%, duszny +2…+10%. Weryfikacja bazy na seedach 9–16: D7 +10,2%, życie 1 +13,0% (H4 ✗, granica). Interpretacja „ręczne wejście ofiary ×1,2” (kamień §2) – nie do zmierzenia: położenie jest w logice natychmiastowe.
-Propozycja (zamiana minusa na liczbę, która kosztuje): minus Zegarmistrza `stat_mod manual_action_time_mult × 1,2` → `stat_mod helper_upkeep_mult_executioner × 3` (utrzymanie jego Kata 5 → 15 Krwi co 30 s; nowa ścieżka `characters.clockmaker_upkeep_mult` 3,0 – Projektant/Mechanik). [sim] (`characters/clockmaker.bane` w pamięci): ×3 – seedy 1–8 D7 **+4,7%**, życie 1 **+2,1%**; weryfikacja seedy 9–16 D7 **+7,5%**, życie 1 **+4,2%** (H4 ✓; automation dalej +10…+20% – styl, w którym Zegarmistrz ma być najlepszy); ×2 – +10,4 / +5,8% i +4,8 / +9,1% (na granicy). Okno 180 s < 0 we wszystkich życiach.
-Opcje: A) minus = utrzymanie Kata ×3 (wyżej; tekst np. „Your Executioner costs three times the Blood to keep”) B) ×3 obok ×1,2 (dwa minusy – łamie „1 plus i 1 minus”, H2) C) zostaje ×1,2 i zgłoszone odchylenie H4 +10…+13% (minus kosmetyczny) D) minus w czasie wejścia ofiary (nowy czas w logice – Mechanik; dziś nie do zmierzenia).
-Rekomendacja: A (zmienia D22 w części „minus” – decyzja autora). Uwaga D151: Zegarmistrz najbliżej nieskończonego życia ze wszystkich postaci (stres pełne limity od startu, krwawy: okno 180 s maks. **−0,003 s/s**, D145 + Cichy Piasek −0,019) – minus kosztujący Krew oddala go od progu.
-Dotyczy: D22, D22b, H2, H4, Q-204 a, `data/characters/clockmaker.tres`, `data/balance.json → characters.clockmaker_manual_action`, `docs/perki/postacie.md`; [sim] `sim/wyniki/2026-11-08-m11-zegarmistrz-ab/`, `…-m11-zegarmistrz-minus/`, `…-m11-zegarmistrz-weryfikacja/`, `…-2-m11-stres-odplyw/`
-Status: zatwierdzona (→ D158; Reżyser wg D83, wdrożone w danych i kodzie M11)
-
-### P-074 · 2026-11-08 · analityk (M11, Q-203 p. 5) · Odblokowania Pokutnika i Zegarmistrza zależą od stylu – u 3–4 z 5 stylów nie padają w 25 życiach
-Pomiar [sim] (kampania od świeżego konta, Skazaniec, 5 botów × 25 żyć, seedy 8000/9000/10000, ścieżka D145 jak `m10-kampania-dane-4`): Rzeźnik po życiu 2 i Hazardzista po 4 (zawsze przez liczbę żyć – 8:00 w jednym życiu pada dopiero ok. życia 13 u krwawego) – ✓. **Pokutnik** (5 rekrutacji łącznie): życie 3 u krwawego i automation (2 rekrutacje/życie), **nigdy** u dusznego, pol-na-pol i hazardzisty (Ocaleni do Chóru/Alembiku, 0 rekrutacji). **Zegarmistrz** (25 Lat w jednym życiu): życie 13 [13–17] tylko u krwawego; reszta – szczyt 9–14 Lat w życiu, **nigdy** (alarm `12_postacie` §7). Na seedach 11000–13000 pol-na-pol raz w 3 sesjach: Pokutnik 23, Zegarmistrz 25.
-Propozycja: `unlock.mode` `any` z drugim celem „liczba żyć” (jak Hazardzista): Pokutnik **5 rekrutacji LUB 6 żyć**, Zegarmistrz **25 Lat LUB 12 żyć** (nowe ścieżki `characters.unlock.penitent_lives` 6, `characters.unlock.clockmaker_lives` 12; `data/characters/{penitent,clockmaker}.tres` – Projektant; teksty `ANY ONE OF` już są). Weryfikacja [sim] (`DB.override_def characters/<id>.unlock`, seedy 11000/12000/13000): Pokutnik życie 3–5 (rekrutujący) / **6** (reszta), Zegarmistrz **11–12** u wszystkich 5 stylów (krwawy 11–12 – Lata i liczba żyć prawie razem); kolejność Rzeźnik 2 → Pokutnik 3–6 → Hazardzista 4 → Zegarmistrz 11–12 zachowana; wyniki żyć bez zmian (odblokowanie tylko po `life_settled`).
-Opcje: A) `any` + liczba żyć (wyżej) B) niższe progi celów (Zegarmistrz 10 Lat – pada u wszystkich w życiu 1–6, za wcześnie; Pokutnik 2 rekrutacje – dalej nigdy u stylów Chóru) C) zostaje (postać jako nagroda za styl – część graczy nie zobaczy 2 postaci w 25 życiach).
-Rekomendacja: A.
-Dotyczy: H3, `data/characters/{penitent,clockmaker}.tres`, `data/balance.json → characters.unlock`, `docs/perki/postacie.md` §1.2, `docs/mechaniki/12_postacie.md` §2.2; [sim] `sim/wyniki/2026-11-08-2-m11-kampania-odblokowan/`, `…-m11-kampania-odblokowan-p074/`
-Status: zatwierdzona (→ D159; Reżyser wg D83, wdrożone w danych i kodzie M11)
 
 ### P-075 · 2026-11-08 · kustosz (zamknięcie M11, styl D164) · Ikona minusa Zegarmistrza w trybie krwi ograniczonej: żetony czy klepsydry
 Propozycja: `icon_bane_clockmaker_reduced` pokazuje dziś kaptur Kata nad **3 żetonami** `flesh-dark` (zamiast 3 kropli krwi), czyli „3 × utrzymanie” bez krwi. Pytanie estetyczne (nieblokujące): zostawić żetony (spójne z `EffectChips` i ikonami kosztu) czy zamienić na klepsydry (spójne z walutą piasku; ale minus płaci się **Krwią**, więc klepsydry mogłyby mylić).
@@ -1063,28 +893,12 @@ Status: otwarta
 
 ### P-077 · 2026-11-09 · autor (uwaga z gry, przekazana przez reżysera) · Blizny lecą za szybko; wyrównanie balansu po M5
 Propozycja: po 10 min gry odblokowuje się dużo Drzewa Blizn – zbadać tempo Blizn i wyrównać balans przynajmniej po M5. Opcje: A) Analityk mierzy tempo Blizn/odblokowań i proponuje korekty cen/zysków B) odłożyć do M13 (rekomendacja: A, to uwaga autora, nie decyzja). Dotyczy: `docs/balans.md`, Drzewo Blizn, M13. Status: otwarta
+
 ### P-078 · 2026-11-09 · autor (uwagi z gry) · Jakość grafiki i animacji
 Propozycja: grafika ogólnie do podniesienia; animacje płynniejsze (więcej klatek/fps); demon w sklepie (Lada) do zmiany; Alembik – zupełnie inny koncept wyglądu. Szczegóły (co w demonie, jaki koncept Alembiku) – **otwarte pytania do autora**. Dotyczy: Grafik, Animator, D186. Status: otwarta
+
 ### P-079 · 2026-11-09 · autor (uwaga z gry) · Prawy panel Piwnicy „fest do poprawy”
 Propozycja: przebudować prawy panel Piwnicy; wiąże się z układem J4 (10 pytań otwartych). Dotyczy: Piwnica, Grafik. Status: otwarta (czeka na odpowiedzi J4)
-
-### P-080 · 2026-11-09 · analityk (P-077, uwaga autora 09.11) · Tempo Blizn: za szybki jest początek drzewa (tanie perki I–II), nie przelicznik – ceny poziomu I ×2, II ×1,5
-Pomiar [sim] (`sim/wyniki/2026-11-09-blizny-tempo/`, powtórka w `…-blizny-weryfikacja/` `teraz` – 300/300 żyć identycznych; kampania od świeżego konta, Skazaniec, 10 żyć, 5 botów stylu + losowy, seedy 21000–26000, pełna gra, commit a16ba97 + zmiany v3): **życie 1** 3,2–4,5 min → **7,5–9 Blizn** (2,0–2,3 Blizny/min; czas 2,5–4 + Lata 1,5–3 + premie 2–4); **po 10 min gry** (1,5–2 życia) **16–20 Blizn = 2,5–3 perki** z 34; po 5 życiach 31–54 Blizn / 3–6 perków; po 10 życiach 52–110 Blizn / 4–8 perków (4–8% ceny drzewa 1311 z dopłatą +1). Zapis autora (`user://save.json`, 09.11 10:53): 1 życie 5:47, 10 Lat, **12 Blizn**, 0 perków – zgodny z botami (+40% od krwawego). Wniosek: cel `perki/01` §9 „≥ 3 perki po 5 życiach” jest osiągany już po **2 życiach / 10 min** (cel to dolna granica, stąd odczucie „za szybko”), a **koniec drzewa jest 4–10× za wolny** (ekstrapolacja: całe drzewo w życiu 104–266 vs 22–25) – bo życia botów są poniżej D7 (życie 10: 1,4–8,5 min vs 10–15). [papier] Na krzywej D7 obecny wzór daje Σ ≈ 1254 Blizn do życia 25 → przelicznik jest dobry dla końca; problemem jest 12 perków I–II po 4–9 Blizn (Σ 80) przy dochodzie 8–17 Blizn/życie.
-Dźwignie (jedna na wariant, te same seedy, `…-blizny-dzwignie/`): (a) premie co życie 0 → Σ ż10 −18…−44%, 10 min: 2 perki; (b) `life.scars_per_minute` 1,0 → 0,5 → Σ ż10 −22…−25%, **> 2 życia bez zakupu u automation i dusznego (3) – alarm D7**; (c) ceny I–II ×2 → 10 min 1–1,5 perku, Σ Blizn bez zmian (tier II 16–18 > tier III 16 – cennik niemonotoniczny, odrzucone na rzecz d).
-Propozycja (d, zweryfikowana `…-blizny-weryfikacja/` `ceny-I2-II15`): `data/perks/*.tres → base_cost` – **poziom I ×2**: sand_reserve, longer_queue, cheap_envelopes 4 → **8**; chalk_outline, fifth_slot, quick_recruit 5 → **10**; **poziom II ×1,5**: slow_grains 8 → **12**; deeper_pockets, ripe_sinners, scrap_stash, steady_hand, torn_corner 9 → **14**; poziom III+ bez zmian (16…). Wynik: po 10 min **1–1,5 perku** (było 2,5–3), po życiu 1: 0,5–1 (było 1–1,5), po 5 życiach 2–4 (3–6), po 10 życiach 3–7 (4–8); **Blizny zarobione bez zmian** (Σ ż10 50–110), drzewo +56 (1311 → 1367, +4%), > 2 życia bez zakupu: maks. 2 (jak dziś; hazardzista 4 – było 5); 0 odrzuceń. Cel `perki/01` §9 do korekty: „po 10 min gry 1–2 perki, po 5 życiach ≥ 2–3, po 10 ≥ 5–6” (≥ 7 po 10 życiach wraca, gdy krzywa życia dojdzie do D7 – M13).
-Opcje: A) ceny I ×2 / II ×1,5 (wyżej) B) premie tylko przy pierwszym razie na koncie (zmiana zasady, Mechanik) – mniej Blizn także w późnych życiach C) zostaje, czekamy na krzywą D7 (M13). Czego symulacja nie pokazuje: czy 1 perk po pierwszym życiu jest „wystarczająco nagradzający”, czas ekranów człowieka (boty mają 0 s pauzy – przyjęto +45 s/życie).
-Rekomendacja: A (koszty przed efektami; nie rusza końca drzewa).
-Dotyczy: D6, D72, `data/perks/` (Projektant perków), `docs/perki/01_drzewo_blizn.md` §9, `docs/balans.md` §6; P-077
-Status: zatwierdzona (→ D191)
-
-### P-081 · 2026-11-09 · analityk (P-077 „wyrównanie po M5”, D7) · Szał za stałe 40 Krwi – krwawy na koncie średnim żyje 3,2× dłużej niż duszny
-Pomiar [sim] (`sim/wyniki/2026-11-09-przeglad-m5/`, pełna gra, Skazaniec, 7 botów × konto nowe/średnie × 6 seedów 31000–36000 × 3 życia): konto nowe – krwawy 250–320 s vs duszny 190–224 s (×1,3–1,4, w normie D78); **konto średnie – krwawy 761–976 s vs duszny 301–306 s (×2,5–3,2)**, pol-na-pol 402–454, ostrożny 527–600. Krwawy wydaje na Szał 1780–2900 Krwi/życie (ok. 45–70 zakupów – obie Maszyny stale ×1,5), Passa na ×2,0 przez 42–58% życia (snowball > 0,30), okno 180 s maks. −0,06 s/s (blisko nieskończonego życia). Szał kosztuje stałe 40 Krwi przy łupie 750–1150/min; inne pozycje Lady rosną (Upust %, Okup stopnie).
-Weryfikacja (`…-przeglad-m5-szal/`, sweep `counter.frenzy_cost` 40/80/120, krwawy, te same seedy): 80 → życie średniego konta 791–899 s (−6%); **120 → 665–781 s (−19%)**, Passa ×2,0 11–48% życia, konto nowe bez zmian (250/313/320 s), 0 alarmów. Krwawy wydaje na Szał jeszcze więcej (2340–5040 Krwi) – Krew nie ma innego ujścia; Szał nie jest jedynym źródłem przewagi (Okup 1175–2175 Dusz, Danina) → sama cena **nie domyka** celu ≤ 1,5× dusznego.
-Propozycja: `data/balance.json → counter.frenzy_cost` 40 → **120** (krok w dobrą stronę, bez wpływu na wczesne życia); docelowo cena Szału rosnąca z zakupami jak Upust (zmiana zasady – Mechanik) i ujście Dusz w czas dla dusznego (Q-113, D95) – pomiar w M13.
-Opcje: A) 120 B) zasada „+X% za każdy Szał w życiu” (Mechanik, osobny pomiar) C) zostaje do M13.
-Rekomendacja: A teraz, B do decyzji w M13.
-Dotyczy: D7, D78, `mechaniki/08` §2.5, `data/balance.json → counter`
-Status: zatwierdzona (→ D192; opcja B – do decyzji w M13)
 
 ### P-082 · 2026-11-10 · analityk (Q-134, D97 / P-041, Q-249) · Spowiednik skraca życie o 12% także u gracza z opóźnieniami – czekanie pomocnika (P-041 B) tego nie naprawi
 Pomiar [sim] (`sim/wyniki/2026-11-10-m12-nowicjusz-pomocnicy/`, Skazaniec, konto średnie, start 400 s = „życie D7”, bez najmu – sama rekrutacja Ocalonych, 10 par seedów 1–10): bot `nowicjusz` (2–6 s między turami, 10% błędnych położeń) – iloraz par życie(pomocnik)/życie(brak): **Kat ×1,18** (IQR 0,97–1,39), **Spowiednik ×0,88** (IQR 0,81–1,03; 5/10 par < 0,90); gracz zawsze obecny (pol-na-pol) na tych samych seedach: Kat ×1,05, Spowiednik ×0,88. Mediany: brak 398 s, Kat 481 s, Spowiednik 381 s (nowicjusz). Spowiednik czeka 14% czasu, Kat 24%; 0 odrzuceń.
@@ -1093,3 +907,19 @@ Opcje: A) bez zmian; Spowiednik wraca razem z ujściem Dusz w czas dla stylu dus
 Rekomendacja: A.
 Dotyczy: D97, D80, D95, `mechaniki/07` §2.4, Q-113, Q-134
 Status: propozycja
+
+### P-084 · 2026-11-14 · analiza czasu 13.11 (plan, sekcja 10 pkt 1) · Długość runu i zasada „dochód piasku nigdy nie przekracza odpływu”
+Propozycja (z planu, ROBOCZE): bilans piasku może być dodatni w środku życia, odpływ rośnie z Latami, długość życia rośnie z metą; cele: życia 1–3 → 3–5 min (5–10 lat), środek kampanii → 10–20 min (30–50 lat), późne → 25–35 min (70–90 lat), run „na sto lat” → 45–60 min (100+ lat); przegrany długi run płaci Blizny proporcjonalnie do Lat. Wniosek analizy: czas jest dziś licznikiem do spowalniania, a nie bilansem, o który się gra (w najlepszym stanie −31 s piasku/min).
+Opcje: A) zostaje zasada „dochód ≤ odpływ” (D213: czas leci cały czas; autor 13.11: „czas jest ok”) B) bilans dodatni w środku życia + odpływ rosnący z Latami (wyżej) (rekomendacja planu: otwarta; do decyzji autora po Z26).
+Dotyczy: D7, D145, D149, `mechaniki/01`, `balans.md`; zadanie Z26. Źródło: `docs/przeglad_13_11/zrodla/analiza-czasu-13-11.txt`.
+Status: zatwierdzona częściowo (zasada „dochód ≤ odpływ” zostaje → D228; długość życia → M13, P-085)
+
+### P-085 · 2026-11-14 · analiza czasu 13.11 (plan, sekcja 10 pkt 2) · Odnawialne źródła czasu
+Propozycja (z planu): limit piasku z zabójstw rosnący z tierem Maszyn (15 → 25 → 40 s/min); +0:10 za „czystą falę”; pomieszczenie na Zapleczu zamieniające nadwyżkę Krwi/Dusz w piasek; Maszyny tier I bez ceny w piasku; zwrot przy każdej cenie w piasku.
+Opcje: A) żadne (czas bez zmian, D213) B) wybrane pozycje po Z26 (która – decyzja autora). (rekomendacja: do Z26; brak rekomendacji agenta)
+Dotyczy: D7, `mechaniki/01`, `08`; P-084. Status: otwarta (D228: zasada „dochód ≤ odpływ” zostaje, długość życia → M13)
+
+### P-089 · 2026-11-14 · kustosz (spójność D204–D207) · Skutki fal bez kumulacji i kucia w Ladzie dla istniejących mechanik
+Propozycja: zebrać elementy, które zakładały rynnę lub zakup pierścieni na ścianie, i rozstrzygnąć ich los: (1) karta „Przetasuj Kolejkę” (ofiary wracają na koniec rynny, `mechaniki/05` §2.9, `rings_shuffled`); (2) `chute.wave_timer_stops_when_full`, `chute.gutter_cap`, zdarzenia `chute_full` / `chute_drained`, flaga samouczka `FULL_FLOOR`, napis `CHUTE FULL · n WAITING`, plakietka Zaplecza `n WAITING`; (3) węzeł RINGS drzewka Maszyny (+pierścienie; „Maszyny nie dodają pierścieni”) i `ransom` zależny od RINGS (`hook_rc_3`); perk Longer Queue (+1 pierścień – to perk, nie Maszyna); (4) Tłum/Sito kupowane dziś w tooltipie Zsypu (`ChuteTip`), nie w Ladzie.
+Opcje: A) Mechanik/Projektant wnoszą minimalne zmiany (Przetasuj bez rynny: tylko zdejmuje i przywraca ofiary; RINGS drzewka → inny efekt/usunięty; Tłum/Sito przeniesione do Lady razem z kuciem) B) pytanie do autora o każdy punkt (PYTANIA Q47, Q49). (rekomendacja: B dla pkt 1, 3 i 4 – zmieniają zawartość; A dla pkt 2 – skutek mechaniczny D204)
+Dotyczy: D204, D207, Z07, Z08; `mechaniki/05`, `03`, `perki/02_drzewko_maszyny.md`, `data/upgrade_nodes/`. Status: zatwierdzona częściowo (→ D220: pkt 1, 3, 4; pkt 2 `CHUTE FULL`/`FULL_FLOOR` = skutek D204, Mechanik)

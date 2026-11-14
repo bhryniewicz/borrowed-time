@@ -28,7 +28,7 @@ func _m() -> MachineSystem.MachineInst:
 
 
 func _spawn(weight: StringName = &"medium") -> SurvivorSystem.SurvivorInst:
-	return Run.survivors.on_survivor(_m(), Run.victims.make_victim(weight, &"greed", &"plain"))
+	return Run.survivors.on_survivor(_m(), Run.victims.make_victim(weight, &"plain"))
 
 
 func _ticks(key: String) -> int:
@@ -142,7 +142,7 @@ func test_innocent_always_survivor() -> void:
 	var m := _m()
 	var n := 0
 	for i in 20:
-		m.victims.append(Run.victims.make_victim(&"innocent", &"greed", &"plain"))
+		m.victims.append(Run.victims.make_victim(&"innocent", &"plain"))
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
 		if o["outcome"] == "spared":

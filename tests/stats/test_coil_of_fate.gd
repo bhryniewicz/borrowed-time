@@ -24,7 +24,7 @@ func test_coil_roles_10k() -> void:
 	var lived := [0, 0, 0]
 	for i in N:
 		for k in 3:
-			m.victims.append(Run.victims.make_victim(&"medium", &"greed", &"plain"))
+			m.victims.append(Run.victims.make_victim(&"medium", &"plain"))
 		var out: Array = Run.resolve.resolve(m)
 		m.victims.clear()
 		for k in 3:

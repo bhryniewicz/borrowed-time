@@ -1,6 +1,6 @@
 # 03 · Maszyny
 
-**Stan na:** 07.11.2026 · **Kamień:** M2, M4, M5, M10 (zaimplementowane: tier I, budowa, cykl, rozbiórka – M2; kryształy – M4; 12 Maszyn, tier II–III, Seria, Grzech, reguły szczególne – M5; drzewko Maszyny – M10, §12) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
+**Stan na:** 07.11.2026 · **Kamień:** M2, M4, M5, M10 (zaimplementowane: tier I, budowa, cykl, rozbiórka – M2; kryształy – M4; 12 Maszyn, tier II–III, Seria, reguły szczególne – M5 (Grzech usunięty 14.11 – Z09, D218); drzewko Maszyny – M10, §12) · **Kanon:** `../DECYZJE.md` M1–M15, F3, O3, O5, K1, P6, S1–S4, W1, D1, D14, D14b, D14c, D15, D16, D22, D31
 **Źródła:** Maszyny v3 (24–27.10) §1–§9; Krew i Dusze v3 2.2, 4.1; Kolejka v3 §1, §3; Schematy §4; Piwnica v4 §4; Postacie §2; Koperty v2 (Rozbiórka, Zacięcie).
 **Liczby robocze**, `data/machines/*.tres`.
 
@@ -24,7 +24,7 @@ Maszyny (dawne pułapki, `machine`) to urządzenia na posadzce Piwnicy, do któr
 | Kto przesuwa szansę | – | – | Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci (D16), Kwarc +10, Hazardzista w Chórze +5, Łaska (Lada) +20 przez 0:30, Łaska Prób +5, Łut Szczęścia +20 (następna), Zatwardziałość −20 (3 Próby), Szczególny −15, Grzech +20 |
 | Zakres szansy | – | – | przycięta do **[5%, 95%]** |
 | Druga waluta | tylko z Granatu/Opalu/Pact of Flesh | jw. | Granat: 25% drugiej |
-| Tag Grzech | +50% łupu | +50% łupu | **+20 pkt szansy przeżycia** (Koncept v2: „+20% szansy przeżycia”) |
+| ~~Tag Grzech~~ (usunięty – Z09, D218) | Żelazna Panna: stała premia +7% (`loot_bonus_pct` 0,07) | Krzesło Igieł: +7% | Obroża: baza 43% (było 40 + 20 pkt przy 1/7) – ROBOCZE |
 | Pomocnik pasujący | Kat | Spowiednik | Kat i Spowiednik |
 | Postać | Rzeźnik −15% ceny / Pokutnik +15% | Pokutnik −15% / Rzeźnik +15% | – |
 
@@ -33,22 +33,22 @@ Maszyny (dawne pułapki, `machine`) to urządzenia na posadzce Piwnicy, do któr
 | # | Maszyna (PL) | EN (na ekranie) | id | Rodzina | Tier | Gniazda | Czas pracy | Części | Koszt (budowa) | Tag | Efekt szczególny |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Klatka z Piaskiem | SAND CAGE | `sand_cage` | Wyrok | I | 1 | 6 s | – | 0:15 piasku | – | Piasek z klepsydry demona zasypuje ofiarę. Krew ×1 |
-| 2 | Żelazna Panna | IRON MAIDEN | `iron_maiden` | Wyrok | II | 1 | 10 s | Złom 3 (ROBOCZE) | 75 Krwi + 15 Dusz | **Grzech: Pycha** | Krew +60% |
+| 2 | Żelazna Panna | IRON MAIDEN | `iron_maiden` | Wyrok | II | 1 | 10 s | Złom 3 (ROBOCZE) | 75 Krwi + 15 Dusz | stała premia +7% (Z09; było Grzech: Pycha) | Krew +60% |
 | 3 | Kwasowa Kadź | ACID VAT | `acid_vat` | Wyrok | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Krwi + 25 Dusz | **Seria 2** | Krew ×2 (za każdą ofiarę) |
 | 4 | Wielki Kołowrót | GREAT WHEEL | `great_wheel` | Wyrok | III | 4 | 15 s | Złom 10 (ROBOCZE) | 250 Krwi + 50 Dusz | **Seria 3** | **M5 (kamień §7 p. 6 – obowiązuje w kodzie):** w jednej grupie Serii 2. zabójstwo +20%, 3. +40% Krwi (`resolve.wheel_series_step` do sumy premii). Wcześniejszy opis „passa między cyklami” – nie wdrożony (ROBOCZE, KOLEJKA Q-102) |
 | 5 | Szklana Ścieżka | GLASS WALK | `glass_walk` | Pokuta | I | 1 | 7 s | – | 0:20 piasku | – | Ofiara przechodzi po szkle i dzwoni. Dusze ×1 |
-| 6 | Krzesło Igieł | NEEDLE CHAIR | `needle_chair` | Pokuta | II | 1 | 9 s | Złom 3 (ROBOCZE) | 75 Dusz + 15 Krwi | **Grzech: Rozpusta** | Dusze +60% |
+| 6 | Krzesło Igieł | NEEDLE CHAIR | `needle_chair` | Pokuta | II | 1 | 9 s | Złom 3 (ROBOCZE) | 75 Dusz + 15 Krwi | stała premia +7% (Z09; było Grzech: Rozpusta) | Dusze +60% |
 | 7 | Klatka Wstydu | CAGE OF SHAME | `cage_of_shame` | Pokuta | II | 2 | 12 s | Złom 6 (ROBOCZE) | 125 Dusz + 25 Krwi | **Seria 2** | po cyklu Klepsydra 20% wolniej przez 10 s (nie kumuluje, odświeża) |
 | 8 | Komora Oddechu | BREATH CHAMBER | `breath_chamber` | Pokuta | III | 4 | 16 s | Złom 10 (ROBOCZE) | 250 Dusz + 50 Krwi | **Seria 3** | każdy ocalony 10% na Ocalonego (zamiast standardowych 10% tier III – to samo; zielony gaz, antidotum) |
 | 9 | Skrzynia Kluczy | KEY CHEST | `key_chest` | Próba | I | 1 | 5 s | – | 0:20 piasku | – | **Maszyna startowa.** 50% czysty los: pasuje jeden klucz |
-| 10 | Obroża z Zegarem | CLOCK COLLAR | `clock_collar` | Próba | II | 1 | 8 s | Złom 3 (ROBOCZE) | 60 Krwi + 60 Dusz | **Grzech: Lenistwo** | 40% przeżycia bazowo; zegar odlicza do wyniku |
+| 10 | Obroża z Zegarem | CLOCK COLLAR | `clock_collar` | Próba | II | 1 | 8 s | Złom 3 (ROBOCZE) | 60 Krwi + 60 Dusz | – (Z09; było Grzech: Lenistwo) | **43%** przeżycia bazowo (ROBOCZE); zegar odlicza do wyniku |
 | 11 | Słój Krwi | BLOOD JAR | `blood_jar` | Próba | II | 2 | 11 s | Złom 6 (ROBOCZE) | 60 Krwi + 60 Dusz | **Seria 2** | trzy wyniki: przeżycie 40% / śmierć 45% / **odbicie 15%**. **M5 (ROBOCZE, kamień §5):** odbicie = śmierć z normalną Krwią + −5 s piasku gracza (`resolve.jar_backfire_s`; P-034, D83 2026-11-04: 15 → 5) z progiem `curse_floor_s` (jak Onyks – D83, nie zabija); ceny budowy 90+90 (kamień §6); **łup ×1,5** (`loot_mult`, ROBOCZE – Q-108, D83: ryzyko za nagrodę wobec Obroży; Analityk – regresja M5) |
 | 12 | Cewka Losu | COIL OF FATE | `coil_of_fate` | Próba | III | 4 | 14 s | Złom 10 (ROBOCZE) | 175 Krwi + 175 Dusz | **Seria 3** | z trzech ofiar: jedna zawsze ginie, jedna zawsze przeżywa, trzecia losowo 50%. **M5 (ROBOCZE, kamień §7 p. 8):** role wg kolejności wejścia; przy 2 ofiarach: pierwsza ginie, druga losowo; przy 1: losowo |
 
 Uwagi do katalogu:
 - Koszty tier II/III z Krew i Dusze 4.1 (75+15 / 125+25 / 250+50; Próba 60+60 / 175+175). Złom (jedyna część, D14): tier I **0** (tylko piasek), tier II 1 Gn. 3, tier II Seria 6, tier III 10 – liczby ROBOCZE. Maszyna płaci osobno od schematu – patrz 2.4 (D15).
 - Mapowanie ze starych nazw (sekcja 3 DECYZJE.md): Zapadnia→Klatka z Piaskiem, Wahadło→Żelazna Panna, Prasa→Kwasowa Kadź, Gilotyna→Wielki Kołowrót; Waga→Skrzynia Kluczy, Klucz w Szkle→Obroża z Zegarem, Trzy Fiolki→Słój Krwi, Labirynt Luster→Cewka Losu; Dyby→Szklana Ścieżka, Piętno→Krzesło Igieł, Studnia→Klatka Wstydu, Brama→Komora Oddechu.
-- Grzechy dla Maszyn bez tagu Grzech: brak (dopasowanie nie działa). Tylko 3 Maszyny mają tag Grzech w MVP.
+- Grzechów nie ma (Z09, D218 – decyzja autora 14.11.2026). Tag `sin` usunięty z `MachineDef.TAGS`; trzy dawne Maszyny z tagiem dostały stałą premię o tej samej wartości oczekiwanej (szansa trafienia 1/7).
 
 ### 2.3 Czas pracy i cykl (M11, M12)
 
@@ -65,6 +65,8 @@ Stany: `idle → occupied → active → cooldown → idle`.
 Mnożniki czasu pracy (mnożą się): Niewinny ×1,5; Szczególny ×2; w Serii czas = **najdłuższy** z grupy; Kwarc w Wyroku ×0,6; Szał (Lada) ×0,667 (50% szybciej) przez 0:30; Naoliwione Tryby ×0,833 (20%) 0:20; Ostrzałka (Wyroki) ×0,8 0:30; Tępe Ostrza (Kajdany, Wyroki) ×1,3; Zardzewiałe Tryby (Kajdany) – losowa Maszyna stoi 30 s co 3 min; Zacięcie (karta) – losowa pracująca Maszyna stoi 20 s; Pact of Hours cykle ×0,85; Zegarmistrz (postać): ręczne akcje 20% wolniej (D22; ROBOCZE: „ręczne akcje” = czas `occupied` dla Maszyn obsługiwanych ręcznie, bez pomocnika, oraz czas kliknięć gracza – nie `work_time`); Steady Hand (perk) – pomocnicy 10% szybciej (czas przyprowadzenia, nie pracy).
 
 ### 2.4 Koszt, schemat i budowa (M13, S4)
+
+**Z25 (D226, 14.11.2026):** każda **kolejna Maszyna tego samego tieru** kosztuje × `machines.same_tier_growth` 1,3 za każdą stojącą Maszynę tego tieru (piasek, waluty, Złom – zaokr. do 1; Maszyna startowa liczy się do tieru I) – `MachineSystem.same_tier_mult(tier)` w `build_cost`; ROBOCZE: liczone stojące (rozbiórka obniża cenę następnej). Drzewko Maszyny bez zmian.
 
 **Model MVP (D15):** schemat na Stole kreślarskim **tylko odblokowuje** Maszynę w zakładce `MACHINES`. **Każda sztuka** – także pierwsza – kosztuje **koszt budowy** z katalogu (wg tieru; bez piasku schematu i bez kryształu) przez zakładkę `MACHINES` w prawym panelu (`BUILD`). Zapis Schematów „po zapłacie Maszyna jest gotowa od razu” jest nieaktualny. Limit sztuk: ograniczony tylko Gniazdami i 15 miejscami. Maszyny serii B są **samoczynne** – pracują same po położeniu ofiary; osobą przy Maszynie jest gracz (kładzie ofiarę) albo pomocnik (D22).
 
@@ -113,7 +115,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 
 ### 2.10 Stany Maszyny na ekranie i interakcje z ofiarą
 
-- `idle` i wolna: jasna ramka po kliknięciu ofiary; `SIN MATCH +50%` (Wyrok/Pokuta) lub `SIN MATCH +20` (Próba) nad pasującą.
+- `idle` i wolna: jasna ramka po kliknięciu ofiary (Z09: bez `SIN MATCH`).
 - Ofiara jednej waluty nad złą Maszyną: ramka `alarm` i `NOTHING HERE`.
 - Rzadcy: tylko gracz ich kładzie; pomocnik nigdy.
 - **Sterowanie ofiarą – oba sposoby zostają** (decyzja autora 02.11.2026, Q23 = A): klik ofiary → klik Maszyny **i** przeciąganie ofiary na Maszynę. Oba kończą się tą samą akcją `place_victim {victim, machine}` – logika nie rozróżnia sposobu (zero zmian w kodzie systemów; UI – Grafik).
@@ -173,7 +175,6 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Pierwsza Maszyna z Serią | `tutorial_seen.series` | „This one feeds on crowds. Fill it, or press START and waste the room.” / „Ta karmi się tłumem. Napełnij ją albo wciśnij START i zmarnuj miejsce.” |
 | Pierwszy `PULL!` (idle 15 s) | `tutorial_seen.idle` | „It's hungry. So am I.” / „Jest głodna. Ja też.” |
 | Pierwsza rozbiórka | `tutorial_seen.dismantle` | „Half the scrap back. The crystal? Gone. I did warn you.” / „Połowa Złomu wraca. Kryształ? Przepadł. Ostrzegałem.” |
-| Pierwszy SIN MATCH | `tutorial_seen.sin_match` | „Pride into the Maiden. Poetic. Also fifty percent more blood.” / „Pycha do Panny. Poetycko. I pięćdziesiąt procent więcej krwi.” |
 
 ---
 
@@ -220,7 +221,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 | Warsztat: koszt budowy w piasku −15% | D14b |
 | Kryształy: slot tylko tier II–III | M7 |
 | Katalog 12, seria B, nazwy | M9 |
-| Tagi Seria i Grzech | M10 |
+| Tag Seria (M10); tag Grzech usunięty | M10, D218 |
 | Czas pracy, mnożniki | M11 |
 | Stany, idle 15 s, `PULL!` | M12 |
 | Koszt wg tieru | M13 |
@@ -241,7 +242,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 2. Seria: `place_victim` dokłada ofiarę; `victims < series_size` → `occupied`, pierwsza ofiara ustawia `series_wait_left_ticks = s_to_ticks(series_wait_s)`; `MachineSystem.tick` w `occupied` odlicza (poza pauzą); komplet albo 0 → `_start_cycle` (`machine_cycle_started {series_size, filled, full, waited_s}`). Czas pracy = `work_time_s × max(work_time_mult ofiar) × staty × kryształ`.
 3. Rozstrzyganie po kolei (kolejność wejścia), każda ofiara osobno: łup, Passa `on_kill` per zabójstwo, Trofeum/Ocalony per ofiara (strumień `loot`).
 4. Reguły (`MachineDef.special_rule`, liczby `balance.json → resolve`): `wheel_streak` (+`wheel_series_step` × zabójstwa wcześniej w grupie do Σ premii), `cage_slow` (po cyklu `stat_mod sand_rate_mult mult cage_slow_mult` na `cage_slow_s`, źródło `machine:cage_of_shame` – odświeża, żeton `slow_sand`), `breath_survivor` (szansa Ocalonego = `breath_survivor_pts` + `survivor_chance_add`, × mult, cap), `coil_fixed` (role `ResolveSystem.COIL_ROLES`), `jar_backfire` (jeden `Rng.randf(trials)`: < p przeżycie, < p + b odbicie, b = min(`jar_backfire_pct`/100, 1 − p)).
-5. Grzech: `tags` zawiera `sin` + `sin_id` = grzech ofiary → +`sin_match_bonus_pct` łupu (Wyrok/Pokuta) albo +`resolve.sin_match_trial_pts` (Próba).
+5. ~~Grzech~~ (Z09, D218): zamiast niego `MachineDef.loot_bonus_pct` – stała premia do sumy premii Krwi i Dusz dla każdej ofiary (`victim_died/spared.machine_bonus_pct`, `machines[].loot_bonus_pct`).
 6. Slot kryształu: `crystal_slots` (tier II+ = 1); tier I = 0 (`floor.debug_crystal_tier1` false; true tylko w buildzie debug – narzędzie).
 
 ### 11.2 Dane (M5)
@@ -261,7 +262,7 @@ Decyzja gracza: **którą Maszynę zbudować za piasek** (Krew teraz / Dusze pó
 3. Ofiara wchodzi (`place_victim`): `ChuteSystem.take` → wycena przeliczona (postęp życia) → `occupied` → od razu `active` (M2; Seria – M5) z `work_ticks = s_to_ticks(work_time_s × victim.work_time_mult × machine_cycle_mult × machine_cycle_mult_<rodzina>)`, min 1. Animacja wejścia (`machines.place_walk_s` = 1 s) jest tylko w UI – cykl liczy się od `decide`.
 4. `tick()` (poza pauzą, Maszyny w kolejności budowy): `active` → `work_left − 1`; 0 → `ResolveSystem.resolve` → `machine_cycle_finished` → `cooldown` (`cooldown_s` z definicji, a gdy < 0 – stat `machine_cooldown_s` = 1 s) → 0 → `idle`. `idle` → `idle_ticks + 1`; przy `machines.idle_pulse_after_s` (15 s) jednorazowo `machine_idle_long` (puls). `PULL!` = `idle` i ofiary czekają przy pierścieniach (snapshot `pull`; od razu, nie po 15 s – AC M2).
 5. Rozbiórka (`dismantle {machine}`): zabroniona w `occupied`/`active` (`busy`, ROBOCZE – Q-042); zwrot `floor(cost_scrap × salvage_return_pct)` (0,5; tier I → 0), miejsca i Gniazda zwolnione, kryształ przepada (M4).
-6. Próba: `p = clamp((trial_base_survive + Grzech 20 + pomocnik 0 (M6) + kryształ 0 (M4) + trial_survive_add + ofiara.trial_points_add) / 100, 0,05, trial_survive_cap 0,95)`; rzut `Rng.roll(&"trials", p)`. Szansa w `place_victim.preview.p_survive` i w `machines[].p_survive` = ta sama liczba (F9).
+6. Próba: `p = clamp((trial_base_survive + pomocnik 0 (M6) + kryształ 0 (M4) + trial_survive_add + ofiara.trial_points_add) / 100, 0,05, trial_survive_cap 0,95)`; rzut `Rng.roll(&"trials", p)`. Szansa w `place_victim.preview.p_survive` i w `machines[].p_survive` = ta sama liczba (F9).
 
 ### 10.2 Dane (M2)
 
@@ -306,7 +307,7 @@ Decyzja gracza: **czy wydać kawałek życia (piasek) teraz na premię do końca
 
 - Pauza: ekran `upgrade_tree` pauzuje piasek, Maszyny i fale; zakup w pauzie odejmuje piasek od razu (`sand_removed {source: upgrade}`).
 - Piasek = cena → `poor` (`no_sand`) – zakup nie doprowadza do 0:00.
-- Pełne pierścienie: RINGS dokłada wolny pierścień i od razu zsuwa ofiarę z rynny (`victim_arrived`).
+- Pełne pierścienie: D204 – rynny nie ma, nowy pierścień czeka na falę. D220 (14.11): węzły RINGS (`hook_rg_0`, `hook_rg_2`) nie dodają już pierścieni – GOLD CHAIN `rare_pct_add` (Projektant, Q-268); Maszyny nie dodają pierścieni (D207).
 - Ten sam tick: `buy_upgrade` działa natychmiast (decyzja), skutki w systemach od następnego odczytu statu.
 - Koniec życia: `life_settled` ma pola `upgrade*` (stan w chwili śmierci); następne życie – `upgrade_tree_reset`.
 - `--override` skrajne: `cost_growth`, `keystone_requires`, `price_mode`; `DB.override_def("upgrade_nodes/<id>", "value", …)` zmienia premię w pamięci.

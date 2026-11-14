@@ -1,13 +1,17 @@
 # Damned (system designu, Postacie; makieta ScreenCellar `.cl-val`): ofiara 24×36 ×3 stojąca stopami w punkcie
-# węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluta, której nie da – ⊘), pod stopami plakietka
-# Ciężaru i grzechu (grzech zawsze widoczny – D17). Zaznaczona: strzałka `icon_select_arrow` nad plakietką.
+# węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluta, której nie da – ⊘). Zaznaczona: strzałka
+# `icon_select_arrow` nad plakietką.
 # Wygląd = Ciężar (twarz / maska / worek – v3 systemu); pole logiki `look` nie zmienia sprite'a (04_assety, M2 faza A).
 # Animacje Animatora: `idle` (pętla), `fall` (raz, przy pojawieniu się), `walk` (droga do Maszyny).
 # M7 (Q1, system designu – D56): rzadcy (`VictimDef.glow`) stoją jako sprite z poświatą `<art>_glow_1` 36×52
 # ×2 (72×104, makiety ScreenCellar/ScreenHooks) – puls `<art>_glow` (Animator), bez taśm fall/walk 24×36; wycena
-# w ramce `PanelValInnocent` (bone) / `PanelValSpecial` (flesh) jak `.cl-val.inn/.spc`; Szczególny ma znak zawodu
-# `icon_special_<id>` na plakietce; Naznaczony – klepsydra przy wycenie (pole `marked`; taśma `marked_hourglass_badge`
+# w tej samej ramce co zwykli (v4); Naznaczony – klepsydra przy wycenie (pole `marked`; taśma `marked_hourglass_badge`
 # Animatora, klatka 0 = `icon_marked`), w tooltipie lata `+4 / +6` (`marked_years {kill, spare}`).
+# Przegląd 13.11 (Z09, D206/D218, makieta ScreenCellar-v4 `.val`): nad ofiarą TYLKO Krew i Dusze – ok. 50 % większe
+# (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3); wszyscy (zwykli,
+# Niewinni, Szczególni) w tej samej ramce – rzadkość mówi poświata wokół ofiary. Plakietki Ciężaru i grzechu pod
+# stopami nie ma (grzech usunięty z gry, Ciężar tylko wygląd); podpowiedź – nazwa tylko u rzadkich (`name_key`).
+# Przyzwana kartą (`summoned`) – ramka `alarm` zamiast `panel`.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
 extends Control
@@ -16,9 +20,10 @@ signal pressed(victim_id: int)
 signal released(victim_id: int, global_pos: Vector2)
 
 const SCALE := 3
-const VAL_GAP := 6  # .cl-val margin-bottom
-const TAG_GAP := 6
+const VAL_GAP := 10  # .val margin-bottom (v4)
 const ARROW_GAP := 4
+const VAL_ICON := 24
+const VAL_PAD := Vector4(5, 3, 6, 3)
 
 var victim: Dictionary = {}
 var victim_id := -1
@@ -31,8 +36,7 @@ var show_plaques := true
 
 var _sprite: TextureRect
 var _anim := UiAnim.new()
-var _val: PanelContainer
-var _tag: PanelContainer
+var _val: J4Box
 var _arrow: TextureRect
 var _art := &""
 var _base := &""
@@ -50,12 +54,9 @@ func _ready() -> void:
 	_anim.target = _sprite
 	_anim.finished.connect(_on_anim_finished)
 	add_child(_anim)
-	_val = UiBits.panel(&"PanelVal")
+	_val = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 3, VAL_PAD)
 	_val.resized.connect(_layout)
 	add_child(_val)
-	_tag = UiBits.panel(&"PanelTagSin")
-	_tag.resized.connect(_layout)
-	add_child(_tag)
 	_arrow = UiAssets.sprite(&"icon_select_arrow", SCALE)
 	_arrow.visible = selected
 	add_child(_arrow)
@@ -74,17 +75,24 @@ func set_victim(v: Dictionary) -> void:
 
 ## Pojawienie się przy pierścieniu: `fall` (raz), potem `idle`. Ogranicz ruch → od razu `idle` na klatce 0.
 func play_fall() -> void:
-	if _rare or Settings.reduce_motion or not _anim.play(_anim_id(&"fall"), &"fall"):
+	if Settings.reduce_motion or not _play_move(&"fall"):
 		_play_idle()
-	else:
-		_fit(true)
 
 
 func play_walk() -> void:
-	if _rare or not _anim.play(_anim_id(&"walk"), &"walk"):
+	if not _play_move(&"walk"):
 		_play_idle()
-	else:
-		_fit(true)
+
+
+## `fall` / `walk` z taśmy `<base>_<anim>`. Z02: rzadki z własnymi taśmami ruchu (Niewinny v3: fall/idle/walk) też
+## idzie i spada – w kadrze zwykłej ofiary (sprite `<base>` ×3, obrys klatki 0 `idle`); bez taśm (Szczególni) – puls.
+func _play_move(anim: StringName) -> bool:
+	if _rare and not (UiAssets.has(_anim_id(anim)) and UiAssets.has(_base) and UiAssets.has(_anim_id(&"idle"))):
+		return false
+	if not _anim.play(_anim_id(anim), anim):
+		return false
+	_fit(true, _rare)
+	return true
 
 
 func _play_idle() -> void:
@@ -104,9 +112,11 @@ func _play_idle() -> void:
 
 ## v3 (G5): stopy w (0,0), wysokość postaci = postać ze sprite'a statycznego (plik × display_scale; pixel art ×3,
 ## rzadcy ×2); klatki taśmy (kadr 170×256 / 177×256 zamiast 144×216) dopasowane obrysem klatki 0 idle/glow.
-func _fit(framed: bool) -> void:
-	var fh := CellarArt.figure_h(_art, 0 if _rare else SCALE)
-	var ref_id := _anim_id(&"glow" if _rare else &"idle")
+## `rare_move` – rzadki w taśmie ruchu: wysokość i obrys jak zwykła ofiara (bez kadru poświaty `_glow_1`).
+func _fit(framed: bool, rare_move := false) -> void:
+	var glow := _rare and not rare_move
+	var fh := CellarArt.figure_h(_base, SCALE) if rare_move else CellarArt.figure_h(_art, 0 if _rare else SCALE)
+	var ref_id := _anim_id(&"glow" if glow else &"idle")
 	var ref: Texture2D = CellarArt.frame0(ref_id) if framed else null
 	var key := String(ref_id)
 	if ref == null:
@@ -143,33 +153,25 @@ func _build() -> void:
 		_fit(false)
 		if not _anim.is_playing(&"fall") and not _anim.is_playing(&"walk"):
 			_play_idle()
-	var key := "%s|%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("sin", ""), victim.get("blood", 0), victim.get("souls", 0),
+	var key := "%s|%s|%s|%s|%s|%s|%s" % [weight, victim.get("blood", 0), victim.get("souls", 0),
 		victim.get("only", ""), victim.get("marked", false), victim.get("summoned", false), TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
-	_build_val(def)
-	_build_tag(weight, def)
+	_build_val()
 	_val.visible = show_plaques
-	_tag.visible = show_plaques
-	_sprite.tooltip_text = "%s · %s" % [tr(def.name_key) if def != null and def.name_key != "" else
-		tr("WEIGHT_%s" % String(weight).to_upper()),
-		tr("SIN_%s" % String(victim.get("sin", "")).to_upper())]
+	# Z09: Ciężar nie jest cechą na ekranie – nazwa tylko u rzadkich (Niewinny, Szczególni: `name_key` wpisu)
+	_sprite.tooltip_text = tr(def.name_key) if def != null and def.is_rare and def.name_key != "" else ""
 	var my: Dictionary = victim.get("marked_years", {})
 	if bool(victim.get("marked", false)) and not my.is_empty():
-		_sprite.tooltip_text += "\n" + tr("UI_MARKED_YEARS_FMT").format({"kill": TextFmt.fmt(my.get("kill", 0.0), "num"),
+		var mt := tr("UI_MARKED_YEARS_FMT").format({"kill": TextFmt.fmt(my.get("kill", 0.0), "num"),
 			"spare": TextFmt.fmt(my.get("spare", 0.0), "num")})
+		_sprite.tooltip_text = (_sprite.tooltip_text + "\n" + mt) if _sprite.tooltip_text != "" else mt
 
 
-func _build_val(def: VictimDef) -> void:
+func _build_val() -> void:
 	UiBits.clear(_val)
 	var only := str(victim.get("only", ""))
-	var variation := &"PanelVal"
-	if def != null and def.special_id != &"":
-		variation = &"PanelValSpecial"
-	elif def != null and def.is_rare:
-		variation = &"PanelValInnocent"
-	_val.theme_type_variation = variation
 	var row := UiBits.hbox(4)
 	if bool(victim.get("marked", false)):
 		var badge := UiAssets.sprite(&"icon_marked", 2)
@@ -184,42 +186,25 @@ func _build_val(def: VictimDef) -> void:
 		row.add_child(badge)
 	for cur in ["blood", "souls"]:
 		var none: bool = only != "" and only != cur
-		row.add_child(UiBits.currency_icon(cur, none))
+		var icon := &"icon_blood" if cur == "blood" else &"icon_soul"
+		if none:
+			icon = &"icon_blood_none" if cur == "blood" else &"icon_soul_none"
+		var ic := UiAssets.boxed(icon, Vector2(VAL_ICON, VAL_ICON))
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(ic)
 		if not none:
-			row.add_child(UiBits.label(str(int(victim.get(cur, 0)))))
+			row.add_child(UiBits.label(str(int(victim.get(cur, 0))), &"LabelTitle", Pal.BONE))
 	_val.add_child(row)
-	if bool(victim.get("summoned", false)):  # M8: przyzwana kartą – krawędź `alarm` (zagrożenie/ciężka ofiara)
-		_val.add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID_2, 3, Vector4(6, 2, 6, 2), Pal.ALARM))
-	else:
-		_val.remove_theme_stylebox_override(&"panel")
-
-
-func _build_tag(weight: StringName, def: VictimDef) -> void:
-	UiBits.clear(_tag)
-	var row := UiBits.hbox(4)
-	if def != null and def.special_id != &"":  # M7: znak zawodu Szczególnego przed grzechem (D17 – grzech zostaje)
-		var sicon := StringName("icon_special_%s" % def.special_id)
-		if UiAssets.has(sicon):
-			row.add_child(UiAssets.sprite(sicon, 2))
-	var wicon := StringName("icon_weight_%s" % weight)
-	if UiAssets.has(wicon):
-		row.add_child(UiAssets.sprite(wicon, 2))
-	var sin := StringName(str(victim.get("sin", "")))
-	var sd := DB.sin_def(sin) as SinDef
-	if sd != null and sd.icon_id != &"":
-		row.add_child(UiAssets.sprite(sd.icon_id, 2))
-	# Tag „w grze”: pod ofiarą w kolejce 3 litery, gdy pełna nazwa się nie mieści (README Tag)
-	var name := tr(sd.name_key if sd != null else "SIN_%s" % String(sin).to_upper())
-	row.add_child(UiBits.label(name.substr(0, 3)))
-	_tag.add_child(row)
+	# M8: przyzwana kartą – ramka `alarm` (zagrożenie/ciężka ofiara); reszta ta sama ramka (v4)
+	_val.rings = [[Pal.INK, 3], [Pal.ALARM if bool(victim.get("summoned", false)) else Pal.PANEL, 2]]
+	_val.restyle()
 
 
 func _layout() -> void:
-	if _sprite == null or _val == null or _tag == null or _arrow == null:
+	if _sprite == null or _val == null or _arrow == null:
 		return
 	var top := -CellarArt.figure_h(_art, 0 if _rare else SCALE) if _art != &"" else -_sprite.size.y
 	_val.position = Vector2(roundf(-_val.size.x * 0.5), top - VAL_GAP - _val.size.y)
-	_tag.position = Vector2(roundf(-_tag.size.x * 0.5), TAG_GAP)
 	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), _val.position.y - ARROW_GAP - _arrow.size.y)
 
 

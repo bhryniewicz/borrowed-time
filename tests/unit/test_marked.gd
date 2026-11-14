@@ -32,7 +32,7 @@ func _b(path: String) -> Variant:
 
 
 func _marked(weight: StringName = &"heavy") -> VictimSystem.VictimInst:
-	var v := Run.victims.make_victim(weight, &"greed", &"plain")
+	var v := Run.victims.make_victim(weight, &"plain")
 	v.marked = true
 	return v
 
@@ -173,7 +173,7 @@ func test_pity_increments_and_resets() -> void:
 	assert_almost_eq(vs.marked_chance(), base, 0.0001)
 	DB.balance.override("victims.marked_base_pct", 0)
 	DB.balance.override("victims.marked_pity_pp", 0)
-	var v := Run.victims.make_victim(&"heavy", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"heavy", &"plain")
 	vs.roll_marked(v)
 	assert_false(v.marked)
 	assert_eq(vs.marked_since, 1)
@@ -188,7 +188,7 @@ func test_pity_increments_and_resets() -> void:
 
 func test_rare_never_marked_and_no_pity() -> void:
 	DB.balance.override("victims.marked_base_pct", 100)
-	var v := Run.victims.make_victim(&"special_smith", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"special_smith", &"plain")
 	var since := Run.victims.marked_since
 	Run.victims.roll_marked(v)
 	assert_false(v.marked)

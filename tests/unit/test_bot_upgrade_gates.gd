@@ -1,5 +1,6 @@
 extends GutTest
-# Q-199 (P-070 A, D83): bramki polityki drzewka w BotBase – rings_gate (tor RINGS po 1. chute_full albo Tlumie)
+# Q-199 (P-070 A, D83): bramki polityki drzewka w BotBase – rings_gate (tor RINGS po 1. wave_lost – dawniej
+# chute_full – albo Tlumie; D220: zaden wezel nie ma juz rings_start, bramka martwa – Analityk, Q-268)
 # i path_whole (lista `nodes` dopiero, gdy budzet pokrywa cala brakujaca sciezke, potem naraz). Bez nowych kluczy
 # zachowanie jak przed bramkami. Bot dziala tylko przez available_actions()/decide() (wym. 4).
 
@@ -110,22 +111,12 @@ func test_path_without_gate_buys_piecewise() -> void:
 	assert_eq(b.upgrade_step(), 1, "bez path_whole – jak dawniej, wezel po wezle")
 
 
-func test_rings_gate_opens_after_chute_full_in_life() -> void:
+## D220 (Q-268): zaden wezel drzewka nie ma juz statu rings_start – bramka rings_gate nie blokuje toru hook_rg_*
+## (GOLD CHAIN, rare_pct_add). Licznik bramki liczy wave_lost (D204, dawniej chute_full) per zycie.
+func test_rings_gate_counts_wave_lost_per_life_and_no_longer_blocks_hook_rg() -> void:
 	var pol := {"branches": ["hook"], "rings_gate": {"chute_full_n": 1}, "reserve_s": 0.0, "spend_pct": 1.0}
 	var b := _PolicyBot.new(pol)
 	b.cache_reads = false
-	Hourglass.add_sand(DB.balance.s_to_ticks(500.0), &"debug")
-	b.upgrade_step()
-	var bought: Array = Run.upgrades.installed.filter(func(n: StringName) -> bool:
-		return String(n).begins_with("hook_rg"))
-	assert_eq(bought.size(), 0, "przed chute_full bez RINGS")
-	EventBus.emit(&"chute_full", {"gutter": 1, "rings": 4})
-	assert_eq(b.chute_full_count(), 1)
-	GameAPI.end_life(&"test")
-	GameAPI.start_life({"seed": 200})
-	Run.tutorial.skip_all()
-	assert_eq(b.chute_full_count(), 0, "licznik per zycie")
-	EventBus.emit(&"chute_full", {"gutter": 1, "rings": 4})
 	Hourglass.add_sand(DB.balance.s_to_ticks(500.0), &"debug")
 	var ok := false
 	for i in 4:
@@ -133,7 +124,13 @@ func test_rings_gate_opens_after_chute_full_in_life() -> void:
 		if Run.upgrades.installed.has(&"hook_rg_0"):
 			ok = true
 			break
-	assert_true(ok, "po chute_full RINGS dostepne")
+	assert_true(ok, "hook_rg_0 (rare_pct_add) bez bramki RINGS")
+	EventBus.emit(&"wave_lost", {"n": 1, "wave": 1, "total": 1, "rings": 4})
+	assert_eq(b.chute_full_count(), 1)
+	GameAPI.end_life(&"test")
+	GameAPI.start_life({"seed": 200})
+	Run.tutorial.skip_all()
+	assert_eq(b.chute_full_count(), 0, "licznik per zycie")
 
 
 class _PolicyBot extends BotBase:

@@ -1,5 +1,5 @@
 {
-  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count). uses_group (M6): pozycje z tą samą grupą liczą cenę od sumy zakupów grupy, gdy helpers.hire_counter_shared (najem Kata i Spowiednika – licznik wspólny, ROBOCZE). Pozycja z efektem hire_helper: helpers_full, gdy brak miejsca pomocnika; opcjonalny params.machine = wskazana Maszyna. M9: currency years – płatne latami (YearsSystem.spend_years; cena × Krąg years_price_mult); target shackle – params {item, shackle} (noszone Kajdany, nie Ostatnie); limit_stat – limit zakupów w życiu = wartość statu (Ostatnia Szansa: last_chance_uses).",
+  "_howto": "Pozycje Lady Demona (M4, mechaniki/08 §2.5). Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); list {values} = values[zakupy] (koniec listy = limit); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit) – Z08. limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. Teksty COUNTER_<ID>_NAME/DESC/SAY – Projektant perków (EN/PL w strings.csv). Kolejność = kolejność na półkach (section: blood lewa, souls prawa, years lada). desc_args (Q-095, M5): liczby w COUNTER_<ID>_DESC – {nazwa: [źródło, format]} (TextFmt; źródło = ścieżka balance.json albo @pole pozycji, np. @effect.count). uses_group (M6): pozycje z tą samą grupą liczą cenę od sumy zakupów grupy, gdy helpers.hire_counter_shared (najem Kata i Spowiednika – licznik wspólny, ROBOCZE). Pozycja z efektem hire_helper: helpers_full, gdy brak miejsca pomocnika; opcjonalny params.machine = wskazana Maszyna. M9: currency years – płatne latami (YearsSystem.spend_years; cena × Krąg years_price_mult); target shackle – params {item, shackle} (noszone Kajdany, nie Ostatnie); limit_stat – limit zakupów w życiu = wartość statu (Ostatnia Szansa: last_chance_uses).",
   "_schema": {
     "id": "string",
     "section": "blood|souls|years",
@@ -17,7 +17,8 @@
     "chip": null,
     "desc_args": null,
     "uses_group": null,
-    "limit_stat": null
+    "limit_stat": null,
+    "note": null
   },
   "items": [
     {
@@ -59,47 +60,23 @@
       }
     },
     {
-      "id": "tribute",
+      "id": "crowd",
       "section": "blood",
       "currency": "blood",
       "price": {
-        "mode": "percent_of_blood",
-        "pct": "counter.tribute_pct",
-        "min": "counter.tribute_min",
-        "step_pp": "counter.tribute_step_pp"
+        "mode": "chute_level",
+        "path": "crowd"
       },
-      "limit": "counter.tribute_max",
       "effect": {
-        "type": "add_years",
-        "value": "counter.tribute_years"
+        "type": "chute_upgrade",
+        "path": "crowd"
       },
-      "milestone": "M9",
-      "name_key": "COUNTER_TRIBUTE_NAME",
-      "desc_key": "COUNTER_TRIBUTE_DESC",
-      "say_key": "COUNTER_TRIBUTE_SAY",
-      "icon_id": "counter_tribute",
-      "desc_args": {
-        "years": [
-          "counter.tribute_years",
-          "int"
-        ],
-        "pct": [
-          "counter.tribute_pct",
-          "pct"
-        ],
-        "min": [
-          "counter.tribute_min",
-          "int"
-        ],
-        "step": [
-          "counter.tribute_step_pp",
-          "pct"
-        ],
-        "max": [
-          "counter.tribute_max",
-          "int"
-        ]
-      }
+      "milestone": "M7",
+      "name_key": "COUNTER_CROWD_NAME",
+      "desc_key": "COUNTER_CROWD_DESC",
+      "say_key": "COUNTER_CROWD_SAY",
+      "icon_id": "counter_crowd",
+      "note": "Z08 (D207, D220): kucie pierścieni = poziom Tłumu (D28: cena pierścienia = poziom Tłumu – chute.ring_prices); +1 pierścień (ring_forged), fala, interwał, wycena z data/chute_upgrades.json · ROBOCZE"
     },
     {
       "id": "frenzy",
@@ -232,6 +209,25 @@
           "pct"
         ]
       }
+    },
+    {
+      "id": "sieve",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "chute_level",
+        "path": "sieve"
+      },
+      "effect": {
+        "type": "chute_upgrade",
+        "path": "sieve"
+      },
+      "milestone": "M7",
+      "name_key": "COUNTER_SIEVE_NAME",
+      "desc_key": "COUNTER_SIEVE_DESC",
+      "say_key": "COUNTER_SIEVE_SAY",
+      "icon_id": "counter_sieve",
+      "note": "Z08 (D220): Sito tylko w Ladzie; poziomy z data/chute_upgrades.json · ROBOCZE"
     },
     {
       "id": "grace",

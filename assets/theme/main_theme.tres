@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=263 format=3]
+[gd_resource type="Theme" load_steps=257 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -46,9 +46,6 @@
 [ext_resource type="Texture2D" path="res://assets/theme/9p_val_special.png" id="t_val_special"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_meter_thin_dark.png" id="t_meter_thin_dark"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_ring_lock.png" id="t_ring_lock"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_sin.png" id="t_tag_sin"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_sin_match.png" id="t_tag_sin_match"]
-[ext_resource type="Texture2D" path="res://assets/theme/9p_tag_match.png" id="t_tag_match"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_verdict.png" id="t_mcard_verdict"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_penance.png" id="t_mcard_penance"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_mcard_trial.png" id="t_mcard_trial"]
@@ -612,39 +609,6 @@ texture_margin_left = 2.0
 texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxTexture" id="sb_tag_sin"]
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 2.0
-texture = ExtResource("t_tag_sin")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxTexture" id="sb_tag_sin_match"]
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 2.0
-texture = ExtResource("t_tag_sin_match")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxTexture" id="sb_tag_match"]
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 2.0
-texture = ExtResource("t_tag_match")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="sb_mcard_verdict"]
 content_margin_left = 12.0
@@ -1912,12 +1876,6 @@ PanelValSpecial/base_type = &"PanelContainer"
 PanelValSpecial/styles/panel = SubResource("sb_val_special")
 PanelRingLock/base_type = &"PanelContainer"
 PanelRingLock/styles/panel = SubResource("sb_ring_lock")
-PanelTagSin/base_type = &"PanelContainer"
-PanelTagSin/styles/panel = SubResource("sb_tag_sin")
-PanelTagSinMatch/base_type = &"PanelContainer"
-PanelTagSinMatch/styles/panel = SubResource("sb_tag_sin_match")
-PanelTagMatch/base_type = &"PanelContainer"
-PanelTagMatch/styles/panel = SubResource("sb_tag_match")
 PanelMCardVerdict/base_type = &"PanelContainer"
 PanelMCardVerdict/styles/panel = SubResource("sb_mcard_verdict")
 PanelMCardPenance/base_type = &"PanelContainer"

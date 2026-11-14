@@ -20,15 +20,15 @@ func test_valuation_from_def() -> void:
 		&"innocent": [60, 60],
 	}
 	for w: StringName in expected:
-		var v := Run.victims.make_victim(w, &"greed", &"plain")
+		var v := Run.victims.make_victim(w, &"plain")
 		assert_eq([v.blood, v.souls], expected[w], "wycena %s (O3)" % w)
 
 
 func test_only_currency_flags() -> void:
-	assert_eq(Run.victims.make_victim(&"contrite", &"greed", &"plain").only, &"souls")
-	assert_eq(Run.victims.make_victim(&"hardened", &"greed", &"plain").only, &"blood")
-	assert_eq(Run.victims.make_victim(&"medium", &"greed", &"plain").only, &"")
-	assert_true(Run.victims.make_victim(&"innocent", &"greed", &"plain").is_rare)
+	assert_eq(Run.victims.make_victim(&"contrite", &"plain").only, &"souls")
+	assert_eq(Run.victims.make_victim(&"hardened", &"plain").only, &"blood")
+	assert_eq(Run.victims.make_victim(&"medium", &"plain").only, &"")
+	assert_true(Run.victims.make_victim(&"innocent", &"plain").is_rare)
 
 
 func test_round_to_5() -> void:
@@ -49,7 +49,7 @@ func test_progress_mult_every_5min() -> void:
 	assert_almost_eq(Run.victims.progress_mult(), 1.25, 0.0001)
 	Run.life_time_ticks = DB.balance.s_to_ticks(600.0)
 	assert_almost_eq(Run.victims.progress_mult(), 1.5625, 0.0001)
-	var v := Run.victims.make_victim(&"heavy", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"heavy", &"plain")
 	assert_eq(v.blood, 25, "15 × 1.5625 = 23.4 -> 25")
 	assert_eq(v.souls, 10, "5 × 1.5625 = 7.8 -> 10")
 
@@ -65,8 +65,8 @@ func test_revalued_on_progress_step() -> void:
 
 func test_masked_valuation_stat() -> void:
 	Run.effects.add_mod(&"valuation_mult_masked", &"mult", 1.2, &"perk:richer_damned")
-	assert_eq(Run.victims.make_victim(&"hardened", &"greed", &"mask").blood, 25, "20 × 1.2 = 24 -> 25")
-	assert_eq(Run.victims.make_victim(&"hardened", &"greed", &"plain").blood, 20, "plain bez premii")
+	assert_eq(Run.victims.make_victim(&"hardened", &"mask").blood, 25, "20 × 1.2 = 24 -> 25")
+	assert_eq(Run.victims.make_victim(&"hardened", &"plain").blood, 20, "plain bez premii")
 
 
 func test_roll_uses_victims_stream_only() -> void:

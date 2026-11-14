@@ -1,12 +1,15 @@
 extends GutTest
 # MachineSystem (M2 §12): budowa, koszt, Gniazda, stany cyklu w tickach, pauza, rozbiorka, bezczynnosc.
 
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
+
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
+	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -37,7 +40,7 @@ func _fixture_scrap_machine(scrap: int) -> MachineDef:
 
 
 func _medium() -> VictimSystem.VictimInst:
-	return Run.victims.make_victim(&"medium", &"greed", &"plain")
+	return Run.victims.make_victim(&"medium", &"plain")
 
 
 func test_free_start_machine() -> void:
@@ -208,7 +211,7 @@ func test_idle_long_signal_after_15s() -> void:
 
 func test_work_time_mult_innocent_1_5() -> void:
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var v := Run.victims.make_victim(&"innocent", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"innocent", &"plain")
 	Run.machines.place_victim(m, v)
 	assert_eq(m.work_total_ticks, 150, "Skrzynia 5 s × 1.5 = 7.5 s")
 

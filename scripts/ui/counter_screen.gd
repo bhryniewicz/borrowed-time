@@ -6,6 +6,8 @@
 # M9: dział Lat na ladzie (Pieczęć, Zerwanie, Ostatnia Szansa; Danina na półce Krwi daje lata) – cena w latach na
 # plakietce `scab` z ikoną Lat (L6: „osobny kolor” = `scab` + ikona, bez nowego tokena); Zerwanie: wybór noszonych
 # Kajdan w karcie (`buy_counter {item: break_shackle, shackle}` – akcja per Kajdany; Ostatnie nie do zerwania).
+# Z08 (D207, D220, D223): `WYKUJ PIERŚCIEŃ` (`crowd`, półka Krwi – miejsce dawnej Daniny) i `SITO` (`sieve`, półka Dusz)
+# – `buy_counter {item}`; linia stanu `CROWD 1 / 4` z `preview {path, level, max, next}` akcji. Danina usunięta z Lady.
 # Pauzę robi akcja (`open_counter` → push_pause(counter), `close_screen` → pop) – ekran tylko czyta
 # `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
 # v3 (G6): tło, lada, strzałka i towary – ilustracje tuszem (SchemBits.art, filtr liniowy, ten sam rozmiar na ekranie);
@@ -32,10 +34,10 @@ const LIFT := 6  # uniesienie wybranego towaru (px ekranu)
 const PLEASED_S := 1.5
 ## Środek podstawy towaru na półce (makieta CounterRoom `IT`: x, y).
 const SHELF := {
-	&"discount": Vector2(100, 354), &"tribute": Vector2(230, 354), &"hire_executioner": Vector2(360, 354),
+	&"discount": Vector2(100, 354), &"crowd": Vector2(230, 354), &"hire_executioner": Vector2(360, 354),
 	&"frenzy": Vector2(100, 516), &"quartz": Vector2(230, 516),
 	&"ransom": Vector2(1060, 354), &"grace": Vector2(1190, 354), &"hire_confessor": Vector2(1320, 354),
-	&"garnet": Vector2(1060, 516),
+	&"garnet": Vector2(1060, 516), &"sieve": Vector2(1190, 516),
 	&"seal": Vector2(510, 570), &"break_shackle": Vector2(600, 570), &"last_chance": Vector2(906, 570),
 }
 ## E6: napisy działów wyżej (większe towary na półkach)
@@ -46,7 +48,7 @@ const CATS := {
 	"add_sand_instant": "UI_CAT_TIME", "ransom_step": "UI_CAT_TIME", "add_years": "UI_CAT_YEARS",
 	"machine_boost_timed": "UI_CAT_BOOST", "timed_stat_mod": "UI_CAT_BOOST", "add_crystal": "UI_CAT_CRYSTAL",
 	"hire_helper": "UI_CAT_HELPER", "seal_shackle": "UI_CAT_YEARS", "break_shackle": "UI_CAT_YEARS",
-	"last_chance_arm": "UI_CAT_YEARS",
+	"last_chance_arm": "UI_CAT_YEARS", "chute_upgrade": "UI_CAT_CHUTE",
 }
 
 var selected := &""
@@ -384,6 +386,12 @@ func _state_line(it: Dictionary) -> String:
 	var why := str(it.get("why", ""))
 	if why == "not_yet":
 		return tr("UI_NOT_YET_MS_FMT").format({"m": str(it.get("milestone", ""))})
+	if str(it.get("effect", "")) == "chute_upgrade":  # Z08: poziom Tłumu / Sita z podglądu akcji
+		var acts := _buy_actions(StringName(str(it.get("id", ""))))
+		var pv: Dictionary = (acts[0] as Dictionary).get("preview", {}) if not acts.is_empty() else {}
+		if not pv.is_empty():
+			var key := "UI_CROWD_LEVEL_FMT" if str(pv.get("path", "")) == "crowd" else "UI_SIEVE_LEVEL_FMT"
+			return tr(key).format({"n": int(pv.get("level", 0)), "max": int(pv.get("max", 0))})
 	var offer := str(it.get("offer", ""))
 	if offer != "":
 		var left: Dictionary = c.get("offer", {})

@@ -603,7 +603,7 @@ func node_json(d: SchematicDef) -> Dictionary:
 		"requires_any": d.requires_any, "pos": [d.pos.x, d.pos.y], "silhouette_id": String(d.silhouette_id),
 		"name_key": md.name_key if md != null else "", "desc_key": md.desc_key if md != null else "",
 		"rule_key": md.rule_key if md != null else "", "slot_size": md.slot_size if md != null else 0,
-		"series_size": md.series_size if md != null else 0, "sin": String(md.sin_id) if md != null else "",
+		"series_size": md.series_size if md != null else 0,
 		"work_time_s": md.work_time_s if md != null else 0.0,
 		"desc_args": TextFmt.args(md.desc_args, md) if md != null else {},
 	}

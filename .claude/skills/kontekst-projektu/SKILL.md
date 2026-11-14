@@ -10,7 +10,7 @@ description: Mapa dokumentów „Borrowed Time”, szablony briefu, decyzji i pr
 | Plik | Co zawiera | Kiedy czytać |
 | --- | --- | --- |
 | `CLAUDE.md` | Twarde zasady, ustawienia, konwencje (autor) | Zawsze |
-| `docs/DECYZJE.md` | **Kanon** (fundamenty, decyzje wg obszaru, co zastąpiło co, odrzucone) + dziennik (§2.17…, §6) + **§7 Propozycje** | Przed każdym briefem |
+| `docs/DECYZJE.md` | **Kanon** (fundamenty, decyzje wg obszaru, co zastąpiło co, odrzucone) + **§7 Propozycje** (tylko otwarte); dziennik zmian i rozstrzygnięte propozycje → `docs/DECYZJE_HISTORIA.md`, zamknięte prośby → `docs/KOLEJKA_ARCHIWUM.md` (D236) | Przed każdym briefem |
 | `docs/README.md` | Mapa paczki, zasady agentów, jak zacząć | Na starcie |
 | `docs/KONCEPT.md` | Cała gra w 15 minut | Streszczenie do briefu |
 | `docs/kamienie_milowe/00_przeglad.md` | Architektura, autoloady, 8 wymagań symulacji, kto co robi w kamieniu | Każdy brief |
@@ -87,7 +87,7 @@ Potrzeba: … ; Po co: … ; Kontrakt: … ; Blokuje: tak/nie
 1. `git status` – zmienione pliki; przypisz do kamienia.
 2. `STAN.md`: kamień → „Zrobione” (wynik AC), nowe „Znane braki” (efekty `planned`, assety `missing`).
 3. `KOLEJKA.md`: zamknij wykonane prośby, nadaj numery nowym.
-4. `DECYZJE.md` §7: propozycje z raportów agentów; §6 dziennik.
+4. `DECYZJE.md` §7: propozycje z raportów agentów (rozstrzygnięte przenoś do `DECYZJE_HISTORIA.md`); wiersz dziennika dopisuj w `DECYZJE_HISTORIA.md`; zamknięte prośby przenoś z `KOLEJKA.md` do `KOLEJKA_ARCHIWUM.md` (D236).
 5. `SLOWNIK.md`: nowe identyfikatory.
 6. Potwierdzenie Analityka (regresja, KATALOG, pomiar odniesienia) – bez niego kamień niezamknięty.
 7. Przegląd spójności (niżej).

@@ -22,11 +22,11 @@ func _odds(base_pts: int) -> Array:
 	var def := DB.machine(&"key_chest") as MachineDef
 	def.trial_base_survive = base_pts
 	var m: MachineSystem.MachineInst = Run.machines.instances[0]
-	var pv := Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"greed", &"plain"))
+	var pv := Run.resolve.preview(m, Run.victims.make_victim(&"medium", &"plain"))
 	var shown: float = float(pv["p_survive"])
 	var survived := 0
 	for i in N:
-		m.victims.append(Run.victims.make_victim(&"medium", &"greed", &"plain"))
+		m.victims.append(Run.victims.make_victim(&"medium", &"plain"))
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
 		if o["outcome"] == "spared":

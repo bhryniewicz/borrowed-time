@@ -170,12 +170,6 @@ NINE = {
                         "Pasek fali (.cl-wave .bar): ink 2, tło void-2"),
     "ring_lock": (boxed(8, 8, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
                   "Plakietka pustego mocowania RING 40 (.cl-ringlock): void, ink 2"),
-    "tag_sin": (boxed(8, 8, [("ash-light", 3)], "void-2", False), (3, 3, 3, 3), (0, 0),
-                "Plakietka grzechu bez dopasowania (Tag – w grze): void-2, obrys ash-light 3"),
-    "tag_sin_match": (boxed(8, 8, [("alarm", 3)], "blood", False), (3, 3, 3, 3), (0, 0),
-                      "Plakietka grzechu z dopasowaniem (Tag sin – w grze): blood, obrys alarm 3"),
-    "tag_match": (boxed(8, 8, [("blood", 3)], "void", False), (3, 3, 3, 3), (0, 0),
-                  "Tag match SIN MATCH +50% (.bt-tag--match): obrys blood 3, tekst alarm"),
     "mcard_verdict": (boxed(24, 24, INK4 + [("blood", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
                       "MachineCard Wyrok: void-2, ink 4, ramka rodziny blood 4, cień 4"),
     "mcard_penance": (boxed(24, 24, INK4 + [("bone-shade", 4)], "void-2", 4), (8, 8, 12, 12), (4, 4),
@@ -518,9 +512,6 @@ def write_theme() -> None:
     sbt("sb_val_innocent", "val_innocent", (6, 2, 6, 2))
     sbt("sb_val_special", "val_special", (6, 2, 6, 2))
     sbt("sb_ring_lock", "ring_lock", (6, 2, 6, 2))
-    sbt("sb_tag_sin", "tag_sin", (6, 2, 6, 2))
-    sbt("sb_tag_sin_match", "tag_sin_match", (6, 2, 6, 2))
-    sbt("sb_tag_match", "tag_match", (6, 2, 6, 2))
     sbt("sb_mcard_verdict", "mcard_verdict", (12, 10, 12, 10))
     sbt("sb_mcard_penance", "mcard_penance", (12, 10, 12, 10))
     sbt("sb_mcard_trial", "mcard_trial", (12, 10, 12, 10))
@@ -722,9 +713,6 @@ def write_theme() -> None:
         'PanelValInnocent/base_type = &"PanelContainer"', 'PanelValInnocent/styles/panel = SubResource("sb_val_innocent")',
         'PanelValSpecial/base_type = &"PanelContainer"', 'PanelValSpecial/styles/panel = SubResource("sb_val_special")',
         'PanelRingLock/base_type = &"PanelContainer"', 'PanelRingLock/styles/panel = SubResource("sb_ring_lock")',
-        'PanelTagSin/base_type = &"PanelContainer"', 'PanelTagSin/styles/panel = SubResource("sb_tag_sin")',
-        'PanelTagSinMatch/base_type = &"PanelContainer"', 'PanelTagSinMatch/styles/panel = SubResource("sb_tag_sin_match")',
-        'PanelTagMatch/base_type = &"PanelContainer"', 'PanelTagMatch/styles/panel = SubResource("sb_tag_match")',
         'PanelMCardVerdict/base_type = &"PanelContainer"', 'PanelMCardVerdict/styles/panel = SubResource("sb_mcard_verdict")',
         'PanelMCardPenance/base_type = &"PanelContainer"', 'PanelMCardPenance/styles/panel = SubResource("sb_mcard_penance")',
         'PanelMCardTrial/base_type = &"PanelContainer"', 'PanelMCardTrial/styles/panel = SubResource("sb_mcard_trial")',

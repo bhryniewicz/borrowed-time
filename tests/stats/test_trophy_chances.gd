@@ -24,7 +24,7 @@ func after_each() -> void:
 func _rate(m: MachineSystem.MachineInst) -> float:
 	var drops := 0
 	for i in N:
-		m.victims.append(Run.victims.make_victim(&"heavy", &"greed", &"plain"))
+		m.victims.append(Run.victims.make_victim(&"heavy", &"plain"))
 		var o: Dictionary = Run.resolve.resolve(m)[0]
 		m.victims.clear()
 		if bool(o["trophy"]):

@@ -26,23 +26,22 @@ func _machine(def_id: StringName) -> MachineSystem.MachineInst:
 	return Run.machines.build(def_id, true)
 
 
-func _run_cycle(m: MachineSystem.MachineInst, weight: StringName, sin_id: StringName = &"greed") -> Array:
-	m.victims.append(Run.victims.make_victim(weight, sin_id, &"plain"))
+func _run_cycle(m: MachineSystem.MachineInst, weight: StringName) -> Array:
+	m.victims.append(Run.victims.make_victim(weight, &"plain"))
 	var out := Run.resolve.resolve(m)
 	m.victims.clear()
 	return out
 
 
-func _sin_fixture(family: StringName) -> MachineDef:
+func _bonus_fixture(family: StringName) -> MachineDef:
 	var d := MachineDef.new()
-	d.id = StringName("fixture_sin_%s" % family)
+	d.id = StringName("fixture_bonus_%s" % family)
 	d.name_key = "MACHINE_SAND_CAGE_NAME"
 	d.family = family
 	d.tier = 2
 	d.slot_size = 1
 	d.work_time_s = 6.0
-	d.tags = [&"sin"] as Array[StringName]
-	d.sin_id = &"pride"
+	d.loot_bonus_pct = 0.5
 	d.trial_base_survive = 50 if family == &"trial" else 0
 	(DB.defs[&"machines"] as Dictionary)[d.id] = d
 	return d
@@ -202,28 +201,29 @@ func test_round_mode_nearest_is_base() -> void:
 
 func test_wrong_currency_preview_nothing() -> void:
 	var m := _machine(&"sand_cage")
-	var v := Run.victims.make_victim(&"contrite", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"contrite", &"plain")
 	var pv := Run.resolve.preview(m, v)
 	assert_true(pv["nothing"])
 	assert_eq(pv["blood"], 0)
 
 
-func test_sin_match_loot_50() -> void:
-	var d := _sin_fixture(&"verdict")
+## Z09 (D218): stala premia Maszyny (loot_bonus_pct) zamiast SIN MATCH – zawsze, bez zaleznosci od ofiary.
+func test_machine_loot_bonus_always() -> void:
+	var d := _bonus_fixture(&"verdict")
 	var m := _machine(d.id)
-	assert_eq(_run_cycle(m, &"medium", &"pride")[0]["blood"], 15, "10 × 1.5")
-	assert_true(_run_cycle(m, &"medium", &"pride")[0]["sin_match"])
-	assert_eq(_run_cycle(m, &"medium", &"wrath")[0]["sin_match"], false)
+	var o: Dictionary = _run_cycle(m, &"medium")[0]
+	assert_eq(o["blood"], 15, "10 × (1 + 0.5)")
+	assert_false(o.has("sin_match"), "brak sladu grzechu w payloadzie")
+	assert_false(o.has("sin"))
+	assert_almost_eq(float(o["machine_bonus_pct"]), 0.5, 0.0001)
 
 
-func test_sin_match_trial_20pts() -> void:
-	var d := _sin_fixture(&"trial")
+func test_no_sin_in_trial_chance() -> void:
+	var d := _bonus_fixture(&"trial")
 	var m := _machine(d.id)
-	var v := Run.victims.make_victim(&"medium", &"pride", &"plain")
-	assert_almost_eq(Run.resolve.trial_chance(m, v), 0.70, 0.0001)
-	var other := Run.victims.make_victim(&"medium", &"lust", &"plain")
-	assert_almost_eq(Run.resolve.trial_chance(m, other), 0.50, 0.0001)
-	assert_true(Run.resolve.preview(m, v)["sin_match"])
+	var v := Run.victims.make_victim(&"medium", &"plain")
+	assert_almost_eq(Run.resolve.trial_chance(m, v), 0.50, 0.0001, "szansa = baza (bez +20 pkt Grzechu)")
+	assert_false(Run.resolve.preview(m, v).has("sin_match"))
 
 
 func test_streak_applied_before_increment() -> void:

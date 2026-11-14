@@ -171,7 +171,7 @@ func test_frenzy_requires_machine() -> void:
 	assert_eq(str(chips[0]["id"]), "frenzy")
 	assert_eq(int(chips[0]["machine"]), m.id, "żeton z celem (Maszyna)")
 	# Cykl Skrzyni Kluczy 5 s z Szałem ×1,5 → 3,33 s.
-	var v := Run.victims.make_victim(&"medium", &"greed", &"plain")
+	var v := Run.victims.make_victim(&"medium", &"plain")
 	Run.machines.place_victim(m, v)
 	GameAPI.advance(ceili(DB.balance.s_to_ticks(5.0) / 1.5) + 1)
 	assert_ne(m.state, MachineSystem.ACTIVE, "skończyła szybciej")
@@ -233,7 +233,6 @@ func test_restock_label_starts_full() -> void:
 func test_years_items_active_from_m9() -> void:
 	Run.blood = 10000
 	Run.souls = 10000
-	assert_true(bool(_action("tribute")["enabled"]), "Danina aktywna (M9)")
 	# Bez lat: Pieczec i Ostatnia Szansa – brak waluty; Zerwanie – brak Kajdan (M9, nie NOT YET).
 	assert_eq(_action("seal")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
 	assert_eq(_action("last_chance")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)

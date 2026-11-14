@@ -16,8 +16,6 @@ const SIGNS: Array[int] = [-1, 1]
 @export var desc_args: Dictionary = {}
 ## Rodziny Maszyn, przy ktorych moze stac (Kat: Wyrok, Proba; Spowiednik: Pokuta, Proba).
 @export var families: Array[StringName] = []
-## Ciezary, ktore bierze sam (P6; ROBOCZE: Kat + Zatwardzialy, Spowiednik + Skruszony). Rzadkich nigdy.
-@export var weights: Array[StringName] = []
 ## Punkty przezycia w Probie: znak × balance[trial_points] (D16: Spowiednik +, Kat −).
 @export var trial_points: String = "helpers.trial_points"
 @export var trial_points_sign: int = 1
@@ -31,7 +29,7 @@ const SIGNS: Array[int] = [-1, 1]
 @export var upkeep_every_s: String = "helpers.upkeep_every_s"
 ## Pozycja Lady z najmem tej klasy (data/counter_items.json).
 @export var hire_item: StringName = &""
-## Czas przyprowadzenia ofiary (s) przed helper_speed_mult.
+## Czas przyprowadzenia ofiary (s) przed helper_speed_mult (D205, D224: helpers.fetch_s 0 – od razu).
 @export var fetch_s: String = "helpers.fetch_s"
 ## Grafika (data/assets.json – Grafik): ikona 32 px i sprite/SpriteFrames na posadzce.
 @export var icon_id: StringName = &""
@@ -65,14 +63,6 @@ func _validate() -> PackedStringArray:
 	for f in families:
 		if not FAMILIES.has(f):
 			out.append("nieznana rodzina '%s'" % f)
-	if weights.is_empty():
-		out.append("brak Ciezarow (weights)")
-	for w in weights:
-		var vd := DB.victim(w)
-		if vd == null:
-			out.append("nieznany Ciezar '%s'" % w)
-		elif bool(vd.get(&"is_rare")):
-			out.append("Ciezar rzadki '%s' – pomocnik nigdy nie bierze rzadkich (O5)" % w)
 	if not SIGNS.has(trial_points_sign):
 		out.append("trial_points_sign musi byc -1 albo 1")
 	if not UPKEEP_CURRENCIES.has(upkeep_currency):

@@ -188,6 +188,7 @@ func _ready() -> void:
 	EventBus.upgrade_installed.connect(_on_installed)
 	_center_on(_pos(selected))
 	refresh()
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _notification(what: int) -> void:

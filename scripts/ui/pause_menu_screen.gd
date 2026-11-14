@@ -18,6 +18,7 @@ func _ready() -> void:
 	_col = MenuBits.window(self, 600, 16, 824)
 	_rebuild()
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
+	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
 func _notification(what: int) -> void:

@@ -9,7 +9,7 @@ Uwaga: liczby w `*_DESC` są wpisane w tekst – zmiana w `balance.json` wymaga 
 | id | EN / PL | Waluta | Cena (ścieżka) | Efekt | Typ efektu | Kamień |
 | --- | --- | --- | --- | --- | --- | --- |
 | `discount` | BLEED OUT / UPUST | Krew | 10% Krwi, min 25, +5 pp/zakup | +0:15 piasku | `add_sand_instant` | M4 |
-| `tribute` | TRIBUTE / DANINA | Krew | 20% Krwi, min 150, +10 pp, max 5 | +2 lata | `add_years` | M9 (NOT YET) |
+| ~~`tribute`~~ | ~~TRIBUTE / DANINA~~ | – | – | – | – | **usunięta (D223, 14.11)** – Danina to cykliczne żądanie demona (Z24, Mechanik) |
 | `frenzy` | FRENZY / SZAŁ | Krew | 40 | 1 Maszyna ×1,5 przez 0:30 | `machine_boost_timed` | M4 |
 | `quartz` | QUARTZ / KWARC | Krew | 75; oferta 2, odnowienie 5:00 | +1 Kwarc | `add_crystal` | M4 |
 | `hire_executioner` | EXECUTIONER FOR HIRE / KAT DO WYNAJĘCIA | Krew | 100 × 1,5^n | pomocnik Kat | `hire_helper` (planned) | M6 (NOT YET) |
@@ -21,7 +21,7 @@ Uwaga: liczby w `*_DESC` są wpisane w tekst – zmiana w `balance.json` wymaga 
 | `break_shackle` | BREAK THE SHACKLE / ZERWANIE KAJDAN | Lata | 12 | zdejmuje jedne Kajdany | `break_shackle` (planned) | M9 (NOT YET) |
 | `last_chance` | LAST CHANCE / OSTATNIA SZANSA | Lata | 12, raz na życie | przy 0:00 powrót z 1:00 | `last_chance_arm` (planned) | M9 (NOT YET) |
 
-Obie ścieżki: Krew – Upust, Szał, Kwarc (+ Danina, Kat); Dusze – Okup, Łaska, Granat (+ Spowiednik). Krew kupuje „teraz” (piasek, tempo), Dusze „później” (wolniejszy piasek, szanse).
+Od 14.11 (D207/D220) w Ladzie są też kucie pierścieni, Tłum i Sito (pozycje i ceny – Mechanik, Q-257; drzewko Maszyny nie dodaje pierścieni). Obie ścieżki: Krew – Upust, Szał, Kwarc (+ Kat; Tłum); Dusze – Okup, Łaska, Granat (+ Spowiednik). Krew kupuje „teraz” (piasek, tempo), Dusze „później” (wolniejszy piasek, szanse).
 
 ## 2. Kaplica (`data/sacrifices.json`, raz na życie każda część)
 

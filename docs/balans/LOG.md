@@ -2,6 +2,33 @@
 
 Startuje od nowa po pivocie 2026-10-31 (stary dziennik: `docs/archiwum/stary_koncept_2026-10/balans/`). Format: skill `balans` → „Zasady zmian”. Najnowsze na górze.
 
+## 2026-11-14 · analityk · Z26 (D219): Danina i skalowanie późnej gry na liczbach – trzy długości życia Kręgu I · [sim] + nakładka
+Scenariusz: `sim/wyniki/2026-11-14-z26-bilans-czasu/` (narzędzia `tools/sim/z26/`)
+- Gra: commit 71355b2 + drzewo robocze `z-przeglad-13-11` zamrożone 14:13 (Z03/Z07/Z09/D220; hash 78d22af6a45d); porównanie z HEAD.
+- Próba: Skazaniec, krwawy / duszny / pol-na-pol; 8 seedów 8000–15000 (życia naturalne), 6 seedów 8000–13000 (emulacja długich żyć: `hourglass.rate` 0,5 + `start_sand` 300/600; wariant fal +1/+2); 342 życia + 72 na HEAD; 4 procesy.
+- Metoda: Danina nie istnieje w kodzie, więc liczona post-hoc na dochodzie z dziennika.
+
+Przed:
+- Plan sekcji 9: 45 s bieżącego dochodu × 1,15^k, kara 20/40, +2 lata.
+- Życia dziś: 2,4–7 min na każdym koncie (HEAD ±5%).
+- Dochód rośnie ok. 15% na 90 s.
+- Kwota planu = podwójne skalowanie: pułapka (kwota > dochód od poprzedniej) w 67–100% żyć od 7–9 min; kwota na końcu 1–34× dochodu z przedziału; brak spłat = życie ×0,71–0,73 w życiach 18–32 min.
+
+Po (nakładka, jedna zmiana reguły na wariant, te same przebiegi):
+- 30 s bieżącego dochodu bez +15%: udział 0,34–0,50, 0% pułapek, zjada 22–45% dochodu życia.
+- Stała 100 × 1,15^k: konto późne płaci 5–10%.
+- Stała 150 × 1,2^k: pułapka w 17–50% długich żyć (19–33 min).
+- Kara 20/40: jedna pominięta −2…−11% życia, nigdy nie płaci ×0,71–0,88.
+- Lata (bez Daniny Lady, D223): B (+2/Daninę zamiast czasu) = dziś ×0,95–1,02 (duszny ×1,2); A (czas + 2) = ×1,4–1,7.
+- Fale +1/+2: strata 30–50% / 40–60% ofiar (dziś 10–20%), dochód bez wzrostu.
+- Maszyny ×1,3: w późnej grze < 2 s dochodu, wiąże tylko piasek i Złom.
+- Drzewo Blizn 1,15^n: całe 32 717 (×24); (base + n) × 1,03^n: 2 725 (×2), pierwsze 6 perków +9%.
+- Limit zabójstw 25/40 s/min: życie +9…+19% (krwawy), ±3% (reszta).
+
+Czego symulacja nie pokazuje: sprzężenia (Danina zabiera Szał i Koperty), człowieka (pauzy, reakcja 10 + 15 s), pomijania co drugiej Daniny.
+
+Wniosek / propozycja: P-090 (kwota 30 s bez +15%, reszta planu bez zmian), P-091 (ofiary co 25 lat maks. +3, ×1,3 na piasek/walutę/Złom, Drzewo `(base + n) × 1,03^n`), P-092 (decyzje sekcji 10: 1 A, 2 B, 3 B +2, 4 B). Po Z24: pomiar na prawdziwej mechanice. (status: propozycja)
+
 ## 2026-11-10 · analityk · Q-249 (D194): pełna regresja M0–M12 + v3, weryfikacja D191/D192, silnik M12/v3 (nowicjusz, samouczek, Koperta zamknięta, faza demona, CONTINUE) · [sim]
 Scenariusz: regresja `sim/wyniki/2026-11-09-2-m0-pusty/` … `…-2-m4-lada/` (09.11, po D191/D192 w danych), `sim/wyniki/2026-11-10-2-m5-schematy/`, `…-m6-ocaleni/`, `…-m7-trofea/`, `…-m8-koperty/`, `…-m9-lata/`, `…-m10-drzewko/`, `…-m11-postacie/`, `…-m12-samouczek/`, `…-v3-koniec-gry/`; pomiary `…-q249-blizny-dane/` (= m13/blizny_weryfikacja na danych), `…-q249-przeglad/`, `…-m12-nowicjusz-pomocnicy/`, `…-m12-samouczek-kolejka/` · commit a16ba97 + niezacommitowane v3/M12 (hash scripts+data 0176a43509e0; zapis balance.json 14:50 bez zmiany wartości – m5 przed/po identyczne) · szybki, ≤ 10 procesów
 Przed (punkty M11 / 09.11): regresja m0–m6 + m8 po v3 PRZECHODZI; m9–m12 nie puszczone od M11; P-080 w pamięci: 10 min = 1–1,5 perku.

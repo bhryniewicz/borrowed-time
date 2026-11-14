@@ -1,27 +1,31 @@
 # MachineSprite na posadzce (system designu, Maszyny; makieta ScreenCellar `.cl-obj`/`.cl-pull`/`.cl-cyc`/`.cl-loot`):
 # Maszyna HD 48×48 ×2 (96×96) stojąca środkiem dolnej krawędzi w punkcie bazy. Nad nią: pasek cyklu (60×10,
 # MeterCycle, w stanie `active`), `PULL!` (gdy stoi, a ofiary czekają – pole `pull` snapshotu), podpowiedź celu
-# przy zaznaczonej ofierze (łup z `preview` akcji `place_victim`: `+N`, `NOTHING HERE`, `50% LIVE`, `SIN MATCH`),
+# przy zaznaczonej ofierze (łup z `preview` akcji `place_victim`: `+N`, `NOTHING HERE`, `50% LIVE`; bez grzechu),
 # `+N` po cyklu (LootPop, `ui.loot_pop_s`), obrys `bone` (wolna Maszyna dla zaznaczonej ofiary), puls po 15 s
 # bezczynności (`idle_long`, taśma `idle_pulse`). Animacje Animatora z SpriteFrames `<art>`: idle / work
 # (+ `_reduced` przy Settings.blood_mode == reduced), klatka wyniku = `hit_frame` (hit-stop tylko wizualny).
 # M4: kryształ w gnieździe na bryle (makieta ScreenCellar: ikona ×2 przy prawej krawędzi, 35% wysokości) z błyskiem
 # `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0).
 # M5: Seria – dymek `2/3 · WAITING 0:05` (`victims_count`/`series_size`/`series_wait_left_s`, stan `occupied`),
-# ikona grzechu Maszyny na płycie (`sin`, ×1 w lewym dolnym rogu), odbicie Słoja (`machine_backfired`): taśma
+# odbicie Słoja (`machine_backfired`): taśma
 # `backfire`(`_reduced`) + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
 # M8: plakietka pod Maszyną (krawędź `alarm` – zagrożenie z karty): `STALLED 0:20` (`stalled_s` – Zacięcie, postój
 # rodziny) albo `DOOMED` (`doomed` – Rozbiórka po końcu cyklu).
+# Z12 (D208, D221): pasek pracy niższy – 64×6 (makieta v4 `.cyc`, top −14); na planszy bez statystyk (dymek celu
+# z szansą i łupem nie jest już pokazywany – te liczby są w panelu szczegółów `MachineDetailPanel`, `odds_line`);
+# zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
 
 signal pressed(machine_id: int)
+signal double_pressed(machine_id: int)
 
 const SCALE := 2
 const SIZE := Vector2(96, 96)
-const BAR := Vector2(60, 10)
-const BAR_Y := -20  # .cl-cyc top:-20
+const BAR := Vector2(64, 6)  # Z12: makieta v4 `.cyc` 64×6 (było 60×10)
+const BAR_Y := -14  # .cyc top:-14
 const PULL_Y := -36  # .cl-pull top:-36
 const LOOT_Y := -30  # .cl-loot top:-30 (-50 nad paskiem)
 const LOOT_Y_BAR := -50
@@ -37,6 +41,12 @@ var machine_id := -1
 var machine: Dictionary = {}
 var art := &""
 var highlighted := false
+## Z12: Maszyna zaznaczona (klik Maszyny, potem klik ofiary) – obrys.
+var selected := false:
+	set(v):
+		selected = v
+		if _outline != null:
+			_outline.visible = highlighted or selected
 
 var _sprite: TextureRect
 var _anim := UiAnim.new()
@@ -67,8 +77,6 @@ var _crystal_anim := UiAnim.new()
 var _crystal_id := ""
 var _series: PanelContainer
 var _series_l: Label
-var _sin: TextureRect
-var _sin_id := ""
 var _back_t := 0.0
 var _curse: PanelContainer  # M8: STALLED m:ss / DOOMED
 var _curse_l: Label
@@ -124,10 +132,6 @@ func _ready() -> void:
 	_series.visible = false
 	_series.resized.connect(_layout_bubbles)
 	add_child(_series)
-	_sin = TextureRect.new()
-	_sin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sin.visible = false
-	add_child(_sin)
 	_pop = UiBits.hbox(4)
 	_pop.visible = false
 	add_child(_pop)
@@ -178,7 +182,6 @@ func sync(m: Dictionary) -> void:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
-	_sync_sin(str(m.get("sin", "")))
 	_sync_curse(m)
 	_apply_visual(false)
 
@@ -208,16 +211,6 @@ func _sync_series(m: Dictionary, state: String) -> void:
 	if on != _series.visible:
 		_series.visible = on
 		_layout_bubbles()
-
-
-func _sync_sin(id: String) -> void:
-	if id == _sin_id:
-		return
-	_sin_id = id
-	_sin.visible = id != ""
-	if id != "":
-		UiAssets.set_sprite(_sin, StringName("icon_sin_" + id), 1)
-		_sin.position = Vector2(4, SIZE.y - _sin.size.y - 4)
 
 
 ## Odbicie Słoja Krwi: taśma `backfire` (z `_reduced`) i `−m:ss` `alarm` nad Maszyną.
@@ -260,44 +253,48 @@ func _sync_crystal(id: String) -> void:
 
 
 ## Podświetlenie celu dla zaznaczonej ofiary; `preview` = pole `preview` akcji place_victim (puste = brak celu).
+## Z12: tylko obrys – liczby (szansa, łup) są w panelu szczegółów, nie na planszy.
 func set_target(preview: Dictionary) -> void:
 	highlighted = not preview.is_empty()
-	_outline.visible = highlighted
-	_hint.visible = highlighted
+	_outline.visible = highlighted or selected
+	_hint.visible = false
 	_pull.visible = bool(machine.get("pull", false)) and not highlighted
-	if not highlighted:
-		return
-	UiBits.clear(_hint)
-	# Jedna linia (szansa + modyfikatory · łup · SIN MATCH) – dymek nie wchodzi w tagi ofiar nad posadzką;
-	# kolizje sąsiednich Maszyn (co 160 px) rozsuwa FloorView naprzemiennie nad / pod Maszynę (recenzja M7).
+
+
+static func _tr(key: String) -> String:
+	return String(TranslationServer.translate(key))
+
+
+## Linia szansy i łupu z `preview` akcji place_victim (F9 – liczby z systemu, nic tu nie liczymy): szansa Próby /
+## Słoja + modyfikatory pomocnika i Szczególnego, premia Serii, łup, DOUBLE, TROPHY, SURVIVOR. Z12: panel szczegółów.
+static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 	var col := UiBits.hbox(4)
 	var row := UiBits.hbox(4)
 	var loot := UiBits.hbox(4)
-	var sin_l: Label = null
 	var fam := str(preview.get("family", ""))
 	if bool(preview.get("nothing", false)):
 		var cur := "souls" if fam == "penance" else "blood"
 		row.add_child(UiBits.currency_icon(cur, true))
-		row.add_child(UiBits.label(tr("UI_NOTHING_HERE"), &"LabelDark"))
+		row.add_child(UiBits.label(_tr("UI_NOTHING_HERE"), &"LabelDark"))
 	elif preview.has("p_backfire"):  # Słój Krwi: przeżycie / śmierć / odbicie (liczby z preview – F9)
-		row.add_child(UiBits.label(tr("UI_JAR_ODDS_FMT").format({
+		row.add_child(UiBits.label(_tr("UI_JAR_ODDS_FMT").format({
 			"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0),
 			"d": roundi(float(preview.get("p_die", 0.0)) * 100.0),
 			"b": roundi(float(preview["p_backfire"]) * 100.0)}), &"LabelDark"))
 	elif fam == "trial":
-		row.add_child(UiBits.label(tr("UI_TRIAL_ODDS_FMT").format(
+		row.add_child(UiBits.label(_tr("UI_TRIAL_ODDS_FMT").format(
 			{"p": roundi(float(preview.get("p_survive", 0.0)) * 100.0)}), &"LabelDark"))
 	var hpts := int(machine.get("helper_pts", 0))  # M6 (D16, D91): pomocnik przy Próbie – `+10` + ikona klasy
 	if fam == "trial" and hpts != 0:  # `p_survive` ma już punkty pomocnika (API §4.1) – tu tylko skąd
 		var cls := StringName(str(machine.get("helper_class", "")))
 		var hl := UiBits.label("%+d" % hpts, &"LabelDark", Pal.SCAB)
-		hl.tooltip_text = tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % hpts, "name": SurvivorBits.class_name_text(cls)})
+		hl.tooltip_text = _tr("UI_HELPER_PTS_FMT").format({"pts": "%+d" % hpts, "name": SurvivorBits.class_name_text(cls)})
 		row.add_child(hl)
 		row.add_child(SurvivorBits.class_icon(cls, 1))
 	var vpts := int(preview.get("victim_pts", 0))  # M7: Szczególny w Próbie `−15` + znak zawodu (dane ofiary)
 	if fam == "trial" and vpts != 0:
 		var vl := UiBits.label("%+d" % vpts, &"LabelDark", Pal.SCAB)
-		vl.tooltip_text = tr("UI_VICTIM_PTS_FMT").format({"pts": "%+d" % vpts})
+		vl.tooltip_text = _tr("UI_VICTIM_PTS_FMT").format({"pts": "%+d" % vpts})
 		row.add_child(vl)
 		var sicon := StringName("icon_special_%s" % str(preview.get("victim_special", "")))
 		if UiAssets.has(sicon):
@@ -311,7 +308,7 @@ func set_target(preview: Dictionary) -> void:
 			loot.add_child(UiBits.label("+%d" % int(preview[cur]), &"LabelDark"))
 	var dbl := float(preview.get("double_chance", 0.0))  # M10: DOUBLE (F9) – `×2 3%`
 	if dbl > 0.0 and not bool(preview.get("nothing", false)):
-		loot.add_child(UiBits.label(tr("UI_CHANCE_DOUBLE_FMT").format({"p": TextFmt.fmt(dbl * 100.0, "num")}),
+		loot.add_child(UiBits.label(_tr("UI_CHANCE_DOUBLE_FMT").format({"p": TextFmt.fmt(dbl * 100.0, "num")}),
 			&"LabelDark", Pal.SCAB))
 	var tro := float(preview.get("trophy_chance", 0.0))  # M10: TROPHY % – ikona Trofeum + procent
 	if tro > 0.0 and fam != "penance":
@@ -319,20 +316,15 @@ func set_target(preview: Dictionary) -> void:
 		loot.add_child(UiBits.label("%s%%" % TextFmt.fmt(tro * 100.0, "num"), &"LabelDark"))
 	var sur := float(preview.get("survivor_chance", 0.0))  # M10: SURVIVOR % (Pokuta/Próba)
 	if sur > 0.0 and fam == "penance":
-		loot.add_child(UiBits.label(tr("UI_CHANCE_SURVIVOR_FMT").format({"p": TextFmt.fmt(sur * 100.0, "num")}),
+		loot.add_child(UiBits.label(_tr("UI_CHANCE_SURVIVOR_FMT").format({"p": TextFmt.fmt(sur * 100.0, "num")}),
 			&"LabelDark"))
-	if bool(preview.get("sin_match", false)):
-		var key := "UI_SIN_MATCH_TRIAL" if fam == "trial" else "UI_SIN_MATCH_LOOT"
-		sin_l = UiBits.label(tr(key), &"LabelDark", Pal.ALARM)  # system: .bt-tag--match color alarm (D83)
-	for part: Control in [row, loot, sin_l]:
+	for part: Control in [row, loot]:
 		if part == null or (part is HBoxContainer and part.get_child_count() == 0):
 			if part != null:
 				part.free()
 			continue
 		col.add_child(part)
-	_hint.add_child(col)
-	_hint.reset_size()
-	_layout_bubbles()
+	return col
 
 
 ## `+N` nad Maszyną po cyklu (payload `machine_cycle_finished.outcomes`); `+0` z ⊘ przy złej walucie.
@@ -445,5 +437,8 @@ func _layout_bubbles() -> void:
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
 			and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		pressed.emit(machine_id)
+		if (e as InputEventMouseButton).double_click:
+			double_pressed.emit(machine_id)  # Z12: panel szczegółów
+		else:
+			pressed.emit(machine_id)
 		accept_event()

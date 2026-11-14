@@ -2,11 +2,18 @@
 Źródło: M4 §8, makieta systemu `ScreenDemonCounter` (v138, D56 – wzór; demon wariant B, D73), `03_ekrany.md` §2, DECYZJE Z6, D24, D69–D76, `mechaniki/08` §2.5, `mechaniki/API.md` (akapit „Lada i Zaplecze”, Q-086).
 Piasek: **stoi** – `decide(open_counter)` robi `push_pause(&"counter")`, `close_screen` – `pop_pause`. Ekran nie pauzuje sam (`counter` NIE jest w `ScreenRouter.PAUSING_SCREENS`). Piwnica pokazuje go po `screen_opened {id: counter}` w `PlayField/RoomLayer` (pole gry 1416×960 od 76,76 ekranu), zdejmuje po `screen_closed`. Otwiera: zakładka DEMON → `GO TO THE COUNTER`.
 
+## Z08 – kucie pierścieni i Sito w Ladzie (14.11.2026, D207, D220, D223) – OBOWIĄZUJE
+
+- Półka Krwi: `crowd` **WYKUJ PIERŚCIEŃ** w miejscu dawnej Daniny (230, 354); półka Dusz: `sieve` **SITO** (1190, 516). Zakup `buy_counter {item}`; karta: kategoria `CHUTE`, linia stanu `CROWD n / max` / `SIEVE n / max` z `preview {level, max}` akcji, cena liczbą. Ikony `counter_crowd` / `counter_sieve` – placeholdery (ikony Tłumu/Sita 64 px), towary DO NARYSOWANIA.
+- Danina (`tribute`) usunięta z Lady (D223) – wpisy `counter_tribute`, `counter_item_tribute` zdjęte z manifestu (plik `item-tribute.png` zostaje do Daniny Z24).
+- Wykucie → w Piwnicy `ring_forged {index}`: nowy pierścień opada skokami i sypie iskry (`RingForgeFx` – placeholder kodem; taśma `cellar_ring_forge_sparks` – Animator, Q-282). Tooltip Zsypu tylko pokazuje poziomy (bez przycisku Sita).
+- Pole gry sięga dołu ekranu (Z05) – przy otwartej nakładce Ręka i dymek Piwnicy są schowane (nakładka ma własnego demona).
+
 ## Układ (px pola 1416×960 = makieta `.ov`)
 - Tło `bg_counter` 472×320 ×3; tablica ramy `THE DEMON'S COUNTER`; `TIME PAUSED · m:ss` (PausedBadge Piwnicy).
 - Napisy działów `PanelRoomWall`: `PAID IN BLOOD` (42,196), `PAID IN SOULS` (994,196), `PAID IN YEARS` (592,630, nad ladą).
 - Demon 74×81 ×3, oś x 708, góra 330; lada `counter_desk` ×3 (y 556), ręce ×3 (y 548).
-- Towary ×5 – środek podstawy: lewa ściana `discount` (100,354), `tribute` (230,354), `hire_executioner` (360,354), `frenzy` (100,516), `quartz` (230,516); prawa `ransom` (1060,354), `grace` (1190,354), `hire_confessor` (1320,354), `garnet` (1060,516); lada `seal` (510,570), `break_shackle` (600,570), `last_chance` (906,570). Cena `PanelPtag` 8 px pod podstawą; wybrany towar uniesiony o 6 px + strzałka `counter_arrow` ×3.
+- Towary ×5 – środek podstawy: lewa ściana `discount` (100,354), `crowd` (230,354; Z08 – dawniej `tribute`), `hire_executioner` (360,354), `frenzy` (100,516), `quartz` (230,516); prawa `ransom` (1060,354), `grace` (1190,354), `hire_confessor` (1320,354), `garnet` (1060,516), `sieve` (1190,516); lada `seal` (510,570), `break_shackle` (600,570), `last_chance` (906,570). Cena `PanelPtag` 8 px pod podstawą; wybrany towar uniesiony o 6 px + strzałka `counter_arrow` ×3.
 - Dymek demona `PanelSpeech` (dół-środek 708,300, maks. 380): `THE DEMON` + `say_key` wybranego / powitanie / zakup / brak środków.
 - Karta wybranego `PanelOffer` (438,700, 540): nazwa 32 + kategoria 16, opis (Pixelify 22), linia stanu 16 `flesh`, wybór Maszyny (Szał), cena 32 + `BUY`. Bez wyboru `PanelOfferHelp`: podpowiedź + notka o Onyksie/Opalu.
 - `BACK TO THE CELLAR` (`ButtonSecondary`, 40 od lewej, 22 od dołu), Esc.
