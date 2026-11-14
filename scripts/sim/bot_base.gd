@@ -324,6 +324,135 @@ func economy_step() -> void:
 			if String(a["params"]["target"]) == String(t):
 				decide(a)
 				break
+	counter_extra_step(eco)
+
+
+## Q-294 (feedback 14.11): nowe pozycje Lady i zajmowanie miejsc – wszystkie klucze `economy` domyslnie WYLACZONE
+## (brak klucza = zachowanie sprzed Q-294, regresje bez zmian). Tylko akcje buy_counter / build_machine z listy.
+## floor_slot: true|n – +1 SLOT, gdy Krew >= cena × floor_slot_mult (domyslnie 2); n = najwyzej tyle zakupow
+##   w zyciu (snapshot backroom.bought_slots), true = do limitu posadzki (why floor_full).
+## bloodletting: true|n – Upust Krwi, gdy Krew >= cena × bloodletting_mult (domyslnie 2); n = najwyzej tyle
+##   poziomow (snapshot counter.items[].uses), true = do limitu pozycji.
+## press_when_blood_over: n – Prasa Krwi (Krew -> Dusze), gdy Krew >= n (i >= cena); jedna na krok.
+## temper: true|n – Hartowanie: Maszyna o najnizszym poziomie (remis: wyzszy tier, mniejsze id), gdy Krew >= cena ×
+##   temper_mult (domyslnie 2); n = najwyzszy poziom (machines[].temper), true = do konca listy cen; jedno na krok.
+## fill_slots: [machine] – gdy jest wolne miejsce, zbuduj pierwsza dostepna Maszyne z listy (kolejnosc), gdy
+##   piasek >= koszt + fill_reserve_sand_s (domyslnie 0); jedna budowa na krok (tak bot zajmuje miejsca z +1 SLOT).
+const UNLIMITED := 1 << 30
+const COUNTER_EXTRA_MULT := 2.0
+
+
+func counter_extra_step(eco: Dictionary) -> void:
+	if eco.has("floor_slot") and Run.is_alive:
+		var cap := _cap_of(eco["floor_slot"])
+		var bought := int((state().get("backroom", {}) as Dictionary).get("bought_slots", 0))
+		var fs := _counter_action("floor_slot")
+		if bought < cap and _blood_covers(fs, float(eco.get("floor_slot_mult", COUNTER_EXTRA_MULT))):
+			decide(fs)
+	if eco.has("bloodletting") and Run.is_alive:
+		var bl := _counter_action("bloodletting")
+		if _counter_uses("bloodletting") < _cap_of(eco["bloodletting"]) \
+				and _blood_covers(bl, float(eco.get("bloodletting_mult", COUNTER_EXTRA_MULT))):
+			decide(bl)
+	if eco.has("press_when_blood_over") and Run.is_alive:
+		var pr := _counter_action("press")
+		if _blood_covers(pr, 1.0) and float(state().get("blood", 0)) >= float(eco["press_when_blood_over"]):
+			decide(pr)
+	if eco.has("temper") and Run.is_alive:
+		_temper_one(_cap_of(eco["temper"]), float(eco.get("temper_mult", COUNTER_EXTRA_MULT)))
+	if eco.get("fill_slots", null) is Array and Run.is_alive:
+		_fill_slots(eco["fill_slots"], float(eco.get("fill_reserve_sand_s", 0.0)))
+
+
+## true -> UNLIMITED, false/brak -> 0, liczba -> int.
+static func _cap_of(v: Variant) -> int:
+	if v is bool:
+		return UNLIMITED if v else 0
+	if v is int or v is float:
+		return int(v)
+	return 0
+
+
+## Akcja istnieje (legalna) i Krew >= koszt Krwi × mult.
+func _blood_covers(a: Dictionary, mult: float) -> bool:
+	return not a.is_empty() and float(state().get("blood", 0)) \
+		>= float((a["cost"] as Dictionary).get("blood", 0)) * mult
+
+
+## Liczba zakupow pozycji Lady w tym zyciu (snapshot counter.items[].uses).
+func _counter_uses(item: String) -> int:
+	for row: Variant in (state().get("counter", {}) as Dictionary).get("items", []):
+		if row is Dictionary and str((row as Dictionary).get("id", "")) == item:
+			return int((row as Dictionary).get("uses", 0))
+	return 0
+
+
+func _temper_one(max_level: int, mult: float) -> void:
+	var by_id := {}
+	for m: Variant in state().get("machines", []):
+		if m is Dictionary:
+			by_id[int((m as Dictionary)["id"])] = m
+	var best: Dictionary = {}
+	var best_m: Dictionary = {}
+	for a in legal_of(&"buy_counter"):
+		if String(a["params"].get("item", "")) != "temper":
+			continue
+		var m: Dictionary = by_id.get(int(a["params"].get("machine", -1)), {})
+		if m.is_empty() or int(m.get("temper", 0)) >= max_level or not _blood_covers(a, mult):
+			continue
+		if best.is_empty() or int(m.get("temper", 0)) < int(best_m.get("temper", 0)) \
+				or (int(m.get("temper", 0)) == int(best_m.get("temper", 0))
+					and (int(m.get("tier", 1)) > int(best_m.get("tier", 1))
+						or (int(m.get("tier", 1)) == int(best_m.get("tier", 1)) and int(m["id"]) < int(best_m["id"])))):
+			best = a
+			best_m = m
+	_try(best)
+
+
+func _fill_slots(ids: Array, reserve_s: float) -> void:
+	var builds := legal_of(&"build_machine")
+	for id: Variant in ids:
+		for a in builds:
+			if String(a["params"].get("machine", "")) != String(id):
+				continue
+			if float(state().get("sand_s", 0.0)) >= float(a["cost"].get("sand_s", 0.0)) + reserve_s:
+				decide(a)
+				return
+
+
+## Q-295 (b): rezerwa na Danine – klucz economy `tribute_reserve_s: n` (domyslnie brak = wylaczone). Gdy Danina
+## wlaczona i do zadania zostalo <= n s (snapshot run.tribute.next_in_s) albo trwa zapowiedz/zadanie (announced,
+## demanded), bot nie wydaje Krwi ani Dusz ponizej kwoty Daniny × tribute_reserve_mult (domyslnie 1): akcja z kosztem
+## Krwi/Dusz jest odrzucona (reason bot_reserve), gdy po zaplacie ani Krew nie pokrywa kwoty Krwi, ani Dusze kwoty
+## Dusz. Kwota: run.tribute.blood/souls w trakcie zadania, inaczej run.tribute.quote (biezaca wycena). pay_tribute
+## nigdy nie jest blokowane.
+const WHY_BOT_RESERVE := "bot_reserve"
+
+
+func tribute_reserve_blocks(a: Dictionary) -> bool:
+	if not Run.is_alive or a.get("id", &"") == &"pay_tribute":
+		return false
+	var cost: Dictionary = a.get("cost", {})
+	var cb := float(cost.get("blood", 0))
+	var cs := float(cost.get("souls", 0))
+	if cb <= 0.0 and cs <= 0.0:
+		return false
+	var eco := economy()
+	if not eco.has("tribute_reserve_s"):
+		return false
+	var st := state()
+	var tr: Dictionary = st.get("tribute", {})
+	if not bool(tr.get("enabled", false)):
+		return false
+	var demanded := bool(tr.get("demanded", false))
+	if not demanded and not bool(tr.get("announced", false)) \
+			and float(tr.get("next_in_s", 0.0)) > float(eco["tribute_reserve_s"]):
+		return false
+	var q: Dictionary = tr if demanded else tr.get("quote", {})
+	var mult := float(eco.get("tribute_reserve_mult", 1.0))
+	var after_b := float(st.get("blood", 0)) - cb
+	var after_s := float(st.get("souls", 0)) - cs
+	return after_b < float(q.get("blood", 0)) * mult and after_s < float(q.get("souls", 0)) * mult
 
 
 ## M5: jeden krok Stolu kreslarskiego (runner wola po economy_step): oferta demona, zakup schematow, budowa
@@ -916,11 +1045,22 @@ static func _first(arr: Array) -> Dictionary:
 	return arr[0] if not arr.is_empty() else {}
 
 
+## Polityka economy: profil (params.economy) albo DEFAULT_ECONOMY; Q-294: na wierzch klucze z nadpisania w pamieci
+## `sim_bot.economy.<klucz>` (--override=sim_bot.economy.floor_slot=true, --overrides=plik.json) – dziala dla kazdego
+## bota (takze bez profilu). Brak nadpisania = bez zmian.
+const ECONOMY_OVERRIDE_PATH := "sim_bot.economy"
+
+
 func economy() -> Dictionary:
 	var p: Variant = get(&"params")
+	var eco: Dictionary = DEFAULT_ECONOMY.get(String(bot_name), {})
 	if p is Dictionary and (p as Dictionary).get("economy", null) is Dictionary:
-		return (p as Dictionary)["economy"]
-	return DEFAULT_ECONOMY.get(String(bot_name), {})
+		eco = (p as Dictionary)["economy"]
+	var extra: Variant = DB.balance.get_value(ECONOMY_OVERRIDE_PATH, null)
+	if extra is Dictionary and not (extra as Dictionary).is_empty():
+		eco = eco.duplicate()
+		eco.merge(extra, true)
+	return eco
 
 
 func _counter_action(item: String, machine: int = -1) -> Dictionary:
@@ -1006,5 +1146,9 @@ func _buy_action(perk: String) -> Dictionary:
 
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).
+## Q-295 (b): przy wlaczonej rezerwie na Danine (economy.tribute_reserve_s) akcja z kosztem Krwi/Dusz ponizej
+## rezerwy nie trafia do gry – {ok: false, reason: bot_reserve}.
 func decide(a: Dictionary) -> Dictionary:
+	if tribute_reserve_blocks(a):
+		return {"ok": false, "reason": WHY_BOT_RESERVE}
 	return GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
