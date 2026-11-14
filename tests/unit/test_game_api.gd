@@ -103,7 +103,7 @@ func test_debug_sand_actions() -> void:
 	var s := Hourglass.sand_ticks
 	assert_true(GameAPI.decide({"id": "debug_add_sand", "params": a["params"]})["ok"])
 	assert_eq(Hourglass.sand_ticks, s + DB.balance.s_to_ticks(60.0))
-	for i in 5:
+	for i in ceili(Hourglass.sand_s() / 60.0):
 		GameAPI.decide({"id": "debug_remove_sand", "params": a["params"]})
 	assert_eq(Hourglass.sand_ticks, 0, "F2 ponizej 0 daje 0")
 	GameAPI.advance(1)

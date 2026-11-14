@@ -8,7 +8,7 @@
 # Kajdan w karcie (`buy_counter {item: break_shackle, shackle}` – akcja per Kajdany; Ostatnie nie do zerwania).
 # Z08 (D207, D220, D223): `WYKUJ PIERŚCIEŃ` (`crowd`, półka Krwi – miejsce dawnej Daniny) i `SITO` (`sieve`, półka Dusz)
 # – `buy_counter {item}`; linia stanu `CROWD 1 / 4` z `preview {path, level, max, next}` akcji. Danina usunięta z Lady.
-# Pauzę robi akcja (`open_counter` → push_pause(counter), `close_screen` → pop) – ekran tylko czyta
+# D237: Lada nie pauzuje piasku (`open_counter` / `close_screen` tylko otwierają i zamykają) – ekran tylko czyta
 # `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
 # Feedback 14.11 (D243, Z14, Q-292): `+1 SLOT` (`floor_slot`) na drugiej półce Krwi, pod półkami „na posadzce” Upust
 # Krwi (`bloodletting`), Prasa (`press`) i Hartowanie (`temper` – akcja per Maszyna jak Szał, cena z `cost` akcji

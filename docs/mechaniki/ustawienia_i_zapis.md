@@ -71,7 +71,7 @@ Osobny plik (`save_meta()` go nie nadpisuje). `save_run()` zapisuje też Meta, w
 | brak życia / `Run.machines == null` | `no_life` |
 | wygrana na ekranie, nakładka Lat (Kajdany, Scena, koniec gry) | `decision_open` |
 | stół Koperty (`envelopes.busy()`) | `decision_open` |
-| otwarty ekran (`Run.screens` – Budowa, Lada, Stół, Zaplecze, drzewko; także Stół bez pauzy w Kręgu III) | `decision_open` |
+| otwarty ekran (`Run.screens` – Budowa, Lada, Stół, Zaplecze, drzewko; od D237 żaden z nich nie pauzuje) | `decision_open` |
 | pauza z innym powodem niż `menu` | `decision_open` |
 
 **Wybór (D29 „bez zapisu w pauzach decyzyjnych”):** w pauzie decyzji zapis się **nie** odbywa – zostaje poprzedni zapis (stan sprzed decyzji). Pauza `menu` nie trafia do pliku: po `CONTINUE` gra idzie od razu.

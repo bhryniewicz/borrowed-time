@@ -14,7 +14,7 @@ Demon zabrał ci wszystkie lata, które miałeś przeżyć, i zostawił cię w s
 
 ```mermaid
 flowchart TD
-  A[Start życia: 3:00 piasku, 4 Gniazda, Skrzynia Kluczy] --> B[Zsyp: fala ofiar na 4 pierścienie, nadwyżka przepada]
+  A[Start życia: 10:00 piasku (D238), 4 Gniazda, Skrzynia Kluczy] --> B[Zsyp: fala ofiar na 4 pierścienie, nadwyżka przepada]
   B --> C{Klik Maszyny → klik ofiary}
   C -->|Wyrok| D[Śmierć → Krew, +1 s, Passa, szansa na Trofeum]
   C -->|Pokuta| E[Cierpienie → Dusze, szansa na Ocalonego]

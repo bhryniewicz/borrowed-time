@@ -213,10 +213,10 @@ func test_offer_and_restock_5min() -> void:
 	assert_eq(rec.call(&"count", "crystal_gained"), 4)
 	assert_eq(Run.blood, 1000 - 2 * int(_b("counter.quartz_cost")))
 	# Restock liczy czas życia – w pauzie stoi.
-	Hourglass.push_pause(&"counter")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(_b("counter.restock_s")) + 5)
 	assert_eq(rec.call(&"count", "counter_restocked"), 0, "Lada = pauza, oferta stoi")
-	Hourglass.pop_pause(&"counter")
+	Hourglass.pop_pause(&"debug")
 	Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
 	GameAPI.advance(DB.balance.s_to_ticks(_b("counter.restock_s")))
 	assert_eq(rec.call(&"count", "counter_restocked"), 1)
@@ -266,10 +266,10 @@ func test_counter_item_unlock() -> void:
 	it.erase("requires_unlock")
 
 
-func test_counter_screen_pauses() -> void:
+func test_counter_screen_does_not_pause() -> void:
 	rec = Recorder.new(["screen_opened", "pause_changed", "tutorial_shown"])
 	assert_true(bool(GameAPI.decide({"id": "open_counter", "params": {}})["ok"]))
-	assert_true(Hourglass.is_paused_by(&"counter"))
+	assert_false(Hourglass.is_paused(), "D237: Lada nie pauzuje")
 	assert_eq(str(rec.call(&"of", "screen_opened")[0]["id"]), "counter")
 	assert_eq(str(rec.call(&"of", "tutorial_shown")[0]["flag"]), "FIRST_COUNTER")
 	GameAPI.decide({"id": "close_screen", "params": {}})

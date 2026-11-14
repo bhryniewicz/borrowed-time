@@ -153,10 +153,10 @@ func test_innocent_always_survivor() -> void:
 
 func test_pause_stops_card_timer() -> void:
 	_spawn()
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"debug")
 	GameAPI.advance(_ticks("survivors.decide_s") * 2)
 	assert_eq(Run.survivors.cards.size(), 1, "C1: timer karty stoi w pauzie")
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"debug")
 
 
 func _card_route(id: int) -> String:

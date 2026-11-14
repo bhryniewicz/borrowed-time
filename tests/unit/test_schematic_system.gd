@@ -303,7 +303,7 @@ func test_pick_tier2_free_tier3_pays() -> void:
 	assert_eq(card["id"], "clock_collar")
 	assert_true(card["free"], "tier II z oferty darmowy (D4)")
 	assert_true(GameAPI.decide({"id": "open_offer"})["ok"])
-	assert_true(Hourglass.is_paused_by(&"offer"))
+	assert_false(Hourglass.is_paused(), "D237: oferta nie pauzuje")
 	var b0 := Run.blood
 	var r := GameAPI.decide({"id": "pick_offer", "params": {"schematic": "clock_collar"}})
 	assert_true(r["ok"])
@@ -354,9 +354,9 @@ func test_disabled_buy_not_available() -> void:
 	assert_eq(r["result"]["why_disabled"], "locked")
 
 
-func test_open_drafting_pauses() -> void:
+func test_open_drafting_does_not_pause() -> void:
 	assert_true(GameAPI.decide({"id": "open_drafting"})["ok"])
-	assert_true(Hourglass.is_paused_by(&"drafting"))
+	assert_false(Hourglass.is_paused(), "D237: Stol nie pauzuje")
 	assert_true(GameAPI.decide({"id": "close_screen"})["ok"])
 	assert_false(Hourglass.is_paused())
 

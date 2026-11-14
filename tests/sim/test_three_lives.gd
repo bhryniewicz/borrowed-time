@@ -87,7 +87,7 @@ func test_meta_input_with_perks() -> void:
 	assert_true(Meta.load_from_file(meta_file))
 	GameAPI.decide({"id": "begin_life", "params": {"seed": 3}})
 	var snap := GameAPI.snapshot()
-	assert_almost_eq(float(snap["run"]["sand_s"]), 270.0, 0.001, "180 + 30 + 60 (--meta konto-srednie)")
+	assert_almost_eq(float(snap["run"]["sand_s"]), 690.0, 0.001, "600 (D238) + 30 + 60 (--meta konto-srednie)")
 	assert_almost_eq(float(snap["run"]["rate"]), 0.95, 0.0001)
 	assert_eq(snap["run"]["rescues_left"], 1)
 	assert_eq(snap["run"]["life"], 11)

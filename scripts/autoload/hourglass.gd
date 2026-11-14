@@ -6,9 +6,10 @@
 extends Node
 
 ## Powody pauzy (mechaniki/01 §2.2 + debug). Nieznany powod = ostrzezenie, ale pauza dziala.
+## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter, drafting, offer, upgrade_tree, envelope)
+## nie pauzuja; zostaja nakladki Lat, menu, modal samouczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"build", &"drafting", &"envelope", &"counter", &"shackles", &"offer", &"demon_scene", &"game_end", &"upgrade_tree",
-	&"menu", &"tutorial_modal", &"debug",
+	&"shackles", &"demon_scene", &"game_end", &"menu", &"tutorial_modal", &"debug",
 ]
 ## Zrodla odejmowania, ktore nie zabijaja (E2): piasek nie spada ponizej curse_floor_s.
 const SOURCE_CURSE: StringName = &"curse"
@@ -88,6 +89,13 @@ func pop_pause(reason: StringName) -> void:
 		_pauses.erase(reason)
 	if not is_paused():
 		_emit_pause(reason)
+
+
+## Zdejmuje pauzy spoza PAUSE_REASONS bez zdarzen (wczytanie starego zapisu zycia – D237).
+func drop_unknown_pauses() -> void:
+	for r: Variant in _pauses.keys():
+		if not PAUSE_REASONS.has(StringName(str(r))):
+			_pauses.erase(r)
 
 
 func is_paused() -> bool:

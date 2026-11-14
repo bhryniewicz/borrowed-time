@@ -133,11 +133,11 @@ func test_special_periodic_effect() -> void:
 
 func test_income_not_in_pause() -> void:
 	_join()
-	Hourglass.push_pause(&"build")
+	Hourglass.push_pause(&"debug")
 	var souls := Run.souls
 	GameAPI.advance(DB.balance.s_to_ticks(60.0))
 	assert_eq(Run.souls, souls, "C1: Chor nie placi w pauzie")
-	Hourglass.pop_pause(&"build")
+	Hourglass.pop_pause(&"debug")
 
 
 func _act(id: StringName) -> Dictionary:

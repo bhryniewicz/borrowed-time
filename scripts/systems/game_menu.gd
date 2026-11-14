@@ -171,7 +171,6 @@ static func suspend() -> Dictionary:
 		return {}
 	var info := {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s()}
 	GameAPI.menu_open = false
-	GameAPI._paused_screens = []
 	Hourglass.reset()
 	Run.dispose_systems()
 	Run.is_alive = false
@@ -198,12 +197,6 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	GameAPI.between_screen = &""
 	GameAPI.last_summary = {}
 	GameAPI.pending_unlocks = []
-	var st: Variant = JSON.to_native(d.get("state", {}))
-	var paused: Array[StringName] = []
-	if st is Dictionary:
-		for x: Variant in ((st as Dictionary).get("game_api", {}) as Dictionary).get("paused_screens", []):
-			paused.append(StringName(str(x)))
-	GameAPI._paused_screens = paused
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
 		"character": String(Run.character), "circle": Run.circle, "codec_ok": why == ""})

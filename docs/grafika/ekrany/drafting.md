@@ -1,4 +1,5 @@
 # Ekran: Stół kreślarski + oferta schematu (`scenes/screens/schematics/`)
+> **D237 (14.11.2026):** Stół kreślarski nie pauzuje piasku – pigułka `m:ss` bez `TIME PAUSED`, sam licznik odświeżany w `_process` (płynący piasek nie przebudowuje ekranu).
 Źródło: kamień M5 §8, makieta systemu `ScreenSchematics` (v141, kanon S1–S7, D4, D5b, D15 – D56), `03_ekrany.md` §14, okno oferty `ScreenSchematicOffer` (system, faza B – wzór okna Drobnego Druku), `mechaniki/09_schematy.md`, `mechaniki/API.md` §2 „Stół kreślarski i oferta”, Q-104, Q-107.
 Piasek: **stoi** – `open_drafting` → `push_pause(&"drafting")`, `open_offer` → `push_pause(&"offer")` (ttl oferty też stoi); `close_screen` / `pick_offer` / `decline_offer` zdejmują pauzę. Piwnica pokazuje sceny po `screen_opened {id: drafting|offer}` (Stół na warstwie `TopLayer` nad prawym panelem, oferta w `PlayField/BuildLayer`), zamyka po `screen_closed`.
 

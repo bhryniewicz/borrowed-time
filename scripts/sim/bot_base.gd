@@ -13,7 +13,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## true = legal() zwraca tez akcje kind "debug" (runner: --allow-debug). Domyslnie bot ich nie widzi (Q-019b),
 ## wiec zycie konczy piasek, a nie bot.
 var allow_debug: bool = false
-## true = legal() zwraca tez akcje kind "screen" (open_build / close_screen – pauza). Domyslnie bot ich nie widzi
+## true = legal() zwraca tez akcje kind "screen" (open_build / close_screen). Domyslnie bot ich nie widzi
 ## (M2 §7: w headless build_machine jest dostepne bez ekranu Budowy).
 var allow_screens: bool = false
 ## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
@@ -105,7 +105,7 @@ const DEFAULT_TROPHIES := {
 
 ## M8: polityka Kopert (envelope_step) – `params.envelopes` profilu bota strategii (Analityk), a gdy go brak –
 ## DEFAULT_ENVELOPES[bot_name]. Pusta = bot nie kupuje Kopert i nie podpisuje Drobnego Druku (oferta wygasa), ale
-## ZAWSZE domyka otwarta sesje (stol pauzuje gre): odslania wszystko, w Popielatej bierze najwyzsza rzadkosc
+## ZAWSZE domyka otwarta sesje (stol blokuje inne akcje): odslania wszystko, w Popielatej bierze najwyzsza rzadkosc
 ## (remis – pierwsza), przy pelnej Rece pali nowa karte, TAKE. Klucze: buy: [[id, mult], …] – kup Koperte, gdy
 ## waluta >= cena × mult (najwyzej jedna na krok; Czarna – piasek >= cena + black_reserve_s), free: id (darmowa
 ## z Talii), fine_print_max_seals (SIGN, gdy pieczeci <= prog; inaczej REFUSE), play_hand (true = zagraj karty z Reki

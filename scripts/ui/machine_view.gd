@@ -12,7 +12,8 @@
 # `backfire`(`_reduced`) + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
 # M8: plakietka pod Maszyną (krawędź `alarm` – zagrożenie z karty): `STALLED 0:20` (`stalled_s` – Zacięcie, postój
 # rodziny) albo `DOOMED` (`doomed` – Rozbiórka po końcu cyklu).
-# Z12 (D208, D221): pasek pracy niższy – 64×6 (makieta v4 `.cyc`, top −14); na planszy bez statystyk (dymek celu
+# Z12 (D208, D221): pasek pracy niższy; D239 (14.11): 64×3 (tor `panel`, wypełnienie `flesh`, cień `void`),
+# top −8; na planszy bez statystyk (dymek celu
 # z szansą i łupem nie jest już pokazywany – te liczby są w panelu szczegółów `MachineDetailPanel`, `odds_line`);
 # zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
 # Feedback 14.11 (Z14 L3, Q-292): Hartowanie – znacznik w lewym dolnym rogu płyty: po jednym rombie `bone` (obrys
@@ -26,11 +27,11 @@ signal double_pressed(machine_id: int)
 
 const SCALE := 2
 const SIZE := Vector2(96, 96)
-const BAR := Vector2(64, 6)  # Z12: makieta v4 `.cyc` 64×6 (było 60×10)
-const BAR_Y := -14  # .cyc top:-14
+const BAR := Vector2(64, 3)  # D239: 64×3 (Z12: 64×6, makieta v4 `.cyc`; pierwotnie 60×10)
+const BAR_Y := -8  # D239: 5 px nad bryłą (było .cyc top:-14)
 const PULL_Y := -36  # .cl-pull top:-36
 const LOOT_Y := -30  # .cl-loot top:-30 (-50 nad paskiem)
-const LOOT_Y_BAR := -50
+const LOOT_Y_BAR := -44  # D239: łup tuż nad cieńszym paskiem (było −50)
 const LOOT_Y_BUBBLE := -60  # nad dymkiem PULL! / podpowiedzią celu
 const HINT_BELOW_GAP := 6  # dymek celu pod Maszyną (naprzemiennie z sąsiadem)
 const LOOT_RISE := 3  # skok w górę całymi pikselami

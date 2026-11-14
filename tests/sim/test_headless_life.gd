@@ -109,7 +109,7 @@ func test_tick_1s_only_verbose() -> void:
 	assert_eq(EventLog.count(EventLog.read(log_a), "tick_1s"), 3)
 
 
-## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz 180 s) – czysta Klepsydra.
+## Bot bezczynny (M2: losowy buduje i zabija, wiec zyje inaczej niz start_sand) – czysta Klepsydra (D238: 600 s).
 func test_idle_bot_dies_at_start_sand() -> void:
 	EventBus.enable_log(log_a)
 	GameAPI.max_ticks = 0
@@ -123,13 +123,14 @@ func test_idle_bot_dies_at_start_sand() -> void:
 	EventBus.disable_log()
 	var summary := GameAPI.last_summary
 	assert_eq(summary["reason"], "sand_out")
-	assert_between(float(summary["seconds"]), 179.0, 181.0)
+	var start := float(DB.balance.get_value("hourglass.start_sand", 0.0))
+	assert_between(float(summary["seconds"]), start - 1.0, start + 1.0)
 	var lines := EventLog.read(log_a)
 	assert_eq(EventLog.count(lines, "alarm_started"), 1)
 	assert_eq(EventLog.count(lines, "sand_out"), 1)
 	var flow: Array = lines.filter(func(l: Dictionary) -> bool:
 		return l["e"] == "sand_changed" and l["p"]["reason"] == "flow")
-	assert_eq(flow.size(), 180 * 4, "sand_changed co 0,25 s")
+	assert_eq(flow.size(), int(start) * 4, "sand_changed co 0,25 s")
 	for i in range(1, flow.size()):
 		assert_eq(int(flow[i]["t"]) - int(flow[i - 1]["t"]), DB.balance.s_to_ticks(0.25))
 
@@ -173,12 +174,15 @@ func test_bloody_bot_life() -> void:
 	assert_eq(s["reason"], "sand_out")
 	assert_gt(int(s["kills"]), 0)
 	assert_gt(int(s["blood_total"]), 0)
-	assert_almost_eq(float(s["life_time_s"]), 180.0 - 15.0 + float(s["kills"]), 1.0,
-		"3:00 − 0:15 budowy + 1 s za zabojstwo (limit 15/min nieosiagniety)")
+	assert_almost_eq(float(s["life_time_s"]),
+		float(DB.balance.get_value("hourglass.start_sand", 0.0)) - 15.0 + float(s["kills"]), 1.0,
+		"start_sand − 0:15 budowy + 1 s za zabojstwo (limit 15/min nieosiagniety)")
 	assert_eq(s["scales"], "bloody")
 
 
 func test_determinism_with_machines() -> void:
+	# Przebieg seed 9 / bot 4 z piaskiem 3:00 (sprzed D238) – przy 10:00 bot losowy rozbiera Maszyne i nie kladzie.
+	DB.balance.override("hourglass.start_sand", 180)
 	EventBus.enable_log(log_a)
 	_play_life(9, 4)
 	EventBus.disable_log()
@@ -191,6 +195,8 @@ func test_determinism_with_machines() -> void:
 	var lines := EventLog.read(log_a)
 	assert_gt(EventLog.count(lines, "victim_arrived"), 2)
 	assert_gt(EventLog.count(lines, "machine_cycle_finished"), 0, "bot losowy uruchamia Maszyny")
+	DB.reload()
+	LegacyBalance.apply()
 
 
 func test_override_start_sand_changes_length() -> void:

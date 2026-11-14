@@ -26,7 +26,7 @@ Każda tabela ma kolumnę „Skąd”, żeby dało się wrócić do dokumentu, i
 | Parametr | Wartość | Skąd |
 | --- | --- | --- |
 | Tempo | 1 s/s (`sand_rate = 1.0`) | Koncept v2 [K] |
-| Start życia | 3:00 (`start_sand = 180`) | Koncept v2 §10 [R] |
+| Start życia | 10:00 (`start_sand = 600`) | D238 (14.11.2026, zastępuje C4 3:00) [R] |
 | Alarm | < 30 s (`alarm_threshold = 30`) | [K] |
 | Przekleństwo nie zabija | min 0:05 po stracie z karty | Koperty [K] |
 | Pauza | Budowa, Stół, Koperta, Lada, Kajdany, Próba od tier II, Scena Demona | [K] |

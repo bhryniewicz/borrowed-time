@@ -249,6 +249,17 @@ Po co: martwe pliki po Z06.
 Kontrakt: `art/v3/gen_j4f.py`, ewentualnie wpis w `data/assets.json`.
 Blokuje: nie.
 
+### Q-288 · od: kustosz (D237, D238) → do: analityk · 2026-11-14
+Potrzeba: regresja i przestrojenie po „czas leci zawsze” i starcie 600 s: `pause_total_s` liczy tylko menu/Lata/debug; bot bezczynny żyje 600 s; scenariusze z `start_sand` 400/600 i odniesienia 180 s w `tools/sim/bots.md` do przeliczenia; ttl oferty i Drobny Druk lecą przy otwartym ekranie.
+Po co: pomiary sprzed D237/D238 nie opisują obecnej gry.
+Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
+Blokuje: nie (przy M13 lub na polecenie autora).
+
+### Q-289 · od: kustosz (D237) → do: grafik/mechanik (kto ma klucz samouczka) · 2026-11-14
+Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Wszystko staje, gdy ty staniesz”) jest niejednoznaczny po D237 (drzewko nie pauzuje piasku); do przeformułowania (`locale/strings.csv`, `mechaniki/14` §7). Sprawdzić też inne teksty „pauza/stoi” przy ekranach decyzji.
+Po co: tekst sugeruje pauzę, której już nie ma.
+Blokuje: nie.
+
 ### Q-290 · od: kustosz (D240–D246, propozycja `perki/propozycja_2026-11-14_perki_specjalne.md` §6) → do: mechanik · 2026-11-14
 Potrzeba: (1) **Z1–Z15** z propozycji §6 (D240, D241): `MachineNodeDef.requires_all` + `UpgradeTreeSystem.reachable()` (`neighbors.any` AND `requires_all.all`, rury jednokierunkowe bok → środek, tooltip/`node_json`); Z2 węzeł z listą `effects` (`EffectSystem.apply_effect(..., "node:<id>")`); nowe staty/efekty Z3–Z13 (`wave_lead_kind`, `victim_weight_mult_hardened/contrite`, `wave_extra_chance_pct`, `hooks_add`, `free_build_first`, `cycle_double_every_n`, `double_cycle_sand_s`, `trial_death_souls_pct`, `blood_to_sand_s_per_100`, `hire_free_first`, `helper_bonus_mult`, `salvage_scrap`); Z14 pozycje Lady wg D240 (L1 `press` i L3 `temper` odblokowane węzłami NOTABLE; L2 `bloodletting`; L5 `lantern`; **bez** L4 `spare_stool` i L6 `blood_for_years`); Z15 `choir_slots_add` max 2 → 3; wpisy `planned` → `implemented` z testami. (2) **Pomocnicy bez limitu miejsc** (D242): zdjąć limit `helper_slots_start`/max 4, hamulec = rosnąca cena najmu + utrzymanie, ≤ liczba Maszyn; przerobić perk `third_hand` we współpracy z Projektantem. (3) **Lada `+1 SLOT`** (D243): pozycja za Krew, cena rosnąca, do 15 miejsc (ROBOCZE ceny w `balance.json`). (4) **Kajdany 6 etapów** (D244): progi 20/40/55/70/80/90% Progu, po 1 Kajdanach, `unrest_stage` 0–6, 100% = Scena Demona −10 lat; wyższe Kręgi proporcjonalnie 6 etapów (ROBOCZE); mapowanie faz demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245). (5) **Danina:** `tribute.announce_s` 10 → 30 (D246), stan „licznik do następnej Daniny” w snapshot dla UI.
 Po co: seria „feedback 14.11” (test gry autora): perki zbyt generyczne, brak ujść Krwi, limity pomocników i Maszyn.

@@ -9,7 +9,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spada stale w tempie `sand_rate` = 1 s/s (modyfikowane Okupem, Łaskami, Kajdanami, Pośpiechem, postacią). Gracz płaci piaskiem za budowę, schematy, Czarną Kopertę i rekrutację, a odzyskuje go z zabójstw (+1 s, z limitem), z Trofeów, z Lady (Upust), z Kaplicy i z kart. Piasek **stoi** tylko na ekranach decyzji, zawsze przez stos pauz `Hourglass.push_pause(reason)`. Poniżej 30 s włącza się **alarm**; przy 0 piasku życie się kończy – chyba że gracz ma perk Borrowed Minute albo kupi **Ostatnią Szansę** za 12 lat (raz na życie). Zabójstwa nigdy nie dają więcej czasu, niż ucieka: najwyżej spowalniają upływ o ¼.
+Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spada stale w tempie `sand_rate` = 1 s/s (modyfikowane Okupem, Łaskami, Kajdanami, Pośpiechem, postacią). Gracz płaci piaskiem za budowę, schematy, Czarną Kopertę i rekrutację, a odzyskuje go z zabójstw (+1 s, z limitem), z Trofeów, z Lady (Upust), z Kaplicy i z kart. Piasek **stoi** tylko w menu (Esc), na modalu samouczka, na nakładkach Lat (Kajdany, Scena Demona, koniec gry) i w debugu – zawsze przez stos pauz `Hourglass.push_pause(reason)`. **Czas leci zawsze** na ekranach decyzji: Budowa, Lada, Stół kreślarski, oferta schematu, drzewko Maszyny, stół Koperty (D237, 14.11.2026). Poniżej 30 s włącza się **alarm**; przy 0 piasku życie się kończy – chyba że gracz ma perk Borrowed Minute albo kupi **Ostatnią Szansę** za 12 lat (raz na życie). Zabójstwa nigdy nie dają więcej czasu, niż ucieka: najwyżej spowalniają upływ o ¼.
 
 ---
 
@@ -19,7 +19,7 @@ Klepsydra to jednocześnie **zegar życia i waluta** (wariant C, F5). Piasek spa
 
 | Parametr | W kodzie | Wartość | Źródło |
 | --- | --- | --- | --- |
-| Piasek na start | `start_sand` | **180 s** (3:00) | C4 |
+| Piasek na start | `start_sand` | **600 s** (10:00) – ROBOCZE; stat 60–900 | D238 (14.11.2026, zastępuje C4 180 s) |
 | Tempo | `sand_rate` | **1,0 s/s** | F5 |
 | Próg alarmu | `alarm_threshold_s` | **30 s** | C5 |
 | Minimalny piasek po karcie/klauzuli | `curse_floor_s` | **5 s** | E2 |
@@ -37,9 +37,10 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 - `Hourglass.push_pause(reason: StringName) -> void`, `Hourglass.pop_pause(reason: StringName) -> void`. **Licznik per powód** (M1 §7.4): dwa `push` tego samego powodu wymagają dwóch `pop`; `pop` bez pauzy = `push_warning`, bez zmian. Powód spoza listy = `push_warning`, pauza działa.
 - Pauza zatrzymuje w `Run.tick()` wszystkie systemy poza `DemonSystem` i `TutorialSystem` (dymki dialogów znikają, samouczek odlicza – AC M1); `Run.tick_count` płynie, `Run.life_time_ticks` stoi.
 - Piasek, Lata z czasu, timery Maszyn, fal, efektów na czas, Alembiku, Chóru, utrzymania pomocników i ofert demona **stoją**, gdy stos niepusty.
-- Lista powodów MVP (`Hourglass.PAUSE_REASONS`): `build`, `drafting`, `envelope`, `counter`, `shackles`, `offer`, `demon_scene`, `upgrade_tree`, `menu`, `tutorial_modal` (tylko ekrany, które i tak pauzują – T2) + `debug` (F3).
-- Na Kręgu III `drafting` **nie** pauzuje (C2): `Hourglass` sprawdza `DB.balance.get_value("years.circle_rules")[circle].drafting_pauses`.
-- Zaplecze i pomieszczenia **nie** pauzują (Z3).
+- Lista powodów (`Hourglass.PAUSE_REASONS`, **D237 – 14.11.2026, czas leci zawsze**): `shackles`, `demon_scene`, `game_end` (nakładki Lat, `YearsSystem`), `menu` (Esc, `GameMenu`), `tutorial_modal` (T2) + `debug` (F3). Powody `build`, `drafting`, `envelope`, `counter`, `offer`, `upgrade_tree` **usunięte**.
+- Ekrany decyzji **nie** pauzują (D237): `open_build`, `open_counter`, `open_drafting`, `open_offer`, `open_upgrade_tree`, sesja Koperty (`buy_envelope` / stół Drobnego Druku) – tylko `screen_opened` / `screen_closed`, bez `pause_changed`. `GameAPI` nie ma już listy `PAUSING_SCREENS` ani `screen_pauses()`; `ScreenRouter` też nie pauzuje. Zaplecze i pomieszczenia jak dotąd bez pauzy (Z3).
+- Reguła Kręgu III „Stół bez pauzy” (C2, pole `circles.json → drafting_no_pause`) **bez efektu od D237** – pole zostaje w danych do decyzji autora o treści zasady Kręgu III (`CIRCLE_3_RULE`).
+- Wczytanie zapisu życia sprzed D237: `Save.apply_run_dict` woła `Hourglass.drop_unknown_pauses()` – pauzy spoza listy (np. `build`) znikają; zapis nie ma już pola `state.game_api.paused_screens`.
 - `decision_pause_s` (limit pauzy) = 0 w MVP (wyłączony).
 
 ### 2.3 Źródła piasku
@@ -158,7 +159,7 @@ Przykład Upustu: 300 Krwi, trzeci zakup → 20% = 60 Krwi za 15 s. Cena zawsze 
 - **Dymek `+1`** przy klepsydrze za zabójstwo; `+0 · CAP` gdy limit.
 - **Tablica u góry ramy:** nastrój demona; w alarmie `LAST GRAINS`.
 - **Przycisk `LAST CHANCE · 12 YEARS`** (styl `DangerButton`, cena w kolorze Lat) w panelu, tylko w alarmie.
-- **`PausedBadge`** `TIME PAUSED` na każdej nakładce z pauzą; tło w paski `pause-stripe`.
+- **`PausedBadge`** `TIME PAUSED` na każdej nakładce z pauzą (menu, Kajdany, Scena, koniec gry, modal samouczka); tło w paski `pause-stripe`. Od D237 ekrany decyzji (Budowa, Lada, Stół, oferta, drzewko, Koperta) **nie** pokazują `TIME PAUSED` – piasek tam leci.
 - **Lada Demona, dział Czas:** Upust z ceną `60 BLOOD (20%)`, Okup `50 SOULS · −5% (2/3)`.
 
 ---
@@ -186,7 +187,7 @@ Stan po M1 (kanon kodu: `API.md`). Dawne nazwy z tego pliku (`sand_drain_per_sec
 ### 5.1 Reguły dla kodu (M1)
 
 1. Start życia (`GameAPI.start_life`): `Hourglass.reset()` → `Run.start()` (nowe systemy) → `effects.apply_life_start()` → `LifeSystem.on_life_start()` (piasek bez zdarzeń) → `life_started {…, start_sand_s}` → `Hourglass.announce()` (`sand_changed reason=life_start`, `sand_rate_changed`, alarm, jeśli start < próg) → `LifeSystem.after_life_started()`.
-2. Tick: `Run.tick_count += 1` → `Hourglass.tick()` → systemy w kolejności `effects, demon, tutorial, life` (w pauzie tylko `demon`, `tutorial`). `life` kończy życie w tym samym ticku, w którym piasek doszedł do 0 → życie 180 s = 3600 ticków dokładnie.
+2. Tick: `Run.tick_count += 1` → `Hourglass.tick()` → systemy w kolejności `effects, demon, tutorial, life` (w pauzie tylko `demon`, `tutorial`). `life` kończy życie w tym samym ticku, w którym piasek doszedł do 0 → życie 600 s = 12 000 ticków dokładnie (D238; wcześniej 180 s).
 3. `sand_changed` z `reason: flow` co `s_to_ticks(1 / tick_display_hz)` = 5 ticków płynącego piasku (0,25 s) i przy 0; dodatkowo przy każdym `add_sand`/`remove_sand` (`reason` = źródło) i starcie życia.
 4. `rate()` przeliczane co tick; zmiana (także z efektów) → `sand_rate_changed`.
 5. Efekty na czas liczą `Run.life_time_ticks` – stoją w pauzie (E6), płyną przy Zatrzymanej Klepsydrze.
@@ -237,10 +238,10 @@ Stan po M1 (kanon kodu: `API.md`). Dawne nazwy z tego pliku (`sand_drain_per_sec
 | Temat | DECYZJE.md |
 | --- | --- |
 | Klepsydra = czas i waluta, 1 s/s, alarm 30 s, 0 = koniec | F5 |
-| Gdzie piasek stoi, stos pauz | C1 |
-| Stół kreślarski: pauza w MVP, Krąg III bez | C2 |
+| Gdzie piasek stoi, stos pauz | C1 → D237 (czas leci zawsze; pauza: menu, samouczek, Kajdany, Scena, koniec gry, debug) |
+| Stół kreślarski: pauza w MVP, Krąg III bez | C2 → **zastąpione D237** (żaden ekran decyzji nie pauzuje) |
 | +1 s za zabójstwo, limit 0:15/min | C3 |
-| Start 3:00 | C4 |
+| Start 10:00 | D238 (zastępuje C4 3:00) |
 | Alarm: rama, `LAST GRAINS`, Ostatnia Szansa za Lata | C5 |
 | Upust, Okup, Trofea +0:20 | C6 |
 | Ostatnia Szansa 12 lat raz na życie | L3 |

@@ -79,7 +79,7 @@ Mnożniki czasu pracy (mnożą się): Niewinny ×1,5; Szczególny ×2; w Serii c
 
 Kryształ na schemat: gracz wybiera dowolny posiadany (Kwarc wystarczy); zużyty przepada. Perk Quartz Seed daje Kwarc „tylko do Maszyn” (`crystal.bound_to_machine = true`).
 
-Budowa (`ScreenBuildMachine`): pauza `build`, lista Maszyn z odblokowanym schematem, cena, `MISSING n SCRAP`, `SLOTS 5/8` – przy braku Gniazd przycisk nieaktywny `NO SLOTS`. Po zakupie Maszyna staje na pierwszym wolnym miejscu siatki (rząd 1 od lewej). Clockwork Heart: +0:10 za każdą zbudowaną.
+Budowa (`ScreenBuildMachine`): bez pauzy (D237 – czas leci zawsze), lista Maszyn z odblokowanym schematem, cena, `MISSING n SCRAP`, `SLOTS 5/8` – przy braku Gniazd przycisk nieaktywny `NO SLOTS`. Po zakupie Maszyna staje na pierwszym wolnym miejscu siatki (rząd 1 od lewej). Clockwork Heart: +0:10 za każdą zbudowaną.
 
 ### 2.5 Gniazda (M4)
 
