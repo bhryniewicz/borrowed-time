@@ -247,10 +247,12 @@ Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`)
 | `machine_sand_cage` | `work` z `sandCageHd_strip.png` + **`work_reduced`** (piasek zasypuje, bez rozbryzgu) | 8 / 5 | klatka zgonu (Animator ustala) | `_reduced` wymagany |
 | `machine_glass_path` | `work` z `glassPathHd_strip.png` + **`work_reduced`** (szkło bez śladów krwi) | 8 / 6 | ostatnia (wyjście ofiary) | `_reduced` wymagany |
 | `machine_*_outline` | `idle_pulse` – obrys `bone` / brak | 2 / 1 | – | – |
-| `victim_light/medium/heavy/innocent` | `idle` 2 kl. 2 fps, `walk` 2 kl. 4 fps, `fall` 3 kl. 8 fps (Zsyp → pierścień) | – | – | – |
-| `victim_innocent_glow_1/2` | `glow` (gotowe klatki; od M7 ×2 zamiast zwykłego sprite'a, bez `fall`/`walk` – §6) | 2 / 2 | – | – |
+| ~~`victim_*` taśmy~~ | **usunięte 14.11 (ofiary v4)** – ofiary są statycznymi sprite'ami ruszanymi tweenami (niżej) | – | – | – |
+| `victim_<rzadki>_glow_1/2` | poświata pod sprite'em, puls 1 → 2 → 1 (`ui.victim_glow_fps` 2) – rysuje `Damned`, bez SpriteFrames | 2 / 2 | – | – |
 | `gore_splash` | `splash` 3 kl. 12 fps, jednorazowo przy `hit_frame` | 3 / 12 | – | tylko `full`; w trybie ograniczonym brak |
-| `cellar_chute_legs` | `legs` (nogi drgają) | 2 / 2 | – | – |
+| ~~`cellar_chute_legs`~~ | **usunięte 14.11** (nogi starych ofiar w Zsypie) | – | – | – |
+
+**Ofiary v4 (14.11, do czasu nowych animacji):** `damned.gd` – spadek z otworu Zsypu na pierścień tweenem `ui.victim_fall_s` 0,35 s (ease-in) + squash Y 1 → `ui.victim_squash_y` 0,92 → 1 (`ui.victim_squash_s` 0,12 s); stanie – statyczny sprite z oddechem (skala Y 1 ↔ 1 + `ui.victim_breath_y` 0,015, `ui.victim_breath_s` 2,4 s, sinus); `floor_view.gd` → `Damned.play_walk` – droga do Maszyny `ui.victim_walk_s` 0,4 s (ease-in-out) z kołysaniem ±`ui.victim_sway_deg` 2°, potem fade `ui.victim_fade_s` 0,2 s; śmierć – bez zmian (`gore_splash`). „Ogranicz ruch”: bez spadku, oddechu, drogi i pulsu (poświata na klatce 1). Poniższy akapit o taśmach ofiar i `legs` jest nieaktualny.
 
 Podłączenie w scenach (Grafik, M2 faza B): `machine_view.gd` gra `idle`/`work` (+ `_reduced` przy `blood_mode = reduced`) z `SpriteFrames` wpisu `<art>_work`, na `machine_cycle_finished` pokazuje `hit_frame` z metadanej `.tres` i trzyma ją `ui.hit_stop_s` (hit-stop tylko wizualny), puls `idle_pulse` jako osobny węzeł (−2, −2) przy `idle_long`; `damned.gd` – `fall` przy pojawieniu się przy pierścieniu (raz, potem `idle`), `walk` w drodze do Maszyny (`machines.place_walk_s`, skok co 0,25 s); `floor_view.gd` – `splash` na klatce wyniku zgonu (tylko krew pełna, bez „Ogranicz ruch”); `wall_view.gd` – `legs` przy niepustej rynnie. „Ogranicz ruch”: pętle na klatce 0, `fall`/`splash`/`walk` pominięte (od razu stan końcowy), bez wstrząsu i hit-stopu.
 

@@ -651,6 +651,16 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie), victim_glow_fps 2 (puls poświaty rzadkich)",
+    "victim_fall_s": 0.35,
+    "victim_squash_y": 0.92,
+    "victim_squash_s": 0.12,
+    "victim_breath_y": 0.015,
+    "victim_breath_s": 2.4,
+    "victim_walk_s": 0.4,
+    "victim_sway_deg": 2,
+    "victim_fade_s": 0.2,
+    "victim_glow_fps": 2,
     "stain_spread_px": [
       36,
       12

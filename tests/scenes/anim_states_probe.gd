@@ -1,7 +1,7 @@
 # Z02 (Animator, 14.11.2026): scena testowa animacji świata – każdy sprite ofiar, pomocników (Kat, Spowiednik) i Maszyn
 # w każdym stanie, na prawdziwych komponentach Piwnicy (Damned, HelperView, MachineView + UiAnim). Zastępuje relikt
 # `scenes/game/anim_probe.tscn` (pixel art M0, AnimatedSprite2D bez komponentów).
-# Stany: ofiary `idle` / `walk` / `fall` (raz, ponawiane), rzadkie `glow` (Niewinny też walk/fall); pomocnicy
+# Stany: ofiary v4 `idle` (oddech) / `fall` (tween, ponawiany), rzadkie `glow` (poświata pod sprite'em); pomocnicy
 # `idle` / `walk` (droga w tę i z powrotem) / `execute`·`spare` (raz, ponawiane); Maszyny `idle` (+ `idle_pulse`
 # po 15 s) i `work` (stan active).
 # „Ogranicz ruch” wyłączone niezależnie od user://settings.cfg (persist = false – nic nie zapisuje).
@@ -24,6 +24,7 @@ const WALK_S := 3.0
 var _cellar := false
 var _helper := true
 var _forge := false
+const FALL_FROM := Vector2(0, 160)  # ofiary v4: start spadku nad stopami
 var _falls: Array[Damned] = []
 var _actions: Array = []  # [HelperView, anim]
 var _walkers: Array[HelperView] = []
@@ -72,28 +73,22 @@ func _build() -> void:
 	# Rząd 1: ofiary zwykłe × idle / walk / fall
 	var x := 60.0
 	for w: StringName in [&"light", &"medium", &"heavy", &"contrite", &"hardened"]:
-		for st: String in ["idle", "walk", "fall"]:
+		for st: String in ["idle", "fall"]:  # ofiary v4: bez taśm – oddech i spadek tweenem (droga: FloorView)
 			var d := _victim(root, w, Vector2(x, 250))
-			match st:
-				"walk":
-					d.play_walk()
-				"fall":
-					d.play_fall()
-					_falls.append(d)
+			if st == "fall":
+				d.play_fall(d.position - FALL_FROM)
+				_falls.append(d)
 			_cap(root, "%s\n%s" % [w, st], Vector2(x - 40, 262))
 			x += 120.0
 	# Rząd 2: rzadcy (glow) + pomocnicy × idle / walk / akcja
 	x = 60.0
-	for cell: Array in [[&"innocent", "glow"], [&"innocent", "walk"], [&"innocent", "fall"],
+	for cell: Array in [[&"innocent", "glow"], [&"innocent", "fall"],
 			[&"special_clockmaker", "glow"], [&"special_gambler", "glow"], [&"special_priest", "glow"],
 			[&"special_smith", "glow"], [&"special_usurer", "glow"]]:
 		var d := _victim(root, cell[0], Vector2(x, 520))
-		match String(cell[1]):
-			"walk":
-				d.play_walk()
-			"fall":
-				d.play_fall()
-				_falls.append(d)
+		if String(cell[1]) == "fall":
+			d.play_fall(d.position - FALL_FROM)
+			_falls.append(d)
 		_cap(root, "%s\n%s" % [String(cell[0]).trim_prefix("special_"), cell[1]], Vector2(x - 40, 532))
 		x += 112.0
 	x += 40.0
@@ -162,7 +157,7 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	for d in _falls:
-		d.play_fall()
+		d.play_fall(d.position - FALL_FROM)
 	for pair: Array in _actions:
 		(pair[0] as HelperView).play_action(pair[1])
 	for hv in _walkers:
