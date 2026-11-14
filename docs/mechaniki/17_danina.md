@@ -27,7 +27,7 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej (
 | Przelicznik Dusz | `souls_ratio` | 0,6 (dochód: Dusze / 0,6; cena w Duszach = 0,6 × Krew) | `tribute.souls_ratio` | D225 |
 | Minimum | `min_blood` / `min_souls` | 25 Krwi / 15 Dusz | `tribute.*` | D225 |
 | Spłata | `paid_years` | +2 lata | `tribute.paid_years` | D225, D227 |
-| Kara | `miss_sand_s` | −0:20, druga i kolejne z rzędu −0:40 | `tribute.miss_sand_s` [20, 40] | D225 |
+| Kara | `miss_penalty_s()` | (20 s + 5 s × (n − 1)) × 2 od drugiej z rzędu, max 120 s; n = numer Daniny w życiu | `tribute.miss_base_s` 20, `miss_step_s` 5, `miss_streak_mult` 2, `miss_max_s` 120 | D246 (zastępuje 20/40 z D225) |
 | Próg kary | `miss_floor_s` | kara nie schodzi poniżej 0:05 | `tribute.miss_floor_s` | **ROBOCZE (Mechanik)** – jak `curse_floor_s`, D83 |
 | Nastrój | `mood_paid` / `mood_missed` | +1 / −1 | `tribute.*` | D225 (kierunek); licznik – ROBOCZE |
 | Wyłącznik | `enabled` | true | `tribute.enabled` | ROBOCZE (testy, sweepy) |
@@ -41,7 +41,7 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej (
 5. **Zapowiedź:** `tribute_announced {n, in_s, interval_s, years}`; dymek `DemonSystem.say(KIND_TRIBUTE, DEMON_TRIBUTE_SOON, in_s, {s})`.
 6. **Żądanie:** kwota z `quote()` – dochód/s = (Σ Krew + Σ Dusze / `souls_ratio`) z kubełków 1 s z ostatnich `income_window_s` (okno = min(60, czas na zegarze Daniny), liczą się tylko przychody `currency_changed.delta > 0`), Krew = max(`min_blood`, zaokr. do 5(dochód/s × `income_s`)), Dusze = max(`min_souls`, zaokr. do 5(`souls_ratio` × Krew)). Bez wzrostu za kolejną (D225). `tribute_demanded {n, blood, souls, deadline_s, income_per_s, miss_streak, can_blood, can_souls}`; dymek `DEMON_TRIBUTE_DEMAND {blood, souls}` z `ttl` = okno.
 7. **Spłata:** akcja `pay_tribute {currency}` (tylko w stanie `demanded`) → `Run.spend`, `YearsSystem.add_years(paid_years, tribute)` (`years_changed {source: tribute}`), seria braków = 0, `mood += mood_paid`, `tribute_paid {n, currency, amount, years, mood_delta, mood, left_s, paid}`; dymek zdjęty, kwestia `DEMON_TRIBUTE_PAID` (rodzaj `event`, `cause: tribute`).
-8. **Brak spłaty:** po `decide_s` → seria +1, `Hourglass.remove_sand(miss_sand_s[min(seria, n) − 1], tribute, floor miss_floor_s)`, `mood += mood_missed`, `tribute_missed {n, blood, souls, sand_lost, sand_requested_s, streak, mood_delta, mood, missed}`; kwestia `DEMON_TRIBUTE_MISSED`.
+8. **Brak spłaty:** po `decide_s` → seria +1, `Hourglass.remove_sand(miss_penalty_s(), tribute, floor miss_floor_s)` (D246), `mood += mood_missed`, `tribute_missed {n, blood, souls, sand_lost, sand_requested_s, streak, mood_delta, mood, missed}`; kwestia `DEMON_TRIBUTE_MISSED`.
 9. **Dymek:** rodzaj `tribute` – jak oferta: wypiera bieżący dialog (wraca na początek kolejki), stoi w pauzie, poza limitem `demon.speech_gap_s`, `ttl` bez czasu pisania; nie przechodzi na kolejne życie (`carry_over`).
 10. **Koniec życia** w oknie: nic (Danina przepada bez kary).
 

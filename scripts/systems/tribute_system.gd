@@ -5,8 +5,8 @@
 # Stany: idle -> announced (tribute.announce_s przed zadaniem: tribute_announced, dymek TRIBUTE IN 0:10)
 #   -> demanded (tribute.decide_s na decyzje: tribute_demanded {blood, souls, deadline_s}, dymek z PAY)
 #   -> zaplacona (akcja pay_tribute {currency}: tribute_paid, +tribute.paid_years lat, nastroj +1)
-#      albo niezaplacona po czasie (tribute_missed: −tribute.miss_sand_s[seria−1] piasku, ostatni element dla
-#      kolejnych, nie ponizej tribute.miss_floor_s; nastroj −1) -> idle.
+#      albo niezaplacona po czasie (tribute_missed: −miss_penalty_s() piasku – rosnie z numerem Daniny, x2 w serii,
+#      nie ponizej tribute.miss_floor_s; nastroj −1) -> idle.
 # Kwota: dochod z ostatnich tribute.income_window_s (Krew + Dusze / tribute.souls_ratio; okno krotsze na starcie =
 #   czas, ktory minal) × tribute.income_s, zaokr. do 5; min tribute.min_blood. Dusze = souls_ratio × Krew (min
 #   tribute.min_souls). Bez wzrostu za kolejna (D225).
@@ -229,11 +229,21 @@ func pay(currency: StringName) -> Dictionary:
 	return p
 
 
+## Kara za brak zaplaty biezacej Daniny (s): (miss_base_s + miss_step_s × (n − 1)) × miss_streak_mult od drugiej
+## z rzedu, najwyzej miss_max_s (n = numer Daniny w zyciu; autor 14.11.2026). Seria liczona z biezacym brakiem.
+func miss_penalty_s(streak: int = miss_streak) -> float:
+	var b := DB.balance
+	var s := float(b.get_value("tribute.miss_base_s", 0.0)) + float(b.get_value("tribute.miss_step_s", 0.0)) \
+		* maxi(0, demanded - 1)
+	if streak >= 2:
+		s *= float(b.get_value("tribute.miss_streak_mult", 1.0))
+	return minf(s, float(b.get_value("tribute.miss_max_s", s)))
+
+
 func _miss() -> void:
 	missed += 1
 	miss_streak += 1
-	var list: Array = DB.balance.get_value("tribute.miss_sand_s", [])
-	var s := float(list[mini(miss_streak, list.size()) - 1]) if not list.is_empty() else 0.0
+	var s := miss_penalty_s()
 	var taken := Hourglass.remove_sand(DB.balance.s_to_ticks(s), SOURCE,
 		DB.balance.s_to_ticks(float(DB.balance.get_value("tribute.miss_floor_s", 0.0))))
 	sand_lost_ticks += taken
@@ -262,7 +272,8 @@ func to_json() -> Dictionary:
 		"next_s": left if state != DEMANDED else 0.0, "deadline_s": left if state == DEMANDED else 0.0,
 		"blood": blood, "souls": souls, "quote": quote(), "income_per_s": income_per_s(),
 		"interval_s": interval_s(), "n": demanded, "paid": paid, "missed": missed, "miss_streak": miss_streak,
-		"mood": mood, "can_blood": bool(can_pay(&"blood")["ok"]), "can_souls": bool(can_pay(&"souls")["ok"]),
+		"mood": mood, "miss_s": miss_penalty_s(miss_streak + 1), "can_blood": bool(can_pay(&"blood")["ok"]),
+		"can_souls": bool(can_pay(&"souls")["ok"]),
 	}
 
 

@@ -609,7 +609,7 @@
     "pitch_var": 0.05
   },
   "tribute": {
-    "_note": "Z24 Danina (D214, D225, D227, D228 – liczby zatwierdzone przez autora 14.11.2026, robocze do M13): co every_s 90 s, −every_step_s 5 s co every_step_years 10 lat, min every_min_s 60; zapowiedź announce_s 10 s przed żądaniem, decide_s 15 s na decyzję, gra nie stoi (zegar Daniny = zegar piasku, stoi w pauzie); kwota = income_s 30 s dochodu (Krew + Dusze / souls_ratio 0,6; średnia z income_window_s 60 s, na starcie z czasu, który minął), bez wzrostu za kolejną, min_blood 25 / min_souls 15; Dusze = souls_ratio × Krew; spłata +paid_years 2 lata, mood_paid +1; brak spłaty −miss_sand_s[seria−1] piasku (20, druga i kolejne z rzędu 40), mood_missed −1. ROBOCZE (Mechanik, nie z decyzji): miss_floor_s 5 – kara nie zbija piasku poniżej 0:05 (jak curse_floor_s, D83); nastrój demona = licznik mood (statu nastroju w grze nie ma); enabled – wyłącznik do testów i sweepów",
+    "_note": "Z24 Danina (D214, D225, D227, D228 – liczby zatwierdzone przez autora 14.11.2026, robocze do M13): co every_s 90 s, −every_step_s 5 s co every_step_years 10 lat, min every_min_s 60; zapowiedź announce_s 10 s przed żądaniem, decide_s 15 s na decyzję, gra nie stoi (zegar Daniny = zegar piasku, stoi w pauzie); kwota = income_s 30 s dochodu (Krew + Dusze / souls_ratio 0,6; średnia z income_window_s 60 s, na starcie z czasu, który minął), bez wzrostu za kolejną, min_blood 25 / min_souls 15; Dusze = souls_ratio × Krew; spłata +paid_years 2 lata, mood_paid +1; brak spłaty – kara z _note_miss, mood_missed −1. ROBOCZE (Mechanik, nie z decyzji): miss_floor_s 5 – kara nie zbija piasku poniżej 0:05 (jak curse_floor_s, D83); nastrój demona = licznik mood (statu nastroju w grze nie ma); enabled – wyłącznik do testów i sweepów",
     "enabled": true,
     "every_s": 90,
     "every_step_s": 5,
@@ -623,7 +623,11 @@
     "min_blood": 25,
     "min_souls": 15,
     "paid_years": 2,
-    "miss_sand_s": [20, 40],
+    "_note_miss": "Autor 14.11.2026 (zmiana D225 „20 / 40”): kara rośnie z numerem Daniny w życiu – (miss_base_s + miss_step_s × (n − 1)) × miss_streak_mult, gdy to druga i kolejna z rzędu bez zapłaty; najwyżej miss_max_s. ROBOCZE",
+    "miss_base_s": 20,
+    "miss_step_s": 5,
+    "miss_streak_mult": 2,
+    "miss_max_s": 120,
     "miss_floor_s": 5,
     "mood_paid": 1,
     "mood_missed": -1
