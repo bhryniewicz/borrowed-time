@@ -287,7 +287,8 @@ func test_penalties_stack_per_piece() -> void:
 	DB.balance.override("backroom.sacrifice.ear.count", 2)
 	_give_all_but_head()
 	assert_almost_eq(Run.effects.stat(&"build_sand_mult"), pow(_val("finger"), 4), 0.0001, "4 palce – mnożąco (layer)")
-	assert_almost_eq(Run.effects.stat(&"streak_window_s"), 8.0 * (1.0 - 2.0 * (1.0 - _val("ear"))), 0.0001, "2 uszy – addytywnie (mult)")
+	var ears := 8.0 * (1.0 - 2.0 * (1.0 - _val("ear")))
+	assert_almost_eq(Run.effects.stat(&"streak_window_s"), ears, 0.0001, "2 uszy – addytywnie (mult)")
 	assert_eq(Run.effects.remove_source(&"sacrifice:finger:2"), 1, "osobne źródło na sztukę")
 	assert_eq(Run.backroom.sacrificed.size(), 4 + 2 + 3)
 
