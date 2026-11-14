@@ -294,6 +294,10 @@ Blokuje: pomiary Q-293 pkt 2, 3, 6.
 Potrzeba: (a) metryki/zdarzenia dla `+1 SLOT` i Upustu w dzienniku – `counter_bought {item}` wystarcza, ale `floor_slot_added`, `machine_tempered` i `trial_death_souls` nie mają metryk w `tools/sim/metrics.py` (dopiszę po Q-294); (b) numer Q-290 wystąpił dwa razy (kustosz: perki specjalne; analityk: rezerwa bota na Daninę, niezacommitowane na main) – jedno przenumerować; (c) boty `balanced`/`novice` płacą Daninę w 0–25% na koncie późnym (kwota 30 s dochodu rośnie z Krwią ×1,4, a `can_blood`/`can_souls` fałsz przy żądaniu) – polityka „rezerwa na Daninę” (opis w Q-290 analityka) jest teraz bardziej potrzebna, bo zapowiedź 30 s nic nie zmienia dla bota.
 Po co: Q-285, Q-293 pkt 9.
 Kontrakt: jak Q-294.
+
+### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
+
+Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
 Blokuje: nie.
 
 ## Zamknięte

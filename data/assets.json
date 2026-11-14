@@ -1174,19 +1174,6 @@
       ]
     },
     {
-      "id": "cellar_chute_legs",
-      "file": "assets/sprites/cellar/cellar_chute_legs.png",
-      "size": [
-        52,
-        50
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/src/cellar_chute_legs.json"
-    },
-    {
       "id": "cellar_chute_reduced",
       "file": "assets/sprites/v3/cellar/cellar_chute_reduced.png",
       "size": [
@@ -2235,14 +2222,15 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-heavy.png",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-heavy.png",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
         24,
         36
       ],
-      "_old_scale": 3
+      "_old_scale": 3,
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
     },
     {
       "id": "victim_innocent",
@@ -2255,7 +2243,29 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-innocent.png",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-innocent.png",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3,
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
+    },
+    {
+      "id": "victim_innocent_glow_1",
+      "file": "assets/sprites/v3/cellar/victim_innocent_glow_1.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-innocent-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -2265,46 +2275,25 @@
       "_old_scale": 3
     },
     {
-      "id": "victim_innocent_glow_1",
-      "file": "assets/sprites/v3/cellar/victim_innocent_glow_1.png",
-      "size": [
-        144,
-        208
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/victim-innocent-glow-1.png",
-      "note": "Niewinny z poświatą – klatka 1 (36×52 ×2 = 72×104 jak makiety ScreenCellar/ScreenHooks, Q1 M7); puls 2 kl. 2 fps – Animator `victim_innocent_glow`",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        36,
-        52
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "victim_innocent_glow_2",
       "file": "assets/sprites/v3/cellar/victim_innocent_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-innocent-glow-2.png",
-      "note": "Niewinny z poświatą – klatka 2 (36×52 ×2 = 72×104 jak makiety ScreenCellar/ScreenHooks, Q1 M7); puls 2 kl. 2 fps – Animator `victim_innocent_glow`",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-innocent-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_light",
@@ -2317,14 +2306,15 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-light.png",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-light.png",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
         24,
         36
       ],
-      "_old_scale": 3
+      "_old_scale": 3,
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
     },
     {
       "id": "victim_medium",
@@ -2337,14 +2327,15 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-medium.png",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-medium.png",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
         24,
         36
       ],
-      "_old_scale": 3
+      "_old_scale": 3,
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)"
     },
     {
       "id": "hourglass_alarm_flow",
@@ -2929,415 +2920,6 @@
       "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
-      "id": "victim_light_fall",
-      "file": "assets/anim/victim_light/victim_light_fall.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_light/victim_light.tres",
-      "animations": [
-        "fall"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_light/victim_light_fall.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_light_idle",
-      "file": "assets/anim/victim_light/victim_light_idle.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_light/victim_light.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_light/victim_light_idle.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_light_walk",
-      "file": "assets/anim/victim_light/victim_light_walk.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_light/victim_light.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_light/victim_light_walk.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_medium_fall",
-      "file": "assets/anim/victim_medium/victim_medium_fall.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
-      "animations": [
-        "fall"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_medium/victim_medium_fall.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_medium_idle",
-      "file": "assets/anim/victim_medium/victim_medium_idle.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_medium/victim_medium_idle.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_medium_walk",
-      "file": "assets/anim/victim_medium/victim_medium_walk.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_medium/victim_medium.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_medium/victim_medium_walk.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_heavy_fall",
-      "file": "assets/anim/victim_heavy/victim_heavy_fall.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
-      "animations": [
-        "fall"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_heavy/victim_heavy_fall.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_heavy_idle",
-      "file": "assets/anim/victim_heavy/victim_heavy_idle.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_heavy/victim_heavy_idle.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_heavy_walk",
-      "file": "assets/anim/victim_heavy/victim_heavy_walk.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_heavy/victim_heavy.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_heavy/victim_heavy_walk.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_innocent_fall",
-      "file": "assets/anim/victim_innocent/victim_innocent_fall.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
-      "animations": [
-        "fall"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_innocent/victim_innocent_fall.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_innocent_glow",
-      "file": "assets/anim/victim_innocent/victim_innocent_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_innocent/victim_innocent_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_innocent_idle",
-      "file": "assets/anim/victim_innocent/victim_innocent_idle.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_innocent/victim_innocent_idle.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_innocent_walk",
-      "file": "assets/anim/victim_innocent/victim_innocent_walk.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_innocent/victim_innocent.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_innocent/victim_innocent_walk.png",
-      "_old_size": [
-        24,
-        36
-      ],
-      "filter": "linear"
-    },
-    {
       "id": "gore_splash_splash_reduced",
       "file": "assets/anim/gore_splash/gore_splash_splash_reduced.png",
       "category": "Animacje",
@@ -3398,37 +2980,6 @@
       "_old_size": [
         12,
         10
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "cellar_chute_legs_legs",
-      "file": "assets/anim/cellar_chute_legs/cellar_chute_legs_legs.png",
-      "category": "Animacje",
-      "size": [
-        68,
-        90
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/cellar_chute_legs/cellar_chute_legs.tres",
-      "animations": [
-        "legs"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/cellar_chute_legs/cellar_chute_legs_legs.png",
-      "_old_size": [
-        52,
-        50
       ],
       "filter": "linear"
     },
@@ -11919,8 +11470,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-clockmaker.png",
-      "note": "Szczególny: Zegarmistrz (zegarek) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-clockmaker.png",
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -11940,8 +11491,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-smith.png",
-      "note": "Szczególny: Kowal (młot) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-smith.png",
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -11961,8 +11512,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-usurer.png",
-      "note": "Szczególny: Lichwiarz (sakiewka) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-usurer.png",
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -11982,8 +11533,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-gambler.png",
-      "note": "Szczególny: Hazardzista (karty) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-gambler.png",
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -12003,8 +11554,8 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-priest.png",
-      "note": "Szczególny: Kapłan (krzyżyk) – zwykły sprite 24×36 (Próg, miniatury ×2); w Piwnicy stoi wersja z poświatą",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-priest.png",
+      "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -12018,210 +11569,210 @@
       "file": "assets/sprites/v3/cellar/victim_clockmaker_glow_1.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-clockmaker-glow-1.png",
-      "note": "Szczególny: Zegarmistrz (zegarek) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-clockmaker-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_clockmaker_glow_2",
       "file": "assets/sprites/v3/cellar/victim_clockmaker_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-clockmaker-glow-2.png",
-      "note": "Szczególny: Zegarmistrz (zegarek) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-clockmaker-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_smith_glow_1",
       "file": "assets/sprites/v3/cellar/victim_smith_glow_1.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-smith-glow-1.png",
-      "note": "Szczególny: Kowal (młot) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-smith-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_smith_glow_2",
       "file": "assets/sprites/v3/cellar/victim_smith_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-smith-glow-2.png",
-      "note": "Szczególny: Kowal (młot) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-smith-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_usurer_glow_1",
       "file": "assets/sprites/v3/cellar/victim_usurer_glow_1.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-usurer-glow-1.png",
-      "note": "Szczególny: Lichwiarz (sakiewka) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-usurer-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_usurer_glow_2",
       "file": "assets/sprites/v3/cellar/victim_usurer_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-usurer-glow-2.png",
-      "note": "Szczególny: Lichwiarz (sakiewka) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-usurer-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_gambler_glow_1",
       "file": "assets/sprites/v3/cellar/victim_gambler_glow_1.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-gambler-glow-1.png",
-      "note": "Szczególny: Hazardzista (karty) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-gambler-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_gambler_glow_2",
       "file": "assets/sprites/v3/cellar/victim_gambler_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-gambler-glow-2.png",
-      "note": "Szczególny: Hazardzista (karty) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-gambler-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_priest_glow_1",
       "file": "assets/sprites/v3/cellar/victim_priest_glow_1.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-priest-glow-1.png",
-      "note": "Szczególny: Kapłan (krzyżyk) z poświatą `alarm`/`blood` – klatka 1 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-priest-glow-1.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "victim_priest_glow_2",
       "file": "assets/sprites/v3/cellar/victim_priest_glow_2.png",
       "size": [
         144,
-        208
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Characters/victim-priest-glow-2.png",
-      "note": "Szczególny: Kapłan (krzyżyk) z poświatą `alarm`/`blood` – klatka 2 (36×52 ×2 = 72×104, jak makiety ScreenCellar/ScreenHooks; puls 2 kl. 2 fps – Animator `rare_glow`)",
+      "source": "v4 (14.11): character-selection/borrowed-time-ofiary-v4/assets/Characters/victim-priest-glow-2.png",
+      "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
-        36,
-        52
+        24,
+        36
       ],
-      "_old_scale": 2
+      "_old_scale": 3
     },
     {
       "id": "hooks_beam",
@@ -12879,151 +12430,6 @@
       "status": "placeholder",
       "source": "art/theme/gen_theme.py",
       "note": "Wykrzyknik specjalnego Trofeum (M7) – 9-patch z CSS makiety ScreenHooks"
-    },
-    {
-      "id": "victim_clockmaker_glow",
-      "file": "assets/anim/victim_clockmaker/victim_clockmaker_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_clockmaker/victim_clockmaker.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_clockmaker/victim_clockmaker_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_gambler_glow",
-      "file": "assets/anim/victim_gambler/victim_gambler_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_gambler/victim_gambler.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_gambler/victim_gambler_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_priest_glow",
-      "file": "assets/anim/victim_priest/victim_priest_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_priest/victim_priest.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_priest/victim_priest_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_smith_glow",
-      "file": "assets/anim/victim_smith/victim_smith_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_smith/victim_smith.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_smith/victim_smith_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "victim_usurer_glow",
-      "file": "assets/anim/victim_usurer/victim_usurer_glow.png",
-      "category": "Animacje",
-      "size": [
-        177,
-        256
-      ],
-      "frames": 2,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/victim_usurer/victim_usurer.tres",
-      "animations": [
-        "glow"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/victim_usurer/victim_usurer_glow.png",
-      "_old_size": [
-        36,
-        52
-      ],
-      "filter": "linear"
     },
     {
       "id": "furnace_burn",
