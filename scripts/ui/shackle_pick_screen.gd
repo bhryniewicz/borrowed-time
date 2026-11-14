@@ -162,12 +162,13 @@ func set_view(v: Dictionary) -> void:
 func _apply() -> void:
 	var offer: Dictionary = view.get("offer", {})
 	var stage := int(offer.get("stage", view.get("stage", 1)))
-	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage), Vector2(32, 32))
+	var key := str(offer.get("label_key", ShackleBits.stage_key(view, stage)))
+	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), Vector2(32, 32))
 	var ph := ShackleBits.demon_phase(view, 1)
 	if ph != _phase:
 		_phase = ph
 		_talk(_typing)
-	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage),
+	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage, key),
 		"n": int(floor(float(view.get("years", 0.0)))), "max": int(view.get("threshold", 0))})
 	var seal := bool(offer.get("seal_pick", false))
 	_sub.text = tr("UI_SHACKLE_PICK_SEAL_SUB") if seal else tr("UI_SHACKLE_PICK_SUB_FMT").format({

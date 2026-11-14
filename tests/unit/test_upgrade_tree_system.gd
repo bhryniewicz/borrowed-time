@@ -105,17 +105,22 @@ func test_cross_pipes_only_even_rings() -> void:
 	assert_true(sp2.neighbors.has(&"drive_hs_2") and sp2.neighbors.has(&"drive_dc_2"), "k=2 – rury poprzeczne")
 	assert_false(UpgradeTreeSystem.def_of(&"drive_hs_2").neighbors.has(&"drive_dc_2"), "tylko sasiednie tory")
 	assert_true(UpgradeTreeSystem.def_of(&"hook_so_2").neighbors.has(&"hook_wv_2"))
+	# Feedback 14.11 (Z1): rura poprzeczna bok -> srodek jednokierunkowa; dawna regula v2 – join_rule any_neighbor.
+	assert_true(UpgradeTreeSystem.def_of(&"drive_hs_2").one_way_to.has(&"drive_sp_2"))
 	_rich()
+	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
 	for n in ["drive_sp_0", "drive_sp_1", "drive_sp_2"]:
 		assert_true(bool(_buy(n)["ok"]), n)
-	assert_eq(Run.upgrades.state(&"drive_hs_2"), UpgradeTreeSystem.STATE_AVAILABLE, "poprzecznie z sp_2")
+	assert_eq(Run.upgrades.state(&"drive_hs_2"), UpgradeTreeSystem.STATE_AVAILABLE, "v2: poprzecznie z sp_2")
 	assert_eq(Run.upgrades.state(&"drive_hs_1"), UpgradeTreeSystem.STATE_LOCKED, "k=1 bez rury poprzecznej")
+	DB.balance.override("upgrade_tree.join_rule", "requires_all")
+	assert_eq(Run.upgrades.state(&"drive_hs_2"), UpgradeTreeSystem.STATE_LOCKED, "Z1: ze srodka nie w bok")
 
 
 func test_keystone_requires_lane_end() -> void:
 	_rich(5000.0)
-	for k in 4:
-		assert_true(bool(_buy("hook_wv_%d" % k)["ok"]))
+	for n: String in ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"]:
+		assert_true(bool(_buy(n)["ok"]), "tor boczny %s (Z1: srodkowy wymaga bokow)" % n)
 	assert_eq(Run.upgrades.state(&"hook_keystone"), UpgradeTreeSystem.STATE_AVAILABLE, "any_lane_end (v2)")
 	DB.balance.override("upgrade_tree.keystone_requires", "all_lane_ends")
 	assert_eq(Run.upgrades.state(&"hook_keystone"), UpgradeTreeSystem.STATE_LOCKED, "A/B: wszystkie konce torow")
@@ -149,6 +154,7 @@ func test_buy_costs_sand_and_applies_stat() -> void:
 
 func test_totals_sum() -> void:
 	_rich()
+	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")  # sumy, nie struktura (Z1 – test_feedback_14_11)
 	var pv: Dictionary = Run.upgrades.total_preview(&"drive_sp_0")
 	assert_almost_eq(float(pv["shown_from"]), 0.0, 0.0001)
 	assert_almost_eq(float(pv["shown_to"]), -2.0, 0.0001, "TOTAL · SPEED 0% → −2%")
@@ -245,6 +251,7 @@ func test_scar_perks_dont_affect_tree() -> void:
 
 func test_path_from_hub() -> void:
 	_rich()
+	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")  # BFS rur; kierunek Z1 – test_feedback_14_11
 	assert_eq(Run.upgrades.path_from_hub(&"drive_sp_0"), [&"hub", &"drive_sp_0"] as Array[StringName])
 	_buy("drive_hs_0")
 	_buy("drive_hs_1")

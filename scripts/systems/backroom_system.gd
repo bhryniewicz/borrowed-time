@@ -45,6 +45,8 @@ var sacrificed: Array[Dictionary] = []
 var keys_used: Array[String] = []
 ## Gniazda dodane Kluczem w zyciu (reset przy starcie – D1 p. 4).
 var key_slots: int = 0
+## Feedback 14.11.2026 (C): miejsca kupione na Ladzie (+1 SLOT) w zyciu.
+var bought_slots: int = 0
 
 
 func _init(effect_system: EffectSystem, floor_system: FloorSystem) -> void:
@@ -69,6 +71,7 @@ func start_life() -> void:
 	sacrificed = []
 	keys_used = []
 	key_slots = 0
+	bought_slots = 0
 	for res: Resource in DB.all(&"rooms"):
 		var def := res as RoomDef
 		if def == null:
@@ -313,7 +316,7 @@ func to_json() -> Dictionary:
 	return {
 		"rooms": list, "keys": Run.keys, "all_open": all_open(), "key_targets": key_targets().map(
 			func(t: StringName) -> String: return String(t)), "key_slots": key_slots, "keys_used": keys_used.duplicate(),
-		"sacrifices": parts, "sacrificed": sacrificed.duplicate(true), "slot_max": _max_spots(),
+		"bought_slots": bought_slots, "sacrifices": parts, "sacrificed": sacrificed.duplicate(true), "slot_max": _max_spots(),
 	}
 
 
@@ -377,6 +380,23 @@ func _every_ticks(def: RoomDef) -> int:
 ## +1 SLOT do liczby miejsc posadzki (D1): min(backroom.key_slot_max_spots, miejsca siatki).
 func _max_spots() -> int:
 	return mini(int(DB.balance.get_value("backroom.key_slot_max_spots", 0)), floor_sys.size())
+
+
+## Limit miejsc posadzki (Klucz + Lada „+1 SLOT” lacznie – feedback 14.11.2026).
+func max_spots() -> int:
+	return _max_spots()
+
+
+## Feedback 14.11.2026 (C): +1 miejsce na Maszyne z Lady (efekt add_floor_slot) – ten sam limit co Klucz.
+## false = posadzka pelna -> nic. floor_slot_added {slots_total, source, bought}.
+func add_floor_slot(source: StringName) -> bool:
+	if Run.slots_total >= _max_spots():
+		return false
+	Run.slots_total += 1
+	bought_slots += 1
+	EventBus.emit(&"floor_slot_added", {"slots_total": Run.slots_total, "source": String(source),
+		"bought": bought_slots, "max": _max_spots(), "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)})
+	return true
 
 
 static func _no(why: StringName) -> Dictionary:

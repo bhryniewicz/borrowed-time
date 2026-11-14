@@ -32,6 +32,9 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 
 ## W toku
 
+- **2026-11-14 – Start serii „feedback 14.11” (worktree `borrowed-time-zfb`, gałąź `z-feedback-14-11`; D240–D246).** Po teście gry autora i audycie perków: perki specjalne (propozycja Projektanta przyjęta z poprawkami), reguła `requires_all` środka drzewka Maszyny, pomocnicy bez limitu, Lada `+1 SLOT`, Kajdany w 6 etapach 20/40/55/70/80/90%, Danina zapowiedź 30 s. Zadania: Q-290 (Mechanik), Q-291 (Projektant), Q-292 (Grafik), Q-293 (Analityk). Kod i dane jeszcze nie zmienione – tylko dokumenty.
+- **2026-11-14 – Q-292 (Grafik) zrobione:** licznik Daniny stale na polu Piwnicy (`J4TributeBadge`, D246), Lada `+1 SLOT`/Upust/Prasa/Hartowanie (placeholdery v3, `LOCKED`, cena poziomu Maszyny, romby Hartowania na Maszynie), drzewko – kwadraciki wymagań i strzałki rur jednokierunkowych (D241), Niepokój 6 etapów z `label_key` (D244); zrzuty `~/Downloads/v3-zrzuty/15_feedback/grafik_*`.
+- **2026-11-14 – Grafik, feedback 14.11 (decyzja autora):** cienki pasek Lat do Progu z kreskami progów Kajdan pod małymi walutami Piwnicy (`YearsStripJ4`, dane z `run.years_state.stages[]`), Hartowanie na Ladzie odsunięte od świec; placeholdery Lady i `icon_tribute_reduced` zostają (akceptacja autora); zrzut `15_feedback/grafik_piwnica_pasek_lat.png`.
 - Nic nie jest w toku. Seria Z01–Z26 (gałąź `z-przeglad-13-11`, D204–D234) zamknięta – szczegóły w „Zrobione” poniżej; D235–D236 (14.11): pauza systemu designu i oszczędzanie tokenów (`agenci/ZESPOL.md`).
 - Czekają na autora/Reżysera: Z23 (logo, Q42, Q52), prośby otwarte w `KOLEJKA.md` (m.in. Q-193, Q-207, Q-235, Q-238 – zgody autora; Q-267, Q-284…Q-287). Merge `z-przeglad-13-11` do `main` po akceptacji autora (D34).
 - Dawne wpisy „W toku” (M7–M12, wdrożenie v3, demon v7, sprzątanie, regresje Analityka): [`STAN_ARCHIWUM.md`](STAN_ARCHIWUM.md).

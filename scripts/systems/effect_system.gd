@@ -19,6 +19,8 @@
 # (event_hook z limitem uses), seal_shackle / break_shackle / last_chance_arm (YearsSystem) – _apply_m9.
 # M10 (drzewko Maszyny): upgrade_stat_mod (zrodlo node:<id>), cycle_double – _apply_m10; source_total(prefix, stat)
 # = wklad zrodel w stat (TOTAL w panelu drzewka).
+# Feedback 14.11.2026: add_floor_slot (Lada +1 SLOT – BackroomSystem.add_floor_slot), machine_temper (HARTOWANIE –
+# MachineSystem.temper) – _apply_m4.
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
@@ -35,6 +37,8 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 ## Typy M9 (Lata, Kajdany) – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
 	&"last_chance_arm"]
+## Typy feedbacku 14.11.2026 (Lada +1 SLOT, HARTOWANIE) – _apply_fb.
+const FB_TYPES: Array[StringName] = [&"add_floor_slot", &"machine_temper"]
 ## Typy M10 (drzewko Maszyny) – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"upgrade_stat_mod", &"cycle_double"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
@@ -505,7 +509,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Zaplecze, Lada, pomocnicy, Lata, Trofea, Karty Losu, Kajdany).
-	if M9_TYPES.has(type) or M10_TYPES.has(type):
+	if M9_TYPES.has(type) or M10_TYPES.has(type) or FB_TYPES.has(type):
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
 
@@ -600,6 +604,8 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M10_TYPES.has(type):
 		return _apply_m10(type, effect, source)
+	if FB_TYPES.has(type):
+		return _apply_fb(type, effect, source)
 	match type:
 		&"periodic":
 			var inner: Variant = effect.get("effect", {})
@@ -694,12 +700,21 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 		&"counter_item_unlock":
 			unlocked_items[StringName(str(effect.get("item", "")))] = source
 			return true
+
 		&"schematic_goal_met":
 			# M5: Remembered Drawing – czyta SchematicSystem.start_life.
 			schematic_goals.append({"tier": int(effect.get("tier", 0)), "family": str(effect.get("family", "")),
 				"source": String(source)})
 			return true
 	return false
+
+
+## Feedback 14.11.2026: add_floor_slot (Lada „+1 SLOT” – limit wspolny z Kluczem), machine_temper (HARTOWANIE –
+## params.machine z Lady).
+func _apply_fb(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if type == &"add_floor_slot":
+		return Run.backroom != null and Run.backroom.add_floor_slot(source)
+	return Run.machines != null and Run.machines.temper(int(effect.get("machine", -1)), source)
 
 
 ## Z08 (D207, D220): Tlum / Sito / kucie pierscieni tylko z Lady – CounterSystem juz zaplacil. false = max.

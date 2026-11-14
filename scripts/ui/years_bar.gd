@@ -2,8 +2,9 @@
 # klepsydry, pod tempem – zastępuje wiersz M7 `YEARS n`.
 #   wiersz 1: ikona Lat ×2, `YEARS 47 / 100` (hd-title)
 #   wiersz 2: pasek Lat (Meter `years` = `blood` z blikiem `alarm`, krawędź `ink` 3) z kreskami progów
-#             25/50/75/90% (`bone`, zaliczone – przekreślone `scab`) i kreską Progu na końcu
-#   wiersz 3: oko Niepokoju ×2 + etap (`WATCHFUL`; Gniew/Furia `alarm`)
+#             z `stage_pcts` (D244 Krąg I: 6 kresek 20/40/55/70/80/90%; `bone`, zaliczone – przekreślone `scab`)
+#             i kreską Progu na końcu
+#   wiersz 3: oko Niepokoju ×2 + etap ze stanu (`label_key`: CALM … FURIOUS, 7 etykiet; Gniew/Furia `bone`)
 #   wiersz 4: rząd ikon Kajdan (`ShackleIcon`): Ostatnie (48 px, `alarm`) pierwsze, potem noszone (32 px, `blood`)
 # Dane: `set_view(v)` – widok Lat `run.years_state` (API.md §4.7; HourglassHud odświeża go co 0,25 s i po zdarzeniach).
 # Pasek pokazuje `years`, progi liczą się od `years_peak` (stan podaje `stages_done` – UI nie porównuje progów).
@@ -86,8 +87,9 @@ func _notification(what: int) -> void:
 		_apply()
 
 
-## Widok Lat: years, threshold, stage (0–4), stage_pcts [4], stage_years [4], stage_counts [4], stages_done [4],
-## shackles [..], final_shackles [..], break_price. Brak pola → wartość neutralna (pusty pasek, etap 0).
+## Widok Lat: years, threshold, stage (0–stage_count), label_key, stage_count, stage_pcts [n], stage_years [n],
+## stage_counts [n], stages_done [n], stages [{stage, label_key…}], shackles [..], final_shackles [..], break_price.
+## Brak pola → wartość neutralna (pusty pasek, etap 0). Liczba kresek = długość `stage_pcts` (D244: 6).
 func set_view(v: Dictionary) -> void:
 	view = v
 	_apply()
@@ -99,17 +101,20 @@ func _apply() -> void:
 	_label.text = tr("UI_YEARS_THRESHOLD_FMT").format({"n": years, "max": threshold}) if threshold > 0 \
 			else tr("UI_YEARS_FMT").format({"n": years})
 	var stage := int(view.get("stage", 0))
-	UiAssets.set_sprite(_stage_icon, ShackleBits.unrest_icon(stage), 2)
-	_stage_label.text = ShackleBits.unrest_name(stage)
-	# etap ≥ 3 (Gniew, Furia) – etykieta `bone` (16 px – `alarm` dopiero od 24 px); zagrożenie niesie oko `alarm`
-	_stage_label.add_theme_color_override(&"font_color", Pal.BONE if stage >= 3 else Pal.BONE_SHADE)
+	var key := str(view.get("label_key", ""))
+	UiAssets.set_sprite(_stage_icon, ShackleBits.unrest_icon(stage, key), 2)
+	_stage_label.text = ShackleBits.unrest_name(stage, key)
+	# Gniew, Furia – etykieta `bone` (16 px – `alarm` dopiero od 24 px); zagrożenie niesie oko `alarm`
+	_stage_label.add_theme_color_override(&"font_color", Pal.BONE if ShackleBits.unrest_hot(stage, key) \
+		else Pal.BONE_SHADE)
 	var tips: Array[String] = []
 	var pcts: Array = view.get("stage_pcts", [])
 	var counts: Array = view.get("stage_counts", [])
 	var at_years: Array = view.get("stage_years", [])  # lata progu podaje stan (Krąg II: 20/45/70/85% ze 125)
 	for i in mini(pcts.size(), at_years.size()):
-		tips.append(tr("UI_YEARS_STAGE_TIP_FMT").format({"pct": roundi(float(pcts[i]) * 100.0),
-			"n": int(at_years[i]), "count": int(counts[i]) if i < counts.size() else 0}))
+		tips.append("%s · %s" % [ShackleBits.unrest_name(i + 1, ShackleBits.stage_key(view, i + 1)),
+			tr("UI_YEARS_STAGE_TIP_FMT").format({"pct": roundi(float(pcts[i]) * 100.0),
+			"n": int(at_years[i]), "count": int(counts[i]) if i < counts.size() else 0})])
 	if bool(view.get("seal_armed", false)):
 		tips.append(tr("UI_SEAL_NEXT"))
 	_meter.tooltip_text = "\n".join(tips)
@@ -156,10 +161,12 @@ func play_tick() -> void:
 	_swap_anim(_head_hold, _head_icon, &"years_tick", TICK_AT)
 
 
-## Zmiana etapu Niepokoju: oko `unrest_to_<n>` (16×16 ×2), potem statyczna `icon_unrest_<n>`.
-func play_unrest(stage: int) -> void:
-	if stage >= 1 and stage <= 4:
-		_swap_anim(_stage_hold, _stage_icon, StringName("unrest_to_%d" % stage), Vector2.ZERO)
+## Zmiana etapu Niepokoju: oko `unrest_to_<n>` (n = indeks etykiety jak w `icon_unrest_<n>`, 1–6), potem statyczna
+## ikona. Brak taśmy (D244: `unrest_to_5/6` – Animator) → od razu ikona. `key` – `label_key` z `unrest_stage`.
+func play_unrest(stage: int, key := "") -> void:
+	var n := ShackleBits.UNREST_KEYS.find(key) if key != "" else stage
+	if n >= 1 and n < ShackleBits.UNREST_KEYS.size():
+		_swap_anim(_stage_hold, _stage_icon, StringName("unrest_to_%d" % n), Vector2.ZERO)
 
 
 func _swap_anim(hold: Control, still: TextureRect, id: StringName, at: Vector2) -> void:

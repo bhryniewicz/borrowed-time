@@ -124,6 +124,7 @@ var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 @onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _door: J4BackroomDoor = %BackroomDoor
 @onready var _wave: J4WaveBadge = %WaveBadge
+@onready var _tribute_badge: J4TributeBadge = %TributeBadge  # D246: licznik Daniny stale na polu
 var _hand_sig := ""
 var _room_frame_shown := false
 var _envelope: Control = null
@@ -232,6 +233,7 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
+		_tribute_badge.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
 		_door.sync(snap, delta)
 		_sync_hand(snap.get("hand", {}))

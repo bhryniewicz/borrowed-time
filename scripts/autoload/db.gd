@@ -1291,6 +1291,14 @@ func _validate_m10() -> Array[String]:
 				out.append("%s: sasiad '%s' nie istnieje" % [where, n])
 			elif not nd.neighbors.has(id):
 				out.append("%s: sasiad '%s' nie ma go w neighbors (rury obustronne)" % [where, n])
+		# Z1: wymagania wezla istnieja; Z2: efekty z katalogu.
+		for r in d.requires_all:
+			if not nodes.has(r):
+				out.append("%s: requires_all '%s' nie istnieje" % [where, r])
+		for e in d.effects:
+			var et := str(e.get("type", ""))
+			if not _effect_known(et):
+				out.append("%s: efekt '%s' spoza effects_catalog.json" % [where, et])
 		for m in d.mods():
 			var st := str(m["stat"])
 			if not stat_kinds.has(st):
@@ -1309,7 +1317,8 @@ func _validate_m10() -> Array[String]:
 		while not queue.is_empty():
 			var cur: StringName = queue.pop_front()
 			for n2 in (nodes[cur] as MachineNodeDef).neighbors:
-				if nodes.has(n2) and not seen.has(n2):
+				# Z1: tylko rury wchodzace do n2 (one_way_to).
+				if nodes.has(n2) and not seen.has(n2) and not (nodes[n2] as MachineNodeDef).one_way_to.has(cur):
 					seen[n2] = true
 					queue.append(n2)
 		for id2: StringName in nodes:

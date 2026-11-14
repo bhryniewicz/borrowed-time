@@ -249,6 +249,30 @@ Po co: martwe pliki po Z06.
 Kontrakt: `art/v3/gen_j4f.py`, ewentualnie wpis w `data/assets.json`.
 Blokuje: nie.
 
+### Q-290 · od: kustosz (D240–D246, propozycja `perki/propozycja_2026-11-14_perki_specjalne.md` §6) → do: mechanik · 2026-11-14
+Potrzeba: (1) **Z1–Z15** z propozycji §6 (D240, D241): `MachineNodeDef.requires_all` + `UpgradeTreeSystem.reachable()` (`neighbors.any` AND `requires_all.all`, rury jednokierunkowe bok → środek, tooltip/`node_json`); Z2 węzeł z listą `effects` (`EffectSystem.apply_effect(..., "node:<id>")`); nowe staty/efekty Z3–Z13 (`wave_lead_kind`, `victim_weight_mult_hardened/contrite`, `wave_extra_chance_pct`, `hooks_add`, `free_build_first`, `cycle_double_every_n`, `double_cycle_sand_s`, `trial_death_souls_pct`, `blood_to_sand_s_per_100`, `hire_free_first`, `helper_bonus_mult`, `salvage_scrap`); Z14 pozycje Lady wg D240 (L1 `press` i L3 `temper` odblokowane węzłami NOTABLE; L2 `bloodletting`; L5 `lantern`; **bez** L4 `spare_stool` i L6 `blood_for_years`); Z15 `choir_slots_add` max 2 → 3; wpisy `planned` → `implemented` z testami. (2) **Pomocnicy bez limitu miejsc** (D242): zdjąć limit `helper_slots_start`/max 4, hamulec = rosnąca cena najmu + utrzymanie, ≤ liczba Maszyn; przerobić perk `third_hand` we współpracy z Projektantem. (3) **Lada `+1 SLOT`** (D243): pozycja za Krew, cena rosnąca, do 15 miejsc (ROBOCZE ceny w `balance.json`). (4) **Kajdany 6 etapów** (D244): progi 20/40/55/70/80/90% Progu, po 1 Kajdanach, `unrest_stage` 0–6, 100% = Scena Demona −10 lat; wyższe Kręgi proporcjonalnie 6 etapów (ROBOCZE); mapowanie faz demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245). (5) **Danina:** `tribute.announce_s` 10 → 30 (D246), stan „licznik do następnej Daniny” w snapshot dla UI.
+Po co: seria „feedback 14.11” (test gry autora): perki zbyt generyczne, brak ujść Krwi, limity pomocników i Maszyn.
+Kontrakt: `data/stats.json`, `data/effects_catalog.json`, `data/balance.json`, `docs/mechaniki/API.md`; docs/mechaniki/ aktualizuje Mechanik równolegle; nowa klasa pozycji Lady w `data/counter_items.json`.
+Blokuje: tak (Projektant i Grafik czekają na staty i `requires_all`).
+
+### Q-291 · od: kustosz (D240–D242) → do: projektant-perkow (generator: reżyser) · 2026-11-14
+Potrzeba: dane perków wg D240/D241: (1) przeróbki 19 węzłów drzewka Maszyny (tabela §3 propozycji) **bez** STOŁKA `drive_hs_6` (zastąpić innym efektem; pomocnicy bez limitu, D242); `spring_notable` → PRASA, `drive_notable` → HARTOWANIE (odblokowanie pozycji Lady); (2) 8 przeróbek Blizn (§5; te same miejsca i ceny) + przeróbka `third_hand` (D242); (3) środkowy tor z `requires_all` od pierścienia 2 – `tools/data/gen_upgrade_nodes.py` (Reżyser go posiada, Projektant uruchamia); (4) teksty `NODE_*`, `PERK_*` w `locale/strings.csv`; nowe ikony `icon_*` jako `missing` w `data/assets.json`; status `waiting_for_effect` do czasu wdrożenia efektów (Q-290). Drobna poprawka: stara nazwa `data/machine_tree/` w `perki/00` i `02` – po sprawdzeniu w worktree nie występuje (jest tylko w `perki/README.md` jako „nieaktualna”).
+Po co: audyt – 68/70 węzłów to płaski procent (propozycja §1).
+Kontrakt: `data/upgrade_nodes/`, `data/perks/`, `locale/strings.csv`, `docs/perki/`.
+Blokuje: nie (dane `planned` można wpisać przed kodem).
+
+### Q-292 · od: kustosz (D241, D243, D244, D246) → do: grafik · 2026-11-14
+Potrzeba: UI do serii „feedback 14.11”: (1) Lada – pozycja `+1 SLOT` (ikona `counter_slot`, cena rosnąca, licznik `n / 15`) oraz PRASA / HARTOWANIE / UPUST / LATARNIA wg propozycji §4 (po Q-290); (2) **stały licznik nadchodzącej Daniny** w HUD/dymku (D246, zapowiedź 30 s); (3) drzewko Maszyny – **zablokowany węzeł środkowy** (wymaga obu sąsiadów: lista kwadracików w tooltipie, rury jednokierunkowe z boku do środka); (4) HUD Lat – 6 kresek progów (20/40/55/70/80/90%) i rząd 6 ikon Kajdan; faza demona wg etapu (D245); (5) ikony nowych węzłów i perków (`icon_*` `missing` z Q-291).
+Po co: czytelność nowych mechanik; D56/D235 – opis wyglądu w `docs/grafika/` (system designu wstrzymany).
+Kontrakt: `data/assets.json`, snapshot z `GameAPI` (nazwy z Q-290).
+Blokuje: nie.
+
+### Q-293 · od: kustosz (propozycja Projektanta §7, D240–D246) → do: analityk · 2026-11-14
+Potrzeba: pomiary ryzyk z §7 propozycji: (1) reguła `requires_all` – czy środkowy tor nie jest martwy (`share < 5%`), czas do pierwszego NOTABLE, sweep `keystone_requires`; (2) Kat/Spowiednik za węzeł + pomocnicy **bez limitu** (skok mocy ≤ 1,8×, UNPAID); (3) Zsyp (`wave_lead_kind`, `victim_weight_mult_*`, `wave_extra_chance_pct`) – dominacja stylu < 60%; (4) „nieskończone życie” (`blood_to_sand_s_per_100`, `double_cycle_sand_s`, Upust + Okup) – limit 0:15/min; (5) `trial_death_souls_pct` bez zmiany 50/50 (F9); (6) ujścia Lady: kurs PRASY ≥ 3:1 rosnący, TEMPER + Upust, **`+1 SLOT` (cena i sufit 15 miejsc)**; (7) darmowa Koperta + `free_build_first`; (8) Pakt Stada vs darmowy pomocnik; (9) **Kajdany 6 etapów** (tempo wyboru, wpływ na długość życia) i **Danina z zapowiedzią 30 s** (czy gracz zdąży się przygotować; wpływ na Q-284/Q-285).
+Po co: wszystkie liczby ROBOCZE; Analityk strojenie po wdrożeniu Q-290.
+Kontrakt: `tools/sim/`, `sim/KATALOG.md`; propozycje → `DECYZJE.md` „Propozycje”.
+Blokuje: nie (po Q-290).
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

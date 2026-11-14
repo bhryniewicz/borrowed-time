@@ -69,6 +69,8 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 	var bonus := roundi(float(m.get("loot_bonus_pct", 0.0)) * 100.0)  # Z09 (D218): premia Maszyny (0–1) zamiast grzechu
 	if bonus > 0:
 		tags.add_child(_chip(tr("UI_LOOT_BONUS_FMT").format({"n": bonus}), Pal.BONE_SHADE))
+	if int(m.get("temper", 0)) > 0:  # Hartowanie (Z14 L3): poziom ze snapshotu; tempo – plakietka `×n` na scenie
+		tags.add_child(_chip(tr("UI_TEMPER_LEVEL_FMT").format({"n": int(m["temper"])}), Pal.BONE))
 	col.add_child(tags)
 	col.add_child(_stage(def, m))
 	var name_l := UiBits.label(tr(def.name_key) if def != null else "", &"LabelPlaque")

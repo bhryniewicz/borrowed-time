@@ -90,10 +90,16 @@ func test_recruit_from_choir_costs_sand_and_slot() -> void:
 	assert_eq(Run.survivors.choir.size(), 0, "przestaje dawac Dusze")
 	assert_eq(rec.call(&"of", "choir_left")[0]["reason"], "recruited")
 	assert_eq(Run.helpers.list.size(), 1)
-	# Brak miejsc pomocnikow → helpers_full.
-	Run.effects.add_mod(&"helper_slots_start", &"add", -1, &"sacrifice:hand")
+	# Feedback 14.11.2026: bez limitu miejsc – jedyna Maszyna zajeta → no_free_machine (Kat).
 	var t := _join()
 	var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
+		return x["id"] == &"choir_recruit" and int(x["params"]["member"]) == t.id \
+			and str(x["params"]["class"]) == "executioner")[0]
+	assert_eq(a["why_disabled"], HelperSystem.WHY_NO_FREE_MACHINE)
+	# Dawny limit (helpers.slots_block) → helpers_full.
+	DB.balance.override("helpers.slots_block", true)
+	Run.effects.add_mod(&"helper_slots_start", &"add", -1, &"sacrifice:hand")
+	a = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
 		return x["id"] == &"choir_recruit" and int(x["params"]["member"]) == t.id)[0]
 	assert_eq(a["why_disabled"], HelperSystem.WHY_HELPERS_FULL)
 

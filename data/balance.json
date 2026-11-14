@@ -12,6 +12,8 @@
     "kill_bonus_s": 1,
     "kill_bonus_cap_s_per_min": 15,
     "kill_bonus_window_s": 60,
+    "blood_to_sand_block": 100,
+    "_note_blood_to_sand": "Z10 (decyzja autora 14.11.2026 (feedback)): stat blood_to_sand_s – co blood_to_sand_block zdobytej Krwi +s piasku przez Hourglass.add_kill_sand (wlicza się do limitu zabójstw kill_bonus_cap_s_per_min) · ROBOCZE",
     "kill_capped_events": [
       "victim_died"
     ],
@@ -45,7 +47,9 @@
     "start_machine": "key_chest",
     "series_wait_s": 12,
     "_note_z25": "Z25 (D226, autor 14.11.2026): kolejna Maszyna tego samego tieru × same_tier_growth^n (n = stojące Maszyny tego tieru; piasek, waluta i Złom – Złom zaokr. do 1) · ROBOCZE: liczone stojące (rozbiórka obniża cenę następnej)",
-    "same_tier_growth": 1.3
+    "same_tier_growth": 1.3,
+    "temper_speed_step": 0.08,
+    "_note_temper": "decyzja autora 14.11.2026 (feedback): HARTOWANIE (Lada temper) – tempo Maszyny × (1 + temper_speed_step × poziom), poziomy = długość counter.temper_prices · ROBOCZE"
   },
   "chute": {
     "_note": "M2 · mechaniki/05 §2.1 · O1 (start 2, fala 2, 4 pierścienie) · wave_interval_s 12 (było 15) – zatwierdzone przez autora 2026-11-02 (D66, P-021, D61, Q-056), wartość robocza do M13. D204 (Z07): fale bez kumulacji – nadwyżka bez wolnego pierścienia przepada od razu (licznik −N, zdarzenie wave_lost), pasek fali nie stoi; rynna (gutter_cap, wave_timer_stops_when_full) usunięta · ring_prices = ceny Tłumu/pierścieni 40/80/160/320 Krwi (D28) – tylko UI do M7 (mocowania disabled) · M7: poziomy Tłumu i Sita w data/chute_upgrades.json (Q-080: interwały ×0,8 z bazy 15 s na 12 s – ROBOCZE); ring_prices = alias cen Tłumu dla UI (DB.validate pilnuje zgodności z chute_upgrades.json crowd[].cost). --override=chute_upgrades.<crowd|sieve>.<poziom>.<pole>=… · M10: dragnet_wave_mult 2 – co n-ta fala (stat wave_size_every_nth, DRAGNET 5) ma rozmiar × mnożnik (ROBOCZE, perki/02 §2.3)",
@@ -153,6 +157,9 @@
   "helpers": {
     "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem: counter.hire_cost × counter.hire_growth^n (Lada). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), hire_counter_shared true (wspólny licznik najmu obu klas), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
     "slots_start": 2,
+    "slots_block": false,
+    "require_free_machine": true,
+    "_note_slots": "decyzja autora 14.11.2026 (feedback) (pkt B): pomocnicy bez limitu miejsc – slots_block false (stat helper_slots_start bez znaczenia blokującego; true = dawny limit M6); hamulec: counter.hire_cost × hire_growth^n + utrzymanie; require_free_machine – najem/rekrutacja klasy tylko, gdy wolnych Maszyn jej rodziny jest więcej niż nieprzypisanych pomocników tej klasy (why no_free_machine); Pakt, postać, One Stays i węzeł drzewka nie blokują (pomocnik czeka nieprzypisany) · ROBOCZE",
     "recruit_cost_s": 15,
     "fetch_s": 0,
     "upkeep_every_s": 30,
@@ -259,7 +266,18 @@
     "hire_growth": 1.5,
     "seal_years": 5,
     "break_shackle_years": 12,
-    "last_chance_years": 12
+    "last_chance_years": 12,
+    "_note_feedback": "decyzja autora 14.11.2026 (feedback): +1 SLOT (floor_slot) 120 × 1,5^n Krwi do backroom.key_slot_max_spots łącznie z Kluczem (pkt C); Z14: Upust Krwi (bloodletting) 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Prasa (press) 150 × 1,25^n Krwi → 50 Dusz (po odblokowaniu); Hartowanie (temper) 120/240/480 Krwi za poziom Maszyny (po odblokowaniu) · bez Stołka i Lat za Krew (decyzja autora) · ROBOCZE",
+    "floor_slot_cost": 120,
+    "floor_slot_growth": 1.5,
+    "bloodletting_cost": 200,
+    "bloodletting_growth": 1.8,
+    "bloodletting_limit": 5,
+    "bloodletting_mult": 0.97,
+    "press_cost": 150,
+    "press_growth": 1.25,
+    "press_souls": 50,
+    "temper_prices": [120, 240, 480]
   },
   "crystals": {
     "_note": "M4 · mechaniki/04 §2.3 · M7 (Maszyny v3 §5). Wartości czytają data/crystals/*.tres przez ścieżki (--override działa). ROBOCZE: Granat w Próbie 25% drugiej waluty (Krew i Dusze 2.2), Onyks w Próbie = dwa rzuty, lepszy = przeżycie (1 − (1 − p)², ucięte do trial_survive_cap – F9), Opal w Próbie ×2 do survivor_chance_cap; odbicie Onyksu nie ma progu (może zabić). quartz_penance_capped (Q-142 → P-051 A, D83 04.11: true) – piasek Kwarcu w Pokucie (sand_per_victim_s) liczy się do limitu C3 zabójstw (false = stara zasada, poza limitem – nadpisanie)",
@@ -337,7 +355,8 @@
     "fine_print_conflict_delay_s": 30,
     "fine_print_say_lines": 1,
     "seals3_base": 0.33,
-    "seals3_unrest_pp": 15,
+    "seals3_unrest_pp": 10,
+    "_note_seals3": "decyzja autora 14.11.2026 (feedback) (pkt D): Niepokój 0–6 zamiast 0–4 – seals3_unrest_pp 15 → 10 (ten sam p3 na najwyższym etapie: 0,33 + 0,10 × 6 ≈ 0,93) · ROBOCZE",
     "blessing_max_per_life": 2,
     "clause_mult": 2,
     "free_envelope_choices": [
@@ -558,6 +577,10 @@
     "keystone_rank": 5,
     "notable_ring": 3,
     "cross_every": 2,
+    "join_both_sides": true,
+    "join_lane": 1,
+    "join_rule": "requires_all",
+    "_note_join": "Z1 (decyzja autora 14.11.2026 feedback): węzeł toru środkowego (join_lane 1) na pierścieniach poprzecznych 2, 4, 6 wymaga poprzednika w torze i węzłów tego pierścienia z obu torów bocznych (MachineNodeDef.requires_all), rury poprzeczne jednokierunkowe bok → środek, koniec toru → KEYSTONE (one_way_to); pierścienie 0–1 środka bez zmian. join_both_sides czyta tools/data/gen_upgrade_nodes.py (struktura w .tres); join_rule – UpgradeTreeSystem: requires_all (kierunek + warunki) | any_neighbor (dawna reguła v2 – A/B Analityka przez --override) · ROBOCZE",
     "geometry": {"hub": [480, 350], "h_offset": 110, "h_step": 48, "h_lane": 56, "v_offset": 90, "v_step": 56, "v_lane": 64},
     "gear_size": {"hub": 48, "normal": 24, "notable": 32, "keystone": 48}
   },
@@ -615,7 +638,8 @@
     "every_step_s": 5,
     "every_step_years": 10,
     "every_min_s": 60,
-    "announce_s": 10,
+    "announce_s": 30,
+    "_note_announce": "decyzja autora 14.11.2026 (feedback) (pkt E): zapowiedź 10 → 30 s; snapshot run.tribute stale wystawia next_in_s / cycle_s / progress (licznik w UI cały czas) · ROBOCZE",
     "decide_s": 15,
     "income_s": 30,
     "income_window_s": 60,
@@ -640,7 +664,8 @@
     "comment_check_s": 30,
     "comment_chance": 0.3,
     "comment_lines": 3,
-    "phase_by_stage": [1, 1, 2, 2, 3],
+    "phase_by_stage": [1, 1, 1, 2, 2, 3, 3],
+    "_note_phase": "decyzja autora 14.11.2026 (feedback) (pkt D): Niepokój 0–6 – etapy 0–2 → faza 1, 3–4 → 2, 5–6 → 3 · ROBOCZE",
     "phase_threshold": 3
   },
   "ui": {

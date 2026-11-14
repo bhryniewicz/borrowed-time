@@ -36,7 +36,7 @@ func test_seven_circles() -> void:
 func test_inherit() -> void:
 	var c4 := DB.circle(4)
 	assert_almost_eq(float(c4["scene_pct"]), 0.15, 0.0001)
-	assert_eq(c4["stage_pcts"], [0.2, 0.45, 0.7, 0.85], "z Kregu II")
+	assert_eq(c4["stage_pcts"], [0.15, 0.35, 0.5, 0.65, 0.75, 0.85], "z Kregu II (6 etapow – feedback 14.11)")
 	assert_true(bool(c4["drafting_no_pause"]), "z Kregu III")
 	assert_eq(int(DB.circle(7)["shackle_choices"]), 2, "z Kregu V")
 	assert_almost_eq(float(DB.circle(7)["marked_mult"]), 0.75, 0.0001, "z Kregu VI")
@@ -45,8 +45,8 @@ func test_inherit() -> void:
 func test_circle2_pcts() -> void:
 	var ys := _life(2)
 	assert_eq(ys.threshold, 125.0)
-	assert_almost_eq(ys.stage_years(0), 25.0, 0.0001, "20% z 125")
-	ys.add_years(24.0, &"test")
+	assert_almost_eq(ys.stage_years(0), 18.75, 0.0001, "15% z 125 (feedback 14.11)")
+	ys.add_years(18.0, &"test")
 	assert_eq(ys.overlay(), &"")
 	ys.add_years(1.0, &"test")
 	assert_eq(ys.overlay(), YearsSystem.OVERLAY_PICK)

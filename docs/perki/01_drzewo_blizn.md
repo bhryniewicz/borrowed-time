@@ -32,7 +32,7 @@ Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po pr
 | Poz. | Nazwa EN | Efekt | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Sand Reserve** | Każde życie zaczyna się z +0:30 piasku | 8 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
-| II | **Slow Grains** | Piasek sypie się 5% wolniej | 12 | `mult sand_rate_mult 0.95` | `slow_grains` | `icon_perk_slow_grains` |
+| II | **Blood Hourglass** (D240) | Co 100 zdobytej Krwi dokłada 3 s piasku (limit zabójstw 0:15/min) | 12 | `add blood_to_sand_s 3` | `slow_grains` | `icon_perk_slow_grains` |
 | III ★ | **Borrowed Minute** | Raz na życie: gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00 | 16 | `extra_life_minute_once` 60 (P M3; hak `LifeSystem.before_death`) | `borrowed_minute` | `icon_perk_borrowed_minute` |
 | IV | **Deep Reserve** | +1:00 piasku na start (sumuje się z Sand Reserve: razem 4:30) | 24 | `add start_sand +60` | `deep_reserve` | `icon_perk_deep_reserve` |
 
@@ -45,7 +45,7 @@ Uwagi: Slow Grains **nie** liczy się do limitu Okupu/Cichego Piasku (`sand_slow
 | I | **Fifth Slot** | 5 Gniazd na start zamiast 4 | 10 | `add slots_start +1` | `fifth_slot` | `icon_perk_fifth_slot` |
 | II | **Scrap Stash** | 6 Złomu na start | 14 | `grant_on_life_start scrap 6` | `scrap_stash` | `icon_perk_scrap_stash` |
 | III ★ | **Quartz Seed** | 1 Kwarc na start; tylko do Maszyn, nigdy do schematów | 16 | `grant_on_life_start crystal_quartz 1 [machines_only]` | `quartz_seed` | `icon_perk_quartz_seed` |
-| IV | **Careful Hands** | Rozbiórka zwraca 75% części zamiast 50% | 24 | `set salvage_return_pct 0.75` | `careful_hands` | `icon_perk_careful_hands` |
+| IV | **Salvage Right** (D240) | Rozbiórka zwraca 50% zapłaconej Krwi i Dusz oraz +2 Złomu | 24 | `add salvage_currency_pct 0.5`; `add salvage_scrap 2` | `careful_hands` | `icon_perk_careful_hands` |
 
 Uwagi: Kwarc z tagiem `machines_only` jest widoczny w zakładce `CRYSTALS` z pieczęcią i **nie pojawia się** na Stole kreślarskim jako płatność (S4). Careful Hands nie zwraca waluty ani kryształu (M5).
 
@@ -55,7 +55,7 @@ Zasada S5: perk nie odblokowuje schematu – skraca drogę do **zakupu** (cel �
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Chalk Outline** (zamiennik Kept Sketch – D17b, M3) | Budowa Maszyny kosztuje 10% mniej piasku (nie daje schematu – S5) | 10 | `mult build_sand_mult 0.9` | `chalk_outline` | `icon_perk_chalk_outline` |
+| I | **Chalk Rite** (D240) | Pierwsza budowa Maszyny w życiu bez piasku | 10 | `add free_build_first 1` | `chalk_outline` | `icon_perk_chalk_outline` |
 | II | **Torn Corner** | Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna z postępem 10/30 (D5b – cel tier II = 30; proporcja 1/3 zachowana, ROBOCZE); wymaga `chalk_outline` | 14 | `add schematic_goal_tier2_progress_add +10` (rodzina z `Meta.last_life_top_family`) | `torn_corner` | `icon_perk_torn_corner` |
 | III ★ | **Remembered Drawing** | Cel tier II wybranej rodziny jest spełniony na start; zapłacić trzeba samemu | 16 | `set schematic_goal_tier2_met_family <family>` | `remembered_drawing` | `icon_perk_remembered_drawing` |
 | IV | **Cheaper Ink** | −15% Krwi i Dusz przy zakupie schematów | 22 | `mult schematic_cost_currency_mult 0.85` | `cheaper_ink` | `icon_perk_cheaper_ink` |
@@ -67,9 +67,9 @@ Uwagi: Kept Sketch usunięty (D17 – łamał S5); gałąź Kreślarz ma 3 perki
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Longer Queue** (PL: Dłuższy Zsyp) | +1 pierścień w ścianie (5 na start) – D17 | 8 | `add rings_start +1` | `longer_queue` | `icon_perk_longer_queue` |
-| II | **Ripe Sinners** (zamiennik Sin Revealed – D17b, M3) | Każdy Potępiony jest wart 15% więcej Krwi i Dusz (P-027: ×1,1 zjadało zaokrąglenie do 5) | 14 | `mult valuation_mult 1.15` | `ripe_sinners` | `icon_perk_ripe_sinners` |
+| II | **Red Crowd** (D240) | Pierwszy skazaniec każdej fali jest Zatwardziały (Krew-only) | 14 | `add wave_lead_hardened 1` | `ripe_sinners` | `icon_perk_ripe_sinners` |
 | III ★ | **Richer Damned** | Ofiary w masce i w worku dają +20% łupu | 16 | `mult valuation_mult_masked 1.2` | `richer_damned` | `icon_perk_richer_damned` |
-| IV | **Open Door** | Fale spadają 15% szybciej (co 10,2 s zamiast 12 s; baza 12 s – D66) – D17 | 24 | `mult wave_interval_mult 0.85` | `open_door` | `icon_perk_open_door` |
+| IV | **Pale Crowd** (D240) | Fale 15% szybsze i Skruszeni (Dusze-only) 2× częściej | 24 | `mult wave_interval_mult 0.85`; `mult victim_weight_mult_contrite 2` | `open_door` | `icon_perk_open_door` |
 
 Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień = poziom Tłumu, cena następnego poziomu 40/80/160/320, liczy od liczby **dokupionych** – D28); od 14.11 pierścienie kuje się **tylko w Ladzie Demona** (D207/D220, napis `RING n` na ścianie znika) – Longer Queue to pierścień startowy, nie zakup, więc zostaje bez zmian. Sin Revealed usunięty (D17), zamiennik Ripe Sinners (D17b); od 14.11 grzechy usunięte z gry całkowicie (D206/D218) – żaden perk ich nie używał, nazwa Ripe Sinners („grzesznicy” = Potępieni) zostaje. Richer Damned: warianty `plain / mask / sack` (O7) muszą być w danych ofiary (`Damned.variant`), nie tylko w grafice; rozkład 40/30/30 `# ROBOCZE`. Open Door mnoży się z Tłumem/Sitem (O2).
 
@@ -77,10 +77,10 @@ Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Quick Recruit** (PL: Szybka Rekrutacja; d. Quick Conversion – decyzja autora 2026-11-02) | Rekrutacja Ocalonego kosztuje 20% mniej piasku (0:12 zamiast 0:15) | 10 | `mult recruit_cost_mult 0.8` | `quick_recruit` | `icon_perk_quick_recruit` |
-| II | **Steady Hand** | Maszyna obsługiwana przez Kata albo Spowiednika pracuje 10% szybciej (D224, 14.11; było: przyprowadzenie ofiary 2 s → 1,8 s, martwe przy `fetch_s` 0) `# ROBOCZE` | 14 | `mult helper_machine_speed_mult 1.1` | `steady_hand` | `icon_perk_steady_hand` |
+| I | **First Hire Free** (D240) | Pierwszy najem pomocnika w życiu za 0 | 10 | `add hire_free_first 1` | `quick_recruit` | `icon_perk_quick_recruit` |
+| II | **Heavy Hand** (D240) | Premie klasowe pomocników +60% | 14 | `mult helper_bonus_mult 1.6` | `steady_hand` | `icon_perk_steady_hand` |
 | III ★ | **One Stays** | Jeden wybrany pomocnik przechodzi z tobą do następnego życia | 16 | `flag helper_carryover` → `Meta.carried_helper {class}` | `one_stays` | `icon_perk_one_stays` |
-| IV | **Third Hand** | +1 miejsce pomocnika (2 → 3) | 26 | `add helper_slots_start +1` | `third_hand` | `icon_perk_third_hand` |
+| IV | **Third Hand** (D242) | Każde życie zaczyna się ze Spowiednikiem przy pracy | 26 | `start_with_helper confessor` | `third_hand` | `icon_perk_third_hand` |
 
 Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3: 1 − 0.2 − 0.2 = 0.6 → 0:09) i z Kapłanem w Chórze (0). One Stays: wybór na `ScreenLifeSummary` (lista pomocników z życia, przycisk `KEEP`); przeniesiony pomocnik stoi na starcie przy Maszynie startowej, nie zajmuje Ocalonego; nie można przenieść Szczególnego (P5). Najem na Ladzie (`hire_cost_mult`) perk **nie** obniża.
 
@@ -88,7 +88,7 @@ Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3:
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Cheap Envelopes** | Koperty za Krew (Szara, Czerwona) kosztują 10% mniej Krwi | 8 | `mult envelope_price_blood_mult 0.9` | `cheap_envelopes` | `icon_perk_cheap_envelopes` |
+| I | **Red First** (D240) | Pierwsza Koperta w życiu za darmo (zawartość ukryta) | 8 | `free_envelope 1` | `cheap_envelopes` | `icon_perk_cheap_envelopes` |
 | II | **Deeper Pockets** (zastępuje Loaded Help – D18) | +1 slot Ręki (2 → 3) | 14 | `add hand_slots +1` | `deeper_pockets` | `icon_perk_deeper_pockets` |
 | III ★ | **Free Reroll** | 1 darmowe przelosowanie Koperty na życie (przycisk `REROLL` na stole) | 16 | `add envelope_reroll_uses +1` | `free_reroll` | `icon_perk_free_reroll` |
 | IV | **Wax Seal** | Pierwsza Czarna Koperta w życiu nie może przekląć | 24 | `flag black_first_safe` | `wax_seal` | `icon_perk_wax_seal` |

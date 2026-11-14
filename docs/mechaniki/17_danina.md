@@ -9,7 +9,7 @@
 
 ## 1. Idea w jednym akapicie
 
-Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej („TRIBUTE IN 0:10”), potem żąda **Krwi albo Dusz** – kwoty, która odpowiada ok. 30 s twojego bieżącego dochodu. Masz 15 s, gra nie stoi. Zapłacisz – dostajesz **+2 lata** (od D227 to główne źródło Lat, bo czas już ich nie daje) i demon jest zadowolony. Nie zapłacisz – zabiera **piasek** (0:20, a za drugim razem z rzędu 0:40) i jest zły. Im więcej lat, tym częściej przychodzi (−5 s co 10 lat, nie częściej niż co 60 s). Decyzja gracza: **czym zapłacić (Krew = teraz, Dusze = później – F8) i czy w ogóle płacić**, bo kwota ucieka z budżetu na Maszyny i Ladę, a brak zapłaty kosztuje czas.
+Co półtorej minuty demon przychodzi po swoje: zapowiada się 30 s wcześniej („TRIBUTE IN 0:30”; feedback autora 14.11.2026 – było 10 s), a licznik do następnej Daniny jest widoczny cały czas, potem żąda **Krwi albo Dusz** – kwoty, która odpowiada ok. 30 s twojego bieżącego dochodu. Masz 15 s, gra nie stoi. Zapłacisz – dostajesz **+2 lata** (od D227 to główne źródło Lat, bo czas już ich nie daje) i demon jest zadowolony. Nie zapłacisz – zabiera **piasek** (0:20, a za drugim razem z rzędu 0:40) i jest zły. Im więcej lat, tym częściej przychodzi (−5 s co 10 lat, nie częściej niż co 60 s). Decyzja gracza: **czym zapłacić (Krew = teraz, Dusze = później – F8) i czy w ogóle płacić**, bo kwota ucieka z budżetu na Maszyny i Ladę, a brak zapłaty kosztuje czas.
 
 ## 2. Zasady szczegółowe
 
@@ -20,7 +20,7 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej (
 | Rytm | `every_s` | 90 s | `tribute.every_s` | D225 |
 | Przyspieszenie | `every_step_s` / `every_step_years` | −5 s co 10 lat (`Run.years_peak`) | `tribute.*` | D225 |
 | Najczęściej | `every_min_s` | 60 s | `tribute.every_min_s` | D225 |
-| Zapowiedź | `announce_s` | 10 s przed żądaniem | `tribute.announce_s` | D225 |
+| Zapowiedź | `announce_s` | 30 s przed żądaniem (było 10 s – decyzja autora 14.11.2026 (feedback), ROBOCZE) | `tribute.announce_s` | D225 |
 | Okno decyzji | `decide_s` | 15 s, gra nie stoi | `tribute.decide_s` | D225 |
 | Kwota | `income_s` × dochód/s | 30 s dochodu | `tribute.income_s` | D225 |
 | Okno dochodu | `income_window_s` | 60 s (na starcie: czas, który minął) | `tribute.income_window_s` | D225 |
@@ -38,7 +38,7 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej (
 2. **Kolejność ticku:** `… → envelopes → schematics → tribute → demon → tutorial → life`.
 3. **Rytm:** po starcie życia i po każdym rozstrzygnięciu `left_ticks = s_to_ticks(interval_s())`, `interval_s = max(every_min_s, every_s − every_step_s × floor(years_peak / every_step_years))`.
 4. **Stany:** `idle` → (`left ≤ announce_s`) `announced` → (`left ≤ 0`) `demanded` → spłata albo czas minął → `idle`.
-5. **Zapowiedź:** `tribute_announced {n, in_s, interval_s, years}`; dymek `DemonSystem.say(KIND_TRIBUTE, DEMON_TRIBUTE_SOON, in_s, {s})`.
+5. **Zapowiedź:** `tribute_announced {n, in_s, interval_s, years}`; dymek `DemonSystem.say(KIND_TRIBUTE, DEMON_TRIBUTE_SOON, type_s + ui.demon_hold_s, {s})` – zwykły czas kwestii (feedback 14.11.2026); odliczanie do żądania pokazuje plakietka Daniny w UI (`run.tribute.next_s`).
 6. **Żądanie:** kwota z `quote()` – dochód/s = (Σ Krew + Σ Dusze / `souls_ratio`) z kubełków 1 s z ostatnich `income_window_s` (okno = min(60, czas na zegarze Daniny), liczą się tylko przychody `currency_changed.delta > 0`), Krew = max(`min_blood`, zaokr. do 5(dochód/s × `income_s`)), Dusze = max(`min_souls`, zaokr. do 5(`souls_ratio` × Krew)). Bez wzrostu za kolejną (D225). `tribute_demanded {n, blood, souls, deadline_s, income_per_s, miss_streak, can_blood, can_souls}`; dymek `DEMON_TRIBUTE_DEMAND {blood, souls}` z `ttl` = okno.
 7. **Spłata:** akcja `pay_tribute {currency}` (tylko w stanie `demanded`) → `Run.spend`, `YearsSystem.add_years(paid_years, tribute)` (`years_changed {source: tribute}`), seria braków = 0, `mood += mood_paid`, `tribute_paid {n, currency, amount, years, mood_delta, mood, left_s, paid}`; dymek zdjęty, kwestia `DEMON_TRIBUTE_PAID` (rodzaj `event`, `cause: tribute`).
 8. **Brak spłaty:** po `decide_s` → seria +1, `Hourglass.remove_sand(miss_sand_s[min(seria, n) − 1], tribute, floor miss_floor_s)`, `mood += mood_missed`, `tribute_missed {n, blood, souls, sand_lost, sand_requested_s, streak, mood_delta, mood, missed}`; kwestia `DEMON_TRIBUTE_MISSED`.
@@ -66,7 +66,8 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 10 s wcześniej (
 
 ## 4. Na ekranie
 
-- Dymek demona na środku dołu (D212): zapowiedź `TRIBUTE IN 0:10` (`DEMON_TRIBUTE_SOON`), potem żądanie z dwoma przyciskami `PAY · N` (Krew) i `PAY · N` (Dusze) i paskiem odliczania 15 s (`alarm`).
+- Licznik stały (feedback 14.11.2026): `run.tribute.next_in_s` (do następnego żądania; 0 w trakcie), `cycle_s`, `progress` (0–1), `announce_s`, `announced`, `demanded` – UI pokazuje odliczanie przez cały cykl (Grafik).
+- Dymek demona na środku dołu (D212): zapowiedź `TRIBUTE IN 0:30` (`DEMON_TRIBUTE_SOON`), potem żądanie z dwoma przyciskami `PAY · N` (Krew) i `PAY · N` (Dusze) i paskiem odliczania 15 s (`alarm`).
 - Przyciski zapłaty dostępne **nad każdym panelem, który nie pauzuje** (D228) – czytają `run.tribute`, wołają `GameAPI.decide({id: pay_tribute, params: {currency}})`.
 - Szczegóły odczytów: `API.md` §4.12.
 
@@ -112,7 +113,7 @@ Brak osobnej flagi (ROBOCZE) – zapowiedź Daniny sama tłumaczy. Kandydat: `FI
 
 ## 10. Testy
 
-- [x] rytm 90 s, zapowiedź 10 s przed (stan `announced`, dymek `tribute`), żądanie z oknem 15 s (`test_tribute_system.gd`)
+- [x] rytm 90 s, zapowiedź 30 s przed (feedback 14.11; było 10 s) (stan `announced`, dymek `tribute`), żądanie z oknem 15 s (`test_tribute_system.gd`)
 - [x] interwał −5 s co 10 lat, min 60 s
 - [x] kwota: minima 25/15; (120 Krwi + 60 Dusz) / 60 s × 30 s; Dusze = 0,6 × Krew; tylko przychody
 - [x] `pay_tribute blood` → koszt, +2 lata (`source: tribute`), `mood_delta` +1, stan `idle`, brak akcji po zapłacie

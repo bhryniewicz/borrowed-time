@@ -77,19 +77,19 @@ func test_rule_args_match_data() -> void:
 
 func test_known_values() -> void:
 	assert_eq(DB.circle_rule_args(1)["stage_shift_pp"], 0)
-	assert_eq(DB.circle_rule_args(2)["stage_shift_pp"], 5, "25% -> 20% = 5 pp wczesniej")
+	assert_eq(DB.circle_rule_args(2)["stage_shift_pp"], 5, "20% -> 15% = 5 pp wczesniej (6 etapow – feedback 14.11)")
 	assert_eq(DB.circle_rule_args(4)["scene_pct"], 15)
 	assert_eq(DB.circle_rule_args(5)["shackle_choices"], 2)
 	assert_eq(DB.circle_rule_args(6)["marked_cut_pct"], 25)
 	assert_eq(DB.circle_rule_args(6)["years_price_pct"], 25)
 	assert_eq(DB.circle_rule_args(7)["final_shackles"], 2)
-	assert_eq(DB.circle_rule_args(2)["stage_pcts_list"], [20, 45, 70, 85])
+	assert_eq(DB.circle_rule_args(2)["stage_pcts_list"], [15, 35, 50, 65, 75, 85])
 
 
 ## E7: zasada Kregu II pokazywala tablice „at [20, 45, 70, 85]%” – stage_pcts to gotowy tekst.
 func test_stage_pcts_text() -> void:
-	assert_eq(DB.circle_rule_args(1)["stage_pcts"], "25 / 50 / 75 / 90")
-	assert_eq(DB.circle_rule_args(2)["stage_pcts"], "20 / 45 / 70 / 85")
+	assert_eq(DB.circle_rule_args(1)["stage_pcts"], "20 / 40 / 55 / 70 / 80 / 90")
+	assert_eq(DB.circle_rule_args(2)["stage_pcts"], "15 / 35 / 50 / 65 / 75 / 85")
 	assert_typeof(DB.circle_rule_args(2)["stage_pcts"], TYPE_STRING)
 	for n in range(1, DB.circle_count() + 1):
 		var text: String = tr(str(DB.circle(n).get("rule_key", ""))).format(DB.circle_rule_args(n))

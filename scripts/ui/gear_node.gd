@@ -32,6 +32,8 @@ var px_scale := 3
 var hold := false
 ## Kierunek obrotu (naprzemiennie wg pierścienia – sąsiednie zębatki kręcą się w przeciwne strony).
 var reverse := false
+## D241: wymagania węzła [{id, installed, name}] (puste – zwykła podpowiedź tekstowa); ustawia ekran drzewka.
+var requirements: Array = []
 
 var _gear: TextureRect
 var _anim: UiAnim
@@ -210,3 +212,13 @@ func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT \
 			and not (e as InputEventMouseButton).pressed:
 		picked.emit(str(node.get("id", "")))
+
+
+## D241: podpowiedź z kwadracikami wymagań (nazwa · wartość, potem `REQUIRES · n / m` i lista).
+func _make_custom_tooltip(for_text: String) -> Object:
+	if requirements.is_empty():
+		return null
+	var v := UiBits.vbox(8)
+	v.add_child(UiBits.label(for_text, &"LabelLabel", Pal.BONE))
+	v.add_child(UpgradeTreeScreen.req_list(requirements))
+	return v

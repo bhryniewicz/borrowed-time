@@ -183,6 +183,7 @@ Id kart: `card.<snake_case_en>` wg `mechaniki/10_koperty_i_karty.md` (np. `card.
 | Ostatnia Szansa | LAST CHANCE | `last_chance_uses` (1, perk 2), `use_last_chance`, stan `ARMED` | 12 lat; uzbrojenie, działa przy 0:00 (D122) |
 | Danina (pozycja Lady) | TRIBUTE | `counter.tribute` | +2 lata za Krew, `not_yet`. **USUNIĘTA (D223, 14.11.2026): jedna mechanika – patrz §25; `counter.tribute` i `counter_tribute` do usunięcia z danych i kodu** |
 | Krwawa Godzina | BLOODY HOUR | `bloody_hour` (D130; nie `blood_hour`) | +1 rok |
+| Etapy Niepokoju (6) | Unrest stages | `unrest_stage` (int **0–6**, D244; było 0–4, D130) | progi 20/40/55/70/80/90% Progu, po 1 Kajdanach; fazy demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245) |
 
 ## 7. Perki, drzewka, postacie
 
@@ -659,3 +660,8 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Tabliczka (przycisk) | IRON PLAQUE BUTTON | ROBOCZE: komponent `PlaqueButton` (nie mylić z `Plaque` / `PlaqueJ4` – tablica nad polem) | Z15; stany zwykły / najechany / wciśnięty / nieaktywny |
 | `NEW LIFE`, `CONTINUE`, `SCAR TREE` (D233: przycisk wejścia na Drzewo Blizn z menu; tekst wyśrodkowany w tabliczce – D234) | NEW LIFE, CONTINUE, SCAR TREE | akcje menu: `begin_life` / `continue` (bez zmian), napisy `MENU_NEW_LIFE`, `MENU_CONTINUE` (ROBOCZE) | D211; stan zapisu w drugiej linii: `LIFE n · <postać> · m:ss · n YEARS` |
 | Zegar (suwak) | CLOCK | ROBOCZE: `Settings.volume_clock` | Z18; tykanie tylko w ostatnich 30 s piasku |
+| Pozycja Lady `+1 SLOT` | +1 SLOT | ROBOCZE: `counter.slot` / `counter_slot` (ikona) | D243; miejsce na Maszynę za Krew, cena rosnąca, do 15 miejsc |
+| Pomocnicy bez limitu | – | ROBOCZE: `helper_slots_start` przestaje być limitem | D242; hamulec: cena najmu + utrzymanie |
+| Środkowy tor drzewka (wymaga obu bocznych) | – | ROBOCZE: `MachineNodeDef.requires_all` | D241; rury jednokierunkowe bok → środek |
+| Perki specjalne (propozycja 14.11) | APPRENTICE / UCZEŃ, SMALL BELL / DZWONEK, RUNAWAY WHEEL / ZERWANE KOŁO, STOLEN HOUR / UKRADZIONA GODZINA, NEW SEAT / NOWE STANOWISKO, FIRST CAST / PIERWSZY ODLEW, BLOOD TITHE WAVE / KRWAWA DZIESIĘCINA, LEAKING VEIN / SĄCZĄCA SIĘ ŻYŁA, DEAD WEIGHT / MARTWY CIĘŻAR, WIDE LAMP / SZEROKA LAMPA, RED LAMP / CZERWONA LAMPA, PALE LAMP / BLADA LAMPA, HANGMAN'S CLOCK / ZEGAR WISIELCA, SPARE HOOK / DODATKOWY HAK, EXTRA PEW / DODATKOWA ŁAWA, HOOK RACK / WIESZAK; NOTABLE: BLOOD PRESS / PRASA KRWI (`spring_notable`), TEMPERING ANVIL / KOWADŁO (`drive_notable`) | węzły `data/upgrade_nodes/` (id bez zmian, treść nowa); **EXTRA STOOL / STOŁEK wypada (D240)**; Blizny: BLOOD HOURGLASS, RED CROWD, FIRST HIRE FREE, HEAVY HAND, CHALK RITE, RED FIRST, SALVAGE RIGHT | teksty `NODE_*` / `PERK_*` – Projektant; pełna tabela: `perki/propozycja_2026-11-14_perki_specjalne.md` |
+| Pozycje Lady z propozycji | BLOOD PRESS (`press`), BLOODLETTING / UPUST (`bloodletting`), TEMPER / HARTOWANIE (`temper`), SOUL LANTERN / LATARNIA (`lantern`) | ROBOCZE: `data/counter_items.json`; `press` i `temper` odblokowane węzłami NOTABLE | D240; **`spare_stool` i `blood_for_years` odrzucone** |

@@ -14,6 +14,11 @@
 # E5 (D190, wzorzec v3 `full/upgradetree`, `machine-detail/tree`): pod rurami nowe tło pola
 # `upgrade_tree_field_bg` (ilustracja v3 1364×928, kafelkowana i przesuwana razem z rysunkiem), bez prostokąta
 # `void`; siatka `wall-seam` przygaszona (GRID_A); w górnym pasku awatar demona fazy `run.demon_phase` w ramce `scab`.
+# D241 (feedback 14.11, Q-292): węzły z `requires_all` (tor środkowy na pierścieniach 2/4/6) – zablokowane dostają pod
+# plakietką rząd kwadracików wymagań (wypełniony `blood` = zamontowany, pusty = brak), podpowiedź i karta węzła listę
+# `REQUIRES · n / m` z kwadracikami (wzór Drzewa Blizn); rury jednokierunkowe (`one_way_to`, bok → środek, koniec toru
+# → KEYSTONE) mają strzałkę kierunku `bone` z obrysem `void` na środku najdłuższego odcinka. Wymagania: `requirements`
+# z `preview` akcji `buy_upgrade`, bez akcji – `requires_all` definicji + stany węzłów ze snapshotu (tylko odczyt).
 class_name UpgradeTreeScreen
 extends Control
 
@@ -76,6 +81,7 @@ class PipeLayer:
 	var segs: Array = []
 	var flanges: Array = []  # [punkt, poziomo?, st]
 	var joints: Array = []  # [punkt, st]
+	var arrows: Array = []  # D241: [punkt, kierunek (oś), st] – rura jednokierunkowa
 	var z := 3
 
 	func _draw() -> void:
@@ -102,6 +108,20 @@ class PipeLayer:
 			draw_rect(Rect2((p2 - Vector2(3, 3)) * s, Vector2(7, 7) * s), Pal.VOID)
 			draw_rect(Rect2((p2 - Vector2(2, 2)) * s, Vector2(5, 5) * s), _wall(str(j[1])))
 			draw_rect(Rect2(p2 * s, Vector2(1, 1) * s), Pal.FLESH_DARK)  # nit – blik żelaza
+		for ar: Array in arrows:  # D241: grot schodkami – obrys `void`, wnętrze `bone`
+			_chevron(ar[0], ar[1], s, 4, Pal.VOID)
+			_chevron(ar[0], ar[1], s, 3, Pal.BONE)
+
+	## Grot w kierunku `d` (oś): kolumny 1 px wzdłuż `d`, połowa wysokości maleje o 1 – czubek w `c + d × (half − 1)`.
+	func _chevron(c: Vector2, d: Vector2, s: float, half: int, col: Color) -> void:
+		var pr := Vector2(-d.y, d.x)
+		for k in half + 1:
+			var at := c + d * (k - 1)
+			var h := half - k
+			var a := at - pr * h
+			var b := at + pr * h
+			var r := Rect2(Vector2(minf(a.x, b.x), minf(a.y, b.y)), (b - a).abs() + Vector2.ONE)
+			draw_rect(Rect2(r.position * s, r.size * s), col)
 
 	## E5b (v3): połączenie zamontowanych węzłów – „lina” w kolorze kości (ściany `bone-shade`, wnętrze – piasek
 	## w kolorach kości); pozostałe – ciemna rura żelazna `panel` bez kreskowania.
@@ -363,6 +383,9 @@ func _build_world() -> void:
 		g.picked.connect(_on_picked)
 		g.tooltip_text = "%s · %s" % [CogBits.name_of(n), CogBits.node_value(n, false)] if id != "hub" \
 			else CogBits.name_of(n)
+		var reqs := _requirements(id) if id != "hub" and str(n["state"]) != "installed" else []
+		if not reqs.is_empty():  # D241: wymagania w podpowiedzi (kwadraciki – GearNode._make_custom_tooltip)
+			g.requirements = reqs
 		_nodes.add_child(g)
 		_gears[id] = g
 		if id != "hub":
@@ -384,8 +407,16 @@ func _node_labels(n: Dictionary, canvas: float) -> Control:
 	if CogBits.kind_of(n) == "keystone" and zoom == 3:  # NOTABLE w środku toru – nazwa tylko w karcie (sąsiedzi)
 		val = "%s %s" % [CogBits.name_of(n), val]
 	var vp := CogBits.plaque(val, Pal.FLESH if st == "locked" else Pal.BONE)
-	vp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(vp)
+	var head := UiBits.hbox(6)
+	head.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	head.add_child(vp)
+	col.add_child(head)
+	if st == "locked":  # D241: węzeł środkowy – kwadraciki wymagań obok wartości (wyraźnie zablokowany)
+		var reqs := _requirements(str(n["id"]))
+		if not reqs.is_empty() and not req_met(reqs):
+			var marks := req_marks(reqs, 12 if zoom == 3 else 8)
+			marks.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			head.add_child(marks)
 	if zoom == 3 and st in ["available", "poor"]:
 		var pp := CogBits.plaque(CogBits.price_text(float(n["price"])), Pal.ALARM if st == "poor" else Pal.BONE,
 			&"ui_hourglass_small")
@@ -400,6 +431,7 @@ func _build_pipes() -> void:
 	var segs: Array = []
 	var flanges: Array = []
 	var joints: Array = []
+	var arrows: Array = []
 	for c: Node in _sand.get_children():
 		c.queue_free()
 	_sand_rects.clear()
@@ -433,6 +465,16 @@ func _build_pipes() -> void:
 					_add_sand(pts[i], pts[i + 1], to, i, pts.size() - 1)
 			if pts.size() == 3:
 				joints.append([pts[1], st])
+			var one_way := _one_way(a_id, b_id)
+			if one_way != "":  # D241: strzałka od węzła źródłowego (`one_way_to`) do sąsiada
+				var best := 0
+				for i in pts.size() - 1:
+					if (pts[i + 1] - pts[i]).length() > (pts[best + 1] - pts[best]).length():
+						best = i
+				var dv: Vector2 = ((pts[best + 1] as Vector2) - (pts[best] as Vector2)).normalized()
+				if one_way != from:
+					dv = -dv
+				arrows.append([(((pts[best] as Vector2) + (pts[best + 1] as Vector2)) * 0.5).round(), dv.round(), st])
 			for end: Array in [[from, pts[0], pts[1]], [to, pts[pts.size() - 1], pts[pts.size() - 2]]]:
 				var nid: String = end[0]
 				var c := float(CogBits.canvas_of(_defs[nid]))
@@ -443,8 +485,97 @@ func _build_pipes() -> void:
 	_pipes.segs = segs
 	_pipes.flanges = flanges
 	_pipes.joints = joints
+	_pipes.arrows = arrows
 	_pipes.queue_redraw()
 	_update_fill()
+
+
+## D241: węzeł źródłowy rury jednokierunkowej między a i b (ten, którego `one_way_to` zawiera sąsiada) albo "".
+func _one_way(a_id: String, b_id: String) -> String:
+	if ((_defs[a_id] as Dictionary).get("one_way_to", []) as Array).has(b_id):
+		return a_id
+	if ((_defs[b_id] as Dictionary).get("one_way_to", []) as Array).has(a_id):
+		return b_id
+	return ""
+
+
+## D241: wymagania węzła [{id, installed, name}] – z `preview.requirements` akcji, inaczej `requires_all` definicji
+## i stany węzłów ze snapshotu (odczyt – reguła dostępności jest w UpgradeTreeSystem).
+func _requirements(id: String, from_action := false) -> Array:
+	var act := _action(id) if from_action else {}
+	var src: Array = ((act.get("preview", {}) as Dictionary).get("requirements", []) as Array).duplicate() \
+		if not act.is_empty() else []
+	if src.is_empty():
+		for r: Variant in (_defs.get(id, {}) as Dictionary).get("requires_all", []):
+			src.append({"id": str(r), "installed": _states.get(str(r), "") == "installed"})
+	var out: Array = []
+	for r: Dictionary in src:
+		var rid := str(r.get("id", ""))
+		var rn := _node(rid) if _defs.has(rid) else {}
+		out.append({"id": rid, "installed": bool(r.get("installed", false)),
+			"name": "%s %s" % [CogBits.name_of(rn), CogBits.node_value(rn, false)] if not rn.is_empty() else rid})
+	return out
+
+
+static func req_met(reqs: Array) -> bool:
+	return reqs.all(func(r: Dictionary) -> bool: return bool(r.get("installed", false)))
+
+
+## Rząd kwadracików wymagań (D241; wzór Drzewa Blizn): `ink`, zamontowany – `blood` z blikiem `bone-shade`,
+## brakujący – `void-2` z obwódką `flesh-dark`. `px` – bok kwadratu (px ekranu).
+static func req_marks(reqs: Array, px := 12) -> HBoxContainer:
+	var row := UiBits.hbox(4)
+	for r: Dictionary in reqs:
+		row.add_child(req_mark(bool(r.get("installed", false)), px))
+	return row
+
+
+## Lista wymagań: `REQUIRES · n / m` (`flesh`) + wiersz na wymaganie (kwadracik 20 px, nazwa `bone` / `flesh`).
+static func req_list(reqs: Array) -> VBoxContainer:
+	var have := 0
+	for r: Dictionary in reqs:
+		if bool(r.get("installed", false)):
+			have += 1
+	var v := UiBits.vbox(6)
+	var h := UiBits.label(TranslationServer.translate("UI_TIP_REQ_FMT").format({"have": have, "n": reqs.size()}),
+		&"LabelLabel", Pal.FLESH)
+	h.uppercase = true
+	v.add_child(h)
+	for r: Dictionary in reqs:
+		var on := bool(r.get("installed", false))
+		var row := UiBits.hbox(10)
+		row.alignment = BoxContainer.ALIGNMENT_BEGIN
+		row.add_child(req_mark(on, 20))
+		var l := UiBits.label(str(r.get("name", r.get("id", ""))), &"LabelLabel", Pal.BONE if on else Pal.FLESH)
+		l.uppercase = true
+		row.add_child(l)
+		v.add_child(row)
+	return v
+
+
+static func req_mark(on: bool, px := 12) -> Control:
+	var box := ColorRect.new()
+	box.color = Pal.INK
+	box.custom_minimum_size = Vector2(px, px)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var b := 2
+	var ring := ColorRect.new()
+	ring.color = Pal.BLOOD if on else Pal.FLESH_DARK
+	ring.position = Vector2(b, b)
+	ring.size = Vector2(px - 2 * b, px - 2 * b)
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(ring)
+	var inner := ColorRect.new()
+	inner.color = Pal.BONE_SHADE if on else Pal.VOID_2
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if on:  # blik w lewym górnym rogu
+		inner.position = Vector2(b, b)
+		inner.size = Vector2(b, b)
+	else:
+		inner.position = Vector2(2 * b, 2 * b)
+		inner.size = Vector2(maxf(1, px - 4 * b), maxf(1, px - 4 * b))
+	box.add_child(inner)
+	return box
 
 
 ## Trasa rury tylko poziomo/pionowo: prosto albo z jednym zagięciem – najpierw wzdłuż osi gałęzi od węzła bliżej
@@ -778,7 +909,10 @@ func _build_panel() -> void:
 	_card = NodeCard.new()
 	_card.install_requested.connect(_install)
 	_side.add_child(_card)
-	_card.show_node(_card_node(selected), _action(selected), Hourglass.sand_s())
+	var cn := _card_node(selected)
+	if selected != "hub":
+		cn["requirements"] = _requirements(selected, true)  # D241: z nazwami do listy w karcie
+	_card.show_node(cn, _action(selected), Hourglass.sand_s())
 	_side.add_child(_totals_box())
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL

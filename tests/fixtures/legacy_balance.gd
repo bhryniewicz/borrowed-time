@@ -13,3 +13,11 @@ static func apply(time_years: bool = true) -> void:
 	DB.balance.override("chute.years_wave_max", 0)
 	if time_years:
 		DB.balance.override("years.time_rates", OLD_TIME_RATES)
+
+
+## Feedback 14.11.2026: Krag I mial 4 etapy Niepokoju 25/50/75/90% (Kajdany 1/1/2/2), faza demona [1, 1, 2, 2, 3],
+## Drobny Druk +15 pp na etap. Testy Pieczeci przy 2 Kajdanach i starej kolejnosci etapow – w pamieci.
+static func four_stages() -> void:
+	DB.balance.override("circles.1", {"stage_pcts": [0.25, 0.5, 0.75, 0.9], "stage_counts": [1, 1, 2, 2]})
+	DB.balance.override("demon.phase_by_stage", [1, 1, 2, 2, 3])
+	DB.balance.override("envelopes.seals3_unrest_pp", 15)

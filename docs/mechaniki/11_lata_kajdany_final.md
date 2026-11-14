@@ -63,19 +63,25 @@ Krąg VI: ceny w latach +25%. Wydane lata znikają z `years`, **nie** z `years_p
 
 ### 2.4 Niepokój Demona – progi (L4)
 
-| Etap | EN | Od (% Progu, Krąg I) | Kajdany | Krąg II |
-| --- | --- | --- | --- | --- |
-| Spokój | CALM | 0% | – | – |
-| Czujność | WATCHFUL | 25% (25 lat) | 1 | 20% |
-| Niepokój | UNEASY | 50% | 1 | 45% |
-| Gniew | WRATHFUL | 75% | 2 | 70% |
-| Furia | FURIOUS | 90% | 2 | 85% |
-| Scena Demona | – | 100% (pierwszy raz) | −10% + Ostatnie Kajdany | – |
-| Koniec gry | – | 100% (drugi raz) | – | – |
+**Od feedbacku autora 14.11.2026: 6 etapów po 1 Kajdanach** (było 4 etapy 1/1/2/2 – decyzja autora 14.11.2026 (feedback); liczby ROBOCZE, `data/circles.json`).
+
+| Etap | EN (`label` / `label_key`) | Od (% Progu, Krąg I) | Kajdany | Krąg II | Faza demona |
+| --- | --- | --- | --- | --- | --- |
+| 0 Spokój | CALM (`calm`) | 0% | – | – | 1 |
+| 1 Czujność | WATCHFUL (`watchful`) | 20% | 1 | 15% | 1 |
+| 2 Niepokój | UNEASY (`uneasy`) | 40% | 1 | 35% | 1 |
+| 3 Napięcie | TENSE (`tense`) | 55% | 1 | 50% | 2 |
+| 4 Złość | ANGRY (`angry`) | 70% | 1 | 65% | 2 |
+| 5 Gniew | WRATHFUL (`wrathful`) | 80% | 1 | 75% | 3 |
+| 6 Furia | FURIOUS (`furious`) | 90% | 1 | 85% | 3 |
+| Scena Demona | – | 100% (pierwszy raz) | −10% + Ostatnie Kajdany | – | 3 |
+| Koniec gry | – | 100% (drugi raz) | – | – | – |
 
 - Progi liczone od `years_peak`; **wejście trwałe**, każdy próg **raz na życie**. Po Scenie (90 lat) próg 90% już zaliczony → nic.
-- Etap podnosi szansę 3 pieczęci w Drobnym Druku o +15 pp (Koperty 4.6).
-- Pieczęć zużywa się na najbliższym progu: próg zaliczony, Kajdan brak; na progu Gniewu (2 Kajdany) gracz wskazuje na ekranie Kajdan, które z dwóch Pieczęć blokuje, drugie przyjmuje normalnie (D24).
+- Etap podnosi szansę 3 pieczęci w Drobnym Druku o `envelopes.seals3_unrest_pp` pp na etap – przy 6 etapach 10 pp (było 15 przy 4; ten sam p3 na najwyższym etapie – ROBOCZE).
+- Faza demona (wygląd 1–3) = `demon.phase_by_stage` [1, 1, 1, 2, 2, 3, 3] (etapy 0–2 → 1, 3–4 → 2, 5–6 → 3).
+- Liczba etapów = długość `stage_pcts` Kręgu (kod nie zakłada 4 ani 6); etykieta `YearsSystem.label_of(stage)` – przy 6 etapach wprost z listy `calm…furious`, przy innej liczbie proporcjonalnie (ostatni zawsze `furious`). Klucze tekstu `UI_UNREST_<LABEL>`; kwestie `SHACKLE_SAY_1…6`, `UI_UNREST_LINE_1…6` (5–6 robocze – Projektant/Grafik).
+- Pieczęć zużywa się na najbliższym progu: próg zaliczony, Kajdan brak; przy progu z 2 Kajdanami (od 14.11 tylko Kręgi z nadpisanym `stage_counts`) gracz wskazuje, które z dwóch Pieczęć blokuje (D24).
 
 ### 2.5 Profil runu i tagi
 

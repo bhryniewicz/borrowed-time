@@ -5,6 +5,7 @@ extends GutTest
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Fx := preload("res://tests/fixtures/shackle_fixtures.gd")
+const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 
 var rec: Recorder = null
 var ys: YearsSystem
@@ -15,6 +16,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	Meta.reset()
 	Fx.install()
+	LegacyBalance.four_stages()  # Pieczec przy 2 Kajdanach (Krag I sprzed feedbacku 14.11)
 	_start({})
 
 

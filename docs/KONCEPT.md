@@ -30,7 +30,7 @@ flowchart TD
   K --> L[Więcej i lepsze Maszyny, kryształy, Zaplecze]
   L --> B
   B -. czas .-> M[Lata rosną z czasem i z Naznaczonych]
-  M -->|25/50/75/90%| N[Kajdany: wybór 1 z 3]
+  M -->|20/40/55/70/80/90%| N[Kajdany: wybór 1 z 3, 6 etapów – D244]
   M -->|100% pierwszy raz| O[Scena Demona: −10% lat + Ostatnie Kajdany]
   M -->|100% drugi raz| P[KONIEC GRY]
   B -. piasek = 0 .-> Q[Śmierć → Podsumowanie → Blizny → Drzewo Blizn → nowe życie]
@@ -63,13 +63,13 @@ Fale spadają przez Zsyp na 4 pierścienie w ścianie (2 ofiary co 15 s – wart
 
 ## 7. Ocaleni, pomocnicy, Zaplecze
 
-Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kryształ) / **REKRUTUJ** (0:15 piasku, od razu wybór klasy). Pomocników można też **wynająć na Ladzie** (100, kolejny ×1,5). **Kat** (Wyrok/Próba, bierze Ciężkich i Średnich, +15% Krwi) i **Spowiednik** (Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia; Kat +10 pkt śmierci – DECYZJE.md D16) stoją przy swojej Maszynie i gdy ta skończy pracę, **od razu biorą dowolną zwykłą ofiarę** (nie wybierają najlepszej – D205); Maszyna rusza ponownie bez przestoju. Rzadkich nigdy nie biorą.
+Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kryształ) / **REKRUTUJ** (0:15 piasku, od razu wybór klasy). Pomocników można też **wynająć na Ladzie** (100, kolejny ×1,5); **bez limitu miejsc** – hamulcem cena najmu i utrzymanie, fizycznie ≤ liczba Maszyn (D242). **Kat** (Wyrok/Próba, bierze Ciężkich i Średnich, +15% Krwi) i **Spowiednik** (Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia; Kat +10 pkt śmierci – DECYZJE.md D16) stoją przy swojej Maszynie i gdy ta skończy pracę, **od razu biorą dowolną zwykłą ofiarę** (nie wybierają najlepszej – D205); Maszyna rusza ponownie bez przestoju. Rzadkich nigdy nie biorą.
 
 **Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:10 w limicie zabójstw 15 s/min (D101); taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
 
-**Lada Demona** (czas stoi): kucie pierścieni, Tłum i Sito (D207, D220), Upust, Szał, Kwarc, Kat (Krew); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
+**Lada Demona** (czas stoi): kucie pierścieni, Tłum i Sito (D207, D220), Upust, Szał, Kwarc, Kat (Krew), **+1 SLOT** (miejsce na Maszynę za Krew, cena rosnąca, do 15 miejsc – D243); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
 
-**Danina demona (D214, D225; liczby ROBOCZE zatwierdzone przez autora):** piasek leci cały czas (D213), a co 90 s (−5 s co 10 lat, min 60 s) demon żąda Krwi **albo** Dusz – zapowiedź 10 s wcześniej (`TRIBUTE IN 0:10`), 15 s na zapłatę (`PAY · n`, dostępne nad każdym panelem, który nie pauzuje); kwota = 30 s bieżącego dochodu (min 25 Krwi / 15 Dusz; Dusze = 0,6 × Krew); spłata daje +2 lata i poprawia nastrój demona, brak spłaty odbiera 0:20 piasku (druga z rzędu 0:40) i pogarsza nastrój.
+**Danina demona (D214, D225; liczby ROBOCZE zatwierdzone przez autora):** piasek leci cały czas (D213), a co 90 s (−5 s co 10 lat, min 60 s) demon żąda Krwi **albo** Dusz – zapowiedź 30 s wcześniej (`TRIBUTE IN 0:30`, stały licznik nadchodzącej Daniny – D246), 15 s na zapłatę (`PAY · n`, dostępne nad każdym panelem, który nie pauzuje); kwota = 30 s bieżącego dochodu (min 25 Krwi / 15 Dusz; Dusze = 0,6 × Krew); spłata daje +2 lata i poprawia nastrój demona, brak spłaty odbiera 0:20 piasku (druga z rzędu 0:40) i pogarsza nastrój.
 
 ## 8. Koperty i Karty Losu
 
@@ -77,7 +77,7 @@ Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmoc
 
 ## 9. Lata i koniec gry
 
-Lata zerują się co życie. Płyną z Daniny (+2 za spłaconą; z samego upływu czasu już nie – D227), z Naznaczonych (zabij +1 od razu; ocal w Próbie albo w Pokucie +1 co 30 s × 3 – D140, D144, D146), Daniny, Krwawej Godziny, kart i Kaplicy (+2 za część – D121); Zegarmistrz w Chórze i Klepsydra Naznaczonego lat nie dają (D23, D140). Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 25/50/75/90% Progu demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10% Progu, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
+Lata zerują się co życie. Płyną z Daniny (+2 za spłaconą; z samego upływu czasu już nie – D227), z Naznaczonych (zabij +1 od razu; ocal w Próbie albo w Pokucie +1 co 30 s × 3 – D140, D144, D146), Daniny, Krwawej Godziny, kart i Kaplicy (+2 za część – D121); Zegarmistrz w Chórze i Klepsydra Naznaczonego lat nie dają (D23, D140). Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 20/40/55/70/80/90% Progu (6 etapów, po 1 Kajdanach – D244) demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10% Progu, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
 
 ## 10. Między życiami
 

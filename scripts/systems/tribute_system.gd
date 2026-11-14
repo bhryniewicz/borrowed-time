@@ -172,8 +172,11 @@ func _announce() -> void:
 	EventBus.emit(&"tribute_announced", {"n": demanded + 1, "in_s": in_s, "interval_s": DB.balance.ticks_to_s(total_ticks),
 		"years": Run.years})
 	if demon != null:
-		demon.say(DemonSystem.KIND_TRIBUTE, KEY_SOON, in_s, {"s": roundi(in_s)}, {"id": "pay_tribute"},
-			SOURCE)
+		# Feedback 14.11.2026: zapowiedz = zwykly czas kwestii (pisanie + ui.demon_hold_s), nie in_s – odliczanie
+		# pokazuje plakietka Daniny w UI (run.tribute.next_s).
+		var args := {"s": roundi(in_s)}
+		var ttl := DemonSystem.type_s(KEY_SOON, args) + float(DB.balance.get_value("ui.demon_hold_s", 0.0))
+		demon.say(DemonSystem.KIND_TRIBUTE, KEY_SOON, ttl, args, {"id": "pay_tribute"}, SOURCE)
 
 
 func _demand() -> void:
@@ -255,9 +258,17 @@ func _close(key: String) -> void:
 # --- stan ------------------------------------------------------------------------------------------------------
 
 ## Snapshot run.tribute (API.md §4.12).
+## Feedback 14.11.2026 (pkt E): stale pola licznika dla UI – next_in_s (do nastepnego zadania; 0 w trakcie
+## zadania), cycle_s (odstep biezacego cyklu), progress (0–1 cyklu do zadania), announce_s, announced, demanded.
 func to_json() -> Dictionary:
 	var left := DB.balance.ticks_to_s(maxi(0, left_ticks))
+	var cycle := DB.balance.ticks_to_s(total_ticks) if state != DEMANDED else interval_s()
+	var next_in := left if state != DEMANDED else 0.0
 	return {
+		"next_in_s": next_in, "cycle_s": cycle,
+		"progress": clampf(1.0 - next_in / cycle, 0.0, 1.0) if cycle > 0.0 else 0.0,
+		"announce_s": float(DB.balance.get_value("tribute.announce_s", 0.0)),
+		"announced": state == ANNOUNCED, "demanded": state == DEMANDED,
 		"enabled": enabled(), "state": String(state), "left_s": left, "total_s": DB.balance.ticks_to_s(total_ticks),
 		"next_s": left if state != DEMANDED else 0.0, "deadline_s": left if state == DEMANDED else 0.0,
 		"blood": blood, "souls": souls, "quote": quote(), "income_per_s": income_per_s(),

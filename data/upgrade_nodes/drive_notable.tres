@@ -19,9 +19,15 @@ shown = -8.0
 unit = "%"
 extra = Array[Dictionary]([])
 neighbors = Array[StringName]([&"drive_sp_2", &"drive_sp_4"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([{
+"item": "temper",
+"type": "counter_item_unlock"
+}])
 name_key = "NODE_DRIVE_NOTABLE_NAME"
 icon_id = &"icon_cog_flywheel"
 pos = Vector2(734, 350)
 gear_size = 32
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: FLYWHEEL · PL: KOŁO ZAMACHOWE · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: TEMPERING ANVIL · PL: KOWADŁO · D240 · odblokowuje HARTOWANIE w Ladzie + cykl −8% · ROBOCZE"

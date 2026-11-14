@@ -19,6 +19,9 @@ const MODE_FIXED: StringName = &"fixed"
 const MODE_GROWTH: StringName = &"growth"
 ## Z08 (D220): cena = koszt nastepnego poziomu sciezki Zsypu (data/chute_upgrades.json; -1 = max -> limit).
 const MODE_CHUTE_LEVEL: StringName = &"chute_level"
+## Feedback 14.11.2026 (HARTOWANIE): cena = values[poziom wskazanej Maszyny] (params.machine; bez celu – poziom 0;
+## koniec listy = limit tej Maszyny).
+const MODE_MACHINE_LEVEL: StringName = &"machine_level"
 ## Powody why_disabled (kolejnosc sprawdzania jak tu).
 const WHY_UNKNOWN: StringName = &"unknown"
 const WHY_NOT_YET: StringName = &"not_yet"
@@ -29,6 +32,8 @@ const WHY_NO_TARGET: StringName = &"no_target"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
 ## M6: najem pomocnika bez wolnego miejsca (HelperSystem.can_add).
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
+## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit backroom.key_slot_max_spots wspolny z Kluczem).
+const WHY_FLOOR_FULL: StringName = &"floor_full"
 ## Pola efektu z liczbami (moga byc sciezkami balance.json).
 const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
 
@@ -110,8 +115,12 @@ func offer_max() -> Dictionary:
 ## Cena w walucie pozycji (int) × price_mult_all (M8 Demon Pamieta, zaokr. do resolve.round_to). -1 = brak ceny.
 ## M9: ceny w latach × Krag years_price_mult (VI: ×1.25), zaokr. w gore do calych lat; price_mult_all ich nie dotyczy
 ## (ROBOCZE – Lichwa mnozy waluty, nie lata).
-func price(id: StringName) -> int:
-	var base := _base_price(id)
+## params.machine – cena pozycji z celem Maszyna (machine_level). Z11: najem pomocnika za 0, gdy zostal darmowy
+## (HelperSystem.free_hires_left – stat hire_free_first).
+func price(id: StringName, params: Dictionary = {}) -> int:
+	if _is_free_hire(id):
+		return 0
+	var base := _base_price(id, params)
 	if base > 0 and StringName(str(DB.counter_item(id).get("currency", ""))) == CURRENCY_YEARS:
 		return ceili(base * float(Run.circle_def().get("years_price_mult", 1.0)) - ResolveSystem.EPS)
 	var pm := effects.stat(&"price_mult_all") if effects != null else 1.0
@@ -120,8 +129,14 @@ func price(id: StringName) -> int:
 	return ResolveSystem.round_currency(base * pm)
 
 
+func _is_free_hire(id: StringName) -> bool:
+	var it := DB.counter_item(id)
+	return str((it.get("effect", {}) as Dictionary).get("type", "")) == "hire_helper" and Run.helpers != null \
+		and Run.helpers.free_hires_left() > 0
+
+
 ## Cena bez price_mult_all (-1 = koniec listy cen = limit).
-func _base_price(id: StringName) -> int:
+func _base_price(id: StringName, params: Dictionary = {}) -> int:
 	var it := DB.counter_item(id)
 	if it.is_empty():
 		return -1
@@ -144,6 +159,13 @@ func _base_price(id: StringName) -> int:
 				return -1
 			var nx := Run.chute.next_level(StringName(str(p.get("path", ""))))
 			return int(nx.get("cost", 0)) if not nx.is_empty() else -1
+		MODE_MACHINE_LEVEL:
+			var lv := 0
+			if Run.machines != null and params.has("machine"):
+				var mi := Run.machines.get_inst(int(params["machine"]))
+				lv = mi.temper if mi != null else 0
+			var vals: Variant = b.resolve(p.get("values"), [])
+			return int(vals[lv]) if vals is Array and lv < (vals as Array).size() else -1
 	push_error("CounterSystem.price: nieznany price.mode '%s' (%s)" % [p.get("mode", ""), id])
 	return -1
 
@@ -182,10 +204,10 @@ func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true)
 	if bool(it.get("requires_unlock", false)) and not effects.unlocked_items.has(id):
 		return _no(WHY_LOCKED)
 	var lim := limit_of(id)
-	var p := price(id)
+	var p := price(id, params)
 	if (lim > 0 and int(uses.get(id, 0)) >= lim) or p < 0:
 		return _no(WHY_LIMIT)
-	var tw := _type_why(type, params, check_target)
+	var tw := _type_why(type, params, check_target, effect)
 	if tw != &"":
 		return _no(tw)
 	var c := str(it.get("offer", ""))
@@ -202,9 +224,15 @@ func can_buy(id: StringName, params: Dictionary = {}, check_target: bool = true)
 ## Zakup (sprawdz can_buy wczesniej): zaplata, licznik, oferta, efekt (zrodlo counter:<id>) -> counter_bought.
 func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 	var it := DB.counter_item(id)
-	var p := price(id)
+	var p := price(id, params)
+	var free_hire := _is_free_hire(id)
 	var currency := StringName(str(it.get("currency", "")))
 	var source := StringName(SOURCE_PREFIX + String(id))
+	# Feedback 14.11.2026 (UPUST KRWI): stack_per_use – kazdy zakup osobnym zrodlem (counter:<id>:<n>), mody sie sumuja.
+	if bool(it.get("stack_per_use", false)):
+		source = StringName("%s%s:%d" % [SOURCE_PREFIX, id, int(uses.get(id, 0)) + 1])
+	if free_hire:
+		Run.helpers.use_free_hire()
 	Run.spend(currency, p, source)
 	uses[id] = int(uses.get(id, 0)) + 1
 	spent[String(currency)] = int(spent.get(String(currency), 0)) + p
@@ -222,6 +250,7 @@ func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 		sand_bought_ticks += Run.sand_ticks - sand_before
 	var payload := {
 		"item": String(id), "section": str(it.get("section", "")), "currency": String(currency), "price": p,
+		"free_hire": free_hire,
 		"uses": int(uses[id]), "machine": int(params.get("machine", -1)), "ransom_level": ransom_level,
 		"shackle": str(params.get("shackle", "")),
 		"offer_left": int(offer.get(c, 0)) if c != "" else -1, "life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
@@ -247,11 +276,12 @@ func resolved_effect(it: Dictionary, params: Dictionary = {}) -> Dictionary:
 
 ## Powody zalezne od typu efektu: Okup (limit), najem (helpers_full); M9 pozycje za Lata – Pieczec (sealed_already,
 ## no_stage), Zerwanie (no_target / is_final / no_shackle), Ostatnia Szansa (armed). &"" = mozna.
-func _type_why(type: StringName, params: Dictionary, check_target: bool) -> StringName:
+func _type_why(type: StringName, params: Dictionary, check_target: bool, effect: Dictionary = {}) -> StringName:
 	if type == &"ransom_step" and not _ransom_room():
 		return WHY_LIMIT
-	if type == &"hire_helper" and (Run.helpers == null or not Run.helpers.can_add()):
-		return WHY_HELPERS_FULL
+	var fw := _room_why(type, effect)
+	if fw != &"":
+		return fw
 	var ys := Run.years_sys
 	if ys == null:
 		return &""
@@ -268,6 +298,18 @@ func _type_why(type: StringName, params: Dictionary, check_target: bool) -> Stri
 		&"last_chance_arm":
 			if ys.last_chance_stock > 0:
 				return YearsSystem.WHY_ARMED
+	return &""
+
+
+## Miejsce na skutek: najem (helpers_full / no_free_machine – HelperSystem.can_add_class), +1 SLOT (floor_full).
+func _room_why(type: StringName, effect: Dictionary) -> StringName:
+	if type == &"hire_helper":
+		if Run.helpers == null:
+			return WHY_HELPERS_FULL
+		var ca := Run.helpers.can_add_class(StringName(str(effect.get("class", ""))))
+		return &"" if bool(ca["ok"]) else StringName(ca["why"])
+	if type == &"add_floor_slot" and (Run.backroom == null or Run.slots_total >= Run.backroom.max_spots()):
+		return WHY_FLOOR_FULL
 	return &""
 
 

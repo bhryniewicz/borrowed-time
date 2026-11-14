@@ -22,7 +22,7 @@ func after_each() -> void:
 
 
 func test_demon_phase_by_stage() -> void:
-	var expect := [1, 1, 2, 2, 3]
+	var expect := [1, 1, 1, 2, 2, 3, 3]  # feedback 14.11.2026: 6 etapow
 	for stage in expect.size():
 		ys.unrest_stage = stage
 		assert_eq(int(Run.snapshot()["demon_phase"]), int(expect[stage]), "etap %d" % stage)

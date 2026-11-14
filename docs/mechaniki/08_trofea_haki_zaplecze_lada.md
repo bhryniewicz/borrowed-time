@@ -100,7 +100,11 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 | ~~Krew~~ | ~~Danina~~ | ~~TRIBUTE~~ | | **usunięta (D223)** – jedna Danina = cykliczne żądanie demona (Z24) | | |
 | Krew | Szał | FRENZY | Krew | wybrana Maszyna 50% szybciej przez 0:30 | 120 (D192, 09.11; było 40) | ta sama Maszyna: odświeża; różne Maszyny: osobno |
 | Krew | Kwarc | QUARTZ | Krew | +1 Kwarc | 75 | oferta 2 szt. (Kwarc/Granat), odnawia się co 5:00 |
-| Krew | Kat do wynajęcia | EXECUTIONER FOR HIRE | Krew | pomocnik | 100 | ×1,5 za każdy najem |
+| Krew | Kat do wynajęcia | EXECUTIONER FOR HIRE | Krew | pomocnik | 100 | ×1,5 za każdy najem; why `no_free_machine` bez wolnej Maszyny rodziny (feedback 14.11) |
+| Krew | +1 miejsce | +1 SLOT (`floor_slot`) | Krew | +1 miejsce na Maszynę na posadzce (efekt `add_floor_slot`) | 120 (`counter.floor_slot_cost`) | ×1,5 za zakup; do `backroom.key_slot_max_spots` (15) **łącznie z Kluczem** – why `floor_full` (feedback 14.11, pkt C – ROBOCZE) |
+| Krew | Puszczanie Krwi | BLOODLETTING (`bloodletting`) | Krew | piasek 3% wolniej do końca życia (`sand_rate_mult` × 0,97 za poziom, źródło `counter:bloodletting:<n>`) | 200 | ×1,8; max 5 (Z14 L2 – ROBOCZE; nazwa PL „Upust” zajęta przez BLEED OUT) |
+| Krew | Prasa Krwi | BLOOD PRESS (`press`) | Krew → Dusze | +50 Dusz | 150 | ×1,25; **po odblokowaniu** (`counter_item_unlock press` – węzeł NOTABLE drzewka, Projektant) (Z14 L1 – ROBOCZE) |
+| Krew | Hartowanie | TEMPER (`temper`, cel Maszyna) | Krew | wskazana Maszyna +8% tempa na poziom (`machines.temper_speed_step`) | 120 / 240 / 480 (`counter.temper_prices`, wg poziomu tej Maszyny) | 3 poziomy na Maszynę; **po odblokowaniu** (`counter_item_unlock temper`) (Z14 L3 – ROBOCZE) |
 | Dusze | Okup | RANSOM | Dusze | piasek 5% wolniej | 25 / 50 / 100 (dalej 200 / 400 / 800 / 1 200 / 1 600 – ROBOCZE, M10 D145 / P-069 A) | max 3 (−15%) przy bazie `ransom_cap`; węzły drzewka Maszyny (ŁAŃCUCH OKUPU) do 8 (−40%); Cichy Piasek ma własny limit −4% (D8c) |
 | Dusze | Łaska | GRACE | Dusze | Próby +20 pkt przeżycia przez 0:30 | 40 | odświeża |
 | Dusze | Granat | GARNET | Dusze | +1 Granat | 150 | jw. oferta |
@@ -110,6 +114,8 @@ Pauza `counter`. Demon na środku, po lewej Krew, po prawej Dusze, na ladzie Lat
 | Lata | Zerwanie Kajdan | BREAK THE SHACKLE | Lata | zdejmuje jedne wybrane aktywne Kajdany | 12 | nie Ostatnie |
 | Lata | Ostatnia Szansa | LAST CHANCE | Lata | przy 0:00 wracasz z 1:00 | 12 | raz na życie (perk: 2); dostępna też w alarmie z panelu |
 | Lata | Reroll oferty schematów | – | Lata | na ekranie oferty (`ScreenDemonOffer`), nie na Ladzie | 3, +1 za użycie (ROBOCZE) | – |
+
+Feedback 14.11.2026 (decyzja autora): **bez** Stołka (+1 miejsce pomocnika – pomocnicy nie mają limitu, `07` §2.2) i bez Lat za Krew; Latarnia (+1 miejsce Chóru za Dusze) – nie dodana, bo to samo daje istniejący `choir_buy_seat` (Z15: stat `choir_slots_add` max 3). Haki: stat `hooks_add` (Z6) dokłada Haki na start w limicie `trophies.hooks_max`.
 
 Mnożniki cen: Lichwa (Kajdany) +25%; Demon Pamięta +25% przez 1:00; Krąg VI: ceny w latach +25%. Loaded Help – poza MVP (D2); Łaska bez zniżki perkowej.
 

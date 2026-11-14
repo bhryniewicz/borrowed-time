@@ -1,5 +1,6 @@
 extends GutTest
-# Danina (Z24 – D225, D227, D228; docs/mechaniki/17_danina.md): rytm 90 s (−5 s co 10 lat, min 60), zapowiedz 10 s,
+# Danina (Z24 – D225, D227, D228; docs/mechaniki/17_danina.md): rytm 90 s (−5 s co 10 lat, min 60), zapowiedz 30 s
+# (feedback 14.11.2026; bylo 10),
 # 15 s na decyzje (gra nie stoi; zegar = zegar piasku – stoi w pauzie), kwota = 30 s dochodu (Krew + Dusze/0,6,
 # okno 60 s), min 25 / 15, Dusze = 0,6 × Krew; spłata +2 lata; brak −20 s, drugi z rzedu −40 s; akcja pay_tribute.
 
@@ -43,8 +44,9 @@ func _advance_alive(ticks: int) -> void:
 		GameAPI.advance(1)
 
 
+## Do zadania: licznik left_ticks biegnie przez idle i announced (zapowiedz – feedback 14.11: 30 s – nie wydluza).
 func _to_demand() -> void:
-	_advance_alive(tr_sys.left_ticks + _t(_b("tribute.announce_s")) + 1)
+	_advance_alive(tr_sys.left_ticks + 1)
 	if tr_sys.state != TributeSystem.DEMANDED:
 		_advance_alive(tr_sys.left_ticks + 1)
 
@@ -63,6 +65,9 @@ func test_rhythm_and_announce() -> void:
 	assert_eq(tr_sys.state, TributeSystem.ANNOUNCED)
 	assert_eq(Run.demon.current["kind"], DemonSystem.KIND_TRIBUTE)
 	assert_eq(Run.demon.current["key"], "DEMON_TRIBUTE_SOON")
+	# Feedback 14.11: dymek zapowiedzi trwa zwykly czas kwestii (pisanie + hold), nie in_s (plakietka liczy w UI).
+	var want := DemonSystem.type_s("DEMON_TRIBUTE_SOON", Run.demon.current["args"]) + float(_b("ui.demon_hold_s"))
+	assert_eq(int(Run.demon.current["ttl_ticks"]), maxi(1, DB.balance.s_to_ticks(want)), "ttl = pisanie + hold")
 	_advance_alive(_t(_b("tribute.announce_s")))
 	var d: Array = rec.call(&"of", "tribute_demanded")
 	assert_eq(d.size(), 1)
