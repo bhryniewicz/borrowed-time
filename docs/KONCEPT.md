@@ -67,7 +67,7 @@ Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kr
 
 **Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:10 w limicie zabójstw 15 s/min (D101); taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
 
-**Lada Demona** (czas stoi): kucie pierścieni, Tłum i Sito (D207, D220), Upust, Szał, Kwarc, Kat (Krew), **+1 SLOT** (miejsce na Maszynę za Krew, cena rosnąca, do 15 miejsc – D243); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
+**Lada Demona** (czas leci – D237): kucie pierścieni, Tłum i Sito (D207, D220), Upust, Szał, Kwarc, Kat (Krew), **+1 SLOT** (miejsce na Maszynę za Krew, cena rosnąca, do 15 miejsc – D243); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
 
 **Danina demona (D214, D225; liczby ROBOCZE zatwierdzone przez autora):** piasek leci cały czas (D213), a co 90 s (−5 s co 10 lat, min 60 s) demon żąda Krwi **albo** Dusz – zapowiedź 30 s wcześniej (`TRIBUTE IN 0:30`, stały licznik nadchodzącej Daniny – D246), 15 s na zapłatę (`PAY · n`, dostępne nad każdym panelem, który nie pauzuje); kwota = 30 s bieżącego dochodu (min 25 Krwi / 15 Dusz; Dusze = 0,6 × Krew); spłata daje +2 lata i poprawia nastrój demona, brak spłaty odbiera 0:20 piasku (druga z rzędu 0:40) i pogarsza nastrój.
 
