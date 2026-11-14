@@ -25,17 +25,19 @@ func after_each() -> void:
 
 
 func test_delayed_trigger_by_ticks() -> void:
+	TutorialSystem.entry_of(&"INTRO")["delay_s"] = 1.0  # D240: INTRO bez opoznienia – test opoznienia na kopii wpisu
 	GameAPI.start_life({"seed": 1})
 	GameAPI.advance(DB.balance.s_to_ticks(1.0) - 1)
 	assert_eq(rec.count("tutorial_shown"), 0)
 	GameAPI.advance(1)
 	assert_eq(rec.count("tutorial_shown"), 1)
-	assert_eq(rec.of("tutorial_shown")[0]["flag"], "FIRST_SAND")
-	assert_eq(rec.of("demon_speech")[0]["key"], "TUT_FIRST_SAND")
-	assert_true(Meta.tutorial_flags["FIRST_SAND"])
+	assert_eq(rec.of("tutorial_shown")[0]["flag"], "INTRO")
+	assert_eq(rec.of("demon_speech")[0]["key"], "TUT_INTRO_1")
+	assert_true(Meta.tutorial_flags["INTRO"])
 
 
 func test_delay_counts_in_pause() -> void:
+	TutorialSystem.entry_of(&"INTRO")["delay_s"] = 1.0
 	GameAPI.start_life({"seed": 1})
 	Hourglass.push_pause(&"debug")
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
@@ -48,7 +50,7 @@ func test_flag_once_per_game() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_false(Run.is_alive)
 	var flags: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
-	assert_eq(flags, ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_ALARM", "FIRST_DEATH",
+	assert_eq(flags, ["INTRO", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_ALARM", "FIRST_DEATH",
 		"FIRST_SUMMARY"], "bezczynne zycie: M1 + fala i pelna posadzka (M2) + pierwszy rok z czasu (M9, 1:00) + "
 		+ "kwestia podsumowania (M3, target life_summary)")
 	assert_eq(rec.of("tutorial_shown")[-1]["target"], "life_summary")
@@ -56,7 +58,9 @@ func test_flag_once_per_game() -> void:
 	rec.clear()
 	GameAPI.start_life({"seed": 2})
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
-	assert_eq(rec.count("tutorial_shown"), 0, "drugie zycie nie powtarza")
+	var again: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
+	assert_true(again.all(func(f: String) -> bool: return f == "FIRST_CHARACTER_UNLOCK"),
+		"drugie zycie nie powtarza (nowa moze byc tylko plansza odblokowania postaci – D240 fala 2): %s" % [again])
 
 
 func test_flags_survive_meta_roundtrip() -> void:
@@ -76,6 +80,7 @@ func test_skip_all() -> void:
 	GameAPI.start_life({"seed": 1})
 	Run.demon.clear()
 	Run.tutorial.skip_all()
+	rec.clear()  # D240: INTRO pada od razu przy starcie (bez opoznienia FIRST_SAND)
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_eq(rec.count("tutorial_shown"), 0)
 	for e: Dictionary in DB.tutorial:
@@ -84,7 +89,7 @@ func test_skip_all() -> void:
 
 func test_death_line_carried_to_next_life() -> void:
 	GameAPI.start_life({"seed": 1})
-	Run.tutorial.trigger(&"FIRST_SAND")
+	Run.tutorial.trigger(&"INTRO")
 	Run.demon.dismiss()
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_eq(Run.demon.current.get("key"), "TUT_FIRST_DEATH")

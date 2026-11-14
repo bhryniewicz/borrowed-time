@@ -659,3 +659,18 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Tabliczka (przycisk) | IRON PLAQUE BUTTON | ROBOCZE: komponent `PlaqueButton` (nie mylić z `Plaque` / `PlaqueJ4` – tablica nad polem) | Z15; stany zwykły / najechany / wciśnięty / nieaktywny |
 | `NEW LIFE`, `CONTINUE`, `SCAR TREE` (D233: przycisk wejścia na Drzewo Blizn z menu; tekst wyśrodkowany w tabliczce – D234) | NEW LIFE, CONTINUE, SCAR TREE | akcje menu: `begin_life` / `continue` (bez zmian), napisy `MENU_NEW_LIFE`, `MENU_CONTINUE` (ROBOCZE) | D211; stan zapisu w drugiej linii: `LIFE n · <postać> · m:ss · n YEARS` |
 | Zegar (suwak) | CLOCK | ROBOCZE: `Settings.volume_clock` | Z18; tykanie tylko w ostatnich 30 s piasku |
+
+## 26. Pojęcia z samouczka modalnego (D240; kanon = `mechaniki/API.md` §2.7, §3.m12, `14_samouczki.md` §11)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| Samouczek modalny (okno demona) | MODAL TUTORIAL | klasa `TutorialModal` (`scripts/ui/tutorial_modal.gd`, `Main/TutorialModal`), `TutorialSystem.modal_enabled` | D240; teksty tylko PL (ten sam w `en` i `pl`) – wyjątek od „na ekranie po angielsku” |
+| Krok samouczka | TUTORIAL STEP | pole `steps: [{key, hint_target}]` w `data/tutorial.json`; sygnał `tutorial_step`, `tutorial_closed` | DALEJ / ROZUMIEM (ostatni krok); Enter/Spacja |
+| Dalej | NEXT | akcja `tutorial_next` (kind `tutorial`) | jedyne przejście między krokami |
+| Pauza samouczka | – | pauza `tutorial_modal` (`Hourglass.push_pause`), `why tutorial_modal` | piasek stoi; flaga przy zamknięciu |
+| Odczyt aktywnego okna | – | `GameAPI.tutorial_active()` | |
+| Flaga INTRO | – | `INTRO` (zastępuje `FIRST_SAND`) | 14 kroków na starcie pierwszego życia |
+| Flagi pomieszczeń / kart / innych | – | `FIRST_ROOM_*` (build, choir, alembic, hooks, scrapyard, envelope, hand, shackles, demon_scene), `FIRST_CARD_*` (time, parts, crystal, currency, boon, years, summon, pact), `FIRST_TRIBUTE`, `FIRST_CHARACTER_UNLOCK` | raz na grę |
+| Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-291 |
+| Lata w HUD | YEARS | wyświetlane `lata/Próg` (np. 10/100) | D240 |
+

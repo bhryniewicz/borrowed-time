@@ -32,6 +32,7 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 
 ## W toku
 
+- **2026-11-14 – Samouczek modalny zakończony (gałąź `z-samouczek` od a0e7ce7, D240; merge do `main` po akceptacji autora).** Mechanik: `tutorial_step`/`tutorial_closed`, akcja `tutorial_next`, pauza `tutorial_modal`, `GameAPI.tutorial_active()`, `--tutorial=skip|modal|legacy`. Grafik: `TutorialModal`, rejestr celów `grafika/hint_targets.md`, Lata `n/Próg`. Dane: 90 wpisów, 158 kroków (83 okna, 7 dymków), teksty PL **ROBOCZE** do redakcji autora; brak celów `demon`, `scrapyard_build`. Zostaje: regresja Analityka (Q-291), redakcja tekstów, sprawdzenie kolizji numerów przy merge (Q-288/289, D237–D239 w `main`).
 - Nic nie jest w toku. Seria Z01–Z26 (gałąź `z-przeglad-13-11`, D204–D234) zamknięta – szczegóły w „Zrobione” poniżej; D235–D236 (14.11): pauza systemu designu i oszczędzanie tokenów (`agenci/ZESPOL.md`).
 - Czekają na autora/Reżysera: Z23 (logo, Q42, Q52), prośby otwarte w `KOLEJKA.md` (m.in. Q-193, Q-207, Q-235, Q-238 – zgody autora; Q-267, Q-284…Q-287). Merge `z-przeglad-13-11` do `main` po akceptacji autora (D34).
 - Dawne wpisy „W toku” (M7–M12, wdrożenie v3, demon v7, sprzątanie, regresje Analityka): [`STAN_ARCHIWUM.md`](STAN_ARCHIWUM.md).

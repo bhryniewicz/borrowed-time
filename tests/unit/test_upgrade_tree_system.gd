@@ -205,9 +205,10 @@ func test_poor_state() -> void:
 
 func test_open_upgrade_tree_pauses() -> void:
 	# M12: kwestie startu zycia juz widziane – kolejka samouczka nie zaslania kwestii drzewka.
-	for f: String in ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_PLACE"]:
+	for f: String in ["INTRO", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS", "FIRST_PLACE"]:
 		Meta.tutorial_flags[f] = true
 	Run.tutorial.pending.clear()
+	Run.demon.clear()  # D240: INTRO mowi od startu zycia (testy: okna wylaczone – dymek)
 	var r := GameAPI.decide({"id": "open_upgrade_tree", "params": {}})
 	assert_true(bool(r["ok"]))
 	assert_true(Hourglass.is_paused_by(&"upgrade_tree"))

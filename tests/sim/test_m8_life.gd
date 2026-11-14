@@ -26,6 +26,10 @@ func after_each() -> void:
 
 func _life(seed: int, path: String) -> Dictionary:
 	Meta.reset()
+	# D240 fala 2: dlugosc dymku zalezy od dlugosci tekstu – kwestia przeniesiona (carried) z poprzedniego zycia
+	# zmienia kolejke demona; czyscimy ja, zeby porownanie a/b nie zalezalo od poprzednika.
+	if Run.demon != null:
+		Run.demon.clear()
 	EventBus.enable_log(path)
 	GameAPI.start_life({"seed": seed})
 	var bot: BotBase = BotBloody.new(seed)

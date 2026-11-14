@@ -38,6 +38,7 @@ var _bounds := Rect2()
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "machine_detail")  # samouczek modalny (D240)
 	custom_minimum_size = Vector2(WIDTH, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var sb := SchemBits.flat(Pal.VOID_2, 4, Vector4(20, 18, 20, 18), Pal.INK)
@@ -152,6 +153,7 @@ func _odds_lines(m: Dictionary) -> Array[String]:
 ## GNIAZDA KRYSZTAŁU: osadzony kamień z efektem albo pusty slot + wybór z zapasu (`insert_crystal`).
 func _sockets(m: Dictionary, fam: String, inserts: Array) -> Control:
 	var box := UiBits.vbox(6)
+	TutorialHint.tag(box, "crystal_sockets")
 	var slots := int(m.get("crystal_slots", 0))
 	var cid := str(m.get("crystal", ""))
 	if slots <= 0:

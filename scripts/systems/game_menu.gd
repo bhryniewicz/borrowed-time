@@ -46,6 +46,19 @@ static func common_actions(out: Array[Dictionary], between: bool) -> void:
 	tutorial_actions(out)
 
 
+## D240: okno samouczka otwarte – tutorial_next {preview: krok}; w zyciu open_menu (menu pauzy: TUTORIAL OFF
+## zamyka okno), miedzy zyciami quit + skip/reset_tutorial.
+static func tutorial_modal_actions(out: Array[Dictionary], alive: bool) -> void:
+	var a := GameAPI._action(&"tutorial_next", TutorialSystem.KIND_ACTION, {}, {}, true, &"", "ACTION_TUTORIAL_NEXT")
+	a["preview"] = TutorialSystem.active_json()
+	out.append(a)
+	if alive:
+		out.append(GameAPI._action(&"open_menu", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
+		return
+	out.append(GameAPI._action(&"quit", GameAPI.KIND_MENU, {}, {}, true, &"", "ACTION_QUIT"))
+	tutorial_actions(out)
+
+
 static func tutorial_actions(out: Array[Dictionary]) -> void:
 	var off := Settings.tutorial_skip
 	out.append(GameAPI._action(&"skip_tutorial", GameAPI.KIND_MENU, {}, {}, not off,
@@ -65,7 +78,8 @@ static func save_block() -> StringName:
 	if not Run.screens.is_empty():
 		return GameAPI.WHY_DECISION_OPEN
 	for r in Hourglass.pause_reasons():
-		if r != GameAPI.PAUSE_MENU:
+		# D240: okno samouczka nie blokuje zapisu (okno sie nie zapisuje – wraca po wczytaniu).
+		if r != GameAPI.PAUSE_MENU and r != TutorialSystem.PAUSE_MODAL:
 			return GameAPI.WHY_DECISION_OPEN
 	return &""
 
@@ -95,6 +109,7 @@ static func decide(id: StringName, listed: Dictionary) -> Dictionary:
 			return {"result": {"circle": n}}
 		&"skip_tutorial":
 			Settings.set_value(&"tutorial_skip", true)
+			TutorialSystem.skip_active()
 			if Run.tutorial != null:
 				Run.tutorial.clear_queue(&"skipped")
 			if Run.demon != null and not Run.demon.current.is_empty() \

@@ -249,6 +249,10 @@ func _build_world() -> void:
 		var art := SchemBits.node_art_px(n, id == selected, NODE)
 		art.position = c - Vector2(NODE, NODE) / 2.0
 		_labels.add_child(art)
+		# samouczek modalny (D240): każdy schemat `schem_<id>`, pierwszy do kupienia / z celem `schematic_row`
+		TutorialHint.tag(art, "schem_%s" % id)
+		if str(n.get("state", "")) in ["available", "goal"]:
+			TutorialHint.tag(art, "schematic_row")
 		RoomBits.clickable(art, _select.bind(id))
 		art.tooltip_text = SchemBits.tooltip(n)
 		if SchemBits.unknown(n) and str(n.get("state", "")) == "goal":
@@ -486,14 +490,20 @@ func _build_side(snap: Dictionary) -> void:
 			_side.add_child(tags)
 	_side.add_child(_wrap(UiBits.label(tr("UI_SCHEM_UNKNOWN_DESC") if unk else SchemBits.desc_text(n), &"LabelBody")))
 	var act := _action(selected)
-	_side.add_child(_cost_box(n, act, snap))
+	var cost := _cost_box(n, act, snap)
+	TutorialHint.tag(cost, "schematic_cost")
+	_side.add_child(cost)
 	var g: Dictionary = n.get("goal", {})
 	if st != "bought" and int(g.get("victims_need", 0)) > 0:
-		_side.add_child(_goal_box(n, g))
+		var goal := _goal_box(n, g)
+		TutorialHint.tag(goal, "schematic_goal")
+		_side.add_child(goal)
 	var note := _wrap(UiBits.label(tr("UI_SCHEM_NOTE"), &"LabelBody", Pal.FLESH_DARK))
 	_side.add_child(note)
 	_side.add_child(_spacer())
-	_side.add_child(_button_for(n, act))
+	var buy := _button_for(n, act)
+	TutorialHint.tag(buy, "schematic_buy")
+	_side.add_child(buy)
 	if _side.get_combined_minimum_size().y > SIDE.size.y - 40:  # tier III z dwoma celami – notka ustępuje BUY
 		note.visible = false
 

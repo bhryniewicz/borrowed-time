@@ -110,6 +110,7 @@ func _ready() -> void:
 	_cards.position = Vector2(CX, CARDS_Y)
 	_cards.resized.connect(func() -> void: _cards.position.x = CX - floorf(_cards.size.x * 0.5))
 	add_child(_cards)
+	TutorialHint.tag(_cards, "shackle_cards")  # samouczek modalny (D240)
 	if live:
 		for sg: Signal in [EventBus.shackle_offer, EventBus.shackle_picked, EventBus.stage_sealed]:
 			sg.connect(func(_p: Dictionary) -> void: _refresh_live())

@@ -70,8 +70,11 @@ func _ready() -> void:
 	_rack = Control.new()
 	_rack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_rack)
+	TutorialHint.tag(_rack, "hooks")  # samouczek modalny (D240)
+	TutorialHint.tag(_rack, "hooks_rack")
 	_furnace_box = RoomFrameV3.section(FURNACE)
 	_ui.add_child(_furnace_box)
+	TutorialHint.tag(_furnace_box, "furnace")  # samouczek modalny (D240)
 	var fhead := HBoxContainer.new()
 	fhead.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fhead.position = FURNACE.position + Vector2(16, 14)
@@ -98,10 +101,13 @@ func _ready() -> void:
 	_sum.size = SUM.size
 	_sum.custom_minimum_size = SUM.size
 	_ui.add_child(_sum)
+	TutorialHint.tag(_sum, "hooks_summary")  # samouczek modalny (D240)
 	_tray = RoomFrameV3.section(TRAY)
 	_ui.add_child(_tray)
+	TutorialHint.tag(_tray, "trophy_tray")  # samouczek modalny (D240)
 	_det = RoomFrameV3.section(DET)
 	_ui.add_child(_det)
+	TutorialHint.tag(_det, "trophy_detail")  # samouczek modalny (D240)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _key = "")
 	EventBus.trophy_burnt.connect(_on_trophy_burnt)
 	_furnace_anim.finished.connect(_on_flare_finished)

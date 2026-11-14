@@ -51,6 +51,7 @@ func _ready() -> void:
 	_sprite.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_sprite.gui_input.connect(_on_sprite_input)
 	add_child(_sprite)
+	TutorialHint.tag(_sprite, "victim")  # samouczek modalny (D240): postać ofiary (prostokąt sprite'a)
 	_anim.target = _sprite
 	_anim.finished.connect(_on_anim_finished)
 	add_child(_anim)

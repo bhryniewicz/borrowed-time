@@ -207,8 +207,8 @@ Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar
 
 | # | Decyzja | Data / źródło |
 | --- | --- | --- |
-| T1 | Samouczek prowadzi **głos demona** (dymek na dolnym pasku): każda kwestia pada **raz na całą grę**, przy pierwszym pojawieniu się nowej rzeczy (pierwsza fala, pierwsza Maszyna, pierwszy Ocalony, pierwsza Koperta, pierwsza karta w Ręce, pierwsze Trofeum, pierwsze Kajdany, pierwsza oferta…). | Piwnica v4 §5, Plan M9 |
-| T2 | Samouczek nie blokuje gry ani nie zatrzymuje piasku (poza ekranami, które i tak go zatrzymują). Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Szczegóły: `mechaniki/14_samouczki.md`. | Koncept v2 §10, ta paczka |
+| T1 | Samouczek prowadzi **głos demona** (~~dymek na dolnym pasku~~ → okno modalne, **D240**): każda kwestia pada **raz na całą grę**, przy pierwszym pojawieniu się nowej rzeczy (pierwsza fala, pierwsza Maszyna, pierwszy Ocalony, pierwsza Koperta, pierwsza karta w Ręce, pierwsze Trofeum, pierwsze Kajdany, pierwsza oferta…). | Piwnica v4 §5, Plan M9 |
+| T2 | ~~Samouczek nie blokuje gry ani nie zatrzymuje piasku~~ (**zastąpione przez D240**: okno modalne, piasek stoi) (poza ekranami, które i tak go zatrzymują). Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Szczegóły: `mechaniki/14_samouczki.md`. | Koncept v2 §10, ta paczka |
 
 ### 2.15 Agenci i proces
 
@@ -657,6 +657,14 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | D235 | **System designu wstrzymany do odwołania** | Bez publikacji do artefaktu, bez `ds_sync.py snapshot` i synchronizacji na starcie sesji; hooki Stop oraz `initialPrompt` Grafika i Animatora usunięte. Artefakt (`DESBMqaefapz9UQQwYWv1K`) wolno tylko czytać wybiórczo (`path`/`paths` do konkretnej makiety lub README). Zmiany wyglądu opisuje się w `docs/grafika/`. | Zawiesza „system designu = źródło prawdy o wyglądzie” (D56) do odwołania: do tego czasu rozstrzyga `docs/grafika/` + `STYL_GRAFICZNY.md`; zasada „pełny odczyt przed publikacją” nie obowiązuje. |
 | D236 | **Zasady oszczędzania tokenów** | Świeży agent na każdą falę (wznowienie tylko do krótkiej poprawki); czytanie dużych plików fragmentami (grep po D/Q/nagłówku); zamknięte wpisy w archiwach (`DECYZJE_HISTORIA.md`, `KOLEJKA_ARCHIWUM.md`, `STAN_ARCHIWUM.md`); harness częściowy w trakcie fali, pełny raz na koniec (Reżyser); modele: Sonnet dla Kustosza, Projektanta perków, Recenzenta, Promotora, Opus dla Mechanika, Grafika, Animatora, Analityk – Opus tylko na wyraźne polecenie; raporty krótkie (wynik, pliki, nazwy dla innych, otwarte sprawy). | Zmienia sposób pracy agentów (nie mechanikę gry); dotyczy `.claude/agents/`, `ZESPOL.md`, `orkiestracja`. |
 
+### 2.35 Decyzje autora z 14.11.2026 (samouczek modalny; gałąź `z-samouczek`)
+
+Źródło: **decyzja autora 14.11.2026** (przekazana przez Reżysera). Numery D237–D239 zajęte w `main` (poprawki 14.11) – tu świadomie D240.
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D240 | **Samouczek modalny** | Ekran ciemnieje (`void` α), jeden obiekt w czerwonej ramce (`blood` 3 px), demon tłumaczy w oknie z portretem; kwestia ma kilka kroków (`steps`), przejście tylko klikiem DALEJ (ostatni krok: ROZUMIEM; także Enter/Spacja); piasek stoi (pauza `tutorial_modal`), flaga ustawiana przy zamknięciu. Raz na całą grę (T1 zostaje w tej części). **Zakres:** INTRO na starcie pierwszego życia (14 kroków), wejście do każdego pomieszczenia/ekranu, pierwsze zdobycie rzeczy, każdy rodzaj Karty Losu (np. Klucz). Krótkie reakcje (alarm, śmierć, zagrana karta, ofiara z ciała, rzadkość 7, pełna taca, auto-Chór) zostają **niemodalnymi dymkami**. **Teksty samouczka tylko po polsku** (ten sam tekst w kolumnach `en` i `pl` `strings.csv`) – wyjątek od zasady „na ekranie po angielsku”. **HUD Lata pokazuje `lata/Próg`** (np. 10/100). Teksty i cele podświetleń **ROBOCZE** (do redakcji autora). | Liczby: 90 wpisów, 158 kroków (83 okna, 7 dymków). Zastępuje T2 („nie blokuje gry”) i T1 w części „dymek na dolnym pasku”. Specy: `mechaniki/14_samouczki.md` §11, `grafika/ekrany/tutorial_modal.md`, `grafika/hint_targets.md`. Nazwy: SLOWNIK §26. |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -786,6 +794,7 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | Źródła Lat | D120–D149: Lata płyną z czasu (1 → 1,5 → 2 na minutę) | D227: z upływu czasu nie; +2 za spłaconą Daninę | **D227** |
 | Kolejność przycisków menu głównego | D211: `CONTINUE`, `NEW LIFE`, `SETTINGS`, `QUIT` (bez Drzewa Blizn) | D233: `CONTINUE`, `NEW LIFE`, `SCAR TREE`, `SETTINGS`, `QUIT` | **D233** |
 | Źródło prawdy o wyglądzie | D56: system designu (artefakt) rozstrzyga wygląd | D235: system designu wstrzymany do odwołania (bez publikacji i sync); wygląd opisuje `docs/grafika/` + `STYL_GRAFICZNY.md` | **D235** (do odwołania) |
+| Samouczek: forma i blokowanie gry | T1: dymek na dolnym pasku; T2: samouczek nie blokuje gry ani nie zatrzymuje piasku | D240: modalne okno demona z krokami i DALEJ, piasek stoi (`tutorial_modal`); krótkie reakcje nadal dymkami; teksty tylko PL | **D240** |
 
 ---
 

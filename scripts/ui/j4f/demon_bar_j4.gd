@@ -90,6 +90,7 @@ func _ready() -> void:
 		_avatar.tooltip_text = tr("HUD_J4_DEMON_TIP")
 		J4Bits.clickable(_avatar, func() -> void: GameAPI.decide({"id": &"open_counter", "params": {}}))
 	add_child(_avatar)
+	TutorialHint.tag(_avatar, "demon_bar")  # samouczek modalny (D240)
 	_talk.target = _portrait
 	_talk.paused = true
 	add_child(_talk)
@@ -108,6 +109,7 @@ func _ready() -> void:
 	col.add_child(_line)
 	_tribute = _tribute_slot()
 	col.add_child(_tribute)
+	TutorialHint.tag(_tribute, "tribute")
 	_bubble.add_child(col)
 	_bubble.gui_input.connect(_on_bubble)
 	# Z01: tekst zawija się dopiero po ułożeniu – dymek rośnie w dół i wychodził poza dolną krawędź ekranu; przy
@@ -115,6 +117,7 @@ func _ready() -> void:
 	_bubble.resized.connect(_keep_bottom)
 	_bubble.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_bubble)
+	TutorialHint.tag(_bubble, "demon_speech")
 	_tail = Control.new()
 	_tail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tail.draw.connect(_draw_tail)

@@ -57,6 +57,10 @@ var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
 var _forged := -1  # Z08: pierścień z `ring_forged` czekający na przebudowę (efekt po _build_rings)
+## Samouczek modalny (D240): niewidoczne strefy-cele `rings` (czynne pierścienie z ofiarami) i `chute_mounts`
+## (puste mocowania) – prostokąty dla ramki; bez rysowania, mysz przechodzi.
+var _ring_zone: Control
+var _mount_zone: Control
 
 
 func _ready() -> void:
@@ -67,6 +71,8 @@ func _ready() -> void:
 	_chute = UiAssets.sprite(&"cellar_chute")
 	_chute.position = _chute_pos()
 	TutorialHint.tag(_chute, "chute")
+	_ring_zone = _zone("RingZone", "rings")
+	_mount_zone = _zone("MountZone", "chute_mounts")
 	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chute.gui_input.connect(_on_chute_input)
 	add_child(_chute)
@@ -221,12 +227,36 @@ func _build_rings(n: int) -> void:
 			f.resized.connect(func() -> void: f.position = Vector2(roundf(cx - f.size.x * 0.5), FREE_Y))
 			add_child(f)
 			_free.append(f)
+	_place_zones(n)
 	if _forged >= 0 and _forged < mini(n, _rings.size()):
 		var ring := _rings[_forged]
 		var fx := RingForgeFx.new()
 		add_child(fx)
 		fx.start(ring.position + ring.size * 0.5, ring)
 	_forged = -1
+
+
+func _zone(node_name: String, hint_id: String) -> Control:
+	var z := Control.new()
+	z.name = node_name
+	z.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	TutorialHint.tag(z, hint_id)
+	add_child(z)
+	return z
+
+
+## Strefy samouczka: pierścienie 0…n−1 z miejscem na ofiary (do stóp), mocowania n…7 (same uchwyty).
+func _place_zones(n: int) -> void:
+	var half := 66
+	_ring_zone.visible = n > 0
+	if n > 0:
+		_ring_zone.position = Vector2(RING_X[0] - half, V3_RING_Y - 12)
+		_ring_zone.size = Vector2(RING_X[mini(n, RING_X.size()) - 1] - RING_X[0] + 2 * half,
+			VICTIM_FEET_Y + 12 - (V3_RING_Y - 12))
+	_mount_zone.visible = n < RING_X.size()
+	if n < RING_X.size():
+		_mount_zone.position = Vector2(RING_X[n] - half, V3_RING_Y - 12)
+		_mount_zone.size = Vector2(RING_X[RING_X.size() - 1] - RING_X[n] + 2 * half, 96)
 
 
 func _on_wave_fell(p: Dictionary) -> void:

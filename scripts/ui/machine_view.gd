@@ -85,6 +85,7 @@ var _curse_sig := ""
 
 func _ready() -> void:
 	TutorialHint.tag(self, "machine")
+	TutorialHint.tag(self, "machine_start")  # D240: seria / start Maszyny – cel to sama Maszyna
 	size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

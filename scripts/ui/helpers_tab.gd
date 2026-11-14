@@ -13,6 +13,7 @@ var _key := ""
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "helpers_list")  # samouczek modalny (D240)
 	add_theme_constant_override(&"separation", 8)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EventBus.life_started.connect(func(_p: Dictionary) -> void:

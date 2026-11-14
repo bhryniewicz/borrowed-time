@@ -40,8 +40,11 @@ func _ready() -> void:
 	_cards = Control.new()
 	_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_cards)
+	TutorialHint.tag(_cards, "chapel_altar")  # samouczek modalny (D240)
+	TutorialHint.tag(_cards, "chapel_parts")
 	_note = RoomFrameV3.section(NOTE)
 	_ui.add_child(_note)
+	TutorialHint.tag(_note, "chapel_note")  # samouczek modalny (D240)
 	for s: Signal in [EventBus.body_part_sacrificed, EventBus.settings_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 

@@ -86,6 +86,7 @@ func _ready() -> void:
 	_demon_anim.target = _demon
 	add_child(_demon_anim)
 	RoomBits.clickable(_demon, func() -> void: _select(&""))
+	TutorialHint.tag(_demon, "counter_demon")  # samouczek modalny (D240) – rejestr docs/grafika/hint_targets.md
 	var desk := SchemBits.art(&"counter_desk")
 	desk.position = Vector2(CX - desk.size.x * 0.5, DESK_Y)
 	add_child(desk)
@@ -110,6 +111,7 @@ func _ready() -> void:
 	_offer.position = OFFER
 	_offer.custom_minimum_size = Vector2(OFFER_W, 0)
 	_offer.mouse_filter = Control.MOUSE_FILTER_STOP
+	TutorialHint.tag(_offer, "counter_offer")
 	add_child(_offer)
 	var back := Button.new()
 	back.theme_type_variation = &"ButtonSecondary"
@@ -117,6 +119,7 @@ func _ready() -> void:
 	back.tooltip_text = tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: close_requested.emit())
+	TutorialHint.tag(back, "counter_back")
 	add_child(back)
 	back.reset_size()
 	back.position = Vector2(RoomBits.BACK_POS.x, size.y - RoomBits.BACK_POS.y - back.size.y)
@@ -186,11 +189,16 @@ func _add_item(it: Dictionary, base: Vector2) -> void:
 	spr.position = Vector2(roundf(base.x - spr.size.x * 0.5), base.y - spr.size.y - (LIFT if on else 0))
 	spr.tooltip_text = tr(str(it.get("name_key", "")))
 	RoomBits.clickable(spr, func() -> void: _select(&"" if selected == id else id))
+	TutorialHint.tag(spr, "counter_item")
+	TutorialHint.tag(spr, "counter_item_%s" % String(id))
+	if id == &"seal":  # Pieczęć (TUT_FIRST_SEAL) – towar na ladzie Lat
+		TutorialHint.tag(spr, "seal_icon")
 	_items_layer.add_child(spr)
 	if on:
 		_arrow.position = Vector2(roundf(base.x - _arrow.size.x * 0.5), spr.position.y - _arrow.size.y - 8)
 		_arrow.visible = true
 	var tag := _price_tag(it)
+	TutorialHint.tag(tag, "counter_price")
 	_items_layer.add_child(tag)
 	tag.reset_size()
 	tag.position = Vector2(roundf(base.x - tag.size.x * 0.5), base.y + 8)
@@ -337,6 +345,7 @@ func _build_offer() -> void:
 	b.text = tr("UI_BUY") if ok else (tr("UI_PICK_SHACKLE") if why_b == "pick_shackle" else \
 		tr("WHY_%s" % why_b.to_upper()))
 	b.pressed.connect(_on_buy.bind(act))
+	TutorialHint.tag(b, "counter_buy")
 	ft.add_child(b)
 	col.add_child(ft)
 

@@ -13,6 +13,7 @@ var _dirty := true
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "tab_crystals")  # samouczek modalny (D240)
 	add_theme_constant_override(&"separation", 8)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for s: Signal in [EventBus.life_started, EventBus.crystal_gained, EventBus.crystal_inserted,

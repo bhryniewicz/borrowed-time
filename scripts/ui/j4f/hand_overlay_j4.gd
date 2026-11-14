@@ -97,6 +97,7 @@ func show_hand(h: Dictionary) -> void:
 		var c: Dictionary = (cards[i] as Dictionary).duplicate()
 		c["revealed"] = true
 		fc.position = Vector2(x, CARD_TOP)
+		TutorialHint.tag(fc, "hand_card")  # samouczek modalny (D240): karta Ręki (pierwsza widoczna)
 		_row.add_child(fc)
 		fc.set_card(c)
 		if why != "":

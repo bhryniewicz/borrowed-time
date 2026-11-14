@@ -91,7 +91,7 @@ Piwnica (główny, v4 z Zsypem; pole do samego dołu, timer fali nad Zsypem, Rę
 
 ## 12. Samouczek
 
-Prowadzi głos demona: każda kwestia pada raz na całą grę, przy pierwszym pojawieniu się nowej rzeczy. Pierwsze życie jest krótkie i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Kolejne „pierwsze razy” (Ocalony, Trofeum, Koperta, Lada, Zaplecze, Schematy, Kajdany, postać) odsłaniają grę warstwa po warstwie. Szczegóły: `mechaniki/14_samouczki.md`.
+Prowadzi głos demona w **modalnym oknie** (D240): ekran ciemnieje, jeden obiekt w czerwonej ramce, kilka kroków klikanych DALEJ, piasek stoi; każda kwestia pada raz na całą grę (INTRO, wejście do pomieszczeń, pierwsze zdobycie rzeczy, rodzaje Kart Losu), a drobne reakcje zostają dymkami. Teksty tylko po polsku, robocze. Pierwsze życie jest krótkie i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Kolejne „pierwsze razy” (Ocalony, Trofeum, Koperta, Lada, Zaplecze, Schematy, Kajdany, postać) odsłaniają grę warstwa po warstwie. Szczegóły: `mechaniki/14_samouczki.md`.
 
 ## 13. Zespół i proces
 

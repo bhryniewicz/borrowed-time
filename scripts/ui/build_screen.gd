@@ -82,6 +82,7 @@ func _ready() -> void:
 	_list.position = LIST.position
 	_list.size = LIST.size
 	_root.add_child(_list)
+	TutorialHint.tag(_list, "build_list")  # samouczek modalny (D240)
 	_detail = PanelContainer.new()
 	_detail.position = DETAIL.position
 	_detail.size = DETAIL.size
@@ -89,6 +90,7 @@ func _ready() -> void:
 	_detail.clip_contents = true
 	_detail.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(_detail)
+	TutorialHint.tag(_detail, "build_detail")  # samouczek modalny (D240)
 	EventBus.currency_changed.connect(_on_any)
 	EventBus.machine_built.connect(_on_any)
 	EventBus.machine_dismantled.connect(_on_any)
@@ -153,7 +155,9 @@ func refresh() -> void:
 	_fill_line(defs)
 	UiBits.clear(_list)
 	for d: MachineDef in defs:
-		_list.add_child(_card(d))
+		var card := _card(d)
+		TutorialHint.tag(card, "build_machine_card")  # samouczek modalny (D240): pierwsza karta Maszyny na liście
+		_list.add_child(card)
 	_fill_detail(DB.machine(focus) as MachineDef)
 	_smith_text.text = _smith_line()
 
@@ -253,6 +257,7 @@ func _left_panel() -> Control:
 	t2r.add_child(UiBits.icon(&"icon_slot", 1))
 	_slots_tag = UiBits.label("", &"LabelLabel")
 	t2r.add_child(_slots_tag)
+	TutorialHint.tag(_slots_tag, "build_slots")  # samouczek modalny (D240)
 	t2.add_child(t2r)
 	tags.add_child(t2)
 	p.add_child(tags)
@@ -607,7 +612,9 @@ func _buy_row(a: Dictionary) -> Control:
 		bc.add_child(_cost_chips(a))
 	box.add_child(bc)
 	row.add_child(box)
+	TutorialHint.tag(box, "build_cost")  # samouczek modalny (D240)
 	var b := Button.new()
+	TutorialHint.tag(b, "build_confirm")
 	b.theme_type_variation = &"ButtonLg"
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(150, 88)

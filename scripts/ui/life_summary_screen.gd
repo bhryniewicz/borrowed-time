@@ -244,6 +244,8 @@ func _rows(page: Control) -> void:
 	tm.add_child(tr_row)
 	tot.add_child(tm)
 	v.add_child(tot)
+	TutorialHint.tag(tot, "summary_scars")  # samouczek modalny (D240)
+	TutorialHint.tag(tot, "scars")
 	v.add_child(_sep(14))
 
 
@@ -288,6 +290,7 @@ func _score(page: Control) -> void:
 	sc.position = Vector2(RIGHT_X + 2, 198)
 	sc.size = Vector2(RIGHT_W - 2, 280)
 	page.add_child(sc)
+	TutorialHint.tag(sc, "summary_score")  # samouczek modalny (D240)
 	var c := UiBits.vbox(10)
 	sc.add_child(c)
 	var hr := UiBits.hbox(0)

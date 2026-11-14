@@ -54,12 +54,17 @@ func _ready() -> void:
 	_kettles = Control.new()
 	_kettles.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_kettles)
+	TutorialHint.tag(_kettles, "alembic")  # samouczek modalny (D240)
+	TutorialHint.tag(_kettles, "alembic_kettle")
 	_thr = RoomFrameV3.section(THR)
 	_ui.add_child(_thr)
+	TutorialHint.tag(_thr, "alembic_threshold")  # samouczek modalny (D240)
 	_table = RoomFrameV3.section(TABLE)
 	_ui.add_child(_table)
+	TutorialHint.tag(_table, "alembic_table")  # samouczek modalny (D240)
 	_stock = RoomFrameV3.section(STOCK)
 	_ui.add_child(_stock)
+	TutorialHint.tag(_stock, "alembic_stock")  # samouczek modalny (D240)
 	refresh()
 
 

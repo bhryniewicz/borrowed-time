@@ -68,11 +68,13 @@ func _ready() -> void:
 	_side.custom_minimum_size = SIDE.size
 	_side.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_side)
+	TutorialHint.tag(_side, "character_info")  # samouczek modalny (D240)
 	_begin_box = UiBits.panel(&"PanelScoreScab")
 	_begin_box.position = BEGIN_BOX.position
 	_begin_box.size = BEGIN_BOX.size
 	_begin_box.custom_minimum_size = BEGIN_BOX.size
 	add_child(_begin_box)
+	TutorialHint.tag(_begin_box, "character_begin")  # samouczek modalny (D240)
 	_build_dock()
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply())
@@ -165,6 +167,7 @@ func _build_window() -> void:
 	scene.add_child(_plinth)
 	_portrait = CharBits.art(&"char_condemned", PORTRAIT_BOX, true)
 	scene.add_child(_portrait)
+	TutorialHint.tag(_portrait, "character_portrait")  # samouczek modalny (D240)
 	var cnt := UiBits.panel(&"PanelCount")
 	cnt.position = Vector2(24, 22)
 	_count = UiBits.label("", &"LabelLabel", Pal.BONE)
@@ -184,6 +187,8 @@ func _arrow(left: bool, pos: Vector2) -> Control:
 	a.custom_minimum_size = a.size
 	a.mouse_filter = Control.MOUSE_FILTER_STOP
 	a.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	TutorialHint.tag(a, "character_arrows")  # samouczek modalny (D240)
+	TutorialHint.tag(a, "character_arrow_left" if left else "character_arrow_right")
 	var col := UiBits.vbox(14)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	var ic := UiBits.icon(&"icon_select_arrow_left" if left else &"icon_select_arrow_right", 4)
@@ -211,6 +216,7 @@ func _build_dock() -> void:
 	_thumbs.position = Vector2(WIN.position.x, ROSTER_Y)
 	_thumbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_thumbs)
+	TutorialHint.tag(_thumbs, "character_thumbs")  # samouczek modalny (D240)
 	var rp := UiBits.panel(&"PanelCharSide")
 	rp.position = ROSTER_PANEL.position
 	rp.size = ROSTER_PANEL.size

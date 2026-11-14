@@ -242,6 +242,9 @@ func available_actions() -> Array[Dictionary]:
 	if menu_open and alive:
 		GameMenu.pause_actions(out)
 		return out
+	if TutorialSystem.modal_active():  # D240: okno samouczka – tylko tutorial_next (+ Esc / quit)
+		GameMenu.tutorial_modal_actions(out, alive)
+		return out
 	out.append(_action(&"noop", KIND_WAIT, {}, {}, alive, why, "ACTION_NOOP"))
 	var has_speech := alive and Run.demon != null and not Run.demon.current.is_empty()
 	out.append(_action(&"dismiss_speech", KIND_UI, {}, {}, has_speech,
@@ -295,6 +298,11 @@ func available_actions() -> Array[Dictionary]:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
 	return out
+
+
+## D240: otwarte okno samouczka (pola jak tutorial_step) albo {} – UI sprawdza po otwarciu ekranu.
+func tutorial_active() -> Dictionary:
+	return TutorialSystem.active_json()
 
 
 ## Z24 (D225, D228): pay_tribute {currency: blood|souls} – tylko w oknie decyzji Daniny (stan demanded);
@@ -647,6 +655,7 @@ func decide(action: Dictionary) -> Dictionary:
 	var listed := _find_listed(id, params)
 	if listed.is_empty() or not bool(listed.get("enabled", false)):
 		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() else "unlisted"
+		why = String(TutorialSystem.WHY_MODAL) if listed.is_empty() and TutorialSystem.modal_active() else why
 		EventBus.emit(&"action", {"id": String(id), "params": params, "ok": false, "reason": why})
 		return {"ok": false, "reason": String(REASON_NOT_AVAILABLE), "result": {"why_disabled": why}}
 	EventBus.emit(&"action", {"id": String(id), "params": params, "ok": true})
@@ -656,6 +665,8 @@ func decide(action: Dictionary) -> Dictionary:
 			pass
 		&"dismiss_speech":
 			result = {"dismissed": Run.demon.dismiss()}
+		&"tutorial_next":
+			result = TutorialSystem.next()
 		&"pay_tribute":
 			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])))
 		&"debug_add_sand":
@@ -1331,6 +1342,7 @@ func snapshot() -> Dictionary:
 		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": start_flow_json(),
 		"menu": menu_json(),
+		"tutorial": tutorial_active(),
 		"actions": _actions_json(),
 	}
 

@@ -363,6 +363,10 @@ func _build_world() -> void:
 		g.picked.connect(_on_picked)
 		g.tooltip_text = "%s · %s" % [CogBits.name_of(n), CogBits.node_value(n, false)] if id != "hub" \
 			else CogBits.name_of(n)
+		# samouczek modalny (D240): napęd `upgrade_hub`, każda zębatka `cog_<id>`, pierwsza do kupienia `cog_open`
+		TutorialHint.tag(g, "upgrade_hub" if id == "hub" else "cog_%s" % id)
+		if str(n["state"]) == "available":
+			TutorialHint.tag(g, "cog_open")
 		_nodes.add_child(g)
 		_gears[id] = g
 		if id != "hub":
@@ -774,9 +778,12 @@ func _build_side() -> void:
 
 func _build_panel() -> void:
 	UiBits.clear(_side)
-	_side.add_child(_sand_box())
+	var sbox := _sand_box()
+	TutorialHint.tag(sbox, "upgrade_sand")  # samouczek modalny (D240)
+	_side.add_child(sbox)
 	_card = NodeCard.new()
 	_card.install_requested.connect(_install)
+	TutorialHint.tag(_card, "upgrade_card")  # samouczek modalny (D240): karta zębatki – koszt, INSTALL
 	_side.add_child(_card)
 	_card.show_node(_card_node(selected), _action(selected), Hourglass.sand_s())
 	_side.add_child(_totals_box())
