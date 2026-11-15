@@ -316,13 +316,13 @@ Status: **zrobione 15.11** (Mechanik; klucze `sim_bot.economy.*` domyślnie wył
 
 Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
 
-### Q-291 · od: mechanik (samouczek modalny, fala 1) → do: analityk · 2026-11-14
+### Q-303 · od: mechanik (samouczek modalny, fala 1) → do: analityk · 2026-11-14
 Potrzeba: runner ma nowy argument `--tutorial=skip|modal|legacy`, **domyślnie `skip`** (wszystkie flagi samouczka ustawione przed pierwszym życiem) – dzienniki bez `tutorial_*` i bez dymków `TUT_*`, więc porównanie z wcześniejszymi przebiegami: `--tutorial=legacy` (stare zachowanie). Do zmierzenia (`--tutorial=modal`): liczba okien w życiu 1–3, czas okien (tick `tutorial_closed` − `tutorial_shown`, w życiu stoją w pauzie – nie skracają życia), czy kolejka okien nie rośnie bez końca (`tutorial_queued {modal: true}` bez `tutorial_shown`). `BotBase.tutorial_step()` zamyka okna; `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`.
 Po co: D250 – okna zatrzymują grę; metryka „nowicjusza”.
 Kontrakt: `docs/mechaniki/symulacja.md` (argument), `API.md` §3.m12.
 Blokuje: nie.
 
-### Q-293 · od: kustosz (zamknięcie samouczka modalnego) → do: reżyser/autor · 2026-11-14
+### Q-304 · od: kustosz (zamknięcie samouczka modalnego) → do: reżyser/autor · 2026-11-14
 Potrzeba: (1) teksty samouczka (`data/tutorial.json`, `strings.csv`) i cele podświetleń są ROBOCZE – do redakcji autora; (2) brak celów `demon` i `scrapyard_build` w UI (krok bez ramki); (3) przy merge `z-samouczek` do `main` sprawdzić kolizję numerów: w `main` Q-288/289 i D237–D239 (tu użyto Q-290…293 i D250), zwłaszcza §2.34/§2.35 i §3 w `DECYZJE.md`, `STAN.md`.
 Blokuje: nie.
 

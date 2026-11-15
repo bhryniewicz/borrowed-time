@@ -682,6 +682,6 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Odczyt aktywnego okna | – | `GameAPI.tutorial_active()` | |
 | Flaga INTRO | – | `INTRO` (zastępuje `FIRST_SAND`) | 14 kroków na starcie pierwszego życia |
 | Flagi pomieszczeń / kart / innych | – | `FIRST_ROOM_*` (build, choir, alembic, hooks, scrapyard, envelope, hand, shackles, demon_scene), `FIRST_CARD_*` (time, parts, crystal, currency, boon, years, summon, pact), `FIRST_TRIBUTE`, `FIRST_CHARACTER_UNLOCK` | raz na grę |
-| Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-291 |
+| Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-303 |
 | Lata w HUD | YEARS | wyświetlane `lata/Próg` (np. 10/100) | D250 |
 
