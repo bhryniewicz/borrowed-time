@@ -47,7 +47,7 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 
 | Źródło | Ile | Ograniczenie | Plik |
 | --- | --- | --- | --- |
-| Start życia | 180 s | + Sand Reserve +30 s, Deep Reserve +60 s; Pact of Hours −60 s | – |
+| Start życia | 600 s (10:00, D238) | + Sand Reserve +30 s, Deep Reserve +60 s; Pact of Hours −60 s | – |
 | Zabójstwo (każde, też „nic” z ofiary jednej waluty) | +1 s | max 15 s w każdym oknie 60 s | `02` |
 | Spalone Trofeum zwykłe | +20 s | taca max 4; auto-spalenie przy pełnej tacy też daje +20 s | `08` |
 | Zegar (Trofeum Zegarmistrza) | +30 s | po spaleniu | `08` |
