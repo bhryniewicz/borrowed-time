@@ -196,10 +196,8 @@ func _top_bar() -> Control:
 
 func _fill_top() -> void:
 	UiBits.clear(_top)
-	var back := Button.new()
-	back.theme_type_variation = &"ButtonSecondary"
-	back.text = tr("UI_BACK_TO_CELLAR")
-	back.tooltip_text = tr("UI_ESC")
+	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
+	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: close_requested.emit())
 	_top.add_child(back)
@@ -621,18 +619,14 @@ func _buy_row(a: Dictionary) -> Control:
 	box.add_child(bc)
 	row.add_child(box)
 	TutorialHint.tag(box, "build_cost")  # samouczek modalny (D250)
-	var b := Button.new()
-	TutorialHint.tag(b, "build_confirm")
-	b.theme_type_variation = &"ButtonLg"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(150, 88)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var ok := not a.is_empty() and bool(a.get("enabled", false))
+	var b := PlaqueButton.make(tr("UI_BUILD") if ok else (tr("UI_NO_SCHEMATIC_SHORT") if a.is_empty()
+		else MachineRow.why_text(a)), Vector2(150, 64), ok)
+	TutorialHint.tag(b, "build_confirm")
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.disabled = not ok
-	b.text = tr("UI_BUILD") if ok else (tr("UI_NO_SCHEMATIC_SHORT") if a.is_empty() else MachineRow.why_text(a))
-	b.clip_text = true
-	if not ok and not a.is_empty():
-		b.add_theme_font_size_override(&"font_size", 16)
 	b.pressed.connect(_on_build.bind(a))
 	row.add_child(b)
 	return row

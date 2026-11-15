@@ -30,7 +30,7 @@ docs/
 ├── KONCEPT.md                 ← cała gra w 15 minut (aktualny Koncept po wszystkich decyzjach)
 ├── balans.md                  ← Krew / Dusze / 50/50, wszystkie liczby i ceny w tabelach, szanse, alarmy Analityka
 ├── SLOWNIK.md                 ← PL ↔ EN ↔ id w kodzie, klasy Resource, pola, sygnały EventBus, akcje GameAPI, nazwy zakazane
-├── STYL_GRAFICZNY.md          ← ściąga z systemu designu: paleta 17 tokenów (UI), typografia, zasady; ilustracje v3 wg D175
+├── STYL_GRAFICZNY.md          ← ściąga z systemu designu: paleta 21 tokenów (UI), typografia, zasady; ilustracje v3 wg D175
 ├── mechaniki/                 ← każda mechanika osobno, od góry do dołu (zasady, brzegi, ekran, dane, samouczek, co mierzy Analityk)
 │   ├── 00_przeglad_petla_gry.md
 │   ├── 01_klepsydra_i_czas.md

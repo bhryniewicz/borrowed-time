@@ -36,6 +36,9 @@ const V3_CHUTE_POS := Vector2(96, 60)  # 60 + 36·K, 60
 const V3_RING_DX := 23  # środek pierścienia − lewa krawędź wycinka (src 270 − 247) ×K
 const V3_MOUNT_DX := 12
 const V3_RING_Y := 112  # 60 + 52·K
+## Tło cellar4-bg (decyzja autora 15.11): na ścianie widać tylko tło – Zsyp, poświata i pierścienie to wycinki
+## starego tła, więc są niewidoczne (zostają jako strefy: klik Zsypu, kotwica timera, pozycje ofiar, iskry kucia).
+const HIDE_WALL_PROPS := true
 
 var _wall: TextureRect
 var _chute: TextureRect
@@ -76,7 +79,10 @@ func _ready() -> void:
 	_chute.mouse_filter = Control.MOUSE_FILTER_STOP
 	_chute.gui_input.connect(_on_chute_input)
 	add_child(_chute)
+	if HIDE_WALL_PROPS:
+		_chute.self_modulate.a = 0.0
 	_light = UiAssets.sprite(&"cellar_chute_light")
+	_light.visible = not HIDE_WALL_PROPS
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_light.material = add
@@ -218,6 +224,8 @@ func _build_rings(n: int) -> void:
 		r.position = Vector2(x0, RING_Y)
 		if UiAssets.is_art(rid):
 			r.position = Vector2(cx - (V3_MOUNT_DX if locked else V3_RING_DX), V3_RING_Y)
+		if HIDE_WALL_PROPS:
+			r.self_modulate.a = 0.0
 		add_child(r)
 		move_child(r, _wall.get_index() + 1)
 		_rings.append(r)

@@ -45,7 +45,6 @@ func _rebuild() -> void:
 	_col.add_child(resume)
 	var st := MenuBits.button(tr("UI_MENU_SETTINGS"), &"ButtonMenu", w)
 	st.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
 		get_tree().call_group(&"main", &"show_screen", &"settings"))
 	_col.add_child(st)
 	var mm := MenuBits.action_button(&"main_menu", "UI_PAUSE_MAIN_MENU", &"ButtonMenu", {}, w)

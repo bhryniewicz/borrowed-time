@@ -172,27 +172,16 @@ func _build_cards() -> void:
 
 
 func _build_actions() -> void:
-	_no_btn = Button.new()
-	_no_btn.theme_type_variation = &"ButtonSecondary"
+	_no_btn = PlaqueButton.make(tr("UI_NO_PACT"), Vector2(436, 75))
 	_no_btn.focus_mode = Control.FOCUS_NONE
 	_no_btn.position = Vector2(914, ACTIONS_Y)
-	_no_btn.size = Vector2(436, 72)
-	_no_btn.text = tr("UI_NO_PACT")
-	_no_btn.add_theme_font_size_override(&"font_size", 32)
 	_no_btn.pressed.connect(func() -> void: _choose("" if _choice == NONE else NONE))
 	_no_btn.mouse_entered.connect(func() -> void: _set_say("PACT_SAY_NONE"))
 	add_child(_no_btn)
 	TutorialHint.tag(_no_btn, "pact_none")  # samouczek modalny (D250)
-	_seal_btn = Button.new()
+	_seal_btn = PlaqueButton.make("", Vector2(378, 75), true)
 	_seal_btn.focus_mode = Control.FOCUS_NONE
 	_seal_btn.position = Vector2(1380, ACTIONS_Y)
-	_seal_btn.size = Vector2(378, 72)
-	_seal_btn.icon = UiAssets.texture(&"pact_seal_pact_of_flesh")
-	_seal_btn.expand_icon = true
-	_seal_btn.add_theme_constant_override(&"icon_max_width", 34)
-	_seal_btn.add_theme_constant_override(&"h_separation", 16)
-	_seal_btn.add_theme_font_size_override(&"font_size", 32)
-	_seal_btn.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_seal_btn.pressed.connect(_seal)
 	add_child(_seal_btn)
 	TutorialHint.tag(_seal_btn, "pact_seal")  # samouczek modalny (D250)
@@ -277,8 +266,8 @@ func _apply() -> void:
 	for i in _cards.size():
 		_cards[i].set_selected(_choice != NONE and _choice != "" and _cards[i].view.get("id", "") == _choice)
 	var none := _choice == NONE
-	_no_btn.theme_type_variation = &"ButtonPrimary" if none else &"ButtonSecondary"
-	_seal_btn.theme_type_variation = &"ButtonSecondary" if none else &"ButtonPrimary"
+	_no_btn.primary = none
+	_seal_btn.primary = not none
 	_seal_btn.text = tr("UI_GO_WITHOUT") if none else tr("UI_SEAL_PACT")
 	_seal_btn.disabled = _choice == "" or not bool(_pact_action(_choice).get("enabled", false))
 

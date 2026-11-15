@@ -49,22 +49,31 @@ func _build() -> void:
 	add_child(col)
 
 
+## Opcja klasy (D261, Q-321): sprite pomocnika ×3 nad tabliczką `PlaqueButton` z nazwą klasy (para wyboru – bez
+## lampki), pod nią rodziny Maszyn albo powód blokady. Klik tabliczki albo sprite'a → `picked`.
 func _option(cls: StringName, a: Dictionary) -> Control:
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = OPT
 	var ok := bool(a.get("enabled", false))
-	b.disabled = not ok
 	var col := UiBits.vbox(6)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	col.custom_minimum_size = OPT
+	col.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var spr := SurvivorBits.class_sprite(cls, SPRITE_SCALE)
 	spr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(spr)
-	var n := UiBits.label(SurvivorBits.class_name_text(cls), &"LabelLabel", null if ok else Pal.FLESH_DARK)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(n)
+	var b := PlaqueButton.make_plain(SurvivorBits.class_name_text(cls), Vector2(OPT.x, 64))
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.disabled = not ok
+	if not ok:
+		b.tooltip_text = SurvivorBits.why(a)
+	b.pressed.connect(func() -> void: picked.emit(a))
+	col.add_child(b)
+	if ok:
+		spr.mouse_filter = Control.MOUSE_FILTER_STOP
+		spr.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		spr.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				picked.emit(a))
 	var fam := _families(cls, a)
 	if fam != "":
 		var f := UiBits.label(fam, &"LabelLabel", Pal.BONE_SHADE if ok else Pal.FLESH_DARK)
@@ -74,11 +83,7 @@ func _option(cls: StringName, a: Dictionary) -> Control:
 		var w := UiBits.label(SurvivorBits.why(a), &"LabelLabel", Pal.FLESH_DARK)
 		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(w)
-	b.add_child(col)
-	col.resized.connect(func() -> void: b.custom_minimum_size = Vector2(OPT.x, col.get_combined_minimum_size().y + 24))
-	b.custom_minimum_size = Vector2(OPT.x, col.get_combined_minimum_size().y + 24)
-	b.pressed.connect(func() -> void: picked.emit(a))
-	return b
+	return col
 
 
 ## Rodziny Maszyn klasy: `preview.families` akcji albo `HelperDef.families` (M6, Mechanik).

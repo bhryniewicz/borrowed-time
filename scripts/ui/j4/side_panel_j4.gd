@@ -313,16 +313,13 @@ func _on_family(fam: StringName) -> void:
 
 ## THE MACHINE (drzewko Maszyny, M10) – w liście BUILD (w J4 nie ma go na panelu): ButtonSecondary 44 px.
 func _machine_button() -> Control:
-	var b := Button.new()
-	b.name = "MachineButton"
-	b.theme_type_variation = &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 44)
 	var row := UiBits.hbox(4)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(UiAssets.sprite(&"icon_cog_hub", 2))
 	row.add_child(UiBits.label(tr("UI_UT_HUD_TIP"), &"LabelLabel"))
-	b.add_child(row)
+	var b := PlaqueButton.with_content(row, 64, false, false)
+	b.name = "MachineButton"
+	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(func() -> void: GameAPI.decide({"id": "open_upgrade_tree"}))
 	TutorialHint.tag(b, "upgrade_button")  # samouczek modalny (D250)
 	return b

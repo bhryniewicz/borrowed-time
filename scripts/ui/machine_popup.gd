@@ -246,14 +246,10 @@ func _crystal_desc(cid: String, fam: String) -> String:
 
 func _dismantle_row(dismantle: Dictionary) -> Control:
 	var row := UiBits.hbox(12)
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonSecondary"
-	b.add_theme_font_size_override(&"font_size", 16)
-	b.add_theme_font_override(&"font", get_theme_font(&"font", &"LabelLabel"))
+	var refund := int((dismantle.get("preview", {}) as Dictionary).get("refund_scrap", 0))
+	var b := PlaqueButton.make(tr("UI_DISMANTLE_FMT").format({"n": refund}), Vector2(0, 64))
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	b.focus_mode = Control.FOCUS_NONE
-	var refund := int((dismantle.get("preview", {}) as Dictionary).get("refund_scrap", 0))
-	b.text = tr("UI_DISMANTLE_FMT").format({"n": refund})
 	b.disabled = dismantle.is_empty() or not bool(dismantle.get("enabled", false))
 	if b.disabled:
 		b.tooltip_text = tr("WHY_%s" % str(dismantle.get("why_disabled", "busy")).to_upper())

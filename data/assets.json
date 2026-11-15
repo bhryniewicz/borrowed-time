@@ -1374,9 +1374,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py",
       "display_scale": 1.00636,
-      "filter": "linear",
+      "filter": "nearest",
       "note": "Piwnica v4 (Z05, D222): całe pole do dołu ekranu; cellar_floor leży w nim w (66,4) – w świecie (60,60) − (66,4)×K"
     },
     {
@@ -1390,9 +1390,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
       "display_scale": 1.00636,
-      "filter": "linear",
+      "filter": "nearest",
       "note": "krew ograniczona – wygenerowane (czerwień → brąz), do akceptacji autora"
     },
     {
@@ -1406,9 +1406,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
       "display_scale": 1.00636,
-      "filter": "linear",
+      "filter": "nearest",
       "note": "pas ściany v4 nad idącymi ofiarami; DO NARYSOWANIA: niższa ciemna cegła bez jasnej listwy, pierścienie na łańcuchach, jedyne światło nad Zsypem (plan §4)"
     },
     {
@@ -1422,9 +1422,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183, G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183, G8 deblood)",
       "display_scale": 1.00636,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "cellar_side_wall_v4",
@@ -1437,9 +1437,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
       "display_scale": 1,
-      "filter": "linear",
+      "filter": "nearest",
       "note": "Z22: prawy panel jako ta sama ściana (x 1564…1920)"
     },
     {
@@ -1453,9 +1453,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
       "display_scale": 1,
-      "filter": "linear"
+      "filter": "nearest"
     },
     {
       "id": "cellar_chute_light",
@@ -4044,6 +4044,21 @@
       "status": "placeholder",
       "source": "art/src/theme_9p_button_warn.json"
     },
+    {"id": "ui_btn", "file": "assets/ui/buttons/menu-btn.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_hover", "file": "assets/ui/buttons/menu-btn-hover.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-hover.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_disabled", "file": "assets/ui/buttons/menu-btn-disabled.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-disabled.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_64", "file": "assets/ui/buttons/menu-btn-64.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_64_hover", "file": "assets/ui/buttons/menu-btn-64-hover.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64-hover.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_64_disabled", "file": "assets/ui/buttons/menu-btn-64-disabled.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64-disabled.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp", "file": "assets/ui/buttons/menu-btn-nolamp.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp_hover", "file": "assets/ui/buttons/menu-btn-nolamp-hover.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-hover.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp_disabled", "file": "assets/ui/buttons/menu-btn-nolamp-disabled.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-disabled.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp_64", "file": "assets/ui/buttons/menu-btn-nolamp-64.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp_64_hover", "file": "assets/ui/buttons/menu-btn-nolamp-64-hover.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64-hover.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_nolamp_64_disabled", "file": "assets/ui/buttons/menu-btn-nolamp-64-disabled.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64-disabled.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
+    {"id": "ui_btn_large", "file": "assets/ui/buttons/menu-btn-large.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large.png (15.11.2026)", "note": "PlaqueButton – zwykły; rozmiar stały, bez 9-slice"},
+    {"id": "ui_btn_large_hover", "file": "assets/ui/buttons/menu-btn-large-hover.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large-hover.png (15.11.2026)", "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; rozmiar stały, bez 9-slice"},
+    {"id": "ui_btn_large_disabled", "file": "assets/ui/buttons/menu-btn-large-disabled.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large-disabled.png (15.11.2026)", "note": "PlaqueButton – nieaktywny; rozmiar stały, bez 9-slice"},
     {
       "id": "theme_9p_pill",
       "file": "assets/theme/9p_pill.png",

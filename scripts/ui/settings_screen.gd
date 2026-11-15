@@ -89,7 +89,7 @@ func _rebuild() -> void:
 	build.uppercase = true
 	info.add_child(build)
 	foot.add_child(info)
-	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 72), true)
+	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 64), true)
 	back.name = "Back"
 	back.pressed.connect(_close)
 	foot.add_child(back)

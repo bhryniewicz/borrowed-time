@@ -1,15 +1,15 @@
 ---
 name: pixel-art
-description: Rysowanie pikselowych elementów UI i ikon „Borrowed Time” w 17 tokenach palety Full HD (od D175 ilustracje świata – Maszyny, postacie, pomieszczenia, karty, demon, tła – to ilustracja tuszem v3, nie pixel art) – skale (świat ×3, Maszyny/pomocnicy/karty ×2, rekwizyty ×5), 14 twardych zasad, rampy materiałów, warianty _reduced, siatki art/src → PNG, podgląd i wpis w data/assets.json. Używaj przy każdej nowej lub poprawianej grafice UI/ikonie pikselowej.
+description: Rysowanie pikselowych elementów UI i ikon „Borrowed Time” w 21 tokenach palety Full HD (od D175 ilustracje świata – Maszyny, postacie, pomieszczenia, karty, demon, tła – to ilustracja tuszem v3, nie pixel art) – skale (świat ×3, Maszyny/pomocnicy/karty ×2, rekwizyty ×5), 14 twardych zasad, rampy materiałów, warianty _reduced, siatki art/src → PNG, podgląd i wpis w data/assets.json. Używaj przy każdej nowej lub poprawianej grafice UI/ikonie pikselowej.
 ---
 
 # Pixel art
 
-**Zakres (D175, 09.11.2026):** pixel art i 17 tokenów obowiązują tylko w **UI** (ikony, ramki, panele, NinePatch, elementy HUD, fonty pikselowe). Ilustracje świata (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem v3** – dowolne kolory, przezroczystość, antyaliasing, wpis w `data/assets.json` z `filter: "linear"` + `display_scale`; zasady treści (krew osobno + `_reduced`, zieleń tylko łaska, `alarm` tylko zagrożenie, bez znaków „Piły”, twarze zakryte) obowiązują także tam. Skale ×3/×2 poniżej dotyczą starego pixel artu i elementów pikselowych.
+**Zakres (D175, 09.11.2026):** pixel art i 21 tokenów obowiązują tylko w **UI** (ikony, ramki, panele, NinePatch, elementy HUD, fonty pikselowe). Ilustracje świata (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem v3** – dowolne kolory, przezroczystość, antyaliasing, wpis w `data/assets.json` z `filter: "linear"` + `display_scale`; zasady treści (krew osobno + `_reduced`, zieleń tylko łaska, `alarm` tylko zagrożenie, bez znaków „Piły”, twarze zakryte) obowiązują także tam. Skale ×3/×2 poniżej dotyczą starego pixel artu i elementów pikselowych.
 
 Źródło prawdy: system designu (artefakt `https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K`) opisany w `docs/grafika/00_styl_i_zasady.md` (paleta §1, mapowania §2, zasady §5, skale §6, wzory §7, rampy §8, ikony §10) i `04_assety.md` (istniejące assety, **DO NARYSOWANIA**). Ten skill to skrót roboczy.
 
-## Paleta – 17 tokenów (`docs/grafika/tokens.json`; UI i kolory w kodzie)
+## Paleta – 21 tokenów (`docs/grafika/tokens.json`; UI i kolory w kodzie)
 
 | Token | Litera siatki | Hex | Rola (skrót) |
 | --- | --- | --- | --- |
@@ -29,6 +29,10 @@ description: Rysowanie pikselowych elementów UI i ikon „Borrowed Time” w 17
 | `grace` | `G` | `#9ad37f` | **tylko łaska**: Spowiednik, kwas/gaz/prąd/kroplówka |
 | `grace-dark` | `g` | `#4f8a4c` | cień i opary łaski |
 | `ink` | `K` | `#000000` | krawędzie UI i twarde cienie (NinePatch) – **nie w sprite'ach świata, nie jako wypełnienie** |
+| `void-deep` | `X` | `#0d0c0f` | najgłębsza czerń tabliczek przycisków (D262) |
+| `iron-shadow` | `I` | `#141317` | cień żelaza tabliczek (D262) |
+| `scab-dark` | `S` | `#3a1416` | ciemna rdza/krew na tabliczkach (D262) |
+| `scab-deep` | `s` | `#2a1517` | najciemniejsza rdza/krew (D262) |
 | `bulb-glow` | – | `rgba(243,216,216,0.08)` | poświata żarówki – jedyna alfa, rysowana w scenie, **nie w PNG** |
 
 PNG: alfa tylko 0 albo 255, kolory tylko z tokenów (harness `grafika` sprawdza każdy plik). Wyjątek alfy: przygaszone ikony niewyrytych perków robi scena (`modulate`), nie plik. Rampa za krótka → dither 2 tokenów; nowy kolor tylko przez propozycję w `docs/DECYZJE.md`.

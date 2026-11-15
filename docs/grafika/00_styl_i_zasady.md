@@ -6,15 +6,15 @@ Gra: **Godot 4, Full HD 1920×1080**. Tokeny kolorów skopiowane 1:1: [`tokens.j
 
 > **Wygląd v3 – kanon (D175, 09.11.2026).** Dwa rodzaje grafiki:
 > - **Ilustracje świata v3** (Maszyny, ofiary, pomocnicy, postacie, demon, pomieszczenia, mapa Zaplecza, Lada, karty, Koperty, tła, plamy, ikony v3) – ilustracja tuszem: gładkie formy, **dowolne kolory, przezroczystość, antyaliasing**, filtr **liniowy** na węźle. W `data/assets.json`: `scale: 1`, `filter: "linear"`, `display_scale` (rozmiar na ekranie = `size × display_scale`, ułamki dozwolone). Źródło: paczka `~/Downloads/borrowed-time-v3-game` (pakiety `art/v3/manifest_*.json`, pliki `assets/sprites/v3/`). Obecne grafiki v3 w grze są zaakceptowane.
-> - **UI** (Theme, NinePatch `9p_*`, ramki, przyciski, plakietki, paski, fonty, pikselowe ikony UI bez `filter: "linear"`) – **pixel art i 17 tokenów bez zmian**; ten plik w §1, §3–§5, §7 i §10 opisuje właśnie UI.
+> - **UI** (Theme, NinePatch `9p_*`, ramki, przyciski, plakietki, paski, fonty, pikselowe ikony UI bez `filter: "linear"`) – **pixel art i 21 tokenów** (17 + 4 z grafiki przycisków od 15.11.2026); ten plik w §1, §3–§5, §7 i §10 opisuje właśnie UI.
 >
 > Zasady §5 oznaczone **(UI)** nie dotyczą ilustracji v3; pozostałe (krew osobno, ruch klatkami, zieleń = łaska, `alarm` = zagrożenie, ukryta rzadkość, bez „Piły”, zakryte twarze) obowiązują wszystkich. Kopia systemu z 28.10 w `docs/grafika/assets/` jest nieaktualna w części ilustracji.
 
 ---
 
-## 1. Paleta – 17 tokenów
+## 1. Paleta – 21 tokenów
 
-Jedyny motyw: `dark` „Piwnica”. **W UI i w kolorach w kodzie (`Pal`, `.tscn`/`.tres`) nic spoza tokenów.** Nowy kolor UI = decyzja autora, nie grafika. Ilustracje v3 nie podlegają limitowi tokenów (D175); role kolorów z §2 obowiązują w nich znaczeniowo (np. zieleń = łaska). Paleta do Aseprite/Pixelorama powstaje skryptem z `tokens.json` (patrz `01_przeniesienie_do_godota.md` §2).
+Jedyny motyw: `dark` „Piwnica”. 15.11.2026 (decyzja autora, Q-320): do 17 tokenów doszły 4 kolory z grafiki przycisków `PlaqueButton` (`void-deep`, `iron-shadow`, `scab-dark`, `scab-deep`); autor zapowiada dalsze zmiany kolorystyki – liczba tokenów idzie z `tokens.json` / `tools/sync_palette.py`, harness nie ma jej na sztywno. **W UI i w kolorach w kodzie (`Pal`, `.tscn`/`.tres`) nic spoza tokenów.** Nowy kolor UI = decyzja autora, nie grafika. Ilustracje v3 nie podlegają limitowi tokenów (D175); role kolorów z §2 obowiązują w nich znaczeniowo (np. zieleń = łaska). Paleta do Aseprite/Pixelorama powstaje skryptem z `tokens.json` (patrz `01_przeniesienie_do_godota.md` §2).
 
 | Token | Hex | Rola | Wolno | Nie wolno |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,13 @@ Jedyny motyw: `dark` „Piwnica”. **W UI i w kolorach w kodzie (`Pal`, `.tscn`
 | `grace` | `#9ad37f` | Światło łaski: ognik, strony księgi i promień Spowiednika; gałąź Pomocnicy na Drzewie Blizn; licznik ocalonych; w Maszynach **kwas, gaz, trucizna, prąd, kroplówka**; w UI część „przeżycie” paska szans, ramka karty Ocalonego, plakietka `grace`, kreska pod pracującym Spowiednikiem. | ramki, paski, kwadraciki, substancje | **nigdy kolor liter**, farba, metal, ogólne tło, przyciski |
 | `grace-dark` | `#4f8a4c` | Obrzeża promienia i gasnący ognik, dither sektora Pomocników, kafelek Ocalałych w rozliczeniu, cień pod paskiem `grace`, opary i cień zielonych substancji, poświata Łask na ilustracjach kart. | jak `grace` | jak `grace` |
 | `ink` | `#000000` | Twarde krawędzie 2/4 px (HD 3–4 px) paneli, kafli, okien, przycisków; twarde cienie 4/6 px w prawo-dół; cień timera. | krawędzie, cienie, tło `UnlockBanner` | duże wypełnienia |
+| `void-deep` | `#0d0c0f` | Najgłębsza czerń (15.11.2026, Q-320): wnęki i szczeliny tabliczek przycisków `PlaqueButton` (`assets/ui/buttons/`), najciemniejszy cień żelaza pod `void`. | materiał tabliczek, najgłębszy cień żelaza | tekst, tło ekranu |
+| `iron-shadow` | `#141317` | Cień żelaza (15.11.2026): cieniowanie lica i krawędzi tabliczek przycisków, między `void-deep` a `void`. | materiał żelaza | tekst |
+| `scab-dark` | `#3a1416` | Ciemna rdza / stara krew (15.11.2026): zacieki rdzy na tabliczkach przycisków, ciemniejszy odcień `scab`. | rdza, stara krew w materiale | tekst, zagrożenie (to `alarm`) |
+| `scab-deep` | `#2a1517` | Najciemniejsza rdza (15.11.2026): cień zacieków `scab-dark`, przejście rdzy w `void`. | rdza w materiale | tekst |
 | `bulb-glow` | `rgba(243,216,216,0.08)` | Poświata żarówki: pierścień 6 px, zewnętrzny 14 px z alfą 0.05; poświata pod najechanym węzłem Blizn. | tylko to | – **jedyny półprzezroczysty kolor** |
+
+Litery siatek dla nowych tokenów: `X` `void-deep`, `I` `iron-shadow`, `S` `scab-dark`, `s` `scab-deep`.
 
 Pomocnicza intuicja: 6 kolorów bazowych (`void`, `panel`, `bone`, `flesh`, `alarm`, `grace`) + odcienie + `ink` i `bulb-glow`. Rampy materiałów w §8.
 

@@ -197,22 +197,18 @@ func _tick_bars(ch: Dictionary) -> void:
 
 
 ## `+1 PLACE · 50` (ikona Dusz): `choir_buy_seat`; brak Dusz → cena `alarm` i przycisk wyłączony.
-func _buy_button(a: Dictionary) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"Button"
-	b.focus_mode = Control.FOCUS_NONE
+func _buy_button(a: Dictionary) -> PlaqueButton:
 	var ok := bool(a.get("enabled", false))
-	b.disabled = not ok
 	var row := UiBits.hbox(10)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.add_child(UiBits.label(tr("UI_PLUS_PLACE").trim_suffix(" ·"), &"LabelTitle", null if ok else Pal.FLESH_DARK))
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(UiBits.label(tr("UI_PLUS_PLACE").trim_suffix(" ·"), &"LabelTitle",
+		Pal.BONE_SHADE if ok else Pal.FLESH_DARK))
 	var poor := not ok and str(a.get("why_disabled", "")) == "no_souls"
 	row.add_child(RoomBits.price_row("souls", int((a.get("cost", {}) as Dictionary).get("souls", 0)), &"LabelTitle",
 		poor))
-	b.add_child(row)
-	var fit := func() -> void: b.custom_minimum_size = row.get_combined_minimum_size() + Vector2(32, 20)
-	row.minimum_size_changed.connect(fit)
-	fit.call()
+	var b := PlaqueButton.with_content(row)
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not ok
 	if not ok:
 		b.tooltip_text = SurvivorBits.why(a)
 	b.pressed.connect(func() -> void: SurvivorBits.decide(a))

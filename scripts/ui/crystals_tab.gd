@@ -108,7 +108,7 @@ func _insert_button(a: Dictionary) -> Button:
 			var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
 			if def != null:
 				name = "%s #%d" % [tr(def.name_key), mid]
-	var b := RoomBits.small_button(tr("UI_INSERT_FMT").format({"m": name}), bool(a.get("enabled", false)))
+	var b := RoomBits.panel_button(tr("UI_INSERT_FMT").format({"m": name}), bool(a.get("enabled", false)))
 	b.disabled = not bool(a.get("enabled", false))
 	if b.disabled:
 		b.tooltip_text = tr("WHY_%s" % str(a.get("why_disabled", "unknown")).to_upper())

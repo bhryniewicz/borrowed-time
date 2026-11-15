@@ -9,6 +9,8 @@ Skrypty: `scripts/ui/cellar.gd` (korzeń: zaznaczenie, przeciąganie, dymek Masz
 
 Źródło: makieta `docs/przeglad_13_11/ekrany/ScreenCellar-v4.html` + `ScreenCellar-v4-podglad.png` (= system designu `project/views/ScreenCellar-v4.html`, karta `CellarV4Proposal`), plan `docs/przeglad_13_11/plan/borrowed-time-plan-zmian.md` §4–5, D222 (makieta 1:1), `mechaniki/API.md` §4.12. Opisy niżej (M1–J4) są historyczne tam, gdzie się różnią. Zrzuty: `~/Downloads/v3-zrzuty/14_przeglad/z05/` (sonda `tests/scenes/z05_screens_probe.tscn`, stany `cellar`, `full`, `tips`, `reduced`, `door`; 1920×1080, 1280×800, 1280×720, 2560×1440).
 
+> **Tło 15.11 (od autora):** nowy, przyciemniony master `cellar4-bg` 1169×896 (`_incoming/tlo/cellar4-bg.png` → `art/v3/src/cellar4-bg-1169.png`; jest też wariant ×1,31 `cellar4-bg-1532.png`, nieużyty). `art/v3/gen_cellar_v4.py` skaluje go do 1548×1080 **NEAREST** (było LANCZOS) – piksele ostre, decyzja autora. Tekstury `cellar_floor_v4`, `cellar_wall_v4`, `cellar_side_wall_v4` (+ `_reduced`) mają w `data/assets.json` `filter: "nearest"`: `UiAssets` traktuje je jak ilustrację v3 (rozmiar z `display_scale`), ale węzeł dostaje `TEXTURE_FILTER_NEAREST`; import Lossless, bez mipmap. Bez modulate/shaderów – przyciemnienie jest w grafice (prawy panel nadal 55 % do `void` w generatorze). Zrzut: `~/Downloads/v3-zrzuty/piwnica-tlo-15-11.png`.
+
 | Strefa | Węzeł | Pozycja (px ekranu 1920×1080) | Uwagi |
 | --- | --- | --- | --- |
 | Pole gry | `PlayField` | (0, 0) 1532×1080 – **do dołu ekranu** (prawa −388, dół 0) | szary dolny pasek (`J4BottomStrip`) usunięty |

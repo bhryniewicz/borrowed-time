@@ -10,7 +10,7 @@ Dokumentacja wyglądu gry dla agentów **grafik** i **animator** (i każdego LLM
 
 | Plik | Co zawiera | Kiedy czytać |
 | --- | --- | --- |
-| [`00_styl_i_zasady.md`](00_styl_i_zasady.md) | Księga stylu: 17 tokenów (hex, rola, wolno / nie wolno), mapowania ról (rodziny, rzadkości, kryształy, gałęzie Blizn, pergamin), typografia HD, odstępy / krawędzie / cienie / bevel, 14 twardych zasad, tabela skal, wzory, rampy materiałów, świat vs UI | **zawsze przed rysowaniem** |
+| [`00_styl_i_zasady.md`](00_styl_i_zasady.md) | Księga stylu: 21 tokenów (hex, rola, wolno / nie wolno), mapowania ról (rodziny, rzadkości, kryształy, gałęzie Blizn, pergamin), typografia HD, odstępy / krawędzie / cienie / bevel, 14 twardych zasad, tabela skal, wzory, rampy materiałów, świat vs UI | **zawsze przed rysowaniem** |
 | [`01_przeniesienie_do_godota.md`](01_przeniesienie_do_godota.md) | Ustawienia projektu, `Pal.gd` z tokenów, Theme (StyleBoxy w px HD), NinePatch `9p_*.png`, fonty, tabela 50 komponentów → sceny, widok → scena, taśmy → `SpriteFrames`, shadery holo / piasku / dither, `_reduced`, „Ogranicz ruch”, struktura folderów | przed budową UI/scen w Godocie |
 | [`02_komponenty.md`](02_komponenty.md) | Katalog 50 komponentów: grupa, opis, propsy, wymiary HD, ekrany, status (aktualny / do przeróbki / wycofany) + anatomia `FateCard`, `Envelope`, `Button`, `MachineListItem`, `SchemNode`, `HelperStatus`, `Tag` | przy budowie konkretnego elementu |
 | [`03_ekrany.md`](03_ekrany.md) | 18 sekcji ekranów: strefy w px, stan, makieta, zrzut, komponenty, scena, **co w makiecie jest nieaktualne** | przy budowie ekranu |

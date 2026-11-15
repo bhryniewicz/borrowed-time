@@ -111,10 +111,8 @@ func _apply_expanded() -> void:
 	reset_size()
 
 
-func _button(cb: Callable) -> Button:
+func _button(cb: Callable) -> PlaqueButton:
 	var b := RoomBits.small_button("")
-	b.custom_minimum_size = Vector2(0, BTN_H)
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(cb)
 	return b
 

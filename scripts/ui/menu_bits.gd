@@ -5,7 +5,7 @@
 class_name MenuBits
 extends RefCounted
 
-## Szerokość przycisku menu głównego (03_ekrany §16: 468×64 w HD).
+## Szerokość i wysokość przycisku okna menu (PlaqueButton 64 px; szerokość rośnie do napisu).
 const BUTTON_W := 468
 const BUTTON_H := 64
 
@@ -34,27 +34,22 @@ static func why_text(a: Dictionary) -> String:
 	return TranslationServer.translate("WHY_%s" % why.to_upper()) if why != "" else ""
 
 
-## Przycisk menu (Silkscreen 24, 468×64). `variation` ButtonPrimary / ButtonMenu / ButtonWarn.
-static func button(text: String, variation: StringName = &"ButtonMenu", w := BUTTON_W) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = variation
-	b.text = text
-	b.custom_minimum_size = Vector2(w, BUTTON_H)
-	b.focus_mode = Control.FOCUS_ALL
-	b.mouse_entered.connect(func() -> void:
-		if not b.disabled:
-			AudioHub.play("ui_hover"))
+## Przycisk okna menu = PlaqueButton 64 px (15.11: nowa tabliczka wszędzie). `variation` dawnych wariantów Theme:
+## `ButtonPrimary` → wyróżniona (`primary`), `ButtonWarn` → napis `alarm` (`warn`), inne – zwykła. Dźwięki
+## najechania i kliknięcia gra sama tabliczka.
+static func button(text: String, variation: StringName = &"ButtonMenu", w := BUTTON_W) -> PlaqueButton:
+	var b := PlaqueButton.make(text, Vector2(w, BUTTON_H), variation == &"ButtonPrimary")
+	b.warn = variation == &"ButtonWarn"
 	return b
 
 
 ## Przycisk akcji: tekst z `label_key` akcji (albo `key`), disabled + tooltip `WHY_*` wg listy. Brak akcji → ukryty.
 static func action_button(id: StringName, key := "", variation: StringName = &"ButtonMenu", params: Dictionary = {},
-		w := BUTTON_W) -> Button:
+		w := BUTTON_W) -> PlaqueButton:
 	var a := find(id, params)
 	var b := button(TranslationServer.translate(key if key != "" else str(a.get("label_key", id))), variation, w)
 	sync(b, a)
 	b.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
 		var act := find(id, params)
 		if not act.is_empty() and bool(act.get("enabled", false)):
 			GameAPI.decide({"id": id, "params": act.get("params", {})}))

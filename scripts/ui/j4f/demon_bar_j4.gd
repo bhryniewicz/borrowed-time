@@ -150,17 +150,23 @@ func _tribute_slot() -> VBoxContainer:
 	box.visible = false
 	var row := UiBits.hbox(16)
 	for cur: String in ["blood", "souls"]:
-		var b := Button.new()
+		# 15.11: tabliczka PlaqueButton 64 px – napis `PAY · N`, ikona waluty przy prawej krawędzi lica
+		var b := PlaqueButton.make("", Vector2(0, 64))
 		b.name = "Pay_" + cur
+		var pi := UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(24, 24))
+		UiAssets.apply_filter(pi, &"icon_soul")
+		pi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pi.anchor_left = 1.0
+		pi.anchor_right = 1.0
+		pi.anchor_top = 0.5
+		pi.anchor_bottom = 0.5
+		pi.offset_left = -PlaqueButton.SHADOW - 54
+		pi.offset_right = -PlaqueButton.SHADOW - 30
+		pi.offset_top = -15
+		pi.offset_bottom = 9
+		b.add_child(pi)
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(0, 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.icon = UiAssets.texture(&"icon_blood" if cur == "blood" else &"icon_soul")
-		b.expand_icon = true
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		b.add_theme_constant_override(&"icon_max_width", 24)
-		b.add_theme_font_size_override(&"font_size", 16)
-		UiAssets.apply_filter(b, &"icon_soul")
 		b.pressed.connect(_pay_tribute.bind(cur))
 		row.add_child(b)
 		_pay[cur] = b

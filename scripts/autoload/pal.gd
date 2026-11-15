@@ -19,6 +19,10 @@ const SCAB := Color("#6e1719")
 const GRACE := Color("#9ad37f")
 const GRACE_DARK := Color("#4f8a4c")
 const INK := Color("#000000")
+const VOID_DEEP := Color("#0d0c0f")
+const IRON_SHADOW := Color("#141317")
+const SCAB_DARK := Color("#3a1416")
+const SCAB_DEEP := Color("#2a1517")
 const BULB_GLOW := Color("#f3d8d8", 0.08)
 
 # Role (M0 §5, grafika/00_styl_i_zasady.md §2).
