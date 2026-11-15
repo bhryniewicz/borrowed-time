@@ -7,6 +7,9 @@
 # co 0,5 s `alarm` ↔ `scab` (kolor nie jest jedynym nośnikiem – zmienia się napis); `demanded` – `PAY NOW`, czas do
 # końca okna (`deadline_s`), pasek = pozostały czas okna (`left_s / total_s`). Danina wyłączona (`enabled` false) –
 # ukryta. „Ogranicz ruch”: bez migania (ramka stale `alarm`). UI nic nie liczy – liczby ze stanu.
+# D256 (Q-317): dług Daniny (Godzina na Kredyt, Długa Noc) – pod paskiem wiersz `DEBT ×1.5 · 2` (`debt_next_mult`,
+# `debt_left`) + tyle kwadracików `scab` (obrys `ink`), ile Danin z narzutem zostało; w trakcie żądania z narzutem
+# (`debt_mult` > 1) – `DEBT ×1.5 · NOW`. Kolor nie jest jedynym nośnikiem (napis + liczba kwadracików).
 class_name J4TributeBadge
 extends Control
 
@@ -27,6 +30,12 @@ var _state := ""
 var _blink_t := 0.0
 var _blink_on := true
 var _blood_mode := &""
+var _debt_row: HBoxContainer
+var _debt_l: Label
+var _debt_pips: Control
+var _debt_n := 0
+var _debt_sig := ""
+const PIP := 8
 
 
 func _ready() -> void:
@@ -54,6 +63,20 @@ func _ready() -> void:
 		if w > 0.0:
 			_bar.draw_rect(Rect2(Vector2(1, 1), Vector2(w, _bar.size.y - 2.0)), _bar_col))
 	col.add_child(_bar)
+	_debt_row = UiBits.hbox(6)
+	_debt_row.visible = false
+	_debt_l = J4Bits.label("", &"LabelLabel", Pal.BONE)
+	_debt_row.add_child(_debt_l)
+	_debt_pips = Control.new()
+	_debt_pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_debt_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_debt_pips.draw.connect(func() -> void:
+		for i in _debt_n:
+			var r := Rect2(Vector2(i * (PIP + 3), 0), Vector2(PIP, PIP))
+			_debt_pips.draw_rect(r, Pal.INK)
+			_debt_pips.draw_rect(r.grow(-2), Pal.SCAB))
+	_debt_row.add_child(_debt_pips)
+	col.add_child(_debt_row)
 	row.add_child(col)
 	_box.add_child(row)
 	add_child(_box)
@@ -87,19 +110,49 @@ func sync(snap: Dictionary, delta: float) -> void:
 	if not is_equal_approx(f, _frac):
 		_frac = f
 		_bar.queue_redraw()
+	_sync_debt(t, st)
 	if st != _state:
 		_state = st
 		_blink_t = 0.0
 		_blink_on = true
-		_apply_state()
-		_box.tooltip_text = tr("UI_TRIBUTE_BADGE_TIP_FMT").format({"every": Hourglass.format_seconds(
-			ceili(float(t.get("cycle_s", t.get("interval_s", 0.0)))))})
+		_apply_state()  # podpowiedź (cykl + dług) ustawia _sync_debt – sygnatura zawiera stan
 	if st != "idle" and not Settings.reduce_motion:
 		_blink_t += delta
 		if _blink_t >= BLINK_S:
 			_blink_t -= BLINK_S
 			_blink_on = not _blink_on
 			_set_ring(Pal.ALARM if _blink_on else Pal.SCAB)
+
+
+## D256: tekst długu ze snapshotu `run.tribute` – `DEBT ×1.5 · 2` (kolejne Daniny z narzutem) albo `DEBT ×1.5 · NOW`
+## (bieżące żądanie z narzutem); "" – bez długu. Wspólny dla plakietki i Lady.
+static func debt_text(t: Dictionary) -> String:
+	var left := int(t.get("debt_left", 0))
+	if left > 0:
+		return TranslationServer.translate("UI_TRIBUTE_DEBT_FMT").format({
+			"m": TextFmt.fmt(float(t.get("debt_next_mult", 1.0)), "mult"), "n": left})
+	if bool(t.get("demanded", false)) and float(t.get("debt_mult", 1.0)) > 1.0:
+		return TranslationServer.translate("UI_TRIBUTE_DEBT_NOW_FMT").format({
+			"m": TextFmt.fmt(float(t.get("debt_mult", 1.0)), "mult")})
+	return ""
+
+
+func _sync_debt(t: Dictionary, st: String) -> void:
+	var txt := debt_text(t)
+	var sig := "%s|%s" % [txt, st]
+	if sig == _debt_sig:
+		return
+	_debt_sig = sig
+	_debt_row.visible = txt != ""
+	_debt_l.text = txt
+	_debt_n = int(t.get("debt_left", 0))
+	_debt_pips.custom_minimum_size = Vector2(maxi(0, _debt_n * (PIP + 3) - 3), PIP)
+	_debt_pips.queue_redraw()
+	_box.tooltip_text = tr("UI_TRIBUTE_BADGE_TIP_FMT").format({"every": Hourglass.format_seconds(
+		ceili(float(t.get("cycle_s", t.get("interval_s", 0.0)))))})
+	if txt != "":
+		_box.tooltip_text += "\n" + tr("UI_TRIBUTE_DEBT_TIP_FMT").format({"n": maxi(1, _debt_n),
+			"pct": TextFmt.fmt(float(t.get("debt_next_mult" if _debt_n > 0 else "debt_mult", 1.0)), "over_pct")})
 
 
 func _apply_state() -> void:

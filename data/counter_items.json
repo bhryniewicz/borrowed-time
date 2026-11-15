@@ -225,6 +225,85 @@
       "note": "Feedback 14.11.2026 (Z14, L2): piasek spada 3% wolniej do końca życia za każdy poziom (max 5), 200 × 1,8^n Krwi · ROBOCZE"
     },
     {
+      "id": "hour_vial",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "growth",
+        "base": "counter.hour_vial_cost",
+        "mult": "counter.hour_vial_growth"
+      },
+      "limit": "counter.hour_vial_limit",
+      "effect": {
+        "type": "add_sand_instant",
+        "value": "counter.hour_vial_sand_s"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_HOUR_VIAL_NAME",
+      "desc_key": "COUNTER_HOUR_VIAL_DESC",
+      "say_key": "COUNTER_HOUR_VIAL_SAY",
+      "icon_id": "counter_hour_vial",
+      "desc_args": {
+        "sand": [
+          "counter.hour_vial_sand_s",
+          "mmss"
+        ],
+        "cost": [
+          "counter.hour_vial_cost",
+          "int"
+        ],
+        "mult": [
+          "counter.hour_vial_growth",
+          "mult"
+        ],
+        "max": [
+          "counter.hour_vial_limit",
+          "int"
+        ]
+      },
+      "note": "D256 T1 Fiolka Godziny (decyzja autora 15.11.2026 (D255+)): +0:30 piasku za 100 Krwi × 1,5^n, max 6 na życie; poza limitem zabójstw · ROBOCZE"
+    },
+    {
+      "id": "credit_hour",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.credit_cost"
+      },
+      "limit": "counter.credit_limit",
+      "effect": {
+        "type": "sand_on_credit",
+        "value": "counter.credit_sand_s",
+        "count": "counter.credit_tributes",
+        "mult": "counter.credit_mult"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_CREDIT_HOUR_NAME",
+      "desc_key": "COUNTER_CREDIT_HOUR_DESC",
+      "say_key": "COUNTER_CREDIT_HOUR_SAY",
+      "icon_id": "counter_credit_hour",
+      "desc_args": {
+        "sand": [
+          "counter.credit_sand_s",
+          "mmss"
+        ],
+        "n": [
+          "counter.credit_tributes",
+          "int"
+        ],
+        "pct": [
+          "counter.credit_mult",
+          "over_pct"
+        ],
+        "max": [
+          "counter.credit_limit",
+          "int"
+        ]
+      },
+      "note": "D256 T4 Godzina na Kredyt (decyzja autora 15.11.2026 (D255+)): 0 Krwi, +1:00 teraz, następne 2 Daniny +50% (dług), max 2; debt_active, gdy dług trwa; no_tribute, gdy Danina wyłączona · sekcja blood ROBOCZE (pozycja neutralna – miejsce na półce wybiera Grafik) · ROBOCZE"
+    },
+    {
       "id": "press",
       "section": "blood",
       "currency": "blood",
@@ -409,6 +488,45 @@
           "pct"
         ]
       }
+    },
+    {
+      "id": "soul_wick",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "growth",
+        "base": "counter.soul_wick_cost",
+        "mult": "counter.soul_wick_growth"
+      },
+      "limit": "counter.soul_wick_limit",
+      "effect": {
+        "type": "add_sand_instant",
+        "value": "counter.soul_wick_sand_s"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_SOUL_WICK_NAME",
+      "desc_key": "COUNTER_SOUL_WICK_DESC",
+      "say_key": "COUNTER_SOUL_WICK_SAY",
+      "icon_id": "counter_soul_wick",
+      "desc_args": {
+        "sand": [
+          "counter.soul_wick_sand_s",
+          "mmss"
+        ],
+        "cost": [
+          "counter.soul_wick_cost",
+          "int"
+        ],
+        "mult": [
+          "counter.soul_wick_growth",
+          "mult"
+        ],
+        "max": [
+          "counter.soul_wick_limit",
+          "int"
+        ]
+      },
+      "note": "D256 T2 Knot Duszy (decyzja autora 15.11.2026 (D255+)): +0:30 piasku za 60 Dusz × 1,5^n, max 6 na życie; poza limitem zabójstw · ROBOCZE"
     },
     {
       "id": "garnet",

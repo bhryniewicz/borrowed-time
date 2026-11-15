@@ -10,6 +10,8 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	# D255: bramki botow (Q-199) testowane w dawnym trybie ceny w piasku; budzet w walutach – test_currency_budget_*.
+	DB.balance.override("upgrade_tree.price_mode", "formula")
 	GameAPI.start_life({"seed": 199})
 	Run.tutorial.skip_all()
 
@@ -139,3 +141,35 @@ class _PolicyBot extends BotBase:
 	func _init(pol: Dictionary) -> void:
 		super(0)
 		params = {"upgrades": pol}
+
+
+## D255: budzet bota per waluta – wezel miesci sie, gdy kazdy skladnik ceny <= budzet tej waluty.
+func test_currency_budget_per_currency() -> void:
+	var buys: Array[Dictionary] = [
+		{"id": &"buy_upgrade", "params": {"node": "drive_sp_0"}, "cost": {"blood": 20}, "preview": {"branch": "drive"}},
+		{"id": &"buy_upgrade", "params": {"node": "spring_bl_0"}, "cost": {"souls": 10}, "preview": {"branch": "spring"}},
+		{"id": &"buy_upgrade", "params": {"node": "drive_notable"}, "cost": {"blood": 240, "sand_s": 15},
+			"preview": {"branch": "drive"}},
+	]
+	var pol := {"branches": ["drive", "spring"]}
+	var a := BotBase.pick_upgrade(buys, pol, {"sand_s": 100.0, "blood": 10.0, "souls": 50.0})
+	assert_eq(String(a["params"]["node"]), "spring_bl_0", "Krwi za malo – Dusze")
+	a = BotBase.pick_upgrade(buys, {"nodes": ["drive_notable"]}, {"sand_s": 10.0, "blood": 500.0, "souls": 0.0})
+	assert_eq(String(a["params"]["node"]), "drive_sp_0", "doplata piasku 15 > budzet 10 – NOTABLE pominiety")
+	a = BotBase.pick_upgrade(buys, {"nodes": ["drive_notable"]}, {"sand_s": 20.0, "blood": 500.0, "souls": 0.0})
+	assert_eq(String(a["params"]["node"]), "drive_notable")
+	assert_true(BotBase.pick_upgrade(buys, pol, {"sand_s": 0.0, "blood": 0.0, "souls": 0.0}).is_empty())
+
+
+func test_currency_budget_from_state() -> void:
+	var b := BotBase._budget({"reserve_s": 120, "reserve_blood": 50, "spend_pct": 0.5},
+		{"sand_s": 320.0, "blood": 150, "souls": 40})
+	assert_almost_eq(float(b["sand_s"]), 100.0, 0.001)
+	assert_almost_eq(float(b["blood"]), 50.0, 0.001)
+	assert_almost_eq(float(b["souls"]), 20.0, 0.001)
+	var ups := {"nodes": [{"id": "a", "state": "available", "price": 0, "cost": {"blood": 30, "souls": 0, "sand_s": 0}},
+		{"id": "b", "state": "available", "price": 15, "cost": {"blood": 240, "souls": 0, "sand_s": 15}}]}
+	var pol := {"nodes": ["a", "b"]}
+	assert_eq(BotBase.path_costs(pol, ups), {"sand_s": 15.0, "blood": 270.0, "souls": 0.0})
+	assert_false(BotBase.path_whole_open(pol, ups, {"sand_s": 20.0, "blood": 200.0, "souls": 0.0}))
+	assert_true(BotBase.path_whole_open(pol, ups, {"sand_s": 20.0, "blood": 300.0, "souls": 0.0}))

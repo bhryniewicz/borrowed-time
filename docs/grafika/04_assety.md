@@ -453,6 +453,8 @@ M11 (Grafik, `art/characters/gen_m11.py`, 08.11.2026): **szkice z systemu 1:1** 
 
 DO NARYSOWANIA po M11: **docelowe postacie grywalne** ×5 + sylwetki („o wiele dokładniejsze”, po MVP), **docelowe tła postaci** ×6, docelowe miniatury głów (dziś wycinek ×1 – makieta pokazuje 42 px przy skali 0,7), ikony plusa/minusa w wersji docelowej (dziś placeholdery z prymitywów), `_reduced` ręczne zamiast automatycznego (dziś krople zastąpione kolorem sąsiedztwa – fartuch Rzeźnika zostaje gładki), kajdany na postaci (wybór postaci, M9 → M11 – nie zrobione), animacje: ~~`char_<id>_unlock_enter` 7 kl.~~ (Animator 08.11: `assets/anim/char_<id>/`, `_reduced` ×3; hook ma brać `blood_variant` – Q-208), opcjonalny `idle` 2 kl. (do zrobienia), pieczęć lakowa przy `SEAL THE PACT` (do zrobienia – brak hooka na `ScreenPactChoice`, Q-209).
 
+**Waluty 15.11 (Q-317, D256; status `placeholder`):** `counter_hour_vial`, `counter_soul_wick`, `counter_credit_hour` (240×280 ×0,4, `art/v3/gen_waluty_15_11.py`); `icon_perk_ash_hourglass` (alias `icon_perk_turned_glass`) i `icon_card_long_night` (alias `card_art_demons_loan`). DO NARYSOWANIA: trzy towary Lady w stylu v3 (Fiolka Godziny, Knot Duszy, weksel Kredytu), ikona perka T7 Klepsydra z Popiołu (styl ikon perków v4), ilustracja karty T6 Długa Noc 216×144.
+
 ## W grze – Menu, ustawienia, intro, pauza, ostrzeżenie (M12, 08.11.2026, status `placeholder`)
 
 | id | Plik | Rozmiar / skala | Źródło |

@@ -131,6 +131,10 @@ Krew ok. 25% szybsza na starcie, bo Dusze mają Chór i Okup później. **Analit
 
 ## 4. Ceny (tabela zbiorcza) [R, poza oznaczonymi]
 
+### 4.0 Drzewko Maszyny w walutach (D255, ROBOCZE)
+
+Zamiast piasku (stare `10 × 1,6^k` s): **DRIVE + FLOOR za Krew** `round5(20 × 1,6^k)` = 20 / 30 / 50 / 80 / 130 / 210 / 335, NOTABLE 240, KEYSTONE 600; **SPRING + HOOK za Dusze** `round5(12 × 1,6^k)` = 10 / 20 / 30 / 50 / 80 / 125 / 200 , NOTABLE 145, KEYSTONE 360. Dopłata piasku tylko NOTABLE **15 s**, KEYSTONE **45 s**. Ceny nie drożeją z zakupem. Sumy: Krew ≈ 4 550, Dusze ≈ 2 750, piasek 210 s. Czas za waluty (D256): T1 Fiolka 100 Krwi ×1,5 (+0:30, 6×), T2 Knot 60 Dusz ×1,5 (+0:30, 6×), T3 Nadpłata (+0:10, 6×), T4 Kredyt (+1:00, 2×, Daniny +50%), T5 Hymn Chóru (+0:15, 10×), T6 Długa Noc (+3:00, Daniny +50%), T7 Klepsydra z Popiołu (+0:10, 5×) – razem ≤ 15:20/życie. Źródła: `perki/02` §2.1, `balance.json` `upgrade_tree.*`, `counter.*`, `tribute.*`, `cards.long_night_*`.
+
 ### 4.1 Maszyny i schematy
 
 | Zakup | Piasek | Waluta rodziny | Druga waluta | Części | Kryształ |

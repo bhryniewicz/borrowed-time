@@ -926,6 +926,51 @@
       "kind": "add",
       "owner": "machine",
       "note": "Z13 (decyzja autora 14.11.2026 (feedback)): zwrot zapłaconej Krwi i Dusz z budowy przy rozbiórce przez gracza (floor(zapłacone × pct)) · ROBOCZE"
+    },
+    {
+      "id": "tribute_amount_mult",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "kind": "mult",
+      "owner": "tribute",
+      "note": "D256 (decyzja autora 15.11.2026 (D255+)) · mnożnik kwoty każdej Daniny (Krew i Dusze) – TributeSystem.quote(); dług z Kredytu / Długiej Nocy (sand_on_credit, tribute_debt) to osobna kolejka mnożników na kolejne Daniny (run.tribute.debt), nie ten stat · ROBOCZE zakres"
+    },
+    {
+      "id": "choir_join_sand_s",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "kind": "add",
+      "owner": "survivor",
+      "note": "D256 T5 Hymn Chóru (decyzja autora 15.11.2026 (D255+)) · +s piasku za każdego Ocalonego wchodzącego do Chóru (choir_joined, także Szczególny), najwyżej choir_join_sand_uses razy w życiu; Hourglass.add_sand źródłem choir_hymn – poza limitem zabójstw (wlew skończony, D228). Dane: extra węzła SURVIVOR k=3 (stat_mod / upgrade_stat_mod) · ROBOCZE"
+    },
+    {
+      "id": "choir_join_sand_uses",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "kind": "add",
+      "owner": "survivor",
+      "note": "D256 T5 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Hymnu Chóru na życie (propozycja: 10) · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn_bonus_sand_s",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "kind": "add",
+      "owner": "trophy",
+      "note": "D256 T7 Klepsydra z Popiołu (decyzja autora 15.11.2026 (D255+)) · +s piasku za każde spalone Trofeum (trophy_burnt, także auto i zdjęte z Haka) ponad zwykły efekt Pieca, najwyżej trophy_burn_bonus_uses razy w życiu; Hourglass.add_sand źródłem ash_hourglass – poza limitem zabójstw (D228). Dane: perk Drzewa Blizn (stat_mod) · ROBOCZE"
+    },
+    {
+      "id": "trophy_burn_bonus_uses",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "kind": "add",
+      "owner": "trophy",
+      "note": "D256 T7 (decyzja autora 15.11.2026 (D255+)) · limit wlewów Klepsydry z Popiołu na życie (propozycja: 5) · ROBOCZE"
     }
   ]
 }

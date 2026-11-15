@@ -21,6 +21,8 @@ const WHY_MAX_HOOKS: StringName = &"max_hooks"
 const WHY_NO_BLOOD: StringName = &"no_blood"
 const WHY_NO_ROSARY: StringName = &"no_rosary"
 const SOURCE_PREFIX := "trophy:"
+## D256 T7: zrodlo piasku Klepsydry z Popiolu (sand_added.source).
+const SOURCE_ASH: StringName = &"ash_hourglass"
 
 
 ## Trofeum na tacy albo na Haku.
@@ -53,6 +55,9 @@ var total: int = 0
 var hung_total: int = 0
 var burnt_total: int = 0
 var auto_burnt_total: int = 0
+## D256 T7 Klepsydra z Popiolu: wlewy piasku za spalenie w zyciu (limit stat trophy_burn_bonus_uses) i suma (ticki).
+var ash_uses: int = 0
+var ash_sand_ticks: int = 0
 var by_kind: Dictionary = {}
 var _connections: Array[Dictionary] = []
 
@@ -237,16 +242,31 @@ func _burn(t: TrophyInst, auto: bool, unhung: bool = false) -> Dictionary:
 	var pv := burn_preview(t.kind, unhung)
 	for eff: Dictionary in applied:
 		effects.apply_effect(eff.duplicate(), source)
+	var ash_s := _ash_hourglass()
 	var p := {
 		"sand_s": pv["sand_s"], "sand_requested_s": pv["sand_requested_s"], "sand_capped": pv["sand_capped"],
 		"trophy": t.id, "kind": String(t.kind), "special": is_special(t), "auto": auto, "effect": applied,
 		"source": String(source), "waited_s": DB.balance.ticks_to_s(Run.life_time_ticks - t.created_tick),
 		"bonus_pct": hooks_bonus(), "unhung": unhung, "from_special": str(kdef.get("from_special", "")) != "",
+		"ash_sand_s": ash_s, "ash_uses": ash_uses,
 	}
 	if auto:
 		EventBus.emit(&"trophy_auto_burnt", p.duplicate(true))
 	EventBus.emit(&"trophy_burnt", p.duplicate(true))
 	return p
+
+
+## D256 T7 (decyzja autora 15.11.2026): +trophy_burn_bonus_sand_s piasku za spalone Trofeum, najwyzej
+## trophy_burn_bonus_uses razy w zyciu – Hourglass.add_sand zrodlem ash_hourglass (poza limitem zabojstw). Zwraca s.
+func _ash_hourglass() -> float:
+	var v := effects.stat(&"trophy_burn_bonus_sand_s")
+	if v <= 0.0 or ash_uses >= roundi(effects.stat(&"trophy_burn_bonus_uses")):
+		return 0.0
+	ash_uses += 1
+	var before := Run.sand_ticks
+	Hourglass.add_sand(DB.balance.s_to_ticks(v), SOURCE_ASH)
+	ash_sand_ticks += Run.sand_ticks - before
+	return DB.balance.ticks_to_s(Run.sand_ticks - before)
 
 
 ## Efekty spalenia z liczbami (te same w podgladzie akcji i w wykonaniu – F9). unhung: liczby
@@ -383,6 +403,8 @@ func settle(summary: Dictionary) -> void:
 	summary["trophies_hung"] = hung_total
 	summary["trophies_burnt"] = burnt_total
 	summary["trophies_auto_burnt"] = auto_burnt_total
+	summary["trophy_ash_uses"] = ash_uses
+	summary["trophy_ash_sand_s"] = DB.balance.ticks_to_s(ash_sand_ticks)
 	summary["trophies_by_kind"] = by_kind.duplicate()
 	summary["hooks_end"] = hooks()
 	summary["hooks_bought"] = hooks_bought
@@ -433,6 +455,8 @@ func to_json() -> Dictionary:
 		"hooks_bought": hooks_bought,
 		"next_hook_cost": next_hook_cost(), "hook_bonus_each": effects.stat(&"hook_bonus_each"),
 		"hooks_bonus": hooks_bonus(), "bonus": hooks_bonus(), "unseen": unseen, "unseen_special": unseen_special,
+		"ash_sand_s": effects.stat(&"trophy_burn_bonus_sand_s"), "ash_uses": ash_uses,
+		"ash_uses_max": roundi(effects.stat(&"trophy_burn_bonus_uses")),
 		"rosary_pending": rosary_pending, "total": total,
 		"burn_kill_capped": bool(DB.balance.get_value("trophies.burn_kill_capped", false)),
 		"kill_cap_s": Hourglass.kill_cap_s(), "kill_cap_left_s": Hourglass.kill_cap_left_s(),

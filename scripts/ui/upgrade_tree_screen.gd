@@ -19,6 +19,12 @@
 # `REQUIRES · n / m` z kwadracikami (wzór Drzewa Blizn); rury jednokierunkowe (`one_way_to`, bok → środek, koniec toru
 # → KEYSTONE) mają strzałkę kierunku `bone` z obrysem `void` na środku najdłuższego odcinka. Wymagania: `requirements`
 # z `preview` akcji `buy_upgrade`, bez akcji – `requires_all` definicji + stany węzłów ze snapshotu (tylko odczyt).
+# D255 (Q-317): ceny w walutach gałęzi – `cost` {blood, souls, sand_s} i `currency` ze snapshotu / `preview` (pole
+# `price` to już tylko dopłata piasku). Plakietka ceny pod węzłem (×3) i karta: chipy `CogBits.cost_row` – kropla
+# Krwi (ramka `blood`) / płomyk Duszy (ramka `bone`) + osobny chip klepsydry przy dopłacie NOTABLE/KEYSTONE; brak
+# środków (`why_disabled` need_blood / need_souls / need_sand) – ta liczba `alarm`. W górnym pasku legenda walut
+# gałęzi (`RED = BLOOD · WHITE = SOULS`): chip waluty z ilością teraz i nazwami gałęzi, które nią płacą (mapa
+# gałąź → waluta z `currency` węzłów snapshotu). Ilość odświeża `currency_changed` bez przebudowy planszy.
 class_name UpgradeTreeScreen
 extends Control
 
@@ -50,6 +56,10 @@ var _defs: Dictionary = {}  # id → to_json() definicji
 var _order: Array[String] = []
 var _states: Dictionary = {}  # id → state
 var _prices: Dictionary = {}
+var _costs: Dictionary = {}  # id → cost {blood, souls, sand_s} (D255)
+var _curs: Dictionary = {}  # id → currency węzła
+var _whys: Dictionary = {}  # id → why_disabled akcji buy_upgrade (need_blood / need_souls / need_sand)
+var _cur_ls: Dictionary = {}  # waluta → Label ilości w legendzie
 var _flow: Dictionary = {}
 var _up: Dictionary = {}
 var _pan := Vector2.ZERO
@@ -208,6 +218,7 @@ func _ready() -> void:
 			EventBus.settings_changed, EventBus.life_started]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 	EventBus.sand_changed.connect(_on_sand)
+	EventBus.currency_changed.connect(_on_currency)
 	EventBus.upgrade_installed.connect(_on_installed)
 	_center_on(_pos(selected))
 	refresh()
@@ -229,6 +240,20 @@ func _on_sand(p: Dictionary) -> void:
 	for l: Label in _time_ls:
 		if is_instance_valid(l):
 			l.text = t
+
+
+## D255: ilość Krwi/Dusz w legendzie od razu; plansza tylko, gdy zmienił się stan węzłów (`poor` ↔ `available`).
+func _on_currency(_p: Dictionary) -> void:
+	_update_legend()
+	if _nodes_sig() != _sig:
+		_dirty = true
+
+
+func _update_legend() -> void:
+	for cur: String in _cur_ls:
+		var l: Label = _cur_ls[cur]
+		if is_instance_valid(l):
+			l.text = str(Run.blood if cur == "blood" else Run.souls)
 
 
 ## Stan węzłów + dostępność `buy_upgrade` (np. `poor`, gdy piasek spadł poniżej ceny) – tylko odczyt.
@@ -261,9 +286,17 @@ func refresh() -> void:
 	_up = snap.get("upgrades", {})
 	_states.clear()
 	_prices.clear()
+	_costs.clear()
+	_curs.clear()
+	_whys.clear()
 	for n: Dictionary in _up.get("nodes", []):
 		_states[str(n["id"])] = str(n.get("state", "locked"))
 		_prices[str(n["id"])] = float(n.get("price", 0))
+		_costs[str(n["id"])] = n.get("cost", {})
+		_curs[str(n["id"])] = str(n.get("currency", ""))
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == &"buy_upgrade" and not bool(a.get("enabled", false)):
+			_whys[str(a["params"].get("node", ""))] = str(a.get("why_disabled", ""))
 	_flow = _up.get("flow", {})
 	_sig = _nodes_sig()
 	_time_ls.clear()
@@ -278,6 +311,9 @@ func _node(id: String) -> Dictionary:
 	var n: Dictionary = (_defs.get(id, {}) as Dictionary).duplicate()
 	n["state"] = _states.get(id, "installed" if id == "hub" else "locked")
 	n["price"] = _prices.get(id, float(n.get("cost_sand_s", 0)))
+	if _costs.has(id):
+		n["cost"] = _costs[id]
+		n["currency"] = _curs.get(id, "")
 	n["installed_count"] = int(_up.get("count", 0))
 	return n
 
@@ -448,10 +484,10 @@ func _node_labels(n: Dictionary, canvas: float) -> Control:
 			var marks := req_marks(reqs, 12 if zoom == 3 else 8)
 			marks.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			head.add_child(marks)
-	if zoom == 3 and st in ["available", "poor"]:
-		var pp := CogBits.plaque(CogBits.price_text(float(n["price"])), Pal.ALARM if st == "poor" else Pal.BONE,
-			&"ui_hourglass_small")
+	if zoom == 3 and st in ["available", "poor"]:  # D255: chipy ceny w walucie gałęzi (+ dopłata piasku)
+		var pp := CogBits.cost_row(n, str(_whys.get(str(n["id"]), "")) if st == "poor" else "")
 		pp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		pp.alignment = BoxContainer.ALIGNMENT_CENTER
 		col.add_child(pp)
 	return col
 
@@ -915,6 +951,7 @@ func _build_top() -> void:
 	pr.add_child(tl)
 	pill.add_child(pr)
 	_top.add_child(pill)
+	_top.add_child(_legend())
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -927,6 +964,42 @@ func _build_top() -> void:
 		"total": int(_up.get("total", _order.size() - 1))}), &"LabelTitle"))
 	cogs.add_child(cr)
 	_top.add_child(cogs)
+
+
+## D255: legenda walut gałęzi – chip na walutę (ramka w kolorze waluty: RED = BLOOD, WHITE = SOULS), ikona,
+## ilość teraz, nazwy gałęzi płacących tą walutą (z `currency` węzłów snapshotu). Tryb `formula` – bez legendy.
+func _legend() -> Control:
+	var row := UiBits.hbox(12)
+	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_cur_ls.clear()
+	var by_cur := {}
+	for id: String in _order:
+		var cur := str(_curs.get(id, ""))
+		var b := str((_defs.get(id, {}) as Dictionary).get("branch", ""))
+		if cur not in ["blood", "souls"] or b == "":
+			continue
+		var names: PackedStringArray = by_cur.get(cur, PackedStringArray())
+		var bn := CogBits.branch_name(b)
+		if not names.has(bn):
+			names.append(bn)
+		by_cur[cur] = names
+	for cur: String in ["blood", "souls"]:
+		if not by_cur.has(cur):
+			continue
+		var chip := SchemBits.box(Pal.VOID, 3, Vector4(10, 4, 12, 4), CogBits.currency_ring(cur))
+		chip.mouse_filter = Control.MOUSE_FILTER_PASS
+		chip.tooltip_text = tr("UI_UT_LEGEND_TIP_%s" % cur.to_upper())
+		var r := UiBits.hbox(8)
+		r.add_child(UiAssets.boxed(CogBits.CUR_ICON[cur], (CogBits.CUR_ICON_PX[cur] as Vector2) * 1.5))
+		var amt := UiBits.label(str(Run.blood if cur == "blood" else Run.souls), &"LabelTitle")
+		_cur_ls[cur] = amt
+		r.add_child(amt)
+		var bl := UiBits.label(" · ".join(by_cur[cur]), &"LabelLabel", Pal.BONE_SHADE)
+		bl.uppercase = true
+		r.add_child(bl)
+		chip.add_child(r)
+		row.add_child(chip)
+	return row
 
 
 # --- prawy panel -----------------------------------------------------------------------------------------------

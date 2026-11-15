@@ -1,14 +1,18 @@
-# Drzewko Maszyny (M10, U1, U2, D3; perki/02): ulepszenia NA TO ZYCIE kupowane za piasek, reset po smierci.
+# Drzewko Maszyny (M10, U1, U2, D3; perki/02): ulepszenia NA TO ZYCIE, reset po smierci. D255 (decyzja autora
+# 15.11.2026): ceny w walutach – DRIVE + FLOOR Krew, SPRING + HOOK Dusze, piasek tylko doplata NOTABLE/KEYSTONE.
 # Wezly = data/upgrade_nodes/*.tres (MachineNodeDef, generowane tools/data/gen_upgrade_nodes.py – D39). Hub (naped)
 # zawsze zainstalowany. Wezel dostepny, gdy KTORYKOLWIEK sasiad po rurze jest zainstalowany (v2 §3; keystone –
 # upgrade_tree.keystone_requires: any_lane_end | all_lane_ends); Z1 (decyzja autora 14.11.2026 feedback,
 # upgrade_tree.join_rule requires_all): rura z sasiada n nie liczy sie, gdy n jest w one_way_to wezla (rury
 # jednokierunkowe bok -> srodek, koniec toru -> keystone) i WSZYSTKIE z requires_all musza byc zainstalowane.
 # Z2: przy zakupie oprocz modow (stat/extra) wykonywane sa MachineNodeDef.effects
-# (EffectSystem.apply_effect). Cena (s piasku): upgrade_tree.price_mode formula –
-# round(cost_base × cost_growth^k / cost_round) × cost_round, NOTABLE notable_cost, KEYSTONE keystone_cost (D3; nie
-# droznieje z zakupem, premie nie rosna z czasem); node – MachineNodeDef.cost_sand_s. Zakup: piasek musi ZOSTAC
-# (sand > cena – zakup nie zabija; ROBOCZE), Hourglass.remove_sand(cena, &"upgrade"), efekty wezla przez EffectSystem
+# (EffectSystem.apply_effect). Cena = cost(id) {blood, souls, sand_s} wg upgrade_tree.price_mode:
+#   currency (D255) – waluta galezi (currency_by_branch), pierscien k = round(cost_<waluta>_base × cost_growth^k /
+#     cost_round) × cost_round, NOTABLE notable_cost_<waluta> + notable_sand_s, KEYSTONE keystone_cost_<waluta> +
+#     keystone_sand_s; formula – dawna cena w piasku (cost_base, notable_cost, keystone_cost – A/B Analityka);
+#   node – pola MachineNodeDef (cost_blood, cost_souls, cost_sand_s). Ceny nie drozeja z zakupem.
+# Zakup: waluta >= cena (need_blood / need_souls), piasek musi ZOSTAC (sand > doplata – zakup nie zabija; need_sand),
+# Run.spend(waluta, &"upgrade") + Hourglass.remove_sand(doplata, &"upgrade"), efekty wezla przez EffectSystem
 # (typ upgrade_stat_mod, zrodlo node:<id>) -> upgrade_installed. RINGS dziala od razu (ChuteSystem.sync_rings).
 # Reset: start_life() (nowe EffectSystem na zycie i tak nie ma modow node:) -> upgrade_tree_reset. Perki Drzewa Blizn
 # nie zmieniaja cen ani dostepnosci (MVP). Nie tickuje (poza Run.systems), czysta logika bez wezlow i bez losowania.
@@ -29,10 +33,20 @@ const STATE_LOCKED: StringName = &"locked"
 const WHY_UNKNOWN: StringName = &"unknown"
 const WHY_INSTALLED: StringName = &"installed"
 const WHY_LOCKED: StringName = &"locked"
-const WHY_NO_SAND: StringName = &"no_sand"
+## D255: powody braku waluty (kolejnosc sprawdzania: Krew, Dusze, piasek). WHY_NO_SAND – alias dawnej nazwy.
+const WHY_NEED_BLOOD: StringName = &"need_blood"
+const WHY_NEED_SOULS: StringName = &"need_souls"
+const WHY_NEED_SAND: StringName = &"need_sand"
+const WHY_NO_SAND: StringName = WHY_NEED_SAND
+const CUR_BLOOD: StringName = &"blood"
+const CUR_SOULS: StringName = &"souls"
+## Waluta „piasek” w polu currency (tryb formula – cena tylko w piasku).
+const CUR_SAND: StringName = &"sand"
 const KIND_NOTABLE: StringName = &"notable"
 const KIND_KEYSTONE: StringName = &"keystone"
 const MODE_NODE := "node"
+const MODE_FORMULA := "formula"
+const MODE_CURRENCY := "currency"
 const REQ_ALL := "all_lane_ends"
 ## Z1: upgrade_tree.join_rule – requires_all (kierunek rur + warunki) | any_neighbor (dawna regula v2, A/B).
 const JOIN_LEGACY := "any_neighbor"
@@ -42,7 +56,10 @@ var effects: EffectSystem
 var installed: Array[StringName] = []
 ## Piasek wydany na drzewko w tym zyciu (ticki).
 var spent_ticks: int = 0
-## Zakupy w zyciu: [{id, cost, life_time_s}] (podsumowanie – Analityk).
+## D255: Krew i Dusze wydane na drzewko w tym zyciu.
+var spent_blood: int = 0
+var spent_souls: int = 0
+## Zakupy w zyciu: [{id, cost, cost_blood, cost_souls, life_time_s}] (podsumowanie – Analityk).
 var bought: Array[Dictionary] = []
 
 
@@ -67,6 +84,8 @@ func tick(_ticks: int = 1) -> void:
 func start_life() -> void:
 	installed = [HUB]
 	spent_ticks = 0
+	spent_blood = 0
+	spent_souls = 0
 	bought = []
 	effects.remove_all(SOURCE_PREFIX)
 	EventBus.emit(&"upgrade_tree_reset", {"installed": installed.size(), "nodes": node_count()})
@@ -93,30 +112,99 @@ static func node_count() -> int:
 	return all_defs().filter(func(d: MachineNodeDef) -> bool: return not d.is_hub()).size()
 
 
-## Cena pierscienia k ze wzoru D3: round(cost_base × cost_growth^k / cost_round) × cost_round.
-static func ring_price(k: int) -> int:
+## Cena pierscienia k ze wzoru D3: round(base × cost_growth^k / cost_round) × cost_round; base = upgrade_tree.cost_base
+## (piasek, tryb formula) albo cost_blood_base / cost_souls_base (D255, tryb currency).
+static func ring_price(k: int, base_key: String = "cost_base") -> int:
 	var b := DB.balance
-	var v := float(b.get_value("upgrade_tree.cost_base", 0.0)) * pow(float(b.get_value("upgrade_tree.cost_growth", 1.0)),
-		maxi(0, k))
+	var g := float(b.get_value("upgrade_tree.cost_growth", 1.0))
+	var v := float(b.get_value("upgrade_tree.%s" % base_key, 0.0)) * pow(g, maxi(0, k))
 	var r := float(b.get_value("upgrade_tree.cost_round", 1.0))
 	if r <= 0.0:
 		return roundi(v)
 	return roundi(v / r) * roundi(r)
 
 
-## Cena wezla w s piasku (0 = hub/nieznany). Perki, karty i Kajdany jej nie zmieniaja (MVP).
-static func price(id: StringName) -> int:
+## upgrade_tree.price_mode: currency (D255) | formula (piasek) | node (pola .tres).
+static func price_mode() -> String:
+	return str(DB.balance.get_value("upgrade_tree.price_mode", MODE_FORMULA))
+
+
+## D255: waluta galezi wezla (upgrade_tree.currency_by_branch) – blood | souls; hub/nieznany – &"".
+static func branch_currency(id: StringName) -> StringName:
 	var d := def_of(id)
 	if d == null or d.is_hub():
-		return 0
-	if str(DB.balance.get_value("upgrade_tree.price_mode", "formula")) == MODE_NODE:
-		return d.cost_sand_s
-	match d.kind:
-		KIND_NOTABLE:
-			return int(DB.balance.get_value("upgrade_tree.notable_cost", 0))
-		KIND_KEYSTONE:
-			return int(DB.balance.get_value("upgrade_tree.keystone_cost", 0))
-	return ring_price(d.ring)
+		return &""
+	var by: Variant = DB.balance.get_value("upgrade_tree.currency_by_branch", {})
+	return StringName(str((by as Dictionary).get(String(d.branch), ""))) if by is Dictionary else &""
+
+
+## Pelna cena wezla {blood, souls, sand_s} (int; hub/nieznany – zera). Perki, karty i Kajdany jej nie zmieniaja (MVP).
+static func cost(id: StringName) -> Dictionary:
+	return cost_in_mode(id, price_mode())
+
+
+## Cena wezla w podanym trybie (DB.validate: pola .tres = wzor currency niezaleznie od aktywnego trybu).
+static func cost_in_mode(id: StringName, mode: String) -> Dictionary:
+	var out := {"blood": 0, "souls": 0, "sand_s": 0}
+	var d := def_of(id)
+	if d == null or d.is_hub():
+		return out
+	var b := DB.balance
+	match mode:
+		MODE_NODE:
+			out["blood"] = d.cost_blood
+			out["souls"] = d.cost_souls
+			out["sand_s"] = d.cost_sand_s
+		MODE_CURRENCY:
+			var cur := String(branch_currency(id))
+			if cur != String(CUR_BLOOD) and cur != String(CUR_SOULS):
+				push_error("UpgradeTreeSystem: galaz '%s' bez waluty w upgrade_tree.currency_by_branch" % d.branch)
+				return out
+			match d.kind:
+				KIND_NOTABLE:
+					out[cur] = int(b.get_value("upgrade_tree.notable_cost_%s" % cur, 0))
+					out["sand_s"] = int(b.get_value("upgrade_tree.notable_sand_s", 0))
+				KIND_KEYSTONE:
+					out[cur] = int(b.get_value("upgrade_tree.keystone_cost_%s" % cur, 0))
+					out["sand_s"] = int(b.get_value("upgrade_tree.keystone_sand_s", 0))
+				_:
+					out[cur] = ring_price(d.ring, "cost_%s_base" % cur)
+		_:
+			match d.kind:
+				KIND_NOTABLE:
+					out["sand_s"] = int(b.get_value("upgrade_tree.notable_cost", 0))
+				KIND_KEYSTONE:
+					out["sand_s"] = int(b.get_value("upgrade_tree.keystone_cost", 0))
+				_:
+					out["sand_s"] = ring_price(d.ring)
+	return out
+
+
+## Koszt akcji buy_upgrade: tylko niezerowe skladniki (Krew/Dusze + doplata piasku), co najmniej {sand_s: 0}.
+static func action_cost(id: StringName) -> Dictionary:
+	var c := cost(id)
+	var out := {}
+	for k: String in ["blood", "souls", "sand_s"]:
+		if int(c[k]) > 0:
+			out[k] = int(c[k])
+	if out.is_empty():
+		out["sand_s"] = 0
+	return out
+
+
+## Glowna waluta ceny (UI: kolor ramki, chip): blood | souls | sand (tryb formula) | &"" (hub).
+static func price_currency(id: StringName) -> StringName:
+	var c := cost(id)
+	if int(c["blood"]) > 0:
+		return CUR_BLOOD
+	if int(c["souls"]) > 0:
+		return CUR_SOULS
+	return CUR_SAND if int(c["sand_s"]) > 0 else &""
+
+
+## Cena w s piasku (tryb formula – cala cena; currency – doplata NOTABLE/KEYSTONE, zwykle 0). Pelna cena: cost().
+static func price(id: StringName) -> int:
+	return int(cost(id)["sand_s"])
 
 
 # --- stan --------------------------------------------------------------------------------------------------------
@@ -153,17 +241,28 @@ func requirements(d: MachineNodeDef) -> Array:
 	return out
 
 
-## installed | available (rura + piasek > cena) | poor (rura, za malo piasku) | locked.
+## installed | available (rura + stac: waluty >= cena, piasek > doplata) | poor (rura, brak waluty) | locked.
 func state(id: StringName) -> StringName:
 	if installed.has(id):
 		return STATE_INSTALLED
 	var d := def_of(id)
 	if d == null or not reachable(d):
 		return STATE_LOCKED
-	return STATE_AVAILABLE if Run.sand_ticks > DB.balance.s_to_ticks(float(price(id))) else STATE_POOR
+	return STATE_AVAILABLE if _poor_why(cost(id)) == &"" else STATE_POOR
 
 
-## {ok, why}: unknown, installed, locked, no_sand.
+## Brakujaca waluta: need_blood, need_souls, need_sand (piasek musi zostac > doplata) albo &"".
+static func _poor_why(c: Dictionary) -> StringName:
+	if Run.blood < int(c["blood"]):
+		return WHY_NEED_BLOOD
+	if Run.souls < int(c["souls"]):
+		return WHY_NEED_SOULS
+	if int(c["sand_s"]) > 0 and Run.sand_ticks <= DB.balance.s_to_ticks(float(c["sand_s"])):
+		return WHY_NEED_SAND
+	return &""
+
+
+## {ok, why}: unknown, installed, locked, need_blood, need_souls, need_sand.
 func can_buy(id: StringName) -> Dictionary:
 	var d := def_of(id)
 	if d == null or d.is_hub():
@@ -174,15 +273,21 @@ func can_buy(id: StringName) -> Dictionary:
 		STATE_LOCKED:
 			return {"ok": false, "why": WHY_LOCKED}
 		STATE_POOR:
-			return {"ok": false, "why": WHY_NO_SAND}
+			return {"ok": false, "why": _poor_why(cost(id))}
 	return {"ok": true, "why": &""}
 
 
-## Zakup (sprawdz can_buy wczesniej): piasek, instalacja, efekty, pierscienie od razu -> upgrade_installed.
+## Zakup (sprawdz can_buy wczesniej): Krew/Dusze (Run.spend), doplata piasku, instalacja, efekty, pierscienie od razu
+## -> upgrade_installed.
 func buy(id: StringName) -> Dictionary:
 	var d := def_of(id)
-	var cost := price(id)
-	var ticks := Hourglass.remove_sand(DB.balance.s_to_ticks(float(cost)), SAND_SOURCE)
+	var c := cost(id)
+	var sand_cost := int(c["sand_s"])
+	Run.spend(CUR_BLOOD, int(c["blood"]), SAND_SOURCE)
+	Run.spend(CUR_SOULS, int(c["souls"]), SAND_SOURCE)
+	spent_blood += int(c["blood"])
+	spent_souls += int(c["souls"])
+	var ticks := Hourglass.remove_sand(DB.balance.s_to_ticks(float(sand_cost)), SAND_SOURCE)
 	spent_ticks += ticks
 	installed.append(id)
 	for m in d.mods():
@@ -195,9 +300,13 @@ func buy(id: StringName) -> Dictionary:
 	if Run.chute != null:
 		Run.chute.sync_rings()
 	var life_s := DB.balance.ticks_to_s(Run.life_time_ticks)
-	bought.append({"id": String(id), "cost": cost, "life_time_s": life_s})
+	bought.append({"id": String(id), "cost": sand_cost, "cost_blood": int(c["blood"]), "cost_souls": int(c["souls"]),
+		"life_time_s": life_s})
 	var p := {
-		"id": String(id), "cost": cost, "stat": String(d.stat), "op": String(d.op), "value": d.value,
+		"id": String(id), "cost": sand_cost, "cost_blood": int(c["blood"]), "cost_souls": int(c["souls"]),
+		"cost_sand_s": sand_cost, "currency": String(price_currency(id)), "price_mode": price_mode(),
+		"spent_blood": spent_blood, "spent_souls": spent_souls, "blood": Run.blood, "souls": Run.souls,
+		"stat": String(d.stat), "op": String(d.op), "value": d.value,
 		"total": effects.source_total(SOURCE_PREFIX, d.stat) if d.stat != &"" else 0.0,
 		"stat_value": effects.stat(d.stat) if d.stat != &"" else 0.0,
 		"shown": d.shown, "unit": d.unit, "code": String(d.code), "kind": String(d.kind), "branch": String(d.branch),
@@ -327,6 +436,9 @@ func node_json(d: MachineNodeDef) -> Dictionary:
 	var j := d.to_json()
 	j["state"] = String(state(d.id))
 	j["price"] = price(d.id)
+	j["cost"] = cost(d.id)
+	j["currency"] = String(price_currency(d.id))
+	j["why"] = String(can_buy(d.id)["why"]) if not d.is_hub() else ""
 	j["total"] = total_preview(d.id)
 	j["requirements"] = requirements(d)
 	return j
@@ -338,15 +450,17 @@ func keystones() -> int:
 		return d != null and d.kind == KIND_KEYSTONE).size()
 
 
-## Snapshot (API.md §4.8): installed, totals, stany wezlow, rury.
+## Snapshot (API.md §4.8): installed, totals, stany wezlow (+ cena cost {blood, souls, sand_s}, currency), rury.
 func to_json() -> Dictionary:
 	var nodes: Array = []
 	for d in all_defs():
-		nodes.append({"id": String(d.id), "state": String(state(d.id)), "price": price(d.id)})
+		nodes.append({"id": String(d.id), "state": String(state(d.id)), "price": price(d.id), "cost": cost(d.id),
+			"currency": String(price_currency(d.id))})
 	return {
 		"installed": installed.map(func(n: StringName) -> String: return String(n)),
 		"count": installed.size() - 1, "total": node_count(), "totals": totals(), "keystones": keystones(),
-		"spent_s": DB.balance.ticks_to_s(spent_ticks), "nodes": nodes, "flow": flow_json(),
+		"spent_s": DB.balance.ticks_to_s(spent_ticks), "spent_blood": spent_blood, "spent_souls": spent_souls,
+		"price_mode": price_mode(), "nodes": nodes, "flow": flow_json(),
 	}
 
 
@@ -359,6 +473,8 @@ func settle(summary: Dictionary) -> void:
 			by_branch[String(d.branch)] = int(by_branch.get(String(d.branch), 0)) + 1
 	summary["upgrades_bought"] = installed.size() - 1
 	summary["upgrade_sand_spent_s"] = DB.balance.ticks_to_s(spent_ticks)
+	summary["upgrade_blood_spent"] = spent_blood
+	summary["upgrade_souls_spent"] = spent_souls
 	summary["upgrades_installed"] = installed.slice(1).map(func(n: StringName) -> String: return String(n))
 	summary["upgrade_totals"] = totals()
 	summary["upgrade_keystones"] = keystones()

@@ -47,8 +47,10 @@ const SHELF := {
 	&"discount": Vector2(100, 354), &"crowd": Vector2(230, 354), &"hire_executioner": Vector2(360, 354),
 	&"frenzy": Vector2(100, 516), &"quartz": Vector2(230, 516), &"floor_slot": Vector2(360, 516),
 	&"bloodletting": Vector2(90, 692), &"press": Vector2(194, 692), &"temper": Vector2(290, 692),
+	&"hour_vial": Vector2(386, 692),  # D256 T1: Fiolka Godziny – koniec rzędu 3 działu Krwi
 	&"ransom": Vector2(1060, 354), &"grace": Vector2(1190, 354), &"hire_confessor": Vector2(1320, 354),
-	&"garnet": Vector2(1060, 516), &"sieve": Vector2(1190, 516),
+	&"garnet": Vector2(1060, 516), &"sieve": Vector2(1190, 516), &"soul_wick": Vector2(1320, 516),  # D256 T2
+	&"credit_hour": Vector2(1190, 692),  # D256 T4: Kredyt – płaci Danina (nie Krew), posadzka pod półkami
 	&"seal": Vector2(510, 570), &"break_shackle": Vector2(600, 570), &"last_chance": Vector2(906, 570),
 }
 ## E6: napisy działów wyżej (większe towary na półkach)
@@ -61,7 +63,11 @@ const CATS := {
 	"hire_helper": "UI_CAT_HELPER", "seal_shackle": "UI_CAT_YEARS", "break_shackle": "UI_CAT_YEARS",
 	"last_chance_arm": "UI_CAT_YEARS", "chute_upgrade": "UI_CAT_CHUTE", "add_floor_slot": "UI_CAT_FLOOR",
 	"stat_mod": "UI_CAT_TIME", "add_souls": "UI_CAT_SOULS", "machine_temper": "UI_CAT_BOOST",
+	"sand_on_credit": "UI_CAT_TIME",
 }
+## D256 T4 (Kredyt): powody bez ceny – plakietka ciemna z powodem (`IN DEBT`, `NO TRIBUTE`).
+const CREDIT_WHY: Array[String] = ["debt_active", "no_tribute"]
+const CREDIT_ICON := Vector2(18, 21)  # kielich Daniny w plakietce ceny (v3 `icon_tribute`, 6:7)
 
 var selected := &""
 
@@ -222,7 +228,7 @@ func _add_item(it: Dictionary, base: Vector2) -> void:
 ## Cena pod towarem (.rm-ptag): `bone` z ceną; brak środków → liczba `alarm`; NOT YET / SOLD OUT / MAX – ciemna.
 func _price_tag(it: Dictionary) -> PanelContainer:
 	var why := str(it.get("why", ""))
-	if why in DONE_WHY:
+	if why in DONE_WHY or why in CREDIT_WHY:
 		var d := UiBits.panel(&"PanelPtagDone")
 		d.add_child(UiBits.label(tr("WHY_%s" % why.to_upper()), &"LabelMuted"))
 		return d
@@ -242,9 +248,35 @@ func _price_tag(it: Dictionary) -> PanelContainer:
 		y.tooltip_text = tr("UI_YEARS_PRICE_TIP")
 		return y
 	var p := UiBits.panel(&"PanelPtag")
+	if _is_credit(it):  # D256 T4: zamiast „0 Krwi” – koszt długu liczbą: kielich Daniny + `+50% ×2`
+		p.add_child(_credit_row(it, &"LabelDark", CREDIT_ICON))
+		p.tooltip_text = tr("UI_CREDIT_PRICE_TIP_FMT").format(it.get("desc_args", {}))
+		return p
 	p.add_child(RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelDark",
 		why == "no_currency", true))
 	return p
+
+
+## D256 T4: Godzina na Kredyt (efekt `sand_on_credit`) – cena 0 Krwi, prawdziwy koszt to dług Daniny.
+static func _is_credit(it: Dictionary) -> bool:
+	return str(it.get("effect", "")) == "sand_on_credit"
+
+
+## D256 T4: `1 / 2` (zakupy / limit) + trwający dług `DEBT ×1.5 · 2` (`run.tribute.debt_left`, `debt_next_mult`).
+func _credit_state(it: Dictionary) -> String:
+	var t: Dictionary = Run.snapshot().get("tribute", {}) if Run.is_alive else {}
+	var uses := tr("UI_USES_FMT").format({"n": int(it.get("uses", 0)), "max": int(it.get("limit", 0))})
+	var debt := J4TributeBadge.debt_text(t)
+	return uses if debt == "" else "%s · %s" % [uses, debt]
+
+
+## Koszt Kredytu: kielich Daniny (`icon_tribute`, `_reduced` przy krwi ograniczonej) + `+{pct}% ×{n}` (desc_args
+## z danych – UI nic nie liczy).
+func _credit_row(it: Dictionary, style: StringName, icon_px: Vector2) -> HBoxContainer:
+	var row := UiBits.hbox(6)
+	row.add_child(UiAssets.boxed(UiAssets.blood_variant(&"icon_tribute"), icon_px))
+	row.add_child(UiBits.label(tr("UI_CREDIT_COST_FMT").format(it.get("desc_args", {})), style))
+	return row
 
 
 func _select(id: StringName) -> void:
@@ -352,7 +384,8 @@ func _build_offer() -> void:
 	if _frenzy_machine >= 0 and (act.get("params", {}) as Dictionary).has("machine") and cost.has(cur):
 		amount = int(cost[cur])
 		why = str(act.get("why_disabled", why)) if not bool(act.get("enabled", false)) else ""
-	var price := RoomBits.price_row(cur, amount, &"LabelPlaque", why == "no_currency", false, 3)
+	var price := _credit_row(it, &"LabelPlaque", CREDIT_ICON * 1.5) if _is_credit(it) \
+		else RoomBits.price_row(cur, amount, &"LabelPlaque", why == "no_currency", false, 3)
 	if why == "not_yet":  # NOT YET – cena liczbą, przygaszona jak plakietka na półce (`flesh-dark`)
 		(price.get_child(1) as Label).add_theme_color_override(&"font_color", Pal.FLESH_DARK)
 	price.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -418,6 +451,8 @@ func _state_line(it: Dictionary) -> String:
 		return tr("UI_NOT_YET_MS_FMT").format({"m": str(it.get("milestone", ""))})
 	if why == "locked":  # requires_unlock (D240c): odblokowuje zębatka drzewka Maszyny
 		return tr("UI_COUNTER_LOCKED_HINT")
+	if _is_credit(it):  # D256 T4: zakupy / limit + trwający dług
+		return _credit_state(it)
 	if str(it.get("effect", "")) == "add_floor_slot":  # D243: miejsca posadzki teraz / sufit (liczby ze stanu i danych)
 		return tr("UI_FLOOR_SLOTS_FMT").format({"n": int(Run.snapshot().get("slots_total", 0)),
 			"max": str((it.get("desc_args", {}) as Dictionary).get("max", "?"))})

@@ -32,6 +32,8 @@ const SEAT_SPECIAL: StringName = &"special"
 const STREAM: StringName = &"alembic"
 const SOURCE_CHOIR: StringName = &"choir"
 const SOURCE_ALEMBIC: StringName = &"alembic"
+## D256 T5: zrodlo piasku Hymnu Choru (sand_added.source).
+const SOURCE_HYMN: StringName = &"choir_hymn"
 const REASON_RARE: StringName = &"rare_timeout"
 const REASON_FULL: StringName = &"full"
 const REASON_MACHINE_GONE: StringName = &"machine_gone"
@@ -122,6 +124,9 @@ var choices: Dictionary = {}
 var choir_income_total: int = 0
 var choir_max_members: int = 0
 var alembic_results: Dictionary = {}
+## D256 T5 Hymn Choru: wlewy piasku za wejscia do Choru w zyciu (limit stat choir_join_sand_uses) i suma (ticki).
+var hymn_uses: int = 0
+var hymn_sand_ticks: int = 0
 ## Efekty okresowe Szczegolnego: [{effect, every_ticks, left_ticks, source}].
 var _special_timers: Array[Dictionary] = []
 var _connections: Array[Dictionary] = []
@@ -401,9 +406,24 @@ func _join_choir(s: SurvivorInst) -> void:
 		choir.append(s)
 		Run.choir_count = choir.size()
 		choir_max_members = maxi(choir_max_members, choir.size())
+	var hymn_s := _choir_hymn()
 	EventBus.emit(&"choir_joined", {
 		"survivor": s.id, "kind": String(s.kind), "seat": String(seat), "members": choir.size(), "seats": seats(),
+		"hymn_sand_s": hymn_s, "hymn_uses": hymn_uses,
 	})
+
+
+## D256 T5 (decyzja autora 15.11.2026): +choir_join_sand_s piasku za wejscie do Choru, najwyzej choir_join_sand_uses
+## razy w zyciu – Hourglass.add_sand zrodlem choir_hymn (wlew skonczony, poza limitem zabojstw). Zwraca dodane s.
+func _choir_hymn() -> float:
+	var v := effects.stat(&"choir_join_sand_s")
+	if v <= 0.0 or hymn_uses >= roundi(effects.stat(&"choir_join_sand_uses")):
+		return 0.0
+	hymn_uses += 1
+	var before := Run.sand_ticks
+	Hourglass.add_sand(DB.balance.s_to_ticks(v), SOURCE_HYMN)
+	hymn_sand_ticks += Run.sand_ticks - before
+	return DB.balance.ticks_to_s(Run.sand_ticks - before)
 
 
 ## Dochod co choir_every_s (wspolny zegar czasu zycia) – 0 przy pustym Chorze (zdarzenie tylko przy > 0).
@@ -617,6 +637,8 @@ func settle(summary: Dictionary) -> void:
 	summary["choir_income_total"] = choir_income_total
 	summary["choir_max_members"] = choir_max_members
 	summary["alembic_results"] = alembic_results.duplicate()
+	summary["choir_hymn_uses"] = hymn_uses
+	summary["choir_hymn_sand_s"] = DB.balance.ticks_to_s(hymn_sand_ticks)
 
 
 ## Dokad trafi Ocalony po uplywie czasu karty (Q-128) – ta sama regula co _timeout(): rzadki → Prog,
@@ -670,6 +692,8 @@ func to_json() -> Dictionary:
 		"special_seats": special_seats(), "count": choir.size(),
 		"innocents": choir.filter(func(s: SurvivorInst) -> bool: return s.kind == KIND_INNOCENT).size(),
 		"income": income(), "income_per_member": member_income(KIND_COMMON),
+		"hymn_sand_s": effects.stat(&"choir_join_sand_s"), "hymn_uses": hymn_uses,
+		"hymn_uses_max": roundi(effects.stat(&"choir_join_sand_uses")),
 		"income_per_innocent": member_income(KIND_INNOCENT),
 		"income_mult": effects.stat(&"choir_income_mult") if effects != null else 1.0,
 		"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0)), "next_payment_s": next_payment_s(),

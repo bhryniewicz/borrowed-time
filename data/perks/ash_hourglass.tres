@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ash_hourglass"
+name_key = "PERK_ASH_HOURGLASS_NAME"
+desc_key = "PERK_ASH_HOURGLASS_DESC"
+desc_args = {"s": ["@effects.0.value", "mmss"], "n": ["@effects.1.value", "int"]}
+branch = &"victims"
+tier = 3
+base_cost = 16
+requires = Array[StringName]([&"ripe_sinners"])
+requires_any = 0
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "trophy_burn_bonus_sand_s", "op": "add", "value": 10}, {"type": "stat_mod", "stat": "trophy_burn_bonus_uses", "op": "add", "value": 5}])
+price_effects = Array[Dictionary]([])
+icon_id = &"icon_perk_turned_glass"
+pos = Vector2(420, 556)
+shape = &"octagon"
+status = &"implemented"
+effect_milestone = ""
+note = "D256 T7 Klepsydra z Popiołu (35. perk): spalenie Trofeum w Piecu +0:10 piasku, 5 razy w życiu (≤ 0:50), poza capem zabójstw (D228). Boczny III obok Richer Damned (wymaga Red Crowd), nie bramkuje Paktu. Placeholder ikony: turned_glass (nowe: icon_perk_ash_hourglass). Faza: życie 5+ (Haki + Piec) · ROBOCZE"

@@ -34,6 +34,9 @@ const WHY_NO_CURRENCY: StringName = &"no_currency"
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
 ## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit backroom.key_slot_max_spots wspolny z Kluczem).
 const WHY_FLOOR_FULL: StringName = &"floor_full"
+## D256 T4 Godzina na Kredyt (efekt sand_on_credit): dlug Daniny trwa / Danina wylaczona.
+const WHY_DEBT_ACTIVE: StringName = &"debt_active"
+const WHY_NO_TRIBUTE: StringName = &"no_tribute"
 ## Pola efektu z liczbami (moga byc sciezkami balance.json).
 const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
 
@@ -246,7 +249,7 @@ func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 		effect["machine"] = int(params.get("machine", -1))
 	var sand_before := Run.sand_ticks
 	effects.apply_effect(effect, source)
-	if str(effect.get("type", "")) == "add_sand_instant":
+	if str(effect.get("type", "")) in ["add_sand_instant", "sand_on_credit"]:
 		sand_bought_ticks += Run.sand_ticks - sand_before
 	var payload := {
 		"item": String(id), "section": str(it.get("section", "")), "currency": String(currency), "price": p,
@@ -301,8 +304,13 @@ func _type_why(type: StringName, params: Dictionary, check_target: bool, effect:
 	return &""
 
 
-## Miejsce na skutek: najem (helpers_full / no_free_machine – HelperSystem.can_add_class), +1 SLOT (floor_full).
+## Miejsce na skutek: najem (helpers_full / no_free_machine – HelperSystem.can_add_class), +1 SLOT (floor_full);
+## D256 Kredyt (sand_on_credit / tribute_debt): no_tribute (Danina wylaczona), debt_active (dlug trwa).
 func _room_why(type: StringName, effect: Dictionary) -> StringName:
+	if type == &"sand_on_credit" or type == &"tribute_debt":
+		if Run.tribute == null or not Run.tribute.enabled():
+			return WHY_NO_TRIBUTE
+		return WHY_DEBT_ACTIVE if Run.tribute.has_debt() else &""
 	if type == &"hire_helper":
 		if Run.helpers == null:
 			return WHY_HELPERS_FULL

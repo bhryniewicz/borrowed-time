@@ -685,3 +685,19 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-303 |
 | Lata w HUD | YEARS | wyświetlane `lata/Próg` (np. 10/100) | D250 |
 
+## 27. Pojęcia z serii „waluta 15.11” (D255–D258; id w kodzie ROBOCZE do potwierdzenia przez Mechanika w `mechaniki/API.md`, Q-315)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| Cena węzła w Krwi / Duszach | PRICE BLOOD / SOULS | `MachineNodeDef.cost_blood`, `cost_souls`; `upgrade_tree.price_mode = currency` | D255; piasek tylko `cost_sand_s` (dopłata NOTABLE 15 s, KEYSTONE 45 s) |
+| Waluta gałęzi | – | `upgrade_tree.currency_by_branch` (`drive`/`floor` → `blood`, `spring`/`hook` → `souls`) | D255 |
+| Powody odrzucenia zakupu węzła | – | `need_blood`, `need_souls`, `need_sand` | `GameAPI.decide` |
+| Fiolka Godziny (T1) | HOUR VIAL | pozycja Lady `hour_vial` | 100 Krwi ×1,5, +0:30, 6×; ikona `icon_item_hour_vial` |
+| Knot Duszy (T2) | SOUL WICK | pozycja Lady `soul_wick` | 60 Dusz ×1,5, +0:30, 6×; ikona `icon_item_soul_wick` |
+| Nadpłata Daniny (T3) | OVERPAY (`PAY ×2`) | `pay_tribute {overpay: true}`, `TributeSystem.pay(overpay)` | 2× kwota, +0:10, 6× |
+| Godzina na Kredyt (T4) | HOUR ON CREDIT | pozycja Lady `credit_hour`; stat `tribute_amount_mult` | +1:00, następne 2 Daniny +50%, 2× |
+| Hymn Chóru (T5) | CHOIR HYMN | `extra` węzła SURVIVOR k=3 (FLOOR); zdarzenie `survivor_to_choir`; `charges` | +0:15 za Ocalonego w Chórze, 10× |
+| Długa Noc (T6) | LONG NIGHT | karta `pact` Czerwonej Koperty; ikona `icon_card_long_night` | +3:00, kara 2 Daniny +50%, 1× na życie |
+| Klepsydra z Popiołu (T7) | ASH HOURGLASS | perk Drzewa Blizn (gałąź `victims`); zdarzenie `trophy_burned` | +0:10 za spalone Trofeum, 5×; 35. perk Blizn |
+| Dług Daniny | – | pasek w HUD (Kredyt, Długa Noc) | „następne 2 Daniny +50%” |
+| Teksty cen drzewka | – | `UPG_PRICE_BLOOD`, `UPG_PRICE_SOULS`, `UPG_PRICE_SAND` | Projektant |

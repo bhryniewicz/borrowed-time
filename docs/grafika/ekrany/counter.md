@@ -48,3 +48,9 @@ Brak (Q-086 zamknięte). Kwestie demona `COUNTER_*_SAY` – Projektant; teksty `
 - Hartowanie: wybór Maszyny w karcie jak Szał, przy przycisku poziom `· TEMPER n`; cena w karcie = `cost` akcji wybranej Maszyny (`price.mode machine_level`); koniec listy cen → `MAX` (`why: limit`).
 - `+1 SLOT`: linia stanu `FLOOR SLOTS n / max` (`slots_total` ze snapshotu, `max` z `desc_args`); `why: floor_full` → plakietka `FLOOR FULL`.
 - Najem pomocnika: `why: no_free_machine` → przycisk `NO FREE MACHINE` (D242).
+
+## Waluty 15.11 – czas za waluty (D256, Q-317)
+- Półki (`SHELF`, środek podstawy): `hour_vial` (Fiolka Godziny, Krew) – (386, 692), koniec rzędu 3 działu Krwi; `soul_wick` (Knot Duszy, Dusze) – (1320, 516), wolne miejsce rzędu 2 działu Dusz; `credit_hour` (Godzina na Kredyt) – (1190, 692), posadzka pod półkami Dusz (płaci Danina, nie Krew – brak miejsca w dziale Krwi).
+- Ikony v3 (placeholdery, `art/v3/gen_waluty_15_11.py`, 240×280 ×0,4): `counter_hour_vial` (fiolka-klepsydra, wosk), `counter_soul_wick` (świeca z kości, blady płomyk), `counter_credit_hour` (weksel z klepsydrą i pieczęcią, łańcuch). Bez krwi – bez `_reduced`.
+- Kredyt (efekt `sand_on_credit`, cena 0): plakietka ceny zamiast „0 Krwi” – kielich Daniny (`icon_tribute`, `_reduced` przy krwi ograniczonej) + `+50% ×2` (`desc_args`); powody `debt_active` / `no_tribute` – ciemna plakietka `IN DEBT` / `NO TRIBUTE`, przycisk z powodem; linia stanu `1 / 2 · DEBT ×1.5 · 2`.
+- Zrzuty: `16_waluty/q317_counter.png`, `q317_counter_debt.png`.

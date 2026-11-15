@@ -12,7 +12,8 @@ Zrodla tresci (docs/perki/02, wlasciciel: Projektant perkow) – dwa formaty, pi
      wezel (70) + opcjonalny wiersz `hub`. Kolumny (kolejnosc dowolna; aliasy PL w nawiasach):
        wymagane: id, branch (galaz), lane (tor), ring (k), kind (rodzaj: normal | notable | keystone | hub),
                  stat, value (wartosc – liczba „po ludzku”, np. -2 dla −2%), unit (jedn.: % | pts | s | count | step | nth)
-       opcjonalne: code (kod), rank (ranga), cost (cena – puste = wzor z balance.json), op (add | mult | set –
+       opcjonalne: code (kod), rank (ranga), cost (cena w walucie galezi – puste = wzor z balance.json, D255),
+                 sand (piasek – doplata w s; puste = notable_sand_s / keystone_sand_s / 0), op (add | mult | set –
                  puste = z unit i rodzaju statu), icon (ikona), extra (kolejne mody: `stat value unit; …`),
                  effects (efekty – Z2: lista JSON efektow z data/effects_catalog.json, np.
                  `[{"type": "counter_item_unlock", "item": "press"}]`; wezel moze miec same efekty, stat pusty),
@@ -58,6 +59,7 @@ UNITS = {"%", "pts", "s", "count", "step", "nth"}
 ALIASES = {
     "galaz": "branch", "gałąź": "branch", "tor": "lane", "k": "ring", "rodzaj": "kind", "kod": "code",
     "wartosc": "value", "wartość": "value", "jedn.": "unit", "jedn": "unit", "ranga": "rank", "cena": "cost",
+    "piasek": "sand", "doplata": "sand", "dopłata": "sand",
     "ikona": "icon", "uwagi": "note", "nazwa en": "name_en", "nazwa pl": "name_pl",
 }
 ## Nazwy statow z dokumentow -> rejestr (data/stats.json). Uzycie aliasu = ostrzezenie na stderr (popraw tabele).
@@ -143,14 +145,19 @@ def stat_kinds() -> Dict[str, str]:
 def tree_cfg() -> dict:
     cfg = load_json(BALANCE).get("upgrade_tree", {})
     for key in ("cost_base", "cost_growth", "cost_round", "notable_cost", "keystone_cost", "branch_len", "rank_7",
-                "rank_4", "notable_rank", "keystone_rank", "notable_ring", "cross_every", "geometry", "gear_size"):
+                "rank_4", "notable_rank", "keystone_rank", "notable_ring", "cross_every", "geometry", "gear_size",
+                # D255 (15.11.2026): ceny w walutach galezi + doplata piasku NOTABLE/KEYSTONE.
+                "currency_by_branch", "cost_blood_base", "cost_souls_base", "notable_cost_blood",
+                "notable_cost_souls", "keystone_cost_blood", "keystone_cost_souls", "notable_sand_s",
+                "keystone_sand_s"):
         if key not in cfg:
             raise GenError("brak balance.json → upgrade_tree.%s" % key)
     return cfg
 
 
-def ring_price(cfg: dict, k: int) -> int:
-    v = cfg["cost_base"] * cfg["cost_growth"] ** k
+def ring_price(cfg: dict, k: int, base: Optional[float] = None) -> int:
+    # base: cost_base (piasek, tryb formula) albo cost_<waluta>_base (D255) – jak UpgradeTreeSystem.ring_price.
+    v = (cfg["cost_base"] if base is None else base) * cfg["cost_growth"] ** k
     r = cfg["cost_round"]
     if r <= 0:
         return int(round_half_up(v))
@@ -243,6 +250,8 @@ def nodes_from_node_table(cols: List[str], rows: List[List[str]], cfg: dict, kin
             node["rank"] = int(cell["rank"])
         if cell.get("cost", ""):
             node["cost"] = int(num(cell["cost"]))
+        if cell.get("sand", ""):
+            node["sand"] = int(num(cell["sand"]))
         if cell.get("icon", ""):
             node["icon"] = "icon_cog_%s" % slug(cell["icon"])
         if cell.get("note", ""):
@@ -407,14 +416,19 @@ def base_node(nid: str, branch: str, lane: int, ring: int, kind: str, cfg: dict)
         raise GenError("wezel %s: galaz '%s' spoza %s" % (nid, branch, BRANCHES))
     length = cfg["branch_len"][branch]
     ranks = cfg["rank_7"] if length == len(cfg["rank_7"]) else cfg["rank_4"]
+    # D255: cena w walucie galezi (currency_by_branch), piasek tylko doplata NOTABLE/KEYSTONE.
+    cur = cfg["currency_by_branch"].get(branch, "")
+    if cur not in ("blood", "souls"):
+        raise GenError("galaz %s bez waluty w upgrade_tree.currency_by_branch" % branch)
     if kind == "keystone":
-        rank, cost = cfg["keystone_rank"], cfg["keystone_cost"]
+        rank, cost, sand = cfg["keystone_rank"], cfg["keystone_cost_%s" % cur], cfg["keystone_sand_s"]
     elif kind == "notable":
-        rank, cost = cfg["notable_rank"], cfg["notable_cost"]
+        rank, cost, sand = cfg["notable_rank"], cfg["notable_cost_%s" % cur], cfg["notable_sand_s"]
     else:
-        rank, cost = ranks[min(ring, len(ranks) - 1)], ring_price(cfg, ring)
+        rank, sand = ranks[min(ring, len(ranks) - 1)], 0
+        cost = ring_price(cfg, ring, cfg["cost_%s_base" % cur])
     return {"id": nid, "branch": branch, "lane": lane, "ring": ring, "kind": kind, "rank": int(rank), "cost": int(cost),
-            "name_en": "", "name_pl": "", "icon": "icon_cog_%s_%s" % (branch, kind)}
+            "currency": cur, "sand": int(sand), "name_en": "", "name_pl": "", "icon": "icon_cog_%s_%s" % (branch, kind)}
 
 
 def position(node: dict, cfg: dict) -> Tuple[int, int]:
@@ -501,7 +515,8 @@ def build_nodes(text: str) -> List[dict]:
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
         raise GenError("zdublowane id: %s" % dup)
-    hub = {"id": "hub", "branch": "", "lane": -1, "ring": -1, "kind": "hub", "rank": 0, "cost": 0, "code": "",
+    hub = {"id": "hub", "branch": "", "lane": -1, "ring": -1, "kind": "hub", "rank": 0, "cost": 0, "currency": "",
+           "sand": 0, "code": "",
            "stat": "", "op": "add", "value": 0.0, "shown": 0.0, "unit": "", "extra": [], "effects": [], "status": "ready",
            "icon": "icon_cog_hub", "name_en": "THE DRIVE", "name_pl": "", "src": "hub"}
     nodes.append(hub)
@@ -572,7 +587,9 @@ def tres(n: dict) -> str:
         'kind = &"%s"' % n["kind"],
         "rank = %d" % n["rank"],
         'code = &"%s"' % n["code"],
-        "cost_sand_s = %d" % n["cost"],
+        "cost_blood = %d" % (n["cost"] if n.get("currency") == "blood" else 0),
+        "cost_souls = %d" % (n["cost"] if n.get("currency") == "souls" else 0),
+        "cost_sand_s = %d" % n.get("sand", 0),
         'stat = &"%s"' % n["stat"],
         'op = &"%s"' % n["op"],
         "value = %s" % fnum(n["value"]),

@@ -11,7 +11,9 @@ ring = 3
 kind = &"normal"
 rank = 4
 code = &"rc"
-cost_sand_s = 40
+cost_blood = 0
+cost_souls = 50
+cost_sand_s = 0
 stat = &"ransom_cap"
 op = &"add"
 value = 0.25
@@ -19,10 +21,10 @@ shown = 25.0
 unit = "%"
 extra = Array[Dictionary]([{
 "op": "add",
-"shown": 15.0,
-"stat": "kill_bonus_cap_s_per_min",
-"unit": "s",
-"value": 15.0
+"shown": 1.0,
+"stat": "wave_lead_contrite",
+"unit": "count",
+"value": 1.0
 }])
 neighbors = Array[StringName]([&"hook_keystone", &"hook_rg_2"])
 one_way_to = Array[StringName]([&"hook_keystone"])
@@ -33,4 +35,4 @@ icon_id = &"icon_cog_ransom"
 pos = Vector2(416, 92)
 gear_size = 24
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: RANSOM CHAIN · PL: ŁAŃCUCH OKUPU · D145 + P-068 A + P-069 A (D83): limit Okupu 15% → 40%, extra limit piasku za zabójstwa 15 → 30 s/min; zastępuje węzeł „0” RINGS (HELPER SPEED +4%) · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: RANSOM CHAIN · PL: ŁAŃCUCH OKUPU · D145 + P-068 A + P-069 A (D83) + D257 (P-095 A): limit Okupu 15% → 40%; cap zabójstw zostaje 15 s/min; extra: pierwszy skazaniec fali = Skruszony (Dusze) · ROBOCZE"

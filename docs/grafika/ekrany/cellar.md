@@ -158,3 +158,9 @@ Typewriter dymka +1 znak / 30 ms (pierwszy klik dopisuje, drugi zamyka); wsunię
 - Stany: `announced` (ostatnie 30 s) – `TRIBUTE SOON`, czas i pasek `alarm`, ramka miga `alarm` ↔ `scab` co 0,5 s; `demanded` – `PAY NOW`, czas do końca okna, pasek = pozostałe okno; `enabled` false – ukryta. „Ogranicz ruch” – ramka stale `alarm`. Podpowiedź: `UI_TRIBUTE_BADGE_TIP_FMT` (co ile demon przychodzi).
 - Dymek demona: zapowiedź Daniny nie jest już trzymana na siłę przez UI – żyje tyle, co kwestia (`DEMON_TRIBUTE_SOON`); na siłę stoi tylko żądanie z przyciskami `PAY · N`.
 - **Hartowanie** na Maszynie: romby 8×8 `bone` z obrysem `ink` w lewym dolnym rogu płyty (4, 80), jeden na poziom `machines[].temper`; podpowiedź `TEMPERED · LEVEL n`; w panelu szczegółów plakietka `TEMPER n`.
+
+## Waluty 15.11 – Nadpłata i dług Daniny (D256, Q-317)
+- Dymek Daniny (`J4DemonBar`, `demanded`): pod `PAY · N` drugi rząd `PAY ×2 · 80 · +0:10` (ButtonSecondary, 40 px, ikona waluty) → `pay_tribute {currency, overpay: true}`; kwota `overpay_blood/_souls`, `overpay_mult`, `overpay_sand_s`; wyłączony przy `can_overpay_*` false (podpowiedź: `Used n / max` + `MAX` albo brak waluty); rząd ukryty przy `overpay_limit` 0.
+- Plakietka `J4TributeBadge`: pod paskiem wiersz długu `DEBT ×1.5 · 2` (`debt_next_mult`, `debt_left`) + tyle kwadracików `scab` (obrys `ink`), ile Danin z narzutem zostało; w żądaniu z narzutem bez dalszego długu – `DEBT ×1.5 · NOW` (`debt_mult`). Podpowiedź: `Debt: the next n tributes cost +50%`.
+- Zrzut: `16_waluty/q317_tribute.png`.
+- Pominięte (opcjonalne): liczniki ładunków `run.choir.hymn_*` (Chór) i `run.trophies.ash_*` (Piec) – do dopisania przy ekranach Chóru / Hakowni.

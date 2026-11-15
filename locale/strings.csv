@@ -240,6 +240,8 @@ PERK_PACT_OF_THE_FLOCK_PRICE,"Blood Envelopes cost {price}% more, and you have {
 PERK_PACT_OF_THE_FLOCK_OPTION_FMT,HELPER · {class},POMOCNIK · {class}
 PERK_ONE_MORE_CHANCE_NAME,ONE MORE CHANCE,JESZCZE JEDNA SZANSA
 PERK_ONE_MORE_CHANCE_DESC,Last Chance ({y} years) can save you +{n} more time each life.,Ostatnia Szansa ({y} lat): +{n} ratunek więcej w każdym życiu.
+PERK_ASH_HOURGLASS_NAME,ASH HOURGLASS,KLEPSYDRA Z POPIOŁU
+PERK_ASH_HOURGLASS_DESC,"Each Trophy burned in the Furnace pours {s} of sand back into the glass, up to {n} times per life.","Każde Trofeum spalone w Piecu dolewa {s} piasku, do {n} razy na życie."
 UI_BEGIN_LIFE_FMT,BEGIN LIFE {n},ZACZNIJ ŻYCIE {n}
 UI_SCAR_TREE,SCAR TREE,DRZEWO BLIZN
 UI_SCAR_TREE_SUB,Perks stay with you in every game. Reset any time and rebuild.,Perki zostają z tobą w każdej grze. Resetuj kiedy chcesz i buduj od nowa.
@@ -1052,6 +1054,8 @@ CARD_CALL_THE_INNOCENT_NAME,CALL THE INNOCENT,WEZWIJ NIEWINNEGO
 CARD_CALL_THE_INNOCENT_DESC,Next Damned is Innocent.,Następny ze Zsypu: Niewinny.
 CARD_TWO_FACED_COIN_NAME,TWO-FACED COIN,DWIE STRONY MONETY
 CARD_TWO_FACED_COIN_DESC,"Next {n} Trials: exactly {p}% to survive, loot {m}.","Próby ({n}): dokładnie {p}% przeżycia, łup {m}."
+CARD_LONG_NIGHT_NAME,LONG NIGHT,DŁUGA NOC
+CARD_LONG_NIGHT_DESC,"+{sand} of sand now; your next {n} tributes cost +{pct}%.","+{sand} piasku teraz; twoje następne {n} Daniny kosztują +{pct}%."
 CARD_LAST_TRIAL_NAME,LAST TRIAL,OSTATNIA PRÓBA
 CARD_LAST_TRIAL_DESC,Next Trial pays {m} Blood; the Damned always dies.,"Następna Próba: {m} Krwi, Potępiony zawsze ginie."
 CARD_BLOOD_BOND_NAME,BLOOD BOND,KRWAWY WEKSEL
@@ -1320,7 +1324,8 @@ NODE_FLOOR_KEYSTONE_NAME,CRUCIBLE,TYGIEL
 NODE_FLOOR_SV_0_NAME,HALO I,AUREOLA I
 NODE_FLOOR_SV_1_NAME,HALO II,AUREOLA II
 NODE_FLOOR_SV_2_NAME,HALO III,AUREOLA III
-NODE_FLOOR_SV_3_NAME,HALO IV,AUREOLA IV
+NODE_FLOOR_SV_3_NAME,CHOIR HYMN,HYMN CHÓRU
+NODE_FLOOR_SV_3_DESC,"+{v} pts chance of a Survivor. Each Survivor entering the Choir pours {x0} s of sand back into the glass, up to {x1} times per life.","+{v} pkt szansy na Ocalonego. Każdy Ocalony wchodzący do Chóru dolewa {x0} s piasku, do {x1} razy na życie."
 NODE_FLOOR_TR_0_NAME,MEAT HOOK I,HAK RZEŹNICKI I
 NODE_FLOOR_TR_1_NAME,MEAT HOOK II,HAK RZEŹNICKI II
 NODE_FLOOR_TR_2_NAME,MEAT HOOK III,HAK RZEŹNICKI III
@@ -1328,7 +1333,7 @@ NODE_FLOOR_TR_3_NAME,HOOK RACK,WIESZAK
 NODE_FLOOR_TR_3_DESC,The Trophy tray holds {v} more.,Taca Trofeów mieści o {v} więcej.
 NODE_HOOK_KEYSTONE_NAME,DRAGNET,NIEWÓD
 NODE_HOOK_RC_3_NAME,RANSOM CHAIN,ŁAŃCUCH OKUPU
-NODE_HOOK_RC_3_DESC,"Ransom can slow the sand +{v}% more, and kills can pay +{x0} s more sand per minute.","Okup może spowolnić piasek o +{v}% więcej, a zabójstwa mogą dać +{x0} s więcej piasku na minutę."
+NODE_HOOK_RC_3_DESC,"Ransom can slow the sand +{v}% more. The first {x0} damned of every wave are Contrite (souls only).","Okup może spowolnić piasek o +{v}% więcej. Pierwszych {x0} skazańców każdej fali to Skruszeni (tylko Dusze)."
 NODE_HOOK_RG_0_NAME,GOLD CHAIN I,ZŁOTY ŁAŃCUCH I
 NODE_HOOK_RG_1_NAME,HANGMAN'S CLOCK,ZEGAR WISIELCA
 NODE_HOOK_RG_1_DESC,Every 2:00 the Chute drops one extra ordinary Damned.,Co 2:00 Zsyp zrzuca jednego dodatkowego zwykłego Potępionego.
@@ -1429,6 +1434,14 @@ UI_UT_PAID,SAND · PAID AT ONCE,PIASEK · PŁATNE OD RAZU
 UI_UT_HAVE_FMT,YOU HAVE {t},MASZ {t}
 UI_UT_INSTALL_FMT,INSTALL · {t},ZAMONTUJ · {t}
 UI_UT_MISSING_FMT,MISSING {t},BRAKUJE {t}
+UI_UT_PRICE,PRICE · PAID AT ONCE,CENA · PŁATNE OD RAZU
+UI_UT_AMOUNT_BLOOD_FMT,{n} BLOOD,{n} KRWI
+UI_UT_AMOUNT_SOULS_FMT,{n} SOULS,{n} DUSZ
+UI_UT_CUR_BLOOD,Paid in blood.,Płatne Krwią.
+UI_UT_CUR_SOULS,Paid in souls.,Płatne Duszami.
+UI_UT_CUR_SAND,"Extra sand, paid at once (notable and keystone cogs).","Dopłata piasku, płatna od razu (zębatki wyróżnione i zwornik)."
+UI_UT_LEGEND_TIP_BLOOD,Red frame = blood. Cogs of these branches are paid in blood.,Czerwona ramka = Krew. Zębatki tych gałęzi kupujesz Krwią.
+UI_UT_LEGEND_TIP_SOULS,White frame = souls. Cogs of these branches are paid in souls.,Biała ramka = Dusze. Zębatki tych gałęzi kupujesz Duszami.
 UI_UT_BTN_INSTALLED,INSTALLED · TURNING,ZAMONTOWANA · KRĘCI SIĘ
 UI_UT_BTN_LOCKED,LOCKED,ZABLOKOWANA
 UI_UT_TOTALS,THIS LIFE · TOTALS,TO ŻYCIE · RAZEM
@@ -1913,6 +1926,13 @@ UI_TRIBUTE_BADGE,TRIBUTE IN,DANINA ZA
 UI_TRIBUTE_BADGE_SOON,TRIBUTE SOON,DANINA ZARAZ
 UI_TRIBUTE_BADGE_DUE,PAY NOW,PŁAĆ TERAZ
 UI_TRIBUTE_BADGE_TIP_FMT,"The demon comes for his tribute every {every}. Keep blood or souls ready, or he takes sand.","Demon przychodzi po daninę co {every}. Miej gotową Krew albo Dusze, inaczej weźmie piasek."
+UI_TRIBUTE_OVERPAY_FMT,PAY {k} · {n} · +{t},ZAPŁAĆ {k} · {n} · +{t}
+UI_TRIBUTE_OVERPAY_TIP_FMT,"Overpay: double the tribute, get sand back. Used {n} / {max} this life.","Nadpłata: podwójna danina, piasek wraca. Użyte {n} / {max} w tym życiu."
+UI_TRIBUTE_DEBT_FMT,DEBT {m} · {n},DŁUG {m} · {n}
+UI_TRIBUTE_DEBT_NOW_FMT,DEBT {m} · NOW,DŁUG {m} · TERAZ
+UI_TRIBUTE_DEBT_TIP_FMT,Debt: the next {n} tributes cost +{pct}%.,Dług: następne Daniny ({n}) kosztują +{pct}%.
+UI_CREDIT_COST_FMT,+{pct}% ×{n},+{pct}% ×{n}
+UI_CREDIT_PRICE_TIP_FMT,Free now. The next {n} tributes cost +{pct}%.,Teraz za darmo. Następne Daniny ({n}) kosztują +{pct}%.
 UI_UT_STATE_LOCKED_REQ,LOCKED · NEEDS BOTH SIDE COGS,ZABLOKOWANA · POTRZEBA OBU BOCZNYCH
 UI_FLOOR_SLOTS_FMT,FLOOR SLOTS {n} / {max},MIEJSCA NA POSADZCE {n} / {max}
 CHAR_PENITENT_DESC,"Bleeds for others. Builds for souls. Every soul he walks out of the cellar is a prayer the demon will never collect, and he pays for each one in his own blood.","Krwawi za innych. Buduje dla dusz. Każda dusza, którą wyprowadzi z piwnicy, to modlitwa, której demon nigdy nie zbierze – a za każdą płaci własną krwią."
@@ -1933,3 +1953,18 @@ UI_TUT_NEXT,DALEJ,DALEJ
 UI_TUT_DONE,ROZUMIEM,ROZUMIEM
 UI_TUT_COUNT_FMT,{i}/{n},{i}/{n}
 UI_TUT_WHO,DEMON,DEMON
+COUNTER_HOUR_VIAL_NAME,HOUR VIAL,FIOLKA GODZINY
+COUNTER_HOUR_VIAL_DESC,"Pours {sand} of sand back into the glass. {cost} blood, each next {mult}; up to {max} per life.","Dolewa {sand} piasku do szkła. {cost} Krwi, każda kolejna {mult}; do {max} na życie."
+COUNTER_HOUR_VIAL_SAY,Bottled hours. Sip slowly.,Godziny w butelce. Pij powoli.
+COUNTER_SOUL_WICK_NAME,SOUL WICK,KNOT DUSZY
+COUNTER_SOUL_WICK_DESC,"Burns {sand} of sand out of a soul. {cost} souls, each next {mult}; up to {max} per life.","Wypala {sand} piasku z duszy. {cost} Dusz, każdy kolejny {mult}; do {max} na życie."
+COUNTER_SOUL_WICK_SAY,A soul burns longer than any candle.,Dusza pali się dłużej niż każda świeca.
+COUNTER_CREDIT_HOUR_NAME,HOUR ON CREDIT,GODZINA NA KREDYT
+COUNTER_CREDIT_HOUR_DESC,"{sand} of sand now, free. The next {n} tributes cost +{pct}%. Up to {max} per life, never while in debt.","{sand} piasku teraz, za darmo. Następne {n} Daniny kosztują +{pct}%. Do {max} na życie, nie w trakcie długu."
+COUNTER_CREDIT_HOUR_SAY,"Take it now. I always collect, with interest.","Bierz teraz. Ja zawsze ściągam, z odsetkami."
+ACTION_PAY_TRIBUTE_OVERPAY,PAY ×2,ZAPŁAĆ ×2
+WHY_NEED_BLOOD,NOT ENOUGH BLOOD,ZA MAŁO KRWI
+WHY_NEED_SOULS,NOT ENOUGH SOULS,ZA MAŁO DUSZ
+WHY_NEED_SAND,NOT ENOUGH SAND,ZA MAŁO PIASKU
+WHY_DEBT_ACTIVE,IN DEBT,TRWA DŁUG
+WHY_NO_TRIBUTE,NO TRIBUTE,BRAK DANINY

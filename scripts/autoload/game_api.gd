@@ -303,16 +303,19 @@ func tutorial_active() -> Dictionary:
 
 ## Z24 (D225, D228): pay_tribute {currency: blood|souls} – tylko w oknie decyzji Daniny (stan demanded);
 ## cost = kwota zadania; why no_currency. Poza oknem akcji nie ma na liscie.
+## D256 T3 Nadplata: pay_tribute {currency, overpay: true} (po zwyklych) – cost = kwota × tribute.overpay_mult, why
+## no_currency | limit (tribute.overpay_limit na zycie); preview.sand_s = +piasek (poza limitem zabojstw).
 func _tribute_actions(out: Array[Dictionary]) -> void:
 	if Run.tribute.state != TributeSystem.DEMANDED:
 		return
-	for cur: StringName in TributeSystem.CURRENCIES:
-		var c := Run.tribute.can_pay(cur)
-		var a := _action(&"pay_tribute", KIND_TRIBUTE, {"currency": String(cur)}, {String(cur): Run.tribute.price(cur)},
-			bool(c["ok"]), c["why"], "ACTION_PAY_TRIBUTE")
-		a["preview"] = {"years": float(DB.balance.get_value("tribute.paid_years", 0.0)),
-			"deadline_s": DB.balance.ticks_to_s(maxi(0, Run.tribute.left_ticks))}
-		out.append(a)
+	for overpay: bool in [false, true]:
+		for cur: StringName in TributeSystem.CURRENCIES:
+			var c := Run.tribute.can_pay(cur, overpay)
+			var a := _action(&"pay_tribute", KIND_TRIBUTE, TributeSystem.action_params(cur, overpay),
+				{String(cur): Run.tribute.price(cur, overpay)}, bool(c["ok"]), c["why"],
+				"ACTION_PAY_TRIBUTE_OVERPAY" if overpay else "ACTION_PAY_TRIBUTE")
+			a["preview"] = Run.tribute.action_preview(overpay)
+			out.append(a)
 
 
 ## M3, miedzy zyciami: begin_life, open/close_scar_tree, reset_tree, buy_perk (kazda definicja perka, takze
@@ -672,7 +675,8 @@ func decide(action: Dictionary) -> Dictionary:
 		&"tutorial_next":
 			result = TutorialSystem.next()
 		&"pay_tribute":
-			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])))
+			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])),
+				bool(listed["params"].get("overpay", false)))
 		&"debug_add_sand":
 			Hourglass.add_sand(DB.balance.s_to_ticks(float(listed["params"]["s"])), &"debug")
 			result = {"sand_s": Hourglass.sand_s()}
@@ -1190,7 +1194,8 @@ func _m9_actions(out: Array[Dictionary]) -> void:
 
 
 ## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
-## wezel w stanie available (enabled) albo poor (why no_sand); zainstalowane i zablokowane nie sa na liscie.
+## wezel w stanie available (enabled) albo poor (why need_blood | need_souls | need_sand – D255); cost = niezerowe
+## skladniki ceny {blood, souls, sand_s}; zainstalowane i zablokowane nie sa na liscie.
 ## Zakup nie wymaga otwartego ekranu (boty kupuja bez ekranu – kamien §7 p. 6).
 func _upgrade_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
@@ -1206,7 +1211,7 @@ func _upgrade_actions(out: Array[Dictionary]) -> void:
 		if st != UpgradeTreeSystem.STATE_AVAILABLE and st != UpgradeTreeSystem.STATE_POOR:
 			continue
 		var can := up.can_buy(d.id)
-		var a := _action(&"buy_upgrade", KIND_UPGRADE, {"node": String(d.id)}, {"sand_s": UpgradeTreeSystem.price(d.id)},
+		var a := _action(&"buy_upgrade", KIND_UPGRADE, {"node": String(d.id)}, UpgradeTreeSystem.action_cost(d.id),
 			bool(can["ok"]), can["why"], "ACTION_BUY_UPGRADE")
 		a["preview"] = up.node_json(d)
 		out.append(a)
@@ -1460,7 +1465,10 @@ func _action(
 
 
 ## Akcja z listy o tym id, ktorej kazdy klucz params zgadza sie z podanymi.
+## Pierwsza akcja z listy, ktorej params sa podzbiorem podanych; D256: najpierw dokladne dopasowanie kluczy
+## (pay_tribute {currency} vs {currency, overpay: true}).
 func _find_listed(id: StringName, params: Dictionary) -> Dictionary:
+	var first := {}
 	for a in available_actions():
 		if a["id"] != id:
 			continue
@@ -1473,9 +1481,11 @@ func _find_listed(id: StringName, params: Dictionary) -> Dictionary:
 			if not params.has(key) or params[key] != listed_params[key]:
 				same = false
 				break
-		if same:
+		if same and (a["params"] as Dictionary).size() == params.size():
 			return a
-	return {}
+		if same and first.is_empty():
+			first = a
+	return first
 
 
 func _actions_json() -> Array:

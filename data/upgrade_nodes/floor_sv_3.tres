@@ -11,13 +11,27 @@ ring = 3
 kind = &"normal"
 rank = 4
 code = &"sv"
-cost_sand_s = 40
+cost_blood = 80
+cost_souls = 0
+cost_sand_s = 0
 stat = &"survivor_chance_add"
 op = &"add"
 value = 3.0
 shown = 3.0
 unit = "pts"
-extra = Array[Dictionary]([])
+extra = Array[Dictionary]([{
+"op": "add",
+"shown": 15.0,
+"stat": "choir_join_sand_s",
+"unit": "s",
+"value": 15.0
+}, {
+"op": "add",
+"shown": 10.0,
+"stat": "choir_join_sand_uses",
+"unit": "count",
+"value": 10.0
+}])
 neighbors = Array[StringName]([&"floor_keystone", &"floor_sv_2"])
 one_way_to = Array[StringName]([&"floor_keystone"])
 requires_all = Array[StringName]([])
@@ -27,4 +41,4 @@ icon_id = &"icon_cog_aureola"
 pos = Vector2(480, 608)
 gear_size = 24
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: HALO IV · PL: AUREOLA IV · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: CHOIR HYMN · PL: HYMN CHÓRU · D256 T5 Hymn Chóru: +0:15 piasku za Ocalonego w Chórze, 10 razy w życiu · ROBOCZE"
