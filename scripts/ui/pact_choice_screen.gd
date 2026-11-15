@@ -166,7 +166,7 @@ func _build_cards() -> void:
 		card.position = Vector2(x0 + i * (PactCard.CARD.x + CARDS_GAP), CARDS_Y)
 		card.selected.connect(_choose)
 		card.hovered.connect(func(id: String) -> void: _set_say(_say_for(id)))
-		TutorialHint.tag(card, "pact_cards")  # samouczek modalny (D240) – pierwsza karta Paktu
+		TutorialHint.tag(card, "pact_cards")  # samouczek modalny (D250) – pierwsza karta Paktu
 		add_child(card)
 		_cards.append(card)
 
@@ -182,7 +182,7 @@ func _build_actions() -> void:
 	_no_btn.pressed.connect(func() -> void: _choose("" if _choice == NONE else NONE))
 	_no_btn.mouse_entered.connect(func() -> void: _set_say("PACT_SAY_NONE"))
 	add_child(_no_btn)
-	TutorialHint.tag(_no_btn, "pact_none")  # samouczek modalny (D240)
+	TutorialHint.tag(_no_btn, "pact_none")  # samouczek modalny (D250)
 	_seal_btn = Button.new()
 	_seal_btn.focus_mode = Control.FOCUS_NONE
 	_seal_btn.position = Vector2(1380, ACTIONS_Y)
@@ -195,7 +195,7 @@ func _build_actions() -> void:
 	_seal_btn.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_seal_btn.pressed.connect(_seal)
 	add_child(_seal_btn)
-	TutorialHint.tag(_seal_btn, "pact_seal")  # samouczek modalny (D240)
+	TutorialHint.tag(_seal_btn, "pact_seal")  # samouczek modalny (D250)
 
 
 func _build_demon() -> void:

@@ -10,8 +10,8 @@ const STEP_S := 1.0
 const EXIT_OK := 0
 const EXIT_BAD_ARGS := 2
 const EXIT_FILE := 3
-## D240 (--tutorial): skip (domyslnie – wszystkie flagi ustawione, samouczek nie pada), modal (okna samouczka; bot
-## klika tutorial_next – BotBase.tutorial_step), legacy (kwestie jak przed D240 – dymki demona bez okna).
+## D250 (--tutorial): skip (domyslnie – wszystkie flagi ustawione, samouczek nie pada), modal (okna samouczka; bot
+## klika tutorial_next – BotBase.tutorial_step), legacy (kwestie jak przed D250 – dymki demona bez okna).
 const TUTORIAL_MODES: Array[String] = ["skip", "modal", "legacy"]
 
 var _opts: Dictionary = {
@@ -140,7 +140,7 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 		var step := DB.balance.s_to_ticks(STEP_S)
 		while Run.is_alive:
 			GameAPI.advance(maxi(1, step))
-			# D240: okno samouczka (--tutorial=modal) – bot je zamyka przed innymi krokami.
+			# D250: okno samouczka (--tutorial=modal) – bot je zamyka przed innymi krokami.
 			bot.tutorial_step()
 			# M9: nakladka Lat (Kajdany, Scena, koniec gry) pauzuje gre – bot domyka ja przed innymi krokami.
 			if Run.is_alive:

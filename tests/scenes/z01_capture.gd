@@ -21,7 +21,7 @@ func _ready() -> void:
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.content_warning_seen = true  # bez ostrzeżenia i intro nad ekranem (sondy m12 ustawiają swoje stany same)
 	Settings.intro_seen = true
-	if "--dump-hints" in OS.get_cmdline_user_args():  # D240: samouczek modalny blokowałby akcje sondy
+	if "--dump-hints" in OS.get_cmdline_user_args():  # D250: samouczek modalny blokowałby akcje sondy
 		Settings.tutorial_skip = true
 	if _probe == "life":  # Koniec życia: start, minuta piasku, debug_end_life → life_summary (wszystkie postacie
 		# już odblokowane – bez planszy odblokowania)
@@ -53,7 +53,7 @@ func _shoot() -> void:
 	print("Z01 window=%s visible=%s image=%s" % [DisplayServer.window_get_size(), vis, img.get_size()])
 	if _out != "":
 		img.save_png(_out)
-	if "--dump-hints" in OS.get_cmdline_user_args():  # D240: widoczne cele samouczka `hint_<id>` z prostokątami
+	if "--dump-hints" in OS.get_cmdline_user_args():  # D250: widoczne cele samouczka `hint_<id>` z prostokątami
 		_dump_hints()
 	if "--dump-stop" in OS.get_cmdline_user_args():  # pełnoekranowe kontrolki łapiące mysz (STOP) – kurtyny przejść
 		_dump(get_tree().root, vis)

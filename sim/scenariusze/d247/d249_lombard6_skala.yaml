@@ -1,0 +1,116 @@
+# D249 · alternatywa do P-096: skala sand_s zestawu 1 sztuka na część (nadpisania w pamięci).
+nazwa: d249-lombard6-skala
+hipoteza: Skala sand_s ×0,5 (5/10/15/20/30, Głowa 150) albo ×0,33 (5/5/10/15/20, Głowa
+  100) sprowadza mnożnik życia i Blizn do ≤ 1,8× (P-096 aktualizacja)
+kryterium: life_length_s(wariant)/life_length_s(nie) ≤ 1,8 i scars_per_life ≤ 1,8×
+  u krwawego, dusznego i pol-na-pol
+typ: ab
+warianty:
+- _etykieta: nie
+- _etykieta: x05-5-bez-glowy
+  bot.economy_patch: &id001
+    sacrifice:
+    - leg
+    - hand
+    - eye
+    - ear
+    - finger
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 10
+  backroom.sacrifice.eye.sand_s: 15
+  backroom.sacrifice.hand.sand_s: 20
+  backroom.sacrifice.leg.sand_s: 30
+  backroom.sacrifice.head.sand_s: 150
+- _etykieta: x05-glowa-pierwszy-kryzys
+  bot.economy_patch: &id002
+    sacrifice:
+    - head
+    sacrifice_head: true
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 10
+  backroom.sacrifice.eye.sand_s: 15
+  backroom.sacrifice.hand.sand_s: 20
+  backroom.sacrifice.leg.sand_s: 30
+  backroom.sacrifice.head.sand_s: 150
+- _etykieta: x05-4-plus-glowa-5-kryzys
+  bot.economy_patch: &id003
+    sacrifice:
+    - leg
+    - hand
+    - eye
+    - ear
+    - head
+    sacrifice_head: true
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 10
+  backroom.sacrifice.eye.sand_s: 15
+  backroom.sacrifice.hand.sand_s: 20
+  backroom.sacrifice.leg.sand_s: 30
+  backroom.sacrifice.head.sand_s: 150
+- _etykieta: x033-5-bez-glowy
+  bot.economy_patch: *id001
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 5
+  backroom.sacrifice.eye.sand_s: 10
+  backroom.sacrifice.hand.sand_s: 15
+  backroom.sacrifice.leg.sand_s: 20
+  backroom.sacrifice.head.sand_s: 100
+- _etykieta: x033-glowa-pierwszy-kryzys
+  bot.economy_patch: *id002
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 5
+  backroom.sacrifice.eye.sand_s: 10
+  backroom.sacrifice.hand.sand_s: 15
+  backroom.sacrifice.leg.sand_s: 20
+  backroom.sacrifice.head.sand_s: 100
+- _etykieta: x033-4-plus-glowa-5-kryzys
+  bot.economy_patch: *id003
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 5
+  backroom.sacrifice.eye.sand_s: 10
+  backroom.sacrifice.hand.sand_s: 15
+  backroom.sacrifice.leg.sand_s: 20
+  backroom.sacrifice.head.sand_s: 100
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - nowe
+  - konto-srednie
+krag: 1
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki:
+- life_length_s
+- scars_per_life
+- years_at_death
+- sacrifices_used
+- sacrifice_sand_s
+- head_given
+- head_given_at_s
+- head_only_rate
+- body_gone_rate
+- tribute_missed_n
+- actions_rejected
+wiersze:
+- life_length_s
+- scars_per_life
+- years_at_death
+- sacrifice_sand_s
+- head_given_at_s
+cele:
+- life_length_s

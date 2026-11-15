@@ -16,7 +16,7 @@ var _sig := ""
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "envelopes_list")  # samouczek modalny (D240)
+	TutorialHint.tag(self, "envelopes_list")  # samouczek modalny (D250)
 	add_theme_constant_override(&"separation", 10)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rows = UiBits.vbox(10)

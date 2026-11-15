@@ -11,7 +11,7 @@ var _dirty := true
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "demon_list")  # samouczek modalny (D240)
+	TutorialHint.tag(self, "demon_list")  # samouczek modalny (D250)
 	add_theme_constant_override(&"separation", 8)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for s: Signal in [EventBus.life_started, EventBus.counter_bought, EventBus.counter_restocked,

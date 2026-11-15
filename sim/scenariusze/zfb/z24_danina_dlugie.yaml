@@ -1,0 +1,27 @@
+# Z24 Danina w długich życiach (emulacja jak Z26: konto późne, hourglass.rate 0,5 = minimum statu, start 600 s = maksimum).
+# Sprawdza, czy reguła C trzyma udział ≤ 1/2 dochodu, gdy dochód rośnie przez 15–35 min, i ile Lat daje sama Danina (D227).
+nazwa: z24-danina-dlugie
+hipoteza: "W życiach 10–35 min Danina zjada 22–45% dochodu (Z26 C), nie robi pułapki (spłacone ≥ 90% u zestrojonych), Lata z Daniny ≈ dzisiejsze tempo"
+kryterium: "tribute_paid_share ≥ 0,9; tribute_income_share ≤ 0,5; placi vs bez-daniny: życie ≥ 0,85×"
+typ: macierz
+nadpisania_stale: {hourglass.rate: 0.5, hourglass.start_sand: 600}
+warianty:
+  - {_etykieta: placi}
+  - {_etykieta: nie-placi, bot.years: {last_chance: true, seal_from_stage: 3, years_reserve: 12, tribute: false}}
+  - {_etykieta: bez-daniny, tribute.enabled: false}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, automation]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, years_gained, years_at_death, years_gain_share, stage_reached, scene_reached, won, scars_per_life,
+          blood_per_min, souls_per_min, machines_built, tier2_built,
+          tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_quote_vs_income,
+          tribute_blood_currency_share, tribute_paid_eq_blood, tribute_income_share, tribute_sand_lost_s, tribute_sand_lost_share,
+          tribute_years, tribute_years_share, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: []

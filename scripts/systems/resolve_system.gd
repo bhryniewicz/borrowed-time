@@ -32,6 +32,11 @@
 # nie zuzywaja), loot (ofiara z lupem > 0 w swojej walucie) – EffectSystem.consume.
 # M10 (drzewko Maszyny): DOUBLE – po lupie kazdej ofiary rzut Rng "upgrade" z szansa double_cycle_chance_pct ->
 # lup ofiary ×2 (cycle_doubled; preview.double_chance).
+# Feedback 14.11.2026: Z8 – co n-ty cykl Maszyny (stat cycle_double_every_n, m.cycles + 1) podwojny bez rzutu;
+# double_cycle_sand_s – +s piasku za kazdy podwojny lup (Hourglass.add_kill_sand – limit zabojstw). Z9 –
+# trial_death_souls_pct: smierc w Probie (takze odbicie Sloja) daje % Dusz z wyceny ofiary (premia lupu, nie szansy –
+# F9). Z12 – helper_bonus_mult mnozy DODATNIE premie pomocnika (Kat: Krew i pkt Trofeum, Spowiednik: pkt Proby);
+# kara Kata w Probie bez zmian; capy szans bez zmian.
 # Specyfikacja: docs/mechaniki/02_krew_i_dusze.md §2.2–2.4, 03_maszyny.md §2.1, §2.9, §11, 08 §2.7.
 # Instancja: Run.resolve.
 class_name ResolveSystem
@@ -43,6 +48,8 @@ const CRYSTALS: StringName = &"crystals"
 ## M10: strumien DOUBLE (drzewko Maszyny) i zrodlo doplaty.
 const UPGRADE: StringName = &"upgrade"
 const SOURCE_DOUBLE: StringName = &"double"
+## Z9: zrodlo Dusz za smierc w Probie.
+const SOURCE_TRIAL_DEATH: StringName = &"trial_death"
 ## Tolerancja zaokraglen (stala techniczna).
 const EPS := 0.000001
 const PCT := 100.0
@@ -241,11 +248,21 @@ func roll_double() -> bool:
 	return p > 0.0 and Rng.roll(UPGRADE, p)
 
 
+## Z8: ten cykl Maszyny jest podwojny z reguly co n-ty (cykl nr m.cycles + 1 – licznik rosnie po rozstrzygnieciu).
+func every_n_double(m: MachineSystem.MachineInst) -> bool:
+	var n := int(effects.stat(&"cycle_double_every_n"))
+	return n > 0 and (m.cycles + 1) % n == 0
+
+
 ## M10 DOUBLE: lup ofiary (Krew/Dusze > 0) ×2 – doplata Run.earn zrodlem double, o.doubled -> cycle_doubled.
+## Z8: co n-ty cykl bez rzutu (forced), +double_cycle_sand_s piasku (limit zabojstw).
 func _double(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, o: Dictionary) -> void:
 	var blood := int(o.get("blood", 0))
 	var souls := int(o.get("souls", 0))
-	if (blood <= 0 and souls <= 0) or not roll_double():
+	if blood <= 0 and souls <= 0:
+		return
+	var forced := every_n_double(m)
+	if not forced and not roll_double():
 		return
 	o["doubled"] = true
 	if blood > 0:
@@ -254,9 +271,13 @@ func _double(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Vict
 	if souls > 0:
 		Run.earn(&"souls", souls, SOURCE_DOUBLE, m.id)
 		o["souls"] = souls + souls
+	var sand := 0.0
+	var ds := effects.stat(&"double_cycle_sand_s")
+	if ds > 0.0:
+		sand = Hourglass.add_kill_sand(ds, SOURCE_DOUBLE)
 	EventBus.emit(&"cycle_doubled", {
 		"machine": m.id, "def": String(def.id), "family": String(def.family), "victim": v.id, "blood": blood,
-		"souls": souls, "chance": effects.stat(&"double_cycle_chance_pct"),
+		"souls": souls, "chance": effects.stat(&"double_cycle_chance_pct"), "forced": forced, "sand_s": sand,
 	})
 
 
@@ -293,9 +314,26 @@ func _trial(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		o = _kill(m, def, v, tm, true, extra)
 		if backfire:
 			_jar_backfire(m, def, v, o)
+		_trial_death_souls(m, def, v, o)
 	if role == ROLE_ROLL:
 		effects.consume(EffectSystem.ON_TRIAL, {"family": String(def.family)})
 	return o
+
+
+## Z9: smierc w Probie -> round_currency(wycena Dusz × trial_death_souls_pct) Dusz (zrodlo trial_death; 0 = nic).
+## Wliczone do o.souls (lup cyklu) -> trial_death_souls.
+func _trial_death_souls(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst,
+		o: Dictionary) -> void:
+	var pct := effects.stat(&"trial_death_souls_pct")
+	if pct <= 0.0 or v.souls <= 0:
+		return
+	var n := round_currency(v.souls * pct)
+	if n <= 0:
+		return
+	Run.earn(&"souls", n, SOURCE_TRIAL_DEATH, m.id)
+	o["souls"] = int(o.get("souls", 0)) + n
+	EventBus.emit(&"trial_death_souls", {"machine": m.id, "def": String(def.id), "victim": v.id, "souls": n,
+		"pct": pct, "value_souls": v.souls})
 
 
 ## Odbicie Sloja Krwi: −jar_backfire_s piasku (prog curse_floor_s – nie zabija, jak Onyks D83) -> machine_backfired.
@@ -526,7 +564,15 @@ func _final(value: float) -> int:
 ## Pomocnik przy Maszynie (D16, D91, M6): Spowiednik +helpers.trial_points, Kat −. 0 bez pomocnika / UNPAID.
 func helper_pts(m: MachineSystem.MachineInst) -> float:
 	var def := _helper_def(m)
-	return def.trial_pts() if def != null else 0.0
+	if def == null:
+		return 0.0
+	var pts := def.trial_pts()
+	return pts * _helper_mult() if pts > 0.0 else pts
+
+
+## Z12: mnoznik dodatnich premii pomocnika (stat helper_bonus_mult; 1 = bez zmian).
+func _helper_mult() -> float:
+	return maxf(0.0, effects.stat(&"helper_bonus_mult"))
 
 
 ## Kat w swojej Maszynie: +(executioner_blood_mult − 1) do sumy premii Krwi (0 bez premii).
@@ -534,13 +580,13 @@ func _helper_blood_pct(m: MachineSystem.MachineInst) -> float:
 	var def := _helper_def(m)
 	if def == null or def.loot_mult_blood == "":
 		return 0.0
-	return def.num(&"loot_mult_blood", 1.0) - 1.0
+	return (def.num(&"loot_mult_blood", 1.0) - 1.0) * _helper_mult()
 
 
 ## Kat w Probie: +executioner_trophy_pts pkt szansy Trofeum przy smierci.
 func _helper_trophy_pts(m: MachineSystem.MachineInst) -> float:
 	var def := _helper_def(m)
-	return def.num(&"trophy_pts") if def != null else 0.0
+	return def.num(&"trophy_pts") * _helper_mult() if def != null else 0.0
 
 
 func _helper_class(m: MachineSystem.MachineInst) -> String:

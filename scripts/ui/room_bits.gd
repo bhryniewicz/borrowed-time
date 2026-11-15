@@ -1,5 +1,6 @@
-# Klocki ekranów-nakładek pola gry M4 (Lada, Zaplecze, Kaplica, Złomowisko) wg CSS makiet ScreenDemonCounter /
-# ScreenBackroom / ScreenChapel (system designu v138): napis działu na ścianie (.rm-wall), plakietka obiektu mapy
+# Klocki ekranów-nakładek pola gry M4 (Lada, Zaplecze, Lombard – D249, Złomowisko) wg CSS
+# ScreenDemonCounter / ScreenBackroom / ScreenChapel (system designu v138): napis działu na ścianie (.rm-wall),
+# plakietka obiektu mapy
 # (.rm-lbl), cena pod towarem (.rm-ptag), `THE SAND STILL FALLS · n WAITING` (.ov-badge--run), pasek przejść
 # (.rm-nav), przycisk powrotu (.ov-back). Kolory tylko Pal / Theme; teksty podaje wołający (tr()). Nic nie liczy.
 class_name RoomBits
@@ -15,7 +16,7 @@ const BADGE_TOP := 22
 const WORKSHOP_ARGS := {"pct": ["backroom.workshop_build_sand_mult", "inv_pct"]}
 
 
-## Napis działu na ścianie: tytuł 24 + dopisek 16 `flesh` (PAID IN BLOOD, THE CHAPEL · SACRIFICE ROOM…).
+## Napis działu na ścianie: tytuł 24 + dopisek 16 `flesh` (PAID IN BLOOD, FLESH PAWNSHOP…).
 static func wall(title: String, sub := "") -> PanelContainer:
 	var p := UiBits.panel(&"PanelRoomWall")
 	var row := UiBits.hbox(14)

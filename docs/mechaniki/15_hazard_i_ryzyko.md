@@ -27,7 +27,7 @@ Po wycofaniu ekranu **Hazard** (Bęben, Trzy Fiolki, Koło Demona, Gra z Demonem
 | – | **Popielata – klauzula** | kara jawna (Pośpiech 0:15, Zatwardziałość, Zgaszona Świeca, Krzepnięcie) | 0% losu – ryzyko w wyborze | podwójna Łaska | kara od razu | **tak** – klauzula na karcie | `10` |
 | – | **Ofiara jednej waluty w Próbie** | cykl | jak Próba | ×2 w swojej walucie | „nic” | tak | `02` |
 | – | **Onyks w Wyroku** | – | 15% ×3 / 5% odbicie −10 s | łup ×3 | −10 s | tak (tooltip kryształu) | `04` |
-| – | **Kaplica** | część ciała | 0% losu | +0:36…+1:30 | kara do końca życia | tak | `08` |
+| – | **Lombard Ciała** (D249) | część ciała (12 sztuk + Głowa) | 0% losu | +0:30…+2:00, Głowa +10:00 | kara do końca życia, sumuje się; Głowa jako ostatnia = śmierć | tak | `08` |
 
 ### 2.2 Próby – jedyne miejsce ryzyka „co cykl” (M2, M3)
 

@@ -66,18 +66,18 @@ func _ready() -> void:
 	_loft = Control.new()
 	_loft.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_loft)
-	TutorialHint.tag(_loft, "choir")  # samouczek modalny (D240)
+	TutorialHint.tag(_loft, "choir")  # samouczek modalny (D250)
 	TutorialHint.tag(_loft, "choir_singers")
 	_tiles = Control.new()
 	_tiles.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_tiles)
-	TutorialHint.tag(_tiles, "choir_tiles")  # samouczek modalny (D240)
+	TutorialHint.tag(_tiles, "choir_tiles")  # samouczek modalny (D250)
 	_thr = RoomFrameV3.section(THR)
 	_ui.add_child(_thr)
-	TutorialHint.tag(_thr, "choir_threshold")  # samouczek modalny (D240)
+	TutorialHint.tag(_thr, "choir_threshold")  # samouczek modalny (D250)
 	_sings = RoomFrameV3.section(SINGS, Pal.GRACE_DARK)
 	_ui.add_child(_sings)
-	TutorialHint.tag(_sings, "choir_souls")  # samouczek modalny (D240)
+	TutorialHint.tag(_sings, "choir_souls")  # samouczek modalny (D250)
 	refresh()
 
 

@@ -57,7 +57,7 @@ var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
 var _forged := -1  # Z08: pierścień z `ring_forged` czekający na przebudowę (efekt po _build_rings)
-## Samouczek modalny (D240): niewidoczne strefy-cele `rings` (czynne pierścienie z ofiarami) i `chute_mounts`
+## Samouczek modalny (D250): niewidoczne strefy-cele `rings` (czynne pierścienie z ofiarami) i `chute_mounts`
 ## (puste mocowania) – prostokąty dla ramki; bez rysowania, mysz przechodzi.
 var _ring_zone: Control
 var _mount_zone: Control

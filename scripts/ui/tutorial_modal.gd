@@ -1,4 +1,4 @@
-# TutorialModal – samouczek modalny (decyzja autora 14.11.2026, D240; spec docs/grafika/ekrany/tutorial_modal.md).
+# TutorialModal – samouczek modalny (decyzja autora 14.11.2026, D250; spec docs/grafika/ekrany/tutorial_modal.md).
 # „Cały ekran ciemnieje, jest jeden obiekt z czerwonym obramowaniem, demon ma dialog i tłumaczy; dalej tylko po
 # kliknięciu DALEJ.” Warstwa nad ekranami gry i ekranami między życiami (main.tscn, CanvasLayer 20), pod przejściami
 # (50) i debugiem; przy otwartym menu (Esc / menu główne) schowana – wraca po `menu_closed`.

@@ -43,7 +43,7 @@ Demon zabrał graczowi wszystkie lata. W każdym życiu **Lata** (`years`) odzys
 | Klucz użyty jako `+1 YEAR` (tylko gdy gracz nie chce pomieszczenia ani Gniazda – D1) | **+1** | Czarna | `gamble` | `08` |
 | Ruletka o lata | **poza MVP** (D9, `POZA_MVP.md` P2) | – | – | – |
 | Szczególni – wariant latowy | **nie obowiązuje** (D23, Q-166 p. 5; Zegarmistrz w Chórze daje piasek; P-042 B tylko po pomiarze Q-133) | – | – | `05` |
-| Pokój Ofiary (Kaplica) | **+2** za każdą część (`years.chapel_years_each`, ROBOCZE – Q-166 p. 2, L2; maks. 8) | raz na część | – (źródło `chapel`) | `08` |
+| ~~Pokój Ofiary (Kaplica)~~ | **usunięte (D249, 14.11.2026)** – części ciała w Lombardu Ciała dają tylko piasek, bez Lat (`years.chapel_years_each` usunięte) | – | – | `08` |
 | Pakty z Lat | poza katalogiem MVP | – | – | `10` |
 | Złodziej Lat (Kajdany) | **−2 co 2 min** | do końca życia / Zerwanie | – | – |
 | Scena Demona | **−10%** | raz | – | – |
@@ -63,19 +63,25 @@ Krąg VI: ceny w latach +25%. Wydane lata znikają z `years`, **nie** z `years_p
 
 ### 2.4 Niepokój Demona – progi (L4)
 
-| Etap | EN | Od (% Progu, Krąg I) | Kajdany | Krąg II |
-| --- | --- | --- | --- | --- |
-| Spokój | CALM | 0% | – | – |
-| Czujność | WATCHFUL | 25% (25 lat) | 1 | 20% |
-| Niepokój | UNEASY | 50% | 1 | 45% |
-| Gniew | WRATHFUL | 75% | 2 | 70% |
-| Furia | FURIOUS | 90% | 2 | 85% |
-| Scena Demona | – | 100% (pierwszy raz) | −10% + Ostatnie Kajdany | – |
-| Koniec gry | – | 100% (drugi raz) | – | – |
+**Od feedbacku autora 14.11.2026: 6 etapów po 1 Kajdanach** (było 4 etapy 1/1/2/2 – decyzja autora 14.11.2026 (feedback); liczby ROBOCZE, `data/circles.json`).
+
+| Etap | EN (`label` / `label_key`) | Od (% Progu, Krąg I) | Kajdany | Krąg II | Faza demona |
+| --- | --- | --- | --- | --- | --- |
+| 0 Spokój | CALM (`calm`) | 0% | – | – | 1 |
+| 1 Czujność | WATCHFUL (`watchful`) | 20% | 1 | 15% | 1 |
+| 2 Niepokój | UNEASY (`uneasy`) | 40% | 1 | 35% | 1 |
+| 3 Napięcie | TENSE (`tense`) | 55% | 1 | 50% | 2 |
+| 4 Złość | ANGRY (`angry`) | 70% | 1 | 65% | 2 |
+| 5 Gniew | WRATHFUL (`wrathful`) | 80% | 1 | 75% | 3 |
+| 6 Furia | FURIOUS (`furious`) | 90% | 1 | 85% | 3 |
+| Scena Demona | – | 100% (pierwszy raz) | −10% + Ostatnie Kajdany | – | 3 |
+| Koniec gry | – | 100% (drugi raz) | – | – | – |
 
 - Progi liczone od `years_peak`; **wejście trwałe**, każdy próg **raz na życie**. Po Scenie (90 lat) próg 90% już zaliczony → nic.
-- Etap podnosi szansę 3 pieczęci w Drobnym Druku o +15 pp (Koperty 4.6).
-- Pieczęć zużywa się na najbliższym progu: próg zaliczony, Kajdan brak; na progu Gniewu (2 Kajdany) gracz wskazuje na ekranie Kajdan, które z dwóch Pieczęć blokuje, drugie przyjmuje normalnie (D24).
+- Etap podnosi szansę 3 pieczęci w Drobnym Druku o `envelopes.seals3_unrest_pp` pp na etap – przy 6 etapach 10 pp (było 15 przy 4; ten sam p3 na najwyższym etapie – ROBOCZE).
+- Faza demona (wygląd 1–3) = `demon.phase_by_stage` [1, 1, 1, 2, 2, 3, 3] (etapy 0–2 → 1, 3–4 → 2, 5–6 → 3).
+- Liczba etapów = długość `stage_pcts` Kręgu (kod nie zakłada 4 ani 6); etykieta `YearsSystem.label_of(stage)` – przy 6 etapach wprost z listy `calm…furious`, przy innej liczbie proporcjonalnie (ostatni zawsze `furious`). Klucze tekstu `UI_UNREST_<LABEL>`; kwestie `SHACKLE_SAY_1…6`, `UI_UNREST_LINE_1…6` (5–6 robocze – Projektant/Grafik).
+- Pieczęć zużywa się na najbliższym progu: próg zaliczony, Kajdan brak; przy progu z 2 Kajdanami (od 14.11 tylko Kręgi z nadpisanym `stage_counts`) gracz wskazuje, które z dwóch Pieczęć blokuje (D24).
 
 ### 2.5 Profil runu i tagi
 
@@ -231,7 +237,7 @@ Odblokowanie kolejnego Kręgu po wygraniu poprzedniego; wybór Kręgu w menu/ekr
 | Klasa | `ShackleDef` (`data/shackles/*.tres`) | `id`, `name_key`, `desc_key`, `desc_args`, `tag`, `is_final`, `targets_profile` (Ostatnie: tag albo `default`), `effects`, `icon` (`data/assets.json`), `note`; `_validate()` |
 | Dane | `data/circles.json` | 7 Kręgów, dziedziczenie, `DB.circle(n)`, `--override=circles.<n>.<pole>=…` |
 | Teksty Kręgu | `DB.circle_rule_args(n)` (Q-176) | argumenty `{x}` do `CIRCLE_<n>_RULE` / `DEMON_SCENE_*`: `circle`, `threshold`, `stage_pcts` [%], `stage_shift_pp` (dodatnie = progi wcześniej niż w Kręgu I), `scene_pct`, `shackle_choices`, `marked_cut_pct`, `years_price_pct`, `final_shackles` – int, gdy całkowite; w `years_state.rule_args`, `scene.line_args`, `game_won.rule_args` (Krąg następny), `snapshot.circle_rules` (API.md §4.7) |
-| `balance.json` | `years.*` | `time_rates`, `style_tags`, `general_tags`, `style_min_share`, `style_cards_max`, `final_default`, `blood_hour_*`, `chapel_years_each`, `source_cap_pct` |
+| `balance.json` | `years.*` | `time_rates`, `style_tags`, `general_tags`, `style_min_share`, `style_cards_max`, `final_default`, `blood_hour_*`, `source_cap_pct` |
 | `balance.json` | `shackles.<id>.*`, `profile.weights.*`, `counter.tribute_* / seal_years / break_shackle_years / last_chance_years`, `schematics.reroll_*`, `life.scars_per_minute` 1.0, `life.scars_per_year` 0.5, `victims.marked_*` (P-045 – sweep; M9 P-058 H: 1 / 0.25 pp / kill 1 / Próba-śmierć 1 / raty 3 – P-064 A; `marked_penance_spare` true – P-062 A), `debug.years_step` | |
 | Staty | M9 P-059 A / P-063 B / Q-180: `kill_bonus_cap_s_per_min` (0–30, Kajdany ×0,5 – Wyschnięte Żyły / DRY VEINS po przeróbce Projektanta; perki/węzły M10 w górę), `ransom_cap` (0–0,30 – już nie twardy limit, od P-069 A 0–0,40; Zimny Chór ×0,34 = 5%), `helper_upkeep_mult_executioner/_confessor` (0,5–3, Głuchy Kat / Ślepy Spowiednik ×2, Bunt ×3 = max); `years_time_mult`, `last_chance_uses`, `last_chance_sand_s`, `alarm_threshold_s`, `helper_speed_mult_executioner/_confessor` (od P-059 A nieużywane w danych), `trial_loot_mult` (min 0.5), `trial_survive_floor` (górny limit Próby), flagi `verdict_disabled`, `helpers_disabled`, `marked_disabled`, `envelopes_disabled` | `stats.json` |
 | Efekty | `periodic`, `once_per_life`, `seal_shackle`, `break_shackle {shackle}`, `last_chance_arm` (+ `stat_mod`, `set`, `flag_set`, `machine_stall_timed {stream?}`) | `effects_catalog.json` – implemented |
@@ -277,7 +283,7 @@ Samouczek **nie zapowiada** Sceny Demona (ma zaskoczyć).
 - Trwały licznik Lat między życiami (Koncept v2) – zastąpiony resetem.
 - „Iść czy zostać” przy Progu, drzwi, nadwyżka lat – usunięte (L1).
 - Szczególni z wariantem latowym (Zegarmistrz +0,25/min) – nie obowiązuje (D23, Kolejka v3).
-- Pakty z Lat – poza MVP. (Pokój Ofiary za lata – **w MVP od D121**, +2 za część.)
+- Pakty z Lat – poza MVP. (Pokój Ofiary za lata – D121 zastąpione przez D249: części bez Lat.)
 - Ofiary za Legendarne w latach, Serce Demona za lata – do balansu po MVP.
 - Perki związane z latami, postacie z latami – nie w MVP (Q12).
 - Scena Demona na cały ekran – później.

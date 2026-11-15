@@ -1,5 +1,5 @@
 {
-  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s. M12 (kolejka z priorytetem, mechaniki/14 §10.2): priority = kolejność w kolejce samouczka (wyższy pierwszy; ≥ balance tutorial.immediate_priority – od razu do kolejki demona: alarm, śmierć, Niepokój), screen = gdzie kwestia może wyjść (any / cellar / id ekranu decyzji), hint_target = id elementu UI do podświetlenia (tutorial_hint; mapowanie id → węzeł robi UI), skippable = klik zamyka dymek, once_per = game (T1). Priorytety 20/15/10 i hint_target ROBOCZE (M12 §5). D240 (samouczek modalny, mechaniki/14 §11): modal (domyślnie true) = okno – ekran ciemnieje, pauza tutorial_modal, czerwona ramka na hint_target kroku, demon w dymku, gracz klika DALEJ (akcja tutorial_next); flaga dopiero po ostatnim kroku. modal: false = stary dymek na dolnym pasku (krótkie reakcje). steps = lista kroków [{key, hint_target}] (każdy krok może podświetlać inny obiekt); brak steps = jeden krok z key + hint_target; key wpisu z steps = klucz pierwszego kroku (opcjonalny). args stosuje się do każdego kroku. Okna nie przepadają po queue_ttl_s i nie liczą się do queue_max – czekają, aż ekran (screen) będzie zgodny, menu zamknięte i nie ma innego okna ani nakładki Lat (chyba że screen = ta nakładka). INTRO zastępuje FIRST_SAND. Fala 2 (D240): teksty kroków tylko po polsku (ten sam tekst w kolumnach en i pl strings.csv); klucze kroków: klucz wpisu = krok 1, dalej <klucz>_2, _3… (wpisy D240: TUT_<FLAG>_<n>); liczby tylko przez {x} + args.",
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s. M12 (kolejka z priorytetem, mechaniki/14 §10.2): priority = kolejność w kolejce samouczka (wyższy pierwszy; ≥ balance tutorial.immediate_priority – od razu do kolejki demona: alarm, śmierć, Niepokój), screen = gdzie kwestia może wyjść (any / cellar / id ekranu decyzji), hint_target = id elementu UI do podświetlenia (tutorial_hint; mapowanie id → węzeł robi UI), skippable = klik zamyka dymek, once_per = game (T1). Priorytety 20/15/10 i hint_target ROBOCZE (M12 §5). D250 (samouczek modalny, mechaniki/14 §11): modal (domyślnie true) = okno – ekran ciemnieje, pauza tutorial_modal, czerwona ramka na hint_target kroku, demon w dymku, gracz klika DALEJ (akcja tutorial_next); flaga dopiero po ostatnim kroku. modal: false = stary dymek na dolnym pasku (krótkie reakcje). steps = lista kroków [{key, hint_target}] (każdy krok może podświetlać inny obiekt); brak steps = jeden krok z key + hint_target; key wpisu z steps = klucz pierwszego kroku (opcjonalny). args stosuje się do każdego kroku. Okna nie przepadają po queue_ttl_s i nie liczą się do queue_max – czekają, aż ekran (screen) będzie zgodny, menu zamknięte i nie ma innego okna ani nakładki Lat (chyba że screen = ta nakładka). INTRO zastępuje FIRST_SAND. Fala 2 (D250): teksty kroków tylko po polsku (ten sam tekst w kolumnach en i pl strings.csv); klucze kroków: klucz wpisu = krok 1, dalej <klucz>_2, _3… (wpisy D250: TUT_<FLAG>_<n>); liczby tylko przez {x} + args.",
   "_schema": {
     "flag": "string",
     "key": "string",
@@ -14,7 +14,7 @@
     "hint_target": "string",
     "skippable": "bool",
     "once_per": "game",
-    "modal": "bool (D240, domyślnie true)",
+    "modal": "bool (D250, domyślnie true)",
     "steps": [
       {
         "key": "string",
@@ -28,7 +28,7 @@
       "key": "TUT_INTRO_1",
       "event": "life_started",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "priority": 30,
       "screen": "cellar",
       "hint_target": "hourglass",
@@ -578,34 +578,28 @@
       ]
     },
     {
-      "flag": "FIRST_CHAPEL",
-      "key": "TUT_FIRST_CHAPEL",
+      "flag": "FIRST_PAWNSHOP",
+      "key": "TUT_FIRST_PAWNSHOP",
       "event": "screen_opened",
       "delay_s": 0,
       "milestone": "M4",
       "match": {
-        "id": "chapel"
+        "id": "pawnshop"
       },
       "priority": 15,
-      "screen": "chapel",
-      "hint_target": "chapel_altar",
+      "screen": "pawnshop",
+      "hint_target": "pawnshop_block",
       "skippable": true,
       "once_per": "game",
       "modal": true,
-      "args": {
-        "y": [
-          "years.chapel_years_each",
-          "int"
-        ]
-      },
       "steps": [
         {
-          "key": "TUT_FIRST_CHAPEL",
-          "hint_target": "chapel_altar"
+          "key": "TUT_FIRST_PAWNSHOP",
+          "hint_target": "pawnshop_block"
         },
         {
-          "key": "TUT_FIRST_CHAPEL_2",
-          "hint_target": "chapel_parts"
+          "key": "TUT_FIRST_PAWNSHOP_2",
+          "hint_target": "pawnshop_head"
         }
       ]
     },
@@ -1760,7 +1754,7 @@
       "key": "TUT_FIRST_ROOM_BUILD_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "build"
       },
@@ -1794,7 +1788,7 @@
       "key": "TUT_FIRST_ROOM_CHOIR_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "choir"
       },
@@ -1834,7 +1828,7 @@
       "key": "TUT_FIRST_ROOM_ALEMBIC_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "alembic"
       },
@@ -1870,7 +1864,7 @@
       "key": "TUT_FIRST_ROOM_HOOKS_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "hooks"
       },
@@ -1918,7 +1912,7 @@
       "key": "TUT_FIRST_ROOM_SCRAPYARD_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "scrapyard"
       },
@@ -1954,7 +1948,7 @@
       "key": "TUT_FIRST_ROOM_ENVELOPE_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "envelope"
       },
@@ -1988,7 +1982,7 @@
       "key": "TUT_FIRST_ROOM_HAND_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "hand"
       },
@@ -2020,7 +2014,7 @@
       "key": "TUT_FIRST_ROOM_SHACKLES_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "shackle_pick"
       },
@@ -2046,7 +2040,7 @@
       "key": "TUT_FIRST_ROOM_DEMON_SCENE_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "id": "demon_scene"
       },
@@ -2076,7 +2070,7 @@
       "key": "TUT_FIRST_CARD_TIME_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "time"
       },
@@ -2102,7 +2096,7 @@
       "key": "TUT_FIRST_CARD_PARTS_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "parts"
       },
@@ -2124,7 +2118,7 @@
       "key": "TUT_FIRST_CARD_CRYSTAL_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "crystal"
       },
@@ -2146,7 +2140,7 @@
       "key": "TUT_FIRST_CARD_CURRENCY_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "currency"
       },
@@ -2168,7 +2162,7 @@
       "key": "TUT_FIRST_CARD_BOON_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "boon"
       },
@@ -2190,7 +2184,7 @@
       "key": "TUT_FIRST_CARD_YEARS_1",
       "event": "card_applied",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "years"
       },
@@ -2212,7 +2206,7 @@
       "key": "TUT_FIRST_CARD_SUMMON_1",
       "event": "card_to_hand",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "summon"
       },
@@ -2238,7 +2232,7 @@
       "key": "TUT_FIRST_CARD_PACT_1",
       "event": "card_to_hand",
       "delay_s": 1,
-      "milestone": "D240",
+      "milestone": "D250",
       "match": {
         "kind": "pact"
       },
@@ -2264,7 +2258,7 @@
       "key": "TUT_FIRST_TRIBUTE_1",
       "event": "tribute_demanded",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "priority": 20,
       "screen": "any",
       "skippable": true,
@@ -2293,7 +2287,7 @@
       "key": "TUT_FIRST_CHARACTER_UNLOCK_1",
       "event": "screen_opened",
       "delay_s": 0,
-      "milestone": "D240",
+      "milestone": "D250",
       "priority": 10,
       "screen": "any",
       "skippable": true,

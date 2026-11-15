@@ -7,6 +7,8 @@
 # usunięty (makieta v4) – strefa Wagi, Passa i Chór zostają w podpowiedziach Krwi i Dusz (F9).
 # `blood_anchor` / `souls_anchor` – cel wylatujących liczb łupu (cellar.gd, Z09). UI tylko czyta (Run, Meta,
 # snapshot) – nic nie liczy.
+# Feedback 14.11 (decyzja autora): wiersz 3 – YearsStripJ4, cienki pasek Lat do Progu z kreskami progów Kajdan
+# (`run.years_state`), 4 px pod małymi walutami.
 class_name ResourceRowJ4
 extends Control
 
@@ -14,7 +16,8 @@ const W := 320
 const BIG_H := 36
 const MINI_Y := 52
 const MINI_H := 36
-const H := MINI_Y + MINI_H
+const STRIP_Y := MINI_Y + MINI_H + 4  # pasek Lat do Progu (feedback 14.11) pod rzędem małych walut
+const H := STRIP_Y + YearsStripJ4.H
 const BIG_ICON := 36
 const MINI_ICON := 22
 const PAD_X := 4  # wnętrze plakietki małej waluty (lewo)
@@ -37,8 +40,9 @@ var _souls: Label
 var _souls_icon: TextureRect
 var _mini_row: HBoxContainer
 var _mini: Dictionary = {}  # klucz → {box: J4Box, label: Label}
+var _strip: YearsStripJ4
 var _dirty := true
-## Samouczek modalny (D240): strefy-cele `blood` / `streak` (ikona + liczba Krwi) i `souls` (Dusze) – bez rysowania.
+## Samouczek modalny (D250): strefy-cele `blood` / `streak` (ikona + liczba Krwi) i `souls` (Dusze) – bez rysowania.
 var _blood_zone: Control
 var _souls_zone: Control
 var _t := 0.0
@@ -57,7 +61,7 @@ func _init() -> void:
 	_mini_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mini_row.add_theme_constant_override(&"separation", MINI_SEP)
 	_mini_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	# D240 (Lata `n/Próg`): rząd na całą szerokość wnętrza panelu (od lewej krawędzi do `ink` przy ekranie)
+	# D250 (Lata `n/Próg`): rząd na całą szerokość wnętrza panelu (od lewej krawędzi do `ink` przy ekranie)
 	_mini_row.position = Vector2(-MINI_OUT, MINI_Y)
 	_mini_row.size = Vector2(W + 2 * MINI_OUT, MINI_H)
 	add_child(_mini_row)
@@ -68,6 +72,11 @@ func _init() -> void:
 	TutorialHint.tag(_mini[&"years"]["box"], "shackles")  # v4 bez rzędu Kajdan w HUD – Lata/Próg najbliżej
 	_blood_zone = _zone(["blood", "streak"])
 	_souls_zone = _zone(["souls"])
+	_strip = YearsStripJ4.new()
+	_strip.name = "YearsStrip"
+	_strip.position = Vector2(PAD_X, STRIP_Y)
+	_strip.size = Vector2(W - 2 * PAD_X, YearsStripJ4.H)
+	add_child(_strip)
 
 
 func _big_label() -> Label:
@@ -167,6 +176,7 @@ func refresh() -> void:
 	_set_mini(&"scars", str(int(st.get("scars", Meta.scars))))
 	_set_mini(&"slots", "%d/%d" % [Run.slots_used, Run.slots_total])
 	_set_mini(&"scrap", str(Run.scrap))
+	_strip.set_view(snap.get("years_state", {}))
 	_place()
 	# Passa i strefa Wagi → podpowiedź Krwi (Q-037: mnożnik ze snapshotu)
 	var streak: Dictionary = snap.get("streak", {})

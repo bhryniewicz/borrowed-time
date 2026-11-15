@@ -32,6 +32,8 @@ var crowd_level: int = 0
 var sieve_level: int = 0
 ## Q-135: why_disabled przy ostatnim poziomie Tlumu/Sita.
 const WHY_MAX: StringName = &"max"
+## Z5 (feedback 14.11.2026): strumien Rng szansy +1 skazanca w fali.
+const STREAM_CHUTE: StringName = &"chute"
 ## M8: kolejka przyzwan z kart (FIFO): [{weight, value_mult, source}] – nastepne ofiary z Zsypu.
 var summons: Array[Dictionary] = []
 
@@ -179,8 +181,25 @@ func apply_level(path: StringName, source: StringName) -> Dictionary:
 ## chute.dragnet_wave_mult). Licznik od nowa.
 func spawn_wave() -> void:
 	waves += 1
-	_fall(wave_size_for(waves), false, is_dragnet_wave(waves))
+	var n := wave_size_for(waves)
+	# Z5 (feedback 14.11.2026): szansa +1 skazanca w fali (strumien Rng chute; bez rzutu przy 0 – strumien stoi).
+	var extra := 1 if wave_extra_pct() > 0.0 and Rng.roll(STREAM_CHUTE, wave_extra_pct()) else 0
+	_fall(n + extra, false, is_dragnet_wave(waves), extra)
 	wave_left_ticks = interval_ticks()
+
+
+## Z5: szansa (0–1) na +1 skazanca w fali (stat wave_extra_chance_pct).
+func wave_extra_pct() -> float:
+	return clampf(effects.stat(&"wave_extra_chance_pct"), 0.0, 1.0)
+
+
+## Z3: rodzaje pierwszych skazancow fali (staty wave_lead_hardened, wave_lead_contrite – najpierw Zatwardziali).
+func wave_lead() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for pair: Array in [[&"hardened", &"wave_lead_hardened"], [&"contrite", &"wave_lead_contrite"]]:
+		for i in maxi(0, int(effects.stat(pair[1]))):
+			out.append(pair[0])
+	return out
 
 
 ## M10: rozmiar fali nr n (od 1): wave_size(), a gdy stat wave_size_every_nth = k > 0 i n % k == 0 –
@@ -280,10 +299,13 @@ func shuffle_rings(source: StringName) -> bool:
 
 
 ## Ofiara z Zsypu: najpierw przyzwanie z kolejki kart (M8), inaczej losowanie.
-func _next_victim() -> VictimSystem.VictimInst:
+## lead – Z3: wymuszony Ciezar pierwszych skazancow fali (&"" = los). Przyzwani kartami maja pierwszenstwo.
+func _next_victim(lead: StringName = &"") -> VictimSystem.VictimInst:
 	if not summons.is_empty():
 		var s: Dictionary = summons.pop_front()
 		return victims.summon_victim(s["weight"], float(s["value_mult"]))
+	if lead != &"" and DB.victim(lead) != null:
+		return victims.roll_victim_as(lead)
 	return victims.roll_victim()
 
 
@@ -300,6 +322,8 @@ func to_json() -> Dictionary:
 		"wave_left_s": next_wave_s(), "wave_interval_s": DB.balance.ticks_to_s(interval_ticks()),
 		"wave_size": wave_size(), "waves": waves, "progress_mult": victims.progress_mult(),
 		"dragnet_every": int(effects.stat(&"wave_size_every_nth")), "next_wave_size": wave_size_for(waves + 1),
+		"wave_extra_pct": wave_extra_pct() * VictimSystem.PCT,
+		"wave_lead": wave_lead().map(func(w: StringName) -> String: return String(w)),
 		"crowd_level": crowd_level, "sieve_level": sieve_level, "crowd_max": DB.chute_max_level(&"crowd"),
 		"sieve_max": DB.chute_max_level(&"sieve"), "crowd_next": next_level(&"crowd"),
 		"sieve_next": next_level(&"sieve"), "value_mult": victims.chute_value_mult(),
@@ -314,21 +338,22 @@ func to_json() -> Dictionary:
 ## Fala (D204): n ofiar na wolne pierscienie od lewej (victim_arrived), nadwyzka przepada bez losowania. Fala
 ## (nie start) ustawia lost_last_wave (takze 0 – licznik −N znika po fali bez strat) i przy stracie emituje
 ## wave_lost. dragnet (Q-196): fala powiekszona przez DRAGNET – pole w wave_fell.
-func _fall(n: int, start: bool, dragnet: bool = false) -> void:
+func _fall(n: int, start: bool, dragnet: bool = false, extra: int = 0) -> void:
 	var landed: Array = []
 	var ids: Array = []
 	var lost := 0
+	var lead := wave_lead() if not start else ([] as Array[StringName])
 	for i in n:
 		var k := rings.find(null)
 		if k < 0:
 			lost = n - i
 			break
-		var v := _next_victim()
+		var v := _next_victim(lead[i] if i < lead.size() else &"")
 		_land(v, k)
 		landed.append(k)
 		ids.append(v.id)
 	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "start": start, "rings_free": free_rings(),
-		"dragnet": dragnet, "wave": waves, "lost": lost})
+		"dragnet": dragnet, "wave": waves, "lost": lost, "extra": extra, "lead": mini(lead.size(), n)})
 	_emit_arrived(landed)
 	if not start:
 		lost_last_wave = lost

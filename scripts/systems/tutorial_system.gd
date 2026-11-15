@@ -10,7 +10,7 @@
 # zapisuje flag; reset_flags() (RESET TUTORIAL) czysci flagi. Nie pauzuje (T2).
 # Wpisy z polem `target` (ekrany miedzy zyciami) nie lacza sie ze zdarzeniem – wola je GameAPI/LifeSystem przez
 # trigger_meta(flag) (kwestia na ekranie, bez dymka w Piwnicy).
-# D240 (samouczek modalny, mechaniki/14 §11): wpis z `modal: true` (domyslnie) nie idzie przez demon.say – otwiera
+# D250 (samouczek modalny, mechaniki/14 §11): wpis z `modal: true` (domyslnie) nie idzie przez demon.say – otwiera
 # okno: pauza &"tutorial_modal" (w zyciu), kroki `steps` [{key, hint_target}] (brak = jeden krok z key/hint_target),
 # tutorial_step {flag, index, count, key, args, hint_target, target} na kazdy krok; akcja tutorial_next -> nastepny
 # krok, po ostatnim tutorial_closed {flag, count, reason} + pop_pause i dopiero wtedy flaga w Meta. Okno wychodzi,
@@ -32,7 +32,7 @@ const CLOSE_SKIPPED: StringName = &"skipped"
 const KIND_ACTION: StringName = &"tutorial"
 const WHY_MODAL: StringName = &"tutorial_modal"
 
-## D240: false = wpisy modalne zachowuja sie jak niemodalne (dymek demona). Gra: zawsze true; tests/run.gd i runner
+## D250: false = wpisy modalne zachowuja sie jak niemodalne (dymek demona). Gra: zawsze true; tests/run.gd i runner
 ## symulacji (--tutorial=legacy) ustawiaja false.
 static var modal_enabled: bool = true
 ## Otwarte okno samouczka (pusty = brak): {flag, index, count, steps: [{key, hint_target}], args, target, in_life,
@@ -188,7 +188,7 @@ func trigger(flag: StringName) -> bool:
 ## Kwestia samouczka na ekranie miedzy zyciami (wpis z `target`): ustawia flage i emituje tutorial_shown
 ## {flag, key, target} (+ tutorial_hint, gdy wpis ma hint_target). Zwraca klucz tekstu albo "" (juz byla / brak
 ## wpisu / samouczek wylaczony). UI pokazuje ja na ekranie `target`.
-## D240: wpis modalny otwiera okno (albo czeka w `waiting`, gdy inne jest otwarte) – flaga dopiero przy zamknieciu;
+## D250: wpis modalny otwiera okno (albo czeka w `waiting`, gdy inne jest otwarte) – flaga dopiero przy zamknieciu;
 ## zwraca klucz pierwszego kroku tak samo.
 static func trigger_meta(flag: StringName) -> String:
 	if bool(Meta.tutorial_flags.get(String(flag), false)) or skipped():
@@ -336,7 +336,7 @@ static func _better(p: Dictionary, q: Dictionary) -> bool:
 	return int(p["seq"]) < int(q["seq"])
 
 
-## Nadmiar kolejki: przepada najslabsza (najnizszy priorytet, przy rownym – najstarsza). D240: okna nie przepadaja
+## Nadmiar kolejki: przepada najslabsza (najnizszy priorytet, przy rownym – najstarsza). D250: okna nie przepadaja
 ## i nie licza sie do limitu.
 func _trim() -> void:
 	var cap := int(DB.balance.get_value("tutorial.queue_max", 0))
@@ -391,7 +391,7 @@ static func entry_of(flag: StringName) -> Dictionary:
 
 
 
-# --- D240: okno samouczka (modal) ------------------------------------------------------------------------------
+# --- D250: okno samouczka (modal) ------------------------------------------------------------------------------
 
 ## Wpis jest oknem: pole `modal` (domyslnie true) i okna wlaczone (modal_enabled).
 static func is_modal(entry: Dictionary) -> bool:

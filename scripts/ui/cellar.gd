@@ -6,7 +6,8 @@
 # anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
 # Ekran Budowy: pauzę robi akcja `open_build` / `close_screen` (Q-043) – Piwnica pokazuje scenę po `screen_opened`.
 # M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
-# Kaplica (`chapel`), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens: `screen_opened` dokłada ekran,
+# Lombard Ciała (`pawnshop`, D249), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens:
+# `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # M5: Stół kreślarski (`drafting`, pełny ekran nad prawym panelem – warstwa TopLayer), oferta schematu (`offer`,
 # okno na polu gry jak Budowa) i przycisk oferty na dolnym pasku (OfferButton obok dymka – W2); odbicie Słoja
@@ -42,7 +43,7 @@ const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
 const ROOM_SCREENS := {
 	"counter": "res://scenes/screens/counter/counter_screen.tscn",
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
-	"chapel": "res://scenes/screens/chapel/chapel_screen.tscn",
+	"pawnshop": "res://scenes/screens/pawnshop/pawnshop_screen.tscn",  # D249 (zastąpił Kaplicę)
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
 	"choir": "res://scenes/screens/choir/choir_screen.tscn",
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
@@ -124,6 +125,7 @@ var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 @onready var _demon_bar: J4DemonBar = %DemonBar
 @onready var _door: J4BackroomDoor = %BackroomDoor
 @onready var _wave: J4WaveBadge = %WaveBadge
+@onready var _tribute_badge: J4TributeBadge = %TributeBadge  # D246: licznik Daniny stale na polu
 var _hand_sig := ""
 var _room_frame_shown := false
 var _envelope: Control = null
@@ -133,7 +135,7 @@ var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
 func _ready() -> void:
-	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D240): całe pole gry
+	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D250): całe pole gry
 	_fit_world()
 	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
 	($PlayField/FieldClip as Control).resized.connect(_fit_world)
@@ -233,6 +235,7 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
+		_tribute_badge.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
 		_door.sync(snap, delta)
 		_sync_hand(snap.get("hand", {}))

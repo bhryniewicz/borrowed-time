@@ -4998,6 +4998,34 @@
       "note": "GRIDS.sacrificeHandMini (8×8): PenaltyBadge w HUD, bez krwi (oba tryby)"
     },
     {
+      "id": "icon_sacrifice_leg_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_leg_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_leg_mini.json",
+      "note": "D249 Noga (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
+    },
+    {
+      "id": "icon_sacrifice_head_mini",
+      "file": "assets/sprites/rooms/icon_sacrifice_head_mini.png",
+      "size": [
+        8,
+        8
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/src/icon_sacrifice_head_mini.json",
+      "note": "D249 Głowa (8×8 ×2): znaczek kary w HUD (PenaltyStack) i Lombardzie Ciała, bez krwi (oba tryby)"
+    },
+    {
       "id": "sacrifice_splash",
       "file": "assets/sprites/v3/backroom/sacrifice-splash.png",
       "size": [
@@ -5816,6 +5844,57 @@
         48
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "map_pawnshop",
+      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel-open-0.png",
+      "note": "D249 Lombard Ciała na mapie Zaplecza (otwarty od startu) – TYMCZASOWO obiekt Kaplicy (do narysowania: lada lombardu)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel_open"
+    },
+    {
+      "id": "map_pawnshop_locked",
+      "file": "assets/sprites/v3/backroom/map-chapel.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel.png",
+      "note": "D249: stan zamknięty (Lombard jest od startu – tylko dla kompletu art_locked) – TYMCZASOWO Kaplica",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel"
+    },
+    {
+      "id": "map_pawnshop_work",
+      "file": "assets/sprites/v3/backroom/map-chapel-open-0.png",
+      "size": [
+        288,
+        288
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/map-chapel-open-0.png",
+      "note": "D249: stan otwarty/pracujący (art_work) – TYMCZASOWO Kaplica otwarta",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "alias_of": "map_chapel_open"
     },
     {
       "id": "map_door",
@@ -6845,6 +6924,118 @@
       "_old_scale": 5
     },
     {
+      "id": "counter_floor_slot",
+      "file": "assets/sprites/v3/workshop/counter/item-floor-slot.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "D243: towar Lady +1 SLOT (płyta posadzki z plusem) – placeholder do przerysowania",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_bloodletting",
+      "file": "assets/sprites/v3/workshop/counter/item-bloodletting.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "Z14 L2: Upust Krwi (lancet nad misą z krwią) – placeholder; wariant _reduced bez krwi",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_bloodletting_reduced",
+      "file": "assets/sprites/v3/reduced/item-bloodletting_reduced.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "F4: Upust Krwi bez krwi (ciemny płyn) – placeholder",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_press",
+      "file": "assets/sprites/v3/workshop/counter/item-press.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "Z14 L1: Prasa Krwi (prasa śrubowa, płomyk Dusz z kości) – placeholder",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_temper",
+      "file": "assets/sprites/v3/workshop/counter/item-temper.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "Z14 L3: Hartowanie (kowadło, rozgrzany pręt, młot) – placeholder",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_tribute",
+      "file": "assets/sprites/v3/workshop/counter/item-tribute.png",
+      "size": [
+        220,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "source": "v3: assets/Counter/item-tribute.png",
+      "note": "D246: ikona licznika Daniny (kielich v3 z dawnej pozycji Lady `tribute`, 33×39 px na ekranie); krew – wariant _reduced",
+      "display_scale": 0.15,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_tribute_reduced",
+      "file": "assets/sprites/v3/reduced/icon_tribute_reduced.png",
+      "size": [
+        220,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
+      "note": "F4: kielich Daniny bez krwi (czerwień → ciemny płyn, generowany) – placeholder",
+      "display_scale": 0.15,
+      "filter": "linear"
+    },
+    {
       "id": "chip_frenzy",
       "file": "assets/sprites/v3/e6/chip_frenzy.png",
       "size": [
@@ -7068,6 +7259,74 @@
         16,
         16
       ]
+    },
+    {
+      "id": "sacrifice_leg_32",
+      "file": "assets/sprites/v3/backroom/sacrifice-hand.png",
+      "size": [
+        112,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Rooms/sacrifice-hand.svg",
+      "alias_of": "sacrifice_hand_32",
+      "note": "D249 Lombard Ciała: Noga – TYMCZASOWO grafika Dłoni (do narysowania: noga v3); chip.icon_id z data/sacrifices.json",
+      "display_scale": 0.625,
+      "filter": "linear"
+    },
+    {
+      "id": "sacrifice_leg_32_reduced",
+      "file": "assets/sprites/v3/backroom/sacrifice-hand-reduced.png",
+      "size": [
+        112,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Rooms/sacrifice-hand-reduced.svg",
+      "alias_of": "sacrifice_hand_32_reduced",
+      "note": "D249: Noga – krew ograniczona (TYMCZASOWO Dłoń z opatrunkiem)",
+      "display_scale": 0.625,
+      "filter": "linear"
+    },
+    {
+      "id": "sacrifice_head_32",
+      "file": "assets/sprites/v3/backroom/trophy-mask.png",
+      "size": [
+        110,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/trophy-mask.png",
+      "note": "D249 Lombard Ciała: Głowa – TYMCZASOWO maska Trofeum (twarz zakryta, zasada 13; do narysowania: głowa v3)",
+      "display_scale": 0.625,
+      "filter": "linear",
+      "alias_of": "trophy_mask"
+    },
+    {
+      "id": "sacrifice_head_32_reduced",
+      "file": "assets/sprites/v3/backroom/trophy-mask-reduced.png",
+      "size": [
+        110,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "v3: assets/Backroom/trophy-mask-reduced.png",
+      "note": "D249: Głowa – krew ograniczona (TYMCZASOWO maska Trofeum bez krwi)",
+      "display_scale": 0.625,
+      "filter": "linear",
+      "alias_of": "trophy_mask_reduced"
     },
     {
       "id": "part_scrap_32",
@@ -17486,9 +17745,9 @@
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
-      "status": "ok",
+      "status": "placeholder",
       "source": "v3: assets/Years/unrest-3.png",
-      "note": "Niepokój Demona etap 3 (wrathful) – oko demona 16×16 ×2 (M9)",
+      "note": "Niepokój etap 3 (tense, D244 – 6 etapów) – PLACEHOLDER: plik to dawne oko „wrathful” (etap 3 z 4); do przerysowania (napięcie między uneasy a angry)",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [
@@ -17507,9 +17766,51 @@
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
-      "status": "ok",
+      "status": "placeholder",
       "source": "v3: assets/Years/unrest-4.png",
-      "note": "Niepokój Demona etap 4 (furious) – oko demona 16×16 ×2 (M9)",
+      "note": "Niepokój etap 4 (angry, D244) – PLACEHOLDER: plik to dawne oko „furious” (etap 4 z 4); do przerysowania (złość, słabsza niż wrathful)",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
+        16,
+        16
+      ],
+      "_old_scale": 2
+    },
+    {
+      "id": "icon_unrest_5",
+      "file": "assets/sprites/v3/years/icon_unrest_5.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: assets/Years/unrest-3.png",
+      "note": "Niepokój etap 5 (wrathful, D244 – 6 etapów) – PLACEHOLDER: kopia oka v3 „wrathful” z 4-etapowej serii (icon_unrest_3); do potwierdzenia/przerysowania przez autora",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "_old_size": [
+        16,
+        16
+      ],
+      "_old_scale": 2
+    },
+    {
+      "id": "icon_unrest_6",
+      "file": "assets/sprites/v3/years/icon_unrest_6.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "v3: assets/Years/unrest-4.png",
+      "note": "Niepokój etap 6 (furious, D244 – 6 etapów) – PLACEHOLDER: kopia oka v3 „furious” z 4-etapowej serii (icon_unrest_4); do potwierdzenia/przerysowania przez autora",
       "display_scale": 0.25,
       "filter": "linear",
       "_old_size": [

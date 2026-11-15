@@ -1,8 +1,8 @@
-# Zrzuty kontrolne samouczka modalnego (Grafik, D240): prawdziwa gra (main.tscn), krok samouczka podany wprost
+# Zrzuty kontrolne samouczka modalnego (Grafik, D250): prawdziwa gra (main.tscn), krok samouczka podany wprost
 # oknu (TutorialModal.show_step – ten sam słownik co `EventBus.tutorial_step`). Stany: `tl` (cel w lewym górnym –
 # Zsyp), `br` (cel w prawym dolnym – karta PERK TREE), `none` (bez celu – okno na środku), `years` (plakietka Lat
 # `n/Próg`), `last` (ostatni krok – ROZUMIEM), `counter` (cel na Ladzie), `scar` (korzeń Drzewa Blizn).
-# `--dump-hints` (z01_capture) wypisuje widoczne cele `hint_*`. `intro<n>` (Mechanik, D240 fala 2) – prawdziwy krok n
+# `--dump-hints` (z01_capture) wypisuje widoczne cele `hint_*`. `intro<n>` (Mechanik, D250 fala 2) – prawdziwy krok n
 # wpisu INTRO z data/tutorial.json (tekst i args z danych).
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=tut --state=tl
 #   --out=<plik>.png [--wait=2.0] [--dump-hints]
@@ -66,7 +66,7 @@ func _setup() -> void:
 	TranslationServer.add_translation(msgs)
 	var step := {"flag": "PROBE", "index": s["index"], "count": s["count"], "key": key, "args": {},
 		"hint_target": s["hint_target"], "target": ""}
-	if _state.begins_with("intro"):  # Mechanik (D240 fala 2): prawdziwy krok INTRO – `--state=intro<n>` (n od 1)
+	if _state.begins_with("intro"):  # Mechanik (D250 fala 2): prawdziwy krok INTRO – `--state=intro<n>` (n od 1)
 		var e := TutorialSystem.entry_of(&"INTRO")
 		var st: Array = TutorialSystem.steps_of(e)
 		var i := clampi(int(_state.substr(5)) - 1, 0, st.size() - 1)

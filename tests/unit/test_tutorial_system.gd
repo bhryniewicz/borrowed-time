@@ -25,7 +25,7 @@ func after_each() -> void:
 
 
 func test_delayed_trigger_by_ticks() -> void:
-	TutorialSystem.entry_of(&"INTRO")["delay_s"] = 1.0  # D240: INTRO bez opoznienia – test opoznienia na kopii wpisu
+	TutorialSystem.entry_of(&"INTRO")["delay_s"] = 1.0  # D250: INTRO bez opoznienia – test opoznienia na kopii wpisu
 	GameAPI.start_life({"seed": 1})
 	GameAPI.advance(DB.balance.s_to_ticks(1.0) - 1)
 	assert_eq(rec.count("tutorial_shown"), 0)
@@ -61,7 +61,7 @@ func test_flag_once_per_game() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	var again: Array = rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
 	assert_true(again.all(func(f: String) -> bool: return f == "FIRST_CHARACTER_UNLOCK"),
-		"drugie zycie nie powtarza (nowa moze byc tylko plansza odblokowania postaci – D240 fala 2): %s" % [again])
+		"drugie zycie nie powtarza (nowa moze byc tylko plansza odblokowania postaci – D250 fala 2): %s" % [again])
 
 
 func test_flags_survive_meta_roundtrip() -> void:
@@ -81,7 +81,7 @@ func test_skip_all() -> void:
 	GameAPI.start_life({"seed": 1})
 	Run.demon.clear()
 	Run.tutorial.skip_all()
-	rec.clear()  # D240: INTRO pada od razu przy starcie (bez opoznienia FIRST_SAND)
+	rec.clear()  # D250: INTRO pada od razu przy starcie (bez opoznienia FIRST_SAND)
 	GameAPI.advance(DB.balance.s_to_ticks(200.0))
 	assert_eq(rec.count("tutorial_shown"), 0)
 	for e: Dictionary in DB.tutorial:

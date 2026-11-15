@@ -15,6 +15,7 @@ var ys: YearsSystem
 
 func before_each() -> void:
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	LegacyBalance.four_stages()  # 4 etapy 1/1/2/2 (Pieczec przy 2 Kajdanach); 6 etapow – test_feedback_14_11
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

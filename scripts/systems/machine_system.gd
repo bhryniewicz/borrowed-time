@@ -67,6 +67,10 @@ class MachineInst:
 	## M8: Zaciecie – Maszyna stoi do tego ticku czasu zycia (0 = nie stoi); doomed – Rozbiorka po koncu cyklu.
 	var stall_until_tick: int = 0
 	var doomed: bool = false
+	## Feedback 14.11.2026 (HARTOWANIE, Lada temper): poziom hartowania – tempo × (1 + machines.temper_speed_step × n).
+	var temper: int = 0
+	## Z13: waluty zaplacone przy budowie {blood, souls} (zwrot salvage_currency_pct przy rozbiorce).
+	var paid: Dictionary = {}
 
 	func to_json() -> Dictionary:
 		var vs: Array = []
@@ -83,7 +87,7 @@ class MachineInst:
 			"crystal": String(crystal), "cycles": cycles, "last_loot": last_loot.duplicate(true), "free": is_free,
 			"repeating": repeating, "series_size": series_size, "victims_count": victims.size(),
 			"series_wait_left_s": DB.balance.ticks_to_s(series_wait_left_ticks) if state == &"occupied" else 0.0,
-			"doomed": doomed,
+			"doomed": doomed, "temper": temper,
 		}
 
 
@@ -98,6 +102,8 @@ var built_count: int = 0
 var placed_total: int = 0
 ## M8: Krwawy Weksel – rodzina -> tick czasu zycia, do ktorego cala rodzina stoi.
 var family_stall_until: Dictionary = {}
+## Z7: budowy bez piasku zuzyte w zyciu (stat free_build_first).
+var free_builds_used: int = 0
 ## M8: strumien losowania celu Zaciecia (Karty Losu – jedno zrodlo envelopes).
 const ENVELOPES_STREAM: StringName = &"envelopes"
 const STALL_RANDOM_ACTIVE: StringName = &"random_active"
@@ -167,7 +173,16 @@ func build_cost(def: MachineDef) -> Dictionary:
 		out["scrap"] = roundi(def.cost_scrap * tm)
 	if def.cost_crystal_any > 0:
 		out["crystal_any"] = def.cost_crystal_any
+	# Z7: pierwsze N budow w zyciu bez piasku (stat free_build_first; Maszyna startowa sie nie liczy).
+	if free_builds_left() > 0:
+		out["sand_s"] = 0.0
+		out["free_sand"] = true
 	return out
+
+
+## Z7: budowy bez piasku pozostale w zyciu.
+func free_builds_left() -> int:
+	return maxi(0, int(effects.stat(&"free_build_first")) - free_builds_used)
 
 
 ## Z25 (D226): mnoznik ceny kolejnej Maszyny tieru = machines.same_tier_growth ^ (Maszyny tego tieru na posadzce)
@@ -220,6 +235,8 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 		return null
 	var cost := {} if free_build else build_cost(def)
 	if not free_build:
+		if bool(cost.get("free_sand", false)):
+			free_builds_used += 1
 		Hourglass.remove_sand(DB.balance.s_to_ticks(float(cost["sand_s"])), &"build")
 		Run.spend(&"scrap", int(cost.get("scrap", 0)), &"build")
 		Run.spend(&"blood", int(cost.get("blood", 0)), &"build")
@@ -235,6 +252,7 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	m.is_free = free_build
 	m.built_tick = Run.life_time_ticks
 	m.series_size = def.series_size
+	m.paid = {"blood": int(cost.get("blood", 0)), "souls": int(cost.get("souls", 0))}
 	floor_sys.occupy(place, m.id)
 	instances.append(m)
 	Run.slots_used += def.slot_size
@@ -259,9 +277,22 @@ func can_dismantle(inst_id: int) -> Dictionary:
 	return {"ok": true, "why": &""}
 
 
-## Zwrot Zlomu = floor(cost_scrap × salvage_return_pct) (M5). Zwraca zwrot.
+## Zwrot Zlomu = floor(cost_scrap × salvage_return_pct) (M5) + Z13 stat salvage_scrap (staly Zlom za rozbiorke).
+## salvage_return_pct dotyczy TYLKO Zlomu (Z13 – semantyka potwierdzona); Krew/Dusze – salvage_currency_pct.
 func dismantle_refund(def: MachineDef) -> int:
-	return floori(def.cost_scrap * effects.stat(&"salvage_return_pct") + ResolveSystem.EPS)
+	return floori(def.cost_scrap * effects.stat(&"salvage_return_pct") + ResolveSystem.EPS) \
+		+ maxi(0, int(effects.stat(&"salvage_scrap")))
+
+
+## Z13: zwrot walut z budowy (zaplacone × salvage_currency_pct, w dol do round_to): {blood, souls}.
+func dismantle_currency(m: MachineInst) -> Dictionary:
+	var pct := effects.stat(&"salvage_currency_pct")
+	var out := {"blood": 0, "souls": 0}
+	if pct <= 0.0 or m == null:
+		return out
+	for cur: String in ["blood", "souls"]:
+		out[cur] = floori(int(m.paid.get(cur, 0)) * pct + ResolveSystem.EPS)
+	return out
 
 
 func dismantle(inst_id: int, cause: StringName = &"player") -> int:
@@ -270,11 +301,15 @@ func dismantle(inst_id: int, cause: StringName = &"player") -> int:
 		return 0
 	var def := DB.machine(m.def_id) as MachineDef
 	var refund := dismantle_refund(def) if def != null and cause == &"player" else 0
+	var back := dismantle_currency(m) if cause == &"player" else {"blood": 0, "souls": 0}
 	var cells := floor_sys.release(m.id)
 	instances.erase(m)
 	Run.slots_used -= def.slot_size if def != null else 0
 	if refund > 0:
 		Run.earn(&"scrap", refund, &"dismantle")
+	for cur2: String in ["blood", "souls"]:
+		if int(back[cur2]) > 0:
+			Run.earn(StringName(cur2), int(back[cur2]), &"dismantle")
 	effects.remove_machine_boosts(m.id)
 	if m.crystal != &"":
 		EventBus.emit(&"crystal_destroyed", {
@@ -285,6 +320,7 @@ func dismantle(inst_id: int, cause: StringName = &"player") -> int:
 		"machine": m.id, "def": String(m.def_id), "refund_scrap": refund, "cells": cells,
 		"crystal_lost": String(m.crystal), "slots_used": Run.slots_used, "slots_total": Run.slots_total,
 		"cause": String(cause), "tier": m.tier, "family": String(m.family),
+		"refund_blood": int(back["blood"]), "refund_souls": int(back["souls"]), "temper": m.temper,
 	})
 	return refund
 
@@ -335,7 +371,21 @@ func speed(m: MachineInst) -> float:
 	var v := effects.machine_speed(m.id)
 	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
 		v *= effects.stat(&"helper_machine_speed_mult")
+	if m.temper > 0:
+		v *= 1.0 + float(DB.balance.get_value("machines.temper_speed_step", 0.0)) * m.temper
 	return v
+
+
+## Feedback 14.11.2026 (HARTOWANIE): +1 poziom hartowania Maszyny (efekt machine_temper – Lada zaplacila; limit =
+## dlugosc listy cen counter.temper_prices). false = brak Maszyny. -> machine_tempered.
+func temper(inst_id: int, source: StringName) -> bool:
+	var m := get_inst(inst_id)
+	if m == null:
+		return false
+	m.temper += 1
+	EventBus.emit(&"machine_tempered", {"machine": m.id, "def": String(m.def_id), "family": String(m.family),
+		"level": m.temper, "speed": speed(m), "source": String(source)})
+	return true
 
 
 # --- krysztaly (M4) --------------------------------------------------------------------------------------------

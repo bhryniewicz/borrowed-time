@@ -146,12 +146,13 @@ func test_ransom_slows_sand() -> void:
 	assert_almost_eq(s0 - Run.sand_ticks, DB.balance.s_to_ticks(20.0 * 0.95), 1, "piasek 5% wolniej (±1 tick akumulatora)")
 
 
-func test_eye_halves_ransom() -> void:
+func test_eyes_weaken_ransom() -> void:
 	Run.souls = 25
 	_buy("ransom")
-	Run.backroom.rooms[&"chapel"] = BackroomSystem.OPEN
 	Run.backroom.sacrifice(&"eye")
-	assert_almost_eq(Hourglass.rate(), 1.0 - 0.025, 0.0001, "Oko: −2,5% zamiast −5% (ROBOCZE)")
+	assert_almost_eq(Hourglass.rate(), 1.0 - 0.05 * 0.75, 0.0001, "Oko: Okup −25% (D249, ROBOCZE)")
+	Run.backroom.sacrifice(&"eye")
+	assert_almost_eq(Hourglass.rate(), 1.0 - 0.025, 0.0001, "2 oczy: −2,5% zamiast −5%")
 
 
 func test_frenzy_requires_machine() -> void:
@@ -267,7 +268,7 @@ func test_counter_item_unlock() -> void:
 
 
 func test_counter_screen_does_not_pause() -> void:
-	Run.demon.clear()  # D240: INTRO mowi od startu zycia (testy: okna wylaczone – dymek)
+	Run.demon.clear()  # D250: INTRO mowi od startu zycia (testy: okna wylaczone – dymek)
 	rec = Recorder.new(["screen_opened", "pause_changed", "tutorial_shown"])
 	assert_true(bool(GameAPI.decide({"id": "open_counter", "params": {}})["ok"]))
 	assert_false(Hourglass.is_paused(), "D237: Lada nie pauzuje")

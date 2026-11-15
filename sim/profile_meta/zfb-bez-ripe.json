@@ -1,0 +1,54 @@
+{
+ "_note": "M3 §11 p. 7 · konto po 10 życiach: 12 perków (Klepsydra ×4, Maszyny ×4, Clockwork Heart, Ofiary ×3), wydane 229 Blizn (cena = baza + kolejność). Wartości totals przybliżone (kampania m3-kampania). ROBOCZE – Analityk.",
+ "schema": 2,
+ "scars": 6,
+ "lives_played": 10,
+ "perks_owned": [
+  "sand_reserve",
+  "longer_queue",
+  "fifth_slot",
+  "slow_grains",
+  "scrap_stash",
+  "borrowed_minute",
+  "quartz_seed",
+  "richer_damned",
+  "deep_reserve",
+  "careful_hands",
+  "clockwork_heart"
+ ],
+ "perks_paid": {
+  "sand_reserve": 4,
+  "longer_queue": 5,
+  "fifth_slot": 7,
+  "slow_grains": 11,
+  "scrap_stash": 13,
+  "ripe_sinners": 14,
+  "borrowed_minute": 22,
+  "quartz_seed": 23,
+  "richer_damned": 24,
+  "deep_reserve": 33,
+  "careful_hands": 34,
+  "clockwork_heart": 39
+ },
+ "characters_unlocked": [
+  "condemned"
+ ],
+ "character_goals": {},
+ "machines_known": [
+  "key_chest",
+  "sand_cage",
+  "glass_walk"
+ ],
+ "tutorial_flags": {},
+ "circle_unlocked": 1,
+ "totals": {
+  "kills": 250,
+  "lives": 10,
+  "spared": 80,
+  "survivors": 8,
+  "time_s": 2400,
+  "trials_won": 40
+ },
+ "active_pact": "",
+ "best_life_s": 260
+}

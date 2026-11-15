@@ -87,7 +87,7 @@ Budowa (`ScreenBuildMachine`): bez pauzy (D237 – czas leci zawsze), lista Masz
 - Rozmiar: tier I = 1; tier II bez Serii = 1; tier II Seria = 2; tier III = 4.
 - HUD: `SLOTS 5 / 8` w siatce zasobów.
 - **Klucz → +1 Gniazdo (D1):** przy użyciu Klucza gracz może wybrać `+1 SLOT` zamiast otwarcia pomieszczenia (`08` §2.3). Każdy taki Klucz to `slots_total += 1` do końca życia (źródło `key`). Klucz **może przekroczyć** limit Gniazd wynikający z perków (Fifth Slot, Drzewko Maszyny) – jedyną twardą granicą pozostaje **15 miejsc siatki** (2.6); przy 15 zajętych miejscach opcja `+1 SLOT` jest wyszarzona (`FLOOR FULL`). Reset do bazy przy następnym życiu.
-- **Warsztat (D14b):** po otwarciu kluczem `build_sand_mult` 0.85 – koszt budowy **w piasku** −15% do końca życia (waluty i Złom bez zmian); składa się mnożąco z Palcem z Kaplicy (×1,25).
+- **Warsztat (D14b):** po otwarciu kluczem `build_sand_mult` 0.85 – koszt budowy **w piasku** −15% do końca życia (waluty i Złom bez zmian); składa się mnożąco z Palcami z Lombardu Ciała (×1,1 za palec, D249). Noga z Lombardu Ciała: `machine_cycle_mult` ×1,1 za nogę (cykl dłuższy).
 
 ### 2.6 Siatka posadzki (M1, W1)
 
@@ -134,7 +134,7 @@ Baza Próby 50/50. **Spowiednik +10 pkt przeżycia, Kat +10 pkt śmierci** (decy
 - **Maszyna zajęta a śmierć ofiary z karty (Krwawy Weksel: Pokuta stoi 0:45):** Pokuta w `active` kończy bieżący cykl, potem stoi; nowe ofiary nie wchodzą (`BLOCKED 0:32`).
 - **Zacięcie (karta):** losowa Maszyna w `active` – timer stoi 20 s; jeśli żadna nie pracuje, losowa `idle` blokowana 20 s.
 - **Rozbiórka Maszyny z pomocnikiem:** pomocnik wraca do puli `HELPERS` bez Maszyny (`UNASSIGNED`), klik Maszyny → `ASSIGN`.
-- **Gniazda poniżej użycia** (np. Dłoń z Kaplicy to pomocnicy, nie Gniazda; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
+- **Gniazda poniżej użycia** (np. Dłoń z Lombardu Ciała spowalnia pomocników, nie zabiera Gniazd – D249; Kajdany nie zabierają Gniazd) – nie występuje w MVP.
 - **Naznaczony w Wyroku tier I:** +4 lata, **bez** Klepsydry Naznaczonego (tylko tier II+).
 - **Maszyna startowa:** zawsze stoi na miejscu [0] siatki; jej schemat jest odblokowany (można budować kolejne sztuki za koszt budowy).
 - **Zegarmistrz (postać):** nie ma osobnej „Maszyny Samoczynnej” – wszystkie Maszyny serii B są samoczynne, ale ktoś musi przy nich stać (D22). Zegarmistrz startuje z Maszyną startową **i Katem przy niej**; minus: utrzymanie Kata ×3 (D158 – dawne „ręczne akcje 20% wolniej” wycofane, D160). Maszyna startowa = Skrzynia Kluczy (ROBOCZE, patrz PYTANIA D22). Szczegóły `12`.
@@ -302,6 +302,10 @@ Decyzja gracza: **czy wydać kawałek życia (piasek) teraz na premię do końca
    | ALEMBIC TIME `at` | `alembic_time_mult` | `SurvivorSystem.alembic_ticks` – przy włożeniu do kotła |
    | CRUCIBLE (KEYSTONE FLOOR) | `crystal_find_mult` (baza 1, add +1 = stopień) | `SurvivorSystem.alembic_weights`: każdy stopień przesuwa `survivors.crystal_find_shift_pts` (10) pkt z `souls_x3` po równo na `crystal_find_targets` (Kwarc, Granat); tylko tabela ze `souls_x3` (zwykli) |
 8. **D145.** Węzły mogą nieść `kill_bonus_cap_s_per_min` (0–30) i `ransom_cap` (0–0,40; P-069 A, D83 – było 0–0,30) – to nie twarde limity (D148); węzeł może nieść oba naraz (`extra`, P-068 A: ŁAŃCUCH OKUPU). `Hourglass.add_kill_sand` czyta limit przy każdym zabójstwie, `CounterSystem` przelicza Okup na `effect_added` (Q-185), a `counter.ransom_prices` ma **8 stopni** (25/50/100/200/400/800/1 200/1 600 Dusz – ROBOCZE; 8 × `ransom_step` 0,05 = 0,40), żeby limit 40% dało się kupić (test: liczba stopni = max `ransom_cap` / `ransom_step`). Przy maksimum obu: tempo 0,60 s/s − dochód 30 s / 60 s = **0,10 s/s odpływu netto** (test; było 0,20 przy −30%). Uwaga: `sand_rate_mult` (min 0,5) i `quiet_sand_pct` mogą zejść niżej – do pomiaru Analityka (P-069: stres `hourglass.rate`).
+
+9. **Węzeł łączący (Z1, decyzja autora 14.11.2026 (feedback)).** Tor środkowy gałęzi (lane 1: `sp`, `bl`, `wv`, `sv`) na pierścieniach poprzecznych 2, 4, 6 wymaga **poprzednika w torze i węzłów tego pierścienia z obu torów bocznych** (`MachineNodeDef.requires_all`, np. `drive_sp_2` ← `drive_sp_1` + `drive_dc_2` + `drive_hs_2`); pierścienie 0–1 środka bez zmian. Rury poprzeczne jednokierunkowe bok → środek, koniec toru → KEYSTONE (`one_way_to`) – ze środka i z KEYSTONE nie wchodzi się w tor boczny. NOTABLE (pierścień 3, nie poprzeczny) wymaga tylko poprzednika (`x_2`, który sam wymaga obu boków). `reachable(d)` = `requires_all.all(installed)` i `neighbors.any(installed, rura wchodzi)`; `upgrade_tree.join_rule` `any_neighbor` = dawna reguła (A/B). Struktura w `.tres` z generatora (`upgrade_tree.join_both_sides`, `join_lane`).
+10. **Efekty węzła (Z2).** `MachineNodeDef.effects` – dowolne typy z katalogu (np. `hire_helper`, `counter_item_unlock`, `periodic` + `summon_next_victim`) wykonywane przy zakupie (`EffectSystem.apply_effect`, źródło `node:<id>`); węzeł może mieć same efekty. Generator: kolumna `effects` (JSON) w tabeli węzłów `perki/02`.
+11. **Staty Maszyn z feedbacku 14.11 (ROBOCZE).** `free_build_first` – pierwsze N budów w życiu bez piasku (`build_cost.free_sand`); `cycle_double_every_n` – co n-ty cykl Maszyny podwójny bez rzutu (`cycle_doubled.forced`), `double_cycle_sand_s` – piasek za podwójny łup (limit zabójstw); `trial_death_souls_pct` – śmierć w Próbie daje ułamek wyceny Dusz (`trial_death_souls`); `salvage_scrap` – stały Złom za rozbiórkę, `salvage_currency_pct` – zwrot zapłaconej Krwi/Dusz (`machine_dismantled.refund_blood/souls`; `salvage_return_pct` dotyczy tylko Złomu); Hartowanie z Lady (`MachineInst.temper`, tempo × (1 + 0,08 × poziom), `08` §2.5).
 
 ### 12.2 Brzegi
 

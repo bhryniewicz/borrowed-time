@@ -1,5 +1,5 @@
 # KeyChoicePopup (D1; 03_ekrany §3, nowy komponent M4): okno 720×360 na środku pola Zaplecza – tytuł
-# `USE A KEY · KEYS n`, rząd dużych opcji `OPEN · WORKSHOP` / `OPEN · CHAPEL` (tylko zamknięte) / `+1 SLOT`, pod nimi
+# `USE A KEY · KEYS n`, rząd dużych opcji `OPEN · WORKSHOP` (tylko zamknięte; D249) / `+1 SLOT`, pod nimi
 # mniejszy `+1 YEAR`, `CANCEL` i `USE A KEY`. Opcje = akcje `use_key {target}` z available_actions (`enabled` /
 # `why_disabled` – wyszarzona z powodem). Wybrana opcja: obrys `bone`; klucz zużywa się dopiero po potwierdzeniu
 # (`decide(use_key)`); `CANCEL` nie woła decide. Czas płynie (Zaplecze). Nic nie liczy.
@@ -13,7 +13,7 @@ const SIZE := Vector2(720, 360)
 const OPT_SIZE := Vector2(200, 112)
 ## cel → [ikona (assets.json), skala]
 const ICONS := {
-	"workshop": [&"icon_key_opt_workshop", 3], "chapel": [&"icon_key_opt_chapel", 3],
+	"workshop": [&"icon_key_opt_workshop", 3],
 	"slot": [&"icon_key_opt_slot", 3], "year": [&"icon_key_opt_year", 2],
 }
 
@@ -28,7 +28,7 @@ var _use: Button
 
 
 func _ready() -> void:
-	TutorialHint.tag(self, "key_choice")  # samouczek modalny (D240)
+	TutorialHint.tag(self, "key_choice")  # samouczek modalny (D250)
 	theme_type_variation = &"PanelOffer"
 	custom_minimum_size = SIZE
 	size = SIZE

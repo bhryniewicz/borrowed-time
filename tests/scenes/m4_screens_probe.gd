@@ -1,9 +1,10 @@
-# Zrzuty kontrolne M4 (Grafik): Lada, Zaplecze, okno Klucza, Kaplica, kryształ w Maszynie, zakładki i żetony – w
-# prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, debug F8/F9, decide); waluty na start tylko w tej
-# scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
+# Zrzuty kontrolne M4 (Grafik): Lada, Zaplecze, okno Klucza, Lombard (D249), kryształ w Maszynie, zakładki i
+# żetony – w prawdziwej grze (main.tscn). Stan przez GameAPI (start_life, debug F8/F9, decide); waluty na start
+# tylko w tej scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=counter|counter_sel|counter_frenzy|counter_years|backroom|backroom_open|key|chapel|
-#   chapel_reduced|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica) [--locale=pl]
+#   --quit-after 8 -- --state=counter|counter_sel|counter_frenzy|counter_years|backroom|backroom_open|key|pawnshop|
+#   pawnshop_reduced|pawnshop_last|pawnshop_head|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica)
+#   [--locale=pl]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -20,7 +21,7 @@ func _ready() -> void:
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
-	Settings.blood_mode = &"reduced" if _state == "chapel_reduced" else &"full"
+	Settings.blood_mode = &"reduced" if _state == "pawnshop_reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -51,17 +52,21 @@ func _setup() -> void:
 			var kb := _find(get_tree().root, "BackroomScreen")
 			if kb != null:
 				kb.call(&"open_key_popup", "workshop")
-		"backroom_open", "chapel", "chapel_reduced":
-			_decide(&"debug_add_key")
+		"backroom_open", "pawnshop", "pawnshop_reduced", "pawnshop_last", "pawnshop_head":
 			_decide(&"use_key", {"target": "workshop"})
-			_decide(&"use_key", {"target": "chapel"})
 			_decide(&"build_room", {"room": "scrapyard"})
 			GameAPI.advance(DB.balance.s_to_ticks(12.0))
 			_decide(&"open_backroom")
 			if _state != "backroom_open":
+				_decide(&"open_room", {"room": "pawnshop"})  # D249: Lombard Ciała otwarty od startu
+				_decide(&"sacrifice", {"part": "finger"})
 				_decide(&"sacrifice", {"part": "finger"})
 				_decide(&"sacrifice", {"part": "eye"})
-				_decide(&"open_room", {"room": "chapel"})
+				if _state == "pawnshop_last":  # wszystko poza Głową – Głowa jako ostatnia = śmierć (fatal)
+					for part: String in ["finger", "finger", "ear", "ear", "eye", "hand", "hand", "leg", "leg"]:
+						_decide(&"sacrifice", {"part": part})
+				elif _state == "pawnshop_head":  # Głowa przed resztą – pozostałe części zamknięte
+					_decide(&"sacrifice", {"part": "head"})
 		"crystal":
 			_decide(&"insert_crystal", {"crystal": "quartz", "machine": _first_machine()})
 			_decide(&"buy_counter", {"item": "frenzy", "machine": _first_machine()})
@@ -71,8 +76,9 @@ func _setup() -> void:
 		"tab_crystals", "tab_rooms", "chips":
 			_decide(&"buy_counter", {"item": "frenzy", "machine": _first_machine()})
 			_decide(&"buy_counter", {"item": "grace"})
-			_decide(&"use_key", {"target": "chapel"})
 			_decide(&"sacrifice", {"part": "ear"})
+			_decide(&"sacrifice", {"part": "finger"})
+			_decide(&"sacrifice", {"part": "finger"})
 			await _frames(2)
 			var rp := _find(get_tree().root, "SidePanel")  # v3 J4: kryształy w liście BUILD, pomieszczenia – drzwi
 			if rp != null and _state != "chips":

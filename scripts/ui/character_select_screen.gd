@@ -99,7 +99,7 @@ func _ready() -> void:
 	_roster.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(_roster, &"center", &"end")
 	add_child(_roster)
-	TutorialHint.tag(_roster, "character_thumbs")  # samouczek modalny (D240)
+	TutorialHint.tag(_roster, "character_thumbs")  # samouczek modalny (D250)
 	_build_side()
 	EventBus.tutorial_shown.connect(_on_tutorial)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply())
@@ -122,7 +122,7 @@ func _build_hero() -> void:
 	_hero.size = HERO.size
 	_hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hero)
-	TutorialHint.tag(_hero, "character_portrait")  # samouczek modalny (D240)
+	TutorialHint.tag(_hero, "character_portrait")  # samouczek modalny (D250)
 	_hero_sh = _hero_rect()
 	_hero_sh.position = Vector2(0, HERO_SHADOW)
 	_hero.add_child(_hero_sh)
@@ -146,7 +146,7 @@ func _chevron(left: bool) -> Control:
 	c.size = CHEV_SIZE
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
 	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	TutorialHint.tag(c, "character_arrows")  # samouczek modalny (D240)
+	TutorialHint.tag(c, "character_arrows")  # samouczek modalny (D250)
 	TutorialHint.tag(c, "character_arrow_left" if left else "character_arrow_right")
 	var pts := PackedVector2Array([Vector2(44, 10), Vector2(14, 56), Vector2(44, 102)]) if left \
 		else PackedVector2Array([Vector2(12, 10), Vector2(42, 56), Vector2(12, 102)])
@@ -181,7 +181,7 @@ func _build_side() -> void:
 	_side.mouse_filter = Control.MOUSE_FILTER_STOP
 	ScreenFit.mark(_side, &"end", &"stretch")
 	add_child(_side)
-	TutorialHint.tag(_side, "character_info")  # samouczek modalny (D240)
+	TutorialHint.tag(_side, "character_info")  # samouczek modalny (D250)
 	var shadow := _rect(Rect2(-8, 0, 8, SIDE.size.y), Color(Pal.INK, 0.35))
 	var bg := _rect(Rect2(Vector2.ZERO, SIDE.size), Color(Pal.VOID_2, 0.97))
 	var edge := _rect(Rect2(0, 0, 4, SIDE.size.y), Pal.INK)
@@ -207,11 +207,11 @@ func _build_side() -> void:
 	_btn_box.offset_top = -SIDE_PAD.x - BTN_H
 	_btn_box.offset_bottom = -SIDE_PAD.x
 	_side.add_child(_btn_box)
-	TutorialHint.tag(_btn_box, "character_begin")  # samouczek modalny (D240)
+	TutorialHint.tag(_btn_box, "character_begin")  # samouczek modalny (D250)
 
 
 func _on_tutorial(p: Dictionary) -> void:
-	# D240: kwestia modalna idzie przez okno samouczka – bez dubla w wierszu pod tytułem
+	# D250: kwestia modalna idzie przez okno samouczka – bez dubla w wierszu pod tytułem
 	if str(p.get("flag", "")) == "FIRST_CHARACTER_SELECT" and not bool(p.get("modal", false)):
 		_tut.text = tr(str(p.get("key", "")))
 

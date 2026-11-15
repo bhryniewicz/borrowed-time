@@ -1,5 +1,6 @@
 extends GutTest
-# Danina (Z24 – D225, D227, D228; docs/mechaniki/17_danina.md): rytm 90 s (−5 s co 10 lat, min 60), zapowiedz 10 s,
+# Danina (Z24 – D225, D227, D228; docs/mechaniki/17_danina.md): rytm 90 s (−5 s co 10 lat, min 60), zapowiedz 30 s
+# (feedback 14.11.2026; bylo 10),
 # 15 s na decyzje (gra nie stoi; zegar = zegar piasku – stoi w pauzie), kwota = 30 s dochodu (Krew + Dusze/0,6,
 # okno 60 s), min 25 / 15, Dusze = 0,6 × Krew; spłata +2 lata; brak −20 s, drugi z rzedu −40 s; akcja pay_tribute.
 
@@ -43,8 +44,9 @@ func _advance_alive(ticks: int) -> void:
 		GameAPI.advance(1)
 
 
+## Do zadania: licznik left_ticks biegnie przez idle i announced (zapowiedz – feedback 14.11: 30 s – nie wydluza).
 func _to_demand() -> void:
-	_advance_alive(tr_sys.left_ticks + _t(_b("tribute.announce_s")) + 1)
+	_advance_alive(tr_sys.left_ticks + 1)
 	if tr_sys.state != TributeSystem.DEMANDED:
 		_advance_alive(tr_sys.left_ticks + 1)
 
@@ -63,6 +65,9 @@ func test_rhythm_and_announce() -> void:
 	assert_eq(tr_sys.state, TributeSystem.ANNOUNCED)
 	assert_eq(Run.demon.current["kind"], DemonSystem.KIND_TRIBUTE)
 	assert_eq(Run.demon.current["key"], "DEMON_TRIBUTE_SOON")
+	# Feedback 14.11: dymek zapowiedzi trwa zwykly czas kwestii (pisanie + hold), nie in_s (plakietka liczy w UI).
+	var want := DemonSystem.type_s("DEMON_TRIBUTE_SOON", Run.demon.current["args"]) + float(_b("ui.demon_hold_s"))
+	assert_eq(int(Run.demon.current["ttl_ticks"]), maxi(1, DB.balance.s_to_ticks(want)), "ttl = pisanie + hold")
 	_advance_alive(_t(_b("tribute.announce_s")))
 	var d: Array = rec.call(&"of", "tribute_demanded")
 	assert_eq(d.size(), 1)
@@ -132,23 +137,40 @@ func test_pay_souls_and_no_currency() -> void:
 	assert_eq(tr_sys.paid_souls, int(rec.call(&"of", "tribute_demanded")[0]["souls"]))
 
 
-func test_miss_20_then_40() -> void:
+func test_miss_grows_with_number_and_streak() -> void:
 	_to_demand()
 	Hourglass.add_sand(_t(300.0), &"debug")
 	var s0 := Run.sand_ticks
 	GameAPI.advance(tr_sys.left_ticks)
 	var m: Array = rec.call(&"of", "tribute_missed")
 	assert_eq(m.size(), 1)
-	assert_almost_eq(float(m[0]["sand_lost"]), 20.0, 0.01)
+	var base := _b("tribute.miss_base_s")
+	var step := _b("tribute.miss_step_s")
+	assert_almost_eq(float(m[0]["sand_lost"]), base, 0.01, "pierwsza Danina = baza")
 	assert_eq(int(m[0]["streak"]), 1)
 	assert_eq(int(m[0]["mood_delta"]), -1)
-	assert_gt(s0 - Run.sand_ticks, _t(20.0), "−20 s (+ odplyw okna)")
+	assert_gt(s0 - Run.sand_ticks, _t(base), "kara (+ odplyw okna)")
 	_to_demand()
 	Hourglass.add_sand(_t(300.0), &"debug")
 	GameAPI.advance(tr_sys.left_ticks)
 	m = rec.call(&"of", "tribute_missed")
-	assert_almost_eq(float(m[1]["sand_lost"]), 40.0, 0.01, "druga z rzedu")
+	assert_almost_eq(float(m[1]["sand_lost"]), minf(_b("tribute.miss_max_s"),
+		(base + step) * _b("tribute.miss_streak_mult")), 0.01, "druga Danina, druga z rzedu")
 	assert_eq(int(m[1]["streak"]), 2)
+
+
+func test_miss_grows_after_paid() -> void:
+	_to_demand()
+	Run.blood = 100000
+	assert_true(bool(GameAPI.decide({"id": "pay_tribute", "params": {"currency": "blood"}})["ok"]))
+	_to_demand()
+	Hourglass.add_sand(_t(300.0), &"debug")
+	GameAPI.advance(tr_sys.left_ticks)
+	var m: Array = rec.call(&"of", "tribute_missed")
+	assert_almost_eq(float(m[0]["sand_lost"]), _b("tribute.miss_base_s") + _b("tribute.miss_step_s"), 0.01,
+		"druga Danina w zyciu, pierwsza bez zaplaty – bez mnoznika serii")
+	tr_sys.demanded = 1000
+	assert_almost_eq(tr_sys.miss_penalty_s(2), _b("tribute.miss_max_s"), 0.01, "limit")
 
 
 func test_pause_stops_tribute_clock() -> void:

@@ -1,0 +1,69 @@
+# D249 · weryfikacja skali 0,2× (nadpisania backroom.sacrifice.<część>.sand_s w pamięci); jedna zmiana naraz: skala sand_s.
+nazwa: d247-weryfikacja-c0
+hipoteza: 'Skala 0,2× (C0: palec 5, ucho 10, oko 10, dłoń 20, noga 25 = 150 s razem; Głowa 120 s) sprowadza skok życia i Blizn przy sprzedaży na końcu życia do ≤ 1,8× na koncie nowym i średnim'
+kryterium: life_length_s(C0)/life_length_s(nie) ≤ 1,8 i scars_per_life ≤ 1,8× u krwawego, dusznego i pol-na-pol, konto nowe i średnie
+typ: ab
+warianty:
+- _etykieta: nie
+- _etykieta: C0-wszystkie-koniec
+  bot.economy_patch:
+    sacrifice:
+    - leg
+    - hand
+    - eye
+    - ear
+    - finger
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 10
+  backroom.sacrifice.eye.sand_s: 10
+  backroom.sacrifice.hand.sand_s: 20
+  backroom.sacrifice.leg.sand_s: 25
+  backroom.sacrifice.head.sand_s: 120
+- _etykieta: C0-glowa-60
+  bot.economy_patch:
+    sacrifice:
+    - head
+    sacrifice_head: true
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 5
+  backroom.sacrifice.ear.sand_s: 10
+  backroom.sacrifice.eye.sand_s: 10
+  backroom.sacrifice.hand.sand_s: 20
+  backroom.sacrifice.leg.sand_s: 25
+  backroom.sacrifice.head.sand_s: 120
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - nowe
+  - konto-srednie
+krag: 1
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki:
+- life_length_s
+- scars_per_life
+- years_at_death
+- sacrifice_sand_s
+- sacrifices_used
+- head_given_at_s
+- tribute_missed_n
+- actions_rejected
+wiersze:
+- life_length_s
+- scars_per_life
+- years_at_death
+cele:
+- life_length_s

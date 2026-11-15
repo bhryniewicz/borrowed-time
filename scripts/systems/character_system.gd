@@ -10,7 +10,7 @@ extends RefCounted
 const SOURCE_PREFIX := "character:"
 const WHY_LOCKED: StringName = &"locked"
 const WHY_UNKNOWN: StringName = &"unknown_character"
-## D240 fala 2: kwestia samouczka planszy odblokowania (data/tutorial.json, target character_unlock).
+## D250 fala 2: kwestia samouczka planszy odblokowania (data/tutorial.json, target character_unlock).
 const TUTORIAL_UNLOCK: StringName = &"FIRST_CHARACTER_UNLOCK"
 const MODE_ANY := "any"
 ## Klucze Meta.character_goals: zrekrutowani Ocaleni lacznie (Pokutnik) i zycia per postac (plakietka NEW, metryki).
@@ -179,7 +179,7 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)
-	if not unlocks.is_empty():  # D240 fala 2: okno samouczka na planszy odblokowania (raz na gre)
+	if not unlocks.is_empty():  # D250 fala 2: okno samouczka na planszy odblokowania (raz na gre)
 		TutorialSystem.trigger_meta(TUTORIAL_UNLOCK)
 	return unlocks
 

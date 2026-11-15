@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja 078f9f2 15.11 (progi pod 600 s – Q-288), style+drzewko P-095, Danina P-093/094/Q-290, pułapki
+- [Stan silnika](stan-po-pivocie.md) — regresja 078f9f2 15.11 (progi pod 600 s – Q-288), style+drzewko P-097, Danina P-093/094/Q-302, pułapki

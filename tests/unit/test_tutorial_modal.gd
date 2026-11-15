@@ -1,5 +1,5 @@
 extends GutTest
-# D240 (mechaniki/14 §11): okno samouczka – pauza tutorial_modal, kroki (tutorial_step), tutorial_next, zamkniecie
+# D250 (mechaniki/14 §11): okno samouczka – pauza tutorial_modal, kroki (tutorial_step), tutorial_next, zamkniecie
 # (tutorial_closed + flaga), kolejka okien po kolei bez przepadania, blokada innych akcji (why tutorial_modal),
 # akcja, ktora wyzwolila okno, konczy sie normalnie, okna miedzy zyciami (trigger_meta), TUTORIAL OFF, zapis zycia
 # (okno sie nie zapisuje), niemodalne wpisy jak dawniej, bot zamyka okno.
@@ -275,7 +275,7 @@ func test_modal_entries_schema() -> void:
 		assert_false(TutorialSystem.entry_of(StringName("FIRST_CARD_" + k)).is_empty(), k)
 
 
-## Fala 2 (D240): prawdziwe INTRO – kilkanascie krokow, kazdy z tekstem PL (ta sama tresc w en i pl) i celem
+## Fala 2 (D250): prawdziwe INTRO – kilkanascie krokow, kazdy z tekstem PL (ta sama tresc w en i pl) i celem
 ## z rejestru; zamyka sie po `count` razy tutorial_next.
 func test_intro_real_steps() -> void:
 	TutorialSystem.entry_of(&"INTRO")["steps"] = _intro_steps

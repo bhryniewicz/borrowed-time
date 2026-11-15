@@ -1,0 +1,23 @@
+# D249 (autor 15.11.2026) · Lombard po 1 sztuce: finger +15, ear +22, eye +30, hand +45, leg +60 (razem 172 s), head +300 (razem 472 s).
+# Sprzedaż „w kryzysie” (piasek < 60 s, jedna sztuka na kryzys). Pytanie autora: o ile to wydłuża życie? Cel D7: mnożnik życia / Blizn ≤ 1,8×.
+nazwa: d249-lombard6
+hipoteza: "5 jednorazowych części (172 s) + Głowa 300 s nie przekraczają 1,8× życia ani Blizn bota „nie” na koncie nowym i średnim"
+kryterium: "life_length_s(wariant)/life_length_s(nie) ≤ 1,8 i scars_per_life ≤ 1,8× u krwawego, dusznego i pol-na-pol"
+typ: ab
+warianty:
+  - {_etykieta: nie}
+  - {_etykieta: 5-bez-glowy, bot.economy_patch: {sacrifice: [leg, hand, eye, ear, finger], sacrifice_below_sand_s: 60}}
+  - {_etykieta: glowa-pierwszy-kryzys, bot.economy_patch: {sacrifice: [head], sacrifice_head: true, sacrifice_below_sand_s: 60}}
+  - {_etykieta: 4-plus-glowa-5-kryzys, bot.economy_patch: {sacrifice: [leg, hand, eye, ear, head], sacrifice_head: true, sacrifice_below_sand_s: 60}}
+  - {_etykieta: 5-plus-glowa-ostatnia, bot.economy_patch: {sacrifice: [leg, hand, eye, ear, finger, head], sacrifice_head: true, sacrifice_below_sand_s: 60}}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [nowe, konto-srednie] }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, scars_per_life, years_at_death, sacrifices_used, sacrifice_sand_s, head_given, head_given_at_s, head_only_rate, body_gone_rate, tribute_missed_n, actions_rejected]
+wiersze: [life_length_s, scars_per_life, years_at_death, sacrifice_sand_s, head_given_at_s]
+cele: [life_length_s]

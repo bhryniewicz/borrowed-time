@@ -40,3 +40,9 @@ Zatrzask nowej ikony w rzędzie `shackle_lock_<klucz>` 3 kl.; świeca `years_tic
 
 ## Brakujące API i grafika
 API – brak (Q-170 zamknięte). DO NARYSOWANIA: docelowe ikony Kajdan (dziś placeholdery z symboli), ilustracje kart Kajdan 108×72 (dziś ikona ×6), kajdany na postaci (portret/wybór postaci – M11), animacje (Q-171).
+
+## Feedback 14.11 – 6 etapów Niepokoju (D244, D245, Q-292)
+- Etykiety ze stanu (`run.years_state.label_key`, `stages[].label_key`): CALM, WATCHFUL, UNEASY, TENSE, ANGRY, WRATHFUL, FURIOUS (`UI_UNREST_*`). `ShackleBits.unrest_name/unrest_icon(stage, key)` – oko `icon_unrest_<n>`, n = indeks etykiety (0–6), nie numer etapu.
+- YearsBar: kreski progów z `stage_pcts` (Krąg I: 6 kresek 20/40/55/70/80/90%), podpowiedź paska z nazwą etapu przy każdym progu; WRATHFUL/FURIOUS – etykieta `bone`.
+- Ikony: `icon_unrest_3` (tense) i `icon_unrest_4` (angry) to dawne oczy wrathful/furious (placeholder), `icon_unrest_5/6` – kopie tych oczu (placeholder). Animacje `unrest_to_3..6` do przerobienia (Animator).
+- Koniec gry: 6 kafli progów następnego Kręgu (odstęp 16 px).

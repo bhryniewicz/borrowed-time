@@ -1,6 +1,6 @@
 # 14 · Samouczki – głos demona
 
-**Stan na:** 14.11.2026 · **Kamień:** M1 (stub), M12 (pełny – zaimplementowane: logika M12, §10.2), samouczek modalny D240 (fala 1 – silnik, §11) · status: zaimplementowana · **Kanon:** `../DECYZJE.md` D240 (14.11.2026 – zastępuje T2 w części „nie blokuje gry”), T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
+**Stan na:** 14.11.2026 · **Kamień:** M1 (stub), M12 (pełny – zaimplementowane: logika M12, §10.2), samouczek modalny D250 (fala 1 – silnik, §11) · status: zaimplementowana · **Kanon:** `../DECYZJE.md` D250 (14.11.2026 – zastępuje T2 w części „nie blokuje gry”), T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
 **Źródła:** Piwnica v4 §5; Koncept v2 §2, §10; Plan implementacji M9 („samouczek w głosie demona”); Postacie §1; Perki §2; Analityk dec. 12; pozostałe pliki `mechaniki/` (sekcje „Samouczek” – ten plik je zbiera i porządkuje).
 **Teksty EN = na ekranie (`locale/strings.csv`, klucze `TUT_*` – konwencja M0 §5; dawne `tut.*`), PL = tłumaczenie. Wszystkie kwestie robocze, do redakcji; imię i głos demona robocze zostają – D11 („THE DEMON”).**
 
@@ -105,7 +105,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 45 | `last_chance` | `alarm_entered` z `years ≥ 12` (pierwszy) | *Twelve years for one more minute. Fair? Nothing here is.* / Dwanaście lat za jedną minutę. Uczciwie? Tu nic nie jest. | `LAST CHANCE` | 3+ |
 | 46 | `key` | `key_gained` (pierwszy) | *A key. It opens a door back there – or makes room for one more machine. Your choice.* / Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór. (D1) | `KEYS 1`, kłódki | 3+ |
 | 46a | `workshop` | `room_unlocked(workshop)` | *The workshop. Every machine you build and every schematic you buy from now on costs less sand.* / Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku. (D14b, P-036) | plakietka `−15% SAND` | 3+ |
-| 47 | `chapel` | `room_unlocked(chapel)` | *The chapel. Give a piece of yourself for time. The piece doesn't grow back.* / Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie. | ołtarz | 3+ |
+| 47 | `pawnshop` | `screen_opened(pawnshop)` (D249) | *The pawnshop. Sell a piece of yourself for time. It doesn't grow back.* / Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie. | ołtarz | 3+ |
 | 48 | `tray_full` | `tray_overflow` (pierwszy) | *Tray's full. The oldest went into the fire. Tidy up or I will.* / Taca pełna. Najstarsze poszło w ogień. Sprzątaj albo ja to zrobię. | `TRAY 4/4` | 3+ |
 | 49 | `special_trophy` | `trophy_dropped` specjalne (pierwsze) | *Now that's a keepsake. Burn it and see what the man was worth.* / To dopiero pamiątka. Spal i zobacz, ile był wart. | `+1 TROPHY !` | 3+ |
 | 50 | `series` | `machine_built` z tagiem Seria (pierwsza) | *This one feeds on crowds. Fill it, or press START and waste the room.* / Ta karmi się tłumem. Napełnij ją albo wciśnij START i zmarnuj miejsce. | `START` | 3+ |
@@ -242,8 +242,8 @@ Ten plik jest samouczkiem. Zasada nadrzędna: **każda nowa mechanika dopisana d
 | Temat | DECYZJE.md |
 | --- | --- |
 | Głos demona, raz na całą grę | T1 |
-| Nie blokuje, pierwsze życie ~3 min, pętla | T2 (część „nie blokuje” zastąpiona przez D240) |
-| Samouczek modalny: okno, pauza, czerwona ramka, DALEJ, kroki | D240 (decyzja autora 14.11.2026; Kustosz zapisuje – do tego czasu ROBOCZE) |
+| Nie blokuje, pierwsze życie ~3 min, pętla | T2 (część „nie blokuje” zastąpiona przez D250) |
+| Samouczek modalny: okno, pauza, czerwona ramka, DALEJ, kroki | D250 (decyzja autora 14.11.2026; Kustosz zapisuje – do tego czasu ROBOCZE) |
 | Demon na dolnym pasku, pierwszeństwo oferty | W2 |
 | Ekrany do przeróbki na HD | W4 |
 | Pierwszy start bez wyboru postaci | H1 |
@@ -269,7 +269,7 @@ Reguły dla kodu:
 
 | Flaga (`Meta.tutorial_flags`) | Kwestia (klucz `TUT_*`) | Wyzwalacz (zdarzenie `EventBus`) | Kamień |
 | --- | --- | --- | --- |
-| ~~`FIRST_SAND`~~ (D240: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
+| ~~`FIRST_SAND`~~ (D250: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` – „Hear that? That's the last of you.” | `alarm_started` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` – „The sand ran out. It always does.” | `life_ended` z `reason = sand_out` | M1 |
 | `FIRST_WAVE` | `TUT_FIRST_WAVE` – „Fresh ones. Click a machine, then click who goes in.” (D208) | `victim_arrived` + 2 s (ROBOCZE – po `FIRST_SAND`) | M2 |
@@ -284,7 +284,7 @@ Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`Li
 
 ### 10.2 M12 – kolejka z priorytetem, podświetlenie, TUTORIAL OFF / RESET (reguły dla kodu)
 
-Stan M12: `TutorialSystem` pełny (`scripts/systems/tutorial_system.gd`), dane `data/tutorial.json` (73 wpisów – po D240 fala 2: 90 wpisów, 158 kroków, §11.5; kamień chciał ~72 – nowe `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte zgodnie z kamieniem §10, bo demon nie mówi w menu). Wpis: `{flag, key, event, delay_s, match?, target?, args?, priority, screen, hint_target, skippable, once_per}`.
+Stan M12: `TutorialSystem` pełny (`scripts/systems/tutorial_system.gd`), dane `data/tutorial.json` (73 wpisów – po D250 fala 2: 90 wpisów, 158 kroków, §11.5; kamień chciał ~72 – nowe `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte zgodnie z kamieniem §10, bo demon nie mówi w menu). Wpis: `{flag, key, event, delay_s, match?, target?, args?, priority, screen, hint_target, skippable, once_per}`.
 
 1. **Zgłoszenie:** zdarzenie `event` z pasującym `match`, flaga niewidziana, `Settings.tutorial_skip == false`, kwestii nie ma jeszcze w kolejce. `delay_s = 0` i (priorytet ≥ `tutorial.immediate_priority` 20 **albo** można pokazać teraz) → `trigger()` od razu. Inaczej wpis `{flag, at_tick = tick + delay, priority, seq}` w `pending` → `tutorial_queued {flag, priority, delay_s, queued}`.
 2. **Można pokazać teraz:** demon nie mówi i nie ma kolejki (`DemonSystem.current` i `queue` puste – oferta ma pierwszeństwo, W2; max 1 dymek), menu pauzy zamknięte (`Hourglass.is_paused_by(&"menu") == false`), ekran zgodny z `screen`: `any` – zawsze; `cellar` – Piwnica bez ekranu i nakładki; `<id>` – ten ekran decyzji (`Run.screen()` albo nakładka Lat). Wpisy `screen_opened {id}` mają `screen = id` (kwestia na tym ekranie).
@@ -301,7 +301,7 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 
 | Flaga | Klucz | Wyzwalacz | Priorytet | Ekran | `hint_target` | Kamień |
 | --- | --- | --- | --- | --- | --- | --- |
-| ~~`FIRST_SAND`~~ (D240: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
+| ~~`FIRST_SAND`~~ (D250: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` | alarm_started | 20 | `any` | `hourglass` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` | life_ended {"reason": "sand_out"} | 20 | `any` | `` | M1 |
 | `FIRST_WAVE` | `TUT_FIRST_WAVE` | victim_arrived +2 s | 10 | `any` | `machine` (Q-283, D208: klik Maszyny → klik ofiary; było `chute`) | M2 |
@@ -320,7 +320,7 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_CRYSTAL` | `TUT_FIRST_CRYSTAL` | crystal_gained +1 s | 10 | `any` | `tab_crystals` | M4 |
 | `FIRST_KEY` | `TUT_FIRST_KEY` | key_gained | 10 | `any` | `keys` | M4 |
 | `FIRST_WORKSHOP` | `TUT_FIRST_WORKSHOP` | room_opened {"room": "workshop"} | 10 | `any` | `room_workshop` | M4 |
-| `FIRST_CHAPEL` | `TUT_FIRST_CHAPEL` | screen_opened {"id": "chapel"} | 15 | `chapel` | `chapel_altar` | M4 |
+| `FIRST_PAWNSHOP` | `TUT_FIRST_PAWNSHOP` | screen_opened {"id": "pawnshop"} | 15 | `pawnshop` | `pawnshop_block` | M4 / D249 |
 | `FIRST_SACRIFICE` | `TUT_FIRST_SACRIFICE` | body_part_sacrificed | 10 | `any` | `` | M4 |
 | `FIRST_RESTOCK` | `TUT_FIRST_RESTOCK` | counter_restocked | 10 | `any` | `counter_item` | M4 |
 | `FIRST_DRAFTING` | `TUT_FIRST_DRAFTING` | screen_opened {"id": "drafting"} | 15 | `drafting` | `schematic_row` | M5 |
@@ -380,9 +380,9 @@ Rozjazd z §2.3 i §5 (stary szkic: `TutorialStepDef` `.tres`, klucze `tut.*`, `
 
 ---
 
-## 11. D240 – samouczek modalny (fala 1: silnik i schemat danych)
+## 11. D250 – samouczek modalny (fala 1: silnik i schemat danych)
 
-Decyzja autora 14.11.2026 (zapis w `DECYZJE.md` jako D240 – Kustosz): przy pierwszym razie (start gry, wejście do pomieszczenia, pierwsze zdobycie rzeczy) ekran ciemnieje, jeden obiekt ma czerwoną ramkę, demon tłumaczy w dymku, gracz **musi** kliknąć DALEJ. Jedna sytuacja = kilka kroków, każdy może podświetlać inny obiekt. Zastępuje T2 w części „nie blokuje gry”; krótkie reakcje zostają niemodalne (dymek na dolnym pasku). Decyzja gracza: brak – mechanika tła (gracz tylko czyta i klika DALEJ; TUTORIAL OFF wyłącza wszystko).
+Decyzja autora 14.11.2026 (zapis w `DECYZJE.md` jako D250 – Kustosz): przy pierwszym razie (start gry, wejście do pomieszczenia, pierwsze zdobycie rzeczy) ekran ciemnieje, jeden obiekt ma czerwoną ramkę, demon tłumaczy w dymku, gracz **musi** kliknąć DALEJ. Jedna sytuacja = kilka kroków, każdy może podświetlać inny obiekt. Zastępuje T2 w części „nie blokuje gry”; krótkie reakcje zostają niemodalne (dymek na dolnym pasku). Decyzja gracza: brak – mechanika tła (gracz tylko czyta i klika DALEJ; TUTORIAL OFF wyłącza wszystko).
 
 ### 11.1 Dane (`data/tutorial.json`)
 
@@ -408,7 +408,7 @@ Niemodalne (`modal: false`): `FIRST_ALARM`, `FIRST_DEATH`, `FIRST_PLAY_CARD`, `F
 7. **TUTORIAL OFF:** nic nie wychodzi; `skip_tutorial` przy oknie → `tutorial_closed {reason: skipped}` bez flagi, pauza zdjęta, `waiting` czyszczone. `reset_tutorial` bez zmian.
 8. **Przepadnięcie bez flagi** (`tutorial_dropped {reason}`): okno w życiu przy `life_ended` (`life_ended`), nowy `TutorialSystem` (nowe życie / wczytanie – `life_started`; okna `waiting` czyszczone), `dispose()` (MAIN MENU – `disposed`). Kwestia wraca przy następnym zdarzeniu.
 9. **Zapis życia:** okno się nie zapisuje – `Save.run_to_dict()` usuwa pauzę `tutorial_modal`, `run_save_block()` jej nie liczy (MAIN MENU z Esc działa przy oknie). Pole `TutorialSystem.modal_flag` (zapisywane) → `after_load()` zdejmuje wiszącą pauzę i wkłada kwestię na początek `pending` – po wczytaniu okno wraca w pierwszym ticku.
-10. **Symulacja i testy:** `TutorialSystem.modal_enabled` (statyczne; gra – `true`): `tests/run.gd` ustawia `false` (wpisy modalne działają jak dymki – stare testy bez zmian; `test_tutorial_modal.gd` włącza okna). Runner: `--tutorial=skip` (domyślnie – `mark_all_seen()`), `modal` (bot zamyka okna – `BotBase.tutorial_step()`, `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`), `legacy` (dymki jak przed D240).
+10. **Symulacja i testy:** `TutorialSystem.modal_enabled` (statyczne; gra – `true`): `tests/run.gd` ustawia `false` (wpisy modalne działają jak dymki – stare testy bez zmian; `test_tutorial_modal.gd` włącza okna). Runner: `--tutorial=skip` (domyślnie – `mark_all_seen()`), `modal` (bot zamyka okna – `BotBase.tutorial_step()`, `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`), `legacy` (dymki jak przed D250).
 
 ### 11.3 Nowe wpisy (fala 1 – teksty i kroki dopisuje fala 2; klucze `TUT_<FLAG>_1` z tekstem „…”)
 
@@ -440,7 +440,7 @@ Teksty kroków **tylko po polsku** (decyzja autora: „całe samouczki napisz w 
 
 Reguły treści:
 1. Każdy krok 1–2 zdania (≤ 170 znaków), głos demona (szyderczy), ale uczy: co to jest, po co, co kliknąć. Etykiety przycisków po angielsku w cudzysłowie („BUILD”, „PULL!”, „HAND”, „PLAY”, „BUY”, „SIGN”…), bo tak są na ekranie.
-2. Klucze kroków: klucz wpisu = krok 1, kolejne `<klucz>_2`, `_3`… (stare klucze zostają – testy i `result.tutorial_key` bez zmian); wpisy D240: `TUT_<FLAG>_<n>`. Nieużywany `TUT_FIRST_SAND` usunięty.
+2. Klucze kroków: klucz wpisu = krok 1, kolejne `<klucz>_2`, `_3`… (stare klucze zostają – testy i `result.tutorial_key` bez zmian); wpisy D250: `TUT_<FLAG>_<n>`. Nieużywany `TUT_FIRST_SAND` usunięty.
 3. Liczby tylko przez `{x}` + `args` (ścieżka `balance.json` albo `stat:<id>` – wartość po perkach/postaci w chwili otwarcia okna). Bez cyfr w tekście (zasady „50/50”, „×2” itp. – słownie albo z `args`). Gdzie liczby nie ma w danych (szansa Próby z `MachineDef`, progi Kajdan z `circles.json`) – tekst bez liczby, bo ta jest na ekranie.
 4. Cel kroku (`hint_target`) tylko z `docs/grafika/hint_targets.md`; `""` = okno na środku (Scena Demona, plansza odblokowania, `FIRST_PERK`). Cel niewidoczny na bieżącym ekranie → okno bez ramki (np. `trophy_tray` w Piwnicy).
 5. Zgodność z kanonem: sterowanie D208 (klik Maszyny → klik ofiary, przeciąganie, podwójny klik = szczegóły), fale bez kumulacji D204, pierścienie/Tłum/Sito na Ladzie D207/D220, Klucz D1, Lata bez upływu czasu D227 (źródła: Danina, Naznaczeni, Krwawa Godzina, karty, Kaplica), Danina D225, piasek leci na Zapleczu. Teksty nie mówią, że ekrany decyzji pauzują (D237 na `main` – czas leci zawsze).

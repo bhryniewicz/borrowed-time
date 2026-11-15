@@ -194,78 +194,78 @@ Pliki są **generowane** (`python3 tools/data/gen_upgrade_nodes.py` z tabeli §4
 
 Kolumny wg docstringu `tools/data/gen_upgrade_nodes.py`. `cost` puste = wzór z `balance.json → upgrade_tree` (10/15/25/40/65/105/170, NOTABLE 120, KEYSTONE 300 – D3, ROBOCZE; ceny w §2.6). Hub (`THE DRIVE`) dodaje generator. Wszystkie wartości ROBOCZE.
 
-| id | branch | lane | ring | kind | rank | code | stat | value | unit | cost | icon | extra | status | name_en | name_pl | note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drive_hs_0 | drive | 0 | 0 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS I | MIECH I | ROBOCZE |
-| drive_hs_1 | drive | 0 | 1 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | BELLOWS II | MIECH II | ROBOCZE |
-| drive_hs_2 | drive | 0 | 2 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS III | MIECH III | ROBOCZE |
-| drive_hs_3 | drive | 0 | 3 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  | ready | BELLOWS IV | MIECH IV | ROBOCZE |
-| drive_hs_4 | drive | 0 | 4 | normal | 3 | hs | `helper_machine_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS V | MIECH V | ROBOCZE |
-| drive_hs_5 | drive | 0 | 5 | normal | 3 | hs | `helper_machine_speed_mult` | 5 | % |  | bellows |  | ready | BELLOWS VI | MIECH VI | ROBOCZE |
-| drive_hs_6 | drive | 0 | 6 | normal | 4 | hs | `helper_machine_speed_mult` | 6 | % |  | bellows |  | ready | BELLOWS VII | MIECH VII | ROBOCZE |
-| drive_sp_0 | drive | 1 | 0 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  | ready | OIL CAN I | OLIWIARKA I | ROBOCZE |
-| drive_sp_1 | drive | 1 | 1 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  | ready | OIL CAN II | OLIWIARKA II | ROBOCZE |
-| drive_sp_2 | drive | 1 | 2 | normal | 2 | sp | `machine_cycle_mult` | -3 | % |  | oilcan |  | ready | OIL CAN III | OLIWIARKA III | ROBOCZE |
-| drive_notable | drive | 1 | 3 | notable | 4 | sp | `machine_cycle_mult` | -8 | % |  | flywheel |  | ready | FLYWHEEL | KOŁO ZAMACHOWE | ROBOCZE |
-| drive_sp_4 | drive | 1 | 4 | normal | 3 | sp | `machine_cycle_mult` | -4 | % |  | oilcan |  | ready | OIL CAN IV | OLIWIARKA IV | ROBOCZE |
-| drive_sp_5 | drive | 1 | 5 | normal | 3 | sp | `machine_cycle_mult` | -4 | % |  | oilcan |  | ready | OIL CAN V | OLIWIARKA V | ROBOCZE |
-| drive_sp_6 | drive | 1 | 6 | normal | 4 | sp | `machine_cycle_mult` | -5 | % |  | oilcan |  | ready | OIL CAN VI | OLIWIARKA VI | ROBOCZE |
-| drive_dc_0 | drive | 2 | 0 | normal | 1 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  | ready | CRANK I | KORBA I | ROBOCZE |
-| drive_dc_1 | drive | 2 | 1 | normal | 1 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  | ready | CRANK II | KORBA II | ROBOCZE |
-| drive_dc_2 | drive | 2 | 2 | normal | 2 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  | ready | CRANK III | KORBA III | ROBOCZE |
-| drive_dc_3 | drive | 2 | 3 | normal | 2 | dc | `double_cycle_chance_pct` | 2 | pts |  | crank |  | ready | CRANK IV | KORBA IV | ROBOCZE |
-| drive_dc_4 | drive | 2 | 4 | normal | 3 | dc | `double_cycle_chance_pct` | 2 | pts |  | crank |  | ready | CRANK V | KORBA V | ROBOCZE |
-| drive_dc_5 | drive | 2 | 5 | normal | 3 | dc | `double_cycle_chance_pct` | 2 | pts |  | crank |  | ready | CRANK VI | KORBA VI | ROBOCZE |
-| drive_dc_6 | drive | 2 | 6 | normal | 4 | dc | `double_cycle_chance_pct` | 3 | pts |  | crank |  | ready | CRANK VII | KORBA VII | ROBOCZE |
-| drive_keystone | drive | -1 | 7 | keystone | 5 | sp | `machine_cycle_mult` | -15 | % |  | iron_heart |  | ready | IRON HEART | ŻELAZNE SERCE | ROBOCZE |
-| spring_bc_0 | spring | 0 | 0 | normal | 1 | bc | `build_cost_sand_add_s` | -2 | s |  | lever |  | ready | LEVER I | DŹWIGNIA I | ROBOCZE |
-| spring_bc_1 | spring | 0 | 1 | normal | 1 | bc | `build_cost_sand_add_s` | -2 | s |  | lever |  | ready | LEVER II | DŹWIGNIA II | ROBOCZE |
-| spring_bc_2 | spring | 0 | 2 | normal | 2 | bc | `build_cost_sand_add_s` | -3 | s |  | lever |  | ready | LEVER III | DŹWIGNIA III | ROBOCZE |
-| spring_bc_3 | spring | 0 | 3 | normal | 2 | bc | `build_cost_sand_add_s` | -3 | s |  | lever |  | ready | LEVER IV | DŹWIGNIA IV | ROBOCZE |
-| spring_bc_4 | spring | 0 | 4 | normal | 3 | bc | `build_cost_sand_add_s` | -4 | s |  | lever |  | ready | LEVER V | DŹWIGNIA V | ROBOCZE |
-| spring_bc_5 | spring | 0 | 5 | normal | 3 | bc | `build_cost_sand_add_s` | -4 | s |  | lever |  | ready | LEVER VI | DŹWIGNIA VI | ROBOCZE |
-| spring_bc_6 | spring | 0 | 6 | normal | 4 | bc | `build_cost_sand_add_s` | -5 | s |  | lever |  | ready | LEVER VII | DŹWIGNIA VII | P-068 A (D83): powrót do BUILD −5 s (dawny RACHUNEK RZEŹNIKA – limit zabójstw przeniesiony do hook_rc_3 jako extra) · ROBOCZE |
-| spring_bl_0 | spring | 1 | 0 | normal | 1 | bl | `blood_mult` | 2 | % |  | keenedge |  | ready | KEEN EDGE I | OSTRZE I | ROBOCZE |
-| spring_bl_1 | spring | 1 | 1 | normal | 1 | bl | `blood_mult` | 3 | % |  | keenedge |  | ready | KEEN EDGE II | OSTRZE II | ROBOCZE |
-| spring_bl_2 | spring | 1 | 2 | normal | 2 | bl | `blood_mult` | 3 | % |  | keenedge |  | ready | KEEN EDGE III | OSTRZE III | ROBOCZE |
-| spring_notable | spring | 1 | 3 | notable | 4 | bl | `blood_mult` | 10 | % |  | coil |  | ready | COIL | SPRĘŻYNA | ROBOCZE |
-| spring_bl_4 | spring | 1 | 4 | normal | 3 | bl | `blood_mult` | 4 | % |  | keenedge |  | ready | KEEN EDGE IV | OSTRZE IV | ROBOCZE |
-| spring_bl_5 | spring | 1 | 5 | normal | 3 | bl | `blood_mult` | 5 | % |  | keenedge |  | ready | KEEN EDGE V | OSTRZE V | ROBOCZE |
-| spring_bl_6 | spring | 1 | 6 | normal | 4 | bl | `blood_mult` | 6 | % |  | keenedge |  | ready | KEEN EDGE VI | OSTRZE VI | ROBOCZE |
-| spring_tt_0 | spring | 2 | 0 | normal | 1 | tt | `machine_cycle_mult_trial` | -2 | % |  | weight |  | ready | WEIGHT I | ODWAŻNIK I | ROBOCZE |
-| spring_tt_1 | spring | 2 | 1 | normal | 1 | tt | `machine_cycle_mult_trial` | -2 | % |  | weight |  | ready | WEIGHT II | ODWAŻNIK II | ROBOCZE |
-| spring_tt_2 | spring | 2 | 2 | normal | 2 | tt | `machine_cycle_mult_trial` | -3 | % |  | weight |  | ready | WEIGHT III | ODWAŻNIK III | ROBOCZE |
-| spring_tt_3 | spring | 2 | 3 | normal | 2 | tt | `machine_cycle_mult_trial` | -3 | % |  | weight |  | ready | WEIGHT IV | ODWAŻNIK IV | ROBOCZE |
-| spring_tt_4 | spring | 2 | 4 | normal | 3 | tt | `machine_cycle_mult_trial` | -4 | % |  | weight |  | ready | WEIGHT V | ODWAŻNIK V | ROBOCZE |
-| spring_tt_5 | spring | 2 | 5 | normal | 3 | tt | `machine_cycle_mult_trial` | -4 | % |  | weight |  | ready | WEIGHT VI | ODWAŻNIK VI | ROBOCZE |
-| spring_tt_6 | spring | 2 | 6 | normal | 4 | tt | `machine_cycle_mult_trial` | -5 | % |  | weight |  | ready | WEIGHT VII | ODWAŻNIK VII | ROBOCZE |
-| spring_keystone | spring | -1 | 7 | keystone | 5 | bl | `blood_mult` | 20 | % |  | iron_jaws |  | ready | IRON JAWS | ŻELAZNE SZCZĘKI | ROBOCZE |
-| hook_rg_0 | hook | 0 | 0 | normal | 1 | rr | `rare_pct_add` | 2 | pts |  | chain |  | ready | GOLD CHAIN I | ZŁOTY ŁAŃCUCH I | D220 (Z08): zamiast +1 pierścienia (Maszyny nie dodają pierścieni) – +2 pkt rzadkich (5% → 7%) · id bez zmiany · ROBOCZE |
-| hook_rg_1 | hook | 0 | 1 | normal | 2 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  | ready | SMALL BELLOWS | MAŁY MIECH | węzeł „0” toru RINGS = HELPER SPEED (ROBOCZE, perki/02 §5.1; D224: Maszyna z pomocnikiem +3% tempa) |
-| hook_rg_2 | hook | 0 | 2 | normal | 3 | rr | `rare_pct_add` | 3 | pts |  | chain |  | ready | GOLD CHAIN II | ZŁOTY ŁAŃCUCH II | D220 (Z08): zamiast +1 pierścienia – +3 pkt rzadkich · id bez zmiany · ROBOCZE |
-| hook_rc_3 | hook | 0 | 3 | normal | 4 | rc | `ransom_cap` | 25 | % |  | ransom | kill_bonus_cap_s_per_min 15 s | ready | RANSOM CHAIN | ŁAŃCUCH OKUPU | D145 + P-068 A + P-069 A (D83): limit Okupu 15% → 40%, extra limit piasku za zabójstwa 15 → 30 s/min; zastępuje węzeł „0” RINGS (HELPER SPEED +4%) · ROBOCZE |
-| hook_wv_0 | hook | 1 | 0 | normal | 1 | wv | `wave_interval_mult` | -3 | % |  | lurelamp |  | ready | LURE LAMP I | LAMPA-WABIK I | ROBOCZE |
-| hook_wv_1 | hook | 1 | 1 | normal | 2 | wv | `wave_interval_mult` | -4 | % |  | lurelamp |  | ready | LURE LAMP II | LAMPA-WABIK II | ROBOCZE |
-| hook_wv_2 | hook | 1 | 2 | normal | 3 | wv | `wave_interval_mult` | -5 | % |  | lurelamp |  | ready | LURE LAMP III | LAMPA-WABIK III | ROBOCZE |
-| hook_wv_3 | hook | 1 | 3 | normal | 4 | wv | `wave_interval_mult` | -6 | % |  | lurelamp |  | ready | LURE LAMP IV | LAMPA-WABIK IV | ROBOCZE |
-| hook_so_0 | hook | 2 | 0 | normal | 1 | so | `souls_mult` | 2 | % |  | aureola_moneta |  | ready | SOUL COIN I | MONETA DUSZ I | ROBOCZE |
-| hook_so_1 | hook | 2 | 1 | normal | 2 | so | `souls_mult` | 3 | % |  | aureola_moneta |  | ready | SOUL COIN II | MONETA DUSZ II | ROBOCZE |
-| hook_so_2 | hook | 2 | 2 | normal | 3 | so | `souls_mult` | 4 | % |  | aureola_moneta |  | ready | SOUL COIN III | MONETA DUSZ III | ROBOCZE |
-| hook_so_3 | hook | 2 | 3 | normal | 4 | so | `souls_mult` | 5 | % |  | aureola_moneta |  | ready | SOUL COIN IV | MONETA DUSZ IV | ROBOCZE |
-| hook_keystone | hook | -1 | 4 | keystone | 5 | dragnet | `wave_size_every_nth` | 5 | nth |  | dragnet |  | ready | DRAGNET | NIEWÓD | ROBOCZE |
-| floor_tr_0 | floor | 0 | 0 | normal | 1 | tr | `trophy_chance_add` | 2 | pts |  | meathook |  | ready | MEAT HOOK I | HAK RZEŹNICKI I | ROBOCZE |
-| floor_tr_1 | floor | 0 | 1 | normal | 2 | tr | `trophy_chance_add` | 2 | pts |  | meathook |  | ready | MEAT HOOK II | HAK RZEŹNICKI II | ROBOCZE |
-| floor_tr_2 | floor | 0 | 2 | normal | 3 | tr | `trophy_chance_add` | 3 | pts |  | meathook |  | ready | MEAT HOOK III | HAK RZEŹNICKI III | ROBOCZE |
-| floor_tr_3 | floor | 0 | 3 | normal | 4 | tr | `trophy_chance_add` | 3 | pts |  | meathook |  | ready | MEAT HOOK IV | HAK RZEŹNICKI IV | ROBOCZE |
-| floor_sv_0 | floor | 1 | 0 | normal | 1 | sv | `survivor_chance_add` | 2 | pts |  | aureola |  | ready | HALO I | AUREOLA I | ROBOCZE |
-| floor_sv_1 | floor | 1 | 1 | normal | 2 | sv | `survivor_chance_add` | 2 | pts |  | aureola |  | ready | HALO II | AUREOLA II | ROBOCZE |
-| floor_sv_2 | floor | 1 | 2 | normal | 3 | sv | `survivor_chance_add` | 3 | pts |  | aureola |  | ready | HALO III | AUREOLA III | ROBOCZE |
-| floor_sv_3 | floor | 1 | 3 | normal | 4 | sv | `survivor_chance_add` | 3 | pts |  | aureola |  | ready | HALO IV | AUREOLA IV | ROBOCZE |
-| floor_at_0 | floor | 2 | 0 | normal | 1 | at | `alembic_time_mult` | -5 | % |  | kociol |  | ready | CAULDRON I | KOCIOŁ I | ROBOCZE |
-| floor_at_1 | floor | 2 | 1 | normal | 2 | at | `alembic_time_mult` | -5 | % |  | kociol |  | ready | CAULDRON II | KOCIOŁ II | ROBOCZE |
-| floor_at_2 | floor | 2 | 2 | normal | 3 | at | `alembic_time_mult` | -10 | % |  | kociol |  | ready | CAULDRON III | KOCIOŁ III | ROBOCZE |
-| floor_at_3 | floor | 2 | 3 | normal | 4 | at | `alembic_time_mult` | -10 | % |  | kociol |  | ready | CAULDRON IV | KOCIOŁ IV | ROBOCZE |
-| floor_keystone | floor | -1 | 4 | keystone | 5 | cf | `crystal_find_mult` | 1 | step |  | crucible |  | ready | CRUCIBLE | TYGIEL | ROBOCZE |
+| id | branch | lane | ring | kind | rank | code | stat | value | unit | cost | icon | extra | effects | status | name_en | name_pl | note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drive_hs_0 | drive | 0 | 0 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  |  | ready | BELLOWS I | MIECH I | ROBOCZE |
+| drive_hs_1 | drive | 0 | 1 | normal | 1 | hs | `helper_machine_speed_mult` | 3 | % |  | bellows |  |  | ready | BELLOWS II | MIECH II | ROBOCZE |
+| drive_hs_2 | drive | 0 | 2 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  |  | ready | BELLOWS III | MIECH III | ROBOCZE |
+| drive_hs_3 | drive | 0 | 3 | normal | 2 | hs | `helper_machine_speed_mult` | 4 | % |  | bellows |  |  | ready | BELLOWS IV | MIECH IV | ROBOCZE |
+| drive_hs_4 | drive | 0 | 4 | normal | 3 | hs |  |  |  |  | bellows |  | [{"type": "hire_helper", "class": "executioner"}] | ready | APPRENTICE | UCZEŃ | D240 · Kat od razu, utrzymanie jak z Lady · ROBOCZE |
+| drive_hs_5 | drive | 0 | 5 | normal | 3 | hs |  |  |  |  | bellows |  | [{"type": "hire_helper", "class": "confessor"}] | ready | SMALL BELL | DZWONEK | D240 · Spowiednik od razu · ROBOCZE |
+| drive_hs_6 | drive | 0 | 6 | normal | 4 | hs | `helper_bonus_mult` | 10 | % |  | bellows |  |  | ready | BLOODY APRON | ZAKRWAWIONY FARTUCH | D240/D242: zastępuje STOŁEK (+1 miejsce pomocnika – wypadł) · +10% do premii klasowych pomocników (razem z steady_hand 1,6 = cap 1,7) · ROBOCZE |
+| drive_sp_0 | drive | 1 | 0 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  |  | ready | OIL CAN I | OLIWIARKA I | ROBOCZE |
+| drive_sp_1 | drive | 1 | 1 | normal | 1 | sp | `machine_cycle_mult` | -2 | % |  | oilcan |  |  | ready | OIL CAN II | OLIWIARKA II | ROBOCZE |
+| drive_sp_2 | drive | 1 | 2 | normal | 2 | sp | `machine_cycle_mult` | -3 | % |  | oilcan |  |  | ready | OIL CAN III | OLIWIARKA III | ROBOCZE |
+| drive_notable | drive | 1 | 3 | notable | 4 | sp | `machine_cycle_mult` | -8 | % |  | flywheel |  | [{"type": "counter_item_unlock", "item": "temper"}] | ready | TEMPERING ANVIL | KOWADŁO | D240 · odblokowuje HARTOWANIE w Ladzie + cykl −8% · ROBOCZE |
+| drive_sp_4 | drive | 1 | 4 | normal | 3 | sp | `machine_cycle_mult` | -4 | % |  | oilcan |  |  | ready | OIL CAN IV | OLIWIARKA IV | ROBOCZE |
+| drive_sp_5 | drive | 1 | 5 | normal | 3 | sp | `machine_cycle_mult` | -4 | % |  | oilcan |  |  | ready | OIL CAN V | OLIWIARKA V | ROBOCZE |
+| drive_sp_6 | drive | 1 | 6 | normal | 4 | sp | `machine_cycle_mult` | -5 | % |  | oilcan |  |  | ready | OIL CAN VI | OLIWIARKA VI | ROBOCZE |
+| drive_dc_0 | drive | 2 | 0 | normal | 1 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  |  | ready | CRANK I | KORBA I | ROBOCZE |
+| drive_dc_1 | drive | 2 | 1 | normal | 1 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  |  | ready | CRANK II | KORBA II | ROBOCZE |
+| drive_dc_2 | drive | 2 | 2 | normal | 2 | dc | `double_cycle_chance_pct` | 1 | pts |  | crank |  |  | ready | CRANK III | KORBA III | ROBOCZE |
+| drive_dc_3 | drive | 2 | 3 | normal | 2 | dc | `double_cycle_chance_pct` | 2 | pts |  | crank |  |  | ready | CRANK IV | KORBA IV | ROBOCZE |
+| drive_dc_4 | drive | 2 | 4 | normal | 3 | dc | `cycle_double_every_n` | 8 | nth |  | crank |  |  | ready | RUNAWAY WHEEL | ZERWANE KOŁO | D240 · co 8. cykl Maszyny podwójny · ROBOCZE |
+| drive_dc_5 | drive | 2 | 5 | normal | 3 | dc | `double_cycle_chance_pct` | 2 | pts |  | crank |  |  | ready | CRANK VI | KORBA VI | ROBOCZE |
+| drive_dc_6 | drive | 2 | 6 | normal | 4 | dc | `double_cycle_sand_s` | 2 | s |  | crank |  |  | ready | STOLEN HOUR | UKRADZIONA GODZINA | D240 · +2 s piasku za podwójny łup (limit zabójstw) · ROBOCZE |
+| drive_keystone | drive | -1 | 7 | keystone | 5 | sp | `machine_cycle_mult` | -15 | % |  | iron_heart | helper_upkeep_mult_executioner 50 %; helper_upkeep_mult_confessor 50 % |  | ready | IRON HEART | ŻELAZNE SERCE | D240 · cykle −15%, utrzymanie pomocników ×1,5 · ROBOCZE |
+| spring_bc_0 | spring | 0 | 0 | normal | 1 | bc | `build_cost_sand_add_s` | -2 | s |  | lever |  |  | ready | LEVER I | DŹWIGNIA I | ROBOCZE |
+| spring_bc_1 | spring | 0 | 1 | normal | 1 | bc | `build_cost_sand_add_s` | -2 | s |  | lever |  |  | ready | LEVER II | DŹWIGNIA II | ROBOCZE |
+| spring_bc_2 | spring | 0 | 2 | normal | 2 | bc | `build_cost_sand_add_s` | -3 | s |  | lever |  |  | ready | LEVER III | DŹWIGNIA III | ROBOCZE |
+| spring_bc_3 | spring | 0 | 3 | normal | 2 | bc | `build_cost_sand_add_s` | -3 | s |  | lever |  |  | ready | LEVER IV | DŹWIGNIA IV | ROBOCZE |
+| spring_bc_4 | spring | 0 | 4 | normal | 3 | bc | `slots_start` | 1 | count |  | lever |  |  | ready | NEW SEAT | NOWE STANOWISKO | D240 · +1 miejsce na Maszynę · ROBOCZE |
+| spring_bc_5 | spring | 0 | 5 | normal | 3 | bc | `build_cost_sand_add_s` | -4 | s |  | lever |  |  | ready | LEVER VI | DŹWIGNIA VI | ROBOCZE |
+| spring_bc_6 | spring | 0 | 6 | normal | 4 | bc | `free_build_first` | 1 | count |  | lever |  |  | ready | FIRST CAST | PIERWSZY ODLEW | D240 · pierwsza budowa w życiu bez piasku · ROBOCZE |
+| spring_bl_0 | spring | 1 | 0 | normal | 1 | bl | `blood_mult` | 2 | % |  | keenedge |  |  | ready | KEEN EDGE I | OSTRZE I | ROBOCZE |
+| spring_bl_1 | spring | 1 | 1 | normal | 1 | bl | `blood_mult` | 3 | % |  | keenedge |  |  | ready | KEEN EDGE II | OSTRZE II | ROBOCZE |
+| spring_bl_2 | spring | 1 | 2 | normal | 2 | bl | `blood_mult` | 3 | % |  | keenedge |  |  | ready | KEEN EDGE III | OSTRZE III | ROBOCZE |
+| spring_notable | spring | 1 | 3 | notable | 4 | bl | `blood_mult` | 10 | % |  | coil |  | [{"type": "counter_item_unlock", "item": "press"}] | ready | BLOOD PRESS | PRASA KRWI | D240 · odblokowuje PRASĘ w Ladzie + Krew +10% · ROBOCZE |
+| spring_bl_4 | spring | 1 | 4 | normal | 3 | bl | `wave_lead_hardened` | 1 | count |  | keenedge |  |  | ready | BLOOD TITHE WAVE | KRWAWA DZIESIĘCINA | D240 · pierwszy skazaniec fali = Zatwardziały · ROBOCZE |
+| spring_bl_5 | spring | 1 | 5 | normal | 3 | bl | `salvage_currency_pct` | 50 | pts |  | keenedge |  |  | ready | REFUND VEIN | ŻYŁA ZWROTU | D240: LEAKING VEIN niewykonalny (cross_currency_pct to efekt kryształu) – zastąpiony · rozbiórka zwraca 50% zapłaconej Krwi i Dusz · ROBOCZE |
+| spring_bl_6 | spring | 1 | 6 | normal | 4 | bl | `blood_mult` | 6 | % |  | keenedge |  |  | ready | KEEN EDGE VI | OSTRZE VI | ROBOCZE |
+| spring_tt_0 | spring | 2 | 0 | normal | 1 | tt | `machine_cycle_mult_trial` | -2 | % |  | weight |  |  | ready | WEIGHT I | ODWAŻNIK I | ROBOCZE |
+| spring_tt_1 | spring | 2 | 1 | normal | 1 | tt | `machine_cycle_mult_trial` | -2 | % |  | weight |  |  | ready | WEIGHT II | ODWAŻNIK II | ROBOCZE |
+| spring_tt_2 | spring | 2 | 2 | normal | 2 | tt | `machine_cycle_mult_trial` | -3 | % |  | weight |  |  | ready | WEIGHT III | ODWAŻNIK III | ROBOCZE |
+| spring_tt_3 | spring | 2 | 3 | normal | 2 | tt | `machine_cycle_mult_trial` | -3 | % |  | weight |  |  | ready | WEIGHT IV | ODWAŻNIK IV | ROBOCZE |
+| spring_tt_4 | spring | 2 | 4 | normal | 3 | tt | `machine_cycle_mult_trial` | -4 | % |  | weight |  |  | ready | WEIGHT V | ODWAŻNIK V | ROBOCZE |
+| spring_tt_5 | spring | 2 | 5 | normal | 3 | tt | `trial_death_souls_pct` | 25 | pts |  | weight |  |  | ready | DEAD WEIGHT | MARTWY CIĘŻAR | D240 · ofiara zabita w Próbie daje 25% Dusz wyceny · ROBOCZE |
+| spring_tt_6 | spring | 2 | 6 | normal | 4 | tt | `machine_cycle_mult_trial` | -5 | % |  | weight |  |  | ready | WEIGHT VII | ODWAŻNIK VII | ROBOCZE |
+| spring_keystone | spring | -1 | 7 | keystone | 5 | bl | `blood_mult` | 25 | % |  | iron_jaws | souls_mult -15 % |  | ready | IRON JAWS | ŻELAZNE SZCZĘKI | D240 · Krew +25%, Dusze −15% do końca życia · ROBOCZE |
+| hook_rg_0 | hook | 0 | 0 | normal | 1 | rr | `rare_pct_add` | 2 | pts |  | chain |  |  | ready | GOLD CHAIN I | ZŁOTY ŁAŃCUCH I | D220 (Z08): zamiast +1 pierścienia (Maszyny nie dodają pierścieni) – +2 pkt rzadkich (5% → 7%) · id bez zmiany · ROBOCZE |
+| hook_rg_1 | hook | 0 | 1 | normal | 2 | hs |  |  |  |  | bellows |  | [{"type": "periodic", "every_s": 120, "effect": {"type": "summon_next_victim", "weight": "medium"}}] | ready | HANGMAN'S CLOCK | ZEGAR WISIELCA | D240 · co 2:00 dodatkowy zwykły skazaniec · ROBOCZE |
+| hook_rg_2 | hook | 0 | 2 | normal | 3 | rr | `hooks_add` | 1 | count |  | chain |  |  | ready | SPARE HOOK | DODATKOWY HAK | D240 · +1 Hak na Trofea · ROBOCZE |
+| hook_rc_3 | hook | 0 | 3 | normal | 4 | rc | `ransom_cap` | 25 | % |  | ransom | kill_bonus_cap_s_per_min 15 s |  | ready | RANSOM CHAIN | ŁAŃCUCH OKUPU | D145 + P-068 A + P-069 A (D83): limit Okupu 15% → 40%, extra limit piasku za zabójstwa 15 → 30 s/min; zastępuje węzeł „0” RINGS (HELPER SPEED +4%) · ROBOCZE |
+| hook_wv_0 | hook | 1 | 0 | normal | 1 | wv | `wave_interval_mult` | -3 | % |  | lurelamp |  |  | ready | LURE LAMP I | LAMPA-WABIK I | ROBOCZE |
+| hook_wv_1 | hook | 1 | 1 | normal | 2 | wv | `wave_interval_mult` | -4 | % |  | lurelamp |  |  | ready | LURE LAMP II | LAMPA-WABIK II | ROBOCZE |
+| hook_wv_2 | hook | 1 | 2 | normal | 3 | wv | `wave_extra_chance_pct` | 20 | pts |  | lurelamp |  |  | ready | WIDE LAMP | SZEROKA LAMPA | D240 · 20% szansy na +1 skazańca w fali · ROBOCZE |
+| hook_wv_3 | hook | 1 | 3 | normal | 4 | wv | `victim_weight_mult_hardened` | 100 | % |  | lurelamp |  |  | ready | RED LAMP | CZERWONA LAMPA | D240 · Zatwardziali 2× częściej · ROBOCZE |
+| hook_so_0 | hook | 2 | 0 | normal | 1 | so | `souls_mult` | 2 | % |  | aureola_moneta |  |  | ready | SOUL COIN I | MONETA DUSZ I | ROBOCZE |
+| hook_so_1 | hook | 2 | 1 | normal | 2 | so | `souls_mult` | 3 | % |  | aureola_moneta |  |  | ready | SOUL COIN II | MONETA DUSZ II | ROBOCZE |
+| hook_so_2 | hook | 2 | 2 | normal | 3 | so | `souls_mult` | 4 | % |  | aureola_moneta |  |  | ready | SOUL COIN III | MONETA DUSZ III | ROBOCZE |
+| hook_so_3 | hook | 2 | 3 | normal | 4 | so | `victim_weight_mult_contrite` | 100 | % |  | aureola_moneta |  |  | ready | PALE LAMP | BLADA LAMPA | D240 · Skruszeni 2× częściej · ROBOCZE |
+| hook_keystone | hook | -1 | 4 | keystone | 5 | dragnet | `wave_size_every_nth` | 5 | nth |  | dragnet |  |  | ready | DRAGNET | NIEWÓD | ROBOCZE |
+| floor_tr_0 | floor | 0 | 0 | normal | 1 | tr | `trophy_chance_add` | 2 | pts |  | meathook |  |  | ready | MEAT HOOK I | HAK RZEŹNICKI I | ROBOCZE |
+| floor_tr_1 | floor | 0 | 1 | normal | 2 | tr | `trophy_chance_add` | 2 | pts |  | meathook |  |  | ready | MEAT HOOK II | HAK RZEŹNICKI II | ROBOCZE |
+| floor_tr_2 | floor | 0 | 2 | normal | 3 | tr | `trophy_chance_add` | 3 | pts |  | meathook |  |  | ready | MEAT HOOK III | HAK RZEŹNICKI III | ROBOCZE |
+| floor_tr_3 | floor | 0 | 3 | normal | 4 | tr | `tray_max` | 1 | count |  | meathook |  |  | ready | HOOK RACK | WIESZAK | D240 · taca Trofeów +1 · ROBOCZE |
+| floor_sv_0 | floor | 1 | 0 | normal | 1 | sv | `survivor_chance_add` | 2 | pts |  | aureola |  |  | ready | HALO I | AUREOLA I | ROBOCZE |
+| floor_sv_1 | floor | 1 | 1 | normal | 2 | sv | `survivor_chance_add` | 2 | pts |  | aureola |  |  | ready | HALO II | AUREOLA II | ROBOCZE |
+| floor_sv_2 | floor | 1 | 2 | normal | 3 | sv | `survivor_chance_add` | 3 | pts |  | aureola |  |  | ready | HALO III | AUREOLA III | ROBOCZE |
+| floor_sv_3 | floor | 1 | 3 | normal | 4 | sv | `survivor_chance_add` | 3 | pts |  | aureola |  |  | ready | HALO IV | AUREOLA IV | ROBOCZE |
+| floor_at_0 | floor | 2 | 0 | normal | 1 | at | `alembic_time_mult` | -5 | % |  | kociol |  |  | ready | CAULDRON I | KOCIOŁ I | ROBOCZE |
+| floor_at_1 | floor | 2 | 1 | normal | 2 | at | `alembic_time_mult` | -5 | % |  | kociol |  |  | ready | CAULDRON II | KOCIOŁ II | ROBOCZE |
+| floor_at_2 | floor | 2 | 2 | normal | 3 | at | `choir_slots_add` | 1 | count |  | kociol |  |  | ready | EXTRA PEW | DODATKOWA ŁAWA | D240 · +1 miejsce w Chórze · ROBOCZE |
+| floor_at_3 | floor | 2 | 3 | normal | 4 | at | `alembic_time_mult` | -10 | % |  | kociol |  |  | ready | CAULDRON IV | KOCIOŁ IV | ROBOCZE |
+| floor_keystone | floor | -1 | 4 | keystone | 5 | cf | `crystal_find_mult` | 1 | step |  | crucible |  |  | ready | CRUCIBLE | TYGIEL | ROBOCZE |
 
 ### 4.4 Teksty (`locale/strings.csv`)
 

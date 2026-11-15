@@ -1,6 +1,6 @@
 # Ekran: Samouczek modalny (`Main/TutorialModal`)
 
-Źródło: decyzja autora 14.11.2026 (D240 – zapis Kustosza): „Cały ekran ciemnieje, jest jeden obiekt, który ma czerwone obramowanie, i demon ma dialog i tłumaczy; aby przejść dalej, gracz musi kliknąć DALEJ, a nie że automatycznie idzie dalej.” Samouczek tylko po polsku. Zastępuje okno z makiety 640×360 (03_ekrany „Dymek samouczka” – nieaktualne) i dymek samouczka na dolnym pasku (menu.md §7 – zostaje tylko niemodalna ramka `TutorialHint`).
+Źródło: decyzja autora 14.11.2026 (D250 – zapis Kustosza): „Cały ekran ciemnieje, jest jeden obiekt, który ma czerwone obramowanie, i demon ma dialog i tłumaczy; aby przejść dalej, gracz musi kliknąć DALEJ, a nie że automatycznie idzie dalej.” Samouczek tylko po polsku. Zastępuje okno z makiety 640×360 (03_ekrany „Dymek samouczka” – nieaktualne) i dymek samouczka na dolnym pasku (menu.md §7 – zostaje tylko niemodalna ramka `TutorialHint`).
 Piasek: **stoi** – pauzę `tutorial_modal` robi logika (TutorialSystem), UI tylko pokazuje.
 Skrypt: `scripts/ui/tutorial_modal.gd` (`class_name TutorialModal`, CanvasLayer 20 w `scenes/main/main.tscn`, `process_mode = ALWAYS`). Rejestr celów: `docs/grafika/hint_targets.md`.
 

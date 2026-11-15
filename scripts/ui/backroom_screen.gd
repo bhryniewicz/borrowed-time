@@ -18,7 +18,7 @@ const TOAST_S := 2.6
 const WIN_W := 428
 const THUMB := Vector2(96, 96)
 const THR_TAGS: Array[Vector2] = [Vector2(230, 712), Vector2(342, 712)]  # ceny pod postaciami panoramy
-## Samouczek modalny (D240): dodatkowe cele pomieszczeń mapy (poza `room_<id>`) – rejestr docs/grafika/hint_targets.md
+## Samouczek modalny (D250): dodatkowe cele pomieszczeń mapy (poza `room_<id>`) – rejestr docs/grafika/hint_targets.md
 const SPOT_HINTS := {"choir": ["choir"], "alembic": ["alembic"], "tray": ["trophy_tray"], "hooks": ["hooks"],
 	"chapel": ["chapel"], "furnace": ["furnace"], "threshold": ["threshold_room"]}
 ## pomieszczenie → [środek X tabliczki, góra tabliczki, pole kliknięcia (ekran)]
@@ -26,7 +26,7 @@ const SPOTS := {
 	"choir": [266, 152, Rect2(20, 90, 480, 330)],
 	"alembic": [820, 132, Rect2(572, 120, 496, 584)],
 	"tray": [1286, 188, Rect2(1170, 180, 230, 240)],
-	"chapel": [1646, 152, Rect2(1420, 90, 480, 330)],
+	"pawnshop": [1646, 152, Rect2(1420, 90, 480, 330)],  # D249: Lombard Ciała (od startu) na miejscu Kaplicy
 	"threshold": [266, 472, Rect2(20, 440, 480, 260)],
 	"hooks": [1262, 480, Rect2(1170, 440, 230, 260)],
 	"furnace": [1520, 480, Rect2(1400, 440, 220, 260)],
@@ -72,7 +72,7 @@ func _ready() -> void:
 	pano.position = PANO_AT - clip.position
 	clip.add_child(pano)
 	_ui.add_child(clip)
-	TutorialHint.tag(clip, "room_map")  # samouczek modalny (D240): pole mapy Zaplecza (bez ramy)
+	TutorialHint.tag(clip, "room_map")  # samouczek modalny (D250): pole mapy Zaplecza (bez ramy)
 	_ring = Control.new()
 	_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ring.draw.connect(_draw_ring)
@@ -237,8 +237,8 @@ func _status(r: Dictionary, acts: Array) -> Control:
 			line = _alembic_line()
 		"workshop":
 			line = RoomBits.workshop_discount(true)
-		"chapel":
-			line = tr("UI_SACRIFICE_ROOM")
+		"pawnshop":
+			line = tr("UI_PAWNSHOP_MAP_LINE")
 	if line == "":
 		var prod: Dictionary = r.get("produce", {})
 		if not prod.is_empty():

@@ -36,6 +36,7 @@ Archiwum wycięte z `DECYZJE.md` 14.11.2026 (D236), treść **dosłownie, bez zm
 | 2026-11-14 | Zamknięcie serii Z01–Z26 (recenzja `recenzje/przeglad_13_11.md` + runda 2): STAN, KOLEJKA (Q-254…Q-283 zamknięte; otwarte Q-267, Q-284…Q-287), PYTANIA (otwarte Q42, Q52). | Kustosz (na polecenie Reżysera) |
 | 2026-11-14 | Sekcja 2.34 (D235–D236: pauza systemu designu, oszczędzanie tokenów); dziennik zmian i rozstrzygnięte propozycje przeniesione do tego pliku; wiersz w §3. | Kustosz (na polecenie Reżysera) |
 | 2026-11-14 | Sekcja 2.35 (D237–D239: czas leci zawsze, start piasku 600 s, pasek cyklu 64×3), sekcja 3, Q-288/Q-289, pytania Q53–Q56, SLOWNIK, KONCEPT, STAN. | Kustosz |
+| 2026-11-14 | Sekcja 2.36 (D240–D246: decyzje autora po teście gry – perki specjalne, `requires_all` środka drzewka, pomocnicy bez limitu, Lada `+1 SLOT`, Kajdany 6 etapów, Danina 30 s) + 5 wierszy w sekcji 3; KOLEJKA Q-290…Q-293; SLOWNIK §6, §25; KONCEPT; STAN (start serii „feedback 14.11”). | Kustosz (na polecenie Reżysera) |
 
 ---
 

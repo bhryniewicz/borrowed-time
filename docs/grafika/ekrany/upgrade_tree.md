@@ -82,3 +82,8 @@ Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `clo
 - API: brak (kontrakt Q-191 kompletny; `extra_totals` – Q-196).
 - `icon_cog_tally` (BUTCHER'S TALLY) – od P-068 A bez węzła (`spring_bc_6` ma `icon_cog_lever`); zostaje w `assets.json` jako zapas (`placeholder`).
 - Grafika DO NARYSOWANIA (docelowo): 7 nowych ikon premii (placeholdery), animacje Animatora: `cog_gear_{normal,notable,keystone}_spin` / `_spin_rev`, `cog_hub_spin`, `cog_install_flash` (wpisy `missing` w `assets.json`) i czas wypełniania rury (`FILL_S`).
+
+## Feedback 14.11 – zablokowany węzeł środkowy (D241, Q-292)
+- Węzeł z `requires_all` (środek gałęzi na pierścieniach 2/4/6, NOTABLE środka) w stanie `locked` z niespełnionymi wymaganiami: obok plakietki wartości rząd kwadracików 12 px (×2: 8 px) – `ink`, zamontowany `blood` z blikiem `bone-shade`, brakujący `void-2` z obwódką `flesh-dark` (wzór Drzewa Blizn).
+- Podpowiedź zębatki (`GearNode._make_custom_tooltip`) i karta węzła: `REQUIRES · n / m` + wiersz na wymaganie (kwadracik 20 px + nazwa i wartość węzła); stan w karcie `LOCKED · NEEDS BOTH SIDE COGS`. Dane: `buy_upgrade.preview.requirements`, bez akcji – `requires_all` + stany węzłów.
+- Rury jednokierunkowe (`one_way_to`, bok → środek, koniec toru → KEYSTONE): grot schodkami `bone` z obrysem `void` na środku najdłuższego odcinka rury, w kierunku dozwolonego wejścia.

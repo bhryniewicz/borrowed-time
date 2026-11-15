@@ -10,6 +10,11 @@
 # – `buy_counter {item}`; linia stanu `CROWD 1 / 4` z `preview {path, level, max, next}` akcji. Danina usunięta z Lady.
 # D237: Lada nie pauzuje piasku (`open_counter` / `close_screen` tylko otwierają i zamykają) – ekran tylko czyta
 # `run.counter` i woła GameAPI.decide. Nic nie liczy (ceny, `why`, odnowienie – ze snapshotu).
+# Feedback 14.11 (D243, Z14, Q-292): `+1 SLOT` (`floor_slot`) na drugiej półce Krwi, pod półkami „na posadzce” Upust
+# Krwi (`bloodletting`), Prasa (`press`) i Hartowanie (`temper` – akcja per Maszyna jak Szał, cena z `cost` akcji
+# wybranej Maszyny – `price.mode machine_level`, przy przycisku Maszyny jej poziom `TEMPER n`). Pozycje z
+# `requires_unlock` przed odblokowaniem (why `locked`): przyciemniona sylwetka towaru + plakietka `LOCKED`, w karcie
+# podpowiedź, że odblokowuje je zębatka drzewka Maszyny. `floor_full` – plakietka `FLOOR FULL` jak MAX.
 # v3 (G6): tło, lada, strzałka i towary – ilustracje tuszem (SchemBits.art, filtr liniowy, ten sam rozmiar na ekranie);
 # demon – taśmy v3 Animatora (Zawoalowany z dłońmi na blacie), więc osobne `counter_hands` nie są rysowane.
 # E6 (D186: obecny układ, grafiki dużo bardziej szczegółowe): demon większy (kadr 400×432 = popiersie 888×960 ×0,45)
@@ -31,11 +36,17 @@ const BUBBLE_W := 380
 const OFFER := Vector2(438, 700)
 const OFFER_W := 540
 const LIFT := 6  # uniesienie wybranego towaru (px ekranu)
+## Towar zablokowany (`locked`): sylwetka – mnożenie przez `ash-light` (ilustracja v3, filtr liniowy).
+const LOCKED_TINT := Pal.ASH_LIGHT
+## why → plakietka „skończone” pod towarem (bez ceny)
+const DONE_WHY: Array[String] = ["sold_out", "limit", "floor_full", "locked"]
 const PLEASED_S := 1.5
-## Środek podstawy towaru na półce (makieta CounterRoom `IT`: x, y).
+## Środek podstawy towaru na półce (makieta CounterRoom `IT`: x, y). Rząd 3 przesunięty w lewo – Hartowanie
+## z dala od świec (feedback 14.11).
 const SHELF := {
 	&"discount": Vector2(100, 354), &"crowd": Vector2(230, 354), &"hire_executioner": Vector2(360, 354),
-	&"frenzy": Vector2(100, 516), &"quartz": Vector2(230, 516),
+	&"frenzy": Vector2(100, 516), &"quartz": Vector2(230, 516), &"floor_slot": Vector2(360, 516),
+	&"bloodletting": Vector2(90, 692), &"press": Vector2(194, 692), &"temper": Vector2(290, 692),
 	&"ransom": Vector2(1060, 354), &"grace": Vector2(1190, 354), &"hire_confessor": Vector2(1320, 354),
 	&"garnet": Vector2(1060, 516), &"sieve": Vector2(1190, 516),
 	&"seal": Vector2(510, 570), &"break_shackle": Vector2(600, 570), &"last_chance": Vector2(906, 570),
@@ -48,7 +59,8 @@ const CATS := {
 	"add_sand_instant": "UI_CAT_TIME", "ransom_step": "UI_CAT_TIME", "add_years": "UI_CAT_YEARS",
 	"machine_boost_timed": "UI_CAT_BOOST", "timed_stat_mod": "UI_CAT_BOOST", "add_crystal": "UI_CAT_CRYSTAL",
 	"hire_helper": "UI_CAT_HELPER", "seal_shackle": "UI_CAT_YEARS", "break_shackle": "UI_CAT_YEARS",
-	"last_chance_arm": "UI_CAT_YEARS", "chute_upgrade": "UI_CAT_CHUTE",
+	"last_chance_arm": "UI_CAT_YEARS", "chute_upgrade": "UI_CAT_CHUTE", "add_floor_slot": "UI_CAT_FLOOR",
+	"stat_mod": "UI_CAT_TIME", "add_souls": "UI_CAT_SOULS", "machine_temper": "UI_CAT_BOOST",
 }
 
 var selected := &""
@@ -86,7 +98,7 @@ func _ready() -> void:
 	_demon_anim.target = _demon
 	add_child(_demon_anim)
 	RoomBits.clickable(_demon, func() -> void: _select(&""))
-	TutorialHint.tag(_demon, "counter_demon")  # samouczek modalny (D240) – rejestr docs/grafika/hint_targets.md
+	TutorialHint.tag(_demon, "counter_demon")  # samouczek modalny (D250) – rejestr docs/grafika/hint_targets.md
 	var desk := SchemBits.art(&"counter_desk")
 	desk.position = Vector2(CX - desk.size.x * 0.5, DESK_Y)
 	add_child(desk)
@@ -179,15 +191,18 @@ func refresh() -> void:
 func _add_item(it: Dictionary, base: Vector2) -> void:
 	var id := StringName(str(it["id"]))
 	var on := id == selected
-	var icon := StringName(str(it.get("icon_id", "")))
+	var icon := UiAssets.blood_variant(StringName(str(it.get("icon_id", ""))))  # F4: Upust Krwi `_reduced`
 	var spr := SchemBits.art(icon)
+	if str(it.get("why", "")) == "locked":
+		spr.modulate = LOCKED_TINT
 	if GLINT.has(icon) and UiAssets.sprite_frames(GLINT[icon]) != null:
 		var ga := UiAnim.new()
 		ga.target = spr
 		spr.add_child(ga)
 		UiAssets.show_in(spr, ga, GLINT[icon], spr.size)
 	spr.position = Vector2(roundf(base.x - spr.size.x * 0.5), base.y - spr.size.y - (LIFT if on else 0))
-	spr.tooltip_text = tr(str(it.get("name_key", "")))
+	spr.tooltip_text = tr(str(it.get("name_key", ""))) if str(it.get("why", "")) != "locked" \
+		else "%s · %s" % [tr(str(it.get("name_key", ""))), tr("WHY_LOCKED")]
 	RoomBits.clickable(spr, func() -> void: _select(&"" if selected == id else id))
 	TutorialHint.tag(spr, "counter_item")
 	TutorialHint.tag(spr, "counter_item_%s" % String(id))
@@ -207,7 +222,7 @@ func _add_item(it: Dictionary, base: Vector2) -> void:
 ## Cena pod towarem (.rm-ptag): `bone` z ceną; brak środków → liczba `alarm`; NOT YET / SOLD OUT / MAX – ciemna.
 func _price_tag(it: Dictionary) -> PanelContainer:
 	var why := str(it.get("why", ""))
-	if why in ["sold_out", "limit"]:
+	if why in DONE_WHY:
 		var d := UiBits.panel(&"PanelPtagDone")
 		d.add_child(UiBits.label(tr("WHY_%s" % why.to_upper()), &"LabelMuted"))
 		return d
@@ -329,14 +344,20 @@ func _build_offer() -> void:
 		col.add_child(_shackle_pick(acts))
 	var ft := UiBits.hbox(12)
 	var why := str(it.get("why", ""))
-	var price := RoomBits.price_row(str(it.get("currency", "")), int(it.get("price", 0)), &"LabelPlaque",
-		why == "no_currency", false, 3)
+	var act := _pick_action(acts)
+	var cur := str(it.get("currency", ""))
+	var amount := int(it.get("price", 0))
+	var cost: Dictionary = act.get("cost", {})
+	# Hartowanie: cena poziomu wybranej Maszyny (`cost` akcji)
+	if _frenzy_machine >= 0 and (act.get("params", {}) as Dictionary).has("machine") and cost.has(cur):
+		amount = int(cost[cur])
+		why = str(act.get("why_disabled", why)) if not bool(act.get("enabled", false)) else ""
+	var price := RoomBits.price_row(cur, amount, &"LabelPlaque", why == "no_currency", false, 3)
 	if why == "not_yet":  # NOT YET – cena liczbą, przygaszona jak plakietka na półce (`flesh-dark`)
 		(price.get_child(1) as Label).add_theme_color_override(&"font_color", Pal.FLESH_DARK)
 	price.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	price.alignment = BoxContainer.ALIGNMENT_BEGIN
 	ft.add_child(price)
-	var act := _pick_action(acts)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	var ok := not act.is_empty() and bool(act.get("enabled", false))
@@ -395,6 +416,11 @@ func _state_line(it: Dictionary) -> String:
 	var why := str(it.get("why", ""))
 	if why == "not_yet":
 		return tr("UI_NOT_YET_MS_FMT").format({"m": str(it.get("milestone", ""))})
+	if why == "locked":  # requires_unlock (D240c): odblokowuje zębatka drzewka Maszyny
+		return tr("UI_COUNTER_LOCKED_HINT")
+	if str(it.get("effect", "")) == "add_floor_slot":  # D243: miejsca posadzki teraz / sufit (liczby ze stanu i danych)
+		return tr("UI_FLOOR_SLOTS_FMT").format({"n": int(Run.snapshot().get("slots_total", 0)),
+			"max": str((it.get("desc_args", {}) as Dictionary).get("max", "?"))})
 	if str(it.get("effect", "")) == "chute_upgrade":  # Z08: poziom Tłumu / Sita z podglądu akcji
 		var acts := _buy_actions(StringName(str(it.get("id", ""))))
 		var pv: Dictionary = (acts[0] as Dictionary).get("preview", {}) if not acts.is_empty() else {}
@@ -461,7 +487,10 @@ func _machine_pick(acts: Array) -> Control:
 		var mid := int(a["params"]["machine"])
 		var m: Dictionary = machines.get(mid, {})
 		var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
-		var b := RoomBits.small_button("%s #%d" % [tr(def.name_key) if def != null else "?", mid], mid == _frenzy_machine)
+		var label := "%s #%d" % [tr(def.name_key) if def != null else "?", mid]
+		if int(m.get("temper", 0)) > 0:  # Hartowanie (Z14 L3): poziom Maszyny ze snapshotu
+			label += " · " + tr("UI_TEMPER_LEVEL_FMT").format({"n": int(m["temper"])})
+		var b := RoomBits.small_button(label, mid == _frenzy_machine)
 		b.pressed.connect(func() -> void:
 			_frenzy_machine = mid
 			_dirty = true)

@@ -32,7 +32,7 @@ Kolumny: Poz. (I–IV; III = mocny, ośmiokąt), nazwa EN (w grze), efekt (po pr
 | Poz. | Nazwa EN | Efekt | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Sand Reserve** | Każde życie zaczyna się z +0:30 piasku | 8 | `add start_sand +30` | `sand_reserve` | `icon_perk_sand_reserve` |
-| II | **Slow Grains** | Piasek sypie się 5% wolniej | 12 | `mult sand_rate_mult 0.95` | `slow_grains` | `icon_perk_slow_grains` |
+| II | **Blood Hourglass** (D240) | Co 100 zdobytej Krwi dokłada 3 s piasku (limit zabójstw 0:15/min) | 12 | `add blood_to_sand_s 3` | `slow_grains` | `icon_perk_slow_grains` |
 | III ★ | **Borrowed Minute** | Raz na życie: gdy piasek dojdzie do 0:00, dostajesz jeszcze 1:00 | 16 | `extra_life_minute_once` 60 (P M3; hak `LifeSystem.before_death`) | `borrowed_minute` | `icon_perk_borrowed_minute` |
 | IV | **Deep Reserve** | +1:00 piasku na start (sumuje się z Sand Reserve: razem 4:30) | 24 | `add start_sand +60` | `deep_reserve` | `icon_perk_deep_reserve` |
 
@@ -45,7 +45,7 @@ Uwagi: Slow Grains **nie** liczy się do limitu Okupu/Cichego Piasku (`sand_slow
 | I | **Fifth Slot** | 5 Gniazd na start zamiast 4 | 10 | `add slots_start +1` | `fifth_slot` | `icon_perk_fifth_slot` |
 | II | **Scrap Stash** | 6 Złomu na start | 14 | `grant_on_life_start scrap 6` | `scrap_stash` | `icon_perk_scrap_stash` |
 | III ★ | **Quartz Seed** | 1 Kwarc na start; tylko do Maszyn, nigdy do schematów | 16 | `grant_on_life_start crystal_quartz 1 [machines_only]` | `quartz_seed` | `icon_perk_quartz_seed` |
-| IV | **Careful Hands** | Rozbiórka zwraca 75% części zamiast 50% | 24 | `set salvage_return_pct 0.75` | `careful_hands` | `icon_perk_careful_hands` |
+| IV | **Salvage Right** (D240) | Rozbiórka zwraca 50% zapłaconej Krwi i Dusz oraz +2 Złomu | 24 | `add salvage_currency_pct 0.5`; `add salvage_scrap 2` | `careful_hands` | `icon_perk_careful_hands` |
 
 Uwagi: Kwarc z tagiem `machines_only` jest widoczny w zakładce `CRYSTALS` z pieczęcią i **nie pojawia się** na Stole kreślarskim jako płatność (S4). Careful Hands nie zwraca waluty ani kryształu (M5).
 
@@ -55,7 +55,7 @@ Zasada S5: perk nie odblokowuje schematu – skraca drogę do **zakupu** (cel �
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Chalk Outline** (zamiennik Kept Sketch – D17b, M3) | Budowa Maszyny kosztuje 10% mniej piasku (nie daje schematu – S5) | 10 | `mult build_sand_mult 0.9` | `chalk_outline` | `icon_perk_chalk_outline` |
+| I | **Chalk Rite** (D240) | Pierwsza budowa Maszyny w życiu bez piasku | 10 | `add free_build_first 1` | `chalk_outline` | `icon_perk_chalk_outline` |
 | II | **Torn Corner** | Cel tier II rodziny, którą grałeś najdłużej w poprzednim życiu, zaczyna z postępem 10/30 (D5b – cel tier II = 30; proporcja 1/3 zachowana, ROBOCZE); wymaga `chalk_outline` | 14 | `add schematic_goal_tier2_progress_add +10` (rodzina z `Meta.last_life_top_family`) | `torn_corner` | `icon_perk_torn_corner` |
 | III ★ | **Remembered Drawing** | Cel tier II wybranej rodziny jest spełniony na start; zapłacić trzeba samemu | 16 | `set schematic_goal_tier2_met_family <family>` | `remembered_drawing` | `icon_perk_remembered_drawing` |
 | IV | **Cheaper Ink** | −15% Krwi i Dusz przy zakupie schematów | 22 | `mult schematic_cost_currency_mult 0.85` | `cheaper_ink` | `icon_perk_cheaper_ink` |
@@ -67,9 +67,9 @@ Uwagi: Kept Sketch usunięty (D17 – łamał S5); gałąź Kreślarz ma 3 perki
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
 | I | **Longer Queue** (PL: Dłuższy Zsyp) | +1 pierścień w ścianie (5 na start) – D17 | 8 | `add rings_start +1` | `longer_queue` | `icon_perk_longer_queue` |
-| II | **Ripe Sinners** (zamiennik Sin Revealed – D17b, M3) | Każdy Potępiony jest wart 15% więcej Krwi i Dusz (P-027: ×1,1 zjadało zaokrąglenie do 5) | 14 | `mult valuation_mult 1.15` | `ripe_sinners` | `icon_perk_ripe_sinners` |
+| II | **Red Crowd** (D240) | Pierwszy skazaniec każdej fali jest Zatwardziały (Krew-only) | 14 | `add wave_lead_hardened 1` | `ripe_sinners` | `icon_perk_ripe_sinners` |
 | III ★ | **Richer Damned** | Ofiary w masce i w worku dają +20% łupu | 16 | `mult valuation_mult_masked 1.2` | `richer_damned` | `icon_perk_richer_damned` |
-| IV | **Open Door** | Fale spadają 15% szybciej (co 10,2 s zamiast 12 s; baza 12 s – D66) – D17 | 24 | `mult wave_interval_mult 0.85` | `open_door` | `icon_perk_open_door` |
+| IV | **Pale Crowd** (D240) | Fale 15% szybsze i Skruszeni (Dusze-only) 2× częściej | 24 | `mult wave_interval_mult 0.85`; `mult victim_weight_mult_contrite 2` | `open_door` | `icon_perk_open_door` |
 
 Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień = poziom Tłumu, cena następnego poziomu 40/80/160/320, liczy od liczby **dokupionych** – D28); od 14.11 pierścienie kuje się **tylko w Ladzie Demona** (D207/D220, napis `RING n` na ścianie znika) – Longer Queue to pierścień startowy, nie zakup, więc zostaje bez zmian. Sin Revealed usunięty (D17), zamiennik Ripe Sinners (D17b); od 14.11 grzechy usunięte z gry całkowicie (D206/D218) – żaden perk ich nie używał, nazwa Ripe Sinners („grzesznicy” = Potępieni) zostaje. Richer Damned: warianty `plain / mask / sack` (O7) muszą być w danych ofiary (`Damned.variant`), nie tylko w grafice; rozkład 40/30/30 `# ROBOCZE`. Open Door mnoży się z Tłumem/Sitem (O2).
 
@@ -77,10 +77,10 @@ Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Quick Recruit** (PL: Szybka Rekrutacja; d. Quick Conversion – decyzja autora 2026-11-02) | Rekrutacja Ocalonego kosztuje 20% mniej piasku (0:12 zamiast 0:15) | 10 | `mult recruit_cost_mult 0.8` | `quick_recruit` | `icon_perk_quick_recruit` |
-| II | **Steady Hand** | Maszyna obsługiwana przez Kata albo Spowiednika pracuje 10% szybciej (D224, 14.11; było: przyprowadzenie ofiary 2 s → 1,8 s, martwe przy `fetch_s` 0) `# ROBOCZE` | 14 | `mult helper_machine_speed_mult 1.1` | `steady_hand` | `icon_perk_steady_hand` |
+| I | **First Hire Free** (D240) | Pierwszy najem pomocnika w życiu za 0 | 10 | `add hire_free_first 1` | `quick_recruit` | `icon_perk_quick_recruit` |
+| II | **Heavy Hand** (D240) | Premie klasowe pomocników +60% | 14 | `mult helper_bonus_mult 1.6` | `steady_hand` | `icon_perk_steady_hand` |
 | III ★ | **One Stays** | Jeden wybrany pomocnik przechodzi z tobą do następnego życia | 16 | `flag helper_carryover` → `Meta.carried_helper {class}` | `one_stays` | `icon_perk_one_stays` |
-| IV | **Third Hand** | +1 miejsce pomocnika (2 → 3) | 26 | `add helper_slots_start +1` | `third_hand` | `icon_perk_third_hand` |
+| IV | **Third Hand** (D242) | Każde życie zaczyna się ze Spowiednikiem przy pracy | 26 | `start_with_helper confessor` | `third_hand` | `icon_perk_third_hand` |
 
 Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3: 1 − 0.2 − 0.2 = 0.6 → 0:09) i z Kapłanem w Chórze (0). One Stays: wybór na `ScreenLifeSummary` (lista pomocników z życia, przycisk `KEEP`); przeniesiony pomocnik stoi na starcie przy Maszynie startowej, nie zajmuje Ocalonego; nie można przenieść Szczególnego (P5). Najem na Ladzie (`hire_cost_mult`) perk **nie** obniża.
 
@@ -88,7 +88,7 @@ Uwagi: Quick Recruit składa się ze Szczerością (0.8 × 0.8 → wg wzoru 5.3:
 
 | Poz. | Nazwa EN | Efekt (przemapowany) | Blizny | Stat / efekt | id | Ikona |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | **Cheap Envelopes** | Koperty za Krew (Szara, Czerwona) kosztują 10% mniej Krwi | 8 | `mult envelope_price_blood_mult 0.9` | `cheap_envelopes` | `icon_perk_cheap_envelopes` |
+| I | **Red First** (D240) | Pierwsza Koperta w życiu za darmo (zawartość ukryta) | 8 | `free_envelope 1` | `cheap_envelopes` | `icon_perk_cheap_envelopes` |
 | II | **Deeper Pockets** (zastępuje Loaded Help – D18) | +1 slot Ręki (2 → 3) | 14 | `add hand_slots +1` | `deeper_pockets` | `icon_perk_deeper_pockets` |
 | III ★ | **Free Reroll** | 1 darmowe przelosowanie Koperty na życie (przycisk `REROLL` na stole) | 16 | `add envelope_reroll_uses +1` | `free_reroll` | `icon_perk_free_reroll` |
 | IV | **Wax Seal** | Pierwsza Czarna Koperta w życiu nie może przekląć | 24 | `flag black_first_safe` | `wax_seal` | `icon_perk_wax_seal` |
@@ -103,7 +103,7 @@ Uwagi: Cheap Envelopes nie dotyka Popielatej (Dusze) ani Czarnej (piasek) – E7
 | --- | --- | --- | --- | --- | --- | --- |
 | **Clockwork Heart** | Klepsydra + Maszyny (`borrowed_minute`, `quartz_seed`) | Każda zbudowana Maszyna oddaje 0:10 piasku | 28 | `trigger machine_built → instant sand +10` | `clockwork_heart` | `icon_perk_clockwork_heart` |
 | **Master's Workshop** | Maszyny + Kreślarz (`quartz_seed`, `remembered_drawing`) | Złomowisko stoi zbudowane od startu; ulepszenia Zaplecza (miejsca Chóru, kotły, Haki) −30% `# ROBOCZE` (druga część) | 28 | `flag room_scrapyard_built_at_start`; `mult backroom_upgrade_price_mult 0.7` | `masters_workshop` | `icon_perk_masters_workshop` |
-| **Chapel Key** | Kreślarz + Ofiary (`remembered_drawing`, `richer_damned`) | Kaplica (Pokój Ofiary) otwarta od startu każdego życia | 30 | `flag room_chapel_open_at_start` | `chapel_key` | `icon_perk_chapel_key` |
+| **Chapel Key** (PL/EN: Pawn Ticket / Lombardowy Kwit; id bez zmian, D249) | Kreślarz + Ofiary (`remembered_drawing`, `richer_damned`) | Pierwsza część sprzedana w Lombardzie Ciała w życiu daje +50% piasku | 30 | `stat_mod sacrifice_first_sand_mult ×1,5` | `chapel_key` | `icon_perk_chapel_key` |
 | **Mercy Ledger** | Ofiary + Pomocnicy (`richer_damned`, `one_stays`) | +10 pkt szansy na Ocalonego (Próby i Pokuta II+) | 28 | `add survivor_chance_add +10` | `mercy_ledger` | `icon_perk_mercy_ledger` |
 | **Prayer Bones** (zamiennik Demon's Wager – D17b, M3) | Pomocnicy + Hazard (`one_stays`, `free_reroll`) | Próby: +10 pkt szansy na przeżycie (cap 95% nietykalny, bez zakładu) | 28 | `add trial_survive_add +10` | `prayer_bones` | `icon_perk_prayer_bones` |
 | **Turned Glass** (zamiennik Double or Nothing – D17b, M3) | Hazard + Klepsydra (`free_reroll`, `borrowed_minute`) | Każda śmierć w Próbie daje 0:05 piasku, w limicie piasku za zabójstwa 0:15/min (P-026; zła waluta nie liczy się) | 28 | `trigger victim_died {trial, reason=""} → instant sand +5` | `turned_glass` | `icon_perk_turned_glass` |
@@ -159,7 +159,7 @@ Uwagi: źródło mówi „ofiary przychodzą 25% szybciej” dla Pact of Flesh �
 
 **Stan po M6 (04.11.2026):** Quick Recruit, Steady Hand, One Stays, Third Hand, Pact of the Flock → `status = implemented` (czytelnik `HelperSystem`; cena Kopert w Pakcie działa od M8). Opisy bez liczb z `balance.json` (bez „0:12 zamiast 0:15”, „HELPERS 0/3”). Cena One Stays 38 → 16 (jak inne III ★) – P-037 opcja A (D83, 04.11.2026), szczegóły `pomocnicy.md` §6.
 
-**Stan po M4 (03.11.2026):** Quartz Seed, Master's Workshop, Chapel Key → `status = implemented` (typy `add_crystal_start`, flagi `room_scrapyard_built_at_start` / `room_chapel_open_at_start` i `backroom_upgrade_price_mult` czyta `BackroomSystem`; Q-085). `waiting_for_effect` zostaje 13 perków: M5 – Cheaper Ink, Torn Corner, Remembered Drawing; M6 – Steady Hand, Quick Recruit, Third Hand, One Stays, Pact of the Flock; M8 – Cheap Envelopes, Free Reroll, Deeper Pockets, Wax Seal; M9 – One More Chance. Master's Workshop ×0,7 nie ma w M4 czego obniżać (jedyne `BUILD` = Złomowisko, które perk już stawia) – `# ROBOCZE`.
+**Stan po M4 (03.11.2026; Chapel Key przerobiony w D249 – flaga `room_chapel_open_at_start` martwa, perk = `sacrifice_first_sand_mult` ×1,5):** Quartz Seed, Master's Workshop, Chapel Key → `status = implemented` (typy `add_crystal_start`, flagi `room_scrapyard_built_at_start` / `room_chapel_open_at_start` i `backroom_upgrade_price_mult` czyta `BackroomSystem`; Q-085). `waiting_for_effect` zostaje 13 perków: M5 – Cheaper Ink, Torn Corner, Remembered Drawing; M6 – Steady Hand, Quick Recruit, Third Hand, One Stays, Pact of the Flock; M8 – Cheap Envelopes, Free Reroll, Deeper Pockets, Wax Seal; M9 – One More Chance. Master's Workshop ×0,7 nie ma w M4 czego obniżać (jedyne `BUILD` = Złomowisko, które perk już stawia) – `# ROBOCZE`.
 
 **Stan po M3 (02.11.2026):** 4 wolne węzły wypełnione (D17b) – Chalk Outline, Ripe Sinners, Prayer Bones, Turned Glass; dane w `data/perks/*.tres`, odrzuceni kandydaci: `2026-11-02-wolne-wezly.md`. **Stan po 29.10:** drzewo ma nadal **34 węzły**, ale **4 z nich są wolne**: Kept Sketch (Kreślarz I) i Sin Revealed (Ofiary II) – usunięte (D17); zbiegi Demon's Wager i Double or Nothing – poza MVP (D2). **Decyzja autora (D17b): projektant perków zapisuje od razu 4 najlepsze zamienniki do danych** (`data/perks/*.tres` + wiersze w tabelach wyżej), bez pokazywania kandydatów autorowi; zadanie w M3. Deeper Pockets zajął węzeł Loaded Help (D18). Ceny wolnych węzłów (5, 9, 28, 28) zostają jako robocze; od P-080 (09.11.2026): 10, 14, 28, 28.
 

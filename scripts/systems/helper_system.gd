@@ -1,7 +1,12 @@
 # Pomocnicy (M6 – P4–P7, D16, D22, Z5, Z6): Kat (executioner) i Spowiednik (confessor), HelperDef w data/helpers/.
 # Zrodla: rekrutacja Ocalonego (helpers.recruit_cost_s × stat recruit_cost_mult piasku), najem na Ladzie (efekt
 # hire_helper z CounterSystem), perk (Pact of the Flock – start_with_helper), One Stays (Meta.carried_helper).
-# Miejsca: stat helper_slots_start (Third Hand +1, Dlon −1 – mniej miejsc niz pomocnikow blokuje tylko nowych).
+# Miejsca (feedback 14.11.2026 – decyzja autora): pomocnicy BEZ limitu miejsc – helpers.slots_block false (stat
+# helper_slots_start zostaje w rejestrze, blokuje tylko przy slots_block true). Hamulec: cena najmu
+# (counter.hire_cost × hire_growth^n) + utrzymanie; najem/rekrutacja klasy wymaga wolnej Maszyny jej rodziny
+# (helpers.require_free_machine – wolnych pasujacych Maszyn wiecej niz nieprzypisanych pomocnikow tej klasy), inaczej
+# why no_free_machine. Zrodla bez wyboru (Pakt, postac, One Stays, wezel drzewka – Z2) nie blokuja: pomocnik czeka
+# nieprzypisany. Z11: hire_free_first – pierwsze N najmow/rekrutacji w zyciu za 0 (free_hires_used).
 # Przypisanie: jedna Maszyna = jeden pomocnik, rodzina z HelperDef.families; auto-assign, gdy dokladnie jedna
 # pasujaca wolna Maszyna (helpers.auto_assign_single – ROBOCZE).
 # Praca (tick, po SurvivorSystem): Maszyna przyjmuje ofiare (idle albo Seria niepelna) → wybor z pierscieni (D205,
@@ -36,6 +41,8 @@ const PLACED_BY_HELPER: StringName = &"helper"
 const CLASSES: Array[StringName] = [&"executioner", &"confessor"]
 const CLASS_CHOICE: StringName = &"choice"
 const WHY_HELPERS_FULL: StringName = &"helpers_full"
+## Feedback 14.11.2026: najem/rekrutacja bez wolnej Maszyny rodziny klasy.
+const WHY_NO_FREE_MACHINE: StringName = &"no_free_machine"
 const WHY_NO_SAND: StringName = &"no_sand"
 const WHY_WRONG_FAMILY: StringName = &"wrong_family"
 const WHY_MACHINE_TAKEN: StringName = &"machine_taken"
@@ -78,6 +85,8 @@ var upkeep_sand_ticks: int = 0
 var unpaid_ticks: int = 0
 var hires: int = 0
 var recruits: int = 0
+## Z11: darmowe najmy/rekrutacje zuzyte w zyciu (stat hire_free_first).
+var free_hires_used: int = 0
 ## Pomocnicy usunieci w zyciu (zwolnieni) – ich czasy dla helper_waiting_share.
 var _gone_waiting_ticks: int = 0
 var _gone_alive_ticks: int = 0
@@ -105,19 +114,46 @@ func slots() -> int:
 	return maxi(0, int(effects.stat(&"helper_slots_start")))
 
 
+## Limit miejsc dziala tylko przy helpers.slots_block (feedback 14.11.2026: domyslnie bez limitu).
 func can_add() -> bool:
+	if not bool(DB.balance.get_value("helpers.slots_block", false)):
+		return true
 	return list.size() < slots()
 
 
-## Koszt rekrutacji w sekundach piasku (0 = FREE w UI – D89).
+## {ok, why} dla najmu/rekrutacji klasy wybranej przez gracza: helpers_full (tylko slots_block), no_free_machine.
+func can_add_class(cls: StringName) -> Dictionary:
+	if not can_add():
+		return _no(WHY_HELPERS_FULL)
+	if bool(DB.balance.get_value("helpers.require_free_machine", false)) and def_of(cls) != null:
+		var waiting := list.filter(func(h: HelperInst) -> bool: return h.def_id == cls and h.machine < 0).size()
+		if free_machines_for(cls).size() <= waiting:
+			return _no(WHY_NO_FREE_MACHINE)
+	return _ok()
+
+
+## Z11: darmowe najmy/rekrutacje pozostale w zyciu (stat hire_free_first).
+func free_hires_left() -> int:
+	return maxi(0, int(effects.stat(&"hire_free_first")) - free_hires_used)
+
+
+## Z11: zuzywa darmowy najem (wolane przy najmie z Lady za 0 i rekrutacji).
+func use_free_hire() -> void:
+	free_hires_used += 1
+
+
+## Koszt rekrutacji w sekundach piasku (0 = FREE w UI – D89; Z11 – darmowy pierwszy najem).
 func recruit_cost_s() -> float:
+	if free_hires_left() > 0:
+		return 0.0
 	return maxf(0.0, float(DB.balance.get_value("helpers.recruit_cost_s", 0.0)) * effects.stat(&"recruit_cost_mult"))
 
 
-## {ok, why}: miejsce pomocnika i piasek na rekrutacje.
-func can_recruit() -> Dictionary:
-	if not can_add():
-		return _no(WHY_HELPERS_FULL)
+## {ok, why}: miejsce pomocnika (cls – klasa: wolna Maszyna) i piasek na rekrutacje.
+func can_recruit(cls: StringName = &"") -> Dictionary:
+	var ca := can_add_class(cls) if cls != &"" else (_ok() if can_add() else _no(WHY_HELPERS_FULL))
+	if not bool(ca["ok"]):
+		return ca
 	if Run.sand_ticks < DB.balance.s_to_ticks(recruit_cost_s()):
 		return _no(WHY_NO_SAND)
 	return _ok()
@@ -154,6 +190,8 @@ func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int =
 	if s0 != null:
 		where = s0.state
 	var cost := 0.0 if free else recruit_cost_s()
+	if not free and free_hires_left() > 0:
+		use_free_hire()
 	if cost > 0.0:
 		Hourglass.remove_sand(DB.balance.s_to_ticks(cost), SOURCE_RECRUIT)
 	var s := Run.survivors.take_for_recruit(survivor_id, from_choir, cls)
@@ -167,7 +205,8 @@ func recruit(survivor_id: int, from_choir: bool, cls: StringName, machine: int =
 	return {"helper": h.id, "survivor": s.id if s != null else -1, "cost_s": cost, "machine": h.machine}
 
 
-## Najem z Lady (efekt hire_helper – CounterSystem zaplacil). false = brak miejsca/klasy.
+## Najem z Lady (efekt hire_helper – CounterSystem zaplacil i sprawdzil can_add_class) albo z wezla drzewka (Z2 –
+## bez ceny; pomocnik moze czekac nieprzypisany). false = nieznana klasa / limit miejsc (slots_block).
 func hire(cls: StringName, price: int = 0, currency: StringName = &"", machine: int = -1) -> bool:
 	if not can_add() or def_of(cls) == null:
 		return false

@@ -1,6 +1,6 @@
 # Rejestr celów samouczka (`hint_target`)
 
-Cel = węzeł UI zapisany `TutorialHint.tag(node, "<id>")` (grupa `hint_<id>`). Z tego rejestru – i tylko z niego – `data/tutorial.json` bierze `hint_target` kroków. Ten sam mechanizm obsługuje samouczek modalny (`TutorialModal`, D240: przyciemnienie + ramka `blood` + okno demona z DALEJ, spec `ekrany/tutorial_modal.md`) i niemodalną ramkę `TutorialHint`.
+Cel = węzeł UI zapisany `TutorialHint.tag(node, "<id>")` (grupa `hint_<id>`). Z tego rejestru – i tylko z niego – `data/tutorial.json` bierze `hint_target` kroków. Ten sam mechanizm obsługuje samouczek modalny (`TutorialModal`, D250: przyciemnienie + ramka `blood` + okno demona z DALEJ, spec `ekrany/tutorial_modal.md`) i niemodalną ramkę `TutorialHint`.
 
 Zasady:
 - Ten sam id może mieć kilka węzłów (np. `blood` w Piwnicy i w ramie pomieszczenia). Wygrywa **pierwszy widoczny i nieprzykryty** – cel w Piwnicy przy otwartym pomieszczeniu jest przykryty, więc obowiązuje węzeł z ekranu na wierzchu.

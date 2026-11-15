@@ -81,7 +81,9 @@ func tick(_ticks: int = 1) -> void:
 # --- Haki -------------------------------------------------------------------------------------------------------
 
 func hooks() -> int:
-	return mini(int(DB.balance.get_value("trophies.hooks_start", 0)) + hooks_bought, hooks_max())
+	# Z6 (feedback 14.11.2026): + stat hooks_add (wezel SPARE HOOK) – w limicie hooks_max.
+	var add := maxi(0, int(effects.stat(&"hooks_add"))) if effects != null else 0
+	return mini(int(DB.balance.get_value("trophies.hooks_start", 0)) + add + hooks_bought, hooks_max())
 
 
 func hooks_max() -> int:
@@ -338,10 +340,15 @@ func rosary_members() -> Array:
 	return Run.survivors.choir.duplicate() if Run.survivors != null else []
 
 
-func can_rosary_pick() -> Dictionary:
+## cls – klasa (feedback 14.11.2026: wolna Maszyna rodziny klasy – HelperSystem.can_add_class); &"" – bez klasy.
+func can_rosary_pick(cls: StringName = &"") -> Dictionary:
 	if rosary_pending <= 0:
 		return _no(WHY_NO_ROSARY)
-	if Run.helpers == null or not Run.helpers.can_add():
+	if Run.helpers == null:
+		return _no(HelperSystem.WHY_HELPERS_FULL)
+	if cls != &"":
+		return Run.helpers.can_add_class(cls)
+	if not Run.helpers.can_add():
 		return _no(HelperSystem.WHY_HELPERS_FULL)
 	return _ok()
 

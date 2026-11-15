@@ -31,8 +31,12 @@ const SCREEN_END: StringName = &"game_end"
 ## Kwestie demona (Q-170): SHACKLE_SAY_<etap>, DEMON_SCENE_<krok>, DEMON_END_<n> – teksty Projektant.
 const SCENE_STEPS := 3
 const END_LINES := 2
-## Etapy Niepokoju (SLOWNIK §6 demon_unrest; indeks = unrest_stage 0–4).
-const STAGE_LABELS: Array[StringName] = [&"calm", &"watchful", &"uneasy", &"wrathful", &"furious"]
+## Etapy Niepokoju (SLOWNIK §6 demon_unrest; indeks = unrest_stage 0–6 – decyzja autora 14.11.2026 (feedback):
+## 6 etapow, wczesniej 4; nowe tense, angry). Liczba etapow = dlugosc stage_pcts Kregu; etykieta – label_of().
+const STAGE_LABELS: Array[StringName] = [&"calm", &"watchful", &"uneasy", &"tense", &"angry", &"wrathful",
+	&"furious"]
+## Klucz tekstu etapu: UI_UNREST_<LABEL> (locale/strings.csv).
+const LABEL_KEY_PREFIX := "UI_UNREST_"
 const STREAM: StringName = &"shackles"
 ## Nakladki (GameAPI.overlay) = powody pauzy (Hourglass.PAUSE_REASONS).
 const OVERLAY_PICK: StringName = &"shackles"
@@ -274,6 +278,22 @@ func pending_streams() -> float:
 
 # --- Krag, progi -----------------------------------------------------------------------------------------------
 
+## Etykieta etapu 0..n (ostatni etap zawsze furious – Krag z mniejsza liczba etapow pomija srodkowe nazwy od konca:
+## etap i z n -> STAGE_LABELS[i] gdy n = 6; przy innej liczbie etapow – proporcjonalnie, koniec = furious).
+func label_of(stage: int) -> StringName:
+	var n := stage_pcts().size()
+	var last := STAGE_LABELS.size() - 1
+	if stage <= 0 or n <= 0:
+		return STAGE_LABELS[0]
+	if n == last:
+		return STAGE_LABELS[mini(stage, last)]
+	return STAGE_LABELS[clampi(roundi(float(stage) * last / n), 1, last)]
+
+
+func label_key(stage: int) -> String:
+	return LABEL_KEY_PREFIX + String(label_of(stage)).to_upper()
+
+
 func stage_pcts() -> Array:
 	var v: Variant = circle.get("stage_pcts", [])
 	return v if v is Array else []
@@ -312,8 +332,8 @@ func _check() -> void:
 			else:
 				seal_choice = true
 		EventBus.emit(&"unrest_stage", {
-			"stage": unrest_stage, "label": String(STAGE_LABELS[mini(unrest_stage, STAGE_LABELS.size() - 1)]),
-			"years": Run.years, "peak": Run.years_peak, "threshold": threshold, "shackles": count,
+			"stage": unrest_stage, "label": String(label_of(unrest_stage)), "label_key": label_key(unrest_stage),
+			"stages": stage_pcts().size(), "years": Run.years, "peak": Run.years_peak, "threshold": threshold, "shackles": count,
 			"sealed": stages_sealed[i], "seal_choice": seal_choice,
 			"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 		})
@@ -699,7 +719,7 @@ func _win() -> void:
 		"shackles": shackles.size() + finals.size(),
 		# v3 (THE CIRCLE IS CLOSED + plansza Kregu): odczyty dla UI – bez nowych zasad.
 		"stage_reached": unrest_stage,
-		"stage_label": String(STAGE_LABELS[mini(unrest_stage, STAGE_LABELS.size() - 1)]),
+		"stage_label": String(label_of(unrest_stage)),
 		"stage_pcts_next": next_pcts, "stage_counts_next": (nc.get("stage_counts", []) as Array).duplicate(),
 		"worn": shackles.map(func(x: StringName) -> String: return String(x)),
 		"finals": finals.map(func(x: StringName) -> String: return String(x)),
@@ -799,7 +819,7 @@ func to_json() -> Dictionary:
 		pcts.append(float(stage_pcts()[i]))
 		yrs.append(stage_years(i))
 		cnts.append(c)
-		stages.append({"stage": i + 1, "label": String(STAGE_LABELS[mini(i + 1, STAGE_LABELS.size() - 1)]),
+		stages.append({"stage": i + 1, "label": String(label_of(i + 1)), "label_key": label_key(i + 1),
 			"pct": float(stage_pcts()[i]), "years": stage_years(i), "count": c, "done": stages_done[i],
 			"sealed": stages_sealed[i]})
 	var worn: Array = []
@@ -821,7 +841,8 @@ func to_json() -> Dictionary:
 	return {
 		"years": Run.years, "whole": whole_years(), "peak": Run.years_peak, "years_peak": Run.years_peak,
 		"threshold": threshold, "circle": Run.circle, "stage": unrest_stage,
-		"label": String(STAGE_LABELS[mini(unrest_stage, STAGE_LABELS.size() - 1)]),
+		"label": String(label_of(unrest_stage)), "label_key": label_key(unrest_stage),
+		"stage_count": stage_pcts().size(),
 		"stage_pcts": pcts, "stage_years": yrs, "stage_counts": cnts, "stages_done": stages_done.duplicate(),
 		"stages": stages, "next_stage_years": stage_years(next) if next >= 0 else -1.0,
 		"seal_armed": seal_armed, "sealed_next": seal_armed,

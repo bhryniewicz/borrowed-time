@@ -24,7 +24,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_time = _label(&"LabelPlaque", Pal.ALARM, OUTLINE, SHADOW)
 	_time.tooltip_text = tr("UI_NEXT_WAVE")
-	TutorialHint.tag(_time, "wave_timer")  # samouczek modalny (D240)
+	TutorialHint.tag(_time, "wave_timer")  # samouczek modalny (D250)
 	_lost = _label(&"LabelLabel", Pal.FLESH_DARK, 0, 2)
 	_lost.visible = false
 	_lost.tooltip_text = tr("UI_WAVE_LOST_TIP")

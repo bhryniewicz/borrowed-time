@@ -127,7 +127,7 @@ func _build_top() -> void:
 		J4Bits.label(tr("UI_ESC"), &"LabelLabel", Pal.FLESH_DARK)], 16)
 	back.custom_minimum_size = Vector2(282, CHIP_H)
 	J4Bits.clickable(back, func() -> void: back_pressed.emit())
-	TutorialHint.tag(back, "room_back")  # samouczek modalny (D240) – rejestr docs/grafika/hint_targets.md
+	TutorialHint.tag(back, "room_back")  # samouczek modalny (D250) – rejestr docs/grafika/hint_targets.md
 	var title := J4Bits.label(tr(title_key), &"LabelPlaque", Pal.BONE)
 	title.position = Vector2(344, 22)
 	add_child(title)
@@ -166,7 +166,7 @@ func _build_top() -> void:
 	_place_right()
 
 
-## Samouczek modalny (D240): te same id co w Piwnicy – cel znajduje się także nad ramą pomieszczenia.
+## Samouczek modalny (D250): te same id co w Piwnicy – cel znajduje się także nad ramą pomieszczenia.
 static func _tagged(b: J4Box, ids: Array) -> J4Box:
 	for id: String in ids:
 		TutorialHint.tag(b, id)

@@ -1,6 +1,6 @@
 # Propozycja 14.11.2026 · Perki specjalne, ujścia Krwi/Dusz, reguła węzłów łączących
 
-**Autor:** Projektant perków · **Status:** PROPOZYCJA dla autora (nic nie zapisane w `data/`, nic w `DECYZJE.md`) · **Powód:** uwagi autora po teście 14.11 (perki zbyt generyczne; brak odblokowań; brak wpływu na Zsyp; za dużo Krwi; skoki między gałęziami drzewka).
+**Autor:** Projektant perków · **Status:** zatwierdzona → D240–D246 (wpisana do `data/` 14.11.2026 z poprawkami autora: bez STOŁKA, bez Lat za Krew, PRASA/HARTOWANIE odblokowują NOTABLE, miejsca pomocników nic nie blokują – patrz niżej) · **Powód:** uwagi autora po teście 14.11 (perki zbyt generyczne; brak odblokowań; brak wpływu na Zsyp; za dużo Krwi; skoki między gałęziami drzewka).
 Liczby są ROBOCZE (do Analityka). Wszystkie propozycje trzymają: S5 (żaden perk nie odblokowuje schematu), F9 (nic nie rusza capów 0,95 / 0,90), D2 (bez zakładów), E2 (Koperty bez zmian), obie ścieżki (Krew / Dusze).
 
 ---
@@ -173,3 +173,14 @@ Wszystkie statusy w danych: do czasu wdrożenia `waiting_for_effect`.
 4. Czy 8 przeróbek Blizn (§5) wolno wpisać do `data/perks/` bez dodatkowej tabeli (miejsca i ceny bez zmian – to nie nowa gałąź)?
 
 **Następny krok po akceptacji:** zamówienia Z1–Z15 w `KOLEJKA.md` (Mechanik, `planned`), generator `gen_upgrade_nodes.py` (Reżyser → Projektant), `.tres` + `strings.csv` (`NODE_*`, `PERK_*`), `icon_*` jako `missing` + jedna prośba do Grafika, prośba symulacyjna do Analityka (§7).
+
+---
+
+## 9. Wdrożenie 14.11.2026 (D240–D246) – odstępstwa od propozycji
+
+- `drive_hs_6`: STOŁEK wypadł → **BLOODY APRON / ZAKRWAWIONY FARTUCH** (`helper_bonus_mult` ×1,1; razem z HEAVY HAND ×1,6 = cap 1,7). L4 `spare_stool` i L6 (Lata za Krew) odpadły.
+- `spring_bl_5`: LEAKING VEIN niewykonalny (`cross_currency_pct` to efekt kryształu) → **REFUND VEIN / ŻYŁA ZWROTU** (`salvage_currency_pct` +50 pkt). `careful_hands` (SALVAGE RIGHT) zwraca 50% (nie 100%) + 2 Złomu, by razem z węzłem dać max 100%.
+- `spring_notable` → BLOOD PRESS (`counter_item_unlock: press`), `drive_notable` → TEMPERING ANVIL (`counter_item_unlock: temper`); oba zachowują dawną premię.
+- `steady_hand`: ×1,6 (nie 1,67). `third_hand`: `start_with_helper confessor` (zamiast +1 miejsca). `spring_keystone` IRON JAWS: Krew +25% / Dusze −15%; `drive_keystone` IRON HEART: cykl −15%, utrzymanie pomocników +50% (oba stany).
+- Pozycje Lady `floor_slot`, `bloodletting`, `press`, `temper` – dane Mechanika. Specjalne węzły: 2 → 23 z 70; specjalne perki Blizn: 12 → 21 z 34 (8 przeróbek + `third_hand`).
+- Źródło węzłów: tabela §4.3 w `02_drzewko_maszyny.md` (nowa kolumna `effects`).

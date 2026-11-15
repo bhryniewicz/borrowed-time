@@ -290,9 +290,9 @@ func _build_circle() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 12)
 	col.add_child(gap)
-	var tiles := UiBits.hbox(36)
-	tiles.alignment = BoxContainer.ALIGNMENT_CENTER
 	var pcts: Array = view.get("stage_pcts_next", [])
+	var tiles := UiBits.hbox(36 if pcts.size() <= 4 else 16)  # D244: 6 kafli (6 × 224 + 5 × 16) mieści się w 1920
+	tiles.alignment = BoxContainer.ALIGNMENT_CENTER
 	var counts: Array = view.get("stage_counts_next", [])
 	for i in pcts.size():
 		tiles.add_child(_stage_tile(i + 1, pcts[i], int(counts[i]) if i < counts.size() else 0, i == pcts.size() - 1))

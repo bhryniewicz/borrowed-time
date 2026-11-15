@@ -66,7 +66,7 @@ func _ready() -> void:
 	_sprite.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_sprite.gui_input.connect(_on_sprite_input)
 	_figure.add_child(_sprite)
-	TutorialHint.tag(_sprite, "victim")  # samouczek modalny (D240): postać ofiary (prostokąt sprite'a)
+	TutorialHint.tag(_sprite, "victim")  # samouczek modalny (D250): postać ofiary (prostokąt sprite'a)
 	_val = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID, 3, VAL_PAD)
 	_val.resized.connect(_layout)
 	_body.add_child(_val)

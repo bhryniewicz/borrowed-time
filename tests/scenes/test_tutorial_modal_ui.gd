@@ -1,4 +1,4 @@
-# Samouczek modalny (D240, 14.11.2026): TutorialModal bez pełnej gry.
+# Samouczek modalny (D250, 14.11.2026): TutorialModal bez pełnej gry.
 # - krok z celem: dziura = prostokąt celu + margines, okno nie nachodzi na dziurę (przeciwna strona ekranu),
 # - krok bez celu / cel nieznaleziony: całe przyciemnione, okno na środku,
 # - licznik `i/n`, ostatni krok – ROZUMIEM, pisanie: pierwszy DALEJ tylko dopisuje tekst,

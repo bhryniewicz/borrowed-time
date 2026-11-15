@@ -113,7 +113,7 @@ func _ready() -> void:
 	_foot.position = Vector2(CENTER_X - 600, 796)
 	_foot.size = Vector2(1200, 32)
 	stage.add_child(_foot)
-	TutorialHint.tag(_foot, "offer_buttons")  # samouczek modalny (D240)
+	TutorialHint.tag(_foot, "offer_buttons")  # samouczek modalny (D250)
 	EventBus.schematic_offer_picked.connect(func(_p: Dictionary) -> void: _sig = "")
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _sig = "")
 	_lift.call_deferred()
@@ -183,7 +183,7 @@ func refresh() -> void:
 	for i in cards.size():
 		var c: Dictionary = cards[i]
 		var card := _card(c, nodes.get(str(c.get("id", "")), {}), i, cards.size())
-		TutorialHint.tag(card, "offer_cards")  # samouczek modalny (D240): pierwsza karta oferty
+		TutorialHint.tag(card, "offer_cards")  # samouczek modalny (D250): pierwsza karta oferty
 		_cards_root.add_child(card)
 	_build_foot(rr)
 

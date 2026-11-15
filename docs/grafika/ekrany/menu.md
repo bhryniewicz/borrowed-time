@@ -71,7 +71,7 @@ Zakładka GAME (M12) zniknęła – jej wiersze są w VIDEO (krew, ruch, wstrzą
 
 ## 7. Samouczek – dymek i podświetlenie
 
-> **Od 14.11.2026 (D240) samouczek jest modalny** – okno demona z DALEJ nad przyciemnionym ekranem z czerwoną ramką wokół celu: spec `ekrany/tutorial_modal.md`, rejestr celów `hint_targets.md`. Poniższy opis dotyczy niemodalnych podpowiedzi (`TutorialHint`), które zostają.
+> **Od 14.11.2026 (D250) samouczek jest modalny** – okno demona z DALEJ nad przyciemnionym ekranem z czerwoną ramką wokół celu: spec `ekrany/tutorial_modal.md`, rejestr celów `hint_targets.md`. Poniższy opis dotyczy niemodalnych podpowiedzi (`TutorialHint`), które zostają.
 
 - Kwestie samouczka mówi demon na dolnym pasku (`DemonSpeech`, literka po literce + blipy) – bez osobnego okna i bez pauzy (T1–T2; stare okno z makiety 640×360 nieaktualne).
 - `TutorialHint` (`scripts/ui/tutorial_hint.gd`, węzeł `Main/Overlay/TutorialHint`): na `tutorial_hint {target, ttl_s}` obrysowuje element z grupy `hint_<target>` ramką `bone` 3 px; puls 2 klatki co 0,4 s (ramka 6 px / 9 px od krawędzi), `reduce_motion` – statyczna; znika po `ttl_s`, po kliknięciu w cel, przy menu i zmianie ekranu.

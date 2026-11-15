@@ -1,7 +1,11 @@
 # Drzewko Maszyny (M10, U1, U2, D3; perki/02): ulepszenia NA TO ZYCIE kupowane za piasek, reset po smierci.
 # Wezly = data/upgrade_nodes/*.tres (MachineNodeDef, generowane tools/data/gen_upgrade_nodes.py – D39). Hub (naped)
 # zawsze zainstalowany. Wezel dostepny, gdy KTORYKOLWIEK sasiad po rurze jest zainstalowany (v2 §3; keystone –
-# upgrade_tree.keystone_requires: any_lane_end | all_lane_ends). Cena (s piasku): upgrade_tree.price_mode formula –
+# upgrade_tree.keystone_requires: any_lane_end | all_lane_ends); Z1 (decyzja autora 14.11.2026 feedback,
+# upgrade_tree.join_rule requires_all): rura z sasiada n nie liczy sie, gdy n jest w one_way_to wezla (rury
+# jednokierunkowe bok -> srodek, koniec toru -> keystone) i WSZYSTKIE z requires_all musza byc zainstalowane.
+# Z2: przy zakupie oprocz modow (stat/extra) wykonywane sa MachineNodeDef.effects
+# (EffectSystem.apply_effect). Cena (s piasku): upgrade_tree.price_mode formula –
 # round(cost_base × cost_growth^k / cost_round) × cost_round, NOTABLE notable_cost, KEYSTONE keystone_cost (D3; nie
 # droznieje z zakupem, premie nie rosna z czasem); node – MachineNodeDef.cost_sand_s. Zakup: piasek musi ZOSTAC
 # (sand > cena – zakup nie zabija; ROBOCZE), Hourglass.remove_sand(cena, &"upgrade"), efekty wezla przez EffectSystem
@@ -30,6 +34,8 @@ const KIND_NOTABLE: StringName = &"notable"
 const KIND_KEYSTONE: StringName = &"keystone"
 const MODE_NODE := "node"
 const REQ_ALL := "all_lane_ends"
+## Z1: upgrade_tree.join_rule – requires_all (kierunek rur + warunki) | any_neighbor (dawna regula v2, A/B).
+const JOIN_LEGACY := "any_neighbor"
 
 var effects: EffectSystem
 ## Zainstalowane wezly w kolejnosci zakupu; [0] = hub.
@@ -119,11 +125,32 @@ func is_installed(id: StringName) -> bool:
 	return installed.has(id)
 
 
-## Rury: wezel podlaczony do zainstalowanego sasiada (keystone przy all_lane_ends – wszystkie konce torow).
+## Z1: kierunek rur i warunki wlaczone (upgrade_tree.join_rule != any_neighbor).
+static func join_rule_on() -> bool:
+	return str(DB.balance.get_value("upgrade_tree.join_rule", "")) != JOIN_LEGACY
+
+
+## Rura n -> d przewodzi (Z1: n nie jest w d.one_way_to – rura jednokierunkowa z d do n).
+static func pipe_enters(d: MachineNodeDef, n: StringName) -> bool:
+	return not (join_rule_on() and d.one_way_to.has(n))
+
+
+## Rury: wezel podlaczony do zainstalowanego sasiada (keystone przy all_lane_ends – wszystkie konce torow);
+## Z1: rura musi wchodzic do wezla (one_way_to) i wszystkie requires_all zainstalowane.
 func reachable(d: MachineNodeDef) -> bool:
+	if join_rule_on() and not d.requires_all.all(func(n: StringName) -> bool: return installed.has(n)):
+		return false
 	if d.kind == KIND_KEYSTONE and str(DB.balance.get_value("upgrade_tree.keystone_requires", "")) == REQ_ALL:
 		return d.neighbors.all(func(n: StringName) -> bool: return installed.has(n))
-	return d.neighbors.any(func(n: StringName) -> bool: return installed.has(n))
+	return d.neighbors.any(func(n: StringName) -> bool: return installed.has(n) and pipe_enters(d, n))
+
+
+## Z1: brakujace wymagania wezla (tooltip – kwadraciki jak w Drzewie Blizn): [{id, installed}].
+func requirements(d: MachineNodeDef) -> Array:
+	var out: Array = []
+	for n in d.requires_all:
+		out.append({"id": String(n), "installed": installed.has(n)})
+	return out
 
 
 ## installed | available (rura + piasek > cena) | poor (rura, za malo piasku) | locked.
@@ -161,6 +188,10 @@ func buy(id: StringName) -> Dictionary:
 	for m in d.mods():
 		effects.apply_effect({"type": EFFECT_TYPE, "stat": String(m["stat"]), "op": String(m["op"]),
 			"value": m["value"]}, d.source())
+	# Z2: efekty dowolnego typu z katalogu (pomocnik, odblokowanie Lady, efekt cykliczny…).
+	var applied: Array = []
+	for e in d.effects:
+		applied.append({"type": str(e.get("type", "")), "ok": effects.apply_effect(e, d.source())})
 	if Run.chute != null:
 		Run.chute.sync_rings()
 	var life_s := DB.balance.ticks_to_s(Run.life_time_ticks)
@@ -171,7 +202,7 @@ func buy(id: StringName) -> Dictionary:
 		"stat_value": effects.stat(d.stat) if d.stat != &"" else 0.0,
 		"shown": d.shown, "unit": d.unit, "code": String(d.code), "kind": String(d.kind), "branch": String(d.branch),
 		"lane": d.lane, "ring": d.ring, "rank": d.rank, "extra": d.extra.duplicate(true),
-		"extra_totals": _extra_totals(d),
+		"extra_totals": _extra_totals(d), "effects": applied,
 		"installed": installed.size() - 1, "spent_s": DB.balance.ticks_to_s(spent_ticks), "sand_s": Hourglass.sand_s(),
 		"life_time_s": life_s,
 	}
@@ -252,10 +283,16 @@ func flow_json() -> Dictionary:
 		if d == null:
 			continue
 		for n in d.neighbors:
-			if installed.has(n) and not parent.has(String(n)):
+			if installed.has(n) and not parent.has(String(n)) and _flows(cur, n):
 				parent[String(n)] = String(cur)
 				queue.append(n)
 	return parent
+
+
+## Piasek moze plynac z a do b (Z1: b nie ma a w one_way_to).
+static func _flows(a: StringName, b: StringName) -> bool:
+	var db := def_of(b)
+	return db == null or pipe_enters(db, a)
 
 
 func _bfs(target: StringName, through_installed: bool) -> Array[StringName]:
@@ -269,7 +306,7 @@ func _bfs(target: StringName, through_installed: bool) -> Array[StringName]:
 		if d == null:
 			continue
 		for n in d.neighbors:
-			if parent.has(n):
+			if parent.has(n) or not _flows(cur, n):
 				continue
 			if through_installed and n != target and not installed.has(n):
 				continue
@@ -291,6 +328,7 @@ func node_json(d: MachineNodeDef) -> Dictionary:
 	j["state"] = String(state(d.id))
 	j["price"] = price(d.id)
 	j["total"] = total_preview(d.id)
+	j["requirements"] = requirements(d)
 	return j
 
 

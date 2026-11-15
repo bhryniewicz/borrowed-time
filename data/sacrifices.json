@@ -1,8 +1,10 @@
 {
-  "_howto": "Pokój Ofiary w Kaplicy (M4, Z5, mechaniki/08 §2.4). Logika: BackroomSystem.sacrifice(part) – raz na życie, Hourglass.add_sand(sand_s, źródło sacrifice) + efekt do końca życia (źródło sacrifice:<part>) + żeton kary (chip). UI: plakietka „przed → po” z body_part_sacrificed {before, after}. Teksty SACRIFICE_<PART>_NAME/PENALTY – Projektant perków. Liczby (sand_s, effect.value) to ścieżki do balance.json → backroom.sacrifice (--override działa, Q-090). Wartości ROBOCZE. desc_args (Q-095, M5): liczby w SACRIFICE_<PART>_PENALTY (TextFmt.text(part, \"penalty_key\")); chip.label_args – te same liczby w żetonie (active_chips → args).",
+  "_howto": "Lombard Ciała (pawnshop, D249 – zastępuje Kaplicę/Pokój Ofiary Z5; mechaniki/08 §2.4). Logika: BackroomSystem.sacrifice(part) – każda z `count` sztuk raz na życie, dowolna kolejność; Hourglass.add_sand(sand_s × [pierwsza część w życiu: stat sacrifice_first_sand_mult], źródło sacrifice) + efekt do końca życia (źródło sacrifice:<part>:<n>, kary się sumują) + żeton kary (chip). `head: true` = głowa (bez efektu; zamyka resztę; jako ostatnia – śmierć body_gone). UI: plakietka „przed → po” z body_part_sacrificed {before, after}. Teksty SACRIFICE_<PART>_NAME/PENALTY – Projektant perków. Liczby (count, sand_s, effect.value) to ścieżki do balance.json → backroom.sacrifice (--override działa, Q-090). Wartości ROBOCZE. desc_args (Q-095): liczby w SACRIFICE_<PART>_PENALTY (TextFmt.text(part, \"penalty_key\")); chip.label_args – te same liczby w żetonie.",
   "_schema": {
-    "part": "finger|ear|eye|hand",
+    "part": "finger|ear|eye|hand|leg|head",
+    "count": "int|ścieżka balance.json (backroom.sacrifice.<part>.count) – sztuk na życie",
     "sand_s": "number|ścieżka balance.json (backroom.sacrifice.<part>.sand_s)",
+    "head": "bool? – głowa (D249)",
     "effect": {},
     "chip": {},
     "name_key": "string",
@@ -13,6 +15,7 @@
   "parts": [
     {
       "part": "finger",
+      "count": "backroom.sacrifice.finger.count",
       "sand_s": "backroom.sacrifice.finger.sand_s",
       "effect": {
         "type": "stat_mod",
@@ -28,22 +31,23 @@
         "label_args": {
           "v": [
             "backroom.sacrifice.finger.value",
-            "mult"
+            "over_pct"
           ]
         }
       },
       "name_key": "SACRIFICE_FINGER_NAME",
       "penalty_key": "SACRIFICE_FINGER_PENALTY",
-      "note": "Z5 · M4 §6 · piasek budowy ×1.25, mnożąco z Warsztatem (0.85 × 1.25) – op layer · zakres: tylko piasek budowy (decyzja autora 2026-11-03, Q-084b) · wartość 1.25 ROBOCZE",
+      "note": "D249 · piasek budowy ×1.1 na palec (op layer – mnożąco z Warsztatem 0.85, 4 palce 1.1^4 ≈ 1.46) · zakres: tylko piasek budowy (Q-084b) · ROBOCZE",
       "desc_args": {
         "v": [
           "backroom.sacrifice.finger.value",
-          "mult"
+          "over_pct"
         ]
       }
     },
     {
       "part": "ear",
+      "count": "backroom.sacrifice.ear.count",
       "sand_s": "backroom.sacrifice.ear.sand_s",
       "effect": {
         "type": "stat_mod",
@@ -57,32 +61,25 @@
         "icon_id": "sacrifice_ear_32",
         "kind": "bad",
         "label_args": {
-          "a": [
-            "streak.window_s",
-            "int"
-          ],
-          "b": [
-            "streak.window_s*backroom.sacrifice.ear.value",
-            "num"
+          "v": [
+            "backroom.sacrifice.ear.value",
+            "inv_pct"
           ]
         }
       },
       "name_key": "SACRIFICE_EAR_NAME",
       "penalty_key": "SACRIFICE_EAR_PENALTY",
-      "note": "Z5 · D74 · okno Passy ×0.75 (8 → 6 s)",
+      "note": "D249 · D74 · okno Passy −20% na ucho (mult: 2 uszy −40%, 8 → 4,8 s) · ROBOCZE",
       "desc_args": {
-        "a": [
-          "streak.window_s",
-          "int"
-        ],
-        "b": [
-          "streak.window_s*backroom.sacrifice.ear.value",
-          "num"
+        "v": [
+          "backroom.sacrifice.ear.value",
+          "inv_pct"
         ]
       }
     },
     {
       "part": "eye",
+      "count": "backroom.sacrifice.eye.count",
       "sand_s": "backroom.sacrifice.eye.sand_s",
       "effect": {
         "type": "stat_mod",
@@ -96,37 +93,30 @@
         "icon_id": "sacrifice_eye_32",
         "kind": "bad",
         "label_args": {
-          "a": [
-            "counter.ransom_step",
-            "pct"
-          ],
-          "b": [
-            "counter.ransom_step*backroom.sacrifice.eye.value",
-            "pct"
+          "v": [
+            "backroom.sacrifice.eye.value",
+            "inv_pct"
           ]
         }
       },
       "name_key": "SACRIFICE_EYE_NAME",
       "penalty_key": "SACRIFICE_EYE_PENALTY",
-      "note": "Z5 · M4 §2 ROBOCZE: Okup daje połowę spowolnienia (−2,5% zamiast −5%)",
+      "note": "D249 · Okup −25% siły na oko (2 oczy ×0.5; działa też na Okup kupiony wcześniej) · ROBOCZE",
       "desc_args": {
-        "a": [
-          "counter.ransom_step",
-          "pct"
-        ],
-        "b": [
-          "counter.ransom_step*backroom.sacrifice.eye.value",
-          "pct"
+        "v": [
+          "backroom.sacrifice.eye.value",
+          "inv_pct"
         ]
       }
     },
     {
       "part": "hand",
+      "count": "backroom.sacrifice.hand.count",
       "sand_s": "backroom.sacrifice.hand.sand_s",
       "effect": {
         "type": "stat_mod",
-        "stat": "helper_slots_start",
-        "op": "add",
+        "stat": "helper_machine_speed_mult",
+        "op": "mult",
         "value": "backroom.sacrifice.hand.value"
       },
       "chip": {
@@ -137,19 +127,61 @@
         "label_args": {
           "v": [
             "backroom.sacrifice.hand.value",
-            "int"
+            "inv_pct"
           ]
         }
       },
       "name_key": "SACRIFICE_HAND_NAME",
       "penalty_key": "SACRIFICE_HAND_PENALTY",
-      "note": "Z5 · −1 miejsce pomocnika (czytelnik M6)",
+      "note": "D249 · D241 · pomocnicy pracują 15% wolniej na dłoń (tempo Maszyny z aktywnym pomocnikiem; 2 dłonie ×0.7) · ROBOCZE",
       "desc_args": {
         "v": [
           "backroom.sacrifice.hand.value",
-          "int"
+          "inv_pct"
         ]
       }
+    },
+    {
+      "part": "leg",
+      "count": "backroom.sacrifice.leg.count",
+      "sand_s": "backroom.sacrifice.leg.sand_s",
+      "effect": {
+        "type": "stat_mod",
+        "stat": "machine_cycle_mult",
+        "op": "mult",
+        "value": "backroom.sacrifice.leg.value"
+      },
+      "chip": {
+        "id": "sacrifice_leg",
+        "label_key": "SACRIFICE_LEG_PENALTY",
+        "icon_id": "sacrifice_leg_32",
+        "kind": "bad",
+        "label_args": {
+          "v": [
+            "backroom.sacrifice.leg.value",
+            "over_pct"
+          ]
+        }
+      },
+      "name_key": "SACRIFICE_LEG_NAME",
+      "penalty_key": "SACRIFICE_LEG_PENALTY",
+      "note": "D249 · Maszyny wolniej: czas cyklu +10% na nogę (2 nogi ×1.2) · ROBOCZE",
+      "desc_args": {
+        "v": [
+          "backroom.sacrifice.leg.value",
+          "over_pct"
+        ]
+      }
+    },
+    {
+      "part": "head",
+      "count": "backroom.sacrifice.head.count",
+      "sand_s": "backroom.sacrifice.head.sand_s",
+      "head": true,
+      "effect": {},
+      "name_key": "SACRIFICE_HEAD_NAME",
+      "penalty_key": "SACRIFICE_HEAD_PENALTY",
+      "note": "D249 · głowa: bez kary statu; oddana, gdy zostały inne części → +600 s i reszta zamknięta do końca życia (why head_gone); oddana jako ostatnia → śmierć body_gone (bez piasku) · ROBOCZE"
     }
   ]
 }

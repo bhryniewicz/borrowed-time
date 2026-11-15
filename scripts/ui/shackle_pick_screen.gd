@@ -110,7 +110,7 @@ func _ready() -> void:
 	_cards.position = Vector2(CX, CARDS_Y)
 	_cards.resized.connect(func() -> void: _cards.position.x = CX - floorf(_cards.size.x * 0.5))
 	add_child(_cards)
-	TutorialHint.tag(_cards, "shackle_cards")  # samouczek modalny (D240)
+	TutorialHint.tag(_cards, "shackle_cards")  # samouczek modalny (D250)
 	if live:
 		for sg: Signal in [EventBus.shackle_offer, EventBus.shackle_picked, EventBus.stage_sealed]:
 			sg.connect(func(_p: Dictionary) -> void: _refresh_live())
@@ -163,12 +163,13 @@ func set_view(v: Dictionary) -> void:
 func _apply() -> void:
 	var offer: Dictionary = view.get("offer", {})
 	var stage := int(offer.get("stage", view.get("stage", 1)))
-	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage), Vector2(32, 32))
+	var key := str(offer.get("label_key", ShackleBits.stage_key(view, stage)))
+	UiAssets.fit(_eye, ShackleBits.unrest_icon(stage, key), Vector2(32, 32))
 	var ph := ShackleBits.demon_phase(view, 1)
 	if ph != _phase:
 		_phase = ph
 		_talk(_typing)
-	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage),
+	_title.text = tr("UI_SHACKLE_PICK_TITLE_FMT").format({"stage": ShackleBits.unrest_name(stage, key),
 		"n": int(floor(float(view.get("years", 0.0)))), "max": int(view.get("threshold", 0))})
 	var seal := bool(offer.get("seal_pick", false))
 	_sub.text = tr("UI_SHACKLE_PICK_SEAL_SUB") if seal else tr("UI_SHACKLE_PICK_SUB_FMT").format({

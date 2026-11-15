@@ -137,7 +137,7 @@ Liczba kart komponentów w systemie: 49 z README + `Cover` = **50**.
 | `MenuBackdrop` | `scripts/ui/menu_backdrop.gd` + `shaders/menu_backdrop.gdshader` | Tło ekranu startowego: rozmyta, przyciemniona Piwnica v3, czerwony fad od dołu, klepsydry w 3 warstwach paralaksy, poświata Dusz nad Zsypem co 4 s (spec `ekrany/menu.md` §3). | MEN |
 | `CreditsRoll` | `scripts/ui/credits_roll.gd` | Napisy końcowe po `NEW CIRCLE UNLOCKED` (spec `ekrany/menu.md` §6). | koniec gry |
 
-## Samouczek modalny (D240, 14.11.2026)
+## Samouczek modalny (D250, 14.11.2026)
 
 | Komponent | Scena / skrypt | Opis | Użycie |
 | --- | --- | --- | --- |

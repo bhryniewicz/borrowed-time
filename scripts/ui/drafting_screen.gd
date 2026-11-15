@@ -258,7 +258,7 @@ func _build_world() -> void:
 		var art := SchemBits.node_art_px(n, id == selected, NODE)
 		art.position = c - Vector2(NODE, NODE) / 2.0
 		_labels.add_child(art)
-		# samouczek modalny (D240): każdy schemat `schem_<id>`, pierwszy do kupienia / z celem `schematic_row`
+		# samouczek modalny (D250): każdy schemat `schem_<id>`, pierwszy do kupienia / z celem `schematic_row`
 		TutorialHint.tag(art, "schem_%s" % id)
 		if str(n.get("state", "")) in ["available", "goal"]:
 			TutorialHint.tag(art, "schematic_row")

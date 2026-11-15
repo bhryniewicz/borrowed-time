@@ -92,13 +92,19 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 			kl.custom_minimum_size = Vector2(200, 0)
 			info.add_child(kl)
 		info.add_child(UiBits.label(CogBits.node_value(n, false), &"LabelPlaque"))
-		var stl := UiBits.label(tr("UI_UT_STATE_%s" % st.to_upper()), &"LabelLabel",
+		var reqs: Array = n.get("requirements", []) if st != "installed" else []
+		var blocked := st == "locked" and not reqs.is_empty() and not UpgradeTreeScreen.req_met(reqs)
+		var stl := UiBits.label(tr("UI_UT_STATE_LOCKED_REQ" if blocked else "UI_UT_STATE_%s" % st.to_upper()),
+			&"LabelLabel",
 			Pal.ALARM if st == "poor" else (Pal.BONE if st != "locked" else Pal.FLESH))
 		stl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		stl.custom_minimum_size = Vector2(200, 0)
 		info.add_child(stl)
 	row.add_child(info)
 	col.add_child(row)
+	var need: Array = n.get("requirements", []) if str(n.get("state", "")) != "installed" else []
+	if not need.is_empty():  # D241: wymagania węzła środkowego – kwadraciki jak w Drzewie Blizn
+		col.add_child(UpgradeTreeScreen.req_list(need))
 	var desc := CogBits.stat_desc(n) if not CogBits.is_hub(n) else tr("UI_UT_HUB_DESC")
 	if desc != "":
 		var d := UiBits.label(desc, &"LabelBody", Pal.BONE_SHADE)
