@@ -1374,7 +1374,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py",
       "display_scale": 1.00636,
       "filter": "linear",
       "note": "Piwnica v4 (Z05, D222): całe pole do dołu ekranu; cellar_floor leży w nim w (66,4) – w świecie (60,60) − (66,4)×K"
@@ -1390,7 +1390,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
       "display_scale": 1.00636,
       "filter": "linear",
       "note": "krew ograniczona – wygenerowane (czerwień → brąz), do akceptacji autora"
@@ -1406,7 +1406,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
       "display_scale": 1.00636,
       "filter": "linear",
       "note": "pas ściany v4 nad idącymi ofiarami; DO NARYSOWANIA: niższa ciemna cegła bez jasnej listwy, pierścienie na łańcuchach, jedyne światło nad Zsypem (plan §4)"
@@ -1422,7 +1422,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183, G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183, G8 deblood)",
       "display_scale": 1.00636,
       "filter": "linear"
     },
@@ -1437,7 +1437,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
       "display_scale": 1,
       "filter": "linear",
       "note": "Z22: prawy panel jako ta sama ściana (x 1564…1920)"
@@ -1453,7 +1453,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar3-bg (paczka autora 15.11, art/v3/src/cellar3-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
+      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
       "display_scale": 1,
       "filter": "linear"
     },
