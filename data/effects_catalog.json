@@ -243,7 +243,7 @@
       "status": "implemented",
       "owner": "effect",
       "milestone": "M3",
-      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (room_chapel_open_at_start, room_scrapyard_built_at_start, black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
+      "note": "Flaga do końca życia (perki/00 §5.1 'flag'); flag = wpis stats.json z kind flag (room_scrapyard_built_at_start, black_first_safe, helper_carryover); value domyślnie true. Odczyt EffectSystem.has_flag(id) – czytelnicy w M4/M6/M8, więc perk z samą flagą bez czytelnika = waiting_for_effect. Test: test_effect_system.gd"
     },
     {
       "id": "event_hook",
@@ -382,7 +382,7 @@
       "status": "implemented",
       "owner": "backroom",
       "milestone": "M4",
-      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Równoważne flag_set room_chapel_open_at_start (Chapel Key). Test: test_backroom_system.gd"
+      "note": "Pomieszczenie kind key otwarte od startu (room_opened {by: perk}, nakłada on_open_effects). Od D249 jedyne pomieszczenie kind key to Warsztat (Kaplica usunięta). Test: test_backroom_system.gd"
     },
     {
       "id": "timed_stat_mod",

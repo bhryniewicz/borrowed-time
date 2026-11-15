@@ -137,6 +137,13 @@ Liczba kart komponentów w systemie: 49 z README + `Cover` = **50**.
 | `MenuBackdrop` | `scripts/ui/menu_backdrop.gd` + `shaders/menu_backdrop.gdshader` | Tło ekranu startowego: rozmyta, przyciemniona Piwnica v3, czerwony fad od dołu, klepsydry w 3 warstwach paralaksy, poświata Dusz nad Zsypem co 4 s (spec `ekrany/menu.md` §3). | MEN |
 | `CreditsRoll` | `scripts/ui/credits_roll.gd` | Napisy końcowe po `NEW CIRCLE UNLOCKED` (spec `ekrany/menu.md` §6). | koniec gry |
 
+## Samouczek modalny (D250, 14.11.2026)
+
+| Komponent | Scena / skrypt | Opis | Użycie |
+| --- | --- | --- | --- |
+| `TutorialModal` | węzeł `Main/TutorialModal` (CanvasLayer 20) w `scenes/main/main.tscn`, `scripts/ui/tutorial_modal.gd` | Okno samouczka: przyciemnienie `void` α 0,72 z dziurą wokół celu (cel + 8 px), ramka `void` 1 + `blood` 3 + `void` 1, puls 2 klatki co 0,4 s (o 3 px dalej; „Ogranicz ruch” – statyczna). Okno `J4Box` (`ink` 4 + `scab` 3, wnętrze `void-2`, cień 6) 820 px: portret demona v7 144×144 (`j4f_demon_mini_*_p<faza>`, filtr z manifestu, `_reduced` przy krwi ograniczonej; w trakcie pisania podmiana neutral/speaking co 0,25 s), `DEMON` + licznik `i/n` (hd-label 16), tekst Pixelify 22 literka po literce (`ui.demon_type_cps`), przycisk `ButtonPrimary` 240×64 `DALEJ` / `ROZUMIEM`. Okno po przeciwnej stronie ekranu niż cel; bez celu – na środku. Spec `ekrany/tutorial_modal.md`. | samouczek (wszystkie ekrany poza menu) |
+| `TutorialHint` (bez zmian) | `Main/Overlay/TutorialHint`, `scripts/ui/tutorial_hint.gd` | Niemodalna ramka `bone` wokół celu (`tutorial_hint {target, ttl_s}`); `TutorialHint.tag(node, id)` zapisuje cel – wspólny mechanizm obu komponentów, rejestr `hint_targets.md`. | podpowiedzi niemodalne |
+
 ## Szczegóły budowy wybranych komponentów (do odtworzenia piksel w piksel)
 
 ### `FateCard` – warstwy (piksele grafiki, w grze ×2)

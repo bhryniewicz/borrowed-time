@@ -135,7 +135,7 @@ Skróty: Sz Szara · Cz Czerwona · Po Popielata · Ca Czarna · DD Drobny Druk.
 | 31 | Ostatnia Próba | LAST TRIAL | pact | 5 | następna Próba daje ×3 Krwi; kończy się śmiercią, bez Ocalonego | Cz | H |
 | 32 | Krwawy Weksel | BLOOD BOND | pact | 5 | +120 Krwi; przez 0:45 Maszyny Pokuty stoją | Cz, Ca | H |
 | 33 | Pożyczka u Demona | DEMON'S LOAN | pact | 5 | +2:00 teraz; po 3:00 demon zabiera 2:30 (floor 0:05); licznik pod klepsydrą | Ca | H |
-| 34 | Klucz | THE KEY | key | 7 | **+1 klucz** (`KEYS +1`). Opis na karcie: `KEY · OPEN A ROOM OR +1 SLOT`. Użycie z panelu/mapy: otwórz Warsztat/Kaplicę **albo** +1 Gniazdo do końca życia; `+1 YEAR` tylko jako trzecia opcja, gdy gracz nie chce żadnego (D1). Karta nigdy nie zamienia się sama w `+1 YEAR` | Ca | I |
+| 34 | Klucz | THE KEY | key | 7 | **+1 klucz** (`KEYS +1`). Opis na karcie: `KEY · OPEN A ROOM OR +1 SLOT`. Użycie z panelu/mapy: otwórz Warsztat **albo** +1 Gniazdo do końca życia; `+1 YEAR` tylko jako trzecia opcja, gdy gracz nie chce żadnego (D1). Karta nigdy nie zamienia się sama w `+1 YEAR` | Ca | I |
 | 35 | Odzyskany Rok | YEAR RECLAIMED | years | 5 | +2 Lata | Ca | I |
 | 36 | Zwrócona Dekada | DECADE RETURNED | years | 7 | +10 Lat | Ca | I |
 

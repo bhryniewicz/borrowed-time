@@ -132,9 +132,14 @@ Angielskie nazwy na ekranie – **propozycja** do potwierdzenia z systemem desig
 | Hakownia | HOOKS | `ScreenHooks` | |
 | Złomowisko | SCRAPYARD | `room.scrapyard` (`BUILD`) | 5 Złomu/min |
 | Warsztat | WORKSHOP | `room.workshop` (klucz), staty `build_sand_mult` 0.85 i `schematic_sand_mult` 0.85 | −15% piasku budowy Maszyn **i schematów** tier II/III do końca życia (D14b + D88); nic nie produkuje |
-| Kaplica / Pokój Ofiary | CHAPEL | `room.chapel` (klucz), `ScreenChapel` | 4 części ciała |
-| Część ciała | – | `sacrifice` ∈ {`finger`, `ear`, `eye`, `hand`} | raz na życie |
-| Kara (z Kaplicy) | – | `sacrifice_penalty.<part>` | plakietka w HUD |
+| Lombard Ciała (D249) | FLESH PAWNSHOP | `room.pawnshop`, `ScreenPawnshop` (otwarte od startu, bez Klucza) | sprzedaż części ciała za piasek; nazwa „Rzeźnia” odrzucona (zakazana) |
+| ~~Kaplica / Pokój Ofiary~~ – **usunięta (D249)** | ~~CHAPEL~~ | ~~`room.chapel`, `ScreenChapel`~~ | zastąpiona Lombardem Ciała |
+| Część ciała | – | `sacrifice` ∈ {`finger`×4, `ear`×2, `eye`×2, `hand`×2, `leg`×2, `head`×1} | dowolna kolejność, każda raz na życie |
+| Noga / Głowa | LEG / HEAD | `leg`, `head` | Noga +2:00, Maszyny wolniej o 10%; Głowa +10:00 (ROBOCZE) |
+| Sama Głowa | HEAD ONLY | `head_only`, zdarzenie `head_only_reached`, `Meta.totals.head_only` | oddane wszystko poza Głową; nagroda – `POZA_MVP` P29 |
+| Koniec ciała | BODY GONE | `body_gone` (powód końca życia), odmowa `head_gone` | Głowa oddana jako ostatnia = śmierć |
+| Pierwsza część +50% | PAWN TICKET | stat `sacrifice_first_sand_mult` (perk `chapel_key`, id bez zmian) | PL „Lombardowy Kwit” |
+| Kara (z Lombardu) | – | `sacrifice_penalty.<part>` | plakietka w HUD |
 | Klucz | KEY | `keys` (int), `use_key(target)`, `target` ∈ {`room_id`, `"slot"`, `"year"`}; okno `KeyChoicePopup` | karta `card.the_key` (`KEY · OPEN A ROOM OR +1 SLOT`); jeden Klucz, wybór przy użyciu: pomieszczenie albo +1 Gniazdo; `year` tylko gdy gracz nie chce żadnego (D1) |
 
 ## 5. Schematy, Koperty, karty, Ręka
@@ -333,7 +338,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Zapadnia, Wahadło, Prasa, Gilotyna, Waga, Klucz w Szkle, Trzy Fiolki, Labirynt Luster, Dyby, Piętno, Studnia Oczyszczenia, Brama Odkupienia | 12 Maszyn serii B (sekcja 2.1) |
 | Kolejka przy drzwiach, `queue_size`, `DOOR QUEUE`, Hak (bufor), Kontrakt, Odprawienie | Zsyp, pierścienie, Tłum/Sito |
 | Cela (`cell`), Wypuszczenie (`release`), pasek Nawrócenia (`conversion`), `ConversionSystem`, `SurvivorRow` z paskiem; perk „Quick Conversion” / `quick_conversion` / „Szybkie Nawrócenie” | Chór, Rekrutacja natychmiastowa; perk `quick_recruit` (D75) |
-| Ołtarz, Rzeźnia, Cele, Konfesjonał, strefy Wagi | Zaplecze (Chór, Alembik, Hakownia, Piec, Złomowisko, Warsztat, Kaplica) |
+| Ołtarz, Rzeźnia, Cele, Konfesjonał, strefy Wagi | Zaplecze (Chór, Alembik, Hakownia, Piec, Złomowisko, Warsztat, Lombard Ciała) |
 | Sala Prób, Archiwum | wypadły |
 | Kronika (`chronicle`), Karta Schematu (`blueprint`), `pity_counter`, Brzemię (`burden`) | usunięte |
 | Klucz „tylko +1 Gniazdo” (Koperty v2), Klucz „tylko pomieszczenie” (Kolejka v3) | jeden Klucz z wyborem (D1) |
@@ -419,7 +424,7 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Klucze tekstów | `PERK_<ID>_NAME`, `PERK_<ID>_DESC` | `strings.csv`, EN + PL |
 | Wiersz podsumowania | `scar_rows`: `minutes`, `years` (M9), `bonus`, `found`; `SCARS_MINUTES_FMT` | `Found in the cellar` = suma `scar_found`; `NEW BEST` w nagłówku (D67) |
 | Staty M3 (dodane) | `recruit_cost_mult`, `helper_speed_mult`, `helper_slots_start`, `envelope_price_blood_mult`, `envelope_reroll_uses`, `hand_slots`, `schematic_cost_currency_mult`, `schematic_goal_tier2_progress_add`, `backroom_upgrade_price_mult`, `last_chance_uses`, `survivor_chance_mult`, `scrap_start`, `valuation_mult`, `valuation_mult_masked`, `streak_window_s` | rozjazdy kamienia M3 §6 → rejestr (`slots_total`→`slots_start`, `rings_bonus`→`rings_start`, `loot_mult_masked`→`valuation_mult_masked`, `machine_speed_mult`→`machine_cycle_mult`, `add_scrap_start`→`scrap_start`, `envelope_blood_cost_mult`→`envelope_price_blood_mult`, `helper_slots`→`helper_slots_start`, `last_chance_per_life`→`last_chance_uses`, `schematic_cost_mult`→`schematic_cost_currency_mult`, `room_build_cost_mult`→`backroom_upgrade_price_mult`); `counter_grace_cost_mult` i `trial_extra_loot_pts` nie powstały |
-| Flagi (`flag_set`) | `black_first_safe`, `room_chapel_open_at_start`, `room_scrapyard_built_at_start`, `helper_carryover` | nazwy `first_black_safe` itd. z kamienia – nieaktualne |
+| Flagi (`flag_set`) | `black_first_safe`, `room_chapel_open_at_start` (martwa flaga po D249), `room_scrapyard_built_at_start`, `helper_carryover` | nazwy `first_black_safe` itd. z kamienia – nieaktualne |
 | Pole `PerkDef` (nazwy z `perki/00` §6.1) | `pos` (nie `tree_pos`), `icon_id` (nie `icon`), `note` (nie `design_note`), statusy `implemented`/`waiting_for_effect`/`placeholder` (nie `draft`/`ready`/`retired`) | kod wygrywa |
 | Demon (wygląd) | ~~wariant B (kozi demon)~~ zastąpiony demonem v7 „Zawoalowany” (D202–D203) | `demon_portrait`, `demon_avatar_talk`, demon za Ladą; D73 |
 
@@ -436,12 +441,12 @@ Każdy sygnał ma odpowiednik w dzienniku JSONL (`{t, sand, life, seed, e, p}` �
 | Oferta Lady / restock | `counter_restocked`, `UI_RESTOCK_FMT` (`2/2 · RESTOCK 4:59`) | 2 szt. kryształów (2 Kwarc + 2 Granat w puli – kamień M4) |
 | Zakup / zdarzenia | akcja `buy_counter {item, machine?}`, zdarzenie `counter_bought {item, currency, price, uses, machine, ransom_level}`, `sand_added {source}` (`counter:discount`, `sacrifice`, `crystal:quartz`) | `why_disabled`: `no_currency`, `limit`, `not_yet`, `sold_out` |
 | Zaplecze | `ScreenBackroom`, `backroom_screen`, `BackroomSystem`, `RoomDef`, `data/rooms/*.tres`, akcje `open_backroom`, `open_room {room}`, `build_room {room}`, zdarzenia `room_built`, `room_opened`, `room_produced` | bez pauzy; `not_yet` → `room_stub` |
-| Pomieszczenia (id) | `choir` (Chór), `alembic` (Alembik), **`hooks`** (Hakownia – nie `hook_room`), `furnace` (Piec), `scrapyard` (Złomowisko), `workshop` (Warsztat), `chapel` (Kaplica) | `RoomDef.map_pos`, `art_work` (`map_chapel_candles`, `map_furnace_burn`); działają w M4: scrapyard, workshop, chapel |
+| Pomieszczenia (id) | `choir` (Chór), `alembic` (Alembik), **`hooks`** (Hakownia – nie `hook_room`), `furnace` (Piec), `scrapyard` (Złomowisko), `workshop` (Warsztat), `pawnshop` (Lombard Ciała; `chapel` usunięta – D249) | `RoomDef.map_pos`, `art_work` (`map_chapel_candles`, `map_furnace_burn`); działają w M4: scrapyard, workshop, chapel |
 | Złomowisko | `scrapyard`, `balance.json → backroom.scrapyard_cost` (60 Krwi / 15 s), produkcja +5 Złomu/min, `backroom.rooms[].produce.next_s` | jedyne źródło Złomu w życiu 1 poza kartami/perkami; w M4 Złom bez ujścia (od M5) |
 | Warsztat | `workshop`, `backroom.workshop_build_sand_mult` 0,85, `backroom.workshop_schematic_sand_mult` 0,85 (D88), żeton `chip_workshop` (`permanent`) | −15% piasku budowy i schematów do końca życia; z Palcem budowa × (0,85 × 1,25), schematy bez Palca |
-| Klucz (zasób) | `keys`, akcja `use_key {target}` (`workshop`, `chapel`, `slot`, `year` od M9), `key_used`, `KeyChoicePopup`, `UI_KEY_*`, F8 `debug_add_key` | D1; `slot` = `+1 SLOT` ponad limit perków, wyszarzony przy 15 zajętych |
-| Kaplica / ofiara części ciała | `chapel`, `ScreenChapel`, `chapel_screen`, akcja `sacrifice {part}`, `body_part_sacrificed`, `data/sacrifices.json`, `balance.json → backroom.sacrifice.<part>` | raz na część na życie (Z5); karta „przed > po” z `backroom.sacrifices[].now/preview`; rozbryzg pod ikoną (D82) |
-| Części ciała (id) | `finger` (Palec), `ear` (Ucho), `eye` (Oko), `hand` (Dłoń) | piasek 36/45/63/90 s (ROBOCZE); kary: Palec `build_sand_mult` ×1,25 (tylko piasek – D77), Ucho `streak_window_s` ×0,75 (8 > 6 s, D74), Oko `souls_to_sand_mult` ×0,5, Dłoń −1 miejsce pomocnika (od M6) |
+| Klucz (zasób) | `keys`, akcja `use_key {target}` (`workshop`, `slot`, `year` od M9; `chapel` usunięte – D249), `key_used`, `KeyChoicePopup`, `UI_KEY_*`, F8 `debug_add_key` | D1; `slot` = `+1 SLOT` ponad limit perków, wyszarzony przy 15 zajętych |
+| Lombard Ciała / ofiara części ciała (D249; dawniej Kaplica `chapel`, `ScreenChapel`, `chapel_screen`) | `pawnshop`, akcja `sacrifice {part}`, `body_part_sacrificed`, `data/sacrifices.json`, `balance.json → backroom.sacrifice.<part>` | każda część raz na życie, dowolna kolejność (D249, zastępuje Z5); karta „przed > po” z `backroom.sacrifices[].now/preview`; rozbryzg pod ikoną (D82) |
+| Części ciała (id) | `finger` (Palec), `ear` (Ucho), `eye` (Oko), `hand` (Dłoń), `leg` (Noga), `head` (Głowa) – liczby i zestaw wg D249 (poniżej stare wartości M4 – nieaktualne) | piasek 36/45/63/90 s (ROBOCZE); kary: Palec `build_sand_mult` ×1,25 (tylko piasek – D77), Ucho `streak_window_s` ×0,75 (8 > 6 s, D74), Oko `souls_to_sand_mult` ×0,5, Dłoń −1 miejsce pomocnika (od M6) |
 | Część (Złom) | `PartDef`, `data/parts/scrap.tres`, `Run.scrap`, `part_scrap_32` | jedyna część (D14/D14c); zakaz „Mechanizm” (§11) |
 | Kryształy (klasa, id grafik) | `CrystalDef`, `data/crystals/{quartz,garnet,onyx,opal}.tres`, `crystal_<id>_32`, `crystal_<id>_16`, taśma `glint_<id>`, strumień `Rng` `crystals` | liczby w `balance.json → crystals` (jedno źródło + `--override`); w M4 slot w tier I tylko przez `floor.debug_crystal_tier1` (wyłączyć w M5) |
 | Akcje kryształów | `insert_crystal {machine, crystal}`, `debug_add_crystals` (F9), zdarzenia `crystal_gained {source}`, `crystal_inserted`, `crystal_destroyed` | rozbiórka ostrzega i niszczy kryształ (`UI_DESTROYS_CRYSTAL`) |
@@ -665,3 +670,18 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Środkowy tor drzewka (wymaga obu bocznych) | – | ROBOCZE: `MachineNodeDef.requires_all` | D241; rury jednokierunkowe bok → środek |
 | Perki specjalne (propozycja 14.11) | APPRENTICE / UCZEŃ, SMALL BELL / DZWONEK, RUNAWAY WHEEL / ZERWANE KOŁO, STOLEN HOUR / UKRADZIONA GODZINA, NEW SEAT / NOWE STANOWISKO, FIRST CAST / PIERWSZY ODLEW, BLOOD TITHE WAVE / KRWAWA DZIESIĘCINA, LEAKING VEIN / SĄCZĄCA SIĘ ŻYŁA, DEAD WEIGHT / MARTWY CIĘŻAR, WIDE LAMP / SZEROKA LAMPA, RED LAMP / CZERWONA LAMPA, PALE LAMP / BLADA LAMPA, HANGMAN'S CLOCK / ZEGAR WISIELCA, SPARE HOOK / DODATKOWY HAK, EXTRA PEW / DODATKOWA ŁAWA, HOOK RACK / WIESZAK; NOTABLE: BLOOD PRESS / PRASA KRWI (`spring_notable`), TEMPERING ANVIL / KOWADŁO (`drive_notable`) | węzły `data/upgrade_nodes/` (id bez zmian, treść nowa); **EXTRA STOOL / STOŁEK wypada (D240)**; Blizny: BLOOD HOURGLASS, RED CROWD, FIRST HIRE FREE, HEAVY HAND, CHALK RITE, RED FIRST, SALVAGE RIGHT | teksty `NODE_*` / `PERK_*` – Projektant; pełna tabela: `perki/propozycja_2026-11-14_perki_specjalne.md` |
 | Pozycje Lady z propozycji | BLOOD PRESS (`press`), BLOODLETTING / UPUST (`bloodletting`), TEMPER / HARTOWANIE (`temper`), SOUL LANTERN / LATARNIA (`lantern`) | ROBOCZE: `data/counter_items.json`; `press` i `temper` odblokowane węzłami NOTABLE | D240; **`spare_stool` i `blood_for_years` odrzucone** |
+
+## 26. Pojęcia z samouczka modalnego (D250; kanon = `mechaniki/API.md` §2.7, §3.m12, `14_samouczki.md` §11)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| Samouczek modalny (okno demona) | MODAL TUTORIAL | klasa `TutorialModal` (`scripts/ui/tutorial_modal.gd`, `Main/TutorialModal`), `TutorialSystem.modal_enabled` | D250; teksty tylko PL (ten sam w `en` i `pl`) – wyjątek od „na ekranie po angielsku” |
+| Krok samouczka | TUTORIAL STEP | pole `steps: [{key, hint_target}]` w `data/tutorial.json`; sygnał `tutorial_step`, `tutorial_closed` | DALEJ / ROZUMIEM (ostatni krok); Enter/Spacja |
+| Dalej | NEXT | akcja `tutorial_next` (kind `tutorial`) | jedyne przejście między krokami |
+| Pauza samouczka | – | pauza `tutorial_modal` (`Hourglass.push_pause`), `why tutorial_modal` | piasek stoi; flaga przy zamknięciu |
+| Odczyt aktywnego okna | – | `GameAPI.tutorial_active()` | |
+| Flaga INTRO | – | `INTRO` (zastępuje `FIRST_SAND`) | 14 kroków na starcie pierwszego życia |
+| Flagi pomieszczeń / kart / innych | – | `FIRST_ROOM_*` (build, choir, alembic, hooks, scrapyard, envelope, hand, shackles, demon_scene), `FIRST_CARD_*` (time, parts, crystal, currency, boon, years, summon, pact), `FIRST_TRIBUTE`, `FIRST_CHARACTER_UNLOCK` | raz na grę |
+| Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-303 |
+| Lata w HUD | YEARS | wyświetlane `lata/Próg` (np. 10/100) | D250 |
+

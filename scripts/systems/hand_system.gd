@@ -51,8 +51,9 @@ func add(w: Dictionary) -> bool:
 		return false
 	cards.append(w)
 	added += 1
+	var d := EnvelopeSystem.card_def(w["card"])
 	EventBus.emit(&"card_to_hand", {"card": String(w["card"]), "uid": int(w["uid"]), "hand": cards.size(),
-		"slots": slots()})
+		"slots": slots(), "kind": String(d.kind) if d != null else ""})
 	return true
 
 

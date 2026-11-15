@@ -1,0 +1,64 @@
+nazwa: z24-danina-dlugie-income20
+hipoteza: 'income_s 20 w długich życiach: spłacone ≥ 0,9, życie bliżej bez-daniny
+  (konto późne 1110 → ≥ 1300 s)'
+kryterium: 'tribute_paid_share ≥ 0,9; tribute_income_share ≤ 0,5; placi vs bez-daniny:
+  życie ≥ 0,85×'
+typ: macierz
+nadpisania_stale:
+  hourglass.rate: 0.5
+  hourglass.start_sand: 600
+warianty:
+- _etykieta: placi
+  tribute.income_s: 20
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+- automation
+meta:
+  profil:
+  - konto-srednie
+  - konto-pozne
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki:
+- life_length_s
+- years_gained
+- years_at_death
+- years_gain_share
+- stage_reached
+- scene_reached
+- won
+- scars_per_life
+- blood_per_min
+- souls_per_min
+- machines_built
+- tier2_built
+- tribute_demanded_n
+- tribute_n
+- tribute_missed_n
+- tribute_paid_share
+- tribute_quote_vs_income
+- tribute_blood_currency_share
+- tribute_paid_eq_blood
+- tribute_income_share
+- tribute_sand_lost_s
+- tribute_sand_lost_share
+- tribute_years
+- tribute_years_share
+- actions_rejected
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0
+cele: []

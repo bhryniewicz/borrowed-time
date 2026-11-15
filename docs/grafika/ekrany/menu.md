@@ -71,6 +71,8 @@ Zakładka GAME (M12) zniknęła – jej wiersze są w VIDEO (krew, ruch, wstrzą
 
 ## 7. Samouczek – dymek i podświetlenie
 
+> **Od 14.11.2026 (D250) samouczek jest modalny** – okno demona z DALEJ nad przyciemnionym ekranem z czerwoną ramką wokół celu: spec `ekrany/tutorial_modal.md`, rejestr celów `hint_targets.md`. Poniższy opis dotyczy niemodalnych podpowiedzi (`TutorialHint`), które zostają.
+
 - Kwestie samouczka mówi demon na dolnym pasku (`DemonSpeech`, literka po literce + blipy) – bez osobnego okna i bez pauzy (T1–T2; stare okno z makiety 640×360 nieaktualne).
 - `TutorialHint` (`scripts/ui/tutorial_hint.gd`, węzeł `Main/Overlay/TutorialHint`): na `tutorial_hint {target, ttl_s}` obrysowuje element z grupy `hint_<target>` ramką `bone` 3 px; puls 2 klatki co 0,4 s (ramka 6 px / 9 px od krawędzi), `reduce_motion` – statyczna; znika po `ttl_s`, po kliknięciu w cel, przy menu i zmianie ekranu.
 - Zapisane cele (M12): `hourglass`, `chute`, `machine`, `tab_machines`, `tab_crystals`, `tab_helpers`, `tab_envelopes`, `tab_rooms`, `tab_demon`, `hand_button`, `fine_print_button`, `offer_button`, `last_chance_button`, `effect_chips`, `threshold`, `survivor_card`, `helper_card`, `shackles`, `years`, `scar_tree_button`. Pozostałe id z `mechaniki/14` §10.2 (np. `currency`, `slots`, `streak`, `perk_root`, `counter_item`, `room_map`, `chapel_altar`, `schematic_row`, `upgrade_hub`, `pact_cards`, `character_arrows`…) – bez podświetlenia do czasu tagu (lista w `audyt_M12.md`).

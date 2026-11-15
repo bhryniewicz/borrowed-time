@@ -112,7 +112,8 @@ func _head(page: Control) -> void:
 		kr.add_child(nb)
 	page.add_child(kick)
 	var reason := str(summary.get("reason", "sand_out"))
-	var title_key: String = {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID"}.get(reason, "UI_LIFE_CUT_SHORT")
+	var title_key: String = {"sand_out": "UI_SAND_RAN_OUT", "game_won": "UI_DEAL_PAID",
+		"body_gone": "UI_BODY_GONE"}.get(reason, "UI_LIFE_CUT_SHORT")
 	var title := UiBits.label(tr(title_key), &"LabelTimer", Pal.ALARM)
 	title.uppercase = true
 	CharBits.text_shadow(title, Pal.SCAB, 6)
@@ -244,6 +245,8 @@ func _rows(page: Control) -> void:
 	tm.add_child(tr_row)
 	tot.add_child(tm)
 	v.add_child(tot)
+	TutorialHint.tag(tot, "summary_scars")  # samouczek modalny (D250)
+	TutorialHint.tag(tot, "scars")
 	v.add_child(_sep(14))
 
 
@@ -288,6 +291,7 @@ func _score(page: Control) -> void:
 	sc.position = Vector2(RIGHT_X + 2, 198)
 	sc.size = Vector2(RIGHT_W - 2, 280)
 	page.add_child(sc)
+	TutorialHint.tag(sc, "summary_score")  # samouczek modalny (D250)
 	var c := UiBits.vbox(10)
 	sc.add_child(c)
 	var hr := UiBits.hbox(0)

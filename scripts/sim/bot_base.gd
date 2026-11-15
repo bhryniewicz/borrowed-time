@@ -19,6 +19,9 @@ var allow_screens: bool = false
 ## M12: true = legal() zwraca tez akcje kind "menu" (open_menu, resume, main_menu, quit, continue_run, select_circle,
 ## skip/reset_tutorial). Domyslnie bot ich nie widzi – symulacja nie wchodzi do menu (test zapisu wola je wprost).
 var allow_menu: bool = false
+## D249: true = legal() zwraca tez sacrifice Glowy (preview.head, Rzeznia). Domyslnie bot NIGDY nie oddaje Glowy
+## (zamyka reszte czesci albo – jako ostatnia – konczy zycie body_gone); strategia, ktora tego chce, ustawia true.
+var allow_head: bool = false
 ## M3: kolejnosc zakupu perkow w on_life_settled (id perkow). Pusta = pole `perk_priority` z `params` profilu
 ## (boty strategii: sim/boty/<profil>.json), a gdy i tego brak – bot nic nie kupuje.
 var perk_priority: Array = []
@@ -41,11 +44,11 @@ const DEFAULT_ECONOMY := {
 	"bloody": {
 		"scrapyard": true, "discount_below_sand_s": 60, "discount_blood_mult": 2, "frenzy_min_blood": 150,
 		"crystals": ["quartz"], "crystals_for_slots": true, "insert": ["quartz", "garnet", "onyx", "opal"],
-		"keys": ["workshop", "slot", "chapel"],
+		"keys": ["workshop", "slot"],
 	},
 	"soulful": {
 		"scrapyard": true, "ransom": true, "grace_min_souls": 120, "crystals": ["garnet"], "crystals_for_slots": true,
-		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot", "chapel"],
+		"insert": ["garnet", "quartz", "opal", "onyx"], "keys": ["workshop", "slot"],
 	},
 }
 
@@ -207,7 +210,8 @@ func step() -> void:
 func legal() -> Array[Dictionary]:
 	return all_actions().filter(func(a: Dictionary) -> bool:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
-			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU))
+			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
+			and (allow_head or a["id"] != &"sacrifice" or not bool((a.get("preview", {}) as Dictionary).get("head", false))))
 
 
 ## Legalne akcje o danym id (np. &"place_victim"); kazda ma "preview" z lupem/szansa (API.md §2).
@@ -243,6 +247,21 @@ func _check_cache() -> void:
 		_cache_state = {}
 
 
+## D250: zamyka okno samouczka (tutorial_next, dopoki jest na liscie – kolejne kroki i okna). Runner wola po kazdym
+## advance i w between_step; boty strategii nie musza o tym pamietac. Zwraca liczbe klikniec.
+func tutorial_step() -> int:
+	var n := 0
+	var guard := 0
+	while guard < DB.tutorial.size() * DB.tutorial.size() + 1:
+		guard += 1
+		var nx := legal_of(&"tutorial_next")
+		if nx.is_empty():
+			break
+		decide(nx[0])
+		n += 1
+	return n
+
+
 ## M3: runner wola po life_settled, przed begin_life. Domyslnie: kupuje perki wg perk_priority_list().
 ## Zwraca id kupionych perkow (runner dopisuje je do summary zycia jako perks_bought).
 func on_life_settled(_summary: Dictionary) -> Array:
@@ -252,6 +271,7 @@ func on_life_settled(_summary: Dictionary) -> Array:
 ## M11: krok miedzy zyciami (runner wola po life_settled i przed begin_life): plansze odblokowania postaci
 ## (continue_unlock – bot ich nie oglada) i wybor Paktu na Kregu V+ (pact_choose wg pact_policy()).
 func between_step() -> void:
+	tutorial_step()
 	var guard := 0
 	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size():
 		decide(legal_of(&"continue_unlock")[0])
@@ -1151,4 +1171,9 @@ func _buy_action(perk: String) -> Dictionary:
 func decide(a: Dictionary) -> Dictionary:
 	if tribute_reserve_blocks(a):
 		return {"ok": false, "reason": WHY_BOT_RESERVE}
-	return GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	var r := GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	# D250: akcja odrzucona przez okno samouczka (np. drugi zakup perka po FIRST_PERK) – zamknij okno i powtorz raz.
+	if not bool(r.get("ok", false)) and str((r.get("result", {}) as Dictionary).get("why_disabled", "")) \
+			== String(TutorialSystem.WHY_MODAL) and tutorial_step() > 0:
+		r = GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	return r

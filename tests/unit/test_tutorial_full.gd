@@ -40,10 +40,10 @@ func _shown() -> Array:
 	return rec.of("tutorial_shown").map(func(p: Dictionary) -> String: return p["flag"])
 
 
-## Zycie bez samouczka startowego (FIRST_SAND itd. widziane), demon cichy.
+## Zycie bez samouczka startowego (INTRO itd. widziane), demon cichy.
 func _quiet_life() -> void:
 	GameAPI.start_life({"seed": 1})
-	for f: String in ["FIRST_SAND", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
+	for f: String in ["INTRO", "FIRST_WAVE", "FULL_FLOOR", "FIRST_YEARS"]:
 		Meta.tutorial_flags[f] = true
 	Run.tutorial.pending.clear()
 	Run.demon.clear()
@@ -159,8 +159,8 @@ func test_hint_target_event() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	var hints := rec.of("tutorial_hint")
 	assert_eq(hints.size(), 1)
-	assert_eq(hints[0]["flag"], "FIRST_SAND")
-	assert_eq(hints[0]["target"], str(_entry("FIRST_SAND")["hint_target"]))
+	assert_eq(hints[0]["flag"], "INTRO")
+	assert_eq(hints[0]["target"], str(_entry("INTRO")["hint_target"]))
 	assert_eq(float(hints[0]["ttl_s"]), float(DB.balance.get_value("tutorial.hint_pulse_s", 0.0)))
 	assert_eq(rec.of("tutorial_shown")[0]["hint_target"], hints[0]["target"])
 

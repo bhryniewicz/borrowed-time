@@ -413,6 +413,10 @@ func _build_world() -> void:
 		var reqs := _requirements(id) if id != "hub" and str(n["state"]) != "installed" else []
 		if not reqs.is_empty():  # D241: wymagania w podpowiedzi (kwadraciki – GearNode._make_custom_tooltip)
 			g.requirements = reqs
+		# samouczek modalny (D250): napęd `upgrade_hub`, każda zębatka `cog_<id>`, pierwsza do kupienia `cog_open`
+		TutorialHint.tag(g, "upgrade_hub" if id == "hub" else "cog_%s" % id)
+		if str(n["state"]) == "available":
+			TutorialHint.tag(g, "cog_open")
 		_nodes.add_child(g)
 		_gears[id] = g
 		if id != "hub":
@@ -944,9 +948,12 @@ func _build_side() -> void:
 
 func _build_panel() -> void:
 	UiBits.clear(_side)
-	_side.add_child(_sand_box())
+	var sbox := _sand_box()
+	TutorialHint.tag(sbox, "upgrade_sand")  # samouczek modalny (D250)
+	_side.add_child(sbox)
 	_card = NodeCard.new()
 	_card.install_requested.connect(_install)
+	TutorialHint.tag(_card, "upgrade_card")  # samouczek modalny (D250): karta zębatki – koszt, INSTALL
 	_side.add_child(_card)
 	var cn := _card_node(selected)
 	if selected != "hub":

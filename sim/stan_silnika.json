@@ -1,5 +1,5 @@
 {
-  "milestone": "M12 + v3 (Q-249, D194: pełna regresja m0–m12 + v3, 2026-11-10)",
+  "milestone": "D237–D239 (078f9f2 = logika HEAD 617d25f): pełna regresja m0–m12 + v3 2026-11-15 – alarmy = progi sprzed D238 (start 180 s) + drzewko zjada > 80% piasku (m10); style-* i z24-* jako punkty odniesienia",
   "phase": 1,
   "runner": "scripts/sim/headless_runner.gd (+ sim_session.gd)",
   "runner_args": [
@@ -2591,12 +2591,12 @@
     "helpers_novice_d97": "aktywne – żółte (Spowiednik ×0,88 → P-082)",
     "scenario_checks_session": "aktywne (kontrole na metrykach sesji – sim_run.py, Q-249)"
   },
-  "commit": "a16ba97",
-  "dirty": true,
+  "commit": "078f9f2",
+  "dirty": false,
   "data_hashes": {
     "data/alembic_table.json": "7adef3bfea66",
-    "data/audio.json": "b77d5ed3d03d",
-    "data/balance.json": "6fb5739ca1e8",
+    "data/audio.json": "3dd410a5d47f",
+    "data/balance.json": "3849d579375e",
     "data/characters/butcher.tres": "0c7bace66f50",
     "data/characters/clockmaker.tres": "e99b0d95efae",
     "data/characters/condemned.tres": "049fb35c81a8",
@@ -2604,13 +2604,13 @@
     "data/characters/penitent.tres": "57c87f78c77d",
     "data/choir_specials.json": "d44b7cea6e92",
     "data/chute_upgrades.json": "44bf67ef7821",
-    "data/circles.json": "8bc25bef9824",
-    "data/counter_items.json": "63704b2b3e82",
+    "data/circles.json": "794853230cd0",
+    "data/counter_items.json": "6838d66d6ab0",
     "data/crystals/garnet.tres": "02c513a88bdc",
     "data/crystals/onyx.tres": "fadb41860737",
     "data/crystals/opal.tres": "2cdb53ef50d0",
     "data/crystals/quartz.tres": "c1e81f08741c",
-    "data/effects_catalog.json": "64a2fe84099e",
+    "data/effects_catalog.json": "23c68f2e35da",
     "data/envelopes/ash.tres": "5f9350caada9",
     "data/envelopes/black.tres": "d7caad3502e9",
     "data/envelopes/fine_print.tres": "41f7d9ee3449",
@@ -2673,7 +2673,7 @@
     "data/fate_cards/scrap_heap.tres": "00954a5664b2",
     "data/fate_cards/seized_gears.tres": "839b7b067b91",
     "data/fate_cards/shaking_hands.tres": "8957c771c817",
-    "data/fate_cards/shuffle_the_line.tres": "f857bf22befa",
+    "data/fate_cards/shuffle_the_line.tres": "3d694508e3c9",
     "data/fate_cards/snuffed_candle.tres": "a4ecc63116b7",
     "data/fate_cards/soul_tide.tres": "3d1883bb1fe8",
     "data/fate_cards/steady_candles.tres": "d4ac17fe9425",
@@ -2690,20 +2690,20 @@
     "data/fate_cards/wax.tres": "1ee1846228ec",
     "data/fate_cards/whetstone.tres": "6ac166b2c25d",
     "data/fate_cards/year_reclaimed.tres": "7963bbc7cab4",
-    "data/helpers/confessor.tres": "a2200610d6e3",
-    "data/helpers/executioner.tres": "85af26da24d3",
+    "data/helpers/confessor.tres": "836f448bf762",
+    "data/helpers/executioner.tres": "c8b88ae17f7c",
     "data/intro.json": "55e4d89505cf",
     "data/machines/acid_vat.tres": "c047c1913e48",
     "data/machines/blood_jar.tres": "5b6caf78d008",
     "data/machines/breath_chamber.tres": "e7c4b34b94bc",
     "data/machines/cage_of_shame.tres": "92a0b13fb5d2",
-    "data/machines/clock_collar.tres": "8f79517e8741",
+    "data/machines/clock_collar.tres": "d6ed26db3a64",
     "data/machines/coil_of_fate.tres": "9fd078dd9581",
     "data/machines/glass_walk.tres": "2d1ed8c78167",
     "data/machines/great_wheel.tres": "26413cf5d2fd",
-    "data/machines/iron_maiden.tres": "0b9f6d0a937e",
+    "data/machines/iron_maiden.tres": "8c846562c013",
     "data/machines/key_chest.tres": "466a1ab766da",
-    "data/machines/needle_chair.tres": "fc968fc4b33f",
+    "data/machines/needle_chair.tres": "65d667202576",
     "data/machines/sand_cage.tres": "a135c9c40f1d",
     "data/parts/scrap.tres": "8e76aa5d0647",
     "data/perks/borrowed_minute.tres": "f0290d0e9eac",
@@ -2735,7 +2735,7 @@
     "data/perks/sand_reserve.tres": "09d2a07112c4",
     "data/perks/scrap_stash.tres": "4d4357814910",
     "data/perks/slow_grains.tres": "d159641fa091",
-    "data/perks/steady_hand.tres": "4427495fe0c1",
+    "data/perks/steady_hand.tres": "d1f79a98d995",
     "data/perks/third_hand.tres": "1ec4a92242c5",
     "data/perks/torn_corner.tres": "f2cc79f7fdf3",
     "data/perks/turned_glass.tres": "92879f8a0dba",
@@ -2781,16 +2781,9 @@
     "data/shackles/slaughterhouse_shut.tres": "1058e5c83491",
     "data/shackles/usury.tres": "ce68b7cae8e6",
     "data/shackles/year_thief.tres": "3605b0a8c989",
-    "data/sins/envy.tres": "f3de37268e3c",
-    "data/sins/gluttony.tres": "2e7fb415d4c7",
-    "data/sins/greed.tres": "402239c1c6f5",
-    "data/sins/lust.tres": "721cd1118498",
-    "data/sins/pride.tres": "aa923677f264",
-    "data/sins/sloth.tres": "25e1d66b224c",
-    "data/sins/wrath.tres": "b7e5ce0ff316",
-    "data/stats.json": "86aff086a0c9",
+    "data/stats.json": "00838ec0cb35",
     "data/trophies.json": "5bca494d84cb",
-    "data/tutorial.json": "6b1acbfa0069",
+    "data/tutorial.json": "bd7e926a367d",
     "data/upgrade_nodes/drive_dc_0.tres": "707f2732ca19",
     "data/upgrade_nodes/drive_dc_1.tres": "38f08b86486e",
     "data/upgrade_nodes/drive_dc_2.tres": "5c61ed345c43",
@@ -2798,13 +2791,13 @@
     "data/upgrade_nodes/drive_dc_4.tres": "abe7656beaf4",
     "data/upgrade_nodes/drive_dc_5.tres": "6ad0bfc25f38",
     "data/upgrade_nodes/drive_dc_6.tres": "3c6bb51c12d3",
-    "data/upgrade_nodes/drive_hs_0.tres": "bcd9855b0a4f",
-    "data/upgrade_nodes/drive_hs_1.tres": "f04acd430c47",
-    "data/upgrade_nodes/drive_hs_2.tres": "06f5bde13e25",
-    "data/upgrade_nodes/drive_hs_3.tres": "d743ede68941",
-    "data/upgrade_nodes/drive_hs_4.tres": "4a8378959a88",
-    "data/upgrade_nodes/drive_hs_5.tres": "6ace1b1916f8",
-    "data/upgrade_nodes/drive_hs_6.tres": "ab0eacefe98c",
+    "data/upgrade_nodes/drive_hs_0.tres": "c5b7580c69f0",
+    "data/upgrade_nodes/drive_hs_1.tres": "8f3f12eebed5",
+    "data/upgrade_nodes/drive_hs_2.tres": "ff7d0cfb167b",
+    "data/upgrade_nodes/drive_hs_3.tres": "c84587aa5e0a",
+    "data/upgrade_nodes/drive_hs_4.tres": "5c3fad2761c0",
+    "data/upgrade_nodes/drive_hs_5.tres": "66aad3ae44a3",
+    "data/upgrade_nodes/drive_hs_6.tres": "b89baef56ead",
     "data/upgrade_nodes/drive_keystone.tres": "1c2f400c4d77",
     "data/upgrade_nodes/drive_notable.tres": "f6b0a7c00cbf",
     "data/upgrade_nodes/drive_sp_0.tres": "fc7656ade6a8",
@@ -2828,9 +2821,9 @@
     "data/upgrade_nodes/floor_tr_3.tres": "ef239caa00cc",
     "data/upgrade_nodes/hook_keystone.tres": "04937280f62b",
     "data/upgrade_nodes/hook_rc_3.tres": "529384302ce9",
-    "data/upgrade_nodes/hook_rg_0.tres": "5ac3e5c2b472",
-    "data/upgrade_nodes/hook_rg_1.tres": "58833e38cf7f",
-    "data/upgrade_nodes/hook_rg_2.tres": "7b1c45758a35",
+    "data/upgrade_nodes/hook_rg_0.tres": "b09877d94e55",
+    "data/upgrade_nodes/hook_rg_1.tres": "4bfd6e479824",
+    "data/upgrade_nodes/hook_rg_2.tres": "1ca17fe1c7bb",
     "data/upgrade_nodes/hook_so_0.tres": "0549bfbc1a8d",
     "data/upgrade_nodes/hook_so_1.tres": "5092736992c7",
     "data/upgrade_nodes/hook_so_2.tres": "315c985b70c2",
@@ -2960,7 +2953,8 @@
     "continue_run",
     "select_circle",
     "skip_tutorial",
-    "reset_tutorial"
+    "reset_tutorial",
+    "pay_tribute"
   ],
   "events_known": [
     "life_started",
@@ -3131,9 +3125,15 @@
     "run_cleared",
     "run_suspended",
     "circle_selected",
-    "quit_requested"
+    "quit_requested",
+    "wave_lost",
+    "tribute_announced",
+    "tribute_demanded",
+    "tribute_paid",
+    "tribute_missed",
+    "ring_forged"
   ],
-  "updated": "2026-11-10",
+  "updated": "2026-11-15",
   "bot_profiles": {
     "losowy": "random",
     "bezczynny": "idle",
@@ -3161,5 +3161,122 @@
   "scenario_keys_m9": "krag 0 (domyślnie, = Meta.circle_unlocked); `_meta: <profil>` w wariancie (własny profil meta); nadpisania `circles.<n>.<pole>`, `shackles.<id>.<pole>`, `shackles/<id>.<pole>` (tag, is_final, effects.0.stat – wymuszony wybór Kajdan)",
   "scenario_keys_m10": "max_ticks (od M10 kampanie 96 000 = 80 min – M9 cięło na 20:00); nadpisania definicji węzłów `upgrade_nodes/<id>.<pole>` (value, stat, op, extra – lista słowników); `bot.upgrades`, `bot.economy_patch` w wariancie; od 2026-11-08: kampanie na seedach rozstawionych o ≥ 1000 (seed życia = seed + nr życia – 4000/4001/4002 to przesunięte kopie); metryki sand_net_rate_{60,180}s_active (okno w czasie bez pauz), dragnet_waves_n/dragnet_share/dragnet_victims_n (wave_fell.dragnet), kill_cap_final (extra_totals), lever7_bought (spring_bc_6; tally_* usunięte)",
   "scenario_keys_m11": "pozwol_zablokowane (domyślnie: postać ≠ condemned → --allow-locked); `_krag: n` w wariancie (Krąg na wariant – ekran Paktu); `bot.pact: none|first|<id>`; delta_postaci {metryka, odniesienie, prog, zycie, alarm} → wynik.json delta_postaci (H4, pary seedów); kontrola `postac:`; wiersze z kolumną character; metryki sesji słownikowe (unlock_life_index.<id>, pact_pick_share.<id>); nadpisania `characters.*`, `characters/<id>.{start_machine,bane,unlock}`, `schematics/<id>.cost`; bot_strategy use_start_machine (domyślnie true)",
-  "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)"
+  "scenario_keys_m12": "kontrole na metrykach sesji (metrics.SESSION_METRICS, np. first_life_s, tutorial_repeats, tutorial_flags_seen) – liczone per sesja; bot `nowicjusz` (novice) z parametrami `novice`; nadpisania `tutorial.*` (queue_max, queue_ttl_s, …)",
+  "d247_lombard": {
+    "date": "2026-11-14",
+    "commit": "4a5e29e + niezacommitowane D249 (gałąź z-czesci-ciala)",
+    "note": "Punkt odniesienia po D248/D249 (Q-297). Reszta pliku (data_hashes, actions_known, events_known) nie przepisana – patrz `sim_run.py --stan` (35 plików data/ zmienionych od a16ba97); pełne przeliczenie po merge do main.",
+    "metrics_added": [
+      "body_part_share",
+      "body_part_sand_by_part",
+      "body_parts_sold_n",
+      "sacrifice_first_at_s",
+      "sacrifice_sand_share",
+      "head_given",
+      "head_given_at_s",
+      "head_only_rate",
+      "body_gone_rate",
+      "tribute_demanded_n",
+      "tribute_missed_n",
+      "tribute_paid_n",
+      "tribute_sand_lost_s",
+      "tribute_sand_lost_by_n",
+      "tribute_requested_by_n",
+      "tribute_sand_lost_share",
+      "tribute_death_by_miss"
+    ],
+    "metrics_removed": [
+      "grupa lat `chapel` w years_gain_by_group (Lata za części usunięte w D249)"
+    ],
+    "scenarios": [
+      "sim/scenariusze/d247/d247_regresja.yaml",
+      "d247_czesci",
+      "d247_koniec",
+      "d247_koniec_konta",
+      "d247_kary",
+      "d247_glowa",
+      "d247_glowa2",
+      "d247_danina_kara",
+      "d247_danina_pozno",
+      "d247_weryfikacja",
+      "d247_weryfikacja_c0"
+    ],
+    "scenarios_archived": [
+      "sim/scenariusze/archiwum/m4_kaplica_krysztaly.yaml",
+      "sim/scenariusze/archiwum/m6_kaplica.yaml"
+    ],
+    "result": "sim/wyniki/2026-11-14-d247-lombard/",
+    "regression": "d247_regresja (krwawy/duszny/pol-na-pol × nowe/konto-srednie × 5 seedów): przed (4a5e29e) = po – mediany identyczne; losowy: życie 195 → 343 s (srednie), 115 → 165 s (nowe) – sprzedaje części od startu",
+    "baseline": {
+      "life_length_s_nie_konto_srednie": {
+        "krwawy": 370.3,
+        "duszny": 288.7,
+        "pol-na-pol": 300.4,
+        "losowy_przed": 195.0,
+        "losowy_po": 342.8
+      },
+      "life_length_s_nie_konto_nowe": {
+        "krwawy": 211.5,
+        "duszny": 201.2,
+        "pol-na-pol": 209.7,
+        "losowy_przed": 115.0,
+        "losowy_po": 165.0
+      },
+      "lombard_wszystkie_koniec_mnoznik_zycia": {
+        "nowe": [
+          4.96,
+          4.19,
+          3.88
+        ],
+        "srednie": [
+          3.25,
+          3.82,
+          3.78
+        ],
+        "pozne": [
+          3.44,
+          4.7,
+          3.86
+        ]
+      },
+      "kary_lombardu_koszt_zycia_pct": 4,
+      "glowa_60_mnoznik_zycia": {
+        "nowe": [
+          1.49,
+          2.47,
+          1.42
+        ],
+        "srednie": [
+          1.43,
+          1.98,
+          1.49
+        ]
+      },
+      "danina_zadana_kara_s": [
+        20,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120
+      ],
+      "danina_nie_placi_udzial_zycia_nowa_vs_stara": [
+        0.53,
+        0.31
+      ]
+    },
+    "elements": {
+      "lombard_czesci": "aktywne (2026-11-15: zestaw 1 sztuka ×1,6–2,0 – granica D7; P-096 aktual. ×0,5)",
+      "lombard_glowa": "aktywne (2026-11-15: Głowa 300 w 4 częściach + Głowa ×2,07 – czerwone; P-096 aktual. ×0,5)",
+      "danina_kara_d246": "aktywne (zielone)",
+      "kaplica": "nieaktualne (usunięta w D249; scenariusze w archiwum/)"
+    },
+    "open": [
+      "P-095 (skala sand_s ×0,2)",
+      "Q-301 (polityka `sacrifice_after_s` – czas gry w bocie)"
+    ]
+  }
 }

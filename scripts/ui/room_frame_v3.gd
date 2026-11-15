@@ -127,6 +127,7 @@ func _build_top() -> void:
 		J4Bits.label(tr("UI_ESC"), &"LabelLabel", Pal.FLESH_DARK)], 16)
 	back.custom_minimum_size = Vector2(282, CHIP_H)
 	J4Bits.clickable(back, func() -> void: back_pressed.emit())
+	TutorialHint.tag(back, "room_back")  # samouczek modalny (D250) – rejestr docs/grafika/hint_targets.md
 	var title := J4Bits.label(tr(title_key), &"LabelPlaque", Pal.BONE)
 	title.position = Vector2(344, 22)
 	add_child(title)
@@ -153,16 +154,23 @@ func _build_top() -> void:
 	var right := HBoxContainer.new()
 	right.add_theme_constant_override(&"separation", 14)
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	right.add_child(_res_chip(&"icon_blood", _blood, 114))
-	right.add_child(_res_chip(&"icon_soul", _souls, 110))
-	right.add_child(_res_chip(&"icon_scrap", _scrap, 78))
+	right.add_child(_tagged(_res_chip(&"icon_blood", _blood, 114), ["blood", "currency"]))
+	right.add_child(_tagged(_res_chip(&"icon_soul", _souls, 110), ["souls"]))
+	right.add_child(_tagged(_res_chip(&"icon_scrap", _scrap, 78), ["scrap"]))
 	var slots_tail := J4Bits.label(tr("UI_BR_SLOTS"), &"LabelLabel", Pal.FLESH_DARK)
-	right.add_child(_res_chip(&"icon_slot", _slots, 200, slots_tail))
-	_timer_box = _res_chip(&"ui_hourglass_small", _timer, 122)
+	right.add_child(_tagged(_res_chip(&"icon_slot", _slots, 200, slots_tail), ["slots"]))
+	_timer_box = _tagged(_res_chip(&"ui_hourglass_small", _timer, 122), ["hourglass"])
 	right.add_child(_timer_box)
 	add_child(right)
 	_right = right
 	_place_right()
+
+
+## Samouczek modalny (D250): te same id co w Piwnicy – cel znajduje się także nad ramą pomieszczenia.
+static func _tagged(b: J4Box, ids: Array) -> J4Box:
+	for id: String in ids:
+		TutorialHint.tag(b, id)
+	return b
 
 
 func _chip(at: Vector2, items: Array, sep := 10) -> J4Box:

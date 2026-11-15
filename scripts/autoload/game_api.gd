@@ -95,6 +95,8 @@ const WHY_DECISION_OPEN: StringName = &"decision_open"
 const WHY_LOCKED_CIRCLE: StringName = &"circle_locked"
 ## Kamienie, w ktorych ekrany pomieszczen dzialaja (open_room) – od M7 wszystkie (Hakownia/Piec).
 const ROOM_SCREEN_MILESTONES: Array[String] = ["M4", "M6", "M7"]
+## Prawdziwe smierci (dymki demona przechodza na kolejne zycie – Q-034b): koniec piasku i oddanie calego ciala (D249).
+const DEATH_REASONS: Array[StringName] = [&"sand_out", &"body_gone"]
 
 ## > 0: advance() konczy zycie powodem &"max_ticks" po tylu tickach (runner: --max-ticks). 0 = bez limitu.
 var max_ticks: int = 0
@@ -139,10 +141,11 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	menu_open = false
 	main_menu_open = false
 	_tree_from_menu = false
-	# Dymki demona przechodza na nowe zycie tylko po prawdziwej smierci (np. TUT_FIRST_DEATH przed „Again. Life n.”).
+	# Dymki demona przechodza na nowe zycie tylko po prawdziwej smierci (DEATH_REASONS; np. TUT_FIRST_DEATH przed
+	# „Again. Life n.”, DEMON_BODY_GONE).
 	# Q-034b: biezacy dymek konczy sie w starym zyciu zdarzeniem demon_speech_ended {reason: carried}, a w nowym
 	# wraca demon_speech z carried: true (metryki dymkow licza tylko carried == false).
-	var carry: Array = Run.demon.hand_over() if Run.demon != null and Run.end_reason == &"sand_out" else []
+	var carry: Array = Run.demon.hand_over() if Run.demon != null and DEATH_REASONS.has(Run.end_reason) else []
 	var overrides: Variant = opts.get("overrides", {})
 	if overrides is Dictionary:
 		for path: Variant in overrides:
@@ -235,6 +238,9 @@ func available_actions() -> Array[Dictionary]:
 	if menu_open and alive:
 		GameMenu.pause_actions(out)
 		return out
+	if TutorialSystem.modal_active():  # D250: okno samouczka – tylko tutorial_next (+ Esc / quit)
+		GameMenu.tutorial_modal_actions(out, alive)
+		return out
 	out.append(_action(&"noop", KIND_WAIT, {}, {}, alive, why, "ACTION_NOOP"))
 	var has_speech := alive and Run.demon != null and not Run.demon.current.is_empty()
 	out.append(_action(&"dismiss_speech", KIND_UI, {}, {}, has_speech,
@@ -288,6 +294,11 @@ func available_actions() -> Array[Dictionary]:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
 	return out
+
+
+## D250: otwarte okno samouczka (pola jak tutorial_step) albo {} – UI sprawdza po otwarciu ekranu.
+func tutorial_active() -> Dictionary:
+	return TutorialSystem.active_json()
 
 
 ## Z24 (D225, D228): pay_tribute {currency: blood|souls} – tylko w oknie decyzji Daniny (stan demanded);
@@ -495,12 +506,18 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 		var ck := Run.backroom.can_use_key(t)
 		out.append(_action(&"use_key", KIND_BACKROOM, {"target": String(t)}, {"keys": 1}, bool(ck["ok"]), ck["why"],
 			"ACTION_USE_KEY"))
+	# D249 (Rzeznia): jedna akcja na rodzaj czesci, poki zostaly sztuki; po Glowie reszta why head_gone.
 	for sp: Variant in DB.sacrifices:
 		var part := StringName(str((sp as Dictionary).get("part", "")))
+		var left := Run.backroom.parts_left(part)
+		if left <= 0:
+			continue
 		var cs := Run.backroom.can_sacrifice(part)
 		var a := _action(&"sacrifice", KIND_BACKROOM, {"part": String(part)}, {}, bool(cs["ok"]), cs["why"],
 			"ACTION_SACRIFICE")
-		a["preview"] = {"sand_s": DB.balance.resolve_num((sp as Dictionary).get("sand_s", 0))}
+		a["preview"] = {"sand_s": Run.backroom.sand_for(part), "left": left,
+			"count": BackroomSystem.part_count(part), "head": BackroomSystem.is_head(part),
+			"fatal": Run.backroom.is_fatal(part)}
 		out.append(a)
 	for it: Variant in DB.counter_items:
 		var item := StringName(str((it as Dictionary).get("id", "")))
@@ -642,6 +659,7 @@ func decide(action: Dictionary) -> Dictionary:
 	var listed := _find_listed(id, params)
 	if listed.is_empty() or not bool(listed.get("enabled", false)):
 		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() else "unlisted"
+		why = String(TutorialSystem.WHY_MODAL) if listed.is_empty() and TutorialSystem.modal_active() else why
 		EventBus.emit(&"action", {"id": String(id), "params": params, "ok": false, "reason": why})
 		return {"ok": false, "reason": String(REASON_NOT_AVAILABLE), "result": {"why_disabled": why}}
 	EventBus.emit(&"action", {"id": String(id), "params": params, "ok": true})
@@ -651,6 +669,8 @@ func decide(action: Dictionary) -> Dictionary:
 			pass
 		&"dismiss_speech":
 			result = {"dismissed": Run.demon.dismiss()}
+		&"tutorial_next":
+			result = TutorialSystem.next()
 		&"pay_tribute":
 			result = Run.tribute.pay(StringName(str(listed["params"]["currency"])))
 		&"debug_add_sand":
@@ -1308,6 +1328,7 @@ func snapshot() -> Dictionary:
 		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": start_flow_json(),
 		"menu": menu_json(),
+		"tutorial": tutorial_active(),
 		"actions": _actions_json(),
 	}
 
@@ -1404,6 +1425,9 @@ func _settle_m4(summary: Dictionary) -> void:
 		summary["keys_used"] = Run.backroom.keys_used.duplicate()
 		summary["keys_left"] = Run.keys
 		summary["sacrificed"] = Run.backroom.sacrificed.map(func(x: Dictionary) -> String: return str(x["part"]))
+		summary["sacrifice_sand_s"] = Run.backroom.sacrifice_sand_s()
+		summary["head_given"] = Run.backroom.head_given
+		summary["head_only"] = Run.backroom.head_only
 		var built_at: float = -1.0
 		if Run.backroom.opened_at.has(&"scrapyard"):
 			built_at = DB.balance.ticks_to_s(int(Run.backroom.opened_at[&"scrapyard"]))

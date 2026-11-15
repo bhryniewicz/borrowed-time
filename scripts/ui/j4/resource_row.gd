@@ -20,7 +20,11 @@ const STRIP_Y := MINI_Y + MINI_H + 4  # pasek Lat do Progu (feedback 14.11) pod 
 const H := STRIP_Y + YearsStripJ4.H
 const BIG_ICON := 36
 const MINI_ICON := 22
-const PAD_X := 6
+const PAD_X := 4  # wnętrze plakietki małej waluty (lewo)
+const BIG_PAD := 6  # Krew / Dusze od krawędzi wiersza
+const PAD_R := 6
+const MINI_SEP := 6
+const MINI_OUT := 11  # rząd małych walut wystaje o tyle poza W z obu stron (panel 356: x 18−11 … 338+11)
 const REFRESH_S := 0.5
 ## [klucz, id ikony, klucz nazwy w podpowiedzi]
 const MINI := [
@@ -38,6 +42,9 @@ var _mini_row: HBoxContainer
 var _mini: Dictionary = {}  # klucz → {box: J4Box, label: Label}
 var _strip: YearsStripJ4
 var _dirty := true
+## Samouczek modalny (D250): strefy-cele `blood` / `streak` (ikona + liczba Krwi) i `souls` (Dusze) – bez rysowania.
+var _blood_zone: Control
+var _souls_zone: Control
 var _t := 0.0
 
 
@@ -52,13 +59,19 @@ func _init() -> void:
 	_souls_icon = _hot(UiAssets.boxed(&"icon_soul", Vector2(BIG_ICON, BIG_ICON)))
 	_mini_row = HBoxContainer.new()
 	_mini_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mini_row.add_theme_constant_override(&"separation", 10)
+	_mini_row.add_theme_constant_override(&"separation", MINI_SEP)
 	_mini_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_mini_row.position = Vector2(0, MINI_Y)
-	_mini_row.size = Vector2(W, MINI_H)
+	# D250 (Lata `n/Próg`): rząd na całą szerokość wnętrza panelu (od lewej krawędzi do `ink` przy ekranie)
+	_mini_row.position = Vector2(-MINI_OUT, MINI_Y)
+	_mini_row.size = Vector2(W + 2 * MINI_OUT, MINI_H)
 	add_child(_mini_row)
 	for m: Array in MINI:
 		_mini[m[0]] = _make_mini(m[1], m[2])
+		TutorialHint.tag(_mini[m[0]]["box"], String(m[0]))  # years, scars, slots, scrap
+	TutorialHint.tag(self, "currency")
+	TutorialHint.tag(_mini[&"years"]["box"], "shackles")  # v4 bez rzędu Kajdan w HUD – Lata/Próg najbliżej
+	_blood_zone = _zone(["blood", "streak"])
+	_souls_zone = _zone(["souls"])
 	_strip = YearsStripJ4.new()
 	_strip.name = "YearsStrip"
 	_strip.position = Vector2(PAD_X, STRIP_Y)
@@ -75,7 +88,7 @@ func _big_label() -> Label:
 
 
 func _make_mini(icon: StringName, name_key: String) -> Dictionary:
-	var box := J4Box.make([[Pal.INK, 3]], Pal.VOID, 3, Vector4(PAD_X, 0, 10, 0))
+	var box := J4Box.make([[Pal.INK, 3]], Pal.VOID, 3, Vector4(PAD_X, 0, PAD_R, 0))
 	box.custom_minimum_size = Vector2(0, MINI_H)
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	box.tooltip_text = tr(name_key)
@@ -98,7 +111,7 @@ func _make_mini(icon: StringName, name_key: String) -> Dictionary:
 ## Najechanie: liczba `bone`, ramka wewnętrzna `flesh-dark` 2 (makieta `.m.hov`).
 static func _hover(box: J4Box, l: Label, on: bool) -> void:
 	box.rings = [[Pal.INK, 3], [Pal.FLESH_DARK, 2]] if on else [[Pal.INK, 3]]
-	box.pad = Vector4(PAD_X - 2, 0, 8, 0) if on else Vector4(PAD_X, 0, 10, 0)
+	box.pad = Vector4(PAD_X - 2, 0, PAD_R - 2, 0) if on else Vector4(PAD_X, 0, PAD_R, 0)
 	box.restyle()
 	l.add_theme_color_override(&"font_color", Pal.BONE if on else Pal.BONE_SHADE)
 
@@ -156,7 +169,10 @@ func refresh() -> void:
 	_souls.text = str(Run.souls)
 	var cp: Dictionary = snap.get("cellar_panel", {})
 	var st: Dictionary = cp.get("scar_tree", {})
-	_set_mini(&"years", str(int(float(snap.get("years", 0.0)))))
+	# Lata jako `lata / Próg` (decyzja autora 14.11 – samouczek; Próg z widoku Lat `run.years_state.threshold`)
+	var thr := int(float((snap.get("years_state", {}) as Dictionary).get("threshold", 0.0)))
+	var yrs := int(float(snap.get("years", 0.0)))
+	_set_mini(&"years", "%d/%d" % [yrs, thr] if thr > 0 else str(yrs))  # jak Gniazda `used/total` (bez spacji)
 	_set_mini(&"scars", str(int(st.get("scars", Meta.scars))))
 	_set_mini(&"slots", "%d/%d" % [Run.slots_used, Run.slots_total])
 	_set_mini(&"scrap", str(Run.scrap))
@@ -195,15 +211,30 @@ func _set_mini(key: StringName, text: String) -> void:
 		l.text = text
 
 
-## Krew od lewej (PAD_X), Dusze do prawej; środki wiersza na y BIG_H / 2.
+## Krew od lewej (BIG_PAD), Dusze do prawej; środki wiersza na y BIG_H / 2.
 func _place() -> void:
 	_blood.reset_size()
 	_souls.reset_size()
 	var cy := BIG_H / 2.0
-	_at(_blood_icon, PAD_X, cy)
-	_at(_blood, PAD_X + BIG_ICON + 10, cy)
-	_at(_souls_icon, W - PAD_X - BIG_ICON, cy)
-	_at(_souls, W - PAD_X - BIG_ICON - 10 - _souls.size.x, cy)
+	_at(_blood_icon, BIG_PAD, cy)
+	_at(_blood, BIG_PAD + BIG_ICON + 10, cy)
+	_at(_souls_icon, W - BIG_PAD - BIG_ICON, cy)
+	_at(_souls, W - BIG_PAD - BIG_ICON - 10 - _souls.size.x, cy)
+
+
+	_blood_zone.position = Vector2(0, 0)
+	_blood_zone.size = Vector2(_blood.position.x + _blood.size.x + BIG_PAD, BIG_H)
+	_souls_zone.position = Vector2(_souls.position.x - BIG_PAD, 0)
+	_souls_zone.size = Vector2(W - _souls_zone.position.x, BIG_H)
+
+
+func _zone(ids: Array) -> Control:
+	var z := Control.new()
+	z.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for id: String in ids:
+		TutorialHint.tag(z, id)
+	add_child(z)
+	return z
 
 
 func _at(c: Control, x: float, cy: float) -> void:

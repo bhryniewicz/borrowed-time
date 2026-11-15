@@ -1,0 +1,83 @@
+# D249 · weryfikacja propozycji skali Lombardu (nadpisania backroom.sacrifice.<część>.sand_s w pamięci). Jedna zmiana naraz: skala sand_s (kary bez zmian).
+nazwa: d247-weryfikacja
+hipoteza: 'Zmniejszenie sand_s części i Głowy (C1: 10/15/20/30/40, Głowa 200; C2: 15/25/30/45/60, Głowa 300 = ok. 0,33× / 0,5× obecnych) sprowadza skok życia i Blizn do ≤ 1,8× przy sprzedaży na końcu życia'
+kryterium: life_length_s(wariant)/life_length_s(nie) ≤ 1,8 i scars_per_life ≤ 1,8× u krwawego, dusznego i pol-na-pol (konto średnie); wariant zostaje, gdy najwyższy iloraz ≤ 1,8
+typ: ab
+warianty:
+- _etykieta: nie
+- _etykieta: C1-wszystkie-koniec
+  bot.economy_patch: &id001
+    sacrifice:
+    - leg
+    - hand
+    - eye
+    - ear
+    - finger
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 10
+  backroom.sacrifice.ear.sand_s: 15
+  backroom.sacrifice.eye.sand_s: 20
+  backroom.sacrifice.hand.sand_s: 30
+  backroom.sacrifice.leg.sand_s: 40
+  backroom.sacrifice.head.sand_s: 200
+- _etykieta: C1-glowa-60
+  bot.economy_patch: &id002
+    sacrifice:
+    - head
+    sacrifice_head: true
+    sacrifice_below_sand_s: 60
+  backroom.sacrifice.finger.sand_s: 10
+  backroom.sacrifice.ear.sand_s: 15
+  backroom.sacrifice.eye.sand_s: 20
+  backroom.sacrifice.hand.sand_s: 30
+  backroom.sacrifice.leg.sand_s: 40
+  backroom.sacrifice.head.sand_s: 200
+- _etykieta: C2-wszystkie-koniec
+  bot.economy_patch: *id001
+  backroom.sacrifice.finger.sand_s: 15
+  backroom.sacrifice.ear.sand_s: 25
+  backroom.sacrifice.eye.sand_s: 30
+  backroom.sacrifice.hand.sand_s: 45
+  backroom.sacrifice.leg.sand_s: 60
+  backroom.sacrifice.head.sand_s: 300
+- _etykieta: C2-glowa-60
+  bot.economy_patch: *id002
+  backroom.sacrifice.finger.sand_s: 15
+  backroom.sacrifice.ear.sand_s: 25
+  backroom.sacrifice.eye.sand_s: 30
+  backroom.sacrifice.hand.sand_s: 45
+  backroom.sacrifice.leg.sand_s: 60
+  backroom.sacrifice.head.sand_s: 300
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil: konto-srednie
+krag: 1
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki:
+- life_length_s
+- scars_per_life
+- years_at_death
+- sacrifice_sand_s
+- sacrifices_used
+- head_given_at_s
+- tribute_missed_n
+- actions_rejected
+wiersze:
+- life_length_s
+- scars_per_life
+- years_at_death
+cele:
+- life_length_s

@@ -55,7 +55,7 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 | `crystals: [id]`, `insert: [id]` | kupno z oferty, kolejność wkładania | BotBase |
 | `keys: [cel]` | kolejność użycia Klucza | BotBase (+ start życia w `bot_strategy.gd`) |
 | `debug_keys: n` | n Kluczy na start życia (`debug_add_key`, wymaga `pozwol_debug: true`) – zastępuje Kartę KEY do M8 | `bot_strategy.gd` (Analityk) |
-| `sacrifice: [część]`, `sacrifice_below_sand_s` | Kaplica (gdy otwarta) w kolejności listy, gdy piasek < próg | `bot_strategy.gd` (Analityk) |
+| `sacrifice: [część]`, `sacrifice_below_sand_s`, `sacrifice_head` | Lombard Ciała (D249, otwarty od startu; Kaplica z Kluczem usunięta) – jedna sztuka na krok, w kolejności listy, gdy piasek < próg (9999 = od razu, 60 = „ostatnia szansa”, kolejne sztuki przy kolejnych spadkach). Części: `finger` ×4, `ear` ×2, `eye` ×2, `hand` ×2, `leg` ×2, `head`. Głowa tylko z `sacrifice_head: true` (`BotBase.allow_head`); Głowa jako ostatnia = śmierć `body_gone`. Domyślnie żaden profil nie sprzedaje (krwawy/duszny/pol-na-pol bez polityki; **losowy** sprzedaje części losowo od startu, bez Głowy) | `bot_strategy.gd` (Mechanik) |
 
 Polityki pomiarowe M4 (scenariusze `m4/`): `domyslna` (DEFAULT_ECONOMY), `czas` = `{discount_below_sand_s: 60, discount_blood_mult: 2, ransom: true}` (obie waluty tylko na czas – porównanie stylów), `chciwy` = jak `czas`, ale `discount_blood_mult: 1`, `spam` = Upust zawsze, gdy stać (stres). Znane słabości DEFAULT_ECONOMY (Mechanik, informacyjnie): krwawy kupuje Kwarc ponad liczbę slotów (pula niewykorzystanych 0,475), oba boty stawiają Złomowisko, choć w M4 Złom nie ma ujścia.
 

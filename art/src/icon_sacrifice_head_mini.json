@@ -1,0 +1,24 @@
+{
+ "id": "icon_sacrifice_head_mini",
+ "out": "assets/sprites/rooms/icon_sacrifice_head_mini.png",
+ "note": "Głowa w masce (8×8; twarz zakryta – zasada 13): Lombard Ciała, bez krwi (oba tryby) (D249, placeholder)",
+ "legend": {
+  ".": null,
+  "B": "bone",
+  "V": "void",
+  "b": "bone-shade",
+  "f": "flesh-dark"
+ },
+ "frames": [
+  [
+   "..VVVV..",
+   ".VBBBbV.",
+   ".VVBVVV.",
+   ".VBBBbV.",
+   ".VBffbV.",
+   "..VbbV..",
+   "..VffV..",
+   "...VV..."
+  ]
+ ]
+}

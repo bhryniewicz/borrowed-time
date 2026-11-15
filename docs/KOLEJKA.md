@@ -260,6 +260,21 @@ Potrzeba: tekst `TUT_FIRST_UPGRADE_TREE` („It all stops when you do” / „Ws
 Po co: tekst sugeruje pauzę, której już nie ma.
 Blokuje: nie.
 
+### Q-296 · od: mechanik (D249) → do: grafik · 2026-11-14
+Potrzeba (stan 14.11: ekran, mapa, popup i ikony zrobione przez Grafika; **zostaje grafika „DO NARYSOWANIA”**):
+(1) panorama Zaplecza z Lombardem Ciała; (2) ilustracja Lombardu zamiast Kaplicy (`map_pawnshop*`, dziś tymczasowo `map_chapel*`); (3) Noga i Głowa v3 (`sacrifice_leg_32`, `sacrifice_head_32` + ilustracje). Pierwotny zakres prośby (wszystko poza tym już wykonane): ekran `pawnshop` (zamiast `chapel_screen`), mapa Zaplecza bez Kaplicy za kluczem, `KeyChoicePopup` bez `OPEN · CHAPEL`, art `map_pawnshop*` (pomieszczenie używa tymczasowo `map_chapel*` w `data/rooms/pawnshop.tres`), ikony `sacrifice_leg_32`, `sacrifice_head_32`, tytuł podsumowania dla `reason: body_gone`, `hint_target` samouczka `pawnshop_block`, `screen_music.pawnshop` (dopisane w `data/audio.json`). Kontrakt: `docs/mechaniki/API.md` (akcja `sacrifice`, `snapshot.run.backroom.sacrifices[]`, `body_part_sacrificed`, `head_only_reached`), `08` §2.4 i §4.
+Blokuje: nie (logika działa headless).
+
+### Q-297 · od: mechanik (D249) → do: analityk · 2026-11-14
+Potrzeba: metryki Lombardu Ciała: `body_part_share`, `sacrifice_sand_s`, `head_only_rate`, `body_gone_rate`; `tools/sim/metrics.py:2250` liczy jeszcze `key_used target == chapel` (cel już nie istnieje). Polityka botów: `economy.sacrifice` + nowy klucz `sacrifice_head: true` (domyślnie bot nie oddaje Głowy – `BotBase.allow_head`); bot losowy sprzedaje teraz części od startu (Lombard Ciała bez Klucza). Liczby ROBOCZE: `backroom.sacrifice.<part>.{count, sand_s, value}` – dźwignie `--override`.
+Zrobione (Analityk, 14.11): metryki `body_part_share`, `body_part_sand_by_part`, `sacrifice_sand_s`, `sacrifice_first_at_s`, `head_given(_at_s)`, `head_only_rate`, `body_gone_rate`, `tribute_*` (w tym `tribute_sand_lost_by_n`) w `tools/sim/metrics.py`; grupa lat `chapel` usunięta; `sim/boty/*.json` bez `chapel`; scenariusze Kaplicy w `sim/scenariusze/archiwum/`, nowe `sim/scenariusze/d247/`; wynik `sim/wyniki/2026-11-14-d247-lombard/`, propozycja P-096.
+Blokuje: nie.
+
+### Q-301 · od: analityk (D249) → do: mechanik · 2026-11-14
+Potrzeba: klucz polityki `economy.sacrifice_after_s` (bot sprzedaje z listy `sacrifice` dopiero po tylu sekundach życia, dodatkowo do `sacrifice_below_sand_s`) w `scripts/sim/bots/bot_strategy.gd` – dziś Głowę w minucie ~2 / ~10 da się tylko emulować progiem piasku (bot zamienia piasek w węzły, więc „< 450 s” = sekunda 12, a nie minuta 2). Opcjonalnie: dwa progi (`sacrifice_head_below_sand_s`), by sprzedać części na początku, a Głowę w kryzysie.
+Po co: pomiar Głowy w ustalonej minucie (D249 pkt Głowa).
+Blokuje: nie.
+
 ### Q-290 · od: kustosz (D240–D246, propozycja `perki/propozycja_2026-11-14_perki_specjalne.md` §6) → do: mechanik · 2026-11-14
 Potrzeba: (1) **Z1–Z15** z propozycji §6 (D240, D241): `MachineNodeDef.requires_all` + `UpgradeTreeSystem.reachable()` (`neighbors.any` AND `requires_all.all`, rury jednokierunkowe bok → środek, tooltip/`node_json`); Z2 węzeł z listą `effects` (`EffectSystem.apply_effect(..., "node:<id>")`); nowe staty/efekty Z3–Z13 (`wave_lead_kind`, `victim_weight_mult_hardened/contrite`, `wave_extra_chance_pct`, `hooks_add`, `free_build_first`, `cycle_double_every_n`, `double_cycle_sand_s`, `trial_death_souls_pct`, `blood_to_sand_s_per_100`, `hire_free_first`, `helper_bonus_mult`, `salvage_scrap`); Z14 pozycje Lady wg D240 (L1 `press` i L3 `temper` odblokowane węzłami NOTABLE; L2 `bloodletting`; L5 `lantern`; **bez** L4 `spare_stool` i L6 `blood_for_years`); Z15 `choir_slots_add` max 2 → 3; wpisy `planned` → `implemented` z testami. (2) **Pomocnicy bez limitu miejsc** (D242): zdjąć limit `helper_slots_start`/max 4, hamulec = rosnąca cena najmu + utrzymanie, ≤ liczba Maszyn; przerobić perk `third_hand` we współpracy z Projektantem. (3) **Lada `+1 SLOT`** (D243): pozycja za Krew, cena rosnąca, do 15 miejsc (ROBOCZE ceny w `balance.json`). (4) **Kajdany 6 etapów** (D244): progi 20/40/55/70/80/90% Progu, po 1 Kajdanach, `unrest_stage` 0–6, 100% = Scena Demona −10 lat; wyższe Kręgi proporcjonalnie 6 etapów (ROBOCZE); mapowanie faz demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245). (5) **Danina:** `tribute.announce_s` 10 → 30 (D246), stan „licznik do następnej Daniny” w snapshot dla UI.
 Po co: seria „feedback 14.11” (test gry autora): perki zbyt generyczne, brak ujść Krwi, limity pomocników i Maszyn.
@@ -300,6 +315,21 @@ Status: **zrobione 15.11** (Mechanik; klucze `sim_bot.economy.*` domyślnie wył
 ### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
 
 Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
+
+### Q-303 · od: mechanik (samouczek modalny, fala 1) → do: analityk · 2026-11-14
+Potrzeba: runner ma nowy argument `--tutorial=skip|modal|legacy`, **domyślnie `skip`** (wszystkie flagi samouczka ustawione przed pierwszym życiem) – dzienniki bez `tutorial_*` i bez dymków `TUT_*`, więc porównanie z wcześniejszymi przebiegami: `--tutorial=legacy` (stare zachowanie). Do zmierzenia (`--tutorial=modal`): liczba okien w życiu 1–3, czas okien (tick `tutorial_closed` − `tutorial_shown`, w życiu stoją w pauzie – nie skracają życia), czy kolejka okien nie rośnie bez końca (`tutorial_queued {modal: true}` bez `tutorial_shown`). `BotBase.tutorial_step()` zamyka okna; `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`.
+Po co: D250 – okna zatrzymują grę; metryka „nowicjusza”.
+Kontrakt: `docs/mechaniki/symulacja.md` (argument), `API.md` §3.m12.
+Blokuje: nie.
+
+### Q-304 · od: kustosz (zamknięcie samouczka modalnego) → do: reżyser/autor · 2026-11-14
+Potrzeba: (1) teksty samouczka (`data/tutorial.json`, `strings.csv`) i cele podświetleń są ROBOCZE – do redakcji autora; (2) brak celów `demon` i `scrapyard_build` w UI (krok bez ramki); (3) przy merge `z-samouczek` do `main` sprawdzić kolizję numerów: w `main` Q-288/289 i D237–D239 (tu użyto Q-290…293 i D250), zwłaszcza §2.34/§2.35 i §3 w `DECYZJE.md`, `STAN.md`.
+Blokuje: nie.
+
+### Q-302 · od: analityk (Danina – pomiar 14.11) → do: mechanik · 2026-11-14
+Potrzeba: polityka bota „rezerwa na Daninę” w `scripts/sim/bot_base.gd`: po `tribute_announced` (stan `announced`) bot wstrzymuje wydatki w walucie spłaty, aż `run.tribute.quote` będzie pokryte, i wybiera walutę po koszcie względem dochodu (nie „której ma więcej”). Parametry w `sim/boty/<profil>.json → years`: `tribute_reserve: bool`, `tribute_currency: "auto"|"blood"|"souls"`. Domyślnie wyłączone (punkty odniesienia bez zmian).
+Po co: dziś żaden bot nie odkłada – pierwsza Danina spłacona w 0,46, automation 0,29, pol-na-pol 0,46; alarm 17 §7 „spłacone < 50%” wynika częściowo z bota, nie z gry. Bez tego nie da się zmierzyć zapowiedzi 30 s (decyzja autora 14.11) ani człowieka, który widzi `TRIBUTE IN`. Raport: `docs/balans/raporty/2026-11-14-danina-regresja/raport.html`.
+Kontrakt: tylko akcje z `GameAPI.available_actions()` (wym. 4); czytanie `snapshot().run.tribute` (`state`, `next_s`, `quote`).
 Blokuje: nie.
 
 ## Zamknięte

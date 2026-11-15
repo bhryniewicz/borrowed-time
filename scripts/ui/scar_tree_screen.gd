@@ -67,8 +67,8 @@ const NODE_MASK := preload("res://shaders/node_mask.gdshader")
 ## Z19: promień zewnętrzny okrągłego węzła wg rodzaju (px ekranu), ramka RING_W, ikona ICON_FRAC średnicy.
 const R_KIND := {"minor": 42.0, "root": 50.0, "notable": 48.0, "junction": 50.0, "pact": 58.0, "capstone": 54.0}
 const RING_W := 3.0
-const ICON_FRAC := 0.8
-const ICON_K := 2.32  # bok kafla ikony / promień przycięcia (slice v3)
+const ICON_FRAC := 0.86
+const ICON_K := 1.7  # bok kafla ikony / promień przycięcia (v4 15.11: rysunek ~66 % średnicy węzła, bez ucinania)
 const SHADOW := Vector2(6, 6)
 ## Przygaszenie ikon [nasycenie, mnożnik RGB]: dostępny – lekko, niedostępny – do 40 % (plan §3).
 const DIM_OPEN := [0.9, Vector3(0.8, 0.78, 0.8)]
@@ -661,6 +661,10 @@ func _sync_nodes() -> void:
 			var mat := ic.material as ShaderMaterial
 			mat.set_shader_parameter(&"sat", dim[0])
 			mat.set_shader_parameter(&"mul", dim[1])
+		# samouczek modalny (D250): korzeń `perk_root`, każdy perk `perk_<id>`, pierwszy do wyrycia `scar_perk_open`
+		TutorialHint.tag(ic, "perk_root" if id == "root" else "perk_%s" % id)
+		if st == &"open" or st == &"poor":
+			TutorialHint.tag(ic, "scar_perk_open")
 		_icons_layer.add_child(ic)
 		_icons[id] = ic
 		_apply_seq(id)
@@ -788,9 +792,12 @@ func _build_top() -> void:
 	sr.add_child(sv)
 	sc.add_child(sr)
 	row.add_child(sc)
+	TutorialHint.tag(sc, "scar_tree_scars")  # samouczek modalny (D250)
+	TutorialHint.tag(sc, "scars")
 	# Z19: RESET TREE – tabliczka (utrata postępu potwierdzana w oknie KEEP / RESET ALL)
 	_reset_btn = PlaqueButton.make(tr("UI_RESET_TREE"), Vector2(320, 64))
 	_reset_btn.name = "Reset"
+	TutorialHint.tag(_reset_btn, "scar_tree_reset")  # samouczek modalny (D250)
 	_reset_btn.focus_mode = Control.FOCUS_NONE
 	_reset_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_reset_btn.pressed.connect(_open_modal)

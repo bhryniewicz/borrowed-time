@@ -1,14 +1,14 @@
 # 08 · Trofea, Haki, Zaplecze i Lada Demona
 
-**Stan na:** 14.11.2026 (Z08 – D207, D220: Tłum/kucie pierścieni i Sito w Ladzie; D223: pozycja Danina usunięta) / 04.11.2026 (P-050 A, P-051 A, P-052 B) · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Kaplica, Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (zaimplementowane: Trofea, Haki, Piec, specjalne Trofea, Klepsydra, ekran Hakowni – §2.7) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
+**Stan na:** 14.11.2026 (Z08 – D207, D220: Tłum/kucie pierścieni i Sito w Ladzie; D223: pozycja Danina usunięta) / 04.11.2026 (P-050 A, P-051 A, P-052 B) · **Kamień:** M4 (zaimplementowane: Zaplecze – mapa, Złomowisko, Warsztat, Lombard Ciała (D249 – 14.11.2026, zastąpiła Kaplicę), Klucz; Lada – Upust, Okup, Szał, Łaska, Kwarc, Granat; reszta NOT YET) · M7 (zaimplementowane: Trofea, Haki, Piec, specjalne Trofea, Klepsydra, ekran Hakowni – §2.7) · **Kanon:** `../DECYZJE.md` Z1–Z7, C6, M8, P2–P3, P5, O6, K1, L3, S6, D6, D9, D14, D14b, D14c, D1, D24
 **Źródła:** Kolejka ofiar v3 §7–§9; Krew i Dusze v3 2.3, 2.6, 4.2–4.3; Lata v3 4.1, 3.6; Maszyny v3 §4–§5; Koperty v2 (Lichwa, Demon Pamięta); Perki §4 (Chapel Key, Master's Workshop); Piwnica v4 §5, §7.
-**Liczby robocze** – `data/balance.json → backroom`, `counter`; `data/rooms/*.tres`, `data/counter_items.json` (formuły cen), `data/sacrifices.json` (Kaplica); staty `build_sand_mult`, `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `backroom_upgrade_price_mult`.
+**Liczby robocze** – `data/balance.json → backroom`, `counter`; `data/rooms/*.tres`, `data/counter_items.json` (formuły cen), `data/sacrifices.json` (Lombard Ciała, D249); staty `build_sand_mult`, `souls_to_sand_mult`, `quiet_sand_pct`, `ransom_cap`, `backroom_upgrade_price_mult`.
 
 ---
 
 ## 1. Idea w jednym akapicie
 
-Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:10 piasku **w limicie zabójstw C3** – 15 s / 60 s dzielone z zabójstwami; P-050 A + P-052 B, D83, ROBOCZE; wcześniej +0:20 w limicie, a przed nim P-044 B +0:05 bez limitu). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) i Kaplica (Pokój Ofiary: 4 części ciała). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, kucie pierścienia = Tłum, Szał, Kwarc, Kat), za Dusze (Okup, Sito, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
+Zabity zostawia czasem **Trofeum** (`+1 TROPHY` nad Maszyną) – ząb, maskę, pukiel – które trafia na **tacę w Hakowni (max 4)**; piąte automatycznie spala najstarsze. Trofeum można **powiesić** na Haku (+5% Krwi ze wszystkich zabójstw do końca życia; start 2 Haki, max 5) albo **spalić** w Piecu (+0:10 piasku **w limicie zabójstw C3** – 15 s / 60 s dzielone z zabójstwami; P-050 A + P-052 B, D83, ROBOCZE; wcześniej +0:20 w limicie, a przed nim P-044 B +0:05 bez limitu). Zabity Szczególny zostawia **specjalne Trofeum** z własnym efektem po spaleniu; zabity Naznaczony (Wyrok II+) zostawia **Klepsydrę** (+2 lata, nie da się powiesić). **Zaplecze** (`ROOMS`) to mapa pomieszczeń, gdzie czas **płynie**: od startu Chór, Alembik, Hakownia, Piec; do zbudowania Złomowisko (`BUILD`, 60 Krwi + 15 Dusz); za kluczem Warsztat (koszt budowy Maszyn w piasku −15% do końca życia – D14b) ; od startu także **Lombard Ciała** (D249: sprzedaż 12 części ciała + Głowy za piasek, kary do końca życia). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu (D1): otworzyć zamknięte pomieszczenie **albo** +1 Gniazdo do końca życia; gdy wszystko otwarte, nadal można wziąć Gniazdo; „+1 rok” tylko jako trzecia opcja, gdy gracz nie chce żadnego. **Lada Demona** (`DEMON`, czas **stoi**) sprzedaje za Krew (Upust, kucie pierścienia = Tłum, Szał, Kwarc, Kat), za Dusze (Okup, Sito, Łaska, Granat, Spowiednik) i za Lata (Pieczęć, Zerwanie Kajdan, Ostatnia Szansa). Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
 
 ---
 
@@ -53,41 +53,53 @@ Specjalne Trofea:
 
 | Rodzaj | Pomieszczenia | Jak się dostaje | Czas |
 | --- | --- | --- | --- |
-| Od startu | **Chór** (`choir`), **Alembik** (`alembic`), **Hakownia** (`hooks`) z **Piecem** (`furnace`) | są; waluty kupują ulepszenia (miejsca, kotły, Haki) | płynie |
+| Od startu | **Chór** (`choir`), **Alembik** (`alembic`), **Hakownia** (`hooks`) z **Piecem** (`furnace`), **Lombard Ciała** (`pawnshop`, D249 – nazwa robocza) | są; waluty kupują ulepszenia (miejsca, kotły, Haki); w Lombardu Ciała sprzedaje się części ciała | płynie |
 | Do zbudowania | **Złomowisko** (`scrapyard`) | jeden przycisk `BUILD · 60 BLOOD + 15 SOULS`; bez schematu; 5 Złomu / min | płynie |
-| Za kluczem | **Warsztat** (`workshop`), **Kaplica** (`chapel`) | tylko klucz (albo perk od startu); bez schematu i budowy | płynie |
+| Za kluczem | **Warsztat** (`workshop`) | tylko klucz (albo efekt `room_open_start`); bez schematu i budowy. Kaplica (`chapel`) usunięta – D249 | płynie |
 | Próg (`threshold`) | czekający Ocaleni | zawsze | – |
 
 Wejście: zakładka `ROOMS` w prawym panelu → mapa (`ScreenBackroom`); klik pomieszczenia → ekran pomieszczenia; Esc wraca. Rama, prawy panel zostają. Demon na dolnym pasku znika na Zapleczu i Ladzie.
 
 Złomowisko: po `BUILD` licznik `+5 IN 0:42`; Master's Workshop (zbieg): zbudowane od startu, „budowle −30%” → cena kotłów/miejsc/Haków −30% (ROBOCZE przemapowanie).
 
-Warsztat (D14b): po otwarciu **koszt budowy Maszyn w piasku −15% do końca życia** (stat `build_sand_mult` 0.85; dotyczy tylko piasku – waluty i Złom bez zmian). **P-036 (D83 2026-11-04):** zniżka obejmuje także **piasek schematów** na Stole (tier II/III; tier I ma 0 – P-032) – stat `schematic_sand_mult` 0.85 (`backroom.workshop_schematic_sand_mult`); Palec z Kaplicy na schematy nie działa (osobny stat). Nic nie produkuje, nie ma licznika; na mapie po otwarciu plakietka `WORKSHOP · BUILD −15% SAND`. Dawne „Warsztat produkuje Mechanizm” (Kolejka v3) i „5 Złomu / min” (robocze z D14) – **nieaktualne**; Mechanizm usunięty (D14, D14c). Krew i Dusze 4.3 podawało dodatkowy koszt (125 Krwi + 25 Dusz) – **nieaktualne**, Kolejka v3: tylko klucz.
+Warsztat (D14b): po otwarciu **koszt budowy Maszyn w piasku −15% do końca życia** (stat `build_sand_mult` 0.85; dotyczy tylko piasku – waluty i Złom bez zmian). **P-036 (D83 2026-11-04):** zniżka obejmuje także **piasek schematów** na Stole (tier II/III; tier I ma 0 – P-032) – stat `schematic_sand_mult` 0.85 (`backroom.workshop_schematic_sand_mult`); Palec z Lombardu Ciała na schematy nie działa (osobny stat). Nic nie produkuje, nie ma licznika; na mapie po otwarciu plakietka `WORKSHOP · BUILD −15% SAND`. Dawne „Warsztat produkuje Mechanizm” (Kolejka v3) i „5 Złomu / min” (robocze z D14) – **nieaktualne**; Mechanizm usunięty (D14, D14c). Krew i Dusze 4.3 podawało dodatkowy koszt (125 Krwi + 25 Dusz) – **nieaktualne**, Kolejka v3: tylko klucz.
 
 ### 2.3 Klucze (Z4, D1)
 
 1. Źródło: Karta Losu `KEY` (`THE KEY`, rz. 7, Czarna). Karta daje **+1 klucz** do licznika; sama niczego nie otwiera.
 2. Licznik `KEYS n` w prawym panelu i na mapie. **Jeden rodzaj Klucza** – o tym, na co idzie, decyduje gracz przy użyciu.
 3. Użycie (D1): klik `KEYS n` w panelu albo kłódki na mapie → okno wyboru z 2–3 opcjami:
-   - `OPEN · WORKSHOP` / `OPEN · CHAPEL` – otwiera wybrane zamknięte pomieszczenie do końca życia (opcja widoczna tylko dla pomieszczeń jeszcze zamkniętych);
+   - `OPEN · WORKSHOP` – otwiera Warsztat do końca życia (opcja widoczna tylko, gdy jeszcze zamknięty; `OPEN · CHAPEL` usunięte – D249);
    - `+1 SLOT` – +1 Gniazdo do końca życia (zawsze dostępne; może przekroczyć limit Gniazd z perków, ale nie liczbę miejsc na posadzce – `03`);
    - `+1 YEAR` – **tylko** gdy gracz nie chce żadnego z powyższych (trzecia opcja, zawsze widoczna, ale podrzędna – mniejszy przycisk).
    Klik kłódki na mapie otwiera to samo okno z podświetloną opcją tego pomieszczenia.
 4. Następne życie: pomieszczenia zamknięte od nowa, Gniazda wracają do bazy (chyba że perk).
-5. Gdy oba pomieszczenia otwarte: w oknie zostają `+1 SLOT` i `+1 YEAR`. Karta `KEY` **nie zamienia się** w `+1 YEAR` – zawsze daje klucz.
-6. Perki: Chapel Key (zbieg Kreślarz+Ofiary) otwiera Kaplicę od startu; Warsztat od startu – perk w gałęzi Maszyn (do dopisania, ROBOCZE: zamiast/obok Careful Hands – zgłoszone).
+5. Gdy Warsztat otwarty: w oknie zostają `+1 SLOT` i `+1 YEAR`. Karta `KEY` **nie zamienia się** w `+1 YEAR` – zawsze daje klucz.
+6. Perki: Chapel Key (zbieg Kreślarz+Ofiary) od D249 nie otwiera pomieszczenia – daje +50% piasku za pierwszą sprzedaną część w życiu (stat `sacrifice_first_sand_mult`, przeróbka – Projektant); Warsztat od startu – perk w gałęzi Maszyn (do dopisania, ROBOCZE: zamiast/obok Careful Hands – zgłoszone).
 7. Klucz jest zużywany dopiero po potwierdzeniu wyboru; Esc w oknie wyboru nie zużywa klucza.
 
-### 2.4 Kaplica – Pokój Ofiary (Z5)
+### 2.4 Lombard Ciała – sprzedaż części ciała (D249; zastępuje Kaplicę / Pokój Ofiary Z5)
 
-| Część | EN | Piasek teraz | Kara do końca życia | W kodzie |
-| --- | --- | --- | --- | --- |
-| Palec | FINGER | +0:36 | budowa Maszyn ×1,25 – **tylko piasek budowy** (decyzja autora 2026-11-03; waluty, Złom i schematy bez zmian) | `build_sand_mult` ×1.25 (op `layer` – mnożąco z Warsztatem: 0.85 × 1.25 = 1.0625) |
-| Ucho | EAR | +0:45 | Passa spada po 6 s zamiast 8 (−25%, D74) | `streak_window_s` mult 0.75 |
-| Oko | EYE | +1:03 | Dusze dają mniej piasku: Okup, Odkupienie, Zegarmistrz w Chórze ×0,5 (ROBOCZE; M4: Okup −2,5% na stopień, także kupiony wcześniej) | `souls_to_sand_mult` mult 0.5 |
-| Dłoń | HAND | +1:30 | −1 miejsce pomocnika | `helper_slots_start` add −1 (czytelnik M6) |
+Decyzja gracza: „Gracz wybiera, czy sprzedać kawałek siebie za piasek teraz, bo kara zostaje do końca życia i się sumuje” – w ostatniej chwili ratunek, wcześnie inwestycja w czas.
 
-Każda część **raz na życie**; karta pokazuje piasek i karę w liczbach „przed → po” przed `GIVE`. Plakietka kary w HUD (ikona z tooltipem). Krew ograniczona: ikony z opatrunkiem, bez rozbryzgu. Kaplica **nie daje lat** w MVP (Lata 3.6 „2–3 lata” – ROBOCZE: nie; zgłoszone).
+Pomieszczenie `pawnshop` (`kind start` – otwarte od startu, bez Klucza; nazwa robocza „Flesh Pawnshop” / „Lombard Ciała”, do potwierdzenia). Liczby ROBOCZE w `balance.json → backroom.sacrifice.<part>` (`count`, `sand_s`, `value`), definicje w `data/sacrifices.json`.
+
+| Część | EN | Sztuk | Piasek za sztukę | Kara za sztukę (do końca życia, sumuje się) | W kodzie |
+| --- | --- | --- | --- | --- | --- |
+| Palec | FINGER | 4 | +0:30 | piasek budowy Maszyn +10% (tylko piasek budowy – Q-084b) | `build_sand_mult` op `layer` 1.1 (mnożąco z Warsztatem i między sobą: 4 palce 1.1⁴ ≈ 1.46) |
+| Ucho | EAR | 2 | +0:45 | okno Passy −20% (D74) | `streak_window_s` mult 0.8 (2 uszy: 8 → 4,8 s) |
+| Oko | EYE | 2 | +1:00 | Okup −25% siły (też kupiony wcześniej) | `souls_to_sand_mult` mult 0.75 (2 oczy ×0.5) |
+| Dłoń | HAND | 2 | +1:30 | pomocnicy pracują 15% wolniej (D241 – bez zabierania miejsc) | `helper_machine_speed_mult` mult 0.85 (2 dłonie ×0.7) |
+| Noga | LEG | 2 | +2:00 | Maszyny wolniej o 10% (czas cyklu) | `machine_cycle_mult` mult 1.1 (2 nogi ×1.2) |
+| Głowa | HEAD | 1 | +10:00 | brak statu – zamyka resztę (patrz niżej) | `head: true`, bez efektu |
+
+1. Dowolna kolejność; każda sztuka raz na życie. Kary to osobne źródła na sztukę (`sacrifice:<part>:<n>`, n od 1) – sumują się wzorem `perki/00` §5.3 (`mult` → odchylenia dodane, `layer` → iloczyn).
+2. **Pierwsza sprzedana część w życiu**: piasek × stat `sacrifice_first_sand_mult` (baza 1.0; Chapel Key → +50%). Dotyczy też Głowy, jeśli idzie pierwsza.
+3. **Głowa, gdy zostały inne części** → piasek +10:00, postać żyje, pozostałe części **zamknięte do końca życia** (`why_disabled: head_gone`).
+4. **Głowa jako ostatnia** (oddane wszystkie 12 pozostałych sztuk) → **śmierć**: bez piasku, kwestia demona `DEMON_BODY_GONE`, `GameAPI.end_life(body_gone)` – zwykłe podsumowanie i Blizny jak przy każdej śmierci; dymki demona przechodzą na kolejne życie jak po `sand_out`.
+5. **Została sama Głowa** (oddane 12 sztuk, Głowa nie) → znacznik `head_only`: zdarzenie `head_only_reached`, pole podsumowania `head_only`, trwały licznik `Meta.totals.head_only` (+1 na życie). Nagroda poza MVP (P29 – najpewniej osiągnięcie Steam).
+6. **Bez Lat** za części (D249; dawne `years.chapel_years_each` usunięte).
+7. Karta części pokazuje piasek (z premią pierwszej części) i karę „przed → po” w liczbach przed `GIVE` (F9); przy Głowie jako ostatniej – wprost, że to śmierć (`preview.fatal`). Plakietka kary w HUD na sztukę (ikona z tooltipem). Krew ograniczona: ikony z opatrunkiem, bez rozbryzgu.
 
 ### 2.5 Lada Demona (Z6, Z7, C6, L3)
 
@@ -124,13 +136,13 @@ Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikie
 ### 2.6 Reguły dla kodu (M4)
 
 **Zaplecze (`BackroomSystem`, `Run.backroom`).**
-1. Start życia (`Run.start_floor`, po perkach): `kind start` (Chór, Alembik, Hakownia, Piec) → `open`; `kind build` (Złomowisko) → `buildable`, albo `built` przy fladze `room_scrapyard_built_at_start` (Master's Workshop) / efekcie `room_prebuilt`; `kind key` (Warsztat, Kaplica) → `locked`, albo `open` przy `room_chapel_open_at_start` (Chapel Key) / `room_open_start` (zdarzenie `room_opened {by: perk}`).
+1. Start życia (`Run.start_floor`, po perkach): `kind start` (Chór, Alembik, Hakownia, Piec, Lombard Ciała) → `open`; `kind build` (Złomowisko) → `buildable`, albo `built` przy fladze `room_scrapyard_built_at_start` (Master's Workshop) / efekcie `room_prebuilt`; `kind key` (Warsztat) → `locked`, albo `open` przy `room_open_start` (zdarzenie `room_opened {by: perk}`).
 2. `build_room {room}`: koszt `build_cost × backroom_upgrade_price_mult` (do 5) – Złomowisko 60 Krwi + 15 Dusz (Master's Workshop ×0.7 → 40 + 10); odmowy `built`, `no_blood`, `no_souls`.
 3. Produkcja: pomieszczenie z `produce` po zbudowaniu co `every_s` (60 s) czasu życia bez pauz → `Run.earn(scrap, 5, room:scrapyard)` + `room_produced`. Licznik od chwili zbudowania; w pauzie stoi.
 4. Otwarcie/zbudowanie nakłada `on_open_effects` ze źródłem `room:<id>` do końca życia; Warsztat: `stat_mod build_sand_mult mult 0.85` z żetonem `UI_WORKSHOP_DISCOUNT` (D14b) – koszt piasku każdej budowy (akcja `build_machine.cost.sand_s`) ×0,85 (0:20 → 0:17) + `stat_mod schematic_sand_mult mult 0.85` bez żetonu (P-036) – piasek schematu (akcja `buy_schematic.cost.sand_s`) ×0,85 (1:15 → 1:03,75).
 5. Klucz (`use_key {target}`, D1): cele = zamknięte pomieszczenia `kind key` + `slot` + `year`. Pomieszczenie → `open` do końca życia + efekty; `slot` → `Run.slots_total += 1` (ponad limit perków; odmowa `floor_full`, gdy `slots_total ≥ min(backroom.key_slot_max_spots, 15)`); `year` → `not_yet` do M9 (typ `add_years` planned). Klucz zużyty dopiero w `decide` – `CANCEL` w `KeyChoicePopup` nie woła akcji. Gniazda z Klucza i otwarte pomieszczenia wracają do bazy przy nowym życiu.
-6. Kaplica (`sacrifice {part}`, Kaplica `open`): raz na część na życie; `Hourglass.add_sand(sand_s, sacrifice)` (nie zabójstwo – poza limitem C3), efekt kary z `data/sacrifices.json` (liczby `sand_s` i `effect.value` = ścieżki do `balance.json → backroom.sacrifice.<part>` – `--override` działa, Q-090) ze źródłem `sacrifice:<part>` i żetonem `kind: bad` (plakietka w HUD); `body_part_sacrificed {before, after}`; po Oku przeliczany Okup.
-7. Ekrany: `open_backroom` (bez pauzy), `open_room {room}` tylko z mapy (szczyt stosu `backroom`): Kaplica i Złomowisko (M4), Chór/Alembik/Hakownia/Piec → `not_yet` (UI: `room_stub`), Warsztat – bez ekranu (`no_room_screen`).
+6. Lombard Ciała (`sacrifice {part}`, D249): akcja na rodzaj części, póki zostały sztuki (`preview {sand_s, left, count, head, fatal}`); odmowy `unknown`, `room_closed` (tylko przy nadpisaniu danych), `head_gone`, `already`. Sztuka: `Hourglass.add_sand(sand_for(part), sacrifice)` (nie zabójstwo – poza limitem C3; `sand_for` = `sand_s` × `sacrifice_first_sand_mult` przy pierwszej części w życiu, 0 przy Głowie jako ostatniej), efekt kary z `data/sacrifices.json` (`count`, `sand_s`, `effect.value` = ścieżki do `balance.json → backroom.sacrifice.<part>` – `--override` działa, Q-090) ze źródłem `sacrifice:<part>:<n>` i żetonem `kind: bad`; `body_part_sacrificed {part, index, left, count, head, fatal, first, sand_s, stat, op, value, before, after}`; po Oku przeliczany Okup. Ostatnia sztuka poza Głową → `head_only_reached` + `Meta.totals.head_only`. Głowa jako ostatnia → `DEMON_BODY_GONE` + `end_life(body_gone)` (w środku `decide`). Bez Lat.
+7. Ekrany: `open_backroom` (bez pauzy), `open_room {room}` tylko z mapy (szczyt stosu `backroom`): Lombard Ciała i Złomowisko (M4), Chór/Alembik/Hakownia/Piec → `not_yet` (UI: `room_stub`), Warsztat – bez ekranu (`no_room_screen`).
 
 **Lada (`CounterSystem`, `Run.counter`).**
 8. `open_counter` → ekran na stosie `Run.screens` bez pauzy (D237); `close_screen` zdejmuje. Zakupy (`buy_counter`) nie wymagają otwartej Lady (boty), UI woła je z ekranu Lady.
@@ -169,9 +181,11 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 - **Tłum/Sito w Ladzie (Z08):** Lada pauzuje – zakup pierścienia już nie w biegu przy Zsypie; cena = koszt następnego poziomu (`price.mode` `chute_level`), max poziom = `limit`; Lichwa / Demon Pamięta mnożą też te ceny (`price_mult_all`). Nowy pierścień pusty do następnej fali (D204).
 - **Oferta kryształów a kupienie obu:** puste do odnowienia (`NEW IN 3:12`).
 - **Lada w alarmie:** dostępna (pauza), Ostatnia Szansa widoczna na ladzie i w panelu – ten sam zakup.
-- **Kaplica otwarta perkiem + karta KEY:** w oknie wyboru `OPEN · WORKSHOP`, `+1 SLOT`, `+1 YEAR`; drugi KEY (wszystko otwarte) → `+1 SLOT` albo `+1 YEAR` (D1).
+- **Karta KEY:** w oknie wyboru `OPEN · WORKSHOP` (gdy zamknięty), `+1 SLOT`, `+1 YEAR`; Warsztat otwarty → `+1 SLOT` albo `+1 YEAR` (D1). Lombard Ciała nie wymaga Klucza (D249).
 - **Klucz a Gniazda na limicie z perków:** `+1 SLOT` działa ponad limit perkowy; blokuje tylko fizyczny brak miejsca na posadzce (15) – wtedy opcja wyszarzona z powodem `FLOOR FULL`.
-- **Warsztat a Palec z Kaplicy:** mnożniki się składają (×1,25 × 0,85 = ×1,0625 na piasek; M4: Palec jako warstwa `layer`). Palec dotyczy tylko piasku budowy (decyzja autora 2026-11-03) – waluty i Złom bez zmian.
+- **Warsztat a Palce z Lombardu Ciała:** mnożniki się składają (×1,1 na palec × 0,85 – op `layer`; 1 palec: ×0,935, 4 palce: ×1,24). Palec dotyczy tylko piasku budowy (decyzja autora 2026-11-03) – waluty i Złom bez zmian.
+- **Głowa w Lombardu Ciała:** jako nie-ostatnia zamyka resztę (`head_gone`); jako ostatnia kończy życie w środku `decide` (`life_ended {reason: body_gone}` przed zwrotem akcji). Boty domyślnie nie oddają Głowy (`BotBase.allow_head`).
+- **Ten sam tick:** sprzedaż przy 0:00 piasku (przed `LifeSystem` w kolejnym ticku) ratuje życie jak każdy przyrost piasku.
 - **Upust przy dużej Krwi (M4, D78):** cena rośnie o 20 pp na zakup – 10, 30, 50, 70, 90% posiadanej Krwi, od 5. zakupu ≥ 100% (praktyczny limit ok. 5 zakupów); Analityk sprawdza „nieskończone życie”.
 - **Oko po Okupie (M4):** Okup −15% → −7,5% od chwili oddania Oka (ROBOCZE – wariant z §3 wyżej).
 - **Szał na Maszynie w trakcie cyklu:** przyspiesza resztę bieżącego cyklu (tempo ticków pracy); rozbiórka zdejmuje Szał.
@@ -185,13 +199,13 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 ## 4. Na ekranie
 
 - **Piwnica:** `+1 TROPHY` nad Maszyną (klik → otwiera Hakownię); przycisk Zaplecza (zakładka `ROOMS`) z licznikiem Trofeów i czerwonym wykrzyknikiem przy specjalnym do obejrzenia i przy rzadkim na Progu.
-- **Mapa Zaplecza** (`ScreenBackroom`): plan pomieszczeń w stylu Piwnicy; Chór, Alembik, Hakownia+Piec, Złomowisko (`BUILD` z ceną / `+5 IN 0:42`), Warsztat i Kaplica jako ciemne sylwetki z kłódką (`USE A KEY` / `LOCKED · NEED A KEY`), Próg z czekającymi, licznik `KEYS 1` (klik → okno wyboru Klucza, D1; `13` §UI).
+- **Mapa Zaplecza** (`ScreenBackroom`): plan pomieszczeń w stylu Piwnicy; Chór, Alembik, Hakownia+Piec, Złomowisko (`BUILD` z ceną / `+5 IN 0:42`), Warsztat jako ciemna sylwetka z kłódką (`USE A KEY` / `LOCKED · NEED A KEY`), Próg z czekającymi, licznik `KEYS 1` (klik → okno wyboru Klucza, D1; `13` §UI).
 - **Hakownia** (`RoomHooks`): belka z Hakami (`HOOKS 2/2 · +10%` – suma 2 powieszonych × 5%, puste mocowania z ceną `50 BLOOD`), taca `TRAY 3/4` z Trofeami (specjalne z wykrzyknikiem i tooltipem efektu), Piec z płomieniem; klik Trofeum → `HANG` / `BURN · +0:15` (liczba = `preview.sand_s` akcji `trophy_burn` – po limicie C3; gdy `preview.sand_capped`, obok ucięta część, np. `+0:15 · CAP` / `+0:00 · CAP`, i pasek limitu z `run.trophies.kill_cap_left_s`); klik powieszonego → `UNHOOK & BURN`.
-- **Kaplica** (`RoomChapel`): ołtarz z 4 kartami części (`FINGER · +0:36 · BUILD ×1.25`), `GIVE`; oddane karty wyszarzone; animacja krótka, krew na ołtarzu (`_reduced`: opatrunek).
+- **Lombard Ciała** (`pawnshop`, ekran `pawnshop`, D249): stół z kartami 6 rodzajów części (`FINGER 3/4 · +0:30 · BUILD SAND +10%`), licznik sztuk (`left/count`), `GIVE`; karta Głowy z ostrzeżeniem, gdy `preview.fatal`; po Głowie reszta wyszarzona (`locked_why: head_gone`); premia pierwszej części widoczna w `sand_s`. Animacja krótka, krew na stole (`_reduced`: opatrunek). Czyta `snapshot().run.backroom.sacrifices[]`, woła `sacrifice {part}`.
 - **Warsztat** (`RoomWorkshop`): bez własnego ekranu – po otwarciu obiekt na mapie z plakietką `BUILD −15% SAND` i tooltipem „koszt budowy Maszyn w piasku −15% do końca życia” (D14b); w HUD mały żeton przy `SLOTS`/koszcie budowy (jak plakietki Kaplicy, ale „dobra”).
 - **Okno wyboru Klucza** (`KeyChoicePopup`, D1): tytuł `USE A KEY · KEYS n`, 2–3 opcje w rzędzie (`OPEN · WORKSHOP`, `OPEN · CHAPEL`, `+1 SLOT`), pod nimi mniejszy `+1 YEAR`; `CANCEL`/Esc bez zużycia klucza; czas płynie (to Zaplecze/Piwnica).
 - **Lada** (`ScreenDemonCounter`): `TIME PAUSED`, demon za ladą (reaguje spojrzeniem na klik przedmiotu), trzy strefy, karta przedmiotu z ceną i `BUY`; ceny w latach w osobnym kolorze (L6); pozycje niedostępne wyszarzone z powodem (`MAX`, `NEED 12 YEARS`, `CLOSED`).
-- **Prawy panel:** `HOOKS 1/2`, `TRAY 3/4`, `KEYS 0`; żetony boostów pod klepsydrą (`FRENZY 0:21`, `GRACE 0:08`); plakietki kar Kaplicy.
+- **Prawy panel:** `HOOKS 1/2`, `TRAY 3/4`, `KEYS 0`; żetony boostów pod klepsydrą (`FRENZY 0:21`, `GRACE 0:08`); plakietki kar Lombardu Ciała (żeton na sztukę).
 
 ---
 
@@ -200,12 +214,12 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | Element | Nazwa |
 | --- | --- |
 | Zasoby | `TrophyDef` (`id`: `tooth/mask/lock/watch/hammer/purse/deck/rosary/marked_hourglass`, `name_key`, `is_special`, `can_hang`, `burn_effect: Dictionary`, `icon`); `RoomDef` (`id`, `kind`: `start/build/key`, `build_cost`, `upgrades: Array`); `CounterItemDef` (`id`, `section`: `blood/souls/years`, `currency`, `price_mode`: `fixed/table/percent_owned`, `price`, `prices`, `price_pct`, `price_min`, `price_step_pp`, `growth_mult`, `max_buys`, `cooldown_s`, `effect`) |
-| Stan | `GameState.tray: Array[TrophyInstance]` (max 4), `hooks: Array[TrophyInstance or null]`, `hooks_total` 2, `rooms_open: Dictionary[room → bool]`, `keys: int`, `chapel_given: Array[StringName]`, `counter_buys: Dictionary[item → int]`, `counter_cooldowns: Dictionary`, `seal_active: bool`, `free_envelope_tokens: int` |
-| Systemy | `TrophySystem` (`drop`, `hang`, `burn`, `auto_burn`), `BackroomSystem` (pomieszczenia, klucze, Kaplica), `CounterSystem` (ceny, zakupy, oferta kryształów, boosty) |
+| Stan | `GameState.tray: Array[TrophyInstance]` (max 4), `hooks: Array[TrophyInstance or null]`, `hooks_total` 2, `rooms_open: Dictionary[room → bool]`, `keys: int`, `backroom.sacrificed: [{part, index, sand_s, …}]`, `head_given`, `head_only`, `counter_buys: Dictionary[item → int]`, `counter_cooldowns: Dictionary`, `seal_active: bool`, `free_envelope_tokens: int` |
+| Systemy | `TrophySystem` (`drop`, `hang`, `burn`, `auto_burn`), `BackroomSystem` (pomieszczenia, klucze, Lombard Ciała), `CounterSystem` (ceny, zakupy, oferta kryształów, boosty) |
 | Staty | `hook_blood_add` 0.05 × n, `machine_cost_mult`, `build_sand_mult` (Warsztat 0.85 – D14b), `slots_total` (+1 za Klucz – D1), `streak_window_s`, `souls_to_sand_mult`, `helper_slots`, `price_mult_all` (Lichwa, Demon Pamięta), `years_price_mult` (Krąg VI) |
-| Sygnały | `trophy_dropped(uid, def_id, machine_id)`, `trophy_hung(uid, hook_index)`, `trophy_burnt(uid, effect, auto)`, `tray_overflow(burnt_uid)`, `hook_bought(count)`, `room_built(room)`, `room_unlocked(room, by)` (`key`/`perk`), `key_gained`, `key_used(target)` (`target`: `room_id` / `slot` / `year`), `chapel_given(part, sand, penalty)`, `counter_opened`, `counter_bought(item, price, currency)`, `counter_offer_refreshed(items)`, `boost_started(id, duration)`, `boost_ended(id)`, `seal_bought`, `seal_consumed(stage)`, `shackle_broken(id)`, `years_wagered(stake, won, payout)` |
-| GameAPI | `decide({type:"trophy", uid, action:"hang"|"burn"|"unhook_burn"})`, `decide({type:"buy_hook"})`, `decide({type:"build_room", room})`, `decide({type:"use_key", target})` (`target` ∈ {`workshop`, `chapel`, `"slot"`, `"year"`}; odmowy: `no_key`, `not_locked`, `floor_full`) – D1, `decide({type:"chapel_give", part})`, `decide({type:"buy_counter", item, target})`, `decide({type:"wager_years", stake})` |
-| Dane | `data/trophies/*.tres` ×9, `data/rooms/{choir,alembic,hooks,furnace,scrapyard,workshop,chapel}.tres`, `data/counter_items.json` (13 pozycji), `data/sacrifices.json` (liczby w `balance.json → backroom.sacrifice`) |
+| Sygnały | `trophy_dropped(uid, def_id, machine_id)`, `trophy_hung(uid, hook_index)`, `trophy_burnt(uid, effect, auto)`, `tray_overflow(burnt_uid)`, `hook_bought(count)`, `room_built(room)`, `room_unlocked(room, by)` (`key`/`perk`), `key_gained`, `key_used(target)` (`target`: `room_id` / `slot` / `year`), `body_part_sacrificed {part, index, left, head, fatal, sand_s, before, after}`, `head_only_reached`, `counter_opened`, `counter_bought(item, price, currency)`, `counter_offer_refreshed(items)`, `boost_started(id, duration)`, `boost_ended(id)`, `seal_bought`, `seal_consumed(stage)`, `shackle_broken(id)`, `years_wagered(stake, won, payout)` |
+| GameAPI | `decide({type:"trophy", uid, action:"hang"|"burn"|"unhook_burn"})`, `decide({type:"buy_hook"})`, `decide({type:"build_room", room})`, `decide({type:"use_key", target})` (`target` ∈ {`workshop`, `"slot"`, `"year"`}; odmowy: `no_key`, `not_locked`, `floor_full`) – D1, `decide({id:"sacrifice", params:{part}})`, `decide({type:"buy_counter", item, target})`, `decide({type:"wager_years", stake})` |
+| Dane | `data/trophies/*.tres` ×9, `data/rooms/{choir,alembic,hooks,furnace,scrapyard,workshop,pawnshop}.tres`, `data/counter_items.json` (13 pozycji), `data/sacrifices.json` (liczby w `balance.json → backroom.sacrifice`) |
 
 ---
 
@@ -220,7 +234,7 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | Pierwsza otwarta Lada | `tutorial_seen.counter` | „My counter. Blood on the left, souls on the right, years on the glass. Everything has a price. Everything.” / „Moja lada. Krew po lewej, Dusze po prawej, lata na szkle. Wszystko ma cenę. Wszystko.” |
 | Pierwszy klucz | `tutorial_seen.key` | „A key. It opens a door back there – or makes room for one more machine. Your choice.” / „Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.” |
 | Pierwszy otwarty Warsztat | `tutorial_seen.workshop` | „The workshop. Every machine you build and every schematic you buy from now on costs less sand.” / „Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku.” (P-036) |
-| Pierwsza Kaplica | `tutorial_seen.chapel` | „The chapel. Give a piece of yourself for time. The piece doesn't grow back.” / „Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie.” |
+| Pierwsza Lombard Ciała | `FIRST_PAWNSHOP` (`data/tutorial.json`) | „The pawnshop. Sell a piece of yourself for time. It doesn't grow back.” / „Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie.” (`TUT_FIRST_PAWNSHOP`) |
 
 ---
 
@@ -233,9 +247,9 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | `hook_value_s` – zysk z Haka vs piasek Pieca po limicie (`trophy_burnt.sand_s`, do +0:10) | Hak nigdy się nie zwraca przed śmiercią w życiach < 5 min |
 | `room_visit_interval_s` | > 3 min między wizytami (Zaplecze zapomniane) |
 | `scrapyard_build_minute` | zawsze < 2:00 (obowiązkowy) |
-| `key_usage_share` (Warsztat / Kaplica / `+1 SLOT` / `+1 YEAR`) | > 80% jedno; `+1 YEAR` > 10% (gracz nie chce niczego – reszta za słaba) |
+| `key_usage_share` (Warsztat / `+1 SLOT` / `+1 YEAR`) | > 80% jedno; `+1 YEAR` > 10% (gracz nie chce niczego – reszta za słaba) |
 | `workshop_sand_saved_s` – piasek zaoszczędzony przez Warsztat do śmierci (budowy + `schematic_bought.sand_saved_s` – D88) | **< 0:15** w życiach > 8 min (Warsztat nie wart klucza); D88: obniżone z 0:30 (na kodzie 18–25,5 s/życie, ROBOCZE); ponowny pomiar po M6–M8 (Q-113) |
-| `chapel_give_share`, `chapel_death_delay_s` | Kaplica używana w > 80% żyć (za tania) / nigdy |
+| `body_part_share` (per część z `body_part_sacrificed`), `sacrifice_sand_s` (summary), `sacrifice_sand_at_s` (`sand_s` + `life_time_s`), `head_only_rate`, `body_gone_rate` (`life_ended.reason`) | Lombard Ciała używana w > 80% żyć (za tania) / nigdy; jedna część > 60% sprzedaży; `body_gone` > 5% żyć bota zestrojonego |
 | `counter_item_buy_share[id]` | pozycja < 2% zakupów (martwa) |
 | `price_ui_vs_code` | różnica (F9) |
 
@@ -251,7 +265,7 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 - Gra z Demonem – poza MVP.
 - Haki +10% – zastąpione +5%.
 - Efekt zabitego Szczególnego „od razu” – zastąpiony Trofeum.
-- Kaplica za lata – ROBOCZE nie w MVP.
+- Nagroda za `head_only` (P29, osiągnięcie Steam) – tylko znacznik w MVP.
 - Mechanizm – usunięty z gry (D14, D14c); Ruletka o lata – poza MVP (D9, `POZA_MVP.md` P2).
 - Warsztat produkujący Mechanizm / Złom (5 / min) – zastąpione zniżką piasku −15% (D14b).
 - Wariant „Klucz tylko do pomieszczenia” i osobna karta „+1 Gniazdo rz. 7” – zastąpione jednym Kluczem z wyborem (D1).
@@ -267,7 +281,7 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 | Zaplecze: 3 rodzaje, czas płynie, Złomowisko `BUILD` | Z3 |
 | Klucz uniwersalny, perki otwierające | Z4 |
 | Jeden Klucz z wyborem: pomieszczenie / +1 Gniazdo / (+1 rok gdy gracz nie chce żadnego); `use_key(target)` | D1 |
-| Kaplica: 4 części | Z5 |
+| Lombard Ciała: 12 sztuk + Głowa, dowolna kolejność, śmierć po oddaniu wszystkiego (zastępuje Kaplicę Z5, D121) | D249 |
 | Lada: działy, boosty na czas | Z6 |
 | Krwawa Godzina (Danina z Lady usunięta – D223) | Z7, D223 |
 | Czas na Ladzie: Upust, Okup | C6 |
@@ -285,11 +299,11 @@ Decyzja gracza: **powiesić (Krew na resztę życia) czy spalić (czas teraz / e
 ## 10. Testy (M4)
 
 - [x] Złomowisko 60/15 → +5 Złomu po 60 s, w pauzie stoi (`test_backroom_system.gd`)
-- [x] Master's Workshop: zbudowane od startu, koszt −30%; Chapel Key: Kaplica otwarta; `room_prebuilt`/`room_open_start`
+- [x] Master's Workshop: zbudowane od startu, koszt −30%; `room_prebuilt`/`room_open_start`
 - [x] Klucz: pomieszczenie do końca życia (następne życie zamknięte), `+1 SLOT` ponad perki i reset, `floor_full` przy 15, `year` `not_yet`, brak `decide` = klucz zostaje, `all_open` → tylko `slot`/`year`
 - [x] Warsztat 0:20 → 0:17 w akcji `build_machine` + stały żeton; z Palcem 0.85 × 1.25
 - [x] P-036: Warsztat – piasek schematu tier II/III ×0,85 w `buy_schematic.cost` i pobraniu, tier I 0, waluty/Złom bez zmian, Palec nie działa, jeden żeton (`test_schematic_system.gd::test_workshop_discounts_schematic_sand`)
-- [x] Kaplica: 4 kary (przed → po), raz na życie, `sand_added {source: sacrifice}`, Ucho 8 → 6 s (D74)
+- [x] Lombard Ciała (D249): sztuki 4/2/2/2/2/1, kary sumowane per sztuka (`sacrifice:<part>:<n>`), przed → po, `sand_added {source: sacrifice}`, bez Lat, Głowa wcześnie → `head_gone`, Głowa jako ostatnia → `body_gone`, `head_only`, `sacrifice_first_sand_mult` ×1.5, bot bez Głowy (`test_backroom_system.gd`)
 - [x] Lada: Upust formuła i krok, min 25, `--override counter.discount_pct`; Okup 25/50/100, cap 15% + Cichy Piasek osobno, Oko −2,5%; Szał wymaga Maszyny, przyspiesza cykl, żeton z Maszyną; Łaska +20 na 30 s, odświeża, stała cena; oferta 2/2 i odnowienie co 300 s (stoi w pauzie); NOT YET; reset na życie; pauza `counter` (`test_counter_system.gd`)
 - [x] Żetony: to samo źródło odświeża, różne dodają się, stoją w pauzie, `boost_ended` (`test_effect_chips.gd`)
 - [x] headless: krwawy kupuje Upust (życie > 180 s), duszny Okup, determinizm JSONL (`tests/sim/test_m4_life.gd`)

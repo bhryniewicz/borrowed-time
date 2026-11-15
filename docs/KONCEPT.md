@@ -42,7 +42,7 @@ Jedno życie na starcie trwa ok. 3 minuty, dziesiąte ok. 10–15 minut, a udane
 
 | | Krew | Dusze | Czas |
 | --- | --- | --- | --- |
-| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70; od M9 limit modyfikowalny – Kajdany w dół, węzły drzewka Maszyny w górę do 0:30, D145/D150; Okup do −40%, D151), Trofea, Upust, Okup, karty, Kaplica |
+| Skąd | Wyrok, przegrana Próba | Pokuta, wygrana Próba, Chór | ucieka 1 s/s; dosypują zabójstwa, także z perków (łącznie max 0:15/min, D70; od M9 limit modyfikowalny – Kajdany w dół, węzły drzewka Maszyny w górę do 0:30, D145/D150; Okup do −40%, D151), Trofea, Upust, Okup, karty, Lombard Ciała |
 | Charakter | wybuch teraz, snowball Passą (+5% za zabójstwo w 4 s, max +100%) | procent składany, liniowo (Chór +5 Dusz/20 s za Ocalonego) | wspólna stawka |
 | Na co | Koperty, boosty, Upust, Tłum, Haki, Kat do wynajęcia, Maszyny Wyroku | Okup, Łaska, Sito, Chór, Alembik, Spowiednik, Maszyny Pokuty | każdy zakup |
 | Ofiary | Zatwardziały (tylko Krew), Ciężki | Skruszony (tylko Dusze), Lekki | Zegarmistrz, Naznaczeni |
@@ -65,7 +65,7 @@ Fale spadają przez Zsyp na 4 pierścienie w ścianie (2 ofiary co 15 s – wart
 
 Ocalony staje przy Maszynie z kartą **CHÓR** (pasywne Dusze) / **ALEMBIK** (kryształ) / **REKRUTUJ** (0:15 piasku, od razu wybór klasy). Pomocników można też **wynająć na Ladzie** (100, kolejny ×1,5); **bez limitu miejsc** – hamulcem cena najmu i utrzymanie, fizycznie ≤ liczba Maszyn (D242). **Kat** (Wyrok/Próba, bierze Ciężkich i Średnich, +15% Krwi) i **Spowiednik** (Pokuta/Próba, Lekcy i Średni, +10 pkt przeżycia; Kat +10 pkt śmierci – DECYZJE.md D16) stoją przy swojej Maszynie i gdy ta skończy pracę, **od razu biorą dowolną zwykłą ofiarę** (nie wybierają najlepszej – D205); Maszyna rusza ponownie bez przestoju. Rzadkich nigdy nie biorą.
 
-**Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:10 w limicie zabójstw 15 s/min (D101); taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i Kaplica (za kluczem z karty). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Kaplica** to Pokój Ofiary: palec / ucho / oko / dłoń za dużo piasku i karę do końca życia.
+**Zaplecze** (czas płynie): Chór, Alembik, Hakownia z Piecem (Trofea: powieś +5% Krwi / spal +0:10 w limicie zabójstw 15 s/min (D101); taca max 4), Złomowisko (do zbudowania), Warsztat (−15% piasku na budowę) i **Lombard Ciała** (od startu, bez Klucza – D249). **Klucz** z Karty Losu to jeden przedmiot z wyborem przy użyciu: otworzyć pomieszczenie **albo** +1 Gniazdo do końca życia (+1 rok tylko gdy gracz nie chce żadnego – D1). **Lombard Ciała** (D249): sprzedaż części ciała (Palec ×4, Ucho ×2, Oko ×2, Dłoń ×2, Noga ×2, Głowa ×1) za piasek w dowolnej kolejności; każda daje karę do końca życia; Głowa oddana jako ostatnia kończy życie (`body_gone`).
 
 **Lada Demona** (czas leci – D237): kucie pierścieni, Tłum i Sito (D207, D220), Upust, Szał, Kwarc, Kat (Krew), **+1 SLOT** (miejsce na Maszynę za Krew, cena rosnąca, do 15 miejsc – D243); Okup, Łaska, Granat, Spowiednik (Dusze); Pieczęć, Zerwanie Kajdan, Ostatnia Szansa (Lata).
 
@@ -77,7 +77,7 @@ Pięć Kopert: **Szara** (tania, Złom i drobiazgi), **Czerwona** (krwawa, wzmoc
 
 ## 9. Lata i koniec gry
 
-Lata zerują się co życie. Płyną z Daniny (+2 za spłaconą; z samego upływu czasu już nie – D227), z Naznaczonych (zabij +1 od razu; ocal w Próbie albo w Pokucie +1 co 30 s × 3 – D140, D144, D146), Daniny, Krwawej Godziny, kart i Kaplicy (+2 za część – D121); Zegarmistrz w Chórze i Klepsydra Naznaczonego lat nie dają (D23, D140). Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 20/40/55/70/80/90% Progu (6 etapów, po 1 Kajdanach – D244) demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10% Progu, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
+Lata zerują się co życie. Płyną z Daniny (+2 za spłaconą; z samego upływu czasu już nie – D227), z Naznaczonych (zabij +1 od razu; ocal w Próbie albo w Pokucie +1 co 30 s × 3 – D140, D144, D146), Daniny, Krwawej Godziny, kart (Lat za części ciała już nie ma – D249); Zegarmistrz w Chórze i Klepsydra Naznaczonego lat nie dają (D23, D140). Lata też **kupują**: Ostatnią Szansę (12), Pieczęć (5 – D24), Zerwanie Kajdan (12), reroll oferty (3). Na 20/40/55/70/80/90% Progu (6 etapów, po 1 Kajdanach – D244) demon zakłada **Kajdany** – wybór 1 z 3 kart dobranych do profilu runu. Przy 100% – **Scena Demona** (−10% Progu, Ostatnie Kajdany bez wyboru), przy drugim 100% – koniec gry: krótka scenka (demon zdenerwowany) → ekran `NEW CIRCLE UNLOCKED` → menu (D11) i następny **Krąg** (7 Kręgów, Próg 100 → 250). Od Kręgu V gracz wybiera jeden aktywny Pakt (albo `NO PACT`) na osobnym ekranie na początku gry, przed wyborem postaci – wybór obowiązuje całą grę na tym Kręgu (`ScreenPactChoice`, D13/D13b, `mechaniki/16`). Gdy piasek spadnie do 0: najpierw Ostatnia Szansa, jeśli jej nie ma – Scena Demona, potem śmierć (D25).
 
 ## 10. Między życiami
 
@@ -91,7 +91,7 @@ Piwnica (główny, v4 z Zsypem; pole do samego dołu, timer fali nad Zsypem, Rę
 
 ## 12. Samouczek
 
-Prowadzi głos demona: każda kwestia pada raz na całą grę, przy pierwszym pojawieniu się nowej rzeczy. Pierwsze życie jest krótkie i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Kolejne „pierwsze razy” (Ocalony, Trofeum, Koperta, Lada, Zaplecze, Schematy, Kajdany, postać) odsłaniają grę warstwa po warstwie. Szczegóły: `mechaniki/14_samouczki.md`.
+Prowadzi głos demona w **modalnym oknie** (D250): ekran ciemnieje, jeden obiekt w czerwonej ramce, kilka kroków klikanych DALEJ, piasek stoi; każda kwestia pada raz na całą grę (INTRO, wejście do pomieszczeń, pierwsze zdobycie rzeczy, rodzaje Kart Losu), a drobne reakcje zostają dymkami. Teksty tylko po polsku, robocze. Pierwsze życie jest krótkie i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Kolejne „pierwsze razy” (Ocalony, Trofeum, Koperta, Lada, Zaplecze, Schematy, Kajdany, postać) odsłaniają grę warstwa po warstwie. Szczegóły: `mechaniki/14_samouczki.md`.
 
 ## 13. Zespół i proces
 

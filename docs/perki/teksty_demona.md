@@ -39,7 +39,7 @@ Właściciel: Projektant perków. Stan: 2026-11-08 (M12). Teksty robocze (D11: g
 | `TUT_FIRST_HAND_FULL` | Two hands, two cards. Something has to go. | Your hand is full. Something has to go. / Ręka pełna. Coś musi odejść. | `hand_slots` 2–3 (Głębsze Kieszenie) |
 | `TUT_FIRST_RESTOCK` | Fresh stones on the counter. Same prices. | Fresh stones on the counter. Take your pick. / Świeże kamienie na ladzie. Wybieraj. | ceny Lady zmienia Lichwa i Demon Pamięta |
 | `COUNTER_LAST_CHANCE_SAY` | One more minute. Just one. | A little more sand. Just a little. / Jeszcze trochę piasku. Tylko trochę. | Ostatnia Szansa oddaje 1:00 minus Krótszy Lont (−0:30) |
-| `UI_DEMON_SAY_CHAPEL` | A finger for half a minute. Bargain. | A finger for a little time. A bargain. / Palec za odrobinę czasu. Okazja. | palec daje 0:36 (`backroom.sacrifice.finger.sand_s`), nie 0:30 |
+| `UI_DEMON_SAY_CHAPEL` (klucz zostaje; kwestia dla Lombardu Ciała – D249) | A finger for half a minute. Bargain. | A finger for a little time. A bargain. / Palec za odrobinę czasu. Okazja. | palec daje 0:36 (`backroom.sacrifice.finger.sand_s`), nie 0:30 |
 | `TUT_PACT_CHOICE_FIRST` | Five circles down and … / Pięć Kręgów za tobą… | The fifth circle, and you still think you can bargain. … / Piąty Krąg, a ty wciąż myślisz… | wybór Paktu jest **na** Kręgu V (4 Kręgi za graczem) |
 | `ENV_SAY_RED` | Red suits you. Tear it. | Go on. Tear the red. / Śmiało. Rozerwij czerwień. | dublowało `COUNTER_GARNET_SAY` („Red suits you.”) |
 | `SHACKLE_SAY_3` (PL) | Teraz jestem zły. Więcej żelaza dla ciebie. | Teraz jestem zły. Więcej żelaza. | długość PL |
@@ -53,7 +53,7 @@ Wynik: **0 braków PL**, 0 duplikatów kluczy, polskie znaki wszędzie poprawne 
 | Klucz | Było PL | Jest PL | Powód |
 | --- | --- | --- | --- |
 | `PERK_FREE_REROLL_NAME` | DARMOWE PRZELOSOWANIE | DRUGI LOS | 21 → 9 znaków (EN 11) |
-| `PERK_CHAPEL_KEY_NAME` | KLUCZ DO KAPLICY | KLUCZ KAPLICY | długość |
+| `PERK_CHAPEL_KEY_NAME` (nieaktualne od D249: PAWN TICKET / Lombardowy Kwit) | KLUCZ DO KAPLICY | KLUCZ KAPLICY | długość |
 | `PERK_DEEP_RESERVE_DESC` | …z dodatkowym piaskiem: +{s}. | Każde życie startuje z kolejnymi +{s} piasku. | długość, szyk |
 | `PERK_RICHER_DAMNED_DESC` | w masce i w worku | w masce lub w worku | EN „or” |
 | `PERK_WAX_SEAL_DESC` | …nie może przekląć. | …nie może cię przekląć. | EN „curse you” |

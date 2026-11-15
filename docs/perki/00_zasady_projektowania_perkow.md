@@ -133,7 +133,7 @@ W `data/stats.json` od M1: `start_sand`, `sand_rate_mult`, `alarm_threshold_s`, 
 | `all_prices_mult` | float | 1.0 | 0.8–1.5 | wszystkie sklepy | Kajdany „Lichwa” 1.25, Demon Pamięta 1.25 (1:00) |
 | `backroom_upgrade_price_mult` | float | 1.0 | 0.7–1.3 | `BackroomSystem` | Master's Workshop 0.7 (ROBOCZE) |
 | `room_scrapyard_built_at_start` | bool | false | – | `BackroomSystem` | Master's Workshop |
-| `room_chapel_open_at_start` | bool | false | – | `BackroomSystem` | Chapel Key |
+| ~~`room_chapel_open_at_start`~~ | – | usunięty (D249) | – | – | Chapel Key używa teraz `sacrifice_first_sand_mult` |
 | `room_workshop_open_at_start` | bool | false | – | `BackroomSystem` | (kandydat, Z4) |
 | `workshop_build_sand_mult` | float | 0.85 | 0.7–0.95 | `BackroomSystem` → nakłada na `build_sand_mult` po otwarciu Warsztatu | Warsztat: koszt budowy Maszyn w piasku −15% do końca życia (D14b); zastępuje `workshop_scrap_per_min` |
 | `scrapyard_scrap_per_min` | float | 5 | 1–10 | `BackroomSystem` | – |

@@ -28,6 +28,7 @@ extends Control
 
 const W := 356
 const NICHE_AT := Vector2(51, 22)
+const PENALTY_AT := Vector2(278, 26)  # D249: plakietki kar (PenaltyStack) między niszą a prawą krawędzią
 const RES_AT := Vector2(18, 308)
 const GRID_AT := Vector2(18, 416)
 const EDGE := 4  # `ink` przy prawej krawędzi ekranu
@@ -56,6 +57,15 @@ const FAMILIES := [
 	[&"trial", "UI_BRANCH_GAMBLE", "HUD_J4_FAM_TRIAL_DESC", &"machine_clock_collar"],
 	[&"penance", "HUD_J4_FAM_PENANCE_SUB", "HUD_J4_FAM_PENANCE_DESC", &"machine_glass_path"],
 ]
+## Samouczek modalny (D250): dodatkowe id celów kart kategorii (rejestr docs/grafika/hint_targets.md)
+const CAT_HINTS := {
+	&"build": ["build_button", "tab_build", "tab_crystals"],
+	&"schematics": ["drafting_button", "schematics_button"],
+	&"helpers": ["tab_helpers", "helpers_button"],
+	&"demon": ["counter_button", "tab_demon"],
+	&"envelopes": ["envelopes_button", "tab_envelopes"],
+	&"perk_tree": ["upgrade_button", "tab_perk_tree"],
+}
 ## ekran (screen_opened) → kategoria otwierana w panelu (Lada → DEMON)
 const SCREEN_CAT := {"counter": &"demon"}
 
@@ -101,10 +111,14 @@ func _ready() -> void:
 	_niche.name = "HourglassNiche"
 	_niche.position = NICHE_AT
 	add_child(_niche)
+	var pen := PenaltyStack.new()  # D249: kary części ciała – kolumna w wolnym polu z prawej strony niszy
+	pen.position = PENALTY_AT
+	add_child(pen)
 	_res = ResourceRowJ4.new()
 	_res.name = "Resources"
 	_res.position = RES_AT
 	add_child(_res)
+	TutorialHint.tag(self, "side_panel")
 	_grid = Control.new()
 	_grid.name = "Cards"
 	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -120,6 +134,8 @@ func _ready() -> void:
 		card.pressed.connect(_on_card)
 		_cards[c[0]] = card
 		TutorialHint.tag(card, "cat_%s" % String(c[0]))
+		for h: String in CAT_HINTS.get(c[0], []):
+			TutorialHint.tag(card, h)
 	_stash = Control.new()
 	_stash.name = "Stash"
 	_stash.visible = false
@@ -128,6 +144,7 @@ func _ready() -> void:
 	_list.name = "List"
 	_list.position = GRID_AT
 	_list.visible = false
+	TutorialHint.tag(_list, "category_list")
 	_list.back_pressed.connect(func() -> void: open_category(&""))
 	add_child(_list)
 	resized.connect(_fit)
@@ -257,6 +274,8 @@ func _families() -> Control:
 	box.name = "Families"
 	for f: Array in FAMILIES:
 		var row := FamilyRowJ4.new()
+		TutorialHint.tag(row, "build_family")  # samouczek modalny (D250): pierwszy wiersz rodziny + każdy osobno
+		TutorialHint.tag(row, "build_family_%s" % String(f[0]))
 		box.add_child(row)
 		row.pressed.connect(_on_family)
 		_family_rows[f[0]] = row
@@ -305,6 +324,7 @@ func _machine_button() -> Control:
 	row.add_child(UiBits.label(tr("UI_UT_HUD_TIP"), &"LabelLabel"))
 	b.add_child(row)
 	b.pressed.connect(func() -> void: GameAPI.decide({"id": "open_upgrade_tree"}))
+	TutorialHint.tag(b, "upgrade_button")  # samouczek modalny (D250)
 	return b
 
 

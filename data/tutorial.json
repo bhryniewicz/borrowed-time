@@ -1,5 +1,5 @@
 {
-  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s. M12 (kolejka z priorytetem, mechaniki/14 §10.2): priority = kolejność w kolejce samouczka (wyższy pierwszy; ≥ balance tutorial.immediate_priority – od razu do kolejki demona: alarm, śmierć, Niepokój), screen = gdzie kwestia może wyjść (any / cellar / id ekranu decyzji), hint_target = id elementu UI do podświetlenia (tutorial_hint; mapowanie id → węzeł robi UI), skippable = klik zamyka dymek, once_per = game (T1). Priorytety 20/15/10 i hint_target ROBOCZE (M12 §5).",
+  "_howto": "Lista kwestii samouczka (T1: każda raz na całą grę, flaga w Meta.tutorial_flags). event = nazwa sygnału EventBus (API.md §3), delay_s = opóźnienie w sekundach gry od zdarzenia (liczone też w pauzie – T2). match (opcjonalne) = pola payloadu, które muszą się zgadzać (FIRST_DEATH tylko przy reason sand_out). key = klucz TUT_* w locale/strings.csv. Opis: docs/mechaniki/14_samouczki.md §10. Opóźnienia ROBOCZE (M1 §10). target (M3, opcjonalne) = ekran między życiami (life_summary / scar_tree): wpis nie łączy się ze zdarzeniem – kwestię wywołuje logika (TutorialSystem.trigger_meta) i UI pokazuje ją na tym ekranie (kolumna demona), nie w dymku Piwnicy; event zostaje jako opis momentu. args (M5, Q-108, opcjonalne) = spec liczb w tekście {nazwa: [źródło, format]} jak desc_args (TextFmt) – np. {ttl} ze schematics.offer_ttl_s. M12 (kolejka z priorytetem, mechaniki/14 §10.2): priority = kolejność w kolejce samouczka (wyższy pierwszy; ≥ balance tutorial.immediate_priority – od razu do kolejki demona: alarm, śmierć, Niepokój), screen = gdzie kwestia może wyjść (any / cellar / id ekranu decyzji), hint_target = id elementu UI do podświetlenia (tutorial_hint; mapowanie id → węzeł robi UI), skippable = klik zamyka dymek, once_per = game (T1). Priorytety 20/15/10 i hint_target ROBOCZE (M12 §5). D250 (samouczek modalny, mechaniki/14 §11): modal (domyślnie true) = okno – ekran ciemnieje, pauza tutorial_modal, czerwona ramka na hint_target kroku, demon w dymku, gracz klika DALEJ (akcja tutorial_next); flaga dopiero po ostatnim kroku. modal: false = stary dymek na dolnym pasku (krótkie reakcje). steps = lista kroków [{key, hint_target}] (każdy krok może podświetlać inny obiekt); brak steps = jeden krok z key + hint_target; key wpisu z steps = klucz pierwszego kroku (opcjonalny). args stosuje się do każdego kroku. Okna nie przepadają po queue_ttl_s i nie liczą się do queue_max – czekają, aż ekran (screen) będzie zgodny, menu zamknięte i nie ma innego okna ani nakładki Lat (chyba że screen = ta nakładka). INTRO zastępuje FIRST_SAND. Fala 2 (D250): teksty kroków tylko po polsku (ten sam tekst w kolumnach en i pl strings.csv); klucze kroków: klucz wpisu = krok 1, dalej <klucz>_2, _3… (wpisy D250: TUT_<FLAG>_<n>); liczby tylko przez {x} + args.",
   "_schema": {
     "flag": "string",
     "key": "string",
@@ -13,20 +13,104 @@
     "screen": "any|cellar|<screen id>",
     "hint_target": "string",
     "skippable": "bool",
-    "once_per": "game"
+    "once_per": "game",
+    "modal": "bool (D250, domyślnie true)",
+    "steps": [
+      {
+        "key": "string",
+        "hint_target": "string"
+      }
+    ]
   },
   "entries": [
     {
-      "flag": "FIRST_SAND",
-      "key": "TUT_FIRST_SAND",
+      "flag": "INTRO",
+      "key": "TUT_INTRO_1",
       "event": "life_started",
-      "delay_s": 1,
-      "milestone": "M1",
-      "priority": 10,
-      "screen": "any",
+      "delay_s": 0,
+      "milestone": "D250",
+      "priority": 30,
+      "screen": "cellar",
       "hint_target": "hourglass",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_INTRO_1",
+          "hint_target": "hourglass"
+        },
+        {
+          "key": "TUT_INTRO_2",
+          "hint_target": "chute"
+        },
+        {
+          "key": "TUT_INTRO_3",
+          "hint_target": "rings"
+        },
+        {
+          "key": "TUT_INTRO_4",
+          "hint_target": "machine"
+        },
+        {
+          "key": "TUT_INTRO_5",
+          "hint_target": "machine"
+        },
+        {
+          "key": "TUT_INTRO_6",
+          "hint_target": "cat_build"
+        },
+        {
+          "key": "TUT_INTRO_7",
+          "hint_target": "machine"
+        },
+        {
+          "key": "TUT_INTRO_8",
+          "hint_target": "currency"
+        },
+        {
+          "key": "TUT_INTRO_9",
+          "hint_target": "slots"
+        },
+        {
+          "key": "TUT_INTRO_10",
+          "hint_target": "years"
+        },
+        {
+          "key": "TUT_INTRO_11",
+          "hint_target": "side_panel"
+        },
+        {
+          "key": "TUT_INTRO_12",
+          "hint_target": "backroom_button"
+        },
+        {
+          "key": "TUT_INTRO_13",
+          "hint_target": "hand_button"
+        },
+        {
+          "key": "TUT_INTRO_14",
+          "hint_target": "scars"
+        }
+      ],
+      "args": {
+        "sand": [
+          "stat:start_sand",
+          "mmss"
+        ],
+        "rings": [
+          "stat:rings_start",
+          "int"
+        ],
+        "slots": [
+          "stat:slots_start",
+          "int"
+        ],
+        "mult": [
+          "stat:trial_loot_mult",
+          "mult"
+        ]
+      }
     },
     {
       "flag": "FIRST_ALARM",
@@ -38,7 +122,14 @@
       "screen": "any",
       "hint_target": "hourglass",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false,
+      "args": {
+        "s": [
+          "stat:alarm_threshold_s",
+          "int"
+        ]
+      }
     },
     {
       "flag": "FIRST_DEATH",
@@ -53,7 +144,8 @@
       "screen": "any",
       "hint_target": "",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_WAVE",
@@ -63,9 +155,16 @@
       "milestone": "M2",
       "priority": 10,
       "screen": "any",
-      "hint_target": "machine",
+      "hint_target": "victim",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_WAVE",
+          "hint_target": "victim"
+        }
+      ]
     },
     {
       "flag": "FIRST_PLACE",
@@ -77,7 +176,14 @@
       "screen": "any",
       "hint_target": "machine",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_PLACE",
+          "hint_target": "machine"
+        }
+      ]
     },
     {
       "flag": "FIRST_LOOT",
@@ -92,7 +198,28 @@
       "screen": "any",
       "hint_target": "currency",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "kill": [
+          "hourglass.kill_bonus_s",
+          "int"
+        ],
+        "cap": [
+          "stat:kill_bonus_cap_s_per_min",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_LOOT",
+          "hint_target": "currency"
+        },
+        {
+          "key": "TUT_FIRST_LOOT_2",
+          "hint_target": "hourglass"
+        }
+      ]
     },
     {
       "flag": "FIRST_BUILD",
@@ -107,7 +234,24 @@
       "screen": "any",
       "hint_target": "slots",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "growth": [
+          "machines.same_tier_growth",
+          "mult"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_BUILD",
+          "hint_target": "slots"
+        },
+        {
+          "key": "TUT_FIRST_BUILD_2",
+          "hint_target": "cat_build"
+        }
+      ]
     },
     {
       "flag": "FIRST_TRIAL_RESULT",
@@ -119,7 +263,14 @@
       "screen": "any",
       "hint_target": "machine",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_TRIAL_RESULT",
+          "hint_target": "machine"
+        }
+      ]
     },
     {
       "flag": "FIRST_STREAK",
@@ -134,7 +285,24 @@
       "screen": "any",
       "hint_target": "streak",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "step": [
+          "streak.step",
+          "pct"
+        ],
+        "win": [
+          "streak.window_s",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_STREAK",
+          "hint_target": "streak"
+        }
+      ]
     },
     {
       "flag": "FULL_FLOOR",
@@ -146,7 +314,18 @@
       "screen": "any",
       "hint_target": "chute",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FULL_FLOOR",
+          "hint_target": "chute"
+        },
+        {
+          "key": "TUT_FULL_FLOOR_2",
+          "hint_target": "cat_demon"
+        }
+      ]
     },
     {
       "flag": "FIRST_SUMMARY",
@@ -157,9 +336,24 @@
       "target": "life_summary",
       "priority": 10,
       "screen": "any",
-      "hint_target": "scar_tree_button",
+      "hint_target": "summary_scars",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SUMMARY",
+          "hint_target": "summary_scars"
+        },
+        {
+          "key": "TUT_FIRST_SUMMARY_2",
+          "hint_target": "summary_score"
+        },
+        {
+          "key": "TUT_FIRST_SUMMARY_3",
+          "hint_target": "scar_tree_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_SCAR_TREE",
@@ -175,7 +369,22 @@
       "screen": "any",
       "hint_target": "perk_root",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SCAR_TREE",
+          "hint_target": "perk_root"
+        },
+        {
+          "key": "TUT_FIRST_SCAR_TREE_2",
+          "hint_target": "scar_perk_open"
+        },
+        {
+          "key": "TUT_FIRST_SCAR_TREE_3",
+          "hint_target": "scar_tree_reset"
+        }
+      ]
     },
     {
       "flag": "FIRST_PERK",
@@ -188,7 +397,14 @@
       "screen": "any",
       "hint_target": "",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_PERK",
+          "hint_target": ""
+        }
+      ]
     },
     {
       "flag": "FIRST_SCAR_FOUND",
@@ -200,7 +416,14 @@
       "screen": "any",
       "hint_target": "scars",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SCAR_FOUND",
+          "hint_target": "scars"
+        }
+      ]
     },
     {
       "flag": "FIRST_COUNTER",
@@ -213,9 +436,34 @@
       },
       "priority": 15,
       "screen": "counter",
-      "hint_target": "counter_item",
+      "hint_target": "counter_demon",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "restock": [
+          "counter.restock_s",
+          "mmss"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_COUNTER",
+          "hint_target": "counter_demon"
+        },
+        {
+          "key": "TUT_FIRST_COUNTER_2",
+          "hint_target": "counter_item"
+        },
+        {
+          "key": "TUT_FIRST_COUNTER_3",
+          "hint_target": "counter_offer"
+        },
+        {
+          "key": "TUT_FIRST_COUNTER_4",
+          "hint_target": "counter_buy"
+        }
+      ]
     },
     {
       "flag": "FIRST_BACKROOM",
@@ -230,7 +478,30 @@
       "screen": "backroom",
       "hint_target": "room_map",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BACKROOM",
+          "hint_target": "room_map"
+        },
+        {
+          "key": "TUT_FIRST_BACKROOM_2",
+          "hint_target": "room_choir"
+        },
+        {
+          "key": "TUT_FIRST_BACKROOM_3",
+          "hint_target": "keys"
+        },
+        {
+          "key": "TUT_FIRST_BACKROOM_4",
+          "hint_target": "room_scrapyard"
+        },
+        {
+          "key": "TUT_FIRST_BACKROOM_5",
+          "hint_target": "room_back"
+        }
+      ]
     },
     {
       "flag": "FIRST_CRYSTAL",
@@ -242,7 +513,18 @@
       "screen": "any",
       "hint_target": "tab_crystals",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CRYSTAL",
+          "hint_target": "tab_crystals"
+        },
+        {
+          "key": "TUT_FIRST_CRYSTAL_2",
+          "hint_target": "tab_crystals"
+        }
+      ]
     },
     {
       "flag": "FIRST_KEY",
@@ -254,7 +536,18 @@
       "screen": "any",
       "hint_target": "keys",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_KEY",
+          "hint_target": "keys"
+        },
+        {
+          "key": "TUT_FIRST_KEY_2",
+          "hint_target": "keys"
+        }
+      ]
     },
     {
       "flag": "FIRST_WORKSHOP",
@@ -269,22 +562,46 @@
       "screen": "any",
       "hint_target": "room_workshop",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "pct": [
+          "backroom.workshop_build_sand_mult",
+          "inv_pct"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_WORKSHOP",
+          "hint_target": "room_workshop"
+        }
+      ]
     },
     {
-      "flag": "FIRST_CHAPEL",
-      "key": "TUT_FIRST_CHAPEL",
+      "flag": "FIRST_PAWNSHOP",
+      "key": "TUT_FIRST_PAWNSHOP",
       "event": "screen_opened",
       "delay_s": 0,
       "milestone": "M4",
       "match": {
-        "id": "chapel"
+        "id": "pawnshop"
       },
       "priority": 15,
-      "screen": "chapel",
-      "hint_target": "chapel_altar",
+      "screen": "pawnshop",
+      "hint_target": "pawnshop_block",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_PAWNSHOP",
+          "hint_target": "pawnshop_block"
+        },
+        {
+          "key": "TUT_FIRST_PAWNSHOP_2",
+          "hint_target": "pawnshop_head"
+        }
+      ]
     },
     {
       "flag": "FIRST_SACRIFICE",
@@ -296,7 +613,8 @@
       "screen": "any",
       "hint_target": "",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_RESTOCK",
@@ -308,7 +626,20 @@
       "screen": "any",
       "hint_target": "counter_item",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "restock": [
+          "counter.restock_s",
+          "mmss"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_RESTOCK",
+          "hint_target": "counter_item"
+        }
+      ]
     },
     {
       "flag": "FIRST_DRAFTING",
@@ -323,7 +654,26 @@
       "screen": "drafting",
       "hint_target": "schematic_row",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_DRAFTING",
+          "hint_target": "schematic_row"
+        },
+        {
+          "key": "TUT_FIRST_DRAFTING_2",
+          "hint_target": "schematic_goal"
+        },
+        {
+          "key": "TUT_FIRST_DRAFTING_3",
+          "hint_target": "schematic_cost"
+        },
+        {
+          "key": "TUT_FIRST_DRAFTING_4",
+          "hint_target": "schematic_buy"
+        }
+      ]
     },
     {
       "flag": "FIRST_GOAL_MET",
@@ -338,7 +688,14 @@
       "screen": "any",
       "hint_target": "drafting_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_GOAL_MET",
+          "hint_target": "drafting_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_SCHEMATIC_BOUGHT",
@@ -353,7 +710,14 @@
       "screen": "any",
       "hint_target": "build_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SCHEMATIC_BOUGHT",
+          "hint_target": "build_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_OFFER",
@@ -375,7 +739,14 @@
       "screen": "any",
       "hint_target": "offer_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_OFFER",
+          "hint_target": "offer_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_SERIES",
@@ -390,7 +761,14 @@
       "screen": "any",
       "hint_target": "machine_start",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SERIES",
+          "hint_target": "machine_start"
+        }
+      ]
     },
     {
       "flag": "FIRST_TIER3",
@@ -405,7 +783,14 @@
       "screen": "any",
       "hint_target": "drafting_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_TIER3",
+          "hint_target": "drafting_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_BACKFIRE",
@@ -417,7 +802,14 @@
       "screen": "any",
       "hint_target": "machine",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BACKFIRE",
+          "hint_target": "machine"
+        }
+      ]
     },
     {
       "flag": "FIRST_SURVIVOR",
@@ -429,7 +821,28 @@
       "screen": "any",
       "hint_target": "survivor_card",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "s": [
+          "survivors.decide_s",
+          "int"
+        ],
+        "cost": [
+          "helpers.recruit_cost_s",
+          "mmss"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_SURVIVOR",
+          "hint_target": "survivor_card"
+        },
+        {
+          "key": "TUT_FIRST_SURVIVOR_2",
+          "hint_target": "survivor_card"
+        }
+      ]
     },
     {
       "flag": "FIRST_AUTO_CHOIR",
@@ -444,7 +857,8 @@
       "screen": "any",
       "hint_target": "choir",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_CHOIR",
@@ -456,7 +870,24 @@
       "screen": "any",
       "hint_target": "choir",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "n": [
+          "survivors.choir_income",
+          "int"
+        ],
+        "s": [
+          "survivors.choir_every_s",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_CHOIR",
+          "hint_target": "choir"
+        }
+      ]
     },
     {
       "flag": "FIRST_ALEMBIC",
@@ -468,7 +899,20 @@
       "screen": "any",
       "hint_target": "alembic",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "t": [
+          "survivors.alembic_time_s",
+          "mmss"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_ALEMBIC",
+          "hint_target": "alembic"
+        }
+      ]
     },
     {
       "flag": "FIRST_ALEMBIC_READY",
@@ -480,7 +924,14 @@
       "screen": "any",
       "hint_target": "tab_rooms",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ALEMBIC_READY",
+          "hint_target": "tab_rooms"
+        }
+      ]
     },
     {
       "flag": "FIRST_RECRUIT",
@@ -490,9 +941,20 @@
       "milestone": "M6",
       "priority": 10,
       "screen": "any",
-      "hint_target": "tab_helpers",
+      "hint_target": "helper_card",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_RECRUIT",
+          "hint_target": "helper_card"
+        },
+        {
+          "key": "TUT_FIRST_RECRUIT_2",
+          "hint_target": "tab_helpers"
+        }
+      ]
     },
     {
       "flag": "FIRST_HELPER_WAITING",
@@ -507,7 +969,14 @@
       "screen": "any",
       "hint_target": "helper_card",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_HELPER_WAITING",
+          "hint_target": "helper_card"
+        }
+      ]
     },
     {
       "flag": "FIRST_UNPAID",
@@ -522,7 +991,14 @@
       "screen": "any",
       "hint_target": "helper_card",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_UNPAID",
+          "hint_target": "helper_card"
+        }
+      ]
     },
     {
       "flag": "FIRST_THRESHOLD",
@@ -534,7 +1010,14 @@
       "screen": "any",
       "hint_target": "threshold",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_THRESHOLD",
+          "hint_target": "threshold"
+        }
+      ]
     },
     {
       "flag": "FIRST_HIRE",
@@ -546,7 +1029,14 @@
       "screen": "any",
       "hint_target": "helper_card",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_HIRE",
+          "hint_target": "helper_card"
+        }
+      ]
     },
     {
       "flag": "FIRST_TROPHY",
@@ -558,7 +1048,32 @@
       "screen": "any",
       "hint_target": "trophy_tray",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "pct": [
+          "stat:hook_bonus_each",
+          "pct"
+        ],
+        "s": [
+          "trophies.burn_sand_s",
+          "mmss"
+        ],
+        "tray": [
+          "stat:tray_max",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_TROPHY",
+          "hint_target": "trophy_tray"
+        },
+        {
+          "key": "TUT_FIRST_TROPHY_2",
+          "hint_target": "backroom_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_TRAY_FULL",
@@ -570,7 +1085,8 @@
       "screen": "any",
       "hint_target": "trophy_tray",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_SPECIAL_VICTIM",
@@ -585,7 +1101,14 @@
       "screen": "any",
       "hint_target": "victim",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SPECIAL_VICTIM",
+          "hint_target": "victim"
+        }
+      ]
     },
     {
       "flag": "FIRST_INNOCENT",
@@ -600,7 +1123,14 @@
       "screen": "any",
       "hint_target": "victim",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_INNOCENT",
+          "hint_target": "victim"
+        }
+      ]
     },
     {
       "flag": "FIRST_MARKED",
@@ -615,7 +1145,14 @@
       "screen": "any",
       "hint_target": "victim",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_MARKED",
+          "hint_target": "victim"
+        }
+      ]
     },
     {
       "flag": "FIRST_SPECIAL_TROPHY",
@@ -630,7 +1167,14 @@
       "screen": "any",
       "hint_target": "trophy_tray",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SPECIAL_TROPHY",
+          "hint_target": "trophy_tray"
+        }
+      ]
     },
     {
       "flag": "FIRST_HOOK",
@@ -642,7 +1186,14 @@
       "screen": "any",
       "hint_target": "hooks",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_HOOK",
+          "hint_target": "hooks"
+        }
+      ]
     },
     {
       "flag": "FIRST_CROWD",
@@ -657,7 +1208,14 @@
       "screen": "any",
       "hint_target": "chute_mounts",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CROWD",
+          "hint_target": "chute_mounts"
+        }
+      ]
     },
     {
       "flag": "FIRST_SIEVE",
@@ -672,7 +1230,14 @@
       "screen": "any",
       "hint_target": "chute_mounts",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SIEVE",
+          "hint_target": "chute_mounts"
+        }
+      ]
     },
     {
       "flag": "FIRST_YEARS",
@@ -684,7 +1249,18 @@
       "screen": "any",
       "hint_target": "years",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_YEARS",
+          "hint_target": "years"
+        },
+        {
+          "key": "TUT_FIRST_YEARS_2",
+          "hint_target": "years"
+        }
+      ]
     },
     {
       "flag": "FIRST_ENVELOPE_OPEN",
@@ -696,7 +1272,14 @@
       "screen": "any",
       "hint_target": "envelope_table",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ENVELOPE_OPEN",
+          "hint_target": "envelope_table"
+        }
+      ]
     },
     {
       "flag": "FIRST_BAD_CARD",
@@ -711,7 +1294,14 @@
       "screen": "any",
       "hint_target": "effect_chips",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BAD_CARD",
+          "hint_target": "effect_chips"
+        }
+      ]
     },
     {
       "flag": "FIRST_HAND_CARD",
@@ -723,7 +1313,24 @@
       "screen": "any",
       "hint_target": "hand_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "n": [
+          "stat:hand_slots",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_HAND_CARD",
+          "hint_target": "hand_button"
+        },
+        {
+          "key": "TUT_FIRST_HAND_CARD_2",
+          "hint_target": "hand_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_PLAY_CARD",
@@ -735,7 +1342,8 @@
       "screen": "any",
       "hint_target": "hand_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_ASH",
@@ -750,7 +1358,14 @@
       "screen": "any",
       "hint_target": "envelope_table",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ASH",
+          "hint_target": "envelope_table"
+        }
+      ]
     },
     {
       "flag": "FIRST_BLACK",
@@ -765,7 +1380,14 @@
       "screen": "any",
       "hint_target": "envelope_table",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BLACK",
+          "hint_target": "envelope_table"
+        }
+      ]
     },
     {
       "flag": "FIRST_FINE_PRINT",
@@ -777,7 +1399,24 @@
       "screen": "any",
       "hint_target": "fine_print_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "ttl": [
+          "envelopes.fine_print_ttl_s",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_FINE_PRINT",
+          "hint_target": "fine_print_button"
+        },
+        {
+          "key": "TUT_FIRST_FINE_PRINT_2",
+          "hint_target": "fine_print_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_HAND_FULL",
@@ -789,22 +1428,14 @@
       "screen": "any",
       "hint_target": "hand_button",
       "skippable": true,
-      "once_per": "game"
-    },
-    {
-      "flag": "FIRST_KEY_CARD",
-      "key": "TUT_FIRST_KEY_CARD",
-      "event": "card_applied",
-      "delay_s": 1,
-      "milestone": "M8",
-      "match": {
-        "kind": "key"
-      },
-      "priority": 10,
-      "screen": "any",
-      "hint_target": "keys",
-      "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_HAND_FULL",
+          "hint_target": "hand_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_BLESSING",
@@ -819,7 +1450,14 @@
       "screen": "any",
       "hint_target": "effect_chips",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BLESSING",
+          "hint_target": "effect_chips"
+        }
+      ]
     },
     {
       "flag": "FIRST_RARITY_7",
@@ -834,7 +1472,8 @@
       "screen": "any",
       "hint_target": "envelope_table",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": false
     },
     {
       "flag": "FIRST_UNREST",
@@ -849,7 +1488,14 @@
       "screen": "any",
       "hint_target": "years",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_UNREST",
+          "hint_target": "years"
+        }
+      ]
     },
     {
       "flag": "FIRST_SHACKLE_PICKED",
@@ -861,7 +1507,20 @@
       "screen": "any",
       "hint_target": "shackles",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "y": [
+          "counter.break_shackle_years",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_SHACKLE_PICKED",
+          "hint_target": "shackles"
+        }
+      ]
     },
     {
       "flag": "FIRST_SEAL",
@@ -873,7 +1532,14 @@
       "screen": "any",
       "hint_target": "seal_icon",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_SEAL",
+          "hint_target": "seal_icon"
+        }
+      ]
     },
     {
       "flag": "FIRST_BREAK",
@@ -885,7 +1551,14 @@
       "screen": "any",
       "hint_target": "shackles",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_BREAK",
+          "hint_target": "shackles"
+        }
+      ]
     },
     {
       "flag": "FIRST_BLOOD_HOUR",
@@ -897,7 +1570,20 @@
       "screen": "any",
       "hint_target": "hourglass",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "y": [
+          "years.blood_hour_years",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_BLOOD_HOUR",
+          "hint_target": "hourglass"
+        }
+      ]
     },
     {
       "flag": "FIRST_LAST_CHANCE",
@@ -909,7 +1595,24 @@
       "screen": "any",
       "hint_target": "last_chance_button",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "args": {
+        "y": [
+          "counter.last_chance_years",
+          "int"
+        ],
+        "s": [
+          "stat:last_chance_sand_s",
+          "mmss"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_LAST_CHANCE",
+          "hint_target": "last_chance_button"
+        }
+      ]
     },
     {
       "flag": "FIRST_UPGRADE_TREE",
@@ -924,7 +1627,22 @@
       "screen": "upgrade_tree",
       "hint_target": "upgrade_hub",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_UPGRADE_TREE",
+          "hint_target": "upgrade_hub"
+        },
+        {
+          "key": "TUT_FIRST_UPGRADE_TREE_2",
+          "hint_target": "cog_open"
+        },
+        {
+          "key": "TUT_FIRST_UPGRADE_TREE_3",
+          "hint_target": "upgrade_card"
+        }
+      ]
     },
     {
       "flag": "FIRST_UPGRADE_INSTALLED",
@@ -936,7 +1654,14 @@
       "screen": "any",
       "hint_target": "upgrade_hub",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_UPGRADE_INSTALLED",
+          "hint_target": "upgrade_hub"
+        }
+      ]
     },
     {
       "flag": "FIRST_KEYSTONE",
@@ -951,7 +1676,14 @@
       "screen": "any",
       "hint_target": "upgrade_hub",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_KEYSTONE",
+          "hint_target": "upgrade_hub"
+        }
+      ]
     },
     {
       "flag": "FIRST_CHARACTER_SELECT",
@@ -968,7 +1700,22 @@
       "screen": "any",
       "hint_target": "character_arrows",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CHARACTER_SELECT",
+          "hint_target": "character_arrows"
+        },
+        {
+          "key": "TUT_FIRST_CHARACTER_SELECT_2",
+          "hint_target": "character_info"
+        },
+        {
+          "key": "TUT_FIRST_CHARACTER_SELECT_3",
+          "hint_target": "character_begin"
+        }
+      ]
     },
     {
       "flag": "pact_choice_first",
@@ -985,7 +1732,578 @@
       "screen": "any",
       "hint_target": "pact_cards",
       "skippable": true,
-      "once_per": "game"
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_PACT_CHOICE_FIRST",
+          "hint_target": "pact_cards"
+        },
+        {
+          "key": "TUT_PACT_CHOICE_FIRST_2",
+          "hint_target": "pact_seal"
+        },
+        {
+          "key": "TUT_PACT_CHOICE_FIRST_3",
+          "hint_target": "pact_none"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_ROOM_BUILD",
+      "key": "TUT_FIRST_ROOM_BUILD_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "build"
+      },
+      "priority": 15,
+      "screen": "build",
+      "hint_target": "build_list",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_BUILD_1",
+          "hint_target": "build_list"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_BUILD_2",
+          "hint_target": "build_detail"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_BUILD_3",
+          "hint_target": "build_cost"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_BUILD_4",
+          "hint_target": "build_confirm"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_ROOM_CHOIR",
+      "key": "TUT_FIRST_ROOM_CHOIR_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "choir"
+      },
+      "priority": 15,
+      "screen": "choir",
+      "hint_target": "choir",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_CHOIR_1",
+          "hint_target": "choir"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_CHOIR_2",
+          "hint_target": "choir_tiles"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_CHOIR_3",
+          "hint_target": "choir_threshold"
+        }
+      ],
+      "args": {
+        "n": [
+          "survivors.choir_income",
+          "int"
+        ],
+        "s": [
+          "survivors.choir_every_s",
+          "int"
+        ]
+      }
+    },
+    {
+      "flag": "FIRST_ROOM_ALEMBIC",
+      "key": "TUT_FIRST_ROOM_ALEMBIC_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "alembic"
+      },
+      "priority": 15,
+      "screen": "alembic",
+      "hint_target": "alembic_kettle",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_ALEMBIC_1",
+          "hint_target": "alembic_kettle"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_ALEMBIC_2",
+          "hint_target": "alembic_table"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_ALEMBIC_3",
+          "hint_target": "alembic_stock"
+        }
+      ],
+      "args": {
+        "t": [
+          "survivors.alembic_time_s",
+          "mmss"
+        ]
+      }
+    },
+    {
+      "flag": "FIRST_ROOM_HOOKS",
+      "key": "TUT_FIRST_ROOM_HOOKS_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "hooks"
+      },
+      "priority": 15,
+      "screen": "hooks",
+      "hint_target": "trophy_tray",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_HOOKS_1",
+          "hint_target": "trophy_tray"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_HOOKS_2",
+          "hint_target": "hooks_rack"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_HOOKS_3",
+          "hint_target": "furnace"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_HOOKS_4",
+          "hint_target": "hooks_summary"
+        }
+      ],
+      "args": {
+        "tray": [
+          "stat:tray_max",
+          "int"
+        ],
+        "pct": [
+          "stat:hook_bonus_each",
+          "pct"
+        ],
+        "s": [
+          "trophies.burn_sand_s",
+          "mmss"
+        ]
+      }
+    },
+    {
+      "flag": "FIRST_ROOM_SCRAPYARD",
+      "key": "TUT_FIRST_ROOM_SCRAPYARD_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "scrapyard"
+      },
+      "priority": 15,
+      "screen": "scrapyard",
+      "hint_target": "scrap",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_SCRAPYARD_1",
+          "hint_target": "scrap"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_SCRAPYARD_2",
+          "hint_target": "room_back"
+        }
+      ],
+      "args": {
+        "n": [
+          "backroom.scrapyard_amount",
+          "int"
+        ],
+        "every": [
+          "backroom.scrapyard_every_s",
+          "mmss"
+        ]
+      }
+    },
+    {
+      "flag": "FIRST_ROOM_ENVELOPE",
+      "key": "TUT_FIRST_ROOM_ENVELOPE_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "envelope"
+      },
+      "priority": 15,
+      "screen": "any",
+      "hint_target": "envelope_closed",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_ENVELOPE_1",
+          "hint_target": "envelope_closed"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_ENVELOPE_2",
+          "hint_target": "envelope_closed"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_ENVELOPE_3",
+          "hint_target": "envelope_table"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_ENVELOPE_4",
+          "hint_target": "envelope_hand"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_ROOM_HAND",
+      "key": "TUT_FIRST_ROOM_HAND_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "hand"
+      },
+      "priority": 15,
+      "screen": "any",
+      "hint_target": "hand_card",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_HAND_1",
+          "hint_target": "hand_card"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_HAND_2",
+          "hint_target": "hand_button"
+        }
+      ],
+      "args": {
+        "n": [
+          "stat:hand_slots",
+          "int"
+        ]
+      }
+    },
+    {
+      "flag": "FIRST_ROOM_SHACKLES",
+      "key": "TUT_FIRST_ROOM_SHACKLES_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "shackle_pick"
+      },
+      "priority": 15,
+      "screen": "shackles",
+      "hint_target": "shackle_cards",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_SHACKLES_1",
+          "hint_target": "shackle_cards"
+        },
+        {
+          "key": "TUT_FIRST_ROOM_SHACKLES_2",
+          "hint_target": "shackle_cards"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_ROOM_DEMON_SCENE",
+      "key": "TUT_FIRST_ROOM_DEMON_SCENE_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "match": {
+        "id": "demon_scene"
+      },
+      "priority": 15,
+      "screen": "demon_scene",
+      "hint_target": "",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_ROOM_DEMON_SCENE_1",
+          "hint_target": ""
+        },
+        {
+          "key": "TUT_FIRST_ROOM_DEMON_SCENE_2",
+          "hint_target": ""
+        },
+        {
+          "key": "TUT_FIRST_ROOM_DEMON_SCENE_3",
+          "hint_target": ""
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_TIME",
+      "key": "TUT_FIRST_CARD_TIME_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "time"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "effect_chips",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_TIME_1",
+          "hint_target": "effect_chips"
+        },
+        {
+          "key": "TUT_FIRST_CARD_TIME_2",
+          "hint_target": "hourglass"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_PARTS",
+      "key": "TUT_FIRST_CARD_PARTS_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "parts"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "scrap",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_PARTS_1",
+          "hint_target": "scrap"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_CRYSTAL",
+      "key": "TUT_FIRST_CARD_CRYSTAL_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "crystal"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "tab_crystals",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_CRYSTAL_1",
+          "hint_target": "tab_crystals"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_CURRENCY",
+      "key": "TUT_FIRST_CARD_CURRENCY_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "currency"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "currency",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_CURRENCY_1",
+          "hint_target": "currency"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_BOON",
+      "key": "TUT_FIRST_CARD_BOON_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "boon"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "effect_chips",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_BOON_1",
+          "hint_target": "effect_chips"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_YEARS",
+      "key": "TUT_FIRST_CARD_YEARS_1",
+      "event": "card_applied",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "years"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "years",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_YEARS_1",
+          "hint_target": "years"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_SUMMON",
+      "key": "TUT_FIRST_CARD_SUMMON_1",
+      "event": "card_to_hand",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "summon"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hand_button",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_SUMMON_1",
+          "hint_target": "hand_button"
+        },
+        {
+          "key": "TUT_FIRST_CARD_SUMMON_2",
+          "hint_target": "hand_button"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CARD_PACT",
+      "key": "TUT_FIRST_CARD_PACT_1",
+      "event": "card_to_hand",
+      "delay_s": 1,
+      "milestone": "D250",
+      "match": {
+        "kind": "pact"
+      },
+      "priority": 10,
+      "screen": "any",
+      "hint_target": "hand_button",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "steps": [
+        {
+          "key": "TUT_FIRST_CARD_PACT_1",
+          "hint_target": "hand_button"
+        },
+        {
+          "key": "TUT_FIRST_CARD_PACT_2",
+          "hint_target": "hand_button"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_TRIBUTE",
+      "key": "TUT_FIRST_TRIBUTE_1",
+      "event": "tribute_demanded",
+      "delay_s": 0,
+      "milestone": "D250",
+      "priority": 20,
+      "screen": "any",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "hint_target": "tribute",
+      "args": {
+        "y": [
+          "tribute.paid_years",
+          "int"
+        ]
+      },
+      "steps": [
+        {
+          "key": "TUT_FIRST_TRIBUTE_1",
+          "hint_target": "tribute"
+        },
+        {
+          "key": "TUT_FIRST_TRIBUTE_2",
+          "hint_target": "tribute"
+        }
+      ]
+    },
+    {
+      "flag": "FIRST_CHARACTER_UNLOCK",
+      "key": "TUT_FIRST_CHARACTER_UNLOCK_1",
+      "event": "screen_opened",
+      "delay_s": 0,
+      "milestone": "D250",
+      "priority": 10,
+      "screen": "any",
+      "skippable": true,
+      "once_per": "game",
+      "modal": true,
+      "hint_target": "",
+      "match": {
+        "id": "character_unlock"
+      },
+      "target": "character_unlock",
+      "steps": [
+        {
+          "key": "TUT_FIRST_CHARACTER_UNLOCK_1",
+          "hint_target": ""
+        }
+      ]
     }
   ]
 }

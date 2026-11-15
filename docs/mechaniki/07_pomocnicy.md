@@ -33,11 +33,12 @@ Modyfikatory kosztu rekrutacji: Kapłan w Chórze → 0; Quick Recruit −20%; C
 
 | | Wartość |
 | --- | --- |
-| Limit miejsc | brak (`helpers.slots_block` false); stat `helper_slots_start` (2, Third Hand +1, Dłoń −1) zostaje w rejestrze, blokuje tylko przy `slots_block` true (dźwignia A/B; Projektant przerobi Third Hand) |
+| Limit miejsc | brak (`helpers.slots_block` false); stat `helper_slots_start` (2, Third Hand +1) zostaje w rejestrze, blokuje tylko przy `slots_block` true (dźwignia A/B; Projektant przerobi Third Hand) |
 | Warunek najmu / rekrutacji | wolna Maszyna rodziny klasy: wolnych pasujących Maszyn (bez pomocnika) **więcej** niż nieprzypisanych pomocników tej klasy (`helpers.require_free_machine` true) – inaczej akcja `enabled: false`, `why_disabled: no_free_machine` (`WHY_NO_FREE_MACHINE` „NO FREE MACHINE”). Dotyczy `buy_counter hire_*`, `survivor_recruit`, `choir_recruit`, `rosary_pick` |
 | Bez warunku | Pakt Stada, postać (Zegarmistrz), One Stays, węzeł drzewka z efektem `hire_helper` (Z2) – pomocnik czeka nieprzypisany (`unassigned`), gdy nie ma Maszyny |
 | Wybór (ROBOCZE) | blokada z czytelnym powodem zamiast „pomocnik czeka” – gracz nie płaci za pomocnika, który nie ma gdzie stanąć; stan `unassigned` zostaje dla rozbiórki i źródeł bez wyboru |
 | Pierwszy najem za 0 | stat `hire_free_first` (Z11): pierwsze N najmów/rekrutacji w życiu kosztuje 0 (Lada: cena 0, `counter_bought.free_hire`; rekrutacja: `cost.sand_s` 0) |
+| Dłoń (Lombard Ciała, D249) | miejsc nie zabiera – tempo pracy pomocników −15% za dłoń (`helper_machine_speed_mult`) |
 | Zwolnienie | klik pomocnika → `DISMISS` (bez zwrotu; ROBOCZE) |
 
 ### 2.3 Co bierze pomocnik (P6)

@@ -40,7 +40,7 @@ Makieta: `makiety_html/ScreenCellar.html` (system v121). Scena: `scenes/cellar/c
 
 Komponenty: `HourglassHud`, `ResourceCounter`, `ResourceTile`, `ShopTabs`, `MachineListItem`, `ShopItem`, `CrystalTile`, `EnvelopeRow`, `EffectChip`, `Meter`, `Tag`, `Damned`, `MachineSprite`, `MachinePanel`, `HelperStatus`, `BloodStain`, `DemonSpeech`, `FinePrintOffer` (jako przycisk oferty), `HandSlot`, `FateCard`, `ClassChoice`, `LastChanceButton`, `PausedBadge` (tylko w oknach z pauzą).
 
-Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścienie, Tłum/Sito jako `RING n`, demon na pasku, klik = zagranie, karta Ocalonego). **Do uzupełnienia:** `YEARS n / 100` z paskiem progów i rząd ikon Kajdan w panelu (L6) – **M9: `YearsBar` w `HourglassHud` pod tempem – zrobione na prawdziwym stanie (faza B)** (spec `ekrany/shackles.md`, `ekrany/cellar.md` §M9); prawy panel poprawiony do 372 px od x 1536 (kafel Dusz w 2 wierszach); plakietki kar Kaplicy na dolnej krawędzi HUD; ikony ulepszeń Zsypu (Tłum / Sito) – DO NARYSOWANIA; Klepsydra Naznaczonego nad ofiarą.
+Zgodność z kanonem: v4 jest zgodna z Piwnica v4 / Kolejka v3 (Zsyp, pierścienie, Tłum/Sito jako `RING n`, demon na pasku, klik = zagranie, karta Ocalonego). **Do uzupełnienia:** `YEARS n / 100` z paskiem progów i rząd ikon Kajdan w panelu (L6) – **M9: `YearsBar` w `HourglassHud` pod tempem – zrobione na prawdziwym stanie (faza B)** (spec `ekrany/shackles.md`, `ekrany/cellar.md` §M9); prawy panel poprawiony do 372 px od x 1536 (kafel Dusz w 2 wierszach); plakietki kar części ciała przy niszy klepsydry (`PenaltyStack`, D249); ikony ulepszeń Zsypu (Tłum / Sito) – DO NARYSOWANIA; Klepsydra Naznaczonego nad ofiarą.
 
 ## 2. Lada Demona — HD v3
 
@@ -78,8 +78,8 @@ Makieta: `ScreenBackroom.html`. Scena: `scenes/screens/backroom/backroom_screen.
 | Posadzka | `map-floor.png` 1416×960 (w skali ekranu) w polu gry |
 | Próg `THE THRESHOLD` | lewy górny róg: rzadcy Ocaleni z plakietką w Duszach |
 | Taca `TRAY n / 4` | stół 144×144 (v3 `map_tray` 288×288 ×0,5; dawniej 48×48 ×3); Trofea v3 wg `display_scale` |
-| Obiekty 144×144 (v3 288×288 ×0,5) | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · −15% SAND` – D14b + P-036: Warsztat nie produkuje, obniża piasek budowy Maszyn i schematów do końca życia; żeton `WORKSHOP −15% SAND`, liczba z `balance.json` (Q-116); bez licznika produkcji), `CHAPEL · LOCKED · KEY` (`map-chapel` → `map-chapel-open-0/1`), drzwi 108×180 (v3 `map_door` 216×360 ×0,5; dawniej 36×60 ×3) na ścianie |
-| Licznik kluczy | `KEYS n` u góry; **klikalny** (D1): klik `KEYS n` albo kłódki → okno `KeyChoicePopup` (`Panel` 720×360 na środku pola): tytuł `USE A KEY · KEYS n`, 2–3 duże przyciski w rzędzie `OPEN · WORKSHOP` / `OPEN · CHAPEL` (tylko zamknięte) / `+1 SLOT`, pod nimi mniejszy `+1 YEAR` (`ButtonSecondary`) i `CANCEL`; wybrana opcja obrys `bone`; klucz zużywa się po potwierdzeniu; czas płynie |
+| Obiekty 144×144 (v3 288×288 ×0,5) | `THE CHOIR 2 / 3 · +10 / 20S` (`map-choir-0..5`), `THE ALEMBIC 1 / 2 KETTLES BUSY` (`map-alembic-0..5`), `THE FURNACE` (`map-furnace-0..3`), `THE HOOKS 1 / 2 · +5%` (`map-hooks-0..2`), `SCRAPYARD · BUILD 60 B + 15 S` (`map-scrapyard`), `WORKSHOP · LOCKED · KEY` (`map-workshop` + `lock-closed`; po otwarciu `WORKSHOP · −15% SAND` – D14b + P-036: Warsztat nie produkuje, obniża piasek budowy Maszyn i schematów do końca życia; żeton `WORKSHOP −15% SAND`, liczba z `balance.json` (Q-116); bez licznika produkcji), `FLESH PAWNSHOP · SELL FOR SAND` (D249, od startu; `map_pawnshop*` – placeholder z grafiki Kaplicy), drzwi 108×180 (v3 `map_door` 216×360 ×0,5; dawniej 36×60 ×3) na ścianie |
+| Licznik kluczy | `KEYS n` u góry; **klikalny** (D1): klik `KEYS n` albo kłódki → okno `KeyChoicePopup` (`Panel` 720×360 na środku pola): tytuł `USE A KEY · KEYS n`, 2–3 duże przyciski w rzędzie `OPEN · WORKSHOP` (tylko zamknięty; Kaplica usunięta – D249) / `+1 SLOT`, pod nimi mniejszy `+1 YEAR` (`ButtonSecondary`) i `CANCEL`; wybrana opcja obrys `bone`; klucz zużywa się po potwierdzeniu; czas płynie |
 | Pasek przejść | dół: `◂ BACKROOM · THE CHOIR · THE ALEMBIC · HOOKS & FURNACE` |
 | Prawy panel ROOMS | `2 AT THE THRESHOLD · DECIDE`, `TRAY 4 / 4 · ! SPECIAL`, `CHOIR …`, `ALEMBIC …`, `HOOKS …`, `KEYS 1 · HELPERS 0 / 2`; czerwony wykrzyknik = czeka decyzja |
 
@@ -126,20 +126,15 @@ Makieta: `ScreenHooks.html`. Scena: `scenes/screens/hooks/hooks_screen.tscn` (M7
 - Taca `THE TRAY · 4 / 4` (dół): karty Trofeów (ikona v3 ok. 50×55, nazwa, skąd, `BURN +0:20 · HANG +5%`); specjalne: wykrzyknik i ramka `alarm`, `MARKED GLASS · ONLY BURNS · +2 YEARS`; `WHEN FULL, THE OLDEST BURNS BY ITSELF`.
 - Panel `BURN OR HANG?`.
 
-Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Szczególnych: Zegar z systemu, Młot / Sakiewka / Talia / Różaniec – placeholdery M7 (`trophy_hammer/purse/deck/rosary`). Demon w lewym górnym rogu ramy z dymkiem – stałe miejsce na ekranach Zaplecza (W2, Q-132 a; w grze także Chór, Alembik, Kaplica; bez przycisku `COUNTER` – W2: demon nie jest skrótem do Lady).
+Zgodne z Z1–Z2 (+5 %, taca 4, Haki 2 → 5 za 50/100/150). Trofea specjalne Szczególnych: Zegar z systemu, Młot / Sakiewka / Talia / Różaniec – placeholdery M7 (`trophy_hammer/purse/deck/rosary`). Demon w lewym górnym rogu ramy z dymkiem – stałe miejsce na ekranach Zaplecza (W2, Q-132 a; w grze także Chór, Alembik, Lombard Ciała; bez przycisku `COUNTER` – W2: demon nie jest skrótem do Lady).
 
-## 7. Kaplica (Pokój Ofiary) — HD v3
+## 7. Lombard Ciała (`pawnshop`, D249 – zastąpił Kaplicę / Pokój Ofiary)
 
-> **v3 (09.11):** grafiki podmienione (tło, części ciała `v3_sacrifice_*`, rozbryzg – G1), układ bez zmian; wzorzec `V3/full/chapel.webp`; zrzuty gry `v3-zrzuty/01_zaplecze/chapel.png`, `chapel_red.png`. Propozycje układu v3 (`V3/reframed/room-chapel.webp`) – czekają na decyzję autora.
+> **14.11.2026 (D249):** Kaplica usunięta. Nowe pomieszczenie **otwarte od startu**, sprzedaż 13 sztuk w 6 rodzajach (palec ×4, ucho ×2, oko ×2, dłoń ×2, noga ×2, głowa ×1) w dowolnej kolejności; kary sumują się do śmierci; głowa sprzedana wcześniej zamyka resztę, jako ostatnia – śmierć (`body_gone`). Makiety brak – układ wg dawnej Kaplicy v3. Spec: `ekrany/pawnshop.md`. Zrzut gry: `v3-zrzuty/pawnshop.png`.
 
-![Kaplica](assets/Ekrany_zrzuty/kaplica_hd_1920_1080_v3.webp)
+Scena: `scenes/screens/pawnshop/pawnshop_screen.tscn` (skrypt `scripts/ui/pawnshop_screen.gd`), czas płynie. Rama `RoomFrameV3`, ilustracja z lewej (tymczasowo `scene_chapel`), z prawej 6 kart 402×337 (3×2): ikona, nazwa 32, `+M:SS`, `n / m LEFT` z kwadratami sztuk, kara `UNTIL DEATH` (`scab`), żeton przed → po, `SELL`. Głowa w ramce `blood`; przy `fatal` ramka i ostrzeżenie `alarm`, przycisk `SELL · DIE` (`ButtonWarn`). Pod kartami zasada, `SOLD n / 13` i znaczki rodzajów `×n`. Kary w HUD Piwnicy: `PenaltyStack` przy niszy klepsydry (jedna plakietka na rodzaj z `×n`).
 
-Makieta: `ScreenChapel.html`. Scena: `scenes/screens/chapel/chapel_screen.tscn` – **w grze od M4** (spec `ekrany/backroom.md` §Kaplica). Tło `bg-chapel.png` ×3 (witraż `blood`, świece). Nagłówek `SACRIFICE ROOM · SAND NOW, A PENALTY UNTIL DEATH`.
-
-- 4 karty obok siebie (ikony v3 `v3_sacrifice_*_32` ×0,625, ok. 54–80 px; dawniej `sacrifice-*.svg` ×4): `FINGER +0:36` (budowa ×1,25), `EAR +0:45` (Passa spada po 3 s), `EYE +1:03` (piasek z Dusz −25 %), `HAND +1:30` (pomocnicy 2 → 1). Układ: ikona w ramce, nazwa 24, `SAND NOW` duża liczba `bone`, `UNTIL DEATH` opis `bone-shade`, przycisk `GIVE THE …` (`blood`).
-- Oddana: tło `void`, ramka `flesh-dark`, pieczęć `GIVEN`. Kara w HUD jako plakietka z mini ikoną. Krew ograniczona: `-reduced`. Kary = `scab`, nie `alarm`.
-
-Zgodne z Z5. 
+Nieaktualne: makieta `ScreenChapel.html`, zrzut `kaplica_hd_1920_1080_v3.webp`, opcja `OPEN · CHAPEL` w oknie Klucza, 4 karty `GIVE THE …`.
 
 ## 8. Perki w grze (Maszyna, drzewko 70 zębatek) — HD v2, rendery
 
@@ -190,6 +185,8 @@ Popielata: wybór 1 z 3 (obrys `bone` 4 px, `PICKED`), karta z klauzulą ma pase
 > **v3 (09.11):** grafiki podmienione (postacie 512×800, tła 1920×1080, miniatury, ikony plus/minus – G3/G8), układ bez zmian; wzorzec `V3/full/charselect.webp`; zrzuty gry `v3-zrzuty/03_postacie/after_select.png`, `after_select_reduced.png`. Propozycje układu v3 – czekają na decyzję autora.
 
 ![Wybór postaci](assets/Ekrany_zrzuty/wybor_postaci_hd_1920_1080.webp)
+
+**W grze v6 (14.11.2026):** układ wg paczki `borrowed-time-postacie-v6` – tło na cały ekran, panel 630×1080 przy prawej krawędzi, miniatury głów, `BEGIN LIFE <rzymska>`; spec `ekrany/character_select.md` (obowiązuje zamiast tabeli niżej).
 
 Makieta: `ScreenCharacterSelect.html`. Scena: `scenes/characters/character_select.tscn`. Bez demona.
 

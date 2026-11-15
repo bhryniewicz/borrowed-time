@@ -1,0 +1,26 @@
+# D249 · ile kosztują kary części: „wszystkie na końcu” (sand_s 750 s, jak w d247_czesci) z karami wyzerowanymi (value 1.0 = bez efektu).
+# Porównanie parami (te same seedy, konto średnie) z wariantem „wszystkie-ostatnia-szansa” z d247_czesci.
+nazwa: d247-kary
+hipoteza: "Kary części (palec ×1,1 budowy, ucho ×0,8 Passy, oko ×0,75 Okupu, dłoń ×0,85 pomocników, noga ×1,1 cyklu) kosztują < 15% życia bota – nie równoważą +750 s"
+kryterium: "life_length_s(bez-kar) / life_length_s(z karami) ≤ 1,15 (kary nieodczuwalne = alarm Lombardu)"
+typ: ab
+warianty:
+  - {_etykieta: z-karami, bot.economy_patch: {sacrifice: [leg, hand, eye, ear, finger], sacrifice_below_sand_s: 60}}
+  - _etykieta: bez-kar
+    bot.economy_patch: {sacrifice: [leg, hand, eye, ear, finger], sacrifice_below_sand_s: 60}
+    backroom.sacrifice.finger.value: 1.0
+    backroom.sacrifice.ear.value: 1.0
+    backroom.sacrifice.eye.value: 1.0
+    backroom.sacrifice.hand.value: 1.0
+    backroom.sacrifice.leg.value: 1.0
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-srednie }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, scars_per_life, years_at_death, machines_built, sacrifices_used, sacrifice_sand_s, actions_rejected]
+wiersze: [life_length_s, scars_per_life]
+cele: [life_length_s]

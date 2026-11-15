@@ -69,7 +69,7 @@ base = victim.blood (lub souls)                       # z Ciężaru, już po mno
 | Okno | zabójstwo w ciągu **8 s** (D61, D66; było 4 s – K2) od poprzedniego (dowolna Maszyna w Piwnicy) → +1 stopień |
 | Stopień | **+5% Krwi** |
 | Max | **20 stopni = +100%** |
-| Wygaśnięcie | 8 s bez zabójstwa → 0 (Ucho z Kaplicy: `streak_window_s add −1` → 7 s; ROBOCZE – Q-071) |
+| Wygaśnięcie | 8 s bez zabójstwa → 0 (Ucho z Lombardu Ciała, D249: `streak_window_s` mult 0,8 za ucho → 6,4 / 4,8 s; ROBOCZE) |
 | Zła waluta | zabójstwo bez Krwi (Skruszony w Wyroku / przegranej Próbie, `+0` ⊘) **nie zmienia Passy** – ani nie podnosi, ani nie resetuje, ani nie odświeża okna (decyzja autora 02.11.2026) |
 | Gorąca Passa (karta) | przez 0:30 nie wygasa, dalej rośnie |
 | Krzepnięcie (karta/klauzula) | natychmiast 0 |

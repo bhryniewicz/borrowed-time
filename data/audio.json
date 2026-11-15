@@ -467,7 +467,7 @@
     "backroom": "backroom_loop",
     "counter": "backroom_loop",
     "hooks": "backroom_loop",
-    "chapel": "backroom_loop",
+    "pawnshop": "backroom_loop",
     "choir": "backroom_loop",
     "alembic": "backroom_loop",
     "life_summary": "summary_loop",

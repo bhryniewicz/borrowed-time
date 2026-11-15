@@ -152,7 +152,7 @@ Tick: `Hourglass → effects → chute → machines (→ resolve) → survivors 
 - **Timer rzadkiego 30 s a śmierć Maszyny-matki (rozbiórka):** karta zostaje przy miejscu siatki; Ocalony idzie na Próg od razu (ROBOCZE).
 - **Rekrutacja bez piasku (< 15 s):** przycisk nieaktywny `NOT ENOUGH SAND`; przy Kapłanie aktywny.
 - **Rekrutacja przy pełnych miejscach pomocników:** `HELPERS FULL`; można zwolnić pomocnika (klik pomocnika → `DISMISS`, bez zwrotu) – ROBOCZE.
-- **Dłoń z Kaplicy (−1 miejsce pomocnika) przy 2 pomocnikach:** nikt nie znika; nowych nie można rekrutować, dopóki nie zwolni się miejsce poniżej limitu.
+- **Dłoń z Lombardu Ciała (D249):** nie zabiera miejsc – pomocnicy pracują 15% wolniej za dłoń (`helper_machine_speed_mult` ×0,85). Mniej miejsc niż pomocników (np. Kajdany): nikt nie znika; nowych nie można rekrutować, dopóki nie zwolni się miejsce poniżej limitu.
 - **Lichwiarz odsetki przy 0 Dusz:** 0 (min 0, nie 5).
 - **Lichwiarz + Ciepła Cela + Zgaszona Świeca:** Świeca nigdy nie zabiera Szczególnego ani Niewinnego (tylko zwykłego; ROBOCZE).
 - **Niewinny w Chórze a Zimny Chór (COLD CHOIR) −30%:** 15 → 10 (zaokr. do 5 w dół).

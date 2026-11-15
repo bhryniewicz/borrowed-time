@@ -2,6 +2,44 @@
 
 Startuje od nowa po pivocie 2026-10-31 (stary dziennik: `docs/archiwum/stary_koncept_2026-10/balans/`). Format: skill `balans` → „Zasady zmian”. Najnowsze na górze.
 
+## 2026-11-15 · analityk · Regresja po D237–D239 + style (krwawy / duszny / 50/50) + drzewko Maszyny · [sim]
+Scenariusze: `sim/wyniki/2026-11-14-2-*`, `2026-11-15-m9-lata`, `2026-11-15-m10-drzewko`, `2026-11-14-style-{zycie,kampania,drzewko-*}`, `2026-11-15-style-drzewko-{ceny,efekty,darmo}`, `2026-11-14-2-z24-danina-zycie`
+- Gra: commit 078f9f2 (logika = HEAD 617d25f – po nim tylko liczby wizualne ofiar), zamrożona kopia; Skazaniec, Krąg I, seedy 8000–15000.
+
+Przed: regresja na a0e7ce7 (start 180 s).
+
+Po:
+- Regresja: 0 odrzuconych akcji, determinizm OK. Przechodzą m0, m4, m9, v3. Alarmy m1–m3, m5–m8, m11, m12 = progi długości życia i piasku startowego sprzed D238 (życie 587–689 s przy progach 180–400; „nieskończone życie” m11 = odpływ −5,5 s/s, bo bot przepala piasek na drzewko); m10: drzewko zjada > 80% piasku życia; m5: seria < 50% w 3/80 żyć (obserwować). Progi regresji do przestawienia pod 600 s (Q-288).
+- Style (życie, mediana): konto nowe krwawy 212 / duszny 191 / 50/50 154 s; średnie 348 / 282 / 299; późne 406 / 224 / 279; ostrożny 482 / 848 / 1011. Blizny ≈ 1,8–2,0/min w każdym stylu – lepszy run = dłuższy run.
+- Kampania 20 żyć od zera: 0 Kajdan, 0 wygranych, życia 3–6 min, Blizny 130–220 (krwawy 153–186, duszny 128–135, 50/50 150–176, nowicjusz 192–221).
+- Drzewko: bez drzewka życie ×1,6–4,2 (krwawy nowe 651, 50/50 późne 922 s); ceny ×0,5/×2 bez wpływu (wydatek 430–530 s), efekty ×3 → dochód +30–80%, życie ±; darmowe drzewko: 50/50 2 097 s / 130 Lat, krwawy i duszny ≈ bez drzewka.
+- Danina na 078f9f2: spłacone 0,71, przy spłacie mieszanej 0,89 – P-093/P-094 bez zmian.
+
+Czego symulacja nie pokazuje: czy człowiek przepala piasek jak bot (reguła „50% nad 120 s” sprzed D238); D237 nie zmienia botów (0 s pauzy).
+
+Wniosek / propozycja: P-097 (drzewko w piasku = pułapka; rekomendacja: płatne walutą). Najlepszy styl bez przepalania: 50/50 (15:22 na koncie późnym), krwawy najstabilniejszy, duszny najsłabszy (−30…−50%). Q-288: progi regresji pod 600 s – następny krok.
+
+## 2026-11-14 · analityk · Pełna regresja m0–m12 + v3 po przeglądzie 13.11 + Danina (Z24) w całej rozgrywce · [sim]
+Scenariusze: `sim/wyniki/2026-11-14-*` (regresja + `-bez-daniny` izolacja + `z24-danina-{zycie,dlugie,dlugie-income20,kampania,start600,sweep}`) · raport: [`raporty/2026-11-14-danina-regresja/raport.html`](raporty/2026-11-14-danina-regresja/raport.html)
+- Gra: commit a0e7ce7 (hash scripts+data 865131b9). m7–m12, v3 i analizy Daniny na zamrożonej kopii – inna sesja zmieniała w trakcie `data/`/`scripts/` (D237, D238); przebiegi z mieszanym kodem skasowane i powtórzone.
+- Próba: regresja 15 scenariuszy / 1 871 przebiegów; Danina 9 botów × konto nowe/średnie/późne × płaci/nie płaci/bez Daniny × seedy 8000–11000 (324), długie życia (emulacja jak Z26, 72 + 24), kampania 10 żyć (24 sesje), sweep `income_s`/`every_s` (324), podgląd D238 start 600 (144).
+
+Przed: regresja 2026-11-10 (Q-249) PRZECHODZI; Danina tylko nakładką Z26.
+
+Po:
+- Regresja: 0 odrzuconych akcji, determinizm OK. PRZECHODZI: m0, m3-profile, m8, m9, m10, m11, v3. ALARM (8): m1, m4, m5, m12 – Danina (izolacja `tribute.enabled: false` przechodzi; nowicjusz m12 147,6 s / próg 150); m2/m3 krwawy 184,5 s / próg 185 i m6/m7 (seed 2, automatyzacja 0,90) – zostają bez Daniny = inne zmiany przeglądu.
+- Danina (reguła D225): kwota 0,50 dochodu/min w 324/324 ✓; płaci vs bez Daniny −5…−7% życia, nie płaci −13…−24% (długie −53…−64%) ✓; Lata z Daniny 40–67%, konto średnie 8/życie (bez 3) ✓; kampania 10 żyć: czas −7…−16%, Blizny ±13%, perki = ✓.
+- ✗ pierwsza Danina (90 s) spłacona 0,46 (kwota 135–357 Krwi, stan 50–140); całość 0,71; automation 0,29, pol-na-pol 0,46, duszny 0,47, nowicjusz 0,43.
+- ✗ F8: 94% spłat Duszami – kwota z obu walut, spłata jedną (pol-na-pol potrzebuje 82 s dochodu Krwi albo 47 s Dusz).
+- Długie życia: Danina hamuje (konto późne 27 → 18,5 min, pol-na-pol 47 → 18 min) – trafia w 10–20 min.
+- Podgląd D238: start 600 s → bot wydaje ~375 s na drzewko Maszyny, życie konta nowego 201 → 251 s.
+
+Weryfikacja (jedna zmiana): `tribute.income_s` 30 → 20: spłacone 0,71 → 0,91 (pierwsza 0,80, każdy bot ≥ 0,75), życie +7%, Lata 5 → 7, stracony piasek 20 → 0 s; długie: spłacone 0,97–1,00, udział 0,30 → 0,24. `every_s` 120: 0,73 – odrzucone.
+
+Czego symulacja nie pokazuje: boty nie odkładają po zapowiedzi (Q-302) – zapowiedź 30 s (decyzja 14.11) niezmierzalna; D237 (bez pauzy); spłata mieszana tylko szacunkiem z dzienników.
+
+Wniosek / propozycja: P-093 (`income_s` 20), P-094 (spłata mieszana Krew + Dusze), Q-302 (bot: rezerwa na Daninę); m1 izolowane od Daniny; Q-288 (D237/D238) – po commicie innej sesji.
+
 ## 2026-11-14 · analityk · Z26 (D219): Danina i skalowanie późnej gry na liczbach – trzy długości życia Kręgu I · [sim] + nakładka
 Scenariusz: `sim/wyniki/2026-11-14-z26-bilans-czasu/` (narzędzia `tools/sim/z26/`)
 - Gra: commit 71355b2 + drzewo robocze `z-przeglad-13-11` zamrożone 14:13 (Z03/Z07/Z09/D220; hash 78d22af6a45d); porównanie z HEAD.
@@ -208,6 +246,13 @@ Wynik: `life_length_ticks` 80 ± 30 [40–100] (życie kończy akcja debug `end_
 AC M0: `--meta=sim/profile_meta/nowe.json` ładuje się, round-trip `Meta.to_dict` OK; `--override=time.tick_seconds=0.1` zmienia wynik, `data/` nietknięte.
 Wniosek: silnik M0 przechodzi; punkt odniesienia w `sim/stan_silnika.json`. Brak: nadpisania definicji `.tres` z CLI i bot losowy kończący życie akcją debug – Q-019 (status: prośba).
 
+## 2026-11-14 · analityk · D249 Lombard Ciała + D248 kara Daniny (Q-297) · [sim]
+Scenariusz: sim/wyniki/2026-11-14-d247-lombard/ (regresja-przed/po, czesci, koniec, koniec-konta, kary, glowa, glowa2, danina-kara, danina-pozno, weryfikacja, weryfikacja-c0) · commit 4a5e29e + niezacommitowane D249 · 3 boty (krwawy/duszny/pol-na-pol; losowy w regresji) × konto nowe/średnie/późne × 4–5 seedów (8000–12000), tryb szybki
+Przed (4a5e29e = Kaplica za Kluczem, D248 w kodzie): regresja standardowych botów identyczna po D249 (życie, Blizny, Lata; 0 odrzuconych akcji); „nie sprzedaje”: życie krwawy 370 / duszny 289 / pol-na-pol 300 s (konto średnie), 212 / 201 / 210 s (nowe).
+Po: Lombard „na końcu życia” (piasek < 60 s, 12 sztuk = 750 s) – życie ×3,2–5,0, Blizny ×3,8–5,4, Lata ×4–6 (czerwone, D7 ≤ 1,8×); kary części ≈ 4% życia; sprzedaż od razu ×0,9–2,0 (bot zamienia piasek w węzły). Głowa (+600 s): sekunda 0 ×1,0–1,6, kryzys (minuta 1,5–3) ×1,4–2,5, bez drzewka minuta 7–11 ×1,5–3,1. D248: żądana kara 20/50/60/70/80/90/100/110/120; nie-płacący traci 50–60% życia (stara 30–40%), płacący ≤ 9%.
+Weryfikacja (nadpisanie `backroom.sacrifice.<część>.sand_s` ×0,2: 5/10/10/20/25, Głowa 120): życie ×1,4–1,96, Blizny ×1,4–1,83, Głowa ×1,15–1,59 (skala ×0,33 → ×1,9–2,2, ×0,5 → ×2,2–2,5 – za dużo).
+Wniosek / propozycja: P-096 (skala sand_s ×0,2); D248 bez zmian (status: propozycja). Silnik: metryki `body_part_share`, `sacrifice_sand_s`, `head_only_rate`, `body_gone_rate`, `tribute_sand_lost_by_n` itd.; boty bez celu `chapel`; scenariusze Kaplicy → `sim/scenariusze/archiwum/`.
+
 ## 2026-11-14 · analityk · Seria „feedback 14.11” (D240–D246) – regresja botów, Krew, nieskończone życie, pomocnicy, Kajdany · [sim]
 Scenariusze: sim/wyniki/2026-11-14-feedback/ (`zycie`, `pomocnicy`, `nieskonczone`, `nieskonczone-weryf`, `ripe`, `slot`, `kajdany`; stary kod 617d25f w `stary-kod-617d25f/`) · commit 89df528 (gałąź z-feedback-14-11, zmiana vs ee0937c tylko docs) · ≈ 480 przebiegów, seedy 8000–13000, 3 konta (nowe / średnie / późne), 9 botów
 Przed (617d25f, ten sam scenariusz `zycie`, 81 przebiegów): życie mediana 4–20 min zależnie od bota; Krew niewydana przy śmierci 195 / 985 / 1870 Krwi (konto nowe / średnie / późne).
@@ -216,6 +261,13 @@ Pomocnicy (A/B `helpers.slots_block` + `require_free_machine`, 80 przebiegów): 
 Nieskończone życie: saldo piasku < 0 w 72/72 przebiegów; ogon przy Upuście ×5 + cap 30: 1588–2173 s (×3,5–4,8 bazy) → P-095; podłoga tempa 0,7 odrzucona (ogon 705–2020 s).
 Kajdany 6 etapów (konto późne, zwykłe życia 4–7 min): 0 etapów u 9/10 komórek (Lat 21–27 za życie, pierwszy próg 20 Lat osiągany po ≈ 9–10 min); z tempem ×0,5 (`dlugie`, życie 10–35 min): etap 1 po 8,5–10 min (stare 4 etapy: 9,4–11,8), etapy 2–6 co 3–4 min (nowicjusz 9,9 / 13,9 / 16,9 / 20,8 / 23,5 / 26,7; ostrozny 9,8 / 16,9 / 20,5 / 24,5 / 27,7 / 30,3), Scena 28,6–32,8 min. Danina: pierwsza zawsze po 90 s; spłacone 0,25–1,0 (pol-na-pol/nowicjusz konto późne 0–0,25 – bot nie odkłada, Q-295).
 Wniosek: silnik i boty przechodzą regresję; Krew bez ujścia u botów (do pomiaru po Q-294); P-095 otwarta; ripe_sinners = świadome przesunięcie ku Krwi, bez propozycji (status: wynik).
+
+## 2026-11-15 · analityk · D249 Lombard po 1 sztuce na część (autor 15.11: 15/22/30/45/60 s, Głowa 300 s) – o ile wydłuża życie · [sim]
+Scenariusz: sim/wyniki/2026-11-15-d249-lombard-6/ (`zestaw-1-sztuka`, `skala-x05-x033`; scenariusze `sim/scenariusze/d247/d249_lombard6*.yaml`) · HEAD 01851f4 (`z-czesci-ciala` + `z-feedback-14-11`) · 150 + 180 przebiegów · konta nowe i średnie, krwawy / duszny / pol-na-pol, seedy 8000–12000
+Przed (ten HEAD, bez Lombardu): życie 211–216 s (nowe), 263–326 s (średnie); Blizny 6–10; stary zestaw 12 sztuk (750 s): życie ×3,2–5,0, Blizny ×3,8–5,4.
+Po (sprzedaż przy piasku < 60 s, 1 sztuka na kryzys): 5 części (172 s) życie ×1,62–1,97 (mediana ×1,77), Blizny ×1,44–1,83; Głowa 300 s przy 1. kryzysie ×1,20–2,06 / ×1,11–1,83; 4 części + Głowa w 5. kryzysie (457 s) ×1,93–2,64 (mediana ×2,07), Blizny ×1,67–2,14 (czerwone); 5 części + Głowa ostatnia (`body_gone`) ×1,09–1,56.
+Weryfikacja (nadpisanie `backroom.sacrifice.<część>.sand_s` ×0,5 = 5/10/15/20/30, Głowa 150): życie ≤ ×1,71 we wszystkich wariantach (4 części + Głowa mediana ×1,60), Blizny ≤ ×1,71 poza jedną komórką (×2,00, ziarno ±1 Blizna); ×0,33 nie poprawia Blizn.
+Wniosek / propozycja: P-096 zaktualizowana do skali ×0,5 (status: propozycja).
 
 ## 2026-11-15 · analityk · Q-293 pkt 2, 3, 6, 9 + weryfikacja P-095 (ujście Krwi, nieskończone życie, Prasa/Hartowanie, rezerwa na Daninę) · [sim]
 Scenariusz: sim/wyniki/2026-11-15-feedback-lada/ (`ujscie`, `ujscie-kc`, `press-temper`, `nieskonczone-bot`, `nieskonczone-alt`, `danina-rezerwa`; scenariusze `sim/scenariusze/zfb2/`) · commit e556346 (z-feedback-14-11) · ≈ 640 przebiegów, seedy 8000–12000, konto średnie i późne, boty z `sim_bot.economy.*` (Q-294/295).

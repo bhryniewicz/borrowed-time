@@ -1,6 +1,6 @@
 # 14 · Samouczki – głos demona
 
-**Stan na:** 08.11.2026 · **Kamień:** M1 (stub), M12 (pełny – zaimplementowane: logika M12, §10.2) · status: zaimplementowana · **Kanon:** `../DECYZJE.md` T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
+**Stan na:** 14.11.2026 · **Kamień:** M1 (stub), M12 (pełny – zaimplementowane: logika M12, §10.2), samouczek modalny D250 (fala 1 – silnik, §11) · status: zaimplementowana · **Kanon:** `../DECYZJE.md` D250 (14.11.2026 – zastępuje T2 w części „nie blokuje gry”), T1, T2, W2, W4, H1, C4, F13, D1, D5b, D7, D11, D13b, D14, D14b
 **Źródła:** Piwnica v4 §5; Koncept v2 §2, §10; Plan implementacji M9 („samouczek w głosie demona”); Postacie §1; Perki §2; Analityk dec. 12; pozostałe pliki `mechaniki/` (sekcje „Samouczek” – ten plik je zbiera i porządkuje).
 **Teksty EN = na ekranie (`locale/strings.csv`, klucze `TUT_*` – konwencja M0 §5; dawne `tut.*`), PL = tłumaczenie. Wszystkie kwestie robocze, do redakcji; imię i głos demona robocze zostają – D11 („THE DEMON”).**
 
@@ -105,7 +105,7 @@ Kolumny: id flagi (`tutorial_seen.<id>`), warunek wyzwolenia (sygnał EventBus),
 | 45 | `last_chance` | `alarm_entered` z `years ≥ 12` (pierwszy) | *Twelve years for one more minute. Fair? Nothing here is.* / Dwanaście lat za jedną minutę. Uczciwie? Tu nic nie jest. | `LAST CHANCE` | 3+ |
 | 46 | `key` | `key_gained` (pierwszy) | *A key. It opens a door back there – or makes room for one more machine. Your choice.* / Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór. (D1) | `KEYS 1`, kłódki | 3+ |
 | 46a | `workshop` | `room_unlocked(workshop)` | *The workshop. Every machine you build and every schematic you buy from now on costs less sand.* / Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku. (D14b, P-036) | plakietka `−15% SAND` | 3+ |
-| 47 | `chapel` | `room_unlocked(chapel)` | *The chapel. Give a piece of yourself for time. The piece doesn't grow back.* / Kaplica. Oddaj kawałek siebie za czas. Kawałek nie odrośnie. | ołtarz | 3+ |
+| 47 | `pawnshop` | `screen_opened(pawnshop)` (D249) | *The pawnshop. Sell a piece of yourself for time. It doesn't grow back.* / Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie. | ołtarz | 3+ |
 | 48 | `tray_full` | `tray_overflow` (pierwszy) | *Tray's full. The oldest went into the fire. Tidy up or I will.* / Taca pełna. Najstarsze poszło w ogień. Sprzątaj albo ja to zrobię. | `TRAY 4/4` | 3+ |
 | 49 | `special_trophy` | `trophy_dropped` specjalne (pierwsze) | *Now that's a keepsake. Burn it and see what the man was worth.* / To dopiero pamiątka. Spal i zobacz, ile był wart. | `+1 TROPHY !` | 3+ |
 | 50 | `series` | `machine_built` z tagiem Seria (pierwsza) | *This one feeds on crowds. Fill it, or press START and waste the room.* / Ta karmi się tłumem. Napełnij ją albo wciśnij START i zmarnuj miejsce. | `START` | 3+ |
@@ -242,7 +242,8 @@ Ten plik jest samouczkiem. Zasada nadrzędna: **każda nowa mechanika dopisana d
 | Temat | DECYZJE.md |
 | --- | --- |
 | Głos demona, raz na całą grę | T1 |
-| Nie blokuje, pierwsze życie ~3 min, pętla | T2 |
+| Nie blokuje, pierwsze życie ~3 min, pętla | T2 (część „nie blokuje” zastąpiona przez D250) |
+| Samouczek modalny: okno, pauza, czerwona ramka, DALEJ, kroki | D250 (decyzja autora 14.11.2026; Kustosz zapisuje – do tego czasu ROBOCZE) |
 | Demon na dolnym pasku, pierwszeństwo oferty | W2 |
 | Ekrany do przeróbki na HD | W4 |
 | Pierwszy start bez wyboru postaci | H1 |
@@ -268,7 +269,7 @@ Reguły dla kodu:
 
 | Flaga (`Meta.tutorial_flags`) | Kwestia (klucz `TUT_*`) | Wyzwalacz (zdarzenie `EventBus`) | Kamień |
 | --- | --- | --- | --- |
-| `FIRST_SAND` | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
+| ~~`FIRST_SAND`~~ (D250: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` – „Every grain is yours. Spend them well, or don't – they fall either way.” | `life_started` + 1 s gry (`delay_s` 1, ROBOCZE) | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` – „Hear that? That's the last of you.” | `alarm_started` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` – „The sand ran out. It always does.” | `life_ended` z `reason = sand_out` | M1 |
 | `FIRST_WAVE` | `TUT_FIRST_WAVE` – „Fresh ones. Click a machine, then click who goes in.” (D208) | `victim_arrived` + 2 s (ROBOCZE – po `FIRST_SAND`) | M2 |
@@ -283,7 +284,7 @@ Nie-samouczkowa kwestia M1: `DEMON_LIFE_RESTART` – „Again. Life {n}.” (`Li
 
 ### 10.2 M12 – kolejka z priorytetem, podświetlenie, TUTORIAL OFF / RESET (reguły dla kodu)
 
-Stan M12: `TutorialSystem` pełny (`scripts/systems/tutorial_system.gd`), dane `data/tutorial.json` (73 wpisów; kamień chciał ~72 – nowe `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte zgodnie z kamieniem §10, bo demon nie mówi w menu). Wpis: `{flag, key, event, delay_s, match?, target?, args?, priority, screen, hint_target, skippable, once_per}`.
+Stan M12: `TutorialSystem` pełny (`scripts/systems/tutorial_system.gd`), dane `data/tutorial.json` (73 wpisów – po D250 fala 2: 90 wpisów, 158 kroków, §11.5; kamień chciał ~72 – nowe `FIRST_MENU`, `FIRST_SETTINGS_BLOOD` pominięte zgodnie z kamieniem §10, bo demon nie mówi w menu). Wpis: `{flag, key, event, delay_s, match?, target?, args?, priority, screen, hint_target, skippable, once_per}`.
 
 1. **Zgłoszenie:** zdarzenie `event` z pasującym `match`, flaga niewidziana, `Settings.tutorial_skip == false`, kwestii nie ma jeszcze w kolejce. `delay_s = 0` i (priorytet ≥ `tutorial.immediate_priority` 20 **albo** można pokazać teraz) → `trigger()` od razu. Inaczej wpis `{flag, at_tick = tick + delay, priority, seq}` w `pending` → `tutorial_queued {flag, priority, delay_s, queued}`.
 2. **Można pokazać teraz:** demon nie mówi i nie ma kolejki (`DemonSystem.current` i `queue` puste – oferta ma pierwszeństwo, W2; max 1 dymek), menu pauzy zamknięte (`Hourglass.is_paused_by(&"menu") == false`), ekran zgodny z `screen`: `any` – zawsze; `cellar` – Piwnica bez ekranu i nakładki; `<id>` – ten ekran decyzji (`Run.screen()` albo nakładka Lat). Wpisy `screen_opened {id}` mają `screen = id` (kwestia na tym ekranie).
@@ -300,7 +301,7 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 
 | Flaga | Klucz | Wyzwalacz | Priorytet | Ekran | `hint_target` | Kamień |
 | --- | --- | --- | --- | --- | --- | --- |
-| `FIRST_SAND` | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
+| ~~`FIRST_SAND`~~ (D250: usunięte – `INTRO`, §11.3) | `TUT_FIRST_SAND` | life_started +1 s | 10 | `any` | `hourglass` | M1 |
 | `FIRST_ALARM` | `TUT_FIRST_ALARM` | alarm_started | 20 | `any` | `hourglass` | M1 |
 | `FIRST_DEATH` | `TUT_FIRST_DEATH` | life_ended {"reason": "sand_out"} | 20 | `any` | `` | M1 |
 | `FIRST_WAVE` | `TUT_FIRST_WAVE` | victim_arrived +2 s | 10 | `any` | `machine` (Q-283, D208: klik Maszyny → klik ofiary; było `chute`) | M2 |
@@ -319,7 +320,7 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_CRYSTAL` | `TUT_FIRST_CRYSTAL` | crystal_gained +1 s | 10 | `any` | `tab_crystals` | M4 |
 | `FIRST_KEY` | `TUT_FIRST_KEY` | key_gained | 10 | `any` | `keys` | M4 |
 | `FIRST_WORKSHOP` | `TUT_FIRST_WORKSHOP` | room_opened {"room": "workshop"} | 10 | `any` | `room_workshop` | M4 |
-| `FIRST_CHAPEL` | `TUT_FIRST_CHAPEL` | screen_opened {"id": "chapel"} | 15 | `chapel` | `chapel_altar` | M4 |
+| `FIRST_PAWNSHOP` | `TUT_FIRST_PAWNSHOP` | screen_opened {"id": "pawnshop"} | 15 | `pawnshop` | `pawnshop_block` | M4 / D249 |
 | `FIRST_SACRIFICE` | `TUT_FIRST_SACRIFICE` | body_part_sacrificed | 10 | `any` | `` | M4 |
 | `FIRST_RESTOCK` | `TUT_FIRST_RESTOCK` | counter_restocked | 10 | `any` | `counter_item` | M4 |
 | `FIRST_DRAFTING` | `TUT_FIRST_DRAFTING` | screen_opened {"id": "drafting"} | 15 | `drafting` | `schematic_row` | M5 |
@@ -357,7 +358,6 @@ Priorytety ROBOCZE: 20 – alarm, śmierć, Niepokój, Ostatnia Szansa, Krwawa G
 | `FIRST_BLACK` | `TUT_FIRST_BLACK` | envelope_torn {"envelope": "black"} +1 s | 10 | `any` | `envelope_table` | M8 |
 | `FIRST_FINE_PRINT` | `TUT_FIRST_FINE_PRINT` | fine_print_offered | 10 | `any` | `fine_print_button` | M8 |
 | `FIRST_HAND_FULL` | `TUT_FIRST_HAND_FULL` | hand_full | 10 | `any` | `hand_button` | M8 |
-| `FIRST_KEY_CARD` | `TUT_FIRST_KEY_CARD` | card_applied {"kind": "key"} +1 s | 10 | `any` | `keys` | M8 |
 | `FIRST_BLESSING` | `TUT_FIRST_BLESSING` | card_applied {"timing": "life"} +1 s | 10 | `any` | `effect_chips` | M8 |
 | `FIRST_RARITY_7` | `TUT_FIRST_RARITY_7` | card_revealed {"rarity": 7} +1 s | 10 | `any` | `envelope_table` | M8 |
 | `FIRST_UNREST` | `TUT_FIRST_UNREST` | unrest_stage {"stage": "1"} | 20 | `any` | `years` | M9 |
@@ -377,3 +377,169 @@ Rozjazd z §2.3 i §5 (stary szkic: `TutorialStepDef` `.tres`, klucze `tut.*`, `
 ### 10.3 Testy M12
 
 - [x] `tests/unit/test_tutorial_full.gd`: klucze i teksty EN/PL wszystkich flag, kolejka z priorytetem, oferta blokuje samouczek, priorytet natychmiastowy (alarm), TUTORIAL OFF bez zapisu flag, akcja `skip_tutorial`, `reset_tutorial`, raz na grę między życiami, `tutorial_hint`, limit i ttl kolejki, kwestia ekranu czeka na swój ekran, menu pauzy wstrzymuje samouczek.
+
+---
+
+## 11. D250 – samouczek modalny (fala 1: silnik i schemat danych)
+
+Decyzja autora 14.11.2026 (zapis w `DECYZJE.md` jako D250 – Kustosz): przy pierwszym razie (start gry, wejście do pomieszczenia, pierwsze zdobycie rzeczy) ekran ciemnieje, jeden obiekt ma czerwoną ramkę, demon tłumaczy w dymku, gracz **musi** kliknąć DALEJ. Jedna sytuacja = kilka kroków, każdy może podświetlać inny obiekt. Zastępuje T2 w części „nie blokuje gry”; krótkie reakcje zostają niemodalne (dymek na dolnym pasku). Decyzja gracza: brak – mechanika tła (gracz tylko czyta i klika DALEJ; TUTORIAL OFF wyłącza wszystko).
+
+### 11.1 Dane (`data/tutorial.json`)
+
+| Pole | Typ | Domyślnie | Znaczenie |
+| --- | --- | --- | --- |
+| `modal` | bool | `true` | okno (pauza, DALEJ); `false` = stary dymek (§10.2) |
+| `steps` | `[{key, hint_target}]` | brak = jeden krok z `key` + `hint_target` | kroki okna; każdy krok własny tekst i obiekt z ramką |
+| `key` | string | = `steps[0].key` | klucz w `tutorial_shown` / `tutorial_key` (opcjonalny, gdy są `steps`) |
+| `args` | spec `TextFmt` | `{}` | liczby w tekście – stosowane do **każdego** kroku |
+
+`DB.validate()`: `modal` bool, `steps` niepusta lista obiektów, klucz każdego kroku w `strings.csv`, `hint_target` tekst, `{x}` w tekście kroku ma wpis w `args`.
+
+Niemodalne (`modal: false`): `FIRST_ALARM`, `FIRST_DEATH`, `FIRST_PLAY_CARD`, `FIRST_SACRIFICE`, `FIRST_RARITY_7`, `FIRST_TRAY_FULL`, `FIRST_AUTO_CHOIR`. Reszta modalna.
+
+### 11.2 Reguły dla kodu
+
+1. **Otwarcie** (wpis modalny, flaga niewidziana, samouczek włączony): `Hourglass.push_pause(&"tutorial_modal")` (tylko w życiu – między życiami pauza nie ma znaczenia), stan `TutorialSystem.active = {flag, index 0, count, steps, args, target, in_life, priority}` (statyczny – żyje też między życiami), `tutorial_shown {…, modal: true, steps}` **raz**, `tutorial_step {flag, index, count, key, args, hint_target, target}`. Nie idzie przez `demon.say`; `tutorial_hint` tylko dla niemodalnych.
+2. **Kiedy okno może wyjść** (`modal_ready`): brak innego okna, `Settings.tutorial_skip == false`, menu pauzy i główne zamknięte, brak nakładki Lat (`shackles`/`demon_scene`/`game_end`) **chyba że** `screen` wpisu = ta nakładka, ekran zgodny ze `screen` (`screen_ok`, §10.2 p. 2). Demon mówiący na dolnym pasku **nie** blokuje okna (pauza zatrzymuje oferty).
+3. **Kolejka:** zdarzenie przy zablokowanym oknie (albo `delay_s > 0`) → `pending` jak w §10.2. Okna **nie** przepadają po `queue_ttl_s` i nie liczą się do `queue_max` (czekają, aż będzie można). `tick()` (także w pauzie) i zamknięcie okna wołają `pump()`: najwyższy priorytet, potem kolejność zgłoszenia – po kolei, jeden po drugim. Dymki niemodalne nie wychodzą przy otwartym oknie (poza priorytetem natychmiastowym ≥ `tutorial.immediate_priority`).
+4. **`tutorial_next`** (akcja, kind `tutorial`): `index + 1 < count` → kolejny `tutorial_step`; po ostatnim: `Meta.tutorial_flags[flag] = true` (**flaga dopiero tu**), `tutorial_closed {flag, count, reason: next}`, `pop_pause(&"tutorial_modal")`, od razu następne okno (`pump()` w życiu; `waiting` między życiami).
+5. **Blokada akcji:** przy oknie `available_actions()` = `tutorial_next` (+ w życiu `open_menu`; między życiami `quit`, `skip_tutorial`, `reset_tutorial`). Inne `decide()` → `not_available`, `why_disabled: tutorial_modal`. Akcja, która sama wyzwoliła okno (np. `open_counter` → `screen_opened` → `FIRST_COUNTER`), kończy się normalnie – sprawdzenie listy jest przed wykonaniem.
+6. **Między życiami** (`trigger_meta`, wpisy z `target`: `life_summary`, `scar_tree`, `character_select`, `pact_choice`): to samo okno; gdy inne otwarte – `waiting` (po kolei). Zwraca klucz pierwszego kroku (`result.tutorial_key`) jak dawniej.
+7. **TUTORIAL OFF:** nic nie wychodzi; `skip_tutorial` przy oknie → `tutorial_closed {reason: skipped}` bez flagi, pauza zdjęta, `waiting` czyszczone. `reset_tutorial` bez zmian.
+8. **Przepadnięcie bez flagi** (`tutorial_dropped {reason}`): okno w życiu przy `life_ended` (`life_ended`), nowy `TutorialSystem` (nowe życie / wczytanie – `life_started`; okna `waiting` czyszczone), `dispose()` (MAIN MENU – `disposed`). Kwestia wraca przy następnym zdarzeniu.
+9. **Zapis życia:** okno się nie zapisuje – `Save.run_to_dict()` usuwa pauzę `tutorial_modal`, `run_save_block()` jej nie liczy (MAIN MENU z Esc działa przy oknie). Pole `TutorialSystem.modal_flag` (zapisywane) → `after_load()` zdejmuje wiszącą pauzę i wkłada kwestię na początek `pending` – po wczytaniu okno wraca w pierwszym ticku.
+10. **Symulacja i testy:** `TutorialSystem.modal_enabled` (statyczne; gra – `true`): `tests/run.gd` ustawia `false` (wpisy modalne działają jak dymki – stare testy bez zmian; `test_tutorial_modal.gd` włącza okna). Runner: `--tutorial=skip` (domyślnie – `mark_all_seen()`), `modal` (bot zamyka okna – `BotBase.tutorial_step()`, `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`), `legacy` (dymki jak przed D250).
+
+### 11.3 Nowe wpisy (fala 1 – teksty i kroki dopisuje fala 2; klucze `TUT_<FLAG>_1` z tekstem „…”)
+
+| Flaga | Zdarzenie (`match`) | `screen` | `hint_target` (roboczy) | Priorytet |
+| --- | --- | --- | --- | --- |
+| `INTRO` (zastępuje `FIRST_SAND`) | `life_started` (delay 0) | `cellar` | `hourglass` | 30 |
+| `FIRST_ROOM_BUILD` | `screen_opened {id: build}` | `build` | `build_list` | 15 |
+| `FIRST_ROOM_CHOIR` | `screen_opened {id: choir}` | `choir` | `choir` | 15 |
+| `FIRST_ROOM_ALEMBIC` | `screen_opened {id: alembic}` | `alembic` | `alembic` | 15 |
+| `FIRST_ROOM_HOOKS` | `screen_opened {id: hooks}` (Hakownia i Piec) | `hooks` | `hooks` | 15 |
+| `FIRST_ROOM_SCRAPYARD` | `screen_opened {id: scrapyard}` | `scrapyard` | `scrapyard_build` | 15 |
+| `FIRST_ROOM_ENVELOPE` | `screen_opened {id: envelope}` | `any` | `envelope_table` | 15 |
+| `FIRST_ROOM_HAND` | `screen_opened {id: hand}` | `any` | `hand_button` | 15 |
+| `FIRST_ROOM_SHACKLES` | `screen_opened {id: shackle_pick}` (fala 2: tak ogłasza nakładkę `YearsSystem.SCREEN_PICK`; było `shackles`) | `shackles` (nakładka) | `shackle_cards` | 15 |
+| `FIRST_ROOM_DEMON_SCENE` | `screen_opened {id: demon_scene}` | `demon_scene` (nakładka) | `demon` | 15 |
+| `FIRST_CARD_TIME` / `_PARTS` / `_CRYSTAL` / `_CURRENCY` / `_BOON` / `_YEARS` | `card_applied {kind}` (+1 s) | `any` | `effect_chips` / `scrap` / `tab_crystals` / `currency` / `effect_chips` / `years` | 10 |
+| `FIRST_CARD_SUMMON` / `_PACT` | `card_to_hand {kind}` (+1 s; nowe pole `kind`) | `any` | `hand_button` | 10 |
+
+Rodzaje kart z istniejącymi wpisami: `curse` – `FIRST_BAD_CARD` (`card_revealed {is_bad}`), `blessing` – `FIRST_BLESSING` (`card_applied {timing: life}`), `key` – `FIRST_KEY_CARD`. Ekrany z istniejącymi wpisami: `counter`, `backroom`, `chapel`, `drafting`, `upgrade_tree`, `scar_tree`, `character_select`, `pact_choice`, `life_summary` (`FIRST_SUMMARY`), `offer` (`FIRST_OFFER`), Warsztat (`FIRST_WORKSHOP` – bez własnego ekranu). Bez wpisu: `character_unlock` (plansza odblokowania), `game_end`, `menu` – do decyzji fali 2. **Fala 2:** `character_unlock` → wpis `FIRST_CHARACTER_UNLOCK` (§11.5); `game_end` i `menu` bez wpisu (scenka końca gry ma własne kwestie `DEMON_END_*`, demon nie mówi w menu).
+
+### 11.4 Testy
+
+- [x] `tests/unit/test_tutorial_modal.gd`: INTRO otwiera okno z pauzą (piasek stoi, bez `demon_speech`, flaga dopiero przy zamknięciu), tylko `tutorial_next` + `open_menu` (`why tutorial_modal`), kroki 0..2 z różnymi `hint_target`, okna po kolei bez przepadania po `queue_ttl_s`, akcja wyzwalająca kończy się `ok`, `screen` czeka na ekran, menu blokuje i `skip_tutorial` zamyka (bez flagi), TUTORIAL OFF, okna między życiami (`FIRST_SUMMARY` → `FIRST_SCAR_TREE`, `waiting`), koniec życia zrzuca okno, zapis/wczytanie (bez pauzy, kwestia wraca), wpis niemodalny przez dymek, bot zamyka okno, schemat wpisów.
+- [x] Stare testy samouczka (`test_tutorial_system.gd`, `test_tutorial_full.gd`) – `FIRST_SAND` → `INTRO`, okna wyłączone (`modal_enabled = false` w `tests/run.gd`).
+
+### 11.5 Fala 2 – treść (14.11.2026)
+
+Teksty kroków **tylko po polsku** (decyzja autora: „całe samouczki napisz w języku polskim”) – ten sam tekst w kolumnach `en` i `pl` `locale/strings.csv`. Tabela EN/PL z §2.3 i §10 to historia; obowiązują teksty z `strings.csv`.
+
+Reguły treści:
+1. Każdy krok 1–2 zdania (≤ 170 znaków), głos demona (szyderczy), ale uczy: co to jest, po co, co kliknąć. Etykiety przycisków po angielsku w cudzysłowie („BUILD”, „PULL!”, „HAND”, „PLAY”, „BUY”, „SIGN”…), bo tak są na ekranie.
+2. Klucze kroków: klucz wpisu = krok 1, kolejne `<klucz>_2`, `_3`… (stare klucze zostają – testy i `result.tutorial_key` bez zmian); wpisy D250: `TUT_<FLAG>_<n>`. Nieużywany `TUT_FIRST_SAND` usunięty.
+3. Liczby tylko przez `{x}` + `args` (ścieżka `balance.json` albo `stat:<id>` – wartość po perkach/postaci w chwili otwarcia okna). Bez cyfr w tekście (zasady „50/50”, „×2” itp. – słownie albo z `args`). Gdzie liczby nie ma w danych (szansa Próby z `MachineDef`, progi Kajdan z `circles.json`) – tekst bez liczby, bo ta jest na ekranie.
+4. Cel kroku (`hint_target`) tylko z `docs/grafika/hint_targets.md`; `""` = okno na środku (Scena Demona, plansza odblokowania, `FIRST_PERK`). Cel niewidoczny na bieżącym ekranie → okno bez ramki (np. `trophy_tray` w Piwnicy).
+5. Zgodność z kanonem: sterowanie D208 (klik Maszyny → klik ofiary, przeciąganie, podwójny klik = szczegóły), fale bez kumulacji D204, pierścienie/Tłum/Sito na Ladzie D207/D220, Klucz D1, Lata bez upływu czasu D227 (źródła: Danina, Naznaczeni, Krwawa Godzina, karty, Kaplica), Danina D225, piasek leci na Zapleczu. Teksty nie mówią, że ekrany decyzji pauzują (D237 na `main` – czas leci zawsze).
+
+Nowe wpisy fali 2:
+- `FIRST_TRIBUTE` – `tribute_demanded`, `screen any`, priorytet 20, cel `tribute` (`PAY` w dymku demona), `args {y: tribute.paid_years}`.
+- `FIRST_CHARACTER_UNLOCK` – `target: character_unlock`, wyzwala `CharacterSystem.settle()` (w `GameAPI._settle`) przez `TutorialSystem.trigger_meta`, gdy rozliczenie kończy się planszą odblokowania (pierwsza plansza nie emituje `screen_opened`; kolejne tak – `event`/`match` to opis momentu).
+- `game_end`, `menu` – bez wpisu (wyżej).
+
+Testy: `test_tutorial_modal.gd` – testy silnika na INTRO przyciętym do kroku 1 (`before_each`), `_close()` zamyka całe okno wielokrokowe, `test_intro_real_steps` (≥ 10 kroków, ≥ 8 różnych celów, teksty istnieją, `{sand}` z `args`, zamknięcie po `count` krokach); `test_tutorial_system.gd::test_flag_once_per_game` – w drugim życiu dozwolona tylko `FIRST_CHARACTER_UNLOCK`; `test_m8_life.gd::_life` czyści dymki demona przed życiem (dłuższe teksty = dłuższe dymki → kwestia przeniesiona z poprzedniego życia psuła porównanie a/b). Zrzuty INTRO: `tests/scenes/tut_screens_probe.gd --state=intro<n>`.
+
+| Flaga | Rodzaj | Kroki | Wyzwalacz | Ekran | Cele kroków |
+| --- | --- | --- | --- | --- | --- |
+| `INTRO` | okno | 14 | life_started | `cellar` | hourglass → chute → rings → machine → machine → cat_build → machine → currency → slots → years → side_panel → backroom_button → hand_button → scars |
+| `FIRST_ALARM` | dymek | 1 | alarm_started | `any` | hourglass |
+| `FIRST_DEATH` | dymek | 1 | life_ended {"reason": "sand_out"} | `any` | – |
+| `FIRST_WAVE` | okno | 1 | victim_arrived | `any` | victim |
+| `FIRST_PLACE` | okno | 1 | machine_cycle_started | `any` | machine |
+| `FIRST_LOOT` | okno | 2 | currency_changed {"source": "machine"} | `any` | currency → hourglass |
+| `FIRST_BUILD` | okno | 2 | machine_built {"free": "false"} | `any` | slots → cat_build |
+| `FIRST_TRIAL_RESULT` | okno | 1 | trial_resolved | `any` | machine |
+| `FIRST_STREAK` | okno | 1 | streak_changed {"level": "3"} | `any` | streak |
+| `FULL_FLOOR` | okno | 2 | wave_lost | `any` | chute → cat_demon |
+| `FIRST_SUMMARY` | okno | 3 | life_settled | `any` (ekran: life_summary) | summary_scars → summary_score → scar_tree_button |
+| `FIRST_SCAR_TREE` | okno | 3 | screen_opened {"id": "scar_tree"} | `any` (ekran: scar_tree) | perk_root → scar_perk_open → scar_tree_reset |
+| `FIRST_PERK` | okno | 1 | perk_carved | `any` (ekran: scar_tree) | – |
+| `FIRST_SCAR_FOUND` | okno | 1 | scar_found | `any` | scars |
+| `FIRST_COUNTER` | okno | 4 | screen_opened {"id": "counter"} | `counter` | counter_demon → counter_item → counter_offer → counter_buy |
+| `FIRST_BACKROOM` | okno | 5 | screen_opened {"id": "backroom"} | `backroom` | room_map → room_choir → keys → room_scrapyard → room_back |
+| `FIRST_CRYSTAL` | okno | 2 | crystal_gained | `any` | tab_crystals → tab_crystals |
+| `FIRST_KEY` | okno | 2 | key_gained | `any` | keys → keys |
+| `FIRST_WORKSHOP` | okno | 1 | room_opened {"room": "workshop"} | `any` | room_workshop |
+| `FIRST_CHAPEL` | okno | 2 | screen_opened {"id": "chapel"} | `chapel` | chapel_altar → chapel_parts |
+| `FIRST_SACRIFICE` | dymek | 1 | body_part_sacrificed | `any` | – |
+| `FIRST_RESTOCK` | okno | 1 | counter_restocked | `any` | counter_item |
+| `FIRST_DRAFTING` | okno | 4 | screen_opened {"id": "drafting"} | `drafting` | schematic_row → schematic_goal → schematic_cost → schematic_buy |
+| `FIRST_GOAL_MET` | okno | 1 | schematic_goal_met {"source": "progress"} | `any` | drafting_button |
+| `FIRST_SCHEMATIC_BOUGHT` | okno | 1 | schematic_bought {"source": "buy"} | `any` | build_button |
+| `FIRST_OFFER` | okno | 1 | schematic_offer_shown | `any` | offer_button |
+| `FIRST_SERIES` | okno | 1 | machine_built {"series": true} | `any` | machine_start |
+| `FIRST_TIER3` | okno | 1 | schematic_bought {"tier": 3} | `any` | drafting_button |
+| `FIRST_BACKFIRE` | okno | 1 | machine_backfired | `any` | machine |
+| `FIRST_SURVIVOR` | okno | 2 | survivor_appeared | `any` | survivor_card → survivor_card |
+| `FIRST_AUTO_CHOIR` | dymek | 1 | survivor_auto_routed {"to": "choir"} | `any` | choir |
+| `FIRST_CHOIR` | okno | 1 | choir_joined | `any` | choir |
+| `FIRST_ALEMBIC` | okno | 1 | alembic_started | `any` | alembic |
+| `FIRST_ALEMBIC_READY` | okno | 1 | alembic_ready | `any` | tab_rooms |
+| `FIRST_RECRUIT` | okno | 2 | helper_recruited | `any` | helper_card → tab_helpers |
+| `FIRST_HELPER_WAITING` | okno | 1 | helper_waiting {"reason": "no_match"} | `any` | helper_card |
+| `FIRST_UNPAID` | okno | 1 | helper_waiting {"reason": "unpaid"} | `any` | helper_card |
+| `FIRST_THRESHOLD` | okno | 1 | survivor_to_threshold | `any` | threshold |
+| `FIRST_HIRE` | okno | 1 | helper_hired | `any` | helper_card |
+| `FIRST_TROPHY` | okno | 2 | trophy_added | `any` | trophy_tray → backroom_button |
+| `FIRST_TRAY_FULL` | dymek | 1 | trophy_auto_burnt | `any` | trophy_tray |
+| `FIRST_SPECIAL_VICTIM` | okno | 1 | victim_arrived {"rare_kind": "special"} | `any` | victim |
+| `FIRST_INNOCENT` | okno | 1 | victim_arrived {"rare_kind": "innocent"} | `any` | victim |
+| `FIRST_MARKED` | okno | 1 | victim_arrived {"marked": true} | `any` | victim |
+| `FIRST_SPECIAL_TROPHY` | okno | 1 | trophy_added {"special": true} | `any` | trophy_tray |
+| `FIRST_HOOK` | okno | 1 | trophy_hung | `any` | hooks |
+| `FIRST_CROWD` | okno | 1 | chute_upgraded {"path": "crowd"} | `any` | chute_mounts |
+| `FIRST_SIEVE` | okno | 1 | chute_upgraded {"path": "sieve"} | `any` | chute_mounts |
+| `FIRST_YEARS` | okno | 2 | years_changed | `any` | years → years |
+| `FIRST_ENVELOPE_OPEN` | okno | 1 | envelope_torn | `any` | envelope_table |
+| `FIRST_BAD_CARD` | okno | 1 | card_revealed {"is_bad": true} | `any` | effect_chips |
+| `FIRST_HAND_CARD` | okno | 2 | card_to_hand | `any` | hand_button → hand_button |
+| `FIRST_PLAY_CARD` | dymek | 1 | card_played | `any` | hand_button |
+| `FIRST_ASH` | okno | 1 | envelope_torn {"envelope": "ash"} | `any` | envelope_table |
+| `FIRST_BLACK` | okno | 1 | envelope_torn {"envelope": "black"} | `any` | envelope_table |
+| `FIRST_FINE_PRINT` | okno | 2 | fine_print_offered | `any` | fine_print_button → fine_print_button |
+| `FIRST_HAND_FULL` | okno | 1 | hand_full | `any` | hand_button |
+| `FIRST_BLESSING` | okno | 1 | card_applied {"timing": "life"} | `any` | effect_chips |
+| `FIRST_RARITY_7` | dymek | 1 | card_revealed {"rarity": 7} | `any` | envelope_table |
+| `FIRST_UNREST` | okno | 1 | unrest_stage {"stage": "1"} | `any` | years |
+| `FIRST_SHACKLE_PICKED` | okno | 1 | shackle_picked | `any` | shackles |
+| `FIRST_SEAL` | okno | 1 | seal_armed | `any` | seal_icon |
+| `FIRST_BREAK` | okno | 1 | shackle_broken | `any` | shackles |
+| `FIRST_BLOOD_HOUR` | okno | 1 | bloody_hour | `any` | hourglass |
+| `FIRST_LAST_CHANCE` | okno | 1 | last_chance_used | `any` | last_chance_button |
+| `FIRST_UPGRADE_TREE` | okno | 3 | screen_opened {"id": "upgrade_tree"} | `upgrade_tree` | upgrade_hub → cog_open → upgrade_card |
+| `FIRST_UPGRADE_INSTALLED` | okno | 1 | upgrade_installed | `any` | upgrade_hub |
+| `FIRST_KEYSTONE` | okno | 1 | upgrade_installed {"kind": "keystone"} | `any` | upgrade_hub |
+| `FIRST_CHARACTER_SELECT` | okno | 3 | screen_opened {"id": "character_select"} | `any` (ekran: character_select) | character_arrows → character_info → character_begin |
+| `pact_choice_first` | okno | 3 | screen_opened {"id": "pact_choice"} | `any` (ekran: pact_choice) | pact_cards → pact_seal → pact_none |
+| `FIRST_ROOM_BUILD` | okno | 4 | screen_opened {"id": "build"} | `build` | build_list → build_detail → build_cost → build_confirm |
+| `FIRST_ROOM_CHOIR` | okno | 3 | screen_opened {"id": "choir"} | `choir` | choir → choir_tiles → choir_threshold |
+| `FIRST_ROOM_ALEMBIC` | okno | 3 | screen_opened {"id": "alembic"} | `alembic` | alembic_kettle → alembic_table → alembic_stock |
+| `FIRST_ROOM_HOOKS` | okno | 4 | screen_opened {"id": "hooks"} | `hooks` | trophy_tray → hooks_rack → furnace → hooks_summary |
+| `FIRST_ROOM_SCRAPYARD` | okno | 2 | screen_opened {"id": "scrapyard"} | `scrapyard` | scrap → room_back |
+| `FIRST_ROOM_ENVELOPE` | okno | 4 | screen_opened {"id": "envelope"} | `any` | envelope_closed → envelope_closed → envelope_table → envelope_hand |
+| `FIRST_ROOM_HAND` | okno | 2 | screen_opened {"id": "hand"} | `any` | hand_card → hand_button |
+| `FIRST_ROOM_SHACKLES` | okno | 2 | screen_opened {"id": "shackle_pick"} | `shackles` | shackle_cards → shackle_cards |
+| `FIRST_ROOM_DEMON_SCENE` | okno | 3 | screen_opened {"id": "demon_scene"} | `demon_scene` | – → – → – |
+| `FIRST_CARD_TIME` | okno | 2 | card_applied {"kind": "time"} | `any` | effect_chips → hourglass |
+| `FIRST_CARD_PARTS` | okno | 1 | card_applied {"kind": "parts"} | `any` | scrap |
+| `FIRST_CARD_CRYSTAL` | okno | 1 | card_applied {"kind": "crystal"} | `any` | tab_crystals |
+| `FIRST_CARD_CURRENCY` | okno | 1 | card_applied {"kind": "currency"} | `any` | currency |
+| `FIRST_CARD_BOON` | okno | 1 | card_applied {"kind": "boon"} | `any` | effect_chips |
+| `FIRST_CARD_YEARS` | okno | 1 | card_applied {"kind": "years"} | `any` | years |
+| `FIRST_CARD_SUMMON` | okno | 2 | card_to_hand {"kind": "summon"} | `any` | hand_button → hand_button |
+| `FIRST_CARD_PACT` | okno | 2 | card_to_hand {"kind": "pact"} | `any` | hand_button → hand_button |
+| `FIRST_TRIBUTE` | okno | 2 | tribute_demanded | `any` | tribute → tribute |
+| `FIRST_CHARACTER_UNLOCK` | okno | 1 | screen_opened {"id": "character_unlock"} | `any` (ekran: character_unlock) | – |

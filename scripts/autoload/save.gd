@@ -165,6 +165,9 @@ func run_to_dict() -> Dictionary:
 	var pauses: Dictionary = (hg.get("_pauses", {}) as Dictionary).duplicate()
 	pauses.erase(&"menu")
 	pauses.erase("menu")
+	# D250: okno samouczka sie nie zapisuje (TutorialSystem.after_load wklada kwestie z powrotem do kolejki).
+	pauses.erase(TutorialSystem.PAUSE_MODAL)
+	pauses.erase(String(TutorialSystem.PAUSE_MODAL))
 	hg["_pauses"] = pauses
 	var systems := {}
 	for name: Variant in roots:

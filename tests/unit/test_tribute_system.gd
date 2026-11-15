@@ -137,23 +137,40 @@ func test_pay_souls_and_no_currency() -> void:
 	assert_eq(tr_sys.paid_souls, int(rec.call(&"of", "tribute_demanded")[0]["souls"]))
 
 
-func test_miss_20_then_40() -> void:
+func test_miss_grows_with_number_and_streak() -> void:
 	_to_demand()
 	Hourglass.add_sand(_t(300.0), &"debug")
 	var s0 := Run.sand_ticks
 	GameAPI.advance(tr_sys.left_ticks)
 	var m: Array = rec.call(&"of", "tribute_missed")
 	assert_eq(m.size(), 1)
-	assert_almost_eq(float(m[0]["sand_lost"]), 20.0, 0.01)
+	var base := _b("tribute.miss_base_s")
+	var step := _b("tribute.miss_step_s")
+	assert_almost_eq(float(m[0]["sand_lost"]), base, 0.01, "pierwsza Danina = baza")
 	assert_eq(int(m[0]["streak"]), 1)
 	assert_eq(int(m[0]["mood_delta"]), -1)
-	assert_gt(s0 - Run.sand_ticks, _t(20.0), "−20 s (+ odplyw okna)")
+	assert_gt(s0 - Run.sand_ticks, _t(base), "kara (+ odplyw okna)")
 	_to_demand()
 	Hourglass.add_sand(_t(300.0), &"debug")
 	GameAPI.advance(tr_sys.left_ticks)
 	m = rec.call(&"of", "tribute_missed")
-	assert_almost_eq(float(m[1]["sand_lost"]), 40.0, 0.01, "druga z rzedu")
+	assert_almost_eq(float(m[1]["sand_lost"]), minf(_b("tribute.miss_max_s"),
+		(base + step) * _b("tribute.miss_streak_mult")), 0.01, "druga Danina, druga z rzedu")
 	assert_eq(int(m[1]["streak"]), 2)
+
+
+func test_miss_grows_after_paid() -> void:
+	_to_demand()
+	Run.blood = 100000
+	assert_true(bool(GameAPI.decide({"id": "pay_tribute", "params": {"currency": "blood"}})["ok"]))
+	_to_demand()
+	Hourglass.add_sand(_t(300.0), &"debug")
+	GameAPI.advance(tr_sys.left_ticks)
+	var m: Array = rec.call(&"of", "tribute_missed")
+	assert_almost_eq(float(m[0]["sand_lost"]), _b("tribute.miss_base_s") + _b("tribute.miss_step_s"), 0.01,
+		"druga Danina w zyciu, pierwsza bez zaplaty – bez mnoznika serii")
+	tr_sys.demanded = 1000
+	assert_almost_eq(tr_sys.miss_penalty_s(2), _b("tribute.miss_max_s"), 0.01, "limit")
 
 
 func test_pause_stops_tribute_clock() -> void:

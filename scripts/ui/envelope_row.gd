@@ -20,6 +20,7 @@ var _inner: PanelContainer
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "envelope_row")  # samouczek modalny (D250)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	custom_minimum_size = Vector2(0, 76)

@@ -6,7 +6,8 @@
 # anuluje. Zaznaczenie to stan UI, nie gry. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE`.
 # Ekran Budowy: pauzę robi akcja `open_build` / `close_screen` (Q-043) – Piwnica pokazuje scenę po `screen_opened`.
 # M4: ekrany-nakładki pola gry (RoomLayer 1416×960): Lada (`counter`, pauza w akcji), Zaplecze (`backroom`),
-# Kaplica (`chapel`), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens: `screen_opened` dokłada ekran,
+# Lombard Ciała (`pawnshop`, D249), Złomowisko (`scrapyard` – okno-stub) – stos jak Run.screens:
+# `screen_opened` dokłada ekran,
 # `screen_closed {id}` zdejmuje; `CLOSE`/`BACK`/Esc → `decide(close_screen)` (Esc najpierw zamyka okno Klucza).
 # M5: Stół kreślarski (`drafting`, pełny ekran nad prawym panelem – warstwa TopLayer), oferta schematu (`offer`,
 # okno na polu gry jak Budowa) i przycisk oferty na dolnym pasku (OfferButton obok dymka – W2); odbicie Słoja
@@ -42,7 +43,7 @@ const BUILD := preload("res://scenes/screens/build/build_screen.tscn")
 const ROOM_SCREENS := {
 	"counter": "res://scenes/screens/counter/counter_screen.tscn",
 	"backroom": "res://scenes/screens/backroom/backroom_screen.tscn",
-	"chapel": "res://scenes/screens/chapel/chapel_screen.tscn",
+	"pawnshop": "res://scenes/screens/pawnshop/pawnshop_screen.tscn",  # D249 (zastąpił Kaplicę)
 	"scrapyard": "res://scenes/screens/backroom/room_stub.tscn",
 	"choir": "res://scenes/screens/choir/choir_screen.tscn",
 	"alembic": "res://scenes/screens/alembic/alembic_screen.tscn",
@@ -134,6 +135,7 @@ var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
 func _ready() -> void:
+	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D250): całe pole gry
 	_fit_world()
 	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
 	($PlayField/FieldClip as Control).resized.connect(_fit_world)
