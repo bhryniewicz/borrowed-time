@@ -50,5 +50,5 @@ func test_15_max() -> void:
 
 
 func test_cell_to_px_from_balance() -> void:
-	assert_eq(fl.cell_to_px(0), Vector2(400, 340))
-	assert_eq(fl.cell_to_px(6), Vector2(400 + 160, 340 + 180))
+	assert_eq(fl.cell_to_px(0), Vector2(400, 400))  # autor 16.11: Maszyny niżej (+60)
+	assert_eq(fl.cell_to_px(6), Vector2(400 + 160, 400 + 180))
