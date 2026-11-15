@@ -27,8 +27,8 @@ const WAVE_BAR_H := 12  # 8 + krawędź 2×2
 ## x środków miejsc na pierścienie (RINGX + LOCKX makiety D; dwa dalsze mocowania co 140 – ceny Tłumu D28)
 const RING_X: Array[int] = [330, 470, 610, 750, 890, 1030, 1170, 1310]
 const RING_Y := 120  # wiersz 20 grafiki ściany ×3 + 60
-const VICTIM_FEET_Y := 342  # VY makiety
-const FREE_Y := 300  # .cl-ringfree top
+const VICTIM_FEET_Y := 402  # VY makiety + 60 (autor 16.11: postacie niżej)
+const FREE_Y := 360  # .cl-ringfree top + 60 (za stopami ofiar)
 ## v3 (G5): ściana = pas tła bg-cellar (×1425/1416); Zsyp = wycinek łuku z kratą (src x 36), pierścienie 1–4
 ## namalowane w tle (src x 270 + 140·i), dalsze – wycinek pierścienia/uchwytu w tym samym miejscu ściany.
 const V3_K := 1425.0 / 1416.0
