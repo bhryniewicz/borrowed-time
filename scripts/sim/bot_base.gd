@@ -799,8 +799,8 @@ func _overpay_of(normal: Dictionary) -> Dictionary:
 	var eco := economy()
 	if not eco.has("overpay"):
 		return {}
-	var tr: Dictionary = state().get("tribute", {})
-	if int(tr.get("overpaid", 0)) >= _cap_of(eco["overpay"]):
+	var trib: Dictionary = state().get("tribute", {})
+	if int(trib.get("overpaid", 0)) >= _cap_of(eco["overpay"]):
 		return {}
 	var cur := String(normal["params"]["currency"])
 	for a in legal_of(&"pay_tribute"):
