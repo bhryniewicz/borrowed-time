@@ -18,3 +18,7 @@ Columns: 8
 154 211 127	grace #9ad37f
  79 138  76	grace-dark #4f8a4c
   0   0   0	ink #000000
+ 13  12  15	void-deep #0d0c0f
+ 20  19  23	iron-shadow #141317
+ 58  20  22	scab-dark #3a1416
+ 42  21  23	scab-deep #2a1517

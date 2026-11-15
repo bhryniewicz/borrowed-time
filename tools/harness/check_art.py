@@ -1,19 +1,19 @@
-"""Część `grafika`: 17 tokenów palety, art/palette.json, Pal (pal.gd), piksele PNG/WebP.
+"""Część `grafika`: tokeny palety (21; liczba z tokens.json), art/palette.json, Pal (pal.gd), piksele PNG/WebP.
 
 Użycie:
   python3 tools/harness/check_art.py            # całość
   python3 tools/harness/check_art.py plik.png   # jeden plik
 Kod wyjścia 1, gdy są błędy.
 
-Źródło prawdy: docs/grafika/tokens.json (color.tokens, 17 wpisów). Dozwolone w PNG: 16 kolorów
-nieprzezroczystych z alfą 0/255. Wyjątki (CLAUDE.md) – biała lista w harness_config.json:
+Źródło prawdy: docs/grafika/tokens.json (color.tokens; 21 wpisów od 15.11.2026). Dozwolone w PNG:
+kolory kryjące z tokenów z alfą 0/255. Wyjątki (CLAUDE.md) – biała lista w harness_config.json:
 `bulb_glow_globs` (piksele RGB bulb-glow z dowolną alfą) i `dimmed_globs` (przygaszone ikony perków).
 
 Wygląd v3 (decyzja autora 09.11.2026, CLAUDE.md): ilustracje świata to tusz – dowolne kolory, alfa,
 antyaliasing. Plik jest „ilustracją v3” wg jednej reguły `is_v3()` (konfiguracja `v3` w harness_config.json):
 ścieżka pasuje do `v3.paths` albo jego wpis w data/assets.json
 ma `filter` z `v3.filters` lub `source` z prefiksem z `v3.source_prefixes`. Dla ilustracji v3 sprawdzamy
-tylko, czy plik się otwiera; 17 tokenów i alfa pilnują reszty (UI, ramki, ikony pixel art).
+tylko, czy plik się otwiera; tokeny palety i alfa pilnują reszty (UI, ramki, ikony pixel art).
 """
 from __future__ import annotations
 
@@ -29,12 +29,26 @@ from common import ROOT, Report, config, load_json, match_glob, rel, setup_stdou
 TOKENS_PATH = "docs/grafika/tokens.json"
 PALETTE_PATH = "art/palette.json"
 PAL_GD = "scripts/autoload/pal.gd"
-EXPECTED_TOKENS = 17
+# Liczba tokenów nie jest wpisana na sztywno: źródłem jest tools/sync_palette.py (lista EXPECTED – kolejność
+# i komplet, zmiana tylko po decyzji autora). Brak narzędzia → tylko „co najmniej 17” (stara paleta).
+MIN_TOKENS = 17
 RGBA = Tuple[int, int, int, float]
 
 
 def norm_name(name: str) -> str:
     return str(name).strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def expected_token_names() -> Optional[List[str]]:
+    """Komplet tokenów z tools/sync_palette.py (EXPECTED), nazwy snake_case; None, gdy narzędzia brak."""
+    p = ROOT / "tools/sync_palette.py"
+    try:
+        m = re.search(r"^EXPECTED\s*=\s*\[(.*?)\]", p.read_text(encoding="utf-8"), re.S | re.M)
+    except OSError:
+        return None
+    if not m:
+        return None
+    return [norm_name(x) for x in re.findall(r'"([^"]+)"', m.group(1))]
 
 
 def parse_color(value) -> Optional[RGBA]:
@@ -78,8 +92,17 @@ def load_tokens(rep: Report) -> Dict[str, RGBA]:
             rep.error(f"{TOKENS_PATH}: nieczytelny token {t}")
             continue
         out[norm_name(t.get("name"))] = c
-    if len(out) != EXPECTED_TOKENS:
-        rep.error(f"{TOKENS_PATH}: {len(out)} tokenów, oczekiwane {EXPECTED_TOKENS}")
+    expected = expected_token_names()
+    if expected is not None:
+        missing = sorted(set(expected) - set(out))
+        extra = sorted(set(out) - set(expected))
+        if missing:
+            rep.error(f"{TOKENS_PATH}: brak tokenów z tools/sync_palette.py EXPECTED: {', '.join(missing)}")
+        if extra:
+            rep.error(f"{TOKENS_PATH}: tokeny spoza tools/sync_palette.py EXPECTED (nowy kolor = decyzja autora): "
+                      + ", ".join(extra))
+    elif len(out) < MIN_TOKENS:
+        rep.error(f"{TOKENS_PATH}: {len(out)} tokenów, oczekiwane co najmniej {MIN_TOKENS}")
     return out
 
 
@@ -179,7 +202,7 @@ def check_pal_gd(rep: Report, tokens: Dict[str, RGBA]) -> None:
             rep.error(f"{PAL_GD}: {name.upper()} różni się od tokenu ({consts[name]} ≠ {tc})")
     extra = sorted(set(consts) - set(tokens))
     if extra:
-        rep.error(f"{PAL_GD}: stałe Color spoza 17 tokenów: {', '.join(x.upper() for x in extra)}")
+        rep.error(f"{PAL_GD}: stałe Color spoza tokenów palety: {', '.join(x.upper() for x in extra)}")
 
 
 def allowed_sets(tokens: Dict[str, RGBA]) -> Tuple[Set[Tuple[int, int, int]], Optional[Tuple[int, int, int]]]:
@@ -223,7 +246,7 @@ def check_png(rep: Report, path: Path, opaque: Set[Tuple[int, int, int]], glow_r
         rep.error(f"{r}: {semi} pikseli półprzezroczystych (dozwolone alfa 0/255; wyjątki w harness_config.json)")
     if bad:
         top = sorted(bad.items(), key=lambda kv: -kv[1])[:5]
-        rep.error(f"{r}: kolory spoza 17 tokenów ({len(bad)} różnych): "
+        rep.error(f"{r}: kolory spoza tokenów palety ({len(bad)} różnych): "
                   + ", ".join(f"#{a:02x}{b:02x}{c:02x}×{n}" for (a, b, c), n in top))
 
 
@@ -231,7 +254,7 @@ def png_files() -> List[Path]:
     cfg = config()
     found = set()
     exts = cfg.get("image_exts", ["png"])
-    for d in cfg.get("png_dirs", ["assets/sprites", "assets/anim", "assets/theme"]):
+    for d in cfg.get("png_dirs", ["assets/sprites", "assets/anim", "assets/theme", "assets/ui"]):
         base = ROOT / d
         if base.is_dir():
             for ext in exts:
@@ -282,7 +305,7 @@ def v3_manifest_files(rep: Optional[Report] = None) -> Set[str]:
 
 
 def is_v3(relpath: str) -> bool:
-    """Jedyna reguła „ilustracja v3” (pomijamy 17 tokenów i alfę)."""
+    """Jedyna reguła „ilustracja v3” (pomijamy tokeny palety i alfę)."""
     return match_glob(relpath, _v3_cfg().get("paths")) or relpath in v3_manifest_files()
 
 

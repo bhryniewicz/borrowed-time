@@ -11,6 +11,7 @@ signal used(target: String)
 
 const SIZE := Vector2(720, 360)
 const OPT_SIZE := Vector2(200, 112)
+const ICON_BOX_H := 56  # pole ikony nad tabliczką (ikona ×3 do 48 px)
 ## cel → [ikona (assets.json), skala]
 const ICONS := {
 	"workshop": [&"icon_key_opt_workshop", 3],
@@ -96,49 +97,78 @@ func refresh() -> void:
 	_small.add_child(_use)
 
 
-## Opcja: ikona + napis (+ powód blokady). Duże (pomieszczenia, gniazdo) albo mała (`+1 YEAR`).
-func _option(a: Dictionary, target: String) -> Button:
+## Opcja (D261, Q-321). Duża (pomieszczenie, gniazdo): ikona nad tabliczką `PlaqueButton` z napisem (para wyboru –
+## bez lampki, napis 16), pod nią powód blokady albo `SLOTS n / m`. Mała `+1 YEAR`: tabliczka z ikoną i napisem
+## (`PlaqueButton.with_content`). Wybrana = tabliczka wciśnięta (`toggle_mode`, tekstura `_hover`) + obrys `bone`.
+func _option(a: Dictionary, target: String) -> Control:
 	var big := target != "year"
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	b.toggle_mode = false
-	b.custom_minimum_size = OPT_SIZE if big else Vector2(0, 48)
 	var ok := bool(a.get("enabled", false))
-	b.disabled = not ok
 	var why := str(a.get("why_disabled", ""))
-	if not ok:
-		b.tooltip_text = tr("WHY_%s" % why.to_upper())
-	var box: BoxContainer = UiBits.vbox(6) if big else UiBits.hbox(8)
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var ic: Array = ICONS.get(target, [&"icon_key", 2])
 	var icon := UiAssets.sprite(UiAssets.base_of(ic[0]), ic[1] if big else 2)  # v3 (G5)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(icon)
-	var l := UiBits.label(_text(target), &"LabelLabel", null if ok else Pal.FLESH_DARK)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(l)
-	if big and not ok:
+	var b: PlaqueButton
+	if big:
+		b = PlaqueButton.make_plain(_text(target), Vector2(OPT_SIZE.x, 64))
+		b.text_style = &"LabelLabel"
+	else:
+		var row := UiBits.hbox(8)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(icon)
+		var l := UiBits.label(_text(target), &"LabelLabel", Pal.BONE_SHADE if ok else Pal.FLESH_DARK)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(l)
+		b = PlaqueButton.with_content(row, 64, false, false)
+		b.custom_minimum_size.x = maxf(b.custom_minimum_size.x, 180)
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not ok
+	if not ok:
+		b.tooltip_text = tr("WHY_%s" % why.to_upper())
+	var sel := target == _choice and ok
+	b.toggle_mode = true
+	b.set_pressed_no_signal(sel)
+	if sel:
+		var frame := UiBits.panel(&"PanelSelect")
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		frame.offset_right = -PlaqueButton.SHADOW
+		frame.offset_bottom = -PlaqueButton.SHADOW
+		b.add_child(frame)
+	var pick := func() -> void:
+		_choice = target
+		refresh.call_deferred()
+	b.pressed.connect(pick)
+	if not big:
+		return b
+	var col := UiBits.vbox(6)
+	col.custom_minimum_size.x = OPT_SIZE.x
+	col.mouse_filter = Control.MOUSE_FILTER_PASS
+	if ok:
+		icon.mouse_filter = Control.MOUSE_FILTER_STOP
+		icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		icon.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				pick.call())
+	var ibox := CenterContainer.new()  # stała wysokość pola ikony – tabliczki w rzędzie na jednej linii
+	ibox.custom_minimum_size = Vector2(0, ICON_BOX_H)
+	ibox.mouse_filter = Control.MOUSE_FILTER_PASS
+	ibox.add_child(icon)
+	col.add_child(ibox)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(b)
+	if not ok:
 		var w := UiBits.label(tr("WHY_%s" % why.to_upper()), &"LabelMuted")
 		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		box.add_child(w)
-	elif big and target == "slot":
+		col.add_child(w)
+	elif target == "slot":
 		var s := UiBits.label(tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total}),
 			&"LabelMuted")
 		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		box.add_child(s)
-	b.add_child(box)
-	if not big:
-		b.custom_minimum_size.x = 180
-	if target == _choice and ok:
-		var sel := UiBits.panel(&"PanelSelect")
-		sel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		b.add_child(sel)
-	b.pressed.connect(func() -> void:
-		_choice = target
-		refresh())
-	return b
+		col.add_child(s)
+	return col
 
 
 func _text(target: String) -> String:

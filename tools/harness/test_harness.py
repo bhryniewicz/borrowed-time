@@ -88,7 +88,7 @@ def case_art(root: Path) -> str:
     _png(root / "assets/sprites/zly.png", OFF_PALETTE)
     code, out = _run("check_art.py", root, [])
     errs = _errors(out)
-    if code == 0 or not any("assets/sprites/zly.png" in e and "spoza 17 tokenów" in e for e in errs):
+    if code == 0 or not any("assets/sprites/zly.png" in e and "spoza tokenów palety" in e for e in errs):
         return f"oczekiwano błędu koloru spoza palety w zly.png, wynik (kod {code}): {errs}"
     if any("ok.png" in e for e in errs):
         return f"fałszywy alarm dla ok.png: {errs}"
@@ -96,7 +96,7 @@ def case_art(root: Path) -> str:
 
 
 def case_art_v3(root: Path) -> str:
-    """Wygląd v3: ilustracje (assets/sprites/v3/**, wpis z filter linear / source "v3:") bez 17 tokenów i alfy."""
+    """Wygląd v3: ilustracje (assets/sprites/v3/**, wpis z filter linear / source "v3:") bez tokenów palety i alfy."""
     for p in ("docs/grafika/tokens.json", "art/palette.json", "scripts/autoload/pal.gd"):
         _copy(root, p)
     _png(root / "assets/sprites/v3/ilustracja.png", OFF_PALETTE)
@@ -110,7 +110,7 @@ def case_art_v3(root: Path) -> str:
     errs = _errors(out)
     if any("ilustracja.png" in e or "nakladka.png" in e for e in errs):
         return f"ilustracja v3 nie powinna mieć błędów palety: {errs}"
-    if code == 0 or not any("assets/sprites/ui/ramka.png" in e and "spoza 17 tokenów" in e for e in errs):
+    if code == 0 or not any("assets/sprites/ui/ramka.png" in e and "spoza tokenów palety" in e for e in errs):
         return f"oczekiwano błędu palety w ui/ramka.png (pixel art), wynik (kod {code}): {errs}"
     return ""
 
