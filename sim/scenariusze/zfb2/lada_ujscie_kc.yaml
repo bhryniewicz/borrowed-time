@@ -1,0 +1,25 @@
+# Uzupełnienie lada_ujscie: bot z +1 SLOT zapełniał miejsca samymi Klatkami (sand_cage) i porzucał Skrzynię Kluczy (Próba) – 43% mniej
+# ofiar położonych (seed 9000: 91 → 52). Tu miejsca zapełnia Skrzynia Kluczy (jedyna tier I Próby, szybki cykl).
+nazwa: feedback-lada-ujscie-kc
+hipoteza: "Gdy +1 SLOT zapełnia Skrzynia Kluczy, Krew/min nie spada (≥ 0,9 bazy) i Krew niewydana < 60%"
+kryterium: "blood_per_min(kc)/baza ≥ 0,9; blood_unspent_share ≤ 0,60"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: kc10, sim_bot.economy.floor_slot: true, sim_bot.economy.floor_slot_mult: 1.0, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.fill_reserve_sand_s: 30, sim_bot.economy.fill_slots: ["key_chest"]}
+  - {_etykieta: kc-glass, sim_bot.economy.floor_slot: true, sim_bot.economy.floor_slot_mult: 1.0, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.fill_reserve_sand_s: 30, sim_bot.economy.fill_slots: ["key_chest", "glass_walk"]}
+postacie: [condemned]
+boty: [krwawy, pol-na-pol]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, blood_total, souls_total, blood_per_min, souls_per_min, blood_end, blood_unspent_share, build_sand_s,
+          lada_floor_slot_n, lada_bloodletting_n, floor_slots_max, machines_built, tier2_built, actions_rejected]
+wiersze: [life_length_s, blood_total, souls_total, blood_end, blood_unspent_share, build_sand_s, lada_floor_slot_n, lada_floor_slot_blood,
+          lada_bloodletting_n, lada_bloodletting_blood, lada_other_blood, blood_builds, floor_slots_max, machines_built]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

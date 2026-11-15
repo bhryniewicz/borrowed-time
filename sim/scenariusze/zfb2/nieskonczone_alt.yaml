@@ -1,0 +1,26 @@
+# P-095 weryfikacja drugą symulacją (A/B alternatyw): ten sam stos (Upust do max + Okup + ŁAŃCUCH OKUPU hook_rc_3 po ścieżce hook_rg_0..2), kontrole stos30/stos225 z
+# `nieskonczone_bot.yaml` (te same seedy 8000–11000). Dźwignie: limit Okupu z węzła (value 0,25 → 0,15 = max Okupu 40% → 30%), cap zabójstw (extra 15 → 0 = zostaje 15).
+# `bez-drzewka` = bot bez zakupów w drzewku Maszyny (kontrola: wariant `baza` wydaje 360–630 s startu na losowe węzły i skraca życie).
+nazwa: feedback-nieskonczone-alt
+hipoteza: "Ogon (> 900 s) znika przy capie 15 albo limicie Okupu 30% i mediana zwykłych żyć (krwawy, automation) spada ≤ 15% wobec stos30"
+kryterium: "udział żyć > 900 s ≤ 5%; max ≤ 1500 s; mediana(krwawy+automation) ≥ 0,85 × stos30"
+typ: ab
+warianty:
+  - {"_etykieta": "stos-ransom30", "sim_bot.economy.bloodletting": true, "sim_bot.economy.bloodletting_mult": 1.0, "sim_bot.economy.ransom": true, "bot.upgrades": {"nodes": ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"], "branches": ["none"], "path_whole": true, "reserve_s": 120, "spend_pct": 1.0}, "upgrade_nodes/hook_rc_3.value": 0.15}
+  - {"_etykieta": "stos-cap15", "sim_bot.economy.bloodletting": true, "sim_bot.economy.bloodletting_mult": 1.0, "sim_bot.economy.ransom": true, "bot.upgrades": {"nodes": ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"], "branches": ["none"], "path_whole": true, "reserve_s": 120, "spend_pct": 1.0}, "upgrade_nodes/hook_rc_3.extra.0.value": 0.0}
+  - {"_etykieta": "stos225-ransom30", "sim_bot.economy.bloodletting": true, "sim_bot.economy.bloodletting_mult": 1.0, "sim_bot.economy.ransom": true, "bot.upgrades": {"nodes": ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"], "branches": ["none"], "path_whole": true, "reserve_s": 120, "spend_pct": 1.0}, "upgrade_nodes/hook_rc_3.extra.0.value": 7.5, "upgrade_nodes/hook_rc_3.value": 0.15}
+  - {"_etykieta": "bez-drzewka", "bot.upgrades": {}}
+  - {"_etykieta": "upust-okup-bez-drzewka", "sim_bot.economy.bloodletting": true, "sim_bot.economy.bloodletting_mult": 1.0, "sim_bot.economy.ransom": true, "bot.upgrades": {}}
+postacie: [condemned]
+boty: [krwawy, automation, pol-na-pol]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, life_tail_900, sand_net_rate_180s_active, kill_bonus_s, kill_bonus_capped, lada_bloodletting_n, ransom_stages, ransom_chain_bought, upgrade_sand_spent_s, actions_rejected]
+wiersze: [life_length_s, life_tail_900, sand_net_rate_180s_active, kill_bonus_s, kill_bonus_capped, lada_bloodletting_n, ransom_stages, upgrade_sand_spent_s]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]
