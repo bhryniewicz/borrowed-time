@@ -125,10 +125,9 @@ func _ready() -> void:
 	_offer.mouse_filter = Control.MOUSE_FILTER_STOP
 	TutorialHint.tag(_offer, "counter_offer")
 	add_child(_offer)
-	var back := Button.new()
-	back.theme_type_variation = &"ButtonSecondary"
-	back.text = tr("UI_BACK_TO_CELLAR")
-	back.tooltip_text = tr("UI_ESC")
+	# 15.11: tabliczka 64 px – krótki napis `‹ BACK` (pełny w podpowiedzi), żeby nie wchodzić na kartę oferty
+	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
+	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void: close_requested.emit())
 	TutorialHint.tag(back, "counter_back")
@@ -358,7 +357,7 @@ func _build_offer() -> void:
 	price.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	price.alignment = BoxContainer.ALIGNMENT_BEGIN
 	ft.add_child(price)
-	var b := Button.new()
+	var b := PlaqueButton.make("", Vector2(0, 64))
 	b.focus_mode = Control.FOCUS_NONE
 	var ok := not act.is_empty() and bool(act.get("enabled", false))
 	b.disabled = not ok
@@ -395,6 +394,7 @@ func _shackle_pick(acts: Array) -> Control:
 		var id := str(a["params"]["shackle"])
 		var sh := ShackleBits.find(st, id)
 		var b := RoomBits.small_button(ShackleBits.shackle_name(sh), id == _break_shackle)
+		b.seal = false
 		b.tooltip_text = ShackleBits.tooltip(sh, int(st.get("break_price", 0)))
 		b.pressed.connect(func() -> void:
 			_break_shackle = id
@@ -491,6 +491,7 @@ func _machine_pick(acts: Array) -> Control:
 		if int(m.get("temper", 0)) > 0:  # Hartowanie (Z14 L3): poziom Maszyny ze snapshotu
 			label += " · " + tr("UI_TEMPER_LEVEL_FMT").format({"n": int(m["temper"])})
 		var b := RoomBits.small_button(label, mid == _frenzy_machine)
+		b.seal = false
 		b.pressed.connect(func() -> void:
 			_frenzy_machine = mid
 			_dirty = true)

@@ -2,7 +2,7 @@
 """Piwnica v4 (przegląd 13.11, Z05/Z14/Z22, D222): grafiki pola do dołu ekranu, słupa z łańcuchem i drzwi.
 
 Źródło: tło Piwnicy `cellar4-bg` (od autora 15.11, master 1169×896 w `art/v3/src/cellar4-bg-1169.png`;
-zastąpiło `cellar3-bg`) – skalowane „cover” do szerokości 1548 (×1.324, LANCZOS) i przycięte do 1080 od góry
+zastąpiło `cellar3-bg`) – skalowane „cover” do szerokości 1548 (×1.324, NEAREST – piksele ostre, decyzja autora 15.11) i przycięte do 1080 od góry
 (odpada ~107 px dolnego gzymsu), wynik w `art/v3/src/cellar4-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
 
 Wynik (assets/sprites/v3/cellar/):
@@ -178,7 +178,7 @@ def fit_master() -> None:
     """Master dowolnego rozmiaru → BG_SIZE: skala „cover” po szerokości/wysokości, przycięcie od góry (ściana zostaje)."""
     m = Image.open(SRC_MASTER).convert("RGB")
     k = max(BG_SIZE[0] / m.width, BG_SIZE[1] / m.height)
-    big = m.resize((round(m.width * k), round(m.height * k)), Image.LANCZOS)
+    big = m.resize((round(m.width * k), round(m.height * k)), Image.NEAREST)  # 15.11: piksele ostre (decyzja autora)
     x0 = (big.width - BG_SIZE[0]) // 2
     big.crop((x0, 0, x0 + BG_SIZE[0], BG_SIZE[1])).save(SRC_BG, optimize=True)
     print("cellar4-bg", BG_SIZE, "k", round(k, 4))

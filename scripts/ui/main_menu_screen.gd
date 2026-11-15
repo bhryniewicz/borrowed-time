@@ -11,7 +11,7 @@
 # w środku łuku puste miejsce na logo (`LogoSlot`, Z23). Tło: MenuBackdrop (rozmyta Piwnica, fad `blood`,
 # opadające klepsydry w 3 warstwach, poświata Dusz). Usunięte (D211): PEGI, numer buildu (jest na dole Ustawień),
 # CREDITS (zakładka Ustawień + napisy końcowe), podtytuł, ilustracja z demonem.
-# „Ogranicz ruch”: tytuł nie oddycha, tło stoi, tabliczki bez kropli i przesunięć.
+# „Ogranicz ruch”: tytuł nie oddycha, tło stoi, tabliczki bez przesunięć.
 class_name MainMenuScreen
 extends Control
 
@@ -28,12 +28,14 @@ const TITLE_OUTLINE := 4
 const LOGO_SLOT := Vector2(176, 176)
 const BREATH_S := 4.0
 const BREATH_AMP := 0.05
-## Kolumna tabliczek (środek ekranu).
+## Kolumna tabliczek (środek ekranu, wzór _incoming/screeny/menu-z-zapisem.png): tabliczka 560×75 (+ cień 6 w
+## kontrolce), CONTINUE duża 580×124, odstęp 14 px między tabliczkami (cień wchodzi w odstęp), kolumna wyśrodkowana
+## w pionie na BTN_MID.
 const BTN_W := 560
-const BTN_H := 80
-const BTN_CONT_H := 112
-const BTN_GAP := 18
-const BTN_TOP := 440
+const BTN_H := 75
+const BTN_GAP := 14
+const BTN_TOP := 300
+const BTN_MID := 561
 
 ## E7: wybór Kręgu – kafel medalionu (px ekranu), medalion, liczba widocznych Kręgów (D177).
 const CIRCLE_TILE := Vector2(240, 300)
@@ -58,12 +60,12 @@ func _ready() -> void:
 	bd.name = "Backdrop"
 	add_child(bd)
 	_build_title()
-	_buttons = UiBits.vbox(BTN_GAP)
+	_buttons = UiBits.vbox(BTN_GAP - PlaqueButton.SHADOW)
 	_buttons.name = "Buttons"
 	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_buttons.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_buttons.position = Vector2(960 - BTN_W / 2.0, BTN_TOP)
-	_buttons.size = Vector2(BTN_W, 1080 - BTN_TOP - 48)
+	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	_buttons.position = Vector2(960 - BTN_W / 2.0 - 40, BTN_TOP)
+	_buttons.size = Vector2(BTN_W + 80, (BTN_MID - BTN_TOP) * 2)
 	add_child(_buttons)
 	_rebuild()
 	for s: Signal in [EventBus.run_cleared, EventBus.circle_selected, EventBus.tutorial_reset, EventBus.run_saved]:
@@ -163,15 +165,15 @@ func _rebuild() -> void:
 	var cont_a := MenuBits.find(&"continue_run")
 	var has_run := not cont_a.is_empty() and bool(cont_a.get("enabled", false))
 	if has_run:
-		var cont := PlaqueButton.make(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_CONT_H), true,
-			save_line(cont_a.get("preview", {})), &"LabelPlaque")
+		var cont := PlaqueButton.make(tr("UI_MENU_CONTINUE"), Vector2(BTN_W, BTN_H), true,
+			save_line(cont_a.get("preview", {})))
 		cont.name = "Continue"
 		cont.pressed.connect(func() -> void:
 			var a := MenuBits.find(&"continue_run")
 			if not a.is_empty() and bool(a.get("enabled", false)):
 				GameAPI.decide({"id": "continue_run", "params": a.get("params", {})}))
 		_buttons.add_child(cont)
-	var begin := PlaqueButton.make(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run, "", &"LabelPlaque")
+	var begin := PlaqueButton.make(tr("UI_MENU_NEW_LIFE"), Vector2(BTN_W, BTN_H), not has_run)
 	begin.name = "NewLife"
 	var nl := MenuBits.find(&"next_life")
 	begin.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
@@ -181,7 +183,7 @@ func _rebuild() -> void:
 	# runda 2 (decyzja autora 14.11, zmienia Z16/D211): wraca wejście na Drzewo Blizn – `open_scar_tree`; przy
 	# zapisanym życiu Drzewo działa w podglądzie (`LIFE IN PROGRESS` w tooltipie), `< MENU` wraca tutaj.
 	var tree_a := MenuBits.find(&"open_scar_tree")
-	var tree_b := PlaqueButton.make(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	var tree_b := PlaqueButton.make(tr("UI_MENU_SCAR_TREE"), Vector2(BTN_W, BTN_H), false)
 	tree_b.name = "ScarTree"
 	tree_b.visible = not tree_a.is_empty()
 	tree_b.disabled = tree_a.is_empty() or not bool(tree_a.get("enabled", false))
@@ -191,17 +193,19 @@ func _rebuild() -> void:
 		if not a.is_empty() and bool(a.get("enabled", false)):
 			GameAPI.decide({"id": "open_scar_tree", "params": a.get("params", {})}))
 	_buttons.add_child(tree_b)
-	var st := PlaqueButton.make(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	var st := PlaqueButton.make(tr("UI_MENU_SETTINGS"), Vector2(BTN_W, BTN_H), false)
 	st.name = "Settings"
 	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
 	_buttons.add_child(st)
-	var q := PlaqueButton.make(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false, "", &"LabelPlaque")
+	var q := PlaqueButton.make(tr("UI_MENU_QUIT"), Vector2(BTN_W, BTN_H), false)
 	q.name = "Quit"
 	q.pressed.connect(func() -> void:
 		var a := MenuBits.find(&"quit")
 		if not a.is_empty() and bool(a.get("enabled", false)):
 			GameAPI.decide({"id": "quit", "params": a.get("params", {})}))
 	_buttons.add_child(q)
+	for c: Node in _buttons.get_children():
+		(c as Control).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	(_buttons.get_child(0) as Control).grab_focus.call_deferred()
 
 
@@ -259,9 +263,9 @@ func _show_confirm() -> void:
 	col.add_child(MenuBits.body(tr("UI_MENU_ABANDON_BODY").format({"life": _run_line()})))
 	var row := UiBits.hbox(24)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var keep := PlaqueButton.make(tr("UI_MENU_ABANDON_KEEP"), Vector2(280, 72), true)
+	var keep := PlaqueButton.make(tr("UI_MENU_ABANDON_KEEP"), Vector2(280, 64), true)
 	keep.pressed.connect(_close_confirm)
-	var go := PlaqueButton.make(tr("UI_MENU_ABANDON_GO"), Vector2(280, 72))
+	var go := PlaqueButton.make(tr("UI_MENU_ABANDON_GO"), Vector2(280, 64))
 	go.pressed.connect(func() -> void:
 		_close_confirm()
 		_begin())
@@ -350,9 +354,9 @@ func _fill_circles() -> void:
 	_circles_col.add_child(spacer)
 	var btns := UiBits.hbox(24)
 	btns.alignment = BoxContainer.ALIGNMENT_CENTER
-	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(260, 72))
+	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(260, 64))
 	back.pressed.connect(_close_circles)
-	var go := PlaqueButton.make(tr("UI_MENU_CIRCLE_START"), Vector2(360, 72), true)
+	var go := PlaqueButton.make(tr("UI_MENU_CIRCLE_START"), Vector2(360, 64), true)
 	var nl := MenuBits.find(&"next_life")
 	go.disabled = nl.is_empty() or not bool(nl.get("enabled", false))
 	go.tooltip_text = MenuBits.why_text(nl)
@@ -375,7 +379,6 @@ func _circle_arrow(text: String, step: int, enabled: bool, shown: bool) -> Butto
 	b.focus_mode = Control.FOCUS_ALL if shown else Control.FOCUS_NONE
 	b.mouse_filter = Control.MOUSE_FILTER_STOP if shown else Control.MOUSE_FILTER_IGNORE
 	b.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
 		_circles_first += step
 		_fill_circles())
 	return b

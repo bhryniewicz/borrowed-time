@@ -107,10 +107,8 @@ func show_hand(h: Dictionary) -> void:
 			fc.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		fc.pressed.connect(_play.bind(i))
 		fc.mouse_entered.connect(_set_hover.bind(i))
-		var b := Button.new()
-		b.text = tr("UI_J4_HAND_PLAY")
-		b.theme_type_variation = &"ButtonSecondary"
-		b.custom_minimum_size = BTN
+		var b := PlaqueButton.make(tr("UI_J4_HAND_PLAY"), BTN)
+		b.focus_mode = Control.FOCUS_NONE
 		b.size = BTN
 		b.position = Vector2(roundf(cx - BTN.x * 0.5), BTN_Y)
 		b.disabled = why != ""
@@ -131,7 +129,7 @@ func _set_hover(i: int) -> void:
 	_hover = i
 	for k in _buttons.size():
 		var on := k == i
-		_buttons[k].theme_type_variation = &"ButtonPrimary" if on else &"ButtonSecondary"
+		(_buttons[k] as PlaqueButton).primary = on
 		_outlines[k].visible = on and not _buttons[k].disabled
 
 

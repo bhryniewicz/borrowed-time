@@ -66,7 +66,6 @@ func _build() -> void:
 	_continue.disabled = not _chosen
 	_continue.tooltip_text = "" if _chosen else tr("UI_WARN_PICK_FIRST")
 	_continue.pressed.connect(func() -> void:
-		AudioHub.play("ui_click")
 		Settings.set_value(&"content_warning_seen", true))
 	foot.add_child(_continue)
 	col.add_child(foot)

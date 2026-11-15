@@ -597,34 +597,20 @@ func _goal_tile(g: Dictionary) -> Control:
 	return t
 
 
-## Przycisk 530×84 przy dole panelu: `BEGIN LIFE <rzymska>` (tło `blood`, blik `alarm` 4 u góry, cień `scab` 4
-## u dołu, ramka 4 `ink`, cień 6 `ink`) albo `LOCKED` (tło `panel`, tekst `flesh-dark`, wyłączony).
+## Przycisk przy dole panelu: tabliczka 75 px (PlaqueButton, 15.11) `BEGIN LIFE <rzymska>` – wyróżniona (lampka
+## świeci) – albo `LOCKED` (nieaktywna, napis `flesh-dark`); szerokość panelu (SIDE_W), wysokość pola BTN_H.
 func _build_button(c: Dictionary, unlocked: bool) -> void:
 	UiBits.clear(_btn_box)
 	var a := CharBits.action(&"begin_life", "character", str(c.get("id", "")))
 	var on := unlocked and bool(a.get("enabled", false))
-	var sz := Vector2(SIDE_W, BTN_H)
-	_btn_box.add_child(_rect(Rect2(Vector2(6, 6), sz), Pal.INK))
-	_btn_box.add_child(_rect(Rect2(Vector2.ZERO, sz), Pal.INK))
-	_btn_box.add_child(_rect(Rect2(4, 4, sz.x - 8, sz.y - 8), Pal.BLOOD if on else Pal.PANEL))
-	_btn_box.add_child(_rect(Rect2(4, 4, sz.x - 8, 4), Pal.ALARM if on else Pal.ASH_LIGHT))
-	_btn_box.add_child(_rect(Rect2(4, sz.y - 8, sz.x - 8, 4), Pal.SCAB if on else Pal.VOID_2))
 	var meta: Dictionary = _snap.get("meta", {})
 	var text := tr("UI_BEGIN_LIFE_FMT").format({"n": CharBits.to_roman(int(meta.get("lives_played", 0)) + 1)}) \
 		if unlocked else tr("UI_LOCKED")
-	var l := UiBits.label(text, &"LabelPlaque", Pal.BONE if on else Pal.FLESH_DARK)
-	l.uppercase = true
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.position = Vector2.ZERO
-	l.size = sz
-	_btn_box.add_child(l)
-	var b := Button.new()
-	b.flat = true
+	var b := PlaqueButton.make(text, Vector2(SIDE_W, BTN_H), on)
+	b.name = "BeginLife"
 	b.focus_mode = Control.FOCUS_NONE
-	for st: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
-		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	b.position = Vector2.ZERO
-	b.size = sz
+	b.size = b.custom_minimum_size
 	b.disabled = not on
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 	if not on and a.has("why_disabled"):

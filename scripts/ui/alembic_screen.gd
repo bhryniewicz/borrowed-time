@@ -298,9 +298,7 @@ func _build_threshold(acts: Array) -> void:
 	col.add_child(cards)
 	var btns := UiBits.hbox(16)
 	btns.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var p := Button.new()
-	p.theme_type_variation = &"Button"
-	p.text = tr("UI_BR_POUR")
+	var p := PlaqueButton.make(tr("UI_BR_POUR"), Vector2(0, 64), true)
 	p.focus_mode = Control.FOCUS_NONE
 	p.disabled = not bool(pour.get("enabled", false))
 	if _sel >= 0 and p.disabled:
@@ -310,9 +308,7 @@ func _build_threshold(acts: Array) -> void:
 		_sel = -1
 		_thr_key = "")
 	btns.add_child(p)
-	var lv := Button.new()
-	lv.theme_type_variation = &"ButtonSecondary"
-	lv.text = tr("UI_BR_LEAVE")
+	var lv := PlaqueButton.make(tr("UI_BR_LEAVE"), Vector2(0, 64))
 	lv.focus_mode = Control.FOCUS_NONE
 	lv.disabled = _sel < 0
 	lv.pressed.connect(func() -> void:

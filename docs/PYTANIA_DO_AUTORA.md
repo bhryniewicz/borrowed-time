@@ -41,6 +41,7 @@
 | Q54 | **Krąg III – nowa reguła** zamiast „Stół bez pauzy” (D237; `CIRCLE_3_RULE`, pole `drafting_no_pause` w `data/circles.json` bez efektu). | A) nowa reguła (np. krótszy interwał fali na Kręgu III) B) Krąg III bez własnej reguły | bez efektu do decyzji (rek.: A – do wyboru autora) | przed M13 |
 | Q55 | **Tło ekranu Kopert w paski pauzy** (D179) – po D237 sesja Koperty nie pauzuje. | A) jednolite `void-2` (rek.) B) paski zostają | A (rek.) | Grafik, po akceptacji |
 | Q56 | **Sesja Koperty: `available_actions()` zwraca tylko akcje sesji**, a piasek leci – gracz nie położy ofiar w trakcie. | A) zostaje (koszt czasu = decyzja; rek.) B) dopuścić akcje Piwnicy | A (rek.: wrócić po teście) | po teście autora |
+| Q-320 | **Kolory nowych przycisków:** PNG w `assets/ui/buttons/` mają 4 kolory spoza 17 tokenów (`#3a1416`, `#0d0c0f`, `#141317`, `#2a1517`), a harness nie sprawdza `assets/ui/`. Dopuścić czy przemapować pliki na tokeny? | A) dopuścić jako grafikę z paczki autora (`filter: "nearest"` = wyjątek jak ilustracje) i rozszerzyć harness o jawną listę wyjątków B) przemapować PNG na 17 tokenów | A (rek.: A) | przy akceptacji gałęzi `z-przyciski-15-11` |
 
 ## Robocze liczby, które stroi Analityk (nie wymagają decyzji autora)
 

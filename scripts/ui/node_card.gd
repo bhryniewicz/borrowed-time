@@ -174,13 +174,11 @@ func _price_row(n: Dictionary, st: String, sand_s: float) -> Control:
 	return col
 
 
-func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonLg"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 88)
-	var price := float(n.get("price", n.get("cost_sand_s", 0)))
+func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> PlaqueButton:
 	var ok := bool(act.get("enabled", false))
+	var b := PlaqueButton.make("", Vector2(0, 75), ok)
+	b.focus_mode = Control.FOCUS_NONE
+	var price := float(n.get("price", n.get("cost_sand_s", 0)))
 	match st:
 		"installed":
 			b.text = tr("UI_UT_BTN_INSTALLED")
@@ -199,12 +197,8 @@ func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Butto
 	return b
 
 
-## Długi napis przycisku (PL `ZAMONTOWANA · KRĘCI SIĘ`) nie może poszerzyć karty ani się obciąć: gdy w Silkscreen 32
-## nie mieści się w szerokości karty, przycisk dostaje rozmiar stylu `hd-title` (24).
-func _fit_text(b: Button) -> void:
-	var font := b.get_theme_font(&"font", &"ButtonLg")
-	var fs := b.get_theme_font_size(&"font_size", &"ButtonLg")
-	var sb := b.get_theme_stylebox(&"normal", &"ButtonLg")
-	var room := float(W) - (sb.get_minimum_size().x if sb != null else 0.0)
-	if font != null and font.get_string_size(b.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
-		b.add_theme_font_size_override(&"font_size", 24)
+## Długi napis przycisku (PL `ZAMONTOWANA · KRĘCI SIĘ`) nie może poszerzyć karty: gdy tabliczka 75 px (Silkscreen 32)
+## nie mieści się w szerokości karty, przycisk dostaje tabliczkę 64 px (`hd-title` 24).
+func _fit_text(b: PlaqueButton) -> void:
+	if b.needed_width() > float(W):
+		b.custom_minimum_size = Vector2(0, 64)

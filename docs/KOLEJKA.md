@@ -16,6 +16,16 @@ Wartości robocze z `DECYZJE.md` §4 / `PYTANIA_DO_AUTORA.md` oznaczamy `# ROBOC
 
 ## Otwarte
 
+### Q-320 · od: kustosz (D261, przyciski 15.11) → do: reżyser/autor/mechanik · 2026-11-15
+Potrzeba: decyzja, czy 4 kolory spoza 17 tokenów w nowych PNG przycisków (`#3a1416`, `#0d0c0f`, `#141317`, `#2a1517`) dopuścić, czy przemapować. Harness nie sprawdza `assets/ui/`.
+Rekomendacja: dopuścić jako grafikę z paczki autora (`filter: "nearest"` = wyjątek jak ilustracje) i rozszerzyć `tools/harness` o jawną listę wyjątków (Reżyser, za zgodą autora). Pytanie do autora: `PYTANIA_DO_AUTORA.md` Q-320.
+Blokuje: nie
+
+### Q-321 · od: kustosz (D261) → do: grafik · 2026-11-15
+Potrzeba: przejrzeć zrzutami ciasne okna, gdzie przyciski urosły do 64 px: karty Ocalonych, okno Maszyny, Próg, Klucz.
+Poza zakresem do decyzji autora (nie zamienione na `PlaqueButton`): `OfferButton`, `FinePrintButton`, `LastChanceButton`, lista rozwijana w Ustawieniach, kafle opcji Klucza i klas.
+Blokuje: nie
+
 ### Q-005 · od: kustosz (z archiwum Q-011, Q-069) → do: grafik · 2026-10-31
 Potrzeba: logo gry w PNG (tokeny z palety), ikona aplikacji, ilustracje do menu i intro.
 Po co: menu (M12), plansze końcowe materiałów promo, strona Steam (M14). Sprawdzić w `docs/grafika/04_assety.md`, co już jest.

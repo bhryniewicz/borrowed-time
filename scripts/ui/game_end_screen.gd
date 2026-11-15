@@ -333,12 +333,9 @@ func _stage_tile(stage: int, pct: Variant, count: int, last: bool) -> Control:
 	return box
 
 
-func _button(text: String, variation: StringName, sz: Vector2) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = variation
+func _button(text: String, variation: StringName, sz: Vector2) -> PlaqueButton:
+	var b := PlaqueButton.make(text, sz, variation == &"ButtonPrimary")
 	b.focus_mode = Control.FOCUS_NONE
-	b.text = text
-	b.custom_minimum_size = sz
 	return b
 
 

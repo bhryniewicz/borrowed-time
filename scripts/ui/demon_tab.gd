@@ -44,7 +44,7 @@ func refresh() -> void:
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	add_child(note)
 	var at_counter := Run.screen() == &"counter"
-	var b := RoomBits.small_button(tr("UI_BACK_TO_CELLAR") if at_counter else tr("UI_GO_TO_COUNTER"), true)
+	var b := RoomBits.panel_button(tr("UI_BACK_TO_CELLAR") if at_counter else tr("UI_GO_TO_COUNTER"), true)
 	var can := at_counter
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"open_counter":

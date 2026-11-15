@@ -88,10 +88,7 @@ func _drafting_row() -> Control:
 			ready += 1
 			if int(n.get("tier", 1)) > 1:
 				met += 1
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonSecondary"
-	b.focus_mode = Control.FOCUS_NONE
-	b.text = tr("ACTION_OPEN_DRAFTING")
+	var b := RoomBits.panel_button(tr("ACTION_OPEN_DRAFTING"))
 	b.pressed.connect(func() -> void: GameAPI.decide({"id": "open_drafting"}))
 	col.add_child(b)
 	col.add_child(UiBits.label(tr("UI_DRAFT_TAB_FMT").format({"ready": ready, "met": met}), &"LabelMuted"))

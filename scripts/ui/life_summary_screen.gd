@@ -379,41 +379,30 @@ func _foot(page: Control) -> void:
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(p)
-	_tree_btn = Button.new()
-	_tree_btn.theme_type_variation = &"ButtonSecondary"
-	_tree_btn.focus_mode = Control.FOCUS_NONE
-	_tree_btn.custom_minimum_size = Vector2(0, 76)
-	_tree_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var tb := UiBits.hbox(16)
-	var tl := UiBits.label(tr("UI_SCAR_TREE"), &"LabelPlaque", Pal.BONE)
+	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tl := UiBits.label(tr("UI_SCAR_TREE"), &"LabelPlaque", Pal.BONE_SHADE)
 	tl.uppercase = true
 	tb.add_child(tl)
 	_spend = UiBits.label("", &"LabelLabel", Pal.BONE_SHADE)
 	_spend.uppercase = true
 	tb.add_child(_spend)
-	_tree_btn.add_child(tb)
+	_tree_btn = PlaqueButton.with_content(tb, 75)
+	_tree_btn.focus_mode = Control.FOCUS_NONE
+	_tree_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tree_btn.pressed.connect(func() -> void: GameAPI.decide({"id": "open_scar_tree"}))
 	TutorialHint.tag(_tree_btn, "scar_tree_button")
 	row.add_child(_tree_btn)
 	# M12 (Q-222 p. 9): MAIN MENU = akcja `main_menu` (wzorzec v3 go nie ma – zostaje jako mniejszy przycisk).
 	var mm := MenuBits.action_button(&"main_menu", "ACTION_MAIN_MENU", &"ButtonSecondary", {}, 0)
 	mm.focus_mode = Control.FOCUS_NONE
-	mm.custom_minimum_size = Vector2(0, 76)
+	mm.custom_minimum_size = Vector2(0, 75)
 	mm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	mm.visible = mm.visible and ResourceLoader.exists("res://scenes/screens/menu/main_menu.tscn")
 	row.add_child(mm)
-	var go := Button.new()
-	go.theme_type_variation = &"ButtonPrimary"
+	var go := PlaqueButton.make(tr("UI_BEGIN_LIFE_FMT").format({"n": Meta.lives_played + 1}), Vector2(362, 75), true)
 	go.focus_mode = Control.FOCUS_NONE
-	go.custom_minimum_size = Vector2(362, 76)
 	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	go.text = tr("UI_BEGIN_LIFE_FMT").format({"n": Meta.lives_played + 1})
-	go.add_theme_font_size_override(&"font_size", 32)
-	go.icon = UiAssets.texture(&"ui_hourglass_small")
-	go.expand_icon = true
-	go.add_theme_constant_override(&"icon_max_width", 30)
-	go.add_theme_constant_override(&"h_separation", 16)
-	go.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	go.pressed.connect(func() -> void: GameAPI.decide({"id": "next_life"}))  # M11 (Q-202): Pakt / wybór postaci
 	row.add_child(go)
 

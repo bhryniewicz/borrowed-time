@@ -61,7 +61,7 @@ func refresh() -> void:
 	for h: Dictionary in list:
 		add_child(_row(h, acts))
 	var hire := SurvivorBits.find(acts, ["open_counter"])
-	var b := RoomBits.small_button(tr("UI_HIRE_AT_COUNTER"), true)
+	var b := RoomBits.panel_button(tr("UI_HIRE_AT_COUNTER"), true)
 	b.disabled = not bool(hire.get("enabled", false))
 	b.pressed.connect(func() -> void: SurvivorBits.decide(hire))
 	add_child(b)
@@ -113,7 +113,7 @@ func _row(h: Dictionary, acts: Array) -> Control:
 
 
 func _btn(text: String, a: Dictionary, primary := false) -> Button:
-	var b := RoomBits.small_button(text, primary)
+	var b := RoomBits.panel_button(text, primary)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	b.disabled = not bool(a.get("enabled", false))
 	if b.disabled:

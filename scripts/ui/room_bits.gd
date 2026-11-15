@@ -94,15 +94,20 @@ static func waiting() -> int:
 	return n
 
 
-## Przycisk 16 px (pasek przejść, wybór Maszyny): Silkscreen 16 na ButtonSecondary / primary.
-static func small_button(text: String, primary := false) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"Button" if primary else &"ButtonSecondary"
-	b.text = text
+## Przycisk w panelach pomieszczeń (pasek przejść, wybór Maszyny) = PlaqueButton 64 px (15.11: nowa tabliczka
+## wszędzie); `primary` – wyróżniona (lampka świeci).
+static func small_button(text: String, primary := false) -> PlaqueButton:
+	var b := PlaqueButton.make(text, Vector2(0, 64), primary)
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override(&"font_size", 16)
-	b.add_theme_font_override(&"font", ThemeDB.get_project_theme().get_font(&"font", &"LabelLabel"))
-	b.custom_minimum_size = Vector2(0, 48)
+	return b
+
+
+## Przycisk w prawym panelu 372 px (zakładki MACHINES / HELPERS / CRYSTALS / DEMON): tabliczka 64 px bez lampki,
+## napis Silkscreen 16 – wyjątek szerokości (napis 24 z marginesami lampki nie mieści się w panelu).
+static func panel_button(text: String, primary := false) -> PlaqueButton:
+	var b := small_button(text, primary)
+	b.seal = false
+	b.text_style = &"LabelLabel"
 	return b
 
 

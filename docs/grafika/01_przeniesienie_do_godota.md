@@ -60,6 +60,7 @@ Skrypt `tools/sync_palette.py` czyta [`tokens.json`](tokens.json) (`color.tokens
 | `PanelContainer` wariant `Permanent` | `Panel frame=permanent` | jw., wewnętrzna ramka `scab` |
 | wariant `Danger` / `Ash` / `Flesh` | `Panel frame=danger/ash/flesh` | ramka `blood` / `ash-light` / `flesh` (Ash = Wyrok w starych panelach; w HD rodzinę pokazuje pasek tytułu `MachinePanel`) |
 | wariant `Dark` | `Panel dark` | bg `void`, border 4 px `ink` |
+| **15.11.2026** | – | **Przyciski tekstowe = `PlaqueButton`** (tekstury `assets/ui/buttons/`, 9-slice; opis `02_komponenty.md`). Wiersze `Button` poniżej zostają tylko dla przycisków nietekstowych (kafle opcji z ikoną: Klucz, wybór klasy, ikony Progu); warianty `ButtonPrimary`, `ButtonLg`, `ButtonMenu`, `ButtonWarn` usunięte z Theme |
 | `Button` normal | `Button primary` | bg `blood`, border 4 px `ink`, blik: NinePatch `9p_button_primary.png` (4 px `alarm` góra, 4 px `scab` dół), shadow 6 px `ink` (offset 6,6); font Silkscreen 24, kolor `bone`; `content_margin` 16/12; min. wysokość 64 |
 | `Button` hover | – | bg `alarm` |
 | `Button` pressed | – | bg `scab`, przesunięcie treści +2,+2 (bez cienia) |

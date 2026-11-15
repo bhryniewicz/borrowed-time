@@ -67,7 +67,7 @@ func _build() -> void:
 	fill(list)
 	var foot := UiBits.hbox(18)
 	foot.alignment = BoxContainer.ALIGNMENT_END
-	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 72), true)
+	var back := PlaqueButton.make(tr("UI_BACK"), Vector2(240, 64), true)
 	back.pressed.connect(func() -> void:
 		AudioHub.play("ui_back")
 		get_tree().call_group(&"main", &"close_screen"))

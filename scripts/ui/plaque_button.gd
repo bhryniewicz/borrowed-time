@@ -1,64 +1,78 @@
-# PlaqueButton – przycisk-tabliczka (Z15, D211; plan przeglądu §2 „Przycisk – wspólny komponent dla całej gry”).
-# Żelazna tabliczka z nitami w rogach i czerwoną woskową pieczęcią po lewej, rysowana natywnie w 1920×1080 (UI pixel
-# art: tylko Pal, bez gradientów, zaokrągleń i AA – koła schodkami co 2 px, twardy cień `ink`).
-# Stany:
-#   zwykły      – lico `panel`, blik `ash-light` u góry/z lewej, dół `void-2`, krawędź 4 `ink`, cień 6 `ink`;
-#   najechany   – tabliczka +2 px w górę (cień rośnie do 8), nity świecą (`bone` + poświata `bulb-glow`), z pieczęci
-#                 kapie kropla wosku (pętla 1,4 s);
-#   wciśnięty   – tabliczka −2 px w dół (cień 4), błysk ramki `bone` 0,12 s, dźwięk zamka (AudioHub `ui_lock`, do Z18
-#                 zastępczo `ui_click`);
-#   nieaktywny  – lico `void-2`, tekst `flesh-dark`, pieczęć `scab`, nity `panel`; bez ruchu i dźwięku;
-#   wybrany     – (toggle_mode, np. zakładka) tabliczka wciśnięta na stałe, obwódka `blood`, tekst `bone`.
-# `primary` = wyróżniona (jedna na okno): obwódka wewnętrzna `blood` 3 px, tekst `bone` (zwykła – `bone-shade`).
-# „Ogranicz ruch” (Settings.reduce_motion): bez kropli i bez przesunięć ±2 px (nity i błysk zostają – to nie ruch).
-# `sub` – druga linia małą czcionką (hd-label 16, np. stan zapisu przy CONTINUE). Napis i druga linia są wyśrodkowane
-# w całej tabliczce; pieczęć jest ozdobą na lewej krawędzi (długi napis poszerza tabliczkę symetrycznie).
-# Napis to zwykły `Button.text` (testy i czytniki go widzą), rysowany jednak przez _draw (font Theme `LabelPlaque`/
-# `LabelTitle`) – kolory fontu Buttona są przezroczyste. Kliknięcie przez sygnał `pressed` jak w Button.
+# PlaqueButton – przycisk-tabliczka, jeden komponent dla wszystkich przycisków tekstowych gry (Z15, D211; nowa
+# grafika 15.11.2026 – `_incoming/INSTRUKCJA_DLA_LLM.md` cz. 2, opis: docs/grafika/02_komponenty.md „PlaqueButton”).
+# Żelazna tabliczka z rdzą i czerwoną lampką to bitmapa (`data/assets.json`, id `ui_btn*`, filtr Nearest) rysowana
+# jako `StyleBoxTexture` 9-slice (marginesy z pola `nine_slice` manifestu) – lampka i nity zostają w rogach,
+# rozciąga się tylko środek. Wysokość tabliczki zawsze jak tekstury: 75 px (menu główne; żądana wysokość ≥ 72) albo
+# 64 px (okna, zakładki, pary wyboru); szerokość dowolna. `sub` (druga linia, np. CONTINUE) = tabliczka duża 580×124
+# bez 9-slice.
+# Tekstura: `seal` (lampka, domyślnie) → `ui_btn` / `ui_btn_64`; bez lampki albo tabliczka < 200 px → `ui_btn_nolamp*`.
+# Stany: zwykły – bez przyrostka, napis `bone-shade`; najechany / fokus – `_hover`, napis `bone`, tabliczka +2 px
+# w górę; wciśnięty – `_hover`, 2 px w dół (min. 0,12 s) + dźwięk zamka; `primary` i wybrana zakładka (`toggle_mode`
+# + wciśnięty) – na stałe `_hover`, napis `bone`, bez ruchu; nieaktywny – `_disabled`, napis `flesh-dark`, bez ruchu
+# i dźwięku. „Ogranicz ruch” – bez przesunięć. Cień tabliczki 6 px `ink` (twardy prostokąt, nie w grafice).
+# Napis: Silkscreen wielkimi literami, odstęp liter 2 px, cień 2 px `ink`; 32 przy 75 px, 24 przy 64 px; wyśrodkowany
+# w całej tabliczce (lampka to ozdoba przy lewej krawędzi – długi napis poszerza tabliczkę symetrycznie).
+# Napis to zwykły `Button.text` (testy i czytniki go widzą), rysowany przez _draw – kolory fontu Buttona przezroczyste.
 class_name PlaqueButton
 extends Button
 
 const SHADOW := 6
-const EDGE := 4
-const BEVEL := 4
 const LIFT := 2
-const RIVET := 10
-const RIVET_IN := 12
-const SEAL_R := 22
-const SEAL_X := 40
-const FLASH_S := 0.12
-const DRIP_PERIOD := 1.4
-const DRIP_GROW := 0.5
-const DRIP_FALL := 0.45
-const DRIP_DIST := 34.0
-const SUB_GAP := 6
-const SEAL_GAP := 8  # odstęp napisu od pieczęci (po obu stronach – symetrycznie)
-const TEXT_PAD := 16  # margines napisu bez pieczęci
+const PRESS_S := 0.12
+const TALL_MIN := 72  # żądana wysokość ≥ 72 → tabliczka 75 px (menu główne), mniej → 64 px (okna)
+const NARROW := 200  # węższa tabliczka – bez lampki
+const TEXT_GAP := 8  # napis od marginesu tekstury (po obu stronach – symetrycznie)
+const SUB_GAP := 12
+const LETTER_SPACING := 2
+const TEXT_SHADOW := 2
+const ID_LAMP := &"ui_btn"
+const ID_LAMP_64 := &"ui_btn_64"
+const ID_NOLAMP := &"ui_btn_nolamp"
+const ID_NOLAMP_64 := &"ui_btn_nolamp_64"
+const ID_LARGE := &"ui_btn_large"
 
-## Wyróżniona tabliczka (jedna na okno): obwódka `blood`, tekst `bone`.
-@export var primary := false
-## Druga linia (mała czcionka) – pusta = brak.
+## Wyróżniona tabliczka (jedna na okno): na stałe tekstura `_hover`, napis `bone`.
+@export var primary := false:
+	set(v):
+		primary = v
+		queue_redraw()
+## Druga linia (Silkscreen 16) – ustawiona = tabliczka duża 580×124; pusta = brak.
 @export var sub := "":
 	set(v):
 		sub = v
 		if is_node_ready():
-			_fit_width()
+			_fit()
 		queue_redraw()
-## Styl napisu: `LabelPlaque` (32, menu główne) albo `LabelTitle` (24, okna i Ustawienia).
-@export var text_style: StringName = &"LabelTitle"
-## Pieczęć po lewej (małe tabliczki, np. zakładki – bez pieczęci).
-@export var seal := true
+## Styl napisu (`LabelPlaque` 32 / `LabelTitle` 24); pusty = wg wysokości tabliczki (75 → 32, 64 → 24).
+@export var text_style: StringName = &""
+## Lampka po lewej (`false` – zakładki, pary wyboru).
+@export var seal := true:
+	set(v):
+		seal = v
+		if is_node_ready():
+			_fit()
+		queue_redraw()
+## Napis `alarm` – tylko akcja grożąca utratą (np. sprzedaż = śmierć w Lombardzie).
+@export var warn := false:
+	set(v):
+		warn = v
+		queue_redraw()
 ## Podgląd stanu bez myszy (sceny zrzutów, system designu): `hover` / `pressed`; puste = stan z wejścia.
 @export var preview_state: StringName = &""
 
-var _flash := 0.0
-var _drip_t := 0.0
+static var _boxes: Dictionary = {}
+static var _fonts: Dictionary = {}
+
+var _press := 0.0
 var _hover := false
+var _content_w := 0.0
+var _fitted_text := ""
 
 
 func _init() -> void:
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var empty := StyleBoxEmpty.new()
 	for st: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
 		add_theme_stylebox_override(st, empty)
@@ -69,10 +83,10 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_fit_width()
+	set_process(false)
+	_fit()
 	mouse_entered.connect(func() -> void:
 		_hover = true
-		_drip_t = 0.0
 		if not disabled:
 			AudioHub.play("ui_hover")
 		queue_redraw())
@@ -82,7 +96,8 @@ func _ready() -> void:
 	button_down.connect(func() -> void:
 		if disabled:
 			return
-		_flash = FLASH_S
+		_press = PRESS_S
+		set_process(true)
 		if not AudioHub.play("ui_lock"):  # Z18: dźwięk zamka; do tego czasu klik UI
 			AudioHub.play("ui_click")
 		queue_redraw())
@@ -93,9 +108,9 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: queue_redraw())
 
 
-## Tabliczka w kodzie: napis, druga linia, wyróżnienie, rozmiar (px ekranu 1920×1080).
+## Tabliczka w kodzie: napis, rozmiar (px ekranu; wysokość ≥ 72 → 75, mniej → 64), wyróżnienie, druga linia.
 static func make(caption: String, size_px: Vector2, is_primary := false, sub_line := "",
-		style: StringName = &"LabelTitle") -> PlaqueButton:
+		style: StringName = &"") -> PlaqueButton:
 	var b := PlaqueButton.new()
 	b.text = caption
 	b.sub = sub_line
@@ -105,36 +120,107 @@ static func make(caption: String, size_px: Vector2, is_primary := false, sub_lin
 	return b
 
 
-## Najmniejsza szerokość tabliczki, przy której wyśrodkowany napis (i druga linia) nie nachodzi na pieczęć:
-## szerokość tekstu + po obu stronach margines pieczęci (symetrycznie) + cień.
+## Tabliczka bez lampki (zakładka, para wyboru, mały przycisk w panelu).
+static func make_plain(caption: String, size_px: Vector2 = Vector2.ZERO, is_primary := false) -> PlaqueButton:
+	var b := make(caption, size_px, is_primary)
+	b.seal = false
+	return b
+
+
+## Tabliczka z własną treścią zamiast napisu (np. napis + cena z ikoną Dusz): `content` wyśrodkowany na licu,
+## szerokość = treść + marginesy jak dla napisu. Treść nie unosi się z tabliczką (bez ruchu – tylko tekstura stanu).
+static func with_content(content: Control, height := 64, is_primary := false, lamp := true) -> PlaqueButton:
+	var b := make("", Vector2(0, height), is_primary)
+	b.seal = lamp
+	var cc := CenterContainer.new()
+	cc.name = "Content"
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cc.offset_right = -SHADOW
+	cc.offset_bottom = -SHADOW
+	cc.add_child(content)
+	b.add_child(cc)
+	var fit := func() -> void:
+		b._content_w = content.get_combined_minimum_size().x
+		b._fit()
+	content.minimum_size_changed.connect(fit)
+	fit.call()
+	return b
+
+
+## Wysokość tabliczki (bez cienia): 124 (z `sub`), 75 albo 64.
+func plaque_height() -> int:
+	return _tex_size(_base_id()).y
+
+
+## Najmniejsza szerokość kontrolki, przy której wyśrodkowany napis nie wjeżdża na lampkę: szerokość napisu +
+## 2 × (lewy margines tekstury + 8) + cień. Tabliczka duża – stała 580 + cień.
 func needed_width() -> float:
-	var f := _font(text_style)
-	var tw := f.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
-		get_theme_font_size(&"font_size", text_style)).x
+	var id := _base_id()
+	if id == ID_LARGE:
+		return float(_tex_size(id).x + SHADOW)
+	return _need_for(id)
+
+
+func _need_for(id: StringName) -> float:
+	var side := float(int(_margins(id)[0]) + TEXT_GAP)
+	return ceilf(_text_width() + side * 2.0 + SHADOW)
+
+
+## Szerokość napisu (z odstępem liter) albo treści `with_content` – większa z nich.
+func _text_width() -> float:
+	var tw := 0.0
+	if text != "":
+		tw = _font(_style(), LETTER_SPACING).get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
+			_font_size()).x
+	return maxf(tw, _content_w)
+
+
+## Poszerza `custom_minimum_size.x` do `needed_width()` (nigdy nie zwęża); wysokość ≥ tabliczka + cień.
+func _fit() -> void:
+	_fitted_text = text
+	var id := _base_id()
+	var ms := custom_minimum_size
+	ms.x = needed_width() if id == ID_LARGE else maxf(ms.x, needed_width())
+	ms.y = maxf(ms.y, float(_tex_size(id).y + SHADOW))
+	if ms != custom_minimum_size:
+		custom_minimum_size = ms
+
+
+func _tall() -> bool:
+	return custom_minimum_size.y >= TALL_MIN
+
+
+## Rodzina tekstur bez stanu – wąska tabliczka (< 200 px) zawsze bez lampki.
+func _base_id() -> StringName:
 	if sub != "":
-		var sf := _font(&"LabelLabel")
-		tw = maxf(tw, sf.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1,
-			get_theme_font_size(&"font_size", &"LabelLabel")).x)
-	var side: float = float(SEAL_X + SEAL_R + SEAL_GAP) if seal else float(EDGE + BEVEL + TEXT_PAD)
-	return ceilf(tw + side * 2.0 + SHADOW)
+		return ID_LARGE
+	var tall := _tall()
+	var lamp_id := ID_LAMP if tall else ID_LAMP_64
+	var plain_id := ID_NOLAMP if tall else ID_NOLAMP_64
+	if not seal:
+		return plain_id
+	# lampka tylko na tabliczce ≥ 200 px (wąska – bez lampki); szerokość z lampką nigdy mniejsza niż napis +
+	# marginesy lampki (`_fit` poszerza), więc napis jej nie zasłoni
+	var w := maxf(maxf(size.x, custom_minimum_size.x), _need_for(lamp_id))
+	return lamp_id if w - SHADOW >= NARROW else plain_id
 
 
-## Poszerza `custom_minimum_size.x` do `needed_width()` (nigdy nie zwęża).
-func _fit_width() -> void:
-	var need := needed_width()
-	if custom_minimum_size.x < need:
-		custom_minimum_size = Vector2(need, custom_minimum_size.y)
+func _style() -> StringName:
+	if text_style != &"":
+		return text_style
+	return &"LabelPlaque" if sub != "" or _tall() else &"LabelTitle"
+
+
+func _font_size() -> int:
+	return get_theme_font_size(&"font_size", _style())
 
 
 func _process(delta: float) -> void:
-	var flashing := _flash > 0.0
-	if flashing:
-		_flash = maxf(0.0, _flash - delta)
-	var dripping := _hovered() and seal and not Settings.reduce_motion
-	if dripping:
-		_drip_t = fmod(_drip_t + delta, DRIP_PERIOD)
-	if flashing or dripping:
-		queue_redraw()
+	_press = maxf(0.0, _press - delta)
+	if _press <= 0.0:
+		set_process(false)
+	queue_redraw()
 
 
 func _hovered() -> bool:
@@ -142,149 +228,109 @@ func _hovered() -> bool:
 
 
 func _sunk() -> bool:
-	return not disabled and (preview_state == &"pressed" or get_draw_mode() == DRAW_PRESSED
+	return not disabled and (preview_state == &"pressed" or _press > 0.0 or get_draw_mode() == DRAW_PRESSED
 		or get_draw_mode() == DRAW_HOVER_PRESSED)
 
 
+func _picked() -> bool:
+	return toggle_mode and button_pressed
+
+
 func _draw() -> void:
-	var w := size.x - SHADOW
-	var h := size.y - SHADOW
+	if text != _fitted_text:
+		_fit.call_deferred()
+	var base := _base_id()
+	var ts := _tex_size(base)
+	var large := base == ID_LARGE
+	var w := float(ts.x) if large else size.x - SHADOW
+	var h := float(ts.y)
+	var x0 := floorf((size.x - SHADOW - w) * 0.5) if large else 0.0
+	var y0 := floorf((size.y - SHADOW - h) * 0.5)
+	var picked := _picked()
 	var dy := 0.0
-	if not Settings.reduce_motion and not disabled:
+	if not Settings.reduce_motion and not disabled and not picked:
 		if _sunk():
 			dy = LIFT
 		elif _hovered():
 			dy = -LIFT
 	# twardy cień (stoi w miejscu – tabliczka unosi się nad nim / wciska w niego)
-	draw_rect(Rect2(SHADOW, SHADOW, w, h), Pal.INK)
-	var r := Rect2(0, dy, w, h)
-	var face := Pal.VOID_2 if disabled else Pal.PANEL
-	var hi := Pal.PANEL if disabled else Pal.ASH_LIGHT
-	var lo := Pal.VOID if disabled else Pal.VOID_2
-	var edge := Pal.BONE if _flash > 0.0 or preview_state == &"pressed" else Pal.INK
-	draw_rect(r, edge)
-	var inner := r.grow(-EDGE)
-	draw_rect(inner, face)
-	draw_rect(Rect2(inner.position, Vector2(inner.size.x, BEVEL)), hi)
-	draw_rect(Rect2(inner.position, Vector2(BEVEL, inner.size.y)), hi)
-	draw_rect(Rect2(inner.position.x, inner.end.y - BEVEL, inner.size.x, BEVEL), lo)
-	draw_rect(Rect2(inner.end.x - BEVEL, inner.position.y + BEVEL, BEVEL, inner.size.y - BEVEL), lo)
-	var picked := toggle_mode and button_pressed
-	if (primary or picked) and not disabled:
-		_frame(inner.grow(-BEVEL - 2), Pal.BLOOD, 3)
-	# nity w rogach
-	var lit := _hovered()
-	for c: Vector2 in [Vector2(inner.position.x + RIVET_IN - EDGE, inner.position.y + RIVET_IN - EDGE),
-			Vector2(inner.end.x - RIVET_IN - RIVET + EDGE, inner.position.y + RIVET_IN - EDGE),
-			Vector2(inner.position.x + RIVET_IN - EDGE, inner.end.y - RIVET_IN - RIVET + EDGE),
-			Vector2(inner.end.x - RIVET_IN - RIVET + EDGE, inner.end.y - RIVET_IN - RIVET + EDGE)]:
-		_rivet(c.round(), lit)
-	# pieczęć woskowa po lewej + kropla
-	# runda 2 (14.11): pieczęć to ozdoba na lewej krawędzi, nie element układu – napis wyśrodkowany w całej tabliczce;
-	# długi napis poszerza tabliczkę symetrycznie (`_fit_width`), żeby nie nachodził na pieczęć
-	if seal:
-		var sc := Vector2(r.position.x + SEAL_X, r.position.y + roundf(h * 0.5))
-		_seal(sc)
-		if lit and not Settings.reduce_motion:
-			_drip(sc)
-	if has_focus() and not disabled:
-		_frame(r.grow(7), Pal.BONE, 3)
-	var pad := EDGE + BEVEL
-	_text(Rect2(r.position.x + pad, r.position.y, w - pad * 2.0, h), picked)
+	draw_rect(Rect2(x0 + SHADOW, y0 + SHADOW, w, h), Pal.INK)
+	var lit := primary or picked or _hovered() or _sunk()
+	var id := StringName(String(base) + ("_disabled" if disabled else ("_hover" if lit else "")))
+	var r := Rect2(x0, y0 + dy, w, h)
+	draw_style_box(_box(id), r)
+	var pad := float(int(_margins(base)[2]) + TEXT_GAP)
+	_text(Rect2(r.position.x + pad, r.position.y, r.size.x - pad * 2.0, r.size.y), lit)
 
 
-## Ramka z 4 prostokątów (bez zaokrągleń), grubość `t` do środka prostokąta `r`.
-func _frame(r: Rect2, c: Color, t: int) -> void:
-	draw_rect(Rect2(r.position, Vector2(r.size.x, t)), c)
-	draw_rect(Rect2(r.position.x, r.end.y - t, r.size.x, t), c)
-	draw_rect(Rect2(r.position.x, r.position.y + t, t, r.size.y - 2 * t), c)
-	draw_rect(Rect2(r.end.x - t, r.position.y + t, t, r.size.y - 2 * t), c)
-
-
-func _rivet(p: Vector2, lit: bool) -> void:
-	if lit:
-		draw_rect(Rect2(p - Vector2(4, 4), Vector2(RIVET + 8, RIVET + 8)), Pal.BULB_GLOW)
-		draw_rect(Rect2(p - Vector2(2, 2), Vector2(RIVET + 4, RIVET + 4)), Pal.BULB_GLOW)
-	draw_rect(Rect2(p, Vector2(RIVET, RIVET)), Pal.VOID)
-	var body := Pal.PANEL if disabled else (Pal.BONE if lit else Pal.FLESH_DARK)
-	draw_rect(Rect2(p + Vector2(2, 2), Vector2(RIVET - 4, RIVET - 4)), body)
-	if not disabled:
-		draw_rect(Rect2(p + Vector2(2, 2), Vector2(2, 2)), Pal.BONE if lit else Pal.BONE_SHADE)
-
-
-## Koło schodkami co 2 px (wiersze prostokątów) – wosk: obwódka `scab`, środek `blood`, blik `flesh`, odcisk `scab`.
-func _disc(c: Vector2, rad: float, col: Color) -> void:
-	var y := -rad
-	while y < rad:
-		var yy := y + 1.0
-		var half := floorf(sqrt(maxf(0.0, rad * rad - yy * yy)) / 2.0) * 2.0
-		if half > 0.0:
-			draw_rect(Rect2(c.x - half, c.y + y, half * 2.0, 2), col)
-		y += 2.0
-
-
-func _seal(c: Vector2) -> void:
-	var rim := Pal.VOID if disabled else Pal.SCAB
-	var wax := Pal.SCAB if disabled else Pal.BLOOD
-	_disc(c + Vector2(2, 2), SEAL_R, Pal.INK)
-	_disc(c, SEAL_R, rim)
-	_disc(c, SEAL_R - 3, wax)
-	# odcisk pieczęci: pierścień `scab` i kropka w środku
-	_disc(c, SEAL_R - 8, rim)
-	_disc(c, SEAL_R - 11, wax)
-	draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), rim)
-	if not disabled:
-		draw_rect(Rect2(c + Vector2(-SEAL_R + 6, -SEAL_R + 8), Vector2(4, 2)), Pal.FLESH)
-		draw_rect(Rect2(c + Vector2(-SEAL_R + 6, -SEAL_R + 10), Vector2(2, 2)), Pal.FLESH)
-	# stały zaciek wosku pod pieczęcią
-	draw_rect(Rect2(c.x - 2, c.y + SEAL_R - 2, 6, 6), wax)
-	draw_rect(Rect2(c.x, c.y + SEAL_R + 4, 2, 2), rim)
-
-
-## Kropla wosku z zacieku: rośnie (0–0,5 s), spada z przyspieszeniem (0,45 s), potem przerwa.
-func _drip(c: Vector2) -> void:
-	var t := _drip_t
-	var base := Vector2(c.x, c.y + SEAL_R + 6)
-	if t < DRIP_GROW:
-		var k := t / DRIP_GROW
-		var hh := 2.0 + floorf(k * 2.0) * 2.0
-		draw_rect(Rect2(base.x - 2, base.y, 4, hh), Pal.BLOOD)
-		draw_rect(Rect2(base.x - 2, base.y + hh, 4, 2), Pal.SCAB)
-	elif t < DRIP_GROW + DRIP_FALL:
-		var k2 := (t - DRIP_GROW) / DRIP_FALL
-		var dy := floorf(DRIP_DIST * k2 * k2 / 2.0) * 2.0
-		var p := Vector2(base.x - 2, base.y + 4 + dy)
-		draw_rect(Rect2(p, Vector2(4, 6)), Pal.BLOOD)
-		draw_rect(Rect2(p + Vector2(0, 6), Vector2(4, 2)), Pal.SCAB)
-		draw_rect(Rect2(p + Vector2(0, -2), Vector2(2, 2)), Pal.BLOOD)
-
-
-func _font(style: StringName) -> Font:
-	var f := get_theme_font(&"font", style)
-	return f if f != null else ThemeDB.fallback_font
-
-
-func _text(area: Rect2, picked: bool) -> void:
+func _text(area: Rect2, lit: bool) -> void:
 	var cap := text.to_upper()
-	var f := _font(text_style)
-	var fs := get_theme_font_size(&"font_size", text_style)
-	var col := Pal.FLESH_DARK if disabled else (Pal.BONE if primary or picked or _hovered() else Pal.BONE_SHADE)
-	var sf := _font(&"LabelLabel")
+	var fs := _font_size()
+	var f := _font(_style(), LETTER_SPACING)
+	var col := Pal.FLESH_DARK if disabled else (Pal.ALARM if warn else (Pal.BONE if lit else Pal.BONE_SHADE))
+	var sf := _font(&"LabelLabel", 0)
 	var sfs := get_theme_font_size(&"font_size", &"LabelLabel")
 	var main_h := f.get_ascent(fs) + f.get_descent(fs)
 	var sub_h := (sf.get_ascent(sfs) + sf.get_descent(sfs) + SUB_GAP) if sub != "" else 0.0
 	var top := area.position.y + roundf((area.size.y - main_h - sub_h) * 0.5)
-	var base := Vector2(area.position.x, top + f.get_ascent(fs)).round()
-	draw_string(f, base + Vector2(2, 2), cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, Pal.INK)
-	draw_string(f, base, cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, col)
+	var at := Vector2(area.position.x, top + f.get_ascent(fs)).round()
+	var sh := Vector2(TEXT_SHADOW, TEXT_SHADOW)
+	draw_string(f, at + sh, cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, Pal.INK)
+	draw_string(f, at, cap, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, fs, col)
 	if sub != "":
+		var cap2 := sub.to_upper()
 		var sb := Vector2(area.position.x, top + main_h + SUB_GAP + sf.get_ascent(sfs)).round()
-		draw_string(sf, sb + Vector2(2, 2), sub, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, sfs, Pal.INK)
-		draw_string(sf, sb, sub, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, sfs,
+		draw_string(sf, sb + sh, cap2, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, sfs, Pal.INK)
+		draw_string(sf, sb, cap2, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, sfs,
 			Pal.FLESH_DARK if disabled else Pal.BONE_SHADE)
+
+
+## Font stylu Theme z odstępem liter (FontVariation, cache na font + odstęp).
+func _font(style: StringName, spacing: int) -> Font:
+	var base := get_theme_font(&"font", style)
+	if base == null:
+		base = ThemeDB.fallback_font
+	var key := "%d:%d" % [base.get_instance_id(), spacing]
+	if not _fonts.has(key):
+		var fv := FontVariation.new()
+		fv.base_font = base
+		fv.spacing_glyph = spacing
+		_fonts[key] = fv
+	return _fonts[key]
+
+
+## Marginesy 9-slice [lewy, górny, prawy, dolny] z manifestu (pole `nine_slice`; brak – 0, rozmiar stały).
+static func _margins(id: StringName) -> Array:
+	var m: Variant = UiAssets.entry(id).get("nine_slice", null)
+	if m is Array and (m as Array).size() == 4:
+		return m
+	return [0, 0, 0, 0]
+
+
+static func _tex_size(id: StringName) -> Vector2i:
+	return UiAssets.frame_size(id, Vector2i(478, 64))
+
+
+## StyleBoxTexture tabliczki po id (cache): 9-slice z manifestu, rozciąganie STRETCH, środek rysowany.
+static func _box(id: StringName) -> StyleBoxTexture:
+	if _boxes.has(id):
+		return _boxes[id]
+	var base := StringName(String(id).trim_suffix("_hover").trim_suffix("_disabled"))
+	var m := _margins(base)
+	var sb := StyleBoxTexture.new()
+	sb.texture = UiAssets.texture(id, _tex_size(base))
+	sb.texture_margin_left = float(m[0])
+	sb.texture_margin_top = float(m[1])
+	sb.texture_margin_right = float(m[2])
+	sb.texture_margin_bottom = float(m[3])
+	sb.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	sb.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	sb.draw_center = true
+	_boxes[id] = sb
+	return sb
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED or what == NOTIFICATION_THEME_CHANGED:
 		if is_node_ready():
-			_fit_width()
+			_fit()

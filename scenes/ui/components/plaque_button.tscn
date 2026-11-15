@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://scripts/ui/plaque_button.gd" id="1_p"]
 
 [node name="PlaqueButton" type="Button"]
-custom_minimum_size = Vector2(468, 80)
-offset_right = 468.0
-offset_bottom = 80.0
+texture_filter = 1
+custom_minimum_size = Vector2(566, 81)
+offset_right = 566.0
+offset_bottom = 81.0
 text = "NEW LIFE"
 script = ExtResource("1_p")
-text_style = &"LabelPlaque"

@@ -281,9 +281,8 @@ func _c(l: Label) -> Label:
 
 
 ## `+1 HOOK`: akcja `buy_hook` (cena pod spodem); brak Krwi → przycisk wyłączony, cena `alarm`.
-func _buy_button(a: Dictionary) -> Button:
+func _buy_button(a: Dictionary) -> PlaqueButton:
 	var b := RoomBits.small_button(tr("ACTION_BUY_HOOK").trim_suffix(" ·"), true)
-	b.custom_minimum_size = Vector2(0, 36)
 	var ok := bool(a.get("enabled", false))
 	b.disabled = not ok
 	if not ok and not a.is_empty():
