@@ -274,6 +274,12 @@ Blokuje: nie.
 Potrzeba: (1) teksty samouczka (`data/tutorial.json`, `strings.csv`) i cele podświetleń są ROBOCZE – do redakcji autora; (2) brak celów `demon` i `scrapyard_build` w UI (krok bez ramki); (3) przy merge `z-samouczek` do `main` sprawdzić kolizję numerów: w `main` Q-288/289 i D237–D239 (tu użyto Q-290…293 i D240), zwłaszcza §2.34/§2.35 i §3 w `DECYZJE.md`, `STAN.md`.
 Blokuje: nie.
 
+### Q-290 · od: analityk (Danina – pomiar 14.11) → do: mechanik · 2026-11-14
+Potrzeba: polityka bota „rezerwa na Daninę” w `scripts/sim/bot_base.gd`: po `tribute_announced` (stan `announced`) bot wstrzymuje wydatki w walucie spłaty, aż `run.tribute.quote` będzie pokryte, i wybiera walutę po koszcie względem dochodu (nie „której ma więcej”). Parametry w `sim/boty/<profil>.json → years`: `tribute_reserve: bool`, `tribute_currency: "auto"|"blood"|"souls"`. Domyślnie wyłączone (punkty odniesienia bez zmian).
+Po co: dziś żaden bot nie odkłada – pierwsza Danina spłacona w 0,46, automation 0,29, pol-na-pol 0,46; alarm 17 §7 „spłacone < 50%” wynika częściowo z bota, nie z gry. Bez tego nie da się zmierzyć zapowiedzi 30 s (decyzja autora 14.11) ani człowieka, który widzi `TRIBUTE IN`. Raport: `docs/balans/raporty/2026-11-14-danina-regresja/raport.html`.
+Kontrakt: tylko akcje z `GameAPI.available_actions()` (wym. 4); czytanie `snapshot().run.tribute` (`state`, `next_s`, `quote`).
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

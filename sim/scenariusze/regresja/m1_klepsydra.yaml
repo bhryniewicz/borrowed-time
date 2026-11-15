@@ -6,6 +6,8 @@ nazwa: m1-klepsydra
 hipoteza: "Bot, który nie rusza piasku, żyje dokładnie start_sand (180 s), raz wchodzi w alarm przed sand_out, nie pauzuje"
 kryterium: "0 alarmów: life_length_s ∈ [179, 181], life_vs_start_sand_s ∈ [−1, 1], alarm_count = 1, alarm przed sand_out, pause_total_s = 0, sand_changed 3,9–4,1/s, samouczek bez powtórek; M0 (kod, dziennik, determinizm) bez zmian"
 typ: regresja
+# 2026-11-14: izolacja od Daniny (Z24) – bezczynny bot nie płaci i traci 0:20 przy 90 s; m1 sprawdza samą Klepsydrę
+nadpisania_stale: {tribute.enabled: false}
 nadpisania: {}
 postacie: [condemned]
 boty: [bezczynny]

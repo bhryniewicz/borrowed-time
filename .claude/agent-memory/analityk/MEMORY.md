@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — Z26 14.11 (P-090–092, zamrożona kopia gry), regresja m0–m12+v3 PRZECHODZI 10.11 (Q-249), P-082/Q-250/251/248 otwarte, pułapki
+- [Stan silnika](stan-po-pivocie.md) — regresja 078f9f2 15.11 (progi pod 600 s – Q-288), style+drzewko P-095, Danina P-093/094/Q-290, pułapki

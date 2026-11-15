@@ -1,0 +1,23 @@
+# Z24 Danina w kampanii: konto nowe → 10 żyć (meta rośnie między życiami), z Daniną vs bez (tribute.enabled false).
+# Seedy co 1000 (seed życia = seed + numer życia).
+nazwa: z24-danina-kampania
+hipoteza: "Danina nie łamie krzywej konta: życie 10 placi ≥ 0,85× bez-daniny, Blizny/życie ±15%, perki po 10 życiach ±1"
+kryterium: "life_length_s i scars_per_life po życiu (wiersze), perks_after w życiu 10"
+typ: kampania
+warianty:
+  - {_etykieta: placi}
+  - {_etykieta: bez-daniny, tribute.enabled: false}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, nowicjusz]
+meta: { profil: nowe }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 10
+max_ticks: 96000
+grupuj_po_zyciu: true
+metryki: [life_length_s, scars_per_life, perks_after, years_gained, stage_reached, tribute_n, tribute_missed_n, tribute_income_share,
+          tribute_sand_lost_s, tribute_years, lives_without_purchase, power_jump, actions_rejected, lives_ok]
+wiersze: [life_length_s, scars_per_life, perks_after, years_gained]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}

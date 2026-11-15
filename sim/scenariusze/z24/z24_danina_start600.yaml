@@ -1,0 +1,23 @@
+# Podgląd D238 (start piasku 180 → 600, decyzja autora 14.11, jeszcze nie w a0e7ce7) – Danina w dłuższych naturalnych życiach.
+# D237 (ekrany decyzji bez pauzy) NIE jest emulowane (boty i tak mają 0 s pauzy na decyzję).
+nazwa: z24-danina-start600
+hipoteza: "Przy starcie 600 s życia 10+ min: Danina zjada ≤ 1/2 dochodu, spłacone ≥ 50% u zestrojonych, Lata z Daniny dominują (D227)"
+kryterium: "17 §7 alarmy; placi vs bez-daniny – koszt w długości życia"
+typ: macierz
+nadpisania_stale: {hourglass.start_sand: 600}
+warianty:
+  - {_etykieta: placi}
+  - {_etykieta: bez-daniny, tribute.enabled: false}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol, chciwy, hazardzista, automation, ostrozny, proba, nowicjusz]
+meta: { profil: [nowe, konto-srednie] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 96000
+metryki: [life_length_s, years_gained, years_gain_share, stage_reached, scars_per_life, blood_per_min, souls_per_min, machines_built, tier2_built,
+          tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_quote_vs_income, tribute_blood_currency_share,
+          tribute_paid_eq_blood, tribute_income_share, tribute_sand_lost_s, tribute_sand_lost_share, tribute_years, tribute_years_share, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
