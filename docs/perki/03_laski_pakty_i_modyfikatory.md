@@ -201,3 +201,7 @@ Zasady: maks. 8 żetonów w rzędzie, dalej `+n` z tooltipem listy; klik w żeto
 | `helper_slots_start` | 2; Third Hand +1; Dłoń −1; Pact of the Flock (zajmuje 1 od startu); One Stays (zajmuje 1) | suma | 1–4 |
 | `rings_start` | 4; Longer Queue +1; Pact of the Flock −1; kucie / Tłum w Ladzie +1 ×4 (D220; drzewko RINGS +2 usunięte – tor RARE %) | suma | 2–9 (ściana) |
 | `price_mult_all` (d. `all_prices_mult`) | Lichwa (Kajdany) 1.25; Demon Pamięta 1.25 (1:00); ceny w latach go nie biorą – Krąg VI ma osobny `years_price_mult` 1.25 | suma odchyleń | 0.5–2.0 |
+
+## Dodatek 15.11.2026 (D256 T6) – karta `long_night`
+
+**LONG NIGHT / DŁUGA NOC** (`data/fate_cards/long_night.tres`): `pact`, Czerwona Koperta, rzadkość 4, timing `hand` (gracz zagrywa na Ręce), efekt `sand_on_credit` {+3:00 piasku teraz; następne 2 Daniny +50%}; liczby `balance.json → cards.long_night_*` (ROBOCZE); gdy Danina wyłączona → `fallback_card` `handful_of_sand`. Bez Kajdan (E2). Karta spoza katalogu 48 (49. karta; zawartość Koperty ukryta, E2). Placeholdery grafiki: `card_art_demons_loan`, `chip_loan`; docelowo `icon_card_long_night`.

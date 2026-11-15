@@ -12,6 +12,8 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
+	# D255: premie wezlow testowane w dawnym trybie ceny w piasku (ceny w walutach – test_upgrade_tree_currency.gd).
+	DB.balance.override("upgrade_tree.price_mode", "formula")
 	GameAPI.start_life({"seed": 111})
 	Hourglass.add_sand(DB.balance.s_to_ticks(3000.0), &"debug")
 	rec = Recorder.new(["cycle_doubled", "wave_fell", "currency_changed"])

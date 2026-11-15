@@ -115,10 +115,13 @@ Bez pauzy (D237 – czas leci zawsze; wcześniej pauza `counter`). Demon na śro
 | Krew | Kat do wynajęcia | EXECUTIONER FOR HIRE | Krew | pomocnik | 100 | ×1,5 za każdy najem; why `no_free_machine` bez wolnej Maszyny rodziny (feedback 14.11) |
 | Krew | +1 miejsce | +1 SLOT (`floor_slot`) | Krew | +1 miejsce na Maszynę na posadzce (efekt `add_floor_slot`) | 120 (`counter.floor_slot_cost`) | ×1,5 za zakup; do `backroom.key_slot_max_spots` (15) **łącznie z Kluczem** – why `floor_full` (feedback 14.11, pkt C – ROBOCZE) |
 | Krew | Puszczanie Krwi | BLOODLETTING (`bloodletting`) | Krew | piasek 3% wolniej do końca życia (`sand_rate_mult` × 0,97 za poziom, źródło `counter:bloodletting:<n>`) | 200 | ×1,8; max 5 (Z14 L2 – ROBOCZE; nazwa PL „Upust” zajęta przez BLEED OUT) |
+| Krew | Fiolka Godziny | HOUR VIAL (`hour_vial`, D256 T1) | Krew | +0:30 piasku (`add_sand_instant`, poza limitem zabójstw) | 100 (`counter.hour_vial_cost`) | ×1,5 (100, 150, 225, 340, 505, 760); max 6 na życie (`hour_vial_limit`) – ROBOCZE |
+| Krew | Godzina na Kredyt | HOUR ON CREDIT (`credit_hour`, D256 T4) | – (0 Krwi) | +1:00 piasku teraz; **następne 2 Daniny +50%** (efekt `sand_on_credit` – dług `TributeSystem.debt`) | 0 (`counter.credit_cost`) | max 2 na życie; `debt_active`, gdy dług trwa (także z Długiej Nocy); `no_tribute`, gdy Danina wyłączona – ROBOCZE (sekcja „blood” robocza – pozycja neutralna) |
 | Krew | Prasa Krwi | BLOOD PRESS (`press`) | Krew → Dusze | +50 Dusz | 150 | ×1,25; **po odblokowaniu** (`counter_item_unlock press` – węzeł NOTABLE drzewka, Projektant) (Z14 L1 – ROBOCZE) |
 | Krew | Hartowanie | TEMPER (`temper`, cel Maszyna) | Krew | wskazana Maszyna +8% tempa na poziom (`machines.temper_speed_step`) | 120 / 240 / 480 (`counter.temper_prices`, wg poziomu tej Maszyny) | 3 poziomy na Maszynę; **po odblokowaniu** (`counter_item_unlock temper`) (Z14 L3 – ROBOCZE) |
 | Dusze | Okup | RANSOM | Dusze | piasek 5% wolniej | 25 / 50 / 100 (dalej 200 / 400 / 800 / 1 200 / 1 600 – ROBOCZE, M10 D145 / P-069 A) | max 3 (−15%) przy bazie `ransom_cap`; węzły drzewka Maszyny (ŁAŃCUCH OKUPU) do 8 (−40%); Cichy Piasek ma własny limit −4% (D8c) |
 | Dusze | Łaska | GRACE | Dusze | Próby +20 pkt przeżycia przez 0:30 | 40 | odświeża |
+| Dusze | Knot Duszy | SOUL WICK (`soul_wick`, D256 T2) | Dusze | +0:30 piasku (`add_sand_instant`, poza limitem zabójstw) | 60 (`counter.soul_wick_cost`) | ×1,5 (60, 90, 135, 205, 305, 455); max 6 na życie – ROBOCZE |
 | Dusze | Granat | GARNET | Dusze | +1 Granat | 150 | jw. oferta |
 | Dusze | Spowiednik do wynajęcia | CONFESSOR FOR HIRE | Dusze | pomocnik | 100 | ×1,5 |
 | Dusze | Sito | SIEVE (`sieve`) | Dusze | następny poziom Sita: wycena, rzadcy, Lekcy, interwał | 50 / 100 / 200 / 400 | 4 poziomy (Z08, D220) |
@@ -130,6 +133,8 @@ Bez pauzy (D237 – czas leci zawsze; wcześniej pauza `counter`). Demon na śro
 Feedback 14.11.2026 (decyzja autora): **bez** Stołka (+1 miejsce pomocnika – pomocnicy nie mają limitu, `07` §2.2) i bez Lat za Krew; Latarnia (+1 miejsce Chóru za Dusze) – nie dodana, bo to samo daje istniejący `choir_buy_seat` (Z15: stat `choir_slots_add` max 3). Haki: stat `hooks_add` (Z6) dokłada Haki na start w limicie `trophies.hooks_max`.
 
 Mnożniki cen: Lichwa (Kajdany) +25%; Demon Pamięta +25% przez 1:00; Krąg VI: ceny w latach +25%. Loaded Help – poza MVP (D2); Łaska bez zniżki perkowej.
+
+**D256 (decyzja autora 15.11.2026 (D255+)) – czas za waluty:** Fiolka, Knot i Kredyt to wlewy skończone (twardy limit na życie, cena rosnąca ×1,5), nie zmieniają `sand_rate_mult` i **nie liczą się do limitu zabójstw** (`Hourglass.add_sand`, D228). Kolejność `why` w Ladzie bez zmian: `not_yet` → `locked` → `limit` → powody typu (`no_tribute`, `debt_active`) → `sold_out` → `no_target` → `no_currency`. Piasek kupiony na Ladzie (Upust, Fiolka, Knot, Kredyt) liczy `run.counter.sand_bought_s`.
 
 Boosty działają **na czas** (Szał, Łaska): żeton pod klepsydrą z licznikiem; licznik stoi w pauzie.
 

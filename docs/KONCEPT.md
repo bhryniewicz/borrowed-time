@@ -55,7 +55,7 @@ Każda Maszyna tier II+ kosztuje ok. 20% w drugiej walucie, Próba po połowie �
 - **Jedna część: Złom** (DECYZJE.md D14, D14c – Mechanizm usunięty, kryształy osobno). Złom ze Złomowiska, Kopert, Kowala, rozbiórki. Maszyny tier I kosztują tylko piasek; tier II–III waluta rodziny + ~20% drugiej + Złom. **Warsztat** (za kluczem) nie produkuje części – obniża koszt budowy Maszyn w piasku o 15% do końca życia (D14b).
 - **Kryształy: Kwarc, Granat, Onyks, Opal** – jeden slot od tier II, efekt zależy od rodziny. Z Alembiku (sączenie Ocalonego ok. 3 min), Lady, Kopert i perka.
 - **Schematy** na Stole kreślarskim: drzewko resetuje się co życie; tier I od razu, tier II+ za cel (tier II: 30 ofiar w rodzinie, tier III: 60 + Trofeum/Ocalony – D5b, weryfikacja w balansie) albo z oferty demona (5. minuta, potem co 10 min, 3 do wyboru; tier II z oferty darmowy, tier III płatny – D4). Koszt: waluta rodziny + piasek + Złom (+ kryształ dla lepszych). Schemat tylko odblokowuje – każda sztuka Maszyny jest płatna (D15).
-- **Drzewko Maszyny** (osobny ekran): ulepszenia na to życie za piasek, 70 zębatek w 4 gałęziach – treść do potwierdzenia.
+- **Drzewko Maszyny** (osobny ekran): ulepszenia na to życie, 70 zębatek w 4 gałęziach, płatne **walutami** (DRIVE i FLOOR za Krew, SPRING i HOOK za Dusze; piasek tylko dopłata 15 s / 45 s na węzłach NOTABLE / KEYSTONE – D255, ceny ROBOCZE; start bez walut = naturalna blokada). **Czas** poza zabójstwami kupuje się też walutami (Lada: Fiolka Godziny, Knot Duszy, Godzina na Kredyt; Nadpłata Daniny; Hymn Chóru; karta Długa Noc; perk Blizn Klepsydra z Popiołu) – skończone wlewy z limitem na życie (D256). Cel: życie ≥ 10 min, wygrany run ok. 60 min (D258) – treść drzewka do przebudowy w kolejnych iteracjach.
 
 ## 6. Ofiary i Zsyp
 

@@ -245,6 +245,9 @@ signal tribute_demanded(payload: Dictionary)
 signal tribute_paid(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal tribute_missed(payload: Dictionary)
+## D256: dlug na kolejne Daniny (Godzina na Kredyt, Dluga Noc) – {source, count, mult, debt, debt_left}.
+@warning_ignore("unused_signal")
+signal tribute_debt_added(payload: Dictionary)
 ## Z08 (D207): nowy pierscien wykuty w Ladzie (Tlum) – efekt wbicia w sciane z iskrami (Grafik/Animator).
 @warning_ignore("unused_signal")
 signal ring_forged(payload: Dictionary)

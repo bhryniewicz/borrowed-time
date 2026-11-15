@@ -145,3 +145,61 @@ static func plaque(text: String, color: Color, icon: StringName = &"", icon_px :
 	r.add_child(UiBits.label(text, &"LabelLabel", color))
 	p.add_child(r)
 	return p
+
+
+# --- ceny w walutach (D255, Q-317) ------------------------------------------------------------------------------
+## Waluta ceny → ikona (kropla Krwi, płomyk Duszy, klepsydra piasku).
+const CUR_ICON := {"blood": &"icon_blood", "souls": &"icon_soul", "sand": &"ui_hourglass_small"}
+## Kadr ikony w chipie (px ekranu; proporcje plików v3: kropla 4:5, dusza 1:1, klepsydra 7:8).
+const CUR_ICON_PX := {"blood": Vector2(13, 16), "souls": Vector2(16, 16), "sand": Vector2(14, 16)}
+
+
+## Kolor ramki chipu wg waluty (legenda ekranu: RED = BLOOD, WHITE = SOULS; piasek `flesh` – czas).
+static func currency_ring(cur: String) -> Color:
+	return {"blood": Pal.BLOOD, "souls": Pal.BONE, "sand": Pal.FLESH}.get(cur, Pal.PANEL)
+
+
+## Powód `need_*` (available_actions) → waluta, której brakuje ("" – brak / inny powód).
+static func short_of(why: String) -> String:
+	return {"need_blood": "blood", "need_souls": "souls", "need_sand": "sand", "no_sand": "sand"}.get(why, "")
+
+
+## Kwota chipu: Krew/Dusze liczbą, piasek `m:ss`; dopłata piasku z plusem (`+0:15`).
+static func cost_text(cur: String, amount: float, surcharge := false) -> String:
+	if cur == "sand":
+		return ("+" if surcharge else "") + price_text(amount)
+	return str(int(amount))
+
+
+## Chip ceny: tło `void-2`, ramka 3 px w kolorze waluty, ikona + kwota (Silkscreen 16; brak środków – liczba
+## `alarm`, jak na Ladzie).
+static func cost_chip(cur: String, amount: float, short: bool, surcharge := false, style := &"LabelLabel",
+		icon_scale := 1.0) -> PanelContainer:
+	var p := SchemBits.box(Pal.VOID_2, 3, Vector4(8, 3, 10, 3), currency_ring(cur))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r := UiBits.hbox(6)
+	r.add_child(UiAssets.boxed(CUR_ICON.get(cur, &"ui_hourglass_small"),
+		(CUR_ICON_PX.get(cur, Vector2(14, 16)) as Vector2) * icon_scale))
+	r.add_child(UiBits.label(cost_text(cur, amount, surcharge), style, Pal.ALARM if short else Pal.BONE))
+	p.add_child(r)
+	p.tooltip_text = TranslationServer.translate("UI_UT_CUR_%s" % cur.to_upper())
+	return p
+
+
+## Wiersz chipów ceny węzła z `cost` {blood, souls, sand_s} systemu (D255): chip waluty gałęzi + osobny mały chip
+## dopłaty piasku (NOTABLE / KEYSTONE). Tryb `formula` (cena tylko w piasku) – jeden chip piasku bez plusa.
+## `why` – powód z available_actions (need_blood / need_souls / need_sand → ta liczba `alarm`).
+static func cost_row(n: Dictionary, why := "", style := &"LabelLabel", icon_scale := 1.0) -> HBoxContainer:
+	var row := UiBits.hbox(6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var c: Dictionary = n.get("cost", {})
+	var short := short_of(why)
+	var main := false
+	for cur: String in ["blood", "souls"]:
+		if int(c.get(cur, 0)) > 0:
+			row.add_child(cost_chip(cur, int(c[cur]), short == cur, false, style, icon_scale))
+			main = true
+	var sand := float(c.get("sand_s", n.get("price", 0)))
+	if sand > 0.0 or not main:
+		row.add_child(cost_chip("sand", sand, short == "sand", main, style, icon_scale))
+	return row

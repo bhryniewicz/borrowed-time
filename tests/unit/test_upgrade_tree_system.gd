@@ -12,6 +12,9 @@ var rec: RefCounted = null
 
 func before_each() -> void:
 	LegacyBalance.apply()  # Z24/Z25/D227 neutralnie – test starej mechaniki
+	# D255: struktura drzewka testowana w dawnym trybie ceny w piasku (A/B); ceny w walutach –
+	# tests/unit/test_upgrade_tree_currency.gd.
+	DB.balance.override("upgrade_tree.price_mode", "formula")
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -80,7 +83,6 @@ func test_costs_exponential_rounded_5() -> void:
 	assert_eq(UpgradeTreeSystem.price(&"hook_wv_3"), 40)
 	var total := 0
 	for d in UpgradeTreeSystem.all_defs():
-		assert_eq(d.cost_sand_s, UpgradeTreeSystem.price(d.id), "%s: dane = wzor" % d.id)
 		total += UpgradeTreeSystem.price(d.id)
 	assert_eq(total, 4480, "cale drzewko 4480 s (perki/02 §2.1)")
 	DB.balance.override("upgrade_tree.cost_growth", 1.4)

@@ -145,11 +145,14 @@ const DEFAULT_PREFER_TAGS := ["economy", "time", "automation", "spare", "gamble"
 
 ## M10: polityka drzewka Maszyny (upgrade_step) – `params.upgrades` profilu bota strategii (Analityk), a gdy go brak –
 ## DEFAULT_UPGRADES[bot_name]. Pusta = bot nie kupuje zebatek. Kupuje bez ekranu (buy_upgrade przez decide), najwyzej
-## max_per_step wezlow na krok (domyslnie 1). Budzet kroku = (piasek − reserve_s) × spend_pct; wybor: najpierw
-## `nodes` (lista id po kolei – pierwszy dostepny w budzecie), potem `branches` (kolejnosc galezi; w galezi najtanszy
-## dostepny, remis – mniejsze id); brak `branches` = wszystkie galezie. Klucze: reserve_s, spend_pct (0–1), branches
-## [drive|spring|hook|floor], nodes [id], max_per_step. Liczby ROBOCZE (kamien M10 §7 p. 6: krwawy SPRING/DRIVE,
-## duszny HOOK/FLOOR, automation DRIVE).
+## max_per_step wezlow na krok (domyslnie 1). Budzet kroku (D255 – ceny w walutach) = {sand_s: (piasek − reserve_s) ×
+## spend_pct, blood: (Krew − reserve_blood) × spend_pct, souls: (Dusze − reserve_souls) × spend_pct}; wezel miesci sie,
+## gdy kazdy skladnik ceny (action.cost) <= budzet tej waluty (rezerwa Krwi/Dusz na Maszyny – reserve_blood /
+## reserve_souls, domyslnie 0; dawny budzet „piasek nad 120 s” dotyczy juz tylko doplaty NOTABLE/KEYSTONE);
+## wybor: najpierw `nodes` (lista id po kolei – pierwszy dostepny w budzecie), potem `branches` (kolejnosc galezi;
+## w galezi najtanszy dostepny, remis – mniejsze id); brak `branches` = wszystkie galezie. Klucze: reserve_s,
+## spend_pct (0–1), branches [drive|spring|hook|floor], nodes [id], max_per_step, reserve_blood, reserve_souls.
+## Liczby ROBOCZE (kamien M10 §7 p. 6: krwawy SPRING/DRIVE, duszny HOOK/FLOOR, automation DRIVE).
 ## Bramki (Q-199, P-070 A, D83 – opcjonalne; bez nich zachowanie jak wyzej):
 ## rings_gate: {chute_full_n, crowd_level} – wezly statu rings_start (tor RINGS) dopiero, gdy w tym zyciu bylo
 ##   >= chute_full_n zdarzen wave_lost (D204 – dawniej chute_full; klucz polityki bez zmian) ALBO
@@ -382,6 +385,27 @@ func counter_extra_step(eco: Dictionary) -> void:
 		_temper_one(_cap_of(eco["temper"]), float(eco.get("temper_mult", COUNTER_EXTRA_MULT)))
 	if eco.get("fill_slots", null) is Array and Run.is_alive:
 		_fill_slots(eco["fill_slots"], float(eco.get("fill_reserve_sand_s", 0.0)))
+	# D256 (15.11.2026): czas za waluty – domyslnie WYLACZONE (brak klucza).
+	for pair: Array in [["hour_vial", "blood"], ["soul_wick", "souls"], ["credit_hour", ""]]:
+		_time_item(eco, String(pair[0]), String(pair[1]))
+
+
+## D256: klucze economy `hour_vial` / `soul_wick` / `credit_hour`: true|n – kup pozycje Lady (Fiolka Godziny za Krew,
+## Knot Duszy za Dusze, Godzina na Kredyt za 0), gdy legalna, zakupow w zyciu < n, piasek < <item>_below_sand_s
+## (domyslnie bez progu) i waluta >= cena × <item>_mult (domyslnie 2; Kredyt – bez waluty). Jedna sztuka na krok.
+func _time_item(eco: Dictionary, item: String, currency: String) -> void:
+	if not eco.has(item) or not Run.is_alive:
+		return
+	var a := _counter_action(item)
+	if a.is_empty() or _counter_uses(item) >= _cap_of(eco[item]):
+		return
+	var below := "%s_below_sand_s" % item
+	if eco.has(below) and float(state().get("sand_s", 0.0)) >= float(eco[below]):
+		return
+	if currency != "" and float(state().get(currency, 0)) \
+			< float((a["cost"] as Dictionary).get(currency, 0)) * float(eco.get("%s_mult" % item, COUNTER_EXTRA_MULT)):
+		return
+	decide(a)
 
 
 ## true -> UNLIMITED, false/brak -> 0, liczba -> int.
@@ -753,6 +777,8 @@ func tribute_step() -> bool:
 	var best := {}
 	var best_have := -1
 	for a in legal_of(&"pay_tribute"):
+		if bool((a["params"] as Dictionary).get("overpay", false)):
+			continue
 		var cur := String(a["params"]["currency"])
 		var have := int(state().get(cur, 0))
 		if have > best_have:
@@ -760,7 +786,29 @@ func tribute_step() -> bool:
 			best_have = have
 	if best.is_empty():
 		return false
+	var over := _overpay_of(best)
+	if not over.is_empty():
+		best = over
 	return bool(decide(best).get("ok", false))
+
+
+## D256 T3: klucz economy `overpay: true|n` (domyslnie brak = wylaczone) – zamiast zwyklej splaty Nadplata tej samej
+## waluty, gdy legalna, zakupow w zyciu < n (snapshot run.tribute.overpaid) i waluta >= koszt × overpay_cover
+## (domyslnie 1). {} = zwykla splata.
+func _overpay_of(normal: Dictionary) -> Dictionary:
+	var eco := economy()
+	if not eco.has("overpay"):
+		return {}
+	var trib: Dictionary = state().get("tribute", {})
+	if int(trib.get("overpaid", 0)) >= _cap_of(eco["overpay"]):
+		return {}
+	var cur := String(normal["params"]["currency"])
+	for a in legal_of(&"pay_tribute"):
+		if bool((a["params"] as Dictionary).get("overpay", false)) and String(a["params"]["currency"]) == cur \
+				and float(state().get(cur, 0)) >= float((a["cost"] as Dictionary).get(cur, 0)) \
+					* float(eco.get("overpay_cover", 1.0)):
+			return a
+	return {}
 
 
 ## M9: jeden krok Lat (runner wola go PIERWSZY po advance – nakladka Lat pauzuje gre i blokuje inne akcje):
@@ -860,9 +908,39 @@ func upgrade_step() -> int:
 	return n
 
 
-static func _budget(pol: Dictionary, st: Dictionary) -> float:
-	return (float(st.get("sand_s", 0.0)) - float(pol.get("reserve_s", 0.0))) \
-		* clampf(float(pol.get("spend_pct", 1.0)), 0.0, 1.0)
+## Budzet kroku per waluta {sand_s, blood, souls} (D255).
+static func _budget(pol: Dictionary, st: Dictionary) -> Dictionary:
+	var pct := clampf(float(pol.get("spend_pct", 1.0)), 0.0, 1.0)
+	return {
+		"sand_s": (float(st.get("sand_s", 0.0)) - float(pol.get("reserve_s", 0.0))) * pct,
+		"blood": (float(st.get("blood", 0)) - float(pol.get("reserve_blood", 0.0))) * pct,
+		"souls": (float(st.get("souls", 0)) - float(pol.get("reserve_souls", 0.0))) * pct,
+	}
+
+
+## Budzet jako slownik walut: liczba (dawne testy, budzet piasku) = ten sam budzet kazdej waluty.
+static func _budget_dict(budget: Variant) -> Dictionary:
+	if budget is Dictionary:
+		return budget
+	var b := float(budget)
+	return {"sand_s": b, "blood": b, "souls": b}
+
+
+## Cena akcji/wezla miesci sie w budzecie: kazdy niezerowy skladnik <= budzet tej waluty.
+static func _fits(c: Dictionary, budget: Dictionary) -> bool:
+	for k: Variant in c:
+		var v := float(c[k])
+		if v > 0.0 and v > float(budget.get(k, 0.0)):
+			return false
+	return true
+
+
+## Suma skladnikow ceny (porzadek „najtanszy” w galezi – w galezi jedna waluta, D255).
+static func _cost_sum(c: Dictionary) -> float:
+	var t := 0.0
+	for k: Variant in c:
+		t += float(c[k])
+	return t
 
 
 ## Q-199 (1): bramka toru RINGS – true, gdy polityka jej nie ma albo spelniony jeden z warunkow (OR).
@@ -877,35 +955,50 @@ static func rings_gate_open(pol: Dictionary, chute_full_n: int, crowd_level: int
 
 
 ## Q-199 (2): suma cen niezainstalowanych wezlow listy `nodes` (upgrades = snapshot().upgrades: nodes [{id, state,
-## price}]); wezel spoza drzewka liczy sie 0.
-static func path_cost(pol: Dictionary, upgrades: Dictionary) -> float:
+## price, cost}]) per waluta {sand_s, blood, souls} (D255; wezel bez `cost` – price jako piasek); spoza drzewka – 0.
+static func path_costs(pol: Dictionary, upgrades: Dictionary) -> Dictionary:
 	var by_id := {}
 	for nd: Variant in upgrades.get("nodes", []):
 		by_id[String((nd as Dictionary).get("id", ""))] = nd
-	var sum := 0.0
+	var sum := {"sand_s": 0.0, "blood": 0.0, "souls": 0.0}
 	for id: Variant in pol.get("nodes", []):
 		var nd: Dictionary = by_id.get(String(id), {})
-		if not nd.is_empty() and String(nd.get("state", "")) != String(UpgradeTreeSystem.STATE_INSTALLED):
-			sum += float(nd.get("price", 0))
+		if nd.is_empty() or String(nd.get("state", "")) == String(UpgradeTreeSystem.STATE_INSTALLED):
+			continue
+		var c: Variant = nd.get("cost", null)
+		if c is Dictionary:
+			for k: String in sum:
+				sum[k] = float(sum[k]) + float((c as Dictionary).get(k, 0))
+		else:
+			sum["sand_s"] = float(sum["sand_s"]) + float(nd.get("price", 0))
 	return sum
 
 
-## Q-199 (2): bramka path_whole – true, gdy budzet kroku pokrywa cala brakujaca sciezke.
-static func path_whole_open(pol: Dictionary, upgrades: Dictionary, budget: float) -> bool:
-	return budget >= path_cost(pol, upgrades)
+## Suma wszystkich walut brakujacej sciezki (dawny wynik – piasek w trybie formula).
+static func path_cost(pol: Dictionary, upgrades: Dictionary) -> float:
+	return _cost_sum(path_costs(pol, upgrades))
+
+
+## Q-199 (2): bramka path_whole – true, gdy budzet kroku pokrywa cala brakujaca sciezke (kazda waluta osobno).
+static func path_whole_open(pol: Dictionary, upgrades: Dictionary, budget: Variant) -> bool:
+	if not budget is Dictionary:
+		return float(budget) >= path_cost(pol, upgrades)
+	return _fits(path_costs(pol, upgrades), budget)
 
 
 ## Wybor zebatki wg polityki (statyczny – testy): nodes, potem branches (najtanszy, remis – mniejsze id).
 ## ctx (Q-199): rings_open (false = bez wezlow rings_start spoza `nodes`), path_open (false = bez wezlow `nodes`);
 ## brak klucza = otwarte (zachowanie sprzed bramek).
-static func pick_upgrade(buys: Array[Dictionary], pol: Dictionary, budget: float, ctx: Dictionary = {}) -> Dictionary:
-	if budget <= 0.0 or buys.is_empty():
+static func pick_upgrade(buys: Array[Dictionary], pol: Dictionary, budget_in: Variant,
+		ctx: Dictionary = {}) -> Dictionary:
+	var budget := _budget_dict(budget_in)
+	if buys.is_empty() or (not budget_in is Dictionary and float(budget_in) <= 0.0):
 		return {}
 	var listed: Array = (pol.get("nodes", []) as Array).map(func(x: Variant) -> String: return String(x))
 	var rings_open := bool(ctx.get("rings_open", true))
 	var path_open := bool(ctx.get("path_open", true))
 	var fits := buys.filter(func(a: Dictionary) -> bool:
-		if float(a["cost"].get("sand_s", 0.0)) > budget:
+		if not _fits(a["cost"], budget):
 			return false
 		var id := String(a["params"]["node"])
 		if listed.has(id):
@@ -923,9 +1016,10 @@ static func pick_upgrade(buys: Array[Dictionary], pol: Dictionary, budget: float
 		for a: Dictionary in fits:
 			if String(br) != "" and str(a.get("preview", {}).get("branch", "")) != String(br):
 				continue
-			if best.is_empty() or float(a["cost"]["sand_s"]) < float(best["cost"]["sand_s"]) \
-					or (is_equal_approx(float(a["cost"]["sand_s"]), float(best["cost"]["sand_s"]))
-						and String(a["params"]["node"]) < String(best["params"]["node"])):
+			var ca := _cost_sum(a["cost"])
+			var cb := _cost_sum(best["cost"]) if not best.is_empty() else 0.0
+			if best.is_empty() or ca < cb \
+					or (is_equal_approx(ca, cb) and String(a["params"]["node"]) < String(best["params"]["node"])):
 				best = a
 		if not best.is_empty():
 			return best

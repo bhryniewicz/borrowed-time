@@ -87,3 +87,12 @@ Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `clo
 - Węzeł z `requires_all` (środek gałęzi na pierścieniach 2/4/6, NOTABLE środka) w stanie `locked` z niespełnionymi wymaganiami: obok plakietki wartości rząd kwadracików 12 px (×2: 8 px) – `ink`, zamontowany `blood` z blikiem `bone-shade`, brakujący `void-2` z obwódką `flesh-dark` (wzór Drzewa Blizn).
 - Podpowiedź zębatki (`GearNode._make_custom_tooltip`) i karta węzła: `REQUIRES · n / m` + wiersz na wymaganie (kwadracik 20 px + nazwa i wartość węzła); stan w karcie `LOCKED · NEEDS BOTH SIDE COGS`. Dane: `buy_upgrade.preview.requirements`, bez akcji – `requires_all` + stany węzłów.
 - Rury jednokierunkowe (`one_way_to`, bok → środek, koniec toru → KEYSTONE): grot schodkami `bone` z obrysem `void` na środku najdłuższego odcinka rury, w kierunku dozwolonego wejścia.
+
+## Waluty 15.11 – ceny w Krwi / Duszach (D255, Q-317)
+- Dane: `cost` {blood, souls, sand_s} i `currency` z `run.upgrades.nodes[]` / `preview` akcji `buy_upgrade`; `price` to już **tylko dopłata piasku** (NOTABLE 0:15, KEYSTONE 0:45, zwykłe 0). Brak środków: `why_disabled` `need_blood` / `need_souls` / `need_sand` (teksty `WHY_NEED_*`).
+- Chip ceny (`CogBits.cost_chip` / `cost_row`): tło `void-2`, ramka 3 px w kolorze waluty – Krew `blood`, Dusze `bone`, dopłata piasku `flesh`; ikona kropli (`icon_blood`), płomyka Duszy (`icon_soul`) albo klepsydry (`ui_hourglass_small`) + kwota Silkscreen (dopłata `+0:15`). Brak środków = ta liczba `alarm` (jak na Ladzie). Tryb A/B `formula` – jeden chip piasku `m:ss`.
+- Plakietka pod węzłem (×3, `available`/`poor`): chip waluty gałęzi + osobny mały chip piasku tylko na NOTABLE/KEYSTONE.
+- NodeCard: `PRICE · PAID AT ONCE` + chipy (hd-title, ikony ×1,5); przy dwóch chipach napis nad nimi; brak środków – stan `NOT ENOUGH SOULS` (z `why`) i `YOU HAVE 20 SOULS`; przycisk `INSTALL · 145 +0:15` z ikoną waluty z prawej, `MISSING 125` z ikoną brakującej waluty.
+- Górny pasek: legenda walut gałęzi – chip na walutę (ramka `blood` = RED = BLOOD, `bone` = WHITE = SOULS), ikona, ilość teraz (odświeżana `currency_changed`), nazwy gałęzi z tej waluty (`DRIVE · FLOOR` / `HOOK · SPRING`, z `currency` węzłów); podpowiedź `UI_UT_LEGEND_TIP_*`.
+- Zrzuty: `~/Downloads/v3-zrzuty/16_waluty/q317_tree_blood.png`, `q317_tree_souls.png`; sonda `tests/scenes/z317_screens_probe.gd`.
+- Otwarte: prawy panel przy 30+ statach – `THIS LIFE · TOTALS` wypycha `BACK TO THE CELLAR` poza 1080 px (było przed Q-317; Esc działa).

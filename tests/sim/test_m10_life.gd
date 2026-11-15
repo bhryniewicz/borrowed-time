@@ -39,12 +39,14 @@ func test_bot_buys_upgrades_and_resets() -> void:
 	var bot: BotBase = BotBloody.new(3)
 	var s1 := _life(bot, 31)
 	assert_gt(int(s1["upgrades_bought"]), 0, "bot kupuje zebatki w zyciu 1")
-	assert_gt(float(s1["upgrade_sand_spent_s"]), 0.0)
+	# D255: drzewko za Krew/Dusze (piasek tylko doplata NOTABLE/KEYSTONE).
+	assert_gt(int(s1["upgrade_blood_spent"]) + int(s1["upgrade_souls_spent"]), 0)
 	assert_false(Hourglass.is_paused(), "zakup bez ekranu – bez pauzy")
 	for id: Variant in s1["upgrades_installed"]:
 		var d := UpgradeTreeSystem.def_of(StringName(str(id)))
 		assert_true(d.branch in [&"spring", &"drive"], "krwawy: SPRING/DRIVE (%s)" % id)
-	GameAPI.decide({"id": "begin_life", "params": {"seed": 32}})
+	# Dluzsze zycie (D255) moze odblokowac postac – plansza odblokowania zamiast begin_life; reset sprawdza start_life.
+	GameAPI.start_life({"seed": 32})
 	assert_eq(Run.upgrades.installed.size(), 1, "zycie 2 startuje z samym napedem")
 	GameAPI.end_life(&"test")
 

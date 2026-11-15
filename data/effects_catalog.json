@@ -950,6 +950,31 @@
       "owner": "machine",
       "milestone": "Z-feedback",
       "note": "decyzja autora 14.11.2026 (feedback) (Z14 HARTOWANIE): +1 poziom wskazanej Maszyny – tempo × (1 + machines.temper_speed_step × poziom); Lada podaje params.machine → machine_tempered"
+    },
+    {
+      "id": "tribute_debt",
+      "kind": "instant",
+      "params": [
+        "count",
+        "mult"
+      ],
+      "status": "implemented",
+      "owner": "tribute",
+      "milestone": "Z-waluty",
+      "note": "D256 (decyzja autora 15.11.2026 (D255+)) · dług Daniny: następne count Danin (liczone od najbliższego żądania – tribute_demanded) mają kwotę × mult; kilka długów naraz sumuje odchylenia na tych samych pozycjach (+50% i +50% = +100%, perki/00 §5.2). Kolejka TributeSystem.debt, snapshot run.tribute.debt / debt_left / debt_next_mult → tribute_debt_added. false, gdy Danina wyłączona. Test: tests/unit/test_time_for_currency.gd"
+    },
+    {
+      "id": "sand_on_credit",
+      "kind": "instant",
+      "params": [
+        "value",
+        "count",
+        "mult"
+      ],
+      "status": "implemented",
+      "owner": "tribute",
+      "milestone": "Z-waluty",
+      "note": "D256 T4 Godzina na Kredyt / T6 Długa Noc (decyzja autora 15.11.2026 (D255+)) · +value s piasku teraz (Hourglass.add_sand, poza limitem zabójstw) i dług tribute_debt {count, mult}. Lada (credit_hour): why debt_active, gdy dług trwa; no_tribute, gdy Danina wyłączona. Karta: false (fallback_card), gdy Danina wyłączona. Test: tests/unit/test_time_for_currency.gd"
     }
   ]
 }

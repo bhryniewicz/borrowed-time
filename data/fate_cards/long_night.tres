@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FateCardDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fate_card_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"long_night"
+name_key = "CARD_LONG_NIGHT_NAME"
+desc_key = "CARD_LONG_NIGHT_DESC"
+desc_args = {"sand": ["@effects.0.value", "mmss"], "n": ["@effects.0.count", "int"], "pct": ["@effects.0.mult", "over_pct"]}
+kind = &"pact"
+rarity = 4
+timing = &"hand"
+is_bad = false
+pool_tags = Array[StringName]([&"red"])
+effects = Array[Dictionary]([{"type": "sand_on_credit", "value": "cards.long_night_sand_s", "count": "cards.long_night_tributes", "mult": "cards.long_night_mult"}])
+clause_ok = false
+fallback_card = &"handful_of_sand"
+chip_icon = &"chip_loan"
+art_id = &"card_art_demons_loan"
+note = "D256 T6 Długa Noc: +3:00 piasku teraz, następne 2 Daniny +50% (dług jawny, spłacany samoistnie). Bez Kajdan (E2). Gdy Danina wyłączona → fallback Garść Piasku. Placeholdery: art/chip z Pożyczki Demona (nowe: icon_card_long_night – Q-317) · ROBOCZE · liczby balance.json cards.long_night_*"

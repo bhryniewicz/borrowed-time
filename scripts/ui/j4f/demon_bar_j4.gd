@@ -25,6 +25,9 @@
 # D246 (feedback 14.11): licznik Daniny stoi stale na polu (J4TributeBadge), więc zapowiedź (`announced`) nie trzyma
 # już dymka na siłę – dymek zapowiedzi żyje tyle, co kwestia demona (nagłówek `TRIBUTE IN m:ss`, gdy widoczny);
 # na siłę stoi tylko żądanie (`demanded` – przyciski PAY).
+# D256 T3 Nadpłata (Q-317): pod PAY drugi rząd `PAY ×2 · N · +0:10` (ButtonSecondary, ikona waluty) – akcja
+# `pay_tribute {currency, overpay: true}`; kwota `overpay_blood/_souls`, mnożnik `overpay_mult`, piasek
+# `overpay_sand_s`, dostępność `can_overpay_*` (brak waluty / limit `overpaid` ≥ `overpay_limit` – tooltip powodu).
 class_name J4DemonBar
 extends Control
 
@@ -74,6 +77,7 @@ var muted := false
 var _talk_anim: StringName = &""
 var _tribute: VBoxContainer  # Z24: PAY · n ×2 + pasek odliczania
 var _pay: Dictionary = {}  # waluta → Button
+var _over: Dictionary = {}  # D256: waluta → Button PAY ×2 (Nadpłata)
 var _bar: Control
 var _bar_frac := 0.0
 var _tr_state := "idle"
@@ -171,6 +175,25 @@ func _tribute_slot() -> VBoxContainer:
 		row.add_child(b)
 		_pay[cur] = b
 	box.add_child(row)
+	var orow := UiBits.hbox(16)
+	orow.name = "Overpay"
+	for cur: String in ["blood", "souls"]:
+		var ob := Button.new()
+		ob.name = "Overpay_" + cur
+		ob.theme_type_variation = &"ButtonSecondary"
+		ob.focus_mode = Control.FOCUS_NONE
+		ob.custom_minimum_size = Vector2(0, 40)
+		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ob.icon = UiAssets.texture(&"icon_blood" if cur == "blood" else &"icon_soul")
+		ob.expand_icon = true
+		ob.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		ob.add_theme_constant_override(&"icon_max_width", 20)
+		ob.add_theme_font_size_override(&"font_size", 16)
+		UiAssets.apply_filter(ob, &"icon_soul")
+		ob.pressed.connect(_pay_tribute.bind(cur, true))
+		orow.add_child(ob)
+		_over[cur] = ob
+	box.add_child(orow)
 	_bar = Control.new()
 	_bar.name = "Countdown"
 	_bar.custom_minimum_size = Vector2(0, 10)
@@ -182,8 +205,9 @@ func _tribute_slot() -> VBoxContainer:
 	return box
 
 
-func _pay_tribute(cur: String) -> void:
-	GameAPI.decide({"id": &"pay_tribute", "params": {"currency": cur}})
+func _pay_tribute(cur: String, overpay := false) -> void:
+	var params := {"currency": cur, "overpay": true} if overpay else {"currency": cur}
+	GameAPI.decide({"id": &"pay_tribute", "params": params})
 
 
 ## Z24: stan Daniny ze snapshotu `run.tribute` – nagłówek, licznik, przyciski, pasek; dymek stoi przez całe okno.
@@ -213,8 +237,9 @@ func _sync_tribute(t: Dictionary) -> void:
 			_tribute.visible = demanded
 			_place_bubble()
 		if demanded:
-			var sig := "%d|%d|%s|%s" % [int(t.get("blood", 0)), int(t.get("souls", 0)), t.get("can_blood", false),
-				t.get("can_souls", false)]
+			var sig := "%d|%d|%s|%s|%s|%s|%d" % [int(t.get("blood", 0)), int(t.get("souls", 0)),
+				t.get("can_blood", false), t.get("can_souls", false), t.get("can_overpay_blood", false),
+				t.get("can_overpay_souls", false), int(t.get("overpaid", 0))]
 			if sig != _tr_sig:
 				_tr_sig = sig
 				for cur: String in _pay:
@@ -222,6 +247,7 @@ func _sync_tribute(t: Dictionary) -> void:
 					b.text = tr("UI_TRIBUTE_PAY_FMT").format({"n": int(t.get(cur, 0))})
 					b.disabled = not bool(t.get("can_" + cur, false))
 					b.tooltip_text = tr("WHY_NO_CURRENCY") if b.disabled else tr("ACTION_PAY_TRIBUTE")
+				_sync_overpay(t)
 			var total := float(t.get("total_s", 0.0))
 			var f := clampf(float(t.get("left_s", 0.0)) / total, 0.0, 1.0) if total > 0.0 else 0.0
 			if not is_equal_approx(f, _bar_frac):
@@ -237,6 +263,24 @@ func _sync_tribute(t: Dictionary) -> void:
 		_tr_sig = ""
 		_place_bubble()
 	_tr_state = st
+
+
+## D256 T3: rząd Nadpłaty – `PAY ×2 · N · +0:10`; limit wyczerpany → `MAX` + tooltip; brak waluty → wyłączony.
+func _sync_overpay(t: Dictionary) -> void:
+	var limit := int(t.get("overpay_limit", 0))
+	var used := int(t.get("overpaid", 0))
+	var row := _over.get("blood", null) as Button
+	if row != null:
+		row.get_parent().visible = limit > 0
+	for cur: String in _over:
+		var ob: Button = _over[cur]
+		ob.text = tr("UI_TRIBUTE_OVERPAY_FMT").format({"k": TextFmt.fmt(float(t.get("overpay_mult", 2.0)), "mult"),
+			"n": int(t.get("overpay_" + cur, 0)), "t": Hourglass.format_seconds(ceili(float(t.get("overpay_sand_s",
+			0.0))))})
+		ob.disabled = not bool(t.get("can_overpay_" + cur, false))
+		var why := "WHY_LIMIT" if used >= limit else "WHY_NO_CURRENCY"
+		ob.tooltip_text = tr("UI_TRIBUTE_OVERPAY_TIP_FMT").format({"n": used, "max": limit}) + \
+			("\n" + tr(why) if ob.disabled else "")
 
 
 ## Co klatkę z warstwy Piwnicy J4: faza demona ze snapshotu.

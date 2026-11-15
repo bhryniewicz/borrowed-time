@@ -4678,6 +4678,23 @@
       ]
     },
     {
+      "id": "icon_perk_ash_hourglass",
+      "file": "assets/sprites/scar_tree/icons/icon_perk_turned_glass.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "note": "D256 T7 Klepsydra z Popiołu (35. perk) – placeholder ikoną Odwróconej Klepsydry; DO NARYSOWANIA: klepsydra z popiołem / spalonym Trofeum (styl ikon perków v4)",
+      "source": "v4: borrowed-time-perki-v4/assets/Perks/hi/scar-jGH.png (15.11)",
+      "filter": "linear",
+      "display_scale": 0.6563,
+      "alias_of": "icon_perk_turned_glass"
+    },
+    {
       "id": "icon_crystal_quartz",
       "file": "assets/sprites/v3/resources/crystalQuartz.png",
       "size": [
@@ -7015,6 +7032,54 @@
       "status": "placeholder",
       "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
       "note": "Z14 L3: Hartowanie (kowadło, rozgrzany pręt, młot) – placeholder",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_hour_vial",
+      "file": "assets/sprites/v3/workshop/counter/item-hour-vial.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
+      "note": "D256 T1: Fiolka Godziny (fiolka-klepsydra z piaskiem, korek z woskiem) – placeholder do przerysowania",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_soul_wick",
+      "file": "assets/sprites/v3/workshop/counter/item-soul-wick.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
+      "note": "D256 T2: Knot Duszy (świeca z kości, blady płomyk Duszy) – placeholder do przerysowania",
+      "display_scale": 0.4,
+      "filter": "linear"
+    },
+    {
+      "id": "counter_credit_hour",
+      "file": "assets/sprites/v3/workshop/counter/item-credit-hour.png",
+      "size": [
+        240,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_waluty_15_11.py (waluty 15.11, Q-317)",
+      "note": "D256 T4: Godzina na Kredyt (weksel z klepsydrą i pieczęcią, łańcuch) – placeholder do przerysowania",
       "display_scale": 0.4,
       "filter": "linear"
     },
@@ -13849,6 +13914,23 @@
         72
       ],
       "_old_scale": 2
+    },
+    {
+      "id": "icon_card_long_night",
+      "file": "assets/sprites/v3/cards/art/demons_loan.png",
+      "size": [
+        216,
+        144
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Koperty i karty",
+      "status": "placeholder",
+      "source": "v3: replace/B.FATE_CARDS.demons_loan.art.png",
+      "note": "D256 T6 Długa Noc (karta pact Czerwonej Koperty) – placeholder ilustracją Pożyczki Demona 216×144; DO NARYSOWANIA: noc / klepsydra pod księżycem, dług Daniny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "alias_of": "card_art_demons_loan"
     },
     {
       "id": "card_art_the_key",

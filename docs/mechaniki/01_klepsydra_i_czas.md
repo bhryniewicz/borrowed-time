@@ -63,6 +63,15 @@ Tempo końcowe (kod M1): `Hourglass.rate() = stat(sand_rate_mult) × Π push_rat
 | Pact of Hours | pierwsze zabójstwo każdej Maszyny zatrzymuje piasek na 15 s | – | perki |
 | Borrowed Minute | +60 s przy 0 | raz na życie, przed Ostatnią Szansą | perki |
 | Ostatnia Szansa | +60 s przy 0 | 12 lat, raz na życie; One More Chance: 2 razy | `11` |
+| **D256 T1** Fiolka Godziny (Lada) | +30 s | 100 Krwi ×1,5^n, max 6 na życie | `08` |
+| **D256 T2** Knot Duszy (Lada) | +30 s | 60 Dusz ×1,5^n, max 6 | `08` |
+| **D256 T3** Nadpłata Daniny | +10 s | 2× kwota Daniny, max 6 | `17` |
+| **D256 T4** Godzina na Kredyt (Lada) | +60 s | 0 Krwi + dług: 2 Daniny +50%; max 2, nie w trakcie długu | `08`, `17` |
+| **D256 T5** Hymn Chóru (węzeł drzewka) | +15 s za Ocalonego w Chórze | stat `choir_join_sand_uses` (10) | `06`, `03` |
+| **D256 T6** Długa Noc (karta `pact`) | +180 s + dług 2 Daniny +50% | 1 w talii | `10`, `17` |
+| **D256 T7** Klepsydra z Popiołu (perk Blizn) | +10 s za spalone Trofeum | stat `trophy_burn_bonus_uses` (5) | `08` |
+
+**Wspólna ścieżka i limit zabójstw (D228, D256 – Mechanik 15.11.2026).** Piasek wchodzi tylko przez `Hourglass.add_sand` (zdarzenie `sand_added {source}`) albo `Hourglass.add_kill_sand` (to samo + okno limitu `kill_bonus_cap_s_per_min`). **W limicie zabójstw** (strumienie, które rosną z tempem gry): bazowe +1 s za zabójstwo, perki z `event_hook` na `hourglass.kill_capped_events` (P-026), podwójny łup `double_cycle_sand_s`, Kwarc w Pokucie (`crystals.quartz_penance_capped`), Piec (`trophies.burn_kill_capped`), Krew → piasek `blood_to_sand_s` (Z10). **Poza limitem** – wlewy skończone, każdy z twardym sufitem na życie: start, Upust (cena rosnąca), Lombard Ciała (sztuki raz), Ostatnia Szansa / Borrowed Minute (raz), karty (talia), Różaniec (fallback), oraz T1–T7 (limity zakupów/ładunków wyżej, razem ≤ ok. 15:20 przy pełnym wykupie). Żaden z T1–T7 nie zmienia `sand_rate_mult` ani nie omija capów Próby/Ocalonego. Gdyby Analityk zobaczył saldo > 0 w stosie – pierwsza dźwignia to wzrost ceny (×1,5 → ×1,7) albo limit (6 → 4), nie limit zabójstw.
 
 ### 2.4 Odpływy piasku
 

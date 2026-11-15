@@ -10,6 +10,10 @@
 # Kwota: dochod z ostatnich tribute.income_window_s (Krew + Dusze / tribute.souls_ratio; okno krotsze na starcie =
 #   czas, ktory minal) × tribute.income_s, zaokr. do 5; min tribute.min_blood. Dusze = souls_ratio × Krew (min
 #   tribute.min_souls). Bez wzrostu za kolejna (D225).
+# D256 (decyzja autora 15.11.2026): kwota × stat tribute_amount_mult × dlug (kolejka debt – efekty tribute_debt /
+#   sand_on_credit: Godzina na Kredyt, Dluga Noc; pozycja zdejmowana przy kazdym zadaniu, takze niezaplaconym –
+#   ROBOCZE). T3 Nadplata: pay(currency, overpay) – kwota × tribute.overpay_mult, zwykla splata + tribute.overpay_sand_s
+#   piasku (Hourglass.add_sand, poza limitem zabojstw), najwyzej tribute.overpay_limit na zycie.
 # Nastroj demona: licznik mood (+1 / −1) – w grze nie ma statu nastroju; pole mood_delta w zdarzeniach (ROBOCZE).
 # Dymek: DemonSystem.say(KIND_TRIBUTE) – poza limitem speech_gap_s, wypiera dialogi, w pauzie stoi.
 # Specyfikacja: docs/mechaniki/17_danina.md, API.md. Instancja: Run.tribute.
@@ -23,6 +27,10 @@ const SOURCE: StringName = &"tribute"
 const CURRENCIES: Array[StringName] = [&"blood", &"souls"]
 const WHY_NO_TRIBUTE: StringName = &"no_tribute"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
+## D256: limit Nadplat w zyciu (tribute.overpay_limit).
+const WHY_LIMIT: StringName = &"limit"
+## Zrodlo piasku z Nadplaty (sand_added.source).
+const SOURCE_OVERPAY: StringName = &"tribute_overpay"
 const KEY_SOON := "DEMON_TRIBUTE_SOON"
 const KEY_DEMAND := "DEMON_TRIBUTE_DEMAND"
 const KEY_PAID := "DEMON_TRIBUTE_PAID"
@@ -48,6 +56,12 @@ var mood: int = 0
 var paid_blood: int = 0
 var paid_souls: int = 0
 var sand_lost_ticks: int = 0
+## D256: dlug – mnozniki kwoty nastepnych Danin (debt[0] = najblizsze zadanie); Nadplaty i piasek z nich w zyciu.
+var debt: Array[float] = []
+var overpaid: int = 0
+var overpay_sand_ticks: int = 0
+## Mnoznik dlugu biezacego zadania (1.0 = bez dlugu) – payload i snapshot.
+var demand_debt_mult: float = 1.0
 ## Dochod: kubelki po 1 s (Krew, Dusze) – okno tribute.income_window_s; czas zycia na zegarze Daniny.
 var blood_buckets: Array[int] = []
 var souls_buckets: Array[int] = []
@@ -80,6 +94,10 @@ func start_life() -> void:
 	bucket_pos = 0
 	bucket_ticks = 0
 	clock_ticks = 0
+	debt = []
+	overpaid = 0
+	overpay_sand_ticks = 0
+	demand_debt_mult = 1.0
 	_schedule()
 
 
@@ -146,14 +164,49 @@ func income_per_s() -> float:
 	return (sb + (ss / ratio if ratio > 0.0 else 0.0)) / window
 
 
-## Kwoty zadania teraz: {blood, souls} (zaokr. do 5, minima z balance.json).
-func quote() -> Dictionary:
+## Kwoty zadania teraz: {blood, souls} (zaokr. do 5, minima z balance.json) × tribute_amount_mult × dlug
+## (debt_mult – domyslnie najblizsza pozycja kolejki debt; D256).
+func quote(debt_mult: float = -1.0) -> Dictionary:
 	var b := DB.balance
+	var mult := (debt_mult if debt_mult >= 0.0 else next_debt_mult()) * amount_mult()
 	var bl := maxi(int(b.get_value("tribute.min_blood", 0)),
 		ResolveSystem.round_currency(income_per_s() * float(b.get_value("tribute.income_s", 0.0))))
+	if not is_equal_approx(mult, 1.0):
+		bl = ResolveSystem.round_currency(bl * mult)
 	var so := maxi(int(b.get_value("tribute.min_souls", 0)),
 		ResolveSystem.round_currency(bl * float(b.get_value("tribute.souls_ratio", 1.0))))
 	return {"blood": bl, "souls": so}
+
+
+# --- dlug (D256: Godzina na Kredyt, Dluga Noc) ------------------------------------------------------------------
+
+## Stat tribute_amount_mult (perki, Kajdany; 1.0 bez efektow).
+func amount_mult() -> float:
+	return Run.effects.stat(&"tribute_amount_mult") if Run.effects != null else 1.0
+
+
+## Mnoznik dlugu najblizszego zadania (1.0 = brak).
+func next_debt_mult() -> float:
+	return debt[0] if not debt.is_empty() else 1.0
+
+
+func has_debt() -> bool:
+	return not debt.is_empty()
+
+
+## Efekt tribute_debt / sand_on_credit: nastepne `count` Danin × mult; dlugi na tych samych pozycjach sumuja
+## odchylenia (+50% i +50% = ×2.0 – perki/00 §5.2). false = Danina wylaczona albo count <= 0.
+func add_debt(count: int, mult: float, source: StringName) -> bool:
+	if not enabled() or count <= 0:
+		return false
+	for i in count:
+		if i < debt.size():
+			debt[i] += mult - 1.0
+		else:
+			debt.append(mult)
+	EventBus.emit(&"tribute_debt_added", {"source": String(source), "count": count, "mult": mult,
+		"debt": debt.duplicate(), "debt_left": debt.size()})
+	return true
 
 
 func _announce_ticks() -> int:
@@ -182,7 +235,11 @@ func _announce() -> void:
 
 
 func _demand() -> void:
-	var q := quote()
+	demand_debt_mult = 1.0
+	if not debt.is_empty():
+		demand_debt_mult = debt[0]
+		debt.remove_at(0)
+	var q := quote(demand_debt_mult)
 	blood = int(q["blood"])
 	souls = int(q["souls"])
 	state = DEMANDED
@@ -192,30 +249,64 @@ func _demand() -> void:
 	var deadline := DB.balance.ticks_to_s(total_ticks)
 	EventBus.emit(&"tribute_demanded", {"n": demanded, "blood": blood, "souls": souls, "deadline_s": deadline,
 		"income_per_s": income_per_s(), "miss_streak": miss_streak, "can_blood": Run.blood >= blood,
-		"can_souls": Run.souls >= souls})
+		"can_souls": Run.souls >= souls, "debt_mult": demand_debt_mult, "debt_left": debt.size(),
+		"amount_mult": amount_mult()})
 	if demon != null:
 		demon.withdraw_kind(DemonSystem.KIND_TRIBUTE)
 		demon.say(DemonSystem.KIND_TRIBUTE, KEY_DEMAND, deadline, {"blood": blood, "souls": souls},
 			{"id": "pay_tribute"}, SOURCE)
 
 
-## {ok, why} dla akcji pay_tribute.
-func can_pay(currency: StringName) -> Dictionary:
+## {ok, why} dla akcji pay_tribute (overpay – D256 T3: limit Nadplat, cena × overpay_mult).
+func can_pay(currency: StringName, overpay: bool = false) -> Dictionary:
 	if state != DEMANDED or not CURRENCIES.has(currency):
 		return {"ok": false, "why": WHY_NO_TRIBUTE}
-	if Run.currency_value(currency) < price(currency):
+	if overpay and overpaid >= overpay_limit():
+		return {"ok": false, "why": WHY_LIMIT}
+	if Run.currency_value(currency) < price(currency, overpay):
 		return {"ok": false, "why": WHY_NO_CURRENCY}
 	return {"ok": true, "why": &""}
 
 
-func price(currency: StringName) -> int:
-	return blood if currency == &"blood" else (souls if currency == &"souls" else 0)
+func price(currency: StringName, overpay: bool = false) -> int:
+	var base := blood if currency == &"blood" else (souls if currency == &"souls" else 0)
+	if not overpay:
+		return base
+	return ResolveSystem.round_currency(base * float(DB.balance.get_value("tribute.overpay_mult", 1.0)))
+
+
+## Params akcji pay_tribute: {currency} albo {currency, overpay: true} (D256).
+static func action_params(currency: StringName, overpay: bool) -> Dictionary:
+	return {"currency": String(currency), "overpay": true} if overpay else {"currency": String(currency)}
+
+
+## Podglad akcji pay_tribute: lata, czas do konca okna, piasek Nadplaty, licznik i limit Nadplat.
+func action_preview(overpay: bool) -> Dictionary:
+	return {"years": float(DB.balance.get_value("tribute.paid_years", 0.0)),
+		"deadline_s": DB.balance.ticks_to_s(maxi(0, left_ticks)), "sand_s": overpay_sand_s() if overpay else 0.0,
+		"overpaid": overpaid, "overpay_limit": overpay_limit()}
+
+
+func overpay_limit() -> int:
+	return int(DB.balance.get_value("tribute.overpay_limit", 0))
+
+
+func overpay_sand_s() -> float:
+	return float(DB.balance.get_value("tribute.overpay_sand_s", 0.0))
 
 
 ## Zaplata (sprawdz can_pay): waluta, +paid_years lat (YearsSystem, zrodlo tribute), seria strat 0, nastroj +1.
-func pay(currency: StringName) -> Dictionary:
-	var amount := price(currency)
+## overpay (D256 T3): kwota × overpay_mult i +overpay_sand_s piasku (zrodlo tribute_overpay, poza limitem zabojstw).
+func pay(currency: StringName, overpay: bool = false) -> Dictionary:
+	var amount := price(currency, overpay)
 	Run.spend(currency, amount, SOURCE)
+	var sand_given := 0.0
+	if overpay:
+		overpaid += 1
+		var before := Run.sand_ticks
+		Hourglass.add_sand(DB.balance.s_to_ticks(overpay_sand_s()), SOURCE_OVERPAY)
+		overpay_sand_ticks += Run.sand_ticks - before
+		sand_given = DB.balance.ticks_to_s(Run.sand_ticks - before)
 	paid += 1
 	miss_streak = 0
 	var delta := int(DB.balance.get_value("tribute.mood_paid", 0))
@@ -228,7 +319,8 @@ func pay(currency: StringName) -> Dictionary:
 	if Run.years_sys != null:
 		Run.years_sys.add_years(yrs, SOURCE)
 	var p := {"n": demanded, "currency": String(currency), "amount": amount, "years": yrs, "mood_delta": delta,
-		"mood": mood, "left_s": DB.balance.ticks_to_s(maxi(0, left_ticks)), "paid": paid}
+		"mood": mood, "left_s": DB.balance.ticks_to_s(maxi(0, left_ticks)), "paid": paid, "overpay": overpay,
+		"sand_s": sand_given, "overpaid": overpaid, "debt_mult": demand_debt_mult}
 	EventBus.emit(&"tribute_paid", p)
 	_close(KEY_PAID)
 	return p
@@ -287,6 +379,15 @@ func to_json() -> Dictionary:
 		"interval_s": interval_s(), "n": demanded, "paid": paid, "missed": missed, "miss_streak": miss_streak,
 		"mood": mood, "miss_s": miss_penalty_s(miss_streak + 1), "can_blood": bool(can_pay(&"blood")["ok"]),
 		"can_souls": bool(can_pay(&"souls")["ok"]),
+		# D256: dlug (pasek w HUD: „nastepne N Danin +X%”) i Nadplata (przycisk PAY ×2).
+		"debt": debt.duplicate(), "debt_left": debt.size(), "debt_next_mult": next_debt_mult(),
+		"debt_mult": demand_debt_mult if state == DEMANDED else next_debt_mult(),
+		"amount_mult": amount_mult(),
+		"overpay_mult": float(DB.balance.get_value("tribute.overpay_mult", 1.0)), "overpay_sand_s": overpay_sand_s(),
+		"overpaid": overpaid, "overpay_limit": overpay_limit(),
+		"overpay_blood": price(&"blood", true), "overpay_souls": price(&"souls", true),
+		"can_overpay_blood": bool(can_pay(&"blood", true)["ok"]),
+		"can_overpay_souls": bool(can_pay(&"souls", true)["ok"]),
 	}
 
 
@@ -297,3 +398,5 @@ func settle(summary: Dictionary) -> void:
 	summary["tribute_paid_blood"] = paid_blood
 	summary["tribute_paid_souls"] = paid_souls
 	summary["tribute_sand_lost_s"] = DB.balance.ticks_to_s(sand_lost_ticks)
+	summary["tribute_overpaid"] = overpaid
+	summary["tribute_overpay_sand_s"] = DB.balance.ticks_to_s(overpay_sand_ticks)

@@ -1,4 +1,4 @@
-# Drzewo Blizn – 34 perki globalne (na zawsze, za Blizny; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
+# Drzewo Blizn – 35 perków globalnych (34 + Ash Hourglass, D256 T7) (na zawsze, za Blizny; po D2/D17 **4 węzły do wypełnienia – projektant perków zapisuje od razu do danych, D17b**)
 
 > Kanon: `../DECYZJE.md` 2.10 (B1–B6), sekcja 3 (zamienniki), 2.16 (D1, D2, D6, D13, D13b, D17, D17b, D18, D19, D20). Źródło treści: `../zrodla/Perki_Drzewo_Blizn.md` (27.10, decyzje 25–27 z 28.10). **Efekty poniżej są przemapowane na aktualne mechaniki** (Zsyp zamiast kolejki, Chór zamiast Celi, Próby bez zakładów, rekrutacja zamiast Nawrócenia, Zaplecze zamiast Warsztatu-schematu). Treść perków robocza (Perki dec. 6, 22). Zasady składania efektów i rejestr statów: `00_zasady_projektowania_perkow.md`.
 
@@ -70,6 +70,7 @@ Uwagi: Kept Sketch usunięty (D17 – łamał S5); gałąź Kreślarz ma 3 perki
 | II | **Red Crowd** (D240) | Pierwszy skazaniec każdej fali jest Zatwardziały (Krew-only) | 14 | `add wave_lead_hardened 1` | `ripe_sinners` | `icon_perk_ripe_sinners` |
 | III ★ | **Richer Damned** | Ofiary w masce i w worku dają +20% łupu | 16 | `mult valuation_mult_masked 1.2` | `richer_damned` | `icon_perk_richer_damned` |
 | IV | **Pale Crowd** (D240) | Fale 15% szybsze i Skruszeni (Dusze-only) 2× częściej | 24 | `mult wave_interval_mult 0.85`; `mult victim_weight_mult_contrite 2` | `open_door` | `icon_perk_open_door` |
+| III (bok) | **Ash Hourglass** (PL: Klepsydra z Popiołu; D256 T7, 15.11) | Każde Trofeum spalone w Piecu dolewa +0:10 piasku, 5 razy w życiu (≤ 0:50; poza capem zabójstw, D228). Wymaga Red Crowd, nie bramkuje Paktu | 16 | `add trophy_burn_bonus_sand_s 10`; `add trophy_burn_bonus_uses 5` | `ash_hourglass` | `icon_perk_turned_glass` (placeholder; docelowo `icon_perk_ash_hourglass`) |
 
 Uwagi: Longer Queue nie zmienia ceny kolejnych pierścieni z Tłumu (pierścień = poziom Tłumu, cena następnego poziomu 40/80/160/320, liczy od liczby **dokupionych** – D28); od 14.11 pierścienie kuje się **tylko w Ladzie Demona** (D207/D220, napis `RING n` na ścianie znika) – Longer Queue to pierścień startowy, nie zakup, więc zostaje bez zmian. Sin Revealed usunięty (D17), zamiennik Ripe Sinners (D17b); od 14.11 grzechy usunięte z gry całkowicie (D206/D218) – żaden perk ich nie używał, nazwa Ripe Sinners („grzesznicy” = Potępieni) zostaje. Richer Damned: warianty `plain / mask / sack` (O7) muszą być w danych ofiary (`Damned.variant`), nie tylko w grafice; rozkład 40/30/30 `# ROBOCZE`. Open Door mnoży się z Tłumem/Sitem (O2).
 

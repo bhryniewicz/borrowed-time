@@ -337,6 +337,28 @@ Po co: dziś żaden bot nie odkłada – pierwsza Danina spłacona w 0,46, autom
 Kontrakt: tylko akcje z `GameAPI.available_actions()` (wym. 4); czytanie `snapshot().run.tribute` (`state`, `next_s`, `quote`).
 Blokuje: nie.
 
+### Q-315 · od: kustosz (D255–D258) → do: mechanik · 2026-11-15
+Potrzeba: wdrożyć `perki/propozycja_2026-11-15_drzewko_waluty_i_czas.md` §1.6 i §5: (1) `MachineNodeDef`: `cost_blood`, `cost_souls`, `cost_sand_s` (dopłata); `balance.json → upgrade_tree`: `price_mode=currency` (obok `formula`/`node`), `currency_by_branch {drive: blood, floor: blood, spring: souls, hook: souls}`, klucze cen i dopłat (`cost_blood_base` 20, `cost_souls_base` 12, `cost_growth` 1,6, `notable_*`, `keystone_*`, `notable_sand_s` 15, `keystone_sand_s` 45), walidator, snapshot trójki cen, powody `need_blood/need_souls/need_sand` w `GameAPI.decide`; (2) pozycje Lady `hour_vial`, `soul_wick`, `credit_hour` (`data/counter_items.json`, efekt `add_sand_instant`, limity i ceny ×1,5 z §2.1); (3) `pay_tribute {overpay:true}` (+0:10, 2× kwota) i stat `tribute_amount_mult` (mult 1,0); (4) zdarzenia `survivor_to_choir`, `trophy_burned` w `API.md` + licznik ładunków (`charges`) dla T5/T7; (5) wpisy `planned` w `effects_catalog.json`; (6) prośba do Reżysera o `tools/data/gen_upgrade_nodes.py` (pola walutowe). Testy GUT, wpis w `API.md`.
+Po co: D255 (drzewko za waluty), D256 (T1–T7), cele D258. Boty Analityka mają reguły „kup węzeł po rezerwie Krwi na Maszyny”.
+Kontrakt: nazwy jak wyżej; liczby w `balance.json`, nie w kodzie; wlewy skończone (D228), nie liczą się do `kill_bonus_cap_s_per_min`.
+Blokuje: tak (Q-316 dane, Q-317 UI, Q-318 pomiar).
+
+### Q-316 · od: kustosz (D255–D258) → do: projektant perków · 2026-11-15
+Potrzeba: (1) dane cen drzewka wg D255 / §1.3 propozycji (po wdrożeniu generatora przez Reżysera: `tools/data/gen_upgrade_nodes.py`); dopłaty piasku 15 s NOTABLE / 45 s KEYSTONE; `docs/perki/02_drzewko_maszyny.md` §2.1 i `balans.md` (ceny w walutach zamiast sekund); (2) **T5 Hymn Chóru** – `extra` węzła SURVIVOR k=3 (FLOOR); **T6 Długa Noc** – karta `pact` Czerwonej Koperty (talia 1 szt., +3:00, kara 2 Daniny +50%); **T7 Klepsydra z Popiołu** – nowy perk Drzewa Blizn (gałąź `victims`, +0:10 za spalone Trofeum, 5×, cena wg D226; **35. perk** – zaktualizować liczniki w `docs/perki/`); (3) **nowa premia `hook_rc_3`** zamiast +15 cap zabójstw (`extra[0].value` 0, D257): np. dodatkowy limit Okupu albo Dusze – propozycja do akceptacji autora; (4) teksty `UPG_PRICE_BLOOD/_SOULS/_SAND`, `PERK_*`, `CARD_*` PL/EN; nowe id `missing` w `data/assets.json` (`icon_item_hour_vial`, `icon_item_soul_wick`, `icon_card_long_night`); żaden perk `grant_on_life_start` nie przekracza 20 Krwi.
+Po co: D255–D257.
+Kontrakt: tylko efekty z `effects_catalog.json` (`planned` → po Q-315 `implemented`).
+Blokuje: częściowo (T5–T7 czekają na Q-315).
+
+### Q-318 · od: kustosz (D255–D258) → do: analityk · 2026-11-15
+Potrzeba: po Q-315/Q-316 pomiar celów D258 – mediana i p10 `life_length_s` (nowe/średnie konta × 3 style), `net_drain_s_per_s` w oknach 5 min (0,60 → ≤ 0,25 do 20. min), wygrany run ok. 60 min, `time_to_first_notable_s` i pierwszy zakup ≥ 45 s, niewydana Krew/Dusze, `time_to_threshold_s` per styl; scenariusze (a)–(e) z §3 propozycji (`price_mode=currency` vs piasek; sweep `cost_growth` 1,4/1,6/1,8 i cen ×0,7/×1/×1,4; T1–T7 osobno i stos; P-098 po zmianie walut); reguły botów „kup węzeł po rezerwie”. **Skoordynować z wynikami drugiego Analityka (równoległa sesja na `main`, pomiary ujścia Krwi / długości życia, np. P-099–P-104)** – nie dublować scenariuszy; P-097 i P-095 rozstrzygnięte (D255, D257).
+Po co: strojenie liczb ROBOCZYCH, M13.
+Kontrakt: tylko nadpisania w pamięci, bez zmian danych; wyniki jako podsumowania.
+Blokuje: nie.
+
+### Q-319 · od: kustosz (D255–D258) → do: projektant perków / autor · 2026-11-15
+Potrzeba: **przebudowa drzewka Maszyny jako całości** – autor 15.11: „drzewko perków działa nie za dobrze, ale to przy kolejnych iteracjach”. Bez decyzji i bez terminu; punkt wyjścia: nierówne efekty gałęzi (P-097: krwawy/duszny prawie nic, gałęzie pol-na-pol rozpędzają życie), P-098 (Hartowanie), `perki/propozycja_2026-11-15_drzewko_waluty_i_czas.md`. Autor wskaże kierunek; do tego czasu stoi D255.
+Blokuje: nie.
+
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.

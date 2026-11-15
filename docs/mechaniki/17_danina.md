@@ -44,6 +44,8 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 30 s wcześniej (
 8. **Brak spłaty:** po `decide_s` → seria +1, `Hourglass.remove_sand(miss_penalty_s(), tribute, floor miss_floor_s)` (D248), `mood += mood_missed`, `tribute_missed {n, blood, souls, sand_lost, sand_requested_s, streak, mood_delta, mood, missed}`; kwestia `DEMON_TRIBUTE_MISSED`.
 9. **Dymek:** rodzaj `tribute` – jak oferta: wypiera bieżący dialog (wraca na początek kolejki), stoi w pauzie, poza limitem `demon.speech_gap_s`, `ttl` bez czasu pisania; nie przechodzi na kolejne życie (`carry_over`).
 10. **Koniec życia** w oknie: nic (Danina przepada bez kary).
+11. **Dług (D256, decyzja autora 15.11.2026 (D255+)).** `debt: Array[float]` – mnożniki kwoty kolejnych żądań. Efekt `tribute_debt {count, mult}` albo `sand_on_credit {value, count, mult}` (Godzina na Kredyt z Lady, karta Długa Noc) dopisuje `mult` na pozycjach 0…count−1 (istniejąca pozycja: `+= mult − 1` – dwa długi +50% = +100%) → `tribute_debt_added {source, count, mult, debt, debt_left}`. Przy każdym żądaniu zdejmowana jest pozycja 0 (`tribute_demanded.debt_mult`) – **także gdy Danina nie zostanie zapłacona** (dług „spłaca się samoistnie”, ROBOCZE, Mechanik). Kwota żądania = `quote(debt_mult)` × stat `tribute_amount_mult` (mult 1,0, 0,5–3; perki/Kajdany). Danina wyłączona (`tribute.enabled` false) → efekty długu zwracają false (Kredyt `no_tribute`, karta → `fallback_card`).
+12. **Nadpłata (D256 T3).** `pay_tribute {currency, overpay: true}` – kwota × `tribute.overpay_mult` (2; jedna waluta), zwykła spłata (lata, nastrój, seria) **i** `Hourglass.add_sand(overpay_sand_s 0:10, tribute_overpay)` – poza limitem zabójstw; najwyżej `overpay_limit` (6) na życie (`why limit`). Mieszanie walut (P-094) – poza tym zakresem.
 
 ### 2.3 Stany
 
@@ -63,13 +65,16 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 30 s wcześniej (
 - **Oferta demona (schematy, Drobny Druk) w trakcie:** Danina czeka w kolejce za ofertą; przyciski zapłaty działają z `run.tribute` niezależnie od dymka (D228).
 - **Zapis życia:** stan `TributeSystem` w zapisie (generyczny `SaveCodec`).
 - **Pozycja Lady „Danina”** – usunięta (D223).
+- **Dług a brak spłaty (D256):** pozycja długu przepada razem z żądaniem; kara piaskiem liczona normalnie (bez mnożnika długu). Kredyt niedostępny, dopóki kolejka długu niepusta.
+- **Nadpłata przy 0 piasku:** nie dotyczy – zapłata w oknie żądania, piasek dodawany od razu.
 
 ## 4. Na ekranie
 
 - Licznik stały (feedback 14.11.2026): `run.tribute.next_in_s` (do następnego żądania; 0 w trakcie), `cycle_s`, `progress` (0–1), `announce_s`, `announced`, `demanded` – UI pokazuje odliczanie przez cały cykl (Grafik).
 - Dymek demona na środku dołu (D212): zapowiedź `TRIBUTE IN 0:30` (`DEMON_TRIBUTE_SOON`), potem żądanie z dwoma przyciskami `PAY · N` (Krew) i `PAY · N` (Dusze) i paskiem odliczania 15 s (`alarm`).
 - Przyciski zapłaty dostępne **nad każdym panelem, który nie pauzuje** (D228) – czytają `run.tribute`, wołają `GameAPI.decide({id: pay_tribute, params: {currency}})`.
-- Szczegóły odczytów: `API.md` §4.12.
+- D256: przycisk `PAY ×2` (`ACTION_PAY_TRIBUTE_OVERPAY`) – `run.tribute.overpay_blood/_souls`, `can_overpay_blood/_souls`, `overpaid`/`overpay_limit`, `overpay_sand_s`; pasek długu w HUD – `run.tribute.debt_left`, `debt_next_mult` („następne N Danin +X%”).
+- Szczegóły odczytów: `API.md` §4.12, §4.14.
 
 ## 5. Dane i kod
 
@@ -78,7 +83,8 @@ Co półtorej minuty demon przychodzi po swoje: zapowiada się 30 s wcześniej (
 | System | `TributeSystem` (`scripts/systems/tribute_system.gd`, `Run.tribute`) | `tick()` poza pauzą, `start_life()`, `interval_s()`, `income_per_s()`, `quote()`, `can_pay(cur)`, `price(cur)`, `pay(cur)`, `to_json()`, `settle(summary)` |
 | `balance.json` | `tribute.*` | §2.1 |
 | Akcja | `pay_tribute {currency: blood|souls}` (kind `tribute`) | koszt `{blood|souls: N}`, `why_disabled` `no_currency`; poza oknem akcji nie ma (`decide` → `not_available`); `preview {years, deadline_s}` |
-| Zdarzenia | `tribute_announced`, `tribute_demanded`, `tribute_paid`, `tribute_missed` | §2.2 |
+| Zdarzenia | `tribute_announced`, `tribute_demanded`, `tribute_paid`, `tribute_missed`, `tribute_debt_added` (D256) | §2.2 |
+| D256 | `pay_tribute {currency, overpay: true}`; efekty `tribute_debt`, `sand_on_credit`; stat `tribute_amount_mult`; `tribute.overpay_mult/overpay_sand_s/overpay_limit` | §2.2 p. 11–12, `API.md` §4.14 |
 | Snapshot | `run.tribute` | `{enabled, state, left_s, total_s, next_s, deadline_s, blood, souls, quote, income_per_s, interval_s, n, paid, missed, miss_streak, mood, can_blood, can_souls}` |
 | Podsumowanie | `summary` | `tribute_demanded`, `tribute_paid`, `tribute_missed`, `tribute_paid_blood`, `tribute_paid_souls`, `tribute_sand_lost_s` |
 | Teksty | `ACTION_PAY_TRIBUTE`, `DEMON_TRIBUTE_SOON/DEMAND/PAID/MISSED` | `locale/strings.csv` |
@@ -96,6 +102,7 @@ Brak osobnej flagi (ROBOCZE) – zapowiedź Daniny sama tłumaczy. Kandydat: `FI
 | Waluta spłaty | `tribute_paid.currency` | jedna waluta > 80% (F8) |
 | Lata z Daniny | Σ `years_changed{source: tribute}` / Próg | inne niż raport Z26 (×0,95–1,2) |
 | Piasek stracony | Σ `tribute_missed.sand_lost` | > 10% długości życia |
+| D256: Nadpłaty i dług | `tribute_paid {overpay}`, `summary.tribute_overpaid`, `tribute_overpay_sand_s`; `tribute_debt_added`, `tribute_demanded.debt_mult` | saldo piasku z wlewów T1–T7 > 0 w stosie (D228) |
 
 ## 8. Poza MVP / odrzucone
 
@@ -120,3 +127,4 @@ Brak osobnej flagi (ROBOCZE) – zapowiedź Daniny sama tłumaczy. Kandydat: `FI
 - [x] `pay_tribute souls`, `no_currency`, `not_available` poza oknem
 - [x] brak spłaty −20 s, drugi z rzędu −40 s, seria
 - [x] pauza zatrzymuje zegar Daniny; D227 – lata nie rosną z czasem; snapshot `run.tribute`
+- [x] D256 (`test_time_for_currency.gd`): Kredyt → dług [1,5, 1,5], `debt_active`, dwa żądania +50%, pozycja zdjęta także bez spłaty, limit 2; Długa Noc (ścieżki `cards.*`) i sumowanie długów; `tribute_amount_mult`; Nadpłata 2× + 0:10 poza limitem zabójstw, `{currency}` = zwykła spłata, `limit`

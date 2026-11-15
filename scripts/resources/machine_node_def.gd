@@ -28,8 +28,12 @@ const LANES := 3
 @export_range(0, 5) var rank: int = 1
 ## Kod toru (hs, sp, dc, bc, bl, tt, rg, wv, so, tr, sv, at) albo keystone/notable – teksty STAT_<KOD>_*.
 @export var code: StringName = &""
-## Cena w sekundach piasku (round5(cost_base × cost_growth^k), NOTABLE / KEYSTONE z balance.json → upgrade_tree).
-## UpgradeTreeSystem bierze cene z tego pola tylko przy upgrade_tree.price_mode = "node" – inaczej ze wzoru. # ROBOCZE
+## D255 (15.11.2026): cena w walucie galezi (upgrade_tree.currency_by_branch: drive/floor Krew, spring/hook Dusze) –
+## dokladnie jedno z cost_blood / cost_souls > 0; cost_sand_s = doplata piasku (NOTABLE 15 s, KEYSTONE 45 s, zwykle 0).
+## Generator wpisuje wzor price_mode currency (balance.json → upgrade_tree); UpgradeTreeSystem bierze ceny z tych pol
+## tylko przy price_mode = "node" – inaczej ze wzoru (currency; formula = dawna cena w piasku). # ROBOCZE
+@export var cost_blood: int = 0
+@export var cost_souls: int = 0
 @export var cost_sand_s: int = 0
 ## Glowny efekt: stat z rejestru, op add|mult|set, wartosc w jednostkach statu (mult 0.98 = −2%). # ROBOCZE (D3)
 @export var stat: StringName = &""
@@ -92,7 +96,7 @@ func to_json() -> Dictionary:
 		"requires_all": requires_all.map(func(n: StringName) -> String: return String(n)),
 		"effects": effects.duplicate(true),
 		"name_key": name_key, "icon_id": String(icon_id), "pos": [pos.x, pos.y], "gear_size": gear_size,
-		"status": String(status), "cost_sand_s": cost_sand_s,
+		"status": String(status), "cost_blood": cost_blood, "cost_souls": cost_souls, "cost_sand_s": cost_sand_s,
 	}
 
 
@@ -105,7 +109,7 @@ func _validate() -> PackedStringArray:
 	if not STATUSES.has(status):
 		out.append("status '%s' spoza %s" % [status, STATUSES])
 	if kind == &"hub":
-		if branch != &"" or stat != &"" or cost_sand_s != 0:
+		if branch != &"" or stat != &"" or cost_sand_s != 0 or cost_blood != 0 or cost_souls != 0:
 			out.append("hub bez galezi, statu i ceny")
 		return out
 	if not BRANCHES.has(branch):
@@ -119,8 +123,10 @@ func _validate() -> PackedStringArray:
 		out.append("ring < 0")
 	if rank < 1 or rank > MAX_RANK:
 		out.append("rank %d poza 1–%d" % [rank, MAX_RANK])
-	if cost_sand_s <= 0:
-		out.append("cost_sand_s <= 0")
+	if cost_blood < 0 or cost_souls < 0 or cost_sand_s < 0:
+		out.append("ujemna cena")
+	if (cost_blood > 0) == (cost_souls > 0):
+		out.append("cena w dokladnie jednej walucie (cost_blood albo cost_souls > 0 – D255)")
 	if neighbors.is_empty():
 		out.append("brak sasiadow")
 	if neighbors.has(id):

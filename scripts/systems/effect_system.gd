@@ -37,13 +37,13 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 ## Typy M9 (Lata, Kajdany) – _apply_m9.
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life", &"seal_shackle", &"break_shackle",
 	&"last_chance_arm"]
-## Typy feedbacku 14.11.2026 (Lada +1 SLOT, HARTOWANIE) – _apply_fb.
-const FB_TYPES: Array[StringName] = [&"add_floor_slot", &"machine_temper"]
+## Typy feedbacku 14.11.2026 (Lada +1 SLOT, HARTOWANIE) i D256 (dlug Daniny: tribute_debt, sand_on_credit) – _apply_fb.
+const FB_TYPES: Array[StringName] = [&"add_floor_slot", &"machine_temper", &"tribute_debt", &"sand_on_credit"]
 ## Typy M10 (drzewko Maszyny) – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"upgrade_stat_mod", &"cycle_double"]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
-	"count", "every_s", "uses"]
+	"count", "every_s", "uses", "mult"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
 ## EnvelopeSystem (envelope_buy, bad_card), MachineSystem (crystal_insert).
 const ON_LOOT: StringName = &"loot"
@@ -712,9 +712,24 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 ## Feedback 14.11.2026: add_floor_slot (Lada „+1 SLOT” – limit wspolny z Kluczem), machine_temper (HARTOWANIE –
 ## params.machine z Lady).
 func _apply_fb(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if type == &"tribute_debt" or type == &"sand_on_credit":
+		return _apply_credit(type, effect, source)
 	if type == &"add_floor_slot":
 		return Run.backroom != null and Run.backroom.add_floor_slot(source)
 	return Run.machines != null and Run.machines.temper(int(effect.get("machine", -1)), source)
+
+
+## D256 (decyzja autora 15.11.2026): tribute_debt {count, mult} – dlug na nastepne Daniny (TributeSystem.add_debt);
+## sand_on_credit {value, count, mult} – +value s piasku teraz (Hourglass.add_sand, poza limitem zabojstw) i ten sam
+## dlug (Godzina na Kredyt, Dluga Noc). false (nic nie dodane) przy wylaczonej Daninie albo count <= 0.
+func _apply_credit(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	if Run.tribute == null or not Run.tribute.enabled() or int(effect.get("count", 0)) <= 0:
+		return false
+	if not Run.tribute.add_debt(int(effect.get("count", 0)), float(effect.get("mult", 1.0)), source):
+		return false
+	if type == &"sand_on_credit":
+		Hourglass.add_sand(DB.balance.s_to_ticks(float(effect.get("value", 0.0))), source)
+	return true
 
 
 ## Z08 (D207, D220): Tlum / Sito / kucie pierscieni tylko z Lady – CounterSystem juz zaplacil. false = max.

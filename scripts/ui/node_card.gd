@@ -1,7 +1,8 @@
 # NodeCard (M10) – karta wybranego węzła drzewka Maszyny w prawym panelu (makieta machine-hd-screen.png, sekcja
 # „Ekrany · Perki w grze”): `DRIVE · RING 3` + `TIER II`, zębatka ×4 na siatce, nazwa premii i wartość, stan, opis
-# (Pixelify 22), wiersz `TOTAL · SPEED +4% → +7%` (z `total` systemu – UI nie liczy, F9), cena `SAND · PAID AT
-# ONCE 0:20` (brak piasku: cena `alarm` + `YOU HAVE m:ss`), przycisk `INSTALL · 0:20` (ButtonLg) →
+# (Pixelify 22), wiersz `TOTAL · SPEED +4% → +7%` (z `total` systemu – UI nie liczy, F9), cena w walucie gałęzi
+# (D255: chipy `cost` – kropla Krwi / płomyk Duszy, dopłata piasku NOTABLE/KEYSTONE; brak środków: liczba `alarm` +
+# `YOU HAVE n`), przycisk `INSTALL · 20` z ikoną waluty (ButtonLg) →
 # `install_requested` (ekran woła `GameAPI.decide(buy_upgrade)`); zablokowany przycisk z powodem.
 class_name NodeCard
 extends VBoxContainer
@@ -94,7 +95,10 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 		info.add_child(UiBits.label(CogBits.node_value(n, false), &"LabelPlaque"))
 		var reqs: Array = n.get("requirements", []) if st != "installed" else []
 		var blocked := st == "locked" and not reqs.is_empty() and not UpgradeTreeScreen.req_met(reqs)
-		var stl := UiBits.label(tr("UI_UT_STATE_LOCKED_REQ" if blocked else "UI_UT_STATE_%s" % st.to_upper()),
+		var st_key := "UI_UT_STATE_LOCKED_REQ" if blocked else "UI_UT_STATE_%s" % st.to_upper()
+		if st == "poor" and CogBits.short_of(str(act.get("why_disabled", ""))) != "":  # D255: której waluty brakuje
+			st_key = "WHY_%s" % str(act["why_disabled"]).to_upper()
+		var stl := UiBits.label(tr(st_key),
 			&"LabelLabel",
 			Pal.ALARM if st == "poor" else (Pal.BONE if st != "locked" else Pal.FLESH))
 		stl.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -114,7 +118,7 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 	if CogBits.is_hub(n):
 		return
 	col.add_child(_total_row(n))
-	col.add_child(_price_row(n, st, sand_s))
+	col.add_child(_price_row(n, st, act, sand_s))
 	add_child(_button(n, st, act, sand_s))
 
 
@@ -158,37 +162,96 @@ func _total_line(stat_label: String, t: Dictionary, unit: String, installed: boo
 	return r
 
 
-func _price_row(n: Dictionary, st: String, sand_s: float) -> Control:
-	var col := UiBits.vbox(4)
-	var r := UiBits.hbox(10)
-	r.add_child(_grow(UiBits.label(tr("UI_UT_PAID"), &"LabelLabel", Pal.BONE_SHADE)))
-	r.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(21, 24)))
-	var price := float(n.get("price", n.get("cost_sand_s", 0)))
-	r.add_child(UiBits.label(CogBits.price_text(price), &"LabelPlaque", Pal.ALARM if st == "poor" else Pal.BONE))
-	col.add_child(r)
-	if st == "poor":
-		var have := UiBits.label(tr("UI_UT_HAVE_FMT").format({"t": CogBits.price_text(sand_s)}), &"LabelLabel",
+## D255: `PRICE · PAID AT ONCE` + chipy ceny (`cost` systemu: kropla Krwi / płomyk Duszy, ramka w kolorze waluty;
+## dopłata piasku NOTABLE/KEYSTONE osobnym chipem z klepsydrą). Brak środków (`why` need_*): liczba `alarm` +
+## `YOU HAVE n` w tej walucie (odczyt Run / Hourglass – nic nie liczymy).
+func _price_row(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Control:
+	var col := UiBits.vbox(6)
+	var why := _why(st, act)
+	var chips := CogBits.cost_row(n, why, &"LabelTitle", 1.5)
+	var c: Dictionary = n.get("cost", {})
+	var two := int(c.get("sand_s", 0)) > 0 and (int(c.get("blood", 0)) > 0 or int(c.get("souls", 0)) > 0)
+	if two:  # waluta + dopłata piasku: napis nad chipami (karta 436 px)
+		col.add_child(UiBits.label(tr("UI_UT_PRICE"), &"LabelLabel", Pal.BONE_SHADE))
+		chips.alignment = BoxContainer.ALIGNMENT_END
+		chips.add_theme_constant_override(&"separation", 10)
+		col.add_child(chips)
+	else:
+		var r := UiBits.hbox(10)
+		r.add_child(_grow(UiBits.label(tr("UI_UT_PRICE"), &"LabelLabel", Pal.BONE_SHADE)))
+		r.add_child(chips)
+		col.add_child(r)
+	var short := CogBits.short_of(why)
+	if st == "poor" and short != "":
+		var have := UiBits.label(tr("UI_UT_HAVE_FMT").format({"t": _have_text(short, sand_s)}), &"LabelLabel",
 			Pal.ALARM)
 		have.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		col.add_child(have)
 	return col
 
 
+## Powód braku środków: z akcji (`why_disabled`), a gdy akcji nie ma – brak.
+static func _why(st: String, act: Dictionary) -> String:
+	return str(act.get("why_disabled", "")) if st == "poor" else ""
+
+
+static func _have_text(cur: String, sand_s: float) -> String:
+	match cur:
+		"blood":
+			return tr_cur("UI_UT_AMOUNT_BLOOD_FMT", Run.blood)
+		"souls":
+			return tr_cur("UI_UT_AMOUNT_SOULS_FMT", Run.souls)
+	return CogBits.price_text(sand_s)
+
+
+static func tr_cur(key: String, v: int) -> String:
+	return TranslationServer.translate(key).format({"n": v})
+
+
+## Kwota na przycisku: waluta gałęzi (+ dopłata `+0:15`); tryb `formula` – `m:ss`.
+static func _cost_label(n: Dictionary) -> String:
+	var c: Dictionary = n.get("cost", {})
+	var parts := PackedStringArray()
+	for cur: String in ["blood", "souls"]:
+		if int(c.get(cur, 0)) > 0:
+			parts.append(CogBits.cost_text(cur, int(c[cur])))
+	var sand := float(c.get("sand_s", n.get("price", 0)))
+	if sand > 0.0 or parts.is_empty():
+		parts.append(CogBits.cost_text("sand", sand, not parts.is_empty()))
+	return " ".join(parts)
+
+
+## Główna waluta ceny (`currency` systemu; brak – piasek).
+static func _main_cur(n: Dictionary) -> String:
+	var cur := str(n.get("currency", ""))
+	return cur if cur in ["blood", "souls", "sand"] else "sand"
+
+
 func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> PlaqueButton:
 	var ok := bool(act.get("enabled", false))
 	var b := PlaqueButton.make("", Vector2(0, 75), ok)
 	b.focus_mode = Control.FOCUS_NONE
-	var price := float(n.get("price", n.get("cost_sand_s", 0)))
+	var icon_cur := _main_cur(n)
 	match st:
 		"installed":
 			b.text = tr("UI_UT_BTN_INSTALLED")
+			icon_cur = ""
 		"locked":
 			b.text = tr("UI_UT_BTN_LOCKED")
+			icon_cur = ""
 		"poor":
-			# F9: brak piasku liczbą – ile brakuje do ceny (różnica do wyświetlenia, nie reguła)
-			b.text = tr("UI_UT_MISSING_FMT").format({"t": CogBits.price_text(maxf(1.0, price - sand_s))})
+			# F9: brak środków liczbą – ile brakuje w walucie z powodu `need_*` (różnica do wyświetlenia, nie reguła)
+			var short := CogBits.short_of(_why(st, act))
+			if short == "":
+				short = icon_cur
+			icon_cur = short
+			var c: Dictionary = n.get("cost", {})
+			var have := float(Run.blood if short == "blood" else (Run.souls if short == "souls" else sand_s))
+			var need := float(c.get("sand_s" if short == "sand" else short, n.get("price", 0)))
+			b.text = tr("UI_UT_MISSING_FMT").format({"t": CogBits.cost_text(short, maxf(1.0, need - have))})
 		_:
-			b.text = tr("UI_UT_INSTALL_FMT").format({"t": CogBits.price_text(price)})
+			b.text = tr("UI_UT_INSTALL_FMT").format({"t": _cost_label(n)})
+	# PlaqueButton (D261) nie ma ikony – waluta widoczna na chipie ceny karty (cost_row)
 	_fit_text(b)
 	b.disabled = not ok
 	if not ok and str(act.get("why_disabled", "")) != "":

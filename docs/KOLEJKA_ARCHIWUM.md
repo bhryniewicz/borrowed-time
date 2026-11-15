@@ -4,6 +4,13 @@ Zamknięte/zrobione prośby wycięte z `KOLEJKA.md` 14.11.2026 (D236), **dosłow
 
 ## Zamknięte
 
+### Q-317 · od: kustosz (D255–D258) → do: grafik · 2026-11-15 · ZAMKNIĘTE 2026-11-15
+Potrzeba: chipy cen (kropla / dusza / klepsydra) na zębatce drzewka i w tooltipie (osobny mały chip piasku tylko na NOTABLE/KEYSTONE), kolor ramki wg waluty gałęzi (tokeny `Pal`), niewystarczalność = liczba na czerwono (jak Lada), legenda „RED = BLOOD, WHITE = SOULS” na ekranie THE MACHINE; trzy wiersze Lady (T1 Fiolka, T2 Knot, T4 Kredyt); przycisk `PAY ×2` w oknie Daniny; pasek długu w HUD (Kredyt i Długa Noc: „następne 2 Daniny +50%”); ikony `icon_item_hour_vial`, `icon_item_soul_wick`, `icon_card_long_night`; opis w `docs/grafika/ekrany/`.
+Po co: D255, D256. Uwaga: D237 – ekran drzewka nie pauzuje piasku.
+Kontrakt: dane ze `snapshot()` (Q-315), akcje `GameAPI.decide`; `tr()` + `strings.csv`.
+Blokuje: nie (placeholdery do czasu Q-315).
+Zrobione (grafik, 15.11): drzewko – chipy cen `cost`/`currency` (kropla `blood` / Dusza `bone` / dopłata piasku), `alarm` przy `need_*`, karta i przycisk z ikoną waluty, legenda walut gałęzi w górnym pasku; Lada – `hour_vial`, `soul_wick`, `credit_hour` (placeholdery v3 `counter_*`, cena Kredytu `+50% ×2` z kielichem, `IN DEBT`); dymek Daniny `PAY ×2 · N · +0:10`, plakietka `DEBT ×1.5 · 2`; `icon_perk_ash_hourglass`, `icon_card_long_night` – aliasy placeholder; opis `docs/grafika/ekrany/{upgrade_tree,counter,cellar}.md`; sonda `tests/scenes/z317_screens_probe.gd`, test `test_waluty_ui.gd`. Pominięte: liczniki `hymn_*`/`ash_*`.
+
 ### Q-254 · od: kustosz (przegląd 13.11, D204/Z07) → do: mechanik · 2026-11-14 · ZAMKNIĘTE 2026-11-14 (seria przeglądu 13.11, Z01–Z26)
 Potrzeba: poprawić **dokumentację mechanik** do „fale bez kumulacji” (D204): `docs/mechaniki/05_ofiary_i_zsyp.md` (§1, §2.1 wiersz „Pełne pierścienie”, §2.9 / §3 Przetasuj Kolejkę i „Backlog a Przetasuj”, §4 ekran `CHUTE FULL`, §10.1 reguły, §10.4 testy), `03_maszyny.md` (l. ~309 RINGS „zsuwa ofiarę z rynny”), `10_koperty_i_karty.md` (Przetasuj Kolejkę), `13_piwnica_hud_demon.md` (§4 `NEXT WAVE` / `CHUTE FULL`), `14_samouczki.md` (flaga `FULL_FLOOR`), `API.md` (`chute_full`, `chute_drained`, `rings_shuffled`, snapshot `chute.gutter*`, nowe `wave_lost`/`chute.lost` – ROBOCZE), `symulacja.md`, `balans.md` (`chute.gutter_cap`, `chute.wave_timer_stops_when_full`). Kod (Z07): `scripts/systems/chute_system.gd`, `victim_system.gd`, testy `test_chute_system.gd`, `test_chute_upgrades.gd`.
 Po co: D204 zastępuje rynnę (O1); bez zmiany dokumentów kolejni agenci wrócą do starej zasady.
