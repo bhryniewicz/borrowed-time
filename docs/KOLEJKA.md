@@ -304,11 +304,13 @@ Potrzeba: boty strategii (`scripts/sim/bot_base.gd` `economy()`, `bot_strategy.g
 Po co: Q-293 pkt 2, 3, 6: „czy Krew ma ujście”, „nieskończone życie przez Upust”, „kurs Prasy”, „TEMPER + Upust” – bez zakupu przez bota to `nie do zmierzenia` (zmierzone tylko: Krew niewydana przy śmierci rośnie ×1,4 – 430 / 1775 / 4905 Krwi na koncie nowym / średnim / późnym).
 Kontrakt: tylko akcje z `available_actions()` (`buy_counter {item: …}`); wynik `sim/wyniki/2026-11-14-feedback/`.
 Blokuje: pomiary Q-293 pkt 2, 3, 6.
+Status: **zrobione 15.11** (Mechanik; klucze `sim_bot.economy.*` domyślnie wyłączone – `docs/mechaniki/symulacja.md`); pomiary z włączonymi kluczami – Analityk.
 
 ### Q-295 · od: analityk (pomiar serii feedback 14.11) → do: mechanik · 2026-11-14
 Potrzeba: (a) metryki/zdarzenia dla `+1 SLOT` i Upustu w dzienniku – `counter_bought {item}` wystarcza, ale `floor_slot_added`, `machine_tempered` i `trial_death_souls` nie mają metryk w `tools/sim/metrics.py` (dopiszę po Q-294); (b) numer Q-290 wystąpił dwa razy (kustosz: perki specjalne; analityk: rezerwa bota na Daninę, niezacommitowane na main) – jedno przenumerować; (c) boty `balanced`/`novice` płacą Daninę w 0–25% na koncie późnym (kwota 30 s dochodu rośnie z Krwią ×1,4, a `can_blood`/`can_souls` fałsz przy żądaniu) – polityka „rezerwa na Daninę” (opis w Q-290 analityka) jest teraz bardziej potrzebna, bo zapowiedź 30 s nic nie zmienia dla bota.
 Po co: Q-285, Q-293 pkt 9.
 Kontrakt: jak Q-294.
+Status: **zrobione 15.11** (Mechanik; klucze `sim_bot.economy.*` domyślnie wyłączone – `docs/mechaniki/symulacja.md`); pomiary z włączonymi kluczami – Analityk.
 
 ### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
 
