@@ -32,6 +32,8 @@ func _ready() -> void:
 	_door.mouse_entered.connect(_ajar.bind(true))
 	_door.mouse_exited.connect(_ajar.bind(false))
 	add_child(_door)
+	for h: String in ["backroom_button", "tab_rooms", "keys"]:  # samouczek modalny (D250)
+		TutorialHint.tag(_door, h)
 	_plate = J4Box.make([[Pal.INK, 2], [Pal.BLOOD, 2]], Pal.VOID, 6, Vector4(8, 4, 10, 4))
 	var row := UiBits.hbox(8)
 	_dot = J4Bits.waiting_dot()

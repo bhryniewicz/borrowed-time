@@ -268,6 +268,7 @@ func test_counter_item_unlock() -> void:
 
 
 func test_counter_screen_does_not_pause() -> void:
+	Run.demon.clear()  # D250: INTRO mowi od startu zycia (testy: okna wylaczone – dymek)
 	rec = Recorder.new(["screen_opened", "pause_changed", "tutorial_shown"])
 	assert_true(bool(GameAPI.decide({"id": "open_counter", "params": {}})["ok"]))
 	assert_false(Hourglass.is_paused(), "D237: Lada nie pauzuje")

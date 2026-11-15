@@ -115,6 +115,8 @@ func _card(r: Rect2, sp: Dictionary, act: Dictionary, first_mult: float) -> void
 	p.size = r.size
 	p.custom_minimum_size = r.size
 	_cards.add_child(p)
+	if head:
+		TutorialHint.tag(p, "pawnshop_head")  # samouczek modalny: krok o Głowie
 	var col := UiBits.vbox(10)
 	p.add_child(col)
 	# Ikona, nazwa, piasek, sztuki

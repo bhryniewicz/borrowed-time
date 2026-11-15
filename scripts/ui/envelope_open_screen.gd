@@ -319,6 +319,7 @@ func _build_center() -> void:
 	_table.position = TABLE.position
 	_table.size = TABLE.size
 	add_child(_table)
+	TutorialHint.tag(_table, "envelope_table")  # samouczek modalny (D250)
 	_deck = Control.new()
 	_deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_deck.size = TABLE.size
@@ -335,6 +336,7 @@ func _build_center() -> void:
 	_closed_env.position = Vector2(roundi((TABLE.size.x - ENV_CLOSED.x) * 0.5), ENV_CLOSED_Y)
 	RoomBits.clickable(_closed_env, func() -> void: _act(&"tear_envelope"))
 	_closed.add_child(_closed_env)
+	TutorialHint.tag(_closed_env, "envelope_closed")  # samouczek modalny (D250)
 	_closed_anim.target = _closed_env
 	add_child(_closed_anim)
 	var cl := UiBits.label(tr("UI_ENV_CLICK_TEAR"), &"LabelTitle")
@@ -357,6 +359,7 @@ func _build_center() -> void:
 	_btns.position = Vector2(TABLE.position.x, BTN_Y)
 	_btns.size = Vector2(TABLE.size.x, BTN.y)
 	add_child(_btns)
+	TutorialHint.tag(_btns, "envelope_buttons")  # samouczek modalny (D250)
 	_build_legend()
 
 
@@ -434,6 +437,7 @@ func _build_side() -> void:
 	_hand_grid.add_theme_constant_override(&"h_separation", 14)
 	_hand_grid.add_theme_constant_override(&"v_separation", 10)
 	col.add_child(_hand_grid)
+	TutorialHint.tag(_hand_grid, "envelope_hand")  # samouczek modalny (D250)
 	var fx := UiBits.vbox(4)
 	for k in ["UI_ACTIVE_EFFECTS", "UI_UNDER_HOURGLASS"]:
 		var l := UiBits.label(tr(k), &"LabelLabel", Pal.FLESH)

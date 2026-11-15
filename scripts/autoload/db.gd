@@ -465,8 +465,25 @@ func _validate_tutorial() -> Array[String]:
 		if flag == "" or seen.has(flag):
 			out.append("tutorial.json: pusta albo zdublowana flaga '%s'" % flag)
 		seen[flag] = true
-		if not keys.has(str(e.get("key", ""))):
-			out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
+		if e.has("key") or not e.has("steps"):
+			if not keys.has(str(e.get("key", ""))):
+				out.append("tutorial.json '%s': klucz '%s' nie istnieje w strings.csv" % [flag, e.get("key")])
+		# D250: okno samouczka – modal bool, steps [{key, hint_target}] (niepuste, klucze w strings.csv).
+		if e.has("modal") and typeof(e["modal"]) != TYPE_BOOL:
+			out.append("tutorial.json '%s': modal nie jest bool" % flag)
+		if e.has("steps"):
+			if not e["steps"] is Array or (e["steps"] as Array).is_empty():
+				out.append("tutorial.json '%s': steps nie jest niepusta lista" % flag)
+			else:
+				for st: Variant in e["steps"]:
+					if not st is Dictionary:
+						out.append("tutorial.json '%s': krok nie jest obiektem" % flag)
+						continue
+					if not keys.has(str((st as Dictionary).get("key", ""))):
+						out.append("tutorial.json '%s': klucz kroku '%s' nie istnieje w strings.csv"
+							% [flag, (st as Dictionary).get("key")])
+					if typeof((st as Dictionary).get("hint_target", "")) != TYPE_STRING:
+						out.append("tutorial.json '%s': hint_target kroku nie jest tekstem" % flag)
 		if not EventBus.has_signal(StringName(str(e.get("event", "")))):
 			out.append("tutorial.json '%s': zdarzenie '%s' bez sygnalu w EventBus" % [flag, e.get("event")])
 		# M12: pola kolejki z priorytetem (mechaniki/14 §10.2).
@@ -735,6 +752,14 @@ func _desc_holders() -> Array:
 	for e: Variant in tutorial:
 		if e is Dictionary:
 			out.append(["tutorial.json '%s'" % e.get("flag", ""), e, "key", "args"])
+			# D250: kazdy krok okna z args wpisu.
+			var steps: Variant = (e as Dictionary).get("steps", [])
+			if steps is Array:
+				for st: Variant in steps:
+					if st is Dictionary and str((st as Dictionary).get("key", "")) != str(e.get("key", "")):
+						out.append(["tutorial.json '%s' krok" % e.get("flag", ""),
+							{"key": (st as Dictionary).get("key", ""), "args": (e as Dictionary).get("args", {})},
+							"key", "args"])
 	for cs: Variant in choir_specials:
 		if cs is Dictionary:
 			out.append(["choir_specials.json '%s'" % cs.get("special", ""), cs, "desc_key", "desc_args"])

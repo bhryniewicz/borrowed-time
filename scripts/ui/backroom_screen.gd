@@ -18,6 +18,9 @@ const TOAST_S := 2.6
 const WIN_W := 428
 const THUMB := Vector2(96, 96)
 const THR_TAGS: Array[Vector2] = [Vector2(230, 712), Vector2(342, 712)]  # ceny pod postaciami panoramy
+## Samouczek modalny (D250): dodatkowe cele pomieszczeń mapy (poza `room_<id>`) – rejestr docs/grafika/hint_targets.md
+const SPOT_HINTS := {"choir": ["choir"], "alembic": ["alembic"], "tray": ["trophy_tray"], "hooks": ["hooks"],
+	"chapel": ["chapel"], "furnace": ["furnace"], "threshold": ["threshold_room"]}
 ## pomieszczenie → [środek X tabliczki, góra tabliczki, pole kliknięcia (ekran)]
 const SPOTS := {
 	"choir": [266, 152, Rect2(20, 90, 480, 330)],
@@ -69,6 +72,7 @@ func _ready() -> void:
 	pano.position = PANO_AT - clip.position
 	clip.add_child(pano)
 	_ui.add_child(clip)
+	TutorialHint.tag(clip, "room_map")  # samouczek modalny (D250): pole mapy Zaplecza (bez ramy)
 	_ring = Control.new()
 	_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ring.draw.connect(_draw_ring)
@@ -79,6 +83,9 @@ func _ready() -> void:
 		hot.position = r.position
 		hot.size = r.size
 		RoomBits.clickable(hot, _on_pick.bind(id))
+		TutorialHint.tag(hot, "room_%s" % id)
+		for h: String in SPOT_HINTS.get(id, []):
+			TutorialHint.tag(hot, h)
 		_ui.add_child(hot)
 	_thr_tags = Control.new()
 	_thr_tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -92,8 +99,10 @@ func _ready() -> void:
 	RoomBits.clickable(_keys_chip, func() -> void: open_key_popup(""))
 	_keys_chip.tooltip_text = tr("ACTION_USE_KEY")
 	_frame.bottom_left.add_child(_keys_chip)
+	TutorialHint.tag(_keys_chip, "keys")
 	_helpers_chip = RoomFrameV3.chip_icon(&"icon_executioner_32", "")
 	_frame.bottom_left.add_child(_helpers_chip)
+	TutorialHint.tag(_helpers_chip, "backroom_helpers")
 	_toast = UiBits.panel(&"PanelMapLabel")
 	_toast.visible = false
 	_toast.add_child(UiBits.label(""))

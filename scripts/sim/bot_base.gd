@@ -247,6 +247,21 @@ func _check_cache() -> void:
 		_cache_state = {}
 
 
+## D250: zamyka okno samouczka (tutorial_next, dopoki jest na liscie – kolejne kroki i okna). Runner wola po kazdym
+## advance i w between_step; boty strategii nie musza o tym pamietac. Zwraca liczbe klikniec.
+func tutorial_step() -> int:
+	var n := 0
+	var guard := 0
+	while guard < DB.tutorial.size() * DB.tutorial.size() + 1:
+		guard += 1
+		var nx := legal_of(&"tutorial_next")
+		if nx.is_empty():
+			break
+		decide(nx[0])
+		n += 1
+	return n
+
+
 ## M3: runner wola po life_settled, przed begin_life. Domyslnie: kupuje perki wg perk_priority_list().
 ## Zwraca id kupionych perkow (runner dopisuje je do summary zycia jako perks_bought).
 func on_life_settled(_summary: Dictionary) -> Array:
@@ -256,6 +271,7 @@ func on_life_settled(_summary: Dictionary) -> Array:
 ## M11: krok miedzy zyciami (runner wola po life_settled i przed begin_life): plansze odblokowania postaci
 ## (continue_unlock – bot ich nie oglada) i wybor Paktu na Kregu V+ (pact_choose wg pact_policy()).
 func between_step() -> void:
+	tutorial_step()
 	var guard := 0
 	while not legal_of(&"continue_unlock").is_empty() and guard < DB.all(&"characters").size():
 		decide(legal_of(&"continue_unlock")[0])
@@ -1011,4 +1027,9 @@ func _buy_action(perk: String) -> Dictionary:
 
 ## Wykonuje akcje przez GameAPI (tylko id + params).
 func decide(a: Dictionary) -> Dictionary:
-	return GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	var r := GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	# D250: akcja odrzucona przez okno samouczka (np. drugi zakup perka po FIRST_PERK) – zamknij okno i powtorz raz.
+	if not bool(r.get("ok", false)) and str((r.get("result", {}) as Dictionary).get("why_disabled", "")) \
+			== String(TutorialSystem.WHY_MODAL) and tutorial_step() > 0:
+		r = GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
+	return r

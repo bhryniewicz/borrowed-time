@@ -207,8 +207,8 @@ Kolejność ważności dokumentów źródłowych (od najnowszego): Kolejka ofiar
 
 | # | Decyzja | Data / źródło |
 | --- | --- | --- |
-| T1 | Samouczek prowadzi **głos demona** (dymek na dolnym pasku): każda kwestia pada **raz na całą grę**, przy pierwszym pojawieniu się nowej rzeczy (pierwsza fala, pierwsza Maszyna, pierwszy Ocalony, pierwsza Koperta, pierwsza karta w Ręce, pierwsze Trofeum, pierwsze Kajdany, pierwsza oferta…). | Piwnica v4 §5, Plan M9 |
-| T2 | Samouczek nie blokuje gry ani nie zatrzymuje piasku (poza ekranami, które i tak go zatrzymują). Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Szczegóły: `mechaniki/14_samouczki.md`. | Koncept v2 §10, ta paczka |
+| T1 | Samouczek prowadzi **głos demona** (~~dymek na dolnym pasku~~ → okno modalne, **D250**): każda kwestia pada **raz na całą grę**, przy pierwszym pojawieniu się nowej rzeczy (pierwsza fala, pierwsza Maszyna, pierwszy Ocalony, pierwsza Koperta, pierwsza karta w Ręce, pierwsze Trofeum, pierwsze Kajdany, pierwsza oferta…). | Piwnica v4 §5, Plan M9 |
+| T2 | ~~Samouczek nie blokuje gry ani nie zatrzymuje piasku~~ (**zastąpione przez D250**: okno modalne, piasek stoi) (poza ekranami, które i tak go zatrzymują). Pierwsze życie jest celowo krótkie (ok. 3 min) i uczy pętli: fala → Maszyna → łup → śmierć → Blizny → perk. Szczegóły: `mechaniki/14_samouczki.md`. | Koncept v2 §10, ta paczka |
 
 ### 2.15 Agenci i proces
 
@@ -681,6 +681,14 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | D245 | **Fazy wyglądu demona wg etapów Niepokoju** | Etapy 0–2 → faza **1**, 3–4 → faza **2**, 5–6 → faza **3** (ROBOCZE). | Grafik/Mechanik – mapowanie `unrest_stage` → faza demona v7 (było: etap → faza wg 0–4) |
 | D246 | **Danina widoczna wcześniej** | Zapowiedź Daniny **10 s → 30 s** (`tribute.announce_s` = 30); **licznik nadchodzącej Daniny stale widoczny** (nie tylko w dymku w czasie zapowiedzi). Reszta Daniny bez zmian (D214, D225, D227, D228). | `balance.json` `tribute.announce_s`; UI (Grafik) – stały licznik; okno zapłaty bez zmian |
 
+### 2.36 Decyzje autora z 14.11.2026 (samouczek modalny; gałąź `z-samouczek`)
+
+Źródło: **decyzja autora 14.11.2026** (przekazana przez Reżysera). Numery D237–D239 zajęte w `main` (poprawki 14.11) – tu świadomie D250.
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D250 | **Samouczek modalny** | Ekran ciemnieje (`void` α), jeden obiekt w czerwonej ramce (`blood` 3 px), demon tłumaczy w oknie z portretem; kwestia ma kilka kroków (`steps`), przejście tylko klikiem DALEJ (ostatni krok: ROZUMIEM; także Enter/Spacja); piasek stoi (pauza `tutorial_modal`), flaga ustawiana przy zamknięciu. Raz na całą grę (T1 zostaje w tej części). **Zakres:** INTRO na starcie pierwszego życia (14 kroków), wejście do każdego pomieszczenia/ekranu, pierwsze zdobycie rzeczy, każdy rodzaj Karty Losu (np. Klucz). Krótkie reakcje (alarm, śmierć, zagrana karta, ofiara z ciała, rzadkość 7, pełna taca, auto-Chór) zostają **niemodalnymi dymkami**. **Teksty samouczka tylko po polsku** (ten sam tekst w kolumnach `en` i `pl` `strings.csv`) – wyjątek od zasady „na ekranie po angielsku”. **HUD Lata pokazuje `lata/Próg`** (np. 10/100). Teksty i cele podświetleń **ROBOCZE** (do redakcji autora). | Liczby: 90 wpisów, 158 kroków (83 okna, 7 dymków). Zastępuje T2 („nie blokuje gry”) i T1 w części „dymek na dolnym pasku”. Specy: `mechaniki/14_samouczki.md` §11, `grafika/ekrany/tutorial_modal.md`, `grafika/hint_targets.md`. Nazwy: SLOWNIK §26. Przenumerowane z D240 przy scaleniu (15.11.2026; D240 = Perki specjalne z `z-feedback-14-11`). |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -815,6 +823,7 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 | Pasek cyklu nad Maszyną | Z12: 64×6 | D239: 64×3 | **D239** |
 | Kara za brak Daniny | D225: −0:20, druga z rzędu −0:40 | D248: 20 s + 5 s za każdą wcześniejszą Daninę, ×2 w serii, max 120 s | **D248** |
 | Oddawanie części ciała | Z5: Kaplica za Kluczem, 4 części raz na życie | D249: pomieszczenie od startu, 6 części (po jednej, z Głową; 15.11), dowolna kolejność, śmierć po oddaniu wszystkiego | **D249** |
+| Samouczek: forma i blokowanie gry | T1: dymek na dolnym pasku; T2: samouczek nie blokuje gry ani nie zatrzymuje piasku | D250: modalne okno demona z krokami i DALEJ, piasek stoi (`tutorial_modal`); krótkie reakcje nadal dymkami; teksty tylko PL | **D250** |
 
 ---
 | Niepokój demona: 4 etapy 25 / 50 / 75 / 90% → 1 / 1 / 2 / 2 Kajdany (L4, D130; `unrest_stage` 0–4) | Lata M9 | D244 (14.11.2026) | **6 etapów 20 / 40 / 55 / 70 / 80 / 90%, po 1 Kajdanach; `unrest_stage` 0–6** (D244); fazy demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245) |

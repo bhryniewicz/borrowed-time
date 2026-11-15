@@ -66,13 +66,18 @@ func _ready() -> void:
 	_loft = Control.new()
 	_loft.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_loft)
+	TutorialHint.tag(_loft, "choir")  # samouczek modalny (D250)
+	TutorialHint.tag(_loft, "choir_singers")
 	_tiles = Control.new()
 	_tiles.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_tiles)
+	TutorialHint.tag(_tiles, "choir_tiles")  # samouczek modalny (D250)
 	_thr = RoomFrameV3.section(THR)
 	_ui.add_child(_thr)
+	TutorialHint.tag(_thr, "choir_threshold")  # samouczek modalny (D250)
 	_sings = RoomFrameV3.section(SINGS, Pal.GRACE_DARK)
 	_ui.add_child(_sings)
+	TutorialHint.tag(_sings, "choir_souls")  # samouczek modalny (D250)
 	refresh()
 
 
@@ -106,7 +111,7 @@ func refresh() -> void:
 	var ids: Array = (ch.get("members", []) as Array).map(func(m: Variant) -> String:
 		var d: Dictionary = m if m is Dictionary else {}
 		return "%s:%s" % [d.get("id", -1), d.get("income", 0)])
-	var key := "%s|%d|%d|%d|%s|%s|%s|%d|%s" % [ids, int(ch.get("seats", 0)), int(ch.get("seats_max", 0)),
+	var key := "%s|%d|%d|%d|%s|%s|%s|%s|%s" % [ids, int(ch.get("seats", 0)), int(ch.get("seats_max", 0)),
 		int(ch.get("special_seats", 0)), JSON.stringify(ch.get("special_member", {})), JSON.stringify(buy), _sel,
 		Settings.blood_mode, TranslationServer.get_locale()]
 	if key != _key:

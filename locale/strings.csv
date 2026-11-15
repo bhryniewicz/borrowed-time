@@ -13,9 +13,8 @@ DEMON_TRIBUTE_SOON,Tribute in {s} seconds. Have it ready.,Danina za {s} sekund. 
 DEMON_TRIBUTE_DEMAND,Pay up. {blood} Blood or {souls} Souls.,Płać. {blood} Krwi albo {souls} Dusz.
 DEMON_TRIBUTE_PAID,Good. Your years grow. So does my patience.,Dobrze. Twoje lata rosną. Moja cierpliwość też.
 DEMON_TRIBUTE_MISSED,No tribute? Then I take sand.,Bez daniny? To biorę piasek.
-TUT_FIRST_SAND,"Every grain is yours. Spend them well, or don't – they fall either way.",Każde ziarno jest twoje. Wydaj je dobrze albo nie – i tak spadną.
-TUT_FIRST_ALARM,Hear that? That's the last of you.,"Słyszysz? To ostatnie, co z ciebie zostało."
-TUT_FIRST_DEATH,The sand ran out. It always does.,Piasek się skończył. Zawsze się kończy.
+TUT_FIRST_ALARM,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.,Słyszysz? Zostało mniej niż {s} s piasku. Kup czas albo giń.
+TUT_FIRST_DEATH,Piasek się skończył. Zawsze się kończy.,Piasek się skończył. Zawsze się kończy.
 DEMON_LIFE_RESTART,Again. Life {n}.,Jeszcze raz. Życie {n}.
 HUD_SAND_LEFT,SAND LEFT,ZOSTAŁO PIASKU
 HUD_SAND_PAUSED,SAND · PAUSED,PIASEK · STOI
@@ -79,13 +78,16 @@ HUD_SCALES_BLOODY,BLOODY {pct}%,KRWAWY {pct}%
 HUD_SCALES_SOULFUL,SOULFUL {pct}%,DUSZNY {pct}%
 HUD_PLAQUE_HUNGRY,HUNGRY · BLOOD,GŁODNY · KREW
 HUD_PLAQUE_INTRIGUED,INTRIGUED · SOULS,ZACIEKAWIONY · DUSZE
-TUT_FIRST_WAVE,"Fresh ones. Click a machine, then click who goes in.","Świeżutcy. Kliknij Maszynę, potem kliknij, kto do niej wejdzie."
-TUT_FIRST_PLACE,Now the machine does the rest. You just watch.,Teraz Maszyna zrobi resztę. Ty tylko patrz.
-TUT_FIRST_LOOT,Blood buys now. Souls buy later. You'll need both.,Krew kupuje teraz. Dusze kupują później. Będziesz potrzebować obu.
-TUT_FIRST_BUILD,"More machines, more mouths. Mind your sand.","Więcej Maszyn, więcej gąb. Pilnuj piasku."
-TUT_FIRST_TRIAL_RESULT,You saw the odds. I never lie in numbers.,Widziałeś szansę. W liczbach nigdy nie kłamię.
-TUT_FIRST_STREAK,Keep them coming. Blood likes a rhythm.,Dawaj następnych. Krew lubi rytm.
-TUT_FULL_FLOOR,"No free ring, no mercy. They're gone.","Nie ma wolnego pierścienia, nie ma litości. Przepadli."
+TUT_FIRST_WAVE,"Pierwsi już wiszą. Kliknij Maszynę, potem tę ofiarę. Każda sekunda zwłoki to piasek wyrzucony w błoto.","Pierwsi już wiszą. Kliknij Maszynę, potem tę ofiarę. Każda sekunda zwłoki to piasek wyrzucony w błoto."
+TUT_FIRST_PLACE,"Pasek nad Maszyną to jej praca. Gdy się zapełni, poznasz wynik. W tym czasie łap następnych.","Pasek nad Maszyną to jej praca. Gdy się zapełni, poznasz wynik. W tym czasie łap następnych."
+TUT_FIRST_LOOT,"Łup trafia tutaj. Krew wydawaj od razu, Dusze odkładaj – kupują rzeczy, które zostają.","Łup trafia tutaj. Krew wydawaj od razu, Dusze odkładaj – kupują rzeczy, które zostają."
+TUT_FIRST_LOOT_2,"Każde zabójstwo dosypuje {kill} s piasku, ale najwyżej {cap} s na minutę. Samym zabijaniem śmierci nie oszukasz.","Każde zabójstwo dosypuje {kill} s piasku, ale najwyżej {cap} s na minutę. Samym zabijaniem śmierci nie oszukasz."
+TUT_FIRST_BUILD,"Nowa Maszyna zajęła Gniazda. Gdy ich zabraknie, nic więcej nie postawisz – chyba że Klucz doda Gniazdo.","Nowa Maszyna zajęła Gniazda. Gdy ich zabraknie, nic więcej nie postawisz – chyba że Klucz doda Gniazdo."
+TUT_FIRST_BUILD_2,Każda kolejna Maszyna tego samego tieru kosztuje {growth} więcej. Rozbiórka w szczegółach Maszyny zwraca część Złomu.,Każda kolejna Maszyna tego samego tieru kosztuje {growth} więcej. Rozbiórka w szczegółach Maszyny zwraca część Złomu.
+TUT_FIRST_TRIAL_RESULT,"Wynik Próby. Szansę miałeś w szczegółach Maszyny. Śmierć daje Krew i czasem Trofeum, przeżycie – Dusze i czasem Ocalonego.","Wynik Próby. Szansę miałeś w szczegółach Maszyny. Śmierć daje Krew i czasem Trofeum, przeżycie – Dusze i czasem Ocalonego."
+TUT_FIRST_STREAK,"Passa. Zabijaj jedno po drugim, a każda Krew rośnie o {step}%. Przerwa dłuższa niż {win} s – Passa umiera.","Passa. Zabijaj jedno po drugim, a każda Krew rośnie o {step}%. Przerwa dłuższa niż {win} s – Passa umiera."
+TUT_FULL_FLOOR,Nie było wolnego pierścienia – te ofiary przepadły. Fale się nie czekają.,Nie było wolnego pierścienia – te ofiary przepadły. Fale się nie czekają.
+TUT_FULL_FLOOR_2,"Więcej pierścieni wykujesz na mojej Ladzie, w „DEMON”. Tam też Tłum i Sito – zmienią to, co spada.","Więcej pierścieni wykujesz na mojej Ladzie, w „DEMON”. Tam też Tłum i Sito – zmienią to, co spada."
 UI_BUILD,BUILD,ZBUDUJ
 UI_BUILD_TITLE,BUILD A MACHINE,ZBUDUJ MASZYNĘ
 UI_BUILD_HINT,Pick a machine. It goes to the first free place on the floor.,Wybierz Maszynę. Stanie na pierwszym wolnym miejscu posadzki.
@@ -158,10 +160,14 @@ DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"The sand is patient. You, less so.",Piasek jest cierpliwy. Ty mniej.
 DEMON_DEATH_4,Dead again. You're getting good at it.,Znowu martwy. Zaczynasz być w tym dobry.
 DEMON_DEATH_5,Every scar is a lesson. Most of mine were fun.,Każda blizna to lekcja. Moje były głównie zabawne.
-TUT_FIRST_SUMMARY,Every minute you lasted left a scar. Scars are the only thing you keep.,"Każda przetrwana minuta zostawiła bliznę. Blizny to jedyne, co zatrzymujesz."
-TUT_FIRST_SCAR_TREE,"Carve wisely. Scars don't heal, but they do come back if you ask.","Ryj z głową. Blizny się nie goją, ale wracają, jeśli poprosisz."
-TUT_FIRST_PERK,There. Now a part of me lives in you.,No proszę. Teraz cząstka mnie żyje w tobie.
-TUT_FIRST_SCAR_FOUND,Feel that? A scar. Keep it – you'll spend it later.,Czujesz? Blizna. Zachowaj ją – wydasz później.
+TUT_FIRST_SUMMARY,"Blizny – jedyne, co zabierasz z życia. Dostajesz je za przeżyte minuty, zebrane Lata i pierwsze razy.","Blizny – jedyne, co zabierasz z życia. Dostajesz je za przeżyte minuty, zebrane Lata i pierwsze razy."
+TUT_FIRST_SUMMARY_2,"Tu widzisz, ile wytrzymałeś i skąd przyszła każda Blizna. Następnym razem wytrzymaj dłużej.","Tu widzisz, ile wytrzymałeś i skąd przyszła każda Blizna. Następnym razem wytrzymaj dłużej."
+TUT_FIRST_SUMMARY_3,Wydaj je na Drzewie Blizn – kliknij „SCAR TREE”. Perki zostają na zawsze.,Wydaj je na Drzewie Blizn – kliknij „SCAR TREE”. Perki zostają na zawsze.
+TUT_FIRST_SCAR_TREE,Drzewo Blizn. Perki rosną od korzenia – kupisz tylko te połączone z już wyrytymi.,Drzewo Blizn. Perki rosną od korzenia – kupisz tylko te połączone z już wyrytymi.
+TUT_FIRST_SCAR_TREE_2,"Najedź na perk, by zobaczyć cenę. Przytrzymaj, by wyryć. Każdy wyryty perk podnosi cenę następnych.","Najedź na perk, by zobaczyć cenę. Przytrzymaj, by wyryć. Każdy wyryty perk podnosi cenę następnych."
+TUT_FIRST_SCAR_TREE_3,„RESET TREE” zwraca wszystkie Blizny za darmo. Eksperymentuj – i tak wygram.,„RESET TREE” zwraca wszystkie Blizny za darmo. Eksperymentuj – i tak wygram.
+TUT_FIRST_PERK,No proszę. Teraz cząstka mnie żyje w tobie. Perk zadziała od następnego życia – i w każdym kolejnym.,No proszę. Teraz cząstka mnie żyje w tobie. Perk zadziała od następnego życia – i w każdym kolejnym.
+TUT_FIRST_SCAR_FOUND,Blizna znaleziona w trakcie życia. Trafia prosto do puli – wydasz ją po śmierci.,Blizna znaleziona w trakcie życia. Trafia prosto do puli – wydasz ją po śmierci.
 PERK_SAND_RESERVE_NAME,SAND RESERVE,ZAPAS PIASKU
 PERK_SAND_RESERVE_DESC,Every life starts with +{s} sand.,Każde życie zaczyna się z +{s} piasku.
 PERK_SLOW_GRAINS_NAME,BLOOD HOURGLASS,KLEPSYDRA KRWI
@@ -392,14 +398,24 @@ SACRIFICE_HEAD_NAME,HEAD,GŁOWA
 SACRIFICE_HEAD_PENALTY,NOTHING ELSE TO SELL. SELL THIS LAST AND YOU DIE.,NIC WIĘCEJ NIE SPRZEDASZ. SPRZEDASZ JĄ OSTATNIĄ – UMIERASZ.
 DEMON_BODY_GONE,"Every last piece, sold. Nothing left to haggle with.","Wszystko do ostatniego kawałka sprzedane. Nie ma już czym się targować."
 DEMON_HEAD_ONLY,"Just a head now. Still thinking? Admirable.","Sama głowa. Jeszcze myślisz? Godne podziwu."
-TUT_FIRST_COUNTER,Everything has a price. Mine are honest.,Wszystko ma cenę. Moje są uczciwe.
-TUT_FIRST_BACKROOM,"The back rooms. Time doesn't stop here, so don't dawdle.","Zaplecze. Czas tu nie staje, więc nie zwlekaj."
-TUT_FIRST_CRYSTAL,Put it in a machine. It'll know what to do.,"Włóż go do Maszyny. Będzie wiedział, co robić."
-TUT_FIRST_KEY,A key. It opens a door back there – or makes room for one more machine. Your choice.,Klucz. Otwiera drzwi na zapleczu – albo robi miejsce na jeszcze jedną Maszynę. Twój wybór.
-TUT_FIRST_WORKSHOP,The workshop. Every machine you build and every schematic you buy from now on costs less sand.,"Warsztat. Każda Maszyna, którą od teraz zbudujesz, i każdy schemat, który kupisz, kosztuje mniej piasku."
-TUT_FIRST_PAWNSHOP,"The pawnshop. Sell a piece of yourself for time. It doesn't grow back.","Lombard Ciała. Sprzedaj kawałek siebie za czas. Nie odrośnie."
-TUT_FIRST_SACRIFICE,That won't grow back.,To nie odrośnie.
-TUT_FIRST_RESTOCK,Fresh stones on the counter. Take your pick.,Świeże kamienie na ladzie. Wybieraj.
+TUT_FIRST_COUNTER,"Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami.","Moja Lada. Tu kupujesz wprost: czas, pierścienie, Tłum i Sito, kryształy, pomocników, ochronę przed Kajdanami."
+TUT_FIRST_BACKROOM,"Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj.","Zaplecze. Pomieszczenia pracują dla ciebie, a piasek leci dalej – nie zwlekaj."
+TUT_FIRST_CRYSTAL,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.,Kryształ. Leży w „BUILD”. Włóż go w gniazdo Maszyny tier II lub wyższej – podwójny klik Maszyny pokaże gniazdo.
+TUT_FIRST_KEY,"Klucz. Na Zapleczu otworzysz nim zamknięty Warsztat albo weźmiesz jedno Gniazdo więcej do końca życia.","Klucz. Na Zapleczu otworzysz nim zamknięty Warsztat albo weźmiesz jedno Gniazdo więcej do końca życia."
+TUT_FIRST_WORKSHOP,Warsztat otwarty. Do końca życia każda Maszyna i każdy schemat kosztuje {pct}% mniej piasku.,Warsztat otwarty. Do końca życia każda Maszyna i każdy schemat kosztuje {pct}% mniej piasku.
+TUT_FIRST_PAWNSHOP,"Lombard Ciała. Sprzedajesz kawałek siebie, dostajesz piasek od razu. Każdej części masz jedną sztukę – nie odrośnie.","Lombard Ciała. Sprzedajesz kawałek siebie, dostajesz piasek od razu. Każdej części masz jedną sztukę – nie odrośnie."
+TUT_FIRST_PAWNSHOP_2,"Każda część ma karę do końca życia, wypisaną na karcie. Głowę możesz sprzedać wcześniej za dużo czasu – wtedy reszta przepada. Sprzedana jako ostatnia kończy życie.","Każda część ma karę do końca życia, wypisaną na karcie. Głowę możesz sprzedać wcześniej za dużo czasu – wtedy reszta przepada. Sprzedana jako ostatnia kończy życie."
+TUT_FIRST_SACRIFICE,To nie odrośnie.,To nie odrośnie.
+TUT_FIRST_RESTOCK,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.,Lada się odnowiła – towary z limitem wróciły. Następna dostawa za {restock}.
+TUT_FIRST_COUNTER_2,"Towary za Krew, za Dusze i za Lata. Kliknij towar, a pokażę ci opis i cenę.","Towary za Krew, za Dusze i za Lata. Kliknij towar, a pokażę ci opis i cenę."
+TUT_FIRST_COUNTER_3,"Karta towaru mówi, co dokładnie dostaniesz i ile sztuk zostało. Lada odnawia się co {restock}.","Karta towaru mówi, co dokładnie dostaniesz i ile sztuk zostało. Lada odnawia się co {restock}."
+TUT_FIRST_COUNTER_4,„BUY” płaci od razu. Niektóre ceny rosną po każdym zakupie – wszystko masz wypisane liczbami.,„BUY” płaci od razu. Niektóre ceny rosną po każdym zakupie – wszystko masz wypisane liczbami.
+TUT_FIRST_BACKROOM_2,"Kliknij pomieszczenie, żeby wejść. Chór i Alembik przyjmują Ocalonych, Hakownia z Piecem – Trofea.","Kliknij pomieszczenie, żeby wejść. Chór i Alembik przyjmują Ocalonych, Hakownia z Piecem – Trofea."
+TUT_FIRST_BACKROOM_3,"Zamknięte drzwi otwiera Klucz. Ten żeton pokazuje, ile ich masz – kliknij go, żeby użyć.","Zamknięte drzwi otwiera Klucz. Ten żeton pokazuje, ile ich masz – kliknij go, żeby użyć."
+TUT_FIRST_BACKROOM_4,Złomowisko budujesz za Krew i Dusze. Potem samo daje Złom na lepsze Maszyny.,Złomowisko budujesz za Krew i Dusze. Potem samo daje Złom na lepsze Maszyny.
+TUT_FIRST_BACKROOM_5,Tędy wracasz do Piwnicy. Ofiary na ścianie same się nie położą.,Tędy wracasz do Piwnicy. Ofiary na ścianie same się nie położą.
+TUT_FIRST_CRYSTAL_2,"Efekt zależy od rodziny Maszyny. Raz włożony zostaje – rozbierzesz Maszynę, kryształ pęknie.","Efekt zależy od rodziny Maszyny. Raz włożony zostaje – rozbierzesz Maszynę, kryształ pęknie."
+TUT_FIRST_KEY_2,"Kliknij żeton kluczy na mapie Zaplecza i wybierz. Gdy nie chcesz niczego, dostaniesz rok Lat.","Kliknij żeton kluczy na mapie Zaplecza i wybierz. Gdy nie chcesz niczego, dostaniesz rok Lat."
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} sand for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} piasku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
@@ -560,13 +576,16 @@ SCHEM_GOAL_FAMILY_FMT,{family} VICTIMS {n}/{max},OFIARY – {family} {n}/{max}
 SCHEM_GOAL_LOOT_VERDICT_FMT,+ TROPHY {n}/{max},+ TROFEUM {n}/{max}
 SCHEM_GOAL_LOOT_PENANCE_FMT,+ SURVIVOR {n}/{max},+ OCALONY {n}/{max}
 SCHEM_GOAL_LOOT_TRIAL_FMT,+ TROPHY OR SURVIVOR {n}/{max},+ TROFEUM LUB OCALONY {n}/{max}
-TUT_FIRST_DRAFTING,Plans. You'll draw what you've earned the right to draw.,"Plany. Narysujesz to, do czego zasłużysz."
-TUT_FIRST_GOAL_MET,Enough practice. Go and buy it.,Dość ćwiczeń. Idź i kup.
-TUT_FIRST_SCHEMATIC_BOUGHT,"A drawing isn't a machine. Build it, and pay again.",Rysunek to nie Maszyna. Zbuduj ją i zapłać jeszcze raz.
-TUT_FIRST_OFFER,I'll save you the trouble. One of three. {ttl} seconds.,Oszczędzę ci kłopotu. Jeden z trzech. {ttl} sekund.
-TUT_FIRST_SERIES,They go in together. Don't keep them waiting too long.,Wchodzą razem. Nie każ im długo czekać.
-TUT_FIRST_TIER3,The big one. Feed it well.,Ta duża. Karm ją dobrze.
-TUT_FIRST_BACKFIRE,The jar bites back sometimes. I did say.,Słój czasem odgryza. Mówiłem.
+TUT_FIRST_DRAFTING,Stół kreślarski. Schemat odblokowuje Maszynę na to życie – po śmierci rysunki wracają do mnie.,Stół kreślarski. Schemat odblokowuje Maszynę na to życie – po śmierci rysunki wracają do mnie.
+TUT_FIRST_DRAFTING_2,Lepsze schematy mają cel: przepuść dość ofiar przez Maszyny tej rodziny. Albo poczekaj na moją ofertę.,Lepsze schematy mają cel: przepuść dość ofiar przez Maszyny tej rodziny. Albo poczekaj na moją ofertę.
+TUT_FIRST_DRAFTING_3,"Cena: waluta rodziny, piasek, Złom, czasem kryształ. Wszystko wypisane.","Cena: waluta rodziny, piasek, Złom, czasem kryształ. Wszystko wypisane."
+TUT_FIRST_DRAFTING_4,Kupiony schemat to jeszcze nie Maszyna. Każdą sztukę stawiasz osobno w „BUILD”.,Kupiony schemat to jeszcze nie Maszyna. Każdą sztukę stawiasz osobno w „BUILD”.
+TUT_FIRST_GOAL_MET,Cel spełniony. Na Stole kreślarskim czeka nowy schemat – idź i kup.,Cel spełniony. Na Stole kreślarskim czeka nowy schemat – idź i kup.
+TUT_FIRST_SCHEMATIC_BOUGHT,Rysunek to nie Maszyna. Zbuduj ją w „BUILD” i zapłać jeszcze raz.,Rysunek to nie Maszyna. Zbuduj ją w „BUILD” i zapłać jeszcze raz.
+TUT_FIRST_OFFER,"Narysowałem coś dla ciebie. {n} schematy do wyboru, oferta trwa {ttl} s. Kliknij przycisk oferty, zanim zniknie.","Narysowałem coś dla ciebie. {n} schematy do wyboru, oferta trwa {ttl} s. Kliknij przycisk oferty, zanim zniknie."
+TUT_FIRST_SERIES,"Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama.","Maszyna z Serią rusza, gdy włożysz kilka ofiar – pełna płaci więcej. Nie każ jej czekać za długo, bo ruszy sama."
+TUT_FIRST_TIER3,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.,Ta duża. Tier III – najdroższy i najlepszy. Karm ją dobrze.
+TUT_FIRST_BACKFIRE,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.,Słój czasem odgryza i zabiera ci piasek. Ryzyko masz wypisane w szczegółach Maszyny. Mówiłem.
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
 UI_DRAFT_TITLE,DRAFTING TABLE,STÓŁ KREŚLARSKI
 UI_DRAFT_SUB,Schematics · this life only,Schematy · tylko to życie
@@ -660,16 +679,18 @@ HELPER_EXECUTIONER_NAME,EXECUTIONER,KAT
 HELPER_EXECUTIONER_DESC,"Drags the next Damned into his Verdict or Trial: more Blood, worse odds, paid in Blood.","Wlecze kolejnego Potępionego do swojego Wyroku albo Próby: więcej Krwi, gorsze szanse, płacisz Krwią."
 HELPER_CONFESSOR_NAME,CONFESSOR,SPOWIEDNIK
 HELPER_CONFESSOR_DESC,"Leads the next Damned into his Penance or Trial: better odds, paid in sand.","Prowadzi kolejnego Potępionego do swojej Pokuty albo Próby: lepsze szanse, płacisz piaskiem."
-TUT_FIRST_SURVIVOR,"This one lived. Choir, cauldron, or put him to work. The clock on his card is ticking.","Ten przeżył. Chór, kocioł albo do roboty. Zegar na jego karcie już tyka."
-TUT_FIRST_AUTO_CHOIR,Too slow. He wandered off to the choir. They always do.,Za wolno. Sam powlókł się do Chóru. Zawsze tak robią.
-TUT_FIRST_CHOIR,Hear them? They sing for souls. Not for you.,Słyszysz? Śpiewają za Dusze. Nie dla ciebie.
-TUT_FIRST_ALEMBIC,Into the cauldron. What drips out depends on who went in.,"Do kotła. Co z niego skapnie, zależy od tego, kto wszedł."
-TUT_FIRST_ALEMBIC_READY,The alembic has stopped dripping. Come see what's left of him.,"Alembik przestał kapać. Chodź zobaczyć, co z niego zostało."
-TUT_FIRST_RECRUIT,He's yours now. He'll only touch the ones that suit him.,"Teraz jest twój. Tknie tylko tych, którzy mu pasują."
-TUT_FIRST_HELPER_WAITING,"Picky, isn't he? Nothing on the rings suits him.","Wybredny, co? Nic na pierścieniach mu nie pasuje."
-TUT_FIRST_UNPAID,"No Blood, no work. He doesn't do it for love.","Nie ma Krwi, nie ma roboty. Nie robi tego z miłości."
-TUT_FIRST_THRESHOLD,The rare ones wait at the threshold. I won't choose for you.,Rzadcy czekają na Progu. Nie wybiorę za ciebie.
-TUT_FIRST_HIRE,"Bought, not saved. Works just the same. The next one costs more.","Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy."
+TUT_FIRST_SURVIVOR,"Ocalony. Przeżył – teraz jest twój. Masz {s} s na decyzję, potem sam pójdzie do Chóru.","Ocalony. Przeżył – teraz jest twój. Masz {s} s na decyzję, potem sam pójdzie do Chóru."
+TUT_FIRST_SURVIVOR_2,„CHOIR” – śpiewa za Dusze. „ALEMBIC” – wygotujesz z niego kryształ. „RECRUIT” – zostanie pomocnikiem za {cost} piasku.,„CHOIR” – śpiewa za Dusze. „ALEMBIC” – wygotujesz z niego kryształ. „RECRUIT” – zostanie pomocnikiem za {cost} piasku.
+TUT_FIRST_AUTO_CHOIR,Za wolno. Ocalony sam powlókł się do Chóru. Zawsze tak robią.,Za wolno. Ocalony sam powlókł się do Chóru. Zawsze tak robią.
+TUT_FIRST_CHOIR,Słyszysz? Śpiewa. Co {s} s dostajesz {n} Dusz – i tak do końca życia.,Słyszysz? Śpiewa. Co {s} s dostajesz {n} Dusz – i tak do końca życia.
+TUT_FIRST_ALEMBIC,"Do kotła. Za {t} odbierzesz na Zapleczu kryształ. Co skapnie, zależy od tego, kto wszedł.","Do kotła. Za {t} odbierzesz na Zapleczu kryształ. Co skapnie, zależy od tego, kto wszedł."
+TUT_FIRST_ALEMBIC_READY,"Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało.","Alembik przestał kapać. Wejdź na Zaplecze i odbierz, co z niego zostało."
+TUT_FIRST_RECRUIT,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.,Pomocnik. Stoi przy Maszynie i sam kładzie na niej zwykłe ofiary. Rzadkich nie tknie – te są twoje.
+TUT_FIRST_RECRUIT_2,"W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie.","W „HELPERS” przestawisz go do innej Maszyny. Kat pije Krew, Spowiednik je piasek – płać, bo stanie."
+TUT_FIRST_HELPER_WAITING,"Wybredny, co? Nic na ścianie mu nie pasuje. Zmień mu Maszynę albo poczekaj na innych.","Wybredny, co? Nic na ścianie mu nie pasuje. Zmień mu Maszynę albo poczekaj na innych."
+TUT_FIRST_UNPAID,"Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt.","Nie masz czym mu zapłacić, więc stoi. Kat chce Krwi, Spowiednik – piasku. Za darmo nie pracuje nikt."
+TUT_FIRST_THRESHOLD,Rzadki Ocalony nie pójdzie sam do Chóru – czeka na Progu. Zdecyduj o nim na Zapleczu.,Rzadki Ocalony nie pójdzie sam do Chóru – czeka na Progu. Zdecyduj o nim na Zapleczu.
+TUT_FIRST_HIRE,"Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy.","Kupiony, nie ocalony. Pracuje tak samo. Następny będzie droższy."
 UI_KIND_COMMON,SURVIVOR,OCALONY
 UI_KIND_SPECIAL,SPECIAL,SZCZEGÓLNY
 UI_KIND_INNOCENT,INNOCENT,NIEWINNY
@@ -780,16 +801,18 @@ HUD_YEARS,YEARS,LATA
 UI_MARKED_FMT,MARKED {p}%,NAZNACZENI {p}%
 UI_RARE_FMT,RARE {p}%,RZADCY {p}%
 UI_TRAY_FULL_MSG,TRAY FULL · {name} BURNT · {effect},TACA PEŁNA · SPALONO: {name} · {effect}
-TUT_FIRST_TROPHY,"A keepsake. Hang it for Blood, or burn it for time.",Pamiątka. Powieś ją za Krew albo spal za czas.
-TUT_FIRST_TRAY_FULL,The tray is full. The oldest went in the fire. You're welcome.,Taca pełna. Najstarsze poszło w ogień. Nie ma za co.
-TUT_FIRST_SPECIAL_VICTIM,That one's not like the others. Look at the glow.,Ten nie jest jak inni. Spójrz na tę poświatę.
-TUT_FIRST_INNOCENT,Innocent. Worth a lot either way. That's the point.,Niewinny. Dużo wart tak czy inaczej. O to chodzi.
-TUT_FIRST_MARKED,"See the hourglass? He's carrying years. Mine, once. Yours, if you take them.","Widzisz klepsydrę? Niesie lata. Kiedyś moje. Twoje, jeśli je weźmiesz."
-TUT_FIRST_SPECIAL_TROPHY,Keep that one. Or don't. Burn it and see.,Zatrzymaj to. Albo nie. Spal i zobacz.
-TUT_FIRST_HOOK,Every kill drips a little extra now. Hooks are patient.,Teraz każde zabójstwo kapie trochę obficiej. Haki są cierpliwe.
-TUT_FIRST_CROWD,"More of them, worth less. Can you keep up?","Więcej ich, mniej warci. Nadążysz?"
-TUT_FIRST_SIEVE,"Fewer, better. Patience pays in Souls.","Mniej, ale lepszych. Cierpliwość płaci Duszami."
-TUT_FIRST_YEARS,Years. The only thing I don't sell. Collect enough and we'll talk.,"Lata. Jedyne, czego nie sprzedaję. Uzbieraj dość, to pogadamy."
+TUT_FIRST_TROPHY,"Trofeum. Coś po nim zostało – leży na tacy w Hakowni, na Zapleczu.","Trofeum. Coś po nim zostało – leży na tacy w Hakowni, na Zapleczu."
+TUT_FIRST_TROPHY_2,Powieś je – każde zabójstwo da {pct}% Krwi więcej. Albo spal w Piecu za {s} piasku. Taca mieści {tray}.,Powieś je – każde zabójstwo da {pct}% Krwi więcej. Albo spal w Piecu za {s} piasku. Taca mieści {tray}.
+TUT_FIRST_TRAY_FULL,Taca pełna. Najstarsze Trofeum poszło w ogień. Nie ma za co.,Taca pełna. Najstarsze Trofeum poszło w ogień. Nie ma za co.
+TUT_FIRST_SPECIAL_VICTIM,"Ten świeci na czerwono – to ktoś szczególny. Pomocnicy go nie tkną. Zabity zostawi specjalne Trofeum, ocalony da coś w Chórze.","Ten świeci na czerwono – to ktoś szczególny. Pomocnicy go nie tkną. Zabity zostawi specjalne Trofeum, ocalony da coś w Chórze."
+TUT_FIRST_INNOCENT,"Niewinny. Wart dużo – i zabity, i ocalony. Decyzja należy tylko do ciebie.","Niewinny. Wart dużo – i zabity, i ocalony. Decyzja należy tylko do ciebie."
+TUT_FIRST_MARKED,"Klepsydra na plakietce – Naznaczony. Niesie Lata: zabij go albo ocal, a część trafi do ciebie.","Klepsydra na plakietce – Naznaczony. Niesie Lata: zabij go albo ocal, a część trafi do ciebie."
+TUT_FIRST_SPECIAL_TROPHY,"Specjalne Trofeum – każde robi coś innego. Spal je i zobacz, ile był wart. Albo powieś.","Specjalne Trofeum – każde robi coś innego. Spal je i zobacz, ile był wart. Albo powieś."
+TUT_FIRST_HOOK,Powieszone. Od teraz każde zabójstwo daje więcej Krwi. Haki są cierpliwe – dokup następne.,Powieszone. Od teraz każde zabójstwo daje więcej Krwi. Haki są cierpliwe – dokup następne.
+TUT_FIRST_CROWD,"Tłum: więcej ofiar w fali, ale każda warta mniej. Nadążysz?","Tłum: więcej ofiar w fali, ale każda warta mniej. Nadążysz?"
+TUT_FIRST_SIEVE,"Sito: mniej ofiar, ale lepsze i częściej rzadkie. Cierpliwość płaci Duszami.","Sito: mniej ofiar, ale lepsze i częściej rzadkie. Cierpliwość płaci Duszami."
+TUT_FIRST_YEARS,"Lata. Tu je liczę: zebrane i Próg. Dostajesz je za Daninę, Naznaczonych, Krwawą Godzinę, karty i Kaplicę.","Lata. Tu je liczę: zebrane i Próg. Dostajesz je za Daninę, Naznaczonych, Krwawą Godzinę, karty i Kaplicę."
+TUT_FIRST_YEARS_2,"Lata to też waluta: płacisz nimi na Ladzie za Pieczęć, Zerwanie Kajdan i Ostatnią Szansę.","Lata to też waluta: płacisz nimi na Ladzie za Pieczęć, Zerwanie Kajdan i Ostatnią Szansę."
 UI_THE_HOOKS,THE HOOKS,HAKOWNIA
 UI_HOOKS_SUB_FMT,BLOOD ONLY · EACH TROPHY ON A HOOK: +{pct}% BLOOD FROM KILLS,TYLKO KREW · KAŻDE TROFEUM NA HAKU: +{pct}% KRWI Z ZABÓJSTW
 UI_FREE_HOOK,FREE HOOK,WOLNY HAK
@@ -924,17 +947,18 @@ DEMON_RUN_SOULFUL_3,Gentle hands. Slow sand.,Delikatne ręce. Powolny piasek.
 DEMON_RUN_EVEN_1,A little of both. Indecisive.,"Trochę tego, trochę tamtego. Niezdecydowany."
 DEMON_RUN_EVEN_2,The scales hold. For now.,Szale się trzymają. Na razie.
 DEMON_RUN_EVEN_3,Blood and souls. You want everything.,Krew i dusze. Chcesz wszystkiego.
-TUT_FIRST_ENVELOPE_OPEN,Tear it. I never tell what's inside. I don't need to.,"Rozerwij. Nigdy nie mówię, co w środku. Nie muszę."
-TUT_FIRST_BAD_CARD,"Told you. Short, though. Everything I do to you is short. Except the last thing.","Mówiłem. Krótko, co prawda. Wszystko, co ci robię, jest krótkie. Poza ostatnim."
-TUT_FIRST_HAND_CARD,That one waits for you. Bottom left. Play it when it suits.,"Ta na ciebie poczeka. Lewy dolny róg. Zagraj, kiedy zechcesz."
-TUT_FIRST_PLAY_CARD,Played. No take-backs.,Zagrane. Bez odwrotu.
-TUT_FIRST_ASH,Souls buy one favour. Pick. The other two burn.,Dusze kupują jedną łaskę. Wybierz. Dwie pozostałe spłoną.
-TUT_FIRST_BLACK,A slice of your life for one card. Brave or stupid. We'll see.,Kawałek twojego życia za jedną kartę. Odwaga albo głupota. Zobaczymy.
-TUT_FIRST_FINE_PRINT,My offer. The good one's face up. The bad one… well. Count the seals.,Moja oferta. Dobra leży odkryta. Zła… cóż. Policz pieczęcie.
-TUT_FIRST_HAND_FULL,Your hand is full. Something has to go.,Ręka pełna. Coś musi odejść.
-TUT_FIRST_KEY_CARD,A key. Any door downstairs. Choose.,Klucz. Do dowolnych drzwi na dole. Wybierz.
-TUT_FIRST_BLESSING,A favour that lasts. Until you don't.,"Łaska, która trwa. Dopóki ty trwasz."
-TUT_FIRST_RARITY_7,…That one's mine. Was.,…Ta była moja. Była.
+TUT_FIRST_ENVELOPE_OPEN,"Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz.","Rozerwana. Karty działają od razu albo idą do Ręki. Co było w środku, wiesz dopiero teraz."
+TUT_FIRST_BAD_CARD,"Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie.","Zła karta. Boli krótko – żeton u góry pola pokazuje, ile jeszcze. Nic z Koperty nie trwa wiecznie."
+TUT_FIRST_HAND_CARD,"Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz.","Ta karta czeka w Ręce, w lewym dolnym rogu. Kliknij „HAND”, wybierz kartę i „PLAY”, kiedy zechcesz."
+TUT_FIRST_HAND_CARD_2,"Ręka ma {n} miejsca. Gdy jest pełna, nowa karta każe ci coś spalić.","Ręka ma {n} miejsca. Gdy jest pełna, nowa karta każe ci coś spalić."
+TUT_FIRST_PLAY_CARD,Zagrane. Bez odwrotu.,Zagrane. Bez odwrotu.
+TUT_FIRST_ASH,"Popielata, za Dusze. Wybierasz jedną Łaskę – zostaje do końca życia. Cena stoi na karcie. Bez sztuczek. Tym razem.","Popielata, za Dusze. Wybierasz jedną Łaskę – zostaje do końca życia. Cena stoi na karcie. Bez sztuczek. Tym razem."
+TUT_FIRST_BLACK,"Czarna – płacisz kawałkiem życia. Jedna karta w ciemno, często zła, ale tylko tu trafisz Klucz, Lata, Onyks i Opal.","Czarna – płacisz kawałkiem życia. Jedna karta w ciemno, często zła, ale tylko tu trafisz Klucz, Lata, Onyks i Opal."
+TUT_FIRST_FINE_PRINT,"Drobny Druk – moja oferta. Dobra karta leży odkryta, zła zakryta. Pieczęcie mówią, jak bardzo zaboli.","Drobny Druk – moja oferta. Dobra karta leży odkryta, zła zakryta. Pieczęcie mówią, jak bardzo zaboli."
+TUT_FIRST_FINE_PRINT_2,„SIGN” – bierzesz obie. „REFUSE” – nic. Oferta zniknie za {ttl} s.,„SIGN” – bierzesz obie. „REFUSE” – nic. Oferta zniknie za {ttl} s.
+TUT_FIRST_HAND_FULL,Ręka pełna. Wybierz kartę do spalenia – może to być ta nowa.,Ręka pełna. Wybierz kartę do spalenia – może to być ta nowa.
+TUT_FIRST_BLESSING,"Łaska. Trwa do końca życia, a żeton u góry pola przypomina, co daje – i jaką klauzulę podpisałeś.","Łaska. Trwa do końca życia, a żeton u góry pola przypomina, co daje – i jaką klauzulę podpisałeś."
+TUT_FIRST_RARITY_7,…Ta była moja. Była.,…Ta była moja. Była.
 ENV_GREY_SHORT,GREY,SZARA
 ENV_GREY_NAME,THE GREY ENVELOPE,SZARA KOPERTA
 ENV_GREY_DESC,"Cheap paper, cheap luck.","Tani papier, tanie szczęście."
@@ -1199,15 +1223,17 @@ CIRCLE_4_RULE,The demon's scene takes {scene_pct}% of the Threshold from your ye
 CIRCLE_5_RULE,Only {shackle_choices} shackle cards to choose from. Only one Pact works.,Tylko {shackle_choices} karty Kajdan do wyboru. Działa tylko jeden Pakt.
 CIRCLE_6_RULE,{marked_cut_pct}% fewer Marked fall. Prices in years are {years_price_pct}% higher.,O {marked_cut_pct}% mniej Naznaczonych spada. Ceny w latach są o {years_price_pct}% wyższe.
 CIRCLE_7_RULE,The demon locks {final_shackles} Final Shackles on you at his scene.,Na Scenie Demona zakłada ci {final_shackles} Ostatnie Kajdany.
-TUT_FIRST_UNREST,Every mark on your years bar costs you a chain. Pick one; it stays until you die.,Każda kreska na pasku lat kosztuje cię łańcuch. Wybierz jeden; zostanie do śmierci.
-TUT_FIRST_SHACKLE_PICKED,Wear it well. Only Break the Shackle at my Counter takes it off.,Noś je z godnością. Zdejmie je tylko Zerwanie Kajdan na mojej Ladzie.
-TUT_FIRST_SEAL,"Sealed. The next time I reach for you, my hand will slip. Once.","Zapieczętowane. Następnym razem, gdy po ciebie sięgnę, ręka mi się omsknie. Raz."
-TUT_FIRST_BREAK,Snap. Your years paid for it. I'll forge another.,Trzask. Zapłaciłeś latami. Wykuję nowe.
-TUT_FIRST_BLOOD_HOUR,"Look at you, bleeding them in rhythm. Have a year.","Proszę, wykrwawiasz ich do rytmu. Masz rok."
-TUT_FIRST_LAST_CHANCE,Desperate. I like desperate. Your sand is back; your years are mine.,Desperacja. Lubię desperację. Piasek wrócił; lata są moje.
-TUT_FIRST_UPGRADE_TREE,"The Machine. Sand in, gears out. It all stops when you do.","Maszyna. Piasek wchodzi, zębatki wychodzą. Wszystko staje, gdy ty staniesz."
-TUT_FIRST_UPGRADE_INSTALLED,Hear it turn? That's your sand working for once.,"Słyszysz, jak się kręci? To twój piasek wreszcie pracuje."
-TUT_FIRST_KEYSTONE,The big gear. It won't follow you past death – nothing in there does.,Wielkie koło. Nie pójdzie za tobą po śmierci – nic stamtąd nie idzie.
+TUT_FIRST_UNREST,"Mój Niepokój rośnie z twoimi Latami. Im bliżej Progu, tym mocniej przeszkadzam – i tym gorsze Kajdany.","Mój Niepokój rośnie z twoimi Latami. Im bliżej Progu, tym mocniej przeszkadzam – i tym gorsze Kajdany."
+TUT_FIRST_SHACKLE_PICKED,Noś je z godnością. Zdejmie je tylko „Zerwanie Kajdan” na mojej Ladzie – za {y} Lat.,Noś je z godnością. Zdejmie je tylko „Zerwanie Kajdan” na mojej Ladzie – za {y} Lat.
+TUT_FIRST_SEAL,"Pieczęć. Następnym razem, gdy sięgnę po Kajdany, ręka mi się omsknie. Raz.","Pieczęć. Następnym razem, gdy sięgnę po Kajdany, ręka mi się omsknie. Raz."
+TUT_FIRST_BREAK,"Trzask. Kajdany zerwane, Lata zapłacone. Wykuję nowe.","Trzask. Kajdany zerwane, Lata zapłacone. Wykuję nowe."
+TUT_FIRST_BLOOD_HOUR,"Krwawa Godzina. Zabijałeś bez przerwy, więc dostajesz Lata: +{y}. Lubię rytm.","Krwawa Godzina. Zabijałeś bez przerwy, więc dostajesz Lata: +{y}. Lubię rytm."
+TUT_FIRST_LAST_CHANCE,Ostatnia Szansa. Za {y} Lat dostajesz {s} piasku. Desperacja – lubię desperację.,Ostatnia Szansa. Za {y} Lat dostajesz {s} piasku. Desperacja – lubię desperację.
+TUT_FIRST_UPGRADE_TREE,THE MACHINE. Maszyna za Maszynami: zębatki kupujesz za piasek i Złom. Działają do końca tego życia.,THE MACHINE. Maszyna za Maszynami: zębatki kupujesz za piasek i Złom. Działają do końca tego życia.
+TUT_FIRST_UPGRADE_TREE_2,"Zacznij od napędu w środku. Kupić możesz tylko zębatki połączone z tymi, które już kręcą.","Zacznij od napędu w środku. Kupić możesz tylko zębatki połączone z tymi, które już kręcą."
+TUT_FIRST_UPGRADE_TREE_3,Karta zębatki pokazuje koszt i efekt. „INSTALL” montuje ją od razu.,Karta zębatki pokazuje koszt i efekt. „INSTALL” montuje ją od razu.
+TUT_FIRST_UPGRADE_INSTALLED,"Słyszysz, jak się kręci? To twój piasek wreszcie pracuje. Zębatka działa do śmierci.","Słyszysz, jak się kręci? To twój piasek wreszcie pracuje. Zębatka działa do śmierci."
+TUT_FIRST_KEYSTONE,"Wielkie koło. Mocne, ale nie pójdzie za tobą po śmierci – nic stamtąd nie idzie.","Wielkie koło. Mocne, ale nie pójdzie za tobą po śmierci – nic stamtąd nie idzie."
 SHACKLE_HEAVY_SAND_NAME,HEAVY SAND,CIĘŻKI PIASEK
 SHACKLE_HEAVY_SAND_DESC,The sand falls {v} faster.,Piasek sypie się {v} szybciej.
 SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
@@ -1475,8 +1501,66 @@ GOAL_LIVES_FMT,AFTER LIVES {current} / {target},PO ŻYCIACH {current} / {target}
 GOAL_RECRUITED_FMT,RECRUIT SURVIVORS {current} / {target},ZWERBUJ OCALONYCH {current} / {target}
 GOAL_SURVIVE_FMT,SURVIVE {target} · {current} / {target},PRZETRWAJ {target} · {current} / {target}
 GOAL_YEARS_FMT,REGAIN {target} YEARS · {current} / {target},ODZYSKAJ {target} LAT · {current} / {target}
-TUT_FIRST_CHARACTER_SELECT,Oh. You've made friends. Pick one. They all end the same.,Och. Masz przyjaciół. Wybierz jednego. Wszyscy kończą tak samo.
-TUT_PACT_CHOICE_FIRST,"The fifth circle, and you still think you can bargain. Pick one promise. Only one holds.","Piąty Krąg, a ty wciąż myślisz, że możesz się targować. Wybierz jedną obietnicę. Tylko jedna się trzyma."
+TUT_FIRST_CHARACTER_SELECT,"Masz przyjaciół. Strzałkami wybierasz, kto zejdzie na dół tym razem.","Masz przyjaciół. Strzałkami wybierasz, kto zejdzie na dół tym razem."
+TUT_FIRST_CHARACTER_SELECT_2,"Każda postać ma jeden plus, jeden minus i inną Maszynę startową. Wszyscy kończą tak samo.","Każda postać ma jeden plus, jeden minus i inną Maszynę startową. Wszyscy kończą tak samo."
+TUT_FIRST_CHARACTER_SELECT_3,„BEGIN” zaczyna życie wybraną postacią.,„BEGIN” zaczyna życie wybraną postacią.
+TUT_PACT_CHOICE_FIRST,"Piąty Krąg, a ty wciąż chcesz się targować. Pakt to obietnica na cały Krąg: daje dużo, ale ma cenę.","Piąty Krąg, a ty wciąż chcesz się targować. Pakt to obietnica na cały Krąg: daje dużo, ale ma cenę."
+TUT_PACT_CHOICE_FIRST_2,Wybierz jeden i przypieczętuj. Tylko jeden się trzyma – do końca Kręgu.,Wybierz jeden i przypieczętuj. Tylko jeden się trzyma – do końca Kręgu.
+TUT_PACT_CHOICE_FIRST_3,"Możesz też nie wybrać nic. Bez darów, bez ceny. Nudne, ale uczciwe.","Możesz też nie wybrać nic. Bez darów, bez ceny. Nudne, ale uczciwe."
+TUT_INTRO_1,"Witaj w mojej piwnicy. Ta klepsydra to twoje życie: piasek to czas i waluta naraz. Masz {sand}. Sypie się bez przerwy, a gdy dojdzie do zera – umierasz.","Witaj w mojej piwnicy. Ta klepsydra to twoje życie: piasek to czas i waluta naraz. Masz {sand}. Sypie się bez przerwy, a gdy dojdzie do zera – umierasz."
+TUT_INTRO_2,"To Zsyp. Falami spadają nim Potępieni – twoje ofiary. Licznik nad kratą mówi, kiedy runie następna fala.","To Zsyp. Falami spadają nim Potępieni – twoje ofiary. Licznik nad kratą mówi, kiedy runie następna fala."
+TUT_INTRO_3,"Ofiary wiszą na pierścieniach w ścianie. Masz ich {rings}. Kto nie znajdzie wolnego pierścienia, przepada – więc opróżniaj ścianę.","Ofiary wiszą na pierścieniach w ścianie. Masz ich {rings}. Kto nie znajdzie wolnego pierścienia, przepada – więc opróżniaj ścianę."
+TUT_INTRO_4,"Twoja Maszyna. Kliknij ją, potem kliknij ofiarę wskazaną strzałką – albo przeciągnij ofiarę na Maszynę. Resztę zrobi sama.","Twoja Maszyna. Kliknij ją, potem kliknij ofiarę wskazaną strzałką – albo przeciągnij ofiarę na Maszynę. Resztę zrobi sama."
+TUT_INTRO_5,"Napis „PULL!” znaczy, że Maszyna stoi, a ofiary czekają. Podwójny klik otwiera jej szczegóły: szanse, łup i gniazdo kryształu.","Napis „PULL!” znaczy, że Maszyna stoi, a ofiary czekają. Podwójny klik otwiera jej szczegóły: szanse, łup i gniazdo kryształu."
+TUT_INTRO_6,"Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}.","Maszyny mają trzy rodziny. Wyrok zabija – daje Krew. Pokuta męczy – daje Dusze. Próba to los: śmierć albo przeżycie, za to łup {mult}."
+TUT_INTRO_7,"Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach.","Twoja startowa to Próba. Szansę przeżycia zawsze widzisz liczbą. Oszukuję w słowach, nigdy w liczbach."
+TUT_INTRO_8,"Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: Chór, pomocników, Okup. Potrzebujesz obu.","Krew kupuje „teraz”: Koperty, wzmocnienia, czas. Dusze kupują „później”: Chór, pomocników, Okup. Potrzebujesz obu."
+TUT_INTRO_9,"Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, plany – w „SCHEMATICS”.","Gniazda mówią, ile Maszyn się zmieści. Masz {slots}, a większe Maszyny zajmują kilka. Nowe kupisz w „BUILD”, plany – w „SCHEMATICS”."
+TUT_INTRO_10,Lata zbierasz od zera w każdym życiu. Na progach tego paska zakładam ci Kajdany. Pełny Próg – Scena Demona. Dwa razy – muszę cię wypuścić.,Lata zbierasz od zera w każdym życiu. Na progach tego paska zakładam ci Kajdany. Pełny Próg – Scena Demona. Dwa razy – muszę cię wypuścić.
+TUT_INTRO_11,"Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu, „THE MACHINE” – ulepszenia na to życie.","Reszta panelu: „HELPERS” – pomocnicy, „DEMON” – moja Lada, „ENVELOPES” – Koperty z Kartami Losu, „THE MACHINE” – ulepszenia na to życie."
+TUT_INTRO_12,"Drzwi w prawej ścianie (albo Tab) prowadzą na Zaplecze: Chór, Alembik, Hakownia i pokoje zamknięte na Klucz. Tam piasek też leci.","Drzwi w prawej ścianie (albo Tab) prowadzą na Zaplecze: Chór, Alembik, Hakownia i pokoje zamknięte na Klucz. Tam piasek też leci."
+TUT_INTRO_13,"W lewym dolnym rogu jest Ręka – karty z Kopert, które zagrasz, kiedy zechcesz. Na dolnym pasku odzywam się ja. Słuchaj uważnie.","W lewym dolnym rogu jest Ręka – karty z Kopert, które zagrasz, kiedy zechcesz. Na dolnym pasku odzywam się ja. Słuchaj uważnie."
+TUT_INTRO_14,"Gdy piasek się skończy, zostaną ci Blizny. Wydasz je na Drzewie Blizn na perki, które zostają na zawsze. Do roboty.","Gdy piasek się skończy, zostaną ci Blizny. Wydasz je na Drzewie Blizn na perki, które zostają na zawsze. Do roboty."
+TUT_FIRST_ROOM_BUILD_1,"Budowa. Tu stawiasz Maszyny rodziny, którą wybrałeś. Na liście są tylko te, których schemat masz w tym życiu.","Budowa. Tu stawiasz Maszyny rodziny, którą wybrałeś. Na liście są tylko te, których schemat masz w tym życiu."
+TUT_FIRST_ROOM_BUILD_2,"Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz.","Szczegóły Maszyny: czas cyklu, łup, szanse i gniazdo kryształu. Porównaj, zanim zapłacisz."
+TUT_FIRST_ROOM_BUILD_3,"Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem.","Koszt: piasek, a od tieru II także waluta, Złom i Gniazda. Tier I płacisz samym piaskiem."
+TUT_FIRST_ROOM_BUILD_4,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.,„BUILD” stawia Maszynę na posadzce od razu. Każda sztuka jest płatna osobno.
+TUT_FIRST_ROOM_CHOIR_1,"Chór. Każdy Ocalony, który tu śpiewa, daje {n} Dusz co {s} s – do końca życia.","Chór. Każdy Ocalony, który tu śpiewa, daje {n} Dusz co {s} s – do końca życia."
+TUT_FIRST_ROOM_CHOIR_2,Miejsc jest mało. Wolne miejsce kupisz tutaj – kolejne są coraz droższe.,Miejsc jest mało. Wolne miejsce kupisz tutaj – kolejne są coraz droższe.
+TUT_FIRST_ROOM_CHOIR_3,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.,Rzadcy Ocaleni czekają na Progu. Wpuść ich do Chóru sam – nie zrobią tego bez ciebie.
+TUT_FIRST_ROOM_ALEMBIC_1,"Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ.","Alembik. Wlej Ocalonego do kotła, a po {t} wygotuje się z niego kryształ."
+TUT_FIRST_ROOM_ALEMBIC_2,"Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”.","Stół mówi, co może wyjść – rzadki Ocalony daje lepszy kryształ. Gotowy odbierasz przyciskiem „COLLECT”."
+TUT_FIRST_ROOM_ALEMBIC_3,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej albo wydasz na schemat.,Twoje kryształy. Włożysz je w gniazdo Maszyny tier II lub wyższej albo wydasz na schemat.
+TUT_FIRST_ROOM_HOOKS_1,Hakownia. Trofea z zabitych lądują na tacy. Taca mieści {tray} – nadmiar sam spłonie.,Hakownia. Trofea z zabitych lądują na tacy. Taca mieści {tray} – nadmiar sam spłonie.
+TUT_FIRST_ROOM_HOOKS_2,"Powieś Trofeum na Haku: każde zabójstwo da {pct}% Krwi więcej, do końca życia. Kolejne Haki dokupisz.","Powieś Trofeum na Haku: każde zabójstwo da {pct}% Krwi więcej, do końca życia. Kolejne Haki dokupisz."
+TUT_FIRST_ROOM_HOOKS_3,Albo wrzuć je do Pieca: dostaniesz {s} piasku od razu. Liczy się do limitu piasku za zabójstwa.,Albo wrzuć je do Pieca: dostaniesz {s} piasku od razu. Liczy się do limitu piasku za zabójstwa.
+TUT_FIRST_ROOM_HOOKS_4,"Tu widzisz sumę premii z Haków. Specjalne Trofea robią coś własnego – przeczytaj, zanim spalisz.","Tu widzisz sumę premii z Haków. Specjalne Trofea robią coś własnego – przeczytaj, zanim spalisz."
+TUT_FIRST_ROOM_SCRAPYARD_1,"Złomowisko. Co {every} daje {n} Złomu – sprężyny, łańcuchy, zęby.","Złomowisko. Co {every} daje {n} Złomu – sprężyny, łańcuchy, zęby."
+TUT_FIRST_ROOM_SCRAPYARD_2,"Złom idzie na Maszyny tier II i wyższe oraz na schematy. Wracaj do Piwnicy, sam się nie zbierze.","Złom idzie na Maszyny tier II i wyższe oraz na schematy. Wracaj do Piwnicy, sam się nie zbierze."
+TUT_FIRST_ROOM_ENVELOPE_1,"Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy.","Koperta. Płacisz cenę, a co w środku – nie powiem. Nigdy."
+TUT_FIRST_ROOM_ENVELOPE_2,"Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę.","Pięć Kopert: Szara – tania, Czerwona – za Krew, Popielata – za Dusze, Czarna – za piasek, a Drobny Druk sam ci podsunę."
+TUT_FIRST_ROOM_ENVELOPE_3,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.,Kliknij „TEAR IT OPEN” i weź karty. Większość działa od razu – efekt zobaczysz w żetonach u góry pola.
+TUT_FIRST_ROOM_ENVELOPE_4,"Karty Ofiar i Paktów idą do Ręki. Zagrasz je później, kiedy zechcesz.","Karty Ofiar i Paktów idą do Ręki. Zagrasz je później, kiedy zechcesz."
+TUT_FIRST_ROOM_HAND_1,"Twoja Ręka. Kliknij kartę, potem „PLAY” – zagra się od razu. Piasek leci, gdy się zastanawiasz.","Twoja Ręka. Kliknij kartę, potem „PLAY” – zagra się od razu. Piasek leci, gdy się zastanawiasz."
+TUT_FIRST_ROOM_HAND_2,"Ręka ma {n} miejsca. Karty czekają w niej do końca życia, więc nie chomikuj ich bez końca.","Ręka ma {n} miejsca. Karty czekają w niej do końca życia, więc nie chomikuj ich bez końca."
+TUT_FIRST_ROOM_SHACKLES_1,"Kajdany. Twoje Lata mnie niepokoją, więc zakładam ci łańcuch. Wybierz jeden – wszystkie pasują.","Kajdany. Twoje Lata mnie niepokoją, więc zakładam ci łańcuch. Wybierz jeden – wszystkie pasują."
+TUT_FIRST_ROOM_SHACKLES_2,Karty dobieram do twojego stylu gry. Wybrane Kajdany zostają do śmierci – chyba że zerwiesz je na Ladzie.,Karty dobieram do twojego stylu gry. Wybrane Kajdany zostają do śmierci – chyba że zerwiesz je na Ladzie.
+TUT_FIRST_ROOM_DEMON_SCENE_1,"Pełny Próg. Myślałeś, że tak po prostu wyjdziesz?","Pełny Próg. Myślałeś, że tak po prostu wyjdziesz?"
+TUT_FIRST_ROOM_DEMON_SCENE_2,Zabieram ci część Lat i zakładam Ostatnie Kajdany – tym razem bez wyboru.,Zabieram ci część Lat i zakładam Ostatnie Kajdany – tym razem bez wyboru.
+TUT_FIRST_ROOM_DEMON_SCENE_3,"Uzbieraj Próg jeszcze raz w tym życiu, a będę musiał cię wypuścić. Ośmielam się wątpić.","Uzbieraj Próg jeszcze raz w tym życiu, a będę musiał cię wypuścić. Ośmielam się wątpić."
+TUT_FIRST_CARD_TIME_1,"Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze.","Karta Czasu: piasek wraca od razu albo na chwilę przestaje spadać. Żeton u góry pola pokazuje, ile jeszcze."
+TUT_FIRST_CARD_TIME_2,"Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to.","Zatrzymany piasek to nie pauza – fale spadają, Maszyny pracują. Wykorzystaj to."
+TUT_FIRST_CARD_PARTS_1,Złom z karty. Idzie na Maszyny tier II i wyższe oraz na schematy. Licznik masz tutaj.,Złom z karty. Idzie na Maszyny tier II i wyższe oraz na schematy. Licznik masz tutaj.
+TUT_FIRST_CARD_CRYSTAL_1,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej albo wydaj na schemat.,Kryształ z karty. Znajdziesz go w „BUILD”. Włóż w gniazdo Maszyny tier II lub wyższej albo wydaj na schemat.
+TUT_FIRST_CARD_CURRENCY_1,"Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy.","Krew albo Dusze prosto do sakiewki. Nic więcej – wydaj je, zanim piasek się skończy."
+TUT_FIRST_CARD_BOON_1,"Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa.","Wzmocnienie działa krótko. Żeton u góry pola pokazuje, co działa i ile jeszcze – wykorzystaj, póki trwa."
+TUT_FIRST_CARD_YEARS_1,"Lata z karty – prosto na pasek. Bliżej Progu, bliżej Kajdan. I bliżej wyjścia.","Lata z karty – prosto na pasek. Bliżej Progu, bliżej Kajdan. I bliżej wyjścia."
+TUT_FIRST_CARD_SUMMON_1,"Karta Ofiary czeka w Ręce. Zagrana zmienia to, co spadnie Zsypem – na przykład wezwie Ciężkiego albo Niewinnego.","Karta Ofiary czeka w Ręce. Zagrana zmienia to, co spadnie Zsypem – na przykład wezwie Ciężkiego albo Niewinnego."
+TUT_FIRST_CARD_SUMMON_2,"Zagraj ją, gdy masz wolny pierścień i Maszynę gotową na gościa.","Zagraj ją, gdy masz wolny pierścień i Maszynę gotową na gościa."
+TUT_FIRST_CARD_PACT_1,"Pakt w Ręce. Najpierw daje, potem na chwilę zabiera – opis mówi dokładnie co i kiedy.","Pakt w Ręce. Najpierw daje, potem na chwilę zabiera – opis mówi dokładnie co i kiedy."
+TUT_FIRST_CARD_PACT_2,"Zagraj go, gdy stać cię na cenę. Ja swoje zawsze odbieram.","Zagraj go, gdy stać cię na cenę. Ja swoje zawsze odbieram."
+ACTION_TUTORIAL_NEXT,NEXT,DALEJ
+WHY_TUTORIAL_MODAL,TUTORIAL OPEN,SAMOUCZEK OTWARTY
 PACT_SAY_PACT_OF_HOURS,"Time, cheaper. Every life starts a little shorter. Fair, no?","Czas, taniej. Każde życie zaczyna się trochę krócej. Uczciwie, prawda?"
 PACT_SAY_PACT_OF_FLESH,Every body pays twice. And your sand runs faster. You won't notice. At first.,Każde ciało płaci dwa razy. A twój piasek sypie się szybciej. Nie zauważysz. Na początku.
 PACT_SAY_PACT_OF_THE_FLOCK,"Help from the first grain. Envelopes cost more, and a ring goes dark.","Pomoc od pierwszego ziarnka. Koperty droższe, a jeden pierścień gaśnie."
@@ -1842,3 +1926,10 @@ UI_GOAL_LIVES_NAME,PLAY {target} LIVES,ROZEGRAJ ŻYCIA: {target}
 UI_GOAL_RECRUITED_NAME,RECRUIT {target} SURVIVORS,ZWERBUJ OCALONYCH: {target}
 UI_GOAL_SURVIVE_NAME,SURVIVE {target} IN ONE LIFE,PRZETRWAJ {target} W JEDNYM ŻYCIU
 UI_GOAL_YEARS_NAME,REGAIN {target} YEARS IN ONE LIFE,ODZYSKAJ LATA W JEDNYM ŻYCIU: {target}
+TUT_FIRST_TRIBUTE_1,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.,Danina. Co jakiś czas żądam Krwi albo Dusz – kwota rośnie z twoim dochodem. Masz chwilę na decyzję.
+TUT_FIRST_TRIBUTE_2,"Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek.","Kliknij „PAY” przy walucie, którą oddajesz. Zapłacisz – dostaniesz {y} Lata i lepszy humor. Nie – zabiorę ci piasek."
+TUT_FIRST_CHARACTER_UNLOCK_1,"Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem.","Ktoś nowy chce zejść do mojej piwnicy. Przed następnym życiem wybierzesz, kto umrze tym razem."
+UI_TUT_NEXT,DALEJ,DALEJ
+UI_TUT_DONE,ROZUMIEM,ROZUMIEM
+UI_TUT_COUNT_FMT,{i}/{n},{i}/{n}
+UI_TUT_WHO,DEMON,DEMON

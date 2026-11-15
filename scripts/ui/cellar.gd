@@ -135,6 +135,7 @@ var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 
 func _ready() -> void:
+	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D250): całe pole gry
 	_fit_world()
 	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
 	($PlayField/FieldClip as Control).resized.connect(_fit_world)

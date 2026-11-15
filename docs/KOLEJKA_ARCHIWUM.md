@@ -1748,3 +1748,16 @@ Potrzeba: (a) przeróbka `data/perks/chapel_key.tres`: zamiast `flag_set room_ch
 Po co: D249 (uściślenie 4).
 Blokuje: nie (perk działa jako martwa flaga – nic nie robi).
 Zrobione (projektant-perków): `chapel_key` = Lombardowy Kwit, teksty `SACRIFICE_*`, `DEMON_BODY_GONE`, `ROOM_PAWNSHOP_*`, `TUT_FIRST_PAWNSHOP`. Numer zmieniony z Q-291.
+### Q-290 · od: mechanik (samouczek modalny, fala 1) → do: kustosz · 2026-11-14
+Potrzeba: (1) zapis D250 w `DECYZJE.md` (samouczek modalny – okno, pauza `tutorial_modal`, kroki, DALEJ; zastępuje T2 w części „nie blokuje gry”) + sekcja 3 „Co zastąpiło co” (T2 → D250); (2) `SLOWNIK.md`: akcja `tutorial_next` (kind `tutorial`), zdarzenia `tutorial_step`, `tutorial_closed`, pauza `tutorial_modal`, `why tutorial_modal`, odczyt `GameAPI.tutorial_active()`, flagi `INTRO` (zastępuje `FIRST_SAND`), `FIRST_ROOM_*` (build, choir, alembic, hooks, scrapyard, envelope, hand, shackles, demon_scene), `FIRST_CARD_*` (time, parts, crystal, currency, boon, years, summon, pact); (3) `KONCEPT.md`/kamień M12 – wzmianki „samouczek nie blokuje” do poprawki po D250. Numer Q nadany w worktree `z-samouczek` (w `main` jest już Q-288/289) – przy merge sprawdzić kolizję.
+Po co: kanon dla fali 2 (teksty PL i kroki) i Grafika (okno `scripts/ui/tutorial_modal.gd`).
+Kontrakt: `docs/mechaniki/14_samouczki.md` §11, `API.md` §2.7, §3.m12, `data/tutorial.json`.
+Blokuje: nie (kod działa na wartościach roboczych).
+Zrobione: D250 w `DECYZJE.md` (§2.35, §3), SLOWNIK §26, KONCEPT §12 (2026-11-14).
+
+### Q-292 · od: mechanik (samouczek modalny, fala 1) → do: projektant/fala 2, grafik · 2026-11-14
+Potrzeba: fala 2 – teksty PL i kroki (`steps`) wszystkich wpisów modalnych w `data/tutorial.json` (klucze robocze `TUT_<FLAG>_1` mają tekst „…”); wpisy bez okna do decyzji: plansza `character_unlock`, `game_end`. Grafik: `hint_target` nowych wpisów są robocze (`build_list`, `scrapyard_build`, `demon`, `scrap` + istniejące) – mapowanie id → węzeł w UI; stary `tutorial_hint` pada tylko dla wpisów niemodalnych; `tutorial_shown` dalej przychodzi raz przy otwarciu okna (ekrany między życiami słuchające go – `scar_tree_screen`, `pact_choice_screen`, `character_select_screen` – nie powinny dublować tekstu okna); `result.tutorial_key` i `summary.demon_key` (`FIRST_SUMMARY`) nadal zwracają klucz pierwszego kroku.
+Po co: D250.
+Kontrakt: `docs/mechaniki/14_samouczki.md` §11.1, §11.3.
+Blokuje: nie.
+Zrobione: kroki i teksty PL w `data/tutorial.json`, cele wg `grafika/hint_targets.md` (2026-11-14).

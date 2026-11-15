@@ -661,6 +661,10 @@ func _sync_nodes() -> void:
 			var mat := ic.material as ShaderMaterial
 			mat.set_shader_parameter(&"sat", dim[0])
 			mat.set_shader_parameter(&"mul", dim[1])
+		# samouczek modalny (D250): korzeń `perk_root`, każdy perk `perk_<id>`, pierwszy do wyrycia `scar_perk_open`
+		TutorialHint.tag(ic, "perk_root" if id == "root" else "perk_%s" % id)
+		if st == &"open" or st == &"poor":
+			TutorialHint.tag(ic, "scar_perk_open")
 		_icons_layer.add_child(ic)
 		_icons[id] = ic
 		_apply_seq(id)
@@ -788,9 +792,12 @@ func _build_top() -> void:
 	sr.add_child(sv)
 	sc.add_child(sr)
 	row.add_child(sc)
+	TutorialHint.tag(sc, "scar_tree_scars")  # samouczek modalny (D250)
+	TutorialHint.tag(sc, "scars")
 	# Z19: RESET TREE – tabliczka (utrata postępu potwierdzana w oknie KEEP / RESET ALL)
 	_reset_btn = PlaqueButton.make(tr("UI_RESET_TREE"), Vector2(320, 64))
 	_reset_btn.name = "Reset"
+	TutorialHint.tag(_reset_btn, "scar_tree_reset")  # samouczek modalny (D250)
 	_reset_btn.focus_mode = Control.FOCUS_NONE
 	_reset_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_reset_btn.pressed.connect(_open_modal)

@@ -670,3 +670,18 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Środkowy tor drzewka (wymaga obu bocznych) | – | ROBOCZE: `MachineNodeDef.requires_all` | D241; rury jednokierunkowe bok → środek |
 | Perki specjalne (propozycja 14.11) | APPRENTICE / UCZEŃ, SMALL BELL / DZWONEK, RUNAWAY WHEEL / ZERWANE KOŁO, STOLEN HOUR / UKRADZIONA GODZINA, NEW SEAT / NOWE STANOWISKO, FIRST CAST / PIERWSZY ODLEW, BLOOD TITHE WAVE / KRWAWA DZIESIĘCINA, LEAKING VEIN / SĄCZĄCA SIĘ ŻYŁA, DEAD WEIGHT / MARTWY CIĘŻAR, WIDE LAMP / SZEROKA LAMPA, RED LAMP / CZERWONA LAMPA, PALE LAMP / BLADA LAMPA, HANGMAN'S CLOCK / ZEGAR WISIELCA, SPARE HOOK / DODATKOWY HAK, EXTRA PEW / DODATKOWA ŁAWA, HOOK RACK / WIESZAK; NOTABLE: BLOOD PRESS / PRASA KRWI (`spring_notable`), TEMPERING ANVIL / KOWADŁO (`drive_notable`) | węzły `data/upgrade_nodes/` (id bez zmian, treść nowa); **EXTRA STOOL / STOŁEK wypada (D240)**; Blizny: BLOOD HOURGLASS, RED CROWD, FIRST HIRE FREE, HEAVY HAND, CHALK RITE, RED FIRST, SALVAGE RIGHT | teksty `NODE_*` / `PERK_*` – Projektant; pełna tabela: `perki/propozycja_2026-11-14_perki_specjalne.md` |
 | Pozycje Lady z propozycji | BLOOD PRESS (`press`), BLOODLETTING / UPUST (`bloodletting`), TEMPER / HARTOWANIE (`temper`), SOUL LANTERN / LATARNIA (`lantern`) | ROBOCZE: `data/counter_items.json`; `press` i `temper` odblokowane węzłami NOTABLE | D240; **`spare_stool` i `blood_for_years` odrzucone** |
+
+## 26. Pojęcia z samouczka modalnego (D250; kanon = `mechaniki/API.md` §2.7, §3.m12, `14_samouczki.md` §11)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| Samouczek modalny (okno demona) | MODAL TUTORIAL | klasa `TutorialModal` (`scripts/ui/tutorial_modal.gd`, `Main/TutorialModal`), `TutorialSystem.modal_enabled` | D250; teksty tylko PL (ten sam w `en` i `pl`) – wyjątek od „na ekranie po angielsku” |
+| Krok samouczka | TUTORIAL STEP | pole `steps: [{key, hint_target}]` w `data/tutorial.json`; sygnał `tutorial_step`, `tutorial_closed` | DALEJ / ROZUMIEM (ostatni krok); Enter/Spacja |
+| Dalej | NEXT | akcja `tutorial_next` (kind `tutorial`) | jedyne przejście między krokami |
+| Pauza samouczka | – | pauza `tutorial_modal` (`Hourglass.push_pause`), `why tutorial_modal` | piasek stoi; flaga przy zamknięciu |
+| Odczyt aktywnego okna | – | `GameAPI.tutorial_active()` | |
+| Flaga INTRO | – | `INTRO` (zastępuje `FIRST_SAND`) | 14 kroków na starcie pierwszego życia |
+| Flagi pomieszczeń / kart / innych | – | `FIRST_ROOM_*` (build, choir, alembic, hooks, scrapyard, envelope, hand, shackles, demon_scene), `FIRST_CARD_*` (time, parts, crystal, currency, boon, years, summon, pact), `FIRST_TRIBUTE`, `FIRST_CHARACTER_UNLOCK` | raz na grę |
+| Tryb samouczka w runnerze | – | `--tutorial=skip\|modal\|legacy` (domyślnie `skip`) | Q-291 |
+| Lata w HUD | YEARS | wyświetlane `lata/Próg` (np. 10/100) | D250 |
+

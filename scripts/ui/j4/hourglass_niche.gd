@@ -79,7 +79,10 @@ func _tip() -> String:
 	lines.append("%s %s" % [tr("HUD_KILLS"), tr("HUD_KILLS_CAP").format({
 		"given": Hourglass.format_seconds(roundi(Hourglass.kill_bonus_given_s())),
 		"cap": Hourglass.format_seconds(roundi(cap))})])
-	lines.append(tr("UI_YEARS_FMT").format({"n": int(float(snap.get("years", 0.0)))}))
+	var thr := int(float((snap.get("years_state", {}) as Dictionary).get("threshold", 0.0)))
+	var yrs := int(float(snap.get("years", 0.0)))
+	lines.append(tr("UI_YEARS_THRESHOLD_FMT").format({"n": yrs, "max": thr}) if thr > 0
+			else tr("UI_YEARS_FMT").format({"n": yrs}))
 	if Hourglass.is_paused():
 		lines.append(tr("HUD_SAND_PAUSED"))
 	for c: Dictionary in EffectChips.group_penalties(snap.get("chips", [])):

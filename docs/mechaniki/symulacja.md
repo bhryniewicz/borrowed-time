@@ -25,7 +25,7 @@
 godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 --lives=3 --bot=random \
   --log-events=out.jsonl --override=time.tick_seconds=0.1 --overrides=f.json --meta=profile.json \
   --override-def=machines/sand_cage.work_time_s=4 --character=condemned --circle=1 [--bot-seed=N] \
-  [--max-ticks=24000] [--verbose] [--allow-debug] [--allow-locked]
+  [--max-ticks=24000] [--verbose] [--allow-debug] [--allow-locked] [--tutorial=skip|modal|legacy]
 ```
 
 | Argument | Domyślnie | Znaczenie |
@@ -44,6 +44,7 @@ godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=42 -
 | `--meta=path` | świeże konto | `Meta` z pliku (sam słownik `Meta.to_dict()` albo zapis `{"meta": …}`) |
 | `--character=id`, `--circle=n` | `condemned`, 0 | przekazywane do `begin_life {character, circle}`; M9: `--circle=0` (domyślnie) = Krąg z `Meta.circle_unlocked` (po wygranej – następny, Q-166 p. 14); M11: postać zablokowana w Meta → `begin_life` odrzucone (kod 2), chyba że `--allow-locked`; `--circle=n` ustawia też `GameAPI.forced_circle` (wybór Paktu liczony dla tego Kręgu) |
 | `--allow-locked` | off | M11: `GameAPI.allow_locked = true` – dowolna postać, także zablokowana (macierz postać × bot); `character_selected.locked = true`, `Meta.last_character` bez zmian |
+| `--tutorial=skip\|modal\|legacy` | `skip` | **D250:** `skip` – wszystkie flagi samouczka ustawione przed pierwszym życiem (`TutorialSystem.mark_all_seen()`; samouczek nie pada, dziennik bez `tutorial_*`); `modal` – okna samouczka (pauza `tutorial_modal`), runner/bot zamyka je `tutorial_next` (`BotBase.tutorial_step()` po każdym `advance` i w `between_step`); `legacy` – kwestie jak przed D250 (dymki demona bez okna, `TutorialSystem.modal_enabled = false`) – do porównań z wcześniejszymi przebiegami. Wynik JSON: pole `tutorial` |
 | `--max-ticks=N` | 24 000 (`# ROBOCZE`, 20 min gry przy 0,05 s) | strażnik: koniec życia powodem `max_ticks` |
 | `--verbose` | off | zdarzenie `tick_1s` co sekundę gry (tylko z dziennikiem) |
 

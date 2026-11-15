@@ -28,6 +28,7 @@ var _use: Button
 
 
 func _ready() -> void:
+	TutorialHint.tag(self, "key_choice")  # samouczek modalny (D250)
 	theme_type_variation = &"PanelOffer"
 	custom_minimum_size = SIZE
 	size = SIZE
