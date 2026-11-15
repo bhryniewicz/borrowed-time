@@ -1,0 +1,27 @@
+# Pkt 3 Q-293 / P-095 (priorytet 2): prawdziwy stos „nieskończonego życia” kupiony przez bota:
+# Upust Krwi do max (5 × 0,97), Okup, węzeł ŁAŃCUCH OKUPU hook_rc_3 (cap zabójstw 15 → 30 s/min + limit Okupu 40%) po ścieżce hook_rg_0..2,
+# blood_to_sand_s z perka slow_grains (konto późne ma). Warianty capu: 30 (dziś), 22,5 (P-095: extra 15 → 7,5).
+nazwa: feedback-nieskonczone-bot
+hipoteza: "Stos Upust+Okup+hook_rc_3 daje ogon życia > 900 s; extra +7,5 (cap 22,5) ucina ogon bez zmiany mediany zwykłych żyć > 10%"
+kryterium: "udział żyć > 900 s: stos30 ≥ 5%, stos225 ≤ 1%; mediana stos225 / mediana baza 0,9–1,3"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: upust-okup, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.ransom: true}
+  - {_etykieta: stos30, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.ransom: true, bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0}}
+  - {_etykieta: stos225, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.ransom: true, bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0}, upgrade_nodes/hook_rc_3.extra.0.value: 7.5}
+  - {_etykieta: wezel-bez-upustu, bot.upgrades: {nodes: [hook_rg_0, hook_rg_1, hook_rg_2, hook_rc_3], branches: [none], path_whole: true, reserve_s: 120, spend_pct: 1.0}}
+postacie: [condemned]
+boty: [krwawy, automation, pol-na-pol, chciwy]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, build_sand_s, machines_built, life_tail_900, sand_net_rate_180s_active, kill_bonus_s, kill_bonus_capped, lada_bloodletting_n, blood_total,
+          blood_end, upgrade_sand_spent_s, ransom_stages, ransom_chain_bought, scars_per_life, actions_rejected]
+wiersze: [life_length_s, build_sand_s, machines_built, life_tail_900, sand_net_rate_180s_active, kill_bonus_s, kill_bonus_capped, lada_bloodletting_n, ransom_stages, ransom_chain_bought, upgrade_sand_spent_s, blood_total, blood_end]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

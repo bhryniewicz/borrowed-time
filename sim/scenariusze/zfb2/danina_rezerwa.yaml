@@ -1,0 +1,24 @@
+# Pkt 9 Q-293 / Q-295 c / Q-290: rezerwa bota na Daninę (tribute_reserve_s 40 = zapowiedź 30 s + 10 s) vs bez; także gdy bot wydaje Krew na Ladzie (lada10).
+nazwa: feedback-danina-rezerwa
+hipoteza: "Rezerwa 40 s podnosi odsetek spłaconych Danin z ~50% (konto późne) do ≥ 85% bez skrócenia życia > 10%"
+kryterium: "tribute_paid_share(rez40) ≥ 0,85; life_length_s(rez40)/baza ≥ 0,9"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: rez40, sim_bot.economy.tribute_reserve_s: 40}
+  - {_etykieta: lada10, sim_bot.economy.floor_slot: true, sim_bot.economy.floor_slot_mult: 1.0, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.fill_reserve_sand_s: 30, sim_bot.economy.fill_slots: ["sand_cage", "glass_walk", "iron_maiden", "needle_chair"]}
+  - {_etykieta: lada10-rez40, sim_bot.economy.tribute_reserve_s: 40, sim_bot.economy.floor_slot: true, sim_bot.economy.floor_slot_mult: 1.0, sim_bot.economy.bloodletting: true, sim_bot.economy.bloodletting_mult: 1.0, sim_bot.economy.fill_reserve_sand_s: 30, sim_bot.economy.fill_slots: ["sand_cage", "glass_walk", "iron_maiden", "needle_chair"]}
+postacie: [condemned]
+boty: [krwawy, pol-na-pol, duszny, nowicjusz, ostrozny]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, build_sand_s, machines_built, tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_first_demand_s, tribute_years,
+          tribute_sand_lost_s, years_gained, scars_per_life, blood_end, actions_rejected]
+wiersze: [life_length_s, build_sand_s, machines_built, tribute_demanded_n, tribute_n, tribute_missed_n, tribute_paid_share, tribute_years, tribute_sand_lost_s, years_gained, blood_end]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
+cele: [life_length_s]

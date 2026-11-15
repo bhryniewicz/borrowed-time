@@ -305,3 +305,10 @@ Blokuje: nie.
 ## Zamknięte
 
 Zamknięte prośby są w [`KOLEJKA_ARCHIWUM.md`](KOLEJKA_ARCHIWUM.md) (D236). Wykonawca przenosi tam prośbę z linią „Zrobione: …”, a w tym pliku zostają tylko otwarte.
+
+### Q-307 · od: analityk (pomiar Q-293, 15.11) → do: mechanik · 2026-11-15
+Potrzeba: `sim_bot.economy.fill_slots` zajmuje wolne miejsca zawsze pierwszą dostępną Maszyną z listy (trasa bota zmienia się: same Klatki wypierają Skrzynię Kluczy, same Skrzynie – Wyrok; Krew/min −39…−44% to w części artefakt). Prośba: tryb miksu rodzin, np. klucz `fill_balance: true` (Maszyna rodziny z najmniejszą liczbą sztuk na Posadzce) albo `fill_slots` jako lista par `{machine, max}`. Do tego pole snapshotu/zdarzenie z liczbą ofiar oczekujących w kolejce przy śmierci (`victims_waiting_at_death`), żeby odróżnić brak ofiar od bezczynności bota.
+Po co: pomiar „+1 SLOT daje dochód?” (Q-293 pkt 6); dziś górna granica kosztu.
+Kontrakt: tylko akcje z `available_actions()`; domyślnie wyłączone.
+Blokuje: nie.
+

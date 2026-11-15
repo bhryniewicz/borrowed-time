@@ -805,6 +805,89 @@ def blood_end_per_min(life_events, life_summary):
     return None if e is None or not lt else round(e / (lt / 60.0), 1)
 
 
+# ---------------------------------------------------------------- feedback 14.11 (Q-294/Q-295): ujścia Krwi na Ladzie
+def _lada(life_events, item, key):
+    ps = [p for p in _evs(life_events, "counter_bought") if p.get("item") == item]
+    return float(len(ps)) if key == "n" else float(sum(float(p.get("price", 0) or 0) for p in ps))
+
+
+def lada_floor_slot_n(life_events, life_summary):
+    """Zakupy +1 SLOT w życiu (`counter_bought.item = floor_slot`)."""
+    return _lada(life_events, "floor_slot", "n")
+
+
+def lada_floor_slot_blood(life_events, life_summary):
+    return _lada(life_events, "floor_slot", "blood")
+
+
+def lada_bloodletting_n(life_events, life_summary):
+    """Poziomy Upustu Krwi (`bloodletting`, max 5)."""
+    return _lada(life_events, "bloodletting", "n")
+
+
+def lada_bloodletting_blood(life_events, life_summary):
+    return _lada(life_events, "bloodletting", "blood")
+
+
+def lada_press_n(life_events, life_summary):
+    return _lada(life_events, "press", "n")
+
+
+def lada_press_blood(life_events, life_summary):
+    return _lada(life_events, "press", "blood")
+
+
+def lada_press_ratio(life_events, life_summary):
+    """Krew za 1 Duszę w Prasie (Σ cena / (n × 50 Dusz)) – kurs w praktyce; None – bez Prasy."""
+    ps = [float(p.get("price", 0) or 0) for p in _evs(life_events, "counter_bought") if p.get("item") == "press"]
+    return round(sum(ps) / (len(ps) * 50.0), 2) if ps else None
+
+
+def lada_temper_n(life_events, life_summary):
+    return _lada(life_events, "temper", "n")
+
+
+def lada_temper_blood(life_events, life_summary):
+    return _lada(life_events, "temper", "blood")
+
+
+def lada_other_blood(life_events, life_summary):
+    """Krew na Ladzie poza czterema nowymi pozycjami (Upust stary `discount`, Tłum, Szał, najem…)."""
+    new = {"floor_slot", "bloodletting", "press", "temper"}
+    return float(sum(float(p.get("price", 0) or 0) for p in _evs(life_events, "counter_bought")
+                     if p.get("currency") == "blood" and p.get("item") not in new))
+
+
+def blood_builds(life_events, life_summary):
+    """Krew na budowy Maszyn i Zaplecza (`machine_built.cost.blood`, `room_built.cost.blood`)."""
+    b = sum(float((p.get("cost") or {}).get("blood", 0) or 0) for p in _evs(life_events, "room_built"))
+    b += sum(float((p.get("cost") or {}).get("blood", 0) or 0) for p in _evs(life_events, "machine_built"))
+    return b
+
+
+def floor_slots_max(life_events, life_summary):
+    """Największe `floor_slot_added.slots_total` (miejsca Posadzki); None – bez +1 SLOT."""
+    xs = [int(p.get("slots_total", 0) or 0) for p in _evs(life_events, "floor_slot_added")]
+    return float(max(xs)) if xs else None
+
+
+def temper_levels_max(life_events, life_summary):
+    xs = [int(p.get("level", 0) or 0) for p in _evs(life_events, "machine_tempered")]
+    return float(max(xs)) if xs else None
+
+
+def trial_death_souls_total(life_events, life_summary):
+    """Dusze z premii za śmierć w Próbie (Σ `trial_death_souls.souls`)."""
+    return float(sum(float(p.get("souls", 0) or 0) for p in _evs(life_events, "trial_death_souls")))
+
+
+def life_tail_900(life_events, life_summary):
+    """1, gdy życie > 900 s (ogon – „nieskończone życie”); średnia po sesjach = udział (przez `wiersze`)."""
+    lt = life_time_s(life_events, life_summary)
+    return None if lt is None else (1.0 if lt > 900 else 0.0)
+
+
+
 def scrapyard_built_at_s(life_events, life_summary):
     """Sekunda życia, gdy stanęło Złomowisko (summary; −1 / brak = nie zbudowane → None)."""
     v = life_summary.get("scrapyard_built_at_s")
@@ -3073,6 +3156,21 @@ LIFE_METRICS = {
     "effect_triggers": effect_triggers,
     "perk_sand_s": perk_sand_s,
     # M4
+    "lada_floor_slot_n": lada_floor_slot_n,
+    "lada_floor_slot_blood": lada_floor_slot_blood,
+    "lada_bloodletting_n": lada_bloodletting_n,
+    "lada_bloodletting_blood": lada_bloodletting_blood,
+    "lada_press_n": lada_press_n,
+    "lada_press_blood": lada_press_blood,
+    "lada_press_ratio": lada_press_ratio,
+    "lada_temper_n": lada_temper_n,
+    "lada_temper_blood": lada_temper_blood,
+    "lada_other_blood": lada_other_blood,
+    "blood_builds": blood_builds,
+    "floor_slots_max": floor_slots_max,
+    "temper_levels_max": temper_levels_max,
+    "trial_death_souls_total": trial_death_souls_total,
+    "life_tail_900": life_tail_900,
     "counter_spend_by_item": counter_spend_by_item,
     "counter_uses_by_item": counter_uses_by_item,
     "sand_bought_s": _summary_num("sand_bought_s"),
