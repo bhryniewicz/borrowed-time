@@ -4,7 +4,7 @@
 >
 > Źródło prawdy o wyglądzie: system designu (artefakt typu Design System) https://claude.ai/artifact/DESBMqaefapz9UQQwYWv1K – pełna kopia z 28.10.2026 jest w `grafika/` (tokeny, makiety HTML, 231 assetów + archiwum, katalogi komponentów, ekranów i animacji). Ten plik to jednostronicowa ściąga; szczegóły w `grafika/00_styl_i_zasady.md` i dalej. **Wszystkie obecne grafiki są robocze i będą zmieniane** (docelowe postacie, demon i tła mają być „o wiele dokładniejsze”), ale paleta, zasady i wymiary obowiązują.
 >
-> **Wygląd v3 (D175, 09.11.2026) – kanon.** Świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem v3**: gładkie formy, dowolne kolory, przezroczystość i antyaliasing, filtr **liniowy** na węźle (`filter: "linear"` + `display_scale` w `data/assets.json`; rozmiar na ekranie = rozmiar pliku × `display_scale`). **Pixel art i 17 tokenów zostają tylko w UI** (fonty pikselowe, płaskie ramki, kolory w kodzie przez `Pal`, Nearest). Paczka grafik v3: `~/Downloads/borrowed-time-v3-game` (pobrana z systemu designu 09.11); kopia systemu w `grafika/` z 28.10 jest **nieaktualna w części ilustracji**. Zasady pixel artu niżej (§1, §5) dotyczą już tylko UI – przy każdej podano wersję v3.
+> **Wygląd v3 (D175, 09.11.2026) – kanon.** Świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem v3**: gładkie formy, dowolne kolory, przezroczystość i antyaliasing, filtr **liniowy** na węźle (`filter: "linear"` + `display_scale` w `data/assets.json`; rozmiar na ekranie = rozmiar pliku × `display_scale`). **Pixel art i tokeny palety (21 od 15.11.2026) zostają tylko w UI** (fonty pikselowe, płaskie ramki, kolory w kodzie przez `Pal`, Nearest). Paczka grafik v3: `~/Downloads/borrowed-time-v3-game` (pobrana z systemu designu 09.11); kopia systemu w `grafika/` z 28.10 jest **nieaktualna w części ilustracji**. Zasady pixel artu niżej (§1, §5) dotyczą już tylko UI – przy każdej podano wersję v3.
 
 ## 1. Rozdzielczość i skale
 
@@ -13,9 +13,9 @@
 - **UI** (pixel art, D175 bez zmian): fonty i ramki natywnie, tylko skale całkowite dla pikselowych ikon UI (×2–×4).
 - **640×360 i zasada „dziel przez 2” nie obowiązują** (paczka z 23.10 jest nieaktualna); siatka ×3/×2 dla świata też już nie obowiązuje (D175).
 
-## 2. Paleta – 17 tokenów (jedyny motyw: „Piwnica”) – UI i kolory w kodzie
+## 2. Paleta – 21 tokenów (jedyny motyw: „Piwnica”) – UI i kolory w kodzie
 
-Tokeny obowiązują w UI (Theme, NinePatch, `Pal` w skryptach, `.tscn`/`.tres`) i w pikselowych ikonach UI. **Ilustracje v3 (pliki z `filter: "linear"`) nie podlegają limitowi 17 tokenów** (D175); mapowania ról (rodziny, rzadkości, łaska = zieleń, `alarm` = zagrożenie) obowiązują dalej znaczeniowo.
+Tokeny obowiązują w UI (Theme, NinePatch, `Pal` w skryptach, `.tscn`/`.tres`) i w pikselowych ikonach UI. **Ilustracje v3 (pliki z `filter: "linear"`) nie podlegają limitowi tokenów** (D175); mapowania ról (rodziny, rzadkości, łaska = zieleń, `alarm` = zagrożenie) obowiązują dalej znaczeniowo. 15.11.2026 (decyzja autora, Q-320): paleta 17 → 21 – cztery kolory z grafiki przycisków `PlaqueButton` (`void-deep`, `iron-shadow`, `scab-dark`, `scab-deep`); autor zapowiada dalsze zmiany kolorystyki.
 
 | Token | Hex | Rola |
 | --- | --- | --- |
@@ -35,6 +35,10 @@ Tokeny obowiązują w UI (Theme, NinePatch, `Pal` w skryptach, `.tscn`/`.tres`) 
 | `grace` | `#9ad37f` | **tylko łaska**: Spowiednik, gałąź Pomocnicy, kwas/gaz/prąd w Maszynach; nigdy kolor liter |
 | `grace-dark` | `#4f8a4c` | ciemna zieleń łaski (obrzeża, dither) |
 | `ink` | `#000000` | krawędzie 2/4 px i twarde cienie; nigdy duże wypełnienia |
+| `void-deep` | `#0d0c0f` | najgłębsza czerń: wnęki i szczeliny tabliczek przycisków (`assets/ui/buttons/`); nie jako tekst ani tło ekranu (15.11.2026) |
+| `iron-shadow` | `#141317` | cień żelaza tabliczek przycisków, między `void-deep` a `void`; nie jako tekst (15.11.2026) |
+| `scab-dark` | `#3a1416` | ciemna rdza / stara krew na tabliczkach przycisków; nie jako tekst, nie zagrożenie (15.11.2026) |
+| `scab-deep` | `#2a1517` | najciemniejsza rdza, przejście rdzy w `void` na tabliczkach przycisków; nie jako tekst (15.11.2026) |
 | `bulb-glow` | `rgba(243,216,216,0.08)` | poświata żarówki – jedyny półprzezroczysty kolor **w UI** (ilustracje v3 mają własną alfę) |
 
 Mapowania: rodziny Maszyn – Wyrok `blood`, Pokuta `bone-shade`, Próba `flesh`; rzadkość 1–5 – `ash-light`, `flesh-dark`, `flesh`, `blood`, `alarm` na `scab`; kryształy – Kwarc `flesh-dark`, Granat `flesh`, Onyks `blood`, Opal `alarm`/`scab`; karty 1–7 – jw. + 6: podwójna `alarm`/`scab`, 7: potrójna `bone`/`alarm` z holo; gałęzie Drzewa Blizn – Klepsydra `flesh`, Maszyny `ash-light`, Kreślarz `bone-shade`, Ofiary `blood`, Pomocnicy `grace`, Hazard `bone`, Pakty `alarm`; pergamin Schematów – `bone-shade`/`bone`/`flesh`, tusz `void`, akcenty `blood`.

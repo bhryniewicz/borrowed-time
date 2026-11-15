@@ -88,19 +88,17 @@ func _row(picks: Array, member: int) -> Control:
 
 
 ## Przycisk klasy: ikona ×2 + nazwa (Kat / Spowiednik) → `rosary_pick`; zablokowany – void-2 i powód w tooltipie.
-func _class_button(a: Dictionary) -> Button:
-	var b := RoomBits.small_button("")
+func _class_button(a: Dictionary) -> PlaqueButton:
 	var ok := bool(a.get("enabled", false))
-	b.disabled = not ok
 	var cls := StringName(str((a.get("params", {}) as Dictionary).get("class", "")))
 	var row := UiBits.hbox(6)
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(SurvivorBits.class_icon(cls, 1))
-	row.add_child(UiBits.label(SurvivorBits.class_name_text(cls), &"LabelLabel", null if ok else Pal.FLESH_DARK))
-	b.add_child(row)
-	var fit := func() -> void: b.custom_minimum_size = row.get_combined_minimum_size() + Vector2(24, 16)
-	row.minimum_size_changed.connect(fit)
-	fit.call()
+	row.add_child(UiBits.label(SurvivorBits.class_name_text(cls), &"LabelLabel",
+		Pal.BONE_SHADE if ok else Pal.FLESH_DARK))
+	var b := PlaqueButton.with_content(row, 64, false, false)
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not ok
 	if not ok:
 		b.tooltip_text = SurvivorBits.why(a)
 	b.pressed.connect(func() -> void:

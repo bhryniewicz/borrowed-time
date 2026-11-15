@@ -207,7 +207,7 @@ func _card(r: Rect2, sp: Dictionary, act: Dictionary, first_mult: float) -> void
 		var b := RoomBits.small_button(tr("UI_PAWNSHOP_SELL_FATAL" if fatal else "UI_PAWNSHOP_SELL"), true)
 		b.name = "Sell"
 		if fatal:
-			b.theme_type_variation = &"ButtonWarn"
+			b.warn = true
 		var ok := bool(act.get("enabled", false))
 		b.disabled = not ok
 		if not ok:

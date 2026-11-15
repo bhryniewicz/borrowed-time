@@ -1,10 +1,10 @@
-"""Paleta gry z tokenów systemu designu „Borrowed Time” (17 tokenów).
+"""Paleta gry z tokenów systemu designu „Borrowed Time” (21 tokenów; liczba = długość EXPECTED).
 
 Czyta tokens.json (color.tokens[*].name/value) i generuje:
   scripts/autoload/pal.gd          autoload `Pal` (GENEROWANY – nie edytuj ręcznie)
   art/palette.json                 kopia dla narzędzi grafika (grid_to_png, harness, ds_sync)
-  assets/palette/borrowed_time.gpl paleta GIMP/Aseprite (16 kolorów bez bulb-glow)
-  assets/palette/borrowed_time.hex lista hex (16 kolorów)
+  assets/palette/borrowed_time.gpl paleta GIMP/Aseprite (kolory kryjące, bez bulb-glow)
+  assets/palette/borrowed_time.hex lista hex (kolory kryjące)
 
 Użycie:
   python3 tools/sync_palette.py [docs/grafika/tokens.json]
@@ -30,13 +30,17 @@ OUT_HEX = ROOT / "assets/palette/borrowed_time.hex"
 EXPECTED = [
     "void", "void-2", "panel", "wall-seam", "pause-stripe", "ash-light",
     "bone", "bone-shade", "flesh", "flesh-dark", "alarm", "blood", "scab",
-    "grace", "grace-dark", "ink", "bulb-glow",
+    "grace", "grace-dark", "ink",
+    # 15.11.2026 (decyzja autora, Q-320): kolory grafiki przycisków `assets/ui/buttons/`
+    "void-deep", "iron-shadow", "scab-dark", "scab-deep",
+    "bulb-glow",
 ]
 # Litery siatek pikseli (art/src, bundle.js systemu designu). bulb-glow nie ma litery (alfa – tylko w scenie).
 LETTERS = {
     "V": "void", "v": "void-2", "A": "panel", "W": "wall-seam", "P": "pause-stripe", "a": "ash-light",
     "B": "bone", "b": "bone-shade", "F": "flesh", "f": "flesh-dark", "R": "alarm", "r": "blood",
     "D": "scab", "G": "grace", "g": "grace-dark", "K": "ink",
+    "X": "void-deep", "I": "iron-shadow", "S": "scab-dark", "s": "scab-deep",
 }
 # Słowniki ról (M0 §5). Wartości = nazwy tokenów.
 FAMILY_FRAME = [("verdict", "blood"), ("penance", "bone-shade"), ("trial", "flesh")]
@@ -67,8 +71,8 @@ def load_tokens(path: Path) -> list:
 def check_tokens(tokens: list) -> list:
     errs = []
     names = [t["name"] for t in tokens]
-    if len(tokens) != 17:
-        errs.append(f"oczekiwano 17 tokenów, jest {len(tokens)}")
+    if len(tokens) != len(EXPECTED):
+        errs.append(f"oczekiwano {len(EXPECTED)} tokenów, jest {len(tokens)}")
     missing = [n for n in EXPECTED if n not in names]
     extra = [n for n in names if n not in EXPECTED]
     if missing:
@@ -129,8 +133,8 @@ def gen_palette_json(tokens: list, src: str) -> str:
     alpha = {t["name"]: t["value"] for t in tokens if t["name"] == "bulb-glow"}
     data = {
         "version": 3,
-        "_note": "GENEROWANY przez tools/sync_palette.py z " + src + " – nie edytuj ręcznie. 17 tokenów: 16 kryjących "
-                 "(colors) + bulb-glow (alpha, tylko w scenie, nigdy w PNG). Nazwy = tokeny systemu designu.",
+        "_note": "GENEROWANY przez tools/sync_palette.py z " + src + " – nie edytuj ręcznie. " + str(len(tokens)) + " tokenów: "
+                 + str(len(tokens) - 1) + " kryjących (colors) + bulb-glow (alpha, tylko w scenie, nigdy w PNG). Nazwy = tokeny systemu designu.",
         "colors": colors,
         "alpha": alpha,
         "letters": LETTERS,
@@ -189,9 +193,9 @@ def main() -> int:
         if stale:
             print("Nieaktualne (uruchom tools/sync_palette.py): " + ", ".join(stale))
             return 1
-        print("Paleta aktualna (17 tokenów).")
+        print(f"Paleta aktualna ({len(tokens)} tokenów).")
         return 0
-    print(f"17 tokenów z {src}. Zapisano: " + (", ".join(stale) if stale else "nic (bez zmian)"))
+    print(f"{len(tokens)} tokenów z {src}. Zapisano: " + (", ".join(stale) if stale else "nic (bez zmian)"))
     return 0
 
 

@@ -333,12 +333,9 @@ func _roster() -> Control:
 	return row
 
 
-func _button(text: String, variation: StringName, w: int) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = variation
+func _button(text: String, variation: StringName, w: int) -> PlaqueButton:
+	var b := PlaqueButton.make(text, Vector2(w, 64), variation == &"ButtonPrimary")
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(w, 68)
-	b.text = text
 	return b
 
 

@@ -81,9 +81,11 @@ static func entry(id: StringName) -> Dictionary:
 	return _by_id.get(String(id), {})
 
 
-## Ilustracja v3 (`filter: "linear"`) – wygładzana; pixel art (brak pola) – Nearest z projektu.
+## Ilustracja v3 (`filter: "linear"` – wygładzana; `filter: "nearest"` – ilustracja z ostrymi pikselami, np. tło
+## Piwnicy od 15.11, rozmiar z `display_scale` jak v3); pixel art (brak pola) – Nearest z projektu.
 static func is_art(id: StringName) -> bool:
-	return String(entry(id).get("filter", "")) == "linear"
+	var f := String(entry(id).get("filter", ""))
+	return f == "linear" or f == "nearest"
 
 
 ## Ułamek rozmiaru na ekranie: `display_scale` (v3) albo skala całkowita (pixel art).
@@ -97,6 +99,8 @@ static func display_scale(id: StringName) -> float:
 static func texture_filter(id: StringName) -> CanvasItem.TextureFilter:
 	if not is_art(id):
 		return CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	if String(entry(id).get("filter", "")) == "nearest":
+		return CanvasItem.TEXTURE_FILTER_NEAREST
 	return CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if _has_mipmaps(String(entry(id).get("file", ""))) \
 		else CanvasItem.TEXTURE_FILTER_LINEAR
 

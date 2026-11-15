@@ -6,7 +6,7 @@ Ten plik czyta Claude Code na starcie każdej sesji. Szczegóły są w `docs/` (
 > - Gra powstaje wyłącznie w **Godocie 4** (standard, nie .NET) w **GDScript**, tylko **2D**. Sceny `.tscn`, skrypty `.gd`, zasoby `.tres`, shadery `.gdshader`, dane `.tres` + `.json` w `data/`. **Żadnego HTML, CSS ani JavaScriptu w grze.** Makiety HTML w `docs/grafika/makiety_html/` to tylko referencja wyglądu.
 > - **`docs/DECYZJE.md` jest kanonem.** Gdy cokolwiek (kod, stary dokument, makieta) mówi inaczej – obowiązuje `DECYZJE.md`. Otwarte kwestie: wartość robocza + `# ROBOCZE` + wpis w `docs/KOLEJKA.md`. Rzeczy z `docs/POZA_MVP.md` nie implementujemy bez decyzji autora.
 > - **Full HD 1920×1080. Wygląd v3 (decyzja autora 09.11.2026):** świat (Maszyny, postacie, pomieszczenia, karty, demon, tła) to **ilustracja tuszem** z paczki v3 / systemu designu – gładkie formy, przezroczystość, filtr **liniowy** na węźle (`filter: "linear"`, `display_scale` w `data/assets.json`). **Pixel art zostaje tylko w UI** (fonty pikselowe, płaskie ramki, Nearest). Obecne grafiki v3 w grze są akceptowane jako kanon. **640×360 i „dziel przez 2” nie obowiązują.**
-> - **UI i kolory w kodzie: tylko 17 tokenów palety** z `docs/grafika/tokens.json` (`Pal.*`, generowany `tools/sync_palette.py` – nie wpisuj kolorów ręcznie); w UI bez gradientów i zaokrągleń, obrys 1 px `void` `#1b1a1d`. Ilustracje v3 (pliki z `filter: "linear"`) nie podlegają limitowi 17 tokenów ani zakazowi przezroczystości/antyaliasingu.
+> - **UI i kolory w kodzie: tylko 21 tokenów palety** z `docs/grafika/tokens.json` (`Pal.*`, generowany `tools/sync_palette.py` – nie wpisuj kolorów ręcznie); w UI bez gradientów i zaokrągleń, obrys 1 px `void` `#1b1a1d`. Ilustracje v3 (pliki z `filter: "linear"`) nie podlegają limitowi 21 tokenów ani zakazowi przezroczystości/antyaliasingu.
 > - **Wszystkie grafiki, assety i liczby są robocze.** Kod bierze teksturę z `data/assets.json` po `id`, liczbę z `DB.balance` – podmiana grafiki lub balansu nie rusza kodu.
 > - Przed większą zmianą wypisz plan plików i poczekaj na akceptację; małe poprawki rób od razu. Kamień milowy ma listę plików w swoim pliku – wystarczy ją potwierdzić.
 
@@ -26,7 +26,7 @@ Inkrementalna gra 2D (ilustracja tuszem v3, UI pikselowe), klimat **gore** (PEGI
 | `docs/perki/` | Drzewo Blizn (34), drzewko Maszyny (70), Łaski/Pakty/Kajdany/modyfikatory |
 | `docs/balans.md` | Wszystkie liczby (robocze) |
 | `docs/SLOWNIK.md` | PL ↔ EN ↔ id w kodzie, klasy, sygnały `EventBus`, akcje `GameAPI`, nazwy zakazane |
-| `docs/STYL_GRAFICZNY.md`, `docs/grafika/` | Wygląd: 17 tokenów, typografia HD, komponenty, ekrany, 231 assetów, animacje, makiety |
+| `docs/STYL_GRAFICZNY.md`, `docs/grafika/` | Wygląd: 21 tokenów, typografia HD, komponenty, ekrany, 231 assetów, animacje, makiety |
 | `docs/STAN.md`, `docs/KOLEJKA.md` | Stan kamieni, prośby między agentami |
 | `docs/POZA_MVP.md`, `docs/PYTANIA_DO_AUTORA.md` | Odłożone rzeczy, otwarte pytania |
 | `docs/zrodla/` | Oryginalne dokumenty – tylko do wglądu, **nie są źródłem prawdy** |
@@ -59,7 +59,7 @@ Pracę prowadzi główna sesja skillem `orkiestracja`, kamień po kamieniu z `do
 
 ## Polecenia
 
-- `python3 tools/harness/harness.py all` – pełne sprawdzenie (dane `.tres`/`.json`, grafika/paleta 17 tokenów, gd-lint z zakazanymi wywołaniami, testy GUT, headless życie).
+- `python3 tools/harness/harness.py all` – pełne sprawdzenie (dane `.tres`/`.json`, grafika/paleta 21 tokenów, gd-lint z zakazanymi wywołaniami, testy GUT, headless życie).
 - `godot --headless -s tests/run.gd` – same testy GUT.
 - `godot --headless --path . -s scripts/sim/headless_runner.gd -- --sim --seed=1 --lives=1 --bot=random` – headless życie.
 - `python3 tools/sync_palette.py docs/grafika/tokens.json` – `Pal` i palety z tokenów.

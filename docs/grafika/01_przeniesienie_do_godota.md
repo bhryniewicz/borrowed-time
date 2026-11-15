@@ -46,11 +46,11 @@ Pixel-perfect UI: węzły UI i pikselowych ikon na współrzędnych całkowitych
 
 Skrypt `tools/sync_palette.py` czyta [`tokens.json`](tokens.json) (`color.tokens[*].name/value`) i generuje:
 
-- `scripts/autoload/pal.gd` – autoload `Pal` ze stałymi `Color` (nazwa tokena WIELKIMI, `-` → `_`): `Pal.VOID`, `Pal.VOID_2`, `Pal.PANEL`, `Pal.WALL_SEAM`, `Pal.PAUSE_STRIPE`, `Pal.ASH_LIGHT`, `Pal.BONE`, `Pal.BONE_SHADE`, `Pal.FLESH`, `Pal.FLESH_DARK`, `Pal.ALARM`, `Pal.BLOOD`, `Pal.SCAB`, `Pal.GRACE`, `Pal.GRACE_DARK`, `Pal.INK`, `Pal.BULB_GLOW` (z alfą 0.08) + słowniki ról: `Pal.FAMILY = {verdict: BLOOD, penance: BONE_SHADE, trial: FLESH}`, `Pal.PART_FRAME[1..5]`, `Pal.CRYSTAL = {quartz, garnet, onyx, opal}`, `Pal.CARD_FRAME[1..7]`, `Pal.SCAR_BRANCH = {hourglass, machines, draftsman, victims, helpers, gamble, pact}`.
-- `assets/palette/borrowed_time.gpl` (Aseprite/Pixelorama) i `.hex` – 16 kolorów nieprzezroczystych (bez `bulb-glow`).
+- `scripts/autoload/pal.gd` – autoload `Pal` ze stałymi `Color` (nazwa tokena WIELKIMI, `-` → `_`): `Pal.VOID`, `Pal.VOID_2`, `Pal.PANEL`, `Pal.WALL_SEAM`, `Pal.PAUSE_STRIPE`, `Pal.ASH_LIGHT`, `Pal.BONE`, `Pal.BONE_SHADE`, `Pal.FLESH`, `Pal.FLESH_DARK`, `Pal.ALARM`, `Pal.BLOOD`, `Pal.SCAB`, `Pal.GRACE`, `Pal.GRACE_DARK`, `Pal.INK`, `Pal.VOID_DEEP`, `Pal.IRON_SHADOW`, `Pal.SCAB_DARK`, `Pal.SCAB_DEEP` (15.11.2026), `Pal.BULB_GLOW` (z alfą 0.08) + słowniki ról: `Pal.FAMILY = {verdict: BLOOD, penance: BONE_SHADE, trial: FLESH}`, `Pal.PART_FRAME[1..5]`, `Pal.CRYSTAL = {quartz, garnet, onyx, opal}`, `Pal.CARD_FRAME[1..7]`, `Pal.SCAR_BRANCH = {hourglass, machines, draftsman, victims, helpers, gamble, pact}`.
+- `assets/palette/borrowed_time.gpl` (Aseprite/Pixelorama) i `.hex` – 20 kolorów nieprzezroczystych (bez `bulb-glow`).
 - `art/palette.json` – kopia dla narzędzi grafika; musi być identyczna z tokenami.
 
-**Nie wpisuj kolorów ręcznie.** Zmiana palety = zmiana `tokens.json` w systemie designu + ponowny `sync_palette.py`. Skrypt ma też tryb `--check`, który porównuje paletę każdego PNG w `assets/` z 16 kolorami i zgłasza obce kolory (dopuszczalne: alfa 0 i te 16).
+**Nie wpisuj kolorów ręcznie.** Zmiana palety = zmiana `tokens.json` w systemie designu + ponowny `sync_palette.py`. Skrypt ma też tryb `--check`, który sprawdza, czy wygenerowane pliki są aktualne; kolory PNG (UI pikselowe: `assets/sprites`, `assets/theme`, `assets/ui`) sprawdza harness `grafika` – dopuszczalne alfa 0 i 20 kolorów kryjących.
 
 ## 3. Theme (`assets/theme/main_theme.tres`) – wartości w px ekranu HD
 
@@ -60,6 +60,7 @@ Skrypt `tools/sync_palette.py` czyta [`tokens.json`](tokens.json) (`color.tokens
 | `PanelContainer` wariant `Permanent` | `Panel frame=permanent` | jw., wewnętrzna ramka `scab` |
 | wariant `Danger` / `Ash` / `Flesh` | `Panel frame=danger/ash/flesh` | ramka `blood` / `ash-light` / `flesh` (Ash = Wyrok w starych panelach; w HD rodzinę pokazuje pasek tytułu `MachinePanel`) |
 | wariant `Dark` | `Panel dark` | bg `void`, border 4 px `ink` |
+| **15.11.2026** | – | **Przyciski tekstowe = `PlaqueButton`** (tekstury `assets/ui/buttons/`, 9-slice; opis `02_komponenty.md`). Wiersze `Button` poniżej zostają tylko dla przycisków nietekstowych (kafle opcji z ikoną: Klucz, wybór klasy, ikony Progu); warianty `ButtonPrimary`, `ButtonLg`, `ButtonMenu`, `ButtonWarn` usunięte z Theme |
 | `Button` normal | `Button primary` | bg `blood`, border 4 px `ink`, blik: NinePatch `9p_button_primary.png` (4 px `alarm` góra, 4 px `scab` dół), shadow 6 px `ink` (offset 6,6); font Silkscreen 24, kolor `bone`; `content_margin` 16/12; min. wysokość 64 |
 | `Button` hover | – | bg `alarm` |
 | `Button` pressed | – | bg `scab`, przesunięcie treści +2,+2 (bez cienia) |

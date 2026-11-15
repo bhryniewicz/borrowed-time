@@ -1,9 +1,9 @@
 {
   "_note": "Konfiguracja harnessu (tools/harness). Biale listy wyjatkow – kazdy wpis z powodem. Wlasciciel: Rezyser.",
-  "png_dirs": ["assets/sprites", "assets/anim", "assets/theme"],
+  "png_dirs": ["assets/sprites", "assets/anim", "assets/theme", "assets/ui"],
   "image_exts": ["png", "webp"],
   "v3": {
-    "_note": "Wyglad v3 (decyzja autora 09.11.2026, CLAUDE.md): ilustracje tuszem – bez sprawdzania 17 tokenow i alfy (tylko: czy plik sie otwiera). Regula w check_art.is_v3(): sciezka w `paths` ALBO wpis w assets_manifest z `filter` w `filters` lub `source` z prefiksem z `source_prefixes`. Reszta (UI, ramki, ikony pixel art) – bez zmian. anim_check_tool wolany opcjonalnie, gdy istnieje (stary tools/art/anim.py – nie).",
+    "_note": "Wyglad v3 (decyzja autora 09.11.2026, CLAUDE.md): ilustracje tuszem – bez sprawdzania tokenow palety i alfy (tylko: czy plik sie otwiera). Regula w check_art.is_v3(): sciezka w `paths` ALBO wpis w assets_manifest z `filter` w `filters` lub `source` z prefiksem z `source_prefixes`. Reszta (UI, ramki, ikony pixel art) – bez zmian. anim_check_tool wolany opcjonalnie, gdy istnieje (stary tools/art/anim.py – nie).",
     "paths": ["assets/sprites/v3/**", "assets/anim/**"],
     "assets_manifest": "data/assets.json",
     "filters": ["linear"],

@@ -4,7 +4,7 @@ Czyta JSON z stdin (tool_input.file_path). Sprawdza:
   - *.json w projekcie: parsuje się; data/stats.json, data/effects_catalog.json, data/balance.json,
     data/assets.json – dodatkowo reguły z części `dane`;
   - locale/strings.csv: nagłówek key,en,pl i unikalne klucze;
-  - *.gd (poza addons/): gdlint + zakazane wywołania (jak część `gd`); pal.gd także zgodność z 17 tokenami;
+  - *.gd (poza addons/): gdlint + zakazane wywołania (jak część `gd`); pal.gd także zgodność z tokenami palety;
   - *.png w assets/: tylko kolory palety; art/palette.json: zgodność z tokenami.
 Pliki spoza projektu i z docs/ – nic. Błąd → kod 2 + opis na stderr (Claude Code pokaże go agentowi).
 Własna awaria hooka nigdy nie blokuje (kod 0).

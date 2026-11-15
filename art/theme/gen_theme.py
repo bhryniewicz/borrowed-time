@@ -535,7 +535,6 @@ def write_theme() -> None:
     sbt("sb_inset_bare", "section_inset", (7, 7, 7, 7))
     sbt("sb_tooltip", "tooltip", (4, 0, 4, 4))
     sbt("sb_price_scab", "price_scab", (17, 12, 17, 12))
-    sbt("sb_btn_warn", "button_warn", (24, 14, 24, 14))
     sbt("sb_pill", "pill", (4, 3, 8, 3))
     sbt("sb_pill_poor", "pill_scab", (4, 3, 8, 3))
     sbt("sb_goal", "pill_scab", (10, 6, 10, 6))
@@ -682,10 +681,8 @@ def write_theme() -> None:
         'Button/styles/pressed = SubResource("sb_btn_pressed")',
         'Button/styles/hover_pressed = SubResource("sb_btn_pressed")',
         'Button/styles/disabled = SubResource("sb_btn_disabled")', 'Button/styles/focus = SubResource("sb_focus")',
-        'ButtonPrimary/base_type = &"Button"', 'ButtonPrimary/styles/normal = SubResource("sb_btn")',
         'ButtonSecondary/base_type = &"Button"', 'ButtonSecondary/styles/normal = SubResource("sb_btn2")',
         'ButtonSecondary/styles/hover = SubResource("sb_btn2_hover")',
-        'ButtonLg/base_type = &"Button"', "ButtonLg/font_sizes/font_size = 32", 'ButtonLg/fonts/font = ExtResource("f_s32")',
         'TabButton/base_type = &"Button"', 'TabButton/styles/normal = SubResource("sb_tab")',
         'TabButton/styles/hover = SubResource("sb_tab")', 'TabButton/styles/pressed = SubResource("sb_tab_active")',
         'TabButton/styles/hover_pressed = SubResource("sb_tab_active")',
@@ -751,13 +748,8 @@ def write_theme() -> None:
         'PanelCheck/base_type = &"Panel"', 'PanelCheck/styles/panel = SubResource("sb_check")',
         'PanelCheckOn/base_type = &"Panel"', 'PanelCheckOn/styles/panel = SubResource("sb_check_on")',
         'PanelTopBarScab/base_type = &"PanelContainer"', 'PanelTopBarScab/styles/panel = SubResource("sb_top_bar_scab")',
-        'ButtonWarn/base_type = &"Button"', 'ButtonWarn/styles/normal = SubResource("sb_btn_warn")',
-        'ButtonWarn/styles/hover = SubResource("sb_btn_warn")', 'ButtonWarn/styles/pressed = SubResource("sb_btn_warn")',
-        'ButtonWarn/styles/hover_pressed = SubResource("sb_btn_warn")',
-        f"ButtonWarn/colors/font_color = {col('alarm')}", f"ButtonWarn/colors/font_hover_color = {col('alarm')}",
-        f"ButtonWarn/colors/font_pressed_color = {col('alarm')}",
-        f"ButtonWarn/colors/font_hover_pressed_color = {col('alarm')}",
-        # M4 – Lada, Zaplecze, Kaplica
+        # M4 – Lada, Zaplecze, Kaplica (ButtonWarn, ButtonMenu, ButtonPrimary, ButtonLg usunięte 15.11 – przyciski
+        # tekstowe to PlaqueButton z tekstur assets/ui/buttons, scripts/ui/plaque_button.gd)
         'PanelRoomWall/base_type = &"PanelContainer"', 'PanelRoomWall/styles/panel = SubResource("sb_room_wall")',
         'PanelCrystalTile/base_type = &"PanelContainer"', 'PanelCrystalTile/styles/panel = SubResource("sb_crystal_tile")',
         'PanelGemQuartz/base_type = &"PanelContainer"', 'PanelGemQuartz/styles/panel = SubResource("sb_gem_quartz")',
@@ -863,12 +855,6 @@ def write_theme() -> None:
         'PanelMenuAlarm/base_type = &"PanelContainer"', 'PanelMenuAlarm/styles/panel = SubResource("sb_menu_alarm")',
         'PanelChoice/base_type = &"PanelContainer"', 'PanelChoice/styles/panel = SubResource("sb_choice")',
         'PanelChoiceOn/base_type = &"PanelContainer"', 'PanelChoiceOn/styles/panel = SubResource("sb_choice_on")',
-        'ButtonMenu/base_type = &"Button"', "ButtonMenu/font_sizes/font_size = 24",
-        'ButtonMenu/fonts/font = ExtResource("f_s24")',
-        'ButtonMenu/styles/normal = SubResource("sb_btn2")', 'ButtonMenu/styles/hover = SubResource("sb_btn2_hover")',
-        'ButtonMenu/styles/pressed = SubResource("sb_btn_pressed")',
-        'ButtonMenu/styles/hover_pressed = SubResource("sb_btn_pressed")',
-        'ButtonMenu/styles/disabled = SubResource("sb_btn_disabled")', 'ButtonMenu/styles/focus = SubResource("sb_focus")',
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',
     ]
     n = len(ext) + len(subs) + 1

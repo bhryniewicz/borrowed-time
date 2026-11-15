@@ -1768,3 +1768,8 @@ Po co: D250.
 Kontrakt: `docs/mechaniki/14_samouczki.md` §11.1, §11.3.
 Blokuje: nie.
 Zrobione: kroki i teksty PL w `data/tutorial.json`, cele wg `grafika/hint_targets.md` (2026-11-14).
+
+### Q-320 · od: kustosz (D261, przyciski 15.11) → do: reżyser/autor/mechanik · 2026-11-15
+Potrzeba: 4 kolory spoza 17 tokenów w PNG przycisków (`#3a1416`, `#0d0c0f`, `#141317`, `#2a1517`) – dopuścić czy przemapować.
+Blokuje: nie
+Zrobione: autor dopisał je do palety jako tokeny (17 → 21), D262 (2026-11-15).

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=259 format=3]
+[gd_resource type="Theme" load_steps=258 format=3]
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
@@ -854,19 +854,6 @@ texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxTexture" id="sb_btn_warn"]
-content_margin_left = 24.0
-content_margin_top = 14.0
-content_margin_right = 24.0
-content_margin_bottom = 14.0
-texture = ExtResource("t_button_warn")
-texture_margin_left = 7.0
-texture_margin_top = 7.0
-texture_margin_right = 11.0
-texture_margin_bottom = 11.0
-expand_margin_right = 4.0
-expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="sb_pill"]
 content_margin_left = 4.0
@@ -1847,14 +1834,9 @@ Button/styles/pressed = SubResource("sb_btn_pressed")
 Button/styles/hover_pressed = SubResource("sb_btn_pressed")
 Button/styles/disabled = SubResource("sb_btn_disabled")
 Button/styles/focus = SubResource("sb_focus")
-ButtonPrimary/base_type = &"Button"
-ButtonPrimary/styles/normal = SubResource("sb_btn")
 ButtonSecondary/base_type = &"Button"
 ButtonSecondary/styles/normal = SubResource("sb_btn2")
 ButtonSecondary/styles/hover = SubResource("sb_btn2_hover")
-ButtonLg/base_type = &"Button"
-ButtonLg/font_sizes/font_size = 32
-ButtonLg/fonts/font = ExtResource("f_s32")
 TabButton/base_type = &"Button"
 TabButton/styles/normal = SubResource("sb_tab")
 TabButton/styles/hover = SubResource("sb_tab")
@@ -1963,15 +1945,6 @@ PanelCheckOn/base_type = &"Panel"
 PanelCheckOn/styles/panel = SubResource("sb_check_on")
 PanelTopBarScab/base_type = &"PanelContainer"
 PanelTopBarScab/styles/panel = SubResource("sb_top_bar_scab")
-ButtonWarn/base_type = &"Button"
-ButtonWarn/styles/normal = SubResource("sb_btn_warn")
-ButtonWarn/styles/hover = SubResource("sb_btn_warn")
-ButtonWarn/styles/pressed = SubResource("sb_btn_warn")
-ButtonWarn/styles/hover_pressed = SubResource("sb_btn_warn")
-ButtonWarn/colors/font_color = Color(0.937255, 0.101961, 0.101961, 1)
-ButtonWarn/colors/font_hover_color = Color(0.937255, 0.101961, 0.101961, 1)
-ButtonWarn/colors/font_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
-ButtonWarn/colors/font_hover_pressed_color = Color(0.937255, 0.101961, 0.101961, 1)
 PanelRoomWall/base_type = &"PanelContainer"
 PanelRoomWall/styles/panel = SubResource("sb_room_wall")
 PanelCrystalTile/base_type = &"PanelContainer"
@@ -2143,14 +2116,5 @@ PanelChoice/base_type = &"PanelContainer"
 PanelChoice/styles/panel = SubResource("sb_choice")
 PanelChoiceOn/base_type = &"PanelContainer"
 PanelChoiceOn/styles/panel = SubResource("sb_choice_on")
-ButtonMenu/base_type = &"Button"
-ButtonMenu/font_sizes/font_size = 24
-ButtonMenu/fonts/font = ExtResource("f_s24")
-ButtonMenu/styles/normal = SubResource("sb_btn2")
-ButtonMenu/styles/hover = SubResource("sb_btn2_hover")
-ButtonMenu/styles/pressed = SubResource("sb_btn_pressed")
-ButtonMenu/styles/hover_pressed = SubResource("sb_btn_pressed")
-ButtonMenu/styles/disabled = SubResource("sb_btn_disabled")
-ButtonMenu/styles/focus = SubResource("sb_focus")
 LabelDark/font_sizes/font_size = 16
 LabelDark/fonts/font = ExtResource("f_s16")

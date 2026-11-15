@@ -126,10 +126,8 @@ func _ready() -> void:
 	_final = Control.new()
 	_final.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_final)
-	_go = Button.new()
-	_go.theme_type_variation = &"ButtonPrimary"
+	_go = PlaqueButton.make("", Vector2(240, 64), true)
 	_go.focus_mode = Control.FOCUS_NONE
-	_go.custom_minimum_size = Vector2(240, 64)
 	_go.pressed.connect(_next)
 	_go.position = GO_AT
 	add_child(_go)

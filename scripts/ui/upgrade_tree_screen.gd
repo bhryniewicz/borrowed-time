@@ -420,11 +420,14 @@ func _build_zoom_row() -> void:
 	_zoom_row.position = Vector2(_clip.size.x - 16 - _zoom_row.size.x, 16)
 
 
-func _chip(text: String, on: bool, cb: Callable) -> PanelContainer:
-	var p := SchemBits.box(Pal.BONE if on else Pal.VOID_2, 3, Vector4(12, 6, 12, 6))
-	p.add_child(UiBits.label(text, &"LabelLabel", Pal.VOID if on else Pal.BONE))
-	RoomBits.clickable(p, cb)
-	return p
+## 15.11: przełącznik zoomu / CENTER – tabliczka bez lampki (PlaqueButton 64 px); wybrany zoom – na stałe `_hover`.
+func _chip(text: String, on: bool, cb: Callable) -> PlaqueButton:
+	var b := PlaqueButton.make_plain(text, Vector2(0, 64))
+	b.focus_mode = Control.FOCUS_NONE
+	b.toggle_mode = true
+	b.set_pressed_no_signal(on)
+	b.pressed.connect(cb)
+	return b
 
 
 func _build_world() -> void:
@@ -1037,11 +1040,9 @@ func _build_panel() -> void:
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_side.add_child(sp)
-	var back := Button.new()
-	back.theme_type_variation = &"ButtonSecondary"
-	back.text = tr("UI_BACK_TO_CELLAR")
+	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
+	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
-	back.custom_minimum_size = Vector2(0, 64)
 	back.pressed.connect(func() -> void: close_requested.emit())
 	_side.add_child(back)
 

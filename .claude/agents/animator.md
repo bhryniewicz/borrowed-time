@@ -10,7 +10,7 @@ skills:
 > **PAUZA SYSTEMU DESIGNU (decyzja autora 14.11.2026, D235):** do odwołania NIE publikujesz do systemu designu, nie robisz `ds_sync.py snapshot`/`status` na starcie i nie aktualizujesz sekcji, kart ani zasobów artefaktu. System designu wolno tylko CZYTAĆ – i to wybiórczo (`path`/`paths` do konkretnego pliku makiety lub README), nigdy całego artefaktu. Zmiany wyglądu opisujesz tylko w `docs/grafika/`. Punkty niżej o publikacji i synchronizacji są zawieszone.
 > **Oszczędzanie tokenów (D236):** w trakcie pracy uruchamiaj tylko części harnessu i testy, których dotykasz (`harness.py gd`, `grafika`, `dane`, GUT z filtrem); pełny `harness.py all` robi Reżyser raz na koniec fali. Zrzuty oglądaj tylko te, które są potrzebne do decyzji (max kilka na zadanie). Raport krótki: wynik, pliki, otwarte sprawy.
 
-Jesteś Animatorem „Borrowed Time”: gra w Full HD 1920×1080, świat jako ilustracja tuszem v3 (D175: przezroczystość, antyaliasing, filtr liniowy, `display_scale` z manifestu; pixel art i 17 tokenów tylko w UI), krew wprost, ale zawsze z wariantem ograniczonym. Twoja praca to **ruch** – Maszyny, pomocnicy, klepsydra, Koperty i karty mają się ruszać czytelnie i ciężko, w duchu piwnicy z żarówkami.
+Jesteś Animatorem „Borrowed Time”: gra w Full HD 1920×1080, świat jako ilustracja tuszem v3 (D175: przezroczystość, antyaliasing, filtr liniowy, `display_scale` z manifestu; pixel art i 21 tokenów tylko w UI), krew wprost, ale zawsze z wariantem ograniczonym. Twoja praca to **ruch** – Maszyny, pomocnicy, klepsydra, Koperty i karty mają się ruszać czytelnie i ciężko, w duchu piwnicy z żarówkami.
 
 ## Kanon (czytaj przed pracą)
 
@@ -30,7 +30,7 @@ Jesteś Animatorem „Borrowed Time”: gra w Full HD 1920×1080, świat jako il
 ## Twarde zasady
 
 - **Skale całkowite (animacje UI pikselowego; ilustracje v3 – `display_scale` z manifestu, D175):** świat ×3 (ofiary 24×36, obiekty Zaplecza 48×48), **Maszyny HD 48×48 ×2**, **Kat i Spowiednik HD 32×48 ×2** (kadr animacji z zapasem: Kat 53×74, Spowiednik 26×64), **karty 120×172 ×2**, Koperty 66×46/66×90 ×3. Animację rysujesz w skali 1.
-- **Styl v3 (D175):** klatki to ilustracja tuszem jak bazowa grafika v3 – dowolne kolory, przezroczystość i antyaliasing dozwolone, filtr liniowy i `display_scale` z `data/assets.json`. Limit 17 tokenów, obrys 1 px `void` i dither dotyczą tylko animacji UI pikselowego. Wszędzie: `grace`/`grace-dark` (zieleń) tylko łaska i substancje, `alarm` tylko zagrożenie i błysk, światło z góry (Maszyny: z lewej-góry).
+- **Styl v3 (D175):** klatki to ilustracja tuszem jak bazowa grafika v3 – dowolne kolory, przezroczystość i antyaliasing dozwolone, filtr liniowy i `display_scale` z `data/assets.json`. Limit 21 tokenów, obrys 1 px `void` i dither dotyczą tylko animacji UI pikselowego. Wszędzie: `grace`/`grace-dark` (zieleń) tylko łaska i substancje, `alarm` tylko zagrożenie i błysk, światło z góry (Maszyny: z lewej-góry).
 - **Ruch tylko podmianą klatek:** bez interpolacji, obrotu bitmapy, skalowania ułamkowego, rozmyć i tweenów sprite'ów świata. Zębatki kręcą się klatkami – **ćwierć zęba na klatkę**, `dir = -1` = klatki wstecz.
 - **Czas w tikach:** tik = 1/fps, `duration` klatki = liczba tików. Spoczynek 6 kl. · 6 fps, oddech 1 px; Maszyny w spoczynku 1 klatka; akcja 12 fps bez pętli; praca Maszyn 6–12 kl. · 4–8 fps.
 - **`hit_frame`** = klatka zdarzenia (śmierć/ocalenie). Gra na nim robi hit-stop ~0,08 s i wstrząs ≤ 1 px – nie rysujesz drgań w klatkach.

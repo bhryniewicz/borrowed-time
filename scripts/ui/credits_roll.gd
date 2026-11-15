@@ -12,7 +12,7 @@ signal finished
 const COL_W := 960
 const ROLL_PX_S := 48.0
 const START_Y := 1080.0
-const BTN := Vector2(300, 72)
+const BTN := Vector2(300, 64)
 
 var _col: VBoxContainer
 var _y := START_Y

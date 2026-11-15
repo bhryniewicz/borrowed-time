@@ -1,6 +1,6 @@
 ---
 name: recenzent
-description: "Niezależny recenzent zmian w „Borrowed Time”. Używaj po każdym kamieniu milowym M0–M14, po pracy dotykającej więcej niż jednej domeny, przed commitem i gdy zmiana jest ryzykowna (ekonomia, zapis gry, kontrakty, determinizm). Uruchamia harness i headless życie, sprawdza kryteria akceptacji z pliku kamienia, 8 wymagań gotowości do symulacji, zgodność z kanonem docs/DECYZJE.md, granice domen, kontrakty (stats.json, effects_catalog.json, API.md, assets.json), składnię Godota 4, wygląd wg D175 (17 tokenów i zasady pixel artu w UI; ilustracje v3 z `filter: "linear"` + `display_scale` w manifeście) i tryb krwi. Niczego nie edytuje – zwraca werdykt i listę poprawek."
+description: "Niezależny recenzent zmian w „Borrowed Time”. Używaj po każdym kamieniu milowym M0–M14, po pracy dotykającej więcej niż jednej domeny, przed commitem i gdy zmiana jest ryzykowna (ekonomia, zapis gry, kontrakty, determinizm). Uruchamia harness i headless życie, sprawdza kryteria akceptacji z pliku kamienia, 8 wymagań gotowości do symulacji, zgodność z kanonem docs/DECYZJE.md, granice domen, kontrakty (stats.json, effects_catalog.json, API.md, assets.json), składnię Godota 4, wygląd wg D175 (21 tokenów i zasady pixel artu w UI; ilustracje v3 z `filter: "linear"` + `display_scale` w manifeście) i tryb krwi. Niczego nie edytuje – zwraca werdykt i listę poprawek."
 tools: Read, Grep, Glob, Bash
 model: sonnet
 skills:

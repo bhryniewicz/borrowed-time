@@ -354,21 +354,13 @@ func _select(id: String) -> void:
 
 func _build_top(snap: Dictionary) -> void:
 	UiBits.clear(_top)
-	var back := Button.new()
-	back.theme_type_variation = &"ButtonSecondary"
+	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(358, 64))
+	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
-	back.position = Vector2(36, 28)
-	back.custom_minimum_size = Vector2(358, 56)
-	back.size = back.custom_minimum_size
+	back.position = Vector2(36, 24)
 	back.pressed.connect(func() -> void: close_requested.emit())
-	var br := UiBits.hbox(18)
-	br.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	br.add_child(UiBits.label("<", &"LabelTitle", Pal.ALARM))
-	var bl := UiBits.label(tr("UI_BACK_TO_CELLAR"), &"LabelTitle", Pal.BONE)
-	bl.uppercase = true
-	br.add_child(bl)
-	back.add_child(br)
 	_top.add_child(back)
+	back.reset_size()
 	var title := UiBits.label(tr("UI_DRAFT_TITLE"), &"LabelPlaque")
 	title.uppercase = true
 	title.position = Vector2(433, 24)
@@ -694,17 +686,14 @@ func _goal_bar(have: int, need: int, met: bool) -> HBoxContainer:
 	return row
 
 
-func _btn(text: String, primary: bool) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonLg"
+func _btn(text: String, primary: bool) -> PlaqueButton:
+	var b := PlaqueButton.make(text, Vector2(0, 64), primary)
 	b.focus_mode = Control.FOCUS_NONE
-	b.text = text
 	b.disabled = not primary
-	b.clip_text = true
 	return b
 
 
-func _button_for(n: Dictionary, act: Dictionary) -> Button:
+func _button_for(n: Dictionary, act: Dictionary) -> PlaqueButton:
 	var st := str(n.get("state", ""))
 	match st:
 		"bought":
@@ -719,12 +708,12 @@ func _button_for(n: Dictionary, act: Dictionary) -> Button:
 		else _why(act, n), ok)
 	if ok and SchemBits.has_sand(n.get("price", {})):  # ikona klepsydry tuż przy napisie (wzorzec v3)
 		var row := UiBits.hbox(14)
-		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(30, 36)))
-		row.add_child(UiBits.label(b.text, &"LabelPlaque", Pal.BONE))
-		b.text = ""
-		b.custom_minimum_size = Vector2(0, 64)
-		b.add_child(row)
+		row.add_child(UiBits.label(b.text, &"LabelTitle", Pal.BONE))
+		b.free()
+		b = PlaqueButton.with_content(row, 64, true)
+		b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(_on_buy)
 	return b
 

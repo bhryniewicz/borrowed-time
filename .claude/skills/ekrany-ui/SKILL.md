@@ -51,7 +51,7 @@ Wycofane – nie budować: Hazard (Bęben, Fiolki, Koło, Gra z Demonem), Zabić
 - UI nie liczy reguł (szans, kosztów, wycen, `SIN MATCH`) – wyświetla to, co dał system. Brakuje liczby/zdarzenia → prośba do Mechanika w `docs/KOLEJKA.md`, w skrypcie atrapa z `# TODO(Q-NNN)`.
 - Teksty tylko kluczami z `locale/strings.csv` (`UI_*`, `HUD_*`…; `tr("KEY") % [...]`); na ekranie EN. Etykiety ekranów dopisujesz sam.
 - Kolory tylko `Pal` / Theme; fonty tylko style `hd-*`.
-- Ilustracje świata v3 (Maszyny, postacie, pomieszczenia, karty, demon, tła; D175) bierzesz z `data/assets.json` po `id`: węzeł dostaje `texture_filter = LINEAR`, gdy wpis ma `filter: "linear"`, a rozmiar z `display_scale`. Pixel art (Nearest, 17 tokenów) tylko w UI.
+- Ilustracje świata v3 (Maszyny, postacie, pomieszczenia, karty, demon, tła; D175) bierzesz z `data/assets.json` po `id`: węzeł dostaje `texture_filter = LINEAR`, gdy wpis ma `filter: "linear"`, a rozmiar z `display_scale`. Pixel art (Nearest, 21 tokenów) tylko w UI.
 
 ## Szablon specyfikacji ekranu – `docs/grafika/ekrany/<id>.md`
 

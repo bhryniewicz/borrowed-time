@@ -227,12 +227,10 @@ static func _main_cur(n: Dictionary) -> String:
 	return cur if cur in ["blood", "souls", "sand"] else "sand"
 
 
-func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"ButtonLg"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 88)
+func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> PlaqueButton:
 	var ok := bool(act.get("enabled", false))
+	var b := PlaqueButton.make("", Vector2(0, 75), ok)
+	b.focus_mode = Control.FOCUS_NONE
 	var icon_cur := _main_cur(n)
 	match st:
 		"installed":
@@ -253,13 +251,7 @@ func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Butto
 			b.text = tr("UI_UT_MISSING_FMT").format({"t": CogBits.cost_text(short, maxf(1.0, need - have))})
 		_:
 			b.text = tr("UI_UT_INSTALL_FMT").format({"t": _cost_label(n)})
-	if icon_cur != "":  # ikona waluty przy kwocie (kropla / dusza / klepsydra)
-		var iid: StringName = CogBits.CUR_ICON[icon_cur]
-		b.icon = UiAssets.texture(iid)
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		b.expand_icon = true
-		b.add_theme_constant_override(&"icon_max_width", 28)
-		UiAssets.apply_filter(b, iid)
+	# PlaqueButton (D261) nie ma ikony – waluta widoczna na chipie ceny karty (cost_row)
 	_fit_text(b)
 	b.disabled = not ok
 	if not ok and str(act.get("why_disabled", "")) != "":
@@ -268,12 +260,8 @@ func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Butto
 	return b
 
 
-## Długi napis przycisku (PL `ZAMONTOWANA · KRĘCI SIĘ`) nie może poszerzyć karty ani się obciąć: gdy w Silkscreen 32
-## nie mieści się w szerokości karty, przycisk dostaje rozmiar stylu `hd-title` (24).
-func _fit_text(b: Button) -> void:
-	var font := b.get_theme_font(&"font", &"ButtonLg")
-	var fs := b.get_theme_font_size(&"font_size", &"ButtonLg")
-	var sb := b.get_theme_stylebox(&"normal", &"ButtonLg")
-	var room := float(W) - (sb.get_minimum_size().x if sb != null else 0.0) - (40.0 if b.icon != null else 0.0)
-	if font != null and font.get_string_size(b.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
-		b.add_theme_font_size_override(&"font_size", 24)
+## Długi napis przycisku (PL `ZAMONTOWANA · KRĘCI SIĘ`) nie może poszerzyć karty: gdy tabliczka 75 px (Silkscreen 32)
+## nie mieści się w szerokości karty, przycisk dostaje tabliczkę 64 px (`hd-title` 24).
+func _fit_text(b: PlaqueButton) -> void:
+	if b.needed_width() > float(W):
+		b.custom_minimum_size = Vector2(0, 64)

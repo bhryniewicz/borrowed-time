@@ -5,7 +5,7 @@ description: "Proces animacji „Borrowed Time” w wersji v3 (taśmy z ilustrac
 
 # Animacja v3
 
-Kanon: `docs/grafika/05_animacje.md` (katalog, DO ZROBIENIA), `docs/grafika/01_przeniesienie_do_godota.md` §7–§9, `docs/STYL_GRAFICZNY.md` §5. Od 09.11.2026 animacje w grze to **taśmy z paczki v3** (`/Users/bartoszhryniewicz/Downloads/borrowed-time-v3-game`, zmienna `BT_V3_ROOT`) – ilustracje, nie pixel art w 17 tokenach. Stare narzędzie i siatki liter: `tools/archiwum/anim_pixel.py`, `art/archiwum/anim_pixel/` – **nie uruchamiać**. Przy sprzeczności liczb wygrywa paczka v3 / system designu; rozjazd zgłoś Kustoszowi w `docs/KOLEJKA.md`.
+Kanon: `docs/grafika/05_animacje.md` (katalog, DO ZROBIENIA), `docs/grafika/01_przeniesienie_do_godota.md` §7–§9, `docs/STYL_GRAFICZNY.md` §5. Od 09.11.2026 animacje w grze to **taśmy z paczki v3** (`/Users/bartoszhryniewicz/Downloads/borrowed-time-v3-game`, zmienna `BT_V3_ROOT`) – ilustracje, nie pixel art w 21 tokenach. Stare narzędzie i siatki liter: `tools/archiwum/anim_pixel.py`, `art/archiwum/anim_pixel/` – **nie uruchamiać**. Przy sprzeczności liczb wygrywa paczka v3 / system designu; rozjazd zgłoś Kustoszowi w `docs/KOLEJKA.md`.
 
 ## 1. Zasady ruchu
 
@@ -22,7 +22,7 @@ Kanon: `docs/grafika/05_animacje.md` (katalog, DO ZROBIENIA), `docs/grafika/01_p
 
 - **Skala 1 + `display_scale`** (plik × `display_scale` = rozmiar na ekranie), **filtr liniowy** na węźle (`texture_filter = LINEAR`), nie Nearest. Integer scale i siatka ×2/×3 nie dotyczą ilustracji.
 - **Przezroczystość i miękkie krawędzie dozwolone** (alfa z v3). PNG z `process/fix_alpha_border=true` (build to ustawia), `AtlasTexture.filter_clip = true` (filtr liniowy nie łapie sąsiedniej klatki).
-- **Kolory spoza 17 tokenów są dozwolone w ilustracjach v3** – `anim_v3.py` nie sprawdza palety. Tokeny nadal obowiązują UI (Theme, panele, tekst) i podglądy.
+- **Kolory spoza 21 tokenów są dozwolone w ilustracjach v3** – `anim_v3.py` nie sprawdza palety. Tokeny nadal obowiązują UI (Theme, panele, tekst) i podglądy.
 
 ## 3. Folder i nazwy
 

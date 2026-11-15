@@ -211,10 +211,8 @@ func _card(c: Dictionary, price: int, seal: bool, sealed: String) -> Control:
 	var first := ""
 	for kind: String in (["pick_shackle", "seal_pick"] if seal else ["pick_shackle"]):
 		var a: Dictionary = acts.get(kind, {})
-		var b := Button.new()
-		b.theme_type_variation = &"ButtonSecondary" if kind == "seal_pick" else &"ButtonPrimary"
+		var b := PlaqueButton.make("", Vector2(ShackleCard.CARD.x, 64), kind != "seal_pick")
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(ShackleCard.CARD.x, 64)
 		var ok := not live or bool(a.get("enabled", false))
 		b.disabled = not ok
 		b.text = tr("UI_SEAL_ONE") if kind == "seal_pick" else tr("UI_TAKE_THIS_ONE")

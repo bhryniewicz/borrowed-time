@@ -179,14 +179,11 @@ func _build_top_bar() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	bar.add_child(row)
 	if BACK_NEEDS_TAKE:
-		var back := Button.new()
-		back.theme_type_variation = &"ButtonSecondary"
-		back.text = "‹ " + tr("UI_BACK_TO_CELLAR")
+		var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(360, 64))
 		back.focus_mode = Control.FOCUS_NONE
 		back.disabled = true  # sesja trwa do TAKE / REFUSE – zabranie kart zamyka ekran (API.md §4.6)
 		back.tooltip_text = tr("UI_ENV_BACK_LOCKED")
 		back.mouse_filter = Control.MOUSE_FILTER_STOP
-		back.custom_minimum_size = Vector2(360, 56)
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(back)
 	var title := UiBits.label(tr("TAB_ENVELOPES"), &"LabelPlaque")
@@ -760,11 +757,8 @@ func _rebuild_buttons(st: String, mode: String) -> void:
 ## `ui_ok` – dodatkowy warunek stanu UI (wybrana karta, koniec obrotu). Nieobecna akcja = wyłączony.
 func _btn(row: HBoxContainer, text: String, variation: StringName, action: StringName, params: Dictionary = {},
 		ui_ok := true) -> void:
-	var b := Button.new()
-	b.theme_type_variation = variation
-	b.text = text
+	var b := PlaqueButton.make(text, BTN, variation == &"ButtonPrimary")
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = BTN
 	var listed := _listed(action, params)
 	b.disabled = not (ui_ok and bool(listed.get("enabled", false)))
 	if not listed.is_empty() and not bool(listed.get("enabled", false)):

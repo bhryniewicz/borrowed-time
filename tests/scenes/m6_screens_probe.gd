@@ -5,7 +5,7 @@
 # Ocaleni powstają tą samą funkcją systemu co po ocaleniu w Maszynie (`SurvivorSystem.on_survivor`, jak testy GUT),
 # zasoby wpisane tylko w tej scenie (jak Run.earn w m5_screens_probe). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m6_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=cellar|choice|choir|alembic|backroom|threshold|helpers|reduced|walk [--locale=pl]
+#   --quit-after 30 -- --state=cellar|choice|choir|alembic|backroom|threshold|helpers|reduced|walk [--locale=pl]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -22,6 +22,7 @@ func _ready() -> void:
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
+	Settings.tutorial_skip = true  # samouczek modalny (D250) nie zasłania ekranu sondy
 	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()

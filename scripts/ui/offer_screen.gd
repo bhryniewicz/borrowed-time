@@ -246,16 +246,15 @@ func _card(c: Dictionary, n: Dictionary, i: int, count: int) -> Control:
 	card.mouse_entered.connect(_hover.bind(i))
 	RoomBits.clickable(card, _pick.bind(id))
 	if picked:
-		var take := J4Box.make([[Pal.INK, 3]], Pal.BLOOD, 4, Vector4(16, 6, 16, 6))
-		take.mouse_filter = Control.MOUSE_FILTER_STOP
-		var tl := UiBits.label(tr("UI_OFFER_TAKE"), &"LabelLabel", Pal.BONE)
-		tl.uppercase = true
-		take.add_child(tl)
+		# 15.11: CLICK TO TAKE – tabliczka PlaqueButton 64 px (wyróżniona) pod wybraną kartą
+		var take := PlaqueButton.make(tr("UI_OFFER_TAKE"), Vector2(0, 64), true)
+		take.name = "Take"
+		take.focus_mode = Control.FOCUS_NONE
 		root.add_child(take)
 		take.reset_size()
 		var ts := take.get_combined_minimum_size()
-		take.position = Vector2(roundf((CARD.x - ts.x) / 2.0), CARD.y + 34)
-		RoomBits.clickable(take, _pick.bind(id))
+		take.position = Vector2(roundf((CARD.x - ts.x) / 2.0), CARD.y + 24)
+		take.pressed.connect(_pick.bind(id))
 	return root
 
 
@@ -319,22 +318,14 @@ func _dot() -> Label:
 
 
 ## Napis-przycisk z podkreśleniem (`bone`; zablokowany `flesh-dark` bez podkreślenia).
+## 15.11: REFUSE / REROLL – tabliczki bez lampki (PlaqueButton 64 px) zamiast podkreślonych napisów.
 func _link(text: String, enabled: bool, cb: Callable) -> Control:
-	var col := UiBits.vbox(4)
-	col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	col.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_PASS
-	var l := UiBits.label(text, &"LabelLabel", Pal.BONE if enabled else Pal.FLESH_DARK)
-	l.uppercase = true
-	col.add_child(l)
-	var u := ColorRect.new()
-	u.color = Pal.BONE if enabled else Pal.VOID
-	u.custom_minimum_size = Vector2(0, 2)
-	u.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	u.visible = enabled
-	col.add_child(u)
-	if enabled:
-		RoomBits.clickable(col, cb)
-	return col
+	var b := PlaqueButton.make_plain(text, Vector2(0, 64))
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.disabled = not enabled
+	b.pressed.connect(cb)
+	return b
 
 
 func _pick(id: String) -> void:
