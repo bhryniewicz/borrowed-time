@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Piwnica v4 (przegląd 13.11, Z05/Z14/Z22, D222): grafiki pola do dołu ekranu, słupa z łańcuchem i drzwi.
 
-Źródło: tło makiety v4 z systemu designu – `assets/Scenes/cellar2-j2-bg.webp` (1548×1080; to samo tło co
-`cellar_floor` – bg-cellar 1416×960 leży w nim w (66, 4) w skali 1, dorysowane boki i dół, ciemniejsze), kopia
-w `art/v3/src/cellar2-j2-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
+Źródło: tło Piwnicy `cellar3-bg` (paczka autora 15.11, 1548×1080; bez wpalonych strażników, PULL1 i paska
+zasobów, kolory w palecie, zmiękczone; master 1024×1024 w `art/v3/src/cellar3-bg-1024.png`; zastąpiło
+`cellar2-j2-bg`), kopia w `art/v3/src/cellar3-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
 
 Wynik (assets/sprites/v3/cellar/):
 - `cellar_floor_v4.png` (+ `_reduced`) – całe pole Piwnicy v4 1548×1080 (ilustracja v3, filtr liniowy),
@@ -27,7 +27,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC_BG = os.path.join(ROOT, "art/v3/src/cellar2-j2-bg.png")
+SRC_BG = os.path.join(ROOT, "art/v3/src/cellar3-bg.png")
 SRC_DOOR = os.path.join(ROOT, "assets/sprites/v3/backroom/door.png")
 OUT = os.path.join(ROOT, "assets/sprites/v3/cellar")
 WALL_H = 184  # wiersze 0–183: cellar_wall (0–178) przesunięty o 4 + ściek pod listwą
