@@ -53,6 +53,22 @@ func test_damned_shows_only_blood_and_souls() -> void:
 	assert_eq(texts, ["15", "5"], "tylko dwie liczby nad ofiarą (Z09)")
 
 
+func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
+	var d := DAMNED.instantiate() as Damned
+	d.set_victim({"id": 2, "weight": "hardened", "blood": 20, "souls": 0, "only": "blood", "marked": true,
+		"marked_years": {"kill": 4, "spare": 6}})
+	add_child_autofree(d)
+	var texts: Array[String] = []
+	for l: Node in d.find_children("*", "Label", true, false):
+		texts.append((l as Label).text)
+	assert_eq(texts, ["20"], "tylko Krew – bez ikony Duszy (15.11)")
+	var tips: Array[String] = []
+	for c: Node in d.find_children("*", "Control", true, false):
+		if (c as Control).tooltip_text != "":
+			tips.append((c as Control).tooltip_text)
+	assert_eq(tips, [] as Array[String], "bez tooltipów na ofierze (15.11)")
+
+
 func test_door_closed_then_ajar_on_hover() -> void:
 	var door := J4BackroomDoor.new()
 	add_child_autofree(door)

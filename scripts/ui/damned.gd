@@ -1,6 +1,6 @@
 # Damned (system designu, Postacie; makieta ScreenCellar `.cl-val`): ofiara 24×36 ×3 stojąca stopami w punkcie
-# węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluta, której nie da – ⊘). Zaznaczona: strzałka
-# `icon_select_arrow` nad plakietką.
+# węzła (0,0), nad głową plakietka wyceny (ikona waluty + liczba; waluty, której nie da, nie ma – 15.11).
+# Zaznaczona: strzałka `icon_select_arrow` nad plakietką.
 # Wygląd = Ciężar (twarz / maska / worek – v3 systemu); pole logiki `look` nie zmienia sprite'a (04_assety, M2 faza A).
 # Ofiary v4 (14.11, paczka `borrowed-time-ofiary-v4` §4): bez taśm Animatora – statyczny sprite `victim_<typ>`
 # (144×216, filtr liniowy) ruszany tweenami (czasy `ui.victim_*` w balance.json): spadek z otworu Zsypu na pierścień
@@ -8,11 +8,11 @@
 # fade. Rzadcy (`VictimDef.glow`): klatki `<art>_glow_1/2` (sama poświata `alarm`, ten sam kadr co sprite) POD
 # sprite'em, puls 2 kl./s. Ogranicz ruch → bez spadku, oddechu i kołysania; poświata stoi na klatce 1.
 # Naznaczony – klepsydra przy wycenie (pole `marked`; taśma `marked_hourglass_badge`
-# Animatora, klatka 0 = `icon_marked`), w tooltipie lata `+4 / +6` (`marked_years {kill, spare}`).
+# Animatora, klatka 0 = `icon_marked`).
 # Przegląd 13.11 (Z09, D206/D218, makieta ScreenCellar-v4 `.val`): nad ofiarą TYLKO Krew i Dusze – ok. 50 % większe
 # (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3); wszyscy (zwykli,
 # Niewinni, Szczególni) w tej samej ramce – rzadkość mówi poświata wokół ofiary. Plakietki Ciężaru i grzechu pod
-# stopami nie ma (grzech usunięty z gry, Ciężar tylko wygląd); podpowiedź – nazwa tylko u rzadkich (`name_key`).
+# stopami nie ma (grzech usunięty z gry, Ciężar tylko wygląd); bez tooltipa (15.11).
 # Przyzwana kartą (`summoned`) – ramka `alarm` zamiast `panel`.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
@@ -187,13 +187,7 @@ func _build() -> void:
 	_key = key
 	_build_val()
 	_val.visible = show_plaques
-	# Z09: Ciężar nie jest cechą na ekranie – nazwa tylko u rzadkich (Niewinny, Szczególni: `name_key` wpisu)
-	_sprite.tooltip_text = tr(def.name_key) if def != null and def.is_rare and def.name_key != "" else ""
-	var my: Dictionary = victim.get("marked_years", {})
-	if bool(victim.get("marked", false)) and not my.is_empty():
-		var mt := tr("UI_MARKED_YEARS_FMT").format({"kill": TextFmt.fmt(my.get("kill", 0.0), "num"),
-			"spare": TextFmt.fmt(my.get("spare", 0.0), "num")})
-		_sprite.tooltip_text = (_sprite.tooltip_text + "\n" + mt) if _sprite.tooltip_text != "" else mt
+	_sprite.tooltip_text = ""  # 15.11 (autor): bez podpowiedzi po najechaniu na ofiarę
 
 
 func _build_val() -> void:
@@ -212,15 +206,12 @@ func _build_val() -> void:
 		anim.play(&"marked_hourglass_badge", &"hourglass_badge")
 		row.add_child(badge)
 	for cur in ["blood", "souls"]:
-		var none: bool = only != "" and only != cur
-		var icon := &"icon_blood" if cur == "blood" else &"icon_soul"
-		if none:
-			icon = &"icon_blood_none" if cur == "blood" else &"icon_soul_none"
-		var ic := UiAssets.boxed(icon, Vector2(VAL_ICON, VAL_ICON))
+		if only != "" and only != cur:
+			continue  # 15.11 (autor): waluty, której ofiara nie da, nie pokazujemy wcale (bez ⊘)
+		var ic := UiAssets.boxed(&"icon_blood" if cur == "blood" else &"icon_soul", Vector2(VAL_ICON, VAL_ICON))
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(ic)
-		if not none:
-			row.add_child(UiBits.label(str(int(victim.get(cur, 0))), &"LabelTitle", Pal.BONE))
+		row.add_child(UiBits.label(str(int(victim.get(cur, 0))), &"LabelTitle", Pal.BONE))
 	_val.add_child(row)
 	# M8: przyzwana kartą – ramka `alarm` (zagrożenie/ciężka ofiara); reszta ta sama ramka (v4)
 	_val.rings = [[Pal.INK, 3], [Pal.ALARM if bool(victim.get("summoned", false)) else Pal.PANEL, 2]]
