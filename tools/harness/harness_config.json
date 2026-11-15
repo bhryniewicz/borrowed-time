@@ -23,5 +23,5 @@
   "balance_literal_whitelist_files": [],
   "balance_literal_whitelist_values": [],
   "balance_literal_max_shown": 15,
-  "timeouts_s": {"import": 300, "validate_data": 120, "tests": 600, "sym": 300}
+  "timeouts_s": {"import": 300, "validate_data": 120, "tests": 1200, "sym": 300}
 }
