@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b53vrqv77daee"
-path="res://.godot/imported/cellar2-j2-bg.png-cf81f315a3bb05f76ed22bd1f7d7ae61.ctex"
+uid="uid://o286jt8mc3vg"
+path="res://.godot/imported/cellar3-bg-1024.png-099b924847af086f481c027643e8f15d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/v3/src/cellar2-j2-bg.png"
-dest_files=["res://.godot/imported/cellar2-j2-bg.png-cf81f315a3bb05f76ed22bd1f7d7ae61.ctex"]
+source_file="res://art/v3/src/cellar3-bg-1024.png"
+dest_files=["res://.godot/imported/cellar3-bg-1024.png-099b924847af086f481c027643e8f15d.ctex"]
 
 [params]
 
