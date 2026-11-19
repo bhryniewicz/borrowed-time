@@ -729,40 +729,61 @@ func _revealing() -> bool:
 	return false
 
 
+## Przyciski przebudowywane tylko przy zmianie zestawu / stanu (sygnatura): odświeżenie co 0,25 s i na każde
+## `currency_changed` kasowało przycisk między wciśnięciem a puszczeniem myszy – klik REFUSE / SIGN / REVEAL ALL ginął.
 func _rebuild_buttons(st: String, mode: String) -> void:
-	UiBits.clear(_btns)
-	var row := UiBits.hbox(24)
+	var specs: Array = []
 	match st:
 		"closed":
-			_btn(row, tr("ACTION_TEAR_ENVELOPE"), &"ButtonPrimary", &"tear_envelope")
+			specs.append(_btn_spec(tr("ACTION_TEAR_ENVELOPE"), &"ButtonPrimary", &"tear_envelope"))
 		"sign":
-			_btn(row, tr("UI_REFUSE"), &"ButtonSecondary", &"refuse_fine_print")
-			_btn(row, tr("UI_SIGN"), &"ButtonPrimary", &"sign_fine_print")
+			specs.append(_btn_spec(tr("UI_REFUSE"), &"ButtonSecondary", &"refuse_fine_print"))
+			specs.append(_btn_spec(tr("UI_SIGN"), &"ButtonPrimary", &"sign_fine_print"))
 		"hand_full":
-			_btn(row, tr("UI_DISCARD"), &"ButtonPrimary", &"discard_for_hand", {"index": _sel}, _sel >= 0)
+			specs.append(_btn_spec(tr("UI_DISCARD"), &"ButtonPrimary", &"discard_for_hand", {"index": _sel}, _sel >= 0))
 		_:
 			if mode != "all_or_nothing":
-				_btn(row, tr("UI_REVEAL_ALL"), &"ButtonSecondary", &"reveal_all")
+				specs.append(_btn_spec(tr("UI_REVEAL_ALL"), &"ButtonSecondary", &"reveal_all"))
 				var left := int(session.get("reroll_left", 0))
 				if left > 0:
-					_btn(row, tr("UI_REROLL_FMT").format({"n": left}), &"ButtonSecondary", &"reroll_envelope")
-			_btn(row, tr("UI_TAKE_PICKED") if mode == "one_of" else tr("UI_TAKE"), &"ButtonPrimary", &"take_envelope",
-				{}, not _revealing())
+					specs.append(_btn_spec(tr("UI_REROLL_FMT").format({"n": left}), &"ButtonSecondary",
+						&"reroll_envelope"))
+			specs.append(_btn_spec(tr("UI_TAKE_PICKED") if mode == "one_of" else tr("UI_TAKE"), &"ButtonPrimary",
+				&"take_envelope", {}, not _revealing()))
+	var sig := JSON.stringify(specs)
+	if sig == str(_btns.get_meta(&"sig", "")):
+		return
+	_btns.set_meta(&"sig", sig)
+	UiBits.clear(_btns)
+	var row := UiBits.hbox(24)
+	for s: Dictionary in specs:
+		_btn(row, s)
 	_btns.add_child(row)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 
 
-## Przycisk 256×64 (Silkscreen 24): `enabled` / `why_disabled` z GameAPI.available_actions (akcja z tymi `params`);
-## `ui_ok` – dodatkowy warunek stanu UI (wybrana karta, koniec obrotu). Nieobecna akcja = wyłączony.
-func _btn(row: HBoxContainer, text: String, variation: StringName, action: StringName, params: Dictionary = {},
-		ui_ok := true) -> void:
-	var b := PlaqueButton.make(text, BTN, variation == &"ButtonPrimary")
-	b.focus_mode = Control.FOCUS_NONE
+## Opis przycisku: `enabled` / `why_disabled` z GameAPI.available_actions (akcja z tymi `params`); `ui_ok` – dodatkowy
+## warunek stanu UI (wybrana karta, koniec obrotu). Nieobecna akcja = wyłączony.
+func _btn_spec(text: String, variation: StringName, action: StringName, params: Dictionary = {}, ui_ok := true) \
+		-> Dictionary:
 	var listed := _listed(action, params)
-	b.disabled = not (ui_ok and bool(listed.get("enabled", false)))
+	var on := ui_ok and bool(listed.get("enabled", false))
+	var tip := ""
 	if not listed.is_empty() and not bool(listed.get("enabled", false)):
-		b.tooltip_text = CardBits.why_text(str(listed.get("why_disabled", "")))
+		tip = CardBits.why_text(str(listed.get("why_disabled", "")))
+	return {"text": text, "primary": variation == &"ButtonPrimary", "action": String(action), "params": params,
+		"on": on, "tip": tip}
+
+
+## Przycisk 256×64 (Silkscreen 24) z opisu `_btn_spec`.
+func _btn(row: HBoxContainer, s: Dictionary) -> void:
+	var b := PlaqueButton.make(str(s["text"]), BTN, bool(s["primary"]))
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = not bool(s["on"])
+	b.tooltip_text = str(s["tip"])
+	var action := StringName(str(s["action"]))
+	var params: Dictionary = s["params"]
 	b.pressed.connect(func() -> void: _act(action, params))
 	row.add_child(b)
 
