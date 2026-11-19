@@ -38,7 +38,7 @@ MACHINES = [
     ("cage_of_shame", "gibbet", "icon_machine_cage_of_shame", "gibbet"),
     ("coil_of_fate", "tesla_coil", "icon_machine_coil_of_fate", "tesla-coil"),
     ("great_wheel", "rack", "icon_machine_great_wheel", "rack"),
-    # glass_walk – spoza paczki: wycięte z ~/Downloads/„Bloodied Glass Path Trap.png” (19.11.2026, paleta 21 tokenów)
+    # glass_walk – spoza paczki: wycięte z art/v5_machines/src/glass-path-source.png (autor 19.11.2026, paleta 21 tokenów)
     ("glass_walk", "glass_path", "icon_machine_glass_walk", "glass-path"),
 ]
 
