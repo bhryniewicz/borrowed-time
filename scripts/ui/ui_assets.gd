@@ -14,6 +14,7 @@ const MANIFEST := "res://data/assets.json"
 static var _by_id: Dictionary = {}
 static var _cache: Dictionary = {}
 static var _mips: Dictionary = {}
+static var _boxed: Dictionary = {}
 
 
 ## Tekstura po id; `fallback_size` – rozmiar placeholdera, gdy brak grafiki.
@@ -169,6 +170,9 @@ static func boxed(id: StringName, box: Vector2, keep_aspect := true) -> TextureR
 
 
 static func fit(r: TextureRect, id: StringName, box: Vector2, keep_aspect := true) -> void:
+	if is_v5(id) and keep_aspect:
+		_fit_pixel(r, id, box)
+		return
 	r.texture = texture(id, Vector2i(maxi(2, int(box.x / 2.0)), maxi(2, int(box.y / 2.0))))
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if keep_aspect else TextureRect.STRETCH_SCALE
@@ -287,3 +291,69 @@ static func missing(id: StringName, size: Vector2i) -> Texture2D:
 	if not _cache.has(key):
 		_cache[key] = _placeholder(size)
 	return _cache[key]
+
+
+# --- v5 (Maszyny pixel art, 19.11.2026; przełącznik tools/art/machines_v5.py) ------------------------------------
+## Wpis w stylu v5: pixel art z ostrymi pikselami (filter nearest), w Piwnicy `file` (96×96 ×1), w UI `file_hd`
+## albo `file` – zawsze w skali całkowitej (fit), bez taśm v3 (MachineFx).
+static func is_v5(id: StringName) -> bool:
+	return String(entry(id).get("style", "")) == "v5"
+
+
+static func _tex_file(file: String) -> Texture2D:
+	if file == "" or not ResourceLoader.exists("res://" + file):
+		return null
+	return load("res://" + file) as Texture2D
+
+
+## Kadr `box` z grafiką v5 w największej skali całkowitej, która się mieści (najpierw `file_hd`, potem `file`),
+## wyśrodkowaną na całych pikselach (gotowa tekstura w rozmiarze kadru – bez skalowania ułamkowego). Gdy nic nie
+## mieści się ×1 – `file` dopasowany Nearest (ostateczność, małe kadry).
+static func _fit_pixel(r: TextureRect, id: StringName, box: Vector2) -> void:
+	var bw := maxi(2, int(box.x))
+	var bh := maxi(2, int(box.y))
+	var key := "%s@%dx%d" % [id, bw, bh]
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.custom_minimum_size = box
+	r.size = box
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if _boxed.has(key):
+		r.texture = _boxed[key]
+		r.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED if _boxed[key] is ImageTexture \
+			else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return
+	var e := entry(id)
+	var src: Image = null
+	var k := 0
+	for f: String in [String(e.get("file_hd", "")), String(e.get("file", ""))]:
+		var t := _tex_file(f)
+		if t == null:
+			continue
+		var im := t.get_image()
+		if im.is_compressed():
+			im = im.duplicate() as Image
+			im.decompress()
+		im.convert(Image.FORMAT_RGBA8)
+		var used := im.get_used_rect()  # puste marginesy pliku nie zajmują kadru
+		if used.size.x <= 0 or used.size.y <= 0:
+			continue
+		var kk := mini(floori(float(bw) / used.size.x), floori(float(bh) / used.size.y))
+		if kk >= 1:
+			src = im.get_region(used)
+			k = kk
+			break
+	if src == null:
+		var t0 := texture(id)
+		_boxed[key] = t0
+		r.texture = t0
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return
+	if k > 1:
+		src.resize(src.get_width() * k, src.get_height() * k, Image.INTERPOLATE_NEAREST)
+	var img := Image.create(bw, bh, false, Image.FORMAT_RGBA8)
+	img.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()),
+		Vector2i((bw - src.get_width()) / 2, (bh - src.get_height()) / 2))
+	var tex := ImageTexture.create_from_image(img)
+	_boxed[key] = tex
+	r.texture = tex
+	r.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED

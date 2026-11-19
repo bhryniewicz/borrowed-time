@@ -107,7 +107,8 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		else:
 			v.sync(m)
 		v.position = _base_of(m.get("cells", []), cells) - Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)
-		if (m.get("cells", []) as Array).size() > 1 and not _plinths.has(id):
+		# v5 (pixel art, 19.11.2026): Maszyna stoi wprost na posadzce – bez podestu v3 (powrót: machines_v5.py revert)
+		if (m.get("cells", []) as Array).size() > 1 and not _plinths.has(id) and not MachineFx.is_v5(v.art):
 			_plinths[id] = _plinth(m.get("cells", []), cells)
 	for id: int in _views.keys():
 		if not seen.has(id):

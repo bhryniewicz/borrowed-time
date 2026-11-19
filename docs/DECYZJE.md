@@ -705,6 +705,16 @@ Cytat: „czas jest ok i leci cały czas” (13.11.2026, sekcja 10 planu); pozos
 
 Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – autor: „drzewko perków działa nie za dobrze, ale to przy kolejnych iteracjach” (Q-319).
 
+### 2.39 Decyzje autora z 19.11.2026 (Maszyny v5, jedno pole siatki, mniejsze ofiary)
+
+Źródło: **decyzja autora 19.11.2026** (zatwierdzone w rozmowie z Reżyserem).
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D263 | **Maszyny v5 – pixel art** | 12 Maszyn ma grafiki v5 z paczki autora `borrowed-time-pulapki-v5` (pixel art, filtr **Nearest**, skala całkowita; Piwnica `assets/sprites/v5/machines/gra/` 96×96, UI `hd/`). Glass Walk wycięta z osobnej grafiki autora „Bloodied Glass Path Trap.png”. **Odstępstwo od D175 tylko dla Maszyn.** | Grafiki v3 zostają w repo; przełącznik `python3 tools/art/machines_v5.py apply\|revert\|status\|build` (wpisy `"style": "v5"` w `data/assets.json`, kopia v3 w `art/v5_machines/manifest_v3_backup.json`). Praca Maszyny = tymczasowy efekt z kodu `scripts/ui/machine_fx.gd` (wstrząs ±2 px 0,15 s + błysk 35%: alarm dla Wyroku i Próby, grace dla Pokuty; „Ogranicz ruch” bez wstrząsu); taśmy v3 nieużywane. `_reduced` v5 to placeholdery (krew → neutralne tokeny). Pod Maszyną v5 brak podestu `plinth_2/4`. |
+| D264 | **Jedno pole siatki na Maszynę** (ROBOCZE) | `floor.one_cell_per_machine: true` w `data/balance.json`: każda Maszyna zajmuje 1 miejsce posadzki (siatka 5×3, równe rzędy). | `slot_size` (1/2/4) liczy się tylko do Gniazd (`Run.slots_used`). Zastępuje parę / kwadrat 2×2 (`mechaniki/03` §2.6); `false` = stare zachowanie. Wpływ na balans do zmierzenia (Q-323). |
+| D265 | **Ofiary mniejsze o 20%** | `display_scale` 0,5 → **0,4** dla wpisów `victim_*` v3 w Piwnicy (manifest). | Tylko manifest, bez zmian kodu. |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -852,6 +862,8 @@ Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – auto
 | Tło Piwnicy: filtr | D175: świat (w tym tło Piwnicy `cellar4-bg`) = ilustracja z filtrem liniowym | D260 (15.11.2026) | Tło Piwnicy: nowa przyciemniona wersja, **`filter: "nearest"`**; reszta świata nadal liniowa |
 | Przycisk tekstowy: wygląd | D211/Z15, D234: natywnie rysowana tabliczka z nitami i woskową pieczęcią; Theme `ButtonPrimary/Lg/Menu/Warn` | D261 (15.11.2026) | `PlaqueButton` na teksturach `ui_btn*` (żelazna tabliczka, rdza, lampka, 9-slice, 3 stany); wąski panel bez lampki, napis 16; powrót z pomieszczeń `‹ BACK`. Wyśrodkowanie tekstu (D234) i układ menu (D211) bez zmian |
 | Paleta UI: liczba tokenów | 17 tokenów (CLAUDE.md, STYL_GRAFICZNY, D175) | D262 (15.11.2026) | **21 tokenów** (+ `void-deep`, `iron-shadow`, `scab-dark`, `scab-deep`) |
+| Maszyny: styl grafiki | D175: Maszyny jako ilustracja tuszem v3 (linear) | D263 (19.11.2026) | **Maszyny v5 pixel art (Nearest, skala całkowita)**; v3 w repo, przełącznik `tools/art/machines_v5.py` |
+| Maszyny: zajmowanie posadzki | `mechaniki/03` §2.6 (M2): 2 Gniazda = 2 miejsca w rzędzie, 4 = kwadrat 2×2 | D264 (19.11.2026) | **1 miejsce na Maszynę** (`floor.one_cell_per_machine`, ROBOCZE); `slot_size` tylko do Gniazd |
 
 ## 4. Otwarte pytania (autor nie rozstrzygnął)
 

@@ -55,6 +55,8 @@ Test z autorem po M2, M5, M8 (plan z paczki, `00_przeglad` §1.6); **stara D-007
 
 ## Zrobione
 
+- 19.11 Maszyny v5 (D263–D265, decyzja autora): 12 Maszyn pixel art (Nearest), przełącznik `tools/art/machines_v5.py apply|revert`, praca = efekt `MachineFx`, `_reduced` placeholdery; jedno pole siatki na Maszynę (`floor.one_cell_per_machine`, ROBOCZE); ofiary `display_scale` 0,4. Otwarte: Q-323 (taśmy/`_reduced` v5), Q-324 (pomiar Analityka).
+
 - **2026-11-14 – Seria zmian po przeglądzie autora 10–13.11: Z01–Z26 zrobione, poza Z23 (logo – odłożone z autorem, Q42)** (gałąź `z-przeglad-13-11`; brief `briefy/2026-11-14-przeglad.md`; recenzja `recenzje/przeglad_13_11.md`: **ZATWIERDZONE Z UWAGAMI** + runda 2 zrobiona; DECYZJE D204–D234, §3; harness `all` OK, GUT zielone; Analityk pominięty poza Z26, D217/D219).
   - Zrobione: P0 (ucięty dół ekranu, animacje, pomocnik bez przestojów, zakup perka przytrzymaniem), Piwnica v4 (układ, timer, `−N`, Ręka `HAND 0`, dymek demona, drzwi + Tab, prawy panel), fale bez kumulacji, kucie/Tłum/Sito w Ladzie, klik Maszyna → ofiara + panel szczegółów, `SIN MATCH` i grzechy usunięte, Drzewo Blizn (korytarze, ramki), menu/Ustawienia/Credits/tabliczka, dźwięk, ikona Dusz, Kat, Danina (`TributeSystem`), skalowanie, Lata z Daniny.
   - **Do sprawdzenia przez autora:** Z05 makieta 1:1, Z19 zgodność z `ScreenScarTree`, Z18 brzmienie dźwięków, Z21 akceptacja Kata (`placeholder`), Z12 panel szczegółów, Z03 test 10 min, iskry wbicia pierścienia.

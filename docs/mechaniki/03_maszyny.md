@@ -92,7 +92,7 @@ Budowa (`ScreenBuildMachine`): bez pauzy (D237 – czas leci zawsze), lista Masz
 ### 2.6 Siatka posadzki (M1, W1)
 
 - Kolumny co **160 px**, rzędy co **180 px**, 3 rzędy × 5 kolumn = **15 miejsc** (`floor_spots[15]`), pierwszy rząd pod ofiarami. Siatka niewidoczna.
-- Maszyna HD 48×48 ×2 = 96×96 px. **Kod (M2, wg kamienia M2 §2/§5 – ma pierwszeństwo przed wcześniejszym zapisem tutaj):** Maszyna 2 Gniazd zajmuje **2 sąsiednie miejsca w rzędzie**, 4 Gniazd – **kwadrat 2×2** (`FloorSystem.find_place`). Wcześniejszy zapis „jedno miejsce siatki, bo 15 Maszyn to limit sztuk” – ROBOCZE, do potwierdzenia przy M5 (KOLEJKA Q-042).
+- Maszyna 96×96 px (v5 pixel art, D263). **Od 19.11.2026 (D264, ROBOCZE):** przy `floor.one_cell_per_machine: true` (`data/balance.json`) każda Maszyna zajmuje **1 miejsce siatki** (5×3, równe rzędy), niezależnie od `slot_size`; `slot_size` (1/2/4) liczy się tylko do Gniazd (`Run.slots_used`). Dawne zachowanie (`false`): 2 Gniazda = 2 sąsiednie miejsca w rzędzie, 4 = kwadrat 2×2 (`FloorSystem.find_place`).
 - Pas ok. 80 px nad dolnym paskiem wolny.
 - W MVP Maszyna stoi tam, gdzie się pojawiła; bez przesuwania.
 

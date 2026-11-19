@@ -202,7 +202,7 @@ func can_build(def_id: StringName) -> Dictionary:
 		return {"ok": false, "why": &"locked"}
 	if Run.slots_used + def.slot_size > Run.slots_total:
 		return {"ok": false, "why": &"no_slots"}
-	if floor_sys.find_place(def.slot_size).is_empty():
+	if floor_sys.find_place(floor_cells(def)).is_empty():
 		return {"ok": false, "why": &"no_place"}
 	var cost := build_cost(def)
 	if Run.scrap < int(cost.get("scrap", 0)):
@@ -225,12 +225,18 @@ func is_unlocked(def: MachineDef) -> bool:
 
 ## Buduje Maszyne (pobiera koszt, chyba ze free_build – Maszyna startowa). null = brak miejsca/definicji
 ## (sprawdz can_build wczesniej).
+## Miejsca posadzki zajmowane przez Maszynę: 1 przy floor.one_cell_per_machine (autor 19.11 – siatka, Gniazda
+## liczone osobno przez slot_size), inaczej slot_size (para / kwadrat 2×2).
+func floor_cells(def: MachineDef) -> int:
+	return 1 if bool(DB.balance.get_value("floor.one_cell_per_machine", false)) else def.slot_size
+
+
 func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 	var def := DB.machine(def_id) as MachineDef
 	if def == null:
 		push_error("MachineSystem.build: nieznana Maszyna '%s'" % def_id)
 		return null
-	var place := floor_sys.find_place(def.slot_size)
+	var place := floor_sys.find_place(floor_cells(def))
 	if place.is_empty():
 		return null
 	var cost := {} if free_build else build_cost(def)

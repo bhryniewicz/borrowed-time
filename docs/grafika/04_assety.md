@@ -350,6 +350,14 @@ Generator: `python3 art/backroom/gen_m4_sprites.py` (siatki z `art/backroom/syst
 
 Bez nowych plików (istniejące wzory): etykiety obiektów mapy = `9p_wave`, cena towaru = `9p_pull` (`.rm-ptag`), `SOLD` = `9p_wave`, karta oferty = `9p_panel_permanent` (`.rm-offer`), okno Klucza = `9p_panel` + `9p_button_secondary(_hover)` (obrys `bone` wybranej opcji). Ikony grzechów na Maszynach (SIN MATCH) – są od M2 (`icon_sin_*`, `9p_tag_sin_match`). Kryształ na bryle Maszyny = `icon_crystal_*` ×2 przy prawym boku płyty (makieta ScreenCellar) – osobnego sprite'a 8×8 z `mechaniki/04` nie rysujemy (D56).
 
+## W grze – Maszyny v5 (pixel art, decyzja autora 19.11.2026) – przełącznik v3 ↔ v5
+
+Paczka `borrowed-time-pulapki-v5` (11 z 12 Maszyn; `glass_walk` zostaje v3). Pliki: `assets/sprites/v5/machines/gra/trap-*.png` (96×96, Piwnica ×1, podstawa 2 px nad krawędzią), `hd/trap-*.png` (140–223 px, UI), `outline/trap-*-outline.png` (100×100, obrys `bone` 2 px z alfy), `gra|hd/trap-*-reduced.png` (placeholder krwi ograniczonej: `alarm/blood/scab/scab-dark/scab-deep` → `ash-light/panel/wall-seam/void-2/void`). Import: Lossless, bez mipmap, `fix_alpha_border` on; wpisy `filter: "nearest"`, `display_scale` 1,0, `style: "v5"`, `file_hd`.
+
+- **Przełącznik:** `python3 tools/art/machines_v5.py apply | revert | status | build`. `revert` przywraca 1:1 wpisy v3 z `art/v5_machines/manifest_v3_backup.json` (47 wpisów: `machine_<x>`, `_reduced`, `_outline`, `icon_machine_*`, `machine_hd_*`); pliki v3 i taśmy nie są ruszane.
+- **Kod:** wszystko po danych – `UiAssets.is_v5(id)`; `UiAssets.fit` dla v5 wybiera `file_hd` albo `file` w największej skali całkowitej mieszczącej się w kadrze (gotowa tekstura, bez skalowania ułamkowego). `MachineView` dla v5 nie gra taśm v3 (`_work`, `_idle_pulse`, `_backfire`): start pracy, wynik (`show_hit`) i odbicie Słoja = `MachineFx` (wstrząs ±2 px 0,15 s, błysk modulate 0 → 35% → 0: `alarm` Wyrok/Próba/odbicie, `grace` Pokuta; „Ogranicz ruch” – bez wstrząsu); puls bezczynności = miganie obrysu.
+- **DO NARYSOWANIA (v5):** taśmy pracy 11 Maszyn (z ofiarą w środku – dziś w v5 ofiary nie widać w Maszynie), prawdziwe `_reduced`, `glass_walk`, odbicie Słoja Krwi, puls bezczynności.
+
 ## W grze – 12 Maszyn, Stół kreślarski, Q-093 (M5 faza A, 03.11.2026, status `placeholder`)
 
 Generator: `python3 art/machines/gen_m5_sprites.py` → `art/src/<id>.json` → `assets/sprites/…`. System designu v141: `views/ScreenSchematics.html` (kanon), grupy `Machine` (`schematics/`, `icons/`), `Rooms`, `Counter`.

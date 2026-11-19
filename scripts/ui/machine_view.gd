@@ -18,6 +18,9 @@
 # zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
 # Feedback 14.11 (Z14 L3, Q-292): Hartowanie – znacznik w lewym dolnym rogu płyty: po jednym rombie `bone` (obrys
 # `ink`) na poziom `machines[].temper`; podpowiedź `TEMPERED · LEVEL n` (pełne liczby w panelu szczegółów).
+# v5 (19.11.2026, tools/art/machines_v5.py): wpis `art` z `style: v5` → pixel art 96×96 ×1, bez taśm v3 (`work`,
+# `idle_pulse`, `backfire`); praca/wynik/odbicie = efekt MachineFx (wstrząs + błysk), puls bezczynności = miganie
+# obrysu. Po `revert` (wpis v3) wszystko jak wcześniej.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -88,6 +91,11 @@ var _back_t := 0.0
 var _curse: PanelContainer  # M8: STALLED m:ss / DOOMED
 var _curse_l: Label
 var _curse_sig := ""
+var _v5 := false
+var _fx_t := -1.0  # v5: czas od startu efektu MachineFx (<0 = brak)
+var _fx_col := Color.WHITE
+var _blink_t := 0.0
+var _was_active := false
 
 
 func _ready() -> void:
@@ -166,12 +174,13 @@ func setup(m: Dictionary) -> void:
 	var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
 	art = def.art_id if def != null else &""
 	tooltip_text = tr(def.name_key) if def != null else ""
+	_v5 = MachineFx.is_v5(art)
 	UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)  # v3 (G5): obrys 200×200 → 100×100
 	_outline.position = OUTLINE_OFF
 	UiAssets.set_sprite(_pulse, StringName("%s_outline" % art), SCALE)  # kadr 50×50 jak klatka taśmy idle_pulse
 	_pulse.position = OUTLINE_OFF
 	# v3 (A1/G5): kadr idle_pulse 238×238 przy bryle 192×192 – ×0,5 (119×119), wyśrodkowany na płycie 96×96
-	var pf := CellarArt.frame0(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	var pf: Texture2D = null if _v5 else CellarArt.frame0(StringName("%s_idle_pulse" % art), &"idle_pulse")
 	if pf != null and pf.get_width() > 64:
 		_pulse.custom_minimum_size = (Vector2(pf.get_size()) * SIZE.x / V3_PLATE_PX).round()
 		_pulse.size = _pulse.custom_minimum_size
@@ -192,8 +201,12 @@ func sync(m: Dictionary) -> void:
 	var pulsing := bool(m.get("idle_long", false)) and state == "idle"
 	if pulsing != _pulse.visible:
 		_pulse.visible = pulsing
-		if pulsing:
+		_blink_t = 0.0
+		if pulsing and not _v5:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	if _v5 and active and not _was_active:
+		_start_fx()
+	_was_active = active
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
 	_sync_curse(m)
@@ -264,6 +277,9 @@ func show_backfire(removed_s: float) -> void:
 	_pop.visible = true
 	_pop_t = float(DB.balance.get_value("ui.loot_pop_s", 0.0))
 	_place_pop(0)
+	if _v5:
+		_start_fx(Pal.ALARM)
+		return
 	if Settings.reduce_motion:
 		return
 	var anim := &"backfire" if Settings.blood_mode == &"full" else &"backfire_reduced"
@@ -386,6 +402,9 @@ func show_loot(outcomes: Array) -> void:
 
 ## Klatka wyniku (`hit_frame`) i hit-stop tylko wizualny (`ui.hit_stop_s`; bez niego przy „Ogranicz ruch”).
 func show_hit() -> void:
+	if _v5:
+		_start_fx()
+		return
 	var work := &"work_reduced" if Settings.blood_mode != &"full" else &"work"
 	if not _anim.is_playing(work):
 		_anim.play(StringName("%s_work" % art), work)
@@ -411,7 +430,37 @@ func base_point() -> Vector2:
 	return position + Vector2(SIZE.x * 0.5, SIZE.y)
 
 
+## v5: wstrząs + błysk MachineFx (kolor rodziny albo `col`).
+func _start_fx(col: Variant = null) -> void:
+	_fx_col = col if col is Color else MachineFx.flash_color(str(machine.get("family", _family())))
+	_fx_t = 0.0
+
+
+func _family() -> String:
+	var def := DB.machine(StringName(str(machine.get("def", "")))) as MachineDef
+	return String(def.family) if def != null else ""
+
+
+func _process_v5(delta: float) -> void:
+	if _pulse.visible:
+		_blink_t += delta
+		_pulse.self_modulate.a = 1.0 if Settings.reduce_motion \
+			or int(_blink_t / MachineFx.IDLE_BLINK_S) % 2 == 0 else 0.0
+	if _fx_t < 0.0:
+		return
+	_fx_t += delta
+	_sprite.position = MachineFx.shake_offset(_fx_t)
+	var a := MachineFx.flash_amount(_fx_t)
+	_sprite.modulate = Color.WHITE.lerp(Color(_fx_col.r * 2.0, _fx_col.g * 2.0, _fx_col.b * 2.0), a)
+	if _fx_t >= maxf(MachineFx.SHAKE_S, MachineFx.FLASH_S):
+		_fx_t = -1.0
+		_sprite.position = Vector2.ZERO
+		_sprite.modulate = Color.WHITE
+
+
 func _process(delta: float) -> void:
+	if _v5:
+		_process_v5(delta)
 	if _back_t > 0.0:
 		_back_t -= delta
 		if _back_t <= 0.0:
@@ -451,6 +500,10 @@ func _apply_visual(force: bool) -> void:
 	_sprite.custom_minimum_size = SIZE  # v3 (G5): płyta zawsze 96×96 na ekranie (klatki v3 192×192 ×0,5)
 	_sprite.size = SIZE
 	_sprite.position = Vector2.ZERO
+	if _v5:  # v5: bez taśm v3 – sama grafika (Nearest z manifestu)
+		_anim.stop()
+		UiAssets.apply_filter(_sprite, art)
+		return
 	if not _anim.play(StringName("%s_work" % art), anim):
 		_anim.stop()
 	UiAssets.apply_filter(_sprite, StringName("%s_work" % art))
