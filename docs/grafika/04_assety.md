@@ -49,7 +49,7 @@ Taśmy (`demon_counter_*`, `demon_avatar_*`, `demon_death_beam`) – Animator, `
 
 ### Ofiary v4 (14.11.2026) — zastępują v3 i wszystkie taśmy ofiar
 
-Paczka autora `character-selection/borrowed-time-ofiary-v4/` (instrukcja `INSTRUKCJA_DLA_LLM.md`). W grze: `assets/sprites/v3/cellar/victim_<typ>.png` (9 × 144×216) i `victim_<rzadki>_glow_1/2.png` (12 × 144×216 – **sama poświata `alarm`, bez postaci**, ten sam kadr co sprite, rysowana POD sprite'em). Kolory tylko z palety (ubrania szarości, skóra `flesh`/`bone`, czerwienie `scab`/`blood`/`alarm`, bez zieleni), filtr liniowy, bez mipmap, jedna skala (stopy 4 px nad dołem – proporcje między ofiarami zachowane). Na ekranie: kadr dawnego 24×36 × skala (Piwnica ok. 72×108). Brak osobnych portretów i `-small` – wszystko z jednego sprite'a; Ocalony = ten sam sprite + `survivor_band` (pozycja opaski per sylwetka: `SurvivorBits.BAND_AT`). Taśmy `victim_*_fall/idle/walk/glow` i `cellar_chute_legs` **usunięte** – ruch tweenami (05_animacje §ofiary v4).
+Paczka autora `borrowed-time-ofiary-v4` (folder usunięty 16.11 – patrz „Paczki autora – pochodzenie”). W grze: `assets/sprites/v3/cellar/victim_<typ>.png` (9 × 144×216) i `victim_<rzadki>_glow_1/2.png` (12 × 144×216 – **sama poświata `alarm`, bez postaci**, ten sam kadr co sprite, rysowana POD sprite'em). Kolory tylko z palety (ubrania szarości, skóra `flesh`/`bone`, czerwienie `scab`/`blood`/`alarm`, bez zieleni), filtr liniowy, bez mipmap, jedna skala (stopy 4 px nad dołem – proporcje między ofiarami zachowane). Na ekranie: kadr dawnego 24×36 × skala (Piwnica ok. 72×108). Brak osobnych portretów i `-small` – wszystko z jednego sprite'a; Ocalony = ten sam sprite + `survivor_band` (pozycja opaski per sylwetka: `SurvivorBits.BAND_AT`). Taśmy `victim_*_fall/idle/walk/glow` i `cellar_chute_legs` **usunięte** – ruch tweenami (05_animacje §ofiary v4).
 
 ### Ofiary v3 (28.10.2026) — zastąpione przez v4 (tabela historyczna)
 ![lekki](assets/Characters/victim-light.png) ![średni](assets/Characters/victim-medium.png) ![ciężki](assets/Characters/victim-heavy.png) ![niewinny](assets/Characters/victim-innocent.png) ![zegarmistrz](assets/Characters/victim-clockmaker.png) ![kowal](assets/Characters/victim-smith.png) ![lichwiarz](assets/Characters/victim-usurer.png) ![hazardzista](assets/Characters/victim-gambler.png) ![kapłan](assets/Characters/victim-priest.png)
@@ -273,6 +273,20 @@ Pliki pod oryginalnym id (`<hash>.<ext>`), niewskazane w indeksie. Zawartość (
 
 ## `Ekrany_zrzuty` (31)
 Zrzuty z sekcji Ekrany (`01-*.md`): 19 webp HD (1920×1080 lub pomniejszone 1280×720 / 960×540 – patrz `03_ekrany.md`) + 12 PNG 640×360 (Menu i samouczki). Nazwy = alt obrazka w sekcji. `ScreenCellar.html` i spółka nie zawierają zrzutów (tylko sprite'y base64), więc nic z nich nie wyciągnięto.
+
+## Paczki autora – pochodzenie (folder `character-selection/` usunięty 16.11.2026)
+
+Paczki od autora leżały w nietrackowanym folderze `character-selection/`. Wszystko, czego gra używa, jest skopiowane do repo; folder usunięty 16.11.2026. Pole `source` w `data/assets.json` („paczka autora ofiary-v4 · …”, „paczka autora perki-v4 · …”) to tylko zapis pochodzenia – plik źródłowy już nie istnieje.
+
+| Paczka | Data | Co dała | W grze |
+| --- | --- | --- | --- |
+| `borrowed-time-ofiary-v4` | 14.11 | 9 sprite'ów ofiar + 12 klatek poświaty (`victim-<typ>.png`, `victim-<rzadki>-glow-1/2.png`) | `assets/sprites/v3/cellar/victim_*.png` |
+| `borrowed-time-perki-v4` | 15.11 | 36 ikon Drzewa Blizn 128×128 (`scar-<id>.png`) | `assets/sprites/scar_tree/icons/icon_perk_*.png` – po optycznym wyśrodkowaniu (2ebc752), więc nie 1:1 z paczką |
+| `borrowed-time-tlo-i-przyciski` | 15.11 | przyciski `menu-btn*` (18 PNG: zwykły, `-64`, `-large`, `-nolamp`, stany `-hover`/`-disabled`) | `assets/ui/buttons/` (kopie 1:1) |
+| „Gothic Pixel Art Dungeon Arena.png” | 15.11 | tło Piwnicy (D260) | master `art/v3/src/cellar4-bg-1169.png` (kopia 1:1) |
+| `borrowed-time-tlo-piwnicy-v2`, `tlo/` z paczki przycisków | 15.11 | wcześniejsze wersje `cellar3-bg` / `cellar4-bg` | nieużywane – zastąpione przez D260 |
+
+Surowce bez kopii w repo (arkusz źródłowy perków, `cut.py`/`clean.py`, instrukcje `INSTRUKCJA_DLA_LLM.md`, zrzuty podglądu) nie są potrzebne grze.
 
 ---
 

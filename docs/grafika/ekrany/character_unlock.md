@@ -3,6 +3,8 @@
 Kiedy: po rozliczeniu życia, **przed** podsumowaniem (`GameAPI.between_screen == character_unlock`, kolejka `start_flow.unlocks_pending`; dwie postacie naraz = dwie plansze po kolei). Bez demona, bez piasku.
 Stan: **w grze M11 (08.11.2026)** – prawdziwy stan (probe `tests/scenes/m11_screens_probe` – `unlock`, `unlock_two`).
 
+> **v6 (15.11.2026, polecenie autora) – układ niżej jest nieaktualny.** Plansza wygląda jak wybór postaci v6 (`character_select.md`; `CharacterUnlockScreen extends CharacterSelectScreen`): tło `bg_char_<id>` + winieta `char_select_dim`, tytuł `+ NEW CHARACTER UNLOCKED +` 48 (plusy `blood`) na (56, 48), postać 448×700 na (421, 196) z cieniem, bez chevronów, pasek głów `head_char_*` (nowa w ramce `alarm`, bez klików), prawy panel 630: imię 56, opis (`CHAR_<ID>_DESC` / motto), `■ CONDITION MET` + kafle spełnionych celów (tryb `all` – wszystkie), BOON / BANE; przy dole `PLAY AS <NAME>` (`blood`, tekst 32→20, by zmieścił się w 530) nad `CONTINUE` (`panel`), oba 530×84. Bez żetonów LIFE/Blizn, okna, podestu, snopu, rzędu miniatur z licznikiem, `STARTS WITH`. Wjazd: klatki `char_<id>_unlock_enter` (od 15.11 przenikanie `char_<id>_locked` → `char_<id>` v6, 7 klatek; `_reduced` dla Skazańca, Rzeźnika, Pokutnika) podmieniane na postaci; `reduce_motion` – od razu w kolorze.
+
 ## Układ (px ekranu 1920×1080)
 | Strefa | Położenie | Treść |
 | --- | --- | --- |

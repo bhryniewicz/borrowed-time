@@ -248,61 +248,6 @@ static func short_name(c: Dictionary) -> String:
 	return n
 
 
-## Miniatura rostera v3 (`size` ~110 px): popiersie z `thumb_id` (zablokowana – `_locked` + kłódka), pasek podpisu
-## u dołu (nazwa / `???`), ramka `alarm` przy zaznaczeniu, plakietka `NEW`. Klik → `on_click`.
-static func roster_thumb(c: Dictionary, size: Vector2, sel: bool, on_click: Callable) -> Control:
-	var unlocked := bool(c.get("unlocked", false))
-	var root := Control.new()
-	root.custom_minimum_size = size
-	root.size = size
-	root.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var bg := box(Pal.VOID_2, Pal.ALARM if sel else Pal.PANEL, 4 if sel else 3)
-	bg.size = size
-	root.add_child(bg)
-	var clip := Control.new()
-	clip.clip_contents = true
-	clip.position = Vector2(4, 4)
-	clip.size = size - Vector2(8, 8)
-	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(clip)
-	var tid := str(c.get("thumb_id", ""))
-	var pic := art(StringName(tid if unlocked else tid + "_locked"), clip.size, true)
-	if not unlocked:
-		pic.modulate = Color(1, 1, 1, 0.55)  # sylwetka przygaszona (ilustracja v3 – alfa dozwolona)
-	pic.position = Vector2(roundf((clip.size.x - pic.size.x) / 2), clip.size.y - pic.size.y)
-	clip.add_child(pic)
-	var strip := ColorRect.new()
-	strip.color = Color(Pal.VOID, 0.86)
-	strip.position = Vector2(0, clip.size.y - 26)
-	strip.size = Vector2(clip.size.x, 26)
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.add_child(strip)
-	var nm := UiBits.label(short_name(c) if unlocked else "???", &"LabelLabel", Pal.BONE if sel else Pal.BONE_SHADE)
-	nm.uppercase = true
-	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	nm.clip_text = true
-	nm.position = strip.position
-	nm.size = strip.size
-	clip.add_child(nm)
-	if not unlocked and UiAssets.has(&"icon_lock_closed"):
-		var lk := UiAssets.boxed(&"icon_lock_closed", Vector2(22, 22))
-		lk.position = Vector2(size.x - 32, 8)
-		root.add_child(lk)
-	if unlocked and bool(c.get("new", false)):
-		var nb := UiBits.panel(&"PanelBadgeBone")
-		nb.add_child(UiBits.label(TranslationServer.translate("UI_NEW"), &"LabelDark"))
-		root.add_child(nb)
-		nb.reset_size()
-		nb.position = Vector2(size.x - 8 - nb.size.x, 10)
-	root.gui_input.connect(func(e: InputEvent) -> void:
-		var mb := e as InputEventMouseButton
-		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			on_click.call())
-	return root
-
-
 ## Ikona Maszyny startowej (`icon_machine_<id>`, v3 192×192) w polu `box`; brak wpisu → `art_id` Maszyny.
 static func machine_icon(mdef: Resource, box_size: Vector2) -> TextureRect:
 	if mdef == null:
