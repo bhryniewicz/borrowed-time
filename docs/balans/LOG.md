@@ -2,6 +2,27 @@
 
 Startuje od nowa po pivocie 2026-10-31 (stary dziennik: `docs/archiwum/stary_koncept_2026-10/balans/`). Format: skill `balans` → „Zasady zmian”. Najnowsze na górze.
 
+## 2026-11-16 · analityk · Kampanie z perkami: czy rozwinięte Drzewo Blizn otwiera wygraną (autor 16.11) · [sim]
+Scenariusze: `kampanie/kampania_perki` (generowany z `tools/sim/perk_orders.py`), `kampanie/konto_pelne` (`sim/profile_meta/konto-pelne.json`), `kampanie/meta_odplyw` → `sim/wyniki/2026-11-16-*` · gra HEAD f38fd03 + Q-308 (zamrożona kopia) · krwawy / duszny / pol-na-pol · seedy 8000–13000 · 48 sesji × 25 żyć + 72 + 72 życia.
+Przed: brak kampanii z różnymi ścieżkami perków; profile botów kupowały 14–18 z 34 perków.
+Po: wygrana w życiu 1–2 0/48 ✓; po 25 życiach 12–21 perków, życie 7–10 → 8–14 min; wygrywa tylko 50/50 + Klepsydra (2/8 sesji, życie 8 i 24, 25–48 min), krwawy/duszny 0/16. Pełne drzewo (31 bez Paktów): 9–17 min, krwawy/duszny 0%, 50/50 17%. Odpływ ×0,5–0,65: pełne drzewo 50/50 83%, czyste style 0%; konto nowe 50/50 33–50% ✗. Uwaga: 3 Pakty w `perks_owned` włączają się naraz (konto pełne poprawione).
+Czego symulacja nie pokazuje: perków jeszcze nieistniejących (Koryto, D1), wyboru Paktu przez gracza, odczucia progresji.
+Wniosek / propozycja: P-101 (silniki stylów odblokowywane Drzewem Blizn + wyłączność Lat dusznych + mocniejsze górne perki).
+
+## 2026-11-15 · analityk · Pakiet P-099 na kodzie (Q-308) + długość życia + emulacja Koryta (Badacz §9) · [sim]
+Scenariusze: `style/style_dlugosc_zycia`, `style_pakiet_p099`, `style_pakiet_koryto_emulacja` → `sim/wyniki/2026-11-15-style-*` · gra HEAD 9f62a41 (+ Q-308 Mechanika, niezacommitowane: `streak.break_on_spare`, `streak.marked_years_per_level`) · krwawy / duszny / pol-na-pol × konto średnie / późne × seedy 8000–13000; bot bez drzewka, z Okupem.
+Przed (K1 + Naznaczony 2, bez wyłączności): życia 8–15 min; odpływ ×0,6 → krwawy 16–18, duszny 12–20, 50/50 15–37 min (wygrywa 33–67%); Okup −40% bez efektu (duszny −14…+5%).
+Po (pakiet autora: Pokuta zrywa Passę + Naznaczony 1 + 0,1 × Passa + Krwawa Godzina co 30 s): 50/50 Passa 0,04–0,08 czasu, 0 Krwawych Godzin, Lata/min na koncie późnym 5,6–6,5 → 2,6–3,7; krwawy 3,1–3,5 (prowadzi). Przeżycie dalej po stronie 50/50: odpływ ×0,6 konto średnie 45 min / 67% wygranych; krwawy 18 min, duszny 21 min. Emulacja Koryta (2 s za zabójstwo, limit 30, bez drenażu): krwawy 21–24 min przy ×0,75, Scena 17%; 50/50 24–50 min.
+Czego symulacja nie pokazuje: prawdziwego Koryta (drenaż ocaleniem, karta 1 z 3), D1/D3 dusznego, odczucia stylów.
+Wniosek / propozycja: wyłączność działa (Lata); brakuje silników przeżycia stylów czystych → P-100 (Koryto z drenażem ocaleniem), D1/D3 dla dusznego (P-099 pkt 3).
+
+## 2026-11-15 · analityk (+ badacz) · Rozdział stylów: krwawy szybki/mnożniki vs duszny skalujący – co musi się zmienić, żeby krwawy wygrywał · [sim]
+Scenariusze: `sim/scenariusze/style/style_krwawy_wygrana{,_cap,_bez_drzewka}.yaml`, `style_badacz_weryfikacja.yaml` → `sim/wyniki/2026-11-15-style-*` · gra HEAD 9f62a41 (zamrożona kopia) · krwawy / duszny / pol-na-pol × konto średnie / późne × seedy 8000–15000 · research: `docs/research/tematy/style-krwawy-duszny.md`.
+Przed: wygrana = ~110 Lat w życiu; krwawy 1,0–2,2 Lat/min, duszny 1,5–1,8, 50/50 1,6–3,5; 0 wygranych; krzywa dochodu długiego życia: krwawy ×4 (płasko), duszny ×17, 50/50 ×65.
+Po (jedna zmiana naraz, bez przepalania piasku na drzewko): Krwawa Godzina co 30 s → krwawy późny 3,3 Lat/min (50/50 4,6, wygrywa 12%); + Naznaczony 2 lata → 3,9 (50/50 5,4); Krwawa Godzina 4/60 s + Naznaczony 3 → krwawy 6,0–6,5 Lat/min, ale życie 6–11 min, max 69 Lat, 0 wygranych; limit zabójstw 25/30 s/min → +37…+126 s (hamuje dopływ ofiar); Okup −40% bez węzła → duszny −14…+5%, 50/50 wygrywa 25%. Naznaczony: ocalony 3 lata, zabity 1 – Lata dziś premiują duszny styl.
+Czego symulacja nie pokazuje: czy rozdział stylów jest ciekawy; reguły wyłączności (Passa vs Pokuta, Waga) wymagają kodu.
+Wniosek / propozycja: P-099 (reguła wyłączności silników → K1/K2/K4 dla krwawego, D1/D3/D2 dla dusznego, drzewko w walucie stylu), Q-308 (przełączniki do pomiaru).
+
 ## 2026-11-15 · analityk · Regresja po D237–D239 + style (krwawy / duszny / 50/50) + drzewko Maszyny · [sim]
 Scenariusze: `sim/wyniki/2026-11-14-2-*`, `2026-11-15-m9-lata`, `2026-11-15-m10-drzewko`, `2026-11-14-style-{zycie,kampania,drzewko-*}`, `2026-11-15-style-drzewko-{ceny,efekty,darmo}`, `2026-11-14-2-z24-danina-zycie`
 - Gra: commit 078f9f2 (logika = HEAD 617d25f – po nim tylko liczby wizualne ofiar), zamrożona kopia; Skazaniec, Krąg I, seedy 8000–15000.

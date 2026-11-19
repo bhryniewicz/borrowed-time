@@ -33,6 +33,12 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 - `route` – Ciężar (`heavy`, `medium`, `light`, `hardened`, `contrite`, `innocent`, `default`) → lista rodzin (`verdict`, `penance`, `trial`, `flex` = Wyrok/Pokuta wg `profile.blood_share` vs `balance_target`).
 - **Odstępstwo od M2 §11** (trasa „Lekki/Skruszony → Pokuta jeśli jest, reszta → Próba”): z nią krwawy miał 38% Krwi (seed 1) – Próba ×2 na Lekkim daje 30 Dusz – czyli nie spełniał progu ≥ 65% z tego samego §11. Boty M2 grają „czysto” swoją walutą; Próba tylko dla ofiar drugiej waluty.
 
+## Ścieżki perków w kampaniach (2026-11-16, autor: „wygrana dopiero po rozwinięciu Drzewa Blizn”)
+
+- `tools/sim/perk_orders.py` buduje z `data/perks/*.tres` pełne listy `perk_priority` (wszystkie perki `implemented`, zgodnie z `requires`): `<gałąź>-first` (hourglass, machines, victims, helpers, gamble, draftsman – najpierw cała gałąź, potem reszta od najtańszego), `cheapest`, `random-<n>`. Listy profili w `sim/boty/*.json` są starsze (14–18 perków).
+- Scenariusz `sim/scenariusze/kampanie/kampania_perki.yaml` (generowany): konto nowe → 25 żyć, styl × ścieżka perków × gra dziś / pakiet P-099; kontrola „wygrana w życiu 1–2” (`lives_to_win` ≥ 3).
+- Czas: sesja 25 żyć ≈ 20–25 min procesu (późne życia > 10 min gry) – kampanie zawsze w tle, ≤ 10 procesów.
+
 ## Drzewo Blizn od M3 (`perk_priority`)
 
 - `BotBase.on_life_settled` (runner, po każdym życiu, także ostatnim) → `buy_perks(perk_priority)`: idzie po liście; wyryty / zablokowany – pomija; `no_scars` – przerywa (oszczędza na następny z listy). Pole `perk_priority` w `sim/boty/<profil>.json`, sweep: `bot.perk_priority` w scenariuszu.

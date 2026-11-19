@@ -1,0 +1,40 @@
+{
+ "character_goals": {},
+ "characters_unlocked": [
+  "condemned"
+ ],
+ "circle_unlocked": 1,
+ "lives_played": 8,
+ "machines_known": [],
+ "perks_owned": [
+  "sand_reserve",
+  "slow_grains",
+  "borrowed_minute",
+  "deep_reserve",
+  "chalk_outline",
+  "cheap_envelopes",
+  "deeper_pockets",
+  "fifth_slot"
+ ],
+ "perks_paid": {
+  "sand_reserve": 0,
+  "slow_grains": 0,
+  "borrowed_minute": 0,
+  "deep_reserve": 0,
+  "chalk_outline": 0,
+  "cheap_envelopes": 0,
+  "deeper_pockets": 0,
+  "fifth_slot": 0
+ },
+ "scars": 0,
+ "schema": 1,
+ "totals": {
+  "kills": 0,
+  "lives": 0,
+  "spared": 0,
+  "survivors": 0,
+  "time_s": 0
+ },
+ "tutorial_flags": {},
+ "_note": "2026-11-16 Analityk: konto syntetyczne – pierwsze 8 perków ścieżki hourglass-first (tools/sim/perk_orders.py, bez Paktów)"
+}

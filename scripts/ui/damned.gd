@@ -7,8 +7,7 @@
 # (ease-in) + squash przy lądowaniu, oddech (skala Y, sinus), droga do Maszyny (FloorView, kołysanie ±°), znikanie
 # fade. Rzadcy (`VictimDef.glow`): klatki `<art>_glow_1/2` (sama poświata `alarm`, ten sam kadr co sprite) POD
 # sprite'em, puls 2 kl./s. Ogranicz ruch → bez spadku, oddechu i kołysania; poświata stoi na klatce 1.
-# Naznaczony – klepsydra przy wycenie (pole `marked`; taśma `marked_hourglass_badge`
-# Animatora, klatka 0 = `icon_marked`).
+# Naznaczony – bez klepsydry przy wycenie (19.11, autor: nad ofiarą tylko Krew i Dusze).
 # Przegląd 13.11 (Z09, D206/D218, makieta ScreenCellar-v4 `.val`): nad ofiarą TYLKO Krew i Dusze – ok. 50 % większe
 # (Silkscreen 24, ikony 24), na ciemnym tle (`void`, obrys `ink` 3 + ramka `panel` 2, cień 3); wszyscy (zwykli,
 # Niewinni, Szczególni) w tej samej ramce – rzadkość mówi poświata wokół ofiary. Plakietki Ciężaru i grzechu pod
@@ -194,17 +193,6 @@ func _build_val() -> void:
 	UiBits.clear(_val)
 	var only := str(victim.get("only", ""))
 	var row := UiBits.hbox(4)
-	if bool(victim.get("marked", false)):
-		var badge := UiAssets.sprite(&"icon_marked", 2)
-		var bf := CellarArt.frame0(&"marked_hourglass_badge")
-		if bf != null and bf.get_height() > 16:  # v3: kadr 138×208 – proporcje taśmy przy wysokości 32 px
-			badge.custom_minimum_size = Vector2(roundf(32.0 * bf.get_width() / bf.get_height()), 32)
-			badge.size = badge.custom_minimum_size
-			UiAssets.linear(badge)
-		var anim := UiAnim.new(badge)
-		badge.add_child(anim)
-		anim.play(&"marked_hourglass_badge", &"hourglass_badge")
-		row.add_child(badge)
 	for cur in ["blood", "souls"]:
 		if only != "" and only != cur:
 			continue  # 15.11 (autor): waluty, której ofiara nie da, nie pokazujemy wcale (bez ⊘)

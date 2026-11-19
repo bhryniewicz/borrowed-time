@@ -1,0 +1,64 @@
+nazwa: style-pakiet-koryto-emulacja
+hipoteza: 'Emulacja „Koryta” Badacza (silnik czasu krwawego ~0,3–0,5 s/s): piasek
+  za zabójstwo 1 → 2 s, limit 15 → 30 s/min – na pakiecie P-099 daje krwawemu 30–45
+  min i wygraną, 50/50 nie wyprzedza'
+kryterium: krwawy life 1800–2700 s, won > 0; 50/50 nie więcej wygranych niż krwawy
+typ: sweep
+nadpisania_stale:
+  bot.upgrades: {}
+  bot.economy_patch:
+    ransom: true
+  years.blood_hour_cooldown_s: 30
+  streak.break_on_spare: true
+  streak.marked_years_per_level: 0.1
+warianty:
+- _etykieta: koryto-odplyw100
+  hourglass.kill_bonus_s: 2
+  hourglass.kill_bonus_cap_s_per_min: 30
+- _etykieta: koryto-odplyw075
+  hourglass.kill_bonus_s: 2
+  hourglass.kill_bonus_cap_s_per_min: 30
+  hourglass.rate: 0.75
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - konto-srednie
+  - konto-pozne
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+- 13000
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki:
+- life_length_s
+- years_gained
+- years_gained_per_min
+- years_gain_by_group
+- scene_reached
+- won
+- win_at_s
+- scars_per_life
+- blood_per_min
+- souls_per_min
+- streak_time_share
+- bloody_hour_n
+- sand_net_rate_180s_active
+- actions_rejected
+- kill_sand_s
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

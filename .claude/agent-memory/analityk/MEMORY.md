@@ -1,1 +1,1 @@
-- [Stan silnika](stan-po-pivocie.md) — regresja 078f9f2 15.11 (progi pod 600 s – Q-288), style+drzewko P-097, Danina P-093/094/Q-302, pułapki
+- [Stan silnika](stan-po-pivocie.md) — 15.11: style P-099/Q-308 (50/50 dominuje), drzewko P-097, Danina P-093/094; regresja 078f9f2; inna sesja Analityka równolegle

@@ -1,0 +1,24 @@
+# Pakiet autora 15.11 (P-099 A): Pokuta/ocalenie zrywa Passę (Q-308 1), Lata z Naznaczonego rosną z Passą (Q-308 2: 1 + 0,1 × stopień
+# → 2 przy Passie 10, 3 przy 20), Krwawa Godzina powtarzalna (cooldown 30 s). Bot bez przepalania piasku na drzewko (P-097), z Okupem.
+# Oś: odpływ piasku 1,0 / 0,75 / 0,6 (najmocniejsza dźwignia długości życia w style-dlugosc-zycia). Porównanie: style-dlugosc-zycia (bez wyłączności).
+nazwa: style-pakiet-p099
+hipoteza: "Wyłączność (Pokuta zrywa Passę) odbiera 50/50 przewagę: 50/50 nie wygrywa częściej niż krwawy; krwawy ≥ 4 Lat/min"
+kryterium: "won / years_gained_per_min / life_length_s per styl vs style-dlugosc-zycia"
+typ: sweep
+nadpisania_stale: {bot.upgrades: {}, bot.economy_patch: {ransom: true}, years.blood_hour_cooldown_s: 30, streak.break_on_spare: true, streak.marked_years_per_level: 0.1}
+warianty:
+  - {_etykieta: odplyw100}
+  - {_etykieta: odplyw075, hourglass.rate: 0.75}
+  - {_etykieta: odplyw060, hourglass.rate: 0.6}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, years_gained, years_gained_per_min, years_gain_by_group, scene_reached, won, win_at_s, scars_per_life,
+          blood_per_min, souls_per_min, streak_time_share, bloody_hour_n, sand_net_rate_180s_active, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}

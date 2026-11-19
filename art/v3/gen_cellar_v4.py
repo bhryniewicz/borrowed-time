@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Piwnica v4 (przegląd 13.11, Z05/Z14/Z22, D222): grafiki pola do dołu ekranu, słupa z łańcuchem i drzwi.
 
-Źródło: tło Piwnicy `cellar4-bg` (od autora 15.11, master 1169×896 w `art/v3/src/cellar4-bg-1169.png`;
-zastąpiło `cellar3-bg`) – skalowane „cover” do szerokości 1548 (×1.324, NEAREST – piksele ostre, decyzja autora 15.11) i przycięte do 1080 od góry
+Źródło: tło Piwnicy (od autora 19.11 „Blood-Stained Gothic Dungeon Arena”, master 1438×1094 w `art/v3/src/cellar5-bg-master.png`;
+zastąpiło Dungeon Arena z 15.11 i `cellar4-bg`) – skalowane „cover” do szerokości 1548 (×1.324, NEAREST – piksele ostre, decyzja autora 15.11) i przycięte do 1080 od góry
 (odpada ~107 px dolnego gzymsu), wynik w `art/v3/src/cellar4-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
 
 Wynik (assets/sprites/v3/cellar/):
@@ -27,7 +27,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar4-bg-1169.png")
+SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar5-bg-master.png")  # 19.11: Blood-Stained Gothic Dungeon Arena (autor)
 SRC_BG = os.path.join(ROOT, "art/v3/src/cellar4-bg.png")
 BG_SIZE = (1548, 1080)
 SRC_DOOR = os.path.join(ROOT, "assets/sprites/v3/backroom/door.png")

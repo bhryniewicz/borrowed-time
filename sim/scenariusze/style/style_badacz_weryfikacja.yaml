@@ -1,0 +1,25 @@
+# Weryfikacja propozycji Badacza (docs/research/tematy/style-krwawy-duszny.md) dającymi się nadpisać danymi.
+# Wszystkie warianty bez przepalania piasku na drzewko (bot.upgrades: {} – P-097 osobno), Okup u każdego bota (economy_patch ransom).
+# K1: Krwawa Godzina powtarzalna (cooldown 180 → 30 s, 1 rok). K1+K2~: + zabity Naznaczony 2 lata. D4: limit Okupu 0,15 → 0,40 bez węzła.
+nazwa: style-badacz-weryfikacja
+hipoteza: "K1(+K2) podnosi Lata/min tylko krwawemu (≥ 5), D4 wydłuża życie tylko dusznemu (≥ 1,5×), 50/50 nie zyskuje na obu więcej niż styl docelowy"
+kryterium: "years_gained_per_min i life_length_s per styl vs baza (te same seedy)"
+typ: sweep
+nadpisania_stale: {bot.upgrades: {}, bot.economy_patch: {ransom: true}}
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: K1, years.blood_hour_cooldown_s: 30}
+  - {_etykieta: K1-K2, years.blood_hour_cooldown_s: 30, victims.marked_kill_years: 2, victims.marked_trial_death_years: 2}
+  - {_etykieta: D4, counter.ransom_cap: 0.40}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, years_gained, years_gained_per_min, scene_reached, won, scars_per_life, blood_per_min, souls_per_min,
+          bloody_hour_n, ransom_stages, sand_net_rate_180s_active, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}

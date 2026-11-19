@@ -1,0 +1,225 @@
+# Autor 16.11: wygrana dopiero po rozwinięciu globalnych perków; 1. i 2. run nie do przejścia; wiele sesji, różne gałęzie.
+# Kolejności perków: tools/sim/perk_orders.py (z data/perks). Drzewko Maszyny w życiu – polityka profilu bota.
+nazwa: kampania-perki
+hipoteza: 'Wygrana dopiero po rozwinięciu Drzewa Blizn: 0 wygranych w życiach 1–2 (każdy styl, każda ścieżka perków); pierwsza wygrana po kilku–kilkunastu życiach; wygrane życie ≥ 30 min (najlepiej 45–60)'
+kryterium: lives_to_win ≥ 3 (wszystkie sesje), wygrana w ≥ 1 sesji na styl do 40. życia, win_life_s ≥ 1800; gra dziś vs pakiet P-099
+typ: kampania
+warianty:
+- _etykieta: dzis,hourglass-first
+  bot.perk_priority: &id001
+  - sand_reserve
+  - slow_grains
+  - borrowed_minute
+  - deep_reserve
+  - chalk_outline
+  - cheap_envelopes
+  - deeper_pockets
+  - fifth_slot
+  - free_reroll
+  - longer_queue
+  - quick_recruit
+  - ripe_sinners
+  - ash_hourglass
+  - richer_damned
+  - open_door
+  - scrap_stash
+  - quartz_seed
+  - careful_hands
+  - clockwork_heart
+  - steady_hand
+  - one_stays
+  - mercy_ledger
+  - prayer_bones
+  - third_hand
+  - torn_corner
+  - remembered_drawing
+  - chapel_key
+  - cheaper_ink
+  - masters_workshop
+  - pact_of_flesh
+  - pact_of_hours
+  - turned_glass
+  - wax_seal
+  - pact_of_the_flock
+- _etykieta: dzis,machines-first
+  bot.perk_priority: &id002
+  - fifth_slot
+  - scrap_stash
+  - quartz_seed
+  - careful_hands
+  - chalk_outline
+  - cheap_envelopes
+  - deeper_pockets
+  - free_reroll
+  - longer_queue
+  - quick_recruit
+  - ripe_sinners
+  - ash_hourglass
+  - richer_damned
+  - open_door
+  - sand_reserve
+  - slow_grains
+  - borrowed_minute
+  - clockwork_heart
+  - deep_reserve
+  - steady_hand
+  - one_stays
+  - mercy_ledger
+  - prayer_bones
+  - third_hand
+  - torn_corner
+  - remembered_drawing
+  - chapel_key
+  - cheaper_ink
+  - masters_workshop
+  - pact_of_flesh
+  - pact_of_hours
+  - turned_glass
+  - wax_seal
+  - pact_of_the_flock
+- _etykieta: dzis,victims-first
+  bot.perk_priority: &id003
+  - longer_queue
+  - ripe_sinners
+  - ash_hourglass
+  - richer_damned
+  - open_door
+  - chalk_outline
+  - cheap_envelopes
+  - deeper_pockets
+  - fifth_slot
+  - free_reroll
+  - quick_recruit
+  - sand_reserve
+  - scrap_stash
+  - quartz_seed
+  - careful_hands
+  - slow_grains
+  - borrowed_minute
+  - clockwork_heart
+  - deep_reserve
+  - steady_hand
+  - one_stays
+  - mercy_ledger
+  - prayer_bones
+  - third_hand
+  - torn_corner
+  - remembered_drawing
+  - chapel_key
+  - cheaper_ink
+  - masters_workshop
+  - pact_of_flesh
+  - pact_of_hours
+  - turned_glass
+  - wax_seal
+  - pact_of_the_flock
+- _etykieta: dzis,cheapest
+  bot.perk_priority: &id004
+  - chalk_outline
+  - cheap_envelopes
+  - deeper_pockets
+  - fifth_slot
+  - free_reroll
+  - longer_queue
+  - quick_recruit
+  - ripe_sinners
+  - ash_hourglass
+  - richer_damned
+  - open_door
+  - sand_reserve
+  - scrap_stash
+  - quartz_seed
+  - careful_hands
+  - slow_grains
+  - borrowed_minute
+  - clockwork_heart
+  - deep_reserve
+  - steady_hand
+  - one_stays
+  - mercy_ledger
+  - prayer_bones
+  - third_hand
+  - torn_corner
+  - remembered_drawing
+  - chapel_key
+  - cheaper_ink
+  - masters_workshop
+  - pact_of_flesh
+  - pact_of_hours
+  - turned_glass
+  - wax_seal
+  - pact_of_the_flock
+- streak.break_on_spare: true
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  _etykieta: p099,hourglass-first
+  bot.perk_priority: *id001
+- streak.break_on_spare: true
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  _etykieta: p099,machines-first
+  bot.perk_priority: *id002
+- streak.break_on_spare: true
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  _etykieta: p099,victims-first
+  bot.perk_priority: *id003
+- streak.break_on_spare: true
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  _etykieta: p099,cheapest
+  bot.perk_priority: *id004
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil: nowe
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+zycia_na_sesje: 25
+max_ticks: 216000
+grupuj_po_zyciu: true
+metryki:
+- life_length_s
+- scars_per_life
+- perks_after
+- years_gained
+- stage_reached
+- scene_reached
+- won
+- win_life_s
+- lives_to_win
+- session_won
+- wins_n
+- lives_to_first_scene
+- lives_without_purchase
+- power_jump
+- upgrade_sand_spent_s
+- actions_rejected
+- lives_ok
+wiersze:
+- life_length_s
+- scars_per_life
+- perks_after
+- years_gained
+- stage_reached
+- scene_reached
+- won
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0
+- nazwa: WYGRANA W ŻYCIU 1–2 (autor 16.11)
+  metryka: lives_to_win
+  zakres:
+  - 3
+  - 1000
+  wymagana: false

@@ -1,0 +1,74 @@
+nazwa: style-krwawy-wygrana-cap
+hipoteza: Do Lat z zabijania (oba) dołożony limit piasku za zabójstwa 25/30 s/min
+  wydłuża życie krwawego do ≥ 15 min i daje Scenę/wygraną; duszny bez zmian
+kryterium: 'krwawy konto późne: scene_reached > 0, won > 0, life 15–25 min; duszny
+  ±10%'
+typ: sweep
+warianty:
+- years.blood_hour_years: 4
+  years.blood_hour_cooldown_s: 60
+  victims.marked_kill_years: 3
+  victims.marked_trial_death_years: 3
+  _etykieta: oba-cap15
+- years.blood_hour_years: 4
+  years.blood_hour_cooldown_s: 60
+  victims.marked_kill_years: 3
+  victims.marked_trial_death_years: 3
+  _etykieta: oba-cap25
+  hourglass.kill_bonus_cap_s_per_min: 25
+- years.blood_hour_years: 4
+  years.blood_hour_cooldown_s: 60
+  victims.marked_kill_years: 3
+  victims.marked_trial_death_years: 3
+  _etykieta: oba-cap30
+  hourglass.kill_bonus_cap_s_per_min: 30
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - konto-srednie
+  - konto-pozne
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+- 13000
+- 14000
+- 15000
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki:
+- life_length_s
+- years_gained
+- years_gained_per_min
+- years_gain_by_group
+- stage_reached
+- scene_reached
+- won
+- scars_per_life
+- blood_per_min
+- souls_per_min
+- bloody_hour_n
+- streak_time_share
+- kills
+- spared
+- tribute_n
+- actions_rejected
+- kill_sand_s
+- won
+- win_at_s
+- scene_at_s
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

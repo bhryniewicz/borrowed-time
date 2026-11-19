@@ -62,6 +62,7 @@ func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 	for l: Node in d.find_children("*", "Label", true, false):
 		texts.append((l as Label).text)
 	assert_eq(texts, ["20"], "tylko Krew – bez ikony Duszy (15.11)")
+	assert_eq(d.find_children("*", "UiAnim", true, false).size(), 0, "bez klepsydry Naznaczonego (19.11)")
 	var tips: Array[String] = []
 	for c: Node in d.find_children("*", "Control", true, false):
 		if (c as Control).tooltip_text != "":

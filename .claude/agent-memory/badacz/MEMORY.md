@@ -2,3 +2,4 @@
 - [Źródła o grach](reference_zrodla_gier.md) – które wiki działają z WebFetch, które blokują; najlepsze strony per gra
 - [Autor: Barti](user_autor.md) – decyduje, zleca przez Reżysera, chce katalogu w fikcji gry; zapisywać raport wcześnie
 - [Badanie Kopert przed M8 (2026-11-04)](project_badanie_kopert_m8.md) – Q-008: liczyć kubełki Koperta × rzadkość, nie sumę kart; 8 propozycji; otwarte pytania
+- [Style runu Krwawy/Duszny (2026-11-15)](project_badanie_style_runu.md) – P-099 częściowo zatwierdzone (run ≥ 30 min, Pokuta zrywa Passę, K1+K2); §9 silnik krwawego: Koryto (rekom.) / Wędzenie / Dług Krwi; A1–A16

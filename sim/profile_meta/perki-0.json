@@ -1,0 +1,22 @@
+{
+ "character_goals": {},
+ "characters_unlocked": [
+  "condemned"
+ ],
+ "circle_unlocked": 1,
+ "lives_played": 0,
+ "machines_known": [],
+ "perks_owned": [],
+ "perks_paid": {},
+ "scars": 0,
+ "schema": 1,
+ "totals": {
+  "kills": 0,
+  "lives": 0,
+  "spared": 0,
+  "survivors": 0,
+  "time_s": 0
+ },
+ "tutorial_flags": {},
+ "_note": "2026-11-16 Analityk: konto syntetyczne 0 perków (macierz perki × drzewko)"
+}

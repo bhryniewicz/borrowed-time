@@ -319,7 +319,7 @@ Status: **zrobione 15.11** (Mechanik; klucze `sim_bot.economy.*` domyślnie wył
 
 ### Q-300 · od: reżyser (ofiary v4, 14.11) → do: grafik · 2026-11-14
 
-Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie §3 i §5 instrukcji `character-selection/borrowed-time-ofiary-v4/INSTRUKCJA_DLA_LLM.md` – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
+Po zdjęciu pauzy systemu designu (D235): wykonać w artefakcie (instrukcja paczki ofiary-v4 usunięta 16.11 – kroki poniżej wystarczą) – podmienić 9 sprite'ów i 12 klatek poświaty w grupie Characters, usunąć 38 plików grupy Animations (`victim_*`, `cellar_chute_legs`) i 15 plików grupy Cast (`victims/*`, `victims2/` poza pomocnikami), zaktualizować bloby w `components/bundle.js`, podglądy `Damned`, `DamnedRoster`, `SurvivorCard`, `SurvivorRow`, `HelperStatus`, `ScreenCellar*.html`, README Characters („Ofiary v4, 14.11”) i `Damned`; wpis w dzienniku: „14.11 – ofiary v4, stare grafiki i animacje ofiar usunięte”. W grze zrobione (gałąź `z-ofiary-v4`).
 
 ### Q-303 · od: mechanik (samouczek modalny, fala 1) → do: analityk · 2026-11-14
 Potrzeba: runner ma nowy argument `--tutorial=skip|modal|legacy`, **domyślnie `skip`** (wszystkie flagi samouczka ustawione przed pierwszym życiem) – dzienniki bez `tutorial_*` i bez dymków `TUT_*`, więc porównanie z wcześniejszymi przebiegami: `--tutorial=legacy` (stare zachowanie). Do zmierzenia (`--tutorial=modal`): liczba okien w życiu 1–3, czas okien (tick `tutorial_closed` − `tutorial_shown`, w życiu stoją w pauzie – nie skracają życia), czy kolejka okien nie rośnie bez końca (`tutorial_queued {modal: true}` bez `tutorial_shown`). `BotBase.tutorial_step()` zamyka okna; `BotBase.decide` ponawia akcję odrzuconą z `tutorial_modal`.
@@ -358,6 +358,14 @@ Blokuje: nie.
 ### Q-319 · od: kustosz (D255–D258) → do: projektant perków / autor · 2026-11-15
 Potrzeba: **przebudowa drzewka Maszyny jako całości** – autor 15.11: „drzewko perków działa nie za dobrze, ale to przy kolejnych iteracjach”. Bez decyzji i bez terminu; punkt wyjścia: nierówne efekty gałęzi (P-097: krwawy/duszny prawie nic, gałęzie pol-na-pol rozpędzają życie), P-098 (Hartowanie), `perki/propozycja_2026-11-15_drzewko_waluty_i_czas.md`. Autor wskaże kierunek; do tego czasu stoi D255.
 Blokuje: nie.
+
+### Q-308 · od: analityk (P-099, rozdział stylów) → do: mechanik · 2026-11-15
+Potrzeba: przełączniki w `balance.json` (domyślnie wyłączone = gra bez zmian), żeby zmierzyć P-099 przed decyzją autora: (1) `streak.break_on_spare: bool` – Pokuta i ocalenie w Próbie zerują Passę; (2) `streak.marked_years_per_level: float` – zabity Naznaczony daje `marked_kill_years + stopień Passy × x` (K2); (3) `tribute.paid_years_blood_streak: {min_level, years}` – Danina Krwią przy Passie ≥ min daje `years` (K4); (4) `survivors.choir_network_pct: float` – tick Chóru × (1 + x × liczba głów) (D1 b); (5) `survivors.first_contrite_survives: bool` (D3); (6) `profile.style_engines: bool` – Waga włącza silnik stylu (P-099 pkt 1 B: Passa/Krwawa Godzina tylko przy Wadze krwawej, (4) tylko przy dusznej). Zdarzenia/summary bez zmian poza polami źródła Lat.
+Po co: dziś każda dźwignia z danych wzmacnia 50/50 (P-099); bez przełączników rozdziału stylów nie da się zweryfikować.
+Kontrakt: `--override` działa na każdym kluczu; testy GUT dla wariantu włączonego.
+Blokuje: nie.
+Aktualizacja 15.11 (decyzja autora przy P-099): **priorytet (1) `streak.break_on_spare` i (2) `streak.marked_years_per_level`** (Krwawa Godzina powtarzalna = dane: `years.blood_hour_cooldown_s`). Pozycje (3), (4), (5) – później; (6) `profile.style_engines` – niepotrzebne (wariant B odrzucony).
+Zrobione 15.11 (mechanik): (1) `streak.break_on_spare` (false) – `StreakSystem.on_spare()` z `ResolveSystem._spare`, `streak_changed {reason: "spare"}`; (2) `streak.marked_years_per_level` (0.0) – `StreakSystem.marked_years(base, level)` w `_kill` i w podglądzie `victim.marked_years.kill`. Obie w `balance.json → streak` (`_note_q308`, ROBOCZE), `--override=streak.break_on_spare=true` działa (JSON bool). Testy `tests/unit/test_streak_style_switches.gd` (wył./wł.). Otwarte: (3)–(5).
 
 ## Zamknięte
 

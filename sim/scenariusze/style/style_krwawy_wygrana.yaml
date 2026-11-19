@@ -1,0 +1,24 @@
+# Autor 15.11: „run krwawy szybki, z mnożnikami – i musi móc wygrać grę”. Wygrana = ~110 Lat w jednym życiu (Próg 100, Scena −10, znów 100).
+# Dziś krwawy 2,6–3,3 Lat/min (Naznaczeni ×1 rok za zabitego vs ×3 za ocalonego; Krwawa Godzina 1 rok / 180 s).
+# Dźwignie Lat z zabijania (jedna naraz + razem): Krwawa Godzina 4 lata co 60 s; zabity Naznaczony 3 lata. Sprawdza też, czy nie pomagają dusznemu.
+nazwa: style-krwawy-wygrana
+hipoteza: "Lata z zabijania ×3–4 dają krwawemu ≥ 6 Lat/min i Scenę w konta późnym, a dusznemu/50-50 ≤ +20% Lat"
+kryterium: "years_gained/min krwawy ≥ 6; scene_reached > 0; duszny ±20%"
+typ: sweep
+warianty:
+  - {_etykieta: baza}
+  - {_etykieta: kg4-60, years.blood_hour_years: 4, years.blood_hour_cooldown_s: 60}
+  - {_etykieta: nazn3, victims.marked_kill_years: 3, victims.marked_trial_death_years: 3}
+  - {_etykieta: oba, years.blood_hour_years: 4, years.blood_hour_cooldown_s: 60, victims.marked_kill_years: 3, victims.marked_trial_death_years: 3}
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [konto-srednie, konto-pozne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, years_gained, years_gained_per_min, years_gain_by_group, stage_reached, scene_reached, won, scars_per_life,
+          blood_per_min, souls_per_min, bloody_hour_n, streak_time_share, kills, spared, tribute_n, actions_rejected]
+kontrole:
+  - {nazwa: ODRZUCONE AKCJE BOTA, metryka: actions_rejected, zakres: [0, 0]}
