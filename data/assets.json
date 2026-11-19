@@ -740,45 +740,37 @@
     },
     {
       "id": "icon_helper",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: popiersie nowego Kata (zakrwawione ostrze; para `_reduced`) – czeka na akceptację autora; stary plik assets/sprites/v3/cellar/icon_helper.png zostaje"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_helper_reduced",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4_reduced.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: krew ograniczona (F4) – ostrze ze stali bez krwi; czeka na akceptację autora"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_envelope_red",
@@ -4780,17 +4772,20 @@
     },
     {
       "id": "icon_confessor",
-      "file": "assets/sprites/ui/icon_confessor.png",
+      "file": "assets/sprites/v3/helpers/helper-confessor-icon.png",
       "size": [
-        16,
-        16
+        96,
+        96
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/src/icon_confessor.json",
-      "note": "GRIDS.confessorIcon: Spowiednik – HIRE A CONFESSOR na Ladzie (×5), para do icon_helper (Kat)"
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon.png",
+      "display_scale": 0.3333,
+      "filter": "linear",
+      "_old_scale": 2,
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_lock_closed",
@@ -6891,69 +6886,51 @@
     },
     {
       "id": "counter_hire_confessor",
-      "file": "assets/sprites/v3/cellar/helper_confessor.png",
+      "file": "assets/sprites/v3/helpers/helper-confessor-small.png",
       "size": [
-        256,
-        384
+        64,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
       "status": "ok",
-      "source": "v3: assets/Cast/victims2/confessorHd.png",
-      "alias_of": "icon_confessor",
-      "note": "pomocnik na półce Lady (HD 256×384 → 77×115)",
-      "display_scale": 0.3,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 5
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
     },
     {
       "id": "counter_hire_executioner",
-      "file": "assets/sprites/v3/helpers/helper_executioner_v4.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-small.png",
       "size": [
-        256,
-        384
+        64,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper",
-      "note": "pomocnik na półce Lady (HD 256×384 → 77×115) · Z21: nowy Kat (worek Ciężkiego, fartuch, zakrwawione ostrze; para `_reduced`) – czeka na akceptację autora; stary plik assets/sprites/v3/cellar/helper_executioner.png zostaje",
-      "display_scale": 0.3,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 5
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
     },
     {
       "id": "counter_hire_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/helper_executioner_v4_reduced.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-small-reduced.png",
       "size": [
-        256,
-        384
+        64,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper_reduced",
-      "note": "Z21: krew ograniczona (F4) – ostrze ze stali bez krwi; czeka na akceptację autora",
-      "display_scale": 0.3,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 5
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
     },
     {
       "id": "counter_floor_slot",
@@ -10889,168 +10866,427 @@
     },
     {
       "id": "helper_executioner",
-      "file": "assets/sprites/v3/helpers/helper_executioner_v4.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner.png",
       "size": [
-        256,
-        384
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "note": "Kat HD – klatka spoczynku; przy Maszynie ×2 (HelperView), w ClassChoice ×3 · Z21: nowy Kat (worek Ciężkiego, fartuch, zakrwawione ostrze; para `_reduced`) – czeka na akceptację autora; stary plik assets/sprites/v3/cellar/helper_executioner.png zostaje",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        48
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "helper_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/helper_executioner_v4_reduced.png",
-      "size": [
-        256,
-        384
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "note": "Z21: krew ograniczona (F4) – ostrze ze stali bez krwi; czeka na akceptację autora",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        48
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "helper_confessor",
-      "file": "assets/sprites/v3/cellar/helper_confessor.png",
-      "size": [
-        256,
-        384
+        144,
+        216
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v3: assets/Cast/victims2/confessorHd.png",
-      "note": "Spowiednik HD – klatka spoczynku",
-      "display_scale": 0.25,
-      "filter": "linear",
-      "_old_size": [
-        32,
-        48
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "_old_scale": 3,
+      "note": "v5: pełna postać w skali ofiar v4 (144×216); ClassChoice ×3 → 144×216 (×1, _old_scale 3)"
+    },
+    {
+      "id": "helper_executioner_reduced",
+      "file": "assets/sprites/v3/helpers/helper-executioner-reduced.png",
+      "size": [
+        144,
+        216
       ],
-      "_old_scale": 2
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "_old_scale": 3,
+      "note": "v5: pełna postać w skali ofiar v4 (144×216); ClassChoice ×3 → 144×216 (×1, _old_scale 3)"
+    },
+    {
+      "id": "helper_confessor",
+      "file": "assets/sprites/v3/helpers/helper-confessor.png",
+      "size": [
+        144,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "_old_scale": 3,
+      "note": "v5: pełna postać w skali ofiar v4 (144×216); ClassChoice ×3 → 144×216 (×1, _old_scale 3)"
+    },
+    {
+      "id": "helper_executioner_small",
+      "file": "assets/sprites/v3/helpers/helper-executioner-small.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_executioner_small_reduced",
+      "file": "assets/sprites/v3/helpers/helper-executioner-small-reduced.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_executioner_back",
+      "file": "assets/sprites/v3/helpers/helper-executioner-back.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_executioner_back_reduced",
+      "file": "assets/sprites/v3/helpers/helper-executioner-back-reduced.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_confessor_small",
+      "file": "assets/sprites/v3/helpers/helper-confessor-small.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_confessor_back",
+      "file": "assets/sprites/v3/helpers/helper-confessor-back.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-back.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
+    },
+    {
+      "id": "helper_executioner_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-hd.png",
+      "size": [
+        403,
+        738
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_hd_reduced",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-hd-reduced.png",
+      "size": [
+        403,
+        738
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-hd-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_back_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-back-hd.png",
+      "size": [
+        167,
+        273
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_back_hd_reduced",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-back-hd-reduced.png",
+      "size": [
+        167,
+        273
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_small_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-small-hd.png",
+      "size": [
+        167,
+        263
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_small_hd_reduced",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-small-hd-reduced.png",
+      "size": [
+        167,
+        263
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_icon_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd.png",
+      "size": [
+        300,
+        300
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_executioner_icon_hd_reduced",
+      "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd-reduced.png",
+      "size": [
+        300,
+        300
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-hd-reduced.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_confessor_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-confessor-hd.png",
+      "size": [
+        366,
+        738
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_confessor_back_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-confessor-back-hd.png",
+      "size": [
+        152,
+        274
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-back-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_confessor_small_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-confessor-small-hd.png",
+      "size": [
+        124,
+        279
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+    },
+    {
+      "id": "helper_confessor_icon_hd",
+      "file": "assets/sprites/v3/helpers/hd/helper-confessor-icon-hd.png",
+      "size": [
+        280,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon-hd.png",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
     },
     {
       "id": "icon_executioner",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: popiersie nowego Kata (zakrwawione ostrze; para `_reduced`) – czeka na akceptację autora; stary plik assets/sprites/v3/cellar/icon_helper.png zostaje"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4_reduced.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper_reduced",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: krew ograniczona (F4) – ostrze ze stali bez krwi; czeka na akceptację autora"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_executioner_32",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: popiersie nowego Kata (zakrwawione ostrze; para `_reduced`) – czeka na akceptację autora; stary plik assets/sprites/v3/cellar/icon_helper.png zostaje"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_executioner_32_reduced",
-      "file": "assets/sprites/v3/helpers/icon_helper_v4_reduced.png",
+      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
       "size": [
-        128,
-        128
+        96,
+        96
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "art/v3/gen_kat_v3.py (Z21, przegląd 13.11)",
-      "alias_of": "icon_helper_reduced",
-      "display_scale": 0.25,
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
+      "display_scale": 0.3333,
       "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
       "_old_scale": 2,
-      "note": "Z21: krew ograniczona (F4) – ostrze ze stali bez krwi; czeka na akceptację autora"
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_confessor_32",
-      "file": "assets/sprites/ui/icon_confessor.png",
+      "file": "assets/sprites/v3/helpers/helper-confessor-icon.png",
       "size": [
-        16,
-        16
+        96,
+        96
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Postacie",
-      "status": "placeholder",
-      "source": "docs/grafika/assets/Characters/confessor-icon.svg",
-      "alias_of": "icon_confessor"
+      "status": "ok",
+      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon.png",
+      "display_scale": 0.3333,
+      "filter": "linear",
+      "_old_scale": 2,
+      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "survivor_band",
@@ -11271,283 +11507,6 @@
       "status": "placeholder",
       "source": "art/theme/gen_theme.py",
       "note": "PanelTagGrace – nagłówek SOULS ONLY Chóru/Alembiku"
-    },
-    {
-      "id": "helper_executioner_execute_reduced",
-      "file": "assets/anim/helper_executioner/helper_executioner_execute_reduced.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        3,
-        2,
-        6
-      ],
-      "hit_frame": 5,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "execute_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310); bez krwi"
-    },
-    {
-      "id": "helper_executioner_execute",
-      "file": "assets/anim/helper_executioner/helper_executioner_execute.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        3,
-        2,
-        3,
-        2,
-        6
-      ],
-      "hit_frame": 5,
-      "gore": "full",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "execute"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310)"
-    },
-    {
-      "id": "helper_executioner_idle",
-      "file": "assets/anim/helper_executioner/helper_executioner_idle.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        3,
-        2,
-        3,
-        2,
-        1,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310)"
-    },
-    {
-      "id": "helper_executioner_idle_reduced",
-      "file": "assets/anim/helper_executioner/helper_executioner_idle_reduced.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        3,
-        2,
-        3,
-        2,
-        1,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "idle_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310); bez krwi"
-    },
-    {
-      "id": "helper_executioner_walk",
-      "file": "assets/anim/helper_executioner/helper_executioner_walk.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310)"
-    },
-    {
-      "id": "helper_executioner_walk_reduced",
-      "file": "assets/anim/helper_executioner/helper_executioner_walk_reduced.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        328
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/helper_executioner/helper_executioner.tres",
-      "animations": [
-        "walk_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_kat_v3.py (Z21) – nowy Kat: +20% wysokości, kaptur i fartuch jak worek Ciężkiego, zakrwawione ostrze; kadr 288×328, stopy (112,310); bez krwi"
-    },
-    {
-      "id": "helper_confessor_idle",
-      "file": "assets/anim/helper_confessor/helper_confessor_idle.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 6,
-      "loop": true,
-      "durations": [
-        3,
-        2,
-        3,
-        2,
-        2,
-        2
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/confessor_hd/confessor_hd_idle.png",
-      "_old_size": [
-        26,
-        64
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "helper_confessor_spare",
-      "file": "assets/anim/helper_confessor/helper_confessor_spare.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        3,
-        3,
-        4,
-        3,
-        3
-      ],
-      "hit_frame": 3,
-      "gore": "none",
-      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
-      "animations": [
-        "spare"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/confessor_hd/confessor_hd_spare.png",
-      "_old_size": [
-        26,
-        64
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "helper_confessor_walk",
-      "file": "assets/anim/helper_confessor/helper_confessor_walk.png",
-      "category": "Animacje",
-      "size": [
-        170,
-        256
-      ],
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/helper_confessor/helper_confessor.tres",
-      "animations": [
-        "walk"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/helper_confessor/helper_confessor_walk.png",
-      "_old_size": [
-        26,
-        64
-      ],
-      "filter": "linear"
     },
     {
       "id": "alembic_ready_reduced",
@@ -22595,9 +22554,9 @@
       "filter": "linear",
       "frames": 1,
       "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: assets/UI/category-card-helpers.png (wnętrze ilustracji, art/v3/gen_j4p.py)",
-      "note": "Ilustracja karty kategorii J4 (2× → 138 px szer. na ekranie); chrome, nazwa, linia stanu i znacznik rysuje CategoryCard. placeholder = wycinek z makiety, do akceptacji autora"
+      "status": "ok",
+      "source": "art/v5/gen_j4_helpers_v5.py (pomocnicy v5 HD)",
+      "note": "Ilustracja karty kategorii J4 (½ → 138×117 na ekranie, filtr liniowy): popiersia Kata i Spowiednika v5; chrome rysuje CategoryCard"
     },
     {
       "id": "j4_cat_helpers_reduced",
@@ -22611,9 +22570,9 @@
       "filter": "linear",
       "frames": 1,
       "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: j4_cat_helpers → deblood (reguła G8)",
-      "note": "Krew ograniczona (F4): czerwień krwi → brudny brąz (reguła G8), wygenerowane – do akceptacji autora"
+      "status": "ok",
+      "source": "art/v5/gen_j4_helpers_v5.py (pomocnicy v5 HD, Kat -reduced)",
+      "note": "Ilustracja karty kategorii J4 (½ → 138×117 na ekranie, filtr liniowy): popiersia Kata i Spowiednika v5 – krew ograniczona (F4); chrome rysuje CategoryCard"
     },
     {
       "id": "j4_cat_demon",

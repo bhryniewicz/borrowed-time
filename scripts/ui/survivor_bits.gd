@@ -173,9 +173,9 @@ static func class_icon(cls: StringName, scale := 2) -> TextureRect:
 	return UiAssets.sprite(ICON.get(cls, &"icon_executioner_32"), scale)
 
 
-## Sprite pomocnika 32×48 ×`scale`.
+## Sprite pomocnika (v5 144×216; `scale` względem `_old_scale` 3 z manifestu).
 static func class_sprite(cls: StringName, scale := 2) -> TextureRect:
-	return UiAssets.sprite(SPRITE.get(cls, &"helper_executioner"), scale)  # v3 (G5): 32×48 × scale na ekranie
+	return UiAssets.sprite(SPRITE.get(cls, &"helper_executioner"), scale)  # v5: 144×216, ×3 (ClassChoice) = ×1 pliku
 
 
 static func mmss(s: float) -> String:

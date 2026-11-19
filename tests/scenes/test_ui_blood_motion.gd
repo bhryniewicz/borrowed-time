@@ -68,8 +68,8 @@ func test_anim_loop_frozen_on_reduce_motion() -> void:
 	assert_eq(int(a.get(&"_frame")), 0, "reduce_motion: pętla stoi na klatce 0")
 
 
-## M6 (Q-123): HelperView – kadr taśmy ×2 ze stopami w miejscu sprite'a, czas do uderzenia z SpriteFrames,
-## krew ograniczona → `_reduced`, „Ogranicz ruch” → bez akcji i bez drogi.
+## Pomocnicy v5 (19.11): HelperView – pojedyncze klatki ×1 (Nearest) ze stopami w środku dolnej krawędzi, tył przy
+## ruchu w górę ekranu, krew ograniczona → Kat `_reduced`, efekty akcji w kodzie; „Ogranicz ruch” → bez akcji i drogi.
 func _helper(cls: String) -> HelperView:
 	var hv := (load("res://scenes/ui/components/helper_view.tscn") as PackedScene).instantiate() as HelperView
 	hv.helper = {"id": 1, "class": cls, "machine": -1, "state": "idle", "families": []}
@@ -81,39 +81,48 @@ func _sprite_of(hv: HelperView) -> TextureRect:
 	return hv.get(&"_sprite") as TextureRect
 
 
-func test_helper_frame_feet_stay() -> void:
-	# v3 (G5): kadr taśmy skalowany do wysokości postaci FIG_H (proporcje kadru bez zgniatania), stopy postaci
-	# (dół obrysu alfa klatki 0) w środku dolnej krawędzi kontrolki
+func test_helper_sprite_x1_feet() -> void:
 	for cls: String in ["executioner", "confessor"]:
 		var hv := _helper(cls)
 		var r := _sprite_of(hv)
-		var f0 := CellarArt.frame0(StringName("helper_%s_idle" % cls))
-		if f0 == null:
-			pending("brak taśmy helper_%s_idle" % cls)
-			continue
-		var fs := Vector2(f0.get_size())
-		assert_almost_eq(r.size.x / r.size.y, fs.x / fs.y, 0.02, "%s: proporcje kadru zachowane" % cls)
-		var box := CellarArt.bbox(f0, "helper_%s_idle" % cls)
-		var k := r.size.y / fs.y
-		var want := float(HelperView.FIG_H_BY_CLASS.get(StringName(cls), HelperView.FIG_H))
-		assert_almost_eq(box.size.y * k, want, 1.5, "%s: wysokość postaci (Kat 104, Spowiednik 92)" % cls)
-		assert_almost_eq(r.position.y + box.end.y * k, HelperView.SIZE.y, 1.5, "%s: stopy na dole kontrolki" % cls)
+		assert_eq(hv.sprite_id(), StringName("helper_%s_small" % cls), "%s: przód w spoczynku" % cls)
+		assert_eq(r.size, HelperView.SIZE, "%s: ×1 (64×96)" % cls)
+		assert_eq(r.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST, "%s: Nearest" % cls)
+		assert_eq(r.position + HelperView.FEET, Vector2(HelperView.SIZE.x * 0.5, HelperView.SIZE.y),
+			"%s: stopy w środku dolnej krawędzi" % cls)
+		assert_gt(hv.fig_h(), 60.0, "%s: wysokość postaci z obrysu" % cls)
 
 
-func test_helper_hit_time_from_frames() -> void:
-	assert_almost_eq(_helper("executioner").hit_time(&"execute"), 1.0, 0.01, "execute: 12 tików do uderzenia")
-	assert_almost_eq(_helper("confessor").hit_time(&"spare"), 0.75, 0.01, "spare: 9 tików do uderzenia")
+func test_helper_walk_back_pose() -> void:
+	var hv := _helper("confessor")
+	hv.walk(Vector2(-40, -120), 2.0)
+	assert_eq(hv.sprite_id(), &"helper_confessor_back", "w górę ekranu: tył")
+	assert_true(_sprite_of(hv).flip_h, "w lewo: flip_h")
+	hv._process(1.5)  # powrót – w dół i w prawo
+	assert_eq(hv.sprite_id(), &"helper_confessor_small", "powrót w dół: przód")
+	assert_false(_sprite_of(hv).flip_h, "powrót w prawo: bez lustra")
+
+
+func test_helper_hit_time_from_effects() -> void:
+	var hv := _helper("executioner")
+	assert_almost_eq(hv.hit_time(&"execute"), hv.action_time(&"execute") * 0.5, 0.001, "uderzenie w połowie efektu")
+	assert_gt(_helper("confessor").action_time(&"spare"), 0.0, "spare ma czas efektu")
 
 
 func test_helper_action_reduced_and_motion() -> void:
 	Settings.set_value(&"blood_mode", &"reduced")
 	var hv := _helper("executioner")
+	assert_eq(hv.sprite_id(), &"helper_executioner_small_reduced", "krew ograniczona → Kat _reduced")
 	hv.play_action(&"execute")
-	var anim := hv.get(&"_anim") as UiAnim
-	assert_eq(anim.get(&"_id"), &"helper_executioner_execute_reduced", "krew ograniczona → execute_reduced")
+	assert_true(hv.is_acting(), "execute: efekt w kodzie")
+	var mat := _sprite_of(hv).material as ShaderMaterial
+	assert_eq(mat.get_shader_parameter(&"flash_color"), Pal.BONE_SHADE, "krew ograniczona: błysk bone-shade")
+	assert_eq(_helper("confessor").sprite_id(), &"helper_confessor_small", "Spowiednik bez _reduced")
 	Settings.set_value(&"reduce_motion", true)
 	var hv2 := _helper("confessor")
 	hv2.play_action(&"spare")
-	assert_false((hv2.get(&"_anim") as UiAnim).is_playing(&"spare"), "ogranicz ruch: bez akcji")
+	assert_false(hv2.is_acting(), "ogranicz ruch: bez akcji")
 	hv2.walk(Vector2(-200, -100), 2.0)
 	assert_true((hv2.get(&"_walk") as Dictionary).is_empty(), "ogranicz ruch: bez drogi")
+	hv2._process(0.8)
+	assert_eq(_sprite_of(hv2).scale, Vector2.ONE, "ogranicz ruch: bez oddechu")

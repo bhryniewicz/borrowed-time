@@ -148,7 +148,7 @@ Typewriter dymka +1 znak / 30 ms (pierwszy klik dopisuje, drugi zamyka); wsunię
 ## v3 (09.11.2026, pakiet G5 – wygląd tuszem w obecnym układzie v4)
 
 - **Tło:** `cellar_floor` = `bg-cellar` v3 (1416×960 → 1425×966 w (60,60) pola), `cellar_wall` = pas 0–178 tego tła nad posadzką i idącymi ofiarami. Pierścienie 1–4 namalowane w tle (x 330/470/610/750 pola – pokrywają się z `RING_X`), 5–8: wycinek pierścienia / uchwytu. Zsyp = łuk z kratą z tła (`cellar_chute`, x 96, y 60, 175×180; klikalny), nogi w pełnym Zsypie – taśma v3 68×90 → 95×126 w łuku. Warianty `_reduced` tła wygenerowane (czerwień → szarość) – do akceptacji.
-- **Postacie:** ofiary i pomocnicy stopami w punkcie węzła; wysokość postaci z obrysu alfa (CellarArt.place_figure): ofiary v3 ×0,5 (ok. 80 px), pomocnicy 92 px (sprite 256×384 i taśmy 170×256 w tej samej wysokości).
+- **Postacie:** ofiary i pomocnicy stopami w punkcie węzła; wysokość postaci z obrysu alfa (CellarArt.place_figure): ofiary v3 ×0,5 (ok. 80 px), pomocnicy – **v5 (19.11):** pixel art ×1 Nearest 64×96 (`helper_<k>_small` / `_back` przy ruchu w górę), stopy w punkcie węzła, ruch efektami w kodzie (oddech, bujanie, pchnięcie/błysk – 05_animacje §3.1); Kat 76 px, Spowiednik 80 px.
 - **Maszyny:** płyta 96×96 (klatki v3 192 ×0,5, filtr liniowy), obrys celu `machine_<k>_outline` (wygenerowany z klatki 0, bone 2 px), puls 238 → 119×119 wyśrodkowany.
 - **Plamy / rozbryzg / podest:** `stain_1..3` v3 ×0,5, `gore_splash` kadr 119×99 ×1, `plinth_2/4` v3 ×1.
 - **HUD:** klepsydra 70×105 (v3 + taśma 138×208 liniowo), ikony panelu i zakładek `v3_<id>` (rozmiar jak dawny pixel art × skala), awatar demona `v3_demon_portrait` 72×72, świece ramy 24×36 (proporcje taśmy `bulbs_*` v3).

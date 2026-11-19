@@ -76,6 +76,8 @@ for cid, key in (("quartz", "crystalQuartz"), ("onyx", "crystalOnyx"), ("opal", 
     grid(f"icon_crystal_{cid}", SYS[key], "ui", 2, "Zasoby",
          f"GRIDS.{key} (13×17): ×2 w HUD/CRYSTALS i na bryle Maszyny, ×3 w CrystalTile, ×5 na półce Lady")
 grid("icon_years", SYS["years"], "ui", 3, "Zasoby", "GRIDS.years (8×12): Lata – ceny Lady PAID IN YEARS, opcja +1 YEAR")
+# ZASTĄPIONE (19.11.2026): icon_confessor = pomocnicy v5 (helper-confessor-icon.png) – nie nadpisywać przy ponownym
+# uruchomieniu (usuń/zakomentuj ten wiersz albo przywróć wpis v5 w data/assets.json).
 grid("icon_confessor", SYS["confessorIcon"], "ui", 2, "Postacie",
      "GRIDS.confessorIcon: Spowiednik – HIRE A CONFESSOR na Ladzie (×5), para do icon_helper (Kat)")
 

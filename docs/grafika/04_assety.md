@@ -39,13 +39,19 @@ Ilustracja v3 (filtr liniowy, `display_scale` w `data/assets.json`; generator `a
 
 Taśmy (`demon_counter_*`, `demon_avatar_*`, `demon_death_beam`) – Animator, `05_animacje.md` §11.4.
 
-### Pomocnicy
-| Plik | Wymiary | Skala | Do czego |
+### Pomocnicy v5 (19.11.2026) — zastępują wszystkie wcześniejsze grafiki i taśmy pomocników
+
+Paczka autora `borrowed-time-pomocnicy-v5` (`INSTRUKCJA_DLA_LLM.md`). Pixel art w palecie projektu, alfa 0/255, stopy 2 px nad dołem płótna, wyśrodkowane; import Nearest, bez mipmap, lossless, fix alpha border. Grafik nie modyfikujemy (wyjątek: złożona karta HELPERS). Kat ma pary `-reduced` (bez krwi, oczy zostają `alarm`); Spowiednik bez `_reduced`.
+
+| Plik (`assets/sprites/v3/helpers/`) | Wymiary | id w manifeście | Gdzie · skala · filtr |
 | --- | --- | --- | --- |
-| `assets/Characters/executioner-hd.svg` | 32×48 | ×2 przy Maszynie, ×5 w `ClassChoice` | Kat: kaptur `void-2`/`panel`, oczy `alarm`, nagi tors, fartuch, topór. Klatka spoczynku; animacje w `Animations/executioner_hd/` **Z21 (14.11):** w grze nowy Kat v3 – sylwetka ofiar +20%, kaptur z płótna worka Ciężkiego, fartuch skórzany, jedyny akcent krew na ostrzu, pary `_reduced` ze stalowym ostrzem (`art/v3/gen_kat_v3.py` → `helper_executioner_v4.png`, `icon_helper_v4.png`, pozy dla Animatora `art/v3/src/kat/`; status `placeholder` do akceptacji) |
-| `assets/Characters/confessor-hd.svg` | 32×48 | jw. | Spowiednik: spiczasty kaptur, blada twarz, księga czarno-czerwona, ognik `grace` |
-| `assets/Characters/executioner-icon.svg` | 16×16 | ×2–×3 | ikona do list HELPERS / OUTCOMES (para) |
-| `assets/Characters/confessor-icon.svg` | 16×16 | jw. | jw. |
+| `helper-{executioner,confessor}-small(-reduced).png` | 64×96 | `helper_<k>_small(_reduced)`, `counter_hire_<k>(_reduced)` | Piwnica (stoi, pracuje, idzie w bok/w dół) ×1 Nearest; półka Lady ×1 Nearest |
+| `helper-{executioner,confessor}-back(-reduced).png` | 64×96 | `helper_<k>_back(_reduced)` | Piwnica – ruch w górę ekranu, ×1 Nearest |
+| `helper-{executioner,confessor}(-reduced).png` | 144×216 | `helper_executioner(_reduced)`, `helper_confessor` | ClassChoice ×1 Nearest (skala ofiar v4) |
+| `helper-{executioner,confessor}-icon(-reduced).png` | 96×96 | `icon_helper(_reduced)`, `icon_executioner(_32)(_reduced)`, `icon_confessor(_32)` | ikony 32 px (⅓) i ramki 24–88 px – **filtr liniowy** (brak pliku w rozmiarze ekranu) |
+| `hd/helper-*-hd(-reduced).png` (8 póz + reduced) | 124…403 × 263…738 | `helper_<k>_hd`, `_back_hd`, `_small_hd`, `_icon_hd` (+ `_reduced`) | źródło karty HELPERS (`art/v5/gen_j4_helpers_v5.py` → `j4_cat_helpers(_reduced)` 276×234, ½ liniowo); rezerwa na duże ujęcia |
+
+Ruch – efekty w kodzie `HelperView` (05_animacje §3.1); taśmy `assets/anim/helper_*`, SVG `Characters/{executioner,confessor}-{hd,icon}.svg`, `Animations/{executioner_hd,confessor_hd}/`, Kat v3 Z21 (`helper_executioner_v4`, `icon_helper_v4`) i ikona pikselowa `icon_confessor` 16×16 **usunięte** (19.11).
 
 ### Ofiary v4 (14.11.2026) — zastępują v3 i wszystkie taśmy ofiar
 
@@ -227,16 +233,7 @@ Rury i siatka – rysowane w scenie (`PipeLayer._draw`, tokeny), piasek – `sha
 | `node_next.png` | 48×24 (2) | 2 | 128×128 |
 | `hub.png` | 480×40 (12) | 4 | 144×144 |
 
-### `executioner_hd/` (6) i `confessor_hd/` (4)
-![Kat idle](assets/Animations/executioner_hd/executioner_hd_idle.gif) ![Spowiednik spare](assets/Animations/confessor_hd/confessor_hd_spare.gif)
-
-| Taśma | Kadr | Klatki | fps | GIF |
-| --- | --- | --- | --- | --- |
-| `executioner_hd_idle.png` 318×74 | 53×74 | 6, pętla | 6 | 122×164 (×2 + tło) |
-| `executioner_hd_execute.png` 530×74 | 53×74 | 10 | 12 | 122×164 |
-| `executioner_hd_execute_reduced.png` 530×74 | 53×74 | 10 | 12 | bez krwi |
-| `confessor_hd_idle.png` 156×64 | 26×64 | 6, pętla | 6 | 68×144 |
-| `confessor_hd_spare.png` 260×64 | 26×64 | 10 | 12 | 68×144 |
+### `executioner_hd/` i `confessor_hd/` — usunięte 19.11.2026 (pomocnicy v5, sekcja „Pomocnicy v5”)
 
 ### `machines_hd_b/` (36) — 12 Maszyn seria B
 ![Klatka z Piaskiem](assets/Animations/machines_hd_b/sandCageHd.gif) ![Żelazna Panna](assets/Animations/machines_hd_b/ironMaidenHd.gif) ![Kwasowa Kadź](assets/Animations/machines_hd_b/acidVatHd.gif) ![Kołowrót](assets/Animations/machines_hd_b/rackHd.gif) ![Szklana Ścieżka](assets/Animations/machines_hd_b/glassPathHd.gif) ![Krzesło Igieł](assets/Animations/machines_hd_b/needleChairHd.gif) ![Klatka Wstydu](assets/Animations/machines_hd_b/gibbetHd.gif) ![Komora Oddechu](assets/Animations/machines_hd_b/breathChamberHd.gif) ![Skrzynia Kluczy](assets/Animations/machines_hd_b/keyBoxHd.gif) ![Obroża](assets/Animations/machines_hd_b/clockCollarHd.gif) ![Słój Krwi](assets/Animations/machines_hd_b/bloodJarHd.gif) ![Cewka](assets/Animations/machines_hd_b/teslaCoilHd.gif)

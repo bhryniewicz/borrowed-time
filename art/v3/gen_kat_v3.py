@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Z21 (przegląd 13.11, brief 2026-11-14): nowy Kat (pomocnik `executioner`) w stylu v3 – ilustracja tuszem.
+"""ZASTĄPIONE (19.11.2026): pomocnicy v5 z paczki autora `borrowed-time-pomocnicy-v5` – wynik tego skryptu
+(helper_executioner_v4*, icon_helper_v4*, taśmy helper_executioner) usunięty z gry; nie uruchamiać bez decyzji autora.
+
+Z21 (przegląd 13.11, brief 2026-11-14): nowy Kat (pomocnik `executioner`) w stylu v3 – ilustracja tuszem.
 
 Decyzja autora (plan zmian §4 „Kat”): ta sama sylwetka co ofiary v3 (krępa, blokowe kończyny, stopy jak u
 Ciężkiego), wyższy o ok. 20%, skórzany fartuch, kaptur z tej samej tkaniny co worek Ciężkiego (różowe płótno,

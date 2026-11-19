@@ -32,7 +32,7 @@ Dokumentacja wyglądu gry dla agentów **grafik** i **animator** (i każdego LLM
 | `assets/Counter/` | Lada Demona: lada, ręce, strzałka, 8 towarów | 11 |
 | `assets/Backroom/` | Zaplecze v3: posadzka, obiekty mapy ze stanami, tła pomieszczeń, ławy, kotły, piec, belka, haki, Trofea | 58 |
 | `assets/Machine/` | rendery drzewka Maszyny HD v2 | 3 |
-| `assets/Animations/` | `machine/` 16, `executioner_hd/` 6, `confessor_hd/` 4, `machines_hd_b/` 36, `cards_hd/` 14 (GIF podgląd + taśmy PNG) | 76 |
+| `assets/Animations/` | `machine/` 16, `machines_hd_b/` 36 (`executioner_hd/`, `confessor_hd/` usunięte 19.11 – pomocnicy v5), `cards_hd/` 14 (GIF podgląd + taśmy PNG) | 76 |
 | `assets/Ekrany_zrzuty/` | zrzuty ekranów z sekcji systemu (19 webp HD, 12 png 640×360) | 31 |
 | `assets/_archiwum_stare_wersje/` | 93 osierocone bloby (Maszyny HD serii A, stare GIF-y, stare SVG) pod oryginalnym id – nie używać w grze | 93 |
 | `makiety_html/` | 15 źródeł makiet HD (`Screen*.html`) – referencja, nie kod gry; działają tylko w runtime systemu designu (potrzebują `bundle.js`) | 15 |

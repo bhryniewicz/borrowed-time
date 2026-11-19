@@ -760,7 +760,16 @@
     "demon_type_cps": 35,
     "demon_hold_s": 4,
     "_note_z04": "Z04 (D209, Q-270): perk_hold_s 0.6 – przytrzymanie kupuje perk w Drzewie Blizn (krótki klik nic nie kupuje); czyta scripts/ui/scar_tree_screen.gd, logika nie · ROBOCZE",
-    "perk_hold_s": 0.6
+    "perk_hold_s": 0.6,
+    "_note_helpers_v5": "Pomocnicy v5 (19.11, paczka borrowed-time-pomocnicy-v5 §3): pojedyncze klatki ruszane w kodzie HelperView. helper_bob_px 1 (bujanie w chodzie co walk_step_s), helper_breath_y 0.02 / helper_breath_s 1.6 (oddech scale.y, pivot przy stopach), helper_spare_flash 0.4 / helper_spare_s 0.4 (błysk grace Spowiednika), helper_execute_px 4 / helper_execute_s 0.2 / helper_execute_flash 0.35 (pchnięcie w stronę Maszyny + błysk alarm, krew ograniczona bone-shade); uderzenie = połowa czasu efektu · ROBOCZE",
+    "helper_bob_px": 1,
+    "helper_breath_y": 0.02,
+    "helper_breath_s": 1.6,
+    "helper_spare_flash": 0.4,
+    "helper_spare_s": 0.4,
+    "helper_execute_px": 4,
+    "helper_execute_s": 0.2,
+    "helper_execute_flash": 0.35
   },
   "debug": {
     "_note": "Akcje debug_* (F1/F2, F7 +50 Blizn; M9: F10 +25 lat – debug_add_years, Shift+F10 Krąg – debug_set_circle). Nie balans – tylko narzędzie.",

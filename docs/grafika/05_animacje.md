@@ -16,41 +16,22 @@
 8. Podglądy GIF (system designu, `anim_v3.py preview`) – tylko do oglądania, nie trafiają do gry.
 9. Czas w `SpriteFrames` liczymy w **tikach** (tik = 1/fps animacji); `duration` klatki = liczba tików.
 
-## 2. Kat (`executioner_hd/`), kadr 53×74, w grze ×2
+## 2–3. Pomocnicy – Kat i Spowiednik (v5, 19.11.2026)
 
-![idle](assets/Animations/executioner_hd/executioner_hd_idle.gif) ![execute](assets/Animations/executioner_hd/executioner_hd_execute.gif) ![reduced](assets/Animations/executioner_hd/executioner_hd_execute_reduced.gif)
+Taśmy pomocników (dawne `executioner_hd/`, `confessor_hd/`, potem `assets/anim/helper_executioner/`, `helper_confessor/` i `art/anim_v3/helper_*.json`) **usunięte** – paczka autora `borrowed-time-pomocnicy-v5` to pojedyncze klatki (04_assety „Pomocnicy v5”). Do czasu nowych arkuszy ruch robi kod.
 
-| Animacja | Taśma | Klatki | fps | Pętla | `hit_frame` | Opis |
-| --- | --- | --- | --- | --- | --- | --- |
-| `idle` | `executioner_hd_idle.png` 318×74 | 6 | 6 | tak | – | tors opada 1 px, kaptur i pelerynka klatkę później; topór stoi, dłoń zsuwa się po trzonku; oczy `alarm` przygasają raz |
-| `execute` | `executioner_hd_execute.png` 530×74 | 10 | 12 | nie | **5** | 1–2 przysiad i chwyt oburącz, 3–4 wzniesienie nad prawy bark, 5 cięcie ze smugą `bone-shade`, 6 uderzenie w podłogę po prawej z rozpryskiem, 7–8 przytrzymanie z opadającymi kroplami, 9–10 powrót |
-| `execute_reduced` | `executioner_hd_execute_reduced.png` 530×74 | 10 | 12 | nie | 5 | ten sam ruch bez rozprysku i plamy |
+### 3.1 W grze – pomocnicy przy Maszynie (`HelperView`, `scripts/ui/helper_view.gd`)
 
-Czasy w GIF podglądu: idle 160/330/500 ms (podgląd zwalnia niektóre klatki), execute 80–1150 ms (przytrzymanie końcowe) – w grze trzymamy stałe fps z tabeli i `duration` 2–4 tiki na klatkach 7–8. Zapas kadru: nad głową i po prawej na zamach.
+Sprite ×1 Nearest 64×96: `helper_<klasa>_small` (przód) / `helper_<klasa>_back` (tył), stopy pliku (32, 94) w środku dolnej krawędzi kontrolki. Czasy w `data/balance.json` `ui.helper_*` (ROBOCZE).
 
-## 3. Spowiednik (`confessor_hd/`), kadr 26×64, w grze ×2
+| Stan | Efekt | Liczby | Kiedy |
+| --- | --- | --- | --- |
+| `idle` | oddech `scale.y` 1 → 1,02 → 1 (kosinus), pivot przy stopach | `helper_breath_y` 0,02 · `helper_breath_s` 1,6 s | stoi przy Maszynie |
+| `walk` | skoki co `ui.walk_step_s` + bujanie 1 px; w górę ekranu `_back`, w dół/bok `_small`; `flip_h` przy ruchu w lewo | `helper_bob_px` 1 · `walk_step_s` 0,25 s | `helper_fetching.fetch_s`: do pierścienia i z powrotem |
+| `execute` (Kat) | pchnięcie 4 px w stronę Maszyny (w prawo) i z powrotem + błysk `alarm` 0 → 35% → 0 (krew ograniczona: `bone-shade`; shader `shaders/sprite_flash.gdshader`) | `helper_execute_px` 4 · `helper_execute_s` 0,2 s · `helper_execute_flash` 0,35 | Wyrok: start po `machine_cycle_started` z opóźnieniem `max(0, work_s − 0,1 s)` (uderzenie = połowa efektu); Próba: przy `died` od szczytu |
+| `spare` (Spowiednik) | błysk `grace` 0 → 40% → 0 | `helper_spare_flash` 0,4 · `helper_spare_s` 0,4 s | Pokuta: jw. z `max(0, work_s − 0,2 s)`; Próba: przy `spared` od szczytu |
 
-![idle](assets/Animations/confessor_hd/confessor_hd_idle.gif) ![spare](assets/Animations/confessor_hd/confessor_hd_spare.gif)
-
-| Animacja | Taśma | Klatki | fps | Pętla | `hit_frame` | Opis |
-| --- | --- | --- | --- | --- | --- | --- |
-| `idle` | `confessor_hd_idle.png` 156×64 | 6 | 6 | tak | – | oddech 1 px (dół szaty stoi), ognik `grace` zmienia kształt co klatkę, róg kartki unosi się z opóźnieniem |
-| `spare` | `confessor_hd_spare.png` 260×64 | 10 | 12 | nie | **4** (od 0; w grze `metadata/hit_frame`) | 1–2 pochylenie, przygaszony ognik; 3–4 uniesienie księgi, strony się rozświetlają; 5 promień łaski `grace`/`grace-dark` z grzbietu z iskrami (16 px zapasu nad kapturem); 6–7 przytrzymanie; 8–9 promień gaśnie; 10 powrót |
-
-Bez krwi → bez wariantu `_reduced`.
-
-### 3.1 W grze – pomocnicy przy Maszynie (M6, Animator 04.11.2026, Q-123; podłączone – Grafik, faza B)
-
-Źródła `art/anim/helper_executioner/`, `helper_confessor/` (dawne `executioner_hd/`, `confessor_hd/` – usunięte, Q-124). `SpriteFrames` `assets/anim/helper_<klasa>/helper_<klasa>.tres`, id wpisów: `helper_executioner_idle`, `_execute`, `_execute_reduced`, `_walk`; `helper_confessor_idle`, `_spare`, `_walk`.
-
-| Animacja | Klatki · fps | Do uderzenia | Całość | `hit_frame` (od 0) | Kiedy |
-| --- | --- | --- | --- | --- | --- |
-| `idle` | 6 · 6 | – | pętla | – | stoi przy Maszynie |
-| `execute` / `execute_reduced` (Kat) | 10 · 12 | 12 tików · 1,00 s | 26 tików · 2,17 s | 5 | Wyrok: start po `machine_cycle_started` z opóźnieniem `max(0, work_s − 1,00 s)`; Próba: na `machine_cycle_finished` z wynikiem `died` – od `hit_frame` |
-| `spare` (Spowiednik) | 10 · 12 | 9 tików · 0,75 s | 25 tików · 2,08 s | 4 | Pokuta: jw. z `max(0, work_s − 0,75 s)`; Próba: przy `spared` – od `hit_frame` |
-| `walk` | 2 · 4 | – | pętla 0,50 s | – | `helper_fetching.fetch_s`: do pierścienia i z powrotem, skok co `ui.walk_step_s`, w lewo `flip_h` |
-
-Kadr: Kat 53×74 (sprite 32×48 w punkcie (0, 26)), Spowiednik 26×64 (sprite w (−3, 16)); w grze kadr ×2 (106×148 / 52×128), dół kadru = dół sprite'a – stopy w tym samym pikselu we wszystkich animacjach (`HelperView`, `scripts/ui/helper_view.gd`; przy `flip_h` położenie sprite'a w kadrze lustrzane). Czas do uderzenia liczy scena z `SpriteFrames` (`duration` klatek przed `hit_frame` / fps). „Ogranicz ruch”: bez akcji i bez drogi, `idle` na klatce 0.
+Krew ograniczona: Kat `_reduced` we wszystkich pozach (`UiAssets.blood_variant`). „Ogranicz ruch”: bez oddechu, drogi i akcji (z błyskiem – jak pozostałe efekty jednorazowe). Plakietki `WAITING`/`UNPAID` nad głową wg obrysu pozy `small` (Kat 76 px, Spowiednik 80 px).
 
 ## 4. 12 Maszyn seria B (`machines_hd_b/`), siatka 48×48, w grze ×2
 
@@ -227,7 +208,7 @@ Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`)
 | Zagranie karty | okno zamyka się, toast `NAZWA · PLAYED` 1,5 s; przyzwanie → ofiara spada Zsypem z plakietką `alarm`; Pakt → `+2:00` przy klepsydrze | – | kod |
 | Alarm < 30 s | rama i żarówki `alarm` + timer; `LastChanceButton` puls `alarm`↔`blood` co 0,25 s | – | kod |
 | `+1 TROPHY` nad Maszyną | plakietka unosi się 3 skoki po 4 px, znika po 1,5 s | – | kod |
-| Pomocnik przy akcji | `execute`/`spare` + podskok 2 px (tylko bez „ogranicz ruch”) i błysk ramki `bone` | – | taśmy §2–3 |
+| Pomocnik przy akcji | `execute` (pchnięcie 4 px + błysk `alarm`/`bone-shade`) / `spare` (błysk `grace`) – tylko bez „ogranicz ruch” | – | §3.1 (v5, efekty w kodzie) |
 | Kryształ w Maszynie | statyczny; przy włożeniu 2 klatki błysku `bone` | – | DO NARYSOWANIA (ikona 16×16) |
 | Śmierć (0 piasku) | ekran ciemnieje ditherem w 4 krokach, przejście do Końca życia | – | kod + shader `dither_dark` |
 
