@@ -54,7 +54,9 @@ class VictimInst:
 			"trial_points_add": trial_points_add, "work_time_mult": work_time_mult,
 			"summoned": summoned, "value_mult": value_mult,
 			"marked_years": {
-				"kill": float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
+				# Q-308: + biezacy stopien Passy × streak.marked_years_per_level (domyslnie 0 – bez zmian).
+				"kill": StreakSystem.marked_years(float(DB.balance.get_value("victims.marked_kill_years", 0.0)),
+					Run.streak.level if Run.streak != null else 0),
 				"spare": _spare_years(),
 				# M9 (P-062 A): Pokuta = raty jak ocalenie w Probie (victims.marked_penance_spare), inaczej 0.
 				"penance": _spare_years() if bool(DB.balance.get_value("victims.marked_penance_spare", false)) else 0.0,

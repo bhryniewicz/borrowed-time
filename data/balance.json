@@ -108,7 +108,10 @@
     "marked_spare_years_each": 1,
     "marked_spare_every_s": 30,
     "marked_spare_count": 3,
-    "marked_penance_spare": true
+    "marked_penance_spare": true,
+    "_note_p101": "P-101 B · przełącznik wyłączności Lat dusznych (zlecenie autora 16.11.2026) · ROBOCZE. marked_spare_sources: skąd raty Lat za ocalonego Naznaczonego – \"penance\" (Pokuta, dodatkowo wymaga marked_penance_spare) i/lub \"trial\" (przeżyta Próba); [\"penance\", \"trial\"] = dziś; [\"penance\"] = tylko z Pokuty. marked_spare_requires_no_streak: true → raty tylko, gdy Passa w chwili ocalenia = 0 (stopień przed ewentualnym zerowaniem streak.break_on_spare). Zablokowane ocalenie = marked_resolved outcome lost + spare_block source|streak",
+    "marked_spare_sources": ["penance", "trial"],
+    "marked_spare_requires_no_streak": false
   },
   "resolve": {
     "_note": "M2 · mechaniki/02 §2.2–2.3, 03 §2.1 · K1 + D60: trial_mult 1.15 (było 2.0) – zatwierdzone przez autora 2026-11-02 (D66, P-022, Q-056), wartość robocza do M13 · M10 Grzech (+50% / +20 pkt) usunięty – Z09 (D206, D218): zamiast niego stała premia Maszyny MachineDef.loot_bonus_pct (Żelazna Panna, Krzesło Igieł 0.07) i trial_base_survive Obroży 43 (było 40 + 20 pkt przy 1/7) – ROBOCZE, F8 (wielokrotności 5). round_mode nearest = decyzja autora 2026-11-02 (Q19 A). ROBOCZE: min_loot 5 (gdy wycena > 0), trial_survive_min 0.05 · trophy_chance_cap 0.9 (M3, Q-047 – propozycja perki/02 §5, ROBOCZE) · M5 reguły specjalne (M5 §5, §7 ROBOCZE – zatwierdzona rekomendacja Reżysera, D83): Słój Krwi odbicie 15 pkt z puli śmierci (40/45/15) = śmierć z normalną Krwią + −15 s piasku (próg curse_floor_s jak Onyks – D83), Wielki Kołowrót +20% do sumy premii za każde kolejne zabójstwo w grupie, Klatka Wstydu piasek ×0.8 (stat sand_rate_mult, mult) przez 10 s po cyklu – to samo źródło odświeża, Komora Oddechu szansa Ocalonego 10 pkt na każdą ocaloną ofiarę · M7: bonus_model additive (ROBOCZE, kamień M7 §2, mechaniki/02 §2.3 – Passa, Haki, Kat, premia Maszyny, Granat, Kołowrót w JEDNEJ sumie; loot_mult Maszyny mnoży); multiplicative = Π(1 + premia) – tylko do A/B Analityka",
@@ -152,7 +155,10 @@
     ],
     "alembic_souls_mult": 3,
     "crystal_find_shift_pts": 10,
-    "crystal_find_targets": ["quartz", "garnet"]
+    "crystal_find_targets": ["quartz", "garnet"],
+    "_note_p099": "P-099 pkt 3 (D1 b, D3) / P-101 A · przełączniki do pomiaru Analityka (zlecenie autora 16.11.2026), domyślnie wyłączone · ROBOCZE. choir_network_pct: dochód Chóru × (1 + x × liczba głów w Chórze) przed choir_income_mult (0 = kanon K2, research D1 b: 0.1). first_contrite_survives: true → pierwsza Pokuta w życiu z Duszami (nie zła waluta) zawsze daje Ocalonego bez rzutu (victim_spared.first_contrite true); false = kanon K1",
+    "choir_network_pct": 0.0,
+    "first_contrite_survives": false
   },
   "helpers": {
     "_note": "M6 · mechaniki/07 · P5 (miejsca 2 – stat helper_slots_start), P4 (rekrutacja 0:15 × recruit_cost_mult), P6 (fetch_s 0 – D205, D224 (Q50, decyzja autora 14.11): pomocnik stoi przy swojej Maszynie, ofiara wchodzi od razu po końcu pracy; było 2 s / helper_speed_mult – dziś dźwignia techniczna tylko przy fetch_s > 0 z --override; szybkość pomocnika w zawartości = stat helper_machine_speed_mult (D224); utrzymanie co 30 s: Kat 5 Krwi, Spowiednik piasek), D16 + D91 (±10 pkt w Próbie: Spowiednik +, Kat −; trial_points 10 – A/B 10 vs 15 u Analityka, Q-118), Kat +15% Krwi do sumy premii w swojej Maszynie (obie rodziny, także ofiary gracza – ROBOCZE kamień §14), +10 pkt Trofeum w Próbie. Najem: counter.hire_cost × counter.hire_growth^n (Lada). ROBOCZE (zatwierdzona rekomendacja Reżysera, D83 – KOLEJKA M6): confessor_upkeep_sand_s 3, unpaid_blocks_work true (Kat bez Krwi stoi z UNPAID, premie nie działają), hire_counter_shared true (wspólny licznik najmu obu klas), auto_assign_single true (jedna pasująca wolna Maszyna → przypisanie), flock_class_by_family (Pact of the Flock bez wyboru: klasa wg rodziny Maszyny startowej)",
@@ -762,11 +768,34 @@
     "scars_step": 50,
     "years_step": 25
   },
+  "trough": {
+    "_note": "P-100 A (research style-krwawy-duszny §9.2; zlecenie autora 16.11.2026 – logika do pomiaru Analityka, domyślnie wyłączona) · ROBOCZE całość. TroughSystem (Run.trough). Napełnienie: zabójstwo z Krwią (nie zła waluta, nie Zamknięta Rzeźnia) +fill_kill, ×streak_mult przy Passie ≥ streak_min (stopień po zabójstwie); Krwawa Godzina +fill_blood_hour; każde ocalenie (Pokuta, przeżyta Próba, też zła waluta) → napełnienie × spare_drain. levels = pojemność poziomów I–IV, deepen_prices = cena Krwi kolejnego poziomu (akcja trough_deepen; reset co życie). Pełne → oferta (fill zamrożone na cap, ocalenie nie drenuje, deepen niedostępny) na offer_s czasu życia, potem auto auto_option. time: Hourglass.stop_for_ticks(time_stop_s[poziom]) – Zatrzymana Klepsydra (sumuje się z kartą), poza limitem C3; frenzy: ×frenzy_speed tempa Maszyn rodzin frenzy_families przez frenzy_s (odświeża, obejmuje też Maszyny zbudowane w trakcie); trophy: +trophy_count Trofeum rodzaju trophy_kind na tacę. Po wypłacie napełnienie 0",
+    "enabled": false,
+    "fill_kill": 1,
+    "streak_min": 10,
+    "streak_mult": 2,
+    "fill_blood_hour": 5,
+    "spare_drain": 0.5,
+    "levels": [20, 30, 40, 50],
+    "deepen_prices": [100, 200, 400],
+    "offer_s": 15,
+    "auto_option": "time",
+    "options": ["time", "frenzy", "trophy"],
+    "time_stop_s": [20, 35, 50, 65],
+    "frenzy_speed": 1.5,
+    "frenzy_s": 30,
+    "frenzy_families": ["verdict", "trial"],
+    "trophy_kind": "common",
+    "trophy_count": 1
+  },
   "streak": {
     "_note": "M2 · mechaniki/02 §2.4 · K2 + D61: window_s 8 (było 4) – zatwierdzone przez autora 2026-11-02 (D66, P-023, Q-056), wartość robocza do M13 · +5%/stopień, max 20 = +100%). Zabójstwo bez Krwi (zła waluta) nie zmienia Passy – decyzja autora 2026-11-02 (Q20 B). ROBOCZE: Passa liczona przed podniesieniem stopnia",
     "window_s": 8,
     "step": 0.05,
-    "max_level": 20
+    "max_level": 20,
+    "_note_q308": "Q-308 / P-099 (decyzja autora 15.11.2026: przełączniki rozdziału stylów do pomiaru Analityka) · ROBOCZE. break_on_spare: true → ocalenie (Pokuta i przeżyta Próba, także zła waluta) zeruje Passę i wygasza okno (streak_changed reason \"spare\"); false = kanon mechaniki/02 („Pokuta i ocalenie nigdy nie ruszają Passy”). marked_years_per_level: zabity Naznaczony (Wyrok, Próba-śmierć) daje victims.marked_kill_years / marked_trial_death_years + stopień Passy w chwili zabójstwa × ta wartość (Lata float, bez zaokrąglenia; źródło marked_kill); 0 = bez zmian. W sekcji streak, bo to parametr Passy",
+    "break_on_spare": false,
+    "marked_years_per_level": 0.0
   },
   "profile": {
     "_note": "M2 · K3, W3 (Waga tylko widok: krwawy ≥65% Krwi, duszny ≥65% Dusz) · M9 (mechaniki/11 §2.5, kamień §5, Q-166 p. 10): profil runu = suma wag zdarzeń per tag (6 tagów; udział = waga tagu / suma wszystkich). weights: klucz zdarzenia → {tag, w}; kill_victim (Wyrok + Próba-śmierć), spare_victim (Pokuta + Próba-przeżycie), trial (każda Próba), helper_placed (ofiara położona przez pomocnika), hire (najem z Lady), black_envelope / envelope (inne Koperty), fine_print_signed, discount (Upust), ransom (Okup), schematic, machine (zakup, nie darmowa), hook. ROBOCZE",

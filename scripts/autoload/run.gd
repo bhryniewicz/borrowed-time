@@ -5,7 +5,8 @@
 #   M2: Hourglass (osobno, pierwszy) -> effects -> chute -> machines (-> resolve) -> survivors -> streak
 #   M6: survivors (karty, Chor, Alembik) -> helpers (pomocnicy) przed streak.
 #   M7: years_sys (strumienie lat) zaraz po effects (Hourglass -> Years -> Chute); trophies (bez timerow) po helpers.
-#   -> backroom (M4: produkcja Zlomowiska) -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
+#   -> trough (P-100 A: Koryto, wylaczone domyslnie) -> backroom (M4: produkcja Zlomowiska)
+#   -> counter (M4: odnowienie oferty) -> envelopes (M8: Drobny Druk)
 #   -> schematics -> demon -> tutorial -> life. HandSystem (M8) i UpgradeTreeSystem (M10) nie tickuja (Run.hand,
 #   Run.upgrades).
 #   victims/floor/resolve/profile nie tickuja (wolane przez chute/machines).
@@ -91,6 +92,8 @@ var hand: HandSystem = null
 var upgrades: UpgradeTreeSystem = null
 ## Z24 (D225): Danina demona (demon_tribute).
 var tribute: TributeSystem = null
+## P-100 A: Koryto (trough.enabled, domyslnie wylaczone).
+var trough: TroughSystem = null
 
 
 ## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, demon_carry (dymki z poprzedniego).
@@ -132,6 +135,7 @@ func start(opts: Dictionary = {}) -> void:
 	victims = VictimSystem.new(effects)
 	chute = ChuteSystem.new(victims, effects)
 	streak = StreakSystem.new(effects)
+	trough = TroughSystem.new(effects)
 	profile = RunProfile.new()
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
@@ -141,6 +145,7 @@ func start(opts: Dictionary = {}) -> void:
 	resolve.helpers = helpers
 	resolve.trophies = trophies
 	resolve.years = years_sys
+	resolve.trough = trough
 	machines = MachineSystem.new(floor_sys, effects, resolve)
 	backroom = BackroomSystem.new(effects, floor_sys)
 	counter = CounterSystem.new(effects)
@@ -149,8 +154,8 @@ func start(opts: Dictionary = {}) -> void:
 	hand = HandSystem.new(effects)
 	upgrades = UpgradeTreeSystem.new(effects)
 	tribute = TributeSystem.new(demon)
-	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, backroom, counter, envelopes,
-		schematics, tribute, demon, tutorial, life]
+	systems = [effects, years_sys, chute, machines, survivors, helpers, trophies, streak, trough, backroom, counter,
+		envelopes, schematics, tribute, demon, tutorial, life]
 	is_alive = true
 
 
@@ -377,6 +382,7 @@ func snapshot() -> Dictionary:
 		"machines": machines.to_json() if machines != null else [],
 		"chute": chute.to_json() if chute != null else {},
 		"streak": streak.to_json() if streak != null else {},
+		"trough": trough.to_json() if trough != null else {},
 		"profile": profile.to_json() if profile != null else {},
 		"choir": survivors.to_json() if survivors != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},

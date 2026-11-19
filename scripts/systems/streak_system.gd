@@ -65,6 +65,21 @@ func reset() -> void:
 		_set_level(0, &"reset")
 
 
+## Ocalenie (Pokuta / przezyta Proba – Q-308, P-099): przy streak.break_on_spare true -> stopien 0 i okno
+## wygaszone (nastepne zabojstwo zaczyna serie od nowa); przy false (kanon) nic. Zwraca true, gdy przelacznik dziala.
+func on_spare() -> bool:
+	if not bool(DB.balance.get_value("streak.break_on_spare", false)):
+		return false
+	last_kill_tick = -1
+	_set_level(0, &"spare")
+	return true
+
+
+## Lata za zabitego Naznaczonego: base + stopien Passy w chwili zabojstwa × streak.marked_years_per_level (Q-308).
+static func marked_years(base: float, at_level: int) -> float:
+	return base + float(at_level) * float(DB.balance.get_value("streak.marked_years_per_level", 0.0))
+
+
 ## Sekundy do wygasniecia (HUD); 0 gdy brak Passy.
 func left_s() -> float:
 	if level <= 0:

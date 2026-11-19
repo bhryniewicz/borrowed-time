@@ -64,6 +64,12 @@ const ROLE_LIVE: StringName = &"live"
 const ROLE_ROLL: StringName = &"roll"
 ## Role Cewki Losu wg liczby ofiar w grupie (M5 §7 p. 8; dla 2 – ROBOCZE).
 const COIL_ROLES := {1: [&"roll"], 2: [&"die", &"roll"], 3: [&"die", &"live", &"roll"]}
+## P-101 B: zrodla rat Lat ocalonego Naznaczonego (victims.marked_spare_sources) i powody blokady.
+const SRC_PENANCE := "penance"
+const SRC_TRIAL := "trial"
+const SPARE_BLOCK_SOURCE: StringName = &"source"
+const SPARE_BLOCK_STREAK: StringName = &"streak"
+const SPARE_BLOCK_PENANCE_OFF: StringName = &"penance_off"
 
 var effects: EffectSystem
 var streak: StreakSystem
@@ -74,6 +80,10 @@ var helpers: HelperSystem = null
 ## M7: Trofea (taca, Haki) i Lata (Naznaczeni) – ustawiane w Run.start; null = brak.
 var trophies: TrophySystem = null
 var years: YearsSystem = null
+## P-100 A: Koryto (napelnianie zabojstwem, drenaz ocaleniem; null / trough.enabled false = nic).
+var trough: TroughSystem = null
+## P-099 D3: pierwsza Pokuta w zyciu juz rozstrzygnieta (survivors.first_contrite_survives).
+var first_contrite_done: bool = false
 ## M5: kontekst biezacej ofiary w grupie (series_index, series_size, rule) – dopisywany do payloadu victim_died/spared.
 var _ctx: Dictionary = {}
 
@@ -377,6 +387,9 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	# (decyzja autora 2026-11-02, Q20 = B; mechaniki/02 §2.4).
 	if not nothing and not closed:
 		streak.on_kill()
+		# P-100 A: Koryto – zabojstwo z Krwia (stopien Passy po zabojstwie).
+		if trough != null:
+			trough.on_kill()
 	var trophy := false
 	var trophy_kind := &""
 	if not nothing:
@@ -407,8 +420,9 @@ func _kill(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victim
 	o.merge(_ctx)
 	EventBus.emit(&"victim_died", o.duplicate())
 	if v.marked and not closed:
-		_marked_years(m, def, v, &"kill", float(DB.balance.get_value(
-			"victims.marked_trial_death_years" if trial else "victims.marked_kill_years", 0.0)))
+		# Q-308: + stopien Passy w chwili zabojstwa (przed on_kill) × streak.marked_years_per_level (domyslnie 0).
+		_marked_years(m, def, v, &"kill", StreakSystem.marked_years(float(DB.balance.get_value(
+			"victims.marked_trial_death_years" if trial else "victims.marked_kill_years", 0.0)), level))
 	if trophy:
 		Run.trophies_pending += 1
 		EventBus.emit(&"trophy_dropped", {"machine": m.id, "victim": v.id, "kind": String(trophy_kind),
@@ -454,7 +468,7 @@ func _trophy_kind(def: MachineDef, v: VictimSystem.VictimInst, trial: bool) -> S
 ## Naznaczony rozstrzygniety: kill -> +years od razu; spare (Proba; od M9 tez Pokuta – P-062 A) -> raty;
 ## lost (Pokuta przy victims.marked_penance_spare false) -> nic.
 func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, outcome: StringName,
-		amount: float) -> void:
+		amount: float, block: StringName = &"") -> void:
 	var stream := false
 	match outcome:
 		&"kill":
@@ -467,13 +481,38 @@ func _marked_years(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSyste
 					int(DB.balance.get_value("victims.marked_spare_count", 0)),
 					&"marked_spare" if def.family == &"trial" else &"marked_penance", v.id)
 			stream = true
-	EventBus.emit(&"marked_resolved", {
+	var d := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
 		"outcome": String(outcome), "years": amount if outcome == &"kill" else 0.0, "stream": stream,
 		"stream_years": float(DB.balance.get_value("victims.marked_spare_years_each", 0.0))
 			* int(DB.balance.get_value("victims.marked_spare_count", 0)) if stream else 0.0,
 		"weight": String(v.weight_id),
-	})
+	}
+	# P-101 B: powod braku rat (source / streak) – tylko gdy zablokowal nowy przelacznik.
+	if block != &"" and block != SPARE_BLOCK_PENANCE_OFF:
+		d["spare_block"] = String(block)
+	EventBus.emit(&"marked_resolved", d)
+
+
+## P-101 B: czy ocalony Naznaczony dostaje raty Lat. "" = tak; source = zrodlo spoza
+## victims.marked_spare_sources; streak = Passa > 0 przy marked_spare_requires_no_streak; penance_off = Pokuta przy
+## victims.marked_penance_spare false (dawne „Pokuta nic”). at_level = stopien Passy przed zerowaniem ocaleniem.
+static func marked_spare_block(trial: bool, at_level: int) -> StringName:
+	if not trial and not bool(DB.balance.get_value("victims.marked_penance_spare", false)):
+		return SPARE_BLOCK_PENANCE_OFF
+	var sources: Variant = DB.balance.get_value("victims.marked_spare_sources", [SRC_PENANCE, SRC_TRIAL])
+	var src := SRC_TRIAL if trial else SRC_PENANCE
+	if sources is Array and not (sources as Array).has(src):
+		return SPARE_BLOCK_SOURCE
+	if bool(DB.balance.get_value("victims.marked_spare_requires_no_streak", false)) and at_level > 0:
+		return SPARE_BLOCK_STREAK
+	return &""
+
+
+## P-099 D3: pierwsza Pokuta w zyciu (survivors.first_contrite_survives) – jeszcze nie rozstrzygnieta.
+func _first_contrite(def: MachineDef, trial: bool) -> bool:
+	return not trial and def.family == &"penance" and not first_contrite_done \
+		and bool(DB.balance.get_value("survivors.first_contrite_survives", false))
 
 
 func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.VictimInst, fam_mult: float,
@@ -481,14 +520,27 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 	var nothing := v.only == &"blood"
 	var souls := 0 if nothing else _souls(m, def, v, fam_mult)
 	Run.spared += 1
+	var level_before := streak.level
+	# Q-308 (P-099): streak.break_on_spare true -> ocalenie zeruje Passe (reason "spare"); false (kanon) – nic.
+	streak.on_spare()
+	# P-100 A: Koryto – ocalenie drenuje (trough.spare_drain).
+	if trough != null:
+		trough.on_spare()
 	var survivor := false
+	var first_contrite := false
 	if not nothing:
 		Run.earn(&"souls", souls, &"machine", m.id)
 		var chance := survivor_chance(m, def)
 		if v.is_rare:
 			survivor = true
+		elif _first_contrite(def, trial):
+			# P-099 D3: pierwsza Pokuta w zyciu zawsze Ocalony (bez rzutu).
+			survivor = true
+			first_contrite = true
 		elif chance > 0.0:
 			survivor = Rng.roll(LOOT, chance)
+		if def.family == &"penance" and not trial:
+			first_contrite_done = true
 	var extra := _crystal_on_spare(m, v, trial)
 	var o := {
 		"victim": v.id, "machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
@@ -500,11 +552,13 @@ func _spare(m: MachineSystem.MachineInst, def: MachineDef, v: VictimSystem.Victi
 		"helper_class": _helper_class(m), "placed_by": String(m.placed_by),
 		"rare_kind": String(v.rare_kind()), "special": String(v.special_id), "marked": v.marked,
 	}
+	if first_contrite:
+		o["first_contrite"] = true
 	o.merge(_ctx)
 	EventBus.emit(&"victim_spared", o.duplicate())
 	if v.marked:
-		var penance_spare := bool(DB.balance.get_value("victims.marked_penance_spare", false))
-		_marked_years(m, def, v, &"spare" if trial or penance_spare else &"lost", 0.0)
+		var block := marked_spare_block(trial, level_before)
+		_marked_years(m, def, v, &"spare" if block == &"" else &"lost", 0.0, block)
 	if survivor:
 		survivors.on_survivor(m, v)
 	return o
