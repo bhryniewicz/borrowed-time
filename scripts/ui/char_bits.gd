@@ -143,7 +143,7 @@ static func art(id: StringName, box: Vector2, fit := false) -> TextureRect:
 
 
 static func set_art(r: TextureRect, id: StringName, box: Vector2, fit := false) -> void:
-	if UiAssets.is_v5(id):  # Maszyny v5: pixel art w skali całkowitej w kadrze `box`
+	if UiAssets.is_pixel(id):  # Maszyny v5/v6: pixel art w skali całkowitej w kadrze `box`
 		UiAssets.fit(r, id, box)
 		return
 	var tex := UiAssets.texture(id, Vector2i(box / 2.0))

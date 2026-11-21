@@ -449,7 +449,7 @@ func _icon_cell(icon: StringName, sign: String = "") -> Control:
 		art.texture_filter = UiAssets.texture_filter(id) if UiAssets.is_art(id) else CanvasItem.TEXTURE_FILTER_NEAREST
 		art.position = Vector2(9, 9)
 		art.size = Vector2(ICON_ART, ICON_ART)
-		if UiAssets.is_v5(id):  # Maszyny v5: skala całkowita
+		if UiAssets.is_pixel(id):  # Maszyny v5/v6: skala całkowita
 			UiAssets.fit(art, id, Vector2(ICON_ART, ICON_ART))
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cell.add_child(art)

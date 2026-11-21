@@ -1764,207 +1764,252 @@
     },
     {
       "id": "machine_glass_path",
-      "file": "assets/sprites/v5/machines/gra/trap-glass-path.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-glass-path.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-glass-path.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-glass-path.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-glass-path.png + hd/trap-glass-path.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_glass_path_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-glass-path-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-glass-path-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-glass-path.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-glass-path.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_glass_path_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-glass-path-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-glass-path-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-glass-path-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-glass-path.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-glass-path.png + hd/trap-glass-path.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_key_box",
-      "file": "assets/sprites/v5/machines/gra/trap-key-box.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-key-box.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-key-box.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-key-box.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-key-box.png + hd/trap-key-box.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_key_box_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-key-box-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-key-box-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-key-box.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-key-box.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_key_box_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-key-box-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-key-box-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-key-box-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-key-box.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-key-box.png + hd/trap-key-box.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_sand_cage",
-      "file": "assets/sprites/v5/machines/gra/trap-sand-cage.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-sand-cage.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-sand-cage.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-sand-cage.png + hd/trap-sand-cage.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_sand_cage_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-sand-cage-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-sand-cage-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-sand-cage.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-sand-cage.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_sand_cage_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-sand-cage-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-sand-cage-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-sand-cage.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-sand-cage.png + hd/trap-sand-cage.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "stain_1",
@@ -3028,71 +3073,92 @@
     },
     {
       "id": "icon_machine_key_chest",
-      "file": "assets/sprites/v5/machines/gra/trap-key-box.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-key-box.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-key-box.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-key-box.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-key-box.png + hd/trap-key-box.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026)",
       "alias_of": "machine_key_box"
     },
     {
       "id": "icon_machine_sand_cage",
-      "file": "assets/sprites/v5/machines/gra/trap-sand-cage.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-sand-cage.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-sand-cage.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-sand-cage.png + hd/trap-sand-cage.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026)",
       "alias_of": "machine_sand_cage"
     },
     {
       "id": "icon_machine_glass_walk",
-      "file": "assets/sprites/v5/machines/gra/trap-glass-path.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-glass-path.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-glass-path.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-glass-path.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-glass-path.png + hd/trap-glass-path.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026)",
       "alias_of": "machine_glass_path"
     },
     {
@@ -8069,615 +8135,750 @@
     },
     {
       "id": "machine_acid_vat",
-      "file": "assets/sprites/v5/machines/gra/trap-acid-vat.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-acid-vat.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-acid-vat.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-acid-vat.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-acid-vat.png + hd/trap-acid-vat.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_acid_vat_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-acid-vat-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-acid-vat-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-acid-vat.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-acid-vat.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_acid_vat_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-acid-vat-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-acid-vat-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-acid-vat-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-acid-vat.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-acid-vat.png + hd/trap-acid-vat.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_blood_jar",
-      "file": "assets/sprites/v5/machines/gra/trap-blood-jar.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-blood-jar.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-blood-jar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-blood-jar.png + hd/trap-blood-jar.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_blood_jar_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-blood-jar-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-blood-jar-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-blood-jar.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-blood-jar.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_blood_jar_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-blood-jar-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-blood-jar-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-blood-jar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-blood-jar.png + hd/trap-blood-jar.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_breath_chamber",
-      "file": "assets/sprites/v5/machines/gra/trap-breath-chamber.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-breath-chamber.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-breath-chamber.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-breath-chamber.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-breath-chamber.png + hd/trap-breath-chamber.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_breath_chamber_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-breath-chamber-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-breath-chamber-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-breath-chamber.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-breath-chamber.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_breath_chamber_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-breath-chamber-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-breath-chamber-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-breath-chamber-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-breath-chamber.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-breath-chamber.png + hd/trap-breath-chamber.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_clock_collar",
-      "file": "assets/sprites/v5/machines/gra/trap-clock-collar.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-clock-collar.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-clock-collar.png + hd/trap-clock-collar.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_clock_collar_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-clock-collar-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-clock-collar-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-clock-collar.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-clock-collar.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_clock_collar_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-clock-collar-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-clock-collar-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-clock-collar.png + hd/trap-clock-collar.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_gibbet",
-      "file": "assets/sprites/v5/machines/gra/trap-gibbet.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-gibbet.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-gibbet.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-gibbet.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-gibbet.png + hd/trap-gibbet.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_gibbet_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-gibbet-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-gibbet-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-gibbet.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-gibbet.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_gibbet_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-gibbet-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-gibbet-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-gibbet-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-gibbet.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-gibbet.png + hd/trap-gibbet.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_iron_maiden",
-      "file": "assets/sprites/v5/machines/gra/trap-iron-maiden.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-iron-maiden.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-iron-maiden.png + hd/trap-iron-maiden.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_iron_maiden_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-iron-maiden-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-iron-maiden-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-iron-maiden.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-iron-maiden.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_iron_maiden_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-iron-maiden-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-iron-maiden-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-iron-maiden.png + hd/trap-iron-maiden.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_needle_chair",
-      "file": "assets/sprites/v5/machines/gra/trap-needle-chair.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-needle-chair.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-needle-chair.png + hd/trap-needle-chair.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_needle_chair_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-needle-chair-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-needle-chair-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-needle-chair.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-needle-chair.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_needle_chair_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-needle-chair-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-needle-chair-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-needle-chair.png + hd/trap-needle-chair.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_rack",
-      "file": "assets/sprites/v5/machines/gra/trap-rack.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-rack.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-rack.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-rack.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-rack.png + hd/trap-rack.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_rack_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-rack-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-rack-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-rack.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-rack.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_rack_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-rack-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-rack-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-rack-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-rack.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-rack.png + hd/trap-rack.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_tesla_coil",
-      "file": "assets/sprites/v5/machines/gra/trap-tesla-coil.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-tesla-coil.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-tesla-coil.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-tesla-coil.png + hd/trap-tesla-coil.png (19.11.2026)",
-      "note": "v5 pixel art: Piwnica gra/ 96×96 ×1 (podstawa 2 px nad krawędzią), UI file_hd w skali całkowitej; praca = efekt z kodu (MachineFx), taśmy v3 nieużywane; powrót: tools/art/machines_v5.py revert"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026)",
+      "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
       "id": "machine_tesla_coil_outline",
-      "file": "assets/sprites/v5/machines/outline/trap-tesla-coil-outline.png",
+      "file": "assets/sprites/v6_3/machines/outline/trap-tesla-coil-outline.png",
       "size": [
-        100,
-        100
+        132,
+        132
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "v5: machines_v5.py build – alfa gra/trap-tesla-coil.png +2 px bone",
-      "note": "obrys celu – 100×100 ×1 w (−2,−2)"
+      "source": "v6: machines_v6.py build – alfa idle/trap-tesla-coil.png +2 px bone",
+      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_tesla_coil_reduced",
-      "file": "assets/sprites/v5/machines/gra/trap-tesla-coil-reduced.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-tesla-coil-reduced.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil-reduced.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-tesla-coil.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "placeholder",
-      "source": "v5: machines_v5.py build – v5: borrowed-time-pulapki-v5/grafiki/gra/trap-tesla-coil.png + hd/trap-tesla-coil.png (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced: piksele krwi podmienione na neutralne tokeny; do dorysowania"
+      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026), krew → tokeny neutralne",
+      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "schem_ink_acid_vat",
@@ -9437,209 +9638,272 @@
     },
     {
       "id": "icon_machine_iron_maiden",
-      "file": "assets/sprites/v5/machines/gra/trap-iron-maiden.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-iron-maiden.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-iron-maiden.png + hd/trap-iron-maiden.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
       "alias_of": "machine_iron_maiden"
     },
     {
       "id": "icon_machine_acid_vat",
-      "file": "assets/sprites/v5/machines/gra/trap-acid-vat.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-acid-vat.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-acid-vat.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-acid-vat.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-acid-vat.png + hd/trap-acid-vat.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026)",
       "alias_of": "machine_acid_vat"
     },
     {
       "id": "icon_machine_great_wheel",
-      "file": "assets/sprites/v5/machines/gra/trap-rack.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-rack.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-rack.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-rack.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-rack.png + hd/trap-rack.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026)",
       "alias_of": "machine_rack"
     },
     {
       "id": "icon_machine_needle_chair",
-      "file": "assets/sprites/v5/machines/gra/trap-needle-chair.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-needle-chair.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-needle-chair.png + hd/trap-needle-chair.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
       "alias_of": "machine_needle_chair"
     },
     {
       "id": "icon_machine_cage_of_shame",
-      "file": "assets/sprites/v5/machines/gra/trap-gibbet.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-gibbet.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-gibbet.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-gibbet.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-gibbet.png + hd/trap-gibbet.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026)",
       "alias_of": "machine_gibbet"
     },
     {
       "id": "icon_machine_breath_chamber",
-      "file": "assets/sprites/v5/machines/gra/trap-breath-chamber.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-breath-chamber.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-breath-chamber.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-breath-chamber.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-breath-chamber.png + hd/trap-breath-chamber.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026)",
       "alias_of": "machine_breath_chamber"
     },
     {
       "id": "icon_machine_clock_collar",
-      "file": "assets/sprites/v5/machines/gra/trap-clock-collar.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-clock-collar.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-clock-collar.png + hd/trap-clock-collar.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
       "alias_of": "machine_clock_collar"
     },
     {
       "id": "icon_machine_blood_jar",
-      "file": "assets/sprites/v5/machines/gra/trap-blood-jar.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-blood-jar.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-blood-jar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-blood-jar.png + hd/trap-blood-jar.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026)",
       "alias_of": "machine_blood_jar"
     },
     {
       "id": "icon_machine_coil_of_fate",
-      "file": "assets/sprites/v5/machines/gra/trap-tesla-coil.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-tesla-coil.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-tesla-coil.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-tesla-coil.png + hd/trap-tesla-coil.png (19.11.2026)",
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026)",
       "alias_of": "machine_tesla_coil"
     },
     {
@@ -11134,8 +11398,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_executioner_back_hd_reduced",
@@ -11150,8 +11414,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd-reduced.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_executioner_small_hd",
@@ -11166,8 +11430,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_executioner_small_hd_reduced",
@@ -11182,8 +11446,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd-reduced.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_executioner_icon_hd",
@@ -11246,8 +11510,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-back-hd.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_confessor_small_hd",
@@ -11262,8 +11526,8 @@
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small-hd.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
+      "filter": "linear",
+      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
       "id": "helper_confessor_icon_hd",
@@ -24551,72 +24815,93 @@
     },
     {
       "id": "machine_hd_iron_maiden",
-      "file": "assets/sprites/v5/machines/gra/trap-iron-maiden.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-iron-maiden.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-iron-maiden.png + hd/trap-iron-maiden.png (19.11.2026)",
-      "note": "Maszyna HD w podglądzie Warsztatu – v5: file_hd w skali całkowitej"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
+      "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {
       "id": "machine_hd_clock_collar",
-      "file": "assets/sprites/v5/machines/gra/trap-clock-collar.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-clock-collar.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-clock-collar.png + hd/trap-clock-collar.png (19.11.2026)",
-      "note": "Maszyna HD w podglądzie Warsztatu – v5: file_hd w skali całkowitej"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
+      "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {
       "id": "machine_hd_needle_chair",
-      "file": "assets/sprites/v5/machines/gra/trap-needle-chair.png",
-      "file_hd": "assets/sprites/v5/machines/hd/trap-needle-chair.png",
+      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair.png",
       "size": [
-        96,
-        96
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "display_scale": 1.0,
       "filter": "nearest",
-      "style": "v5",
+      "style": "v6",
       "_old_size": [
         48,
         48
       ],
       "_old_scale": 2,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 13.0,
+      "ui_max_scale": 2,
       "status": "ok",
-      "source": "v5: borrowed-time-pulapki-v5/grafiki/gra/trap-needle-chair.png + hd/trap-needle-chair.png (19.11.2026)",
-      "note": "Maszyna HD w podglądzie Warsztatu – v5: file_hd w skali całkowitej"
+      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
+      "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {
       "id": "backroom_panorama",

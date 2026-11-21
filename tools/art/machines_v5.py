@@ -27,19 +27,9 @@ PACK = "borrowed-time-pulapki-v5/grafiki"
 
 # machine id (data/machines) → art slug (`machine_<slug>`), icon id, plik paczki (trap-<name>.png)
 MACHINES = [
-    ("key_chest", "key_box", "icon_machine_key_chest", "key-box"),
-    ("sand_cage", "sand_cage", "icon_machine_sand_cage", "sand-cage"),
-    ("acid_vat", "acid_vat", "icon_machine_acid_vat", "acid-vat"),
-    ("blood_jar", "blood_jar", "icon_machine_blood_jar", "blood-jar"),
-    ("breath_chamber", "breath_chamber", "icon_machine_breath_chamber", "breath-chamber"),
-    ("clock_collar", "clock_collar", "icon_machine_clock_collar", "clock-collar"),
-    ("iron_maiden", "iron_maiden", "icon_machine_iron_maiden", "iron-maiden"),
-    ("needle_chair", "needle_chair", "icon_machine_needle_chair", "needle-chair"),
-    ("cage_of_shame", "gibbet", "icon_machine_cage_of_shame", "gibbet"),
-    ("coil_of_fate", "tesla_coil", "icon_machine_coil_of_fate", "tesla-coil"),
-    ("great_wheel", "rack", "icon_machine_great_wheel", "rack"),
-    # glass_walk – spoza paczki: wycięte z art/v5_machines/src/glass-path-source.png (autor 19.11.2026, paleta 21 tokenów)
-    ("glass_walk", "glass_path", "icon_machine_glass_walk", "glass-path"),
+    # 19.11.2026: wszystkie 12 Maszyn przeszło na v6 (tools/art/machines_v6.py, D266; paczka 3 ma też Glass Path) –
+    # pliki v5 usunięte (historia git 68398c0, źródło Glass Path: art/v5_machines/src). Moduł zostaje dla edycji
+    # manifestu, kopii v3 (BACKUP) i `revert`, którego używa machines_v6.py.
 ]
 
 # Krew ograniczona (placeholder): odcienie krwi → neutralne tokeny o podobnej jasności.

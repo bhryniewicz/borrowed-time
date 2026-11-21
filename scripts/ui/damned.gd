@@ -21,6 +21,9 @@ signal pressed(victim_id: int)
 signal released(victim_id: int, global_pos: Vector2)
 
 const SCALE := 3
+## Powiększenie postaci w Piwnicy względem skali manifestu (D265: display_scale 0,4) – autor 19.11: ofiara ok. 100 px
+## (Ciężki: obrys 180 px × 0,4 × 1,39 = 100); pomocnicy w HelperView.FIG_H. Inne ekrany rysują ofiary z manifestu.
+const FIG_ZOOM := 1.39
 const VAL_GAP := 10  # .val margin-bottom (v4)
 const ARROW_GAP := 4
 const VAL_ICON := 24
@@ -108,7 +111,9 @@ func play_fall(from := Vector2.INF) -> void:
 
 ## Droga do Maszyny (FloorView): tween pozycji węzła do `to` (ease-in-out) z kołysaniem ±`victim_sway_deg`,
 ## na końcu fade i `queue_free`. Ogranicz ruch → od razu fade w miejscu.
-func play_walk(to: Vector2) -> void:
+## `hide_now` (opcjonalnie) sprawdzane po dojściu: true → ofiara znika od razu, bez zanikania (Maszyna v6 gra już
+## taśmę `work` z ofiarą w klatkach – bez dwóch ofiar naraz); inaczej zwykłe zanikanie `ui.victim_fade_s`.
+func play_walk(to: Vector2, hide_now := Callable()) -> void:
 	_kill_move()
 	_move = create_tween()
 	if not Settings.reduce_motion:
@@ -119,6 +124,14 @@ func play_walk(to: Vector2) -> void:
 		sway.tween_property(_body, "rotation_degrees", deg, t * 0.25)
 		sway.tween_property(_body, "rotation_degrees", -deg, t * 0.5)
 		sway.tween_property(_body, "rotation_degrees", 0.0, t * 0.25)
+	_move.tween_callback(_arrive.bind(hide_now))
+
+
+func _arrive(hide_now: Callable) -> void:
+	if hide_now.is_valid() and bool(hide_now.call()):
+		queue_free()
+		return
+	_move = create_tween()
 	_move.tween_property(self, "modulate:a", 0.0, _ui(&"victim_fade_s", 0.2))
 	_move.tween_callback(queue_free)
 
@@ -159,7 +172,7 @@ func _set_glow_frame(i: int) -> void:
 ## v4: stopy w (0,0), wysokość postaci = obrys sprite'a × skala ekranu (kadr dawnego 24×36 ×3); poświata w tym
 ## samym kadrze co sprite (pliki 144×216 o tym samym wyrównaniu).
 func _fit() -> void:
-	CellarArt.place_figure(_sprite, _sprite.texture, String(_art), CellarArt.figure_h(_art, SCALE))
+	CellarArt.place_figure(_sprite, _sprite.texture, String(_art), fig_h())
 	_glow.visible = _rare
 	if _rare:
 		for p in ["expand_mode", "stretch_mode", "custom_minimum_size", "size", "position", "texture_filter"]:
@@ -206,10 +219,15 @@ func _build_val() -> void:
 	_val.restyle()
 
 
+## Wysokość postaci na ekranie (px): obrys sprite'a × skala manifestu × FIG_ZOOM.
+func fig_h() -> float:
+	return CellarArt.figure_h(_art, SCALE) * FIG_ZOOM
+
+
 func _layout() -> void:
 	if _sprite == null or _val == null or _arrow == null:
 		return
-	var top := -CellarArt.figure_h(_art, SCALE) if _art != &"" else -_sprite.size.y
+	var top := -fig_h() if _art != &"" else -_sprite.size.y
 	_val.position = Vector2(roundf(-_val.size.x * 0.5), top - VAL_GAP - _val.size.y)
 	_arrow.position = Vector2(roundf(-_arrow.size.x * 0.5), _val.position.y - ARROW_GAP - _arrow.size.y)
 

@@ -3,9 +3,10 @@
 # ofiary) albo `UNPAID` (`PanelPenalty` scab + ⊘ Krwi – Kat bez Krwi na utrzymanie; minus = scab, nie alarm –
 # zasada 8). Klik → `pressed(helper_id)` (Piwnica otwiera HelperPopup). Dane: wpis `run.helpers.list[]`. Nic nie
 # liczy – czasy pracy i drogi z payloadów zdarzeń, czasy efektów `ui.helper_*` z balance.json.
-# Pomocnicy v5 (19.11, paczka autora `borrowed-time-pomocnicy-v5` §2–4): pojedyncze klatki pixel artu ×1, Nearest –
-# `helper_<klasa>_small` (przód: stoi, pracuje, idzie w bok/w dół) i `helper_<klasa>_back` (tył: idzie w górę
-# ekranu), 64×96, stopy 2 px nad dołem płótna = środek dolnej krawędzi kontrolki. Bez taśm Animatora – ruch w kodzie:
+# Pomocnicy v5 (19.11, paczka autora `borrowed-time-pomocnicy-v5` §2–4): pojedyncze klatki – `helper_<klasa>_small_hd`
+# (przód: stoi, pracuje, idzie w bok/w dół) i `helper_<klasa>_back_hd` (tył: idzie w górę ekranu), zmniejszone płynnie
+# (filtr liniowy + mipmapy z manifestu) do wysokości postaci FIG_H (autor 19.11: małe 64×96 ×1 były za małe przy
+# ofiarach); stopy (środek dołu płótna) = środek dolnej krawędzi kontrolki. Bez taśm Animatora – ruch w kodzie:
 # - idle: oddech `scale.y` 1 → 1 + helper_breath_y → 1 w helper_breath_s, pivot przy stopach;
 # - walk (`helper_fetching.fetch_s`): do pierścienia i z powrotem skokami co `ui.walk_step_s` + bujanie
 #   helper_bob_px; w górę ekranu `_back`, w dół/bok `_small`; `flip_h` przy zmianie kierunku w poziomie;
@@ -22,7 +23,10 @@ signal pressed(helper_id: int)
 
 const SCALE := 2  # siatka pozycji węzła w FloorView (UiBits.snap); sprite rysowany ×1
 const SIZE := Vector2(64, 96)
-const FEET := Vector2(32, 94)  # stopy w pliku 64×96 (paczka v5: 2 px nad dolną krawędzią, środek)
+## Wysokość postaci na ekranie (px) per klasa – autor 19–20.11: Kat 104, Spowiednik 95 (115/105 − 10%) (ofiary ok. 100 –
+## Damned.FIG_ZOOM).
+const FIG_H := {&"executioner": 104.0, &"confessor": 95.0}
+const FIG_H_DEFAULT := 104.0
 const PLAQUE_GAP := 6
 const FLASH := preload("res://shaders/sprite_flash.gdshader")
 ## Akcja klasy przy Maszynie i wynik Próby, na którym ją gra.
@@ -55,7 +59,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sprite = TextureRect.new()
 	_sprite.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_sprite.pivot_offset = FEET
 	_mat = ShaderMaterial.new()
 	_mat.shader = FLASH
 	_sprite.material = _mat
@@ -110,21 +113,25 @@ func sync(h: Dictionary) -> void:
 	_layout()
 
 
-## Id grafiki bieżącej pozy (`small` / `back`) z wariantem krwi.
+## Id grafiki bieżącej pozy (`small` / `back`, pliki HD) z wariantem krwi.
 func sprite_id(pose: StringName = &"") -> StringName:
 	var cls := _cls if _cls != &"" else &"executioner"
-	return UiAssets.blood_variant(StringName("helper_%s_%s" % [cls, pose if pose != &"" else _pose]))
+	return UiAssets.blood_variant(StringName("helper_%s_%s_hd" % [cls, pose if pose != &"" else _pose]))
 
 
-## Tekstura pozy, rozmiar ×1, stopy (FEET pliku) w środku dolnej krawędzi kontrolki + droga + bujanie + pchnięcie.
+## Tekstura pozy przeskalowana do FIG_H, stopy (środek dołu płótna) w środku dolnej krawędzi kontrolki + droga +
+## bujanie + pchnięcie.
 func _apply() -> void:
 	if _sprite == null:
 		return
 	var id := sprite_id()
-	_sprite.texture = UiAssets.texture(id, Vector2i(SIZE))
+	var tex := UiAssets.texture(id, Vector2i(SIZE))
+	var ts := Vector2(tex.get_size())
+	_sprite.texture = tex
 	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_sprite.stretch_mode = TextureRect.STRETCH_SCALE
-	_sprite.size = SIZE
+	_sprite.size = (ts * fig_h() / maxf(1.0, ts.y)).round()
+	_sprite.pivot_offset = Vector2(_sprite.size.x * 0.5, _sprite.size.y)
 	_sprite.flip_h = _flip
 	UiAssets.apply_filter(_sprite, id)
 	_place()
@@ -133,7 +140,7 @@ func _apply() -> void:
 
 func _place() -> void:
 	var feet := Vector2(SIZE.x * 0.5, SIZE.y) + _walk_off + Vector2(roundf(_nudge), -roundf(_bob))
-	_sprite.position = feet - FEET
+	_sprite.position = feet - _sprite.pivot_offset
 
 
 func _ui(key: StringName, fallback: float) -> float:
@@ -315,15 +322,13 @@ func feet() -> Vector2:
 	return position + Vector2(SIZE.x * 0.5, SIZE.y)
 
 
-## Wysokość postaci tej klasy na ekranie (px) – obrys alfa pozy `small` ×1 (Kat 76, Spowiednik 80).
+## Wysokość postaci tej klasy na ekranie (px).
 func fig_h() -> float:
-	var id := sprite_id(&"small")
-	var tex := UiAssets.texture(id, Vector2i(SIZE))
-	return CellarArt.bbox(tex, String(id)).size.y
+	return float(FIG_H.get(_cls, FIG_H_DEFAULT))
 
 
 func _layout() -> void:
 	if _plaque == null:
 		return
-	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - (SIZE.y - FEET.y) - fig_h()
+	_plaque.position = Vector2(roundf((SIZE.x - _plaque.size.x) * 0.5), SIZE.y - fig_h()
 		- PLAQUE_GAP - _plaque.size.y)

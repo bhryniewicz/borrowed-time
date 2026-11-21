@@ -350,13 +350,25 @@ Generator: `python3 art/backroom/gen_m4_sprites.py` (siatki z `art/backroom/syst
 
 Bez nowych plików (istniejące wzory): etykiety obiektów mapy = `9p_wave`, cena towaru = `9p_pull` (`.rm-ptag`), `SOLD` = `9p_wave`, karta oferty = `9p_panel_permanent` (`.rm-offer`), okno Klucza = `9p_panel` + `9p_button_secondary(_hover)` (obrys `bone` wybranej opcji). Ikony grzechów na Maszynach (SIN MATCH) – są od M2 (`icon_sin_*`, `9p_tag_sin_match`). Kryształ na bryle Maszyny = `icon_crystal_*` ×2 przy prawym boku płyty (makieta ScreenCellar) – osobnego sprite'a 8×8 z `mechaniki/04` nie rysujemy (D56).
 
-## W grze – Maszyny v5 (pixel art, decyzja autora 19.11.2026) – przełącznik v3 ↔ v5
+## Historia – Maszyny v5 (pixel art, 19.11.2026) – zastąpione w całości przez v6 (paczka 3), pliki usunięte
 
 Paczka `borrowed-time-pulapki-v5` (11 z 12 Maszyn; `glass_walk` zostaje v3). Pliki: `assets/sprites/v5/machines/gra/trap-*.png` (96×96, Piwnica ×1, podstawa 2 px nad krawędzią), `hd/trap-*.png` (140–223 px, UI), `outline/trap-*-outline.png` (100×100, obrys `bone` 2 px z alfy), `gra|hd/trap-*-reduced.png` (placeholder krwi ograniczonej: `alarm/blood/scab/scab-dark/scab-deep` → `ash-light/panel/wall-seam/void-2/void`). Import: Lossless, bez mipmap, `fix_alpha_border` on; wpisy `filter: "nearest"`, `display_scale` 1,0, `style: "v5"`, `file_hd`.
 
 - **Przełącznik:** `python3 tools/art/machines_v5.py apply | revert | status | build`. `revert` przywraca 1:1 wpisy v3 z `art/v5_machines/manifest_v3_backup.json` (47 wpisów: `machine_<x>`, `_reduced`, `_outline`, `icon_machine_*`, `machine_hd_*`); pliki v3 i taśmy nie są ruszane.
 - **Kod:** wszystko po danych – `UiAssets.is_v5(id)`; `UiAssets.fit` dla v5 wybiera `file_hd` albo `file` w największej skali całkowitej mieszczącej się w kadrze (gotowa tekstura, bez skalowania ułamkowego). `MachineView` dla v5 nie gra taśm v3 (`_work`, `_idle_pulse`, `_backfire`): start pracy, wynik (`show_hit`) i odbicie Słoja = `MachineFx` (wstrząs ±2 px 0,15 s, błysk modulate 0 → 35% → 0: `alarm` Wyrok/Próba/odbicie, `grace` Pokuta; „Ogranicz ruch” – bez wstrząsu); puls bezczynności = miganie obrysu.
 - **DO NARYSOWANIA (v5):** taśmy pracy 11 Maszyn (z ofiarą w środku – dziś w v5 ofiary nie widać w Maszynie), prawdziwe `_reduced`, `glass_walk`, odbicie Słoja Krwi, puls bezczynności.
+
+## W grze – Maszyny v6 (pixel art z animacją, D266, 19.11.2026) – wszystkie 12 Maszyn (paczka 3)
+
+Paczka `~/Downloads/borrowed-time-pulapki-i-tla 3/pulapki` (zastępuje paczki 1 i 2 – ich pliki `v6/`, `v6_2/` usunięte – oraz v5, także Glass Walk). Płótno 128×128 (bryła ~92 px, zmiękczona, półprzezroczyste smugi ruchu i cząsteczki – celowo, harness: `dimmed_globs` `assets/sprites/v6_3/**`), podstawa (64, 127). Pliki: `assets/sprites/v6_3/machines/{idle,work,outline}` (import Lossless, bez mipmap, `fix_alpha_border` on), `assets/anim/v6_3_machines/trap-*.tres` (SpriteFrames: `idle` 1 kl., `work` 16 kl. 13 fps pętla, `idle_reduced`, `work_reduced`). **W taśmie `work` jest ofiara** – ofiara, która doszła do pracującej Maszyny, znika od razu (`Damned.play_walk(..., hide_now)` + `MachineView.is_working()`); podchodzące i czekające przy pierścieniach bez zmian.
+- **Piwnica:** płótno ×`floor_scale` 1,225 (autor 19–20.11: ≈157×157 px; pasek cyklu 5 px nad bryłą – `MachineView._lift`; kolumny posadzki co 204 px, D268), filtr `floor_filter: "linear"` (porównanie z Nearest ×1,1: Nearest dubluje co 10. rząd – nierówne pręty klatek i łańcuchy; zrzuty `~/Downloads/v3-zrzuty/pulapki-v6-3/`), podstawa płótna na punkcie (48, 94) płyty 96×96 (`MachineView.V6_BASE`), obrys ×1,1 z marginesem 2 px pliku. Pomocnik przy Maszynie 4 px dalej w lewo (`FloorView.HELPER_DX` 0, było +4).
+- **Ruch:** po końcu cyklu `work` dogrywa do kl. 15 i wraca do `idle`; „Ogranicz ruch” = klatka 0 `work`; światło/wstrząs/krew tylko w klatkach – `MachineFx` (wstrząs i błysk v5) usunięty, bez hit-stopu i taśmy odbicia Słoja (sam napis −m:ss); efekty łupu zostają. Puls bezczynności (`idle_long`) = miganie obrysu.
+- **UI (Warsztat, listy, karty):** `idle` w skali całkowitej ×1–×2 (`ui_max_scale` 2, `UiAssets.is_pixel` → `_fit_pixel`); `floor_scale` nie dotyczy UI.
+- **Dopasowanie:** po id/nazwie (`key_chest`→`key-box`, `sand_cage`, `acid_vat`, `blood_jar`, `breath_chamber`, `clock_collar`, `iron_maiden`, `needle_chair`, `coil_of_fate`→`tesla-coil`, `glass_walk`→`glass-path`), po wyglądzie (`cage_of_shame`→`gibbet`, `great_wheel`→`rack`). Bez importu (gra nie ma tych Maszyn): `brand`, `cage`, `gate`, `guillotine`, `guillotine-2`, `key-glass`, `mirrors`, `pendulum`, `press`, `scale`, `stocks`, `trapdoor`, `vials`, `well`.
+- **Narzędzie:** `python3 tools/art/machines_v6.py build|apply|revert|status` (`revert` → v3 z `art/v5_machines/manifest_v3_backup.json`, 51 wpisów; pliki v3 i taśmy v3 zostają w repo właśnie dla `revert`).
+- **DO NARYSOWANIA:** prawdziwe `_reduced` taśm i idle (dziś placeholder: piksele krwi → neutralne tokeny, status `placeholder`; paczka nie ma wersji bez krwi) – szczególnie `blood_jar`, `iron_maiden`, `needle_chair`, `rack`, `glass_path`, `breath_chamber`, `gibbet`; taśma odbicia Słoja Krwi; Q-323.
+
+
 
 ## W grze – 12 Maszyn, Stół kreślarski, Q-093 (M5 faza A, 03.11.2026, status `placeholder`)
 

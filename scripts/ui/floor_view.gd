@@ -23,6 +23,9 @@ const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
 const CARD := preload("res://scenes/ui/components/survivor_card.tscn")
 const CARD_GAP := 40  # karta: dolna krawędź 40 px nad płytą Maszyny (nad paskiem cyklu), środkiem nad Maszyną
 const M6_EVERY_S := 0.25
+## Pomocnik przy lewej krawędzi płyty Maszyny: prawa krawędź kontrolki na x płyty + HELPER_DX
+## (autor 19–20.11: Maszyny ≈157 px – pomocnik dalej od bryły).
+const HELPER_DX := -13
 const FETCH_BELOW_RING := 48  # pomocnik staje pod ofiarą przy pierścieniu (pod plakietką Ciężaru), px ekranu
 const FLOOR_POS := Vector2(60, 60)
 ## Piwnica v4 (Z05, D222): tło całego pola 1548×1080 (`cellar_floor_v4`) – dawne `cellar_floor` leży w nim w (66, 4)
@@ -107,8 +110,8 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		else:
 			v.sync(m)
 		v.position = _base_of(m.get("cells", []), cells) - Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)
-		# v5 (pixel art, 19.11.2026): Maszyna stoi wprost na posadzce – bez podestu v3 (powrót: machines_v5.py revert)
-		if (m.get("cells", []) as Array).size() > 1 and not _plinths.has(id) and not MachineFx.is_v5(v.art):
+		# v5/v6 (pixel art, 19.11.2026): Maszyna stoi wprost na posadzce – bez podestu v3 (powrót: machines_v5.py revert)
+		if (m.get("cells", []) as Array).size() > 1 and not _plinths.has(id) and not UiAssets.is_pixel(v.art):
 			_plinths[id] = _plinth(m.get("cells", []), cells)
 	for id: int in _views.keys():
 		if not seen.has(id):
@@ -141,7 +144,8 @@ func sync_m6() -> void:
 			hv.pressed.connect(func(id: int) -> void: helper_pressed.emit(id))
 			_helper_views[hid] = hv
 		hv.sync(h)
-		var at := v.position + Vector2(-HelperView.SIZE.x + 4, MachineView.SIZE.y - HelperView.SIZE.y)
+		# Maszyny v6 ×1,1 (autor 19.11): pomocnik 4 px dalej w lewo (było −SIZE.x + 4) – nie wchodzi na bryłę
+		var at := v.position + Vector2(-HelperView.SIZE.x + HELPER_DX, MachineView.SIZE.y - HelperView.SIZE.y)
 		hv.position = UiBits.snap(at, HelperView.SCALE)
 	for id: int in _helper_views.keys():
 		if not seen.has(id):
@@ -336,7 +340,9 @@ func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 	d.set_victim(victim)
 	(walk_layer if walk_layer != null else _fx).add_child(d)
 	d.position = from
-	d.play_walk(v.base_point() - Vector2(0, MachineView.SIZE.y * 0.25))
+	# v6: Maszyna gra `work` z ofiarą w klatkach – ofiara, która doszła, znika od razu (bez podwójnej ofiary)
+	d.play_walk(v.base_point() - Vector2(0, MachineView.SIZE.y * 0.25),
+		func() -> bool: return is_instance_valid(v) and v.is_working())
 	for i in range(_walks.size() - 1, -1, -1):
 		if not is_instance_valid(_walks[i]):
 			_walks.remove_at(i)

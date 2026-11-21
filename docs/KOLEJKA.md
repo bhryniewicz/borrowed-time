@@ -367,10 +367,10 @@ Blokuje: nie.
 Aktualizacja 15.11 (decyzja autora przy P-099): **priorytet (1) `streak.break_on_spare` i (2) `streak.marked_years_per_level`** (Krwawa Godzina powtarzalna = dane: `years.blood_hour_cooldown_s`). Pozycje (3), (4), (5) – później; (6) `profile.style_engines` – niepotrzebne (wariant B odrzucony).
 Zrobione 15.11 (mechanik): (1) `streak.break_on_spare` (false) – `StreakSystem.on_spare()` z `ResolveSystem._spare`, `streak_changed {reason: "spare"}`; (2) `streak.marked_years_per_level` (0.0) – `StreakSystem.marked_years(base, level)` w `_kill` i w podglądzie `victim.marked_years.kill`. Obie w `balance.json → streak` (`_note_q308`, ROBOCZE), `--override=streak.break_on_spare=true` działa (JSON bool). Testy `tests/unit/test_streak_style_switches.gd` (wył./wł.). Otwarte: (3)–(5).
 
-### Q-323 · od: kustosz (D263–D265) → do: animator / grafik · 2026-11-19
-Potrzeba: taśmy pracy v5 dla 12 Maszyn (z ofiarą w środku – dziś ofiary na Maszynie v5 nie widać; teraz tylko efekt `MachineFx`); prawdziwe `_reduced` v5 (najsłabsze: `blood_jar`, `rack`, `needle_chair`); odbicie Słoja Krwi i puls bezczynności v5.
-Po co: v5 ma placeholdery zamiast animacji i trybu krwi ograniczonej.
-Kontrakt: `data/assets.json` (`"style": "v5"`), `tools/art/machines_v5.py`.
+### Q-323 · od: kustosz (D263–D266) → do: animator / grafik · 2026-11-19 (zaktualizowane po D266, paczka 3)
+Stan: komplet 12 Maszyn w v6 z animacją pracy (16 kl.), Glass Walk też. Autor 19.11: prawdziwe `_reduced` (dziś placeholdery dla `blood_jar`, `iron_maiden`, `needle_chair`, `rack`, `glass_walk`, `breath_chamber`, `gibbet`) **na razie niepotrzebne**; taśma odbicia Słoja – może zostać sam napis −m:ss.
+Potrzeba (odłożona): `_reduced` Maszyn v6, gdy autor poprosi.
+Kontrakt: `data/assets.json`, `tools/art/machines_v6.py`.
 Blokuje: nie.
 
 ### Q-324 · od: kustosz (D264) → do: analityk · 2026-11-19

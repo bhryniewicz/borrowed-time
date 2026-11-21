@@ -22,14 +22,14 @@
     "tick_display_hz": 4
   },
   "floor": {
-    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 400] (makieta ScreenCellar Q-048 [400, 340] + 60 – autor 16.11: Maszyny niżej) · M5 (Q-092c): debug_crystal_tier1 false – slot kryształu tylko tier II+; true działa wyłącznie w buildzie debug (narzędzie, --override) · autor 19.11: one_cell_per_machine true – każda Maszyna stoi w jednym miejscu siatki, slot_size liczy się tylko do Gniazd (false = para/kwadrat 2×2 jak dotąd)",
+    "_note": "M2 · mechaniki/03 §2.5–2.6 · M1 (siatka 160/180, 15 miejsc; autor 19.11: cell_w_px 204 – Maszyny v6 ×1,1 i pomocnicy obok nie nachodzą na siebie; 5 kolumn do x 1420), M4 (start 4 Gniazda). ROBOCZE: origin_px [400, 440] (makieta ScreenCellar Q-048 [400, 340] + 100 – autor 16.11 +60, 19.11 +40: Maszyny niżej) · M5 (Q-092c): debug_crystal_tier1 false – slot kryształu tylko tier II+; true działa wyłącznie w buildzie debug (narzędzie, --override) · autor 19.11: one_cell_per_machine true – każda Maszyna stoi w jednym miejscu siatki, slot_size liczy się tylko do Gniazd (false = para/kwadrat 2×2 jak dotąd)",
     "cols": 5,
     "rows": 3,
-    "cell_w_px": 160,
+    "cell_w_px": 204,
     "cell_h_px": 180,
     "origin_px": [
       400,
-      400
+      440
     ],
     "slots_start": 4,
     "debug_crystal_tier1": false,

@@ -11,9 +11,9 @@
     "anim_check_tool": "tools/art/anim_v3.py"
   },
   "png_semi_alpha": {
-    "_note": "CLAUDE.md: jedyne wyjatki od zakazu przezroczystosci. bulb_glow: piksele w kolorze bulb-glow (RGB bone) z dowolna alfa. dimmed: przygaszone ikony niewyrytych perkow (Drzewo Blizn, 60/28/50 %) – kolory palety z dowolna alfa.",
+    "_note": "CLAUDE.md: jedyne wyjatki od zakazu przezroczystosci. bulb_glow: piksele w kolorze bulb-glow (RGB bone) z dowolna alfa. dimmed: przygaszone ikony niewyrytych perkow (Drzewo Blizn, 60/28/50 %) – kolory palety z dowolna alfa. Maszyny v6 wariant 3 (assets/sprites/v6_3, 19.11.2026): rozmycie ruchu i czasteczki z alfa w kolorach palety – celowe wg paczki („nie proguj alfy”).",
     "bulb_glow_globs": ["assets/**/*bulb_glow*.png", "assets/**/*glow*.png"],
-    "dimmed_globs": ["assets/**/scar_tree/*_dim*.png", "assets/**/*_dimmed*.png"]
+    "dimmed_globs": ["assets/**/scar_tree/*_dim*.png", "assets/**/*_dimmed*.png", "assets/sprites/v6_3/**/*.png"]
   },
   "png_ignore_globs": ["assets/**/_*.png"],
   "forbidden_exempt_autoloads": ["save.gd", "settings.gd", "db.gd", "rng.gd"],

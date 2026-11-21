@@ -87,10 +87,10 @@ func _apply_art() -> void:
 	if _art_id == &"":
 		return
 	var aid := UiAssets.blood_variant(_art_id)
-	_art.texture = UiAssets.texture(aid, Vector2i(86, 87))
-	if UiAssets.is_v5(aid):  # Maszyny v5: pixel art w skali całkowitej w kadrze
+	if UiAssets.is_pixel(aid):  # Maszyny v5/v6: pixel art w skali całkowitej w kadrze
 		UiAssets.fit(_art, aid, ART.size - Vector2(8, 8))
 		return
+	_art.texture = UiAssets.texture(aid, Vector2i(86, 87))
 	UiAssets.apply_filter(_art, aid)
 
 

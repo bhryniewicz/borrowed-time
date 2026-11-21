@@ -715,6 +715,17 @@ Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – auto
 | D264 | **Jedno pole siatki na Maszynę** (ROBOCZE) | `floor.one_cell_per_machine: true` w `data/balance.json`: każda Maszyna zajmuje 1 miejsce posadzki (siatka 5×3, równe rzędy). | `slot_size` (1/2/4) liczy się tylko do Gniazd (`Run.slots_used`). Zastępuje parę / kwadrat 2×2 (`mechaniki/03` §2.6); `false` = stare zachowanie. Wpływ na balans do zmierzenia (Q-323). |
 | D265 | **Ofiary mniejsze o 20%** | `display_scale` 0,5 → **0,4** dla wpisów `victim_*` v3 w Piwnicy (manifest). | Tylko manifest, bez zmian kodu. |
 
+### 2.40 Decyzje autora z 19.11.2026 (Maszyny v6, tła postaci v6)
+
+Źródło: **decyzja autora 19.11.2026** (wdrożone w kodzie przez Reżysera).
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D266 | **Maszyny v6 – pixel art z animacją pracy** (zastępuje v5 z D263 dla wszystkich 12 Maszyn; aktualizacja 19.11: paczka 3) | Paczka `~/Downloads/borrowed-time-pulapki-i-tla 3/pulapki` (warianty 1 i 2 usunięte). Płótno 128×128 (bryła ~92 px, zmiękczona, półprzezroczyste krawędzie ruchu, podstawa (64, 126)); w Piwnicy **×1,225 (płótno ≈157 px; autor 19–20.11), filtr Linear** (pola manifestu `floor_scale`/`floor_filter`, czyta tylko `MachineView`; Nearest przy skali niecałkowitej dubluje rzędy), zakotwiczone podstawą jak v5. SpriteFrames: `idle` (1 kl.) + `work` (16 kl., 13 fps, pętla) + `_reduced`; po końcu cyklu `work` dogrywa do kl. 15 i wraca do `idle`. W taśmie `work` jest ofiara – ofiara dochodząca do pracującej Maszyny znika od razu (`Damned.play_walk` + `MachineView.is_working()`). Glass Walk ma grafikę v6 (`trap-glass-path`). Dopasowanie po wyglądzie: `cage_of_shame` → gibbet, `great_wheel` → rack. Usunięty wstrząs/błysk `MachineFx` (`machine_fx.gd` usunięty). Bez taśmy odbicia Słoja (sam napis −m:ss – autor 19.11: może zostać). „Ogranicz ruch” = klatka 0 `work`. UI (Warsztat, karty): idle w skali całkowitej ×1–×2 (`ui_max_scale` 2). Krew ograniczona: placeholder (piksele krwi → neutralne tokeny), status `placeholder` – autor 19.11: prawdziwe wersje na razie niepotrzebne. | Narzędzie `tools/art/machines_v6.py` (`build/apply/revert/status`, tylko wariant 3); `revert` → v3 z `art/v5_machines/manifest_v3_backup.json`. Pliki: `assets/sprites/v6_3/machines/{idle,work,outline}`, `assets/anim/v6_3_machines/*.tres`. Kod: `scripts/ui/machine_view.gd`, `floor_view.gd`, `damned.gd`, `ui_assets.gd`. Pułapki z paczki bez Maszyny w grze (brand, cage, gate, guillotine(-2), key-glass, mirrors, pendulum, press, scale, stocks, trapdoor, vials, well) – nie importowane. Q-323. |
+| D268 | **Rozmiary postaci i odstęp Maszyn w Piwnicy** (autor 19.11.2026) | Ofiara ok. 100 px (`Damned.FIG_ZOOM` 1,39 ponad `display_scale` 0,4 z D265 – tylko Piwnica), Kat 104 px, Spowiednik 95 px (20.11: −10%; `HelperView.FIG_H`; pozy `helper_<k>_small_hd`/`_back_hd` z paczki pomocników v5, zmniejszane Linear + mipmapy). Odstęp kolumn siatki posadzki `floor.cell_w_px` 160 → **204** (5 kolumn do x 1420) – pomocnicy nie nachodzą na sąsiednie Maszyny v6 ≈157 px; pomocnik 13 px na lewo od płyty (`FloorView.HELPER_DX` −13). | ROBOCZE (wygląd). Inne ekrany rysują ofiary i pomocników z manifestu bez zmian. |
+
+---
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -864,6 +875,8 @@ Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – auto
 | Paleta UI: liczba tokenów | 17 tokenów (CLAUDE.md, STYL_GRAFICZNY, D175) | D262 (15.11.2026) | **21 tokenów** (+ `void-deep`, `iron-shadow`, `scab-dark`, `scab-deep`) |
 | Maszyny: styl grafiki | D175: Maszyny jako ilustracja tuszem v3 (linear) | D263 (19.11.2026) | **Maszyny v5 pixel art (Nearest, skala całkowita)**; v3 w repo, przełącznik `tools/art/machines_v5.py` |
 | Maszyny: zajmowanie posadzki | `mechaniki/03` §2.6 (M2): 2 Gniazda = 2 miejsca w rzędzie, 4 = kwadrat 2×2 | D264 (19.11.2026) | **1 miejsce na Maszynę** (`floor.one_cell_per_machine`, ROBOCZE); `slot_size` tylko do Gniazd |
+| Maszyny: styl grafiki (v5→v6) | D263: Maszyny v5 pixel art 96×96, praca = efekt `MachineFx` | D266 (19.11.2026, paczka 3) | **Maszyny v6** (128×128, ×1,225 ≈ 157 px Linear w Piwnicy, animacja `work` 16 kl. 13 fps z ofiarą); wszystkie 12 Maszyn; `tools/art/machines_v6.py` |
+| Piwnica: odstęp kolumn Maszyn | `floor.cell_w_px` 160 | D268 (19–20.11.2026) | **204** |
 
 ## 4. Otwarte pytania (autor nie rozstrzygnął)
 

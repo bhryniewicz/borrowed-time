@@ -18,9 +18,13 @@
 # zaznaczenie Maszyny (klik Maszyny → potem klik ofiary) = obrys jak przy celu; podwójny klik → `double_pressed`.
 # Feedback 14.11 (Z14 L3, Q-292): Hartowanie – znacznik w lewym dolnym rogu płyty: po jednym rombie `bone` (obrys
 # `ink`) na poziom `machines[].temper`; podpowiedź `TEMPERED · LEVEL n` (pełne liczby w panelu szczegółów).
-# v5 (19.11.2026, tools/art/machines_v5.py): wpis `art` z `style: v5` → pixel art 96×96 ×1, bez taśm v3 (`work`,
-# `idle_pulse`, `backfire`); praca/wynik/odbicie = efekt MachineFx (wstrząs + błysk), puls bezczynności = miganie
-# obrysu. Po `revert` (wpis v3) wszystko jak wcześniej.
+# v6 (19.11.2026, D266, tools/art/machines_v6.py, paczka `borrowed-time-pulapki-i-tla 3`): wpis `style: v6` →
+# płótno 128×128 (podstawa (64, 126) pliku na V6_BASE płyty) rysowane ×`floor_scale` z manifestu (autor 19.11: +10%,
+# 1,1 → 141 px) z filtrem `floor_filter`; SpriteFrames z wpisu `art`: idle (1 kl.) / work (16 kl., 13 fps, pętla, z
+# ofiarą w klatkach) + `_reduced`; po końcu cyklu `work` dogrywa do ostatniej klatki i wraca do `idle`. Ruch, światło
+# i krew są w klatkach – bez wstrząsu/błysku z kodu (dawny MachineFx v5 usunięty), bez hit-stopu i taśmy odbicia
+# (sam napis). „Ogranicz ruch” – UiAnim trzyma klatkę 0 `work`. `is_working()` – FloorView ukrywa wtedy ofiarę, która
+# doszła do Maszyny (ofiara jest już w taśmie). Puls bezczynności (`idle_long`) = miganie obrysu.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -32,6 +36,7 @@ const SCALE := 2
 const SIZE := Vector2(96, 96)
 const BAR := Vector2(64, 3)  # D239: 64×3 (Z12: 64×6, makieta v4 `.cyc`; pierwotnie 60×10)
 const BAR_Y := -8  # D239: 5 px nad bryłą (było .cyc top:-14)
+const BAR_GAP := 5  # v6: odstęp paska od góry bryły
 const PULL_Y := -36  # .cl-pull top:-36
 const LOOT_Y := -30  # .cl-loot top:-30 (-50 nad paskiem)
 const LOOT_Y_BAR := -44  # D239: łup tuż nad cieńszym paskiem (było −50)
@@ -43,6 +48,10 @@ const CRYSTAL_RIGHT := -6  # makieta: right:-6, top: 35% wysokości bryły
 const CRYSTAL_TOP := 34
 const V3_PLATE_PX := 192.0  # bryła Maszyny HD v3 w pliku (192×192 → płyta 96×96)
 const TEMPER_AT := Vector2(4, 80)  # lewy dolny róg płyty 96×96
+const V6_BASE := Vector2(48, 94)  # v6: punkt płyty 96×96, na którym stoi podstawa płótna (2 px nad krawędzią)
+const V6_FOOT := Vector2(64, 126)  # v6: podstawa w płótnie 128×128 (paczka: środek dołu, y ≈ 125–127)
+const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − płótno) / 2)
+const IDLE_BLINK_S := 0.5  # puls bezczynności v6: obrys miga co tyle (zamiast taśmy idle_pulse v3)
 const TEMPER_PIP := 8  # romb 8×8 px ekranu (schodki 2 px), odstęp 2
 
 var machine_id := -1
@@ -91,11 +100,11 @@ var _back_t := 0.0
 var _curse: PanelContainer  # M8: STALLED m:ss / DOOMED
 var _curse_l: Label
 var _curse_sig := ""
-var _v5 := false
-var _fx_t := -1.0  # v5: czas od startu efektu MachineFx (<0 = brak)
-var _fx_col := Color.WHITE
+var _v6 := false
+var _zoom := 1.0  # v6: `floor_scale` wpisu `art` (tylko Piwnica)
+var _lift := 0.0  # v6: o ile pasek cyklu i łup idą wyżej, żeby nie chowały się za powiększoną bryłą (autor 20.11)
+var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var _blink_t := 0.0
-var _was_active := false
 
 
 func _ready() -> void:
@@ -174,13 +183,26 @@ func setup(m: Dictionary) -> void:
 	var def := DB.machine(StringName(str(m.get("def", "")))) as MachineDef
 	art = def.art_id if def != null else &""
 	tooltip_text = tr(def.name_key) if def != null else ""
-	_v5 = MachineFx.is_v5(art)
-	UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)  # v3 (G5): obrys 200×200 → 100×100
-	_outline.position = OUTLINE_OFF
-	UiAssets.set_sprite(_pulse, StringName("%s_outline" % art), SCALE)  # kadr 50×50 jak klatka taśmy idle_pulse
-	_pulse.position = OUTLINE_OFF
+	var e := UiAssets.entry(art)
+	_v6 = String(e.get("style", "")) == "v6"
+	_zoom = float(e.get("floor_scale", 1.0)) if _v6 else 1.0
+	_lift = 0.0
+	if _v6:  # pasek BAR_GAP px nad górą bryły (obrys alfa idle ×_zoom), nie w stałym BAR_Y nad płytą
+		var tex := UiAssets.texture(art)
+		var top := V6_BASE.y - (V6_FOOT.y - CellarArt.bbox(tex, String(art)).position.y) * _zoom
+		_lift = maxf(0.0, roundf(BAR_Y - (top - BAR_GAP - BAR.y)))
+	_bar.position.y = BAR_Y - _lift
+	_layout_bubbles()
+	if _v6:
+		_place_v6(_outline, StringName("%s_outline" % art))
+		_place_v6(_pulse, StringName("%s_outline" % art))
+	else:
+		UiAssets.set_sprite(_outline, StringName("%s_outline" % art), SCALE)  # v3 (G5): obrys 200×200 → 100×100
+		_outline.position = OUTLINE_OFF
+		UiAssets.set_sprite(_pulse, StringName("%s_outline" % art), SCALE)  # kadr 50×50 jak klatka taśmy idle_pulse
+		_pulse.position = OUTLINE_OFF
 	# v3 (A1/G5): kadr idle_pulse 238×238 przy bryle 192×192 – ×0,5 (119×119), wyśrodkowany na płycie 96×96
-	var pf: Texture2D = null if _v5 else CellarArt.frame0(StringName("%s_idle_pulse" % art), &"idle_pulse")
+	var pf: Texture2D = null if _v6 else CellarArt.frame0(StringName("%s_idle_pulse" % art), &"idle_pulse")
 	if pf != null and pf.get_width() > 64:
 		_pulse.custom_minimum_size = (Vector2(pf.get_size()) * SIZE.x / V3_PLATE_PX).round()
 		_pulse.size = _pulse.custom_minimum_size
@@ -202,11 +224,8 @@ func sync(m: Dictionary) -> void:
 	if pulsing != _pulse.visible:
 		_pulse.visible = pulsing
 		_blink_t = 0.0
-		if pulsing and not _v5:
+		if pulsing and not _v6:
 			_pulse_anim.play(StringName("%s_idle_pulse" % art), &"idle_pulse")
-	if _v5 and active and not _was_active:
-		_start_fx()
-	_was_active = active
 	_sync_crystal(str(m.get("crystal", "")))
 	_sync_series(m, state)
 	_sync_curse(m)
@@ -277,10 +296,7 @@ func show_backfire(removed_s: float) -> void:
 	_pop.visible = true
 	_pop_t = float(DB.balance.get_value("ui.loot_pop_s", 0.0))
 	_place_pop(0)
-	if _v5:
-		_start_fx(Pal.ALARM)
-		return
-	if Settings.reduce_motion:
+	if Settings.reduce_motion or _v6:  # v6: brak taśmy odbicia – sam napis
 		return
 	var anim := &"backfire" if Settings.blood_mode == &"full" else &"backfire_reduced"
 	if _anim.play(StringName("%s_%s" % [art, anim]), anim):
@@ -402,8 +418,7 @@ func show_loot(outcomes: Array) -> void:
 
 ## Klatka wyniku (`hit_frame`) i hit-stop tylko wizualny (`ui.hit_stop_s`; bez niego przy „Ogranicz ruch”).
 func show_hit() -> void:
-	if _v5:
-		_start_fx()
+	if _v6:  # v6: wynik widać w taśmie pracy – bez zamrożenia klatki
 		return
 	var work := &"work_reduced" if Settings.blood_mode != &"full" else &"work"
 	if not _anim.is_playing(work):
@@ -430,37 +445,46 @@ func base_point() -> Vector2:
 	return position + Vector2(SIZE.x * 0.5, SIZE.y)
 
 
-## v5: wstrząs + błysk MachineFx (kolor rodziny albo `col`).
-func _start_fx(col: Variant = null) -> void:
-	_fx_col = col if col is Color else MachineFx.flash_color(str(machine.get("family", _family())))
-	_fx_t = 0.0
+## v6: Maszyna gra taśmę `work` (z ofiarą w klatkach; także dogrywanie po końcu cyklu i klatka 0 przy „Ogranicz
+## ruch”) – FloorView nie pokazuje wtedy ofiary, która doszła do tej Maszyny.
+func is_working() -> bool:
+	return _v6 and String(_mode).begins_with("work")
 
 
-func _family() -> String:
-	var def := DB.machine(StringName(str(machine.get("def", "")))) as MachineDef
-	return String(def.family) if def != null else ""
+## v6: grafika `id` (płótno 128×128 albo obrys z marginesem) ×_zoom, podstawa płótna na V6_BASE, filtr `floor_filter`.
+func _place_v6(r: TextureRect, id: StringName) -> void:
+	UiAssets.set_sprite(r, id)
+	var ts := Vector2(r.texture.get_size())
+	var pad := (ts - Vector2(V6_FRAME, V6_FRAME)) * 0.5
+	r.custom_minimum_size = (ts * _zoom).round()
+	r.size = r.custom_minimum_size
+	r.position = (V6_BASE - (V6_FOOT + pad) * _zoom).round()
+	var f := String(UiAssets.entry(art).get("floor_filter", ""))
+	if f == "linear":
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	elif f == "nearest":
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 
-func _process_v5(delta: float) -> void:
+func _process_blink(delta: float) -> void:
 	if _pulse.visible:
 		_blink_t += delta
 		_pulse.self_modulate.a = 1.0 if Settings.reduce_motion \
-			or int(_blink_t / MachineFx.IDLE_BLINK_S) % 2 == 0 else 0.0
-	if _fx_t < 0.0:
-		return
-	_fx_t += delta
-	_sprite.position = MachineFx.shake_offset(_fx_t)
-	var a := MachineFx.flash_amount(_fx_t)
-	_sprite.modulate = Color.WHITE.lerp(Color(_fx_col.r * 2.0, _fx_col.g * 2.0, _fx_col.b * 2.0), a)
-	if _fx_t >= maxf(MachineFx.SHAKE_S, MachineFx.FLASH_S):
-		_fx_t = -1.0
-		_sprite.position = Vector2.ZERO
-		_sprite.modulate = Color.WHITE
+			or int(_blink_t / IDLE_BLINK_S) % 2 == 0 else 0.0
 
 
 func _process(delta: float) -> void:
-	if _v5:
-		_process_v5(delta)
+	if _v6:
+		_process_blink(delta)
+		if _finishing > 0:
+			var last := _anim.frame_count() - 1
+			if str(machine.get("state", "idle")) == "active":  # nowy cykl przed dograniem – praca trwa
+				_finishing = 0
+			elif _finishing == 1 and _anim.frame() >= last:
+				_finishing = 2
+			elif _finishing == 2 and _anim.frame() < last:  # ostatnia klatka pokazana – powrót do spoczynku
+				_finishing = -1
+				_apply_visual(true)
 	if _back_t > 0.0:
 		_back_t -= delta
 		if _back_t <= 0.0:
@@ -479,7 +503,7 @@ func _process(delta: float) -> void:
 
 
 func _place_pop(rise: int) -> void:
-	var y := LOOT_Y_BUBBLE if _pull.visible or _hint.visible else (LOOT_Y_BAR if _bar.visible else LOOT_Y)
+	var y := (LOOT_Y_BUBBLE if _pull.visible or _hint.visible else (LOOT_Y_BAR if _bar.visible else LOOT_Y)) - _lift
 	_pop.position = Vector2(roundf((SIZE.x - _pop.size.x) * 0.5), y - rise - _pop.size.y * 0.5)
 
 
@@ -492,18 +516,26 @@ func _apply_visual(force: bool) -> void:
 	var anim: StringName = (&"work" if active else &"idle")
 	if reduced:
 		anim = StringName("%s_reduced" % anim)
+	# v6: koniec cyklu – `work` gra dalej do ostatniej klatki, potem `_process` wraca do `idle` (_finishing = −1)
+	if _v6 and not active and _mode.begins_with("work") and _finishing >= 0 and not Settings.reduce_motion \
+			and _anim.frame_count() > 1:
+		if _finishing == 0:
+			_finishing = 1
+		return
 	var mode := StringName("%s:%s" % [anim, art])
 	if mode == _mode and not force:
 		return
 	_mode = mode
+	if _v6:  # v6: płótno 128×128 ×floor_scale, taśmy z SpriteFrames wpisu `art`
+		_finishing = 0
+		_place_v6(_sprite, StringName("%s_reduced" % art) if reduced else art)
+		if not _anim.play(art, anim):
+			_anim.stop()
+		return
 	UiAssets.set_sprite(_sprite, StringName("%s_reduced" % art) if reduced else art, SCALE)
 	_sprite.custom_minimum_size = SIZE  # v3 (G5): płyta zawsze 96×96 na ekranie (klatki v3 192×192 ×0,5)
 	_sprite.size = SIZE
 	_sprite.position = Vector2.ZERO
-	if _v5:  # v5: bez taśm v3 – sama grafika (Nearest z manifestu)
-		_anim.stop()
-		UiAssets.apply_filter(_sprite, art)
-		return
 	if not _anim.play(StringName("%s_work" % art), anim):
 		_anim.stop()
 	UiAssets.apply_filter(_sprite, StringName("%s_work" % art))
@@ -519,7 +551,7 @@ func _bubble(text: String) -> PanelContainer:
 func _layout_bubbles() -> void:
 	for p: Control in [_pull, _hint, _series]:
 		if p != null:
-			p.position = Vector2(roundf((SIZE.x - p.size.x) * 0.5), PULL_Y - maxf(0.0, p.size.y - 30.0))
+			p.position = Vector2(roundf((SIZE.x - p.size.x) * 0.5), PULL_Y - _lift - maxf(0.0, p.size.y - 30.0))
 	if _hint != null and _hint.visible:
 		_hint.position = hint_rect_at(hint_below, hint_lift).position - position
 	if _series != null and _pull != null and _series.visible and _pull.visible:

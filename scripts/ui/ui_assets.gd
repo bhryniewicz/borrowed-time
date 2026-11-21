@@ -170,7 +170,7 @@ static func boxed(id: StringName, box: Vector2, keep_aspect := true) -> TextureR
 
 
 static func fit(r: TextureRect, id: StringName, box: Vector2, keep_aspect := true) -> void:
-	if is_v5(id) and keep_aspect:
+	if is_pixel(id) and keep_aspect:
 		_fit_pixel(r, id, box)
 		return
 	r.texture = texture(id, Vector2i(maxi(2, int(box.x / 2.0)), maxi(2, int(box.y / 2.0))))
@@ -295,9 +295,15 @@ static func missing(id: StringName, size: Vector2i) -> Texture2D:
 
 # --- v5 (Maszyny pixel art, 19.11.2026; przełącznik tools/art/machines_v5.py) ------------------------------------
 ## Wpis w stylu v5: pixel art z ostrymi pikselami (filter nearest), w Piwnicy `file` (96×96 ×1), w UI `file_hd`
-## albo `file` – zawsze w skali całkowitej (fit), bez taśm v3 (MachineFx).
+## albo `file` – zawsze w skali całkowitej (fit), bez taśm v3.
 static func is_v5(id: StringName) -> bool:
 	return String(entry(id).get("style", "")) == "v5"
+
+
+## Maszyna pixel art (v5 albo v6, tools/art/machines_v6.py): w UI zawsze skala całkowita (`_fit_pixel`); v6 ma
+## `ui_max_scale` (instrukcja paczki: idle ×2–×3), żeby duże kadry nie robiły z 48 px klocków ×6.
+static func is_pixel(id: StringName) -> bool:
+	return String(entry(id).get("style", "")) in ["v5", "v6"]
 
 
 static func _tex_file(file: String) -> Texture2D:
@@ -338,6 +344,8 @@ static func _fit_pixel(r: TextureRect, id: StringName, box: Vector2) -> void:
 		if used.size.x <= 0 or used.size.y <= 0:
 			continue
 		var kk := mini(floori(float(bw) / used.size.x), floori(float(bh) / used.size.y))
+		if e.has("ui_max_scale"):
+			kk = mini(kk, int(e["ui_max_scale"]))
 		if kk >= 1:
 			src = im.get_region(used)
 			k = kk
