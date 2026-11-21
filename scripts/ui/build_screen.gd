@@ -550,7 +550,9 @@ func _fill_detail(d: MachineDef) -> void:
 	name_l.uppercase = true
 	col.add_child(name_l)
 	var prev: Dictionary = a.get("preview", {})
-	var text := tr(d.desc_key).format(prev.get("desc_args", d.desc_args))
+	# bez `preview.desc_args` – liczby ze specyfikacji Maszyny przez TextFmt (nie surowe `["@loot_mult", "mult"]`)
+	var text := tr(d.desc_key).format(prev["desc_args"]) if prev.has("desc_args") \
+		else TextFmt.desc(d.desc_key, d.desc_args, d)
 	if d.rule_key != "":
 		text += " " + TextFmt.text(d, "rule_key")
 	var desc := UiBits.label(text, &"LabelBody", Pal.BONE_SHADE)
