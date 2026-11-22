@@ -4312,6 +4312,7 @@
       ],
       "filter": "linear"
     },
+    {"id": "menu_graveyard_loop", "file": "assets/anim/menu_graveyard/menu_graveyard_loop.png", "category": "Animacje", "size": [1106, 618], "frames": 48, "fps": 10, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": null, "gore": "light", "spriteframes": "assets/anim/menu_graveyard/menu_graveyard.tres", "animations": ["loop"], "status": "placeholder", "filter": "nearest", "source": "art/menu/cmentarz-petla.gif (21.11.2026, siatka 8x6)", "note": "Tło menu głównego – pętla 4,8 s, skala cover; brak wariantu _reduced (ROBOCZE)"},
     {
       "id": "hourglass_rain_tumble_small_far",
       "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_far.png",
