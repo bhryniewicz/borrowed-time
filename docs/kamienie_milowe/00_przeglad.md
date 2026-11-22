@@ -115,7 +115,7 @@ docs/          STAN.md KOLEJKA.md DECYZJE.md SLOWNIK.md mechaniki/ perki/ grafik
 | 2 | `Rng` | `rng.gd` | master seed + **osobny strumień na system**: `Rng.stream("victims")`, `"trials"`, `"alembic"`, `"envelopes"`, `"marked"`, `"offers"`, `"shackles"`, `"upgrade"`. `roll(stream, p) -> bool`, `pick_weighted(stream, Array[[item, w]])`, `randi_range(stream, a, b)`. Seed w save i w logu zdarzeń. |
 | 3 | `EventBus` | `event_bus.gd` | wszystkie globalne sygnały + `emit(name: StringName, payload: Dictionary)` który (a) emituje sygnał o tej nazwie, (b) dopisuje do dziennika `{t_tick, t_sand, life, name, payload}` jeśli dziennik włączony (`--log-events=path.jsonl` albo `EventBus.enable_log(path)`). |
 | 4 | `DB` | `db.gd` | rejestr danych: ładuje `data/**/*.tres` przez `DirAccess`, `DB.machine("key_box")`, `DB.machines_by_family(family)`, `DB.balance` (instancja `Balance` z `balance.json` + nadpisania), `DB.stats`, `DB.effects`. Walidatory danych uruchamiane na starcie w trybie debug i w harnessie. |
-| 5 | `Settings` | `settings.gd` | `user://settings.cfg`: `blood_mode` (`full`/`reduced`), `reduce_motion`, `screen_shake`, głośności, `locale`, rozdzielczość/okno. Sygnał `changed(key)`. |
+| 5 | `Settings` | `settings.gd` | `user://settings.cfg`: `reduce_motion` (`blood_mode` usunięte, D270), `screen_shake`, głośności, `locale`, rozdzielczość/okno. Sygnał `changed(key)`. |
 | 6 | `Meta` | `meta.gd` | stan **trwały**: Blizny, `perks_owned`, `perks_paid`, odblokowane postacie, postęp celów postaci, `lives_played`, statystyki łączne, `tutorial_flags`, `circle_unlocked`, `machines_known` (sylwetki w drzewku). Da się załadować z pliku na starcie (`--meta=path.json`). |
 | 7 | `Run` | `run.gd` | stan **bieżącego życia** (czysty słownik + typowane pola): piasek, Krew, Dusze, Złom, kryształy, Gniazda, Maszyny na posadzce, ofiary przy pierścieniach i w rynnie, pomocnicy, Chór, Alembik, Trofea, Haki, Ręka, efekty czasowe, Lata, Kajdany, profil runu, postać, czas życia w tickach. **Trzyma instancje systemów** i woła `tick()` na każdym w stałej kolejności. |
 | 8 | `Hourglass` | `hourglass.gd` | upływ piasku w tickach, stos pauz, mnożniki tempa, limit +1 s/zabójstwo, alarm, `life_ended` przy 0. Zob. M1. |
@@ -220,7 +220,7 @@ Tryb headless: `godot --headless --path . -s scripts/sim/headless_runner.gd -- -
 - Dane: `.tres` dla definicji (edytowalne w inspektorze), `balance.json` dla parametrów, `stats.json` i `effects_catalog.json` dla kontraktów. Każda liczba w danych ma komentarz/pole `note` ze źródłem (np. `"Kolejka v3 §2"`) i `# ROBOCZE` gdy nieustalona.
 - Sygnały zamiast odwołań w górę; `EventBus.emit()` zamiast własnych sygnałów globalnych.
 - Efekty (perki, karty, kryształy, Kajdany, postacie, Pokój Ofiary) to **wpisy z `effects_catalog.json`** wykonywane przez `EffectSystem` na statach z `stats.json`. Nowy efekt = najpierw wpis `planned` (projektant perków może już go użyć), potem kod + test → `implemented`.
-- Krew: każdy krwawy element ma wariant `_reduced`; `BloodStain` osobny węzeł; `Settings.blood_mode` sprawdzany przez komponent, nie przez system.
+- Krew zawsze pełna (D270): bez wariantów `_reduced`, bez trybu krwi, bez plam `BloodStain`/rozbryzgu `gore_splash`.
 - UI: kolory tylko `Pal.*`; bez gradientów, zaokrągleń, antyaliasingu, przezroczystości (wyjątki: `bulb-glow`, przygaszone ikony perków); skale całkowite, Nearest. Ilustracje świata v3 (D175): wpis w `data/assets.json` z `filter: "linear"` + `display_scale`, przezroczystość i AA dozwolone; krew z `_reduced`.
 - Przed większą zmianą plan plików i akceptacja; w kamieniu lista plików jest już w pliku kamienia, więc agent ją tylko potwierdza.
 
@@ -280,7 +280,7 @@ Każdy kamień jest zamknięty, gdy **wszystkie** poniższe są spełnione (plus
 4. Headless życie z seedem przechodzi: `godot --headless -s scripts/sim/headless_runner.gd -- --sim --seed=1 --lives=1 --bot=random` kończy się `life_settled` i poprawnym JSONL.
 5. Każda nowa liczba jest w danych; każdy nowy efekt w `effects_catalog.json` ma status; każdy nowy sygnał/akcja w `docs/mechaniki/API.md`.
 6. Każdy nowy element graficzny ma wpis w `data/assets.json` (status `ok` albo `placeholder`), a system designu został zsynchronizowany (`ds_sync.py status` czysty) albo w `KOLEJKA.md` jest prośba do grafika.
-7. „Krew ograniczona” i „ogranicz ruch” działają dla każdego nowego elementu.
+7. „Ogranicz ruch” działa dla każdego nowego elementu (tryb krwi ograniczonej usunięty, D270).
 8. Recenzent: werdykt „zatwierdzone” lub „z uwagami” (nie „do poprawy”).
 9. **Analityk**: regresja przechodzi, nowe kontrole wpisane do `sim/KATALOG.md`, punkt odniesienia w `sim/stan_silnika.json`, linia w `docs/balans/LOG.md`.
 10. Kustosz: `STAN.md` zaktualizowany, prośby zamknięte, słownik uzupełniony, decyzje z testów z autorem zapisane.

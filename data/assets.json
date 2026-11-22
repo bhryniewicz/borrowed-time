@@ -756,23 +756,6 @@
       "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
-      "id": "icon_helper_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
-      "display_scale": 0.3333,
-      "filter": "linear",
-      "_old_scale": 2,
-      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
       "id": "icon_envelope_red",
       "file": "assets/sprites/v3/cellar/icon_envelope_red.png",
       "size": [
@@ -1166,32 +1149,6 @@
       ]
     },
     {
-      "id": "cellar_chute_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_chute_reduced.png",
-      "size": [
-        174,
-        179
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: wycinek tła reduced",
-      "display_scale": 1.00636,
-      "filter": "linear",
-      "_old_size": [
-        52,
-        50
-      ],
-      "_old_scale": 3,
-      "crop": [
-        36,
-        0,
-        210,
-        179
-      ]
-    },
-    {
       "id": "cellar_floor",
       "file": "assets/sprites/v3/cellar/cellar_floor.png",
       "size": [
@@ -1211,27 +1168,6 @@
       ],
       "_old_scale": 3,
       "note": "v3 tło Piwnicy (ściana + posadzka z rynnami) 1416×960 → pole 1425×966 w (60,60) pola gry"
-    },
-    {
-      "id": "cellar_floor_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_floor_reduced.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Scenes/bg-cellar.webp (krew → szarość, wygenerowane G5)",
-      "display_scale": 1.00636,
-      "filter": "linear",
-      "_old_size": [
-        475,
-        323
-      ],
-      "_old_scale": 3,
-      "note": "brak _reduced w v3 – wariant wygenerowany automatycznie (czerwień → szarość), do akceptacji autora"
     },
     {
       "id": "cellar_ring",
@@ -1335,27 +1271,6 @@
       "note": "pas ściany z tła (nad posadzką i idącymi ofiarami)"
     },
     {
-      "id": "cellar_wall_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_wall_reduced.png",
-      "size": [
-        1416,
-        179
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Scenes/bg-cellar.webp (wiersze 0–178, krew → szarość)",
-      "display_scale": 1.00636,
-      "filter": "linear",
-      "_old_size": [
-        475,
-        60
-      ],
-      "_old_scale": 3,
-      "note": "wygenerowane G5, do akceptacji"
-    },
-    {
       "id": "cellar_floor_v4",
       "file": "assets/sprites/v3/cellar/cellar_floor_v4.png",
       "size": [
@@ -1366,26 +1281,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py",
+      "source": "v3: tło Piwnicy (od 22.11 loch v5 z paczki tlo-piwnicy-v5: art/v3/src/cellar6-bg-master.png 1548×1080 → cellar4-bg.png) → art/v3/gen_cellar_v4.py",
       "display_scale": 1.00636,
       "filter": "nearest",
       "note": "Piwnica v4 (Z05, D222): całe pole do dołu ekranu; cellar_floor leży w nim w (66,4) – w świecie (60,60) − (66,4)×K"
-    },
-    {
-      "id": "cellar_floor_v4_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_floor_v4_reduced.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
-      "display_scale": 1.00636,
-      "filter": "nearest",
-      "note": "krew ograniczona – wygenerowane (czerwień → brąz), do akceptacji autora"
     },
     {
       "id": "cellar_wall_v4",
@@ -1398,25 +1297,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
+      "source": "v3: tło Piwnicy (od 22.11 loch v5 z paczki tlo-piwnicy-v5: art/v3/src/cellar6-bg-master.png 1548×1080 → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183)",
       "display_scale": 1.00636,
       "filter": "nearest",
       "note": "pas ściany v4 nad idącymi ofiarami; DO NARYSOWANIA: niższa ciemna cegła bez jasnej listwy, pierścienie na łańcuchach, jedyne światło nad Zsypem (plan §4)"
-    },
-    {
-      "id": "cellar_wall_v4_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_wall_v4_reduced.png",
-      "size": [
-        1548,
-        184
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (wiersze 0–183, G8 deblood)",
-      "display_scale": 1.00636,
-      "filter": "nearest"
     },
     {
       "id": "cellar_side_wall_v4",
@@ -1429,25 +1313,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
+      "source": "v3: tło Piwnicy (od 22.11 loch v5 z paczki tlo-piwnicy-v5: art/v3/src/cellar6-bg-master.png 1548×1080 → cellar4-bg.png) → art/v3/gen_cellar_v4.py (x 1180–1536, 55% do void – makieta .side)",
       "display_scale": 1,
       "filter": "nearest",
       "note": "Z22: prawy panel jako ta sama ściana (x 1564…1920)"
-    },
-    {
-      "id": "cellar_side_wall_v4_reduced",
-      "file": "assets/sprites/v3/cellar/cellar_side_wall_v4_reduced.png",
-      "size": [
-        356,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: tło cellar4-bg (od autora 15.11, art/v3/src/cellar4-bg-1169.png → cellar4-bg.png) → art/v3/gen_cellar_v4.py (G8 deblood)",
-      "display_scale": 1,
-      "filter": "nearest"
     },
     {
       "id": "cellar_chute_light",
@@ -1508,26 +1377,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_cellar_v4.py (makieta .chain, tokeny palety)",
       "note": "Z22: łańcuch na słupie; DO NARYSOWANIA ilustracja v3"
-    },
-    {
-      "id": "gore_splash",
-      "file": "assets/sprites/v3/cellar/gore_splash.png",
-      "size": [
-        96,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.goreSplash.svg.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        12,
-        10
-      ],
-      "_old_scale": 3
     },
     {
       "id": "icon_blood_none",
@@ -1816,36 +1665,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_glass_path_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-glass-path-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-glass-path.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_key_box",
       "file": "assets/sprites/v6_3/machines/idle/trap-key-box.png",
       "size": [
@@ -1899,36 +1718,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_key_box_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-key-box-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-key-box.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_sand_cage",
       "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage.png",
       "size": [
@@ -1980,99 +1769,6 @@
       "status": "ok",
       "source": "v6: machines_v6.py build – alfa idle/trap-sand-cage.png +2 px bone",
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
-      "id": "machine_sand_cage_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-sand-cage.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
-      "id": "stain_1",
-      "file": "assets/sprites/v3/cellar/stain_1.png",
-      "size": [
-        64,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.stain1.svg.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        8,
-        6
-      ],
-      "_old_scale": 3,
-      "note": "krew – widoczna tylko przy blood_mode full (BloodStain)"
-    },
-    {
-      "id": "stain_2",
-      "file": "assets/sprites/v3/cellar/stain_2.png",
-      "size": [
-        72,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.stain2.svg.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        9
-      ],
-      "_old_scale": 3,
-      "note": "krew – widoczna tylko przy blood_mode full (BloodStain)"
-    },
-    {
-      "id": "stain_3",
-      "file": "assets/sprites/v3/cellar/stain_3.png",
-      "size": [
-        80,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.stain3.svg.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        6
-      ],
-      "_old_scale": 3,
-      "note": "krew – widoczna tylko przy blood_mode full (BloodStain)"
     },
     {
       "id": "theme_9p_fam_penance",
@@ -2608,60 +2304,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_key_box_work_reduced",
-      "file": "assets/anim/machine_key_box/machine_key_box_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 25,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 22,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_key_box/machine_key_box.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_key_box/machine_key_box_work_reduced.png (+ spoczynek keyBoxHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 2 kl. pośr. (5→15 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_key_box_work",
       "file": "assets/anim/machine_key_box/machine_key_box_work.png",
       "category": "Animacje",
@@ -2745,60 +2387,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_sand_cage_work_reduced",
-      "file": "assets/anim/machine_sand_cage/machine_sand_cage_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 25,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 22,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_sand_cage/machine_sand_cage.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_sand_cage/machine_sand_cage_work_reduced.png (+ spoczynek sandCageHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 2 kl. pośr. (5→15 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_sand_cage_work",
@@ -2886,52 +2474,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_glass_path_work_reduced",
-      "file": "assets/anim/machine_glass_path/machine_glass_path_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 17,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_glass_path/machine_glass_path.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_glass_path/machine_glass_path_work_reduced.png (+ spoczynek glassPathHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_glass_path_work",
       "file": "assets/anim/machine_glass_path/machine_glass_path_work.png",
       "category": "Animacje",
@@ -2976,70 +2518,6 @@
       ],
       "filter": "linear",
       "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
-      "id": "gore_splash_splash_reduced",
-      "file": "assets/anim/gore_splash/gore_splash_splash_reduced.png",
-      "category": "Animacje",
-      "size": [
-        119,
-        99
-      ],
-      "frames": 5,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/gore_splash/gore_splash.tres",
-      "animations": [
-        "splash_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/gore_splash/gore_splash_splash_reduced.png",
-      "_old_size": [
-        12,
-        10
-      ],
-      "filter": "linear"
-    },
-    {
-      "id": "gore_splash_splash",
-      "file": "assets/anim/gore_splash/gore_splash_splash.png",
-      "category": "Animacje",
-      "size": [
-        119,
-        99
-      ],
-      "frames": 5,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "full",
-      "spriteframes": "assets/anim/gore_splash/gore_splash.tres",
-      "animations": [
-        "splash"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/gore_splash/gore_splash_splash.png",
-      "_old_size": [
-        12,
-        10
-      ],
-      "filter": "linear"
     },
     {
       "id": "victim_contrite",
@@ -4126,21 +3604,303 @@
       "status": "placeholder",
       "source": "art/src/theme_9p_button_warn.json"
     },
-    {"id": "ui_btn", "file": "assets/ui/buttons/menu-btn.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_hover", "file": "assets/ui/buttons/menu-btn-hover.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-hover.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_disabled", "file": "assets/ui/buttons/menu-btn-disabled.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-disabled.png (15.11.2026)", "nine_slice": [76, 14, 26, 14], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_64", "file": "assets/ui/buttons/menu-btn-64.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_64_hover", "file": "assets/ui/buttons/menu-btn-64-hover.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64-hover.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_64_disabled", "file": "assets/ui/buttons/menu-btn-64-disabled.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-64-disabled.png (15.11.2026)", "nine_slice": [65, 12, 22, 12], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp", "file": "assets/ui/buttons/menu-btn-nolamp.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp_hover", "file": "assets/ui/buttons/menu-btn-nolamp-hover.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-hover.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp_disabled", "file": "assets/ui/buttons/menu-btn-nolamp-disabled.png", "size": [560, 75], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-disabled.png (15.11.2026)", "nine_slice": [26, 14, 26, 14], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp_64", "file": "assets/ui/buttons/menu-btn-nolamp-64.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp_64_hover", "file": "assets/ui/buttons/menu-btn-nolamp-64-hover.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64-hover.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_nolamp_64_disabled", "file": "assets/ui/buttons/menu-btn-nolamp-64-disabled.png", "size": [478, 64], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-nolamp-64-disabled.png (15.11.2026)", "nine_slice": [22, 12, 22, 12], "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"},
-    {"id": "ui_btn_large", "file": "assets/ui/buttons/menu-btn-large.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large.png (15.11.2026)", "note": "PlaqueButton – zwykły; rozmiar stały, bez 9-slice"},
-    {"id": "ui_btn_large_hover", "file": "assets/ui/buttons/menu-btn-large-hover.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large-hover.png (15.11.2026)", "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; rozmiar stały, bez 9-slice"},
-    {"id": "ui_btn_large_disabled", "file": "assets/ui/buttons/menu-btn-large-disabled.png", "size": [580, 124], "scale": 1, "frames": 1, "category": "Interfejs", "status": "ok", "filter": "nearest", "source": "_incoming/przyciski/menu-btn-large-disabled.png (15.11.2026)", "note": "PlaqueButton – nieaktywny; rozmiar stały, bez 9-slice"},
+    {
+      "id": "ui_btn",
+      "file": "assets/ui/buttons/menu-btn.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn.png (15.11.2026)",
+      "nine_slice": [
+        76,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_hover",
+      "file": "assets/ui/buttons/menu-btn-hover.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-hover.png (15.11.2026)",
+      "nine_slice": [
+        76,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_disabled",
+      "file": "assets/ui/buttons/menu-btn-disabled.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-disabled.png (15.11.2026)",
+      "nine_slice": [
+        76,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_64",
+      "file": "assets/ui/buttons/menu-btn-64.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-64.png (15.11.2026)",
+      "nine_slice": [
+        65,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_64_hover",
+      "file": "assets/ui/buttons/menu-btn-64-hover.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-64-hover.png (15.11.2026)",
+      "nine_slice": [
+        65,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_64_disabled",
+      "file": "assets/ui/buttons/menu-btn-64-disabled.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-64-disabled.png (15.11.2026)",
+      "nine_slice": [
+        65,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp",
+      "file": "assets/ui/buttons/menu-btn-nolamp.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp.png (15.11.2026)",
+      "nine_slice": [
+        26,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp_hover",
+      "file": "assets/ui/buttons/menu-btn-nolamp-hover.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp-hover.png (15.11.2026)",
+      "nine_slice": [
+        26,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp_disabled",
+      "file": "assets/ui/buttons/menu-btn-nolamp-disabled.png",
+      "size": [
+        560,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp-disabled.png (15.11.2026)",
+      "nine_slice": [
+        26,
+        14,
+        26,
+        14
+      ],
+      "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp_64",
+      "file": "assets/ui/buttons/menu-btn-nolamp-64.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp-64.png (15.11.2026)",
+      "nine_slice": [
+        22,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – zwykły; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp_64_hover",
+      "file": "assets/ui/buttons/menu-btn-nolamp-64-hover.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp-64-hover.png (15.11.2026)",
+      "nine_slice": [
+        22,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_nolamp_64_disabled",
+      "file": "assets/ui/buttons/menu-btn-nolamp-64-disabled.png",
+      "size": [
+        478,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-nolamp-64-disabled.png (15.11.2026)",
+      "nine_slice": [
+        22,
+        12,
+        22,
+        12
+      ],
+      "note": "PlaqueButton – nieaktywny; 9-slice [lewy, górny, prawy, dolny]"
+    },
+    {
+      "id": "ui_btn_large",
+      "file": "assets/ui/buttons/menu-btn-large.png",
+      "size": [
+        580,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-large.png (15.11.2026)",
+      "note": "PlaqueButton – zwykły; rozmiar stały, bez 9-slice"
+    },
+    {
+      "id": "ui_btn_large_hover",
+      "file": "assets/ui/buttons/menu-btn-large-hover.png",
+      "size": [
+        580,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-large-hover.png (15.11.2026)",
+      "note": "PlaqueButton – najechany / fokus / wyróżniony / wybrany; rozmiar stały, bez 9-slice"
+    },
+    {
+      "id": "ui_btn_large_disabled",
+      "file": "assets/ui/buttons/menu-btn-large-disabled.png",
+      "size": [
+        580,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "ok",
+      "filter": "nearest",
+      "source": "_incoming/przyciski/menu-btn-large-disabled.png (15.11.2026)",
+      "note": "PlaqueButton – nieaktywny; rozmiar stały, bez 9-slice"
+    },
     {
       "id": "theme_9p_pill",
       "file": "assets/theme/9p_pill.png",
@@ -4312,7 +4072,78 @@
       ],
       "filter": "linear"
     },
-    {"id": "menu_graveyard_loop", "file": "assets/anim/menu_graveyard/menu_graveyard_loop.png", "category": "Animacje", "size": [1106, 618], "frames": 48, "fps": 10, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": null, "gore": "light", "spriteframes": "assets/anim/menu_graveyard/menu_graveyard.tres", "animations": ["loop"], "status": "placeholder", "filter": "nearest", "source": "art/menu/cmentarz-petla.gif (21.11.2026, siatka 8x6)", "note": "Tło menu głównego – pętla 4,8 s, skala cover; brak wariantu _reduced (ROBOCZE)"},
+    {
+      "id": "menu_graveyard_loop",
+      "file": "assets/anim/menu_graveyard/menu_graveyard_loop.png",
+      "category": "Animacje",
+      "size": [
+        1106,
+        618
+      ],
+      "frames": 48,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "light",
+      "spriteframes": "assets/anim/menu_graveyard/menu_graveyard.tres",
+      "animations": [
+        "loop"
+      ],
+      "status": "placeholder",
+      "filter": "nearest",
+      "source": "art/menu/cmentarz-petla.gif (21.11.2026, siatka 8x6)",
+      "note": "Tło menu głównego – pętla 4,8 s, skala cover; brak wariantu _reduced (ROBOCZE)"
+    },
     {
       "id": "hourglass_rain_tumble_small_far",
       "file": "assets/anim/hourglass_rain/hourglass_rain_tumble_small_far.png",
@@ -4627,33 +4458,6 @@
       "filter": "linear"
     },
     {
-      "id": "scar_tree_seam_burst_reduced",
-      "file": "assets/anim/scar_tree/scar_tree_seam_burst_reduced.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        128
-      ],
-      "frames": 4,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        1,
-        2,
-        3
-      ],
-      "hit_frame": 1,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/scar_tree/scar_tree.tres",
-      "animations": [
-        "seam_burst_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/scar_tree/scar_tree_seam_burst_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "scar_tree_seam_burst",
       "file": "assets/anim/scar_tree/scar_tree_seam_burst.png",
       "category": "Animacje",
@@ -4962,20 +4766,6 @@
       "note": "GRIDS.sacrificeFinger: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
     },
     {
-      "id": "icon_sacrifice_finger_reduced",
-      "file": "assets/sprites/rooms/icon_sacrifice_finger_reduced.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_finger_reduced.json",
-      "note": "GRIDS.sacrificeFingerReduced: krew ograniczona (opatrunek bone/bone-shade)"
-    },
-    {
       "id": "icon_sacrifice_finger_mini",
       "file": "assets/sprites/rooms/icon_sacrifice_finger_mini.png",
       "size": [
@@ -5002,20 +4792,6 @@
       "status": "placeholder",
       "source": "art/src/icon_sacrifice_ear.json",
       "note": "GRIDS.sacrificeEar: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_ear_reduced",
-      "file": "assets/sprites/rooms/icon_sacrifice_ear_reduced.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_ear_reduced.json",
-      "note": "GRIDS.sacrificeEarReduced: krew ograniczona (opatrunek bone/bone-shade)"
     },
     {
       "id": "icon_sacrifice_ear_mini",
@@ -5046,20 +4822,6 @@
       "note": "GRIDS.sacrificeEye: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
     },
     {
-      "id": "icon_sacrifice_eye_reduced",
-      "file": "assets/sprites/rooms/icon_sacrifice_eye_reduced.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_eye_reduced.json",
-      "note": "GRIDS.sacrificeEyeReduced: krew ograniczona (opatrunek bone/bone-shade)"
-    },
-    {
       "id": "icon_sacrifice_eye_mini",
       "file": "assets/sprites/rooms/icon_sacrifice_eye_mini.png",
       "size": [
@@ -5086,20 +4848,6 @@
       "status": "placeholder",
       "source": "art/src/icon_sacrifice_hand.json",
       "note": "GRIDS.sacrificeHand: karta Kaplicy, krew pełna (kikut, krople) – ×4 w ramce"
-    },
-    {
-      "id": "icon_sacrifice_hand_reduced",
-      "file": "assets/sprites/rooms/icon_sacrifice_hand_reduced.png",
-      "size": [
-        16,
-        16
-      ],
-      "scale": 4,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/src/icon_sacrifice_hand_reduced.json",
-      "note": "GRIDS.sacrificeHandReduced: krew ograniczona (opatrunek bone/bone-shade)"
     },
     {
       "id": "icon_sacrifice_hand_mini",
@@ -5480,22 +5228,6 @@
       "_old_scale": 3
     },
     {
-      "id": "bg_counter_reduced",
-      "category": "Zaplecze",
-      "file": "assets/sprites/v3/reduced/bg_counter_reduced.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: replace/A.ScreenAlembic.bg.counter.png → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); kałuże, ślad, odciski dłoni bez czerwieni; kotara, poświata niszy, latarnie i świece chronione (światło/tkanina). Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 1.0
-    },
-    {
       "id": "bg_chapel",
       "file": "assets/sprites/v3/backroom/bg-chapel.png",
       "size": [
@@ -5764,22 +5496,6 @@
       "_old_scale": 3
     },
     {
-      "id": "map_hooks_1_reduced",
-      "category": "Zaplecze",
-      "file": "assets/sprites/v3/reduced/map_hooks_1_reduced.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-1.png → G8 deblood (lift)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); krople, kałuża i zacieki na hakach → brąz. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.5
-    },
-    {
       "id": "map_hooks_2",
       "file": "assets/sprites/v3/backroom/map-hooks-2.png",
       "size": [
@@ -5799,22 +5515,6 @@
         48
       ],
       "_old_scale": 3
-    },
-    {
-      "id": "map_hooks_2_reduced",
-      "category": "Zaplecze",
-      "file": "assets/sprites/v3/reduced/map_hooks_2_reduced.png",
-      "size": [
-        288,
-        288
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Backroom/map-hooks-2.png → G8 deblood (lift)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); krople, kałuża i zacieki na hakach → brąz. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.5
     },
     {
       "id": "map_alembic",
@@ -7008,22 +6708,6 @@
       "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
     },
     {
-      "id": "counter_hire_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-small-reduced.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-reduced.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
-    },
-    {
       "id": "counter_floor_slot",
       "file": "assets/sprites/v3/workshop/counter/item-floor-slot.png",
       "size": [
@@ -7052,22 +6736,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
       "note": "Z14 L2: Upust Krwi (lancet nad misą z krwią) – placeholder; wariant _reduced bez krwi",
-      "display_scale": 0.4,
-      "filter": "linear"
-    },
-    {
-      "id": "counter_bloodletting_reduced",
-      "file": "assets/sprites/v3/reduced/item-bloodletting_reduced.png",
-      "size": [
-        240,
-        280
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
-      "note": "F4: Upust Krwi bez krwi (ciemny płyn) – placeholder",
       "display_scale": 0.4,
       "filter": "linear"
     },
@@ -7168,22 +6836,6 @@
       "filter": "linear"
     },
     {
-      "id": "icon_tribute_reduced",
-      "file": "assets/sprites/v3/reduced/icon_tribute_reduced.png",
-      "size": [
-        220,
-        260
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_feedback_14_11.py (feedback 14.11, Q-292)",
-      "note": "F4: kielich Daniny bez krwi (czerwień → ciemny płyn, generowany) – placeholder",
-      "display_scale": 0.15,
-      "filter": "linear"
-    },
-    {
       "id": "chip_frenzy",
       "file": "assets/sprites/v3/e6/chip_frenzy.png",
       "size": [
@@ -7262,27 +6914,6 @@
       ]
     },
     {
-      "id": "sacrifice_finger_32_reduced",
-      "file": "assets/sprites/v3/backroom/sacrifice-finger-reduced.png",
-      "size": [
-        112,
-        56
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-finger-reduced.svg",
-      "alias_of": "icon_sacrifice_finger_reduced",
-      "note": "M4 faza B: wariant krwi ograniczonej",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
       "id": "sacrifice_ear_32",
       "file": "assets/sprites/v3/backroom/sacrifice-ear.png",
       "size": [
@@ -7296,27 +6927,6 @@
       "source": "v3: assets/Rooms/sacrifice-ear.svg",
       "alias_of": "icon_sacrifice_ear",
       "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_ear_32_reduced",
-      "file": "assets/sprites/v3/backroom/sacrifice-ear-reduced.png",
-      "size": [
-        108,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-ear-reduced.svg",
-      "alias_of": "icon_sacrifice_ear_reduced",
-      "note": "M4 faza B: wariant krwi ograniczonej",
       "display_scale": 0.625,
       "filter": "linear",
       "_old_size": [
@@ -7346,27 +6956,6 @@
       ]
     },
     {
-      "id": "sacrifice_eye_32_reduced",
-      "file": "assets/sprites/v3/backroom/sacrifice-eye-reduced.png",
-      "size": [
-        128,
-        92
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-eye-reduced.svg",
-      "alias_of": "icon_sacrifice_eye_reduced",
-      "note": "M4 faza B: wariant krwi ograniczonej",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
       "id": "sacrifice_hand_32",
       "file": "assets/sprites/v3/backroom/sacrifice-hand.png",
       "size": [
@@ -7380,27 +6969,6 @@
       "source": "v3: assets/Rooms/sacrifice-hand.svg",
       "alias_of": "icon_sacrifice_hand",
       "note": "M4 faza B: id z data/sacrifices.json (chip.icon_id) – karta Kaplicy, plakietka kary",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ]
-    },
-    {
-      "id": "sacrifice_hand_32_reduced",
-      "file": "assets/sprites/v3/backroom/sacrifice-hand-reduced.png",
-      "size": [
-        112,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Rooms/sacrifice-hand-reduced.svg",
-      "alias_of": "icon_sacrifice_hand_reduced",
-      "note": "M4 faza B: wariant krwi ograniczonej",
       "display_scale": 0.625,
       "filter": "linear",
       "_old_size": [
@@ -7426,23 +6994,6 @@
       "filter": "linear"
     },
     {
-      "id": "sacrifice_leg_32_reduced",
-      "file": "assets/sprites/v3/backroom/sacrifice-hand-reduced.png",
-      "size": [
-        112,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Rooms/sacrifice-hand-reduced.svg",
-      "alias_of": "sacrifice_hand_32_reduced",
-      "note": "D249: Noga – krew ograniczona (TYMCZASOWO Dłoń z opatrunkiem)",
-      "display_scale": 0.625,
-      "filter": "linear"
-    },
-    {
       "id": "sacrifice_head_32",
       "file": "assets/sprites/v3/backroom/trophy-mask.png",
       "size": [
@@ -7458,23 +7009,6 @@
       "display_scale": 0.625,
       "filter": "linear",
       "alias_of": "trophy_mask"
-    },
-    {
-      "id": "sacrifice_head_32_reduced",
-      "file": "assets/sprites/v3/backroom/trophy-mask-reduced.png",
-      "size": [
-        110,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "v3: assets/Backroom/trophy-mask-reduced.png",
-      "note": "D249: Głowa – krew ograniczona (TYMCZASOWO maska Trofeum bez krwi)",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "alias_of": "trophy_mask_reduced"
     },
     {
       "id": "part_scrap_32",
@@ -8188,36 +7722,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_acid_vat_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-acid-vat-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-acid-vat.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_blood_jar",
       "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar.png",
       "size": [
@@ -8269,36 +7773,6 @@
       "status": "ok",
       "source": "v6: machines_v6.py build – alfa idle/trap-blood-jar.png +2 px bone",
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
-      "id": "machine_blood_jar_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-blood-jar.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_breath_chamber",
@@ -8354,36 +7828,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_breath_chamber_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-breath-chamber-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-breath-chamber.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_clock_collar",
       "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
       "size": [
@@ -8435,36 +7879,6 @@
       "status": "ok",
       "source": "v6: machines_v6.py build – alfa idle/trap-clock-collar.png +2 px bone",
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
-      "id": "machine_clock_collar_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-clock-collar.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_gibbet",
@@ -8520,36 +7934,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_gibbet_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-gibbet-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-gibbet.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_iron_maiden",
       "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
@@ -8601,36 +7985,6 @@
       "status": "ok",
       "source": "v6: machines_v6.py build – alfa idle/trap-iron-maiden.png +2 px bone",
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
-      "id": "machine_iron_maiden_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-iron-maiden.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "machine_needle_chair",
@@ -8686,36 +8040,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_needle_chair_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-needle-chair-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-needle-chair.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_rack",
       "file": "assets/sprites/v6_3/machines/idle/trap-rack.png",
       "size": [
@@ -8769,36 +8093,6 @@
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
-      "id": "machine_rack_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-rack-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-rack.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
-    },
-    {
       "id": "machine_tesla_coil",
       "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil.png",
       "size": [
@@ -8850,36 +8144,6 @@
       "status": "ok",
       "source": "v6: machines_v6.py build – alfa idle/trap-tesla-coil.png +2 px bone",
       "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
-      "id": "machine_tesla_coil_reduced",
-      "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil-reduced.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "spriteframes": "assets/anim/v6_3_machines/trap-tesla-coil.tres",
-      "animations": [
-        "idle",
-        "work"
-      ],
-      "fps": 13.0,
-      "ui_max_scale": 2,
-      "status": "placeholder",
-      "source": "v6: machines_v6.py build – v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026), krew → tokeny neutralne",
-      "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele krwi podmienione na neutralne tokeny; paczka nie ma wersji bez krwi – do dorysowania"
     },
     {
       "id": "schem_ink_acid_vat",
@@ -9314,27 +8578,6 @@
       "status": "ok",
       "source": "v3: replace/schematics/schem_parchment.png",
       "note": "pergamin Stołu kreślarskiego 445×323 (siatka 640×360, lewy górny róg 10,34) ×3; tło pod nim: 9p_stripes_pause",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        445,
-        323
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "schem_parchment_reduced",
-      "file": "assets/sprites/v3/workshop/schematics/schem_parchment_reduced.png",
-      "size": [
-        1335,
-        969
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/schem_parchment.png (G6: plama krwi po prawej zamalowana łatą pergaminu – do akceptacji autora)",
-      "note": "jak schem_parchment, plama krwi (437,200) → flesh (krew ograniczona)",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -9939,52 +9182,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_iron_maiden_work_reduced",
-      "file": "assets/anim/machine_iron_maiden/machine_iron_maiden_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 17,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 11,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_iron_maiden/machine_iron_maiden.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_iron_maiden/machine_iron_maiden_work_reduced.png (+ spoczynek ironMaidenHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_iron_maiden_work",
       "file": "assets/anim/machine_iron_maiden/machine_iron_maiden_work.png",
       "category": "Animacje",
@@ -10060,52 +9257,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_acid_vat_work_reduced",
-      "file": "assets/anim/machine_acid_vat/machine_acid_vat_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 17,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_acid_vat/machine_acid_vat.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_acid_vat/machine_acid_vat_work_reduced.png (+ spoczynek acidVatHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_acid_vat_work",
@@ -10185,48 +9336,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_rack_work_reduced",
-      "file": "assets/anim/machine_rack/machine_rack_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 13,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 7,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_rack/machine_rack.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_rack/machine_rack_work_reduced.png (+ spoczynek rackHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_rack_work",
       "file": "assets/anim/machine_rack/machine_rack_work.png",
       "category": "Animacje",
@@ -10298,52 +9407,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_needle_chair_work_reduced",
-      "file": "assets/anim/machine_needle_chair/machine_needle_chair_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 17,
-      "fps": 16,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_needle_chair/machine_needle_chair.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_needle_chair/machine_needle_chair_work_reduced.png (+ spoczynek needleChairHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_needle_chair_work",
@@ -10421,56 +9484,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_gibbet_work_reduced",
-      "file": "assets/anim/machine_gibbet/machine_gibbet_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 21,
-      "fps": 14,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 19,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_gibbet/machine_gibbet.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_gibbet/machine_gibbet_work_reduced.png (+ spoczynek gibbetHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (7→14 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_gibbet_work",
@@ -10554,52 +9567,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_breath_chamber_work_reduced",
-      "file": "assets/anim/machine_breath_chamber/machine_breath_chamber_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 17,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 15,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_breath_chamber/machine_breath_chamber.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_breath_chamber/machine_breath_chamber_work_reduced.png (+ spoczynek breathChamberHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (6→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_breath_chamber_work",
       "file": "assets/anim/machine_breath_chamber/machine_breath_chamber_work.png",
       "category": "Animacje",
@@ -10677,72 +9644,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_clock_collar_work_reduced",
-      "file": "assets/anim/machine_clock_collar/machine_clock_collar_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 37,
-      "fps": 12,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 34,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_clock_collar/machine_clock_collar.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_clock_collar/machine_clock_collar_work_reduced.png (+ spoczynek clockCollarHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 2 kl. pośr. (4→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-    },
-    {
       "id": "machine_clock_collar_work",
       "file": "assets/anim/machine_clock_collar/machine_clock_collar_work.png",
       "category": "Animacje",
@@ -10809,41 +9710,6 @@
       "note": "work: przenikanie 2 kl. pośr. (4→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
-      "id": "machine_blood_jar_backfire_reduced",
-      "file": "assets/anim/machine_blood_jar/machine_blood_jar_backfire_reduced.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 8,
-      "fps": 10,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 1,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
-      "animations": [
-        "backfire_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_blood_jar/machine_blood_jar_backfire_reduced.png",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear"
-    },
-    {
       "id": "machine_blood_jar_backfire",
       "file": "assets/anim/machine_blood_jar/machine_blood_jar_backfire.png",
       "category": "Animacje",
@@ -10908,60 +9774,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_blood_jar_work_reduced",
-      "file": "assets/anim/machine_blood_jar/machine_blood_jar_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 25,
-      "fps": 15,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 22,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_blood_jar/machine_blood_jar.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_blood_jar/machine_blood_jar_work_reduced.png (+ spoczynek bloodJarHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 2 kl. pośr. (5→15 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_blood_jar_work",
@@ -11047,48 +9859,6 @@
         50
       ],
       "filter": "linear"
-    },
-    {
-      "id": "machine_tesla_coil_work_reduced",
-      "file": "assets/anim/machine_tesla_coil/machine_tesla_coil_work_reduced.png",
-      "category": "Animacje",
-      "size": [
-        192,
-        192
-      ],
-      "frames": 13,
-      "fps": 16,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 7,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/machine_tesla_coil/machine_tesla_coil.tres",
-      "animations": [
-        "idle_reduced",
-        "work_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/machine_tesla_coil/machine_tesla_coil_work_reduced.png (+ spoczynek teslaCoilHd_idle przemapowany kolorami work→work_reduced)",
-      "_old_size": [
-        48,
-        48
-      ],
-      "filter": "linear",
-      "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
       "id": "machine_tesla_coil_work",
@@ -11225,23 +9995,6 @@
       "note": "v5: pełna postać w skali ofiar v4 (144×216); ClassChoice ×3 → 144×216 (×1, _old_scale 3)"
     },
     {
-      "id": "helper_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-reduced.png",
-      "size": [
-        144,
-        216
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-reduced.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "_old_scale": 3,
-      "note": "v5: pełna postać w skali ofiar v4 (144×216); ClassChoice ×3 → 144×216 (×1, _old_scale 3)"
-    },
-    {
       "id": "helper_confessor",
       "file": "assets/sprites/v3/helpers/helper-confessor.png",
       "size": [
@@ -11275,22 +10028,6 @@
       "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
     },
     {
-      "id": "helper_executioner_small_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-small-reduced.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-reduced.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
-    },
-    {
       "id": "helper_executioner_back",
       "file": "assets/sprites/v3/helpers/helper-executioner-back.png",
       "size": [
@@ -11302,22 +10039,6 @@
       "category": "Postacie",
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
-    },
-    {
-      "id": "helper_executioner_back_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-back-reduced.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-reduced.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
@@ -11371,22 +10092,6 @@
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
     },
     {
-      "id": "helper_executioner_hd_reduced",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-hd-reduced.png",
-      "size": [
-        403,
-        738
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-hd-reduced.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
-    },
-    {
       "id": "helper_executioner_back_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-executioner-back-hd.png",
       "size": [
@@ -11398,22 +10103,6 @@
       "category": "Postacie",
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
-      "id": "helper_executioner_back_hd_reduced",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-back-hd-reduced.png",
-      "size": [
-        167,
-        273
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd-reduced.png",
       "display_scale": 1,
       "filter": "linear",
       "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
@@ -11435,22 +10124,6 @@
       "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
     },
     {
-      "id": "helper_executioner_small_hd_reduced",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-small-hd-reduced.png",
-      "size": [
-        167,
-        263
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd-reduced.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
       "id": "helper_executioner_icon_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd.png",
       "size": [
@@ -11462,22 +10135,6 @@
       "category": "Postacie",
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-hd.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
-    },
-    {
-      "id": "helper_executioner_icon_hd_reduced",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd-reduced.png",
-      "size": [
-        300,
-        300
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-hd-reduced.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -11564,23 +10221,6 @@
       "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
-      "id": "icon_executioner_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
-      "display_scale": 0.3333,
-      "filter": "linear",
-      "_old_scale": 2,
-      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
       "id": "icon_executioner_32",
       "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
       "size": [
@@ -11592,23 +10232,6 @@
       "category": "Postacie",
       "status": "ok",
       "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
-      "display_scale": 0.3333,
-      "filter": "linear",
-      "_old_scale": 2,
-      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
-      "id": "icon_executioner_32_reduced",
-      "file": "assets/sprites/v3/helpers/helper-executioner-icon-reduced.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-reduced.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -11852,33 +10475,6 @@
       "note": "PanelTagGrace – nagłówek SOULS ONLY Chóru/Alembiku"
     },
     {
-      "id": "alembic_ready_reduced",
-      "file": "assets/anim/alembic/alembic_ready_reduced.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        256
-      ],
-      "frames": 4,
-      "fps": 2,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/alembic/alembic.tres",
-      "animations": [
-        "ready_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/alembic/alembic_ready_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "alembic_ready",
       "file": "assets/anim/alembic/alembic_ready.png",
       "category": "Animacje",
@@ -11903,35 +10499,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/alembic/alembic_ready.png",
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_work_anim_reduced",
-      "file": "assets/anim/alembic/alembic_work_anim_reduced.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        256
-      ],
-      "frames": 6,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/alembic/alembic.tres",
-      "animations": [
-        "work_anim_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/alembic/alembic_work_anim_reduced.png",
       "filter": "linear"
     },
     {
@@ -12493,27 +11060,6 @@
       "_old_scale": 5
     },
     {
-      "id": "trophy_tooth_reduced",
-      "file": "assets/sprites/v3/backroom/trophy-tooth-reduced.png",
-      "size": [
-        90,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-tooth-reduced.png",
-      "note": "Ząb (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        10
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "trophy_mask",
       "file": "assets/sprites/v3/backroom/trophy-mask.png",
       "size": [
@@ -12526,27 +11072,6 @@
       "status": "ok",
       "source": "v3: assets/Backroom/trophy-mask.png",
       "note": "Maska (zwykłe Trofeum); ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        11,
-        11
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_mask_reduced",
-      "file": "assets/sprites/v3/backroom/trophy-mask-reduced.png",
-      "size": [
-        110,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-mask-reduced.png",
-      "note": "Maska (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -12577,27 +11102,6 @@
       "_old_scale": 5
     },
     {
-      "id": "trophy_hair_reduced",
-      "file": "assets/sprites/v3/backroom/trophy-hair-reduced.png",
-      "size": [
-        100,
-        130
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-hair-reduced.png",
-      "note": "Pukiel włosów (zwykłe Trofeum) – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        13
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "trophy_clock",
       "file": "assets/sprites/v3/backroom/trophy-clock.png",
       "size": [
@@ -12610,27 +11114,6 @@
       "status": "ok",
       "source": "v3: assets/Backroom/trophy-clock.png",
       "note": "Zegar – specjalne Trofeum Zegarmistrza; ×5 na haku i w karcie tacy, ×3–×4 na mapie i w +1 TROPHY",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        10,
-        11
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "trophy_clock_reduced",
-      "file": "assets/sprites/v3/backroom/trophy-clock-reduced.png",
-      "size": [
-        100,
-        110
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/trophy-clock-reduced.png",
-      "note": "Zegar – specjalne Trofeum Zegarmistrza – krew ograniczona (bez kropli `blood`/`scab`), ten sam kształt",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -13075,35 +11558,6 @@
       "filter": "linear"
     },
     {
-      "id": "hooks_sway_clock_reduced",
-      "file": "assets/anim/hooks/hooks_sway_clock_reduced.png",
-      "category": "Animacje",
-      "size": [
-        124,
-        136
-      ],
-      "frames": 6,
-      "fps": 3,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/hooks/hooks.tres",
-      "animations": [
-        "sway_clock_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hooks/hooks_sway_clock_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "hooks_sway_clock",
       "file": "assets/anim/hooks/hooks_sway_clock.png",
       "category": "Animacje",
@@ -13162,35 +11616,6 @@
       "filter": "linear"
     },
     {
-      "id": "hooks_sway_hair_reduced",
-      "file": "assets/anim/hooks/hooks_sway_hair_reduced.png",
-      "category": "Animacje",
-      "size": [
-        124,
-        161
-      ],
-      "frames": 6,
-      "fps": 3,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/hooks/hooks.tres",
-      "animations": [
-        "sway_hair_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hooks/hooks_sway_hair_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "hooks_sway_hair",
       "file": "assets/anim/hooks/hooks_sway_hair.png",
       "category": "Animacje",
@@ -13246,35 +11671,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/hooks/hooks_sway_hammer.png",
-      "filter": "linear"
-    },
-    {
-      "id": "hooks_sway_mask_reduced",
-      "file": "assets/anim/hooks/hooks_sway_mask_reduced.png",
-      "category": "Animacje",
-      "size": [
-        136,
-        136
-      ],
-      "frames": 6,
-      "fps": 3,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/hooks/hooks.tres",
-      "animations": [
-        "sway_mask_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hooks/hooks_sway_mask_reduced.png",
       "filter": "linear"
     },
     {
@@ -13362,35 +11758,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/hooks/hooks_sway_rosary.png",
-      "filter": "linear"
-    },
-    {
-      "id": "hooks_sway_tooth_reduced",
-      "file": "assets/anim/hooks/hooks_sway_tooth_reduced.png",
-      "category": "Animacje",
-      "size": [
-        111,
-        124
-      ],
-      "frames": 6,
-      "fps": 3,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/hooks/hooks.tres",
-      "animations": [
-        "sway_tooth_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/hooks/hooks_sway_tooth_reduced.png",
       "filter": "linear"
     },
     {
@@ -15580,27 +13947,6 @@
       "_old_scale": 2
     },
     {
-      "id": "chip_hook_reduced",
-      "file": "assets/sprites/v3/cards/chips/chip_hook_reduced.png",
-      "size": [
-        64,
-        64
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "source": "v3: assets/Cards/game/chip_hook_reduced.png (128->64 Lanczos)",
-      "note": "BUTCHER'S HOOK – wariant krwi ograniczonej (bez kropel)",
-      "filter": "linear",
-      "display_scale": 0.5,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "theme_9p_slot_dashed",
       "file": "assets/theme/9p_slot_dashed.png",
       "size": [
@@ -16381,37 +14727,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/CardArt/envelopes-fx/fx-reveal_r4.png",
-      "filter": "linear"
-    },
-    {
-      "id": "card_reveal_r5_reduced",
-      "file": "assets/anim/card/card_reveal_r5_reduced.png",
-      "category": "Animacje",
-      "size": [
-        288,
-        392
-      ],
-      "frames": 8,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      "hit_frame": 1,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "reveal_r5_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/card/card_reveal_r5_reduced.png (powiększone do 288×392)",
       "filter": "linear"
     },
     {
@@ -18274,22 +16589,6 @@
       ]
     },
     {
-      "id": "demon_counter_angry_reduced",
-      "file": "assets/sprites/v3/reduced/demon_counter_angry_reduced.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.45,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_counter_angry → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
       "id": "demon_portrait_angry",
       "file": "assets/sprites/v3/demon/demon_portrait_angry.png",
       "size": [
@@ -18304,22 +16603,6 @@
       "scale": 1,
       "display_scale": 0.3125,
       "filter": "linear"
-    },
-    {
-      "id": "demon_portrait_angry_reduced",
-      "file": "assets/sprites/v3/reduced/demon_portrait_angry_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.3125,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_portrait_angry → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "game_end_bg",
@@ -18341,22 +16624,6 @@
         640,
         360
       ]
-    },
-    {
-      "id": "game_end_bg_reduced",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/reduced/game_end_bg_reduced.png",
-      "size": [
-        1416,
-        960
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Backroom/bg-counter.png → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); jak bg_counter_reduced: kotara, latarnie i świece chronione. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 1.3559
     },
     {
       "id": "shackle_lock_heavy_sand",
@@ -20470,26 +18737,6 @@
       ]
     },
     {
-      "id": "icon_bane_clockmaker_reduced",
-      "file": "assets/sprites/characters/icon_bane_clockmaker_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/icon-bane-clockmaker-reduced.png",
-      "note": "M11 · krew ograniczona (F4) dla icon_bane_clockmaker: kaptur Kata nad trzema żetonami flesh-dark, bez krwi (Q-212)",
-      "filter": "linear",
-      "display_scale": 0.3438,
-      "_old_size": [
-        24,
-        24
-      ]
-    },
-    {
       "id": "char_condemned",
       "file": "assets/sprites/characters/char_condemned.png",
       "size": [
@@ -20898,22 +19145,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "head_char_penitent_reduced",
-      "file": "assets/sprites/characters/head_char_penitent_reduced.png",
-      "size": [
-        108,
-        108
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v4d: head_char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
-      "note": "Krew ograniczona (F4): miniatura głowy Pokutnika bez krwawych łez.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "char_gambler",
       "file": "assets/sprites/characters/char_gambler.png",
       "size": [
@@ -21184,108 +19415,6 @@
       "note": "Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
-    },
-    {
-      "id": "char_condemned_reduced",
-      "file": "assets/sprites/v3/reduced/char_condemned_reduced.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v4d: char_condemned.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
-      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_butcher_reduced",
-      "file": "assets/sprites/v3/reduced/char_butcher_reduced.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v4d: char_butcher.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
-      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "char_penitent_reduced",
-      "file": "assets/sprites/v3/reduced/char_penitent_reduced.png",
-      "size": [
-        256,
-        400
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v4d: char_penitent.png → G8 deblood (lift), art/v3/gen_chars_v4d.py",
-      "note": "Krew ograniczona (F4) dla postaci v4d – czerwień krwi przemalowana regułą G8 (lift).",
-      "filter": "linear",
-      "display_scale": 2.0,
-      "_old_size": [
-        128,
-        200
-      ]
-    },
-    {
-      "id": "bg_char_condemned_reduced",
-      "file": "assets/sprites/v3/reduced/bg_char_condemned_reduced.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: replace/bg-condemned.png → G8 deblood (luma)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz; tła: ta sama jasność – zacieki giną w murze)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "bg_char_butcher_reduced",
-      "file": "assets/sprites/v3/reduced/bg_char_butcher_reduced.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: replace/bg-butcher.png → G8 deblood (luma)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz; tła: ta sama jasność – zacieki giną w murze)",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
     },
     {
       "id": "bg_char_locked",
@@ -21746,36 +19875,6 @@
       "filter": "linear"
     },
     {
-      "id": "char_condemned_unlock_enter_reduced",
-      "file": "assets/anim/char_condemned/char_condemned_unlock_enter_reduced.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/char_condemned/char_condemned.tres",
-      "animations": [
-        "unlock_enter_reduced"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_condemned_locked → char_condemned_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "char_butcher_unlock_enter",
       "file": "assets/anim/char_butcher/char_butcher_unlock_enter.png",
       "category": "Animacje",
@@ -21806,36 +19905,6 @@
       "filter": "linear"
     },
     {
-      "id": "char_butcher_unlock_enter_reduced",
-      "file": "assets/anim/char_butcher/char_butcher_unlock_enter_reduced.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/char_butcher/char_butcher.tres",
-      "animations": [
-        "unlock_enter_reduced"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_butcher_locked → char_butcher_reduced.png",
-      "filter": "linear"
-    },
-    {
       "id": "char_penitent_unlock_enter",
       "file": "assets/anim/char_penitent/char_penitent_unlock_enter.png",
       "category": "Animacje",
@@ -21863,36 +19932,6 @@
       ],
       "status": "ok",
       "source": "postacie v6 (15.11.2026): przenikanie char_penitent_locked → char_penitent.png",
-      "filter": "linear"
-    },
-    {
-      "id": "char_penitent_unlock_enter_reduced",
-      "file": "assets/anim/char_penitent/char_penitent_unlock_enter_reduced.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/char_penitent/char_penitent.tres",
-      "animations": [
-        "unlock_enter_reduced"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_penitent_locked → char_penitent_reduced.png",
       "filter": "linear"
     },
     {
@@ -22040,156 +20079,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp.png",
-      "filter": "linear"
-    },
-    {
-      "id": "pact_seal_pact_of_hours_reduced",
-      "file": "assets/sprites/v3/reduced/pact_seal_pact_of_hours_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-hours.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz) – tarcza pieczęci brąz zamiast czerwieni",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "pact_seal_pact_of_flesh_reduced",
-      "file": "assets/sprites/v3/reduced/pact_seal_pact_of_flesh_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-flesh.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz) – tarcza pieczęci brąz zamiast czerwieni",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "pact_seal_pact_of_the_flock_reduced",
-      "file": "assets/sprites/v3/reduced/pact_seal_pact_of_the_flock_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Characters/game/pact-seal-pact-of-the-flock.png → G8 deblood (lift)",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz) – tarcza pieczęci brąz zamiast czerwieni",
-      "filter": "linear",
-      "display_scale": 0.375,
-      "_old_size": [
-        24,
-        24
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "pact_seal_pact_of_hours_stamp_reduced",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_hours_stamp_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png",
-      "filter": "linear"
-    },
-    {
-      "id": "pact_seal_pact_of_flesh_stamp_reduced",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_flesh_stamp_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png",
-      "filter": "linear"
-    },
-    {
-      "id": "pact_seal_pact_of_the_flock_stamp_reduced",
-      "file": "assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png",
-      "category": "Animacje",
-      "size": [
-        238,
-        238
-      ],
-      "frames": 6,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        2,
-        2,
-        3,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 2,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/pact_seal/pact_seal.tres",
-      "animations": [
-        "pact_of_the_flock_stamp_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png",
       "filter": "linear"
     },
     {
@@ -22407,21 +20296,6 @@
       "filter": "linear"
     },
     {
-      "id": "intro_cellar_reduced",
-      "file": "assets/sprites/v3/menu/intro_cellar_reduced.png",
-      "size": [
-        1680,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v3: assets/Menu/intro-cellar-reduced.png",
-      "note": "v3 plansza intro 3/5, krew ograniczona; też podgląd REDUCED na ekranie ostrzeżenia",
-      "filter": "linear"
-    },
-    {
       "id": "intro_years",
       "file": "assets/sprites/v3/menu/intro_years.png",
       "size": [
@@ -22480,21 +20354,6 @@
       "source": "v3: assets/Menu/menu-cellar.png",
       "note": "v3 tło prawej części menu (x 960…1920, wyśrodkowane, przycięte); krew w ilustracji, brak wariantu _reduced",
       "filter": "linear"
-    },
-    {
-      "id": "menu_cellar_reduced",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/reduced/menu_cellar_reduced.png",
-      "size": [
-        1152,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Menu/menu-cellar.png → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 regułą dopasowaną do par v3 work→work_reduced / unlock_enter→unlock_enter_reduced (odcień czerwieni, s≥0.4 → s 0.24, jaśniejszy brudny brąz; tło: ta sama jasność). Rynny, zacieki i odciski dłoni bez czerwieni; oczy gargulca i świece z czerwoną poświatą chronione (światło, nie krew). Wariant menu_cellar dla Settings.blood_mode == reduced – do podpięcia w menu (grafik menu)."
     },
     {
       "id": "menu_bulb_flicker",
@@ -22650,22 +20509,6 @@
       "display_scale": 0.4615
     },
     {
-      "id": "life_summary_demon_reduced",
-      "file": "assets/sprites/v3/reduced/life_summary_demon_reduced.png",
-      "size": [
-        760,
-        780
-      ],
-      "scale": 1,
-      "display_scale": 0.4615,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "v7 (10.11.2026): jak life_summary_demon, popiersie p3 → deblood G8 (luma) w owalu paszczy (art/v3/gen_demon_v7.py)",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone (life_summary_screen.gd – blood_variant)"
-    },
-    {
       "id": "meta_backdrop",
       "file": "assets/sprites/v3/meta/meta_backdrop.png",
       "size": [
@@ -22758,86 +20601,6 @@
       "category": "Postacie"
     },
     {
-      "id": "demon_veiled_mini_angry_p2_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_mini_angry_p2_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_mini_angry_p2 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
-      "id": "demon_veiled_bust_p3_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_bust_p3_reduced.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_bust_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
-      "id": "pact_art_pact_of_hours_reduced",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/reduced/pact_art_pact_of_hours_reduced.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-hours.webp → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); rozbryzgi i kałuże na maszynach; Klepsydra (czerwony piasek, rama, poświata) chroniona – motyw, nie krew. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.3883
-    },
-    {
-      "id": "pact_art_pact_of_flesh_reduced",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/reduced/pact_art_pact_of_flesh_reduced.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-flesh.webp → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); tusze, serce, poświata – brąz. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.3883
-    },
-    {
-      "id": "pact_art_pact_of_the_flock_reduced",
-      "category": "Ekrany",
-      "file": "assets/sprites/v3/reduced/pact_art_pact_of_the_flock_reduced.png",
-      "size": [
-        1200,
-        600
-      ],
-      "scale": 1,
-      "frames": 1,
-      "status": "ok",
-      "source": "v3: assets/Scenes/pact-flock.webp → G8 deblood (luma)",
-      "filter": "linear",
-      "note": "Krew ograniczona (F4), G8 09.11.2026: przemalowanie czerwieni krwi z ilustracji v3 (reguła z par v3 work→work_reduced, jak A1); postacie (fartuch Kata, obwódki) jak w v3 executioner_hd _reduced; sztandar, gzyms i świece chronione. Podpięcie przy Settings.blood_mode == reduced – grafik (ujednolicenie).",
-      "display_scale": 0.3883
-    },
-    {
       "id": "j4_cat_build",
       "file": "assets/sprites/v3/j4/j4_cat_build.png",
       "size": [
@@ -22852,22 +20615,6 @@
       "status": "placeholder",
       "source": "v3: assets/UI/category-card-build.png (wnętrze ilustracji, art/v3/gen_j4p.py)",
       "note": "Ilustracja karty kategorii J4 (2× → 138 px szer. na ekranie); chrome, nazwa, linia stanu i znacznik rysuje CategoryCard. placeholder = wycinek z makiety, do akceptacji autora"
-    },
-    {
-      "id": "j4_cat_build_reduced",
-      "file": "assets/sprites/v3/j4/j4_cat_build_reduced.png",
-      "size": [
-        276,
-        286
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: j4_cat_build → deblood (reguła G8)",
-      "note": "Krew ograniczona (F4): czerwień krwi → brudny brąz (reguła G8), wygenerowane – do akceptacji autora"
     },
     {
       "id": "j4_cat_schematics",
@@ -22900,22 +20647,6 @@
       "status": "ok",
       "source": "art/v5/gen_j4_helpers_v5.py (pomocnicy v5 HD)",
       "note": "Ilustracja karty kategorii J4 (½ → 138×117 na ekranie, filtr liniowy): popiersia Kata i Spowiednika v5; chrome rysuje CategoryCard"
-    },
-    {
-      "id": "j4_cat_helpers_reduced",
-      "file": "assets/sprites/v3/j4/j4_cat_helpers_reduced.png",
-      "size": [
-        276,
-        234
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "art/v5/gen_j4_helpers_v5.py (pomocnicy v5 HD, Kat -reduced)",
-      "note": "Ilustracja karty kategorii J4 (½ → 138×117 na ekranie, filtr liniowy): popiersia Kata i Spowiednika v5 – krew ograniczona (F4); chrome rysuje CategoryCard"
     },
     {
       "id": "j4_cat_demon",
@@ -22964,22 +20695,6 @@
       "status": "placeholder",
       "source": "v3: assets/UI/category-card-perk-tree.png (wnętrze ilustracji, art/v3/gen_j4p.py)",
       "note": "Ilustracja karty kategorii J4 (2× → 138 px szer. na ekranie); chrome, nazwa, linia stanu i znacznik rysuje CategoryCard. placeholder = wycinek z makiety, do akceptacji autora"
-    },
-    {
-      "id": "j4_cat_perk_tree_reduced",
-      "file": "assets/sprites/v3/j4/j4_cat_perk_tree_reduced.png",
-      "size": [
-        276,
-        234
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: j4_cat_perk_tree → deblood (reguła G8)",
-      "note": "Krew ograniczona (F4): czerwień krwi → brudny brąz (reguła G8), wygenerowane – do akceptacji autora"
     },
     {
       "id": "j4_niche",
@@ -23126,22 +20841,6 @@
       "note": "awatar demona na dolnym pasku, faza 2 (D183), neutral; 192 → 84 px"
     },
     {
-      "id": "j4f_demon_mini_neutral_p2_reduced",
-      "file": "assets/sprites/v3/reduced/j4f_demon_mini_neutral_p2_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): j4f_demon_mini_neutral_p2 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
       "id": "j4f_demon_mini_speaking_p2",
       "file": "assets/sprites/v3/j4f/demon_mini_speaking_p2.png",
       "size": [
@@ -23156,22 +20855,6 @@
       "status": "ok",
       "source": "v7 (10.11.2026): assets/Demon/p2/mini-speaking.png",
       "note": "awatar demona na dolnym pasku, faza 2 (D183), speaking; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_speaking_p2_reduced",
-      "file": "assets/sprites/v3/reduced/j4f_demon_mini_speaking_p2_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): j4f_demon_mini_speaking_p2 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "j4f_demon_mini_neutral_p3",
@@ -23190,22 +20873,6 @@
       "note": "awatar demona na dolnym pasku, faza 3 (D183), neutral; 192 → 84 px"
     },
     {
-      "id": "j4f_demon_mini_neutral_p3_reduced",
-      "file": "assets/sprites/v3/reduced/j4f_demon_mini_neutral_p3_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): j4f_demon_mini_neutral_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
       "id": "j4f_demon_mini_speaking_p3",
       "file": "assets/sprites/v3/j4f/demon_mini_speaking_p3.png",
       "size": [
@@ -23220,22 +20887,6 @@
       "status": "ok",
       "source": "v7 (10.11.2026): assets/Demon/p3/mini-speaking.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), speaking; 192 → 84 px"
-    },
-    {
-      "id": "j4f_demon_mini_speaking_p3_reduced",
-      "file": "assets/sprites/v3/reduced/j4f_demon_mini_speaking_p3_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.4375,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): j4f_demon_mini_speaking_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_full_p2",
@@ -23254,22 +20905,6 @@
       "note": "Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
     },
     {
-      "id": "demon_full_p2_reduced",
-      "file": "assets/sprites/v3/reduced/demon_full_p2_reduced.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_full_p2 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
       "id": "demon_full_p3",
       "file": "assets/sprites/v3/demon/demon_full_p3.png",
       "size": [
@@ -23284,22 +20919,6 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zawoalowany faza 3, cała postać – oferta schematu (E1)"
-    },
-    {
-      "id": "demon_full_p3_reduced",
-      "file": "assets/sprites/v3/reduced/demon_full_p3_reduced.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_full_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_counter_angry_talk_p2",
@@ -23329,35 +20948,6 @@
       "status": "ok",
       "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256",
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_angry_talk_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_angry_talk_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "angry_talk_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_idle_p2",
@@ -23391,37 +20981,6 @@
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
     },
     {
-      "id": "demon_counter_idle_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_idle_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 5,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "idle_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
-    },
-    {
       "id": "demon_counter_look_left_p2",
       "file": "assets/anim/demon_counter/demon_counter_look_left_p2.png",
       "category": "Animacje",
@@ -23449,35 +21008,6 @@
       "status": "ok",
       "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256",
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_left_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_look_left_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_left_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_look_right_p2",
@@ -23509,35 +21039,6 @@
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
     },
     {
-      "id": "demon_counter_look_right_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_look_right_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_right_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
-    },
-    {
       "id": "demon_counter_pleased_p2",
       "file": "assets/anim/demon_counter/demon_counter_pleased_p2.png",
       "category": "Animacje",
@@ -23567,35 +21068,6 @@
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
     },
     {
-      "id": "demon_counter_pleased_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_pleased_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "pleased_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
-    },
-    {
       "id": "demon_counter_talk_p2",
       "file": "assets/anim/demon_counter/demon_counter_talk_p2.png",
       "category": "Animacje",
@@ -23623,35 +21095,6 @@
       "status": "ok",
       "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256",
       "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_talk_p2_reduced",
-      "file": "assets/anim/demon_counter/demon_counter_talk_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "talk_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256; bez krwi: deblood paszczy (G8, luma)",
-      "note": "Zawoalowany v7 za Ladą, faza 2, krew ograniczona (dziąsła brąz-szare)"
     },
     {
       "id": "demon_counter_angry_talk_p3",
@@ -23857,33 +21300,6 @@
       "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
     },
     {
-      "id": "demon_avatar_angry_talk_p2_reduced",
-      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "angry_talk_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-angry ↔ p3/mini-angry (192 w kadrze 199); bez krwi: deblood paszczy (G8, luma; czerwone tło miniatury chronione)",
-      "note": "awatar Zawoalowanego v7, faza 2, krew ograniczona"
-    },
-    {
       "id": "demon_avatar_talk_p2",
       "file": "assets/anim/demon_avatar/demon_avatar_talk_p2.png",
       "category": "Animacje",
@@ -23909,33 +21325,6 @@
       "status": "ok",
       "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1)",
       "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_talk_p2_reduced",
-      "file": "assets/anim/demon_avatar/demon_avatar_talk_p2_reduced.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "talk_p2_reduced"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1); bez krwi: deblood paszczy (G8, luma; czerwone tło miniatury chronione)",
-      "note": "awatar Zawoalowanego v7, faza 2, krew ograniczona"
     },
     {
       "id": "demon_avatar_angry_talk_p3",
@@ -24191,22 +21580,6 @@
       "note": "Zawoalowany faza 1 (Niepokój 0–1), popiersie – Wybór Kajdan (demon wg run.demon_phase)"
     },
     {
-      "id": "demon_veiled_bust_p1_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_bust_p1_reduced.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_bust_p1 (faza 1 bez krwi – kopia)",
-      "note": "Krew ograniczona (F4): faza 1 bez krwi"
-    },
-    {
       "id": "demon_veiled_bust_p2",
       "file": "assets/sprites/v3/years/demon/demon_veiled_bust_p2.png",
       "size": [
@@ -24223,22 +21596,6 @@
       "note": "Zawoalowany faza 2 (Niepokój 2–3), popiersie – Wybór Kajdan"
     },
     {
-      "id": "demon_veiled_bust_p2_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_bust_p2_reduced.png",
-      "size": [
-        888,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_bust_p2 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
-    },
-    {
       "id": "demon_veiled_full_p3",
       "file": "assets/sprites/v3/years/demon/demon_veiled_full_p3.png",
       "size": [
@@ -24253,22 +21610,6 @@
       "status": "ok",
       "source": "v7 (10.11.2026): assets/Demon/p3/full.png",
       "note": "Zawoalowany faza 3, cała postać – koniec gry THE CIRCLE IS CLOSED (prawa strona, 600×960)"
-    },
-    {
-      "id": "demon_veiled_full_p3_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_full_p3_reduced.png",
-      "size": [
-        600,
-        960
-      ],
-      "scale": 1,
-      "display_scale": 1.0,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_full_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "demon_veiled_mini_angry_p1",
@@ -24301,22 +21642,6 @@
       "status": "ok",
       "source": "v7 (10.11.2026): assets/Demon/p3/mini-angry.png",
       "note": "Zawoalowany faza 3, miniatura dialogu – Scena Demona, koniec gry, plansza Kręgu"
-    },
-    {
-      "id": "demon_veiled_mini_angry_p3_reduced",
-      "file": "assets/sprites/v3/reduced/demon_veiled_mini_angry_p3_reduced.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v7 (10.11.2026): demon_veiled_mini_angry_p3 → deblood G8 (luma) w owalu paszczy",
-      "note": "Krew ograniczona (F4): krwawe dziąsła paszczy przygaszone; pieczęć i lamówka zostają"
     },
     {
       "id": "upgrade_tree_field_bg",
@@ -24365,38 +21690,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/CardArt/fate/fate-crimson_vow-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_crimson_vow_loop_reduced",
-      "file": "assets/anim/card/card_art_crimson_vow_loop_reduced.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_crimson_vow_loop_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: assets/CardArt/fate/fate-crimson_vow-strip.png + fate-crimson_vow.png → fate-crimson_vow_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)"
     },
     {
       "id": "card_art_gentle_hands_loop",
@@ -24493,38 +21786,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/CardArt/fate/fate-blood_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_blood_tide_loop_reduced",
-      "file": "assets/anim/card/card_art_blood_tide_loop_reduced.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_blood_tide_loop_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: assets/CardArt/fate/fate-blood_tide-strip.png + fate-blood_tide.png → fate-blood_tide_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)"
     },
     {
       "id": "card_art_soul_tide_loop",
@@ -24717,38 +21978,6 @@
       ],
       "status": "ok",
       "source": "v3: assets/CardArt/fate/fate-bled_dry-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)"
-    },
-    {
-      "id": "card_art_bled_dry_loop_reduced",
-      "file": "assets/anim/card/card_art_bled_dry_loop_reduced.png",
-      "category": "Animacje",
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 8,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "reduced",
-      "spriteframes": "assets/anim/card/card.tres",
-      "animations": [
-        "art_bled_dry_loop_reduced"
-      ],
-      "status": "placeholder",
-      "source": "v3: assets/CardArt/fate/fate-bled_dry-strip.png + fate-bled_dry.png → fate-bled_dry_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)"
     },
     {
       "id": "workshop_scene_verdict",
@@ -24999,90 +22228,6 @@
       "status": "ok",
       "source": "v3: assets/Scenes/choir-loft.webp",
       "note": "loża Chóru – pas miejsc na ekranie Chóru (kadr 1232×336, cover)"
-    },
-    {
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2,
-      "id": "card_art_bled_dry_reduced",
-      "file": "assets/sprites/v3/cards/art/bled_dry_reduced.png",
-      "source": "v3-cards: assets/CardArt/fate/fate-bled_dry_reduced.png",
-      "note": "wariant krwi ograniczonej (F4): krew → brąz"
-    },
-    {
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2,
-      "id": "card_art_blood_drops_reduced",
-      "file": "assets/sprites/v3/cards/art/blood_drops_reduced.png",
-      "source": "v3-cards: assets/CardArt/fate/fate-blood_drops_reduced.png",
-      "note": "wariant krwi ograniczonej (F4): krew → brąz"
-    },
-    {
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2,
-      "id": "card_art_blood_tide_reduced",
-      "file": "assets/sprites/v3/cards/art/blood_tide_reduced.png",
-      "source": "v3-cards: assets/CardArt/fate/fate-blood_tide_reduced.png",
-      "note": "wariant krwi ograniczonej (F4): krew → brąz"
-    },
-    {
-      "size": [
-        216,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Koperty i karty",
-      "status": "ok",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        108,
-        72
-      ],
-      "_old_scale": 2,
-      "id": "card_art_crimson_vow_reduced",
-      "file": "assets/sprites/v3/cards/art/crimson_vow_reduced.png",
-      "source": "v3-cards: assets/CardArt/fate/fate-crimson_vow_reduced.png",
-      "note": "wariant krwi ograniczonej (F4): krew → brąz"
     }
   ]
 }

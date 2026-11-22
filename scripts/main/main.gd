@@ -106,7 +106,7 @@ func _has_scene(id: StringName) -> bool:
 
 
 ## Q-228: flaga przeplywu startu ustawiona na true (content_warning_seen / intro_seen) albo &"" – inne klucze
-## i wartosci nie-bool (blood_mode "reduced", locale, window_size, glosnosci float) nic nie robia; bool("reduced")
+## i wartosci nie-bool (scale_mode "integer", locale, window_size, glosnosci float) nic nie robia; bool("integer")
 ## to blad skryptu, dlatego sprawdzenie typu przed odczytem.
 static func start_flow_flag(p: Dictionary) -> StringName:
 	var key := StringName(str(p.get("key", "")))

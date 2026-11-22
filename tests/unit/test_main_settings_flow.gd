@@ -1,7 +1,7 @@
 extends GutTest
 # Q-228 (a): main.gd → _on_settings_changed reaguje tylko na flagi przeplywu startu (content_warning_seen,
-# intro_seen) ustawione na true. Ustawienia tekstowe / liczbowe (blood_mode "reduced", locale, window_size,
-# glosnosci) nie moga rzucac bledu bool("reduced") ani ruszac przeplywu.
+# intro_seen) ustawione na true. Ustawienia tekstowe / liczbowe (scale_mode "integer", locale, window_size,
+# glosnosci) nie moga rzucac bledu bool("integer") ani ruszac przeplywu.
 
 const TMP := preload("res://tests/tmp_paths.gd")
 
@@ -38,7 +38,7 @@ func test_flow_flags_false_ignored() -> void:
 
 
 func test_text_and_number_values_ignored() -> void:
-	assert_eq(MainScript.start_flow_flag({"key": "blood_mode", "value": "reduced"}), &"")
+	assert_eq(MainScript.start_flow_flag({"key": "scale_mode", "value": "integer"}), &"")
 	assert_eq(MainScript.start_flow_flag({"key": "locale", "value": "pl"}), &"")
 	assert_eq(MainScript.start_flow_flag({"key": "window_size", "value": "1280x720"}), &"")
 	assert_eq(MainScript.start_flow_flag({"key": "volume_music", "value": 0.5}), &"")
@@ -50,7 +50,7 @@ func test_text_and_number_values_ignored() -> void:
 func test_every_settings_change_payload_is_safe() -> void:
 	# Prawdziwe payloady settings_changed z Settings.set_value dla kazdego klucza tekstowego.
 	var rec := Recorder.new(["settings_changed"])
-	Settings.set_value(&"blood_mode", &"reduced")
+	Settings.set_value(&"window_size", "1280x720")
 	Settings.set_value(&"locale", "pl")
 	Settings.set_value(&"scale_mode", &"integer")
 	Settings.set_value(&"volume_sfx", 0.25)

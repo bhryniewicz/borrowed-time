@@ -21,7 +21,7 @@ Piwnica (`ScreenCellar`) to ekran, na którym gracz spędza całe życie; czas p
 | Rama | wokół pola gry; pole gry **1512×1056**, panel **372** (1512+372 = 1884 + marginesy ramy = 1920) | rury `flesh-dark`, żarówki `bone`, łańcuchy; alarm → `alarm` | `CellarFrame`, `Bulb` |
 | Tablica stanu | góra ramy, środek, Silkscreen 32 | nastrój demona (`HUNGRY`, `INTRIGUED`, `UNDECIDED`); alarm → `LAST GRAINS`; etap Niepokoju → `THE DEMON IS WARY` | `StatusBoard` |
 | Ściana | góra pola gry, ok. **180 px** wysokości, listwa i cień u dołu | Zsyp (lewy koniec), pasek fali, pierścienie co **140 px**, ofiary, puste mocowania `RING 40` | `Wall`, `Chute`, `WaveMeter`, `Ring`, `Damned`, `ValueTag` |
-| Posadzka | środek pola gry, kafle 3/4, rynny z krwią | Maszyny na siatce **kolumny co 160, rzędy co 180**, 3×5 = 15; pierwszy rząd pod ofiarami; plamy; pomocnicy; Ocaleni z kartami; znaczniki | `Floor`, `Machine`, `CycleMeter`, `LootPopup`, `SurvivorCard`, `TrophyMarker`, `Helper`, `BloodStain` |
+| Posadzka | środek pola gry, kafle 3/4, rynny z krwią | Maszyny na siatce **kolumny co 160, rzędy co 180**, 3×5 = 15; pierwszy rząd pod ofiarami; pomocnicy; Ocaleni z kartami; znaczniki | `Floor`, `Machine`, `CycleMeter`, `LootPopup`, `SurvivorCard`, `TrophyMarker`, `Helper`, `BloodStain` |
 | Pas wolny | ok. **80 px** nad dolnym paskiem | nic (żeby dymek i Ręka nie zasłaniały Maszyn) | – |
 | Dolny pasek | dół pola gry, wysokość ok. 100 px | od lewej: `HAND n/m`, awatar demona 84×84, dymek do 700 px, przycisk oferty | `HandButton`, `DemonAvatar`, `DemonSpeech`, `OfferButton` |
 | Prawy panel | **372 px** po prawej, pełna wysokość | sekcja 2.3 | `SidePanel` |
@@ -31,7 +31,7 @@ Piwnica (`ScreenCellar`) to ekran, na którym gracz spędza całe życie; czas p
 - Zsyp klikalny (tooltip: fala, Tłum/Sito, rzadcy, Naznaczeni, mnożnik wyceny). czerwony timer fali (D216: bez `NEXT WAVE`) → `FALLING +2`; przy pełnych pierścieniach nadwyżka przepada – szary licznik `−N` nad Zsypem (`run.chute.lost`, zdarzenie `wave_lost` – D204, Z07; `CHUTE FULL · 3 WAITING` usunięte).
 - Ofiara: sprite 40×64 (zwykły) / 64×96 (rzadki); plakietka nad głową; klik = tooltip + wybór; rzadcy z poświatą `alarm`.
 - Maszyna 96×96; nad nią pasek cyklu, łup, `PULL!`, `START`, `BLOCKED 0:20`, `+1 TROPHY`; karta Ocalonego obok; pomocnik obok; kryształ na bryle. Ruch tylko przy pracy.
-- Plamy krwi zostają; tryb bez krwi ukrywa (`BloodStain` osobne elementy, F4).
+- Zabójstwo nie zostawia plam ani rozbryzgu (D270; dawne `BloodStain`/`gore_splash` usunięte); łup = `icon_kill` + `+N` Krwi w dymku nad Maszyną.
 
 ### 2.3 Prawy panel – od góry (W1, Piwnica v4 §7)
 
@@ -126,7 +126,7 @@ Czego demon nie robi: nie wisi jako portret, **nie jest skrótem do Lady** (zak�
 - Tylko paleta tokenów (`void`, `void-2`, `panel`, `wall-seam`, `ash-light`, `bone`, `bone-shade`, `flesh`, `flesh-dark`, `blood`, `scab`, `alarm`, `grace`, `grace-dark`, `ink`, `bulb-glow`, `pause-stripe`), bez przezroczystości (wyjątek: ikony Drzewa Blizn), światło z góry-lewej, obrys 1 px `void`.
 - Fonty: Silkscreen (nagłówki, timer) z fallbackiem Pixelify Sans; teksty EN przez `tr()`.
 - Animacje: 12 fps, hit-stop 0,08 s, wstrząs max 1–2 px; „ogranicz ruch” zmienia tylko stany.
-- Krew ograniczona: warianty `_reduced`, `BloodStain` ukryte, ikony Lombardu Ciała z opatrunkiem.
+- Krew zawsze pełna (D270): brak trybu krwi ograniczonej i wariantów `_reduced`.
 
 ---
 
@@ -169,7 +169,7 @@ Ekrany **wycofane** (W4): Hazard (Bęben, Trzy Fiolki, Koło Demona, Gra z Demon
 | Demon (M1, kod) | `DemonSystem` (`Run.demon`): `say(kind, key, ttl_s := -1 → ui.demon_hold_s, args := {}, action := {}, cause := "")` (+ czas pisania – Z11) – `kind` ∈ `tutorial`, `dialog`, `offer`, `comment`, `event` (Z11: `say_event(cause, key)`); `dismiss()`, `current`, `queue`, `current_json()`, `mood()` (M1: `neutral`), `carry_over()`, `clear()`; oferta wypiera dialog (wraca na początek kolejki), dwóch ofert naraz nie ma; dialog odlicza ttl także w pauzie, oferta nie; zdarzenia `demon_speech {kind, key, args, ttl_s, queued}`, `demon_speech_ended {kind, key, reason: expired/dismissed/preempted}`; akcja `dismiss_speech`. Plan dalej: `offer(kind, duration_s)`; dane `data/demon/lines.tres` (`DemonLineDef`: `id`, `text_key`, `kind`: `tutorial/shackle/alarm/death/run_comment/offer/scene`, `once_per_game`, `once_per_life`, `cooldown_s`) |
 | Sygnały | `demon_said(line_id)`, `demon_speech_closed(line_id)`, `demon_offer_shown(kind, ends_t)`, `demon_offer_hidden(kind, reason)`, `tab_changed(tab)`, `tab_unlocked(tab)`, `toast(text_key, args)`, `victim_selected(uid)`, `selection_cancelled`, `mood_changed(mood)`, `status_board_changed(text_key)` |
 | Theme | `assets/theme/main_theme.tres`: `Panel` (`void-2`, border `ink`, wewn. `panel`), `PanelPermanent` (`scab`), `Button`, `ButtonSecondary`, `DangerButton` (`alarm`), `Meter` (`sand`/`blood`/`grace`/`years`), `ShopTabs`, `Label` (`Caption`, `Heading`, `Timer`, `Speech`) |
-| Ustawienia | `Settings.blood_mode` (`full`/`reduced`), `reduce_motion`, `volume`, `locale`, `skip_tutorial` → `user://settings.cfg` |
+| Ustawienia | `reduce_motion` (bez `blood_mode`, D270), `volume`, `locale`, `skip_tutorial` → `user://settings.cfg` |
 | Balans UI | `data/balance.json`: `ui.demon_hold_s` 4 + `ui.demon_type_cps` 35 (Z11; było `speech_ttl_s` 5), `demon.speech_gap_s` 45, `demon.event_cooldown_s` 20, `demon.last_minute_s` 60, `offer_window_s` 20, `run_comment_cd_s` 180, `toast_ttl_s` 3, `idle_pulse_s` 15 |
 
 ---
@@ -220,7 +220,7 @@ Piwnica jest sceną wszystkich kwestii samouczka (`14`). Kwestie dotyczące same
 | Temat | DECYZJE.md |
 | --- | --- |
 | Full HD, skale ×3/×2 | F3 |
-| Suwak krwi, `_reduced`, `BloodStain` | F4 |
+| ~~Suwak krwi, `_reduced`, `BloodStain`~~ | usunięte, D270 |
 | Teksty EN, `tr()` | F13 |
 | Układ Piwnicy v4 | W1 |
 | Demon tylko na dolnym pasku | W2 |

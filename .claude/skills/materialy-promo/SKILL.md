@@ -77,7 +77,7 @@ Każdy pomysł, którego nie robisz teraz, dopisz linią do `promo/POMYSLY.md`.
 
 ## Krew w promo
 
-- Domyślnie **wariant ograniczony** (`gore_in_promo: "reduced"` w config; ustawienie „krew ograniczona” w grze) – TikTok, Instagram i Shorts obcinają zasięg drastycznym treściom. Proś o nagranie z tym ustawieniem; plamy `BloodStain` i animacje krwawe mają wtedy warianty `_reduced`.
+- Krew w grze jest zawsze pełna (D270, brak wariantu ograniczonego); TikTok, Instagram i Shorts obcinają zasięg drastycznym treściom – dobieraj kadry i cięcia z tym na względzie.
 - Pełna krew tylko, gdy autor tak zdecyduje w configu albo w prośbie (np. Steam: po jednym ujęciu w obu wariantach); zaznacz to w „Do sprawdzenia przez autora”. Strona Steam wymaga opisu treści dla dorosłych (PEGI 18).
 
 ## Opisy
@@ -99,9 +99,9 @@ Każdy pomysł, którego nie robisz teraz, dopisz linią do `promo/POMYSLY.md`.
 Nie zmieniasz kodu gry ani grafiki. Jeśli czegoś brakuje do dobrych nagrań, wpisz prośbę w `docs/KOLEJKA.md`:
 
 - **mechanik – dziennik zdarzeń do promo:** w trybie nagrywania gra dopisuje do `promo/raw/<nazwa>.events.jsonl` linie `{"t": <sekunda od startu>, "type": "kill|spare|trial|alarm|envelope_open|rare_card|shackle|purchase|death", "weight": 1-5}`; `t` liczone od pierwszej klatki nagrania (przy Movie Maker: klatka / fps).
-- **mechanik – scena/seed do nagrań:** stały seed, ustawienia „bez debugu”, krew ograniczona, scenariusz, który w 15 s dochodzi do akcji.
+- **mechanik – scena/seed do nagrań:** stały seed, ustawienia „bez debugu”, scenariusz, który w 15 s dochodzi do akcji.
 - **grafik – plansza/logo:** logo gry w PNG do planszy końcowej i okładek (gdy powstanie).
-- **mechanik – tryb nagrywania:** okno 1920×1080 bez rozciągania, bez debugu, krew ograniczona.
+- **mechanik – tryb nagrywania:** okno 1920×1080 bez rozciągania, bez debugu.
 
 `capture` używa wbudowanego w Godot 4 Movie Maker (`--write-movie … --fixed-fps 60 --quit-after <klatki>`) – nagranie jest płynne niezależnie od mocy komputera. Bez Godota w PATH autor nagrywa ręcznie (OBS) i wrzuca plik do `promo/raw/`.
 

@@ -48,7 +48,7 @@ Legenda użycia ekranów: PIW Piwnica · LAD Lada · ZAP Zaplecze (mapa) · CHO 
 | 18 | `MachineSprite` | Animowana Maszyna HD (v3: klatka 192×192, filtr liniowy; dawniej siatka 48×48), spoczynek / praca. | `name: 12 kodów serii B` (+12 starych `*Hd` serii A), `scale` (Piwnica 2), `working`, `paused`, `frame` | **96×96** na posadzce (v3 ×0,5); zaczepienie = środek dolnej krawędzi | PIW, SCH (podgląd BUILDS), MAS (plakietka), Budowa | aktualny (seria B); kody serii A (`trapdoorHd`, `pendulumHd2`, `pressHd`, `guillotineHd`, `stocksHd`, `brandHd`, `wellHd`, `gateHd`, `scaleHd`, `keyGlassHd`, `vialsHd`, `mirrorsHd`) **wycofane** |
 | 19 | `MachineCard` | Karta Maszyny: sprite, nazwa, rodzina/tier, Gniazda, koszt, slot kryształu. | `sprite`, `name`, `family`, `tier`, `slots`, `cost`, `crystal: quartz/garnet/onyx/opal/null`, `desc` | ok. 300×420 | SCH (panel boczny), oferta schematu 1 z 3 | aktualny |
 | 20 | `MachinePanel` | Panel „Wnętrze” obok klikniętej Maszyny: pasek rodziny, statystyki, slot kryształu, `DISMANTLE`. | `name`, `family`, `tier 2/3`, `crystal`, `stats [[k,v]]` | ok. 420×360 | PIW | aktualny; dopisać `+1 TROPHY`, czas pracy, `REFUND 50 %` |
-| 21 | `BloodStain` | Plama krwi na posadzce, 3 warianty, osobny element. | `variant 1–3`, `gore: full/off`, `size` | v3: 32×24 / 36×36 / 40×24 (`stain_1/2/3` ×0,5; dawniej 8×6 / 9×9 / 10×6 ×3) | PIW, MEN (tło) | aktualny |
+| 21 | ~~`BloodStain`~~ (usunięty, D270) | Plama krwi na posadzce, 3 warianty, osobny element. | `variant 1–3`, `gore: full/off`, `size` | v3: 32×24 / 36×36 / 40×24 (`stain_1/2/3` ×0,5; dawniej 8×6 / 9×9 / 10×6 ×3) | PIW, MEN (tło) | aktualny |
 
 ## Przedmioty
 

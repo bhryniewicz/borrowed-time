@@ -1,6 +1,6 @@
 # PactCard (03_ekrany §19; D13, D13b). E4 (v3 1:1, D181, 09.11.2026) wg wzorca `Screens/full/pact`: karta 592×704
-# (wartości robocze D181: ok. 590×700, ilustracja ok. 250 px). Ilustracja Paktu `pact_art_<id>` (v3, `_reduced` przy
-# krwi ograniczonej) 576×250 u góry z plakietką `PACT n / 3`; romb pieczęci 116×116 (`blood`, obrys `ink`, wnętrze
+# (wartości robocze D181: ok. 590×700, ilustracja ok. 250 px). Ilustracja Paktu `pact_art_<id>` (v3)
+# 576×250 u góry z plakietką `PACT n / 3`; romb pieczęci 116×116 (`blood`, obrys `ink`, wnętrze
 # `scab`, w środku pieczęć `pact_seal_<id>`) nachodzi na dolną krawędź ilustracji z lewej; tytuł 32 i
 # `PACT · THREE PATHS MEET` z prawej od rombu; plakietki gałęzi (kwadracik Pal.BRANCH); `■ WHAT IT GIVES ───` + efekt;
 # cena w ramce `scab` (`THE PRICE · ALWAYS`); stopka 52 px `CLICK TO CHOOSE` / `CHOSEN · SEAL IT BELOW` (tło
@@ -82,7 +82,7 @@ func _build_art() -> void:
 	clip.clip_contents = true
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_body.add_child(clip)
-	var art_id := UiAssets.blood_variant(StringName("pact_art_%s" % view.get("id", "")))  # G8: `_reduced`
+	var art_id := StringName("pact_art_%s" % view.get("id", ""))
 	var art := TextureRect.new()
 	art.texture = UiAssets.texture(art_id, Vector2i(ART.size / 2.0))
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -125,7 +125,7 @@ func _build_art() -> void:
 			dia.draw_colored_polygon(PackedVector2Array([Vector2(h, h - r), Vector2(h + r, h), Vector2(h, h + r),
 				Vector2(h - r, h)]), ring[1]))
 	_body.add_child(dia)
-	_seal = CharBits.art(UiAssets.blood_variant(StringName("pact_seal_%s" % view.get("id", ""))), SEAL_BOX)
+	_seal = CharBits.art(StringName("pact_seal_%s" % view.get("id", "")), SEAL_BOX)
 	_seal.position = DIAMOND_AT + (Vector2(DIAMOND, DIAMOND) - _seal.size) / 2.0
 	_body.add_child(_seal)
 	_seal_anim.target = _seal
@@ -210,12 +210,11 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Hook Animatora (Q-209): pieczęć lakowa przy `SEAL THE PACT` – taśma `pact_seal_<id>_stamp` albo wspólna
 ## `pact_seal_stamp`. Zwraca UiAnim, gdy gra (czekaj na `finished`); brak taśmy albo `reduce_motion` → null.
-## Krew ograniczona: `<id>_reduced`.
 func play_stamp() -> UiAnim:
 	if Settings.reduce_motion:
 		return null
 	for base: StringName in [StringName("pact_seal_%s_stamp" % view.get("id", "")), &"pact_seal_stamp"]:
-		var id := UiAssets.blood_variant(base)
+		var id := base
 		var fp := UiAssets.frame_size(id, Vector2i(24, 24))
 		var v3 := UiAssets.is_art(id)
 		if UiAssets.sprite_frames(id) != null and UiAssets.show_in(_seal, _seal_anim, id,

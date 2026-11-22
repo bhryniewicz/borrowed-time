@@ -1,7 +1,7 @@
 # ScarLine – rany Drzewa Blizn rysowane pikselowo do Image świata 720×700 (na ekranie ×3). Port `bez()`, `arcPts()`,
 # `trim()` i `stroke()` z makiety ScreenScarTree (system designu, D56): wyryta = obrys `ink` r3, rana `scab` r2,
 # rdzeń `blood` + blik `alarm` co 7 punktów, szwy w kolorze gałęzi co 10; otwarta = szew `flesh-dark` co 9;
-# zablokowana = kreski `panel`. Krew ograniczona: rdzeń `scab`, bez bliku (linie bez `blood`).
+# zablokowana = kreski `panel`.
 # `progress` (0–1) = długość rany przy wyryciu – Animator `carve`: 10 skoków po 1/10 (Q-057).
 class_name ScarLine
 extends RefCounted
@@ -30,8 +30,8 @@ func visible_points() -> PackedVector2Array:
 	return points.slice(0, maxi(1, floori(points.size() * progress)))
 
 
-func paint(img: Image, reduced: bool) -> void:
-	stroke(img, visible_points(), state, color, reduced)
+func paint(img: Image) -> void:
+	stroke(img, visible_points(), state, color)
 
 
 ## Krzywa Béziera 2. stopnia od a do b, wygięta o `bend` × długość (makieta: n = ceil(L × 1,6)).
@@ -71,7 +71,7 @@ static func trim(p: PackedVector2Array, ra: float, rb: float) -> PackedVector2Ar
 	return out
 
 
-static func stroke(img: Image, p: PackedVector2Array, st: StringName, col: Color, reduced: bool) -> void:
+static func stroke(img: Image, p: PackedVector2Array, st: StringName, col: Color) -> void:
 	if p.is_empty():
 		return
 	if st == OWNED:
@@ -80,8 +80,6 @@ static func stroke(img: Image, p: PackedVector2Array, st: StringName, col: Color
 		for q in p:
 			_disc(img, _r(q), 2, Pal.SCAB)
 		for i in p.size():
-			if reduced:
-				continue
 			_px(img, p[i], Pal.BLOOD)
 			if i % 7 < 2:
 				_px(img, p[i] - Vector2(0, 1), Pal.ALARM)

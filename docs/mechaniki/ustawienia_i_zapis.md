@@ -19,7 +19,7 @@ Gracz może w każdej chwili życia nacisnąć Esc: piasek staje (pauza `menu`),
 
 | Klucz | Typ / wartości | Domyślnie | Kto czyta | Uwagi |
 | --- | --- | --- | --- | --- |
-| `blood_mode` | `full` / `reduced` | `full` | UI (`BloodStain`, warianty `_reduced`) | F4, D51 – systemy nie czytają |
+| ~~`blood_mode`~~ | usunięte (D270) – krew zawsze pełna | – | – | zastępuje F4, D51 |
 | `reduce_motion` | bool | false | UI (pierwsza klatka), `ScreenFX` (off) | |
 | `screen_shake` | bool | true | `ScreenFX` | off = bez wstrząsu i hit-stopu |
 | `volume_master/music/sfx/voice` | 0–1 | 1 | `Settings.apply_audio()` → szyny `Master/Music/SFX/Voice` | 0 = wyciszona szyna; `voice` = blipy demona |
@@ -135,7 +135,7 @@ Start: `content_warning` (gdy `!content_warning_seen` i scena istnieje) → `int
 5. Brak pliku (`status: missing`) = cisza bez błędu (`silent += 1`). Pliki robi Animator (Q-216): ścieżki `res://assets/sfx/<id>.wav`, `res://assets/music/<id>.ogg`; po dodaniu pliku – `status: ok`.
 6. Tykanie: co `audio.tick_s` (1 s), w alarmie co `audio.alarm_tick_s` (0,5 s), stoi w pauzie i bez życia. Muzyka: zmiana pętli skokami głośności w `audio.crossfade_steps` (4) krokach przez `audio.crossfade_s` (1 s), bez krzywych.
 7. Głośności: szyny z `Settings.volume_*` (`Settings.apply_audio()` przy każdej zmianie).
-8. Krzyk w `machine_hit_kill` bez wariantu `_reduced` (krew to obraz – ROBOCZE kamienia).
+8. Krzyk w `machine_hit_kill` (D270: brak wariantów `_reduced`).
 9. **Pętle SFX (Q-226, D83)** – `audio.json → loop_triggers`: id dźwięku → `{start: [zdarzenia], stop: [zdarzenia], recheck: [zdarzenia], while, stop_on_pause}`. Każda pętla ma **własny** `AudioStreamPlayer` (`Main/Audio/Loop_<id>`) poza pulą 16 (pula nie traci slotu). `start` → gra, gdy `AudioHub.loop_wanted(id)`; `stop` → cisza; `recheck` → gra albo cisza wg `loop_wanted`. `loop_wanted`: `while: "alarm"` = `Run.is_alive and Hourglass.alarm`; `stop_on_pause: true` = cisza przy niepustym stosie pauz. Plik zapętla import (`loop_mode=2`, Animator). `alarm_loop`: start `alarm_started`; stop `alarm_ended`, `life_ended` (śmierć – nie `sand_out`, bo ratunek `before_death` może przedłużyć alarm), `run_suspended`, `menu_opened` (pauza i menu główne); recheck `pause_changed`, `menu_closed`, `life_started`, `run_loaded` (wczytany zapis w alarmie). **Pauza:** muzyka na pauzę nie reaguje (zmienia ją tylko `screen_changed`), ale pętla alarmu stoi w każdej pauzie (menu i ekrany decyzji) jak tykanie (p. 6) – alarm to dźwięk płynącego piasku; po zdjęciu pauzy wraca, jeśli alarm trwa (Krąg III bez pauzy przy Stole = pętla gra dalej). `DB.validate()`: id w `sounds`, zdarzenia z sygnałem, `while ∈ {"", alarm}`. API: `start_loop(id) -> bool`, `stop_loop(id)`, `stop_all_loops()`, `is_loop_playing(id)` (stan logiczny), `static loop_wanted(id)`.
 
 ## 6. Wstrząs i hit-stop (`ScreenFX`, `scripts/main/screen_fx.gd`)
@@ -168,7 +168,7 @@ Rebinding klawiszy, pad / Steam Deck (M14), więcej języków (P23), docelowa mu
 
 - [x] `tests/unit/test_save_run_roundtrip.gd` – hash pól wszystkich systemów po round-tripie, ciągły przebieg = save/load w środku (dziennik + snapshot), FX nie zmieniają logiki, kasowanie po śmierci, brak zapisu w pauzie decyzji (pauza menu bez zapisu w pliku), migracja (`version`, `stale`), `MAIN MENU` → `CONTINUE`, `LIFE n` po wczytaniu (Q-036), porzucenie, autosave.
 - [x] `tests/unit/test_user_isolation.gd` (Q-228) – w testach ścieżki `Save`/`Settings` ≠ pliki gracza, `has_run()` po włączeniu `Save` nie widzi `user://run.json`; sprawdzone z podłożonym `run.json`/`save.json` w osobnym HOME (pliki bez zmian po GUT i headless życiu).
-- [x] `tests/unit/test_main_settings_flow.gd` (Q-228) – `main.gd.start_flow_flag`: tylko `content_warning_seen`/`intro_seen` = `true` ruszają przepływ startu; `blood_mode "reduced"`, `locale`, `window_size`, głośności – bez błędu i bez skutku.
+- [x] `tests/unit/test_main_settings_flow.gd` (Q-228) – `main.gd.start_flow_flag`: tylko `content_warning_seen`/`intro_seen` = `true` ruszają przepływ startu; `locale`, `window_size`, głośności – bez błędu i bez skutku.
 - [x] `tests/unit/test_settings.gd` – klucze, krew/ruch/język/okno/głośności na żywo, zapis od razu, `select_circle` w granicach.
 - [x] `tests/unit/test_audio_triggers.gd` – triggery → istniejące dźwięki, pliki (`ok`) istnieją, cisza przy braku pliku, throttling, głośności z `Settings`, audio nie rusza `Rng`, muzyka per ekran; pętla `alarm_loop` (Q-226): start w alarmie poza pulą, stop po wyjściu z alarmu, w pauzie (powrót po pauzie), w menu i po śmierci, brak startu w pauzie decyzji.
 - [x] `tests/unit/test_tutorial_full.gd`, `tests/unit/test_strings_complete.gd` – `mechaniki/14` §10.2, lokalizacja.

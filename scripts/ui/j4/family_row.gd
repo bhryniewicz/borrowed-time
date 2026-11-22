@@ -2,7 +2,7 @@
 # Wzorzec: Screens/cellar-j4/flow-02-cellar-build.webp (VERDICT / TRIAL / PENANCE) i states.webp
 # (1 „BUILD OPEN · THREE FAMILIES”). Chrome UI: ink 4, ramka 3 (bone-shade; wybrany/najechany – blood), ink 2,
 # wnętrze void; kadr ilustracji 94×95 (ink 2 + ramka panel 2) z Maszyną v3 rodziny (id z assets.json, filtr
-# liniowy, wariant `_reduced`), nazwa Silkscreen 24 bone, podpis 16, opis Pixelify 18, `n BUILT` 16 i szewron ›.
+# liniowy), nazwa Silkscreen 24 bone, podpis 16, opis Pixelify 18, `n BUILT` 16 i szewron ›.
 # Klik → `open_build` (Warsztat z pauzą, podgląd pierwszej Maszyny rodziny z akcji `build_machine`).
 # Wiersz tylko pokazuje dane podane przez rodzica.
 class_name FamilyRowJ4
@@ -86,7 +86,7 @@ func setup(fam: StringName, title: String, sub: String, desc: String, art_id: St
 func _apply_art() -> void:
 	if _art_id == &"":
 		return
-	var aid := UiAssets.blood_variant(_art_id)
+	var aid := _art_id
 	if UiAssets.is_pixel(aid):  # Maszyny v5/v6: pixel art w skali całkowitej w kadrze
 		UiAssets.fit(_art, aid, ART.size - Vector2(8, 8))
 		return

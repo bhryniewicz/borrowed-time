@@ -30,7 +30,7 @@ const ALEMBIC_KINDS: Array[StringName] = [&"common", &"special", &"innocent"]
 const STRINGS_PATH := "res://locale/strings.csv"
 ## M12: mapa dzwiekow (Audio – scripts/main/audio.gd); logika gry jej nie czyta.
 const AUDIO_PATH := "res://data/audio.json"
-## M12: plansze intro (Q-217 – format Projektanta: {slides: [{id, text_key, art_id, reduced}]}).
+## M12: plansze intro (Q-217 – format Projektanta: {slides: [{id, text_key, art_id}]}).
 const INTRO_PATH := "res://data/intro.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
@@ -1061,7 +1061,7 @@ func _validate_audio() -> Array[String]:
 	return out
 
 
-## M12 (Q-217): data/intro.json – id unikalne, text_key w strings.csv, art_id niepusty, reduced bool.
+## M12 (Q-217): data/intro.json – id unikalne, text_key w strings.csv, art_id niepusty.
 func _validate_intro() -> Array[String]:
 	var out: Array[String] = []
 	var keys := _string_keys()
@@ -1079,8 +1079,6 @@ func _validate_intro() -> Array[String]:
 			out.append("intro.json '%s': klucz '%s' nie istnieje w strings.csv" % [id, d.get("text_key")])
 		if str(d.get("art_id", "")) == "":
 			out.append("intro.json '%s': brak art_id" % id)
-		if d.has("reduced") and typeof(d["reduced"]) != TYPE_BOOL:
-			out.append("intro.json '%s': reduced nie jest bool" % id)
 	return out
 
 

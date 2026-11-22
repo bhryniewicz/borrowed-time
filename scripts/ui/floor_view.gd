@@ -1,10 +1,10 @@
 # Posadzka Piwnicy (makieta ScreenCellar `drawFloor`, `.cl-obj`): kafle 3/4 z rynnami (`cellar_floor` ×3; ściana
-# rysuje się nad nimi – WallView jest dalej w drzewie), warstwa `Decals` (plamy `BloodStain`), `Machines` (MachineView
-# na siatce 15 miejsc), `Fx` (rozbryzgi); ofiara idąca do Maszyny (tylko wizualnie – logicznie Maszyna już pracuje)
-# w warstwie `walk_layer` nad ścianą (ustawia Piwnica).
+# rysuje się nad nimi – WallView jest dalej w drzewie), `Machines` (MachineView na siatce 15 miejsc), `Fx`;
+# ofiara idąca do Maszyny (tylko wizualnie – logicznie Maszyna już pracuje) w warstwie `walk_layer` nad ścianą
+# (ustawia Piwnica).
 # Pozycje miejsc: snapshot `floor.cells[i].x/y` (lewy górny róg komórki, balance `floor.*`), Maszyna stoi środkiem
-# dolnej krawędzi w środku dolnej krawędzi swoich komórek. Krew ograniczona: kafle `_reduced`, plamy i rozbryzgi
-# ukryte natychmiast. Dane wyłącznie ze snapshotu i zdarzeń.
+# dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu (ikona `icon_kill`
+# w dymku łupu MachineView). Dane wyłącznie ze snapshotu i zdarzeń.
 # M6: pomocnicy (HelperView 32×48 ×2 przy lewej krawędzi płyty swojej Maszyny, warstwa `Helpers`) i karty Ocalonych
 # (SurvivorCard nad płytą, przesunięta w prawo – w `card_layer` nad ścianą); odczyt przez SurvivorBits co 1/4 s.
 class_name FloorView
@@ -17,7 +17,6 @@ signal helper_pressed(helper_id: int)
 const HINT_GAP := 4  # min. odstęp między dymkami celów (px ekranu)
 const HINT_MAX_LIFT := 240  # bezpiecznik pętli rozsuwania
 const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
-const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const HELPER := preload("res://scenes/ui/components/helper_view.tscn")
 const CARD := preload("res://scenes/ui/components/survivor_card.tscn")
@@ -34,7 +33,6 @@ const V4_OFF := Vector2(66, 4)
 const SCALE := 3
 
 var _tiles: TextureRect
-var _decals: Control
 var _plinth_layer: Control
 var _machines: Control
 ## Warstwa dla ofiar idących do Maszyny (nad ścianą); brak → własna warstwa.
@@ -59,14 +57,11 @@ func _ready() -> void:
 	_tiles.position = bg_origin()
 	add_child(_tiles)
 	_plinth_layer = _layer(&"Plinths")
-	_decals = _layer(&"Decals")
 	_machines = _layer(&"Machines")
 	_helpers = _layer(&"Helpers")
 	_fx = _layer(&"Fx")
 	_cell = Vector2(float(DB.balance.get_value("floor.cell_w_px", 0)), float(DB.balance.get_value("floor.cell_h_px", 0)))
-	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
-	_apply_blood()
 
 
 func _layer(n: StringName) -> Control:
@@ -81,7 +76,7 @@ func _reset() -> void:
 	for w in _walks:
 		if is_instance_valid(w):
 			w.queue_free()
-	for layer in [_plinth_layer, _decals, _machines, _helpers, _fx]:
+	for layer in [_plinth_layer, _machines, _helpers, _fx]:
 		UiBits.clear(layer)
 	for c: Node in _cards.values():
 		c.queue_free()
@@ -294,41 +289,6 @@ func _hits(r: Rect2, placed: Array[Rect2]) -> bool:
 	return false
 
 
-## Plama pod Maszyną po zabójstwie (rozrzut czysto wizualny, deterministyczny z hash(id ofiary)).
-func add_stain(machine_id: int, victim_id: int) -> void:
-	var v := view(machine_id)
-	if v == null:
-		return
-	var sp: Array = DB.balance.get_value("ui.stain_spread_px", [0, 0])  # Q-049: rozrzut plamy (px ekranu)
-	var spread := Vector2(float(sp[0]), float(sp[1])) if sp.size() >= 2 else Vector2.ZERO
-	var span := Vector2i(int(spread.x) * 2 + 1, int(spread.y) + 1)
-	var off := Vector2(absi(hash("%d:x" % victim_id)) % span.x - spread.x,
-		absi(hash("%d:y" % victim_id)) % span.y)
-	var s := STAIN.instantiate() as BloodStain
-	_decals.add_child(s)
-	s.setup(victim_id, v.base_point() + off)
-
-
-## Rozbryzg na klatce wyniku (tylko krew pełna; „Ogranicz ruch” – bez rozbryzgu).
-func add_splash(machine_id: int) -> void:
-	var v := view(machine_id)
-	if v == null or Settings.blood_mode != &"full" or Settings.reduce_motion:
-		return
-	var r := UiAssets.sprite(&"gore_splash")
-	var f0 := CellarArt.frame0(&"gore_splash_splash", &"splash")
-	if f0 != null and f0.get_width() > 32:  # v3 (G5): kadr taśmy 119×99 ×1 (plama w kadrze ok. 38×32 = dawne 12×10 ×3)
-		r.custom_minimum_size = Vector2(f0.get_size())
-		r.size = r.custom_minimum_size
-		UiAssets.linear(r)
-	r.position = UiBits.snap(v.position + MachineView.SIZE * 0.5 - r.size * 0.5, SCALE)
-	_fx.add_child(r)
-	var a := UiAnim.new(r)
-	r.add_child(a)
-	a.finished.connect(r.queue_free)
-	if not a.play(&"gore_splash_splash", &"splash"):
-		r.queue_free()
-
-
 ## Ofiara idzie od pierścienia do Maszyny: ofiary v4 bez taśm – tween `ui.victim_walk_s` z kołysaniem, potem
 ## fade (Damned.play_walk). Ogranicz ruch – bez drogi.
 func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
@@ -353,7 +313,3 @@ func walk(victim: Dictionary, from: Vector2, machine_id: int) -> void:
 static func bg_origin() -> Vector2:
 	return (FLOOR_POS - V4_OFF * UiAssets.display_scale(&"cellar_floor_v4")).round()
 
-
-func _apply_blood() -> void:
-	UiAssets.set_sprite(_tiles, &"cellar_floor_v4" if Settings.blood_mode == &"full" else &"cellar_floor_v4_reduced")
-	_fx.visible = Settings.blood_mode == &"full"

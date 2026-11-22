@@ -41,7 +41,7 @@ func _ready() -> void:
 	_art.add_child(_anim)
 	_anim.target = _art
 	var art_id := StringName(str(r.get("art_work", r.get("art_idle", ""))))
-	UiAssets.show_in(_art, _anim, UiAssets.blood_variant(art_id), Vector2(OBJ * 3))  # v3 (G1): kadr jak dawne ×3
+	UiAssets.show_in(_art, _anim, art_id, Vector2(OBJ * 3))  # v3 (G1): kadr jak dawne ×3
 	top.add_child(_art)
 	var tx := UiBits.vbox(8)
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL

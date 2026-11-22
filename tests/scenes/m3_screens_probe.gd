@@ -2,7 +2,7 @@
 # (start_life, advance do 0:00 → life_settled, open_scar_tree, buy_perk, reset_tree); konto testowe ustawiane w Meta
 # tylko w tej scenie (jak profil `--meta` runnera). Bez zapisu Meta (Save.enabled = false).
 # Użycie: godot --path . res://tests/scenes/m3_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 12 -- --state=summary|tree_empty|tree_carved|tooltip|reset|carving|reduced|hold|poor|locked|flow
+#   --quit-after 12 -- --state=summary|tree_empty|tree_carved|tooltip|reset|carving|hold|poor|locked|flow
 # Z04 (D209): `hold` – przytrzymanie w 60 % (ramka wypełnia się krwią) + tooltip; `poor` – za mało Blizn (miganie
 # licznika, tooltip z ceną); `locked` – tooltip niedostępnego perka (`REQUIRES: <perk>`).
 extends Node
@@ -26,9 +26,6 @@ func _ready() -> void:
 	Meta.lives_played = 11
 	Meta.perks_owned.clear()
 	Meta.perks_paid = {}
-	if _state == "reduced":
-		Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
-		Settings.blood_mode = &"reduced"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -37,7 +34,7 @@ func _setup() -> void:
 	GameAPI.advance(DB.balance.s_to_ticks(400.0))
 	if _state == "summary":
 		return
-	if _state in ["tree_carved", "tooltip", "reset", "reduced", "carving", "hold", "poor", "locked", "flow"]:
+	if _state in ["tree_carved", "tooltip", "reset", "carving", "hold", "poor", "locked", "flow"]:
 		for i in CARVED.size():
 			Meta.perks_owned.append(CARVED[i])
 			Meta.perks_paid[String(CARVED[i])] = 5 + i
@@ -49,7 +46,7 @@ func _setup() -> void:
 		return
 	tree.refresh()
 	match _state:
-		"tooltip", "reduced":
+		"tooltip":
 			tree.call(&"_set_hover", "clockwork_heart")
 		"reset":
 			tree.call(&"_open_modal")

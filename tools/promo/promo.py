@@ -42,7 +42,7 @@ DEFAULT_CFG = {
         "instagram": ["#indiegame", "#pixelart", "#gamedev", "#indiedev", "#godotengine"],
         "youtube": ["#indiegame", "#pixelart", "#shorts"]
     },
-    "gore_in_promo": "reduced",
+    "gore_in_promo": "full",
     "font": "",
     "godot": "",
     "fps": 30,
@@ -538,7 +538,7 @@ def cmd_clip(a):
         listing = "\n".join("- %s: `%s`" % (k, f) for k, f in zip(("pion 1080×1920", "okładka pion", "poziom 1920×1080", "okładka poziom"), files))
         body = DRAFT_TMPL.format(slug=a.slug, kind=a.kind, date=meta["created"], source=source, files=listing,
                                  hook=a.hook or "TODO", ht_tiktok=" ".join(ht.get("tiktok", [])), ht_instagram=" ".join(ht.get("instagram", [])),
-                                 ht_youtube=" ".join(ht.get("youtube", [])), link=link_txt, gore=cfg.get("gore_in_promo", "reduced"))
+                                 ht_youtube=" ".join(ht.get("youtube", [])), link=link_txt, gore=cfg.get("gore_in_promo", "full"))
         if a.idea:
             body = body.replace("## Dlaczego to może zadziałać\n\nTODO", "## Dlaczego to może zadziałać\n\n" + a.idea)
         open(op, "w", encoding="utf-8").write(body)

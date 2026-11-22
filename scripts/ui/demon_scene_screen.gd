@@ -73,7 +73,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ShackleBits.dither(FIELD))
 	_phase = ShackleBits.demon_phase(view, 3)
-	_demon = UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), DEMON_BOX)
+	_demon = UiAssets.boxed(ShackleBits.demon_art("demon_veiled_bust", _phase), DEMON_BOX)
 	_demon.position = DEMON_AT
 	add_child(_demon)
 	_demon_anim.target = _demon
@@ -81,7 +81,7 @@ func _ready() -> void:
 	var row := UiBits.hbox(16)
 	row.position = SPEECH_AT
 	var av := UiBits.panel(&"PanelAvatar")
-	_avatar = UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
+	_avatar = UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
 	av.add_child(_avatar)
 	row.add_child(av)
 	_bubble = UiBits.panel(&"PanelSpeech")
@@ -209,7 +209,7 @@ func _apply() -> void:
 	var ph := ShackleBits.demon_phase(view, 3)
 	if ph != _phase:
 		_phase = ph
-		UiAssets.fit(_avatar, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
+		UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
 		_talk(false)
 	_step.text = tr("UI_SCENE_STEP_FMT").format({"i": step, "count": steps})
 	_line.text = CardBits.tr_or(str(view.get("line_key", "")), "", ShackleBits.fmt_args(view.get("line_args", {})))
@@ -269,7 +269,7 @@ func _talk(on: bool) -> void:
 			DEMON_BOX):
 		return
 	_demon_anim.stop()
-	UiAssets.fit(_demon, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), DEMON_BOX)
+	UiAssets.fit(_demon, ShackleBits.demon_art("demon_veiled_bust", _phase), DEMON_BOX)
 
 
 func _place_years() -> void:

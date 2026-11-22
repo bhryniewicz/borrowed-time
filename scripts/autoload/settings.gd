@@ -1,5 +1,5 @@
 # Ustawienia gracza -> user://settings.cfg (osobno od zapisu gry). Zmiana: set_value(key, v) -> stosuje od razu,
-# zapisuje plik od razu (persist) i emituje settings_changed {key, value}. Systemy nie czytaja blood_mode,
+# zapisuje plik od razu (persist) i emituje settings_changed {key, value}. Systemy nie czytaja
 # reduce_motion, screen_shake (to sprawa komponentow UI, D51); logika czyta tylko tutorial_skip (TutorialSystem)
 # i circle (GameAPI.next_circle – wybor Kregu, D133). Wczytuje boot.gd, nie _ready (testy i symulacja nie dotykaja
 # pliku gracza). Ustawienia nie sa decyzja gry: UI wola set_value bezposrednio (wyjatek od GameAPI.decide, M12 §2).
@@ -8,7 +8,6 @@ extends Node
 
 const PATH := "user://settings.cfg"
 const SECTION := "settings"
-const BLOOD_MODES: Array[StringName] = [&"full", &"reduced"]
 ## D27: domyslnie pelny ekran bez pasow (fractional); integer = opcja.
 const SCALE_MODES: Array[StringName] = [&"fractional", &"integer"]
 ## Rozmiary okna (VIDEO → Window size, kamien M12 §2; Z01: + 1280x800, 2560x1440). Pierwszy = najmniejszy.
@@ -24,7 +23,7 @@ const VOLUME_BUSES := {
 }
 ## Klucze dozwolone w set_value (= nazwy pol).
 const KEYS: Array[StringName] = [
-	&"blood_mode", &"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
+	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
 	&"volume_voice", &"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
 	&"tutorial_skip", &"content_warning_seen", &"intro_seen", &"circle",
 ]
@@ -36,7 +35,7 @@ var persist: bool = true
 ## gracza (user://settings.cfg), nawet gdy test wlaczy persist (sonda z reduce_motion = true wylaczyla graczowi ruch).
 var test_process: bool = false
 
-var blood_mode: StringName = &"full"
+## D270 (decyzja autora 22.11.2026): krew zawsze pelna – bez ustawienia blood_mode (stary klucz w pliku ignorowany).
 var reduce_motion: bool = false
 var screen_shake: bool = true
 var volume_master: float = 1.0
@@ -112,7 +111,6 @@ func save_settings() -> bool:
 
 
 func reset() -> void:
-	blood_mode = &"full"
 	reduce_motion = false
 	screen_shake = true
 	volume_master = 1.0
@@ -228,9 +226,6 @@ static func fit_window_rect(want: Vector2i, usable: Rect2i, deco: Vector2i = Vec
 
 func _assign(key: StringName, value: Variant) -> void:
 	match key:
-		&"blood_mode":
-			var m := StringName(str(value))
-			blood_mode = m if BLOOD_MODES.has(m) else &"full"
 		&"scale_mode":
 			var s := StringName(str(value))
 			scale_mode = s if SCALE_MODES.has(s) else &"fractional"

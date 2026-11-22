@@ -71,7 +71,7 @@ Przyszłe strefy dolnego paska (M5/M8, makieta): przycisk Ręki (44, 974), przyc
 | --- | --- | --- | --- |
 | Przycięcie świata | `FieldClip` (`clip_contents`) | wnętrze `Field` (64, 64)…(−32, −32); `World` przesunięty o (−64, −64) – dzieci w px makiety | – |
 | Posadzka | `World/Floor` (`floor.tscn`): `cellar_floor` ×3 (475×323) | (60, 60) | `drawFloor` |
-| Plamy | `Floor/Decals` (`BloodStain` `stain_1..3` ×3, obrót 0/90/180/270 z RNG UI seedowanego id ofiary) | pod podstawą Maszyny ± 36 / +0…12 px | `STAINS` |
+| ~~Plamy~~ | usunięte (D270): brak `Floor/Decals`, `BloodStain`, `stain_*` | – | – |
 | Maszyny | `Floor/Machines` (`MachineView` 96×96) | środek dolnej krawędzi = środek dołu komórek z `snapshot.floor.cells` (`floor.origin_px` + kol. × 160, rząd × 180; ROBOCZE 80,300 – propozycja **400,340**, Q-048) | `M` makiety (x 480…1120, y 500/680/860) |
 | Ściana | `World/Wall` (`wall.tscn`): `cellar_wall` ×3 (475×60) | (60, 60), 1425×180 | `drawWall` |
 | Zsyp | `Wall`: `cellar_chute` ×3 (52×50), nogi `cellar_chute_legs` (taśma `legs`) | (92, 96) | `drawChute`, `ZX` |
@@ -88,7 +88,7 @@ MachineView (wg `.cl-obj`): pasek cyklu `MeterCycle` **64×3 na −8** (D239, de
 
 Gra ręczna: klik ofiary → zaznaczenie (stan UI) + cele z `available_actions()`; klik celu → `place_victim`; przeciąganie ≥ 8 px → duch ofiary, upuszczenie na Maszynie → ta sama akcja, poza nią – anulowanie; Esc (najpierw zamyka Budowę / dymek), PPM, klik w posadzkę – anulowanie. Klik Maszyny bez zaznaczenia → dymek z `DISMANTLE · +n SCRAP` (zablokowany → `WORKING`). Klik Zsypu → podpowiedź `UI_CHUTE_TIP`.
 
-Juice (dane `balance.json → ui`): klatka wyniku `hit_frame` + hit-stop `ui.hit_stop_s` (tylko wizualny), wstrząs świata `ui.hit_shake_px` przy zgonie, rozbryzg `gore_splash` (tylko krew pełna), plama do końca życia. „Ogranicz ruch”: bez wstrząsu, hit-stopu, rozbryzgu, `fall`, `walk`; pętle na klatce 0. Krew ograniczona: posadzka / ściana / Zsyp `_reduced`, Maszyny `idle_reduced`/`work_reduced`, plamy i rozbryzgi ukryte natychmiast (`settings_changed`).
+Juice (dane `balance.json → ui`): klatka wyniku `hit_frame` + hit-stop `ui.hit_stop_s` (tylko wizualny), wstrząs świata `ui.hit_shake_px` przy zgonie, bez plamy i rozbryzgu przy zabójstwie (D270; łup: `icon_kill` + `+N` Krwi w dymku). „Ogranicz ruch”: bez wstrząsu, hit-stopu, rozbryzgu, `fall`, `walk`; pętle na klatce 0. Krew zawsze pełna (D270): brak wariantów `_reduced`.
 
 ### Prawy panel (od góry, makieta `.cl-side`)
 
@@ -127,7 +127,7 @@ Juice (dane `balance.json → ui`): klatka wyniku `hit_frame` + hit-stop `ui.hit
 - **Domyślny:** tablica `+ THE DEMON +` (nastrój `neutral`), żarówki `bone` z poświatą, timer `bone`.
 - **Alarm** (`alarm_started` … `alarm_ended`, histereza w `Hourglass`): rama `alarm`, żarówki `alarm` migają 2 kl./s (`bulb_alarm_0` zapalona / `bulb_alarm_1` `scab`, co 0,5 s; bez poświaty), klepsydra i timer `alarm`, tablica `LAST GRAINS` (`alarm`), `LAST CHANCE` widoczny (disabled), blok klepsydry drga o 1 px co 0,5 s (ROBOCZE).
 - **Pauza** (`Hourglass.is_paused()`): blok klepsydry w paski 45° (`9p_stripes_pause`), podpis `SAND · PAUSED`, `PausedBadge` `TIME PAUSED · m:ss` pod tablicą. Dymek demona dalej znika po czasie (DemonSystem tickuje w pauzie).
-- **Krew ograniczona:** w M1 brak elementów krwawych (ikona Krwi to waluta, nie gore).
+- **Krew:** zawsze pełna (D270), brak trybu krwi ograniczonej.
 - **Ogranicz ruch:** żarówki stale `alarm` (klatka 0), bez drgania HUD (także gdy `Settings.screen_shake = false`), dymek – pełny tekst od razu, awatar bez wsuwania.
 
 ## Juice

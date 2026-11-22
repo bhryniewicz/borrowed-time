@@ -399,7 +399,7 @@ func _on_victim_placed(p: Dictionary) -> void:
 	_floor.walk(_wall.victim_data(vid), _wall.victim_feet(vid), int(p.get("machine", -1)))
 
 
-# --- wynik cyklu: klatka wyniku, łup, plama, wstrząs --------------------------------------------------------------
+# --- wynik cyklu: klatka wyniku, łup (D270: zabójstwo = ikona `icon_kill`, bez plamy), wstrząs --------------
 
 func _on_cycle_finished(p: Dictionary) -> void:
 	var mid := int(p.get("machine", -1))
@@ -413,10 +413,8 @@ func _on_cycle_finished(p: Dictionary) -> void:
 	for o: Dictionary in outcomes:
 		if str(o.get("outcome", "")) == "died":
 			died = true
-			_floor.add_stain(mid, int(o.get("victim", -1)))
 	_fly_loot(v, outcomes)
 	if died:
-		_floor.add_splash(mid)
 		# M12: wstrząs i hit-stop robi ScreenFX (main.gd, ui.fx_triggers); własny wstrząs świata tylko bez niego
 		# (sceny testowe bez main.tscn).
 		if ScreenFX.instance == null and not Settings.reduce_motion and Settings.screen_shake:
@@ -562,7 +560,7 @@ func _on_scar_found(p: Dictionary) -> void:
 ## Wachlarz `HAND n` i nakładka YOUR HAND ze snapshotu `run.hand` (`open` ustawiają akcje `open_hand`/`close_hand`/
 ## `play_card`); przy otwartej Ręce wachlarz znika (karta z X w nakładce).
 func _sync_hand(h: Dictionary) -> void:
-	var sig := JSON.stringify(h) + TranslationServer.get_locale() + String(Settings.blood_mode) \
+	var sig := JSON.stringify(h) + TranslationServer.get_locale() \
 		+ str(Settings.reduce_motion) + str(_rooms.size())
 	if sig == _hand_sig:
 		return

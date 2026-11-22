@@ -122,7 +122,7 @@ func _validate() -> PackedStringArray:
 - `Run` – stan bieżącego życia (typowane pola + słowniki), `start(opts)` zeruje, `tick()`, `snapshot()` (kopia bez systemów, typy JSON). Zasoby tylko metodami (`Hourglass.add_sand(amount, reason)`, `spend_sand(amount, reason) -> bool`, `Run.earn_blood(n, source)`…), każda emituje zdarzenie.
 - `Meta` – stan trwały; `to_dict()` i `load_from_dict(d)` symetryczne (test round-trip), `SCHEMA_VERSION`, `reset()`.
 - `Save` – `user://save.json` `{"version", "meta", "rng"}`, `migrate(dict, from)`; zapis przy `life_settled`, wyjściu, co 60 s gry; `Save.enabled = false` przy `--sim`. Zapis życia w toku – M12 (D29).
-- `Settings` – `user://settings.cfg` (`blood_mode`, `reduce_motion`, głośności, `locale`…), zmiana → `EventBus.emit(&"settings_changed", …)`. Systemy nie czytają `blood_mode` – to sprawa komponentów UI.
+- `Settings` – `user://settings.cfg` (`reduce_motion`, głośności, `locale`…), zmiana → `EventBus.emit(&"settings_changed", …)`. Systemy nie czytają `blood_mode` – to sprawa komponentów UI.
 
 ## Headless runner
 

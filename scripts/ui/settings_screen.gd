@@ -4,11 +4,11 @@
 #   SOUND (AUDIO)   – suwaki-łańcuchy z ciężarkiem (ChainSlider) MASTER / MUSIC / EFFECTS / CLOCK (Z18) /
 #                     DEMON'S VOICE,
 #   VIDEO           – dźwignie (LeverToggle): FULLSCREEN, VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; WINDOW SIZE
-#                     (lista), BLOOD – para tabliczek FULL / REDUCED,
+#                     (lista); krew zawsze pełna (D270 – bez ustawienia),
 #   CONTROLS        – klawisze (tylko odczyt), LANGUAGE (lista), TUTORIAL (`skip_tutorial` / `reset_tutorial`),
 #   CREDITS         – lista twórców (CreditsScreen.fill – ta sama co napisy końcowe po NEW CIRCLE UNLOCKED).
 # Na dole: numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu) i BACK.
-# Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (krew i ruch reagują na żywo).
+# Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (ruch reaguje na żywo).
 # Samouczek przez akcje `skip_tutorial` / `reset_tutorial` (zmieniają stan gry – kontrakt API §2.7).
 class_name SettingsScreen
 extends Control
@@ -145,23 +145,6 @@ func _lever(key: StringName, on_key := "UI_ON") -> LeverToggle:
 	return lv
 
 
-## Para tabliczek (np. krew FULL / REDUCED): wybrana – wciśnięta z obwódką `blood`.
-func _pair(key: StringName, values: Array, labels: Array) -> HBoxContainer:
-	var row := UiBits.hbox(16)
-	var cur: Variant = Settings.get(key)
-	for i in values.size():
-		var b := PlaqueButton.make(tr(labels[i]), Vector2(240, 64))
-		b.seal = false
-		b.toggle_mode = true
-		b.button_pressed = str(cur) == str(values[i])
-		var v: Variant = values[i]
-		b.pressed.connect(func() -> void:
-			_apply_setting(key, v)
-			_rebuild.call_deferred())
-		row.add_child(b)
-	return row
-
-
 func _option(key: StringName, values: Array, labels: Array) -> OptionButton:
 	var o := OptionButton.new()
 	o.custom_minimum_size = Vector2(320, 56)
@@ -225,8 +208,6 @@ func _build_video() -> void:
 	lv.toggled.connect(func(on: bool) -> void: _apply_setting(&"scale_mode", &"integer" if on else &"fractional"))
 	lv.tooltip_text = tr("UI_SETTINGS_INTEGER_SCALE_HINT")
 	_row("UI_SETTINGS_INTEGER_SCALE", lv)
-	_row("UI_SETTINGS_BLOOD", _pair(&"blood_mode", [&"full", &"reduced"], ["UI_BLOOD_FULL", "UI_BLOOD_REDUCED"]),
-		"UI_SETTINGS_BLOOD_HINT")
 	_row("UI_SETTINGS_REDUCE_MOTION", _lever(&"reduce_motion"))
 	_row("UI_SETTINGS_SCREEN_SHAKE", _lever(&"screen_shake"))
 

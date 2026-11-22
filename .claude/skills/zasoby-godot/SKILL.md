@@ -74,7 +74,7 @@ NinePatch w `assets/theme/9p_*.png` (panel, panel_permanent, panel_dark, button_
 
 - Stałe `id` (kod bierze teksturę po `id`, nie po ścieżce) → podmiana grafiki w tym samym rozmiarze nie rusza kodu ani danych.
 - `status`: `ok` / `placeholder` / `missing`; `category` = kategoria systemu designu (dla `ds_sync.py`).
-- Warianty krwi jako osobne wpisy `<id>_reduced`. Wpisy animacji dopisuje Animator.
+- Bez wariantów `_reduced` (krew zawsze pełna, D270). Wpisy animacji dopisuje Animator.
 - Brak pliku → `missing`, UI rysuje placeholder w kolorach `Pal` (np. `ColorRect` `panel` z obrysem `void`) – gra się nie wywraca.
 
 ## Animacje (wykonuje Animator)
@@ -83,7 +83,7 @@ Taśmy PNG w `assets/anim/<rzecz>/<id>.png` → `SpriteFrames` `.tres`; `speed =
 
 ## Krew i ruch w scenach
 
-- `BloodStain.visible = Settings.blood_mode == &"full"`, reakcja na zdarzenie `settings_changed` (natychmiast).
+- (D270) Brak `BloodStain` i `blood_mode`.
 - `Settings.reduce_motion`: pętle `stop()` + klatka 0, akcje jednorazowe od razu do ostatniej klatki, typewriter pełny tekst, bez hit-stopu i wstrząsu, shadery z uniformem `frozen`.
 
 ## Lista kontrolna po dodaniu grafiki
@@ -92,5 +92,5 @@ Taśmy PNG w `assets/anim/<rzecz>/<id>.png` → `SpriteFrames` `.tres`; `speed =
 - [ ] Wpis w `data/assets.json` (rozmiar, skala, klatki, kategoria, status).
 - [ ] `python3 tools/harness/harness.py grafika` – OK.
 - [ ] Ostra w 1920×1080, skala całkowita, pozycja na siatce skali (zrzut `--write-movie` obejrzany).
-- [ ] Krwawy element ma `_reduced` / `BloodStain`; animowany respektuje `reduce_motion`.
+- [ ] Animowany element respektuje `reduce_motion` (krew zawsze pełna, D270).
 - [ ] System designu zsynchronizowany (`ds_sync.py status`).

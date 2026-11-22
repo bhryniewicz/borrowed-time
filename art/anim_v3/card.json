@@ -185,13 +185,6 @@
    "source": "assets/CardArt/envelopes-fx/fx-reveal_r5.png",
    "gore": "full"
   },
-  {"id": "card_reveal_r5_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/card/card_reveal_r5_reduced.png", "n": 8, "resize": [288, 392]}
-   ],
-   "source": "assets/Animations/card/card_reveal_r5_reduced.png (powiększone do 288×392)",
-   "gore": "reduced"
-  },
   {"id": "card_reveal_r6",
    "frames": [
     {"split": "v3:assets/CardArt/envelopes-fx/fx-reveal_r6.png", "n": 10}
@@ -243,13 +236,6 @@
    "source": "assets/CardArt/fate/fate-crimson_vow-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
    "gore": "full"
   },
-  {"id": "card_art_crimson_vow_loop_reduced",
-   "frames": [
-    {"split": "art/anim_v3/src/card_fate/fate-crimson_vow_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-crimson_vow_reduced.png"}
-   ],
-   "source": "assets/CardArt/fate/fate-crimson_vow-strip.png + fate-crimson_vow.png → fate-crimson_vow_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
-   "gore": "reduced"
-  },
   {"id": "card_art_gentle_hands_loop",
    "frames": [
     {"split": "art/anim_v3/src/card_fate/fate-gentle_hands-strip.png", "n": 8}
@@ -270,13 +256,6 @@
    ],
    "source": "assets/CardArt/fate/fate-blood_tide-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
    "gore": "full"
-  },
-  {"id": "card_art_blood_tide_loop_reduced",
-   "frames": [
-    {"split": "art/anim_v3/src/card_fate/fate-blood_tide_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-blood_tide_reduced.png"}
-   ],
-   "source": "assets/CardArt/fate/fate-blood_tide-strip.png + fate-blood_tide.png → fate-blood_tide_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
-   "gore": "reduced"
   },
   {"id": "card_art_soul_tide_loop",
    "frames": [
@@ -319,13 +298,6 @@
    ],
    "source": "assets/CardArt/fate/fate-bled_dry-strip.png (uzupełnienie 26 kart, 09.11; kopia w art/anim_v3/src/card_fate/)",
    "gore": "full"
-  },
-  {"id": "card_art_bled_dry_loop_reduced",
-   "frames": [
-    {"split": "art/anim_v3/src/card_fate/fate-bled_dry_reduced-strip.png", "n": 8, "same_as": "art/anim_v3/src/card_fate/fate-bled_dry_reduced.png"}
-   ],
-   "source": "assets/CardArt/fate/fate-bled_dry-strip.png + fate-bled_dry.png → fate-bled_dry_reduced.png (mapa kolorów statyk, art/anim_v3/src/card_fate/_gen_reduced.py)",
-   "gore": "reduced"
   }
  ],
  "animations": [
@@ -356,24 +328,20 @@
   {"name": "reveal_r3", "strip": "card_reveal_r3", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
   {"name": "reveal_r4", "strip": "card_reveal_r4", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 12, "loop": false, "hit_frame": 1},
   {"name": "reveal_r5", "strip": "card_reveal_r5", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
-  {"name": "reveal_r5_reduced", "strip": "card_reveal_r5_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
   {"name": "reveal_r6", "strip": "card_reveal_r6", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": 1},
   {"name": "reveal_r7", "strip": "card_reveal_r7", "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "durations": [1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2], "fps": 12, "loop": false, "hit_frame": 1},
   {"name": "seal_break_1", "strip": "card_seal_break_1", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
   {"name": "seal_break_2", "strip": "card_seal_break_2", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
   {"name": "seal_break_3", "strip": "card_seal_break_3", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 2, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
   {"name": "art_crimson_vow_loop", "strip": "card_art_crimson_vow_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
-  {"name": "art_crimson_vow_loop_reduced", "strip": "card_art_crimson_vow_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_gentle_hands_loop", "strip": "card_art_gentle_hands_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_held_breath_loop", "strip": "card_art_held_breath_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_blood_tide_loop", "strip": "card_art_blood_tide_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
-  {"name": "art_blood_tide_loop_reduced", "strip": "card_art_blood_tide_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_soul_tide_loop", "strip": "card_art_soul_tide_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_stolen_evening_loop", "strip": "card_art_stolen_evening_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_crystal_hoard_loop", "strip": "card_art_crystal_hoard_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_cracked_glass_loop", "strip": "card_art_cracked_glass_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
   {"name": "art_seized_gears_loop", "strip": "card_art_seized_gears_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
-  {"name": "art_bled_dry_loop", "strip": "card_art_bled_dry_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null},
-  {"name": "art_bled_dry_loop_reduced", "strip": "card_art_bled_dry_loop_reduced", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null}
+  {"name": "art_bled_dry_loop", "strip": "card_art_bled_dry_loop", "frames": [0, 1, 2, 3, 4, 5, 6, 7], "durations": [1, 1, 1, 1, 1, 1, 1, 1], "fps": 8, "loop": true, "hit_frame": null}
  ]
 }

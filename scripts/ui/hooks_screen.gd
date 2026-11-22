@@ -158,8 +158,8 @@ func refresh() -> void:
 	var st := _state()
 	var acts := _actions()
 	var buy := SurvivorBits.find(acts, ["buy_hook"])
-	var key := "%s|%s|%s|%s|%s|%s" % [_stable(st), JSON.stringify(buy), JSON.stringify(_sel),
-		Settings.blood_mode, Settings.reduce_motion, TranslationServer.get_locale()]
+	var key := "%s|%s|%s|%s|%s" % [_stable(st), JSON.stringify(buy), JSON.stringify(_sel),
+		Settings.reduce_motion, TranslationServer.get_locale()]
 	if key == _key:
 		return
 	_key = key
@@ -203,7 +203,7 @@ func _build_rack(st: Dictionary, buy: Dictionary) -> void:
 	head.add_child(J4Bits.label(tr("UI_BR_RACK_SUB_FMT").format({"n": _hung_count(st), "h": owned, "max": hmax}),
 		&"LabelLabel", Pal.FLESH_DARK))
 	_rack.add_child(head)
-	var art := UiAssets.boxed(UiAssets.blood_variant(StringName("map_hooks_%d" % clampi(_hung_count(st), 0, 2))),
+	var art := UiAssets.boxed(StringName("map_hooks_%d" % clampi(_hung_count(st), 0, 2)),
 		Vector2(156, 156))
 	art.position = Vector2(RACK.position.x + 12, RACK.position.y + 64)
 	_rack.add_child(art)

@@ -12,10 +12,10 @@
 #   helper_bob_px; w górę ekranu `_back`, w dół/bok `_small`; `flip_h` przy zmianie kierunku w poziomie;
 # - spare (Spowiednik, Pokuta): błysk `grace` 0 → helper_spare_flash → 0 w helper_spare_s;
 # - execute (Kat, Wyrok): pchnięcie helper_execute_px w stronę Maszyny (w prawo) i z powrotem w helper_execute_s +
-#   błysk `alarm` (krew ograniczona: `bone-shade`) do helper_execute_flash;
+#   błysk `alarm` do helper_execute_flash;
 # - start akcji po `machine_cycle_started` z opóźnieniem `max(0, work_s − hit_time)` (uderzenie = szczyt efektu,
 #   połowa czasu); Próba: na `machine_cycle_finished` Kat przy `died`, Spowiednik przy `spared` – od szczytu;
-# - krew ograniczona → Kat `_reduced` (UiAssets.blood_variant); „Ogranicz ruch” → bez oddechu, drogi i akcji.
+# - „Ogranicz ruch” → bez oddechu, drogi i akcji.
 class_name HelperView
 extends Control
 
@@ -70,12 +70,10 @@ func _ready() -> void:
 	add_child(_plaque)
 	EventBus.machine_cycle_started.connect(_on_cycle_started)
 	EventBus.machine_cycle_finished.connect(_on_cycle_finished)
-	EventBus.settings_changed.connect(func(p: Dictionary) -> void:
+	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
 		if Settings.reduce_motion:
 			_end_walk()
-			_stop_action()
-		elif str(p.get("key", "")) == "blood_mode":
-			_apply())
+			_stop_action())
 	if not helper.is_empty():
 		sync(helper)
 
@@ -116,7 +114,7 @@ func sync(h: Dictionary) -> void:
 ## Id grafiki bieżącej pozy (`small` / `back`, pliki HD) z wariantem krwi.
 func sprite_id(pose: StringName = &"") -> StringName:
 	var cls := _cls if _cls != &"" else &"executioner"
-	return UiAssets.blood_variant(StringName("helper_%s_%s_hd" % [cls, pose if pose != &"" else _pose]))
+	return StringName("helper_%s_%s_hd" % [cls, pose if pose != &"" else _pose])
 
 
 ## Tekstura pozy przeskalowana do FIG_H, stopy (środek dołu płótna) w środku dolnej krawędzi kontrolki + droga +
@@ -164,7 +162,7 @@ func play_action(anim: StringName, from_hit := false) -> void:
 	var col := Pal.GRACE
 	if anim == &"execute":
 		peak = _ui(&"helper_execute_flash", 0.35)
-		col = Pal.BONE_SHADE if Settings.blood_mode == &"reduced" else Pal.ALARM
+		col = Pal.ALARM
 	else:
 		peak = _ui(&"helper_spare_flash", 0.4)
 	_mat.set_shader_parameter(&"flash_color", col)

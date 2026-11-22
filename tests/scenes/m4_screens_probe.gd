@@ -3,7 +3,7 @@
 # tylko w tej scenie (Run.earn – jak profil testowy). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/m4_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- --state=counter|counter_sel|counter_frenzy|counter_years|backroom|backroom_open|key|pawnshop|
-#   pawnshop_reduced|pawnshop_last|pawnshop_head|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica)
+#   pawnshop_last|pawnshop_head|crystal|tab_crystals|tab_rooms|chips|cellar (sama Piwnica)
 #   [--locale=pl]
 extends Node
 
@@ -22,7 +22,6 @@ func _ready() -> void:
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.tutorial_skip = true  # samouczek modalny (D250) nie zasłania ekranu sondy
-	Settings.blood_mode = &"reduced" if _state == "pawnshop_reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -53,7 +52,7 @@ func _setup() -> void:
 			var kb := _find(get_tree().root, "BackroomScreen")
 			if kb != null:
 				kb.call(&"open_key_popup", "workshop")
-		"backroom_open", "pawnshop", "pawnshop_reduced", "pawnshop_last", "pawnshop_head":
+		"backroom_open", "pawnshop", "pawnshop_last", "pawnshop_head":
 			_decide(&"use_key", {"target": "workshop"})
 			_decide(&"build_room", {"room": "scrapyard"})
 			GameAPI.advance(DB.balance.s_to_ticks(12.0))

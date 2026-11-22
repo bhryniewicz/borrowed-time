@@ -13,8 +13,8 @@
 # jako koła z ramką 3 px (wyryty – `blood`, Pakt – `grace`; niedostępny i dostępny – srebrna, dostępny z czerwonym
 # tętnem) i ikoną 80 % średnicy (niedostępny – 40 %). Po zakupie krew płynie raz (0,8 s) korytarzem do perka i dalej
 # do sąsiadów, które stały się dostępne; błysk ikony (`carve_flash`). Ramka przytrzymania Z04 = ramka perka.
-# Reset: `seam_burst` (`_reduced`) na korzeniu + zalanie ikon. „Ogranicz ruch” – tło, tętno i połysk stoją, bez
-# przepływu. Krew ograniczona: krew w korytarzach `flesh-dark`, bez połysku. Nad światem winieta, potem nazwy Paktów.
+# Reset: `seam_burst` na korzeniu + zalanie ikon. „Ogranicz ruch” – tło, tętno i połysk stoją, bez
+# przepływu. Nad światem winieta, potem nazwy Paktów.
 # HUD: tabliczki `< MENU` i `RESET TREE` (PlaqueButton), licznik Blizn. Tooltip PerkTooltip, okno KEEP / RESET ALL.
 # Stan tylko ze snapshotu `scar_tree` i akcji (`buy_perk`, `reset_tree`, `close_scar_tree`) – UI nic nie liczy.
 class_name ScarTreeScreen
@@ -414,7 +414,6 @@ func _paint_ink(ci: CanvasItem) -> void:
 		var p: Vector2 = n["pos"] * K
 		ci.draw_circle(p, _rad(n) + 23.0, Color(Pal.BONE, 0.07), true, -1.0, true)
 		ci.draw_circle(p, _rad(n) + 8.0, Color(Pal.BONE, 0.05), true, -1.0, true)
-	var reduced := Settings.blood_mode != &"full"
 	var still := Settings.reduce_motion
 	var pulse := 0.5 if still else 0.5 - 0.5 * cos(TAU * _fx_t / PULSE_S)
 	var fid := str(_flow.get("id", ""))
@@ -432,21 +431,21 @@ func _paint_ink(ci: CanvasItem) -> void:
 				if fid != "" and _line_dst[i] == fid:
 					fill = clampf(ft / (FLOW_S * 0.5), 0.0, 1.0)
 				if fill < 1.0:
-					_corridor(ci, p2, false, reduced)
-					_blood(ci, _part(p2, 0.0, fill), reduced, 1.0)
+					_corridor(ci, p2, false)
+					_blood(ci, _part(p2, 0.0, fill), 1.0)
 				else:
-					_corridor(ci, p2, true, reduced)
-					if not still and not reduced:
+					_corridor(ci, p2, true)
+					if not still:
 						_sheen(ci, p2, fmod(_fx_t * SHEEN_PX_S + i * 173.0, _length(p2) + SHEEN_LEN * 4.0))
 			else:
-				_corridor(ci, p2, false, reduced)
+				_corridor(ci, p2, false)
 				if lv == ScarLine.OPEN:
 					if fid != "" and _line_src[i] == fid and ft < FLOW_S:
 						var f := clampf((ft - FLOW_S * 0.5) / (FLOW_S * 0.5), 0.0, 1.0)
 						if f > 0.0:
-							_blood(ci, _part(p2, 0.0, f), reduced, 0.85)
+							_blood(ci, _part(p2, 0.0, f), 0.85)
 					else:
-						_pulse(ci, p2, PULSE_MIN + (PULSE_MAX - PULSE_MIN) * pulse, reduced)
+						_pulse(ci, p2, PULSE_MIN + (PULSE_MAX - PULSE_MIN) * pulse)
 
 
 ## Punkty świata → px ekranu świata (bez falowania – korytarze są gładkie).
@@ -459,29 +458,29 @@ static func _world_pts(p: PackedVector2Array) -> PackedVector2Array:
 
 
 ## Ściany korytarza: obrys `ink`; srebrny – ściany `ash-light`, pusty kanał `void`; czerwony – ściany `scab`, krew
-## `blood` (krew ograniczona: `flesh-dark`).
-static func _corridor(ci: CanvasItem, p: PackedVector2Array, owned: bool, reduced: bool) -> void:
+## `blood`.
+static func _corridor(ci: CanvasItem, p: PackedVector2Array, owned: bool) -> void:
 	_round_line(ci, p, Pal.INK, CORR_W + 6.0)
 	_round_line(ci, p, Pal.SCAB if owned else Pal.ASH_LIGHT, CORR_W)
 	if owned:
-		_round_line(ci, p, Pal.FLESH_DARK if reduced else Pal.BLOOD, CORR_W - 6.0)
+		_round_line(ci, p, Pal.BLOOD, CORR_W - 6.0)
 	else:
 		_round_line(ci, p, Pal.VOID, CORR_W - 6.0)
 
 
-static func _blood(ci: CanvasItem, p: PackedVector2Array, reduced: bool, alpha: float) -> void:
+static func _blood(ci: CanvasItem, p: PackedVector2Array, alpha: float) -> void:
 	if p.size() < 2:
 		return
-	_round_line(ci, p, Color(Pal.FLESH_DARK if reduced else Pal.BLOOD, alpha), CORR_W - 6.0)
+	_round_line(ci, p, Color(Pal.BLOOD, alpha), CORR_W - 6.0)
 
 
 ## Słabe tętno: krew od strony wyrytego perka, gasnąca wzdłuż pierwszej połowy korytarza.
-static func _pulse(ci: CanvasItem, p: PackedVector2Array, a: float, reduced: bool) -> void:
+static func _pulse(ci: CanvasItem, p: PackedVector2Array, a: float) -> void:
 	var steps := 8
 	for s in steps:
 		var seg := _part(p, PULSE_SPAN * s / steps, PULSE_SPAN * (s + 1) / steps)
 		if seg.size() >= 2:
-			ci.draw_polyline(seg, Color(Pal.FLESH_DARK if reduced else Pal.BLOOD, a * (1.0 - float(s) / steps)),
+			ci.draw_polyline(seg, Color(Pal.BLOOD, a * (1.0 - float(s) / steps)),
 				CORR_W - 6.0, true)
 
 
@@ -623,8 +622,7 @@ func _paint_tops(ci: CanvasItem) -> void:
 	_paint_hold(ci)
 
 
-## Z04 + Z19: przytrzymanie wypełnia krwią samą ramkę perka – od góry zgodnie ze wskazówkami (tor `ink` pod spodem;
-## krew ograniczona: `bone-shade`).
+## Z04 + Z19: przytrzymanie wypełnia krwią samą ramkę perka – od góry zgodnie ze wskazówkami (tor `ink` pod spodem).
 func _paint_hold(ci: CanvasItem) -> void:
 	if _hold.is_empty() or not _nodes.has(str(_hold["id"])):
 		return
@@ -635,7 +633,7 @@ func _paint_hold(ci: CanvasItem) -> void:
 	ci.draw_arc(c, rr, 0.0, TAU, 96, Pal.INK, HOLD_W, true)
 	if p <= 0.0:
 		return
-	var col: Color = Pal.BLOOD if Settings.blood_mode == &"full" else Pal.BONE_SHADE
+	var col: Color = Pal.BLOOD
 	var a0 := -PI * 0.5
 	ci.draw_arc(c, rr, a0, a0 + TAU * p, maxi(8, int(96 * p)), col, HOLD_W, true)
 
@@ -1179,7 +1177,7 @@ func _burst_frame(sf: SpriteFrames, an: StringName, i: int) -> void:
 	_burst.texture = _frame_cache[key]
 
 
-## Reset: `seam_burst` (`_reduced`) na kaflu korzenia, zalanie ikon perków, które były wyryte.
+## Reset: `seam_burst` na kaflu korzenia, zalanie ikon perków, które były wyryte.
 func _on_tree_reset(_p: Dictionary) -> void:
 	var was: Array = []
 	for id: String in _nodes:
@@ -1190,8 +1188,7 @@ func _on_tree_reset(_p: Dictionary) -> void:
 	refresh()
 	if Settings.reduce_motion:
 		return
-	var full := Settings.blood_mode == &"full"
-	var bid := &"scar_tree_seam_burst" if full else &"scar_tree_seam_burst_reduced"
+	var bid := &"scar_tree_seam_burst"
 	if _icons.has("root"):
 		var src: TextureRect = _icons["root"]
 		_burst.position = src.position
@@ -1199,7 +1196,7 @@ func _on_tree_reset(_p: Dictionary) -> void:
 		_burst.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		_burst.material = (src.material as ShaderMaterial).duplicate()
 		_burst.visible = true
-	_start_seq(bid, &"tint", was, BURST_VALS, Pal.BLOOD if full else Pal.FLESH_DARK)
+	_start_seq(bid, &"tint", was, BURST_VALS, Pal.BLOOD)
 	if _seq.is_empty() or _seq["sf"] == null:
 		_burst.visible = false
 

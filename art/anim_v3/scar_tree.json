@@ -65,13 +65,6 @@
    ],
    "source": "assets/Animations/scar_tree/scar_tree_seam_burst.png",
    "gore": "full"
-  },
-  {"id": "scar_tree_seam_burst_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/scar_tree/scar_tree_seam_burst_reduced.png", "n": 4}
-   ],
-   "source": "assets/Animations/scar_tree/scar_tree_seam_burst_reduced.png",
-   "gore": "reduced"
   }
  ],
  "animations": [
@@ -83,7 +76,6 @@
   {"name": "carve_flash_oct16", "strip": "scar_tree_carve_flash_oct16", "frames": [0, 1, 2, 3], "durations": [2, 3, 2, 2], "fps": 12, "loop": false, "hit_frame": 0},
   {"name": "carve_flash_oct19", "strip": "scar_tree_carve_flash_oct19", "frames": [0, 1, 2, 3], "durations": [2, 3, 2, 2], "fps": 12, "loop": false, "hit_frame": 0},
   {"name": "scar_pop", "strip": "scar_tree_scar_pop", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 2, 1, 1, 2], "fps": 12, "loop": false, "hit_frame": null},
-  {"name": "seam_burst", "strip": "scar_tree_seam_burst", "frames": [0, 1, 2, 3], "durations": [3, 1, 2, 3], "fps": 12, "loop": false, "hit_frame": 1},
-  {"name": "seam_burst_reduced", "strip": "scar_tree_seam_burst_reduced", "frames": [0, 1, 2, 3], "durations": [3, 1, 2, 3], "fps": 12, "loop": false, "hit_frame": 1}
+  {"name": "seam_burst", "strip": "scar_tree_seam_burst", "frames": [0, 1, 2, 3], "durations": [3, 1, 2, 3], "fps": 12, "loop": false, "hit_frame": 1}
  ]
 }

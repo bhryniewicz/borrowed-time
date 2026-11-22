@@ -6,7 +6,7 @@
 # w tej scenie testowej.
 # Użycie: godot --path . res://tests/scenes/m7_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 10 -- --state=<stan> [--locale=pl] [--motion=reduced]
-# Stany: hooks, hooks_sel, hooks_empty, hooks_burn, reduced, cellar, cellar_rings, trial, trial5,
+# Stany: hooks, hooks_sel, hooks_empty, hooks_burn, cellar, cellar_rings, trial, trial5,
 #   rosary, plinth, burn, choir, hooks_cap (limit zabójstw zużyty do 0:07 – Piec ucięty: `+0:07 · CAP`, Q-143)
 extends Node
 
@@ -26,7 +26,6 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	Save.enabled = false
 	Meta.tutorial_flags = {}
-	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -42,7 +41,7 @@ func _setup() -> void:
 	await _frames(3)
 	var m0 := _first_machine()
 	match _state:
-		"hooks", "hooks_sel", "hooks_burn", "reduced", "hooks_cap":
+		"hooks", "hooks_sel", "hooks_burn", "hooks_cap":
 			_decide(&"buy_hook")  # 3. Hak (prawdziwa akcja; 50 Krwi)
 			_decide(&"trophy_hang", {"trophy": _trophy(&"common", &"heavy", &"sack", m0)})
 			_decide(&"trophy_hang", {"trophy": _trophy(&"hammer", &"medium", &"plain", m0, &"smith")})

@@ -160,7 +160,7 @@ func _demon(page: Control) -> void:
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(clip)
 	var art := TextureRect.new()
-	art.texture = UiAssets.texture(UiAssets.blood_variant(DEMON_V3) if UiAssets.has(DEMON_V3) else &"demon_portrait")
+	art.texture = UiAssets.texture(DEMON_V3 if UiAssets.has(DEMON_V3) else &"demon_portrait")
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

@@ -28,7 +28,7 @@ func _init(p_target: TextureRect = null) -> void:
 
 
 ## Gra animację o id z data/assets.json (od klatki 0, gdy to inna animacja). Brak taśmy → false (zostaje sprite).
-## `anim` – nazwa animacji w SpriteFrames wpisu (M2: jeden .tres ma idle/work/work_reduced…); puste = pierwsza.
+## `anim` – nazwa animacji w SpriteFrames wpisu (M2: jeden .tres ma idle/work…); puste = pierwsza.
 func play(id: StringName, anim: StringName = &"") -> bool:
 	var name := anim if anim != &"" else UiAssets.anim_name(id)
 	if id == _id and name == _anim and _frames != null:

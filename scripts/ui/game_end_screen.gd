@@ -63,7 +63,7 @@ func _ready() -> void:
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(base)
-	var bg_id := UiAssets.blood_variant(&"game_end_bg")  # G8: `_reduced` bez krwi
+	var bg_id := &"game_end_bg"
 	var bs := UiAssets.texture(bg_id).get_size()
 	var cover := maxf(1920.0 / bs.x, 1080.0 / bs.y)
 	var bg := UiAssets.boxed(bg_id, (bs * cover).round())
@@ -120,7 +120,7 @@ func _talk(on: bool) -> void:
 			AVATAR):
 		return
 	_avatar_anim.stop()
-	UiAssets.fit(_avatar, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
+	UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
 
 
 ## Widok: lines [klucze], circle, next_circle, unlocked, threshold, threshold_next, years_peak, rule_key, rule_args,
@@ -155,7 +155,7 @@ func _apply() -> void:
 # --- plansza 1: THE CIRCLE IS CLOSED ---------------------------------------------------------------------------
 
 func _build_scene() -> void:
-	var demon := UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_full", _phase)), DEMON)
+	var demon := UiAssets.boxed(ShackleBits.demon_art("demon_veiled_full", _phase), DEMON)
 	_place(demon, DEMON_AT)
 	_scene.add_child(demon)
 	var col := UiBits.vbox(14)
@@ -223,7 +223,7 @@ func _speech_row(main: bool) -> Control:
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_place(row, SPEECH_AT)
 	var av := UiBits.panel(&"PanelAvatar")
-	var pic := UiAssets.boxed(UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_mini_angry", _phase)), AVATAR)
+	var pic := UiAssets.boxed(ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
 	av.add_child(pic)
 	row.add_child(av)
 	var sp := UiBits.panel(&"PanelSpeech")

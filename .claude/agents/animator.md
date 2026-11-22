@@ -34,7 +34,7 @@ Jesteś Animatorem „Borrowed Time”: gra w Full HD 1920×1080, świat jako il
 - **Ruch tylko podmianą klatek:** bez interpolacji, obrotu bitmapy, skalowania ułamkowego, rozmyć i tweenów sprite'ów świata. Zębatki kręcą się klatkami – **ćwierć zęba na klatkę**, `dir = -1` = klatki wstecz.
 - **Czas w tikach:** tik = 1/fps, `duration` klatki = liczba tików. Spoczynek 6 kl. · 6 fps, oddech 1 px; Maszyny w spoczynku 1 klatka; akcja 12 fps bez pętli; praca Maszyn 6–12 kl. · 4–8 fps.
 - **`hit_frame`** = klatka zdarzenia (śmierć/ocalenie). Gra na nim robi hit-stop ~0,08 s i wstrząs ≤ 1 px – nie rysujesz drgań w klatkach.
-- **Krew:** każda animacja z krwią ma wariant `<animacja>_reduced` (Maszyny: `work_reduced`) – te same klatki, czasy i `hit_frame`, bez rozprysku. Plamy to `BloodStain`, nigdy w taśmie.
+- **Krew zawsze pełna (D270):** bez wariantów `_reduced`, bez plam `BloodStain` i rozbryzgu `gore_splash`. Wzmianki o `_reduced` w tym pliku i skillach są historyczne.
 - **„Ogranicz ruch”** (`Settings.reduce_motion`) zatrzymuje na **pierwszej klatce** (pętle: klatka 0; akcje: stan końcowy + natychmiastowy `hit`) – klatka 0 każdej animacji musi być czytelnym stanem.
 - **Jeden kadr na rzecz**, stopy / dół płyty zawsze w tym samym miejscu; Maszyna: klatka 0 taśmy = spoczynek, zaczepienie (24, 45).
 

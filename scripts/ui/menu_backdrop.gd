@@ -1,7 +1,7 @@
 # MenuBackdrop – tło ekranu startowego (Z16, D211). Od 21.11.2026 (ROBOCZE, próba autora): pętla „cmentarz”
 # (`menu_graveyard_loop`, 48 klatek z art/menu/cmentarz-petla.gif) w skali „cover” na cały ekran (aspect expand),
 # filtr z manifestu. Poprzednia wersja (rozmyta Piwnica + klepsydry + shader `menu_backdrop`) – w historii git.
-# „Ogranicz ruch”: UiAnim stoi na klatce 0. Krew ograniczona: brak wariantu `_reduced` (ROBOCZE).
+# „Ogranicz ruch”: UiAnim stoi na klatce 0.
 # Nic nie liczy, nie czyta stanu gry.
 class_name MenuBackdrop
 extends Control

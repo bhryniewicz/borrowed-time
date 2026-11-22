@@ -1,7 +1,7 @@
 # Zrzuty kontrolne M11 (Grafik): wybór postaci, plansza odblokowania, wybór Paktu – NA PRAWDZIWYM STANIE: gra
 # (main.tscn) + Meta ustawiona przed startem (jak testy GUT M11) + akcje GameAPI (`next_life`, `debug_end_life`).
 # Użycie: godot --path . res://tests/scenes/m11_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 12 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
+#   --quit-after 12 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: select (3 odblokowane, zaznaczony Rzeźnik), select_penitent (wzorzec v6 odblokowanej), select_gambler
 #   (zablokowany, ANY ONE OF – wzorzec v6 zablokowanej), select_clockmaker (zablokowany, 1 cel), select_clockmaker_open
 #   (odblokowany – plus/minus, Q-212), select_first (Skazaniec), unlock (po 2. życiu – THE BUTCHER),
@@ -22,8 +22,6 @@ func _ready() -> void:
 			TranslationServer.set_locale(a.get_slice("=", 1))
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 	# M12: bez ostrzeżenia i intro (świeży HOME), bez zapisu ustawień
 	Settings.persist = false
 	Settings.content_warning_seen = true

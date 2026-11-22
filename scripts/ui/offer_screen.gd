@@ -155,7 +155,7 @@ func refresh() -> void:
 		_say = str(speech.get("key", _say))
 	var rr := _reroll_action()
 	var sig := JSON.stringify(offer) + JSON.stringify(rr) + _say + str(_sel) + str(J4Bits.demon_phase(snap)) \
-		+ String(Settings.blood_mode) + str(Settings.reduce_motion) + TranslationServer.get_locale()
+		+ str(Settings.reduce_motion) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
 	var say_changed := _line.text != tr(_say)
@@ -163,7 +163,7 @@ func refresh() -> void:
 	var ph := J4Bits.demon_phase(snap)
 	var did := &"menu_demon_full" if ph == 1 or not UiAssets.has(StringName("demon_full_p%d" % ph)) \
 		else StringName("demon_full_p%d" % ph)
-	_demon.texture = UiAssets.texture(UiAssets.blood_variant(did))  # F4: dziąsła p2/p3 bez krwi
+	_demon.texture = UiAssets.texture(did)
 	_demon.size = (Vector2(_demon.texture.get_size()) * DEMON_K).round()
 	if say_changed:
 		_line.text = tr(_say)

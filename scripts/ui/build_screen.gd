@@ -290,7 +290,7 @@ func _left_panel() -> Control:
 
 
 func _scene_art() -> void:
-	var id := UiAssets.blood_variant(StringName("workshop_scene_%s" % _family))
+	var id := StringName("workshop_scene_%s" % _family)
 	UiAssets.set_sprite(_scene, id)
 	# kadr jak wzorzec: szerokość panelu, góra ilustracji (kuźnia i Kowal) – reszta przycięta
 	var ts := Vector2(_scene.texture.get_size())
@@ -344,7 +344,7 @@ func _tab(f: StringName) -> Control:
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var d := DB.machine(TAB_ART[f]) as MachineDef
 	if d != null:
-		var r := UiAssets.boxed(UiAssets.blood_variant(d.art_id), Vector2(96, 90))
+		var r := UiAssets.boxed(d.art_id, Vector2(96, 90))
 		art.add_child(r)
 	var badge := _badge("×%d" % _fam_built(f))
 	badge.position = Vector2(60, 64)
@@ -409,7 +409,7 @@ func _card(d: MachineDef) -> Control:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(132, 146)
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var r := UiAssets.boxed(UiAssets.blood_variant(d.art_id), Vector2(124, 124))
+	var r := UiAssets.boxed(d.art_id, Vector2(124, 124))
 	r.position = Vector2(4, 8)
 	if locked:  # bez schematu: sylwetka przygaszona (wzorzec – ciemna bryła)
 		r.modulate = Color(Pal.PANEL, 1.0)
@@ -588,12 +588,12 @@ func _fill_detail(d: MachineDef) -> void:
 	col.add_child(_buy_row(a))
 
 
-## Ilustracja w panelu: HD 576 (`machine_hd_<id>`, gdy jest; pełna krew) albo `machine_*` w kadrze 288 px.
+## Ilustracja w panelu: HD 576 (`machine_hd_<id>`, gdy jest) albo `machine_*` w kadrze 288 px.
 func _hd_art(d: MachineDef) -> TextureRect:
 	var hd := StringName("machine_hd_%s" % d.id)
-	if Settings.blood_mode != &"reduced" and UiAssets.has_file(hd):
+	if UiAssets.has_file(hd):
 		return UiAssets.boxed(hd, Vector2(HD_ART, HD_ART))
-	return UiAssets.boxed(UiAssets.blood_variant(d.art_id), Vector2(HD_ART, HD_ART))
+	return UiAssets.boxed(d.art_id, Vector2(HD_ART, HD_ART))
 
 
 func _text_chip(text: String, edge: Color) -> PanelContainer:

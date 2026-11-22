@@ -4,15 +4,14 @@
     "slides[]": {
       "id": "string – stały id planszy (snake_case)",
       "text_key": "string – klucz INTRO_* w locale/strings.csv (EN/PL), pisany literka po literce głosem demona",
-      "art_id": "string – id ilustracji w data/assets.json (plansza HD 1680×600); wariant krwi ograniczonej = <art_id>_reduced, gdy istnieje",
-      "reduced": "bool – czy plansza ma wariant _reduced (krew)"
+      "art_id": "string – id ilustracji w data/assets.json (plansza HD 1680×600)"
     }
   },
   "slides": [
-    {"id": "pact", "text_key": "INTRO_PACT", "art_id": "intro_pact", "reduced": false},
-    {"id": "hourglass", "text_key": "INTRO_HOURGLASS", "art_id": "intro_hourglass", "reduced": false},
-    {"id": "cellar", "text_key": "INTRO_CELLAR", "art_id": "intro_cellar", "reduced": true},
-    {"id": "years", "text_key": "INTRO_YEARS", "art_id": "intro_years", "reduced": false},
-    {"id": "scars", "text_key": "INTRO_SCARS", "art_id": "intro_scars", "reduced": false}
+    {"id": "pact", "text_key": "INTRO_PACT", "art_id": "intro_pact"},
+    {"id": "hourglass", "text_key": "INTRO_HOURGLASS", "art_id": "intro_hourglass"},
+    {"id": "cellar", "text_key": "INTRO_CELLAR", "art_id": "intro_cellar"},
+    {"id": "years", "text_key": "INTRO_YEARS", "art_id": "intro_years"},
+    {"id": "scars", "text_key": "INTRO_SCARS", "art_id": "intro_scars"}
   ]
 }

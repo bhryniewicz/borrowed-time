@@ -1,6 +1,6 @@
 # Licznik Daniny stale na polu Piwnicy (D246, feedback 14.11 – Q-292): plakietka w prawym górnym rogu pola (lustro
 # timera fali nad Zsypem z lewej), żeby gracz widział, kiedy demon przyjdzie po daninę, i zdążył odłożyć Krew/Dusze.
-#   kielich `icon_tribute` (v3, `_reduced` przy krwi ograniczonej) | `TRIBUTE` (hd-label) + czas `1:12` (hd-plaque)
+#   kielich `icon_tribute` (v3) | `TRIBUTE` (hd-label) + czas `1:12` (hd-plaque)
 #   pod spodem pasek 6 px: ile cyklu minęło (`progress` 0–1, `flesh` = piasek/czas; krawędź `ink`)
 # Stany (ze snapshotu `run.tribute`, API.md §4.13): zwykły – ramka `ink` 3 + `scab` 2, czas `bone`;
 # `announced` (ostatnie `announce_s` = 30 s) – ramka `alarm`, napis `TRIBUTE SOON`, czas i pasek `alarm`, ramka miga
@@ -29,7 +29,7 @@ var _bar_col := Pal.FLESH
 var _state := ""
 var _blink_t := 0.0
 var _blink_on := true
-var _blood_mode := &""
+var _icon_set := false
 var _debt_row: HBoxContainer
 var _debt_l: Label
 var _debt_pips: Control
@@ -96,9 +96,9 @@ func sync(snap: Dictionary, delta: float) -> void:
 	if not on:
 		return
 	_place()  # pole rośnie przy innych proporcjach ekranu (aspect expand) – prawy górny róg co klatkę
-	if Settings.blood_mode != _blood_mode:
-		_blood_mode = Settings.blood_mode
-		UiAssets.fit(_icon, UiAssets.blood_variant(&"icon_tribute"), ICON)
+	if not _icon_set:
+		_icon_set = true
+		UiAssets.fit(_icon, &"icon_tribute", ICON)
 	var st := "demanded" if bool(t.get("demanded", false)) else ("announced" if bool(t.get("announced", false)) \
 		else "idle")
 	var secs := float(t.get("deadline_s", 0.0)) if st == "demanded" else float(t.get("next_in_s", 0.0))

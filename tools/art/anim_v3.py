@@ -8,7 +8,7 @@ Logika jak skrypty A1/A2/A3 (09.11.2026), ale opis każdej rzeczy jest danymi:
 
 Użycie (zawsze `python3 -I`):
   python3 -I tools/art/anim_v3.py build [rzecz…] [--force]   # taśmy + .png.import (fix_alpha_border) + .tres
-  python3 -I tools/art/anim_v3.py check [rzecz…] [--deep]    # .json ↔ .tres ↔ taśma ↔ manifest, pary _reduced
+  python3 -I tools/art/anim_v3.py check [rzecz…] [--deep]    # .json ↔ .tres ↔ taśma ↔ manifest
   python3 -I tools/art/anim_v3.py preview <rzecz> [anim…]    # art/previews/<rzecz>_<anim>_sheet.png + .gif
   python3 -I tools/art/anim_v3.py manifest <rzecz>…          # wpisy do manifestu (JSON na stdout)
 
@@ -37,10 +37,7 @@ Segmenty klatek:
   {"split": <png>, "n": 8, "crop_w": 170}   taśma v3 → n klatek (szer. = W // n; crop_w = lewa część klatki,
                                             reszta musi być pusta)
   {"image": <png>} | {"images": [<png>, …]} pojedyncze klatki
-  {"remap": {"image": <spoczynek>, "work": <taśma>, "reduced": <taśma _reduced>, "n": 8}}
-                                            spoczynek bez krwi z mapy kolorów pary v3 (jak A1)
-  {"deblood": <segment>, "mode": "lift"|"luma", "protect": [[x0,y0,x1,y1]], "feather": 0}
-                                            _reduced przemalowaniem czerwieni (jak G8 deblood.py)
+  (D270, 22.11.2026: krew zawsze pełna – bez wariantów `_reduced`; segmenty remap/deblood usunięte)
   + opcjonalnie w każdym segmencie: "crop": [x0,y0,x1,y1], "resize": [w,h] (LANCZOS), "pad": [px,py],
     "same_as": <png> (klatka 0 segmentu musi być identyczna z plikiem)
   + "tween": "crossfade", "steps": k, "wrap": true   klatki pośrednie przez przenikanie (alfa premultiplied):
@@ -52,7 +49,6 @@ Segmenty klatek:
 """
 from __future__ import annotations
 
-import colorsys
 import glob
 import io
 import json
@@ -111,96 +107,6 @@ def split(p: str, n: int, crop_w: int | None = None) -> list[Image.Image]:
     return out
 
 
-def reduce_idle(idle, work_f0, red_f0, work_all, red_all):
-    """Spoczynek bez krwi (A1): piksel jak w klatce 0 pracy → piksel z work_reduced; reszta przez mapę kolorów
-    work → work_reduced (deterministyczna w v3), brakujące kolory – najbliższy znany (< 40)."""
-    cmap = {}
-    for a, b in zip(work_all.getdata(), red_all.getdata()):
-        if a[3] or b[3]:
-            cmap.setdefault(a, b)
-    keys = [k for k in cmap if k[3] > 0]
-    changed = [k for k in keys if cmap[k] != k]
-    out = idle.copy()
-    px, w0, r0 = out.load(), work_f0.load(), red_f0.load()
-    cache = {}
-    W, H = out.size
-    for y in range(H):
-        for x in range(W):
-            p = px[x, y]
-            if p[3] == 0:
-                continue
-            if p == w0[x, y]:
-                px[x, y] = r0[x, y]
-                continue
-            if p in cmap:
-                px[x, y] = cmap[p]
-                continue
-            if p not in cache:
-                best, bd = None, 10 ** 9
-                for k in keys:
-                    d = (k[0] - p[0]) ** 2 + (k[1] - p[1]) ** 2 + (k[2] - p[2]) ** 2
-                    if d < bd:
-                        best, bd = k, d
-                if best in changed and bd < 40 ** 2:
-                    q = cmap[best]
-                    cache[p] = (q[0], q[1], q[2], p[3])
-                else:
-                    cache[p] = p
-            px[x, y] = cache[p]
-    return out
-
-
-def _smooth(x, a, b):
-    t = min(max((x - a) / (b - a), 0.0), 1.0)
-    return t * t * (3 - 2 * t)
-
-
-def _deblood_color(p, mode):
-    """G8: czerwień krwi → ten sam odcień, s 0,24, jaśniej (lift) albo ta sama luma (luma, ciemne tła)."""
-    if p[3] == 0:
-        return p
-    h, s, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
-    hd = min(h, 1 - h)
-    lo = 0.17 - 0.11 * _smooth(s, 0.5, 0.7)
-    w = (1 - _smooth(hd, 0.045, 0.075)) * _smooth(s, 0.30, 0.42) * _smooth(v, lo, lo + 0.10)
-    wd = (1 - _smooth(hd, 0.045, 0.075)) * _smooth(s, 0.5, 0.7) * (1 - w)
-    if w <= 0 and wd <= 0:
-        return p
-    if mode == "lift":
-        vt = min(0.25 + 0.33 * v, v + 0.08)
-    else:
-        luma = 0.299 * p[0] / 255 + 0.587 * p[1] / 255 + 0.114 * p[2] / 255
-        vt = min(luma * 1.25 + 0.02, v)
-    t = colorsys.hsv_to_rgb(h, 0.24, vt)
-    d = colorsys.hsv_to_rgb(h, 0.24, v)
-    return tuple(int(round(p[i] * (1 - w - wd) + t[i] * 255 * w + d[i] * 255 * wd)) for i in range(3)) + (p[3],)
-
-
-def deblood(im, mode="lift", protect=(), feather=0):
-    W = im.width
-    cache, out = {}, []
-    for i, p in enumerate(im.getdata()):
-        keep = 0.0
-        if protect:
-            x, y = i % W, i // W
-            for a, b, c, d in protect:
-                dist = max(max(a - x, 0, x - (c - 1)), max(b - y, 0, y - (d - 1)))
-                k = 1.0 if dist == 0 else (1.0 - dist / feather if feather and dist < feather else 0.0)
-                keep = max(keep, k)
-            if keep >= 1.0:
-                out.append(p)
-                continue
-        q = cache.get(p)
-        if q is None:
-            q = cache[p] = _deblood_color(p, mode)
-        if keep > 0:
-            q = tuple(int(round(p[j] * keep + q[j] * (1 - keep))) for j in range(3)) + (p[3],)
-        out.append(q)
-    r = Image.new("RGBA", im.size)
-    r.putdata(out)
-    return r
-
-
 def crossfade(a: Image.Image, b: Image.Image, t: float) -> Image.Image:
     """Mieszanka a→b (0 < t < 1) w alfie premultiplied – miękkie krawędzie v3 bez ciemnych obwódek."""
     out, u = [], 1.0 - t
@@ -240,13 +146,6 @@ def segment(seg: dict) -> list[Image.Image]:
         fr = [rgba(seg["image"])]
     elif "images" in seg:
         fr = [rgba(p) for p in seg["images"]]
-    elif "remap" in seg:
-        r = seg["remap"]
-        work, red = split(r["work"], r["n"]), split(r["reduced"], r["n"])
-        fr = [reduce_idle(rgba(r["image"]), work[0], red[0], rgba(r["work"]), rgba(r["reduced"]))]
-    elif "deblood" in seg:
-        fr = [deblood(f, seg.get("mode", "lift"), [tuple(x) for x in seg.get("protect", [])], seg.get("feather", 0))
-              for f in segment(seg["deblood"])]
     else:
         raise SystemExit(f"nieznany segment: {seg}")
     if "crop" in seg:
@@ -276,8 +175,6 @@ def seg_count(seg: dict) -> int:
         return seg["n"]
     if "images" in seg:
         return len(seg["images"])
-    if "deblood" in seg:
-        return seg_count(seg["deblood"])
     return 1
 
 
@@ -425,11 +322,11 @@ def merged_manifest() -> dict[str, dict]:
 
 
 def strip_entry(spec: dict, st: dict, size: tuple[int, int] | None = None) -> dict:
-    """Wpis manifestu dla taśmy: główna animacja = work/work_reduced albo pierwsza na tej taśmie;
+    """Wpis manifestu dla taśmy: główna animacja = work albo pierwsza na tej taśmie;
     durations i hit_frame liczone w taśmie (klatka spoczynku Maszyny = 1 tik), jak w A1."""
     thing = spec["thing"]
     an = [a for a in spec["animations"] if a["strip"] == st["id"]]
-    main = next((a for a in an if a["name"] in ("work", "work_reduced")), an[0] if an else None)
+    main = next((a for a in an if a["name"] == "work"), an[0] if an else None)
     n = strip_count(st)
     if size is None:
         im = Image.open(OUT / thing / f"{st['id']}.png")
@@ -453,7 +350,7 @@ def strip_entry(spec: dict, st: dict, size: tuple[int, int] | None = None) -> di
             e["durations"] = dur
         h = main.get("hit_frame")
         e["hit_frame"] = None if h is None else main["frames"][h]
-    e["gore"] = st.get("gore") or ("reduced" if st["id"].endswith("_reduced") else "none")
+    e["gore"] = st.get("gore") or "none"
     e["spriteframes"] = f"assets/anim/{thing}/{thing}.tres"
     e["animations"] = [a["name"] for a in an]
     e["status"] = "ok"
@@ -517,7 +414,6 @@ def check(things: list[str], deep: bool = False) -> int:
                 errs.append(f"{P} kolejność/nazwy animacji w .tres {got} ≠ opis {want}")
             else:
                 errs.append(f"{P} .tres różni się od opisu (build)")
-        names = {a["name"]: a for a in spec["animations"]}
         for a in spec["animations"]:
             if a["strip"] not in sids:
                 errs.append(f"{P} {a['name']}: taśma {a['strip']} nie jest w strips")
@@ -540,19 +436,6 @@ def check(things: list[str], deep: bool = False) -> int:
                     errs.append(f"{P} {a['name']}: hit_frame {h} przy bazowym {bh}")
                 elif h is not None and abs(sum(a["durations"][:h]) / a["fps"] - sum(b0["durations"][:bh]) / b0["fps"]) > 1e-9:
                     errs.append(f"{P} {a['name']}: czas do uderzenia ≠ bazowy")
-            if a["name"].endswith("_reduced"):
-                b = names.get(a["name"][:-len("_reduced")])
-                if b is None:
-                    warns.append(f"{P} {a['name']} bez pary pełnej")
-                    continue
-                for k in ("frames", "durations", "fps", "loop", "hit_frame"):
-                    if a.get(k) != b.get(k):
-                        errs.append(f"{P} para {b['name']}/{a['name']}: różne {k} ({b.get(k)} / {a.get(k)})")
-                if sizes.get(a["strip"]) != sizes.get(b["strip"]):
-                    errs.append(f"{P} para {b['name']}/{a['name']}: różny kadr {sizes.get(b['strip'])} / {sizes.get(a['strip'])}")
-            elif (a["name"] + "_reduced") not in names and any(
-                    s["id"] == a["strip"] and s.get("gore") == "full" for s in spec["strips"]):
-                errs.append(f"{P} {a['name']}: taśma z krwią (gore full) bez {a['name']}_reduced")
     for d in sorted(OUT.iterdir()):
         if d.is_dir() and d.name not in all_things():
             warns.append(f"assets/anim/{d.name}/ bez opisu art/anim_v3/{d.name}.json")

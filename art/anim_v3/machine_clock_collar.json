@@ -18,22 +18,11 @@
    "source": "assets/Animations/machines_hd_b/clockCollarHd_idle.png + assets/Animations/machine_clock_collar/machine_clock_collar_work.png",
    "gore": "full",
    "note": "work: przenikanie 2 kl. pośr. (4→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
-  },
-  {"id": "machine_clock_collar_work_reduced",
-   "frames": [
-    {"remap": {"image": "v3:assets/Animations/machines_hd_b/clockCollarHd_idle.png", "work": "v3:assets/Animations/machine_clock_collar/machine_clock_collar_work.png", "reduced": "v3:assets/Animations/machine_clock_collar/machine_clock_collar_work_reduced.png", "n": 12}},
-    {"split": "v3:assets/Animations/machine_clock_collar/machine_clock_collar_work_reduced.png", "n": 12, "tween": "crossfade", "steps": 2, "wrap": true}
-   ],
-   "source": "assets/Animations/machine_clock_collar/machine_clock_collar_work_reduced.png (+ spoczynek clockCollarHd_idle przemapowany kolorami work→work_reduced)",
-   "gore": "reduced",
-   "note": "work: przenikanie 2 kl. pośr. (4→12 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
   }
  ],
  "animations": [
   {"name": "idle_pulse", "strip": "machine_clock_collar_idle_pulse", "frames": [0, 1, 2, 3], "durations": [1, 1, 1, 1], "fps": 2, "loop": true, "hit_frame": null},
   {"name": "idle", "strip": "machine_clock_collar_work", "frames": [0], "durations": [1], "fps": 4, "loop": false, "hit_frame": null},
-  {"name": "work", "strip": "machine_clock_collar_work", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": 33, "base": {"fps": 4, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 11}},
-  {"name": "idle_reduced", "strip": "machine_clock_collar_work_reduced", "frames": [0], "durations": [1], "fps": 4, "loop": false, "hit_frame": null},
-  {"name": "work_reduced", "strip": "machine_clock_collar_work_reduced", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": 33, "base": {"fps": 4, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 11}}
+  {"name": "work", "strip": "machine_clock_collar_work", "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fps": 12, "loop": true, "hit_frame": 33, "base": {"fps": 4, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 11}}
  ]
 }

@@ -10,13 +10,6 @@
    "source": "assets/Animations/pact_seal/pact_seal_pact_of_flesh_stamp.png",
    "gore": "full"
   },
-  {"id": "pact_seal_pact_of_flesh_stamp_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png",
-   "gore": "reduced"
-  },
   {"id": "pact_seal_pact_of_hours_stamp",
    "frames": [
     {"split": "v3:assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp.png", "n": 6}
@@ -24,34 +17,17 @@
    "source": "assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp.png",
    "gore": "full"
   },
-  {"id": "pact_seal_pact_of_hours_stamp_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png",
-   "gore": "reduced"
-  },
   {"id": "pact_seal_pact_of_the_flock_stamp",
    "frames": [
     {"split": "v3:assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp.png", "n": 6}
    ],
    "source": "assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp.png",
    "gore": "full"
-  },
-  {"id": "pact_seal_pact_of_the_flock_stamp_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png",
-   "gore": "reduced"
   }
  ],
  "animations": [
   {"name": "pact_of_flesh_stamp", "strip": "pact_seal_pact_of_flesh_stamp", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
-  {"name": "pact_of_flesh_stamp_reduced", "strip": "pact_seal_pact_of_flesh_stamp_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
   {"name": "pact_of_hours_stamp", "strip": "pact_seal_pact_of_hours_stamp", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
-  {"name": "pact_of_hours_stamp_reduced", "strip": "pact_seal_pact_of_hours_stamp_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
-  {"name": "pact_of_the_flock_stamp", "strip": "pact_seal_pact_of_the_flock_stamp", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2},
-  {"name": "pact_of_the_flock_stamp_reduced", "strip": "pact_seal_pact_of_the_flock_stamp_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2}
+  {"name": "pact_of_the_flock_stamp", "strip": "pact_seal_pact_of_the_flock_stamp", "frames": [0, 1, 2, 3, 4, 5], "durations": [2, 2, 3, 2, 2, 1], "fps": 12, "loop": false, "hit_frame": 2}
  ]
 }

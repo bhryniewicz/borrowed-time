@@ -312,7 +312,7 @@ func _sync_window(acts: Array) -> void:
 	body.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var th := _thumb(_sel, r)
 	if th != &"":
-		var pic := UiAssets.boxed(UiAssets.blood_variant(th), THUMB)
+		var pic := UiAssets.boxed(th, THUMB)
 		pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		body.add_child(pic)
 	var d := UiBits.label(_desc(_sel, r), &"LabelBody", Pal.BONE_SHADE)

@@ -154,7 +154,7 @@ func _ready() -> void:
 			EventBus.hand_full, EventBus.currency_changed]:
 		sg.connect(func(_p: Dictionary) -> void: _dirty = true)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void:
-		_apply_demon()  # wariant krwi tła (F4)
+		_apply_demon()
 		_left_key = ""
 		_dirty = true)
 	EventBus.envelope_torn.connect(func(_p: Dictionary) -> void:
@@ -221,7 +221,7 @@ func _build_left() -> void:
 	col.custom_minimum_size = LEFT.size
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(col)
-	# demon w kotarze: wycinek tła Lady (`bg_counter`, wariant krwi) + taśma demona, przycięte do kadru
+	# demon w kotarze: wycinek tła Lady (`bg_counter`) + taśma demona, przycięte do kadru
 	var clip := Control.new()
 	clip.clip_contents = true
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -472,16 +472,16 @@ func _centered(color: Color, at: Vector2, w: float) -> Label:
 	return l
 
 
-## Demon w kotarze: tło Lady (wariant krwi, F4) i taśma (mówi – `talk`, inaczej `idle`; brak – popiersie).
+## Demon w kotarze: tło Lady i taśma (mówi – `talk`, inaczej `idle`; brak – popiersie).
 func _apply_demon(talking := false) -> void:
-	var src := UiAssets.texture(UiAssets.blood_variant(&"bg_counter"))
+	var src := UiAssets.texture(&"bg_counter")
 	var at := AtlasTexture.new()
 	at.atlas = src
 	var k := Vector2(src.get_size()) / Vector2(1416, 960)
 	at.region = Rect2(DEMON_CROP.position * k, DEMON_CROP.size * k)
 	_demon_bg.texture = at
 	UiAssets.linear(_demon_bg)
-	var id := UiAssets.blood_variant(&"demon_counter_talk" if talking else &"demon_counter_idle")  # F4 (Q-252)
+	var id := &"demon_counter_talk" if talking else &"demon_counter_idle"
 	if not UiAssets.show_in(_demon, _demon_anim, id, DEMON_FIG):
 		UiAssets.fit(_demon, &"demon_counter_centre", DEMON_FIG)
 	_demon.position = Vector2(roundi((DEMON_BOX.size.x - DEMON_FIG.x) * 0.5), 16)

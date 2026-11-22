@@ -23,7 +23,6 @@ func _ready() -> void:
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 	Settings.tutorial_skip = true  # samouczek modalny (D250) nie zasłania ekranu sondy
-	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 

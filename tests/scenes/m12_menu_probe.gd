@@ -2,7 +2,7 @@
 # samouczka – NA PRAWDZIWYM STANIE: gra (main.tscn) + Settings/Meta ustawione przed startem (bez zapisu pliku
 # ustawień) + akcje GameAPI. Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/m12_menu_probe.tscn --write-movie <out>.png \
-#   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
+#   --fixed-fps 5 --quit-after 14 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: warning, warning_pick (wybrana krew ograniczona), intro, intro3 (plansza 3), menu, menu_save (zapisane
 #   życie, 3 Kręgi), confirm (BEGIN przy zapisie), settings_game|video|audio|controls, pause, pause_decision
 #   (otwarta Budowa – MAIN MENU zablokowane), credits, hint (podświetlenie celu `hourglass`), hint_chute.
@@ -22,8 +22,6 @@ func _ready() -> void:
 			TranslationServer.set_locale(Settings.locale)
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 	Settings.persist = false
 	Settings.content_warning_seen = not _state.begins_with("warning")
 	Settings.intro_seen = not (_state.begins_with("warning") or _state.begins_with("intro"))

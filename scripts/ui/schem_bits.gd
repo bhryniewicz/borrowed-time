@@ -326,4 +326,4 @@ static func set_art(r: TextureRect, id: StringName, pixel_scale := 0, mult := 1.
 ## Maszyna (sprite spoczynku) w Warsztacie i na Stole: v3 `<art_id>` (192×192, ×0,5 = 96 px) z wariantem krwi;
 ## `mult` – powiększenie względem pola 96 px (pixel art: skala z manifestu × mult).
 static func machine_art(art_id: StringName, mult := 1.0) -> TextureRect:
-	return art(UiAssets.blood_variant(art_id), 0, mult)
+	return art(art_id, 0, mult)

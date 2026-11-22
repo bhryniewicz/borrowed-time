@@ -36,7 +36,7 @@ func _ready() -> void:
 	_bg.stretch_mode = TextureRect.STRETCH_SCALE
 	_bg.size = Vector2(1920, 1080)
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bg.texture = UiAssets.texture(UiAssets.blood_variant(StringName(str(_c.get("background_id", "")))),
+	_bg.texture = UiAssets.texture(StringName(str(_c.get("background_id", ""))),
 		Vector2i(1920, 1080))
 	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(_bg)
@@ -47,7 +47,7 @@ func _ready() -> void:
 	dim.material = mat
 	add_child(dim)
 	_build_hero()
-	var tex := UiAssets.texture(UiAssets.blood_variant(StringName(str(_c.get("portrait_id", "")))), Vector2i(256, 400))
+	var tex := UiAssets.texture(StringName(str(_c.get("portrait_id", ""))), Vector2i(256, 400))
 	for t: TextureRect in [_hero_sh, _hero_art]:
 		t.texture = tex
 		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -155,7 +155,7 @@ func play_enter() -> void:
 	var sf := UiAssets.sprite_frames(anim_id)
 	if Settings.reduce_motion or sf == null:
 		return
-	var anim := UiAssets.blood_anim(anim_id, &"unlock_enter")
+	var anim := &"unlock_enter"
 	if not sf.has_animation(anim):
 		return
 	var fps := maxf(1.0, sf.get_animation_speed(anim))
@@ -178,7 +178,7 @@ func _process(delta: float) -> void:
 	while _frame_left <= 0.0:
 		_frame_i += 1
 		if _frame_i >= _frames.size():
-			_hero_art.texture = UiAssets.texture(UiAssets.blood_variant(StringName(str(_c.get("portrait_id", "")))),
+			_hero_art.texture = UiAssets.texture(StringName(str(_c.get("portrait_id", ""))),
 				Vector2i(256, 400))
 			_frames.clear()
 			return

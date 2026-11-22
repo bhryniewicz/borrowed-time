@@ -1672,10 +1672,6 @@ UI_CREDITS_ROLL_END,THE CIRCLE TURNS AGAIN,KRĄG OBRACA SIĘ ZNOWU
 UI_SETTINGS_SAVED_NOTE,SAVED INSTANTLY,ZAPISUJE SIĘ OD RAZU
 UI_ON,ON,WŁ.
 UI_OFF,OFF,WYŁ.
-UI_BLOOD_FULL,FULL,PEŁNA
-UI_BLOOD_REDUCED,REDUCED,OGRANICZONA
-UI_SETTINGS_BLOOD,BLOOD,KREW
-UI_SETTINGS_BLOOD_HINT,"Reduced: no stains or spatter, machines play their bloodless version.","Ograniczona: bez plam i rozprysków, Maszyny grają wersję bez krwi."
 UI_SETTINGS_REDUCE_MOTION,REDUCE MOTION,OGRANICZ RUCH
 UI_SETTINGS_SCREEN_SHAKE,SCREEN SHAKE,WSTRZĄSY
 UI_SETTINGS_LANGUAGE,LANGUAGE,JĘZYK
@@ -1703,14 +1699,7 @@ UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
 UI_WARN_TITLE,WARNING,OSTRZEŻENIE
-UI_WARN_BODY,"This game shows violence, blood and mutilation (PEGI 18). It is all pixels, but it is shown plainly. You can tone the blood down now or later in the settings.","Ta gra zawiera przemoc, krew i okaleczenia (PEGI 18). Wszystko jest pikselowe, ale pokazane wprost. Możesz ograniczyć krew teraz albo później w ustawieniach."
-UI_WARN_CHOOSE,HOW SHOULD BLOOD LOOK? CHOOSE:,JAK POKAZYWAĆ KREW? WYBIERZ:
-UI_WARN_FULL,BLOOD: FULL,KREW: PEŁNA
-UI_WARN_FULL_DESC,"Stains stay on the floor, spatter on every death.","Plamy zostają na podłodze, rozpryski przy śmierci."
-UI_WARN_REDUCED,BLOOD: REDUCED,KREW: OGRANICZONA
-UI_WARN_REDUCED_DESC,No stains or spatter. Death ends in darkness.,Bez plam i rozprysków. Śmierć kończy się wyciemnieniem.
-UI_WARN_LATER,YOU CAN CHANGE THIS IN SETTINGS,ZMIENISZ TO W USTAWIENIACH
-UI_WARN_PICK_FIRST,CHOOSE FIRST,NAJPIERW WYBIERZ
+UI_WARN_BODY,"This game shows violence, blood and mutilation (PEGI 18), and it shows them plainly.","Ta gra zawiera przemoc, krew i okaleczenia (PEGI 18) i pokazuje je wprost."
 UI_INTRO_SKIP,SKIP,POMIŃ
 UI_INTRO_NEXT,NEXT,DALEJ
 UI_INTRO_BEGIN,TO THE MENU,DO MENU

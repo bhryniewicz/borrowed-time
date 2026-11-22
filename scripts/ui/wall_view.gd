@@ -1,7 +1,7 @@
 # Ściana Piwnicy z Zsypem i pierścieniami (makieta ScreenCellar, wariant D: `drawWall`, `drawChute`, `.cl-wave`,
 # `.cl-ringfree`, `.cl-ringlock`). Układ w px pola gry = współrzędne makiety względem wnętrza ramy (PlayField).
 # Ofiary (`Damned`) stoją stopami w (x pierścienia, VICTIM_FEET_Y). (Z07: bez rynny – nóg w Zsypie nie ma.)
-# Tryb krwi ograniczonej: ściana i Zsyp `_reduced` (bez zacieków i krwi na blasze). Dane: snapshot `chute`.
+# Dane: snapshot `chute`.
 # Piwnica v4 (Z05, D222): pas ściany = górne 184 wiersze tła v4 (`cellar_wall_v4`, w świecie od FloorView.bg_origin),
 # nad Zsypem jedyne światło (`cellar_chute_light`, mieszanie addytywne – placeholder do ilustracji v3). Rynny nie ma
 # (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`; timer fali i licznik `−N` rysuje J4WaveBadge nad Zsypem
@@ -89,11 +89,10 @@ func _ready() -> void:
 	_light.position = (_chute.position + Vector2(_chute.size.x * 0.5 - _light.size.x * 0.5, -40)).round()
 	add_child(_light)
 	_build_wave()
-	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
 	EventBus.wave_fell.connect(_on_wave_fell)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
-	_apply_blood()
+	_apply_art()
 
 
 func _build_wave() -> void:
@@ -275,10 +274,9 @@ func _on_wave_fell(p: Dictionary) -> void:
 	_falling_t = float(DB.balance.get_value("ui.falling_label_s", 1.0))  # Q-049
 
 
-func _apply_blood() -> void:
-	var reduced := Settings.blood_mode != &"full"
-	UiAssets.set_sprite(_wall, &"cellar_wall_v4_reduced" if reduced else &"cellar_wall_v4")
-	UiAssets.set_sprite(_chute, &"cellar_chute_reduced" if reduced else &"cellar_chute")
+func _apply_art() -> void:
+	UiAssets.set_sprite(_wall, &"cellar_wall_v4")
+	UiAssets.set_sprite(_chute, &"cellar_chute")
 
 
 ## Środek górnej krawędzi Zsypu w układzie globalnym (timer fali i `−N` nad Zsypem – J4WaveBadge).

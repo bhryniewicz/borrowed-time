@@ -133,7 +133,7 @@ static func dither(rect: Rect2, amount := DIM) -> ColorRect:
 
 ## Grafika w ramce `box` (v3, G3). Ilustracja v3 (manifest `filter: linear` – UiAssets): dopasowana z zachowaniem
 ## proporcji (większa od ramki albo `fit` przy teksturze ≥ ½ ramki), filtr z manifestu (z mipmapami, gdy import je
-## ma). Stary pixel art (np. `_reduced` bez wersji v3): największa całkowita skala mieszcząca się w ramce, Nearest.
+## ma). Stary pixel art (bez wersji v3): największa całkowita skala mieszcząca się w ramce, Nearest.
 ## Pozycję (np. środek dołu) ustawia wołający.
 static func art(id: StringName, box: Vector2, fit := false) -> TextureRect:
 	var r := TextureRect.new()

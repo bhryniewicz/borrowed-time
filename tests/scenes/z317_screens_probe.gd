@@ -24,7 +24,6 @@ func _ready() -> void:
 	Settings.tutorial_skip = true  # D250: samouczek modalny zostawia tylko `tutorial_next`
 	Meta.tutorial_flags = {}
 	Settings.reduce_motion = false
-	Settings.blood_mode = &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 

@@ -32,7 +32,7 @@
       "#shorts"
     ]
   },
-  "gore_in_promo": "reduced",
+  "gore_in_promo": "full",
   "font": "assets/fonts/Silkscreen-Regular.ttf",
   "godot": "/opt/homebrew/bin/godot",
   "fps": 30,

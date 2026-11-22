@@ -230,10 +230,10 @@ func _cur() -> Dictionary:
 func _apply() -> void:
 	var c := _cur()
 	var unlocked := bool(c.get("unlocked", false))
-	var bg_id := UiAssets.blood_variant(StringName(str(c.get("background_id", "")))) if unlocked else &"bg_char_locked"
+	var bg_id := StringName(str(c.get("background_id", ""))) if unlocked else &"bg_char_locked"
 	_bg.texture = UiAssets.texture(bg_id, Vector2i(1920, 1080))
 	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var pid := UiAssets.blood_variant(StringName(str(c.get("portrait_id", "")))) if unlocked \
+	var pid := StringName(str(c.get("portrait_id", ""))) if unlocked \
 		else StringName(str(c.get("silhouette_id", "")))
 	var tex := UiAssets.texture(pid, Vector2i(256, 400))
 	for t: TextureRect in [_hero_sh, _hero_art]:
@@ -275,7 +275,7 @@ func _roster_item(c: Dictionary, sel: bool, on_click: Callable) -> Control:
 	root.add_child(_rect(Rect2(0, 0, TILE, TILE), Pal.ALARM if sel else Pal.PANEL))
 	root.add_child(_rect(Rect2(2, 2, TILE - 4, TILE - 4), Pal.VOID if unlocked else Pal.PANEL))
 	var head := "head_%s" % str(c.get("portrait_id", ""))
-	var hid := UiAssets.blood_variant(StringName(head)) if unlocked else StringName(head + "_locked")
+	var hid := StringName(head) if unlocked else StringName(head + "_locked")
 	var pic := TextureRect.new()
 	pic.texture = UiAssets.texture(hid, Vector2i(108, 108))
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -442,7 +442,7 @@ func _icon_cell(icon: StringName, sign: String = "") -> Control:
 	cell.add_child(_rect(Rect2(5, 5, ICON_CELL - 10, ICON_CELL - 10), Pal.VOID_2))
 	if icon != &"" and UiAssets.has(icon):
 		var art := TextureRect.new()
-		var id := UiAssets.blood_variant(icon)
+		var id := icon
 		art.texture = UiAssets.texture(id, Vector2i(ICON_ART, ICON_ART))
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

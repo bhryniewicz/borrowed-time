@@ -2,7 +2,7 @@
 # ograniczonej – w prawdziwej grze (main.tscn). Faza: etap Niepokoju ustawiony tylko w tej scenie (fixture jak
 # Run.earn w innych probe; mapowanie etap → faza robi DemonSystem z balance.json → demon.phase_by_stage).
 # Użycie: godot --path . res://tests/scenes/demon_v7_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 10 -- --state=<stan> [--phase=1|2|3] [--blood=reduced] [--motion=reduced] [--hint[=close]]
+#   --quit-after 10 -- --state=<stan> [--phase=1|2|3] [--motion=reduced] [--hint[=close]]
 # --hint: po otwarciu stanu podpowiedź samouczka na klepsydrę Piwnicy (cel przykryty nakładką → bez ramki);
 #   --hint=close: potem `close_screen` – odłożona ramka wraca nad klepsydrą.
 # Stany: cellar_say (dolny pasek z dymkiem), counter (Lada), backroom (Zaplecze), alembic, build (Warsztat),
@@ -25,8 +25,6 @@ func _ready() -> void:
 			_phase = clampi(int(a.get_slice("=", 1)), 1, 3)
 		elif a.begins_with("--hint"):
 			_hint = a.get_slice("=", 1) if a.contains("=") else "on"
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 	Settings.persist = false

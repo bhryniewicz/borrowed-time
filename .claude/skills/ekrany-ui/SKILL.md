@@ -40,7 +40,7 @@ Wycofane – nie budować: Hazard (Bęben, Fiolki, Koło, Gra z Demonem), Zabić
 - **Rama**: 4 px `ink`, rura `flesh-dark` i żarówki `bone` z `bulb-glow` wzdłuż górnej i bocznych krawędzi pola gry; alarm → rama i żarówki `alarm`.
 - **Tablica stanu** u góry, Silkscreen 32 (`HUNGRY · BLOOD ×1.2` / `LAST GRAINS`) – jedyne stałe „miejsce demona”; nastrój tylko napisem (W3), bez paska.
 - **Pole gry** x 4…1548. **Ściana** – górne 180 px: cegły `panel`/`wall-seam` ×3, zacieki `scab`; **Zsyp** na lewym końcu z paskiem `NEXT WAVE 0:06` / `FALLING +n`; **pierścienie** 4 na start co 140 px, ofiara 72×108 pod każdym, wolny `FREE`, puste mocowania z ceną `RING 40 / 80 / 160 / 320` (D28 – makieta `60/120` nieaktualna).
-- **Posadzka** od y ≈ 184: kafle 3/4, rynny z krwią; Maszyny 96×96 na siatce kolumny co 160, rzędy co 180 (max 15), nad Maszyną `PULL!`, pasek cyklu `flesh`, łup; pomocnik obok; plamy `BloodStain`; karta SURVIVOR (ramka `grace`) w prawym górnym rogu pola.
+- **Posadzka** od y ≈ 184: kafle 3/4, rynny z krwią; Maszyny 96×96 na siatce kolumny co 160, rzędy co 180 (max 15), nad Maszyną `PULL!`, pasek cyklu `flesh`, łup; pomocnik obok; karta SURVIVOR (ramka `grace`) w prawym górnym rogu pola.
 - **Dolny pasek** ok. 96 px: `HAND 2/2`, awatar demona 84×84 (ramka `scab`) + dymek ≤ 700 px tylko przy dialogu/ofercie, przycisk oferty (`FINE PRINT` z paskiem 0:20 / oferta schematu). Okno Ręki nad przyciskiem: `HandSlot` 240×344, klik w kartę = zagranie.
 - **Prawy panel 372**: klepsydra (timer 64) i tempo, `EffectChip`, pasek `KILLS`, kafle Krew (z Passą) i Dusze (z Chórem), zasoby 3×2, `THE SCALES`, zakładki-ikony `MACHINES · CRYSTALS · HELPERS · ENVELOPES · ROOMS · DEMON` + lista. Do uzupełnienia (M9): `YEARS n / 100` z progami i rząd ikon Kajdan.
 
@@ -68,7 +68,7 @@ Strefy: x, y, szer., wys. – z makiety; nieaktualne elementy makiety wypisane o
 | --- | --- | --- | --- | --- | --- |
 
 ## Stany
-domyślny / brak środków (cena `alarm`, przycisk `void-2`) / alarm / pauza / krew ograniczona / ogranicz ruch
+domyślny / brak środków (cena `alarm`, przycisk `void-2`) / alarm / pauza / ogranicz ruch
 
 ## Juice
 ## Brakujące API (Q-…) i brakująca grafika
@@ -82,7 +82,7 @@ Sceny w `scenes/ui/components/` i `scenes/ui/hud/` wg tabeli `01_…` §5 (`Hour
 
 | Moment | Efekt |
 | --- | --- |
-| Uderzenie Maszyny / egzekucja (`hit_frame`) | hit-stop ok. 0,08 s, wstrząs max 1–2 px, plama `BloodStain` (tylko `blood_mode == full`) |
+| Uderzenie Maszyny / egzekucja (`hit_frame`) | hit-stop ok. 0,08 s, wstrząs max 1–2 px (bez plamy, D270) |
 | Ocalenie | promień/rozbłysk `grace`, bez wstrząsu |
 | Alarm < 30 s | rama, żarówki, timer i piasek `alarm` + puls; kolor nigdy jedynym nośnikiem |
 | Zmiana piasku | „+0:40” `bone` / „−0:30” `alarm`, w górę całymi pikselami |
@@ -90,7 +90,7 @@ Sceny w `scenes/ui/components/` i `scenes/ui/hud/` wg tabeli `01_…` §5 (`Hour
 | Ostatnia Szansa | puls `alarm`↔`blood` co 0,25 s (Timer) |
 | Typewriter demona | +1 znak co 30 ms |
 
-`Settings.reduce_motion`: bez wstrząsu i hit-stopu, pętle na klatce 0, akcje od razu w stanie końcowym, typewriter pełny tekst, odwracanie kart i wsuwanie demona bez animacji. `Settings.blood_mode == reduced`: bez plam i rozprysków, animacje `_reduced`, ikony Kaplicy z opatrunkiem.
+`Settings.reduce_motion`: bez wstrząsu i hit-stopu, pętle na klatce 0, akcje od razu w stanie końcowym, typewriter pełny tekst, odwracanie kart i wsuwanie demona bez animacji. Krew zawsze pełna (D270): brak `Settings.blood_mode`, `_reduced`, plam i rozprysków.
 
 ## Czytelność
 

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Piwnica v4 (przegląd 13.11, Z05/Z14/Z22, D222): grafiki pola do dołu ekranu, słupa z łańcuchem i drzwi.
 
-Źródło: tło Piwnicy (od autora 19.11 „Blood-Stained Gothic Dungeon Arena”, master 1438×1094 w `art/v3/src/cellar5-bg-master.png`;
-zastąpiło Dungeon Arena z 15.11 i `cellar4-bg`) – skalowane „cover” do szerokości 1548 (×1.324, NEAREST – piksele ostre, decyzja autora 15.11) i przycięte do 1080 od góry
-(odpada ~107 px dolnego gzymsu), wynik w `art/v3/src/cellar4-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
+Źródło: tło Piwnicy (od autora 22.11, paczka `borrowed-time-tlo-piwnicy-v5`: loch z łukami, paleta + dithering; master
+1548×1080 w `art/v3/src/cellar6-bg-master.png`, natywny 346×258 w `cellar6-bg-low-346x258.png`; zastąpiło Dungeon Arena
+z 19.11) – „cover” do 1548×1080 (dziś skala 1, NEAREST – piksele ostre, decyzja autora 15.11, przycięcie od góry), wynik w `art/v3/src/cellar4-bg.png`; drzwi `assets/sprites/v3/backroom/door.png` (v3 Backroom/door.png).
 
 Wynik (assets/sprites/v3/cellar/):
-- `cellar_floor_v4.png` (+ `_reduced`) – całe pole Piwnicy v4 1548×1080 (ilustracja v3, filtr liniowy),
-- `cellar_wall_v4.png` (+ `_reduced`) – górny pas ściany (wiersze 0–183) nad idącymi ofiarami,
-- `cellar_side_wall_v4.png` (+ `_reduced`) – prawy panel jako ta sama ściana: wycinek tła x 1180…1536
+- `cellar_floor_v4.png` – całe pole Piwnicy v4 1548×1080 (ilustracja v3, filtr liniowy),
+- `cellar_wall_v4.png` – górny pas ściany (wiersze 0–183) nad idącymi ofiarami,
+- `cellar_side_wall_v4.png` – prawy panel jako ta sama ściana: wycinek tła x 1180…1536
   przyciemniony do `void` w 55 % (makieta `.side:before`), 356×1080,
 - `cellar_chute_light.png` – PLACEHOLDER: jedyne światło nad Zsypem (zielono-czerwona poświata, alfa),
 - `cellar_door_closed.png` – PLACEHOLDER: drzwi Zaplecza zamknięte (skrzydło z door.png rozciągnięte na otwór);
@@ -16,7 +16,7 @@ Wynik (assets/sprites/v3/cellar/):
 - `cellar_beam_v4.png`, `cellar_beam_chain.png` – PLACEHOLDER: słup 32 px i łańcuch płasko w tokenach palety
   (makieta `.beam`, `.chain`) do czasu ilustracji v3.
 
-Krew ograniczona: reguła G8 (czerwień krwi → brudny brąz) jak `gen_j4p.deblood`, wektorowo.
+D270 (22.11.2026): krew zawsze pełna – bez wariantów `_reduced`.
 
 Użycie: python3 art/v3/gen_cellar_v4.py
 """
@@ -27,7 +27,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar5-bg-master.png")  # 19.11: Blood-Stained Gothic Dungeon Arena (autor)
+SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar6-bg-master.png")  # 22.11: loch z łukami, paleta + dithering (autor, paczka tlo-piwnicy-v5; 1548×1080 – skala 1)
 SRC_BG = os.path.join(ROOT, "art/v3/src/cellar4-bg.png")
 BG_SIZE = (1548, 1080)
 SRC_DOOR = os.path.join(ROOT, "assets/sprites/v3/backroom/door.png")
@@ -44,32 +44,6 @@ def save(img: Image.Image, name: str) -> None:
     os.makedirs(OUT, exist_ok=True)
     img.save(os.path.join(OUT, name + ".png"), optimize=True)
     print(name, img.size)
-
-
-def deblood(img: Image.Image) -> Image.Image:
-    """G8: czerwień krwi (odcień czerwony, s ≥ 0.4, v > 0.15) → s 0.24, h 0.06, v·0.8 + 0.06."""
-    a = np.asarray(img.convert("RGBA")).astype(float) / 255.0
-    rgb = a[..., :3]
-    mx = rgb.max(axis=2)
-    mn = rgb.min(axis=2)
-    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    red = (r >= mx - 1e-6) & (((g - b) / np.maximum(mx - mn, 1e-6)) < 0.3) & (((b - g) / np.maximum(mx - mn, 1e-6)) < 0.3)
-    m = red & (s >= 0.4) & (mx > 0.15)
-    v = np.minimum(1.0, mx * 0.8 + 0.06)
-    # hsv(0.06, 0.24, v) → rgb
-    hh = 0.06 * 6.0
-    f = hh - np.floor(hh)
-    p = v * (1 - 0.24)
-    q = v * (1 - 0.24 * f)
-    t = v * (1 - 0.24 * (1 - f))
-    nr, ng, nb = v, t, p  # sektor 0 (h < 1/6)
-    del q
-    out = a.copy()
-    out[..., 0] = np.where(m, nr, r)
-    out[..., 1] = np.where(m, ng, g)
-    out[..., 2] = np.where(m, nb, b)
-    return Image.fromarray((out * 255).round().astype(np.uint8))
 
 
 def darken(img: Image.Image, k: float) -> Image.Image:
@@ -188,14 +162,10 @@ def main() -> None:
     fit_master()
     bg = Image.open(SRC_BG).convert("RGBA")
     assert bg.size == BG_SIZE, bg.size
-    red = deblood(bg)
     save(bg, "cellar_floor_v4")
-    save(red, "cellar_floor_v4_reduced")
     save(bg.crop((0, 0, bg.width, WALL_H)), "cellar_wall_v4")
-    save(red.crop((0, 0, bg.width, WALL_H)), "cellar_wall_v4_reduced")
     box = (SIDE_X[0], 0, SIDE_X[1], 1080)
     save(darken(bg.crop(box), SIDE_DARK), "cellar_side_wall_v4")
-    save(darken(red.crop(box), SIDE_DARK), "cellar_side_wall_v4_reduced")
     save(chute_light(), "cellar_chute_light")
     save(door_closed(), "cellar_door_closed")
     save(beam(), "cellar_beam_v4")

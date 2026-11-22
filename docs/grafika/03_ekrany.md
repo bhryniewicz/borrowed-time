@@ -1,5 +1,7 @@
 # 03 · Katalog ekranów
 
+> **D270 (22.11.2026): krew zawsze pełna.** Tryb krwi ograniczonej, warianty `_reduced` i plamy `BloodStain` / rozbryzg `gore_splash` zostały usunięte; wszystkie wzmianki o nich w tym pliku są historyczne (nowe grafiki i animacje wariantu bez krwi nie potrzebują; „Ogranicz ruch” bez zmian).
+
 > Każdy ekran: układ (strefy w px ekranu 1920×1080), stan, makieta w [`makiety_html/`](makiety_html/), zrzut w [`assets/Ekrany_zrzuty/`](assets/Ekrany_zrzuty/), komponenty, scena Godota i **uwagi o tym, co w makiecie jest nieaktualne względem `../DECYZJE.md`**. Stan: **HD v4 / v3** = gotowa makieta HD, **koncept** = układ HD do dopracowania, **do przeróbki** = render 640×360, **wycofany**.
 
 Wspólne dla wszystkich ekranów: 1920×1080, czarna rama 4 px `ink` (w alarmie `alarm`); **świat = ilustracje v3** (D175: filtr liniowy, rozmiar `size × display_scale` – `00_styl_i_zasady.md` §6), **UI pikselowe** w 21 tokenach palety; Silkscreen 16/24/32/64, Pixelify 22; ekran zatrzymujący piasek ma `PausedBadge` u góry na środku; prawy panel 372 px (klepsydra, zasoby, listy) na ekranach gry; **demon nie stoi na stałe** – w Piwnicy tylko na dolnym pasku przy dialogu/ofercie; na Ladzie i ekranach Zaplecza ma stałe miejsce; ekrany postaci i Drzewo Blizn bez demona; Koniec życia – demon w karcie. Szanse i ceny zawsze liczbami. „Ogranicz ruch” zatrzymuje animacje.

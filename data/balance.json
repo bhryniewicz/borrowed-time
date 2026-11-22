@@ -728,7 +728,7 @@
     "phase_threshold": 3
   },
   "ui": {
-    "_note": "Q-035 · liczby wyłącznie wizualne czytane przez UI (Grafik/Animator) – logika ich nie używa. ROBOCZE: hourglass_shake_s 0.5 (M1 §5), hit_shake_px 1, hit_stop_s 0.08 (M2 §9), loot_pop_s 1 (M2 §5) · Q-049 (M3): falling_label_s 1 (pasek fali FALLING +n), walk_step_s 0.25 (skok ofiary idącej do Maszyny, 4 kl./s), stain_spread_px [36, 12] (rozrzut plamy wokół podstawy Maszyny)",
+    "_note": "Q-035 · liczby wyłącznie wizualne czytane przez UI (Grafik/Animator) – logika ich nie używa. ROBOCZE: hourglass_shake_s 0.5 (M1 §5), hit_shake_px 1, hit_stop_s 0.08 (M2 §9), loot_pop_s 1 (M2 §5) · Q-049 (M3): falling_label_s 1 (pasek fali FALLING +n), walk_step_s 0.25 (skok ofiary idącej do Maszyny, 4 kl./s) · D270: stain_spread_px usunięty (zabójstwo bez plam)",
     "hourglass_shake_s": 0.5,
     "hit_shake_px": 1,
     "hit_stop_s": 0.08,
@@ -745,10 +745,6 @@
     "victim_sway_deg": 2,
     "victim_fade_s": 0.2,
     "victim_glow_fps": 2,
-    "stain_spread_px": [
-      36,
-      12
-    ],
     "_note_m12": "M12 (ScreenFX, kamień §2): shake_max_px 2 (wstrząs całymi pikselami, nigdy więcej), shake_frames 6 (klatek wstrząsu), fx_triggers – zdarzenie → {shake_px, hit_stop, min_rarity?} (victim_died, machine_backfired, card_revealed od rzadkości 6); hit-stop = hit_stop_s tylko na warstwie wizualnej (Engine.time_scale zakazany) · ROBOCZE",
     "shake_max_px": 2,
     "shake_frames": 6,

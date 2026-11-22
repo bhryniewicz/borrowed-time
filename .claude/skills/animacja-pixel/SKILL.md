@@ -15,7 +15,7 @@ Kanon: `docs/grafika/05_animacje.md` (katalog, DO ZROBIENIA), `docs/grafika/01_p
 4. **Akcja** (egzekucja, ocalenie, odsłonięcie): 12 fps, bez pętli; przygotowanie → uderzenie (**`hit_frame`**) → przytrzymanie → powrót. Czasy w `durations` (tiki), nigdy przez kopiowanie klatek.
 5. **Obroty i pętle** tylko podmianą klatek v3; `_rev` / `dir = -1` = klatki wstecz. Bez tweenów, obrotu ani skalowania sprite'a w scenie.
 6. **Hit-stop i wstrząs** (~0,08 s, ≤ 1 px) robi gra na `hit` – nie rysujesz drgań.
-7. **Krew:** każda taśma z krwią (`gore: full`) ma `<animacja>_reduced` z **tymi samymi klatkami, czasami, fps, pętlą i `hit_frame`** i tym samym kadrem. Źródło: para v3 (`*_reduced.png`); brak pary → przemalowanie (`deblood`, reguła G8: czerwień → brąz-szarość, `mode` `lift` na postaciach, `luma` na ciemnych tłach, `protect` dla oczu/światła); spoczynek Maszyny → `remap` (mapa kolorów pary work → work_reduced). Plamy to `BloodStain`, nie taśma.
+7. **Krew zawsze pełna (D270):** nie tworzysz wariantów `_reduced` ani plam `BloodStain`. (Historycznie: `<animacja>_reduced` z **tymi samymi klatkami, czasami, fps, pętlą i `hit_frame`** i tym samym kadrem. Źródło: para v3 (`*_reduced.png`); brak pary → przemalowanie (`deblood`, reguła G8: czerwień → brąz-szarość, `mode` `lift` na postaciach, `luma` na ciemnych tłach, `protect` dla oczu/światła); spoczynek Maszyny → `remap` (mapa kolorów pary work → work_reduced). Plamy to `BloodStain`, nie taśma.
 8. Nie kopiuj znaków „Piły”.
 
 ## 2. Wygląd v3 w Godocie

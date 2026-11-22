@@ -4,12 +4,12 @@
 # przy zaznaczonej ofierze (łup z `preview` akcji `place_victim`: `+N`, `NOTHING HERE`, `50% LIVE`; bez grzechu),
 # `+N` po cyklu (LootPop, `ui.loot_pop_s`), obrys `bone` (wolna Maszyna dla zaznaczonej ofiary), puls po 15 s
 # bezczynności (`idle_long`, taśma `idle_pulse`). Animacje Animatora z SpriteFrames `<art>`: idle / work
-# (+ `_reduced` przy Settings.blood_mode == reduced), klatka wyniku = `hit_frame` (hit-stop tylko wizualny).
+# (krew zawsze pełna, D270), klatka wyniku = `hit_frame` (hit-stop tylko wizualny). Zabójstwo: `icon_kill` w dymku.
 # M4: kryształ w gnieździe na bryle (makieta ScreenCellar: ikona ×2 przy prawej krawędzi, 35% wysokości) z błyskiem
 # `crystal_glint_<id>` (taśma Animatora, „Ogranicz ruch” → klatka 0).
 # M5: Seria – dymek `2/3 · WAITING 0:05` (`victims_count`/`series_size`/`series_wait_left_s`, stan `occupied`),
 # odbicie Słoja (`machine_backfired`): taśma
-# `backfire`(`_reduced`) + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
+# `backfire` + `−0:15` `alarm` (liczba z payloadu); „Ogranicz ruch” – bez taśmy, sam napis.
 # M8: plakietka pod Maszyną (krawędź `alarm` – zagrożenie z karty): `STALLED 0:20` (`stalled_s` – Zacięcie, postój
 # rodziny) albo `DOOMED` (`doomed` – Rozbiórka po końcu cyklu).
 # Z12 (D208, D221): pasek pracy niższy; D239 (14.11): 64×3 (tor `panel`, wypełnienie `flesh`, cień `void`),
@@ -21,7 +21,7 @@
 # v6 (19.11.2026, D266, tools/art/machines_v6.py, paczka `borrowed-time-pulapki-i-tla 3`): wpis `style: v6` →
 # płótno 128×128 (podstawa (64, 126) pliku na V6_BASE płyty) rysowane ×`floor_scale` z manifestu (autor 19.11: +10%,
 # 1,1 → 141 px) z filtrem `floor_filter`; SpriteFrames z wpisu `art`: idle (1 kl.) / work (16 kl., 13 fps, pętla, z
-# ofiarą w klatkach) + `_reduced`; po końcu cyklu `work` dogrywa do ostatniej klatki i wraca do `idle`. Ruch, światło
+# ofiarą w klatkach); po końcu cyklu `work` dogrywa do ostatniej klatki i wraca do `idle`. Ruch, światło
 # i krew są w klatkach – bez wstrząsu/błysku z kodu (dawny MachineFx v5 usunięty), bez hit-stopu i taśmy odbicia
 # (sam napis). „Ogranicz ruch” – UiAnim trzyma klatkę 0 `work`. `is_working()` – FloorView ukrywa wtedy ofiarę, która
 # doszła do Maszyny (ofiara jest już w taśmie). Puls bezczynności (`idle_long`) = miganie obrysu.
@@ -284,7 +284,7 @@ func _sync_series(m: Dictionary, state: String) -> void:
 		_layout_bubbles()
 
 
-## Odbicie Słoja Krwi: taśma `backfire` (z `_reduced`) i `−m:ss` `alarm` nad Maszyną.
+## Odbicie Słoja Krwi: taśma `backfire` i `−m:ss` `alarm` nad Maszyną.
 func show_backfire(removed_s: float) -> void:
 	UiBits.clear(_pop)
 	var l := UiBits.label("-%s" % RoomBits.mmss(removed_s), &"LabelTitle", Pal.ALARM)
@@ -298,7 +298,7 @@ func show_backfire(removed_s: float) -> void:
 	_place_pop(0)
 	if Settings.reduce_motion or _v6:  # v6: brak taśmy odbicia – sam napis
 		return
-	var anim := &"backfire" if Settings.blood_mode == &"full" else &"backfire_reduced"
+	var anim := &"backfire"
 	if _anim.play(StringName("%s_%s" % [art, anim]), anim):
 		# czas pokazu taśmy w UI (suma duration klatek / fps z SpriteFrames; dawniej klatki / 4 fps – przy 8 kl. v3
 		# 2,0 s zamiast 0,8 s). Logika gry nie czeka na ten czas.
@@ -399,12 +399,15 @@ static func odds_line(preview: Dictionary, machine: Dictionary) -> Control:
 
 
 ## `+N` nad Maszyną po cyklu (payload `machine_cycle_finished.outcomes`); `+0` z ⊘ przy złej walucie.
+## Zabójstwo (`died`, D270): czaszka `icon_kill` (30×30, jak ikony walut) przed krwią i `+N` – zamiast plamy.
 func show_loot(outcomes: Array) -> void:
 	UiBits.clear(_pop)
 	for o: Dictionary in outcomes:
 		var died := str(o.get("outcome", "")) == "died"
 		var cur := "blood" if died else "souls"
 		var n := int(o.get(cur, 0))
+		if died:
+			_pop.add_child(UiBits.icon(&"icon_kill"))
 		_pop.add_child(UiBits.currency_icon(cur, n <= 0))
 		var l := UiBits.label("+%d" % n)
 		l.add_theme_constant_override(&"shadow_offset_x", 2)
@@ -420,7 +423,7 @@ func show_loot(outcomes: Array) -> void:
 func show_hit() -> void:
 	if _v6:  # v6: wynik widać w taśmie pracy – bez zamrożenia klatki
 		return
-	var work := &"work_reduced" if Settings.blood_mode != &"full" else &"work"
+	var work := &"work"
 	if not _anim.is_playing(work):
 		_anim.play(StringName("%s_work" % art), work)
 	_anim.show_frame(_anim.hit_frame())
@@ -507,15 +510,12 @@ func _place_pop(rise: int) -> void:
 	_pop.position = Vector2(roundf((SIZE.x - _pop.size.x) * 0.5), y - rise - _pop.size.y * 0.5)
 
 
-## Animacja wg stanu i trybu krwi: active → `work`(`_reduced`), inaczej `idle`(`_reduced`) albo sprite statyczny.
+## Animacja wg stanu: active → `work`, inaczej `idle` albo sprite statyczny.
 func _apply_visual(force: bool) -> void:
 	if _hit_t > 0.0 or _back_t > 0.0:
 		return
-	var reduced := Settings.blood_mode != &"full"
 	var active := str(machine.get("state", "idle")) == "active"
 	var anim: StringName = (&"work" if active else &"idle")
-	if reduced:
-		anim = StringName("%s_reduced" % anim)
 	# v6: koniec cyklu – `work` gra dalej do ostatniej klatki, potem `_process` wraca do `idle` (_finishing = −1)
 	if _v6 and not active and _mode.begins_with("work") and _finishing >= 0 and not Settings.reduce_motion \
 			and _anim.frame_count() > 1:
@@ -528,11 +528,11 @@ func _apply_visual(force: bool) -> void:
 	_mode = mode
 	if _v6:  # v6: płótno 128×128 ×floor_scale, taśmy z SpriteFrames wpisu `art`
 		_finishing = 0
-		_place_v6(_sprite, StringName("%s_reduced" % art) if reduced else art)
+		_place_v6(_sprite, art)
 		if not _anim.play(art, anim):
 			_anim.stop()
 		return
-	UiAssets.set_sprite(_sprite, StringName("%s_reduced" % art) if reduced else art, SCALE)
+	UiAssets.set_sprite(_sprite, art, SCALE)
 	_sprite.custom_minimum_size = SIZE  # v3 (G5): płyta zawsze 96×96 na ekranie (klatki v3 192×192 ×0,5)
 	_sprite.size = SIZE
 	_sprite.position = Vector2.ZERO

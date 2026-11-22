@@ -78,9 +78,9 @@ Nowy sprite: wymiary jak istniejące z tej samej grupy (`04_assety.md`). Pełna 
 
 ## Krew i tryb ograniczony (F4)
 
-- Plamy = osobny węzeł `BloodStain` (3 warianty), widoczny tylko przy `Settings.blood_mode == full`.
-- Krwawy sprite/animacja/ikona → para `<id>.png` + `<id>_reduced.png` (ten sam rozmiar, ruch i czasy; bez krwi, np. opatrunek, ciemniejsze tło, haki bez kropel). Obie w `data/assets.json`.
-- Animacje to zakres Animatora – Ty dostarczasz sprite statyczny i jego `_reduced`.
+- Krew zawsze pełna (D270): bez plam `BloodStain`.
+- Bez wariantów `_reduced` (D270): jeden plik `<id>.png` w `data/assets.json`.
+- Animacje to zakres Animatora – Ty dostarczasz sprite statyczny.
 
 ## Workflow
 

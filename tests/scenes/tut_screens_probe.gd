@@ -36,7 +36,6 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reduce_motion = true  # tekst od razu (zrzut), ramka w klatce 0
-	Settings.blood_mode = &"full"
 	Settings.tutorial_skip = true  # bez prawdziwych kroków logiki – sonda pokazuje swój krok
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()

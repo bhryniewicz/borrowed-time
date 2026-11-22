@@ -1,7 +1,7 @@
 # Zrzuty kontrolne Piwnicy v4 (Grafik, przegląd 13.11 – Z05, Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): prawdziwa gra
 # (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (pełne pierścienie, fala ze stratą → `−N`),
 # `tips` (rząd małych walut z podpowiedziami-nazwami pokazanymi na zrzucie – nakładka sondy, jak `.tip` makiety),
-# `reduced` (krew ograniczona), `door` (drzwi uchylone – jak po najechaniu). Bez zapisu Meta i ustawień.
+# `door` (drzwi uchylone – jak po najechaniu). Bez zapisu Meta i ustawień.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z05 --state=full
 #   --out=<plik>.png
 extends Node
@@ -21,7 +21,6 @@ func _ready() -> void:
 	Settings.persist = false
 	Meta.tutorial_flags = {}
 	Settings.reduce_motion = false
-	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -32,7 +31,7 @@ func _setup() -> void:
 	Run.earn(&"blood", 485, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.earn(&"scrap", 5, &"probe")
-	if _state in ["full", "tips", "reduced"]:
+	if _state in ["full", "tips"]:
 		# bez kładzenia ofiar – pierścienie się zapełniają, kolejna fala traci nadwyżkę (`run.chute.lost`)
 		var guard := 0
 		while int((Run.snapshot().get("chute", {}) as Dictionary).get("lost", 0)) == 0 and guard < 40:

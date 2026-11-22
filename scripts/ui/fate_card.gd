@@ -11,8 +11,8 @@
 # Odsłonięcie `reveal(c)` – wołane dopiero, gdy stan pokazuje kartę odkrytą (wynik ustalony, `card_revealed`):
 # [pęknięcie pieczęci `card_seal_break_<n>` – Drobny Druk po SIGN] → [wahanie nad rewersem: rz. 5–6
 # `card_hesitate`, rz. 7 `card_hesitate_r7`, drżenie 1 px – D108, Reżyser] → obrót `card_flip` (taki sam dla każdej
-# karty, bez skali ułamkowej) → awers → efekt wg PRAWDZIWEJ rzadkości `card_reveal_r<1..7>` / `card_reveal_bad`
-# (`_reduced` wg trybu krwi), rz. 6 wstrząs 2 px, zła karta drganie 1 px, rz. 7 holo zostaje. Bez fałszywego
+# karty, bez skali ułamkowej) → awers → efekt wg PRAWDZIWEJ rzadkości `card_reveal_r<1..7>` / `card_reveal_bad`,
+# rz. 6 wstrząs 2 px, zła karta drganie 1 px, rz. 7 holo zostaje. Bez fałszywego
 # near-miss: wahanie 5–6 i 7 różnią się od pierwszej klatki, obrót jest identyczny. Brak taśmy → krok pominięty.
 # `reduce_motion`: stan końcowy od razu (bez obrotu, wahania, wstrząsu i pętli).
 # Komponent nic nie liczy: dostaje słownik karty ze stanu (sesja Koperty / Ręka) i emituje `pressed`.
@@ -305,7 +305,7 @@ func _stop_shake() -> void:
 func _after_reveal() -> void:
 	var r := clampi(int(card.get("rarity", 1)), 1, 7)
 	var bad := bool(card.get("is_bad", false))
-	var fx := UiAssets.blood_variant(&"card_reveal_bad" if bad else StringName("card_reveal_r%d" % r))
+	var fx := &"card_reveal_bad" if bad else StringName("card_reveal_r%d" % r)
 	if UiAssets.sprite_frames(fx) != null:
 		_fx.visible = true
 		_match_filter(_fx, fx)
@@ -347,13 +347,9 @@ func _apply() -> void:
 		m.set_shader_parameter(&"c_blood", Pal.BLOOD)
 		m.set_shader_parameter(&"frozen", Settings.reduce_motion)
 		_frame.material = m
-	# F4: wariant `_reduced` ilustracji (krew ograniczona); pętla – `<id>_loop` albo jej `_reduced`. Gdy ilustracja ma
-	# wariant bez krwi, a taśma nie – zostaje statyczna ilustracja `_reduced` (bez krwi na ekranie).
-	var base := CardBits.art_id(card)
-	var art_id := UiAssets.blood_variant(base)
-	var loop_id := UiAssets.blood_variant(StringName("%s_loop" % base))
-	if art_id != base and loop_id == StringName("%s_loop" % base):
-		loop_id = &""
+	# Ilustracja karty; pętla – `<id>_loop`, gdy jest.
+	var art_id := CardBits.art_id(card)
+	var loop_id := StringName("%s_loop" % art_id)
 	# v3: pętla pixel art (kadr 108×72) nie gra na ilustracji v3 – do czasu taśm v3 Animatora (`fate-<id>-strip`)
 	# zostaje statyczna ilustracja v3. Pixel art / v3 rozpoznaje manifest (`filter`).
 	var v3_art := UiAssets.has_file(art_id) and UiAssets.is_art(art_id)

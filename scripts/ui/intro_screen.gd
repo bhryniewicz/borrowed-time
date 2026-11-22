@@ -1,6 +1,6 @@
 # Intro HD (M12; 03_ekrany §16 „Intro – plansze” 560×200 → HD 1680×600, spec docs/grafika/ekrany/menu.md).
 # Raz na instalację po ostrzeżeniu (main.gd: !Settings.intro_seen). Plansze z DB.intro (data/intro.json, Q-217):
-# ilustracja `art_id` ×3 (krew ograniczona + `reduced` → `<art_id>_reduced`), awatar demona i dymek `bone` z tekstem
+# ilustracja `art_id` ×3, awatar demona i dymek `bone` z tekstem
 # `text_key` pisanym literka po literce (blipy demona przez AudioHub), `n / 5`, SKIP / NEXT. Enter/klik: najpierw
 # dopisuje tekst, potem następna plansza; Esc = SKIP. Koniec/SKIP → Settings.set_value(intro_seen, true) – main.gd
 # idzie dalej. reduce_motion: tekst od razu.
@@ -35,9 +35,6 @@ func _ready() -> void:
 	_char_s = 1.0 / cps if cps > 0.0 else 0.03
 	_build()
 	_show(0)
-	EventBus.settings_changed.connect(func(p: Dictionary) -> void:
-		if str(p.get("key", "")) == "blood_mode":
-			_show_art())
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
@@ -134,8 +131,6 @@ func _show_art() -> void:
 		return
 	var s: Dictionary = _slides[_i]
 	var id := StringName(str(s.get("art_id", "")))
-	if bool(s.get("reduced", false)) and Settings.blood_mode == &"reduced" and UiAssets.has(StringName("%s_reduced" % id)):
-		id = StringName("%s_reduced" % id)
 	_art.texture = UiAssets.texture(id, Vector2i(ART_PX))
 
 

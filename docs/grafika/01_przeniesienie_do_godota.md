@@ -246,7 +246,9 @@ Narzędzie `tools/strips_to_spriteframes.py` czyta tabelę z `05_animacje.md` (s
 - `silhouette.gdshader` – zamienia wszystkie nieprzezroczyste piksele na `void` z krawędzią `panel` (pomocnik w przestoju, Maszyny poznane w poprzednich życiach na Schematach, sylwetki postaci – choć dla postaci są gotowe PNG).
 - `alarm_tint.gdshader` – **nie**: w alarmie podmieniamy kolory przez `Pal` (rama, piasek, timer), nie przez shader.
 
-## 8. Warianty `_reduced` (krew ograniczona)
+## 8. Warianty `_reduced` (krew ograniczona) – USUNIĘTE (D270)
+
+> **D270 (22.11.2026):** krew zawsze pełna, `Settings.blood_mode`, `BloodStain` i `_reduced` nie istnieją; poniższa sekcja jest historyczna.
 
 `Settings.blood_mode: StringName` (`&"full"` / `&"reduced"`, D51; autoload). Niżej `gore_full` = `Settings.blood_mode == &"full"`. Zasady w kodzie:
 

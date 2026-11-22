@@ -106,8 +106,8 @@ func refresh() -> void:
 			var sv: Variant = cd.get("survivor", {})
 			shape.append([cd.get("state", ""), cd.get("result", ""),
 				(sv as Dictionary).get("id", -1) if sv is Dictionary else -1])
-	var key := "%s|%s|%s|%s|%s|%s|%s|%s" % [shape, al.get("max", 0), JSON.stringify(al.get("tables", {})),
-		JSON.stringify(buy), JSON.stringify(collects), JSON.stringify(stock), Settings.blood_mode,
+	var key := "%s|%s|%s|%s|%s|%s|%s" % [shape, al.get("max", 0), JSON.stringify(al.get("tables", {})),
+		JSON.stringify(buy), JSON.stringify(collects), JSON.stringify(stock),
 		TranslationServer.get_locale()]
 	if key == _key:
 		_tick_bars(al)
@@ -170,12 +170,12 @@ func _kettle(r: Rect2, idx: int, c: Dictionary, acts: Array) -> void:
 	var anim := UiAnim.new()
 	anim.target = art
 	art.add_child(anim)
-	# Q-123: taśmy Animatora – praca `alembic_work_anim`, gotowy `alembic_ready` (`_reduced` przy krwi ograniczonej)
+	# Q-123: taśmy Animatora – praca `alembic_work_anim`, gotowy `alembic_ready`
 	if st == "working":
-		if not UiAssets.show_in(art, anim, UiAssets.blood_variant(&"alembic_work_anim"), KETTLE):
+		if not UiAssets.show_in(art, anim, &"alembic_work_anim", KETTLE):
 			UiAssets.fit(art, &"alembic_work", KETTLE)
 	elif st == "ready":
-		if not UiAssets.show_in(art, anim, UiAssets.blood_variant(&"alembic_ready"), KETTLE):
+		if not UiAssets.show_in(art, anim, &"alembic_ready", KETTLE):
 			UiAssets.fit(art, &"alembic_idle", KETTLE)
 	else:
 		UiAssets.fit(art, &"alembic_idle", KETTLE)

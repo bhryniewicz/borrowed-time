@@ -39,7 +39,7 @@ Według skilla `materialy-promo`: nagranie → `probe` → `moments` → `shots`
 - Jeden klip = jedna chwila i jeden haczyk. Lepiej 3 krótkie niż 1 długa.
 - **Źródło:** natywne 1920×1080 (bez skalowania w górę z 640×360). Poziom = cały kadr 1:1; pion 1080×1920 = kadrowanie 1080 px szerokości z nagrania (zbliżenie na akcję), nie skalowanie całości. Napisy i okładki w palecie z systemu designu.
 - Nagranie złej jakości (nie 1920×1080, debug na ekranie, pełna krew przy `reduced`, rozciągnięte okno) → nie ratuj go; poproś autora o nowe i powiedz dokładnie, co nagrać (scena, ile sekund, jaki moment).
-- **Krew:** domyślnie wariant ograniczony (`gore_in_promo: "reduced"`) – TikTok, Instagram i YouTube Shorts obcinają zasięg drastycznym treściom. Pełna krew tylko za zgodą autora (np. oznaczony wariant na Steam/YouTube) i wtedy wpis w „Do sprawdzenia przez autora”.
+- **Krew:** w grze zawsze pełna (D270, brak wariantu ograniczonego); TikTok, Instagram i YouTube Shorts obcinają zasięg drastycznym treściom – dobieraj kadry z tym na względzie i wpisz ryzyko w „Do sprawdzenia przez autora”.
 - Brakuje czegoś w grze do dobrych nagrań (dziennik zdarzeń, stały seed, logo) → prośba w `docs/KOLEJKA.md` do mechanika albo grafika, według wzorów ze skilla.
 - Jeśli `tools/promo/promo.py` nie obsługuje natywnego 1920×1080 (założenie 640×360) → nie obchodź tego; zgłoś Reżyserowi, narzędzie zmienia się tylko za zgodą autora.
 

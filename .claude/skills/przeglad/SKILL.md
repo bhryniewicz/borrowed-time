@@ -75,7 +75,7 @@ Przypisz każdy zmieniony plik do właściciela (`docs/agenci/ZESPOL.md`). Zmian
 ## 9. Grafika i treści
 
 - 1920×1080. **UI** (D175): 21 tokenów, skale całkowite, Nearest, bez AA, gradientów, zaokrągleń, przezroczystości (poza `bulb-glow`, przygaszonymi ikonami perków). **Ilustracje v3** (świat: Maszyny, postacie, pomieszczenia, karty, demon, tła): wpis w `data/assets.json` z `filter: "linear"` + `display_scale`, węzeł z `texture_filter = LINEAR` wg manifestu, dowolne kolory/przezroczystość/AA dozwolone; krwawe elementy mają `_reduced`.
-- Każdy krwawy element ma `_reduced`, plamy jako `BloodStain`; `Settings.blood_mode`. Animacje i shake respektują `Settings.reduce_motion` (pierwsza klatka).
+- Krew zawsze pełna (D270): bez `_reduced`, `BloodStain`, `Settings.blood_mode`. Animacje i shake respektują `Settings.reduce_motion` (pierwsza klatka).
 - Brak znaków rozpoznawczych „Piły”, prawdziwych marek i osób. Ceny i szanse decyzji widoczne liczbami (wyjątek: zawartość Kopert, E2).
 
 ## 10. Dokumenty

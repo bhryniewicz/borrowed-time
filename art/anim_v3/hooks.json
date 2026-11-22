@@ -10,13 +10,6 @@
    "source": "assets/Animations/hooks/hooks_sway_clock.png",
    "gore": "full"
   },
-  {"id": "hooks_sway_clock_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/hooks/hooks_sway_clock_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/hooks/hooks_sway_clock_reduced.png",
-   "gore": "reduced"
-  },
   {"id": "hooks_sway_deck",
    "frames": [
     {"split": "v3:assets/Animations/hooks/hooks_sway_deck.png", "n": 6}
@@ -31,13 +24,6 @@
    "source": "assets/Animations/hooks/hooks_sway_hair.png",
    "gore": "full"
   },
-  {"id": "hooks_sway_hair_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/hooks/hooks_sway_hair_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/hooks/hooks_sway_hair_reduced.png",
-   "gore": "reduced"
-  },
   {"id": "hooks_sway_hammer",
    "frames": [
     {"split": "v3:assets/Animations/hooks/hooks_sway_hammer.png", "n": 6}
@@ -51,13 +37,6 @@
    ],
    "source": "assets/Animations/hooks/hooks_sway_mask.png",
    "gore": "full"
-  },
-  {"id": "hooks_sway_mask_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/hooks/hooks_sway_mask_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/hooks/hooks_sway_mask_reduced.png",
-   "gore": "reduced"
   },
   {"id": "hooks_sway_purse",
    "frames": [
@@ -79,27 +58,16 @@
    ],
    "source": "assets/Animations/hooks/hooks_sway_tooth.png",
    "gore": "full"
-  },
-  {"id": "hooks_sway_tooth_reduced",
-   "frames": [
-    {"split": "v3:assets/Animations/hooks/hooks_sway_tooth_reduced.png", "n": 6}
-   ],
-   "source": "assets/Animations/hooks/hooks_sway_tooth_reduced.png",
-   "gore": "reduced"
   }
  ],
  "animations": [
   {"name": "sway_clock", "strip": "hooks_sway_clock", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
-  {"name": "sway_clock_reduced", "strip": "hooks_sway_clock_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_deck", "strip": "hooks_sway_deck", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_hair", "strip": "hooks_sway_hair", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
-  {"name": "sway_hair_reduced", "strip": "hooks_sway_hair_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_hammer", "strip": "hooks_sway_hammer", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_mask", "strip": "hooks_sway_mask", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
-  {"name": "sway_mask_reduced", "strip": "hooks_sway_mask_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_purse", "strip": "hooks_sway_purse", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
   {"name": "sway_rosary", "strip": "hooks_sway_rosary", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
-  {"name": "sway_tooth", "strip": "hooks_sway_tooth", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null},
-  {"name": "sway_tooth_reduced", "strip": "hooks_sway_tooth_reduced", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null}
+  {"name": "sway_tooth", "strip": "hooks_sway_tooth", "frames": [0, 1, 2, 3, 4, 5], "durations": [1, 1, 1, 1, 1, 1], "fps": 3, "loop": true, "hit_frame": null}
  ]
 }

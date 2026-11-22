@@ -70,8 +70,6 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 			Settings.reduce_motion = true
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	if _state.begins_with("live_"):

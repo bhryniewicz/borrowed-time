@@ -6,7 +6,7 @@
 # po 15 s) i `work` (stan active).
 # „Ogranicz ruch” wyłączone niezależnie od user://settings.cfg (persist = false – nic nie zapisuje).
 # Użycie: godot --path . res://tests/scenes/anim_states_probe.tscn --write-movie <out>.png --fixed-fps 10 \
-#   --quit-after 30 -- [--blood=reduced] [--motion=reduced] [--cellar] [--user-settings]
+#   --quit-after 30 -- [--motion=reduced] [--cellar] [--user-settings]
 # --user-settings: wczytuje user://settings.cfg gracza (tylko odczyt, jak boot.gd) – odtwarza ustawienia autora.
 # --cellar: prawdziwa Piwnica (main.tscn) – start życia, Kat (fixture Run.helpers.add jak w testach M6) przypisany
 #   przez GameAPI do Maszyny i sam kładzie ofiary (walk/execute); bez Kata (--no-helper) ofiary kładzie probe.
@@ -35,11 +35,8 @@ var _forge_n := 0
 func _ready() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = false
-	Settings.blood_mode = &"full"
 	for a in OS.get_cmdline_user_args():
-		if a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
-		elif a == "--motion=reduced":
+		if a == "--motion=reduced":
 			Settings.reduce_motion = true
 		elif a == "--cellar":
 			_cellar = true
@@ -68,7 +65,7 @@ func _build() -> void:
 	add_child(bg)
 	var root := Control.new()
 	add_child(root)
-	_title(root, "Z02 · anim_states_probe · blood=%s motion=%s" % [Settings.blood_mode,
+	_title(root, "Z02 · anim_states_probe · motion=%s" % [
 		"reduced" if Settings.reduce_motion else "full"], Vector2(24, 8))
 	# Rząd 1: ofiary zwykłe × idle / walk / fall
 	var x := 60.0

@@ -1,11 +1,8 @@
-[gd_resource type="SpriteFrames" load_steps=43 format=3]
+[gd_resource type="SpriteFrames" load_steps=22 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_flesh_stamp_reduced.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_hours_stamp.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_hours_stamp_reduced.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp_reduced.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_hours_stamp.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/anim/pact_seal/pact_seal_pact_of_the_flock_stamp.png" id="3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1")
@@ -97,96 +94,6 @@ atlas = ExtResource("3")
 region = Rect2(1190, 0, 238, 238)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_19"]
-atlas = ExtResource("4")
-region = Rect2(0, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
-atlas = ExtResource("4")
-region = Rect2(238, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_21"]
-atlas = ExtResource("4")
-region = Rect2(476, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_22"]
-atlas = ExtResource("4")
-region = Rect2(714, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_23"]
-atlas = ExtResource("4")
-region = Rect2(952, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_24"]
-atlas = ExtResource("4")
-region = Rect2(1190, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_25"]
-atlas = ExtResource("5")
-region = Rect2(0, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_26"]
-atlas = ExtResource("5")
-region = Rect2(238, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_27"]
-atlas = ExtResource("5")
-region = Rect2(476, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_28"]
-atlas = ExtResource("5")
-region = Rect2(714, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_29"]
-atlas = ExtResource("5")
-region = Rect2(952, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_30"]
-atlas = ExtResource("5")
-region = Rect2(1190, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_31"]
-atlas = ExtResource("6")
-region = Rect2(0, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_32"]
-atlas = ExtResource("6")
-region = Rect2(238, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_33"]
-atlas = ExtResource("6")
-region = Rect2(476, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_34"]
-atlas = ExtResource("6")
-region = Rect2(714, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_35"]
-atlas = ExtResource("6")
-region = Rect2(952, 0, 238, 238)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_36"]
-atlas = ExtResource("6")
-region = Rect2(1190, 0, 238, 238)
-filter_clip = true
-
 [resource]
 animations = [{
 "frames": [{
@@ -232,7 +139,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_12")
 }],
 "loop": false,
-"name": &"pact_of_flesh_stamp_reduced",
+"name": &"pact_of_hours_stamp",
 "speed": 12.0
 }, {
 "frames": [{
@@ -255,83 +162,11 @@ animations = [{
 "texture": SubResource("AtlasTexture_18")
 }],
 "loop": false,
-"name": &"pact_of_hours_stamp",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_19")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_20")
-}, {
-"duration": 3.0,
-"texture": SubResource("AtlasTexture_21")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_22")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_23")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_24")
-}],
-"loop": false,
-"name": &"pact_of_hours_stamp_reduced",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_25")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_26")
-}, {
-"duration": 3.0,
-"texture": SubResource("AtlasTexture_27")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_28")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_30")
-}],
-"loop": false,
 "name": &"pact_of_the_flock_stamp",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_31")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_32")
-}, {
-"duration": 3.0,
-"texture": SubResource("AtlasTexture_33")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_34")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_35")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_36")
-}],
-"loop": false,
-"name": &"pact_of_the_flock_stamp_reduced",
 "speed": 12.0
 }]
 metadata/hit_frame = {
 "pact_of_flesh_stamp": 2,
-"pact_of_flesh_stamp_reduced": 2,
 "pact_of_hours_stamp": 2,
-"pact_of_hours_stamp_reduced": 2,
-"pact_of_the_flock_stamp": 2,
-"pact_of_the_flock_stamp_reduced": 2
+"pact_of_the_flock_stamp": 2
 }

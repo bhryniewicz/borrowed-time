@@ -1,6 +1,6 @@
 # ParchmentBurn – Stół kreślarski płonie przy śmierci (M7, Q-132 c; `09_schematy` §2.8 – miejsce ROBOCZE wg
 # rekomendacji Reżysera D83: przed ScreenLifeSummary). Pełny ekran nad podsumowaniem: tło `ink`, pergamin
-# `schem_parchment[_reduced]` ×3 (wysokość jak na Stole, na środku – bez panelu bocznego), nad nim taśma Animatora
+# `schem_parchment` ×3 (wysokość jak na Stole, na środku – bez panelu bocznego), nad nim taśma Animatora
 # `schematics_parchment_burn` (445×323 ×3, lewy górny róg = pergamin, ostatnia klatka = popiół), napis
 # `THE SCHEMATICS BURN`. Po taśmie popiół stoi HOLD_S i warstwa znika; klik pomija. „Ogranicz ruch” – od razu
 # ostatnia klatka (popiół). Schematy przepadają z życiem – stan już rozliczony, tu tylko obraz.
@@ -41,7 +41,7 @@ func _ready() -> void:
 	table.offset_right = 960
 	table.offset_bottom = 540
 	add_child(table)
-	var parch := SchemBits.art(UiAssets.blood_variant(&"schem_parchment"), SCALE)
+	var parch := SchemBits.art(&"schem_parchment", SCALE)
 	parch.position = AT
 	table.add_child(parch)
 	var fx := TextureRect.new()

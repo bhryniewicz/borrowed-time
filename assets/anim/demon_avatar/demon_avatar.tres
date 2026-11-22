@@ -1,13 +1,11 @@
-[gd_resource type="SpriteFrames" load_steps=25 format=3]
+[gd_resource type="SpriteFrames" load_steps=19 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_angry_talk.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_angry_talk_p2.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_angry_talk_p2_reduced.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk_p2.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk_p2_reduced.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_angry_talk_p3.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk_p3.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk_p2.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_angry_talk_p3.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/anim/demon_avatar/demon_avatar_talk_p3.png" id="6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1")
@@ -69,26 +67,6 @@ atlas = ExtResource("6")
 region = Rect2(199, 0, 199, 199)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
-atlas = ExtResource("7")
-region = Rect2(0, 0, 199, 199)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
-atlas = ExtResource("7")
-region = Rect2(199, 0, 199, 199)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
-atlas = ExtResource("8")
-region = Rect2(0, 0, 199, 199)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_16"]
-atlas = ExtResource("8")
-region = Rect2(199, 0, 199, 199)
-filter_clip = true
-
 [resource]
 animations = [{
 "frames": [{
@@ -132,7 +110,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_8")
 }],
 "loop": true,
-"name": &"angry_talk_p2_reduced",
+"name": &"talk_p2",
 "speed": 4.0
 }, {
 "frames": [{
@@ -143,7 +121,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_10")
 }],
 "loop": true,
-"name": &"talk_p2",
+"name": &"angry_talk_p3",
 "speed": 4.0
 }, {
 "frames": [{
@@ -152,28 +130,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_12")
-}],
-"loop": true,
-"name": &"talk_p2_reduced",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_14")
-}],
-"loop": true,
-"name": &"angry_talk_p3",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_16")
 }],
 "loop": true,
 "name": &"talk_p3",

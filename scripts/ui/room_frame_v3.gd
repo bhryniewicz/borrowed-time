@@ -292,7 +292,7 @@ static func illustration(art: StringName, who_key: String, text_key: String) -> 
 	holder.clip_contents = true
 	holder.position = Vector2(3, 3)
 	holder.size = Vector2(596, 856)
-	var pic := UiAssets.boxed(UiAssets.blood_variant(art), holder.size)
+	var pic := UiAssets.boxed(art, holder.size)
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	holder.add_child(pic)
 	var cap := ColorRect.new()

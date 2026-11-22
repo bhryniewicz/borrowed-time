@@ -67,7 +67,7 @@ Paleta w grze: `scripts/autoload/pal.gd` generowany z `grafika/tokens.json` prze
 1. Każdy sprite ma **obrys 1 px `void`**; ofiara w Maszynie ma własny obrys.
 2. **Światło z góry** (żarówki); na Maszynach i obiektach Zaplecza z lewej-góry (lewa krawędź jaśniejsza).
 3. **(UI) Dither zamiast przezroczystości** (cień pod Maszyną, przyciemnienie teł co drugi piksel `void`, snop światła). Wyjątki: `bulb-glow` i przygaszone ikony niewyrytych perków (60/28/50%).
-4. **Krew osobno**: plamy to `BloodStain` (3 warianty), nigdy w sprite; `gore="off"` je ukrywa, każda krwawa animacja ma wariant `_reduced`; Kaplica: ikony z opatrunkiem.
+4. **Krew zawsze pełna (D270)**: brak trybu krwi ograniczonej i wariantów `_reduced`; zabójstwo pod Maszyną nie zostawia plam ani rozbryzgu (bez `BloodStain` i `gore_splash`), łup pokazuje `icon_kill` + `+N` Krwi w dymku.
 5. **Ruch tylko podmianą klatek** – bez interpolacji, obrotu bitmapy, rozmyć. „Ogranicz ruch” zatrzymuje na pierwszej klatce. Zębatki kręcą się klatkami (ćwierć zęba/klatka).
 6. Maszyny (seria B): wspólna płyta 48×48, widok 3/4 z góry, zaczepienie = środek dolnej krawędzi; materiały 4–6 odcieni z palety (żelazo `void→void-2→panel→ash-light`, drewno `scab→flesh-dark→flesh`, piasek/kość `flesh→bone-shade→bone`); ruszają się tylko przy pracy (6–12 klatek, 4–8 kl./s); 2 stany: spoczynek i praca.
 7. Pomocnicy: spoczynek 6 klatek 6 kl./s (oddech 1 px), akcja 10 klatek 12 kl./s, `hit_frame` 5 (D41; numeracja klatek od 0 – D40); stopy w tym samym miejscu.

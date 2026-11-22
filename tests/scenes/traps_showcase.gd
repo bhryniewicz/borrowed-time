@@ -1,7 +1,7 @@
 # Pokaz Maszyn v6 dla autora (19.11.2026): wszystkie 12 Maszyn na posadzce, przy każdej pomocnik (Kat przy Wyroku,
 # Spowiednik przy Pokucie, na zmianę przy Próbie), Zsyp dosypuje ofiary bez przerwy – Maszyny cały czas pracują
 # (taśma `work` z ofiarą), pomocnicy chodzą po ofiary. Piasek, Krew i Dusze dosypywane, żeby życie się nie skończyło.
-# Użycie: godot --path . res://tests/scenes/traps_showcase.tscn [-- --reduced]
+# Użycie: godot --path . res://tests/scenes/traps_showcase.tscn
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -18,7 +18,6 @@ func _ready() -> void:
 	Meta.tutorial_flags = {}
 	Settings.persist = false
 	Settings.tutorial_skip = true
-	Settings.blood_mode = &"reduced" if "--reduced" in OS.get_cmdline_user_args() else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 

@@ -2,7 +2,7 @@
 # przez MachineSystem – tylko sonda wizualna, bez zapisu) albo Warsztat (`--state=build`). Wygląd zależy wyłącznie
 # od manifestu: po `machines_v6.py revert` ta sama sonda pokazuje v3.
 # Użycie: godot --path . res://tests/scenes/machines_v5_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- [--state=cellar|work|build|reduced] [--defs=a,b,c] [--helpers] [--filter=linear|nearest]
+#   --quit-after 8 -- [--state=cellar|work|build|kill] [--defs=a,b,c] [--helpers] [--filter=linear|nearest]
 #   [--motion=reduced] [--place=N] [--wait=S]
 # --helpers: Kat/Spowiednik przy pierwszych Maszynach; --filter: nadpisuje `floor_filter` wpisów v6 w pamięci
 # (porównanie Nearest/Linear ×floor_scale bez zmiany manifestu).
@@ -42,7 +42,6 @@ func _ready() -> void:
 	Meta.tutorial_flags = {}
 	Settings.persist = false
 	Settings.tutorial_skip = true
-	Settings.blood_mode = &"reduced" if _state == "reduced" else &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -75,6 +74,13 @@ func _setup() -> void:
 			if v >= 0 and m["state"] == "idle":
 				GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": int(m["id"])}})
 		GameAPI.advance(DB.balance.s_to_ticks(2.0))
+	if _state == "kill":  # D270: Maszyny Wyroku kończą cykl – dymek łupu z `icon_kill`, bez plamy
+		await get_tree().process_frame
+		for m: Dictionary in Run.snapshot()["machines"]:
+			var v := _first_victim()
+			if v >= 0 and m["state"] == "idle":
+				GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": int(m["id"])}})
+		GameAPI.advance(DB.balance.s_to_ticks(_wait if _wait > 0.0 else 5.6))  # tuż przed końcem cyklu (6 s)
 	Meta.tutorial_flags = {}
 
 

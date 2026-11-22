@@ -16,7 +16,7 @@
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
 #
 # Piwnica v4 (Z22, D222; makieta ScreenCellar-v4 `.side`): panel 356 px (ekran x 1564…1920) to ta sama ceglana
-# ściana co pole (`cellar_side_wall_v4` – wycinek tła v4 przyciemniony; `_reduced` przy krwi ograniczonej), od pola
+# ściana co pole (`cellar_side_wall_v4` – wycinek tła v4 przyciemniony), od pola
 # oddziela go tylko słup 32 px z łańcuchem (J4Beam w cellar.tscn) – bez ramki w ramce i separatorów; z prawej `ink` 4.
 # Od góry: nisza + tabliczka czasu (x 51, y 22), Krew i Dusze duże + rząd małych walut z podpowiedzią-nazwą
 # (ResourceRowJ4, x 18, y 308), siatka 6 kart kategorii bez zmian (x 18, y 416, krok 168 × 208).
@@ -445,8 +445,8 @@ func _notification(what: int) -> void:
 		refresh_status()
 
 
-## Tło-ściana wg trybu krwi (F4).
+## Tło-ściana (D270: krew zawsze pełna).
 func _apply_blood() -> void:
-	var id := &"cellar_side_wall_v4" if Settings.blood_mode == &"full" else &"cellar_side_wall_v4_reduced"
+	var id := &"cellar_side_wall_v4"
 	_wall.texture = UiAssets.texture(id)
 	UiAssets.apply_filter(_wall, id)

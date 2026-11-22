@@ -37,17 +37,14 @@ func after_each() -> void:
 
 func test_keys_complete() -> void:
 	for k: String in ["tutorial_skip", "content_warning_seen", "intro_seen", "window_size", "vsync", "volume_voice",
-			"circle", "screen_shake", "blood_mode", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
+			"circle", "screen_shake", "reduce_motion", "locale", "scale_mode", "fullscreen"]:
 		assert_has(Settings.KEYS, StringName(k), k)
 	assert_eq(Settings.to_dict().size(), Settings.KEYS.size())
 
 
-func test_blood_mode_live() -> void:
-	assert_true(Settings.set_value(&"blood_mode", "reduced"))
-	assert_eq(Settings.blood_mode, &"reduced")
-	assert_eq(rec.of("settings_changed")[0], {"key": "blood_mode", "value": "reduced"})
-	Settings.set_value(&"blood_mode", "nonsense")
-	assert_eq(Settings.blood_mode, &"full", "nieznana wartosc = full")
+func test_no_blood_mode() -> void:
+	# D270: krew zawsze pelna – brak klucza blood_mode
+	assert_false(Settings.KEYS.has(&"blood_mode"))
 
 
 func test_reduce_motion_live() -> void:

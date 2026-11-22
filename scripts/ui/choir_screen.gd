@@ -111,9 +111,9 @@ func refresh() -> void:
 	var ids: Array = (ch.get("members", []) as Array).map(func(m: Variant) -> String:
 		var d: Dictionary = m if m is Dictionary else {}
 		return "%s:%s" % [d.get("id", -1), d.get("income", 0)])
-	var key := "%s|%d|%d|%d|%s|%s|%s|%s|%s" % [ids, int(ch.get("seats", 0)), int(ch.get("seats_max", 0)),
+	var key := "%s|%d|%d|%d|%s|%s|%s|%s" % [ids, int(ch.get("seats", 0)), int(ch.get("seats_max", 0)),
 		int(ch.get("special_seats", 0)), JSON.stringify(ch.get("special_member", {})), JSON.stringify(buy), _sel,
-		Settings.blood_mode, TranslationServer.get_locale()]
+		TranslationServer.get_locale()]
 	if key != _key:
 		_key = key
 		_build_loft(ch, buy)

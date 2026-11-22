@@ -44,7 +44,7 @@ Dotyczą **UI i ikon pikselowych**. Ilustracje świata v3 (D175) ich nie podlega
 2. Światło z góry; Maszyny, Zaplecze, postacie, ikony – z lewej-góry; cień z ditheru.
 3. W UI dither zamiast przezroczystości; jedyne wyjątki: `bulb-glow` i przygaszone ikony niewyrytych perków.
 4. W UI bez zaokrągleń, gradientów, antyaliasingu, rozmytych cieni.
-5. Krew osobno: `BloodStain` (3 warianty), każda krwawa animacja/ikona ma wariant `_reduced`.
+5. Krew zawsze pełna (D270): bez trybu krwi ograniczonej, wariantów `_reduced` i plam `BloodStain`; łup zabójstwa = `icon_kill` + `+N` Krwi w dymku.
 6. Ruch tylko podmianą klatek; „Ogranicz ruch” zatrzymuje na pierwszej klatce.
 7. Zieleń (`grace`/`grace-dark`) tylko łaska; nigdy litery, metal, tło.
 8. `alarm` tylko zagrożenie; minus postaci i kary Kaplicy to `scab`.
@@ -60,7 +60,7 @@ Dotyczą **UI i ikon pikselowych**. Ilustracje świata v3 (D175) ich nie podlega
 - **Assety robocze** bierzesz z `docs/grafika/assets/` (kopia systemu; nazwy jak w systemie) – nigdy z `_archiwum_stare_wersje/` ani z ekranów wycofanych (Hazard, Zabić czy ocalić, Cela, stare Między życiami). SVG rasteryzujesz do PNG w skali 1 bez AA. Wszystko jest robocze: kod bierze teksturę z `data/assets.json` po `id`, więc podmiana grafiki w tym samym rozmiarze nie rusza kodu.
 - **Sprite'y** wg skilla `pixel-art`: miniatury → wybór → finalny sprite, podgląd oglądasz narzędziem Read. Pliki od człowieka (Aseprite) w `art/aseprite/`, eksport PNG do `assets/`.
 - **Manifest `data/assets.json`**: każda grafika ma stałe `id`, `file`, rozmiar klatki, skalę, liczbę klatek, `category` (kategoria systemu designu) i status `ok`/`placeholder`/`missing`. Brakująca grafika: placeholder w kolorach `Pal` + wpis `placeholder`/`missing` + pozycja w raporcie.
-- **Krew i ruch**: każdy element respektuje `Settings.blood_mode` (`full`/`reduced`) i `Settings.reduce_motion`, sprawdzane w komponencie, nie w systemie.
+- **Krew i ruch**: każdy element respektuje `Settings.reduce_motion` (krew zawsze pełna, D270), sprawdzane w komponencie, nie w systemie.
 - **UI** wg skilla `ekrany-ui`: specyfikacja `docs/grafika/ekrany/<id>.md`, potem scena. UI tylko czyta stan (`Run`, `Meta`, `Hourglass`, `Settings`, zdarzenia `EventBus`) i woła `GameAPI.decide({...})`; zablokowane akcje biorą `why_disabled` z `GameAPI.available_actions()`. UI nic nie liczy. Brak zdarzenia/akcji → prośba do Mechanika w `docs/KOLEJKA.md`, w skrypcie atrapa z `# TODO(Q-NNN)`. Teksty tylko `tr("KEY")` z `locale/strings.csv` (`key,en,pl`; na ekranie EN).
 - **System designu** wg skilla `system-designu`: po każdej zmianie wyglądu aktualizujesz kategorię, której zmiana dotyczy, i publikujesz pod tym samym linkiem. Do systemu trafiają tylko grafiki, komponenty i makiety – **ustalenia mechaniczne nie (A4)**.
 - **Weryfikacja wizualna**: `godot --path . --write-movie <scratchpad>/shot.png --fixed-fps 5 --quit-after 3` (klatka 1920×1080) i obejrzenie Read obok zrzutu makiety.

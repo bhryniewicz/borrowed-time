@@ -1,7 +1,7 @@
 # CategoryCard (Piwnica J4, prawy panel – pakiet J4-P, 09.11.2026): karta kategorii 156×196 px ekranu + cień 4.
 # Wzorzec: ~/Downloads/borrowed-time-v3-game/assets/UI/category-card-*.png (2×) i zrzut Screens/cellar-j4/cellar.webp.
 # Chrome płaski (UI, Pal): obrys ink 4, ramka flesh-dark 3, ink 2, wnętrze void; ilustracja v3 (id z assets.json,
-# filtr liniowy, wariant `_reduced` wg Settings.blood_mode), kreska ink 3, pas nazwy 32 (void-2, Silkscreen 16 bone),
+# filtr liniowy), kreska ink 3, pas nazwy 32 (void-2, Silkscreen 16 bone),
 # opcjonalnie ink 2 + pas stanu 24 (void, Silkscreen 16; aktywny – bone z małym znacznikiem alarm,
 # wyciszony – flesh-dark).
 # Czerwony znacznik 22×22 w prawym górnym rogu (wystaje 4 px nad kartę) = coś czeka na decyzję – kolor nie jest jedynym
@@ -181,7 +181,7 @@ func _center_status() -> void:
 func _apply_art() -> void:
 	if _art_id == &"":
 		return
-	var aid := UiAssets.blood_variant(_art_id)
+	var aid := _art_id
 	_art.texture = UiAssets.texture(aid, Vector2i(138, 117))
 	UiAssets.apply_filter(_art, aid)
 

@@ -1,7 +1,8 @@
 # Zrzuty kontrolne Piwnicy M2 (Grafik): prawdziwa gra (main.tscn) w wybranym stanie, ustawionym wyłącznie przez
 # GameAPI (start_life, decide, advance – build debug) i stan UI Piwnicy (zaznaczenie ofiary). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/cellar_m2_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 8 -- --state=start|select|work|build|full|stains|stains_reduced [--origin=x,y]
+#   --quit-after 8 -- --state=start|select|work|build|full|stains [--origin=x,y]
+# `stains` – zabójstwa w Klatce Piasku: dymek łupu z ikoną `icon_kill`, bez plam (D270).
 # `--origin` – nadpisanie floor.origin_px (propozycja układu siatki wg makiety, Q-048).
 extends Node
 
@@ -21,7 +22,6 @@ func _ready() -> void:
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
-	Settings.blood_mode = &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 
@@ -41,7 +41,7 @@ func _setup() -> void:
 			_build(&"glass_walk")
 			GameAPI.advance(DB.balance.s_to_ticks(31.0))
 			_cellar().call(&"_select", _first_victim())
-		"stains", "stains_reduced":
+		"stains":
 			_build(&"sand_cage")
 			await get_tree().process_frame  # Piwnica tworzy widok Maszyny w _process
 			await get_tree().process_frame
@@ -52,8 +52,6 @@ func _setup() -> void:
 					GameAPI.decide({"id": "place_victim", "params": {"victim": v, "machine": cage}})
 				GameAPI.advance(DB.balance.s_to_ticks(8.0))
 				await get_tree().process_frame
-			if _state == "stains_reduced":
-				Settings.set_value(&"blood_mode", &"reduced")
 	Meta.tutorial_flags = {}
 
 

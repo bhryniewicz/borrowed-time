@@ -8,7 +8,7 @@ Inkrementalna gra 2D z ilustracją tuszem v3 i pikselowym UI (Godot 4, Full HD, 
 
 ## 2. Premisa i klimat
 
-Demon zabrał ci wszystkie lata, które miałeś przeżyć, i zostawił cię w swojej piwnicy z klepsydrą na kilka minut. Teraz to ty testujesz innych: demon przysyła potępionych, a ty budujesz dla nich próby. Ofiary to ludzie w maskach i workach – krwawią i krzyczą, ale maski odbierają im twarze. Gore pokazane wprost, tuszem; tryb „krew ograniczona” zmienia każdy krwawy element na wariant bez krwi. Nie kopiujemy znaków „Piły”; bierzemy tylko ideę próby z ceną. Demon oszukuje w słowach, nigdy w liczbach: każda szansa i cena jest widoczna przed decyzją.
+Demon zabrał ci wszystkie lata, które miałeś przeżyć, i zostawił cię w swojej piwnicy z klepsydrą na kilka minut. Teraz to ty testujesz innych: demon przysyła potępionych, a ty budujesz dla nich próby. Ofiary to ludzie w maskach i workach – krwawią i krzyczą, ale maski odbierają im twarze. Gore pokazane wprost, tuszem; krew jest zawsze pełna (D270: bez trybu krwi ograniczonej). Nie kopiujemy znaków „Piły”; bierzemy tylko ideę próby z ceną. Demon oszukuje w słowach, nigdy w liczbach: każda szansa i cena jest widoczna przed decyzją.
 
 ## 3. Pętla jednego życia
 

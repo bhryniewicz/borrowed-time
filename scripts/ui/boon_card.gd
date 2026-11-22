@@ -55,8 +55,8 @@ func _ready() -> void:
 		eq.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ic.add_child(eq)
 	else:
-		# `_reduced` przy krwi ograniczonej (Q-212); v3 192×192 dopasowana do pola 66×66 (stary 24×24 – ×2)
-		var art := CharBits.art(UiAssets.blood_variant(icon_id), BIG_BOX if big else ART_BOX, big)
+		# v3 192×192 dopasowana do pola 66×66 (stary 24×24 – ×2)
+		var art := CharBits.art(icon_id, BIG_BOX if big else ART_BOX, big)
 		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ic.add_child(art)

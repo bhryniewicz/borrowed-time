@@ -69,7 +69,7 @@ Pracę prowadzi główna sesja skillem `orkiestracja`, kamień po kamieniu z `do
 
 ## Treści
 
-- Gore wprost, ale pikselowo; suwak „Krew: pełna / ograniczona” musi działać w każdym nowym elemencie (`_reduced`, `BloodStain` osobno). „Ogranicz ruch” zatrzymuje animacje na pierwszej klatce.
+- Gore wprost; krew zawsze pełna – bez trybu ograniczonego i bez wariantów `_reduced` (D270). Zabójstwo pod Maszyną = ikona `icon_kill` w dymku łupu, bez plam i rozbryzgu. „Ogranicz ruch” zatrzymuje animacje na pierwszej klatce.
 - Nie kopiuj znaków „Piły” (lalka, maska świni, „I want to play a game”). Bez prawdziwych marek i osób.
 - Hazard bez prawdziwych pieniędzy i mikropłatności. Ceny i szanse decyzji zawsze widoczne liczbami („demon oszukuje w słowach, nigdy w liczbach”); wyjątek: zawartość Kopert (E2).
 

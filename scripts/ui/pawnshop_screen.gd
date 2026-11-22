@@ -5,7 +5,7 @@
 # (`now` → `preview`) i `SELL` → `decide(sacrifice {part})`. Głowa (ostatnia karta) w ramce `blood`; gdy `fatal` –
 # ramka i nagłówek `alarm` (zagrożenie: sprzedaż = śmierć), przycisk `ButtonWarn` `SELL · DIE`. Zablokowana
 # (`locked_why`) – przygaszona z powodem; wyprzedana – pieczęć `SOLD`. Rozbryzg `sacrifice_splash` przy sprzedanej
-# części tylko przy pełnej krwi (F4); krew ograniczona → ikony `_reduced`. Pod spodem zasada i znaczki kar HUD
+# części. Pod spodem zasada i znaczki kar HUD
 # zgrupowane po rodzaju (`×n`). Kary to `scab` (minus postaci, zasada 8). Nic nie liczy – liczby ze snapshotu.
 class_name PawnshopScreen
 extends Control
@@ -124,7 +124,7 @@ func _card(r: Rect2, sp: Dictionary, act: Dictionary, first_mult: float) -> void
 	top.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var box := J4Box.make([[Pal.INK, 3], [Pal.SCAB if head else Pal.PANEL, 2]], Pal.VOID, 0, Vector4.ZERO)
 	box.custom_minimum_size = ICON_BOX
-	if int(sp.get("given", 0)) > 0 and Settings.blood_mode == &"full":  # rozbryzg pod ikoną (F4: tylko pełna krew)
+	if int(sp.get("given", 0)) > 0:  # rozbryzg pod ikoną
 		var holder := Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var spl := UiAssets.sprite(&"sacrifice_splash")
@@ -134,7 +134,7 @@ func _card(r: Rect2, sp: Dictionary, act: Dictionary, first_mult: float) -> void
 	var icon := StringName(str(sp.get("icon_id", "")))
 	if icon == &"":
 		icon = StringName("sacrifice_%s_32" % part)
-	var pic := UiAssets.boxed(UiAssets.blood_variant(icon), ICON_BOX - Vector2(12, 12))
+	var pic := UiAssets.boxed(icon, ICON_BOX - Vector2(12, 12))
 	if dim:
 		pic.modulate = Color(1, 1, 1, 0.5)  # przygaszenie zablokowanej (wyjątek alfy jak niewyryte perki)
 	var cc := CenterContainer.new()

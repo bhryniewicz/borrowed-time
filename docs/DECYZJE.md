@@ -726,6 +726,12 @@ Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – auto
 
 ---
 
+### 2.42 Decyzje autora z 22.11.2026 (krew zawsze pełna, tło Piwnicy v5)
+
+| D-nr | Temat | Decyzja autora | Skutki |
+| --- | --- | --- | --- |
+| D270 | **Krew zawsze pełna; zabójstwo bez plam; tło Piwnicy z lochem** (zastępuje F4 w części „suwak krwi”, D51, D164/D184/D188/D190/D203/D230/D260/D263/D266/D267 w części `_reduced`, P-075) | „Tryb krwi ograniczonej usunięty z gry: krew zawsze pełna, brak ustawienia KREW w Ustawieniach i brak wyboru na ekranie ostrzeżenia (zostaje samo ostrzeżenie PEGI 18 + CONTINUE). Warianty grafik `_reduced` usunięte z manifestu i plików; nowe grafiki ich nie potrzebują. Zabójstwo pod Maszyną nie zostawia krwi (bez plam BloodStain i rozbryzgu gore_splash) – w dymku łupu nad Maszyną pojawia się ikona `icon_kill` + `+N` Krwi. „Ogranicz ruch” zostaje bez zmian. Tło Piwnicy od 22.11: loch z łukami (paczka autora tlo-piwnicy-v5, master art/v3/src/cellar6-bg-master.png).” | Kod/dane: `Settings.blood_mode` / `gore_full` usunięte, `data/assets.json` bez wpisów `*_reduced`, brak `BloodStain` i `gore_splash`. UI: Ustawienia bez KREW, ekran ostrzeżenia = PEGI 18 + CONTINUE. Nowe grafiki i animacje bez wariantów `_reduced` (`reduce_motion` zostaje). Wskaźnik łupu: `icon_kill` + `+N` Krwi w dymku nad Maszyną. Tło: `cellar6-bg-master.png`. Starsze wzmianki o `_reduced` / suwaku w dokumentach historycznych (kamienie, recenzje, briefy, archiwa) są nieaktualne |
+
 ---
 
 ## 3. Co zastąpiło co (rozstrzygnięcia sprzeczności)
@@ -864,6 +870,8 @@ Odłożone (bez decyzji): **przebudowa drzewka Maszyny jako całości** – auto
 
 | Cena węzłów drzewka Maszyny w sekundach piasku (U1, D3 pkt 5, D145; P-067/D153) | M10, propozycja P-097 | D255 (15.11.2026) | **Krew (DRIVE, FLOOR) / Dusze (SPRING, HOOK); piasek tylko dopłata 15 s (NOTABLE) i 45 s (KEYSTONE)**; ceny ROBOCZE wg `perki/propozycja_2026-11-15_drzewko_waluty_i_czas.md` §1.3 |
 | Cap zabójstw 30 s/min po węźle `hook_rc_3` (D145: C3 modyfikowalny do 30) | D145, `perki/propozycja_2026-11-14_perki_specjalne.md` | D257 (15.11.2026, P-095 A) | **Cap 15 s/min zostaje** (`hook_rc_3` extra 0); węzeł dostaje inną premię; czas kupuje się walutami (D256) |
+| Tryb krwi, warianty `_reduced`, plamy pod Maszyną | F4 (suwak „Krew: pełna / ograniczona”, `_reduced`, `BloodStain`), D51 (`Settings.blood_mode`), D164, D184, D188, D190, D203, D230, D260, D263, D266, D267 (`_reduced`), P-075, plamy/`gore_splash` przy zabójstwie | D270 (22.11.2026) | **Krew zawsze pełna**: brak ustawienia KREW i wyboru na ekranie ostrzeżenia, brak `_reduced`; zabójstwo bez plam i rozbryzgu, w dymku łupu `icon_kill` + `+N` Krwi; „Ogranicz ruch” bez zmian |
+| Tło Piwnicy (źródło) | D260: `cellar4-bg` (nearest) | D270 (22.11.2026) | Loch z łukami, master `art/v3/src/cellar6-bg-master.png` (paczka tlo-piwnicy-v5) |
 ---
 | Niepokój demona: 4 etapy 25 / 50 / 75 / 90% → 1 / 1 / 2 / 2 Kajdany (L4, D130; `unrest_stage` 0–4) | Lata M9 | D244 (14.11.2026) | **6 etapów 20 / 40 / 55 / 70 / 80 / 90%, po 1 Kajdanach; `unrest_stage` 0–6** (D244); fazy demona 0–2 → 1, 3–4 → 2, 5–6 → 3 (D245) |
 | Pomocnicy: `helper_slots_start` = 2 (max 4), perk `third_hand` +1 miejsce, węzeł STOŁEK | M6 (P5), propozycja 14.11 | D242 (14.11.2026) | **Bez limitu miejsc** (hamulec: cena najmu + utrzymanie; ≤ liczba Maszyn); STOŁEK i `spare_stool` wypadają (D240) |

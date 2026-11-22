@@ -2,7 +2,7 @@
 # (CreditsRoll), arkusz stanów tabliczki (PlaqueButton) – NA PRAWDZIWYM STANIE: gra (main.tscn) + akcje GameAPI.
 # Zapis życia (menu_save) – tylko z osobnym HOME (user:// w scratchpadzie).
 # Użycie: HOME=<scratch>/home godot --path . res://tests/scenes/z16_menu_probe.tscn --write-movie <out>.png \
-#   --fixed-fps 5 --quit-after 16 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
+#   --fixed-fps 5 --quit-after 16 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # Stany: menu, menu_save, settings_audio|video|controls|credits, roll (napisy końcowe), plaque (arkusz stanów).
 extends Node
 
@@ -20,8 +20,6 @@ func _ready() -> void:
 			TranslationServer.set_locale(Settings.locale)
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 	Settings.persist = false
 	Settings.content_warning_seen = true
 	Settings.intro_seen = true

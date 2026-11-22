@@ -1,5 +1,7 @@
 # 05 · Animacje
 
+> **D270 (22.11.2026): krew zawsze pełna.** Tryb krwi ograniczonej, warianty `_reduced` i plamy `BloodStain` / rozbryzg `gore_splash` zostały usunięte; wszystkie wzmianki o nich w tym pliku są historyczne (nowe grafiki i animacje wariantu bez krwi nie potrzebują; „Ogranicz ruch” bez zmian).
+
 > Wszystkie animacje gry: istniejące (z plikami w [`assets/Animations/`](assets/Animations/), `assets/Cards/hd/`, `assets/Backroom/`, `assets/Characters/`), opisane w makietach (do odtworzenia w Godocie) i brakujące. Zasady wspólne w §1, format taśm i `.tres` w §12, lista DO ZROBIENIA w §13.
 
 > **v3 (D175/D176, 09.11.2026):** animacje świata to **ilustracje v3** (tusz, filtr liniowy, przezroczystość, AA; bez limitu tokenów palety), budowane przez `tools/art/anim_v3.py` z opisów `art/anim_v3/*.json` (§12). Nazwy animacji, fps, `durations`, `hit_frame`, pary `_reduced` i zasady „Ogranicz ruch” z tego pliku obowiązują dalej. **Kadry, rozmiary pikselowe i skale ×2/×3 w §2–§11 i §13 to stan pixel artu sprzed 09.11** – aktualne rozmiary klatek: `art/v3/manifest_A*.json` (np. Maszyny 192×192 → 96×96 na ekranie, pomocnicy i ofiary 170×256, karty 240×344, efekty odsłonięcia 288×392). Podglądy v3: `~/Downloads/v3-zrzuty/05_animacje/`. Lista DO ZROBIENIA (§13) do przeglądu przez Animatora pod kątem v3. Liczby klatek i fps zweryfikowane z GIF-ów (czas klatki GIF: 160 ms ≈ 6 kl./s, 200 ms = 5, 120 ms ≈ 8, 250 ms = 4, 140 ms ≈ 7, 330 ms = 3).
@@ -10,7 +12,7 @@
 2. **Jeden kadr na postać** dla wszystkich jej animacji; stopy (albo dół płyty) zawsze w tym samym miejscu – postać nie skacze przy przejściu `idle → akcja → idle`.
 3. **Spoczynek** pętlowy 6 klatek · 6 kl./s · ruch 1 px (oddech). Maszyny w spoczynku **nie ruszają się wcale** (1 klatka).
 4. **Akcja** 12 kl./s, bez pętli: przygotowanie dłużej, uderzenie 1 klatka ze smugą `bone-shade`, przytrzymanie, powrót. `hit_frame` = klatka zdarzenia (śmierć / ocalenie) → hit-stop ok. 0,08 s i wstrząs ≤ 1 px ekranu.
-5. **Krew** tylko w wariancie pełnym; `_reduced` ma te same klatki, czasy i `hit_frame`.
+5. **Krew zawsze pełna (D270)**; bez wariantów `_reduced`.
 6. **Zieleń** tylko łaska i substancje (promień Spowiednika, kwas, gaz, prąd).
 7. **„Ogranicz ruch”** (`Settings.reduce_motion`): pętle stoją na klatce 0, akcje skaczą do ostatniej klatki i od razu emitują `hit`, tła stoją, typewriter wyłączony, holo stoi, puls wyłączony.
 8. Podglądy GIF (system designu, `anim_v3.py preview`) – tylko do oglądania, nie trafiają do gry.
@@ -230,7 +232,7 @@ Taśmy Animatora (Q-055, system v129, `assets/anim/{hourglass_rain,scar_tree}/`)
 | `machine_*_outline` | `idle_pulse` – obrys `bone` / brak | 2 / 1 | – | – |
 | ~~`victim_*` taśmy~~ | **usunięte 14.11 (ofiary v4)** – ofiary są statycznymi sprite'ami ruszanymi tweenami (niżej) | – | – | – |
 | `victim_<rzadki>_glow_1/2` | poświata pod sprite'em, puls 1 → 2 → 1 (`ui.victim_glow_fps` 2) – rysuje `Damned`, bez SpriteFrames | 2 / 2 | – | – |
-| `gore_splash` | `splash` 3 kl. 12 fps, jednorazowo przy `hit_frame` | 3 / 12 | – | tylko `full`; w trybie ograniczonym brak |
+| `gore_splash` | `splash` 3 kl. 12 fps, jednorazowo przy `hit_frame` | 3 / 12 | – | usunięty z gry (D270) |
 | ~~`cellar_chute_legs`~~ | **usunięte 14.11** (nogi starych ofiar w Zsypie) | – | – | – |
 
 **Ofiary v4 (14.11, do czasu nowych animacji):** `damned.gd` – spadek z otworu Zsypu na pierścień tweenem `ui.victim_fall_s` 0,35 s (ease-in) + squash Y 1 → `ui.victim_squash_y` 0,92 → 1 (`ui.victim_squash_s` 0,12 s); stanie – statyczny sprite z oddechem (skala Y 1 ↔ 1 + `ui.victim_breath_y` 0,015, `ui.victim_breath_s` 2,4 s, sinus); `floor_view.gd` → `Damned.play_walk` – droga do Maszyny `ui.victim_walk_s` 0,4 s (ease-in-out) z kołysaniem ±`ui.victim_sway_deg` 2°, potem fade `ui.victim_fade_s` 0,2 s; śmierć – bez zmian (`gore_splash`). „Ogranicz ruch”: bez spadku, oddechu, drogi i pulsu (poświata na klatce 1). Poniższy akapit o taśmach ofiar i `legs` jest nieaktualny.
@@ -278,7 +280,7 @@ Szczegóły formatu (segmenty klatek, `remap`, `deblood`, `crop`/`resize`) – d
 - `thing` = folder w `assets/anim/` = nazwa `.tres`; `filter_clip` (AtlasTexture nie łapie sąsiedniej klatki przy filtrze liniowym).
 - `strips` – taśmy rzeczy: `id` (= plik PNG), `frames` (segmenty: podział taśmy v3, pojedyncze klatki, spoczynek bez krwi z mapy kolorów, `_reduced` przemalowaniem czerwieni), opcjonalnie `display_scale`, `gore` (`full`/`reduced`), `source`.
 - `animations` – animacje `SpriteFrames` w kolejności: `name`, `strip`, `frames` (indeksy klatek taśmy), `durations` (**tiki**, tik = 1/fps), `fps`, `loop`, `hit_frame` (**od 0, indeks w animacji**, D40).
-- Krew: każda animacja `gore: full` ma parę `<anim>_reduced` o tych samych klatkach, czasach i `hit_frame` (F4).
+- Krew: zawsze pełna (D270); pary `<anim>_reduced` nie są tworzone.
 
 ### 12.2 Wyniki
 
@@ -300,7 +302,7 @@ Wpisy animacji w `data/assets.json` należą do Animatora (`category: "Animacje"
 
 ### 12.4 Gra
 
-- Krew: `play(anim if Settings.gore_full else anim + "_reduced")`.
+- Krew: bez wariantów (D270) – `play(anim)`.
 - „Ogranicz ruch”: pętle `stop()` + `frame = 0`; akcje – ostatnia klatka i natychmiastowy `hit`.
 - Zębatka `dir = -1` (np. `gear_16_ash` w parze): `play_backwards()`; taśma ta sama.
 - Napęd `hub` stoi na klatce 0, dopóki nie kupiono węzła.

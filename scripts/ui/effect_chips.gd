@@ -1,8 +1,8 @@
 # EffectChip + PenaltyBadge w prawym panelu pod klepsydrą (M4; system designu: .bt-chip / .bt-chip--bad, kary
 # części ciała jako plakietki `scab`). Snapshot `run.chips` (EffectSystem.active_chips): żetony czasowe (Szał – z
 # numerem Maszyny, Łaska) `NAME m:ss`, trwałe dobre (Warsztat `−15% SAND`), trwałe złe = kary części ciała – mała
-# plakietka z ikoną, `×n` i tooltipem (kary zgrupowane po rodzaju części – D249). Krew ograniczona → ikony
-# `_reduced`. Pusty → ukryty. Nic nie liczy.
+# plakietka z ikoną, `×n` i tooltipem (kary zgrupowane po rodzaju części – D249).
+# Pusty → ukryty. Nic nie liczy.
 class_name EffectChips
 extends PanelContainer
 
@@ -40,7 +40,7 @@ func refresh() -> void:
 
 ## Rysuje żetony z listy (snapshot `run.chips`: ładunki `charges`, dług `debt_s`, Łaska `blessing` – API §4.6).
 func render(chips: Array) -> void:
-	var sig := JSON.stringify(chips) + String(Settings.blood_mode) + TranslationServer.get_locale()
+	var sig := JSON.stringify(chips) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
 	_sig = sig
@@ -82,7 +82,7 @@ func _chip(c: Dictionary) -> Control:
 	var row := UiBits.hbox(8)
 	# ikona 32 px na ekranie (pixel art 16×16 ×2 albo żeton v3 64×64 liniowo – CardBits.fit)
 	# (dawniej: ikona 16×16 ×2 = 32 px – jak `.bt-chip` systemu designu i makieta ScreenCellar (gap 8))
-	row.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
+	row.add_child(CardBits.sprite(StringName(str(c.get("icon_id", ""))), CardBits.CHIP))
 	var text := tr(str(c.get("label_key", ""))).format(c.get("args", {}))
 	if int(c.get("machine", -1)) >= 0:
 		text += " #%d" % int(c["machine"])
@@ -110,7 +110,7 @@ func _penalty(c: Dictionary) -> Control:
 	var p := UiBits.panel(&"PanelPenalty")
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var row := UiBits.hbox(6)
-	row.add_child(CardBits.sprite(UiAssets.blood_variant(StringName(str(c.get("icon_id", "")))), CardBits.CHIP))
+	row.add_child(CardBits.sprite(StringName(str(c.get("icon_id", ""))), CardBits.CHIP))
 	var n := int(c.get("n", 1))
 	if n > 1:
 		row.add_child(UiBits.label("×%d" % n, &"LabelLabel", Pal.BONE))

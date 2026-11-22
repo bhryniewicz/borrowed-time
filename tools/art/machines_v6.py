@@ -2,7 +2,7 @@
 """Maszyny v6 (pixel art z animacją pracy, decyzja autora 19.11.2026, D266) – zastępuje v5 (wszystkie 12 Maszyn).
 
 Użycie:
-  python3 tools/art/machines_v6.py build [3]   # kopia idle/work, `-reduced`, obrysy, SpriteFrames .tres
+  python3 tools/art/machines_v6.py build [3]   # kopia idle/work, obrysy, SpriteFrames .tres
   python3 tools/art/machines_v6.py apply [3]   # wpisy manifestu → v6 (kopia v3 – art/v5_machines/…backup.json)
   python3 tools/art/machines_v6.py revert      # wpisy manifestu → v3 (tools/art/machines_v5.py revert)
   python3 tools/art/machines_v6.py status
@@ -11,8 +11,7 @@ Wariant 3 – paczka `borrowed-time-pulapki-i-tla 3` (zastępuje warianty 1 i 2 
 płótno 128×128 (bryła ~92 px, zmiękczona, półprzezroczyste krawędzie ruchu, podstawa (64, 127)), work 16 kl. 13 fps,
 w taśmie `work` jest ofiara (MachineView ukrywa wtedy ofiarę dochodzącą do Maszyny), nowa Glass Path.
 W Piwnicy płótno ×`floor_scale` (autor 19.11: +10% → 1,1, potem 1,29 = 165 px, 20.11 −5% → 1,225 ≈ 157 px) z filtrem `floor_filter`; w UI idle w skali całkowitej
-(`ui_max_scale`). SpriteFrames: idle (1 kl.), work (pętla) + `_reduced`.
-Krew ograniczona: paczka nie ma wersji bez krwi – placeholder jak w v5 (piksele krwi → neutralne tokeny).
+(`ui_max_scale`). SpriteFrames: idle (1 kl.), work (pętla). D270 (22.11.2026): krew zawsze pełna – bez `-reduced`.
 """
 from __future__ import annotations
 
@@ -22,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import machines_v5 as v5  # noqa: E402  (edycja manifestu, kopia v3, paleta, REDUCE)
+import machines_v5 as v5  # noqa: E402  (edycja manifestu, kopia v3, paleta)
 
 ROOT = v5.ROOT
 # wariant → paczka, płótno, klatki pracy, fps, skala pliku, obrys (px pliku), maks. skala w UI, foldery,
@@ -67,12 +66,12 @@ MACHINES = [
 ]
 
 
-def idle(t: str, reduced: bool = False) -> str:
-    return f"{V6}/idle/trap-{t}{'-reduced' if reduced else ''}.png"
+def idle(t: str) -> str:
+    return f"{V6}/idle/trap-{t}.png"
 
 
-def work(t: str, reduced: bool = False) -> str:
-    return f"{V6}/work/trap-{t}-work{'-reduced' if reduced else ''}.png"
+def work(t: str) -> str:
+    return f"{V6}/work/trap-{t}-work.png"
 
 
 def outline(t: str) -> str:
@@ -84,19 +83,6 @@ def frames(t: str) -> str:
 
 
 # --- build -----------------------------------------------------------------------------------------------------
-
-def _reduce(src: Path, dst: Path, swap: dict) -> None:
-    from PIL import Image
-
-    im = Image.open(src).convert("RGBA")
-    px = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            p = px[x, y]
-            if p[3] and p[:3] in swap:
-                px[x, y] = swap[p[:3]] + (p[3],)  # alfa zostaje (wariant 2: półprzezroczyste krawędzie)
-    im.save(dst)
-
 
 def _outline(src: Path, dst: Path, bone: tuple) -> None:
     from PIL import Image
@@ -121,14 +107,14 @@ def _outline(src: Path, dst: Path, bone: tuple) -> None:
 
 
 def _tres(t: str) -> str:
-    ext = [idle(t), idle(t, True), work(t), work(t, True)]
-    lines = [f"[gd_resource type=\"SpriteFrames\" load_steps={len(ext) + 2 * FRAMES + 1} format=3]", ""]
+    ext = [idle(t), work(t)]
+    lines = [f"[gd_resource type=\"SpriteFrames\" load_steps={len(ext) + FRAMES + 1} format=3]", ""]
     for i, p in enumerate(ext, 1):
         lines.append(f"[ext_resource type=\"Texture2D\" path=\"res://{p}\" id=\"{i}\"]")
     lines.append("")
     sub = 0
     work_ids = {}
-    for ext_id in (3, 4):
+    for ext_id in (2,):
         ids = []
         for f in range(FRAMES):
             sub += 1
@@ -141,9 +127,8 @@ def _tres(t: str) -> str:
         fr = ", ".join(f"{{\"duration\": 1.0, \"texture\": {x}}}" for x in texs)
         return f"{{\"frames\": [{fr}], \"loop\": {'true' if loop else 'false'}, \"name\": &\"{name}\", \"speed\": {FPS}}}"
 
-    anims = [anim("idle", ["ExtResource(\"1\")"], False), anim("idle_reduced", ["ExtResource(\"2\")"], False),
-             anim("work", [f"SubResource(\"AtlasTexture_{i}\")" for i in work_ids[3]], True),
-             anim("work_reduced", [f"SubResource(\"AtlasTexture_{i}\")" for i in work_ids[4]], True)]
+    anims = [anim("idle", ["ExtResource(\"1\")"], False),
+             anim("work", [f"SubResource(\"AtlasTexture_{i}\")" for i in work_ids[2]], True)]
     lines += ["[resource]", f"animations = [{', '.join(anims)}]", ""]
     return "\n".join(lines)
 
@@ -152,7 +137,6 @@ def build(argv: list) -> int:
     _use(argv)
     pack = VAR["pack"]
     pal = v5._palette()
-    swap = {pal[a]: pal[b] for a, b in v5.REDUCE.items()}
     for d in ("idle", "work", "outline"):
         (ROOT / V6 / d).mkdir(parents=True, exist_ok=True)
     (ROOT / ANIM).mkdir(parents=True, exist_ok=True)
@@ -163,11 +147,9 @@ def build(argv: list) -> int:
             return 1
         shutil.copyfile(si, ROOT / idle(t))
         shutil.copyfile(sw, ROOT / work(t))
-        _reduce(si, ROOT / idle(t, True), swap)
-        _reduce(sw, ROOT / work(t, True), swap)
         _outline(si, ROOT / outline(t), pal["bone"])
         (ROOT / frames(t)).write_text(_tres(t), encoding="utf-8")
-        print(f"build: {t}: idle/work + reduced, obrys, {frames(t)}")
+        print(f"build: {t}: idle/work, obrys, {frames(t)}")
     return 0
 
 
@@ -186,12 +168,6 @@ def _v6_entries(entries: dict) -> dict:
                         f"floor_filter), praca = taśma work {FRAMES} kl. {FPS:g} fps z ofiarą (SpriteFrames); UI – "
                         "idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"}
         new[base["id"]] = base
-        new[f"machine_{slug}_reduced"] = {**base, "id": f"machine_{slug}_reduced", "file": idle(t, True),
-                                          "status": "placeholder",
-                                          "source": f"v6: machines_v6.py build – {src}, krew → tokeny neutralne",
-                                          "note": "placeholder _reduced (idle + work_reduced w SpriteFrames): piksele "
-                                                  "krwi podmienione na neutralne tokeny; paczka nie ma wersji bez "
-                                                  "krwi – do dorysowania"}
         new[f"machine_{slug}_outline"] = {"id": f"machine_{slug}_outline", "file": outline(t), **common,
                                           "size": [FRAME + 2 * OUTLINE_PAD] * 2, "status": "ok",
                                           "source": f"v6: machines_v6.py build – alfa idle/trap-{t}.png +{OUTLINE_PAD} px bone",
@@ -207,7 +183,7 @@ def _v6_entries(entries: dict) -> dict:
 def _ids(entries: dict) -> list:
     out = []
     for mid, slug, icon, _t in MACHINES:
-        for eid in (f"machine_{slug}", f"machine_{slug}_reduced", f"machine_{slug}_outline", icon,
+        for eid in (f"machine_{slug}", f"machine_{slug}_outline", icon,
                     f"machine_hd_{mid}"):
             if eid in entries:
                 out.append(eid)
@@ -217,7 +193,7 @@ def _ids(entries: dict) -> list:
 def apply(argv: list) -> int:
     _use(argv)
     for _m, _s, _i, t in MACHINES:
-        for p in (idle(t), idle(t, True), work(t), work(t, True), outline(t), frames(t)):
+        for p in (idle(t), work(t), outline(t), frames(t)):
             if not (ROOT / p).exists():
                 print(f"apply: brak {p} – najpierw `build`")
                 return 1

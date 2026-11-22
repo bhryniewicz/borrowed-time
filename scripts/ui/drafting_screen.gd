@@ -127,7 +127,7 @@ func _ready() -> void:
 	_world.add_child(frame)
 	var parch := TextureRect.new()
 	parch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parch.texture = UiAssets.texture(UiAssets.blood_variant(&"schem_parchment"))
+	parch.texture = UiAssets.texture(&"schem_parchment")
 	parch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	parch.stretch_mode = TextureRect.STRETCH_SCALE
 	UiAssets.linear(parch)
@@ -198,7 +198,7 @@ func refresh() -> void:
 	var sc: Dictionary = snap.get("schematics", {})
 	var sig := JSON.stringify(sc) + selected + str(_cry_sel) + str(snap.get("blood", 0)) + str(snap.get("souls", 0)) \
 		+ str(snap.get("scrap", 0)) + JSON.stringify(snap.get("crystals", {})) \
-		+ String(Settings.blood_mode) + TranslationServer.get_locale()
+		+ TranslationServer.get_locale()
 	if sig == _sig:
 		return
 	_sig = sig
@@ -450,7 +450,7 @@ func _build_side(snap: Dictionary) -> void:
 		var mdef := DB.machine(StringName(str(n.get("machine", "")))) as MachineDef
 		if mdef != null:
 			var b := UiBits.vbox(8)
-			b.add_child(UiAssets.boxed(UiAssets.blood_variant(mdef.art_id), Vector2(140, SIDE_NODE)))
+			b.add_child(UiAssets.boxed(mdef.art_id, Vector2(140, SIDE_NODE)))
 			b.add_child(_caption(tr("UI_SCHEM_BUILDS_ARROW")))
 			head.add_child(b)
 	_side.add_child(head)

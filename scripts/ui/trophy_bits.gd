@@ -1,5 +1,5 @@
 # Klocki Trofeów (M7): rodzaj z data/trophies.json (DB.trophy_kind), grafika wg rodzaju/wyglądu ofiary, nazwa
-# i tekst efektu spalenia (TextFmt z desc_args – liczby z danych), wariant krwi (`_reduced`), odczyt stanu
+# i tekst efektu spalenia (TextFmt z desc_args – liczby z danych), odczyt stanu
 # `run.trophies` ze snapshotu. Nic nie liczy – Hakownia, ROOMS, TrophyPop i HUD biorą stąd te same teksty.
 class_name TrophyBits
 extends RefCounted
@@ -17,15 +17,14 @@ static func kind_def(kind: String) -> Dictionary:
 	return DB.trophy_kind(StringName(kind)) if kind != "" else {}
 
 
-## Grafika Trofeum: `art_id` instancji (wariant wg wyglądu ofiary) → `art_id` rodzaju → ząb; krew ograniczona →
-## `<id>_reduced`, gdy jest w manifeście (F4).
+## Grafika Trofeum: `art_id` instancji (wariant wg wyglądu ofiary) → `art_id` rodzaju → ząb.
 static func art(t: Dictionary) -> StringName:
 	var d := kind_def(str(t.get("kind", "")))
 	var id := str(t.get("art_id", ""))
 	if id == "":
 		var by_look: Dictionary = d.get("art_by_look", {})
 		id = str(by_look.get(str(t.get("look", "")), d.get("art_id", "trophy_tooth")))
-	return UiAssets.blood_variant(StringName(id))
+	return StringName(id)
 
 
 static func name_of(t: Dictionary) -> String:

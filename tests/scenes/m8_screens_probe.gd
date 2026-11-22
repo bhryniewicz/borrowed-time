@@ -4,7 +4,7 @@
 # (`_force`), żeby zrzut zawsze pokazywał te same rzadkości – UI dostaje je ze snapshotu jak w grze (zakryte do
 # odsłonięcia). Oferta Drobnego Druku – `EnvelopeSystem.make_fine_print_offer()` zamiast czekania 5:00.
 # Użycie: godot --path . res://tests/scenes/m8_screens_probe.tscn --write-movie <out>.png --fixed-fps 5 \
-#   --quit-after 40 -- --state=<stan> [--locale=pl] [--motion=reduced] [--blood=reduced]
+#   --quit-after 40 -- --state=<stan> [--locale=pl] [--motion=reduced]
 # v3 (E2, D179): kupiona Koperta leży zamknięta (`envelopes.open_sealed` = true) – stany z kartami najpierw wołają
 # `tear_envelope`; `closed` – zamknięta Koperta „CLICK TO TEAR IT OPEN”.
 # catalog – wszystkie Karty Losu (26 nowych ilustracji E2b w ramce `bone`).
@@ -35,8 +35,6 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.persist = false  # Q-266: sonda/test nie zapisuje pliku gracza
 			Settings.reduce_motion = true
-		elif a == "--blood=reduced":
-			Settings.blood_mode = &"reduced"
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	add_child(MAIN.instantiate())
@@ -215,7 +213,7 @@ func _cards() -> void:
 
 
 ## Katalog: wszystkie Karty Losu odkryte, ×0,48 (siatka 15 kolumn) – najpierw 26 ilustracji E2b (ramka `bone`),
-## potem reszta. Z `--blood=reduced` – warianty `_reduced` ilustracji.
+## potem reszta.
 func _catalog() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 50

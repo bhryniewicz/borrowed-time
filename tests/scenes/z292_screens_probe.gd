@@ -24,7 +24,6 @@ func _ready() -> void:
 	Settings.persist = false
 	Meta.tutorial_flags = {}
 	Settings.reduce_motion = false
-	Settings.blood_mode = &"full"
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 

@@ -90,7 +90,7 @@ func _ready() -> void:
 	size = RoomBits.FIELD
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var bg := SchemBits.art(UiAssets.blood_variant(&"bg_counter"))  # G8: `_reduced` bez krwi
+	var bg := SchemBits.art(&"bg_counter")
 	bg.position = Vector2.ZERO
 	add_child(bg)
 	for w: Array in WALLS:
@@ -196,7 +196,7 @@ func refresh() -> void:
 func _add_item(it: Dictionary, base: Vector2) -> void:
 	var id := StringName(str(it["id"]))
 	var on := id == selected
-	var icon := UiAssets.blood_variant(StringName(str(it.get("icon_id", ""))))  # F4: Upust Krwi `_reduced`
+	var icon := StringName(str(it.get("icon_id", "")))
 	var spr := SchemBits.art(icon)
 	if str(it.get("why", "")) == "locked":
 		spr.modulate = LOCKED_TINT
@@ -269,11 +269,11 @@ func _credit_state(it: Dictionary) -> String:
 	return uses if debt == "" else "%s · %s" % [uses, debt]
 
 
-## Koszt Kredytu: kielich Daniny (`icon_tribute`, `_reduced` przy krwi ograniczonej) + `+{pct}% ×{n}` (desc_args
+## Koszt Kredytu: kielich Daniny (`icon_tribute`) + `+{pct}% ×{n}` (desc_args
 ## z danych – UI nic nie liczy).
 func _credit_row(it: Dictionary, style: StringName, icon_px: Vector2) -> HBoxContainer:
 	var row := UiBits.hbox(6)
-	row.add_child(UiAssets.boxed(UiAssets.blood_variant(&"icon_tribute"), icon_px))
+	row.add_child(UiAssets.boxed(&"icon_tribute", icon_px))
 	row.add_child(UiBits.label(tr("UI_CREDIT_COST_FMT").format(it.get("desc_args", {})), style))
 	return row
 
@@ -303,7 +303,7 @@ func _look() -> StringName:
 func _set_demon(anim: StringName) -> void:
 	var id := StringName("demon_counter_%s" % anim)
 	var phase := J4Bits.demon_phase(Run.snapshot()) if Run.is_alive else 1
-	var name := UiAssets.blood_anim(id, anim if phase <= 1 else StringName("%s_p%d" % [anim, phase]))  # F4 (Q-252)
+	var name := anim if phase <= 1 else StringName("%s_p%d" % [anim, phase])
 	var box := Vector2(DEMON_BOX)
 	if UiAssets.sprite_frames(id) != null and _demon_anim.play(id, name):
 		_demon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -1,55 +1,25 @@
-# Q-052 (3), uwaga 4 recenzji M2: część wizualna testu krwi ograniczonej i „Ogranicz ruch” w komponentach UI.
-# - BloodStain: widoczna tylko przy blood_mode == full, zmiana działa natychmiast (settings_changed),
-# - FloorView: krew ograniczona → kafle `cellar_floor_v4_reduced`, warstwa rozbryzgów `Fx` ukryta; add_splash nic nie
-#   tworzy przy reduced albo reduce_motion,
+# Q-052 (3), uwaga 4 recenzji M2: część wizualna testu „Ogranicz ruch” w komponentach UI (D270: krew zawsze pełna).
+# - FloorView: kafle `cellar_floor_v4`, bez warstwy plam (zabójstwo – ikona `icon_kill`, bez plamy),
 # - UiAnim: przy reduce_motion pętla stoi na klatce 0.
 # Uruchomienie (do czasu dopisania katalogu do tests/run.gd – Q-055):
 #   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests/scenes -gprefix=test_ -gexit
 extends GutTest
-
-const STAIN := preload("res://scenes/ui/components/blood_stain.tscn")
-
 
 func before_all() -> void:
 	Settings.set(&"persist", false)
 
 
 func after_each() -> void:
-	Settings.set_value(&"blood_mode", &"full")
 	Settings.set_value(&"reduce_motion", false)
 
 
-func test_blood_stain_hidden_when_reduced() -> void:
-	Settings.set_value(&"blood_mode", &"full")
-	var s := STAIN.instantiate() as BloodStain
-	add_child_autofree(s)
-	s.setup(7, Vector2(300, 300))
-	assert_true(s.visible, "krew pełna: plama widoczna")
-	Settings.set_value(&"blood_mode", &"reduced")
-	assert_false(s.visible, "krew ograniczona: plama ukryta natychmiast")
-	Settings.set_value(&"blood_mode", &"full")
-	assert_true(s.visible, "powrót do pełnej: plama wraca")
-
-
-func test_blood_stain_created_while_reduced_stays_hidden() -> void:
-	Settings.set_value(&"blood_mode", &"reduced")
-	var s := STAIN.instantiate() as BloodStain
-	add_child_autofree(s)
-	s.setup(11, Vector2(100, 100))
-	assert_false(s.visible)
-
-
-func test_floor_reduced_tiles_and_fx() -> void:
+func test_floor_tiles_full_no_decals() -> void:
 	var f := FloorView.new()
 	add_child_autofree(f)
-	Settings.set_value(&"blood_mode", &"reduced")
 	var tiles := f.get_child(0) as TextureRect
-	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4_reduced"), "kafle bez krwi")  # v3 (G5): nakładka
-	assert_false((f.get_node(^"Fx") as Control).visible, "rozbryzgi ukryte")
-	assert_true((f.get_node(^"Decals") as Control).visible, "warstwa plam zostaje – plamy chowają się same")
-	Settings.set_value(&"blood_mode", &"full")
-	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4"))
+	assert_eq(tiles.texture, UiAssets.texture(&"cellar_floor_v4"), "kafle zawsze pełne (D270)")
 	assert_true((f.get_node(^"Fx") as Control).visible)
+	assert_null(f.get_node_or_null(^"Decals"), "bez warstwy plam (D270)")
 
 
 func test_anim_loop_frozen_on_reduce_motion() -> void:
@@ -69,7 +39,7 @@ func test_anim_loop_frozen_on_reduce_motion() -> void:
 
 
 ## Pomocnicy v5 (19.11): HelperView – pojedyncze klatki ×1 (Nearest) ze stopami w środku dolnej krawędzi, tył przy
-## ruchu w górę ekranu, krew ograniczona → Kat `_reduced`, efekty akcji w kodzie; „Ogranicz ruch” → bez akcji i drogi.
+## ruchu w górę ekranu, efekty akcji w kodzie; „Ogranicz ruch” → bez akcji i drogi.
 func _helper(cls: String) -> HelperView:
 	var hv := (load("res://scenes/ui/components/helper_view.tscn") as PackedScene).instantiate() as HelperView
 	hv.helper = {"id": 1, "class": cls, "machine": -1, "state": "idle", "families": []}
@@ -109,15 +79,13 @@ func test_helper_hit_time_from_effects() -> void:
 	assert_gt(_helper("confessor").action_time(&"spare"), 0.0, "spare ma czas efektu")
 
 
-func test_helper_action_reduced_and_motion() -> void:
-	Settings.set_value(&"blood_mode", &"reduced")
+func test_helper_action_and_motion() -> void:
 	var hv := _helper("executioner")
-	assert_eq(hv.sprite_id(), &"helper_executioner_small_hd_reduced", "krew ograniczona → Kat _reduced")
+	assert_eq(hv.sprite_id(), &"helper_executioner_small_hd", "Kat zawsze pełny (D270)")
 	hv.play_action(&"execute")
 	assert_true(hv.is_acting(), "execute: efekt w kodzie")
 	var mat := _sprite_of(hv).material as ShaderMaterial
-	assert_eq(mat.get_shader_parameter(&"flash_color"), Pal.BONE_SHADE, "krew ograniczona: błysk bone-shade")
-	assert_eq(_helper("confessor").sprite_id(), &"helper_confessor_small_hd", "Spowiednik bez _reduced")
+	assert_eq(mat.get_shader_parameter(&"flash_color"), Pal.ALARM, "błysk alarm")
 	Settings.set_value(&"reduce_motion", true)
 	var hv2 := _helper("confessor")
 	hv2.play_action(&"spare")

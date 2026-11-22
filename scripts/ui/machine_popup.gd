@@ -1,6 +1,6 @@
 # Szczegół Maszyny – dymek obok Maszyny w Piwnicy (E6, D187: tylko wygląd v3 na istniejących danych; wzorce
 # Screens/machine-detail/*.webp, flow/04-machine-detail). Karta 520 px: plakietki rodziny i tieru (`VERDICT II`,
-# `KILLS -> BLOOD`), scena z ilustracją Maszyny v3 (wariant krwi), nazwa, reguła z liczbami (`TextFmt`), kafle
+# `KILLS -> BLOOD`), scena z ilustracją Maszyny v3, nazwa, reguła z liczbami (`TextFmt`), kafle
 # STATS (cykl, cykle w tym życiu, ostatni łup), szanse (Próba `p_survive`, Słój `40 / 45 / 15`, Trofeum / Ocalenie /
 # ×2, pomocnik, tempo – F9), GNIAZDA KRYSZTAŁU (osadzony: kamień + efekt dla rodziny; pusty: `CHOOSE A CRYSTAL` –
 # kryształy z zapasu, `SET` = akcja `insert_crystal`), `DISMANTLE · +n SCRAP` (akcja `dismantle`, zablokowana →
@@ -88,14 +88,14 @@ func setup(m: Dictionary, dismantle: Dictionary, inserts: Array = []) -> void:
 
 # --- części karty ---------------------------------------------------------------------------------------------------
 
-## Scena: ilustracja Maszyny (v3 spoczynku, wariant krwi) na tle `void`.
+## Scena: ilustracja Maszyny (v3 spoczynku) na tle `void`.
 func _stage(def: MachineDef, m: Dictionary) -> Control:
 	var stage := Panel.new()
 	stage.custom_minimum_size = Vector2(INNER, STAGE_H)
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_theme_stylebox_override(&"panel", SchemBits.flat(Pal.VOID, 3, Vector4.ZERO, Pal.INK))
 	if def != null:
-		var art := UiAssets.boxed(UiAssets.blood_variant(def.art_id), ART)
+		var art := UiAssets.boxed(def.art_id, ART)
 		art.position = Vector2(roundf((INNER - ART.x) * 0.5), roundf((STAGE_H - ART.y) * 0.5))
 		stage.add_child(art)
 	if not is_equal_approx(float(m.get("speed", 1.0)), 1.0):  # Szał – tempo w rogu sceny

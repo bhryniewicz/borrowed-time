@@ -125,7 +125,7 @@ func _talk(on: bool) -> void:
 	if on and UiAssets.show_in(_bust, _bust_anim, ShackleBits.demon_anim("demon_counter_angry_talk", _phase), BUST):
 		return
 	_bust_anim.stop()
-	UiAssets.fit(_bust, UiAssets.blood_variant(ShackleBits.demon_art("demon_veiled_bust", _phase)), BUST)
+	UiAssets.fit(_bust, ShackleBits.demon_art("demon_veiled_bust", _phase), BUST)
 
 
 func _process(delta: float) -> void:
