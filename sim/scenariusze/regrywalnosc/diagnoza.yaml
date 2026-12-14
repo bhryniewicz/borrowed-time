@@ -1,0 +1,23 @@
+# Autor 22.11.2026: „co zatrzyma gracza poza poziomami trudności i endless?” – diagnoza regrywalności na dzisiejszej grze.
+# (a) różnorodność buildów (udziały Maszyn/rodzin/węzłów/Kopert), (b) postać zmienia styl czy liczby (ranking stylów per postać),
+# (c) rozrzut runów tego samego bota między seedami, (d) Blizny na życie na koncie średnim i pełnym, (e) martwe momenty
+# (luki decyzji – skrypt na dziennikach w scratchpadzie, --zachowaj-dzienniki TYLKO w kopii zamrożonej).
+nazwa: regrywalnosc-diagnoza
+hipoteza: "Runy tego samego bota różnią się wynikiem, ale nie buildem; postacie nie zmieniają rankingu stylów"
+kryterium: "Jaccard buildu między seedami < 0,6 = run inny; ranking stylów różny w ≥ 2 z 5 postaci = postać zmienia styl"
+typ: macierz
+warianty:
+  - {_etykieta: baza}
+postacie: [condemned, butcher, penitent, gambler, clockmaker]
+boty: [krwawy, duszny, pol-na-pol, hazardzista]
+meta: { profil: [perki-cheapest-16, konto-pelne] }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki: [life_length_s, years_peak, won, scars_per_life, blood_total, souls_total]
+wiersze: [life_length_s, years_peak, won, scars_per_life, blood_total, souls_total, machines_built_by_def, family_share,
+  survivor_choice_share, envelopes_bought_by_kind, shackles_by_id, upgrade_share_by_branch, automation_share,
+  trophy_hang_vs_burn, years_by_source, victims_per_min, wave_lost_share, machine_idle_share, start_machine]
+cele: [life_length_s]

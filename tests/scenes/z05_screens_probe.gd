@@ -1,7 +1,7 @@
 # Zrzuty kontrolne Piwnicy v4 (Grafik, przegląd 13.11 – Z05, Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): prawdziwa gra
 # (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (pełne pierścienie, fala ze stratą → `−N`),
 # `tips` (rząd małych walut z podpowiedziami-nazwami pokazanymi na zrzucie – nakładka sondy, jak `.tip` makiety),
-# `door` (drzwi uchylone – jak po najechaniu). Bez zapisu Meta i ustawień.
+# `door` (przycisk BACKROOM w panelu po najechaniu). Bez zapisu Meta i ustawień.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z05 --state=full
 #   --out=<plik>.png
 extends Node
@@ -42,20 +42,19 @@ func _setup() -> void:
 	var cellar := get_tree().root.find_child("Cellar", true, false)
 	if _state == "tips" and cellar != null:
 		_show_tips(cellar)
-	if _state == "door" and cellar != null:
-		var door := cellar.find_child("BackroomDoor", true, false)
-		if door != null:
-			door.call(&"_ajar", true)
+	if _state == "door" and cellar != null:  # 19.11: drzwi zastąpił przycisk BACKROOM w panelu – najechanie
+		var b := cellar.find_child("Backroom", true, false) as Control
+		if b != null:
+			b.mouse_entered.emit()
 
 
 ## Podpowiedzi małych walut na zrzucie: plakietka `bone` z nazwą pod każdą (tekst = tooltip_text plakietki).
 func _show_tips(cellar: Node) -> void:
-	var res := cellar.find_child("Resources", true, false) as Control
+	var res := cellar.find_child("Resources", true, false) as ResourceRowJ4
 	if res == null:
 		return
-	var boxes: Array[Node] = res.find_children("*", "J4Box", true, false)
 	var k := 0
-	for b: Node in boxes:
+	for b: Control in res.chips():  # rama 19.11: obszary slotów chip1…chip4 (bez plakietek J4Box)
 		var c := b as Control
 		if c.tooltip_text == "":
 			continue

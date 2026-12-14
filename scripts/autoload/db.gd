@@ -1291,7 +1291,8 @@ func _validate_m7() -> Array[String]:
 ## wezel osiagalny z huba, mody na staty z rejestru (nie flagi, nie twarde limity), op add|mult|set; nazwy w
 ## strings.csv – desc_warnings (teksty NODE_* pisze Projektant); pola cen (cost_blood/cost_souls/cost_sand_s) = wzor
 ## trybu currency (D255), gdy price_mode != node (blad – regeneracja);
-## upgrade_tree.cost_7 / cost_4 = wzor (bez --override).
+## upgrade_tree.cost_5 = wzor (bez --override); D269: ring_cost_blood / ring_cost_souls maja wpis na kazdy pierscien;
+## wezly planowane moga miec staty spoza rejestru (efekty – MachineNodeDef._validate).
 func _validate_m10() -> Array[String]:
 	var out: Array[String] = []
 	var nodes: Dictionary = defs.get(&"upgrade_nodes", {})
@@ -1329,7 +1330,9 @@ func _validate_m10() -> Array[String]:
 		for m in d.mods():
 			var st := str(m["stat"])
 			if not stat_kinds.has(st):
-				out.append("%s: nieznany stat '%s' (stats.json)" % [where, st])
+				# D269 etap 1: wezel planowany moze nazywac stat zamowiony (jeszcze bez rejestru) – i tak niekupowalny.
+				if not d.planned:
+					out.append("%s: nieznany stat '%s' (stats.json) – albo planned (D269)" % [where, st])
 			elif stat_kinds[st] == "flag" or is_hard_cap(StringName(st)):
 				out.append("%s: stat '%s' to flaga albo twardy limit" % [where, st])
 		# D255: pola cen (.tres) = wzor trybu currency (generator), chyba ze tryb node (ceny z pol) albo --override.
@@ -1340,6 +1343,16 @@ func _validate_m10() -> Array[String]:
 				if int(have[k]) != int(want[k]):
 					out.append("%s: cost_%s %d != wzor %d (uruchom tools/data/gen_upgrade_nodes.py)" % [
 						where, k, int(have[k]), int(want[k])])
+	# D269: cena currency na kazdy pierscien (ring_cost_<waluta>[k]).
+	var max_ring := -1
+	for id3: StringName in nodes:
+		var d3 := nodes[id3] as MachineNodeDef
+		if d3 != null and d3.kind != UpgradeTreeSystem.KIND_KEYSTONE and not d3.is_hub():
+			max_ring = maxi(max_ring, d3.ring)
+	for cur: String in ["blood", "souls"]:
+		var rc: Variant = balance.get_value("upgrade_tree.ring_cost_%s" % cur, [])
+		if not rc is Array or (rc as Array).size() <= max_ring:
+			out.append("balance.json upgrade_tree.ring_cost_%s: brak ceny dla pierscienia %d (D269)" % [cur, max_ring])
 	if hubs != 1:
 		out.append("upgrade_nodes: %d hubow (ma byc 1)" % hubs)
 	elif nodes.has(UpgradeTreeSystem.HUB):
@@ -1358,10 +1371,8 @@ func _validate_m10() -> Array[String]:
 	else:
 		out.append("upgrade_nodes: brak wezla 'hub'")
 	if not _upgrade_overridden():
-		# Podglad wzoru: cost_7/4 (piasek, formula), D255 cost_blood_7/4 i cost_souls_7/4 (currency).
-		for pair: Array in [["cost_7", "cost_base"], ["cost_4", "cost_base"], ["cost_blood_7", "cost_blood_base"],
-				["cost_blood_4", "cost_blood_base"], ["cost_souls_7", "cost_souls_base"],
-				["cost_souls_4", "cost_souls_base"]]:
+		# Podglad wzoru: cost_5 (piasek, tryb formula).
+		for pair: Array in [["cost_5", "cost_base"]]:
 			var key := String(pair[0])
 			var lst: Variant = balance.get_value("upgrade_tree.%s" % key, [])
 			if lst is Array:

@@ -6,7 +6,7 @@ nazwa: v3-koniec-gry
 hipoteza: "Każda wygrana kończy się przez continue_end (reason game_won); faza demona rośnie z Niepokojem do 3 przy Progu; boty rozrywają zamkniętą Kopertę od razu"
 kryterium: "0 alarmów: game_end_settled_ok = 1 w każdym wygranym życiu, demon_phase_max = 3 przy Scenie, envelope_tear_delay_s ≤ 1 s"
 typ: regresja
-nadpisania_stale: {upgrade_tree.cost_base: 1000000}
+nadpisania_stale: {upgrade_tree.price_mode: formula, upgrade_tree.cost_base: 1000000}
 parametry_bota: { upgrades: {} }
 warianty:
   - {_etykieta: szybkie-lata, hourglass.start_sand: 600, years.time_rates: [[0, 12.0], [600, 18.0], [1200, 24.0]]}

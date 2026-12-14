@@ -22,7 +22,6 @@ extends CanvasLayer
 
 const DIM_ALPHA := MenuBits.DIM_ALPHA
 const PULSE_S := 0.4
-const TALK_S := 0.25
 const PAD := 8  # dziura = prostokąt celu + margines
 const RING := 3  # ramka `blood`
 const OUTLINE := 1  # obrys `void`
@@ -48,8 +47,7 @@ var _hole := Rect2()
 var _pulse_t := 0.0
 var _pulse := 0
 var _chars_t := 0.0
-var _talk_t := 0.0
-var _talk_frame := 0
+var _talk := DemonMotion.new(null, Vector2(0.5, 0.5), false)
 var _phase := 1
 var _hidden_by_menu := false
 var _seek_t := 0.0
@@ -104,6 +102,8 @@ func _build_window() -> void:
 	pbox.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_portrait = UiAssets.boxed(J4Bits.demon_mini(1), Vector2(PORTRAIT, PORTRAIT))
 	pbox.add_child(_portrait)
+	_talk.target = _portrait
+	add_child(_talk)
 	row.add_child(pbox)
 	var col := UiBits.vbox(12)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -257,25 +257,16 @@ static func _char_s() -> float:
 	return 1.0 / cps if cps > 0.0 else CHAR_S
 
 
-## Portret: miniatura demona v7 wg fazy; w trakcie pisania podmiana neutral/speaking co 0,25 s (ruch tylko
-## klatkami); reduce_motion – bez podmiany. Krew ograniczona – wariant `_reduced` (J4Bits.demon_mini).
-func _animate_portrait(typing: bool, delta: float) -> void:
-	var f := 0
-	if typing and not Settings.reduce_motion:
-		_talk_t += delta
-		if _talk_t >= TALK_S:
-			_talk_t -= TALK_S
-			_talk_frame = 1 - _talk_frame
-		f = _talk_frame
-	if f != int(_portrait.get_meta(&"f", -1)):
-		_portrait.set_meta(&"f", f)
-		_refresh_portrait(f == 1)
+## Portret: miniatura demona wg fazy; w trakcie pisania `DemonMotion` talk (nowy styl 22.11 – puls skali zamiast
+## podmiany neutral/speaking); reduce_motion – bez ruchu.
+func _animate_portrait(typing: bool, _delta: float) -> void:
+	_talk.talk(typing)
 
 
-func _refresh_portrait(speaking := false) -> void:
+func _refresh_portrait() -> void:
 	if _portrait == null:
 		return
-	UiAssets.fit(_portrait, J4Bits.demon_mini(_phase, speaking), Vector2(PORTRAIT, PORTRAIT))
+	UiAssets.fit(_portrait, J4Bits.demon_mini(_phase), Vector2(PORTRAIT, PORTRAIT))
 
 
 ## Cel: pierwszy widoczny węzeł z grupy `hint_<id>` o niepustym prostokącie, nieprzykryty ekranem-nakładką.

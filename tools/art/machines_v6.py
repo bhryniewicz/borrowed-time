@@ -31,6 +31,11 @@ VARIANTS = {
           "fps": 13.0, "scale": 1, "pad": 2, "ui_max": 2, "dir": "assets/sprites/v6_3/machines",
           "anim": "assets/anim/v6_3_machines", "src": "borrowed-time-pulapki-i-tla 3",
           "floor_scale": 1.225, "floor_filter": "linear"},
+    # nowy styl (22.11.2026): te same nazwy, płótno i format co wariant 3 – nadpisuje pliki v6_3 w miejscu
+    "nowy": {"pack": Path.home() / "Downloads/borrowed-time-nowy-styl/grafiki/pulapki", "frame": 128, "frames": 16,
+             "fps": 13.0, "scale": 1, "pad": 2, "ui_max": 2, "dir": "assets/sprites/v6_3/machines",
+             "anim": "assets/anim/v6_3_machines", "src": "borrowed-time-nowy-styl",
+             "floor_scale": 1.225, "floor_filter": "linear"},
 }
 VAR = VARIANTS["3"]
 V6 = VAR["dir"]
@@ -141,7 +146,8 @@ def build(argv: list) -> int:
         (ROOT / V6 / d).mkdir(parents=True, exist_ok=True)
     (ROOT / ANIM).mkdir(parents=True, exist_ok=True)
     for _mid, _slug, _icon, t in MACHINES:
-        si, sw = pack / f"grafiki/idle/trap-{t}.png", pack / f"grafiki/work/trap-{t}-work.png"
+        sub = pack / "grafiki" if (pack / "grafiki").exists() else pack  # paczka nowego stylu: bez podfolderu grafiki/
+        si, sw = sub / f"idle/trap-{t}.png", sub / f"work/trap-{t}-work.png"
         if not si.exists() or not sw.exists():
             print(f"build: brak {si.name} / {sw.name} w {pack}")
             return 1

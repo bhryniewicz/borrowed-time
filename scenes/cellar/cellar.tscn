@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/cellar.gd" id="1_cellar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4/side_panel_j4.tscn" id="4_panel"]
@@ -6,10 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/cellar/floor.tscn" id="8_floor"]
 [ext_resource type="PackedScene" path="res://scenes/cellar/wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/field_frame_j4.tscn" id="10_frame"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/backroom_door_j4.tscn" id="12_door"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/wave_badge_j4.tscn" id="13_wave"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/paused_field_j4.tscn" id="14_paused"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/beam_j4.tscn" id="15_beam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/demon_bar_j4.tscn" id="16_demon"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_fan_j4.tscn" id="17_fan"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/j4f/hand_overlay_j4.tscn" id="18_hand"]
@@ -40,7 +38,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -388.0
+offset_right = -519.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -95,10 +93,6 @@ unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-
-[node name="BackroomDoor" parent="PlayField" instance=ExtResource("12_door")]
-unique_name_in_owner = true
-layout_mode = 0
 
 [node name="WaveBadge" parent="PlayField" instance=ExtResource("13_wave")]
 unique_name_in_owner = true
@@ -164,17 +158,6 @@ grow_vertical = 2
 
 [node name="PausedField" parent="PlayField" instance=ExtResource("14_paused")]
 layout_mode = 0
-
-[node name="Beam" parent="." instance=ExtResource("15_beam")]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -388.0
-offset_right = -356.0
-grow_horizontal = 0
-grow_vertical = 2
 
 [node name="BottomLayer" type="Control" parent="."]
 layout_mode = 1

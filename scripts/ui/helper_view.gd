@@ -3,13 +3,13 @@
 # ofiary) albo `UNPAID` (`PanelPenalty` scab + ⊘ Krwi – Kat bez Krwi na utrzymanie; minus = scab, nie alarm –
 # zasada 8). Klik → `pressed(helper_id)` (Piwnica otwiera HelperPopup). Dane: wpis `run.helpers.list[]`. Nic nie
 # liczy – czasy pracy i drogi z payloadów zdarzeń, czasy efektów `ui.helper_*` z balance.json.
-# Pomocnicy v5 (19.11, paczka autora `borrowed-time-pomocnicy-v5` §2–4): pojedyncze klatki – `helper_<klasa>_small_hd`
-# (przód: stoi, pracuje, idzie w bok/w dół) i `helper_<klasa>_back_hd` (tył: idzie w górę ekranu), zmniejszone płynnie
-# (filtr liniowy + mipmapy z manifestu) do wysokości postaci FIG_H (autor 19.11: małe 64×96 ×1 były za małe przy
-# ofiarach); stopy (środek dołu płótna) = środek dolnej krawędzi kontrolki. Bez taśm Animatora – ruch w kodzie:
+# Pomocnicy – nowy styl (22.11, INSTRUKCJA_DLA_LLM §4): jedna klatka `helper_<klasa>_small` (przodem; stoi, pracuje,
+# idzie – także w górę ekranu: grafik od tyłu nie ma, kierunek tylko `flip_h`), skalowana płynnie (filtr liniowy)
+# do wysokości postaci FIG_H (autor 19.11: małe 64×96 ×1 były za małe przy ofiarach); stopy (środek dołu płótna)
+# = środek dolnej krawędzi kontrolki. Bez taśm Animatora – ruch w kodzie:
 # - idle: oddech `scale.y` 1 → 1 + helper_breath_y → 1 w helper_breath_s, pivot przy stopach;
 # - walk (`helper_fetching.fetch_s`): do pierścienia i z powrotem skokami co `ui.walk_step_s` + bujanie
-#   helper_bob_px; w górę ekranu `_back`, w dół/bok `_small`; `flip_h` przy zmianie kierunku w poziomie;
+#   helper_bob_px; zawsze `_small`; `flip_h` przy zmianie kierunku w poziomie;
 # - spare (Spowiednik, Pokuta): błysk `grace` 0 → helper_spare_flash → 0 w helper_spare_s;
 # - execute (Kat, Wyrok): pchnięcie helper_execute_px w stronę Maszyny (w prawo) i z powrotem w helper_execute_s +
 #   błysk `alarm` do helper_execute_flash;
@@ -111,10 +111,10 @@ func sync(h: Dictionary) -> void:
 	_layout()
 
 
-## Id grafiki bieżącej pozy (`small` / `back`, pliki HD) z wariantem krwi.
+## Id grafiki bieżącej pozy (nowy styl: tylko `small`, przodem).
 func sprite_id(pose: StringName = &"") -> StringName:
 	var cls := _cls if _cls != &"" else &"executioner"
-	return StringName("helper_%s_%s_hd" % [cls, pose if pose != &"" else _pose])
+	return StringName("helper_%s_%s" % [cls, pose if pose != &"" else _pose])
 
 
 ## Tekstura pozy przeskalowana do FIG_H, stopy (środek dołu płótna) w środku dolnej krawędzi kontrolki + droga +
@@ -255,10 +255,10 @@ func walk(to: Vector2, total: float) -> void:
 	_set_walk_pose(to, false)
 
 
-## Poza i lustro w drodze: w górę ekranu tył (`back`), w dół i w bok przód (`small`); powrót – odwrotnie.
+## Lustro w drodze (nowy styl: zawsze przodem `small`, bez `_back`): `flip_h` przy ruchu w lewo; powrót – odwrotnie.
 func _set_walk_pose(to: Vector2, back: bool) -> void:
 	var dir := -to if back else to
-	var pose := &"back" if dir.y < 0.0 else &"small"
+	var pose := &"small"
 	var flip := dir.x < 0.0
 	if pose != _pose or flip != _flip:
 		_pose = pose

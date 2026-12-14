@@ -1,0 +1,118 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sd_xl_base_1.0.safetensors"
+  },
+  "_meta": {
+   "title": "Model bazowy"
+  }
+ },
+ "2": {
+  "class_type": "LoadImageTextDataSetFromFolder",
+  "inputs": {
+   "folder": "bt_lora_ilustracje"
+  },
+  "_meta": {
+   "title": "Zestaw: bt_lora_ilustracje (37 obraz\u00f3w + opisy)"
+  }
+ },
+ "3": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "2",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 512,
+   "height": 512,
+   "crop": "center"
+  },
+  "_meta": {
+   "title": "512\u00d7512"
+  }
+ },
+ "4": {
+  "class_type": "MakeTrainingDataset",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "texts": [
+    "2",
+    1
+   ]
+  }
+ },
+ "5": {
+  "class_type": "TrainLoraNode",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "latents": [
+    "4",
+    0
+   ],
+   "positive": [
+    "4",
+    1
+   ],
+   "batch_size": 1,
+   "grad_accumulation_steps": 1,
+   "steps": 180,
+   "learning_rate": 0.0005,
+   "rank": 8,
+   "optimizer": "AdamW",
+   "loss_function": "MSE",
+   "seed": 0,
+   "training_dtype": "bf16",
+   "lora_dtype": "bf16",
+   "quantized_backward": true,
+   "algorithm": "LoRA",
+   "gradient_checkpointing": true,
+   "checkpoint_depth": 1,
+   "offloading": true,
+   "existing_lora": "[None]",
+   "bucket_mode": false,
+   "bypass_mode": false
+  },
+  "_meta": {
+   "title": "Trening LoRA bt_ilustracje"
+  }
+ },
+ "6": {
+  "class_type": "SaveLoRA",
+  "inputs": {
+   "lora": [
+    "5",
+    0
+   ],
+   "prefix": "loras/bt_ilustracje"
+  },
+  "_meta": {
+   "title": "Zapisz LoRA"
+  }
+ },
+ "7": {
+  "class_type": "LossGraphNode",
+  "inputs": {
+   "loss": [
+    "5",
+    1
+   ],
+   "filename_prefix": "bt/trening_ilustracje_strata"
+  }
+ }
+}

@@ -2,6 +2,88 @@
 
 Startuje od nowa po pivocie 2026-10-31 (stary dziennik: `docs/archiwum/stary_koncept_2026-10/balans/`). Format: skill `balans` → „Zasady zmian”. Najnowsze na górze.
 
+## 2026-11-23 · analityk · Audyt perków – generyczne / martwe / ważne (Drzewo Blizn + drzewko D269), dźwignia statów, próg odczuwalności (liczby do P-115) · [sim] + [papier]
+Scenariusz: `sim/scenariusze/perki_audyt/` → `sim/wyniki/2026-11-23-perki-audyt-*` (dodaj-do-0, konto16, dzwignia-statow, dochod-danina, prototypy, ocalony-limit) · kopia zamrożona HEAD 32064bb + D269 etap 1 (hash data+scripts bez UI 47827d24 = repo) · 1 872 żyć, seedy 8000–13000 (6), krwawy/duszny/50/50, Skazaniec, Krąg 0, pary · analiza `tools/sim/perki_audyt/` · raport [`raporty/2026-11-23-perki-audyt/podsumowanie.md`](raporty/2026-11-23-perki-audyt/podsumowanie.md)
+Przed: brak pomiaru per perk od D240/D269 (ostatni z M3/M4, inne efekty).
+Wynik: z 34 perków odczuwalnych dla własnego stylu (≥ +10% życia, spójnie) 7; 11 < 5% wszędzie (8 z życiem identycznym co do ticka); 8 szkodzi ≥ 10% (KSIĘGA ŁASKI duszny 0,85, CZERWONY TŁUM krwawy 0,85–0,86, TRZECIA RĘKA duszny 0,74–0,86, Pakty duszny 0,50–0,87). Dźwignia statów: ratunek +1:00/+2:00 ×1,14–1,25/×1,31–1,34, tempo piasku ×0,85 ×1,09–1,17, Naznaczeni +5 pkt Lata ×1,48–1,81; waluta ×1,5 0,90–1,06, podaż ×0,6 0,85–1,02, cykl ×0,6 0,94–0,98, ceny ×0,85 0,95. Bez Daniny waluta ×1,5: krwawy 0,84, duszny 0,91–0,93, 50/50 ×1,81 (Danina = hamulec 50/50, nie przyczyna).
+Po (prototypy w pamięci, boon Skazańca): „Ocalony +0:03” bez limitu 50/50 ×4,25 (alarm) → w limicie zabójstw (`hourglass.kill_capped_events` + `victim_spared`) duszny ×1,12 [1,02–1,37], krwawy 1,03, 50/50 1,02 ✓; „+1 Rok / 60 s” Lata ×1,42–2,05; „ratunek 2:00” ×1,31–1,34 (ogólny).
+Wniosek / propozycja: P-115 – Drzewo Blizn 35 → 12–13 (ZOSTAW 5, SCAL 7 → 3, ZMIEŃ 8, USUŃ 15), drzewko 40 gotowych → ok. 6 + 3 karty scalone; próg karty draftu ≥ +10% życia / ≥ +20% Lat, ≤ ×1,3; zero kart „+X% waluty”; pula startowa 24 × 3 zamiast 36–48 (status: propozycja). Nie pokazuje: frajdy, czytelności, perków bez polityki bota (Lombard, Czarna, Ręka) i działających między życiami (JEDEN ZOSTAJE, ODDARTY RÓG).
+
+## 2026-11-23 · analityk · Notatki autora po playteście 22.11 – podaż ofiar, losowość, kryształy, awarie, czas, paczka uproszczeń (liczby do P-112) · [sim] + [papier]
+Scenariusz: `sim/scenariusze/notatki/` (generator `tools/sim/notatki/gen.py`) → `sim/wyniki/2026-11-2[23]-notatki-*`, zbiorczo `sim/wyniki/2026-11-22-notatki-autora/podsumowanie.md` · kopia zamrożona HEAD 32064bb + D269 etap 1 (data/scripts = repo) · 864 żyć, seedy 8000–13000 (ofiary 8000–17000), konto 16 perków i pełne, krwawy/duszny/50/50, Skazaniec, Krąg I
+Przed (konto 16): życie 490 / 837 / 603 s, Lata 9 / 21,5 / 14,5, łup/ofiarę 42 / 46 / 71, Kat 94 / 0 / 58%, chwile decyzji 6,6 / 4,4 / 5,8 na min, przerwy > 20 s 7 / 36 / 10%; źródeł piasku 10–13 (karty 49–60% u krwawego i 50/50), odpływ poza 1 s/s 530 / 305 / 745 s.
+Wynik: podaż ×1,33–1,7 → duszny życie ×0,56–0,71 (6/6 seedów), 50/50 Lata ×1,6–2,5, decyzje/min bez zmian; kolejka +4 ×1,00–1,03 (przepada 0,5–11%); jeden typ ofiary → duszny ×0,73, CV wyniku nie spada (losowość ofiar ≠ źródło rozrzutu – są nim Koperty); 2 skrajne typy = 58–73% łupu, 3 środkowe 14–32%; kryształy: tylko Kwarc = baza 3/3 botów; awarie (czas pracy ×2–3): łup ×0,15–0,4, życie ×0,89–1,51 (dochód nie kupuje czasu).
+Po (paczka P2c: 3 typy ofiar + Kwarc + schematy bez piasku + E2 z P-110 + `victims.progress_mult` 1,1 + `counter.hour_vial_limit`/`soul_wick_limit` 3): Lata 28,5 / 30 / 56, życie 841 / 921 / 1 040 s, CV życia 0,02–0,10, 0 alarmów; krwawy = duszny, 50/50 ×1,87. Weryfikacja hamulców 50/50: jeden typ ×1,25, ale duszny ×0,82 wobec bazy; Naznaczeni ×0,5 – ×2,00 (odrzucone).
+Wniosek / propozycja: P-113 – P2c jako baza „prostej gry”, przełączniki Q-338 (Naznaczeni wg czasu, wspólny limit czasu Lady, Kajdany od `years` vs `years_peak`, awaria z wyborem) (status: propozycja).
+
+## 2026-11-22 · analityk · Regrywalność – diagnoza i dźwignie (autor 22.11, liczby do P-109) · [sim] + [papier]
+Scenariusze: `sim/scenariusze/regrywalnosc/` (diagnoza, stawka_kregi, modyfikatory_runu, klauzule, kajdany_wczesniej, endless) → `sim/wyniki/2026-11-22-regrywalnosc*` · kopia zamrożona HEAD 32064bb + D269 etap 1 (sha data+scripts 79a1a6de) · 677 żyć · seedy 8000–13000 · skrypty `tools/sim/regrywalnosc/`.
+Przed (dziś):
+- Wynik dwumodalny: koniec po 10–17 min albo śnieżka (`victims.progress_mult` 1,25/300 s → Krew ×2,4/20 min, piasek +0,35 s/s).
+- Kręgi I–VII: 50/50 1/6 wygranych na każdym (35 → 79 min), krwawy i duszny 0/36.
+- Wygrywa tylko 50/50; ranking stylów ten sam w 4 z 5 postaci (postać ×0,60–1,66 życia).
+- Jaccard Maszyn między seedami 1,00, kart 0,33–0,62.
+- Kajdany w 17–23% żyć; 82% ofert z kartą darmową.
+- Życie rośnie do ok. 16 perków, potem płasko; Drzewo ok. 140 żyć.
+- Przerwy > 20 s: 10–20% / 37% / 57–60% (krwawy / duszny / hazardzista).
+Po (nadpisania w pamięci):
+- Omeny ±% (Krew/Dusze ×1,4, Próba ×1,5, fala +1): ranking bez zmian, 50/50 ×1,20–1,46.
+- Klauzule (Kajdany od startu): Blizny ×0,86–1,00 (rozrzut 0–14 pp), 3 karty darmowe.
+- Progi Niepokoju 8/16/25/35/50/70: ≥ 1 Kajdany w 83–100% żyć, życie ×0,96–1,00.
+- Endless (Próg 1000): 8/9 żyć kończy się normalnie; śnieżka do 120 min, 544 Lata, 417 Blizn; `progress_mult` 1,0 / 1,1 → koniec po 10,5 min (1 seed).
+Wniosek / propozycja: P-111 – najpierw rozbić śnieżkę, potem Klauzule z ceną z pomiaru (3/2/1 pkt, 3 karty do poprawy – Q-337), demon wcześniej, omeny jako zasady, endless z okrążeniami (+50 Lat: piasek ×1,10, +1 Kajdany, Blizny za okrążenie – Q-336), druga połowa Drzewa jako odblokowania. (status: propozycja)
+
+## 2026-11-22 · analityk · Draft perków co X Lat zamiast drzewka (autor 22.11, liczby do P-106) · [sim] + [papier]
+Scenariusz: sim/wyniki/2026-11-22-draft-vs-drzewko/ (`draft/draft_vs_drzewko`, `draft/draft_moc`) · kopia zamrożona HEAD 32064bb + D269 etap 1 (hash data+scripts 741ed0c6) + eksperymentalny bot draftu (`sim/scenariusze/draft/bot_draft_eksperyment.patch`, tylko w kopii) · 648 żyć: 3 konta (0/16/31 perków) × krwawy/duszny/50/50 × 8 seedów (8000–15000) × 9 wariantów
+Przed (drzewko kupowane, `profil`): 12 / 9 / 27 węzłów na życie, pierwszy w 52 / 82 / 64 s; życie / brak 0,89 / 1,03 / 0,89; Krew / brak 0,97 / 0,96 / 1,68; drzewko = 17 / 13 / 6% wydatków (krwawy Dusze 60%, duszny Krew 37%). Lata: 14 / 17 / 14 na życie (1,16–1,35/min); ≥ 20 Lat w 12–33% żyć.
+Po (draft – ceny 0 w pamięci, węzeł tylko na progu `years_peak`, 1 z 3 dostępnych): co 10 – 1 wybór (pierwszy 6:03–7:47), życie / brak 1,00; co 5 – 2–3 wybory (3:36–4:52), 1,00–1,03; progi Kajdan – 0; co 2 – 7–8 wyborów (1:30–3:15), życie 1,06 / 1,03 / 0,97, Krew ×1,10–1,12 (50/50 bez nadwyżki); całe drzewko gratis – duszny ×1,37, 50/50 Krew ×3,98 i 5/24 wygranych. Wybór losowy = pod styl (±0,03). Niewydane bez drzewka: duszny Krew 0,26 → 0,32–0,38, krwawy Dusze 0,26 → 0,22–0,34 (Danina 27 → 88% Dusz). [papier] 6 wyborów z 12 motywów: motyw ≥ III w 17–41%, przy 17 wyborach 85–94%.
+Wniosek / propozycja: P-107 – harmonogram rosnący (2, 4, 7, 10, 14, 18, 23, 28, 34, 40, 47…) zamiast „co 10”; karty ok. 2–3× węzła; posiadane ×3 + limit motywów; reroll za walutę mniejszościową jako nowe ujście (status: propozycja). Silnik: metryki `years_peak_cross_s`, `years_peak_end`, `drafts_n_by_x`, `spend_share_blood/_souls`, `spend_total_*`, `unspent_share_*`. Raport: `docs/balans/raporty/2026-11-22-draft-vs-drzewko/notatka.md`.
+
+## 2026-11-22 · analityk · D269 etap 1 – weryfikacja drzewka v2 w runie (Q-332, Q-334 c) · [sim]
+Scenariusze: `macierz/macierz_perki_drzewko` (przepisany pod D269), `drzewko/d269_stare_drzewko` (HEAD ebe9815), `regresja/m10_drzewko`, `drzewko/d269_wady*`, `d269_weryfikacja_{krwawy,duszny}`, `d269_strojenie` → `sim/wyniki/2026-11-22-*` · kopia zamrożona etapu 1 (logika = repo 22.11) · konta perki-0 / cheapest-16 / cheapest-31 · krwawy, duszny, 50/50 · seedy 8000–17000 (10) · 450 + 120 + 216 + 500 żyć · raport: [`raporty/2026-11-21-drzewko-w-runie/weryfikacja_etap1.md`](raporty/2026-11-21-drzewko-w-runie/weryfikacja_etap1.md).
+Przed (stare drzewko, 20 par): życie z drzewkiem / bez – krwawy 0,88, duszny 0,91, 50/50 0,77; pierwszy zakup 14–31 s; 27 / 18 / 38 zakupów na życie; wydatek 26 / 14 / 34% walut.
+Po (D269 etap 1): życie 0,88 / 1,06 / 0,88; pierwszy zakup 59 / 87 / 75 s (< 45 s w 33% żyć krwawego na kontach z perkami); 15 / 8 / 19 zakupów na 10 min; wydatek 16 / 12 / 16%; podaż ×0,99 / ×1,07 / ×1,32; Krew ×1,00 / ×1,02 / **×1,37** („wszystko” 50/50 ×1,71); Złom ×0,95–1,19; wlewy maks. 2:00; czas stały maks. 0,009 s/s; cykl maks. −17%; drenaż 0–10 min 0,5–1,4 s/s (D258 czerwone, nie przez drzewko). Martwe: TYGIEL 1%, ŻELAZNE SZCZĘKI 2%, PRASA 4%, NAMASZCZENIE 4%. Regresja m10 PRZECHODZI (216/216, DOUBLE +0,58 pp).
+Weryfikacja (pary): krwawy z rezerwą 300 Dusz ×1,18 (→ ×1,03 vs bez drzewka); ŁAŃCUCH bez DZIESIĘCINY – duszny 40 → 85% żyć, Okup 3 → 5, życie ×1,00; DZIESIĘCINA 0 – 50/50 Krew ×1,84 → ×1,64; KEYSTONE ×0,6 i Dusze k0 50 – bez poprawy.
+Wniosek / propozycja: P-105 (ŁAŃCUCH bez DZIESIĘCINY – zweryfikowane; DZIESIĘCINA co 2. falę – częściowo; ceny bez zmian). Silnik: metryki D269 w `metrics.py`, chciwy na nowych id, izolacja regresji m2–m9 + v3 (`price_mode: formula`). Nie do zmierzenia do etapu 2: A-T1, ZATOR, ZMIANA NOCNA, warunkowe +1. (status: propozycja)
+
+## 2026-11-21 · analityk + projektant perków · Pakiet A „duszny skaluje” (tylko liczby) · [sim]
+Scenariusz: `style/duszny_pakiet` → `sim/wyniki/2026-11-21-duszny-skalowanie-pakiet` · gra 71a28db + Mechanik 19.–20.11 (kopia zamrożona) · warianty słaby/średni/mocny vs B+dusze · konta 0/8/24/pełne · 4 seedy, 192 życia.
+Przed: duszny pełne drzewo 20 min, 0/4, Lata 20–30 min 2,3/min, piasek 16 s/min.
+Po: słaby 24 min / średni 21 / mocny 32 min, 0/12 wygranych, Lata 20–30 min 1,7–2,4/min; 50/50 4/4 we wszystkich, mocny: piasek 30–45 min 63 → 79 s/min; konta 0/8 – 0 wygranych ✓.
+Wniosek / propozycja: liczby wydłużają życie dusznego, nie dają Lat ani wygranych → P-104 (Czuwanie + Destylarnia Lat + Jubiler), przełączniki Q-328.
+
+## 2026-11-21 · analityk · Drzewko Maszyny w runie – diagnoza pod przeprojektowanie (autor 21.11) · [sim] + [papier]
+Scenariusz: `drzewko/podaz_vs_tempo` → `sim/wyniki/2026-11-21-drzewko-podaz-vs-tempo` (24 życia, perki-0, bez drzewka, seedy 8000–10000) + `2026-11-19-macierz-perki-drzewko` (udziały węzłów) · HEAD ebe9815 + dirty · raport: [`raporty/2026-11-21-drzewko-w-runie/analiza.md`](raporty/2026-11-21-drzewko-w-runie/analiza.md)
+Przed: 45/70 węzłów to drabinki „+X%” na 12 statach; pierwszy zakup 15–26 s (cel D255 ≥ 45 s); bot kupuje 25–35 węzłów/życie, HOOK/FLOOR ~100%; drzewko skraca życie w 10/12 komórek (krwawy −18%, duszny −15%).
+Pomiar: cykl ×0,57 przy podaży bazowej – krwawy ofiary/min 17,0 → 15,8, bezczynność 0,33 → 0,56 (tempo martwe, 18 węzłów); podaż ×2 – ofiary/min ×1,63, Krew/min ×1,93, życie 648 → 587 s (dochód nie kupuje czasu). Papier: miks ofiar = suma zerowa walut (każda zwykła ofiara 20 Krew+Dusze), czoło fali +32% Krwi vs ×2 +7%; podaż drzewka ×1,5, z Ladą i Latami ×10; Lata z Naznaczonych rosną liniowo z podażą; zapas drenażu na pełnej inwestycji 0,22 s/s → drzewko ≤ 0,07 s/s stałego czasu.
+Wniosek / propozycja: limity i ceny orientacyjne (baza ×2,5) w raporcie; 5 próśb do Mechanika po decyzji o kształcie drzewka (status: diagnoza dla autora i Projektanta).
+
+## 2026-11-21 · analityk · Skalowanie stylów w czasie życia (nowa metryka `rate_by_phase`) · [sim]
+Scenariusz: `style/skalowanie` → `sim/wyniki/2026-11-20-skalowanie-stylow` · gra 71a28db + Mechanik 19.–20.11 (kopia zamrożona) · pakiet P-103 + Spowiednik w Duszach · konta cheapest-24 i pełne · 6 seedów, 36 żyć.
+Przed: brak pomiaru tempa w czasie (tylko średnie na życie).
+Po: duszny – Dusze/min 5–10 → 30–45 min ×3,1 (839 → 2 616), ale piasek dodany 52 → 17 s/min i Lata 2,0 → 3,0/min; życie 23 min, 0/12 wygranych. Krwawy – Krew ×3,6, piasek 67 → 39 s/min, Lata ~3/min, 2/12. 50/50 – piasek stały ~65 s/min, Lata 1,3 → 4,5/min, 11/12.
+Wniosek / propozycja: duszny skaluje walutę, nie przetrwanie – brakuje zamiany Dusz na czas/Lata rosnącej z czasem życia. Zlecone: Badacz (`docs/research/tematy/duszny-skalowanie-alembik-jubiler.md`), Projektant (`docs/perki/propozycja_2026-11-21_duszny_skalowanie.*`) – Alembik tylko dla dusznego, Jubiler (kryształy z zabicia).
+
+## 2026-11-20 · analityk · Q-325: Spowiednik w Duszach + Lata Naznaczonego w Chórze · [sim]
+Scenariusz: `macierz/q325_duszny` → `sim/wyniki/2026-11-19-q325-duszny` · gra 71a28db + Mechanik 19.–20.11 (Q-322, Q-325) · baza = mechaniki + perki Projektanta (P-103) · konta 0/8/16/24 perków + pełne · 4 seedy, 300 żyć.
+Przed: duszny 8–13 min, 0 wygranych; krwawy 16–21 min, 25% przy 24 perkach; 50/50 50–100%.
+Po: Spowiednik w Duszach – krwawy pełne drzewo 16 → 36,5 min (99 Lat, 25%), 24 perki 18 → 38 min; duszny 13 → 20 min (0 wygranych); 50/50 ≈ bez zmian (43 min, 100%). Lata w Chórze co 30/60 s („zamiast rat”) – duszny 24 perki 1,5 → 0,7 Lat/min (bot nie kieruje Naznaczonego do Chóru), 50/50 do 76 min. Konta 0/8 perków 0 wygranych ✓. Decyzja autora 20.11: krwawy = duszny, 50/50 trudniejszy.
+Wniosek / propozycja: wdrożyć Spowiednika w Duszach (P-103 pkt 1 – zweryfikowane); Q-327 (bot: Naznaczony do Chóru) przed powtórką D2; hamulec 50/50 – następny pomiar.
+
+## 2026-11-20 · analityk + projektant perków · Perki przeżycia (propozycja 20.11) + strojenie nowych mechanik (P-102) + koszt Spowiednika · [sim]
+Scenariusze: `macierz/p102_strojenie`, `macierz/perki_przezycia`, `macierz/perki_przezycia_spowiednik` → `sim/wyniki/2026-11-19-*` · gra 71a28db + Mechanik 19.–20.11 (sieć Chóru, akcje Koryta, Q-322), kopie zamrożone · konta 0–31 perków + pełne · krwawy/duszny/50/50 · 3–4 seedy (162 + 216 + 48 żyć).
+Przed: macierz 19.11 – 40/1 224 wygranych, duszny 0, życie 8,5–14 min.
+Po: P-102 pkt 2–3 – małe zyski (Koryto większe: krwawy 31 perków 9,5 → 16 min; Chór 0,3: duszny 16 perków 11,7 → 14 min), szum 3 seedów. Perki Projektanta + mechaniki: konta 0/8 perków 0 wygranych ✓; 50/50 z 24 perkami 50%, z pełnym drzewem 100% (36–46 min); krwawy 25% (24 perki), życie 16–21 min; duszny 0 (8–13 min). Utrzymanie Spowiednika 0 s: duszny 12–13 → 18–19 min, Lata 1,6/min; 50/50 też zyskuje (36 → 45 min).
+Czego symulacja nie pokazuje: utrzymania w Duszach (brak w kodzie – emulacja kosztem 0), perków po statach (Koryto z perka, Chór %), człowieka.
+Wniosek / propozycja: P-103 (Spowiednik w Duszach – Q-325 a; silnik Lat dusznego D2 – Q-325 b; perki globalne → stylowe; hamulec 50/50).
+
+## 2026-11-19 · analityk · Macierz perki globalne × drzewko Maszyny × styl × nowe mechaniki – ile gier wygrywanych po jakich perkach · [sim]
+Scenariusz: `sim/scenariusze/macierz/macierz_perki_drzewko.yaml` (generowany; konta `sim/profile_meta/perki-*.json` z `tools/sim/perk_orders.py`) → `sim/wyniki/2026-11-19-macierz-perki-drzewko` · raport: [`raporty/2026-11-19-perki-drzewko-wygrane/raport.html`](raporty/2026-11-19-perki-drzewko-wygrane/raport.html) · gra 1fda56d + Mechanik 19.11 (niezacommitowane), kopia zamrożona · 1 224 życia, seedy 8000–10000, ~75 min przy 10 procesach (pod caffeinate).
+Przed: kampanie 16.11 – wygrywał tylko 50/50 + Klepsydra; nowe mechaniki niezmierzone razem.
+Po: konto nowe 0/204 ✓; razem 40 wygranych (50/50 34, krwawy 6 – nowe mechaniki, 16 perków; duszny 0); wygrane życia 25–54 min (mediana 38) ✓; życie 8,5 → 14 min od 0 do 31 perków; 24 perki 0/288; drzewko „duszne” 25 z 40 wygranych. Koryto: krwawy 2,8 nagrody/życie, 50/50 i duszny 0; krwawy +17% życia, Lata 1,4/min bez zmian; duszny 1,9 → 1,4 Lat/min.
+Czego symulacja nie pokazuje: UI Koryta (brak), decyzje człowieka, wybór Paktu.
+Wniosek / propozycja: P-102 (Pokuta-only zrywa Passę – Q-322; Lata dusznych z Próby + wyłączność przez Passę; sweep Chóru i Koryta), P-101 C (górne perki).
+
 ## 2026-11-16 · analityk · Kampanie z perkami: czy rozwinięte Drzewo Blizn otwiera wygraną (autor 16.11) · [sim]
 Scenariusze: `kampanie/kampania_perki` (generowany z `tools/sim/perk_orders.py`), `kampanie/konto_pelne` (`sim/profile_meta/konto-pelne.json`), `kampanie/meta_odplyw` → `sim/wyniki/2026-11-16-*` · gra HEAD f38fd03 + Q-308 (zamrożona kopia) · krwawy / duszny / pol-na-pol · seedy 8000–13000 · 48 sesji × 25 żyć + 72 + 72 życia.
 Przed: brak kampanii z różnymi ścieżkami perków; profile botów kupowały 14–18 z 34 perków.
@@ -295,3 +377,15 @@ Scenariusz: sim/wyniki/2026-11-15-feedback-lada/ (`ujscie`, `ujscie-kc`, `press-
 Przed: Krew niewydana 81–87% zarobionej; Danina spłacona 69% (bot bez rezerwy); stos Upust + Okup + `hook_rc_3`: mediana 918 s, p90 2027 s, max 3143 s, > 900 s w 54% żyć.
 Po: +1 SLOT + Upust → niewydane 49–57%, życie ON/OFF ×0,87 (późne 0,65 – koszt piasku budów; Zsyp 0,27 ofiary/s, +1 SLOT nie daje dochodu); Prasa 3:1 → 15:1 przy 12 zakupach; Hartowanie ×1,01 Krwi (zlew bez efektu); odblokowanie Prasy/Hartowania 270 s piasku (Z1). Rezerwa na Daninę 40 s: 100% spłat (z Ladą ON 49% → 98%), życie ×1,20. P-095 (nadpisanie `hook_rc_3.extra.0.value` = 7,5): > 900 s 33%, max 2329 s – niewystarczające; `extra` = 0 (cap 15): > 900 s 17%, max 1323 s, mediana −29%; limit Okupu 30% bez efektu.
 Wniosek / propozycja: P-095 zaktualizowana (cap 22,5 odrzucony, cap 15 zweryfikowany, decyzja autora o premii węzła); P-098 (Hartowanie), Q-307 (miks rodzin w `fill_slots`) (status: propozycja). Nowe metryki `lada_*`, `life_tail_900` w `tools/sim/metrics.py`.
+
+## 2026-11-22 · analityk · uproszczenie: użycie mechanik, rytm decyzji, przepływy, parametry sklepu (autor 22.11, P-108/P-110) · [sim] + [papier]
+Scenariusz: sim/wyniki/2026-11-22-uproszczenie/ (`uproszczenie/uzycie_baza`, `ablacje_<bot>`, `kombi_<bot>`, `schematy_bez_piasku`; generator i analiza `tools/sim/uproszczenie/`) · kopia zamrożona HEAD 32064bb + D269 etap 1 (hash 741ed0c6) + łatka pomiarowa `BT_AVAIL` tylko w kopii · 1 272 żyć, seedy 8000–15000, konta perki-0/16/31 (baza), perki-0/16 (A/B), krwawy/duszny/50/50
+Przed (baza): życie 556 / 708 / 632 s; 10–18 opcji za walutę naraz, 4,4–7,8 zakupów/min, 56–94 zakupy na życie, 9–11 systemów; po 10. min decyzje −21–44%, przerwy > 20 s 43–60% czasu; Danina nieopłacona 35–70%; Złom wydany 9–17%.
+A/B „bez X” (życie bez / z, krwawy/duszny/50/50): Klucze i Alembik 1,00; pomocnicy 1,08/1,01/1,00; Szał 1,01 (37% Krwi); Łaska 0,99; schematy 1,69/1,13/1,50; Danina 1,10/1,05/1,55; Upust 0,89/–/0,92; Okup –/0,82/0,88; Chór dusznego 0,79; Koperty 0,88/1,04/1,00. Emulacja: bez Kopert + T1/T2 = 0,98/1,13/1,23; + 5 martwych wyciętych = 1,14/1,03/1,20.
+Po (nadpisanie `schematics.cost.tier2/tier2_series/tier3.sand_s` = 0): życie ×1,28/1,06/1,10, 0 alarmów.
+Wniosek / propozycja: P-110 – wycięcia (Klucze, Alembik, Złom, Szał/Łaska w obecnej formie), schematy bez piasku, sklep-taśma 4 sloty × 1 slot/15 s, ceny 10/25/50 s dochodu, ~1,9 zakupu/min, 18–23 przedmioty na życie [papier] (status: propozycja).
+
+## 2026-11-23 · analityk · momenty do klipów promo (Próba, Czarna Koperta, Krew, Kajdany, śmierć) · [sim]
+Scenariusz: sim/wyniki/2026-11-23_promo_momenty.md · HEAD 32064bb + drzewo robocze (hash data+scripts 13e52c1d1680) · 131 żyć (konto nowe + konto-pelne), strumień `trials` seedy 1–3000
+Wynik: seria Próby i karty Kopert zależą tylko od seeda (zweryfikowane na 2 botach i `--bot-seed`); Próba 49,6% przeżyć / 120 000 rzutów; Scena Demona 0/131 (szczyt 41/100 Lat); gra z ekranem nie przyjmuje seeda – propozycja flagi debug `--seed` albo sondy `promo_replay` (bez zmian w grze).
+Wniosek / propozycja: brak zmiany balansu; do Reżysera – sposób nagrania (status: propozycja).

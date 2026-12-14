@@ -8,6 +8,12 @@ extends VBoxContainer
 const REFRESH_S := 0.5
 const ICON := Vector2(16, 16)
 
+## Rama panelu 19.11.2026: kolumny po bokach klepsydry we wnęce łuku – wycinek listy (`first`, `limit`; 0 = wszystkie)
+## i plakietka pionowa (`stacked`: ikona nad `×n`, `×1` pomijane), żeby nie nachodziła na sztandary ramy.
+var first := 0
+var limit := 0
+var stacked := false
+
 var _clock := REFRESH_S
 var _sig := ""
 
@@ -31,6 +37,7 @@ func _process(delta: float) -> void:
 func render(chips: Array) -> void:
 	var list: Array = EffectChips.group_penalties(chips).filter(func(c: Dictionary) -> bool:
 		return EffectChips.is_penalty(c))
+	list = list.slice(first, first + limit if limit > 0 else list.size())
 	var sig := JSON.stringify(list) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
@@ -38,15 +45,21 @@ func render(chips: Array) -> void:
 	UiBits.clear(self)
 	visible = not list.is_empty()
 	for c: Dictionary in list:
-		var b := J4Box.make([[Pal.INK, 2], [Pal.SCAB, 2]], Pal.VOID, 0, Vector4(4, 3, 6, 3))
+		var b := J4Box.make([[Pal.INK, 2], [Pal.SCAB, 2]], Pal.VOID, 0,
+			Vector4(3, 3, 3, 3) if stacked else Vector4(4, 3, 6, 3))
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
-		var row := UiBits.hbox(4)
+		var row: BoxContainer = UiBits.vbox(2) if stacked else UiBits.hbox(4)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		var mini := StringName("icon_%s_mini" % str(c.get("id", "")))
-		if UiAssets.has(mini):
-			row.add_child(UiAssets.boxed(mini, ICON))
-		else:
-			row.add_child(CardBits.sprite(StringName(str(c.get("icon_id", ""))), ICON))
-		row.add_child(UiBits.label("×%d" % int(c.get("n", 1)), &"LabelLabel", Pal.BONE))
+		var ic: Control = UiAssets.boxed(mini, ICON) if UiAssets.has(mini) \
+			else CardBits.sprite(StringName(str(c.get("icon_id", ""))), ICON)
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		row.add_child(ic)
+		var n := UiBits.label("×%d" % int(c.get("n", 1)), &"LabelLabel", Pal.BONE)
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.visible = not stacked or int(c.get("n", 1)) > 1  # pionowa: `×1` pomijane (pełny tekst w podpowiedzi)
+		row.add_child(n)
 		b.add_child(row)
 		b.tooltip_text = EffectChips.penalty_tip(c)
 		add_child(b)

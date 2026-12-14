@@ -1,0 +1,17 @@
+# Analityk 23.11 – czy Danina zjada mnozniki dochodu
+nazwa: "perki-audyt-dochod-danina"
+hipoteza: "Mnoznik dochodu nie wydluza zycia, bo Danina (kwota = biezacy dochod) i zakupy go zjadaja; bez Daniny blood/souls x1,5 daje >= +10% zycia"
+kryterium: "(bez-daniny+X)/(bez-daniny) >= 1,10 przy X/baza <= 1,05"
+typ: "ab"
+warianty: [{"_etykieta": "baza"}, {"_etykieta": "blood×1,5", "characters/condemned.boon": [{"type": "stat_mod", "stat": "blood_mult", "op": "mult", "value": 1.5}]}, {"_etykieta": "souls×1,5", "characters/condemned.boon": [{"type": "stat_mod", "stat": "souls_mult", "op": "mult", "value": 1.5}]}, {"_etykieta": "bez-daniny", "tribute.enabled": false}, {"_etykieta": "bez-daniny+blood×1,5", "tribute.enabled": false, "characters/condemned.boon": [{"type": "stat_mod", "stat": "blood_mult", "op": "mult", "value": 1.5}]}, {"_etykieta": "bez-daniny+souls×1,5", "tribute.enabled": false, "characters/condemned.boon": [{"type": "stat_mod", "stat": "souls_mult", "op": "mult", "value": 1.5}]}]
+postacie: ["condemned"]
+boty: ["krwawy", "duszny", "pol-na-pol"]
+meta: {"profil": "perki-0"}
+krag: 0
+tryb: "szybki"
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki: ["life_length_s", "years_peak_end", "blood_per_min", "souls_per_min", "scars_per_life", "won", "actions_rejected"]
+wiersze: ["life_length_s", "years_peak_end", "blood_per_min", "souls_per_min", "scars_per_life", "won"]
+kontrole: [{"nazwa": "ODRZUCONE AKCJE BOTA", "metryka": "actions_rejected", "zakres": [0, 0]}]

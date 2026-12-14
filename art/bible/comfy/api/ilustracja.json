@@ -1,0 +1,513 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sd_xl_base_1.0.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "pixel-art-xl.safetensors",
+   "strength_model": 0.4,
+   "strength_clip": 0.4
+  }
+ },
+ "3": {
+  "class_type": "IPAdapterModelLoader",
+  "inputs": {
+   "ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+  }
+ },
+ "100": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_blood_flask.png"
+  }
+ },
+ "102": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_blood_soul_chalices.png"
+  }
+ },
+ "103": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "100",
+    0
+   ],
+   "image2": [
+    "102",
+    0
+   ]
+  }
+ },
+ "104": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_butchers_hook.png"
+  }
+ },
+ "105": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "103",
+    0
+   ],
+   "image2": [
+    "104",
+    0
+   ]
+  }
+ },
+ "106": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_call_the_innocent.png"
+  }
+ },
+ "107": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "105",
+    0
+   ],
+   "image2": [
+    "106",
+    0
+   ]
+  }
+ },
+ "108": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_call_the_wicked.png"
+  }
+ },
+ "109": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "107",
+    0
+   ],
+   "image2": [
+    "108",
+    0
+   ]
+  }
+ },
+ "110": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_candour.png"
+  }
+ },
+ "111": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "109",
+    0
+   ],
+   "image2": [
+    "110",
+    0
+   ]
+  }
+ },
+ "112": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_garnet.png"
+  }
+ },
+ "113": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "111",
+    0
+   ],
+   "image2": [
+    "112",
+    0
+   ]
+  }
+ },
+ "114": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_gears_pipes.png"
+  }
+ },
+ "115": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "113",
+    0
+   ],
+   "image2": [
+    "114",
+    0
+   ]
+  }
+ },
+ "116": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_hourglass_skull.png"
+  }
+ },
+ "117": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "115",
+    0
+   ],
+   "image2": [
+    "116",
+    0
+   ]
+  }
+ },
+ "118": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_oiled_gears.png"
+  }
+ },
+ "119": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "117",
+    0
+   ],
+   "image2": [
+    "118",
+    0
+   ]
+  }
+ },
+ "120": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_quartz.png"
+  }
+ },
+ "121": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "119",
+    0
+   ],
+   "image2": [
+    "120",
+    0
+   ]
+  }
+ },
+ "122": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_quiet_sand.png"
+  }
+ },
+ "123": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "121",
+    0
+   ],
+   "image2": [
+    "122",
+    0
+   ]
+  }
+ },
+ "124": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_sand_bowl.png"
+  }
+ },
+ "125": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "123",
+    0
+   ],
+   "image2": [
+    "124",
+    0
+   ]
+  }
+ },
+ "126": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_scrap_handful.png"
+  }
+ },
+ "127": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "125",
+    0
+   ],
+   "image2": [
+    "126",
+    0
+   ]
+  }
+ },
+ "128": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_scrap_heap.png"
+  }
+ },
+ "129": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "127",
+    0
+   ],
+   "image2": [
+    "128",
+    0
+   ]
+  }
+ },
+ "130": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_shuffle_the_line.png"
+  }
+ },
+ "131": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "129",
+    0
+   ],
+   "image2": [
+    "130",
+    0
+   ]
+  }
+ },
+ "132": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_stroke_of_luck.png"
+  }
+ },
+ "133": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "131",
+    0
+   ],
+   "image2": [
+    "132",
+    0
+   ]
+  }
+ },
+ "134": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_tithe.png"
+  }
+ },
+ "135": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "133",
+    0
+   ],
+   "image2": [
+    "134",
+    0
+   ]
+  }
+ },
+ "136": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_whetstone.png"
+  }
+ },
+ "137": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "135",
+    0
+   ],
+   "image2": [
+    "136",
+    0
+   ]
+  }
+ },
+ "5": {
+  "class_type": "IPAdapterAdvanced",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "ipadapter": [
+    "3",
+    0
+   ],
+   "image": [
+    "137",
+    0
+   ],
+   "clip_vision": [
+    "4",
+    0
+   ],
+   "weight": 0.5,
+   "weight_type": "linear",
+   "combine_embeds": "average",
+   "start_at": 0.0,
+   "end_at": 1.0,
+   "embeds_scaling": "V only"
+  }
+ },
+ "6": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bt_wzor_przedmiot_hourglass_skull.png"
+  }
+ },
+ "7": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "6",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 512,
+   "height": 464,
+   "crop": "disabled"
+  }
+ },
+ "8": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "7",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "9": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "2",
+    1
+   ],
+   "text": "painterly pixel art game object, isolated single object, silhouette first, simplified symbolic handcrafted object, large simple masses, heavy carved form, matte materials, soft broad diffuse light, restrained palette of deep red, dirty white, charcoal, cold gray, muted brown, desaturated green, object resting on a small dark stone slab or ground, small warm candle as accent, plain pure black background, no frame, no text, readable when downscaled, dark mystical ritualistic mood, ancient cursed relic from a demon's cellar, single light source revealing the object from darkness, quiet and ominous, beauty through restraint, painterly pixel art, digital painting reduced to pixel art, large brush strokes, large readable pixel clusters, soft broad diffuse lighting, simple heavy carved forms, strong simple silhouette, minimal texture, minimal detail, restrained desaturated palette of cold gray, charcoal, black, deep crimson, aged brown, bone, muted violet, desaturated green, warm candle orange accents, low contrast, ancient ritualistic dark world, heavy and grounded, more painterly and less detailed than the input, large soft brush strokes, broad simple shapes, TEMAT: an hourglass with dark sand, a skull and a melting candle beside it"
+  }
+ },
+ "10": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "2",
+    1
+   ],
+   "text": "photo, photorealistic, 3d render, hd illustration, comic book, thick ink outlines, cel shading, anime, cartoon, cute, chibi, neon, vibrant colors, pure white highlights, rim light, sharp reflections, hard shadows, dithering, checkerboard, pixel noise, excessive detail, intricate ornament, scratches, cracks texture, text, watermark, signature, detailed face, realistic anatomy, muscles, individual fingers, embroidery, tiny decorations, accessories, polished metal, shiny armor, dramatic lighting, cinematic light, separately lit, tiny highlights, high frequency detail, multiple figures, concept art, painting, inventory illustration, fine lines, tiny details, sharp texture, text, letters, frame"
+  }
+ },
+ "11": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "5",
+    0
+   ],
+   "positive": [
+    "9",
+    0
+   ],
+   "negative": [
+    "10",
+    0
+   ],
+   "latent_image": [
+    "8",
+    0
+   ],
+   "seed": 7,
+   "steps": 25,
+   "cfg": 6.0,
+   "sampler_name": "dpmpp_2m",
+   "scheduler": "karras",
+   "denoise": 0.4
+  }
+ },
+ "12": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "11",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "13": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ],
+   "filename_prefix": "bt/ilustracja"
+  }
+ }
+}

@@ -55,9 +55,9 @@ func test_helper_sprite_hd_feet() -> void:
 	for cls: String in ["executioner", "confessor"]:
 		var hv := _helper(cls)
 		var r := _sprite_of(hv)
-		assert_eq(hv.sprite_id(), StringName("helper_%s_small_hd" % cls), "%s: przód w spoczynku (HD)" % cls)
+		assert_eq(hv.sprite_id(), StringName("helper_%s_small" % cls), "%s: przód w spoczynku (nowy styl)" % cls)
 		assert_eq(r.size.y, hv.fig_h(), "%s: wysokość postaci = FIG_H" % cls)
-		assert_eq(r.texture_filter, CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "%s: liniowo z mipmapami" % cls)
+		assert_eq(r.texture_filter, CanvasItem.TEXTURE_FILTER_LINEAR, "%s: liniowo (nowy styl)" % cls)
 		assert_eq(r.position + r.pivot_offset, Vector2(HelperView.SIZE.x * 0.5, HelperView.SIZE.y),
 			"%s: stopy w środku dolnej krawędzi" % cls)
 	assert_gt(_helper("executioner").fig_h(), _helper("confessor").fig_h(), "Kat wyższy od Spowiednika")
@@ -66,10 +66,10 @@ func test_helper_sprite_hd_feet() -> void:
 func test_helper_walk_back_pose() -> void:
 	var hv := _helper("confessor")
 	hv.walk(Vector2(-40, -120), 2.0)
-	assert_eq(hv.sprite_id(), &"helper_confessor_back_hd", "w górę ekranu: tył")
+	assert_eq(hv.sprite_id(), &"helper_confessor_small", "w górę ekranu: przodem (nowy styl bez _back)")
 	assert_true(_sprite_of(hv).flip_h, "w lewo: flip_h")
 	hv._process(1.5)  # powrót – w dół i w prawo
-	assert_eq(hv.sprite_id(), &"helper_confessor_small_hd", "powrót w dół: przód")
+	assert_eq(hv.sprite_id(), &"helper_confessor_small", "powrót w dół: przód")
 	assert_false(_sprite_of(hv).flip_h, "powrót w prawo: bez lustra")
 
 
@@ -81,7 +81,7 @@ func test_helper_hit_time_from_effects() -> void:
 
 func test_helper_action_and_motion() -> void:
 	var hv := _helper("executioner")
-	assert_eq(hv.sprite_id(), &"helper_executioner_small_hd", "Kat zawsze pełny (D270)")
+	assert_eq(hv.sprite_id(), &"helper_executioner_small", "Kat zawsze pełny (D270)")
 	hv.play_action(&"execute")
 	assert_true(hv.is_acting(), "execute: efekt w kodzie")
 	var mat := _sprite_of(hv).material as ShaderMaterial

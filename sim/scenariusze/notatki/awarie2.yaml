@@ -1,0 +1,100 @@
+# Wygenerowane: tools/sim/notatki/gen.py (autor 22.11.2026 – notatki po playteście).
+nazwa: notatki-awarie2
+hipoteza: Maszyny mają zapas przepustowości – awaria ×2–3 czasu pracy kosztuje mniej niż 15% życia
+kryterium: life_length_s i łup/min parami; wave_lost_share
+typ: ab
+warianty:
+- _etykieta: baza
+- _etykieta: czas-pracy-x2
+  machines/acid_vat.work_time_s: 24.0
+  machines/blood_jar.work_time_s: 22.0
+  machines/breath_chamber.work_time_s: 32.0
+  machines/cage_of_shame.work_time_s: 24.0
+  machines/clock_collar.work_time_s: 16.0
+  machines/coil_of_fate.work_time_s: 28.0
+  machines/glass_walk.work_time_s: 14.0
+  machines/great_wheel.work_time_s: 30.0
+  machines/iron_maiden.work_time_s: 20.0
+  machines/key_chest.work_time_s: 10.0
+  machines/needle_chair.work_time_s: 18.0
+  machines/sand_cage.work_time_s: 12.0
+- _etykieta: czas-pracy-x3
+  machines/acid_vat.work_time_s: 36.0
+  machines/blood_jar.work_time_s: 33.0
+  machines/breath_chamber.work_time_s: 48.0
+  machines/cage_of_shame.work_time_s: 36.0
+  machines/clock_collar.work_time_s: 24.0
+  machines/coil_of_fate.work_time_s: 42.0
+  machines/glass_walk.work_time_s: 21.0
+  machines/great_wheel.work_time_s: 45.0
+  machines/iron_maiden.work_time_s: 30.0
+  machines/key_chest.work_time_s: 15.0
+  machines/needle_chair.work_time_s: 27.0
+  machines/sand_cage.work_time_s: 18.0
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil: perki-cheapest-16
+krag: 1
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+- 13000
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki:
+- life_length_s
+- years_peak
+- won
+- blood_per_min
+- souls_per_min
+- wave_lost_share
+- actions_rejected
+wiersze:
+- life_length_s
+- years_peak
+- won
+- scars_per_life
+- blood_total
+- souls_total
+- blood_per_min
+- souls_per_min
+- victims_arrived_per_min
+- victims_per_min
+- wave_lost_share
+- automation_share
+- placed_by_player
+- helper_placed_victims
+- family_share
+- currency_by_source
+- sand_added_by_source
+- crystals_gained
+- crystals_inserted_by_kind
+- crystals_unused_share
+- rare_victims
+- marked_total
+- years_by_source
+- machine_idle_share
+- ring_max_used
+- upgrades_bought
+- trial_count
+- kills
+- spared
+- loot_by_family
+- actions_rejected
+cele:
+- life_length_s
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

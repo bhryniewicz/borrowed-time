@@ -4,13 +4,16 @@
 # (D255: chipy `cost` – kropla Krwi / płomyk Duszy, dopłata piasku NOTABLE/KEYSTONE; brak środków: liczba `alarm` +
 # `YOU HAVE n`), przycisk `INSTALL · 20` z ikoną waluty (ButtonLg) →
 # `install_requested` (ekran woła `GameAPI.decide(buy_upgrade)`); zablokowany przycisk z powodem.
+# D269 (Q-330): nagłówek `GAŁĄŹ · RING k` + charakter węzła (FLAT / CONDITIONAL / WITH A FLAW / NOTABLE / KEYSTONE)
+# zamiast rangi; stan `planned` – `NOT YET FORGED` (karta i przycisk); warunkowy zamontowany – `ACTIVE` / `COLD`
+# + licznik; wiersz `NEXT · <nazwa>` (następny pierścień toru, `next_name` od ekranu).
 class_name NodeCard
 extends VBoxContainer
 
 signal install_requested(id: String)
 
 const W := 436
-const PREVIEW_S := 4
+const PREVIEW_S := 3  # D269: ×3 (płytka 72 px) – karta mieści listę wymagań i BACK w 1080 px
 
 var _id := ""
 
@@ -59,22 +62,23 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 			else tr("UI_UT_RING_FMT").format({"branch": CogBits.branch_name(str(n.get("branch", ""))),
 			"k": int(n.get("ring", 0)) + 1})
 		head.add_child(_grow(UiBits.label(where, &"LabelLabel", Pal.BONE_SHADE)))
-		var dot := ColorRect.new()
-		dot.color = CogBits.rank_color(int(n.get("rank", 1)))
-		dot.custom_minimum_size = Vector2(12, 12)
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		head.add_child(dot)
-		var tier := tr("UI_UT_TIER_FMT").format({"r": CogBits.ROMAN[clampi(int(n.get("rank", 1)), 0, 5)]})
-		head.add_child(UiBits.label(tier, &"LabelLabel", Pal.BONE_SHADE))
+		# D269: ranga I–V odpada – w nagłówku charakter węzła (kształt płytki) zamiast TIER
+		var sk := "UI_UT_STYLE_%s" % str(n.get("style", "flat")).to_upper()
+		if CogBits.kind_of(n) != "normal":
+			sk = "UI_UT_KIND_%s" % CogBits.kind_of(n).to_upper()
+		var stl0 := UiBits.label(tr(sk), &"LabelLabel", Pal.BONE_SHADE)
+		stl0.uppercase = true
+		head.add_child(stl0)
 	col.add_child(head)
 	# podgląd ×4 na siatce + nazwa, wartość, stan
 	var row := UiBits.hbox(20)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var frame := SchemBits.box(Pal.VOID, 3, Vector4(6, 6, 6, 6), Pal.BONE if st != "locked" else Pal.PANEL)
+	var frame := SchemBits.box(Pal.VOID, 3, Vector4(6, 6, 6, 6), Pal.BONE if st in ["installed", "available", "poor"]
+		else Pal.PANEL)
 	var g := GearNode.new()
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cpx := CogBits.canvas_of(n)
-	var gs := PREVIEW_S if cpx <= 32 else (3 if cpx <= 48 else 2)
+	var gs := PREVIEW_S if cpx <= 32 else 2
 	g.setup(n, st, gs)
 	frame.add_child(g)
 	row.add_child(frame)
@@ -95,12 +99,17 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 		info.add_child(UiBits.label(CogBits.node_value(n, false), &"LabelPlaque"))
 		var reqs: Array = n.get("requirements", []) if st != "installed" else []
 		var blocked := st == "locked" and not reqs.is_empty() and not UpgradeTreeScreen.req_met(reqs)
+		var planned := st == "planned" or bool(n.get("planned", false)) and st != "installed"
 		var st_key := "UI_UT_STATE_LOCKED_REQ" if blocked else "UI_UT_STATE_%s" % st.to_upper()
+		if planned:  # D269: węzeł [N] – efekt zamówiony, niekupowalny
+			st_key = "WHY_PLANNED"
+		elif st == "installed" and str(n.get("style", "")) == "cond":  # żar / zimny + licznik
+			st_key = ""
 		if st == "poor" and CogBits.short_of(str(act.get("why_disabled", ""))) != "":  # D255: której waluty brakuje
 			st_key = "WHY_%s" % str(act["why_disabled"]).to_upper()
-		var stl := UiBits.label(tr(st_key),
+		var stl := UiBits.label(tr(st_key) if st_key != "" else UpgradeTreeScreen._cond_text(n),
 			&"LabelLabel",
-			Pal.ALARM if st == "poor" else (Pal.BONE if st != "locked" else Pal.FLESH))
+			Pal.ALARM if st == "poor" else (Pal.BONE if st in ["installed", "available"] else Pal.FLESH))
 		stl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		stl.custom_minimum_size = Vector2(200, 0)
 		info.add_child(stl)
@@ -118,6 +127,13 @@ func show_node(n: Dictionary, act: Dictionary, sand_s: float) -> void:
 	if CogBits.is_hub(n):
 		return
 	col.add_child(_total_row(n))
+	if str(n.get("next_name", "")) != "":  # D269 §6.2 pkt 3: zapowiedź następnego pierścienia toru
+		var nx := UiBits.label(tr("UI_UT_NEXT_FMT").format({"name": str(n["next_name"])}), &"LabelLabel",
+			Pal.FLESH_DARK if bool(n.get("next_planned", false)) else Pal.BONE_SHADE)
+		nx.uppercase = true
+		nx.autowrap_mode = TextServer.AUTOWRAP_WORD
+		nx.custom_minimum_size = Vector2(W - 38, 0)
+		col.add_child(nx)
 	col.add_child(_price_row(n, st, act, sand_s))
 	add_child(_button(n, st, act, sand_s))
 
@@ -209,14 +225,14 @@ static func tr_cur(key: String, v: int) -> String:
 
 
 ## Kwota na przycisku: waluta gałęzi (+ dopłata `+0:15`); tryb `formula` – `m:ss`.
-static func _cost_label(n: Dictionary) -> String:
+static func _cost_label(n: Dictionary, with_sand := true) -> String:
 	var c: Dictionary = n.get("cost", {})
 	var parts := PackedStringArray()
 	for cur: String in ["blood", "souls"]:
 		if int(c.get(cur, 0)) > 0:
 			parts.append(CogBits.cost_text(cur, int(c[cur])))
 	var sand := float(c.get("sand_s", n.get("price", 0)))
-	if sand > 0.0 or parts.is_empty():
+	if (sand > 0.0 and with_sand) or parts.is_empty():
 		parts.append(CogBits.cost_text("sand", sand, not parts.is_empty()))
 	return " ".join(parts)
 
@@ -229,7 +245,7 @@ static func _main_cur(n: Dictionary) -> String:
 
 func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> PlaqueButton:
 	var ok := bool(act.get("enabled", false))
-	var b := PlaqueButton.make("", Vector2(0, 75), ok)
+	var b := PlaqueButton.make("", Vector2(0, 75 if ok else 64), ok)  # D269: nieaktywny niższy (karta + BACK ≤ 1080)
 	b.focus_mode = Control.FOCUS_NONE
 	var icon_cur := _main_cur(n)
 	match st:
@@ -238,6 +254,9 @@ func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Plaqu
 			icon_cur = ""
 		"locked":
 			b.text = tr("UI_UT_BTN_LOCKED")
+			icon_cur = ""
+		"planned":
+			b.text = tr("WHY_PLANNED")
 			icon_cur = ""
 		"poor":
 			# F9: brak środków liczbą – ile brakuje w walucie z powodu `need_*` (różnica do wyświetlenia, nie reguła)
@@ -253,6 +272,10 @@ func _button(n: Dictionary, st: String, act: Dictionary, sand_s: float) -> Plaqu
 			b.text = tr("UI_UT_INSTALL_FMT").format({"t": _cost_label(n)})
 	# PlaqueButton (D261) nie ma ikony – waluta widoczna na chipie ceny karty (cost_row)
 	_fit_text(b)
+	if st in ["available"] and b.needed_width() > float(W):  # D269: dopłata piasku tylko na chipie ceny karty
+		b.text = tr("UI_UT_INSTALL_FMT").format({"t": _cost_label(n, false)})
+	elif st == "installed" and b.needed_width() > float(W):  # `INSTALLED · TURNING` za szeroki – sam stan
+		b.text = tr("UI_UT_STATE_INSTALLED")
 	b.disabled = not ok
 	if not ok and str(act.get("why_disabled", "")) != "":
 		b.tooltip_text = tr("WHY_%s" % str(act["why_disabled"]).to_upper())

@@ -336,6 +336,47 @@ def _per_min(value, life_events, life_summary):
     return None if value is None or not lt else round(float(value) * 60.0 / lt, 3)
 
 
+# 2026-11-20 (autor: „duszny skalowalny – im dalej, tym więcej”): tempo przychodu w oknach czasu życia.
+RATE_WINDOWS_MIN = ((0, 5), (5, 10), (10, 20), (20, 30), (30, 45), (45, 9999))
+
+
+def rate_by_phase(life_events, life_summary):
+    """Przychód na minutę w oknach czasu gry (tick × tick_seconds): `years|souls|blood|sand.<a>-<b>`.
+    Tylko dodatnie delty (`years_changed`, `currency_changed`, `sand_added` bez ratunków). Okno, do którego życie
+    nie doszło, NIE ma klucza (sim_run wpisze 0 – medianę licz z `wiersze`, warunkowo na `life_length_s`);
+    okno niepełne liczone na czas faktycznie przeżyty w nim."""
+    ts = _tick_s(life_events)
+    end_s = _end_tick(life_events) * ts
+    acc = {}
+    for ev in life_events:
+        n = ev.get("e")
+        p = ev.get("p", {})
+        if n == "years_changed":
+            k, d = "years", float(p.get("delta", 0) or 0)
+        elif n == "currency_changed":
+            k, d = str(p.get("currency", "?")), float(p.get("delta", 0) or 0)
+        elif n == "sand_added" and str(p.get("source", "")) not in RESCUE_SOURCES:
+            k, d = "sand", float(p.get("amount_s", p.get("delta", 0)) or 0)
+        else:
+            continue
+        if d <= 0:
+            continue
+        t_min = float(ev.get("t", 0)) * ts / 60.0
+        for a, b in RATE_WINDOWS_MIN:
+            if a <= t_min < b:
+                acc[(k, a, b)] = acc.get((k, a, b), 0.0) + d
+                break
+    out = {}
+    for a, b in RATE_WINDOWS_MIN:
+        span = min(b * 60.0, end_s) - a * 60.0
+        if span < 30.0:
+            continue
+        lab = "%d-%s" % (a, "" if b >= 9999 else b)
+        for k in ("years", "souls", "blood", "sand"):
+            out["%s.%s" % (k, lab)] = round(acc.get((k, a, b), 0.0) * 60.0 / span, 3)
+    return out
+
+
 def blood_share(life_events, life_summary):
     """Krew / (Krew + Dusze) zarobione w życiu (Waga; krwawy ≥ 0,65, duszny ≤ 0,35). None – nic nie zarobił."""
     b, s = _summary_num("blood_total")(life_events, life_summary), _summary_num("souls_total")(life_events, life_summary)
@@ -2877,7 +2918,10 @@ def _years_src_per_min(*srcs):
 
 import os as _os
 _NODE_IDS = None
-D145_NODES = ("hook_rc_3",)  # P-068 A (D83): oba limity D145 w ŁAŃCUCHU OKUPU; dawny spring_kc_6 = spring_bc_6 (BUILD −5 s)
+D145_NODES = ("hook_dr_3",)  # D269 (21.11): ŁAŃCUCH OKUPU = hook_dr_3 (dawny hook_rc_3, P-068 A); PIERWSZY ODLEW = drive_bs_1 (dawny spring_bc_6)
+NODE_RANSOM_CHAIN = "hook_dr_3"  # D269 mapa §4: hook_rc_3 → hook_dr_3
+NODE_FIRST_CAST = "drive_bs_1"   # D269 mapa §4: spring_bc_6 → drive_bs_1
+_PLANNED_IDS = None
 
 
 def _node_ids():
@@ -2890,6 +2934,24 @@ def _node_ids():
     return _NODE_IDS
 
 
+def _planned_ids():
+    """Id węzłów z `planned = true` w .tres (D269 etap 1 – niekupowalne [N]); tylko odczyt pola, bez treści."""
+    global _PLANNED_IDS
+    if _PLANNED_IDS is None:
+        d = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                          "data", "upgrade_nodes")
+        out = []
+        for n in _node_ids():
+            try:
+                with open(_os.path.join(d, n + ".tres"), encoding="utf-8") as fh:
+                    if "\nplanned = true" in fh.read():
+                        out.append(n)
+            except OSError:
+                pass
+        _PLANNED_IDS = out
+    return _PLANNED_IDS
+
+
 def _installed(life_events, life_summary):
     p = _settled(life_events) or {}
     v = p.get("upgrades_installed", life_summary.get("upgrades_installed"))
@@ -2899,7 +2961,7 @@ def _installed(life_events, life_summary):
 
 
 def upgrade_nodes(life_events, life_summary):
-    """0/1 per węzeł (70 kolumn `upgrade_nodes.<id>`): kupiony w tym życiu. Średnia = udział żyć (martwy < 2%)."""
+    """0/1 per węzeł (64 kolumny `upgrade_nodes.<id>`, D269; dawniej 70): kupiony w tym życiu. Średnia = udział żyć (martwy < 2%)."""
     got = set(_installed(life_events, life_summary))
     return {n: (1.0 if n in got else 0.0) for n in _node_ids()}
 
@@ -2961,6 +3023,132 @@ def upgrade_sand_share(life_events, life_summary):
 def upgrade_sand_per_min(life_events, life_summary):
     """Piasek na drzewko na minutę życia."""
     return _per_min(_summary_num("upgrade_sand_spent_s")(life_events, life_summary), life_events, life_summary)
+
+
+# ---------------------------------------------------------------- D269 (21.11.2026): drzewko v2 – waluta per węzeł, limity §5
+def _tree_spent(cur):
+    def f(life_events, life_summary):
+        return float(sum(float(p.get("cost_" + cur, 0) or 0) for p in _evs(life_events, "upgrade_installed")))
+    f.__doc__ = "Σ `upgrade_installed.cost_%s` – waluta wydana na drzewko w życiu (D269; `spent_*` jest narastające)." % cur
+    return f
+
+
+def _tree_spend_share(cur):
+    def f(life_events, life_summary):
+        sp = _tree_spent(cur)(life_events, life_summary)
+        tot = _summary_num(cur + "_total")(life_events, life_summary)
+        return None if not tot else round(sp / tot, 3)
+    f.__doc__ = "Waluta %s na drzewko / zdobyta w życiu (A-T4: 20–35%%)." % cur
+    return f
+
+
+def tree_spend_share(life_events, life_summary):
+    """(Krew + Dusze na drzewko) / (Krew + Dusze zdobyte) – A-T4 (cel 20–35% budżetu walut)."""
+    sp = _tree_spent("blood")(life_events, life_summary) + _tree_spent("souls")(life_events, life_summary)
+    tot = (_summary_num("blood_total")(life_events, life_summary) or 0) + \
+        (_summary_num("souls_total")(life_events, life_summary) or 0)
+    return None if not tot else round(sp / tot, 3)
+
+
+def upgrade_planned_bought(life_events, life_summary):
+    """Kupione węzły `planned` (D269 etap 1 – muszą być 0)."""
+    pl = set(_planned_ids())
+    return float(sum(1 for n in _installed(life_events, life_summary) if n in pl))
+
+
+def upgrades_purchasable_n(life_events, life_summary):
+    """Liczba węzłów kupowalnych w danych (64 − planned − hub; D269 etap 1 = 40) – stała, kontrola danych."""
+    return float(len(_node_ids()) - len(_planned_ids()))
+
+
+def victims_arrived_per_min(life_events, life_summary):
+    """Podaż Zsypu: ofiary przy pierścieniach na minutę (`victim_arrived`)."""
+    return _per_min(victims_arrived(life_events, life_summary), life_events, life_summary)
+
+
+def wave_lost_n(life_events, life_summary):
+    """Ofiary przepadłe bez pierścienia w życiu (Σ `wave_lost.n`, D204)."""
+    return float(sum(int(p.get("n", 0) or 0) for p in _evs(life_events, "wave_lost")))
+
+
+def wave_lost_share(life_events, life_summary):
+    """Przepadłe / (przybyłe + przepadłe) – ZATOR (`victims_lost` ≤ 15%)."""
+    lost = wave_lost_n(life_events, life_summary)
+    arr = victims_arrived(life_events, life_summary)
+    return None if not (lost + arr) else round(lost / (lost + arr), 3)
+
+
+def scrap_gained_by_source(life_events, life_summary):
+    """Złom zdobyty wg źródła (`currency_changed` scrap, delta > 0) + `total` – przepływ Złomu (D269 §5)."""
+    out = {"total": 0.0}
+    for p in _evs(life_events, "currency_changed"):
+        if p.get("currency") != "scrap":
+            continue
+        d = float(p.get("delta", 0) or 0)
+        if d <= 0:
+            continue
+        src = str(p.get("source", "?"))
+        out[src] = out.get(src, 0.0) + d
+        out["total"] += d
+    return out
+
+
+def scrap_gained_per_min(life_events, life_summary):
+    """Złom zdobyty na minutę (wszystkie źródła)."""
+    return _per_min(scrap_gained_by_source(life_events, life_summary)["total"], life_events, life_summary)
+
+
+def tree_infusion_s(life_events, life_summary):
+    """Wlewy skończone z drzewka w życiu (s): Hymn Chóru (`choir_hymn`) + DYWIDENDA STRACHU (`trial_survive*`, etap 2).
+    Limit D269: ≤ 180 s."""
+    d = _by_source(life_events, "sand_added")
+    return round(sum(v for k, v in d.items() if k == "choir_hymn" or k.startswith("trial_survive")), 3)
+
+
+def stolen_hour_sand_s(life_events, life_summary):
+    """Piasek z UKRADZIONEJ GODZINY (Σ `cycle_doubled.sand_s`, w limicie zabójstw) – czas stały z drzewka."""
+    return round(sum(float(p.get("sand_s", 0) or 0) for p in _evs(life_events, "cycle_doubled")), 3)
+
+
+def stolen_hour_sand_rate(life_events, life_summary):
+    """UKRADZIONA GODZINA w s/s życia (limit czasu stałego D269: ≤ 0,07 s/s razem)."""
+    lt = life_time_s(life_events, life_summary)
+    return None if not lt else round(stolen_hour_sand_s(life_events, life_summary) / lt, 4)
+
+
+DRAIN_WINDOWS_MIN = ((0, 5), (5, 10), (10, 15), (15, 20), (20, 30))
+
+
+def sand_drain_by_phase(life_events, life_summary):
+    """D258: netto-drenaż piasku (s/s, dodatni = piasek ubywa) w oknach czasu życia `<a>-<b>` (min, bez pauz).
+    Klucz tylko dla okna, które życie przeszło w całości (mediana warunkowa – licz z `wiersze`). Wszystkie źródła
+    (zakupy czasu też – to bilans, który czuje gracz)."""
+    ts = _tick_s(life_events)
+    pauses = _intervals(life_events, "pause_changed", "", flag="paused")
+    k0 = next((i for i, ev in enumerate(life_events) if ev.get("e") == "life_started"), 0)
+    samples = []
+    for ev in life_events[k0:]:
+        if "sand" in ev:
+            t = int(ev.get("t", 0))
+            paused = sum(max(0, min(b, t) - a) for a, b in pauses if a < t)
+            samples.append(((t - paused) * ts, int(ev.get("sand", 0)) * ts))
+    if len(samples) < 2:
+        return None
+    end_a = samples[-1][0]
+
+    def at(x):
+        last = samples[0][1]
+        for a, s_ in samples:
+            if a > x:
+                break
+            last = s_
+        return last
+    out = {}
+    for a, b in DRAIN_WINDOWS_MIN:
+        if end_a < b * 60.0:
+            break
+        out["%d-%d" % (a, b)] = round(-(at(b * 60.0) - at(a * 60.0)) / ((b - a) * 60.0), 3)
+    return out
 
 
 def _node_at(nid):
@@ -3157,9 +3345,26 @@ M10_METRICS = {
     "upgrade_first_node": upgrade_first_node,
     "upgrade_totals": upgrade_totals_at_death,
     "totals_at_death": upgrade_totals_at_death,  # alias z kamienia
-    "lever7_bought": _node_has("spring_bc_6"),  # dawny RACHUNEK RZEŹNIKA (spring_kc_6) – od P-068 A zwykły BUILD −5 s
-    "ransom_chain_bought": _node_has("hook_rc_3"),
-    "ransom_chain_at_s": _node_at("hook_rc_3"),
+    "lever7_bought": _node_has(NODE_FIRST_CAST),  # nazwa historyczna; D269: PIERWSZY ODLEW drive_bs_1 (dawny spring_bc_6)
+    "first_cast_bought": _node_has(NODE_FIRST_CAST),
+    "ransom_chain_bought": _node_has(NODE_RANSOM_CHAIN),  # D269: hook_dr_3 (dawny hook_rc_3)
+    "ransom_chain_at_s": _node_at(NODE_RANSOM_CHAIN),
+    "tree_spent_blood": _tree_spent("blood"),
+    "tree_spent_souls": _tree_spent("souls"),
+    "tree_spend_share_blood": _tree_spend_share("blood"),
+    "tree_spend_share_souls": _tree_spend_share("souls"),
+    "tree_spend_share": tree_spend_share,
+    "upgrade_planned_bought": upgrade_planned_bought,
+    "upgrades_purchasable_n": upgrades_purchasable_n,
+    "victims_arrived_per_min": victims_arrived_per_min,
+    "wave_lost_n": wave_lost_n,
+    "wave_lost_share": wave_lost_share,
+    "scrap_gained_by_source": scrap_gained_by_source,
+    "scrap_gained_per_min": scrap_gained_per_min,
+    "tree_infusion_s": tree_infusion_s,
+    "stolen_hour_sand_s": stolen_hour_sand_s,
+    "stolen_hour_sand_rate": stolen_hour_sand_rate,
+    "sand_drain_by_phase": sand_drain_by_phase,
     "double_n": double_n,
     "double_rate": double_rate,
     "double_chance_avg": double_chance_avg,
@@ -3453,6 +3658,7 @@ LIFE_METRICS = {
     "years_lost_streams": _summary_num("years_lost_streams"),
     "years_from_marked": years_from_marked,
     "years_per_min": years_per_min,
+    "rate_by_phase": rate_by_phase,
     "years_source_share": years_source_share,
     "crowd_level_at_death": _summary_num("crowd_level"),
     "sieve_level_at_death": _summary_num("sieve_level"),
@@ -3974,6 +4180,117 @@ V3_METRICS = {
     "life_bought_machine_envelope": life_bought_machine_envelope,
 }
 LIFE_METRICS.update(V3_METRICS)
+
+
+# ---------------------------------------------------------------- 22.11.2026: draft perków zamiast drzewka (autor)
+# Pytanie autora: level-up draft co X Lat zamiast drzewka za Krew/Dusze. Mierzymy: kiedy padają progi Lat (peak),
+# ile byłoby draftów przy różnych X i jaki udział wydatków walut idzie dziś w drzewko (ujście walut).
+DRAFT_YEARS_MARKS = (5, 10, 15, 20, 25, 30, 40, 50, 55, 60, 70, 80, 90, 100)
+DRAFT_X = (5, 10, 15)
+SHACKLE_MARKS = (20, 40, 55, 70, 80, 90)  # data/circles.json Krąg I stage_pcts × Próg 100
+
+
+def _years_peak_cross(life_events):
+    """[(sekunda życia, peak)] z `years_changed.peak` (Lata zdobyte; wydatki nie obniżają peak)."""
+    ts = _tick_s(life_events)
+    out = []
+    for ev in life_events:
+        if ev.get("e") == "years_changed":
+            pk = ev.get("p", {}).get("peak")
+            if pk is not None:
+                out.append((int(ev.get("t", 0)) * ts, float(pk)))
+    return out
+
+
+def years_peak_cross_s(life_events, life_summary):
+    """Sekunda życia, w której Run.years_peak pierwszy raz ≥ k (k z DRAFT_YEARS_MARKS); brak klucza = nie doszedł."""
+    out = {}
+    for t, pk in _years_peak_cross(life_events):
+        for k in DRAFT_YEARS_MARKS:
+            if pk >= k and str(k) not in out:
+                out[str(k)] = round(t, 1)
+    return out
+
+
+def years_peak_end(life_events, life_summary):
+    """Run.years_peak na końcu życia (max z `years_changed.peak`; awaryjnie summary `years_peak`)."""
+    c = _years_peak_cross(life_events)
+    if c:
+        return max(pk for _, pk in c)
+    return _summary_num("years_peak")(life_events, life_summary)
+
+
+def drafts_n_by_x(life_events, life_summary):
+    """Ile draftów dałoby życie: `x<X>` = floor(peak / X), `kajdany` = progi Kajdan Kręgu I osiągnięte."""
+    pk = years_peak_end(life_events, life_summary) or 0.0
+    out = {"x%d" % x: float(int(pk // x)) for x in DRAFT_X}
+    out["kajdany"] = float(sum(1 for m in SHACKLE_MARKS if pk >= m))
+    return out
+
+
+def _spend_group(src):
+    s = str(src)
+    if s.startswith("envelope"):
+        return "envelope"
+    if s.startswith("room"):
+        return "room"
+    return s
+
+
+def _spend_by(cur, life_events):
+    out = {}
+    for ev in life_events:
+        if ev.get("e") != "currency_changed":
+            continue
+        p = ev.get("p", {})
+        if p.get("currency") != cur:
+            continue
+        d = float(p.get("delta", 0) or 0)
+        if d < 0:
+            g = _spend_group(p.get("source", "?"))
+            out[g] = out.get(g, 0.0) - d
+    return out
+
+
+def _spend_share(cur):
+    def f(life_events, life_summary):
+        d = _spend_by(cur, life_events)
+        tot = sum(d.values())
+        return {k: round(v / tot, 3) for k, v in d.items()} if tot else {}
+    f.__doc__ = ("Udział ujść waluty %s w jej wydatkach (Σ ujemnych `currency_changed.delta` wg `source`; "
+                 "envelope:* → envelope, room:* → room)." % cur)
+    return f
+
+
+def _spend_total(cur):
+    def f(life_events, life_summary):
+        return round(sum(_spend_by(cur, life_events).values()), 1)
+    f.__doc__ = "Σ waluty %s wydanej w życiu (ujemne `currency_changed.delta`)." % cur
+    return f
+
+
+def _unspent_share(cur):
+    def f(life_events, life_summary):
+        tot = _summary_num(cur + "_total")(life_events, life_summary)
+        if not tot:
+            return None
+        return round(1.0 - sum(_spend_by(cur, life_events).values()) / tot, 3)
+    f.__doc__ = "Waluta %s niewydana / zdobyta (wg `currency_changed`)." % cur
+    return f
+
+
+DRAFT_METRICS = {
+    "years_peak_cross_s": years_peak_cross_s,
+    "years_peak_end": years_peak_end,
+    "drafts_n_by_x": drafts_n_by_x,
+    "spend_share_blood": _spend_share("blood"),
+    "spend_share_souls": _spend_share("souls"),
+    "spend_total_blood": _spend_total("blood"),
+    "spend_total_souls": _spend_total("souls"),
+    "unspent_share_blood": _unspent_share("blood"),
+    "unspent_share_souls": _unspent_share("souls"),
+}
+LIFE_METRICS.update(DRAFT_METRICS)
 
 
 # ---------------------------------------------------------------- metryki na sesję

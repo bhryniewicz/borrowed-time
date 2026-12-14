@@ -728,6 +728,43 @@ func trophy_step() -> void:
 			decide(a)
 
 
+## P-100 A: polityka Koryta (trough_step) – `params.trough` profilu bota (Analityk); brak klucza = TROUGH_DEFAULT.
+## Klucze: pick: "auto" | "time" | "frenzy" | "trophy" ("auto" = time, gdy piasek < auto_time_below_s, inaczej
+## frenzy), deepen: bool (trough_deepen, gdy Krew >= cena + deepen_blood_margin). Progi to parametry bota (nie balans
+## gry) – domyslne w TROUGH_DEFAULT, nadpisywalne w profilu. Przy wylaczonym Korycie akcji nie ma – krok nic nie robi.
+const TROUGH_AUTO := "auto"
+const TROUGH_DEFAULT := {"pick": "auto", "deepen": true, "auto_time_below_s": 120.0, "deepen_blood_margin": 50.0}
+
+
+func trough_policy() -> Dictionary:
+	var pol: Dictionary = TROUGH_DEFAULT.duplicate()
+	var p: Variant = get(&"params")
+	if p is Dictionary and (p as Dictionary).get("trough", null) is Dictionary:
+		pol.merge((p as Dictionary)["trough"], true)
+	return pol
+
+
+## P-100 A: jeden krok Koryta (runner wola po upgrade_step) – tylko akcje trough_pick / trough_deepen (wym. 4).
+func trough_step() -> void:
+	var picks := legal_of(&"trough_pick")
+	var deepen := _first(legal_of(&"trough_deepen"))
+	if picks.is_empty() and deepen.is_empty():
+		return
+	var pol := trough_policy()
+	if not picks.is_empty():
+		var want := str(pol.get("pick", TROUGH_AUTO))
+		if want == TROUGH_AUTO:
+			var sand := float(state().get("sand_s", 0.0))
+			want = String(TroughSystem.OPT_TIME) if sand < float(pol.get("auto_time_below_s", 0.0)) \
+				else String(TroughSystem.OPT_FRENZY)
+		var chosen := _first(picks.filter(func(a: Dictionary) -> bool: return String(a["params"]["option"]) == want))
+		decide(chosen if not chosen.is_empty() else picks[0])
+		deepen = _first(legal_of(&"trough_deepen"))
+	if bool(pol.get("deepen", false)) and not deepen.is_empty() and float(state().get("blood", 0)) \
+			>= float((deepen["cost"] as Dictionary).get("blood", 0)) + float(pol.get("deepen_blood_margin", 0.0)):
+		decide(deepen)
+
+
 ## M8: jeden krok Kopert (runner wola zaraz po step()): domkniecie sesji, Drobny Druk, zagranie Reki, zakup.
 ## Tylko akcje i snapshot (wym. 4).
 func envelope_step() -> void:

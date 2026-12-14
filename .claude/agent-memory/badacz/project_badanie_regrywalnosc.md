@@ -1,0 +1,19 @@
+---
+name: project-badanie-regrywalnosc
+description: Badanie 2026-11-22 – regrywalność poza Kręgami i endless (zlecenie autora, „nie kopiować Slotbound”): 10 dźwigni, co już mamy wyłączone, 9 propozycji R1–R9 (7 przez scalanie), TOP 5 (Klauzule → Zlecenia → Oblicza → Rejestr → Dzienny Kontrakt), P-109, karta Slotbound; otwarte pytania
+metadata:
+  type: project
+---
+
+Raport: `docs/research/tematy/2026-11-22_regrywalnosc.md`; karta `docs/research/gry/slotbound.md` (nowa); propozycja **P-109** w `DECYZJE.md` §7 (otwarta); INDEKS zaktualizowany. Zlecenie autora 22.11: „co zatrzyma gracza oprócz poziomów trudności i endless (endless wchodzi na pewno); jakie mechaniki dodać; to nie autobattler, nie kopiować Slotbound”. Kierunek prostoty (P-106 draft, P-108 jedna Lada) – preferować SCALANIE. Równolegle Analityk liczył to samo od strony danych – nie wchodzić w jego liczby. STAN/KOLEJKA nieruszone (brief wymieniał tylko raport, kartę, INDEKS, P-xxx – jak przy P-106/P-108).
+
+**Kluczowe ustalenie:** mamy już połowę dźwigni, ale wyłączoną: `begin_life {seed, character, circle, overrides}` (API.md §2, F11), cele odblokowania postaci `unlock.goals` (kinds: lives_played, recruited_total, best_life_s, best_years), 18 Kajdan z profilu, 3 Pakty Blizn z ceną (od Kręgu V jeden – D13), premie Blizn D6 („pierwszy Ocalony”), `Meta.best_life_s/best_years/wins`, `DemonLineDef`, `restarted` tylko narzędziowo. Brak: wyborów *przed* życiem i celów *mówiących jak grać*.
+
+**Propozycje (R):** R1 Oblicza postaci (drugi start = inna zasada, `CharacterDef`, odblokowany czynem tą postacią; pieczęć zamiast ilustracji); **R2 Klauzule** (0–3 Kajdan dobrowolnie przed życiem, cena 1–3 Niepokoju, premia Blizn ×(1+0,1n) / +1 rok z Daniny, pieczęć; wariant: ceny Paktów → Klauzule, `ScreenPactChoice` → ekran Klauzul); **R3 Zlecenia demona** (3 cele C/B/A „w ciągu N Danin” zamiast celów schematów 30/60 i oferty demona; 2 w stylu + 1 obok; max 1 ograniczające; bez powtórek; wzór Slotbound Fate Stones); R4 Rejestr Piwnicy (odkryte/odblokowane/pieczęć; ≤ 20% treści za czyny; zawiera P-053; `???` ze wskazówką); R5 Dzienny Kontrakt + seed w Podsumowaniu; R6 Wspomnienia (teksty za czyny; sekrety z efektem; P29); R7 Profil życia (styl z Wagi, ~15 premii z nazwami jak StS Score, rekordy postać × Krąg); R8 3 „otwarcia” pierwszej fali + „Oddaj Głowę” (Slotbound Give Up); R9 endless = `ZOSTAŃ` po drugim 100%. M-F Szczególni jako zdarzenia z wyborem – jedyna częściowo nowa (dotyka P11/P14).
+
+**Why:** Analityk P-101–P-105: wygrywa jedna droga (50/50 + Klepsydra), górne perki Blizn nic nie zmieniają; Slotbound dostaje „grind” (50) i „luck over skill” (59) mimo 200 000 kopii – odblokowania za walutę meta i jedna postać to antywzorzec; Balatro/Hades/Brotato robią regrywalność *nazwanymi pierwszymi razami* i *celami opisującymi styl*.
+**How to apply:** przy kolejnych pytaniach o meta/retencję odsyłać do W1–W10 raportu; Klauzule ≠ poziom trudności (à la carte z premią obok drabiny Kręgów – autor wyklucza tylko drabinę); Klauzule i draft P-106 dzielą „ofertę z profilu” – decydować razem, R2 przed `DraftSystem`; Zlecenia wchodzą razem z P-108 (zastępują cele schematów); nie proponować trybu bez osiągnięć/Blizn (StS Custom) ani odblokowań za walutę meta; rankingi online = P23.
+
+**Otwarte (autor, §11):** R2 tak/nie i wariant z Paktami (B2/D13); premia Klauzul (Blizny / Lata / obie); R3 zamiast celów schematów + Lata jako nagroda (Q12, L2 10%); Oblicza 2 czy 3, z Latami (P19)?; Rejestr – gating treści, P8, P-053; dzienny w MVP czy po premierze; M-F a D212/D216, P14, P11; „Oddaj Głowę” a D249; P29 z efektem; endless `ZOSTAŃ` vs tryb w menu; kolejność wobec P-106/P-108; zrzuty: Slotbound panel Fate Stones i „Give Up”, Hades ekran Pact of Punishment.
+
+Powiązane: [[project-badanie-draft-perkow]], [[project-badanie-uproszczenie-sklep]], [[project-badanie-style-runu]], [[reference-zrodla-gier]], [[user-autor]].

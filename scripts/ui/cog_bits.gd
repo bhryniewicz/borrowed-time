@@ -42,10 +42,13 @@ static func _tr_or(key: String, fallback: String) -> String:
 	return fallback if t == key or t == "" else t
 
 
-## Nazwa premii toru: `STAT_<CODE>_NAME` (Projektant), bez tekstu – kod wielkimi literami.
+## Nazwa premii: najpierw etykieta statu węzła `UI_UT_STAT_<STAT>` (D269 – w torze każdy pierścień ma inny stat, a suma
+## `total` liczy się po stacie), potem `STAT_<CODE>_NAME` (Projektant), etykieta toru `UI_UT_LANE_<CODE>`, kod.
 static func stat_name(n: Dictionary) -> String:
 	var code := str(n.get("code", ""))
-	return _tr_or("STAT_%s_NAME" % code.to_upper(), code.to_upper())
+	var by_code := _tr_or("STAT_%s_NAME" % code.to_upper(), _tr_or("UI_UT_LANE_%s" % code.to_upper(), code.to_upper()))
+	var st := str(n.get("stat", ""))
+	return by_code if st == "" else _tr_or("UI_UT_STAT_%s" % st.to_upper(), by_code)
 
 
 ## Opis premii: `STAT_<CODE>_DESC` z `{v}` = `shown` węzła (Projektant, Q-194); bez tekstu – pusty.

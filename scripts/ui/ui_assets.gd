@@ -288,7 +288,12 @@ static func is_v5(id: StringName) -> bool:
 ## Maszyna pixel art (v5 albo v6, tools/art/machines_v6.py): w UI zawsze skala całkowita (`_fit_pixel`); v6 ma
 ## `ui_max_scale` (instrukcja paczki: idle ×2–×3), żeby duże kadry nie robiły z 48 px klocków ×6.
 static func is_pixel(id: StringName) -> bool:
-	return String(entry(id).get("style", "")) in ["v5", "v6"]
+	return is_v5(id) or is_v6(id)
+
+
+## Maszyna v6 (taśmy idle/work w SpriteFrames wpisu, płótno ×`floor_scale` w Piwnicy).
+static func is_v6(id: StringName) -> bool:
+	return String(entry(id).get("style", "")) == "v6"
 
 
 static func _tex_file(file: String) -> Texture2D:

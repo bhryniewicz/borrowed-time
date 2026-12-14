@@ -15,39 +15,64 @@
 # i zasobów albo na liniach stanu kart (F9). UI tylko czyta stan (Run, Meta, snapshot, available_actions) i woła
 # GameAPI.decide – nic nie liczy, nic nie zapisuje.
 #
-# Piwnica v4 (Z22, D222; makieta ScreenCellar-v4 `.side`): panel 356 px (ekran x 1564…1920) to ta sama ceglana
-# ściana co pole (`cellar_side_wall_v4` – wycinek tła v4 przyciemniony), od pola
-# oddziela go tylko słup 32 px z łańcuchem (J4Beam w cellar.tscn) – bez ramki w ramce i separatorów; z prawej `ink` 4.
-# Od góry: nisza + tabliczka czasu (x 51, y 22), Krew i Dusze duże + rząd małych walut z podpowiedzią-nazwą
-# (ResourceRowJ4, x 18, y 308), siatka 6 kart kategorii bez zmian (x 18, y 416, krok 168 × 208).
-# Z24 (Danina): spłata → `+2 YEARS` wylatuje nad plakietką Lat, brak spłaty → `−0:20` (`alarm`) przy tabliczce czasu
-# (liczby z payloadów `tribute_paid.years` / `tribute_missed.sand_lost`); `+2 YEARS` pod rzędem małych walut, `−0:20`
-# nad prawym rogiem tabliczki; unoszą się skokami po 2 px co 0,2 s, „Ogranicz ruch” – stoją w miejscu.
+# Rama 19.11.2026 (paczka autora `borrowed-time-panel-boczny`, plan zaakceptowany 19.11): panel 413 px (ekran
+# x 1507…1920) = grafika `side_panel_frame` (gotycka kamienna obudowa z łukiem, sztandarami i czaszką – pusta,
+# nieprzezroczysta, Nearest, bez skalowania; ta sama w obu trybach krwi). Zawartość w slotach ramy
+# (`assets/ui/side_panel/side-panel-slots.json`, SidePanelSlots): klepsydra + timer (HourglassNiche), Krew | Dusze
+# i 4 małe waluty (ResourceRowJ4), 6 kart kategorii (sloty build, schematics, helpers, demon, envelopes, machine –
+# PERK TREE w slocie `machine`). Elementy bez slotu (decyzja autora 19.11): pasek Lat do Progu – w pasie między
+# chipami a kartami (ResourceRowJ4), kary części ciała (PenaltyStack, D249) – dwie kolumny we wnęce łuku po bokach
+# klepsydry (poprawka autora 19.11: nie na sztandarach). Lista kategorii w obszarze kart. Słup J4Beam, ściana
+# `cellar_side_wall_v4`, nisza i ramki kart usunięte; pod ramą (ekran wyższy niż 1080) – przyciemniona posadzka.
+# Z24 (Danina): spłata → `+2 YEARS` wylatuje pod slotem Lat, brak spłaty → `−0:20` (`alarm`) nad prawym rogiem
+# timera (liczby z payloadów `tribute_paid.years` / `tribute_missed.sand_lost`); unoszą się skokami po 2 px co 0,2 s,
+# „Ogranicz ruch” – stoją w miejscu.
+#
+# v5 (paczka autora `panel-boczny`, 27–30.11.2026, PANEL_BOCZNY_INSTRUKCJA.md – kanon panelu): rama `side_panel_v5_*`
+# z `layout/panel-pusty-layout.png` (art/v3/gen_side_panel_v5.py; 385 px przy prawej krawędzi, lewe 28 px puste),
+# waluty Krew · Dusze · Gniazda (ResourceRowJ4) + pasek Lat w gzymsie, 2×3 + 1 wnęk z samą ikoną (CategoryCard) –
+# bez napisów, linii stanu i pinezek; nazwa i stan tylko w podpowiedzi. BACKROOM = wnęka z latarnią.
 class_name SidePanelJ4
 extends Control
 
-const W := 356
-const NICHE_AT := Vector2(51, 22)
-const PENALTY_AT := Vector2(278, 26)  # D249: plakietki kar (PenaltyStack) między niszą a prawą krawędzią
-const RES_AT := Vector2(18, 308)
-const GRID_AT := Vector2(18, 416)
-const EDGE := 4  # `ink` przy prawej krawędzi ekranu
+## v6 (14.12): szerokość ramy z JSON slotów (`_width`; v5 – 413)
+var W := int(SidePanelSlots.meta("_width", 413))
+## ikony kategorii wpieczone w ramę (`_baked_cat_icons`) – karty bez własnej grafiki (podświetlenie rysuje CategoryCard)
+var _baked := bool(SidePanelSlots.meta("_baked_cat_icons", false))
+## Rama na całą wysokość (poprawka autora 19.11, art/v3/gen_side_panel.py): góra (łuk, zasoby, karty, miejsce na
+## BACKROOM) przypięta do góry, dół (łańcuchy, czaszka) do dołu, między nimi pas `fill` powtarzany w pionie
+## (gdy okno wyższe niż 1080). Piksele 1:1, Nearest, bez skalowania.
+## v5 (pakiet 2, 27.11.2026): gotycka kamienna wnęka – art/v3/gen_side_panel_v5.py
+## v6 (14.12.2026, obraz autora docs/research/boczny.png): automat z wnękami 3×3 – art/v3/gen_side_panel_v6.py
+const FRAME_TOP := &"side_panel_v6_top"
+const FRAME_FILL := &"side_panel_v6_fill"
+const FRAME_BOTTOM := &"side_panel_v6_bottom"
+## D249 + poprawka autora 19.11: kary w dwóch kolumnach we wnęce łuku po bokach klepsydry (nie na sztandarach ramy);
+## szerokość kolumny i odsunięcie od rysunku klepsydry (rysunek zajmuje ok. 80 % szerokości slotu `hourglass`)
+const PENALTY_COL_W := 40
+const PENALTY_IN := 6  # kolumna wchodzi o tyle w slot klepsydry (pusty margines taśmy)
+const PENALTY_PER_COL := 3
+const LIST_OUT := 10  # lista kategorii szersza od slotów kart o tyle z obu stron (rama: kolumny od x ok. 62 / 392)
+const LIST_BG_OUT := 4  # tło listy zakrywa puste ramki kart w grafice ramy
 const POP_S := 1.4
 const POP_STEP_S := 0.2
 const POP_RISE := 2
-const GRID_STEP := Vector2(168, 208)
 const STATUS_EVERY_S := 0.5  # odświeżanie linii stanu (liczniki m:ss)
 const MACHINE_TUT_FLAG := "FIRST_UPGRADE_TREE"
 
-## [id, klucz nazwy, id ilustracji (assets.json)] – kolejność wzorca (2 kolumny × 3 rzędy)
+## [id, klucz nazwy (podpowiedź), id ikony (assets.json; `_alert` = stan „wymaga uwagi”), slot ramy] – wnęki v5
+## w kolejności czytania: korona | kaptur, młot | zwój, zębatka | czaszka, latarnia (pakiet 2 §5; przypisanie korony,
+## zębatki i latarni – rekomendacja Reżysera 27.11: Koperty, drzewko Maszyny, Zaplecze)
 const CATS := [
-	[&"build", "HUD_J4_CAT_BUILD", &"j4_cat_build"],
-	[&"schematics", "HUD_J4_CAT_SCHEMATICS", &"j4_cat_schematics"],
-	[&"helpers", "TAB_HELPERS", &"j4_cat_helpers"],
-	[&"demon", "TAB_DEMON", &"j4_cat_demon"],
-	[&"envelopes", "TAB_ENVELOPES", &"j4_cat_envelopes"],
-	[&"perk_tree", "HUD_J4_CAT_PERK_TREE", &"j4_cat_perk_tree"],
+	[&"envelopes", "TAB_ENVELOPES", &"side_icon_crown", "envelopes"],
+	[&"helpers", "TAB_HELPERS", &"side_icon_hood", "helpers"],
+	[&"build", "HUD_J4_CAT_BUILD", &"side_icon_hammer", "build"],
+	[&"schematics", "HUD_J4_CAT_SCHEMATICS", &"side_icon_scroll", "schematics"],
+	[&"perk_tree", "HUD_J4_CAT_PERK_TREE", &"side_icon_gear", "perk_tree"],
+	[&"demon", "TAB_DEMON", &"side_icon_skull", "demon"],
 ]
+## sloty wnęk – obszar listy kategorii (otwartej kliknięciem wnęki)
+const CARD_SLOTS := ["envelopes", "helpers", "build", "schematics", "perk_tree", "demon", "backroom"]
 ## kategorie z listą (pozostałe: akcja albo podgląd)
 const LIST_TITLE := {&"build": "HUD_J4_CAT_BUILD", &"helpers": "TAB_HELPERS", &"demon": "TAB_DEMON",
 	&"envelopes": "TAB_ENVELOPES"}
@@ -72,13 +97,18 @@ const SCREEN_CAT := {"counter": &"demon"}
 ## Otwarta kategoria (&"" = siatka kart).
 var category: StringName = &""
 
-var _wall: TextureRect
+var _frame: TextureRect  # góra ramy
+var _fill: TextureRect
+var _bottom: TextureRect
+var _backroom: CategoryCard
+var _backroom_n := -2
 var _pops: Array[Dictionary] = []  # Z24: {node, t, y}
 var _niche: HourglassNiche
 var _res: ResourceRowJ4
 var _grid: Control
 var _cards: Dictionary = {}
 var _list: CategoryListJ4
+var _list_bg: Control  # tło listy (void-2, krawędź ink 3) nad pustymi ramkami kart
 var _stash: Control  # nieużywane w tej chwili listy (ukryte)
 var _lists: Dictionary = {}  # kategoria → [Control]
 var _status_t := 0.0
@@ -92,45 +122,39 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_wall = TextureRect.new()
-	_wall.name = "Wall"
-	_wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_wall)
-	var edge := ColorRect.new()
-	edge.color = Pal.INK
-	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	edge.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-	edge.offset_left = -EDGE
-	add_child(edge)
-	_apply_blood()
-	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_blood())
+	_frame = _piece("Frame", FRAME_TOP)
+	_fill = _piece("Fill", FRAME_FILL)
+	_fill.stretch_mode = TextureRect.STRETCH_TILE
+	_bottom = _piece("Bottom", FRAME_BOTTOM)
 	_niche = HourglassNiche.new()
 	_niche.name = "HourglassNiche"
-	_niche.position = NICHE_AT
 	add_child(_niche)
-	var pen := PenaltyStack.new()  # D249: kary części ciała – kolumna w wolnym polu z prawej strony niszy
-	pen.position = PENALTY_AT
-	add_child(pen)
+	var hg := SidePanelSlots.rect("hourglass")
+	for k in 2:  # D249: kary części ciała – kolumna z prawej (pierwsze 3), potem z lewej strony klepsydry
+		var pen := PenaltyStack.new()
+		pen.first = k * PENALTY_PER_COL
+		pen.limit = PENALTY_PER_COL
+		pen.stacked = true
+		pen.alignment = BoxContainer.ALIGNMENT_END
+		var x := hg.end.x - PENALTY_IN if k == 0 else hg.position.x + PENALTY_IN - PENALTY_COL_W
+		pen.position = Vector2(x, hg.position.y)
+		pen.size = Vector2(PENALTY_COL_W, hg.size.y)
+		add_child(pen)
+		if k == 1:
+			pen.name = "PenaltiesLeft"
 	_res = ResourceRowJ4.new()
 	_res.name = "Resources"
-	_res.position = RES_AT
 	add_child(_res)
 	TutorialHint.tag(self, "side_panel")
 	_grid = Control.new()
 	_grid.name = "Cards"
 	_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_grid.position = GRID_AT
 	add_child(_grid)
 	for i in CATS.size():
 		var c: Array = CATS[i]
 		var card := CategoryCard.new()
 		_grid.add_child(card)
-		card.setup(c[0], c[1], c[2])
-		@warning_ignore("integer_division")
-		card.position = Vector2((i % 2) * GRID_STEP.x, (i / 2) * GRID_STEP.y)
+		card.setup(c[0], c[1], &"" if _baked else c[2], c[3])
 		card.pressed.connect(_on_card)
 		_cards[c[0]] = card
 		TutorialHint.tag(card, "cat_%s" % String(c[0]))
@@ -140,13 +164,22 @@ func _ready() -> void:
 	_stash.name = "Stash"
 	_stash.visible = false
 	add_child(_stash)
+	_list_bg = Control.new()
+	_list_bg.name = "ListBg"
+	_list_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_list_bg.visible = false
+	_list_bg.draw.connect(func() -> void:
+		var r := Rect2(Vector2.ZERO, _list_bg.size)
+		_list_bg.draw_rect(r, Pal.INK)
+		_list_bg.draw_rect(r.grow(-3), Pal.VOID_2))
+	add_child(_list_bg)
 	_list = CategoryListJ4.new()
 	_list.name = "List"
-	_list.position = GRID_AT
 	_list.visible = false
 	TutorialHint.tag(_list, "category_list")
 	_list.back_pressed.connect(func() -> void: open_category(&""))
 	add_child(_list)
+	_make_backroom()
 	resized.connect(_fit)
 	_fit()
 	EventBus.screen_opened.connect(func(p: Dictionary) -> void:
@@ -158,14 +191,22 @@ func _ready() -> void:
 		var at := _res.years_anchor() - global_position
 		_pop(tr("UI_TRIBUTE_YEARS_FMT").format({"n": TextFmt.fmt(p.get("years", 0), "num")}), Pal.BONE, at))
 	EventBus.tribute_missed.connect(func(p: Dictionary) -> void:
-		# nad prawym górnym rogiem tabliczki czasu (obok klepsydry) – nie zasłania cyfr
-		var at := _niche.position + Vector2(HourglassNiche.BOX.end.x - 34, HourglassNiche.BOX.position.y - 6)
+		# nad prawym górnym rogiem slotu timera (obok klepsydry) – nie zasłania cyfr
+		var tr_rect := _niche.timer_rect
+		var at := _niche.position + Vector2(tr_rect.end.x - 34, tr_rect.position.y - 6)
 		_pop("−" + Hourglass.format_seconds(roundi(float(p.get("sand_lost", 0.0)))), Pal.ALARM, at))
 	refresh_status()
 
 
+## Lista kategorii w obszarze slotów kart (x 79…379, y 441…984 ramy) poszerzonym o LIST_OUT, na własnym tle.
 func _fit() -> void:
-	_list.size = Vector2(CategoryListJ4.W, maxf(0.0, size.y - GRID_AT.y - 20))
+	_place_frame()
+	var area := SidePanelSlots.union(CARD_SLOTS).grow_individual(LIST_OUT, 0, LIST_OUT, 0)
+	_list.position = area.position
+	_list.size = area.size
+	var bg := area.grow(LIST_BG_OUT)
+	_list_bg.position = bg.position
+	_list_bg.size = bg.size
 	queue_redraw()
 
 
@@ -209,6 +250,7 @@ func open_category(id: StringName) -> void:
 	category = id
 	_grid.visible = id == &""
 	_list.visible = id != &""
+	_list_bg.visible = _list.visible
 	if id != &"":
 		_list.show_list(LIST_TITLE[id], _list_nodes(id), _stash)
 
@@ -338,6 +380,7 @@ func refresh_status() -> void:
 	_status_demon(cp.get("demon", {}))
 	_status_envelopes(cp.get("envelopes", {}))
 	_status_perk_tree(cp.get("scar_tree", {}))
+	_refresh_backroom()
 	if category == &"build":
 		_refresh_families()
 
@@ -445,8 +488,55 @@ func _notification(what: int) -> void:
 		refresh_status()
 
 
-## Tło-ściana (D270: krew zawsze pełna).
-func _apply_blood() -> void:
-	var id := &"cellar_side_wall_v4"
-	_wall.texture = UiAssets.texture(id)
-	UiAssets.apply_filter(_wall, id)
+func _piece(n: String, id: StringName) -> TextureRect:
+	var r := TextureRect.new()
+	r.name = n
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.stretch_mode = TextureRect.STRETCH_KEEP
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.texture = UiAssets.texture(id, Vector2i(W, 24))
+	UiAssets.apply_filter(r, id)  # 30.11: rama z layoutu autora (ilustracja, filtr liniowy z manifestu)
+	add_child(r)
+	return r
+
+
+## Góra przy y 0, dół przy dolnej krawędzi panelu, pas między nimi (wysokość ≥ 0).
+func _place_frame() -> void:
+	var th := float(_frame.texture.get_height())
+	var bh := float(_bottom.texture.get_height())
+	var h := maxf(size.y, th + bh)
+	_frame.position = Vector2.ZERO
+	_frame.size = Vector2(W, th)
+	_bottom.position = Vector2(0, h - bh)
+	_bottom.size = Vector2(W, bh)
+	_fill.position = Vector2(0, th)
+	_fill.size = Vector2(W, maxf(0.0, h - bh - th))
+	_fill.visible = _fill.size.y > 0.0
+
+
+## BACKROOM – wnęka z latarnią (v5, pakiet 2; wcześniej tabliczka 19.11): `open_backroom` (to samo co dawne drzwi;
+## Tab dalej w cellar.gd). Licznik `run.cellar_panel.backroom.count` (Ocaleni na Progu + nowe Trofea + gotowe kotły)
+## > 0 → stan „wymaga uwagi” i liczba w podpowiedzi; zablokowana wg available_actions.
+func _make_backroom() -> void:
+	_backroom = CategoryCard.new()
+	_grid.add_child(_backroom)  # chowa się razem z siatką, gdy otwarta jest lista kategorii
+	_backroom.setup(&"backroom", "UI_J4_BACKROOM", &"" if _baked else &"side_icon_lantern", "backroom")
+	_backroom.pressed.connect(func(_id: StringName) -> void: GameAPI.decide({"id": &"open_backroom", "params": {}}))
+	for h: String in ["backroom_button", "tab_rooms", "keys", "cat_backroom"]:  # samouczek modalny (D250)
+		TutorialHint.tag(_backroom, h)
+
+
+func _refresh_backroom() -> void:
+	if _backroom == null:
+		return
+	var br: Dictionary = ((Run.snapshot().get("cellar_panel", {}) as Dictionary).get("backroom", {})
+		if Run.is_alive else {})
+	var n := int(br.get("count", -1))
+	_backroom_n = n
+	_backroom.marked = n > 0
+	var a := _action(&"open_backroom")
+	var ok := not a.is_empty() and bool(a.get("enabled", false))
+	_backroom.clickable = ok or a.is_empty()
+	var t := tr("UI_J4_BACKROOM_FMT").format({"n": n}) if n > 0 else tr("UI_J4_BACKROOM")
+	_backroom.tooltip_text = t if ok or a.is_empty() else "%s\n%s" % [t,
+		tr("WHY_%s" % str(a.get("why_disabled", "unknown")).to_upper())]

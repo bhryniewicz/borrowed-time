@@ -1,0 +1,25 @@
+# Autor 22.11.2026 (regrywalność): Kręgi I–VII to już drabina stawki (Heat/Ascension) – czy jest grywalna na pełnym koncie?
+# Wygrane i czas wygranej per Krąg; szukamy „ściany” (spadek do 0 w jednym kroku) vs łagodnej drabiny.
+nazwa: regrywalnosc-stawka-kregi
+hipoteza: "Na pełnym koncie wygrane spadają łagodnie z Kręgiem (≥ 1 styl wygrywa ≥ 20% do Kręgu V)"
+kryterium: "won per Krąg: brak spadku > 50 pp w jednym kroku; ≥ 2 style z wygraną w Kręgu I"
+typ: macierz
+warianty:
+  - {_etykieta: k1, _krag: 1}
+  - {_etykieta: k2, _krag: 2}
+  - {_etykieta: k3, _krag: 3}
+  - {_etykieta: k4, _krag: 4}
+  - {_etykieta: k5, _krag: 5}
+  - {_etykieta: k7, _krag: 7}
+postacie: [condemned]
+boty: [pol-na-pol, krwawy, duszny]
+meta: { profil: konto-pelne }
+krag: 0
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+pozwol_zablokowane: true
+max_ticks: 216000
+metryki: [life_length_s, years_peak, won, shackles_picked_n, scars_per_life]
+wiersze: [life_length_s, years_peak, won, shackles_picked_n, scars_per_life, win_at_s, circle]
+cele: [life_length_s]

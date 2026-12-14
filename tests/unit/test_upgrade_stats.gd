@@ -1,7 +1,8 @@
 extends GutTest
-# Premie drzewka Maszyny w systemach (M10 §12, AC 3): HELPER SPEED, DOUBLE ×2, BUILD (min 0), TRIAL TIME tylko Proby,
-# ALEMBIC TIME, CRUCIBLE (tabela Alembiku), DRAGNET (co 5. fala), RINGS od razu, WAVES, BLOOD/SOULS, SURVIVOR %/TROPHY %
-# (szanse w podgladzie – F9). Wezly kupowane przez GameAPI.decide(buy_upgrade) – jak gracz i bot.
+# Premie drzewka Maszyny w systemach (M10 §12, AC 3; id wezlow D269): SHARED BOWL (utrzymanie), DOUBLE ×2, BUILD
+# (min 0), czas Proby tylko Proby, ALEMBIC TIME, CRUCIBLE (tabela Alembiku), DRAGNET (co 5. fala), WAVES, BLOOD/SOULS,
+# SURVIVOR %/TROPHY % (szanse w podgladzie – F9). Wezly kupowane przez GameAPI.decide(buy_upgrade) – jak gracz i bot;
+# oczekiwane wartosci czytane z definicji wezla (tresc tabeli – Projektant).
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -42,13 +43,19 @@ func _cycle(m: MachineSystem.MachineInst, weight: StringName) -> Dictionary:
 	return out[0]
 
 
-## HELPER SPEED: wezel podnosi swoj stat o value (D224: Projektant przepina na helper_machine_speed_mult).
-func test_helper_speed_node() -> void:
-	var d := UpgradeTreeSystem.def_of(&"drive_hs_0")
-	var stat := StringName(str(d.get(&"stat")))
-	var before := Run.effects.stat(stat)
-	_buy("drive_hs_0")
-	assert_gt(Run.effects.stat(stat), before, "HELPER SPEED podnosi %s" % stat)
+## SHARED BOWL (drive_hp_2): mody glowny + extra – utrzymanie obu klas pomocnikow × value (D269).
+func test_shared_bowl_upkeep_node() -> void:
+	for n: String in ["drive_hp_0", "drive_hp_1"]:
+		_buy(n)
+	var d := UpgradeTreeSystem.def_of(&"drive_hp_2")
+	var mods := d.mods()
+	var before := {}
+	for m in mods:
+		before[m["stat"]] = Run.effects.stat(StringName(str(m["stat"])))
+	_buy("drive_hp_2")
+	for m in mods:
+		var st := StringName(str(m["stat"]))
+		assert_almost_eq(Run.effects.stat(st), float(before[m["stat"]]) * float(m["value"]), 0.0001, String(st))
 
 
 func test_cycle_double_x2() -> void:
@@ -88,8 +95,11 @@ func test_double_zero_does_not_roll() -> void:
 func test_build_cost_sand_add_floor_0() -> void:
 	var def := DB.machine(&"sand_cage") as MachineDef
 	var base := float(Run.machines.build_cost(def)["sand_s"])
-	_buy("spring_bc_0")
-	assert_almost_eq(float(Run.machines.build_cost(def)["sand_s"]), base - 2.0, 0.0001, "BUILD −2 s")
+	_buy("drive_bs_0")
+	var lever := UpgradeTreeSystem.def_of(&"drive_bs_0")
+	assert_eq(lever.stat, &"build_cost_sand_add_s")
+	assert_almost_eq(float(Run.machines.build_cost(def)["sand_s"]), maxf(0.0, base + lever.value), 0.0001,
+		"STURDY LEVER (wartosc z danych)")
 	for x in GameAPI.available_actions():
 		if x["id"] == &"build_machine":
 			var d := DB.machine(StringName(str(x["params"]["machine"]))) as MachineDef
@@ -104,18 +114,20 @@ func test_trial_time_only_trials() -> void:
 	var vd := Run.machines.build(&"sand_cage", true)
 	var t0 := Run.machines.work_ticks(tr)
 	var v0 := Run.machines.work_ticks(vd)
-	_buy("spring_tt_0")
+	# D269: tor TRIAL TIME usuniety z drzewka – stat machine_cycle_mult_trial nadal dziala (zrodlo node:).
+	_node_effect("machine_cycle_mult_trial", "mult", 0.98, "test")
 	assert_eq(Run.machines.work_ticks(tr), maxi(1, DB.balance.s_to_ticks(DB.balance.ticks_to_s(t0) * 0.98)),
-		"TRIAL TIME −2%")
+		"czas Proby −2%")
 	assert_eq(Run.machines.work_ticks(vd), v0, "Wyrok bez zmian")
-	_buy("drive_sp_0")
+	_buy("drive_tm_0")
 	assert_lt(Run.machines.work_ticks(vd), v0, "SPEED skraca wszystkie")
 
 
 func test_alembic_time_mult() -> void:
 	var t0 := Run.survivors.alembic_ticks()
-	_buy("floor_at_0")
-	assert_eq(Run.survivors.alembic_ticks(), DB.balance.s_to_ticks(DB.balance.ticks_to_s(t0) * 0.95), "ALEMBIC TIME −5%")
+	_buy("floor_ch_0")
+	var v := UpgradeTreeSystem.def_of(&"floor_ch_0").value
+	assert_eq(Run.survivors.alembic_ticks(), DB.balance.s_to_ticks(DB.balance.ticks_to_s(t0) * v), "CAULDRON (dane)")
 
 
 func test_crystal_find_shifts_table() -> void:
@@ -158,11 +170,11 @@ func test_dragnet_every_5th_wave() -> void:
 	assert_eq(int(Run.chute.to_json()["dragnet_every"]), 5)
 
 
-## D220 (Q-268): GOLD CHAIN (hook_rg_0) zamiast +1 pierscienia – rare_pct_add, od razu; pierscienie bez zmian.
+## D220 (Q-268): GOLD CHAIN (hook_dr_0) zamiast +1 pierscienia – rare_pct_add, od razu; pierscienie bez zmian.
 func test_gold_chain_rare_pct_live() -> void:
 	var n := Run.chute.rings.size()
 	var r0 := Run.victims.rare_share()
-	_buy("hook_rg_0")
+	_buy("hook_dr_0")
 	assert_gt(Run.victims.rare_share(), r0, "wiecej rzadkich")
 	assert_eq(Run.chute.rings.size(), n, "Maszyny nie dodaja pierscieni (D207/D220)")
 
@@ -170,7 +182,7 @@ func test_gold_chain_rare_pct_live() -> void:
 func test_waves_shorten_interval() -> void:
 	var s0 := Run.chute.interval_s()
 	_buy("hook_wv_0")
-	assert_almost_eq(Run.chute.interval_s(), s0 * 0.97, 0.0001, "WAVES −3%")
+	assert_almost_eq(Run.chute.interval_s(), s0 * UpgradeTreeSystem.def_of(&"hook_wv_0").value, 0.0001, "LURE LAMP")
 
 
 func test_blood_and_souls_mult_loot() -> void:
@@ -179,11 +191,15 @@ func test_blood_and_souls_mult_loot() -> void:
 	var b0 := int(_cycle(vm, &"heavy")["blood"])
 	var s0 := int(_cycle(pm, &"light")["souls"])
 	var bl := UpgradeTreeSystem.def_of(&"spring_bl_0")
+	var bl_v := bl.value
 	bl.value = 2.0
-	var so := UpgradeTreeSystem.def_of(&"hook_so_0")
+	var so := UpgradeTreeSystem.def_of(&"spring_so_0")
+	var so_v := so.value
 	so.value = 2.0
 	_buy("spring_bl_0")
-	_buy("hook_so_0")
+	_buy("spring_so_0")
+	bl.value = bl_v
+	so.value = so_v
 	assert_eq(int(_cycle(vm, &"heavy")["blood"]), ResolveSystem.round_currency(b0 * 2.0), "BLOOD mnozy lup")
 	assert_eq(int(_cycle(pm, &"light")["souls"]), ResolveSystem.round_currency(s0 * 2.0), "SOULS mnozy lup")
 
@@ -194,10 +210,13 @@ func test_survivor_and_trophy_chance_shown() -> void:
 	var v := Run.victims.make_victim(&"heavy", &"plain")
 	var t0 := float(Run.resolve.preview(vm, v)["trophy_chance"])
 	var s0 := float(Run.resolve.preview(pm, v)["survivor_chance"])
-	_buy("floor_tr_0")
-	_buy("floor_sv_0")
-	assert_almost_eq(float(Run.resolve.preview(vm, v)["trophy_chance"]), t0 + 0.02, 0.0001, "TROPHY % +2 pkt")
-	assert_almost_eq(float(Run.resolve.preview(pm, v)["survivor_chance"]), s0 + 0.02, 0.0001, "SURVIVOR % +2 pkt")
+	_buy("floor_hk_0")
+	_buy("spring_so_0")
+	_buy("spring_so_1")
+	var tp := UpgradeTreeSystem.def_of(&"floor_hk_0").value / 100.0
+	var sp := UpgradeTreeSystem.def_of(&"spring_so_1").value / 100.0
+	assert_almost_eq(float(Run.resolve.preview(vm, v)["trophy_chance"]), t0 + tp, 0.0001, "MEAT HOOK +pkt")
+	assert_almost_eq(float(Run.resolve.preview(pm, v)["survivor_chance"]), s0 + sp, 0.0001, "HALO +pkt")
 	var js: Array = Run.machines.to_json()
 	var pj: Dictionary = js.filter(func(x: Dictionary) -> bool: return int(x["id"]) == pm.id)[0]
-	assert_almost_eq(float(pj["survivor_chance"]), s0 + 0.02, 0.0001, "popup Maszyny (snapshot machines[])")
+	assert_almost_eq(float(pj["survivor_chance"]), s0 + sp, 0.0001, "popup Maszyny (snapshot machines[])")

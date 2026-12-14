@@ -1,0 +1,21 @@
+# Autor 22.11.2026 (regrywalność): demon i Kajdany = najbardziej „inny run” system, ale 77–83% żyć nie dochodzi do 20 Lat.
+# A/B: progi Niepokoju wcześniej (8/16/25/35/50/70 Lat zamiast 20/40/55/70/80/90) – ile żyć widzi Kajdany i ile to kosztuje.
+nazwa: regrywalnosc-kajdany-wczesniej
+hipoteza: "Wcześniejsze progi dają ≥ 1 Kajdany w ≥ 60% żyć (dziś ~20%) przy życiu ≥ 0,90 bazy"
+kryterium: "udział żyć z shackles_picked_n ≥ 1 ≥ 0,6; life_length_s pary ≥ 0,90"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - _etykieta: wczesne
+    circles.1.stage_pcts: [0.08, 0.16, 0.25, 0.35, 0.5, 0.7]
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: [perki-cheapest-16, konto-pelne] }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki: [life_length_s, years_peak, won, shackles_picked_n]
+wiersze: [life_length_s, years_peak, won, shackles_picked_n, shackles_by_id, stage_reached]
+cele: [life_length_s]

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Slots &amp; Diapers – mid game i co z tego dla „Borrowed Time”</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#1b1a1d; --panel:#26242a; --panel2:#2f2c34; --ink:#e8e2d6; --muted:#a9a194; --blood:#b3202a; --blood2:#7a1119; --soul:#5aa6b8; --bone:#d9cfbc; --line:#3b3741; --ok:#6fa66f; --warn:#d4a24c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  header { background:linear-gradient(180deg,#2a0d10 0%, var(--bg) 100%); padding:40px 24px 24px; border-bottom:2px solid var(--blood2); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:.5px; }
+  h2 { font-size:24px; margin:48px 0 14px; padding-bottom:6px; border-bottom:1px solid var(--line); color:var(--bone); }
+  h3 { font-size:18px; margin:24px 0 8px; color:var(--bone); }
+  .sub { color:var(--muted); font-size:15px; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:14px; font-size:14px; color:var(--muted); }
+  .meta b { color:var(--ink); }
+  .hero { display:grid; grid-template-columns: 1.2fr 1fr; gap:24px; align-items:start; margin-top:18px; }
+  .hero img { width:100%; border:1px solid var(--line); display:block; }
+  .tldr { background:var(--panel); border-left:4px solid var(--blood); padding:14px 18px; }
+  .tldr ol { margin:8px 0 0 18px; padding:0; }
+  .tldr li { margin:6px 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); padding:14px 16px; }
+  .card h4 { margin:0 0 6px; font-size:16px; color:var(--bone); }
+  .card .tag { display:inline-block; font-size:12px; letter-spacing:.6px; text-transform:uppercase; color:var(--bg); background:var(--bone); padding:1px 7px; margin-bottom:8px; }
+  .card p { margin:6px 0; font-size:15px; }
+  .card .src { font-size:13px; color:var(--muted); }
+  .phases { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:12px 0; }
+  .phase { background:var(--panel); border:1px solid var(--line); padding:12px 14px; position:relative; }
+  .phase.mid { background:#3a1418; border-color:var(--blood); }
+  .phase h4 { margin:0 0 4px; font-size:15px; text-transform:uppercase; letter-spacing:.8px; }
+  .phase small { color:var(--muted); display:block; margin-bottom:6px; }
+  .phase ul { margin:0; padding-left:16px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin:10px 0 6px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
+  th { background:var(--panel2); color:var(--bone); font-weight:normal; letter-spacing:.3px; }
+  tr:nth-child(even) td { background:#222026; }
+  .bars { margin:10px 0; }
+  .bar { display:grid; grid-template-columns:260px 1fr 50px; align-items:center; gap:10px; margin:6px 0; font-size:14px; }
+  .bar .track { background:var(--panel2); height:16px; position:relative; }
+  .bar .fill { height:100%; background:var(--ok); }
+  .bar.neg .fill { background:var(--blood); }
+  .bar .n { text-align:right; color:var(--muted); }
+  .badge { display:inline-block; font-size:12px; padding:1px 7px; border:1px solid var(--line); color:var(--muted); margin-right:4px; white-space:nowrap; }
+  .badge.hi { border-color:var(--blood); color:#ff8a8a; }
+  .badge.mid { border-color:var(--warn); color:var(--warn); }
+  .badge.lo { border-color:var(--ok); color:var(--ok); }
+  .badge.dec { border-color:var(--soul); color:var(--soul); }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
+  .gallery figure { margin:0; background:var(--panel); border:1px solid var(--line); }
+  .gallery img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  .gallery figcaption { padding:8px 10px; font-size:13px; color:var(--muted); }
+  .note { background:var(--panel); border:1px dashed var(--line); padding:10px 14px; font-size:14px; color:var(--muted); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .q li { margin:8px 0; }
+  a { color:var(--soul); text-decoration:none; } a:hover { text-decoration:underline; }
+  footer { margin:60px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+  @media (max-width:800px){ .hero,.two{grid-template-columns:1fr} .phases{grid-template-columns:1fr 1fr} .bar{grid-template-columns:150px 1fr 40px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="sub">Badacz · raport dla autora · 2026-11-30 · wersja tekstowa: <code>2026-11-30_slots_diapers_mid_game.md</code></div>
+    <h1>Slots &amp; Diapers – co się dzieje w mid game i co moglibyśmy dodać</h1>
+    <div class="meta">
+      <span><b>Parodie Games / Lazy Otter</b> · Steam 3.06.2026</span>
+      <span><b>88 %</b> z 606 recenzji (ostatnie 30 dni 95 %)</span>
+      <span>> 50 tys. kopii, nominacja Steam Awards „Defies Description”</span>
+      <span>ukończenie ~4,5 h · fabuła 3 h · endgame 8 h</span>
+    </div>
+    <div class="hero">
+      <div class="tldr">
+        <b>W pięciu zdaniach</b>
+        <ol>
+          <li>Mid game S&amp;D (po 2–3 Rebootach) nie jest większą liczbą – to <b>nowa podpętla</b>: druga maszyna na drugą walutę, zasilaną odpadem z warstwy automatyzacji.</li>
+          <li>Twórcy dopisali po premierze <b>ujście nadmiaru z losem</b> (zdrapki za nadmiarowe bilety), bo waluta się piętrzyła.</li>
+          <li>Środek trzymają też: zrywy na klik (+300 % na 15 s), <b>Remodeling</b> (przestawianie maszyn – „przełom” wg recenzji), Dashboard z odległością do celu, 3 tryby tempa.</li>
+          <li>Pęka w tym samym miejscu co nasz stary koncept: <b>„prestiż psuje się w połowie”</b> (24 wzmianki) – rzadkie staje się obfite, drabina „zostaje po resecie” zjada powód do resetu, obraz się nie zmienia.</li>
+          <li>Dla nas: <b>M1 Kajdany jako transakcja z kluczem</b> (demon daje i zabiera jednym gestem), M2 „Lichwa” – nadmiar Krwi przez Próbę, M3 zryw pomocnika z ładunkiem, M4–M6 czytelność, M7/M8 jako pytania.</li>
+        </ol>
+      </div>
+      <figure style="margin:0">
+        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/9a4c261d22ca41cce67aba875b569efaace74523/header.jpg?t=1788866638" alt="Slots & Diapers – nagłówek Steam">
+        <figcaption class="sub" style="padding:6px 0">Grafika nagłówka ze strony Steam (referencja, nie do kopiowania).</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h2>1. Dlaczego patrzymy na ich środek</h2>
+<p>Nasz zmierzony problem leży w środku życia: po 10. minucie liczba decyzji spada o <b>21–44 %</b> (notatka Analityka 22.11), wynik jest dwumodalny (śmierć w 10–17 min albo „śnieżka” – P-111), a Kajdany <b>tylko zabierają</b> (P-120). W starym koncepcie zastój zaczynał się, gdy kończyło się kupowalne drzewo („zastój od życia 14”). Slots &amp; Diapers ma ten sam typ pęknięcia – i kilka rzeczy, które je odsuwają.</p>
+<div class="note">Definicje: <b>S&amp;D mid</b> = po 2–3 Rebootach, 4–10+ RAM na Reboot (poradnik fanowski dq7reimagined – jedyne źródło liczb RAM, jeden gracz). <b>Nasz mid</b> = w życiu: od pierwszych Kajdan (~9–10 min) do Sceny Demona; w kampanii: życia 5–15, Drzewo Blizn w połowie.</div>
+
+<h2>2. Szkielet faz</h2>
+<div class="phases">
+  <div class="phase"><h4>Early</h4><small>do 50K Chips</small><ul><li>korba → Cherry Machines</li><li>pierwsi seniorzy (krzesło + pielucha)</li><li>50K Chips <b>odsłania przycisk</b> Reboot – bramka, nie sygnał</li></ul></div>
+  <div class="phase"><h4>Reboot 1–3</h4><small>1–3 → 2–5 → 3–6 RAM</small><ul><li>Rebirth +25 % (1 RAM)</li><li>Cherry Legend I, Addicted I, Adrenaline (1)</li><li>Blueprints: Cherry (2), Perma Cherry (3)</li><li>zasada: „następny run ma dojść do tego samego punktu szybciej”</li></ul></div>
+  <div class="phase mid"><h4>Mid</h4><small>4–10+ RAM / Reboot</small><ul><li><b>CraptoMachine</b> – druga maszyna, druga waluta</li><li>zdrapki z nadmiaru (5 poziomów)</li><li>Double Down 25 % (4), Whale Gambler (4), Floor Master (5)</li><li>Remodeling, Dashboard, Jackpot Frenzy</li><li>RAM = „główne wąskie gardło”</li></ul></div>
+  <div class="phase"><h4>Late</h4><small>osiągnięcia 30</small><ul><li>All In → „The Truth is Out There”</li><li>Crapto Grand (15×), Crapto Royale (100 000)</li><li>Stinking Rich (100B), The 1 %</li></ul></div>
+</div>
+<p class="sub">Pełna wersja: 45+ umiejętności w drzewku (demo 9). Źródła: poradniki dq7reimagined, incrementaldb, wątki Steam.</p>
+
+<h2>3. Siedem rzeczy, które robi ich mid game</h2>
+<div class="cards">
+  <div class="card"><span class="tag">1 · podpętla</span><h4>Druga maszyna na drugą walutę</h4><p>CraptoMachine otwiera się po Reboocie i przyjmuje <b>Craptocurrency</b> – produkt uboczny seniorów („mishaps”; High Fiber 2 RAM = „+50 % częściej”). Spin np. 200; Crapto X5 (1 RAM) dodaje środkową linię i 5 slotów. Własne jackpoty (Crapto Grand).</p><p class="src">Wniosek: środek = nowe wejście i nowe wyjście, nie mnożnik.</p></div>
+  <div class="card"><span class="tag">2 · ujście</span><h4>Nadmiar → loteria</h4><p>Od 25.08.2026 nadmiarowe bilety kosmetyczne zamienia się na <b>zdrapki</b> (5 poziomów, odblokowane w drzewku Reboot). „Po odblokowaniu wszystkich kosmetyków bilety dalej wypadają.” Dają „instant cash bursts, rare currencies”.</p><p class="src">Dopisane po premierze – waluta się piętrzyła. U nas: 13 mln Krwi bez czego kupić (Analityk).</p></div>
+  <div class="card"><span class="tag">3 · prestiż</span><h4>Drabina „co zostaje po resecie”</h4><p>Blueprints: Cherry 2 RAM (zostają ulepszenia) → Perma Cherry 3 (zostają maszyny) → Floor Master 5 (zostaje kursor). Prestiż kupuje skrócenie odbudowy, warstwa po warstwie.</p><p class="src">Poradnik: „zachowywanie słabych ulepszeń zbyt wcześnie” to pułapka. Patrz §4 – to ta drabina pęka.</p></div>
+  <div class="card"><span class="tag">4 · zryw</span><h4>Obudź seniora: +300 % na 15 s</h4><p>Seniorzy zasypiają (wniosek z nazw umiejętności i wątku „Auto Wake up”). Adrenaline (1 RAM): zebranie RAM budzi wszystkich; Smelling Salts (2): obudzenie = 300 % prędkości przez 15 s. Do tego <b>Jackpot Frenzy</b> z ikoną „Affordable”.</p><p class="src">Krótki, nazwany zryw z początkiem i końcem – dla aktywnego gracza.</p></div>
+  <div class="card"><span class="tag">5 · przełom</span><h4>Remodeling</h4><p>Po odblokowaniu w sklepie ulepszeń można podnieść dowolną maszynę i przestawić; od v0.0.67 także zamiana na zajęte miejsce. VaporLens: gra „staje się bardzo wciągająca dopiero po odblokowaniu remodelingu”; „czynnik odblokowujący zakup”.</p></div>
+  <div class="card"><span class="tag">6 · czytelność</span><h4>Dashboard i Stats</h4><p>„Command Center”: pasywne umiejętności, łączne żetony, <b>postęp ekstrakcji RAM</b>, <b>odległość do następnego osiągnięcia</b>. Zakładka Stats: szanse i wypłaty maszyn <i>po ulepszeniach</i> (v0.0.67).</p><p class="src">To u nas F9 wprost – „demon oszukuje w słowach, nie w liczbach”.</p></div>
+  <div class="card"><span class="tag">7 · tempo</span><h4>Trzy tryby tempa</h4><p>Dopamine Seekers (szybko) / Normal Experience / Clicker Addicts. Sześciu recenzentów poleca tryb łatwy, „żeby ominąć problemy z tempem”.</p><p class="src">Tempo jako tryb, nie trudność.</p></div>
+</div>
+
+<h2>4. Gdzie ich środek pęka</h2>
+<div class="two">
+  <div>
+    <h3>Co chwalą (wzmianki, VaporLens)</h3>
+    <div class="bars">
+      <div class="bar"><span>Wciągająca pętla</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="n">99</span></div>
+      <div class="bar"><span>Humor i fabuła</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="n">77</span></div>
+      <div class="bar"><span>Rozbudowana progresja</span><div class="track"><div class="fill" style="width:75%"></div></div><span class="n">74</span></div>
+      <div class="bar"><span>Ilość treści</span><div class="track"><div class="fill" style="width:61%"></div></div><span class="n">60</span></div>
+      <div class="bar"><span>Grafika i dźwięk</span><div class="track"><div class="fill" style="width:19%"></div></div><span class="n">19</span></div>
+    </div>
+  </div>
+  <div>
+    <h3>Na co narzekają</h3>
+    <div class="bars">
+      <div class="bar neg"><span>Powtarzalna pętla</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="n">46</span></div>
+      <div class="bar neg"><span>Grind osiągnięć</span><div class="track"><div class="fill" style="width:74%"></div></div><span class="n">34</span></div>
+      <div class="bar neg"><span><b>Zepsuty prestiż w połowie</b></span><div class="track"><div class="fill" style="width:52%"></div></div><span class="n">24</span></div>
+      <div class="bar neg"><span>Ból dłoni od klikania</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="n">22</span></div>
+      <div class="bar neg"><span>Fabuła/kosmetyki nieistotne</span><div class="track"><div class="fill" style="width:41%"></div></div><span class="n">19</span></div>
+    </div>
+  </div>
+</div>
+<table>
+  <tr><th style="width:24%">Skarga</th><th>Treść</th><th style="width:22%">Źródło</th></tr>
+  <tr><td>Prestiż psuje się w połowie</td><td>„The prestige mechanic breaks around midway”; rzadkie zasoby zbyt szybko stają się obfite – znika zastrzyk z RAM</td><td>VaporLens</td></tr>
+  <tr><td>Klif resetu</td><td>po pewnym czasie „rośnie cliff”, Reboot przestaje się opłacać; jednocześnie „Why are the odds for ram so crazy low in the slots?”</td><td>recenzja Xsist-iwnl- (3,5 h, 5/10)</td></tr>
+  <tr><td>Zużywalne tracą sens</td><td>„later upgrades like diapers become obsolete fast”</td><td>VaporLens</td></tr>
+  <tr><td>Brak sprzedaży</td><td>maszyn kupionych po rebirth nie da się sprzedać ani usunąć – gracz zresetował zapis, „far less engaging”</td><td>recenzja Sybarine (8,6 h)</td></tr>
+  <tr><td>Powtarzalność od 30 min</td><td>„becomes very repetitive after the first 30 minutes”; brak automatyzacji części czynności; <b>wizualia nie zmieniają się w pętli prestiżu</b></td><td>VaporLens, wątki Steam</td></tr>
+  <tr><td>Klikanie</td><td>„people just click all the powerups”</td><td>recenzje</td></tr>
+  <tr><td>Osiągnięcia</td><td>29 osiągnięć w 5 h, 30. kolejne 3 h – „sztuczne wydłużanie”</td><td>recenzja Stardust</td></tr>
+  <tr><td>Ceny late</td><td>„All in costs too much”; wątek „Crapto Grand odds”</td><td>dyskusje Steam</td></tr>
+</table>
+<h3>Jak reagowali twórcy</h3>
+<p>Demo: „Cherry Nerf &amp; Economy Overhaul” (27.02 – Cherry „significantly unbalanced (and admittedly broken)”, Bell/Diamond droższe, <b>Reboot droższy i bardziej widoczny przycisk</b>). Po premierze: <b>głosowanie społeczności</b> 17–29.06 (1 857 głosów: Scratch-Off 743 · Endgame Challenges 608 · RAM-Jack 506 – blackjack o RAM), zwycięzca wdrożony 25.08; poprawki pamięci, Steam Deck, mobile 1.10.</p>
+<div class="note"><b>Wniosek ogólny.</b> Środek S&amp;D trzyma się na nowej podpętli (Crapto) i rzadkim zdarzeniu (Mega Jackpot → RAM). Pęka, gdy (a) rzadkie przestaje być rzadkie, (b) drabina „zostaje po resecie” zjada powód do resetu, (c) nic nie zmienia się w obrazie ani w czynnościach między resetami.</div>
+
+<h2>5. Nasz mid game dziś – odpowiedniki</h2>
+<table>
+  <tr><th>Slots &amp; Diapers</th><th>Borrowed Time</th><th>Luka</th></tr>
+  <tr><td>Reboot → RAM (rzadki jackpot)</td><td>śmierć → Blizny z każdego życia (D6)</td><td>u nas ryzyko odwrotne: Blizny za łatwe (uwaga autora w §7 DECYZJE)</td></tr>
+  <tr><td>CraptoMachine po Reboocie</td><td>Próba / Alembik / pokoje Zaplecza – ale z Lady i drzewka, nie z postępu w Latach</td><td><b>nic nie otwiera się „bo doszedłeś do 40 %”</b></td></tr>
+  <tr><td>zdrapki z nadmiaru biletów</td><td>Upust, T3 Nadpłata Daniny</td><td>ujścia deterministyczne; Krew niewydana 49–57 %</td></tr>
+  <tr><td>seniorzy + budzenie</td><td>Kat / Spowiednik (`fetch_s` 0, kładą 83–97 %)</td><td>brak interakcji gracza z pomocnikiem</td></tr>
+  <tr><td>Remodeling</td><td>siatka, pierwsza wolna komórka (D263–D265); swobodne ustawianie „nie wraca” (D204)</td><td>brak przestawiania; bez perków sąsiedztwa nie ma po co</td></tr>
+  <tr><td>Dashboard: odległość do celu</td><td>pasek Lat z kreskami Kajdan, plakietka Daniny</td><td>brak <i>nazwania</i>, co nadchodzi</td></tr>
+  <tr><td>Stats z szansami po ulepszeniach</td><td>opis Maszyny z liczbami w Warsztacie, F9</td><td>brak „na minutę” i „po ulepszeniu”</td></tr>
+  <tr><td>3 tryby tempa</td><td>Kręgi (trudność)</td><td>brak trybu tempa</td></tr>
+  <tr><td>wizualia bez zmian w pętli</td><td>fazy demona 1–3 (D245)</td><td>6 etapów Kajdan, 3 obrazy</td></tr>
+</table>
+
+<h2>6. Propozycje dla naszej gry</h2>
+<p class="sub">Ocena <b>wpływ × koszt</b>. Status wobec kanonu w ostatniej kolumnie. Nic z tego nie jest decyzją – czeka na autora (P-122 w DECYZJE §7).</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:38%">Co dokładnie</th><th>Skąd</th><th>Kto</th><th style="width:14%">Ocena</th><th style="width:15%">Status</th></tr>
+  <tr><td><b>M1</b></td><td><b>Kajdany jako transakcja z kluczem.</b> Przy etapie 2 (40 %) i 4 (70 %) demon, zakładając Kajdany, naraz <b>otwiera</b> pokój Zaplecza albo Schemat poza drzewkiem (np. Alembik dopiero z Kajdanami). Nowe wejście/wyjście dokładnie tam, gdzie rytm spada. Ryzyko: gonienie w Lata po klucz – klucz musi być wart mniej niż Kajdany (Analityk).</td><td>CraptoMachine po Reboocie; P-120 R1 „akt = transakcja”</td><td>Mechanik, Projektant perków, Grafik</td><td><span class="badge hi">wpływ wysoki</span><span class="badge mid">koszt średni</span></td><td><span class="badge dec">nowa decyzja</span> L4 / mechaniki/11 §2.6</td></tr>
+  <tr><td><b>M2</b></td><td><b>„Lichwa”</b> – gdy Krew &gt; N s dochodu, Lada odsłania pozycję o rosnącej cenie zamieniającą nadmiar na Próbę 50/50: piasek +30 s (capowane, D228) albo Lata −1; szanse liczbami. Nasza zdrapka z nadmiaru – to ta sama Próba, nie siódme miejsce hazardu.</td><td>zdrapki za nadmiar biletów</td><td>Mechanik, Analityk (próg N), Grafik</td><td><span class="badge mid">wpływ średni</span><span class="badge lo">koszt niski</span></td><td>MVP (Lada)</td></tr>
+  <tr><td><b>M3</b></td><td><b>Bat na Kata / Sól dla Spowiednika</b> – klik w pomocnika: 10 s ×2 tempa, <b>jeden ładunek odnawiany Daniną</b>. Zryw dla aktywnego gracza bez klikania na okrągło (S&amp;D: ból dłoni 22).</td><td>Smelling Salts +300 %/15 s; guzik z ładunkiem (P-114 W7)</td><td>Mechanik, Grafik, Animator, Analityk</td><td><span class="badge mid">wpływ średni</span><span class="badge lo">koszt niski</span></td><td>MVP (pomocnicy)</td></tr>
+  <tr><td><b>M4</b></td><td>Wiersz <b>„następne”</b> w panelu: „Kajdany za N Lat → [co otworzą]” (jeśli M1) i „oferta Schematu za m:ss”. Pasek Lat już jest – brakuje nazwania, co nadchodzi.</td><td>Dashboard: odległość do osiągnięcia</td><td>Grafik</td><td><span class="badge lo">wpływ niski</span><span class="badge lo">koszt niski</span></td><td>MVP</td></tr>
+  <tr><td><b>M5</b></td><td><b>Obraz Piwnicy zmienia się per etap Kajdan</b> – 6 warstw do końca życia (światło świec, łańcuch na Zsypie, krew na ścianie, demon bliżej Lady). Ilustracja tuszem v3 ułatwia nakładki.</td><td>skarga „wizualia bez zmian w pętli”</td><td>Grafik, Animator</td><td><span class="badge mid">wpływ średni</span><span class="badge mid">koszt średni</span></td><td>MVP (rozszerza D245)</td></tr>
+  <tr><td><b>M6</b></td><td><b>Oczekiwana Krew/Dusze na minutę</b> w Warsztacie z obecnym drzewkiem i po ulepszeniu.</td><td>Stats v0.0.67</td><td>Mechanik, Grafik</td><td><span class="badge lo">wpływ niski</span><span class="badge lo">koszt niski</span></td><td>MVP (F9)</td></tr>
+  <tr><td><b>M7</b></td><td><b>Tryby tempa</b> („Spokojny / Zwykły / Gorączka”) = mnożnik odpływu piasku i interwału fal; bez zmian treści.</td><td>3 tryby S&amp;D; 6 recenzentów wybrało łatwy</td><td>Mechanik, Analityk, Kustosz</td><td><span class="badge mid">wpływ średni</span><span class="badge lo">koszt niski</span></td><td><span class="badge dec">pytanie</span> D7, Kręgi</td></tr>
+  <tr><td><b>M8</b></td><td><b>Zamiana Maszyn miejscami</b> jako odblokowanie w środku życia (węzeł / Schemat „Dźwig”). Ma sens tylko z perkami sąsiedztwa (P-114 pkt 7) – inaczej „piny nie mają znaczenia” (Ballionaire).</td><td>Remodeling = „przełom”</td><td>Mechanik, Grafik</td><td><span class="badge mid">wpływ średni</span><span class="badge mid">koszt średni</span></td><td><span class="badge dec">pytanie</span> D204</td></tr>
+</table>
+<p><b>Kolejność, gdybym wybierał:</b> M1 → M4 → M2 → M3 → M5; M6 przy okazji Warsztatu; M7 i M8 jako pytania.</p>
+
+<h2>7. Co możemy zrobić inaczej niż oni</h2>
+<div class="cards">
+  <div class="card"><h4>Prestiż z każdego życia, nie z jackpota</h4><p>S&amp;D pęka, bo RAM ma „crazy low odds”, a potem staje się obfity. U nas Blizny płyną z każdego życia (D6) – dźwignią jest krzywa D7, nie szansa.</p></div>
+  <div class="card"><h4>Wierzyciel, który daje i zabiera jednym gestem</h4><p>Żadna z porównywanych gier nie ma postaci będącej naraz bramką (Kajdany), sklepem (Lada) i zleceniodawcą. M1 to wykorzystuje: ekran Kajdan może <i>otworzyć</i> pokój z jawną ceną.</p></div>
+  <div class="card"><h4>Czas robi z nadmiaru decyzję</h4><p>W S&amp;D nadmiar idzie w zdrapkę automatycznie. U nas M2 jest Próbą o piasek albo Lata – z szansą liczbą, bez nowego miejsca hazardu.</p></div>
+  <div class="card"><h4>Ciało zamiast zużywalnych</h4><p>„Pieluchy tracą wartość” to los zużywalnego, które nie skaluje. Lombard Ciała (D249) jest skończony i nieodwracalny – nigdy nie dewaluuje. Nie dodawać zużywalnych bez ceny w sekundach dochodu (P-110).</p></div>
+  <div class="card"><h4>Środek jako zmiana obrazu</h4><p>Tusz v3 pozwala tanio dokładać warstwy per etap Kajdan – S&amp;D tego nie zrobił i gracze to wytknęli.</p></div>
+</div>
+
+<h2>8. Czego nie kopiować</h2>
+<ul>
+  <li><b>Meta-waluta z rzadkiego zdarzenia</b> (Mega Jackpot → RAM) – kłóci się z D6 i F9; S&amp;D nie pokazuje szans RAM.</li>
+  <li><b>Drabina „zostaje po resecie”</b> jako główny towar prestiżu – zjada powód do resetu (24 wzmianki). To samo ryzyko niesie R5 Księga Długu z P-120 – tylko jako pytanie o F7.</li>
+  <li><b>Zużywalne bez skalowania</b> (pieluchy).</li>
+  <li><b>Brak sprzedaży/usuwania</b> Maszyn – Złomowisko / SELL (P-108) ma zostać.</li>
+  <li><b>Osiągnięcie „30. za 3 godziny”</b> – nie przy M14 Steam.</li>
+  <li><b>Brak deklaracji o hazardzie</b> na stronie Steam – nasza deklaracja „bez prawdziwych pieniędzy” zostaje.</li>
+</ul>
+
+<h2>9. Do decyzji autora</h2>
+<ol class="q">
+  <li><b>M1:</b> czy Kajdany mogą <i>otwierać</i> (pokój Zaplecza / Schemat)? Jeśli tak – które etapy (2 i 4?) i co otwierają.</li>
+  <li><b>M7:</b> tryby tempa obok Kręgów – tak/nie; czy „Spokojny” daje Blizny ×1.</li>
+  <li><b>M8:</b> zamiana Maszyn miejscami – to „swobodne ustawianie z §5” (nie wraca) czy osobna, mniejsza rzecz? Tylko razem z P-114 pkt 7.</li>
+  <li><b>Proces:</b> S&amp;D wybrało kolejną funkcję głosowaniem (1 857 głosów) – czy po M14 chcemy takiego mechanizmu (Promotor)? Poza MVP.</li>
+  <li><b>Zrzuty:</b> jeśli masz grę – drzewko Reboot, Dashboard, CraptoMachine, zdrapka, Jackpot Frenzy. Źródła są wyłącznie opisowe; zrzuty poniżej to galeria Steam bez podpisów treści.</li>
+</ol>
+
+<h2>10. Galeria ze strony Steam</h2>
+<div class="note">Zrzuty pochodzą ze strony sklepu Steam (Parodie Games) – referencja do oglądania, nie do kopiowania grafik, nazw ani tekstów. Nie widziałem ich treści – podpisy są numerami; proszę autora o wskazanie, który pokazuje drzewko Reboot, Dashboard i CraptoMachine (wtedy uzupełnię kartę gry).</div>
+<div class="gallery">
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/cd4738c1946414bf3184d34a6a1b804804238b9a/ss_cd4738c1946414bf3184d34a6a1b804804238b9a.1920x1080.jpg?t=1788866638" alt="zrzut 1"><figcaption>Zrzut Steam 1/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/e9430a840e69bd8ab9524a6e211170e9f6dda6c0/ss_e9430a840e69bd8ab9524a6e211170e9f6dda6c0.1920x1080.jpg?t=1788866638" alt="zrzut 2"><figcaption>Zrzut Steam 2/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/9825b246d0fa88660ae2d777e6b047cfb91da7bc/ss_9825b246d0fa88660ae2d777e6b047cfb91da7bc.1920x1080.jpg?t=1788866638" alt="zrzut 3"><figcaption>Zrzut Steam 3/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/8a93093fc8b90f6441dfbb9ad6279dfbb1bfe069/ss_8a93093fc8b90f6441dfbb9ad6279dfbb1bfe069.1920x1080.jpg?t=1788866638" alt="zrzut 4"><figcaption>Zrzut Steam 4/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/7ce859c18e4becac51f9518138849bf5af64ac13/ss_7ce859c18e4becac51f9518138849bf5af64ac13.1920x1080.jpg?t=1788866638" alt="zrzut 5"><figcaption>Zrzut Steam 5/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/f2194f7c51364d56cfdcf6eab1887abef416cb24/ss_f2194f7c51364d56cfdcf6eab1887abef416cb24.1920x1080.jpg?t=1788866638" alt="zrzut 6"><figcaption>Zrzut Steam 6/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/50a286fc7732e7c978b14498f5b278b57f543470/ss_50a286fc7732e7c978b14498f5b278b57f543470.1920x1080.jpg?t=1788866638" alt="zrzut 7"><figcaption>Zrzut Steam 7/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/f8b46339d1084c7078d2bf6966f28cee3edff3f7/ss_f8b46339d1084c7078d2bf6966f28cee3edff3f7.1920x1080.jpg?t=1788866638" alt="zrzut 8"><figcaption>Zrzut Steam 8/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/e52ac7e0fe05ef0938f2753ae070dd7be187fe57/ss_e52ac7e0fe05ef0938f2753ae070dd7be187fe57.1920x1080.jpg?t=1788866638" alt="zrzut 9"><figcaption>Zrzut Steam 9/10</figcaption></figure>
+  <figure><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4409870/116768bf52430631c6c23c06980e7630a13bcdcd/ss_116768bf52430631c6c23c06980e7630a13bcdcd.1920x1080.jpg?t=1788866638" alt="zrzut 10"><figcaption>Zrzut Steam 10/10</figcaption></figure>
+  <figure><a href="https://store.steampowered.com/app/4409870" target="_blank"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257344442/423e9864388ca5d8275521c88e5d26bc80042f99/movie_600x337.jpg?t=1779936754" alt="Launch Trailer"></a><figcaption>Launch Trailer – miniatura (film na stronie Steam)</figcaption></figure>
+  <figure><a href="https://store.steampowered.com/app/4409870" target="_blank"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257288217/1c9e922d6c7d01554e3b24207fd777416d602ec9/movie_600x337.jpg?t=1777285029" alt="Demo Reveal Trailer"></a><figcaption>Demo Reveal Trailer – miniatura</figcaption></figure>
+</div>
+
+<h2>11. Źródła</h2>
+<ul>
+  <li>Steam: <a href="https://store.steampowered.com/app/4409870">strona sklepu</a> · <a href="https://steamcommunity.com/app/4409870/allnews/">patch notes</a> · <a href="https://steamcommunity.com/app/4409870/reviews/?browsefilter=toprated">recenzje</a> · <a href="https://steamcommunity.com/app/4409870/discussions/">dyskusje</a> · <a href="https://store.steampowered.com/api/appdetails?appids=4409870">appdetails (zrzuty)</a></li>
+  <li>Poradniki fanowskie (jedyne liczby RAM – opinia jednego gracza): <a href="https://dq7reimagined.com/slots-and-diapers/">przegląd</a> · <a href="https://dq7reimagined.com/slots-and-diapers/reboot-ram-guide/">Reboot &amp; RAM</a> · <a href="https://dq7reimagined.com/slots-and-diapers/best-perma-skills/">perma-skille</a></li>
+  <li>Devlogi itch.io: <a href="https://parodiegames.itch.io/slots-diapers/devlog/1412691/new-content-remodeling-the-managers-dashboard">Remodeling &amp; Manager's Dashboard (24.02.2026)</a> · <a href="https://parodiegames.itch.io/slots-diapers/devlog/1428481/update-the-cherry-nerf-economy-overhaul-">Cherry Nerf &amp; Economy Overhaul (27.02)</a> · <a href="https://parodiegames.itch.io/slots-diapers/devlog/1461614/-demo-update-v0067-the-quality-of-life-patch">QoL v0.0.67 (17.03)</a></li>
+  <li>Odbiór: <a href="https://vaporlens.app/app/4409870/slots_diapers">VaporLens</a> · <a href="https://www.incrementaldb.com/game/slots-diapers">incrementaldb</a> · <a href="https://www.macgaming.com/news/slots-diapers-on-mac-a-shamelessly-weird-incremental-casino-clicker-built-on-seniors-slots-and-liquid-assets">macgaming</a> · <a href="https://www.metacritic.com/game/slots-and-diapers/">Metacritic</a></li>
+  <li>Nasze: <code>docs/balans/raporty/2026-11-22-uproszczenie/notatka.md</code>, <code>docs/DECYZJE.md</code> P-111, P-114, P-120 (worktree <code>dynamika</code>), D204, D244–D245, D249, D263–D265; <code>research/tematy/2026-11-28_dlugosc_runu.md</code>, <code>2026-11-28_porownanie_wersji.md</code>.</li>
+</ul>
+<p class="sub">Niepotwierdzone: mechanika zasypiania seniorów (wniosek z nazw umiejętności i wątku „Auto Wake up”); dokładna liczba węzłów drzewka (45+); koszt odblokowania Remodelingu; treść 5 poziomów zdrapek.</p>
+
+</main>
+<footer class="wrap">Badacz · Borrowed Time · 2026-11-30 · kanon: <code>docs/DECYZJE.md</code>; propozycja P-122 w §7. Grafiki w galerii należą do Parodie Games – wyłącznie referencja.</footer>
+</body>
+</html>

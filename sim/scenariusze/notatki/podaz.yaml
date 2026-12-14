@@ -1,0 +1,120 @@
+# Wygenerowane: tools/sim/notatki/gen.py (autor 22.11.2026 – notatki po playteście).
+nazwa: notatki-podaz
+hipoteza: Więcej ofiar daje walutę, ale nie życie; kolejka ogranicza stratę fal bez zmiany rytmu
+kryterium: life_length_s ±10%, wave_lost_share, decyzje/min i przerwy > 20 s (luki.py)
+typ: ab
+warianty:
+- _etykieta: baza
+- _etykieta: fale-x0.5
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: wave_interval_mult
+    op: mult
+    value: 0.5
+- _etykieta: fale-x0.75
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: wave_interval_mult
+    op: mult
+    value: 0.75
+- _etykieta: fale-x1.5
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: wave_interval_mult
+    op: mult
+    value: 1.5
+- _etykieta: fala+1
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: wave_size
+    op: add
+    value: 1
+- _etykieta: kolejka+4
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: rings_start
+    op: add
+    value: 4
+- _etykieta: pierscienie-2
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: rings_start
+    op: add
+    value: -2
+- _etykieta: fale-x0.5+kolejka+4
+  characters/condemned.boon:
+  - type: stat_mod
+    stat: wave_interval_mult
+    op: mult
+    value: 0.5
+  - type: stat_mod
+    stat: rings_start
+    op: add
+    value: 4
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil: perki-cheapest-16
+krag: 1
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+- 13000
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki:
+- life_length_s
+- years_peak
+- won
+- blood_per_min
+- souls_per_min
+- wave_lost_share
+- actions_rejected
+wiersze:
+- life_length_s
+- years_peak
+- won
+- scars_per_life
+- blood_total
+- souls_total
+- blood_per_min
+- souls_per_min
+- victims_arrived_per_min
+- victims_per_min
+- wave_lost_share
+- automation_share
+- placed_by_player
+- helper_placed_victims
+- family_share
+- currency_by_source
+- sand_added_by_source
+- crystals_gained
+- crystals_inserted_by_kind
+- crystals_unused_share
+- rare_victims
+- marked_total
+- years_by_source
+- machine_idle_share
+- ring_max_used
+- upgrades_bought
+- trial_count
+- kills
+- spared
+- loot_by_family
+- actions_rejected
+cele:
+- life_length_s
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

@@ -154,7 +154,15 @@ func refresh() -> void:
 	if str(speech.get("kind", "")) == "offer" and str(speech.get("offer_type", "schematic")) == "schematic":
 		_say = str(speech.get("key", _say))
 	var rr := _reroll_action()
-	var sig := JSON.stringify(offer) + JSON.stringify(rr) + _say + str(_sel) + str(J4Bits.demon_phase(snap)) \
+	# Pasek i zegar co odświeżenie; `left_s` płynie co tik (D237) – w sygnaturze przebudowywał karty co klatkę i klik
+	# (wciśnięcie → puszczenie) trafiał w skasowaną kartę.
+	var left := float(offer.get("left_s", 0.0))
+	var ttl := maxf(float(offer.get("ttl_s", left)), 0.001)
+	_bar_fill.size.x = roundf((BAR.size.x - 6) * clampf(left / ttl, 0.0, 1.0))
+	_time.text = RoomBits.mmss(left)
+	var offer_sig := offer.duplicate()
+	offer_sig.erase("left_s")
+	var sig := JSON.stringify(offer_sig) + JSON.stringify(rr) + _say + str(_sel) + str(J4Bits.demon_phase(snap)) \
 		+ str(Settings.reduce_motion) + TranslationServer.get_locale()
 	if sig == _sig:
 		return
@@ -170,10 +178,6 @@ func refresh() -> void:
 		_line.visible_characters = -1 if Settings.reduce_motion else 0
 	elif Settings.reduce_motion:
 		_line.visible_characters = -1
-	var left := float(offer.get("left_s", 0.0))
-	var ttl := maxf(float(offer.get("ttl_s", left)), 0.001)
-	_bar_fill.size.x = roundf((BAR.size.x - 6) * clampf(left / ttl, 0.0, 1.0))
-	_time.text = RoomBits.mmss(left)
 	var nodes := {}
 	for n: Dictionary in sc.get("nodes", []):
 		nodes[str(n["id"])] = n

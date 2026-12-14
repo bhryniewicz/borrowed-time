@@ -1,0 +1,166 @@
+# UWAGA: wymaga eksperymentalnego bota draftu (sim/scenariusze/draft/bot_draft_eksperyment.patch na scripts/sim/bot_base.gd)
+# w ZAMROŻONEJ KOPII gry (scratchpad). Na repo bez łatki parametr bot.draft jest ignorowany, a wyzerowane ceny
+# oznaczają całe drzewko za darmo – wynik nie będzie draftem. Autor 22.11.2026: draft perków co X Lat zamiast drzewka.
+# Emulacja draftu BEZ kodu gry: ceny węzłów wyzerowane nadpisaniem w pamięci (upgrade_tree.*), a bot dostaje węzeł
+# tylko na progu Lat (Run.years_peak) – wybiera 1 z 3 losowych DOSTĘPNYCH węzłów (sąsiedztwo drzewka zostaje).
+# Logika wyboru = eksperymentalna gałąź bot_base.gd w zamrożonej kopii (scratchpad), nie w repo.
+# Warianty: brak (bez drzewka), profil (dzisiejsze kupowanie), draft5 / draft10 (co 5 / 10 Lat, wybór pod styl),
+# draftK (na progach Kajdan 20/40/55/70/80/90 + 100/120/140), draft5-los (co 5 Lat, wybór losowy – dolna granica).
+nazwa: draft-vs-drzewko
+hipoteza: Draft co X Lat daje mniej węzłów niż kupowanie, ale nie zabiera walut –
+  życie ≥ profil przy X ≤ 10; waluty bez drzewka zostają niewydane albo idą w czas
+kryterium: life_length_s draftX / profil (pary) ≥ 1,0; upgrades_bought draftX vs profil;
+  unspent_share_* < 0,25
+typ: macierz
+warianty:
+- _etykieta: brak
+  bot.upgrades: {}
+- _etykieta: profil
+- upgrade_tree.ring_cost_blood: &id001
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  upgrade_tree.ring_cost_souls: &id002
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  upgrade_tree.notable_cost_blood: 0
+  upgrade_tree.notable_cost_souls: 0
+  upgrade_tree.keystone_cost_blood: 0
+  upgrade_tree.keystone_cost_souls: 0
+  upgrade_tree.notable_sand_s: 0
+  upgrade_tree.keystone_sand_s: 0
+  _etykieta: draft5
+  bot.draft:
+    every_years: 5
+    choices: 3
+    pick: styl
+- upgrade_tree.ring_cost_blood: *id001
+  upgrade_tree.ring_cost_souls: *id002
+  upgrade_tree.notable_cost_blood: 0
+  upgrade_tree.notable_cost_souls: 0
+  upgrade_tree.keystone_cost_blood: 0
+  upgrade_tree.keystone_cost_souls: 0
+  upgrade_tree.notable_sand_s: 0
+  upgrade_tree.keystone_sand_s: 0
+  _etykieta: draft10
+  bot.draft:
+    every_years: 10
+    choices: 3
+    pick: styl
+- upgrade_tree.ring_cost_blood: *id001
+  upgrade_tree.ring_cost_souls: *id002
+  upgrade_tree.notable_cost_blood: 0
+  upgrade_tree.notable_cost_souls: 0
+  upgrade_tree.keystone_cost_blood: 0
+  upgrade_tree.keystone_cost_souls: 0
+  upgrade_tree.notable_sand_s: 0
+  upgrade_tree.keystone_sand_s: 0
+  _etykieta: draftK
+  bot.draft:
+    at_years:
+    - 20
+    - 40
+    - 55
+    - 70
+    - 80
+    - 90
+    - 100
+    - 120
+    - 140
+    choices: 3
+    pick: styl
+- upgrade_tree.ring_cost_blood: *id001
+  upgrade_tree.ring_cost_souls: *id002
+  upgrade_tree.notable_cost_blood: 0
+  upgrade_tree.notable_cost_souls: 0
+  upgrade_tree.keystone_cost_blood: 0
+  upgrade_tree.keystone_cost_souls: 0
+  upgrade_tree.notable_sand_s: 0
+  upgrade_tree.keystone_sand_s: 0
+  _etykieta: draft5-los
+  bot.draft:
+    every_years: 5
+    choices: 3
+    pick: losowy
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - perki-0
+  - perki-cheapest-16
+  - perki-cheapest-31
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+- 12000
+- 13000
+- 14000
+- 15000
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki:
+- life_length_s
+- upgrades_bought
+- upgrade_first_at_s
+- upgrade_share_by_branch
+- upgrade_totals
+- tree_spend_share
+- blood_per_min
+- souls_per_min
+- victims_arrived_per_min
+- years_gained
+- years_gained_per_min
+- years_peak_end
+- years_peak_cross_s
+- drafts_n_by_x
+- shackle_pick_times
+- spend_share_blood
+- spend_share_souls
+- spend_total_blood
+- spend_total_souls
+- unspent_share_blood
+- unspent_share_souls
+- won
+- win_at_s
+- actions_rejected
+wiersze:
+- life_length_s
+- upgrades_bought
+- upgrade_first_at_s
+- tree_spend_share
+- blood_per_min
+- souls_per_min
+- victims_arrived_per_min
+- years_gained
+- years_peak_end
+- years_peak_cross_s
+- drafts_n_by_x
+- shackle_pick_times
+- spend_share_blood
+- spend_share_souls
+- spend_total_blood
+- spend_total_souls
+- unspent_share_blood
+- unspent_share_souls
+- upgrade_totals
+- won
+- win_at_s
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

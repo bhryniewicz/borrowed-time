@@ -21,6 +21,10 @@ const BY_PICK: StringName = &"pick"
 const REASON_KILL: StringName = &"kill"
 const REASON_BLOOD_HOUR: StringName = &"blood_hour"
 const EPS: float = 0.000001
+## Akcje GameAPI (kind trough – widza je boty; API.md §2.8).
+const KIND: StringName = &"trough"
+const ACTION_PICK: StringName = &"trough_pick"
+const ACTION_DEEPEN: StringName = &"trough_deepen"
 
 ## Napelnienie (float – drenaz ×0.5 daje ulamki).
 var fill: float = 0.0
@@ -110,6 +114,42 @@ func deepen() -> Dictionary:
 	EventBus.emit(&"trough_deepened", {"level": level, "cap": cap(), "fill": fill, "price": price})
 	_check_full()
 	return {"ok": true, "level": level, "cap": cap()}
+
+
+## Akcje dla GameAPI.available_actions() (ksztalt GameAPI._action): przy wylaczonym Korycie []. trough_deepen {}
+## zawsze (enabled = can_deepen(), why trough_disabled | offer_open | max_level | no_currency; cost {blood: cena},
+## przy maks. poziomie {}); przy otwartej ofercie trough_pick {option} per options() (bez kosztu).
+func actions() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not enabled():
+		return out
+	if offered:
+		var preview := {
+			"time_stop_s": time_stop_s(), "frenzy_s": float(DB.balance.get_value("trough.frenzy_s", 0.0)),
+			"frenzy_speed": float(DB.balance.get_value("trough.frenzy_speed", 1.0)),
+			"trophies": int(DB.balance.get_value("trough.trophy_count", 0)), "offer_left_s": offer_left_s(),
+			"level": level,
+		}
+		for o in options():
+			out.append(_action(ACTION_PICK, {"option": String(o)}, {}, true, &"", "ACTION_TROUGH_PICK", preview))
+	var c := can_deepen()
+	var price := deepen_price()
+	out.append(_action(ACTION_DEEPEN, {}, {"blood": price} if price >= 0 else {}, bool(c["ok"]), c["why"],
+		"ACTION_TROUGH_DEEPEN", {"level": level, "max_level": max_level(), "cap": cap(), "fill": fill}))
+	return out
+
+
+## GameAPI.decide (akcja juz sprawdzona na liscie).
+func decide(id: StringName, params: Dictionary) -> Dictionary:
+	if id == ACTION_PICK:
+		return pick(StringName(str(params.get("option", ""))))
+	return deepen()
+
+
+static func _action(id: StringName, params: Dictionary, cost: Dictionary, on: bool, why: StringName, label: String,
+		preview: Dictionary) -> Dictionary:
+	return {"id": id, "kind": KIND, "params": params, "cost": cost, "enabled": on, "why_disabled": why,
+		"label_key": label, "preview": preview.duplicate()}
 
 
 ## Zabojstwo z Krwia (wolac PO streak.on_kill – stopien po zabojstwie).

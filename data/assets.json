@@ -749,7 +749,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -826,7 +826,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/mini-neutral.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -1319,6 +1319,678 @@
       "note": "Z22: prawy panel jako ta sama ściana (x 1564…1920)"
     },
     {
+      "id": "side_panel_frame",
+      "file": "assets/ui/side_panel/side-panel-frame.png",
+      "size": [
+        413,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel.py z mastera art/v3/src/side-panel-frame-master.png (paczka autora 19.11.2026)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "rama prawego panelu Piwnicy 1080 (góra + dół) – podgląd; w grze trzy części side_panel_top/_fill/_bottom; sloty w assets/ui/side_panel/side-panel-slots.json"
+    },
+    {
+      "id": "side_panel_v5_frame",
+      "file": "assets/ui/side_panel/v5/side-panel-frame.png",
+      "size": [
+        413,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5.py z layout/panel-pusty-layout.png (paczka autora panel-boczny, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "rama prawego panelu Piwnicy v5 1080 – podgląd; w grze side_panel_v5_top/_fill/_bottom; sloty w assets/ui/side_panel/v5/side-panel-slots.json"
+    },
+    {
+      "id": "side_panel_v5_top",
+      "file": "assets/ui/side_panel/v5/side-panel-top.png",
+      "size": [
+        413,
+        956
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5.py z layout/panel-pusty-layout.png (paczka autora panel-boczny, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5: góra ramy (łuk, nisza, czas, waluty, wnęki) przypięta do góry"
+    },
+    {
+      "id": "side_panel_v5_fill",
+      "file": "assets/ui/side_panel/v5/side-panel-fill.png",
+      "size": [
+        413,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5.py z layout/panel-pusty-layout.png (paczka autora panel-boczny, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5: pas powtarzany w pionie, gdy okno wyższe niż 1080"
+    },
+    {
+      "id": "side_panel_v5_bottom",
+      "file": "assets/ui/side_panel/v5/side-panel-bottom.png",
+      "size": [
+        413,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5.py z layout/panel-pusty-layout.png (paczka autora panel-boczny, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5: cokół przypięty do dołu"
+    },
+    {
+      "id": "side_panel_v6_frame",
+      "file": "assets/ui/side_panel/v6/side-panel-frame.png",
+      "size": [
+        519,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "obraz autora docs/research/boczny.png (14.12.2026) przez art/v3/gen_side_panel_v6.py",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "rama prawego panelu Piwnicy v6 – podgląd; w grze _top/_fill/_bottom; sloty w assets/ui/side_panel/v6/side-panel-slots.json"
+    },
+    {
+      "id": "side_panel_v6_top",
+      "file": "assets/ui/side_panel/v6/side-panel-top.png",
+      "size": [
+        519,
+        956
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "obraz autora docs/research/boczny.png (14.12.2026) przez art/v3/gen_side_panel_v6.py",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v6: góra (czaszka, wnęki 3×3, czas, waluty) przypięta do góry"
+    },
+    {
+      "id": "side_panel_v6_fill",
+      "file": "assets/ui/side_panel/v6/side-panel-fill.png",
+      "size": [
+        519,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "obraz autora docs/research/boczny.png (14.12.2026) przez art/v3/gen_side_panel_v6.py",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v6: pas powtarzany w pionie, gdy okno wyższe niż 1080"
+    },
+    {
+      "id": "side_panel_v6_bottom",
+      "file": "assets/ui/side_panel/v6/side-panel-bottom.png",
+      "size": [
+        519,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "obraz autora docs/research/boczny.png (14.12.2026) przez art/v3/gen_side_panel_v6.py",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v6: cokół z łukami przypięty do dołu"
+    },
+    {
+      "id": "side_cur_blood",
+      "file": "assets/ui/side_panel/v5/icons_hd/blood.png",
+      "size": [
+        31,
+        46
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: waluta Krew – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_cur_soul",
+      "file": "assets/ui/side_panel/v5/icons_hd/soul.png",
+      "size": [
+        29,
+        45
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: waluta Dusze (tymczasowa – nowa ikona Dusz to Z20) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_cur_slots",
+      "file": "assets/ui/side_panel/v5/icons_hd/scrap-gear.png",
+      "size": [
+        47,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: Gniazda used/total – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_crown",
+      "file": "assets/ui/side_panel/v5/icons_hd/crown.png",
+      "size": [
+        83,
+        62
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_crown_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/crown-alert.png",
+      "size": [
+        83,
+        62
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_hood",
+      "file": "assets/ui/side_panel/v5/icons_hd/helpers-hood.png",
+      "size": [
+        82,
+        91
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_hood_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/helpers-hood-alert.png",
+      "size": [
+        82,
+        91
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_hammer",
+      "file": "assets/ui/side_panel/v5/icons_hd/build-hammer.png",
+      "size": [
+        81,
+        85
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_hammer_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/build-hammer-alert.png",
+      "size": [
+        81,
+        85
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_scroll",
+      "file": "assets/ui/side_panel/v5/icons_hd/schematics-scroll.png",
+      "size": [
+        81,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_scroll_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/schematics-scroll-alert.png",
+      "size": [
+        81,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_gear",
+      "file": "assets/ui/side_panel/v5/icons_hd/machine-gear.png",
+      "size": [
+        83,
+        87
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_gear_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/machine-gear-alert.png",
+      "size": [
+        83,
+        87
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_skull",
+      "file": "assets/ui/side_panel/v5/icons_hd/demon-skull.png",
+      "size": [
+        83,
+        89
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_skull_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/demon-skull-alert.png",
+      "size": [
+        83,
+        89
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_lantern",
+      "file": "assets/ui/side_panel/v5/icons_hd/backroom-lantern.png",
+      "size": [
+        66,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki kategorii (szara rampa kamienia) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_icon_lantern_alert",
+      "file": "assets/ui/side_panel/v5/icons_hd/backroom-lantern-alert.png",
+      "size": [
+        66,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: ikona wnęki w stanie „wymaga uwagi” (czerwona rampa) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_hourglass_v5",
+      "file": "assets/ui/side_panel/v5/icons_hd/hourglass.png",
+      "size": [
+        105,
+        152
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel_v5_icons.py z ikony-podglad.png (paczka autora pakiet 2, 30.11.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "v5 panel: klepsydra pikselowa z referencji (statyczna; w grze gra taśma hourglass_flow) – ilustracja HD (filtr liniowy)"
+    },
+    {
+      "id": "side_card_build",
+      "file": "assets/ui/side_panel/cards/hd/card-build.png",
+      "size": [
+        424,
+        318
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_schematics",
+      "file": "assets/ui/side_panel/cards/hd/card-schematics.png",
+      "size": [
+        426,
+        318
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_helpers",
+      "file": "assets/ui/side_panel/cards/hd/card-helpers.png",
+      "size": [
+        424,
+        308
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_demon",
+      "file": "assets/ui/side_panel/cards/hd/card-demon.png",
+      "size": [
+        426,
+        308
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_envelopes",
+      "file": "assets/ui/side_panel/cards/hd/card-envelopes.png",
+      "size": [
+        424,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_machine",
+      "file": "assets/ui/side_panel/cards/hd/card-machine.png",
+      "size": [
+        426,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/hd; wersja 128 px w assets/ui/side_panel/cards/128/",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrazek karty kategorii prawego panelu (slot <kat>_img, KEEP_ASPECT_COVERED); brak wariantu _reduced"
+    },
+    {
+      "id": "side_card_build_128",
+      "file": "assets/ui/side_panel/cards/128/card-build.png",
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_card_schematics_128",
+      "file": "assets/ui/side_panel/cards/128/card-schematics.png",
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_card_helpers_128",
+      "file": "assets/ui/side_panel/cards/128/card-helpers.png",
+      "size": [
+        128,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_card_demon_128",
+      "file": "assets/ui/side_panel/cards/128/card-demon.png",
+      "size": [
+        128,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_card_envelopes_128",
+      "file": "assets/ui/side_panel/cards/128/card-envelopes.png",
+      "size": [
+        128,
+        85
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_card_machine_128",
+      "file": "assets/ui/side_panel/cards/128/card-machine.png",
+      "size": [
+        128,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: paczka autora borrowed-time-karty-panelu (19.11.2026), grafiki/128",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "wersja 128 px obrazka karty – do wyświetlania ~128 px szerokości (Nearest); obecnie w grze side_card_<kat> (hd, pole 127×129 z przycięciem)"
+    },
+    {
+      "id": "side_panel_top",
+      "file": "assets/ui/side_panel/side-panel-top.png",
+      "size": [
+        413,
+        998
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel.py z mastera art/v3/src/side-panel-frame-master.png (paczka autora 19.11.2026)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "góra ramy (łuk, zasoby, 6 kart jak SCHEMATICS, miejsce na BACKROOM) – przypięta do góry panelu"
+    },
+    {
+      "id": "side_panel_fill",
+      "file": "assets/ui/side_panel/side-panel-fill.png",
+      "size": [
+        413,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel.py z mastera art/v3/src/side-panel-frame-master.png (paczka autora 19.11.2026)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "pas ramy powtarzany w pionie między górą a dołem (okno wyższe niż 1080)"
+    },
+    {
+      "id": "side_panel_bottom",
+      "file": "assets/ui/side_panel/side-panel-bottom.png",
+      "size": [
+        413,
+        82
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "v3: art/v3/gen_side_panel.py z mastera art/v3/src/side-panel-frame-master.png (paczka autora 19.11.2026)",
+      "display_scale": 1,
+      "filter": "nearest",
+      "note": "dół ramy (łańcuchy, czaszka, sztandary) – przypięty do dołu panelu"
+    },
+    {
       "id": "cellar_chute_light",
       "file": "assets/sprites/v3/cellar/cellar_chute_light.png",
       "size": [
@@ -1638,7 +2310,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-glass-path (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -1691,7 +2363,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-key-box (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -1744,7 +2416,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-sand-cage (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -1976,7 +2648,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-heavy.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-heavy.png",
       "display_scale": 0.4,
       "filter": "linear",
       "_old_size": [
@@ -1997,7 +2669,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-innocent.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent.png",
       "display_scale": 0.4,
       "filter": "linear",
       "_old_size": [
@@ -2018,7 +2690,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-innocent-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -2039,7 +2711,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-innocent-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-innocent-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_innocent` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -2060,7 +2732,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-light.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-light.png",
       "display_scale": 0.4,
       "filter": "linear",
       "_old_size": [
@@ -2081,7 +2753,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-medium.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-medium.png",
       "display_scale": 0.4,
       "filter": "linear",
       "_old_size": [
@@ -2244,33 +2916,6 @@
         6
       ],
       "filter": "linear"
-    },
-    {
-      "id": "demon_avatar_talk",
-      "file": "assets/anim/demon_avatar/demon_avatar_talk.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "talk"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_avatar/demon_avatar_talk.png (v7)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "awatar Zawoalowanego v7 w dymku, faza 1; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "machine_key_box_idle_pulse",
@@ -2530,9 +3175,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/src/victim_light.json",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-light.png",
       "alias_of": "victim_light",
-      "note": "Q-043: Skruszony = sylwetka Lekkiego (system v3 rozróżnia Ciężar głową); Ciężar pokazuje znak icon_weight_contrite na plakietce"
+      "note": "Q-043: Skruszony = sylwetka Lekkiego (system v3 rozróżnia Ciężar głową); Ciężar pokazuje znak icon_weight_contrite na plakietce",
+      "filter": "linear"
     },
     {
       "id": "victim_hardened",
@@ -2545,9 +3191,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/src/victim_heavy.json",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-heavy.png",
       "alias_of": "victim_heavy",
-      "note": "Q-043: Zatwardziały = sylwetka Ciężkiego; Ciężar pokazuje znak icon_weight_hardened na plakietce"
+      "note": "Q-043: Zatwardziały = sylwetka Ciężkiego; Ciężar pokazuje znak icon_weight_hardened na plakietce",
+      "filter": "linear"
     },
     {
       "id": "icon_machine_key_chest",
@@ -2576,7 +3223,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-key-box (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-key-box (19.11.2026)",
       "alias_of": "machine_key_box"
     },
     {
@@ -2606,7 +3253,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-sand-cage (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-sand-cage (19.11.2026)",
       "alias_of": "machine_sand_cage"
     },
     {
@@ -2636,7 +3283,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-glass-path (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-glass-path (19.11.2026)",
       "alias_of": "machine_glass_path"
     },
     {
@@ -2650,7 +3297,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-root.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-root.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -2670,7 +3317,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-h1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2690,7 +3337,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-h2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2710,7 +3357,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-h3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -2730,7 +3377,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-h4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-h4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2750,7 +3397,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-m1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2770,7 +3417,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-m2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2790,7 +3437,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-m3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -2810,7 +3457,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-m4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-m4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2830,7 +3477,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-d2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2850,7 +3497,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-d3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -2870,7 +3517,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-d4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2890,7 +3537,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-v1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2910,7 +3557,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-v3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -2930,7 +3577,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-v4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2950,7 +3597,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-e1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2970,7 +3617,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-e2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -2990,7 +3637,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-e3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -3010,7 +3657,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-e4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-e4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -3030,7 +3677,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-g1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g1.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -3050,7 +3697,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-g2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g2.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -3070,7 +3717,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-g3.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g3.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.5156,
@@ -3090,7 +3737,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-g4.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-g4.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.4219,
@@ -3110,7 +3757,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-jHM.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jHM.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.6563,
@@ -3130,7 +3777,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-jMD.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jMD.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.6563,
@@ -3150,7 +3797,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-jDV.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jDV.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.6563,
@@ -3170,7 +3817,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-jVE.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jVE.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.6563,
@@ -3190,7 +3837,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-pH.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pH.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.75,
@@ -3210,7 +3857,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-pF.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pF.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.75,
@@ -3230,7 +3877,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-pG.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-pG.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.75,
@@ -3250,7 +3897,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v4: paczka autora perki-v4 · scar-lc.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-lc.png",
       "note": "ikona perka 24×24 + obrys; ×2 w węźle (52 px), ×3 w tooltipie",
       "filter": "linear",
       "display_scale": 0.6094,
@@ -4496,7 +5143,7 @@
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v4: paczka autora perki-v4 · scar-d1.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-d1.png",
       "filter": "linear",
       "display_scale": 0.4219,
       "_old_size": [
@@ -4516,7 +5163,7 @@
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v4: paczka autora perki-v4 · scar-v2.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-v2.png",
       "filter": "linear",
       "display_scale": 0.4219,
       "_old_size": [
@@ -4536,7 +5183,7 @@
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v4: paczka autora perki-v4 · scar-jEG.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jEG.png",
       "filter": "linear",
       "display_scale": 0.6563,
       "_old_size": [
@@ -4556,7 +5203,7 @@
       "category": "Drzewka",
       "status": "ok",
       "note": "Q-063 (D17b): ikona zamiennika wolnego węzła, prymitywy ICON24 (art/scar_tree/export_mockup.js) – czeka na akceptację autora",
-      "source": "v4: paczka autora perki-v4 · scar-jGH.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
       "filter": "linear",
       "display_scale": 0.6563,
       "_old_size": [
@@ -4576,7 +5223,7 @@
       "category": "Drzewka",
       "status": "placeholder",
       "note": "D256 T7 Klepsydra z Popiołu (35. perk) – placeholder ikoną Odwróconej Klepsydry; DO NARYSOWANIA: klepsydra z popiołem / spalonym Trofeum (styl ikon perków v4)",
-      "source": "v4: paczka autora perki-v4 · scar-jGH.png (15.11)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-blizn/hi/scar-jGH.png",
       "filter": "linear",
       "display_scale": 0.6563,
       "alias_of": "icon_perk_turned_glass"
@@ -4676,7 +5323,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-icon.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -5127,7 +5774,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/demon-counter-centre.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "demon za Ladą, popiersie fazy 1 (400×432 na Ladzie – D186)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5148,7 +5795,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/demon-counter-left.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5168,7 +5815,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/demon-counter-right.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -5176,35 +5823,6 @@
         74,
         80
       ]
-    },
-    {
-      "id": "demon_counter_pleased",
-      "file": "assets/anim/demon_counter/demon_counter_pleased.png",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "frames": 4,
-      "category": "Animacje",
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_pleased.png (v7, faza 1)",
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py",
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "pleased"
-      ],
-      "filter": "linear"
     },
     {
       "id": "bg_counter",
@@ -6235,95 +6853,6 @@
       "filter": "linear"
     },
     {
-      "id": "demon_counter_idle",
-      "file": "assets/anim/demon_counter/demon_counter_idle.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "frames": 6,
-      "fps": 5,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "idle"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_idle.png (v7, faza 1)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_left",
-      "file": "assets/anim/demon_counter/demon_counter_look_left.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_left"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_look_left.png (v7, faza 1)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_right",
-      "file": "assets/anim/demon_counter/demon_counter_look_right.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_right"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_counter/demon_counter_look_right.png (v7, faza 1)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
       "id": "crystal_quartz_32",
       "file": "assets/sprites/ui/icon_crystal_quartz.png",
       "size": [
@@ -6686,7 +7215,7 @@
       "frames": 1,
       "category": "Lada",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-small.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
@@ -6702,7 +7231,7 @@
       "frames": 1,
       "category": "Lada",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-small.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5: pomocnik na półce Lady – mała postać 64×96 ×1 (najbliższa dawnym 77×115)"
@@ -7695,7 +8224,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-acid-vat (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -7748,7 +8277,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-blood-jar (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -7801,7 +8330,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-breath-chamber (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -7854,7 +8383,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-clock-collar (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -7907,7 +8436,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-gibbet (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -7960,7 +8489,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-iron-maiden (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -8013,7 +8542,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -8066,7 +8595,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-rack (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -8119,7 +8648,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-tesla-coil (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
@@ -8907,7 +9436,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-iron-maiden (19.11.2026)",
       "alias_of": "machine_iron_maiden"
     },
     {
@@ -8937,7 +9466,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-acid-vat (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-acid-vat (19.11.2026)",
       "alias_of": "machine_acid_vat"
     },
     {
@@ -8967,7 +9496,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-rack (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-rack (19.11.2026)",
       "alias_of": "machine_rack"
     },
     {
@@ -8997,7 +9526,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
       "alias_of": "machine_needle_chair"
     },
     {
@@ -9027,7 +9556,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-gibbet (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-gibbet (19.11.2026)",
       "alias_of": "machine_gibbet"
     },
     {
@@ -9057,7 +9586,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-breath-chamber (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-breath-chamber (19.11.2026)",
       "alias_of": "machine_breath_chamber"
     },
     {
@@ -9087,7 +9616,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-clock-collar (19.11.2026)",
       "alias_of": "machine_clock_collar"
     },
     {
@@ -9117,7 +9646,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-blood-jar (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-blood-jar (19.11.2026)",
       "alias_of": "machine_blood_jar"
     },
     {
@@ -9147,7 +9676,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-tesla-coil (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-tesla-coil (19.11.2026)",
       "alias_of": "machine_tesla_coil"
     },
     {
@@ -9988,7 +10517,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner.png",
       "display_scale": 1,
       "filter": "nearest",
       "_old_scale": 3,
@@ -10005,7 +10534,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor.png",
       "display_scale": 1,
       "filter": "nearest",
       "_old_scale": 3,
@@ -10022,10 +10551,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-small.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
+      "filter": "linear",
+      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem · nowy styl 22.11: HelperView w Piwnicy (przodem także w górę ekranu – bez _back, flip_h), skalowany płynnie do FIG_H – filtr liniowy (INSTRUKCJA §1)"
     },
     {
       "id": "helper_executioner_back",
@@ -10054,10 +10583,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-small.png",
       "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem"
+      "filter": "linear",
+      "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem · nowy styl 22.11: HelperView w Piwnicy (przodem także w górę ekranu – bez _back, flip_h), skalowany płynnie do FIG_H – filtr liniowy (INSTRUKCJA §1)"
     },
     {
       "id": "helper_confessor_back",
@@ -10079,14 +10608,14 @@
       "id": "helper_executioner_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-executioner-hd.png",
       "size": [
-        403,
-        738
+        301,
+        456
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-hd.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-hd.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -10127,14 +10656,14 @@
       "id": "helper_executioner_icon_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd.png",
       "size": [
-        300,
-        300
+        205,
+        205
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon-hd.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon-hd.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -10143,14 +10672,14 @@
       "id": "helper_confessor_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-confessor-hd.png",
       "size": [
-        366,
-        738
+        174,
+        386
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-hd.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-hd.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -10191,14 +10720,14 @@
       "id": "helper_confessor_icon_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-confessor-icon-hd.png",
       "size": [
-        280,
-        280
+        174,
+        174
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon-hd.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-icon-hd.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -10214,7 +10743,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -10231,7 +10760,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-icon.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -10248,7 +10777,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-icon.png",
+      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-confessor-icon.png",
       "display_scale": 0.3333,
       "filter": "linear",
       "_old_scale": 2,
@@ -10566,7 +11095,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-clockmaker.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker.png",
       "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10587,7 +11116,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-smith.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith.png",
       "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10608,7 +11137,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-usurer.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer.png",
       "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10629,7 +11158,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-gambler.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler.png",
       "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10650,7 +11179,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-priest.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest.png",
       "note": "Ofiary v4 (14.11): paleta 17 tokenów, zmiękczone; stopy 4 px nad dołem; bez animacji – ruch tweenami (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10671,7 +11200,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-clockmaker-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10692,7 +11221,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-clockmaker-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-clockmaker-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_clockmaker` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10713,7 +11242,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-smith-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10734,7 +11263,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-smith-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-smith-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_smith` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10755,7 +11284,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-usurer-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10776,7 +11305,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-usurer-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-usurer-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_usurer` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10797,7 +11326,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-gambler-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10818,7 +11347,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-gambler-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-gambler-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_gambler` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10839,7 +11368,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-priest-glow-1.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest-glow-1.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 1 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -10860,7 +11389,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4 (14.11): paczka autora ofiary-v4 · victim-priest-glow-2.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · ofiary/victim-priest-glow-2.png",
       "note": "Ofiary v4 (14.11): sama poświata `alarm` (bez postaci), klatka 2 – rysowana POD sprite'em `victim_priest` w tym samym kadrze 144×216; puls 2 kl. 2 fps (Damned)",
       "display_scale": 0.4,
       "filter": "linear",
@@ -16579,7 +17108,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/game/demon-counter-angry.png (= Demon/p3/bust-c)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "demon za Ladą (popiersie statyczne 888×960 ×0,45 = 400×432)",
       "display_scale": 0.45,
       "filter": "linear",
@@ -16598,7 +17127,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/game/demon-portrait-angry.png (= Demon/p3/mini-angry)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "gniew w dymku, faza 3 (v7); kadr 60×60 jak dawny 20×20 ×3",
       "scale": 1,
       "display_scale": 0.3125,
@@ -17357,91 +17886,6 @@
       "filter": "linear"
     },
     {
-      "id": "demon_counter_talk",
-      "file": "assets/anim/demon_counter/demon_counter_talk.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "talk"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p1/bust-c, czarna pustka; podskok 1 px (dy 16, 15, 16, 15) – decyzja autora 10.11 (Q-252c)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_angry_talk",
-      "file": "assets/anim/demon_counter/demon_counter_angry_talk.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "angry_talk"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p1/bust-c, czarna pustka; gniew: podskok 3 px (dy 16, 13, 16, 13) – decyzja autora 10.11 (Q-252c)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "Zawoalowany v7 za Ladą, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_angry_talk",
-      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "angry_talk"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Animations/demon_avatar/demon_avatar_angry_talk.png (v7)",
-      "filter": "linear",
-      "scale": 1,
-      "note": "awatar Zawoalowanego v7 w dymku, faza 1; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
       "id": "icon_cog_bellows",
       "file": "assets/sprites/v3/upgrade_tree/icon_cog_bellows.png",
       "size": [
@@ -17473,7 +17917,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_oilcan.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-2.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17494,7 +17938,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_crank.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-3.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17515,7 +17959,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_flywheel.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-4.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17536,7 +17980,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_iron_heart.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-5.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17557,7 +18001,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_lever.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-6.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17578,7 +18022,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_keenedge.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-7.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17599,7 +18043,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_weight.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-8.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17620,7 +18064,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_coil.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-9.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17641,7 +18085,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_iron_jaws.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-10.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17662,7 +18106,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_chain.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-11.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17683,7 +18127,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_meathook.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-12.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17704,7 +18148,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_lurelamp.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-13.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17725,7 +18169,7 @@
       "frames": 1,
       "category": "Drzewka",
       "status": "ok",
-      "source": "v3: assets/Machine/upgrade_tree/icon_cog_dragnet.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · perki-maszyny/hi/perk-machine-14.png",
       "note": "M10: ikona premii drzewka Maszyny – 1:1 z Machine/machine-hd-icons.png (art/upgrade_tree/extract_icons.py); ×3 na drzewku, ×4 w NodeCard, ×2 w TOTALS",
       "display_scale": 0.375,
       "filter": "linear",
@@ -17839,6 +18283,102 @@
         16
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "icon_cog_bowl",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_bowl.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_cog_bell",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_bell.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_cog_night_shift",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_night_shift.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_cog_jam",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_jam.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_cog_scrap",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_scrap.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
+    },
+    {
+      "id": "icon_cog_hand",
+      "file": "assets/sprites/v3/upgrade_tree/icon_cog_hand.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "status": "placeholder",
+      "source": "art/upgrade_tree/gen_d269_icons.py",
+      "note": "D269 (Q-330 pkt 7): ikona toru/KEYSTONE drzewka Maszyny – kafel w stylu v3 icon_cog_* rysowany skryptem (art/upgrade_tree/gen_d269_icons.py); do akceptacji autora",
+      "display_scale": 0.375,
+      "filter": "linear"
     },
     {
       "id": "cog_gear_normal_installed",
@@ -18480,7 +19020,7 @@
       "category": "Drzewka",
       "status": "ok",
       "source": "v3: assets/Machine/upgrade_tree/icon_cog_tally.png",
-      "note": "M10 (Q-194, D145): ikona KILL CAP – BUTCHER'S TALLY – art/upgrade_tree/gen_m10.py; od P-068 A (Q-197) nieużywana przez żaden węzeł (spring_kc_6 → spring_bc_6 z icon_cog_lever) – ZAPAS, nie usuwać",
+      "note": "M10 (Q-194, D145): ikona KILL CAP – BUTCHER'S TALLY – art/upgrade_tree/gen_m10.py; od P-068 A (Q-197) nieużywana przez żaden węzeł (spring_kc_6 → spring_bc_6 z icon_cog_lever; D269: spring_bc_6 → drive_bs_1) – ZAPAS, nie usuwać",
       "display_scale": 0.375,
       "filter": "linear",
       "_old_size": [
@@ -18747,7 +19287,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned.png (art/v3/gen_chars_v4d.py)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png",
       "note": "Postać grywalna v4d (Skazaniec) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
@@ -18767,7 +19307,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-condemned-locked.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png",
       "note": "Sylwetka zablokowanej postaci v4d (Skazaniec): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
@@ -18787,16 +19327,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-condemned.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Skazaniec) 640×360 ×3 = 1920×1080",
+      "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-condemned.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
+      "note": "Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
       "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
+      "display_scale": 1.0
     },
     {
       "id": "thumb_char_condemned",
@@ -18810,7 +19344,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-condemned.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Skazaniec) 40×40 ×1 – wycinek z char_condemned (CharacterThumbs)",
       "filter": "linear",
       "display_scale": 0.5,
@@ -18831,7 +19365,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-condemned-locked.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Skazaniec) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
@@ -18851,7 +19385,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned.png (głowa)",
       "note": "Miniatura głowy v4d (Skazaniec) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
@@ -18867,7 +19401,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-condemned-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-condemned-locked.png (głowa)",
       "note": "Czarna sylwetka głowy v4d (Skazaniec) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
@@ -18883,7 +19417,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher.png (art/v3/gen_chars_v4d.py)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png",
       "note": "Postać grywalna v4d (Rzeźnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
@@ -18903,7 +19437,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-butcher-locked.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png",
       "note": "Sylwetka zablokowanej postaci v4d (Rzeźnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
@@ -18923,16 +19457,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "sketch": true,
-      "source": "v3: replace/bg-butcher.png",
-      "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; tło postaci (Rzeźnik) 640×360 ×3 = 1920×1080",
+      "source": "v6: borrowed-time-pulapki-i-tla/tla-postaci/tla/charbg-butcher.png (19.11.2026) – art/v6_charbg/gen_charbg.py",
+      "note": "Tło postaci v6 (D267) 1920×1080 natywnie, Linear; podłoga y≈918 (stopy postaci); prawa część pod panelem (kompromis)",
       "filter": "linear",
-      "display_scale": 1.0,
-      "_old_size": [
-        640,
-        360
-      ],
-      "_old_scale": 3
+      "display_scale": 1.0
     },
     {
       "id": "thumb_char_butcher",
@@ -18946,7 +19474,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-butcher.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Rzeźnik) 40×40 ×1 – wycinek z char_butcher (CharacterThumbs)",
       "filter": "linear",
       "display_scale": 0.5,
@@ -18967,7 +19495,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-butcher-locked.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Rzeźnik) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
@@ -18987,7 +19515,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher.png (głowa)",
       "note": "Miniatura głowy v4d (Rzeźnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
@@ -19003,7 +19531,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-butcher-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-butcher-locked.png (głowa)",
       "note": "Czarna sylwetka głowy v4d (Rzeźnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
@@ -19019,7 +19547,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent.png (art/v3/gen_chars_v4d.py)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png",
       "note": "Postać grywalna v4d (Pokutnik) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19039,7 +19567,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-penitent-locked.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png",
       "note": "Sylwetka zablokowanej postaci v4d (Pokutnik): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19082,7 +19610,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-penitent.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Pokutnik) 40×40 ×1 – wycinek z char_penitent (CharacterThumbs)",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19103,7 +19631,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-penitent-locked.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Pokutnik) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19123,7 +19651,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent.png (głowa)",
       "note": "Miniatura głowy v4d (Pokutnik) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
@@ -19139,7 +19667,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-penitent-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-penitent-locked.png (głowa)",
       "note": "Czarna sylwetka głowy v4d (Pokutnik) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
@@ -19155,7 +19683,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler.png (art/v3/gen_chars_v4d.py)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png",
       "note": "Postać grywalna v4d (Hazardzista) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19175,7 +19703,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-gambler-locked.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png",
       "note": "Sylwetka zablokowanej postaci v4d (Hazardzista): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19218,7 +19746,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-gambler.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Hazardzista) 40×40 ×1 – wycinek z char_gambler (CharacterThumbs)",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19239,7 +19767,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-gambler-locked.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Hazardzista) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19259,7 +19787,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler.png (głowa)",
       "note": "Miniatura głowy v4d (Hazardzista) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
@@ -19275,7 +19803,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-gambler-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-gambler-locked.png (głowa)",
       "note": "Czarna sylwetka głowy v4d (Hazardzista) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
@@ -19291,7 +19819,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker.png (art/v3/gen_chars_v4d.py)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png",
       "note": "Postać grywalna v4d (Zegarmistrz) 256×400 – kolory palety, zmiękczona; wybór postaci v6: ×1,75 w kadrze 448×700 na (421,196), plansza odblokowania ×2. Filtr liniowy, bez mipmap.",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19311,7 +19839,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/char-clockmaker-locked.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png",
       "note": "Sylwetka zablokowanej postaci v4d (Zegarmistrz): void + krawędź panel 2 px; na wyborze v6 rysowana na czarno (modulate ink, krycie 0,94).",
       "filter": "linear",
       "display_scale": 2.0,
@@ -19354,7 +19882,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-clockmaker.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura głowy (Zegarmistrz) 40×40 ×1 – wycinek z char_clockmaker (CharacterThumbs)",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19375,7 +19903,7 @@
       "category": "Postacie",
       "status": "ok",
       "sketch": true,
-      "source": "v3: replace/char-clockmaker-locked.png (wycinek głowy 160×160 → 80×80, G3)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png (głowa)",
       "note": "SZKIC (sketch, M11) – docelowa grafika „o wiele dokładniejsza” po MVP; miniatura sylwetki (Zegarmistrz) 40×40 ×1",
       "filter": "linear",
       "display_scale": 0.5,
@@ -19395,7 +19923,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker.png (głowa)",
       "note": "Miniatura głowy v4d (Zegarmistrz) 108×108 – kafel paska postaci na wyborze v6 (112×112, ramka 2).",
       "filter": "linear",
       "display_scale": 1.0
@@ -19411,7 +19939,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v4d: paczka autora borrowed-time-postacie-v6 (14.11.2026) assets/Characters/heads/char-clockmaker-locked-head.png (wycinek: art/v3/head_crops_v4d.json)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · postacie/char-clockmaker-locked.png (głowa)",
       "note": "Czarna sylwetka głowy v4d (Zegarmistrz) 108×108 – kafel zablokowanej postaci na wyborze v6.",
       "filter": "linear",
       "display_scale": 1.0
@@ -19843,156 +20371,6 @@
       "status": "placeholder",
       "source": "art/src/theme_9p_keycap.json",
       "note": "M11 · 9-patch: klawisz podpowiedzi"
-    },
-    {
-      "id": "char_condemned_unlock_enter",
-      "file": "assets/anim/char_condemned/char_condemned_unlock_enter.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "full",
-      "spriteframes": "assets/anim/char_condemned/char_condemned.tres",
-      "animations": [
-        "unlock_enter"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_condemned_locked → char_condemned.png",
-      "filter": "linear"
-    },
-    {
-      "id": "char_butcher_unlock_enter",
-      "file": "assets/anim/char_butcher/char_butcher_unlock_enter.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "full",
-      "spriteframes": "assets/anim/char_butcher/char_butcher.tres",
-      "animations": [
-        "unlock_enter"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_butcher_locked → char_butcher.png",
-      "filter": "linear"
-    },
-    {
-      "id": "char_penitent_unlock_enter",
-      "file": "assets/anim/char_penitent/char_penitent_unlock_enter.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "full",
-      "spriteframes": "assets/anim/char_penitent/char_penitent.tres",
-      "animations": [
-        "unlock_enter"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_penitent_locked → char_penitent.png",
-      "filter": "linear"
-    },
-    {
-      "id": "char_gambler_unlock_enter",
-      "file": "assets/anim/char_gambler/char_gambler_unlock_enter.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "none",
-      "spriteframes": "assets/anim/char_gambler/char_gambler.tres",
-      "animations": [
-        "unlock_enter"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_gambler_locked → char_gambler.png",
-      "filter": "linear"
-    },
-    {
-      "id": "char_clockmaker_unlock_enter",
-      "file": "assets/anim/char_clockmaker/char_clockmaker_unlock_enter.png",
-      "category": "Animacje",
-      "size": [
-        256,
-        400
-      ],
-      "frames": 7,
-      "fps": 12,
-      "loop": false,
-      "durations": [
-        3,
-        2,
-        2,
-        2,
-        2,
-        2,
-        1
-      ],
-      "hit_frame": 6,
-      "gore": "none",
-      "spriteframes": "assets/anim/char_clockmaker/char_clockmaker.tres",
-      "animations": [
-        "unlock_enter"
-      ],
-      "status": "ok",
-      "source": "postacie v6 (15.11.2026): przenikanie char_clockmaker_locked → char_clockmaker.png",
-      "filter": "linear"
     },
     {
       "id": "pact_seal_pact_of_hours_stamp",
@@ -20534,7 +20912,7 @@
       "scale": 1,
       "frames": 1,
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/full.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "note": "v3 Zawoalowany faza 1, cała postać – menu główne 500×800 na (1250, 200)",
       "filter": "linear"
     },
@@ -20549,7 +20927,7 @@
       "scale": 1,
       "frames": 1,
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/mini-speaking.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "v3 miniatura dialogu demona (mówi) – awatar intro 108×108",
       "filter": "linear"
     },
@@ -20579,7 +20957,7 @@
       "filter": "linear",
       "frames": 1,
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Characters/game/demon-counter-angry.png (= Demon/p3/bust-c)",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "Zawoalowany faza 3, popiersie na wprost – Scena Demona i koniec gry (444×480); usta: taśma demon_counter_angry_talk",
       "id": "demon_veiled_bust_p3",
       "category": "Postacie"
@@ -20595,7 +20973,7 @@
       "filter": "linear",
       "frames": 1,
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p2/mini-angry.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "Zawoalowany faza 2, miniatura dialogu – portret Wyboru Kajdan (96 px)",
       "id": "demon_veiled_mini_angry_p2",
       "category": "Postacie"
@@ -20805,7 +21183,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/mini-neutral.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 1 (D183), neutral; 192 → 84 px"
     },
     {
@@ -20821,7 +21199,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/mini-speaking.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 1 (D183), speaking; 192 → 84 px"
     },
     {
@@ -20837,7 +21215,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p2/mini-neutral.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 2 (D183), neutral; 192 → 84 px"
     },
     {
@@ -20853,7 +21231,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p2/mini-speaking.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 2 (D183), speaking; 192 → 84 px"
     },
     {
@@ -20869,7 +21247,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p3/mini-neutral.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), neutral; 192 → 84 px"
     },
     {
@@ -20885,7 +21263,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p3/mini-speaking.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "awatar demona na dolnym pasku, faza 3 (D183), speaking; 192 → 84 px"
     },
     {
@@ -20899,7 +21277,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p2/full.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zawoalowany faza 2, cała postać – oferta schematu (E1), kadr ok. 1100×1760 od (-200,300) jak menu_demon_full (faza 1)"
@@ -20915,470 +21293,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p3/full.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Zawoalowany faza 3, cała postać – oferta schematu (E1)"
-    },
-    {
-      "id": "demon_counter_angry_talk_p2",
-      "file": "assets/anim/demon_counter/demon_counter_angry_talk_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "angry_talk_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_idle_p2",
-      "file": "assets/anim/demon_counter/demon_counter_idle_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 5,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "idle_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_left_p2",
-      "file": "assets/anim/demon_counter/demon_counter_look_left_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_left_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_right_p2",
-      "file": "assets/anim/demon_counter/demon_counter_look_right_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_right_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_pleased_p2",
-      "file": "assets/anim/demon_counter/demon_counter_pleased_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "pleased_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_talk_p2",
-      "file": "assets/anim/demon_counter/demon_counter_talk_p2.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "talk_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_angry_talk_p3",
-      "file": "assets/anim/demon_counter/demon_counter_angry_talk_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "angry_talk_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, paszcza zamknięta (dy 16) ↔ otwarta z podskokiem (dy 14); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_idle_p3",
-      "file": "assets/anim/demon_counter/demon_counter_idle_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 6,
-      "fps": 5,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "idle_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, spoczynek: popiersie bust-c, kołysanie 2 px (dy 16, 14, 12, 12, 14, 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_left_p3",
-      "file": "assets/anim/demon_counter/demon_counter_look_left_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_left_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c → bust-l (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_look_right_p3",
-      "file": "assets/anim/demon_counter/demon_counter_look_right_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "look_right_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c → bust-r (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_pleased_p3",
-      "file": "assets/anim/demon_counter/demon_counter_pleased_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 4,
-      "loop": false,
-      "durations": [
-        4,
-        1,
-        1,
-        4
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "pleased_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, bust-c 16 → bust-p 14, 14, 16; ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_counter_talk_p3",
-      "file": "assets/anim/demon_counter/demon_counter_talk_p3.png",
-      "category": "Animacje",
-      "size": [
-        237,
-        256
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 4,
-      "fps": 50,
-      "loop": true,
-      "durations": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_counter/demon_counter.tres",
-      "animations": [
-        "talk_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/bust-*, paszcza zamknięta ↔ otwarta (dy 16); ruch jak v7 fazy 1; kadr 237×256",
-      "note": "Zawoalowany v7 za Ladą, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_angry_talk_p2",
-      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk_p2.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "angry_talk_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-angry ↔ p3/mini-angry (192 w kadrze 199)",
-      "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_talk_p2",
-      "file": "assets/anim/demon_avatar/demon_avatar_talk_p2.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "full",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "talk_p2"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p2/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1)",
-      "note": "awatar Zawoalowanego v7 w dymku, faza 2; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_angry_talk_p3",
-      "file": "assets/anim/demon_avatar/demon_avatar_angry_talk_p3.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "angry_talk_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/mini-angry ↔ mini-neutral (192 w kadrze 199)",
-      "note": "awatar Zawoalowanego v7 w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
-    },
-    {
-      "id": "demon_avatar_talk_p3",
-      "file": "assets/anim/demon_avatar/demon_avatar_talk_p3.png",
-      "category": "Animacje",
-      "size": [
-        199,
-        199
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 2,
-      "fps": 4,
-      "loop": true,
-      "durations": [
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/demon_avatar/demon_avatar.tres",
-      "animations": [
-        "talk_p3"
-      ],
-      "status": "ok",
-      "source": "v3: borrowed-time-v3-demon: assets/Demon/p3/mini-speaking ↔ mini-neutral (192 w kadrze 199 jak v7 fazy 1)",
-      "note": "awatar Zawoalowanego v7 w dymku, faza 3; generator art/anim_v3/src/_gen_demon.py"
     },
     {
       "id": "demon_death_beam",
@@ -21576,7 +21494,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/bust-c.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "Zawoalowany faza 1 (Niepokój 0–1), popiersie – Wybór Kajdan (demon wg run.demon_phase)"
     },
     {
@@ -21592,7 +21510,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p2/bust-c.webp",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-counter-centre.png",
       "note": "Zawoalowany faza 2 (Niepokój 2–3), popiersie – Wybór Kajdan"
     },
     {
@@ -21608,7 +21526,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p3/full.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-full-hd.png",
       "note": "Zawoalowany faza 3, cała postać – koniec gry THE CIRCLE IS CLOSED (prawa strona, 600×960)"
     },
     {
@@ -21624,7 +21542,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p1/mini-angry.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "Zawoalowany faza 1, miniatura dialogu (awatar w dymku)"
     },
     {
@@ -21640,7 +21558,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "v7 (10.11.2026): assets/Demon/p3/mini-angry.png",
+      "source": "nowy styl (22.11.2026): paczka autora borrowed-time-nowy-styl · demon/demon-portrait.png",
       "note": "Zawoalowany faza 3, miniatura dialogu – Scena Demona, koniec gry, plansza Kręgu"
     },
     {
@@ -22070,7 +21988,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-iron-maiden (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-iron-maiden (19.11.2026)",
       "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {
@@ -22100,7 +22018,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-clock-collar (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-clock-collar (19.11.2026)",
       "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {
@@ -22130,7 +22048,7 @@
       "fps": 13.0,
       "ui_max_scale": 2,
       "status": "ok",
-      "source": "v6: borrowed-time-pulapki-i-tla 3/pulapki/grafiki/idle+work/trap-needle-chair (19.11.2026)",
+      "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-needle-chair (19.11.2026)",
       "note": "Maszyna w podglądzie Warsztatu – v6: idle w skali całkowitej"
     },
     {

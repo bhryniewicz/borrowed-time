@@ -453,7 +453,7 @@
       "max": 2.0,
       "kind": "mult",
       "owner": "machine",
-      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · Dłoń z Lombardu Ciała ×0.85 każda (D249) · zastępuje helper_speed_mult w zawartości: Steady Hand, HELPER SPEED (drive_hs_0…6, hook_rg_1) – liczby przepisuje Projektant · ROBOCZE"
+      "note": "D224 (Q50, 14.11): tempo pracy Maszyny, przy której stoi aktywny pomocnik (przypisany, nie UNPAID) – MachineSystem.speed × mult (jak Szał, w work_acc; snapshot machines[].speed) · Dłoń z Lombardu Ciała ×0.85 każda (D249) · zastępuje helper_speed_mult w zawartości: Steady Hand; w drzewku D269 tylko warunkowo drive_keystone ZMIANA NOCNA (cond_stat_mod, planned) – liczby przepisuje Projektant · ROBOCZE"
     },
     {
       "id": "helper_slots_start",

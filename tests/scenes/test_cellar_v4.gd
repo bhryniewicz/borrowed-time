@@ -2,8 +2,9 @@
 # - J4HandFan: zawsze 3 rewersy, `shake()` rusza rewersami całymi pikselami, przy „Ogranicz ruch” stoi,
 # - J4WaveBadge: sam czas (bez `NEXT WAVE`), `−N` tylko przy `chute.lost` > 0,
 # - Damned: wycena tylko Krew/Dusze (bez plakietki Ciężaru i grzechu),
-# - J4BackroomDoor: zamknięte drzwi, najechanie uchyla (podmiana tekstury),
-# - ResourceRowJ4: 4 małe waluty z podpowiedzią = sama nazwa.
+# - BACKROOM: wnęka z latarnią w prawym panelu (v5, pakiet 2 27.11) woła open_backroom,
+# - ResourceRowJ4 v5: 3 kolumny (Krew, Dusze, Gniazda), podpowiedź zaczyna się od nazwy, pasek Lat w gzymsie,
+# - SidePanelJ4 v5: 413 px, rama `side_panel_v5_*`, wnęki z samą ikoną w slotach z v5/side-panel-slots.json.
 extends GutTest
 
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
@@ -70,22 +71,94 @@ func test_damned_blood_only_hides_soul_and_no_tooltip() -> void:
 	assert_eq(tips, [] as Array[String], "bez tooltipów na ofierze (15.11)")
 
 
-func test_door_closed_then_ajar_on_hover() -> void:
-	var door := J4BackroomDoor.new()
-	add_child_autofree(door)
-	var tex := door.get_child(0) as TextureRect
-	assert_eq(tex.texture, UiAssets.texture(J4BackroomDoor.DOOR_CLOSED, Vector2i(52, 86)))
-	door.call(&"_ajar", true)
-	assert_eq(tex.texture, UiAssets.texture(J4BackroomDoor.DOOR_AJAR, Vector2i(52, 86)))
+func test_backroom_niche_in_panel_opens_backroom() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 3})
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.W, 1080)
+	add_child_autofree(p)
+	var b := p.find_child("Card_backroom", true, false) as CategoryCard
+	assert_not_null(b, "v5: wnęka BACKROOM (latarnia) w panelu")
+	assert_eq(Rect2(b.global_position - p.global_position, b.size), SidePanelSlots.rect("backroom"), "w slocie")
+	for h: String in ["backroom_button", "tab_rooms", "keys"]:
+		assert_true(b.is_in_group(StringName("hint_" + h)), "cel samouczka %s na wnęce" % h)
+	watch_signals(EventBus)
+	b.pressed.emit(&"backroom")
+	var ev: Variant = get_signal_parameters(EventBus, "action")
+	assert_eq(str((ev[0] as Dictionary).get("id", "")) if ev is Array else "", "open_backroom", "klik = open_backroom")
+	p.refresh_status()
+	var a := {}
+	for x: Dictionary in GameAPI.available_actions():
+		if str(x.get("id", "")) == "open_backroom":
+			a = x
+	assert_eq(b.clickable, a.is_empty() or bool(a.get("enabled", false)), "stan wnęki z available_actions")
+	GameAPI.decide({"id": "debug_end_life"})
 
 
-func test_small_currencies_tooltip_is_name_only() -> void:
+func test_currencies_three_columns_tooltip_starts_with_name() -> void:
 	var r := ResourceRowJ4.new()
 	add_child_autofree(r)
-	var tips: Array[String] = []
-	for b: Node in r.find_children("*", "J4Box", true, false):
-		tips.append((b as Control).tooltip_text)
-	assert_eq(tips, [tr("HUD_YEARS"), tr("HUD_SCARS"), tr("HUD_SLOTS_NAME"), tr("HUD_SCRAP")])
+	var keys := {"cur_blood": "HUD_BLOOD", "cur_souls": "HUD_SOULS", "cur_slots": "HUD_SLOTS_NAME"}
+	var boxes := r.find_children("Cur_*", "Control", false, false)
+	assert_eq(boxes.size(), 3, "v5: Krew · Dusze · Gniazda")
+	var i := 0
+	for slot: String in keys:
+		var box := boxes[i] as Control
+		assert_eq(box.position + r.position, SidePanelSlots.rect(slot).position, "%s w slocie" % slot)
+		assert_true(box.tooltip_text.begins_with(tr(keys[slot])), "podpowiedź zaczyna się od nazwy")
+		i += 1
+	assert_not_null(r.find_child("YearsStrip", false, false), "pasek Lat w gzymsie")
+
+
+func test_side_panel_frame_and_slots() -> void:
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.W, 1080)
+	add_child_autofree(p)
+	assert_eq(SidePanelJ4.W, 413, "rama 413 px (ekran x 1507…1920)")
+	var frame := p.get_node(^"Frame") as TextureRect
+	assert_eq(frame.texture, UiAssets.texture(&"side_panel_v5_top"), "v5: góra ramy z manifestu")
+	assert_eq(frame.stretch_mode, TextureRect.STRETCH_KEEP, "bez skalowania")
+	assert_eq(frame.texture_filter, UiAssets.texture_filter(&"side_panel_v5_top"), "filtr z manifestu")
+	for id: StringName in [&"build", &"schematics", &"helpers", &"demon", &"envelopes", &"perk_tree"]:
+		var c := p.find_child("Card_%s" % String(id), true, false) as CategoryCard
+		assert_not_null(c, "wnęka %s" % id)
+		assert_eq(Rect2(c.global_position - p.global_position, c.size), SidePanelSlots.rect(String(id)),
+			"wnęka %s w slocie" % id)
+		assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: pod kategoriami bez napisów")
+	var hg := p.find_child("Hourglass", true, false) as TextureRect
+	assert_eq(Rect2(hg.global_position - p.global_position, hg.size), SidePanelSlots.rect("hourglass"))
+	var bottom := p.get_node(^"Bottom") as TextureRect
+	var fill := p.get_node(^"Fill") as TextureRect
+	assert_eq(frame.size.y + bottom.size.y, 1080.0, "przy 1080: góra + dół, bez pasa")
+	assert_false(fill.visible)
+	p.size = Vector2(SidePanelJ4.W, 1440)  # okno wyższe (aspect expand): dół przy dolnej krawędzi, pas pomiędzy
+	assert_eq(bottom.position.y + bottom.size.y, 1440.0, "dół przypięty do dołu")
+	assert_true(fill.visible)
+	assert_eq(fill.position.y, frame.size.y)
+	assert_eq(fill.size.y, 1440.0 - frame.size.y - bottom.size.y, "pas wypełnia różnicę")
+
+
+func test_category_card_states() -> void:
+	var c := CategoryCard.new()
+	add_child_autofree(c)
+	c.setup(&"schematics", "HUD_J4_CAT_SCHEMATICS", &"side_icon_scroll", "schematics")
+	var art := c.get_node(^"Art") as TextureRect
+	assert_eq(Rect2(c.position, c.size), SidePanelSlots.rect("schematics"))
+	assert_eq(art.size, Vector2(art.texture.get_size()), "ikona w natywnym rozmiarze, bez skalowania")
+	assert_eq(art.position, (art.position).floor(), "całe piksele")
+	assert_eq(art.texture_filter, UiAssets.texture_filter(&"side_icon_scroll"), "30.11: filtr z manifestu (HD)")
+	c.set_status("NEW · RACK", true)
+	assert_eq(c.find_children("*", "Label", true, false).size(), 0, "v5: bez nazwy i linii stanu")
+	var tip := c._get_tooltip(Vector2.ZERO)
+	assert_string_contains(tip, tr("HUD_J4_CAT_SCHEMATICS"), "nazwa tylko w podpowiedzi")
+	assert_string_contains(tip, "NEW · RACK", "stan w podpowiedzi")
+	c.clickable = false
+	assert_eq(art.modulate, CategoryCard.LOCKED_MOD, "zablokowana – ikona przygaszona")
+	c.clickable = true
+	c.marked = true
+	assert_eq(art.texture, UiAssets.texture(&"side_icon_scroll_alert"), "wymaga uwagi – czerwona ikona")
+	c.marked = false
+	assert_eq(art.texture, UiAssets.texture(&"side_icon_scroll"))
 
 
 func test_years_strip_ticks_from_state() -> void:
@@ -177,7 +250,7 @@ func test_tribute_buttons_only_when_demanded() -> void:
 ## D246: licznik Daniny stale na polu – czas do żądania, pasek cyklu, zapowiedź i żądanie innym napisem.
 func test_tribute_badge_always_counts_down() -> void:
 	var host := Control.new()
-	host.size = Vector2(1532, 1080)
+	host.size = Vector2(1507, 1080)  # pole gry do ramy panelu (19.11)
 	add_child_autofree(host)
 	var t := J4TributeBadge.new()
 	host.add_child(t)

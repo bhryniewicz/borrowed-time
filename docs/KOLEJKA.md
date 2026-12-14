@@ -16,6 +16,85 @@ Wartości robocze z `DECYZJE.md` §4 / `PYTANIA_DO_AUTORA.md` oznaczamy `# ROBOC
 
 ## Otwarte
 
+### Q-339 · od: mechanik (sonda promo `tests/scenes/promo_replay.tscn`) → do: grafik · 2026-11-23
+Potrzeba: (a) `WallView.sync` (`scripts/ui/wall_view.gd:145`) – `Out of bounds get index '8'` co klatkę, gdy pierścieni > 8 (`RING_X` ma 8 pozycji; konto pełne seed 102 `balanced` ma 9 pierścieni w 13. minucie) – reszta `sync` w tej klatce przepada; (b) animacje `shackle_lock_final_*` / `shackle_lock_*` grają tylko w `YearsBar` (`ShackleIcon.play_lock`), a w HUD Piwnicy jest `j4/years_strip.gd` bez rzędu Kajdan – zatrzasku nie widać w grze (Scena Demona pokazuje tylko statyczną kartę Ostatnich Kajdan); kometa Sceny szuka grupy `years_bar` → fallback; (c) `life_summary_screen.gd:418` `_sync_spend` – ostrzeżenie „non-equal opposite anchors” przy każdym podsumowaniu.
+Po co: nagrania promo (klip „HE KEEPS TEN”, moment 4 z `sim/wyniki/2026-11-23_promo_momenty.md`) i zero ostrzeżeń w konsoli.
+Blokuje: nie (nagrania działają, ale bez zatrzasku i z błędem w logu przy > 8 pierścieniach).
+
+### Q-338 · od: analityk (P-113, notatki autora 22.11) → do: mechanik · 2026-11-23 · **warunkowo – po decyzji autora o kierunku P-112/P-113**
+Potrzeba: przełączniki do pomiaru (domyślnie wyłączone, kanon bez zmian):
+(a) `victims.marked_mode` `per_victim` | `per_time` + `victims.marked_every_s` (Naznaczony co X s z pity), żeby Lata z Naznaczonych nie rosły z przepustowością;
+(b) `counter.time_items_shared_limit` – wspólny limit Fiolki Godziny i Knota Duszy (0 = osobne, jak dziś);
+(c) `years.unrest_basis` `peak` | `current` – progi Kajdan (i draftu) od `years` zamiast `years_peak`, żeby zmierzyć „wydane Lata odsuwają demona” (P-112 pkt 2);
+(d) awaria Maszyny: `machines.breakdown_every_s` (0 = wyłączone), `breakdown_mode` `stop` | `penalty`, `repair_cost_income_s`; zdarzenia `machine_broke` / `machine_repaired`, akcja `repair_machine` w `available_actions()`; pomocnik nie pracuje przy zepsutej;
+(e) w raporcie: limity statów, które ucinają emulację – `wave_interval_mult` min 0,5, `machine_cycle_mult` max 1,5, `victim_weight_mult_*` max 3 (bez zmiany kanonu; obejście: `work_time_s` per Maszyna).
+Po co: P-113 pkt 5, 6, 7, 8 – dziś bez kodu nie da się zmierzyć hamulca 50/50 (P2c: ×1,87 Lat), rerollu za Lata ani awarii z wyborem.
+Kontrakt: `balance.json` z `# ROBOCZE`, `API.md` (zdarzenia, akcja), testy GUT przełączników; boty – polityka `repair` w `bot_base.gd`.
+Blokuje: nie (pomiar P-113 pkt 5–8).
+
+### Q-336 · od: analityk (P-111, autor 22.11: regrywalność / endless) → do: mechanik · 2026-11-22 · **warunkowo – po decyzji autora o endless**
+Potrzeba: przełączniki do pomiaru (domyślnie wyłączone, kanon bez zmian):
+(a) `years.endless_enabled` – po drugim 100% życie trwa dalej (bez `game_won`, bez ekranu); `years.endless_lap_years` 50; na okrążenie `years.endless_sand_rate_step` 0,10 (mnożnik `sand_rate_mult`) i `years.endless_shackles_per_lap` 1 (bez wyboru, pula z flagą); zdarzenie `endless_lap {lap, years}`, `snapshot().endless_lap`;
+(b) `victims.progress_cap_s` (0 = bez limitu) – po tym czasie życia `progress_mult` przestaje rosnąć; osobno `victims.progress_mult_endless`;
+(c) `life.scars_endless_mode` (`full` | `per_lap`) + `life.scars_per_lap` 10.
+Po co: P-111 pkt 1 i 5 – dziś wynik jest dwumodalny (śnieżka 50/50: Krew ×2,4 / 20 min, piasek +0,35 s/s, 417 Blizn w 120 min). Endless emuluję Progiem 1000 Lat, bez Sceny i bez okrążeń.
+Kontrakt: `API.md` (snapshot, zdarzenie), `balance.json` z `# ROBOCZE`, testy GUT przełączników.
+Blokuje: pomiar P-111 pkt 1 i 5 (nie blokuje kamieni).
+
+### Q-337 · od: analityk (P-111) → do: projektant perków · 2026-11-22
+Potrzeba: 3 Kajdany bez kosztu – zmienić efekt albo wartość, albo zgłosić do usunięcia z puli:
+- `rusted_gears` – `years_time_mult` przy `years.time_rates` [[0, 0]] (D227) = 0 efektu; Blizny ×1,00 u każdego stylu;
+- `dull_blades` – cykl Wyroku ×1,3 nic nie kosztuje, bo tempo Maszyn jest martwe przy podaży Zsypu; ×1,00 / 1,00 / 1,05;
+- `cold_choir` – Okup ×0,34; ×1,00 / 0,99 / 0,89.
+Cel: koszt ≥ 5% Blizn u stylu z tagu.
+Po co: 82% ofert Kajdan zawiera kartę darmową (32% Zardzewiałe Tryby), więc wybór Kajdan jest pozorny. Klauzule (P-109 R2) potrzebują puli z kosztem 1–3 pkt. Tabela kosztów: P-111, `sim/wyniki/2026-11-22-regrywalnosc-klauzule`.
+Kontrakt: `data/shackles/<id>.tres` / `balance.json` `shackles.<id>.*` (+ ewentualnie nowy efekt przez Mechanika); powtórka `sim/scenariusze/regrywalnosc/klauzule.yaml` u Analityka.
+Blokuje: nie.
+
+### Q-335 · od: analityk (P-107, autor 22.11: draft zamiast drzewka) → do: mechanik · 2026-11-22 · **warunkowo – tylko gdy autor wybierze draft (P-106 A/B)**
+Potrzeba: (1) polityka bota `params.draft` w `scripts/sim/bot_base.gd` (`upgrade_step` → `_draft_step`: węzeł tylko na progach `Run.years_peak` – `every_years` albo `at_years`, `choices`, `pick` styl/losowy, `picks_per_draft`) – gotowa łatka eksperymentu: `sim/scenariusze/draft/bot_draft_eksperyment.patch` (deterministyczna przez `hash`, bez `Rng`); (2) po `DraftSystem`: zdarzenia `draft_offered {n, years_peak, cards[], life_time_s}` / `draft_picked {card, level, rerolls, currency, price}` / `draft_skipped`, akcje z `cost` w `available_actions()` – zastąpią emulację cenami 0.
+Po co: pomiar kryteriów A-D1–A-D8 (P-106) i P-107 na prawdziwym drafcie; dziś scenariusze `sim/scenariusze/draft/*.yaml` działają tylko na kopii z łatką.
+Kontrakt: `API.md` §2.5 (akcje), §3 (zdarzenia).
+Blokuje: weryfikację P-107.
+
+### Q-329 · od: kustosz (D269, etap 1) → do: mechanik · 2026-11-21
+Potrzeba: **N12 – generator i klasa drzewka v2 (TERAZ, blokuje pozostałe)**: `tools/data/gen_upgrade_nodes.py` + `MachineNodeDef`/`UpgradeTreeSystem` – waluta per węzeł (kolumna `cur` zamiast `upgrade_tree.currency_by_branch`; `cost_blood`/`cost_souls` już są), 5 pierścieni × 3 tory + KEYSTONE, nowe id `<gałąź>_<kod toru>_<k>`, `requires_all` dla toru środkowego od k=2 (D241), NOTABLE tylko `spring_so_3`, pole `style` (`flat`/`cond`/`flaw`) dla Grafika, ceny wg D269; `API.md`: `run.upgrades.nodes[].active` i `.counter`; węzły [N] etapu 1 jako `planned`/placeholder (widoczne, niekupowalne lub bez efektu – wg `effects_catalog.json`); przepięcie testów GUT ze starymi id (`hook_rc_3`, `spring_bc_6`, `test_d145_caps_live_and_net_drain`). Po etapie 1: aktualizacja `mechaniki/` i wpis w SLOWNIK §28.
+Po co: etap 1 D269 – autor widzi nowy układ od razu. Źródło: `perki/propozycja_2026-11-21_drzewko_w_runie.md` §6.1 N12, §3.
+Kontrakt: `data/upgrade_nodes/*.tres`, `API.md`, `stats.json`, `effects_catalog.json`.
+Blokuje: Q-330, Q-331, Q-332.
+Zrobione (mechanik, 21.11.2026): generator (tabela `id, style, cur, stat, value, unit, op, extra, effects, planned, icon, status, name_en, name_pl, note`; do czasu tabeli w `perki/02` czyta szkielet `tests/fixtures/upgrade_nodes_skeleton.md`), `MachineNodeDef.style/planned/currency` + op `layer`, `UpgradeTreeSystem` (stan i powód `planned`, planowany nie blokuje toru, `active`/`counter`), ceny `upgrade_tree.ring_cost_*`, `notable_cost_blood` 600, `keystone_cost_*` 1500/900; 64 węzły wygenerowane, stare `.tres` usunięte, testy przepięte; `API.md` §2.5/§4.8, `03_maszyny.md` §12.1 pkt 12. Do Kustosza: wiersz SLOWNIK §28 (`style`, `planned`, stan `planned`, `ring_cost_*`, `node_currency`, efekty `cond_stat_mod`, `alembic_progress_add_s`) i przeniesienie do Zamkniętych. Dalej – Q-334.
+
+### Q-334 · od: mechanik (D269 etap 1, po Q-329) → do: projektant perków, grafik, analityk · 2026-11-21
+Potrzeba: (a) **Projektant:** przenieść tabelę ze szkieletu `tests/fixtures/upgrade_nodes_skeleton.md` do `perki/02` §4.3 (te same kolumny; generator wybiera ją sam, gdy ma kolumny `id`, `style`, `cur`), poprawić treść, uruchomić `python3 tools/data/gen_upgrade_nodes.py`; dopisać 52 brakujące `NODE_<ID>_NAME` (harness `dane`: 1 UWAGA) i usunąć stare `NODE_*` po wyciętych id; zdjęcie `planned` dopiero po `implemented` efektu (Q-333). (b) **Grafik:** nowy stan węzła `planned` (`state`, `why_disabled: planned`, tekst `WHY_PLANNED`) – dziś `gear_node.gd` rysuje go jak `available`; pola `style`, `planned`, `currency`, `active`, `counter` w `run.upgrades.nodes[]` i `preview`; `flow` zawiera przelotowe węzły planowane; geometria `pos` z generatora (`v_step` 56 → 48, by KEYSTONE przy 5 pierścieniach mieścił się w 960×700); sondy `tests/scenes/m10_screens_probe.gd`, `z292_…`, `z317_…` używają starych id (`drive_sp_*`, `hook_rc_3`…) – do przepięcia. (c) **Analityk:** `tools/sim/metrics.py` (`D145_NODES = hook_rc_3`, `lever7_bought` = `spring_bc_6`, `ransom_chain_*`) i profile botów z listami `nodes` – nowe id wg mapy §4 propozycji (`hook_rc_3` → `hook_dr_3`, `spring_bc_6` → `drive_bs_1`); węzłów `planned` nie wpisywać do `nodes` (lista `path_whole` by się nie domknęła); nadpisania `upgrade_tree.cost_blood_base`/`cost_souls_base`/`currency_by_branch` już nie działają – dźwignie to `ring_cost_blood`/`ring_cost_souls` (listy), `notable_cost_*`, `keystone_cost_*`.
+Po co: D269 etap 1 – dane, ekran i symulacja na nowych id.
+Kontrakt: `API.md` §2.5, §4.8; `03_maszyny.md` §12.1 pkt 12.
+Blokuje: nie.
+Zrobione (grafik, 21.11.2026) – część (b): stan `planned` (płytka, karta, przycisk `NOT YET FORGED`), pola `style`/`planned`/`currency`/`active`/`counter` w UI, `flow` z przelotowymi planowanymi (rury), wymaganie planowane osiągalne liczone jak spełnione (kwadracik `panel`); układ gałęzi liczony w UI z `lane`/`ring` (geometria `pos` nieużywana w zakładkach); sondy `m10_screens_probe.gd`, `z292_screens_probe.gd`, `z317_screens_probe.gd` na nowych id (+ `tutorial_skip`, Krew/Dusze z `Run.earn`).
+Zrobione (analityk, 22.11.2026) – część (c): `D145_NODES`/`ransom_chain_*` → `hook_dr_3`, `lever7_bought` (+ `first_cast_bought`) → `drive_bs_1`; chciwy `nodes: [drive_bs_0, drive_bs_1]`; scenariusze z `upgrade_tree.cost_base` → `price_mode: formula` (izolacja) albo `ring_cost_*` (m10 `bez`); węzłów `planned` brak w listach `nodes`.
+
+### Q-333 · od: kustosz (D269, etap 2) → do: mechanik · 2026-11-21
+Potrzeba: **zamówienia etapu 2, grupami (kolejność: N1–N3 najpierw, 11 węzłów; potem reszta)** – wg tabeli §6.1 propozycji: N1 (`victim_weight_mult_heavy/_light/_medium/_innocent` w `stats.json`); **N2 (`cond_stat_mod` + warunki + zdarzenie `node_condition_changed`)**; N3 (`wave_rush_on_empty`, `wave_rush_on_trial`, `wave_rush_cooldown_s`, zdarzenie `wave_rushed`); N4 (`lost_victim_sand_s` na `wave_lost`, poza `sand_rate_mult`); N5 (sumowanie `wave_size`/`wave_interval_mult` z Tłumem, Sitem, Latami + `wave_size_cond_add` cap +1); N6 (Rytm Kata: `helper_streak_speed_mult`, `helper_streak_n`, `helper_streak_changed`); N7 (`executioner_blood_add`, `confessor_trial_points_add`, `helper_machine_cycle_mult_confessor`); N8 (Rachunek Rzeźnika: `trophy_pts_per_streak_*`); N9 (`scrapyard_rate_mult`, `scrapyard_upkeep_blood`, `every_n` w `event_hook`, nazwa zdarzenia `trophy_burnt`); N10 (`alembic_cauldrons_add`, `alembic_no_rare`, `alembic_progress_add_s` na `choir_joined`); N11 (`trial_survive_sand_s/_uses`; suma wlewów ≤ 3:00); **N13** (test złożenia `event_hook` `trial_resolved` + `stat_mod` + `charges` dla TALIZMANU PECHA – bez nowego typu). Każdy efekt: wpis `planned` → kod + test → `implemented`; po wdrożeniu grupy Projektant odblokowuje węzły [N] w danych.
+Po co: etap 2 D269 (24 węzły [N]). Źródło: propozycja §6.1.
+Kontrakt: `effects_catalog.json`, `stats.json`, `API.md`.
+Blokuje: etap 2 (nie blokuje etapu 1).
+
+### Q-330 · od: kustosz (D269, etap 1) → do: grafik · 2026-11-21
+Potrzeba: wygląd drzewka v2 wg propozycji §6.2 pkt 1–7: (1) cztery zakładki gałęzi z podtytułami (`MACHINES & HANDS`, `THE CHUTE`, `THE HARVEST`, `THE BACKROOM`), jedna gałąź = 5 pierścieni × 3 tory + KEYSTONE w polu 1372×936 bez przewijania; widok całości tylko jako mapa po `TAB`; (2) kształt płytki = typ (koło płaski, sześciokąt warunkowy, kwadrat z pęknięciem z wadą, większa płytka NOTABLE/KEYSTONE), kolor ramki = waluta; (3) etykieta toru nad kolumną, nazwa własna pod płytką, w karcie wiersz `NEXT · …`; (4) wskaźnik stanu węzła warunkowego (żar/zimny + licznik) w drzewku i żeton w Piwnicy (Maszyna, Zsyp, Chór) z `nodes[].active/.counter`; (5) panel sum = 8 kafli obszarów A–H (rozwiązuje wypychanie `BACK TO THE CELLAR` poza 1080 px); (6) chip ceny z ikoną waluty + legenda; (7) 17 ikon `icon_cog_<nazwa>` (12 torów + 4 KEYSTONE + NOTABLE; do uzupełnienia `bowl`, `bell`, `night_shift`, `jam`, `scrap`, `hand`; wpisy `missing` w `assets.json` dopisze Projektant). Węzły [N] etapu 1 pokazane jako planowane (przygaszone). Etap 1; pierwszy zrzut do akceptacji autora. Dokumentacja wyglądu w `docs/grafika/` (system designu wstrzymany, D235).
+Po co: D269 (3), (4). Źródło: propozycja §6.2.
+Blokuje: nie (po Q-329 – potrzebne `style`, `active`, `counter`).
+Zrobione częściowo (grafik, 21.11.2026): pkt 1–3, 5, 6 i stan `planned` – `upgrade_tree_screen.gd`, `gear_node.gd`, `node_card.gd`, `cog_bits.gd`, `shaders/cog_plate_mask.gdshader`, teksty `UI_UT_SUB_*`, `UI_UT_LANE_*`, `UI_UT_AREA_*`, `UI_UT_STYLE_*`, `UI_UT_LEG_*`, `UI_UT_NEXT_FMT`, `UI_UT_COND_*`, `UI_UT_SPENT`; spec `ekrany/upgrade_tree.md`; zrzuty `~/Downloads/v3-zrzuty/drzewko-v2/` (czekają na akceptację autora). Pkt 4: wskaźnik w drzewku jest (żar + `counter`), **żetony w Piwnicy – po N2** (`node_condition_changed`). Pkt 1: mapa całości po `TAB` – nie zrobiona (`TAB` przełącza gałęzie). Pkt 7: ikony `icon_cog_bowl/bell/night_shift/jam/scrap/hand` – `missing`, w grze placeholder. Grupowanie A–H to stała w UI – lepiej pole `area` w `MachineNodeDef` (do decyzji Mechanika/Projektanta).
+
+### Q-331 · od: kustosz (D269, etap 1) → do: projektant perków · 2026-11-21
+Potrzeba: **dane 64 węzłów (etap 1)** wg propozycji §3 (tabele A–H) i D269: `data/upgrade_nodes/` przez `tools/data/gen_upgrade_nodes.py` (po Q-329) – 40 węzłów na istniejących statach/efektach z pełnymi efektami, 24 węzły [N] jako planowane (bez efektu do czasu Q-333); ceny wg D269; teksty `NODE_*` EN/PL w `locale/strings.csv` (nazwa własna, opis z liczbami, bez numerów rzymskich; stare wiersze usunąć lub oznaczyć); nowe id `missing` w `assets.json` (`icon_cog_*`); przepisanie `docs/perki/02_drzewko_maszyny.md` do nowego układu (notka „zastąpione przez D269” dopisana przez Kustosza). Przy cenie/progu ze wskazaniem „do cięcia” (propozycja §5) zostają wartości z propozycji do pomiaru.
+Po co: etap 1 D269.
+Blokuje: nie (po Q-329).
+
+### Q-332 · od: kustosz (D269, etap 1) → do: analityk · 2026-11-21
+Potrzeba: po etapie 1 zweryfikować limity (propozycja §5, `analiza.md`) na `macierz_perki_drzewko`, **10+ seedów**: podaż razem (oczekiwane ×1,31–1,45 przy wszystkich warunkach; limit ×1,3), dochód Krwi (oczekiwane ≈ +42%; limit +40%), Złom z Maszyn (prawdopodobnie > +50%), cykl ≤ −25%, wlewy ≤ 3:00, czas stały ≤ 0,07 s/s, wydatek jednego stylu ≈ 60% pełnego wykupu; kryteria A-T1…A-T6 z propozycji §5 (warunkowe aktywne ≥ 30% u docelowego stylu, ≤ 10% u przeciwnego; węzeł z wadą EV > 0/< 0; ≤ 2 „obowiązkowe” na gałąź; tempo ≥ `min` 0,25 cyklu); po etapie 2 ZATOR (`victims_lost` ≤ 15%) i ZMIANA NOCNA (brak pętli „nieskończonego życia”). Propozycje cięć → `DECYZJE.md` §7 (kandydaci: progi „+1” Passa 5 → 7 / Chór 3 → 4, DZIESIĘCINA „co 2. falę”, ZŁOM Z KOŚCI co 10. → co 15.).
+Po co: D269 – liczby ROBOCZE, limity twarde. Nie zmienia danych ani kodu.
+Blokuje: nie.
+Zrobione (analityk, 22.11.2026): silnik na nowych id (`metrics.py`, `sim/boty/chciwy.json`, `macierz/macierz_perki_drzewko`, `regresja/m10_drzewko` – PRZECHODZI), limity §5 zmierzone na 10 seedach – raport `docs/balans/raporty/2026-11-21-drzewko-w-runie/weryfikacja_etap1.md`, propozycje P-105. Nie do zmierzenia do etapu 2: A-T1, ZATOR, ZMIANA NOCNA, warunkowe +1 podaży, NADGODZINY/ZŁOM Z KOŚCI, DYWIDENDA (metryka `wave_lost_share` gotowa).
+
 ### Q-321 · od: kustosz (D261) → do: grafik · 2026-11-15
 Potrzeba: przejrzeć zrzutami ciasne okna, gdzie przyciski urosły do 64 px: karty Ocalonych, okno Maszyny, Próg. (Opcje klasy i okna Klucza już na `PlaqueButton` – D261.)
 Poza zakresem do decyzji autora (nie zamienione na `PlaqueButton`): `OfferButton`, `FinePrintButton`, `LastChanceButton`, lista rozwijana w Ustawieniach.
@@ -357,6 +436,7 @@ Blokuje: nie.
 
 ### Q-319 · od: kustosz (D255–D258) → do: projektant perków / autor · 2026-11-15
 Potrzeba: **przebudowa drzewka Maszyny jako całości** – autor 15.11: „drzewko perków działa nie za dobrze, ale to przy kolejnych iteracjach”. Bez decyzji i bez terminu; punkt wyjścia: nierówne efekty gałęzi (P-097: krwawy/duszny prawie nic, gałęzie pol-na-pol rozpędzają życie), P-098 (Hartowanie), `perki/propozycja_2026-11-15_drzewko_waluty_i_czas.md`. Autor wskaże kierunek; do tego czasu stoi D255.
+**Aktualizacja 21.11.2026:** kierunek wskazany – autor przyjął propozycję `perki/propozycja_2026-11-21_drzewko_w_runie.md` = **D269**; realizacja w Q-329…Q-333. Wpis do zamknięcia po etapie 1.
 Blokuje: nie.
 
 ### Q-308 · od: analityk (P-099, rozdział stylów) → do: mechanik · 2026-11-15
@@ -367,10 +447,23 @@ Blokuje: nie.
 Aktualizacja 15.11 (decyzja autora przy P-099): **priorytet (1) `streak.break_on_spare` i (2) `streak.marked_years_per_level`** (Krwawa Godzina powtarzalna = dane: `years.blood_hour_cooldown_s`). Pozycje (3), (4), (5) – później; (6) `profile.style_engines` – niepotrzebne (wariant B odrzucony).
 Zrobione 15.11 (mechanik): (1) `streak.break_on_spare` (false) – `StreakSystem.on_spare()` z `ResolveSystem._spare`, `streak_changed {reason: "spare"}`; (2) `streak.marked_years_per_level` (0.0) – `StreakSystem.marked_years(base, level)` w `_kill` i w podglądzie `victim.marked_years.kill`. Obie w `balance.json → streak` (`_note_q308`, ROBOCZE), `--override=streak.break_on_spare=true` działa (JSON bool). Testy `tests/unit/test_streak_style_switches.gd` (wył./wł.). Otwarte: (3)–(5).
 
+### Q-322 · od: analityk (P-102) → do: mechanik · 2026-11-19
+Potrzeba: rozdzielić `streak.break_on_spare` na źródła – np. `streak.break_on_spare_sources: ["penance", "trial"]` (domyślnie oba = dzisiejsze zachowanie przy `break_on_spare` true); wartość ["penance"] = tylko Pokuta zrywa Passę, przeżyta Próba nie. Test GUT obu wariantów.
+Po co: w macierzy 19.11 zrywanie Passy przy przeżytej Próbie karze krwawego (używa Prób, autor: „każdy run potrzebuje Próby”) – Lata krwawego bez zmian mimo K1/K2.
+Kontrakt: `--override` działa; domyślnie bez zmian.
+Blokuje: nie.
+Zrobione 19.11 (mechanik): `balance.json → streak.break_on_spare_sources` (domyślnie `["penance", "trial"]`, `_note_q322`, ROBOCZE); `StreakSystem.on_spare(source)` – `ResolveSystem._spare` przekazuje `trial`/`penance`. `--override=streak.break_on_spare_sources=["penance"]` (JSON tablica). Testy `tests/unit/test_streak_style_switches.gd` (domyślnie oba, tylko Pokuta: Próba trzyma / Pokuta zeruje, tylko Próba: Pokuta trzyma, parsowanie CLI). Headless seed 1 bez zmian. API.md §6.
+
 ### Q-323 · od: kustosz (D263–D266) → do: animator / grafik · 2026-11-19 (zaktualizowane po D266, paczka 3)
 Stan: komplet 12 Maszyn w v6 z animacją pracy (16 kl.), Glass Walk też. Autor 19.11: prawdziwe `_reduced` (dziś placeholdery dla `blood_jar`, `iron_maiden`, `needle_chair`, `rack`, `glass_walk`, `breath_chamber`, `gibbet`) **na razie niepotrzebne**; taśma odbicia Słoja – może zostać sam napis −m:ss.
 Potrzeba (odłożona): `_reduced` Maszyn v6, gdy autor poprosi.
 Kontrakt: `data/assets.json`, `tools/art/machines_v6.py`.
+Blokuje: nie.
+
+### Q-326 · od: kustosz (D267) → do: autor / grafik · 2026-11-19
+Potrzeba: sprawdzić `_reduced` teł `bg_char_condemned` i `bg_char_butcher` (placeholder deblood G8 luma) – czy wystarcza, czy dorysować.
+Po co: tryb krwi ograniczonej na ekranie wyboru postaci.
+Kontrakt: `art/v6_charbg/gen_charbg.py`, `data/assets.json`.
 Blokuje: nie.
 
 ### Q-324 · od: kustosz (D264) → do: analityk · 2026-11-19
@@ -378,6 +471,25 @@ Potrzeba: sprawdzić wpływ `floor.one_cell_per_machine: true` – posadzka 15 m
 Po co: D264 jest ROBOCZE, zmienia tempo rozbudowy.
 Kontrakt: `--override floor.one_cell_per_machine=false`.
 Blokuje: nie.
+
+### Q-325 · od: analityk (P-103) → do: mechanik · 2026-11-20
+Potrzeba: (a) utrzymanie pomocnika w Duszach – `HelperSystem._pay_upkeep` obsługuje dziś tylko `blood` albo piasek (`else`); dodać `souls` (np. `helpers.confessor_upkeep_souls`, przełącznik w `data/helpers/confessor.tres → upkeep_currency`), brak Dusz = `unpaid` jak przy Krwi; domyślnie bez zmian (piasek). (b) przełącznik P-099 D2: `victims.marked_choir_years_every_s` (0 = wyłączone) – Ocalony Naznaczony w Chórze daje +1 rok co x s do końca życia zamiast rat.
+Po co: P-103 – utrzymanie Spowiednika w piasku to największy odpływ dusznego (bez niego +40–60% życia), a duszny nie ma źródła Lat rosnącego z czasem (1,6 Lat/min, potrzeba ~2,5).
+Kontrakt: `--override` / `--override-def` działa; testy GUT obu wariantów; domyślnie gra bez zmian.
+Blokuje: nie.
+Zrobione (mechanik, 20.11.2026): (a) `HelperDef.UPKEEP_CURRENCIES` + `souls`; `HelperSystem._pay_upkeep` gałąź `souls` (`Run.spend(&"souls")`, brak = `unpaid`), `helper_upkeep.currency` `souls`, podsumowanie `upkeep_souls` (gdy > 0); klucz `helpers.confessor_upkeep_souls` 15 (ROBOCZE, `_note_q325`). Włączenie: `--override-def=helpers/confessor.upkeep_currency=souls --override-def=helpers/confessor.upkeep_amount=helpers.confessor_upkeep_souls` (wartość ilości z `--override=helpers.confessor_upkeep_souls=N`). (b) `victims.marked_choir_years_every_s` 0 (wył.) + `victims.marked_choir_years` 1 (ROBOCZE, `_note_q325`): > 0 → Naznaczony Ocalony w Chórze +1 rok co x s od wejścia, dopóki w Chórze (źródło `marked_choir`, wypłata ≤ `years.source_cap_pct` × Próg), **zamiast** rat (`marked_resolved {outcome: spare, stream: false, spare_block: choir}`); podsumowanie `marked_choir_years`, snapshot `survivor.marked`, `victim.marked_years.choir`. `--override=victims.marked_choir_years_every_s=30`. Testy `tests/unit/test_q325_switches.gd`; API.md §6, mechaniki/06 §2.7 p. 10, 07 §2.8 p. 1. Seed 1 przy domyślnych bez zmian.
+
+### Q-327 · od: analityk (P-103, pomiar Q-325) → do: mechanik · 2026-11-20
+Potrzeba: polityka bota dla Ocalonego Naznaczonego – parametr profilu `helpers.marked_survivor` (np. "choir" = Naznaczony zawsze do Chóru; brak miejsca → kup miejsce Chóru, jeśli Dusze ≥ cena, inaczej zastąp najsłabszą głowę). Domyślnie wyłączone (dzisiejsza kolejność `survivor`).
+Po co: test `victims.marked_choir_years_every_s` (D2) zaniża wynik dusznego – bot kładzie Naznaczonego do Alembiku/na pomocnika, więc Lata z Chóru nie płyną (24 perki: 1,5 → 0,7 Lat/min).
+Kontrakt: tylko akcje z `available_actions()`.
+Blokuje: nie.
+
+### Q-328 · od: analityk (P-104) → do: mechanik · 2026-11-21
+Potrzeba: przełączniki do pomiaru (domyślnie wyłączone, kanon bez zmian) – (a) **Czuwanie**: `victims.vigil_enabled`, `vigil_cap_min` 20, `vigil_trial_resets` false, `vigil_streak_reset_level` 0 (0 = brak), odczyt `snapshot().vigil_min` + zdarzenie `vigil_reset {source}`; (b) **Alembik wg Czuwania**: `survivors.alembic_years_per_vigil_step` (1), `alembic_vigil_step_min` (4), `alembic_years_cap` (5), mnożniki `alembic_years_mult_special` 2 / `_innocent` 3, `survivors.alembic_crystals_enabled` (true = kanon) → `alembic_collected {years}` + `years_changed {source: alembic}`; (c) **Okup wg Czuwania**: `counter.ransom_vigil_gate` (false), `ransom_vigil_step_min` 4; (d) **Jubiler**: `VictimDef jeweler` (weight_share 0 = wyłączony), `victims.jeweler_drop_weights {quartz 50, garnet 30, onyx 15, opal 5}`, `jeweler_drop_on` "verdict_kill", `jeweler_streak_bonus_level` 10 → `crystal_gained {source: jeweler}`. Liczby: Projektant `docs/perki/propozycja_2026-11-21_duszny_skalowanie.md`, Badacz `docs/research/tematy/duszny-skalowanie-alembik-jubiler.md` §2–5.
+Po co: P-104 – pakiet samych liczb (192 życia) nie daje dusznemu wygranych ani skalowania Lat; potrzebny pomiar reguł przed decyzją autora.
+Kontrakt: wpisy w `API.md` (snapshot, zdarzenia), `balance.json` z `# ROBOCZE`; testy GUT przełączników.
+Blokuje: pomiar P-104 (nie blokuje kamieni).
 
 ## Zamknięte
 

@@ -3,7 +3,8 @@
 # `&"envelope"` robi akcja `buy_envelope` / `open_offer` – UI tylko pokazuje stan). Tło: paski pauzy (autor, D179).
 # Górny pasek 104: `BACK TO THE CELLAR` (sesji nie da się porzucić – BACK_NEEDS_TAKE), tytuł `ENVELOPES` + podpis
 # (`RED · 3 CARDS`), zasoby (Krew, Dusze, Złom, gniazda) i `PAUSED m:ss`. Rama 36,140 → 1508,966: lewa kolumna 426 –
-# demon w kotarze (wycinek `bg_counter` + taśma `demon_counter_idle/talk`), dymek (`say_key`), Koperta: zamknięta =
+# demon w kotarze (wycinek `bg_counter` + popiersie `demon_counter_centre` + ruch `DemonMotion`, nowy styl 22.11),
+# dymek (`say_key`), Koperta: zamknięta =
 # wachlarz rewersów, rozerwana = taśma `env_<id>_open` (ostatnia klatka = Koperta z kartami); środek – `TIME
 # PAUSED` (+ `FINE PRINT`, gdy demon coś podsuwa), stół 986×484: zamknięta Koperta 384×268 `CLICK TO TEAR IT OPEN`
 # (Czarna – taśma `env_black_idle`) → rząd `FateCard` 240×344 (odstęp 40) z podpisem rzadkości (`3 RARE`) po
@@ -63,7 +64,7 @@ var _clock := 0.0
 var _top_sub: Label
 var _res: HBoxContainer
 var _demon: TextureRect
-var _demon_anim := UiAnim.new()
+var _demon_motion := DemonMotion.new()
 var _demon_bg: TextureRect
 var _say: PanelContainer
 var _line: Label
@@ -237,8 +238,8 @@ func _build_left() -> void:
 	_demon = TextureRect.new()
 	_demon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip.add_child(_demon)
-	_demon_anim.target = _demon
-	add_child(_demon_anim)
+	_demon_motion.target = _demon
+	add_child(_demon_motion)
 	add_child(CardBits.rect(Pal.PANEL, Vector2(LEFT.position.x, DEMON_BOX.end.y), Vector2(LEFT.size.x, 3)))
 	_say = UiBits.panel(&"PanelSpeech")
 	_say.position = SAY_AT
@@ -472,7 +473,7 @@ func _centered(color: Color, at: Vector2, w: float) -> Label:
 	return l
 
 
-## Demon w kotarze: tło Lady i taśma (mówi – `talk`, inaczej `idle`; brak – popiersie).
+## Demon w kotarze: tło Lady i statyczne popiersie; mówi – puls skali `DemonMotion`, inaczej oddech (nowy styl).
 func _apply_demon(talking := false) -> void:
 	var src := UiAssets.texture(&"bg_counter")
 	var at := AtlasTexture.new()
@@ -481,9 +482,8 @@ func _apply_demon(talking := false) -> void:
 	at.region = Rect2(DEMON_CROP.position * k, DEMON_CROP.size * k)
 	_demon_bg.texture = at
 	UiAssets.linear(_demon_bg)
-	var id := &"demon_counter_talk" if talking else &"demon_counter_idle"
-	if not UiAssets.show_in(_demon, _demon_anim, id, DEMON_FIG):
-		UiAssets.fit(_demon, &"demon_counter_centre", DEMON_FIG)
+	UiAssets.fit(_demon, &"demon_counter_centre", DEMON_FIG)
+	_demon_motion.talk(talking)
 	_demon.position = Vector2(roundi((DEMON_BOX.size.x - DEMON_FIG.x) * 0.5), 16)
 
 

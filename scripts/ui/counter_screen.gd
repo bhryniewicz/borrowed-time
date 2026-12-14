@@ -1,6 +1,7 @@
 # Lada Demona (M4 §8; makieta ScreenDemonCounter, system designu v138 – D56; spec docs/grafika/ekrany/counter.md).
-# Nakładka na pole gry 1416×960: tło `bg_counter` ×3, demon za ladą (wariant B, 74×80 ×3, taśmy Animatora idle /
-# look_left / look_right / pleased), lada i ręce, napisy działów (PAID IN BLOOD / SOULS / YEARS), towary ×5 na
+# Nakładka na pole gry 1416×960: tło `bg_counter` ×3, demon za ladą (nowy styl 22.11: statyczne `demon_counter_centre`
+# + ruch w kodzie `DemonMotion` – idle / look_left / look_right / pleased, INSTRUKCJA §9), lada i ręce, napisy
+# działów (PAID IN BLOOD / SOULS / YEARS), towary ×5 na
 # półkach z ceną liczbą pod każdym, dymek demona (`say_key` wybranego towaru), karta wybranego (nazwa, opis, stan,
 # cena, BUY), `BACK TO THE CELLAR` (Esc). Szał: wybór Maszyny w karcie (`buy_counter {item: frenzy, machine}`).
 # M9: dział Lat na ladzie (Pieczęć, Zerwanie, Ostatnia Szansa; Danina na półce Krwi daje lata) – cena w latach na
@@ -40,7 +41,6 @@ const LIFT := 6  # uniesienie wybranego towaru (px ekranu)
 const LOCKED_TINT := Pal.ASH_LIGHT
 ## why → plakietka „skończone” pod towarem (bez ceny)
 const DONE_WHY: Array[String] = ["sold_out", "limit", "floor_full", "locked"]
-const PLEASED_S := 1.5
 ## Środek podstawy towaru na półce (makieta CounterRoom `IT`: x, y). Rząd 3 przesunięty w lewo – Hartowanie
 ## z dala od świec (feedback 14.11).
 const SHELF := {
@@ -73,7 +73,7 @@ var selected := &""
 
 var _items_layer: Control
 var _demon: TextureRect
-var _demon_anim := UiAnim.new()
+var _demon_motion := DemonMotion.new()
 var _bubble: PanelContainer
 var _bubble_text: Label
 var _offer: PanelContainer
@@ -101,8 +101,8 @@ func _ready() -> void:
 	_demon.mouse_filter = Control.MOUSE_FILTER_STOP
 	_demon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(_demon)
-	_demon_anim.target = _demon
-	add_child(_demon_anim)
+	_demon_motion.target = _demon
+	add_child(_demon_motion)
 	RoomBits.clickable(_demon, func() -> void: _select(&""))
 	TutorialHint.tag(_demon, "counter_demon")  # samouczek modalny (D250) – rejestr docs/grafika/hint_targets.md
 	var desk := SchemBits.art(&"counter_desk")
@@ -299,28 +299,20 @@ func _look() -> StringName:
 	return &"idle"
 
 
-## Demon w fazie `run.demon_phase` (1–3): taśma `demon_counter_<anim>`, animacja `<anim>_p<n>` dla faz 2–3.
+## Demon (nowy styl 22.11): jedno statyczne popiersie `demon_counter_centre` (wszystkie fazy), stan `anim`
+## (`idle` / `look_left` / `look_right` / `pleased`) – ruch `DemonMotion` zamiast taśm `demon_counter_<anim>`.
 func _set_demon(anim: StringName) -> void:
-	var id := StringName("demon_counter_%s" % anim)
-	var phase := J4Bits.demon_phase(Run.snapshot()) if Run.is_alive else 1
-	var name := anim if phase <= 1 else StringName("%s_p%d" % [anim, phase])
-	var box := Vector2(DEMON_BOX)
-	if UiAssets.sprite_frames(id) != null and _demon_anim.play(id, name):
-		_demon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_demon.stretch_mode = TextureRect.STRETCH_SCALE
-		_demon.custom_minimum_size = box
-		_demon.size = box
-		_demon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	else:
-		_demon_anim.stop()
-		UiAssets.fit(_demon, &"demon_counter_centre", box)
+	UiAssets.fit(_demon, &"demon_counter_centre", Vector2(DEMON_BOX))
 	_demon.position = Vector2(CX - _demon.size.x * 0.5, DEMON_BOTTOM - _demon.size.y)
+	if anim != &"pleased":
+		_demon_motion.set_state(anim)
 
 
 func _on_bought(_p: Dictionary) -> void:
 	_say = tr("UI_COUNTER_SAY_BOUGHT")
-	_pleased_t = PLEASED_S
+	_pleased_t = DemonMotion.ui(&"demon_pleased_s", 1.2)
 	_set_demon(&"pleased")
+	_demon_motion.pleased()
 
 
 func _show_say() -> void:

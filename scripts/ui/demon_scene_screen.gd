@@ -8,16 +8,17 @@
 #           zaokrąglona do 4 px, bez tweena); na klatce `hit` (7) plakietka pokazuje `100 > 90`;
 #   krok 3: karta Ostatnich Kajdan (ShackleCard, ramka ikony `alarm`, `CANNOT BE BROKEN`) obok demona i przycisk
 #           `THE GAME GOES ON`.
-# Dymek pisze się (+1 znak co 30 ms), demon mówi (`demon_counter_talk`, 2 kl.) tylko w czasie pisania; klik w
+# Dymek pisze się (+1 znak co 30 ms), demon mówi (nowy styl 22.11: `DemonMotion` angry_talk) tylko w czasie
+# pisania; klik w
 # pisany dymek – cały tekst. Klik w dymek / przycisk → `GameAPI.decide(continue_scene)` – krok liczy system
 # (`demon_scene_step`), UI pokazuje widok `run.years_state.scene`. Czas stoi (pauza `demon_scene` z systemu).
 # reduce_motion: bez komety (SandFx ukryty), bez pisania i ruchu ust – od razu stan końcowy kroku.
 # v3 (G7): demon = Zawoalowany w fazie 3 (`demon_veiled_bust_p3`, popiersie 444×480, filtr liniowy), usta – taśma
-# `demon_counter_angry_talk` (A2, fazy 3/2) w tym samym kadrze; dymek, plakietka Lat i przycisk przesunięte niżej
+# – ruch `DemonMotion` (dawniej taśma `demon_counter_angry_talk`); dymek, plakietka Lat i przycisk przesunięte niżej
 # (popiersie wyższe niż stary demon 296×320); pole przygaszone `void` 82% (ShackleBits.dither); kometa v3 118×138.
 # E5 (render v3 `rendered/demonscene-1..4`, D183/D190): przygaszone pole zamiast pasków, bez plakietki u góry;
-# popiersie w fazie `run.demon_phase` (`demon_veiled_bust_p<n>`, 800×864 do dolnej krawędzi, usta
-# `demon_counter_angry_talk[_p2|_p3]`), u dołu awatar fazy + dymek (`THE DEMON` · krok); plakietka `100 > 90` przy
+# popiersie w fazie `run.demon_phase` (`demon_veiled_bust_p<n>`, 800×864 do dolnej krawędzi, mówi
+# ruchem `DemonMotion`), u dołu awatar fazy + dymek (`THE DEMON` · krok); plakietka `100 > 90` przy
 # liczniku Lat w HUD; krok 3 – po prawej `THE GAME GOES ON`, `LAST SHACKLES · WORN UNTIL THE CIRCLE ENDS`, karta
 # Ostatnich Kajdan i `CONTINUE`.
 class_name DemonSceneScreen
@@ -42,7 +43,7 @@ const COMET_FALLBACK := Vector2(1600, 240)  # brak YearsBar (probe bez HUD) – 
 var live := false
 var view: Dictionary = {}
 var _demon: TextureRect
-var _demon_anim := UiAnim.new()
+var _demon_motion := DemonMotion.new()
 var _avatar: TextureRect
 var _phase := 3
 var _head: Control
@@ -76,8 +77,8 @@ func _ready() -> void:
 	_demon = UiAssets.boxed(ShackleBits.demon_art("demon_veiled_bust", _phase), DEMON_BOX)
 	_demon.position = DEMON_AT
 	add_child(_demon)
-	_demon_anim.target = _demon
-	add_child(_demon_anim)
+	_demon_motion.target = _demon
+	add_child(_demon_motion)
 	var row := UiBits.hbox(16)
 	row.position = SPEECH_AT
 	var av := UiBits.panel(&"PanelAvatar")
@@ -263,13 +264,12 @@ func _on_comet_done() -> void:
 	_apply_years()
 
 
-## Usta demona: `demon_counter_angry_talk` w kadrze popiersia w czasie pisania, potem statyczne popiersie v3.
+## Demon mówi (nowy styl 22.11, INSTRUKCJA §9): statyczne popiersie fazy + `DemonMotion` angry_talk (puls skali,
+## wstrząs, odcień `alarm`) w czasie pisania; potem spokój.
 func _talk(on: bool) -> void:
-	if on and UiAssets.show_in(_demon, _demon_anim, ShackleBits.demon_anim("demon_counter_angry_talk", _phase),
-			DEMON_BOX):
-		return
-	_demon_anim.stop()
 	UiAssets.fit(_demon, ShackleBits.demon_art("demon_veiled_bust", _phase), DEMON_BOX)
+	_demon_motion.set_angry(on)
+	_demon_motion.talk(on)
 
 
 func _place_years() -> void:

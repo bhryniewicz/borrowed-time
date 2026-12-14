@@ -1,4 +1,6 @@
 # Ekran: THE MACHINE – drzewko Maszyny (`scenes/screens/upgrade_tree/upgrade_tree.tscn`)
+
+> **Od 21.11.2026 obowiązuje układ v2 (D269 etap 1, Q-330) – sekcja „Drzewko w runie v2” na końcu.** Sekcje „Układ”, „Drzewko” (przesuwany świat 960×700, ×2/×3, minimapa, 70 zębatek, ranga I–V ramką) i lista TOTALS opisują wersję sprzed D269 i są nieaktualne tam, gdzie się różnią.
 > **D237 (14.11.2026):** drzewko nie pauzuje piasku – pigułka górnego paska `m:ss` (bez `TIME PAUSED`), w panelu `SAND LEFT` + timer + `LIFE n` (było `PAUSED · LIFE n`); `sand_changed` `flow` odświeża tylko liczniki, planszę – gdy zmieni się stan węzłów lub dostępność `buy_upgrade`. Przesuwanie planszy kończy się też bez zwolnienia LPM nad polem (ruch myszy bez wciśniętego LPM, `picked` zębatki, ukrycie ekranu).
 Źródło: kamień M10 §2, §5, §8–9; system designu – sekcja **Ekrany · Perki w grze** (render `Machine/machine-hd-screen.png`, `machine-hd-tree.png`, `machine-hd-icons.png`, stub `views/ScreenUpgradeTree.html`), README „Trzy drzewka – trzy materiały”, `SchemNode`, `GearSpin`; `03_ekrany.md` §8; DECYZJE U1, U2, D3, D132, D145; `perki/02_drzewko_maszyny.md`; `mechaniki/API.md` §2.5, §3 (M10), §4.8; KOLEJKA Q-191, Q-194, Q-196, Q-197.
 Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `close_screen` zdejmuje. Piwnica pokazuje scenę po `screen_opened {id: upgrade_tree}` na warstwie `TopLayer` (jak Stół kreślarski), zamyka po `screen_closed`.
@@ -72,7 +74,7 @@ Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `clo
 - ogranicz ruch: zębatki stoją, piasek w rurach stoi, rura od razu pełna, bez błysku.
 
 ## Rozjazdy z makietą (D56 – wygląd wg systemu, mechanika wg DECYZJE)
-- Render v2 pokazuje stare staty (COOLDOWN, QUEUE, STAINS, PICKUP, TO SAND, BLOOD CAP, CISTERN) – w grze tory wg D3 / `perki/02` (HELPER SPEED, RINGS, WAVES, TROPHY %, SURVIVOR %, ALEMBIC TIME, CRUCIBLE) + D145/D150 (`hook_rc_3` RANSOM CAP + KILL CAP w `extra`; `spring_kc_6` → `spring_bc_6` BUILD).
+- Render v2 pokazuje stare staty (COOLDOWN, QUEUE, STAINS, PICKUP, TO SAND, BLOOD CAP, CISTERN) – w grze od D269 (21.11.2026) 4 gałęzie × 3 tory po 5 pierścieni + KEYSTONE (64 węzły; tory `drive_bs/hp/tm`, `hook_dr/sz/wv`, `spring_bl/pr/so`, `floor_ch/hk/sc` – nazwy torów `UI_UT_LANE_<KOD>`, staty wg `perki/02` i propozycji D269 §2). Stare tory D3 / D145 / D150 (`hook_rc_3`, `spring_kc_6`/`spring_bc_6`) usunięte.
 - Bez demona ×3 w górnym pasku i bez plakietki `PENDULUM II` (stara Maszyna serii A; W2 – demon nie stoi na stałe poza Ladą/Zapleczem). Pasek ma pigułkę czasu i licznik zębatek.
 - Prawy panel 492 px (makieta 484) – wspólna szerokość z Drafting/Envelope; panel nie ma `×1.0` (piasek stoi).
 - Nazwa wybranej premii w makiecie jest `alarm` – w grze `bone` (`alarm` tylko zagrożenie, zasada 8).
@@ -80,8 +82,9 @@ Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `clo
 
 ## Brakujące API i grafika
 - API: brak (kontrakt Q-191 kompletny; `extra_totals` – Q-196).
-- `icon_cog_tally` (BUTCHER'S TALLY) – od P-068 A bez węzła (`spring_bc_6` ma `icon_cog_lever`); zostaje w `assets.json` jako zapas (`placeholder`).
-- Grafika DO NARYSOWANIA (docelowo): 7 nowych ikon premii (placeholdery), animacje Animatora: `cog_gear_{normal,notable,keystone}_spin` / `_spin_rev`, `cog_hub_spin`, `cog_install_flash` (wpisy `missing` w `assets.json`) i czas wypełniania rury (`FILL_S`).
+- `icon_cog_tally` (BUTCHER'S TALLY) i `icon_cog_ransom` – od D269 bez węzła; zostają w `assets.json` jako zapas.
+- Ikony torów/KEYSTONE D269 (`icon_cog_bowl`, `bell`, `night_shift`, `jam`, `scrap`, `hand`) – kafle 128×128 w stylu v3 z `art/upgrade_tree/gen_d269_icons.py` (22.11, `placeholder` do akceptacji autora).
+- Grafika DO NARYSOWANIA (docelowo): ikony premii robione skryptem (`aureola`, `aureola_moneta`, `kociol`, `hub`, `tally`, `ransom` + 6 ikon D269) – docelowo ręcznie w stylu paczki v3; animacje Animatora: `cog_gear_{normal,notable,keystone}_spin` / `_spin_rev`, `cog_hub_spin`, `cog_install_flash` (wpisy `missing` w `assets.json`) i czas wypełniania rury (`FILL_S`).
 
 ## Feedback 14.11 – zablokowany węzeł środkowy (D241, Q-292)
 - Węzeł z `requires_all` (środek gałęzi na pierścieniach 2/4/6, NOTABLE środka) w stanie `locked` z niespełnionymi wymaganiami: obok plakietki wartości rząd kwadracików 12 px (×2: 8 px) – `ink`, zamontowany `blood` z blikiem `bone-shade`, brakujący `void-2` z obwódką `flesh-dark` (wzór Drzewa Blizn).
@@ -96,3 +99,25 @@ Piasek: **stoi** – `open_upgrade_tree` → `push_pause(&"upgrade_tree")`, `clo
 - Górny pasek: legenda walut gałęzi – chip na walutę (ramka `blood` = RED = BLOOD, `bone` = WHITE = SOULS), ikona, ilość teraz (odświeżana `currency_changed`), nazwy gałęzi z tej waluty (`DRIVE · FLOOR` / `HOOK · SPRING`, z `currency` węzłów); podpowiedź `UI_UT_LEGEND_TIP_*`.
 - Zrzuty: `~/Downloads/v3-zrzuty/16_waluty/q317_tree_blood.png`, `q317_tree_souls.png`; sonda `tests/scenes/z317_screens_probe.gd`.
 - Otwarte: prawy panel przy 30+ statach – `THIS LIFE · TOTALS` wypycha `BACK TO THE CELLAR` poza 1080 px (było przed Q-317; Esc działa).
+
+## Drzewko w runie v2 – D269 etap 1 (Q-330, 21.11.2026)
+
+Źródło: `docs/perki/propozycja_2026-11-21_drzewko_w_runie.md` §2, §6.2 pkt 1–7; `docs/research/tematy/drzewko-w-runie.md` U3–U8; `API.md` §2.5, §4.8. Kod: `scripts/ui/upgrade_tree_screen.gd`, `gear_node.gd`, `node_card.gd`, `cog_bits.gd`, shader `shaders/cog_plate_mask.gdshader`. Zrzuty: `~/Downloads/v3-zrzuty/drzewko-v2/`, sonda `tests/scenes/m10_screens_probe.gd --state=tab_drive|tab_hook|tab_spring|tab_floor`.
+
+**Układ (px ekranu):** górny pasek 96 (demon, tytuł, piasek, chipy Krwi i Dusz – bez listy gałęzi, waluta jest per węzeł, licznik `n / 64 COGS`); zakładki (28,104) 1372×80 – 4 równe: `DRIVE · MACHINES & HANDS`, `HOOK · THE CHUTE`, `SPRING · THE HARVEST`, `FLOOR · THE BACKROOM` + `n / 16`; wybrana: tło `void-2`, ramka `bone-shade`, pasek `blood` 4 px u góry, tekst `bone`; pozostałe `void` / `panel` / `flesh`. Pole (28,192) 1372×864 (wnętrze 1364×856), **jedna gałąź bez przewijania i bez minimapy**; tło v3 `upgrade_tree_field_bg` + siatka `void-2` co 32 px (czysty token, bez alfy – 22.11).
+
+**Gałąź:** 3 tory = kolumny x 228 / 682 / 1136 (wnętrze pola), etykieta toru (`UI_UT_LANE_<KOD>`, ramka `flesh-dark`) u góry; pierścienie 0–4 od dołu (y 700 / 586 / 472 / 350 / 228), KEYSTONE u góry (y 100), napęd na dole w środku (y 812, ×1). Rury ×2 (rysunek 682×428): wzdłuż toru pionowo, poprzeczne na pierścieniach 0/2/4 (strzałki bok → środek, D241), końce torów → KEYSTONE (zagięcie przy KEYSTONE), napęd → tory boczne szyną pod wierszem nazw pierścienia 0 (y rysunku 386). Piasek w rurach jak dotąd (`flow`, Q-195).
+
+**Płytka (`GearNode`, ×3):** kształt = `style` – koło (`flat`), sześciokąt płaski u góry (`cond`), kwadrat z pęknięciem (zygzak `ink` od prawego górnego rogu; `flaw`); NOTABLE (30 px rysunku) i KEYSTONE (34) – większy kwadrat z bolcami i drugą ramką `bone-shade`. Kolor ramki = `currency`: Krew `blood`, Dusze `bone`. Stany: zamontowany – ramka 2 px; dostępny / za mało – 1 px + szczelina `void`; zablokowany – ramka `scab` / `flesh-dark`, ikona monochrom; **planowany** (`state: planned` albo `planned: true`) – ramka `panel`, ikona monochrom, paski 45° `void` na wnętrzu. Ikona v3 przycięta do kształtu shaderem `cog_plate_mask` (schodki, te same wzory co `GearNode.inside()`). Warunkowy zamontowany: żar 6×6 px rysunku w prawym górnym rogu płytki (`active` – `blood` z iskrą `bone`, nieaktywny – `panel` z `ash-light`); `counter ≥ 0` – liczba przy wartości (`+25% · 4`) i w karcie. Wybór – narożniki `bone` wokół płytki.
+
+**Wiersz pod płytką:** nazwa własna (`NODE_*_NAME`, Silkscreen 16; `bone` – zamontowany/dostępny, `flesh` – zablokowany, `flesh-dark` – planowany) + zamontowany: wartość (plakietka), planowany: `NOT YET FORGED` (`UI_UT_LEG_PLANNED`), reszta: chip ceny w walucie węzła (`CogBits.cost_row`, brak środków – liczba `alarm`), zablokowany środek – kwadraciki wymagań (wymaganie planowane i osiągalne = kwadracik `panel`, spełnione). Wiersz przycięty do pola (długie PL).
+
+**Legenda (dolne rogi pola):** lewy – koło `FLAT`, sześciokąt `CONDITIONAL`, kwadrat z pęknięciem `WITH A FLAW`; prawy – ramka `blood` `BLOOD`, `bone` `SOULS`, `panel` `NOT YET FORGED`.
+
+**Prawy panel 492:** piasek (`SAND LEFT` + `LIFE n` w jednym wierszu, timer 64), `NodeCard` (nagłówek `GAŁĄŹ · RING k` + charakter `FLAT / CONDITIONAL / WITH A FLAW / NOTABLE / KEYSTONE` zamiast rangi; podgląd ×3; stan planowany `NOT YET FORGED` w karcie i na przycisku; warunkowy zamontowany `ACTIVE · BURNING` / `COLD · CONDITION NOT MET` + licznik; wiersz `NEXT · <nazwa następnego pierścienia toru>`; przycisk nieaktywny 64 px; za szeroki napis – bez dopłaty piasku / sam stan), obszary `THIS LIFE · AREAS` (8 wierszy A–H: nazwa `UI_UT_AREA_*`, kwadracik na węzeł – zamontowany `bone`, do kupienia `flesh-dark`, zablokowany `panel`, planowany `void`, `n / m`; podpowiedź wiersza – zamontowane węzły z wartością) + `SPENT` (chipy Krwi i Dusz z `spent_blood` / `spent_souls`), `BACK` 64 px – mieści się w 1080 przy karcie z listą wymagań.
+
+**Sterowanie:** klik – wybór; strzałki – sąsiad po rurach w tej gałęzi; Enter – INSTALL; `TAB` / `Shift+TAB` / `1–4` – gałąź. Przeciąganie, zoom ×2/×3, `C` CENTER i minimapa usunięte.
+
+**Grupowanie A–H:** stała `AREAS` w `upgrade_tree_screen.gd` (id węzłów z propozycji §3; tylko widok). Docelowo pole `area` w `MachineNodeDef` (prośba do Mechanika/Projektanta, gdy tabela w `perki/02` się ustali).
+
+**Otwarte (etap 1 → dalej):** widok całości po `TAB` jako mapa ×1 (dziś `TAB` przełącza gałęzie); żetony stanu w Piwnicy przy Maszynie / Zsypie / Chórze – po N2 (`node_condition_changed`), dziś `active` = zamontowany, `counter` = −1; wartości sum na kafel obszaru (`HELPERS · −25% upkeep`) wymagają krótkich nazw statów – dziś w podpowiedzi lista węzłów; ikony `icon_cog_bowl`, `bell`, `night_shift`, `jam`, `scrap`, `hand` – narysowane 22.11 (`placeholder`, do akceptacji autora). Płytka, karta i ikony nie mają animacji (ruch tylko w rurach i błysku instalacji – oba respektują „Ogranicz ruch”).

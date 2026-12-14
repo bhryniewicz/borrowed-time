@@ -975,6 +975,31 @@
       "owner": "tribute",
       "milestone": "Z-waluty",
       "note": "D256 T4 Godzina na Kredyt / T6 Długa Noc (decyzja autora 15.11.2026 (D255+)) · +value s piasku teraz (Hourglass.add_sand, poza limitem zabójstw) i dług tribute_debt {count, mult}. Lada (credit_hour): why debt_active, gdy dług trwa; no_tribute, gdy Danina wyłączona. Karta: false (fallback_card), gdy Danina wyłączona. Test: tests/unit/test_time_for_currency.gd"
+    },
+    {
+      "id": "cond_stat_mod",
+      "kind": "stat_mod",
+      "params": [
+        "stat",
+        "op",
+        "value",
+        "cond"
+      ],
+      "status": "planned",
+      "owner": "effect",
+      "milestone": "D269 etap 2 (N2)",
+      "note": "D269 N2 (propozycja perki/propozycja_2026-11-21_drzewko_w_runie.md §6.1): mod statu aktywny tylko, gdy warunek cond {kind, min?} jest spełniony – kind ∈ rings_waiting_min, rings_free_min, streak_min, choir_min, choir_not_full, sand_below_s, hooks_occupied_min; warunek liczony na tick, zmiana stanu → node_condition_changed {node, active} i run.upgrades.nodes[].active; sand_below_s nigdy nie dodaje piasku. Do czasu wdrożenia węzły z tym efektem mają MachineNodeDef.planned = true (niekupowalne) · ROBOCZE"
+    },
+    {
+      "id": "alembic_progress_add_s",
+      "kind": "instant",
+      "params": [
+        "value"
+      ],
+      "status": "planned",
+      "owner": "survivor",
+      "milestone": "D269 etap 2 (N10)",
+      "note": "D269 N10: skraca bieżące sączenie Alembiku o value s (np. event_hook choir_joined → CHÓR KARMI KOCIOŁ floor_ch_3). Do wdrożenia węzeł planned · ROBOCZE"
     }
   ]
 }

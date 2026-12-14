@@ -1,0 +1,202 @@
+# Perki przeżycia Projektanta (docs/perki/propozycja_2026-11-20_perki_przezycia.overrides.json) na najlepszym zestawie mechanik P-102 (+ Q-322: Passę zrywa tylko Pokuta).
+nazwa: perki-przezycia
+hipoteza: Nowe perki Projektanta (propozycja 2026-11-20) + najlepszy zestaw mechanik dają krwawemu 30–45, dusznemu 45–60 min i wygraną w ≥ 30% żyć na pełnym drzewie; konto ≤ 8 perków – 0 wygranych
+kryterium: life_length_s, won per konto × styl; perki-0 / perki-cheapest-8 won = 0
+typ: macierz
+warianty:
+- trough.enabled: true
+  survivors.choir_network_pct: 0.3
+  survivors.first_contrite_survives: true
+  victims.marked_spare_sources: &id001
+  - penance
+  - trial
+  victims.marked_spare_requires_no_streak: true
+  streak.break_on_spare: true
+  streak.break_on_spare_sources: &id002
+  - penance
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  trough.levels: &id003
+  - 12
+  - 18
+  - 24
+  - 30
+  trough.time_stop_s: &id004
+  - 30
+  - 45
+  - 60
+  - 75
+  _etykieta: mechaniki
+- trough.enabled: true
+  survivors.choir_network_pct: 0.3
+  survivors.first_contrite_survives: true
+  victims.marked_spare_sources: *id001
+  victims.marked_spare_requires_no_streak: true
+  streak.break_on_spare: true
+  streak.break_on_spare_sources: *id002
+  streak.marked_years_per_level: 0.1
+  years.blood_hour_cooldown_s: 30
+  trough.levels: *id003
+  trough.time_stop_s: *id004
+  perks/borrowed_minute.effects: &id005
+  - type: stat_mod
+    stat: sand_rate_mult
+    op: mult
+    value: 0.95
+  perks/borrowed_minute.base_cost: 20
+  perks/deep_reserve.effects: &id006
+  - type: stat_mod
+    stat: start_sand
+    op: add
+    value: 90
+  - type: stat_mod
+    stat: sand_rate_mult
+    op: mult
+    value: 0.9
+  - type: stat_mod
+    stat: trial_loot_mult
+    op: mult
+    value: 0.85
+  perks/deep_reserve.base_cost: 30
+  perks/ripe_sinners.effects: &id007
+  - type: stat_mod
+    stat: kill_bonus_s
+    op: add
+    value: 1
+  perks/richer_damned.effects: &id008
+  - type: stat_mod
+    stat: blood_to_sand_s
+    op: add
+    value: 3
+  perks/open_door.effects: &id009
+  - type: stat_mod
+    stat: kill_bonus_cap_s_per_min
+    op: add
+    value: 10
+  - type: stat_mod
+    stat: streak_window_s
+    op: add
+    value: 2
+  perks/open_door.base_cost: 30
+  perks/clockwork_heart.effects: &id010
+  - type: stat_mod
+    stat: kill_bonus_s
+    op: add
+    value: 1
+  - type: stat_mod
+    stat: kill_bonus_cap_s_per_min
+    op: add
+    value: 5
+  perks/clockwork_heart.base_cost: 35
+  perks/ash_hourglass.effects: &id011
+  - type: stat_mod
+    stat: trophy_burn_bonus_sand_s
+    op: add
+    value: 15
+  - type: stat_mod
+    stat: trophy_burn_bonus_uses
+    op: add
+    value: 8
+  perks/ash_hourglass.base_cost: 20
+  perks/prayer_bones.effects: &id012
+  - type: stat_mod
+    stat: ransom_cap
+    op: add
+    value: 0.1
+  perks/prayer_bones.base_cost: 35
+  perks/wax_seal.effects: &id013
+  - type: stat_mod
+    stat: ransom_cap
+    op: add
+    value: 0.1
+  - type: stat_mod
+    stat: choir_income_mult
+    op: mult
+    value: 1.15
+  perks/wax_seal.base_cost: 30
+  perks/mercy_ledger.effects: &id014
+  - type: stat_mod
+    stat: survivor_chance_add
+    op: add
+    value: 10
+  - type: stat_mod
+    stat: choir_join_sand_s
+    op: add
+    value: 15
+  - type: stat_mod
+    stat: choir_join_sand_uses
+    op: add
+    value: 10
+  perks/mercy_ledger.base_cost: 35
+  perks/turned_glass.effects: &id015
+  - type: stat_mod
+    stat: choir_join_sand_s
+    op: add
+    value: 20
+  - type: stat_mod
+    stat: choir_join_sand_uses
+    op: add
+    value: 10
+  perks/turned_glass.base_cost: 35
+  _etykieta: mechaniki+perki
+- perks/borrowed_minute.effects: *id005
+  perks/borrowed_minute.base_cost: 20
+  perks/deep_reserve.effects: *id006
+  perks/deep_reserve.base_cost: 30
+  perks/ripe_sinners.effects: *id007
+  perks/richer_damned.effects: *id008
+  perks/open_door.effects: *id009
+  perks/open_door.base_cost: 30
+  perks/clockwork_heart.effects: *id010
+  perks/clockwork_heart.base_cost: 35
+  perks/ash_hourglass.effects: *id011
+  perks/ash_hourglass.base_cost: 20
+  perks/prayer_bones.effects: *id012
+  perks/prayer_bones.base_cost: 35
+  perks/wax_seal.effects: *id013
+  perks/wax_seal.base_cost: 30
+  perks/mercy_ledger.effects: *id014
+  perks/mercy_ledger.base_cost: 35
+  perks/turned_glass.effects: *id015
+  perks/turned_glass.base_cost: 35
+  _etykieta: dzis+perki
+postacie:
+- condemned
+boty:
+- krwawy
+- duszny
+- pol-na-pol
+meta:
+  profil:
+  - perki-0
+  - perki-cheapest-8
+  - perki-cheapest-16
+  - perki-cheapest-24
+  - perki-cheapest-31
+  - konto-pelne
+krag: 0
+tryb: szybki
+seedy:
+- 8000
+- 9000
+- 10000
+- 11000
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki:
+- life_length_s
+- years_gained
+- years_gained_per_min
+- stage_reached
+- scene_reached
+- won
+- win_at_s
+- scars_per_life
+- sand_net_rate_180s_active
+- actions_rejected
+kontrole:
+- nazwa: ODRZUCONE AKCJE BOTA
+  metryka: actions_rejected
+  zakres:
+  - 0
+  - 0

@@ -5,7 +5,7 @@ class_name HelperDef
 extends Resource
 
 const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
-const UPKEEP_CURRENCIES: Array[StringName] = [&"blood", &"sand"]
+const UPKEEP_CURRENCIES: Array[StringName] = [&"blood", &"sand", &"souls"]
 const SIGNS: Array[int] = [-1, 1]
 
 @export var id: StringName = &""
@@ -23,7 +23,8 @@ const SIGNS: Array[int] = [-1, 1]
 @export var loot_mult_blood: String = ""
 ## Punkty szansy Trofeum przy smierci w Probie; "" = brak.
 @export var trophy_pts: String = ""
-## Utrzymanie: waluta (blood – Krew int, sand – sekundy piasku), ilosc i okres (sciezki balance.json).
+## Utrzymanie: waluta (blood – Krew int, sand – sekundy piasku, souls – Dusze int: Q-325), ilosc i okres (sciezki
+## balance.json).
 @export var upkeep_currency: StringName = &"blood"
 @export var upkeep_amount: String = ""
 @export var upkeep_every_s: String = "helpers.upkeep_every_s"

@@ -1,5 +1,8 @@
 # Drzewko Maszyny (M10, U1, U2, D3; perki/02): ulepszenia NA TO ZYCIE, reset po smierci. D255 (decyzja autora
-# 15.11.2026): ceny w walutach – DRIVE + FLOOR Krew, SPRING + HOOK Dusze, piasek tylko doplata NOTABLE/KEYSTONE.
+# 15.11.2026): ceny w walutach, piasek tylko doplata NOTABLE/KEYSTONE. D269 (21.11.2026): 4 galezie × 5 pierscieni ×
+# 3 tory + KEYSTONE = 64, waluta PER WEZEL (MachineNodeDef.currency), wezly planowane (planned: widoczne, niekupowalne
+# – stan i powod planned – i NIE blokuja toru: sasiad/wymaganie planowane liczy sie jak zainstalowane, gdy sam jest
+# osiagalny), nodes[].active / .counter (etap 1: active = zainstalowany, counter -1; warunki – etap 2, N2).
 # Wezly = data/upgrade_nodes/*.tres (MachineNodeDef, generowane tools/data/gen_upgrade_nodes.py – D39). Hub (naped)
 # zawsze zainstalowany. Wezel dostepny, gdy KTORYKOLWIEK sasiad po rurze jest zainstalowany (v2 §3; keystone –
 # upgrade_tree.keystone_requires: any_lane_end | all_lane_ends); Z1 (decyzja autora 14.11.2026 feedback,
@@ -7,9 +10,9 @@
 # jednokierunkowe bok -> srodek, koniec toru -> keystone) i WSZYSTKIE z requires_all musza byc zainstalowane.
 # Z2: przy zakupie oprocz modow (stat/extra) wykonywane sa MachineNodeDef.effects
 # (EffectSystem.apply_effect). Cena = cost(id) {blood, souls, sand_s} wg upgrade_tree.price_mode:
-#   currency (D255) – waluta galezi (currency_by_branch), pierscien k = round(cost_<waluta>_base × cost_growth^k /
-#     cost_round) × cost_round, NOTABLE notable_cost_<waluta> + notable_sand_s, KEYSTONE keystone_cost_<waluta> +
-#     keystone_sand_s; formula – dawna cena w piasku (cost_base, notable_cost, keystone_cost – A/B Analityka);
+#   currency (D269) – waluta wezla (MachineNodeDef.currency), pierscien k = ring_cost_<waluta>[k], NOTABLE
+#     notable_cost_<waluta> + notable_sand_s, KEYSTONE keystone_cost_<waluta> + keystone_sand_s; formula – dawna cena
+#     w piasku (cost_base × cost_growth^k, notable_cost, keystone_cost – A/B Analityka);
 #   node – pola MachineNodeDef (cost_blood, cost_souls, cost_sand_s). Ceny nie drozeja z zakupem.
 # Zakup: waluta >= cena (need_blood / need_souls), piasek musi ZOSTAC (sand > doplata – zakup nie zabija; need_sand),
 # Run.spend(waluta, &"upgrade") + Hourglass.remove_sand(doplata, &"upgrade"), efekty wezla przez EffectSystem
@@ -30,9 +33,14 @@ const STATE_INSTALLED: StringName = &"installed"
 const STATE_AVAILABLE: StringName = &"available"
 const STATE_POOR: StringName = &"poor"
 const STATE_LOCKED: StringName = &"locked"
+## D269: wezel [N] osiagalny, ale efekt jeszcze nie istnieje – widoczny, niekupowalny (why planned).
+const STATE_PLANNED: StringName = &"planned"
 const WHY_UNKNOWN: StringName = &"unknown"
 const WHY_INSTALLED: StringName = &"installed"
 const WHY_LOCKED: StringName = &"locked"
+const WHY_PLANNED: StringName = &"planned"
+## nodes[].counter, gdy wezel nie ma licznika (etap 1 – wszystkie).
+const NO_COUNTER := -1
 ## D255: powody braku waluty (kolejnosc sprawdzania: Krew, Dusze, piasek). WHY_NO_SAND – alias dawnej nazwy.
 const WHY_NEED_BLOOD: StringName = &"need_blood"
 const WHY_NEED_SOULS: StringName = &"need_souls"
@@ -107,13 +115,13 @@ static func all_defs() -> Array[MachineNodeDef]:
 	return out
 
 
-## Liczba wezli bez huba (70 w MVP).
+## Liczba wezli bez huba (64 – D269).
 static func node_count() -> int:
 	return all_defs().filter(func(d: MachineNodeDef) -> bool: return not d.is_hub()).size()
 
 
-## Cena pierscienia k ze wzoru D3: round(base × cost_growth^k / cost_round) × cost_round; base = upgrade_tree.cost_base
-## (piasek, tryb formula) albo cost_blood_base / cost_souls_base (D255, tryb currency).
+## Cena pierscienia k ze wzoru D3 (tryb formula – piasek): round(base × cost_growth^k / cost_round) × cost_round;
+## base = upgrade_tree.<base_key> (cost_base).
 static func ring_price(k: int, base_key: String = "cost_base") -> int:
 	var b := DB.balance
 	var g := float(b.get_value("upgrade_tree.cost_growth", 1.0))
@@ -129,13 +137,20 @@ static func price_mode() -> String:
 	return str(DB.balance.get_value("upgrade_tree.price_mode", MODE_FORMULA))
 
 
-## D255: waluta galezi wezla (upgrade_tree.currency_by_branch) – blood | souls; hub/nieznany – &"".
-static func branch_currency(id: StringName) -> StringName:
+## D269: cena pierscienia k w walucie (tryb currency) – upgrade_tree.ring_cost_<waluta>[k] (k ponad liste – ostatnia).
+static func ring_cost(k: int, cur: String) -> int:
+	var lst: Variant = DB.balance.get_value("upgrade_tree.ring_cost_%s" % cur, [])
+	if not lst is Array or (lst as Array).is_empty():
+		return 0
+	return int((lst as Array)[clampi(k, 0, (lst as Array).size() - 1)])
+
+
+## D269: waluta wezla (MachineNodeDef.currency) – blood | souls; hub/nieznany – &"".
+static func node_currency(id: StringName) -> StringName:
 	var d := def_of(id)
 	if d == null or d.is_hub():
 		return &""
-	var by: Variant = DB.balance.get_value("upgrade_tree.currency_by_branch", {})
-	return StringName(str((by as Dictionary).get(String(d.branch), ""))) if by is Dictionary else &""
+	return d.currency
 
 
 ## Pelna cena wezla {blood, souls, sand_s} (int; hub/nieznany – zera). Perki, karty i Kajdany jej nie zmieniaja (MVP).
@@ -156,9 +171,9 @@ static func cost_in_mode(id: StringName, mode: String) -> Dictionary:
 			out["souls"] = d.cost_souls
 			out["sand_s"] = d.cost_sand_s
 		MODE_CURRENCY:
-			var cur := String(branch_currency(id))
+			var cur := String(d.currency)
 			if cur != String(CUR_BLOOD) and cur != String(CUR_SOULS):
-				push_error("UpgradeTreeSystem: galaz '%s' bez waluty w upgrade_tree.currency_by_branch" % d.branch)
+				push_error("UpgradeTreeSystem: wezel '%s' bez waluty (MachineNodeDef.currency)" % id)
 				return out
 			match d.kind:
 				KIND_NOTABLE:
@@ -168,7 +183,7 @@ static func cost_in_mode(id: StringName, mode: String) -> Dictionary:
 					out[cur] = int(b.get_value("upgrade_tree.keystone_cost_%s" % cur, 0))
 					out["sand_s"] = int(b.get_value("upgrade_tree.keystone_sand_s", 0))
 				_:
-					out[cur] = ring_price(d.ring, "cost_%s_base" % cur)
+					out[cur] = ring_cost(d.ring, cur)
 		_:
 			match d.kind:
 				KIND_NOTABLE:
@@ -224,30 +239,62 @@ static func pipe_enters(d: MachineNodeDef, n: StringName) -> bool:
 
 
 ## Rury: wezel podlaczony do zainstalowanego sasiada (keystone przy all_lane_ends – wszystkie konce torow);
-## Z1: rura musi wchodzic do wezla (one_way_to) i wszystkie requires_all zainstalowane.
+## Z1: rura musi wchodzic do wezla (one_way_to) i wszystkie requires_all zainstalowane. D269: sasiad / wymaganie
+## planowane (planned) liczy sie jak zainstalowane, gdy samo jest osiagalne (nie blokuje toru).
 func reachable(d: MachineNodeDef) -> bool:
-	if join_rule_on() and not d.requires_all.all(func(n: StringName) -> bool: return installed.has(n)):
+	return _reachable(d, {d.id: true})
+
+
+func _reachable(d: MachineNodeDef, seen: Dictionary) -> bool:
+	if join_rule_on() and not d.requires_all.all(func(n: StringName) -> bool: return _satisfied(n, seen)):
 		return false
 	if d.kind == KIND_KEYSTONE and str(DB.balance.get_value("upgrade_tree.keystone_requires", "")) == REQ_ALL:
-		return d.neighbors.all(func(n: StringName) -> bool: return installed.has(n))
-	return d.neighbors.any(func(n: StringName) -> bool: return installed.has(n) and pipe_enters(d, n))
+		return d.neighbors.all(func(n: StringName) -> bool: return _satisfied(n, seen))
+	return d.neighbors.any(func(n: StringName) -> bool: return pipe_enters(d, n) and _satisfied(n, seen))
 
 
-## Z1: brakujace wymagania wezla (tooltip – kwadraciki jak w Drzewie Blizn): [{id, installed}].
+## Zainstalowany albo (D269) planowany i sam osiagalny – seen chroni przed petla miedzy sasiednimi planowanymi.
+func _satisfied(n: StringName, seen: Dictionary) -> bool:
+	if installed.has(n):
+		return true
+	if seen.has(n):
+		return false
+	var nd := def_of(n)
+	if nd == null or not nd.planned:
+		return false
+	var next := seen.duplicate()
+	next[n] = true
+	return _reachable(nd, next)
+
+
+## D269: wezel planowany i osiagalny – przepuszcza piasek w rurach (flow, path_from_hub) jak zainstalowany.
+func _passes(n: StringName) -> bool:
+	if installed.has(n):
+		return true
+	var nd := def_of(n)
+	return nd != null and nd.planned and reachable(nd)
+
+
+## Z1: brakujace wymagania wezla (tooltip – kwadraciki jak w Drzewie Blizn): [{id, installed, planned}]; D269:
+## planned = wymaganie planowane (spelnione, gdy osiagalne – UI moze je pokazac inaczej).
 func requirements(d: MachineNodeDef) -> Array:
 	var out: Array = []
 	for n in d.requires_all:
-		out.append({"id": String(n), "installed": installed.has(n)})
+		var nd := def_of(n)
+		out.append({"id": String(n), "installed": installed.has(n), "planned": nd != null and nd.planned})
 	return out
 
 
-## installed | available (rura + stac: waluty >= cena, piasek > doplata) | poor (rura, brak waluty) | locked.
+## installed | available (rura + stac: waluty >= cena, piasek > doplata) | poor (rura, brak waluty) | locked |
+## planned (D269: rura jest, efekt zamowiony – niekupowalny).
 func state(id: StringName) -> StringName:
 	if installed.has(id):
 		return STATE_INSTALLED
 	var d := def_of(id)
 	if d == null or not reachable(d):
 		return STATE_LOCKED
+	if d.planned:
+		return STATE_PLANNED
 	return STATE_AVAILABLE if _poor_why(cost(id)) == &"" else STATE_POOR
 
 
@@ -262,7 +309,7 @@ static func _poor_why(c: Dictionary) -> StringName:
 	return &""
 
 
-## {ok, why}: unknown, installed, locked, need_blood, need_souls, need_sand.
+## {ok, why}: unknown, installed, locked, planned (D269), need_blood, need_souls, need_sand.
 func can_buy(id: StringName) -> Dictionary:
 	var d := def_of(id)
 	if d == null or d.is_hub():
@@ -272,6 +319,8 @@ func can_buy(id: StringName) -> Dictionary:
 			return {"ok": false, "why": WHY_INSTALLED}
 		STATE_LOCKED:
 			return {"ok": false, "why": WHY_LOCKED}
+		STATE_PLANNED:
+			return {"ok": false, "why": WHY_PLANNED}
 		STATE_POOR:
 			return {"ok": false, "why": _poor_why(cost(id))}
 	return {"ok": true, "why": &""}
@@ -366,7 +415,7 @@ func _mod_preview(m: Dictionary) -> Dictionary:
 	var value := float(m["value"])
 	var shown := float(m["shown"])
 	var from := effects.source_total(SOURCE_PREFIX, st)
-	var delta := value - 1.0 if op == &"mult" else value
+	var delta := value - 1.0 if op == &"mult" or op == &"layer" else value
 	var to := delta if op == &"set" else from + delta
 	var scale := shown / delta if not is_zero_approx(delta) else 1.0
 	return {"stat": String(st), "unit": str(m["unit"]), "from": from, "to": to,
@@ -382,7 +431,8 @@ func path_from_hub(id: StringName) -> Array[StringName]:
 	return p if not p.is_empty() else _bfs(id, false)
 
 
-## Rodzic kazdego zainstalowanego wezla w drzewie BFS od napedu: {id: rodzic} (rury z piaskiem – UI).
+## Rodzic kazdego zainstalowanego wezla w drzewie BFS od napedu: {id: rodzic} (rury z piaskiem – UI). D269: wezly
+## planowane osiagalne sa przelotowe (tez w mapie – inaczej wezel za nimi nie mialby rodzica).
 func flow_json() -> Dictionary:
 	var parent := {String(HUB): ""}
 	var queue: Array[StringName] = [HUB]
@@ -392,7 +442,7 @@ func flow_json() -> Dictionary:
 		if d == null:
 			continue
 		for n in d.neighbors:
-			if installed.has(n) and not parent.has(String(n)) and _flows(cur, n):
+			if not parent.has(String(n)) and _flows(cur, n) and _passes(n):
 				parent[String(n)] = String(cur)
 				queue.append(n)
 	return parent
@@ -417,7 +467,7 @@ func _bfs(target: StringName, through_installed: bool) -> Array[StringName]:
 		for n in d.neighbors:
 			if parent.has(n) or not _flows(cur, n):
 				continue
-			if through_installed and n != target and not installed.has(n):
+			if through_installed and n != target and not _passes(n):
 				continue
 			parent[n] = cur
 			queue.append(n)
@@ -441,7 +491,20 @@ func node_json(d: MachineNodeDef) -> Dictionary:
 	j["why"] = String(can_buy(d.id)["why"]) if not d.is_hub() else ""
 	j["total"] = total_preview(d.id)
 	j["requirements"] = requirements(d)
+	j["active"] = active(d)
+	j["counter"] = counter(d)
 	return j
+
+
+## D269 (N12): czy efekt wezla dziala teraz (zeton stanu w drzewku i w Piwnicy). Etap 1: true = zainstalowany
+## (warunki cond_stat_mod nie sa jeszcze liczone – etap 2, N2 – wezly cond z istniejacymi statami dzialaja zawsze).
+func active(d: MachineNodeDef) -> bool:
+	return not d.is_hub() and installed.has(d.id)
+
+
+## D269 (N12): licznik warunku (np. 4 z 5 zabojstw RYTMU KATA); -1 = wezel bez licznika (etap 1 – wszystkie).
+func counter(_d: MachineNodeDef) -> int:
+	return NO_COUNTER
 
 
 func keystones() -> int:
@@ -450,12 +513,14 @@ func keystones() -> int:
 		return d != null and d.kind == KIND_KEYSTONE).size()
 
 
-## Snapshot (API.md §4.8): installed, totals, stany wezlow (+ cena cost {blood, souls, sand_s}, currency), rury.
+## Snapshot (API.md §4.8): installed, totals, stany wezlow (+ cena cost {blood, souls, sand_s}, currency; D269 style,
+## planned, active, counter), rury.
 func to_json() -> Dictionary:
 	var nodes: Array = []
 	for d in all_defs():
 		nodes.append({"id": String(d.id), "state": String(state(d.id)), "price": price(d.id), "cost": cost(d.id),
-			"currency": String(price_currency(d.id))})
+			"currency": String(price_currency(d.id)), "style": String(d.style), "planned": d.planned,
+			"active": active(d), "counter": counter(d)})
 	return {
 		"installed": installed.map(func(n: StringName) -> String: return String(n)),
 		"count": installed.size() - 1, "total": node_count(), "totals": totals(), "keystones": keystones(),

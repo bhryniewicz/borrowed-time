@@ -1,0 +1,44 @@
+# Autor 22.11.2026 (regrywalność) + P-109 R2 Badacza („Klauzule” = Kajdany podpisane przed życiem z premią).
+# Koszt każdej z 12 zwykłych Kajdan założonej OD PIERWSZEJ SEKUNDY – emulacja: efekty Kajdan (te same pola, te same wartości
+# z balance.json) wpisane w boon Skazańca w pamięci. Wynik = cena Klauzuli w życiu/Latach/Bliznach → ile premii, żeby nie była obowiązkowa ani martwa.
+nazwa: regrywalnosc-klauzule
+hipoteza: "Kajdany od startu mają różny koszt (0–30% Blizn) – da się z nich zrobić drabinę Niepokoju 1–3"
+kryterium: "rozrzut kosztu między Klauzulami ≥ 15 pp; żadna Klauzula z kosztem ≈ 0 (martwa)"
+typ: ab
+warianty:
+  - {_etykieta: baza}
+  - _etykieta: heavy_sand
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": "shackles.heavy_sand.value"}]
+  - _etykieta: short_fuse
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "alarm_threshold_s", "op": "add", "value": "shackles.short_fuse.alarm_add_s"}, {"type": "stat_mod", "stat": "last_chance_sand_s", "op": "add", "value": "shackles.short_fuse.last_chance_add_s"}]
+  - _etykieta: usury
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "price_mult_all", "op": "mult", "value": "shackles.usury.value"}]
+  - _etykieta: year_thief
+    characters/condemned.boon: [{"type": "periodic", "every_s": "shackles.year_thief.every_s", "effect": {"type": "add_years", "value": "shackles.year_thief.years"}}]
+  - _etykieta: dry_veins
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "kill_bonus_cap_s_per_min", "op": "mult", "value": "shackles.dry_veins.kill_cap_mult"}]
+  - _etykieta: dull_blades
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "machine_cycle_mult_verdict", "op": "mult", "value": "shackles.dull_blades.value"}]
+  - _etykieta: cold_choir
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "ransom_cap", "op": "mult", "value": "shackles.cold_choir.ransom_cap_mult"}]
+  - _etykieta: crooked_die
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "trial_loot_mult", "op": "mult", "value": "shackles.crooked_die.value"}]
+  - _etykieta: forged_envelopes
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "extra_bad_per_envelope", "op": "add", "value": "shackles.forged_envelopes.value"}]
+  - _etykieta: deaf_executioner
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "helper_upkeep_mult_executioner", "op": "mult", "value": "shackles.deaf_executioner.upkeep_mult"}]
+  - _etykieta: blind_confessor
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "helper_upkeep_mult_confessor", "op": "mult", "value": "shackles.blind_confessor.upkeep_mult"}]
+  - _etykieta: rusted_gears
+    characters/condemned.boon: [{"type": "stat_mod", "stat": "years_time_mult", "op": "mult", "value": "shackles.rusted_gears.years_time_mult"}]
+postacie: [condemned]
+boty: [krwawy, duszny, pol-na-pol]
+meta: { profil: konto-pelne }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000, 11000]
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki: [life_length_s, years_peak, won, scars_per_life]
+wiersze: [life_length_s, years_peak, won, scars_per_life]
+cele: [life_length_s]

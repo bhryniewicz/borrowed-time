@@ -1,0 +1,86 @@
+{
+ "hourglass": [
+  124,
+  42,
+  188,
+  201
+ ],
+ "timer": [
+  109,
+  253,
+  221,
+  74
+ ],
+ "cur_blood": [
+  75,
+  356,
+  93,
+  127
+ ],
+ "cur_souls": [
+  169,
+  356,
+  101,
+  127
+ ],
+ "cur_slots": [
+  271,
+  356,
+  99,
+  127
+ ],
+ "years_strip": [
+  89,
+  489,
+  261,
+  15
+ ],
+ "envelopes": [
+  87,
+  500,
+  130,
+  113
+ ],
+ "helpers": [
+  222,
+  500,
+  134,
+  113
+ ],
+ "build": [
+  87,
+  616,
+  130,
+  108
+ ],
+ "schematics": [
+  222,
+  616,
+  134,
+  108
+ ],
+ "perk_tree": [
+  87,
+  726,
+  130,
+  112
+ ],
+ "demon": [
+  222,
+  726,
+  134,
+  112
+ ],
+ "backroom": [
+  156,
+  843,
+  132,
+  109
+ ],
+ "_note": "wygenerowane przez art/v3/gen_side_panel_v5.py – [x, y, w, h] względem lewego górnego rogu panelu",
+ "_pieces": {
+  "top_h": 956,
+  "fill_h": 24,
+  "bottom_h": 124
+ }
+}

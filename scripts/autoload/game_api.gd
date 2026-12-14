@@ -290,6 +290,7 @@ func available_actions() -> Array[Dictionary]:
 		_m8_actions(out)
 		_m9_actions(out)
 		_upgrade_actions(out)
+		out.append_array(Run.trough.actions())  # P-100 A Koryto (API.md §2.8)
 	if not alive:
 		_between_actions(out)
 		GameMenu.common_actions(out, true)
@@ -895,6 +896,8 @@ func decide(action: Dictionary) -> Dictionary:
 			result = _open_screen(SCREEN_UPGRADE_TREE, str(params.get("machine", "")))
 		&"buy_upgrade":
 			result = Run.upgrades.buy(StringName(str(listed["params"]["node"])))
+		&"trough_pick", &"trough_deepen":
+			result = Run.trough.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"select_circle", &"skip_tutorial", \
 				&"reset_tutorial":
 			var m := GameMenu.decide(id, listed)
@@ -1085,9 +1088,8 @@ func _m8_actions(out: Array[Dictionary]) -> void:
 		"ACTION_CLOSE_HAND"))
 
 
-## M8: stol Koperty – tear_envelope (stan closed, v3), reveal_card per zakryta karta, reveal_all,
-## pick_card (Popielata), reroll_envelope (perk),
-## take_envelope, discard_for_hand per karta rzedu (pelna Reka), sign/refuse (Drobny Druk).
+## M8: stol Koperty – tear_envelope (stan closed, v3), reveal_card per zakryta karta, reveal_all, pick_card
+## (Popielata), reroll_envelope (perk), take_envelope, discard_for_hand per karta rzedu (pelna Reka), sign/refuse.
 func _session_actions(out: Array[Dictionary]) -> void:
 	var env := Run.envelopes
 	var st: StringName = env.session.get("state", &"")
@@ -1194,8 +1196,8 @@ func _m9_actions(out: Array[Dictionary]) -> void:
 
 
 ## M10: drzewko Maszyny – open_upgrade_tree (ekran bez pauzy – D237; close_screen wspolne) i buy_upgrade per
-## wezel w stanie available (enabled) albo poor (why need_blood | need_souls | need_sand – D255); cost = niezerowe
-## skladniki ceny {blood, souls, sand_s}; zainstalowane i zablokowane nie sa na liscie.
+## wezel available (enabled), poor (why need_blood | need_souls | need_sand – D255) albo planned (D269: why planned);
+## cost = niezerowe skladniki ceny {blood, souls, sand_s}; zainstalowane i zablokowane nie sa na liscie.
 ## Zakup nie wymaga otwartego ekranu (boty kupuja bez ekranu – kamien §7 p. 6).
 func _upgrade_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
@@ -1208,7 +1210,7 @@ func _upgrade_actions(out: Array[Dictionary]) -> void:
 		if d.is_hub():
 			continue
 		var st := up.state(d.id)
-		if st != UpgradeTreeSystem.STATE_AVAILABLE and st != UpgradeTreeSystem.STATE_POOR:
+		if st == UpgradeTreeSystem.STATE_INSTALLED or st == UpgradeTreeSystem.STATE_LOCKED:
 			continue
 		var can := up.can_buy(d.id)
 		var a := _action(&"buy_upgrade", KIND_UPGRADE, {"node": String(d.id)}, UpgradeTreeSystem.action_cost(d.id),
@@ -1275,8 +1277,7 @@ func _pact_choose(pact: StringName) -> Dictionary:
 	return res
 
 
-## M11: zamyka biezaca plansze odblokowania (screen_closed); nastepna w kolejce -> screen_opened, inaczej
-## podsumowanie zycia.
+## M11: zamyka biezaca plansze odblokowania (screen_closed); nastepna -> screen_opened, inaczej podsumowanie.
 func _pop_unlock() -> Dictionary:
 	var cur: StringName = pending_unlocks.pop_front()
 	EventBus.emit(&"screen_closed", {"id": String(SCREEN_CHARACTER_UNLOCK), "character": String(cur)})
@@ -1414,6 +1415,7 @@ func _settle_m7(summary: Dictionary) -> void:
 		summary["victims_rolled"] = Run.victims.rolled_total
 		summary["rare_victims"] = Run.victims.rare_total.duplicate()
 		summary["marked_total"] = Run.victims.marked_total
+	summary.merge({"trough": Run.trough.summary()} if Run.trough != null and TroughSystem.enabled() else {})  # P-100 A
 
 
 ## M4: pola podsumowania dla Analityka (Lada, Zaplecze, krysztaly) – API.md §4.5.
@@ -1464,9 +1466,8 @@ func _action(
 	}
 
 
-## Akcja z listy o tym id, ktorej kazdy klucz params zgadza sie z podanymi.
-## Pierwsza akcja z listy, ktorej params sa podzbiorem podanych; D256: najpierw dokladne dopasowanie kluczy
-## (pay_tribute {currency} vs {currency, overpay: true}).
+## Pierwsza akcja z listy o tym id, ktorej params sa podzbiorem podanych; D256: najpierw dokladne dopasowanie
+## kluczy (pay_tribute {currency} vs {currency, overpay: true}).
 func _find_listed(id: StringName, params: Dictionary) -> Dictionary:
 	var first := {}
 	for a in available_actions():

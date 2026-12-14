@@ -87,12 +87,14 @@ func test_series_work_time_max_mult() -> void:
 
 
 func test_series_slots_2_adjacent() -> void:
+	DB.balance.override("floor.one_cell_per_machine", false)  # D265: układ wielopolowy (flaga wyłączona)
 	var m := Run.machines.build(&"acid_vat", true)
 	assert_eq(m.cells, [1, 2] as Array[int], "dwa sasiednie w rzedzie (start na 0)")
 	assert_eq(Run.slots_used, 3)
 
 
 func test_series_4_square() -> void:
+	DB.balance.override("floor.one_cell_per_machine", false)  # D265: układ wielopolowy (flaga wyłączona)
 	var m := Run.machines.build(&"great_wheel", true)
 	assert_eq(m.cells, [1, 2, 6, 7] as Array[int], "2×2")
 	assert_eq(Run.slots_used, 5)

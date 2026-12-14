@@ -2,14 +2,14 @@
 # awatar 84×84 (miniatura Zawoalowanego wg fazy – D183) w ramce `ink` 3 + `scab` 4 stoi na pasku zawsze – klik w
 # demona = Lada (`open_counter`). Dymek `bone` (obrys `ink` 4, cień 6, ogon w lewo) tylko przy kwestii (W2):
 # `THE DEMON` + `CLICK HIM · COUNTER`, tekst Pixelify 22 literka po literce (30 ms); klik w dymek – najpierw dopisuje
-# tekst, potem `dismiss_speech`. Mówienie: taśma Animatora `demon_avatar_talk` (animacja `talk` / `talk_p2` / `talk_p3`
-# wg fazy), gdy jest; inaczej podmiana miniatur neutral/speaking co 0,25 s (ruch tylko klatkami). `reduce_motion`:
-# pełny tekst, bez podmiany i wsuwania. SPEECH_STAYS (wzorzec J4 – autor jeszcze potwierdza): po końcu kwestii dymek
+# tekst, potem `dismiss_speech`. Mówienie (nowy styl 22.11, INSTRUKCJA §9): statyczny portret fazy
+# + `DemonMotion` talk (puls skali co `ui.demon_talk_s`) w czasie pisania – bez taśm. `reduce_motion`:
+# pełny tekst, bez pulsu i wsuwania. SPEECH_STAYS (wzorzec J4 – autor jeszcze potwierdza): po końcu kwestii dymek
 # zostaje z ostatnią kwestią, przygaszony (`bone-shade`, tekst `flesh-dark`); false = dymek znika jak w W2.
 # Na ekranie: awatar (418, 976), dymek od x 545, dół 1066. Zdarzenia `demon_speech` / `demon_speech_ended`
 # (API.md §3), faza ze snapshotu (J4Bits.demon_phase). Nic nie liczy.
 # Piwnica v4 (`v4 = true`, Z05/Z11 – makieta ScreenCellar-v4 `.dgrp`, D222): bez popiersia na stałe – mała ikona
-# 56×56 (ramka `ink` 3 + `scab` 2, cień 3; taśma `demon_avatar_talk`) i dymek 620 px na środku dołu (grupa wyśrodkowana
+# 56×56 (ramka `ink` 3 + `scab` 2, cień 3; ruch `DemonMotion`) i dymek 620 px na środku dołu (grupa wyśrodkowana
 # na x 766, dół 22 px nad krawędzią ekranu), tylko gdy demon mówi; po `demon_speech_ended` znikają oba; bez
 # `CLICK HIM · COUNTER` i bez kliku w demona (Lada – karta DEMON w panelu). Logika czasu kwestii (4 s, odstępy) –
 # Z11 po stronie DemonSystem. Rama Zaplecza i pomieszczeń (RoomFrameV3) też w trybie v4 (D212, recenzja 13.11).
@@ -40,10 +40,8 @@ const BUBBLE_MAX_W := 680.0  # od x 1240 stoją przyciski ofert (FINE PRINT / SC
 const SPEECH_STAYS := true
 const BUBBLE_PAD := Vector4(16, 10, 18, 12)
 const CHAR_S := 0.03  # zapas, gdy brak `ui.demon_type_cps`
-const TALK_S := 0.25
 const SLIDE_STEPS: Array[int] = [56, 28, 0]
 const SLIDE_S := 0.05
-const TALK_TAPE := &"demon_avatar_talk"
 ## v4: grupa ikona + dymek
 const V4_CENTER_X := 766.0
 const V4_BOTTOM := 1058.0
@@ -64,17 +62,14 @@ var _bubble: J4Box
 var _who: Label
 var _hint: Label
 var _line: Label
-var _talk := UiAnim.new()
+var _talk := DemonMotion.new(null, Vector2(0.5, 0.5), false)
 var _phase := 1
 var _chars_t := 0.0
-var _talk_t := 0.0
-var _talk_frame := 0
 var _slide_i := -1
 var _slide_t := 0.0
 var _dim := false
 ## Wyciszony pasek (Piwnica pod ramą Zaplecza – RoomFrameV3 ma własny J4DemonBar): bez blipów liter.
 var muted := false
-var _talk_anim: StringName = &""
 var _tribute: VBoxContainer  # Z24: PAY · n ×2 + pasek odliczania
 var _pay: Dictionary = {}  # waluta → Button
 var _over: Dictionary = {}  # D256: waluta → Button PAY ×2 (Nadpłata)
@@ -99,7 +94,6 @@ func _ready() -> void:
 	add_child(_avatar)
 	TutorialHint.tag(_avatar, "demon_bar")  # samouczek modalny (D250)
 	_talk.target = _portrait
-	_talk.paused = true
 	add_child(_talk)
 	_bubble = J4Box.make([[Pal.INK, 4]], Pal.BONE, 6, BUBBLE_PAD)
 	var col := UiBits.vbox(4)
@@ -307,7 +301,7 @@ func _process(delta: float) -> void:
 			_place_bubble()
 	var typing := _bubble.visible and _line.visible_characters >= 0 \
 		and _line.visible_characters < _line.get_total_character_count()
-	_animate_talk(typing, delta)
+	_talk.talk(typing)
 	if typing:
 		_chars_t += delta
 		var step := _char_s()
@@ -362,7 +356,7 @@ func _set_shown(on: bool) -> void:
 	if v4:
 		_avatar.visible = on
 	if not on:
-		_talk_frame = 0
+		_talk.talk(false)
 		_show_portrait()
 
 
@@ -435,36 +429,8 @@ func _draw_tail() -> void:
 			_tail.draw_rect(Rect2(Vector2(i * 4.0, 12.0 - h2 * 0.5), Vector2(8 if i == 5 else 4, h2)), _bubble.fill)
 
 
-func _animate_talk(typing: bool, delta: float) -> void:
-	var anim := &"talk" if _phase <= 1 else StringName("talk_p%d" % _phase)
-	var sf := UiAssets.sprite_frames(TALK_TAPE)
-	if sf != null and sf.has_animation(anim) and not Settings.reduce_motion:  # taśma Animatora – tylko przy pisaniu
-		if typing:
-			if _talk.paused or _talk_anim != anim:
-				_talk_anim = anim
-				_talk.paused = false
-				_talk.play(TALK_TAPE, anim)
-				UiAssets.apply_filter(_portrait, TALK_TAPE)
-		elif not _talk.paused:
-			_talk.paused = true
-			_talk.stop()
-			_talk_anim = &""
-			_show_portrait()
-		return
-	if not typing or Settings.reduce_motion:
-		if _talk_frame != 0:
-			_talk_frame = 0
-			_show_portrait()
-		return
-	_talk_t += delta
-	if _talk_t >= TALK_S:
-		_talk_t = 0.0
-		_talk_frame = 1 - _talk_frame
-		_show_portrait()
-
-
 func _show_portrait() -> void:
 	if _portrait == null:
 		return
-	var id := J4Bits.demon_mini(_phase, _talk_frame == 1)
+	var id := J4Bits.demon_mini(_phase)
 	UiAssets.fit(_portrait, id, Vector2(_portrait_px(), _portrait_px()))

@@ -1,0 +1,109 @@
+{
+  "_howto": "Propozycja 21.11.2026 (duszny skalujący). NAKŁADANA NA overrides z 2026-11-20 (perki przeżycia) – te klucze zmieniają tylko perki Chóru/Okupu i ścieżki balance.json. Każdy wariant zawiera pełne tablice effects (nadpisują całe pole). Wszystkie liczby ROBOCZE. Klucze z '_' = komentarz.",
+
+  "slaby": {
+    "survivors.choir_network_pct": 0.05,
+    "survivors.alembic_souls_mult": 4,
+    "survivors.alembic_time_s": 150,
+    "tribute.souls_ratio": 0.5,
+    "perks/mercy_ledger.effects": [
+      {"type": "stat_mod", "stat": "survivor_chance_add", "op": "add", "value": 10},
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 20},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ],
+    "perks/turned_glass.effects": [
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 20},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ]
+  },
+
+  "sredni": {
+    "survivors.choir_network_pct": 0.08,
+    "survivors.alembic_souls_mult": 5,
+    "survivors.alembic_time_s": 120,
+    "survivors.choir_slots_max": 8,
+    "survivors.choir_seat_costs": [50, 100, 150, 200, 300],
+    "tribute.souls_ratio": 0.45,
+    "perks/mercy_ledger.effects": [
+      {"type": "stat_mod", "stat": "survivor_chance_add", "op": "add", "value": 10},
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 20},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ],
+    "perks/turned_glass.effects": [
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 25},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ],
+    "perks/wax_seal.effects": [
+      {"type": "stat_mod", "stat": "ransom_cap", "op": "add", "value": 0.10},
+      {"type": "stat_mod", "stat": "choir_income_mult", "op": "mult", "value": 1.25}
+    ]
+  },
+
+  "mocny": {
+    "survivors.choir_network_pct": 0.12,
+    "survivors.alembic_souls_mult": 6,
+    "survivors.alembic_time_s": 90,
+    "survivors.choir_slots_max": 9,
+    "survivors.choir_seat_costs": [50, 100, 150, 200, 300, 400],
+    "tribute.souls_ratio": 0.4,
+    "perks/mercy_ledger.effects": [
+      {"type": "stat_mod", "stat": "survivor_chance_add", "op": "add", "value": 10},
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 25},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ],
+    "perks/turned_glass.effects": [
+      {"type": "stat_mod", "stat": "choir_join_sand_s", "op": "add", "value": 30},
+      {"type": "stat_mod", "stat": "choir_join_sand_uses", "op": "add", "value": 10}
+    ],
+    "perks/wax_seal.effects": [
+      {"type": "stat_mod", "stat": "ransom_cap", "op": "add", "value": 0.10},
+      {"type": "stat_mod", "stat": "choir_income_mult", "op": "mult", "value": 1.35}
+    ]
+  },
+
+  "hamulec_5050_opcjonalny": {
+    "_note": "Dokładać do dowolnego wariantu TYLKO jeśli 50/50 po pakiecie nadal wygrywa >50% żyć. Autor: 50/50 ma być trudniejszy.",
+    "resolve.trial_mult": 1.10
+  },
+
+  "alembik_tabela_po_wdrozeniu_B": {
+    "_note": "NIE do --override – wymaga nowych typów wyniku (sekcja 'Potrzebne od Mechanika' w .md). Podgląd docelowego data/alembic_table.json.",
+    "tables_by_origin": {
+      "penance": {
+        "common":   {"souls_x3": 35, "sand": 35, "years": 25, "scar": 5},
+        "special":  {"sand": 30, "years_big": 50, "scar": 20},
+        "innocent": {"years_big": 50, "scar": 50}
+      },
+      "trial": {
+        "common":   {"souls_x3": 95, "scar": 5},
+        "special":  {"souls_x3": 90, "scar": 10},
+        "innocent": {"souls_x3": 70, "scar": 30}
+      }
+    },
+    "survivors.alembic_sand_per_soul": 2,
+    "survivors.alembic_sand_min_s": 15,
+    "survivors.alembic_sand_max_s": 120,
+    "survivors.alembic_years": 3,
+    "survivors.alembic_years_big": 6,
+    "survivors.alembic_scar": 1
+  },
+
+  "jubiler_B_C_po_wdrozeniu": {
+    "_note": "Podgląd danych Jubilera (VictimDef jeweler + klucze balance). Nie do --override przed wdrożeniem Mechanika.",
+    "victims/jeweler.weight_share": 0.02,
+    "victims/jeweler.blood": 45,
+    "victims/jeweler.souls": 10,
+    "victims/jeweler.work_time_mult": 1.5,
+    "victims/jeweler.trial_points_add": -10,
+    "victims.jeweler_drop_weights": {"quartz": 50, "garnet": 30, "onyx": 15, "opal": 5},
+    "victims.jeweler_drop_count": 1,
+    "victims.jeweler_extra_pct": 10,
+    "victims.jeweler_drop_on": "verdict_kill",
+    "tribute.paid_years_souls": 3,
+    "counter.indulgence_pct": 0.2,
+    "counter.indulgence_min": 150,
+    "counter.indulgence_step_pp": 0.1,
+    "counter.indulgence_sand_s": 30,
+    "counter.indulgence_uses": 8
+  }
+}

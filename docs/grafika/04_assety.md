@@ -215,6 +215,7 @@ To rendery referencyjne. Treść węzłów zatwierdzona (D3) – rendery pokazuj
 | --- | --- | --- | --- |
 | `icon_cog_<slug>` ×14 (bellows, oilcan, crank, flywheel, iron_heart, lever, keenedge, weight, coil, iron_jaws, chain, meathook, lurelamp, dragnet) | 16×16 ×3 (drzewko), ×4 karta, ×1 sumy | ikony premii wycięte 1:1 z `machine-hd-icons.png` (komórka 6×6 → 1 px, najbliższy token) | `art/upgrade_tree/extract_icons.py` → `art/src/` |
 | `icon_cog_aureola`, `_aureola_moneta`, `_kociol`, `_crucible`, `_hub`, `_tally`, `_ransom` | 16×16 ×3 | nowe ikony (SURVIVOR %, SOULS, ALEMBIC TIME, CRUCIBLE, napęd, KILL CAP, RANSOM CAP) – **DO NARYSOWANIA docelowo** | `art/upgrade_tree/gen_m10.py` |
+| `icon_cog_bowl`, `_bell`, `_night_shift`, `_jam`, `_scrap`, `_hand` | 128×128 v3 (`display_scale` 0.375, linear) | ikony torów/KEYSTONE D269 (pomocnicy, fale, ZMIANA NOCNA, ZATOR, Złom, Ciężka/Lekka Ręka) – kafel v3 rysowany skryptem, `placeholder` do akceptacji; docelowo ręcznie w stylu paczki | `art/upgrade_tree/gen_d269_icons.py` |
 | `cog_gear_{normal,notable,keystone}_{installed,available,locked}` | 32 / 40 / 48 ×3 | zębatka za płytką węzła (klatka statyczna) | `gen_m10.py` |
 | `cog_plate_{normal,notable,keystone}[_locked]` | 24 / 30 / 34 ×3 | nitowana płytka z okienkiem 16×16; pas ramki rangi przezroczysty (kolor maluje `GearNode`), zablokowana w paski 45° | `gen_m10.py` |
 | `cog_hub` | 60×60 ×3 | napęd – zębatka `flesh` ze szprychami i klepsydrą | `gen_m10.py` |
@@ -370,7 +371,9 @@ Paczka `~/Downloads/borrowed-time-pulapki-i-tla 3/pulapki` (zastępuje paczki 1 
 - **Narzędzie:** `python3 tools/art/machines_v6.py build|apply|revert|status` (`revert` → v3 z `art/v5_machines/manifest_v3_backup.json`, 51 wpisów; pliki v3 i taśmy v3 zostają w repo właśnie dla `revert`).
 - **DO NARYSOWANIA:** prawdziwe `_reduced` taśm i idle (dziś placeholder: piksele krwi → neutralne tokeny, status `placeholder`; paczka nie ma wersji bez krwi) – szczególnie `blood_jar`, `iron_maiden`, `needle_chair`, `rack`, `glass_path`, `breath_chamber`, `gibbet`; taśma odbicia Słoja Krwi; Q-323.
 
+## W grze – Tła postaci v6 (D267, 19.11.2026)
 
+`bg_char_condemned`, `bg_char_butcher`: 1920×1080, Linear; źródło `art/v6_charbg/src`, generator `art/v6_charbg/gen_charbg.py`; `_reduced` = placeholder (deblood G8 luma, Q-326). Ekran wyboru/odblokowania: postać w polu 418×654 na (416,276), stopy y≈922, cień-elipsa 310×26 na y=912, miniatury od y=940, chevrony y=500–612, przenikanie teł 0,2 s. Prawa część teł pod panelem – znany kompromis.
 
 ## W grze – 12 Maszyn, Stół kreślarski, Q-093 (M5 faza A, 03.11.2026, status `placeholder`)
 

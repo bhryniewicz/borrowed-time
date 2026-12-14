@@ -34,6 +34,8 @@ const SOURCE_CHOIR: StringName = &"choir"
 const SOURCE_ALEMBIC: StringName = &"alembic"
 ## D256 T5: zrodlo piasku Hymnu Choru (sand_added.source).
 const SOURCE_HYMN: StringName = &"choir_hymn"
+## Q-325 (P-103, P-099 D2): zrodlo Lat Naznaczonego w Chorze (years_changed.source).
+const SOURCE_MARKED_CHOIR: StringName = &"marked_choir"
 const REASON_RARE: StringName = &"rare_timeout"
 const REASON_FULL: StringName = &"full"
 const REASON_MACHINE_GONE: StringName = &"machine_gone"
@@ -74,6 +76,9 @@ class SurvivorInst:
 	var appeared_tick: int = 0
 	## Czas zycia wejscia w biezacy stan (Prog – threshold_wait_s).
 	var since_tick: int = 0
+	## Q-325 (P-103, P-099 D2): Ocalony z Naznaczonego – w Chorze daje Lata co victims.marked_choir_years_every_s.
+	var marked: bool = false
+	var marked_left_ticks: int = 0
 
 	func rare() -> bool:
 		return kind != &"common"
@@ -88,7 +93,7 @@ class SurvivorInst:
 			"machine": machine, "def": String(def_id), "state": String(state),
 			"left_s": DB.balance.ticks_to_s(maxi(0, decide_left_ticks)) if state == &"card" else 0.0,
 			"total_s": DB.balance.ticks_to_s(decide_total_ticks), "can_recruit": can_recruit(),
-			"appeared_s": DB.balance.ticks_to_s(appeared_tick),
+			"appeared_s": DB.balance.ticks_to_s(appeared_tick), "marked": marked,
 		}
 
 
@@ -127,6 +132,8 @@ var alembic_results: Dictionary = {}
 ## D256 T5 Hymn Choru: wlewy piasku za wejscia do Choru w zyciu (limit stat choir_join_sand_uses) i suma (ticki).
 var hymn_uses: int = 0
 var hymn_sand_ticks: int = 0
+## Q-325: Lata z Naznaczonych w Chorze (suma w zyciu).
+var marked_choir_years: float = 0.0
 ## Efekty okresowe Szczegolnego: [{effect, every_ticks, left_ticks, source}].
 var _special_timers: Array[Dictionary] = []
 var _connections: Array[Dictionary] = []
@@ -163,6 +170,7 @@ func tick(_ticks: int = 1) -> void:
 		if s.decide_left_ticks <= 0:
 			_timeout(s)
 	_choir_tick()
+	_marked_choir_tick()
 	_special_tick()
 	for i in cauldrons.size():
 		var c := cauldrons[i]
@@ -187,6 +195,7 @@ func on_survivor(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -> Su
 	s.special = v.special_id
 	s.kind = KIND_SPECIAL if v.special_id != &"" else (KIND_INNOCENT if v.is_rare else KIND_COMMON)
 	s.souls_value = v.souls
+	s.marked = v.marked
 	s.machine = m.id if m != null else -1
 	s.def_id = m.def_id if m != null else &""
 	s.state = AT_CARD
@@ -397,6 +406,7 @@ func _join_choir(s: SurvivorInst) -> void:
 	s.state = AT_CHOIR
 	s.machine = -1
 	s.since_tick = Run.life_time_ticks
+	s.marked_left_ticks = marked_choir_every_ticks()
 	var seat := SEAT_NORMAL
 	if s.kind == KIND_SPECIAL:
 		seat = SEAT_SPECIAL
@@ -434,11 +444,18 @@ func income() -> int:
 		raw += float(DB.balance.get_value(key, 0))
 	if raw <= 0.0:
 		return 0
+	raw *= network_mult()
 	raw *= effects.stat(&"choir_income_mult") if effects != null else 1.0
 	var step := float(DB.balance.get_value("resolve.round_to", 1))
 	if step <= 0.0:
 		return floori(raw + ResolveSystem.EPS)
 	return int(floorf(raw / step + ResolveSystem.EPS) * step)
+
+
+## P-099 pkt 3 / P-101 A (D1 b, przelacznik do pomiaru Analityka, ROBOCZE): 1 + choir_network_pct × liczba glow
+## w Chorze (zwykli + niewinni, bez Szczegolnego). Przy 0 (domyslnie, kanon K2) = 1.0 – bez zmian.
+func network_mult() -> float:
+	return 1.0 + float(DB.balance.get_value("survivors.choir_network_pct", 0.0)) * choir.size()
 
 
 func _every_ticks() -> int:
@@ -461,8 +478,51 @@ func _choir_tick() -> void:
 	EventBus.emit(&"choir_income", {
 		"souls": n, "members": choir.size(), "innocents": choir.filter(func(s: SurvivorInst) -> bool:
 			return s.kind == KIND_INNOCENT).size(),
-		"mult": effects.stat(&"choir_income_mult") if effects != null else 1.0,
+		"mult": effects.stat(&"choir_income_mult") if effects != null else 1.0, "network_mult": network_mult(),
 	})
+
+
+## Q-325 (P-103, P-099 D2 – przelacznik Analityka, ROBOCZE): okres Lat Naznaczonego w Chorze w tickach;
+## 0 = wylaczone (victims.marked_choir_years_every_s 0 – kanon: raty przy ocaleniu).
+static func marked_choir_every_ticks() -> int:
+	var every_s := float(DB.balance.get_value("victims.marked_choir_years_every_s", 0.0))
+	return DB.balance.s_to_ticks(every_s) if every_s > 0.0 else 0
+
+
+static func marked_choir_on() -> bool:
+	return marked_choir_every_ticks() > 0
+
+
+## Kazdy Ocalony Naznaczony na miejscu Choru (zwyklym albo Szczegolnego) co every_s czasu zycia od wejscia:
+## +victims.marked_choir_years Lat (zrodlo marked_choir), przyciete do years.source_cap_pct × Prog (L2). Wyjscie
+## z Choru (rekrutacja, Zgaszona Swieca) konczy wyplaty.
+func _marked_choir_tick() -> void:
+	var every := marked_choir_every_ticks()
+	if every <= 0 or Run.years_sys == null:
+		return
+	var members: Array[SurvivorInst] = choir.duplicate()
+	if special_member != null:
+		members.append(special_member)
+	for s in members:
+		if not s.marked:
+			continue
+		s.marked_left_ticks -= 1
+		if s.marked_left_ticks > 0:
+			continue
+		s.marked_left_ticks = every
+		var n := marked_choir_amount()
+		if n <= 0.0 or not Run.is_alive:
+			continue
+		marked_choir_years += n
+		Run.years_sys.add_years(n, SOURCE_MARKED_CHOIR)
+
+
+## Lata jednej wyplaty: victims.marked_choir_years, max years.source_cap_pct × Prog (L2 – zadne zrodlo > 10% naraz).
+static func marked_choir_amount() -> float:
+	var n := float(DB.balance.get_value("victims.marked_choir_years", 0.0))
+	var thr := Run.years_sys.threshold if Run.years_sys != null else 0.0
+	var cap := float(DB.balance.get_value("years.source_cap_pct", 0.0)) * thr
+	return minf(n, cap) if cap > 0.0 else n
 
 
 func next_payment_s() -> float:
@@ -639,6 +699,8 @@ func settle(summary: Dictionary) -> void:
 	summary["alembic_results"] = alembic_results.duplicate()
 	summary["choir_hymn_uses"] = hymn_uses
 	summary["choir_hymn_sand_s"] = DB.balance.ticks_to_s(hymn_sand_ticks)
+	if marked_choir_on():
+		summary["marked_choir_years"] = marked_choir_years
 
 
 ## Dokad trafi Ocalony po uplywie czasu karty (Q-128) – ta sama regula co _timeout(): rzadki → Prog,
@@ -664,7 +726,7 @@ func _pending_json(s: SurvivorInst) -> Dictionary:
 func member_income(kind: StringName) -> float:
 	var key := "survivors.choir_income_innocent" if kind == KIND_INNOCENT else "survivors.choir_income"
 	var mult := effects.stat(&"choir_income_mult") if effects != null else 1.0
-	return float(DB.balance.get_value(key, 0)) * mult
+	return float(DB.balance.get_value(key, 0)) * mult * network_mult()
 
 
 func _member_json(s: SurvivorInst) -> Dictionary:
@@ -696,6 +758,7 @@ func to_json() -> Dictionary:
 		"hymn_uses_max": roundi(effects.stat(&"choir_join_sand_uses")),
 		"income_per_innocent": member_income(KIND_INNOCENT),
 		"income_mult": effects.stat(&"choir_income_mult") if effects != null else 1.0,
+		"network_mult": network_mult(),
 		"every_s": float(DB.balance.get_value("survivors.choir_every_s", 0.0)), "next_payment_s": next_payment_s(),
 		"next_seat_cost": next_seat_cost(), "choir_count": choir.size(), "choir_slots": seats(),
 		"survivors_total": survivors_total,

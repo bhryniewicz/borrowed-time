@@ -27,7 +27,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar6-bg-master.png")  # 22.11: loch z łukami, paleta + dithering (autor, paczka tlo-piwnicy-v5; 1548×1080 – skala 1)
+SRC_MASTER = os.path.join(ROOT, "art/v3/src/cellar12-bg-master.png")  # 22.11: Misty Gothic Dungeon Hall od autora (cover)
 SRC_BG = os.path.join(ROOT, "art/v3/src/cellar4-bg.png")
 BG_SIZE = (1548, 1080)
 SRC_DOOR = os.path.join(ROOT, "assets/sprites/v3/backroom/door.png")

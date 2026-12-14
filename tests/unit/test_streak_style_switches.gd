@@ -100,6 +100,63 @@ func test_trial_spare_resets_when_on() -> void:
 	assert_eq(rec.call(&"of", "streak_changed").back()["reason"], "spare")
 
 
+func _spare_trial() -> Dictionary:
+	var o := {}
+	for i in 20:
+		_build_streak(LEVEL)
+		o = _resolve(&"key_chest", Run.victims.make_victim(&"medium", &"plain"))
+		if o["outcome"] == "spared":
+			break
+		Run.streak.reset()
+		Run.streak.last_kill_tick = -1
+	return o
+
+
+# Q-322 (P-102): rozdzial zrodel.
+func test_break_on_spare_sources_default_both() -> void:
+	assert_eq(DB.balance.get_value("streak.break_on_spare_sources", null), ["penance", "trial"],
+		"domyslnie oba = zachowanie Q-308")
+
+
+func test_break_on_spare_sources_penance_only_trial_keeps_streak() -> void:
+	DB.balance.override("streak.break_on_spare", true)
+	DB.balance.override("streak.break_on_spare_sources", ["penance"])
+	DB.override_def("machines/key_chest", "trial_base_survive", 100)
+	_start()
+	var o := _spare_trial()
+	assert_eq(o["outcome"], "spared", "cap – do skutku")
+	assert_eq(Run.streak.level, LEVEL, "przezyta Proba nie rusza Passy")
+	for e: Dictionary in rec.call(&"of", "streak_changed"):
+		assert_ne(e["reason"], "spare")
+
+
+func test_break_on_spare_sources_penance_only_penance_resets() -> void:
+	DB.balance.override("streak.break_on_spare", true)
+	DB.balance.override("streak.break_on_spare_sources", ["penance"])
+	_start()
+	_build_streak(LEVEL)
+	rec.call(&"clear")
+	var o := _resolve(PENANCE, Run.victims.make_victim(&"medium", &"plain"))
+	assert_eq(o["outcome"], "spared")
+	assert_eq(Run.streak.level, 0, "Pokuta nadal zeruje Passe")
+	assert_eq(rec.call(&"of", "streak_changed").back()["reason"], "spare")
+
+
+func test_break_on_spare_sources_trial_only_penance_keeps_streak() -> void:
+	DB.balance.override("streak.break_on_spare", true)
+	DB.balance.override("streak.break_on_spare_sources", ["trial"])
+	_start()
+	_build_streak(LEVEL)
+	rec.call(&"clear")
+	_resolve(PENANCE, Run.victims.make_victim(&"medium", &"plain"))
+	assert_eq(Run.streak.level, LEVEL, "Pokuta poza lista -> Passa zostaje")
+	assert_eq(rec.call(&"count", "streak_changed"), 0)
+
+
+func test_break_on_spare_sources_cli_value_parses_array() -> void:
+	assert_eq(Balance.parse_cli_value("[\"penance\"]"), ["penance"], "--override=...=[\"penance\"] -> Array")
+
+
 func test_marked_years_per_level_off() -> void:
 	_start()
 	_build_streak(LEVEL)

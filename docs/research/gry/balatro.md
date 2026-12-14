@@ -41,4 +41,15 @@ Czy ekran sklepu pokazuje cokolwiek poza typem i rozmiarem paczki (autor: zrzut 
 ## Źródła
 [Booster Packs](https://balatrowiki.org/w/Booster_Packs) · [Shop](https://balatrowiki.org/w/Shop) · [Jokers](https://balatrowiki.org/w/Jokers) · [Consumables](https://balatrowiki.org/w/Consumables) · [Vouchers](https://balatrowiki.org/w/Vouchers) · [Money](https://balatrowiki.org/w/Money) · [Rogueliker – wywiad](https://rogueliker.com/balatro-interview/)
 
-_Historia: 2026-11-04 – karta założona przy raporcie o Kopertach (M8)._
+## Uzupełnienie 2026-11-23 – Jokery jako wzór karty perku (raport `../tematy/2026-11-23_perki_sloty_wyglad_pojawianie.md`)
+
+- **Rzadkość:** Common 61 / Uncommon 64 / Rare 20 / Legendary 5; etykieta pod nazwą niebieska / zielona / czerwona / fioletowa (wnioskowane ze znaczników wiki – zrzut do potwierdzenia); sklep 70 / 25 / 5 %; średnia cena $6,14; Legendary tylko z The Soul (0,3 % w Spectral/Arcana).
+- **Licznik na karcie:** Jokery skalujące pokazują stan na żywo – Ride the Bus „(Currently +0 Mult)”, Obelisk „(Currently X1 Mult)”, Loyalty Card „(5 remaining)”, Invisible Joker „(0/2)”, Cloud 9 „(Currently $4)”.
+- **Rodziny efektów (przykłady z tekstem):** licznik rosnący (Green Joker +1 Mult/hand −1/discard; Hologram +X0,25 za kartę dodaną do talii; Flash Card +2 Mult za reroll; Campfire +X0,25 za sprzedaną kartę, reset po bossie), licznik zerowany (Ride the Bus, Obelisk), rozpad (Ice Cream +100 Chips −5/hand; Popcorn +20 Mult −4/rundę; Turtle Bean +5 ręki −1/rundę; Seltzer 10 rąk; Ramen X2 −0,01/discard), ryzyko jawne (Gros Michel +15 Mult, 1 na 6 zniszczenia; Cavendish X3, 1 na 1000), pozycja (Blueprint „kopiuje Jokera po prawej”, Brainstorm „skrajnie lewego”, Ceremonial Dagger „niszczy Jokera po prawej, +2× jego wartość”), zmiana zasady (Four Fingers, Pareidolia, Splash, Smeared Joker, Shortcut, Oops! All 6s „podwaja wszystkie wypisane prawdopodobieństwa”), ekonomia (Egg +$3 wartości co rundę, Rocket, Bull +2 Chips za $1, Credit Card dług do −$20), meta (Showman, Astronomer, Chaos the Clown 1 darmowy reroll), ratunek (Mr. Bones – zapobiega śmierci przy ≥ 25 % wymaganych chipów, niszczy się).
+- **Kolejność:** Jokery odpalają od lewej; +4 Mult na lewo od X2 (Ramen) daje 640, na prawo 480 – przestawianie Jokerów to decyzja.
+- **Edycje** (losowe, dopłata): Foil +50 Chips (2 %, +$2), Holographic +10 Mult (1,4 %, +$3), Polychrome X1,5 (0,3 %, +$5), Negative +1 slot (0,3 %, +$5); vouchery Hone / Glow Up podnoszą szanse.
+- **Naklejki** (wyższe stawki, ~30 % każda): Eternal „nie można sprzedać ani zniszczyć”, Perishable „osłabiony po 5 rundach” (licznik na naklejce), Rental „cena $1, −$3 co rundę”; Eternal i Perishable nigdy razem.
+- **LocalThunk (Rogueliker):** Jokery dodane, bo gra „bez nich była płaska”; „prawie wszystkie zmiany balansu to zmiana jednej liczby (koszt, rzadkość, chips, mult)”; przyznaje „dużo losowości, może za dużo”.
+- **Dla nas:** W1 (licznik „teraz”), W2 (kolor rzadkości), W3 (archetypy T1–T7), **W5 – naklejki jako treść Kajdan** (demon kładzie KŁÓDKĘ / RDZĘ / CZYNSZ na perku gracza); nie bierzemy losowych edycji/naklejek w sklepie ani kolejności na pasie jako systemu.
+
+_Historia: 2026-11-04 – karta założona przy raporcie o Kopertach (M8). 2026-11-23 – uzupełnienie o Jokery jako wzór karty perku (rzadkości, liczniki, rodziny efektów, kolejność, edycje, naklejki, wywiad)._

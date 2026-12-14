@@ -64,43 +64,44 @@ func _state(node: String) -> StringName:
 
 func test_middle_ring2_requires_both_sides_and_predecessor() -> void:
 	_rich()
-	for n: String in ["drive_sp_0", "drive_sp_1"]:
+	# D269: tor srodkowy FLOOR (hk); bok sc ma planowane sc_0 i sc_2 – planowany osiagalny bok liczy sie jak spelniony.
+	for n: String in ["floor_hk_0", "floor_hk_1"]:
 		assert_true(bool(_buy_node(n)["ok"]), n)
-	assert_eq(_state("drive_sp_2"), UpgradeTreeSystem.STATE_LOCKED, "bez obu torow bocznych")
-	for n2: String in ["drive_dc_0", "drive_dc_1", "drive_dc_2"]:
+	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "bez obu torow bocznych")
+	for n2: String in ["floor_ch_0", "floor_ch_1", "floor_ch_2"]:
 		assert_true(bool(_buy_node(n2)["ok"]), n2)
-	assert_eq(_state("drive_sp_2"), UpgradeTreeSystem.STATE_LOCKED, "jeden bok to za malo")
-	for n3: String in ["drive_hs_0", "drive_hs_1", "drive_hs_2"]:
-		assert_true(bool(_buy_node(n3)["ok"]), n3)
-	assert_eq(_state("drive_sp_2"), UpgradeTreeSystem.STATE_AVAILABLE, "poprzednik + oba boki")
-	var req: Array = Run.upgrades.node_json(UpgradeTreeSystem.def_of(&"drive_sp_2"))["requirements"]
+	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_LOCKED, "jeden bok to za malo")
+	assert_true(bool(_buy_node("floor_sc_1")["ok"]), "floor_sc_1 przez planowany sc_0")
+	assert_eq(_state("floor_sc_2"), UpgradeTreeSystem.STATE_PLANNED)
+	assert_eq(_state("floor_hk_2"), UpgradeTreeSystem.STATE_AVAILABLE, "poprzednik + oba boki (sc_2 planowany)")
+	var req: Array = Run.upgrades.node_json(UpgradeTreeSystem.def_of(&"floor_hk_2"))["requirements"]
 	assert_eq(req.size(), 3)
-	assert_true(req.all(func(r: Dictionary) -> bool: return bool(r["installed"])))
+	assert_true(req.all(func(r: Dictionary) -> bool: return bool(r["installed"]) or bool(r["planned"])))
 
 
 func test_no_jump_from_middle_into_side_lane() -> void:
 	_rich()
 	# Legacy: srodek ring 2 tylko z poprzednikiem, potem skok w CRANK od pierscienia 2.
 	DB.balance.override("upgrade_tree.join_rule", "any_neighbor")
-	for n: String in ["drive_sp_0", "drive_sp_1", "drive_sp_2"]:
+	for n: String in ["floor_hk_0", "floor_hk_1", "floor_hk_2"]:
 		assert_true(bool(_buy_node(n)["ok"]), "legacy " + n)
-	assert_eq(_state("drive_dc_2"), UpgradeTreeSystem.STATE_AVAILABLE, "dawna regula: skok ze srodka")
+	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_AVAILABLE, "dawna regula: skok ze srodka")
 	DB.balance.override("upgrade_tree.join_rule", "requires_all")
-	assert_eq(_state("drive_dc_2"), UpgradeTreeSystem.STATE_LOCKED, "rura bok -> srodek jednokierunkowa")
+	assert_eq(_state("floor_ch_2"), UpgradeTreeSystem.STATE_LOCKED, "rura bok -> srodek jednokierunkowa")
 
 
 func test_ring0_and_1_middle_unchanged() -> void:
 	_rich()
-	assert_eq(_state("drive_sp_0"), UpgradeTreeSystem.STATE_AVAILABLE)
-	assert_true(bool(_buy_node("drive_sp_0")["ok"]))
-	assert_eq(_state("drive_sp_1"), UpgradeTreeSystem.STATE_AVAILABLE)
+	assert_eq(_state("floor_hk_0"), UpgradeTreeSystem.STATE_AVAILABLE)
+	assert_true(bool(_buy_node("floor_hk_0")["ok"]))
+	assert_eq(_state("floor_hk_1"), UpgradeTreeSystem.STATE_AVAILABLE)
 
 
 func test_keystone_pipe_one_way() -> void:
-	var d := UpgradeTreeSystem.def_of(&"drive_dc_6")
+	var d := UpgradeTreeSystem.def_of(&"drive_bs_4")
 	assert_true(d.one_way_to.has(&"drive_keystone"), "koniec toru -> keystone")
 	Run.upgrades.installed.append(&"drive_keystone")
-	assert_eq(_state("drive_hs_6"), UpgradeTreeSystem.STATE_LOCKED, "z keystone nie wraca sie w tor")
+	assert_eq(_state("drive_bs_4"), UpgradeTreeSystem.STATE_LOCKED, "z keystone nie wraca sie w tor")
 
 
 func test_generated_structure() -> void:
@@ -114,14 +115,14 @@ func test_generated_structure() -> void:
 
 func test_node_effects_applied_on_buy() -> void:
 	_rich()
-	var d := UpgradeTreeSystem.def_of(&"drive_sp_0")
+	var d := UpgradeTreeSystem.def_of(&"drive_tm_0")
 	var old := d.effects.duplicate(true)
 	d.effects = [{"type": "counter_item_unlock", "item": "press"}] as Array[Dictionary]
-	var r := _buy_node("drive_sp_0")
+	var r := _buy_node("drive_tm_0")
 	d.effects = old
 	assert_true(bool(r["ok"]))
 	assert_true(Run.effects.unlocked_items.has(&"press"))
-	assert_eq(Run.effects.unlocked_items[&"press"], &"node:drive_sp_0")
+	assert_eq(Run.effects.unlocked_items[&"press"], &"node:drive_tm_0")
 
 
 # --- B: pomocnicy bez limitu ----------------------------------------------------------------------------------
@@ -346,7 +347,7 @@ func test_choir_slots_add_max_3() -> void:
 func test_press_locked_until_unlock() -> void:
 	Run.blood = 1000
 	assert_eq(_counter_action("press")["why_disabled"], CounterSystem.WHY_LOCKED)
-	Run.effects.apply_effect({"type": "counter_item_unlock", "item": "press"}, &"node:spring_notable")
+	Run.effects.apply_effect({"type": "counter_item_unlock", "item": "press"}, &"node:spring_so_3")
 	var souls := Run.souls
 	assert_true(bool(_buy("press")["ok"]))
 	assert_eq(Run.souls - souls, int(_b("counter.press_souls")))

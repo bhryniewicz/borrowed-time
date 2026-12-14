@@ -701,3 +701,19 @@ Rodzaj `parts` na karcie = `SCRAP` / `ZŁOM`. Żeton Laku: `chip_wax`.
 | Klepsydra z Popiołu (T7) | ASH HOURGLASS | perk Drzewa Blizn (gałąź `victims`); zdarzenie `trophy_burned` | +0:10 za spalone Trofeum, 5×; 35. perk Blizn |
 | Dług Daniny | – | pasek w HUD (Kredyt, Długa Noc) | „następne 2 Daniny +50%” |
 | Teksty cen drzewka | – | `UPG_PRICE_BLOOD`, `UPG_PRICE_SOULS`, `UPG_PRICE_SAND` | Projektant |
+
+## 28. Pojęcia z drzewka w runie v2 (D269; id w kodzie ROBOCZE do potwierdzenia przez Mechanika, Q-329)
+
+| PL | EN | W kodzie | Uwagi |
+| --- | --- | --- | --- |
+| Węzeł płaski / warunkowy / z wadą | FLAT / CONDITIONAL / FLAWED NODE | pole `style` = `flat` / `cond` / `flaw` | koło / sześciokąt / kwadrat z pęknięciem; NOTABLE i KEYSTONE osobno |
+| Węzeł warunkowy | CONDITIONAL NODE | efekt `cond_stat_mod` `{stat, op, value, cond}`; zdarzenie `node_condition_changed {node, active}`; `run.upgrades.nodes[].active`/`.counter` | warunki: `rings_waiting_min`, `rings_free_min`, `streak_min`, `choir_min`, `choir_not_full`, `sand_below_s`, `hooks_occupied_min`; żeton stanu w Piwnicy |
+| Tor drzewka | LANE | id `<gałąź>_<kod toru>_<k>`; kody `bs` `tm` `hp` `wv` `sz` `dr` `bl` `so` `pr` `ch` `hk` `sc` | BUDOWA I GNIAZDA, TEMPO, POMOCNICY, FALE, LICZBA OFIAR, LOSOWANIE, KREW, DUSZE I OCALENIE, PRÓBA, ALEMBIK I CHÓR, HAKI I PIEC, ZŁOMOWISKO I WARSZTAT |
+| Waluta węzła | NODE CURRENCY | kolumna `cur` (zastępuje `upgrade_tree.currency_by_branch`) | kolor ramki płytki = waluta |
+| Zator | THE JAM | `hook_keystone` | KEYSTONE HOOK; fale 50% rzadziej, +1 Potępionego; zastępuje Niewód |
+| Zmiana Nocna | NIGHT SHIFT | `drive_keystone` | KEYSTONE DRIVE; poniżej 1:00 pomocnicy ×1,5, Maszyny −10% cyklu, utrzymanie ×1,25; zastępuje Żelazne Serce |
+| Prasa Krwi (węzeł) | BLOOD PRESS | `spring_so_3` (NOTABLE) | odblokowuje Prasę w Ladzie (Krew → Dusze) +5% Dusz; jedyny NOTABLE (600 Krwi + 0:15) |
+| Ciężka / Lekka Ręka | HEAVY / LIGHT HAND | `hook_dr_1`, `hook_dr_4`; staty `victim_weight_mult_<id>` | lustrzane węzły z wadą (miks ofiar) |
+| Rytm Kata | EXECUTIONER'S RHYTHM | `drive_tm_2`; `helper_streak_speed_mult`, `helper_streak_n` | licznik zabójstw bez Ocalenia na Maszynie z Katem |
+
+Nowe nazwy zakazane (SLOWNIK §11) bez zmian; numerowane węzły „X I–VI” (OLIWIARKA I–VI itd.) i Niewód / Żelazne Serce (jako KEYSTONE) nie obowiązują od D269.

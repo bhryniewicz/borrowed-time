@@ -24,7 +24,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	custom_minimum_size = Vector2(0, 76)
-	var r := UiBits.hbox(14)
+	var r := UiBits.hbox(10)  # rama panelu 19.11.2026: lista ENVELOPES 320 px
 	r.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_icon = CardBits.sprite(&"env_grey_small", CardBits.ENV_SMALL)
 	_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -72,7 +72,7 @@ func _apply() -> void:
 	var bg := Pal.VOID_2 if enabled or poor else Pal.VOID
 	# krawędź 3 `ink` + wewnętrzna ramka 3 `panel` (bieżąca: `alarm`) – makieta .bt-envrow
 	add_theme_stylebox_override(&"panel", SchemBits.flat(bg, 3, Vector4.ZERO, Pal.INK))
-	_inner.add_theme_stylebox_override(&"panel", SchemBits.flat(bg, 3, Vector4(12, 8, 8, 8), border))
+	_inner.add_theme_stylebox_override(&"panel", SchemBits.flat(bg, 3, Vector4(8, 8, 8, 8), border))
 	UiBits.clear(_price_holder)
 	_price_holder.add_child(CardBits.price_box(row.get("price", {}), int(row.get("bought", 0)),
 		int(row.get("free", 0)), poor))

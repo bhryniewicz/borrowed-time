@@ -8,7 +8,7 @@ extends Control
 
 signal back_pressed
 
-const W := 324
+const W := 300  # domyślna szerokość; w panelu = obszar slotów kart ramy (rama 19.11.2026), rozmiar ustawia rodzic
 const HEAD_H := 70
 
 var _back: PlaqueButton
@@ -57,7 +57,9 @@ func _notification(what: int) -> void:
 
 
 func _fit() -> void:
-	_scroll.size = Vector2(W, maxf(0.0, size.y - _scroll.position.y))
+	var w := size.x if size.x > 0.0 else float(W)
+	_title.size = Vector2(w, HEAD_H - PlaqueButton.SHADOW)
+	_scroll.size = Vector2(w, maxf(0.0, size.y - _scroll.position.y))
 
 
 ## Pokazuje listę: tytuł (klucz) i węzły zawartości (dzieci przenoszone do listy; poprzednie wracają do `keep`).

@@ -57,11 +57,14 @@ func test_pick_upgrade_policy() -> void:
 	for a in GameAPI.available_actions():
 		if a["id"] == &"buy_upgrade":
 			buys.append(a)
-	assert_eq(buys.size(), 12, "12 torow k=0 przy starcie")
+	assert_eq(buys.filter(func(x: Dictionary) -> bool: return int(x["preview"]["ring"]) == 0).size(), 12,
+		"12 torow k=0 przy starcie")
+	assert_true(buys.any(func(x: Dictionary) -> bool: return x["why_disabled"] == UpgradeTreeSystem.WHY_PLANNED),
+		"D269: planowany k=0 (floor_sc_0) widoczny jako niekupowalny")
 	var a := BotBase.pick_upgrade(buys, {"branches": ["floor"]}, 100.0)
-	assert_eq(String(a["params"]["node"]), "floor_at_0", "najtanszy w galezi, remis – mniejsze id")
-	a = BotBase.pick_upgrade(buys, {"nodes": ["hook_so_0"], "branches": ["floor"]}, 100.0)
-	assert_eq(String(a["params"]["node"]), "hook_so_0", "lista nodes przed galeziami")
+	assert_eq(String(a["params"]["node"]), "floor_ch_0", "najtanszy w galezi, remis – mniejsze id")
+	a = BotBase.pick_upgrade(buys, {"nodes": ["hook_sz_0"], "branches": ["floor"]}, 100.0)
+	assert_eq(String(a["params"]["node"]), "hook_sz_0", "lista nodes przed galeziami")
 	assert_true(BotBase.pick_upgrade(buys, {"branches": ["drive"]}, 5.0).is_empty(), "budzet < cena")
 	GameAPI.end_life(&"test")
 

@@ -1,22 +1,19 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock, 03_ekrany §11; spec docs/grafika/ekrany/character_unlock.md;
 # H3). Pokazywana po rozliczeniu, przed podsumowaniem (kolejka `start_flow.unlocks_pending`). Bez demona.
 # v6 (15.11.2026, wygląd jak wybór postaci v6 – dziedziczy elementy CharacterSelectScreen): tło postaci na cały
-# ekran z winietą, tytuł `+ NEW CHARACTER UNLOCKED +` 48 na ścianie, postać v4d 448×700 na (421, 196) z wjazdem
-# `unlock_enter` (sylwetka → kolor), pasek głów 112×112 (nowa postać w ramce `alarm`, bez klików, bez chevronów),
+# ekran z winietą, tytuł `+ NEW CHARACTER UNLOCKED +` 48 na ścianie, postać v4d 448×700 na (421, 196) z wejściem
+# w kodzie (nowy styl 22.11: alfa, czerń → kolor, wjazd z lewej – `play_enter`), pasek głów 112×112 (nowa postać
+# w ramce `alarm`, bez klików, bez chevronów),
 # prawy panel 630×1080: imię 56, opis, `CONDITION MET` z kaflami spełnionych celów, BOON / BANE; przy dole
 # tabliczki `PLAY AS <NAME>` (wyróżniona) i `CONTINUE` (PlaqueButton, D261).
 # Akcje: `play_as {character}` / `continue_unlock` (Enter / Esc = CONTINUE).
-# Przy `Settings.reduce_motion` (i bez taśmy) postać od razu w kolorze.
+# Przy `Settings.reduce_motion` postać od razu w kolorze.
 class_name CharacterUnlockScreen
 extends CharacterSelectScreen
 
 const BTN_GAP := 16
 
 var _c: Dictionary = {}
-var _frames: Array[Texture2D] = []
-var _frame_t: Array[float] = []  # czas klatki (s)
-var _frame_i := 0
-var _frame_left := 0.0
 
 
 func _ready() -> void:
@@ -82,8 +79,6 @@ func _title() -> Control:
 	return row
 
 
-## Hook Animatora (M11 `unlock_enter`): sylwetka → kolor 7 klatek z wpisu `char_<id>_unlock_enter`; brak taśmy albo
-## reduce_motion → postać od razu w kolorze (statyczny sprite).
 ## Pasek głów jak na wyborze, ale tylko do oglądania: nowa postać zaznaczona, klik nic nie robi.
 func _build_roster() -> void:
 	UiBits.clear(_roster)
@@ -148,42 +143,23 @@ func _flat_button(text: String, primary: bool, pos: Vector2, on_press: Callable)
 	return b
 
 
-## Hook Animatora (M11 `unlock_enter`): klatki taśmy `char_<id>_unlock_enter` (256×400, jak portret) podmieniane na
-## postaci 448×700 z czasami z SpriteFrames; brak taśmy albo reduce_motion → postać od razu w kolorze.
+## Wejście postaci (nowy styl 22.11, INSTRUKCJA §9 – zamiast taśmy `char_<id>_unlock_enter`): cała postać (z cieniem)
+## alfa 0 → 1 i `modulate` od `ink` (czerń) do białego w `ui.char_unlock_enter_s`, przesunięcie z
+## −`ui.char_unlock_enter_px` w poziomie do pozycji docelowej (ease out). reduce_motion → od razu w kolorze.
 func play_enter() -> void:
-	var anim_id := StringName("%s_unlock_enter" % str(_c.get("portrait_id", "")))
-	var sf := UiAssets.sprite_frames(anim_id)
-	if Settings.reduce_motion or sf == null:
+	if _hero == null:
 		return
-	var anim := &"unlock_enter"
-	if not sf.has_animation(anim):
+	var to := _hero.position
+	_hero.modulate = Color.WHITE
+	if Settings.reduce_motion:
 		return
-	var fps := maxf(1.0, sf.get_animation_speed(anim))
-	_frames.clear()
-	_frame_t.clear()
-	for i in sf.get_frame_count(anim):
-		_frames.append(sf.get_frame_texture(anim, i))
-		_frame_t.append(sf.get_frame_duration(anim, i) / fps)
-	if _frames.is_empty():
-		return
-	_frame_i = 0
-	_frame_left = _frame_t[0]
-	_hero_art.texture = _frames[0]
-
-
-func _process(delta: float) -> void:
-	if _frames.is_empty():
-		return
-	_frame_left -= delta
-	while _frame_left <= 0.0:
-		_frame_i += 1
-		if _frame_i >= _frames.size():
-			_hero_art.texture = UiAssets.texture(StringName(str(_c.get("portrait_id", ""))),
-				Vector2i(256, 400))
-			_frames.clear()
-			return
-		_frame_left += _frame_t[_frame_i]
-		_hero_art.texture = _frames[_frame_i]
+	var dur := maxf(0.01, float(DB.balance.get_value("ui.char_unlock_enter_s", 0.8)))
+	var px := float(DB.balance.get_value("ui.char_unlock_enter_px", 24.0))
+	_hero.modulate = Color(Pal.INK, 0.0)
+	_hero.position = to - Vector2(px, 0.0)
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_hero, "modulate", Color.WHITE, dur)
+	tw.tween_property(_hero, "position", to, dur)
 
 
 func _play_as() -> void:

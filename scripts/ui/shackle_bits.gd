@@ -217,12 +217,6 @@ static func demon_art(base: String, phase: int) -> StringName:
 	return StringName(base + "_p3")
 
 
-## Taśma Animatora w fazie: faza 1 – id bazowe (`demon_counter_angry_talk`), 2–3 – sufiks `_p2` / `_p3` (A4).
-static func demon_anim(base: String, phase: int) -> StringName:
-	var id := StringName("%s_p%d" % [base, phase])
-	return id if phase > 1 and UiAssets.has(id) else StringName(base)
-
-
 ## Pisanie dymku (+1 znak co `TYPE_S`, F: juice): zwraca true, gdy jeszcze pisze. reduce_motion – od razu cały.
 static func type_step(l: Label, t: float) -> bool:
 	var total := l.get_total_character_count()

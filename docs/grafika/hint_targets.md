@@ -24,9 +24,9 @@ Zasady:
 | `machine_start` | to samo co `machine` (seria / start Maszyny) | `scripts/ui/machine_view.gd` | ✓ |
 | `helper_card` | pomocnik przy Maszynie | `scripts/ui/helper_view.gd` | ✓ |
 | `survivor_card` | karta Ocalonego (SURVIVOR) | `scripts/ui/survivor_card.gd` | ✓ |
-| `backroom_button` | drzwi Zaplecza (BACKROOM) | `scripts/ui/j4f/backroom_door_j4.gd` | ✓ |
-| `tab_rooms` | to samo co `backroom_button` | `scripts/ui/j4f/backroom_door_j4.gd` | ✓ |
-| `keys` | drzwi Zaplecza (w Piwnicy); na mapie Zaplecza – żeton `KEYS n` | `backroom_door_j4.gd`, `backroom_screen.gd` | ✓ |
+| `backroom_button` | przycisk BACKROOM w prawym panelu (19.11 – zamiast drzwi na polu) | `scripts/ui/j4/side_panel_j4.gd` | ✓ |
+| `tab_rooms` | to samo co `backroom_button` | `scripts/ui/j4/side_panel_j4.gd` | ✓ |
+| `keys` | przycisk BACKROOM w panelu Piwnicy; na mapie Zaplecza – żeton `KEYS n` | `side_panel_j4.gd`, `backroom_screen.gd` | ✓ |
 | `last_chance_button` | `LAST CHANCE` (przy alarmie) | `scripts/ui/last_chance_button.gd` | |
 | `effect_chips` | rząd efektów (gdy są aktywne) | `scripts/ui/effect_chips.gd` | |
 | `machine_detail` | panel szczegółów Maszyny (klik w Maszynę) | `scripts/ui/machine_popup.gd` | |
@@ -152,13 +152,13 @@ Zasady:
 
 | id | Element | Plik | ✓ |
 | --- | --- | --- | --- |
-| `upgrade_hub` | napęd w środku | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
-| `cog_open` | pierwsza zębatka do kupienia (`available`) | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
-| `cog_<id>` | konkretna zębatka (np. `cog_drive_hs_0`, `cog_drive_keystone`) | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
-| `upgrade_card` | karta zębatki: koszt, INSTALL | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
-| `upgrade_sand` | piasek / Złom nad kartą | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
+| `upgrade_hub` | napęd na dole pola (środek, pod torem środkowym) | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
+| `cog_open` | pierwsza zębatka do kupienia (`available`) w bieżącej zakładce gałęzi | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
+| `cog_<id>` | konkretna zębatka (np. `cog_drive_hp_0`, `cog_drive_keystone`) – tylko w otwartej zakładce | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
+| `upgrade_card` | `NodeCard` w prawym panelu: koszt w Krwi / Duszach (+ dopłata piasku), INSTALL | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
+| `upgrade_sand` | ramka `SAND LEFT` + timer nad kartą | `scripts/ui/upgrade_tree_screen.gd` | ✓ |
 
-Uwaga: zębatki poza widokiem (przewinięta mapa) mają prostokąt poza ekranem – ramka przycięta do krawędzi; krok najlepiej celować w `upgrade_hub` / `cog_open` (widok startuje na napędzie).
+Uwaga (D269 v2): pole pokazuje jedną gałąź bez przewijania – zębatka z innej gałęzi nie ma węzła na ekranie, dopóki gracz nie przełączy zakładki (`TAB` / `1–4`); krok najlepiej celować w `upgrade_hub` / `cog_open`.
 
 ## Między życiami
 
