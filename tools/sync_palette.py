@@ -2,12 +2,10 @@
 
 Czyta tokens.json (color.tokens[*].name/value) i generuje:
   scripts/autoload/pal.gd          autoload `Pal` (GENEROWANY – nie edytuj ręcznie)
-  art/palette.json                 kopia dla narzędzi grafika (grid_to_png, harness, ds_sync)
-  assets/palette/borrowed_time.gpl paleta GIMP/Aseprite (kolory kryjące, bez bulb-glow)
-  assets/palette/borrowed_time.hex lista hex (kolory kryjące)
+  assets/palette/palette.json                 kopia dla narzędzi grafika (grid_to_png, harness, ds_sync)
 
 Użycie:
-  python3 tools/sync_palette.py [docs/grafika/tokens.json]
+  python3 tools/sync_palette.py [assets/palette/tokens.json]
   python3 tools/sync_palette.py [tokens.json] --check   # tylko sprawdza, czy wygenerowane pliki są aktualne
 
 Python 3.9 (bez `match`).
@@ -20,11 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_TOKENS = ROOT / "docs/grafika/tokens.json"
+DEFAULT_TOKENS = ROOT / "assets/palette/tokens.json"
 OUT_PAL = ROOT / "scripts/autoload/pal.gd"
-OUT_JSON = ROOT / "art/palette.json"
-OUT_GPL = ROOT / "assets/palette/borrowed_time.gpl"
-OUT_HEX = ROOT / "assets/palette/borrowed_time.hex"
+OUT_JSON = ROOT / "assets/palette/palette.json"
 
 # Kolejność i komplet tokenów – zmiana tylko po decyzji autora (DECYZJE.md), razem z tokens.json.
 EXPECTED = [
@@ -178,8 +174,6 @@ def main() -> int:
     outputs = {
         OUT_PAL: gen_pal_gd(tokens, src),
         OUT_JSON: gen_palette_json(tokens, src),
-        OUT_GPL: gen_gpl(tokens),
-        OUT_HEX: gen_hex(tokens),
     }
     stale = []
     for path, text in outputs.items():

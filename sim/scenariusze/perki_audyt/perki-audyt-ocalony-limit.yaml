@@ -1,0 +1,17 @@
+# Analityk 23.11 – weryfikacja: czas za ocalenie w limicie zabojstw
+nazwa: "perki-audyt-ocalony-limit"
+hipoteza: "Czas za ocalenie (+3 s) w limicie 0:15/min zostaje odczuwalny (>= +10% dusznego) i nie daje snieznej kuli 50/50 (<= 1,8)"
+kryterium: "duszny >= 1,10, kazdy styl <= 1,8"
+typ: "ab"
+warianty: [{"_etykieta": "baza", "hourglass.kill_capped_events": ["victim_died", "victim_spared"]}, {"_etykieta": "ocalony+3s-w-limicie", "hourglass.kill_capped_events": ["victim_died", "victim_spared"], "characters/condemned.boon": [{"type": "event_hook", "event": "victim_spared", "effect": {"type": "add_sand_instant", "value": 3}}]}]
+postacie: ["condemned"]
+boty: ["krwawy", "duszny", "pol-na-pol"]
+meta: {"profil": "perki-0"}
+krag: 0
+tryb: "szybki"
+seedy: [8000, 9000, 10000, 11000, 12000, 13000]
+zycia_na_sesje: 1
+max_ticks: 216000
+metryki: ["life_length_s", "years_peak_end", "blood_per_min", "souls_per_min", "scars_per_life", "won", "actions_rejected"]
+wiersze: ["life_length_s", "years_peak_end", "blood_per_min", "souls_per_min", "scars_per_life", "won"]
+kontrole: [{"nazwa": "ODRZUCONE AKCJE BOTA", "metryka": "actions_rejected", "zakres": [0, 0]}]

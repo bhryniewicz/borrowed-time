@@ -4,7 +4,8 @@ extends GutTest
 # i path_whole (lista `nodes` dopiero, gdy budzet pokrywa cala brakujaca sciezke, potem naraz). Bez nowych kluczy
 # zachowanie jak przed bramkami. Bot dziala tylko przez available_actions()/decide() (wym. 4).
 
-const PATH := ["hook_rg_0", "hook_rg_1", "hook_rg_2", "hook_rc_3"]
+## D269: droga do ŁAŃCUCHA OKUPU (hook_dr_3) – hook_dr_1 planowany (przelotowy, nie kupowany).
+const PATH := ["hook_dr_0", "hook_dr_2", "hook_dr_3"]
 
 func before_each() -> void:
 	EventBus.disable_log()
@@ -29,7 +30,7 @@ func _buy(node: String, cost: float, stat: String, branch: String = "hook") -> D
 
 
 func _buys() -> Array[Dictionary]:
-	var out: Array[Dictionary] = [_buy("hook_rg_0", 10.0, "rings_start"), _buy("hook_wv_0", 10.0, "wave_size_add"),
+	var out: Array[Dictionary] = [_buy("hook_dr_0", 10.0, "rings_start"), _buy("hook_wv_0", 10.0, "wave_size_add"),
 		_buy("floor_x_0", 5.0, "rings_start", "floor")]
 	return out
 
@@ -57,7 +58,7 @@ func test_rings_gate_open_rules() -> void:
 func test_pick_without_ctx_unchanged() -> void:
 	var pol := {"branches": ["hook", "floor"]}
 	var a := BotBase.pick_upgrade(_buys(), pol, 100.0)
-	assert_eq(String(a["params"]["node"]), "hook_rg_0", "najtanszy w hook, remis – mniejsze id")
+	assert_eq(String(a["params"]["node"]), "hook_dr_0", "najtanszy w hook, remis – mniejsze id")
 
 
 func test_pick_skips_rings_when_gate_closed() -> void:
@@ -69,25 +70,25 @@ func test_pick_skips_rings_when_gate_closed() -> void:
 
 
 func test_listed_nodes_exempt_from_rings_gate() -> void:
-	var pol := {"nodes": ["hook_rg_0"], "branches": ["floor"]}
+	var pol := {"nodes": ["hook_dr_0"], "branches": ["floor"]}
 	var a := BotBase.pick_upgrade(_buys(), pol, 100.0, {"rings_open": false, "path_open": true})
-	assert_eq(String(a["params"]["node"]), "hook_rg_0")
+	assert_eq(String(a["params"]["node"]), "hook_dr_0")
 
 
 func test_path_closed_excludes_listed_everywhere() -> void:
-	var pol := {"nodes": ["hook_rg_0"], "branches": ["hook"]}
+	var pol := {"nodes": ["hook_dr_0"], "branches": ["hook"]}
 	var a := BotBase.pick_upgrade(_buys(), pol, 100.0, {"path_open": false})
 	assert_eq(String(a["params"]["node"]), "hook_wv_0", "wezel listy nie wchodzi tez przez branches")
 
 
 func test_path_cost_counts_missing_only() -> void:
-	var ups := {"nodes": [{"id": "hook_rg_0", "state": "installed", "price": 10},
-		{"id": "hook_rg_1", "state": "available", "price": 15}, {"id": "hook_rg_2", "state": "locked", "price": 25},
-		{"id": "hook_rc_3", "state": "locked", "price": 40}]}
+	var ups := {"nodes": [{"id": "hook_dr_0", "state": "installed", "price": 10},
+		{"id": "hook_dr_1", "state": "planned", "price": 15}, {"id": "hook_dr_2", "state": "locked", "price": 25},
+		{"id": "hook_dr_3", "state": "locked", "price": 40}]}
 	var pol := {"nodes": PATH}
-	assert_almost_eq(BotBase.path_cost(pol, ups), 80.0, 0.001)
-	assert_false(BotBase.path_whole_open(pol, ups, 79.0))
-	assert_true(BotBase.path_whole_open(pol, ups, 80.0))
+	assert_almost_eq(BotBase.path_cost(pol, ups), 65.0, 0.001)
+	assert_false(BotBase.path_whole_open(pol, ups, 64.0))
+	assert_true(BotBase.path_whole_open(pol, ups, 65.0))
 
 
 func test_path_whole_waits_then_buys_all_at_once() -> void:
@@ -97,7 +98,7 @@ func test_path_whole_waits_then_buys_all_at_once() -> void:
 		"spend_pct": 1.0}
 	var b := _PolicyBot.new(pol)
 	b.cache_reads = false
-	assert_gt(_sand() - float(pol["reserve_s"]), float(UpgradeTreeSystem.price(&"hook_rg_0")), "pierwszy wezel w budzecie")
+	assert_gt(_sand() - float(pol["reserve_s"]), float(UpgradeTreeSystem.price(&"hook_dr_0")), "pierwszy wezel w budzecie")
 	assert_eq(b.upgrade_step(), 0, "budzet < cala sciezka – nic")
 	assert_eq(int(Run.upgrades.to_json()["count"]), 0)
 	Hourglass.add_sand(DB.balance.s_to_ticks(10.0), &"debug")
@@ -107,13 +108,13 @@ func test_path_whole_waits_then_buys_all_at_once() -> void:
 
 
 func test_path_without_gate_buys_piecewise() -> void:
-	var reserve := _sand() - float(UpgradeTreeSystem.price(&"hook_rg_0")) - 1.0
+	var reserve := _sand() - float(UpgradeTreeSystem.price(&"hook_dr_0")) - 1.0
 	var b := _PolicyBot.new({"nodes": PATH, "reserve_s": reserve, "spend_pct": 1.0})
 	b.cache_reads = false
 	assert_eq(b.upgrade_step(), 1, "bez path_whole – jak dawniej, wezel po wezle")
 
 
-## D220 (Q-268): zaden wezel drzewka nie ma juz statu rings_start – bramka rings_gate nie blokuje toru hook_rg_*
+## D220 (Q-268): zaden wezel drzewka nie ma juz statu rings_start – bramka rings_gate nie blokuje toru hook_dr_*
 ## (GOLD CHAIN, rare_pct_add). Licznik bramki liczy wave_lost (D204, dawniej chute_full) per zycie.
 func test_rings_gate_counts_wave_lost_per_life_and_no_longer_blocks_hook_rg() -> void:
 	var pol := {"branches": ["hook"], "rings_gate": {"chute_full_n": 1}, "reserve_s": 0.0, "spend_pct": 1.0}
@@ -123,10 +124,10 @@ func test_rings_gate_counts_wave_lost_per_life_and_no_longer_blocks_hook_rg() ->
 	var ok := false
 	for i in 4:
 		b.upgrade_step()
-		if Run.upgrades.installed.has(&"hook_rg_0"):
+		if Run.upgrades.installed.has(&"hook_dr_0"):
 			ok = true
 			break
-	assert_true(ok, "hook_rg_0 (rare_pct_add) bez bramki RINGS")
+	assert_true(ok, "hook_dr_0 (rare_pct_add) bez bramki RINGS")
 	EventBus.emit(&"wave_lost", {"n": 1, "wave": 1, "total": 1, "rings": 4})
 	assert_eq(b.chute_full_count(), 1)
 	GameAPI.end_life(&"test")
@@ -146,18 +147,18 @@ class _PolicyBot extends BotBase:
 ## D255: budzet bota per waluta – wezel miesci sie, gdy kazdy skladnik ceny <= budzet tej waluty.
 func test_currency_budget_per_currency() -> void:
 	var buys: Array[Dictionary] = [
-		{"id": &"buy_upgrade", "params": {"node": "drive_sp_0"}, "cost": {"blood": 20}, "preview": {"branch": "drive"}},
-		{"id": &"buy_upgrade", "params": {"node": "spring_bl_0"}, "cost": {"souls": 10}, "preview": {"branch": "spring"}},
-		{"id": &"buy_upgrade", "params": {"node": "drive_notable"}, "cost": {"blood": 240, "sand_s": 15},
-			"preview": {"branch": "drive"}},
+		{"id": &"buy_upgrade", "params": {"node": "drive_tm_0"}, "cost": {"blood": 20}, "preview": {"branch": "drive"}},
+		{"id": &"buy_upgrade", "params": {"node": "spring_so_0"}, "cost": {"souls": 10}, "preview": {"branch": "spring"}},
+		{"id": &"buy_upgrade", "params": {"node": "spring_so_3"}, "cost": {"blood": 240, "sand_s": 15},
+			"preview": {"branch": "spring"}},
 	]
 	var pol := {"branches": ["drive", "spring"]}
 	var a := BotBase.pick_upgrade(buys, pol, {"sand_s": 100.0, "blood": 10.0, "souls": 50.0})
-	assert_eq(String(a["params"]["node"]), "spring_bl_0", "Krwi za malo – Dusze")
-	a = BotBase.pick_upgrade(buys, {"nodes": ["drive_notable"]}, {"sand_s": 10.0, "blood": 500.0, "souls": 0.0})
-	assert_eq(String(a["params"]["node"]), "drive_sp_0", "doplata piasku 15 > budzet 10 – NOTABLE pominiety")
-	a = BotBase.pick_upgrade(buys, {"nodes": ["drive_notable"]}, {"sand_s": 20.0, "blood": 500.0, "souls": 0.0})
-	assert_eq(String(a["params"]["node"]), "drive_notable")
+	assert_eq(String(a["params"]["node"]), "spring_so_0", "Krwi za malo – Dusze")
+	a = BotBase.pick_upgrade(buys, {"nodes": ["spring_so_3"]}, {"sand_s": 10.0, "blood": 500.0, "souls": 0.0})
+	assert_eq(String(a["params"]["node"]), "drive_tm_0", "doplata piasku 15 > budzet 10 – NOTABLE pominiety")
+	a = BotBase.pick_upgrade(buys, {"nodes": ["spring_so_3"]}, {"sand_s": 20.0, "blood": 500.0, "souls": 0.0})
+	assert_eq(String(a["params"]["node"]), "spring_so_3")
 	assert_true(BotBase.pick_upgrade(buys, pol, {"sand_s": 0.0, "blood": 0.0, "souls": 0.0}).is_empty())
 
 

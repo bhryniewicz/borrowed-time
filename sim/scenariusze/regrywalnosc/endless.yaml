@@ -1,0 +1,22 @@
+# Autor 22.11.2026: endless po drugim 100% – co rośnie, gdzie psuje się ekonomia. Emulacja bez kodu: Próg 1000 Lat
+# (Scena i wygrana nie przychodzą), Kajdany przeliczone na te same Lata co w Kręgu I (20/40/55/70/80/90).
+# Szeregi czasowe (Lata/min, Krew/min, piasek, Danina) – skrypt na dziennikach w scratchpadzie (--zachowaj-dzienniki tylko w kopii).
+nazwa: regrywalnosc-endless
+hipoteza: "Po 100 Lat życie nadal się kończy (limity C3/Okup), a waluty rosną najwyżej liniowo"
+kryterium: "life_length_s < max_ticks w ≥ 80% żyć; Krew/min w 60–120 min ≤ 2× Krew/min w 20–40 min"
+typ: stres
+warianty:
+  - _etykieta: endless
+    circles.1.threshold: 1000
+    circles.1.stage_pcts: [0.02, 0.04, 0.055, 0.07, 0.08, 0.09]
+postacie: [condemned]
+boty: [pol-na-pol, krwawy, duszny]
+meta: { profil: konto-pelne }
+krag: 1
+tryb: szybki
+seedy: [8000, 9000, 10000]
+zycia_na_sesje: 1
+max_ticks: 144000
+metryki: [life_length_s, years_peak, blood_total, souls_total, scars_per_life]
+wiersze: [life_length_s, years_peak, blood_total, souls_total, scars_per_life]
+cele: [life_length_s]

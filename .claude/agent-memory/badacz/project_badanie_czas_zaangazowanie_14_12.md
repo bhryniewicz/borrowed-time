@@ -1,0 +1,19 @@
+---
+name: project-badanie-czas-zaangazowanie-14-12
+description: Badanie 2026-12-14 (tylko odpowiedź, bez plików w docs) – jak incrementale/idle-active używają czasu do zaangażowania; 12 wzorców W1–W12 z liczbami; diagnoza, że u nas czas = tylko drenaż + spawn + podatek; rekomendowana kolejność; co niepotwierdzone
+metadata:
+  type: project
+---
+
+Zlecenie Reżysera 14.12 (pytanie autora: „jak wykorzystać czas – czy to tylko cykl fal, czy robi coś jeszcze?”). Wynik oddany w odpowiedzi (CLAUDE.md po 14.12: Badacz bez trwałego folderu).
+
+**Diagnoza z `data/balance.json`:** czas dziś = drenaż Klepsydry (rate 1,0, start 600), zegar fal (12 s, bez kumulacji), podatek (Danina 90 s, zapowiedź 30 s, 15 s decyzji), Passa 8 s/stopień, Szał kupowany (120 Krwi ×1,5 na 30 s), restock Lady 300 s, eskalacja `progress_mult` ×1,25/300 s; Koryto (`trough`) istnieje, wyłączone. Brakuje czasu jako *okazji* (okno), *banku* (zbierz kiedy chcesz), *tempa gracza* (wezwij falę), *impulsu na cyklu* (Black Hole/Golden Tower) i *paliwa* (Tempus Fugit).
+
+**Wzorce (przykład → dla nas, wpływ×koszt 1–5):** W1 okno okazji (Golden Cookie 300–900 s/13 s, Frenzy ×7 77 s; Kittens observe 300 ticków) → „Przeciek Zsypu” 4×2; W2 bank (Wrinkler 5 % CpS, ×1,1, limit 10) → Koryto jako bank z mnożnikiem rosnącym po napełnieniu 3×2; W3 wezwij falę (Kingdom Rush 1 gold/s pozostałej + cooldowny) → Dźwignia Zsypu z nagrodą 5×2 (najlepszy); W4 impuls na cyklu (AD BH1 3600 s/10 s/×180, ulepszenia ×0,8/×1,3/×1,35; Tower GT cd 300 s ×5–21, sync do 200 s) → „Przypływ” 4×2–3; W5 umiejętności na cooldownie (Clicker Heroes, Dark Ritual cd 8 h) → Gesty Kata 3×3; W6 gasnący ogień (A Dark Room: poziom co 5 min, stoke 10 s, drewno 60 s, pułapki 90 s) → Piec z żarem 3×2; W7 zdarzenia z puli co 3–5 min (ADR; Wrath Cookie Clot ×0,5 66 s / Elder Frenzy ×666 6 s) → Kaprys demona zamiast komentarza co 180 s 4×3; W8 minigra reakcji (Idle Slayer Bonus Stage „skill” vs Chest Hunt „luck”) → Ucieczka Potępionego 3×3; W9 skracanie odstępów z postępem (Melvor Skillcape −20 %, Cookie Lucky day ×0,5, Tower Wave Skip) → kategoria „czas” w drzewku 3×1; W10 kontrakt na czas (NGU 24 h, Realm Grinder „2750 inns w 2 min”, Cultist seasons) → Zlecenie demona między Daninami 4×3 (= P-109 R1, odłożone 22.11); W11 eskalacja z czasu jawna (Factorio EF time 0,000004/s, (1−EF)²; VS Reaper 30:00) → pasek Głodu demona 2×1; W12 auto vs ręcznie + czas jako paliwo (Nodebuster run do 0 HP/bossa/ręcznie; Gnorp bez sterowania postacią; Kittens Tempus Fugit 5 flux/s) → ręczne kładzenie > Kat, spalanie piasku na ×2 Maszyn 4×2 (F5 etykieta).
+
+**Niepotwierdzone:** czasy/cooldowny skilli Clicker Heroes (tylko Super Clicks 30 s ze Steam, Dark Ritual 8 h z poradnika), czas trwania Golden Tower, bazowy interwał Melvor, limit czasu wyzwań Realm Grinder (forum), szczegóły Bonus Stage Idle Slayer (fandom 402), Mindustry „skip wave”, nazwy Season w Cultist. „Spirit/Ritual” z zlecenia – tytułów nie zidentyfikowałem (Steam: Feed the Greed 73 % z 72, Idle Cult Q3 2026, Let It Consume) – prosić autora o nazwy.
+
+**Why:** autor po feedbacku 08.12 („krótka, nie wciąga, zero interakcji”) pyta o czas; wcześniejsze raporty (27.11 dynamika, 30.11 czas jako waluta) dały rytm i etykietę zegara, ale nie katalog *co czas robi poza falami*.
+**How to apply:** przy pytaniach o „martwe sekundy” odsyłać do W1/W3/W4 (okno, dźwignia, impuls) – wszystkie siedzą na istniejących hookach (`Hourglass.add_sand`, `trough.frenzy_speed`, `ChuteSystem` timer); nie proponować cooldownów realnych godzin, offline progress, reklam, Ruin (kradzież banku) ani ukrytych szans (F9).
+
+Powiązane: [[project-badanie-dynamika-27-11]], [[project-badanie-czas-jako-waluta-30-11]], [[project-badanie-refleks-30-11]], [[project-badanie-demon-wierzyciel-30-11]], [[project-badanie-regrywalnosc]], [[reference-zrodla-gier]].

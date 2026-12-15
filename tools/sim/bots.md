@@ -39,6 +39,10 @@ Od M1 (Q-019b zamknięte): `BotBase.legal()` pomija akcje `kind: debug` – bot 
 - Scenariusz `sim/scenariusze/kampanie/kampania_perki.yaml` (generowany): konto nowe → 25 żyć, styl × ścieżka perków × gra dziś / pakiet P-099; kontrola „wygrana w życiu 1–2” (`lives_to_win` ≥ 3).
 - Czas: sesja 25 żyć ≈ 20–25 min procesu (późne życia > 10 min gry) – kampanie zawsze w tle, ≤ 10 procesów.
 
+## Koryto (P-100, 2026-11-19)
+
+- Bot (Mechanik 19.11, `bot_base.trough_step`): `params.trough = {pick: auto|time|frenzy|trophy, deepen, auto_time_below_s (120), deepen_blood_margin (50)}`; brak klucza = auto + deepen. Działa tylko przy `trough.enabled`. Konta syntetyczne macierzy: `sim/profile_meta/perki-<ścieżka>-<n>.json` (0/8/16/24/31 perków, bez Paktów).
+
 ## Drzewo Blizn od M3 (`perk_priority`)
 
 - `BotBase.on_life_settled` (runner, po każdym życiu, także ostatnim) → `buy_perks(perk_priority)`: idzie po liście; wyryty / zablokowany – pomija; `no_scars` – przerywa (oszczędza na następny z listy). Pole `perk_priority` w `sim/boty/<profil>.json`, sweep: `bot.perk_priority` w scenariuszu.
@@ -164,7 +168,7 @@ Profile M9 (2026-11-07, `sim/boty/*.json` → `years`): **krwawy** Ostatnia Szan
 
 ## Drzewko Maszyny od M10 (`upgrades`)
 
-`BotBase.upgrade_step()` (Mechanik, Q-192) – runner woła go po `trophy_step()`: najwyżej `max_per_step` zakupów `buy_upgrade` na krok, bez otwierania ekranu (akcje `kind: upgrade` w `available_actions`, stan `poor` = `enabled: false`). Budżet kroku = (piasek − `reserve_s`) × `spend_pct`; wybór: najpierw `nodes` (pierwszy z listy dostępny w budżecie), potem `branches` (w gałęzi najtańszy dostępny, remis – mniejsze id); brak `branches` = wszystkie. Polityka = pole `upgrades` profilu, a gdy go brak – `DEFAULT_UPGRADES` (bloody, soulful, automation); pusta (`{}`) = bez zębatek. Bot losowy kupuje losowo (kind `upgrade` w puli akcji) – izolacja: `upgrade_tree.cost_base: 1000000` (zębatki poza zasięgiem, także dla losowego).
+`BotBase.upgrade_step()` (Mechanik, Q-192) – runner woła go po `trophy_step()`: najwyżej `max_per_step` zakupów `buy_upgrade` na krok, bez otwierania ekranu (akcje `kind: upgrade` w `available_actions`, stan `poor` = `enabled: false`). Budżet kroku = (piasek − `reserve_s`) × `spend_pct`; wybór: najpierw `nodes` (pierwszy z listy dostępny w budżecie), potem `branches` (w gałęzi najtańszy dostępny, remis – mniejsze id); brak `branches` = wszystkie. Polityka = pole `upgrades` profilu, a gdy go brak – `DEFAULT_UPGRADES` (bloody, soulful, automation); pusta (`{}`) = bez zębatek. Bot losowy kupuje losowo (kind `upgrade` w puli akcji) – izolacja: `upgrade_tree.cost_base: 1000000` (zębatki poza zasięgiem, także dla losowego); od D255/D269 (tryb `currency`) koniecznie razem z `upgrade_tree.price_mode: formula` – sam `cost_base` nie działa (regresje m2–m9 + v3 poprawione 21.11).
 
 | Klucz | Znaczenie (parametr M13 §5 `upgrade_policy`) |
 | --- | --- |
@@ -185,6 +189,13 @@ Profile M10 (2026-11-07, `sim/boty/*.json` → `upgrades`, ROBOCZE): **krwawy** 
 | `path_whole: true` | lista `nodes` kupowana dopiero, gdy budżet ≥ suma ścieżki (D145: 90 s), potem naraz; węzły `nodes` zwolnione z `rings_gate` | ścieżka D145 w scenariuszach `m10/*` |
 
 Do wdrożenia `path_whole` emulowane w scenariuszach cenami w pamięci: `upgrade_tree.price_mode: node`, `upgrade_nodes/hook_rg_0.cost_sand_s` 90, `hook_rg_1/2`, `hook_rc_3` 0 (`m10/m10_kampania_dane_3`). Metryki kontroli: `ring_max_used` (najwyższy `victim_arrived.ring`), `chute_full_n`.
+
+### Drzewko v2 (D269, 21.11.2026 – etap 1)
+
+- 64 węzły `<gałąź>_<tor>_<k>` (k 0–4) + `<gałąź>_keystone`; 40 kupowalnych, 24 `planned` (na liście akcji z `enabled: false`, `why_disabled: planned` – bot ich nie kupi; **nie wpisywać ich do `nodes`**, bo `path_whole` by się nie domknęło). Planowany osiągalny węzeł liczy się jak zainstalowany dla sąsiadów/`requires_all` (przelotowy).
+- Waluta per węzeł (`MachineNodeDef.currency`): budżet kroku liczony per waluta, więc polityka „tylko Krew” = `reserve_souls: 1000000000`, „tylko Dusze” = `reserve_blood: 1000000000` (warianty `krew` / `dusze` w `macierz/macierz_perki_drzewko`). „Najtańszy w gałęzi” = najmniejsza suma składników ceny – przy równym dostępie Dusze (35/60/100…) wygrywają z Krwią (60/100/165…).
+- Mapa id dla list `nodes`: `spring_bc_0…5` → `drive_bs_0` (MOCNA DŹWIGNIA −10 s), `spring_bc_6` → `drive_bs_1` (PIERWSZY ODLEW), `hook_rc_3` → `hook_dr_3` (ŁAŃCUCH OKUPU), `hook_rg_0` → `hook_dr_0`; reszta: propozycja `docs/perki/propozycja_2026-11-21_drzewko_w_runie.md` §4. Chciwy: `nodes: [drive_bs_0, drive_bs_1]`, potem DRIVE → SPRING.
+- Dźwignie cen (sweep): `upgrade_tree.ring_cost_blood` / `ring_cost_souls` (listy 5), `notable_cost_blood`, `keystone_cost_blood` / `_souls`; `cost_blood_base`, `cost_souls_base`, `currency_by_branch` już nie działają. Izolacja od drzewka: `upgrade_tree.price_mode: formula` + `cost_base: 1000000` albo listy 10^6.
 
 ## Postacie i wybór Paktu od M11 (`--character`, `params.pact`, `use_start_machine`)
 

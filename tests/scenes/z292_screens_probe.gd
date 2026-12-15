@@ -3,7 +3,7 @@
 #   cellar         – Piwnica z licznikiem Daniny (zwykły stan) i Maszyną po 2× Hartowaniu (romby w rogu płyty)
 #   counter        – Lada: +1 SLOT, Upust Krwi, Prasa (zablokowana), Hartowanie (odblokowane, wybrana Maszyna)
 #   counter_locked – Lada: wybrana Prasa przed odblokowaniem (LOCKED + podpowiedź)
-#   tree           – drzewko Maszyny: środek `drive_sp_2` zablokowany (2 / 3 wymagań), strzałki rur bok → środek
+#   tree           – drzewko Maszyny (D269): środek `floor_hk_2` zablokowany (2 / 3 wymagań), strzałki rur bok → środek
 #   years          – pasek Lat (YearsBar) na prawdziwym stanie: 6 kresek progów, etap z `label_key`
 #   cellar_years   – Piwnica po ~45 latach: cienki pasek Lat (YearsStripJ4) pod małymi walutami, progi zaliczone
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z292 --state=cellar
@@ -22,6 +22,7 @@ func _ready() -> void:
 			_state = a.get_slice("=", 1)
 	Save.enabled = false
 	Settings.persist = false
+	Settings.tutorial_skip = true  # D250: samouczek modalny zostawia tylko `tutorial_next`
 	Meta.tutorial_flags = {}
 	Settings.reduce_motion = false
 	add_child(MAIN.instantiate())
@@ -53,15 +54,16 @@ func _setup() -> void:
 		"tree":
 			for i in 12:
 				_d("debug_add_sand", _first(&"debug_add_sand").get("params", {}))
+			Run.earn(&"blood", 600, &"probe")  # D255/D269: ceny w Krwi / Duszach
+			Run.earn(&"souls", 400, &"probe")
 			_d("open_upgrade_tree")
 			await _frames(3)
-			for id in ["drive_sp_0", "drive_sp_1", "drive_dc_0", "drive_dc_1", "drive_dc_2"]:
+			for id in ["floor_hk_0", "floor_hk_1", "floor_ch_0", "floor_ch_1"]:
 				_d("buy_upgrade", {"node": id})
 			await _frames(3)
 			var scr := _find_script(get_tree().root, "res://scripts/ui/upgrade_tree_screen.gd")
 			if scr != null:
-				scr.call(&"_select", "drive_sp_2")
-				scr.call(&"_center_on", scr.call(&"_pos", "drive_sp_2"))
+				scr.call(&"_select", "floor_hk_2")
 		"years", "cellar_years":
 			for guard in 3:  # 25 + 25 + … lat: progi 20 / 40 zaliczone, Kajdany wybrane
 				_years()

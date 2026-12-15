@@ -7,26 +7,35 @@ script = ExtResource("1")
 id = &"hook_keystone"
 branch = &"hook"
 lane = -1
-ring = 4
+ring = 5
 kind = &"keystone"
+style = &"keystone"
+planned = true
 rank = 5
-code = &"dragnet"
+code = &"keystone"
+currency = &"souls"
 cost_blood = 0
-cost_souls = 360
+cost_souls = 900
 cost_sand_s = 45
-stat = &"wave_size_every_nth"
-op = &"set"
-value = 5.0
-shown = 5.0
-unit = "nth"
-extra = Array[Dictionary]([])
-neighbors = Array[StringName]([&"hook_rc_3", &"hook_so_3", &"hook_wv_3"])
+stat = &"wave_interval_mult"
+op = &"mult"
+value = 1.5
+shown = 50.0
+unit = "%"
+extra = Array[Dictionary]([{
+"op": "add",
+"shown": 1.0,
+"stat": "wave_size",
+"unit": "count",
+"value": 1.0
+}])
+neighbors = Array[StringName]([&"hook_dr_4", &"hook_sz_4", &"hook_wv_4"])
 one_way_to = Array[StringName]([])
 requires_all = Array[StringName]([])
 effects = Array[Dictionary]([])
 name_key = "NODE_HOOK_KEYSTONE_NAME"
-icon_id = &"icon_cog_dragnet"
-pos = Vector2(480, 36)
+icon_id = &"icon_cog_jam"
+pos = Vector2(480, 20)
 gear_size = 48
-status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: DRAGNET · PL: NIEWÓD · ROBOCZE"
+status = &"draft"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · PLANNED [N5] – efekt zamówiony, węzeł niekupowalny · EN: THE JAM · PL: ZATOR · ROBOCZE"

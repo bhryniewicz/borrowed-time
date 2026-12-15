@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook_dr_0"
+branch = &"hook"
+lane = 2
+ring = 0
+kind = &"normal"
+style = &"flat"
+planned = false
+rank = 1
+code = &"dr"
+currency = &"souls"
+cost_blood = 0
+cost_souls = 35
+cost_sand_s = 0
+stat = &"rare_pct_add"
+op = &"add"
+value = 3.0
+shown = 3.0
+unit = "pts"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"hook_dr_1", &"hook_sz_0", &"hub"])
+one_way_to = Array[StringName]([&"hook_sz_0"])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([])
+name_key = "NODE_HOOK_DR_0_NAME"
+icon_id = &"icon_cog_chain"
+pos = Vector2(544, 260)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · EN: GOLD CHAIN · PL: ZŁOTY ŁAŃCUCH · ROBOCZE"

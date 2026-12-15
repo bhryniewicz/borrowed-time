@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook_dr_4"
+branch = &"hook"
+lane = 2
+ring = 4
+kind = &"normal"
+style = &"flaw"
+planned = true
+rank = 5
+code = &"dr"
+currency = &"souls"
+cost_blood = 0
+cost_souls = 265
+cost_sand_s = 0
+stat = &"victim_weight_mult_light"
+op = &"add"
+value = 0.6
+shown = 60.0
+unit = "%"
+extra = Array[Dictionary]([{
+"op": "add",
+"shown": -40.0,
+"stat": "victim_weight_mult_heavy",
+"unit": "%",
+"value": -0.4
+}])
+neighbors = Array[StringName]([&"hook_dr_3", &"hook_keystone", &"hook_sz_4"])
+one_way_to = Array[StringName]([&"hook_keystone", &"hook_sz_4"])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([])
+name_key = "NODE_HOOK_DR_4_NAME"
+icon_id = &"icon_cog_hand"
+pos = Vector2(544, 68)
+gear_size = 24
+status = &"draft"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · PLANNED [N1] – efekt zamówiony, węzeł niekupowalny · EN: LIGHT HAND · PL: LEKKA RĘKA · ROBOCZE"

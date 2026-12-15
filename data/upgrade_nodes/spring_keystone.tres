@@ -7,32 +7,41 @@ script = ExtResource("1")
 id = &"spring_keystone"
 branch = &"spring"
 lane = -1
-ring = 7
+ring = 5
 kind = &"keystone"
+style = &"keystone"
+planned = false
 rank = 5
-code = &"bl"
-cost_blood = 0
-cost_souls = 360
+code = &"keystone"
+currency = &"blood"
+cost_blood = 1500
+cost_souls = 0
 cost_sand_s = 45
-stat = &"blood_mult"
+stat = &"blood_mult_verdict"
 op = &"mult"
-value = 1.25
-shown = 25.0
+value = 1.1
+shown = 10.0
 unit = "%"
 extra = Array[Dictionary]([{
+"op": "add",
+"shown": 6.0,
+"stat": "trophy_chance_add",
+"unit": "pts",
+"value": 6.0
+}, {
 "op": "mult",
-"shown": -15.0,
-"stat": "souls_mult",
+"shown": -20.0,
+"stat": "souls_mult_penance",
 "unit": "%",
-"value": 0.85
+"value": 0.8
 }])
-neighbors = Array[StringName]([&"spring_bc_6", &"spring_bl_6", &"spring_tt_6"])
+neighbors = Array[StringName]([&"spring_bl_4", &"spring_pr_4", &"spring_so_4"])
 one_way_to = Array[StringName]([])
 requires_all = Array[StringName]([])
 effects = Array[Dictionary]([])
 name_key = "NODE_SPRING_KEYSTONE_NAME"
 icon_id = &"icon_cog_iron_jaws"
-pos = Vector2(34, 350)
+pos = Vector2(130, 350)
 gear_size = 48
 status = &"ready"
-note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (tabela węzłów) – nie edytuj ręcznie · D3, liczby ROBOCZE · EN: IRON JAWS · PL: ŻELAZNE SZCZĘKI · D240 · Krew +25%, Dusze −15% do końca życia · ROBOCZE"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · EN: IRON JAWS · PL: ŻELAZNE SZCZĘKI · ROBOCZE"

@@ -79,7 +79,7 @@ def case_gd(root: Path, relpath: str, body: str, expect) -> str:
 
 
 def case_art(root: Path) -> str:
-    for p in ("docs/grafika/tokens.json", "art/palette.json", "scripts/autoload/pal.gd"):
+    for p in ("assets/palette/tokens.json", "assets/palette/palette.json", "scripts/autoload/pal.gd"):
         _copy(root, p)
     _png(root / "assets/sprites/ok.png", VOID)
     code, out = _run("check_art.py", root, [])
@@ -97,7 +97,7 @@ def case_art(root: Path) -> str:
 
 def case_art_v3(root: Path) -> str:
     """Wygląd v3: ilustracje (assets/sprites/v3/**, wpis z filter linear / source "v3:") bez tokenów palety i alfy."""
-    for p in ("docs/grafika/tokens.json", "art/palette.json", "scripts/autoload/pal.gd"):
+    for p in ("assets/palette/tokens.json", "assets/palette/palette.json", "scripts/autoload/pal.gd"):
         _copy(root, p)
     _png(root / "assets/sprites/v3/ilustracja.png", OFF_PALETTE)
     _png(root / "assets/sprites/x/nakladka.png", OFF_PALETTE)

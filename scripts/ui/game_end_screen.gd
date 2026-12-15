@@ -6,7 +6,7 @@
 #      Ostatnich Kajdan (`final_cards`, kafel v3 z kłódką w ramce `alarm` + nazwa), przycisk `CONTINUE` (decyzja autora)
 #      (najpierw obowiązkowa plansza 2, z niej `continue_end`); na dole awatar demona + dymek z kwestiami
 #      `DEMON_END_1..2`
-#      (`1 / 2`, klik – dalej; pisanie +1 znak co 30 ms, usta `demon_avatar_angry_talk_p<n>`).
+#      (`1 / 2`, klik – dalej; pisanie +1 znak co 30 ms, awatar mówi ruchem `DemonMotion`, nowy styl 22.11).
 #   2. Plansza Kręgu (render v3 `gameend-3`, `circle`): plakietka `NEW CIRCLE UNLOCKED`, znak Kręgu, `CIRCLE II`,
 #      `THRESHOLD 125 YEARS`, zasada Kręgu, 4 kafle progów Niepokoju następnego Kręgu (oko etapu, `20%`, liczba Kajdan,
 #      nazwa etapu, zdanie), dymek demona i `CONTINUE · DESCEND` → napisy końcowe (CreditsRoll, Z17/D211) →
@@ -33,7 +33,7 @@ var _line_i := 0
 var _shown_line := -1
 var _phase := 3
 var _avatar: TextureRect
-var _avatar_anim := UiAnim.new()
+var _avatar_motion := DemonMotion.new(null, Vector2(0.5, 0.5), false)
 var _type_t := 0.0
 var _typing := false
 var _scene: Control
@@ -76,7 +76,7 @@ func _ready() -> void:
 	add_child(dim)
 	_scene = _layer()
 	_circle = _layer()
-	add_child(_avatar_anim)
+	add_child(_avatar_motion)
 	_build()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -112,15 +112,13 @@ func _process(delta: float) -> void:
 		_talk(false)
 
 
-## Usta demona w awatarze: taśma fazy (`demon_avatar_angry_talk[_p2|_p3]`) w czasie pisania, potem miniatura v3.
+## Awatar demona: miniatura fazy; w czasie pisania `DemonMotion` angry_talk (nowy styl 22.11 zamiast taśmy).
 func _talk(on: bool) -> void:
 	if _avatar == null:
 		return
-	if on and UiAssets.show_in(_avatar, _avatar_anim, ShackleBits.demon_anim("demon_avatar_angry_talk", _phase),
-			AVATAR):
-		return
-	_avatar_anim.stop()
 	UiAssets.fit(_avatar, ShackleBits.demon_art("demon_veiled_mini_angry", _phase), AVATAR)
+	_avatar_motion.set_angry(on)
+	_avatar_motion.talk(on)
 
 
 ## Widok: lines [klucze], circle, next_circle, unlocked, threshold, threshold_next, years_peak, rule_key, rule_args,
@@ -243,7 +241,7 @@ func _speech_row(main: bool) -> Control:
 	row.add_child(sp)
 	if main:
 		_avatar = pic
-		_avatar_anim.target = pic
+		_avatar_motion.target = pic
 		_step = UiBits.label("", &"LabelSpeechWho")
 		who.add_child(_step)
 		_line = l

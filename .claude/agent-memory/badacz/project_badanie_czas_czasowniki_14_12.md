@@ -1,0 +1,17 @@
+---
+name: project-badanie-czas-czasowniki-14-12
+description: Badanie 2026-12-14 „co czas robi poza cyklem fal” – 12 wzorców (przewiń, opóźnij falę, drzwi na czas, dojrzewanie/duch, Zbiornik zamrożeń, wynajem Maszyn, Nadgodziny, Pijawka, cofanie Lat, Danina, Lichwa/Paradox, czas jako wynik); wynik tylko w odpowiedzi
+metadata:
+  type: project
+---
+
+Zlecenie Reżysera 2026-12-14 (pytanie autora: „jak wykorzystać czas – czy to tylko cykl fal?”). **Bez plików w repo** – raport przez SubagentHandback.
+
+**Diagnoza z `data/balance.json` + `hourglass.gd`:** czas już robi ~9 rzeczy (ceny w s, kill bonus cap 15 s/min, blood_to_sand, Fiolka/Knot/Kredyt = KUP CZAS po rosnącej cenie jak posąg HMH, Pożyczka +2:00/−2:30 po 3:00, Długa Noc sand_on_credit, Zatrzymana Klepsydra `stilled_s` 45 jako karta, Okup/Upust/Klatka/Pośpiech = mnożniki tempa, boosty 15–30 s, Danina 90 s → min 60 z karą rosnącą, oferty TTL 20 s, K4 wycena ×1,25/5 min, pauza tylko nakładki – D237). **Brakuje czasowników gracza:** przewiń/×2, opóźnij/szarpnij falę, zdąż (drzwi na czas), zostań dłużej (duch), zamroź z zasobu, wynajmij (Rental/Perishable), przepracuj (Nadgodziny), cofnij Lata jawnie, czas jako wynik.
+
+**Fakty kluczowe (źródła w raporcie):** Dome Keeper Repellent 0,25 cyklu / Furnace 8 s + 6 s/żelazo / Teleporter 6→3→1 s (wiki.gg); Dead Cells drzwi 2/8/15/19,5/26 min, sklepy nie liczą się (wiki.gg); Isaac Boss Rush ≤ 20, Hush ≤ 30 min (wiki.gg + forum); Spelunky 2 duch 3:00, klejnoty → diamenty, koniczyna +2 min (fragmenty); Balatro Rental $3/rundę, Perishable 5 rund, po 30 % (balatrowiki Stickers); CloverPit termin 3 rundy, dług 75/200/666/2222…, odsetki 7 % depozytu/rundę, Deadline Bonus = monety na 3 spiny (cloverpit.wiki.gg/ATM); DD Stygian 86 tyg./12 zgonów, Bloodmoon 100/16 (wiki.gg); Cookie Clicker Wrinkler 5 % CpS → ×1,1, max 10 (14); Sugar Lump ~24 h realne, 50 % pudła wcześniej; Majora 54 min/3 dni, bank trzyma rupie przez reset (fragmenty zeldawiki); HMH posąg drożeje, czas stoi w wioskach (Wikipedia, bez cen); Minit 60 s, przedmioty zostają; PoP Sand Tanks 1 zbiornik/moc, rewind 10 s; The Longing 400 dni realnych, czytanie/rysowanie przyspiesza; Increlution auto-pauza przy pustej kolejce; Cultist Time Passes 1 Funds/60 s (fragment); Papers Please ≈ 5–5,5 min/dzień (własne wyliczenie ze speedrunu 2:47:08/31 dni); Frostpunk zmiana 24 h, 2. użycie = śmierć, cooldown 18 h (fan wiki); TOME Paradox > 300 moc + anomalie (te4.org); Reigns karta = rok, „rzadko > 30 lat” (App Store/recenzje); XCOM 2 Avatar = „zegar zagłady”, sabotaż cofa (Wikipedia); Hades Chaos klątwa 2–5 spotkań (źródła sprzeczne). **Brak źródeł:** Idle Loops (mana = czas), AD Black Hole, HMH ceny posągu, Loop Hero pauza (tylko fragmenty).
+
+**Why:** autor chce, by czas był czymś więcej niż metronomem fal; poprzednie badania (30.11 zegar, 14.12 slot) nie odpowiadały na „co gracz może zrobić z czasem”.
+**How to apply:** przy pytaniach o czas – najpierw lista czasowników (co gracz może zrobić z czasem), potem liczby; najtańsze wejścia: przewiń (W1), Zasuwa Zsypu (W2), Zbiornik zamrożeń z `stop_for_ticks` (W5), czas jako wynik (W12). Konflikt otwarty: Poborca przy Ladzie (W4, wzmacnia D237) vs rekomendacja 30.11 (pauza poza Piwnicą).
+
+Powiązane: [[project-badanie-czas-jako-waluta-30-11]], [[project-badanie-slot-czas-klasy-14-12]], [[project-badanie-dynamika-27-11]], [[project-badanie-demon-wierzyciel-30-11]], [[reference-zrodla-gier]].

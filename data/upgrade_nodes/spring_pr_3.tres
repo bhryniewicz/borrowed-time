@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_pr_3"
+branch = &"spring"
+lane = 2
+ring = 3
+kind = &"normal"
+style = &"cond"
+planned = false
+rank = 4
+code = &"pr"
+currency = &"souls"
+cost_blood = 0
+cost_souls = 165
+cost_sand_s = 0
+stat = &""
+op = &"add"
+value = 0.0
+shown = 0.0
+unit = ""
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"spring_pr_2", &"spring_pr_4"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([{
+"effect": {
+"n": 1,
+"type": "next_trial_points",
+"value": 6
+},
+"event": "trial_resolved",
+"type": "event_hook",
+"where": {
+"survived": false
+}
+}])
+name_key = "NODE_SPRING_PR_3_NAME"
+icon_id = &"icon_cog_weight"
+pos = Vector2(226, 406)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · EN: BAD LUCK CHARM · PL: TALIZMAN PECHA · N13 · ROBOCZE"

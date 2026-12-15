@@ -184,7 +184,7 @@ func setup(m: Dictionary) -> void:
 	art = def.art_id if def != null else &""
 	tooltip_text = tr(def.name_key) if def != null else ""
 	var e := UiAssets.entry(art)
-	_v6 = String(e.get("style", "")) == "v6"
+	_v6 = UiAssets.is_v6(art)
 	_zoom = float(e.get("floor_scale", 1.0)) if _v6 else 1.0
 	_lift = 0.0
 	if _v6:  # pasek BAR_GAP px nad górą bryły (obrys alfa idle ×_zoom), nie w stałym BAR_Y nad płytą

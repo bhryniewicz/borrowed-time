@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spring_so_4"
+branch = &"spring"
+lane = 1
+ring = 4
+kind = &"normal"
+style = &"flaw"
+planned = false
+rank = 5
+code = &"so"
+currency = &"souls"
+cost_blood = 0
+cost_souls = 265
+cost_sand_s = 0
+stat = &"survivor_chance_add"
+op = &"add"
+value = 6.0
+shown = 6.0
+unit = "pts"
+extra = Array[Dictionary]([{
+"op": "mult",
+"shown": 10.0,
+"stat": "machine_cycle_mult_penance",
+"unit": "%",
+"value": 1.1
+}])
+neighbors = Array[StringName]([&"spring_bl_4", &"spring_keystone", &"spring_pr_4", &"spring_so_3"])
+one_way_to = Array[StringName]([&"spring_keystone"])
+requires_all = Array[StringName]([&"spring_so_3", &"spring_bl_4", &"spring_pr_4"])
+effects = Array[Dictionary]([])
+name_key = "NODE_SPRING_SO_4_NAME"
+icon_id = &"icon_cog_aureola"
+pos = Vector2(178, 350)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · EN: LAST RITES · PL: OSTATNIE NAMASZCZENIE · ROBOCZE"

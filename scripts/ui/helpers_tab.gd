@@ -86,11 +86,12 @@ func _row(h: Dictionary, acts: Array) -> Control:
 	var stl := UiBits.label(SurvivorBits.state_text(h), &"LabelLabel", Pal.FLESH if bad else Pal.BONE_SHADE)
 	stl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	st.add_child(stl)
-	var up := UiBits.label(SurvivorBits.upkeep_text(h), &"LabelLabel", Pal.FLESH_DARK)
-	up.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	st.add_child(up)
 	row.add_child(st)
 	col.add_child(row)
+	# rama panelu 19.11.2026 (lista 320 px): utrzymanie osobną linią pod wierszem, do prawej – nie poszerza listy
+	var up := UiBits.label(SurvivorBits.upkeep_text(h), &"LabelLabel", Pal.FLESH_DARK)
+	up.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	col.add_child(up)
 	if selected == hid:
 		var bonus := SurvivorBits.bonus_text(h)
 		if bonus != "":

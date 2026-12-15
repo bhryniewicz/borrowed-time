@@ -119,7 +119,8 @@ func run(args: PackedStringArray) -> int:
 ## + bot.envelope_step() (M8: stol Koperty, Drobny Druk, Reka, zakup)
 ## + bot.economy_step() (M4: Lada/Zaplecze wg polityki bota) + bot.schematic_step() (M5: Stol, oferta, tier II/III)
 ## + bot.helper_step() (M6: Ocaleni, Chor, Alembik, pomocnicy) + bot.trophy_step() (M7: Trofea, Haki, Tlum/Sito)
-## + bot.upgrade_step() (M10: drzewko Maszyny – buy_upgrade wg upgrade_policy) →
+## + bot.upgrade_step() (M10: drzewko Maszyny – buy_upgrade wg upgrade_policy)
+## + bot.trough_step() (P-100 A: Koryto – trough_pick / trough_deepen; przy wylaczonym Korycie nic) →
 ## life_settled → bot.on_life_settled (zakupy na Drzewie Blizn, M3 – takze po ostatnim zyciu).
 ## {ok, lives: [summary + perks_bought, scars_left], ticks_total}.
 func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
@@ -159,6 +160,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 				bot.trophy_step()
 			if Run.is_alive:
 				bot.upgrade_step()
+			if Run.is_alive:
+				bot.trough_step()
 		var summary := GameAPI.last_summary.duplicate(true)
 		# M11: plansze odblokowania postaci (continue_unlock) przed zakupami na Drzewie Blizn.
 		bot.between_step()

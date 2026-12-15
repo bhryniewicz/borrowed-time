@@ -196,18 +196,24 @@ func _snap() -> Dictionary:
 func refresh() -> void:
 	var snap := _snap()
 	var sc: Dictionary = snap.get("schematics", {})
-	var sig := JSON.stringify(sc) + selected + str(_cry_sel) + str(snap.get("blood", 0)) + str(snap.get("souls", 0)) \
+	_nodes.clear()
+	for n: Dictionary in sc.get("nodes", []):
+		_nodes[str(n["id"])] = n
+	if not _nodes.has(selected):  # wybór przed sygnaturą – inaczej pierwsze odświeżenie po otwarciu przebudowuje 2×
+		selected = _first_pick()
+		_cry_sel.clear()
+	# Odliczania (`next_offer_s`, `offer.left_s`) płyną co tik (D237: czas leci zawsze) i nie są na tym ekranie –
+	# w sygnaturze przebudowywały świat co klatkę, kasując BUY / węzły między wciśnięciem a puszczeniem myszy.
+	var sc_sig := sc.duplicate()
+	sc_sig.erase("next_offer_s")
+	sc_sig["offer"] = (sc.get("offer", {}) as Dictionary).get("ids", [])
+	var sig := JSON.stringify(sc_sig) + selected + str(_cry_sel) + str(snap.get("blood", 0)) + str(snap.get("souls", 0)) \
 		+ str(snap.get("scrap", 0)) + JSON.stringify(snap.get("crystals", {})) \
 		+ TranslationServer.get_locale()
 	if sig == _sig:
 		return
 	_sig = sig
-	_nodes.clear()
-	for n: Dictionary in sc.get("nodes", []):
-		_nodes[str(n["id"])] = n
 	_layout()
-	if not _nodes.has(selected):
-		selected = _first_pick()
 	_build_world()
 	_build_top(snap)
 	_build_side(snap)

@@ -1,6 +1,9 @@
 # Wezel (zebatka) drzewka Maszyny – data/upgrade_nodes/<id>.tres (M10, U1, D3, perki/02 §2, §4.1).
-# Pliki GENEROWANE: tools/data/gen_upgrade_nodes.py z tabeli docs/perki/02_drzewko_maszyny.md (D39) – nie edytuj
-# recznie (zmiana tabeli = regeneracja). Klasa – Mechanik; tresc (stat, wartosc, nazwa) – Projektant perkow.
+# Pliki GENEROWANE: tools/data/gen_upgrade_nodes.py z tabeli docs/perki/02_drzewko_maszyny.md (D39; do czasu tabeli
+# D269 – szkielet tests/fixtures/upgrade_nodes_skeleton.md) – nie edytuj recznie (zmiana tabeli = regeneracja).
+# D269 (21.11.2026): 4 galezie × 5 pierscieni × 3 tory + KEYSTONE = 64, waluta per wezel (currency), styl plytki
+# (style) i wezly planowane (planned – efekt zamowiony, wezel widoczny i niekupowalny, nie blokuje toru).
+# Klasa – Mechanik; tresc (stat, wartosc, nazwa) – Projektant perkow.
 # Kod nie zalezy od tresci: stat to StringName z data/stats.json, efekt nakladany przez EffectSystem (typ
 # upgrade_stat_mod, zrodlo node:<id>). Stan wezla (installed/available/poor/locked) liczy UpgradeTreeSystem.
 # Specyfikacja: docs/mechaniki/03_maszyny.md §11, docs/mechaniki/API.md §2.5.
@@ -9,12 +12,18 @@ extends Resource
 
 const BRANCHES: Array[StringName] = [&"drive", &"spring", &"hook", &"floor"]
 const KINDS: Array[StringName] = [&"hub", &"normal", &"notable", &"keystone"]
-const OPS: Array[StringName] = [&"add", &"mult", &"set"]
+const OPS: Array[StringName] = [&"add", &"mult", &"layer", &"set"]
 const STATUSES: Array[StringName] = [&"placeholder", &"draft", &"ready"]
+## D269: charakter wezla (ksztalt plytki – Grafik): flat (plaski, kolo) | cond (warunkowy, szesciokat) | flaw (z wada,
+## kwadrat) | notable | keystone. Hub: pusty.
+const STYLES: Array[StringName] = [&"flat", &"cond", &"flaw", &"notable", &"keystone"]
+const NORMAL_STYLES: Array[StringName] = [&"flat", &"cond", &"flaw"]
+const CURRENCIES: Array[StringName] = [&"blood", &"souls"]
+const STATUS_IMPLEMENTED := "implemented"
 const MAX_RANK := 5
 const LANES := 3
 
-## drive_sp_3, drive_notable, hook_keystone, hub.
+## drive_tm_3, spring_so_3 (NOTABLE), hook_keystone, hub (D269: <gałąź>_<tor>_<k>).
 @export var id: StringName = &""
 ## drive | spring | hook | floor (hub: pusty).
 @export var branch: StringName = &""
@@ -24,14 +33,21 @@ const LANES := 3
 @export var ring: int = -1
 ## hub | normal | notable | keystone.
 @export var kind: StringName = &"normal"
+## D269: flat | cond | flaw | notable | keystone (STYLES; notable/keystone = kind). Hub: pusty.
+@export var style: StringName = &"flat"
+## D269 etap 1: wezel [N] – efekt zamowiony u Mechanika (stat spoza rejestru albo typ planned w effects_catalog.json).
+## Widoczny w drzewku, niekupowalny (stan/powod planned), NIE blokuje toru (UpgradeTreeSystem.reachable traktuje go
+## jak spelniony, gdy sam jest osiagalny). Zdjecie flagi = wezel kupowalny (wtedy efekty musza byc implemented).
+@export var planned: bool = false
 ## Ranga I–V (kolor ramki: ash-light, flesh-dark, flesh, blood, alarm); hub 0.
 @export_range(0, 5) var rank: int = 1
 ## Kod toru (hs, sp, dc, bc, bl, tt, rg, wv, so, tr, sv, at) albo keystone/notable – teksty STAT_<KOD>_*.
 @export var code: StringName = &""
-## D255 (15.11.2026): cena w walucie galezi (upgrade_tree.currency_by_branch: drive/floor Krew, spring/hook Dusze) –
-## dokladnie jedno z cost_blood / cost_souls > 0; cost_sand_s = doplata piasku (NOTABLE 15 s, KEYSTONE 45 s, zwykle 0).
-## Generator wpisuje wzor price_mode currency (balance.json → upgrade_tree); UpgradeTreeSystem bierze ceny z tych pol
-## tylko przy price_mode = "node" – inaczej ze wzoru (currency; formula = dawna cena w piasku). # ROBOCZE
+## D269 (21.11.2026; zastepuje D255 currency_by_branch): waluta ceny PER WEZEL – blood | souls (kolumna cur tabeli).
+@export var currency: StringName = &""
+## Dokladnie jedno z cost_blood / cost_souls > 0 (= currency); cost_sand_s = doplata piasku (NOTABLE 15 s, KEYSTONE
+## 45 s, zwykle 0). Generator wpisuje cene trybu currency (balance.json → upgrade_tree.ring_cost_<waluta>[k],
+## notable_cost_*, keystone_cost_*); UpgradeTreeSystem bierze ceny z tych pol tylko przy price_mode = "node". # ROBOCZE
 @export var cost_blood: int = 0
 @export var cost_souls: int = 0
 @export var cost_sand_s: int = 0
@@ -76,6 +92,22 @@ func is_hub() -> bool:
 	return kind == &"hub"
 
 
+## D269: wezel warunkowy (style cond) – UI pokazuje zeton stanu (nodes[].active/.counter).
+func is_conditional() -> bool:
+	return style == &"cond"
+
+
+## Typy efektow wezla razem z zagniezdzonymi (event_hook / periodic → effect) – kontrola katalogu.
+func effect_types() -> Array[String]:
+	var out: Array[String] = []
+	for e in effects:
+		out.append(str(e.get("type", "")))
+		var inner: Variant = e.get("effect", null)
+		if inner is Dictionary:
+			out.append(str((inner as Dictionary).get("type", "")))
+	return out
+
+
 ## Wszystkie mody wezla: glowny + extra (bez glownego przy pustym stat).
 func mods() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -90,6 +122,7 @@ func mods() -> Array[Dictionary]:
 func to_json() -> Dictionary:
 	return {
 		"id": String(id), "branch": String(branch), "lane": lane, "ring": ring, "kind": String(kind), "rank": rank,
+		"style": String(style), "planned": planned, "currency": String(currency),
 		"code": String(code), "stat": String(stat), "op": String(op), "value": value, "shown": shown, "unit": unit,
 		"extra": extra.duplicate(true), "neighbors": neighbors.map(func(n: StringName) -> String: return String(n)),
 		"one_way_to": one_way_to.map(func(n: StringName) -> String: return String(n)),
@@ -109,9 +142,19 @@ func _validate() -> PackedStringArray:
 	if not STATUSES.has(status):
 		out.append("status '%s' spoza %s" % [status, STATUSES])
 	if kind == &"hub":
-		if branch != &"" or stat != &"" or cost_sand_s != 0 or cost_blood != 0 or cost_souls != 0:
-			out.append("hub bez galezi, statu i ceny")
+		if branch != &"" or stat != &"" or cost_sand_s != 0 or cost_blood != 0 or cost_souls != 0 or planned:
+			out.append("hub bez galezi, statu, ceny i planned")
 		return out
+	if not STYLES.has(style):
+		out.append("style '%s' spoza %s" % [style, STYLES])
+	elif kind == &"normal" and not NORMAL_STYLES.has(style):
+		out.append("wezel normal ma style flat | cond | flaw (jest '%s')" % style)
+	elif kind != &"normal" and style != kind:
+		out.append("%s ma style %s (jest '%s')" % [kind, kind, style])
+	if not CURRENCIES.has(currency):
+		out.append("currency '%s' spoza %s (D269)" % [currency, CURRENCIES])
+	elif (currency == &"blood" and cost_souls > 0) or (currency == &"souls" and cost_blood > 0):
+		out.append("cena w innej walucie niz currency '%s'" % currency)
 	if not BRANCHES.has(branch):
 		out.append("branch '%s' spoza %s" % [branch, BRANCHES])
 	if kind == &"keystone":
@@ -139,6 +182,17 @@ func _validate() -> PackedStringArray:
 	for e in effects:
 		if str(e.get("type", "")) == "":
 			out.append("efekt bez type")
+	# D269: kupowalny wezel tylko z efektami implemented; planowany – typy musza byc w katalogu (planned albo
+	# implemented). Staty spoza rejestru (zamowione) sprawdza DB._validate_m10 (planowanym wolno).
+	var catalog := _catalog_status()
+	if not catalog.is_empty():
+		for t in effect_types():
+			if t == "":
+				continue
+			if not catalog.has(t):
+				out.append("efekt '%s' spoza effects_catalog.json" % t)
+			elif not planned and catalog[t] != STATUS_IMPLEMENTED:
+				out.append("kupowalny wezel z efektem '%s' (%s) – ustaw planned albo zaimplementuj" % [t, catalog[t]])
 	for m in mods():
 		if not OPS.has(StringName(str(m["op"]))):
 			out.append("op '%s' spoza %s" % [m["op"], OPS])
@@ -146,4 +200,13 @@ func _validate() -> PackedStringArray:
 		out.append("wezel %s bez statu i efektow (status placeholder albo stat/effects)" % status)
 	if name_key == "":
 		out.append("brak name_key")
+	return out
+
+
+## {typ: status} z data/effects_catalog.json (pusty, gdy DB jeszcze bez katalogu).
+static func _catalog_status() -> Dictionary:
+	var out := {}
+	for e: Variant in DB.effects:
+		if e is Dictionary:
+			out[str((e as Dictionary).get("id", ""))] = str((e as Dictionary).get("status", ""))
 	return out

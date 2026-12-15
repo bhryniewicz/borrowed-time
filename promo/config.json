@@ -5,7 +5,7 @@
     "url": ""
   },
   "cta": [
-    "WISHLIST SOON",
+    "FOLLOW",
     "LINK IN BIO"
   ],
   "languages": [
@@ -36,5 +36,5 @@
   "font": "assets/fonts/Silkscreen-Regular.ttf",
   "godot": "/opt/homebrew/bin/godot",
   "fps": 30,
-  "endcard_seconds": 1.5
+  "endcard_seconds": 3
 }

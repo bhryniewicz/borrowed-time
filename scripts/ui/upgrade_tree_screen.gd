@@ -1,30 +1,21 @@
-# THE MACHINE – drzewko Maszyny (M10; makieta machine-hd-screen.png / sekcja „Ekrany · Perki w grze” systemu
-# designu – D56; spec docs/grafika/ekrany/upgrade_tree.md; D3, D132). Pełny ekran 1920×1080 nad Piwnicą (TopLayer):
-# górny pasek 96 px, pole rysunku (28,120) 1372×936 z przesuwanym światem 960×700 ×2/×3 (siatka `wall-seam` co 16
-# px rysunku), napęd w środku, 4 gałęzie DRIVE/SPRING/HOOK/FLOOR, 70 zębatek (`GearNode`), rury z piaskiem
-# (`sand_flow.gdshader` w kierunku `run.upgrades.flow`), plakietki wartości i cen, przyciski ×2/×3/CENTER, minimapa,
-# podpowiedzi; prawy panel 492 px: piasek, `NodeCard`, `THIS LIFE · TOTALS`, `BACK TO THE CELLAR`.
-# Dane: `snapshot.run.upgrades` (stany, ceny, flow, totals), definicje węzłów (geometria `pos`, `kind`, `rank`, ikony)
-# z `UpgradeTreeSystem.all_defs()`, akcje `buy_upgrade` (preview: `total`, `why_disabled`). INSTALL / Enter →
-# `GameAPI.decide(buy_upgrade {node})`; BACK / Esc → `close_screen` (pauzę `upgrade_tree` robi akcja).
-# Sterowanie: przeciąganie, kółko = ×2/×3, C = CENTER, strzałki = sąsiad w tym kierunku, Enter = INSTALL.
-# Instalacja: rura od rodzica wypełnia się piaskiem w 5 krokach (`progress` shadera), zębatka zaczyna się kręcić
-# (taśma Animatora), błysk płytki `cog_install_flash` (Animator). „Ogranicz ruch”: rury od razu pełne, wzór stoi,
-# zębatki na klatce 0.
-# E5 (D190, wzorzec v3 `full/upgradetree`, `machine-detail/tree`): pod rurami nowe tło pola
-# `upgrade_tree_field_bg` (ilustracja v3 1364×928, kafelkowana i przesuwana razem z rysunkiem), bez prostokąta
-# `void`; siatka `wall-seam` przygaszona (GRID_A); w górnym pasku awatar demona fazy `run.demon_phase` w ramce `scab`.
-# D241 (feedback 14.11, Q-292): węzły z `requires_all` (tor środkowy na pierścieniach 2/4/6) – zablokowane dostają pod
-# plakietką rząd kwadracików wymagań (wypełniony `blood` = zamontowany, pusty = brak), podpowiedź i karta węzła listę
-# `REQUIRES · n / m` z kwadracikami (wzór Drzewa Blizn); rury jednokierunkowe (`one_way_to`, bok → środek, koniec toru
-# → KEYSTONE) mają strzałkę kierunku `bone` z obrysem `void` na środku najdłuższego odcinka. Wymagania: `requirements`
-# z `preview` akcji `buy_upgrade`, bez akcji – `requires_all` definicji + stany węzłów ze snapshotu (tylko odczyt).
-# D255 (Q-317): ceny w walutach gałęzi – `cost` {blood, souls, sand_s} i `currency` ze snapshotu / `preview` (pole
-# `price` to już tylko dopłata piasku). Plakietka ceny pod węzłem (×3) i karta: chipy `CogBits.cost_row` – kropla
-# Krwi (ramka `blood`) / płomyk Duszy (ramka `bone`) + osobny chip klepsydry przy dopłacie NOTABLE/KEYSTONE; brak
-# środków (`why_disabled` need_blood / need_souls / need_sand) – ta liczba `alarm`. W górnym pasku legenda walut
-# gałęzi (`RED = BLOOD · WHITE = SOULS`): chip waluty z ilością teraz i nazwami gałęzi, które nią płacą (mapa
-# gałąź → waluta z `currency` węzłów snapshotu). Ilość odświeża `currency_changed` bez przebudowy planszy.
+# THE MACHINE – drzewko Maszyny w runie v2 (D269 etap 1, Q-330; spec docs/grafika/ekrany/upgrade_tree.md, propozycja
+# docs/perki/propozycja_2026-11-21_drzewko_w_runie.md §2, §6.2). Pełny ekran 1920×1080 nad Piwnicą (TopLayer), piasek
+# płynie (D237). Układ: górny pasek 96 px; pod nim 4 ZAKŁADKI gałęzi (DRIVE · MACHINES & HANDS, HOOK · THE CHUTE,
+# SPRING · THE HARVEST, FLOOR · THE BACKROOM) z licznikiem zamontowanych; pole (28,192) 1372×864 z JEDNĄ gałęzią bez
+# przewijania i bez minimapy: 3 tory jako kolumny z etykietą toru u góry, pierścienie 0–4 od dołu (napęd na dole w
+# środku), KEYSTONE na górze; płytka węzła ×2 (`GearNode`: kształt = `style`, kolor ramki = `currency`, planned
+# przygaszony), pod płytką nazwa własna + chip ceny (zamontowany: wartość; planowany: NOT YET FORGED); rury z piaskiem
+# (`sand_flow.gdshader` wg `run.upgrades.flow`), strzałki rur jednokierunkowych i kwadraciki wymagań (D241); legenda
+# kształtów i walut w dolnych rogach pola. Prawy panel 492 px: piasek, `NodeCard` (z wierszem `NEXT · …`), panel
+# OBSZARÓW A–H (8 wierszy: nazwa, kwadraciki węzłów, n / m; podpowiedź – zamontowane z wartościami) + wydane Krew /
+# Dusze, `BACK TO THE CELLAR` (mieści się w 1080 px).
+# Dane: `snapshot.run.upgrades` (stany, ceny, `style`, `planned`, `currency`, `active`, `counter`, flow), definicje
+# (`lane`, `ring`, `branch`, ikony) z `UpgradeTreeSystem.all_defs()`; układ na ekranie liczy ten skrypt z `lane`/`ring`
+# (geometria `pos` z generatora służy widokowi całości – mapa po TAB, etap późniejszy). INSTALL / Enter →
+# `GameAPI.decide(buy_upgrade {node})`; BACK / Esc → `close_screen`. UI nic nie liczy z reguł.
+# Sterowanie: klik = wybór, strzałki = sąsiad po rurach w tej gałęzi, Enter = INSTALL, TAB / 1–4 = gałąź.
+# Instalacja (Q-195): rura od rodzica wypełnia się piaskiem w 5 krokach, potem błysk `cog_install_flash` (Animator).
+# „Ogranicz ruch”: rury od razu pełne, wzór stoi, bez błysku.
 class_name UpgradeTreeScreen
 extends Control
 
@@ -32,37 +23,55 @@ signal close_requested
 
 const SAND_FLOW := preload("res://shaders/sand_flow.gdshader")
 const TOP_H := 96
-const FIELD := Rect2(28, 120, 1372, 936)  # z ramką 4 px `ink`
+const TABS := Rect2(28, 104, 1372, 80)
+const FIELD := Rect2(28, 192, 1372, 864)  # z ramką 4 px `ink`
 const FIELD_B := 4
 const SIDE := Rect2(1428, 96, 492, 984)
-const WORLD := Vector2(960, 700)  # rysunek (balance.json → upgrade_tree.geometry)
+const Z := 2  # skala rysunku gałęzi – rury, siatka, pozycje (px rysunku → ekran)
+const NODE_S := 3  # skala płytek węzłów (płytka 24 px rysunku → 72 px ekranu)
 const GRID := 16
-const PIPE := 5  # V, ściana, wnętrze ×2, V (px rysunku)
 const FILL_STEPS := 5
-const FILL_S := 0.625  # Animator, Q-195: 5 kroków × 1/8 s – piasek wpada w rytmie wzoru `sand_flow` (8 kroków/s)
-const LABEL_W := 144
-const MAP_SIZE := Vector2(248, 204)
-const MAP_PAD := Vector2(8, 32)
-const TOTALS_CELL_W := 190  # dwie kolumny w ramce 398 px
-const TOTALS_VALUE_W := 52  # wartość wyrównana do prawej (`-15%`, `+15 S`)
+const FILL_S := 0.625  # Animator, Q-195: 5 kroków × 1/8 s
 const FIELD_BG := &"upgrade_tree_field_bg"
-const GRID_A := 0.35  # siatka rysunku przygaszona na tle v3
 const BADGE := Vector2(72, 72)
+const BRANCH_ORDER: Array[String] = ["drive", "hook", "spring", "floor"]
+## Układ gałęzi (px rysunku ×2 w polu 1364×856): kolumny torów 0/1/2, wiersze pierścieni 0…4 od dołu, KEYSTONE
+## u góry, napęd na dole w środku.
+const LANE_X: Array[int] = [114, 341, 568]
+## Odstępy wierszy (px ekranu): płytka ×3 (72; NOTABLE 90, KEYSTONE 102) + wiersz nazwy 34 – pierścień 3 dalej od
+## sąsiadów (NOTABLE PRASA w SPRING), KEYSTONE dalej od pierścienia 4.
+const RING_Y: Array[int] = [350, 293, 236, 175, 114]
+const KEY_Y := 50
+const HUB_Y := 406
+const BUS_Y := 386  # rura napęd → tory boczne biegnie pod wierszem nazw pierścienia 0, nad legendami
+const MID_X := 341
+const LANE_LABEL_Y := 12  # px ekranu od góry pola
+## Obszary A–H (propozycja D269 §3) – grupowanie węzłów do panelu sum (tylko widok; węzeł spoza listy pomijany).
+const AREAS := {
+	"A": ["drive_tm_2", "drive_hp_0", "drive_hp_1", "drive_hp_2", "drive_hp_3", "drive_hp_4", "drive_keystone"],
+	"B": ["hook_wv_0", "hook_wv_1", "hook_wv_3", "hook_wv_4", "hook_keystone"],
+	"C": ["hook_wv_2", "hook_sz_0", "hook_sz_1", "hook_sz_2", "hook_sz_3", "hook_sz_4"],
+	"D": ["drive_bs_2", "drive_bs_3", "drive_bs_4", "drive_tm_0", "drive_tm_1", "drive_tm_3", "drive_tm_4"],
+	"E": ["hook_dr_0", "hook_dr_1", "hook_dr_2", "hook_dr_4", "spring_so_1", "spring_so_2", "spring_so_4"],
+	"F": ["floor_ch_0", "floor_ch_1", "floor_ch_3", "floor_ch_4", "floor_hk_0", "floor_hk_1", "floor_hk_2",
+		"floor_hk_3", "floor_hk_4", "floor_sc_0", "floor_sc_1", "floor_sc_2", "floor_sc_3", "floor_sc_4",
+		"floor_keystone"],
+	"G": ["drive_bs_0", "drive_bs_1", "hook_dr_3", "spring_bl_3", "spring_pr_4", "floor_ch_2"],
+	"H": ["spring_bl_0", "spring_bl_1", "spring_bl_2", "spring_bl_4", "spring_so_0", "spring_so_3", "spring_pr_0",
+		"spring_pr_1", "spring_pr_2", "spring_pr_3", "spring_keystone"],
+}
 
-var zoom := 3
 var selected := "hub"
+var branch := "drive"
 
 var _defs: Dictionary = {}  # id → to_json() definicji
 var _order: Array[String] = []
 var _states: Dictionary = {}  # id → state
-var _prices: Dictionary = {}
-var _costs: Dictionary = {}  # id → cost {blood, souls, sand_s} (D255)
-var _curs: Dictionary = {}  # id → currency węzła
-var _whys: Dictionary = {}  # id → why_disabled akcji buy_upgrade (need_blood / need_souls / need_sand)
+var _snode: Dictionary = {}  # id → węzeł snapshotu (price, cost, currency, style, planned, active, counter)
+var _whys: Dictionary = {}  # id → why_disabled akcji buy_upgrade (need_blood / need_souls / need_sand / planned)
 var _cur_ls: Dictionary = {}  # waluta → Label ilości w legendzie
 var _flow: Dictionary = {}
 var _up: Dictionary = {}
-var _pan := Vector2.ZERO
 var _clip: Control
 var _bg: TextureRect
 var _world: Control
@@ -71,15 +80,11 @@ var _sand: Control
 var _nodes: Control
 var _labels: Control
 var _fx: Control
+var _tabs: HBoxContainer
 var _top: HBoxContainer
 var _side: VBoxContainer
 var _card: NodeCard
-var _map: MiniMap
-var _zoom_row: HBoxContainer
 var _dirty := true
-var _drag_from := Vector2.INF
-var _drag_pan := Vector2.ZERO
-var _dragged := false
 var _sig := ""  # D237: stan węzłów z ostatniej przebudowy (płynący piasek przebudowuje tylko przy zmianie)
 var _time_ls: Array[Label] = []  # liczniki piasku (górny pasek, panel)
 var _fill: Dictionary = {}  # id węzła → czas od instalacji (s)
@@ -87,25 +92,50 @@ var _sand_rects: Array = []  # [ColorRect, id dziecka, indeks segmentu, liczba s
 var _gears: Dictionary = {}  # id → GearNode
 
 
+## Legenda kształtu płytki (pole, lewy dolny róg): mała płytka `GearNode.shape_rects` ×2 w kolorze `bone-shade`.
+class ShapeMark:
+	extends Control
+	var shape := 0
+	var crack := false
+	var ring := Pal.BONE_SHADE
+	const P := 12
+
+	func _init(sh: int, cr := false, col := Pal.BONE_SHADE) -> void:
+		shape = sh
+		crack = cr
+		ring = col
+		custom_minimum_size = Vector2(P, P) * 2
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+	func _draw() -> void:
+		for l: Array in [[0.0, Pal.INK], [1.0, ring], [2.0, Pal.VOID_2]]:
+			for r: Rect2 in GearNode.shape_rects(shape, P, float(l[0])):
+				draw_rect(Rect2(r.position * 2.0, r.size * 2.0), l[1])
+		if crack:
+			for q: Vector2 in [Vector2(1, 1), Vector2(2, 2), Vector2(2, 3), Vector2(3, 4)]:
+				draw_rect(Rect2(Vector2(P - 1 - q.x, q.y) * 2.0, Vector2(2, 2)), Pal.INK)
+
+
 class PipeLayer:
 	extends Control
 	## {a, b (px rysunku), st: full/open/locked}
 	var segs: Array = []
-	var flanges: Array = []  # [punkt, poziomo?, st]
 	var joints: Array = []  # [punkt, st]
 	var arrows: Array = []  # D241: [punkt, kierunek (oś), st] – rura jednokierunkowa
-	var z := 3
+	var z := 2
 
 	func _draw() -> void:
 		var s := float(z)
-		var seam := Color(Pal.WALL_SEAM, GRID_A)  # E5: siatka przygaszona na tle v3 (bez prostokąta `void`)
+		var seam := Pal.VOID_2  # E5: siatka przygaszona na tle v3 – czysty token (≈ dawny wall-seam 35% na tle ~#191619)
+		var w := size / s
 		var gx := 0
-		while gx * GRID <= WORLD.x:
-			draw_rect(Rect2(Vector2(gx * GRID, 0) * s, Vector2(1, WORLD.y) * s), seam)
+		while gx * GRID <= w.x:
+			draw_rect(Rect2(Vector2(gx * GRID, 0) * s, Vector2(1, w.y) * s), seam)
 			gx += 1
 		var gy := 0
-		while gy * GRID <= WORLD.y:
-			draw_rect(Rect2(Vector2(0, gy * GRID) * s, Vector2(WORLD.x, 1) * s), seam)
+		while gy * GRID <= w.y:
+			draw_rect(Rect2(Vector2(0, gy * GRID) * s, Vector2(w.x, 1) * s), seam)
 			gy += 1
 		var order := {"locked": 0, "open": 1, "full": 2}
 		var sorted := segs.duplicate()
@@ -114,7 +144,6 @@ class PipeLayer:
 			_casing(sg, s)
 		for sg: Dictionary in sorted:
 			_inner(sg, s)
-		# E5b (v3): bez kołnierzy przy węzłach – rury wchodzą prosto pod bolce kafla
 		for j: Array in joints:
 			var p2: Vector2 = j[0]
 			draw_rect(Rect2((p2 - Vector2(3, 3)) * s, Vector2(7, 7) * s), Pal.VOID)
@@ -124,7 +153,7 @@ class PipeLayer:
 			_chevron(ar[0], ar[1], s, 4, Pal.VOID)
 			_chevron(ar[0], ar[1], s, 3, Pal.BONE)
 
-	## Grot w kierunku `d` (oś): kolumny 1 px wzdłuż `d`, połowa wysokości maleje o 1 – czubek w `c + d × (half − 1)`.
+	## Grot w kierunku `d` (oś): kolumny 1 px wzdłuż `d`, połowa wysokości maleje o 1.
 	func _chevron(c: Vector2, d: Vector2, s: float, half: int, col: Color) -> void:
 		var pr := Vector2(-d.y, d.x)
 		for k in half + 1:
@@ -135,12 +164,11 @@ class PipeLayer:
 			var r := Rect2(Vector2(minf(a.x, b.x), minf(a.y, b.y)), (b - a).abs() + Vector2.ONE)
 			draw_rect(Rect2(r.position * s, r.size * s), col)
 
-	## E5b (v3): połączenie zamontowanych węzłów – „lina” w kolorze kości (ściany `bone-shade`, wnętrze – piasek
-	## w kolorach kości); pozostałe – ciemna rura żelazna `panel` bez kreskowania.
+	## E5b (v3): połączenie zamontowanych węzłów – „lina” w kolorze kości; pozostałe – ciemna rura żelazna `panel`.
 	static func _wall(st: String) -> Color:
 		return Pal.BONE_SHADE if st == "full" else Pal.PANEL
 
-	## Prostokąt rury wzdłuż odcinka: wiersze −2…+2 wokół osi, końce przedłużone o 2 px (zagięcia).
+	## Prostokąt rury wzdłuż odcinka: wiersze lo…hi wokół osi, końce przedłużone o `ext` (zagięcia).
 	static func box(a: Vector2, b: Vector2, lo: int, hi: int, ext: int) -> Rect2:
 		if is_equal_approx(a.y, b.y):
 			var x0 := minf(a.x, b.x) - ext
@@ -160,44 +188,17 @@ class PipeLayer:
 		draw_rect(Rect2(r.position * s, r.size * s), Pal.PANEL if st == "locked" else Pal.VOID_2)
 
 
-class MiniMap:
-	extends Control
-	signal jump(world_px: Vector2)
-	var dots: Array = []  # [pos rysunku, kolor, rozmiar]
-	var view := Rect2()  # widoczny wycinek w px rysunku
-
-	func area() -> Rect2:
-		return Rect2(MAP_PAD, size - MAP_PAD - Vector2(8, 8))
-
-	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Pal.INK)
-		draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), Pal.VOID_2)
-		var a := area()
-		var k := minf(a.size.x / WORLD.x, a.size.y / WORLD.y)
-		var o := a.position + (a.size - WORLD * k) * 0.5
-		for d: Array in dots:
-			var p: Vector2 = o + (d[0] as Vector2) * k
-			var sz := float(d[2])
-			draw_rect(Rect2((p - Vector2(sz, sz) * 0.5).floor(), Vector2(sz, sz)), d[1])
-		var v := Rect2(o + view.position * k, view.size * k).intersection(Rect2(a.position - Vector2(2, 2),
-			a.size + Vector2(4, 4)))
-		for e: Rect2 in GearNode._ring(Rect2(v.position.floor(), v.size.floor()), 2.0):
-			draw_rect(e, Pal.BONE)
-
-	func _gui_input(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
-				and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-			var a := area()
-			var k := minf(a.size.x / WORLD.x, a.size.y / WORLD.y)
-			var o := a.position + (a.size - WORLD * k) * 0.5
-			jump.emit(((e as InputEventMouseButton).position - o) / k)
-			accept_event()
-
-
 func setup(args: Dictionary) -> void:
 	var m := str(args.get("node", ""))
 	if m != "":
 		selected = m
+		var b := str((_defs.get(m, {}) as Dictionary).get("branch", m.get_slice("_", 0)))
+		if b in BRANCH_ORDER:
+			branch = b
+	var bb := str(args.get("branch", ""))
+	if bb in BRANCH_ORDER:
+		branch = bb
+	_dirty = true
 
 
 func _ready() -> void:
@@ -211,6 +212,10 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	_tabs = UiBits.hbox(8)
+	_tabs.position = TABS.position
+	_tabs.size = TABS.size
+	add_child(_tabs)
 	_build_field()
 	add_child(_top_bar())
 	_build_side()
@@ -220,7 +225,6 @@ func _ready() -> void:
 	EventBus.sand_changed.connect(_on_sand)
 	EventBus.currency_changed.connect(_on_currency)
 	EventBus.upgrade_installed.connect(_on_installed)
-	_center_on(_pos(selected))
 	refresh()
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
@@ -228,8 +232,6 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_dirty = true
-	elif what == NOTIFICATION_VISIBILITY_CHANGED:
-		_end_drag()
 
 
 ## D237: piasek płynie (`flow` 4×/s) – licznik `m:ss` bez przebudowy; plansza tylko gdy zmienił się stan węzłów.
@@ -256,7 +258,7 @@ func _update_legend() -> void:
 			l.text = str(Run.blood if cur == "blood" else Run.souls)
 
 
-## Stan węzłów + dostępność `buy_upgrade` (np. `poor`, gdy piasek spadł poniżej ceny) – tylko odczyt.
+## Stan węzłów + dostępność `buy_upgrade` – tylko odczyt.
 func _nodes_sig() -> String:
 	var up: Dictionary = (Run.snapshot() if Run.is_alive else {}).get("upgrades", {})
 	var acts := PackedStringArray()
@@ -285,15 +287,11 @@ func refresh() -> void:
 	var snap := Run.snapshot() if Run.is_alive else {}
 	_up = snap.get("upgrades", {})
 	_states.clear()
-	_prices.clear()
-	_costs.clear()
-	_curs.clear()
+	_snode.clear()
 	_whys.clear()
 	for n: Dictionary in _up.get("nodes", []):
 		_states[str(n["id"])] = str(n.get("state", "locked"))
-		_prices[str(n["id"])] = float(n.get("price", 0))
-		_costs[str(n["id"])] = n.get("cost", {})
-		_curs[str(n["id"])] = str(n.get("currency", ""))
+		_snode[str(n["id"])] = n
 	for a: Dictionary in GameAPI.available_actions():
 		if a["id"] == &"buy_upgrade" and not bool(a.get("enabled", false)):
 			_whys[str(a["params"].get("node", ""))] = str(a.get("why_disabled", ""))
@@ -302,18 +300,27 @@ func refresh() -> void:
 	_time_ls.clear()
 	if not _defs.has(selected):
 		selected = "hub"
+	if selected != "hub" and _branch_of(selected) != branch:
+		branch = _branch_of(selected)
+	_build_tabs()
 	_build_world()
 	_build_top()
 	_build_panel()
 
 
+func _branch_of(id: String) -> String:
+	return str((_defs.get(id, {}) as Dictionary).get("branch", ""))
+
+
+## Definicja + pola snapshotu (stan, cena, waluta, styl, planned, active, counter).
 func _node(id: String) -> Dictionary:
 	var n: Dictionary = (_defs.get(id, {}) as Dictionary).duplicate()
 	n["state"] = _states.get(id, "installed" if id == "hub" else "locked")
-	n["price"] = _prices.get(id, float(n.get("cost_sand_s", 0)))
-	if _costs.has(id):
-		n["cost"] = _costs[id]
-		n["currency"] = _curs.get(id, "")
+	n["price"] = float(n.get("cost_sand_s", 0))
+	var sn: Dictionary = _snode.get(id, {})
+	for k: String in ["price", "cost", "currency", "style", "planned", "active", "counter"]:
+		if sn.has(k):
+			n[k] = sn[k]
 	n["installed_count"] = int(_up.get("count", 0))
 	return n
 
@@ -325,25 +332,151 @@ func _action(id: String) -> Dictionary:
 	return {}
 
 
-## Węzeł do karty: preview akcji (available/poor – z `total`), inaczej definicja + `total_preview` systemu.
+## Węzeł do karty: preview akcji (available/poor/planned – z `total`), inaczej definicja + `total_preview` systemu;
+## + `next_name` (następny pierścień toru – zapowiedź `NEXT · …`).
 func _card_node(id: String) -> Dictionary:
 	var act := _action(id)
+	var n: Dictionary
 	if not act.is_empty():
-		var n: Dictionary = (act.get("preview", {}) as Dictionary).duplicate()
+		n = (act.get("preview", {}) as Dictionary).duplicate()
 		n["installed_count"] = int(_up.get("count", 0))
-		return n
-	var n2 := _node(id)
-	if Run.upgrades != null and id != "hub":
-		n2["total"] = Run.upgrades.total_preview(StringName(id))
-	return n2
+		var sn: Dictionary = _snode.get(id, {})
+		for k: String in ["active", "counter", "style", "planned"]:
+			if sn.has(k) and not n.has(k):
+				n[k] = sn[k]
+	else:
+		n = _node(id)
+		if Run.upgrades != null and id != "hub":
+			n["total"] = Run.upgrades.total_preview(StringName(id))
+	var nx := _next_in_lane(id)
+	if nx != "":
+		n["next_name"] = CogBits.name_of(_node(nx))
+		n["next_planned"] = bool(_node(nx).get("planned", false))
+	return n
 
 
+## Następny węzeł toru (ring + 1; po pierścieniu 4 – KEYSTONE gałęzi). Tylko geometria definicji.
+func _next_in_lane(id: String) -> String:
+	var d: Dictionary = _defs.get(id, {})
+	if d.is_empty() or str(d.get("kind", "")) in ["hub", "keystone"]:
+		return ""
+	var b := str(d.get("branch", ""))
+	var ln := int(d.get("lane", -1))
+	var k := int(d.get("ring", 0)) + 1
+	for oid: String in _order:
+		var o: Dictionary = _defs[oid]
+		if str(o.get("branch", "")) != b:
+			continue
+		if int(o.get("lane", -1)) == ln and int(o.get("ring", -1)) == k:
+			return oid
+		if str(o.get("kind", "")) == "keystone" and k > 4:
+			return oid
+	return ""
+
+
+## Węzły widoczne w bieżącej zakładce (gałąź + napęd).
+func _visible_ids() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in _order:
+		if id == "hub" or _branch_of(id) == branch:
+			out.append(id)
+	return out
+
+
+## Pozycja węzła w polu gałęzi (px rysunku): kolumna toru, wiersz pierścienia; KEYSTONE u góry, napęd na dole.
 func _pos(id: String) -> Vector2:
-	var p: Array = (_defs.get(id, {}) as Dictionary).get("pos", [WORLD.x / 2, WORLD.y / 2])
-	return Vector2(float(p[0]), float(p[1]))
+	var d: Dictionary = _defs.get(id, {})
+	match str(d.get("kind", "")):
+		"hub":
+			return Vector2(MID_X, HUB_Y)
+		"keystone":
+			return Vector2(MID_X, KEY_Y)
+	var ln := clampi(int(d.get("lane", 1)), 0, 2)
+	var k := clampi(int(d.get("ring", 0)), 0, RING_Y.size() - 1)
+	return Vector2(LANE_X[ln], RING_Y[k])
 
 
-# --- pole rysunku ----------------------------------------------------------------------------------------------
+# --- zakładki gałęzi -------------------------------------------------------------------------------------------
+
+func _build_tabs() -> void:
+	UiBits.clear(_tabs)
+	for b: String in BRANCH_ORDER:
+		_tabs.add_child(_tab(b))
+
+
+## Zakładka: nazwa gałęzi (Silkscreen 24) + `n / 16` zamontowanych, podtytuł tematu (16). Wybrana: tło `void-2`,
+## ramka `bone-shade`, pasek `blood` u góry; pozostałe: tło `void`, ramka `panel`, tekst `flesh`.
+func _tab(b: String) -> Control:
+	var on := b == branch
+	var box := SchemBits.box(Pal.VOID_2 if on else Pal.VOID, 3, Vector4(16, 8, 16, 6),
+		Pal.BONE_SHADE if on else Pal.PANEL)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	box.tooltip_text = "%s · %s" % [CogBits.branch_name(b), tr("UI_UT_SUB_%s" % b.to_upper())]
+	box.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+				and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_set_branch(b))
+	var col := UiBits.vbox(2)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r := UiBits.hbox(8)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := UiBits.label(CogBits.branch_name(b), &"LabelTitle", Pal.BONE if on else Pal.FLESH)
+	t.uppercase = true
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.add_child(t)
+	var have := 0
+	var total := 0
+	for id: String in _order:
+		if _branch_of(id) == b:
+			total += 1
+			if _states.get(id, "") == "installed":
+				have += 1
+	r.add_child(UiBits.label(tr("UI_UT_TAB_COUNT_FMT").format({"n": have, "total": total}), &"LabelLabel",
+		Pal.BONE_SHADE if on else Pal.FLESH_DARK))
+	col.add_child(r)
+	var sub := UiBits.label(tr("UI_UT_SUB_%s" % b.to_upper()), &"LabelLabel", Pal.BONE_SHADE if on else Pal.FLESH_DARK)
+	sub.uppercase = true
+	col.add_child(sub)
+	box.add_child(col)
+	if on:
+		var bar := ColorRect.new()
+		bar.color = Pal.BLOOD
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.custom_minimum_size = Vector2(0, 4)
+		bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		bar.position = Vector2(0, -3)
+		col.add_child(bar)
+		col.move_child(bar, 0)
+	TutorialHint.tag(box, "upgrade_tab_%s" % b)
+	return box
+
+
+func _set_branch(b: String) -> void:
+	if b == branch or b not in BRANCH_ORDER:
+		return
+	branch = b
+	if selected == "hub" or _branch_of(selected) != b:
+		selected = _first_of(b)
+	refresh()
+
+
+## Wybór po zmianie gałęzi: pierwszy dostępny węzeł gałęzi, inaczej środkowy tor pierścienia 0.
+func _first_of(b: String) -> String:
+	var fallback := ""
+	for id: String in _order:
+		if _branch_of(id) != b:
+			continue
+		var d: Dictionary = _defs[id]
+		if fallback == "" and int(d.get("lane", -1)) == 1 and int(d.get("ring", -1)) == 0:
+			fallback = id
+		if _states.get(id, "") in ["available", "poor"]:
+			return id
+	return fallback if fallback != "" else "hub"
+
+
+# --- pole gałęzi -----------------------------------------------------------------------------------------------
 
 func _build_field() -> void:
 	var frame := Panel.new()
@@ -356,99 +489,55 @@ func _build_field() -> void:
 	_clip.position = FIELD.position + Vector2(FIELD_B, FIELD_B)
 	_clip.size = FIELD.size - Vector2(FIELD_B, FIELD_B) * 2
 	_clip.clip_contents = true
-	_clip.mouse_filter = Control.MOUSE_FILTER_STOP
-	_clip.gui_input.connect(_on_field_input)
+	_clip.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_clip)
-	# tło pola v3 (tileowalne): kafelki przesuwane razem z rysunkiem (`_apply_pan`), zawsze pokrywają całe pole
-	_bg = TextureRect.new()
+	_bg = TextureRect.new()  # tło pola v3 (kafelkowane)
 	_bg.texture = UiAssets.texture(FIELD_BG)
 	_bg.stretch_mode = TextureRect.STRETCH_TILE
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiAssets.apply_filter(_bg, FIELD_BG)
-	_bg.size = _clip.size + _tile() * 2.0
+	_bg.size = _clip.size
 	_clip.add_child(_bg)
 	_world = Control.new()
 	_world.mouse_filter = Control.MOUSE_FILTER_PASS
+	_world.size = _clip.size
 	_clip.add_child(_world)
 	_pipes = PipeLayer.new()
 	_pipes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pipes.size = _clip.size
+	_pipes.z = Z
 	_world.add_child(_pipes)
 	_sand = Control.new()
 	_sand.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_world.add_child(_sand)
+	_labels = Control.new()
+	_labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_labels.size = _clip.size
+	_world.add_child(_labels)
 	_nodes = Control.new()
 	_nodes.mouse_filter = Control.MOUSE_FILTER_PASS
 	_world.add_child(_nodes)
-	_labels = Control.new()
-	_labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_world.add_child(_labels)
 	_fx = Control.new()
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_world.add_child(_fx)
-	# ×2 / ×3 / CENTER – prawy górny róg pola
-	_zoom_row = UiBits.hbox(8)
-	_zoom_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_clip.add_child(_zoom_row)
-	# podpowiedzi – lewy dolny róg
-	var hints := UiBits.hbox(8)
-	for k in ["UI_UT_HINT_DRAG", "UI_UT_HINT_CLICK", "UI_UT_HINT_ENTER", "UI_UT_HINT_C"]:
-		var p := SchemBits.box(Pal.VOID_2, 3, Vector4(10, 4, 10, 4))
-		var l := UiBits.label(tr(k), &"LabelLabel", Pal.BONE_SHADE)
-		l.uppercase = true
-		p.add_child(l)
-		hints.add_child(p)
-	hints.position = Vector2(16, _clip.size.y - 16 - 34)
-	_clip.add_child(hints)
-	_map = MiniMap.new()
-	_map.size = MAP_SIZE
-	_map.position = _clip.size - MAP_SIZE - Vector2(16, 16)
-	_map.mouse_filter = Control.MOUSE_FILTER_STOP
-	_map.jump.connect(func(p: Vector2) -> void: _center_on(p))
-	var ml := UiBits.label(tr("UI_UT_MAP"), &"LabelLabel", Pal.BONE_SHADE)
-	ml.position = Vector2(12, 6)
-	_map.add_child(ml)
-	_clip.add_child(_map)
-
-
-func _build_zoom_row() -> void:
-	UiBits.clear(_zoom_row)
-	for z: int in [2, 3]:
-		_zoom_row.add_child(_chip("×%d" % z, zoom == z, _set_zoom.bind(z)))
-	_zoom_row.add_child(_chip(tr("UI_UT_CENTER"), false, func() -> void: _center_on(_pos("hub"))))
-	_zoom_row.reset_size()
-	_zoom_row.position = Vector2(_clip.size.x - 16 - _zoom_row.size.x, 16)
-
-
-## 15.11: przełącznik zoomu / CENTER – tabliczka bez lampki (PlaqueButton 64 px); wybrany zoom – na stałe `_hover`.
-func _chip(text: String, on: bool, cb: Callable) -> PlaqueButton:
-	var b := PlaqueButton.make_plain(text, Vector2(0, 64))
-	b.focus_mode = Control.FOCUS_NONE
-	b.toggle_mode = true
-	b.set_pressed_no_signal(on)
-	b.pressed.connect(cb)
-	return b
 
 
 func _build_world() -> void:
-	var z := zoom
-	_world.size = WORLD * z
-	_pipes.size = _world.size
-	_pipes.z = z
 	_build_pipes()
 	UiBits.clear(_nodes)
 	UiBits.clear(_labels)
 	_gears.clear()
-	for id: String in _order:
+	for id: String in _visible_ids():
 		var n := _node(id)
 		var g := GearNode.new()
 		g.hold = _fill.has(id)  # Q-195: zębatka rusza dopiero, gdy piasek dojdzie rurą
-		g.setup(n, str(n["state"]), z, id == selected)
+		var sc := 1 if id == "hub" else NODE_S
+		g.setup(n, str(n["state"]), sc, id == selected)
 		var c := float(g.canvas_px())
-		g.position = (_pos(id) - Vector2(c, c) * 0.5).floor() * z
+		g.position = (_pos(id) * Z - Vector2(c, c) * sc * 0.5).floor()
 		g.picked.connect(_on_picked)
-		g.tooltip_text = "%s · %s" % [CogBits.name_of(n), CogBits.node_value(n, false)] if id != "hub" \
-			else CogBits.name_of(n)
+		g.tooltip_text = _tip(n)
 		var reqs := _requirements(id) if id != "hub" and str(n["state"]) != "installed" else []
 		if not reqs.is_empty():  # D241: wymagania w podpowiedzi (kwadraciki – GearNode._make_custom_tooltip)
 			g.requirements = reqs
@@ -459,58 +548,150 @@ func _build_world() -> void:
 		_nodes.add_child(g)
 		_gears[id] = g
 		if id != "hub":
-			_labels.add_child(_node_labels(n, c))
-	_build_zoom_row()
-	_apply_pan()
-	_update_map()
+			_node_labels(n, float(CogBits.PLATE[CogBits.kind_of(n)]) * sc)
+	_lane_heads()
+	_labels.add_child(_legend_shapes())
+	_labels.add_child(_legend_colors())
 
 
-## Plakietki pod węzłem: wartość (z nazwą przy NOTABLE/KEYSTONE) i cena przy dostępnych (tylko ×3 – przy ×2 cena jest
-## w karcie). Cena bez piasku `alarm`. Zablokowane – wartość `flesh`.
-func _node_labels(n: Dictionary, canvas: float) -> Control:
+## Podpowiedź węzła: nazwa · wartość (planowany: + NOT YET FORGED; warunkowy zamontowany: stan żaru i licznik).
+func _tip(n: Dictionary) -> String:
+	if CogBits.is_hub(n):
+		return CogBits.name_of(n)
+	var t := "%s · %s" % [CogBits.name_of(n), CogBits.node_value(n, false)]
+	if str(n["state"]) == "planned" or bool(n.get("planned", false)) and str(n["state"]) != "installed":
+		t += "\n" + tr("WHY_PLANNED")
+	elif str(n.get("style", "")) == "cond" and str(n["state"]) == "installed":
+		t += "\n" + _cond_text(n)
+	return t
+
+
+static func _cond_text(n: Dictionary) -> String:
+	var s := TranslationServer.translate("UI_UT_COND_ACTIVE" if bool(n.get("active", true)) else "UI_UT_COND_COLD")
+	if int(n.get("counter", -1)) >= 0:
+		s += " · %d" % int(n["counter"])
+	return s
+
+
+## Wiersz pod płytką: nazwa własna + (zamontowany: wartość, warunkowy – licznik; planowany: NOT YET FORGED;
+## reszta: chip ceny w walucie węzła, brak środków – liczba `alarm`; zablokowany środek – kwadraciki wymagań).
+func _node_labels(n: Dictionary, plate_px: float) -> void:
 	var st := str(n["state"])
-	var col := UiBits.vbox(4)
-	col.size = Vector2(LABEL_W, 0)
-	col.position = Vector2(_pos(str(n["id"])).x * zoom - LABEL_W / 2.0,
-		(_pos(str(n["id"])).y + canvas / 2.0) * zoom + 4)
-	var val := CogBits.node_value(n)
-	if CogBits.kind_of(n) == "keystone" and zoom == 3:  # NOTABLE w środku toru – nazwa tylko w karcie (sąsiedzi)
-		val = "%s %s" % [CogBits.name_of(n), val]
-	var vp := CogBits.plaque(val, Pal.FLESH if st == "locked" else Pal.BONE)
-	var head := UiBits.hbox(6)
-	head.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	head.add_child(vp)
-	col.add_child(head)
-	if st == "locked":  # D241: węzeł środkowy – kwadraciki wymagań obok wartości (wyraźnie zablokowany)
-		var reqs := _requirements(str(n["id"]))
-		if not reqs.is_empty() and not req_met(reqs):
-			var marks := req_marks(reqs, 12 if zoom == 3 else 8)
-			marks.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			head.add_child(marks)
-	if zoom == 3 and st in ["available", "poor"]:  # D255: chipy ceny w walucie gałęzi (+ dopłata piasku)
-		var pp := CogBits.cost_row(n, str(_whys.get(str(n["id"]), "")) if st == "poor" else "")
-		pp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		pp.alignment = BoxContainer.ALIGNMENT_CENTER
-		col.add_child(pp)
-	return col
+	var planned := st == "planned" or bool(n.get("planned", false)) and st != "installed"
+	var row := UiBits.hbox(6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var nb := SchemBits.box(Pal.VOID_2, 2, Vector4(8, 3, 8, 3), Pal.INK)
+	nb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var nl := UiBits.label(CogBits.name_of(n), &"LabelLabel",
+		Pal.BONE if st in ["installed", "available", "poor"] else (Pal.FLESH_DARK if planned else Pal.FLESH))
+	nl.uppercase = true
+	nb.add_child(nl)
+	row.add_child(nb)
+	if st == "installed":
+		var v := CogBits.node_value(n)
+		if str(n.get("style", "")) == "cond" and int(n.get("counter", -1)) >= 0:
+			v += " · %d" % int(n["counter"])
+		if v != "":
+			row.add_child(CogBits.plaque(v, Pal.BONE_SHADE))
+	elif planned:
+		var pb := SchemBits.box(Pal.VOID, 2, Vector4(8, 3, 8, 3), Pal.PANEL)
+		pb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var pl := UiBits.label(tr("UI_UT_LEG_PLANNED"), &"LabelLabel", Pal.FLESH_DARK)
+		pl.uppercase = true
+		pb.add_child(pl)
+		row.add_child(pb)
+	else:
+		row.add_child(CogBits.cost_row(n, str(_whys.get(str(n["id"]), "")) if st == "poor" else ""))
+		if st == "locked":  # D241: węzeł środkowy – kwadraciki wymagań
+			var reqs := _requirements(str(n["id"]))
+			if not reqs.is_empty() and not req_met(reqs):
+				var marks := req_marks(reqs, 12)
+				marks.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				row.add_child(marks)
+	_labels.add_child(row)  # w drzewie przed pomiarem – rozmiar z Theme (inaczej wiersz rośnie do fontu domyślnego)
+	row.reset_size()
+	var p := _pos(str(n["id"])) * Z
+	var x := clampf(floorf(p.x - row.size.x / 2.0), 8.0, _clip.size.x - 8.0 - row.size.x)  # długie PL – w polu
+	row.position = Vector2(x, floorf(p.y + plate_px / 2.0 + 4))
+
+
+## Etykiety torów nad kolumnami (`UI_UT_LANE_<KOD>`; brak tekstu – kod toru).
+func _lane_heads() -> void:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_labels.add_child(c)
+	for id: String in _visible_ids():
+		var d: Dictionary = _defs[id]
+		if int(d.get("ring", -1)) != 0 or int(d.get("lane", -1)) < 0:
+			continue
+		var code := str(d.get("code", "")).to_upper()
+		var k := "UI_UT_LANE_%s" % code
+		var t := tr(k)
+		var box := SchemBits.box(Pal.VOID, 3, Vector4(12, 4, 12, 4), Pal.FLESH_DARK)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var l := UiBits.label(code if t == k else t, &"LabelLabel", Pal.BONE_SHADE)
+		l.uppercase = true
+		box.add_child(l)
+		c.add_child(box)
+		box.reset_size()
+		box.position = Vector2(floorf(LANE_X[int(d["lane"])] * Z - box.size.x / 2.0), LANE_LABEL_Y)
+
+
+## Legenda kształtów (lewy dolny róg pola): koło – płaski, sześciokąt – warunkowy, kwadrat z pęknięciem – z wadą.
+func _legend_shapes() -> Control:
+	var row := UiBits.hbox(16)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for e: Array in [[GearNode.SHAPE_CIRCLE, false, "UI_UT_STYLE_FLAT"], [GearNode.SHAPE_HEX, false, "UI_UT_STYLE_COND"],
+			[GearNode.SHAPE_SQUARE, true, "UI_UT_STYLE_FLAW"]]:
+		var it := UiBits.hbox(8)
+		it.add_child(ShapeMark.new(int(e[0]), bool(e[1])))
+		var l := UiBits.label(tr(str(e[2])), &"LabelLabel", Pal.BONE_SHADE)
+		l.uppercase = true
+		it.add_child(l)
+		row.add_child(it)
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(12, 6, 12, 6), Pal.PANEL)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(row)
+	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_KEEP_SIZE, 16)
+	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	return box
+
+
+## Legenda walut (prawy dolny róg pola): ramka `blood` = Krew, ramka `bone` = Dusze, `panel` = jeszcze nie wykute.
+func _legend_colors() -> Control:
+	var row := UiBits.hbox(16)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for e: Array in [[Pal.BLOOD, "UI_UT_LEG_BLOOD"], [Pal.BONE, "UI_UT_LEG_SOULS"], [Pal.PANEL, "UI_UT_LEG_PLANNED"]]:
+		var it := UiBits.hbox(8)
+		it.add_child(ShapeMark.new(GearNode.SHAPE_SQUARE, false, e[0]))
+		var l := UiBits.label(tr(str(e[1])), &"LabelLabel", Pal.BONE_SHADE)
+		l.uppercase = true
+		it.add_child(l)
+		row.add_child(it)
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(12, 6, 12, 6), Pal.PANEL)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(row)
+	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_KEEP_SIZE, 16)
+	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	return box
 
 
 # --- rury ------------------------------------------------------------------------------------------------------
 
 func _build_pipes() -> void:
 	var segs: Array = []
-	var flanges: Array = []
 	var joints: Array = []
 	var arrows: Array = []
 	for c: Node in _sand.get_children():
 		c.queue_free()
 	_sand_rects.clear()
-	var hub := _pos("hub")
+	var vis := _visible_ids()
 	var done := {}
-	for a_id: String in _order:
+	for a_id: String in vis:
 		for b_v: Variant in (_defs[a_id] as Dictionary).get("neighbors", []):
 			var b_id := str(b_v)
-			if not _defs.has(b_id):
+			if not vis.has(b_id):
 				continue
 			var key := a_id + "|" + b_id if a_id < b_id else b_id + "|" + a_id
 			if done.has(key):
@@ -519,13 +700,13 @@ func _build_pipes() -> void:
 			var ia: bool = _states.get(a_id, "") == "installed" or a_id == "hub"
 			var ib: bool = _states.get(b_id, "") == "installed" or b_id == "hub"
 			var st := "full" if ia and ib else ("open" if ia or ib else "locked")
-			# kierunek piasku: od rodzica w drzewie BFS (`flow`)
+			# kierunek piasku: od rodzica (`flow`), inaczej od niższego pierścienia
 			var from := a_id
 			var to := b_id
 			if str(_flow.get(a_id, "")) == b_id:
 				from = b_id
 				to = a_id
-			elif str(_flow.get(b_id, "")) != a_id and _pos(b_id).distance_to(hub) < _pos(a_id).distance_to(hub):
+			elif str(_flow.get(b_id, "")) != a_id and _ring(b_id) < _ring(a_id):
 				from = b_id
 				to = a_id
 			var pts := _route(from, to)
@@ -533,8 +714,8 @@ func _build_pipes() -> void:
 				segs.append({"a": pts[i], "b": pts[i + 1], "st": st})
 				if st == "full":
 					_add_sand(pts[i], pts[i + 1], to, i, pts.size() - 1)
-			if pts.size() == 3:
-				joints.append([pts[1], st])
+			for ji in range(1, pts.size() - 1):
+				joints.append([pts[ji], st])
 			var one_way := _one_way(a_id, b_id)
 			if one_way != "":  # D241: strzałka od węzła źródłowego (`one_way_to`) do sąsiada
 				var best := 0
@@ -545,19 +726,15 @@ func _build_pipes() -> void:
 				if one_way != from:
 					dv = -dv
 				arrows.append([(((pts[best] as Vector2) + (pts[best + 1] as Vector2)) * 0.5).round(), dv.round(), st])
-			for end: Array in [[from, pts[0], pts[1]], [to, pts[pts.size() - 1], pts[pts.size() - 2]]]:
-				var nid: String = end[0]
-				var c := float(CogBits.canvas_of(_defs[nid]))
-				var p: Vector2 = end[1]
-				var q: Vector2 = end[2]
-				var d := (q - p).normalized()
-				flanges.append([(p + d * (c / 2.0 - 1.0)).round(), absf(d.x) > 0.5, st])
 	_pipes.segs = segs
-	_pipes.flanges = flanges
 	_pipes.joints = joints
 	_pipes.arrows = arrows
 	_pipes.queue_redraw()
 	_update_fill()
+
+
+func _ring(id: String) -> int:
+	return int((_defs.get(id, {}) as Dictionary).get("ring", -1))
 
 
 ## D241: węzeł źródłowy rury jednokierunkowej między a i b (ten, którego `one_way_to` zawiera sąsiada) albo "".
@@ -567,6 +744,23 @@ func _one_way(a_id: String, b_id: String) -> String:
 	if ((_defs[b_id] as Dictionary).get("one_way_to", []) as Array).has(a_id):
 		return b_id
 	return ""
+
+
+## Trasa rury tylko poziomo/pionowo: prosto albo z zagięciem przy węźle środkowym – KEYSTONE: wzdłuż kolumny toru
+## bocznego, potem poziomo; napęd: krótko w górę do szyny `BUS_Y`, poziomo, w górę do pierścienia 0.
+func _route(a_id: String, b_id: String) -> Array:
+	var a := _pos(a_id)
+	var b := _pos(b_id)
+	if is_equal_approx(a.x, b.x) or is_equal_approx(a.y, b.y):
+		return [a, b]
+	var side := b if is_equal_approx(a.x, MID_X) else a
+	var mid := a if side == b else b
+	if is_equal_approx(mid.y, HUB_Y):  # napęd: w górę do szyny, poziomo pod tor, w górę do pierścienia 0
+		var pts: Array = [mid, Vector2(mid.x, BUS_Y), Vector2(side.x, BUS_Y), side]
+		if side == a:
+			pts.reverse()
+		return pts
+	return [a, Vector2(side.x, mid.y), b]
 
 
 ## D241: wymagania węzła [{id, installed, name}] – z `preview.requirements` akcji, inaczej `requires_all` definicji
@@ -582,7 +776,10 @@ func _requirements(id: String, from_action := false) -> Array:
 	for r: Dictionary in src:
 		var rid := str(r.get("id", ""))
 		var rn := _node(rid) if _defs.has(rid) else {}
-		out.append({"id": rid, "installed": bool(r.get("installed", false)),
+		# D269: wymaganie planowane (węzeł [N]) jest spełnione, gdy sam węzeł jest osiągalny (stan `planned` systemu)
+		var pl := bool(r.get("planned", false)) or bool(rn.get("planned", false))
+		var ok: bool = bool(r.get("installed", false)) or (pl and str(_states.get(rid, "")) == "planned")
+		out.append({"id": rid, "installed": ok, "planned": pl and ok and not bool(r.get("installed", false)),
 			"name": "%s %s" % [CogBits.name_of(rn), CogBits.node_value(rn, false)] if not rn.is_empty() else rid})
 	return out
 
@@ -596,7 +793,7 @@ static func req_met(reqs: Array) -> bool:
 static func req_marks(reqs: Array, px := 12) -> HBoxContainer:
 	var row := UiBits.hbox(4)
 	for r: Dictionary in reqs:
-		row.add_child(req_mark(bool(r.get("installed", false)), px))
+		row.add_child(req_mark(bool(r.get("installed", false)), px, bool(r.get("planned", false))))
 	return row
 
 
@@ -615,7 +812,7 @@ static func req_list(reqs: Array) -> VBoxContainer:
 		var on := bool(r.get("installed", false))
 		var row := UiBits.hbox(10)
 		row.alignment = BoxContainer.ALIGNMENT_BEGIN
-		row.add_child(req_mark(on, 20))
+		row.add_child(req_mark(on, 20, bool(r.get("planned", false))))
 		var l := UiBits.label(str(r.get("name", r.get("id", ""))), &"LabelLabel", Pal.BONE if on else Pal.FLESH)
 		l.uppercase = true
 		row.add_child(l)
@@ -623,14 +820,15 @@ static func req_list(reqs: Array) -> VBoxContainer:
 	return v
 
 
-static func req_mark(on: bool, px := 12) -> Control:
+## `planned` – wymaganie planowane, spełnione przelotowo (D269): ramka `panel`, wnętrze `void-2` z kropką `panel`.
+static func req_mark(on: bool, px := 12, planned := false) -> Control:
 	var box := ColorRect.new()
 	box.color = Pal.INK
 	box.custom_minimum_size = Vector2(px, px)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var b := 2
 	var ring := ColorRect.new()
-	ring.color = Pal.BLOOD if on else Pal.FLESH_DARK
+	ring.color = Pal.PANEL if planned else (Pal.BLOOD if on else Pal.FLESH_DARK)
 	ring.position = Vector2(b, b)
 	ring.size = Vector2(px - 2 * b, px - 2 * b)
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -648,34 +846,14 @@ static func req_mark(on: bool, px := 12) -> Control:
 	return box
 
 
-## Trasa rury tylko poziomo/pionowo: prosto albo z jednym zagięciem – najpierw wzdłuż osi gałęzi od węzła bliżej
-## napędu (hub → k=0 innego toru, koniec toru → keystone).
-func _route(a_id: String, b_id: String) -> Array:
-	var a := _pos(a_id)
-	var b := _pos(b_id)
-	if is_equal_approx(a.x, b.x) or is_equal_approx(a.y, b.y):
-		return [a, b]
-	var hub := _pos("hub")
-	var near := a
-	var far := b
-	var far_id := b_id
-	if b.distance_to(hub) < a.distance_to(hub):
-		near = b
-		far = a
-		far_id = a_id
-	var br := str((_defs[far_id] as Dictionary).get("branch", ""))
-	var elbow := Vector2(far.x, near.y) if br in ["drive", "spring"] else Vector2(near.x, far.y)
-	return [a, elbow, b]
-
-
 ## Piasek we wnętrzu odcinka (2 px) – ColorRect z `sand_flow`; kolory z Pal, kierunek a→b.
 func _add_sand(a: Vector2, b: Vector2, child: String, idx: int, count: int) -> void:
 	var r := PipeLayer.box(a, b, 0, 1, 0)
 	var horiz := is_equal_approx(a.y, b.y)
 	var cr := ColorRect.new()
 	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cr.position = r.position * zoom
-	cr.size = r.size * zoom
+	cr.position = r.position * Z
+	cr.size = r.size * Z
 	var m := ShaderMaterial.new()
 	m.shader = SAND_FLOW
 	m.set_shader_parameter(&"col_empty", Pal.VOID_2)  # E5b: „lina” v3 – kość z ciemniejszymi ogniwami
@@ -705,115 +883,22 @@ func _update_fill() -> void:
 		(cr.material as ShaderMaterial).set_shader_parameter(&"progress", seg_p)
 
 
-# --- przesuwanie, skala, wybór ---------------------------------------------------------------------------------
-
-func _on_field_input(e: InputEvent) -> void:
-	if e is InputEventMouseButton:
-		var mb := e as InputEventMouseButton
-		if mb.button_index == MOUSE_BUTTON_LEFT:
-			if mb.pressed:
-				_drag_from = mb.position
-				_drag_pan = _pan
-				_dragged = false
-			else:
-				_drag_from = Vector2.INF
-		elif mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-			_set_zoom(3 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 2, mb.position)
-	elif e is InputEventMouseMotion and _drag_from != Vector2.INF:
-		# Puszczenie LPM nad zębatką (GearNode zjada zwolnienie) nie dociera do pola – bez wciśniętego LPM
-		# przeciąganie się kończy, plansza nie jedzie za kursorem.
-		if ((e as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
-			_end_drag()
-			return
-		var mp := (e as InputEventMouseMotion).position
-		if not _dragged and mp.distance_to(_drag_from) >= 8.0:
-			_dragged = true
-		if _dragged:
-			_pan = _drag_pan + (mp - _drag_from)
-			_apply_pan()
-
-
-func _end_drag() -> void:
-	_drag_from = Vector2.INF
-	_dragged = false
-
+# --- wybór i klawisze ------------------------------------------------------------------------------------------
 
 func _on_picked(id: String) -> void:
-	var was_drag := _dragged
-	_end_drag()  # `picked` = puszczenie LPM na zębatce – koniec gestu
-	if was_drag:
-		return
 	_select(id)
 
 
-func _select(id: String, follow := false) -> void:
+func _select(id: String, _follow := false) -> void:
 	if id == selected or not _defs.has(id):
 		return
 	selected = id
-	if follow:
-		_ensure_visible(id)
+	if id != "hub":
+		branch = _branch_of(id)
 	refresh()
 
 
-func _set_zoom(z: int, anchor := Vector2.INF) -> void:
-	if z == zoom:
-		return
-	var a := _clip.size * 0.5 if anchor == Vector2.INF else anchor
-	var world_pt := (a - _pan) / zoom
-	zoom = z
-	_pan = a - world_pt * zoom
-	refresh()
-
-
-func _center_on(world_px: Vector2) -> void:
-	_pan = _clip.size * 0.5 - world_px * zoom
-	_apply_pan()
-
-
-func _ensure_visible(id: String) -> void:
-	var p := _pos(id) * zoom + _pan
-	var m := 160.0
-	if p.x < m or p.y < m or p.x > _clip.size.x - m or p.y > _clip.size.y - m:
-		_center_on(_pos(id))
-
-
-func _apply_pan() -> void:
-	var ws := WORLD * zoom
-	var margin := 96.0
-	_pan.x = clampf(_pan.x, _clip.size.x - ws.x - margin, margin) if ws.x + 2 * margin > _clip.size.x \
-		else (_clip.size.x - ws.x) * 0.5
-	_pan.y = clampf(_pan.y, _clip.size.y - ws.y - margin, margin) if ws.y + 2 * margin > _clip.size.y \
-		else (_clip.size.y - ws.y) * 0.5
-	_pan = _pan.floor()
-	_world.position = _pan
-	var t := _tile()
-	_bg.position = Vector2(fposmod(_pan.x, t.x), fposmod(_pan.y, t.y)) - t
-	_update_map()
-
-
-func _update_map() -> void:
-	if _map == null:
-		return
-	var dots: Array = []
-	for id: String in _order:
-		var st := str(_states.get(id, "installed" if id == "hub" else "locked"))
-		var col := Pal.PANEL
-		match st:
-			"installed":
-				col = Pal.BONE
-			"available":
-				col = Pal.FLESH
-			"poor":
-				col = Pal.FLESH_DARK
-		if id == selected:
-			col = Pal.BONE_SHADE
-		dots.append([_pos(id), col, 8.0 if id == "hub" else 4.0])
-	_map.dots = dots
-	_map.view = Rect2(-_pan / zoom, _clip.size / zoom)
-	_map.queue_redraw()
-
-
-## Strzałki: sąsiad w danym kierunku (rury), Enter: INSTALL, C: CENTER.
+## Strzałki: sąsiad po rurach w tej gałęzi, Enter: INSTALL, TAB / 1–4: gałąź.
 func _unhandled_key_input(e: InputEvent) -> void:
 	if not (e is InputEventKey) or not (e as InputEventKey).pressed:
 		return
@@ -832,15 +917,24 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			_install(selected)
 			get_viewport().set_input_as_handled()
 			return
-		KEY_C:
-			_center_on(_pos(selected))
+		KEY_TAB:
+			var i := BRANCH_ORDER.find(branch)
+			var step := -1 if (e as InputEventKey).shift_pressed else 1
+			_set_branch(BRANCH_ORDER[posmod(i + step, BRANCH_ORDER.size())])
+			get_viewport().set_input_as_handled()
+			return
+		KEY_1, KEY_2, KEY_3, KEY_4:
+			_set_branch(BRANCH_ORDER[k - KEY_1])
 			get_viewport().set_input_as_handled()
 			return
 		_:
 			return
+	var vis := _visible_ids()
 	var best := ""
 	var best_score := 0.5
 	for nv: Variant in (_defs[selected] as Dictionary).get("neighbors", []):
+		if not vis.has(str(nv)):
+			continue
 		var v := _pos(str(nv)) - _pos(selected)
 		var sc := v.normalized().dot(dir)
 		if sc > best_score + 0.001 or (best != "" and is_equal_approx(sc, best_score)
@@ -848,7 +942,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			best_score = sc
 			best = str(nv)
 	if best != "":
-		_select(best, true)
+		_select(best)
 	get_viewport().set_input_as_handled()
 
 
@@ -887,8 +981,8 @@ func _on_sand_arrived(id: String) -> void:
 	# kadr błysku na ekranie = kadr zębatki × (klatka błysku / grafika zębatki) – v3: 158/128, pixel art: 32/32
 	var gk := kind if CogBits.PLATE.has(kind) else "normal"
 	var gear := UiAssets.texture(StringName("cog_gear_%s_installed" % gk)).get_size()
-	var box := Vector2(CogBits.CANVAS[kind], CogBits.CANVAS[kind]) * zoom * (_frame_px(flash) / gear.x)
-	r.position = (_pos(id) * zoom - box * 0.5).floor()
+	var box := Vector2(CogBits.CANVAS[kind], CogBits.CANVAS[kind]) * Z * (_frame_px(flash) / gear.x)
+	r.position = (_pos(id) * Z - box * 0.5).floor()
 	var anim := UiAnim.new(r)
 	_fx.add_child(r)
 	r.add_child(anim)
@@ -906,10 +1000,6 @@ func _frame_px(id: StringName) -> float:
 		return sf.get_frame_texture(a, 0).get_size().x
 	return float(UiAssets.frame_size(id).x)
 
-
-## Rozmiar kafla tła na ekranie (plik × display_scale).
-func _tile() -> Vector2:
-	return (UiAssets.texture(FIELD_BG).get_size() * UiAssets.display_scale(FIELD_BG)).max(Vector2.ONE)
 
 
 # --- górny pasek -----------------------------------------------------------------------------------------------
@@ -969,26 +1059,13 @@ func _build_top() -> void:
 	_top.add_child(cogs)
 
 
-## D255: legenda walut gałęzi – chip na walutę (ramka w kolorze waluty: RED = BLOOD, WHITE = SOULS), ikona,
-## ilość teraz, nazwy gałęzi płacących tą walutą (z `currency` węzłów snapshotu). Tryb `formula` – bez legendy.
+## Waluty teraz (górny pasek): chip na walutę – ramka w kolorze waluty (RED = BLOOD, WHITE = SOULS), ikona, ilość.
+## D269: waluta jest per węzeł (ramka płytki), więc bez listy gałęzi.
 func _legend() -> Control:
 	var row := UiBits.hbox(12)
 	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_cur_ls.clear()
-	var by_cur := {}
-	for id: String in _order:
-		var cur := str(_curs.get(id, ""))
-		var b := str((_defs.get(id, {}) as Dictionary).get("branch", ""))
-		if cur not in ["blood", "souls"] or b == "":
-			continue
-		var names: PackedStringArray = by_cur.get(cur, PackedStringArray())
-		var bn := CogBits.branch_name(b)
-		if not names.has(bn):
-			names.append(bn)
-		by_cur[cur] = names
 	for cur: String in ["blood", "souls"]:
-		if not by_cur.has(cur):
-			continue
 		var chip := SchemBits.box(Pal.VOID, 3, Vector4(10, 4, 12, 4), CogBits.currency_ring(cur))
 		chip.mouse_filter = Control.MOUSE_FILTER_PASS
 		chip.tooltip_text = tr("UI_UT_LEGEND_TIP_%s" % cur.to_upper())
@@ -997,9 +1074,6 @@ func _legend() -> Control:
 		var amt := UiBits.label(str(Run.blood if cur == "blood" else Run.souls), &"LabelTitle")
 		_cur_ls[cur] = amt
 		r.add_child(amt)
-		var bl := UiBits.label(" · ".join(by_cur[cur]), &"LabelLabel", Pal.BONE_SHADE)
-		bl.uppercase = true
-		r.add_child(bl)
 		chip.add_child(r)
 		row.add_child(chip)
 	return row
@@ -1013,11 +1087,11 @@ func _build_side() -> void:
 	side.size = SIDE.size
 	side.clip_contents = true
 	side.mouse_filter = Control.MOUSE_FILTER_STOP
-	var sb := SchemBits.flat(Pal.VOID_2, 0, Vector4(28, 20, 28, 24))
+	var sb := SchemBits.flat(Pal.VOID_2, 0, Vector4(28, 16, 28, 20))
 	sb.border_width_left = 4
 	sb.border_color = Pal.INK
 	side.add_theme_stylebox_override(&"panel", sb)
-	_side = UiBits.vbox(16)
+	_side = UiBits.vbox(8)
 	side.add_child(_side)
 	add_child(side)
 
@@ -1035,11 +1109,11 @@ func _build_panel() -> void:
 	if selected != "hub":
 		cn["requirements"] = _requirements(selected, true)  # D241: z nazwami do listy w karcie
 	_card.show_node(cn, _action(selected), Hourglass.sand_s())
-	_side.add_child(_totals_box())
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_side.add_child(sp)
+	_side.add_child(_areas_box())
 	var back := PlaqueButton.make("‹ " + tr("UI_BACK"), Vector2(0, 64))
 	back.tooltip_text = tr("UI_BACK_TO_CELLAR") + " · " + tr("UI_ESC")
 	back.focus_mode = Control.FOCUS_NONE
@@ -1047,67 +1121,104 @@ func _build_panel() -> void:
 	_side.add_child(back)
 
 
-## `SAND LEFT` + timer 64 + `LIFE n` (D237: piasek płynie – timer odświeża `_on_sand`).
+## `SAND LEFT` + timer 64 (D237: piasek płynie – timer odświeża `_on_sand`); `LIFE n` w jednym wierszu z timerem.
 func _sand_box() -> Control:
-	var box := SchemBits.box(Pal.PANEL, 3, Vector4(20, 8, 20, 10))
-	var col := UiBits.vbox(2)
+	var box := SchemBits.box(Pal.PANEL, 3, Vector4(20, 6, 20, 8))
+	var col := UiBits.vbox(0)
+	var head := UiBits.hbox(8)
 	var l := UiBits.label(tr("HUD_SAND_LEFT"), &"LabelLabel", Pal.BONE_SHADE)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(l)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(l)
+	head.add_child(UiBits.label(tr("UI_LIFE_FMT").format({"n": Run.life_index}), &"LabelLabel", Pal.BONE_SHADE))
+	col.add_child(head)
 	var r := UiBits.hbox(16)
 	r.add_child(UiAssets.boxed(&"ui_hourglass_small", Vector2(28, 32)))
 	var tl := UiBits.label(Hourglass.format_mmss(Run.sand_ticks), &"LabelTimer")
 	_time_ls.append(tl)
 	r.add_child(tl)
 	col.add_child(r)
-	var m := UiBits.label(tr("UI_LIFE_FMT").format({"n": Run.life_index}), &"LabelLabel", Pal.BONE_SHADE)
-	m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(m)
 	box.add_child(col)
 	return box
 
 
-## `THIS LIFE · TOTALS` – suma premii z drzewka na stat (`run.upgrades.totals`), w jednostkach tabeli (przelicznik
-## z definicji węzła tego statu). Kolejność: gałęzie i tory jak w danych; `–` = brak.
-func _totals_box() -> Control:
-	var box := SchemBits.box(Pal.VOID, 3, Vector4(16, 10, 16, 12), Pal.PANEL)
-	var col := UiBits.vbox(8)
+## D269 §6.2 pkt 5: panel sum = 8 obszarów A–H (wiersz: nazwa, kwadracik na węzeł – zamontowany `bone`, do kupienia
+## `flesh-dark`, zablokowany `panel`, planowany pusty – i `n / m`); podpowiedź wiersza: zamontowane węzły z wartością.
+## Pod spodem wydana Krew i Dusze osobno (`spent_blood`, `spent_souls`). Zastępuje listę 30+ sum (przycisk BACK
+## mieści się w 1080 px).
+func _areas_box() -> Control:
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(14, 6, 14, 8), Pal.PANEL)
+	var col := UiBits.vbox(2)
 	var head := UiBits.hbox(8)
-	var hl := UiBits.label(tr("UI_UT_TOTALS"), &"LabelLabel", Pal.BONE_SHADE)
+	var hl := UiBits.label(tr("UI_UT_AREAS"), &"LabelLabel", Pal.BONE_SHADE)
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(hl)
 	head.add_child(UiBits.label(tr("UI_UT_COGS_N_FMT").format({"n": int(_up.get("count", 0))}), &"LabelLabel",
 		Pal.BONE_SHADE))
 	col.add_child(head)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override(&"h_separation", 12)
-	grid.add_theme_constant_override(&"v_separation", 4)
-	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var totals: Dictionary = _up.get("totals", {})
-	var seen := {}
-	for id: String in _order:
-		var n: Dictionary = _defs[id]
-		var stat := str(n.get("stat", ""))
-		if stat == "" or seen.has(stat):
-			continue
-		seen[stat] = true
-		var cell := UiBits.hbox(6)
-		cell.custom_minimum_size = Vector2(TOTALS_CELL_W, 0)
-		cell.mouse_filter = Control.MOUSE_FILTER_PASS
-		cell.tooltip_text = CogBits.stat_name(n)  # pełna nazwa; w kolumnie krótka (`UI_UT_SHORT_<KOD>`)
-		cell.add_child(UiAssets.boxed(CogBits.icon_id(n), Vector2(16, 16)))
-		var nl := UiBits.label(CogBits.short_name(n), &"LabelLabel", Pal.BONE_SHADE)
-		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.add_child(nl)
-		var txt := "–"
-		if totals.has(stat) and not is_zero_approx(float(totals[stat])):
-			txt = CogBits.value_text(float(totals[stat]) * CogBits.shown_scale(n), str(n.get("unit", "")))
-		var vl := UiBits.label(txt, &"LabelLabel", Pal.BONE if txt != "–" else Pal.FLESH_DARK)
-		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		vl.custom_minimum_size = Vector2(TOTALS_VALUE_W, 0)
-		cell.add_child(vl)
-		grid.add_child(cell)
-	col.add_child(grid)
+	for letter: String in ["A", "B", "C", "D", "E", "F", "G", "H"]:
+		col.add_child(_area_row(letter))
+	var spent := UiBits.hbox(8)
+	var sl := UiBits.label(tr("UI_UT_SPENT"), &"LabelLabel", Pal.BONE_SHADE)
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spent.add_child(sl)
+	for cur: String in ["blood", "souls"]:
+		spent.add_child(CogBits.cost_chip(cur, int(_up.get("spent_" + cur, 0)), false))
+	col.add_child(spent)
 	box.add_child(col)
 	return box
+
+
+func _area_row(letter: String) -> Control:
+	var row := UiBits.hbox(8)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	var ids: Array = AREAS[letter]
+	var have := 0
+	var tips := PackedStringArray([tr("UI_UT_AREA_%s" % letter)])
+	var pips := UiBits.hbox(2)
+	pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for idv: Variant in ids:
+		var id := str(idv)
+		if not _defs.has(id):
+			continue
+		var n := _node(id)
+		var st := str(n["state"])
+		if st == "installed":
+			have += 1
+			tips.append("%s · %s" % [CogBits.name_of(n), CogBits.node_value(n, false)])
+		pips.add_child(_pip(st, bool(n.get("planned", false))))
+	row.tooltip_text = "\n".join(tips) if tips.size() > 1 else "%s\n–" % tips[0]
+	var nl := UiBits.label(tr("UI_UT_AREA_%s" % letter), &"LabelLabel", Pal.BONE if have > 0 else Pal.FLESH)
+	nl.uppercase = true
+	nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(nl)
+	pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pips)
+	var cl := UiBits.label("%d/%d" % [have, ids.size()], &"LabelLabel", Pal.BONE if have > 0 else Pal.FLESH_DARK)
+	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	cl.custom_minimum_size = Vector2(48, 0)
+	cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(cl)
+	return row
+
+
+## Kwadracik węzła w wierszu obszaru (8 px, obrys `ink`).
+static func _pip(st: String, planned: bool) -> Control:
+	var b := ColorRect.new()
+	b.color = Pal.INK
+	b.custom_minimum_size = Vector2(8, 8)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inner := ColorRect.new()
+	inner.position = Vector2(2, 2)
+	inner.size = Vector2(4, 4)
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if st == "installed":
+		inner.color = Pal.BONE
+	elif planned or st == "planned":
+		inner.color = Pal.VOID
+	elif st in ["available", "poor"]:
+		inner.color = Pal.FLESH_DARK
+	else:
+		inner.color = Pal.PANEL
+	b.add_child(inner)
+	return b

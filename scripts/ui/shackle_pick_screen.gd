@@ -9,14 +9,14 @@
 # inne akcje są w tym czasie zablokowane po stronie systemu (available_actions), nie UI. Przyciski: enabled /
 # why_disabled z available_actions (np. `seal_required` – druga trójka etapu z Pieczęcią musi być zapieczętowana).
 # Faza B: `live` – widok `run.years_state` (offer, say_key), odświeżany po `shackle_offer` / `shackle_picked` /
-# `stage_sealed` (kolejna trójka w tej samej nakładce). Demon: portret zdenerwowany, usta `demon_avatar_angry_talk`
-# w czasie pisania dymku (Q-172); reduce_motion – cały tekst, klatka 0.
+# `stage_sealed` (kolejna trójka w tej samej nakładce). Demon: portret zdenerwowany, w czasie pisania dymku
+# ruch `DemonMotion` angry_talk (Q-172; nowy styl 22.11 zamiast taśmy); reduce_motion – cały tekst, bez ruchu.
 class_name ShacklePickScreen
 extends Control
 
 # E5 (09.11.2026, render v3 `rendered/shackles-1/-2`, D183/D190): bez pasków pauzy i bez `PausedBadge` – Piwnica
 # przygaszona (`void` 82%); po lewej popiersie demona w fazie `run.demon_phase` (`demon_veiled_bust_p<n>`, 666×720
-# do dolnej krawędzi), usta `demon_counter_angry_talk[_p2|_p3]` w tym samym kadrze w czasie pisania; dymek w lewym
+# do dolnej krawędzi), w czasie pisania ruch `DemonMotion` (nowy styl 22.11); dymek w lewym
 # górnym rogu (`THE DEMON` + `TYPING`); po prawej nagłówek `CHOOSE YOUR SHACKLES`, linia stanu (oko Niepokoju, etap,
 # lata, który wybór), zdanie demona i 3 karty z `BREAK · 12 YEARS` i przyciskami (ceny zostają – F9, D190).
 # Współrzędne w ramie pola gry (Piwnica wkłada nakładkę do PlayField 1512×1056).
@@ -32,7 +32,7 @@ var live := false
 var view: Dictionary = {}
 var _title: Label
 var _bust: TextureRect
-var _bust_anim := UiAnim.new()
+var _bust_motion := DemonMotion.new()
 var _phase := 0
 var _type_t := 0.0
 var _typing := false
@@ -60,8 +60,8 @@ func _ready() -> void:
 	_bust = UiAssets.boxed(&"demon_veiled_bust_p1", BUST)
 	_bust.position = BUST_AT
 	add_child(_bust)
-	_bust_anim.target = _bust
-	add_child(_bust_anim)
+	_bust_motion.target = _bust
+	add_child(_bust_motion)
 	_speech = UiBits.panel(&"PanelSpeech")
 	_speech.position = SPEECH.position
 	_speech.custom_minimum_size = SPEECH.size
@@ -120,12 +120,11 @@ func _ready() -> void:
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
-## Popiersie w fazie demona (statyczne) albo usta w czasie pisania – taśma fazy w tym samym kadrze.
+## Popiersie w fazie demona (statyczne); w czasie pisania `DemonMotion` angry_talk (nowy styl 22.11, §9).
 func _talk(on: bool) -> void:
-	if on and UiAssets.show_in(_bust, _bust_anim, ShackleBits.demon_anim("demon_counter_angry_talk", _phase), BUST):
-		return
-	_bust_anim.stop()
 	UiAssets.fit(_bust, ShackleBits.demon_art("demon_veiled_bust", _phase), BUST)
+	_bust_motion.set_angry(on)
+	_bust_motion.talk(on)
 
 
 func _process(delta: float) -> void:

@@ -1,0 +1,18 @@
+{
+  "slug": "demon-keeps-ten",
+  "kind": "tiktok",
+  "status": "draft",
+  "created": "2026-11-23",
+  "source": "promo/raw/b_keeps_ten.avi",
+  "start": 0.0,
+  "end": 20.0,
+  "cover_at": 9.0,
+  "files": [
+    "demon-keeps-ten_vertical.mp4",
+    "demon-keeps-ten_cover_vertical.png",
+    "demon-keeps-ten_wide.mp4",
+    "demon-keeps-ten_cover_wide.png"
+  ],
+  "hook": "100 YEARS. DEAL DONE?",
+  "link": null
+}

@@ -18,6 +18,7 @@
 # pierwszenstwo), potem MachineSystem.place_from_ring(.., &"helper") – TA SAMA sciezka co gracz.
 # Utrzymanie co upkeep_every_s czasu zycia od pojawienia sie (stoi w pauzie): Kat Krew (brak → UNPAID do
 # nastepnego udanego pobrania; praca i premie stoja – helpers.unpaid_blocks_work), Spowiednik piasek (zawsze).
+# Q-325 (P-103): waluta souls (--override-def) – Dusze, brak = UNPAID jak przy Krwi.
 # Premie w Probie/Wyroku liczy ResolveSystem (active_at(machine)). Specyfikacja: docs/mechaniki/07_pomocnicy.md.
 # Instancja: Run.helpers.
 class_name HelperSystem
@@ -81,6 +82,8 @@ var next_id: int = 1
 var max_count: int = 0
 var placed_total: int = 0
 var upkeep_blood: int = 0
+## Q-325: utrzymanie zaplacone w Duszach (upkeep_currency souls).
+var upkeep_souls: int = 0
 var upkeep_sand_ticks: int = 0
 var unpaid_ticks: int = 0
 var hires: int = 0
@@ -520,6 +523,13 @@ func _pay_upkeep(h: HelperInst) -> void:
 		if paid:
 			upkeep_blood += n
 		h.unpaid = not paid
+	elif def.upkeep_currency == &"souls":
+		# Q-325 (P-103, przelacznik Analityka): utrzymanie w Duszach – brak Dusz = UNPAID jak przy Krwi.
+		var ns := roundi(amount)
+		paid = Run.spend(&"souls", ns, SOURCE_UPKEEP)
+		if paid:
+			upkeep_souls += ns
+		h.unpaid = not paid
 	else:
 		upkeep_sand_ticks += Hourglass.remove_sand(DB.balance.s_to_ticks(amount), SOURCE_UPKEEP)
 	EventBus.emit(&"helper_upkeep", {
@@ -545,6 +555,8 @@ func settle(summary: Dictionary) -> void:
 	var placed_all := Run.machines.placed_total if Run.machines != null else 0
 	summary["automation_share"] = float(placed_total) / float(placed_all) if placed_all > 0 else 0.0
 	summary["upkeep_blood"] = upkeep_blood
+	if upkeep_souls > 0:
+		summary["upkeep_souls"] = upkeep_souls
 	summary["upkeep_sand_s"] = DB.balance.ticks_to_s(upkeep_sand_ticks)
 	summary["unpaid_s"] = DB.balance.ticks_to_s(unpaid_ticks)
 	summary["helper_waiting_s"] = DB.balance.ticks_to_s(waiting)

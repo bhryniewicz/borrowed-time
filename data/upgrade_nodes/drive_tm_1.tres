@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drive_tm_1"
+branch = &"drive"
+lane = 1
+ring = 1
+kind = &"normal"
+style = &"cond"
+planned = true
+rank = 2
+code = &"tm"
+currency = &"blood"
+cost_blood = 100
+cost_souls = 0
+cost_sand_s = 0
+stat = &""
+op = &"add"
+value = 0.0
+shown = 0.0
+unit = ""
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"drive_tm_0", &"drive_tm_2"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([{
+"cond": {
+"kind": "rings_waiting_min",
+"min": 3
+},
+"op": "mult",
+"stat": "machine_cycle_mult",
+"type": "cond_stat_mod",
+"value": 0.92
+}])
+name_key = "NODE_DRIVE_TM_1_NAME"
+icon_id = &"icon_cog_oilcan"
+pos = Vector2(638, 350)
+gear_size = 24
+status = &"draft"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · PLANNED [N2] – efekt zamówiony, węzeł niekupowalny · EN: BACKLOG BELLOWS · PL: MIECH NAPORU · ROBOCZE"

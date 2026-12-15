@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MachineNodeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_node_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"floor_ch_1"
+branch = &"floor"
+lane = 0
+ring = 1
+kind = &"normal"
+style = &"flat"
+planned = false
+rank = 2
+code = &"ch"
+currency = &"souls"
+cost_blood = 0
+cost_souls = 60
+cost_sand_s = 0
+stat = &"choir_slots_add"
+op = &"add"
+value = 1.0
+shown = 1.0
+unit = "count"
+extra = Array[Dictionary]([])
+neighbors = Array[StringName]([&"floor_ch_0", &"floor_ch_2"])
+one_way_to = Array[StringName]([])
+requires_all = Array[StringName]([])
+effects = Array[Dictionary]([])
+name_key = "NODE_FLOOR_CH_1_NAME"
+icon_id = &"icon_cog_aureola"
+pos = Vector2(416, 488)
+gear_size = 24
+status = &"ready"
+note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02_drzewko_maszyny.md (tabela węzłów) – nie edytuj ręcznie · D269, liczby ROBOCZE · EN: EXTRA PEW · PL: DODATKOWA ŁAWA · ROBOCZE"

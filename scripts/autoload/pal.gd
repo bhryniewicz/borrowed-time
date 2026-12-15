@@ -1,4 +1,4 @@
-# GENEROWANY przez tools/sync_palette.py z docs/grafika/tokens.json – NIE EDYTUJ RĘCZNIE.
+# GENEROWANY przez tools/sync_palette.py z assets/palette/tokens.json – NIE EDYTUJ RĘCZNIE.
 # Zmiana palety = decyzja autora → tokens.json systemu designu → python3 tools/sync_palette.py.
 # Autoload `Pal` (bez class_name – M0 §14).
 extends Node

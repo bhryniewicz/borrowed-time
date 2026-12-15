@@ -5,7 +5,7 @@ Czyta JSON z stdin (tool_input.file_path). Sprawdza:
     data/assets.json – dodatkowo reguły z części `dane`;
   - locale/strings.csv: nagłówek key,en,pl i unikalne klucze;
   - *.gd (poza addons/): gdlint + zakazane wywołania (jak część `gd`); pal.gd także zgodność z tokenami palety;
-  - *.png w assets/: tylko kolory palety; art/palette.json: zgodność z tokenami.
+  - *.png w assets/: tylko kolory palety; assets/palette/palette.json: zgodność z tokenami.
 Pliki spoza projektu i z docs/ – nic. Błąd → kod 2 + opis na stderr (Claude Code pokaże go agentowi).
 Własna awaria hooka nigdy nie blokuje (kod 0).
 """
@@ -46,7 +46,7 @@ def check(path: Path):
             vd._check_balance(rep, doc)
         elif r == "data/assets.json":
             vd._check_assets(rep, doc)
-        elif r == "art/palette.json":
+        elif r == "assets/palette/palette.json":
             import check_art
             tokens = check_art.load_tokens(rep)
             if tokens:

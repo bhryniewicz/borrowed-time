@@ -8,7 +8,7 @@ hipoteza: "Lata, Kajdany, Scena i wygrana działają w pętli bota: 0 odrzuceń,
 kryterium: "0 alarmów: kod 0, determinizm, seed zmienia grę, 0 odrzuconych akcji, kontrole i pule niżej"
 typ: regresja
 # M10: izolacja od drzewka Maszyny (punkt m9-lata co do sekundy) – boty strategii bez zębatek, losowy: zębatki poza zasięgiem
-nadpisania_stale: {upgrade_tree.cost_base: 1000000}
+nadpisania_stale: {upgrade_tree.price_mode: formula, upgrade_tree.cost_base: 1000000}
 parametry_bota: { upgrades: {} }
 warianty:
   - {_etykieta: pozne}

@@ -1,0 +1,445 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sd_xl_base_1.0.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "pixel-art-xl.safetensors",
+   "strength_model": 1.0,
+   "strength_clip": 1.0
+  }
+ },
+ "9": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "70",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 512,
+   "height": 512,
+   "crop": "disabled"
+  }
+ },
+ "10": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "9",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "11": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "2",
+    1
+   ],
+   "text": "pixel art icon, painted game ui glyph, an alchemical alembic, dark stone gray #3e3c47 with lighter gray edges #6a6979, clean readable silhouette"
+  },
+  "_meta": {
+   "title": "KROK 2 \u2013 opis ikony (zmie\u0144 TEMAT)"
+  }
+ },
+ "12": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "2",
+    1
+   ],
+   "text": "purple, violet, blue, gems, many colors, noise, dithering, blur, gradient, glow, text, frame, background scene"
+  }
+ },
+ "13": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "positive": [
+    "11",
+    0
+   ],
+   "negative": [
+    "12",
+    0
+   ],
+   "latent_image": [
+    "10",
+    0
+   ],
+   "seed": 101,
+   "steps": 25,
+   "cfg": 5.0,
+   "sampler_name": "dpmpp_2m",
+   "scheduler": "karras",
+   "denoise": 0.2
+  }
+ },
+ "14": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "13",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "15": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "14",
+    0
+   ],
+   "upscale_method": "area",
+   "width": 128,
+   "height": 128,
+   "crop": "disabled"
+  }
+ },
+ "16": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "15",
+    0
+   ],
+   "upscale_method": "nearest-exact",
+   "width": 256,
+   "height": 256,
+   "crop": "disabled"
+  }
+ },
+ "23": {
+  "class_type": "PixelArtLoadPalettes",
+  "inputs": {
+   "image": "borrowed-time-ikony-1x.png",
+   "render_all_palettes_in_grid": false,
+   "grid_settings": "",
+   "paletteList_grid_font_size": 40,
+   "paletteList_grid_font_color": "#f40e12",
+   "paletteList_grid_background": "#fff",
+   "paletteList_grid_cols": 6,
+   "paletteList_grid_add_border": true,
+   "paletteList_grid_border_width": 3
+  },
+  "_meta": {
+   "title": "Paleta ikon (5 kolor\u00f3w)"
+  }
+ },
+ "24": {
+  "class_type": "PixelArtDetectorConverter",
+  "inputs": {
+   "images": [
+    "16",
+    0
+   ],
+   "paletteList": [
+    "23",
+    0
+   ],
+   "palette": "GAMEBOY",
+   "resize_w": 256,
+   "resize_h": 256,
+   "resize_type": "stretch",
+   "pixelize": "Image.quantize",
+   "grid_pixelate_grid_scan_size": 2,
+   "reduce_colors_before_palette_swap": false,
+   "reduce_colors_method": "Image.quantize",
+   "reduce_colors_max_colors": 128,
+   "apply_pixeldetector_max_colors": false,
+   "image_quantize_reduce_method": "MAXCOVERAGE",
+   "opencv_settings": "",
+   "opencv_kmeans_centers": "RANDOM_CENTERS",
+   "opencv_kmeans_attempts": 10,
+   "opencv_criteria_max_iterations": 10,
+   "pycluster_kmeans_metrics": "EUCLIDEAN_SQUARE",
+   "cleanup": "",
+   "cleanup_colors": false,
+   "cleanup_pixels_threshold": 0.02,
+   "dither": "none"
+  }
+ },
+ "25": {
+  "class_type": "JoinImageWithAlpha",
+  "inputs": {
+   "image": [
+    "24",
+    0
+   ],
+   "alpha": [
+    "22",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "25",
+    0
+   ],
+   "filename_prefix": "bt/ikona_z_opisu"
+  },
+  "_meta": {
+   "title": "Zapisz ikon\u0119 256 (przezroczysta)"
+  }
+ },
+ "50": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "strict side view, flat orthographic side elevation at eye level, a single alchemical alembic distillation apparatus, round glass flask on a small furnace with a long curved copper tube leading down to a small receiving bottle, dark painted game icon, heavy chunky simple shapes, dark iron and stone, opaque dark glass, no transparency, thick forms, low detail, dark charcoal gray and slate stone colors, soft painterly shading, isolated single object centered on plain black background, simple readable silhouette"
+  },
+  "_meta": {
+   "title": "KROK 1 \u2013 CO NARYSOWA\u0106 (zmie\u0144 przedmiot, zostaw reszt\u0119)"
+  }
+ },
+ "51": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "photo, photorealistic, 3d render, text, letters, watermark, frame, multiple objects, scene, room, table, bright colors, white background, top view, view from above, high angle, bird's eye view, perspective, three-quarter view, isometric, transparent glass, thin lines, fine details, intricate"
+  }
+ },
+ "52": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "53": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "50",
+    0
+   ],
+   "negative": [
+    "51",
+    0
+   ],
+   "latent_image": [
+    "52",
+    0
+   ],
+   "seed": 505,
+   "steps": 30,
+   "cfg": 7.0,
+   "sampler_name": "dpmpp_2m",
+   "scheduler": "karras",
+   "denoise": 1.0
+  }
+ },
+ "54": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "53",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "55": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "54",
+    0
+   ],
+   "filename_prefix": "bt/ikona_alembic_szkic"
+  },
+  "_meta": {
+   "title": "Podgl\u0105d szkicu"
+  }
+ },
+ "56": {
+  "class_type": "ImageToMask",
+  "inputs": {
+   "image": [
+    "54",
+    0
+   ],
+   "channel": "green"
+  }
+ },
+ "57": {
+  "class_type": "MaskToImage",
+  "inputs": {
+   "mask": [
+    "56",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "LoadBackgroundRemovalModel",
+  "inputs": {
+   "bg_removal_name": "birefnet.safetensors"
+  }
+ },
+ "61": {
+  "class_type": "RemoveBackground",
+  "inputs": {
+   "bg_removal_model": [
+    "60",
+    0
+   ],
+   "image": [
+    "54",
+    0
+   ]
+  }
+ },
+ "62": {
+  "class_type": "MaskToImage",
+  "inputs": {
+   "mask": [
+    "61",
+    0
+   ]
+  }
+ },
+ "63": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "62",
+    0
+   ],
+   "upscale_method": "area",
+   "width": 128,
+   "height": 128,
+   "crop": "disabled"
+  }
+ },
+ "64": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "63",
+    0
+   ],
+   "upscale_method": "nearest-exact",
+   "width": 256,
+   "height": 256,
+   "crop": "disabled"
+  }
+ },
+ "65": {
+  "class_type": "ImageToMask",
+  "inputs": {
+   "image": [
+    "64",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "66": {
+  "class_type": "ThresholdMask",
+  "inputs": {
+   "mask": [
+    "65",
+    0
+   ],
+   "value": 0.5
+  }
+ },
+ "22": {
+  "class_type": "InvertMask",
+  "inputs": {
+   "mask": [
+    "91",
+    0
+   ]
+  }
+ },
+ "70": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "57",
+    0
+   ],
+   "upscale_method": "area",
+   "width": 90,
+   "height": 90,
+   "crop": "disabled"
+  },
+  "_meta": {
+   "title": "Do rozmiaru ikon gry"
+  }
+ },
+ "90": {
+  "class_type": "GrowMask",
+  "inputs": {
+   "mask": [
+    "66",
+    0
+   ],
+   "expand": -2,
+   "tapered_corners": false
+  },
+  "_meta": {
+   "title": "Czy\u015b\u0107 piksele (zw\u0119\u017a)"
+  }
+ },
+ "91": {
+  "class_type": "GrowMask",
+  "inputs": {
+   "mask": [
+    "90",
+    0
+   ],
+   "expand": 2,
+   "tapered_corners": false
+  },
+  "_meta": {
+   "title": "Czy\u015b\u0107 piksele (rozszerz)"
+  }
+ }
+}

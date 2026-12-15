@@ -67,8 +67,17 @@ func reset() -> void:
 
 ## Ocalenie (Pokuta / przezyta Proba – Q-308, P-099): przy streak.break_on_spare true -> stopien 0 i okno
 ## wygaszone (nastepne zabojstwo zaczyna serie od nowa); przy false (kanon) nic. Zwraca true, gdy przelacznik dziala.
-func on_spare() -> bool:
+## Q-322 (P-102): source = SOURCE_PENANCE / SOURCE_TRIAL; dziala tylko, gdy zrodlo jest w
+## streak.break_on_spare_sources (domyslnie oba; brak klucza / nie-tablica = oba).
+const SOURCE_PENANCE: StringName = &"penance"
+const SOURCE_TRIAL: StringName = &"trial"
+
+
+func on_spare(source: StringName = SOURCE_PENANCE) -> bool:
 	if not bool(DB.balance.get_value("streak.break_on_spare", false)):
+		return false
+	var sources: Variant = DB.balance.get_value("streak.break_on_spare_sources", null)
+	if sources is Array and not (sources as Array).has(String(source)):
 		return false
 	last_kill_tick = -1
 	_set_level(0, &"spare")

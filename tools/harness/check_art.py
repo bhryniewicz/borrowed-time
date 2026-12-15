@@ -1,11 +1,11 @@
-"""Część `grafika`: tokeny palety (21; liczba z tokens.json), art/palette.json, Pal (pal.gd), piksele PNG/WebP.
+"""Część `grafika`: tokeny palety (21; liczba z tokens.json), assets/palette/palette.json, Pal (pal.gd), piksele PNG/WebP.
 
 Użycie:
   python3 tools/harness/check_art.py            # całość
   python3 tools/harness/check_art.py plik.png   # jeden plik
 Kod wyjścia 1, gdy są błędy.
 
-Źródło prawdy: docs/grafika/tokens.json (color.tokens; 21 wpisów od 15.11.2026). Dozwolone w PNG:
+Źródło prawdy: assets/palette/tokens.json (color.tokens; 21 wpisów od 15.11.2026). Dozwolone w PNG:
 kolory kryjące z tokenów z alfą 0/255. Wyjątki (CLAUDE.md) – biała lista w harness_config.json:
 `bulb_glow_globs` (piksele RGB bulb-glow z dowolną alfą) i `dimmed_globs` (przygaszone ikony perków).
 
@@ -26,8 +26,8 @@ from typing import Dict, List, Optional, Set, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, Report, config, load_json, match_glob, rel, setup_stdout  # noqa: E402
 
-TOKENS_PATH = "docs/grafika/tokens.json"
-PALETTE_PATH = "art/palette.json"
+TOKENS_PATH = "assets/palette/tokens.json"
+PALETTE_PATH = "assets/palette/palette.json"
 PAL_GD = "scripts/autoload/pal.gd"
 # Liczba tokenów nie jest wpisana na sztywno: źródłem jest tools/sync_palette.py (lista EXPECTED – kolejność
 # i komplet, zmiana tylko po decyzji autora). Brak narzędzia → tylko „co najmniej 17” (stara paleta).

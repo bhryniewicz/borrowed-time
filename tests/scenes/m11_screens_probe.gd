@@ -26,6 +26,7 @@ func _ready() -> void:
 	Settings.persist = false
 	Settings.content_warning_seen = true
 	Settings.intro_seen = true
+	Settings.tutorial_skip = true  # D250: samouczek modalny przykrywał zrzut
 	Save.enabled = false
 	Meta.reset()
 	Meta.tutorial_flags = {}
@@ -65,7 +66,8 @@ func _setup_meta() -> void:
 func _after() -> void:
 	await _wait(0.3)
 	# M12: gra startuje w menu głównym – BEGIN (`next_life`) prowadzi do wyboru postaci / Paktu
-	if not _state.begins_with("unlock"):
+	# (odblokowanie: najpierw życie z menu, potem `debug_end_life` – inaczej zrzut zostaje w menu)
+	if true:
 		for a: Dictionary in GameAPI.available_actions():
 			if a["id"] == &"next_life" and a.get("enabled", true):
 				GameAPI.decide({"id": "next_life"})

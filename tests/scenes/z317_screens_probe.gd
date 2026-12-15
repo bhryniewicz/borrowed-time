@@ -1,6 +1,6 @@
 # Zrzuty kontrolne walut 15.11 (Grafik, Q-317; D255–D258): prawdziwa gra (main.tscn), stan przez GameAPI. Stany:
-#   tree_blood   – drzewko Maszyny: DRIVE za Krew (chipy kropli, ramka `blood`), wybrany węzeł dostępny; legenda walut
-#   tree_souls   – drzewko: SPRING za Dusze, wybrany NOTABLE z dopłatą piasku (chip klepsydry), za mało Dusz (`alarm`)
+#   tree_blood   – drzewko Maszyny: węzeł za Krew (chipy kropli, ramka `blood`), wybrany dostępny; legenda walut (D269)
+#   tree_souls   – drzewko: SPRING, wybrany NOTABLE PRASA (`spring_so_3`, Krew + dopłata piasku – chip klepsydry)
 #   counter      – Lada: nowe pozycje Fiolka Godziny, Godzina na Kredyt (dział Krwi), Knot Duszy (dział Dusz)
 #   counter_debt – Lada po Kredycie: wybrany Kredyt zablokowany (`debt_active`)
 #   tribute      – Piwnica: żądanie Daniny po Kredycie – PAY i PAY ×2 (Nadpłata) w dymku, plakietka z długiem
@@ -39,15 +39,14 @@ func _setup() -> void:
 			Run.earn(&"souls", 200, &"probe")
 			_d("open_upgrade_tree")
 			await _frames(3)
-			for id in ["drive_dc_0", "drive_dc_1", "drive_sp_0", "spring_bl_0", "spring_bl_1", "spring_bc_0", "spring_bc_1",
-					"spring_bc_2", "spring_tt_0", "spring_tt_1", "spring_tt_2", "spring_bl_2"]:
+			for id in ["drive_tm_0", "drive_bs_0", "spring_bl_0", "spring_so_0", "spring_bl_1", "spring_so_1",
+					"spring_so_2", "spring_pr_0", "spring_pr_1", "spring_pr_2", "spring_bl_2"]:
 				_d("buy_upgrade", {"node": id})
 			await _frames(3)
-			var sel := "drive_dc_2" if _state == "tree_blood" else "spring_notable"
+			var sel := "drive_bs_1" if _state == "tree_blood" else "spring_so_3"  # D269: NOTABLE = PRASA KRWI
 			var scr := _find_script(get_tree().root, "res://scripts/ui/upgrade_tree_screen.gd")
 			if scr != null:
 				scr.call(&"_select", sel)
-				scr.call(&"_center_on", scr.call(&"_pos", sel))
 		"counter", "counter_debt":
 			Run.earn(&"blood", 260, &"probe")
 			Run.earn(&"souls", 40, &"probe")

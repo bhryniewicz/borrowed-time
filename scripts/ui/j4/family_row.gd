@@ -1,4 +1,5 @@
-# FamilyRowJ4 (Piwnica J4 – lista BUILD, pakiet J4-P, 09.11.2026): wiersz rodziny Maszyn 322×175 + cień 6.
+# FamilyRowJ4 (Piwnica J4 – lista BUILD, pakiet J4-P, 09.11.2026): wiersz rodziny Maszyn 312×175 + cień 6 (rama
+# panelu 19.11.2026: lista w obszarze kart 320 px – dawniej 322).
 # Wzorzec: Screens/cellar-j4/flow-02-cellar-build.webp (VERDICT / TRIAL / PENANCE) i states.webp
 # (1 „BUILD OPEN · THREE FAMILIES”). Chrome UI: ink 4, ramka 3 (bone-shade; wybrany/najechany – blood), ink 2,
 # wnętrze void; kadr ilustracji 94×95 (ink 2 + ramka panel 2) z Maszyną v3 rodziny (id z assets.json, filtr
@@ -10,10 +11,10 @@ extends Control
 
 signal pressed(family: StringName)
 
-const ROW := Vector2(322, 175)
+const ROW := Vector2(312, 175)
 const SHADOW := 6
-const ART := Rect2(18, 40, 94, 95)
-const TEXT_X := 131
+const ART := Rect2(14, 40, 94, 95)
+const TEXT_X := 122
 
 var family: StringName = &""
 var _art: TextureRect
@@ -44,7 +45,7 @@ func _init() -> void:
 	add_child(_art)
 	var col := UiBits.vbox(7)
 	col.position = Vector2(TEXT_X, 34)
-	col.size = Vector2(ROW.x - TEXT_X - 30, ROW.y - 60)
+	col.size = Vector2(ROW.x - TEXT_X - 26, ROW.y - 60)
 	add_child(col)
 	_name = UiBits.label("", &"LabelTitle", Pal.BONE)
 	_name.uppercase = true

@@ -1,37 +1,49 @@
 #!/usr/bin/env python3
-"""Generator wezlow drzewka Maszyny: docs/perki/02_drzewko_maszyny.md -> data/upgrade_nodes/*.tres (D39, M10).
+"""Generator wezlow drzewka Maszyny: tabela wezlow (markdown) -> data/upgrade_nodes/*.tres (D39, M10, D269).
 
 Uzycie (z katalogu repo):
   python3 tools/data/gen_upgrade_nodes.py               # zapisuje data/upgrade_nodes/ (usuwa nieaktualne .tres)
   python3 tools/data/gen_upgrade_nodes.py --check       # nic nie zapisuje; kod 1, gdy pliki w repo != tabela
   python3 tools/data/gen_upgrade_nodes.py --out DIR     # zapis do innego katalogu (testy)
-  python3 tools/data/gen_upgrade_nodes.py --print-table # drukuje tabele wezlow (format A) z biezacych danych
+  python3 tools/data/gen_upgrade_nodes.py --table F.md  # inne zrodlo tabeli
+  python3 tools/data/gen_upgrade_nodes.py --print-table # drukuje tabele wezlow z biezacego zrodla
 
-Zrodla tresci (docs/perki/02, wlasciciel: Projektant perkow) – dwa formaty, pierwszy wygrywa:
-  A) Tabela wezlow: tabela markdown, ktorej naglowek ma kolumny `id`, `stat` i `ring` (albo `k`). Jeden wiersz na
-     wezel (70) + opcjonalny wiersz `hub`. Kolumny (kolejnosc dowolna; aliasy PL w nawiasach):
-       wymagane: id, branch (galaz), lane (tor), ring (k), kind (rodzaj: normal | notable | keystone | hub),
-                 stat, value (wartosc – liczba „po ludzku”, np. -2 dla −2%), unit (jedn.: % | pts | s | count | step | nth)
-       opcjonalne: code (kod), rank (ranga), cost (cena w walucie galezi – puste = wzor z balance.json, D255),
-                 sand (piasek – doplata w s; puste = notable_sand_s / keystone_sand_s / 0), op (add | mult | set –
-                 puste = z unit i rodzaju statu), icon (ikona), extra (kolejne mody: `stat value unit; …`),
-                 effects (efekty – Z2: lista JSON efektow z data/effects_catalog.json, np.
-                 `[{"type": "counter_item_unlock", "item": "press"}]`; wezel moze miec same efekty, stat pusty),
-                 status (placeholder | draft | ready), name_en, name_pl, note (uwagi)
-     Liczby moga miec znak „−” (U+2212) albo „-”, przecinek dziesietny dozwolony. Komorki w `…` sa odpakowane.
-  B) Tabele torow (stan po D3): §2.2 – tabela z kolumnami „Kod”, „Gałąź / tor”, „Wartości k = 0 …”, „Stat”,
-     „Jedn.”, „Ikona”, „Nazwa EN” (jeden wiersz na tor; „węzły „0” = <NAZWA EN> +a, +b” podmienia zera na premie
-     innego toru) + §2.3 – tabela „NOTABLE … | KEYSTONE …” (komorka „NAZWA – <NAZWA EN> ±n<jedn.>” albo
-     „`stat = n`” – op set).
+Zrodlo tabeli (D269, decyzja autora 21.11.2026): pierwsza tabela markdown z kolumnami `id`, `style` i `cur` w
+docs/perki/02_drzewko_maszyny.md (wlasciciel: Projektant perkow). Dopoki jej tam nie ma, generator czyta szkielet
+tests/fixtures/upgrade_nodes_skeleton.md (przepisany z docs/perki/propozycja_2026-11-21_drzewko_w_runie.md §3) i pisze
+UWAGA na stderr.
+
+Struktura (D269): 4 galezie × 5 pierscieni (k = 0…4) × 3 tory + 1 KEYSTONE na galaz = 64 wezly + hub. Tory
+(upgrade_tree.lanes): drive bs/tm/hp, hook wv/sz/dr, spring bl/so/pr, floor ch/hk/sc. Generator wymaga KOMPLETU.
+
+Kolumny tabeli (kolejnosc dowolna; aliasy PL w nawiasach):
+  wymagane: id, style (typ), cur (waluta)
+  id      `<galaz>_<tor>_<k>` (np. `drive_tm_2`) albo `<galaz>_keystone`; galaz, tor (lane), pierscien i kind wynikaja
+          z id – kolumn branch/lane/ring/kind nie trzeba (gdy sa, musza sie zgadzac)
+  style   flat (plaski) | cond (warunkowy) | flaw (z wada) | notable | keystone; keystone tylko dla `<galaz>_keystone`,
+          notable = kind notable (cena upgrade_tree.notable_cost_<cur> + notable_sand_s)
+  cur     blood (krew) | souls (dusze) – waluta ceny; cena NIE jest w tabeli: upgrade_tree.ring_cost_<cur>[k],
+          NOTABLE notable_cost_<cur> + notable_sand_s, KEYSTONE keystone_cost_<cur> + keystone_sand_s (balance.json)
+  opcjonalne:
+  stat    stat z data/stats.json (glowny mod); pusty, gdy wezel ma same efekty
+  value   (wartosc) liczba „po ludzku” (-5 dla −5%); znak „−” albo „-”, przecinek dziesietny dozwolony
+  unit    (jedn.) % | pts | s | count | step | nth
+  op      add | mult | layer | set – puste = z unit i rodzaju statu (% + stat mult -> mult; nth -> set; reszta add)
+  extra   kolejne mody: `stat wartosc jedn. [op]; …` (np. `build_sand_mult 25 % layer`)
+  effects lista JSON efektow z data/effects_catalog.json, np. `[{"type": "hire_helper", "class": "executioner"}]`
+  planned (zamowienie) puste = wezel kupowalny; inaczej numer zamowienia (np. `N6`) – wezel [N]: widoczny, niekupowalny,
+          nie blokuje toru; moze uzywac statow spoza rejestru i efektow `planned` (D269 etap 1)
+  icon (ikona), status (placeholder | draft | ready), name_en, name_pl, note (uwagi)
+  Komorki w `…` i **…** sa odpakowane.
 
 Zawsze z kodu (nie z tabeli): sasiedzi (wzdluz toru k<->k+1, poprzecznie co upgrade_tree.cross_every pierscieni od 0,
-hub <-> k=0, keystone <-> konce torow), kierunek rur i warunki (Z1, decyzja autora 14.11.2026 feedback – gdy
-upgrade_tree.join_both_sides: rury poprzeczne jednokierunkowe bok -> srodek i koniec toru -> keystone (one_way_to);
-wezel toru srodkowego (lane 1) na pierscieniu poprzecznym >= cross_every wymaga poprzednika w torze i wezlow tego
-pierscienia z obu torow bocznych (requires_all); pierscienie 0..cross_every-1 srodka bez zmian), pozycje (upgrade_tree.geometry, rysunek 960×700), gear_size, domyslne rangi
-i ceny (upgrade_tree.* w data/balance.json; NOTABLE na upgrade_tree.notable_ring toru 1 w galeziach 7-pierscieniowych).
-Przeliczenie wartosci: unit % -> mult 1 + v/100 (stat kind mult) albo add v/100 (stat kind add); pts -> add v/100 dla
-statow *_pct, inaczej add v; s / count / step -> add v; nth -> set v.
+hub <-> k=0, keystone <-> konce torow), kierunek rur i warunki (Z1/D241 – gdy upgrade_tree.join_both_sides: rury
+poprzeczne jednokierunkowe bok -> srodek i koniec toru -> keystone (one_way_to); wezel toru srodkowego (lane 1) na
+pierscieniu poprzecznym >= cross_every (2, 4) wymaga poprzednika w torze i wezlow tego pierscienia z obu torow
+bocznych (requires_all)), pozycje (upgrade_tree.geometry, rysunek 960×700), gear_size, rangi (rank_by_ring) i ceny.
+Przeliczenie wartosci: unit % -> mult/layer 1 + v/100 (stat kind mult) albo add v/100 (stat kind add); pts -> add v/100
+dla statow *_pct, inaczej add v; s / count / step -> add v; nth -> set v. Stat spoza rejestru (tylko planned): rodzaj
+zgadywany z nazwy (*_mult -> mult, reszta add).
 
 Deterministyczny: te same wejscia = te same bajty (drugie uruchomienie bez diffu). Tylko biblioteka standardowa.
 """
@@ -41,12 +53,12 @@ import argparse
 import json
 import re
 import sys
-import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "docs" / "perki" / "02_drzewko_maszyny.md"
+SKELETON = ROOT / "tests" / "fixtures" / "upgrade_nodes_skeleton.md"
 BALANCE = ROOT / "data" / "balance.json"
 STATS = ROOT / "data" / "stats.json"
 OUT_DIR = ROOT / "data" / "upgrade_nodes"
@@ -56,15 +68,25 @@ BRANCHES = ["drive", "spring", "hook", "floor"]
 HORIZONTAL = {"drive": 1, "spring": -1}
 VERTICAL = {"hook": -1, "floor": 1}
 UNITS = {"%", "pts", "s", "count", "step", "nth"}
+OPS = {"add", "mult", "layer", "set"}
+CURRENCIES = {"blood", "souls"}
+STYLE_WORDS = {
+    "flat": "flat", "płaski": "flat", "plaski": "flat",
+    "cond": "cond", "warunkowy": "cond",
+    "flaw": "flaw", "z wadą": "flaw", "z wada": "flaw",
+    "notable": "notable", "keystone": "keystone",
+}
+CUR_WORDS = {"blood": "blood", "krew": "blood", "kr": "blood", "souls": "souls", "dusze": "souls", "du": "souls"}
 ALIASES = {
-    "galaz": "branch", "gałąź": "branch", "tor": "lane", "k": "ring", "rodzaj": "kind", "kod": "code",
-    "wartosc": "value", "wartość": "value", "jedn.": "unit", "jedn": "unit", "ranga": "rank", "cena": "cost",
-    "piasek": "sand", "doplata": "sand", "dopłata": "sand",
-    "ikona": "icon", "uwagi": "note", "nazwa en": "name_en", "nazwa pl": "name_pl",
+    "galaz": "branch", "gałąź": "branch", "tor": "lane", "k": "ring", "rodzaj": "kind", "typ": "style",
+    "waluta": "cur", "currency": "cur", "wartosc": "value", "wartość": "value", "jedn.": "unit", "jedn": "unit",
+    "efekty": "effects", "zamowienie": "planned", "zamówienie": "planned", "ikona": "icon", "uwagi": "note",
+    "nazwa en": "name_en", "nazwa pl": "name_pl",
 }
 ## Nazwy statow z dokumentow -> rejestr (data/stats.json). Uzycie aliasu = ostrzezenie na stderr (popraw tabele).
 STAT_ALIASES = {"rings_add": "rings_start", "rings_bonus": "rings_start"}
-UNIT_WORDS = [("pkt", "pts"), ("stopień", "step"), ("stopien", "step"), ("szt", "count"), ("%", "%"), ("s", "s")]
+EMPTY = ("", "–", "-", "—")
+NOT_PLANNED = EMPTY + ("no", "nie", "false")
 
 
 class GenError(Exception):
@@ -108,20 +130,9 @@ def unquote(cell: str) -> str:
 
 def num(text: str) -> float:
     t = text.replace("\u2212", "-").replace(",", ".").replace("+", "").strip()
-    if t in ("", "–", "-"):
+    if t in EMPTY:
         raise GenError("pusta liczba")
     return float(t)
-
-
-NUM_RE = r"[+\-\u2212]?\d+(?:[.,]\d+)?"
-
-
-def unit_of(text: str) -> str:
-    t = text.lower()
-    for word, unit in UNIT_WORDS:
-        if word in t:
-            return unit
-    raise GenError("nieznana jednostka '%s'" % text)
 
 
 def slug(text: str) -> str:
@@ -144,29 +155,12 @@ def stat_kinds() -> Dict[str, str]:
 
 def tree_cfg() -> dict:
     cfg = load_json(BALANCE).get("upgrade_tree", {})
-    for key in ("cost_base", "cost_growth", "cost_round", "notable_cost", "keystone_cost", "branch_len", "rank_7",
-                "rank_4", "notable_rank", "keystone_rank", "notable_ring", "cross_every", "geometry", "gear_size",
-                # D255 (15.11.2026): ceny w walutach galezi + doplata piasku NOTABLE/KEYSTONE.
-                "currency_by_branch", "cost_blood_base", "cost_souls_base", "notable_cost_blood",
-                "notable_cost_souls", "keystone_cost_blood", "keystone_cost_souls", "notable_sand_s",
-                "keystone_sand_s"):
+    for key in ("branch_len", "lanes", "rank_by_ring", "notable_rank", "keystone_rank", "cross_every", "geometry",
+                "gear_size", "ring_cost_blood", "ring_cost_souls", "notable_cost_blood", "notable_cost_souls",
+                "keystone_cost_blood", "keystone_cost_souls", "notable_sand_s", "keystone_sand_s"):
         if key not in cfg:
             raise GenError("brak balance.json → upgrade_tree.%s" % key)
     return cfg
-
-
-def ring_price(cfg: dict, k: int, base: Optional[float] = None) -> int:
-    # base: cost_base (piasek, tryb formula) albo cost_<waluta>_base (D255) – jak UpgradeTreeSystem.ring_price.
-    v = (cfg["cost_base"] if base is None else base) * cfg["cost_growth"] ** k
-    r = cfg["cost_round"]
-    if r <= 0:
-        return int(round_half_up(v))
-    return int(round_half_up(v / r)) * int(r)
-
-
-def round_half_up(v: float) -> float:
-    # Jak Godot roundi (polowki od zera) – ten sam wynik co UpgradeTreeSystem.ring_price.
-    return float(int(v + 0.5)) if v >= 0 else -float(int(-v + 0.5))
 
 
 def canon_stat(stat: str) -> str:
@@ -182,12 +176,16 @@ def canon_stat(stat: str) -> str:
 _WARNED: set = set()
 
 
-def convert(stat: str, shown: float, unit: str, kinds: Dict[str, str], op: str = "") -> Tuple[str, float]:
-    if stat not in kinds:
-        raise GenError("stat '%s' spoza data/stats.json" % stat)
+def convert(stat: str, shown: float, unit: str, kinds: Dict[str, str], op: str = "", planned: bool = False
+            ) -> Tuple[str, float]:
+    if stat in kinds:
+        kind = kinds[stat]
+    elif planned:
+        kind = "mult" if stat.endswith("_mult") else "add"  # stat zamowiony (D269 etap 1) – jeszcze bez rejestru
+    else:
+        raise GenError("stat '%s' spoza data/stats.json (wezel kupowalny – albo dopisz planned)" % stat)
     if unit not in UNITS:
         raise GenError("jednostka '%s' spoza %s" % (unit, sorted(UNITS)))
-    kind = kinds[stat]
     if op == "":
         if unit == "nth":
             op = "set"
@@ -195,7 +193,9 @@ def convert(stat: str, shown: float, unit: str, kinds: Dict[str, str], op: str =
             op = "mult"
         else:
             op = "add"
-    if op == "mult":
+    if op not in OPS:
+        raise GenError("op '%s' spoza %s" % (op, sorted(OPS)))
+    if op in ("mult", "layer"):
         return op, 1.0 + shown / 100.0
     if op == "set":
         return op, shown
@@ -204,7 +204,7 @@ def convert(stat: str, shown: float, unit: str, kinds: Dict[str, str], op: str =
     return op, shown
 
 
-# --- format A: tabela wezlow ----------------------------------------------------------------------------------------
+# --- tabela wezlow --------------------------------------------------------------------------------------------------
 
 def norm_head(h: str) -> str:
     k = unquote(h).lower()
@@ -214,9 +214,31 @@ def norm_head(h: str) -> str:
 def find_node_table(tables) -> Optional[Tuple[List[str], List[List[str]]]]:
     for _, head, rows in tables:
         cols = [norm_head(h) for h in head]
-        if "id" in cols and "stat" in cols and "ring" in cols:
+        if "id" in cols and "style" in cols and "cur" in cols:
             return cols, rows
     return None
+
+
+def parse_id(nid: str, cfg: dict) -> Tuple[str, int, int, str, str]:
+    """id -> (galaz, tor, pierscien, kind, kod toru)."""
+    m = re.match(r"^([a-z]+)_keystone$", nid)
+    if m:
+        branch = m.group(1)
+        if branch not in BRANCHES:
+            raise GenError("galaz '%s' spoza %s" % (branch, BRANCHES))
+        return branch, -1, int(cfg["branch_len"][branch]), "keystone", "keystone"
+    m = re.match(r"^([a-z]+)_([a-z]+)_([0-9]+)$", nid)
+    if not m:
+        raise GenError("id '%s' – oczekiwane <galaz>_<tor>_<k> albo <galaz>_keystone" % nid)
+    branch, code, ring = m.group(1), m.group(2), int(m.group(3))
+    if branch not in BRANCHES:
+        raise GenError("galaz '%s' spoza %s" % (branch, BRANCHES))
+    lanes = cfg["lanes"].get(branch, [])
+    if code not in lanes:
+        raise GenError("tor '%s' spoza upgrade_tree.lanes.%s %s" % (code, branch, lanes))
+    if ring < 0 or ring >= int(cfg["branch_len"][branch]):
+        raise GenError("pierscien %d poza 0–%d" % (ring, int(cfg["branch_len"][branch]) - 1))
+    return branch, lanes.index(code), ring, "normal", code
 
 
 def nodes_from_node_table(cols: List[str], rows: List[List[str]], cfg: dict, kinds: Dict[str, str]) -> List[dict]:
@@ -224,46 +246,53 @@ def nodes_from_node_table(cols: List[str], rows: List[List[str]], cfg: dict, kin
     for r in rows:
         cell = {c: unquote(r[i]) if i < len(r) else "" for i, c in enumerate(cols)}
         nid = cell.get("id", "")
-        if nid == "":
-            continue
-        if nid == "hub" or cell.get("kind") == "hub":
+        if nid == "" or nid == "hub":
             continue
         try:
-            branch = cell["branch"].lower()
-            kind = (cell.get("kind") or "normal").lower()
-            lane = -1 if kind == "keystone" else int(cell["lane"])
-            ring = int(cell["ring"]) if cell.get("ring", "") != "" else cfg["branch_len"][branch]
+            branch, lane, ring, kind, code = parse_id(nid, cfg)
+            style = STYLE_WORDS.get(cell.get("style", "").lower(), "")
+            if style == "":
+                raise GenError("style '%s' spoza flat | cond | flaw | notable | keystone" % cell.get("style", ""))
+            if (kind == "keystone") != (style == "keystone"):
+                raise GenError("style keystone tylko dla <galaz>_keystone")
+            if style == "notable":
+                kind = "notable"
+            cur = CUR_WORDS.get(cell.get("cur", "").lower(), "")
+            if cur not in CURRENCIES:
+                raise GenError("cur '%s' spoza blood | souls" % cell.get("cur", ""))
+            for key, want in (("branch", branch), ("lane", str(lane)), ("ring", str(ring)), ("kind", kind)):
+                have = cell.get(key, "")
+                if have not in EMPTY and have.lower() != want:
+                    raise GenError("kolumna %s = '%s', a z id wynika '%s'" % (key, have, want))
+            planned_txt = cell.get("planned", "")
+            planned = planned_txt.lower() not in NOT_PLANNED
             stat = canon_stat(cell.get("stat", ""))
             unit = cell.get("unit", "")
             shown = num(cell["value"]) if stat else 0.0
-            op, value = convert(stat, shown, unit, kinds, cell.get("op", "")) if stat else ("add", 0.0)
-            extra = parse_extra(cell.get("extra", ""), kinds)
+            op, value = convert(stat, shown, unit, kinds, cell.get("op", ""), planned) if stat else ("add", 0.0)
+            extra = parse_extra(cell.get("extra", ""), kinds, planned)
             effects = parse_effects(cell.get("effects", ""))
         except (KeyError, ValueError, GenError) as e:
             raise GenError("wiersz '%s': %s" % (nid, e)) from e
-        node = base_node(nid, branch, lane, ring, kind, cfg)
-        node.update({"code": cell.get("code", "") or kind, "stat": stat, "op": op, "value": value, "shown": shown,
-                     "unit": unit, "extra": extra, "effects": effects,
+        node = base_node(nid, branch, lane, ring, kind, cur, cfg)
+        node.update({"code": code, "style": style, "planned": planned, "stat": stat, "op": op, "value": value,
+                     "shown": shown, "unit": unit, "extra": extra, "effects": effects,
                      "status": cell.get("status", "") or ("draft" if stat or effects else "placeholder"),
                      "name_en": cell.get("name_en", ""), "name_pl": cell.get("name_pl", ""), "src": "tabela węzłów"})
-        if cell.get("rank", ""):
-            node["rank"] = int(cell["rank"])
-        if cell.get("cost", ""):
-            node["cost"] = int(num(cell["cost"]))
-        if cell.get("sand", ""):
-            node["sand"] = int(num(cell["sand"]))
-        if cell.get("icon", ""):
+        if planned:
+            node["order"] = planned_txt
+        if cell.get("icon", "") not in EMPTY:
             node["icon"] = "icon_cog_%s" % slug(cell["icon"])
-        if cell.get("note", ""):
+        if cell.get("note", "") not in EMPTY:
             node["note_extra"] = cell["note"]
         out.append(node)
     return out
 
 
 def parse_effects(text: str) -> List[dict]:
-    """Z2: komorka `effects` – lista JSON slownikow z polem type (pusta = brak)."""
+    """Komorka `effects` – lista JSON slownikow z polem type (pusta = brak)."""
     t = text.strip()
-    if t in ("", "–", "-"):
+    if t in EMPTY:
         return []
     try:
         val = json.loads(t)
@@ -276,157 +305,35 @@ def parse_effects(text: str) -> List[dict]:
     return val
 
 
-def parse_extra(text: str, kinds: Dict[str, str]) -> List[dict]:
+def parse_extra(text: str, kinds: Dict[str, str], planned: bool = False) -> List[dict]:
     out = []
+    if text.strip() in EMPTY:
+        return out
     for part in [p.strip() for p in text.split(";") if p.strip()]:
         bits = part.split()
-        if len(bits) != 3:
-            raise GenError("extra '%s' – format `stat wartosc jedn.`" % part)
+        if len(bits) not in (3, 4):
+            raise GenError("extra '%s' – format `stat wartosc jedn. [op]`" % part)
         shown = num(bits[1])
         st = canon_stat(bits[0])
-        op, value = convert(st, shown, bits[2], kinds)
+        op, value = convert(st, shown, bits[2], kinds, bits[3] if len(bits) == 4 else "", planned)
         out.append({"stat": st, "op": op, "value": value, "shown": shown, "unit": bits[2]})
     return out
 
 
-# --- format B: tabele torow (§2.2) + NOTABLE/KEYSTONE (§2.3) ---------------------------------------------------------
-
-def col(head: List[str], *needles: str) -> int:
-    for i, h in enumerate(head):
-        hl = h.lower()
-        if all(n.lower() in hl for n in needles):
-            return i
-    raise GenError("brak kolumny %s w %s" % (needles, head))
-
-
-def nodes_from_lane_tables(tables, cfg: dict, kinds: Dict[str, str]) -> List[dict]:
-    lane_t = None
-    special_t = None
-    for _, head, rows in tables:
-        joined = " ".join(head).lower()
-        if "kod" in joined and "gałąź" in joined and "wartości" in joined:
-            lane_t = (head, rows)
-        elif "notable" in joined and "keystone" in joined:
-            special_t = (head, rows)
-    if lane_t is None or special_t is None:
-        raise GenError("nie znaleziono tabeli wezlow (format A) ani tabel torow §2.2/§2.3 (format B) w %s" % TABLE)
-    head, rows = lane_t
-    i_code, i_name, i_unit, i_icon = col(head, "kod"), col(head, "nazwa en"), col(head, "jedn"), col(head, "ikona")
-    i_where, i_vals, i_stat = col(head, "gałąź"), col(head, "wartości"), col(head, "stat")
-    stats_by_name: Dict[str, dict] = {}
-    lanes = []
-    for r in rows:
-        code = unquote(r[i_code])
-        name = unquote(r[i_name])
-        stat_m = re.search(r"`([a-z0-9_]+)`", r[i_stat])
-        if not stat_m:
-            raise GenError("tor '%s': brak statu w kolumnie Stat" % code)
-        info = {"code": code, "name": name, "stat": canon_stat(stat_m.group(1)), "unit": unit_of(r[i_unit]),
-                "icon": unquote(r[i_icon])}
-        stats_by_name[name.upper()] = info
-        where = unquote(r[i_where]).split("/")
-        if len(where) != 2:
-            raise GenError("tor '%s': „Gałąź / tor” = '%s'" % (code, r[i_where]))
-        branch = where[0].strip().lower()
-        lane_s = where[1].strip().lower()
-        if lane_s == "keystone":
-            continue
-        lanes.append((branch, int(lane_s), info, r[i_vals]))
-    out = []
-    for branch, lane, info, vals_cell in lanes:
-        vals_main = vals_cell.split("(")[0]
-        values = [num(v) for v in re.findall(NUM_RE, vals_main)]
-        length = cfg["branch_len"][branch]
-        if len(values) != length:
-            raise GenError("tor %s/%d (%s): %d wartosci, galaz ma %d" % (branch, lane, info["code"], len(values), length))
-        subst = []
-        sub_m = re.search(r"=\s*([A-ZĄĆĘŁŃÓŚŹŻ %]+?)\s+(" + NUM_RE + r"(?:\s*,\s*" + NUM_RE + r")*)", vals_cell)
-        if sub_m:
-            other = stats_by_name.get(sub_m.group(1).strip().upper())
-            if other is None:
-                raise GenError("tor %s: podmiana zer na nieznany tor '%s'" % (info["code"], sub_m.group(1)))
-            subst = [(other, num(v)) for v in re.findall(NUM_RE, sub_m.group(2))]
-        for k, shown in enumerate(values):
-            if branch in HORIZONTAL and lane == 1 and k == cfg["notable_ring"]:
-                continue  # NOTABLE z §2.3
-            src_info = info
-            note = "tor %s, k=%d" % (info["code"], k)
-            if shown == 0 and subst:
-                src_info, shown = subst.pop(0)
-                note += " – węzeł „0” = %s (ROBOCZE)" % src_info["name"]
-            op, value = convert(src_info["stat"], shown, src_info["unit"], kinds)
-            nid = "%s_%s_%d" % (branch, info["code"], k)
-            node = base_node(nid, branch, lane, k, "normal", cfg)
-            node.update({"code": src_info["code"], "stat": src_info["stat"], "op": op, "value": value, "shown": shown,
-                         "unit": src_info["unit"], "extra": [], "status": "draft", "icon": "icon_cog_%s" % slug(src_info["icon"]),
-                         "src": "§2.2 (%s)" % note})
-            out.append(node)
-    head2, rows2 = special_t
-    i_br, i_not, i_key = 0, col(head2, "notable"), col(head2, "keystone")
-    for r in rows2:
-        branch = unquote(r[i_br]).lower()
-        if branch not in BRANCHES:
-            continue
-        for kind, cell in (("notable", r[i_not]), ("keystone", r[i_key])):
-            text = unquote(cell)
-            if text in ("", "–", "-"):
-                continue
-            out.append(special_node(branch, kind, text, stats_by_name, cfg, kinds))
-    return out
-
-
-def special_node(branch: str, kind: str, text: str, stats_by_name: Dict[str, dict], cfg: dict,
-                 kinds: Dict[str, str]) -> dict:
-    parts = re.split(r"\s+[–-]\s+", text, maxsplit=1)
-    if len(parts) != 2:
-        raise GenError("%s %s: komorka '%s' bez „NAZWA – premia”" % (branch, kind, text))
-    name, rest = parts[0].strip(), parts[1].strip()
-    set_m = re.search(r"([a-z0-9_]+)\s*=\s*(" + NUM_RE + ")", rest)
-    info = None
-    if set_m:
-        stat, shown, unit = canon_stat(set_m.group(1)), num(set_m.group(2)), "nth"
-        code = slug(name)
-    else:
-        for sname in sorted(stats_by_name, key=len, reverse=True):
-            m = re.match(re.escape(sname) + r"\s+(" + NUM_RE + r")\s*(\S*)", rest.upper())
-            if m:
-                info = stats_by_name[sname]
-                break
-        if info is None:
-            raise GenError("%s %s: nie rozpoznano premii w '%s'" % (branch, kind, rest))
-        shown = num(m.group(1))
-        unit = unit_of(m.group(2)) if m.group(2) else info["unit"]
-        stat, code = info["stat"], info["code"]
-    length = cfg["branch_len"][branch]
-    if kind == "notable":
-        nid, lane, ring = "%s_notable" % branch, 1, cfg["notable_ring"]
-    else:
-        nid, lane, ring = "%s_keystone" % branch, -1, length
-    op, value = convert(stat, shown, unit, kinds)
-    node = base_node(nid, branch, lane, ring, kind, cfg)
-    node.update({"code": code, "stat": stat, "op": op, "value": value, "shown": shown, "unit": unit, "extra": [],
-                 "status": "draft", "icon": "icon_cog_%s" % slug(name), "name_en": name, "src": "§2.3 (%s)" % kind.upper()})
-    return node
-
-
 # --- geometria, sasiedzi, zapis --------------------------------------------------------------------------------------
 
-def base_node(nid: str, branch: str, lane: int, ring: int, kind: str, cfg: dict) -> dict:
-    if branch not in BRANCHES:
-        raise GenError("wezel %s: galaz '%s' spoza %s" % (nid, branch, BRANCHES))
-    length = cfg["branch_len"][branch]
-    ranks = cfg["rank_7"] if length == len(cfg["rank_7"]) else cfg["rank_4"]
-    # D255: cena w walucie galezi (currency_by_branch), piasek tylko doplata NOTABLE/KEYSTONE.
-    cur = cfg["currency_by_branch"].get(branch, "")
-    if cur not in ("blood", "souls"):
-        raise GenError("galaz %s bez waluty w upgrade_tree.currency_by_branch" % branch)
+def base_node(nid: str, branch: str, lane: int, ring: int, kind: str, cur: str, cfg: dict) -> dict:
     if kind == "keystone":
         rank, cost, sand = cfg["keystone_rank"], cfg["keystone_cost_%s" % cur], cfg["keystone_sand_s"]
     elif kind == "notable":
         rank, cost, sand = cfg["notable_rank"], cfg["notable_cost_%s" % cur], cfg["notable_sand_s"]
     else:
+        ranks = cfg["rank_by_ring"]
+        prices = cfg["ring_cost_%s" % cur]
         rank, sand = ranks[min(ring, len(ranks) - 1)], 0
-        cost = ring_price(cfg, ring, cfg["cost_%s_base" % cur])
+        cost = prices[min(ring, len(prices) - 1)]
+    if int(cost) <= 0:
+        raise GenError("cena %s w %s = %s (balance.json → upgrade_tree) – brak takiego wezla w D269?" % (kind, cur, cost))
     return {"id": nid, "branch": branch, "lane": lane, "ring": ring, "kind": kind, "rank": int(rank), "cost": int(cost),
             "currency": cur, "sand": int(sand), "name_en": "", "name_pl": "", "icon": "icon_cog_%s_%s" % (branch, kind)}
 
@@ -442,6 +349,25 @@ def position(node: dict, cfg: dict) -> Tuple[int, int]:
     if b in HORIZONTAL:
         return int(hx + HORIZONTAL[b] * (g["h_offset"] + g["h_step"] * k)), int(hy + (lane - 1) * g["h_lane"])
     return int(hx + (lane - 1) * g["v_lane"]), int(hy + VERTICAL[b] * (g["v_offset"] + g["v_step"] * k))
+
+
+def check_complete(nodes: List[dict], cfg: dict) -> None:
+    """D269: kazda galaz = branch_len pierscieni × 3 tory + KEYSTONE (64 wezly)."""
+    have = {n["id"] for n in nodes}
+    missing = []
+    for b in BRANCHES:
+        for code in cfg["lanes"][b]:
+            for k in range(int(cfg["branch_len"][b])):
+                if "%s_%s_%d" % (b, code, k) not in have:
+                    missing.append("%s_%s_%d" % (b, code, k))
+        if "%s_keystone" % b not in have:
+            missing.append("%s_keystone" % b)
+    if missing:
+        raise GenError("brak wezlow (%d): %s" % (len(missing), ", ".join(missing[:12])))
+
+
+# Krawedzie spoza siatki (dwukierunkowe). P-105.1 (autor 22.11): LANCUCH OKUPU osiagalny bez KRWAWEJ DZIESIECINY.
+EXTRA_EDGES = [("hook_dr_1", "hook_dr_3")]
 
 
 def link(nodes: List[dict], cfg: dict) -> None:
@@ -478,6 +404,11 @@ def link(nodes: List[dict], cfg: dict) -> None:
                     side["one_way_to"].add(n["id"])
                 elif lane + 1 == mid:
                     n["one_way_to"].add(side["id"])
+    by_id = {n["id"]: n for n in nodes}
+    for a_id, b_id in EXTRA_EDGES:
+        if a_id not in by_id or b_id not in by_id:
+            raise GenError("EXTRA_EDGES: brak wezla %s albo %s" % (a_id, b_id))
+        connect(by_id[a_id], by_id[b_id])
     if both and every > 0:
         for (branch, lane, ring), n in by_pos.items():
             if branch == "" or lane != mid or ring < every or ring % every != 0:
@@ -502,21 +433,32 @@ def link(nodes: List[dict], cfg: dict) -> None:
                     tail["one_way_to"].add(n["id"])
 
 
-def build_nodes(text: str) -> List[dict]:
+def source_table(table_arg: Optional[str]) -> Tuple[Path, Tuple[List[str], List[List[str]]]]:
+    """Zrodlo: --table, inaczej docs/perki/02 (tabela D269), inaczej szkielet z tests/fixtures (UWAGA)."""
+    paths = [Path(table_arg)] if table_arg else [TABLE, SKELETON]
+    for p in paths:
+        if not p.exists():
+            continue
+        found = find_node_table(md_tables(p.read_text(encoding="utf-8")))
+        if found:
+            if p == SKELETON and not table_arg:
+                print("gen_upgrade_nodes: UWAGA: brak tabeli D269 (kolumny id, style, cur) w %s – czytam szkielet %s" % (
+                    TABLE.relative_to(ROOT), SKELETON.relative_to(ROOT)), file=sys.stderr)
+            return p, found
+    raise GenError("nie znaleziono tabeli wezlow (kolumny id, style, cur) w %s" % ", ".join(str(p) for p in paths))
+
+
+def build_nodes(found: Tuple[List[str], List[List[str]]]) -> List[dict]:
     cfg = tree_cfg()
     kinds = stat_kinds()
-    tables = md_tables(text)
-    found = find_node_table(tables)
-    if found:
-        nodes = nodes_from_node_table(found[0], found[1], cfg, kinds)
-    else:
-        nodes = nodes_from_lane_tables(tables, cfg, kinds)
+    nodes = nodes_from_node_table(found[0], found[1], cfg, kinds)
     ids = [n["id"] for n in nodes]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
         raise GenError("zdublowane id: %s" % dup)
+    check_complete(nodes, cfg)
     hub = {"id": "hub", "branch": "", "lane": -1, "ring": -1, "kind": "hub", "rank": 0, "cost": 0, "currency": "",
-           "sand": 0, "code": "",
+           "sand": 0, "code": "", "style": "", "planned": False,
            "stat": "", "op": "add", "value": 0.0, "shown": 0.0, "unit": "", "extra": [], "effects": [], "status": "ready",
            "icon": "icon_cog_hub", "name_en": "THE DRIVE", "name_pl": "", "src": "hub"}
     nodes.append(hub)
@@ -538,7 +480,7 @@ def gstr(s: str) -> str:
 
 
 def gval(v) -> str:
-    """Wartosc Variant w skladni .tres (Z2: efekty z zagniezdzeniem)."""
+    """Wartosc Variant w skladni .tres (efekty z zagniezdzeniem)."""
     if isinstance(v, bool):
         return "true" if v else "false"
     if isinstance(v, int):
@@ -560,8 +502,11 @@ def gdict(d: dict) -> str:
     return "{\n" + ",\n".join(items) + "\n}"
 
 
-def tres(n: dict) -> str:
-    note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z docs/perki/02 (%s) – nie edytuj ręcznie · D3, liczby ROBOCZE" % n["src"]
+def tres(n: dict, src_name: str) -> str:
+    note = "GENEROWANE: tools/data/gen_upgrade_nodes.py z %s (%s) – nie edytuj ręcznie · D269, liczby ROBOCZE" % (
+        src_name, n["src"])
+    if n.get("order"):
+        note += " · PLANNED [%s] – efekt zamówiony, węzeł niekupowalny" % n["order"]
     if n.get("name_en"):
         note += " · EN: %s" % n["name_en"]
     if n.get("name_pl"):
@@ -585,8 +530,11 @@ def tres(n: dict) -> str:
         "lane = %d" % n["lane"],
         "ring = %d" % n["ring"],
         'kind = &"%s"' % n["kind"],
+        'style = &"%s"' % n["style"],
+        "planned = %s" % ("true" if n.get("planned") else "false"),
         "rank = %d" % n["rank"],
         'code = &"%s"' % n["code"],
+        'currency = &"%s"' % n.get("currency", ""),
         "cost_blood = %d" % (n["cost"] if n.get("currency") == "blood" else 0),
         "cost_souls = %d" % (n["cost"] if n.get("currency") == "souls" else 0),
         "cost_sand_s = %d" % n.get("sand", 0),
@@ -611,9 +559,16 @@ def tres(n: dict) -> str:
     return "\n".join(lines)
 
 
-def write_all(nodes: List[dict], out_dir: Path) -> List[str]:
+def rel(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except ValueError:
+        return p.name
+
+
+def write_all(nodes: List[dict], out_dir: Path, src_name: str) -> List[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    wanted = {"%s.tres" % n["id"]: tres(n) for n in nodes}
+    wanted = {"%s.tres" % n["id"]: tres(n, src_name) for n in nodes}
     changed = []
     for old in sorted(out_dir.glob("*.tres")):
         if old.name not in wanted:
@@ -628,8 +583,8 @@ def write_all(nodes: List[dict], out_dir: Path) -> List[str]:
     return changed
 
 
-def diff_dir(nodes: List[dict], out_dir: Path) -> List[str]:
-    wanted = {"%s.tres" % n["id"]: tres(n) for n in nodes}
+def diff_dir(nodes: List[dict], out_dir: Path, src_name: str) -> List[str]:
+    wanted = {"%s.tres" % n["id"]: tres(n, src_name) for n in nodes}
     have = {p.name for p in out_dir.glob("*.tres")} if out_dir.exists() else set()
     bad = sorted(n for n in have - set(wanted))
     bad += sorted(n for n in wanted if n not in have or (out_dir / n).read_text(encoding="utf-8") != wanted[n])
@@ -637,46 +592,49 @@ def diff_dir(nodes: List[dict], out_dir: Path) -> List[str]:
 
 
 def print_table(nodes: List[dict]) -> None:
-    cols = ["id", "branch", "lane", "ring", "kind", "rank", "code", "stat", "value", "unit", "cost", "icon", "extra",
-            "effects", "status", "name_en", "name_pl", "note"]
+    cols = ["id", "style", "cur", "stat", "value", "unit", "op", "extra", "effects", "planned", "icon", "status",
+            "name_en", "name_pl", "note"]
     print("| " + " | ".join(cols) + " |")
     print("| " + " | ".join("---" for _ in cols) + " |")
     for n in nodes:
         if n["kind"] == "hub":
             continue
         shown = fnum(n["shown"]).replace(".0", "") if float(n["shown"]).is_integer() else fnum(n["shown"])
-        extra = "; ".join("%s %s %s" % (e["stat"], fnum(e["shown"]), e["unit"]) for e in n["extra"])
-        row = [n["id"], n["branch"], str(n["lane"]), str(n["ring"]), n["kind"], str(n["rank"]), n["code"],
-               "`%s`" % n["stat"], shown, n["unit"], str(n["cost"]), n["icon"].replace("icon_cog_", ""), extra,
+        extra = "; ".join("%s %s %s %s" % (e["stat"], fnum(e["shown"]), e["unit"], e["op"]) for e in n["extra"])
+        row = [n["id"], n["style"], n["currency"], "`%s`" % n["stat"] if n["stat"] else "",
+               shown if n["stat"] else "", n["unit"], n["op"] if n["stat"] else "", extra,
                json.dumps(n.get("effects", []), ensure_ascii=False) if n.get("effects") else "",
-               n["status"], n.get("name_en", ""), n.get("name_pl", ""), ""]
+               n.get("order", ""), n["icon"].replace("icon_cog_", ""), n["status"], n.get("name_en", ""),
+               n.get("name_pl", ""), n.get("note_extra", "")]
         print("| " + " | ".join(row) + " |")
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--table", default=str(TABLE))
+    ap.add_argument("--table", default=None, help="zrodlo tabeli (domyslnie docs/perki/02, potem szkielet)")
     ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--check", action="store_true", help="porownaj z plikami w --out (kod 1 przy roznicy)")
-    ap.add_argument("--print-table", action="store_true", help="wydrukuj tabele wezlow (format A)")
+    ap.add_argument("--print-table", action="store_true", help="wydrukuj tabele wezlow")
     args = ap.parse_args(argv)
     try:
-        nodes = build_nodes(Path(args.table).read_text(encoding="utf-8"))
+        src, found = source_table(args.table)
+        nodes = build_nodes(found)
     except GenError as e:
         print("gen_upgrade_nodes: BŁĄD: %s" % e, file=sys.stderr)
         return 2
+    src_name = rel(src)
     if args.print_table:
         print_table(nodes)
         return 0
     if args.check:
-        bad = diff_dir(nodes, Path(args.out))
+        bad = diff_dir(nodes, Path(args.out), src_name)
         if bad:
             print("gen_upgrade_nodes: %d plików różni się od tabeli: %s" % (len(bad), ", ".join(bad[:10])))
             return 1
-        print("gen_upgrade_nodes: OK – %d węzłów zgodnych z tabelą" % len(nodes))
+        print("gen_upgrade_nodes: OK – %d węzłów zgodnych z tabelą (%s)" % (len(nodes), src_name))
         return 0
-    changed = write_all(nodes, Path(args.out))
-    print("gen_upgrade_nodes: %d węzłów (%d zmienionych) -> %s" % (len(nodes), len(changed), args.out))
+    changed = write_all(nodes, Path(args.out), src_name)
+    print("gen_upgrade_nodes: %d węzłów (%d zmienionych) z %s -> %s" % (len(nodes), len(changed), src_name, args.out))
     return 0
 
 

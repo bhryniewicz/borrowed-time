@@ -33,7 +33,8 @@
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); timer fali czerwony nad Zsypem + `−N` straconych
 # (J4WaveBadge); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px; Ręka zawsze 3 rewersy – pusta
 # tylko się trzęsie; demon: ikona + dymek na środku dołu tylko przy kwestii (J4DemonBar.v4); Zaplecze tylko przez
-# drzwi w prawej ścianie albo `Tab` (akcja InputMap `toggle_backroom`, Q-281); łup
+# przycisk BACKROOM w prawym panelu (19.11 – zamiast drzwi na polu) albo `Tab` (akcja InputMap
+# `toggle_backroom`, Q-281); łup
 # zabitej ofiary wylatuje do liczników Krwi/Dusz panelu (`machine_cycle_finished`, bez ruchu przy „Ogranicz ruch”).
 # Komponenty same czytają stan (Run.snapshot(), Hourglass, Settings) i słuchają EventBus; nic tu nie liczy reguł.
 extends Control
@@ -59,6 +60,9 @@ const SCHEM_SCREENS := {
 ## tła w ekranie (0,0) jak w makiecie – FieldClip leży w (FIELD_IN, FIELD_IN) pola, stąd przesunięcie.
 const WORLD_BG := Vector2(1548, 1080)
 const FIELD_IN := 4.0
+## Poprawka autora 19.11: lewy brzeg ramy panelu (od chipów w dół) jest przezroczysty – tło świata sięga tyle px
+## pod panel (FieldClip szerszy od pola; skala świata liczona bez tego zapasu, mysz i układ pola bez zmian).
+const UNDER_PANEL := 32.0
 ## M8: stół otwierania Koperty – pełny ekran nad prawym panelem (własny panel boczny)
 const ENVELOPE_SCREEN := "res://scenes/screens/envelope/envelope_open_screen.tscn"
 ## M9: nakładki Lat – id ekranu → scena
@@ -123,7 +127,6 @@ var _rosary: RosaryPanel  # M7: wybór Różańca (członek Chóru + klasa)
 @onready var _hand_fan: J4HandFan = %HandFan  # M8 → v3 J4
 @onready var _hand_win: J4HandOverlay = %HandOverlay
 @onready var _demon_bar: J4DemonBar = %DemonBar
-@onready var _door: J4BackroomDoor = %BackroomDoor
 @onready var _wave: J4WaveBadge = %WaveBadge
 @onready var _tribute_badge: J4TributeBadge = %TributeBadge  # D246: licznik Daniny stale na polu
 var _hand_sig := ""
@@ -136,6 +139,7 @@ var _flies: Array[Dictionary] = []  # Z09: {node, from, to, i, t}
 
 func _ready() -> void:
 	TutorialHint.tag(_play, "play_field")  # samouczek modalny (D250): całe pole gry
+	($PlayField/FieldClip as Control).offset_right = UNDER_PANEL
 	_fit_world()
 	# Z01: pole rośnie z ekranem (aspect=expand) – tło świata je pokrywa
 	($PlayField/FieldClip as Control).resized.connect(_fit_world)
@@ -220,7 +224,7 @@ func _ready() -> void:
 ## Z01/Z05: skala świata = pokrycie całego pola (z ramą) tłem v4 (WORLD_BG × display_scale w układzie świata);
 ## w 1920×1080 ≈ 0,994 (makieta v4 1:1); wyższy ekran (16:10) – skala z wysokości, prawy brzeg tła przycina FieldClip.
 func _fit_world() -> void:
-	var clip := ($PlayField/FieldClip as Control).size
+	var clip := ($PlayField/FieldClip as Control).size - Vector2(UNDER_PANEL, 0)
 	var bg := WORLD_BG * UiAssets.display_scale(&"cellar_floor_v4")
 	var k := maxf((clip.x + FIELD_IN) / bg.x, (clip.y + 2.0 * FIELD_IN) / bg.y)
 	_world.scale = Vector2(k, k)
@@ -237,7 +241,6 @@ func _process(delta: float) -> void:
 		_wave.sync(snap, delta)
 		_tribute_badge.sync(snap, delta)
 		_demon_bar.sync(snap, delta)
-		_door.sync(snap, delta)
 		_sync_hand(snap.get("hand", {}))
 		_sync_room_frame()
 		if _selected >= 0 and _wall.victim_feet(_selected) == Vector2.INF:

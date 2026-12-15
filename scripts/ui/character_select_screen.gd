@@ -5,19 +5,26 @@
 # BOON / BANE (ikona Maszyny 94 w polu 112) i STARTS WITH, przycisk `BEGIN LIFE <rzymska>` przy dole.
 # Zablokowana: czarna sylwetka, `???`, zagadka (`locked_hint_key`), warunki z paskami, przycisk LOCKED.
 # Sterowanie: klik w chevron / miniaturę; klawiatura (← → / Q E, Enter, Esc) działa, ale nie jest pokazana.
+# Tła v6 (19.11.2026, D267): Condemned i Butcher mają własne tła (bg_char_*, podłoga y≈918) – postać w polu
+# 418×654 na (416, 276) (stopy ~918), miękki cień-elipsa 310×26 pod stopami, miniatury od y = 940, chevrony
+# 500–612; zmiana tła = przenikanie BG_FADE_S („Ogranicz ruch” – od razu). Odblokowanie dziedziczy układ.
 # UI tylko czyta snapshot (`characters[]`, `meta`) i woła `begin_life {character}` (enabled z available_actions).
 class_name CharacterSelectScreen
 extends Control
 
 const TITLE_POS := Vector2(56, 48)
-const HERO := Rect2(421, 196, 448, 700)
+const HERO := Rect2(416, 276, 418, 654)  # D267: stopy na linii posadzki teł v6 (y≈918; było 421, 196, 448×700)
 const HERO_SHADOW := 10
+const FLOOR_SHADOW := Rect2(-310 / 2.0, 912, 310, 26)  # elipsa pod stopami (x względem środka postaci), ink 75% → 0
+const FLOOR_SHADOW_A := 0.75
+const BG_FADE_S := 0.2
 const CHEV_SIZE := Vector2(56, 112)
-const CHEV_Y := 470
+const CHEV_Y := 500  # D267: środek w pionie względem postaci (500–612; było 470)
 const CHEV_X := [300, 934]
 const CHEV_W := 14.0
 const FIELD_W := 1290
-const ROSTER_Y := 924
+const ROSTER_Y := 940  # D267: miniatury nie zasłaniają stóp (było 924)
+const CAP_GAP := 4  # podpis pod miniaturą – kończy się przed 1080 (było 10)
 const TILE := 112
 const ROSTER_GAP := 22
 const SIDE := Rect2(1290, 0, 630, 1080)
@@ -41,6 +48,8 @@ var _chars: Array = []
 var _sel := 0
 var _snap: Dictionary = {}
 var _bg: TextureRect
+var _bg_prev: TextureRect  # D267: poprzednie tło przy przenikaniu
+var _bg_tween: Tween
 var _hero: Control
 var _hero_art: TextureRect
 var _hero_sh: TextureRect
@@ -69,6 +78,14 @@ func _ready() -> void:
 	_bg.size = Vector2(1920, 1080)
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bg)
+	_bg_prev = TextureRect.new()
+	_bg_prev.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg_prev.stretch_mode = TextureRect.STRETCH_SCALE
+	_bg_prev.size = Vector2(1920, 1080)
+	_bg_prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg_prev.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_bg_prev.visible = false
+	add_child(_bg_prev)
 	var dim := _rect(Rect2(0, 0, 1920, 1080), Pal.INK)
 	var mat := ShaderMaterial.new()
 	mat.shader = DIM_SHADER
@@ -126,8 +143,30 @@ func _build_hero() -> void:
 	_hero_sh = _hero_rect()
 	_hero_sh.position = Vector2(0, HERO_SHADOW)
 	_hero.add_child(_hero_sh)
+	_hero.add_child(_floor_shadow())
 	_hero_art = _hero_rect()
 	_hero.add_child(_hero_art)
+
+
+## D267: miękki cień pod stopami – elipsa `ink` 75% → 0% (element ilustracji, jak winieta char_select_dim).
+func _floor_shadow() -> TextureRect:
+	var g := Gradient.new()
+	g.set_color(0, Color(Pal.INK, FLOOR_SHADOW_A))
+	g.set_color(1, Color(Pal.INK, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	gt.width = int(FLOOR_SHADOW.size.x)
+	gt.height = int(FLOOR_SHADOW.size.y)
+	var t := TextureRect.new()
+	t.texture = gt
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.position = Vector2(HERO.size.x * 0.5 + FLOOR_SHADOW.position.x, FLOOR_SHADOW.position.y - HERO.position.y)
+	t.size = FLOOR_SHADOW.size
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	return t
 
 
 func _hero_rect() -> TextureRect:
@@ -231,7 +270,19 @@ func _apply() -> void:
 	var c := _cur()
 	var unlocked := bool(c.get("unlocked", false))
 	var bg_id := StringName(str(c.get("background_id", ""))) if unlocked else &"bg_char_locked"
-	_bg.texture = UiAssets.texture(bg_id, Vector2i(1920, 1080))
+	var bg_tex := UiAssets.texture(bg_id, Vector2i(1920, 1080))
+	if _bg.texture != null and _bg.texture != bg_tex and not Settings.reduce_motion:  # D267: przenikanie teł
+		if _bg_tween != null:
+			_bg_tween.kill()
+		_bg_prev.texture = _bg.texture
+		_bg_prev.modulate.a = 1.0
+		_bg_prev.visible = true
+		_bg_tween = create_tween()
+		_bg_tween.tween_property(_bg_prev, "modulate:a", 0.0, BG_FADE_S)
+		_bg_tween.tween_callback(func() -> void: _bg_prev.visible = false)
+	elif Settings.reduce_motion:
+		_bg_prev.visible = false
+	_bg.texture = bg_tex
 	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var pid := StringName(str(c.get("portrait_id", ""))) if unlocked \
 		else StringName(str(c.get("silhouette_id", "")))
@@ -296,7 +347,7 @@ func _roster_item(c: Dictionary, sel: bool, on_click: Callable) -> Control:
 	cap.uppercase = true
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cap.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	cap.position = Vector2(-30, TILE + 10)
+	cap.position = Vector2(-30, TILE + CAP_GAP)
 	cap.size = Vector2(TILE + 60, 20)
 	root.add_child(cap)
 	root.gui_input.connect(func(e: InputEvent) -> void:
