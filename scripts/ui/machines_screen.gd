@@ -1,33 +1,31 @@
-# MachinesScreen – zakładka MASZYNY prawego panelu (17.12.2026, prośba autora: „widoki maszyn są zupełnie stare”,
-# „po coś te schematy są”). Zastępuje w zakładce stary Warsztat (BuildScreen zostaje w repo dla innych wejść).
-# Pole gry (x 0 … 1920 − SidePanelJ4.frame_width(); prawy panel zostaje widoczny i klikalny) na warstwie zakładek
-# PanelTabs (bez własnej CanvasLayer).
+# MachinesScreen – zakładka MASZYNY prawego panelu (17.12.2026; przeróbka 20.12.2026 wg autora: „ma być tylko
+# grafika i te maszyny do kupna, nic więcej”, bez liczników zasobów – zasoby widać na prawym panelu).
+# Pole gry (x 0 … 1920 − SidePanelJ4.frame_width(); prawy panel zostaje widoczny i klikalny, ikona MASZYN w nim
+# w stanie aktywnym – PanelTabs) na warstwie zakładek PanelTabs (bez własnej CanvasLayer).
 #
-# Układ (px ekranu 1920×1080, pole ≈ 1507):
-# - tło: TabBackdrop `workshop` (Piwnica w zbliżeniu, rozmyta, przyciemniona, świece) – krypta-warsztat;
-# - górny pasek TabTopBar 84 (`void-2`, krawędź `ink`): ‹ BACK, MACHINES, `n/m SCHEMATICS · n BUILT`, Krew/Dusze/Złom,
-#   Gniazda, piasek `m:ss` (czas płynie – D237);
-# - lewa kolumna (x 24…824): trzy kamienne półki-rodziny (VERDICT / TRIAL / PENANCE) – nagłówek rodziny z postępem
-#   schematów (`SCHEMATICS n/4` + 4 pipsy) i `BUILT ×n`; na półce 4 Maszyny jak eksponaty (pierwszy plan
-#   TabBackdrop.Prop: obrys `void`, światło krawędzi, cień rzucony, cień kontaktowy), pod nimi nazwa i stan
-#   (×n zbudowanych / gotowa do budowy / cel schematu / zamknięta – sylwetka + kłódka);
-# - prawa kolumna (x 852…): wybrana Maszyna ×2 na postumencie w plamie światła i karta-pergamin schematu
-#   (`schem_parchment`, tusz: nazwa, linia rodziny, opis, stan schematu – cel z paskiem / cena / posiadany,
-#   koszt budowy liczbami – F9, przycisk BUILD albo ZDOBĄDŹ SCHEMAT › + STÓŁ KREŚLARSKI ›).
+# Układ (px pola 1401×1080):
+# - tło: `machines_room_bg` (grafika autora – mglista hala z kotłami, prasą i sztandarami; art/v3/gen_machines_bg.py),
+#   na całe pole, bez dokładanych świateł;
+# - sztandar nazwy ekranu (ScreenBanner, lewy górny róg);
+# - 12 Maszyn w dwóch rzędach – górny na pomoście hali, dolny na posadzce (linie y z machines-room.json); rodziny
+#   kolumnami po dwie (VERDICT · TRIAL · PENANCE), w rodzinie tier rosnąco. Pod Maszyną plakietka (ramka w kolorze
+#   rodziny): nazwa + cena budowy liczbami (ikona waluty / piasek `m:ss`; brak środków – liczba `alarm`). Bez
+#   schematu: ciemna sylwetka + kłódka, w plakietce cena schematu albo cel (`TRIAL 0/30`) / `LOCKED`.
+#   Zbudowane – `×n` przy Maszynie; nowy schemat – romb `bone` nad Maszyną.
+# - najechanie: biała poświata (`bone`) za Maszyną + ramka plakietki `bone`; u dołu pola szeroki niski papirus
+#   (`ui_wide_scroll`, styl papirusów Ocalonego) z nazwą, linią rodziny, opisem i tym, co zrobi klik – bez ceny
+#   (cena stoi w plakietce). Rozwija się w poziomie ~0,15 s; „Ogranicz ruch” – bez przejść.
 #
-# Dane (tylko odczyt): `GameAPI.available_actions()` – `build_machine` (cost, enabled, why_disabled, preview),
-# `Run.snapshot()` – `machines` (liczniki), `schematics.nodes[]` (stan schematu, cel, cena); definicje z DB.
-# Akcje: `build_machine` (decide). ZDOBĄDŹ SCHEMAT › → sygnał `tab_requested(&"shop", {"tab": "schematics"})`
-# (PanelTabs otwiera sklep na półce schematów); STÓŁ KREŚLARSKI › → decide
-# `open_drafting {schematic}` (ekran gry – PanelTabs zamyka zakładkę po `screen_opened`). Nic nie liczy.
-# Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS` – waluty, budowa, schematy…) + rzadki zegar RARE_S tylko, gdy
-# któryś koszt jest w piasku (dostępność zmienia się z upływem czasu).
-# API (kontrakt zakładki PanelTabs): `setup({"machine": id})` (opcjonalnie, przed add_child), sygnał
-# `close_requested` (‹ BACK / Esc / `close()` – zwalnia host), `tab_requested(id, args)`.
-# 20.12.2026 (nowy schemat): Maszyna, której schemat jest NOWY (`schematics.nodes[].new`), stoi w biało-kościanym
-# świetle z góry (kolumna + plama, jak światło zdobytego schematu / promień przywołania Próby) z oddechem i rombem
-# `bone` nad eksponatem; „Ogranicz ruch” – bez oddechu. Obejrzane (`schematics_mark_seen` z ids) dopiero po najechaniu
-# albo kliknięciu pozycji, a pozostałe nowe – przy wyjściu z ekranu; po oznaczeniu światło gaśnie (NEW_FADE_S).
+# Klik w Maszynę: schemat w ręku i stać → `build_machine` (GameAPI.decide), zakładka się zamyka (na ekranie
+# głównym promień przywołania – MachineSummonFx); bez schematu, ale da się go zdobyć → sygnał
+# `tab_requested(&"shop", {"tab": "schematics"})` (sklep, półka schematów). Nic nie liczy – dostępność, koszt i powód
+# blokady z `GameAPI.available_actions()` (`build_machine`), stan schematów z `Run.snapshot().schematics.nodes[]`.
+# Nowy schemat (`nodes[].new`) – obejrzany (`schematics_mark_seen`) po najechaniu albo kliknięciu, pozostałe przy
+# wyjściu z ekranu.
+# Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`) + rzadki zegar RARE_S, gdy któryś koszt jest w piasku.
+# API (kontrakt zakładki PanelTabs): `setup({"machine": id})` (opcjonalnie – ta Maszyna od razu wskazana),
+# sygnały `close_requested` (Esc / `close()`), `tab_requested(id, args)`; dla sond i testów: `hover(id)`,
+# `press(id)`, `can_build(id)`, `machine_rect(id)`.
 class_name MachinesScreen
 extends Control
 
@@ -35,52 +33,60 @@ signal close_requested
 signal tab_requested(id: StringName, args: Dictionary)
 
 const FAMS: Array[StringName] = [&"verdict", &"trial", &"penance"]
-const TOP_H := TabTopBar.H
-const MARGIN := 24
-const SHELF := Rect2(24, 104, 800, 300)  # pierwsza półka; kolejne co ROW_STEP
-const ROW_STEP := 312
-const COL_STEP := 198
-const EXHIBIT := 128.0  # Maszyna na półce (×1)
-const FEET_Y := 212  # stopy Maszyny względem góry półki
-const SINK := 12  # przezroczysty margines pod bryłą Maszyny – stopy wchodzą w wierzch półki
-const PLINTH_H := 34
-const DETAIL_X := 852
-const BIG := 256.0  # wybrana Maszyna (×2)
-const STAGE_FEET_Y := 392
-const CARD_Y := 432
-const CARD_PAD := Vector4(44, 34, 44, 30)
+const BG_ID := &"machines_room_bg"
+const TIP_ID := &"ui_wide_scroll"
+const GEO_PATH := "res://assets/sprites/v3/machines_room/machines-room.json"
+## Maszyna na ekranie (pole bryły ×1) i rozstaw kolumn; między rodzinami dodatkowa przerwa.
+const ART := 204.0
+const COL_STEP := 212.0
+const FAM_GAP := 34.0
+## Linie stóp rzędów (px pola) – zapas, gdy brak machines-room.json; z pliku: pomost i posadzka hali.
+const ROW_FEET := [548.0, 852.0]
+const FEET_LIFT := [36.0, 41.0]  # stopy nad linią z obrazu – plakietki dolnego rzędu mieszczą się nad papirusem
+const SINK := 10.0  # przezroczysty margines pod bryłą w ilustracji – stopy wchodzą w linię
+const PLATE_W := 184.0
+const PLATE_GAP := 6.0
+## Biała poświata za wskazaną Maszyną: rozmiar względem ART, siła, czas wejścia/wyjścia.
+const GLOW_K := 1.7
+const GLOW_A := 0.6
+const GLOW_S := 0.12
+## Papirus opisu: skala pixel artu, odstęp od dołu pola, marginesy treści (px ekranu), czas rozwinięcia.
+const TIP_SCALE := 2
+const TIP_EDGE := 24  # px grafiki: lewy/prawy kraniec papirusu (NinePatch)
+const TIP_BOTTOM := 14.0
+const TIP_PAD := Vector4(56, 34, 56, 30)
+const TIP_SIDE_W := 330.0
+const TIP_OPEN_S := 0.15
 const RARE_S := 1.0
-const FLASH_S := 2.5
-## światło nowego schematu: oddech (okres s, amplituda), gaśnięcie po obejrzeniu (s)
-const NEW_BREATH := Vector2(2.4, 0.22)
-const NEW_FADE_S := 0.6
-## najechanie zaraz po wejściu (kursor już nad pozycją) nie oznacza obejrzenia – gracz ma najpierw zobaczyć światło
+## najechanie zaraz po wejściu (kursor już nad pozycją) nie oznacza obejrzenia nowego schematu
 const NEW_GRACE_S := 1.0
 
 var focus := &""
 
 var _field: Control
-var _bd: TabBackdrop
-var _ui: Control
-var _marks: _Marks
+var _bg: TextureRect
 var _glow: _Glow
-var _bar: TabTopBar
-var _card: Control
-var _card_body: VBoxContainer
-var _hits: Dictionary = {}  # machine id → Rect2 (px pola)
-var _stage: Array[Node] = []
+var _items: Control
+var _marks: _Marks
+var _tip: Control
+var _tip_bg: NinePatchRect
+var _tip_body: Control
+var _tip_tw: Tween
+var _hits: Dictionary = {}  # machine id → Rect2 (px pola: bryła + plakietka)
+var _art_rects: Dictionary = {}  # machine id → Rect2 bryły
+var _plates: Dictionary = {}  # machine id → J4Box plakietki
+var _glow_k: Dictionary = {}  # machine id → 0..1 (poświata)
 var _built: Dictionary = {}
 var _acts: Dictionary = {}  # machine id → akcja build_machine
 var _schem: Dictionary = {}  # machine id → węzeł `run.schematics.nodes[]`
+var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
 var _sig := ""
 var _rare := 0.0
 var _dirty := false
 var _hover := &""
-var _flash_left := 0.0
-var _flash_id := &""
-var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
-var _new_fade: Dictionary = {}  # machine id → s do zgaszenia światła (po oznaczeniu jako obejrzane)
+var _tip_id := &""
 var _nt := 0.0
+var _geo: Dictionary = {}
 
 
 func setup(args: Dictionary) -> void:
@@ -92,33 +98,52 @@ func setup(args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if FileAccess.file_exists(GEO_PATH):
+		var g: Variant = JSON.parse_string(FileAccess.get_file_as_string(GEO_PATH))
+		if g is Dictionary:
+			_geo = g
 	_field = Control.new()
 	_field.name = "Field"
 	_field.mouse_filter = Control.MOUSE_FILTER_STOP
+	_field.clip_contents = true
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_field.offset_right = -float(SidePanelJ4.frame_width())  # prawy panel z zakładkami zostaje
 	add_child(_field)
-	_bd = TabBackdrop.make(&"workshop")
-	_field.add_child(_bd)
-	_ui = Control.new()
-	_ui.name = "UI"
-	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.add_child(_ui)
+	var under := ColorRect.new()  # pod tłem (aspect expand – pas poza grafiką)
+	under.color = Pal.VOID
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	under.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_field.add_child(under)
+	_bg = TextureRect.new()
+	_bg.name = "Room"
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg.texture = UiAssets.texture(BG_ID, Vector2i(1401, 1080))
+	UiAssets.apply_filter(_bg, BG_ID)
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_field.add_child(_bg)
+	_glow = _Glow.new(self)
+	_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_field.add_child(_glow)
+	_items = Control.new()
+	_items.name = "Items"
+	_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_items.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_field.add_child(_items)
 	_marks = _Marks.new(self)
 	_marks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_field.add_child(_marks)
-	_card = _make_card()
-	_field.add_child(_card)
-	TutorialHint.tag(_card, "build_detail")  # samouczek modalny (D250) – jak panel szczegółu Warsztatu
-	_bar = TabTopBar.new()
-	_bar.back_pressed.connect(close)
-	_field.add_child(_bar)
+	_build_tip()
+	ScreenBanner.attach(_field, "SCREEN_TITLE_MACHINES")  # sztandar nazwy ekranu (lewy górny róg)
+	_field.resized.connect(func() -> void:
+		_sig = ""
+		_dirty = true)
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
 
 
-## Prośba o zamknięcie (‹ BACK / Esc) – zwalnia host (PanelTabs).
+## Prośba o zamknięcie (Esc / ponowny klik w ikonę MASZYN) – zwalnia host (PanelTabs).
 func close() -> void:
 	close_requested.emit()
 
@@ -135,18 +160,7 @@ func _on_event(_p: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_nt += delta
-	for id: StringName in _new_fade.keys():
-		_new_fade[id] = float(_new_fade[id]) - delta
-		if float(_new_fade[id]) <= 0.0:
-			_new_fade.erase(id)
-	if _glow != null and (not _new_fade.is_empty() or (not _new.is_empty() and not Settings.reduce_motion)):
-		_glow.queue_redraw()
-	if _flash_left > 0.0:
-		_flash_left -= delta
-		if _flash_left <= 0.0:
-			_flash_id = &""
-			_sig = ""
-			_dirty = true
+	_step_glow(delta)
 	_rare -= delta
 	if _rare <= 0.0:
 		_rare = RARE_S
@@ -157,7 +171,27 @@ func _process(delta: float) -> void:
 		refresh()
 
 
-## Czy któryś pokazany koszt jest w piasku (budowa / schemat) – wtedy dostępność zmienia się z czasem.
+## Poświata: wskazana Maszyna rośnie do 1, pozostałe gasną (GLOW_S); „Ogranicz ruch” – od razu.
+func _step_glow(delta: float) -> void:
+	var changed := false
+	var ids: Array = _glow_k.keys()
+	if _hover != &"" and not ids.has(_hover):
+		ids.append(_hover)
+	for id: Variant in ids:
+		var want := 1.0 if id == _hover else 0.0
+		var k := float(_glow_k.get(id, 0.0))
+		var nk := want if Settings.reduce_motion else move_toward(k, want, delta / GLOW_S)
+		if not is_equal_approx(nk, k) or not _glow_k.has(id):
+			changed = true
+		if nk <= 0.0 and want <= 0.0:
+			_glow_k.erase(id)
+		else:
+			_glow_k[id] = nk
+	if changed:
+		_glow.queue_redraw()
+
+
+## Czy któryś pokazany koszt jest w piasku – dostępność zmienia się z upływem czasu.
 func _sand_priced() -> bool:
 	for a: Dictionary in _acts.values():
 		if float((a.get("cost", {}) as Dictionary).get("sand_s", 0.0)) > 0.0:
@@ -196,21 +230,6 @@ func _defs(fam: StringName) -> Array:
 	return out
 
 
-func _fam_built(fam: StringName) -> int:
-	var n := 0
-	for d: MachineDef in DB.machines_by_family(fam):
-		n += int(_built.get(d.id, 0))
-	return n
-
-
-func _fam_have(fam: StringName) -> int:
-	var n := 0
-	for d: MachineDef in DB.machines_by_family(fam):
-		if _acts.has(d.id):
-			n += 1
-	return n
-
-
 ## Węzeł schematu da się zdobyć (jest, niekupiony, nie legendarny).
 func _can_get(n: Dictionary) -> bool:
 	var st := str(n.get("state", ""))
@@ -224,49 +243,223 @@ func _name_of(d: MachineDef) -> String:
 	return tr(d.name_key)
 
 
-## Przebudowa, gdy zmieniły się akcje, waluty albo wybór (sonda/test może wołać wprost).
+## Schemat w ręku i stać – klik buduje.
+func can_build(id: StringName) -> bool:
+	return bool((_acts.get(id, {}) as Dictionary).get("enabled", false))
+
+
+## Przebudowa, gdy zmieniły się akcje, waluty, schematy albo rozmiar pola (sonda/test może wołać wprost).
 func refresh() -> void:
-	if not Run.is_alive or _bd == null:
+	if not Run.is_alive or _field == null or _field.size.x <= 0.0:
 		return
 	_read()
-	if focus == &"" or DB.machine(focus) == null:
-		_pick_default()
 	var snap := Run.snapshot()
-	var sig := "%s|%d|%d|%d|%d|%d|%s|%s|%s|%s" % [focus, int(snap.get("blood", 0)), int(snap.get("souls", 0)),
-		int(snap.get("scrap", 0)), Run.slots_used, Run.slots_total, str(_built), _flash_id,
+	var sig := "%s|%d|%d|%d|%d|%d|%s|%s|%s|%s" % [str(_field.size), int(snap.get("blood", 0)),
+		int(snap.get("souls", 0)), int(snap.get("scrap", 0)), Run.slots_used, Run.slots_total, str(_built),
+		str(_new.keys()),
 		str(_acts.values().map(func(a: Dictionary) -> String:
 			return "%s:%s:%s" % [str(a["params"]), str(a.get("cost", {})), str(a.get("why_disabled", ""))])),
 		str(_schem.values().map(func(n: Dictionary) -> String:
 			return "%s:%s:%s:%s" % [str(n.get("id", "")), str(n.get("state", "")), str(n.get("goal", {})),
 				str(n.get("price", {}))]))]
-	var shelf_sig := sig.substr(sig.find("|") + 1)
 	if sig == _sig:
 		return
-	var rebuild_shelf := _sig == "" or _sig.substr(_sig.find("|") + 1) != shelf_sig
 	_sig = sig
-	_fill_top(snap)
-	if rebuild_shelf or _bd.props().get_child_count() == 0:
-		_fill_shelves()
-	_fill_stage()
-	_fill_card()
+	_fill()
+	if _hover == &"" and focus != &"" and _tip_id == &"":
+		_hover = focus  # wejście z `setup({"machine"})` – ta Maszyna od razu wskazana
+	_show_tip(_hover, true)
 	_marks.queue_redraw()
 	_glow.queue_redraw()
 
 
-## Domyślny wybór: pierwsza Maszyna gotowa do budowy, potem z akcją, potem pierwsza.
-func _pick_default() -> void:
-	focus = &""
-	for want_enabled: bool in [true, false]:
-		for f: StringName in FAMS:
-			for d: MachineDef in _defs(f):
-				var a: Dictionary = _acts.get(d.id, {})
-				if not a.is_empty() and (not want_enabled or bool(a.get("enabled", false))):
-					focus = d.id
-					return
-	focus = (_defs(FAMS[0])[0] as MachineDef).id
+# --- Maszyny na tle ------------------------------------------------------------------------------------------------
+
+## Linie stóp rzędów: pomost i posadzka z obrazu (machines-room.json), inaczej ROW_FEET.
+func _row_feet(r: int) -> float:
+	var key := "platform_y" if r == 0 else "floor_y"
+	return float(_geo.get(key, ROW_FEET[r])) - float(FEET_LIFT[r])
 
 
-## Oznacza schematy Maszyn `machines` jako obejrzane (akcja GameAPI); światło gaśnie przez NEW_FADE_S.
+func _fill() -> void:
+	UiBits.clear(_items)
+	_hits.clear()
+	_art_rects.clear()
+	_plates.clear()
+	var cols := FAMS.size() * 2
+	var span := COL_STEP * (cols - 1) + FAM_GAP * (FAMS.size() - 1)
+	var x0 := roundf(_field.size.x * 0.5 - span * 0.5)
+	var first_ready := true
+	for fi in FAMS.size():
+		var defs := _defs(FAMS[fi])
+		for k in defs.size():
+			var d := defs[k] as MachineDef
+			var col := fi * 2 + (k % 2)
+			var row := mini(1, k / 2)
+			var cx := x0 + COL_STEP * col + FAM_GAP * fi
+			var hit := _item(d, Vector2(cx, roundf(_row_feet(row))))
+			if first_ready and can_build(d.id):
+				first_ready = false
+				TutorialHint.tag(hit, "build_confirm")  # samouczek modalny (D250) – pierwsza Maszyna do zbudowania
+
+
+## Maszyna (Prop – obrys `void`, cień rzucony i kontaktowy), `×n`, kłódka bez schematu, plakietka, pole kliku.
+func _item(d: MachineDef, feet: Vector2) -> Control:
+	var a: Dictionary = _acts.get(d.id, {})
+	var locked := a.is_empty()
+	var r := UiAssets.boxed(d.art_id, Vector2(ART, ART))
+	if locked:  # bez schematu: ciemna sylwetka (obrys zostaje – bryła czytelna)
+		r.self_modulate = Pal.ASH_LIGHT
+	var prop := TabBackdrop.make_prop(r, {"rim": false, "pool": false, "shadow_w": 0.75, "drop": Vector2(8, 8),
+		"drop_alpha": 0.5, "lift": 0.08})
+	prop.position = (feet + Vector2(-ART * 0.5, SINK - ART)).round()
+	_items.add_child(prop)
+	var art_rect := Rect2(prop.position, Vector2(ART, ART))
+	_art_rects[d.id] = art_rect
+	if locked:
+		var lock := UiAssets.boxed(&"icon_lock_closed", Vector2(36, 40))
+		lock.position = (feet + Vector2(ART * 0.5 - 52, -56)).round()
+		_items.add_child(lock)
+	var built := int(_built.get(d.id, 0))
+	if built > 0:
+		var badge := SchemBits.box(Pal.VOID, 2, Vector4(6, 0, 6, 0), Pal.BONE_SHADE)
+		badge.name = "Built"
+		badge.add_child(UiBits.label("×%d" % built, &"LabelLabel", Pal.BONE))
+		badge.position = (feet + Vector2(ART * 0.5 - 44, -40)).round()
+		_items.add_child(badge)
+	var plate := _plate(d, a)
+	plate.position = (feet + Vector2(-PLATE_W * 0.5, PLATE_GAP + SINK)).round()
+	_items.add_child(plate)
+	_plates[d.id] = plate
+	var top := art_rect.position.y + 12.0
+	var box := Rect2(feet.x - COL_STEP * 0.5 + 4, top, COL_STEP - 8, plate.position.y + 64.0 - top)
+	_hits[d.id] = box
+	var hit := Control.new()
+	hit.name = "Hit_%s" % String(d.id)
+	hit.position = box.position
+	hit.size = box.size
+	RoomBits.clickable(hit, press.bind(d.id))
+	hit.mouse_entered.connect(hover.bind(d.id))
+	hit.mouse_exited.connect(func() -> void:
+		if _hover == d.id:
+			hover(&""))
+	_items.add_child(hit)
+	return hit
+
+
+## Plakietka pod Maszyną: ramka w kolorze rodziny, nazwa + cena (budowy albo schematu) / stan schematu.
+func _plate(d: MachineDef, a: Dictionary) -> J4Box:
+	var locked := a.is_empty()
+	var p := J4Box.make(_plate_rings(false), Pal.VOID_2, 4, Vector4(10, 4, 10, 6))
+	p.name = "Plate_%s" % String(d.id)
+	p.custom_minimum_size = Vector2(PLATE_W, 0)
+	var col := UiBits.vbox(2)
+	var nm := UiBits.label(_name_of(d), &"LabelLabel", Pal.FLESH if locked else Pal.BONE)
+	nm.uppercase = true
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.clip_text = true
+	nm.custom_minimum_size = Vector2(PLATE_W - 20, 0)
+	col.add_child(nm)
+	col.add_child(_plate_price(d, a))
+	p.add_child(col)
+	return p
+
+
+func _plate_rings(lit: bool) -> Array:
+	return [[Pal.INK, 3], [Pal.BONE if lit else Pal.PANEL, 2]]
+
+
+## Druga linia plakietki: koszt budowy (stać / nie – `alarm`), bez schematu – cena schematu, cel albo LOCKED.
+func _plate_price(d: MachineDef, a: Dictionary) -> Control:
+	if not a.is_empty():
+		return _price_row(a.get("cost", {}), str(a.get("why_disabled", "")))
+	var n: Dictionary = _schem.get(d.id, {})
+	var st := str(n.get("state", ""))
+	if st == "available":
+		var price: Dictionary = (n.get("price", {}) as Dictionary).duplicate()
+		price["crystal_any"] = int(price.get("crystals", 0))
+		return _price_row(price, str(n.get("why", "")))
+	var text := tr("UI_NO_SCHEMATIC_SHORT") if n.is_empty() or st == "locked" else SchemBits.status_text(n)
+	var l := UiBits.label(text, &"LabelLabel", Pal.FLESH_DARK)
+	l.uppercase = true
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.clip_text = true
+	l.custom_minimum_size = Vector2(PLATE_W - 20, 28)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return l
+
+
+## Cena ikonami i liczbami (F9): piasek `m:ss`, Krew, Dusze, Złom, kryształ; brak danej waluty – liczba `alarm`.
+func _price_row(cost: Dictionary, why: String) -> HBoxContainer:
+	var row := UiBits.hbox(6)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.custom_minimum_size = Vector2(0, 28)
+	if float(cost.get("sand_s", 0.0)) > 0.0:
+		_price_bit(row, &"ui_hourglass_small", Hourglass.format_seconds(ceili(float(cost["sand_s"]))), why == "no_sand")
+	for k: Array in SchemBits.COST_CHIPS:
+		if int(cost.get(k[0], 0)) > 0:
+			_price_bit(row, k[1], str(int(cost[k[0]])), why == k[2])
+	if row.get_child_count() == 0:
+		row.add_child(UiBits.label(tr("UI_PRICE_FREE"), &"LabelTitle", Pal.BONE))
+	return row
+
+
+func _price_bit(row: HBoxContainer, icon_id: StringName, text: String, poor: bool) -> void:
+	var ic := UiAssets.boxed(icon_id, Vector2(22, 26))
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var l := UiBits.label(text, &"LabelTitle", Pal.ALARM if poor else Pal.BONE)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+
+
+## Prostokąt pola kliku Maszyny (px pola = px ekranu; pusty, gdy brak).
+func machine_rect(id: StringName) -> Rect2:
+	var r: Rect2 = _hits.get(id, Rect2())
+	if r.size.x <= 0.0:
+		return r
+	return Rect2(r.position + _field.global_position, r.size)
+
+
+# --- najechanie i klik ---------------------------------------------------------------------------------------------
+
+## Wskazanie Maszyny `id` (&"" – nic): poświata, ramka plakietki `bone`, papirus opisu; nowy schemat – obejrzany.
+func hover(id: StringName) -> void:
+	if id != &"" and not _hits.has(id):
+		id = &""
+	if id == _hover and (id == &"" or _tip_id == id):
+		return
+	var old := _hover
+	_hover = id
+	for m: StringName in [old, id]:
+		if m != &"" and _plates.has(m):
+			var p := _plates[m] as J4Box
+			p.rings = _plate_rings(m == id)
+			p.fill = Pal.PANEL if m == id else Pal.VOID_2
+			p.restyle()
+	if id != &"" and _nt >= NEW_GRACE_S:
+		mark_seen([id])
+	_show_tip(id, false)
+	_glow.queue_redraw()
+
+
+## Klik: budowa (schemat w ręku i stać) – zakładka się zamyka; bez schematu – sklep, półka schematów.
+func press(id: StringName) -> void:
+	mark_seen([id])
+	var a: Dictionary = _acts.get(id, {})
+	if not a.is_empty():
+		if bool(a.get("enabled", false)) and SchemBits.build_machine(a):
+			close()  # 18.12 (autor): po zakupie od razu ekran główny – tam promień przywołania (MachineSummonFx)
+			return
+		_sig = ""
+		refresh()
+		return
+	if _can_get(_schem.get(id, {})):
+		AudioHub.play("ui_click")
+		tab_requested.emit(&"shop", {"tab": "schematics"})
+
+
+## Oznacza schematy Maszyn `machines` jako obejrzane (akcja GameAPI); romb „nowe” znika.
 func mark_seen(machines: Array) -> void:
 	var ids: Array = []
 	for m: Variant in machines:
@@ -274,12 +467,9 @@ func mark_seen(machines: Array) -> void:
 		if _new.has(mid):
 			ids.append(str(_new[mid]))
 			_new.erase(mid)
-			_new_fade[mid] = 0.0 if Settings.reduce_motion else NEW_FADE_S
 	if ids.is_empty() or not Run.is_alive:
 		return
 	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": ids}})
-	if _glow != null:
-		_glow.queue_redraw()
 	if _marks != null:
 		_marks.queue_redraw()
 
@@ -289,451 +479,168 @@ func _exit_tree() -> void:
 		mark_seen(_new.keys())
 
 
-func _select(id: StringName) -> void:
-	mark_seen([id])
-	if focus == id:
+# --- papirus opisu u dołu pola -----------------------------------------------------------------------------------
+
+func _build_tip() -> void:
+	var tex := UiAssets.texture(TIP_ID, Vector2i(620, 64))
+	var sz := Vector2(tex.get_size()) * TIP_SCALE
+	_tip = Control.new()
+	_tip.name = "Tip"
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.size = sz
+	_tip.anchor_left = 0.5
+	_tip.anchor_right = 0.5
+	_tip.anchor_top = 1.0
+	_tip.anchor_bottom = 1.0
+	_tip.offset_left = -roundf(sz.x * 0.5)
+	_tip.offset_right = _tip.offset_left + sz.x
+	_tip.offset_bottom = -TIP_BOTTOM
+	_tip.offset_top = _tip.offset_bottom - sz.y
+	_field.add_child(_tip)
+	_tip_bg = NinePatchRect.new()  # krańce (gałki, brzegi) stałe, środek kafelkowany – przy rozwijaniu bez ściskania
+	_tip_bg.texture = tex
+	_tip_bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_tip_bg.patch_margin_left = TIP_EDGE
+	_tip_bg.patch_margin_right = TIP_EDGE
+	_tip_bg.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	_tip_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_bg.scale = Vector2(TIP_SCALE, TIP_SCALE)
+	_tip_bg.size = Vector2(tex.get_size())
+	_tip.add_child(_tip_bg)
+	_tip_body = Control.new()
+	_tip_body.name = "Body"
+	_tip_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_body.position = Vector2(TIP_PAD.x, TIP_PAD.y)
+	_tip_body.size = sz - Vector2(TIP_PAD.x + TIP_PAD.z, TIP_PAD.y + TIP_PAD.w)
+	_tip.add_child(_tip_body)
+	_tip.visible = false
+
+
+## Papirus dla Maszyny `id`: rozwija się od środka w poziomie (gdy był schowany), potem treść; &"" – chowa.
+func _show_tip(id: StringName, quick: bool) -> void:
+	if _tip == null:
 		return
-	focus = id
-	AudioHub.play("ui_click")
-	refresh()
-
-
-# --- górny pasek (TabTopBar) ---------------------------------------------------------------------------------------
-
-func _fill_top(snap: Dictionary) -> void:
-	_bar.begin()
-	_bar.title(tr("UI_MACHINES_TITLE"))
-	var have := 0
-	var total := 0
-	var built := 0
-	for f: StringName in FAMS:
-		have += _fam_have(f)
-		total += DB.machines_by_family(f).size()
-		built += _fam_built(f)
-	_bar.note(tr("UI_MACHINES_SUB_FMT").format({"have": have, "total": total, "built": built}))
-	_bar.spacer()
-	_bar.res(&"icon_blood", int(snap.get("blood", 0)))
-	_bar.res(&"icon_soul", int(snap.get("souls", 0)))
-	_bar.res(&"icon_scrap", int(snap.get("scrap", 0)))
-	_bar.slots()
-	_bar.time_pill()
-
-
-# --- półki z eksponatami ------------------------------------------------------------------------------------------
-
-func _fill_shelves() -> void:
-	var props := _bd.props()
-	UiBits.clear(props)
-	UiBits.clear(_ui)
-	_stage.clear()
-	_hits.clear()
-	_glow = _Glow.new(self)
-	_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	props.add_child(_glow)
-	for i in FAMS.size():
-		var f := FAMS[i]
-		var top := SHELF.position.y + ROW_STEP * i
-		_shelf_header(f, Vector2(SHELF.position.x, top))
-		var plinth_y := top + FEET_Y - 6
-		_bd.add_prop(TabBits.StonePlinth.new(Vector2(SHELF.size.x, PLINTH_H), _fam_color(f)),
-			Vector2(SHELF.get_center().x, plinth_y + PLINTH_H),
-			{"shadow": false, "pool": false, "drop": Vector2(0, 10)})
-		var defs := _defs(f)
-		for k in defs.size():
-			var d := defs[k] as MachineDef
-			var cx := SHELF.position.x + COL_STEP * 0.5 + 6 + COL_STEP * k
-			_exhibit(d, Vector2(cx, top + FEET_Y))
-
-
-## Nagłówek półki: kwadracik i nazwa rodziny, czym płaci, postęp schematów `n/4` + pipsy, `BUILT ×n`.
-func _shelf_header(f: StringName, at: Vector2) -> void:
-	var plate := J4Box.make([[Pal.INK, 3], [Pal.FAMILY_FRAME.get(f, Pal.PANEL), 2]], Pal.VOID_2, 6,
-		Vector4(14, 4, 14, 4))
-	plate.position = at
-	plate.custom_minimum_size = Vector2(SHELF.size.x, 44)
-	var row := UiBits.hbox(12)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_child(SchemBits.fam_dot(String(f), 14))
-	var name_l := UiBits.label(tr("UI_FAMILY_%s" % String(f).to_upper()), &"LabelTitle", Pal.BONE)
-	name_l.uppercase = true
-	row.add_child(name_l)
-	row.add_child(UiBits.label(tr("UI_BUILD_FAM_SUB_%s" % String(f).to_upper()), &"LabelLabel", Pal.FLESH))
-	row.add_child(TabBits.spacer())
-	var defs := _defs(f)
-	row.add_child(UiBits.label(tr("UI_MACHINES_SCHEM_FMT").format({"have": _fam_have(f), "total": defs.size()}),
-		&"LabelLabel", Pal.BONE_SHADE))
-	var pips := UiBits.hbox(4)
-	for d: MachineDef in defs:
-		pips.add_child(_pip(d))
-	row.add_child(pips)
-	row.add_child(UiBits.label(tr("UI_MACHINES_BUILT_FMT").format({"n": _fam_built(f)}), &"LabelLabel", Pal.FLESH))
-	plate.add_child(row)
-	_ui.add_child(plate)
-
-
-## Pips schematu: posiadany – `bone`, cel / do kupienia – `scab`, zamknięty – pusty.
-func _pip(d: MachineDef) -> Control:
-	var n: Dictionary = _schem.get(d.id, {})
-	var st := str(n.get("state", ""))
-	var fill := Pal.VOID
-	if _acts.has(d.id):
-		fill = Pal.BONE
-	elif st == "goal" or st == "available":
-		fill = Pal.SCAB
-	var p := Panel.new()
-	p.custom_minimum_size = Vector2(14, 14)
-	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override(&"panel", SchemBits.flat(fill, 2, Vector4.ZERO, Pal.INK))
-	return p
-
-
-## Eksponat: Maszyna (Prop) na półce, plakietka `×n`, kłódka gdy bez schematu, nazwa i stan pod półką, pole kliku.
-func _exhibit(d: MachineDef, feet: Vector2) -> void:
-	var a: Dictionary = _acts.get(d.id, {})
-	var locked := a.is_empty()
-	var r := UiAssets.boxed(d.art_id, Vector2(EXHIBIT, EXHIBIT))
-	if locked:  # bez schematu: ciemna sylwetka (obrys i światło krawędzi zostają – bryła czytelna)
-		r.self_modulate = Pal.VOID_2
-	_bd.add_prop(r, feet + Vector2(0, SINK), {"shadow_w": 0.7, "pool": not locked, "rim_alpha": 0.5 if locked else 0.8})
-	var box := Rect2(feet.x - COL_STEP * 0.5 + 8, feet.y - EXHIBIT - 20, COL_STEP - 16, EXHIBIT + 96)
-	_hits[d.id] = box
-	if locked:
-		var lock := UiAssets.boxed(&"icon_lock_closed", Vector2(36, 40))
-		lock.position = Vector2(feet.x + 34, feet.y - 56)
-		_ui.add_child(lock)
-	var built := int(_built.get(d.id, 0))
-	if built > 0:
-		var badge := SchemBits.box(Pal.VOID, 2, Vector4(6, 0, 6, 0), Pal.BONE_SHADE)
-		badge.add_child(UiBits.label("×%d" % built, &"LabelLabel", Pal.BONE))
-		badge.position = Vector2(feet.x + 40, feet.y - 34)
-		_ui.add_child(badge)
-	var col := UiBits.vbox(0)
-	col.position = Vector2(feet.x - COL_STEP * 0.5 + 4, feet.y + PLINTH_H)
-	col.custom_minimum_size = Vector2(COL_STEP - 8, 0)
-	col.size = col.custom_minimum_size
-	var nm := UiBits.label(_name_of(d), &"LabelLabel", Pal.FLESH_DARK if locked else Pal.BONE)
-	nm.uppercase = true
-	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nm.clip_text = true
-	nm.custom_minimum_size = Vector2(COL_STEP - 8, 0)
-	col.add_child(nm)
-	var st := _exhibit_status(d, a)
-	var sl := UiBits.label(st[0], &"LabelLabel", st[1])
-	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sl.clip_text = true
-	sl.custom_minimum_size = Vector2(COL_STEP - 8, 0)
-	col.add_child(sl)
-	_ui.add_child(col)
-	var hit := Control.new()
-	hit.name = "Hit_%s" % String(d.id)
-	hit.position = box.position
-	hit.size = box.size
-	hit.tooltip_text = "%s · %s" % [_name_of(d), st[0]]
-	RoomBits.clickable(hit, _select.bind(d.id))
-	hit.mouse_entered.connect(func() -> void:
-		_hover = d.id
-		if _nt >= NEW_GRACE_S:
-			mark_seen([d.id])
-		_marks.queue_redraw())
-	hit.mouse_exited.connect(func() -> void:
-		if _hover == d.id:
-			_hover = &""
-			_marks.queue_redraw())
-	_ui.add_child(hit)
-
-
-## Stan eksponatu: [tekst, kolor] – gotowa do budowy / powód blokady / stan schematu.
-func _exhibit_status(d: MachineDef, a: Dictionary) -> Array:
-	if not a.is_empty():
-		if bool(a.get("enabled", false)):
-			return [tr("UI_MACHINES_READY"), Pal.BONE_SHADE]
-		return [MachineRow.why_text(a), Pal.FLESH_DARK]
-	var n: Dictionary = _schem.get(d.id, {})
-	if n.is_empty():
-		return [tr("UI_NO_SCHEMATIC"), Pal.FLESH_DARK]
-	return [SchemBits.status_text(n), Pal.FLESH if _can_get(n) else Pal.FLESH_DARK]
-
-
-# --- scena wybranej Maszyny ---------------------------------------------------------------------------------------
-
-func _fill_stage() -> void:
-	for n: Node in _stage:
-		if is_instance_valid(n):
-			n.queue_free()
-	_stage.clear()
-	var d := DB.machine(focus) as MachineDef
-	if d == null:
+	if _tip_tw != null and _tip_tw.is_valid():
+		_tip_tw.kill()
+	if id == &"" or DB.machine(id) == null:
+		_tip.visible = false
+		_tip_id = &""
 		return
-	var cx := _detail_cx()
-	var locked := not _acts.has(d.id)
-	_stage.append(_bd.add_prop(TabBits.StonePlinth.new(Vector2(380, 40), _fam_color(d.family)),
-		Vector2(cx, STAGE_FEET_Y + 34),
-		{"shadow": false, "pool": false, "drop": Vector2(0, 10)}))
-	var r := UiAssets.boxed(d.art_id, Vector2(BIG, BIG))
-	if locked:
-		r.self_modulate = Pal.VOID_2
-	_stage.append(_bd.add_prop(r, Vector2(cx, STAGE_FEET_Y + SINK * 2), {"shadow_w": 0.65, "drop": Vector2(12, 12),
-		"rim_alpha": 0.5 if locked else 0.9}))
-	var tag := SchemBits.box(Pal.FAMILY_FRAME.get(d.family, Pal.PANEL), 2, Vector4(8, 2, 8, 2), Pal.INK)
-	tag.add_child(UiBits.label("%s %s" % [tr("UI_FAMILY_%s" % String(d.family).to_upper()), tr("UI_TIER_%d" % d.tier)],
-		&"LabelLabel", Pal.BONE if d.family == &"verdict" else Pal.VOID))
-	tag.position = Vector2(DETAIL_X, TOP_H + 20)
-	_ui.add_child(tag)
-	_stage.append(tag)
-	var own := SchemBits.box(Pal.VOID_2, 2, Vector4(10, 2, 10, 2), Pal.PANEL)
-	own.add_child(UiBits.label(tr("UI_BUILD_OWNED_FMT").format({"n": int(_built.get(d.id, 0))}), &"LabelLabel"))
-	_ui.add_child(own)
-	own.reset_size()
-	own.position = Vector2(_field.size.x - MARGIN - own.get_combined_minimum_size().x, TOP_H + 20)
-	_stage.append(own)
-
-
-func _fam_color(f: StringName) -> Color:
-	return Pal.FAMILY_FRAME.get(f, Pal.PANEL)
-
-
-func _detail_cx() -> float:
-	return roundf((DETAIL_X + _field.size.x - MARGIN) * 0.5)
-
-
-# --- karta-pergamin schematu --------------------------------------------------------------------------------------
-
-func _make_card() -> Control:
-	var c := Control.new()
-	c.name = "Card"
-	c.mouse_filter = Control.MOUSE_FILTER_PASS
-	var sh := ColorRect.new()  # twardy cień karty (UI)
-	sh.name = "Shadow"
-	sh.color = Pal.INK
-	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_child(sh)
-	var paper := UiAssets.boxed(&"schem_parchment", Vector2.ONE, false)
-	paper.name = "Paper"
-	c.add_child(paper)
-	var m := MarginContainer.new()
-	m.name = "Margin"
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	m.add_theme_constant_override(&"margin_left", int(CARD_PAD.x))
-	m.add_theme_constant_override(&"margin_top", int(CARD_PAD.y))
-	m.add_theme_constant_override(&"margin_right", int(CARD_PAD.z))
-	m.add_theme_constant_override(&"margin_bottom", int(CARD_PAD.w))
-	c.add_child(m)
-	_card_body = UiBits.vbox(10)
-	m.add_child(_card_body)
-	return c
-
-
-func _layout_card() -> void:
-	var w := _field.size.x - MARGIN - DETAIL_X
-	var h := _field.size.y - MARGIN - CARD_Y  # do dolnej krawędzi pola (z układu, nie 1080 na sztywno)
-	_card.position = Vector2(DETAIL_X, CARD_Y)
-	_card.size = Vector2(w, h)
-	var sh := _card.get_node("Shadow") as ColorRect
-	sh.position = Vector2(8, 8)
-	sh.size = Vector2(w, h)
-	var paper := _card.get_node("Paper") as TextureRect
-	paper.position = Vector2.ZERO
-	paper.custom_minimum_size = Vector2(w, h)
-	paper.size = Vector2(w, h)
-	var m := _card.get_node("Margin") as MarginContainer
-	m.position = Vector2.ZERO
-	m.size = Vector2(w, h)
-
-
-func _fill_card() -> void:
-	_layout_card()
-	UiBits.clear(_card_body)
-	var d := DB.machine(focus) as MachineDef
-	if d == null:
+	var was := _tip.visible
+	_fill_tip(DB.machine(id) as MachineDef)
+	_tip_id = id
+	_tip.visible = true
+	if was or quick or Settings.reduce_motion:
+		_tip_width(1.0)
 		return
+	_tip_width(0.15)
+	_tip_tw = create_tween()
+	_tip_tw.tween_method(_tip_width, 0.15, 1.0, TIP_OPEN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+## Szerokość odsłoniętego papirusu (0..1) – wycinek od środka, skokowo w pikselach grafiki.
+func _tip_width(k: float) -> void:
+	var tw := float(_tip_bg.texture.get_width())
+	var w := maxf(roundf(tw * k * 0.5) * 2.0, TIP_EDGE * 2.0 + 2.0)
+	_tip_bg.size = Vector2(w, _tip_bg.texture.get_height())
+	_tip_bg.position = Vector2(roundf((tw - w) * 0.5) * TIP_SCALE, 0)
+	_tip_body.modulate.a = 1.0 if k >= 0.99 else 0.0
+
+
+## Treść papirusu: nazwa · linia rodziny, opis (bez ceny – stoi w plakietce); z prawej – co zrobi klik / cel schematu.
+func _fill_tip(d: MachineDef) -> void:
+	UiBits.clear(_tip_body)
 	var a: Dictionary = _acts.get(d.id, {})
 	var n: Dictionary = _schem.get(d.id, {})
-	var text_w := _card.size.x - CARD_PAD.x - CARD_PAD.z
-	var name_l := UiBits.label(_name_of(d), &"LabelPlaque", Pal.VOID)
+	var bw := _tip_body.size.x
+	var main_w := bw - TIP_SIDE_W - 24.0
+	var head := UiBits.hbox(14)
+	head.alignment = BoxContainer.ALIGNMENT_BEGIN
+	head.position = Vector2.ZERO
+	head.size = Vector2(main_w, 30)
+	var name_l := UiBits.label(_name_of(d), &"LabelTitle", Pal.VOID)
 	name_l.uppercase = true
-	_card_body.add_child(name_l)
+	head.add_child(name_l)
 	var bits: Array[String] = [SchemBits.line_text({"family": String(d.family), "tier": d.tier,
 		"slot_size": d.slot_size}), tr("UI_CYCLE_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")})]
 	if d.crystal_slots > 0:
 		bits.append(tr("UI_BUILD_SOCKETS_FMT").format({"n": d.crystal_slots}))
 	var line := UiBits.label(" · ".join(bits), &"LabelLabel", Pal.SCAB_DARK)
-	line.autowrap_mode = TextServer.AUTOWRAP_WORD
-	line.custom_minimum_size = Vector2(text_w, 0)
-	_card_body.add_child(line)
-	_card_body.add_child(_rule())
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.clip_text = true
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(line)
+	_tip_body.add_child(head)
+	var text := ""
 	if not (n.is_empty() and a.is_empty()) and not (SchemBits.unknown(n) and a.is_empty()):
 		var prev: Dictionary = a.get("preview", {})
-		var text := tr(d.desc_key).format(prev["desc_args"]) if prev.has("desc_args") \
+		text = tr(d.desc_key).format(prev["desc_args"]) if prev.has("desc_args") \
 			else TextFmt.desc(d.desc_key, d.desc_args, d)
 		if d.rule_key != "":
 			text += " " + TextFmt.text(d, "rule_key")
-		var desc := UiBits.label(text, &"LabelBody", Pal.INK)
-		desc.autowrap_mode = TextServer.AUTOWRAP_WORD
-		desc.custom_minimum_size = Vector2(text_w, 0)
-		_card_body.add_child(desc)
-	_card_body.add_child(_schem_block(a, n, text_w))
-	var sp := Control.new()
-	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card_body.add_child(sp)
-	if _flash_id == d.id:
-		var fl := UiBits.label(tr("UI_MACHINES_PLACED"), &"LabelLabel", Pal.SCAB_DARK)
-		fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_card_body.add_child(fl)
-	_card_body.add_child(_build_block(a) if not a.is_empty() else _get_block(n))
-
-
-func _rule() -> ColorRect:
-	var r := ColorRect.new()
-	r.color = Pal.SCAB_DARK
-	r.custom_minimum_size = Vector2(0, 2)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
-
-
-## Stan schematu na pergaminie: posiadany (pieczęć), cel (zdania + pasek), do kupienia (cena), zamknięty.
-func _schem_block(a: Dictionary, n: Dictionary, text_w: float) -> Control:
-	var col := UiBits.vbox(8)
-	var head := UiBits.hbox(10)
-	head.alignment = BoxContainer.ALIGNMENT_BEGIN
-	head.add_child(UiBits.label(tr("UI_MACHINES_SCHEMATIC"), &"LabelLabel", Pal.SCAB_DARK))
-	var st := str(n.get("state", ""))
-	var seal_text := ""
-	var seal_bg := Pal.SCAB
-	if not a.is_empty():
-		seal_text = SchemBits.status_text(n) if not n.is_empty() else tr("UI_MACHINES_IN_HAND")
-	elif n.is_empty():
-		seal_text = tr("UI_NO_SCHEMATIC")
-		seal_bg = Pal.VOID_2
-	elif st == "available":  # cena stoi niżej liczbami – pieczęć tylko mówi, że jest na sprzedaż
-		seal_text = tr("UI_MACHINES_FOR_SALE")
 	else:
-		seal_text = SchemBits.status_text(n)
-		seal_bg = Pal.SCAB if _can_get(n) else Pal.VOID_2
-	var seal := SchemBits.box(seal_bg, 2, Vector4(8, 1, 8, 1), Pal.INK)
-	seal.add_child(UiBits.label(seal_text, &"LabelLabel", Pal.BONE))
-	head.add_child(seal)
-	col.add_child(head)
-	if a.is_empty() and st == "goal":
+		text = tr("UI_MACHINES_LOCKED_HINT")
+	var desc := UiBits.label(text, &"LabelBody", Pal.INK)
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	desc.position = Vector2(0, 34)
+	desc.size = Vector2(main_w, _tip_body.size.y - 34)
+	desc.max_lines_visible = 2
+	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_tip_body.add_child(desc)
+	var rule := ColorRect.new()  # pionowa kreska tuszem między opisem a stanem
+	rule.color = Pal.FLESH
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.position = Vector2(bw - TIP_SIDE_W - 12, 4)
+	rule.size = Vector2(2, _tip_body.size.y - 8)
+	_tip_body.add_child(rule)
+	var side := UiBits.vbox(4)
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.position = Vector2(bw - TIP_SIDE_W, 0)
+	side.size = Vector2(TIP_SIDE_W, _tip_body.size.y)
+	for s: Array in _tip_state(d, a, n):
+		var l := UiBits.label(str(s[0]), StringName(s[1]), s[2])
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(TIP_SIDE_W, 0)
+		if StringName(s[1]) == &"LabelLabel":
+			l.uppercase = true
+		side.add_child(l)
+	_tip_body.add_child(side)
+
+
+## Prawa część papirusu: [tekst, styl, kolor] – co zrobi klik albo dlaczego nie, cel schematu, liczba zbudowanych.
+func _tip_state(d: MachineDef, a: Dictionary, n: Dictionary) -> Array:
+	var out: Array = []
+	var built := int(_built.get(d.id, 0))
+	if not a.is_empty():
+		if bool(a.get("enabled", false)):
+			out.append([tr("UI_MACHINES_CLICK_BUILD"), &"LabelTitle", Pal.SCAB])
+		else:
+			out.append([MachineRow.why_text(a), &"LabelTitle", Pal.SCAB])
+		out.append([tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total}), &"LabelLabel",
+			Pal.SCAB_DARK])
+		if built > 0:
+			out.append([tr("UI_MACHINES_BUILT_FMT").format({"n": built}), &"LabelLabel", Pal.SCAB_DARK])
+		return out
+	var st := str(n.get("state", ""))
+	if st == "goal":
 		for g: Array in SchemBits.goal_full_lines(n):
-			var gl := UiBits.label(str(g[0]), &"LabelBody", Pal.INK)
-			gl.autowrap_mode = TextServer.AUTOWRAP_WORD
-			gl.custom_minimum_size = Vector2(text_w, 0)
-			col.add_child(gl)
-			col.add_child(_ink_bar(int(g[1]), int(g[2])))
-	elif a.is_empty() and st == "available":
-		var price: Dictionary = (n.get("price", {}) as Dictionary).duplicate()
-		price["crystal_any"] = int(price.get("crystals", 0))
-		var row := UiBits.hbox(10)
-		row.alignment = BoxContainer.ALIGNMENT_BEGIN
-		row.add_child(UiBits.label(tr("UI_SCHEM_COST"), &"LabelLabel", Pal.SCAB_DARK))
-		var chips := SchemBits.cost_chips(price, str(n.get("why", "")))
-		if chips.get_child_count() == 0:
-			chips.add_child(SchemBits.text_chip(tr("UI_PRICE_FREE")))
-		row.add_child(chips)
-		col.add_child(row)
-	elif a.is_empty():
-		var hint := UiBits.label(tr("UI_MACHINES_LOCKED_HINT"), &"LabelBody", Pal.INK)
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD
-		hint.custom_minimum_size = Vector2(text_w, 0)
-		col.add_child(hint)
-	return col
-
-
-## Pasek celu tuszem: rama `ink`, wypełnienie `scab`, liczby `ink` (na jasnym pergaminie).
-func _ink_bar(have: int, need: int) -> HBoxContainer:
-	var row := UiBits.hbox(12)
-	var bar := SchemBits.box(Pal.BONE_SHADE, 3, Vector4(3, 3, 3, 3), Pal.INK)
-	bar.custom_minimum_size = Vector2(0, 20)
-	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var holder := Control.new()
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fill := ColorRect.new()
-	fill.color = Pal.SCAB
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fill.anchor_bottom = 1.0
-	fill.anchor_right = clampf(float(have) / maxf(1.0, float(need)), 0.0, 1.0)
-	holder.add_child(fill)
-	bar.add_child(holder)
-	row.add_child(bar)
-	row.add_child(UiBits.label("%d / %d" % [have, need], &"LabelTitle", Pal.VOID))
-	return row
-
-
-## Budowa: `TO BUILD` + koszt liczbami (brak środków – `alarm`), Gniazda, przycisk BUILD / powód blokady.
-func _build_block(a: Dictionary) -> Control:
-	var col := UiBits.vbox(10)
-	var row := UiBits.hbox(10)
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_child(UiBits.label(tr("UI_MACHINES_TO_BUILD"), &"LabelLabel", Pal.SCAB_DARK))
-	var chips := SchemBits.cost_chips(a.get("cost", {}), str(a.get("why_disabled", "")))
-	if chips.get_child_count() == 0:
-		chips.add_child(SchemBits.text_chip(tr("UI_PRICE_FREE")))
-	row.add_child(chips)
-	row.add_child(TabBits.spacer())
-	row.add_child(UiBits.label(tr("HUD_LIST_SLOTS").format({"used": Run.slots_used, "total": Run.slots_total}),
-		&"LabelLabel", Pal.SCAB_DARK))
-	col.add_child(row)
-	TutorialHint.tag(row, "build_cost")  # samouczek modalny (D250) – te same cele co w Warsztacie
-	var ok := bool(a.get("enabled", false))
-	var b := PlaqueButton.make(tr("UI_BUILD") if ok else MachineRow.why_text(a), Vector2(0, 64), ok)
-	b.name = "Build"
-	TutorialHint.tag(b, "build_confirm")
-	b.focus_mode = Control.FOCUS_NONE
-	b.disabled = not ok
-	b.pressed.connect(_on_build.bind(a))
-	col.add_child(b)
-	return col
-
-
-## Bez schematu: ZDOBĄDŹ SCHEMAT › (sklep, półka schematów) i STÓŁ KREŚLARSKI › (węzeł zaznaczony).
-func _get_block(n: Dictionary) -> Control:
-	var col := UiBits.vbox(10)
-	var ok := _can_get(n)
-	var b := PlaqueButton.make(tr("UI_MACHINES_GET_SCHEM") if ok else tr("UI_NO_SCHEMATIC_SHORT"), Vector2(0, 64), ok)
-	b.name = "GetSchematic"
-	b.focus_mode = Control.FOCUS_NONE
-	b.disabled = not ok
-	b.tooltip_text = tr("UI_MACHINES_GET_SCHEM_TIP")
-	b.pressed.connect(func() -> void: tab_requested.emit(&"shop", {"tab": "schematics"}))
-	col.add_child(b)
-	if not n.is_empty() and _drafting_ok():
-		var link := SchemBits.box(Pal.VOID, 2, Vector4(10, 2, 10, 2), Pal.BONE_SHADE)
-		link.name = "ToDrafting"
-		link.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		link.add_child(UiBits.label(tr("UI_MACHINES_TO_DRAFTING"), &"LabelLabel", Pal.BONE))
-		link.tooltip_text = tr("UI_BUILD_TO_DRAFTING_TIP")
-		RoomBits.clickable(link, _go_drafting.bind(n))
-		col.add_child(link)
-	return col
-
-
-func _drafting_ok() -> bool:
-	for a: Dictionary in GameAPI.available_actions():
-		if a["id"] == &"open_drafting":
-			return bool(a.get("enabled", false))
-	return false
-
-
-## Zakładka → Stół kreślarski (ekran gry; zakładka nie jest na stosie ekranów, więc `open_drafting` od razu).
-func _go_drafting(n: Dictionary) -> void:
-	GameAPI.decide({"id": "open_drafting", "params": {"schematic": str(n.get("id", ""))}})
-
-
-func _on_build(a: Dictionary) -> void:
-	if SchemBits.build_machine(a):
-		close()  # 18.12 (autor): po zakupie od razu ekran główny – tam promień przywołania (MachineSummonFx)
-		return
-	_sig = ""
-	refresh()
+			out.append([str(g[0]), &"LabelLabel", Pal.SCAB_DARK])
+			out.append(["%d / %d" % [int(g[1]), int(g[2])], &"LabelTitle", Pal.VOID])
+		return out
+	if st == "available":
+		out.append([tr("UI_MACHINES_CLICK_SCHEM"), &"LabelTitle", Pal.SCAB])
+		out.append([tr("UI_MACHINES_NEED_SCHEM"), &"LabelLabel", Pal.SCAB_DARK])
+		return out
+	out.append([tr("UI_NO_SCHEMATIC") if n.is_empty() or st == "locked" else SchemBits.status_text(n),
+		&"LabelTitle", Pal.SCAB_DARK])
+	return out
 
 
 # --- rysowane kodem ------------------------------------------------------------------------------------------------
 
-## Wyróżnienie pod wybraną Maszyną na półce: plama światła (addytywnie, `flesh` / `bone-shade`) na warstwie
-## przedmiotów, pod eksponatami.
+## Biała poświata za wskazaną Maszyną (miękka tarcza `bone`, zwykłe mieszanie – bez snopów i laserów).
 class _Glow:
 	extends Control
 
@@ -744,53 +651,23 @@ class _Glow:
 		name = "Glow"
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		var m := CanvasItemMaterial.new()
-		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-		material = m
 
 	func _draw() -> void:
 		var disc := TabBackdrop.soft_disc()
-		_draw_new(disc)
-		if _s._hits.has(_s.focus):
-			var r: Rect2 = _s._hits[_s.focus]
-			var c := Pal.FLESH
-			c.a = 0.45
-			var at := Vector2(r.get_center().x, r.position.y + 96)
-			draw_texture_rect(disc, Rect2(at - Vector2(130, 120), Vector2(260, 240)), false, c)
-		# światło nad postumentem wybranej Maszyny
-		var sc := Pal.BONE_SHADE
-		sc.a = 0.35
-		var cx := _s._detail_cx()
-		draw_texture_rect(disc, Rect2(Vector2(cx - 260, STAGE_FEET_Y - 300), Vector2(520, 380)), false, sc)
-
-	## Nowy schemat: kolumna światła z góry, plama za eksponatem i na półce (bone / bone-shade, addytywnie).
-	func _draw_new(disc: Texture2D) -> void:
-		var ids: Array = _s._new.keys()
-		for id: Variant in _s._new_fade.keys():
-			if not ids.has(id):
-				ids.append(id)
-		for id: Variant in ids:
-			if not _s._hits.has(id):
+		for id: Variant in _s._glow_k.keys():
+			if not _s._art_rects.has(id):
 				continue
-			var k := 1.0
-			if _s._new_fade.has(id):
-				k = clampf(float(_s._new_fade[id]) / NEW_FADE_S, 0.0, 1.0)
-			elif not Settings.reduce_motion:
-				k = 1.0 - NEW_BREATH.y * 0.5 + NEW_BREATH.y * 0.5 * sin(_s._nt * TAU / NEW_BREATH.x)
+			var k := float(_s._glow_k[id])
 			if k <= 0.0:
 				continue
-			var r: Rect2 = _s._hits[id]
-			var cx := r.get_center().x
-			var feet := r.position.y + EXHIBIT + 20.0
-			draw_texture_rect(disc, Rect2(Vector2(cx - 70, r.position.y - 150), Vector2(140, feet - r.position.y + 150)),
-				false, Color(Pal.BONE, 0.55 * k))
-			draw_texture_rect(disc, Rect2(Vector2(cx - 140, r.position.y - 20), Vector2(280, 230)), false,
-				Color(Pal.BONE_SHADE, 0.65 * k))
-			draw_texture_rect(disc, Rect2(Vector2(cx - 110, feet - 30), Vector2(220, 60)), false,
-				Color(Pal.BONE, 0.6 * k))
+			var r: Rect2 = _s._art_rects[id]
+			var sz := Vector2(ART, ART) * GLOW_K
+			var c := Pal.BONE
+			c.a = GLOW_A * k
+			draw_texture_rect(disc, Rect2(r.get_center() - sz * 0.5 + Vector2(0, 6), sz), false, c)
 
 
-## Narożniki zaznaczenia (UI, płaskie): wybrana – `bone` 4 px, wskazana – `flesh-dark` 3 px.
+## Romb „nowy schemat” nad Maszyną (UI, płaski: `ink` + `bone`).
 class _Marks:
 	extends Control
 
@@ -802,15 +679,12 @@ class _Marks:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		for id: Variant in _s._new.keys():  # romb „nowe” nad eksponatem
-			if _s._hits.has(id):
-				var r: Rect2 = _s._hits[id]
-				var c := Vector2(r.get_center().x, r.position.y + 2)
-				var big := PackedVector2Array([c + Vector2(0, -11), c + Vector2(11, 0), c + Vector2(0, 11), c + Vector2(-11, 0)])
+		for id: Variant in _s._new.keys():
+			if _s._art_rects.has(id):
+				var r: Rect2 = _s._art_rects[id]
+				var c := Vector2(r.get_center().x, r.position.y + 4)
+				var big := PackedVector2Array([c + Vector2(0, -12), c + Vector2(12, 0), c + Vector2(0, 12),
+					c + Vector2(-12, 0)])
 				var pts := PackedVector2Array([c + Vector2(0, -8), c + Vector2(8, 0), c + Vector2(0, 8), c + Vector2(-8, 0)])
 				draw_colored_polygon(big, Pal.INK)
 				draw_colored_polygon(pts, Pal.BONE)
-		if _s._hover != &"" and _s._hover != _s.focus and _s._hits.has(_s._hover):
-			TabBits.corners(self, _s._hits[_s._hover], Pal.FLESH_DARK, 3.0)
-		if _s._hits.has(_s.focus):
-			TabBits.corners(self, _s._hits[_s.focus], Pal.BONE, 4.0)

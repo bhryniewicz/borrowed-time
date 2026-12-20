@@ -69,7 +69,7 @@ var grid: Array = []
 var wins: Array = []
 var tier := 0
 var total: Dictionary = {}
-## pokazy: {sym, cells:Array[int], line:int, res, amount, grade, t0, t1, k}
+## pokazy: {sym, cells:Array[int], line:int, res, amount, grade, wild_cells:Array (pola wildu), t0, t1, k}
 var shows: Array[Dictionary] = []
 var show_s := SHOW_SINGLE_S
 var tw0 := 0.0  # faza sumy
@@ -123,7 +123,7 @@ func _build() -> void:
 			cells.append(int(c))
 		shows.append({"sym": str(w.get("sym", "")), "cells": cells, "line": int(w.get("line", -1)),
 			"res": str(w.get("res", "")), "amount": float(w.get("amount", 0.0)), "grade": int(w.get("grade", 1)),
-			"t0": t, "t1": t + show_s, "k": k})
+			"wild_cells": (w.get("wild_cells", []) as Array).duplicate(), "t0": t, "t1": t + show_s, "k": k})
 		t += show_s
 	tw0 = t
 	tw1 = t + (BIG_SHOT_TOTAL_S if big_shot else (BOARD_BIG_TOTAL_S if board_big
@@ -141,7 +141,7 @@ func _build_entry(th: float) -> void:
 			cells.append(int(c))
 		shows.append({"sym": str(w.get("sym", "")), "cells": cells, "line": int(w.get("line", -1)),
 			"res": str(w.get("res", "")), "amount": float(w.get("amount", 0.0)), "grade": int(w.get("grade", 1)),
-			"t0": th, "t1": th, "k": k})
+			"wild_cells": (w.get("wild_cells", []) as Array).duplicate(), "t0": th, "t1": th, "k": k})
 	tw0 = th
 	tw1 = th + ENTRY_END_EPS_S
 	end_s = tw1

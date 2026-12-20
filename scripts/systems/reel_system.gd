@@ -168,45 +168,35 @@ static func line_defs() -> Array:
 	return out
 
 
-## Indeksy linii (z line_defs), w ktorych wszystkie pola maja ten sam symbol. Pole spoza siatki = linia nietrafiona.
+## Indeksy linii (z line_defs) trafionych: wszystkie pola z tym samym symbolem, wild (ReelWild) pasuje do kazdego.
+## Pole puste albo spoza siatki = linia nietrafiona.
 static func hits(g: Array, lines: Array) -> Array[int]:
 	var out: Array[int] = []
 	for i in lines.size():
-		var cells: Array = lines[i]
-		if cells.is_empty():
-			continue
-		var ok := true
-		var first: Variant = null
-		for c: Variant in cells:
-			var idx := int(c)
-			if idx < 0 or idx >= g.size():
-				ok = false
-				break
-			if first == null:
-				first = g[idx]
-			elif str(g[idx]) != str(first):
-				ok = false
-				break
-		if ok:
+		if ReelWild.line_sym(g, lines[i]) != "":
 			out.append(i)
 	return out
 
 
 ## Wygrane dla siatki w kolejnosci pokazu: linie placace wg indeksu, potem scatter.
-## Element: {line, sym, cells, res, amount, grade}. Linia symbolu scatter albo bez res nie placi.
+## Element: {line, sym, cells, res, amount, grade, wild_cells}. sym = symbol linii (z wildami: symbol pozostalych
+## pol; same wildy: reels.wild.all_wild_sym), wild_cells = pola tej wygranej zajete przez wild ([] bez wilda).
+## Linia symbolu scatter albo bez res nie placi. Scatter: wildy dobijaja do reels.scatter_min (ReelWild.scatter_wilds).
 static func wins_for(g: Array) -> Array:
 	var out: Array = []
 	var lines := line_defs()
-	for i in hits(g, lines):
+	for i in lines.size():
 		var cells: Array[int] = lines[i]
-		var sym := str(g[cells[0]])
+		var sym := ReelWild.line_sym(g, cells)
+		if sym == "":
+			continue
 		var d := symbol_def(sym)
 		var res := str(d.get("res", ""))
 		if is_scatter(sym) or not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SURVIVOR].has(res):
 			continue
 		out.append({
 			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": d.get("amount", 0),
-			"grade": grade_of(sym),
+			"grade": grade_of(sym), "wild_cells": ReelWild.cells_in(g, cells),
 		})
 	var need := scatter_min()
 	for sym: String in symbol_ids():
@@ -216,8 +206,12 @@ static func wins_for(g: Array) -> Array:
 		for idx in g.size():
 			if str(g[idx]) == sym:
 				cells.append(idx)
-		if cells.size() >= need:
-			out.append({"line": -1, "sym": sym, "cells": cells, "res": RES_BONUS, "amount": 0, "grade": grade_of(sym)})
+		var wilds := ReelWild.scatter_wilds(g, sym, cells.size())
+		if cells.size() + wilds.size() >= need:
+			cells.append_array(wilds)
+			cells.sort()
+			out.append({"line": -1, "sym": sym, "cells": cells, "res": RES_BONUS, "amount": 0, "grade": grade_of(sym),
+				"wild_cells": wilds})
 	return out
 
 
@@ -320,7 +314,7 @@ func spin_normal() -> Dictionary:
 		"total": last_total.duplicate(), "tier": last_tier, "cost": {RES_SAND: cost_s}, "mode": MODE_NORMAL,
 		"bonus_triggered": triggered, "bonus_spins": bonus_spins_left, "survivor_pending": survivor_pending,
 		"survivor_routed": routed, "trigger_sym": _trigger_sym_of(last_wins) if triggered else "",
-		"streak": streak,
+		"streak": streak, "wild_cells": ReelWild.cells_of(last_wins),
 	}
 	payload.merge(last_shout)
 	if not cp.is_empty():
@@ -423,7 +417,7 @@ func _respin(reel: int) -> Dictionary:
 		"mode": MODE_NORMAL, "bonus_triggered": triggered, "bonus_spins": bonus_spins_left,
 		"survivor_pending": survivor_pending, "survivor_routed": routed,
 		"trigger_sym": _trigger_sym_of(last_wins) if triggered else "", "streak": streak, "respin": true,
-		"respin_reel": col, "class_power": cp,
+		"respin_reel": col, "class_power": cp, "wild_cells": ReelWild.cells_of(last_wins),
 	}
 	payload.merge(last_shout)
 	EventBus.emit(&"reels_spun", payload)

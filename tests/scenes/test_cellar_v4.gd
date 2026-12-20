@@ -559,11 +559,11 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	var b := ms.find_child("Build", true, false) as Button
-	assert_not_null(b, "przycisk BUILD")
-	assert_false(b.disabled, "Maszyna do kupienia")
+	# 20.12.2026: bez karty i przycisku BUILD – klik w Maszynę (pole Hit_<id>) buduje
+	assert_not_null(ms.find_child("Hit_iron_maiden", true, false), "pole kliku Maszyny")
+	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
 	var n := Run.machines.instances.size()
-	b.pressed.emit()
+	ms.press(&"iron_maiden")
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
 	var mid: int = Run.machines.instances[-1].id

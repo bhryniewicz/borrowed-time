@@ -28,6 +28,10 @@ sys.path.insert(0, os.path.join(REPO, "art", "v3"))
 import gen_big_event as G  # noqa: E402
 
 P = G.P
+if "--font" in sys.argv:  # krój tytułów (inter | grenze | plik); domyślnie jak w grze
+    _i = sys.argv.index("--font")
+    G.set_title_font(sys.argv[_i + 1])
+    del sys.argv[_i:_i + 2]
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 W, H = 1920, 1080
 FIELD_W = 1401  # pole gry; prawy panel nietknięty
@@ -216,7 +220,7 @@ def glyph(ch, style, size):
     st["extrude"] = (st0["extrude"][0], max(1, round(st0["extrude"][1] * f)))
     if "edge" in st0:
         st["edge"] = (st0["edge"][0], max(1, round(st0["edge"][1] * f)))
-    font = ImageFont.truetype(G.F_TITLE, size)
+    font = G.title_font(size)
     asc, _ = font.getmetrics()
     cap = float(-font.getbbox("H", anchor="ls")[1])
     layers, off = G.glyph_layers(ch, st, font, cap, asc)

@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-"""Alembik – tło + kolba w stanach z grafiki autora (Grafik, 20.12.2026, ROBOCZE, podgląd do decyzji autora).
+"""Alembik – tło + warstwy trzech przegród w ladzie z grafiki autora (Grafik, 20.12.2026 v2, ROBOCZE).
 
-Źródło: art/v3/src/alembik_tlo_zrodlo.png (1649×954, od autora): kamienna lada z piecem, na niej wielka kolba ze
-świecącą zieloną cieczą i rurką do fiolki, po bokach dwie szafki z kółkami na łańcuchach, świece, sztandary.
-Wzór rozdziału na warstwy: art/v3/gen_shop_bg.py (Sklep). Tu:
+Źródło: art/v3/src/alembik_tlo_zrodlo.png (1649×954, od autora): JEDNA kolba na piecu, pod nią kamienna lada z trzema
+przegrodami: środkowa otwarta (palenisko świeci na zielono – działający slot), dwie boczne zamknięte (drzwiczki
+z łańcuchem i kołatką – zablokowane sloty). Uwagi autora (20.12.2026): kolba i całe tło jak w źródle, BEZ dołożonych
+efektów świetlnych i bez dodatkowych kolb; sloty = trzy przegrody, wycięte jak ramki w sklepie (gen_shop_bg.py).
 
-1. tło `alembic_room_bg` – obraz bez kolby i fiolki i bez zielonej poświaty:
-   - zieleń zdjęta z całego obrazu („nadmiar zieleni” G − max(R, B) odjęty od G, piksel lekko przygaszony) –
-     zostaje fiolet/szarość mgły i kamienia; zdjęta zieleń to warstwa poświaty (pkt 3);
-   - kolba, rurka i fiolka zamalowane (wypełnienie pull-push z otoczenia + ziarno przeniesione z mgły obok);
-   - skala liniowa do pola zakładki 1401×1080 (1920 − panel 519, bez górnego paska – jak Sklep): pełna wysokość
-     źródła (×1,132), boki przycięte do 1238 px źródła wokół osi lady (x 198…1436 źródła): ucięte ~198 px z lewej
-     (skraj kolumny i kotary) i ~213 px z prawej (prawa nisza ze świecami i kolumna). Lada, piec, obie szafki,
-     świece na ladzie, lewa nisza i oba sztandary zostają.
-2. kolba (bańka + szyjka + rurka + fiolka, maska z kształtów zmierzonych w źródle, wygładzona) w 4 stanach:
-   `work` (zielona ciecz – oryginał), `ready` (jaśniejsza, bielsza ciecz), `empty` (szkło bez cieczy: zieleń zdjęta,
-   wnętrze półprzezroczyste, blik z lewej-góry), `locked` (ciemna szara sylwetka + łańcuch z kółkiem i kłódką
-   w żelazie jak kółka na szafkach).
-3. poświata (zdjęta zieleń, RGB = barwa, alfa = natężenie; w grze ADD): `glow` – wokół kolby i słup oparu nad nią
-   (w pudełku kolby z marginesem), `furnace_glow` – palenisko i schodki pieca (tylko środkowe stanowisko).
+Rozdział na warstwy (wszystko w px źródła; gra skaluje ×bg_scale):
+1. tło `alembic_room_bg` – obraz autora (kolba, piec, świece, sztandary bez zmian), w którym przegrody są PUSTE
+   i OTWARTE (ciemne wnętrze bez zieleni):
+   - środkowa: zieleń zdjęta tylko z przegrody i jej kamiennej ramy (miękka maska) – stan „otwarta pusta”;
+   - boczne: drzwiczki zastąpione otworem zbudowanym z materiału środkowej przegrody (wnętrze z ramą-uskokiem,
+     zieleń zdjęta, przeskalowane do bocznego otworu);
+   - skala liniowa do pola zakładki 1401×1080 (1920 − panel 519): pełna wysokość źródła, boki przycięte wokół osi lady.
+2. stan „działa” (zielone wnętrze): `alembic_slot_work_c` – środek dokładnie jak w źródle (z zieloną poświatą na
+   ramie; maska komplementarna do zdjęcia zieleni w tle), `alembic_slot_work_side` – wnętrze środkowej przegrody
+   przeskalowane do bocznego otworu (lewa i prawa).
+3. stan „zamknięta”: `alembic_slot_door_l/_r` – drzwiczki z obrazu (łańcuch i kołatka w pikselach autora) oraz
+   części do animacji odblokowania: `..._door_plain_*` (drzwiczki bez łańcucha i kołatki – zamalowane),
+   `..._chain_*_a/_b` (lewa / prawa połowa łańcucha), `..._ring_*` (kołatka z uchwytem). Części mają rozmiar pudełka
+   drzwiczek (te same współrzędne), punkty zaczepienia w JSON.
 
 Uruchom: python3 art/v3/gen_alembic_bg.py [--preview]
-Wynik: assets/sprites/v3/alembic_room/*.png + alembic-room.json (geometria w px tła/plików)
+Wynik: assets/sprites/v3/alembic_room/{alembic-room-bg.png, alembic-slot-*.png, alembic-room.json}
 """
 import json
 import os
@@ -39,16 +40,32 @@ PREV = os.path.join(REPO, "art", "previews")
 
 FIELD = (1401, 1080)
 AXIS_X = 817  # oś lady w źródle (środek kadru)
-SS = 4  # nadpróbkowanie masek
-# Pudełko kolby w źródle [x0, y0, x1, y1) – bańka stoi na płycie pieca (górna krawędź płyty y 461).
-FLASK_BOX = (708, 186, 1070, 506)
-BULB_X1 = 985  # płyta pieca tnie maskę tylko pod bańką (fiolka wisi niżej obok płyty)
-PLATE_Y = 461
-GLOW_PAD = 150  # margines pudełka poświaty wokół kolby
-SLAB_TOP = 588  # blat lady nad szafkami (źródło) – tu stoją mniejsze kolby boczne
+
+# --- geometria lady (px źródła, zmierzona z siatki jasności) ---------------------------------------------------------
+# Drzwiczki bocznych przegród [x0, y0, x1, y1) – wnęka między filarami, pod nadprożem.
+DOOR = {"l": (418, 648, 631, 839), "r": (1050, 648, 1259, 839)}
+# Środkowa przegroda: wnętrze z zielonym uskokiem (materiał otworów bocznych) i pudełko warstwy „działa”
+# (rama z poświatą); rdzeń maski = rama kamienna, zanik FEATHER px.
+C_INNER = (742, 640, 944, 839)
+C_WORK = (690, 604, 996, 858)
+C_CORE = (706, 618, 980, 846)
+FEATHER = 8
+# Łańcuch (linia środka, dwie połowy od zaczepu na drzwiczkach do uchwytu kołatki) i kołatka (środek, półosie
+# zewnętrzne / otworu). Maska warstwy = jasne i ciemne odstępstwa od tła drzwiczek w pasie wokół tych kształtów.
+CHAIN = {
+	"l": {"a": [(426, 672), (445, 687), (470, 698), (500, 706), (521, 699)],
+		"b": [(533, 699), (555, 702), (580, 698), (605, 690), (626, 679)],
+		"ring": (527, 731), "hanger": (518, 686, 537, 708)},
+	"r": {"a": [(1058, 669), (1080, 686), (1105, 698), (1130, 704), (1146, 698)],
+		"b": [(1160, 698), (1182, 702), (1210, 695), (1235, 683), (1254, 672)],
+		"ring": (1154, 729), "hanger": (1145, 684, 1165, 708)},
+}
+RING_OUT = (33, 40)
+RING_IN = (15, 22)
+CHAIN_W = 18
 
 
-def pull_push(img: np.ndarray, known: np.ndarray, levels: int = 9) -> np.ndarray:
+def pull_push(img: np.ndarray, known: np.ndarray, levels: int = 8) -> np.ndarray:
 	"""Wypełnienie dziur: piramida znormalizowanych średnich (jak w gen_shop_bg.py)."""
 	w = known.astype(np.float32)
 	pyr = [(img * w[..., None], w)]
@@ -65,36 +82,9 @@ def pull_push(img: np.ndarray, known: np.ndarray, levels: int = 9) -> np.ndarray
 	return est
 
 
-def _p(x: float, y: float) -> tuple:
-	return (int(round(x * SS)), int(round(y * SS)))
-
-
-def flask_mask(h: int, w: int) -> np.ndarray:
-	"""Sylwetka kolby (float 0..1, px źródła) z kształtów zmierzonych w obrazie (profil zieleni/jasności)."""
-	big = np.zeros((h * SS, w * SS), np.uint8)
-	# bańka: elipsa (838, 440), półosie 118 × 109 (obrys włącznie), ucięta płytą pieca
-	cv2.ellipse(big, _p(838, 441), (118 * SS, 109 * SS), 0, 0, 360, 255, -1, cv2.LINE_AA)
-	# szyjka i kołnierz
-	cv2.rectangle(big, _p(801, 214), _p(877, 350), 255, -1)
-	cv2.rectangle(big, _p(787, 195), _p(889, 223), 255, -1)
-	# rurka: łuk od szyjki do kołpaka fiolki (linia środka, grubość 24)
-	pts = np.array([_p(*q) for q in [(872, 266), (935, 268), (980, 281), (1008, 301), (1024, 324), (1029, 345)]],
-		np.int32)
-	cv2.polylines(big, [pts], False, 255, 33 * SS, cv2.LINE_AA)
-	# fiolka: kołpak, szyjka, kołnierz, korpus z zaokrąglonym dnem
-	cv2.rectangle(big, _p(995, 340), _p(1058, 362), 255, -1)
-	cv2.rectangle(big, _p(1002, 360), _p(1050, 394), 255, -1)
-	cv2.rectangle(big, _p(995, 391), _p(1058, 411), 255, -1)
-	cv2.rectangle(big, _p(1007, 408), _p(1054, 478), 255, -1)
-	cv2.circle(big, _p(1030.5, 476), int(23.5 * SS), 255, -1, cv2.LINE_AA)
-	big[PLATE_Y * SS:, :BULB_X1 * SS] = 0
-	m = cv2.resize(big, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-	return m
-
-
-def degreen(src: np.ndarray) -> tuple:
-	"""Zdejmuje zieloną poświatę (światło addytywne): nadmiar zieleni ponad ton mgły (0,9 · śr. R/B) odjęty od G,
-	a jego domieszka w R i B (poświata rozjaśniała też te kanały) – odjęta proporcjonalnie."""
+def degreen(src: np.ndarray) -> np.ndarray:
+	"""Zdejmuje zieloną poświatę: nadmiar zieleni ponad ton kamienia (0,9 · śr. R/B) odjęty od G, jego domieszka w R
+	i B odjęta proporcjonalnie (światło addytywne)."""
 	r, g, b = src[..., 0], src[..., 1], src[..., 2]
 	ex = np.clip(g - 0.9 * (r + b) * 0.5, 0, None)
 	out = src.copy()
@@ -104,197 +94,168 @@ def degreen(src: np.ndarray) -> tuple:
 	out[..., 0] = r2
 	out[..., 1] = np.where(ex > 0, g2, g)
 	out[..., 2] = b2
-	glow = np.clip(src - out, 0, None)
-	return out, glow
+	return out
 
 
-def chain_overlay(h: int, w: int, mask: np.ndarray) -> np.ndarray:
-	"""Łańcuch w poprzek bańki z kółkiem i kłódką (RGBA float, px pudełka kolby) – żelazo jak kółka na szafkach."""
-	H, W = h * SS, w * SS
-	col = np.zeros((H, W, 3), np.float32)
-	a = np.zeros((H, W), np.uint8)
-	iron, rim, ink = (58, 52, 64), (104, 96, 112), (20, 17, 24)
-	ox, oy = FLASK_BOX[0], FLASK_BOX[1]
+def box_mask(h: int, w: int, core: tuple, feather: int) -> np.ndarray:
+	m = np.zeros((h, w), np.float32)
+	x0, y0, x1, y1 = core
+	m[y0:y1, x0:x1] = 1.0
+	return np.clip(cv2.GaussianBlur(m, (0, 0), feather / 2.0) * 1.0, 0, 1)
 
-	def q(x, y):
-		return (int(round((x - ox) * SS)), int(round((y - oy) * SS)))
 
-	def link(cx, cy, ang, lw, lh, th):
-		for c, t in ((ink, th + 3), (iron, th), (rim, max(1, th // 3))):
-			cv2.ellipse(col, q(cx, cy), (int(lw * SS), int(lh * SS)), ang, 0, 360, c, int(t * SS / 2), cv2.LINE_AA)
-			cv2.ellipse(a, q(cx, cy), (int(lw * SS), int(lh * SS)), ang, 0, 360, 255, int(t * SS / 2) if c == ink
-				else 1, cv2.LINE_AA)
+def shape_masks(side: str, box: tuple) -> dict:
+	"""Pasy geometrii łańcucha (dwie połowy) i kołatki w px pudełka drzwiczek (uint8 0/1)."""
+	x0, y0, x1, y1 = box
+	h, w = y1 - y0, x1 - x0
+	d = CHAIN[side]
+	out = {}
+	for k in ("a", "b"):
+		m = np.zeros((h, w), np.uint8)
+		pts = np.array([(x - x0, y - y0) for x, y in d[k]], np.int32)
+		cv2.polylines(m, [pts], False, 1, CHAIN_W)
+		out[k] = m
+	m = np.zeros((h, w), np.uint8)
+	cx, cy = d["ring"]
+	cv2.ellipse(m, (cx - x0, cy - y0), RING_OUT, 0, 0, 360, 1, -1)
+	cv2.ellipse(m, (cx - x0, cy - y0), RING_IN, 0, 0, 360, 0, -1)
+	hx0, hy0, hx1, hy1 = d["hanger"]
+	m[hy0 - y0:hy1 - y0, hx0 - x0:hx1 - x0] = 1
+	out["ring"] = m
+	return out
 
-	# dwie zwisające pętle łańcucha od brzegów bańki do kółka pośrodku (jak na szafkach)
-	ring = (838, 392)
-	for side in (-1, 1):
-		x0, y0 = 838 + side * 96, 368
-		n = 6
-		for i in range(n + 1):
-			t = i / n
-			x = x0 + (ring[0] - x0) * t
-			y = y0 + (ring[1] - 22 - y0) * t + 26 * np.sin(np.pi * t)
-			ang = np.degrees(np.arctan2(ring[1] - 22 - y0 + 26 * np.pi * np.cos(np.pi * t), ring[0] - x0))
-			link(x, y, ang + (90 if i % 2 else 0), 10, 6, 5)
-	# kółko
-	for c, t in ((ink, 13), (iron, 9), (rim, 3)):
-		cv2.ellipse(col, q(*ring), (24 * SS, 30 * SS), 0, 0, 360, c, int(t * SS / 2) + 1, cv2.LINE_AA)
-	cv2.ellipse(a, q(*ring), (24 * SS, 30 * SS), 0, 0, 360, 255, int(13 * SS / 2) + 1, cv2.LINE_AA)
-	# kłódka pod kółkiem: kabłąk + korpus z dziurką
-	body = [(820, 428), (856, 456)]
-	cv2.ellipse(col, q(838, 428), (12 * SS, 14 * SS), 0, 180, 360, ink, 9 * SS, cv2.LINE_AA)
-	cv2.ellipse(col, q(838, 428), (12 * SS, 14 * SS), 0, 180, 360, rim, 4 * SS, cv2.LINE_AA)
-	cv2.ellipse(a, q(838, 428), (12 * SS, 14 * SS), 0, 180, 360, 255, 9 * SS, cv2.LINE_AA)
-	p0, p1 = q(*body[0]), q(*body[1])
-	cv2.rectangle(col, (p0[0] - 3 * SS, p0[1] - 3 * SS), (p1[0] + 3 * SS, p1[1] + 3 * SS), ink, -1)
-	cv2.rectangle(a, (p0[0] - 3 * SS, p0[1] - 3 * SS), (p1[0] + 3 * SS, p1[1] + 3 * SS), 255, -1)
-	cv2.rectangle(col, p0, p1, iron, -1)
-	cv2.rectangle(col, p0, (p1[0], p0[1] + 4 * SS), rim, -1)
-	cv2.circle(col, q(838, 440), 4 * SS, ink, -1, cv2.LINE_AA)
-	cv2.rectangle(col, q(836, 440), q(840, 450), ink, -1)
-	colr = cv2.resize(col, (w, h), interpolation=cv2.INTER_AREA)
-	ar = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-	# kłódka wystaje poniżej płyty – pudełko kolby kończy się na płycie, więc kłódka podniesiona w obrębie pudełka
-	return np.dstack([colr, ar])
+
+def split_door(src: np.ndarray, side: str) -> dict:
+	"""Drzwiczki → płyta bez łańcucha i kołatki + warstwy łańcucha (a, b) i kołatki (RGBA, px pudełka)."""
+	x0, y0, x1, y1 = DOOR[side]
+	door = src[y0:y1, x0:x1].copy()
+	geo = shape_masks(side, DOOR[side])
+	cand = np.clip(geo["a"] + geo["b"] + geo["ring"], 0, 1)
+	# tło drzwiczek pod kształtami: pull-push z otoczenia (poza pasem) – baza do progu i łata płyty
+	base = pull_push(door, 1 - cv2.dilate(cand, np.ones((9, 9), np.uint8)), levels=6)
+	lum = door.mean(axis=2)
+	blum = cv2.GaussianBlur(base.mean(axis=2), (0, 0), 2.0)
+	# alfa łańcucha = kontrast względem tła drzwiczek (ogniwa jaśniejsze, obrys ciemniejszy), w pasie geometrii;
+	# piksele podobne do drzwiczek przezroczyste – spadający łańcuch nie niesie „aureoli” z płyty
+	con = np.clip((np.abs(lum - blum) - 2.0) / 7.0, 0, 1)
+	con = cv2.GaussianBlur(cv2.dilate(con, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+	ring = geo["ring"].astype(np.uint8)
+	parts = {}
+	soft = lambda m: cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
+	for k in ("a", "b"):
+		a = con * soft(geo[k] & (1 - ring))
+		parts["chain_" + k] = np.dstack([door, np.clip(a, 0, 1) * 255]).astype(np.uint8)
+	# kołatka: pierścień bryłą (pełna alfa w pierścieniu), uchwyt i brzeg z kontrastu
+	ra = np.maximum(soft(cv2.erode(ring, np.ones((3, 3), np.uint8))),
+		con * soft(cv2.dilate(ring, np.ones((5, 5), np.uint8))))
+	parts["ring"] = np.dstack([door, np.clip(ra, 0, 1) * 255]).astype(np.uint8)
+	# płyta: łata z bazy + ziarno drzwiczek (górne częstotliwości przesunięte w poziomie) w całym pasie geometrii
+	hole = cv2.dilate(cand, np.ones((7, 7), np.uint8))
+	hp = door - cv2.GaussianBlur(door, (0, 0), 2.0)
+	grain = np.roll(hp, 61, axis=1)
+	plate = np.where(hole[..., None] == 1, base + grain * 0.8, door)
+	sm = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]
+	plate = door * (1 - sm) + plate * sm
+	parts["door"] = np.dstack([door, np.full(door.shape[:2], 255)]).astype(np.uint8)
+	parts["door_plain"] = np.dstack([np.clip(plate, 0, 255), np.full(door.shape[:2], 255)]).astype(np.uint8)
+	return parts
 
 
 def build() -> dict:
 	src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
 	h, w = src.shape[:2]
-	clean, glow = degreen(src)
-	m = flask_mask(h, w)
-	hole = cv2.dilate((m > 0.02).astype(np.uint8), np.ones((9, 9), np.uint8))
-	hole[PLATE_Y:, :BULB_X1] = 0
-	hole[168:200, 800:878] = 1  # opar tuż nad kołnierzem (po zdjęciu zieleni zostaje brunatna plama)
-	known = 1 - hole
-	fill = pull_push(clean, known)
-	fill = np.where(hole[..., None] == 1, cv2.GaussianBlur(fill, (0, 0), 5), clean)
-	fill = np.where(hole[..., None] == 1, pull_push(fill, known), clean)
-	# ziarno: wysokie częstotliwości mgły z lewej strony kolby (przesunięte w poziomie o szerokość kolby)
-	hp = clean - cv2.GaussianBlur(clean, (0, 0), 3)
-	shift = 380
-	grain = np.zeros_like(clean)
-	grain[:, shift:] = hp[:, :-shift]
-	soft = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 2.5)[..., None]
-	soft[PLATE_Y:, :BULB_X1] = 0
-	patched = fill + grain * 0.6
-	bg_src = np.clip(clean * (1 - soft) + patched * soft, 0, 255)
-	bg_src = np.where(hole[..., None] == 1, np.clip(patched, 0, 255), bg_src)
+	bg = src.copy()
 
-	# --- kolba w stanach (pudełko FLASK_BOX) ---
-	x0, y0, x1, y1 = FLASK_BOX
-	mm = m[y0:y1, x0:x1]
-	fs = src[y0:y1, x0:x1]
-	fbg = bg_src[y0:y1, x0:x1]
-	a3 = mm[..., None]
-	# odjęcie domieszki tła na miękkiej krawędzi (kolor czysty pod alfą)
-	part = (mm > 0.02) & (mm < 0.98)
-	work = np.where(part[..., None], (fs - fbg * (1 - a3)) / np.maximum(a3, 0.05), fs)
-	work = np.clip(work, 0, 255)
-	ex = np.clip(work[..., 1] - np.maximum(work[..., 0], work[..., 2]), 0, None)
-	kk = np.clip(ex / 90.0, 0, 1)[..., None]
-	ready = np.clip(work * (1.0 + 0.45 * kk) + np.array([70, 60, 55]) * kk * 0.7, 0, 255)
-	# szkło bez cieczy: szara rampa z luminancji (bez zieleni i brązu), jasny obrys szkła, wnętrze półprzezroczyste
-	dg, _ = degreen(work)
-	lum = dg.mean(axis=2, keepdims=True)
-	bin_m = (mm > 0.5).astype(np.uint8)
-	rim = (bin_m - cv2.erode(bin_m, np.ones((7, 7), np.uint8))).astype(np.float32)
-	rim = np.clip(cv2.GaussianBlur(rim, (0, 0), 1.0) * 1.6, 0, 1) * mm
-	glass = np.array([1.0, 0.97, 1.1])
-	empty_rgb = np.clip(30 + lum * 0.9, 0, 255) * glass
-	empty_rgb = empty_rgb * (1 - rim[..., None]) + np.array([118, 112, 130]) * rim[..., None]
-	er = cv2.GaussianBlur(cv2.erode(bin_m, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 2.0)
-	empty_a = mm * (1.0 - 0.55 * er)
-	# blik z lewej-góry na bańce i szyjce
-	hl = np.zeros(((y1 - y0) * SS, (x1 - x0) * SS), np.uint8)
-	cv2.ellipse(hl, ((800 - x0) * SS, (430 - y0) * SS), (78 * SS, 70 * SS), 0, 190, 250, 255, 7 * SS, cv2.LINE_AA)
-	cv2.line(hl, ((815 - x0) * SS, (232 - y0) * SS), ((815 - x0) * SS, (330 - y0) * SS), 255, 5 * SS, cv2.LINE_AA)
-	hl = cv2.GaussianBlur(cv2.resize(hl, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0,
-		(0, 0), 1.5) * mm
-	empty_rgb = empty_rgb * (1 - hl[..., None] * 0.6) + np.array([206, 200, 214]) * hl[..., None] * 0.6
-	empty_a = np.maximum(empty_a, hl * 0.85)
-	# zablokowana: ciemna sylwetka (bliżej `void` niż mgła tła) z szarym obrysem, bez połysku cieczy
-	locked = np.clip(14 + lum * 0.25, 0, 255) * glass
-	locked = locked * (1 - rim[..., None]) + np.array([66, 62, 74]) * rim[..., None]
-	ch = chain_overlay(y1 - y0, x1 - x0, mm)
-	locked = locked * (1 - ch[..., 3:4]) + ch[..., :3] * ch[..., 3:4]
-	locked_a = np.maximum(mm, ch[..., 3])
+	# --- środek: zieleń zdjęta z przegrody i ramy (miękka maska); warstwa „działa” = obraz autora pod tą maską ---
+	m = box_mask(h, w, C_CORE, FEATHER)
+	dg = degreen(src)
+	bg = bg * (1 - m[..., None]) + dg * m[..., None]
+	cx0, cy0, cx1, cy1 = C_WORK
+	mw = m[cy0:cy1, cx0:cx1]
+	# kolor warstwy tak, by work·α + tło·(1−α) = źródło (dokładnie obraz autora w stanie „działa”)
+	b0 = bg[cy0:cy1, cx0:cx1]
+	s0 = src[cy0:cy1, cx0:cx1]
+	col = np.where(mw[..., None] > 0.02, (s0 - b0 * (1 - mw[..., None])) / np.maximum(mw[..., None], 0.02), s0)
+	work_c = np.dstack([np.clip(col, 0, 255), mw * 255]).astype(np.uint8)
 
-	def rgba(rgb, al):
-		return np.dstack([np.clip(rgb, 0, 255), np.clip(al, 0, 1) * 255]).astype(np.uint8)
-
-	flasks = {"work": rgba(work, mm), "ready": rgba(ready, mm), "empty": rgba(empty_rgb, empty_a),
-		"locked": rgba(locked, locked_a)}
-
-	# --- poświata: zdjęta zieleń (barwa + natężenie). Pudełko kolby z marginesem (bez pieca: y < PLATE_Y + 20,
-	# zanik w dół) oraz osobno piec (y ≥ PLATE_Y − 10, w obrysie lady) ---
-	gl = cv2.GaussianBlur(glow, (0, 0), 2.0)
-	inten = gl.max(axis=2)
-	# barwa × alfa = dokładnie zdjęta zieleń (ADD przywraca obraz autora przy modulate 1)
-	hue = gl / np.maximum(inten, 1e-3)[..., None] * 255.0
-	al = np.clip(inten / 255.0, 0, 1)
-	# wnętrze kolby – poświata przygaszona (ciecz niesie własny kolor)
-	inner = cv2.GaussianBlur(m, (0, 0), 4)
-	al_halo = al * (1 - 0.6 * inner)
-	gx0, gy0 = max(0, x0 - GLOW_PAD), 0
-	gx1, gy1 = min(w, x1 + GLOW_PAD), PLATE_Y + 40
-	fade = np.clip((PLATE_Y + 40 - np.arange(gy0, gy1)) / 60.0, 0, 1)[:, None]
-	halo = rgba(hue[gy0:gy1, gx0:gx1], al_halo[gy0:gy1, gx0:gx1] * fade)
-	# miękki zanik do krawędzi pudełka (bez twardych brzegów przy skalowaniu)
-	hh, hw = halo.shape[:2]
-	ey = np.minimum(np.arange(hh), hh - 1 - np.arange(hh)) / 40.0
-	exx = np.minimum(np.arange(hw), hw - 1 - np.arange(hw)) / 60.0
-	edge = np.clip(np.minimum(ey[:, None], exx[None, :]), 0, 1)
-	edge[: hh // 2] = np.clip(np.minimum(exx[None, :], 1.0), 0, 1).repeat(hh // 2, 0)  # góra: słup oparu do krawędzi
-	halo[..., 3] = (halo[..., 3].astype(np.float32) * edge).astype(np.uint8)
-	fx0, fy0, fx1, fy1 = 600, PLATE_Y - 10, 1080, 900
-	fade2 = np.clip((np.arange(fy0, fy1) - (PLATE_Y - 10)) / 20.0, 0, 1)[:, None]
-	furn = rgba(hue[fy0:fy1, fx0:fx1], al[fy0:fy1, fx0:fx1] * fade2)
+	# --- boki: otwór z materiału środka (wnętrze z uskokiem), pusty (bez zieleni) w tle; zielony jako warstwa ---
+	ix0, iy0, ix1, iy1 = C_INNER
+	inner = src[iy0:iy1, ix0:ix1]
+	inner_dg = dg[iy0:iy1, ix0:ix1]
+	doors = {}
+	work_side = None
+	for side in ("l", "r"):
+		x0, y0, x1, y1 = DOOR[side]
+		sz = (x1 - x0, y1 - y0)
+		e = cv2.resize(inner_dg, sz, interpolation=cv2.INTER_AREA)
+		# brzeg otworu wtapia się w obramienie wnęki (1–2 px)
+		edge = np.ones((sz[1], sz[0]), np.float32)
+		edge[:2, :] = 0.5
+		edge[-2:, :] = 0.5
+		edge[:, :2] = 0.5
+		edge[:, -2:] = 0.5
+		bg[y0:y1, x0:x1] = bg[y0:y1, x0:x1] * (1 - edge[..., None]) + e * edge[..., None]
+		if work_side is None:
+			ws = cv2.resize(inner, sz, interpolation=cv2.INTER_AREA)
+			wa = np.ones((sz[1], sz[0]), np.float32)
+			wa[:1, :] = wa[-1:, :] = 0.6
+			wa[:, :1] = wa[:, -1:] = 0.6
+			work_side = np.dstack([np.clip(ws, 0, 255), wa * 255]).astype(np.uint8)
+		doors[side] = split_door(src, side)
 
 	# --- tło: pełna wysokość → 1080, boki przycięte wokół osi lady ---
 	sc = FIELD[1] / h
 	src_w = round(FIELD[0] / sc)
-	cx0 = AXIS_X - src_w // 2
-	bg = np.clip(cv2.resize(bg_src[:, cx0:cx0 + src_w], FIELD, interpolation=cv2.INTER_CUBIC), 0, 255).astype(np.uint8)
+	crop0 = AXIS_X - src_w // 2
+	bg_out = np.clip(cv2.resize(bg[:, crop0:crop0 + src_w], FIELD, interpolation=cv2.INTER_CUBIC), 0, 255)
 
 	def to_bg(x, y):
-		return [round((x - cx0) * sc, 1), round(y * sc, 1)]
+		return [round((x - crop0) * sc, 2), round(y * sc, 2)]
 
+	slots = []
+	for key, box in (("l", DOOR["l"]), ("c", C_INNER), ("r", DOOR["r"])):
+		x0, y0, x1, y1 = box
+		s = {"key": key, "box_src": list(box), "pos": to_bg(x0, y0), "size": [round((x1 - x0) * sc, 2),
+			round((y1 - y0) * sc, 2)]}
+		if key == "c":
+			s["work_pos"] = to_bg(C_WORK[0], C_WORK[1])
+		else:
+			d = CHAIN[key]
+			s["chain_anchor_a"] = [d["a"][0][0] - x0, d["a"][0][1] - y0]
+			s["chain_anchor_b"] = [d["b"][-1][0] - x0, d["b"][-1][1] - y0]
+			s["ring_center"] = [d["ring"][0] - x0, d["ring"][1] - y0]
+			s["ring_top"] = [d["ring"][0] - x0, d["hanger"][1] - y0]
+		slots.append(s)
 	geo = {
-		"note": "px tła alembic_room_bg (1401×1080); pliki kolby/poświaty w px źródła ×1 – na ekranie × bg_scale × skala stanowiska",
-		"bg_scale": sc, "bg_crop_x_src": [int(cx0), int(cx0 + src_w)],
-		"flask_size": [x1 - x0, y1 - y0],
-		"flask_foot": [838 - x0, PLATE_Y - y0],  # punkt stania (środek dna bańki) w px pliku kolby
-		"flask_bulb": [838 - x0, 441 - y0],  # środek bańki w px pliku kolby
-		"glow_offset": [gx0 - x0, gy0 - y0],  # lewy górny róg poświaty względem pliku kolby (px źródła)
-		"furnace_glow_pos": to_bg(fx0, fy0),
-		"furnace_mouth": to_bg(838, 742),  # środek paleniska
-		# stanowiska: punkt stania (px tła), skala kolby względem źródła, lustro (rurka na zewnątrz)
-		"stations": [
-			{"foot": to_bg(465, SLAB_TOP), "scale": 0.46, "mirror": True},
-			{"foot": to_bg(838, PLATE_Y), "scale": 1.0, "mirror": False},
-			{"foot": to_bg(1203, SLAB_TOP), "scale": 0.46, "mirror": False},
-		],
+		"note": "px tła alembic_room_bg (1401×1080) – pos/size; px plików warstw (= px źródła) – zaczepy; na ekranie "
+			"× bg_scale. Kolejność slotów: lewy, środek, prawy (kocioł 0 = środek, 1 = lewy, 2 = prawy).",
+		"bg_scale": sc, "bg_crop_x_src": [int(crop0), int(crop0 + src_w)],
+		"counter_top_y": round(604 * sc, 2),  # blat lady nad przegrodami (plakietki cen nad zamkniętymi)
+		"floor_y": round(848 * sc, 2),
+		"slots": slots,
 	}
-	return {"bg": bg, "flasks": flasks, "halo": halo, "furnace": furn, "geo": geo,
-		"clean_src": bg_src.astype(np.uint8), "mask": m}
+	return {"bg": bg_out.astype(np.uint8), "work_c": work_c, "work_side": work_side, "doors": doors, "geo": geo}
 
 
 def main() -> None:
 	r = build()
 	os.makedirs(OUT, exist_ok=True)
 	Image.fromarray(r["bg"]).save(os.path.join(OUT, "alembic-room-bg.png"))
-	for k, v in r["flasks"].items():
-		Image.fromarray(v, "RGBA").save(os.path.join(OUT, "alembic-flask-%s.png" % k))
-	Image.fromarray(r["halo"], "RGBA").save(os.path.join(OUT, "alembic-flask-glow.png"))
-	Image.fromarray(r["furnace"], "RGBA").save(os.path.join(OUT, "alembic-furnace-glow.png"))
+	Image.fromarray(r["work_c"], "RGBA").save(os.path.join(OUT, "alembic-slot-work-c.png"))
+	Image.fromarray(r["work_side"], "RGBA").save(os.path.join(OUT, "alembic-slot-work-side.png"))
+	for side, parts in r["doors"].items():
+		for k, v in parts.items():
+			name = "alembic-slot-%s-%s.png" % (k.replace("_", "-"), side)
+			Image.fromarray(v, "RGBA").save(os.path.join(OUT, name))
 	with open(os.path.join(OUT, "alembic-room.json"), "w") as f:
 		json.dump(r["geo"], f, indent=1)
-	print("bg", r["bg"].shape, "halo", r["halo"].shape, "furnace", r["furnace"].shape)
 	print(json.dumps(r["geo"]))
 	if "--preview" in sys.argv:
 		os.makedirs(PREV, exist_ok=True)
-		Image.fromarray(r["clean_src"]).save(os.path.join(PREV, "alembic_bg_clean_src.png"))
+		d = r["doors"]["l"]
+		row = np.concatenate([d[k][..., :3] * (d[k][..., 3:4] / 255.0) for k in
+			("door", "door_plain", "chain_a", "chain_b", "ring")], axis=1)
+		Image.fromarray(np.clip(row * 2.2, 0, 255).astype(np.uint8)).save(os.path.join(PREV, "alembic_door_parts.png"))
 
 
 if __name__ == "__main__":

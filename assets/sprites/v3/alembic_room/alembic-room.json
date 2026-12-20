@@ -1,58 +1,99 @@
 {
- "note": "px t\u0142a alembic_room_bg (1401\u00d71080); pliki kolby/po\u015bwiaty w px \u017ar\u00f3d\u0142a \u00d71 \u2013 na ekranie \u00d7 bg_scale \u00d7 skala stanowiska",
+ "note": "px t\u0142a alembic_room_bg (1401\u00d71080) \u2013 pos/size; px plik\u00f3w warstw (= px \u017ar\u00f3d\u0142a) \u2013 zaczepy; na ekranie \u00d7 bg_scale. Kolejno\u015b\u0107 slot\u00f3w: lewy, \u015brodek, prawy (kocio\u0142 0 = \u015brodek, 1 = lewy, 2 = prawy).",
  "bg_scale": 1.1320754716981132,
  "bg_crop_x_src": [
   198,
   1436
  ],
- "flask_size": [
-  362,
-  320
- ],
- "flask_foot": [
-  130,
-  275
- ],
- "flask_bulb": [
-  130,
-  255
- ],
- "glow_offset": [
-  -150,
-  -186
- ],
- "furnace_glow_pos": [
-  455.1,
-  510.6
- ],
- "furnace_mouth": [
-  724.5,
-  840.0
- ],
- "stations": [
+ "counter_top_y": 683.77,
+ "floor_y": 960.0,
+ "slots": [
   {
-   "foot": [
-    302.3,
-    665.7
+   "key": "l",
+   "box_src": [
+    418,
+    648,
+    631,
+    839
    ],
-   "scale": 0.46,
-   "mirror": true
+   "pos": [
+    249.06,
+    733.58
+   ],
+   "size": [
+    241.13,
+    216.23
+   ],
+   "chain_anchor_a": [
+    8,
+    24
+   ],
+   "chain_anchor_b": [
+    208,
+    31
+   ],
+   "ring_center": [
+    109,
+    83
+   ],
+   "ring_top": [
+    109,
+    38
+   ]
   },
   {
-   "foot": [
-    724.5,
-    521.9
+   "key": "c",
+   "box_src": [
+    742,
+    640,
+    944,
+    839
    ],
-   "scale": 1.0,
-   "mirror": false
+   "pos": [
+    615.85,
+    724.53
+   ],
+   "size": [
+    228.68,
+    225.28
+   ],
+   "work_pos": [
+    556.98,
+    683.77
+   ]
   },
   {
-   "foot": [
-    1137.7,
-    665.7
+   "key": "r",
+   "box_src": [
+    1050,
+    648,
+    1259,
+    839
    ],
-   "scale": 0.46,
-   "mirror": false
+   "pos": [
+    964.53,
+    733.58
+   ],
+   "size": [
+    236.6,
+    216.23
+   ],
+   "chain_anchor_a": [
+    8,
+    21
+   ],
+   "chain_anchor_b": [
+    204,
+    24
+   ],
+   "ring_center": [
+    104,
+    81
+   ],
+   "ring_top": [
+    104,
+    36
+   ]
   }
  ]
 }

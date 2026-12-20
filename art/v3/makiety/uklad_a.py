@@ -115,7 +115,7 @@ def arc_line(text, base, size, arc, center, radius, track=None):
     Litera: punkt środka jej szerokości na linii bazowej leży na okręgu, obrót = styczna.
     """
     st = scaled_style(base, size)
-    font = ImageFont.truetype(gbe.F_TITLE, size)
+    font = gbe.title_font(size)
     asc, _ = font.getmetrics()
     cap = float(-font.getbbox("H", anchor="ls")[1])
     tr = st["track"] if track is None else track
@@ -266,6 +266,10 @@ def load_scroll():
 
 
 def main():
+    if "--font" in sys.argv:  # krój tytułów (inter | grenze | plik); domyślnie jak w grze
+        i = sys.argv.index("--font")
+        gbe.set_title_font(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     bg = Image.open(os.path.join(out, "tlo_bonus_czyste.png")).convert("RGB")
     p_s, ip = screen_trial(bg, "smile")

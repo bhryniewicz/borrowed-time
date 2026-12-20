@@ -105,7 +105,16 @@ func _ready() -> void:
 	_loop = AudioStreamPlayer.new()
 	_loop.name = "BonusWaitLoop"
 	add_child(_loop)
-	reset_from_snapshot.call_deferred()
+	_initial_sync.call_deferred()
+
+
+## Pierwsze dopasowanie do snapshotu (odroczone z _ready). Pomijane, gdy panel zdążył już zareagować na zdarzenie
+## automatu: wywołanie odroczone może się wykonać w środku przemiany – blokujące dociąganie taśm
+## (ResourceLoader.load_threaded_get w ReelBonusFrames.get_sf) opróżnia kolejkę wywołań odroczonych – i wtedy
+## skakało od razu do WAIT, gubiąc przemianę i Kartę Wyroku z wybuchu 2.
+func _initial_sync() -> void:
+	if state == St.IDLE:
+		reset_from_snapshot()
 
 
 func _exit_tree() -> void:

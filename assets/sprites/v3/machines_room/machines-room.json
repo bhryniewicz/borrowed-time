@@ -1,0 +1,14 @@
+{
+ "size": [
+  1401,
+  1080
+ ],
+ "bg_scale": 1.4285714285714286,
+ "crop_x_src": [
+  170,
+  1151
+ ],
+ "platform_y": 560,
+ "floor_y": 857,
+ "note": "linie y w px pola (1401\u00d71080): pomost (platform_y) i posadzka pod maszynami w tle (floor_y)"
+}

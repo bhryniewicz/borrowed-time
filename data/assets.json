@@ -1088,6 +1088,71 @@
       "note": "automat 3×3: 8. symbol – Ocalony (linia → wybór losu na papirusach: Kat / Spowiednik / Alembik, ReelSurvivorChoice); środek PNG = środek pola (kotwica taśm reel_idle_/reel_win_ 210,210). accent = grace (zieleń łaski – ocalenie), token palety"
     },
     {
+      "id": "reel_sym_wild",
+      "file": "assets/ui/reels/sym_wild.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "bone-shade",
+      "note": "automat 3×3: symbol WILD (id `wild`) – zastępuje każdy symbol linii. Bordowy lak, pas ośmiu glifów (po jednym na symbol bębna), gwiazda ośmiu dróg z okiem; ułamana krawędź, ściekający lak. Środek PNG = środek pola. Spoczynek: statyczny + puls glifów (ReelGrid, bez taśmy idle_wild); wygrana: przemiana znaku w symbol linii (ReelWinFx, reel_sym_wild_core/_sigil/_glyphs)"
+    },
+    {
+      "id": "reel_sym_wild_core",
+      "file": "assets/ui/reels/sym_wild_core.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "część WILD do przemiany: pieczęć bez znaku środka (puste zagłębienie odcisku – w nim pojawia się zastępowany symbol). core + sigil = reel_sym_wild piksel w piksel"
+    },
+    {
+      "id": "reel_sym_wild_sigil",
+      "file": "assets/ui/reels/sym_wild_sigil.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "część WILD do przemiany: sam znak środka (gwiazda ośmiu dróg z okiem), płótno i środek jak reel_sym_wild"
+    },
+    {
+      "id": "reel_sym_wild_glyphs",
+      "file": "assets/ui/reels/sym_wild_glyphs.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "placeholder proceduralny (20.12.2026): art/v3/gen_reel_wild.py – „Pieczęć Wszystkiego” (koncepcja A1), docelowo ComfyUI",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "część WILD: pas glifów (maska w kolorze bone) – kod barwi go (modulate Pal.*) jako żar przy przemianie i puls spoczynku"
+    },
+    {
       "id": "side_panel_bonus_top",
       "file": "assets/ui/side_panel/bonus/side-panel-top.png",
       "size": [
@@ -57319,6 +57384,22 @@
       "filter": "linear"
     },
     {
+      "id": "shop_slot_halo",
+      "file": "assets/sprites/v3/shop/shop-slot-halo.png",
+      "size": [
+        222,
+        246
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_slot_halo.py – z sylwetki shop_slot_frame",
+      "note": "biała (bone) aureola ZA ramką slotu przy najechaniu; ramka + pad 40 px pliku z każdej strony; kod zapala/gasi alfą",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
       "id": "alembic_room_bg",
       "file": "assets/sprites/v3/alembic_room/alembic-room-bg.png",
       "size": [
@@ -57330,7 +57411,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "tło ekranu Alembiku bez kolby i bez zielonej poświaty: pole zakładki 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte (x 198…1436 źródła); geometria stanowisk w alembic-room.json; podgląd tests/scenes/alembic_bg_probe",
+      "note": "tło ekranu Alembiku (v2): obraz autora z JEDNĄ kolbą bez zmian, trzy przegrody lady puste i otwarte (środek bez zieleni, boki – otwór z materiału środka); stany przegród osobno (alembic_slot_*); pole zakładki 1920−519 × 1080; geometria w alembic-room.json",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -57346,7 +57427,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "kolba Alembiku – PRACUJE (zielona ciecz); punkt stania i środek bańki w alembic-room.json; stanowiska ×1 (piec) i ×0,46 (szafki); poświata osobno: alembic_flask_glow",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – PRACUJE (zielona ciecz); punkt stania i środek bańki w alembic-room.json; stanowiska ×1 (piec) i ×0,46 (szafki); poświata osobno: alembic_flask_glow",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -57362,7 +57443,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "kolba Alembiku – GOTOWE DO ODBIORU (jaśniejsza ciecz; poświata mocniej)",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – GOTOWE DO ODBIORU (jaśniejsza ciecz; poświata mocniej)",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -57378,7 +57459,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "kolba Alembiku – PUSTA / wolna (szkło bez cieczy, wnętrze półprzezroczyste)",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – PUSTA / wolna (szkło bez cieczy, wnętrze półprzezroczyste)",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -57394,7 +57475,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "kolba Alembiku – ZABLOKOWANA (ciemna sylwetka + łańcuch z kółkiem i kłódką)",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – kolba Alembiku – ZABLOKOWANA (ciemna sylwetka + łańcuch z kółkiem i kłódką)",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -57410,7 +57491,7 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "poświata kolby (zdjęta z tła zieleń; RGB barwa, alfa natężenie) – rysować ADD, pulsuje; przesunięcie względem kolby: glow_offset w alembic-room.json",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – poświata kolby (zdjęta z tła zieleń; RGB barwa, alfa natężenie) – rysować ADD, pulsuje; przesunięcie względem kolby: glow_offset w alembic-room.json",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -57426,7 +57507,199 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "poświata paleniska i schodków pieca (tylko środkowe stanowisko, ADD) – pozycja furnace_glow_pos w alembic-room.json (px tła)",
+      "note": "NIEUŻYWANE (20.12.2026 v2 – autor odrzucił dodatkowe kolby i poświaty; plik zostaje, generator go już nie odtwarza) – poświata paleniska i schodków pieca (tylko środkowe stanowisko, ADD) – pozycja furnace_glow_pos w alembic-room.json (px tła)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_work_c",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-work-c.png",
+      "size": [
+        306,
+        254
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "przegroda środkowa – DZIAŁA (zielone palenisko z poświatą na ramie, dokładnie jak w źródle); na tle (przegroda pusta) daje obraz autora; pozycja work_pos w alembic-room.json",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_work_side",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-work-side.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "przegroda boczna – DZIAŁA (wnętrze środkowej przegrody przeskalowane do bocznego otworu; lewa i prawa); pozycja slots[].pos w alembic-room.json",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_door_l",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-l.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "przegroda lewa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_door_plain_l",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-l.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (lewa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_chain_a_l",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-l.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (lewa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_chain_b_l",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-l.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (lewa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_ring_l",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-l.png",
+      "size": [
+        213,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (lewa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_door_r",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-r.png",
+      "size": [
+        209,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "przegroda prawa – ZAMKNIĘTA: drzwiczki z łańcuchem i kołatką (piksele autora); pudełko slots[].pos",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_door_plain_r",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-door-plain-r.png",
+      "size": [
+        209,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (prawa): drzwiczki bez łańcucha i kołatki (zamalowane) – zjeżdżają w dół",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_chain_a_r",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-a-r.png",
+      "size": [
+        209,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (prawa): lewa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_a)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_chain_b_r",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-chain-b-r.png",
+      "size": [
+        209,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (prawa): prawa połowa łańcucha (pudełko drzwiczek, zaczep chain_anchor_b)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_slot_ring_r",
+      "file": "assets/sprites/v3/alembic_room/alembic-slot-ring-r.png",
+      "size": [
+        209,
+        191
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026, v2)",
+      "note": "animacja odblokowania (prawa): kołatka z uchwytem (pudełko drzwiczek, ring_center)",
       "display_scale": 1.1321,
       "filter": "linear"
     },
@@ -58865,7 +59138,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_screen_banner.py",
-      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): okucie przy lewej krawędzi ekranu + początek drzewca. Pixel art ×3 Nearest, tokeny palety."
+      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): okucie przy lewej krawędzi ekranu + początek drzewca. Pixel art ×3 Nearest, tokeny palety."
     },
     {
       "id": "ui_screen_banner_rod",
@@ -58879,7 +59152,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_screen_banner.py",
-      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel drzewca (powtarzany). Pixel art ×3 Nearest, tokeny palety."
+      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel drzewca (powtarzany). Pixel art ×3 Nearest, tokeny palety."
     },
     {
       "id": "ui_screen_banner_finial",
@@ -58893,35 +59166,39 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_screen_banner.py",
-      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): koniec drzewca z gałką i grotem. Pixel art ×3 Nearest, tokeny palety."
+      "note": "NIEUŻYWANE (ScreenBanner v2 bez drzewca, 20.12.2026; plik zostaje) – Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): koniec drzewca z gałką i grotem. Pixel art ×3 Nearest, tokeny palety."
     },
     {
       "id": "ui_screen_banner_mid",
-      "file": "assets/ui/banner/mid.png",
+      "file": "assets/ui/banner/flag-mid.png",
       "size": [
-        24,
-        32
+        460,
+        57
       ],
-      "scale": 3,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py",
-      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel tkaniny pod napis (powtarzany w poziomie). Pixel art ×3 Nearest, tokeny palety."
+      "source": "art/v3/gen_screen_banner.py – piksele lewego dolnego sztandaru ramy panelu (side-panel-top.png), obrócone o 90°",
+      "note": "Sztandar nazwy ekranu (ScreenBanner v2, 20.12.2026): pas bordowej tkaniny pod napis (bez krzyża), od lewej krawędzi ekranu; gra przycina do długości napisu. Ilustracja z ramy panelu – linear ×1,5.",
+      "display_scale": 1.5,
+      "filter": "linear"
     },
     {
       "id": "ui_screen_banner_tail",
-      "file": "assets/ui/banner/tail.png",
+      "file": "assets/ui/banner/flag-tail.png",
       "size": [
-        28,
-        32
+        62,
+        57
       ],
-      "scale": 3,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_screen_banner.py",
-      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): postrzępiony jaskółczy ogon – wiewa (ScreenBanner przesuwa paski kolumn w pionie). Pixel art ×3 Nearest, tokeny palety."
+      "source": "art/v3/gen_screen_banner.py – piksele lewego dolnego sztandaru ramy panelu (side-panel-top.png), obrócone o 90°",
+      "note": "Sztandar nazwy ekranu (ScreenBanner v2): postrzępiony koniec sztandaru (wiewa subtelnie – paski kolumn w pionie). Linear ×1,5.",
+      "display_scale": 1.5,
+      "filter": "linear"
     },
     {
       "id": "tooltip_parchment",
@@ -58936,6 +59213,50 @@
       "status": "placeholder",
       "source": "art/v3/gen_tooltip_parchment.py (pixel art, tokeny palety; wariant poziomy pause_parchment)",
       "note": "Szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026). NinePatch ×2: marginesy patch 22 (lewy/prawy) i 16 (góra/dół)."
+    },
+    {
+      "id": "shop_parchment",
+      "file": "assets/ui/shop/shop_parchment.png",
+      "size": [
+        576,
+        98
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_shop_parchment.py (styl i elementy papirusu wyboru Ocalonego reel_scroll_*; tokeny palety)",
+      "note": "szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026): nazwa + opis, bez ceny; prostokąty treści w assets/ui/shop/shop_parchment.json. ×2 NEAREST."
+    },
+    {
+      "id": "machines_room_bg",
+      "file": "assets/sprites/v3/machines_room/machines-room-bg.png",
+      "size": [
+        1401,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_machines_bg.py z art/v3/src/maszyny_tlo_zrodlo.jpg (grafika autora, 20.12.2026)",
+      "note": "tło ekranu MASZYNY: całe pole zakładki 1920−519 × 1080; pełna wysokość źródła, kadr x 170…1151 px źródła; linie pomostu i posadzki w machines-room.json; bez dokładanych świateł",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "ui_wide_scroll",
+      "file": "assets/ui/menu/wide_scroll.png",
+      "size": [
+        620,
+        80
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_wide_scroll.py (drążki i brzegi z klatki 0 assets/anim/reels_scrolls/scroll_loop.png, pergamin generowany; tokeny palety)",
+      "note": "szeroki niski papirus opisu w stylu papirusów Ocalonego (ekran MASZYNY, 20.12.2026); NinePatch ×2, krańce 24 px grafiki, środek kafelkowany"
     }
   ]
 }

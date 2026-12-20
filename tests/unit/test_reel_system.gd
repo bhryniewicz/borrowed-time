@@ -37,7 +37,7 @@ func _pull() -> Dictionary:
 
 func test_spin_grid_size_and_known_symbols() -> void:
 	var known := ReelSystem.symbol_ids()
-	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"] as Array[String])
+	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "wild"] as Array[String])
 	for _i in 50:
 		var r := Run.reels.spin()
 		var g: Array = r["grid"]
@@ -131,7 +131,7 @@ func test_decide_emits_and_snapshot() -> void:
 	assert_eq(snap["cols"], 3)
 	assert_eq(snap["rows"], 3)
 	assert_true(bool(snap["enabled"]))
-	assert_eq(snap["symbols"], ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"])
+	assert_eq(snap["symbols"], ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor", "wild"])
 	assert_eq((snap["lines"] as Array).size(), 8)
 	assert_eq(snap["grid"], _events[1]["grid"])
 	assert_eq(snap["hit_lines"], _events[1]["lines"])
@@ -196,7 +196,7 @@ func test_scatter_bonus_and_seal_line_does_not_pay() -> void:
 	var w := ReelSystem.wins_for(g)
 	assert_eq(w.size(), 1)
 	assert_eq(w[0], {"line": -1, "sym": "seal", "cells": [0, 4, 8] as Array[int], "res": "bonus", "amount": 0,
-		"grade": 3})
+		"grade": 3, "wild_cells": [] as Array[int]})
 	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_BIG)
 	assert_eq(ReelSystem.total_of(w), {"blood": 0, "souls": 0, "sand": 0})
 	assert_eq(ReelSystem.wins_for(_grid("seal,a,b,c,seal,d,e,f,g")), [])
@@ -258,7 +258,7 @@ func test_payload_contract_and_snapshot_last() -> void:
 	keys.sort()
 	assert_eq(keys, ["bonus_spins", "bonus_triggered", "cost", "grid", "lines", "mode", "shout_mult",
 		"shout_mult_src", "shout_streak", "shout_tier", "spin_n", "streak", "survivor_pending", "survivor_routed",
-		"tier", "total", "trigger_sym", "wins"])
+		"tier", "total", "trigger_sym", "wild_cells", "wins"])
 	assert_eq(r["mode"], "normal")
 	assert_eq((r["total"] as Dictionary).keys().size(), 3)
 	for k: String in ["blood", "souls", "sand"]:

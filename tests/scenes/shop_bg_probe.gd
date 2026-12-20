@@ -4,30 +4,29 @@
 # i N ramek `shop_slot_frame` rozłożonych przez kod w rzędzie wyśrodkowanym na osi lady (geometria z
 # assets/sprites/v3/shop/shop-slot-frame.json). W oknie ramki – przykładowy towar Lady (ilustracje z manifestu),
 # na plakietce cena: ikona waluty + liczba (Silkscreen, tokeny Pal; brak środków – liczba `alarm`).
-# Najechanie (20.12.2026, autor: „jak lasery, tylko mniejsza wersja, podświetlająca”): biały snop światła `bone`
-# (SpotLight) nad i za ramką + rozjaśniona ramka + plakietka w ramce `bone`; przejście ~0,12 s. U dołu pola szeroki,
-# niski papirus (`tooltip_parchment`) z nazwą, pełnym opisem działania (desc_key + desc_args Lady) i ceną;
-# rozwija się w poziomie ~0,15 s. „Ogranicz ruch” – bez przejść.
+# Najechanie (20.12.2026, druga uwaga autora: „laser do usunięcia; z tyłu biała poświata i tyle”): ZA ramką
+# aureola `shop_slot_halo` (bone, ciasna przy kamieniu, krótki rozbłysk) + delikatnie rozjaśniona ramka; przejście
+# ~0,12 s. Dwa natężenia do wyboru: --glow=a (spokojne) / --glow=b (mocniejsze). U dołu pola szeroki, niski papirus
+# `shop_parchment` (ten sam papirus co wybór roli Ocalonego: wałki z czaszkami, pieczęć z laku) z nazwą i pełnym
+# opisem działania (desc_key + desc_args Lady) – BEZ ceny (cena stale przy slocie); rozwija się od środka ~0,15 s.
+# „Ogranicz ruch” – bez przejść.
 # Sztandar nazwy ekranu (ScreenBanner, 20.12.2026) w lewym górnym rogu pola.
 # Użycie: godot --path . res://tests/scenes/shop_bg_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 3 \
-#   [-- --slots=N] [--hover=i] [--locale=pl] [--sweep]
+#   [-- --slots=N] [--hover=i] [--locale=pl] [--sweep] [--glow=a|b]
 #   --slots=0 – samo tło; --hover=-1 – bez podświetlenia; --sweep – kursor przechodzi po 3 slotach (film).
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
 const MARGIN := 24.0
-## Snop: wysokość nad górą ramki (px) i szerokość względem ramki.
-const BEAM_ABOVE := 330.0
-const BEAM_W_K := 1.9
-## Rozjaśnienie ramki przy najechaniu (mnożnik ilustracji).
-const FRAME_LIT := Color(1.4, 1.36, 1.36)
+## Poświata przy najechaniu – dwa natężenia: [alfa aureoli, rozjaśnienie ramki (mnożnik ilustracji)].
+const GLOW := {"a": [0.6, 1.06], "b": [1.0, 1.14]}
+const HALO_PAD := 40.0  # px pliku aureoli wokół ramki (gen_shop_slot_halo.py)
 const FADE_S := 0.12
-## Papirus opisu: szerokość, wysokość (px ekranu), skala pixel artu, marginesy NinePatch (px pliku).
-const TIP_W := 1120.0
-const TIP_H := 136.0
+## Papirus opisu (`shop_parchment`, prostokąty treści w lp w JSON obok PNG), skala pixel artu, odstęp od dołu pola.
+const TIP_META := "res://assets/ui/shop/shop_parchment.json"
 const TIP_SCALE := 2
-const TIP_PATCH := Vector4(22, 16, 22, 16)  # lewy, górny, prawy, dolny
+const TIP_BOTTOM := 6.0
 const TIP_OPEN_S := 0.15
 ## Przykładowy towar: [ilustracja, ikona waluty, cena, stać?]
 const WARES := [
@@ -47,13 +46,16 @@ var _n := 6
 var _hover := 2
 var _sweep := false
 var _locale := ""
+var _glow := "a"
 var _shop_btn: PanelTabButton
 var _field: Control
-var _slots: Array[Dictionary] = []  # {ctrl, frame, light, outline, ware}
+var _slots: Array[Dictionary] = []  # {ctrl, frame, halo, ware}
 var _cur := -1
-var _tip: Control
-var _tip_bg: NinePatchRect
-var _tip_body: Control
+var _tip: Control  # przycinanie przy rozwijaniu
+var _tip_inner: Control  # papirus + treść w pełnej szerokości
+var _tip_name: Label
+var _tip_desc: Label
+var _tip_x := 0.0
 var _tip_tw: Tween
 var _items_by_icon := {}
 var _cursor: Control
@@ -82,6 +84,8 @@ func _ready() -> void:
 			_hover = int(a.get_slice("=", 1))
 		elif a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
+		elif a.begins_with("--glow="):
+			_glow = a.get_slice("=", 1)
 		elif a == "--sweep":
 			_sweep = true
 	Save.enabled = false
@@ -158,15 +162,6 @@ func _row(field: Control, geo: Dictionary) -> void:
 	for i in _n:
 		var ware: Array = WARES[i % WARES.size()]
 		var pos := Vector2(roundf(x0 + pitch * i), top)
-		# snop światła za ramką: od BEAM_ABOVE nad ramką do dołu okna (plama na towarze)
-		var bw := roundf(w.x * BEAM_W_K)
-		var bh := BEAM_ABOVE + wr.end.y
-		var light := SpotLight.make(Pal.BONE, Vector2(bw, bh))
-		light.position = Vector2(roundf(pos.x + w.x * 0.5 - bw * 0.5), pos.y - BEAM_ABOVE)
-		light.set_shape(12.0, w.x * 0.62, (BEAM_ABOVE + wr.get_center().y) / bh)
-		light.idle_power = 0.0
-		light.lit_power = 1.0
-		field.add_child(light)
 		var slot := Control.new()
 		slot.position = pos
 		slot.size = w
@@ -176,6 +171,15 @@ func _row(field: Control, geo: Dictionary) -> void:
 			if _cur == i:
 				_set_hover(-1))
 		field.add_child(slot)
+		# aureola ZA ramką (pierwsze dziecko slotu – rysowana pod kamieniem), zgaszona
+		var halo := UiAssets.sprite(&"shop_slot_halo")
+		var hp := roundf(HALO_PAD * sc)
+		halo.position = -Vector2(hp, hp)
+		halo.size = w + Vector2(hp, hp) * 2.0
+		halo.custom_minimum_size = halo.size
+		halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		halo.modulate.a = 0.0
+		slot.add_child(halo)
 		var fr := UiAssets.sprite(&"shop_slot_frame")
 		fr.size = w
 		fr.custom_minimum_size = w
@@ -185,18 +189,8 @@ func _row(field: Control, geo: Dictionary) -> void:
 		icon.position = (wr.position + Vector2(5, 4)).round()
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(icon)
-		# poświata na towarze (przód, słabsza) – rozjaśnia sam przedmiot w oknie
-		var front := SpotLight.make(Pal.BONE, Vector2(bw, bh))
-		front.position = light.position - pos
-		front.set_shape(12.0, w.x * 0.62, (BEAM_ABOVE + wr.get_center().y) / bh)
-		front.lit_power = 0.5
-		front.clip_contents = false
-		slot.add_child(front)
 		var pq: Array = geo["plaque"]
 		var pr := Rect2(Vector2(pq[0], pq[1]) * sc, Vector2(pq[2], pq[3]) * sc)
-		var ol := _outline(Rect2(pr.position.round() - Vector2(2, 2), pr.size.round() + Vector2(4, 4)), Pal.BONE, 2)
-		ol.visible = false
-		slot.add_child(ol)
 		var price := HBoxContainer.new()
 		price.alignment = BoxContainer.ALIGNMENT_CENTER
 		price.add_theme_constant_override(&"separation", 6)
@@ -217,58 +211,80 @@ func _row(field: Control, geo: Dictionary) -> void:
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		price.add_child(l)
 		slot.add_child(price)
-		_slots.append({"ctrl": slot, "frame": fr, "light": light, "front": front, "outline": ol, "ware": ware})
+		_slots.append({"ctrl": slot, "frame": fr, "halo": halo, "ware": ware})
 
 
-## Najechanie na slot `i` (−1 – nic): snop + przednia poświata, rozjaśniona ramka, ramka plakietki, papirus opisu.
+## Najechanie na slot `i` (−1 – nic): aureola za ramką, rozjaśniona ramka, papirus opisu.
 func _set_hover(i: int, instant := false) -> void:
 	_cur = i
 	var quick := instant or Settings.reduce_motion
 	for j in _slots.size():
 		var s: Dictionary = _slots[j]
 		var on := j == i
-		(s["light"] as SpotLight).set_lit(on, quick)
-		(s["front"] as SpotLight).set_lit(on, quick)
-		(s["outline"] as Control).visible = on
+		var g: Array = GLOW.get(_glow, GLOW["a"])
 		var fr := s["frame"] as Control
-		var target := FRAME_LIT if on else Color(1, 1, 1)
+		var halo := s["halo"] as Control
+		var lit := float(g[1]) if on else 1.0
+		var target := Color(lit, lit, lit)
+		var ha := float(g[0]) if on else 0.0
 		if quick:
 			fr.modulate = target
+			halo.modulate.a = ha
 		else:
-			fr.create_tween().tween_property(fr, "modulate", target, FADE_S)
+			var tw := fr.create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			tw.tween_property(fr, "modulate", target, FADE_S)
+			tw.tween_property(halo, "modulate:a", ha, FADE_S)
 	_show_tip(i, quick)
 
 
 # --- papirus opisu u dołu pola -----------------------------------------------------------------------------------
 
 func _build_tip(field: Control, geo: Dictionary) -> void:
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TIP_META))
+	var full := Vector2(meta["size"][0], meta["size"][1]) * TIP_SCALE
+	var cx := float(geo.get("row_cx_bg", 700))
+	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
 	_tip = Control.new()
 	_tip.name = "Tip"
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.size = Vector2(TIP_W, TIP_H)
-	var cx := float(geo.get("row_cx_bg", 700))
-	var field_w := 1920.0 - float(SidePanelJ4.frame_width())
-	var x := clampf(roundf(cx - TIP_W * 0.5), MARGIN, field_w - MARGIN - TIP_W)
-	_tip.position = Vector2(x, 1080.0 - MARGIN - TIP_H - 24.0)
+	_tip.clip_contents = true
+	_tip.size = full
+	_tip.position = Vector2(clampf(roundf(cx - full.x * 0.5), MARGIN, field_w - MARGIN - full.x),
+		1080.0 - TIP_BOTTOM - full.y)
+	_tip_x = _tip.position.x
 	field.add_child(_tip)
-	_tip_bg = NinePatchRect.new()
-	_tip_bg.texture = UiAssets.texture(&"tooltip_parchment", Vector2i(128, 64))
-	_tip_bg.patch_margin_left = int(TIP_PATCH.x)
-	_tip_bg.patch_margin_top = int(TIP_PATCH.y)
-	_tip_bg.patch_margin_right = int(TIP_PATCH.z)
-	_tip_bg.patch_margin_bottom = int(TIP_PATCH.w)
-	_tip_bg.scale = Vector2(TIP_SCALE, TIP_SCALE)
-	_tip_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.add_child(_tip_bg)
-	_tip_body = Control.new()
-	_tip_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip_body.position = Vector2(TIP_PATCH.x * TIP_SCALE + 16, TIP_PATCH.y * TIP_SCALE + 2)
-	_tip_body.size = Vector2(TIP_W - 2 * (TIP_PATCH.x * TIP_SCALE + 16), TIP_H - 2 * (TIP_PATCH.y * TIP_SCALE + 2))
-	_tip.add_child(_tip_body)
+	_tip_inner = Control.new()
+	_tip_inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_inner.size = full
+	_tip.add_child(_tip_inner)
+	var bg := UiAssets.sprite(&"shop_parchment")
+	bg.size = full
+	bg.custom_minimum_size = full
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_inner.add_child(bg)
+	_tip_name = UiBits.label("", &"LabelTitle", Pal.VOID)
+	_tip_name.uppercase = true
+	_tip_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tip_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_place(_tip_name, meta["name"])
+	_tip_inner.add_child(_tip_name)
+	_tip_desc = UiBits.label("", &"LabelBody", Pal.SCAB_DEEP)
+	_tip_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tip_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip_desc.max_lines_visible = 2
+	_tip_desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_place(_tip_desc, meta["desc"])
+	_tip_inner.add_child(_tip_desc)
 	_tip.visible = false
 
 
-## Rozwinięcie papirusu w poziomie od środka (szerokość NinePatch skokowo w pikselach pliku), potem treść.
+static func _place(c: Control, r: Array) -> void:
+	c.position = Vector2(float(r[0]), float(r[1])) * TIP_SCALE
+	c.size = Vector2(float(r[2]), float(r[3])) * TIP_SCALE
+
+
+## Rozwinięcie papirusu od środka w poziomie (szerokość okna przycinania skokowo co piksel lp), potem treść.
 func _show_tip(i: int, quick: bool) -> void:
 	if _tip == null:
 		return
@@ -282,51 +298,26 @@ func _show_tip(i: int, quick: bool) -> void:
 	if quick:
 		_tip_width(1.0)
 		return
-	_tip_width(0.2)
+	_tip_width(0.15)
 	_tip_tw = create_tween()
-	_tip_tw.tween_method(_tip_width, 0.2, 1.0, TIP_OPEN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tip_tw.tween_method(_tip_width, 0.15, 1.0, TIP_OPEN_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _tip_width(k: float) -> void:
-	var w := roundf(TIP_W * k / TIP_SCALE)
-	w = maxf(w, TIP_PATCH.x + TIP_PATCH.z + 2)
-	_tip_bg.size = Vector2(w, TIP_H / TIP_SCALE)
-	_tip_bg.position = Vector2(roundf((TIP_W - w * TIP_SCALE) * 0.5), 0)
-	_tip_body.modulate.a = 1.0 if k >= 0.99 else 0.0
+	var full := _tip_inner.size.x
+	var w := roundf(full * k / (2.0 * TIP_SCALE)) * 2.0 * TIP_SCALE
+	var x0 := roundf((full - w) * 0.5 / TIP_SCALE) * TIP_SCALE
+	_tip.position.x = _tip_x + x0
+	_tip.size.x = w
+	_tip_inner.position.x = -x0
+	_tip_name.modulate.a = 1.0 if k >= 0.99 else 0.0
+	_tip_desc.modulate.a = _tip_name.modulate.a
 
 
 func _fill_tip(ware: Array) -> void:
-	for c in _tip_body.get_children():
-		c.queue_free()
 	var it: Dictionary = _items_by_icon.get(String(ware[0]), {})
-	var price_w := 180.0
-	var tw := _tip_body.size.x - price_w - 24.0
-	var name := UiBits.label(tr(str(it.get("name_key", ""))) if not it.is_empty() else String(ware[0]),
-		&"LabelTitle", Pal.VOID)
-	name.uppercase = true
-	name.position = Vector2(0, 0)
-	name.size = Vector2(tw, 30)
-	_tip_body.add_child(name)
-	var desc := UiBits.label(tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {})) if not it.is_empty()
-		else "", &"LabelBody", Pal.SCAB_DARK)
-	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	desc.position = Vector2(0, 34)
-	desc.size = Vector2(tw, 56)
-	desc.max_lines_visible = 2
-	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_tip_body.add_child(desc)
-	var price := UiBits.hbox(8)
-	price.alignment = BoxContainer.ALIGNMENT_END
-	price.position = Vector2(_tip_body.size.x - price_w, 0)
-	price.size = Vector2(price_w, _tip_body.size.y)
-	var ic := UiAssets.boxed(ware[1], Vector2(32, 32))
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	price.add_child(ic)
-	var l := UiBits.label(str(ware[2]), &"LabelPlaque", Pal.VOID if ware[3] else Pal.ALARM)
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	price.add_child(l)
-	_tip_body.add_child(price)
+	_tip_name.text = tr(str(it.get("name_key", ""))) if not it.is_empty() else String(ware[0])
+	_tip_desc.text = (tr(str(it.get("desc_key", ""))).format(it.get("desc_args", {})) if not it.is_empty() else "")
 
 
 # --- kursor do filmu (--sweep) ------------------------------------------------------------------------------------
@@ -348,22 +339,6 @@ func _move_cursor(d: float) -> void:
 	else:
 		target = Vector2(780, 1010)
 	_cursor.position = _cursor.position.lerp(target, clampf(d * 9.0, 0.0, 1.0)).round()
-
-
-func _outline(r: Rect2, c: Color, t: int) -> Control:
-	var box := Control.new()
-	box.position = r.position
-	box.size = r.size
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for e in [Rect2(0, 0, r.size.x, t), Rect2(0, r.size.y - t, r.size.x, t), Rect2(0, 0, t, r.size.y),
-			Rect2(r.size.x - t, 0, t, r.size.y)]:
-		var cr := ColorRect.new()
-		cr.color = c
-		cr.position = (e as Rect2).position
-		cr.size = (e as Rect2).size
-		cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.add_child(cr)
-	return box
 
 
 ## Pikselowa strzałka kursora (tylko film sondy): bone z obrysem void, ×3.

@@ -98,7 +98,9 @@ signal trough_picked(payload: Dictionary)
 signal trough_deepened(payload: Dictionary)
 ## Automat 3×3 (ReelSystem.spin, akcja pull_lever; po pobraniu kosztu, przed wyplata): {grid: [9 id], lines: [indeksy
 ## reels.lines placacych], spin_n, wins: [{line (-1 scatter), sym, cells, res blood|souls|sand|bonus, amount,
-## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade)}], total: {blood, souls, sand (s)}, tier 0–3,
+## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade), wild_cells: [pola z wildem w tej wygranej; sym =
+## symbol, jako ktory liczy sie linia – ReelWild, reels.wild]}], wild_cells (wszystkie pola wildow w wygranych),
+## total: {blood, souls, sand (s)}, tier 0–3,
 ## cost: {sand (s)}, mode "normal", bonus_triggered (wyzwalacz reels.bonus.triggers: tier >= tier_min albo
 ## linia sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie), survivor_pending (Ocaleni
 ## z automatu czekajacy na wybor po tym spinie – linia res "survivor", amount = liczba), survivor_routed: [miejsce

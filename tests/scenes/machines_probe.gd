@@ -1,6 +1,7 @@
-# Sonda zakładki MASZYNY (MachinesScreen, 17.12.2026): prawdziwa gra (main.tscn), klik myszą w MACHINES → przegląd
-# eksponatów (wybór kilku Maszyn) → BUILD na gotowej → Maszyna bez schematu → ZDOBĄDŹ SCHEMAT › (sklep, półka
-# schematów) → Esc (powrót do Piwnicy). Bez zapisu Meta, bez samouczka; zasoby – tylko to, co daje start życia.
+# Sonda zakładki MASZYNY (MachinesScreen, 17.12.2026; 20.12.2026 – klik w Maszynę = akcja): prawdziwa gra (main.tscn),
+# klik myszą w MACHINES → najechanie na kilka Maszyn → klik w Maszynę bez schematu (sklep, półka schematów) →
+# znów MACHINES → klik w gotową Maszynę (budowa, powrót do Piwnicy). Bez zapisu Meta, bez samouczka; zasoby – tylko
+# to, co daje start życia.
 # Użycie: godot --path . res://tests/scenes/machines_probe.tscn --write-movie <out>.avi --fixed-fps 30
 extends Node
 
@@ -20,10 +21,10 @@ func _ready() -> void:
 	_setup.call_deferred()
 	_steps = [
 		[1.0, "hover_tab", &"machines"], [1.5, "click_tab", &"machines"],
-		[3.2, "hover_m", 1], [3.8, "pick", 1], [5.0, "pick", 5], [6.2, "pick", 9],
-		[7.4, "pick_ready"], [8.4, "click", "Build"],
-		[10.4, "pick_locked"], [11.6, "click", "GetSchematic"],
-		[14.6, "esc"], [16.4, "quit"],
+		[3.2, "hover_m", 1], [4.2, "hover_m", 5], [5.2, "hover_m", 9],
+		[6.4, "pick_locked"],
+		[9.4, "click_tab", &"machines"], [11.0, "pick_ready"],
+		[14.0, "quit"],
 	]
 
 

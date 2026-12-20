@@ -916,8 +916,21 @@
         "amount": 1,
         "grade": 3,
         "note": "Ocalony (życzenie autora 17.12.2026): linia 3× = amount Ocalonych do wyboru (reels_survivor_pick: Kat / Spowiednik / Alembik), bez waluty · ROBOCZE"
+      },
+      {
+        "id": "wild",
+        "weight": 0.8,
+        "wild": true,
+        "grade": 3,
+        "note": "Wild (życzenie autora 20.12.2026): zastępuje każdy symbol (reguły: reels.wild, ReelWild). Waga 0,8 przy reszcie worka 21 = 0,8/21,8 ≈ 3,7% pola ≈ 1 na 27 pól; ≈ 29% spinów ma ≥ 1 wilda · ROBOCZE"
       }
     ],
+    "wild": {
+      "_note": "Wild na automacie (życzenie autora 20.12.2026; ReelWild) · ROBOCZE całość. Linia z wildem = linia symbolu pozostałych pól (wypłata, Ocalony, wyzwalacz bonusu, tier, okrzyki, moc klasy jak bez wilda); reels_spun.wins[].wild_cells + reels_spun.wild_cells = pola wildów (UI podświetla). except: symbole, których wild NIE zastępuje ([] = każdy, jak chciał autor; np. [\"seal\", \"survivor\"] wyłącza pieczęć i Ocalonego). all_wild_sym: linia z samych wildów liczy się jak ten symbol (\"\" = nie płaci; crown = najcenniejszy zwykły: 15 Krwi, grade 3). scatter_min_real: wildy dobijają pieczęcie do scatter_min, gdy na siatce jest ≥ tyle prawdziwych pieczęci (min 1 – same wildy nie dają bonusu). Maszyna bonusowa ma własny worek – bez wilda.",
+      "except": [],
+      "all_wild_sym": "crown",
+      "scatter_min_real": 1
+    },
     "survivor": {
       "souls_value": 15,
       "note": "wycena Dusz Ocalonego z automatu w Alembiku (souls_x3: × survivors.alembic_souls_mult) – jak ofiara light · ROBOCZE"

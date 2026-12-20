@@ -16,7 +16,7 @@ Do tego miękkie maski światła (białe, barwione tokenami w kodzie, blend add)
 
 Barwy: tylko tokeny assets/palette/tokens.json i przejścia między nimi (ilustracja `linear` – jak części v6).
 Wynik: assets/ui/big_event/{glyphs_big,glyphs_small,rays,glow}.png + glyphs.json.
-Uruchom: python3 art/v3/gen_big_event.py [--sheet <png>]
+Uruchom: python3 art/v3/gen_big_event.py [--sheet <png>] [--font inter|grenze|<plik.ttf>]
 """
 import json
 import math
@@ -31,6 +31,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(REPO, "assets", "ui", "big_event")
 F_TITLE = "/usr/share/fonts/opentype/inter/InterDisplay-BlackItalic.otf"
+# Kroje do wyboru (--font <klucz>); domyślnie Inter (jak w grze). Grenze Gotisch Black – próba autora 20.12.2026.
+TITLE_FONTS = {
+    "inter": (F_TITLE, None),
+    "grenze": (os.path.join(HERE, "src", "fonty_proba", "GrenzeGotisch[wght].ttf"), 900),
+}
+_title_font = TITLE_FONTS["inter"]
+
+
+def set_title_font(key_or_path, wght=None):
+    """Ustawia krój tytułów: klucz z TITLE_FONTS albo ścieżka do pliku (+ oś wght dla krojów zmiennych)."""
+    global _title_font
+    _title_font = TITLE_FONTS[key_or_path] if key_or_path in TITLE_FONTS else (key_or_path, wght)
+
+
+def title_font(size):
+    f = ImageFont.truetype(_title_font[0], size)
+    if _title_font[1] is not None:
+        f.set_variation_by_axes([_title_font[1]])
+    return f
 
 _tok = json.load(open(os.path.join(REPO, "assets", "palette", "tokens.json")))["color"]["tokens"]
 P = {t["name"]: np.array([int(t["value"][i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
@@ -115,6 +134,9 @@ def glyph_layers(ch, st, font, cap, asc):
     im = Image.new("L", (W, H), 0)
     ImageDraw.Draw(im).text((pad, base), ch, font=font, fill=255, anchor="ls")
     m = np.asarray(im, np.float32) / 255
+    sh = st.get("shear", 0.0)  # pochylenie (tan kąta) wokół linii bazowej – dla krojów prostych
+    if sh:
+        m = cv2.warpAffine(m, np.float32([[1, -sh, sh * base], [0, 1, 0]]), (W, H), flags=cv2.INTER_LINEAR)
     o2 = grow(m, ir + orr)
     o1 = grow(m, ir)
     back = Layer(H, W)
@@ -154,7 +176,7 @@ def glyph_layers(ch, st, font, cap, asc):
 
 
 def build_atlas(name, st):
-    font = ImageFont.truetype(F_TITLE, st["size"])
+    font = title_font(st["size"])
     asc, desc = font.getmetrics()
     hb = font.getbbox("H", anchor="ls")
     cap = float(-hb[1])
@@ -265,6 +287,8 @@ def compose(meta, atlas, text, track=0.0):
 
 
 def main():
+    if "--font" in sys.argv:
+        set_title_font(sys.argv[sys.argv.index("--font") + 1])
     os.makedirs(OUT, exist_ok=True)
     meta = {k: build_atlas(k, st) for k, st in STYLES.items()}
     json.dump(meta, open(os.path.join(OUT, "glyphs.json"), "w"), ensure_ascii=False, indent=1)

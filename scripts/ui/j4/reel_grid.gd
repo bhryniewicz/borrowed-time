@@ -6,7 +6,8 @@
 # taśma wygląda 1:1 jak rama), między płytkami fuga. Ruch: ReelMotion (cofnięcie, rozpęd, pełna prędkość, hamowanie,
 # uderzenie o zapadkę z przeskokiem), rozmycie ruchu (kopie taśmy uśrednione w czasie „migawki”), krzywizna bębna
 # (schodkowe przyciemnienie góry i dołu), błysk kolumny przy zatrzymaniu. Spoczynek: pętle `idle_<sym>` animatora
-# (każde pole w innym miejscu pętli), dopóki SpriteFrames się nie wczyta – statyczne `reel_sym_<sym>`.
+# (każde pole w innym miejscu pętli), dopóki SpriteFrames się nie wczyta – statyczne `reel_sym_<sym>`; wild (bez
+# taśmy) – pieczęć z pulsem glifów (ReelWildFx), przemiana na wygranej linii w ReelWinFx.
 #
 # Pokaz wygranej (ReelPlay – oś czasu z payloadu): po kolei dla każdego wpisu `wins` taśmy `win_<sym>` (tier ≥ 2:
 # `win_<sym>_big`) na polach z `cells` (statyczny symbol schowany), `_over` nad wszystkimi polami, pozostałe pola
@@ -623,6 +624,9 @@ func _draw_rest_cell(tape: Control, i: int) -> void:
 		var ph := (_t - float(mo[1]["t0"])) / FALLBACK_PULSE_S
 		scale += 0.15 * roundf(maxf(0.0, sin(TAU * ph)) * 5.0) / 5.0
 	var idle := _idle_frame(id, i) if mode == &"none" else null
+	if idle == null and mode == &"none" and ReelWildFx.is_wild(id):  # wild: pieczęć z pulsem glifów (bez taśmy idle)
+		ReelWildFx.draw_idle(tape, mid, _idle_t, i)
+		return
 	if idle != null:
 		var anchor := _anchor_of(StringName("reel_idle_%s" % id))
 		tape.draw_texture(idle, (mid - anchor).round())
@@ -753,11 +757,16 @@ func _draw_anticipation() -> void:
 		var l := ln as Array
 		# tylko linie przez trzy różne kolumny (pionowa linia nie czeka na trzeci bęben)
 		if l.size() != 3 or int(l[0]) % COLS == int(l[1]) % COLS or int(l[1]) % COLS == int(l[2]) % COLS \
-				or int(l[0]) % COLS == int(l[2]) % COLS or str(g[int(l[0])]) != str(g[int(l[1])]):
+				or int(l[0]) % COLS == int(l[2]) % COLS or not _same(str(g[int(l[0])]), str(g[int(l[1])])):
 			continue
 		_frame(int(l[2]), Pal.BONE if on else Pal.FLESH_DARK, false)
 		for q in 2:
 			_frame(int(l[q]), Pal.BONE_SHADE if on else Pal.FLESH_DARK, false)
+
+
+## Dwa symbole „zgodne” dla ramki oczekiwania (wild pasuje do każdego) – tylko wygląd, wynik linii liczy system.
+static func _same(a: String, b: String) -> bool:
+	return a == b or ReelWildFx.is_wild(a) or ReelWildFx.is_wild(b)
 
 
 ## Taśmy pokazu: `win_<sym>[_big]` na polach trwającego pokazu.

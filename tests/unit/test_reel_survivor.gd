@@ -215,6 +215,9 @@ func test_survivor_pause_known_and_not_saved() -> void:
 
 func test_line_chance_per_spin() -> void:
 	# 10 000 spinow z danymi: odsetek spinow z linia ocalonych ~ wartosc analityczna (± 0,3 pp)
+	# wild nie zastepuje Ocalonego (reels.wild.except) – pole wilda = "nie Ocalony", wzor _exact_chance bez zmian
+	# (linia z samych wildow liczy sie jak all_wild_sym, nie Ocalony)
+	DB.balance.override("reels.wild.except", ["survivor"])
 	Rng.set_seed(77)
 	var hits := 0
 	var n := 10000

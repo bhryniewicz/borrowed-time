@@ -109,12 +109,12 @@ func _run() -> void:
 func _buy_in_tab(m: StringName, seq: bool, slow := 1.0) -> void:
 	_tabs.open(&"machines", {"machine": String(m)})
 	await _wait(1.4)
-	var b := _tabs.find_child("Build", true, false) as Button
-	if b == null or b.disabled:
+	var ms := _tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+	if ms == null or not ms.can_build(m):
 		push_error("machine_summon_probe: BUILD niedostępny dla %s" % m)
 		return
 	var before := Run.machines.instances.size()
-	b.pressed.emit()
+	ms.press(m)  # 20.12.2026: klik w Maszynę buduje (bez przycisku BUILD)
 	print("machine_summon_probe: zakładka po zakupie: '%s'" % _tabs.open_tab)
 	if Run.machines.instances.size() == before:
 		push_error("machine_summon_probe: zakup nie przeszedł")

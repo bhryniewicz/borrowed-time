@@ -5,6 +5,8 @@
 # (np. `blood:3+1`), `-1` = pieczęcie bez linii (pola 1, 3, 8); `--plan=symbols` (każdy symbol), `--plan=lines`
 # (każda linia po kolei), `--plan=all` (oba + 2 i 3 linie naraz). `--rm` – „Ogranicz ruch”, `--lang=pl|en`,
 # `--entry` – wygrane jako wejście w bonus (tier 3, bonus_triggered: ReelBigShot + pokaz symboli ReelWinFx).
+# Wild (20.12.2026): czwarty człon planu `w=<pola>` (np. `blood:1:wiersz z wildem:w=4`, pola rozdzielone `+`) kładzie
+# `wild` na tych polach i dopisuje `wild_cells` do wpisów `wins`; `--plan=wild` – zestaw pokazów z wildem.
 # Na stdout `PLAY <i> <etykieta> frame <klatka>` (start pokazu = klatka + ok. 93 przy 60 fps).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_win_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --plan=all
@@ -57,6 +59,13 @@ func _setup() -> void:
 static func _parse(spec: String) -> Array:
 	var out: Array = []
 	var n := (DB.balance.get_value("reels.lines", []) as Array).size()
+	if spec == "wild":
+		out.append(["blood", [1], "wild w wierszu (krew)", [4]])
+		out.append(["skull", [3], "wild na ukosie (czaszka)", [0]])
+		out.append(["soul", [6], "2 wildy w kolumnie (dusza)", [1, 7]])
+		out.append(["crown", [1, 6], "wild na skrzyżowaniu 2 linii", [4]])
+		out.append(["crown", [1], "same wildy (dane: reels.wild.all_wild_sym)", [3, 4, 5]])
+		return out
 	if spec == "symbols" or spec == "all":
 		var ln := [1, 3, 1, 6, 0, 7, -1, 4]  # wiersz, ukos, wiersz, kolumna, wiersz, kolumna, pieczęcie, ukos
 		for k in SYMBOLS.size():
@@ -74,7 +83,11 @@ static func _parse(spec: String) -> Array:
 			var ls: Array = []
 			for x in p[1].split("+", false):
 				ls.append(int(x))
-			out.append([p[0], ls, p[2] if p.size() > 2 else item])
+			var wc: Array = []
+			if p.size() > 3 and p[3].begins_with("w="):
+				for x in p[3].substr(2).split("+", false):
+					wc.append(int(x))
+			out.append([p[0], ls, p[2] if p.size() > 2 else item, wc])
 	return out
 
 
@@ -109,11 +122,16 @@ func _emit(p: Array) -> void:
 	var g: Array = FILL.duplicate()
 	var wins: Array = []
 	var hit: Array = []
+	var wild: Array = p[3] if p.size() > 3 else []
 	for li: int in p[1]:
 		var cells: Array = SCATTER_CELLS if li < 0 else lines[li]
+		var wc: Array = []
 		for c: Variant in cells:
-			g[int(c)] = sym
-		wins.append({"sym": sym, "line": li, "cells": cells.duplicate(), "res": "blood", "amount": 6.0, "grade": 1})
+			g[int(c)] = "wild" if wild.has(int(c)) else sym
+			if wild.has(int(c)):
+				wc.append(int(c))
+		wins.append({"sym": sym, "line": li, "cells": cells.duplicate(), "res": "blood", "amount": 6.0, "grade": 1,
+			"wild_cells": wc})
 		if li >= 0:
 			hit.append(li)
 	print("PLAY %d %s frame %d" % [_i, p[2], Engine.get_frames_drawn()])
