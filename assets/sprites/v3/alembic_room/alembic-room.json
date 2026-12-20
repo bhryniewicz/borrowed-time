@@ -1,0 +1,58 @@
+{
+ "note": "px t\u0142a alembic_room_bg (1401\u00d71080); pliki kolby/po\u015bwiaty w px \u017ar\u00f3d\u0142a \u00d71 \u2013 na ekranie \u00d7 bg_scale \u00d7 skala stanowiska",
+ "bg_scale": 1.1320754716981132,
+ "bg_crop_x_src": [
+  198,
+  1436
+ ],
+ "flask_size": [
+  362,
+  320
+ ],
+ "flask_foot": [
+  130,
+  275
+ ],
+ "flask_bulb": [
+  130,
+  255
+ ],
+ "glow_offset": [
+  -150,
+  -186
+ ],
+ "furnace_glow_pos": [
+  455.1,
+  510.6
+ ],
+ "furnace_mouth": [
+  724.5,
+  840.0
+ ],
+ "stations": [
+  {
+   "foot": [
+    302.3,
+    665.7
+   ],
+   "scale": 0.46,
+   "mirror": true
+  },
+  {
+   "foot": [
+    724.5,
+    521.9
+   ],
+   "scale": 1.0,
+   "mirror": false
+  },
+  {
+   "foot": [
+    1137.7,
+    665.7
+   ],
+   "scale": 0.46,
+   "mirror": false
+  }
+ ]
+}

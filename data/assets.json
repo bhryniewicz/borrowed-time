@@ -57319,6 +57319,118 @@
       "filter": "linear"
     },
     {
+      "id": "alembic_room_bg",
+      "file": "assets/sprites/v3/alembic_room/alembic-room-bg.png",
+      "size": [
+        1401,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "tło ekranu Alembiku bez kolby i bez zielonej poświaty: pole zakładki 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte (x 198…1436 źródła); geometria stanowisk w alembic-room.json; podgląd tests/scenes/alembic_bg_probe",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_flask_work",
+      "file": "assets/sprites/v3/alembic_room/alembic-flask-work.png",
+      "size": [
+        362,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "kolba Alembiku – PRACUJE (zielona ciecz); punkt stania i środek bańki w alembic-room.json; stanowiska ×1 (piec) i ×0,46 (szafki); poświata osobno: alembic_flask_glow",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_flask_ready",
+      "file": "assets/sprites/v3/alembic_room/alembic-flask-ready.png",
+      "size": [
+        362,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "kolba Alembiku – GOTOWE DO ODBIORU (jaśniejsza ciecz; poświata mocniej)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_flask_empty",
+      "file": "assets/sprites/v3/alembic_room/alembic-flask-empty.png",
+      "size": [
+        362,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "kolba Alembiku – PUSTA / wolna (szkło bez cieczy, wnętrze półprzezroczyste)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_flask_locked",
+      "file": "assets/sprites/v3/alembic_room/alembic-flask-locked.png",
+      "size": [
+        362,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "kolba Alembiku – ZABLOKOWANA (ciemna sylwetka + łańcuch z kółkiem i kłódką)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_flask_glow",
+      "file": "assets/sprites/v3/alembic_room/alembic-flask-glow.png",
+      "size": [
+        662,
+        501
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "poświata kolby (zdjęta z tła zieleń; RGB barwa, alfa natężenie) – rysować ADD, pulsuje; przesunięcie względem kolby: glow_offset w alembic-room.json",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
+      "id": "alembic_furnace_glow",
+      "file": "assets/sprites/v3/alembic_room/alembic-furnace-glow.png",
+      "size": [
+        480,
+        449
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/gen_alembic_bg.py z art/v3/src/alembik_tlo_zrodlo.png (grafika autora, 20.12.2026)",
+      "note": "poświata paleniska i schodków pieca (tylko środkowe stanowisko, ADD) – pozycja furnace_glow_pos w alembic-room.json (px tła)",
+      "display_scale": 1.1321,
+      "filter": "linear"
+    },
+    {
       "id": "fiend_imp_1",
       "file": "assets/sprites/v3/cellar/fiends/fiend_imp_1.png",
       "size": [
@@ -58740,6 +58852,90 @@
         36
       ],
       "_old_scale": 3
+    },
+    {
+      "id": "ui_screen_banner_mount",
+      "file": "assets/ui/banner/mount.png",
+      "size": [
+        16,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_screen_banner.py",
+      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): okucie przy lewej krawędzi ekranu + początek drzewca. Pixel art ×3 Nearest, tokeny palety."
+    },
+    {
+      "id": "ui_screen_banner_rod",
+      "file": "assets/ui/banner/rod.png",
+      "size": [
+        8,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_screen_banner.py",
+      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel drzewca (powtarzany). Pixel art ×3 Nearest, tokeny palety."
+    },
+    {
+      "id": "ui_screen_banner_finial",
+      "file": "assets/ui/banner/finial.png",
+      "size": [
+        12,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_screen_banner.py",
+      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): koniec drzewca z gałką i grotem. Pixel art ×3 Nearest, tokeny palety."
+    },
+    {
+      "id": "ui_screen_banner_mid",
+      "file": "assets/ui/banner/mid.png",
+      "size": [
+        24,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_screen_banner.py",
+      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): kafel tkaniny pod napis (powtarzany w poziomie). Pixel art ×3 Nearest, tokeny palety."
+    },
+    {
+      "id": "ui_screen_banner_tail",
+      "file": "assets/ui/banner/tail.png",
+      "size": [
+        28,
+        32
+      ],
+      "scale": 3,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_screen_banner.py",
+      "note": "Sztandar nazwy ekranu (ScreenBanner, 20.12.2026): postrzępiony jaskółczy ogon – wiewa (ScreenBanner przesuwa paski kolumn w pionie). Pixel art ×3 Nearest, tokeny palety."
+    },
+    {
+      "id": "tooltip_parchment",
+      "file": "assets/ui/menu/tooltip_parchment.png",
+      "size": [
+        128,
+        64
+      ],
+      "scale": 2,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_tooltip_parchment.py (pixel art, tokeny palety; wariant poziomy pause_parchment)",
+      "note": "Szeroki niski papirus opisu towaru u dołu sklepu (20.12.2026). NinePatch ×2: marginesy patch 22 (lewy/prawy) i 16 (góra/dół)."
     }
   ]
 }

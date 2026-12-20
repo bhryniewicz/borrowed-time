@@ -11,16 +11,20 @@ const SHOP := preload("res://scenes/screens/shop/shop_screen.tscn")
 var _still := ""
 var _shop: ShopScreen
 
+var _locale := ""
+
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
-			TranslationServer.set_locale(a.get_slice("=", 1))
+			_locale = a.get_slice("=", 1)
 		elif a.begins_with("--still="):
 			_still = a.get_slice("=", 1)
 	Save.enabled = false
 	Meta.tutorial_flags = {}
 	Settings.persist = false
+	if _locale != "":
+		Settings.set_value(&"locale", _locale)  # po persist = false – nie zapisuje ustawień gracza
 	Settings.set_value(&"tutorial_skip", true)  # samouczek modalny blokuje akcje (D250)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()

@@ -35,7 +35,7 @@ const TOP_H := 0
 const MARGIN := 24
 ## Lewa strefa: demon za Ladą, dymek nad nim, karta towaru na Ladzie.
 const LEFT_W := 520
-const SAY_Y := 40
+const SAY_Y := 148  # pod sztandarem nazwy ekranu (ScreenBanner, dół tkaniny ok. y 136; 20.12.2026: było 40)
 const SAY_H := 128
 const DEMON_FOOT := 716.0
 const DEMON_H := 520.0
@@ -117,6 +117,7 @@ func _ready() -> void:
 	_slots = _layer_node("Slots")
 	_signs = _layer_node("Signs")
 	_ui.add_child(_say_bubble())
+	ScreenBanner.attach(_ui, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg, 20.12.2026)
 	_card = J4Box.make([[Pal.INK, 3], [Pal.PANEL, 2]], Pal.VOID_2, 6, Vector4(18, 12, 18, 14))
 	_card.name = "Card"
 	_ui.add_child(_card)
