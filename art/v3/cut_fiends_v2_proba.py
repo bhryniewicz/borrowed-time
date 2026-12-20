@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """PRÓBA (20.12.2026): arkusz demonów v2 od autora (2 palety × 21 postaci) → proces udanych 4 demonów.
 
-Użycie:  python3 art/v3/cut_fiends_v2_proba.py OUT_DIR
-Nic nie zapisuje do assets/ ani data/ – tylko do OUT_DIR (scratchpad).
+Użycie:  python3 art/v3/cut_fiends_v2_proba.py OUT_DIR [id …]      – próba: obie palety + źródła do OUT_DIR
+         python3 art/v3/cut_fiends_v2_proba.py --install [id …]     – Paleta 1 do gry jako zastępcze:
+             assets/sprites/v3/cellar/fiends_v2/fiend2_<id>.png + blok wpisów `fiend2_<id>` na końcu data/assets.json
+             (status placeholder, filter linear, display_scale 0.4; blok podmieniany przy ponownym uruchomieniu).
 
 Źródło: art/v3/src/demony_v2_20_12/demony_v2_src.png (1536×1024). Górna połowa = PALETA 1 („bliższa ofiarom”),
 dolna = PALETA 2 („nasycona czerwień”), układ identyczny (pasy przesunięte w pionie).
@@ -158,5 +160,70 @@ def run(out: Path, only: list[str] | None = None) -> None:
                   f" → canvas {sp.size}")
 
 
+INSTALL_DIR = cf.ROOT / "assets/sprites/v3/cellar/fiends_v2"
+MANIFEST = cf.ROOT / "data/assets.json"
+NAMES = {
+    "sin_1": "Grzech 1", "sin_2": "Grzech 2", "sin_3": "Grzech 3",
+    "demon_1": "Demon 1", "demon_2": "Demon 2", "demon_3": "Demon 3",
+    "devil_1": "Diabeł 1", "devil_2": "Diabeł 2", "archdevil": "Arcydiabeł",
+    "nightmare_1": "Koszmar 1", "nightmare_2": "Koszmar 2", "nightmare_3": "Koszmar 3",
+    "beast_1": "Bestia 1 (na czterech łapach)", "beast_2": "Bestia 2",
+    "lord_1": "Władca 1", "lord_2": "Władca 2", "fallen": "Upadły anioł",
+    "prince_1": "Książę 1", "prince_2": "Książę 2", "lucifer": "Lucyfer",
+}
+
+
+def install(only: list[str] | None = None) -> None:
+    """Paleta 1 → assets + blok wpisów manifestu dopisany TEKSTOWO na końcu (reszta pliku bez przeformatowania)."""
+    import json
+    INSTALL_DIR.mkdir(parents=True, exist_ok=True)
+    src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
+    pal = cf.load_palette()
+    st = cf.victim_stats()
+    entries = []
+    for fid in FIGS:
+        if not only or fid in only:
+            c, fg = cut(src, 1, fid)
+            lc, lfg = cells(c, fg)
+            q = recolor(lc, lfg, st, pal)
+            q, lfg = cv.outline(q, lfg)
+            cf.place(q, lfg, (F, F), SCALE).save(INSTALL_DIR / f"fiend2_{fid}.png")
+        f = INSTALL_DIR / f"fiend2_{fid}.png"
+        if not f.exists():
+            continue
+        w, h = Image.open(f).size
+        entries.append({
+            "id": f"fiend2_{fid}",
+            "file": f"assets/sprites/v3/cellar/fiends_v2/fiend2_{fid}.png",
+            "size": [w, h], "scale": 1, "frames": 1, "category": "Postacie", "status": "placeholder",
+            "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1)"
+                      " → art/v3/cut_fiends_v2_proba.py --install",
+            "note": f"Demony v2 (próba w grze, na później, bez danych .tres): {NAMES[fid]}; komórki {F}×{F} px źródła,"
+                    f" paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−{cf.FOOT_PAD}",
+            "display_scale": 0.4, "filter": "linear", "_old_size": [24, 36], "_old_scale": 3,
+        })
+        print(f"fiend2_{fid:12s} {w}×{h}")
+    text = MANIFEST.read_text(encoding="utf-8")
+    tail = "\n  ]\n}"
+    head = text.rstrip()
+    assert head.endswith(tail.strip("\n")) or head.endswith("]\n}"), "nieoczekiwany koniec manifestu"
+    k = head.find('    {\n      "id": "fiend2_')
+    if k >= 0:                                   # stary blok fiend2_* (zawsze na końcu) – wytnij z przecinkiem
+        body = head[:k].rstrip()
+        assert body.endswith(","), "blok fiend2_* nie jest na końcu manifestu"
+        body = body[:-1]
+    else:
+        body = head[:head.rfind("]")].rstrip()
+    block = ",\n".join("\n".join("    " + ln for ln in json.dumps(e, indent=2, ensure_ascii=False).splitlines())
+                       for e in entries)
+    out = body + ",\n" + block + tail + "\n"
+    json.loads(out)
+    MANIFEST.write_text(out, encoding="utf-8")
+    print(f"manifest: {len(entries)} wpisów fiend2_* na końcu {MANIFEST.relative_to(cf.ROOT)}")
+
+
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), sys.argv[2:] or None)
+    if sys.argv[1] == "--install":
+        install(sys.argv[2:] or None)
+    else:
+        run(Path(sys.argv[1]), sys.argv[2:] or None)

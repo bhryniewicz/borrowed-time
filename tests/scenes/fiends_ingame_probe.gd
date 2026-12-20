@@ -6,6 +6,10 @@
 # Użycie:
 #   zrzut zestawu: godot --path . res://tests/scenes/fiends_ingame_probe.tscn -- --set=N --shot=<out>.png
 #   film (wszystkie): godot --path . res://tests/scenes/fiends_ingame_probe.tscn --write-movie X.avi --fixed-fps 60
+#   druga paczka (20.12, demony v2 – Paleta 1, `fiend2_*` z art/v3/cut_fiends_v2_proba.py --install): dodaj `--pack=v2`
+#   (7 zestawów: 3 demony + ofiara medium/Kapłan; szerokie – Bestia 1, Upadły, Lucyfer – MIĘDZY sąsiadami).
+# Powitalny dymek demona sonda zamyka akcją `dismiss_speech` (jak klik gracza), a ramkę podpowiedzi samouczka
+# (`TutorialHint`) ukrywa przezroczystością – żeby nie zasłaniały postaci.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -22,7 +26,19 @@ const FIENDS: Array = [
 	&"fiend_lucifer",
 ]
 
+## Paczka v2: kolejność = pierścienie od lewej (summon wypełnia pierścienie po kolei).
+const SETS_V2: Array = [
+	[&"fiend2_sin_1", &"fiend2_sin_2", &"medium", &"fiend2_sin_3"],
+	[&"fiend2_demon_1", &"special_priest", &"fiend2_demon_2", &"fiend2_demon_3"],
+	[&"medium", &"fiend2_devil_1", &"fiend2_devil_2", &"fiend2_archdevil"],
+	[&"fiend2_nightmare_1", &"fiend2_nightmare_2", &"fiend2_nightmare_3", &"special_priest"],
+	[&"fiend2_beast_2", &"fiend2_beast_1", &"medium", &"fiend2_lord_1"],
+	[&"fiend2_lord_2", &"fiend2_fallen", &"special_priest", &"fiend2_prince_1"],
+	[&"medium", &"fiend2_lucifer", &"fiend2_prince_2", &"special_priest"],
+]
+
 var sets: Array = []
+var _pack := ""
 var _t := 0.0
 var _set := -1
 var _only := -1
@@ -34,6 +50,8 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--set="):
 			_only = int(a.get_slice("=", 1)) - 1
+		elif a.begins_with("--pack="):
+			_pack = a.get_slice("=", 1)
 		elif a.begins_with("--shot="):
 			_shot = a.get_slice("=", 1)
 	Save.enabled = false
@@ -47,6 +65,9 @@ func _ready() -> void:
 
 ## Zestawy: 3 postacie + zwykła ofiara (na zmianę medium / Kapłan), ofiara wstawiana na różne miejsca.
 func _build_sets() -> void:
+	if _pack == "v2":
+		sets = SETS_V2.duplicate(true)
+		return
 	var refs: Array = [&"medium", &"special_priest"]
 	var i := 0
 	var n := 0
@@ -80,7 +101,7 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 3})
 	for s: Array in sets:
 		for w: StringName in s:
-			if String(w).begins_with("fiend_"):
+			if String(w).begins_with("fiend"):
 				_temp_def(w)
 	if _only >= 0:
 		_set = clampi(_only, 0, sets.size() - 1) - 1
@@ -100,6 +121,9 @@ func _process(delta: float) -> void:
 	if _set < 0:
 		return
 	_t += delta
+	if Run.demon != null and not Run.demon.current.is_empty():
+		GameAPI.decide({"id": &"dismiss_speech", "params": {}})
+	_hide_hints(self)
 	if _only >= 0:
 		if _shot != "" and not _shot_done and _t >= SHOT_AFTER_S:
 			_shot_done = true
@@ -110,3 +134,11 @@ func _process(delta: float) -> void:
 	if _t >= SET_S:
 		_t -= SET_S
 		_next()
+
+
+func _hide_hints(n: Node) -> void:
+	for c: Node in n.get_children():
+		if c is TutorialHint:
+			(c as Control).modulate = Color(1, 1, 1, 0)
+		else:
+			_hide_hints(c)

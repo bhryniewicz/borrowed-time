@@ -58320,6 +58320,426 @@
       "status": "placeholder",
       "source": "generator art/anim_v3/src/victim_idle.py z fiend_lucifer (opis art/anim_v3/victim_idle.json)",
       "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lucyfer – 4,8 s, szerokie skrzydła"
+    },
+    {
+      "id": "fiend2_sin_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_sin_1.png",
+      "size": [
+        120,
+        136
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Grzech 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_sin_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_sin_2.png",
+      "size": [
+        112,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Grzech 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_sin_3",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_sin_3.png",
+      "size": [
+        112,
+        208
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Grzech 3; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_demon_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_demon_1.png",
+      "size": [
+        128,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Demon 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_demon_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_demon_2.png",
+      "size": [
+        112,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Demon 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_demon_3",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_demon_3.png",
+      "size": [
+        136,
+        224
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Demon 3; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_devil_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_devil_1.png",
+      "size": [
+        160,
+        192
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Diabeł 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_devil_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_devil_2.png",
+      "size": [
+        184,
+        200
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Diabeł 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_archdevil",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_archdevil.png",
+      "size": [
+        240,
+        208
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Arcydiabeł; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_nightmare_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_nightmare_1.png",
+      "size": [
+        168,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Koszmar 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_nightmare_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_nightmare_2.png",
+      "size": [
+        136,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Koszmar 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_nightmare_3",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_nightmare_3.png",
+      "size": [
+        248,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Koszmar 3; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_beast_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_beast_1.png",
+      "size": [
+        304,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Bestia 1 (na czterech łapach); komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_beast_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_beast_2.png",
+      "size": [
+        168,
+        200
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Bestia 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_lord_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_lord_1.png",
+      "size": [
+        232,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Władca 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_lord_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_lord_2.png",
+      "size": [
+        136,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Władca 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_fallen",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_fallen.png",
+      "size": [
+        328,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Upadły anioł; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_prince_1",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_prince_1.png",
+      "size": [
+        168,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Książę 1; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_prince_2",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_prince_2.png",
+      "size": [
+        152,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Książę 2; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
+    },
+    {
+      "id": "fiend2_lucifer",
+      "file": "assets/sprites/v3/cellar/fiends_v2/fiend2_lucifer.png",
+      "size": [
+        376,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "grafika autora (20.12.2026) · art/v3/src/demony_v2_20_12/demony_v2_src.png (Paleta 1) → art/v3/cut_fiends_v2_proba.py --install",
+      "note": "Demony v2 (próba w grze, na później, bez danych .tres): Lucyfer; komórki 2×2 px źródła, paleta ofiar art/v3/victim_palette.json, zmiękczone jak ofiary v4; stopy H−4",
+      "display_scale": 0.4,
+      "filter": "linear",
+      "_old_size": [
+        24,
+        36
+      ],
+      "_old_scale": 3
     }
   ]
 }
